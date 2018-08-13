@@ -1737,7 +1737,7 @@ TcpSocketBase::ReceivedAck (Ptr<Packet> packet, const TcpHeader& tcpHeader)
 
   uint32_t currentDelivered = static_cast<uint32_t> (m_rateOps->GetConnectionRate ().m_delivered - previousDelivered);
 
-  if (ackNumber > oldHeadSequence && (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED) && (tcpHeader.GetFlags () & TcpHeader::ECE))
+  if (ackNumber > oldHeadSequence && (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED) && CheckEcnRvdEcnEcho (tcpHeader))
     {
       if (m_ecnEchoSeq < ackNumber)
         {
@@ -2153,7 +2153,6 @@ TcpSocketBase::ProcessSynSent (Ptr<Packet> packet, const TcpHeader& tcpHeader)
       m_tcb->m_rxBuffer->SetNextRxSequence (tcpHeader.GetSequenceNumber () + SequenceNumber32 (1));
       m_tcb->m_highTxMark = ++m_tcb->m_nextTxSequence;
       m_txBuffer->SetHeadSequence (m_tcb->m_nextTxSequence);
-      SendEmptyPacket (TcpHeader::ACK);
 
       /* Check if we received an ECN SYN-ACK packet. Change the ECN state of sender to ECN_IDLE if receiver has sent an ECN SYN-ACK
        * packet and the  traffic is ECN Capable
@@ -2161,6 +2160,17 @@ TcpSocketBase::ProcessSynSent (Ptr<Packet> packet, const TcpHeader& tcpHeader)
       if (m_tcb->m_useEcn != TcpSocketState::Off && (tcpflags & (TcpHeader::CWR | TcpHeader::ECE)) == (TcpHeader::ECE))
         {
           NS_LOG_INFO ("Received ECN SYN-ACK packet.");
+          // Based on ECN++ draft and RFC 5562 chap 3.2.
+          // If sender received SYN/ACK with CE then sendout ACK|ECE
+          if (m_ecnMode == EcnMode_t::EcnPp && m_tcb->m_ecnState == TcpSocketState::ECN_CE_RCVD)
+            {
+              NS_LOG_DEBUG ("Receiving SYN/ACK with CE mark");
+              SendEmptyPacket (TcpHeader::ACK | TcpHeader::ECE);
+            }
+          else
+            {
+              SendEmptyPacket (TcpHeader::ACK);
+            }
           NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_IDLE");
           m_tcb->m_ecnState = TcpSocketState::ECN_IDLE;
         }
@@ -4410,12 +4420,8 @@ bool TcpSocketBase::CheckEcnRvdSyn (const TcpHeader& tcpHeader)
   if ((m_ecnMode != EcnMode_t::NoEcn) &&
       ecnflags == (TcpHeader::CWR | TcpHeader::ECE))
     {
-      NS_LOG_INFO ("Received ECN SYN packet.");
-      NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_IDLE");
-      m_tcb->m_ecnState = TcpSocketState::ECN_IDLE;
       return true;
     }
-  m_tcb->m_ecnState = TcpSocketState::ECN_DISABLED;
   return false;
 }
 
@@ -4430,7 +4436,7 @@ bool TcpSocketBase::CheckEcnRvdSynAck (const TcpHeader& tcpHeader)
 
   uint8_t ecnflags = tcpHeader.GetFlags() & (TcpHeader::CWR | TcpHeader::ECE);
 
-  if ((m_ecnMode == EcnMode_t::NoEcn) &&
+  if ((m_ecnMode != EcnMode_t::NoEcn) &&
       ecnflags == TcpHeader::ECE)
     {
       NS_LOG_INFO ("Received ECN-capable SYN-ACK packet.");
