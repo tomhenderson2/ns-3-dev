@@ -1020,6 +1020,22 @@ TcpGeneralTest::SetPaceInitialWindow (SocketWho who, bool paceWindow)
     }
 }
 
+TcpGeneralTest::SetEcnMode (SocketWho who, TcpSocketState::EcnMode_t ecnMode)
+{
+  if (who == SENDER)
+    {
+      m_senderSocket->SetEcnMode (ecnMode);
+    }
+   else if (who == RECEIVER)
+    {
+      m_receiverSocket->SetEcnMode (ecnMode);
+    }
+  else
+    {
+      NS_FATAL_ERROR ("Not defined");
+    }
+}
+
 void
 TcpGeneralTest::SetInitialSsThresh (SocketWho who, uint32_t initialSsThresh)
 {

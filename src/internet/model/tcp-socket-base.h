@@ -570,6 +570,12 @@ public:
    * \param pacing Boolean to enable or disable pacing of the initial window
    */
   void SetPaceInitialWindow (bool paceWindow);
+  /**
+   * \brief Set ECN mode on the socket
+   *
+   * \param ecnMode Mode of ECN. Currently ClassicEcn, DctcpEcn, EcnPp are supported.
+   */
+  void SetEcnMode (TcpSocketState::EcnMode_t ecnMode);
 
   // Necessary implementations of null functions from ns3::Socket
   virtual enum SocketErrno GetErrno (void) const;    // returns m_errno
@@ -1212,8 +1218,9 @@ protected:
   /**
    * \brief Add Tags for the Socket
    * \param p Packet
+   * \param withEct mark ECT forcefully, by default is false
    */
-  void AddSocketTags (const Ptr<Packet> &p) const;
+  void AddSocketTags (const Ptr<Packet> &p, bool withEct = false) const;
 
   /**
    * Get the current value of the receiver's offered window (RCV.WND)
