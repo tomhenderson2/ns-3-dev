@@ -74,6 +74,8 @@ public:
   std::string m_name;
   /** The object corresponding to this NameNode. */
   Ptr<Object> m_object;
+  /** The disambiguiating TypeId for aggregates for this NameNode */
+  TypeId m_tid;
 
   /** Children of this NameNode. */
   std::map<std::string, NameNode *> m_nameMap;
@@ -89,6 +91,7 @@ NameNode::NameNode (const NameNode &nameNode)
   m_parent = nameNode.m_parent;
   m_name = nameNode.m_name;
   m_object = nameNode.m_object;
+  m_tid = nameNode.m_tid;
   m_nameMap = nameNode.m_nameMap;
 }
 
@@ -98,12 +101,13 @@ NameNode::operator = (const NameNode &rhs)
   m_parent = rhs.m_parent;
   m_name = rhs.m_name;
   m_object = rhs.m_object;
+  m_tid = rhs.m_tid;
   m_nameMap = rhs.m_nameMap;
   return *this;
 }
 
 NameNode::NameNode (NameNode *parent, std::string name, Ptr<Object> object)
-  : m_parent (parent), m_name (name), m_object (object)
+  : m_parent (parent), m_name (name), m_object (object), m_tid (object->GetInstanceTypeId ())
 {
   NS_LOG_FUNCTION (this << parent << name << object);
 }
@@ -282,6 +286,7 @@ NamesPriv::NamesPriv ()
   m_root.m_parent = 0;
   m_root.m_name = "Names";
   m_root.m_object = 0;
+  m_root.m_tid = TypeId ();
 }
 
 NamesPriv::~NamesPriv ()
@@ -310,6 +315,7 @@ NamesPriv::Clear (void)
   m_root.m_parent = 0;
   m_root.m_name = "Names";
   m_root.m_object = 0;
+  m_root.m_tid = TypeId ();
   m_root.m_nameMap.clear ();
 }
 
@@ -645,13 +651,13 @@ NamesPriv::Find (std::string path)
           std::map<std::string, NameNode *>::iterator i = node->m_nameMap.find (remaining);
           if (i == node->m_nameMap.end ())
             {
-              NS_LOG_LOGIC ("Name does not exist in name map");
+              NS_LOG_LOGIC ("Name " << remaining << " does not exist in name map");
               return 0;
             }
           else
             {
-              NS_LOG_LOGIC ("Name parsed, found object");
-              return i->second->m_object;
+              NS_LOG_LOGIC ("Name " << remaining << " parsed, found object");
+              return i->second->m_object->GetObject<Object> (i->second->m_tid);
             }
         }
       else
@@ -666,14 +672,14 @@ NamesPriv::Find (std::string path)
           std::map<std::string, NameNode *>::iterator i = node->m_nameMap.find (segment);
           if (i == node->m_nameMap.end ())
             {
-              NS_LOG_LOGIC ("Name does not exist in name map");
+              NS_LOG_LOGIC ("Name " << segment << " does not exist in name map");
               return 0;
             }
           else
             {
               node = i->second;
               remaining = remaining.substr (offset + 1);
-              NS_LOG_LOGIC ("Intermediate segment parsed");
+              NS_LOG_LOGIC ("Intermediate segment " << segment << " parsed");
               continue;
             }
         }
@@ -726,7 +732,7 @@ NamesPriv::Find (Ptr<Object> context, std::string name)
   else
     {
       NS_LOG_LOGIC ("Name exists in name map");
-      return i->second->m_object;
+      return i->second->m_object->GetObject <Object> (i->second->m_tid);
     }
 }
 

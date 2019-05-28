@@ -481,7 +481,7 @@ Object::GetObject (TypeId tid) const
   Ptr<Object> found = DoGetObject (tid);
   if (found != 0)
     {
-      return Ptr<T> (static_cast<T *> (PeekPointer (found)));
+      return Ptr<T> (dynamic_cast<T *> (PeekPointer (found)));
     }
   return 0;
 }

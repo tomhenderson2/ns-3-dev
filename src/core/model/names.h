@@ -458,7 +458,7 @@ Names::Find (std::string path)
   Ptr<Object> obj = FindInternal (path);
   if (obj)
     {
-      return obj->GetObject<T> ();
+      return obj->GetObject<T> (obj->GetInstanceTypeId ());
     }
   else
     {
@@ -474,7 +474,7 @@ Names::Find (std::string path, std::string name)
   Ptr<Object> obj = FindInternal (path, name);
   if (obj)
     {
-      return obj->GetObject<T> ();
+      return obj->GetObject<T> (obj->GetInstanceTypeId ());
     }
   else
     {
@@ -490,7 +490,7 @@ Names::Find (Ptr<Object> context, std::string name)
   Ptr<Object> obj = FindInternal (context, name);
   if (obj)
     {
-      return obj->GetObject<T> ();
+      return obj->GetObject<T> (obj->GetInstanceTypeId ());
     }
   else
     {
