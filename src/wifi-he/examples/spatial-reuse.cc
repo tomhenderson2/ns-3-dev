@@ -2831,7 +2831,7 @@ main (int argc, char *argv[])
   Config::Connect ("/NodeList/*/DeviceList/*/Phy/MonitorSnifferRx", MakeCallback (&MonitorSniffRx));
   Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxBegin", MakeCallback (&PacketTx));
   Config::Connect ("/NodeList/*/ApplicationList/*/$ns3::UdpServer/RxWithAddresses", MakeCallback (&PacketRx));
-  Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/ObssPdAlgorithm/Reset", MakeCallback (&PhyReset));
+  Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/$ns3::ObssPdAlgorithm/Reset", MakeCallback (&PhyReset));
 
   if (performTgaxTimingChecks)
     {
