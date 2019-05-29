@@ -70,8 +70,8 @@ d-r-nBss-n-uplink-downlink
 For example, scenario 80-30-02-05-0003-0000 means that the
 networks are separated by d=80m, with STAs dropped into each network
 within a radius of r=30m, and there are nBss=2 networks each with
-n=5 STAs with a total uplink traffic load of 3 Mbps from the STAs towards
-the AP and a downlink load of 0 Mbps from the AP towards the STAs.
+n=5 STAs with a total uplink traffic load of 3 Mbit/s from the STAs towards
+the AP and a downlink load of 0 Mbit/s from the AP towards the STAs.
 
 The behaviors of the network can be evaluated by varying these 
 parameters and measuring the resulting network performance.
@@ -87,9 +87,9 @@ by varying the parameters as follows:
 
 * n - 5, 10, or 20 STAs
 
-* uplink - 1, 2, 3, 4, 5, or 6 Mbps
+* uplink - 1, 2, 3, 4, 5, or 6 Mbit/s
 
-* downlink - 0 Mbps
+* downlink - 0 Mbit/s
 
 Remarks
 =======
@@ -117,7 +117,7 @@ Performance evaluation of the simulations can be evaluated in terms
 of metrics, such as:
 
 throughput - the amount of packets successfully received at the 
-target destinations, measured in Mbps. Throughput is calculated over
+target destinations, measured in Mbit/s. Throughput is calculated over
 the period of time specified by the spatial-reuse script parameter
 --duration. The counting of successfully received packets starts
 after the network reaches a steady state, and after the ADDBA 
@@ -126,18 +126,18 @@ exchanges across all links have been successfully estalished.
 Throughput is a common term used in network performance evaluations. 
 However, throughput alone does not completely capture the effects of
 spatial reuse features. For example, if networks A and B both 
-give a throughput of 2 Mbps, this alone does not reflect the number
+give a throughput of 2 Mbit/s, this alone does not reflect the number
 and location of nodes within each network. Thus, a metric of density
 complementary to throughput helps to describe the network performance.
 
 We consider further two additional metrics:
 
 1. Area capacity - throughput divided by the area within which the
-nodes of the network have been placed, measured in Mbps / m^2.
+nodes of the network have been placed, measured in Mbit/s / m^2.
 
 2. Area spectrum efficiency - throughput per Hertz divide by the area within
 which the nodes of the network have been placed, measured in 
-Mbps / Hz / m^2.
+Mbit/s / Hz / m^2.
 
 Airtime utilization will also be plotted for parametric studies.
 
@@ -197,7 +197,7 @@ The throughput as offered load is increased is shown below for AP1 (network A).
 Figure :ref:`throughput-80-30-02-20-ap1` illustrates the throughput for AP1.
 
 It is observed that the network reaches a throughput saturation of approximately
-4.5 Mbps.
+4.5 Mbit/s.
 
 Throughput (AP2 only)
 #####################
@@ -214,7 +214,7 @@ The throughput as offered load is increased is shown below for AP2 (network B).
 Figure :ref:`throughput-80-30-02-20-ap2` illustrates the throughput for AP2.
 
 It is observed that the network reaches a throughput saturation of approximately
-4.5 Mbps.
+4.5 Mbit/s.
 
 Throughput (Both AP1 and AP2 on a single plot)
 ##############################################
@@ -232,7 +232,7 @@ Figure :ref:`throughput-80-30-02-20-both` illustrates the throughput for AP1 and
 
 By combining system throuput for both networks onto a single plot, it is easiler to observe
 that the both networks perform similary and reach a throughput saturation of approximately
-4.5 Mbps.
+4.5 Mbit/s.
 
 Area Capacity (Both AP1 and AP2 on the same plot)
 #################################################
@@ -320,7 +320,7 @@ The throughput as offered load is increased is shown below for both networks.
 Figure :ref:`throughput-20-10-02-05-both` illustrates the throughput for AP1 and AP2.
 
 It is observed that the networks reach a throughput saturation of approximately
-2.8 Mbps. This is a much lower throughput than in the earlier example where
+4 Mbit/s. This is a much lower throughput than in the earlier example where
 the APs were at a greater separation distance (80m vs. 20m), even though the number
 of STAs in each network was also greater (20 vs. 5). In effect, the closer proximity
 of the nodes and the overlap of the networks degrades communications effectiveness,
@@ -587,15 +587,15 @@ in which several different classes of traffic are described. Instead, an
 approach is used that allows the mix of uplink and downlink traffic and the
 packet sizes to be specified.
 
-The total offered load of the entire system is specified in Mbps. This total
+The total offered load of the entire system is specified in Mbit/s. This total
 load is then allocated into uplink and downlink portions. For example, assuming
-a total offfered load of 5.0 Mbps with an allocation of 90% uplink and 10% downlink,
-then the uplink traffic is 5.0 x 90% = 4.5 Mbps and the downlink traffic is 
-5.0 x 10% = 0.5 Mbps.
+a total offfered load of 5.0 Mbit/s with an allocation of 90% uplink and 10% downlink,
+then the uplink traffic is 5.0 x 90% = 4.5 Mbit/s and the downlink traffic is
+5.0 x 10% = 0.5 Mbit/s.
 
 The total load is allocated per node. For example, if the total uplink traffic
-is 4.5 Mbps and there are 10 STAs, then the traffic flow per link is 4.5 Mbps / 10 
-= 0.45 Mbps per uplink.
+is 4.5 Mbit/s and there are 10 STAs, then the traffic flow per link is 4.5 Mbit/s / 10
+= 0.45 Mbit/s per uplink.
 
 Separate payload sizes (i.e., application layer packet lengths) are specified for
 the uplink payload and the downlink payload sizes. These payload sizes and the 
@@ -617,8 +617,8 @@ Parameters are fixed as described above, with the exception of the number of
 STAs.
 
 The total offered load for each BSS is a balanced load, with the same load
-for each BSS. The offered load is increased from 1 Mbps to 6 Mbps, 
-in steps of 1 Mbps.
+for each BSS. The offered load is increased from 1 Mbit/s to 6 Mbit/s,
+in steps of 1 Mbit/s.
 
 The traffic mix is 90% uplink and 10% dowblink, with a uplink 
 payload size of 1500 bytes, and an downlink payload size of 300 bytes.
@@ -705,17 +705,17 @@ Figure :ref:`throughput-study1` illustrates the average upstream system throughp
 
 It is observed that the average upstream system throughput increases as offered load increases.
 Furthermore, upstream system throughput decreases at higher load as the number of STAs, n, per BSS increases.
-Note that the saturation point is not reached yet at 12 Mbps.
+Note that the saturation point is not reached yet at 12 Mbit/s.
 
 Distribution of Node Contributions to Downlink Throughput
 #########################################################
 
 Total throughput of the system is divided into uplink and downlink portions.
 The downlink portions (from the AP to the STAs) are further divided equally
-among the STAs. For example, for a total system throughput target of 2 Mbps
-per BSS that is divided into 90% uplink and 10% downlink, then 2 Mbps x 0.1 = 0.2 Mbps
+among the STAs. For example, for a total system throughput target of 2 Mbit/s
+per BSS that is divided into 90% uplink and 10% downlink, then 2 Mbit/s x 0.1 = 0.2 Mbit/s
 is allocated to each STA in downlink traffic. If there are 5 STAs in the BSS, then the AP 
-attemps to deliver 0.2 Mbps / 5 = 0.04 Mbps from the AP to each of the 5 STAs.
+attemps to deliver 0.2 Mbit/s / 5 = 0.04 Mbit/s from the AP to each of the 5 STAs.
 However, when saturated, the packet performance measure of each STA, in terms of actual downlink 
 throughput, may vary from one STA to another. 
 
@@ -774,7 +774,7 @@ Noise and Signal Distributions
 ##############################
 
 The ECDF of the signal level received at the AP of the BSS1 is
-shown below, for the scenario of n=20 nodes, and offered load of 2 Mbps.
+shown below, for the scenario of n=20 nodes, and offered load of 2 Mbit/s.
 
 .. _study1-20-ap1-signal:
 
@@ -786,7 +786,7 @@ shown below, for the scenario of n=20 nodes, and offered load of 2 Mbps.
 Figure :ref:`study1-20-ap1-signal` illustrates the ECDF of the signal levels received for BSS1 with n=20 STAs per BSS..
 
 The ECDF of the noise level at the AP of the BSS1 is
-shown below, for the scenario of n=20 nodes, and offered load of 2 Mbps.
+shown below, for the scenario of n=20 nodes, and offered load of 2 Mbit/s.
 
 .. _study1-20-ap1-noise:
 
