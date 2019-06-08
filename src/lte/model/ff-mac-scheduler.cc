@@ -61,6 +61,10 @@ FfMacScheduler::GetTypeId (void)
                    MakeEnumAccessor (&FfMacScheduler::m_ulCqiFilter),
                    MakeEnumChecker (FfMacScheduler::SRS_UL_CQI, "SRS_UL_CQI",
                                     FfMacScheduler::PUSCH_UL_CQI, "PUSCH_UL_CQI"))
+    .AddTraceSource ("RxWidebandCqi",
+                     "CQI reception by the scheduler.",
+                     MakeTraceSourceAccessor (&FfMacScheduler::m_rxWidebandCqi),
+                     "ns3::FfMacScheduler::WidebandCqiTracedCallback")
     ;
   return tid;
 }

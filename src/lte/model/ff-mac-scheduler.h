@@ -23,6 +23,7 @@
 #define FF_MAC_SCHEDULER_H
 
 #include <ns3/object.h>
+#include <ns3/traced-value.h>
 
 
 namespace ns3 {
@@ -83,6 +84,15 @@ public:
   static TypeId GetTypeId (void);
 
   /**
+   * TracedCallback signature for
+   *
+   * \param [in] rnti RNTI.
+   * \param [in] cqi The cqi
+   */
+  typedef void (* WidebandCqiTracedCallback)
+    (uint16_t rnti, uint8_t cqi);
+
+  /**
    * set the user part of the FfMacCschedSap that this Scheduler will
    * interact with. Normally this part of the SAP is exported by the MAC.
    *
@@ -130,6 +140,10 @@ public:
 protected:
     
   UlCqiFilter_t m_ulCqiFilter; ///< UL CQI filter
+  /**
+   * Trace for the CQI reception
+   */
+  TracedCallback<uint16_t, uint8_t> m_rxWidebandCqi;
 
 };
 
