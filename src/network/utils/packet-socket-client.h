@@ -43,8 +43,10 @@ class Packet;
  * what concerns the underlying NetDevice and the Address scheme.
  * It is meant to be used in ns-3 tests.
  *
- * The application will send `MaxPackets' packets, one every `Interval'
- * time. Packet size (`PacketSize') can be configured.
+ * If the attribute 'OnDemand' is set to false, the application will
+ * send `MaxPackets' packets, one every `Interval' time. If the attribute
+ * 'OnDemand' is set to true, packets are only sent when the user calls
+ * the Send () method.  Packet size (`PacketSize') can be configured.
  * Provides a "Tx" Traced Callback (transmitted packets, source address).
  *
  * Note: packets larger than the NetDevice MTU will not be sent.
@@ -74,6 +76,11 @@ public:
    */
   uint8_t GetPriority (void) const;
 
+  /**
+   * \brief Send a packet without scheduling another packet.
+   */
+  void Send (void);
+
 protected:
   virtual void DoDispose (void);
 
@@ -89,9 +96,9 @@ private:
   void SetPriority (uint8_t priority);
 
   /**
-   * \brief Send a packet
+   * \brief Send a packet and schedule next send event.
    */
-  void Send (void);
+  void SendAndSchedule (void);
 
   uint32_t m_maxPackets; //!< Maximum number of packets the application will send
   Time m_interval;       //!< Packet inter-send time
@@ -103,6 +110,7 @@ private:
   PacketSocketAddress m_peerAddress; //!< Remote peer address
   bool m_peerAddressSet; //!< Sanity check
   EventId m_sendEvent;   //!< Event to send the next packet
+  bool m_onDemand;       //!< Whether to send on-demand
 
   /// Traced Callback: sent packets, source address.
   TracedCallback<Ptr<const Packet>, const Address &> m_txTrace;
