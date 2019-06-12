@@ -1,0 +1,9 @@
+## -*- Mode: python; py-indent-offset: 4; indent-tabs-mode: nil; coding: utf-8; -*-
+
+def build(bld):
+    if not bld.env['ENABLE_EXAMPLES']:
+        return;
+
+    obj = bld.create_ns3_program('lte-tcp-x2-handover',
+        ['core', 'mobility', 'network', 'internet', 'applications', 'lte', 'point-to-point'])
+    obj.source = 'lte-tcp-x2-handover.cc'
