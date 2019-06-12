@@ -52,7 +52,7 @@ main (int argc, char *argv[])
   bool disableDl = false;
   bool disableUl = false;
   bool disablePl = false;
-  bool printPoition = false;
+  bool printPosition = false;
 
   // Command line arguments
   CommandLine cmd;
@@ -65,7 +65,7 @@ main (int argc, char *argv[])
   cmd.AddValue ("disableDl", "Disable downlink data flows", disableDl);
   cmd.AddValue ("disableUl", "Disable uplink data flows", disableUl);
   cmd.AddValue ("disablePl", "Disable data flows between peer UEs", disablePl);
-  cmd.AddValue ("printPosition", "Flag to print the positions of the eNB and UE nodes", printPoition);
+  cmd.AddValue ("printPosition", "Flag to print the positions of the eNB and UE nodes", printPosition);
   cmd.Parse (argc, argv);
 
   ConfigStore inputConfig;
@@ -235,7 +235,7 @@ main (int argc, char *argv[])
   serverApps.Start (MilliSeconds (500));
   clientApps.Start (MilliSeconds (500));
 
-  if (printPoition)
+  if (printPosition)
     {
       for (uint32_t i = 0; i < enbNodes.GetN (); i++)
         {
