@@ -41,25 +41,31 @@ NS_LOG_COMPONENT_DEFINE ("LenaSimpleEpc");
 int
 main (int argc, char *argv[])
 {
+  LogComponentEnable ("LenaSimpleEpc", LOG_LEVEL_ALL);
+
   uint16_t numNodePairs = 2;
   Time simTime = MilliSeconds (1100);
-  double distance = 60.0;
+  double interEnbDistance = 60.0;
+  double ueDistance = 10.0;
   Time interPacketInterval = MilliSeconds (100);
   bool useCa = false;
   bool disableDl = false;
   bool disableUl = false;
   bool disablePl = false;
+  bool printPosition = false;
 
   // Command line arguments
   CommandLine cmd;
   cmd.AddValue ("numNodePairs", "Number of eNodeBs + UE pairs", numNodePairs);
   cmd.AddValue ("simTime", "Total duration of the simulation", simTime);
-  cmd.AddValue ("distance", "Distance between eNBs [m]", distance);
+  cmd.AddValue ("interEnbDistance", "Distance between eNBs [m]", interEnbDistance);
+  cmd.AddValue ("ueDistance", "Distance between a UE and a eNB [m]", ueDistance);
   cmd.AddValue ("interPacketInterval", "Inter packet interval", interPacketInterval);
   cmd.AddValue ("useCa", "Whether to use carrier aggregation.", useCa);
   cmd.AddValue ("disableDl", "Disable downlink data flows", disableDl);
   cmd.AddValue ("disableUl", "Disable uplink data flows", disableUl);
   cmd.AddValue ("disablePl", "Disable data flows between peer UEs", disablePl);
+  cmd.AddValue ("printPosition", "Flag to print the positions of the eNB and UE nodes", printPosition);
   cmd.Parse (argc, argv);
 
   ConfigStore inputConfig;
@@ -75,10 +81,34 @@ main (int argc, char *argv[])
      Config::SetDefault ("ns3::LteHelper::EnbComponentCarrierManager", StringValue ("ns3::RrComponentCarrierManager"));
    }
 
+  //Trace files prefix
+  std::string traceFilePrefix = "lena-simple-epc";
+
+  //Add trace file prefix to the LTE stats file name
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename", StringValue (traceFilePrefix + ".DlRlcStats.txt"));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename", StringValue (traceFilePrefix + ".UlRlcStats.txt"));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlPdcpOutputFilename", StringValue (traceFilePrefix + ".DlPdcpStats.txt"));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlPdcpOutputFilename", StringValue (traceFilePrefix + ".UlPdcpStats.txt"));
+  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename", StringValue (traceFilePrefix + ".DlMacStats.txt"));
+  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename", StringValue (traceFilePrefix + ".UlMacStats.txt"));
+  Config::SetDefault ("ns3::PhyTxStatsCalculator::DlTxOutputFilename", StringValue (traceFilePrefix + ".DlTxPhyStats.txt"));
+  Config::SetDefault ("ns3::PhyTxStatsCalculator::UlTxOutputFilename", StringValue (traceFilePrefix + ".UlTxPhyStats.txt"));
+  Config::SetDefault ("ns3::PhyRxStatsCalculator::DlRxOutputFilename", StringValue (traceFilePrefix + ".DlRxPhyStats.txt"));
+  Config::SetDefault ("ns3::PhyRxStatsCalculator::UlRxOutputFilename", StringValue (traceFilePrefix + ".UlRxPhyStats.txt"));
+  Config::SetDefault ("ns3::PhyStatsCalculator::DlRsrpSinrFilename", StringValue (traceFilePrefix + ".DlRsrpSinrStats.txt"));
+  Config::SetDefault ("ns3::PhyStatsCalculator::UlSinrFilename", StringValue (traceFilePrefix + ".UlSinrStats.txt"));
+  Config::SetDefault ("ns3::PhyStatsCalculator::UlInterferenceFilename", StringValue (traceFilePrefix + ".UlInterferenceStats.txt"));
+
+  NS_LOG_INFO ("1. Create an LteHelper object");
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
+
+  NS_LOG_INFO ("2. Create a PointToPointEpcHelper object");
   Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
+
+  NS_LOG_INFO ("3. Tell the LTE helper that the EPC will be used");
   lteHelper->SetEpcHelper (epcHelper);
 
+  NS_LOG_INFO ("4. Connect PGW to a remote host");
   Ptr<Node> pgw = epcHelper->GetPgwNode ();
 
    // Create a single RemoteHost
@@ -104,41 +134,50 @@ main (int argc, char *argv[])
   Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
+  NS_LOG_INFO ("5. Create Nodes: eNodeB and UE");
   NodeContainer ueNodes;
   NodeContainer enbNodes;
   enbNodes.Create (numNodePairs);
   ueNodes.Create (numNodePairs);
 
-  // Install Mobility Model
-  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  for (uint16_t i = 0; i < numNodePairs; i++)
-    {
-      positionAlloc->Add (Vector (distance * i, 0, 0));
-    }
+  NS_LOG_INFO ("6. Install Mobility Model");
   MobilityHelper mobility;
   mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
-  mobility.SetPositionAllocator(positionAlloc);
+  Ptr<ListPositionAllocator> positionAllocEnb = CreateObject<ListPositionAllocator> ();
+  for (uint16_t i = 0; i < numNodePairs; i++)
+    {
+      positionAllocEnb->Add (Vector (interEnbDistance * i, 0, 30));
+    }
+  mobility.SetPositionAllocator(positionAllocEnb);
   mobility.Install(enbNodes);
+
+  Ptr<ListPositionAllocator> positionAllocUe = CreateObject<ListPositionAllocator> ();
+  for (uint16_t i = 0; i < numNodePairs; i++)
+    {
+      double xCoordinateEnb = enbNodes.Get (i)->GetObject<MobilityModel> ()->GetPosition ().x;
+      positionAllocUe->Add (Vector (xCoordinateEnb + ueDistance, 0, 1.5));
+    }
+  mobility.SetPositionAllocator(positionAllocUe);
   mobility.Install(ueNodes);
 
-  // Install LTE Devices to the nodes
+  NS_LOG_INFO ("7. Create Devices and install them in the Nodes (eNB and UE)");
   NetDeviceContainer enbLteDevs = lteHelper->InstallEnbDevice (enbNodes);
   NetDeviceContainer ueLteDevs = lteHelper->InstallUeDevice (ueNodes);
 
-  // Install the IP stack on the UEs
+  NS_LOG_INFO ("8. Install the IP stack on the UEs");
   internet.Install (ueNodes);
+
+  NS_LOG_INFO ("9. Assign IP address to UEs and set the default gateway for the UEs");
   Ipv4InterfaceContainer ueIpIface;
   ueIpIface = epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueLteDevs));
-  // Assign IP address to UEs, and install applications
   for (uint32_t u = 0; u < ueNodes.GetN (); ++u)
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
-      // Set the default gateway for the UE
       Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
-  // Attach one UE per eNodeB
+  NS_LOG_INFO ("10. Attach one UE per eNodeB");
   for (uint16_t i = 0; i < numNodePairs; i++)
     {
       lteHelper->Attach (ueLteDevs.Get(i), enbLteDevs.Get(i));
@@ -146,7 +185,7 @@ main (int argc, char *argv[])
     }
 
 
-  // Install and start applications on UEs and remote host
+  NS_LOG_INFO ("11. Install and start applications on UEs and remote host");
   uint16_t dlPort = 1100;
   uint16_t ulPort = 2000;
   uint16_t otherPort = 3000;
@@ -160,6 +199,7 @@ main (int argc, char *argv[])
           serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u)));
 
           UdpClientHelper dlClient (ueIpIface.GetAddress (u), dlPort);
+          dlClient.SetAttribute ("PacketSize", UintegerValue (1024));
           dlClient.SetAttribute ("Interval", TimeValue (interPacketInterval));
           dlClient.SetAttribute ("MaxPackets", UintegerValue (1000000));
           clientApps.Add (dlClient.Install (remoteHost));
@@ -172,6 +212,7 @@ main (int argc, char *argv[])
           serverApps.Add (ulPacketSinkHelper.Install (remoteHost));
 
           UdpClientHelper ulClient (remoteHostAddr, ulPort);
+          ulClient.SetAttribute ("PacketSize", UintegerValue (1024));
           ulClient.SetAttribute ("Interval", TimeValue (interPacketInterval));
           ulClient.SetAttribute ("MaxPackets", UintegerValue (1000000));
           clientApps.Add (ulClient.Install (ueNodes.Get(u)));
@@ -184,6 +225,7 @@ main (int argc, char *argv[])
           serverApps.Add (packetSinkHelper.Install (ueNodes.Get (u)));
 
           UdpClientHelper client (ueIpIface.GetAddress (u), otherPort);
+          client.SetAttribute ("PacketSize", UintegerValue (1024));
           client.SetAttribute ("Interval", TimeValue (interPacketInterval));
           client.SetAttribute ("MaxPackets", UintegerValue (1000000));
           clientApps.Add (client.Install (ueNodes.Get ((u + 1) % numNodePairs)));
@@ -192,6 +234,26 @@ main (int argc, char *argv[])
 
   serverApps.Start (MilliSeconds (500));
   clientApps.Start (MilliSeconds (500));
+
+  if (printPosition)
+    {
+      for (uint32_t i = 0; i < enbNodes.GetN (); i++)
+        {
+          double xCoordinate = enbNodes.Get (i)->GetObject<MobilityModel> ()->GetPosition ().x;
+          double yCoordinate = enbNodes.Get (i)->GetObject<MobilityModel> ()->GetPosition ().y;
+          double zCoordinate = enbNodes.Get (i)->GetObject<MobilityModel> ()->GetPosition ().z;
+          NS_LOG_INFO ("eNB with node id = [" << enbNodes.Get (i)->GetId () << "]" << " at " << xCoordinate << "," << yCoordinate << "," << zCoordinate);
+        }
+
+      for (uint32_t i = 0; i < ueNodes.GetN (); i++)
+        {
+          double xCoordinate = ueNodes.Get (i)->GetObject<MobilityModel> ()->GetPosition ().x;
+          double yCoordinate = ueNodes.Get (i)->GetObject<MobilityModel> ()->GetPosition ().y;
+          double zCoordinate = ueNodes.Get (i)->GetObject<MobilityModel> ()->GetPosition ().z;
+          NS_LOG_INFO ("UE with node id = [" << ueNodes.Get (i)->GetId () << "]" << " at " << xCoordinate << "," << yCoordinate << "," << zCoordinate);
+        }
+    }
+
   lteHelper->EnableTraces ();
   // Uncomment to enable PCAP tracing
   //p2ph.EnablePcapAll("lena-simple-epc");
