@@ -1,0 +1,96 @@
+diff --git a/contrib/training-2019/examples/mm1-queue.cc b/contrib/training-2019/examples/mm1-queue.cc
+index af07963..d4ca559 100644
+--- a/contrib/training-2019/examples/mm1-queue.cc
++++ b/contrib/training-2019/examples/mm1-queue.cc
+@@ -18,6 +18,7 @@
+ 
+ #include "ns3/core-module.h"
+ #include "ns3/network-module.h"
++#include <vector>
+ 
+ using namespace ns3;
+ 
+@@ -32,6 +33,7 @@ public:
+   void SetGenerator (Ptr<ExponentialRandomVariable> var) { m_var = var; }
+   bool IsRunning (void) { return m_running;}
+   void Start (void);
++  Time GetEnqueueTime (uint64_t packetId);
+   
+ private:
+   void Generate (void);
+@@ -40,6 +42,7 @@ private:
+   uint32_t m_maxPackets {0};
+   uint32_t m_numPackets {0};
+   bool m_running {false};
++  std::vector<Time> m_enqueueLog;
+ };
+ 
+ void
+@@ -60,6 +63,9 @@ Enqueuer::Generate (void)
+     {
+       NS_LOG_DEBUG ("Generating a packet at time " << Simulator::Now ().GetSeconds ());
+       Ptr<Packet> p = Create<Packet> ();
++      NS_ABORT_MSG_UNLESS (p->GetUid () == m_enqueueLog.size (), "Queue size mismatch");
++      // Store simulation time for enqueue of a packet of a given ID
++      m_enqueueLog.push_back (Simulator::Now ());
+       m_queue->Enqueue (p);
+       Simulator::Schedule (Seconds (m_var->GetValue ()), &Enqueuer::Generate, this);
+       m_numPackets++;
+@@ -70,6 +76,12 @@ Enqueuer::Generate (void)
+     }
+ }
+ 
++Time
++Enqueuer::GetEnqueueTime (uint64_t index)
++{
++  return m_enqueueLog[index];
++}
++
+ class Dequeuer : public Object
+ {
+ public:
+@@ -77,11 +89,14 @@ public:
+   void SetGenerator (Ptr<ExponentialRandomVariable> var) { m_var = var; }
+   void SetEnqueuer (Ptr<Enqueuer> enqueuer) { m_enqueuer = enqueuer; }
+   void Start (void);
++  Time GetAverageTimeInSystem (void);
+ private:
+   void Consume (void);
+   Ptr<Queue<Packet> > m_queue;
+   Ptr<ExponentialRandomVariable> m_var;
+   Ptr<Enqueuer> m_enqueuer;
++  uint64_t m_numDequeued {0};
++  Time m_timeInSystem {Seconds (0)};
+ };
+ 
+ void
+@@ -99,6 +114,8 @@ Dequeuer::Consume (void)
+     {
+       NS_LOG_DEBUG ("Dequeue successful");
+       Simulator::Schedule (Seconds (m_var->GetValue ()), &Dequeuer::Consume, this);
++      m_timeInSystem += (Simulator::Now () - m_enqueuer->GetEnqueueTime (p->GetUid ()));
++      m_numDequeued++;
+     }
+   else
+     {
+@@ -115,6 +132,12 @@ Dequeuer::Consume (void)
+     }
+ }
+ 
++Time
++Dequeuer::GetAverageTimeInSystem (void)
++{
++  return (m_timeInSystem / m_numDequeued);
++}
++
+ class QueueTracer
+ {
+ public:
+@@ -214,6 +237,7 @@ int main (int argc, char *argv[])
+     }
+ 
+   Simulator::Run ();
++  std::cout << deq->GetAverageTimeInSystem ().GetSeconds () << std::endl;
+   Simulator::Destroy ();
+ 
+   return 0;
