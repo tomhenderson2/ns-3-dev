@@ -7,3 +7,6 @@ def build(bld):
     obj = bld.create_ns3_program('lte-tcp-x2-handover',
         ['core', 'mobility', 'network', 'internet', 'applications', 'lte', 'point-to-point'])
     obj.source = 'lte-tcp-x2-handover.cc'
+
+    obj = bld.create_ns3_program('mm1-queue', ['core', 'network', 'stats'])
+    obj.source = 'mm1-queue.cc'
