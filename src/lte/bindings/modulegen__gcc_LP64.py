@@ -5477,10 +5477,6 @@ def register_Ns3GtpcIes_methods(root_module, cls):
     ## epc-gtpc-header.h (module 'lte'): ns3::GtpcIes::serializedSizePacketFilter [variable]
     cls.add_instance_attribute('serializedSizePacketFilter', 'uint32_t const', is_const=True)
     ## epc-gtpc-header.h (module 'lte'): uint32_t ns3::GtpcIes::GetSerializedSizeBearerTft(std::list<ns3::EpcTft::PacketFilter, std::allocator<ns3::EpcTft::PacketFilter> > packetFilters) const [member function]
-    cls.add_method('GetSerializedSizeBearerTft', 
-                   'uint32_t', 
-                   [param('std::list< ns3::EpcTft::PacketFilter >', 'packetFilters')], 
-                   is_const=True)
     ## epc-gtpc-header.h (module 'lte'): ns3::GtpcIes::serializedSizeUliEcgi [variable]
     cls.add_instance_attribute('serializedSizeUliEcgi', 'uint32_t const', is_const=True)
     ## epc-gtpc-header.h (module 'lte'): ns3::GtpcIes::serializedSizeFteid [variable]
