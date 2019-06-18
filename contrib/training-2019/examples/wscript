@@ -10,3 +10,6 @@ def build(bld):
 
     obj = bld.create_ns3_program('mm1-queue', ['core', 'network', 'stats'])
     obj.source = 'mm1-queue.cc'
+
+    obj = bld.create_ns3_program('wifi-dcf', ['core', 'network', 'spectrum', 'wifi', 'propagation', 'mobility', 'applications', 'netanim'])
+    obj.source = 'wifi-dcf.cc'
