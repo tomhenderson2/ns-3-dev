@@ -67,6 +67,8 @@ int main (int argc, char *argv[])
   int mcs = -1; // -1 indicates an unset value
   double minExpectedThroughput = 0;
   double maxExpectedThroughput = 0;
+  int sgi = -1;
+  int channelWidth = -1;
 
   CommandLine cmd;
   cmd.AddValue ("distance", "Distance in meters between the station and the access point", distance);
@@ -74,6 +76,8 @@ int main (int argc, char *argv[])
   cmd.AddValue ("udp", "UDP if set to 1, TCP otherwise", udp);
   cmd.AddValue ("useRts", "Enable/disable RTS/CTS", useRts);
   cmd.AddValue ("mcs", "if set, limit testing to a specific MCS (0-9)", mcs);
+  cmd.AddValue ("sgi", "if set, limit testing to a specific GI", sgi);
+  cmd.AddValue ("channelWidth", "if set, limit testing to a specific channel width", channelWidth);
   cmd.AddValue ("minExpectedThroughput", "if set, simulation fails if the lowest throughput is below this value", minExpectedThroughput);
   cmd.AddValue ("maxExpectedThroughput", "if set, simulation fails if the highest throughput is above this value", maxExpectedThroughput);
   cmd.Parse (argc,argv);
@@ -96,18 +100,32 @@ int main (int argc, char *argv[])
       minMcs = mcs;
       maxMcs = mcs;
     }
+  int minSgi = 0;
+  int maxSgi = 1;
+  if (sgi >= 0)
+    {
+      minSgi = sgi;
+      maxSgi = sgi;
+    }
+  int minChannelWidth = 20;
+  int maxChannelWidth = 160;
+  if (channelWidth >= 0 && channelWidth <= 160)
+    {
+      minChannelWidth = channelWidth;
+      maxChannelWidth = channelWidth;
+    }
   for (int mcs = minMcs; mcs <= maxMcs; mcs++)
     {
       uint8_t index = 0;
       double previous = 0;
-      for (int channelWidth = 20; channelWidth <= 160; )
+      for (int channelWidth = minChannelWidth; channelWidth <= maxChannelWidth; )
         {
           if (mcs == 9 && channelWidth == 20)
             {
               channelWidth *= 2;
               continue;
             }
-          for (int sgi = 0; sgi < 2; sgi++)
+          for (int sgi = minSgi; sgi <= maxSgi; sgi++)
             {
               uint32_t payloadSize; //1500 byte IP packet
               if (udp)
@@ -127,6 +145,7 @@ int main (int argc, char *argv[])
 
               YansWifiChannelHelper channel = YansWifiChannelHelper::Default ();
               YansWifiPhyHelper phy = YansWifiPhyHelper::Default ();
+              phy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11_RADIO);
               phy.SetChannel (channel.Create ());
 
               WifiHelper wifi;
@@ -225,6 +244,8 @@ int main (int argc, char *argv[])
                   clientApp.Start (Seconds (1.0));
                   clientApp.Stop (Seconds (simulationTime + 1));
                 }
+
+              phy.EnablePcap ("AP", apDevice);
 
               Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
 
