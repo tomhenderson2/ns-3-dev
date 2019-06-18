@@ -45,7 +45,7 @@ main (int argc, char *argv[])
 
   uint16_t numNodePairs = 2;
   Time simTime = MilliSeconds (1100);
-  double interEnbDistance = 60.0;
+  double interEnbDistance = 600.0;
   double ueDistance = 10.0;
   Time interPacketInterval = MilliSeconds (100);
   bool useCa = false;
