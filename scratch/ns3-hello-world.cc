@@ -36,7 +36,7 @@ int main (int argc, char *argv[])
     }
   else if (language == "Italian")
     {
-      phrase = "Ciao mundo";
+      phrase = "Ciao mondo";
     }
   else
     {
