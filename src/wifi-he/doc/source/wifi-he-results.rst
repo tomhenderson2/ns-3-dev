@@ -954,3 +954,76 @@ A separate line is plotted for each value of the number of STAs (e.g., n=5, n=10
    Average airtime utilization with OBSS_PD level -62 dBm for the Study 2 parametric study.
 
 Figure :ref:`airtime-utilization-study2a-62` illustrates the average airtime utilization with OBSS_PD level -62 dBm.
+
+
+Spatial-reuse and SNR affects
+#############################
+
+In this study, we’ve examined primarily the gains (or losses) in end user
+system throughput and related metrics such as air-time utilization and
+spectral efficiency. While these are key to evaluating overall
+performance, we also need to look at the Wi-Fi system design problem
+including necessary constraints such as per-link metrics. In WiFi, the
+minimum (or 10%-ile) and average (or 50%-ile) SNR are key constraints in
+maintaining STA connectivity and high per-user throughput accordingly.
+
+First, we will look at cell SNR distribution (CDF) without OBSS_PD (-82dBm)
+and with a small increase in the PD threshold (-77dBm) with both low
+(n=10) and high (n=40) STA density. These results are shown below for
+an offered load of 12Mb/s.
+
+.. _spatial-reuse-rx-sniff-study2-3464-10-10-12-1080.0-120.0--82dbm-ap1-snr:
+
+.. figure:: figures/spatial-reuse-rx-sniff-study2-3464-10-10-12-1080.0-120.0--82dbm-ap1-snr.*
+   :align: center
+
+   SNR distribution without OBSS_PD (-82dBm) for n=10.
+
+.. _spatial-reuse-rx-sniff-study2-3464-10-10-12-1080.0-120.0--77dbm-ap1-snr:
+
+.. figure:: figures/spatial-reuse-rx-sniff-study2-3464-10-10-12-1080.0-120.0--77dbm-ap1-snr.*
+   :align: center
+
+   SNR distribution with OBSS_PD (-77dBm) for n=10.
+
+Under low-loading (n=10) above, we can see that there is a small (~1dB)
+reduction in the cell-edge (10%-ile SNR) but a noticeable (~3dB)
+reduction in the average (50%-ile) SNR.
+
+.. _spatial-reuse-rx-sniff-study2-3464-10-10-12-1080.0-120.0--82dbm-ap1-snr:
+
+.. figure:: figures/spatial-reuse-rx-sniff-study2-3464-10-40-12-1080.0-120.0--82dbm-ap1-snr.*
+   :align: center
+
+   SNR distribution without OBSS_PD (-82dBm) for n=40.
+
+.. _spatial-reuse-rx-sniff-study2-3464-10-10-12-1080.0-120.0--77dbm-ap1-snr:
+
+.. figure:: figures/spatial-reuse-rx-sniff-study2-3464-10-40-12-1080.0-120.0--77dbm-ap1-snr.*
+   :align: center
+
+   SNR distribution with OBSS_PD (-77dBm) for n=40.
+
+Under high-loading (n=40) above, we can see that there also is a small
+(~1dB) reduction in the cell-edge (10%-ile SNR) but also a small (~1dB)
+reduction in the average (50%-ile) SNR. The largest difference is &gt; the
+80%-ile.
+
+Clearly, to make OBSS_PD worthwhile from an operator perspective, there
+must be some understanding of the trade-off. To illustrate this relative
+value we contrast the SNR degradation with the throughput gain below.
+
+============  =============  =============  ===============
+Density (n)   DL throughput  Edge SNR loss  Avg. SNR loss
+============  =============  =============  ===============
+10            10%            1dB            3dB
+40            3%             1dB            1dB
+============  =============  =============  ===============
+
+As we can see, to achieve a modest 10% improvement in throughput (n=10)
+we only yield 1dB cell-edge SNR. However, with higher density, we only
+achieve 3% better throughout for the same cell-edge degradation.
+
+In conclusion, a system designer must be careful in selecting the correct
+deployment density and OBSS_PD parameters to achieve the desired
+end-user satisfaction.
