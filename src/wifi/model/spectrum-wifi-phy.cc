@@ -28,12 +28,15 @@
 #include "ns3/boolean.h"
 #include "ns3/net-device.h"
 #include "ns3/node.h"
+#include "ns3/string.h"
 #include "spectrum-wifi-phy.h"
 #include "wifi-spectrum-signal-parameters.h"
 #include "wifi-spectrum-phy-interface.h"
 #include "wifi-utils.h"
 #include "wifi-ppdu.h"
 #include "wifi-psdu.h"
+#include "table-spectrum-propagation-loss.h"
+#include "ns3/eesm.h"
 
 namespace ns3 {
 
@@ -52,6 +55,10 @@ SpectrumWifiPhy::GetTypeId (void)
                    BooleanValue (false),
                    MakeBooleanAccessor (&SpectrumWifiPhy::m_disableWifiReception),
                    MakeBooleanChecker ())
+    .AddAttribute ("FastFadingChannelType", "Fast Fading channel type:(tgn-D) default: no fast fading",
+                   StringValue (""),
+                   MakeStringAccessor (&SpectrumWifiPhy::m_fastfading),
+                   MakeStringChecker ())
     .AddTraceSource ("SignalArrival",
                      "Signal arrival",
                      MakeTraceSourceAccessor (&SpectrumWifiPhy::m_signalCb),
@@ -242,6 +249,31 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
 
   NS_LOG_INFO ("Received Wi-Fi signal");
   Ptr<WifiPpdu> ppdu = Copy (wifiRxParams->ppdu);
+
+#ifdef NOTYET
+  // This evaluation should come later, after preamble detection or SIG field
+  // reception
+  // information to feed fastfading
+  if (!m_fastfading.empty() && GetNumberOfAntennas ()==1)
+    {
+      // LINK to system mapping for HT, VHT
+      if (txVector.GetMode ().GetModulationClass () == WIFI_MOD_CLASS_HT ||txVector.GetMode ().GetModulationClass () == WIFI_MOD_CLASS_VHT)
+        {
+           // Applying fast fading on the received signal, table based error model
+           TableSpectrumPropagationLossModel tb;
+           Ptr<SpectrumValue>received_spectrum = tb.CalRxSpectralDensity (&filteredSignal,txVector.GetMode ().GetModulationClass () ,m_fastfading, GetBandBandwidth () ,GetFrequency (),GetChannelWidth (), GetGuardBandwidth ());
+           // Get effective power from spectrum, currently use EESM
+           Ptr <EESM> eesm = CreateObject<EESM> ();
+           rxPowerW = eesm->GetEffectivePower (received_spectrum, GetChannelWidth (), GetGuardBandwidth (), txVector.GetMode ().GetMcsValue(),m_fastfading,GetStandard ());
+           rxPowerW = rxPowerW* DbToRatio (GetRxGain ());
+        }
+      else if (txVector.GetMode ().GetModulationClass () == WIFI_MOD_CLASS_HE)
+        {
+           NS_FATAL_ERROR ("HE not supported yet");
+        }
+
+    }
+#endif
   StartReceivePreamble (ppdu, rxPowerW);
 }
 

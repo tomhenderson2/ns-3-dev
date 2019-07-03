@@ -483,8 +483,187 @@ As a result, there are three error models:
 #. ``ns3::YansErrorRateModel``: is the legacy for OFDM modes and reuses
    ``ns3::DsssErrorRateModel`` for 802.11b modes. 
 
-Users should select either Nist or Yans models for OFDM (Nist is default), 
+The ``ns3::MatlabOfdmErrorRateModel`` is the new error model added for 802.11a/n/ac.
+Unlike above analytical error models based on error bounds, MatlabOfdmErrorRateModel loads
+pre-saved end to end link simulation results (PER vs SNR) for AWGN channel only. The error
+curves for analytical models are shown to diverge from link simulation results [reference TGN] for higher 
+MCS in Figure
+:ref:`error-model-comparison` This prompts to improve the wi-fi physical layer with actual 
+link simulation results. "MatlabOfdmErrorRateModel" provides a framework to use table error model
+extracted from end to end link simulations performed in reliable link simulators.
+
+.. _error-model-comparison:
+
+.. figure:: figures/error-model-comparison.*
+
+  *YANS and NIST error model comparision with TGN results.*
+
+Users should select either Nist or Yans or MatlabOFDM models for OFDM (Nist is default), 
 and Dsss will be used in either case for 802.11b.
+
+A new framework based on link-to-system mapping technique is added to include
+error models for fast fasting channels where each subcarrier experience different
+<<<<<<< HEAD
+fading and thus different SNR for each OFDM subcarrier. ns-3 object "TableSpectrumPropagationLossModel"
+loads a frequnecy domain channel realization of fast fading channel from CSV file of several 
+realizations and apply fast fading propagation loss to the transmit spectrum. EESM (Exponential Effective
+=======
+fading and thus different SNR for each OFDM subcarrier. ns-3 object "TablePropagationLossModel"
+loads a channel realization of fast fading channel from CSV file of several realizations
+and apply fast fading propagation loss to the transmit spectrum.EESM (Exponential Effective
+>>>>>>> 3de49eacbd6d3b91528e35e75fca9b964afa5a98
+SNR Mapping) technique is employed for link to system mapping where the ns-3 object "EESM" 
+takes in the received signal spectrum to calculate per subcarrier SNR and then processes it 
+to return an effective SNR. This effective SNR helps to determine performance of fading channel
+by using "MatlabOfdmErrorRateModel" for AWGN.
+
+MATLAB OFDM Error Model
+#######################
+
+
+The Matlab OFDM Error Model loads the  PER vs SNR data for all SISO MCS for 802.11a/n/ac from 
+files stored in the src/wifi/model/error-rate-model-data directory. The PER vs SNR table 
+data is stored in '.dat' file in which firstly the MCS number is indicated, then SNR and PER
+are specified as pair in next lines for that MCS as illustrated below
+
+| # MCS 0
+| -4.00000 1.00000
+| -3.80000 1.00000
+| -3.60000 1.00000
+| -3.40000 1.00000
+| -3.20000 1.00000
+| -3.00000 0.99012
+| -2.80000 0.99004
+| ...
+| 24.40000 0.00000
+| 24.60000 0.00000
+| 24.80000 0.00000
+| 25.00000 0.00000
+| # MCS 2
+| -4.00000 1.00000
+| -3.80000 1.00000
+| ...
+
+The name of the dat file follows the format: Error-"802.11 standard"-"Packet size".dat.
+For example, the file name of error table for 802.11a and packet size of 32 Bytes is
+Error-11a-32.dat while for 802.11ac and packet size of 1458 Bytes the file name is 
+Error-11ac-1458.dat and so on.
+
+Since it is infeasible to generate such look-up tables for all desired packet sizes,
+we adopt the recommendation of TGax [15] that proposed estimating PER for any desired 
+packet length by interpolating the results from two reference lengths: 32 (all lengths less 
+than 400) bytes and 1458 (all lengths greater than 400) bytes respectively. we thus have 2 tables each for 
+11a/n/ac standards.
+
+we provide error rate data tables for 802.11a (MCS 0 to 7), 11n (MCS 0 to 7) and 11ac (MCS 0 to 9), 
+which are currently the only tables and are set default. For obtaining these tables the methodology 
+laid out within the current IEEE 802.11 TGax effort is considered [15] for simulation. 
+These look up tables are generated using a very reliable and publicly available  commercial link 
+simulator (MATLAB WLAN System Toolbox) for each modulation and coding scheme. 
+The simulation scenario is set as per CC-59 [18]:
+
+<<<<<<< HEAD
+#. Ideal channel and Perfect channel estimation
+=======
+#. Ideal channel and Perfect channel estimation 
+>>>>>>> 3de49eacbd6d3b91528e35e75fca9b964afa5a98
+#. Perfect packet synchronization and detection
+#. Phase tracking, phase correction, phase noise, carrier frequency offset, power amplifier non linearity etc. are not considered.
+
+Several packets are simulated across the link to obtain PER, the number of packets needed to reliably
+estimate a PER value is computed using the consideration
+that ratio of the estimation error to the true value should be within 10% with probability 0.95. 
+For each SNR value (0.2 dB SNR resolution) simulations were run until either (a minimum value of) 400
+unsuccessfully decoded packets were observed or a total of 40,000 packets simulated. 
+The obtained results are very close to TGN curves as shown in  Figure
+:ref:`matlab-error-model-validation`
+
+
+.. _matlab-error-model-validation:
+
+.. figure:: figures/matlab-error-model-validation.*
+   :scale: 75%
+  
+   *Comparison of Matlab OFDM Error Model with TGN results.*
+
+
+The framework for Matlab OFDM Error Model facilitates the user to replace the default error rate
+data with their own error rate data in the given format. The framework checks the table
+while loading for monotonicity and would raise an error if it finds the PER data is not monotonically decreasing
+with increasing SNR.    
+
+
+EESM
+####
+
+The per-carrier channel varies under frequency selective channels unlike AWGN channel where all sub-carrier SNRs are equal and
+thus the PER is a function of all sub-carrier different SNRs. The complexity of representing PER as a function of SNRs grow 
+linearly with the number of subcarriers; link to system mapping thankfully provides a better way of representation by distilling
+all subcarrier SNRs into one effective SNR and with properly calibrating the mapping function, error rate model for AWGN provides accurate
+PER performance for the frequency selective channel.
+
+Several techniques have been proposed for link to system mapping and all of them can be written as below with different mapping functions:
+
+.. math::
+
+ SNR_{eff} =- \alpha_{1}\phi^{-1} \Bigg(\frac{1}{N}\sum\limits_{i=1}^{N}\phi\bigg(-\frac{\gamma_{i}}{\alpha_{2}}\bigg)\Bigg)
+
+where SNR_{eff} is effective SNR. φ :superscript:'-1' is inverse of the mapping function,
+N is number of data carriers , α1 and α2 are parameters to be selected. 
+These techniques thus translate sub carrier SNRs to effective SNR which is dependent on tuning parameters.
+
+Unfortunately, there is no clear consensus as to which method is preferred for which scenario. While [22] shows EESM performs
+better than RBIR for MIMO 2x2 configuration, from a report submitted to IEEE TGax,
+EESM (Exponential Effective SNR Mapping) and RBIR (Resource Block Information Rate) are shown to have similar accuracy in [19].
+Since EESM has one parameter and is easy to implement in comparison to RBIR with
+two parameters and a complex mapping function, EESM seems an appropriate choice for ns-3.
+
+EESM is derived based on Union-Chernoff bound on error probabilities [17].
+When all the frequency carriers are modulated using same MCS, EESM can be used 
+for SNR mapping. The mapping function φ is exponential and uses only one parameter
+β = α1 = α2. The EESM mapping is given by
+
+.. math::
+
+ SNR_{eff} = -\beta \ln\Bigg(\frac{1}{N}\sum\limits_{i=1}^{N}\exp\bigg(-\frac{\gamma_{i}}{\beta}\bigg)\Bigg)
+
+
+Following the method described in section 3.2, optimal tuning parameter is obtained for 
+both 20 and 40 MHz channel bandwidth for all MCS for SISO configuration.
+The EESM results were validated according to TGax evaluation
+methodology (see Step 3 for Box 0 in [15]). 
+
+.. _eesm-validation:
+
+.. figure:: figures/eesm-validation.*
+   :scale: 70%
+  
+   *Performance of EESM method for TGN Channel Model-D.*
+
+
+Figure below displays the results of the link simulator for 100 realizations and 1000 packets
+for 6 input SNRs per MCS for 20MHz channel model-D. The figure displays
+the close correspondence between actual PER observed in the link
+simulator (the discrete points) and the predicted PER that would
+have been calculated using EESM and effective SNR for the same
+realization (the solid curve labeled AWGN).
+
+<<<<<<< HEAD
+Each row in the channel file shall be one realization. for each realization, the subcarrier complex
+channel values are separated by comma. The path loss is addressed separately so these channel 
+realizations shall be normalized on average. In the current implemnetation of "TablePropagationLossModel", 
+realizations are picked sequentially one by one for every next packet. While the users have flexibity to 
+use desired fast fading channels by adding the new channel file and beta values for EESM. By default 1000
+realizations of channel model D and E are provided for 20 MHz (56 data + pilot carriers) and 40MHz (114
+ data + pilot carriers). The channel files look like: 
+
+|-0.15624+0.54479i,-0.31751+0.40685i,... ,0.25759+0.59702i,0.29825+0.66094i
+| 0.54261-0.50463i,0.56741-0.45856i,... ,0.62417-0.41425i,0.67584-0.39386i
+| 0.090568-0.55424i,0.14341-0.45728i,... ,0.23132-0.21853i,0.28365-0.11797i
+| ...
+
+=======
+>>>>>>> 3de49eacbd6d3b91528e35e75fca9b964afa5a98
 
 SpectrumWifiPhy
 ###############

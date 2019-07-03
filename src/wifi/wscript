@@ -12,8 +12,11 @@ def build(bld):
         'model/wifi-phy-state-helper.cc',
         'model/error-rate-model.cc',
         'model/yans-error-rate-model.cc',
+        'model/matlab-ofdm-error-rate-model.cc',
         'model/nist-error-rate-model.cc',
         'model/dsss-error-rate-model.cc',
+        'model/table-spectrum-propagation-loss.cc',
+        'model/eesm.cc',
         'model/interference-helper.cc',
         'model/yans-wifi-phy.cc',
         'model/yans-wifi-channel.cc',
@@ -122,6 +125,7 @@ def build(bld):
         'test/wifi-phy-thresholds-test.cc',
         'test/wifi-phy-reception-test.cc',
         'test/inter-bss-test-suite.cc',
+        'test/matlab-ofdm-error-rate-test.cc',
         ]
 
     # Tests encapsulating example programs should be listed here
@@ -170,8 +174,11 @@ def build(bld):
         'model/supported-rates.h',
         'model/error-rate-model.h',
         'model/yans-error-rate-model.h',
+        'model/matlab-ofdm-error-rate-model.h',
         'model/nist-error-rate-model.h',
         'model/dsss-error-rate-model.h',
+        'model/table-spectrum-propagation-loss.h',
+        'model/eesm.h',
         'model/wifi-mac-queue.h',
         'model/txop.h',
         'model/wifi-phy-header.h',

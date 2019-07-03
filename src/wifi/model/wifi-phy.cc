@@ -443,9 +443,16 @@ WifiPhy::DoInitialize (void)
   if (m_frequencyChannelNumberInitialized == true)
     {
       NS_LOG_DEBUG ("Frequency already initialized");
-      return;
     }
-  InitializeFrequencyChannelNumber ();
+    else
+    {
+      InitializeFrequencyChannelNumber ();
+    }
+  if (m_interference.GetErrorRateModel ())
+    {
+      NS_LOG_DEBUG ("Initializing error model");
+      m_interference.GetErrorRateModel ()->Initialize ();    
+    }
 }
 
 Ptr<WifiPhyStateHelper>
