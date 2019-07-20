@@ -146,4 +146,10 @@ QueueDiscItem::Hash (uint32_t perturbation) const
   return 0;
 }
 
+bool
+QueueDiscItem::IsL4S (void)
+{
+  return false;
+}
+
 } // namespace ns3
