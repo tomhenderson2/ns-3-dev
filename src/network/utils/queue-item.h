@@ -226,6 +226,13 @@ public:
    */
   virtual uint32_t Hash (uint32_t perturbation = 0) const;
 
+  /**
+   * \brief Checks if the packet is of L4S traffic when DualQ AQM Framework is used
+   *
+   * \return true if the packet is of L4S traffic, false otherwise
+   */
+  virtual bool IsL4S (void);
+
 private:
   /**
    * \brief Default constructor
