@@ -438,11 +438,13 @@ PiSquareQueueDisc::CheckConfig (void)
       Ptr<InternalQueue> queue = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("Mode", EnumValue (m_mode));
       if (m_mode == QUEUE_DISC_MODE_PACKETS)
         {
-          queue->SetMaxPackets (m_queueLimit);
+          QueueSize queueSize (PACKETS, m_queueLimit);
+          queue->SetMaxSize (queueSize);
         }
       else
         {
-          queue->SetMaxBytes (m_queueLimit);
+          QueueSize queueSize (BYTES, m_queueLimit);
+          queue->SetMaxSize (queueSize);
         }
       AddInternalQueue (queue);
     }
@@ -453,15 +455,14 @@ PiSquareQueueDisc::CheckConfig (void)
       return false;
     }
 
-  if ((GetInternalQueue (0)->GetMode () == QueueBase::QUEUE_MODE_PACKETS && m_mode == QUEUE_DISC_MODE_BYTES) ||
-      (GetInternalQueue (0)->GetMode () == QueueBase::QUEUE_MODE_BYTES && m_mode == QUEUE_DISC_MODE_PACKETS))
+  if ((GetInternalQueue (0)->GetMaxSize ().GetUnit () == PACKETS && m_mode == QUEUE_DISC_MODE_BYTES)
+      || (GetInternalQueue (0)->GetMaxSize ().GetUnit () == BYTES && m_mode == QUEUE_DISC_MODE_PACKETS))
      {
        NS_LOG_ERROR ("The mode of the provided queue does not match the mode set on the PiSquareQueueDisc");
        return false;
      }
 
-  if ((m_mode ==  QUEUE_DISC_MODE_PACKETS && GetInternalQueue (0)->GetMaxPackets () < m_queueLimit)
-      || (m_mode ==  QUEUE_DISC_MODE_BYTES && GetInternalQueue (0)->GetMaxBytes () < m_queueLimit))
+  if (GetInternalQueue (0)->GetMaxSize ().GetValue () < m_queueLimit)
     {
       NS_LOG_ERROR ("The size of the internal queue is less than the queue disc limit");
       return false;
