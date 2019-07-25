@@ -79,9 +79,19 @@ TcpDctcpCodePointsTest::TcpDctcpCodePointsTest (uint8_t testCase, const std::str
 void
 TcpDctcpCodePointsTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
 {
-  if (who == SENDER && (m_testCase == 1 || m_testCase == 2))
+  NS_LOG_FUNCTION (this << p << h << who);
+  if (who == SENDER)
     {
       m_senderSent++;
+      NS_LOG_DEBUG ("Sender sent " << m_senderSent << "; testCase " << +m_testCase);
+    }
+  else
+    {
+      m_receiverSent++;
+      NS_LOG_DEBUG ("Receiver sent " << m_receiverSent << "; testCase " << +m_testCase);
+    }
+  if (who == SENDER && (m_testCase == 1 || m_testCase == 2))
+    {
       SocketIpTosTag ipTosTag;
       p->PeekPacketTag (ipTosTag);
       if (m_testCase == 1)
@@ -109,7 +119,6 @@ TcpDctcpCodePointsTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socke
     }
   else if (who == RECEIVER && (m_testCase == 1 || m_testCase == 2))
     {
-      m_receiverSent++;
       SocketIpTosTag ipTosTag;
       p->PeekPacketTag (ipTosTag);
       if (m_testCase == 1)
@@ -141,9 +150,18 @@ TcpDctcpCodePointsTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socke
 void
 TcpDctcpCodePointsTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
 {
-  if (who == SENDER && m_testCase == 3)
+  NS_LOG_FUNCTION (this << p << h << who);
+  if (who == SENDER)
     {
       m_senderReceived++;
+      NS_LOG_DEBUG ("Sender received " << m_senderReceived << "; testCase " << +m_testCase);
+    }
+  else
+    {
+      NS_LOG_DEBUG ("Receiver; testCase " << +m_testCase);
+    }
+  if (who == SENDER && m_testCase == 3)
+    {
       if (m_senderReceived == 2 && m_testCase == 3)
         {
           NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ECE), 0, "The flag ECE should be set in TCP header of the packet sent by the receiver when it receives a packet with CE bit set in IP header");
@@ -224,6 +242,7 @@ TcpDctcpCongestedRouter::GetTypeId (void)
 void
 TcpDctcpCongestedRouter::ReTxTimeout ()
 {
+  NS_LOG_FUNCTION (this);
   TcpSocketBase::ReTxTimeout ();
 }
 
@@ -460,6 +479,7 @@ TcpDctcpCongestedRouter::Fork (void)
 Ptr<TcpSocketMsgBase>
 TcpDctcpCodePointsTest::CreateSenderSocket (Ptr<Node> node)
 {
+  NS_LOG_FUNCTION (this << node->GetId ());
   if (m_testCase == 2)
     {
       return TcpGeneralTest::CreateSenderSocket (node);
@@ -482,6 +502,7 @@ TcpDctcpCodePointsTest::CreateSenderSocket (Ptr<Node> node)
 Ptr<TcpSocketMsgBase>
 TcpDctcpCodePointsTest::CreateReceiverSocket (Ptr<Node> node)
 {
+  NS_LOG_FUNCTION (this << node->GetId ());
   if (m_testCase == 2)
     {
       return TcpGeneralTest::CreateReceiverSocket (node);
@@ -550,6 +571,7 @@ TcpDctcpToNewReno::TcpDctcpToNewReno (uint32_t cWnd, uint32_t segmentSize, uint3
 void
 TcpDctcpToNewReno::DoRun ()
 {
+  NS_LOG_FUNCTION (this);
   Simulator::Schedule (Seconds (0.0), &TcpDctcpToNewReno::ExecuteTest, this);
   Simulator::Run ();
   Simulator::Destroy ();
@@ -558,6 +580,7 @@ TcpDctcpToNewReno::DoRun ()
 void
 TcpDctcpToNewReno::ExecuteTest ()
 {
+  NS_LOG_FUNCTION (this);
   m_state = CreateObject <TcpSocketState> ();
   m_state->m_cWnd = m_cWnd;
   m_state->m_ssThresh = m_ssThresh;
@@ -634,6 +657,7 @@ TcpDctcpDecrementTest::TcpDctcpDecrementTest (uint32_t cWnd, uint32_t segmentSiz
 void
 TcpDctcpDecrementTest::DoRun ()
 {
+  NS_LOG_FUNCTION (this);
   Simulator::Schedule (Seconds (0.0), &TcpDctcpDecrementTest::ExecuteTest, this);
   Simulator::Run ();
   Simulator::Destroy ();
@@ -642,6 +666,7 @@ TcpDctcpDecrementTest::DoRun ()
 void
 TcpDctcpDecrementTest::ExecuteTest (void)
 {
+  NS_LOG_FUNCTION (this);
   m_state = CreateObject <TcpSocketState> ();
   m_state->m_cWnd = m_cWnd;
   m_state->m_segmentSize = m_segmentSize;
