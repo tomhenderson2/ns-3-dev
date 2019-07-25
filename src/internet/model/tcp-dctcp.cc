@@ -80,6 +80,10 @@ TcpDctcp::TcpDctcp (const TcpDctcp& sock)
   NS_LOG_FUNCTION (this);
   m_delayedAckReserved = (sock.m_delayedAckReserved);
   m_ceState = (sock.m_ceState);
+  m_ackedBytesEcn = 0;
+  m_ackedBytesTotal = 0;
+  m_priorRcvNxtFlag = false;
+  m_nextSeqFlag = false;
 }
 
 TcpDctcp::~TcpDctcp (void)
