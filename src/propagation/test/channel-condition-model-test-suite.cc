@@ -486,6 +486,9 @@ BuildingsChannelConditionModelTestCase::DoRun (void)
   Ptr<BuildingsChannelConditionModel> condModel = CreateObject<BuildingsChannelConditionModel> ();
 
   Ptr<Building> building = Create<Building> ();
+  building->SetNRoomsX (1);
+  building->SetNRoomsY (1);
+  building->SetNFloors (1);
   building->SetBoundaries (Box (0.0, 10.0, 0.0, 10.0, 0.0, 5.0));
 
   BuildingsHelper::Install (nodes);
