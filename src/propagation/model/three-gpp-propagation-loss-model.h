@@ -66,7 +66,7 @@ public:
    * \brief Returns the associated channel condition model
    * \return the channel condition model
    */
-  Ptr<ChannelConditionModel> GetChannelConditionModel ();
+  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
 
   /**
    * \brief Copy constructor
@@ -184,7 +184,7 @@ public:
    * \brief Returns the associated channel condition model
    * \return the channel condition model
    */
-  Ptr<ChannelConditionModel> GetChannelConditionModel ();
+  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
 
   /**
    * \brief Copy constructor
@@ -290,7 +290,7 @@ public:
    * \brief Returns the associated channel condition model
    * \return the channel condition model
    */
-  Ptr<ChannelConditionModel> GetChannelConditionModel ();
+  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
 
   /**
    * \brief Copy constructor
@@ -396,7 +396,7 @@ public:
    * \brief Returns the associated channel condition model
    * \return the channel condition model
    */
-  Ptr<ChannelConditionModel> GetChannelConditionModel ();
+  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
 
   /**
    * \brief Copy constructor

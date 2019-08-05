@@ -86,7 +86,7 @@ ThreeGppRmaPropagationLossModel::SetChannelConditionModel (Ptr<ChannelConditionM
 }
 
 Ptr<ChannelConditionModel>
-ThreeGppRmaPropagationLossModel::GetChannelConditionModel ()
+ThreeGppRmaPropagationLossModel::GetChannelConditionModel () const
 {
   NS_LOG_FUNCTION (this);
   return m_channelConditionModel;
@@ -356,7 +356,7 @@ ThreeGppUmaPropagationLossModel::SetChannelConditionModel (Ptr<ChannelConditionM
 }
 
 Ptr<ChannelConditionModel>
-ThreeGppUmaPropagationLossModel::GetChannelConditionModel ()
+ThreeGppUmaPropagationLossModel::GetChannelConditionModel () const
 {
   NS_LOG_FUNCTION (this);
   return m_channelConditionModel;
@@ -549,7 +549,7 @@ ThreeGppUmiStreetCanyonPropagationLossModel::SetChannelConditionModel (Ptr<Chann
 }
 
 Ptr<ChannelConditionModel>
-ThreeGppUmiStreetCanyonPropagationLossModel::GetChannelConditionModel ()
+ThreeGppUmiStreetCanyonPropagationLossModel::GetChannelConditionModel () const
 {
   NS_LOG_FUNCTION (this);
   return m_channelConditionModel;
@@ -732,7 +732,7 @@ ThreeGppIndoorOfficePropagationLossModel::SetChannelConditionModel (Ptr<ChannelC
 }
 
 Ptr<ChannelConditionModel>
-ThreeGppIndoorOfficePropagationLossModel::GetChannelConditionModel ()
+ThreeGppIndoorOfficePropagationLossModel::GetChannelConditionModel () const
 {
   NS_LOG_FUNCTION (this);
   return m_channelConditionModel;
