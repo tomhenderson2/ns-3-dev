@@ -88,9 +88,9 @@ private:
    * Computes the received power by applying the pathloss model described in
    * 3GPP TR 38.901 for the RMa scenario
    *
-   * \param tx power in dBm
-   * \param tx mobility model
-   * \param rx mobility model
+   * \param txPowerDbm tx power in dBm
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return the rx power in dBm
    */
   virtual double DoCalcRxPower (double txPowerDbm,
@@ -111,6 +111,8 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return pathloss value
    */
   double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
@@ -118,6 +120,8 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is obstructed
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return pathloss value
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
@@ -125,8 +129,8 @@ private:
   /**
    * \brief Sets the BS height. If the nodes' heights are not within the
    * validity range, the default values are used
-   * \param height of the first node
-   * \param height of the second node
+   * \param za height of the first node in meters
+   * \param zb height of the second node in meters
    * \return the BS height
    */
   double GetBsHeight (double za, double zb) const;
@@ -134,16 +138,16 @@ private:
   /**
    * \brief Sets the UT height. If the nodes' heights are not within the
    * validity range, the default values are used
-   * \param height of the first node
-   * \param height of the second node
+   * \param za height of the first node in meters
+   * \param zb height of the second node in meters
    * \return the UT height
    */
   double GetUtHeight (double za, double zb) const;
 
   Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< operating frequency
-  double m_h; //!< average building height
-  double m_w; //!< average street width
+  double m_frequency; //!< operating frequency in Hz
+  double m_h; //!< average building height in meters
+  double m_w; //!< average street width in meters
   bool m_shadowingEnabled; //!< enable/disable shadowing
   Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
 };
@@ -205,9 +209,9 @@ private:
    * Computes the received power by applying the pathloss model described in
    * 3GPP TR 38.901 for the UMa scenario
    *
-   * \param tx power in dBm
-   * \param tx mobility model
-   * \param rx mobility model
+   * \param txPowerDbm tx power in dBm
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return the rx power in dBm
    */
   virtual double DoCalcRxPower (double txPowerDbm,
@@ -228,6 +232,8 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return pathloss value
    */
   double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
@@ -235,21 +241,23 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is obstructed. The Optional NLOS PL formula is used.
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return pathloss value
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
   /**
    * \brief Computes the breakpoint distance
-   * \param height of the tx node
-   * \param height of the rx node
-   * \param 2D distance between the two nodes
-   * \return the breakpoint distance
+   * \param hA height of the tx node in meters
+   * \param hB height of the rx node in meters
+   * \param distance2D distance between the two nodes in meters
+   * \return the breakpoint distance in meters
    */
   double GetBpDistance (double hA, double hB, double distance2D) const;
 
   Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< opèrating frequency
+  double m_frequency; //!< operating frequency in Hz
   bool m_shadowingEnabled; //!< enable/disable shadowing
   Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
 };
@@ -311,9 +319,9 @@ private:
    * Computes the received power by applying the pathloss model described in
    * 3GPP TR 38.901 for the UMi-Street Canyon scenario
    *
-   * \param tx power in dBm
-   * \param tx mobility model
-   * \param rx mobility model
+   * \param txPowerDbm tx power in dBm
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return the rx power in dBm
    */
   virtual double DoCalcRxPower (double txPowerDbm,
@@ -334,6 +342,8 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return pathloss value
    */
   double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
@@ -341,21 +351,23 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is obstructed. The Optional NLOS PL formula is used.
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return pathloss value
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
   /**
    * \brief Computes the breakpoint distance
-   * \param height of the TX node
-   * \param height of the RX node
-   * \param 2D distance between the two nodes
-   * \return the breakpoint distance
+   * \param hA height of the tx node in meters
+   * \param hB height of the rx node in meters
+   * \param distance2D distance between the two nodes in meters
+   * \return the breakpoint distance in meters
    */
   double GetBpDistance (double hA, double hB, double distance2D) const;
 
   Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< opèrating frequency
+  double m_frequency; //!< operating frequency in Hz
   bool m_shadowingEnabled; //!< enable/disable shadowing
   Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
 };
@@ -417,9 +429,9 @@ private:
    * Computes the received power by applying the pathloss model described in
    * 3GPP TR 38.901 for the Indoor Office scenario
    *
-   * \param tx power in dBm
-   * \param tx mobility model
-   * \param rx mobility model
+   * \param txPowerDbm tx power in dBm
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return the rx power in dBm
    */
   virtual double DoCalcRxPower (double txPowerDbm,
@@ -440,6 +452,8 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return pathloss value
    */
   double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
@@ -447,12 +461,14 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is obstructed
+   * \param a tx mobility model
+   * \param b rx mobility model
    * \return pathloss value
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
   Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< opèrating frequency
+  double m_frequency; //!< operating frequency in Hz
   bool m_shadowingEnabled; //!< enable/disable shadowing
   Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
 };
