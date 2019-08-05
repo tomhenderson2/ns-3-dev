@@ -101,6 +101,7 @@ ThreeGppRmaPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   // check if the model is initialized
   NS_ASSERT_MSG (m_frequency != 0.0, "First set the centre frequency");
+  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 7.0e9, "Frequency should be between 0.5 and 7 GHz");
 
   // retrieve the channel condition
   NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
@@ -394,6 +395,7 @@ ThreeGppUmaPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   // check if the model is initialized
   NS_ASSERT_MSG (m_frequency != 0.0, "First set the centre frequency");
+  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 100.0e9, "Frequency should be between 0.5 and 100 GHz");
 
   // retrieve the channel condition
   NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
@@ -578,6 +580,7 @@ ThreeGppUmiStreetCanyonPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   // check if the model is initialized
   NS_ASSERT_MSG (m_frequency != 0.0, "First set the centre frequency");
+  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 100.0e9, "Frequency should be between 0.5 and 100 GHz");
 
   // retrieve the channel condition
   NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
@@ -747,6 +750,7 @@ ThreeGppIndoorOfficePropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   // check if the model is initialized
   NS_ASSERT_MSG (m_frequency != 0.0, "First set the centre frequency");
+  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 100.0e9, "Frequency should be between 0.5 and 100 GHz");
 
   // retrieve the channel condition
   NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
