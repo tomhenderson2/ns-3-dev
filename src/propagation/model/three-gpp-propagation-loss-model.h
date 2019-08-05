@@ -144,6 +144,16 @@ private:
    */
   double GetUtHeight (double za, double zb) const;
 
+  /**
+   * \brief Computes the PL1 formula for the RMa scenario
+   * \param frequency the operating frequency in Hz
+   * \param distance3D the 3D distance between the tx and the rx nodes in meters
+   * \param h the average building height in meters
+   * \param h the average street width in meters
+   * \return result of the PL1 formula
+   */
+  static double Pl1 (double frequency, double distance3D, double h, double w);
+
   Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
   double m_frequency; //!< operating frequency in Hz
   double m_h; //!< average building height in meters

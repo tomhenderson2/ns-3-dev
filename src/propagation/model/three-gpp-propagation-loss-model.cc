@@ -155,7 +155,7 @@ ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   if (distance2D <= distanceBp)
     {
       // use PL1
-      loss = 20.0 * log10 (40.0 * M_PI * distance3D * m_frequency / 1e9 / 3.0) + std::min (0.03 * pow (m_h, 1.72), 10.0) * log10 (distance3D) - std::min (0.044 * pow (m_h, 1.72), 14.77) + 0.002 * log10 (m_h) * distance3D;
+      loss = Pl1 (m_frequency, distance3D, m_h, m_w);
 
       // add the shadow fading
       if (m_shadowingEnabled)
@@ -166,7 +166,7 @@ ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   else
     {
       // use PL2
-      loss = 20.0 * log10 (40.0 * M_PI * distanceBp * m_frequency / 1e9 / 3.0) + std::min (0.03 * pow (m_h, 1.72), 10.0) * log10 (distanceBp) - std::min (0.044 * pow (m_h, 1.72), 14.77) + 0.002 * log10 (m_h) * distanceBp + 40 * log10 (distance3D / distanceBp);
+      loss = Pl1 (m_frequency, distanceBp, m_h, m_w) + 40 * log10 (distance3D / distanceBp);
 
       // add the shadow fading
       if (m_shadowingEnabled)
@@ -300,6 +300,13 @@ ThreeGppRmaPropagationLossModel::GetUtHeight (double za, double zb) const
         }
     }
   return hUt;
+}
+
+double
+ThreeGppRmaPropagationLossModel::Pl1 (double frequency, double distance3D, double h, double w)
+{
+  double loss = 20.0 * log10 (40.0 * M_PI * distance3D * frequency / 1e9 / 3.0) + std::min (0.03 * pow (h, 1.72), 10.0) * log10 (distance3D) - std::min (0.044 * pow (h, 1.72), 14.77) + 0.002 * log10 (h) * distance3D;
+  return loss;
 }
 
 int64_t
