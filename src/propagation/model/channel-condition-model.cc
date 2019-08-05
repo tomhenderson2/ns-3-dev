@@ -521,7 +521,7 @@ BuildingsChannelConditionModel::GetChannelCondition (Ptr<MobilityModel> a,
     {
       // The outdoor case, determine LOS/NLOS
       // The channel condition should be NLOS if the line intersect one of the buildings, otherwise LOS
-      bool intersect = IsLineIntersectBuildings (a->GetPosition (), b->GetPosition ());
+      bool intersect = IsWithinLineOfSight (a->GetPosition (), b->GetPosition ());
       if (!intersect)
         {
           cond->SetLosCondition (ChannelCondition::LosConditionValue::LOS);
@@ -554,7 +554,7 @@ BuildingsChannelConditionModel::GetChannelCondition (Ptr<MobilityModel> a,
 }
 
 bool
-BuildingsChannelConditionModel::IsLineIntersectBuildings (Vector L1, Vector L2 ) const
+BuildingsChannelConditionModel::IsWithinLineOfSight (Vector L1, Vector L2 ) const
 {
   for (BuildingList::Iterator bit = BuildingList::Begin (); bit != BuildingList::End (); ++bit)
     {

@@ -466,7 +466,7 @@ private:
    * \param L2 position
    * \return true if there is a building in between L1 and L2, false otherwise
    */
-  bool IsLineIntersectBuildings (Vector L1, Vector L2) const;
+  bool IsWithinLineOfSight (Vector L1, Vector L2) const;
 };
 
 } // end ns3 namespace
