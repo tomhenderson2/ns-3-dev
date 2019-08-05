@@ -47,11 +47,11 @@ ThreeGppRmaPropagationLossModel::GetTypeId (void)
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_frequency),
                    MakeDoubleChecker<double> ())
-    .AddAttribute ("AvgBuildingHeight", "The average building height.",
+    .AddAttribute ("AvgBuildingHeight", "The average building height in meters.",
                    DoubleValue (5.0),
                    MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_h),
                    MakeDoubleChecker<double> (5.0, 50.0))
-    .AddAttribute ("AvgStreetWidth", "The average street width.",
+    .AddAttribute ("AvgStreetWidth", "The average street width in meters.",
                    DoubleValue (20.0),
                    MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_w),
                    MakeDoubleChecker<double> (5.0, 50.0))
