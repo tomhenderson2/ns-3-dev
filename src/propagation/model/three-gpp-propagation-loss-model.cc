@@ -127,6 +127,16 @@ ThreeGppPropagationLossModel::DoAssignStreams (int64_t stream)
   return 1;
 }
 
+double
+ThreeGppPropagationLossModel::Calculate2dDistance (Vector a, Vector b)
+{
+  double x = a.x - b.x;
+  double y = a.y - b.y;
+  double distance2D = sqrt (x * x + y * y);
+
+  return distance2D;
+}
+
 // ------------------------------------------------------------------------- //
 
 NS_OBJECT_ENSURE_REGISTERED (ThreeGppRmaPropagationLossModel);
@@ -169,9 +179,7 @@ ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   NS_ASSERT_MSG (m_frequency <= 7.0e9, "RMa scenario is valid for frequencies between 0.5 and 7 GHz");
 
   // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // compute the breakpoint distance (see 3GPP TR 38.901, Table 7.4.1-1, note 5)
   double distanceBp = 2.0 * M_PI * a->GetPosition ().z * b->GetPosition ().z * m_frequency / M_C;
@@ -224,9 +232,7 @@ ThreeGppRmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   NS_ASSERT_MSG (m_frequency <= 7.0e9, "RMa scenario is valid for frequencies between 0.5 and 7 GHz");
 
   // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // compute the 3D distance between a and b
   double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
@@ -401,9 +407,7 @@ ThreeGppUmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   NS_LOG_FUNCTION (this);
 
   // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // get the heights
   double hA = a->GetPosition ().z;
@@ -516,9 +520,7 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   NS_LOG_FUNCTION (this);
 
   // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // get the height of the nodes
   double hA = a->GetPosition ().z;
