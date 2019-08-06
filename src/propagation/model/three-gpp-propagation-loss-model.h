@@ -38,92 +38,92 @@ namespace ns3 {
 class ThreeGppPropagationLossModel : public PropagationLossModel
 {
 public:
- /**
-  * \brief Get the type ID.
-  * \return the object TypeId
-  */
- static TypeId GetTypeId (void);
+  /**
+   * \brief Get the type ID.
+   * \return the object TypeId
+   */
+  static TypeId GetTypeId (void);
 
- /**
-  * Constructor
-  */
- ThreeGppPropagationLossModel ();
+  /**
+   * Constructor
+   */
+  ThreeGppPropagationLossModel ();
 
- /**
-  * Destructor
-  */
- virtual ~ThreeGppPropagationLossModel () override;
+  /**
+   * Destructor
+   */
+  virtual ~ThreeGppPropagationLossModel () override;
 
- /**
-  * \brief Set the channel condition model used to determine the channel
-  * state (e.g., the LOS/NLOS condition)
-  * \param model pointer to the channel condition model
-  */
- void SetChannelConditionModel (Ptr<ChannelConditionModel> model);
+  /**
+   * \brief Set the channel condition model used to determine the channel
+   * state (e.g., the LOS/NLOS condition)
+   * \param model pointer to the channel condition model
+   */
+  void SetChannelConditionModel (Ptr<ChannelConditionModel> model);
 
- /**
-  * \brief Returns the associated channel condition model
-  * \return the channel condition model
-  */
- Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
+  /**
+   * \brief Returns the associated channel condition model
+   * \return the channel condition model
+   */
+  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
 
- /**
-  * \brief Copy constructor
-  *
-  * Defined and unimplemented to avoid misuse
-  */
- ThreeGppPropagationLossModel (const ThreeGppPropagationLossModel &) = delete;
+  /**
+   * \brief Copy constructor
+   *
+   * Defined and unimplemented to avoid misuse
+   */
+  ThreeGppPropagationLossModel (const ThreeGppPropagationLossModel &) = delete;
 
- /**
-  * \brief Copy constructor
-  *
-  * Defined and unimplemented to avoid misuse
-  * \returns
-  */
- ThreeGppPropagationLossModel & operator = (const ThreeGppPropagationLossModel &) = delete;
+  /**
+   * \brief Copy constructor
+   *
+   * Defined and unimplemented to avoid misuse
+   * \returns
+   */
+  ThreeGppPropagationLossModel & operator = (const ThreeGppPropagationLossModel &) = delete;
 
 private:
- /**
-  * Computes the received power by applying the pathloss model described in
-  * 3GPP TR 38.901
-  *
-  * \param txPowerDbm tx power in dBm
-  * \param a tx mobility model
-  * \param b rx mobility model
-  * \return the rx power in dBm
-  */
- virtual double DoCalcRxPower (double txPowerDbm,
-                               Ptr<MobilityModel> a,
-                               Ptr<MobilityModel> b) const override;
+  /**
+   * Computes the received power by applying the pathloss model described in
+   * 3GPP TR 38.901
+   *
+   * \param txPowerDbm tx power in dBm
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \return the rx power in dBm
+   */
+  virtual double DoCalcRxPower (double txPowerDbm,
+                                Ptr<MobilityModel> a,
+                                Ptr<MobilityModel> b) const override;
 
- /**
-  * If this  model uses objects of type RandomVariableStream,
-  * set the stream numbers to the integers starting with the offset
-  * 'stream'. Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream
-  * \return the number of stream indices assigned by this model
-  */
- virtual int64_t DoAssignStreams (int64_t stream) override;
+  /**
+   * If this  model uses objects of type RandomVariableStream,
+   * set the stream numbers to the integers starting with the offset
+   * 'stream'. Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream
+   * \return the number of stream indices assigned by this model
+   */
+  virtual int64_t DoAssignStreams (int64_t stream) override;
 
- /**
-  * \brief Computes the pathloss between a and b considering that the line of
-  * sight is not obstructed
-  * \param a tx mobility model
-  * \param b rx mobility model
-  * \return pathloss value
-  */
- virtual double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
+  /**
+   * \brief Computes the pathloss between a and b considering that the line of
+   * sight is not obstructed
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \return pathloss value
+   */
+  virtual double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
 
- /**
-  * \brief Computes the pathloss between a and b considering that the line of
-  * sight is obstructed
-  * \param a tx mobility model
-  * \param b rx mobility model
-  * \return pathloss value
-  */
- virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
+  /**
+   * \brief Computes the pathloss between a and b considering that the line of
+   * sight is obstructed
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \return pathloss value
+   */
+  virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
 
 
 protected:
@@ -135,10 +135,10 @@ protected:
   */
   static double Calculate2dDistance (Vector a, Vector b);
 
- Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
- double m_frequency; //!< operating frequency in Hz
- bool m_shadowingEnabled; //!< enable/disable shadowing
- Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
+  Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
+  double m_frequency; //!< operating frequency in Hz
+  bool m_shadowingEnabled; //!< enable/disable shadowing
+  Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
 };
 
 /**
