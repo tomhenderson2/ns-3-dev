@@ -34,35 +34,27 @@ static const double M_C = 3.0e8; // propagation velocity in free space
 
 // ------------------------------------------------------------------------- //
 
-NS_OBJECT_ENSURE_REGISTERED (ThreeGppRmaPropagationLossModel);
+NS_OBJECT_ENSURE_REGISTERED (ThreeGppPropagationLossModel);
 
 TypeId
-ThreeGppRmaPropagationLossModel::GetTypeId (void)
+ThreeGppPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ThreeGppRmaPropagationLossModel")
+  static TypeId tid = TypeId ("ns3::ThreeGppPropagationLossModel")
     .SetParent<PropagationLossModel> ()
     .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppRmaPropagationLossModel> ()
     .AddAttribute ("Frequency", "The centre frequency in Hz.",
                    DoubleValue (0.0),
-                   MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_frequency),
+                   MakeDoubleAccessor (&ThreeGppPropagationLossModel::m_frequency),
                    MakeDoubleChecker<double> ())
-    .AddAttribute ("AvgBuildingHeight", "The average building height in meters.",
-                   DoubleValue (5.0),
-                   MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_h),
-                   MakeDoubleChecker<double> (5.0, 50.0))
-    .AddAttribute ("AvgStreetWidth", "The average street width in meters.",
-                   DoubleValue (20.0),
-                   MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_w),
-                   MakeDoubleChecker<double> (5.0, 50.0))
     .AddAttribute ("ShadowingEnabled", "Enable/disable shadowing.",
                    BooleanValue (true),
-                   MakeBooleanAccessor (&ThreeGppRmaPropagationLossModel::m_shadowingEnabled),
+                   MakeBooleanAccessor (&ThreeGppPropagationLossModel::m_shadowingEnabled),
                    MakeBooleanChecker ())
   ;
   return tid;
 }
-ThreeGppRmaPropagationLossModel::ThreeGppRmaPropagationLossModel ()
+
+ThreeGppPropagationLossModel::ThreeGppPropagationLossModel ()
   : PropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
@@ -73,35 +65,35 @@ ThreeGppRmaPropagationLossModel::ThreeGppRmaPropagationLossModel ()
   m_normRandomVariable->SetAttribute ("Variance", DoubleValue (1));
 }
 
-ThreeGppRmaPropagationLossModel::~ThreeGppRmaPropagationLossModel ()
+ThreeGppPropagationLossModel::~ThreeGppPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-ThreeGppRmaPropagationLossModel::SetChannelConditionModel (Ptr<ChannelConditionModel> model)
+ThreeGppPropagationLossModel::SetChannelConditionModel (Ptr<ChannelConditionModel> model)
 {
   NS_LOG_FUNCTION (this);
   m_channelConditionModel = model;
 }
 
 Ptr<ChannelConditionModel>
-ThreeGppRmaPropagationLossModel::GetChannelConditionModel () const
+ThreeGppPropagationLossModel::GetChannelConditionModel () const
 {
   NS_LOG_FUNCTION (this);
   return m_channelConditionModel;
 }
 
 double
-ThreeGppRmaPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                                Ptr<MobilityModel> a,
-                                                Ptr<MobilityModel> b) const
+ThreeGppPropagationLossModel::DoCalcRxPower (double txPowerDbm,
+                                             Ptr<MobilityModel> a,
+                                             Ptr<MobilityModel> b) const
 {
   NS_LOG_FUNCTION (this);
 
   // check if the model is initialized
   NS_ASSERT_MSG (m_frequency != 0.0, "First set the centre frequency");
-  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 7.0e9, "Frequency should be between 0.5 and 7 GHz");
+  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 100.0e9, "Frequency should be between 0.5 and 100 GHz");
 
   // retrieve the channel condition
   NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
@@ -126,11 +118,55 @@ ThreeGppRmaPropagationLossModel::DoCalcRxPower (double txPowerDbm,
   return rxPow;
 }
 
+int64_t
+ThreeGppPropagationLossModel::DoAssignStreams (int64_t stream)
+{
+  NS_LOG_FUNCTION (this);
+
+  m_normRandomVariable->SetStream (stream);
+  return 1;
+}
+
+// ------------------------------------------------------------------------- //
+
+NS_OBJECT_ENSURE_REGISTERED (ThreeGppRmaPropagationLossModel);
+
+TypeId
+ThreeGppRmaPropagationLossModel::GetTypeId (void)
+{
+  static TypeId tid = TypeId ("ns3::ThreeGppRmaPropagationLossModel")
+    .SetParent<ThreeGppPropagationLossModel> ()
+    .SetGroupName ("Propagation")
+    .AddConstructor<ThreeGppRmaPropagationLossModel> ()
+    .AddAttribute ("AvgBuildingHeight", "The average building height in meters.",
+                   DoubleValue (5.0),
+                   MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_h),
+                   MakeDoubleChecker<double> (5.0, 50.0))
+    .AddAttribute ("AvgStreetWidth", "The average street width in meters.",
+                   DoubleValue (20.0),
+                   MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_w),
+                   MakeDoubleChecker<double> (5.0, 50.0))
+  ;
+  return tid;
+}
+
+ThreeGppRmaPropagationLossModel::ThreeGppRmaPropagationLossModel ()
+  : ThreeGppPropagationLossModel ()
+{
+  NS_LOG_FUNCTION (this);
+}
+
+ThreeGppRmaPropagationLossModel::~ThreeGppRmaPropagationLossModel ()
+{
+  NS_LOG_FUNCTION (this);
+}
+
 double
 ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
                                              Ptr<MobilityModel> b) const
 {
   NS_LOG_FUNCTION (this);
+  NS_ASSERT_MSG (m_frequency <= 7.0e9, "RMa scenario is valid for frequencies between 0.5 and 7 GHz");
 
   // compute the 2D distance between a and b
   double x = a->GetPosition ().x - b->GetPosition ().x;
@@ -185,6 +221,7 @@ ThreeGppRmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
                                               Ptr<MobilityModel> b) const
 {
   NS_LOG_FUNCTION (this);
+  NS_ASSERT_MSG (m_frequency <= 7.0e9, "RMa scenario is valid for frequencies between 0.5 and 7 GHz");
 
   // compute the 2D distance between a and b
   double x = a->GetPosition ().x - b->GetPosition ().x;
@@ -309,15 +346,6 @@ ThreeGppRmaPropagationLossModel::Pl1 (double frequency, double distance3D, doubl
   return loss;
 }
 
-int64_t
-ThreeGppRmaPropagationLossModel::DoAssignStreams (int64_t stream)
-{
-  NS_LOG_FUNCTION (this);
-
-  m_normRandomVariable->SetStream (stream);
-  return 1;
-}
-
 // ------------------------------------------------------------------------- //
 
 NS_OBJECT_ENSURE_REGISTERED (ThreeGppUmaPropagationLossModel);
@@ -326,48 +354,21 @@ TypeId
 ThreeGppUmaPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppUmaPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
+    .SetParent<ThreeGppPropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<ThreeGppUmaPropagationLossModel> ()
-    .AddAttribute ("Frequency", "The centre frequency in Hz.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&ThreeGppUmaPropagationLossModel::m_frequency),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ShadowingEnabled", "Enable/disable shadowing.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&ThreeGppUmaPropagationLossModel::m_shadowingEnabled),
-                   MakeBooleanChecker ())
   ;
   return tid;
 }
 ThreeGppUmaPropagationLossModel::ThreeGppUmaPropagationLossModel ()
-  : PropagationLossModel ()
+  : ThreeGppPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
-
-  // initialize the normal random variable
-  m_normRandomVariable = CreateObject<NormalRandomVariable> ();
-  m_normRandomVariable->SetAttribute ("Mean", DoubleValue (0));
-  m_normRandomVariable->SetAttribute ("Variance", DoubleValue (1));
 }
 
 ThreeGppUmaPropagationLossModel::~ThreeGppUmaPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
-}
-
-void
-ThreeGppUmaPropagationLossModel::SetChannelConditionModel (Ptr<ChannelConditionModel> model)
-{
-  NS_LOG_FUNCTION (this);
-  m_channelConditionModel = model;
-}
-
-Ptr<ChannelConditionModel>
-ThreeGppUmaPropagationLossModel::GetChannelConditionModel () const
-{
-  NS_LOG_FUNCTION (this);
-  return m_channelConditionModel;
 }
 
 double
@@ -391,40 +392,6 @@ ThreeGppUmaPropagationLossModel::GetBpDistance (double hA, double hB, double dis
   double distanceBp = 4 * (hA - hE) * (hB - hE) * m_frequency / M_C;
 
   return distanceBp;
-}
-
-double
-ThreeGppUmaPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                                Ptr<MobilityModel> a,
-                                                Ptr<MobilityModel> b) const
-{
-  NS_LOG_FUNCTION (this);
-
-  // check if the model is initialized
-  NS_ASSERT_MSG (m_frequency != 0.0, "First set the centre frequency");
-  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 100.0e9, "Frequency should be between 0.5 and 100 GHz");
-
-  // retrieve the channel condition
-  NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
-  Ptr<ChannelCondition> cond = m_channelConditionModel->GetChannelCondition (a, b);
-
-  double rxPow = txPowerDbm;
-  if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::LOS)
-    {
-      rxPow -= GetLossLos (a, b);
-      NS_LOG_DEBUG ("Channel codition is LOS, rxPower = " << rxPow);
-    }
-  else if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::NLOS)
-    {
-      rxPow -= GetLossNlos (a, b);
-      NS_LOG_DEBUG ("Channel codition is NLOS, rxPower = " << rxPow);
-    }
-  else
-    {
-      NS_FATAL_ERROR ("Unknown channel condition");
-    }
-
-  return rxPow;
 }
 
 double
@@ -503,15 +470,6 @@ ThreeGppUmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   return loss;
 }
 
-int64_t
-ThreeGppUmaPropagationLossModel::DoAssignStreams (int64_t stream)
-{
-  NS_LOG_FUNCTION (this);
-
-  m_normRandomVariable->SetStream (stream);
-  return 1;
-}
-
 // ------------------------------------------------------------------------- //
 
 NS_OBJECT_ENSURE_REGISTERED (ThreeGppUmiStreetCanyonPropagationLossModel);
@@ -520,48 +478,21 @@ TypeId
 ThreeGppUmiStreetCanyonPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppUmiStreetCanyonPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
+    .SetParent<ThreeGppPropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<ThreeGppUmiStreetCanyonPropagationLossModel> ()
-    .AddAttribute ("Frequency", "The centre frequency in Hz.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&ThreeGppUmiStreetCanyonPropagationLossModel::m_frequency),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ShadowingEnabled", "Enable/disable shadowing.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&ThreeGppUmiStreetCanyonPropagationLossModel::m_shadowingEnabled),
-                   MakeBooleanChecker ())
   ;
   return tid;
 }
 ThreeGppUmiStreetCanyonPropagationLossModel::ThreeGppUmiStreetCanyonPropagationLossModel ()
-  : PropagationLossModel ()
+  : ThreeGppPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
-
-  // initialize the normal random variable
-  m_normRandomVariable = CreateObject<NormalRandomVariable> ();
-  m_normRandomVariable->SetAttribute ("Mean", DoubleValue (0));
-  m_normRandomVariable->SetAttribute ("Variance", DoubleValue (1));
 }
 
 ThreeGppUmiStreetCanyonPropagationLossModel::~ThreeGppUmiStreetCanyonPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
-}
-
-void
-ThreeGppUmiStreetCanyonPropagationLossModel::SetChannelConditionModel (Ptr<ChannelConditionModel> model)
-{
-  NS_LOG_FUNCTION (this);
-  m_channelConditionModel = model;
-}
-
-Ptr<ChannelConditionModel>
-ThreeGppUmiStreetCanyonPropagationLossModel::GetChannelConditionModel () const
-{
-  NS_LOG_FUNCTION (this);
-  return m_channelConditionModel;
 }
 
 double
@@ -576,40 +507,6 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetBpDistance (double hA, double hB
   double distanceBp = 4 * (hA - hE) * (hB - hE) * m_frequency / M_C;
 
   return distanceBp;
-}
-
-double
-ThreeGppUmiStreetCanyonPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                                            Ptr<MobilityModel> a,
-                                                            Ptr<MobilityModel> b) const
-{
-  NS_LOG_FUNCTION (this);
-
-  // check if the model is initialized
-  NS_ASSERT_MSG (m_frequency != 0.0, "First set the centre frequency");
-  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 100.0e9, "Frequency should be between 0.5 and 100 GHz");
-
-  // retrieve the channel condition
-  NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
-  Ptr<ChannelCondition> cond = m_channelConditionModel->GetChannelCondition (a, b);
-
-  double rxPow = txPowerDbm;
-  if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::LOS)
-    {
-      rxPow -= GetLossLos (a, b);
-      NS_LOG_DEBUG ("Channel codition is LOS, rxPower = " << rxPow);
-    }
-  else if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::NLOS)
-    {
-      rxPow -= GetLossNlos (a, b);
-      NS_LOG_DEBUG ("Channel codition is NLOS, rxPower = " << rxPow);
-    }
-  else
-    {
-      NS_FATAL_ERROR ("Unknown channel condition");
-    }
-
-  return rxPow;
 }
 
 double
@@ -686,15 +583,6 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   return loss;
 }
 
-int64_t
-ThreeGppUmiStreetCanyonPropagationLossModel::DoAssignStreams (int64_t stream)
-{
-  NS_LOG_FUNCTION (this);
-
-  m_normRandomVariable->SetStream (stream);
-  return 1;
-}
-
 // ------------------------------------------------------------------------- //
 
 NS_OBJECT_ENSURE_REGISTERED (ThreeGppIndoorOfficePropagationLossModel);
@@ -703,83 +591,21 @@ TypeId
 ThreeGppIndoorOfficePropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppIndoorOfficePropagationLossModel")
-    .SetParent<PropagationLossModel> ()
+    .SetParent<ThreeGppPropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<ThreeGppIndoorOfficePropagationLossModel> ()
-    .AddAttribute ("Frequency", "The centre frequency in Hz.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&ThreeGppIndoorOfficePropagationLossModel::m_frequency),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ShadowingEnabled", "Enable/disable shadowing.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&ThreeGppIndoorOfficePropagationLossModel::m_shadowingEnabled),
-                   MakeBooleanChecker ())
   ;
   return tid;
 }
 ThreeGppIndoorOfficePropagationLossModel::ThreeGppIndoorOfficePropagationLossModel ()
-  : PropagationLossModel ()
+  : ThreeGppPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
-
-  // initialize the normal random variable
-  m_normRandomVariable = CreateObject<NormalRandomVariable> ();
-  m_normRandomVariable->SetAttribute ("Mean", DoubleValue (0));
-  m_normRandomVariable->SetAttribute ("Variance", DoubleValue (1));
-
 }
 
 ThreeGppIndoorOfficePropagationLossModel::~ThreeGppIndoorOfficePropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
-}
-
-void
-ThreeGppIndoorOfficePropagationLossModel::SetChannelConditionModel (Ptr<ChannelConditionModel> model)
-{
-  NS_LOG_FUNCTION (this);
-  m_channelConditionModel = model;
-}
-
-Ptr<ChannelConditionModel>
-ThreeGppIndoorOfficePropagationLossModel::GetChannelConditionModel () const
-{
-  NS_LOG_FUNCTION (this);
-  return m_channelConditionModel;
-}
-
-double
-ThreeGppIndoorOfficePropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                                         Ptr<MobilityModel> a,
-                                                         Ptr<MobilityModel> b) const
-{
-  NS_LOG_FUNCTION (this);
-
-  // check if the model is initialized
-  NS_ASSERT_MSG (m_frequency != 0.0, "First set the centre frequency");
-  NS_ASSERT_MSG (m_frequency >= 500.0e6 && m_frequency <= 100.0e9, "Frequency should be between 0.5 and 100 GHz");
-
-  // retrieve the channel condition
-  NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
-  Ptr<ChannelCondition> cond = m_channelConditionModel->GetChannelCondition (a, b);
-
-  double rxPow = txPowerDbm;
-  if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::LOS)
-    {
-      rxPow -= GetLossLos (a, b);
-      NS_LOG_DEBUG ("Channel codition is LOS, rxPower = " << rxPow);
-    }
-  else if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::NLOS)
-    {
-      rxPow -= GetLossNlos (a, b);
-      NS_LOG_DEBUG ("Channel codition is NLOS, rxPower = " << rxPow);
-    }
-  else
-    {
-      NS_FATAL_ERROR ("Unknown channel condition");
-    }
-
-  return rxPow;
 }
 
 double
@@ -837,15 +663,6 @@ ThreeGppIndoorOfficePropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
-}
-
-int64_t
-ThreeGppIndoorOfficePropagationLossModel::DoAssignStreams (int64_t stream)
-{
-  NS_LOG_FUNCTION (this);
-
-  m_normRandomVariable->SetStream (stream);
-  return 1;
 }
 
 } // namespace ns3

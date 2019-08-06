@@ -31,12 +31,115 @@ namespace ns3 {
  */
 
 /**
+* \ingroup propagation
+*
+* \brief Base class for the 3GPP propagation models
+*/
+class ThreeGppPropagationLossModel : public PropagationLossModel
+{
+public:
+ /**
+  * \brief Get the type ID.
+  * \return the object TypeId
+  */
+ static TypeId GetTypeId (void);
+
+ /**
+  * Constructor
+  */
+ ThreeGppPropagationLossModel ();
+
+ /**
+  * Destructor
+  */
+ virtual ~ThreeGppPropagationLossModel () override;
+
+ /**
+  * \brief Set the channel condition model used to determine the channel
+  * state (e.g., the LOS/NLOS condition)
+  * \param model pointer to the channel condition model
+  */
+ void SetChannelConditionModel (Ptr<ChannelConditionModel> model);
+
+ /**
+  * \brief Returns the associated channel condition model
+  * \return the channel condition model
+  */
+ Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
+
+ /**
+  * \brief Copy constructor
+  *
+  * Defined and unimplemented to avoid misuse
+  */
+ ThreeGppPropagationLossModel (const ThreeGppPropagationLossModel &) = delete;
+
+ /**
+  * \brief Copy constructor
+  *
+  * Defined and unimplemented to avoid misuse
+  * \returns
+  */
+ ThreeGppPropagationLossModel & operator = (const ThreeGppPropagationLossModel &) = delete;
+
+private:
+ /**
+  * Computes the received power by applying the pathloss model described in
+  * 3GPP TR 38.901
+  *
+  * \param txPowerDbm tx power in dBm
+  * \param a tx mobility model
+  * \param b rx mobility model
+  * \return the rx power in dBm
+  */
+ virtual double DoCalcRxPower (double txPowerDbm,
+                               Ptr<MobilityModel> a,
+                               Ptr<MobilityModel> b) const override;
+
+ /**
+  * If this  model uses objects of type RandomVariableStream,
+  * set the stream numbers to the integers starting with the offset
+  * 'stream'. Return the number of streams (possibly zero) that
+  * have been assigned.
+  *
+  * \param stream
+  * \return the number of stream indices assigned by this model
+  */
+ virtual int64_t DoAssignStreams (int64_t stream) override;
+
+ /**
+  * \brief Computes the pathloss between a and b considering that the line of
+  * sight is not obstructed
+  * \param a tx mobility model
+  * \param b rx mobility model
+  * \return pathloss value
+  */
+ virtual double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
+
+ /**
+  * \brief Computes the pathloss between a and b considering that the line of
+  * sight is obstructed
+  * \param a tx mobility model
+  * \param b rx mobility model
+  * \return pathloss value
+  */
+ virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
+
+protected:
+
+ Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
+ double m_frequency; //!< operating frequency in Hz
+ bool m_shadowingEnabled; //!< enable/disable shadowing
+ Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
+};
+
+/**
  * \ingroup propagation
  *
  * \brief Implements the pathloss model defined in 3GPP TR 38.901, Table 7.4.1-1
  * for the RMa scenario.
  */
-class ThreeGppRmaPropagationLossModel : public PropagationLossModel
+class ThreeGppRmaPropagationLossModel : public ThreeGppPropagationLossModel
 {
 public:
   /**
@@ -56,19 +159,6 @@ public:
   virtual ~ThreeGppRmaPropagationLossModel () override;
 
   /**
-   * \brief Set the channel condition model used to determine the channel
-   * state (e.g., the LOS/NLOS condition)
-   * \param model pointer to the channel condition model
-   */
-  void SetChannelConditionModel (Ptr<ChannelConditionModel> model);
-
-  /**
-   * \brief Returns the associated channel condition model
-   * \return the channel condition model
-   */
-  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
-
-  /**
    * \brief Copy constructor
    *
    * Defined and unimplemented to avoid misuse
@@ -85,37 +175,13 @@ public:
 
 private:
   /**
-   * Computes the received power by applying the pathloss model described in
-   * 3GPP TR 38.901 for the RMa scenario
-   *
-   * \param txPowerDbm tx power in dBm
-   * \param a tx mobility model
-   * \param b rx mobility model
-   * \return the rx power in dBm
-   */
-  virtual double DoCalcRxPower (double txPowerDbm,
-                                Ptr<MobilityModel> a,
-                                Ptr<MobilityModel> b) const override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t DoAssignStreams (int64_t stream) override;
-
-  /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
    * \param a tx mobility model
    * \param b rx mobility model
    * \return pathloss value
    */
-  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  virtual double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -124,7 +190,7 @@ private:
    * \param b rx mobility model
    * \return pathloss value
    */
-  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
    * \brief Sets the BS height. If the nodes' heights are not within the
@@ -154,12 +220,8 @@ private:
    */
   static double Pl1 (double frequency, double distance3D, double h, double w);
 
-  Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< operating frequency in Hz
   double m_h; //!< average building height in meters
   double m_w; //!< average street width in meters
-  bool m_shadowingEnabled; //!< enable/disable shadowing
-  Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
 };
 
 /**
@@ -168,7 +230,7 @@ private:
  * \brief Implements the pathloss model defined in 3GPP TR 38.901, Table 7.4.1-1
  * for the UMa scenario.
  */
-class ThreeGppUmaPropagationLossModel : public PropagationLossModel
+class ThreeGppUmaPropagationLossModel : public ThreeGppPropagationLossModel
 {
 public:
   /**
@@ -188,19 +250,6 @@ public:
   virtual ~ThreeGppUmaPropagationLossModel () override;
 
   /**
-   * \brief Set the channel condition model used to determine the channel
-   * state (e.g., the LOS/NLOS condition)
-   * \param model pointer to the channel condition model
-   */
-  void SetChannelConditionModel (Ptr<ChannelConditionModel> model);
-
-  /**
-   * \brief Returns the associated channel condition model
-   * \return the channel condition model
-   */
-  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
-
-  /**
    * \brief Copy constructor
    *
    * Defined and unimplemented to avoid misuse
@@ -215,29 +264,6 @@ public:
   ThreeGppUmaPropagationLossModel & operator = (const ThreeGppUmaPropagationLossModel &) = delete;
 
 private:
-  /**
-   * Computes the received power by applying the pathloss model described in
-   * 3GPP TR 38.901 for the UMa scenario
-   *
-   * \param txPowerDbm tx power in dBm
-   * \param a tx mobility model
-   * \param b rx mobility model
-   * \return the rx power in dBm
-   */
-  virtual double DoCalcRxPower (double txPowerDbm,
-                                Ptr<MobilityModel> a,
-                                Ptr<MobilityModel> b) const override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t DoAssignStreams (int64_t stream) override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -246,7 +272,7 @@ private:
    * \param b rx mobility model
    * \return pathloss value
    */
-  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -255,7 +281,7 @@ private:
    * \param b rx mobility model
    * \return pathloss value
    */
-  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
    * \brief Computes the breakpoint distance
@@ -265,11 +291,6 @@ private:
    * \return the breakpoint distance in meters
    */
   double GetBpDistance (double hA, double hB, double distance2D) const;
-
-  Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< operating frequency in Hz
-  bool m_shadowingEnabled; //!< enable/disable shadowing
-  Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
 };
 
 /**
@@ -278,7 +299,7 @@ private:
  * \brief Implements the pathloss model defined in 3GPP TR 38.901, Table 7.4.1-1
  * for the UMi-Street Canyon scenario.
  */
-class ThreeGppUmiStreetCanyonPropagationLossModel : public PropagationLossModel
+class ThreeGppUmiStreetCanyonPropagationLossModel : public ThreeGppPropagationLossModel
 {
 public:
   /**
@@ -298,19 +319,6 @@ public:
   virtual ~ThreeGppUmiStreetCanyonPropagationLossModel () override;
 
   /**
-   * \brief Set the channel condition model used to determine the channel
-   * state (e.g., the LOS/NLOS condition)
-   * \param model pointer to the channel condition model
-   */
-  void SetChannelConditionModel (Ptr<ChannelConditionModel> model);
-
-  /**
-   * \brief Returns the associated channel condition model
-   * \return the channel condition model
-   */
-  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
-
-  /**
    * \brief Copy constructor
    *
    * Defined and unimplemented to avoid misuse
@@ -326,37 +334,13 @@ public:
 
 private:
   /**
-   * Computes the received power by applying the pathloss model described in
-   * 3GPP TR 38.901 for the UMi-Street Canyon scenario
-   *
-   * \param txPowerDbm tx power in dBm
-   * \param a tx mobility model
-   * \param b rx mobility model
-   * \return the rx power in dBm
-   */
-  virtual double DoCalcRxPower (double txPowerDbm,
-                                Ptr<MobilityModel> a,
-                                Ptr<MobilityModel> b) const override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t DoAssignStreams (int64_t stream) override;
-
-  /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
    * \param a tx mobility model
    * \param b rx mobility model
    * \return pathloss value
    */
-  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -365,7 +349,7 @@ private:
    * \param b rx mobility model
    * \return pathloss value
    */
-  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
    * \brief Computes the breakpoint distance
@@ -375,11 +359,6 @@ private:
    * \return the breakpoint distance in meters
    */
   double GetBpDistance (double hA, double hB, double distance2D) const;
-
-  Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< operating frequency in Hz
-  bool m_shadowingEnabled; //!< enable/disable shadowing
-  Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
 };
 
 /**
@@ -388,7 +367,7 @@ private:
  * \brief Implements the pathloss model defined in 3GPP TR 38.901, Table 7.4.1-1
  * for the Indoor Office scenario.
  */
-class ThreeGppIndoorOfficePropagationLossModel : public PropagationLossModel
+class ThreeGppIndoorOfficePropagationLossModel : public ThreeGppPropagationLossModel
 {
 public:
   /**
@@ -408,19 +387,6 @@ public:
   virtual ~ThreeGppIndoorOfficePropagationLossModel () override;
 
   /**
-   * \brief Set the channel condition model used to determine the channel
-   * state (e.g., the LOS/NLOS condition)
-   * \param model pointer to the channel condition model
-   */
-  void SetChannelConditionModel (Ptr<ChannelConditionModel> model);
-
-  /**
-   * \brief Returns the associated channel condition model
-   * \return the channel condition model
-   */
-  Ptr<ChannelConditionModel> GetChannelConditionModel (void) const;
-
-  /**
    * \brief Copy constructor
    *
    * Defined and unimplemented to avoid misuse
@@ -436,37 +402,13 @@ public:
 
 private:
   /**
-   * Computes the received power by applying the pathloss model described in
-   * 3GPP TR 38.901 for the Indoor Office scenario
-   *
-   * \param txPowerDbm tx power in dBm
-   * \param a tx mobility model
-   * \param b rx mobility model
-   * \return the rx power in dBm
-   */
-  virtual double DoCalcRxPower (double txPowerDbm,
-                                Ptr<MobilityModel> a,
-                                Ptr<MobilityModel> b) const override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t DoAssignStreams (int64_t stream) override;
-
-  /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
    * \param a tx mobility model
    * \param b rx mobility model
    * \return pathloss value
    */
-  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -475,12 +417,7 @@ private:
    * \param b rx mobility model
    * \return pathloss value
    */
-  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
-
-  Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< operating frequency in Hz
-  bool m_shadowingEnabled; //!< enable/disable shadowing
-  Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
+  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 };
 
 } // namespace ns3
