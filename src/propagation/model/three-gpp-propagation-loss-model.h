@@ -113,7 +113,7 @@ private:
    * sight is not obstructed
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   virtual double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
 
@@ -122,7 +122,7 @@ private:
    * sight is obstructed
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
 
@@ -133,7 +133,7 @@ private:
    * \param a tx mobility model
    * \param b rx mobility model
    * \param cond the LOS/NLOS channel condition
-   * \return shadowing value
+   * \return shadowing loss in dB
    */
   double GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const;
 
@@ -142,7 +142,7 @@ private:
    * \param a tx mobility model
    * \param b rx mobility model
    * \param cond the LOS/NLOS channel condition
-   * \return shadowing loss
+   * \return shadowing loss in dB
    */
   virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const = 0;
 
@@ -171,7 +171,7 @@ protected:
   /** Define a struct for the m_shadowingMap entries */
   struct ShadowingMapItem
   {
-    double m_shadowing; //!< the shadowing value
+    double m_shadowing; //!< the shadowing loss in dB
     Time m_generatedTime; //!< the generation time
     ChannelCondition::LosConditionValue m_condition; //!< the LOS/NLOS condition
   };
@@ -226,7 +226,7 @@ private:
    * sight is not obstructed
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   virtual double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
@@ -235,7 +235,7 @@ private:
    * sight is obstructed
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
@@ -244,7 +244,7 @@ private:
    * \param a tx mobility model
    * \param b rx mobility model
    * \param cond the LOS/NLOS channel condition
-   * \return shadowing loss
+   * \return shadowing loss in dB
    */
   virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
 
@@ -334,7 +334,7 @@ private:
    * sight is not obstructed
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
@@ -343,7 +343,7 @@ private:
    * sight is obstructed. The Optional NLOS PL formula is used.
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
@@ -352,7 +352,7 @@ private:
    * \param a tx mobility model
    * \param b rx mobility model
    * \param cond the LOS/NLOS channel condition
-   * \return shadowing loss
+   * \return shadowing loss in dB
    */
   virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
 
@@ -411,7 +411,7 @@ private:
    * sight is not obstructed
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
@@ -420,7 +420,7 @@ private:
    * sight is obstructed. The Optional NLOS PL formula is used.
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
@@ -429,7 +429,7 @@ private:
    * \param a tx mobility model
    * \param b rx mobility model
    * \param cond the LOS/NLOS channel condition
-   * \return shadowing loss
+   * \return shadowing loss in dB
    */
   virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
 
@@ -488,7 +488,7 @@ private:
    * sight is not obstructed
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
@@ -497,7 +497,7 @@ private:
    * sight is obstructed
    * \param a tx mobility model
    * \param b rx mobility model
-   * \return pathloss value
+   * \return pathloss value in dB
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
@@ -506,7 +506,7 @@ private:
    * \param a tx mobility model
    * \param b rx mobility model
    * \param cond the LOS/NLOS channel condition
-   * \return shadowing loss
+   * \return shadowing loss in dB
    */
   virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
 };
