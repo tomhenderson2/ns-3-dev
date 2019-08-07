@@ -152,12 +152,80 @@ public:
 /**
  * \ingroup propagation
  *
+ * \brief Base class for the 3GPP channel condition models
+ *
+ */
+class ThreeGppChannelConditionModel : public ChannelConditionModel
+{
+public:
+  /**
+   * Get the type ID.
+   * \brief Get the type ID.
+   * \return the object TypeId
+   */
+  static TypeId GetTypeId (void);
+
+  /**
+   * Constructor for the ThreeGppRmaChannelConditionModel class
+   */
+  ThreeGppChannelConditionModel ();
+
+  /**
+   * Destructor for the ThreeGppRmaChannelConditionModel class
+   */
+  virtual ~ThreeGppChannelConditionModel () override;
+
+  /**
+   * Computes the condition of the channel between a and b.
+   *
+   * \param a mobility model
+   * \param b mobility model
+   * \return the condition of the channel between a and b
+   */
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
+
+  /**
+   * If this  model uses objects of type RandomVariableStream,
+   * set the stream numbers to the integers starting with the offset
+   * 'stream'. Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream
+   * \return the number of stream indices assigned by this model
+   */
+  virtual int64_t AssignStreams (int64_t stream) override;
+
+protected:
+  /**
+  * \brief Computes the 2D distance between two 3D vectors
+  * \param a the first 3D vector
+  * \param b the second 3D vector
+  * \return the 2D distance between a and b
+  */
+  static double Calculate2dDistance (Vector a, Vector b);
+
+private:
+  /**
+   * Compute the LOS probability as specied in Table 7.4.2-1 of 3GPP TR 38.901.
+   *
+   * \param a tx mobility model
+   * \param b tx mobility model
+   * \return the LOS probability
+   */
+  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) = 0;
+
+  Ptr<UniformRandomVariable> m_uniformVar; //!< uniform random variable
+};
+
+/**
+ * \ingroup propagation
+ *
  * \brief Computes the channel condition for the RMa scenario
  *
  * Computes the channel condition following the specifications for the RMa
  * scenario reported in Table 7.4.2-1 of 3GPP TR 38.901
  */
-class ThreeGppRmaChannelConditionModel : public ChannelConditionModel
+class ThreeGppRmaChannelConditionModel : public ThreeGppChannelConditionModel
 {
 public:
   /**
@@ -177,28 +245,16 @@ public:
    */
   virtual ~ThreeGppRmaChannelConditionModel () override;
 
-  /**
-   * Computes the condition of the channel between a and b.
-   *
-   * \param a mobility model
-   * \param b mobility model
-   * \return the condition of the channel between a and b
-   */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t AssignStreams (int64_t stream) override;
-
 private:
-  Ptr<UniformRandomVariable> m_uniformVar; //!< uniform random variable
+  /**
+   * Compute the LOS probability as specied in Table 7.4.2-1 of 3GPP TR 38.901
+   * for the RMa scenario.
+   *
+   * \param a tx mobility model
+   * \param b tx mobility model
+   * \return the LOS probability
+   */
+  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
 };
 
 /**
@@ -209,7 +265,7 @@ private:
  * Computes the channel condition following the specifications for the UMa
  * scenario reported in Table 7.4.2-1 of 3GPP TR 38.901
  */
-class ThreeGppUmaChannelConditionModel : public ChannelConditionModel
+class ThreeGppUmaChannelConditionModel : public ThreeGppChannelConditionModel
 {
 public:
   /**
@@ -229,28 +285,16 @@ public:
    */
   virtual ~ThreeGppUmaChannelConditionModel () override;
 
-  /**
-   * Computes the condition of the channel between a and b.
-   *
-   * \param a mobility model
-   * \param b mobility model
-   * \return the condition of the channel between a and b
-   */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t AssignStreams (int64_t stream) override;
-
 private:
-  Ptr<UniformRandomVariable> m_uniformVar; //!< uniform random variable
+  /**
+   * Compute the LOS probability as specied in Table 7.4.2-1 of 3GPP TR 38.901
+   * for the UMa scenario.
+   *
+   * \param a tx mobility model
+   * \param b tx mobility model
+   * \return the LOS probability
+   */
+  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
 };
 
 /**
@@ -261,7 +305,7 @@ private:
  * Computes the channel condition following the specifications for the
  * UMi-Street canyon scenario reported in Table 7.4.2-1 of 3GPP TR 38.901
  */
-class ThreeGppUmiStreetCanyonChannelConditionModel : public ChannelConditionModel
+class ThreeGppUmiStreetCanyonChannelConditionModel : public ThreeGppChannelConditionModel
 {
 public:
   /**
@@ -281,28 +325,16 @@ public:
    */
   virtual ~ThreeGppUmiStreetCanyonChannelConditionModel () override;
 
-  /**
-   * Computes the condition of the channel between a and b.
-   *
-   * \param a mobility model
-   * \param b mobility model
-   * \return the condition of the channel between a and b
-   */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t AssignStreams (int64_t stream) override;
-
 private:
-  Ptr<UniformRandomVariable> m_uniformVar; //!< uniform random variable
+  /**
+   * Compute the LOS probability as specied in Table 7.4.2-1 of 3GPP TR 38.901
+   * for the UMi-Street Canyon scenario.
+   *
+   * \param a tx mobility model
+   * \param b tx mobility model
+   * \return the LOS probability
+   */
+  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
 };
 
 /**
@@ -313,7 +345,7 @@ private:
  * Computes the channel condition following the specifications for the
  * Indoor Mixed Office scenario reported in Table 7.4.2-1 of 3GPP TR 38.901
  */
-class ThreeGppIndoorMixedOfficeChannelConditionModel : public ChannelConditionModel
+class ThreeGppIndoorMixedOfficeChannelConditionModel : public ThreeGppChannelConditionModel
 {
 public:
   /**
@@ -333,28 +365,16 @@ public:
    */
   virtual ~ThreeGppIndoorMixedOfficeChannelConditionModel () override;
 
-  /**
-   * Computes the condition of the channel between a and b.
-   *
-   * \param a mobility model
-   * \param b mobility model
-   * \return the condition of the channel between a and b
-   */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t AssignStreams (int64_t stream) override;
-
 private:
-  Ptr<UniformRandomVariable> m_uniformVar; //!< uniform random variable
+  /**
+   * Compute the LOS probability as specied in Table 7.4.2-1 of 3GPP TR 38.901
+   * for the Indoor Mixed Office scenario.
+   *
+   * \param a tx mobility model
+   * \param b tx mobility model
+   * \return the LOS probability
+   */
+  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
 };
 
 /**
@@ -365,7 +385,7 @@ private:
  * Computes the channel condition following the specifications for the
  * Indoor Open Office scenario reported in Table 7.4.2-1 of 3GPP TR 38.901
  */
-class ThreeGppIndoorOpenOfficeChannelConditionModel : public ChannelConditionModel
+class ThreeGppIndoorOpenOfficeChannelConditionModel : public ThreeGppChannelConditionModel
 {
 public:
   /**
@@ -385,28 +405,16 @@ public:
    */
   virtual ~ThreeGppIndoorOpenOfficeChannelConditionModel () override;
 
-  /**
-   * Computes the condition of the channel between a and b.
-   *
-   * \param a mobility model
-   * \param b mobility model
-   * \return the condition of the channel between a and b
-   */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
-
-  /**
-   * If this  model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t AssignStreams (int64_t stream) override;
-
 private:
-  Ptr<UniformRandomVariable> m_uniformVar; //!< uniform random variable
+  /**
+   * Compute the LOS probability as specied in Table 7.4.2-1 of 3GPP TR 38.901
+   * for the Indoor Open Office scenario.
+   *
+   * \param a tx mobility model
+   * \param b tx mobility model
+   * \return the LOS probability
+   */
+  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
 };
 
 /**

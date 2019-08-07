@@ -86,20 +86,19 @@ ChannelConditionModel::~ChannelConditionModel ()
 
 // ------------------------------------------------------------------------- //
 
-NS_OBJECT_ENSURE_REGISTERED (ThreeGppRmaChannelConditionModel);
+NS_OBJECT_ENSURE_REGISTERED (ThreeGppChannelConditionModel);
 
 TypeId
-ThreeGppRmaChannelConditionModel::GetTypeId (void)
+ThreeGppChannelConditionModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ThreeGppRmaChannelConditionModel")
+  static TypeId tid = TypeId ("ns3::ThreeGppChannelConditionModel")
     .SetParent<ChannelConditionModel> ()
     .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppRmaChannelConditionModel> ()
   ;
   return tid;
 }
 
-ThreeGppRmaChannelConditionModel::ThreeGppRmaChannelConditionModel ()
+ThreeGppChannelConditionModel::ThreeGppChannelConditionModel ()
   : ChannelConditionModel ()
 {
   m_uniformVar = CreateObject<UniformRandomVariable> ();
@@ -107,29 +106,16 @@ ThreeGppRmaChannelConditionModel::ThreeGppRmaChannelConditionModel ()
   m_uniformVar->SetAttribute ("Max", DoubleValue (1));
 }
 
-ThreeGppRmaChannelConditionModel::~ThreeGppRmaChannelConditionModel ()
+ThreeGppChannelConditionModel::~ThreeGppChannelConditionModel ()
 {
 }
 
 Ptr<ChannelCondition>
-ThreeGppRmaChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
-                                                       Ptr<const MobilityModel> b)
+ThreeGppChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+                                                    Ptr<const MobilityModel> b)
 {
-  // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
-
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
-  double pLos = 0.0;
-  if (distance2D <= 10.0)
-    {
-      pLos = 1.0;
-    }
-  else
-    {
-      pLos = exp (-(distance2D - 10.0) / 1000.0);
-    }
+  double pLos = ComputePlos (a, b);
 
   // draw a random value
   double pRef = m_uniformVar->GetValue ();
@@ -151,10 +137,65 @@ ThreeGppRmaChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> 
 }
 
 int64_t
-ThreeGppRmaChannelConditionModel::AssignStreams (int64_t stream)
+ThreeGppChannelConditionModel::AssignStreams (int64_t stream)
 {
   m_uniformVar->SetStream (stream);
   return 1;
+}
+
+double
+ThreeGppChannelConditionModel::Calculate2dDistance (Vector a, Vector b)
+{
+  double x = a.x - b.x;
+  double y = a.y - b.y;
+  double distance2D = sqrt (x * x + y * y);
+
+  return distance2D;
+}
+
+// ------------------------------------------------------------------------- //
+
+NS_OBJECT_ENSURE_REGISTERED (ThreeGppRmaChannelConditionModel);
+
+TypeId
+ThreeGppRmaChannelConditionModel::GetTypeId (void)
+{
+  static TypeId tid = TypeId ("ns3::ThreeGppRmaChannelConditionModel")
+    .SetParent<ThreeGppChannelConditionModel> ()
+    .SetGroupName ("Propagation")
+    .AddConstructor<ThreeGppRmaChannelConditionModel> ()
+  ;
+  return tid;
+}
+
+ThreeGppRmaChannelConditionModel::ThreeGppRmaChannelConditionModel ()
+  : ThreeGppChannelConditionModel ()
+{
+}
+
+ThreeGppRmaChannelConditionModel::~ThreeGppRmaChannelConditionModel ()
+{
+}
+
+double
+ThreeGppRmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
+                                               Ptr<const MobilityModel> b)
+{
+  // compute the 2D distance between a and b
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
+
+  // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
+  double pLos = 0.0;
+  if (distance2D <= 10.0)
+    {
+      pLos = 1.0;
+    }
+  else
+    {
+      pLos = exp (-(distance2D - 10.0) / 1000.0);
+    }
+
+  return pLos;
 }
 
 // ------------------------------------------------------------------------- //
@@ -165,7 +206,7 @@ TypeId
 ThreeGppUmaChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppUmaChannelConditionModel")
-    .SetParent<ChannelConditionModel> ()
+    .SetParent<ThreeGppChannelConditionModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<ThreeGppUmaChannelConditionModel> ()
   ;
@@ -173,25 +214,20 @@ ThreeGppUmaChannelConditionModel::GetTypeId (void)
 }
 
 ThreeGppUmaChannelConditionModel::ThreeGppUmaChannelConditionModel ()
-  : ChannelConditionModel ()
+  : ThreeGppChannelConditionModel ()
 {
-  m_uniformVar = CreateObject<UniformRandomVariable> ();
-  m_uniformVar->SetAttribute ("Min", DoubleValue (0));
-  m_uniformVar->SetAttribute ("Max", DoubleValue (1));
 }
 
 ThreeGppUmaChannelConditionModel::~ThreeGppUmaChannelConditionModel ()
 {
 }
 
-Ptr<ChannelCondition>
-ThreeGppUmaChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+double
+ThreeGppUmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
                                                        Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -226,30 +262,7 @@ ThreeGppUmaChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> 
       pLos = (18.0 / distance2D + exp (-distance2D / 63.0) * (1.0 - 18.0 / distance2D)) * (1.0 + c * 5.0 / 4.0 * pow (distance2D / 100.0, 3.0) * exp (-distance2D / 150.0));
     }
 
-  // draw a random value
-  double pRef = m_uniformVar->GetValue ();
-
-  // get the channel condition
-  Ptr<ChannelCondition> cond = CreateObject<ChannelCondition> ();
-  if (pRef <= pLos)
-    {
-      // LOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::LOS);
-    }
-  else
-    {
-      // NLOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
-    }
-
-  return cond;
-}
-
-int64_t
-ThreeGppUmaChannelConditionModel::AssignStreams (int64_t stream)
-{
-  m_uniformVar->SetStream (stream);
-  return 1;
+  return pLos;
 }
 
 // ------------------------------------------------------------------------- //
@@ -260,7 +273,7 @@ TypeId
 ThreeGppUmiStreetCanyonChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppUmiStreetCanyonChannelConditionModel")
-    .SetParent<ChannelConditionModel> ()
+    .SetParent<ThreeGppChannelConditionModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<ThreeGppUmiStreetCanyonChannelConditionModel> ()
   ;
@@ -268,25 +281,20 @@ ThreeGppUmiStreetCanyonChannelConditionModel::GetTypeId (void)
 }
 
 ThreeGppUmiStreetCanyonChannelConditionModel::ThreeGppUmiStreetCanyonChannelConditionModel ()
-  : ChannelConditionModel ()
+  : ThreeGppChannelConditionModel ()
 {
-  m_uniformVar = CreateObject<UniformRandomVariable> ();
-  m_uniformVar->SetAttribute ("Min", DoubleValue (0));
-  m_uniformVar->SetAttribute ("Max", DoubleValue (1));
 }
 
 ThreeGppUmiStreetCanyonChannelConditionModel::~ThreeGppUmiStreetCanyonChannelConditionModel ()
 {
 }
 
-Ptr<ChannelCondition>
-ThreeGppUmiStreetCanyonChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+double
+ThreeGppUmiStreetCanyonChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
                                                                    Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -299,30 +307,7 @@ ThreeGppUmiStreetCanyonChannelConditionModel::GetChannelCondition (Ptr<const Mob
       pLos = 18.0 / distance2D + exp (-distance2D / 36.0) * (1.0 - 18.0 / distance2D);
     }
 
-  // draw a random value
-  double pRef = m_uniformVar->GetValue ();
-
-  // get the channel condition
-  Ptr<ChannelCondition> cond = CreateObject<ChannelCondition> ();
-  if (pRef <= pLos)
-    {
-      // LOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::LOS);
-    }
-  else
-    {
-      // NLOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
-    }
-
-  return cond;
-}
-
-int64_t
-ThreeGppUmiStreetCanyonChannelConditionModel::AssignStreams (int64_t stream)
-{
-  m_uniformVar->SetStream (stream);
-  return 1;
+  return pLos;
 }
 
 // ------------------------------------------------------------------------- //
@@ -333,7 +318,7 @@ TypeId
 ThreeGppIndoorMixedOfficeChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppIndoorMixedOfficeChannelConditionModel")
-    .SetParent<ChannelConditionModel> ()
+    .SetParent<ThreeGppChannelConditionModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<ThreeGppIndoorMixedOfficeChannelConditionModel> ()
   ;
@@ -341,25 +326,20 @@ ThreeGppIndoorMixedOfficeChannelConditionModel::GetTypeId (void)
 }
 
 ThreeGppIndoorMixedOfficeChannelConditionModel::ThreeGppIndoorMixedOfficeChannelConditionModel ()
-  : ChannelConditionModel ()
+  : ThreeGppChannelConditionModel ()
 {
-  m_uniformVar = CreateObject<UniformRandomVariable> ();
-  m_uniformVar->SetAttribute ("Min", DoubleValue (0));
-  m_uniformVar->SetAttribute ("Max", DoubleValue (1));
 }
 
 ThreeGppIndoorMixedOfficeChannelConditionModel::~ThreeGppIndoorMixedOfficeChannelConditionModel ()
 {
 }
 
-Ptr<ChannelCondition>
-ThreeGppIndoorMixedOfficeChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+double
+ThreeGppIndoorMixedOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
                                                                      Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -376,30 +356,7 @@ ThreeGppIndoorMixedOfficeChannelConditionModel::GetChannelCondition (Ptr<const M
       pLos = exp (-(distance2D - 6.5) / 32.6) * 0.32;
     }
 
-  // draw a random value
-  double pRef = m_uniformVar->GetValue ();
-
-  // get the channel condition
-  Ptr<ChannelCondition> cond = CreateObject<ChannelCondition> ();
-  if (pRef <= pLos)
-    {
-      // LOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::LOS);
-    }
-  else
-    {
-      // NLOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
-    }
-
-  return cond;
-}
-
-int64_t
-ThreeGppIndoorMixedOfficeChannelConditionModel::AssignStreams (int64_t stream)
-{
-  m_uniformVar->SetStream (stream);
-  return 1;
+  return pLos;
 }
 
 // ------------------------------------------------------------------------- //
@@ -410,7 +367,7 @@ TypeId
 ThreeGppIndoorOpenOfficeChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppIndoorOpenOfficeChannelConditionModel")
-    .SetParent<ChannelConditionModel> ()
+    .SetParent<ThreeGppChannelConditionModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<ThreeGppIndoorOpenOfficeChannelConditionModel> ()
   ;
@@ -418,25 +375,20 @@ ThreeGppIndoorOpenOfficeChannelConditionModel::GetTypeId (void)
 }
 
 ThreeGppIndoorOpenOfficeChannelConditionModel::ThreeGppIndoorOpenOfficeChannelConditionModel ()
-  : ChannelConditionModel ()
+  : ThreeGppChannelConditionModel ()
 {
-  m_uniformVar = CreateObject<UniformRandomVariable> ();
-  m_uniformVar->SetAttribute ("Min", DoubleValue (0));
-  m_uniformVar->SetAttribute ("Max", DoubleValue (1));
 }
 
 ThreeGppIndoorOpenOfficeChannelConditionModel::~ThreeGppIndoorOpenOfficeChannelConditionModel ()
 {
 }
 
-Ptr<ChannelCondition>
-ThreeGppIndoorOpenOfficeChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+double
+ThreeGppIndoorOpenOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
                                                                     Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
-  double x = a->GetPosition ().x - b->GetPosition ().x;
-  double y = a->GetPosition ().y - b->GetPosition ().y;
-  double distance2D = sqrt (x * x + y * y);
+  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -453,30 +405,7 @@ ThreeGppIndoorOpenOfficeChannelConditionModel::GetChannelCondition (Ptr<const Mo
       pLos = exp (-(distance2D - 49.0) / 211.7) * 0.54;
     }
 
-  // draw a random value
-  double pRef = m_uniformVar->GetValue ();
-
-  // get the channel condition
-  Ptr<ChannelCondition> cond = CreateObject<ChannelCondition> ();
-  if (pRef <= pLos)
-    {
-      // LOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::LOS);
-    }
-  else
-    {
-      // NLOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
-    }
-
-  return cond;
-}
-
-int64_t
-ThreeGppIndoorOpenOfficeChannelConditionModel::AssignStreams (int64_t stream)
-{
-  m_uniformVar->SetStream (stream);
-  return 1;
+  return pLos;
 }
 
 // ------------------------------------------------------------------------- //
