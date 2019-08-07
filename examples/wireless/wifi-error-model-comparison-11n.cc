@@ -54,12 +54,12 @@ int main (int argc, char *argv[])
   cmd.AddValue ("include-nist-em", "set 0 to exclude matlab error model, default:true", nist_em);
   cmd.Parse (argc, argv);
 
-  Gnuplot errormodelsplot = Gnuplot ("wifi-frame-error-rate-models-11n.eps"); 
+  Gnuplot errormodelsplot = Gnuplot ("wifi-frame-error-rate-models-11n.eps");
 
   Ptr <YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
   Ptr <NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
   Ptr <MatlabOfdmErrorRateModel> matlabofdm = CreateObject<MatlabOfdmErrorRateModel> ();
-  matlabofdm->DoInitialize();
+  matlabofdm->DoInitialize ();
   WifiTxVector txVector;
   std::stringstream ss;
   for (uint32_t i = 0; i < modes.size (); i++)
@@ -67,7 +67,7 @@ int main (int argc, char *argv[])
       std::cout << modes[i] << std::endl;
       Gnuplot2dDataset yansdataset (modes[i]);
       Gnuplot2dDataset nistdataset (modes[i]);
-      Gnuplot2dDataset matlabofdmdataset (modes[i]);  
+      Gnuplot2dDataset matlabofdmdataset (modes[i]);
       txVector.SetMode (modes[i]);
 
       for (double snr = -5.0; snr <= 30.0; snr += 0.1)
@@ -78,53 +78,54 @@ int main (int argc, char *argv[])
               //error
               return 0;
             }
-          yansdataset.Add (snr, 1-ps);
+          yansdataset.Add (snr, 1 - ps);
           ps = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0,snr / 10.0), FrameSize * 8);
           if (ps < 0 || ps > 1)
             {
               //error
               return 0;
             }
-          nistdataset.Add (snr, 1-ps);
+          nistdataset.Add (snr, 1 - ps);
           ps = matlabofdm->GetFrameSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0,snr / 10.0), FrameSize);
           if (ps < 0 || ps > 1)
             {
               //error
               return 0;
             }
-          matlabofdmdataset.Add (snr, 1-ps);       
+          matlabofdmdataset.Add (snr, 1 - ps);
         }
-      
-      ss.str("");
+
+      ss.str ("");
       ss << "Yans-" << modes[i];
-      yansdataset.SetTitle(ss.str());
-      ss.str("");
+      yansdataset.SetTitle (ss.str ());
+      ss.str ("");
       ss << "Nist-" << modes[i];
-      nistdataset.SetTitle(ss.str());  
-      ss.str("");
-      ss << "MatlabOfdm-" << modes[i];  
-      matlabofdmdataset.SetTitle(ss.str());
-      
+      nistdataset.SetTitle (ss.str ());
+      ss.str ("");
+      ss << "MatlabOfdm-" << modes[i];
+      matlabofdmdataset.SetTitle (ss.str ());
+
       if (matlab_em == 1)
-       { 
-        errormodelsplot.AddDataset (matlabofdmdataset);       
-       }
-      if (yans_em == 1)  
-      {
-        errormodelsplot.AddDataset (yansdataset);
-      }
+        {
+          errormodelsplot.AddDataset (matlabofdmdataset);
+        }
+      if (yans_em == 1)
+        {
+          errormodelsplot.AddDataset (yansdataset);
+        }
       if (nist_em == 1)
-      {
-        errormodelsplot.AddDataset (nistdataset);
-      }
-         
+        {
+          errormodelsplot.AddDataset (nistdataset);
+        }
+
     }
 
   errormodelsplot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
   errormodelsplot.SetLegend ("SNR(dB)", "Frame Error Rate");
-  
-  if (matlab_em + yans_em + nist_em == 3){
-        errormodelsplot.SetExtra  ("set xrange [-5:30]\n\
+
+  if (matlab_em + yans_em + nist_em == 3)
+    {
+      errormodelsplot.SetExtra  ("set xrange [-5:30]\n\
 set log y\n\
 set yrange [0.0001:1]\n\
 set style line 1 linewidth 5 linecolor rgb \"red\" \n\
@@ -137,8 +138,10 @@ set style line 7 linewidth 5 linecolor rgb \"red\" \n\
 set style line 8 linewidth 5 linecolor rgb \"green\"\n\
 set style line 9 linewidth 5 linecolor rgb \"blue\"\n\
 set style increment user"                                                                                                                                                                                                                                                                                                                                   );
-   }else if (matlab_em + yans_em + nist_em == 2){
-        errormodelsplot.SetExtra  ("set xrange [-5:30]\n\
+    }
+  else if (matlab_em + yans_em + nist_em == 2)
+    {
+      errormodelsplot.SetExtra  ("set xrange [-5:30]\n\
 set log y\n\
 set yrange [0.0001:1]\n\
 set style line 1 linewidth 5 linecolor rgb \"red\" \n\
@@ -148,15 +151,17 @@ set style line 4 linewidth 5 linecolor rgb \"green\"\n\
 set style line 5 linewidth 5 linecolor rgb \"red\" \n\
 set style line 6 linewidth 5 linecolor rgb \"green\"\n\
 set style increment user"                                                                                                                                                                                                                                                                                                                                   );
-  }else{
-        errormodelsplot.SetExtra  ("set xrange [-5:30]\n\
+    }
+  else
+    {
+      errormodelsplot.SetExtra  ("set xrange [-5:30]\n\
 set log y\n\
 set yrange [0.0001:1]\n\
 set style line 1 linewidth 5 linecolor rgb \"red\" \n\
 set style line 2 linewidth 5 linecolor rgb \"red\" \n\
 set style line 3 linewidth 5 linecolor rgb \"red\" \n\
 set style increment user"                                                                                                                                                                                                                                                                                                                                   );
-  }
+    }
   errormodelsplot.GenerateOutput (errormodelfile);
   errormodelfile.close ();
 }
