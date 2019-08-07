@@ -1367,6 +1367,14 @@ public:
    * \param psduDuration the duration of the PSDU
    */
   typedef void (* PhyRxPayloadBeginTracedCallback)(WifiTxVector txVector, Time psduDuration);
+  /**
+   * TracedCallback signature for Signal SNR PER callback
+   *
+   * \param duration rx duration
+   * \param snr SNR (linear)
+   * \param per PER
+   */
+  typedef void (* SignalSnrPerCallback)(Time duration, double snr, double per);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -2081,6 +2089,7 @@ private:
   Time m_timeLastPreambleDetected;                      //!< Record the time the last preamble was detected
 
   Callback<void> m_capabilitiesChangedCallback;         //!< Callback when PHY capabilities changed
+  TracedCallback<Time, double ,double> m_signalSnrPer;  //!< Signal Power callback
 };
 
 } //namespace ns3

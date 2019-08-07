@@ -257,17 +257,18 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
   if (!m_fastfading.empty() && GetNumberOfAntennas ()==1)
     {
       // LINK to system mapping for HT, VHT
-      if (txVector.GetMode ().GetModulationClass () == WIFI_MOD_CLASS_HT ||txVector.GetMode ().GetModulationClass () == WIFI_MOD_CLASS_VHT)
+      if (tag.GetModulation () == WIFI_MOD_CLASS_HT || tag.GetModulation () == WIFI_MOD_CLASS_VHT)
         {
            // Applying fast fading on the received signal, table based error model
+           NS_LOG_DEBUG ("Applying fast fading model on signal with power " << rxPowerW << " W");
            TableSpectrumPropagationLossModel tb;
-           Ptr<SpectrumValue>received_spectrum = tb.CalRxSpectralDensity (&filteredSignal,txVector.GetMode ().GetModulationClass () ,m_fastfading, GetBandBandwidth () ,GetFrequency (),GetChannelWidth (), GetGuardBandwidth ());
+           Ptr<SpectrumValue> receivedSpectrum = tb.CalRxSpectralDensity (&filteredSignal, tag.GetModulation (), m_fastfading, GetBandBandwidth (), GetFrequency (), GetChannelWidth (), GetGuardBandwidth (20));
            // Get effective power from spectrum, currently use EESM
            Ptr <EESM> eesm = CreateObject<EESM> ();
-           rxPowerW = eesm->GetEffectivePower (received_spectrum, GetChannelWidth (), GetGuardBandwidth (), txVector.GetMode ().GetMcsValue(),m_fastfading,GetStandard ());
-           rxPowerW = rxPowerW* DbToRatio (GetRxGain ());
+           rxPowerW = eesm->GetEffectivePower (receivedSpectrum, GetChannelWidth (), GetGuardBandwidth (20), wifiRxParams->wifiMode.GetMcsValue (), m_fastfading, GetStandard ());
+           NS_LOG_DEBUG ("Post-application of fast fading model on signal with modified power " << rxPowerW << " W");
         }
-      else if (txVector.GetMode ().GetModulationClass () == WIFI_MOD_CLASS_HE)
+      else if (tag.GetModulation () == WIFI_MOD_CLASS_HE)
         {
            NS_FATAL_ERROR ("HE not supported yet");
         }

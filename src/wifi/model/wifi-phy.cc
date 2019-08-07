@@ -380,6 +380,10 @@ WifiPhy::GetTypeId (void)
                      "Trace source indicating the end of the 802.11ax preamble (after training fields)",
                      MakeTraceSourceAccessor (&WifiPhy::m_phyEndOfHePreambleTrace),
                      "ns3::WifiPhy::EndOfHePreambleTracedCallback")
+    .AddTraceSource ("SignalSnrPer",
+                     "Trace source received wifi signal for Paylaod SNR and PER",
+                     MakeTraceSourceAccessor (&WifiPhy::m_signalSnrPer),
+                     "ns3::WifiPhy::SignalSnrPerCallback")
   ;
   return tid;
 }
@@ -3010,6 +3014,11 @@ WifiPhy::GetReceptionStatus (Ptr<const WifiPsdu> psdu, Ptr<Event> event, Time re
   SignalNoiseDbm signalNoise;
   signalNoise.signal = WToDbm (event->GetRxPowerW ());
   signalNoise.noise = WToDbm (event->GetRxPowerW () / snrPer.snr);
+  // Log the HT VHT HE signal SNR and PER to the trace source
+  if (event->GetTxVector ().GetMode ().GetModulationClass () == WIFI_MOD_CLASS_HT || event->GetTxVector ().GetMode ().GetModulationClass () == WIFI_MOD_CLASS_VHT || event->GetTxVector ().GetMode ().GetModulationClass () == WIFI_MOD_CLASS_HE)
+    {
+      m_signalSnrPer (mpduDuration, snrPer.snr, snrPer.per);
+    }
   if (m_random->GetValue () > snrPer.per &&
       !(m_postReceptionErrorModel && m_postReceptionErrorModel->IsCorrupt (psdu->GetPacket ()->Copy ())))
     {

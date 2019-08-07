@@ -117,13 +117,9 @@ MatlabOfdmErrorRateTestCase::MonitorSniffTx (Ptr<const Packet> packet,
 void
 MatlabOfdmErrorRateTestCase::DoRun ()
 {
-
- /* RngSeedManager::SetSeed (1);
-  RngSeedManager::SetRun (2);*/
   int64_t streamNumber = 100;
 
   double simulationTime = 10;
-  //std::string wifiModelType = "ns3::SpectrumWifiPhy";
   std::string errorModelType = "ns3::MatlabOfdmErrorRateModel";
   bool enablePcap = false;
   uint16_t nStreams = 1;
@@ -148,6 +144,7 @@ MatlabOfdmErrorRateTestCase::DoRun ()
 
   spectrumPhy.SetChannel (spectrumChannel);
   spectrumPhy.SetErrorRateModel (errorModelType);
+  spectrumPhy.DisablePreambleDetectionModel ();
   spectrumPhy.Set ("Frequency", UintegerValue (5180));
   spectrumPhy.Set ("TxPowerStart", DoubleValue (1)); // dBm  (1.26 mW)
   spectrumPhy.Set ("TxPowerEnd", DoubleValue (1));
@@ -157,7 +154,6 @@ MatlabOfdmErrorRateTestCase::DoRun ()
   spectrumPhy.Set ("MaxSupportedTxSpatialStreams", UintegerValue (nStreams));
   spectrumPhy.Set ("MaxSupportedRxSpatialStreams", UintegerValue (nStreams));
   spectrumPhy.Set ("ChannelWidth", UintegerValue (20));
-
 
   StringValue dataRate;
   std::stringstream ss;
@@ -303,7 +299,7 @@ MatlabOfdmErrorRateTestSuite::MatlabOfdmErrorRateTestSuite ()
   : TestSuite ("matlab-ofdm-error-rate", UNIT)
 {
 
-    // arguments are mode, MCS, distance, payload size
+    // arguments are:                             mode     MCS dist. size
     AddTestCase (new MatlabOfdmErrorRateTestCase ("802.11n", 3, 80.0, 972), TestCase::QUICK);
     AddTestCase (new MatlabOfdmErrorRateTestCase ("802.11n", 7, 28.0, 34), TestCase::QUICK);
     AddTestCase (new MatlabOfdmErrorRateTestCase ("802.11ac", 3, 91.0, 1000), TestCase::QUICK);

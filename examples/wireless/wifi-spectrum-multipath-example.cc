@@ -105,166 +105,166 @@ void MonitorSniffRx (Ptr<const Packet> packet,
 NS_LOG_COMPONENT_DEFINE ("WifiSpectrumMultipathExample");
 
 int main (int argc, char *argv[])
-{       
-        SeedManager::SetSeed(3);   
-        SeedManager::SetRun (3); 
-        bool udp = true;
-        double distance = 50;
-        double simulationTime = 2; //seconds
-        uint16_t index = 0;
-        std::string channeltype = "tgn-D";
-        std::string errorModelType = "ns3::MatlabOfdmErrorRateModel";
+{
+  SeedManager::SetSeed (3);
+  SeedManager::SetRun (3);
+  bool udp = true;
+  double distance = 50;
+  double simulationTime = 2;       //seconds
+  uint16_t index = 0;
+  std::string channeltype = "tgn-D";
+  std::string errorModelType = "ns3::MatlabOfdmErrorRateModel";
 
-        bool enablePcap = true;
+  bool enablePcap = true;
 
-        CommandLine cmd;
-        cmd.AddValue ("simulationTime", "Simulation time in seconds", simulationTime);
-        cmd.AddValue ("udp", "UDP if set to 1, TCP otherwise", udp);
-        cmd.AddValue ("distance", "meters separation between nodes", distance);
-        cmd.AddValue ("index", "restrict index to single value between 0 and 31", index);
-        cmd.AddValue ("errorModelType", "select ns3::NistErrorRateModel or ns3::YansErrorRateModel", errorModelType);
-        cmd.AddValue ("enablePcap", "enable pcap output", enablePcap);
-        cmd.Parse (argc,argv);
+  CommandLine cmd;
+  cmd.AddValue ("simulationTime", "Simulation time in seconds", simulationTime);
+  cmd.AddValue ("udp", "UDP if set to 1, TCP otherwise", udp);
+  cmd.AddValue ("distance", "meters separation between nodes", distance);
+  cmd.AddValue ("index", "restrict index to single value between 0 and 31", index);
+  cmd.AddValue ("errorModelType", "select ns3::NistErrorRateModel or ns3::YansErrorRateModel", errorModelType);
+  cmd.AddValue ("enablePcap", "enable pcap output", enablePcap);
+  cmd.Parse (argc,argv);
 
 
-        uint32_t payloadSize = 972; // 1000 bytes IPv4
+  uint32_t payloadSize = 972;       // 1000 bytes IPv4
 
-        NodeContainer wifiStaNodes;
-        wifiStaNodes.Create (2);
+  NodeContainer wifiStaNodes;
+  wifiStaNodes.Create (2);
 
-        SpectrumWifiPhyHelper spectrumPhy = SpectrumWifiPhyHelper::Default ();
+  SpectrumWifiPhyHelper spectrumPhy = SpectrumWifiPhyHelper::Default ();
 
-        Config::SetDefault ("ns3::SpectrumWifiPhy::FastFadingChannelType", StringValue (channeltype));    
-        
-        Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
-        Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
-        lossModel->SetFrequency (5.180e9);
-        spectrumChannel->AddPropagationLossModel (lossModel);
+  Config::SetDefault ("ns3::SpectrumWifiPhy::FastFadingChannelType", StringValue (channeltype));
 
-        Ptr<ConstantSpeedPropagationDelayModel> delayModel
-        = CreateObject<ConstantSpeedPropagationDelayModel> ();
-        spectrumChannel->SetPropagationDelayModel (delayModel);
+  Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
+  Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
+  lossModel->SetFrequency (5.180e9);
+  spectrumChannel->AddPropagationLossModel (lossModel);
 
-        spectrumPhy.SetChannel (spectrumChannel);
-        spectrumPhy.SetErrorRateModel (errorModelType);
-        spectrumPhy.Set ("Frequency", UintegerValue (5180));
-        spectrumPhy.Set ("TxPowerStart", DoubleValue (1)); // dBm  (1.26 mW)
-        spectrumPhy.Set ("TxPowerEnd", DoubleValue (1));     
-        spectrumPhy.Set ("ChannelWidth", UintegerValue (20));
-        // for MIMO
-        /*spectrumPhy.Set ("Antennas", UintegerValue (2));
-        spectrumPhy.Set ("MaxSupportedTxSpatialStreams", UintegerValue (2));
-        spectrumPhy.Set ("MaxSupportedRxSpatialStreams", UintegerValue (2));*/
-        WifiHelper wifi;
-        wifi.SetStandard (WIFI_PHY_STANDARD_80211n_5GHZ);
-        WifiMacHelper mac;
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+    = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  spectrumChannel->SetPropagationDelayModel (delayModel);
 
-        Ssid ssid = Ssid ("ns380211n");
+  spectrumPhy.SetChannel (spectrumChannel);
+  spectrumPhy.SetErrorRateModel (errorModelType);
+  spectrumPhy.Set ("Frequency", UintegerValue (5180));
+  spectrumPhy.Set ("TxPowerStart", DoubleValue (1));       // dBm  (1.26 mW)
+  spectrumPhy.Set ("TxPowerEnd", DoubleValue (1));
+  spectrumPhy.Set ("ChannelWidth", UintegerValue (20));
+  // for MIMO
+  /*spectrumPhy.Set ("Antennas", UintegerValue (2));
+  spectrumPhy.Set ("MaxSupportedTxSpatialStreams", UintegerValue (2));
+  spectrumPhy.Set ("MaxSupportedRxSpatialStreams", UintegerValue (2));*/
+  WifiHelper wifi;
+  wifi.SetStandard (WIFI_PHY_STANDARD_80211n_5GHZ);
+  WifiMacHelper mac;
 
-        double datarate = 0;
-        StringValue DataRate;
-        DataRate = StringValue ("HtMcs0");
-        datarate = 6.5;
+  Ssid ssid = Ssid ("ns380211n");
 
-        wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager","DataMode", DataRate,
-                                    "ControlMode", DataRate);
+  double datarate = 0;
+  StringValue DataRate;
+  DataRate = StringValue ("HtMcs0");
+  datarate = 6.5;
 
-        NetDeviceContainer staDevices;
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager","DataMode", DataRate,
+                                "ControlMode", DataRate);
 
-        mac.SetType ("ns3::AdhocWifiMac",
-                   "Ssid", SsidValue (ssid));
-        staDevices = wifi.Install (spectrumPhy, mac, wifiStaNodes);
+  NetDeviceContainer staDevices;
 
-        // mobility.
-        MobilityHelper mobility;
-        Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-        positionAlloc->Add (Vector (0.0, 0.0, 0.0));
-        positionAlloc->Add (Vector (distance, 0.0, 0.0));
-        mobility.SetPositionAllocator (positionAlloc);
-        mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-        mobility.Install (wifiStaNodes);
+  mac.SetType ("ns3::AdhocWifiMac",
+               "Ssid", SsidValue (ssid));
+  staDevices = wifi.Install (spectrumPhy, mac, wifiStaNodes);
 
-        /* Internet stack*/
-        InternetStackHelper stack;
-        stack.Install (wifiStaNodes);
+  // mobility.
+  MobilityHelper mobility;
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0));
+  positionAlloc->Add (Vector (distance, 0.0, 0.0));
+  mobility.SetPositionAllocator (positionAlloc);
+  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
+  mobility.Install (wifiStaNodes);
 
-        Ipv4AddressHelper address;
+  /* Internet stack*/
+  InternetStackHelper stack;
+  stack.Install (wifiStaNodes);
 
-        address.SetBase ("192.168.1.0", "255.255.255.0");
-        Ipv4InterfaceContainer staNodeInterfaces;
+  Ipv4AddressHelper address;
 
-        staNodeInterfaces = address.Assign (staDevices);
+  address.SetBase ("192.168.1.0", "255.255.255.0");
+  Ipv4InterfaceContainer staNodeInterfaces;
 
-        /* Setting applications */
-        ApplicationContainer serverApp;
-        //UDP flow
-        UdpServerHelper myServer (9);
-        serverApp = myServer.Install (wifiStaNodes.Get (0));
-        serverApp.Start (Seconds (0.0));
-        serverApp.Stop (Seconds (simulationTime + 1));
+  staNodeInterfaces = address.Assign (staDevices);
 
-        UdpClientHelper myClient (staNodeInterfaces.GetAddress (0), 9);
-        myClient.SetAttribute ("MaxPackets", UintegerValue (1));
-        myClient.SetAttribute ("Interval", TimeValue (MilliSeconds (5)));
-        myClient.SetAttribute ("PacketSize", UintegerValue (payloadSize));
+  /* Setting applications */
+  ApplicationContainer serverApp;
+  //UDP flow
+  UdpServerHelper myServer (9);
+  serverApp = myServer.Install (wifiStaNodes.Get (0));
+  serverApp.Start (Seconds (0.0));
+  serverApp.Stop (Seconds (simulationTime + 1));
 
-        ApplicationContainer clientApp = myClient.Install (wifiStaNodes.Get (1));
-        clientApp.Start (Seconds (1.0));
-        clientApp.Stop (Seconds (simulationTime + 1));
+  UdpClientHelper myClient (staNodeInterfaces.GetAddress (0), 9);
+  myClient.SetAttribute ("MaxPackets", UintegerValue (1));
+  myClient.SetAttribute ("Interval", TimeValue (MilliSeconds (5)));
+  myClient.SetAttribute ("PacketSize", UintegerValue (payloadSize));
 
-        Config::ConnectWithoutContext ("/NodeList/0/DeviceList/*/Phy/MonitorSnifferRx", MakeCallback (&MonitorSniffRx));
+  ApplicationContainer clientApp = myClient.Install (wifiStaNodes.Get (1));
+  clientApp.Start (Seconds (1.0));
+  clientApp.Stop (Seconds (simulationTime + 1));
 
-        if (enablePcap)
-        {
-                std::stringstream ss;
-                ss << "wifi-spectrum-per-example-";
-                spectrumPhy.EnablePcap (ss.str (), staDevices);
-        } 
-        g_signalDbmAvg = 0;
-        g_noiseDbmAvg = 0;
-        g_samples = 0;
+  Config::ConnectWithoutContext ("/NodeList/0/DeviceList/*/Phy/MonitorSnifferRx", MakeCallback (&MonitorSniffRx));
 
-        Simulator::Stop (Seconds (simulationTime + 1));
-        Simulator::Run ();
+  if (enablePcap)
+    {
+      std::stringstream ss;
+      ss << "wifi-spectrum-per-example-";
+      spectrumPhy.EnablePcap (ss.str (), staDevices);
+    }
+  g_signalDbmAvg = 0;
+  g_noiseDbmAvg = 0;
+  g_samples = 0;
 
-        double throughput = 0;
-        uint32_t totalPacketsThrough = 0;
+  Simulator::Stop (Seconds (simulationTime + 1));
+  Simulator::Run ();
 
-        totalPacketsThrough = DynamicCast<UdpServer> (serverApp.Get (0))->GetReceived ();
-        throughput = totalPacketsThrough * payloadSize * 8 / (simulationTime * 1000000.0); //Mbit/s
-        
-        std::cout << "wifiType: ns3::SpectrumWifiPhy distance: " << distance << "m; sent: 1000 TxPower: 1 dBm (1.3 mW)" << std::endl;
-        std::cout << std::setw (5) << "index" <<
-        std::setw (6) << "MCS" <<
-        std::setw (12) << "Rate (Mb/s)" <<
-        std::setw (12) << "Tput (Mb/s)" <<
-        std::setw (10) << "Received " <<
-        std::setw (12) << "Signal (dBm)" <<
-        std::setw (12) << "Noise (dBm)" <<
-        std::setw (10) << "SNR (dB)" <<
-        std::endl;
-         
+  double throughput = 0;
+  uint32_t totalPacketsThrough = 0;
 
-        std::cout << std::setw (5) << 0 <<
-        std::setw (6) << (0 % 8) <<
-        std::setw (10) << datarate <<
-        std::setw (12) << throughput <<
-        std::setw (8) << totalPacketsThrough;
-        if (totalPacketsThrough > 0)
-        {
-          std::cout << std::setw (12) << g_signalDbmAvg <<
-            std::setw (12) << g_noiseDbmAvg <<
-            std::setw (12) << (g_signalDbmAvg - g_noiseDbmAvg) <<
-            std::endl;
-        }
-        else
-        {
-          std::cout << std::setw (12) << "N/A" <<
-            std::setw (12) << "N/A" <<
-            std::setw (12) << "N/A" <<
-            std::endl;
-        }
-        Simulator::Destroy ();
+  totalPacketsThrough = DynamicCast<UdpServer> (serverApp.Get (0))->GetReceived ();
+  throughput = totalPacketsThrough * payloadSize * 8 / (simulationTime * 1000000.0);       //Mbit/s
 
-        return 0;
-} 
+  std::cout << "wifiType: ns3::SpectrumWifiPhy distance: " << distance << "m; sent: 1000 TxPower: 1 dBm (1.3 mW)" << std::endl;
+  std::cout << std::setw (5) << "index" <<
+  std::setw (6) << "MCS" <<
+  std::setw (12) << "Rate (Mb/s)" <<
+  std::setw (12) << "Tput (Mb/s)" <<
+  std::setw (10) << "Received " <<
+  std::setw (12) << "Signal (dBm)" <<
+  std::setw (12) << "Noise (dBm)" <<
+  std::setw (10) << "SNR (dB)" <<
+  std::endl;
+
+
+  std::cout << std::setw (5) << 0 <<
+  std::setw (6) << (0 % 8) <<
+  std::setw (10) << datarate <<
+  std::setw (12) << throughput <<
+  std::setw (8) << totalPacketsThrough;
+  if (totalPacketsThrough > 0)
+    {
+      std::cout << std::setw (12) << g_signalDbmAvg <<
+      std::setw (12) << g_noiseDbmAvg <<
+      std::setw (12) << (g_signalDbmAvg - g_noiseDbmAvg) <<
+      std::endl;
+    }
+  else
+    {
+      std::cout << std::setw (12) << "N/A" <<
+      std::setw (12) << "N/A" <<
+      std::setw (12) << "N/A" <<
+      std::endl;
+    }
+  Simulator::Destroy ();
+
+  return 0;
+}
