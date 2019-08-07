@@ -120,7 +120,7 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b) = 0;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) = 0;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -184,7 +184,7 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b) override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -236,7 +236,7 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b) override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -288,7 +288,7 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b) override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -340,7 +340,7 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b) override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -392,7 +392,7 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b) override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -445,7 +445,7 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b) override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
 
   /**
    * If this model uses objects of type RandomVariableStream,

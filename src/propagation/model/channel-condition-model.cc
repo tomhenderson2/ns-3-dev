@@ -112,8 +112,8 @@ ThreeGppRmaChannelConditionModel::~ThreeGppRmaChannelConditionModel ()
 }
 
 Ptr<ChannelCondition>
-ThreeGppRmaChannelConditionModel::GetChannelCondition (Ptr<MobilityModel> a,
-                                                       Ptr<MobilityModel> b)
+ThreeGppRmaChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+                                                       Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double x = a->GetPosition ().x - b->GetPosition ().x;
@@ -185,8 +185,8 @@ ThreeGppUmaChannelConditionModel::~ThreeGppUmaChannelConditionModel ()
 }
 
 Ptr<ChannelCondition>
-ThreeGppUmaChannelConditionModel::GetChannelCondition (Ptr<MobilityModel> a,
-                                                       Ptr<MobilityModel> b)
+ThreeGppUmaChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+                                                       Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double x = a->GetPosition ().x - b->GetPosition ().x;
@@ -280,8 +280,8 @@ ThreeGppUmiStreetCanyonChannelConditionModel::~ThreeGppUmiStreetCanyonChannelCon
 }
 
 Ptr<ChannelCondition>
-ThreeGppUmiStreetCanyonChannelConditionModel::GetChannelCondition (Ptr<MobilityModel> a,
-                                                                   Ptr<MobilityModel> b)
+ThreeGppUmiStreetCanyonChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+                                                                   Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double x = a->GetPosition ().x - b->GetPosition ().x;
@@ -353,8 +353,8 @@ ThreeGppIndoorMixedOfficeChannelConditionModel::~ThreeGppIndoorMixedOfficeChanne
 }
 
 Ptr<ChannelCondition>
-ThreeGppIndoorMixedOfficeChannelConditionModel::GetChannelCondition (Ptr<MobilityModel> a,
-                                                                     Ptr<MobilityModel> b)
+ThreeGppIndoorMixedOfficeChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+                                                                     Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double x = a->GetPosition ().x - b->GetPosition ().x;
@@ -430,8 +430,8 @@ ThreeGppIndoorOpenOfficeChannelConditionModel::~ThreeGppIndoorOpenOfficeChannelC
 }
 
 Ptr<ChannelCondition>
-ThreeGppIndoorOpenOfficeChannelConditionModel::GetChannelCondition (Ptr<MobilityModel> a,
-                                                                    Ptr<MobilityModel> b)
+ThreeGppIndoorOpenOfficeChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+                                                                    Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double x = a->GetPosition ().x - b->GetPosition ().x;
@@ -504,8 +504,8 @@ BuildingsChannelConditionModel::~BuildingsChannelConditionModel ()
 }
 
 Ptr<ChannelCondition>
-BuildingsChannelConditionModel::GetChannelCondition (Ptr<MobilityModel> a,
-                                                     Ptr<MobilityModel> b)
+BuildingsChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
+                                                     Ptr<const MobilityModel> b)
 {
   Ptr<MobilityBuildingInfo> a1 = a->GetObject<MobilityBuildingInfo> ();
   Ptr<MobilityBuildingInfo> b1 = b->GetObject<MobilityBuildingInfo> ();
