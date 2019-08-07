@@ -25,6 +25,8 @@
 #include "ns3/boolean.h"
 #include "ns3/pointer.h"
 #include <cmath>
+#include "ns3/node.h"
+#include "ns3/simulator.h"
 
 namespace ns3 {
 
@@ -50,6 +52,10 @@ ThreeGppPropagationLossModel::GetTypeId (void)
                    BooleanValue (true),
                    MakeBooleanAccessor (&ThreeGppPropagationLossModel::m_shadowingEnabled),
                    MakeBooleanChecker ())
+    .AddAttribute ("UpdatePeriod", "Update the shadow fading after this time.",
+                   TimeValue (MilliSeconds (100.0)),
+                   MakeTimeAccessor (&ThreeGppPropagationLossModel::m_updatePeriod),
+                   MakeTimeChecker ())
   ;
   return tid;
 }
@@ -115,7 +121,61 @@ ThreeGppPropagationLossModel::DoCalcRxPower (double txPowerDbm,
       NS_FATAL_ERROR ("Unknown channel condition");
     }
 
+  if (m_shadowingEnabled)
+    {
+      rxPow -= GetShadowing (a, b, cond->GetLosCondition ());
+    }
+
   return rxPow;
+}
+
+double
+ThreeGppPropagationLossModel::GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const
+{
+  NS_LOG_FUNCTION (this);
+
+  double shadowingValue;
+
+  // compute the channel key
+  uint32_t key = GetKey (a, b);
+
+  // look for the shadowing value in m_shadowingMap
+  bool update = false; // indicates if the shadowing value has to be updated
+  bool notFound = false; // indicates if the shadowing value has not been computed yet
+  if (m_shadowingMap.find (key) != m_shadowingMap.end ())
+    {
+      // found the shadowing value in the map
+      shadowingValue = m_shadowingMap.at (key).m_shadowing;
+
+      // check if it has to be updated:
+      // 1. check if the update period exceeded (update period = 0 means never update)
+      // 2. check if the channel condition has changed
+      if ((m_updatePeriod.GetNanoSeconds () != 0.0 && Simulator::Now () - m_shadowingMap.at (key).m_generatedTime > m_updatePeriod) ||
+          m_shadowingMap.at (key).m_condition != cond)
+        {
+          update = true;
+        }
+    }
+  else
+    {
+      // shadowing value not found for this channel
+      notFound = true;
+    }
+
+  if (notFound || update)
+    {
+      // compute the shadowing value for this channel
+      shadowingValue = ComputeShadowing (a, b, cond);
+
+      // store the shadowing value in the map
+      ShadowingMapItem item;
+      item.m_shadowing = shadowingValue;
+      item.m_generatedTime = Simulator::Now ();
+      item.m_condition = cond;
+      m_shadowingMap [key] = item;
+    }
+
+  return shadowingValue;
 }
 
 int64_t
@@ -135,6 +195,20 @@ ThreeGppPropagationLossModel::Calculate2dDistance (Vector a, Vector b)
   double distance2D = sqrt (x * x + y * y);
 
   return distance2D;
+}
+
+uint32_t
+ThreeGppPropagationLossModel::GetKey (Ptr<MobilityModel> a, Ptr<MobilityModel> b)
+{
+  // use the nodes ids to obtain an unique key for the channel between a and b
+  // sort the nodes ids so that the key is reciprocal
+  uint32_t x1 = std::min (a->GetObject<Node> ()->GetId (), b->GetObject<Node> ()->GetId ());
+  uint32_t x2 = std::max (a->GetObject<Node> ()->GetId (), b->GetObject<Node> ()->GetId ());
+
+  // use the cantor function to obtain the key
+  uint32_t key = (((x1 + x2) * (x1 + x2 + 1)) / 2) + x2;
+
+  return key;
 }
 
 // ------------------------------------------------------------------------- //
@@ -182,7 +256,7 @@ ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
   // compute the breakpoint distance (see 3GPP TR 38.901, Table 7.4.1-1, note 5)
-  double distanceBp = 2.0 * M_PI * a->GetPosition ().z * b->GetPosition ().z * m_frequency / M_C;
+  double distanceBp = GetBpDistance (m_frequency, a->GetPosition ().z, b->GetPosition ().z);
   NS_LOG_DEBUG ("breakpoint distance " << distanceBp);
 
   // compute the 3D distance between a and b
@@ -200,23 +274,11 @@ ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
     {
       // use PL1
       loss = Pl1 (m_frequency, distance3D, m_h, m_w);
-
-      // add the shadow fading
-      if (m_shadowingEnabled)
-        {
-          loss += m_normRandomVariable->GetValue () * 4.0;
-        }
     }
   else
     {
       // use PL2
       loss = Pl1 (m_frequency, distanceBp, m_h, m_w) + 40 * log10 (distance3D / distanceBp);
-
-      // add the shadow fading
-      if (m_shadowingEnabled)
-        {
-          loss += m_normRandomVariable->GetValue () * 6.0;
-        }
     }
 
   NS_LOG_DEBUG ("Loss " << loss);
@@ -254,15 +316,43 @@ ThreeGppRmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
 
   double loss = std::max (GetLossLos (a, b), plNlos);
 
-  // add the shadow fading
-  if (m_shadowingEnabled)
-    {
-      loss += m_normRandomVariable->GetValue () * 8.0;
-    }
-
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
+}
+
+double
+ThreeGppRmaPropagationLossModel::ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const
+{
+  double shadowingLoss;
+
+  if (cond == ChannelCondition::LosConditionValue::LOS)
+    {
+      // compute the 2D distance between the two nodes
+      double distance2d = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
+
+      // compute the breakpoint distance (see 3GPP TR 38.901, Table 7.4.1-1, note 5)
+      double distanceBp = GetBpDistance (m_frequency, a->GetPosition ().z, b->GetPosition ().z);
+
+      if (distance2d <= distanceBp)
+        {
+          shadowingLoss = m_normRandomVariable->GetValue () * 4.0;
+        }
+      else
+        {
+          shadowingLoss = m_normRandomVariable->GetValue () * 6.0;
+        }
+    }
+  else if (cond == ChannelCondition::LosConditionValue::NLOS)
+    {
+      shadowingLoss = m_normRandomVariable->GetValue () * 8.0;
+    }
+  else
+    {
+      NS_FATAL_ERROR ("Unknown channel condition");
+    }
+
+  return shadowingLoss;
 }
 
 double
@@ -350,6 +440,13 @@ ThreeGppRmaPropagationLossModel::Pl1 (double frequency, double distance3D, doubl
 {
   double loss = 20.0 * log10 (40.0 * M_PI * distance3D * frequency / 1e9 / 3.0) + std::min (0.03 * pow (h, 1.72), 10.0) * log10 (distance3D) - std::min (0.044 * pow (h, 1.72), 14.77) + 0.002 * log10 (h) * distance3D;
   return loss;
+}
+
+double
+ThreeGppRmaPropagationLossModel::GetBpDistance (double frequency, double hA, double hB)
+{
+  double distanceBp = 2.0 * M_PI * hA * hB * frequency / M_C;
+  return distanceBp;
 }
 
 // ------------------------------------------------------------------------- //
@@ -440,11 +537,6 @@ ThreeGppUmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
       loss = 28.0 + 40.0 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9) - 9.0 * log10 (pow (distanceBp, 2) + pow (hA - hB, 2));
     }
 
-  // add the shadow fading
-  if (m_shadowingEnabled)
-    {
-      loss += m_normRandomVariable->GetValue () * 4.0;
-    }
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
@@ -463,15 +555,30 @@ ThreeGppUmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   // NOTE we use the Optional NLOS pathloss formula
   double loss = 32.4 + 20.0 * log10 (m_frequency / 1e9) + 30 * log10 (distance3D);
 
-  // add the shadow fading
-  if (m_shadowingEnabled)
-    {
-      loss += m_normRandomVariable->GetValue () * 7.8;
-    }
-
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
+}
+
+double
+ThreeGppUmaPropagationLossModel::ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const
+{
+  double shadowingLoss;
+
+  if (cond == ChannelCondition::LosConditionValue::LOS)
+    {
+      shadowingLoss = m_normRandomVariable->GetValue () * 4.0;
+    }
+  else if (cond == ChannelCondition::LosConditionValue::NLOS)
+    {
+      shadowingLoss = m_normRandomVariable->GetValue () * 7.8;
+    }
+  else
+    {
+      NS_FATAL_ERROR ("Unknown channel condition");
+    }
+
+  return shadowingLoss;
 }
 
 // ------------------------------------------------------------------------- //
@@ -552,11 +659,6 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
       loss = 32.4 + 40.0 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9) - 9.5 * log10 (pow (distanceBp, 2) + pow (hA - hB, 2));
     }
 
-  // add the shadow fading
-  if (m_shadowingEnabled)
-    {
-      loss += m_normRandomVariable->GetValue () * 4.0;
-    }
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
@@ -575,14 +677,30 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   // NOTE we use the Optional NLOS pathloss formula
   double loss = 32.4 + 20.0 * log10 (m_frequency / 1e9) + 31.9 * log10 (distance3D);
 
-  // add the shadow fading
-  if (m_shadowingEnabled)
-    {
-      loss += m_normRandomVariable->GetValue () * 8.2;
-    }
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
+}
+
+double
+ThreeGppUmiStreetCanyonPropagationLossModel::ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const
+{
+  double shadowingLoss;
+
+  if (cond == ChannelCondition::LosConditionValue::LOS)
+    {
+      shadowingLoss = m_normRandomVariable->GetValue () * 4.0;
+    }
+  else if (cond == ChannelCondition::LosConditionValue::NLOS)
+    {
+      shadowingLoss = m_normRandomVariable->GetValue () * 8.2;
+    }
+  else
+    {
+      NS_FATAL_ERROR ("Unknown channel condition");
+    }
+
+  return shadowingLoss;
 }
 
 // ------------------------------------------------------------------------- //
@@ -628,11 +746,6 @@ ThreeGppIndoorOfficePropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   // compute the pathloss (see 3GPP TR 38.901, Table 7.4.1-1)
   double loss = 32.4 + 17.3 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9);
 
-  // add the shadow fading
-  if (m_shadowingEnabled)
-    {
-      loss += m_normRandomVariable->GetValue () * 3.0;
-    }
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
@@ -657,14 +770,30 @@ ThreeGppIndoorOfficePropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   double plNlos = 17.3 + 38.3 * log10 (distance3D) + 24.9 * log10 (m_frequency / 1e9);
   double loss = std::max (GetLossLos (a, b), plNlos);
 
-  // add the shadow fading
-  if (m_shadowingEnabled)
-    {
-      loss += m_normRandomVariable->GetValue () * 8.03;
-    }
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
+}
+
+double
+ThreeGppIndoorOfficePropagationLossModel::ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const
+{
+  double shadowingLoss;
+
+  if (cond == ChannelCondition::LosConditionValue::LOS)
+    {
+      shadowingLoss = m_normRandomVariable->GetValue () * 3.0;
+    }
+  else if (cond == ChannelCondition::LosConditionValue::NLOS)
+    {
+      shadowingLoss = m_normRandomVariable->GetValue () * 8.03;
+    }
+  else
+    {
+      NS_FATAL_ERROR ("Unknown channel condition");
+    }
+
+  return shadowingLoss;
 }
 
 } // namespace ns3

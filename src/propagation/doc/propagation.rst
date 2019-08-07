@@ -586,39 +586,46 @@ in meters; the pathloss :math:`L` in dB is calculated as:
 ThreeGppPropagationLossModel
 ============================
 
-This is a base class for the pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_. There are four derived class, each one implementing a propagation model for a different scenario:
+This is a base class for the pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_.
+The main method is DoCalcRxPower, which retrieves the LOS/NLOS channel condition and computes the propagation loss accordingly, taking into account both the pathloss and the shadow fading (if enabled).
+In order to retrieve the LOS/NLOS channel state, it relies on an instance of the class ChannelConditionModel, which has to be properly set through the method SetChannelConditionModel (conditionModel).
+To compute the pathloss, it relies on the methods GetLossLos and GetLossNlos, whose implementation is left to the derived classes.
+The shadowing component can be enabled/disabled through the attribute "ShadowingEnabled".
+When the shadowing component is enabled, it is possible to specify its update period through the attribute "UpdatePeriod", i.e., the shadowing loss is stored in the map m_shadowingMap and recomputed if the specified updated period exceeded, or if the LOS/NLOS channel condition changed.
+To compute the shadowing loss, it relies on the method ComputeShadowing, which is implemented in the derived classes.
+There are four derived class, each one implementing a propagation model for a different scenario:
 
 ThreeGppRMaPropagationLossModel
 ###############################
 
-This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the RMa scenario. It supports frequencies between 0.5 and 7 GHz. In order to retrieve the LOS/NLOS channel state it relies on an instance of the class ChannelConditionModel, which has to be properly set through the method SetChannelConditionModel (conditionModel). It is possible to configure some scenario-related parameters through the attributes AvgBuildingHeight and AvgStreetWidth. Also, it is possible to enable or disable the shadowing component through the attribute ShadowingEnabled.
+This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the RMa scenario. It supports frequencies between 0.5 and 7 GHz. It is possible to configure some scenario-related parameters through the attributes AvgBuildingHeight and AvgStreetWidth.
 
-As specified in the TR, the 2D distance between the transmitter and the receiver should be between 10 m and 10 km for the LOS case, or between 10 m and 5 km for the NLOS case, otherwise the model may not be accurate (a warning message is printed). Also, the height of the base station (hBS) should be between 10 m and 150 m, while the height of the user terminal (hUT) should be between 1 m and 10 m.
+As specified in the TR, the 2D distance between the transmitter and the receiver should be between 10 m and 10 km for the LOS case, or between 10 m and 5 km for the NLOS case, otherwise the model may not be accurate (a warning message is printed if the user has enabled logging on the model). Also, the height of the base station (hBS) should be between 10 m and 150 m, while the height of the user terminal (hUT) should be between 1 m and 10 m.
 
 The model is intended to be used for BS-UT links, however we may need to compute the pathloss between two BSs or UTs, e.g., to evaluate the interference. In order to apply the model, we need to retrieve the values of hBS and hUT, but in these cases one of the two cannot be set (hBS for the UT-UT case and hUT for the BS-BS case). In the current implementation, the unknown value is set as close as possible to the actual height of the node considering its validity range. For instance, if we need to compute the pathloss between two UTs with height 1.5 m, we set hUT = 1.5 m and hBS = 10 m.
 
 ThreeGppUMaPropagationLossModel
 ###############################
 
-This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the UMa scenario. It supports frequencies between 0.5 and 100 GHz. In order to retrieve the LOS/NLOS channel state, it relies on an instance of the class ChannelConditionModel, which has to be properly set through the method SetChannelConditionModel (conditionModel).
+This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the UMa scenario. It supports frequencies between 0.5 and 100 GHz.
 
 In the current implementation, the optional pathloss formula is used for the NLOS case.
 
-As specified in the TR, the 2D distance between the transmitter and the receiver should be between 10 m and 5 km for the LOS case, otherwise the model may not be accurate (a warning message is printed). Also, the height of the base station (hBS) should be 25 m and the height of the user terminal (hUT) should be between 1.5 m and 13 m (the validity range of hUT is reduced because for the computation of the breakpoint distance we assume hE = 1 m).
+As specified in the TR, the 2D distance between the transmitter and the receiver should be between 10 m and 5 km for the LOS case, otherwise the model may not be accurate (a warning message is printed if the user has enabled logging on the model). Also, the height of the base station (hBS) should be 25 m and the height of the user terminal (hUT) should be between 1.5 m and 13 m (the validity range of hUT is reduced because for the computation of the breakpoint distance we assume hE = 1 m).
 
 ThreeGppUmiStreetCanyonPropagationLossModel
 ###########################################
 
-This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the UMi-Street Canyon scenario. It supports frequencies between 0.5 and 100 GHz. In order to retrieve the LOS/NLOS channel state, it relies on an instance of the class ChannelConditionModel, which has to be properly set through the method SetChannelConditionModel (conditionModel).
+This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the UMi-Street Canyon scenario. It supports frequencies between 0.5 and 100 GHz.
 
 In the current implementation, the optional pathloss formula is used for the NLOS case.
 
-As specified in the TR, the 2D distance between the transmitter and the receiver should be between 10 m and 5 km for the LOS case, otherwise the model may not be accurate (a warning message is printed). Also, the height of the base station (hBS) should be 25 m and the height of the user terminal (hUT) should be between 1.5 m and 22.5 m.
+As specified in the TR, the 2D distance between the transmitter and the receiver should be between 10 m and 5 km for the LOS case, otherwise the model may not be accurate (a warning message is printed if the user has enabled logging on the model). Also, the height of the base station (hBS) should be 25 m and the height of the user terminal (hUT) should be between 1.5 m and 22.5 m.
 
 ThreeGppIndoorOfficePropagationLossModel
 ########################################
 
-This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the Indoor-Office scenario. It supports frequencies between 0.5 and 100 GHz. In order to retrieve the LOS/NLOS channel state, it relies on an instance of the class ChannelConditionModel, which has to be properly set through the method SetChannelConditionModel (conditionModel).
+This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the Indoor-Office scenario. It supports frequencies between 0.5 and 100 GHz.
 
 As specified in the TR, the 3D distance between the transmitter and the receiver should be between 1 m and 150 m both for the LOS and NLOS cases, otherwise the model may not be accurate (a warning log message is printed if the user has enabled logging on the model).
 

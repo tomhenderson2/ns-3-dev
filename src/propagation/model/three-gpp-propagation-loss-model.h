@@ -22,6 +22,7 @@
 
 #include "ns3/propagation-loss-model.h"
 #include "ns3/channel-condition-model.h"
+#include "ns3/nstime.h"
 
 namespace ns3 {
 
@@ -125,6 +126,33 @@ private:
    */
   virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
 
+  /**
+   * \brief Retrieves the shadowing value by looking at m_shadowingMap.
+   * If not found or if it has to be updated it generates a new independent
+   * realization and stores it in the map.
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \param cond the LOS/NLOS channel condition
+   * \return shadowing value
+   */
+  double GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const;
+
+  /**
+   * \brief Generates a shadowing realization.
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \param cond the LOS/NLOS channel condition
+   * \return shadowing loss
+   */
+  virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const = 0;
+
+  /**
+   * \brief Returns an unique and reciprocal key for the channel between a and b.
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \return channel key
+   */
+  static uint32_t GetKey (Ptr<MobilityModel> a, Ptr<MobilityModel> b);
 
 protected:
   /**
@@ -139,6 +167,17 @@ protected:
   double m_frequency; //!< operating frequency in Hz
   bool m_shadowingEnabled; //!< enable/disable shadowing
   Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
+
+  /** Define a struct for the m_shadowingMap entries */
+  struct ShadowingMapItem
+  {
+    double m_shadowing; //!< the shadowing value
+    Time m_generatedTime; //!< the generation time
+    ChannelCondition::LosConditionValue m_condition; //!< the LOS/NLOS condition
+  };
+
+  mutable std::map<uint32_t, ShadowingMapItem> m_shadowingMap; //!< map to store the shadowing values
+  Time m_updatePeriod; //!< defines the update period for the shadow fading
 };
 
 /**
@@ -201,6 +240,15 @@ private:
   virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
+   * \brief Generates a shadowing realization.
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \param cond the LOS/NLOS channel condition
+   * \return shadowing loss
+   */
+  virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
+
+  /**
    * \brief Sets the BS height. If the nodes' heights are not within the
    * validity range, the default values are used
    * \param za height of the first node in meters
@@ -227,6 +275,14 @@ private:
    * \return result of the PL1 formula
    */
   static double Pl1 (double frequency, double distance3D, double h, double w);
+
+  /**
+   * \brief Computes the breakpoint distance for the RMa scenario
+   * \param hA height of the tx node in meters
+   * \param hB height of the rx node in meters
+   * \return the breakpoint distance in meters
+   */
+  static double GetBpDistance (double frequency, double hA, double hB);
 
   double m_h; //!< average building height in meters
   double m_w; //!< average street width in meters
@@ -290,6 +346,15 @@ private:
    * \return pathloss value
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+
+  /**
+   * \brief Generates a shadowing realization.
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \param cond the LOS/NLOS channel condition
+   * \return shadowing loss
+   */
+  virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Computes the breakpoint distance
@@ -360,6 +425,15 @@ private:
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   /**
+   * \brief Generates a shadowing realization.
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \param cond the LOS/NLOS channel condition
+   * \return shadowing loss
+   */
+  virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
+
+  /**
    * \brief Computes the breakpoint distance
    * \param hA height of the tx node in meters
    * \param hB height of the rx node in meters
@@ -426,6 +500,15 @@ private:
    * \return pathloss value
    */
   double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+
+  /**
+   * \brief Generates a shadowing realization.
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \param cond the LOS/NLOS channel condition
+   * \return shadowing loss
+   */
+  virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
 };
 
 } // namespace ns3

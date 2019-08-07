@@ -625,6 +625,114 @@ ThreeGppIndoorOfficePropagationLossModelTestCase::DoRun (void)
     }
 }
 
+// Test to check if the shadow fading is correctly updated
+class ThreeGppShadowingTestCase : public TestCase
+{
+public:
+  ThreeGppShadowingTestCase ();
+  virtual ~ThreeGppShadowingTestCase ();
+
+private:
+  virtual void DoRun (void);
+
+  /**
+   * Set the desired channel condition, compute the propagation loss, and check
+   * if it is correctly updated
+   * \param a the first mobility model
+   * \param b the second mobility model
+   * \param updated true if the shadowing value should be different from the
+   *        previous one, false otherwise
+   * \param isLos true if the channel condition has to be set to LOS, false
+   *        otherwise
+   */
+  void EvaluateLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b, bool updated, bool isLos);
+
+  Ptr<ThreeGppPropagationLossModel> m_lossModel; //!< the propagation loss model
+  double m_currentLoss; //!< used to store the current loss value
+};
+
+ThreeGppShadowingTestCase::ThreeGppShadowingTestCase ()
+  : TestCase ("Test to check if the shadow fading is correctly updated")
+{
+}
+
+ThreeGppShadowingTestCase::~ThreeGppShadowingTestCase ()
+{
+}
+
+void
+ThreeGppShadowingTestCase::EvaluateLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b, bool updated, bool isLos)
+{
+  // set the channel condition
+  if (isLos)
+    {
+      // place the two nodes in LOS
+      a->SetPosition (Vector (0.0, 0.0, 3.0));
+      b->SetPosition (Vector (10.0, 0.0, 1.0));
+    }
+  else
+    {
+      // place the nodes in between the building
+      a->SetPosition (Vector (0.0, 100.0, 3.0));
+      b->SetPosition (Vector (10.0, 100.0, 1.0));
+    }
+
+  double loss = m_lossModel->CalcRxPower (0, a, b);
+  NS_LOG_INFO ("m_currentLoss " << m_currentLoss << " new loss " << loss);
+
+  NS_TEST_EXPECT_MSG_EQ ((loss != m_currentLoss), updated, "The shadow fading is not correctly updated");
+
+  // update m_currentLoss
+  m_currentLoss = loss;
+}
+
+void
+ThreeGppShadowingTestCase::DoRun (void)
+{
+  // Create the nodes for BS and UT
+  NodeContainer nodes;
+  nodes.Create (2);
+
+  // Create the mobility models
+  Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
+  nodes.Get (0)->AggregateObject (a);
+  Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
+  nodes.Get (1)->AggregateObject (b);
+
+  // Create a building which will be used to simulate the NLOS state
+  Ptr<Building> building = Create<Building> ();
+  building->SetBoundaries (Box (0.25, 0.75, 99.0, 101.0, 0.0, 50.0));
+  BuildingsHelper::Install (nodes);
+
+  // Use the building channel condition model, so that we have a deterministic
+  // LOS/NLOS channel state
+  Ptr<ChannelConditionModel> condModel = CreateObject<BuildingsChannelConditionModel> ();
+
+  // Create the propagation loss model
+  m_lossModel = CreateObject<ThreeGppIndoorOfficePropagationLossModel> ();
+  m_lossModel->SetAttribute ("Frequency", DoubleValue (3.5e9));
+  m_lossModel->SetAttribute ("ShadowingEnabled", BooleanValue (true)); // enable the shadow fading
+  m_lossModel->SetAttribute ("UpdatePeriod", TimeValue (MilliSeconds (100))); // update the shadow fading every 100 ms
+  m_lossModel->SetChannelConditionModel (condModel);
+
+  // initialize m_currentLoss
+  a->SetPosition (Vector (0.0, 0.0, 3.0));
+  b->SetPosition (Vector (10.0, 0.0, 1.0));
+  m_currentLoss = m_lossModel->CalcRxPower (0, a, b);
+
+  // this is scheduled before the update period, the shadowing loss should not be updated
+  Simulator::Schedule (MilliSeconds (1), &ThreeGppShadowingTestCase::EvaluateLoss, this, a, b, 0, 1);
+
+  // this is scheduled after the update period, the shadowing loss should be updated
+  Simulator::Schedule (MilliSeconds (101), &ThreeGppShadowingTestCase::EvaluateLoss, this, a, b, 1, 1);
+
+  // change the channel condition to NLOS, the shadowing value should be updated
+  Simulator::Schedule (MilliSeconds (102), &ThreeGppShadowingTestCase::EvaluateLoss, this, a, b, 1, 0);
+
+  Simulator::Run ();
+  Simulator::Destroy ();
+}
+
 class ThreeGppPropagationLossModelsTestSuite : public TestSuite
 {
 public:
@@ -638,6 +746,7 @@ ThreeGppPropagationLossModelsTestSuite::ThreeGppPropagationLossModelsTestSuite (
   AddTestCase (new ThreeGppUmaPropagationLossModelTestCase, TestCase::QUICK);
   AddTestCase (new ThreeGppUmiPropagationLossModelTestCase, TestCase::QUICK);
   AddTestCase (new ThreeGppIndoorOfficePropagationLossModelTestCase, TestCase::QUICK);
+  AddTestCase (new ThreeGppShadowingTestCase, TestCase::QUICK);
 }
 
 static ThreeGppPropagationLossModelsTestSuite propagationLossModelsTestSuite;
