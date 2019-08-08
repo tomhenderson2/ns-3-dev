@@ -254,6 +254,92 @@ ThreeGppChannelConditionModelTestCase::DoRun (void)
     }
 }
 
+class BuildingsChannelConditionModelTestCase : public TestCase
+{
+public:
+  BuildingsChannelConditionModelTestCase ();
+  virtual ~BuildingsChannelConditionModelTestCase ();
+
+private:
+  virtual void DoRun (void);
+
+  typedef struct
+  {
+    Vector m_positionA;
+    Vector m_positionB;
+    ChannelCondition::LosConditionValue m_losCond;
+  } TestVector;
+
+  TestVectors<TestVector> m_testVectors;
+};
+
+BuildingsChannelConditionModelTestCase::BuildingsChannelConditionModelTestCase ()
+  : TestCase ("Test case for the ThreeGppRmaChannelConditionModel"), m_testVectors ()
+{
+}
+
+BuildingsChannelConditionModelTestCase::~BuildingsChannelConditionModelTestCase ()
+{
+}
+
+void
+BuildingsChannelConditionModelTestCase::DoRun (void)
+{
+  TestVector testVector;
+
+  testVector.m_positionA = Vector (0.0, 5.0, 1.5);
+  testVector.m_positionB = Vector (20.0, 5.0, 1.5);
+  testVector.m_losCond = ChannelCondition::LosConditionValue::NLOS;
+  m_testVectors.Add (testVector);
+
+  testVector.m_positionA = Vector (0.0, 11.0, 1.5);
+  testVector.m_positionB = Vector (20.0, 11.0, 1.5);
+  testVector.m_losCond = ChannelCondition::LosConditionValue::LOS;
+  m_testVectors.Add (testVector);
+
+  testVector.m_positionA = Vector (5.0, 5.0, 1.5);
+  testVector.m_positionB = Vector (20.0, 5.0, 1.5);
+  testVector.m_losCond = ChannelCondition::LosConditionValue::NLOS;
+  m_testVectors.Add (testVector);
+
+  testVector.m_positionA = Vector (4.0, 5.0, 1.5);
+  testVector.m_positionB = Vector (5.0, 5.0, 1.5);
+  testVector.m_losCond = ChannelCondition::LosConditionValue::LOS;
+  m_testVectors.Add (testVector);
+
+  // Deploy nodes and building and get the channel condition
+  NodeContainer nodes;
+  nodes.Create (2);
+
+  Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
+  nodes.Get (0)->AggregateObject (a);
+
+  Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
+  nodes.Get (1)->AggregateObject (b);
+
+  Ptr<BuildingsChannelConditionModel> condModel = CreateObject<BuildingsChannelConditionModel> ();
+
+  Ptr<Building> building = Create<Building> ();
+  building->SetNRoomsX (1);
+  building->SetNRoomsY (1);
+  building->SetNFloors (1);
+  building->SetBoundaries (Box (0.0, 10.0, 0.0, 10.0, 0.0, 5.0));
+
+  BuildingsHelper::Install (nodes);
+
+  for (uint32_t i = 0; i < m_testVectors.GetN (); ++i)
+    {
+      testVector = m_testVectors.Get (i);
+      a->SetPosition (testVector.m_positionA);
+      b->SetPosition (testVector.m_positionB);
+      BuildingsHelper::MakeMobilityModelConsistent ();
+      Ptr<ChannelCondition> cond = condModel->GetChannelCondition (a, b);
+
+      NS_LOG_DEBUG ("Got " << cond->GetLosCondition () << " expected condition " << testVector.m_losCond);
+      NS_TEST_ASSERT_MSG_EQ (cond->GetLosCondition (), testVector.m_losCond, " Got unexpected channel condition");
+    }
+}
+
 class ChannelConditionModelsTestSuite : public TestSuite
 {
 public:
@@ -264,6 +350,7 @@ ChannelConditionModelsTestSuite::ChannelConditionModelsTestSuite ()
   : TestSuite ("channel-condition-model", UNIT)
 {
   AddTestCase (new ThreeGppChannelConditionModelTestCase, TestCase::QUICK);
+  AddTestCase (new BuildingsChannelConditionModelTestCase, TestCase::QUICK);
 }
 
 static ChannelConditionModelsTestSuite ChannelConditionModelsTestSuite;
