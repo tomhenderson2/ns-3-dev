@@ -47,7 +47,7 @@
 //    --enablePcap:      enable pcap output [false]
 //
 // By default, the program will step through 7 index values, corresponding
-// to the following MCS 0 to 7 for 20 MHz channel and send UDP packets for 10 seconds 
+// to the following MCS 0 to 7 for 20 MHz channel and send UDP packets for 10 seconds
 // through channel model-D. The program utilizes the new based PHY abstraction method
 // for frequency selective channels
 //
@@ -55,7 +55,7 @@
 //
 //wifiType: ns3::SpectrumWifiPhy
 //Distance:[60,50,40,30,20,10,8,5]m for MCS 0 to 7; TxPower: 1 dBm (1.3 mW)
-//index   MCS Rate (Mb/s) Tput (Mb/s) Received 
+//index   MCS Rate (Mb/s) Tput (Mb/s) Received
 //    0     0       6.5     4.04041    5196
 //    1     1        13     7.63448    9818
 //    2     2      19.5     6.56916    8448
@@ -97,24 +97,24 @@ std::vector<double> m_per;
 Time m_rxdurationTh = Time (10000);
 
 void
-SignalSnrPer(Time rxDuration, double snr ,double per)
+SignalSnrPer (Time rxDuration, double snr,double per)
 {
   if (rxDuration > m_rxdurationTh) // threshold check to skip managment frames
-  {
-   m_snr.push_back(10*log10(snr));
-   m_per.push_back(per);
-  }
+    {
+      m_snr.push_back (10 * log10 (snr));
+      m_per.push_back (per);
+    }
 }
 int main (int argc, char *argv[])
 {
   bool udp = true;
   double distance[] = {60,50,40,30,20,10,8,5};
   double simulationTime = 10; //seconds
-  uint16_t index =256;
+  uint16_t index = 256;
   std::string channeltype = "tgn-D";
   std::string errorModelType = "ns3::MatlabOfdmErrorRateModel";
   bool enablePcap = false;
-  bool enableEesmPlot = true;      
+  bool enableEesmPlot = true;
   const uint32_t tcpPacketSize = 1448;
 
   CommandLine cmd;
@@ -128,29 +128,29 @@ int main (int argc, char *argv[])
   uint16_t startIndex = 0;
   uint16_t stopIndex = 7;
   if (index < 8)
-   {
+    {
       startIndex = index;
       stopIndex = index;
-   }
- 
-  std::cout << "wifiType: ns3::SpectrumWifiPhy" << std::endl; 
+    }
+
+  std::cout << "wifiType: ns3::SpectrumWifiPhy" << std::endl;
   std::cout << "Distance:[60,50,40,30,20,10,8,5]m for MCS 0 to 7" << "; TxPower: 1 dBm (1.3 mW)" << std::endl;
   std::cout << std::setw (5) << "index" <<
-    std::setw (6) << "MCS" <<
-    std::setw (12) << "Rate (Mb/s)" <<
-    std::setw (12) << "Tput (Mb/s)" <<
-    std::setw (10) << "Received " <<
-    std::endl;
+  std::setw (6) << "MCS" <<
+  std::setw (12) << "Rate (Mb/s)" <<
+  std::setw (12) << "Tput (Mb/s)" <<
+  std::setw (10) << "Received " <<
+  std::endl;
   std::ofstream SnrPerfile;
   if (enableEesmPlot)
-       {
-         SnrPerfile.open("wifi-eesm-comparison-11n.plt"); 
-       }
-  
+    {
+      SnrPerfile.open ("wifi-eesm-comparison-11n.plt");
+    }
+
   Gnuplot SnrPerplot = Gnuplot ("wifi-eesm-comparison-11n.eps");
-      
-   
- for (uint16_t i = startIndex; i <= stopIndex; i++)
+
+
+  for (uint16_t i = startIndex; i <= stopIndex; i++)
     {
       uint32_t payloadSize;
       if (udp)
@@ -166,13 +166,13 @@ int main (int argc, char *argv[])
 
       NodeContainer wifiStaNodes;
       wifiStaNodes.Create (2);
-      
+
       SpectrumWifiPhyHelper spectrumPhy = SpectrumWifiPhyHelper::Default ();
 
       Config::SetDefault ("ns3::SpectrumWifiPhy::FastFadingChannelType", StringValue (channeltype));
-    
+
       //Ptr<SingleModelSpectrumChannel> spectrumChannel = CreateObject<SingleModelSpectrumChannel> ();
-      Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();  
+      Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
       Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
       lossModel->SetFrequency (5.180e9);
       spectrumChannel->AddPropagationLossModel (lossModel);
@@ -186,14 +186,14 @@ int main (int argc, char *argv[])
       spectrumPhy.SetErrorRateModel (errorModelType);
       spectrumPhy.Set ("Frequency", UintegerValue (5180));
       spectrumPhy.Set ("TxPowerStart", DoubleValue (1)); // dBm  (1.26 mW)
-      spectrumPhy.Set ("TxPowerEnd", DoubleValue (1));     
+      spectrumPhy.Set ("TxPowerEnd", DoubleValue (1));
       spectrumPhy.Set ("ChannelWidth", UintegerValue (20));
 
       if (i <= 7)
         {
           spectrumPhy.Set ("ChannelWidth", UintegerValue (20));
         }
-     
+
       WifiHelper wifi;
       wifi.SetStandard (WIFI_PHY_STANDARD_80211n_5GHZ);
       WifiMacHelper mac;
@@ -201,7 +201,7 @@ int main (int argc, char *argv[])
       Ssid ssid = Ssid ("ns380211n");
       std::string modeString = "HtMcs0";
       Gnuplot2dDataset matlabofdmdataset ("ErrorModel");
-      Gnuplot2dDataset SnrPerdataset ("EESM"); 
+      Gnuplot2dDataset SnrPerdataset ("EESM");
 
       double datarate = 0;
       StringValue DataRate;
@@ -209,67 +209,67 @@ int main (int argc, char *argv[])
         {
           DataRate = StringValue ("HtMcs0");
           datarate = 6.5;
-          modeString = "HtMcs0";    
-          matlabofdmdataset.SetTitle("AWGN HtMcs0");
-          SnrPerdataset.SetTitle("EESM-HtMcs0");
+          modeString = "HtMcs0";
+          matlabofdmdataset.SetTitle ("AWGN HtMcs0");
+          SnrPerdataset.SetTitle ("EESM-HtMcs0");
         }
       else if (i == 1)
         {
           DataRate = StringValue ("HtMcs1");
           datarate = 13;
           modeString = "HtMcs1";
-          matlabofdmdataset.SetTitle("AWGN HtMcs1");
-          SnrPerdataset.SetTitle("EESM-HtMcs1");
+          matlabofdmdataset.SetTitle ("AWGN HtMcs1");
+          SnrPerdataset.SetTitle ("EESM-HtMcs1");
         }
       else if (i == 2)
         {
           DataRate = StringValue ("HtMcs2");
           datarate = 19.5;
           modeString = "HtMcs2";
-          matlabofdmdataset.SetTitle("AWGN HtMcs2");
-          SnrPerdataset.SetTitle("EESM-HtMcs2");
+          matlabofdmdataset.SetTitle ("AWGN HtMcs2");
+          SnrPerdataset.SetTitle ("EESM-HtMcs2");
         }
       else if (i == 3)
         {
           DataRate = StringValue ("HtMcs3");
           datarate = 26;
           modeString = "HtMcs3";
-          matlabofdmdataset.SetTitle("AWGN HtMcs3");
-          SnrPerdataset.SetTitle("EESM-HtMcs3");
+          matlabofdmdataset.SetTitle ("AWGN HtMcs3");
+          SnrPerdataset.SetTitle ("EESM-HtMcs3");
         }
       else if (i == 4)
         {
           DataRate = StringValue ("HtMcs4");
           datarate = 39;
           modeString = "HtMcs4";
-          matlabofdmdataset.SetTitle("AWGN HtMcs4");
-          SnrPerdataset.SetTitle("EESM-HtMcs4");
+          matlabofdmdataset.SetTitle ("AWGN HtMcs4");
+          SnrPerdataset.SetTitle ("EESM-HtMcs4");
         }
       else if (i == 5)
         {
           DataRate = StringValue ("HtMcs5");
           datarate = 52;
           modeString = "HtMcs5";
-          matlabofdmdataset.SetTitle("AWGN HtMcs5");
-          SnrPerdataset.SetTitle("EESM-HtMcs5");
+          matlabofdmdataset.SetTitle ("AWGN HtMcs5");
+          SnrPerdataset.SetTitle ("EESM-HtMcs5");
         }
       else if (i == 6)
         {
           DataRate = StringValue ("HtMcs6");
           datarate = 58.5;
           modeString = "HtMcs6";
-          matlabofdmdataset.SetTitle("AWGN HtMcs6");
-          SnrPerdataset.SetTitle("EESM-HtMcs6");
+          matlabofdmdataset.SetTitle ("AWGN HtMcs6");
+          SnrPerdataset.SetTitle ("EESM-HtMcs6");
         }
       else
         {
           DataRate = StringValue ("HtMcs7");
           datarate = 65;
           modeString = "HtMcs7";
-          matlabofdmdataset.SetTitle("AWGN HtMcs7");
-          SnrPerdataset.SetTitle("EESM-HtMcs7");
+          matlabofdmdataset.SetTitle ("AWGN HtMcs7");
+          SnrPerdataset.SetTitle ("EESM-HtMcs7");
         }
-      m_rxdurationTh = Time (payloadSize * 8000 / datarate);  
+      m_rxdurationTh = Time (payloadSize * 8000 / datarate);
       wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager","DataMode", DataRate,
                                     "ControlMode", DataRate);
 
@@ -278,7 +278,7 @@ int main (int argc, char *argv[])
       mac.SetType ("ns3::AdhocWifiMac",
                    "Ssid", SsidValue (ssid));
       staDevices = wifi.Install (spectrumPhy, mac, wifiStaNodes);
-      
+
       // mobility.
       MobilityHelper mobility;
       Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
@@ -346,8 +346,8 @@ int main (int argc, char *argv[])
           apps.Stop (Seconds (simulationTime + 1));
         }
 
-      if (enableEesmPlot)  
-        {      
+      if (enableEesmPlot)
+        {
           Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/SignalSnrPer", MakeCallback (&SignalSnrPer));
         }
       if (enablePcap)
@@ -375,46 +375,46 @@ int main (int argc, char *argv[])
           totalPacketsThrough = totalBytesRx / tcpPacketSize;
           throughput = totalBytesRx * 8 / (simulationTime * 1000000.0); //Mbit/s
         }
-        std::cout << std::setw (5) << i <<
-        std::setw (6) << (i % 8) <<
-        std::setw (10) << datarate <<
-        std::setw (12) << throughput <<
-        std::setw (8) << totalPacketsThrough << std::endl;
-      
+      std::cout << std::setw (5) << i <<
+      std::setw (6) << (i % 8) <<
+      std::setw (10) << datarate <<
+      std::setw (12) << throughput <<
+      std::setw (8) << totalPacketsThrough << std::endl;
+
       Simulator::Destroy ();
 
-      // plot of PER vs SNR         
-      if (enableEesmPlot)  
-        {      
+      // plot of PER vs SNR
+      if (enableEesmPlot)
+        {
           WifiTxVector txV1;
           txV1.SetMode (modeString);
           Ptr <MatlabOfdmErrorRateModel> matlabofdm = CreateObject<MatlabOfdmErrorRateModel> ();
-          matlabofdm->DoInitialize();
+          matlabofdm->DoInitialize ();
           for (double snr = -5.0; snr <= 30.0; snr += 0.1)
-             {
-               WifiMode mode(modeString);
-               double coderate= (double)mode.GetDataRate(txV1)/(double)mode.GetPhyRate (txV1);
-               double ps = matlabofdm->GetChunkSuccessRate (mode , txV1, std::pow (10.0,snr / 10.0), payloadSize * 8 /coderate);
-               matlabofdmdataset.Add (snr, 1-ps);
-             }          
+            {
+              WifiMode mode (modeString);
+              double coderate = (double)mode.GetDataRate (txV1) / (double)mode.GetPhyRate (txV1);
+              double ps = matlabofdm->GetChunkSuccessRate (mode, txV1, std::pow (10.0,snr / 10.0), payloadSize * 8 / coderate);
+              matlabofdmdataset.Add (snr, 1 - ps);
+            }
           SnrPerdataset.SetStyle (Gnuplot2dDataset::DOTS);
-          for (unsigned i=0; i < m_per.size(); i++) 
-             {
-              SnrPerdataset.Add(m_snr[i],m_per[i]);
-             }
-          m_snr.clear();
-          m_per.clear();
-          SnrPerplot.AddDataset(SnrPerdataset);
+          for (unsigned i = 0; i < m_per.size (); i++)
+            {
+              SnrPerdataset.Add (m_snr[i],m_per[i]);
+            }
+          m_snr.clear ();
+          m_per.clear ();
+          SnrPerplot.AddDataset (SnrPerdataset);
           SnrPerplot.AddDataset (matlabofdmdataset);
-        }  
- 
+        }
+
     } // end for loop
 
-    if (enableEesmPlot)  
-      {       
-        SnrPerplot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
-        SnrPerplot.SetLegend ("SNR(dB)", "Packet Error Rate");
-        SnrPerplot.SetExtra  ("set xrange [-5:30]\n\
+  if (enableEesmPlot)
+    {
+      SnrPerplot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
+      SnrPerplot.SetLegend ("SNR(dB)", "Packet Error Rate");
+      SnrPerplot.SetExtra  ("set xrange [-5:30]\n\
 set log y\n\
 set yrange [0.0001:1]\n\
 set style line 1 linewidth 5 linecolor rgb \"red\" \n\
@@ -426,10 +426,10 @@ set style line 11 linewidth 5 linecolor rgb \"red\" \n\
 set style line 13 linewidth 5 linecolor rgb \"red\" \n\
 set style line 15 linewidth 5 linecolor rgb \"red\" \n\
 set style increment user"                                                                                                                                                                                                                                                         );
-       SnrPerplot.GenerateOutput (SnrPerfile);
-       SnrPerfile.close ();
-      }
+      SnrPerplot.GenerateOutput (SnrPerfile);
+      SnrPerfile.close ();
+    }
 
   return 0;
-} 
+}
 
