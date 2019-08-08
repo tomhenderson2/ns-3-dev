@@ -24,6 +24,8 @@
 #include "ns3/mobility-building-info.h"
 #include "ns3/building-list.h"
 #include <cmath>
+#include "ns3/node.h"
+#include "ns3/simulator.h"
 
 namespace ns3 {
 
@@ -94,6 +96,10 @@ ThreeGppChannelConditionModel::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::ThreeGppChannelConditionModel")
     .SetParent<ChannelConditionModel> ()
     .SetGroupName ("Propagation")
+    .AddAttribute ("UpdatePeriod", "Update the shadow fading after this time.",
+                   TimeValue (MilliSeconds (100.0)),
+                   MakeTimeAccessor (&ThreeGppChannelConditionModel::m_updatePeriod),
+                   MakeTimeChecker ())
   ;
   return tid;
 }
@@ -114,24 +120,62 @@ Ptr<ChannelCondition>
 ThreeGppChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
                                                     Ptr<const MobilityModel> b)
 {
-  // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
-  double pLos = ComputePlos (a, b);
+  Ptr<ChannelCondition> cond;
 
-  // draw a random value
-  double pRef = m_uniformVar->GetValue ();
+  // get the key for this channel
+  uint32_t key = GetKey (a, b);
 
-  // get the channel condition
-  Ptr<ChannelCondition> cond = CreateObject<ChannelCondition> ();
-  if (pRef <= pLos)
+  bool notFound = false; // indicates if the channel condition is not present in the map
+  bool update = false; // indicates if the channel condition has to be updated
+
+  // look for the channel condition in m_channelConditionMap
+  if (m_channelConditionMap.find (key) != m_channelConditionMap.end ())
+  {
+    NS_LOG_DEBUG ("found the channel condition in the map");
+    cond = m_channelConditionMap.at (key).m_condition;
+
+    // check if it has to be updated
+    if (m_updatePeriod.GetNanoSeconds () != 0.0 && Simulator::Now () - m_channelConditionMap.at (key).m_generatedTime > m_updatePeriod)
+    {
+      NS_LOG_DEBUG ("it has to be updated");
+      update = true;
+    }
+  }
+  else
+  {
+    NS_LOG_DEBUG ("channel condition not found");
+    notFound = true;
+  }
+
+  // if the channel condition was not found or if it has to be updated
+  // generate a new channel condition
+  if (notFound || update)
+  {
+    // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
+    double pLos = ComputePlos (a, b);
+
+    // draw a random value
+    double pRef = m_uniformVar->GetValue ();
+
+    // get the channel condition
+    cond = CreateObject<ChannelCondition> ();
+    if (pRef <= pLos)
     {
       // LOS
       cond->SetLosCondition (ChannelCondition::LosConditionValue::LOS);
     }
-  else
+    else
     {
       // NLOS
       cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
     }
+
+    // store the channel condition in m_channelConditionMap
+    Item mapItem;
+    mapItem.m_condition = cond;
+    mapItem.m_generatedTime = Simulator::Now ();
+    m_channelConditionMap [key] = mapItem;
+  }
 
   return cond;
 }
@@ -151,6 +195,20 @@ ThreeGppChannelConditionModel::Calculate2dDistance (Vector a, Vector b)
   double distance2D = sqrt (x * x + y * y);
 
   return distance2D;
+}
+
+uint32_t
+ThreeGppChannelConditionModel::GetKey (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b)
+{
+  // use the nodes ids to obtain an unique key for the channel between a and b
+  // sort the nodes ids so that the key is reciprocal
+  uint32_t x1 = std::min (a->GetObject<Node> ()->GetId (), b->GetObject<Node> ()->GetId ());
+  uint32_t x2 = std::max (a->GetObject<Node> ()->GetId (), b->GetObject<Node> ()->GetId ());
+
+  // use the cantor function to obtain the key
+  uint32_t key = (((x1 + x2) * (x1 + x2 + 1)) / 2) + x2;
+
+  return key;
 }
 
 // ------------------------------------------------------------------------- //
