@@ -1245,6 +1245,15 @@ public:
   typedef void (* EndOfHePreambleCallback)(HePreambleParameters params);
 
   /**
+   * TracedCallback signature for Signal SNR PER callback
+   *
+   * \param duration rx duration
+   * \param snr SNR (linear)
+   * \param per PER
+   */
+  typedef void (* SignalSnrPerCallback)(Time duration, double snr, double per);
+
+  /**
    * Assign a fixed random variable stream number to the random variables
    * used by this model. Return the number of streams (possibly zero) that
    * have been assigned.
@@ -1924,6 +1933,7 @@ private:
   Time m_timeLastPreambleDetected; //!< Record the time the last preamble was detected
 
   Callback<void> m_capabilitiesChangedCallback; //!< Callback when PHY capabilities changed
+  TracedCallback<Time, double ,double> m_signalSnrPer; //!< Signal Power callback
 };
 
 /**
