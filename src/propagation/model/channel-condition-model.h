@@ -33,9 +33,9 @@ class MobilityModel;
 /**
  * \ingroup propagation
  *
- * \brief Carries information about the channel condition
+ * \brief Carries information about the LOS/NLOS channel state
  *
- * The information about the channel condition are aggregated to instances of
+ * Additional information about the channel condition can be aggregated to instances of
  * this class.
  */
 class ChannelCondition : public Object
