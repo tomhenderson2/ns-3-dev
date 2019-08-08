@@ -23,6 +23,7 @@
 #define WIFI_SPECTRUM_SIGNAL_PARAMETERS_H
 
 #include "ns3/spectrum-signal-parameters.h"
+#include "ns3/wifi-mode.h"
 
 namespace ns3 {
 
@@ -55,6 +56,11 @@ struct WifiSpectrumSignalParameters : public SpectrumSignalParameters
    * The packet being transmitted with this signal
    */
   Ptr<Packet> packet;
+
+  /**
+   * The WifiMode
+   */
+  WifiMode wifiMode;
 };
 
 }  // namespace ns3

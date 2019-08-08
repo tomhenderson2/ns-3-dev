@@ -37,6 +37,7 @@ WifiSpectrumSignalParameters::WifiSpectrumSignalParameters (const WifiSpectrumSi
 {
   NS_LOG_FUNCTION (this << &p);
   packet = p.packet;
+  wifiMode = p.wifiMode;
 }
 
 Ptr<SpectrumSignalParameters>
