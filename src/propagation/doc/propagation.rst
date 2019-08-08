@@ -659,36 +659,38 @@ This model is used to retrieve the condition of a channel between two devices. T
 
 The following channel condition models are implemented:
 
-* ThreeGppRmaChannelConditionModel
-* ThreeGppUmaChannelConditionModel
-* ThreeGppUmiStreetCanyonChannelConditionModel
-* ThreeGppIndoorMixedOfficeChannelConditionModel
-* ThreeGppIndoorOpenOfficeChannelConditionModel
+* ThreeGppChannelConditionModel
 * BuildingsChannelConditionModel
 
+ThreeGppChannelConditionModel
+=============================
+This is the base class for the 3GPP channel condition models.
+It provides the possibility to updated the condition of each channel periodically, after a given time period which can be configured through the attribute "UpdatePeriod".
+It has five derived classes implementing the channel condition model described in 3GPP TR 38.901 [38901]_ for different propagation scenarios.
+
 ThreeGppRmaChannelConditionModel
-================================
+################################
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the RMa scenario.
 
 ThreeGppUmaChannelConditionModel
-================================
+################################
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the UMa scenario.
 
 ThreeGppUmiStreetCanyonChannelConditionModel
-============================================
+############################################
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the UMi-Street Canyon scenario.
 
 ThreeGppIndoorMixedOfficeChannelConditionModel
-==============================================
+##############################################
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the Indoor-Mixed office scenario.
 
 ThreeGppIndoorOpenOfficeChannelConditionModel
-=============================================
+#############################################
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the Indoor-Open office scenario.
 
 BuildingsChannelConditionModel
 ==============================
-This determines the channel condition based on the buildings deployed in the scenario.
+This model determines the channel condition based on the buildings deployed in the scenario.
 
 References
 **********
