@@ -31,33 +31,55 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("ChannelConditionModelsTest");
 
-// ===========================================================================
-// This is a test to validate the channel condition models.
-// ===========================================================================
-//
+/**
+ * Test case for the 3GPP channel condition models. It determines the
+ * channel condition multiple times, estimates the LOS probability and
+ * compares it with the value given by the formulas in 3GPP TR 38.901,
+ * Table Table 7.4.2-1.
+ */
 class ThreeGppChannelConditionModelTestCase : public TestCase
 {
 public:
+  /**
+   * Constructor
+   */
   ThreeGppChannelConditionModelTestCase ();
+
+  /**
+   * Destructor
+   */
   virtual ~ThreeGppChannelConditionModelTestCase ();
 
 private:
+  /**
+   * Builds the simulation scenario and perform the tests
+   */
   virtual void DoRun (void);
 
+  /**
+   * Evaluates the channel condition between two nodes by calling the method
+   * GetChannelCondition on m_condModel. If the channel condition is LOS it
+   * increments m_numLos
+   * \param a the mobility model of the first node
+   * \param b the mobility model of the second node
+   */
   void EvaluateChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b);
 
+  /**
+   * Struct containing the parameters for each test
+   */
   typedef struct
   {
-    Vector m_positionA;
-    Vector m_positionB;
+    Vector m_positionA; //!< the position of the first node
+    Vector m_positionB; //!< the position of the second node
     double m_pLos;  //!< LOS probability
-    double m_tolerance;
-    TypeId m_typeId;
+    double m_tolerance; //!< tolerance
+    TypeId m_typeId; //!< the type ID of the channel condition model to be used
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors;
-  Ptr<ThreeGppChannelConditionModel> m_condModel;
-  uint64_t m_numLos;
+  TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
+  Ptr<ThreeGppChannelConditionModel> m_condModel; //!< the channel condition model
+  uint64_t m_numLos; //!< the number of LOS occurrences
 };
 
 ThreeGppChannelConditionModelTestCase::ThreeGppChannelConditionModelTestCase ()
@@ -254,23 +276,41 @@ ThreeGppChannelConditionModelTestCase::DoRun (void)
     }
 }
 
+/**
+ * Test case for the class BuildingsChannelConditionModel. It checks if the
+ * channel condition is correctly determined when a building is deployed in the
+ * scenario
+ */
 class BuildingsChannelConditionModelTestCase : public TestCase
 {
 public:
+  /**
+   * Constructor
+   */
   BuildingsChannelConditionModelTestCase ();
+
+  /**
+   * Destructor
+   */
   virtual ~BuildingsChannelConditionModelTestCase ();
 
 private:
+  /**
+   * Builds the simulation scenario and perform the tests
+   */
   virtual void DoRun (void);
 
+  /**
+   * Struct containing the parameters for each test
+   */
   typedef struct
   {
-    Vector m_positionA;
-    Vector m_positionB;
-    ChannelCondition::LosConditionValue m_losCond;
+    Vector m_positionA; //!< the position of the first node
+    Vector m_positionB; //!< the position of the second node
+    ChannelCondition::LosConditionValue m_losCond; //!< the correct channel condition
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors;
+  TestVectors<TestVector> m_testVectors; //!< array containg all the test vectors
 };
 
 BuildingsChannelConditionModelTestCase::BuildingsChannelConditionModelTestCase ()
@@ -340,6 +380,9 @@ BuildingsChannelConditionModelTestCase::DoRun (void)
     }
 }
 
+/**
+ * Test suite for the channel condition models
+ */
 class ChannelConditionModelsTestSuite : public TestSuite
 {
 public:

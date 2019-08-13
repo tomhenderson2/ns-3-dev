@@ -33,27 +33,44 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppPropagationLossModelsTest");
 
-// Test for the ThreeGppRmaPropagationLossModel class
+/**
+ * Test case for the class ThreeGppRmaPropagationLossModel.
+ * It computes the pathloss between two nodes and compares it with the value
+ * obtained using the formula in 3GPP TR 38.901, Table 7.4.1-1.
+ */
 class ThreeGppRmaPropagationLossModelTestCase : public TestCase
 {
 public:
+  /**
+   * Constructor
+   */
   ThreeGppRmaPropagationLossModelTestCase ();
+
+  /**
+   * Destructor
+   */
   virtual ~ThreeGppRmaPropagationLossModelTestCase ();
 
 private:
+  /**
+   * Build the simulation scenario and run the tests
+   */
   virtual void DoRun (void);
 
+  /**
+   * Struct containing the parameters for each test
+   */
   typedef struct
   {
-    double m_distance; // distance between UT and BS
-    bool m_isLos; // if true LOS, if false NLOS
-    double m_frequency; // carrier frequency
-    double m_pt;  // transmitted power
-    double m_pr;  // received power
-    double m_tolerance;
+    double m_distance; //!< distance between UT and BS
+    bool m_isLos; //!< if true LOS, if false NLOS
+    double m_frequency; //!< carrier frequency
+    double m_pt;  //!< transmitted power
+    double m_pr;  //!< received power
+    double m_tolerance; //!< tolerance
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors;
+  TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
 };
 
 ThreeGppRmaPropagationLossModelTestCase::ThreeGppRmaPropagationLossModelTestCase ()
@@ -181,27 +198,44 @@ ThreeGppRmaPropagationLossModelTestCase::DoRun (void)
     }
 }
 
-// Test for the ThreeGppUmaPropagationLossModel class
+/**
+ * Test case for the class ThreeGppUmaPropagationLossModel.
+ * It computes the pathloss between two nodes and compares it with the value
+ * obtained using the formula in 3GPP TR 38.901, Table 7.4.1-1.
+ */
 class ThreeGppUmaPropagationLossModelTestCase : public TestCase
 {
 public:
+  /**
+   * Constructor
+   */
   ThreeGppUmaPropagationLossModelTestCase ();
+
+  /**
+   * Destructor
+   */
   virtual ~ThreeGppUmaPropagationLossModelTestCase ();
 
 private:
+  /**
+   * Build the simulation scenario and run the tests
+   */
   virtual void DoRun (void);
 
+  /**
+   * Struct containing the parameters for each test
+   */
   typedef struct
   {
-    double m_distance; // distance between UT and BS
-    bool m_isLos; // if true LOS, if false NLOS
-    double m_frequency; // carrier frequency
-    double m_pt;  // transmitted power
-    double m_pr;  // received power
-    double m_tolerance;
+    double m_distance; //!< distance between UT and BS
+    bool m_isLos; //!< if true LOS, if false NLOS
+    double m_frequency; //!< carrier frequency
+    double m_pt; //!< transmitted power
+    double m_pr; //!< received power
+    double m_tolerance; //!< tolerance
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors;
+  TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
 };
 
 ThreeGppUmaPropagationLossModelTestCase::ThreeGppUmaPropagationLossModelTestCase ()
@@ -329,27 +363,44 @@ ThreeGppUmaPropagationLossModelTestCase::DoRun (void)
     }
 }
 
-// Test for the ThreeGppUmiPropagationLossModel class
+/**
+ * Test case for the class ThreeGppUmiStreetCanyonPropagationLossModel.
+ * It computes the pathloss between two nodes and compares it with the value
+ * obtained using the formula in 3GPP TR 38.901, Table 7.4.1-1.
+ */
 class ThreeGppUmiPropagationLossModelTestCase : public TestCase
 {
 public:
+  /**
+   * Constructor
+   */
   ThreeGppUmiPropagationLossModelTestCase ();
+
+  /**
+   * Destructor
+   */
   virtual ~ThreeGppUmiPropagationLossModelTestCase ();
 
 private:
+  /**
+   * Build the simulation scenario and run the tests
+   */
   virtual void DoRun (void);
 
+  /**
+   * Struct containing the parameters for each test
+   */
   typedef struct
   {
-    double m_distance; // distance between UT and BS
-    bool m_isLos; // if true LOS, if false NLOS
-    double m_frequency; // carrier frequency
-    double m_pt;  // transmitted power
-    double m_pr;  // received power
-    double m_tolerance;
+    double m_distance; //!< distance between UT and BS
+    bool m_isLos; //!< if true LOS, if false NLOS
+    double m_frequency; //!< carrier frequency
+    double m_pt;  //!< transmitted power
+    double m_pr;  //!< received power
+    double m_tolerance; //!< tolerance
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors;
+  TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
 };
 
 ThreeGppUmiPropagationLossModelTestCase::ThreeGppUmiPropagationLossModelTestCase ()
@@ -477,27 +528,44 @@ ThreeGppUmiPropagationLossModelTestCase::DoRun (void)
     }
 }
 
-// Test for the ThreeGppIndoorOfficePropagationLossModel class
+/**
+ * Test case for the class ThreeGppIndoorOfficePropagationLossModel.
+ * It computes the pathloss between two nodes and compares it with the value
+ * obtained using the formula in 3GPP TR 38.901, Table 7.4.1-1.
+ */
 class ThreeGppIndoorOfficePropagationLossModelTestCase : public TestCase
 {
 public:
+  /**
+   * Constructor
+   */
   ThreeGppIndoorOfficePropagationLossModelTestCase ();
+
+  /**
+   * Destructor
+   */
   virtual ~ThreeGppIndoorOfficePropagationLossModelTestCase ();
 
 private:
+  /**
+   * Build the simulation scenario and run the tests
+   */
   virtual void DoRun (void);
 
+  /**
+   * Struct containing the parameters for each test
+   */
   typedef struct
   {
-    double m_distance; // distance between UT and BS
-    bool m_isLos; // if true LOS, if false NLOS
+    double m_distance; //!< distance between UT and BS
+    bool m_isLos; //!< if true LOS, if false NLOS
     double m_frequency; // carrier frequency
-    double m_pt;  // transmitted power
-    double m_pr;  // received power
-    double m_tolerance;
+    double m_pt;  //!< transmitted power
+    double m_pr;  //!< received power
+    double m_tolerance; //!< tolerance
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors;
+  TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
 };
 
 ThreeGppIndoorOfficePropagationLossModelTestCase::ThreeGppIndoorOfficePropagationLossModelTestCase ()
