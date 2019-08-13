@@ -629,6 +629,13 @@ This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP
 
 As specified in the TR, the 3D distance between the transmitter and the receiver should be between 1 m and 150 m both for the LOS and NLOS cases, otherwise the model may not be accurate (a warning log message is printed if the user has enabled logging on the model).
 
+Testing
+#######
+
+The test suite ThreeGppPropagationLossModelsTestSuite provides test cases for the classes
+implementing the 3GPP pathloss models. In particular, it computes the pathloss between
+two nodes and compares it with the value obtained using the formulas in 3GPP TR 38.901 [38901]_, Table 7.4.1-1.
+
 PropagationDelayModel
 *********************
 
@@ -691,6 +698,19 @@ This implements the statistical channel condition model described in 3GPP TR 38.
 BuildingsChannelConditionModel
 ==============================
 This model determines the channel condition based on the buildings deployed in the scenario.
+
+Testing
+=======
+The test suite ChannelConditionModelsTestSuite contains two test cases:
+
+* ThreeGppChannelConditionModelTestCase, which tests all the 3GPP channel condition
+models. It determines the channel condition between two nodes multiple times,
+estimates the LOS probability, and compares it with the value given by the formulas in
+3GPP TR 38.901 [38901]_, Table 7.4.2-1
+
+* BuildingsChannelConditionModelTestCase, which tests the class BuildingsChannelConditionModel.
+It checks if the channel condition between two nodes is correctly determined when a
+building is deployed
 
 References
 **********
