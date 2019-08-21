@@ -695,22 +695,14 @@ ThreeGppIndoorOpenOfficeChannelConditionModel
 `````````````````````````````````````````````
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the Indoor-Open office scenario.
 
-BuildingsChannelConditionModel
-==============================
-This model determines the channel condition based on the buildings deployed in the scenario.
-
 Testing
 =======
-The test suite ChannelConditionModelsTestSuite contains two test cases:
+The test suite ChannelConditionModelsTestSuite contains a single test case:
 
 * ThreeGppChannelConditionModelTestCase, which tests all the 3GPP channel condition
 models. It determines the channel condition between two nodes multiple times,
 estimates the LOS probability, and compares it with the value given by the formulas in
 3GPP TR 38.901 [38901]_, Table 7.4.2-1
-
-* BuildingsChannelConditionModelTestCase, which tests the class BuildingsChannelConditionModel.
-It checks if the channel condition between two nodes is correctly determined when a
-building is deployed
 
 References
 **********

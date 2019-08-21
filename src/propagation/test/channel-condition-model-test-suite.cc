@@ -25,7 +25,7 @@
 #include "ns3/channel-condition-model.h"
 #include "ns3/constant-position-mobility-model.h"
 #include "ns3/simulator.h"
-#include "ns3/buildings-module.h"
+#include "ns3/node-container.h"
 
 using namespace ns3;
 
@@ -277,110 +277,6 @@ ThreeGppChannelConditionModelTestCase::DoRun (void)
 }
 
 /**
- * Test case for the class BuildingsChannelConditionModel. It checks if the
- * channel condition is correctly determined when a building is deployed in the
- * scenario
- */
-class BuildingsChannelConditionModelTestCase : public TestCase
-{
-public:
-  /**
-   * Constructor
-   */
-  BuildingsChannelConditionModelTestCase ();
-
-  /**
-   * Destructor
-   */
-  virtual ~BuildingsChannelConditionModelTestCase ();
-
-private:
-  /**
-   * Builds the simulation scenario and perform the tests
-   */
-  virtual void DoRun (void);
-
-  /**
-   * Struct containing the parameters for each test
-   */
-  typedef struct
-  {
-    Vector m_positionA; //!< the position of the first node
-    Vector m_positionB; //!< the position of the second node
-    ChannelCondition::LosConditionValue m_losCond; //!< the correct channel condition
-  } TestVector;
-
-  TestVectors<TestVector> m_testVectors; //!< array containg all the test vectors
-};
-
-BuildingsChannelConditionModelTestCase::BuildingsChannelConditionModelTestCase ()
-  : TestCase ("Test case for the ThreeGppRmaChannelConditionModel"), m_testVectors ()
-{
-}
-
-BuildingsChannelConditionModelTestCase::~BuildingsChannelConditionModelTestCase ()
-{
-}
-
-void
-BuildingsChannelConditionModelTestCase::DoRun (void)
-{
-  TestVector testVector;
-
-  testVector.m_positionA = Vector (0.0, 5.0, 1.5);
-  testVector.m_positionB = Vector (20.0, 5.0, 1.5);
-  testVector.m_losCond = ChannelCondition::LosConditionValue::NLOS;
-  m_testVectors.Add (testVector);
-
-  testVector.m_positionA = Vector (0.0, 11.0, 1.5);
-  testVector.m_positionB = Vector (20.0, 11.0, 1.5);
-  testVector.m_losCond = ChannelCondition::LosConditionValue::LOS;
-  m_testVectors.Add (testVector);
-
-  testVector.m_positionA = Vector (5.0, 5.0, 1.5);
-  testVector.m_positionB = Vector (20.0, 5.0, 1.5);
-  testVector.m_losCond = ChannelCondition::LosConditionValue::NLOS;
-  m_testVectors.Add (testVector);
-
-  testVector.m_positionA = Vector (4.0, 5.0, 1.5);
-  testVector.m_positionB = Vector (5.0, 5.0, 1.5);
-  testVector.m_losCond = ChannelCondition::LosConditionValue::LOS;
-  m_testVectors.Add (testVector);
-
-  // Deploy nodes and building and get the channel condition
-  NodeContainer nodes;
-  nodes.Create (2);
-
-  Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
-  nodes.Get (0)->AggregateObject (a);
-
-  Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
-  nodes.Get (1)->AggregateObject (b);
-
-  Ptr<BuildingsChannelConditionModel> condModel = CreateObject<BuildingsChannelConditionModel> ();
-
-  Ptr<Building> building = Create<Building> ();
-  building->SetNRoomsX (1);
-  building->SetNRoomsY (1);
-  building->SetNFloors (1);
-  building->SetBoundaries (Box (0.0, 10.0, 0.0, 10.0, 0.0, 5.0));
-
-  BuildingsHelper::Install (nodes);
-
-  for (uint32_t i = 0; i < m_testVectors.GetN (); ++i)
-    {
-      testVector = m_testVectors.Get (i);
-      a->SetPosition (testVector.m_positionA);
-      b->SetPosition (testVector.m_positionB);
-      BuildingsHelper::MakeMobilityModelConsistent ();
-      Ptr<ChannelCondition> cond = condModel->GetChannelCondition (a, b);
-
-      NS_LOG_DEBUG ("Got " << cond->GetLosCondition () << " expected condition " << testVector.m_losCond);
-      NS_TEST_ASSERT_MSG_EQ (cond->GetLosCondition (), testVector.m_losCond, " Got unexpected channel condition");
-    }
-}
-
-/**
  * Test suite for the channel condition models
  */
 class ChannelConditionModelsTestSuite : public TestSuite
@@ -393,7 +289,6 @@ ChannelConditionModelsTestSuite::ChannelConditionModelsTestSuite ()
   : TestSuite ("channel-condition-model", UNIT)
 {
   AddTestCase (new ThreeGppChannelConditionModelTestCase, TestCase::QUICK);
-  AddTestCase (new BuildingsChannelConditionModelTestCase, TestCase::QUICK);
 }
 
 static ChannelConditionModelsTestSuite ChannelConditionModelsTestSuite;

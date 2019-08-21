@@ -438,66 +438,6 @@ private:
   virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
 };
 
-/**
- * \ingroup propagation
- *
- * \brief Determines the channel condition based on the buildings deployed in the
- * scenario
- *
- * Code adapted from MmWave3gppBuildingsPropagationLossModel
- */
-class BuildingsChannelConditionModel : public ChannelConditionModel
-{
-public:
-  /**
-   * Get the type ID.
-   * \brief Get the type ID.
-   * \return the object TypeId
-   */
-  static TypeId GetTypeId (void);
-
-
-  /**
-   * Constructor for the BuildingsChannelConditionModel class
-   */
-  BuildingsChannelConditionModel ();
-
-  /**
-   * Destructor for the BuildingsChannelConditionModel class
-   */
-  virtual ~BuildingsChannelConditionModel () override;
-
-  /**
-   * Computes the condition of the channel between a and b.
-   *
-   * \param a mobility model
-   * \param b mobility model
-   * \return the condition of the channel between a and b
-   */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) override;
-
-  /**
-   * If this model uses objects of type RandomVariableStream,
-   * set the stream numbers to the integers starting with the offset
-   * 'stream'. Return the number of streams (possibly zero) that
-   * have been assigned.
-   *
-   * \param stream
-   * \return the number of stream indices assigned by this model
-   */
-  virtual int64_t AssignStreams (int64_t stream) override;
-
-private:
-  /**
-   * Checks if the is a building in between position L1 and position L2
-   *
-   * \param L1 position
-   * \param L2 position
-   * \return true if there is a building in between L1 and L2, false otherwise
-   */
-  bool IsWithinLineOfSight (Vector L1, Vector L2) const;
-};
-
 } // end ns3 namespace
 
 #endif /* CHANNEL_CONDITION_MODEL_H */
