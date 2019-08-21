@@ -596,7 +596,7 @@ To compute the shadowing loss, it relies on the method ComputeShadowing, which i
 There are four derived class, each one implementing a propagation model for a different scenario:
 
 ThreeGppRMaPropagationLossModel
-###############################
+```````````````````````````````
 
 This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the RMa scenario. It supports frequencies between 0.5 and 7 GHz. It is possible to configure some scenario-related parameters through the attributes AvgBuildingHeight and AvgStreetWidth.
 
@@ -605,7 +605,7 @@ As specified in the TR, the 2D distance between the transmitter and the receiver
 The model is intended to be used for BS-UT links, however we may need to compute the pathloss between two BSs or UTs, e.g., to evaluate the interference. In order to apply the model, we need to retrieve the values of hBS and hUT, but in these cases one of the two cannot be set (hBS for the UT-UT case and hUT for the BS-BS case). In the current implementation, the unknown value is set as close as possible to the actual height of the node considering its validity range. For instance, if we need to compute the pathloss between two UTs with height 1.5 m, we set hUT = 1.5 m and hBS = 10 m.
 
 ThreeGppUMaPropagationLossModel
-###############################
+```````````````````````````````
 
 This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the UMa scenario. It supports frequencies between 0.5 and 100 GHz.
 
@@ -614,7 +614,7 @@ In the current implementation, the optional pathloss formula is used for the NLO
 As specified in the TR, the 2D distance between the transmitter and the receiver should be between 10 m and 5 km for the LOS case, otherwise the model may not be accurate (a warning message is printed if the user has enabled logging on the model). Also, the height of the base station (hBS) should be 25 m and the height of the user terminal (hUT) should be between 1.5 m and 13 m (the validity range of hUT is reduced because for the computation of the breakpoint distance we assume hE = 1 m).
 
 ThreeGppUmiStreetCanyonPropagationLossModel
-###########################################
+```````````````````````````````````````````
 
 This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the UMi-Street Canyon scenario. It supports frequencies between 0.5 and 100 GHz.
 
@@ -623,14 +623,14 @@ In the current implementation, the optional pathloss formula is used for the NLO
 As specified in the TR, the 2D distance between the transmitter and the receiver should be between 10 m and 5 km for the LOS case, otherwise the model may not be accurate (a warning message is printed if the user has enabled logging on the model). Also, the height of the base station (hBS) should be 25 m and the height of the user terminal (hUT) should be between 1.5 m and 22.5 m.
 
 ThreeGppIndoorOfficePropagationLossModel
-########################################
+````````````````````````````````````````
 
 This implements the LOS/NLOS pathloss and shadow fading models described in 3GPP TR 38.901 [38901]_, Table 7.4.1-1 for the Indoor-Office scenario. It supports frequencies between 0.5 and 100 GHz.
 
 As specified in the TR, the 3D distance between the transmitter and the receiver should be between 1 m and 150 m both for the LOS and NLOS cases, otherwise the model may not be accurate (a warning log message is printed if the user has enabled logging on the model).
 
 Testing
-#######
+```````
 
 The test suite ThreeGppPropagationLossModelsTestSuite provides test cases for the classes
 implementing the 3GPP pathloss models. In particular, it computes the pathloss between
@@ -676,23 +676,23 @@ It provides the possibility to updated the condition of each channel periodicall
 It has five derived classes implementing the channel condition model described in 3GPP TR 38.901 [38901]_ for different propagation scenarios.
 
 ThreeGppRmaChannelConditionModel
-################################
+````````````````````````````````
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the RMa scenario.
 
 ThreeGppUmaChannelConditionModel
-################################
+````````````````````````````````
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the UMa scenario.
 
 ThreeGppUmiStreetCanyonChannelConditionModel
-############################################
+````````````````````````````````````````````
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the UMi-Street Canyon scenario.
 
 ThreeGppIndoorMixedOfficeChannelConditionModel
-##############################################
+``````````````````````````````````````````````
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the Indoor-Mixed office scenario.
 
 ThreeGppIndoorOpenOfficeChannelConditionModel
-#############################################
+`````````````````````````````````````````````
 This implements the statistical channel condition model described in 3GPP TR 38.901 [38901]_, Table 7.4.2-1, for the Indoor-Open office scenario.
 
 BuildingsChannelConditionModel
