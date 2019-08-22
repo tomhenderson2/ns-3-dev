@@ -67,7 +67,7 @@ public:
    * Physical representation of a beam.
    *
    * Contains the vector of the antenna weight, as well as the beam id. These
-   * values are stored as std::pair, and we provide utilities functions to
+   * values are stored as std::pair, and we provide utility functions to
    * extract them.
    *
    * \see GetVector
