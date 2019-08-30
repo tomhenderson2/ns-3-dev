@@ -288,7 +288,7 @@ ThreeGppUmaPropagationLossModelTestCase::DoRun (void)
   testVector.m_isLos = false;
   testVector.m_frequency = 5.0e9;
   testVector.m_pt = 0.0;
-  testVector.m_pr = -88.5956;
+  testVector.m_pr = -82.5131;
   testVector.m_tolerance = 5e-2;
   m_testVectors.Add (testVector);
 
@@ -296,7 +296,7 @@ ThreeGppUmaPropagationLossModelTestCase::DoRun (void)
   testVector.m_isLos = false;
   testVector.m_frequency = 5.0e9;
   testVector.m_pt = 0.0;
-  testVector.m_pr = -106.7296;
+  testVector.m_pr = -106.1356;
   testVector.m_tolerance = 5e-2;
   m_testVectors.Add (testVector);
 
@@ -304,7 +304,7 @@ ThreeGppUmaPropagationLossModelTestCase::DoRun (void)
   testVector.m_isLos = false;
   testVector.m_frequency = 5.0e9;
   testVector.m_pt = 0.0;
-  testVector.m_pr = -136.3830;
+  testVector.m_pr = -144.7641;
   testVector.m_tolerance = 5e-2;
   m_testVectors.Add (testVector);
 
@@ -312,7 +312,7 @@ ThreeGppUmaPropagationLossModelTestCase::DoRun (void)
   testVector.m_isLos = false;
   testVector.m_frequency = 5.0e9;
   testVector.m_pt = 0.0;
-  testVector.m_pr = -157.3486;
+  testVector.m_pr = -172.0753;
   testVector.m_tolerance = 5e-2;
   m_testVectors.Add (testVector);
 
@@ -453,7 +453,7 @@ ThreeGppUmiPropagationLossModelTestCase::DoRun (void)
   testVector.m_isLos = false;
   testVector.m_frequency = 5.0e9;
   testVector.m_pt = 0.0;
-  testVector.m_pr = -82.0461;
+  testVector.m_pr = -76.7563;
   testVector.m_tolerance = 5e-2;
   m_testVectors.Add (testVector);
 
@@ -461,7 +461,7 @@ ThreeGppUmiPropagationLossModelTestCase::DoRun (void)
   testVector.m_isLos = false;
   testVector.m_frequency = 5.0e9;
   testVector.m_pt = 0.0;
-  testVector.m_pr = -110.2293;
+  testVector.m_pr = -107.9432;
   testVector.m_tolerance = 5e-2;
   m_testVectors.Add (testVector);
 
@@ -469,7 +469,7 @@ ThreeGppUmiPropagationLossModelTestCase::DoRun (void)
   testVector.m_isLos = false;
   testVector.m_frequency = 5.0e9;
   testVector.m_pt = 0.0;
-  testVector.m_pr = -142.0799;
+  testVector.m_pr = -143.1886;
   testVector.m_tolerance = 5e-2;
   m_testVectors.Add (testVector);
 
@@ -477,7 +477,7 @@ ThreeGppUmiPropagationLossModelTestCase::DoRun (void)
   testVector.m_isLos = false;
   testVector.m_frequency = 5.0e9;
   testVector.m_pt = 0.0;
-  testVector.m_pr = -164.3766;
+  testVector.m_pr = -167.8617;
   testVector.m_tolerance = 5e-2;
   m_testVectors.Add (testVector);
 

@@ -340,7 +340,7 @@ private:
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
-   * sight is obstructed. The Optional NLOS PL formula is used.
+   * sight is obstructed.
    * \param a tx mobility model
    * \param b rx mobility model
    * \return pathloss value in dB
@@ -358,12 +358,14 @@ private:
 
   /**
    * \brief Computes the breakpoint distance
-   * \param hA height of the tx node in meters
-   * \param hB height of the rx node in meters
+   * \param hUt height of the UT in meters
+   * \param hBs height of the BS in meters
    * \param distance2D distance between the two nodes in meters
    * \return the breakpoint distance in meters
    */
-  double GetBpDistance (double hA, double hB, double distance2D) const;
+  double GetBpDistance (double hUt, double hBs, double distance2D) const;
+
+  Ptr<UniformRandomVariable> m_uniformVar; //!< a uniform random variable used for the computation of the breakpoint distance
 };
 
 /**
@@ -417,7 +419,7 @@ private:
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
-   * sight is obstructed. The Optional NLOS PL formula is used.
+   * sight is obstructed.
    * \param a tx mobility model
    * \param b rx mobility model
    * \return pathloss value in dB
@@ -435,12 +437,12 @@ private:
 
   /**
    * \brief Computes the breakpoint distance
-   * \param hA height of the tx node in meters
-   * \param hB height of the rx node in meters
+   * \param hUt height of the UT node in meters
+   * \param hBs height of the BS node in meters
    * \param distance2D distance between the two nodes in meters
    * \return the breakpoint distance in meters
    */
-  double GetBpDistance (double hA, double hB, double distance2D) const;
+  double GetBpDistance (double hUt, double hBs, double distance2D) const;
 };
 
 /**
