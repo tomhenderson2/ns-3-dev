@@ -240,6 +240,9 @@ ThreeGppRmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
   // compute the 2D distance between a and b
   double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
+  // NOTE: no indication is given about the heights of the BS and the UT used
+  // to derive the LOS probability
+
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
   if (distance2D <= 10.0)
@@ -280,10 +283,24 @@ ThreeGppUmaChannelConditionModel::~ThreeGppUmaChannelConditionModel ()
 
 double
 ThreeGppUmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
-                                                       Ptr<const MobilityModel> b)
+                                               Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
+
+  // retrieve h_UT, it should be smaller than 23 m
+  double h_UT = std::min (a->GetPosition ().z, b->GetPosition ().z);
+  if (h_UT > 23.0)
+  {
+    NS_LOG_WARN ("The height of the UT should be smaller than 23 m (see TR 38.901, Table 7.4.2-1)");
+  }
+
+  // retrieve h_BS, it should be equal to 25 m
+  double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
+  if (h_BS != 25.0)
+  {
+    NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 25 m (see TR 38.901, Table 7.4.2-1)");
+  }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -293,17 +310,6 @@ ThreeGppUmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
     }
   else
     {
-      // retrieve h_UT, we know that h_BS = 25
-      double h_UT = 0.0;
-      if (a->GetPosition ().z != 25.0)
-        {
-          h_UT = a->GetPosition ().z;
-        }
-      else
-        {
-          h_UT = b->GetPosition ().z;
-        }
-
       // compute C'(h_UT)
       double c = 0.0;
       if (h_UT <= 13.0)
@@ -347,10 +353,22 @@ ThreeGppUmiStreetCanyonChannelConditionModel::~ThreeGppUmiStreetCanyonChannelCon
 
 double
 ThreeGppUmiStreetCanyonChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
-                                                                   Ptr<const MobilityModel> b)
+                                                           Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
+
+  // NOTE: no idication is given about the UT height used to derive the
+  // LOS probability
+
+  // retrieve h_BS, it should be equal to 10 m
+  // NOTE: we assume that the heights of the UTs nodes are always smaller than
+  // the heights of the BSs nodes
+  double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
+  if (h_BS != 10.0)
+  {
+    NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 10 m (see TR 38.901, Table 7.4.2-1)");
+  }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -397,6 +415,16 @@ ThreeGppIndoorMixedOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityM
   // compute the 2D distance between a and b
   double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
 
+  // NOTE: no idication is given about the UT height used to derive the
+  // LOS probability
+
+  // retrieve h_BS, it should be equal to 3 m
+  double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
+  if (h_BS != 3.0)
+  {
+    NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR 38.901, Table 7.4.2-1)");
+  }
+
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
   if (distance2D <= 1.2)
@@ -441,10 +469,20 @@ ThreeGppIndoorOpenOfficeChannelConditionModel::~ThreeGppIndoorOpenOfficeChannelC
 
 double
 ThreeGppIndoorOpenOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
-                                                                    Ptr<const MobilityModel> b)
+                                                            Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
+
+  // NOTE: no idication is given about the UT height used to derive the
+  // LOS probability
+
+  // retrieve h_BS, it should be equal to 3 m
+  double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
+  if (h_BS != 3.0)
+  {
+    NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR 38.901, Table 7.4.2-1)");
+  }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
