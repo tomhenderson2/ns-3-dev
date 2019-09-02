@@ -112,17 +112,17 @@ ThreeGppPropagationLossModel::DoCalcRxPower (double txPowerDbm,
   double distance3d = CalculateDistance (a->GetPosition (), b->GetPosition ());
 
   // compute hUT and hBS
-  std::pair<double> heights = GetUtAndBsHeights (a->GetPosition ().z, b->GetPosition ().z):
+  std::pair<double, double> heights = GetUtAndBsHeights (a->GetPosition ().z, b->GetPosition ().z);
 
   double rxPow = txPowerDbm;
   if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::LOS)
     {
-      rxPow -= GetLossLos (distance2d, distance3d, hUt, hBs);
+      rxPow -= GetLossLos (distance2d, distance3d, heights.first, heights.second);
       NS_LOG_DEBUG ("Channel codition is LOS, rxPower = " << rxPow);
     }
   else if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::NLOS)
     {
-      rxPow -= GetLossNlos (distance2d, distance3d, hUt, hBs);
+      rxPow -= GetLossNlos (distance2d, distance3d, heights.first, heights.second);
       NS_LOG_DEBUG ("Channel codition is NLOS, rxPower = " << rxPow);
     }
   else
@@ -185,6 +185,17 @@ ThreeGppPropagationLossModel::GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityMo
     }
 
   return shadowingValue;
+}
+
+std::pair<double, double>
+ThreeGppPropagationLossModel::GetUtAndBsHeights (double za, double zb) const
+{
+  // The default implementation assumes that the tallest node is the BS and the
+  // smallest is the UT.
+  double hUt = std::min (za, zb);
+  double hBs = std::max (za, zb);
+
+  return std::pair<double, double> (hUt, hBs);
 }
 
 int64_t
@@ -255,20 +266,17 @@ ThreeGppRmaPropagationLossModel::~ThreeGppRmaPropagationLossModel ()
 }
 
 double
-ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
-                                             Ptr<MobilityModel> b) const
+ThreeGppRmaPropagationLossModel::GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const
 {
   NS_LOG_FUNCTION (this);
   NS_ASSERT_MSG (m_frequency <= 7.0e9, "RMa scenario is valid for frequencies between 0.5 and 7 GHz");
 
   // check if hBS and hUT are within the specified validity range
-  double hUt = std::min (a->GetPosition ().z, b->GetPosition ().z);
   if (hUt < 1.0 || hUt > 10.0)
   {
     NS_LOG_WARN ("The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
   }
 
-  double hBs = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (hBs < 10.0 || hBs > 150.0)
   {
     NS_LOG_WARN ("The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
@@ -281,15 +289,8 @@ ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   // range and the warning message is printed (hBS for the UT-UT case and hUT
   // for the BS-BS case).
 
-  // compute the 2D distance between a and b
-  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
-
-  // compute the breakpoint distance (see 3GPP TR 38.901, Table 7.4.1-1, note 5)
-  double distanceBp = GetBpDistance (m_frequency, a->GetPosition ().z, b->GetPosition ().z);
+  double distanceBp = GetBpDistance (m_frequency, hBs, hUt);
   NS_LOG_DEBUG ("breakpoint distance " << distanceBp);
-
-  // compute the 3D distance between a and b
-  double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
 
   // check if the distace is outside the validity range
   if (distance2D < 10.0 || distance2D > 10.0e3)
@@ -316,20 +317,17 @@ ThreeGppRmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
 }
 
 double
-ThreeGppRmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
-                                              Ptr<MobilityModel> b) const
+ThreeGppRmaPropagationLossModel::GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const
 {
   NS_LOG_FUNCTION (this);
   NS_ASSERT_MSG (m_frequency <= 7.0e9, "RMa scenario is valid for frequencies between 0.5 and 7 GHz");
 
-  // set hBS and hUT
-  double hUt = std::min (a->GetPosition ().z, b->GetPosition ().z);
+  // check if hBs and hUt are within the validity range
   if (hUt < 1.0 || hUt > 10.0)
   {
     NS_LOG_WARN ("The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
   }
 
-  double hBs = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (hBs < 10.0 || hBs > 150.0)
   {
     NS_LOG_WARN ("The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
@@ -342,26 +340,16 @@ ThreeGppRmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   // range and the warning message is printed (hBS for the UT-UT case and hUT
   // for the BS-BS case).
 
-  // compute the 2D distance between a and b
-  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
-
-  // compute the 3D distance between a and b
-  double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
-
   // check if the distace is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
     {
       NS_LOG_WARN ("The 2D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
-  // TODO remove these and the methods
-  // double hBs = GetBsHeight (a->GetPosition ().z, b->GetPosition ().z); // BS height
-  // double hUt = GetUtHeight (a->GetPosition ().z, b->GetPosition ().z); // UT height
-
   // compute the pathloss
   double plNlos = 161.04 - 7.1 * log10 (m_w) + 7.5 * log10 (m_h) - (24.37 - 3.7 * pow ((m_h / hBs), 2)) * log10 (hBs) + (43.42 - 3.1 * log10 (hBs)) * (log10 (distance3D) - 3.0) + 20.0 * log10 (m_frequency / 1e9) - (3.2 * pow (log10 (11.75 * hUt), 2) - 4.97);
 
-  double loss = std::max (GetLossLos (a, b), plNlos);
+  double loss = std::max (GetLossLos (distance2D, distance3D, hUt, hBs), plNlos);
 
   NS_LOG_DEBUG ("Loss " << loss);
 
@@ -403,86 +391,6 @@ ThreeGppRmaPropagationLossModel::ComputeShadowing (Ptr<MobilityModel> a, Ptr<Mob
 }
 
 double
-ThreeGppRmaPropagationLossModel::GetBsHeight (double za, double zb) const
-{
-  NS_LOG_FUNCTION (this);
-
-  // the RMa scenario specifies 10 <= hBs <= 150 (see 3GPP TR 38.901, Table 7.4.1-1)
-  double hBs = 0.0;
-  if (za >= 10.0 && za <= 150.0)
-    {
-      hBs = za;
-    }
-  else if (zb >= 10.0 && zb <= 150.0)
-    {
-      hBs = zb;
-    }
-  else
-    {
-      // NOTE if the height of the nodes are set following the validity ranges
-      // specified in 3GPP TR 38.901, we enter in this branch only in case
-      // we need to compute the PL between UT-UT (interference).
-      // 3GPP TR 38.901 does not specify how to compute the PL for this kind
-      // of link. We use the same model, but we choose hBs as close
-      // as possible to the actual height of the node.
-
-      // the node with the max height will be the BS
-      double hMax = std::max (za, zb);
-
-      // set hBS as close as possible to the height of the node
-      if (hMax < 10)
-        {
-          hBs = 10;
-        }
-      else
-        {
-          hBs = 150;
-        }
-    }
-  return hBs;
-}
-
-double
-ThreeGppRmaPropagationLossModel::GetUtHeight (double za, double zb) const
-{
-  NS_LOG_FUNCTION (this);
-
-  // the RMa scenario specifies 1 m <= hUt <= 10 m
-  double hUt = 0.0;
-  if (za >= 1.0 && za <= 10.0)
-    {
-      hUt = za;
-    }
-  else if (zb >= 1.0 && zb <= 10.0)
-    {
-      hUt = zb;
-    }
-  else
-    {
-      // NOTE if the height of the nodes are set following the validity ranges
-      // specified in 3GPP TR 38.901, we enter in this branch only in case
-      // we need to compute the PL between BS-BS (interference).
-      // 3GPP TR 38.901 does not specify how to compute the PL for this kind
-      // of link. We use the same model, but we choose hUt as close
-      // as possible to the actual height of the node.
-
-      // the node with the minimum height will be the UT
-      double hMin = std::min (za, zb);
-
-      // set hUT as close as possible to the height of the node
-      if (hMin < 1.0)
-        {
-          hUt = 1.0;
-        }
-      else
-        {
-          hUt = 10.0;
-        }
-    }
-  return hUt;
-}
-
-double
 ThreeGppRmaPropagationLossModel::Pl1 (double frequency, double distance3D, double h, double w)
 {
   double loss = 20.0 * log10 (40.0 * M_PI * distance3D * frequency / 1e9 / 3.0) + std::min (0.03 * pow (h, 1.72), 10.0) * log10 (distance3D) - std::min (0.044 * pow (h, 1.72), 14.77) + 0.002 * log10 (h) * distance3D;
@@ -510,6 +418,7 @@ ThreeGppUmaPropagationLossModel::GetTypeId (void)
   ;
   return tid;
 }
+
 ThreeGppUmaPropagationLossModel::ThreeGppUmaPropagationLossModel ()
   : ThreeGppPropagationLossModel ()
 {
@@ -561,19 +470,16 @@ ThreeGppUmaPropagationLossModel::GetBpDistance (double hUt, double hBs, double d
 }
 
 double
-ThreeGppUmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
-                                             Ptr<MobilityModel> b) const
+ThreeGppUmaPropagationLossModel::GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
-  // set hBS and hUT
-  double hUt = std::min (a->GetPosition ().z, b->GetPosition ().z);
+  // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt > 22.5)
   {
     NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
   }
 
-  double hBs = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (hBs != 25.0)
   {
     NS_LOG_WARN ("The height of the BS should be equal to 25 m (see TR 38.901, Table 7.4.1-1)");
@@ -586,15 +492,9 @@ ThreeGppUmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   // range and the warning message is printed (hBS for the UT-UT case and hUT
   // for the BS-BS case).
 
-  // compute the 2D distance between a and b
-  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
-
   // compute the breakpoint distance (see 3GPP TR 38.901, Table 7.4.1-1, note 5)
   double distanceBp = GetBpDistance (hUt, hBs, distance2D);
   NS_LOG_DEBUG ("breakpoint distance " << distanceBp);
-
-  // compute the 3D distance between a and b
-  double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
 
   // check if the distace is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
@@ -621,19 +521,16 @@ ThreeGppUmaPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
 }
 
 double
-ThreeGppUmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
-                                              Ptr<MobilityModel> b) const
+ThreeGppUmaPropagationLossModel::GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
-  // set hBS and hUT
-  double hUt = std::min (a->GetPosition ().z, b->GetPosition ().z);
+  // check if hBS and hUT are within the vaalidity range
   if (hUt < 1.5 || hUt > 22.5)
   {
     NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
   }
 
-  double hBs = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (hBs != 25.0)
   {
     NS_LOG_WARN ("The height of the BS should be equal to 25 m (see TR 38.901, Table 7.4.1-1)");
@@ -646,12 +543,6 @@ ThreeGppUmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   // range and the warning message is printed (hBS for the UT-UT case and hUT
   // for the BS-BS case).
 
-  // compute the 2D distance between a and b
-  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
-
-  // compute the 3D distance between a and b
-  double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
-
   // check if the distace is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
     {
@@ -660,7 +551,7 @@ ThreeGppUmaPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
 
   // compute the pathloss
   double PlNlos = 13.54 + 39.08 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9) - 0.6 * (hUt - 1.5);
-  double loss = std::max (GetLossLos (a, b), PlNlos);
+  double loss = std::max (GetLossLos (distance2D, distance3D, hUt, hBs), PlNlos);
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
@@ -727,22 +618,16 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetBpDistance (double hUt, double h
 }
 
 double
-ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
-                                                         Ptr<MobilityModel> b) const
+ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
-  // set hBS and hUT
-
-  // NOTE We assume that the heigh of the UT nodes is always smaller that the
-  // height of the BS nodes.
-  double hUt = std::min (a->GetPosition ().z, b->GetPosition ().z);
+  // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt >= 10.0)
   {
     NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
   }
 
-  double hBs = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (hBs != 10.0)
   {
     NS_LOG_WARN ("The height of the BS should be equal to 10 m (see TR 38.901, Table 7.4.1-1)");
@@ -755,15 +640,9 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
   // range and the warning message is printed (hBS for the UT-UT case and hUT
   // for the BS-BS case).
 
-  // compute the 2D distance between a and b
-  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
-
   // compute the breakpoint distance (see 3GPP TR 38.901, Table 7.4.1-1, note 5)
   double distanceBp = GetBpDistance (hUt, hBs, distance2D);
   NS_LOG_DEBUG ("breakpoint distance " << distanceBp);
-
-  // compute the 3D distance between a and b
-  double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
 
   // check if the distace is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
@@ -790,22 +669,16 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
 }
 
 double
-ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
-                                                          Ptr<MobilityModel> b) const
+ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
-  // set hBS and hUT
-
-  // NOTE We assume that the heigh of the UT nodes is always smaller that the
-  // height of the BS nodes.
-  double hUt = std::min (a->GetPosition ().z, b->GetPosition ().z);
+  // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt >= 10.0)
   {
     NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
   }
 
-  double hBs = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (hBs != 10.0)
   {
     NS_LOG_WARN ("The height of the BS should be equal to 10 m (see TR 38.901, Table 7.4.1-1)");
@@ -818,12 +691,6 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
   // range and the warning message is printed (hBS for the UT-UT case and hUT
   // for the BS-BS case).
 
-  // compute the 2D distance between a and b
-  double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
-
-  // compute the 3D distance between a and b
-  double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
-
   // check if the distace is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
     {
@@ -832,7 +699,7 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
 
   // compute the pathloss
   double PlNlos = 22.4 + 35.3 * log10 (distance3D) + 21.3 * log10 (m_frequency / 1e9) - 0.3 * (hUt - 1.5);
-  double loss = std::max (GetLossLos (a, b), PlNlos);
+  double loss = std::max (GetLossLos (distance2D, distance3D, hUt, hBs), PlNlos);
   NS_LOG_DEBUG ("Loss " << loss);
 
   return loss;
@@ -885,13 +752,9 @@ ThreeGppIndoorOfficePropagationLossModel::~ThreeGppIndoorOfficePropagationLossMo
 }
 
 double
-ThreeGppIndoorOfficePropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
-                                                      Ptr<MobilityModel> b) const
+ThreeGppIndoorOfficePropagationLossModel::GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const
 {
   NS_LOG_FUNCTION (this);
-
-  // compute the 3D distance between a and b
-  double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
 
   // check if the distace is outside the validity range
   if (distance3D < 1.0 || distance3D > 150.0)
@@ -908,13 +771,9 @@ ThreeGppIndoorOfficePropagationLossModel::GetLossLos (Ptr<MobilityModel> a,
 }
 
 double
-ThreeGppIndoorOfficePropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
-                                                       Ptr<MobilityModel> b) const
+ThreeGppIndoorOfficePropagationLossModel::GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const
 {
   NS_LOG_FUNCTION (this);
-
-  // compute the 3D distance between a and b
-  double distance3D = CalculateDistance (a->GetPosition (), b->GetPosition ());
 
   // check if the distace is outside the validity range
   if (distance3D < 1.0 || distance3D > 150.0)
@@ -924,7 +783,7 @@ ThreeGppIndoorOfficePropagationLossModel::GetLossNlos (Ptr<MobilityModel> a,
 
   // compute the pathloss
   double plNlos = 17.3 + 38.3 * log10 (distance3D) + 24.9 * log10 (m_frequency / 1e9);
-  double loss = std::max (GetLossLos (a, b), plNlos);
+  double loss = std::max (GetLossLos (distance2D, distance3D, hUt, hBs), plNlos);
 
   NS_LOG_DEBUG ("Loss " << loss);
 

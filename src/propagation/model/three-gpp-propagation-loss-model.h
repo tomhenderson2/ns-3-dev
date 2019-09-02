@@ -131,12 +131,14 @@ private:
   virtual double GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const = 0;
 
   /**
-   * \brief Determines hUT and hBS
+   * \brief Determines hUT and hBS. The default implementation assumes that
+   * the tallest node is the BS and the smallest is the UT. The derived classes
+   * can change the default behavior by overriding this method.
    * \param za the height of the first node
    * \param zb the height of the second node
    * \return std::pair, the first element is hUt and the second is hBs
    */
-  virtual std::pair<double> GetUtAndBsHeights (double za, double zb) = 0;
+  virtual std::pair<double, double> GetUtAndBsHeights (double za, double zb) const;
 
   /**
    * \brief Retrieves the shadowing value by looking at m_shadowingMap.
@@ -236,20 +238,24 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
-   * \param a tx mobility model
-   * \param b rx mobility model
+   * \param distance2D the 2D distance between tx and rx in meters
+   * \param distance3D the 3D distance between tx and rx in meters
+   * \param hUt the height of the UT in meters
+   * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  virtual double GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is obstructed
-   * \param a tx mobility model
-   * \param b rx mobility model
+   * \param distance2D the 2D distance between tx and rx in meters
+   * \param distance3D the 3D distance between tx and rx in meters
+   * \param hUt the height of the UT in meters
+   * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  virtual double GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Generates a shadowing realization.
@@ -259,24 +265,6 @@ private:
    * \return shadowing loss in dB
    */
   virtual double ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
-
-  /**
-   * \brief Sets the BS height. If the nodes' heights are not within the
-   * validity range, the default values are used
-   * \param za height of the first node in meters
-   * \param zb height of the second node in meters
-   * \return the BS height
-   */
-  double GetBsHeight (double za, double zb) const;
-
-  /**
-   * \brief Sets the UT height. If the nodes' heights are not within the
-   * validity range, the default values are used
-   * \param za height of the first node in meters
-   * \param zb height of the second node in meters
-   * \return the UT height
-   */
-  double GetUtHeight (double za, double zb) const;
 
   /**
    * \brief Computes the PL1 formula for the RMa scenario
@@ -344,20 +332,24 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
-   * \param a tx mobility model
-   * \param b rx mobility model
+   * \param distance2D the 2D distance between tx and rx in meters
+   * \param distance3D the 3D distance between tx and rx in meters
+   * \param hUt the height of the UT in meters
+   * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is obstructed.
-   * \param a tx mobility model
-   * \param b rx mobility model
+   * \param distance2D the 2D distance between tx and rx in meters
+   * \param distance3D the 3D distance between tx and rx in meters
+   * \param hUt the height of the UT in meters
+   * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Generates a shadowing realization.
@@ -423,20 +415,24 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
-   * \param a tx mobility model
-   * \param b rx mobility model
+   * \param distance2D the 2D distance between tx and rx in meters
+   * \param distance3D the 3D distance between tx and rx in meters
+   * \param hUt the height of the UT in meters
+   * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is obstructed.
-   * \param a tx mobility model
-   * \param b rx mobility model
+   * \param distance2D the 2D distance between tx and rx in meters
+   * \param distance3D the 3D distance between tx and rx in meters
+   * \param hUt the height of the UT in meters
+   * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Generates a shadowing realization.
@@ -500,20 +496,24 @@ private:
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is not obstructed
-   * \param a tx mobility model
-   * \param b rx mobility model
+   * \param distance2D the 2D distance between tx and rx in meters
+   * \param distance3D the 3D distance between tx and rx in meters
+   * \param hUt the height of the UT in meters
+   * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  double GetLossLos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
    * sight is obstructed
-   * \param a tx mobility model
-   * \param b rx mobility model
+   * \param distance2D the 2D distance between tx and rx in meters
+   * \param distance3D the 3D distance between tx and rx in meters
+   * \param hUt the height of the UT in meters
+   * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  double GetLossNlos (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Generates a shadowing realization.
