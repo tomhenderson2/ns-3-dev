@@ -451,6 +451,14 @@ private:
    * \return the breakpoint distance in meters
    */
   double GetBpDistance (double hUt, double hBs, double distance2D) const;
+
+  /**
+   * \brief Determines hUT and hBS. Overrides the default implementation.
+   * \param za the height of the first node
+   * \param zb the height of the second node
+   * \return std::pair, the first element is hUt and the second is hBs
+   */
+  std::pair<double, double> GetUtAndBsHeights (double za, double zb) const override;
 };
 
 /**

@@ -705,6 +705,34 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (double distance2D, dou
   return loss;
 }
 
+std::pair<double, double>
+ThreeGppUmiStreetCanyonPropagationLossModel::GetUtAndBsHeights (double za, double zb) const
+{
+  // TR 38.901 specifies hBS = 10 m and 1.5 <= hUT <= 22.5
+  double hBs, hUt;
+  if (za == 10.0)
+  {
+    // node A is the BS and node B is the UT
+    hBs = za;
+    hUt = zb;
+  }
+  else if (zb == 10.0)
+  {
+    // node B is the BS and node A is the UT
+    hBs = zb;
+    hUt = za;
+  }
+  else
+  {
+    // We cannot know who is the BS and who is the UT, we assume that the
+    // tallest node is the BS and the smallest is the UT
+    hBs = std::max (za, zb);
+    hUt = std::min (za, za);
+  }
+
+  return std::pair<double, double> (hUt, hBs);
+}
+
 double
 ThreeGppUmiStreetCanyonPropagationLossModel::ComputeShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const
 {
