@@ -105,15 +105,24 @@ ThreeGppPropagationLossModel::DoCalcRxPower (double txPowerDbm,
   NS_ASSERT_MSG (m_channelConditionModel, "First set the channel condition model");
   Ptr<ChannelCondition> cond = m_channelConditionModel->GetChannelCondition (a, b);
 
+  // compute the 2D distance between a and b
+  double distance2d = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
+
+  // compute the 3D distance between a and b
+  double distance3d = CalculateDistance (a->GetPosition (), b->GetPosition ());
+
+  // compute hUT and hBS
+  std::pair<double> heights = GetUtAndBsHeights (a->GetPosition ().z, b->GetPosition ().z):
+
   double rxPow = txPowerDbm;
   if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::LOS)
     {
-      rxPow -= GetLossLos (a, b);
+      rxPow -= GetLossLos (distance2d, distance3d, hUt, hBs);
       NS_LOG_DEBUG ("Channel codition is LOS, rxPower = " << rxPow);
     }
   else if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::NLOS)
     {
-      rxPow -= GetLossNlos (a, b);
+      rxPow -= GetLossNlos (distance2d, distance3d, hUt, hBs);
       NS_LOG_DEBUG ("Channel codition is NLOS, rxPower = " << rxPow);
     }
   else
