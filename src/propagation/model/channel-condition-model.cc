@@ -361,11 +361,9 @@ ThreeGppUmiStreetCanyonChannelConditionModel::ComputePlos (Ptr<const MobilityMod
   // NOTE: no idication is given about the UT height used to derive the
   // LOS probability
 
-  // retrieve h_BS, it should be equal to 10 m
-  // NOTE: we assume that the heights of the UTs nodes are always smaller than
-  // the heights of the BSs nodes
-  double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
-  if (h_BS != 10.0)
+  // h_BS should be equal to 10 m. We check if at least one of the two
+  // nodes has height equal to 10 m
+  if (a->GetPosition ().z != 10.0 && b->GetPosition ().z)
   {
     NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 10 m (see TR 38.901, Table 7.4.2-1)");
   }
