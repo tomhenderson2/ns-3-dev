@@ -273,14 +273,14 @@ ThreeGppRmaPropagationLossModel::GetLossLos (double distance2D, double distance3
 
   // check if hBS and hUT are within the specified validity range
   if (hUt < 1.0 || hUt > 10.0)
-  {
-    NS_LOG_WARN ("The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   if (hBs < 10.0 || hBs > 150.0)
-  {
-    NS_LOG_WARN ("The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   // NOTE The model is intended to be used for BS-UT links, however we may need to
   // compute the pathloss between two BSs or UTs, e.g., to evaluate the
@@ -324,14 +324,14 @@ ThreeGppRmaPropagationLossModel::GetLossNlos (double distance2D, double distance
 
   // check if hBs and hUt are within the validity range
   if (hUt < 1.0 || hUt > 10.0)
-  {
-    NS_LOG_WARN ("The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   if (hBs < 10.0 || hBs > 150.0)
-  {
-    NS_LOG_WARN ("The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   // NOTE The model is intended to be used for BS-UT links, however we may need to
   // compute the pathloss between two BSs or UTs, e.g., to evaluate the
@@ -440,7 +440,7 @@ ThreeGppUmaPropagationLossModel::GetBpDistance (double hUt, double hBs, double d
   double g = 0.0;
   if (distance2D > 18.0)
     {
-      g = 5.0 / 4.0 * pow (distance2D / 100.0, 3) * exp (- distance2D / 150.0);
+      g = 5.0 / 4.0 * pow (distance2D / 100.0, 3) * exp (-distance2D / 150.0);
     }
 
   // compute C (hUt, d2D) (see 3GPP TR 38.901, Table 7.4.1-1, Note 1)
@@ -476,14 +476,14 @@ ThreeGppUmaPropagationLossModel::GetLossLos (double distance2D, double distance3
 
   // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt > 22.5)
-  {
-    NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   if (hBs != 25.0)
-  {
-    NS_LOG_WARN ("The height of the BS should be equal to 25 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the BS should be equal to 25 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   // NOTE The model is intended to be used for BS-UT links, however we may need to
   // compute the pathloss between two BSs or UTs, e.g., to evaluate the
@@ -527,14 +527,14 @@ ThreeGppUmaPropagationLossModel::GetLossNlos (double distance2D, double distance
 
   // check if hBS and hUT are within the vaalidity range
   if (hUt < 1.5 || hUt > 22.5)
-  {
-    NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   if (hBs != 25.0)
-  {
-    NS_LOG_WARN ("The height of the BS should be equal to 25 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the BS should be equal to 25 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   // NOTE The model is intended to be used for BS-UT links, however we may need to
   // compute the pathloss between two BSs or UTs, e.g., to evaluate the
@@ -624,14 +624,14 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (double distance2D, doub
 
   // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt >= 10.0)
-  {
-    NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
-  }
+    {
+      NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
+    }
 
   if (hBs != 10.0)
-  {
-    NS_LOG_WARN ("The height of the BS should be equal to 10 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the BS should be equal to 10 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   // NOTE The model is intended to be used for BS-UT links, however we may need to
   // compute the pathloss between two BSs or UTs, e.g., to evaluate the
@@ -675,14 +675,14 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (double distance2D, dou
 
   // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt >= 10.0)
-  {
-    NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
-  }
+    {
+      NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
+    }
 
   if (hBs != 10.0)
-  {
-    NS_LOG_WARN ("The height of the BS should be equal to 10 m (see TR 38.901, Table 7.4.1-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the BS should be equal to 10 m (see TR 38.901, Table 7.4.1-1)");
+    }
 
   // NOTE The model is intended to be used for BS-UT links, however we may need to
   // compute the pathloss between two BSs or UTs, e.g., to evaluate the
@@ -711,24 +711,24 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetUtAndBsHeights (double za, doubl
   // TR 38.901 specifies hBS = 10 m and 1.5 <= hUT <= 22.5
   double hBs, hUt;
   if (za == 10.0)
-  {
-    // node A is the BS and node B is the UT
-    hBs = za;
-    hUt = zb;
-  }
+    {
+      // node A is the BS and node B is the UT
+      hBs = za;
+      hUt = zb;
+    }
   else if (zb == 10.0)
-  {
-    // node B is the BS and node A is the UT
-    hBs = zb;
-    hUt = za;
-  }
+    {
+      // node B is the BS and node A is the UT
+      hBs = zb;
+      hUt = za;
+    }
   else
-  {
-    // We cannot know who is the BS and who is the UT, we assume that the
-    // tallest node is the BS and the smallest is the UT
-    hBs = std::max (za, zb);
-    hUt = std::min (za, za);
-  }
+    {
+      // We cannot know who is the BS and who is the UT, we assume that the
+      // tallest node is the BS and the smallest is the UT
+      hBs = std::max (za, zb);
+      hUt = std::min (za, za);
+    }
 
   return std::pair<double, double> (hUt, hBs);
 }

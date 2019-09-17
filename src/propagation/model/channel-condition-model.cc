@@ -128,52 +128,52 @@ ThreeGppChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
 
   // look for the channel condition in m_channelConditionMap
   if (m_channelConditionMap.find (key) != m_channelConditionMap.end ())
-  {
-    NS_LOG_DEBUG ("found the channel condition in the map");
-    cond = m_channelConditionMap.at (key).m_condition;
-
-    // check if it has to be updated
-    if (m_updatePeriod.GetNanoSeconds () != 0.0 && Simulator::Now () - m_channelConditionMap.at (key).m_generatedTime > m_updatePeriod)
     {
-      NS_LOG_DEBUG ("it has to be updated");
-      update = true;
+      NS_LOG_DEBUG ("found the channel condition in the map");
+      cond = m_channelConditionMap.at (key).m_condition;
+
+      // check if it has to be updated
+      if (m_updatePeriod.GetNanoSeconds () != 0.0 && Simulator::Now () - m_channelConditionMap.at (key).m_generatedTime > m_updatePeriod)
+        {
+          NS_LOG_DEBUG ("it has to be updated");
+          update = true;
+        }
     }
-  }
   else
-  {
-    NS_LOG_DEBUG ("channel condition not found");
-    notFound = true;
-  }
+    {
+      NS_LOG_DEBUG ("channel condition not found");
+      notFound = true;
+    }
 
   // if the channel condition was not found or if it has to be updated
   // generate a new channel condition
   if (notFound || update)
-  {
-    // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
-    double pLos = ComputePlos (a, b);
-
-    // draw a random value
-    double pRef = m_uniformVar->GetValue ();
-
-    // get the channel condition
-    cond = CreateObject<ChannelCondition> ();
-    if (pRef <= pLos)
     {
-      // LOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::LOS);
-    }
-    else
-    {
-      // NLOS
-      cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
-    }
+      // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
+      double pLos = ComputePlos (a, b);
 
-    // store the channel condition in m_channelConditionMap
-    Item mapItem;
-    mapItem.m_condition = cond;
-    mapItem.m_generatedTime = Simulator::Now ();
-    m_channelConditionMap [key] = mapItem;
-  }
+      // draw a random value
+      double pRef = m_uniformVar->GetValue ();
+
+      // get the channel condition
+      cond = CreateObject<ChannelCondition> ();
+      if (pRef <= pLos)
+        {
+          // LOS
+          cond->SetLosCondition (ChannelCondition::LosConditionValue::LOS);
+        }
+      else
+        {
+          // NLOS
+          cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
+        }
+
+      // store the channel condition in m_channelConditionMap
+      Item mapItem;
+      mapItem.m_condition = cond;
+      mapItem.m_generatedTime = Simulator::Now ();
+      m_channelConditionMap [key] = mapItem;
+    }
 
   return cond;
 }
@@ -291,16 +291,16 @@ ThreeGppUmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
   // retrieve h_UT, it should be smaller than 23 m
   double h_UT = std::min (a->GetPosition ().z, b->GetPosition ().z);
   if (h_UT > 23.0)
-  {
-    NS_LOG_WARN ("The height of the UT should be smaller than 23 m (see TR 38.901, Table 7.4.2-1)");
-  }
+    {
+      NS_LOG_WARN ("The height of the UT should be smaller than 23 m (see TR 38.901, Table 7.4.2-1)");
+    }
 
   // retrieve h_BS, it should be equal to 25 m
   double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (h_BS != 25.0)
-  {
-    NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 25 m (see TR 38.901, Table 7.4.2-1)");
-  }
+    {
+      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 25 m (see TR 38.901, Table 7.4.2-1)");
+    }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -364,9 +364,9 @@ ThreeGppUmiStreetCanyonChannelConditionModel::ComputePlos (Ptr<const MobilityMod
   // h_BS should be equal to 10 m. We check if at least one of the two
   // nodes has height equal to 10 m
   if (a->GetPosition ().z != 10.0 && b->GetPosition ().z)
-  {
-    NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 10 m (see TR 38.901, Table 7.4.2-1)");
-  }
+    {
+      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 10 m (see TR 38.901, Table 7.4.2-1)");
+    }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -408,7 +408,7 @@ ThreeGppIndoorMixedOfficeChannelConditionModel::~ThreeGppIndoorMixedOfficeChanne
 
 double
 ThreeGppIndoorMixedOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
-                                                                     Ptr<const MobilityModel> b)
+                                                             Ptr<const MobilityModel> b)
 {
   // compute the 2D distance between a and b
   double distance2D = Calculate2dDistance (a->GetPosition (), b->GetPosition ());
@@ -419,9 +419,9 @@ ThreeGppIndoorMixedOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityM
   // retrieve h_BS, it should be equal to 3 m
   double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (h_BS != 3.0)
-  {
-    NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR 38.901, Table 7.4.2-1)");
-  }
+    {
+      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR 38.901, Table 7.4.2-1)");
+    }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
@@ -478,9 +478,9 @@ ThreeGppIndoorOpenOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityMo
   // retrieve h_BS, it should be equal to 3 m
   double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (h_BS != 3.0)
-  {
-    NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR 38.901, Table 7.4.2-1)");
-  }
+    {
+      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR 38.901, Table 7.4.2-1)");
+    }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
   double pLos = 0.0;
