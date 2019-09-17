@@ -32,11 +32,11 @@
 
 namespace ns3 {
 
-typedef std::vector<double> doubleVector_t;
-typedef std::vector<doubleVector_t> double2DVector_t;
-typedef std::vector< std::complex<double> > complexVector_t;
-typedef std::vector<complexVector_t> complex2DVector_t;
-typedef std::vector<complex2DVector_t> complex3DVector_t;
+typedef std::vector<double> doubleVector_t; //!< type definition for vectors of doubles
+typedef std::vector<doubleVector_t> double2DVector_t; //!< type definition for matrices of doubles
+typedef std::vector< std::complex<double> > complexVector_t; //!< type definition for complex vectors
+typedef std::vector<complexVector_t> complex2DVector_t; //!< type definition for complex matrices
+typedef std::vector<complex2DVector_t> complex3DVector_t; //!< type definition for complex 3D matrices
 
 class AntennaArrayBasicModel;
 class MobilityModel;
@@ -126,11 +126,11 @@ public:
 
   /**
    * Get the parameters needed to apply the channel generation procedure
-   * \param the LOS/NLOS condition
-   * \param whether if it is an outdoor to indoor transmission
-   * \param the height of the BS
-   * \param the height of the UT
-   * \param the 2D distance between tx and rx
+   * \param los the LOS/NLOS condition
+   * \param o2i whether if it is an outdoor to indoor transmission
+   * \param hBS the height of the BS
+   * \param hUT the height of the UT
+   * \param distance2D the 2D distance between tx and rx
    * \return the parameters table
    */
   Ptr<ParamsTable> Get3gppTable (bool los, bool o2i, double hBS, double hUT, double distance2D) const;
@@ -176,16 +176,16 @@ private:
   /**
    * Get the channel matrix between a and b using the procedure described in
    * 3GPP TR 38.901
-   * \param the location of the UT
-   * \param the LOS/NLOS condition
-   * \param whether if it is an outdoor to indoor transmission
-   * \param the tx antenna array
-   * \param the rx antenna array
-   * \param the receiving angle
-   * \param the transmitting angle
-   * \param the 2D distance between tx and rx
-   * \param the height of the BS
-   * \param the height of the UT
+   * \param locUT the location of the UT
+   * \param los the LOS/NLOS condition
+   * \param o2i whether if it is an outdoor to indoor transmission
+   * \param txAntenna the tx antenna array
+   * \param rxAntenna the rx antenna array
+   * \param rxAngle the receiving angle
+   * \param txAngle the transmitting angle
+   * \param dis2D the 2D distance between tx and rx
+   * \param hBS the height of the BS
+   * \param hUT the height of the UT
    * \return the channel realization
    */
   Ptr<ThreeGppChannelMatrix> GetNewChannel (Vector locUT, bool los, bool o2i,
@@ -195,9 +195,9 @@ private:
 
   /**
    * Applies the blockage model A described in 3GPP TR 38.901
-   * \param the channel matrix
-   * \param vector containing the azimuth angle of arrival for each cluster
-   * \param vector containing the zenith angle of arrival for each cluster
+   * \param params the channel matrix
+   * \param clusterAOA vector containing the azimuth angle of arrival for each cluster
+   * \param clusterZOA vector containing the zenith angle of arrival for each cluster
    * \return vector containing the power attenuation for each cluster
    */
   doubleVector_t CalAttenuationOfBlockage (Ptr<ThreeGppChannelMatrix> params,
@@ -205,8 +205,8 @@ private:
 
  /**
   * Check if the channel matrix has to be updated
-  * \param channel matrix
-  * \param the current los condition
+  * \param channelMatrix channel matrix
+  * \param los the current los condition
   * \return true if the channel matrix has to be updated, false otherwise
   */
  bool ChannelMatrixNeedsUpdate (Ptr<ThreeGppChannelMatrix> channelMatrix, bool los) const;
