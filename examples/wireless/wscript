@@ -98,6 +98,9 @@ def build(bld):
     obj = bld.create_ns3_program('wifi-spectrum-per-example', ['wifi', 'applications'])
     obj.source = 'wifi-spectrum-per-example.cc'
 
+    obj = bld.create_ns3_program('wifi-fast-fading', ['wifi', 'applications'])
+    obj.source = 'wifi-fast-fading.cc'
+
     obj = bld.create_ns3_program('wifi-spectrum-per-interference', ['wifi', 'applications'])
     obj.source = 'wifi-spectrum-per-interference.cc'
 
