@@ -503,6 +503,148 @@ TcpTimeRtoTest::FinalChecks ()
                          "Socket has not been closed after retrying data retransmissions");
 }
 
+/**
+ * \ingroup internet-test
+ * \ingroup tests
+ *
+ * \brief Test that, upon partial ACK in TCP fast recovery, the RTO is reset
+ *
+ * TCP should reset the RTO upon partial ACKs (or as the cumulative ACK
+ * moves forward when using SACK) if a timeout has not been taken.  This
+ * test creates (through a TCP error model) a small burst of losses and
+ * checks that upon the first partial ACK (which does not cause the sender
+ * to leave recovery) that the RTO was reset.
+ */
+class TcpRtoResetDuringFastRecoveryTest : public TcpGeneralTest
+{
+public:
+  /**
+   * \brief Constructor.
+   * \param congControl Congestion control type.
+   * \param msg Test description.
+   */
+  TcpRtoResetDuringFastRecoveryTest (TypeId &congControl, const std::string &msg);
+
+protected:
+  Ptr<ErrorModel> CreateReceiverErrorModel ();
+  void PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> pkt);
+  virtual void ReTxTimerSetTrace (Time rtoVal);
+  virtual void UnackSequenceTrace (SequenceNumber32 oldValue, SequenceNumber32 newValue);
+  virtual void FinalChecks ();
+  virtual void ConfigureProperties ();
+  virtual void ConfigureEnvironment ();
+
+private:
+  uint32_t m_dropCount;      //!< Counter to track drops
+  uint32_t m_reTxTimerCount; //!< Counter to track RTO resets
+  std::vector<Time> m_reTxTimerExpected;  //!< Vector to store expected values
+  std::vector<Time> m_reTxTimerObserved;  //!< Vector to store time checks
+};
+
+TcpRtoResetDuringFastRecoveryTest::TcpRtoResetDuringFastRecoveryTest (TypeId &congControl, const std::string &desc)
+  : TcpGeneralTest (desc),
+    m_dropCount (0),
+    m_reTxTimerCount (0)
+{
+  m_congControlTypeId = congControl;
+
+  // Initialize the expected sequence of RTO resets
+  // At time 0 (initialization) the trace will be called although timer not set
+  m_reTxTimerExpected.push_back (Seconds (0)); 
+
+  // At time 10 the packet transfer starts.  It is set again and timer started.
+  m_reTxTimerExpected.push_back (Seconds (10)); 
+  // Two packets are dropped:
+  // +10.500000002s 1 TcpRtoTest:PktDropped(): [INFO ] Dropped 49153 > 4477 
+  // [ACK] Seq=501 Ack=1 Win=32768 ns3::TcpOptionTS(10000;500) ns3::TcpOptionEnd(EOL)
+  // +10.500000004s 1 TcpRtoTest:PktDropped(): [INFO ] Dropped 49153 > 4477 
+  // [ACK] Seq=1501 Ack=1 Win=32768 ns3::TcpOptionTS(10000;500) ns3::TcpOptionEnd(EOL)
+  //
+  // At time 11, the acks start coming in, and three dupacks triggers recovery
+  // +11.000000006s 0 TcpRecoveryOps:EnterRecovery(0x5555d0fbaf10, 0x5555d0bfc5a0, 3, 6000)
+  // The retransmission timer is reset
+  m_reTxTimerExpected.push_back (Seconds (11.000000006)); 
+  //
+  // However, although segment 501 is retransmitted, it will take another
+  // RTT to get the partial ack, and the RTO timer is not reset at time 11.
+  // 
+  // At time 12, we get the partial ack to 1501 (which triggers another
+  // retransmission).  At this point, the retransmit timer is reset in either
+  // case.
+  m_reTxTimerExpected.push_back (Seconds (12.000000006)); 
+  // The ns-3-dev issue #78 bug, however, suppresses the RTO timeout, and
+  // the check that the fourth reTxTimerObservation occurs at 12 seconds will
+  // fail until the code is patched.
+  // +12.000000006s 0 TcpRtoTest:RcvAck(): [DEBUG] Received ACK of 1501; congestion state 3
+  m_reTxTimerExpected.push_back (Seconds (12.000000006)); 
+}
+
+void
+TcpRtoResetDuringFastRecoveryTest::ConfigureEnvironment ()
+{
+  TcpGeneralTest::ConfigureEnvironment ();
+  SetAppPktCount (20);
+  SetAppPktInterval (NanoSeconds (1));
+}
+
+void
+TcpRtoResetDuringFastRecoveryTest::ConfigureProperties ()
+{
+  TcpGeneralTest::ConfigureProperties ();
+  // Suppress slow start phase, but send an initial window of 10 segments
+  SetInitialSsThresh (SENDER, 0);
+  SetInitialCwnd (SENDER, 10);
+}
+
+Ptr<ErrorModel>
+TcpRtoResetDuringFastRecoveryTest::CreateReceiverErrorModel ()
+{
+  Ptr<TcpSeqErrorModel> errorModel = CreateObject<TcpSeqErrorModel> ();
+  // Force loss of second, fourth, and sixth segments, to generate two partial
+  // ACKs. These losses should occur at time 10.5s and be observed at 
+  // sender at 11s
+  errorModel->AddSeqToKill (SequenceNumber32 (501));
+  errorModel->AddSeqToKill (SequenceNumber32 (1501));
+  errorModel->AddSeqToKill (SequenceNumber32 (2501));
+
+  errorModel->SetDropCallback (MakeCallback (&TcpRtoResetDuringFastRecoveryTest::PktDropped, this));
+
+  return errorModel;
+}
+
+void
+TcpRtoResetDuringFastRecoveryTest::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> pkt)
+{
+  NS_LOG_INFO ("Dropped "<< tcpH);
+  m_dropCount++;
+}
+
+void
+TcpRtoResetDuringFastRecoveryTest::ReTxTimerSetTrace (Time rtoValue)
+{
+  NS_LOG_INFO ("ReTxTimer set to " << rtoValue.As (Time::S));
+  m_reTxTimerObserved.push_back (Simulator::Now ());
+}
+
+void
+TcpRtoResetDuringFastRecoveryTest::UnackSequenceTrace (SequenceNumber32 oldValue, SequenceNumber32 newValue)
+{
+  NS_LOG_INFO ("UnackSequenceTrace " << newValue);
+  NS_LOG_INFO ("Congestion state: " << GetCongStateFrom (GetTcb (SENDER)));
+}
+
+void
+TcpRtoResetDuringFastRecoveryTest::FinalChecks ()
+{
+  NS_TEST_ASSERT_MSG_EQ (m_dropCount, 3, "Did not observe three drops");
+  NS_TEST_ASSERT_MSG_GT_OR_EQ (m_reTxTimerObserved.size (), 5, "Did not observe enough RTO resets");
+  NS_TEST_ASSERT_MSG_EQ_TOL (m_reTxTimerObserved [1], m_reTxTimerExpected [1], MilliSeconds (1),
+    "Did not observe expected RTO reset upon initial burst");
+  NS_TEST_ASSERT_MSG_EQ_TOL (m_reTxTimerObserved [2], m_reTxTimerExpected [2], MilliSeconds (1),
+    "Did not observe expected RTO reset upon fast retransmit");
+  NS_TEST_ASSERT_MSG_EQ_TOL (m_reTxTimerObserved [3], m_reTxTimerExpected [3], MilliSeconds (1),
+    "Did not observe expected RTO reset upon partial ACK");
+}
 
 /**
  * \ingroup internet-test
@@ -530,6 +672,7 @@ public:
         minRto = Seconds (0.005);
         AddTestCase (new TcpSsThreshRtoTest ((*it), seqToDrop, minRto, (*it).GetName () + " RTO ssthresh testing, set to half of BytesInFlight"), TestCase::QUICK);
         AddTestCase (new TcpTimeRtoTest ((*it), (*it).GetName () + " RTO timing testing"), TestCase::QUICK);
+        AddTestCase (new TcpRtoResetDuringFastRecoveryTest ((*it), (*it).GetName () + " RTO reset during fast recovery testing"), TestCase::QUICK);
       }
   }
 };
