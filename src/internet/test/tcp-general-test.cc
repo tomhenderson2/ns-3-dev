@@ -220,6 +220,8 @@ TcpGeneralTest::DoRun (void)
                                               MakeCallback (&TcpGeneralTest::BytesInFlightTrace, this));
   m_senderSocket->TraceConnectWithoutContext ("RTO",
                                               MakeCallback (&TcpGeneralTest::RtoTrace, this));
+  m_senderSocket->TraceConnectWithoutContext ("ReTxTimerSet",
+                                              MakeCallback (&TcpGeneralTest::ReTxTimerSetTrace, this));
   m_senderSocket->TraceConnectWithoutContext ("NextTxSequence",
                                               MakeCallback (&TcpGeneralTest::NextTxSeqTrace, this));
   m_senderSocket->TraceConnectWithoutContext ("HighestSequence",
@@ -228,7 +230,8 @@ TcpGeneralTest::DoRun (void)
                                               MakeCallback (&TcpGeneralTest::RateUpdatedTrace, this));
   m_senderSocket->m_rateOps->TraceConnectWithoutContext ("TcpRateSampleUpdated",
                                               MakeCallback (&TcpGeneralTest::RateSampleUpdatedTrace, this));
-
+  m_senderSocket->m_txBuffer->TraceConnectWithoutContext ("UnackSequence",
+                                              MakeCallback (&TcpGeneralTest::UnackSequenceTrace, this));
 
   m_remoteAddr = InetSocketAddress (serverAddress, 4477);
 

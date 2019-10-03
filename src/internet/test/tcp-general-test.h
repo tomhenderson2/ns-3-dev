@@ -760,6 +760,18 @@ protected:
   }
 
   /**
+   * \brief Notification that retransmission timer has been set
+   *
+   * This applies only to the sender socket.
+   *
+   * \param rtoValue RTO value
+   */
+  virtual void ReTxTimerSetTrace (Time rtoValue)
+  {
+    NS_UNUSED (rtoValue);
+  }
+
+  /**
    * \brief Next tx seq changes
    *
    * This applies only for sender socket.
@@ -803,6 +815,20 @@ protected:
   virtual void RateSampleUpdatedTrace (const TcpRateLinux::TcpRateSample &sample)
   {
     NS_UNUSED (sample);
+  }
+
+  /**
+   * \brief Trace advancement of highest unacked sequence number (SND.UNA)
+   *
+   * This applies only for sender socket.
+   *
+   * \param oldValue old value
+   * \param newValue new value
+   */
+  virtual void UnackSequenceTrace (SequenceNumber32 oldValue, SequenceNumber32 newValue)
+  {
+    NS_UNUSED (oldValue);
+    NS_UNUSED (newValue);
   }
 
   /**
