@@ -1203,6 +1203,7 @@ protected:
   Time              m_delAckTimeout    {Seconds (0.0)};   //!< Time to delay an ACK
   Time              m_persistTimeout   {Seconds (0.0)};   //!< Time between sending 1-byte probes
   Time              m_cnTimeout        {Seconds (0.0)};   //!< Timeout for connection retry
+  TracedCallback<Time> m_reTxTimerSet; ///< Trace for reporting the setting of m_reTxTimer
 
   // History of RTT
   std::deque<RttHistory>      m_history;         //!< List of sent packet

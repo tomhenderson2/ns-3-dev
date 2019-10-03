@@ -151,6 +151,10 @@ TcpSocketBase::GetTypeId (void)
                      "Retransmission timeout",
                      MakeTraceSourceAccessor (&TcpSocketBase::m_rto),
                      "ns3::TracedValueCallback::Time")
+    .AddTraceSource ("ReTxTimerSet",
+                     "Trace of the current RTO value to which the retransmit timer has been set or reset",
+                     MakeTraceSourceAccessor (&TcpSocketBase::m_reTxTimerSet),
+                     "ns3::Time::TracedCallback")
     .AddTraceSource ("RTT",
                      "Last RTT sample",
                      MakeTraceSourceAccessor (&TcpSocketBase::m_lastRttTrace),
@@ -2622,6 +2626,7 @@ TcpSocketBase::SendEmptyPacket (uint8_t flags)
                     << Simulator::Now ().GetSeconds () << " to expire at time "
                     << (Simulator::Now () + m_rto.Get ()).GetSeconds ());
       m_retxEvent = Simulator::Schedule (m_rto, &TcpSocketBase::SendEmptyPacket, this, flags);
+      m_reTxTimerSet (m_rto);
     }
 }
 
@@ -2970,6 +2975,7 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
                     Simulator::Now ().GetSeconds () << " to expire at time " <<
                     (Simulator::Now () + m_rto.Get ()).GetSeconds () );
       m_retxEvent = Simulator::Schedule (m_rto, &TcpSocketBase::ReTxTimeout, this);
+      m_reTxTimerSet (m_rto);
     }
 
   m_txTrace (p, header, this);
@@ -3433,6 +3439,7 @@ TcpSocketBase::NewAck (SequenceNumber32 const& ack, bool resetRTO)
                     Simulator::Now ().GetSeconds () << " to expire at time " <<
                     (Simulator::Now () + m_rto.Get ()).GetSeconds ());
       m_retxEvent = Simulator::Schedule (m_rto, &TcpSocketBase::ReTxTimeout, this);
+      m_reTxTimerSet (m_rto);
     }
 
   // Note the highest ACK and tell app to send more
