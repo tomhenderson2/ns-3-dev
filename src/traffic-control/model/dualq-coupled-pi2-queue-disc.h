@@ -16,11 +16,10 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Author: Shravya K.S. <shravya.ks0@gmail.com>
- *
  */
 
-#ifndef DUAL_Q_COUPLED_PI_SQUARE_QUEUE_DISC_H
-#define DUAL_Q_COUPLED_PI_SQUARE_QUEUE_DISC_H
+#ifndef DUALQ_COUPLED_PI2_QUEUE_DISC_H
+#define DUALQ_COUPLED_PI2_QUEUE_DISC_H
 
 #include <queue>
 #include "ns3/packet.h"
@@ -43,10 +42,10 @@ class UniformRandomVariable;
 /**
  * \ingroup traffic-control
  *
- * \brief Implements PI Square queue discipline with
- *        DualQ Structure and Coupled AQM functionality
+ * Implements DualQ Coupled PI2 queue disc based on appendix A pseudocode
+ * from draft-ietf-tsvwg-aqm-dualq-coupled-10.txt
  */
-class DualQCoupledPiSquareQueueDisc : public QueueDisc
+class DualQCoupledPi2QueueDisc : public QueueDisc
 {
 public:
   /**
@@ -54,63 +53,26 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-
   /**
-   * \brief DualQCoupledPiSquareQueueDisc Constructor
+   * \brief Constructor
    */
-  DualQCoupledPiSquareQueueDisc ();
-
+  DualQCoupledPi2QueueDisc ();
   /**
-   * \brief DualQCoupledPiSquareQueueDisc Destructor
+   * \brief  Destructor
    */
-  virtual ~DualQCoupledPiSquareQueueDisc ();
-
+  virtual ~DualQCoupledPi2QueueDisc ();
   /**
-   * \brief Enumeration of the modes supported in the class.
-   */
-  enum QueueDiscMode
-  {
-    QUEUE_DISC_MODE_PACKETS,     /**< Use number of packets for maximum queue disc size */
-    QUEUE_DISC_MODE_BYTES,       /**< Use number of bytes for maximum queue disc size */
-  };
-
-  /**
-   * \brief Set the operating mode of this queue.
+   * \brief Get the current value of the queue in bytes.
    *
-   * \param mode The operating mode of this queue.
+   * \returns The queue size in bytes.
    */
-  void SetMode (QueueDiscMode mode);
-
+  uint32_t GetQueueSize (void) const;
   /**
-   * \brief Get the encapsulation mode of this queue.
+   * \brief Set the limit of the queue in bytes.
    *
-   * \returns The encapsulation mode of this queue.
-   */
-  QueueDiscMode GetMode (void);
-
-  /**
-   * \brief Get the current value of the queue in bytes or packets.
-   *
-   * \returns The queue size in bytes or packets.
-   */
-  uint32_t GetQueueSize (void);
-
-  /**
-   * \brief Set the limit of the queue in bytes or packets.
-   *
-   * \param lim The limit in bytes or packets.
+   * \param lim The limit in bytes.
    */
   void SetQueueLimit (uint32_t lim);
-
-  /**
-   * \brief Get queue delay
-   */
-  Time GetQueueDelay (void);
-
-  /**
-   * \brief Get the drop probability
-   */
-  double GetDropProb (void);
 
   // Reasons for dropping packets
   static constexpr const char* UNFORCED_CLASSIC_DROP = "Unforced drop in classic queue";  //!< Early probability drops: proactive
@@ -129,12 +91,11 @@ public:
   int64_t AssignStreams (int64_t stream);
 
 protected:
-  /**
-   * \brief Dispose of the object
-   */
+  // Documented in base class
   virtual void DoDispose (void);
 
 private:
+  // Documented in base class
   virtual bool DoEnqueue (Ptr<QueueDiscItem> item);
   virtual Ptr<QueueDiscItem> DoDequeue (void);
   virtual Ptr<const QueueDiscItem> DoPeek (void) const;
@@ -144,38 +105,60 @@ private:
    * \brief Initialize the queue parameters.
    */
   virtual void InitializeParams (void);
-
+  /**
+   * \brief check if traffic is classified as L4S (ECT(1) or CE)
+   * \param item the QueueDiscItem to check
+   * \return true if ECT(1) or CE, false otherwise
+   */
+  bool IsL4S (Ptr<QueueDiscItem> item);
+  /**
+   * \brief Implement the L4S recur function for probabilistic marking
+   * \param likelihood the likelihood of marking
+   * \return true if the queue should mark the packet
+   */
+  bool Recur (double likelihood);
   /**
    * \brief Periodically calculate the drop probability
    */
-  void CalculateP ();
+  void DualPi2Update (void);
+  /**
+   * L4S AQM function
+   * \param lqTime Delay to evaluate against threshold
+   * \return value between 0 and 1 representing the probability of mark
+   */
+  double Laqm (Time lqTime) const;
+  /**
+   * Simple time-shifted FIFO (TS-FIFO).  Must be at least one packet
+   * in the queue.
+   * \param lqTime L4S sojourn time
+   * \param cqTime Classic sojourn time
+   * \return either 0 (Classic) or 1 (L4S)
+   */
+  uint32_t Scheduler (void) const;
 
-  // ** Variables supplied by user
-  QueueDiscMode m_mode;                         //!< Mode (bytes or packets)
-  Time m_classicQueueDelayRef;                  //!< Queue delay target for Classic traffic
-  Time m_sUpdate;                               //!< Start time of the update timer
-  Time m_tUpdate;                               //!< Time period after which CalculateP () is called
-  uint32_t m_meanPktSize;                       //!< Average packet size in bytes
-  double m_alpha;                               //!< Parameter to PI Square controller
-  double m_beta;                                //!< Parameter to PI Square controller
-  Time m_l4sThreshold;                          //!< L4S marking threshold (in time)
-  uint32_t m_k;                                 //!< Coupling factor
-  uint32_t m_queueLimit;                        //!< Queue limit in bytes / packets
+  // Values supplied by user
+  Time m_target;                //!< Queue delay target for Classic traffic
+  Time m_tUpdate;               //!< Time period after which CalculateP () is called
+  Time m_tShift;                //!< Scheduler time bias
+  uint32_t m_meanPktSize;       //!< Average packet size in bytes
+  double m_alpha;               //!< Parameter to PI Square controller
+  double m_beta;                //!< Parameter to PI Square controller
+  Time m_minTh;                 //!< L4S marking threshold (in time)
+  double m_k;                   //!< Coupling factor
+  uint32_t m_queueLimit;        //!< Queue limit in bytes / packets
+  Time m_startTime;             //!< Start time of the update timer
 
-  // ** Variables maintained by DualQ Coupled PI Square
-  Time m_classicQueueTime;                      //!< Arrival time of a packet of Classic Traffic
-  Time m_l4sQueueTime;                          //!< Arrival time of a packet of L4S Traffic
-  Time m_tShift;                                //!< Scheduler time bias
-  uint32_t m_minL4SLength;                      //!< Mininum threshold (in bytes) for marking L4S traffic
-  double m_dropProb;                            //!< Variable used in calculation of drop probability
-  double m_classicDropProb;                     //!< Variable used in calculation of drop probability of Classic traffic
-  double m_l4sDropProb;                         //!< Variable used in calculation of drop probability of L4S traffic
-  double m_alphaU;                              //!< Parameter to PI Square controller
-  double m_betaU;                               //!< Parameter to PI Square controller
-  Time m_qDelayOld;                             //!< Old value of queue delay
-  Time m_qDelay;                                //!< Current value of queue delay
-  EventId m_rtrsEvent;                          //!< Event used to decide the decision of interval of drop probability calculation
-  Ptr<UniformRandomVariable> m_uv;              //!< Rng stream
+  // Variables maintained by DualQ Coupled PI2
+  Time m_classicQueueTime;      //!< Arrival time of a packet of Classic Traffic
+  Time m_lqTime;                //!< Arrival time of a packet of L4S Traffic
+  uint32_t m_thLen;             //!< Minimum threshold (in bytes) for marking L4S traffic
+  double m_baseProb;            //!< Variable used in calculation of drop probability
+  double m_pC;                  //!< Variable used in calculation of drop probability of Classic traffic
+  double m_pCL;                 //!< Variable used in calculation of drop probability of L4S traffic
+  Time m_prevQ;                 //!< Old value of queue delay
+  EventId m_rtrsEvent;          //!< Event used to decide the decision of interval of drop probability calculation
+  Ptr<UniformRandomVariable> m_uv;  //!< Rng stream
+  uint32_t m_count {0};         //! Count for likelihood recur
 };
 
 }    // namespace ns3
