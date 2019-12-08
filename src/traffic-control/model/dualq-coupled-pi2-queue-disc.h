@@ -158,7 +158,7 @@ private:
   Time m_prevQ;                 //!< Old value of queue delay
   EventId m_rtrsEvent;          //!< Event used to decide the decision of interval of drop probability calculation
   Ptr<UniformRandomVariable> m_uv;  //!< Rng stream
-  uint32_t m_count {0};         //! Count for likelihood recur
+  double m_count {0};           //! Count for likelihood recur
 };
 
 }    // namespace ns3
