@@ -295,7 +295,7 @@ double
 DualQCoupledPi2QueueDisc::Laqm (Time lqTime) const
 {
   NS_LOG_FUNCTION (this << lqTime.GetSeconds ());
-  if (lqTime.GetSeconds () > m_minTh)
+  if (lqTime > m_minTh)
     {
       return 1;
     }
