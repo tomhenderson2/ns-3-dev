@@ -202,6 +202,7 @@ DualQCoupledPi2QueueDisc::InitializeParams (void)
           m_mtu = dev->GetMtu ();
         }
     }
+  NS_ABORT_MSG_IF (m_mtu < 68, "Error: MTU does not meet RFC 791 minimum");
   m_thLen = 2 * m_mtu;
   m_prevQ = Time (Seconds (0));
 }
@@ -267,6 +268,11 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
       else
         {
           item = GetInternalQueue (0)->Dequeue ();
+          // Heuristic in Linux code; never drop if less than 2 MTU in queue
+          if (GetInternalQueue (0)->GetNBytes () < 2 * m_mtu)
+            {
+              return item;
+            }
           if (m_pC > m_uv->GetValue ())
             {
               if (!Mark (item, UNFORCED_CLASSIC_MARK))
