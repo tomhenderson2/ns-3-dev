@@ -148,12 +148,12 @@ TcpSocketBase::GetTypeId (void)
                    MakeEnumChecker (TcpSocketState::Off, "Off",
                                     TcpSocketState::On, "On",
                                     TcpSocketState::AcceptOnly, "AcceptOnly"))
-    .AddAttribute ("EcnMode", "Parameter to set ECN functionality",
-                   EnumValue (TcpSocketState::Off),
-                   MakeEnumAccessor (&TcpSocketBase::SetUseEcn),
-                   MakeEnumChecker (TcpSocketState::Off, "Off",
-                                    TcpSocketState::On, "On",
-                                    TcpSocketState::AcceptOnly, "AcceptOnly"))
+    .AddAttribute ("EcnMode", "Parameter to choose ECN mode",
+                   EnumValue (TcpSocketState::ClassicEcn),
+                   MakeEnumAccessor (&TcpSocketBase::SetEcnMode),
+                   MakeEnumChecker (TcpSocketState::ClassicEcn, "ClassicEcn",
+                                    TcpSocketState::DctcpEcn, "DctcpEcn",
+                                    TcpSocketState::EcnPp, "EcnPp"))
     .AddTraceSource ("RTO",
                      "Retransmission timeout",
                      MakeTraceSourceAccessor (&TcpSocketBase::m_rto),
@@ -1149,7 +1149,7 @@ TcpSocketBase::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
     }
 
   // Based on ECN++ draft, no congestion response for RST and FIN packet, so ignore CE in RST and FIN receiver
-  bool isDetectCE = ((m_ecnMode == EcnMode_t::ClassicEcn && m_state == ESTABLISHED) || m_ecnMode == EcnMode_t::EcnPp)
+  bool isDetectCE = ((m_tcb->m_ecnMode == TcpSocketState::ClassicEcn && m_state == ESTABLISHED) || m_tcb->m_ecnMode == TcpSocketState::EcnPp)
                     && !(tcpHeader.GetFlags() & TcpHeader::RST || tcpHeader.GetFlags() & TcpHeader::FIN);
 
   if (header.GetEcn() == Ipv4Header::ECN_CE && isDetectCE)
@@ -1195,7 +1195,7 @@ TcpSocketBase::ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port,
     }
 
   // Based on ECN++ draft, no congestion response for RST and FIN packet, so ignore CE in RST and FIN receiver
-  bool isDetectCE = ((m_ecnMode == EcnMode_t::ClassicEcn && m_state == ESTABLISHED) || m_ecnMode == EcnMode_t::EcnPp)
+  bool isDetectCE = ((m_tcb->m_ecnMode == TcpSocketState::ClassicEcn && m_state == ESTABLISHED) || m_tcb->m_ecnMode == TcpSocketState::EcnPp)
                       && !(tcpHeader.GetFlags() & TcpHeader::RST || tcpHeader.GetFlags() & TcpHeader::FIN);
   if (header.GetEcn() == Ipv6Header::ECN_CE && !isDetectCE)
     {
@@ -1756,7 +1756,7 @@ TcpSocketBase::ReceivedAck (Ptr<Packet> packet, const TcpHeader& tcpHeader)
 
   uint32_t currentDelivered = static_cast<uint32_t> (m_rateOps->GetConnectionRate ().m_delivered - previousDelivered);
 
-  if (ackNumber > oldHeadSequence && (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED) && CheckEcnRvdEcnEcho (tcpHeader))
+  if (ackNumber > oldHeadSequence && (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED) && (m_tcb->m_useEcn != TcpSocketState::Off && ((tcpHeader.GetFlags() & (TcpHeader::SYN | TcpHeader::ECE)) == TcpHeader::ECE)))
     {
       if (m_ecnEchoSeq < ackNumber)
         {
@@ -2181,7 +2181,7 @@ TcpSocketBase::ProcessSynSent (Ptr<Packet> packet, const TcpHeader& tcpHeader)
           NS_LOG_INFO ("Received ECN SYN-ACK packet.");
           // Based on ECN++ draft and RFC 5562 chap 3.2.
           // If sender received SYN/ACK with CE then sendout ACK|ECE
-          if (m_ecnMode == EcnMode_t::EcnPp && m_tcb->m_ecnState == TcpSocketState::ECN_CE_RCVD)
+          if (m_tcb->m_ecnMode == TcpSocketState::EcnPp && m_tcb->m_ecnState == TcpSocketState::ECN_CE_RCVD)
             {
               NS_LOG_DEBUG ("Receiving SYN/ACK with CE mark");
               SendEmptyPacket (TcpHeader::ACK | TcpHeader::ECE);
@@ -2231,7 +2231,7 @@ TcpSocketBase::ProcessSynRcvd (Ptr<Packet> packet, const TcpHeader& tcpHeader,
           && m_tcb->m_nextTxSequence + SequenceNumber32 (1) == tcpHeader.GetAckNumber ()))
     {
 
-      if (m_ecnMode == EcnMode_t::EcnPp && (tcpHeader.GetFlags () & TcpHeader::ECE))
+      if (m_tcb->m_ecnMode == TcpSocketState::EcnPp && (tcpHeader.GetFlags () & TcpHeader::ECE))
         {
           // Based on ECN++ draft, using ECN+ for SYN/ACK congestion response
           // If the tcp responser get the feedback that first SYN/ACK suffers CE mark,
@@ -2616,7 +2616,7 @@ TcpSocketBase::SendEmptyPacket (uint8_t flags)
   // if use ECN++ to reinforce classic ECN RFC 3618
   // should set ECT in SYN/ACK, pure ACK, FIN, RST
   // pure ACK do not clear so far, temporarily not set ECT in pure ACK
-  if (m_ecnMode == EcnMode_t::EcnPp &&
+  if (m_tcb->m_ecnMode == TcpSocketState::EcnPp &&
       (flags == (TcpHeader::SYN|TcpHeader::ACK|TcpHeader::ECE) ||
       (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED &&
       (flags == (TcpHeader::FIN|TcpHeader::ACK) || flags == TcpHeader::RST))))
@@ -2964,7 +2964,7 @@ TcpSocketBase::AddSocketTags (const Ptr<Packet> &p, bool withEct) const
     }
   else
     {
-      if ((m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (p->GetSize () > 0) || withEct) || m_tcb->m_ecnMode == TcpSocketState::DctcpEcn)
+      if ((m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (p->GetSize () > 0 || withEct)) || m_tcb->m_ecnMode == TcpSocketState::DctcpEcn)
         {
           SocketIpv6TclassTag ipTclassTag;
           if(withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT){
@@ -3052,7 +3052,7 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
 
   // Sender should reduce the Congestion Window as a response to receiver's ECN Echo notification only once per window
   // In case of ECN++: Sender should reduce the Congestion Window even for the retransmission packet
-  bool isRequiredCWR = (m_ecnMode == EcnMode_t::ClassicEcn && !isRetransmission) || m_ecnMode == EcnMode_t::EcnPp;
+  bool isRequiredCWR = (m_tcb->m_ecnMode == TcpSocketState::ClassicEcn && !isRetransmission) || m_tcb->m_ecnMode == TcpSocketState::EcnPp;
   if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get() > m_ecnCWRSeq.Get () && isRequiredCWR)
     {
       NS_LOG_INFO ("Backoff mechanism by reducing CWND  by half because we've received ECN Echo");
@@ -3066,7 +3066,7 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
       NS_LOG_INFO ("CWR flags set");
     }
 
-  if (m_ecnMode == EcnMode_t::EcnPp)
+  if (m_tcb->m_ecnMode == TcpSocketState::EcnPp)
     {
       AddSocketTags (p, isRetransmission);
     }
@@ -3805,6 +3805,7 @@ TcpSocketBase::PersistTimeout ()
   //Send a packet tag for setting ECT bits in IP header
   if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
     {
+      NS_LOG_DEBUG("Inside if " << m_tcb->m_ectCodePoint);
       SocketIpTosTag ipTosTag;
       ipTosTag.SetTos (MarkEcnCodePoint (0, m_tcb->m_ectCodePoint));
       p->AddPacketTag (ipTosTag);
@@ -4516,6 +4517,12 @@ bool TcpSocketBase::CheckEcnRvdEcnEcho (const TcpHeader& tcpHeader)
       return true;
     }
   return false;
+
+void
+TcpSocketBase::SetEcnMode (TcpSocketState::EcnMode_t ecnMode)
+{
+  NS_LOG_FUNCTION (this << ecnMode);
+  m_tcb->m_ecnMode = ecnMode;
 }
 
 //RttHistory methods

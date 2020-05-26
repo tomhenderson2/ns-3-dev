@@ -1,0 +1,9 @@
+FAIL: Test Suite "tcp-ecnpp-test" (0.020)
+FAIL: Test Suite "ECN++ Negotiation Test : ECN++ capable sender and ECN incapable receiver" (0.020)
+    Details:
+      Message:   IP TOS should not have ECT set in W probe if the sender is NoEcn
+      Condition: ipTos (actual) == 0x0 (limit)
+      Actual:    1
+      Limit:     0
+      File:      ../src/internet/test/tcp-ecnpp-test.cc
+      Line:      587

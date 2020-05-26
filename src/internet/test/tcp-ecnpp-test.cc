@@ -138,7 +138,7 @@ TcpSocketCongestionRouter::SendEmptyPacket (uint8_t flags)
     }
 
   bool withEct = false;
-  if (m_ecnMode == EcnMode_t::EcnPp && ((flags == (TcpHeader::SYN|TcpHeader::ACK|TcpHeader::ECE)) ||
+  if (m_tcb->m_ecnMode == TcpSocketState::EcnPp && ((flags == (TcpHeader::SYN|TcpHeader::ACK|TcpHeader::ECE)) ||
     (flags == (TcpHeader::FIN|TcpHeader::ACK)) || (flags == TcpHeader::RST)))
     {
         withEct = true;
@@ -148,7 +148,7 @@ TcpSocketCongestionRouter::SendEmptyPacket (uint8_t flags)
 
   header.SetFlags (flags);
   header.SetSequenceNumber (s);
-  header.SetAckNumber (m_rxBuffer->NextRxSequence ());
+  header.SetAckNumber (m_tcb->m_rxBuffer->NextRxSequence ());
   if (m_endPoint != nullptr)
     {
       header.SetSourcePort (m_endPoint->GetLocalPort ());
@@ -215,11 +215,11 @@ TcpSocketCongestionRouter::SendEmptyPacket (uint8_t flags)
         {
           m_highTxAck = header.GetAckNumber ();
         }
-      if (m_sackEnabled && m_rxBuffer->GetSackListSize () > 0)
+      if (m_sackEnabled && m_tcb->m_rxBuffer->GetSackListSize () > 0)
         {
           AddOptionSack (header);
         }
-      NS_LOG_INFO ("Sending a pure ACK, acking seq " << m_rxBuffer->NextRxSequence ());
+      NS_LOG_INFO ("Sending a pure ACK, acking seq " << m_tcb->m_rxBuffer->NextRxSequence ());
     }
 
   m_txTrace (p, header, this);
@@ -264,11 +264,11 @@ TcpSocketCongestionRouter::PersistTimeout ()
   // return TcpSocketBase::PersistTimeout();
   NS_LOG_LOGIC ("PersistTimeout expired at " << Simulator::Now ().GetSeconds ());
   m_persistTimeout = std::min (Seconds (60), Time (2 * m_persistTimeout)); // max persist timeout = 60s
-  Ptr<Packet> p = m_txBuffer->CopyFromSequence (1, m_tcb->m_nextTxSequence);
+  Ptr<Packet> p = m_txBuffer->CopyFromSequence (1, m_tcb->m_nextTxSequence)->GetPacketCopy();
   m_txBuffer->ResetLastSegmentSent ();
   TcpHeader tcpHeader;
   tcpHeader.SetSequenceNumber (m_tcb->m_nextTxSequence);
-  tcpHeader.SetAckNumber (m_rxBuffer->NextRxSequence ());
+  tcpHeader.SetAckNumber (m_tcb->m_rxBuffer->NextRxSequence ());
   tcpHeader.SetWindowSize (AdvertisedWindowSize ());
   if (m_endPoint != nullptr)
     {
@@ -399,22 +399,29 @@ TcpEcnPpTest::TcpEcnPpTest (uint32_t testcase, const std::string &desc)
 void TcpEcnPpTest::ConfigureProperties ()
 {
   TcpGeneralTest::ConfigureProperties ();
+  SetUseEcn (SENDER, TcpSocketState::Off);
+  SetUseEcn (RECEIVER, TcpSocketState::Off);
+
   if (m_testcase == 1 || m_testcase == 2 || m_testcase == 5 || m_testcase == 7)
   {
-    SetEcn (SENDER, TcpSocketBase::EcnPp);
+    SetUseEcn (SENDER, TcpSocketState::On);
+    SetEcnMode (SENDER, TcpSocketState::EcnPp);
   }
   else if (m_testcase == 4 || m_testcase == 6)
   {
-    SetEcn (SENDER, TcpSocketBase::ClassicEcn);
+    SetUseEcn (SENDER, TcpSocketState::On);
+    SetEcnMode (SENDER, TcpSocketState::ClassicEcn);
   }
 
   if (m_testcase == 3 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6 || m_testcase == 7)
   {
-    SetEcn (RECEIVER, TcpSocketBase::EcnPp);
+    SetUseEcn (RECEIVER, TcpSocketState::On);
+    SetEcnMode (RECEIVER, TcpSocketState::EcnPp);
   }
   else if (m_testcase == 2)
   {
-    SetEcn (RECEIVER, TcpSocketBase::ClassicEcn);
+    SetUseEcn (RECEIVER, TcpSocketState::On);
+    SetEcnMode (RECEIVER, TcpSocketState::ClassicEcn);
   }
 }
 
@@ -578,6 +585,7 @@ void TcpEcnPpTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho 
       NS_LOG_DEBUG("W probe being triggered " << m_senderSent);
       if (m_testcase == 1 || m_testcase == 3)
       {
+        NS_LOG_DEBUG("Test case number "<<m_testcase);
         NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in W probe if the sender is NoEcn");
       }
       if (m_testcase == 2 || m_testcase == 4|| m_testcase == 5)
