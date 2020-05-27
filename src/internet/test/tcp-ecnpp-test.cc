@@ -264,7 +264,7 @@ TcpSocketCongestionRouter::PersistTimeout ()
   // return TcpSocketBase::PersistTimeout();
   NS_LOG_LOGIC ("PersistTimeout expired at " << Simulator::Now ().GetSeconds ());
   m_persistTimeout = std::min (Seconds (60), Time (2 * m_persistTimeout)); // max persist timeout = 60s
-  Ptr<Packet> p = m_txBuffer->CopyFromSequence (1, m_tcb->m_nextTxSequence)->GetPacketCopy();
+  Ptr<Packet> p = m_txBuffer->CopyFromSequence (1, m_tcb->m_nextTxSequence)->GetPacketCopy ();
   m_txBuffer->ResetLastSegmentSent ();
   TcpHeader tcpHeader;
   tcpHeader.SetSequenceNumber (m_tcb->m_nextTxSequence);
@@ -287,18 +287,16 @@ TcpSocketCongestionRouter::PersistTimeout ()
     {
       NS_LOG_DEBUG("Setting ECT for W probe");
       SocketIpTosTag ipTosTag;
-      ipTosTag.SetTos (MarkEcnEct0 (0));
+      ipTosTag.SetTos (MarkEcnCodePoint (0, m_tcb->m_ectCodePoint));
       p->AddPacketTag (ipTosTag);
 
       SocketIpv6TclassTag ipTclassTag;
-      ipTclassTag.SetTclass (MarkEcnEct0 (0));
+      ipTclassTag.SetTclass (MarkEcnCodePoint (0, m_tcb->m_ectCodePoint));
       p->AddPacketTag (ipTclassTag);
     }
 
   // Based on ECN++ draft 3.2.4: The sender of the probe will then reduce its congestion window as normal.
   // Congestion response for W probe in ECN++ will be postpone until the data packet send out.
-
-  m_txTrace (p, tcpHeader, this);
 
   if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5)
   {
@@ -315,6 +313,8 @@ TcpSocketCongestionRouter::PersistTimeout ()
       m_tcp->SendPacket (p, tcpHeader, m_endPoint6->GetLocalAddress (),
                          m_endPoint6->GetPeerAddress (), m_boundnetdevice);
     }
+
+  m_txTrace (p, tcpHeader, this);
 
   NS_LOG_LOGIC ("Schedule persist timeout at time "
                 << Simulator::Now ().GetSeconds () << " to expire at time "
@@ -585,7 +585,6 @@ void TcpEcnPpTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho 
       NS_LOG_DEBUG("W probe being triggered " << m_senderSent);
       if (m_testcase == 1 || m_testcase == 3)
       {
-        NS_LOG_DEBUG("Test case number "<<m_testcase);
         NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in W probe if the sender is NoEcn");
       }
       if (m_testcase == 2 || m_testcase == 4|| m_testcase == 5)

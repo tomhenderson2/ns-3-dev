@@ -3805,7 +3805,6 @@ TcpSocketBase::PersistTimeout ()
   //Send a packet tag for setting ECT bits in IP header
   if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
     {
-      NS_LOG_DEBUG("Inside if " << m_tcb->m_ectCodePoint);
       SocketIpTosTag ipTosTag;
       ipTosTag.SetTos (MarkEcnCodePoint (0, m_tcb->m_ectCodePoint));
       p->AddPacketTag (ipTosTag);
