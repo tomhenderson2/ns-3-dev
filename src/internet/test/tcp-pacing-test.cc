@@ -23,6 +23,7 @@
 #include "ns3/config.h"
 #include "ns3/test.h"
 #include "tcp-general-test.h"
+#include "ns3/tcp-prague.h"
 
 using namespace ns3;
 
@@ -297,6 +298,7 @@ public:
   {
     std::list<TypeId> types;
     types.insert (types.begin (), TcpNewReno::GetTypeId ());
+    types.insert (types.begin (), TcpPrague::GetTypeId ());
 
     uint16_t pacingSsRatio, pacingCaRatio;
     uint32_t segmentSize, packetSize, numPackets;
@@ -309,6 +311,11 @@ public:
             pacingSsRatio = 200;
             pacingCaRatio = 120;
           }
+        else if ((*it) == TcpPrague::GetTypeId ())
+        {
+          pacingSsRatio = 200;
+          pacingCaRatio = 100;
+        }
         else
           {
             NS_FATAL_ERROR ("Unknown CongControl specified");

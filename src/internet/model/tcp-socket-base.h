@@ -633,6 +633,7 @@ protected:
   virtual Time     GetPersistTimeout (void) const;
   virtual bool     SetAllowBroadcast (bool allowBroadcast);
   virtual bool     GetAllowBroadcast (void) const;
+  virtual Time     GetNextPacingTime (SequenceNumber32 seq) const;
 
 
 

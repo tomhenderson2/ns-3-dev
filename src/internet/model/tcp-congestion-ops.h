@@ -21,6 +21,7 @@
 
 #include "tcp-rate-ops.h"
 #include "tcp-socket-state.h"
+#include "ns3/tcp-chirp.h"
 
 namespace ns3 {
 
@@ -219,6 +220,28 @@ public:
    * \return a pointer of the copied object
    */
   virtual Ptr<TcpCongestionOps> Fork () = 0;
+
+  /**
+   * \brief Generate a chirp description
+   *
+   * \return a pointer to a chirp description
+   */
+  virtual Ptr<Chirp> NewChirp (Ptr<TcpSocketState> tcb)
+    {
+      NS_UNUSED (tcb);
+      return nullptr;
+    }
+
+  /**
+   * \brief Indicate if module is chirping.
+   *
+   * \return boolean. If module is chirping return true, otherwise return false.
+   */
+  virtual bool IsChirping (Ptr<TcpSocketState> tcb)
+    {
+      NS_UNUSED (tcb);
+      return false;
+    }
 };
 
 /**
