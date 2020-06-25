@@ -124,6 +124,7 @@ TcpPrague::Init (Ptr<TcpSocketState> tcb)
   tcb->m_ectCodePoint = m_useEct0 ? TcpSocketState::Ect0 : TcpSocketState::Ect1;
   tcb->m_pacing = true;
   tcb->m_pacingCaRatio = 100;
+  m_round = 0;
 }
 
 void
@@ -183,13 +184,29 @@ TcpPrague::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Tim
         {
           bytesEcn = 0.0;
         }
+      if (!ShouldUpdateEwma (tcb))
+      {
+        return;
+      }  
       m_alpha = (1.0 - m_g) * m_alpha + m_g * bytesEcn;
+
+      AiAckIncrease (tcb);
       Reset (tcb);
     }
 
   if (IsChirping (tcb))
     {
       PacedChirping (tcb, segmentsAcked, rtt);
+    }
+
+  // call prague_new_round
+  if (!(tcb->m_cWnd < tcb->m_ssThresh))
+    {
+      m_round++;
+      if (!m_round)
+        {
+          m_round = m_rttTransitionDelay;
+        }
     }
 }
 
@@ -716,7 +733,8 @@ TcpPrague::Analysechirp (Ptr<TcpSocketState> tcb, Ptr<Chirp> chirp)
 }
 
 /* Useful during dev */
-void TcpPrague::PrintChirp (Ptr<Chirp> c)
+void
+TcpPrague::PrintChirp (Ptr<Chirp> c)
 {
   std::cerr << "\n\nchirp: N: " << c->N
             << ", acks recvs: " << c->acksRecvd
@@ -763,6 +781,113 @@ void TcpPrague::PrintChirp (Ptr<Chirp> c)
       ss << s.GetMicroSeconds () << ",";
     }
   std::cerr << ss.str ();
+}
+
+bool
+TcpPrague::IsRttIndependent (Ptr<TcpSocketState> tcb)
+{
+  // equivalent to prague_is_rtt_indep
+  if (m_rttScalingMode != RttScalingMode_t::RTT_CONTROL_NONE 
+      && !(tcb->m_cWnd < tcb->m_ssThresh) && m_round >= m_rttTransitionDelay)
+    {
+      return true;
+    }
+  return false;
+}
+
+uint32_t
+TcpPrague::GetTargetRtt (Ptr<TcpSocketState> tcb)
+{
+  // equivalent to prague_target_rtt
+  /* Referred from TcpOptionTS::NowToTsValue */
+  uint64_t target = (uint64_t) m_rttTarget.GetMilliSeconds ();
+  if (m_rttScalingMode != RttScalingMode_t::RTT_CONTROL_ADDITIVE)
+    {
+      return (target & 0xFFFFFFFF);
+    }
+  Time lastRtt = tcb->m_lastRtt;
+  target += (uint64_t) lastRtt.GetMilliSeconds ();
+  return (target & 0xFFFFFFFF);
+}
+
+bool
+TcpPrague::ShouldUpdateEwma (Ptr<TcpSocketState> tcb)
+{
+  // equivalent to prague_should_update_ewma
+  bool e2eRttElapsed = !(tcb->m_nextTxSequence < m_nextSeqRound);
+
+  if (!e2eRttElapsed)
+    {
+      return false;
+    }
+  if (m_rttScalingMode == RttScalingMode_t::RTT_CONTROL_NONE)
+    {
+      return true;
+    }
+  // bool targetRttElapsed = (GetTargetRtt (tcb) <= std::max(1u /*tcp_mstamp*/ - m_alphaStamp, 0u)); // TODO: find ns-3 equivalent of tcp_mstamp
+  return !IsRttIndependent (tcb) /* || targetRttElapsed */;
+}
+
+void
+TcpPrague::AiAckIncrease (Ptr<TcpSocketState> tcb)
+{
+  // equivalent to prague_ai_ack_increase
+  Time lastRtt = tcb->m_lastRtt;
+  Time maxScaledRtt = MilliSeconds (100);
+  if (m_rttScalingMode == RttScalingMode_t::RTT_CONTROL_NONE || m_round < m_rttTransitionDelay || lastRtt > maxScaledRtt)
+    {
+      m_aiAckIncrease = 1;
+      return;
+    }
+
+  // Use other heuristics
+  if (m_rttScalingMode == RttScalingMode_t::RTT_CONTROL_RATE || m_rttScalingMode == RttScalingMode_t::RTT_CONTROL_ADDITIVE)
+    {
+      // call prague_rate_scaled_ai_ack_increase
+      uint32_t target = GetTargetRtt (tcb);
+      if (lastRtt.GetSeconds() > target)
+        {
+          m_aiAckIncrease = 1;
+          return;
+        }
+      m_aiAckIncrease = 1.0 * lastRtt.GetSeconds () * lastRtt.GetSeconds () / (target * target);
+    }
+  else
+    {
+      // call prague_scalable_ai_ack_increase
+      double_t R0 = Seconds (0.016).GetSeconds (), R1 = MilliSeconds (0.0015).GetSeconds ();
+      double_t increase = R0 / 8 + std::min (std::max (lastRtt.GetSeconds () - R1, 0.0), R0);
+      increase = increase * lastRtt.GetSeconds () / R0 * R0;
+      m_aiAckIncrease = increase;
+    }
+}
+
+void
+TcpPrague::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
+{
+  NS_LOG_FUNCTION (this << tcb << segmentsAcked);
+
+  if (tcb->m_cWnd < tcb->m_ssThresh)
+    {
+      TcpNewReno::SlowStart (tcb, segmentsAcked);
+      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd <<
+                   " ssthresh " << tcb->m_ssThresh);
+    }
+
+  if (tcb->m_cWnd >= tcb->m_ssThresh)
+    {
+      if (segmentsAcked > 0)
+        {
+          double adder = static_cast<double> (tcb->m_segmentSize * tcb->m_segmentSize) / tcb->m_cWnd.Get ();
+          adder *= m_aiAckIncrease;
+          adder = std::max (1.0, adder);
+          tcb->m_cWnd += static_cast<uint32_t> (adder);
+          NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd <<
+                      " ssthresh " << tcb->m_ssThresh);
+        }
+    }
+
+  AiAckIncrease (tcb);
 }
 
 } // namespace ns3

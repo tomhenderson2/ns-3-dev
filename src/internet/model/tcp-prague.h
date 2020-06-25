@@ -246,6 +246,57 @@ private:
    */
   void PrintChirp (Ptr<Chirp> c);
 
+  /** \brief Return true if Prague is trying to achieve RTT independence
+   * 
+   * \param tcb internal congestion state
+   */
+  bool IsRttIndependent (Ptr<TcpSocketState> tcb);
+
+  /**
+   * \brief Return true if Prague EWMA should be updated
+   * 
+   * \param tcb internal congestion state
+   */
+  bool ShouldUpdateEwma (Ptr<TcpSocketState> tcb);
+
+  /**
+   * \brief Return target RTT, equivalent to prague_target_rtt in Linux
+   * 
+   * \param tcb internal congestion state
+   */
+  uint32_t GetTargetRtt (Ptr<TcpSocketState> tcb);
+
+  /**
+   * \brief Update the cWnd increase factor per ACK during AI
+   * 
+   * \param tcb internal congestion state
+   */
+  void AiAckIncrease (Ptr<TcpSocketState> tcb);
+
+  /**
+   * \brief Congestion avoidance algorithm implementation
+   *
+   * Mimic the function \pname{cong_avoid} in Linux. New segments have been ACKed,
+   * and the congestion control duty is to update the window.
+   *
+   * The function is allowed to change directly cWnd and/or ssThresh.
+   *
+   * \param tcb internal congestion state
+   * \param segmentsAcked count of segments acked
+   */
+  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+
+  /**
+   * \brief Decide RTT scaling heuristics mode
+   */
+  typedef enum
+  {
+    RTT_CONTROL_NONE,      //!< No RTT Independence
+    RTT_CONTROL_RATE,      //!< Flows with e2e RTT < target try to achieve same throughput
+    RTT_CONTROL_SCALABLE,  //!< At low RTT, trade throughput balance for same marks/RTT
+    RTT_CONTROL_ADDITIVE   //!< Behave as a flow operating with extra target RTT
+  } RttScalingMode_t;
+
 
 
   uint32_t m_ackedBytesEcn;             //!< Number of acked bytes which are marked
@@ -282,6 +333,16 @@ private:
 
   /* In case tracing is useful */
   TracedValue<Ptr<const Chirp> > m_chirpTrace;
+
+  /* Related to RTT Independence */
+  uint32_t m_round = 0;                 //!< Round count since last slow start exit
+  RttScalingMode_t m_rttScalingMode {RTT_CONTROL_NONE};  //!< RTT independence scaling mode
+  Time m_rttTarget {MilliSeconds (15)};                //!< RTT scaling target
+  uint32_t m_rttTransitionDelay {100};  //!< Amount of post-SS rounds to transition to be RTT independent
+  uint32_t m_alphaStamp;       //!< EWMA update timestamp
+  SequenceNumber32 m_nextSeqRound;    //!< Next sequence we send at start of a round
+  double_t m_aiAckIncrease;    // AI increase per non-CE ACKed MSS
+
 };
 
 } // namespace ns3
