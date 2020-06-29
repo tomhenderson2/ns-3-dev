@@ -118,6 +118,10 @@ TcpDctcp::ReduceCwnd (Ptr<TcpSocketState> tcb)
   NS_LOG_FUNCTION (this << tcb);
   uint32_t val = static_cast<uint32_t> ((1 - m_alpha / 2.0) * tcb->m_cWnd);
   tcb->m_cWnd = std::max (val, 2 * tcb->m_segmentSize);
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 void

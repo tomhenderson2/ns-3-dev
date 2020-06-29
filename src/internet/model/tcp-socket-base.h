@@ -318,6 +318,11 @@ public:
   uint32_t GetRetxThresh (void) const { return m_retxThresh; }
 
   /**
+   * \brief Callback pointer for pacing rate trace chaining
+   */
+  TracedCallback<DataRate, DataRate>  m_currentPacingRateTrace;
+
+  /**
    * \brief Callback pointer for cWnd trace chaining
    */
   TracedCallback<uint32_t, uint32_t> m_cWndTrace;
@@ -361,6 +366,13 @@ public:
    * \brief Callback pointer for RTT trace chaining
    */
   TracedCallback<Time, Time> m_lastRttTrace;
+
+  /**
+   * \brief Callback function to hook to TcpSocketState pacing rate
+   * \param oldValue old tracing rate value
+   * \param newValue new tracing rate value
+   */
+  void UpdateCurrentPacingRate (DataRate oldValue, DataRate newValue);
 
   /**
    * \brief Callback function to hook to TcpSocketState congestion window
@@ -546,6 +558,18 @@ public:
    * \param useEcn Mode of ECN to use.
    */
   void SetUseEcn (TcpSocketState::UseEcn_t useEcn);
+
+  /**
+   * \brief Enable or disable pacing
+   * \param pacing Boolean to enable or disable pacing
+   */
+  void SetPacingStatus (bool pacing);
+
+  /**
+   * \brief Enable or disable pacing of the initial window
+   * \param pacing Boolean to enable or disable pacing of the initial window
+   */
+  void SetPaceInitialWindow (bool paceWindow);
 
   // Necessary implementations of null functions from ns3::Socket
   virtual enum SocketErrno GetErrno (void) const;    // returns m_errno
@@ -1177,6 +1201,12 @@ protected:
    * \brief Notify Pacing
    */
   void NotifyPacingPerformed (void);
+
+  /**
+   * \brief Report whether pacing is currently enabled
+   * \return true if pacing is currently enabled
+   */
+  bool PacingEnabled (void) const;
 
   /**
    * \brief Add Tags for the Socket

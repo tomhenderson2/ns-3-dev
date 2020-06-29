@@ -233,6 +233,10 @@ TcpNewReno::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
    * // Incorrect assert, I am sorry
    * NS_ASSERT (segmentsAcked == 0);
    */
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 std::string
@@ -256,6 +260,53 @@ TcpNewReno::ReduceCwnd (Ptr<TcpSocketState> tcb)
   NS_LOG_FUNCTION (this << tcb);
 
   tcb->m_cWnd = std::max (tcb->m_cWnd.Get () / 2, tcb->m_segmentSize);
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }  
+}
+
+void
+TcpNewReno::UpdatePacingRate (Ptr<TcpSocketState> tcb)
+{
+  NS_LOG_FUNCTION (this << tcb);
+
+  // According to Linux, set base pacing rate to (cwnd * mss) / srtt
+  //
+  // In (early) slow start, multiply base by the slow start factor.
+  // In late slow start and congestion avoidance, multiply base by
+  // the congestion avoidance factor.
+  // Comment from Linux code regarding early/late slow start:
+  // Normal Slow Start condition is (tp->snd_cwnd < tp->snd_ssthresh)
+  // If snd_cwnd >= (tp->snd_ssthresh / 2), we are approaching
+  // end of slow start and should slow down.
+
+  double factor;
+  if (tcb->m_cWnd < tcb->m_ssThresh/2)
+    {
+      NS_LOG_DEBUG ("Pacing according to slow start factor; " << tcb->m_cWnd << " " << tcb->m_ssThresh);
+      factor = static_cast<double> (tcb->m_pacingSsRatio)/100;
+    }
+  else
+    {
+      NS_LOG_DEBUG ("Pacing according to congestion avoidance factor; " << tcb->m_cWnd << " " << tcb->m_ssThresh);
+      factor = static_cast<double> (tcb->m_pacingCaRatio)/100;
+    }
+  Time lastRtt = tcb->m_lastRtt;  // cast to the underlying Time type
+  NS_LOG_DEBUG ("Last RTT is " << lastRtt.GetSeconds ());
+  
+  // Multiply by 8 to convert from Bytes per second to bits per second
+  DataRate pacingRate (static_cast<uint64_t> ((std::max (tcb->m_cWnd, tcb->m_bytesInFlight) * 8 * factor) / lastRtt.GetSeconds ()));
+  if (pacingRate < tcb->m_maxPacingRate)
+    {
+      NS_LOG_DEBUG ("Pacing rate updated to: " << pacingRate);
+      tcb->m_currentPacingRate = pacingRate;
+    }
+  else
+    {
+      NS_LOG_DEBUG ("Pacing capped by max pacing rate: " << tcb->m_maxPacingRate);
+      tcb->m_currentPacingRate = tcb->m_maxPacingRate;
+    }
 }
 
 Ptr<TcpCongestionOps>

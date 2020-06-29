@@ -85,6 +85,16 @@ public:
     }
 
   /**
+   * \brief Update pacing rate
+   *
+   * \param tcb internal congestion state
+   */
+  virtual void UpdatePacingRate (Ptr<TcpSocketState> tcb)
+    {
+      NS_UNUSED (tcb);
+    }
+
+  /**
    * \brief Get the slow start threshold after a loss event
    *
    * Is guaranteed that the congestion control state (\p TcpAckState_t) is
@@ -244,6 +254,7 @@ public:
   virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
                                 uint32_t bytesInFlight);
   virtual void ReduceCwnd (Ptr<TcpSocketState> tcb);
+  virtual void UpdatePacingRate (Ptr<TcpSocketState> tcb);
   virtual Ptr<TcpCongestionOps> Fork ();
 
 protected:
