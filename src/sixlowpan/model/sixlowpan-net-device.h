@@ -156,9 +156,9 @@ public:
    * is deprecated and will be changed to \c Ptr<const SixLowPanNetDevice>
    * in a future release.
    */
-  typedef void (* RxTxTracedCallback)(Ptr<const Packet> packet,
-                                      Ptr<SixLowPanNetDevice> sixNetDevice,
-                                      uint32_t ifindex);
+  typedef void (*RxTxTracedCallback)(Ptr<const Packet> packet,
+                                     Ptr<SixLowPanNetDevice> sixNetDevice,
+                                     uint32_t ifindex);
 
   /**
    * TracedCallback signature for
@@ -171,10 +171,10 @@ public:
    * is deprecated and will be changed to \c Ptr<const SixLowPanNetDevice>
    * in a future release.
    */
-  typedef void (* DropTracedCallback)(DropReason reason,
-                                      Ptr<const Packet> packet,
-                                      Ptr<SixLowPanNetDevice> sixNetDevice,
-                                      uint32_t ifindex);
+  typedef void (*DropTracedCallback)(DropReason reason,
+                                     Ptr<const Packet> packet,
+                                     Ptr<SixLowPanNetDevice> sixNetDevice,
+                                     uint32_t ifindex);
 
 protected:
   virtual void DoDispose (void);
@@ -383,7 +383,7 @@ private:
    */
   class Fragments : public SimpleRefCount<Fragments>
   {
-public:
+  public:
     /**
      * \brief Constructor.
      */
@@ -444,7 +444,7 @@ public:
      */
     FragmentsTimeoutsListI_t GetTimeoutIter ();
 
-private:
+  private:
     /**
      * \brief The size of the reconstructed packet (bytes).
      */

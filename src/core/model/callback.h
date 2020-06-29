@@ -605,7 +605,8 @@ public:
    * \param [in] memPtr The object class member function
    */
   MemPtrCallbackImpl (OBJ_PTR const&objPtr, MEM_PTR memPtr)
-    : m_objPtr (objPtr), m_memPtr (memPtr)
+    : m_objPtr (objPtr),
+      m_memPtr (memPtr)
   {}
   virtual ~MemPtrCallbackImpl ()
   {}
@@ -775,7 +776,8 @@ public:
    */
   template <typename FUNCTOR, typename ARG>
   BoundFunctorCallbackImpl (FUNCTOR functor, ARG a)
-    : m_functor (functor), m_a (a)
+    : m_functor (functor),
+      m_a (a)
   {}
   virtual ~BoundFunctorCallbackImpl ()
   {}
@@ -933,7 +935,9 @@ public:
    */
   template <typename FUNCTOR, typename ARG1, typename ARG2>
   TwoBoundFunctorCallbackImpl (FUNCTOR functor, ARG1 arg1, ARG2 arg2)
-    : m_functor (functor), m_a1 (arg1), m_a2 (arg2)
+    : m_functor (functor),
+      m_a1 (arg1),
+      m_a2 (arg2)
   {}
   virtual ~TwoBoundFunctorCallbackImpl ()
   {}
@@ -1081,7 +1085,10 @@ public:
    */
   template <typename FUNCTOR, typename ARG1, typename ARG2, typename ARG3>
   ThreeBoundFunctorCallbackImpl (FUNCTOR functor, ARG1 arg1, ARG2 arg2, ARG3 arg3)
-    : m_functor (functor), m_a1 (arg1), m_a2 (arg2), m_a3 (arg3)
+    : m_functor (functor),
+      m_a1 (arg1),
+      m_a2 (arg2),
+      m_a3 (arg3)
   {}
   virtual ~ThreeBoundFunctorCallbackImpl ()
   {}
@@ -1638,15 +1645,15 @@ bool operator != (Callback<R,T1,T2,T3,T4,T5,T6,T7,T8,T9> a, Callback<R,T1,T2,T3,
  * \endcode
  * This still leaves two argument slots available for binding.
  */
-template <typename T, typename OBJ, typename R, typename... Ts>
-Callback<R,Ts...> MakeCallback (R (T::*memPtr)(Ts...), OBJ objPtr)
+template <typename T, typename OBJ, typename R, typename ... Ts>
+Callback<R,Ts ...> MakeCallback (R (T::*memPtr)(Ts ...), OBJ objPtr)
 {
-  return Callback<R,Ts...> (objPtr, memPtr);
+  return Callback<R,Ts ...> (objPtr, memPtr);
 }
-template <typename T, typename OBJ, typename R, typename... Ts>
-Callback<R,Ts...> MakeCallback (R (T::*memPtr)(Ts...) const, OBJ objPtr)
+template <typename T, typename OBJ, typename R, typename ... Ts>
+Callback<R,Ts ...> MakeCallback (R (T::*memPtr)(Ts ...) const, OBJ objPtr)
 {
-  return Callback<R,Ts...> (objPtr, memPtr);
+  return Callback<R,Ts ...> (objPtr, memPtr);
 }
 /**@}*/
 
@@ -1661,10 +1668,10 @@ Callback<R,Ts...> MakeCallback (R (T::*memPtr)(Ts...) const, OBJ objPtr)
  * \tparam R   \deduced Return type of the callback function..
  * \tparam Ts  \deduced Type list of any arguments to the member function.
  */
-template <typename R, typename... Ts>
-Callback<R,Ts...> MakeCallback (R (*fnPtr)(Ts...))
+template <typename R, typename ... Ts>
+Callback<R,Ts ...> MakeCallback (R (*fnPtr)(Ts ...))
 {
-  return Callback<R,Ts...> (fnPtr, true, true);
+  return Callback<R,Ts ...> (fnPtr, true, true);
 }
 
 /**
@@ -1678,10 +1685,10 @@ Callback<R,Ts...> MakeCallback (R (*fnPtr)(Ts...))
  * \tparam R   \deduced Return type of the callback function..
  * \tparam Ts  \deduced Type list of any arguments to the member function.
  */
-template <typename R, typename... Ts>
-Callback<R,Ts...> MakeNullCallback (void)
+template <typename R, typename ... Ts>
+Callback<R,Ts ...> MakeNullCallback (void)
 {
-  return Callback<R,Ts...> ();
+  return Callback<R,Ts ...> ();
 }
 
 

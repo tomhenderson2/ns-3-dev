@@ -68,8 +68,7 @@ DhcpHeader::DhcpHeader ()
 }
 
 DhcpHeader::~DhcpHeader ()
-{
-}
+{}
 
 void DhcpHeader::SetType (uint8_t type)
 {
@@ -395,116 +394,116 @@ uint32_t DhcpHeader::Deserialize (Buffer::Iterator start)
         }
       switch (option)
         {
-        case OP_MASK:
-          if (len + 5 < clen)
-            {
-              i.ReadU8 ();
-              m_mask = i.ReadNtohU32 ();
-              len += 5;
-            }
-          else
-            {
-              NS_LOG_WARN ("Malformed Packet");
-              return 0;
-            }
-          break;
-        case OP_ROUTE:
-          if (len + 5 < clen)
-            {
-              i.ReadU8 ();
-              ReadFrom (i, m_route);
-              len += 5;
-            }
-          else
-            {
-              NS_LOG_WARN ("Malformed Packet");
-              return 0;
-            }
-          break;
-        case OP_MSGTYPE:
-          if (len + 2 < clen)
-            {
-              i.ReadU8 ();
-              m_op = (i.ReadU8 () - 1);
-              len += 2;
-            }
-          else
-            {
-              NS_LOG_WARN ("Malformed Packet");
-              return 0;
-            }
-          break;
-        case OP_SERVID:
-          if (len + 5 < clen)
-            {
-              i.ReadU8 ();
-              ReadFrom (i, m_dhcps);
-              len += 5;
-            }
-          else
-            {
-              NS_LOG_WARN ("Malformed Packet");
-              return 0;
-            }
-          break;
-        case OP_ADDREQ:
-          if (len + 5 < clen)
-            {
-              i.ReadU8 ();
-              ReadFrom (i, m_req);
-              len += 5;
-            }
-          else
-            {
-              NS_LOG_WARN ("Malformed Packet");
-              return 0;
-            }
-          break;
-        case OP_LEASE:
-          if (len + 5 < clen)
-            {
-              i.ReadU8 ();
-              m_lease = i.ReadNtohU32 ();
-              len += 5;
-            }
-          else
-            {
-              NS_LOG_WARN ("Malformed Packet");
-              return 0;
-            }
-          break;
-        case OP_RENEW:
-          if (len + 5 < clen)
-            {
-              i.ReadU8 ();
-              m_renew = i.ReadNtohU32 ();
-              len += 5;
-            }
-          else
-            {
-              NS_LOG_WARN ("Malformed Packet");
-              return 0;
-            }
-          break;
-        case OP_REBIND:
-          if (len + 5 < clen)
-            {
-              i.ReadU8 ();
-              m_rebind = i.ReadNtohU32 ();
-              len += 5;
-            }
-          else
-            {
-              NS_LOG_WARN ("Malformed Packet");
-              return 0;
-            }
-          break;
-        case OP_END:
-          loop = false;
-          break;
-        default:
-          NS_LOG_WARN ("Malformed Packet");
-          return 0;
+          case OP_MASK:
+            if (len + 5 < clen)
+              {
+                i.ReadU8 ();
+                m_mask = i.ReadNtohU32 ();
+                len += 5;
+              }
+            else
+              {
+                NS_LOG_WARN ("Malformed Packet");
+                return 0;
+              }
+            break;
+          case OP_ROUTE:
+            if (len + 5 < clen)
+              {
+                i.ReadU8 ();
+                ReadFrom (i, m_route);
+                len += 5;
+              }
+            else
+              {
+                NS_LOG_WARN ("Malformed Packet");
+                return 0;
+              }
+            break;
+          case OP_MSGTYPE:
+            if (len + 2 < clen)
+              {
+                i.ReadU8 ();
+                m_op = (i.ReadU8 () - 1);
+                len += 2;
+              }
+            else
+              {
+                NS_LOG_WARN ("Malformed Packet");
+                return 0;
+              }
+            break;
+          case OP_SERVID:
+            if (len + 5 < clen)
+              {
+                i.ReadU8 ();
+                ReadFrom (i, m_dhcps);
+                len += 5;
+              }
+            else
+              {
+                NS_LOG_WARN ("Malformed Packet");
+                return 0;
+              }
+            break;
+          case OP_ADDREQ:
+            if (len + 5 < clen)
+              {
+                i.ReadU8 ();
+                ReadFrom (i, m_req);
+                len += 5;
+              }
+            else
+              {
+                NS_LOG_WARN ("Malformed Packet");
+                return 0;
+              }
+            break;
+          case OP_LEASE:
+            if (len + 5 < clen)
+              {
+                i.ReadU8 ();
+                m_lease = i.ReadNtohU32 ();
+                len += 5;
+              }
+            else
+              {
+                NS_LOG_WARN ("Malformed Packet");
+                return 0;
+              }
+            break;
+          case OP_RENEW:
+            if (len + 5 < clen)
+              {
+                i.ReadU8 ();
+                m_renew = i.ReadNtohU32 ();
+                len += 5;
+              }
+            else
+              {
+                NS_LOG_WARN ("Malformed Packet");
+                return 0;
+              }
+            break;
+          case OP_REBIND:
+            if (len + 5 < clen)
+              {
+                i.ReadU8 ();
+                m_rebind = i.ReadNtohU32 ();
+                len += 5;
+              }
+            else
+              {
+                NS_LOG_WARN ("Malformed Packet");
+                return 0;
+              }
+            break;
+          case OP_END:
+            loop = false;
+            break;
+          default:
+            NS_LOG_WARN ("Malformed Packet");
+            return 0;
         }
     }
   while (loop);

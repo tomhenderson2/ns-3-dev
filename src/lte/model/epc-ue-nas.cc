@@ -85,7 +85,7 @@ EpcUeNas::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcUeNas")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcUeNas> ()
     .AddTraceSource ("StateTransition",
                      "fired upon every UE NAS state transition",
@@ -95,14 +95,14 @@ EpcUeNas::GetTypeId (void)
   return tid;
 }
 
-void 
+void
 EpcUeNas::SetDevice (Ptr<NetDevice> dev)
 {
   NS_LOG_FUNCTION (this << dev);
   m_device = dev;
 }
 
-void 
+void
 EpcUeNas::SetImsi (uint64_t imsi)
 {
   NS_LOG_FUNCTION (this << imsi);
@@ -152,7 +152,7 @@ EpcUeNas::StartCellSelection (uint32_t dlEarfcn)
   m_asSapProvider->StartCellSelection (dlEarfcn);
 }
 
-void 
+void
 EpcUeNas::Connect ()
 {
   NS_LOG_FUNCTION (this);
@@ -174,7 +174,7 @@ EpcUeNas::Connect (uint16_t cellId, uint32_t dlEarfcn)
 }
 
 
-void 
+void
 EpcUeNas::Disconnect ()
 {
   NS_LOG_FUNCTION (this);
@@ -183,23 +183,23 @@ EpcUeNas::Disconnect ()
 }
 
 
-void 
+void
 EpcUeNas::ActivateEpsBearer (EpsBearer bearer, Ptr<EpcTft> tft)
 {
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-    case ACTIVE:
-      NS_FATAL_ERROR ("the necessary NAS signaling to activate a bearer after the initial context has already been setup is not implemented");
-      break;
+      case ACTIVE:
+        NS_FATAL_ERROR ("the necessary NAS signaling to activate a bearer after the initial context has already been setup is not implemented");
+        break;
 
-    default:
-      BearerToBeActivated btba;
-      btba.bearer = bearer;
-      btba.tft = tft;
-      m_bearersToBeActivatedList.push_back (btba);
-      m_bearersToBeActivatedListForReconnection.push_back (btba);
-      break;
+      default:
+        BearerToBeActivated btba;
+        btba.bearer = bearer;
+        btba.tft = tft;
+        m_bearersToBeActivatedList.push_back (btba);
+        m_bearersToBeActivatedListForReconnection.push_back (btba);
+        break;
     }
 }
 
@@ -210,31 +210,31 @@ EpcUeNas::Send (Ptr<Packet> packet, uint16_t protocolNumber)
 
   switch (m_state)
     {
-    case ACTIVE:
-      {
-        uint32_t id = m_tftClassifier.Classify (packet, EpcTft::UPLINK, protocolNumber);
-        NS_ASSERT ((id & 0xFFFFFF00) == 0);
-        uint8_t bid = (uint8_t) (id & 0x000000FF);
-        if (bid == 0)
-          {
-            return false;
-          }
-        else
-          {
-            m_asSapProvider->SendData (packet, bid); 
-            return true;
-          }
-      }
-      break;
+      case ACTIVE:
+        {
+          uint32_t id = m_tftClassifier.Classify (packet, EpcTft::UPLINK, protocolNumber);
+          NS_ASSERT ((id & 0xFFFFFF00) == 0);
+          uint8_t bid = (uint8_t) (id & 0x000000FF);
+          if (bid == 0)
+            {
+              return false;
+            }
+          else
+            {
+              m_asSapProvider->SendData (packet, bid);
+              return true;
+            }
+        }
+        break;
 
-    default:
-      NS_LOG_WARN (this << " NAS OFF, discarding packet");
-      return false;
-      break;
+      default:
+        NS_LOG_WARN (this << " NAS OFF, discarding packet");
+        return false;
+        break;
     }
 }
 
-void 
+void
 EpcUeNas::DoNotifyConnectionSuccessful ()
 {
   NS_LOG_FUNCTION (this);
@@ -258,7 +258,7 @@ EpcUeNas::DoRecvData (Ptr<Packet> packet)
   m_forwardUpCallback (packet);
 }
 
-void 
+void
 EpcUeNas::DoNotifyConnectionReleased ()
 {
   NS_LOG_FUNCTION (this);
@@ -274,7 +274,7 @@ EpcUeNas::DoNotifyConnectionReleased ()
   Disconnect ();
 }
 
-void 
+void
 EpcUeNas::DoActivateEpsBearer (EpsBearer bearer, Ptr<EpcTft> tft)
 {
   NS_LOG_FUNCTION (this);
@@ -290,7 +290,7 @@ EpcUeNas::GetState () const
   return m_state;
 }
 
-void 
+void
 EpcUeNas::SwitchToState (State newState)
 {
   NS_LOG_FUNCTION (this << ToString (newState));
@@ -302,17 +302,17 @@ EpcUeNas::SwitchToState (State newState)
   // actions to be done when entering a new state:
   switch (m_state)
     {
-    case ACTIVE:
-      for (std::list<BearerToBeActivated>::iterator it = m_bearersToBeActivatedList.begin ();
-           it != m_bearersToBeActivatedList.end ();
-           m_bearersToBeActivatedList.erase (it++))
-        {
-          DoActivateEpsBearer (it->bearer, it->tft);
-        }
-      break;
+      case ACTIVE:
+        for (std::list<BearerToBeActivated>::iterator it = m_bearersToBeActivatedList.begin ();
+             it != m_bearersToBeActivatedList.end ();
+             m_bearersToBeActivatedList.erase (it++))
+          {
+            DoActivateEpsBearer (it->bearer, it->tft);
+          }
+        break;
 
-    default:
-      break;
+      default:
+        break;
     }
 
 }

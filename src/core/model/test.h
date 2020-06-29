@@ -126,8 +126,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) == " +  \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) == " +  \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
           CONTINUE_ON_FAILURE;                                          \
@@ -182,8 +182,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) == " +  \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) == " +  \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
           CONTINUE_ON_FAILURE_RETURNS_BOOL;                             \
@@ -244,8 +244,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) == " +  \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) == " +  \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
         }                                                               \
@@ -305,10 +305,10 @@ namespace tests {} // namespace tests
           std::ostringstream limitStream;                               \
           limitStream << limit << " +- " << tol;                        \
           std::ostringstream condStream;                                \
-          condStream << #actual << " (actual) < " << #limit             \
-                     << " (limit) + " << #tol << " (tol) && "           \
-                     << #actual << " (actual) > " << #limit             \
-                     << " (limit) - " << #tol << " (tol)";              \
+          condStream << # actual << " (actual) < " << # limit             \
+                     << " (limit) + " << # tol << " (tol) && "           \
+                     << # actual << " (actual) > " << # limit             \
+                     << " (limit) - " << # tol << " (tol)";              \
           ReportTestFailure (condStream.str (), actualStream.str (),    \
                              limitStream.str (), msgStream.str (),      \
                              file, line);                               \
@@ -395,10 +395,10 @@ namespace tests {} // namespace tests
           std::ostringstream limitStream;                               \
           limitStream << limit << " +- " << tol;                        \
           std::ostringstream condStream;                                \
-          condStream << #actual << " (actual) < " << #limit             \
-                     << " (limit) + " << #tol << " (tol) && "           \
-                     << #actual << " (actual) > " << #limit             \
-                     << " (limit) - " << #tol << " (tol)";              \
+          condStream << # actual << " (actual) < " << # limit             \
+                     << " (limit) + " << # tol << " (tol) && "           \
+                     << # actual << " (actual) > " << # limit             \
+                     << " (limit) - " << # tol << " (tol)";              \
           ReportTestFailure (condStream.str (), actualStream.str (),    \
                              limitStream.str (), msgStream.str (),      \
                              file, line);                               \
@@ -491,10 +491,10 @@ namespace tests {} // namespace tests
           std::ostringstream limitStream;                               \
           limitStream << limit << " +- " << tol;                        \
           std::ostringstream condStream;                                \
-          condStream << #actual << " (actual) < " << #limit             \
-                     << " (limit) + " << #tol << " (tol) && "           \
-                     << #actual << " (actual) > " << #limit             \
-                     << " (limit) - " << #tol << " (tol)";              \
+          condStream << # actual << " (actual) < " << # limit             \
+                     << " (limit) + " << # tol << " (tol) && "           \
+                     << # actual << " (actual) > " << # limit             \
+                     << " (limit) - " << # tol << " (tol)";              \
           ReportTestFailure (condStream.str (), actualStream.str (),    \
                              limitStream.str (), msgStream.str (),      \
                              file, line);                               \
@@ -583,8 +583,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) != " +  \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) != " +  \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
           CONTINUE_ON_FAILURE;                                          \
@@ -638,8 +638,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) != " +  \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) != " +  \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
           CONTINUE_ON_FAILURE_RETURNS_BOOL;                             \
@@ -699,8 +699,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) != " +  \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) != " +  \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
         }                                                               \
@@ -757,8 +757,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) < " +   \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) < " +   \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
           CONTINUE_ON_FAILURE;                                          \
@@ -781,8 +781,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) < " +   \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) < " +   \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
           CONTINUE_ON_FAILURE;                                          \
@@ -848,8 +848,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) < " +   \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) < " +   \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
         }                                                               \
@@ -874,8 +874,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) < " +   \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) < " +   \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
         }                                                               \
@@ -942,8 +942,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) > " +   \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) > " +   \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
           CONTINUE_ON_FAILURE;                                          \
@@ -966,8 +966,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) > " +   \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) > " +   \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
           CONTINUE_ON_FAILURE;                                          \
@@ -1034,8 +1034,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) > " +   \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) > " +   \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
         }                                                               \
@@ -1060,8 +1060,8 @@ namespace tests {} // namespace tests
           actualStream << actual;                                       \
           std::ostringstream limitStream;                               \
           limitStream << limit;                                         \
-          ReportTestFailure (std::string (#actual) + " (actual) > " +   \
-                             std::string (#limit) + " (limit)",         \
+          ReportTestFailure (std::string (# actual) + " (actual) > " +   \
+                             std::string (# limit) + " (limit)",         \
                              actualStream.str (), limitStream.str (),   \
                              msgStream.str (), file, line);             \
         }                                                               \

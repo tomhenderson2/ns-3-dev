@@ -40,7 +40,7 @@ LteTestRrc::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::LteTestRrc")
     .SetParent<Object> ()
     .AddConstructor<LteTestRrc> ()
-    ;
+  ;
 
   return tid;
 }
@@ -203,14 +203,14 @@ LteTestRrc::Start ()
   p.rnti = 1111;
   p.lcid = 222;
   p.pdcpSdu = Create<Packet> (m_pduSize);
-  
+
   bool haveContext = false;
   Ptr<Node> node;
   if (m_device != 0)
     {
       node = m_device->GetNode ();
       if (node != 0)
-        {                    
+        {
           haveContext = true;
         }
     }
@@ -262,7 +262,7 @@ LteTestPdcp::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::LteTestPdcp")
     .SetParent<Object> ()
     .AddConstructor<LteTestPdcp> ()
-    ;
+  ;
 
   return tid;
 }
@@ -362,7 +362,7 @@ LteTestMac::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::LteTestMac")
     .SetParent<Object> ()
     .AddConstructor<LteTestMac> ()
-    ;
+  ;
 
   return tid;
 }
@@ -480,7 +480,7 @@ LteTestMac::SendTxOpportunity (Time time, uint32_t bytes)
     {
       node = m_device->GetNode ();
       if (node != 0)
-        {                    
+        {
           haveContext = true;
         }
     }
@@ -500,14 +500,14 @@ LteTestMac::SendTxOpportunity (Time time, uint32_t bytes)
     {
       Simulator::Schedule (time, &LteMacSapUser::NotifyTxOpportunity, m_macSapUser, txOpParmas);
     }
-    
+
   if (m_txOpportunityMode == RANDOM_MODE)
-  {
-    if (m_txOppTime != Seconds (0))
     {
-      Simulator::Schedule (m_txOppTime, &LteTestMac::SendTxOpportunity, this, m_txOppTime, m_txOppSize);
+      if (m_txOppTime != Seconds (0))
+        {
+          Simulator::Schedule (m_txOppTime, &LteTestMac::SendTxOpportunity, this, m_txOppTime, m_txOppSize);
+        }
     }
-  }
 }
 
 void
@@ -628,7 +628,7 @@ LteTestMac::DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameter
       for (std::list<EventId>::iterator it = m_nextTxOppList.begin ();
            it != m_nextTxOppList.end ();
            ++it)
-        {          
+        {
           it->Cancel ();
         }
       m_nextTxOppList.clear ();
@@ -644,7 +644,7 @@ LteTestMac::DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameter
       txOpParmas.lcid = params.lcid;
       while (size > 0)
         {
-          EventId e = Simulator::Schedule (time, 
+          EventId e = Simulator::Schedule (time,
                                            &LteMacSapUser::NotifyTxOpportunity,
                                            m_macSapUser, txOpParmas);
           m_nextTxOppList.push_back (e);
@@ -712,14 +712,14 @@ EpcTestRrc::GetTypeId (void)
   ;
   return tid;
 }
-void 
+void
 EpcTestRrc::SetS1SapProvider (EpcEnbS1SapProvider * s)
 {
   m_s1SapProvider = s;
 }
 
-  
-EpcEnbS1SapUser* 
+
+EpcEnbS1SapUser*
 EpcTestRrc::GetS1SapUser ()
 {
   return m_s1SapUser;
@@ -727,21 +727,15 @@ EpcTestRrc::GetS1SapUser ()
 
 void
 EpcTestRrc::DoInitialContextSetupRequest (EpcEnbS1SapUser::InitialContextSetupRequestParameters request)
-{
+{}
 
-}
-
-void 
+void
 EpcTestRrc::DoDataRadioBearerSetupRequest (EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters request)
-{
+{}
 
-}
-  
-void 
+void
 EpcTestRrc::DoPathSwitchRequestAcknowledge (EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters params)
-{
-
-}
+{}
 
 
 } // namespace ns3

@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/nstime.h"
@@ -159,21 +159,21 @@ IsAllowedControlAnswerModulationClass (WifiModulationClass modClassReq, WifiModu
 {
   switch (modClassReq)
     {
-    case WIFI_MOD_CLASS_DSSS:
-      return (modClassAnswer == WIFI_MOD_CLASS_DSSS);
-    case WIFI_MOD_CLASS_HR_DSSS:
-      return (modClassAnswer == WIFI_MOD_CLASS_DSSS || modClassAnswer == WIFI_MOD_CLASS_HR_DSSS);
-    case WIFI_MOD_CLASS_ERP_OFDM:
-      return (modClassAnswer == WIFI_MOD_CLASS_DSSS || modClassAnswer == WIFI_MOD_CLASS_HR_DSSS || modClassAnswer == WIFI_MOD_CLASS_ERP_OFDM);
-    case WIFI_MOD_CLASS_OFDM:
-      return (modClassAnswer == WIFI_MOD_CLASS_OFDM);
-    case WIFI_MOD_CLASS_HT:
-    case WIFI_MOD_CLASS_VHT:
-    case WIFI_MOD_CLASS_HE:
-      return true;
-    default:
-      NS_FATAL_ERROR ("Modulation class not defined");
-      return false;
+      case WIFI_MOD_CLASS_DSSS:
+        return (modClassAnswer == WIFI_MOD_CLASS_DSSS);
+      case WIFI_MOD_CLASS_HR_DSSS:
+        return (modClassAnswer == WIFI_MOD_CLASS_DSSS || modClassAnswer == WIFI_MOD_CLASS_HR_DSSS);
+      case WIFI_MOD_CLASS_ERP_OFDM:
+        return (modClassAnswer == WIFI_MOD_CLASS_DSSS || modClassAnswer == WIFI_MOD_CLASS_HR_DSSS || modClassAnswer == WIFI_MOD_CLASS_ERP_OFDM);
+      case WIFI_MOD_CLASS_OFDM:
+        return (modClassAnswer == WIFI_MOD_CLASS_OFDM);
+      case WIFI_MOD_CLASS_HT:
+      case WIFI_MOD_CLASS_VHT:
+      case WIFI_MOD_CLASS_HE:
+        return true;
+      default:
+        NS_FATAL_ERROR ("Modulation class not defined");
+        return false;
     }
 }
 
@@ -257,21 +257,21 @@ GetPpduMaxTime (WifiPreamble preamble)
 
   switch (preamble)
     {
-    case WIFI_PREAMBLE_HT_GF:
-      duration = MicroSeconds (10000);
-      break;
-    case WIFI_PREAMBLE_HT_MF:
-    case WIFI_PREAMBLE_VHT_SU:
-    case WIFI_PREAMBLE_VHT_MU:
-    case WIFI_PREAMBLE_HE_SU:
-    case WIFI_PREAMBLE_HE_ER_SU:
-    case WIFI_PREAMBLE_HE_MU:
-    case WIFI_PREAMBLE_HE_TB:
-      duration = MicroSeconds (5484);
-      break;
-    default:
-      duration = MicroSeconds (0);
-      break;
+      case WIFI_PREAMBLE_HT_GF:
+        duration = MicroSeconds (10000);
+        break;
+      case WIFI_PREAMBLE_HT_MF:
+      case WIFI_PREAMBLE_VHT_SU:
+      case WIFI_PREAMBLE_VHT_MU:
+      case WIFI_PREAMBLE_HE_SU:
+      case WIFI_PREAMBLE_HE_ER_SU:
+      case WIFI_PREAMBLE_HE_MU:
+      case WIFI_PREAMBLE_HE_TB:
+        duration = MicroSeconds (5484);
+        break;
+      default:
+        duration = MicroSeconds (0);
+        break;
     }
   return duration;
 }

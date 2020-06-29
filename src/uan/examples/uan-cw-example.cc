@@ -3,7 +3,7 @@
  * Copyright (c) 2009 University of Washington
  *
  * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as 
+ * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
  *
  * This program is distributed in the hope that it will be useful,
@@ -22,7 +22,7 @@
 /**
  * \file uan-cw-example.cc
  * \ingroup uan
- * 
+ *
  * This example showcases the "CW-MAC" described in System Design Considerations
  * for Undersea Networks article in the IEEE Journal on Selected Areas of
  * Communications 2008 by Nathan Parrish, Leonard Tracy and Sumit Roy.
@@ -34,7 +34,7 @@
  * the duration of each slot.  These parameters should be set
  * according to the overall network size, internode spacing and
  * the number of nodes in the network.
- * 
+ *
  * This example deploys nodes randomly (according to RNG seed of course)
  * in a finite square region with the X and Y coordinates of the nodes
  * distributed uniformly.  The CW parameter is varied throughout
@@ -55,7 +55,7 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("UanCwExample");
 
-Experiment::Experiment () 
+Experiment::Experiment ()
   : m_numNodes (15),
     m_dataRate (80),
     m_depth (70),
@@ -71,8 +71,7 @@ Experiment::Experiment ()
     m_gnudatfile ("uan-cw-example.gpl"),
     m_asciitracefile ("uan-cw-example.asc"),
     m_bhCfgFile ("uan-apps/dat/default.cfg")
-{
-}
+{}
 
 void
 Experiment::ResetData ()
@@ -88,7 +87,7 @@ Experiment::IncrementCw (uint32_t cw)
   NS_ASSERT (m_throughputs.size () == m_avgs);
 
   double avgThroughput = 0.0;
-  for (uint32_t i=0; i<m_avgs; i++)
+  for (uint32_t i = 0; i < m_avgs; i++)
     {
       avgThroughput += m_throughputs[i];
     }
@@ -143,7 +142,7 @@ Experiment::Run (UanHelper &uan)
 
 #ifdef UAN_PROP_BH_INSTALLED
   Ptr<UanPropModelBh> prop = CreateObjectWithAttributes<UanPropModelBh> ("ConfigFile", StringValue ("exbhconfig.cfg"));
-#else 
+#else
   Ptr<UanPropModelIdeal> prop = CreateObjectWithAttributes<UanPropModelIdeal> ();
 #endif //UAN_PROP_BH_INSTALLED
   Ptr<UanChannel> channel = CreateObjectWithAttributes<UanChannel> ("PropagationModel", PointerValue (prop));
@@ -166,7 +165,7 @@ Experiment::Run (UanHelper &uan)
         double x = urv->GetValue (0, m_boundary);
         double y = urv->GetValue (0, m_boundary);
         double newr = std::sqrt ((x - m_boundary / 2.0) * (x - m_boundary / 2.0)
-                            + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
+                                 + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
         rsum += newr;
         minr = std::min (minr, newr);
         pos->Add (Vector (x, y, m_depth));
@@ -239,20 +238,20 @@ Experiment::Run (UanHelper &uan)
     pos = 0;
     channel = 0;
     prop = 0;
-    for (uint32_t i=0; i < nc.GetN (); i++)
+    for (uint32_t i = 0; i < nc.GetN (); i++)
       {
         nc.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sink.GetN (); i++)
+    for (uint32_t i = 0; i < sink.GetN (); i++)
       {
         sink.Get (i) = 0;
       }
 
-    for (uint32_t i=0; i < devices.GetN (); i++)
+    for (uint32_t i = 0; i < devices.GetN (); i++)
       {
         devices.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sinkdev.GetN (); i++)
+    for (uint32_t i = 0; i < sinkdev.GetN (); i++)
       {
         sinkdev.Get (i) = 0;
       }

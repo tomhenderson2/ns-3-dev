@@ -136,6 +136,7 @@ public:
   virtual Ptr<TcpCongestionOps> Fork ();
 
 protected:
+
 private:
   /**
    * \brief Enable Vegas algorithm to start taking Vegas samples

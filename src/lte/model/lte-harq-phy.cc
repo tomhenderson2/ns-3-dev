@@ -61,7 +61,7 @@ LteHarqPhy::SubframeIndication (uint32_t frameNo, uint32_t subframeNo)
     {
       (*it).second.erase ((*it).second.begin ());
       HarqProcessInfoList_t h;
-      (*it).second.push_back (h);      
+      (*it).second.push_back (h);
     }
 
 }
@@ -84,7 +84,7 @@ HarqProcessInfoList_t
 LteHarqPhy::GetHarqProcessInfoDl (uint8_t harqProcId, uint8_t layer)
 {
   NS_LOG_FUNCTION (this << (uint32_t)harqProcId << (uint16_t)layer);
-  return (m_miDlHarqProcessesInfoMap.at (layer).at (harqProcId));   
+  return (m_miDlHarqProcessesInfoMap.at (layer).at (harqProcId));
 }
 
 
@@ -95,7 +95,7 @@ LteHarqPhy::GetAccumulatedMiUl (uint16_t rnti)
 
   std::map <uint16_t, std::vector <HarqProcessInfoList_t> >::iterator it;
   it = m_miUlHarqProcessesInfoMap.find (rnti);
-  NS_ASSERT_MSG (it!=m_miUlHarqProcessesInfoMap.end (), " Does not find MI for RNTI");
+  NS_ASSERT_MSG (it != m_miUlHarqProcessesInfoMap.end (), " Does not find MI for RNTI");
   HarqProcessInfoList_t list = (*it).second.at (0);
   double mi = 0.0;
   for (uint8_t i = 0; i < list.size (); i++)
@@ -111,7 +111,7 @@ LteHarqPhy::GetHarqProcessInfoUl (uint16_t rnti, uint8_t harqProcId)
   NS_LOG_FUNCTION (this << rnti << (uint16_t)harqProcId);
   std::map <uint16_t, std::vector <HarqProcessInfoList_t> >::iterator it;
   it = m_miUlHarqProcessesInfoMap.find (rnti);
-  if (it==m_miUlHarqProcessesInfoMap.end ())
+  if (it == m_miUlHarqProcessesInfoMap.end ())
     {
       // new entry
       std::vector <HarqProcessInfoList_t> harqList;
@@ -152,7 +152,7 @@ LteHarqPhy::ResetDlHarqProcessStatus (uint8_t id)
     {
       m_miDlHarqProcessesInfoMap.at (i).at (id).clear ();
     }
-  
+
 }
 
 
@@ -162,7 +162,7 @@ LteHarqPhy::UpdateUlHarqProcessStatus (uint16_t rnti, double mi, uint16_t infoBy
   NS_LOG_FUNCTION (this << rnti << mi);
   std::map <uint16_t, std::vector <HarqProcessInfoList_t> >::iterator it;
   it = m_miUlHarqProcessesInfoMap.find (rnti);
-  if (it==m_miUlHarqProcessesInfoMap.end ())
+  if (it == m_miUlHarqProcessesInfoMap.end ())
     {
       // new entry
       std::vector <HarqProcessInfoList_t> harqList;
@@ -181,14 +181,14 @@ LteHarqPhy::UpdateUlHarqProcessStatus (uint16_t rnti, double mi, uint16_t infoBy
           // HARQ should be disabled -> discard info
           return;
         }
-      
+
 //       move current status back at the end to maintain full history
       HarqProcessInfoList_t list = (*it).second.at (0);
       for (uint8_t i = 0; i < list.size (); i++)
         {
           (*it).second.at (7).push_back (list.at (i));
         }
-      
+
       HarqProcessInfoElement_t el;
       el.m_mi = mi;
       el.m_infoBits = infoBytes * 8;
@@ -203,7 +203,7 @@ LteHarqPhy::ResetUlHarqProcessStatus (uint16_t rnti, uint8_t id)
   NS_LOG_FUNCTION (this << rnti << (uint16_t)id);
   std::map <uint16_t, std::vector <HarqProcessInfoList_t> >::iterator it;
   it = m_miUlHarqProcessesInfoMap.find (rnti);
-  if (it==m_miUlHarqProcessesInfoMap.end ())
+  if (it == m_miUlHarqProcessesInfoMap.end ())
     {
       // new entry
       std::vector <HarqProcessInfoList_t> harqList;

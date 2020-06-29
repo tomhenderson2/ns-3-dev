@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2013 ResiliNets, ITTC, University of Kansas 
+ * Copyright (c) 2013 ResiliNets, ITTC, University of Kansas
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -46,51 +46,50 @@ NS_OBJECT_ENSURE_REGISTERED (TcpWestwood);
 TypeId
 TcpWestwood::GetTypeId (void)
 {
-  static TypeId tid = TypeId("ns3::TcpWestwood")
-    .SetParent<TcpNewReno>()
+  static TypeId tid = TypeId ("ns3::TcpWestwood")
+    .SetParent<TcpNewReno> ()
     .SetGroupName ("Internet")
-    .AddConstructor<TcpWestwood>()
-    .AddAttribute("FilterType", "Use this to choose no filter or Tustin's approximation filter",
-                  EnumValue(TcpWestwood::TUSTIN), MakeEnumAccessor(&TcpWestwood::m_fType),
-                  MakeEnumChecker(TcpWestwood::NONE, "None", TcpWestwood::TUSTIN, "Tustin"))
-    .AddAttribute("ProtocolType", "Use this to let the code run as Westwood or WestwoodPlus",
-                  EnumValue(TcpWestwood::WESTWOOD),
-                  MakeEnumAccessor(&TcpWestwood::m_pType),
-                  MakeEnumChecker(TcpWestwood::WESTWOOD, "Westwood",TcpWestwood::WESTWOODPLUS, "WestwoodPlus"))
-    .AddTraceSource("EstimatedBW", "The estimated bandwidth",
-                    MakeTraceSourceAccessor(&TcpWestwood::m_currentBW),
-                    "ns3::TracedValueCallback::Double")
+    .AddConstructor<TcpWestwood> ()
+    .AddAttribute ("FilterType", "Use this to choose no filter or Tustin's approximation filter",
+                   EnumValue (TcpWestwood::TUSTIN), MakeEnumAccessor (&TcpWestwood::m_fType),
+                   MakeEnumChecker (TcpWestwood::NONE, "None", TcpWestwood::TUSTIN, "Tustin"))
+    .AddAttribute ("ProtocolType", "Use this to let the code run as Westwood or WestwoodPlus",
+                   EnumValue (TcpWestwood::WESTWOOD),
+                   MakeEnumAccessor (&TcpWestwood::m_pType),
+                   MakeEnumChecker (TcpWestwood::WESTWOOD, "Westwood",TcpWestwood::WESTWOODPLUS, "WestwoodPlus"))
+    .AddTraceSource ("EstimatedBW", "The estimated bandwidth",
+                     MakeTraceSourceAccessor (&TcpWestwood::m_currentBW),
+                     "ns3::TracedValueCallback::Double")
   ;
   return tid;
 }
 
-TcpWestwood::TcpWestwood (void) :
-  TcpNewReno (),
-  m_currentBW (0),
-  m_lastSampleBW (0),
-  m_lastBW (0),
-  m_ackedSegments (0),
-  m_IsCount (false)
+TcpWestwood::TcpWestwood (void)
+  : TcpNewReno (),
+    m_currentBW (0),
+    m_lastSampleBW (0),
+    m_lastBW (0),
+    m_ackedSegments (0),
+    m_IsCount (false)
 {
   NS_LOG_FUNCTION (this);
 }
 
-TcpWestwood::TcpWestwood (const TcpWestwood& sock) :
-  TcpNewReno (sock),
-  m_currentBW (sock.m_currentBW),
-  m_lastSampleBW (sock.m_lastSampleBW),
-  m_lastBW (sock.m_lastBW),
-  m_pType (sock.m_pType),
-  m_fType (sock.m_fType),
-  m_IsCount (sock.m_IsCount)
+TcpWestwood::TcpWestwood (const TcpWestwood& sock)
+  : TcpNewReno (sock),
+    m_currentBW (sock.m_currentBW),
+    m_lastSampleBW (sock.m_lastSampleBW),
+    m_lastBW (sock.m_lastBW),
+    m_pType (sock.m_pType),
+    m_fType (sock.m_fType),
+    m_IsCount (sock.m_IsCount)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_LOGIC ("Invoked the copy constructor");
 }
 
 TcpWestwood::~TcpWestwood (void)
-{
-}
+{}
 
 void
 TcpWestwood::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked,
@@ -144,8 +143,7 @@ TcpWestwood::EstimateBW (const Time &rtt, Ptr<TcpSocketState> tcb)
   double alpha = 0.9;
 
   if (m_fType == TcpWestwood::NONE)
-    {
-    }
+    {}
   else if (m_fType == TcpWestwood::TUSTIN)
     {
       double sample_bwe = m_currentBW;
@@ -166,7 +164,7 @@ TcpWestwood::GetSsThresh (Ptr<const TcpSocketState> tcb,
                 tcb->m_minRtt << " ssthresh: " <<
                 m_currentBW * static_cast<double> (tcb->m_minRtt.GetSeconds ()));
 
-  return std::max (2*tcb->m_segmentSize,
+  return std::max (2 * tcb->m_segmentSize,
                    uint32_t (m_currentBW * static_cast<double> (tcb->m_minRtt.GetSeconds ())));
 }
 

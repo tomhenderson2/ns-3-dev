@@ -34,8 +34,10 @@ using namespace ns3;
  *
  * \brief FlowMonitor Histogram Test
  */
-class HistogramTestCase : public ns3::TestCase {
+class HistogramTestCase : public ns3::TestCase
+{
 private:
+
 public:
   HistogramTestCase ();
   virtual void DoRun (void);
@@ -45,8 +47,7 @@ public:
 
 HistogramTestCase::HistogramTestCase ()
   : ns3::TestCase ("Histogram")
-{
-}
+{}
 
 
 void
@@ -55,12 +56,12 @@ HistogramTestCase::DoRun (void)
   Histogram h0 (3.5);
   // Testing floating-point bin widths
   {
-    for (int i=1; i <= 10; i++)
-      { 
+    for (int i = 1; i <= 10; i++)
+      {
         h0.AddValue (3.4);
       }
 
-    for (int i=1; i <= 5; i++)
+    for (int i = 1; i <= 5; i++)
       {
         h0.AddValue (3.6);
       }

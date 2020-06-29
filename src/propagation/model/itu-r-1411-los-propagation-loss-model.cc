@@ -17,7 +17,7 @@
  *
  * Author: Marco Miozzo  <marco.miozzo@cttc.es>,
  *         Nicola Baldo <nbaldo@cttc.es>
- * 
+ *
  */
 #include "ns3/log.h"
 #include "ns3/double.h"
@@ -51,12 +51,10 @@ ItuR1411LosPropagationLossModel::GetTypeId (void)
 
 ItuR1411LosPropagationLossModel::ItuR1411LosPropagationLossModel ()
   : PropagationLossModel ()
-{
-}
+{}
 
 ItuR1411LosPropagationLossModel::~ItuR1411LosPropagationLossModel ()
-{
-}
+{}
 
 double
 ItuR1411LosPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
@@ -94,10 +92,10 @@ ItuR1411LosPropagationLossModel::SetFrequency (double freq)
 }
 
 
-double 
+double
 ItuR1411LosPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-						Ptr<MobilityModel> a,
-						Ptr<MobilityModel> b) const
+                                                Ptr<MobilityModel> a,
+                                                Ptr<MobilityModel> b) const
 {
   return (txPowerDbm - GetLoss (a, b));
 }

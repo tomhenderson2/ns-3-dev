@@ -64,15 +64,14 @@ WifiMacQueue::GetTypeId (void)
 WifiMacQueue::WifiMacQueue ()
   : m_expiredPacketsPresent (false),
     NS_LOG_TEMPLATE_DEFINE ("WifiMacQueue")
-{
-}
+{}
 
 WifiMacQueue::~WifiMacQueue ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-static std::list<Ptr<WifiMacQueueItem>> g_emptyWifiMacQueue;
+static std::list<Ptr<WifiMacQueueItem> > g_emptyWifiMacQueue;
 
 const WifiMacQueue::ConstIterator WifiMacQueue::EMPTY = g_emptyWifiMacQueue.end ();
 

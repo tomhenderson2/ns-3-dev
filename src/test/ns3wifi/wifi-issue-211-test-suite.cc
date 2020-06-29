@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Stefano Avallone <stavallo@unina.it>
- *          Rémy Grünblatt <remy@grunblatt.org>
+ *          Rmy Grnblatt <remy@grunblatt.org>
  */
 
 #include "ns3/test.h"
@@ -84,12 +84,10 @@ Issue211Test::Issue211Test ()
     m_lastRxBytes (0),
     m_lastCheckPointTime (Seconds (0)),
     m_payloadSize (2000)
-{
-}
+{}
 
 Issue211Test::~Issue211Test ()
-{
-}
+{}
 
 void
 Issue211Test::CalcThroughput (Ptr<UdpServer> server)

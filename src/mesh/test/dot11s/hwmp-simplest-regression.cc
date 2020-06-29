@@ -45,8 +45,7 @@ HwmpSimplestRegressionTest::HwmpSimplestRegressionTest () : TestCase ("Simplest 
                                                             m_nodes (0),
                                                             m_time (Seconds (15)),
                                                             m_sentPktsCounter (0)
-{
-}
+{}
 
 HwmpSimplestRegressionTest::~HwmpSimplestRegressionTest ()
 {
@@ -161,7 +160,7 @@ HwmpSimplestRegressionTest::SendData (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounter < 300))
     {
       socket->Send (Create<Packet> (100));
-      m_sentPktsCounter ++;
+      m_sentPktsCounter++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0.05),
                                       &HwmpSimplestRegressionTest::SendData, this, socket);
     }
@@ -187,6 +186,5 @@ HwmpSimplestRegressionTest::HandleReadClient (Ptr<Socket> socket)
   Ptr<Packet> packet;
   Address from;
   while ((packet = socket->RecvFrom (from)))
-    {
-    }
+    {}
 }

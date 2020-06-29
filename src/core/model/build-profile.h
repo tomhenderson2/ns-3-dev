@@ -34,10 +34,10 @@
  * \param [in] code The code to skip.
  */
 #define NS_BUILD_PROFILE_NOOP(code)            \
-  do if (false)                                \
-    {                                          \
-      code;                                    \
-    } while (false)
+  do {if (false)                                \
+        {                                          \
+          code;                                    \
+        }} while (false)
 
 /**
  * \ingroup debugging

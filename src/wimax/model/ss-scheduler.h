@@ -78,7 +78,9 @@ public:
 
 
   void DoDispose (void);
+
 protected:
+
 private:
   /// type conversion operator
   SSScheduler (const SSScheduler &);

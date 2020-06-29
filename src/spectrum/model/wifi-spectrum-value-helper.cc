@@ -164,21 +164,21 @@ WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (uint32_t centerFreque
   uint32_t innerSlopeWidth = 0;
   switch (channelWidth)
     {
-    case 20:
-      bandBandwidth = 312500;
-      innerSlopeWidth = static_cast<uint32_t> ((2e6 / bandBandwidth) + 0.5); // [-11;-9] & [9;11]
-      break;
-    case 10:
-      bandBandwidth = 156250;
-      innerSlopeWidth = static_cast<uint32_t> ((1e6 / bandBandwidth) + 0.5); // [-5.5;-4.5] & [4.5;5.5]
-      break;
-    case 5:
-      bandBandwidth = 78125;
-      innerSlopeWidth = static_cast<uint32_t> ((5e5 / bandBandwidth) + 0.5); // [-2.75;-2.5] & [2.5;2.75]
-      break;
-    default:
-      NS_FATAL_ERROR ("Channel width " << channelWidth << " should be correctly set.");
-      return 0;
+      case 20:
+        bandBandwidth = 312500;
+        innerSlopeWidth = static_cast<uint32_t> ((2e6 / bandBandwidth) + 0.5); // [-11;-9] & [9;11]
+        break;
+      case 10:
+        bandBandwidth = 156250;
+        innerSlopeWidth = static_cast<uint32_t> ((1e6 / bandBandwidth) + 0.5); // [-5.5;-4.5] & [4.5;5.5]
+        break;
+      case 5:
+        bandBandwidth = 78125;
+        innerSlopeWidth = static_cast<uint32_t> ((5e5 / bandBandwidth) + 0.5); // [-2.75;-2.5] & [2.5;2.75]
+        break;
+      default:
+        NS_FATAL_ERROR ("Channel width " << channelWidth << " should be correctly set.");
+        return 0;
     }
 
   Ptr<SpectrumValue> c = Create<SpectrumValue> (GetSpectrumModel (centerFrequency, channelWidth, bandBandwidth, guardBandwidth));
@@ -264,57 +264,57 @@ WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (uint32_t centerFreq
   StartStop maskBand (0, nAllocatedBands + nGuardBands);
   switch (channelWidth)
     {
-    case 20:
-      // 56 subcarriers (52 data + 4 pilot)
-      txPowerPerBandW = txPowerW / 56;
-      subBands.push_back (std::make_pair (start1, stop1));
-      subBands.push_back (std::make_pair (start2, stop2));
-      break;
-    case 40:
-      // 112 subcarriers (104 data + 8 pilot)
-      // possible alternative:  114 subcarriers (108 data + 6 pilot)
-      txPowerPerBandW = txPowerW / 112;
-      subBands.push_back (std::make_pair (start1, stop1));
-      subBands.push_back (std::make_pair (start2, stop2));
-      subBands.push_back (std::make_pair (start3, stop3));
-      subBands.push_back (std::make_pair (start4, stop4));
-      break;
-    case 80:
-      // 224 subcarriers (208 data + 16 pilot)
-      // possible alternative:  242 subcarriers (234 data + 8 pilot)
-      txPowerPerBandW = txPowerW / 224;
-      NS_ASSERT (lowestPointDbr == -40.0);
-      subBands.push_back (std::make_pair (start1, stop1));
-      subBands.push_back (std::make_pair (start2, stop2));
-      subBands.push_back (std::make_pair (start3, stop3));
-      subBands.push_back (std::make_pair (start4, stop4));
-      subBands.push_back (std::make_pair (start5, stop5));
-      subBands.push_back (std::make_pair (start6, stop6));
-      subBands.push_back (std::make_pair (start7, stop7));
-      subBands.push_back (std::make_pair (start8, stop8));
-      break;
-    case 160:
-      // 448 subcarriers (416 data + 32 pilot)
-      // possible alternative:  484 subcarriers (468 data + 16 pilot)
-      txPowerPerBandW = txPowerW / 448;
-      NS_ASSERT (lowestPointDbr == -40.0);
-      subBands.push_back (std::make_pair (start1, stop1));
-      subBands.push_back (std::make_pair (start2, stop2));
-      subBands.push_back (std::make_pair (start3, stop3));
-      subBands.push_back (std::make_pair (start4, stop4));
-      subBands.push_back (std::make_pair (start5, stop5));
-      subBands.push_back (std::make_pair (start6, stop6));
-      subBands.push_back (std::make_pair (start7, stop7));
-      subBands.push_back (std::make_pair (start8, stop8));
-      subBands.push_back (std::make_pair (start9, stop9));
-      subBands.push_back (std::make_pair (start10, stop10));
-      subBands.push_back (std::make_pair (start11, stop11));
-      subBands.push_back (std::make_pair (start12, stop12));
-      subBands.push_back (std::make_pair (start13, stop13));
-      subBands.push_back (std::make_pair (start14, stop14));
-      subBands.push_back (std::make_pair (start15, stop15));
-      subBands.push_back (std::make_pair (start16, stop16));
-      break;
+      case 20:
+        // 56 subcarriers (52 data + 4 pilot)
+        txPowerPerBandW = txPowerW / 56;
+        subBands.push_back (std::make_pair (start1, stop1));
+        subBands.push_back (std::make_pair (start2, stop2));
+        break;
+      case 40:
+        // 112 subcarriers (104 data + 8 pilot)
+        // possible alternative:  114 subcarriers (108 data + 6 pilot)
+        txPowerPerBandW = txPowerW / 112;
+        subBands.push_back (std::make_pair (start1, stop1));
+        subBands.push_back (std::make_pair (start2, stop2));
+        subBands.push_back (std::make_pair (start3, stop3));
+        subBands.push_back (std::make_pair (start4, stop4));
+        break;
+      case 80:
+        // 224 subcarriers (208 data + 16 pilot)
+        // possible alternative:  242 subcarriers (234 data + 8 pilot)
+        txPowerPerBandW = txPowerW / 224;
+        NS_ASSERT (lowestPointDbr == -40.0);
+        subBands.push_back (std::make_pair (start1, stop1));
+        subBands.push_back (std::make_pair (start2, stop2));
+        subBands.push_back (std::make_pair (start3, stop3));
+        subBands.push_back (std::make_pair (start4, stop4));
+        subBands.push_back (std::make_pair (start5, stop5));
+        subBands.push_back (std::make_pair (start6, stop6));
+        subBands.push_back (std::make_pair (start7, stop7));
+        subBands.push_back (std::make_pair (start8, stop8));
+        break;
+      case 160:
+        // 448 subcarriers (416 data + 32 pilot)
+        // possible alternative:  484 subcarriers (468 data + 16 pilot)
+        txPowerPerBandW = txPowerW / 448;
+        NS_ASSERT (lowestPointDbr == -40.0);
+        subBands.push_back (std::make_pair (start1, stop1));
+        subBands.push_back (std::make_pair (start2, stop2));
+        subBands.push_back (std::make_pair (start3, stop3));
+        subBands.push_back (std::make_pair (start4, stop4));
+        subBands.push_back (std::make_pair (start5, stop5));
+        subBands.push_back (std::make_pair (start6, stop6));
+        subBands.push_back (std::make_pair (start7, stop7));
+        subBands.push_back (std::make_pair (start8, stop8));
+        subBands.push_back (std::make_pair (start9, stop9));
+        subBands.push_back (std::make_pair (start10, stop10));
+        subBands.push_back (std::make_pair (start11, stop11));
+        subBands.push_back (std::make_pair (start12, stop12));
+        subBands.push_back (std::make_pair (start13, stop13));
+        subBands.push_back (std::make_pair (start14, stop14));
+        subBands.push_back (std::make_pair (start15, stop15));
+        subBands.push_back (std::make_pair (start16, stop16));
+        break;
     }
 
   //Build transmit spectrum mask
@@ -353,65 +353,65 @@ WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (uint32_t centerFreq
   StartStop maskBand (0, nAllocatedBands + nGuardBands);
   switch (channelWidth)
     {
-    case 20:
-      // 242 subcarriers (234 data + 8 pilot)
-      txPowerPerBandW = txPowerW / 242;
-      innerSlopeWidth = static_cast<uint32_t> ((5e5 / bandBandwidth) + 0.5); // [-10.25;-9.75] & [9.75;10.25]
-      // skip the guard band and 6 subbands, then place power in 121 subbands, then
-      // skip 3 DC, then place power in 121 subbands, then skip
-      // the final 5 subbands and the guard band.
-      start1 = (nGuardBands / 2) + 6;
-      stop1 = start1 + 121 - 1;
-      start2 = stop1 + 4;
-      stop2 = start2 + 121 - 1;
-      subBands.push_back (std::make_pair (start1, stop1));
-      subBands.push_back (std::make_pair (start2, stop2));
-      break;
-    case 40:
-      // 484 subcarriers (468 data + 16 pilot)
-      txPowerPerBandW = txPowerW / 484;
-      // skip the guard band and 12 subbands, then place power in 242 subbands, then
-      // skip 5 DC, then place power in 242 subbands, then skip
-      // the final 11 subbands and the guard band.
-      start1 = (nGuardBands / 2) + 12;
-      stop1 = start1 + 242 - 1;
-      start2 = stop1 + 6;
-      stop2 = start2 + 242 - 1;
-      subBands.push_back (std::make_pair (start1, stop1));
-      subBands.push_back (std::make_pair (start2, stop2));
-      break;
-    case 80:
-      // 996 subcarriers (980 data + 16 pilot)
-      txPowerPerBandW = txPowerW / 996;
-      // skip the guard band and 12 subbands, then place power in 498 subbands, then
-      // skip 5 DC, then place power in 498 subbands, then skip
-      // the final 11 subbands and the guard band.
-      start1 = (nGuardBands / 2) + 12;
-      stop1 = start1 + 498 - 1;
-      start2 = stop1 + 6;
-      stop2 = start2 + 498 - 1;
-      subBands.push_back (std::make_pair (start1, stop1));
-      subBands.push_back (std::make_pair (start2, stop2));
-      break;
-    case 160:
-      // 2 x 996 subcarriers (2 x 80 MHZ bands)
-      txPowerPerBandW = txPowerW / (2 * 996);
-      start1 = (nGuardBands / 2) + 12;
-      stop1 = start1 + 498 - 1;
-      start2 = stop1 + 6;
-      stop2 = start2 + 498 - 1;
-      start3 = stop2 + (2 * 12);
-      stop3 = start3 + 498 - 1;
-      start4 = stop3 + 6;
-      stop4 = start4 + 498 - 1;
-      subBands.push_back (std::make_pair (start1, stop1));
-      subBands.push_back (std::make_pair (start2, stop2));
-      subBands.push_back (std::make_pair (start3, stop3));
-      subBands.push_back (std::make_pair (start4, stop4));
-      break;
-    default:
-      NS_FATAL_ERROR ("ChannelWidth " << channelWidth << " unsupported");
-      break;
+      case 20:
+        // 242 subcarriers (234 data + 8 pilot)
+        txPowerPerBandW = txPowerW / 242;
+        innerSlopeWidth = static_cast<uint32_t> ((5e5 / bandBandwidth) + 0.5); // [-10.25;-9.75] & [9.75;10.25]
+        // skip the guard band and 6 subbands, then place power in 121 subbands, then
+        // skip 3 DC, then place power in 121 subbands, then skip
+        // the final 5 subbands and the guard band.
+        start1 = (nGuardBands / 2) + 6;
+        stop1 = start1 + 121 - 1;
+        start2 = stop1 + 4;
+        stop2 = start2 + 121 - 1;
+        subBands.push_back (std::make_pair (start1, stop1));
+        subBands.push_back (std::make_pair (start2, stop2));
+        break;
+      case 40:
+        // 484 subcarriers (468 data + 16 pilot)
+        txPowerPerBandW = txPowerW / 484;
+        // skip the guard band and 12 subbands, then place power in 242 subbands, then
+        // skip 5 DC, then place power in 242 subbands, then skip
+        // the final 11 subbands and the guard band.
+        start1 = (nGuardBands / 2) + 12;
+        stop1 = start1 + 242 - 1;
+        start2 = stop1 + 6;
+        stop2 = start2 + 242 - 1;
+        subBands.push_back (std::make_pair (start1, stop1));
+        subBands.push_back (std::make_pair (start2, stop2));
+        break;
+      case 80:
+        // 996 subcarriers (980 data + 16 pilot)
+        txPowerPerBandW = txPowerW / 996;
+        // skip the guard band and 12 subbands, then place power in 498 subbands, then
+        // skip 5 DC, then place power in 498 subbands, then skip
+        // the final 11 subbands and the guard band.
+        start1 = (nGuardBands / 2) + 12;
+        stop1 = start1 + 498 - 1;
+        start2 = stop1 + 6;
+        stop2 = start2 + 498 - 1;
+        subBands.push_back (std::make_pair (start1, stop1));
+        subBands.push_back (std::make_pair (start2, stop2));
+        break;
+      case 160:
+        // 2 x 996 subcarriers (2 x 80 MHZ bands)
+        txPowerPerBandW = txPowerW / (2 * 996);
+        start1 = (nGuardBands / 2) + 12;
+        stop1 = start1 + 498 - 1;
+        start2 = stop1 + 6;
+        stop2 = start2 + 498 - 1;
+        start3 = stop2 + (2 * 12);
+        stop3 = start3 + 498 - 1;
+        start4 = stop3 + 6;
+        stop4 = start4 + 498 - 1;
+        subBands.push_back (std::make_pair (start1, stop1));
+        subBands.push_back (std::make_pair (start2, stop2));
+        subBands.push_back (std::make_pair (start3, stop3));
+        subBands.push_back (std::make_pair (start4, stop4));
+        break;
+      default:
+        NS_FATAL_ERROR ("ChannelWidth " << channelWidth << " unsupported");
+        break;
     }
 
   //Build transmit spectrum mask
@@ -625,12 +625,10 @@ WifiSpectrumValueHelper::DbmToW (double dBm)
 static Ptr<SpectrumModel> g_WifiSpectrumModel5Mhz; ///< static initializer for the class
 
 WifiSpectrumValueHelper::~WifiSpectrumValueHelper ()
-{
-}
+{}
 
 WifiSpectrumValue5MhzFactory::~WifiSpectrumValue5MhzFactory ()
-{
-}
+{}
 
 /**
  * Static class to initialize the values for the 2.4 GHz Wi-Fi spectrum model

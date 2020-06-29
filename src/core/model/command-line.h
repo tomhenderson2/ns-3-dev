@@ -225,7 +225,7 @@ public:
   CommandLine (void);
   /**
    * Construct and register the source file name.
-   * This would typically be called by 
+   * This would typically be called by
    *     CommandLine cmd (__FILE__);
    *
    * This form is required to generate Doxygen documentation of the
@@ -277,7 +277,7 @@ public:
    *
    * \param [in] value The argument value.
    */
-  typedef bool (* Callback) (const std::string value);
+  typedef bool (*Callback)(const std::string value);
 
   /**
    * Add a program argument, using a Callback to parse the value

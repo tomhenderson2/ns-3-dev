@@ -79,6 +79,7 @@ public:
    * \returns the destination sequence number
    */
   uint32_t GetDestSeqNumber () const;
+
 private:
   bool m_do; ///< DO
   bool m_rf; ///< RF
@@ -140,7 +141,7 @@ public:
 
   // Setters for fields:
   /**
-   * Set number of hops from originator to mesh STA transmitting this 
+   * Set number of hops from originator to mesh STA transmitting this
    * element
    * \param hopcount the hop count
    */
@@ -252,7 +253,7 @@ public:
    * \returns true if full
    */
   bool IsFull () const;
-  
+
   // Inherited from WifiInformationElement
   virtual WifiInformationElementId ElementId () const;
   virtual void SerializeInformationField (Buffer::Iterator i) const;
@@ -265,7 +266,7 @@ private:
    * how many destinations we support
    * \todo make as an attribute
    */
-  uint8_t m_maxSize; 
+  uint8_t m_maxSize;
 
   uint8_t m_flags; ///< flags
   uint8_t m_hopCount; ///< hop count

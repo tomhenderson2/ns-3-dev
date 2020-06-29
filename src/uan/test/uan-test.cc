@@ -46,6 +46,7 @@ public:
   UanTest ();
 
   virtual void DoRun (void);
+
 private:
   /**
    * Create node function
@@ -55,7 +56,7 @@ private:
    */
   Ptr<UanNetDevice> CreateNode (Vector pos, Ptr<UanChannel> chan);
   /**
-   * Phy test function 
+   * Phy test function
    * \returns true if successful
    */
   bool DoPhyTests ();
@@ -86,16 +87,14 @@ private:
    * \param mode the transmit mode
    */
   void SendOnePacket (Ptr<UanNetDevice> dev, uint16_t mode);
-  ObjectFactory m_phyFac; ///< Phy 
+  ObjectFactory m_phyFac; ///< Phy
   uint32_t m_bytesRx; ///< byes received
 
 };
 
 
 UanTest::UanTest () : TestCase ("UAN")
-{
-
-}
+{}
 
 bool
 UanTest::RxPacket (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender)

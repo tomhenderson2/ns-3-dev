@@ -17,7 +17,7 @@
  *
  * Author: Gary Pei <guangyu.pei@boeing.com>
  *
- * Updated by Tom Henderson, Rohan Patidar, Hao Yin and Sébastien Deronne
+ * Updated by Tom Henderson, Rohan Patidar, Hao Yin and Sbastien Deronne
  */
 
 // This program conducts a Bianchi analysis of a wifi network.
@@ -85,301 +85,565 @@ uint32_t pktSize = 1500; ///< packet size used for the simulation (in bytes)
 std::map<unsigned int /* rate (bit/s)*/, std::map<unsigned int /* number of nodes */, double /* calculated throughput */> > bianchiResultsEifs =
 {
 /* 11b */
-    {1000000, {
-        {5, 0.8418},
-        {10, 0.7831},
-        {15, 0.7460},
-        {20, 0.7186},
-        {25, 0.6973},
-        {30, 0.6802},
-        {35, 0.6639},
-        {40, 0.6501},
-        {45, 0.6386},
-        {50, 0.6285},
-    }},
-    {2000000, {
-        {5, 1.6170},
-        {10, 1.5075},
-        {15, 1.4371},
-        {20, 1.3849},
-        {25, 1.3442},
-        {30, 1.3115},
-        {35, 1.2803},
-        {40, 1.2538},
-        {45, 1.2317},
-        {50, 1.2124},
-    }},
-    {5500000, {
-        {5, 3.8565},
-        {10, 3.6170},
-        {15, 3.4554},
-        {20, 3.3339},
-        {25, 3.2385},
-        {30, 3.1613},
-        {35, 3.0878},
-        {40, 3.0249},
-        {45, 2.9725},
-        {50, 2.9266},
-    }},
-    {11000000, {
-        {5, 6.3821},
-        {10, 6.0269},
-        {15, 5.7718},
-        {20, 5.5765},
-        {25, 5.4217},
-        {30, 5.2958},
-        {35, 5.1755},
-        {40, 5.0722},
-        {45, 4.9860},
-        {50, 4.9103},
-    }},
+{
+  1000000, {
+    {
+      5, 0.8418
+    },
+    {
+      10, 0.7831
+    },
+    {
+      15, 0.7460
+    },
+    {
+      20, 0.7186
+    },
+    {
+      25, 0.6973
+    },
+    {
+      30, 0.6802
+    },
+    {
+      35, 0.6639
+    },
+    {
+      40, 0.6501
+    },
+    {
+      45, 0.6386
+    },
+    {
+      50, 0.6285
+    },
+  }
+},
+{
+  2000000, {
+    {
+      5, 1.6170
+    },
+    {
+      10, 1.5075
+    },
+    {
+      15, 1.4371
+    },
+    {
+      20, 1.3849
+    },
+    {
+      25, 1.3442
+    },
+    {
+      30, 1.3115
+    },
+    {
+      35, 1.2803
+    },
+    {
+      40, 1.2538
+    },
+    {
+      45, 1.2317
+    },
+    {
+      50, 1.2124
+    },
+  }
+},
+{
+  5500000, {
+    {
+      5, 3.8565
+    },
+    {
+      10, 3.6170
+    },
+    {
+      15, 3.4554
+    },
+    {
+      20, 3.3339
+    },
+    {
+      25, 3.2385
+    },
+    {
+      30, 3.1613
+    },
+    {
+      35, 3.0878
+    },
+    {
+      40, 3.0249
+    },
+    {
+      45, 2.9725
+    },
+    {
+      50, 2.9266
+    },
+  }
+},
+{
+  11000000, {
+    {
+      5, 6.3821
+    },
+    {
+      10, 6.0269
+    },
+    {
+      15, 5.7718
+    },
+    {
+      20, 5.5765
+    },
+    {
+      25, 5.4217
+    },
+    {
+      30, 5.2958
+    },
+    {
+      35, 5.1755
+    },
+    {
+      40, 5.0722
+    },
+    {
+      45, 4.9860
+    },
+    {
+      50, 4.9103
+    },
+  }
+},
 /* 11a/g */
-    {6000000, {
-        {5, 4.6899},
-        {10, 4.3197},
-        {15, 4.1107},
-        {20, 3.9589},
-        {25, 3.8478},
-        {30, 3.7490},
-        {35, 3.6618},
-        {40, 3.5927},
-        {45, 3.5358},
-        {50, 3.4711},
-    }},
-    {9000000, {
-        {5, 6.8188},
-        {10, 6.2885},
-        {15, 5.9874},
-        {20, 5.7680},
-        {25, 5.6073},
-        {30, 5.4642},
-        {35, 5.3378},
-        {40, 5.2376},
-        {45, 5.1551},
-        {50, 5.0612},
-    }},
-    {12000000, {
-        {5, 8.8972},
-        {10, 8.2154},
-        {15, 7.8259},
-        {20, 7.5415},
-        {25, 7.3329},
-        {30, 7.1469},
-        {35, 6.9825},
-        {40, 6.8521},
-        {45, 6.7447},
-        {50, 6.6225},
-    }},
-    {18000000, {
-        {5, 12.6719},
-        {10, 11.7273},
-        {15, 11.1814},
-        {20, 10.7810},
-        {25, 10.4866},
-        {30, 10.2237},
-        {35, 9.9910},
-        {40, 9.8061},
-        {45, 9.6538},
-        {50, 9.4804},
-    }},
-    {24000000, {
-        {5, 16.0836},
-        {10, 14.9153},
-        {15, 14.2327},
-        {20, 13.7300},
-        {25, 13.3595},
-        {30, 13.0281},
-        {35, 12.7343},
-        {40, 12.5008},
-        {45, 12.3083},
-        {50, 12.0889},
-    }},
-    {36000000, {
-        {5, 22.0092},
-        {10, 20.4836},
-        {15, 19.5743},
-        {20, 18.8997},
-        {25, 18.4002},
-        {30, 17.9524},
-        {35, 17.5545},
-        {40, 17.2377},
-        {45, 16.9760},
-        {50, 16.6777},
-    }},
-    {48000000, {
-        {5, 26.8382},
-        {10, 25.0509},
-        {15, 23.9672},
-        {20, 23.1581},
-        {25, 22.5568},
-        {30, 22.0165},
-        {35, 21.5355},
-        {40, 21.1519},
-        {45, 20.8348},
-        {50, 20.4729},
-    }},
-    {54000000, {
-        {5, 29.2861},
-        {10, 27.3763},
-        {15, 26.2078},
-        {20, 25.3325},
-        {25, 24.6808},
-        {30, 24.0944},
-        {35, 23.5719},
-        {40, 23.1549},
-        {45, 22.8100},
-        {50, 22.4162},
-    }},
+{
+  6000000, {
+    {
+      5, 4.6899
+    },
+    {
+      10, 4.3197
+    },
+    {
+      15, 4.1107
+    },
+    {
+      20, 3.9589
+    },
+    {
+      25, 3.8478
+    },
+    {
+      30, 3.7490
+    },
+    {
+      35, 3.6618
+    },
+    {
+      40, 3.5927
+    },
+    {
+      45, 3.5358
+    },
+    {
+      50, 3.4711
+    },
+  }
+},
+{
+  9000000, {
+    {
+      5, 6.8188
+    },
+    {
+      10, 6.2885
+    },
+    {
+      15, 5.9874
+    },
+    {
+      20, 5.7680
+    },
+    {
+      25, 5.6073
+    },
+    {
+      30, 5.4642
+    },
+    {
+      35, 5.3378
+    },
+    {
+      40, 5.2376
+    },
+    {
+      45, 5.1551
+    },
+    {
+      50, 5.0612
+    },
+  }
+},
+{
+  12000000, {
+    {
+      5, 8.8972
+    },
+    {
+      10, 8.2154
+    },
+    {
+      15, 7.8259
+    },
+    {
+      20, 7.5415
+    },
+    {
+      25, 7.3329
+    },
+    {
+      30, 7.1469
+    },
+    {
+      35, 6.9825
+    },
+    {
+      40, 6.8521
+    },
+    {
+      45, 6.7447
+    },
+    {
+      50, 6.6225
+    },
+  }
+},
+{
+  18000000, {
+    {
+      5, 12.6719
+    },
+    {
+      10, 11.7273
+    },
+    {
+      15, 11.1814
+    },
+    {
+      20, 10.7810
+    },
+    {
+      25, 10.4866
+    },
+    {
+      30, 10.2237
+    },
+    {
+      35, 9.9910
+    },
+    {
+      40, 9.8061
+    },
+    {
+      45, 9.6538
+    },
+    {
+      50, 9.4804
+    },
+  }
+},
+{
+  24000000, {
+    {
+      5, 16.0836
+    },
+    {
+      10, 14.9153
+    },
+    {
+      15, 14.2327
+    },
+    {
+      20, 13.7300
+    },
+    {
+      25, 13.3595
+    },
+    {
+      30, 13.0281
+    },
+    {
+      35, 12.7343
+    },
+    {
+      40, 12.5008
+    },
+    {
+      45, 12.3083
+    },
+    {
+      50, 12.0889
+    },
+  }
+},
+{
+  36000000, {
+    {
+      5, 22.0092
+    },
+    {
+      10, 20.4836
+    },
+    {
+      15, 19.5743
+    },
+    {
+      20, 18.8997
+    },
+    {
+      25, 18.4002
+    },
+    {
+      30, 17.9524
+    },
+    {
+      35, 17.5545
+    },
+    {
+      40, 17.2377
+    },
+    {
+      45, 16.9760
+    },
+    {
+      50, 16.6777
+    },
+  }
+},
+{
+  48000000, {
+    {
+      5, 26.8382
+    },
+    {
+      10, 25.0509
+    },
+    {
+      15, 23.9672
+    },
+    {
+      20, 23.1581
+    },
+    {
+      25, 22.5568
+    },
+    {
+      30, 22.0165
+    },
+    {
+      35, 21.5355
+    },
+    {
+      40, 21.1519
+    },
+    {
+      45, 20.8348
+    },
+    {
+      50, 20.4729
+    },
+  }
+},
+{
+  54000000, {
+    {
+      5, 29.2861
+    },
+    {
+      10, 27.3763
+    },
+    {
+      15, 26.2078
+    },
+    {
+      20, 25.3325
+    },
+    {
+      25, 24.6808
+    },
+    {
+      30, 24.0944
+    },
+    {
+      35, 23.5719
+    },
+    {
+      40, 23.1549
+    },
+    {
+      45, 22.8100
+    },
+    {
+      50, 22.4162
+    },
+  }
+},
 };
 
 std::map<unsigned int /* rate (bit/s)*/, std::map<unsigned int /* number of nodes */, double /* calculated throughput */> > bianchiResultsDifs =
 {
 /* 11b */
-    {1000000, {
-        {5, 0.8437},
-        {10, 0.7861},
-        {15, 0.7496},
-        {20, 0.7226},
-        {25, 0.7016},
-        {30, 0.6847},
-        {35, 0.6686},
-        {40, 0.6549},
-        {45, 0.6435},
-        {50, 0.6336},
-    }},
-    {2000000, {
-        {5, 1.6228},
-        {10, 1.5168},
-        {15, 1.4482},
-        {20, 1.3972},
-        {25, 1.3574},
-        {30, 1.3253},
-        {35, 1.2947},
-        {40, 1.2687},
-        {45, 1.2469},
-        {50, 1.2279},
-    }},
-    {5500000, {
-        {5, 3.8896},
-        {10, 3.6707},
-        {15, 3.5203},
-        {20, 3.4063},
-        {25, 3.3161},
-        {30, 3.2429},
-        {35, 3.1729},
-        {40, 3.1128},
-        {45, 3.0625},
-        {50, 3.0184},
-    }},
-    {11000000, {
-        {5, 6.4734},
-        {10, 6.1774},
-        {15, 5.9553},
-        {20, 5.7819},
-        {25, 5.6429},
-        {30, 5.5289},
-        {35, 5.4191},
-        {40, 5.3243},
-        {45, 5.2446},
-        {50, 5.1745},
-    }},
+  {1000000, {
+     {5, 0.8437},
+     {10, 0.7861},
+     {15, 0.7496},
+     {20, 0.7226},
+     {25, 0.7016},
+     {30, 0.6847},
+     {35, 0.6686},
+     {40, 0.6549},
+     {45, 0.6435},
+     {50, 0.6336},
+   }},
+  {2000000, {
+     {5, 1.6228},
+     {10, 1.5168},
+     {15, 1.4482},
+     {20, 1.3972},
+     {25, 1.3574},
+     {30, 1.3253},
+     {35, 1.2947},
+     {40, 1.2687},
+     {45, 1.2469},
+     {50, 1.2279},
+   }},
+  {5500000, {
+     {5, 3.8896},
+     {10, 3.6707},
+     {15, 3.5203},
+     {20, 3.4063},
+     {25, 3.3161},
+     {30, 3.2429},
+     {35, 3.1729},
+     {40, 3.1128},
+     {45, 3.0625},
+     {50, 3.0184},
+   }},
+  {11000000, {
+     {5, 6.4734},
+     {10, 6.1774},
+     {15, 5.9553},
+     {20, 5.7819},
+     {25, 5.6429},
+     {30, 5.5289},
+     {35, 5.4191},
+     {40, 5.3243},
+     {45, 5.2446},
+     {50, 5.1745},
+   }},
 /* 11a/g */
-    {6000000, {
-        {5, 4.7087},
-        {10, 4.3453},
-        {15, 4.1397},
-        {20, 3.9899},
-        {25, 3.8802},
-        {30, 3.7824},
-        {35, 3.6961},
-        {40, 3.6276},
-        {45, 3.5712},
-        {50, 3.5071},
-    }},
-    {9000000, {
-        {5, 6.8586},
-        {10, 6.3431},
-        {15, 6.0489},
-        {20, 5.8340},
-        {25, 5.6762},
-        {30, 5.5355},
-        {35, 5.4110},
-        {40, 5.3122},
-        {45, 5.2307},
-        {50, 5.1380},
-    }},
-    {12000000, {
-        {5, 8.9515},
-        {10, 8.2901},
-        {15, 7.9102},
-        {20, 7.6319},
-        {25, 7.4274},
-        {30, 7.2447},
-        {35, 7.0829},
-        {40, 6.9544},
-        {45, 6.8485},
-        {50, 6.7278},
-    }},
-    {18000000, {
-        {5, 12.7822},
-        {10, 11.8801},
-        {15, 11.3543},
-        {20, 10.9668},
-        {25, 10.6809},
-        {30, 10.4249},
-        {35, 10.1978},
-        {40, 10.0171},
-        {45, 9.8679},
-        {50, 9.6978},
-    }},
-    {24000000, {
-        {5, 16.2470},
-        {10, 15.1426},
-        {15, 14.4904},
-        {20, 14.0072},
-        {25, 13.6496},
-        {30, 13.3288},
-        {35, 13.0436},
-        {40, 12.8164},
-        {45, 12.6286},
-        {50, 12.4144},
-    }},
-    {36000000, {
-        {5, 22.3164},
-        {10, 20.9147},
-        {15, 20.0649},
-        {20, 19.4289},
-        {25, 18.9552},
-        {30, 18.5284},
-        {35, 18.1476},
-        {40, 17.8434},
-        {45, 17.5915},
-        {50, 17.3036},
-    }},
-    {48000000, {
-        {5, 27.2963},
-        {10, 25.6987},
-        {15, 24.7069},
-        {20, 23.9578},
-        {25, 23.3965},
-        {30, 22.8891},
-        {35, 22.4350},
-        {40, 22.0713},
-        {45, 21.7696},
-        {50, 21.4243},
-    }},
-    {54000000, {
-        {5, 29.8324},
-        {10, 28.1519},
-        {15, 27.0948},
-        {20, 26.2925},
-        {25, 25.6896},
-        {30, 25.1434},
-        {35, 24.6539},
-        {40, 24.2613},
-        {45, 23.9353},
-        {50, 23.5618},
-    }},
+  {6000000, {
+     {5, 4.7087},
+     {10, 4.3453},
+     {15, 4.1397},
+     {20, 3.9899},
+     {25, 3.8802},
+     {30, 3.7824},
+     {35, 3.6961},
+     {40, 3.6276},
+     {45, 3.5712},
+     {50, 3.5071},
+   }},
+  {9000000, {
+     {5, 6.8586},
+     {10, 6.3431},
+     {15, 6.0489},
+     {20, 5.8340},
+     {25, 5.6762},
+     {30, 5.5355},
+     {35, 5.4110},
+     {40, 5.3122},
+     {45, 5.2307},
+     {50, 5.1380},
+   }},
+  {12000000, {
+     {5, 8.9515},
+     {10, 8.2901},
+     {15, 7.9102},
+     {20, 7.6319},
+     {25, 7.4274},
+     {30, 7.2447},
+     {35, 7.0829},
+     {40, 6.9544},
+     {45, 6.8485},
+     {50, 6.7278},
+   }},
+  {18000000, {
+     {5, 12.7822},
+     {10, 11.8801},
+     {15, 11.3543},
+     {20, 10.9668},
+     {25, 10.6809},
+     {30, 10.4249},
+     {35, 10.1978},
+     {40, 10.0171},
+     {45, 9.8679},
+     {50, 9.6978},
+   }},
+  {24000000, {
+     {5, 16.2470},
+     {10, 15.1426},
+     {15, 14.4904},
+     {20, 14.0072},
+     {25, 13.6496},
+     {30, 13.3288},
+     {35, 13.0436},
+     {40, 12.8164},
+     {45, 12.6286},
+     {50, 12.4144},
+   }},
+  {36000000, {
+     {5, 22.3164},
+     {10, 20.9147},
+     {15, 20.0649},
+     {20, 19.4289},
+     {25, 18.9552},
+     {30, 18.5284},
+     {35, 18.1476},
+     {40, 17.8434},
+     {45, 17.5915},
+     {50, 17.3036},
+   }},
+  {48000000, {
+     {5, 27.2963},
+     {10, 25.6987},
+     {15, 24.7069},
+     {20, 23.9578},
+     {25, 23.3965},
+     {30, 22.8891},
+     {35, 22.4350},
+     {40, 22.0713},
+     {45, 21.7696},
+     {50, 21.4243},
+   }},
+  {54000000, {
+     {5, 29.8324},
+     {10, 28.1519},
+     {15, 27.0948},
+     {20, 26.2925},
+     {25, 25.6896},
+     {30, 25.1434},
+     {35, 24.6539},
+     {40, 24.2613},
+     {45, 23.9353},
+     {50, 23.5618},
+   }},
 };
 
 // Parse context strings of the form "/NodeList/x/DeviceList/x/..." to extract the NodeId integer
@@ -418,13 +682,13 @@ IncrementCounter (std::map<Mac48Address, uint64_t> & counter, Mac48Address addr,
 {
   auto it = counter.find (addr);
   if (it != counter.end ())
-   {
-     it->second += increment;
-   }
+    {
+      it->second += increment;
+    }
   else
-   {
-     counter.insert (std::make_pair (addr, increment));
-   }
+    {
+      counter.insert (std::make_pair (addr, increment));
+    }
 }
 
 void
@@ -434,7 +698,7 @@ TracePacketReception (std::string context, Ptr<const Packet> packet, uint16_t ch
   packet->PeekHeader (hdr);
   // hdr.GetAddr1() is the receiving MAC address
   if (hdr.GetAddr1 () != ContextToMac (context))
-    { 
+    {
       return;
     }
   // hdr.GetAddr2() is the sending MAC address
@@ -498,73 +762,73 @@ PhyRxDropTrace (std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason
   Mac48Address addr = ContextToMac (context);
   switch (reason)
     {
-    case UNSUPPORTED_SETTINGS:
-      NS_FATAL_ERROR ("RX packet with unsupported settings!");
-      break;
-    case CHANNEL_SWITCHING:
-      NS_FATAL_ERROR ("Channel is switching!");
-      break;
-    case BUSY_DECODING_PREAMBLE:
-    {
-      if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+      case UNSUPPORTED_SETTINGS:
+        NS_FATAL_ERROR ("RX packet with unsupported settings!");
+        break;
+      case CHANNEL_SWITCHING:
+        NS_FATAL_ERROR ("Channel is switching!");
+        break;
+      case BUSY_DECODING_PREAMBLE:
         {
-          IncrementCounter (rxEventWhileDecodingPreamble, addr);
+          if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+            {
+              IncrementCounter (rxEventWhileDecodingPreamble, addr);
+            }
+          break;
         }
-      break;
-    }
-    case RXING:
-    {
-      if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+      case RXING:
         {
-          IncrementCounter (rxEventWhileRxing, addr);
+          if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+            {
+              IncrementCounter (rxEventWhileRxing, addr);
+            }
+          break;
         }
-      break;
-    }
-    case TXING:
-    {
-      if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+      case TXING:
         {
-          IncrementCounter (rxEventWhileTxing, addr);
+          if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+            {
+              IncrementCounter (rxEventWhileTxing, addr);
+            }
+          break;
         }
-      break;
-    }
-    case SLEEPING:
-      NS_FATAL_ERROR ("Device is sleeping!");
-      break;
-    case PREAMBLE_DETECT_FAILURE:
-      NS_FATAL_ERROR ("Preamble should always be detected!");
-      break;
-    case RECEPTION_ABORTED_BY_TX:
-    {
-      if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+      case SLEEPING:
+        NS_FATAL_ERROR ("Device is sleeping!");
+        break;
+      case PREAMBLE_DETECT_FAILURE:
+        NS_FATAL_ERROR ("Preamble should always be detected!");
+        break;
+      case RECEPTION_ABORTED_BY_TX:
         {
-          IncrementCounter (rxEventAbortedByTx, addr);
+          if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+            {
+              IncrementCounter (rxEventAbortedByTx, addr);
+            }
+          break;
         }
-      break;
-    }
-    case L_SIG_FAILURE:
-    {
-      if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+      case L_SIG_FAILURE:
         {
-          IncrementCounter (phyHeaderFailed, addr);
+          if (p->GetSize () == (pktSize + 36)) // ignore non-data frames
+            {
+              IncrementCounter (phyHeaderFailed, addr);
+            }
+          break;
         }
-      break;
-    }
-    case SIG_A_FAILURE:
-      NS_FATAL_ERROR ("Unexpected PHY header failure!");
-    case PREAMBLE_DETECTION_PACKET_SWITCH:
-      NS_FATAL_ERROR ("All devices should send with same power, so no packet switch during preamble detection should occur!");
-      break;
-    case FRAME_CAPTURE_PACKET_SWITCH:
-      NS_FATAL_ERROR ("Frame capture should be disabled!");
-      break;
-    case OBSS_PD_CCA_RESET:
-      NS_FATAL_ERROR ("Unexpected CCA reset!");
-      break;
-    case UNKNOWN:
-    default:
-      NS_FATAL_ERROR ("Unknown drop reason!");
-      break;
+      case SIG_A_FAILURE:
+        NS_FATAL_ERROR ("Unexpected PHY header failure!");
+      case PREAMBLE_DETECTION_PACKET_SWITCH:
+        NS_FATAL_ERROR ("All devices should send with same power, so no packet switch during preamble detection should occur!");
+        break;
+      case FRAME_CAPTURE_PACKET_SWITCH:
+        NS_FATAL_ERROR ("Frame capture should be disabled!");
+        break;
+      case OBSS_PD_CCA_RESET:
+        NS_FATAL_ERROR ("Unexpected CCA reset!");
+        break;
+      case UNKNOWN:
+      default:
+        NS_FATAL_ERROR ("Unknown drop reason!");
+        break;
     }
 }
 
@@ -694,8 +958,7 @@ public:
 };
 
 Experiment::Experiment ()
-{
-}
+{}
 
 int
 Experiment::Run (const WifiHelper &helper, const YansWifiPhyHelper &wifiPhy, const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel,
@@ -708,7 +971,7 @@ Experiment::Run (const WifiHelper &helper, const YansWifiPhyHelper &wifiPhy, con
     }
   else
     {
-      wifiNodes.Create (networkSize); 
+      wifiNodes.Create (networkSize);
     }
 
   YansWifiPhyHelper phy = wifiPhy;
@@ -762,7 +1025,7 @@ Experiment::Run (const WifiHelper &helper, const YansWifiPhyHelper &wifiPhy, con
 
   PacketSocketHelper packetSocket;
   packetSocket.Install (wifiNodes);
-  
+
   ApplicationContainer apps;
   Ptr<UniformRandomVariable> startTime = CreateObject<UniformRandomVariable> ();
   startTime->SetAttribute ("Stream", IntegerValue (trialNumber));
@@ -849,7 +1112,7 @@ Experiment::Run (const WifiHelper &helper, const YansWifiPhyHelper &wifiPhy, con
       macRxTraceFile.flush ();
       socketSendTraceFile.flush ();
     }
-  
+
   return 0;
 }
 
@@ -954,10 +1217,10 @@ int main (int argc, char *argv[])
     }
 
   std::stringstream ss;
-  ss << "wifi-"<< standard << "-p-" << pktSize << (infra ? "-infrastructure" : "-adhoc") << "-r-" << phyRate << "-min-" << nMinStas << "-max-" << nMaxStas << "-step-" << nStepSize << "-throughput.plt";
+  ss << "wifi-" << standard << "-p-" << pktSize << (infra ? "-infrastructure" : "-adhoc") << "-r-" << phyRate << "-min-" << nMinStas << "-max-" << nMaxStas << "-step-" << nStepSize << "-throughput.plt";
   std::ofstream throughputPlot (ss.str ().c_str ());
   ss.str ("");
-  ss << "wifi-" << standard << "-p-" << pktSize << (infra ? "-infrastructure" : "-adhoc") <<"-r-" << phyRate << "-min-" << nMinStas << "-max-" << nMaxStas << "-step-" << nStepSize << "-throughput.eps";
+  ss << "wifi-" << standard << "-p-" << pktSize << (infra ? "-infrastructure" : "-adhoc") << "-r-" << phyRate << "-min-" << nMinStas << "-max-" << nMaxStas << "-step-" << nStepSize << "-throughput.eps";
   Gnuplot gnuplot = Gnuplot (ss.str ());
 
   WifiPhyStandard wifiStandard;
@@ -1011,7 +1274,7 @@ int main (int argc, char *argv[])
 
   WifiHelper wifi;
   wifi.SetStandard (wifiStandard);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (phyRateStr.str()));
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (phyRateStr.str ()));
 
   Gnuplot2dDataset dataset;
   Gnuplot2dDataset datasetBianchiEifs;
@@ -1043,11 +1306,11 @@ int main (int argc, char *argv[])
           rxEventAbortedByTx.clear ();
           associated.clear ();
           throughput = 0;
-          std::cout << "Trial " << runIndex + 1 << " of " << trials << "; "<< phyRate << " Mbps for " << n << " nodes " << std::endl;
+          std::cout << "Trial " << runIndex + 1 << " of " << trials << "; " << phyRate << " Mbps for " << n << " nodes " << std::endl;
           if (tracing)
             {
-              cwTraceFile << "# Trial " << runIndex + 1 << " of " << trials << "; "<< phyRate << " Mbps for " << n << " nodes" << std::endl;
-              backoffTraceFile << "# Trial " << runIndex + 1 << " of " << trials << "; "<< phyRate << " Mbps for " << n << " nodes" << std::endl;
+              cwTraceFile << "# Trial " << runIndex + 1 << " of " << trials << "; " << phyRate << " Mbps for " << n << " nodes" << std::endl;
+              backoffTraceFile << "# Trial " << runIndex + 1 << " of " << trials << "; " << phyRate << " Mbps for " << n << " nodes" << std::endl;
               phyTxTraceFile << "# Trial " << runIndex + 1 << " of " << trials << "; " << phyRate << " Mbps for " << n << " nodes" << std::endl;
               macTxTraceFile << "# Trial " << runIndex + 1 << " of " << trials << "; " << phyRate << " Mbps for " << n << " nodes" << std::endl;
               macRxTraceFile << "# Trial " << runIndex + 1 << " of " << trials << "; " << phyRate << " Mbps for " << n << " nodes" << std::endl;
@@ -1076,8 +1339,8 @@ int main (int argc, char *argv[])
               uint64_t nodeRxEventWhileTxing = GetCount (rxEventWhileTxing, it->first);
               uint64_t nodeRxEventAbortedByTx = GetCount (rxEventAbortedByTx, it->first);
               uint64_t nodeRxEvents =
-                  nodePhyHeaderFailures + nodePsduFailures + nodePsduSuccess + nodeRxEventWhileDecodingPreamble +
-                  nodeRxEventWhileRxing + nodeRxEventWhileTxing + nodeRxEventAbortedByTx;
+                nodePhyHeaderFailures + nodePsduFailures + nodePsduSuccess + nodeRxEventWhileDecodingPreamble +
+                nodeRxEventWhileRxing + nodeRxEventWhileTxing + nodeRxEventAbortedByTx;
               std::cout << "Node " << it->first
                         << ": TX packets " << nodeTxPackets
                         << "; RX packets " << nodeRxPackets

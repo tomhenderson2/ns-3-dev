@@ -191,8 +191,7 @@ int main (int argc, char **argv)
 DsdvManetExample::DsdvManetExample ()
   : bytesTotal (0),
     packetsReceived (0)
-{
-}
+{}
 
 void
 DsdvManetExample::ReceivePacket (Ptr <Socket> socket)

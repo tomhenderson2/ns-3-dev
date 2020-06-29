@@ -49,9 +49,9 @@ public:
   /**
    * \brief Constructor
    */
-  TcpSocketAdvertisedWindowProxy () : TcpSocketMsgBase (), m_segmentSize(0)
-  {
-  }
+  TcpSocketAdvertisedWindowProxy () : TcpSocketMsgBase (),
+                                      m_segmentSize (0)
+  {}
 
   /**
    * \brief Copy-constructor
@@ -77,7 +77,10 @@ public:
    *
    * \param seg Segment size
    */
-  void SetExpectedSegmentSize (uint16_t seg) { m_segmentSize = seg; };
+  void SetExpectedSegmentSize (uint16_t seg)
+  {
+    m_segmentSize = seg;
+  }
 
 protected:
   virtual Ptr<TcpSocketBase> Fork ();
@@ -89,7 +92,7 @@ private:
 
   /**
    * \brief Test meta-information: size of the segments that are received.
-   * 
+   *
    * This is necessary for making sure the calculated awnd only differs by
    * exactly that one segment that was not yet read by the application.
    */
@@ -158,7 +161,7 @@ TcpSocketAdvertisedWindowProxy::AdvertisedWindowSize (bool scale) const
             {
               if (!m_inwalidAwndCb.IsNull ())
                 {
-                  m_inwalidAwndCb(oldAwnd, newAwnd);
+                  m_inwalidAwndCb (oldAwnd, newAwnd);
                 }
 
             }
@@ -207,7 +210,7 @@ NS_OBJECT_ENSURE_REGISTERED (TcpSocketAdvertisedWindowProxy);
  * \ingroup internet-tests
  * \ingroup test
  *
- * \brief An error model that randomly drops a given rátio of TCP segments.
+ * \brief An error model that randomly drops a given rtio of TCP segments.
  */
 class TcpDropRatioErrorModel : public TcpGeneralErrorModel
 {
@@ -222,7 +225,8 @@ public:
    * \param dropRatio the drop ratio
    */
   TcpDropRatioErrorModel (double dropRatio)
-    : TcpGeneralErrorModel (), m_dropRatio(dropRatio)
+    : TcpGeneralErrorModel (),
+      m_dropRatio (dropRatio)
   {
     m_prng = CreateObject<UniformRandomVariable> ();
   }
@@ -232,7 +236,7 @@ protected:
                            uint32_t packetSize);
 
 private:
-  virtual void DoReset (void) { };
+  virtual void DoReset (void) { }
   double m_dropRatio; //!< Drop ratio
   Ptr<UniformRandomVariable> m_prng; //!< Random variable
 };
@@ -250,9 +254,9 @@ TcpDropRatioErrorModel::GetTypeId (void)
 
 bool
 TcpDropRatioErrorModel::ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHeader,
-                              uint32_t packetSize)
+                                    uint32_t packetSize)
 {
-  return m_prng->GetValue () < m_dropRatio; 
+  return m_prng->GetValue () < m_dropRatio;
 }
 
 /**
@@ -263,11 +267,11 @@ TcpDropRatioErrorModel::ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader 
  * In TcpSocketBase, the advertised window is now calculated as
  *
  *   m_tcb->m_rxBuffer->MaxRxSequence () - m_tcb->m_rxBuffer->NextRxSequence ()
- * 
+ *
  * instead of the previous
  *
  *   m_tcb->m_rxBuffer->MaxBufferSize ()
- * 
+ *
  * This change was introduced with regard to situations in which the receiviing
  * application does not read from the socket as fast as possible (see bug 2559
  * for details). This test ensures that no regression is introduced for other,
@@ -307,13 +311,12 @@ private:
 };
 
 TcpAdvertisedWindowTest::TcpAdvertisedWindowTest (const std::string &desc,
-                                              uint32_t size, uint32_t packets, double lossRatio)
+                                                  uint32_t size, uint32_t packets, double lossRatio)
   : TcpGeneralTest (desc),
     m_pktSize (size),
     m_pktCount (packets),
     m_lossRatio (lossRatio)
-{
-}
+{}
 
 void
 TcpAdvertisedWindowTest::ConfigureEnvironment ()
@@ -334,7 +337,7 @@ TcpAdvertisedWindowTest::CreateReceiverSocket (Ptr<Node> node)
   Ptr<TcpSocketMsgBase> sock = CreateSocket (node, TcpSocketAdvertisedWindowProxy::GetTypeId (), m_congControlTypeId);
   DynamicCast<TcpSocketAdvertisedWindowProxy> (sock)->SetExpectedSegmentSize (500);
   DynamicCast<TcpSocketAdvertisedWindowProxy> (sock)->SetInvalidAwndCb (
-        MakeCallback (&TcpAdvertisedWindowTest::InvalidAwndCb, this));
+    MakeCallback (&TcpAdvertisedWindowTest::InvalidAwndCb, this));
 
   return sock;
 }
@@ -390,8 +393,7 @@ TcpAdvWindowOnLossTest::TcpAdvWindowOnLossTest (const std::string &desc,
     m_pktSize (size),
     m_pktCount (packets),
     m_toDrop (toDrop)
-{
-}
+{}
 
 void
 TcpAdvWindowOnLossTest::ConfigureEnvironment ()
@@ -411,7 +413,7 @@ TcpAdvWindowOnLossTest::CreateReceiverSocket (Ptr<Node> node)
   Ptr<TcpSocketMsgBase> sock = CreateSocket (node, TcpSocketAdvertisedWindowProxy::GetTypeId (), m_congControlTypeId);
   DynamicCast<TcpSocketAdvertisedWindowProxy> (sock)->SetExpectedSegmentSize (500);
   DynamicCast<TcpSocketAdvertisedWindowProxy> (sock)->SetInvalidAwndCb (
-        MakeCallback (&TcpAdvWindowOnLossTest::InvalidAwndCb, this));
+    MakeCallback (&TcpAdvWindowOnLossTest::InvalidAwndCb, this));
 
   return sock;
 }
@@ -420,7 +422,7 @@ Ptr<TcpSocketMsgBase>
 TcpAdvWindowOnLossTest::CreateSenderSocket (Ptr<Node> node)
 {
   auto socket = TcpGeneralTest::CreateSenderSocket (node);
-  socket->SetAttribute("InitialCwnd", UintegerValue (10*m_pktSize));
+  socket->SetAttribute ("InitialCwnd", UintegerValue (10 * m_pktSize));
 
   return socket;
 }
@@ -471,8 +473,8 @@ public:
                  TestCase::QUICK);
 
     std::vector<uint32_t> toDrop;
-    toDrop.push_back(8001);
-    toDrop.push_back(9001);
+    toDrop.push_back (8001);
+    toDrop.push_back (9001);
     AddTestCase (new TcpAdvWindowOnLossTest ("TCP advertised window size, after FIN loss", 1000, 10, toDrop));
   }
 };

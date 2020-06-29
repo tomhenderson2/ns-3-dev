@@ -85,7 +85,7 @@ EthernetHeader::GetSource (void) const
   return m_source;
 }
 
-void 
+void
 EthernetHeader::SetDestination (Mac48Address dst)
 {
   NS_LOG_FUNCTION (this << dst);
@@ -98,14 +98,14 @@ EthernetHeader::GetDestination (void) const
   return m_destination;
 }
 
-ethernet_header_t 
+ethernet_header_t
 EthernetHeader::GetPacketType (void) const
 {
   NS_LOG_FUNCTION (this);
   return LENGTH;
 }
 
-uint32_t 
+uint32_t
 EthernetHeader::GetHeaderSize (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -113,22 +113,22 @@ EthernetHeader::GetHeaderSize (void) const
 }
 
 
-TypeId 
+TypeId
 EthernetHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EthernetHeader")
     .SetParent<Header> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<EthernetHeader> ()
   ;
   return tid;
 }
-TypeId 
+TypeId
 EthernetHeader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
-void 
+void
 EthernetHeader::Print (std::ostream &os) const
 {
   NS_LOG_FUNCTION (this << &os);
@@ -142,17 +142,17 @@ EthernetHeader::Print (std::ostream &os) const
      << ", source=" << m_source
      << ", destination=" << m_destination;
 }
-uint32_t 
+uint32_t
 EthernetHeader::GetSerializedSize (void) const
 {
   NS_LOG_FUNCTION (this);
   if (m_enPreambleSfd)
     {
-      return PREAMBLE_SIZE + LENGTH_SIZE + 2*MAC_ADDR_SIZE;
-    } 
-  else 
+      return PREAMBLE_SIZE + LENGTH_SIZE + 2 * MAC_ADDR_SIZE;
+    }
+  else
     {
-      return LENGTH_SIZE + 2*MAC_ADDR_SIZE;
+      return LENGTH_SIZE + 2 * MAC_ADDR_SIZE;
     }
 }
 

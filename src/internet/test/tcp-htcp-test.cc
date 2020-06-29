@@ -56,8 +56,8 @@ public:
    * \param name Test description.
    */
   TcpHtcpIncrementTest (uint32_t cWnd, uint32_t segmentSize,
-                     uint32_t segmentsAcked, Time lastCongestion, Time firstAck,
-                     Time secondAck, uint32_t expectedCwnd, const std::string &name);
+                        uint32_t segmentsAcked, Time lastCongestion, Time firstAck,
+                        Time secondAck, uint32_t expectedCwnd, const std::string &name);
 
 private:
   virtual void DoRun (void);
@@ -73,8 +73,8 @@ private:
 };
 
 TcpHtcpIncrementTest::TcpHtcpIncrementTest (uint32_t cWnd, uint32_t segmentSize,
-                                      uint32_t segmentsAcked, Time lastCongestion, Time firstAck,
-                                      Time secondAck, uint32_t expectedCwnd, const std::string &name)
+                                            uint32_t segmentsAcked, Time lastCongestion, Time firstAck,
+                                            Time secondAck, uint32_t expectedCwnd, const std::string &name)
   : TestCase (name),
     m_cWnd (cWnd),
     m_segmentSize (segmentSize),
@@ -83,8 +83,7 @@ TcpHtcpIncrementTest::TcpHtcpIncrementTest (uint32_t cWnd, uint32_t segmentSize,
     m_firstAck (firstAck),
     m_secondAck (secondAck),
     m_expectedCwnd (expectedCwnd)
-{
-}
+{}
 
 /**
  * \brief Since the calculation depends on the throughput and its associated
@@ -133,12 +132,12 @@ TcpHtcpIncrementTest::DoRun ()
  * \brief TCP Htcp TestSuite.
  *
  * The following tests simulate conditions after a congestion event and
- * return to 1/2 ssthresh. After that, two acks are scheduled and the 
+ * return to 1/2 ssthresh. After that, two acks are scheduled and the
  * value of the cWnd is compared at the end of the event.
- * The values in each test have been chosen randomly. The first test 
- * simulates receiving acks for 38 packets with segmentSize=536, 
+ * The values in each test have been chosen randomly. The first test
+ * simulates receiving acks for 38 packets with segmentSize=536,
  * the second one receives ack for 100 packets with segmentSize=1 and
- * the third one receives ack for 50 segment with segmentSize=1446. 
+ * the third one receives ack for 50 segment with segmentSize=1446.
  * The cWnd values of 20383, 40 and 76671 have been
  * calculated manually from the algorithm.
  */
@@ -152,16 +151,16 @@ public:
 
     AddTestCase (
       new TcpHtcpIncrementTest (38 * 536, 536, 38, ns3::MilliSeconds (1),
-                             ns3::MilliSeconds (900), ns3::MilliSeconds (1000),
-                             20383,"TcpHtcp increment test on cWnd "), TestCase::QUICK);
+                                ns3::MilliSeconds (900), ns3::MilliSeconds (1000),
+                                20383,"TcpHtcp increment test on cWnd "), TestCase::QUICK);
     AddTestCase (
       new TcpHtcpIncrementTest (38, 1, 100, ns3::MilliSeconds (1),
-                             ns3::MilliSeconds (900), ns3::MilliSeconds (1100),
-                             40,"TcpHtcp increment test on cWnd "), TestCase::QUICK);
+                                ns3::MilliSeconds (900), ns3::MilliSeconds (1100),
+                                40,"TcpHtcp increment test on cWnd "), TestCase::QUICK);
     AddTestCase (
       new TcpHtcpIncrementTest (53 * 1446, 1446, 50, ns3::MilliSeconds (1),
-                             ns3::MilliSeconds (900), ns3::MilliSeconds (1500),
-                             76671,"TcpHtcp increment test on cWnd "), TestCase::QUICK);
+                                ns3::MilliSeconds (900), ns3::MilliSeconds (1500),
+                                76671,"TcpHtcp increment test on cWnd "), TestCase::QUICK);
 
   }
 };

@@ -54,7 +54,7 @@ public:
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   /**
    * Set the SpectrumErrorModel to be used.
    *
@@ -106,7 +106,6 @@ public:
    * (Watt, Pascal...) per Hz.
    */
   void SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd);
-
 
 protected:
   void DoDispose ();

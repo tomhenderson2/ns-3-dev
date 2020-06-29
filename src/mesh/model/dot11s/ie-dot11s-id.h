@@ -59,7 +59,7 @@ public:
    * Peek the IeMeshId as a string value
    * \returns the mesh ID as a string
    */
-  char *PeekString (void) const;
+  char * PeekString (void) const;
 
   // Inherited from WifiInformationElement
   virtual WifiInformationElementId ElementId () const;
@@ -84,7 +84,7 @@ private:
 std::ostream &operator << (std::ostream &os, const IeMeshId &meshId);
 
 ATTRIBUTE_HELPER_HEADER (IeMeshId);
-  
+
 } // namespace dot11s
 } // namespace ns3
 #endif /* MESH_ID_H */

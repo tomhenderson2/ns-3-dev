@@ -86,7 +86,6 @@ public:
    */
   EnergySourceContainer InstallAll (void) const;
 
-
 private:
   /**
    * \param node Pointer to node where the energy source is to be installed.
@@ -149,7 +148,6 @@ public:
    */
   DeviceEnergyModelContainer Install (NetDeviceContainer deviceContainer,
                                       EnergySourceContainer sourceContainer) const;
-
 
 private:
   /**

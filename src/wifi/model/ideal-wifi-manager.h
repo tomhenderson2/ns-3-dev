@@ -56,7 +56,6 @@ public:
 
   void SetupPhy (const Ptr<WifiPhy> phy);
 
-
 private:
   //overridden from base class
   void DoInitialize (void);

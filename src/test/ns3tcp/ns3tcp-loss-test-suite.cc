@@ -71,8 +71,7 @@ public:
   Ns3TcpLossTestCase ();
   Ns3TcpLossTestCase (std::string tcpModel, uint32_t testCase);
   virtual ~Ns3TcpLossTestCase ()
-  {
-  }
+  {}
 
 private:
   virtual void DoSetup (void);
@@ -110,8 +109,7 @@ Ns3TcpLossTestCase::Ns3TcpLossTestCase ()
     m_writeLogging (WRITE_LOGGING),
     m_needToClose (true),
     m_tcpModel ("ns3::TcpWestwood")
-{
-}
+{}
 
 Ns3TcpLossTestCase::Ns3TcpLossTestCase (std::string tcpModel, uint32_t testCase)
   : TestCase ("Check the behaviour of TCP upon packet losses"),
@@ -123,8 +121,7 @@ Ns3TcpLossTestCase::Ns3TcpLossTestCase (std::string tcpModel, uint32_t testCase)
     m_writeLogging (WRITE_LOGGING),
     m_needToClose (true),
     m_tcpModel (tcpModel)
-{
-}
+{}
 
 void
 Ns3TcpLossTestCase::DoSetup (void)
@@ -408,31 +405,31 @@ Ns3TcpLossTestCase::DoRun (void)
   std::list<uint32_t> sampleList;
   switch (m_testCase)
     {
-    case 0:
-      break;
-    case 1:
-      // Force a loss for 15th data packet. TCP cwnd will be at 14 segments
-      // (14000 bytes) when duplicate acknowledgments start to come.
-      sampleList.push_back (16);
-      break;
-    case 2:
-      sampleList.push_back (16);
-      sampleList.push_back (17);
-      break;
-    case 3:
-      sampleList.push_back (16);
-      sampleList.push_back (17);
-      sampleList.push_back (18);
-      break;
-    case 4:
-      sampleList.push_back (16);
-      sampleList.push_back (17);
-      sampleList.push_back (18);
-      sampleList.push_back (19);
-      break;
-    default:
-      NS_FATAL_ERROR ("Program fatal error: loss value " << m_testCase << " not supported.");
-      break;
+      case 0:
+        break;
+      case 1:
+        // Force a loss for 15th data packet. TCP cwnd will be at 14 segments
+        // (14000 bytes) when duplicate acknowledgments start to come.
+        sampleList.push_back (16);
+        break;
+      case 2:
+        sampleList.push_back (16);
+        sampleList.push_back (17);
+        break;
+      case 3:
+        sampleList.push_back (16);
+        sampleList.push_back (17);
+        sampleList.push_back (18);
+        break;
+      case 4:
+        sampleList.push_back (16);
+        sampleList.push_back (17);
+        sampleList.push_back (18);
+        sampleList.push_back (19);
+        break;
+      default:
+        NS_FATAL_ERROR ("Program fatal error: loss value " << m_testCase << " not supported.");
+        break;
     }
 
   Ptr<ReceiveListErrorModel> pem = CreateObject<ReceiveListErrorModel> ();

@@ -66,15 +66,13 @@ WifiPhyTag::Print (std::ostream &os) const
 }
 
 WifiPhyTag::WifiPhyTag ()
-{
-}
+{}
 
 WifiPhyTag::WifiPhyTag (WifiPreamble preamble, WifiModulationClass modulation, uint8_t frameComplete)
   : m_preamble (preamble),
     m_modulation (modulation),
     m_frameComplete (frameComplete)
-{
-}
+{}
 
 WifiPreamble
 WifiPhyTag::GetPreambleType (void) const

@@ -37,7 +37,7 @@ class SimpleOfdmWimaxPhy;
 
 /**
  * \ingroup wimax
- * \brief SimpleOfdmWimaxChannel class 
+ * \brief SimpleOfdmWimaxChannel class
  */
 class SimpleOfdmWimaxChannel : public WimaxChannel
 {
@@ -53,13 +53,13 @@ public:
     LOG_DISTANCE_PROPAGATION,
     COST231_PROPAGATION
   };
-  
+
   /**
    * Register this type.
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   /**
    * \brief Creates a channel and sets the propagation model
    * \param propModel the propagation model to use
@@ -90,14 +90,14 @@ public:
    */
   void SetPropagationModel (PropModel propModel);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 private:

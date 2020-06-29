@@ -45,7 +45,7 @@ static uint16_t _codel_Newton_step (uint16_t rec_inv_sqrt, uint32_t count)
 
   val >>= 2; /* avoid overflow in following multiply */
   val = (val * invsqrt) >> (32 - 2 + 1);
-  return static_cast<uint16_t>(val >> REC_INV_SQRT_SHIFT_ns3);
+  return static_cast<uint16_t> (val >> REC_INV_SQRT_SHIFT_ns3);
 }
 
 static uint32_t _reciprocal_scale (uint32_t val, uint32_t ep_ro)
@@ -60,7 +60,8 @@ static uint32_t _reciprocal_scale (uint32_t val, uint32_t ep_ro)
  *
  * \brief Codel Queue Disc Test Item
  */
-class CodelQueueDiscTestItem : public QueueDiscItem {
+class CodelQueueDiscTestItem : public QueueDiscItem
+{
 public:
   /**
    * Constructor
@@ -72,7 +73,7 @@ public:
   CodelQueueDiscTestItem (Ptr<Packet> p, const Address & addr, bool ecnCapable);
   virtual ~CodelQueueDiscTestItem ();
   virtual void AddHeader (void);
-  virtual bool Mark(void);
+  virtual bool Mark (void);
 
 private:
   CodelQueueDiscTestItem ();
@@ -93,17 +94,14 @@ private:
 CodelQueueDiscTestItem::CodelQueueDiscTestItem (Ptr<Packet> p, const Address & addr, bool ecnCapable)
   : QueueDiscItem (p, addr, ecnCapable),
     m_ecnCapablePacket (ecnCapable)
-{
-}
+{}
 
 CodelQueueDiscTestItem::~CodelQueueDiscTestItem ()
-{
-}
+{}
 
 void
 CodelQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 CodelQueueDiscTestItem::Mark (void)
@@ -149,7 +147,7 @@ CoDelQueueDiscBasicEnqueueDequeue::DoRun (void)
 
   uint32_t pktSize = 1000;
   uint32_t modeSize = 0;
-  
+
   Address dest;
 
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("MinBytes", UintegerValue (pktSize)), true,
@@ -179,19 +177,19 @@ CoDelQueueDiscBasicEnqueueDequeue::DoRun (void)
   p5 = Create<Packet> (pktSize);
   p6 = Create<Packet> (pktSize);
 
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 0 * modeSize, "There should be no packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 0 * modeSize, "There should be no packets in queue");
   queue->Enqueue (Create<CodelQueueDiscTestItem> (p1, dest, false));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 1 * modeSize, "There should be one packet in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 1 * modeSize, "There should be one packet in queue");
   queue->Enqueue (Create<CodelQueueDiscTestItem> (p2, dest, false));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 2 * modeSize, "There should be two packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 2 * modeSize, "There should be two packets in queue");
   queue->Enqueue (Create<CodelQueueDiscTestItem> (p3, dest, false));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 3 * modeSize, "There should be three packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 3 * modeSize, "There should be three packets in queue");
   queue->Enqueue (Create<CodelQueueDiscTestItem> (p4, dest, false));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 4 * modeSize, "There should be four packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 4 * modeSize, "There should be four packets in queue");
   queue->Enqueue (Create<CodelQueueDiscTestItem> (p5, dest, false));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 5 * modeSize, "There should be five packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 5 * modeSize, "There should be five packets in queue");
   queue->Enqueue (Create<CodelQueueDiscTestItem> (p6, dest, false));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 6 * modeSize, "There should be six packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 6 * modeSize, "There should be six packets in queue");
 
   NS_TEST_EXPECT_MSG_EQ (queue->GetStats ().GetNDroppedPackets (CoDelQueueDisc::OVERLIMIT_DROP),
                          0, "There should be no packets being dropped due to full queue");
@@ -200,32 +198,32 @@ CoDelQueueDiscBasicEnqueueDequeue::DoRun (void)
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the first packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 5 * modeSize, "There should be five packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 5 * modeSize, "There should be five packets in queue");
   NS_TEST_EXPECT_MSG_EQ (item->GetPacket ()->GetUid (), p1->GetUid (), "was this the first packet ?");
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the second packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 4 * modeSize, "There should be four packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 4 * modeSize, "There should be four packets in queue");
   NS_TEST_EXPECT_MSG_EQ (item->GetPacket ()->GetUid (), p2->GetUid (), "Was this the second packet ?");
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the third packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 3 * modeSize, "There should be three packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 3 * modeSize, "There should be three packets in queue");
   NS_TEST_EXPECT_MSG_EQ (item->GetPacket ()->GetUid (), p3->GetUid (), "Was this the third packet ?");
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the forth packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 2 * modeSize, "There should be two packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 2 * modeSize, "There should be two packets in queue");
   NS_TEST_EXPECT_MSG_EQ (item->GetPacket ()->GetUid (), p4->GetUid (), "Was this the fourth packet ?");
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the fifth packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 1 * modeSize, "There should be one packet in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 1 * modeSize, "There should be one packet in queue");
   NS_TEST_EXPECT_MSG_EQ (item->GetPacket ()->GetUid (), p5->GetUid (), "Was this the fifth packet ?");
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the last packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 0 * modeSize, "There should be zero packet in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 0 * modeSize, "There should be zero packet in queue");
   NS_TEST_EXPECT_MSG_EQ (item->GetPacket ()->GetUid (), p6->GetUid (), "Was this the sixth packet ?");
 
   item = queue->Dequeue ();
@@ -304,7 +302,7 @@ CoDelQueueDiscBasicOverflow::DoRun (void)
   queue->Enqueue (Create<CodelQueueDiscTestItem> (p2, dest, false));
   queue->Enqueue (Create<CodelQueueDiscTestItem> (p3, dest, false));
 
-  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize().GetValue (), 500 * modeSize, "There should be 500 packets in queue");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), 500 * modeSize, "There should be 500 packets in queue");
   NS_TEST_EXPECT_MSG_EQ (queue->GetStats ().GetNDroppedPackets (CoDelQueueDisc::OVERLIMIT_DROP),
                          3, "There should be three packets being dropped due to full queue");
 }
@@ -334,8 +332,7 @@ public:
 
 CoDelQueueDiscNewtonStepTest::CoDelQueueDiscNewtonStepTest ()
   : TestCase ("NewtonStep arithmetic unit test")
-{
-}
+{}
 
 void
 CoDelQueueDiscNewtonStepTest::DoRun (void)
@@ -349,10 +346,10 @@ CoDelQueueDiscNewtonStepTest::DoRun (void)
     {
       for (uint32_t count = 1; count < 0xff; count *= 2)
         {
-           result = queue->NewtonStep (recInvSqrt, count);
-           // Test that ns-3 value is exactly the same as the Linux value
-           NS_TEST_ASSERT_MSG_EQ (_codel_Newton_step (recInvSqrt, count), result,
-                         "ns-3 NewtonStep() fails to match Linux equivalent");
+          result = queue->NewtonStep (recInvSqrt, count);
+          // Test that ns-3 value is exactly the same as the Linux value
+          NS_TEST_ASSERT_MSG_EQ (_codel_Newton_step (recInvSqrt, count), result,
+                                 "ns-3 NewtonStep() fails to match Linux equivalent");
         }
     }
 }
@@ -379,8 +376,7 @@ public:
 
 CoDelQueueDiscControlLawTest::CoDelQueueDiscControlLawTest ()
   : TestCase ("ControlLaw arithmetic unit test")
-{
-}
+{}
 
 // The following code borrowed from Linux codel.h,
 // except the addition of queue parameter
@@ -405,8 +401,8 @@ CoDelQueueDiscControlLawTest::DoRun (void)
       for (uint16_t recInvSqrt = 0xff; recInvSqrt > 0; recInvSqrt /= 2)
         {
           codelTimeVal = queue->Time2CoDel (timeVal);
-          uint32_t ns3Result = queue->ControlLaw (codelTimeVal, interval, recInvSqrt); 
-          uint32_t linuxResult = _codel_control_law (codelTimeVal, interval, recInvSqrt); 
+          uint32_t ns3Result = queue->ControlLaw (codelTimeVal, interval, recInvSqrt);
+          uint32_t linuxResult = _codel_control_law (codelTimeVal, interval, recInvSqrt);
           NS_TEST_EXPECT_MSG_EQ (ns3Result, linuxResult, "Linux result for ControlLaw should equal ns-3 result");
         }
     }
@@ -462,8 +458,8 @@ CoDelQueueDiscBasicDrop::CoDelQueueDiscBasicDrop (QueueSizeUnit mode)
 void
 CoDelQueueDiscBasicDrop::DropNextTracer (uint32_t oldVal, uint32_t newVal)
 {
-  NS_UNUSED(oldVal);
-  NS_UNUSED(newVal);
+  NS_UNUSED (oldVal);
+  NS_UNUSED (newVal);
   m_dropNextCount++;
 }
 
@@ -637,8 +633,8 @@ CoDelQueueDiscBasicMark::CoDelQueueDiscBasicMark (QueueSizeUnit mode)
 void
 CoDelQueueDiscBasicMark::DropNextTracer (uint32_t oldVal, uint32_t newVal)
 {
-  NS_UNUSED(oldVal);
-  NS_UNUSED(newVal);
+  NS_UNUSED (oldVal);
+  NS_UNUSED (newVal);
   m_dropNextCount++;
 }
 
@@ -671,7 +667,7 @@ CoDelQueueDiscBasicMark::DoRun (void)
                          true, "Verify that we can actually set the attribute MaxSize");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("UseEcn", BooleanValue (true)),
                          true, "Verify that we can actually set the attribute UseEcn");
-  
+
   queue->Initialize ();
 
   // Not-ECT traffic to induce packet drop
@@ -729,7 +725,7 @@ CoDelQueueDiscBasicMark::DoRun (void)
                          true, "Verify that we can actually set the attribute UseEcn");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("CeThreshold", TimeValue (MilliSeconds (2))),
                          true, "Verify that we can actually set the attribute CeThreshold");
-  
+
   queue->Initialize ();
 
   // First 3 packets in the queue are ecnCapable
@@ -838,10 +834,10 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "There should be 1 packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_ASSERT_MSG_EQ (currentTargetMarkCount, 0, "We are not in dropping state."
-                                        "Sojourn time has just gone above target from below."
-                                        "Hence, there should be no target exceeded marked packets");
+                                         "Sojourn time has just gone above target from below."
+                                         "Hence, there should be no target exceeded marked packets");
                   NS_TEST_ASSERT_MSG_EQ (currentCeThreshMarkCount, 0, "Marking due to CE threshold is disabled"
-                                        "Hence, there should not be any CE threshold exceeded marked packet");
+                                         "Hence, there should not be any CE threshold exceeded marked packet");
                 }
               else if (currentTime >= queue->GetInterval ())
                 {
@@ -850,8 +846,8 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   nPacketsBeforeFirstMark = initialQSize;
                   currentCeThreshMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "Sojourn time has been above target for at least interval."
-                                        "We enter the dropping state and perform initial packet marking"
-                                        "So there should be only 1 more packet dequeued.");
+                                         "We enter the dropping state and perform initial packet marking"
+                                         "So there should be only 1 more packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentTargetMarkCount, 1, "There should be 1 target exceeded marked packet");
                   NS_TEST_ASSERT_MSG_EQ (currentCeThreshMarkCount, 0, "There should not be any CE threshold exceeded marked packet");
@@ -865,9 +861,9 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   currentTargetMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK);
                   currentCeThreshMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "We are in dropping state."
-                                        "Sojourn is still above target."
-                                        "However, it's not time for next target exceeded mark."
-                                        "So there should be only 1 more packet dequeued");
+                                         "Sojourn is still above target."
+                                         "However, it's not time for next target exceeded mark."
+                                         "So there should be only 1 more packet dequeued");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentTargetMarkCount, 1, "There should still be only 1 target exceeded marked packet from the last dequeue");
                   NS_TEST_ASSERT_MSG_EQ (currentCeThreshMarkCount, 0, "There should not be any CE threshold exceeded marked packet");
@@ -878,12 +874,12 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   currentTargetMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK);
                   currentCeThreshMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "We are in dropping state."
-                                        "It's time for packet to be marked"
-                                        "So there should be only 1 more packet dequeued");
+                                         "It's time for packet to be marked"
+                                         "So there should be only 1 more packet dequeued");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentTargetMarkCount, 2, "There should 2 target exceeded marked packet");
                   NS_TEST_EXPECT_MSG_EQ (nPacketsBeforeFirstDrop, nPacketsBeforeFirstMark, "Number of packets in the queue before drop should be equal"
-                                        "to number of packets in the queue before first mark as the behavior untill packet N should be the same.");
+                                         "to number of packets in the queue before first mark as the behavior untill packet N should be the same.");
                   NS_TEST_ASSERT_MSG_EQ (currentCeThreshMarkCount, 0, "There should not be any CE threshold exceeded marked packet");
                 }
             }
@@ -900,10 +896,10 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "There should be 1 packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_ASSERT_MSG_EQ (currentTargetMarkCount, 0, "We are not in dropping state."
-                                        "Sojourn time has just gone above target from below."
-                                        "Hence, there should be no target exceeded marked packets");
+                                         "Sojourn time has just gone above target from below."
+                                         "Hence, there should be no target exceeded marked packets");
                   NS_TEST_ASSERT_MSG_EQ (currentCeThreshMarkCount, 1, "Sojourn time has gone above CE threshold."
-                                        "Hence, there should be 1 CE threshold exceeded marked packet");
+                                         "Hence, there should be 1 CE threshold exceeded marked packet");
                 }
               else if (currentTime >= queue->GetInterval ())
                 {
@@ -911,8 +907,8 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   currentTargetMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK);
                   currentCeThreshMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "Sojourn time has been above target for at least interval."
-                                        "We enter the dropping state and perform initial packet marking"
-                                        "So there should be only 1 more packet dequeued.");
+                                         "We enter the dropping state and perform initial packet marking"
+                                         "So there should be only 1 more packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentTargetMarkCount, 1, "There should be 1 target exceeded marked packet");
                   NS_TEST_EXPECT_MSG_EQ (currentCeThreshMarkCount, 2, "There should be 2 CE threshold exceeded marked packets");
@@ -926,9 +922,9 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   currentTargetMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK);
                   currentCeThreshMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "We are in dropping state."
-                                        "Sojourn is still above target."
-                                        "However, it's not time for next target exceeded mark."
-                                        "So there should be only 1 more packet dequeued");
+                                         "Sojourn is still above target."
+                                         "However, it's not time for next target exceeded mark."
+                                         "So there should be only 1 more packet dequeued");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentTargetMarkCount, 1, "There should still be only 1 target exceeded marked packet from the last dequeue");
                   NS_TEST_EXPECT_MSG_EQ (currentCeThreshMarkCount, 3, "There should be 3 CE threshold exceeded marked packets");
@@ -939,8 +935,8 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   currentTargetMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK);
                   currentCeThreshMarkCount = queue->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - (m_dropNextCount + 1) * modeSize, "We are in dropping state."
-                                        "It's time for packet to be dropped as packets are not ecnCapable"
-                                        "The number of packets dequeued equals to the number of times m_dropNext is updated plus initial dequeue");
+                                         "It's time for packet to be dropped as packets are not ecnCapable"
+                                         "The number of packets dequeued equals to the number of times m_dropNext is updated plus initial dequeue");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, m_dropNextCount, "The number of drops equals to the number of times m_dropNext is updated");
                   NS_TEST_EXPECT_MSG_EQ (currentTargetMarkCount, 1, "There should still be only 1 target exceeded marked packet");
                   NS_TEST_EXPECT_MSG_EQ (currentCeThreshMarkCount, 3, "There should still be 3 CE threshold exceeded marked packet as packets are not ecnCapable");
@@ -958,7 +954,7 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "There should be 1 packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_ASSERT_MSG_EQ (currentCeThreshMarkCount, 0, "Sojourn time has not gone above CE threshold."
-                                        "Hence, there should not be any CE threshold exceeded marked packet");
+                                         "Hence, there should not be any CE threshold exceeded marked packet");
                 }
               else
                 {
@@ -967,11 +963,11 @@ CoDelQueueDiscBasicMark::Dequeue (Ptr<CoDelQueueDisc> queue, uint32_t modeSize, 
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "There should be only 1 more packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentCeThreshMarkCount, 1, "Sojourn time has gone above CE threshold."
-                                        "There should be 1 CE threshold exceeded marked packet");
+                                         "There should be 1 CE threshold exceeded marked packet");
                 }
             }
           else if (initialCeThreshMarkCount > 0 && currentTime < queue->GetInterval ())
-            { 
+            {
               if (initialCeThreshMarkCount < 2)
                 {
                   currentDropCount = queue->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP);

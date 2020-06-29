@@ -82,7 +82,7 @@ std::list<SentBuffer> GrantedTimeWindowMpiInterface::m_pendingTx;
 MPI_Request* GrantedTimeWindowMpiInterface::m_requests;
 char**       GrantedTimeWindowMpiInterface::m_pRxBuffers;
 
-TypeId 
+TypeId
 GrantedTimeWindowMpiInterface::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GrantedTimeWindowMpiInterface")
@@ -155,7 +155,7 @@ GrantedTimeWindowMpiInterface::IsEnabled ()
 void
 GrantedTimeWindowMpiInterface::Enable (int* pargc, char*** pargv)
 {
-  NS_LOG_FUNCTION (this << pargc << pargv); 
+  NS_LOG_FUNCTION (this << pargc << pargv);
 
   // Initialize the MPI interface
   MPI_Init (pargc, pargv);
@@ -208,7 +208,7 @@ GrantedTimeWindowMpiInterface::SendPacket (Ptr<Packet> p, const Time& rxTime, ui
 
 void
 GrantedTimeWindowMpiInterface::ReceiveMessages ()
-{ 
+{
   NS_LOG_FUNCTION_NOARGS ();
 
   // Poll the non-block reads to see if data arrived

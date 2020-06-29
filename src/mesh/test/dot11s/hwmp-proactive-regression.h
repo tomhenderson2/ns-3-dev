@@ -60,7 +60,7 @@ class HwmpProactiveRegressionTest : public TestCase
 {
 public:
   HwmpProactiveRegressionTest ();
-  virtual ~HwmpProactiveRegressionTest();
+  virtual ~HwmpProactiveRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function

@@ -80,9 +80,8 @@ public:
    *
    * \param [in] burst The PacketBurst
    */
-  typedef void (* TracedCallback)(Ptr<const PacketBurst> burst);
+  typedef void (*TracedCallback)(Ptr<const PacketBurst> burst);
 
-  
 private:
   void DoDispose (void);
   std::list<Ptr<Packet> > m_packets; //!< the list of packets in the burst

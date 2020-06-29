@@ -48,14 +48,13 @@ Room::Room (uint32_t xx, uint32_t yy, uint32_t zz)
   : x (xx),
     y (yy),
     z (zz)
-{
-}
+{}
 
 bool
 operator < (const Room& a, const Room& b)
 {
-  return ( (a.x < b.x) 
-           || ( (a.x == b.x) && (a.y < b.y) ) 
+  return ( (a.x < b.x)
+           || ( (a.x == b.x) && (a.y < b.y) )
            || ( (a.x == b.x) && (a.y == b.y) && (a.z < b.z) ));
 }
 
@@ -74,15 +73,14 @@ private:
 
 RandomRoomPositionAllocatorTestCase::RandomRoomPositionAllocatorTestCase ()
   : TestCase ("RandomRoom, 12 rooms, 24 nodes")
-{
-}
+{}
 
 void
 RandomRoomPositionAllocatorTestCase::DoRun ()
 {
   NS_LOG_FUNCTION (this);
 
- 
+
 
   NS_LOG_LOGIC ("create building");
   Ptr<Building> b = CreateObject<Building> ();
@@ -154,15 +152,14 @@ private:
 
 SameRoomPositionAllocatorTestCase::SameRoomPositionAllocatorTestCase ()
   : TestCase ("SameRoom 48 nodes")
-{
-}
+{}
 
 void
 SameRoomPositionAllocatorTestCase::DoRun ()
 {
   NS_LOG_FUNCTION (this);
 
- 
+
 
   NS_LOG_LOGIC ("create building");
   Ptr<Building> b = CreateObject<Building> ();

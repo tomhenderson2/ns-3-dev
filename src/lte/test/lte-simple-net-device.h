@@ -33,8 +33,8 @@ namespace ns3 {
 
 /**
  * \ingroup lte
- * The LteSimpleNetDevice class implements the LTE simple net device. 
- * This class is used to provide a limited LteNetDevice functionalities that 
+ * The LteSimpleNetDevice class implements the LTE simple net device.
+ * This class is used to provide a limited LteNetDevice functionalities that
  * are necessary for testing purposes.
  */
 class LteSimpleNetDevice : public SimpleNetDevice
@@ -61,7 +61,6 @@ public:
 
   // inherited from NetDevice
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-
 
 protected:
   // inherited from Object

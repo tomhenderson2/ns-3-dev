@@ -115,9 +115,9 @@ public:
    * \param ppduDurationLimit the limit on the PPDU duration
    * \return the resulting A-MPDU, if aggregation is possible.
    */
-  std::vector<Ptr<WifiMacQueueItem>> GetNextAmpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                                   WifiTxVector txVector,
-                                                   Time ppduDurationLimit = Time::Min ()) const;
+  std::vector<Ptr<WifiMacQueueItem> > GetNextAmpdu (Ptr<const WifiMacQueueItem> mpdu,
+                                                    WifiTxVector txVector,
+                                                    Time ppduDurationLimit = Time::Min ()) const;
 
   /**
    * Set the map of EDCA queues.

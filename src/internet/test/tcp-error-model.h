@@ -65,7 +65,6 @@ protected:
   virtual bool ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHeader,
                            uint32_t packetSize) = 0;
 
-
 private:
   virtual bool DoCorrupt (Ptr<Packet> p);
   Callback<void, const Ipv4Header&, const TcpHeader&, Ptr<const Packet> > m_dropCallback; //!< Drop callback.
@@ -99,7 +98,7 @@ public:
    */
   void AddSeqToKill (const SequenceNumber32 &seq)
   {
-    m_seqToKill.insert(m_seqToKill.end(), seq);
+    m_seqToKill.insert (m_seqToKill.end (), seq);
   }
 
 protected:

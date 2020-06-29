@@ -94,7 +94,7 @@ public:
    * \return the LTE UE NAS
    */
   Ptr<EpcUeNas> GetNas (void) const;
-  
+
   /**
    * \brief Get the componentn carrier manager.
    * \return the LTE UE component carrier manager
@@ -166,12 +166,9 @@ public:
    */
   std::map< uint8_t, Ptr<ComponentCarrierUe> >  GetCcMap (void);
 
-
-
 protected:
   // inherited from Object
   virtual void DoInitialize (void);
-
 
 private:
   bool m_isConstructed; ///< is constructed?

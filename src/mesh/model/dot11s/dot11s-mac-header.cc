@@ -37,14 +37,16 @@ MeshHeader::GetTypeId ()
     .AddConstructor<MeshHeader> ();
   return tid;
 }
-MeshHeader::MeshHeader () :
-  m_meshFlags (0), m_meshTtl (0), m_meshSeqno (0), m_addr4 (Mac48Address ()), m_addr5 (Mac48Address ()),
-  m_addr6 (Mac48Address ())
-{
-}
+MeshHeader::MeshHeader ()
+  : m_meshFlags (0),
+    m_meshTtl (0),
+    m_meshSeqno (0),
+    m_addr4 (Mac48Address ()),
+    m_addr5 (Mac48Address ()),
+    m_addr6 (Mac48Address ())
+{}
 MeshHeader::~MeshHeader ()
-{
-}
+{}
 TypeId
 MeshHeader::GetInstanceTypeId () const
 {
@@ -164,8 +166,8 @@ MeshHeader::Deserialize (Buffer::Iterator start)
 void
 MeshHeader::Print (std::ostream &os) const
 {
-  os << "flags=" << (uint16_t) m_meshFlags << ", ttl=" << (uint16_t) m_meshTtl 
-     << ", seqno=" << m_meshSeqno << ", addr4=" << m_addr4 
+  os << "flags=" << (uint16_t) m_meshFlags << ", ttl=" << (uint16_t) m_meshTtl
+     << ", seqno=" << m_meshSeqno << ", addr4=" << m_addr4
      << ", addr5=" << m_addr5 << ", addr6=" << m_addr6;
 }
 bool

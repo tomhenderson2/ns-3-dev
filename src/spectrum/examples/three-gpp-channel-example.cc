@@ -70,9 +70,9 @@ DoBeamforming (Ptr<NetDevice> thisDevice, Ptr<ThreeGppAntennaArrayModel> thisAnt
 
   double hAngleRadian = fmod (completeAngle.phi, 2.0 * M_PI); // the azimuth angle
   if (hAngleRadian < 0)
-  {
-    hAngleRadian += 2.0 * M_PI;     
-  } 
+    {
+      hAngleRadian += 2.0 * M_PI;
+    }
   double vAngleRadian = completeAngle.theta; // the elevation angle
 
   // retrieve the number of antenna elements
@@ -109,17 +109,17 @@ ComputeSnr (Ptr<MobilityModel> txMob, Ptr<MobilityModel> rxMob, double txPow, do
   // 100 RBs corresponds to 18 MHz (1 RB = 180 kHz)
   // EARFCN 100 corresponds to 2125.00 MHz
   std::vector<int> activeRbs0 (100);
-  for (int i = 0; i < 100 ; i++)
-  {
-    activeRbs0[i] = i;
-  }
+  for (int i = 0; i < 100; i++)
+    {
+      activeRbs0[i] = i;
+    }
   Ptr<SpectrumValue> txPsd = LteSpectrumValueHelper::CreateTxPowerSpectralDensity (2100, 100, txPow, activeRbs0);
   Ptr<SpectrumValue> rxPsd = txPsd->Copy ();
-  NS_LOG_DEBUG ("Average tx power " << 10*log10(Sum (*txPsd) * 180e3) << " dB");
+  NS_LOG_DEBUG ("Average tx power " << 10 * log10 (Sum (*txPsd) * 180e3) << " dB");
 
   // create the noise PSD
   Ptr<SpectrumValue> noisePsd = LteSpectrumValueHelper::CreateNoisePowerSpectralDensity (2100, 100, noiseFigure);
-  NS_LOG_DEBUG ("Average noise power " << 10*log10 (Sum (*noisePsd) * 180e3) << " dB");
+  NS_LOG_DEBUG ("Average noise power " << 10 * log10 (Sum (*noisePsd) * 180e3) << " dB");
 
   // apply the pathloss
   double propagationGainDb = m_propagationLossModel->CalcRxPower (0, txMob, rxMob);
@@ -129,7 +129,7 @@ ComputeSnr (Ptr<MobilityModel> txMob, Ptr<MobilityModel> rxMob, double txPow, do
 
   // apply the fast fading and the beamforming gain
   rxPsd = m_spectrumLossModel->CalcRxPowerSpectralDensity (rxPsd, txMob, rxMob);
-  NS_LOG_DEBUG ("Average rx power " << 10*log10 (Sum (*rxPsd) * 180e3) << " dB");
+  NS_LOG_DEBUG ("Average rx power " << 10 * log10 (Sum (*rxPsd) * 180e3) << " dB");
 
   // compute the SNR
   NS_LOG_DEBUG ("Average SNR " << 10 * log10 (Sum (*rxPsd) / Sum (*noisePsd)) << " dB");
@@ -152,44 +152,44 @@ main (int argc, char *argv[])
   uint32_t timeRes = 10; // time resolution in milliseconds
   std::string scenario = "UMa"; // 3GPP propagation scenario
 
-  Config::SetDefault ("ns3::ThreeGppChannelModel::UpdatePeriod", TimeValue(MilliSeconds (1))); // update the channel at each iteration
-  Config::SetDefault ("ns3::ThreeGppChannelConditionModel::UpdatePeriod", TimeValue(MilliSeconds (0.0))); // do not update the channel condition
+  Config::SetDefault ("ns3::ThreeGppChannelModel::UpdatePeriod", TimeValue (MilliSeconds (1))); // update the channel at each iteration
+  Config::SetDefault ("ns3::ThreeGppChannelConditionModel::UpdatePeriod", TimeValue (MilliSeconds (0.0))); // do not update the channel condition
 
-  RngSeedManager::SetSeed(1);
-  RngSeedManager::SetRun(1);
+  RngSeedManager::SetSeed (1);
+  RngSeedManager::SetRun (1);
 
   // create and configure the factories for the channel condition and propagation loss models
   ObjectFactory propagationLossModelFactory;
   ObjectFactory channelConditionModelFactory;
   if (scenario == "RMa")
-  {
-    propagationLossModelFactory.SetTypeId (ThreeGppRmaPropagationLossModel::GetTypeId ());
-    channelConditionModelFactory.SetTypeId (ThreeGppRmaChannelConditionModel::GetTypeId ());
-  }
+    {
+      propagationLossModelFactory.SetTypeId (ThreeGppRmaPropagationLossModel::GetTypeId ());
+      channelConditionModelFactory.SetTypeId (ThreeGppRmaChannelConditionModel::GetTypeId ());
+    }
   else if (scenario == "UMa")
-  {
-    propagationLossModelFactory.SetTypeId (ThreeGppUmaPropagationLossModel::GetTypeId ());
-    channelConditionModelFactory.SetTypeId (ThreeGppUmaChannelConditionModel::GetTypeId ());
-  }
+    {
+      propagationLossModelFactory.SetTypeId (ThreeGppUmaPropagationLossModel::GetTypeId ());
+      channelConditionModelFactory.SetTypeId (ThreeGppUmaChannelConditionModel::GetTypeId ());
+    }
   else if (scenario == "UMi-StreetCanyon")
-  {
-    propagationLossModelFactory.SetTypeId (ThreeGppUmiStreetCanyonPropagationLossModel::GetTypeId ());
-    channelConditionModelFactory.SetTypeId (ThreeGppUmiStreetCanyonChannelConditionModel::GetTypeId ());
-  }
+    {
+      propagationLossModelFactory.SetTypeId (ThreeGppUmiStreetCanyonPropagationLossModel::GetTypeId ());
+      channelConditionModelFactory.SetTypeId (ThreeGppUmiStreetCanyonChannelConditionModel::GetTypeId ());
+    }
   else if (scenario == "InH-OfficeOpen")
-  {
-    propagationLossModelFactory.SetTypeId (ThreeGppIndoorOfficePropagationLossModel::GetTypeId ());
-    channelConditionModelFactory.SetTypeId (ThreeGppIndoorOpenOfficeChannelConditionModel::GetTypeId ());
-  }
+    {
+      propagationLossModelFactory.SetTypeId (ThreeGppIndoorOfficePropagationLossModel::GetTypeId ());
+      channelConditionModelFactory.SetTypeId (ThreeGppIndoorOpenOfficeChannelConditionModel::GetTypeId ());
+    }
   else if (scenario == "InH-OfficeMixed")
-  {
-    propagationLossModelFactory.SetTypeId (ThreeGppIndoorOfficePropagationLossModel::GetTypeId ());
-    channelConditionModelFactory.SetTypeId (ThreeGppIndoorMixedOfficeChannelConditionModel::GetTypeId ());
-  }
+    {
+      propagationLossModelFactory.SetTypeId (ThreeGppIndoorOfficePropagationLossModel::GetTypeId ());
+      channelConditionModelFactory.SetTypeId (ThreeGppIndoorMixedOfficeChannelConditionModel::GetTypeId ());
+    }
   else
-  {
-    NS_FATAL_ERROR ("Unknown scenario");
-  }
+    {
+      NS_FATAL_ERROR ("Unknown scenario");
+    }
 
   // create the propagation loss model
   m_propagationLossModel = propagationLossModelFactory.Create<ThreeGppPropagationLossModel> ();
@@ -244,9 +244,9 @@ main (int argc, char *argv[])
   DoBeamforming (rxDev, rxAntenna, txDev);
 
   for (int i = 0; i < floor (simTime / timeRes); i++)
-  {
-    Simulator::Schedule (MilliSeconds (timeRes*i), &ComputeSnr, txMob, rxMob, txPow, noiseFigure);
-  }
+    {
+      Simulator::Schedule (MilliSeconds (timeRes * i), &ComputeSnr, txMob, rxMob, txPow, noiseFigure);
+    }
 
   Simulator::Run ();
   Simulator::Destroy ();

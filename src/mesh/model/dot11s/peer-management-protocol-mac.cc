@@ -42,8 +42,7 @@ PeerManagementProtocolMac::PeerManagementProtocolMac (uint32_t interface,
 }
 
 PeerManagementProtocolMac::~PeerManagementProtocolMac ()
-{
-}
+{}
 
 void
 PeerManagementProtocolMac::SetParent (Ptr<MeshWifiInterfaceMac> parent)
@@ -75,7 +74,7 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
       MgtBeaconHeader beacon_hdr;
       packet->RemoveHeader (beacon_hdr);
       MeshInformationElementVector elements;
-      // To determine header size here, we can rely on the knowledge that 
+      // To determine header size here, we can rely on the knowledge that
       // this is the last header to remove.
       packet->RemoveHeader (elements, packet->GetSize ());
       Ptr<IeBeaconTiming> beaconTiming = DynamicCast<IeBeaconTiming> (elements.FindFirst (IE_BEACON_TIMING));
@@ -176,10 +175,10 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
         }
       Ptr<IePeerManagement> peerElement;
       MeshInformationElementVector elements;
-      // To determine header size here, we can rely on the knowledge that 
+      // To determine header size here, we can rely on the knowledge that
       // this is the last header to remove.
       packet->RemoveHeader (elements, packet->GetSize ());
-      peerElement = DynamicCast<IePeerManagement>(elements.FindFirst (IE_MESH_PEERING_MANAGEMENT));
+      peerElement = DynamicCast<IePeerManagement> (elements.FindFirst (IE_MESH_PEERING_MANAGEMENT));
 
       NS_ASSERT (peerElement != 0);
       //Check that frame subtype corresponds to peer link subtype
@@ -191,12 +190,12 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
       if (peerElement->SubtypeIsConfirm ())
         {
           m_stats.rxConfirm++;
-          NS_ASSERT (actionValue.selfProtectedAction == WifiActionHeader::PEER_LINK_CONFIRM); 
+          NS_ASSERT (actionValue.selfProtectedAction == WifiActionHeader::PEER_LINK_CONFIRM);
         }
       if (peerElement->SubtypeIsClose ())
         {
           m_stats.rxClose++;
-          NS_ASSERT (actionValue.selfProtectedAction == WifiActionHeader::PEER_LINK_CLOSE); 
+          NS_ASSERT (actionValue.selfProtectedAction == WifiActionHeader::PEER_LINK_CLOSE);
         }
       //Deliver Peer link management frame to protocol:
       m_protocol->ReceivePeerLinkFrame (m_ifIndex, peerAddress, peerMpAddress, aid, *peerElement, config);
@@ -214,7 +213,7 @@ PeerManagementProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHead
     {
       WifiActionHeader actionHdr;
       packet->PeekHeader (actionHdr);
-      if (actionHdr.GetCategory () == WifiActionHeader::SELF_PROTECTED) 
+      if (actionHdr.GetCategory () == WifiActionHeader::SELF_PROTECTED)
         {
           return true;
         }
@@ -273,7 +272,7 @@ PeerManagementProtocolMac::SendPeerLinkManagementFrame (Mac48Address peerAddress
       m_stats.txOpen++;
       WifiActionHeader::ActionValue action;
       action.selfProtectedAction = WifiActionHeader::PEER_LINK_OPEN;
-      actionHdr.SetAction (WifiActionHeader::SELF_PROTECTED, action); 
+      actionHdr.SetAction (WifiActionHeader::SELF_PROTECTED, action);
       plinkOpen.SetPlinkOpenStart (fields);
       packet->AddHeader (plinkOpen);
       packet->AddHeader (actionHdr);
@@ -288,9 +287,9 @@ PeerManagementProtocolMac::SendPeerLinkManagementFrame (Mac48Address peerAddress
       WifiActionHeader actionHdr;
       m_stats.txConfirm++;
       WifiActionHeader::ActionValue action;
-      action.selfProtectedAction = WifiActionHeader::PEER_LINK_CONFIRM; 
+      action.selfProtectedAction = WifiActionHeader::PEER_LINK_CONFIRM;
       fields.aid = aid;
-      actionHdr.SetAction (WifiActionHeader::SELF_PROTECTED, action); 
+      actionHdr.SetAction (WifiActionHeader::SELF_PROTECTED, action);
       plinkConfirm.SetPlinkConfirmStart (fields);
       packet->AddHeader (plinkConfirm);
       packet->AddHeader (actionHdr);
@@ -303,8 +302,8 @@ PeerManagementProtocolMac::SendPeerLinkManagementFrame (Mac48Address peerAddress
       WifiActionHeader actionHdr;
       m_stats.txClose++;
       WifiActionHeader::ActionValue action;
-      action.selfProtectedAction = WifiActionHeader::PEER_LINK_CLOSE; 
-      actionHdr.SetAction (WifiActionHeader::SELF_PROTECTED, action); 
+      action.selfProtectedAction = WifiActionHeader::PEER_LINK_CLOSE;
+      actionHdr.SetAction (WifiActionHeader::SELF_PROTECTED, action);
       plinkClose.SetPlinkCloseStart (fields);
       packet->AddHeader (plinkClose);
       packet->AddHeader (actionHdr);
@@ -344,11 +343,21 @@ PeerManagementProtocolMac::SetBeaconShift (Time shift)
     }
   m_parent->ShiftTbtt (shift);
 }
-PeerManagementProtocolMac::Statistics::Statistics () :
-  txOpen (0), txConfirm (0), txClose (0), rxOpen (0), rxConfirm (0), rxClose (0), dropped (0), brokenMgt (0),
-  txMgt (0), txMgtBytes (0), rxMgt (0), rxMgtBytes (0), beaconShift (0)
-{
-}
+PeerManagementProtocolMac::Statistics::Statistics ()
+  : txOpen (0),
+    txConfirm (0),
+    txClose (0),
+    rxOpen (0),
+    rxConfirm (0),
+    rxClose (0),
+    dropped (0),
+    brokenMgt (0),
+    txMgt (0),
+    txMgtBytes (0),
+    rxMgt (0),
+    rxMgtBytes (0),
+    beaconShift (0)
+{}
 void
 PeerManagementProtocolMac::Statistics::Print (std::ostream & os) const
 {
@@ -387,7 +396,7 @@ PeerManagementProtocolMac::GetLinkMetric (Mac48Address peerAddress)
 }
 int64_t
 PeerManagementProtocolMac::AssignStreams (int64_t stream)
-{ 
+{
   return m_protocol->AssignStreams (stream);
 }
 

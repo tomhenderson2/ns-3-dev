@@ -76,11 +76,9 @@ public:
 };
 DsrFsHeaderTest::DsrFsHeaderTest ()
   : TestCase ("DSR Fixed size Header")
-{
-}
+{}
 DsrFsHeaderTest::~DsrFsHeaderTest ()
-{
-}
+{}
 void
 DsrFsHeaderTest::DoRun ()
 {
@@ -114,11 +112,9 @@ public:
 };
 DsrRreqHeaderTest::DsrRreqHeaderTest ()
   : TestCase ("DSR RREQ")
-{
-}
+{}
 DsrRreqHeaderTest::~DsrRreqHeaderTest ()
-{
-}
+{}
 void
 DsrRreqHeaderTest::DoRun ()
 {
@@ -165,11 +161,9 @@ public:
 };
 DsrRrepHeaderTest::DsrRrepHeaderTest ()
   : TestCase ("DSR RREP")
-{
-}
+{}
 DsrRrepHeaderTest::~DsrRrepHeaderTest ()
-{
-}
+{}
 void
 DsrRrepHeaderTest::DoRun ()
 {
@@ -212,11 +206,9 @@ public:
 };
 DsrSRHeaderTest::DsrSRHeaderTest ()
   : TestCase ("DSR Source Route")
-{
-}
+{}
 DsrSRHeaderTest::~DsrSRHeaderTest ()
-{
-}
+{}
 void
 DsrSRHeaderTest::DoRun ()
 {
@@ -263,11 +255,9 @@ public:
 };
 DsrRerrHeaderTest::DsrRerrHeaderTest ()
   : TestCase ("DSR RERR")
-{
-}
+{}
 DsrRerrHeaderTest::~DsrRerrHeaderTest ()
-{
-}
+{}
 void
 DsrRerrHeaderTest::DoRun ()
 {
@@ -308,11 +298,9 @@ public:
 };
 DsrAckReqHeaderTest::DsrAckReqHeaderTest ()
   : TestCase ("DSR Ack Req")
-{
-}
+{}
 DsrAckReqHeaderTest::~DsrAckReqHeaderTest ()
-{
-}
+{}
 void
 DsrAckReqHeaderTest::DoRun ()
 {
@@ -350,11 +338,9 @@ public:
 };
 DsrAckHeaderTest::DsrAckHeaderTest ()
   : TestCase ("DSR ACK")
-{
-}
+{}
 DsrAckHeaderTest::~DsrAckHeaderTest ()
-{
-}
+{}
 void
 DsrAckHeaderTest::DoRun ()
 {
@@ -396,11 +382,9 @@ public:
 };
 DsrCacheEntryTest::DsrCacheEntryTest ()
   : TestCase ("DSR ACK")
-{
-}
+{}
 DsrCacheEntryTest::~DsrCacheEntryTest ()
-{
-}
+{}
 void
 DsrCacheEntryTest::DoRun ()
 {
@@ -462,11 +446,9 @@ public:
 DsrSendBuffTest::DsrSendBuffTest ()
   : TestCase ("DSR SendBuff"),
     q ()
-{
-}
+{}
 DsrSendBuffTest::~DsrSendBuffTest ()
-{
-}
+{}
 void
 DsrSendBuffTest::DoRun ()
 {
@@ -557,11 +539,9 @@ public:
 };
 DsrRreqTableTest::DsrRreqTableTest ()
   : TestCase ("DSR RreqTable")
-{
-}
+{}
 DsrRreqTableTest::~DsrRreqTableTest ()
-{
-}
+{}
 void
 DsrRreqTableTest::DoRun ()
 {

@@ -25,10 +25,11 @@ namespace dot11s {
 /*******************************************
  * IeBeaconTimingUnit
  *******************************************/
-IeBeaconTimingUnit::IeBeaconTimingUnit () :
-  m_aid (0), m_lastBeacon (0), m_beaconInterval (0)
-{
-}
+IeBeaconTimingUnit::IeBeaconTimingUnit ()
+  : m_aid (0),
+    m_lastBeacon (0),
+    m_beaconInterval (0)
+{}
 void
 IeBeaconTimingUnit::SetAid (uint8_t aid)
 {
@@ -67,10 +68,9 @@ IeBeaconTiming::ElementId () const
 {
   return IE_BEACON_TIMING;
 }
-IeBeaconTiming::IeBeaconTiming () :
-  m_numOfUnits (0)
-{
-}
+IeBeaconTiming::IeBeaconTiming ()
+  : m_numOfUnits (0)
+{}
 IeBeaconTiming::NeighboursTimingUnitsList
 IeBeaconTiming::GetNeighboursTimingElementsList ()
 {
@@ -163,13 +163,11 @@ IeBeaconTiming::DeserializeInformationField (Buffer::Iterator start, uint8_t len
     }
   return i.GetDistanceFrom (start);
 }
-;
 uint16_t
 IeBeaconTiming::TimestampToU16 (Time t)
 {
   return ((uint16_t)((t.GetMicroSeconds () >> 8) & 0xffff));
 }
-;
 
 uint16_t
 IeBeaconTiming::BeaconIntervalToU16 (Time t)
@@ -191,7 +189,7 @@ bool
 IeBeaconTiming::operator== (WifiInformationElement const & a) const
 {
   try {
-      IeBeaconTiming const & aa = dynamic_cast<IeBeaconTiming const &>(a);
+      IeBeaconTiming const & aa = dynamic_cast<IeBeaconTiming const &> (a);
 
       if (m_numOfUnits != aa.m_numOfUnits)
         {

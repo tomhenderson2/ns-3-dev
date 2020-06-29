@@ -25,12 +25,10 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (WifiMacTrailer);
 
 WifiMacTrailer::WifiMacTrailer ()
-{
-}
+{}
 
 WifiMacTrailer::~WifiMacTrailer ()
-{
-}
+{}
 
 TypeId
 WifiMacTrailer::GetTypeId (void)
@@ -51,8 +49,7 @@ WifiMacTrailer::GetInstanceTypeId (void) const
 
 void
 WifiMacTrailer::Print (std::ostream &os) const
-{
-}
+{}
 
 uint32_t
 WifiMacTrailer::GetSerializedSize (void) const

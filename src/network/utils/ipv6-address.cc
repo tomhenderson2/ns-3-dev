@@ -103,7 +103,7 @@ static uint32_t lookuphash (unsigned char* k, uint32_t length, uint32_t level)
       b += (k[4] + ((ub4)k[5] << 8) + ((ub4)k[6] << 16) + ((ub4)k[7] << 24));
       c += (k[8] + ((ub4)k[9] << 8) + ((ub4)k[10] << 16) + ((ub4)k[11] << 24));
       mix (a, b, c);
-      k += 12; 
+      k += 12;
       len -= 12;
     }
 
@@ -111,18 +111,29 @@ static uint32_t lookuphash (unsigned char* k, uint32_t length, uint32_t level)
   c += length;
   switch (len) /* all the case statements fall through */
     {
-    case 11: c += ((ub4)k[10] << 24);
-    case 10: c += ((ub4)k[9] << 16);
-    case 9: c += ((ub4)k[8] << 8);  /* the first byte of c is reserved for the length */
-    case 8: b += ((ub4)k[7] << 24);
-    case 7: b += ((ub4)k[6] << 16);
-    case 6: b += ((ub4)k[5] << 8);
-    case 5: b += k[4];
-    case 4: a += ((ub4)k[3] << 24);
-    case 3: a += ((ub4)k[2] << 16);
-    case 2: a += ((ub4)k[1] << 8);
-    case 1: a += k[0];
-      /* case 0: nothing left to add */
+      case 11:
+        c += ((ub4)k[10] << 24);
+      case 10:
+        c += ((ub4)k[9] << 16);
+      case 9:
+        c += ((ub4)k[8] << 8);      /* the first byte of c is reserved for the length */
+      case 8:
+        b += ((ub4)k[7] << 24);
+      case 7:
+        b += ((ub4)k[6] << 16);
+      case 6:
+        b += ((ub4)k[5] << 8);
+      case 5:
+        b += k[4];
+      case 4:
+        a += ((ub4)k[3] << 24);
+      case 3:
+        a += ((ub4)k[2] << 16);
+      case 2:
+        a += ((ub4)k[1] << 8);
+      case 1:
+        a += k[0];
+        /* case 0: nothing left to add */
     }
   mix (a, b, c);
 
@@ -206,7 +217,9 @@ static bool AsciiToIpv6Host (const char *address, uint8_t addr[16])
           if (!seen_xdigits)
             {
               if (colonp)
-                return (0);
+                {
+                  return (0);
+                }
               colonp = tp;
               continue;
             }
@@ -225,8 +238,9 @@ static bool AsciiToIpv6Host (const char *address, uint8_t addr[16])
 
       /* \todo Handle IPv4 mapped address (2001::192.168.0.1) */
 #if 0
-      if (ch == '.' && (endp - tp > 3 /* NS_INADDRSZ - 1 */)) &&
-          inet_pton4 (curtok, tp) > 0)
+      if (ch == '.' && (endp - tp > 3 /* NS_INADDRSZ - 1 */))
+        &&
+        inet_pton4 (curtok, tp) > 0)
         {
           tp += 4 /*NS_INADDRSZ*/;
           seen_xdigits = 0;
@@ -349,16 +363,18 @@ Ipv6Address Ipv6Address::Deserialize (const uint8_t buf[16])
   return ipv6;
 }
 
-Ipv6Address Ipv6Address::MakeIpv4MappedAddress(Ipv4Address addr)
+Ipv6Address Ipv6Address::MakeIpv4MappedAddress (Ipv4Address addr)
 {
   NS_LOG_FUNCTION (addr);
-  uint8_t buf[16] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                      0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00 };
+  uint8_t buf[16] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00
+  };
   addr.Serialize (&buf[12]);
   return (Ipv6Address (buf));
 }
 
-Ipv4Address Ipv6Address::GetIpv4MappedAddress() const
+Ipv4Address Ipv6Address::GetIpv4MappedAddress () const
 {
   NS_LOG_FUNCTION (this);
   uint8_t buf[16];
@@ -406,7 +422,7 @@ Ipv6Address Ipv6Address::MakeAutoconfiguredAddress (Mac16Address addr, Ipv6Addre
 
   addr.CopyTo (buf);
   prefix.GetBytes (buf2);
-  memset (buf2+8, 0, 8);
+  memset (buf2 + 8, 0, 8);
 
   memcpy (buf2 + 14, buf, 2);
   buf2[11] = 0xff;
@@ -462,7 +478,7 @@ Ipv6Address Ipv6Address::MakeAutoconfiguredAddress (Mac8Address addr, Ipv6Addres
   buf[0] = 0;
   addr.CopyTo (&buf[1]);
   prefix.GetBytes (buf2);
-  memset (buf2+8, 0, 8);
+  memset (buf2 + 8, 0, 8);
 
   memcpy (buf2 + 14, buf, 2);
   buf2[11] = 0xff;
@@ -624,9 +640,9 @@ void Ipv6Address::Print (std::ostream& os) const
   uint16_t address[8];
   uint8_t i;
 
-  for (i=0; i<8; i++)
+  for (i = 0; i < 8; i++)
     {
-      address[i] = (uint16_t(m_address[2*i]) << 8) | uint16_t(m_address[2*i+1]);
+      address[i] = (uint16_t (m_address[2 * i]) << 8) | uint16_t (m_address[2 * i + 1]);
     }
 
   int8_t bestBase = -1;
@@ -634,7 +650,7 @@ void Ipv6Address::Print (std::ostream& os) const
   int8_t curBase = -1;
   int8_t curLen = 0;
 
-  for (i=0; i<8; i++)
+  for (i = 0; i < 8; i++)
     {
       if (address[i] == 0)
         {
@@ -674,7 +690,8 @@ void Ipv6Address::Print (std::ostream& os) const
       bestBase = -1;
     }
 
-  for (i = 0; i < 8;) {
+  for (i = 0; i < 8; )
+    {
       // Are we inside the best run of 0x00's?
       if (i == bestBase)
         {
@@ -689,7 +706,7 @@ void Ipv6Address::Print (std::ostream& os) const
         }
       os << std::hex << (unsigned int) address[i];
       i++;
-  }
+    }
   // Was it a trailing run of 0x00's?
   if (bestBase != -1 && (bestBase + bestLen) == 8)
     {
@@ -728,9 +745,11 @@ bool Ipv6Address::IsLinkLocalMulticast () const
 bool Ipv6Address::IsIpv4MappedAddress () const
 {
   NS_LOG_FUNCTION (this);
-  uint8_t v4MappedPrefix[12] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                 0x00, 0x00, 0xff, 0xff };
-  if (memcmp(m_address, v4MappedPrefix, sizeof(v4MappedPrefix)) == 0)
+  uint8_t v4MappedPrefix[12] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xff, 0xff
+  };
+  if (memcmp (m_address, v4MappedPrefix, sizeof(v4MappedPrefix)) == 0)
     {
       return (true);
     }
@@ -764,10 +783,10 @@ bool Ipv6Address::IsSolicitedMulticast () const
 
   Serialize (buf);
 
-  if (buf[0] == 0xff && 
-      buf[1] == 0x02 &&
-      buf[11] == 0x01 &&
-      buf[12] == 0xff)
+  if (buf[0] == 0xff
+      && buf[1] == 0x02
+      && buf[11] == 0x01
+      && buf[12] == 0xff)
     {
       return true;
     }
@@ -904,7 +923,7 @@ Ipv6Address Ipv6Address::GetOnes ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   static Ipv6Address ones ("ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff");
-  return ones; 
+  return ones;
 }
 
 void Ipv6Address::GetBytes (uint8_t buf[16]) const
@@ -1000,9 +1019,9 @@ Ipv6Prefix::Ipv6Prefix (uint8_t prefix[16], uint8_t prefixLength)
 Ipv6Prefix::Ipv6Prefix (uint8_t prefix)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (prefix));
-  unsigned int nb=0;
-  unsigned int mod=0;
-  unsigned int i=0;
+  unsigned int nb = 0;
+  unsigned int mod = 0;
+  unsigned int i = 0;
 
   memset (m_prefix, 0x00, 16);
   m_prefixLength = prefix;
@@ -1013,14 +1032,14 @@ Ipv6Prefix::Ipv6Prefix (uint8_t prefix)
   mod = prefix % 8;
 
   // protect memset with 'nb > 0' check to suppress
-  // __warn_memset_zero_len compiler errors in some gcc>4.5.x 
+  // __warn_memset_zero_len compiler errors in some gcc>4.5.x
   if (nb > 0)
     {
       memset (m_prefix, 0xff, nb);
     }
   if (mod)
     {
-      m_prefix[nb] = 0xff << (8-mod);
+      m_prefix[nb] = 0xff << (8 - mod);
     }
 
   if (nb < 16)
@@ -1076,7 +1095,7 @@ void Ipv6Prefix::Print (std::ostream &os) const
 {
   NS_LOG_FUNCTION (this << &os);
 
-  os << "/" << (unsigned int) GetPrefixLength();
+  os << "/" << (unsigned int) GetPrefixLength ();
 }
 
 Ipv6Prefix Ipv6Prefix::GetLoopback ()
@@ -1090,7 +1109,7 @@ Ipv6Prefix Ipv6Prefix::GetOnes ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   static Ipv6Prefix ones ((uint8_t)128);
-  return ones; 
+  return ones;
 }
 
 Ipv6Prefix Ipv6Prefix::GetZero ()
@@ -1125,11 +1144,11 @@ uint8_t Ipv6Prefix::GetMinimumPrefixLength () const
   uint8_t prefixLength = 0;
   bool stop = false;
 
-  for(int8_t i=15; i>=0 && !stop; i--)
+  for (int8_t i = 15; i >= 0 && !stop; i--)
     {
       uint8_t mask = m_prefix[i];
 
-      for(uint8_t j=0; j<8 && !stop; j++)
+      for (uint8_t j = 0; j < 8 && !stop; j++)
         {
           if ((mask & 1) == 0)
             {

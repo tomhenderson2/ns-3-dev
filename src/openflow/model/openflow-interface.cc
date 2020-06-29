@@ -33,25 +33,25 @@ Stats::Stats (ofp_stats_types _type, size_t body_len)
 
   switch (type)
     {
-    case OFPST_DESC:
-      break;
-    case OFPST_FLOW:
-      min_body = max_body = sizeof(ofp_flow_stats_request);
-      break;
-    case OFPST_AGGREGATE:
-      min_body = max_body = sizeof(ofp_aggregate_stats_request);
-      break;
-    case OFPST_TABLE:
-      break;
-    case OFPST_PORT:
-      min_body = 0;
-      max_body = std::numeric_limits<size_t>::max (); // Not sure about this one. This would guarantee that the body_len is always acceptable.
-      break;
-    case OFPST_PORT_TABLE:
-      break;
-    default:
-      NS_LOG_ERROR ("received stats request of unknown type " << type);
-      return; // -EINVAL;
+      case OFPST_DESC:
+        break;
+      case OFPST_FLOW:
+        min_body = max_body = sizeof(ofp_flow_stats_request);
+        break;
+      case OFPST_AGGREGATE:
+        min_body = max_body = sizeof(ofp_aggregate_stats_request);
+        break;
+      case OFPST_TABLE:
+        break;
+      case OFPST_PORT:
+        min_body = 0;
+        max_body = std::numeric_limits<size_t>::max (); // Not sure about this one. This would guarantee that the body_len is always acceptable.
+        break;
+      case OFPST_PORT_TABLE:
+        break;
+      default:
+        NS_LOG_ERROR ("received stats request of unknown type " << type);
+        return; // -EINVAL;
     }
 
   if ((min_body != 0 || max_body != 0) && (body_len < min_body || body_len > max_body))
@@ -66,20 +66,20 @@ Stats::DoInit (const void *body, int body_len, void **state)
 {
   switch (type)
     {
-    case OFPST_DESC:
-      return 0;
-    case OFPST_FLOW:
-      return FlowStatsInit (body, body_len, state);
-    case OFPST_AGGREGATE:
-      return AggregateStatsInit (body, body_len, state);
-    case OFPST_TABLE:
-      return 0;
-    case OFPST_PORT:
-      return PortStatsInit (body, body_len, state);
-    case OFPST_PORT_TABLE:
-      return 0;
-    case OFPST_VENDOR:
-      return 0;
+      case OFPST_DESC:
+        return 0;
+      case OFPST_FLOW:
+        return FlowStatsInit (body, body_len, state);
+      case OFPST_AGGREGATE:
+        return AggregateStatsInit (body, body_len, state);
+      case OFPST_TABLE:
+        return 0;
+      case OFPST_PORT:
+        return PortStatsInit (body, body_len, state);
+      case OFPST_PORT_TABLE:
+        return 0;
+      case OFPST_VENDOR:
+        return 0;
     }
 
   return 0;
@@ -90,20 +90,20 @@ Stats::DoDump (Ptr<OpenFlowSwitchNetDevice> swtch, void *state, ofpbuf *buffer)
 {
   switch (type)
     {
-    case OFPST_DESC:
-      return DescStatsDump (state, buffer);
-    case OFPST_FLOW:
-      return FlowStatsDump (swtch, (FlowStatsState *)state, buffer);
-    case OFPST_AGGREGATE:
-      return AggregateStatsDump (swtch, (ofp_aggregate_stats_request *)state, buffer);
-    case OFPST_TABLE:
-      return TableStatsDump (swtch, state, buffer);
-    case OFPST_PORT:
-      return PortStatsDump (swtch, (PortStatsState *)state, buffer);
-    case OFPST_PORT_TABLE:
-      return PortTableStatsDump (swtch, state, buffer);
-    case OFPST_VENDOR:
-      return 0;
+      case OFPST_DESC:
+        return DescStatsDump (state, buffer);
+      case OFPST_FLOW:
+        return FlowStatsDump (swtch, (FlowStatsState *)state, buffer);
+      case OFPST_AGGREGATE:
+        return AggregateStatsDump (swtch, (ofp_aggregate_stats_request *)state, buffer);
+      case OFPST_TABLE:
+        return TableStatsDump (swtch, state, buffer);
+      case OFPST_PORT:
+        return PortStatsDump (swtch, (PortStatsState *)state, buffer);
+      case OFPST_PORT_TABLE:
+        return PortTableStatsDump (swtch, state, buffer);
+      case OFPST_VENDOR:
+        return 0;
     }
 
   return 0;
@@ -114,24 +114,24 @@ Stats::DoCleanup (void *state)
 {
   switch (type)
     {
-    case OFPST_DESC:
-      break;
-    case OFPST_FLOW:
-      free ((FlowStatsState *)state);
-      break;
-    case OFPST_AGGREGATE:
-      free ((ofp_aggregate_stats_request *)state);
-      break;
-    case OFPST_TABLE:
-      break;
-    case OFPST_PORT:
-      free (((PortStatsState *)state)->ports);
-      free ((PortStatsState *)state);
-      break;
-    case OFPST_PORT_TABLE:
-      break;
-    case OFPST_VENDOR:
-      break;
+      case OFPST_DESC:
+        break;
+      case OFPST_FLOW:
+        free ((FlowStatsState *)state);
+        break;
+      case OFPST_AGGREGATE:
+        free ((ofp_aggregate_stats_request *)state);
+        break;
+      case OFPST_TABLE:
+        break;
+      case OFPST_PORT:
+        free (((PortStatsState *)state)->ports);
+        free ((PortStatsState *)state);
+        break;
+      case OFPST_PORT_TABLE:
+        break;
+      case OFPST_VENDOR:
+        break;
     }
 }
 
@@ -353,7 +353,7 @@ Stats::PortStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, PortStatsState *s, ofp
           ops->collisions   = htonll (-1);
           ops->mpls_ttl0_dropped = htonll (p.mpls_ttl0_dropped);
           ops++;
-        } 
+        }
       else if (port >= OFPP_VP_START && port <= OFPP_VP_END) // virtual port?
         {
           // lookup the virtual port
@@ -391,21 +391,21 @@ Action::IsValidType (ofp_action_type type)
 {
   switch (type)
     {
-    case OFPAT_OUTPUT:
-    case OFPAT_SET_VLAN_VID:
-    case OFPAT_SET_VLAN_PCP:
-    case OFPAT_STRIP_VLAN:
-    case OFPAT_SET_DL_SRC:
-    case OFPAT_SET_DL_DST:
-    case OFPAT_SET_NW_SRC:
-    case OFPAT_SET_NW_DST:
-    case OFPAT_SET_TP_SRC:
-    case OFPAT_SET_TP_DST:
-    case OFPAT_SET_MPLS_LABEL:
-    case OFPAT_SET_MPLS_EXP:
-      return true;
-    default:
-      return false;
+      case OFPAT_OUTPUT:
+      case OFPAT_SET_VLAN_VID:
+      case OFPAT_SET_VLAN_PCP:
+      case OFPAT_STRIP_VLAN:
+      case OFPAT_SET_DL_SRC:
+      case OFPAT_SET_DL_DST:
+      case OFPAT_SET_NW_SRC:
+      case OFPAT_SET_NW_DST:
+      case OFPAT_SET_TP_SRC:
+      case OFPAT_SET_TP_DST:
+      case OFPAT_SET_MPLS_LABEL:
+      case OFPAT_SET_MPLS_EXP:
+        return true;
+      default:
+        return false;
     }
 }
 
@@ -416,54 +416,54 @@ Action::Validate (ofp_action_type type, size_t len, const sw_flow_key *key, cons
 
   switch (type)
     {
-    case OFPAT_OUTPUT:
-      {
-        if (len != sizeof(ofp_action_output))
-          {
-            return OFPBAC_BAD_LEN;
-          }
+      case OFPAT_OUTPUT:
+        {
+          if (len != sizeof(ofp_action_output))
+            {
+              return OFPBAC_BAD_LEN;
+            }
 
-        ofp_action_output *oa = (ofp_action_output *)ah;
+          ofp_action_output *oa = (ofp_action_output *)ah;
 
-        // To prevent loops, make sure there's no action to send to the OFP_TABLE virtual port.
+          // To prevent loops, make sure there's no action to send to the OFP_TABLE virtual port.
 
-        // port is now 32-bit
-        if (oa->port == OFPP_NONE || oa->port == key->flow.in_port) // htonl(OFPP_NONE);
-          { // if (oa->port == htons(OFPP_NONE) || oa->port == key->flow.in_port)
-            return OFPBAC_BAD_OUT_PORT;
-          }
+          // port is now 32-bit
+          if (oa->port == OFPP_NONE || oa->port == key->flow.in_port) // htonl(OFPP_NONE);
+            { // if (oa->port == htons(OFPP_NONE) || oa->port == key->flow.in_port)
+              return OFPBAC_BAD_OUT_PORT;
+            }
 
-        return ACT_VALIDATION_OK;
-      }
-    case OFPAT_SET_VLAN_VID:
-      size = sizeof(ofp_action_vlan_vid);
-      break;
-    case OFPAT_SET_VLAN_PCP:
-      size = sizeof(ofp_action_vlan_pcp);
-      break;
-    case OFPAT_STRIP_VLAN:
-      size = sizeof(ofp_action_header);
-      break;
-    case OFPAT_SET_DL_SRC:
-    case OFPAT_SET_DL_DST:
-      size = sizeof(ofp_action_dl_addr);
-      break;
-    case OFPAT_SET_NW_SRC:
-    case OFPAT_SET_NW_DST:
-      size = sizeof(ofp_action_nw_addr);
-      break;
-    case OFPAT_SET_TP_SRC:
-    case OFPAT_SET_TP_DST:
-      size = sizeof(ofp_action_tp_port);
-      break;
-    case OFPAT_SET_MPLS_LABEL:
-      size = sizeof(ofp_action_mpls_label);
-      break;
-    case OFPAT_SET_MPLS_EXP:
-      size = sizeof(ofp_action_mpls_exp);
-      break;
-    default:
-      break;
+          return ACT_VALIDATION_OK;
+        }
+      case OFPAT_SET_VLAN_VID:
+        size = sizeof(ofp_action_vlan_vid);
+        break;
+      case OFPAT_SET_VLAN_PCP:
+        size = sizeof(ofp_action_vlan_pcp);
+        break;
+      case OFPAT_STRIP_VLAN:
+        size = sizeof(ofp_action_header);
+        break;
+      case OFPAT_SET_DL_SRC:
+      case OFPAT_SET_DL_DST:
+        size = sizeof(ofp_action_dl_addr);
+        break;
+      case OFPAT_SET_NW_SRC:
+      case OFPAT_SET_NW_DST:
+        size = sizeof(ofp_action_nw_addr);
+        break;
+      case OFPAT_SET_TP_SRC:
+      case OFPAT_SET_TP_DST:
+        size = sizeof(ofp_action_tp_port);
+        break;
+      case OFPAT_SET_MPLS_LABEL:
+        size = sizeof(ofp_action_mpls_label);
+        break;
+      case OFPAT_SET_MPLS_EXP:
+        size = sizeof(ofp_action_mpls_exp);
+        break;
+      default:
+        break;
     }
 
   if (len != size)
@@ -478,37 +478,37 @@ Action::Execute (ofp_action_type type, ofpbuf *buffer, sw_flow_key *key, const o
 {
   switch (type)
     {
-    case OFPAT_OUTPUT:
-      break;
-    case OFPAT_SET_VLAN_VID:
-      set_vlan_vid (buffer, key, ah);
-      break;
-    case OFPAT_SET_VLAN_PCP:
-      set_vlan_pcp (buffer, key, ah);
-      break;
-    case OFPAT_STRIP_VLAN:
-      strip_vlan (buffer, key, ah);
-      break;
-    case OFPAT_SET_DL_SRC:
-    case OFPAT_SET_DL_DST:
-      set_dl_addr (buffer, key, ah);
-      break;
-    case OFPAT_SET_NW_SRC:
-    case OFPAT_SET_NW_DST:
-      set_nw_addr (buffer, key, ah);
-      break;
-    case OFPAT_SET_TP_SRC:
-    case OFPAT_SET_TP_DST:
-      set_tp_port (buffer, key, ah);
-      break;
-    case OFPAT_SET_MPLS_LABEL:
-      set_mpls_label (buffer, key, ah);
-      break;
-    case OFPAT_SET_MPLS_EXP:
-      set_mpls_exp (buffer, key, ah);
-      break;
-    default:
-      break;
+      case OFPAT_OUTPUT:
+        break;
+      case OFPAT_SET_VLAN_VID:
+        set_vlan_vid (buffer, key, ah);
+        break;
+      case OFPAT_SET_VLAN_PCP:
+        set_vlan_pcp (buffer, key, ah);
+        break;
+      case OFPAT_STRIP_VLAN:
+        strip_vlan (buffer, key, ah);
+        break;
+      case OFPAT_SET_DL_SRC:
+      case OFPAT_SET_DL_DST:
+        set_dl_addr (buffer, key, ah);
+        break;
+      case OFPAT_SET_NW_SRC:
+      case OFPAT_SET_NW_DST:
+        set_nw_addr (buffer, key, ah);
+        break;
+      case OFPAT_SET_TP_SRC:
+      case OFPAT_SET_TP_DST:
+        set_tp_port (buffer, key, ah);
+        break;
+      case OFPAT_SET_MPLS_LABEL:
+        set_mpls_label (buffer, key, ah);
+        break;
+      case OFPAT_SET_MPLS_EXP:
+        set_mpls_exp (buffer, key, ah);
+        break;
+      default:
+        break;
     }
 }
 
@@ -517,13 +517,13 @@ VPortAction::IsValidType (ofp_vport_action_type type)
 {
   switch (type)
     {
-    case OFPPAT_POP_MPLS:
-    case OFPPAT_PUSH_MPLS:
-    case OFPPAT_SET_MPLS_LABEL:
-    case OFPPAT_SET_MPLS_EXP:
-      return true;
-    default:
-      return false;
+      case OFPPAT_POP_MPLS:
+      case OFPPAT_PUSH_MPLS:
+      case OFPPAT_SET_MPLS_LABEL:
+      case OFPPAT_SET_MPLS_EXP:
+        return true;
+      default:
+        return false;
     }
 }
 
@@ -534,20 +534,20 @@ VPortAction::Validate (ofp_vport_action_type type, size_t len, const ofp_action_
 
   switch (type)
     {
-    case OFPPAT_POP_MPLS:
-      size = sizeof(ofp_vport_action_pop_mpls);
-      break;
-    case OFPPAT_PUSH_MPLS:
-      size = sizeof(ofp_vport_action_push_mpls);
-      break;
-    case OFPPAT_SET_MPLS_LABEL:
-      size = sizeof(ofp_vport_action_set_mpls_label);
-      break;
-    case OFPPAT_SET_MPLS_EXP:
-      size = sizeof(ofp_vport_action_set_mpls_exp);
-      break;
-    default:
-      break;
+      case OFPPAT_POP_MPLS:
+        size = sizeof(ofp_vport_action_pop_mpls);
+        break;
+      case OFPPAT_PUSH_MPLS:
+        size = sizeof(ofp_vport_action_push_mpls);
+        break;
+      case OFPPAT_SET_MPLS_LABEL:
+        size = sizeof(ofp_vport_action_set_mpls_label);
+        break;
+      case OFPPAT_SET_MPLS_EXP:
+        size = sizeof(ofp_vport_action_set_mpls_exp);
+        break;
+      default:
+        break;
     }
 
   if (len != size)
@@ -562,32 +562,32 @@ VPortAction::Execute (ofp_vport_action_type type, ofpbuf *buffer, const sw_flow_
 {
   switch (type)
     {
-    case OFPPAT_POP_MPLS:
-      {
-        ofp_vport_action_pop_mpls *opapm = (ofp_vport_action_pop_mpls *)ah;
-        pop_mpls_act (0, buffer, key, &opapm->apm);
+      case OFPPAT_POP_MPLS:
+        {
+          ofp_vport_action_pop_mpls *opapm = (ofp_vport_action_pop_mpls *)ah;
+          pop_mpls_act (0, buffer, key, &opapm->apm);
+          break;
+        }
+      case OFPPAT_PUSH_MPLS:
+        {
+          ofp_vport_action_push_mpls *opapm = (ofp_vport_action_push_mpls *)ah;
+          push_mpls_act (0, buffer, key, &opapm->apm);
+          break;
+        }
+      case OFPPAT_SET_MPLS_LABEL:
+        {
+          ofp_vport_action_set_mpls_label *oparml = (ofp_vport_action_set_mpls_label *)ah;
+          set_mpls_label_act (buffer, key, oparml->label_out);
+          break;
+        }
+      case OFPPAT_SET_MPLS_EXP:
+        {
+          ofp_vport_action_set_mpls_exp *oparme = (ofp_vport_action_set_mpls_exp *)ah;
+          set_mpls_exp_act (buffer, key, oparme->exp);
+          break;
+        }
+      default:
         break;
-      }
-    case OFPPAT_PUSH_MPLS:
-      {
-        ofp_vport_action_push_mpls *opapm = (ofp_vport_action_push_mpls *)ah;
-        push_mpls_act (0, buffer, key, &opapm->apm);
-        break;
-      }
-    case OFPPAT_SET_MPLS_LABEL:
-      {
-        ofp_vport_action_set_mpls_label *oparml = (ofp_vport_action_set_mpls_label *)ah;
-        set_mpls_label_act (buffer, key, oparml->label_out);
-        break;
-      }
-    case OFPPAT_SET_MPLS_EXP:
-      {
-        ofp_vport_action_set_mpls_exp *oparme = (ofp_vport_action_set_mpls_exp *)ah;
-        set_mpls_exp_act (buffer, key, oparme->exp);
-        break;
-      }
-    default:
-      break;
     }
 }
 
@@ -596,11 +596,11 @@ EricssonAction::IsValidType (er_action_type type)
 {
   switch (type)
     {
-    case ERXT_POP_MPLS:
-    case ERXT_PUSH_MPLS:
-      return true;
-    default:
-      return false;
+      case ERXT_POP_MPLS:
+      case ERXT_PUSH_MPLS:
+        return true;
+      default:
+        return false;
     }
 }
 
@@ -611,14 +611,14 @@ EricssonAction::Validate (er_action_type type, size_t len)
 
   switch (type)
     {
-    case ERXT_POP_MPLS:
-      size = sizeof(er_action_pop_mpls);
-      break;
-    case ERXT_PUSH_MPLS:
-      size = sizeof(er_action_push_mpls);
-      break;
-    default:
-      break;
+      case ERXT_POP_MPLS:
+        size = sizeof(er_action_pop_mpls);
+        break;
+      case ERXT_PUSH_MPLS:
+        size = sizeof(er_action_push_mpls);
+        break;
+      default:
+        break;
     }
 
   if (len != size)
@@ -633,20 +633,20 @@ EricssonAction::Execute (er_action_type type, ofpbuf *buffer, const sw_flow_key 
 {
   switch (type)
     {
-    case ERXT_POP_MPLS:
-      {
-        er_action_pop_mpls *erapm = (er_action_pop_mpls *)ah;
-        pop_mpls_act (0, buffer, key, &erapm->apm);
+      case ERXT_POP_MPLS:
+        {
+          er_action_pop_mpls *erapm = (er_action_pop_mpls *)ah;
+          pop_mpls_act (0, buffer, key, &erapm->apm);
+          break;
+        }
+      case ERXT_PUSH_MPLS:
+        {
+          er_action_push_mpls *erapm = (er_action_push_mpls *)ah;
+          push_mpls_act (0, buffer, key, &erapm->apm);
+          break;
+        }
+      default:
         break;
-      }
-    case ERXT_PUSH_MPLS:
-      {
-        er_action_push_mpls *erapm = (er_action_push_mpls *)ah;
-        push_mpls_act (0, buffer, key, &erapm->apm);
-        break;
-      }
-    default:
-      break;
     }
 }
 
@@ -658,7 +658,7 @@ Controller::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("OpenFlow")
     .AddConstructor<Controller> ()
-    ;
+  ;
   return tid;
 }
 
@@ -742,12 +742,12 @@ Controller::StartDump (StatsDumpCallback* cb)
         {
           error = cb->swtch->StatsDump (cb);
         }
-	
+
       if (error != 0) // When the reply is complete, error will equal zero if there's no errors.
         {
           NS_LOG_WARN ("Dump Callback Error: " << strerror (-error));
         }
-	
+
       // Clean up
       cb->swtch->StatsDone (cb);
     }
@@ -761,7 +761,7 @@ DropController::GetTypeId (void)
     .SetParent<Controller> ()
     .SetGroupName ("OpenFlow")
     .AddConstructor<DropController> ()
-    ;
+  ;
   return tid;
 }
 
@@ -1111,19 +1111,19 @@ ExecuteVendor (ofpbuf *buffer, const sw_flow_key *key, const ofp_action_header *
 
   switch (ntohl (avh->vendor))
     {
-    case NX_VENDOR_ID:
-      // Nothing to execute yet.
-      break;
-    case ER_VENDOR_ID:
-      {
-        const er_action_header *erah = (const er_action_header *)avh;
-        EricssonAction::Execute ((er_action_type)ntohs (erah->subtype), buffer, key, erah);
+      case NX_VENDOR_ID:
+        // Nothing to execute yet.
         break;
-      }
-    default:
-      // This should not be possible due to prior validation.
-      NS_LOG_INFO ("attempt to execute action with unknown vendor: " << ntohl (avh->vendor));
-      break;
+      case ER_VENDOR_ID:
+        {
+          const er_action_header *erah = (const er_action_header *)avh;
+          EricssonAction::Execute ((er_action_type)ntohs (erah->subtype), buffer, key, erah);
+          break;
+        }
+      default:
+        // This should not be possible due to prior validation.
+        NS_LOG_INFO ("attempt to execute action with unknown vendor: " << ntohl (avh->vendor));
+        break;
     }
 }
 
@@ -1142,17 +1142,17 @@ ValidateVendor (const sw_flow_key *key, const ofp_action_header *ah, uint16_t le
 
   switch (ntohl (avh->vendor))
     {
-    case NX_VENDOR_ID:   // Validate Nicara OpenFlow actions.
-      ret = OFPBAC_BAD_VENDOR_TYPE;   // Nothing to validate yet.
-      break;
-    case ER_VENDOR_ID:   // Validate Ericsson OpenFlow actions.
-      {
-        const er_action_header *erah = (const er_action_header *)avh;
-        ret = EricssonAction::Validate ((er_action_type)ntohs (erah->subtype), len);
+      case NX_VENDOR_ID: // Validate Nicara OpenFlow actions.
+        ret = OFPBAC_BAD_VENDOR_TYPE; // Nothing to validate yet.
         break;
-      }
-    default:
-      return OFPBAC_BAD_VENDOR;
+      case ER_VENDOR_ID: // Validate Ericsson OpenFlow actions.
+        {
+          const er_action_header *erah = (const er_action_header *)avh;
+          ret = EricssonAction::Validate ((er_action_type)ntohs (erah->subtype), len);
+          break;
+        }
+      default:
+        return OFPBAC_BAD_VENDOR;
     }
 
   return ret;

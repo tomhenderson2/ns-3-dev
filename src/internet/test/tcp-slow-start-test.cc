@@ -244,9 +244,7 @@ TcpSlowStartAttackerTest::TcpSlowStartAttackerTest (uint32_t segmentSize,
                                                     uint32_t packets,
                                                     TypeId &typeId, const std::string &msg)
   : TcpSlowStartNormalTest (segmentSize, packetSize, initSsTh, packets, typeId, msg)
-{
-
-}
+{}
 
 Ptr<TcpSocketMsgBase>
 TcpSlowStartAttackerTest::CreateReceiverSocket (Ptr<Node> node)

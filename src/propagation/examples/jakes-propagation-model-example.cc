@@ -35,6 +35,7 @@ class JakesPropagationExample
 public:
   JakesPropagationExample ();
   ~JakesPropagationExample ();
+
 private:
   Ptr<PropagationLossModel> m_loss;
   Ptr<MobilityModel> m_firstMobility;
@@ -45,8 +46,8 @@ private:
 
 };
 
-JakesPropagationExample::JakesPropagationExample () :
-  m_step (Seconds (0.0002)) //1/5000 part of the second
+JakesPropagationExample::JakesPropagationExample ()
+  : m_step (Seconds (0.0002)) //1/5000 part of the second
 {
   m_loss = CreateObject<JakesPropagationLossModel> ();
   m_firstMobility = CreateObject<ConstantPositionMobilityModel> ();
@@ -57,8 +58,7 @@ JakesPropagationExample::JakesPropagationExample () :
 }
 
 JakesPropagationExample::~JakesPropagationExample ()
-{
-}
+{}
 
 void JakesPropagationExample::Next ()
 {

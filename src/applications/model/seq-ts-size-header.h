@@ -68,7 +68,9 @@ public:
   virtual uint32_t Deserialize (Buffer::Iterator start) override;
 
 private:
-  uint64_t m_size {0}; //!< The 'size' information that the header is carrying
+  uint64_t m_size {
+    0
+  };                   //!< The 'size' information that the header is carrying
 };
 
 } // namespace ns3

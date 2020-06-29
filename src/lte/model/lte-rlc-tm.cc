@@ -47,14 +47,14 @@ LteRlcTm::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRlcTm")
     .SetParent<LteRlc> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteRlcTm> ()
     .AddAttribute ("MaxTxBufferSize",
                    "Maximum Size of the Transmission Buffer (in Bytes)",
                    UintegerValue (2 * 1024 * 1024),
                    MakeUintegerAccessor (&LteRlcTm::m_maxTxBufferSize),
                    MakeUintegerChecker<uint32_t> ())
-    ;
+  ;
   return tid;
 }
 
@@ -83,7 +83,7 @@ LteRlcTm::DoTransmitPdcpPdu (Ptr<Packet> p)
       NS_LOG_LOGIC ("Tx Buffer: New packet added");
       m_txBuffer.push_back (TxPdu (p, Simulator::Now ()));
       m_txBufferSize += p->GetSize ();
-      NS_LOG_LOGIC ("NumOfBuffers = " << m_txBuffer.size() );
+      NS_LOG_LOGIC ("NumOfBuffers = " << m_txBuffer.size () );
       NS_LOG_LOGIC ("txBufferSize = " << m_txBufferSize);
     }
   else
@@ -110,7 +110,7 @@ LteRlcTm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 {
   NS_LOG_FUNCTION (this << m_rnti << (uint32_t) m_lcid << txOpParams.bytes  << (uint32_t) txOpParams.layer << (uint32_t) txOpParams.harqId);
 
-  // 5.1.1.1 Transmit operations 
+  // 5.1.1.1 Transmit operations
   // 5.1.1.1.1 General
   // When submitting a new TMD PDU to lower layer, the transmitting TM RLC entity shall:
   // - submit a RLC SDU without any modification to lower layer.
@@ -147,7 +147,7 @@ LteRlcTm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 
   m_macSapProvider->TransmitPdu (params);
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
       m_rbsTimer.Cancel ();
       m_rbsTimer = Simulator::Schedule (MilliSeconds (10), &LteRlcTm::ExpireRbsTimer, this);
@@ -167,12 +167,12 @@ LteRlcTm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 
   m_rxPdu (m_rnti, m_lcid, rxPduParams.p->GetSize (), 0);
 
-  // 5.1.1.2 Receive operations 
+  // 5.1.1.2 Receive operations
   // 5.1.1.2.1  General
   // When receiving a new TMD PDU from lower layer, the receiving TM RLC entity shall:
   // - deliver the TMD PDU without any modification to upper layer.
 
-   m_rlcSapUser->ReceivePdcpPdu (rxPduParams.p);
+  m_rlcSapUser->ReceivePdcpPdu (rxPduParams.p);
 }
 
 
@@ -182,7 +182,7 @@ LteRlcTm::DoReportBufferStatus (void)
   Time holDelay (0);
   uint32_t queueSize = 0;
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
       holDelay = Simulator::Now () - m_txBuffer.front ().m_waitingSince;
 
@@ -193,7 +193,7 @@ LteRlcTm::DoReportBufferStatus (void)
   r.rnti = m_rnti;
   r.lcid = m_lcid;
   r.txQueueSize = queueSize;
-  r.txQueueHolDelay = holDelay.GetMilliSeconds () ;
+  r.txQueueHolDelay = holDelay.GetMilliSeconds ();
   r.retxQueueSize = 0;
   r.retxQueueHolDelay = 0;
   r.statusPduSize = 0;
@@ -207,7 +207,7 @@ LteRlcTm::ExpireRbsTimer (void)
 {
   NS_LOG_LOGIC ("RBS Timer expires");
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
       DoReportBufferStatus ();
       m_rbsTimer = Simulator::Schedule (MilliSeconds (10), &LteRlcTm::ExpireRbsTimer, this);

@@ -96,7 +96,7 @@ class Tunnel
         NS_LOG_DEBUG ("Send to " << m_n0Address << ": " << *packet);
         m_n3Socket->SendTo (packet, 0, InetSocketAddress (m_n0Address, 667));
       }
-    else 
+    else
       {
         NS_LOG_DEBUG ("Send to " << m_n1Address << ": " << *packet);
         m_n3Socket->SendTo (packet, 0, InetSocketAddress (m_n1Address, 667));
@@ -129,7 +129,9 @@ public:
 
   Tunnel (Ptr<Node> n3, Ptr<Node> n0, Ptr<Node> n1,
           Ipv4Address n3Addr, Ipv4Address n0Addr, Ipv4Address n1Addr)
-    : m_n3Address (n3Addr), m_n0Address (n0Addr), m_n1Address (n1Addr)
+    : m_n3Address (n3Addr),
+      m_n0Address (n0Addr),
+      m_n1Address (n1Addr)
   {
     m_rng = CreateObject<UniformRandomVariable> ();
     m_n3Socket = Socket::CreateSocket (n3, TypeId::LookupByName ("ns3::UdpSocketFactory"));
@@ -181,18 +183,18 @@ public:
 
 
 
-int 
+int
 main (int argc, char *argv[])
 {
   // Users may find it convenient to turn on explicit logging
   // for selected modules; the below lines suggest how to do this
-#if 0 
+#if 0
   LogComponentEnable ("VirtualNetDeviceExample", LOG_LEVEL_INFO);
 #endif
   Packet::EnablePrinting ();
 
 
-  // Set up some default values for the simulation.  Use the 
+  // Set up some default values for the simulation.  Use the
   Config::SetDefault ("ns3::OnOffApplication::PacketSize", UintegerValue (210));
   Config::SetDefault ("ns3::OnOffApplication::DataRate", StringValue ("448kb/s"));
 
@@ -248,7 +250,7 @@ main (int argc, char *argv[])
   // 210 bytes at a rate of 448 Kb/s
   NS_LOG_INFO ("Create Applications.");
   uint16_t port = 9;   // Discard port (RFC 863)
-  OnOffHelper onoff ("ns3::UdpSocketFactory", 
+  OnOffHelper onoff ("ns3::UdpSocketFactory",
                      Address (InetSocketAddress (Ipv4Address ("11.0.0.254"), port)));
   onoff.SetConstantRate (DataRate ("448kb/s"));
   ApplicationContainer apps = onoff.Install (c.Get (0));
@@ -263,7 +265,7 @@ main (int argc, char *argv[])
   //apps.Stop (Seconds (10.0));
 
   // Create a similar flow from n3 to n1, starting at time 1.1 seconds
-  onoff.SetAttribute ("Remote", 
+  onoff.SetAttribute ("Remote",
                       AddressValue (InetSocketAddress (Ipv4Address ("11.0.0.1"), port)));
   apps = onoff.Install (c.Get (3));
   apps.Start (Seconds (1.1));

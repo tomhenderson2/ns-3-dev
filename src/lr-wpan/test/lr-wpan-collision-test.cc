@@ -50,7 +50,8 @@ public:
    * \param params The MCPS params.
    * \param p The packet.
    */
-   void DataIndication (McpsDataIndicationParams params, Ptr<Packet> p);
+  void DataIndication (McpsDataIndicationParams params, Ptr<Packet> p);
+
 private:
   virtual void DoRun (void);
 
@@ -64,8 +65,7 @@ LrWpanCollisionTestCase::LrWpanCollisionTestCase ()
 }
 
 LrWpanCollisionTestCase::~LrWpanCollisionTestCase ()
-{
-}
+{}
 
 void LrWpanCollisionTestCase::DataIndication (McpsDataIndicationParams params, Ptr<Packet> p)
 {

@@ -39,12 +39,12 @@ using namespace ns3;
  *      |....|....|....|....|....|      ARP request
  *      |<---|--->|    |    |    |      ARP request
  *  <---|--->|    |    |    |    |      PREQ       } This order is broken
- *  <---|--->|    |    |    |    |      ARP request} due to BroadcastDca 
+ *  <---|--->|    |    |    |    |      ARP request} due to BroadcastDca
  *      |<---|--->|    |    |    |      PREQ
  *      |....|....|....|....|....|      ARP request
  *      |    |    |    |<---|--->|      PREQ
  *      |    |    |    |    |<---|      PREP
- *      |....|....|....|....|....|      PREP 
+ *      |....|....|....|....|....|      PREP
  *      |<---|    |    |    |    |      PREP
  *      |--->|    |    |    |    |      ARP response
  *      |....|....|....|....|....|      ARP response
@@ -74,11 +74,12 @@ class HwmpReactiveRegressionTest : public TestCase
 {
 public:
   HwmpReactiveRegressionTest ();
-  virtual ~HwmpReactiveRegressionTest();
+  virtual ~HwmpReactiveRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function
   void CheckResults ();
+
 private:
   /// \internal It is important to have pointers here
   NodeContainer * m_nodes;

@@ -34,9 +34,9 @@ namespace ns3 {
 
 /**
  * \ingroup mpi
- * 
+ *
  * \brief Collection of NS3 channels between local and remote nodes.
- * 
+ *
  * An instance exists for each remote system that the local system is
  * in communication with.  These are created and managed by the
  * RemoteChannelBundleManager class.  Stores time information for each
@@ -52,8 +52,7 @@ public:
   RemoteChannelBundle (const uint32_t remoteSystemId);
 
   ~RemoteChannelBundle ()
-  {
-  }
+  {}
 
   /**
    * \param channel to add to the bundle
@@ -101,13 +100,13 @@ public:
   std::size_t GetSize (void) const;
 
   /**
-   * \param time 
+   * \param time
    *
    * Send Null Message to the remote task associated with this bundle.
    * Message will be delivered at current simulation time + the time
    * passed in.
    */
-  void Send(Time time);
+  void Send (Time time);
 
   /**
    * Output for debugging purposes.

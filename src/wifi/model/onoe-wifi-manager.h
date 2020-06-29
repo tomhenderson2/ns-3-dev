@@ -54,7 +54,6 @@ public:
   OnoeWifiManager ();
   virtual ~OnoeWifiManager ();
 
-
 private:
   // Overridden from base class.
   void DoInitialize (void);

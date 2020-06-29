@@ -204,7 +204,7 @@ SubscriberStationNetDevice::GetTypeId (void)
                      "layer.",
                      MakeTraceSourceAccessor (&SubscriberStationNetDevice::m_ssRxDropTrace),
                      "ns3::Packet::TracedCallback")
-    ;
+  ;
   return tid;
 }
 
@@ -262,8 +262,7 @@ SubscriberStationNetDevice::SubscriberStationNetDevice (Ptr<Node> node, Ptr<Wima
 }
 
 SubscriberStationNetDevice::~SubscriberStationNetDevice (void)
-{
-}
+{}
 
 void
 SubscriberStationNetDevice::DoDispose (void)
@@ -778,9 +777,7 @@ SubscriberStationNetDevice::SendBurst (uint8_t uiuc,
 
     }
   else
-    {
-
-    }
+    {}
   ForwardDown (burst, modulationType);
 }
 
@@ -827,137 +824,137 @@ SubscriberStationNetDevice::DoReceive (Ptr<Packet> packet)
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-            case ManagementMessageType::MESSAGE_TYPE_DL_MAP:
-              {
-                if (GetState () == SS_STATE_SYNCHRONIZING)
-                  {
-                    Simulator::Cancel (m_linkManager->GetDlMapSyncTimeoutEvent ());
-                  }
+              case ManagementMessageType::MESSAGE_TYPE_DL_MAP:
+                {
+                  if (GetState () == SS_STATE_SYNCHRONIZING)
+                    {
+                      Simulator::Cancel (m_linkManager->GetDlMapSyncTimeoutEvent ());
+                    }
 
-                if (m_lostDlMapEvent.IsRunning ())
-                  {
-                    Simulator::Cancel (m_lostDlMapEvent);
-                  }
+                  if (m_lostDlMapEvent.IsRunning ())
+                    {
+                      Simulator::Cancel (m_lostDlMapEvent);
+                    }
 
-                m_linkManager->ScheduleScanningRestart (m_lostDlMapInterval, EVENT_LOST_DL_MAP, false, m_lostDlMapEvent);
+                  m_linkManager->ScheduleScanningRestart (m_lostDlMapInterval, EVENT_LOST_DL_MAP, false, m_lostDlMapEvent);
 
-                if (m_dcdWaitTimeoutEvent.IsRunning ())
-                  {
-                    Simulator::Cancel (m_dcdWaitTimeoutEvent);
-                  }
+                  if (m_dcdWaitTimeoutEvent.IsRunning ())
+                    {
+                      Simulator::Cancel (m_dcdWaitTimeoutEvent);
+                    }
 
-                m_linkManager->ScheduleScanningRestart (m_intervalT1,
-                                                        EVENT_DCD_WAIT_TIMEOUT,
-                                                        false,
-                                                        m_dcdWaitTimeoutEvent);
+                  m_linkManager->ScheduleScanningRestart (m_intervalT1,
+                                                          EVENT_DCD_WAIT_TIMEOUT,
+                                                          false,
+                                                          m_dcdWaitTimeoutEvent);
 
-                if (m_ucdWaitTimeoutEvent.IsRunning ())
-                  {
-                    Simulator::Cancel (m_ucdWaitTimeoutEvent);
-                  }
+                  if (m_ucdWaitTimeoutEvent.IsRunning ())
+                    {
+                      Simulator::Cancel (m_ucdWaitTimeoutEvent);
+                    }
 
-                m_linkManager->ScheduleScanningRestart (m_intervalT12,
-                                                        EVENT_UCD_WAIT_TIMEOUT,
-                                                        true,
-                                                        m_ucdWaitTimeoutEvent);
+                  m_linkManager->ScheduleScanningRestart (m_intervalT12,
+                                                          EVENT_UCD_WAIT_TIMEOUT,
+                                                          true,
+                                                          m_ucdWaitTimeoutEvent);
 
-                DlMap dlmap;
-                packet->RemoveHeader (dlmap);
-                ProcessDlMap (dlmap);
-                break;
-              }
-            case ManagementMessageType::MESSAGE_TYPE_UL_MAP:
-              {
-                if (m_lostUlMapEvent.IsRunning ())
-                  {
-                    Simulator::Cancel (m_lostUlMapEvent);
-                    m_linkManager->ScheduleScanningRestart (m_lostUlMapInterval,
-                                                            EVENT_LOST_UL_MAP,
-                                                            true,
-                                                            m_lostUlMapEvent);
-                  }
+                  DlMap dlmap;
+                  packet->RemoveHeader (dlmap);
+                  ProcessDlMap (dlmap);
+                  break;
+                }
+              case ManagementMessageType::MESSAGE_TYPE_UL_MAP:
+                {
+                  if (m_lostUlMapEvent.IsRunning ())
+                    {
+                      Simulator::Cancel (m_lostUlMapEvent);
+                      m_linkManager->ScheduleScanningRestart (m_lostUlMapInterval,
+                                                              EVENT_LOST_UL_MAP,
+                                                              true,
+                                                              m_lostUlMapEvent);
+                    }
 
-                UlMap ulmap;
-                packet->RemoveHeader (ulmap);
+                  UlMap ulmap;
+                  packet->RemoveHeader (ulmap);
 
-                ProcessUlMap (ulmap);
+                  ProcessUlMap (ulmap);
 
-                if (GetState () == SS_STATE_WAITING_REG_RANG_INTRVL)
-                  {
-                    if (m_linkManager->GetRangingIntervalFound ())
-                      {
-                        if (m_rangOppWaitTimeoutEvent.IsRunning ())
-                          {
-                            Simulator::Cancel (m_rangOppWaitTimeoutEvent);
-                          }
-                        m_linkManager->PerformBackoff ();
-                      }
-                  }
-                break;
-              }
-            case ManagementMessageType::MESSAGE_TYPE_DCD:
-              {
-                if (GetState () == SS_STATE_SYNCHRONIZING)
-                  {
-                    SetState (SS_STATE_ACQUIRING_PARAMETERS);
-                  }
+                  if (GetState () == SS_STATE_WAITING_REG_RANG_INTRVL)
+                    {
+                      if (m_linkManager->GetRangingIntervalFound ())
+                        {
+                          if (m_rangOppWaitTimeoutEvent.IsRunning ())
+                            {
+                              Simulator::Cancel (m_rangOppWaitTimeoutEvent);
+                            }
+                          m_linkManager->PerformBackoff ();
+                        }
+                    }
+                  break;
+                }
+              case ManagementMessageType::MESSAGE_TYPE_DCD:
+                {
+                  if (GetState () == SS_STATE_SYNCHRONIZING)
+                    {
+                      SetState (SS_STATE_ACQUIRING_PARAMETERS);
+                    }
 
-                if (m_dcdWaitTimeoutEvent.IsRunning ())
-                  {
-                    Simulator::Cancel (m_dcdWaitTimeoutEvent);
-                    m_linkManager->ScheduleScanningRestart (m_intervalT1,
-                                                            EVENT_DCD_WAIT_TIMEOUT,
-                                                            false,
-                                                            m_dcdWaitTimeoutEvent);
-                  }
+                  if (m_dcdWaitTimeoutEvent.IsRunning ())
+                    {
+                      Simulator::Cancel (m_dcdWaitTimeoutEvent);
+                      m_linkManager->ScheduleScanningRestart (m_intervalT1,
+                                                              EVENT_DCD_WAIT_TIMEOUT,
+                                                              false,
+                                                              m_dcdWaitTimeoutEvent);
+                    }
 
-                Dcd dcd;
-                // number of burst profiles is set to number of DL-MAP IEs after processing DL-MAP, not a very good solution
-                // dcd.SetNrDlBurstProfiles (m_nrDlMapElements);
-                dcd.SetNrDlBurstProfiles (7);
-                packet->RemoveHeader (dcd);
+                  Dcd dcd;
+                  // number of burst profiles is set to number of DL-MAP IEs after processing DL-MAP, not a very good solution
+                  // dcd.SetNrDlBurstProfiles (m_nrDlMapElements);
+                  dcd.SetNrDlBurstProfiles (7);
+                  packet->RemoveHeader (dcd);
 
-                ProcessDcd (dcd);
-                break;
-              }
-            case ManagementMessageType::MESSAGE_TYPE_UCD:
-              {
-                Ucd ucd;
-                // number of burst profiles is set to number of UL-MAP IEs after processing UL-MAP, not a very good solution
-                // ucd.SetNrUlBurstProfiles (m_nrUlMapElements);
-                ucd.SetNrUlBurstProfiles (7);
-                packet->RemoveHeader (ucd);
+                  ProcessDcd (dcd);
+                  break;
+                }
+              case ManagementMessageType::MESSAGE_TYPE_UCD:
+                {
+                  Ucd ucd;
+                  // number of burst profiles is set to number of UL-MAP IEs after processing UL-MAP, not a very good solution
+                  // ucd.SetNrUlBurstProfiles (m_nrUlMapElements);
+                  ucd.SetNrUlBurstProfiles (7);
+                  packet->RemoveHeader (ucd);
 
-                ProcessUcd (ucd);
+                  ProcessUcd (ucd);
 
-                if (m_ucdWaitTimeoutEvent.IsRunning ())
-                  {
-                    Simulator::Cancel (m_ucdWaitTimeoutEvent);
-                    m_linkManager->ScheduleScanningRestart (m_intervalT12,
-                                                            EVENT_UCD_WAIT_TIMEOUT,
-                                                            true,
-                                                            m_ucdWaitTimeoutEvent);
-                  }
+                  if (m_ucdWaitTimeoutEvent.IsRunning ())
+                    {
+                      Simulator::Cancel (m_ucdWaitTimeoutEvent);
+                      m_linkManager->ScheduleScanningRestart (m_intervalT12,
+                                                              EVENT_UCD_WAIT_TIMEOUT,
+                                                              true,
+                                                              m_ucdWaitTimeoutEvent);
+                    }
 
-                if (GetState () == SS_STATE_ACQUIRING_PARAMETERS)
-                  {
-                    /*state indicating that SS has completed scanning, synchronization and parameter acquisition
-                     successfully and now waiting for UL-MAP to start initial ranging.*/
-                    SetState (SS_STATE_WAITING_REG_RANG_INTRVL);
+                  if (GetState () == SS_STATE_ACQUIRING_PARAMETERS)
+                    {
+                      /*state indicating that SS has completed scanning, synchronization and parameter acquisition
+                       successfully and now waiting for UL-MAP to start initial ranging.*/
+                      SetState (SS_STATE_WAITING_REG_RANG_INTRVL);
 
-                    m_linkManager->ScheduleScanningRestart (m_intervalT2,
-                                                            EVENT_RANG_OPP_WAIT_TIMEOUT,
-                                                            false,
-                                                            m_rangOppWaitTimeoutEvent);
-                    m_linkManager->ScheduleScanningRestart (m_lostUlMapInterval,
-                                                            EVENT_LOST_UL_MAP,
-                                                            true,
-                                                            m_lostUlMapEvent);
-                  }
-                break;
-              }
-            default:
-              NS_FATAL_ERROR ("Invalid management message type");
+                      m_linkManager->ScheduleScanningRestart (m_intervalT2,
+                                                              EVENT_RANG_OPP_WAIT_TIMEOUT,
+                                                              false,
+                                                              m_rangOppWaitTimeoutEvent);
+                      m_linkManager->ScheduleScanningRestart (m_lostUlMapInterval,
+                                                              EVENT_LOST_UL_MAP,
+                                                              true,
+                                                              m_lostUlMapEvent);
+                    }
+                  break;
+                }
+              default:
+                NS_FATAL_ERROR ("Invalid management message type");
             }
         }
       else if (GetInitialRangingConnection () != 0 && cid == GetInitialRangingConnection ()->GetCid () && !fragmentation)
@@ -966,17 +963,17 @@ SubscriberStationNetDevice::DoReceive (Ptr<Packet> packet)
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-            case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
-              // intended for base station, ignore
-              break;
-            case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
-              NS_ASSERT_MSG (GetState () >= SS_STATE_WAITING_REG_RANG_INTRVL,
-                             "SS: Error while receiving a ranging response message: SS state should be at least SS_STATE_WAITING_REG_RANG_INTRVL");
-              packet->RemoveHeader (rngrsp);
-              m_linkManager->PerformRanging (cid, rngrsp);
-              break;
-            default:
-              NS_LOG_ERROR ("Invalid management message type");
+              case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
+                // intended for base station, ignore
+                break;
+              case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
+                NS_ASSERT_MSG (GetState () >= SS_STATE_WAITING_REG_RANG_INTRVL,
+                               "SS: Error while receiving a ranging response message: SS state should be at least SS_STATE_WAITING_REG_RANG_INTRVL");
+                packet->RemoveHeader (rngrsp);
+                m_linkManager->PerformRanging (cid, rngrsp);
+                break;
+              default:
+                NS_LOG_ERROR ("Invalid management message type");
             }
         }
       else if (m_basicConnection != 0 && cid == m_basicConnection->GetCid () && !fragmentation)
@@ -985,17 +982,17 @@ SubscriberStationNetDevice::DoReceive (Ptr<Packet> packet)
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-            case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
-              // intended for base station, ignore
-              break;
-            case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
-              NS_ASSERT_MSG (GetState () == SS_STATE_WAITING_RNG_RSP,
-                             "SS: Error while receiving a ranging response message: SS state should be SS_STATE_WAITING_RNG_RSP");
-              packet->RemoveHeader (rngrsp);
-              m_linkManager->PerformRanging (cid, rngrsp);
-              break;
-            default:
-              NS_LOG_ERROR ("Invalid management message type");
+              case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
+                // intended for base station, ignore
+                break;
+              case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
+                NS_ASSERT_MSG (GetState () == SS_STATE_WAITING_RNG_RSP,
+                               "SS: Error while receiving a ranging response message: SS state should be SS_STATE_WAITING_RNG_RSP");
+                packet->RemoveHeader (rngrsp);
+                m_linkManager->PerformRanging (cid, rngrsp);
+                break;
+              default:
+                NS_LOG_ERROR ("Invalid management message type");
             }
         }
       else if (m_primaryConnection != 0 && cid == m_primaryConnection->GetCid () && !fragmentation)
@@ -1004,30 +1001,30 @@ SubscriberStationNetDevice::DoReceive (Ptr<Packet> packet)
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-            case ManagementMessageType::MESSAGE_TYPE_REG_REQ:
-              // not yet implemented
-              break;
-            case ManagementMessageType::MESSAGE_TYPE_REG_RSP:
-              // intended for base station, ignore
-              break;
-            case ManagementMessageType::MESSAGE_TYPE_DSA_REQ:
-              /*from other station as DSA initiation
-               by BS is not supported, ignore*/
-              break;
-            case ManagementMessageType::MESSAGE_TYPE_DSA_RSP:
-              {
-                Simulator::Cancel (GetServiceFlowManager ()->GetDsaRspTimeoutEvent ());
-                DsaRsp dsaRsp;
-                packet->RemoveHeader (dsaRsp);
-                GetServiceFlowManager ()->ProcessDsaRsp (dsaRsp);
+              case ManagementMessageType::MESSAGE_TYPE_REG_REQ:
+                // not yet implemented
                 break;
-              }
-            case ManagementMessageType::MESSAGE_TYPE_DSA_ACK:
-              /*from other station as DSA initiation
-               by BS is not supported, ignore*/
-              break;
-            default:
-              NS_LOG_ERROR ("Invalid management message type");
+              case ManagementMessageType::MESSAGE_TYPE_REG_RSP:
+                // intended for base station, ignore
+                break;
+              case ManagementMessageType::MESSAGE_TYPE_DSA_REQ:
+                /*from other station as DSA initiation
+                 by BS is not supported, ignore*/
+                break;
+              case ManagementMessageType::MESSAGE_TYPE_DSA_RSP:
+                {
+                  Simulator::Cancel (GetServiceFlowManager ()->GetDsaRspTimeoutEvent ());
+                  DsaRsp dsaRsp;
+                  packet->RemoveHeader (dsaRsp);
+                  GetServiceFlowManager ()->ProcessDsaRsp (dsaRsp);
+                  break;
+                }
+              case ManagementMessageType::MESSAGE_TYPE_DSA_ACK:
+                /*from other station as DSA initiation
+                 by BS is not supported, ignore*/
+                break;
+              default:
+                NS_LOG_ERROR ("Invalid management message type");
             }
         }
       else if (GetConnectionManager ()->GetConnection (cid)) // transport connection

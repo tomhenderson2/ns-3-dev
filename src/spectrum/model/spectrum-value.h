@@ -522,8 +522,7 @@ public:
    * is deprecated and will be changed to \c Ptr<const SpectrumPhy>
    * in a future release.
    */
-  typedef void (* TracedCallback)(Ptr<SpectrumValue> value);
-
+  typedef void (*TracedCallback)(Ptr<SpectrumValue> value);
 
 private:
   /**

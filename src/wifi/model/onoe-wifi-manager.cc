@@ -240,31 +240,31 @@ OnoeWifiManager::UpdateMode (OnoeWifiRemoteStation *station)
   nrate = station->m_txrate;
   switch (dir)
     {
-    case 0:
-      if (enough && station->m_tx_upper > 0)
-        {
-          station->m_tx_upper--;
-        }
-      break;
-    case -1:
-      if (nrate > 0)
-        {
-          nrate--;
-        }
-      station->m_tx_upper = 0;
-      break;
-    case 1:
-      /* raise rate if we hit rate_raise_threshold */
-      if (++station->m_tx_upper < m_raiseThreshold)
-        {
-          break;
-        }
-      station->m_tx_upper = 0;
-      if (nrate + 1 < GetNSupported (station))
-        {
-          nrate++;
-        }
-      break;
+      case 0:
+        if (enough && station->m_tx_upper > 0)
+          {
+            station->m_tx_upper--;
+          }
+        break;
+      case -1:
+        if (nrate > 0)
+          {
+            nrate--;
+          }
+        station->m_tx_upper = 0;
+        break;
+      case 1:
+        /* raise rate if we hit rate_raise_threshold */
+        if (++station->m_tx_upper < m_raiseThreshold)
+          {
+            break;
+          }
+        station->m_tx_upper = 0;
+        if (nrate + 1 < GetNSupported (station))
+          {
+            nrate++;
+          }
+        break;
     }
 
   if (nrate != station->m_txrate)

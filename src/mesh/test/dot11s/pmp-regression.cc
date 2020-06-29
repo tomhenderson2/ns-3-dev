@@ -42,8 +42,7 @@ const char * const PREFIX = "pmp-regression-test";
 PeerManagementProtocolRegressionTest::PeerManagementProtocolRegressionTest () : TestCase ("PMP regression test"),
                                                                                 m_nodes (0),
                                                                                 m_time (Seconds (1))
-{
-}
+{}
 
 PeerManagementProtocolRegressionTest::~PeerManagementProtocolRegressionTest ()
 {
@@ -99,7 +98,7 @@ PeerManagementProtocolRegressionTest::CreateDevices ()
   mesh.SetMacType ("RandomStart", TimeValue (Seconds (0.1)));
   mesh.SetNumberOfInterfaces (1);
   NetDeviceContainer meshDevices = mesh.Install (wifiPhy, *m_nodes);
-  // Two devices, nine streams per device (one for mac, one for phy, 
+  // Two devices, nine streams per device (one for mac, one for phy,
   // two for plugins, five for regular mac wifi DCF)
   streamsUsed += mesh.AssignStreams (meshDevices, 0);
   NS_TEST_ASSERT_MSG_EQ (streamsUsed, (meshDevices.GetN () * 9), "Stream assignment mismatch");

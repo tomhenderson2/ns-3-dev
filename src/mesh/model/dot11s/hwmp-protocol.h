@@ -239,17 +239,17 @@ private:
    * \param fromMp the from MP address
    */
   void ReceivePerr (std::vector<FailedDestination> destinations, Mac48Address from, uint32_t interface, Mac48Address fromMp);
-   /**
-    * \brief Send Path Reply
-    * \param src the source address
-    * \param dst the destination address
-    * \param retransmitter the retransmitter address
-    * \param initMetric the initial metric
-    * \param originatorDsn the originator DSN
-    * \param destinationSN the destination DSN
-    * \param lifetime the lifetime
-    * \param interface the interface
-    */
+  /**
+   * \brief Send Path Reply
+   * \param src the source address
+   * \param dst the destination address
+   * \param retransmitter the retransmitter address
+   * \param initMetric the initial metric
+   * \param originatorDsn the originator DSN
+   * \param destinationSN the destination DSN
+   * \param lifetime the lifetime
+   * \param interface the interface
+   */
   void SendPrep (
     Mac48Address src,
     Mac48Address dst,
@@ -392,6 +392,7 @@ private:
    * \returns the unicast PERR threshold
    */
   uint8_t GetUnicastPerrThreshold ();
+
 private:
   /// Statistics structure
   struct Statistics
@@ -414,7 +415,7 @@ private:
     /// constructor
     Statistics ();
   };
-  Statistics m_stats;  ///< statistics 
+  Statistics m_stats;  ///< statistics
 
   HwmpProtocolMacMap m_interfaces; ///< interfaces
   Mac48Address m_address; ///< address
@@ -433,7 +434,8 @@ private:
   Ptr<HwmpRtable> m_rtable;
 
   /// PreqEvent structure
-  struct PreqEvent {
+  struct PreqEvent
+  {
     EventId preqTimeout; ///< PREQ timeout
     Time whenScheduled; ///< scheduled time
   };
@@ -444,7 +446,7 @@ private:
   Time m_randomStart;
   /// Packet Queue
   std::vector<QueuedPacket> m_rqueue;
-  
+
   /// \name HWMP-protocol parameters
   /// These are all Attributes
   /// \{
@@ -465,7 +467,7 @@ private:
   bool m_doFlag;
   bool m_rfFlag;
   ///\}
-  
+
   /// Random variable for random start time
   Ptr<UniformRandomVariable> m_coefficient; ///< coefficient
   Callback <std::vector<Mac48Address>, uint32_t> m_neighboursCallback; ///< neighbors callback

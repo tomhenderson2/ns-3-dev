@@ -41,17 +41,15 @@ TypeId IpcsClassifier::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::IpcsClassifier")
     .SetParent<Object> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 
 IpcsClassifier::IpcsClassifier (void)
-{
-}
+{}
 
 IpcsClassifier::~IpcsClassifier (void)
-{
-}
+{}
 
 ServiceFlow *
 IpcsClassifier::Classify (Ptr<const Packet> packet,

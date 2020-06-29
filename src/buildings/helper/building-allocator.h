@@ -39,7 +39,7 @@ class Building;
  *
  * This class allows to create a set of buildings positioned on a
  * rectangular 2D grid. Under the hood, this class uses two instances
- * of GridPositionAllocator. 
+ * of GridPositionAllocator.
  */
 class GridBuildingAllocator : public Object
 {
@@ -50,19 +50,19 @@ public:
   // inherited from Object
   static TypeId GetTypeId (void);
 
-  /** 
+  /**
    * Set an attribute to be used for each new building to be created
-   * 
+   *
    * \param n attribute name
    * \param v attribute value
    */
   void SetBuildingAttribute (std::string n, const AttributeValue &v);
 
-  /** 
+  /**
    * Create a set of buildings allocated on a grid
-   * 
+   *
    * \param n the number of buildings to create
-   * 
+   *
    * \return the BuildingContainer that contains the newly created buildings
    */
   BuildingContainer Create (uint32_t n) const;
@@ -84,7 +84,7 @@ private:
   mutable ObjectFactory m_buildingFactory;
   Ptr<GridPositionAllocator> m_lowerLeftPositionAllocator;
   Ptr<GridPositionAllocator> m_upperRightPositionAllocator;
-  
+
 };
 
 } // namespace ns3

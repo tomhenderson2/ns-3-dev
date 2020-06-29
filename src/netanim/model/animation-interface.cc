@@ -1338,41 +1338,41 @@ AnimationInterface::ProtocolTypeToPendingPackets (AnimationInterface::ProtocolTy
   AnimUidPacketInfoMap * pendingPackets = 0;
   switch (protocolType)
     {
-    case AnimationInterface::WIFI:
-      {
-        pendingPackets = &m_pendingWifiPackets;
-        break;
-      }
-    case AnimationInterface::UAN:
-      {
-        pendingPackets = &m_pendingUanPackets;
-        break;
-      }
-    case AnimationInterface::CSMA:
-      {
-        pendingPackets = &m_pendingCsmaPackets;
-        break;
-      }
-    case AnimationInterface::WIMAX:
-      {
-        pendingPackets = &m_pendingWimaxPackets;
-        break;
-      }
-    case AnimationInterface::LTE:
-      {
-        pendingPackets = &m_pendingLtePackets;
-        break;
-      }
-    case AnimationInterface::LRWPAN:
-      {
-        pendingPackets = &m_pendingLrWpanPackets;
-        break;
-      }
-    case AnimationInterface::WAVE:
-      {
-        pendingPackets = &m_pendingWavePackets;
-        break;
-      }
+      case AnimationInterface::WIFI:
+        {
+          pendingPackets = &m_pendingWifiPackets;
+          break;
+        }
+      case AnimationInterface::UAN:
+        {
+          pendingPackets = &m_pendingUanPackets;
+          break;
+        }
+      case AnimationInterface::CSMA:
+        {
+          pendingPackets = &m_pendingCsmaPackets;
+          break;
+        }
+      case AnimationInterface::WIMAX:
+        {
+          pendingPackets = &m_pendingWimaxPackets;
+          break;
+        }
+      case AnimationInterface::LTE:
+        {
+          pendingPackets = &m_pendingLtePackets;
+          break;
+        }
+      case AnimationInterface::LRWPAN:
+        {
+          pendingPackets = &m_pendingLrWpanPackets;
+          break;
+        }
+      case AnimationInterface::WAVE:
+        {
+          pendingPackets = &m_pendingWavePackets;
+          break;
+        }
     }
   return pendingPackets;
 
@@ -1384,41 +1384,41 @@ AnimationInterface::ProtocolTypeToString (AnimationInterface::ProtocolType proto
   std::string result = "Unknown";
   switch (protocolType)
     {
-    case AnimationInterface::WIFI:
-      {
-        result = "WIFI";
-        break;
-      }
-    case AnimationInterface::UAN:
-      {
-        result = "UAN";
-        break;
-      }
-    case AnimationInterface::CSMA:
-      {
-        result = "CSMA";
-        break;
-      }
-    case AnimationInterface::WIMAX:
-      {
-        result = "WIMAX";
-        break;
-      }
-    case AnimationInterface::LTE:
-      {
-        result = "LTE";
-        break;
-      }
-    case AnimationInterface::LRWPAN:
-      {
-        result = "LRWPAN";
-        break;
-      }
-    case AnimationInterface::WAVE:
-      {
-        result = "WAVE";
-        break;
-      }
+      case AnimationInterface::WIFI:
+        {
+          result = "WIFI";
+          break;
+        }
+      case AnimationInterface::UAN:
+        {
+          result = "UAN";
+          break;
+        }
+      case AnimationInterface::CSMA:
+        {
+          result = "CSMA";
+          break;
+        }
+      case AnimationInterface::WIMAX:
+        {
+          result = "WIMAX";
+          break;
+        }
+      case AnimationInterface::LTE:
+        {
+          result = "LTE";
+          break;
+        }
+      case AnimationInterface::LRWPAN:
+        {
+          result = "LRWPAN";
+          break;
+        }
+      case AnimationInterface::WAVE:
+        {
+          result = "WAVE";
+          break;
+        }
     }
   return result;
 }
@@ -1431,16 +1431,16 @@ AnimationInterface::CounterTypeToString (CounterType counterType)
   std::string typeString = "unknown";
   switch (counterType)
     {
-    case UINT32_COUNTER:
-      {
-        typeString = "UINT32";
-        break;
-      }
-    case DOUBLE_COUNTER:
-      {
-        typeString = "DOUBLE";
-        break;
-      }
+      case UINT32_COUNTER:
+        {
+          typeString = "UINT32";
+          break;
+        }
+      case DOUBLE_COUNTER:
+        {
+          typeString = "DOUBLE";
+          break;
+        }
     }
   return typeString;
 }
@@ -1656,44 +1656,44 @@ AnimationInterface::ConnectCallbacks ()
                            MakeCallback (&AnimationInterface::UanPhyGenRxTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/$ns3::BasicEnergySource/RemainingEnergy",
                            MakeCallback (&AnimationInterface::RemainingEnergyTrace, this));
-  
+
   ConnectLte ();
-  
+
   Config::ConnectFailSafe ("/NodeList/*/$ns3::Ipv4L3Protocol/Tx",
                            MakeCallback (&AnimationInterface::Ipv4TxTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/$ns3::Ipv4L3Protocol/Rx",
                            MakeCallback (&AnimationInterface::Ipv4RxTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/$ns3::Ipv4L3Protocol/Drop",
                            MakeCallback (&AnimationInterface::Ipv4DropTrace, this));
-  
+
   // Queue Enqueues
-  
+
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::AlohaNoackNetDevice/Queue/Enqueue",
                            MakeCallback (&AnimationInterface::EnqueueTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::CsmaNetDevice/TxQueue/Enqueue",
                            MakeCallback (&AnimationInterface::EnqueueTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::PointToPointNetDevice/TxQueue/Enqueue",
                            MakeCallback (&AnimationInterface::EnqueueTrace, this));
-  
+
   // Queue Dequeues
-  
+
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::AlohaNoackNetDevice/Queue/Dequeue",
                            MakeCallback (&AnimationInterface::DequeueTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::CsmaNetDevice/TxQueue/Dequeue",
                            MakeCallback (&AnimationInterface::DequeueTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::PointToPointNetDevice/TxQueue/Dequeue",
                            MakeCallback (&AnimationInterface::DequeueTrace, this));
-  
+
   // Queue Drops
-  
+
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::AlohaNoackNetDevice/Queue/Drop",
                            MakeCallback (&AnimationInterface::QueueDropTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::CsmaNetDevice/TxQueue/Drop",
                            MakeCallback (&AnimationInterface::QueueDropTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::PointToPointNetDevice/TxQueue/Drop",
                            MakeCallback (&AnimationInterface::QueueDropTrace, this));
-  
-  
+
+
   // Wifi Mac
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/MacTx",
                            MakeCallback (&AnimationInterface::WifiMacTxTrace, this));
@@ -1703,13 +1703,13 @@ AnimationInterface::ConnectCallbacks ()
                            MakeCallback (&AnimationInterface::WifiMacRxTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/MacRxDrop",
                            MakeCallback (&AnimationInterface::WifiMacRxDropTrace, this));
-  
+
   // Wifi Phy
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxDrop",
                            MakeCallback (&AnimationInterface::WifiPhyTxDropTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyRxDrop",
                            MakeCallback (&AnimationInterface::WifiPhyRxDropTrace, this));
-  
+
   // LrWpan
   Config::ConnectFailSafe ("NodeList/*/DeviceList/*/$ns3::LrWpanNetDevice/Phy/PhyTxBegin",
                            MakeCallback (&AnimationInterface::LrWpanPhyTxBeginTrace, this));
@@ -1723,7 +1723,7 @@ AnimationInterface::ConnectCallbacks ()
                            MakeCallback (&AnimationInterface::LrWpanMacRxTrace, this));
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::LrWpanNetDevice/Mac/MacRxDrop",
                            MakeCallback (&AnimationInterface::LrWpanMacRxDropTrace, this));
-  
+
   // Wave
   Config::ConnectFailSafe ("/NodeList/*/DeviceList/*/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/PhyTxBegin",
                            MakeCallback (&AnimationInterface::WavePhyTxBeginTrace, this));
@@ -2739,8 +2739,7 @@ AnimationInterface::WriteXmlNonP2pLinkProperties (uint32_t id, std::string ipAdd
 AnimationInterface::AnimXmlElement::AnimXmlElement (std::string tagName, bool emptyElement)
   : m_tagName (tagName),
     m_text ("")
-{
-}
+{}
 
 template <typename T>
 void
@@ -2758,24 +2757,24 @@ AnimationInterface::AnimXmlElement::AddAttribute (std::string attribute, T value
         {
           switch (*it)
             {
-            case '&':
-              attributeString += "&amp;";
-              break;
-            case '\"':
-              attributeString += "&quot;";
-              break;
-            case '\'':
-              attributeString += "&apos;";
-              break;
-            case '<':
-              attributeString += "&lt;";
-              break;
-            case '>':
-              attributeString += "&gt;";
-              break;
-            default:
-              attributeString += *it;
-              break;
+              case '&':
+                attributeString += "&amp;";
+                break;
+              case '\"':
+                attributeString += "&quot;";
+                break;
+              case '\'':
+                attributeString += "&apos;";
+                break;
+              case '<':
+                attributeString += "&lt;";
+                break;
+              case '>':
+                attributeString += "&gt;";
+                break;
+              default:
+                attributeString += *it;
+                break;
             }
         }
       attributeString += "\" ";
@@ -2911,8 +2910,7 @@ AnimationInterface::AnimPacketInfo::AnimPacketInfo ()
     m_fbTx (0),
     m_lbTx (0),
     m_lbRx (0)
-{
-}
+{}
 
 AnimationInterface::AnimPacketInfo::AnimPacketInfo (const AnimPacketInfo & pInfo)
 {

@@ -52,7 +52,7 @@ LtePhy::LtePhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy)
     m_ulEarfcn (0),
     m_macChTtiDelay (0),
     m_cellId (0),
-    m_componentCarrierId(0)
+    m_componentCarrierId (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -63,7 +63,7 @@ LtePhy::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LtePhy")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
   ;
   return tid;
 }
@@ -103,13 +103,13 @@ LtePhy::GetDevice () const
   return m_netDevice;
 }
 
-Ptr<LteSpectrumPhy> 
+Ptr<LteSpectrumPhy>
 LtePhy::GetDownlinkSpectrumPhy ()
 {
   return m_downlinkSpectrumPhy;
 }
 
-Ptr<LteSpectrumPhy> 
+Ptr<LteSpectrumPhy>
 LtePhy::GetUplinkSpectrumPhy ()
 {
   return m_uplinkSpectrumPhy;
@@ -154,9 +154,9 @@ LtePhy::GetSrsPeriodicity (uint16_t srcCi) const
   uint16_t SrsCiLow[9] = {0, 0, 2, 7, 17, 37, 77, 157, 317};
   uint16_t SrsCiHigh[9] = {0, 1, 6, 16, 36, 76, 156, 316, 636};
   uint8_t i;
-  for (i = 8; i > 0; i --)
+  for (i = 8; i > 0; i--)
     {
-      if ((srcCi>=SrsCiLow[i])&&(srcCi<=SrsCiHigh[i]))
+      if ((srcCi >= SrsCiLow[i])&&(srcCi <= SrsCiHigh[i]))
         {
           break;
         }
@@ -172,9 +172,9 @@ LtePhy::GetSrsSubframeOffset (uint16_t srcCi) const
   uint16_t SrsCiLow[9] = {0, 0, 2, 7, 17, 37, 77, 157, 317};
   uint16_t SrsCiHigh[9] = {0, 1, 6, 16, 36, 76, 156, 316, 636};
   uint8_t i;
-  for (i = 8; i > 0; i --)
+  for (i = 8; i > 0; i--)
     {
-      if ((srcCi>=SrsCiLow[i])&&(srcCi<=SrsCiHigh[i]))
+      if ((srcCi >= SrsCiLow[i])&&(srcCi <= SrsCiHigh[i]))
         {
           break;
         }

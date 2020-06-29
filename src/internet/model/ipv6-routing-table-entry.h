@@ -35,7 +35,7 @@ namespace ns3
  *
  * \brief A record of an IPv6 route.
  */
-class Ipv6RoutingTableEntry 
+class Ipv6RoutingTableEntry
 {
 public:
   /**
@@ -85,7 +85,7 @@ public:
   void SetPrefixToUse (Ipv6Address prefix);
 
   /**
-   * \brief Is the route entry correspond to a network ? 
+   * \brief Is the route entry correspond to a network ?
    * \return true if the route is a network, false otherwise
    */
   bool IsNetwork () const;
@@ -109,7 +109,7 @@ public:
   bool IsDefault () const;
 
   /**
-   * \brief Is it the gateway ? 
+   * \brief Is it the gateway ?
    * \return true if this route is a gateway, false otherwise
    */
   bool IsGateway () const;
@@ -134,7 +134,7 @@ public:
    * \param prefixToUse prefix that should be used for source address for this destination
    * \return IPv6Route object
    */
-  static Ipv6RoutingTableEntry CreateHostRouteTo (Ipv6Address dest, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse=Ipv6Address ());
+  static Ipv6RoutingTableEntry CreateHostRouteTo (Ipv6Address dest, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address ());
 
   /**
    * \brief Create a route to a host.

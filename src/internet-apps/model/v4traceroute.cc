@@ -103,9 +103,7 @@ V4TraceRoute::V4TraceRoute ()
 }
 
 V4TraceRoute::~V4TraceRoute ()
-{
-
-}
+{}
 
 
 void
@@ -123,9 +121,9 @@ V4TraceRoute::StartApplication (void)
 
   if (m_verbose)
     {
-	  NS_LOG_UNCOND("Traceroute to " << m_remote << ", "
-                << m_maxTtl << " hops Max, "
-                << m_size << " bytes of data.");
+      NS_LOG_UNCOND ("Traceroute to " << m_remote << ", "
+                                      << m_maxTtl << " hops Max, "
+                                      << m_size << " bytes of data.");
     }
 
   if (printStream != NULL)
@@ -175,7 +173,7 @@ V4TraceRoute::StopApplication (void)
 
   if (m_verbose)
     {
-	  NS_LOG_UNCOND("\nTrace Complete");
+      NS_LOG_UNCOND ("\nTrace Complete");
     }
 
   if (printStream != NULL)
@@ -269,7 +267,7 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
                 {
                   if (m_verbose)
                     {
-                	  NS_LOG_UNCOND(m_ttl << " " << routeIpv4.str () << " " << osRoute.str ());
+                      NS_LOG_UNCOND (m_ttl << " " << routeIpv4.str () << " " << osRoute.str ());
                     }
 
                   if (printStream != NULL)
@@ -330,7 +328,7 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
 
                       if (m_probeCount == m_maxProbes)
                         {
-                    	  NS_LOG_UNCOND(m_ttl << " " << routeIpv4.str () << " " << osRoute.str ());
+                          NS_LOG_UNCOND (m_ttl << " " << routeIpv4.str () << " " << osRoute.str ());
                           if (printStream != NULL)
                             {
                               *printStream->GetStream () << m_ttl << " "
@@ -449,7 +447,7 @@ V4TraceRoute::HandleWaitReplyTimeout (void)
     {
       if (m_verbose)
         {
-    	  NS_LOG_UNCOND(m_ttl << " " << routeIpv4.str () << " " << osRoute.str ());
+          NS_LOG_UNCOND (m_ttl << " " << routeIpv4.str () << " " << osRoute.str ());
         }
 
       if (printStream != NULL)

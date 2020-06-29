@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2016 Sébastien Deronne
+ * Copyright (c) 2016 Sbastien Deronne
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/command-line.h"
@@ -71,7 +71,9 @@ NS_LOG_COMPONENT_DEFINE ("80211eTxop");
 struct TxopDurationTracer
 {
   void Trace (Time startTime, Time duration);
-  Time m_max {Seconds (0)};
+  Time m_max {
+    Seconds (0)
+  };
 };
 
 void

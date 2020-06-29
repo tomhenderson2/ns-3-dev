@@ -1,7 +1,7 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
  * Copyright (c) 2012 Hajime Tazaki
- * 
+ *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
@@ -108,9 +108,8 @@ public:
 
 
 Ipv6RawSocketImplTest::Ipv6RawSocketImplTest ()
-  : TestCase ("Ipv6 Raw socket implementation") 
-{
-}
+  : TestCase ("Ipv6 Raw socket implementation")
+{}
 
 void Ipv6RawSocketImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
 {

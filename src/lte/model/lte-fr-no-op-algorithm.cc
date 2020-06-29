@@ -30,7 +30,8 @@ NS_OBJECT_ENSURE_REGISTERED (LteFrNoOpAlgorithm);
 
 
 LteFrNoOpAlgorithm::LteFrNoOpAlgorithm ()
-  : m_ffrSapUser (0), m_ffrRrcSapUser (0)
+  : m_ffrSapUser (0),
+    m_ffrRrcSapUser (0)
 {
   NS_LOG_FUNCTION (this);
   m_ffrSapProvider = new MemberLteFfrSapProvider<LteFrNoOpAlgorithm> (this);
@@ -58,7 +59,7 @@ LteFrNoOpAlgorithm::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::LteFrNoOpAlgorithm")
     .SetParent<LteFfrAlgorithm> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteFrNoOpAlgorithm> ()
   ;
   return tid;
@@ -115,7 +116,7 @@ LteFrNoOpAlgorithm::DoGetAvailableDlRbg ()
   NS_LOG_FUNCTION (this);
   std::vector <bool> rbgMap;
   int rbgSize = GetRbgSize (m_dlBandwidth);
-  rbgMap.resize (m_dlBandwidth/rbgSize, false);
+  rbgMap.resize (m_dlBandwidth / rbgSize, false);
   return rbgMap;
 }
 

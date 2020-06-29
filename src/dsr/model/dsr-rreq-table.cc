@@ -37,7 +37,7 @@
 namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE ("DsrRreqTable");
-  
+
 namespace dsr {
 
 NS_OBJECT_ENSURE_REGISTERED (DsrRreqTable);
@@ -54,8 +54,7 @@ TypeId DsrRreqTable::GetTypeId ()
 
 DsrRreqTable::DsrRreqTable ()
   : m_linkStates (PROBABLE)
-{
-}
+{}
 
 DsrRreqTable::~DsrRreqTable ()
 {
@@ -69,7 +68,7 @@ DsrRreqTable::RemoveLeastExpire ()
   Ipv4Address firstExpire;
   Time max = Seconds (0.0);
   for (std::map<Ipv4Address, RreqTableEntry >::const_iterator i =
-      m_rreqDstMap.begin (); i != m_rreqDstMap.end (); ++i)
+         m_rreqDstMap.begin (); i != m_rreqDstMap.end (); ++i)
     {
       Ipv4Address dst = i->first;
       RreqTableEntry rreqTableEntry = i->second;

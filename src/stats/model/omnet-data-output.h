@@ -36,17 +36,18 @@ namespace ns3 {
  * \brief Outputs data in a format compatible with OMNeT library and framework
  *
  */
-class OmnetDataOutput : public DataOutputInterface {
+class OmnetDataOutput : public DataOutputInterface
+{
 public:
-  OmnetDataOutput();
-  virtual ~OmnetDataOutput();
+  OmnetDataOutput ();
+  virtual ~OmnetDataOutput ();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   virtual void Output (DataCollector &dc);
 
 protected:
@@ -58,13 +59,14 @@ private:
    *
    * \brief Class to generate OMNeT output
    */
-  class OmnetOutputCallback : public DataOutputCallback {
-public:
+  class OmnetOutputCallback : public DataOutputCallback
+  {
+  public:
     /**
      * Constructor
      * \param scalar the output stream
      */
-    OmnetOutputCallback(std::ostream *scalar);
+    OmnetOutputCallback (std::ostream *scalar);
 
     /**
      * \brief Generates data statistics
@@ -126,7 +128,7 @@ public:
                           std::string name,
                           Time val);
 
-private:
+  private:
     std::ostream *m_scalar; //!< output stream
     // end class OmnetOutputCallback
   };

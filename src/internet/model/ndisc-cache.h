@@ -155,14 +155,14 @@ public:
    */
   class Entry
   {
-public:
+  public:
     /**
      * \brief Constructor.
      * \param nd The NdiscCache this entry belongs to.
      */
     Entry (NdiscCache* nd);
 
-    virtual ~Entry() = default;
+    virtual ~Entry () = default;
 
     /**
      * \brief Changes the state to this entry to INCOMPLETE.
@@ -351,13 +351,13 @@ public:
      */
     void Print (std::ostream &os) const;
 
-protected:
+  protected:
     /**
      * \brief the NdiscCache associated.
      */
     NdiscCache* m_ndCache;
 
-private:
+  private:
     /**
      * \brief The IPv6 address.
      */
@@ -431,7 +431,6 @@ protected:
    * \brief A list of Entry.
    */
   Cache m_ndCache;
-
 
 private:
 

@@ -117,34 +117,34 @@ LrWpanHelper::LrWpanPhyEnumerationPrinter (LrWpanPhyEnumeration e)
 {
   switch (e)
     {
-    case IEEE_802_15_4_PHY_BUSY:
-      return std::string ("BUSY");
-    case IEEE_802_15_4_PHY_BUSY_RX:
-      return std::string ("BUSY_RX");
-    case IEEE_802_15_4_PHY_BUSY_TX:
-      return std::string ("BUSY_TX");
-    case IEEE_802_15_4_PHY_FORCE_TRX_OFF:
-      return std::string ("FORCE_TRX_OFF");
-    case IEEE_802_15_4_PHY_IDLE:
-      return std::string ("IDLE");
-    case IEEE_802_15_4_PHY_INVALID_PARAMETER:
-      return std::string ("INVALID_PARAMETER");
-    case IEEE_802_15_4_PHY_RX_ON:
-      return std::string ("RX_ON");
-    case IEEE_802_15_4_PHY_SUCCESS:
-      return std::string ("SUCCESS");
-    case IEEE_802_15_4_PHY_TRX_OFF:
-      return std::string ("TRX_OFF");
-    case IEEE_802_15_4_PHY_TX_ON:
-      return std::string ("TX_ON");
-    case IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE:
-      return std::string ("UNSUPPORTED_ATTRIBUTE");
-    case IEEE_802_15_4_PHY_READ_ONLY:
-      return std::string ("READ_ONLY");
-    case IEEE_802_15_4_PHY_UNSPECIFIED:
-      return std::string ("UNSPECIFIED");
-    default:
-      return std::string ("INVALID");
+      case IEEE_802_15_4_PHY_BUSY:
+        return std::string ("BUSY");
+      case IEEE_802_15_4_PHY_BUSY_RX:
+        return std::string ("BUSY_RX");
+      case IEEE_802_15_4_PHY_BUSY_TX:
+        return std::string ("BUSY_TX");
+      case IEEE_802_15_4_PHY_FORCE_TRX_OFF:
+        return std::string ("FORCE_TRX_OFF");
+      case IEEE_802_15_4_PHY_IDLE:
+        return std::string ("IDLE");
+      case IEEE_802_15_4_PHY_INVALID_PARAMETER:
+        return std::string ("INVALID_PARAMETER");
+      case IEEE_802_15_4_PHY_RX_ON:
+        return std::string ("RX_ON");
+      case IEEE_802_15_4_PHY_SUCCESS:
+        return std::string ("SUCCESS");
+      case IEEE_802_15_4_PHY_TRX_OFF:
+        return std::string ("TRX_OFF");
+      case IEEE_802_15_4_PHY_TX_ON:
+        return std::string ("TX_ON");
+      case IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE:
+        return std::string ("UNSUPPORTED_ATTRIBUTE");
+      case IEEE_802_15_4_PHY_READ_ONLY:
+        return std::string ("READ_ONLY");
+      case IEEE_802_15_4_PHY_UNSPECIFIED:
+        return std::string ("UNSPECIFIED");
+      default:
+        return std::string ("INVALID");
     }
 }
 
@@ -153,16 +153,16 @@ LrWpanHelper::LrWpanMacStatePrinter (LrWpanMacState e)
 {
   switch (e)
     {
-    case MAC_IDLE:
-      return std::string ("MAC_IDLE");
-    case CHANNEL_ACCESS_FAILURE:
-      return std::string ("CHANNEL_ACCESS_FAILURE");
-    case CHANNEL_IDLE:
-      return std::string ("CHANNEL_IDLE");
-    case SET_PHY_TX_ON:
-      return std::string ("SET_PHY_TX_ON");
-    default:
-      return std::string ("INVALID");
+      case MAC_IDLE:
+        return std::string ("MAC_IDLE");
+      case CHANNEL_ACCESS_FAILURE:
+        return std::string ("CHANNEL_ACCESS_FAILURE");
+      case CHANNEL_IDLE:
+        return std::string ("CHANNEL_IDLE");
+      case SET_PHY_TX_ON:
+        return std::string ("SET_PHY_TX_ON");
+      default:
+        return std::string ("INVALID");
     }
 }
 
@@ -264,14 +264,14 @@ LrWpanHelper::AssociateToBeaconPan (NetDeviceContainer c, uint16_t panId, Mac16A
 
   if (bcnOrd > 14)
     {
-      NS_LOG_DEBUG("The Beacon Order must be an int between 0 and 14");
+      NS_LOG_DEBUG ("The Beacon Order must be an int between 0 and 14");
       return;
     }
 
 
   if ((sfrmOrd > 14) || (sfrmOrd > bcnOrd))
     {
-      NS_LOG_DEBUG("The Superframe Order must be an int between 0 and 14, and less or equal to Beacon Order");
+      NS_LOG_DEBUG ("The Superframe Order must be an int between 0 and 14, and less or equal to Beacon Order");
       return;
     }
 
@@ -294,16 +294,16 @@ LrWpanHelper::AssociateToBeaconPan (NetDeviceContainer c, uint16_t panId, Mac16A
               params.m_bcnOrd = bcnOrd;
               params.m_sfrmOrd = sfrmOrd;
 
-              Ptr<UniformRandomVariable> uniformRandomVariable = CreateObject<UniformRandomVariable> ();;
+              Ptr<UniformRandomVariable> uniformRandomVariable = CreateObject<UniformRandomVariable> ();
               Time jitter = Time (MilliSeconds (uniformRandomVariable->GetInteger (0, 10)));
 
               Simulator::Schedule (jitter, &LrWpanMac::MlmeStartRequest,
-                                              device->GetMac (), params);
+                                   device->GetMac (), params);
             }
           else
             {
               device->GetMac ()->SetPanId (panId);
-              device->GetMac ()->SetAssociatedCoor(coor);
+              device->GetMac ()->SetAssociatedCoor (coor);
             }
           id++;
         }

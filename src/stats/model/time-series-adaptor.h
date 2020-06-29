@@ -118,8 +118,8 @@ public:
    * \param [in] now The current time, in seconds.
    * \param [in] data The new data value.
    */
-  typedef void (* OutputTracedCallback) (const double now, const double data);
-  
+  typedef void (*OutputTracedCallback)(const double now, const double data);
+
 private:
   TracedCallback<double, double> m_output; //!< output trace
 };

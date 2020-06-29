@@ -68,12 +68,10 @@ private:
 WaypointLazyNotifyFalse::WaypointLazyNotifyFalse ()
   : TestCase ("Test behavior when LazyNotify is false"),
     m_courseChanges (0)
-{
-}
+{}
 
 WaypointLazyNotifyFalse::~WaypointLazyNotifyFalse ()
-{
-}
+{}
 
 void
 WaypointLazyNotifyFalse::TestXPosition (double expectedXPos)
@@ -140,12 +138,10 @@ private:
 
 WaypointLazyNotifyTrue::WaypointLazyNotifyTrue ()
   : TestCase ("Test behavior when LazyNotify is true")
-{
-}
+{}
 
 WaypointLazyNotifyTrue::~WaypointLazyNotifyTrue ()
-{
-}
+{}
 
 void
 WaypointLazyNotifyTrue::TestXPosition (double expectedXPos)
@@ -216,12 +212,10 @@ private:
 
 WaypointInitialPositionIsWaypoint::WaypointInitialPositionIsWaypoint ()
   : TestCase ("Test behavior of Waypoint InitialPositionIsWaypoint")
-{
-}
+{}
 
 WaypointInitialPositionIsWaypoint::~WaypointInitialPositionIsWaypoint ()
-{
-}
+{}
 
 void
 WaypointInitialPositionIsWaypoint::TestXPosition (Ptr<const WaypointMobilityModel> model, double expectedXPos)
@@ -345,12 +339,10 @@ private:
 
 WaypointMobilityModelViaHelper::WaypointMobilityModelViaHelper ()
   : TestCase ("Test behavior using MobilityHelper and PositionAllocator")
-{
-}
+{}
 
 WaypointMobilityModelViaHelper::~WaypointMobilityModelViaHelper ()
-{
-}
+{}
 
 void
 WaypointMobilityModelViaHelper::TestXPosition (Ptr<const WaypointMobilityModel> mob, double expectedXPos)

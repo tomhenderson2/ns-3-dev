@@ -25,13 +25,11 @@ namespace ns3 {
 
 
 LteUeCcmRrcSapProvider::~LteUeCcmRrcSapProvider ()
-{
-}
+{}
 
 
 LteUeCcmRrcSapUser::~LteUeCcmRrcSapUser ()
-{
-}
+{}
 
 
 } // end of namespace ns3

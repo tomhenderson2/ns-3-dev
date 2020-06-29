@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2018 Sébastien Deronne
+ * Copyright (c) 2018 Sbastien Deronne
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef WIFI_PHY_HEADER_H
@@ -73,7 +73,6 @@ public:
    */
   uint16_t GetLength (void) const;
 
-
 private:
   uint8_t m_rate;    ///< RATE field
   uint16_t m_length; ///< LENGTH field
@@ -129,7 +128,6 @@ public:
    * \return the LENGTH field of L-SIG expressed in bytes
    */
   uint16_t GetLength (void) const;
-
 
 private:
   uint8_t m_rate;    ///< RATE field
@@ -220,7 +218,6 @@ public:
    * \return the HT length field of HT-SIG (in bytes)
    */
   uint16_t GetHtLength (void) const;
-
 
 private:
   uint8_t m_mcs;         ///< Modulation and Coding Scheme index
@@ -322,7 +319,6 @@ public:
    */
   uint8_t GetSuMcs (void) const;
 
-
 private:
   //VHT-SIG-A1 fields
   uint8_t m_bw;   ///< BW
@@ -335,7 +331,7 @@ private:
 
   /// This is used to decide whether MU SIG-B should be added or not
   bool m_mu;
-  };
+};
 
 
 /**
@@ -428,7 +424,6 @@ public:
    * \return the number of streams
    */
   uint8_t GetNStreams (void) const;
-
 
 private:
   //HE-SIG-A1 fields

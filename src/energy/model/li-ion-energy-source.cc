@@ -277,14 +277,14 @@ LiIonEnergySource::CalculateRemainingEnergy (void)
   // energy = current * voltage * time
   double energyToDecreaseJ = totalCurrentA * m_supplyVoltageV * duration.GetSeconds ();
 
-  if (m_remainingEnergyJ < energyToDecreaseJ) 
+  if (m_remainingEnergyJ < energyToDecreaseJ)
     {
       m_remainingEnergyJ = 0; // energy never goes below 0
-    } 
-  else 
+    }
+  else
     {
       m_remainingEnergyJ -= energyToDecreaseJ;
-    }  
+    }
 
   m_drainedCapacity += (totalCurrentA * duration.GetSeconds () / 3600);
   // update the supply voltage

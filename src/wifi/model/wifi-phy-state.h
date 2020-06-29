@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef WIFI_PHY_STATE_H
@@ -71,23 +71,23 @@ inline std::ostream& operator<< (std::ostream& os, WifiPhyState state)
 {
   switch (state)
     {
-    case IDLE:
-      return (os << "IDLE");
-    case CCA_BUSY:
-      return (os << "CCA_BUSY");
-    case TX:
-      return (os << "TX");
-    case RX:
-      return (os << "RX");
-    case SWITCHING:
-      return (os << "SWITCHING");
-    case SLEEP:
-      return (os << "SLEEP");
-    case OFF:
-      return (os << "OFF");
-    default:
-      NS_FATAL_ERROR ("Invalid state");
-      return (os << "INVALID");
+      case IDLE:
+        return (os << "IDLE");
+      case CCA_BUSY:
+        return (os << "CCA_BUSY");
+      case TX:
+        return (os << "TX");
+      case RX:
+        return (os << "RX");
+      case SWITCHING:
+        return (os << "SWITCHING");
+      case SLEEP:
+        return (os << "SLEEP");
+      case OFF:
+        return (os << "OFF");
+      default:
+        NS_FATAL_ERROR ("Invalid state");
+        return (os << "INVALID");
     }
 }
 

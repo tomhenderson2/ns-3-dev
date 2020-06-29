@@ -150,8 +150,8 @@ public:
    *
    * Store these arguments in this Timer for later use by Timer::Schedule.
    */
-  template <typename... Ts>
-  void SetArguments (Ts... args);
+  template <typename ... Ts>
+  void SetArguments (Ts ... args);
 
   /**
    * \param [in] delay The delay
@@ -288,16 +288,16 @@ Timer::SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr)
   m_impl = MakeTimerImpl (memPtr, objPtr);
 }
 
-template <typename... Ts>
+template <typename ... Ts>
 void
-Timer::SetArguments (Ts... args)
+Timer::SetArguments (Ts ... args)
 {
   if (m_impl == 0)
     {
       NS_FATAL_ERROR ("You cannot set the arguments of a Timer before setting its function.");
       return;
     }
-  m_impl->SetArgs (args...);
+  m_impl->SetArgs (args ...);
 }
 
 } // namespace ns3

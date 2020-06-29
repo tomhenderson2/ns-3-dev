@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2017 Universidad de la República - Uruguay
+ * Copyright (c) 2017 Universidad de la Repblica - Uruguay
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Matías Richart <mrichart@fing.edu.uy>
+ * Author: Matas Richart <mrichart@fing.edu.uy>
  */
 
 #ifndef RRPAA_WIFI_MANAGER_H
@@ -35,7 +35,7 @@ struct RrpaaWifiRemoteStation;
  *
  * This class implements the RRPAA algorithm as described in <i>Rate, Power and Carrier-Sense
  * Threshold Coordinated Management for High-Density IEEE 802.11 Networks</i>
- * by Matías Richart; Jorge Visca and Javier Baliosian in Integrated Network Management (IM),
+ * by Matas Richart; Jorge Visca and Javier Baliosian in Integrated Network Management (IM),
  * 2015 IFIP/IEEE International Symposium on (pp. 139-146). IEEE.
  * http://dl.ifip.org/db/conf/im/im2015/137430.pdf
  *

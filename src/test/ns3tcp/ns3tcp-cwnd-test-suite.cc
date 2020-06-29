@@ -42,11 +42,11 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("Ns3CwndTest");
 
 // ===========================================================================
-// This is a simple test to demonstrate how a known good model (a reference 
-// implementation) may be used to test another model without resorting to 
+// This is a simple test to demonstrate how a known good model (a reference
+// implementation) may be used to test another model without resorting to
 // storing stimulus or response vectors.
 //
-// Node zero contains the model under test, in this case the ns-3 TCP 
+// Node zero contains the model under test, in this case the ns-3 TCP
 // implementation.  Node one contains the reference implementation that we
 // assume will generate good test vectors for us.  In this case, a Linux
 // TCP implementation is used to stimulate the ns-3 TCP model with what we
@@ -76,19 +76,19 @@ NS_LOG_COMPONENT_DEFINE ("Ns3CwndTest");
 //
 // ===========================================================================
 //
-class SimpleSource : public Application 
+class SimpleSource : public Application
 {
 public:
 
   SimpleSource ();
-  virtual ~SimpleSource();
+  virtual ~SimpleSource ();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   void Setup (Ptr<Socket> socket, Address address, uint32_t packetSize, uint32_t nPackets, DataRate dataRate);
 
 private:
@@ -109,18 +109,17 @@ private:
 };
 
 SimpleSource::SimpleSource ()
-  : m_socket (0), 
-    m_peer (), 
-    m_packetSize (0), 
-    m_nPackets (0), 
-    m_dataRate (0), 
-    m_sendEvent (), 
-    m_running (false), 
+  : m_socket (0),
+    m_peer (),
+    m_packetSize (0),
+    m_nPackets (0),
+    m_dataRate (0),
+    m_sendEvent (),
+    m_running (false),
     m_packetsSent (0)
-{
-}
+{}
 
-SimpleSource::~SimpleSource()
+SimpleSource::~SimpleSource ()
 {
   m_socket = 0;
 }
@@ -133,10 +132,10 @@ SimpleSource::GetTypeId (void)
     .SetParent<Application> ()
     .SetGroupName ("Stats")
     .AddConstructor<SimpleSource> ()
-    ;
+  ;
   return tid;
 }
-  
+
 void
 SimpleSource::Setup (Ptr<Socket> socket, Address address, uint32_t packetSize, uint32_t nPackets, DataRate dataRate)
 {
@@ -157,7 +156,7 @@ SimpleSource::StartApplication (void)
   SendPacket ();
 }
 
-void 
+void
 SimpleSource::StopApplication (void)
 {
   m_running = false;
@@ -173,7 +172,7 @@ SimpleSource::StopApplication (void)
     }
 }
 
-void 
+void
 SimpleSource::SendPacket (void)
 {
   Ptr<Packet> packet = Create<Packet> (m_packetSize);
@@ -185,7 +184,7 @@ SimpleSource::SendPacket (void)
     }
 }
 
-void 
+void
 SimpleSource::ScheduleTx (void)
 {
   if (m_running)
@@ -205,8 +204,9 @@ private:
   virtual void DoRun (void);
   bool m_writeResults;
 
-  class CwndEvent {
-public:
+  class CwndEvent
+  {
+  public:
     uint32_t m_oldCwnd;
     uint32_t m_newCwnd;
   };
@@ -219,12 +219,10 @@ public:
 Ns3TcpCwndTestCase1::Ns3TcpCwndTestCase1 ()
   : TestCase ("Check to see that the ns-3 TCP congestion window works as expected against liblinux2.6.26.so"),
     m_writeResults (false)
-{
-}
+{}
 
 Ns3TcpCwndTestCase1::~Ns3TcpCwndTestCase1 ()
-{
-}
+{}
 
 void
 Ns3TcpCwndTestCase1::CwndChange (uint32_t oldCwnd, uint32_t newCwnd)
@@ -265,7 +263,7 @@ Ns3TcpCwndTestCase1::DoRun (void)
   devices = pointToPoint.Install (nodes);
 
   //
-  // Install two variants of the internet stack.  The first, on node zero 
+  // Install two variants of the internet stack.  The first, on node zero
   // uses the TCP under test, which is the default ns-3 TCP implementation.
   //
   InternetStackHelper stack;
@@ -288,7 +286,7 @@ Ns3TcpCwndTestCase1::DoRun (void)
   Ipv4InterfaceContainer interfaces = address.Assign (devices);
 
   //
-  // We need a place to send our TCP data on the node with the reference TCP 
+  // We need a place to send our TCP data on the node with the reference TCP
   // implementation.  We aren't really concerned about what happens there, so
   // just create a sink.
   //
@@ -327,11 +325,11 @@ Ns3TcpCwndTestCase1::DoRun (void)
   // simulation and determine that all of the responses are correct.  We expect
   // that this means generating a pcap trace file from the point-to-point link
   // and examining the packets closely using tcpdump, wireshark or some such
-  // program.  So we provide the ability to generate a pcap trace of the 
+  // program.  So we provide the ability to generate a pcap trace of the
   // test execution for your perusal.
   //
   // Once the validation test is determined to be running exactly as expected,
-  // the set of congestion window changes is collected and hard coded into the 
+  // the set of congestion window changes is collected and hard coded into the
   // test results which will then be checked during the actual execution of the
   // test.
   //
@@ -346,11 +344,11 @@ Ns3TcpCwndTestCase1::DoRun (void)
   Simulator::Destroy ();
 
   //
-  // As new acks are received by the TCP under test, the congestion window 
+  // As new acks are received by the TCP under test, the congestion window
   // should be opened up by one segment (MSS bytes) each time.  This should
   // trigger a congestion window change event which we hooked and saved above.
   // We should now be able to look through the saved response vectors and follow
-  // the congestion window as it opens up when the ns-3 TCP under test 
+  // the congestion window as it opens up when the ns-3 TCP under test
   // transmits its bits
   //
   // From inspecting the results, we know that we should see N_EVENTS congestion
@@ -375,10 +373,10 @@ Ns3TcpCwndTestCase1::DoRun (void)
 
 
 // ===========================================================================
-// Test case for cwnd changes due to out-of-order packets. A bottleneck 
-// link is created, and a limited droptail queue is used in order to 
-// force dropped packets, resulting in out-of-order packet delivery. 
-// This out-of-order delivery will result in a different congestion 
+// Test case for cwnd changes due to out-of-order packets. A bottleneck
+// link is created, and a limited droptail queue is used in order to
+// force dropped packets, resulting in out-of-order packet delivery.
+// This out-of-order delivery will result in a different congestion
 // window behavior than testcase 1.  Specifically, duplicate ACKs
 // are encountered.
 //
@@ -399,8 +397,9 @@ private:
   void VerifyCwndRun (uint32_t beginIdx, uint32_t endIdx, uint32_t initialCwnd, uint32_t mss);
   bool m_writeResults;
 
-  class CwndEvent {
-public:
+  class CwndEvent
+  {
+  public:
     uint32_t m_oldCwnd;
     uint32_t m_newCwnd;
   };
@@ -414,12 +413,10 @@ public:
 Ns3TcpCwndTestCase2::Ns3TcpCwndTestCase2 ()
   : TestCase ("Check to see that the ns-3 TCP congestion window works as expected for out-of-order packet delivery"),
     m_writeResults (false)
-{
-}
+{}
 
 Ns3TcpCwndTestCase2::~Ns3TcpCwndTestCase2 ()
-{
-}
+{}
 
 void
 Ns3TcpCwndTestCase2::CwndChange (uint32_t oldCwnd, uint32_t newCwnd)
@@ -441,7 +438,7 @@ Ns3TcpCwndTestCase2::CwndChangeNotInflated (uint32_t oldCwnd, uint32_t newCwnd)
 
 void
 Ns3TcpCwndTestCase2::DoRun (void)
-{ 
+{
   NS_LOG_DEBUG ("Starting test case 2");
   // Set up some default values for the simulation.
   Config::SetDefault ("ns3::QueueBase::MaxSize", QueueSizeValue (QueueSize (QueueSizeUnit::PACKETS, 4)));
@@ -531,19 +528,19 @@ Ns3TcpCwndTestCase2::DoRun (void)
   Simulator::Destroy ();
 
   //
-  // As new acks are received by the TCP under test, the congestion window 
+  // As new acks are received by the TCP under test, the congestion window
   // should be opened up by one segment (MSS bytes) each time.  This should
   // trigger a congestion window change event which we hooked and saved above.
   // We should now be able to look through the saved response vectors and follow
-  // the congestion window as it opens up when the ns-3 TCP under test 
+  // the congestion window as it opens up when the ns-3 TCP under test
   // transmits its bits
   //
   // From inspecting the results, we know that we should see N_EVENTS congestion
-  // window change events. On the tenth change event, the window should 
+  // window change events. On the tenth change event, the window should
   // be cut from 5360 to 4288 due to 3 dup acks (NewReno behavior is to
   // cut in half, and then add 3 segments (5360/2 + 3*536 = 4288)
   //
-  
+
   const uint32_t MSS = 536;
   const uint32_t N_EVENTS = 38;
 
@@ -554,59 +551,59 @@ Ns3TcpCwndTestCase2::DoRun (void)
 
   // Ignore the first event logged (i=0) when m_cWnd goes from 0 to MSS bytes
   VerifyCwndRun (1, 10, 2 * MSS, MSS);
-  
-  // At the point of loss, sndNxt = 15545; sndUna = 9113.  FlightSize is 4824, 
-  // so there are 9 segments outstanding.  Cut ssthresh to 9/2 (2412) and 
+
+  // At the point of loss, sndNxt = 15545; sndUna = 9113.  FlightSize is 4824,
+  // so there are 9 segments outstanding.  Cut ssthresh to 9/2 (2412) and
   // cwnd to (9/2 + 3) = 4020
   event = m_responses.Get (10);
-  NS_TEST_ASSERT_MSG_EQ (event.m_newCwnd, (MSS * 15)/2, "Wrong new cwnd value in cwnd change event " << 10);
+  NS_TEST_ASSERT_MSG_EQ (event.m_newCwnd, (MSS * 15) / 2, "Wrong new cwnd value in cwnd change event " << 10);
 
   // Verify that cwnd increments by one for a few segments
   // from 8.5 at index 11 to 12.5 at index 15
-  VerifyCwndRun (11, 15, (MSS * 17)/2, MSS);
+  VerifyCwndRun (11, 15, (MSS * 17) / 2, MSS);
 
   // partial ack at event 16, cwnd reset from 6700 (12.5*MSS) to 5092 (9.5*MSS)
-  NS_TEST_ASSERT_MSG_EQ (m_responses.Get (16).m_newCwnd, (MSS * 19)/2, "Wrong new cwnd value in cwnd change event " << 16);
+  NS_TEST_ASSERT_MSG_EQ (m_responses.Get (16).m_newCwnd, (MSS * 19) / 2, "Wrong new cwnd value in cwnd change event " << 16);
 
-  // partial ack again of 3 segments after one more acks, cwnd reset to 7.5 
-  NS_TEST_ASSERT_MSG_EQ (m_responses.Get (18).m_newCwnd, (MSS * 15)/2, "Wrong new cwnd value in cwnd change event " << 18);
+  // partial ack again of 3 segments after one more acks, cwnd reset to 7.5
+  NS_TEST_ASSERT_MSG_EQ (m_responses.Get (18).m_newCwnd, (MSS * 15) / 2, "Wrong new cwnd value in cwnd change event " << 18);
 
   //DUP ACKS in remaining fast recovery
-  VerifyCwndRun (18, 20, (MSS * 15)/2, MSS);
+  VerifyCwndRun (18, 20, (MSS * 15) / 2, MSS);
 
   // Process another partial ack
-  VerifyCwndRun (21, 24, (MSS * 13)/2, MSS);
- 
+  VerifyCwndRun (21, 24, (MSS * 13) / 2, MSS);
+
   // Leaving fast recovery at event 25; set cwnd to 4 segments as per RFC 2582
   // Sec. 3 para. 5 option 2 (sshthresh is 2412, 4.5 times MSS)
   NS_TEST_ASSERT_MSG_EQ (m_responses.Get (25).m_newCwnd,  2412, "Wrong new cwnd value in cwnd change event " << 25);
-  
+
   //In CongAvoid each event will increase cwnd by (MSS * MSS / cwnd)
   uint32_t cwnd = 2412;
   for (uint32_t i = 26; i < N_EVENTS; ++i)
     {
       double adder = static_cast<double> (MSS * MSS) / cwnd;
       adder = std::max (1.0, adder);
-      cwnd += static_cast<uint32_t> (adder);    
-      NS_TEST_ASSERT_MSG_EQ (m_responses.Get (i).m_newCwnd, cwnd, "Wrong new cwnd value in cwnd change event " << i); 
+      cwnd += static_cast<uint32_t> (adder);
+      NS_TEST_ASSERT_MSG_EQ (m_responses.Get (i).m_newCwnd, cwnd, "Wrong new cwnd value in cwnd change event " << i);
     }
-  NS_LOG_DEBUG ("Reading out the cwnd event log");  
+  NS_LOG_DEBUG ("Reading out the cwnd event log");
   for (uint32_t i = 0; i < N_EVENTS; ++i)
-  {
-    NS_LOG_DEBUG ("i: " << i << " newCwnd: " << m_responses.Get(i).m_newCwnd << " newCwnd segments " << static_cast<double> (m_responses.Get(i).m_newCwnd)/MSS);
-  }
+    {
+      NS_LOG_DEBUG ("i: " << i << " newCwnd: " << m_responses.Get (i).m_newCwnd << " newCwnd segments " << static_cast<double> (m_responses.Get (i).m_newCwnd) / MSS);
+    }
 }
 
-void 
+void
 Ns3TcpCwndTestCase2::VerifyCwndRun (uint32_t beginIdx, uint32_t endIdx, uint32_t initialCwnd, uint32_t mss)
 {
 
   CwndEvent event;
-  
-  for(uint32_t i = beginIdx, to = initialCwnd; i < endIdx; ++i, to += mss)
+
+  for (uint32_t i = beginIdx, to = initialCwnd; i < endIdx; ++i, to += mss)
     {
       event = m_responses.Get (i);
-      NS_TEST_ASSERT_MSG_EQ (event.m_newCwnd, to, "Wrong new cwnd value in cwnd change event " << i);      
+      NS_TEST_ASSERT_MSG_EQ (event.m_newCwnd, to, "Wrong new cwnd value in cwnd change event " << i);
     }
 }
 

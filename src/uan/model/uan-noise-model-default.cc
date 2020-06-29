@@ -28,13 +28,10 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (UanNoiseModelDefault);
 
 UanNoiseModelDefault::UanNoiseModelDefault ()
-{
-
-}
+{}
 
 UanNoiseModelDefault::~UanNoiseModelDefault ()
-{
-}
+{}
 
 TypeId
 UanNoiseModelDefault::GetTypeId (void)

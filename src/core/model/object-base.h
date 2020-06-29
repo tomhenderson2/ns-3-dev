@@ -66,9 +66,10 @@
  */
 #define NS_OBJECT_TEMPLATE_CLASS_DEFINE(type,param)                    \
   template class type<param>;                                          \
-  template <> std::string DoGetTypeParamName<type<param> > ()          \
+  template <> \
+  std::string DoGetTypeParamName<type<param> > ()          \
   {                                                                    \
-    return #param;                                                     \
+    return # param;                                                     \
   }                                                                    \
   static struct Object ## type ## param ## RegistrationClass           \
   {                                                                    \

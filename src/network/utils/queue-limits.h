@@ -40,7 +40,8 @@ namespace ns3 {
  * The design and implementation of this class is inspired by Linux.
  * For more details, see the queue limits Sphinx documentation.
  */
-class QueueLimits : public Object {
+class QueueLimits : public Object
+{
 public:
   /**
    * \brief Get the type ID.

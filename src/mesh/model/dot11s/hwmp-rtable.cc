@@ -31,7 +31,7 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("HwmpRtable");
 
 namespace dot11s {
-  
+
 NS_OBJECT_ENSURE_REGISTERED (HwmpRtable);
 
 TypeId
@@ -48,8 +48,7 @@ HwmpRtable::HwmpRtable ()
   DeleteProactivePath ();
 }
 HwmpRtable::~HwmpRtable ()
-{
-}
+{}
 void
 HwmpRtable::DoDispose ()
 {
@@ -78,7 +77,7 @@ void
 HwmpRtable::AddProactivePath (uint32_t metric, Mac48Address root, Mac48Address retransmitter,
                               uint32_t interface, Time lifetime, uint32_t seqnum)
 {
-  NS_LOG_FUNCTION (this << metric << root << retransmitter << interface << lifetime << seqnum); 
+  NS_LOG_FUNCTION (this << metric << root << retransmitter << interface << lifetime << seqnum);
   m_root.root = root;
   m_root.retransmitter = retransmitter;
   m_root.metric = metric;
@@ -245,10 +244,13 @@ HwmpRtable::LookupResult::operator== (const HwmpRtable::LookupResult & o) const
   return (retransmitter == o.retransmitter && ifIndex == o.ifIndex && metric == o.metric && seqnum
           == o.seqnum);
 }
-HwmpRtable::LookupResult::LookupResult (Mac48Address r, uint32_t i, uint32_t m, uint32_t s, Time l) :
-  retransmitter (r), ifIndex (i), metric (m), seqnum (s), lifetime (l)
-{
-}
+HwmpRtable::LookupResult::LookupResult (Mac48Address r, uint32_t i, uint32_t m, uint32_t s, Time l)
+  : retransmitter (r),
+    ifIndex (i),
+    metric (m),
+    seqnum (s),
+    lifetime (l)
+{}
 bool
 HwmpRtable::LookupResult::IsValid () const
 {

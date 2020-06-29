@@ -42,7 +42,8 @@ using namespace ns3;
  *
  * \brief Ared Queue Disc Test Item
  */
-class AredQueueDiscTestItem : public QueueDiscItem {
+class AredQueueDiscTestItem : public QueueDiscItem
+{
 public:
   /**
    * Constructor
@@ -53,7 +54,7 @@ public:
   AredQueueDiscTestItem (Ptr<Packet> p, const Address & addr);
   virtual ~AredQueueDiscTestItem ();
   virtual void AddHeader (void);
-  virtual bool Mark(void);
+  virtual bool Mark (void);
 
 private:
   AredQueueDiscTestItem ();
@@ -72,17 +73,14 @@ private:
 
 AredQueueDiscTestItem::AredQueueDiscTestItem (Ptr<Packet> p, const Address & addr)
   : QueueDiscItem (p, addr, 0)
-{
-}
+{}
 
 AredQueueDiscTestItem::~AredQueueDiscTestItem ()
-{
-}
+{}
 
 void
 AredQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 AredQueueDiscTestItem::Mark (void)
@@ -101,6 +99,7 @@ class AredQueueDiscTestCase : public TestCase
 public:
   AredQueueDiscTestCase ();
   virtual void DoRun (void);
+
 private:
   /**
    * Enqueue function
@@ -125,8 +124,7 @@ private:
 
 AredQueueDiscTestCase::AredQueueDiscTestCase ()
   : TestCase ("Sanity check on the functionality of Adaptive RED")
-{
-}
+{}
 
 void
 AredQueueDiscTestCase::RunAredDiscTest (QueueSizeUnit mode)

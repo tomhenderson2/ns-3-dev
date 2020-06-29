@@ -148,8 +148,7 @@ TcpIllinoisTest::TcpIllinoisTest (uint32_t cWnd,
     m_rttAbove (false),
     m_rttLow (0),
     m_ackCnt (0)
-{
-}
+{}
 
 void
 TcpIllinoisTest::DoRun ()

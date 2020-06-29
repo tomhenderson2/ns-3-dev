@@ -37,7 +37,7 @@ GtpuHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpuHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<GtpuHeader> ();
   return tid;
 }
@@ -53,13 +53,10 @@ GtpuHeader::GtpuHeader ()
     m_sequenceNumber (0),
     m_nPduNumber (0),
     m_nextExtensionType (0)
-{
-
-}
+{}
 
 GtpuHeader::~GtpuHeader ()
-{
-}
+{}
 
 TypeId
 GtpuHeader::GetInstanceTypeId (void) const

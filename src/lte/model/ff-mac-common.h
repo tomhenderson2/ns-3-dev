@@ -161,7 +161,7 @@ struct UlDciListElement_s
 * \brief Base class for storing the values of vendor specific parameters
 */
 struct VendorSpecificValue : public SimpleRefCount<VendorSpecificValue>
-{ 
+{
   virtual ~VendorSpecificValue ();
 
 };
@@ -210,7 +210,7 @@ struct LogicalChannelConfigListElement_s
 
 /**
  * \brief See section 4.3.6 rachListElement
- * \struct RachListElement_s 
+ * \struct RachListElement_s
  */
 struct RachListElement_s
 {
@@ -267,7 +267,7 @@ struct UlGrant_s
   int8_t m_tpc; ///< Tx power control command
   bool m_cqiRequest; ///< CQI request?
   bool m_ulDelay; ///< UL delay?
-}; 
+};
 
 /**
  * \brief See section 4.3.10 buildRARListElement
@@ -302,7 +302,7 @@ struct UlInfoListElement_s
   uint16_t  m_rnti; ///< RNTI
   std::vector <uint16_t> m_ulReception; ///< UL reception
   /// Reception status enum
-  enum ReceptionStatus_e 
+  enum ReceptionStatus_e
   {
     Ok, NotOk, NotValid
   } m_receptionStatus; ///< the status
@@ -349,7 +349,7 @@ struct DrxConfig_s
   uint8_t   m_onDurationTimer; ///< on duration timer
   uint16_t  m_drxInactivityTimer; ///< inactivity timer
   uint16_t  m_drxRetransmissionTimer; ///< retransmission timer
-  uint16_t  m_longDrxCycle; ///< long DRX cycle 
+  uint16_t  m_longDrxCycle; ///< long DRX cycle
   uint16_t  m_longDrxCycleStartOffset; ///< long DRX cycle start offset
   uint16_t  m_shortDrxCycle; ///< short DRX cycle
   uint8_t   m_drxShortCycleTimer; ///< short DRX cycle timer

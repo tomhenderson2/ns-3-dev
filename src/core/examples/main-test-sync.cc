@@ -139,7 +139,7 @@ test (void)
     }
 
   Ptr<SystemThread> st3 = Create<SystemThread> (
-    MakeCallback (&FakeNetDevice::Doit3, &fnd));
+      MakeCallback (&FakeNetDevice::Doit3, &fnd));
   st3->Start ();
 
   Simulator::Stop (Seconds (15.0));

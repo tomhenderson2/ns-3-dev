@@ -45,8 +45,7 @@ public:
    */
   EmuFdNetDeviceHelper ();
   virtual ~EmuFdNetDeviceHelper ()
-  {
-  }
+  {}
 
   /**
    * Get the device name of this device.

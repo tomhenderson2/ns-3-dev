@@ -78,8 +78,7 @@ BasicEnergyUpdateTest::BasicEnergyUpdateTest ()
 }
 
 BasicEnergyUpdateTest::~BasicEnergyUpdateTest ()
-{
-}
+{}
 
 bool
 BasicEnergyUpdateTest::DoRun (void)
@@ -191,30 +190,30 @@ BasicEnergyUpdateTest::StateSwitchTest (WifiPhyState state)
   double current = 0.0;
   switch (state)
     {
-    case WifiPhyState::IDLE:
-      current = devModel->GetIdleCurrentA ();
-      break;
-    case WifiPhyState::CCA_BUSY:
-      current = devModel->GetCcaBusyCurrentA ();
-      break;
-    case WifiPhyState::TX:
-      current = devModel->GetTxCurrentA ();
-      break;
-    case WifiPhyState::RX:
-      current = devModel->GetRxCurrentA ();
-      break;
-    case WifiPhyState::SWITCHING:
-      current = devModel->GetSwitchingCurrentA ();
-      break;
-    case WifiPhyState::SLEEP:
-      current = devModel->GetSleepCurrentA ();
-      break;
-    case WifiPhyState::OFF:
-      current = 0;
-      break;
-    default:
-      NS_FATAL_ERROR ("Undefined radio state: " << state);
-      break;
+      case WifiPhyState::IDLE:
+        current = devModel->GetIdleCurrentA ();
+        break;
+      case WifiPhyState::CCA_BUSY:
+        current = devModel->GetCcaBusyCurrentA ();
+        break;
+      case WifiPhyState::TX:
+        current = devModel->GetTxCurrentA ();
+        break;
+      case WifiPhyState::RX:
+        current = devModel->GetRxCurrentA ();
+        break;
+      case WifiPhyState::SWITCHING:
+        current = devModel->GetSwitchingCurrentA ();
+        break;
+      case WifiPhyState::SLEEP:
+        current = devModel->GetSleepCurrentA ();
+        break;
+      case WifiPhyState::OFF:
+        current = 0;
+        break;
+      default:
+        NS_FATAL_ERROR ("Undefined radio state: " << state);
+        break;
     }
   estRemainingEnergy -= current * voltage * m_timeS;
   estRemainingEnergy = std::max (0.0, estRemainingEnergy);
@@ -299,8 +298,7 @@ BasicEnergyDepletionTest::BasicEnergyDepletionTest ()
 }
 
 BasicEnergyDepletionTest::~BasicEnergyDepletionTest ()
-{
-}
+{}
 
 bool
 BasicEnergyDepletionTest::DoRun (void)

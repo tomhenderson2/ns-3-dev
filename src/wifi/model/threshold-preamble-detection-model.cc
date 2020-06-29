@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/log.h"
@@ -81,7 +81,7 @@ ThresholdPreambleDetectionModel::IsPreambleDetected (double rssi, double snr, do
       NS_LOG_DEBUG ("Received RSSI is below the target RSSI");
       return false;
     }
-  
+
 }
 
 } //namespace ns3

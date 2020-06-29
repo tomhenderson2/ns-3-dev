@@ -34,12 +34,12 @@ NS_LOG_COMPONENT_DEFINE ("IsotropicAntennaModel");
 NS_OBJECT_ENSURE_REGISTERED (IsotropicAntennaModel);
 
 
-TypeId 
+TypeId
 IsotropicAntennaModel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::IsotropicAntennaModel")
     .SetParent<AntennaModel> ()
-    .SetGroupName("Antenna")
+    .SetGroupName ("Antenna")
     .AddConstructor<IsotropicAntennaModel> ()
     .AddAttribute ("Gain",
                    "The gain of the antenna in dB",
@@ -55,7 +55,7 @@ IsotropicAntennaModel::IsotropicAntennaModel ()
   NS_LOG_FUNCTION (this);
 }
 
-double 
+double
 IsotropicAntennaModel::GetGainDb (Angles a)
 {
   NS_LOG_FUNCTION (this << a);

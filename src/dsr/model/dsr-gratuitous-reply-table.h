@@ -62,8 +62,7 @@ struct GraReplyEntry
     : m_replyTo (t),
       m_hearFrom (f),
       m_gratReplyHoldoff (h)
-  {
-  }
+  {}
 };
 /**
  * \ingroup dsr

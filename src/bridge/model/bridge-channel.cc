@@ -31,12 +31,12 @@ NS_LOG_COMPONENT_DEFINE ("BridgeChannel");
 
 NS_OBJECT_ENSURE_REGISTERED (BridgeChannel);
 
-TypeId 
+TypeId
 BridgeChannel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BridgeChannel")
     .SetParent<Channel> ()
-    .SetGroupName("Bridge")
+    .SetGroupName ("Bridge")
     .AddConstructor<BridgeChannel> ()
   ;
   return tid;

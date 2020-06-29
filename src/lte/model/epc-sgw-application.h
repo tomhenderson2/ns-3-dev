@@ -87,14 +87,13 @@ public:
   void AddPgw (Ipv4Address pgwAddr);
 
   /**
-   * Let the SGW be aware of a new eNB 
+   * Let the SGW be aware of a new eNB
    *
    * \param cellId the cell identifier
    * \param enbAddr the address of the eNB
    * \param sgwAddr the address of the SGW
    */
   void AddEnb (uint16_t cellId, Ipv4Address enbAddr, Ipv4Address sgwAddr);
-
 
 private:
   /**
@@ -218,19 +217,19 @@ private:
    */
   Ipv4Address m_pgwAddr;
 
- /**
-  * UDP socket to send/receive GTP-U packets to/from the S5 interface
-  */
+  /**
+   * UDP socket to send/receive GTP-U packets to/from the S5 interface
+   */
   Ptr<Socket> m_s5uSocket;
 
- /**
-  * UDP socket to send/receive GTP-C packets to/from the S5 interface
-  */
+  /**
+   * UDP socket to send/receive GTP-C packets to/from the S5 interface
+   */
   Ptr<Socket> m_s5cSocket;
 
- /**
-  * UDP socket to send/receive GTP-U packets to/from the S1-U interface
-  */
+  /**
+   * UDP socket to send/receive GTP-U packets to/from the S1-U interface
+   */
   Ptr<Socket> m_s1uSocket;
 
   /**

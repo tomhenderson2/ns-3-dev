@@ -48,6 +48,7 @@ public:
    */
   static TypeId GetTypeId (void);
   Emitter ();
+
 private:
   void DoInitialize (void);
   void Count (void);

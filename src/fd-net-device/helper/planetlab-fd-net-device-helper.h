@@ -49,8 +49,7 @@ public:
    */
   PlanetLabFdNetDeviceHelper ();
   virtual ~PlanetLabFdNetDeviceHelper ()
-  {
-  }
+  {}
 
   /**
    * Set the device IPv4 address.

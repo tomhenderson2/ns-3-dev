@@ -23,15 +23,14 @@
 #include "ns3/energy-harvester.h"
 
 namespace ns3 {
-  
+
 BasicEnergyHarvesterHelper::BasicEnergyHarvesterHelper ()
 {
   m_basicEnergyHarvester.SetTypeId ("ns3::BasicEnergyHarvester");
 }
 
 BasicEnergyHarvesterHelper::~BasicEnergyHarvesterHelper ()
-{
-}
+{}
 
 void
 BasicEnergyHarvesterHelper::Set (std::string name, const AttributeValue &v)
@@ -55,5 +54,5 @@ BasicEnergyHarvesterHelper::DoInstall (Ptr<EnergySource> source) const
   harvester->SetEnergySource (source);
   return harvester;
 }
-  
+
 } // namespace ns3

@@ -69,11 +69,9 @@ public:
 };
 DsdvHeaderTestCase::DsdvHeaderTestCase ()
   : TestCase ("Verifying the DSDV header")
-{
-}
+{}
 DsdvHeaderTestCase::~DsdvHeaderTestCase ()
-{
-}
+{}
 void
 DsdvHeaderTestCase::DoRun ()
 {
@@ -126,11 +124,9 @@ public:
 
 DsdvTableTestCase::DsdvTableTestCase ()
   : TestCase ("Dsdv Routing Table test case")
-{
-}
+{}
 DsdvTableTestCase::~DsdvTableTestCase ()
-{
-}
+{}
 void
 DsdvTableTestCase::DoRun ()
 {

@@ -3,7 +3,7 @@
  * Copyright (c) 2005,2006,2007 INRIA
  *
  * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as 
+ * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
  *
  * This program is distributed in the hope that it will be useful,
@@ -62,6 +62,7 @@ public:
    * \return the number of stream indices assigned by this model
    */
   int64_t AssignStreams (int64_t stream);
+
 private:
   /**
    * Subclasses must implement this; those not using random variables
@@ -90,6 +91,7 @@ public:
   RandomPropagationDelayModel ();
   virtual ~RandomPropagationDelayModel ();
   virtual Time GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+
 private:
   virtual int64_t DoAssignStreams (int64_t stream);
   Ptr<RandomVariableStream> m_variable; //!< random generator
@@ -122,6 +124,7 @@ public:
    * \returns the current propagation speed (m/s).
    */
   double GetSpeed (void) const;
+
 private:
   virtual int64_t DoAssignStreams (int64_t stream);
   double m_speed; //!< speed

@@ -49,8 +49,6 @@ public:
   LrWpanDataIfsTestCase ();
   virtual ~LrWpanDataIfsTestCase ();
 
-
-
 private:
   static void DataConfirm (LrWpanDataIfsTestCase *testcase,
                            Ptr<LrWpanNetDevice> dev,
@@ -78,14 +76,10 @@ private:
 
 LrWpanDataIfsTestCase::LrWpanDataIfsTestCase ()
   : TestCase ("Lrwpan: IFS with and without ACK")
-{
-
-}
+{}
 
 LrWpanDataIfsTestCase::~LrWpanDataIfsTestCase ()
-{
-
-}
+{}
 
 void
 LrWpanDataIfsTestCase::DataConfirm (LrWpanDataIfsTestCase *testcase, Ptr<LrWpanNetDevice> dev, McpsDataConfirmParams params)

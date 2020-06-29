@@ -46,12 +46,12 @@ NS_OBJECT_ENSURE_REGISTERED (ThreeGppHttpClient);
 
 ThreeGppHttpClient::ThreeGppHttpClient ()
   : m_state (NOT_STARTED),
-  m_socket (0),
-  m_objectBytesToBeReceived (0),
-  m_objectClientTs (MilliSeconds (0)),
-  m_objectServerTs (MilliSeconds (0)),
-  m_embeddedObjectsToBeRequested (0),
-  m_httpVariables (CreateObject<ThreeGppHttpVariables> ())
+    m_socket (0),
+    m_objectBytesToBeReceived (0),
+    m_objectClientTs (MilliSeconds (0)),
+    m_objectServerTs (MilliSeconds (0)),
+    m_embeddedObjectsToBeRequested (0),
+    m_httpVariables (CreateObject<ThreeGppHttpVariables> ())
 {
   NS_LOG_FUNCTION (this);
 }
@@ -162,31 +162,31 @@ ThreeGppHttpClient::GetStateString (ThreeGppHttpClient::State_t state)
 {
   switch (state)
     {
-    case NOT_STARTED:
-      return "NOT_STARTED";
-      break;
-    case CONNECTING:
-      return "CONNECTING";
-      break;
-    case EXPECTING_MAIN_OBJECT:
-      return "EXPECTING_MAIN_OBJECT";
-      break;
-    case PARSING_MAIN_OBJECT:
-      return "PARSING_MAIN_OBJECT";
-      break;
-    case EXPECTING_EMBEDDED_OBJECT:
-      return "EXPECTING_EMBEDDED_OBJECT";
-      break;
-    case READING:
-      return "READING";
-      break;
-    case STOPPED:
-      return "STOPPED";
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown state");
-      return "FATAL_ERROR";
-      break;
+      case NOT_STARTED:
+        return "NOT_STARTED";
+        break;
+      case CONNECTING:
+        return "CONNECTING";
+        break;
+      case EXPECTING_MAIN_OBJECT:
+        return "EXPECTING_MAIN_OBJECT";
+        break;
+      case PARSING_MAIN_OBJECT:
+        return "PARSING_MAIN_OBJECT";
+        break;
+      case EXPECTING_EMBEDDED_OBJECT:
+        return "EXPECTING_EMBEDDED_OBJECT";
+        break;
+      case READING:
+        return "READING";
+        break;
+      case STOPPED:
+        return "STOPPED";
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown state");
+        return "FATAL_ERROR";
+        break;
     }
 }
 
@@ -352,16 +352,16 @@ ThreeGppHttpClient::ReceivedDataCallback (Ptr<Socket> socket)
 
       switch (m_state)
         {
-        case EXPECTING_MAIN_OBJECT:
-          ReceiveMainObject (packet, from);
-          break;
-        case EXPECTING_EMBEDDED_OBJECT:
-          ReceiveEmbeddedObject (packet, from);
-          break;
-        default:
-          NS_FATAL_ERROR ("Invalid state " << GetStateString ()
-                                           << " for ReceivedData().");
-          break;
+          case EXPECTING_MAIN_OBJECT:
+            ReceiveMainObject (packet, from);
+            break;
+          case EXPECTING_EMBEDDED_OBJECT:
+            ReceiveEmbeddedObject (packet, from);
+            break;
+          default:
+            NS_FATAL_ERROR ("Invalid state " << GetStateString ()
+                                             << " for ReceivedData().");
+            break;
         }
 
     } // end of `while ((packet = socket->RecvFrom (from)))`

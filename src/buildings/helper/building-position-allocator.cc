@@ -66,7 +66,7 @@ RandomBuildingPositionAllocator::GetTypeId (void)
   return tid;
 }
 
-Vector 
+Vector
 RandomBuildingPositionAllocator::GetNext () const
 {
   NS_ASSERT_MSG (BuildingList::GetNBuildings () > 0, "no building found");
@@ -110,8 +110,7 @@ RandomBuildingPositionAllocator::AssignStreams (int64_t stream)
 NS_OBJECT_ENSURE_REGISTERED (OutdoorPositionAllocator);
 
 OutdoorPositionAllocator::OutdoorPositionAllocator ()
-{
-}
+{}
 
 TypeId
 OutdoorPositionAllocator::GetTypeId (void)
@@ -240,12 +239,12 @@ RandomRoomPositionAllocator::GetTypeId (void)
   return tid;
 }
 
-Vector 
+Vector
 RandomRoomPositionAllocator::GetNext () const
 {
   NS_LOG_FUNCTION (this);
   NS_ASSERT_MSG (BuildingList::GetNBuildings () > 0, "no building found");
- 
+
   if (m_roomListWithoutReplacement.empty ())
     {
       for (BuildingList::Iterator bit = BuildingList::Begin (); bit != BuildingList::End (); ++bit)
@@ -260,7 +259,7 @@ RandomRoomPositionAllocator::GetNext () const
                       RoomInfo i;
                       i.roomx = rx;
                       i.roomy = ry;
-                      i.floor = f; 
+                      i.floor = f;
                       i.b = *bit;
                       NS_LOG_LOGIC ("adding room (" << rx << ", " << ry << ", " << f << ")");
                       m_roomListWithoutReplacement.push_back (i);
@@ -283,7 +282,7 @@ RandomRoomPositionAllocator::GetNext () const
   double rdz =  (box.zMax - box.zMin) / r.b->GetNFloors ();
   double x1 = box.xMin + rdx * (r.roomx - 1);
   double x2 = box.xMin + rdx * r.roomx;
-  double y1 = box.yMin + rdy * (r.roomy -1);
+  double y1 = box.yMin + rdy * (r.roomy - 1);
   double y2 = box.yMin + rdy * r.roomy;
   double z1 = box.zMin + rdz * (r.floor - 1);
   double z2 = box.zMin + rdz * r.floor;
@@ -344,7 +343,7 @@ SameRoomPositionAllocator::GetTypeId (void)
   return tid;
 }
 
-Vector 
+Vector
 SameRoomPositionAllocator::GetNext () const
 {
   NS_LOG_FUNCTION (this);
@@ -377,7 +376,7 @@ SameRoomPositionAllocator::GetNext () const
   double rdz =  (box.zMax - box.zMin) / b->GetNFloors ();
   double x1 = box.xMin + rdx * (roomx - 1);
   double x2 = box.xMin + rdx * roomx;
-  double y1 = box.yMin + rdy * (roomy -1);
+  double y1 = box.yMin + rdy * (roomy - 1);
   double y2 = box.yMin + rdy * roomy;
   double z1 = box.zMin + rdz * (floor - 1);
   double z2 = box.zMin + rdz * floor;
@@ -440,7 +439,7 @@ FixedRoomPositionAllocator::GetNext () const
   double rdz =  (box.zMax - box.zMin) / bptr->GetNFloors ();
   double x1 = box.xMin + rdx * (roomx - 1);
   double x2 = box.xMin + rdx * roomx;
-  double y1 = box.yMin + rdy * (roomy -1);
+  double y1 = box.yMin + rdy * (roomy - 1);
   double y2 = box.yMin + rdy * roomy;
   double z1 = box.zMin + rdz * (floor - 1);
   double z2 = box.zMin + rdz * floor;

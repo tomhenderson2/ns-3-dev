@@ -168,7 +168,7 @@ NetDeviceQueueInterface::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NetDeviceQueueInterface")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<NetDeviceQueueInterface> ()
     .AddAttribute ("NTxQueues", "The number of device transmission queues",
                    TypeId::ATTR_GET | TypeId::ATTR_CONSTRUCT,
@@ -185,7 +185,9 @@ NetDeviceQueueInterface::NetDeviceQueueInterface ()
   NS_LOG_FUNCTION (this);
 
   // the default select queue callback returns 0
-  m_selectQueueCallback = [] (Ptr<QueueItem> item) { return 0; };
+  m_selectQueueCallback = [] (Ptr<QueueItem> item) {
+    return 0;
+  }
 }
 
 NetDeviceQueueInterface::~NetDeviceQueueInterface ()

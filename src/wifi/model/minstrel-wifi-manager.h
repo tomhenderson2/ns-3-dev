@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Duy Nguyen <duy@soe.ucsc.edu>
- *          Matías Richart <mrichart@fing.edu.uy>
+ *          Matas Richart <mrichart@fing.edu.uy>
  */
 
 #ifndef MINSTREL_WIFI_MANAGER_H
@@ -272,7 +272,7 @@ private:
   WifiTxVector DoGetRtsTxVector (WifiRemoteStation *station);
 
   bool DoNeedRetransmission (WifiRemoteStation *st,
-                                 Ptr<const Packet> packet, bool normally);
+                             Ptr<const Packet> packet, bool normally);
 
 
   /**

@@ -148,7 +148,7 @@ public:
 
   /**
    * \brief set the resource blocks (a.k.a. sub channels) to be used in the downlink for transmission
-   * 
+   *
    * \param mask a vector of integers, if the i-th value is j it means
    * that the j-th resource block is used for transmission in the
    * downlink. If there is no i such that the value of the i-th
@@ -167,7 +167,7 @@ public:
    */
   void SetDownlinkSubChannelsWithPowerAllocation (std::vector<int> mask);
   /**
-   * 
+   *
    * \return  a vector of integers, if the i-th value is j it means
    * that the j-th resource block is used for transmission in the
    * downlink. If there is no i such that the value of the i-th
@@ -306,7 +306,7 @@ public:
    * \param [in] rnti
    * \param [in] sinrLinear
    */
-  typedef void (* ReportUeSinrTracedCallback)
+  typedef void (*ReportUeSinrTracedCallback)
     (uint16_t cellId, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
 
   /**
@@ -317,7 +317,7 @@ public:
    * \deprecated The non-const \c Ptr<SpectrumValue> argument is deprecated
    * and will be changed to \c Ptr<const SpectrumValue> in a future release.
    */
-  typedef void (* ReportInterferenceTracedCallback)
+  typedef void (*ReportInterferenceTracedCallback)
     (uint16_t cellId, Ptr<SpectrumValue> spectrumValue);
 
 private:

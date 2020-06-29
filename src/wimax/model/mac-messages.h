@@ -90,6 +90,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_type; ///< type
 };
@@ -276,6 +277,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
 
@@ -334,7 +336,7 @@ private:
   uint32_t m_frameNumber;
 
   /**
-   * Initial Ranging opportunity (1–255) in which the associated RNG_REQ message was detected by the BS.
+   * Initial Ranging opportunity (1255) in which the associated RNG_REQ message was detected by the BS.
    * Usage is mutually exclusive with SS MAC Address
    */
   uint8_t m_initRangOppNumber;
@@ -538,6 +540,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint16_t m_transactionId; ///< transaction ID
   uint8_t m_confirmationCode; ///< confirmation code
@@ -613,8 +616,9 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
-  uint16_t m_transactionId; ///< transaction ID 
+  uint16_t m_transactionId; ///< transaction ID
   uint8_t m_confirmationCode; ///< confirmation code
 };
 
@@ -694,6 +698,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
 

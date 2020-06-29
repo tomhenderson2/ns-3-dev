@@ -193,7 +193,7 @@ TestDeterministicByTime (Ptr<PropagationLossModel> model,
     b->SetPosition (Vector (distance, 0.0, 0.0));
 
     Time start = Simulator::Now ();
-    while( Simulator::Now () < start + timeTotal )
+    while ( Simulator::Now () < start + timeTotal )
       {
         // CalcRxPower() returns dBm.
         double rxPowerDbm = model->CalcRxPower (txPowerDbm, a, b);
@@ -221,7 +221,7 @@ int main (int argc, char *argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-  
+
   GnuplotCollection gnuplots ("main-propagation-loss.pdf");
 
   {

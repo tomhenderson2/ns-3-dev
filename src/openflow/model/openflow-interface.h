@@ -129,8 +129,7 @@ struct Port
             tx_bytes (0),
             tx_dropped (0),
             mpls_ttl0_dropped (0)
-  {
-  }
+  {}
 
   uint32_t config;            ///< Some subset of OFPPC_* flags.
   uint32_t state;             ///< Some subset of OFPPS_* flags.
@@ -198,6 +197,7 @@ public:
   };
 
   ofp_stats_types type;
+
 private:
   int DescStatsDump (void *state, ofpbuf *buffer);
 
@@ -367,8 +367,7 @@ public:
    * \param buffer The message.
    */
   virtual void ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer)
-  {
-  }
+  {}
 
   /**
    * \brief Starts a callback-based, reliable, possibly multi-message reply to a request made by the controller.
@@ -441,7 +440,7 @@ public:
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   void ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer);
 };
 
@@ -541,7 +540,7 @@ void ExecuteVendor (ofpbuf *buffer, const sw_flow_key *key, const ofp_action_hea
  */
 uint16_t ValidateVendor (const sw_flow_key *key, const ofp_action_header *ah, uint16_t len);
 
-/* 
+/*
  * From datapath.c
  * Buffers are identified to userspace by a 31-bit opaque ID.  We divide the ID
  * into a buffer number (low bits) and a cookie (high bits).  The buffer number

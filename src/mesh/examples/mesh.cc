@@ -25,7 +25,7 @@
  * When topology is created, UDP ping is installed to opposite corners
  * by diagonals. packet size of the UDP ping and interval between two
  * successive packets is configurable.
- * 
+ *
  *  m_xSize * step
  *  |<--------->|
  *   step
@@ -80,6 +80,7 @@ public:
    * \returns the test status
    */
   int Run ();
+
 private:
   int       m_xSize; ///< X size
   int       m_ySize; ///< Y size
@@ -102,6 +103,7 @@ private:
   Ipv4InterfaceContainer interfaces;
   /// MeshHelper. Report is not static methods
   MeshHelper mesh;
+
 private:
   /// Create nodes and setup their mobility
   void CreateNodes ();
@@ -112,22 +114,21 @@ private:
   /// Print mesh devices diagnostics
   void Report ();
 };
-MeshTest::MeshTest () :
-  m_xSize (3),
-  m_ySize (3),
-  m_step (100.0),
-  m_randomStart (0.1),
-  m_totalTime (100.0),
-  m_packetInterval (0.1),
-  m_packetSize (1024),
-  m_nIfaces (1),
-  m_chan (true),
-  m_pcap (false),
-  m_ascii (false),
-  m_stack ("ns3::Dot11sStack"),
-  m_root ("ff:ff:ff:ff:ff:ff")
-{
-}
+MeshTest::MeshTest ()
+  : m_xSize (3),
+    m_ySize (3),
+    m_step (100.0),
+    m_randomStart (0.1),
+    m_totalTime (100.0),
+    m_packetInterval (0.1),
+    m_packetSize (1024),
+    m_nIfaces (1),
+    m_chan (true),
+    m_pcap (false),
+    m_ascii (false),
+    m_stack ("ns3::Dot11sStack"),
+    m_root ("ff:ff:ff:ff:ff:ff")
+{}
 void
 MeshTest::Configure (int argc, char *argv[])
 {
@@ -157,11 +158,11 @@ MeshTest::Configure (int argc, char *argv[])
 }
 void
 MeshTest::CreateNodes ()
-{ 
+{
   /*
    * Create m_ySize*m_xSize stations to form a grid topology
    */
-  nodes.Create (m_ySize*m_xSize);
+  nodes.Create (m_ySize * m_xSize);
   // Configure YansWifiChannel
   YansWifiPhyHelper wifiPhy = YansWifiPhyHelper::Default ();
   YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default ();
@@ -207,7 +208,9 @@ MeshTest::CreateNodes ()
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (nodes);
   if (m_pcap)
-    wifiPhy.EnablePcapAll (std::string ("mp-"));
+    {
+      wifiPhy.EnablePcapAll (std::string ("mp-"));
+    }
   if (m_ascii)
     {
       AsciiTraceHelper ascii;
@@ -231,10 +234,10 @@ MeshTest::InstallApplication ()
   serverApps.Start (Seconds (0.0));
   serverApps.Stop (Seconds (m_totalTime));
   UdpEchoClientHelper echoClient (interfaces.GetAddress (0), 9);
-  echoClient.SetAttribute ("MaxPackets", UintegerValue ((uint32_t)(m_totalTime*(1/m_packetInterval))));
+  echoClient.SetAttribute ("MaxPackets", UintegerValue ((uint32_t)(m_totalTime * (1 / m_packetInterval))));
   echoClient.SetAttribute ("Interval", TimeValue (Seconds (m_packetInterval)));
   echoClient.SetAttribute ("PacketSize", UintegerValue (m_packetSize));
-  ApplicationContainer clientApps = echoClient.Install (nodes.Get (m_xSize*m_ySize-1));
+  ApplicationContainer clientApps = echoClient.Install (nodes.Get (m_xSize * m_ySize - 1));
   clientApps.Start (Seconds (0.0));
   clientApps.Stop (Seconds (m_totalTime));
 }
@@ -273,7 +276,7 @@ MeshTest::Report ()
 int
 main (int argc, char *argv[])
 {
-  MeshTest t; 
+  MeshTest t;
   t.Configure (argc, argv);
   return t.Run ();
 }

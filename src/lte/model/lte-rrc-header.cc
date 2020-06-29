@@ -48,15 +48,14 @@ NS_LOG_COMPONENT_DEFINE ("RrcHeader");
 
 //////////////////// RrcAsn1Header class ///////////////////////////////
 RrcAsn1Header::RrcAsn1Header ()
-{
-}
+{}
 
 TypeId
 RrcAsn1Header::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RrcAsn1Header")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
   ;
   return tid;
 }
@@ -79,12 +78,24 @@ RrcAsn1Header::BandwidthToEnum (uint16_t bandwidth) const
   int n;
   switch (bandwidth)
     {
-      case 6: n = 0; break;
-      case 15: n = 1; break;
-      case 25: n = 2; break;
-      case 50: n = 3; break;
-      case 75: n = 4; break;
-      case 100: n = 5; break;
+      case 6:
+        n = 0;
+        break;
+      case 15:
+        n = 1;
+        break;
+      case 25:
+        n = 2;
+        break;
+      case 50:
+        n = 3;
+        break;
+      case 75:
+        n = 4;
+        break;
+      case 100:
+        n = 5;
+        break;
       default:
         NS_FATAL_ERROR ("Wrong bandwidth: " << bandwidth);
     }
@@ -97,12 +108,24 @@ RrcAsn1Header::EnumToBandwidth (int n) const
   uint16_t bw;
   switch (n)
     {
-      case 0: bw = 6; break;
-      case 1: bw = 15; break;
-      case 2: bw = 25; break;
-      case 3: bw = 50; break;
-      case 4: bw = 75; break;
-      case 5: bw = 100; break;
+      case 0:
+        bw = 6;
+        break;
+      case 1:
+        bw = 15;
+        break;
+      case 2:
+        bw = 25;
+        break;
+      case 3:
+        bw = 50;
+        break;
+      case 4:
+        bw = 75;
+        break;
+      case 5:
+        bw = 100;
+        break;
       default:
         NS_FATAL_ERROR ("Wrong enum value for bandwidth: " << n);
     }
@@ -137,56 +160,56 @@ RrcAsn1Header::SerializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> drbTo
 
       switch (it->rlcConfig.choice)
         {
-        case LteRrcSap::RlcConfig::UM_BI_DIRECTIONAL:
-          // Serialize rlc-Config choice
-          SerializeChoice (4,1,true);
+          case LteRrcSap::RlcConfig::UM_BI_DIRECTIONAL:
+            // Serialize rlc-Config choice
+            SerializeChoice (4,1,true);
 
-          // Serialize UL-UM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (2,0);  // sn-FieldLength
+            // Serialize UL-UM-RLC
+            SerializeSequence (std::bitset<0> (),false);
+            SerializeEnum (2,0); // sn-FieldLength
 
-          // Serialize DL-UM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (2,0);  // sn-FieldLength
-          SerializeEnum (32,0);  // t-Reordering
-          break;
+            // Serialize DL-UM-RLC
+            SerializeSequence (std::bitset<0> (),false);
+            SerializeEnum (2,0); // sn-FieldLength
+            SerializeEnum (32,0); // t-Reordering
+            break;
 
-        case LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_UL:
-          // Serialize rlc-Config choice
-          SerializeChoice (4,2,true);
+          case LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_UL:
+            // Serialize rlc-Config choice
+            SerializeChoice (4,2,true);
 
-          // Serialize UL-UM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (2,0);  // sn-FieldLength
-          break;
+            // Serialize UL-UM-RLC
+            SerializeSequence (std::bitset<0> (),false);
+            SerializeEnum (2,0); // sn-FieldLength
+            break;
 
-        case LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_DL:
-          // Serialize rlc-Config choice
-          SerializeChoice (4,3,true);
+          case LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_DL:
+            // Serialize rlc-Config choice
+            SerializeChoice (4,3,true);
 
-          // Serialize DL-UM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (2,0);  // sn-FieldLength
-          SerializeEnum (32,0);  // t-Reordering
-          break;
+            // Serialize DL-UM-RLC
+            SerializeSequence (std::bitset<0> (),false);
+            SerializeEnum (2,0); // sn-FieldLength
+            SerializeEnum (32,0); // t-Reordering
+            break;
 
-        case LteRrcSap::RlcConfig::AM:
-        default:
-          // Serialize rlc-Config choice
-          SerializeChoice (4,0,true);
+          case LteRrcSap::RlcConfig::AM:
+          default:
+            // Serialize rlc-Config choice
+            SerializeChoice (4,0,true);
 
-          // Serialize UL-AM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (64,0);  // t-PollRetransmit
-          SerializeEnum (8,0);   // pollPDU
-          SerializeEnum (16,0);  // pollByte
-          SerializeEnum (8,0);   // maxRetxThreshold
+            // Serialize UL-AM-RLC
+            SerializeSequence (std::bitset<0> (),false);
+            SerializeEnum (64,0); // t-PollRetransmit
+            SerializeEnum (8,0); // pollPDU
+            SerializeEnum (16,0); // pollByte
+            SerializeEnum (8,0); // maxRetxThreshold
 
-          // Serialize DL-AM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (32,0);  // t-Reordering
-          SerializeEnum (64,0);  // t-StatusProhibit
-          break;
+            // Serialize DL-AM-RLC
+            SerializeSequence (std::bitset<0> (),false);
+            SerializeEnum (32,0); // t-Reordering
+            SerializeEnum (64,0); // t-StatusProhibit
+            break;
         }
 
       // Serialize logicalChannelIdentity ::=INTEGER (3..10)
@@ -221,7 +244,7 @@ RrcAsn1Header::SerializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> srbTo
       // 2 options, selected option 0 (var "explicitValue", of type LogicalChannelConfig)
       SerializeChoice (2,0,false);
 
-      // Serialize LogicalChannelConfig 
+      // Serialize LogicalChannelConfig
       SerializeLogicalChannelConfig (it->logicalChannelConfig);
     }
 }
@@ -244,29 +267,29 @@ RrcAsn1Header::SerializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig lo
   int prioritizedBitRate;
   switch (logicalChannelConfig.prioritizedBitRateKbps)
     {
-    case 0:
-      prioritizedBitRate = 0;
-      break;
-    case 8:
-      prioritizedBitRate = 1;
-      break;
-    case 16:
-      prioritizedBitRate = 2;
-      break;
-    case 32:
-      prioritizedBitRate = 3;
-      break;
-    case 64:
-      prioritizedBitRate = 4;
-      break;
-    case 128:
-      prioritizedBitRate = 5;
-      break;
-    case 256:
-      prioritizedBitRate = 6;
-      break;
-    default:
-      prioritizedBitRate = 7;          // Infinity
+      case 0:
+        prioritizedBitRate = 0;
+        break;
+      case 8:
+        prioritizedBitRate = 1;
+        break;
+      case 16:
+        prioritizedBitRate = 2;
+        break;
+      case 32:
+        prioritizedBitRate = 3;
+        break;
+      case 64:
+        prioritizedBitRate = 4;
+        break;
+      case 128:
+        prioritizedBitRate = 5;
+        break;
+      case 256:
+        prioritizedBitRate = 6;
+        break;
+      default:
+        prioritizedBitRate = 7;        // Infinity
     }
   SerializeEnum (16,prioritizedBitRate);
 
@@ -274,26 +297,26 @@ RrcAsn1Header::SerializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig lo
   int bucketSizeDuration;
   switch (logicalChannelConfig.bucketSizeDurationMs)
     {
-    case 50:
-      bucketSizeDuration = 0;
-      break;
-    case 100:
-      bucketSizeDuration = 1;
-      break;
-    case 150:
-      bucketSizeDuration = 2;
-      break;
-    case 300:
-      bucketSizeDuration = 3;
-      break;
-    case 500:
-      bucketSizeDuration = 4;
-      break;
-    case 1000:
-      bucketSizeDuration = 5;
-      break;
-    default:
-      bucketSizeDuration = 5;
+      case 50:
+        bucketSizeDuration = 0;
+        break;
+      case 100:
+        bucketSizeDuration = 1;
+        break;
+      case 150:
+        bucketSizeDuration = 2;
+        break;
+      case 300:
+        bucketSizeDuration = 3;
+        break;
+      case 500:
+        bucketSizeDuration = 4;
+        break;
+      case 1000:
+        bucketSizeDuration = 5;
+        break;
+      default:
+        bucketSizeDuration = 5;
     }
   SerializeEnum (8,bucketSizeDuration);
 
@@ -337,42 +360,42 @@ RrcAsn1Header::SerializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedica
       // Serialize SoundingRS-UL-ConfigDedicated choice:
       switch (physicalConfigDedicated.soundingRsUlConfigDedicated.type)
         {
-        case LteRrcSap::SoundingRsUlConfigDedicated::RESET:
-          SerializeChoice (2,0,false);
-          SerializeNull ();
-          break;
+          case LteRrcSap::SoundingRsUlConfigDedicated::RESET:
+            SerializeChoice (2,0,false);
+            SerializeNull ();
+            break;
 
-        case LteRrcSap::SoundingRsUlConfigDedicated::SETUP:
-        default:
-          // 2 options, selected: 1 (setup)
-          SerializeChoice (2,1,false);
+          case LteRrcSap::SoundingRsUlConfigDedicated::SETUP:
+          default:
+            // 2 options, selected: 1 (setup)
+            SerializeChoice (2,1,false);
 
-          // Serialize setup sequence
-          // 0 optional / default fields, no extension marker.
-          SerializeSequence (std::bitset<0> (),false);
+            // Serialize setup sequence
+            // 0 optional / default fields, no extension marker.
+            SerializeSequence (std::bitset<0> (),false);
 
-          // Serialize srs-Bandwidth
-          SerializeEnum (4,physicalConfigDedicated.soundingRsUlConfigDedicated.srsBandwidth);
+            // Serialize srs-Bandwidth
+            SerializeEnum (4,physicalConfigDedicated.soundingRsUlConfigDedicated.srsBandwidth);
 
-          // Serialize  srs-HoppingBandwidth
-          SerializeEnum (4,0);
+            // Serialize  srs-HoppingBandwidth
+            SerializeEnum (4,0);
 
-          // Serialize freqDomainPosition
-          SerializeInteger (0,0,23);
+            // Serialize freqDomainPosition
+            SerializeInteger (0,0,23);
 
-          // Serialize duration
-          SerializeBoolean (false);
+            // Serialize duration
+            SerializeBoolean (false);
 
-          // Serialize srs-ConfigIndex
-          SerializeInteger (physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex,0,1023);
+            // Serialize srs-ConfigIndex
+            SerializeInteger (physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex,0,1023);
 
-          // Serialize transmissionComb
-          SerializeInteger (0,0,1);
+            // Serialize transmissionComb
+            SerializeInteger (0,0,1);
 
-          // Serialize cyclicShift
-          SerializeEnum (8,0);
+            // Serialize cyclicShift
+            SerializeEnum (8,0);
 
-          break;
+            break;
         }
     }
 
@@ -462,7 +485,7 @@ RrcAsn1Header::SerializeSystemInformationBlockType1 (LteRrcSap::SystemInformatio
   // Serialize plmn-IdentityList
   SerializeSequenceOf (1,6,1);
 
-  // PLMN-IdentityInfo 
+  // PLMN-IdentityInfo
   SerializeSequence (std::bitset<0> (),false);
 
   SerializePlmnIdentity (systemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity);
@@ -563,21 +586,21 @@ RrcAsn1Header::SerializeRadioResourceConfigCommonSib (LteRrcSap::RadioResourceCo
   // rach-ConfigCommon
   SerializeRachConfigCommon (radioResourceConfigCommonSib.rachConfigCommon);
 
-  // bcch-Config 
+  // bcch-Config
   SerializeSequence (std::bitset<0> (0),false);
   SerializeEnum (4,0); // modificationPeriodCoeff
-  // pcch-Config 
+  // pcch-Config
   SerializeSequence (std::bitset<0> (0),false);
   SerializeEnum (4,0); // defaultPagingCycle
   SerializeEnum (8,0); // nB
-  // prach-Config 
+  // prach-Config
   SerializeSequence (std::bitset<1> (0),false);
   SerializeInteger (0,0,1023); // rootSequenceIndex
-  // pdsch-ConfigCommon 
+  // pdsch-ConfigCommon
   SerializeSequence (std::bitset<0> (0),false);
   SerializeInteger (0,-60,50); // referenceSignalPower
   SerializeInteger (0,0,3); // p-b
-  // pusch-ConfigCommon 
+  // pusch-ConfigCommon
   SerializeSequence (std::bitset<0> (0),false);
   SerializeSequence (std::bitset<0> (0),false); // pusch-ConfigBasic
   SerializeInteger (1,1,4); // n-SB
@@ -589,16 +612,16 @@ RrcAsn1Header::SerializeRadioResourceConfigCommonSib (LteRrcSap::RadioResourceCo
   SerializeInteger (0,0,29); // groupAssignmentPUSCH
   SerializeBoolean (false); // sequenceHoppingEnabled
   SerializeInteger (0,0,7); // cyclicShift
-  // pucch-ConfigCommon 
+  // pucch-ConfigCommon
   SerializeSequence (std::bitset<0> (0),false);
   SerializeEnum (3,0); // deltaPUCCH-Shift
   SerializeInteger (0,0,98); // nRB-CQI
   SerializeInteger (0,0,7); // nCS-AN
   SerializeInteger (0,0,2047); // n1PUCCH-AN
-  // soundingRS-UL-ConfigCommon 
+  // soundingRS-UL-ConfigCommon
   SerializeChoice (2,0,false);
   SerializeNull (); // release
-  // uplinkPowerControlCommon 
+  // uplinkPowerControlCommon
   SerializeSequence (std::bitset<0> (0),false);
   SerializeInteger (0,-126,24); // p0-NominalPUSCH
   SerializeEnum (8,0); // alpha
@@ -610,7 +633,7 @@ RrcAsn1Header::SerializeRadioResourceConfigCommonSib (LteRrcSap::RadioResourceCo
   SerializeEnum (3,0); // deltaF-PUCCH-Format2a
   SerializeEnum (3,0); // deltaF-PUCCH-Format2b
   SerializeInteger (0,-1,6);
-  // ul-CyclicPrefixLength 
+  // ul-CyclicPrefixLength
   SerializeEnum (2,0);
 }
 
@@ -650,12 +673,12 @@ RrcAsn1Header::SerializeMeasResults (LteRrcSap::MeasResults measResults) const
       measResults.haveMeasResultNeighCells = false;
     }
 
-    std::bitset<4> measResultOptional;
-    measResultOptional.set (3,  measResults.haveScellsMeas);
-    measResultOptional.set (2, false); //LocationInfo-r10
-    measResultOptional.set (1, false); // MeasResultForECID-r9
-    measResultOptional.set (0, measResults.haveMeasResultNeighCells);
-    SerializeSequence(measResultOptional,true);
+  std::bitset<4> measResultOptional;
+  measResultOptional.set (3,  measResults.haveScellsMeas);
+  measResultOptional.set (2, false);   //LocationInfo-r10
+  measResultOptional.set (1, false);   // MeasResultForECID-r9
+  measResultOptional.set (0, measResults.haveMeasResultNeighCells);
+  SerializeSequence (measResultOptional,true);
 
   // Serialize measId
   SerializeInteger (measResults.measId,1,MAX_MEAS_ID);
@@ -728,40 +751,40 @@ RrcAsn1Header::SerializeMeasResults (LteRrcSap::MeasResults measResults) const
             }
         }
     }
-    if (measResults.haveScellsMeas)
-      {
-        // Serialize measResultNeighCells
-        SerializeSequenceOf (measResults.measScellResultList.measResultScell.size (),MAX_SCELL_REPORT,1);
-        // serialize MeasResultServFreqList-r10 elements in the list
-        std::list<LteRrcSap::MeasResultScell>::iterator it;
-        for (it = measResults.measScellResultList.measResultScell.begin (); it != measResults.measScellResultList.measResultScell.end (); it++)
-          {
-            // Serialize measId
-            SerializeInteger (it->servFreqId,0,MAX_MEAS_ID); // ToDo: change with FreqId, currently is the componentCarrierId
-             // Serialize MeasResultServFreqList
-            std::bitset<2> measResultScellPresent;
-            measResultScellPresent[0] = measResults.measScellResultList.haveMeasurementResultsServingSCells;
-            measResultScellPresent[1] = measResults.measScellResultList.haveMeasurementResultsNeighCell; // Not implemented
-            SerializeSequence (measResultScellPresent,true);
+  if (measResults.haveScellsMeas)
+    {
+      // Serialize measResultNeighCells
+      SerializeSequenceOf (measResults.measScellResultList.measResultScell.size (),MAX_SCELL_REPORT,1);
+      // serialize MeasResultServFreqList-r10 elements in the list
+      std::list<LteRrcSap::MeasResultScell>::iterator it;
+      for (it = measResults.measScellResultList.measResultScell.begin (); it != measResults.measScellResultList.measResultScell.end (); it++)
+        {
+          // Serialize measId
+          SerializeInteger (it->servFreqId,0,MAX_MEAS_ID);   // ToDo: change with FreqId, currently is the componentCarrierId
+          // Serialize MeasResultServFreqList
+          std::bitset<2> measResultScellPresent;
+          measResultScellPresent[0] = measResults.measScellResultList.haveMeasurementResultsServingSCells;
+          measResultScellPresent[1] = measResults.measScellResultList.haveMeasurementResultsNeighCell;   // Not implemented
+          SerializeSequence (measResultScellPresent,true);
 
-            // Serialize measResult
-            std::bitset<2> measResultScellFieldsPresent;
-            measResultScellFieldsPresent[1] = it->haveRsrpResult;
-            measResultScellFieldsPresent[0] = it->haveRsrqResult;
-            SerializeSequence (measResultScellFieldsPresent,true);
+          // Serialize measResult
+          std::bitset<2> measResultScellFieldsPresent;
+          measResultScellFieldsPresent[1] = it->haveRsrpResult;
+          measResultScellFieldsPresent[0] = it->haveRsrqResult;
+          SerializeSequence (measResultScellFieldsPresent,true);
 
-            if (it->haveRsrpResult)
-              {
-                SerializeInteger (it->rsrpResult,0,97);
-              }
+          if (it->haveRsrpResult)
+            {
+              SerializeInteger (it->rsrpResult,0,97);
+            }
 
-            if (it->haveRsrqResult)
-              {
-                SerializeInteger (it->rsrqResult,0,34);
-              }
-            
-          }
-      }
+          if (it->haveRsrqResult)
+            {
+              SerializeInteger (it->rsrqResult,0,34);
+            }
+
+        }
+    }
 }
 
 void
@@ -781,11 +804,11 @@ RrcAsn1Header::SerializePlmnIdentity (uint32_t plmnId) const
       plmnId -= n * pow (10,i);
     }
 
-  // cellReservedForOperatorUse 
+  // cellReservedForOperatorUse
   SerializeEnum (2,0);
 }
 
-void 
+void
 RrcAsn1Header::SerializeRachConfigCommon (LteRrcSap::RachConfigCommon rachConfigCommon) const
 {
   // rach-ConfigCommon
@@ -797,56 +820,56 @@ RrcAsn1Header::SerializeRachConfigCommon (LteRrcSap::RachConfigCommon rachConfig
   // numberOfRA-Preambles
   switch (rachConfigCommon.preambleInfo.numberOfRaPreambles)
     {
-    case 4:
-      SerializeEnum (16,0);
-      break;
-    case 8:
-      SerializeEnum (16,1);
-      break;
-    case 12:
-      SerializeEnum (16,2);
-      break;
-    case 16:
-      SerializeEnum (16,3);
-      break;
-    case 20:
-      SerializeEnum (16,4);
-      break;
-    case 24:
-      SerializeEnum (16,5);
-      break;
-    case 28:
-      SerializeEnum (16,6);
-      break;
-    case 32:
-      SerializeEnum (16,7);
-      break;
-    case 36:
-      SerializeEnum (16,8);
-      break;
-    case 40:
-      SerializeEnum (16,9);
-      break;
-    case 44:
-      SerializeEnum (16,10);
-      break;
-    case 48:
-      SerializeEnum (16,11);
-      break;
-    case 52:
-      SerializeEnum (16,12);
-      break;
-    case 56:
-      SerializeEnum (16,13);
-      break;
-    case 60:
-      SerializeEnum (16,14);
-      break;
-    case 64:
-      SerializeEnum (16,15);
-      break;
-    default:
-      NS_FATAL_ERROR ("Wrong numberOfRA-Preambles value");
+      case 4:
+        SerializeEnum (16,0);
+        break;
+      case 8:
+        SerializeEnum (16,1);
+        break;
+      case 12:
+        SerializeEnum (16,2);
+        break;
+      case 16:
+        SerializeEnum (16,3);
+        break;
+      case 20:
+        SerializeEnum (16,4);
+        break;
+      case 24:
+        SerializeEnum (16,5);
+        break;
+      case 28:
+        SerializeEnum (16,6);
+        break;
+      case 32:
+        SerializeEnum (16,7);
+        break;
+      case 36:
+        SerializeEnum (16,8);
+        break;
+      case 40:
+        SerializeEnum (16,9);
+        break;
+      case 44:
+        SerializeEnum (16,10);
+        break;
+      case 48:
+        SerializeEnum (16,11);
+        break;
+      case 52:
+        SerializeEnum (16,12);
+        break;
+      case 56:
+        SerializeEnum (16,13);
+        break;
+      case 60:
+        SerializeEnum (16,14);
+        break;
+      case 64:
+        SerializeEnum (16,15);
+        break;
+      default:
+        NS_FATAL_ERROR ("Wrong numberOfRA-Preambles value");
     }
 
   SerializeSequence (std::bitset<0> (0),false); // powerRampingParameters
@@ -857,72 +880,72 @@ RrcAsn1Header::SerializeRachConfigCommon (LteRrcSap::RachConfigCommon rachConfig
   // preambleTransMax
   switch (rachConfigCommon.raSupervisionInfo.preambleTransMax)
     {
-    case 3:
-      SerializeEnum (11,0);
-      break;
-    case 4:
-      SerializeEnum (11,1);
-      break;
-    case 5:
-      SerializeEnum (11,2);
-      break;
-    case 6:
-      SerializeEnum (11,3);
-      break;
-    case 7:
-      SerializeEnum (11,4);
-      break;
-    case 8:
-      SerializeEnum (11,5);
-      break;
-    case 10:
-      SerializeEnum (11,6);
-      break;
-    case 20:
-      SerializeEnum (11,7);
-      break;
-    case 50:
-      SerializeEnum (11,8);
-      break;
-    case 100:
-      SerializeEnum (11,9);
-      break;
-    case 200:
-      SerializeEnum (11,10);
-      break;
-    default:
-      SerializeEnum (11,0);
+      case 3:
+        SerializeEnum (11,0);
+        break;
+      case 4:
+        SerializeEnum (11,1);
+        break;
+      case 5:
+        SerializeEnum (11,2);
+        break;
+      case 6:
+        SerializeEnum (11,3);
+        break;
+      case 7:
+        SerializeEnum (11,4);
+        break;
+      case 8:
+        SerializeEnum (11,5);
+        break;
+      case 10:
+        SerializeEnum (11,6);
+        break;
+      case 20:
+        SerializeEnum (11,7);
+        break;
+      case 50:
+        SerializeEnum (11,8);
+        break;
+      case 100:
+        SerializeEnum (11,9);
+        break;
+      case 200:
+        SerializeEnum (11,10);
+        break;
+      default:
+        SerializeEnum (11,0);
     }
 
   // ra-ResponseWindowSize
   switch (rachConfigCommon.raSupervisionInfo.raResponseWindowSize)
     {
-    case 2:
-      SerializeEnum (8,0);
-      break;
-    case 3:
-      SerializeEnum (8,1);
-      break;
-    case 4:
-      SerializeEnum (8,2);
-      break;
-    case 5:
-      SerializeEnum (8,3);
-      break;
-    case 6:
-      SerializeEnum (8,4);
-      break;
-    case 7:
-      SerializeEnum (8,5);
-      break;
-    case 8:
-      SerializeEnum (8,6);
-      break;
-    case 10:
-      SerializeEnum (8,7);
-      break;
-    default:
-      SerializeEnum (8,0);
+      case 2:
+        SerializeEnum (8,0);
+        break;
+      case 3:
+        SerializeEnum (8,1);
+        break;
+      case 4:
+        SerializeEnum (8,2);
+        break;
+      case 5:
+        SerializeEnum (8,3);
+        break;
+      case 6:
+        SerializeEnum (8,4);
+        break;
+      case 7:
+        SerializeEnum (8,5);
+        break;
+      case 8:
+        SerializeEnum (8,6);
+        break;
+      case 10:
+        SerializeEnum (8,7);
+        break;
+      default:
+        SerializeEnum (8,0);
     }
 
   SerializeEnum (8,0); // mac-ContentionResolutionTimer
@@ -931,20 +954,20 @@ RrcAsn1Header::SerializeRachConfigCommon (LteRrcSap::RachConfigCommon rachConfig
   // connEstFailCount
   switch (rachConfigCommon.txFailParam.connEstFailCount)
     {
-    case 1:
-      SerializeEnum (8,1);
-      break;
-    case 2:
-      SerializeEnum (8,2);
-      break;
-    case 3:
-      SerializeEnum (8,3);
-      break;
-    case 4:
-      SerializeEnum (8,4);
-      break;
-    default:
-      SerializeEnum (8,1);
+      case 1:
+        SerializeEnum (8,1);
+        break;
+      case 2:
+        SerializeEnum (8,2);
+        break;
+      case 3:
+        SerializeEnum (8,3);
+        break;
+      case 4:
+        SerializeEnum (8,4);
+        break;
+      default:
+        SerializeEnum (8,1);
     }
 }
 
@@ -953,101 +976,101 @@ RrcAsn1Header::SerializeQoffsetRange (int8_t qOffsetRange) const
 {
   switch (qOffsetRange)
     {
-    case -24:
-      SerializeEnum (31,0);
-      break;
-    case -22:
-      SerializeEnum (31,1);
-      break;
-    case -20:
-      SerializeEnum (31,2);
-      break;
-    case -18:
-      SerializeEnum (31,3);
-      break;
-    case -16:
-      SerializeEnum (31,4);
-      break;
-    case -14:
-      SerializeEnum (31,5);
-      break;
-    case -12:
-      SerializeEnum (31,6);
-      break;
-    case -10:
-      SerializeEnum (31,7);
-      break;
-    case -8:
-      SerializeEnum (31,8);
-      break;
-    case -6:
-      SerializeEnum (31,9);
-      break;
-    case -5:
-      SerializeEnum (31,10);
-      break;
-    case -4:
-      SerializeEnum (31,11);
-      break;
-    case -3:
-      SerializeEnum (31,12);
-      break;
-    case -2:
-      SerializeEnum (31,13);
-      break;
-    case -1:
-      SerializeEnum (31,14);
-      break;
-    case 0:
-      SerializeEnum (31,15);
-      break;
-    case 1:
-      SerializeEnum (31,16);
-      break;
-    case 2:
-      SerializeEnum (31,17);
-      break;
-    case 3:
-      SerializeEnum (31,18);
-      break;
-    case 4:
-      SerializeEnum (31,19);
-      break;
-    case 5:
-      SerializeEnum (31,20);
-      break;
-    case 6:
-      SerializeEnum (31,21);
-      break;
-    case 8:
-      SerializeEnum (31,22);
-      break;
-    case 10:
-      SerializeEnum (31,23);
-      break;
-    case 12:
-      SerializeEnum (31,24);
-      break;
-    case 14:
-      SerializeEnum (31,25);
-      break;
-    case 16:
-      SerializeEnum (31,26);
-      break;
-    case 18:
-      SerializeEnum (31,27);
-      break;
-    case 20:
-      SerializeEnum (31,28);
-      break;
-    case 22:
-      SerializeEnum (31,29);
-      break;
-    case 24:
-      SerializeEnum (31,30);
-      break;
-    default:
-      SerializeEnum (31,15);
+      case -24:
+        SerializeEnum (31,0);
+        break;
+      case -22:
+        SerializeEnum (31,1);
+        break;
+      case -20:
+        SerializeEnum (31,2);
+        break;
+      case -18:
+        SerializeEnum (31,3);
+        break;
+      case -16:
+        SerializeEnum (31,4);
+        break;
+      case -14:
+        SerializeEnum (31,5);
+        break;
+      case -12:
+        SerializeEnum (31,6);
+        break;
+      case -10:
+        SerializeEnum (31,7);
+        break;
+      case -8:
+        SerializeEnum (31,8);
+        break;
+      case -6:
+        SerializeEnum (31,9);
+        break;
+      case -5:
+        SerializeEnum (31,10);
+        break;
+      case -4:
+        SerializeEnum (31,11);
+        break;
+      case -3:
+        SerializeEnum (31,12);
+        break;
+      case -2:
+        SerializeEnum (31,13);
+        break;
+      case -1:
+        SerializeEnum (31,14);
+        break;
+      case 0:
+        SerializeEnum (31,15);
+        break;
+      case 1:
+        SerializeEnum (31,16);
+        break;
+      case 2:
+        SerializeEnum (31,17);
+        break;
+      case 3:
+        SerializeEnum (31,18);
+        break;
+      case 4:
+        SerializeEnum (31,19);
+        break;
+      case 5:
+        SerializeEnum (31,20);
+        break;
+      case 6:
+        SerializeEnum (31,21);
+        break;
+      case 8:
+        SerializeEnum (31,22);
+        break;
+      case 10:
+        SerializeEnum (31,23);
+        break;
+      case 12:
+        SerializeEnum (31,24);
+        break;
+      case 14:
+        SerializeEnum (31,25);
+        break;
+      case 16:
+        SerializeEnum (31,26);
+        break;
+      case 18:
+        SerializeEnum (31,27);
+        break;
+      case 20:
+        SerializeEnum (31,28);
+        break;
+      case 22:
+        SerializeEnum (31,29);
+        break;
+      case 24:
+        SerializeEnum (31,30);
+        break;
+      default:
+        SerializeEnum (31,15);
     }
 }
 
@@ -1056,14 +1079,14 @@ RrcAsn1Header::SerializeThresholdEutra (LteRrcSap::ThresholdEutra thresholdEutra
 {
   switch (thresholdEutra.choice)
     {
-    case LteRrcSap::ThresholdEutra::THRESHOLD_RSRP:
-      SerializeChoice (2,0,false);
-      SerializeInteger (thresholdEutra.range, 0, 97);
-      break;
-    case LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ:
-    default:
-      SerializeChoice (2,1,false);
-      SerializeInteger (thresholdEutra.range, 0, 34);
+      case LteRrcSap::ThresholdEutra::THRESHOLD_RSRP:
+        SerializeChoice (2,0,false);
+        SerializeInteger (thresholdEutra.range, 0, 97);
+        break;
+      case LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ:
+      default:
+        SerializeChoice (2,1,false);
+        SerializeInteger (thresholdEutra.range, 0, 34);
     }
 }
 
@@ -1079,11 +1102,11 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
   measConfigOptional.set (7, !measConfig.reportConfigToAddModList.empty () );
   measConfigOptional.set (6, !measConfig.measIdToRemoveList.empty () );
   measConfigOptional.set (5, !measConfig.measIdToAddModList.empty () );
-  measConfigOptional.set (4, measConfig.haveQuantityConfig ); 
-  measConfigOptional.set (3, measConfig.haveMeasGapConfig ); 
-  measConfigOptional.set (2, measConfig.haveSmeasure ); 
+  measConfigOptional.set (4, measConfig.haveQuantityConfig );
+  measConfigOptional.set (3, measConfig.haveMeasGapConfig );
+  measConfigOptional.set (2, measConfig.haveSmeasure );
   measConfigOptional.set (1, false ); // preRegistrationInfoHRPD
-  measConfigOptional.set (0, measConfig.haveSpeedStatePars ); 
+  measConfigOptional.set (0, measConfig.haveSpeedStatePars );
   SerializeSequence (measConfigOptional,true);
 
   if (!measConfig.measObjectToRemoveList.empty ())
@@ -1176,50 +1199,50 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
                     {
                       switch (it2->physCellIdRange.range)
                         {
-                        case 4:
-                          SerializeEnum (16, 0);
-                          break;
-                        case 8:
-                          SerializeEnum (16, 1);
-                          break;
-                        case 12:
-                          SerializeEnum (16, 2);
-                          break;
-                        case 16:
-                          SerializeEnum (16, 3);
-                          break;
-                        case 24:
-                          SerializeEnum (16, 4);
-                          break;
-                        case 32:
-                          SerializeEnum (16, 5);
-                          break;
-                        case 48:
-                          SerializeEnum (16, 6);
-                          break;
-                        case 64:
-                          SerializeEnum (16, 7);
-                          break;
-                        case 84:
-                          SerializeEnum (16, 8);
-                          break;
-                        case 96:
-                          SerializeEnum (16, 9);
-                          break;
-                        case 128:
-                          SerializeEnum (16, 10);
-                          break;
-                        case 168:
-                          SerializeEnum (16, 11);
-                          break;
-                        case 252:
-                          SerializeEnum (16, 12);
-                          break;
-                        case 504:
-                          SerializeEnum (16, 13);
-                          break;
-                        default:
-                          SerializeEnum (16, 0);
+                          case 4:
+                            SerializeEnum (16, 0);
+                            break;
+                          case 8:
+                            SerializeEnum (16, 1);
+                            break;
+                          case 12:
+                            SerializeEnum (16, 2);
+                            break;
+                          case 16:
+                            SerializeEnum (16, 3);
+                            break;
+                          case 24:
+                            SerializeEnum (16, 4);
+                            break;
+                          case 32:
+                            SerializeEnum (16, 5);
+                            break;
+                          case 48:
+                            SerializeEnum (16, 6);
+                            break;
+                          case 64:
+                            SerializeEnum (16, 7);
+                            break;
+                          case 84:
+                            SerializeEnum (16, 8);
+                            break;
+                          case 96:
+                            SerializeEnum (16, 9);
+                            break;
+                          case 128:
+                            SerializeEnum (16, 10);
+                            break;
+                          case 168:
+                            SerializeEnum (16, 11);
+                            break;
+                          case 252:
+                            SerializeEnum (16, 12);
+                            break;
+                          case 504:
+                            SerializeEnum (16, 13);
+                            break;
+                          default:
+                            SerializeEnum (16, 0);
                         }
                     }
                 }
@@ -1256,107 +1279,107 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
           SerializeSequence (std::bitset<0> (), true);
           switch (it->reportConfigEutra.triggerType)
             {
-            case LteRrcSap::ReportConfigEutra::PERIODICAL:
-              SerializeChoice (2, 1, false); 
-              SerializeSequence (std::bitset<0> (),false);
-              switch (it->reportConfigEutra.purpose)
-                {
-                case LteRrcSap::ReportConfigEutra::REPORT_CGI:
-                  SerializeEnum (2,1);
-                  break;
-                case LteRrcSap::ReportConfigEutra::REPORT_STRONGEST_CELLS:
-                default:
-                  SerializeEnum (2,0);
-                }
-              break;
-            case LteRrcSap::ReportConfigEutra::EVENT:
-            default: 
-              SerializeChoice (2, 0, false);
-              SerializeSequence (std::bitset<0> (),false);
-              switch (it->reportConfigEutra.eventId)
-                {
-                case LteRrcSap::ReportConfigEutra::EVENT_A1:
-                  SerializeChoice (5, 0, true);
-                  SerializeSequence (std::bitset<0> (),false);
-                  SerializeThresholdEutra (it->reportConfigEutra.threshold1);
-                  break;
-                case LteRrcSap::ReportConfigEutra::EVENT_A2:
-                  SerializeChoice (5, 1, true);
-                  SerializeSequence (std::bitset<0> (),false);
-                  SerializeThresholdEutra (it->reportConfigEutra.threshold1);
-                  break;
-                case LteRrcSap::ReportConfigEutra::EVENT_A3:
-                  SerializeChoice (5, 2, true);
-                  SerializeSequence (std::bitset<0> (),false);
-                  SerializeInteger (it->reportConfigEutra.a3Offset,-30,30);
-                  SerializeBoolean (it->reportConfigEutra.reportOnLeave);
-                  break;
-                case LteRrcSap::ReportConfigEutra::EVENT_A4:
-                  SerializeChoice (5, 3, true);
-                  SerializeSequence (std::bitset<0> (),false);
-                  SerializeThresholdEutra (it->reportConfigEutra.threshold1);
-                  break;
-                case LteRrcSap::ReportConfigEutra::EVENT_A5:
-                default:
-                  SerializeChoice (5, 4, true);
-                  SerializeSequence (std::bitset<0> (),false);
-                  SerializeThresholdEutra (it->reportConfigEutra.threshold1);
-                  SerializeThresholdEutra (it->reportConfigEutra.threshold2);
-                }
+              case LteRrcSap::ReportConfigEutra::PERIODICAL:
+                SerializeChoice (2, 1, false);
+                SerializeSequence (std::bitset<0> (),false);
+                switch (it->reportConfigEutra.purpose)
+                  {
+                    case LteRrcSap::ReportConfigEutra::REPORT_CGI:
+                      SerializeEnum (2,1);
+                      break;
+                    case LteRrcSap::ReportConfigEutra::REPORT_STRONGEST_CELLS:
+                    default:
+                      SerializeEnum (2,0);
+                  }
+                break;
+              case LteRrcSap::ReportConfigEutra::EVENT:
+              default:
+                SerializeChoice (2, 0, false);
+                SerializeSequence (std::bitset<0> (),false);
+                switch (it->reportConfigEutra.eventId)
+                  {
+                    case LteRrcSap::ReportConfigEutra::EVENT_A1:
+                      SerializeChoice (5, 0, true);
+                      SerializeSequence (std::bitset<0> (),false);
+                      SerializeThresholdEutra (it->reportConfigEutra.threshold1);
+                      break;
+                    case LteRrcSap::ReportConfigEutra::EVENT_A2:
+                      SerializeChoice (5, 1, true);
+                      SerializeSequence (std::bitset<0> (),false);
+                      SerializeThresholdEutra (it->reportConfigEutra.threshold1);
+                      break;
+                    case LteRrcSap::ReportConfigEutra::EVENT_A3:
+                      SerializeChoice (5, 2, true);
+                      SerializeSequence (std::bitset<0> (),false);
+                      SerializeInteger (it->reportConfigEutra.a3Offset,-30,30);
+                      SerializeBoolean (it->reportConfigEutra.reportOnLeave);
+                      break;
+                    case LteRrcSap::ReportConfigEutra::EVENT_A4:
+                      SerializeChoice (5, 3, true);
+                      SerializeSequence (std::bitset<0> (),false);
+                      SerializeThresholdEutra (it->reportConfigEutra.threshold1);
+                      break;
+                    case LteRrcSap::ReportConfigEutra::EVENT_A5:
+                    default:
+                      SerializeChoice (5, 4, true);
+                      SerializeSequence (std::bitset<0> (),false);
+                      SerializeThresholdEutra (it->reportConfigEutra.threshold1);
+                      SerializeThresholdEutra (it->reportConfigEutra.threshold2);
+                  }
 
-              SerializeInteger (it->reportConfigEutra.hysteresis, 0, 30);
+                SerializeInteger (it->reportConfigEutra.hysteresis, 0, 30);
 
-              switch (it->reportConfigEutra.timeToTrigger)
-                {
-                case 0:
-                  SerializeEnum (16, 0);
-                  break;
-                case 40:
-                  SerializeEnum (16, 1);
-                  break;
-                case 64:
-                  SerializeEnum (16, 2);
-                  break;
-                case 80:
-                  SerializeEnum (16, 3);
-                  break;
-                case 100:
-                  SerializeEnum (16, 4);
-                  break;
-                case 128:
-                  SerializeEnum (16, 5);
-                  break;
-                case 160:
-                  SerializeEnum (16, 6);
-                  break;
-                case 256:
-                  SerializeEnum (16, 7);
-                  break;
-                case 320:
-                  SerializeEnum (16, 8);
-                  break;
-                case 480:
-                  SerializeEnum (16, 9);
-                  break;
-                case 512:
-                  SerializeEnum (16, 10);
-                  break;
-                case 640:
-                  SerializeEnum (16, 11);
-                  break;
-                case 1024:
-                  SerializeEnum (16, 12);
-                  break;
-                case 1280:
-                  SerializeEnum (16, 13);
-                  break;
-                case 2560:
-                  SerializeEnum (16, 14);
-                  break;
-                case 5120:
-                default:
-                  SerializeEnum (16, 15);
-                }
+                switch (it->reportConfigEutra.timeToTrigger)
+                  {
+                    case 0:
+                      SerializeEnum (16, 0);
+                      break;
+                    case 40:
+                      SerializeEnum (16, 1);
+                      break;
+                    case 64:
+                      SerializeEnum (16, 2);
+                      break;
+                    case 80:
+                      SerializeEnum (16, 3);
+                      break;
+                    case 100:
+                      SerializeEnum (16, 4);
+                      break;
+                    case 128:
+                      SerializeEnum (16, 5);
+                      break;
+                    case 160:
+                      SerializeEnum (16, 6);
+                      break;
+                    case 256:
+                      SerializeEnum (16, 7);
+                      break;
+                    case 320:
+                      SerializeEnum (16, 8);
+                      break;
+                    case 480:
+                      SerializeEnum (16, 9);
+                      break;
+                    case 512:
+                      SerializeEnum (16, 10);
+                      break;
+                    case 640:
+                      SerializeEnum (16, 11);
+                      break;
+                    case 1024:
+                      SerializeEnum (16, 12);
+                      break;
+                    case 1280:
+                      SerializeEnum (16, 13);
+                      break;
+                    case 2560:
+                      SerializeEnum (16, 14);
+                      break;
+                    case 5120:
+                    default:
+                      SerializeEnum (16, 15);
+                  }
             } // end trigger type
 
           // Serialize triggerQuantity
@@ -1385,82 +1408,82 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
           // Serialize reportInterval
           switch (it->reportConfigEutra.reportInterval)
             {
-            case LteRrcSap::ReportConfigEutra::MS120:
-              SerializeEnum (16, 0);
-              break;
-            case LteRrcSap::ReportConfigEutra::MS240:
-              SerializeEnum (16, 1);
-              break;
-            case LteRrcSap::ReportConfigEutra::MS480:
-              SerializeEnum (16, 2);
-              break;
-            case LteRrcSap::ReportConfigEutra::MS640:
-              SerializeEnum (16, 3);
-              break;
-            case LteRrcSap::ReportConfigEutra::MS1024:
-              SerializeEnum (16, 4);
-              break;
-            case LteRrcSap::ReportConfigEutra::MS2048:
-              SerializeEnum (16, 5);
-              break;
-            case LteRrcSap::ReportConfigEutra::MS5120:
-              SerializeEnum (16, 6);
-              break;
-            case LteRrcSap::ReportConfigEutra::MS10240:
-              SerializeEnum (16, 7);
-              break;
-            case LteRrcSap::ReportConfigEutra::MIN1:
-              SerializeEnum (16, 8);
-              break;
-            case LteRrcSap::ReportConfigEutra::MIN6:
-              SerializeEnum (16, 9);
-              break;
-            case LteRrcSap::ReportConfigEutra::MIN12:
-              SerializeEnum (16, 10);
-              break;
-            case LteRrcSap::ReportConfigEutra::MIN30:
-              SerializeEnum (16, 11);
-              break;
-            case LteRrcSap::ReportConfigEutra::MIN60:
-              SerializeEnum (16, 12);
-              break;
-            case LteRrcSap::ReportConfigEutra::SPARE3:
-              SerializeEnum (16, 13);
-              break;
-            case LteRrcSap::ReportConfigEutra::SPARE2:
-              SerializeEnum (16, 14);
-              break;
-            case LteRrcSap::ReportConfigEutra::SPARE1:
-            default:
-              SerializeEnum (16, 15);
+              case LteRrcSap::ReportConfigEutra::MS120:
+                SerializeEnum (16, 0);
+                break;
+              case LteRrcSap::ReportConfigEutra::MS240:
+                SerializeEnum (16, 1);
+                break;
+              case LteRrcSap::ReportConfigEutra::MS480:
+                SerializeEnum (16, 2);
+                break;
+              case LteRrcSap::ReportConfigEutra::MS640:
+                SerializeEnum (16, 3);
+                break;
+              case LteRrcSap::ReportConfigEutra::MS1024:
+                SerializeEnum (16, 4);
+                break;
+              case LteRrcSap::ReportConfigEutra::MS2048:
+                SerializeEnum (16, 5);
+                break;
+              case LteRrcSap::ReportConfigEutra::MS5120:
+                SerializeEnum (16, 6);
+                break;
+              case LteRrcSap::ReportConfigEutra::MS10240:
+                SerializeEnum (16, 7);
+                break;
+              case LteRrcSap::ReportConfigEutra::MIN1:
+                SerializeEnum (16, 8);
+                break;
+              case LteRrcSap::ReportConfigEutra::MIN6:
+                SerializeEnum (16, 9);
+                break;
+              case LteRrcSap::ReportConfigEutra::MIN12:
+                SerializeEnum (16, 10);
+                break;
+              case LteRrcSap::ReportConfigEutra::MIN30:
+                SerializeEnum (16, 11);
+                break;
+              case LteRrcSap::ReportConfigEutra::MIN60:
+                SerializeEnum (16, 12);
+                break;
+              case LteRrcSap::ReportConfigEutra::SPARE3:
+                SerializeEnum (16, 13);
+                break;
+              case LteRrcSap::ReportConfigEutra::SPARE2:
+                SerializeEnum (16, 14);
+                break;
+              case LteRrcSap::ReportConfigEutra::SPARE1:
+              default:
+                SerializeEnum (16, 15);
             }
 
           // Serialize reportAmount
           switch (it->reportConfigEutra.reportAmount)
             {
-            case 1:
-              SerializeEnum (8, 0);
-              break;
-            case 2:
-              SerializeEnum (8, 1);
-              break;
-            case 4:
-              SerializeEnum (8, 2);
-              break;
-            case 8:
-              SerializeEnum (8, 3);
-              break;
-            case 16:
-              SerializeEnum (8, 4);
-              break;
-            case 32:
-              SerializeEnum (8, 5);
-              break;
-            case 64:
-              SerializeEnum (8, 6);
-              break;
-            default:
-              SerializeEnum (8, 7);
+              case 1:
+                SerializeEnum (8, 0);
+                break;
+              case 2:
+                SerializeEnum (8, 1);
+                break;
+              case 4:
+                SerializeEnum (8, 2);
+                break;
+              case 8:
+                SerializeEnum (8, 3);
+                break;
+              case 16:
+                SerializeEnum (8, 4);
+                break;
+              case 32:
+                SerializeEnum (8, 5);
+                break;
+              case 64:
+                SerializeEnum (8, 6);
+                break;
+              default:
+                SerializeEnum (8, 7);
             }
         }
     }
@@ -1496,104 +1519,104 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
 
       switch (measConfig.quantityConfig.filterCoefficientRSRP)
         {
-        case 0:
-          SerializeEnum (16, 0);
-          break;
-        case 1:
-          SerializeEnum (16, 1);
-          break;
-        case 2:
-          SerializeEnum (16, 2);
-          break;
-        case 3:
-          SerializeEnum (16, 3);
-          break;
-        case 4:
-          SerializeEnum (16, 4);
-          break;
-        case 5:
-          SerializeEnum (16, 5);
-          break;
-        case 6:
-          SerializeEnum (16, 6);
-          break;
-        case 7:
-          SerializeEnum (16, 7);
-          break;
-        case 8:
-          SerializeEnum (16, 8);
-          break;
-        case 9:
-          SerializeEnum (16, 9);
-          break;
-        case 11:
-          SerializeEnum (16, 10);
-          break;
-        case 13:
-          SerializeEnum (16, 11);
-          break;
-        case 15:
-          SerializeEnum (16, 12);
-          break;
-        case 17:
-          SerializeEnum (16, 13);
-          break;
-        case 19:
-          SerializeEnum (16, 14);
-          break;
-        default:
-          SerializeEnum (16, 4);
+          case 0:
+            SerializeEnum (16, 0);
+            break;
+          case 1:
+            SerializeEnum (16, 1);
+            break;
+          case 2:
+            SerializeEnum (16, 2);
+            break;
+          case 3:
+            SerializeEnum (16, 3);
+            break;
+          case 4:
+            SerializeEnum (16, 4);
+            break;
+          case 5:
+            SerializeEnum (16, 5);
+            break;
+          case 6:
+            SerializeEnum (16, 6);
+            break;
+          case 7:
+            SerializeEnum (16, 7);
+            break;
+          case 8:
+            SerializeEnum (16, 8);
+            break;
+          case 9:
+            SerializeEnum (16, 9);
+            break;
+          case 11:
+            SerializeEnum (16, 10);
+            break;
+          case 13:
+            SerializeEnum (16, 11);
+            break;
+          case 15:
+            SerializeEnum (16, 12);
+            break;
+          case 17:
+            SerializeEnum (16, 13);
+            break;
+          case 19:
+            SerializeEnum (16, 14);
+            break;
+          default:
+            SerializeEnum (16, 4);
         }
 
       switch (measConfig.quantityConfig.filterCoefficientRSRQ)
         {
-        case 0:
-          SerializeEnum (16, 0);
-          break;
-        case 1:
-          SerializeEnum (16, 1);
-          break;
-        case 2:
-          SerializeEnum (16, 2);
-          break;
-        case 3:
-          SerializeEnum (16, 3);
-          break;
-        case 4:
-          SerializeEnum (16, 4);
-          break;
-        case 5:
-          SerializeEnum (16, 5);
-          break;
-        case 6:
-          SerializeEnum (16, 6);
-          break;
-        case 7:
-          SerializeEnum (16, 7);
-          break;
-        case 8:
-          SerializeEnum (16, 8);
-          break;
-        case 9:
-          SerializeEnum (16, 9);
-          break;
-        case 11:
-          SerializeEnum (16, 10);
-          break;
-        case 13:
-          SerializeEnum (16, 11);
-          break;
-        case 15:
-          SerializeEnum (16, 12);
-          break;
-        case 17:
-          SerializeEnum (16, 13);
-          break;
-        case 19:
-          SerializeEnum (16, 14);
-          break;
-        default:
-          SerializeEnum (16, 4);
+          case 0:
+            SerializeEnum (16, 0);
+            break;
+          case 1:
+            SerializeEnum (16, 1);
+            break;
+          case 2:
+            SerializeEnum (16, 2);
+            break;
+          case 3:
+            SerializeEnum (16, 3);
+            break;
+          case 4:
+            SerializeEnum (16, 4);
+            break;
+          case 5:
+            SerializeEnum (16, 5);
+            break;
+          case 6:
+            SerializeEnum (16, 6);
+            break;
+          case 7:
+            SerializeEnum (16, 7);
+            break;
+          case 8:
+            SerializeEnum (16, 8);
+            break;
+          case 9:
+            SerializeEnum (16, 9);
+            break;
+          case 11:
+            SerializeEnum (16, 10);
+            break;
+          case 13:
+            SerializeEnum (16, 11);
+            break;
+          case 15:
+            SerializeEnum (16, 12);
+            break;
+          case 17:
+            SerializeEnum (16, 13);
+            break;
+          case 19:
+            SerializeEnum (16, 14);
+            break;
+          default:
+            SerializeEnum (16, 4);
         }
     }
 
@@ -1601,25 +1624,25 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
     {
       switch (measConfig.measGapConfig.type)
         {
-        case LteRrcSap::MeasGapConfig::RESET:
-          SerializeChoice (2, 0, false);
-          SerializeNull ();
-          break;
-        case LteRrcSap::MeasGapConfig::SETUP:
-        default:
-          SerializeChoice (2, 1, false);
-          SerializeSequence (std::bitset<0> (),false);
-          switch (measConfig.measGapConfig.gapOffsetChoice)
-            {
-            case LteRrcSap::MeasGapConfig::GP0:
-              SerializeChoice (2, 0, true);
-              SerializeInteger (measConfig.measGapConfig.gapOffsetValue, 0, 39);
-              break;
-            case LteRrcSap::MeasGapConfig::GP1:
-            default:
-              SerializeChoice (2, 1, true);
-              SerializeInteger (measConfig.measGapConfig.gapOffsetValue, 0, 79);
-            }
+          case LteRrcSap::MeasGapConfig::RESET:
+            SerializeChoice (2, 0, false);
+            SerializeNull ();
+            break;
+          case LteRrcSap::MeasGapConfig::SETUP:
+          default:
+            SerializeChoice (2, 1, false);
+            SerializeSequence (std::bitset<0> (),false);
+            switch (measConfig.measGapConfig.gapOffsetChoice)
+              {
+                case LteRrcSap::MeasGapConfig::GP0:
+                  SerializeChoice (2, 0, true);
+                  SerializeInteger (measConfig.measGapConfig.gapOffsetValue, 0, 39);
+                  break;
+                case LteRrcSap::MeasGapConfig::GP1:
+                default:
+                  SerializeChoice (2, 1, true);
+                  SerializeInteger (measConfig.measGapConfig.gapOffsetValue, 0, 79);
+              }
         }
     }
 
@@ -1634,328 +1657,328 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
     {
       switch (measConfig.speedStatePars.type)
         {
-        case LteRrcSap::SpeedStatePars::RESET:
-          SerializeChoice (2, 0, false);
-          SerializeNull ();
-          break;
-        case LteRrcSap::SpeedStatePars::SETUP:
-        default:
-          SerializeChoice (2, 1, false);
-          SerializeSequence (std::bitset<0> (), false);
-          switch (measConfig.speedStatePars.mobilityStateParameters.tEvaluation)
-            {
-            case 30:
-              SerializeEnum (8, 0);
-              break;
-            case 60:
-              SerializeEnum (8, 1);
-              break;
-            case 120:
-              SerializeEnum (8, 2);
-              break;
-            case 180:
-              SerializeEnum (8, 3);
-              break;
-            case 240:
-              SerializeEnum (8, 4);
-              break;
-            default:
-              SerializeEnum (8, 5);
-              break;
-            }
+          case LteRrcSap::SpeedStatePars::RESET:
+            SerializeChoice (2, 0, false);
+            SerializeNull ();
+            break;
+          case LteRrcSap::SpeedStatePars::SETUP:
+          default:
+            SerializeChoice (2, 1, false);
+            SerializeSequence (std::bitset<0> (), false);
+            switch (measConfig.speedStatePars.mobilityStateParameters.tEvaluation)
+              {
+                case 30:
+                  SerializeEnum (8, 0);
+                  break;
+                case 60:
+                  SerializeEnum (8, 1);
+                  break;
+                case 120:
+                  SerializeEnum (8, 2);
+                  break;
+                case 180:
+                  SerializeEnum (8, 3);
+                  break;
+                case 240:
+                  SerializeEnum (8, 4);
+                  break;
+                default:
+                  SerializeEnum (8, 5);
+                  break;
+              }
 
-          switch (measConfig.speedStatePars.mobilityStateParameters.tHystNormal)
-            {
-            case 30:
-              SerializeEnum (8, 0);
-              break;
-            case 60:
-              SerializeEnum (8, 1);
-              break;
-            case 120:
-              SerializeEnum (8, 2);
-              break;
-            case 180:
-              SerializeEnum (8, 3);
-              break;
-            case 240:
-              SerializeEnum (8, 4);
-              break;
-            default:
-              SerializeEnum (8, 5);
-              break;
-            }
+            switch (measConfig.speedStatePars.mobilityStateParameters.tHystNormal)
+              {
+                case 30:
+                  SerializeEnum (8, 0);
+                  break;
+                case 60:
+                  SerializeEnum (8, 1);
+                  break;
+                case 120:
+                  SerializeEnum (8, 2);
+                  break;
+                case 180:
+                  SerializeEnum (8, 3);
+                  break;
+                case 240:
+                  SerializeEnum (8, 4);
+                  break;
+                default:
+                  SerializeEnum (8, 5);
+                  break;
+              }
 
-          SerializeInteger (measConfig.speedStatePars.mobilityStateParameters.nCellChangeMedium, 1, 16);
-          SerializeInteger (measConfig.speedStatePars.mobilityStateParameters.nCellChangeHigh, 1, 16);
+            SerializeInteger (measConfig.speedStatePars.mobilityStateParameters.nCellChangeMedium, 1, 16);
+            SerializeInteger (measConfig.speedStatePars.mobilityStateParameters.nCellChangeHigh, 1, 16);
 
-          SerializeSequence (std::bitset<0> (), false);
-          switch (measConfig.speedStatePars.timeToTriggerSf.sfMedium)
-            {
-            case 25:
-              SerializeEnum (4, 0);
-              break;
-            case 50:
-              SerializeEnum (4, 1);
-              break;
-            case 75:
-              SerializeEnum (4, 2);
-              break;
-            case 100:
-            default:
-              SerializeEnum (4, 3);
-            }
+            SerializeSequence (std::bitset<0> (), false);
+            switch (measConfig.speedStatePars.timeToTriggerSf.sfMedium)
+              {
+                case 25:
+                  SerializeEnum (4, 0);
+                  break;
+                case 50:
+                  SerializeEnum (4, 1);
+                  break;
+                case 75:
+                  SerializeEnum (4, 2);
+                  break;
+                case 100:
+                default:
+                  SerializeEnum (4, 3);
+              }
 
-          switch (measConfig.speedStatePars.timeToTriggerSf.sfHigh)
-            {
-            case 25:
-              SerializeEnum (4, 0);
-              break;
-            case 50:
-              SerializeEnum (4, 1);
-              break;
-            case 75:
-              SerializeEnum (4, 2);
-              break;
-            case 100:
-            default:
-              SerializeEnum (4, 3);
-            }
+            switch (measConfig.speedStatePars.timeToTriggerSf.sfHigh)
+              {
+                case 25:
+                  SerializeEnum (4, 0);
+                  break;
+                case 50:
+                  SerializeEnum (4, 1);
+                  break;
+                case 75:
+                  SerializeEnum (4, 2);
+                  break;
+                case 100:
+                default:
+                  SerializeEnum (4, 3);
+              }
         }
     }
 }
-  void
-  RrcAsn1Header::SerializeNonCriticalExtensionConfiguration (LteRrcSap::NonCriticalExtensionConfiguration nonCriticalExtension) const
-  {
-    // 3 optional fields. Extension marker not present.
-    std::bitset<3> noncriticalExtension_v1020;
-    noncriticalExtension_v1020.set (2,0); // No sCellToRealeaseList-r10
-    noncriticalExtension_v1020.set (1,1); // sCellToAddModList-r10
-    noncriticalExtension_v1020.set (0,0); // No nonCriticalExtension RRCConnectionReconfiguration-v1130-IEs
-    SerializeSequence (noncriticalExtension_v1020,false);
-    if (!nonCriticalExtension.sCellsToAddModList.empty ())
-      {
-        SerializeSequenceOf (nonCriticalExtension.sCellsToAddModList.size (),MAX_OBJECT_ID,1);
-        for (std::list<LteRrcSap::SCellToAddMod>::iterator it = nonCriticalExtension.sCellsToAddModList.begin (); it != nonCriticalExtension.sCellsToAddModList.end (); it++)
-          {
-            std::bitset<4> sCellToAddMod_r10;
-            sCellToAddMod_r10.set (3,1); // sCellIndex
-            sCellToAddMod_r10.set (2,1); // CellIdentification
-            sCellToAddMod_r10.set (1,1); // RadioResourceConfigCommonSCell
-            sCellToAddMod_r10.set (0,it->haveRadioResourceConfigDedicatedSCell); // No nonCriticalExtension RRC
-            SerializeSequence (sCellToAddMod_r10, false);
-            SerializeInteger (it->sCellIndex,1,MAX_OBJECT_ID); //sCellIndex
+void
+RrcAsn1Header::SerializeNonCriticalExtensionConfiguration (LteRrcSap::NonCriticalExtensionConfiguration nonCriticalExtension) const
+{
+  // 3 optional fields. Extension marker not present.
+  std::bitset<3> noncriticalExtension_v1020;
+  noncriticalExtension_v1020.set (2,0);   // No sCellToRealeaseList-r10
+  noncriticalExtension_v1020.set (1,1);   // sCellToAddModList-r10
+  noncriticalExtension_v1020.set (0,0);   // No nonCriticalExtension RRCConnectionReconfiguration-v1130-IEs
+  SerializeSequence (noncriticalExtension_v1020,false);
+  if (!nonCriticalExtension.sCellsToAddModList.empty ())
+    {
+      SerializeSequenceOf (nonCriticalExtension.sCellsToAddModList.size (),MAX_OBJECT_ID,1);
+      for (std::list<LteRrcSap::SCellToAddMod>::iterator it = nonCriticalExtension.sCellsToAddModList.begin (); it != nonCriticalExtension.sCellsToAddModList.end (); it++)
+        {
+          std::bitset<4> sCellToAddMod_r10;
+          sCellToAddMod_r10.set (3,1);   // sCellIndex
+          sCellToAddMod_r10.set (2,1);   // CellIdentification
+          sCellToAddMod_r10.set (1,1);   // RadioResourceConfigCommonSCell
+          sCellToAddMod_r10.set (0,it->haveRadioResourceConfigDedicatedSCell);   // No nonCriticalExtension RRC
+          SerializeSequence (sCellToAddMod_r10, false);
+          SerializeInteger (it->sCellIndex,1,MAX_OBJECT_ID);   //sCellIndex
 
-            // Serialize CellIdentification
-            std::bitset<2> cellIdentification_r10;
-            cellIdentification_r10.set(1,1); // phyCellId-r10
-            cellIdentification_r10.set(0,1); // dl-CarrierFreq-r10
-            SerializeSequence (cellIdentification_r10, false);
+          // Serialize CellIdentification
+          std::bitset<2> cellIdentification_r10;
+          cellIdentification_r10.set (1,1);  // phyCellId-r10
+          cellIdentification_r10.set (0,1);  // dl-CarrierFreq-r10
+          SerializeSequence (cellIdentification_r10, false);
 
-            SerializeInteger (it->cellIdentification.physCellId,1,65536);
-            SerializeInteger (it->cellIdentification.dlCarrierFreq,1,MAX_EARFCN);
-            
-            //Serialize RadioResourceConfigCommonSCell
-            SerializeRadioResourceConfigCommonSCell (it->radioResourceConfigCommonSCell);
-            
-            if (it->haveRadioResourceConfigDedicatedSCell)
-              {
-                //Serialize RadioResourceConfigDedicatedSCell
-                SerializeRadioResourceDedicatedSCell (it->radioResourceConfigDedicateSCell);
-              }
-            
-          }
-      }
-    else
-      {
-        //        NS_ASSERT_MSG ( this << "NonCriticalExtension.sCellsToAddModList cannot be empty ", false);
-      }
-  
-  }
-  void
-  RrcAsn1Header::SerializeRadioResourceConfigCommonSCell (LteRrcSap::RadioResourceConfigCommonSCell rrccsc) const
-  {
-    // 2 optional fields. Extension marker not present.
-    std::bitset<2> radioResourceConfigCommonSCell_r10;
-    radioResourceConfigCommonSCell_r10.set (1,rrccsc.haveNonUlConfiguration); // NonUlConfiguration
-    radioResourceConfigCommonSCell_r10.set (0,rrccsc.haveUlConfiguration); // UlConfiguration
-    SerializeSequence (radioResourceConfigCommonSCell_r10,false);
-     
-    if (rrccsc.haveNonUlConfiguration)
-      {
-        // 5 optional fields. Extension marker not present.
-        std::bitset<5> nonUlConfiguration_r10;
-        nonUlConfiguration_r10.set (4,1); // Dl- bandwidth --> convert in enum
-        nonUlConfiguration_r10.set (3,1); // AntennaInfoCommon-r10
-        nonUlConfiguration_r10.set (2,0); // phich-Config-r10 Not Implemented
-        nonUlConfiguration_r10.set (1,1); // pdschConfigCommon
-        nonUlConfiguration_r10.set (0,0); // Tdd-Config-r10 Not Implemented
-        SerializeSequence (nonUlConfiguration_r10,false);
+          SerializeInteger (it->cellIdentification.physCellId,1,65536);
+          SerializeInteger (it->cellIdentification.dlCarrierFreq,1,MAX_EARFCN);
 
-        SerializeInteger (rrccsc.nonUlConfiguration.dlBandwidth,6,100); 
-        
-        std::bitset<1> antennaInfoCommon_r10;
-        antennaInfoCommon_r10.set (0,1);
-        SerializeSequence (antennaInfoCommon_r10,false);
-        SerializeInteger (rrccsc.nonUlConfiguration.antennaInfoCommon.antennaPortsCount,0,65536);
-        
-        std::bitset<2> pdschConfigCommon_r10;
-        pdschConfigCommon_r10.set (1,1);
-        pdschConfigCommon_r10.set (0,1);
-        SerializeSequence (pdschConfigCommon_r10,false);
-        
-        SerializeInteger (rrccsc.nonUlConfiguration.pdschConfigCommon.referenceSignalPower,-60,50);
-        SerializeInteger (rrccsc.nonUlConfiguration.pdschConfigCommon.pb,0,3); 
-        
-      }
-    if (rrccsc.haveUlConfiguration)
-      {
-        //Serialize Ul Configuration
-        // 7 optional fields. Extension marker present.
-        std::bitset<7> UlConfiguration_r10;
-        UlConfiguration_r10.set (6,1); // ul-Configuration-r10
-        UlConfiguration_r10.set (5,0); // p-Max-r10 Not Implemented
-        UlConfiguration_r10.set (4,1); // uplinkPowerControlCommonSCell-r10
-        UlConfiguration_r10.set (3,0); // soundingRS-UL-ConfigCommon-r10
-        UlConfiguration_r10.set (2,0); // ul-CyclicPrefixLength-r10
-        UlConfiguration_r10.set (1,1); // prach-ConfigSCell-r10
-        UlConfiguration_r10.set (0,0); // pusch-ConfigCommon-r10 Not Implemented
-        SerializeSequence (UlConfiguration_r10,true);
+          //Serialize RadioResourceConfigCommonSCell
+          SerializeRadioResourceConfigCommonSCell (it->radioResourceConfigCommonSCell);
 
-        //Serialize ulFreqInfo
-         std::bitset<3> FreqInfo_r10;
-         FreqInfo_r10.set (2,1); // ulCarrierFreq
-         FreqInfo_r10.set (1,1); // UlBandwidth
-         FreqInfo_r10.set (0,0); // additionalSpectrumEmissionSCell-r10 Not Implemented
-         SerializeSequence (FreqInfo_r10,false);
-         
-         SerializeInteger (rrccsc.ulConfiguration.ulFreqInfo.ulCarrierFreq,0,MAX_EARFCN);
-         SerializeInteger (rrccsc.ulConfiguration.ulFreqInfo.ulBandwidth,6,100);
+          if (it->haveRadioResourceConfigDedicatedSCell)
+            {
+              //Serialize RadioResourceConfigDedicatedSCell
+              SerializeRadioResourceDedicatedSCell (it->radioResourceConfigDedicateSCell);
+            }
 
-         //Serialize UlPowerControllCommonSCell
-         std::bitset<2> UlPowerControlCommonSCell_r10;
-         UlPowerControlCommonSCell_r10.set (1,0); // p0-NominalPUSCH-r10 Not Implemented       
-         UlPowerControlCommonSCell_r10.set (0,1); // alpha
-         SerializeSequence (UlPowerControlCommonSCell_r10,false);
-         
-         SerializeInteger (rrccsc.ulConfiguration.ulPowerControlCommonSCell.alpha,0,65536);
+        }
+    }
+  else
+    {
+      //        NS_ASSERT_MSG ( this << "NonCriticalExtension.sCellsToAddModList cannot be empty ", false);
+    }
 
-         //Serialize soundingRs-UlConfigCommon
-         //Not Implemented
+}
+void
+RrcAsn1Header::SerializeRadioResourceConfigCommonSCell (LteRrcSap::RadioResourceConfigCommonSCell rrccsc) const
+{
+  // 2 optional fields. Extension marker not present.
+  std::bitset<2> radioResourceConfigCommonSCell_r10;
+  radioResourceConfigCommonSCell_r10.set (1,rrccsc.haveNonUlConfiguration);   // NonUlConfiguration
+  radioResourceConfigCommonSCell_r10.set (0,rrccsc.haveUlConfiguration);   // UlConfiguration
+  SerializeSequence (radioResourceConfigCommonSCell_r10,false);
 
-         //Serialize PrachConfigSCell
-         std::bitset<1> prachConfigSCell_r10;
-         prachConfigSCell_r10.set(0,1);
-         SerializeSequence(prachConfigSCell_r10,false);
-         SerializeInteger (rrccsc.ulConfiguration.prachConfigSCell.index,0,256);          
-      }
+  if (rrccsc.haveNonUlConfiguration)
+    {
+      // 5 optional fields. Extension marker not present.
+      std::bitset<5> nonUlConfiguration_r10;
+      nonUlConfiguration_r10.set (4,1);   // Dl- bandwidth --> convert in enum
+      nonUlConfiguration_r10.set (3,1);   // AntennaInfoCommon-r10
+      nonUlConfiguration_r10.set (2,0);   // phich-Config-r10 Not Implemented
+      nonUlConfiguration_r10.set (1,1);   // pdschConfigCommon
+      nonUlConfiguration_r10.set (0,0);   // Tdd-Config-r10 Not Implemented
+      SerializeSequence (nonUlConfiguration_r10,false);
 
-     
-  }
-  void
-  RrcAsn1Header::SerializeRadioResourceDedicatedSCell (LteRrcSap::RadioResourceConfigDedicatedSCell rrcdsc) const
-  {
-    //Serialize RadioResourceConfigDedicatedSCell
-    std::bitset<1> RadioResourceConfigDedicatedSCell_r10;
-    RadioResourceConfigDedicatedSCell_r10.set (0,1);
-    SerializeSequence (RadioResourceConfigDedicatedSCell_r10,false);
+      SerializeInteger (rrccsc.nonUlConfiguration.dlBandwidth,6,100);
 
-    LteRrcSap::PhysicalConfigDedicatedSCell pcdsc = rrcdsc.physicalConfigDedicatedSCell;
-    SerializePhysicalConfigDedicatedSCell (pcdsc);
-  }
-  
-  void
-  RrcAsn1Header::SerializePhysicalConfigDedicatedSCell (LteRrcSap::PhysicalConfigDedicatedSCell pcdsc) const
-  {
-    std::bitset<2> pcdscOpt;
-    pcdscOpt.set (1,pcdsc.haveNonUlConfiguration);
-    pcdscOpt.set (0,pcdsc.haveUlConfiguration);
-    SerializeSequence (pcdscOpt, true);
+      std::bitset<1> antennaInfoCommon_r10;
+      antennaInfoCommon_r10.set (0,1);
+      SerializeSequence (antennaInfoCommon_r10,false);
+      SerializeInteger (rrccsc.nonUlConfiguration.antennaInfoCommon.antennaPortsCount,0,65536);
 
-    if (pcdsc.haveNonUlConfiguration)
-      {
-        //Serialize NonUl configuration
-        std::bitset<4> nulOpt;
-        nulOpt.set (3,pcdsc.haveAntennaInfoDedicated);
-        nulOpt.set (2,0);  // crossCarrierSchedulingConfig-r10 Not Implemented
-        nulOpt.set (1,0);  // csi-RS-Config-r10 Not Implemented
-        nulOpt.set (0, pcdsc.havePdschConfigDedicated); // pdsch-ConfigDedicated-r10
-        SerializeSequence (nulOpt,false);
-        
-        if (pcdsc.haveAntennaInfoDedicated)
-          {
-            // Serialize antennaInfo choice
-            // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
-            SerializeChoice (2,0,false);
+      std::bitset<2> pdschConfigCommon_r10;
+      pdschConfigCommon_r10.set (1,1);
+      pdschConfigCommon_r10.set (0,1);
+      SerializeSequence (pdschConfigCommon_r10,false);
 
-            // Serialize AntennaInfoDedicated sequence
-            // 1 optional parameter, not present. No extension marker.
-            SerializeSequence (std::bitset<1> (0),false);
+      SerializeInteger (rrccsc.nonUlConfiguration.pdschConfigCommon.referenceSignalPower,-60,50);
+      SerializeInteger (rrccsc.nonUlConfiguration.pdschConfigCommon.pb,0,3);
 
-            // Serialize transmissionMode
-            // Assuming the value in the struct is the enum index
-            SerializeEnum (8,pcdsc.antennaInfo.transmissionMode);
+    }
+  if (rrccsc.haveUlConfiguration)
+    {
+      //Serialize Ul Configuration
+      // 7 optional fields. Extension marker present.
+      std::bitset<7> UlConfiguration_r10;
+      UlConfiguration_r10.set (6,1);   // ul-Configuration-r10
+      UlConfiguration_r10.set (5,0);   // p-Max-r10 Not Implemented
+      UlConfiguration_r10.set (4,1);   // uplinkPowerControlCommonSCell-r10
+      UlConfiguration_r10.set (3,0);   // soundingRS-UL-ConfigCommon-r10
+      UlConfiguration_r10.set (2,0);   // ul-CyclicPrefixLength-r10
+      UlConfiguration_r10.set (1,1);   // prach-ConfigSCell-r10
+      UlConfiguration_r10.set (0,0);   // pusch-ConfigCommon-r10 Not Implemented
+      SerializeSequence (UlConfiguration_r10,true);
 
-            // Serialize ue-TransmitAntennaSelection choice
-            SerializeChoice (2,0,false);
+      //Serialize ulFreqInfo
+      std::bitset<3> FreqInfo_r10;
+      FreqInfo_r10.set (2,1);    // ulCarrierFreq
+      FreqInfo_r10.set (1,1);    // UlBandwidth
+      FreqInfo_r10.set (0,0);    // additionalSpectrumEmissionSCell-r10 Not Implemented
+      SerializeSequence (FreqInfo_r10,false);
 
-            // Serialize release
-            SerializeNull ();
-          }
-        if (pcdsc.havePdschConfigDedicated)
-          {
-            // Serialize Pdsch-ConfigDedicated Sequence:
-            // 0 optional / default fields, no extension marker.
-            SerializeSequence (std::bitset<0> (),false);
+      SerializeInteger (rrccsc.ulConfiguration.ulFreqInfo.ulCarrierFreq,0,MAX_EARFCN);
+      SerializeInteger (rrccsc.ulConfiguration.ulFreqInfo.ulBandwidth,6,100);
 
-            // Serialize  p-a
-            // Assuming the value in the struct is the enum index
-            SerializeEnum (8,pcdsc.pdschConfigDedicated.pa);
+      //Serialize UlPowerControllCommonSCell
+      std::bitset<2> UlPowerControlCommonSCell_r10;
+      UlPowerControlCommonSCell_r10.set (1,0);    // p0-NominalPUSCH-r10 Not Implemented
+      UlPowerControlCommonSCell_r10.set (0,1);    // alpha
+      SerializeSequence (UlPowerControlCommonSCell_r10,false);
 
-            // Serialize release
-            SerializeNull ();
-          }
+      SerializeInteger (rrccsc.ulConfiguration.ulPowerControlCommonSCell.alpha,0,65536);
+
+      //Serialize soundingRs-UlConfigCommon
+      //Not Implemented
+
+      //Serialize PrachConfigSCell
+      std::bitset<1> prachConfigSCell_r10;
+      prachConfigSCell_r10.set (0,1);
+      SerializeSequence (prachConfigSCell_r10,false);
+      SerializeInteger (rrccsc.ulConfiguration.prachConfigSCell.index,0,256);
+    }
 
 
-      }
-    if (pcdsc.haveUlConfiguration)
-      {
-        //Serialize Ul Configuration
-        std::bitset<7> ulOpt;
-        ulOpt.set (6, pcdsc.haveAntennaInfoUlDedicated);// antennaInfoUL-r10
-        ulOpt.set (5,0); // pusch-ConfigDedicatedSCell-r10 not present 
-        ulOpt.set (4,0); // uplinkPowerControlDedicatedSCell-r10 not present
-        ulOpt.set (3,0); // cqi-ReportConfigSCell-r10 not present
-        ulOpt.set (2,pcdsc.haveSoundingRsUlConfigDedicated);// soundingRS-UL-ConfigDedicated-r10
-        ulOpt.set (1,0);  // soundingRS-UL-ConfigDedicated-v1020 not present
-        ulOpt.set (0,0); // soundingRS-UL-ConfigDedicatedAperiodic-r10 not present
-        SerializeSequence (ulOpt,false);
-        
-        if (pcdsc.haveAntennaInfoUlDedicated)
-          {
-            // Serialize antennaInfo choice
-            // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
-            SerializeChoice (2,0,false);
+}
+void
+RrcAsn1Header::SerializeRadioResourceDedicatedSCell (LteRrcSap::RadioResourceConfigDedicatedSCell rrcdsc) const
+{
+  //Serialize RadioResourceConfigDedicatedSCell
+  std::bitset<1> RadioResourceConfigDedicatedSCell_r10;
+  RadioResourceConfigDedicatedSCell_r10.set (0,1);
+  SerializeSequence (RadioResourceConfigDedicatedSCell_r10,false);
 
-            // Serialize AntennaInfoDedicated sequence
-            // 1 optional parameter, not present. No extension marker.
-            SerializeSequence (std::bitset<1> (0),false);
+  LteRrcSap::PhysicalConfigDedicatedSCell pcdsc = rrcdsc.physicalConfigDedicatedSCell;
+  SerializePhysicalConfigDedicatedSCell (pcdsc);
+}
 
-            // Serialize transmissionMode
-            // Assuming the value in the struct is the enum index
-            SerializeEnum (8,pcdsc.antennaInfoUl.transmissionMode);
+void
+RrcAsn1Header::SerializePhysicalConfigDedicatedSCell (LteRrcSap::PhysicalConfigDedicatedSCell pcdsc) const
+{
+  std::bitset<2> pcdscOpt;
+  pcdscOpt.set (1,pcdsc.haveNonUlConfiguration);
+  pcdscOpt.set (0,pcdsc.haveUlConfiguration);
+  SerializeSequence (pcdscOpt, true);
 
-            // Serialize ue-TransmitAntennaSelection choice
-            SerializeChoice (2,0,false);
+  if (pcdsc.haveNonUlConfiguration)
+    {
+      //Serialize NonUl configuration
+      std::bitset<4> nulOpt;
+      nulOpt.set (3,pcdsc.haveAntennaInfoDedicated);
+      nulOpt.set (2,0);    // crossCarrierSchedulingConfig-r10 Not Implemented
+      nulOpt.set (1,0);    // csi-RS-Config-r10 Not Implemented
+      nulOpt.set (0, pcdsc.havePdschConfigDedicated);   // pdsch-ConfigDedicated-r10
+      SerializeSequence (nulOpt,false);
 
-            // Serialize release
-            SerializeNull ();
-          }
-        if (pcdsc.haveSoundingRsUlConfigDedicated)
-          {
-            // Serialize SoundingRS-UL-ConfigDedicated choice:
-            switch (pcdsc.soundingRsUlConfigDedicated.type)
-              {
+      if (pcdsc.haveAntennaInfoDedicated)
+        {
+          // Serialize antennaInfo choice
+          // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
+          SerializeChoice (2,0,false);
+
+          // Serialize AntennaInfoDedicated sequence
+          // 1 optional parameter, not present. No extension marker.
+          SerializeSequence (std::bitset<1> (0),false);
+
+          // Serialize transmissionMode
+          // Assuming the value in the struct is the enum index
+          SerializeEnum (8,pcdsc.antennaInfo.transmissionMode);
+
+          // Serialize ue-TransmitAntennaSelection choice
+          SerializeChoice (2,0,false);
+
+          // Serialize release
+          SerializeNull ();
+        }
+      if (pcdsc.havePdschConfigDedicated)
+        {
+          // Serialize Pdsch-ConfigDedicated Sequence:
+          // 0 optional / default fields, no extension marker.
+          SerializeSequence (std::bitset<0> (),false);
+
+          // Serialize  p-a
+          // Assuming the value in the struct is the enum index
+          SerializeEnum (8,pcdsc.pdschConfigDedicated.pa);
+
+          // Serialize release
+          SerializeNull ();
+        }
+
+
+    }
+  if (pcdsc.haveUlConfiguration)
+    {
+      //Serialize Ul Configuration
+      std::bitset<7> ulOpt;
+      ulOpt.set (6, pcdsc.haveAntennaInfoUlDedicated);  // antennaInfoUL-r10
+      ulOpt.set (5,0);   // pusch-ConfigDedicatedSCell-r10 not present
+      ulOpt.set (4,0);   // uplinkPowerControlDedicatedSCell-r10 not present
+      ulOpt.set (3,0);   // cqi-ReportConfigSCell-r10 not present
+      ulOpt.set (2,pcdsc.haveSoundingRsUlConfigDedicated);  // soundingRS-UL-ConfigDedicated-r10
+      ulOpt.set (1,0);    // soundingRS-UL-ConfigDedicated-v1020 not present
+      ulOpt.set (0,0);   // soundingRS-UL-ConfigDedicatedAperiodic-r10 not present
+      SerializeSequence (ulOpt,false);
+
+      if (pcdsc.haveAntennaInfoUlDedicated)
+        {
+          // Serialize antennaInfo choice
+          // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
+          SerializeChoice (2,0,false);
+
+          // Serialize AntennaInfoDedicated sequence
+          // 1 optional parameter, not present. No extension marker.
+          SerializeSequence (std::bitset<1> (0),false);
+
+          // Serialize transmissionMode
+          // Assuming the value in the struct is the enum index
+          SerializeEnum (8,pcdsc.antennaInfoUl.transmissionMode);
+
+          // Serialize ue-TransmitAntennaSelection choice
+          SerializeChoice (2,0,false);
+
+          // Serialize release
+          SerializeNull ();
+        }
+      if (pcdsc.haveSoundingRsUlConfigDedicated)
+        {
+          // Serialize SoundingRS-UL-ConfigDedicated choice:
+          switch (pcdsc.soundingRsUlConfigDedicated.type)
+            {
               case LteRrcSap::SoundingRsUlConfigDedicated::RESET:
                 SerializeChoice (2,0,false);
                 SerializeNull ();
@@ -1992,13 +2015,13 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
                 SerializeEnum (8,0);
 
                 break;
-              }
-              
-          }
-      
+            }
 
-      }
-  }
+        }
+
+
+    }
+}
 
 Buffer::Iterator
 RrcAsn1Header::DeserializeThresholdEutra (LteRrcSap::ThresholdEutra * thresholdEutra, Buffer::Iterator bIterator)
@@ -2008,16 +2031,16 @@ RrcAsn1Header::DeserializeThresholdEutra (LteRrcSap::ThresholdEutra * thresholdE
 
   switch (thresholdEutraChoice)
     {
-    case 0:
-      thresholdEutra->choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRP;
-      bIterator = DeserializeInteger (&range, 0, 97, bIterator);
-      thresholdEutra->range = range;
-      break;
-    case 1:
-    default:
-      thresholdEutra->choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
-      bIterator = DeserializeInteger (&range, 0, 34, bIterator);
-      thresholdEutra->range = range;
+      case 0:
+        thresholdEutra->choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRP;
+        bIterator = DeserializeInteger (&range, 0, 97, bIterator);
+        thresholdEutra->range = range;
+        break;
+      case 1:
+      default:
+        thresholdEutra->choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
+        bIterator = DeserializeInteger (&range, 0, 34, bIterator);
+        thresholdEutra->range = range;
     }
 
   return bIterator;
@@ -2030,99 +2053,99 @@ RrcAsn1Header::DeserializeQoffsetRange (int8_t * qOffsetRange, Buffer::Iterator 
   bIterator = DeserializeEnum (31, &n, bIterator);
   switch (n)
     {
-    case 0:
-      *qOffsetRange = -24;
-      break;
-    case 1:
-      *qOffsetRange = -22;
-      break;
-    case 2:
-      *qOffsetRange = -20;
-      break;
-    case 3:
-      *qOffsetRange = -18;
-      break;
-    case 4:
-      *qOffsetRange = -16;
-      break;
-    case 5:
-      *qOffsetRange = -14;
-      break;
-    case 6:
-      *qOffsetRange = -12;
-      break;
-    case 7:
-      *qOffsetRange = -10;
-      break;
-    case 8:
-      *qOffsetRange = -8;
-      break;
-    case 9:
-      *qOffsetRange = -6;
-      break;
-    case 10:
-      *qOffsetRange = -5;
-      break;
-    case 11:
-      *qOffsetRange = -4;
-      break;
-    case 12:
-      *qOffsetRange = -3;
-      break;
-    case 13:
-      *qOffsetRange = -2;
-      break;
-    case 14:
-      *qOffsetRange = -1;
-      break;
-    case 15:
-      *qOffsetRange = 0;
-      break;
-    case 16:
-      *qOffsetRange = 1;
-      break;
-    case 17:
-      *qOffsetRange = 2;
-      break;
-    case 18:
-      *qOffsetRange = 3;
-      break;
-    case 19:
-      *qOffsetRange = 4;
-      break;
-    case 20:
-      *qOffsetRange = 5;
-      break;
-    case 21:
-      *qOffsetRange = 6;
-      break;
-    case 22:
-      *qOffsetRange = 8;
-      break;
-    case 23:
-      *qOffsetRange = 10;
-      break;
-    case 24:
-      *qOffsetRange = 12;
-      break;
-    case 25:
-      *qOffsetRange = 14;
-      break;
-    case 26:
-      *qOffsetRange = 16;
-      break;
-    case 27:
-      *qOffsetRange = 18;
-      break;
-    case 28:
-      *qOffsetRange = 20;
-      break;
-    case 29:
-      *qOffsetRange = 22;
-      break;
-    case 30:
-    default:
-      *qOffsetRange = 24;
+      case 0:
+        *qOffsetRange = -24;
+        break;
+      case 1:
+        *qOffsetRange = -22;
+        break;
+      case 2:
+        *qOffsetRange = -20;
+        break;
+      case 3:
+        *qOffsetRange = -18;
+        break;
+      case 4:
+        *qOffsetRange = -16;
+        break;
+      case 5:
+        *qOffsetRange = -14;
+        break;
+      case 6:
+        *qOffsetRange = -12;
+        break;
+      case 7:
+        *qOffsetRange = -10;
+        break;
+      case 8:
+        *qOffsetRange = -8;
+        break;
+      case 9:
+        *qOffsetRange = -6;
+        break;
+      case 10:
+        *qOffsetRange = -5;
+        break;
+      case 11:
+        *qOffsetRange = -4;
+        break;
+      case 12:
+        *qOffsetRange = -3;
+        break;
+      case 13:
+        *qOffsetRange = -2;
+        break;
+      case 14:
+        *qOffsetRange = -1;
+        break;
+      case 15:
+        *qOffsetRange = 0;
+        break;
+      case 16:
+        *qOffsetRange = 1;
+        break;
+      case 17:
+        *qOffsetRange = 2;
+        break;
+      case 18:
+        *qOffsetRange = 3;
+        break;
+      case 19:
+        *qOffsetRange = 4;
+        break;
+      case 20:
+        *qOffsetRange = 5;
+        break;
+      case 21:
+        *qOffsetRange = 6;
+        break;
+      case 22:
+        *qOffsetRange = 8;
+        break;
+      case 23:
+        *qOffsetRange = 10;
+        break;
+      case 24:
+        *qOffsetRange = 12;
+        break;
+      case 25:
+        *qOffsetRange = 14;
+        break;
+      case 26:
+        *qOffsetRange = 16;
+        break;
+      case 27:
+        *qOffsetRange = 18;
+        break;
+      case 28:
+        *qOffsetRange = 20;
+        break;
+      case 29:
+        *qOffsetRange = 22;
+        break;
+      case 30:
+      default:
+        *qOffsetRange = 24;
     }
   return bIterator;
 }
@@ -2275,51 +2298,51 @@ RrcAsn1Header::DeserializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> *dr
           std::bitset<0> bitset0;
           switch (chosen)
             {
-            case 0:
-              drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::AM;
+              case 0:
+                drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::AM;
 
-              // Deserialize UL-AM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (64,&sel, bIterator); // t-PollRetransmit
-              bIterator = DeserializeEnum (8,&sel, bIterator); // pollPDU
-              bIterator = DeserializeEnum (16,&sel, bIterator); // pollByte
-              bIterator = DeserializeEnum (8,&sel, bIterator); // maxRetxThreshold
+                // Deserialize UL-AM-RLC
+                bIterator = DeserializeSequence (&bitset0,false, bIterator);
+                bIterator = DeserializeEnum (64,&sel, bIterator); // t-PollRetransmit
+                bIterator = DeserializeEnum (8,&sel, bIterator); // pollPDU
+                bIterator = DeserializeEnum (16,&sel, bIterator); // pollByte
+                bIterator = DeserializeEnum (8,&sel, bIterator); // maxRetxThreshold
 
-              // Deserialize DL-AM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
-              bIterator = DeserializeEnum (64,&sel, bIterator); // t-StatusProhibit
-              break;
+                // Deserialize DL-AM-RLC
+                bIterator = DeserializeSequence (&bitset0,false, bIterator);
+                bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
+                bIterator = DeserializeEnum (64,&sel, bIterator); // t-StatusProhibit
+                break;
 
-            case 1:
-              drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_BI_DIRECTIONAL;
+              case 1:
+                drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_BI_DIRECTIONAL;
 
-              // Deserialize UL-UM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
+                // Deserialize UL-UM-RLC
+                bIterator = DeserializeSequence (&bitset0,false, bIterator);
+                bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
 
-              // Deserialize DL-UM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
-              bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
-              break;
+                // Deserialize DL-UM-RLC
+                bIterator = DeserializeSequence (&bitset0,false, bIterator);
+                bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
+                bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
+                break;
 
-            case 2:
-              drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_UL;
+              case 2:
+                drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_UL;
 
-              // Deserialize UL-UM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
-              break;
+                // Deserialize UL-UM-RLC
+                bIterator = DeserializeSequence (&bitset0,false, bIterator);
+                bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
+                break;
 
-            case 3:
-              drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_DL;
+              case 3:
+                drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_DL;
 
-              // Deserialize DL-UM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
-              bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
-              break;
+                // Deserialize DL-UM-RLC
+                bIterator = DeserializeSequence (&bitset0,false, bIterator);
+                bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
+                bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
+                break;
             }
 
         }
@@ -2365,32 +2388,32 @@ RrcAsn1Header::DeserializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig 
 
       switch (n)
         {
-        case 0:
-          prioritizedBitRateKbps = 0;
-          break;
-        case 1:
-          prioritizedBitRateKbps = 8;
-          break;
-        case 2:
-          prioritizedBitRateKbps = 16;
-          break;
-        case 3:
-          prioritizedBitRateKbps = 32;
-          break;
-        case 4:
-          prioritizedBitRateKbps = 64;
-          break;
-        case 5:
-          prioritizedBitRateKbps = 128;
-          break;
-        case 6:
-          prioritizedBitRateKbps = 256;
-          break;
-        case 7:
-          prioritizedBitRateKbps = 10000;
-          break;
-        default:
-          prioritizedBitRateKbps = 10000;
+          case 0:
+            prioritizedBitRateKbps = 0;
+            break;
+          case 1:
+            prioritizedBitRateKbps = 8;
+            break;
+          case 2:
+            prioritizedBitRateKbps = 16;
+            break;
+          case 3:
+            prioritizedBitRateKbps = 32;
+            break;
+          case 4:
+            prioritizedBitRateKbps = 64;
+            break;
+          case 5:
+            prioritizedBitRateKbps = 128;
+            break;
+          case 6:
+            prioritizedBitRateKbps = 256;
+            break;
+          case 7:
+            prioritizedBitRateKbps = 10000;
+            break;
+          default:
+            prioritizedBitRateKbps = 10000;
         }
       logicalChannelConfig->prioritizedBitRateKbps = prioritizedBitRateKbps;
 
@@ -2399,26 +2422,26 @@ RrcAsn1Header::DeserializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig 
       uint16_t bucketSizeDurationMs;
       switch (n)
         {
-        case 0:
-          bucketSizeDurationMs = 50;
-          break;
-        case 1:
-          bucketSizeDurationMs = 100;
-          break;
-        case 2:
-          bucketSizeDurationMs = 150;
-          break;
-        case 3:
-          bucketSizeDurationMs = 300;
-          break;
-        case 4:
-          bucketSizeDurationMs = 500;
-          break;
-        case 5:
-          bucketSizeDurationMs = 1000;
-          break;
-        default:
-          bucketSizeDurationMs = 1000;
+          case 0:
+            bucketSizeDurationMs = 50;
+            break;
+          case 1:
+            bucketSizeDurationMs = 100;
+            break;
+          case 2:
+            bucketSizeDurationMs = 150;
+            break;
+          case 3:
+            bucketSizeDurationMs = 300;
+            break;
+          case 4:
+            bucketSizeDurationMs = 500;
+            break;
+          case 5:
+            bucketSizeDurationMs = 1000;
+            break;
+          default:
+            bucketSizeDurationMs = 1000;
         }
       logicalChannelConfig->bucketSizeDurationMs = bucketSizeDurationMs;
 
@@ -2586,326 +2609,326 @@ RrcAsn1Header::Print (std::ostream &os) const
   NS_FATAL_ERROR ("RrcAsn1Header Print() function must also specify LteRrcSap::RadioResourceConfigDedicated as a second argument");
 }
 
-  Buffer::Iterator
-  RrcAsn1Header::DeserializeNonCriticalExtensionConfig (LteRrcSap::NonCriticalExtensionConfiguration *nonCriticalExtension, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<2> nonCriticalExtension_v890;
-    bIterator = DeserializeSequence (&nonCriticalExtension_v890, false,bIterator);
-    
-    if (nonCriticalExtension_v890[0])
-      {
-        // Continue to analyze future Release optional fields
-        std::bitset<3> nonCriticalExtension_v920;
-        bIterator = DeserializeSequence (&nonCriticalExtension_v920, false, bIterator);
-        if (nonCriticalExtension_v920[0])
-          {
-            // Continue to deserialize futere Release optional fields
-            std::bitset<3> nonCriticalExtension_v1020;
-            bIterator = DeserializeSequence (&nonCriticalExtension_v1020, false, bIterator);
-            NS_ASSERT (!nonCriticalExtension_v1020[2]); // No sCellToRealeaseList-r10
-            NS_ASSERT (nonCriticalExtension_v1020[1]); // sCellToAddModList-r10
-            NS_ASSERT (!nonCriticalExtension_v1020[0]); // No nonCriticalExtension RRCConnectionReconfiguration-v1130-IEs
+Buffer::Iterator
+RrcAsn1Header::DeserializeNonCriticalExtensionConfig (LteRrcSap::NonCriticalExtensionConfiguration *nonCriticalExtension, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<2> nonCriticalExtension_v890;
+  bIterator = DeserializeSequence (&nonCriticalExtension_v890, false,bIterator);
 
-            int numElems;
-            bIterator = DeserializeSequenceOf (&numElems,MAX_OBJECT_ID,1,bIterator);
-            nonCriticalExtension->sCellsToAddModList.clear ();
-            // Deserialize SCellToAddMod
-            for (int i = 0; i < numElems; i++)
-              {
-                std::bitset<4> sCellToAddMod_r10;
-                bIterator = DeserializeSequence (&sCellToAddMod_r10, false, bIterator); 
-                
-                LteRrcSap::SCellToAddMod sctam;
-                // Deserialize sCellIndex
-                NS_ASSERT (sCellToAddMod_r10[3]); // sCellIndex
-                int n;
-                bIterator = DeserializeInteger (&n,1,MAX_OBJECT_ID,bIterator);
-                sctam.sCellIndex = n;
-                // Deserialize CellIdentification
-                NS_ASSERT (sCellToAddMod_r10[2]); // CellIdentification
-                bIterator = DeserializeCellIdentification (&sctam.cellIdentification, bIterator);
+  if (nonCriticalExtension_v890[0])
+    {
+      // Continue to analyze future Release optional fields
+      std::bitset<3> nonCriticalExtension_v920;
+      bIterator = DeserializeSequence (&nonCriticalExtension_v920, false, bIterator);
+      if (nonCriticalExtension_v920[0])
+        {
+          // Continue to deserialize futere Release optional fields
+          std::bitset<3> nonCriticalExtension_v1020;
+          bIterator = DeserializeSequence (&nonCriticalExtension_v1020, false, bIterator);
+          NS_ASSERT (!nonCriticalExtension_v1020[2]);   // No sCellToRealeaseList-r10
+          NS_ASSERT (nonCriticalExtension_v1020[1]);   // sCellToAddModList-r10
+          NS_ASSERT (!nonCriticalExtension_v1020[0]);   // No nonCriticalExtension RRCConnectionReconfiguration-v1130-IEs
 
-                // Deserialize RadioResourceConfigCommonSCell
-                NS_ASSERT (sCellToAddMod_r10[1]);
-                bIterator = DeserializeRadioResourceConfigCommonSCell (&sctam.radioResourceConfigCommonSCell, bIterator);
-                sctam.haveRadioResourceConfigDedicatedSCell = sCellToAddMod_r10[0];
-                if (sCellToAddMod_r10[0])
-                  {
-                    //Deserialize RadioResourceConfigDedicatedSCell
-                    bIterator = DeserializeRadioResourceConfigDedicatedSCell (&sctam.radioResourceConfigDedicateSCell, bIterator);
-                  }
+          int numElems;
+          bIterator = DeserializeSequenceOf (&numElems,MAX_OBJECT_ID,1,bIterator);
+          nonCriticalExtension->sCellsToAddModList.clear ();
+          // Deserialize SCellToAddMod
+          for (int i = 0; i < numElems; i++)
+            {
+              std::bitset<4> sCellToAddMod_r10;
+              bIterator = DeserializeSequence (&sCellToAddMod_r10, false, bIterator);
 
-                nonCriticalExtension->sCellsToAddModList.insert (nonCriticalExtension->sCellsToAddModList.end (), sctam);
-              }
-          }
-      }
+              LteRrcSap::SCellToAddMod sctam;
+              // Deserialize sCellIndex
+              NS_ASSERT (sCellToAddMod_r10[3]);   // sCellIndex
+              int n;
+              bIterator = DeserializeInteger (&n,1,MAX_OBJECT_ID,bIterator);
+              sctam.sCellIndex = n;
+              // Deserialize CellIdentification
+              NS_ASSERT (sCellToAddMod_r10[2]);   // CellIdentification
+              bIterator = DeserializeCellIdentification (&sctam.cellIdentification, bIterator);
 
-    return bIterator;
-  }
+              // Deserialize RadioResourceConfigCommonSCell
+              NS_ASSERT (sCellToAddMod_r10[1]);
+              bIterator = DeserializeRadioResourceConfigCommonSCell (&sctam.radioResourceConfigCommonSCell, bIterator);
+              sctam.haveRadioResourceConfigDedicatedSCell = sCellToAddMod_r10[0];
+              if (sCellToAddMod_r10[0])
+                {
+                  //Deserialize RadioResourceConfigDedicatedSCell
+                  bIterator = DeserializeRadioResourceConfigDedicatedSCell (&sctam.radioResourceConfigDedicateSCell, bIterator);
+                }
 
-  Buffer::Iterator 
-  RrcAsn1Header::DeserializeCellIdentification (LteRrcSap::CellIdentification *ci, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<2> cellIdentification_r10;
-    bIterator = DeserializeSequence (&cellIdentification_r10,false,bIterator);
-    NS_ASSERT(cellIdentification_r10[1]); // phyCellId-r10
-    int n1;
-    bIterator = DeserializeInteger (&n1,1,65536,bIterator);
-    ci->physCellId = n1;
-    int n2;
-    NS_ASSERT (cellIdentification_r10[0]); // dl-CarrierFreq-r10
-    bIterator = DeserializeInteger (&n2,1,MAX_EARFCN,bIterator);
-    ci->dlCarrierFreq = n2;
+              nonCriticalExtension->sCellsToAddModList.insert (nonCriticalExtension->sCellsToAddModList.end (), sctam);
+            }
+        }
+    }
 
-    return bIterator;
-  }
+  return bIterator;
+}
 
-  Buffer::Iterator 
-  RrcAsn1Header::DeserializeRadioResourceConfigCommonSCell (LteRrcSap::RadioResourceConfigCommonSCell *rrccsc, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<2> radioResourceConfigCommonSCell_r10;
-    bIterator = DeserializeSequence (&radioResourceConfigCommonSCell_r10,false,bIterator);
-    rrccsc->haveNonUlConfiguration = radioResourceConfigCommonSCell_r10[1];
-    rrccsc->haveUlConfiguration = radioResourceConfigCommonSCell_r10[0];
-    if (rrccsc->haveNonUlConfiguration)
-      {
-        std::bitset<5> nonUlConfiguration_r10;
-        bIterator = DeserializeSequence (&nonUlConfiguration_r10,false,bIterator);
-        int n;
-        bIterator = DeserializeInteger (&n,6,100,bIterator);
-        rrccsc->nonUlConfiguration.dlBandwidth = n;
+Buffer::Iterator
+RrcAsn1Header::DeserializeCellIdentification (LteRrcSap::CellIdentification *ci, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<2> cellIdentification_r10;
+  bIterator = DeserializeSequence (&cellIdentification_r10,false,bIterator);
+  NS_ASSERT (cellIdentification_r10[1]);  // phyCellId-r10
+  int n1;
+  bIterator = DeserializeInteger (&n1,1,65536,bIterator);
+  ci->physCellId = n1;
+  int n2;
+  NS_ASSERT (cellIdentification_r10[0]);   // dl-CarrierFreq-r10
+  bIterator = DeserializeInteger (&n2,1,MAX_EARFCN,bIterator);
+  ci->dlCarrierFreq = n2;
 
-        std::bitset<1> antennaInfoCommon_r10;
-        bIterator = DeserializeSequence (&antennaInfoCommon_r10,false,bIterator);
-        bIterator = DeserializeInteger (&n,0,65536,bIterator);
-        rrccsc->nonUlConfiguration.antennaInfoCommon.antennaPortsCount = n;
+  return bIterator;
+}
 
-        std::bitset<2> pdschConfigCommon_r10;
-        bIterator = DeserializeSequence (&pdschConfigCommon_r10,false,bIterator);
-        bIterator = DeserializeInteger (&n,-60,50,bIterator);
-        rrccsc->nonUlConfiguration.pdschConfigCommon.referenceSignalPower = n;
-        bIterator = DeserializeInteger (&n,0,3,bIterator);
-        rrccsc->nonUlConfiguration.pdschConfigCommon.pb = n;
-      }
-    if (rrccsc->haveUlConfiguration)
-      {
-        std::bitset<7> UlConfiguration_r10;
-        bIterator = DeserializeSequence (&UlConfiguration_r10,true,bIterator);
-        
-        std::bitset<3> FreqInfo_r10;
-        bIterator = DeserializeSequence (&FreqInfo_r10,false,bIterator);
-        int n;
-        bIterator = DeserializeInteger (&n,0,MAX_EARFCN,bIterator);
-        rrccsc->ulConfiguration.ulFreqInfo.ulCarrierFreq = n;
-        bIterator = DeserializeInteger (&n,6,100,bIterator);
-        rrccsc->ulConfiguration.ulFreqInfo.ulBandwidth = n;
+Buffer::Iterator
+RrcAsn1Header::DeserializeRadioResourceConfigCommonSCell (LteRrcSap::RadioResourceConfigCommonSCell *rrccsc, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<2> radioResourceConfigCommonSCell_r10;
+  bIterator = DeserializeSequence (&radioResourceConfigCommonSCell_r10,false,bIterator);
+  rrccsc->haveNonUlConfiguration = radioResourceConfigCommonSCell_r10[1];
+  rrccsc->haveUlConfiguration = radioResourceConfigCommonSCell_r10[0];
+  if (rrccsc->haveNonUlConfiguration)
+    {
+      std::bitset<5> nonUlConfiguration_r10;
+      bIterator = DeserializeSequence (&nonUlConfiguration_r10,false,bIterator);
+      int n;
+      bIterator = DeserializeInteger (&n,6,100,bIterator);
+      rrccsc->nonUlConfiguration.dlBandwidth = n;
 
-        std::bitset<2> UlPowerControlCommonSCell_r10;
-        bIterator = DeserializeSequence (&UlPowerControlCommonSCell_r10,false,bIterator);
-        bIterator = DeserializeInteger (&n,0,65536,bIterator);
-        rrccsc->ulConfiguration.ulPowerControlCommonSCell.alpha = n;
-         
-        std::bitset<1> prachConfigSCell_r10;
-        bIterator = DeserializeSequence (&prachConfigSCell_r10,false,bIterator);
-        bIterator = DeserializeInteger (&n,0,256,bIterator);
-        rrccsc->ulConfiguration.prachConfigSCell.index = n;
-      }    
-    
-    return bIterator;
-  }
+      std::bitset<1> antennaInfoCommon_r10;
+      bIterator = DeserializeSequence (&antennaInfoCommon_r10,false,bIterator);
+      bIterator = DeserializeInteger (&n,0,65536,bIterator);
+      rrccsc->nonUlConfiguration.antennaInfoCommon.antennaPortsCount = n;
 
-  Buffer::Iterator 
-  RrcAsn1Header::DeserializeRadioResourceConfigDedicatedSCell (LteRrcSap::RadioResourceConfigDedicatedSCell *rrcdsc, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<1> RadioResourceConfigDedicatedSCell_r10;
-    bIterator = DeserializeSequence (&RadioResourceConfigDedicatedSCell_r10,false,bIterator);
-    bIterator = DeserializePhysicalConfigDedicatedSCell (&rrcdsc->physicalConfigDedicatedSCell, bIterator);
+      std::bitset<2> pdschConfigCommon_r10;
+      bIterator = DeserializeSequence (&pdschConfigCommon_r10,false,bIterator);
+      bIterator = DeserializeInteger (&n,-60,50,bIterator);
+      rrccsc->nonUlConfiguration.pdschConfigCommon.referenceSignalPower = n;
+      bIterator = DeserializeInteger (&n,0,3,bIterator);
+      rrccsc->nonUlConfiguration.pdschConfigCommon.pb = n;
+    }
+  if (rrccsc->haveUlConfiguration)
+    {
+      std::bitset<7> UlConfiguration_r10;
+      bIterator = DeserializeSequence (&UlConfiguration_r10,true,bIterator);
 
-    return bIterator;
-  }
+      std::bitset<3> FreqInfo_r10;
+      bIterator = DeserializeSequence (&FreqInfo_r10,false,bIterator);
+      int n;
+      bIterator = DeserializeInteger (&n,0,MAX_EARFCN,bIterator);
+      rrccsc->ulConfiguration.ulFreqInfo.ulCarrierFreq = n;
+      bIterator = DeserializeInteger (&n,6,100,bIterator);
+      rrccsc->ulConfiguration.ulFreqInfo.ulBandwidth = n;
 
-  Buffer::Iterator 
-  RrcAsn1Header::DeserializePhysicalConfigDedicatedSCell (LteRrcSap::PhysicalConfigDedicatedSCell *pcdsc, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<2> pcdscOpt;
-    bIterator = DeserializeSequence (&pcdscOpt,true,bIterator);
-    pcdsc->haveNonUlConfiguration = pcdscOpt[1];
-    pcdsc->haveUlConfiguration = pcdscOpt[0];    
-    if (pcdsc->haveNonUlConfiguration)
-      {
-         std::bitset<4> nulOpt;
-         bIterator = DeserializeSequence (&nulOpt,false,bIterator);
-         pcdsc->haveAntennaInfoDedicated = nulOpt[3];  
-         NS_ASSERT(!nulOpt[2]); // crossCarrierSchedulingConfig-r10 Not Implemented
-         NS_ASSERT(!nulOpt[1]); // csi-RS-Config-r10 Not Implemented
-         pcdsc->havePdschConfigDedicated = nulOpt[0];  
+      std::bitset<2> UlPowerControlCommonSCell_r10;
+      bIterator = DeserializeSequence (&UlPowerControlCommonSCell_r10,false,bIterator);
+      bIterator = DeserializeInteger (&n,0,65536,bIterator);
+      rrccsc->ulConfiguration.ulPowerControlCommonSCell.alpha = n;
 
-         if (pcdsc->haveAntennaInfoDedicated)
-           {
-             // Deserialize antennaInfo
-             int sel;
-             bIterator = DeserializeChoice (2,false,&sel,bIterator);
-             if (sel == 1)
-               {
-                 bIterator = DeserializeNull (bIterator);
-               }
-             else if (sel == 0)
-               {
-                 std::bitset<1> codebookSubsetRestrictionPresent;
-                 bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent,false,bIterator);
+      std::bitset<1> prachConfigSCell_r10;
+      bIterator = DeserializeSequence (&prachConfigSCell_r10,false,bIterator);
+      bIterator = DeserializeInteger (&n,0,256,bIterator);
+      rrccsc->ulConfiguration.prachConfigSCell.index = n;
+    }
 
-                 int txmode;
-                 bIterator = DeserializeEnum (8,&txmode,bIterator);
-                 pcdsc->antennaInfo.transmissionMode = txmode;
+  return bIterator;
+}
 
-                 if (codebookSubsetRestrictionPresent[0])
-                   {
-                     // Deserialize codebookSubsetRestriction
-                     NS_FATAL_ERROR ("Not implemented yet");
-                     // ...
-                   }
+Buffer::Iterator
+RrcAsn1Header::DeserializeRadioResourceConfigDedicatedSCell (LteRrcSap::RadioResourceConfigDedicatedSCell *rrcdsc, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<1> RadioResourceConfigDedicatedSCell_r10;
+  bIterator = DeserializeSequence (&RadioResourceConfigDedicatedSCell_r10,false,bIterator);
+  bIterator = DeserializePhysicalConfigDedicatedSCell (&rrcdsc->physicalConfigDedicatedSCell, bIterator);
 
-                 int txantennaselchosen;
-                 bIterator = DeserializeChoice (2,false,&txantennaselchosen,bIterator);
-                 if (txantennaselchosen == 0)
-                   {
-                     // Deserialize ue-TransmitAntennaSelection release
-                     bIterator = DeserializeNull (bIterator);
-                   }
-                 else if (txantennaselchosen == 1)
-                   {
-                     // Deserialize ue-TransmitAntennaSelection setup
-                     NS_FATAL_ERROR ("Not implemented yet");
-                     // ...
-                   }
-               }
-           }
-         if (pcdsc->havePdschConfigDedicated)
-           {
-             // Deserialize pdsch-ConfigDedicated
-             std::bitset<0> bitset0;
-             bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  return bIterator;
+}
 
-             int slct;
+Buffer::Iterator
+RrcAsn1Header::DeserializePhysicalConfigDedicatedSCell (LteRrcSap::PhysicalConfigDedicatedSCell *pcdsc, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<2> pcdscOpt;
+  bIterator = DeserializeSequence (&pcdscOpt,true,bIterator);
+  pcdsc->haveNonUlConfiguration = pcdscOpt[1];
+  pcdsc->haveUlConfiguration = pcdscOpt[0];
+  if (pcdsc->haveNonUlConfiguration)
+    {
+      std::bitset<4> nulOpt;
+      bIterator = DeserializeSequence (&nulOpt,false,bIterator);
+      pcdsc->haveAntennaInfoDedicated = nulOpt[3];
+      NS_ASSERT (!nulOpt[2]);   // crossCarrierSchedulingConfig-r10 Not Implemented
+      NS_ASSERT (!nulOpt[1]);   // csi-RS-Config-r10 Not Implemented
+      pcdsc->havePdschConfigDedicated = nulOpt[0];
 
-             // Deserialize p-a
-             bIterator = DeserializeEnum (8,&slct,bIterator);
-             pcdsc->pdschConfigDedicated.pa = slct;
+      if (pcdsc->haveAntennaInfoDedicated)
+        {
+          // Deserialize antennaInfo
+          int sel;
+          bIterator = DeserializeChoice (2,false,&sel,bIterator);
+          if (sel == 1)
+            {
+              bIterator = DeserializeNull (bIterator);
+            }
+          else if (sel == 0)
+            {
+              std::bitset<1> codebookSubsetRestrictionPresent;
+              bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent,false,bIterator);
 
-             bIterator = DeserializeNull (bIterator);
-           }
-        
-      }
-    if (pcdsc->haveUlConfiguration)
-      {
-         std::bitset<7> ulOpt;
-         bIterator = DeserializeSequence (&ulOpt,false,bIterator);
-         pcdsc->haveAntennaInfoUlDedicated = ulOpt[6];
-         NS_ASSERT(!ulOpt[5]); // pusch-ConfigDedicatedSCell-r10 not present
-         NS_ASSERT(!ulOpt[4]); // uplinkPowerControlDedicatedSCell-r10 not present
-         NS_ASSERT(!ulOpt[3]); // cqi-ReportConfigSCell-r10 not present
-         pcdsc->haveSoundingRsUlConfigDedicated = ulOpt[2];
-         NS_ASSERT(!ulOpt[1]); // soundingRS-UL-ConfigDedicated-v1020 not present
-         NS_ASSERT(!ulOpt[0]); // soundingRS-UL-ConfigDedicatedAperiodic-r10 not present
-         
-         if (pcdsc->haveAntennaInfoUlDedicated)
-           {
-             // Deserialize antennaInfo
-             int sel;
-             bIterator = DeserializeChoice (2,false,&sel,bIterator);
-             if (sel == 1)
-               {
-                 bIterator = DeserializeNull (bIterator);
-               }
-             else if (sel == 0)
-               {
-                 std::bitset<1> codebookSubsetRestrictionPresent;
-                 bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent,false,bIterator);
+              int txmode;
+              bIterator = DeserializeEnum (8,&txmode,bIterator);
+              pcdsc->antennaInfo.transmissionMode = txmode;
 
-                 int txmode;
-                 bIterator = DeserializeEnum (8,&txmode,bIterator);
-                 pcdsc->antennaInfoUl.transmissionMode = txmode;
+              if (codebookSubsetRestrictionPresent[0])
+                {
+                  // Deserialize codebookSubsetRestriction
+                  NS_FATAL_ERROR ("Not implemented yet");
+                  // ...
+                }
 
-                 if (codebookSubsetRestrictionPresent[0])
-                   {
-                     // Deserialize codebookSubsetRestriction
-                     NS_FATAL_ERROR ("Not implemented yet");
-                     // ...
-                   }
+              int txantennaselchosen;
+              bIterator = DeserializeChoice (2,false,&txantennaselchosen,bIterator);
+              if (txantennaselchosen == 0)
+                {
+                  // Deserialize ue-TransmitAntennaSelection release
+                  bIterator = DeserializeNull (bIterator);
+                }
+              else if (txantennaselchosen == 1)
+                {
+                  // Deserialize ue-TransmitAntennaSelection setup
+                  NS_FATAL_ERROR ("Not implemented yet");
+                  // ...
+                }
+            }
+        }
+      if (pcdsc->havePdschConfigDedicated)
+        {
+          // Deserialize pdsch-ConfigDedicated
+          std::bitset<0> bitset0;
+          bIterator = DeserializeSequence (&bitset0,false,bIterator);
 
-                 int txantennaselchosen;
-                 bIterator = DeserializeChoice (2,false,&txantennaselchosen,bIterator);
-                 if (txantennaselchosen == 0)
-                   {
-                     // Deserialize ue-TransmitAntennaSelection release
-                     bIterator = DeserializeNull (bIterator);
-                   }
-                 else if (txantennaselchosen == 1)
-                   {
-                     // Deserialize ue-TransmitAntennaSelection setup
-                     NS_FATAL_ERROR ("Not implemented yet");
-                     // ...
-                   }
-               }
-           }
-         if (pcdsc->haveSoundingRsUlConfigDedicated)
-           {
-             // Deserialize soundingRS-UL-ConfigDedicated
-             int sel;
-             bIterator = DeserializeChoice (2,false,&sel,bIterator);
+          int slct;
 
-             if (sel == 0)
-               {
-                 pcdsc->soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::RESET;
+          // Deserialize p-a
+          bIterator = DeserializeEnum (8,&slct,bIterator);
+          pcdsc->pdschConfigDedicated.pa = slct;
 
-                 bIterator = DeserializeNull (bIterator);
-               }
+          bIterator = DeserializeNull (bIterator);
+        }
 
-             else if (sel == 1)
-               {
-                 pcdsc->soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
+    }
+  if (pcdsc->haveUlConfiguration)
+    {
+      std::bitset<7> ulOpt;
+      bIterator = DeserializeSequence (&ulOpt,false,bIterator);
+      pcdsc->haveAntennaInfoUlDedicated = ulOpt[6];
+      NS_ASSERT (!ulOpt[5]);   // pusch-ConfigDedicatedSCell-r10 not present
+      NS_ASSERT (!ulOpt[4]);   // uplinkPowerControlDedicatedSCell-r10 not present
+      NS_ASSERT (!ulOpt[3]);   // cqi-ReportConfigSCell-r10 not present
+      pcdsc->haveSoundingRsUlConfigDedicated = ulOpt[2];
+      NS_ASSERT (!ulOpt[1]);   // soundingRS-UL-ConfigDedicated-v1020 not present
+      NS_ASSERT (!ulOpt[0]);   // soundingRS-UL-ConfigDedicatedAperiodic-r10 not present
 
-                 std::bitset<0> bitset0;
-                 bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      if (pcdsc->haveAntennaInfoUlDedicated)
+        {
+          // Deserialize antennaInfo
+          int sel;
+          bIterator = DeserializeChoice (2,false,&sel,bIterator);
+          if (sel == 1)
+            {
+              bIterator = DeserializeNull (bIterator);
+            }
+          else if (sel == 0)
+            {
+              std::bitset<1> codebookSubsetRestrictionPresent;
+              bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent,false,bIterator);
 
-                 int slct;
+              int txmode;
+              bIterator = DeserializeEnum (8,&txmode,bIterator);
+              pcdsc->antennaInfoUl.transmissionMode = txmode;
 
-                 // Deserialize srs-Bandwidth
-                 bIterator = DeserializeEnum (4,&slct,bIterator);
-                 pcdsc->soundingRsUlConfigDedicated.srsBandwidth = slct;
+              if (codebookSubsetRestrictionPresent[0])
+                {
+                  // Deserialize codebookSubsetRestriction
+                  NS_FATAL_ERROR ("Not implemented yet");
+                  // ...
+                }
 
-                 // Deserialize srs-HoppingBandwidth
-                 bIterator = DeserializeEnum (4,&slct,bIterator);
+              int txantennaselchosen;
+              bIterator = DeserializeChoice (2,false,&txantennaselchosen,bIterator);
+              if (txantennaselchosen == 0)
+                {
+                  // Deserialize ue-TransmitAntennaSelection release
+                  bIterator = DeserializeNull (bIterator);
+                }
+              else if (txantennaselchosen == 1)
+                {
+                  // Deserialize ue-TransmitAntennaSelection setup
+                  NS_FATAL_ERROR ("Not implemented yet");
+                  // ...
+                }
+            }
+        }
+      if (pcdsc->haveSoundingRsUlConfigDedicated)
+        {
+          // Deserialize soundingRS-UL-ConfigDedicated
+          int sel;
+          bIterator = DeserializeChoice (2,false,&sel,bIterator);
 
-                 // Deserialize freqDomainPosition
-                 bIterator = DeserializeInteger (&slct,0,23,bIterator);
+          if (sel == 0)
+            {
+              pcdsc->soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::RESET;
 
-                 // Deserialize duration
-                 bool duration;
-                 bIterator = DeserializeBoolean (&duration,bIterator);
+              bIterator = DeserializeNull (bIterator);
+            }
 
-                 // Deserialize srs-ConfigIndex
-                 bIterator = DeserializeInteger (&slct,0,1023,bIterator);
-                 pcdsc->soundingRsUlConfigDedicated.srsConfigIndex = slct;
+          else if (sel == 1)
+            {
+              pcdsc->soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
 
-                 // Deserialize transmissionComb
-                 bIterator = DeserializeInteger (&slct,0,1,bIterator);
+              std::bitset<0> bitset0;
+              bIterator = DeserializeSequence (&bitset0,false,bIterator);
 
-                 // Deserialize cyclicShift
-                 bIterator = DeserializeEnum (8,&slct,bIterator);
-               }
-           }
+              int slct;
+
+              // Deserialize srs-Bandwidth
+              bIterator = DeserializeEnum (4,&slct,bIterator);
+              pcdsc->soundingRsUlConfigDedicated.srsBandwidth = slct;
+
+              // Deserialize srs-HoppingBandwidth
+              bIterator = DeserializeEnum (4,&slct,bIterator);
+
+              // Deserialize freqDomainPosition
+              bIterator = DeserializeInteger (&slct,0,23,bIterator);
+
+              // Deserialize duration
+              bool duration;
+              bIterator = DeserializeBoolean (&duration,bIterator);
+
+              // Deserialize srs-ConfigIndex
+              bIterator = DeserializeInteger (&slct,0,1023,bIterator);
+              pcdsc->soundingRsUlConfigDedicated.srsConfigIndex = slct;
+
+              // Deserialize transmissionComb
+              bIterator = DeserializeInteger (&slct,0,1,bIterator);
+
+              // Deserialize cyclicShift
+              bIterator = DeserializeEnum (8,&slct,bIterator);
+            }
+        }
 
 
-      }
+    }
 
-    return bIterator;
-  }
+  return bIterator;
+}
 void
 RrcAsn1Header::Print (std::ostream &os, LteRrcSap::RadioResourceConfigDedicated radioResourceConfigDedicated) const
 {
@@ -3264,56 +3287,56 @@ RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon * rachCo
   bIterator = DeserializeEnum (16,&n,bIterator);
   switch (n)
     {
-    case 0:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 4;
-      break;
-    case 1:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 8;
-      break;
-    case 2:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 12;
-      break;
-    case 3:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 16;
-      break;
-    case 4:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 20;
-      break;
-    case 5:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 24;
-      break;
-    case 6:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 28;
-      break;
-    case 7:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 32;
-      break;
-    case 8:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 36;
-      break;
-    case 9:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 40;
-      break;
-    case 10:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 44;
-      break;
-    case 11:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 48;
-      break;
-    case 12:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 52;
-      break;
-    case 13:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 56;
-      break;
-    case 14:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 60;
-      break;
-    case 15:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 64;
-      break;
-    default:
-      rachConfigCommon->preambleInfo.numberOfRaPreambles = 4;
+      case 0:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 4;
+        break;
+      case 1:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 8;
+        break;
+      case 2:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 12;
+        break;
+      case 3:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 16;
+        break;
+      case 4:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 20;
+        break;
+      case 5:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 24;
+        break;
+      case 6:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 28;
+        break;
+      case 7:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 32;
+        break;
+      case 8:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 36;
+        break;
+      case 9:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 40;
+        break;
+      case 10:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 44;
+        break;
+      case 11:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 48;
+        break;
+      case 12:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 52;
+        break;
+      case 13:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 56;
+        break;
+      case 14:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 60;
+        break;
+      case 15:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 64;
+        break;
+      default:
+        rachConfigCommon->preambleInfo.numberOfRaPreambles = 4;
     }
 
   if (preamblesGroupAConfigPresent[0])
@@ -3332,73 +3355,73 @@ RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon * rachCo
   bIterator = DeserializeEnum (11,&n,bIterator); // preambleTransMax
   switch (n)
     {
-    case 0:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 3;
-      break;
-    case 1:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 4;
-      break;
-    case 2:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 5;
-      break;
-    case 3:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 6;
-      break;
-    case 4:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 7;
-      break;
-    case 5:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 8;
-      break;
-    case 6:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 10;
-      break;
-    case 7:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 20;
-      break;
-    case 8:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 50;
-      break;
-    case 9:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 100;
-      break;
-    case 10:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 200;
-      break;
-    default:
-      rachConfigCommon->raSupervisionInfo.preambleTransMax = 0;
+      case 0:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 3;
+        break;
+      case 1:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 4;
+        break;
+      case 2:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 5;
+        break;
+      case 3:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 6;
+        break;
+      case 4:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 7;
+        break;
+      case 5:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 8;
+        break;
+      case 6:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 10;
+        break;
+      case 7:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 20;
+        break;
+      case 8:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 50;
+        break;
+      case 9:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 100;
+        break;
+      case 10:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 200;
+        break;
+      default:
+        rachConfigCommon->raSupervisionInfo.preambleTransMax = 0;
     }
 
   // ra-ResponseWindowSize
   bIterator = DeserializeEnum (8,&n,bIterator);
   switch (n)
     {
-    case 0:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 2;
-      break;
-    case 1:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 3;
-      break;
-    case 2:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 4;
-      break;
-    case 3:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 5;
-      break;
-    case 4:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 6;
-      break;
-    case 5:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 7;
-      break;
-    case 6:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 8;
-      break;
-    case 7:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 10;
-      break;
-    default:
-      rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 0;
+      case 0:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 2;
+        break;
+      case 1:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 3;
+        break;
+      case 2:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 4;
+        break;
+      case 3:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 5;
+        break;
+      case 4:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 6;
+        break;
+      case 5:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 7;
+        break;
+      case 6:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 8;
+        break;
+      case 7:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 10;
+        break;
+      default:
+        rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 0;
     }
 
   bIterator = DeserializeEnum (8,&n,bIterator); // mac-ContentionResolutionTimer
@@ -3408,20 +3431,20 @@ RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon * rachCo
   bIterator = DeserializeEnum (8,&n,bIterator);
   switch (n)
     {
-    case 1:
-      rachConfigCommon->txFailParam.connEstFailCount = 1;
-      break;
-    case 2:
-      rachConfigCommon->txFailParam.connEstFailCount = 2;
-      break;
-    case 3:
-      rachConfigCommon->txFailParam.connEstFailCount = 3;
-      break;
-    case 4:
-      rachConfigCommon->txFailParam.connEstFailCount = 4;
-      break;
-    default:
-      rachConfigCommon->txFailParam.connEstFailCount = 1;
+      case 1:
+        rachConfigCommon->txFailParam.connEstFailCount = 1;
+        break;
+      case 2:
+        rachConfigCommon->txFailParam.connEstFailCount = 2;
+        break;
+      case 3:
+        rachConfigCommon->txFailParam.connEstFailCount = 3;
+        break;
+      case 4:
+        rachConfigCommon->txFailParam.connEstFailCount = 4;
+        break;
+      default:
+        rachConfigCommon->txFailParam.connEstFailCount = 1;
     }
   return bIterator;
 }
@@ -3437,16 +3460,16 @@ RrcAsn1Header::DeserializeRadioResourceConfigCommonSib (LteRrcSap::RadioResource
   // rach-ConfigCommon
   bIterator = DeserializeRachConfigCommon (&radioResourceConfigCommonSib->rachConfigCommon, bIterator);
 
-  // bcch-Config 
+  // bcch-Config
   bIterator = DeserializeSequence (&bitset0,false,bIterator);
   bIterator = DeserializeEnum (4,&n,bIterator); // modificationPeriodCoeff
 
-  // pcch-Config 
+  // pcch-Config
   bIterator = DeserializeSequence (&bitset0,false,bIterator);
   bIterator = DeserializeEnum (4,&n,bIterator); // defaultPagingCycle
   bIterator = DeserializeEnum (8,&n,bIterator); // nB
 
-  // prach-Config 
+  // prach-Config
   std::bitset<1> prachConfigInfoPresent;
   bIterator = DeserializeSequence (&prachConfigInfoPresent,false,bIterator);
   // prach-Config -> rootSequenceIndex
@@ -3457,7 +3480,7 @@ RrcAsn1Header::DeserializeRadioResourceConfigCommonSib (LteRrcSap::RadioResource
       // ...
     }
 
-  // pdsch-ConfigCommon 
+  // pdsch-ConfigCommon
   bIterator = DeserializeSequence (&bitset0,false,bIterator);
   bIterator = DeserializeInteger (&n,-60,50,bIterator); // referenceSignalPower
   bIterator = DeserializeInteger (&n,0,3,bIterator); // p-b
@@ -3481,26 +3504,26 @@ RrcAsn1Header::DeserializeRadioResourceConfigCommonSib (LteRrcSap::RadioResource
   bool dummyBoolean;
   bIterator = DeserializeBoolean (&dummyBoolean,bIterator);
 
-  // ul-ReferenceSignalsPUSCH 
+  // ul-ReferenceSignalsPUSCH
   bIterator = DeserializeSequence (&bitset0,false,bIterator);
 
-  // groupHoppingEnabled 
+  // groupHoppingEnabled
   bIterator = DeserializeBoolean (&dummyBoolean,bIterator);
 
-  // groupAssignmentPUSCH 
+  // groupAssignmentPUSCH
   bIterator = DeserializeInteger (&n,0,29,bIterator);
 
-  // sequenceHoppingEnabled 
+  // sequenceHoppingEnabled
   bIterator = DeserializeBoolean (&dummyBoolean,bIterator);
 
-  // cyclicShift 
+  // cyclicShift
   bIterator = DeserializeInteger (&n,0,7,bIterator);
 
-  // pucch-ConfigCommon 
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaPUCCH-Shift 
-  bIterator = DeserializeInteger (&n,0,98,bIterator); // nRB-CQI 
-  bIterator = DeserializeInteger (&n,0,7,bIterator); // nCS-AN 
-  bIterator = DeserializeInteger (&n,0,2047,bIterator); // n1PUCCH-AN 
+  // pucch-ConfigCommon
+  bIterator = DeserializeEnum (3,&n,bIterator); // deltaPUCCH-Shift
+  bIterator = DeserializeInteger (&n,0,98,bIterator); // nRB-CQI
+  bIterator = DeserializeInteger (&n,0,7,bIterator); // nCS-AN
+  bIterator = DeserializeInteger (&n,0,2047,bIterator); // n1PUCCH-AN
 
   // soundingRS-UL-ConfigCommon
   int choice;
@@ -3515,20 +3538,20 @@ RrcAsn1Header::DeserializeRadioResourceConfigCommonSib (LteRrcSap::RadioResource
       // ...
     }
 
-  // uplinkPowerControlCommon 
+  // uplinkPowerControlCommon
   bIterator = DeserializeSequence (&bitset0,false,bIterator);
   bIterator = DeserializeInteger (&n,-126,24,bIterator); // p0-NominalPUSCH
-  bIterator = DeserializeEnum (8,&n,bIterator); // alpha 
-  bIterator = DeserializeInteger (&n,-127,-96,bIterator); // p0-NominalPUCCH 
-  //deltaFList-PUCCH 
+  bIterator = DeserializeEnum (8,&n,bIterator); // alpha
+  bIterator = DeserializeInteger (&n,-127,-96,bIterator); // p0-NominalPUCCH
+  //deltaFList-PUCCH
   bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format1 
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format1b 
-  bIterator = DeserializeEnum (4,&n,bIterator); // deltaF-PUCCH-Format2 
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format2a 
+  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format1
+  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format1b
+  bIterator = DeserializeEnum (4,&n,bIterator); // deltaF-PUCCH-Format2
+  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format2a
   bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format2b
-  bIterator = DeserializeInteger (&n,-1,6,bIterator); // deltaPreambleMsg3 
- 
+  bIterator = DeserializeInteger (&n,-1,6,bIterator); // deltaPreambleMsg3
+
   // ul-CyclicPrefixLength
   bIterator = DeserializeEnum (2,&n,bIterator);
 
@@ -3663,52 +3686,52 @@ RrcAsn1Header::DeserializeMeasResults (LteRrcSap::MeasResults *measResults, Buff
           // ...
         }
     }
-    if (measResults->haveScellsMeas)
-      {
+  if (measResults->haveScellsMeas)
+    {
 
-        int numElems;
-        bIterator = DeserializeSequenceOf (&numElems,MAX_SCELL_REPORT,1,bIterator);
-        for (int i = 0; i < numElems; i++)
-          {
-            LteRrcSap::MeasResultScell measResultScell;
-            int measScellId;
-            // Deserialize measId
-            bIterator = DeserializeInteger (&measScellId, 1,MAX_SCELL_REPORT,bIterator);
-            measResultScell.servFreqId = measScellId;
-            std::bitset<2> measResultScellPresent;
-            bIterator = DeserializeSequence (&measResultScellPresent,true,bIterator);
-            measResults->measScellResultList.haveMeasurementResultsServingSCells = measResultScellPresent[0];
-           measResults->measScellResultList.haveMeasurementResultsNeighCell = measResultScellPresent[1];
-           if (measResults->measScellResultList.haveMeasurementResultsServingSCells)
-             {
-               // Deserialize measResult
-               std::bitset<2> measResultOpts;
-               bIterator = DeserializeSequence (&measResultOpts, true, bIterator);
+      int numElems;
+      bIterator = DeserializeSequenceOf (&numElems,MAX_SCELL_REPORT,1,bIterator);
+      for (int i = 0; i < numElems; i++)
+        {
+          LteRrcSap::MeasResultScell measResultScell;
+          int measScellId;
+          // Deserialize measId
+          bIterator = DeserializeInteger (&measScellId, 1,MAX_SCELL_REPORT,bIterator);
+          measResultScell.servFreqId = measScellId;
+          std::bitset<2> measResultScellPresent;
+          bIterator = DeserializeSequence (&measResultScellPresent,true,bIterator);
+          measResults->measScellResultList.haveMeasurementResultsServingSCells = measResultScellPresent[0];
+          measResults->measScellResultList.haveMeasurementResultsNeighCell = measResultScellPresent[1];
+          if (measResults->measScellResultList.haveMeasurementResultsServingSCells)
+            {
+              // Deserialize measResult
+              std::bitset<2> measResultOpts;
+              bIterator = DeserializeSequence (&measResultOpts, true, bIterator);
 
-               measResultScell.haveRsrpResult = measResultOpts[1];
-               if (measResultOpts[1])
-                 {
-                   // Deserialize rsrpResult
-                   bIterator = DeserializeInteger (&n,0,97,bIterator);
-                   measResultScell.rsrpResult = n;
-                 }
+              measResultScell.haveRsrpResult = measResultOpts[1];
+              if (measResultOpts[1])
+                {
+                  // Deserialize rsrpResult
+                  bIterator = DeserializeInteger (&n,0,97,bIterator);
+                  measResultScell.rsrpResult = n;
+                }
 
-               measResultScell.haveRsrqResult = measResultOpts[0];
-               if (measResultOpts[0])
-                 {
-                   // Deserialize rsrqResult
-                   bIterator = DeserializeInteger (&n,0,34,bIterator);
-                   measResultScell.rsrqResult = n;
-                 }
-             }
-           if (measResults->measScellResultList.haveMeasurementResultsNeighCell)
-             {
-               // Deserialize measResultBestNeighCell
-             }
-           measResults->measScellResultList.measResultScell.push_back (measResultScell);
-          }
-        
-      }
+              measResultScell.haveRsrqResult = measResultOpts[0];
+              if (measResultOpts[0])
+                {
+                  // Deserialize rsrqResult
+                  bIterator = DeserializeInteger (&n,0,34,bIterator);
+                  measResultScell.rsrqResult = n;
+                }
+            }
+          if (measResults->measScellResultList.haveMeasurementResultsNeighCell)
+            {
+              // Deserialize measResultBestNeighCell
+            }
+          measResults->measScellResultList.measResultScell.push_back (measResultScell);
+        }
+
+    }
   return bIterator;
 }
 
@@ -3787,188 +3810,188 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
 
           switch (measObjectChoice)
             {
-            case 1:
-              // Deserialize measObjectUTRA
-              // ...
-              break;
+              case 1:
+                // Deserialize measObjectUTRA
+                // ...
+                break;
 
-            case 2:
-              // Deserialize measObjectGERAN
-              // ...
-              break;
+              case 2:
+                // Deserialize measObjectGERAN
+                // ...
+                break;
 
-            case 3:
-              // Deserialize measObjectCDMA2000
-              // ...
-              break;
+              case 3:
+                // Deserialize measObjectCDMA2000
+                // ...
+                break;
 
-            case 0:
-            default:
-              // Deserialize measObjectEUTRA
-              std::bitset<5> measObjectEutraOpts;
-              bIterator = DeserializeSequence (&measObjectEutraOpts, true, bIterator);
+              case 0:
+              default:
+                // Deserialize measObjectEUTRA
+                std::bitset<5> measObjectEutraOpts;
+                bIterator = DeserializeSequence (&measObjectEutraOpts, true, bIterator);
 
-              // carrierFreq
-              bIterator = DeserializeInteger (&n, 0, MAX_EARFCN, bIterator);
-              elem.measObjectEutra.carrierFreq = n;
+                // carrierFreq
+                bIterator = DeserializeInteger (&n, 0, MAX_EARFCN, bIterator);
+                elem.measObjectEutra.carrierFreq = n;
 
-              // allowedMeasBandwidth
-              bIterator = DeserializeEnum (6, &n, bIterator);
-              elem.measObjectEutra.allowedMeasBandwidth = EnumToBandwidth (n);
+                // allowedMeasBandwidth
+                bIterator = DeserializeEnum (6, &n, bIterator);
+                elem.measObjectEutra.allowedMeasBandwidth = EnumToBandwidth (n);
 
-              // presenceAntennaPort1
-              bIterator = DeserializeBoolean (&elem.measObjectEutra.presenceAntennaPort1, bIterator);
+                // presenceAntennaPort1
+                bIterator = DeserializeBoolean (&elem.measObjectEutra.presenceAntennaPort1, bIterator);
 
-              // neighCellConfig
-              bIterator = DeserializeBitstring (&bitset2, bIterator);
-              elem.measObjectEutra.neighCellConfig = bitset2.to_ulong ();
+                // neighCellConfig
+                bIterator = DeserializeBitstring (&bitset2, bIterator);
+                elem.measObjectEutra.neighCellConfig = bitset2.to_ulong ();
 
-              // offsetFreq
-              bIterator = DeserializeQoffsetRange (&elem.measObjectEutra.offsetFreq, bIterator);
+                // offsetFreq
+                bIterator = DeserializeQoffsetRange (&elem.measObjectEutra.offsetFreq, bIterator);
 
-              if (measObjectEutraOpts[4])
-                {
-                  // cellsToRemoveList
-                  int numElems;
-                  bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_MEAS, 1, bIterator);
+                if (measObjectEutraOpts[4])
+                  {
+                    // cellsToRemoveList
+                    int numElems;
+                    bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_MEAS, 1, bIterator);
 
-                  for (int i = 0; i < numElems; i++)
-                    {
-                      bIterator = DeserializeInteger (&n, 1, MAX_CELL_MEAS, bIterator);
-                      elem.measObjectEutra.cellsToRemoveList.push_back (n);
-                    }
-                }
+                    for (int i = 0; i < numElems; i++)
+                      {
+                        bIterator = DeserializeInteger (&n, 1, MAX_CELL_MEAS, bIterator);
+                        elem.measObjectEutra.cellsToRemoveList.push_back (n);
+                      }
+                  }
 
-              if (measObjectEutraOpts[3])
-                {
-                  // cellsToAddModList
-                  int numElems;
-                  bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_MEAS, 1, bIterator);
+                if (measObjectEutraOpts[3])
+                  {
+                    // cellsToAddModList
+                    int numElems;
+                    bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_MEAS, 1, bIterator);
 
-                  for (int i = 0; i < numElems; i++)
-                    {
-                      LteRrcSap::CellsToAddMod cellsToAddMod;
+                    for (int i = 0; i < numElems; i++)
+                      {
+                        LteRrcSap::CellsToAddMod cellsToAddMod;
 
-                      bIterator = DeserializeSequence (&bitset0, false, bIterator);
+                        bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
-                      // cellIndex
-                      bIterator = DeserializeInteger (&n, 1, MAX_CELL_MEAS, bIterator);
-                      cellsToAddMod.cellIndex = n;
+                        // cellIndex
+                        bIterator = DeserializeInteger (&n, 1, MAX_CELL_MEAS, bIterator);
+                        cellsToAddMod.cellIndex = n;
 
-                      // PhysCellId
-                      bIterator = DeserializeInteger (&n, 0, 503, bIterator);
-                      cellsToAddMod.physCellId = n;
+                        // PhysCellId
+                        bIterator = DeserializeInteger (&n, 0, 503, bIterator);
+                        cellsToAddMod.physCellId = n;
 
-                      // cellIndividualOffset
-                      bIterator = DeserializeQoffsetRange ( &cellsToAddMod.cellIndividualOffset, bIterator);
+                        // cellIndividualOffset
+                        bIterator = DeserializeQoffsetRange ( &cellsToAddMod.cellIndividualOffset, bIterator);
 
-                      elem.measObjectEutra.cellsToAddModList.push_back (cellsToAddMod);
-                    }
-                }
+                        elem.measObjectEutra.cellsToAddModList.push_back (cellsToAddMod);
+                      }
+                  }
 
-              if (measObjectEutraOpts[2])
-                {
-                  // blackCellsToRemoveList
-                  int numElems;
-                  bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_MEAS, 1, bIterator);
+                if (measObjectEutraOpts[2])
+                  {
+                    // blackCellsToRemoveList
+                    int numElems;
+                    bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_MEAS, 1, bIterator);
 
-                  for (int i = 0; i < numElems; i++)
-                    {
-                      bIterator = DeserializeInteger (&n, 1, MAX_CELL_MEAS, bIterator);
-                      elem.measObjectEutra.blackCellsToRemoveList.push_back (n);
-                    }
-                }
+                    for (int i = 0; i < numElems; i++)
+                      {
+                        bIterator = DeserializeInteger (&n, 1, MAX_CELL_MEAS, bIterator);
+                        elem.measObjectEutra.blackCellsToRemoveList.push_back (n);
+                      }
+                  }
 
 
-              if (measObjectEutraOpts[1])
-                {
-                  // blackCellsToAddModList
-                  int numElems;
-                  bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_MEAS, 1, bIterator);
+                if (measObjectEutraOpts[1])
+                  {
+                    // blackCellsToAddModList
+                    int numElems;
+                    bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_MEAS, 1, bIterator);
 
-                  for (int i = 0; i < numElems; i++)
-                    {
-                      LteRrcSap::BlackCellsToAddMod blackCellsToAddMod;
-                      bIterator = DeserializeSequence (&bitset0, false, bIterator);
+                    for (int i = 0; i < numElems; i++)
+                      {
+                        LteRrcSap::BlackCellsToAddMod blackCellsToAddMod;
+                        bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
-                      bIterator = DeserializeInteger (&n, 1, MAX_CELL_MEAS, bIterator);
-                      blackCellsToAddMod.cellIndex = n;
+                        bIterator = DeserializeInteger (&n, 1, MAX_CELL_MEAS, bIterator);
+                        blackCellsToAddMod.cellIndex = n;
 
-                      // PhysCellIdRange
-                      std::bitset<1> isRangePresent;
-                      bIterator = DeserializeSequence (&isRangePresent, false, bIterator);
+                        // PhysCellIdRange
+                        std::bitset<1> isRangePresent;
+                        bIterator = DeserializeSequence (&isRangePresent, false, bIterator);
 
-                      // start
-                      bIterator = DeserializeInteger (&n, 0, 503, bIterator);
-                      blackCellsToAddMod.physCellIdRange.start = n;
+                        // start
+                        bIterator = DeserializeInteger (&n, 0, 503, bIterator);
+                        blackCellsToAddMod.physCellIdRange.start = n;
 
-                      blackCellsToAddMod.physCellIdRange.haveRange = isRangePresent[0];
-                      // initialize range to silence compiler warning
-                      blackCellsToAddMod.physCellIdRange.range = 0;
-                      if (blackCellsToAddMod.physCellIdRange.haveRange)
-                        {
-                          // range
-                          bIterator = DeserializeEnum (16, &n, bIterator);
-                          switch (n)
-                            {
-                            case 0:
-                              blackCellsToAddMod.physCellIdRange.range = 4;
-                              break;
-                            case 1:
-                              blackCellsToAddMod.physCellIdRange.range = 8;
-                              break;
-                            case 2:
-                              blackCellsToAddMod.physCellIdRange.range = 12;
-                              break;
-                            case 3:
-                              blackCellsToAddMod.physCellIdRange.range = 16;
-                              break;
-                            case 4:
-                              blackCellsToAddMod.physCellIdRange.range = 24;
-                              break;
-                            case 5:
-                              blackCellsToAddMod.physCellIdRange.range = 32;
-                              break;
-                            case 6:
-                              blackCellsToAddMod.physCellIdRange.range = 48;
-                              break;
-                            case 7:
-                              blackCellsToAddMod.physCellIdRange.range = 64;
-                              break;
-                            case 8:
-                              blackCellsToAddMod.physCellIdRange.range = 84;
-                              break;
-                            case 9:
-                              blackCellsToAddMod.physCellIdRange.range = 96;
-                              break;
-                            case 10:
-                              blackCellsToAddMod.physCellIdRange.range = 128;
-                              break;
-                            case 11:
-                              blackCellsToAddMod.physCellIdRange.range = 168;
-                              break;
-                            case 12:
-                              blackCellsToAddMod.physCellIdRange.range = 252;
-                              break;
-                            case 13:
-                              blackCellsToAddMod.physCellIdRange.range = 504;
-                              break;
-                            default:
-                              blackCellsToAddMod.physCellIdRange.range = 0;
-                            }
-                        }
+                        blackCellsToAddMod.physCellIdRange.haveRange = isRangePresent[0];
+                        // initialize range to silence compiler warning
+                        blackCellsToAddMod.physCellIdRange.range = 0;
+                        if (blackCellsToAddMod.physCellIdRange.haveRange)
+                          {
+                            // range
+                            bIterator = DeserializeEnum (16, &n, bIterator);
+                            switch (n)
+                              {
+                                case 0:
+                                  blackCellsToAddMod.physCellIdRange.range = 4;
+                                  break;
+                                case 1:
+                                  blackCellsToAddMod.physCellIdRange.range = 8;
+                                  break;
+                                case 2:
+                                  blackCellsToAddMod.physCellIdRange.range = 12;
+                                  break;
+                                case 3:
+                                  blackCellsToAddMod.physCellIdRange.range = 16;
+                                  break;
+                                case 4:
+                                  blackCellsToAddMod.physCellIdRange.range = 24;
+                                  break;
+                                case 5:
+                                  blackCellsToAddMod.physCellIdRange.range = 32;
+                                  break;
+                                case 6:
+                                  blackCellsToAddMod.physCellIdRange.range = 48;
+                                  break;
+                                case 7:
+                                  blackCellsToAddMod.physCellIdRange.range = 64;
+                                  break;
+                                case 8:
+                                  blackCellsToAddMod.physCellIdRange.range = 84;
+                                  break;
+                                case 9:
+                                  blackCellsToAddMod.physCellIdRange.range = 96;
+                                  break;
+                                case 10:
+                                  blackCellsToAddMod.physCellIdRange.range = 128;
+                                  break;
+                                case 11:
+                                  blackCellsToAddMod.physCellIdRange.range = 168;
+                                  break;
+                                case 12:
+                                  blackCellsToAddMod.physCellIdRange.range = 252;
+                                  break;
+                                case 13:
+                                  blackCellsToAddMod.physCellIdRange.range = 504;
+                                  break;
+                                default:
+                                  blackCellsToAddMod.physCellIdRange.range = 0;
+                              }
+                          }
 
-                      elem.measObjectEutra.blackCellsToAddModList.push_back (blackCellsToAddMod);
-                    }
-                }
+                        elem.measObjectEutra.blackCellsToAddModList.push_back (blackCellsToAddMod);
+                      }
+                  }
 
-              elem.measObjectEutra.haveCellForWhichToReportCGI = measObjectEutraOpts[0];
-              if (measObjectEutraOpts[0])
-                {
-                  // cellForWhichToReportCGI
-                  bIterator = DeserializeInteger (&n, 0, 503, bIterator);
-                  elem.measObjectEutra.cellForWhichToReportCGI = n;
-                }
+                elem.measObjectEutra.haveCellForWhichToReportCGI = measObjectEutraOpts[0];
+                if (measObjectEutraOpts[0])
+                  {
+                    // cellForWhichToReportCGI
+                    bIterator = DeserializeInteger (&n, 0, 503, bIterator);
+                    elem.measObjectEutra.cellForWhichToReportCGI = n;
+                  }
             }
           measConfig->measObjectToAddModList.push_back (elem);
         }
@@ -4026,38 +4049,38 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
 
                   switch (eventIdChoice)
                     {
-                    case 0:
-                      elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A1;
-                      bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
-                      break;
+                      case 0:
+                        elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A1;
+                        bIterator = DeserializeSequence (&bitset0, false, bIterator);
+                        bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
+                        break;
 
-                    case 1:
-                      elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A2;
-                      bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
-                      break;
+                      case 1:
+                        elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A2;
+                        bIterator = DeserializeSequence (&bitset0, false, bIterator);
+                        bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
+                        break;
 
-                    case 2:
-                      elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A3;
-                      bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeInteger (&n, -30, 30, bIterator);
-                      elem.reportConfigEutra.a3Offset = n;
-                      bIterator = DeserializeBoolean (&elem.reportConfigEutra.reportOnLeave, bIterator);
-                      break;
+                      case 2:
+                        elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A3;
+                        bIterator = DeserializeSequence (&bitset0, false, bIterator);
+                        bIterator = DeserializeInteger (&n, -30, 30, bIterator);
+                        elem.reportConfigEutra.a3Offset = n;
+                        bIterator = DeserializeBoolean (&elem.reportConfigEutra.reportOnLeave, bIterator);
+                        break;
 
-                    case 3:
-                      elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A4;
-                      bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
-                      break;
+                      case 3:
+                        elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A4;
+                        bIterator = DeserializeSequence (&bitset0, false, bIterator);
+                        bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
+                        break;
 
-                    case 4:
-                    default:
-                      elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A5;
-                      bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold2, bIterator);
+                      case 4:
+                      default:
+                        elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A5;
+                        bIterator = DeserializeSequence (&bitset0, false, bIterator);
+                        bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
+                        bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold2, bIterator);
                     }
 
                   bIterator = DeserializeInteger (&n, 0, 30, bIterator);
@@ -4066,55 +4089,55 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
                   bIterator = DeserializeEnum (16, &n, bIterator);
                   switch (n)
                     {
-                    case 0:
-                      elem.reportConfigEutra.timeToTrigger = 0;
-                      break;
-                    case 1:
-                      elem.reportConfigEutra.timeToTrigger = 40;
-                      break;
-                    case 2:
-                      elem.reportConfigEutra.timeToTrigger = 64;
-                      break;
-                    case 3:
-                      elem.reportConfigEutra.timeToTrigger = 80;
-                      break;
-                    case 4:
-                      elem.reportConfigEutra.timeToTrigger = 100;
-                      break;
-                    case 5:
-                      elem.reportConfigEutra.timeToTrigger = 128;
-                      break;
-                    case 6:
-                      elem.reportConfigEutra.timeToTrigger = 160;
-                      break;
-                    case 7:
-                      elem.reportConfigEutra.timeToTrigger = 256;
-                      break;
-                    case 8:
-                      elem.reportConfigEutra.timeToTrigger = 320;
-                      break;
-                    case 9:
-                      elem.reportConfigEutra.timeToTrigger = 480;
-                      break;
-                    case 10:
-                      elem.reportConfigEutra.timeToTrigger = 512;
-                      break;
-                    case 11:
-                      elem.reportConfigEutra.timeToTrigger = 640;
-                      break;
-                    case 12:
-                      elem.reportConfigEutra.timeToTrigger = 1024;
-                      break;
-                    case 13:
-                      elem.reportConfigEutra.timeToTrigger = 1280;
-                      break;
-                    case 14:
-                      elem.reportConfigEutra.timeToTrigger = 2560;
-                      break;
-                    case 15:
-                    default:
-                      elem.reportConfigEutra.timeToTrigger = 5120;
-                      break;
+                      case 0:
+                        elem.reportConfigEutra.timeToTrigger = 0;
+                        break;
+                      case 1:
+                        elem.reportConfigEutra.timeToTrigger = 40;
+                        break;
+                      case 2:
+                        elem.reportConfigEutra.timeToTrigger = 64;
+                        break;
+                      case 3:
+                        elem.reportConfigEutra.timeToTrigger = 80;
+                        break;
+                      case 4:
+                        elem.reportConfigEutra.timeToTrigger = 100;
+                        break;
+                      case 5:
+                        elem.reportConfigEutra.timeToTrigger = 128;
+                        break;
+                      case 6:
+                        elem.reportConfigEutra.timeToTrigger = 160;
+                        break;
+                      case 7:
+                        elem.reportConfigEutra.timeToTrigger = 256;
+                        break;
+                      case 8:
+                        elem.reportConfigEutra.timeToTrigger = 320;
+                        break;
+                      case 9:
+                        elem.reportConfigEutra.timeToTrigger = 480;
+                        break;
+                      case 10:
+                        elem.reportConfigEutra.timeToTrigger = 512;
+                        break;
+                      case 11:
+                        elem.reportConfigEutra.timeToTrigger = 640;
+                        break;
+                      case 12:
+                        elem.reportConfigEutra.timeToTrigger = 1024;
+                        break;
+                      case 13:
+                        elem.reportConfigEutra.timeToTrigger = 1280;
+                        break;
+                      case 14:
+                        elem.reportConfigEutra.timeToTrigger = 2560;
+                        break;
+                      case 15:
+                      default:
+                        elem.reportConfigEutra.timeToTrigger = 5120;
+                        break;
                     }
                 }
 
@@ -4165,83 +4188,83 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
               bIterator = DeserializeEnum (16, &n, bIterator);
               switch (n)
                 {
-                case 0:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS120;
-                  break;
-                case 1:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS240;
-                  break;
-                case 2:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS480;
-                  break;
-                case 3:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS640;
-                  break;
-                case 4:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS1024;
-                  break;
-                case 5:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS2048;
-                  break;
-                case 6:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS5120;
-                  break;
-                case 7:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS10240;
-                  break;
-                case 8:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN1;
-                  break;
-                case 9:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN6;
-                  break;
-                case 10:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN12;
-                  break;
-                case 11:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN30;
-                  break;
-                case 12:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN60;
-                  break;
-                case 13:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::SPARE3;
-                  break;
-                case 14:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::SPARE2;
-                  break;
-                case 15:
-                default:
-                  elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::SPARE1;
+                  case 0:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS120;
+                    break;
+                  case 1:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS240;
+                    break;
+                  case 2:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS480;
+                    break;
+                  case 3:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS640;
+                    break;
+                  case 4:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS1024;
+                    break;
+                  case 5:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS2048;
+                    break;
+                  case 6:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS5120;
+                    break;
+                  case 7:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MS10240;
+                    break;
+                  case 8:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN1;
+                    break;
+                  case 9:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN6;
+                    break;
+                  case 10:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN12;
+                    break;
+                  case 11:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN30;
+                    break;
+                  case 12:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN60;
+                    break;
+                  case 13:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::SPARE3;
+                    break;
+                  case 14:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::SPARE2;
+                    break;
+                  case 15:
+                  default:
+                    elem.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::SPARE1;
                 }
 
               // reportAmount
               bIterator = DeserializeEnum (8, &n, bIterator);
               switch (n)
                 {
-                case 0:
-                  elem.reportConfigEutra.reportAmount = 1;
-                  break;
-                case 1:
-                  elem.reportConfigEutra.reportAmount = 2;
-                  break;
-                case 2:
-                  elem.reportConfigEutra.reportAmount = 4;
-                  break;
-                case 3:
-                  elem.reportConfigEutra.reportAmount = 8;
-                  break;
-                case 4:
-                  elem.reportConfigEutra.reportAmount = 16;
-                  break;
-                case 5:
-                  elem.reportConfigEutra.reportAmount = 32;
-                  break;
-                case 6:
-                  elem.reportConfigEutra.reportAmount = 64;
-                  break;
-                default:
-                  elem.reportConfigEutra.reportAmount = 0;
+                  case 0:
+                    elem.reportConfigEutra.reportAmount = 1;
+                    break;
+                  case 1:
+                    elem.reportConfigEutra.reportAmount = 2;
+                    break;
+                  case 2:
+                    elem.reportConfigEutra.reportAmount = 4;
+                    break;
+                  case 3:
+                    elem.reportConfigEutra.reportAmount = 8;
+                    break;
+                  case 4:
+                    elem.reportConfigEutra.reportAmount = 16;
+                    break;
+                  case 5:
+                    elem.reportConfigEutra.reportAmount = 32;
+                    break;
+                  case 6:
+                    elem.reportConfigEutra.reportAmount = 64;
+                    break;
+                  default:
+                    elem.reportConfigEutra.reportAmount = 0;
                 }
             }
 
@@ -4307,110 +4330,110 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
           bIterator = DeserializeEnum (16, &n, bIterator);
           switch (n)
             {
-            case 0:
-              measConfig->quantityConfig.filterCoefficientRSRP = 0;
-              break;
-            case 1:
-              measConfig->quantityConfig.filterCoefficientRSRP = 1;
-              break;
-            case 2:
-              measConfig->quantityConfig.filterCoefficientRSRP = 2;
-              break;
-            case 3:
-              measConfig->quantityConfig.filterCoefficientRSRP = 3;
-              break;
-            case 4:
-              measConfig->quantityConfig.filterCoefficientRSRP = 4;
-              break;
-            case 5:
-              measConfig->quantityConfig.filterCoefficientRSRP = 5;
-              break;
-            case 6:
-              measConfig->quantityConfig.filterCoefficientRSRP = 6;
-              break;
-            case 7:
-              measConfig->quantityConfig.filterCoefficientRSRP = 7;
-              break;
-            case 8:
-              measConfig->quantityConfig.filterCoefficientRSRP = 8;
-              break;
-            case 9:
-              measConfig->quantityConfig.filterCoefficientRSRP = 9;
-              break;
-            case 10:
-              measConfig->quantityConfig.filterCoefficientRSRP = 11;
-              break;
-            case 11:
-              measConfig->quantityConfig.filterCoefficientRSRP = 13;
-              break;
-            case 12:
-              measConfig->quantityConfig.filterCoefficientRSRP = 15;
-              break;
-            case 13:
-              measConfig->quantityConfig.filterCoefficientRSRP = 17;
-              break;
-            case 14:
-              measConfig->quantityConfig.filterCoefficientRSRP = 19;
-              break;
-            case 15:
-              measConfig->quantityConfig.filterCoefficientRSRP = 0;
-              break;
-            default:
-              measConfig->quantityConfig.filterCoefficientRSRP = 4;
+              case 0:
+                measConfig->quantityConfig.filterCoefficientRSRP = 0;
+                break;
+              case 1:
+                measConfig->quantityConfig.filterCoefficientRSRP = 1;
+                break;
+              case 2:
+                measConfig->quantityConfig.filterCoefficientRSRP = 2;
+                break;
+              case 3:
+                measConfig->quantityConfig.filterCoefficientRSRP = 3;
+                break;
+              case 4:
+                measConfig->quantityConfig.filterCoefficientRSRP = 4;
+                break;
+              case 5:
+                measConfig->quantityConfig.filterCoefficientRSRP = 5;
+                break;
+              case 6:
+                measConfig->quantityConfig.filterCoefficientRSRP = 6;
+                break;
+              case 7:
+                measConfig->quantityConfig.filterCoefficientRSRP = 7;
+                break;
+              case 8:
+                measConfig->quantityConfig.filterCoefficientRSRP = 8;
+                break;
+              case 9:
+                measConfig->quantityConfig.filterCoefficientRSRP = 9;
+                break;
+              case 10:
+                measConfig->quantityConfig.filterCoefficientRSRP = 11;
+                break;
+              case 11:
+                measConfig->quantityConfig.filterCoefficientRSRP = 13;
+                break;
+              case 12:
+                measConfig->quantityConfig.filterCoefficientRSRP = 15;
+                break;
+              case 13:
+                measConfig->quantityConfig.filterCoefficientRSRP = 17;
+                break;
+              case 14:
+                measConfig->quantityConfig.filterCoefficientRSRP = 19;
+                break;
+              case 15:
+                measConfig->quantityConfig.filterCoefficientRSRP = 0;
+                break;
+              default:
+                measConfig->quantityConfig.filterCoefficientRSRP = 4;
             }
           bIterator = DeserializeEnum (16, &n, bIterator);
           switch (n)
             {
-            case 0:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 0;
-              break;
-            case 1:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 1;
-              break;
-            case 2:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 2;
-              break;
-            case 3:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 3;
-              break;
-            case 4:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 4;
-              break;
-            case 5:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 5;
-              break;
-            case 6:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 6;
-              break;
-            case 7:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 7;
-              break;
-            case 8:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 8;
-              break;
-            case 9:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 9;
-              break;
-            case 10:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 11;
-              break;
-            case 11:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 13;
-              break;
-            case 12:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 15;
-              break;
-            case 13:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 17;
-              break;
-            case 14:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 19;
-              break;
-            case 15:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 0;
-              break;
-            default:
-              measConfig->quantityConfig.filterCoefficientRSRQ = 4;
+              case 0:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 0;
+                break;
+              case 1:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 1;
+                break;
+              case 2:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 2;
+                break;
+              case 3:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 3;
+                break;
+              case 4:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 4;
+                break;
+              case 5:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 5;
+                break;
+              case 6:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 6;
+                break;
+              case 7:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 7;
+                break;
+              case 8:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 8;
+                break;
+              case 9:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 9;
+                break;
+              case 10:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 11;
+                break;
+              case 11:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 13;
+                break;
+              case 12:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 15;
+                break;
+              case 13:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 17;
+                break;
+              case 14:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 19;
+                break;
+              case 15:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 0;
+                break;
+              default:
+                measConfig->quantityConfig.filterCoefficientRSRQ = 4;
             }
         }
       if (quantityConfigOpts[2])
@@ -4438,30 +4461,30 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
       bIterator = DeserializeChoice (2, false, &measGapConfigChoice, bIterator);
       switch (measGapConfigChoice)
         {
-        case 0:
-          measConfig->measGapConfig.type = LteRrcSap::MeasGapConfig::RESET;
-          bIterator = DeserializeNull (bIterator);
-          break;
-        case 1:
-        default:
-          measConfig->measGapConfig.type = LteRrcSap::MeasGapConfig::SETUP;
-          bIterator = DeserializeSequence (&bitset0, false, bIterator);
+          case 0:
+            measConfig->measGapConfig.type = LteRrcSap::MeasGapConfig::RESET;
+            bIterator = DeserializeNull (bIterator);
+            break;
+          case 1:
+          default:
+            measConfig->measGapConfig.type = LteRrcSap::MeasGapConfig::SETUP;
+            bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
-          int gapOffsetChoice;
-          bIterator = DeserializeChoice (2, true, &gapOffsetChoice, bIterator);
-          switch (gapOffsetChoice)
-            {
-            case 0:
-              measConfig->measGapConfig.gapOffsetChoice = LteRrcSap::MeasGapConfig::GP0;
-              bIterator = DeserializeInteger (&n, 0, 39, bIterator);
-              measConfig->measGapConfig.gapOffsetValue = n;
-              break;
-            case 1:
-            default:
-              measConfig->measGapConfig.gapOffsetChoice = LteRrcSap::MeasGapConfig::GP1;
-              bIterator = DeserializeInteger (&n, 0, 79, bIterator);
-              measConfig->measGapConfig.gapOffsetValue = n;
-            }
+            int gapOffsetChoice;
+            bIterator = DeserializeChoice (2, true, &gapOffsetChoice, bIterator);
+            switch (gapOffsetChoice)
+              {
+                case 0:
+                  measConfig->measGapConfig.gapOffsetChoice = LteRrcSap::MeasGapConfig::GP0;
+                  bIterator = DeserializeInteger (&n, 0, 39, bIterator);
+                  measConfig->measGapConfig.gapOffsetValue = n;
+                  break;
+                case 1:
+                default:
+                  measConfig->measGapConfig.gapOffsetChoice = LteRrcSap::MeasGapConfig::GP1;
+                  bIterator = DeserializeInteger (&n, 0, 79, bIterator);
+                  measConfig->measGapConfig.gapOffsetValue = n;
+              }
         }
     }
 
@@ -4487,72 +4510,72 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
       bIterator = DeserializeChoice (2, false, &speedStateParsChoice, bIterator);
       switch (speedStateParsChoice)
         {
-        case 0:
-          measConfig->speedStatePars.type = LteRrcSap::SpeedStatePars::RESET;
-          bIterator = DeserializeNull (bIterator);
-          break;
-        case 1:
-        default:
-          measConfig->speedStatePars.type = LteRrcSap::SpeedStatePars::SETUP;
-          bIterator = DeserializeSequence (&bitset0, false, bIterator);
+          case 0:
+            measConfig->speedStatePars.type = LteRrcSap::SpeedStatePars::RESET;
+            bIterator = DeserializeNull (bIterator);
+            break;
+          case 1:
+          default:
+            measConfig->speedStatePars.type = LteRrcSap::SpeedStatePars::SETUP;
+            bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
-          // Deserialize mobilityStateParameters
-          // Deserialize t-Evaluation
-          bIterator = DeserializeEnum (8, &n, bIterator);
-          switch (n)
-            {
-            case 0:
-              measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 30;
-              break;
-            case 1:
-              measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 60;
-              break;
-            case 2:
-              measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 120;
-              break;
-            case 3:
-              measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 180;
-              break;
-            case 4:
-              measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 240;
-              break;
-            default:
-              measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 0;
-            }
-          // Deserialize t-HystNormal
-          bIterator = DeserializeEnum (8, &n, bIterator);
-          switch (n)
-            {
-            case 0:
-              measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 30;
-              break;
-            case 1:
-              measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 60;
-              break;
-            case 2:
-              measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 120;
-              break;
-            case 3:
-              measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 180;
-              break;
-            case 4:
-              measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 240;
-              break;
-            default:
-              measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 0;
-            }
+            // Deserialize mobilityStateParameters
+            // Deserialize t-Evaluation
+            bIterator = DeserializeEnum (8, &n, bIterator);
+            switch (n)
+              {
+                case 0:
+                  measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 30;
+                  break;
+                case 1:
+                  measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 60;
+                  break;
+                case 2:
+                  measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 120;
+                  break;
+                case 3:
+                  measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 180;
+                  break;
+                case 4:
+                  measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 240;
+                  break;
+                default:
+                  measConfig->speedStatePars.mobilityStateParameters.tEvaluation = 0;
+              }
+            // Deserialize t-HystNormal
+            bIterator = DeserializeEnum (8, &n, bIterator);
+            switch (n)
+              {
+                case 0:
+                  measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 30;
+                  break;
+                case 1:
+                  measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 60;
+                  break;
+                case 2:
+                  measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 120;
+                  break;
+                case 3:
+                  measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 180;
+                  break;
+                case 4:
+                  measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 240;
+                  break;
+                default:
+                  measConfig->speedStatePars.mobilityStateParameters.tHystNormal = 0;
+              }
 
-          bIterator = DeserializeInteger (&n, 1, 16, bIterator);
-          measConfig->speedStatePars.mobilityStateParameters.nCellChangeMedium = n;
+            bIterator = DeserializeInteger (&n, 1, 16, bIterator);
+            measConfig->speedStatePars.mobilityStateParameters.nCellChangeMedium = n;
 
-          bIterator = DeserializeInteger (&n, 1, 16, bIterator);
-          measConfig->speedStatePars.mobilityStateParameters.nCellChangeHigh = n;
+            bIterator = DeserializeInteger (&n, 1, 16, bIterator);
+            measConfig->speedStatePars.mobilityStateParameters.nCellChangeHigh = n;
 
-          // Deserialize timeToTriggerSf
-          bIterator = DeserializeEnum (4, &n, bIterator);
-          measConfig->speedStatePars.timeToTriggerSf.sfMedium = (n + 1) * 25;
-          bIterator = DeserializeEnum (4, &n, bIterator);
-          measConfig->speedStatePars.timeToTriggerSf.sfHigh = (n + 1) * 25;
+            // Deserialize timeToTriggerSf
+            bIterator = DeserializeEnum (4, &n, bIterator);
+            measConfig->speedStatePars.timeToTriggerSf.sfMedium = (n + 1) * 25;
+            bIterator = DeserializeEnum (4, &n, bIterator);
+            measConfig->speedStatePars.timeToTriggerSf.sfHigh = (n + 1) * 25;
         }
     }
   return bIterator;
@@ -4571,15 +4594,14 @@ RrcConnectionRequestHeader::RrcConnectionRequestHeader () : RrcUlCcchMessage ()
 
 // Destructor
 RrcConnectionRequestHeader::~RrcConnectionRequestHeader ()
-{
-}
+{}
 
 TypeId
 RrcConnectionRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RrcConnectionRequestHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
   ;
   return tid;
 }
@@ -4707,13 +4729,11 @@ RrcConnectionRequestHeader::GetMtmsi () const
 
 //////////////////// RrcConnectionSetup class ////////////////////////
 RrcConnectionSetupHeader::RrcConnectionSetupHeader ()
-{
-}
- 
+{}
+
 RrcConnectionSetupHeader::~RrcConnectionSetupHeader ()
-{
-}
- 
+{}
+
 void
 RrcConnectionSetupHeader::Print (std::ostream &os) const
 {
@@ -4837,7 +4857,7 @@ RrcConnectionSetupHeader::GetMessage () const
 {
   LteRrcSap::RrcConnectionSetup msg;
   msg.rrcTransactionIdentifier = m_rrcTransactionIdentifier;
-  msg.radioResourceConfigDedicated = m_radioResourceConfigDedicated; 
+  msg.radioResourceConfigDedicated = m_radioResourceConfigDedicated;
   return msg;
 }
 
@@ -4863,7 +4883,7 @@ std::list<LteRrcSap::DrbToAddMod>
 RrcConnectionSetupHeader::GetDrbToAddModList () const
 {
   return m_radioResourceConfigDedicated.drbToAddModList;
-} 
+}
 
 std::list<uint8_t>
 RrcConnectionSetupHeader::GetDrbToReleaseList () const
@@ -4886,12 +4906,10 @@ RrcConnectionSetupHeader::GetRadioResourceConfigDedicated () const
 //////////////////// RrcConnectionSetupCompleteHeader class ////////////////////////
 
 RrcConnectionSetupCompleteHeader::RrcConnectionSetupCompleteHeader ()
-{
-}
+{}
 
 RrcConnectionSetupCompleteHeader::~RrcConnectionSetupCompleteHeader ()
-{
-}
+{}
 
 void
 RrcConnectionSetupCompleteHeader::PreSerialize () const
@@ -4992,12 +5010,10 @@ RrcConnectionSetupCompleteHeader::GetMessage () const
 //////////////////// RrcConnectionReconfigurationCompleteHeader class ////////////////////////
 
 RrcConnectionReconfigurationCompleteHeader::RrcConnectionReconfigurationCompleteHeader ()
-{
-}
+{}
 
 RrcConnectionReconfigurationCompleteHeader::~RrcConnectionReconfigurationCompleteHeader ()
-{
-}
+{}
 
 void
 RrcConnectionReconfigurationCompleteHeader::PreSerialize () const
@@ -5083,12 +5099,10 @@ RrcConnectionReconfigurationCompleteHeader::GetRrcTransactionIdentifier () const
 //////////////////// RrcConnectionReconfigurationHeader class ////////////////////////
 
 RrcConnectionReconfigurationHeader::RrcConnectionReconfigurationHeader ()
-{
-}
+{}
 
 RrcConnectionReconfigurationHeader::~RrcConnectionReconfigurationHeader ()
-{
-}
+{}
 
 void
 RrcConnectionReconfigurationHeader::PreSerialize () const
@@ -5182,28 +5196,28 @@ RrcConnectionReconfigurationHeader::PreSerialize () const
     {
       // Serialize RadioResourceConfigDedicated
       SerializeRadioResourceConfigDedicated (m_radioResourceConfigDedicated);
-      }
+    }
 
-    if (m_haveNonCriticalExtension)
-      {
-        // Serialize NonCriticalExtension RRCConnectionReconfiguration-v890-IEs sequence:
-        // 2 optional fields. Extension marker not present.
-        std::bitset<2> noncriticalExtension_v890;
-        noncriticalExtension_v890.set (1,0); // No lateNonCriticalExtension
-        noncriticalExtension_v890.set (0,m_haveNonCriticalExtension); // Implemented nonCriticalExtension because compatibility with R10 - CA
-        //Enable RRCCoonectionReconfiguration-v920-IEs
-        SerializeSequence (noncriticalExtension_v890,false);
-  	  
-        // Serialize NonCriticalExtension RRCConnectionReconfiguration-v920-IEs sequence:
-        // 3 optional fields. Extension marker not present.
-        std::bitset<3> noncriticalExtension_v920;
-        noncriticalExtension_v920.set (1,0); // No otehrConfig-r9
-        noncriticalExtension_v920.set (1,0); // No fullConfig-r9
-        //Enable RRCCoonectionReconfiguration-v1020-IEs
-        noncriticalExtension_v920.set (0,m_haveNonCriticalExtension); // Implemented nonCriticalExtension because compatibility with R10 - CA
-        SerializeSequence (noncriticalExtension_v920,false);
-  	  
-        SerializeNonCriticalExtensionConfiguration (m_nonCriticalExtension); //Serializing RRCConnectionReconfiguration-r8-IEs
+  if (m_haveNonCriticalExtension)
+    {
+      // Serialize NonCriticalExtension RRCConnectionReconfiguration-v890-IEs sequence:
+      // 2 optional fields. Extension marker not present.
+      std::bitset<2> noncriticalExtension_v890;
+      noncriticalExtension_v890.set (1,0);   // No lateNonCriticalExtension
+      noncriticalExtension_v890.set (0,m_haveNonCriticalExtension);   // Implemented nonCriticalExtension because compatibility with R10 - CA
+      //Enable RRCCoonectionReconfiguration-v920-IEs
+      SerializeSequence (noncriticalExtension_v890,false);
+
+      // Serialize NonCriticalExtension RRCConnectionReconfiguration-v920-IEs sequence:
+      // 3 optional fields. Extension marker not present.
+      std::bitset<3> noncriticalExtension_v920;
+      noncriticalExtension_v920.set (1,0);   // No otehrConfig-r9
+      noncriticalExtension_v920.set (1,0);   // No fullConfig-r9
+      //Enable RRCCoonectionReconfiguration-v1020-IEs
+      noncriticalExtension_v920.set (0,m_haveNonCriticalExtension);   // Implemented nonCriticalExtension because compatibility with R10 - CA
+      SerializeSequence (noncriticalExtension_v920,false);
+
+      SerializeNonCriticalExtensionConfiguration (m_nonCriticalExtension);   //Serializing RRCConnectionReconfiguration-r8-IEs
     }
 
   // Finish serialization
@@ -5347,10 +5361,10 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
             }
 
           // nonCriticalExtension
-            m_haveNonCriticalExtension = rrcConnRecOpts[0];
-            if (m_haveNonCriticalExtension)
+          m_haveNonCriticalExtension = rrcConnRecOpts[0];
+          if (m_haveNonCriticalExtension)
             {
-                bIterator = DeserializeNonCriticalExtensionConfig (&m_nonCriticalExtension,bIterator);
+              bIterator = DeserializeNonCriticalExtensionConfig (&m_nonCriticalExtension,bIterator);
               // ...
             }
         }
@@ -5670,18 +5684,18 @@ LteRrcSap::RadioResourceConfigDedicated
 RrcConnectionReconfigurationHeader::GetRadioResourceConfigDedicated ()
 {
   return m_radioResourceConfigDedicated;
-  }
+}
 
-  bool
-  RrcConnectionReconfigurationHeader::GetHaveNonCriticalExtensionConfig ()
-  {
-    return m_haveNonCriticalExtension;
-  }
+bool
+RrcConnectionReconfigurationHeader::GetHaveNonCriticalExtensionConfig ()
+{
+  return m_haveNonCriticalExtension;
+}
 
-  LteRrcSap::NonCriticalExtensionConfiguration
-  RrcConnectionReconfigurationHeader::GetNonCriticalExtensionConfig ()
-  {
-    return m_nonCriticalExtension;
+LteRrcSap::NonCriticalExtensionConfiguration
+RrcConnectionReconfigurationHeader::GetNonCriticalExtensionConfig ()
+{
+  return m_nonCriticalExtension;
 }
 
 bool
@@ -5690,25 +5704,25 @@ RrcConnectionReconfigurationHeader::HavePhysicalConfigDedicated () const
   return m_radioResourceConfigDedicated.havePhysicalConfigDedicated;
 }
 
-std::list<LteRrcSap::SrbToAddMod> 
+std::list<LteRrcSap::SrbToAddMod>
 RrcConnectionReconfigurationHeader::GetSrbToAddModList () const
 {
   return m_radioResourceConfigDedicated.srbToAddModList;
 }
 
-std::list<LteRrcSap::DrbToAddMod> 
+std::list<LteRrcSap::DrbToAddMod>
 RrcConnectionReconfigurationHeader::GetDrbToAddModList () const
 {
   return m_radioResourceConfigDedicated.drbToAddModList;
 }
 
-std::list<uint8_t> 
+std::list<uint8_t>
 RrcConnectionReconfigurationHeader::GetDrbToReleaseList () const
 {
   return m_radioResourceConfigDedicated.drbToReleaseList;
 }
 
-LteRrcSap::PhysicalConfigDedicated 
+LteRrcSap::PhysicalConfigDedicated
 RrcConnectionReconfigurationHeader::GetPhysicalConfigDedicated () const
 {
   return m_radioResourceConfigDedicated.physicalConfigDedicated;
@@ -5718,8 +5732,7 @@ RrcConnectionReconfigurationHeader::GetPhysicalConfigDedicated () const
 //////////////////// HandoverPreparationInfoHeader class ////////////////////////
 
 HandoverPreparationInfoHeader::HandoverPreparationInfoHeader ()
-{
-}
+{}
 
 void
 HandoverPreparationInfoHeader::PreSerialize () const
@@ -5784,9 +5797,9 @@ HandoverPreparationInfoHeader::PreSerialize () const
   // Serialize sourceSystemInformationBlockType2
   SerializeSystemInformationBlockType2 (m_asConfig.sourceSystemInformationBlockType2);
 
-  // Serialize AntennaInfoCommon 
+  // Serialize AntennaInfoCommon
   SerializeSequence (std::bitset<0> (0),false);
-  SerializeEnum (4,0); // antennaPortsCount 
+  SerializeEnum (4,0); // antennaPortsCount
 
   // Serialize sourceDlCarrierFreq
   SerializeInteger (m_asConfig.sourceDlCarrierFreq,0,MAX_EARFCN);
@@ -5950,12 +5963,10 @@ HandoverPreparationInfoHeader::GetAsConfig () const
 //////////////////// RrcConnectionReestablishmentRequestHeader class ////////////////////////
 
 RrcConnectionReestablishmentRequestHeader::RrcConnectionReestablishmentRequestHeader ()
-{
-}
+{}
 
 RrcConnectionReestablishmentRequestHeader::~RrcConnectionReestablishmentRequestHeader ()
-{
-}
+{}
 
 void
 RrcConnectionReestablishmentRequestHeader::PreSerialize () const
@@ -5988,17 +5999,17 @@ RrcConnectionReestablishmentRequestHeader::PreSerialize () const
   // Serialize ReestablishmentCause
   switch (m_reestablishmentCause)
     {
-    case LteRrcSap::RECONFIGURATION_FAILURE:
-      SerializeEnum (4,0);
-      break;
-    case LteRrcSap::HANDOVER_FAILURE:
-      SerializeEnum (4,1);
-      break;
-    case LteRrcSap::OTHER_FAILURE:
-      SerializeEnum (4,2);
-      break;
-    default:
-      SerializeEnum (4,3);
+      case LteRrcSap::RECONFIGURATION_FAILURE:
+        SerializeEnum (4,0);
+        break;
+      case LteRrcSap::HANDOVER_FAILURE:
+        SerializeEnum (4,1);
+        break;
+      case LteRrcSap::OTHER_FAILURE:
+        SerializeEnum (4,2);
+        break;
+      default:
+        SerializeEnum (4,3);
     }
 
   // Serialize spare
@@ -6054,17 +6065,17 @@ RrcConnectionReestablishmentRequestHeader::Deserialize (Buffer::Iterator bIterat
       bIterator = DeserializeEnum (4,&reestCs,bIterator);
       switch (reestCs)
         {
-        case 0:
-          m_reestablishmentCause = LteRrcSap::RECONFIGURATION_FAILURE;
-          break;
-        case 1:
-          m_reestablishmentCause = LteRrcSap::HANDOVER_FAILURE;
-          break;
-        case 2:
-          m_reestablishmentCause = LteRrcSap::OTHER_FAILURE;
-          break;
-        case 3:
-          break;
+          case 0:
+            m_reestablishmentCause = LteRrcSap::RECONFIGURATION_FAILURE;
+            break;
+          case 1:
+            m_reestablishmentCause = LteRrcSap::HANDOVER_FAILURE;
+            break;
+          case 2:
+            m_reestablishmentCause = LteRrcSap::OTHER_FAILURE;
+            break;
+          case 3:
+            break;
         }
 
       // Deserialize spare
@@ -6116,12 +6127,10 @@ RrcConnectionReestablishmentRequestHeader::GetReestablishmentCause () const
 //////////////////// RrcConnectionReestablishmentHeader class ////////////////////////
 
 RrcConnectionReestablishmentHeader::RrcConnectionReestablishmentHeader ()
-{
-}
+{}
 
 RrcConnectionReestablishmentHeader::~RrcConnectionReestablishmentHeader ()
-{
-}
+{}
 
 void
 RrcConnectionReestablishmentHeader::PreSerialize () const
@@ -6248,8 +6257,7 @@ RrcConnectionReestablishmentHeader::GetRadioResourceConfigDedicated () const
 //////////////////// RrcConnectionReestablishmentCompleteHeader class ////////////////////////
 
 RrcConnectionReestablishmentCompleteHeader::RrcConnectionReestablishmentCompleteHeader ()
-{
-}
+{}
 
 void
 RrcConnectionReestablishmentCompleteHeader::PreSerialize () const
@@ -6346,12 +6354,10 @@ RrcConnectionReestablishmentCompleteHeader::GetRrcTransactionIdentifier () const
 //////////////////// RrcConnectionReestablishmentRejectHeader class ////////////////////////
 
 RrcConnectionReestablishmentRejectHeader::RrcConnectionReestablishmentRejectHeader ()
-{
-}
+{}
 
 RrcConnectionReestablishmentRejectHeader::~RrcConnectionReestablishmentRejectHeader ()
-{
-}
+{}
 
 void
 RrcConnectionReestablishmentRejectHeader::PreSerialize () const
@@ -6412,8 +6418,7 @@ RrcConnectionReestablishmentRejectHeader::Deserialize (Buffer::Iterator bIterato
 
 void
 RrcConnectionReestablishmentRejectHeader::Print (std::ostream &os) const
-{
-}
+{}
 
 void
 RrcConnectionReestablishmentRejectHeader::SetMessage (LteRrcSap::RrcConnectionReestablishmentReject msg)
@@ -6431,12 +6436,10 @@ RrcConnectionReestablishmentRejectHeader::GetMessage () const
 //////////////////// RrcConnectionReleaseHeader class ////////////////////////
 
 RrcConnectionReleaseHeader::RrcConnectionReleaseHeader ()
-{
-}
+{}
 
 RrcConnectionReleaseHeader::~RrcConnectionReleaseHeader ()
-{
-}
+{}
 
 void
 RrcConnectionReleaseHeader::PreSerialize () const
@@ -6537,8 +6540,7 @@ RrcConnectionReleaseHeader::Deserialize (Buffer::Iterator bIterator)
 
 void
 RrcConnectionReleaseHeader::Print (std::ostream &os) const
-{
-}
+{}
 
 void
 RrcConnectionReleaseHeader::SetMessage (LteRrcSap::RrcConnectionRelease msg)
@@ -6556,12 +6558,10 @@ RrcConnectionReleaseHeader::GetMessage () const
 //////////////////// RrcConnectionRejectHeader class ////////////////////////
 
 RrcConnectionRejectHeader::RrcConnectionRejectHeader ()
-{
-}
+{}
 
 RrcConnectionRejectHeader::~RrcConnectionRejectHeader ()
-{
-}
+{}
 
 void
 RrcConnectionRejectHeader::PreSerialize () const
@@ -6664,12 +6664,10 @@ RrcConnectionRejectHeader::GetMessage () const
 //////////////////// MeasurementReportHeader class ////////////////////////
 
 MeasurementReportHeader::MeasurementReportHeader ()
-{
-}
+{}
 
 MeasurementReportHeader::~MeasurementReportHeader ()
-{
-}
+{}
 
 void
 MeasurementReportHeader::PreSerialize () const
@@ -6814,12 +6812,10 @@ MeasurementReportHeader::GetMessage () const
 
 ///////////////////  RrcUlDcchMessage //////////////////////////////////
 RrcUlDcchMessage::RrcUlDcchMessage () : RrcAsn1Header ()
-{
-}
+{}
 
 RrcUlDcchMessage::~RrcUlDcchMessage ()
-{
-}
+{}
 
 uint32_t
 RrcUlDcchMessage::Deserialize (Buffer::Iterator bIterator)
@@ -6875,12 +6871,10 @@ RrcUlDcchMessage::SerializeUlDcchMessage (int messageType) const
 
 ///////////////////  RrcDlDcchMessage //////////////////////////////////
 RrcDlDcchMessage::RrcDlDcchMessage () : RrcAsn1Header ()
-{
-}
+{}
 
 RrcDlDcchMessage::~RrcDlDcchMessage ()
-{
-}
+{}
 
 uint32_t
 RrcDlDcchMessage::Deserialize (Buffer::Iterator bIterator)
@@ -6936,12 +6930,10 @@ RrcDlDcchMessage::SerializeDlDcchMessage (int messageType) const
 
 ///////////////////  RrcUlCcchMessage //////////////////////////////////
 RrcUlCcchMessage::RrcUlCcchMessage () : RrcAsn1Header ()
-{
-}
+{}
 
 RrcUlCcchMessage::~RrcUlCcchMessage ()
-{
-}
+{}
 
 uint32_t
 RrcUlCcchMessage::Deserialize (Buffer::Iterator bIterator)
@@ -6997,12 +6989,10 @@ RrcUlCcchMessage::SerializeUlCcchMessage (int messageType) const
 
 ///////////////////  RrcDlCcchMessage //////////////////////////////////
 RrcDlCcchMessage::RrcDlCcchMessage () : RrcAsn1Header ()
-{
-}
+{}
 
 RrcDlCcchMessage::~RrcDlCcchMessage ()
-{
-}
+{}
 
 uint32_t
 RrcDlCcchMessage::Deserialize (Buffer::Iterator bIterator)

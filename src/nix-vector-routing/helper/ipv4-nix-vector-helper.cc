@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2009 The Georgia Institute of Technology 
+ * Copyright (c) 2009 The Georgia Institute of Technology
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -30,16 +30,15 @@ Ipv4NixVectorHelper::Ipv4NixVectorHelper ()
 
 Ipv4NixVectorHelper::Ipv4NixVectorHelper (const Ipv4NixVectorHelper &o)
   : m_agentFactory (o.m_agentFactory)
+{}
+
+Ipv4NixVectorHelper*
+Ipv4NixVectorHelper::Copy (void) const
 {
+  return new Ipv4NixVectorHelper (*this);
 }
 
-Ipv4NixVectorHelper* 
-Ipv4NixVectorHelper::Copy (void) const 
-{
-  return new Ipv4NixVectorHelper (*this); 
-}
-
-Ptr<Ipv4RoutingProtocol> 
+Ptr<Ipv4RoutingProtocol>
 Ipv4NixVectorHelper::Create (Ptr<Node> node) const
 {
   Ptr<Ipv4NixVectorRouting> agent = m_agentFactory.Create<Ipv4NixVectorRouting> ();

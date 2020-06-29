@@ -56,12 +56,10 @@ Kun2600MhzPropagationLossModelTestCase::Kun2600MhzPropagationLossModelTestCase (
     m_hb (hb),
     m_hm (hm),
     m_lossRef (refValue)
-{
-}
+{}
 
 Kun2600MhzPropagationLossModelTestCase::~Kun2600MhzPropagationLossModelTestCase ()
-{
-}
+{}
 
 
 
@@ -83,7 +81,7 @@ Kun2600MhzPropagationLossModelTestCase::DoRun (void)
 
   NS_LOG_INFO ("Calculated loss: " << loss);
   NS_LOG_INFO ("Theoretical loss: " << m_lossRef);
- 
+
   NS_TEST_ASSERT_MSG_EQ_TOL (loss, m_lossRef, 0.1, "Wrong loss!");
 
 }

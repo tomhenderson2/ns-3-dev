@@ -70,7 +70,7 @@ public:
      * Destructor for ChannelMatrix
      */
     virtual ~ChannelMatrix () = default;
-    
+
     /**
      * Returns true if the ChannelMatrix object was generated
      * considering node b as transmitter and node a as receiver.
@@ -83,7 +83,7 @@ public:
       uint32_t sId, uId;
       std::tie (sId, uId) = m_nodeIds;
       NS_ASSERT_MSG ((sId == aId && uId == bId) || (sId == bId && uId == aId),
-                      "This matrix represents the channel between " << sId << " and " << uId);
+                     "This matrix represents the channel between " << sId << " and " << uId);
       return (sId == bId && uId == aId);
     }
   };
@@ -110,7 +110,7 @@ public:
                                                Ptr<const MobilityModel> bMob,
                                                Ptr<const ThreeGppAntennaArrayModel> aAntenna,
                                                Ptr<const ThreeGppAntennaArrayModel> bAntenna) = 0;
-  
+
   /**
    * Calculate the channel key using the Cantor function
    * \param x1 first value
@@ -119,7 +119,7 @@ public:
    */
   static constexpr uint32_t GetKey (uint32_t x1, uint32_t x2)
   {
-   return (((x1 + x2) * (x1 + x2 + 1)) / 2) + x2;
+    return (((x1 + x2) * (x1 + x2 + 1)) / 2) + x2;
   }
 
   static const uint8_t AOA_INDEX = 0; //!< index of the AOA value in the m_angle array

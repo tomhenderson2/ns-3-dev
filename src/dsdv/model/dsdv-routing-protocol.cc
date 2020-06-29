@@ -64,8 +64,7 @@ struct DeferredRouteOutputTag : public Tag
   DeferredRouteOutputTag (int32_t o = -1)
     : Tag (),
       oif (o)
-  {
-  }
+  {}
 
   /**
    * \brief Get the type ID.
@@ -220,8 +219,7 @@ RoutingProtocol::RoutingProtocol ()
 }
 
 RoutingProtocol::~RoutingProtocol ()
-{
-}
+{}
 
 void
 RoutingProtocol::DoDispose ()

@@ -217,7 +217,8 @@ private:
    * \brief Protocol handler entry.
    * This structure is used to demultiplex all the protocols.
    */
-  struct ProtocolHandlerEntry {
+  struct ProtocolHandlerEntry
+  {
     Node::ProtocolHandler handler; //!< the protocol handler
     Ptr<NetDevice> device;         //!< the NetDevice
     uint16_t protocol;             //!< the protocol number

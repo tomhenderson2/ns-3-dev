@@ -17,7 +17,7 @@
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  *          Ghada Badawy <gbadawy@gmail.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  *
  * Ported from yans-wifi-phy.h by several contributors starting
  * with Nicola Baldo and Dean Armstrong
@@ -148,7 +148,7 @@ public:
    * \param rxPower received signal power (dBm)
    * \param duration Signal duration
    */
-  typedef void (* SignalArrivalCallback) (bool signalType, uint32_t senderNodeId, double rxPower, Time duration);
+  typedef void (*SignalArrivalCallback)(bool signalType, uint32_t senderNodeId, double rxPower, Time duration);
 
   // The following four methods call to the base WifiPhy class method
   // but also generate a new SpectrumModel if called during runtime
@@ -161,7 +161,6 @@ protected:
   // Inherited
   void DoDispose (void);
   void DoInitialize (void);
-
 
 private:
   /**

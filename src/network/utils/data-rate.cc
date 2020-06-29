@@ -24,7 +24,7 @@
 #include "ns3/log.h"
 
 namespace ns3 {
-  
+
 NS_LOG_COMPONENT_DEFINE ("DataRate");
 
 ATTRIBUTE_HELPER_CPP (DataRate);
@@ -155,12 +155,12 @@ DataRate::DoParse (const std::string s, uint64_t *v)
       else if (trailer == "GBps")
         {
           // GigaByte/s
-          *v = (uint64_t)(r * 8*1000000000);
+          *v = (uint64_t)(r * 8 * 1000000000);
         }
       else if (trailer == "GB/s")
         {
           // GigaByte/s
-          *v = (uint64_t)(r * 8*1000000000);
+          *v = (uint64_t)(r * 8 * 1000000000);
         }
       else if (trailer == "Gib/s")
         {
@@ -190,7 +190,7 @@ DataRate::DataRate ()
   NS_LOG_FUNCTION (this);
 }
 
-DataRate::DataRate(uint64_t bps)
+DataRate::DataRate (uint64_t bps)
   : m_bps (bps)
 {
   NS_LOG_FUNCTION (this << bps);
@@ -198,46 +198,46 @@ DataRate::DataRate(uint64_t bps)
 
 bool DataRate::operator < (const DataRate& rhs) const
 {
-  return m_bps<rhs.m_bps;
+  return m_bps < rhs.m_bps;
 }
 
 bool DataRate::operator <= (const DataRate& rhs) const
 {
-  return m_bps<=rhs.m_bps;
+  return m_bps <= rhs.m_bps;
 }
 
 bool DataRate::operator >  (const DataRate& rhs) const
 {
-  return m_bps>rhs.m_bps;
+  return m_bps > rhs.m_bps;
 }
 
 bool DataRate::operator >= (const DataRate& rhs) const
 {
-  return m_bps>=rhs.m_bps;
+  return m_bps >= rhs.m_bps;
 }
 
 bool DataRate::operator == (const DataRate& rhs) const
 {
-  return m_bps==rhs.m_bps;
+  return m_bps == rhs.m_bps;
 }
 
 bool DataRate::operator != (const DataRate& rhs) const
 {
-  return m_bps!=rhs.m_bps;
+  return m_bps != rhs.m_bps;
 }
 
 Time DataRate::CalculateBytesTxTime (uint32_t bytes) const
 {
   NS_LOG_FUNCTION (this << bytes);
   // \todo avoid to use double (if possible).
-  return Seconds (static_cast<double>(bytes)*8/m_bps);
+  return Seconds (static_cast<double> (bytes) * 8 / m_bps);
 }
 
 Time DataRate::CalculateBitsTxTime (uint32_t bits) const
 {
   NS_LOG_FUNCTION (this << bits);
   // \todo avoid to use double (if possible).
-  return Seconds (static_cast<double>(bits)/m_bps);
+  return Seconds (static_cast<double> (bits) / m_bps);
 }
 
 uint64_t DataRate::GetBitRate () const
@@ -252,7 +252,7 @@ DataRate::DataRate (std::string rate)
   bool ok = DoParse (rate, &m_bps);
   if (!ok)
     {
-      NS_FATAL_ERROR ("Could not parse rate: "<<rate);
+      NS_FATAL_ERROR ("Could not parse rate: " << rate);
     }
 }
 
@@ -279,12 +279,12 @@ std::istream &operator >> (std::istream &is, DataRate &rate)
 
 double operator* (const DataRate& lhs, const Time& rhs)
 {
-  return rhs.GetSeconds ()*lhs.GetBitRate ();
+  return rhs.GetSeconds () * lhs.GetBitRate ();
 }
 
 double operator* (const Time& lhs, const DataRate& rhs)
 {
-  return lhs.GetSeconds ()*rhs.GetBitRate ();
+  return lhs.GetSeconds () * rhs.GetBitRate ();
 }
 
 } // namespace ns3

@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef WIFI_MAC_HELPER_H
@@ -106,7 +106,6 @@ public:
    * This allows the ns3::WifiHelper class to create MAC objects from ns3::WifiHelper::Install.
    */
   virtual Ptr<WifiMac> Create (Ptr<NetDevice> device) const;
-
 
 protected:
   ObjectFactory m_mac; ///< MAC object factory

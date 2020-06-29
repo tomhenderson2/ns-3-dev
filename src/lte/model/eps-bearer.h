@@ -34,7 +34,7 @@ namespace ns3 {
  */
 struct GbrQosInformation
 {
-  /** 
+  /**
    * Default constructor, initializes member variables to zero or equivalent
    */
   GbrQosInformation ();
@@ -52,7 +52,7 @@ struct GbrQosInformation
  */
 struct AllocationRetentionPriority
 {
-  /** 
+  /**
    * Default constructor, initializes member variables to zero or equivalent
    */
   AllocationRetentionPriority ();
@@ -133,7 +133,7 @@ public:
 
   /**
    * Default constructor. QCI will be initialized to NGBR_VIDEO_TCP_DEFAULT
-   * 
+   *
    */
   EpsBearer ();
 
@@ -181,7 +181,10 @@ public:
    * \brief GetRelease
    * \return The release currently set for this bearer type
    */
-  uint8_t GetRelease () const { return m_release; }
+  uint8_t GetRelease () const
+  {
+    return m_release;
+  }
 
   /**
    *
@@ -227,9 +230,9 @@ private:
      */
     std::size_t
     operator () (Qci const& s) const noexcept
-      {
-        return std::hash<uint8_t> {} (s);
-      }
+    {
+      return std::hash<uint8_t> {} (s);
+    }
   };
 
   /**
@@ -247,7 +250,10 @@ private:
    * \return GBR flag for the selected CQI
    */
   static uint32_t
-  IsGbr (const BearerRequirementsMap &map, Qci qci) {return std::get<0> (map.at (qci));}
+  IsGbr (const BearerRequirementsMap &map, Qci qci)
+  {
+    return std::get<0> (map.at (qci));
+  }
 
   /**
    * \brief Get priority for the selected QCI
@@ -256,7 +262,10 @@ private:
    * \return priority for the selected QCI
    */
   static uint8_t
-  GetPriority (const BearerRequirementsMap &map, Qci qci) {return std::get<1> (map.at (qci));}
+  GetPriority (const BearerRequirementsMap &map, Qci qci)
+  {
+    return std::get<1> (map.at (qci));
+  }
   /**
    * \brief Get packet delay in ms for the selected QCI
    * \param map Map between QCI and requirements
@@ -264,7 +273,10 @@ private:
    * \return packet delay in ms for the selected QCI
    */
   static uint16_t
-  GetPacketDelayBudgetMs (const BearerRequirementsMap &map, Qci qci) {return std::get<2> (map.at (qci));}
+  GetPacketDelayBudgetMs (const BearerRequirementsMap &map, Qci qci)
+  {
+    return std::get<2> (map.at (qci));
+  }
   /**
    * \brief Get packet error rate for the selected QCI
    * \param map Map between QCI and requirements
@@ -272,7 +284,10 @@ private:
    * \return packet error rate for the selected QCI
    */
   static double
-  GetPacketErrorLossRate (const BearerRequirementsMap &map, Qci qci) {return std::get<3> (map.at (qci));}
+  GetPacketErrorLossRate (const BearerRequirementsMap &map, Qci qci)
+  {
+    return std::get<3> (map.at (qci));
+  }
   /**
    * \brief Get maximum data burst for the selected QCI
    * \param map Map between QCI and requirements
@@ -280,7 +295,10 @@ private:
    * \return maximum data burst for the selected QCI
    */
   static uint32_t
-  GetMaxDataBurst (const BearerRequirementsMap &map, Qci qci) {return std::get<4> (map.at (qci));}
+  GetMaxDataBurst (const BearerRequirementsMap &map, Qci qci)
+  {
+    return std::get<4> (map.at (qci));
+  }
   /**
    * \brief Get default averaging window for the selected QCI
    * \param map Map between QCI and requirements
@@ -288,7 +306,10 @@ private:
    * \return default averaging window for the selected QCI
    */
   static uint32_t
-  GetAvgWindow (const BearerRequirementsMap &map, Qci qci) {return std::get<5> (map.at (qci));}
+  GetAvgWindow (const BearerRequirementsMap &map, Qci qci)
+  {
+    return std::get<5> (map.at (qci));
+  }
 
   /**
    * \brief Retrieve requirements for Rel. 11
@@ -323,7 +344,9 @@ private:
     */
   BearerRequirementsMap *m_requirements;
 
-  uint8_t m_release {30}; //!< Release (10 or 15)
+  uint8_t m_release {
+    30
+  };                      //!< Release (10 or 15)
 };
 
 } // namespace ns3

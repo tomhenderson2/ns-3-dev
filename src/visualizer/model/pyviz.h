@@ -165,8 +165,10 @@ public:
   struct NetDeviceStatistics
   {
     /// constructor
-    NetDeviceStatistics () : transmittedBytes (0), receivedBytes (0),
-                             transmittedPackets (0), receivedPackets (0) {}
+    NetDeviceStatistics () : transmittedBytes (0),
+                             receivedBytes (0),
+                             transmittedPackets (0),
+                             receivedPackets (0) {}
     uint64_t transmittedBytes; ///< transmitted bytes
     uint64_t receivedBytes; ///< received bytes
     uint32_t transmittedPackets; ///< transmitted packets
@@ -187,8 +189,9 @@ public:
   std::vector<NodeStatistics> GetNodesStatistics () const;
 
   /// PacketCaptureMode enumeration
-  enum PacketCaptureMode {
-    PACKET_CAPTURE_DISABLED=1, // packet capture is disabled
+  enum PacketCaptureMode
+  {
+    PACKET_CAPTURE_DISABLED = 1, // packet capture is disabled
     PACKET_CAPTURE_FILTER_HEADERS_OR, // packet capture if any of the indicated headers is present
     PACKET_CAPTURE_FILTER_HEADERS_AND, // packet capture if all of the indicated headers are present
   };
@@ -213,7 +216,6 @@ public:
 
   // -#- @lineX1(direction=inout); @lineY1(direction=inout); @lineX2(direction=inout); @lineY2(direction=inout) -#-
   static void LineClipping (double boundsX1, double boundsY1, double boundsX2, double boundsY2, double &lineX1, double &lineY1, double &lineX2, double &lineY2); ///< don't break this line or pybindgen will not be able to pick up the above annotation :(
-
 
 private:
 
@@ -326,7 +328,7 @@ private:
    * \param dummy_ipv4
    * \param interface the interface
    */
-  void TraceIpv4Drop (std::string context, ns3::Ipv4Header const &hdr, Ptr<const Packet> packet, 
+  void TraceIpv4Drop (std::string context, ns3::Ipv4Header const &hdr, Ptr<const Packet> packet,
                       ns3::Ipv4L3Protocol::DropReason reason, Ptr<Ipv4> dummy_ipv4, uint32_t interface);
 
   /**

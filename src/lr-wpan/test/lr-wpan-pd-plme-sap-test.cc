@@ -53,17 +53,15 @@ private:
 
 LrWpanPlmeAndPdInterfaceTestCase::LrWpanPlmeAndPdInterfaceTestCase ()
   : TestCase ("Test the PLME and PD SAP per IEEE 802.15.4")
-{
-}
+{}
 
 LrWpanPlmeAndPdInterfaceTestCase::~LrWpanPlmeAndPdInterfaceTestCase ()
-{
-}
+{}
 
 void
 LrWpanPlmeAndPdInterfaceTestCase::ReceivePdDataIndication (uint32_t psduLength,
-                                                            Ptr<Packet> p,
-                                                            uint8_t lqi)
+                                                           Ptr<Packet> p,
+                                                           uint8_t lqi)
 {
   NS_LOG_UNCOND ("At: " << Simulator::Now ()
                         << " Received frame size: " << psduLength << " LQI: " <<

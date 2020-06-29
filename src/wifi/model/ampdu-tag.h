@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Ghada Badawy <gbadawy@gmail.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef AMPDU_TAG_H
@@ -77,7 +77,6 @@ public:
    * Returns the remaining duration of an A-MPDU
    */
   Time GetRemainingAmpduDuration (void) const;
-
 
 private:
   uint8_t m_nbOfMpdus; //!< Remaining number of MPDUs in the A-MPDU

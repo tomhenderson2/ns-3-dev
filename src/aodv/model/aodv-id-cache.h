@@ -19,7 +19,7 @@
  *      NS-2 AODV model developed by the CMU/MONARCH group and optimized and
  *      tuned by Samir Das and Mahesh Marina, University of Cincinnati;
  *
- *      AODV-UU implementation by Erik Nordström of Uppsala University
+ *      AODV-UU implementation by Erik Nordstrm of Uppsala University
  *      http://core.it.uu.se/core/index.php/AODV-UU
  *
  * Authors: Elena Buchatskaia <borovkovaes@iitp.ru>
@@ -48,14 +48,13 @@ public:
    * \param lifetime the lifetime for added entries
    */
   IdCache (Time lifetime) : m_lifetime (lifetime)
-  {
-  }
+  {}
   /**
    * Check that entry (addr, id) exists in cache. Add entry, if it doesn't exist.
    * \param addr the IP address
    * \param id the cache entry ID
    * \returns true if the pair exists
-   */ 
+   */
   bool IsDuplicate (Ipv4Address addr, uint32_t id);
   /// Remove all expired entries
   void Purge ();
@@ -79,6 +78,7 @@ public:
   {
     return m_lifetime;
   }
+
 private:
   /// Unique packet ID
   struct UniqueId

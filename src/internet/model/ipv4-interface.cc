@@ -38,7 +38,7 @@ NS_LOG_COMPONENT_DEFINE ("Ipv4Interface");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv4Interface);
 
-TypeId 
+TypeId
 Ipv4Interface::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv4Interface")
@@ -47,24 +47,23 @@ Ipv4Interface::GetTypeId (void)
     .AddAttribute ("ArpCache",
                    "The arp cache for this ipv4 interface",
                    PointerValue (0),
-                   MakePointerAccessor (&Ipv4Interface::SetArpCache, 
+                   MakePointerAccessor (&Ipv4Interface::SetArpCache,
                                         &Ipv4Interface::GetArpCache),
                    MakePointerChecker<ArpCache> ())
-  ;
   ;
   return tid;
 }
 
-/** 
+/**
  * By default, Ipv4 interface are created in the "down" state
- *  with no IP addresses.  Before becoming usable, the user must 
+ *  with no IP addresses.  Before becoming usable, the user must
  * invoke SetUp on them once an Ipv4 address and mask have been set.
  */
-Ipv4Interface::Ipv4Interface () 
+Ipv4Interface::Ipv4Interface ()
   : m_ifup (false),
     m_forwarding (true),
     m_metric (1),
-    m_node (0), 
+    m_node (0),
     m_device (0),
     m_tc (0),
     m_cache (0)
@@ -88,7 +87,7 @@ Ipv4Interface::DoDispose (void)
   Object::DoDispose ();
 }
 
-void 
+void
 Ipv4Interface::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
@@ -96,7 +95,7 @@ Ipv4Interface::SetNode (Ptr<Node> node)
   DoSetup ();
 }
 
-void 
+void
 Ipv4Interface::SetDevice (Ptr<NetDevice> device)
 {
   NS_LOG_FUNCTION (this << device);
@@ -163,46 +162,46 @@ Ipv4Interface::GetArpCache () const
 }
 
 /**
- * These are IP interface states and may be distinct from 
+ * These are IP interface states and may be distinct from
  * NetDevice states, such as found in real implementations
  * (where the device may be down but IP interface state is still up).
  */
-bool 
+bool
 Ipv4Interface::IsUp (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_ifup;
 }
 
-bool 
+bool
 Ipv4Interface::IsDown (void) const
 {
   NS_LOG_FUNCTION (this);
   return !m_ifup;
 }
 
-void 
+void
 Ipv4Interface::SetUp (void)
 {
   NS_LOG_FUNCTION (this);
   m_ifup = true;
 }
 
-void 
+void
 Ipv4Interface::SetDown (void)
 {
   NS_LOG_FUNCTION (this);
   m_ifup = false;
 }
 
-bool 
+bool
 Ipv4Interface::IsForwarding (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_forwarding;
 }
 
-void 
+void
 Ipv4Interface::SetForwarding (bool val)
 {
   NS_LOG_FUNCTION (this << val);
@@ -227,7 +226,7 @@ Ipv4Interface::Send (Ptr<Packet> p, const Ipv4Header & hdr, Ipv4Address dest)
       p->AddHeader (hdr);
       m_device->Send (p, m_device->GetBroadcast (), Ipv4L3Protocol::PROT_NUMBER);
       return;
-    } 
+    }
 
   NS_ASSERT (m_tc != 0);
 
@@ -320,7 +319,7 @@ Ipv4Interface::GetAddress (uint32_t index) const
   if (index < m_ifaddrs.size ())
     {
       uint32_t tmp = 0;
-      for (Ipv4InterfaceAddressListCI i = m_ifaddrs.begin (); i!= m_ifaddrs.end (); i++)
+      for (Ipv4InterfaceAddressListCI i = m_ifaddrs.begin (); i != m_ifaddrs.end (); i++)
         {
           if (tmp  == index)
             {
@@ -331,7 +330,7 @@ Ipv4Interface::GetAddress (uint32_t index) const
     }
   else
     {
-      NS_FATAL_ERROR ("index " << index << " out of bounds");  
+      NS_FATAL_ERROR ("index " << index << " out of bounds");
     }
   Ipv4InterfaceAddress addr;
   return (addr);  // quiet compiler
@@ -364,26 +363,26 @@ Ipv4Interface::RemoveAddress (uint32_t index)
 }
 
 Ipv4InterfaceAddress
-Ipv4Interface::RemoveAddress(Ipv4Address address)
+Ipv4Interface::RemoveAddress (Ipv4Address address)
 {
-  NS_LOG_FUNCTION(this << address);
+  NS_LOG_FUNCTION (this << address);
 
-  if (address == address.GetLoopback())
+  if (address == address.GetLoopback ())
     {
       NS_LOG_WARN ("Cannot remove loopback address.");
-      return Ipv4InterfaceAddress();
+      return Ipv4InterfaceAddress ();
     }
 
-  for(Ipv4InterfaceAddressListI it = m_ifaddrs.begin(); it != m_ifaddrs.end(); it++)
+  for (Ipv4InterfaceAddressListI it = m_ifaddrs.begin (); it != m_ifaddrs.end (); it++)
     {
-      if((*it).GetLocal() == address)
+      if ((*it).GetLocal () == address)
         {
           Ipv4InterfaceAddress ifAddr = *it;
-          m_ifaddrs.erase(it);
+          m_ifaddrs.erase (it);
           return ifAddr;
         }
     }
-  return Ipv4InterfaceAddress();
+  return Ipv4InterfaceAddress ();
 }
 
 } // namespace ns3

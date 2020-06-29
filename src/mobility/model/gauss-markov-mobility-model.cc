@@ -112,7 +112,7 @@ GaussMarkovMobilityModel::Start (void)
       m_Direction = m_meanDirection;
       m_Pitch = m_meanPitch;
       //Set the velocity vector to give to the constant velocity helper
-      m_helper.SetVelocity (Vector (m_Velocity*cosD*cosP, m_Velocity*sinD*cosP, m_Velocity*sinP));
+      m_helper.SetVelocity (Vector (m_Velocity * cosD * cosP, m_Velocity * sinD * cosP, m_Velocity * sinP));
     }
   m_helper.Update ();
 
@@ -125,7 +125,7 @@ GaussMarkovMobilityModel::Start (void)
   //newVal = alpha*oldVal + (1-alpha)*meanVal + sqrt(1-alpha^2)*rv
   //where rv is a random number from a normal (gaussian) distribution
   double one_minus_alpha = 1 - m_alpha;
-  double sqrt_alpha = std::sqrt (1 - m_alpha*m_alpha);
+  double sqrt_alpha = std::sqrt (1 - m_alpha * m_alpha);
   m_Velocity  = m_alpha * m_Velocity  + one_minus_alpha * m_meanVelocity  + sqrt_alpha * rv;
   m_Direction = m_alpha * m_Direction + one_minus_alpha * m_meanDirection + sqrt_alpha * rd;
   m_Pitch     = m_alpha * m_Pitch     + one_minus_alpha * m_meanPitch     + sqrt_alpha * rp;
@@ -155,7 +155,10 @@ GaussMarkovMobilityModel::DoWalk (Time delayLeft)
   nextPosition.x += speed.x * delayLeft.GetSeconds ();
   nextPosition.y += speed.y * delayLeft.GetSeconds ();
   nextPosition.z += speed.z * delayLeft.GetSeconds ();
-  if (delayLeft.GetSeconds () < 0.0) delayLeft = Seconds (1.0);
+  if (delayLeft.GetSeconds () < 0.0)
+    {
+      delayLeft = Seconds (1.0);
+    }
 
   // Make sure that the position by the next time step is still within the boundary.
   // If out of bounds, then alter the velocity vector and average direction to keep the position in bounds
@@ -165,19 +168,19 @@ GaussMarkovMobilityModel::DoWalk (Time delayLeft)
     }
   else
     {
-      if (nextPosition.x > m_bounds.xMax || nextPosition.x < m_bounds.xMin) 
+      if (nextPosition.x > m_bounds.xMax || nextPosition.x < m_bounds.xMin)
         {
           speed.x = -speed.x;
           m_meanDirection = M_PI - m_meanDirection;
         }
 
-      if (nextPosition.y > m_bounds.yMax || nextPosition.y < m_bounds.yMin) 
+      if (nextPosition.y > m_bounds.yMax || nextPosition.y < m_bounds.yMin)
         {
           speed.y = -speed.y;
           m_meanDirection = -m_meanDirection;
         }
 
-      if (nextPosition.z > m_bounds.zMax || nextPosition.z < m_bounds.zMin) 
+      if (nextPosition.z > m_bounds.zMax || nextPosition.z < m_bounds.zMin)
         {
           speed.z = -speed.z;
           m_meanPitch = -m_meanPitch;
@@ -205,7 +208,7 @@ GaussMarkovMobilityModel::DoGetPosition (void) const
   m_helper.Update ();
   return m_helper.GetCurrentPosition ();
 }
-void 
+void
 GaussMarkovMobilityModel::DoSetPosition (const Vector &position)
 {
   m_helper.SetPosition (position);

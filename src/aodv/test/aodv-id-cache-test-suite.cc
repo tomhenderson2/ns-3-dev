@@ -19,7 +19,7 @@
  *      NS-2 AODV model developed by the CMU/MONARCH group and optimized and
  *      tuned by Samir Das and Mahesh Marina, University of Cincinnati;
  *
- *      AODV-UU implementation by Erik Nordström of Uppsala University
+ *      AODV-UU implementation by Erik Nordstrm of Uppsala University
  *      http://core.it.uu.se/core/index.php/AODV-UU
  *
  * Authors: Elena Buchatskaia <borovkovaes@iitp.ru>
@@ -48,8 +48,7 @@ class IdCacheTest : public TestCase
 public:
   IdCacheTest () : TestCase ("Id Cache"),
                    cache (Seconds (10))
-  {
-  }
+  {}
   virtual void DoRun ();
 
 private:

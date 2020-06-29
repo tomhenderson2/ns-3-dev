@@ -132,7 +132,6 @@ public:
    */
   Ipv4Address GetNextHop (void) const;
 
-
 private:
   uint16_t m_tag; //!< Route tag.
   Ipv4Address m_prefix; //!< Advertised prefix.

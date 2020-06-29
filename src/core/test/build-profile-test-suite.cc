@@ -67,13 +67,16 @@ BuildProfileTestCase::DoRun (void)
   /* *NS_CHECK_STYLE_OFF* */
 #ifdef NS3_BUILD_PROFILE_DEBUG
   std::cout << GetName () << ": running in build profile debug" << std::endl;
-  NS_BUILD_DEBUG (++i; ++j);
+  NS_BUILD_DEBUG (++i;
+                  ++j);
 #elif NS3_BUILD_PROFILE_RELEASE
   std::cout << GetName () << ": running in build profile release" << std::endl;
-  NS_BUILD_RELEASE (++i; ++j);
+  NS_BUILD_RELEASE (++i;
+                    ++j);
 #elif NS3_BUILD_PROFILE_OPTIMIZED
   std::cout << GetName () << ": running in build profile optimized" << std::endl;
-  NS_BUILD_OPTIMIZED (++i; ++j);
+  NS_BUILD_OPTIMIZED (++i;
+                      ++j);
 #else
   NS_TEST_ASSERT_MSG_EQ (0, 1, ": no build profile case executed");
 #endif

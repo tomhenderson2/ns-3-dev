@@ -183,7 +183,7 @@ public:
    * \param [in] rnti The C-RNTI identifying the UE.
    * \param [in] power The current TX power.
    */
-  typedef void (* TxPowerTracedCallback)
+  typedef void (*TxPowerTracedCallback)
     (uint16_t cellId, uint16_t rnti, double power);
 
 private:

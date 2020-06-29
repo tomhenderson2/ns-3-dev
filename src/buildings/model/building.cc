@@ -17,7 +17,7 @@
  *
  * Authors: Marco Miozzo  <marco.miozzo@cttc.es>
  *          Nicola Baldo <nbaldo@cttc.es>
- * 
+ *
  */
 
 #include "building.h"
@@ -81,49 +81,49 @@ Building::GetTypeId (void)
   return tid;
 }
 
-Building::Building (double xMin, 
+Building::Building (double xMin,
                     double xMax,
-                    double yMin, 
+                    double yMin,
                     double yMax,
-                    double zMin, 
+                    double zMin,
                     double zMax)
 {
   NS_FATAL_ERROR (std::endl << "this function is not supported any more:" << std::endl
-                  << " Building::Building (double xMin, double xMax, double yMin, " << std::endl
-                  << "                     double yMax, double zMin, double zMax)\n" << std::endl
-                  << "so you can't do any more stuff like:" << std::endl
-                  << "Ptr<Building> b = CreateObject<Building> (" 
-                  << xMin << ", "
-                  << xMax << ", "
-                  << yMin << ", "
-                  << yMax << ", "
-                  << zMin << ", "
-                  << zMax << ")\n" << std::endl
-                  << "Please use instead something like this:" << std::endl
-                  << " Ptr<Building> b = CreateObject<Building> ();" << std::endl
-                  << " b->SetBoundaries (Box ("
-                  << xMin << ", "
-                  << xMax << ", "
-                  << yMin << ", "
-                  << yMax << ", "
-                  << zMin << ", "
-                  << zMax << "));" << std::endl <<std::endl);
+                            << " Building::Building (double xMin, double xMax, double yMin, " << std::endl
+                            << "                     double yMax, double zMin, double zMax)\n" << std::endl
+                            << "so you can't do any more stuff like:" << std::endl
+                            << "Ptr<Building> b = CreateObject<Building> ("
+                            << xMin << ", "
+                            << xMax << ", "
+                            << yMin << ", "
+                            << yMax << ", "
+                            << zMin << ", "
+                            << zMax << ")\n" << std::endl
+                            << "Please use instead something like this:" << std::endl
+                            << " Ptr<Building> b = CreateObject<Building> ();" << std::endl
+                            << " b->SetBoundaries (Box ("
+                            << xMin << ", "
+                            << xMax << ", "
+                            << yMin << ", "
+                            << yMax << ", "
+                            << zMin << ", "
+                            << zMax << "));" << std::endl << std::endl);
 }
 
 
-Building::Building () 
+Building::Building ()
 {
   NS_LOG_FUNCTION (this);
-  m_buildingId = BuildingList::Add(this);
+  m_buildingId = BuildingList::Add (this);
 }
 
-Building::~Building () 
+Building::~Building ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-Building::DoDispose () 
+Building::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -149,7 +149,7 @@ Building::SetBuildingType (Building::BuildingType_t t)
   m_buildingType = t;
 }
 
-void 
+void
 Building::SetExtWallsType (Building::ExtWallsType_t t)
 {
   NS_LOG_FUNCTION (this << t);
@@ -184,7 +184,7 @@ Building::GetBoundaries () const
   return m_buildingBounds;
 }
 
-Building::BuildingType_t 
+Building::BuildingType_t
 Building::GetBuildingType () const
 {
   return (m_buildingType);
@@ -196,32 +196,32 @@ Building::GetExtWallsType () const
   return (m_externalWalls);
 }
 
-uint16_t 
+uint16_t
 Building::GetNFloors () const
 {
   return (m_floors);
 }
 
-uint16_t 
+uint16_t
 Building::GetNRoomsX () const
 {
   return (m_roomsX);
 }
 
-uint16_t 
+uint16_t
 Building::GetNRoomsY () const
 {
   return (m_roomsY);
 }
 
-bool 
+bool
 Building::IsInside (Vector position) const
 {
   return m_buildingBounds.IsInside (position);
 }
 
 
-uint16_t 
+uint16_t
 Building::GetRoomX (Vector position) const
 {
   NS_ASSERT (IsInside (position));
@@ -230,19 +230,19 @@ Building::GetRoomX (Vector position) const
   if (position.x ==  m_buildingBounds.xMax)
     {
       n = m_roomsX;
-    }                                                                   
+    }
   else
     {
       double xLength = m_buildingBounds.xMax - m_buildingBounds.xMin;
       double x = position.x - m_buildingBounds.xMin;
-      n = floor (m_roomsX * x/xLength) + 1;
+      n = floor (m_roomsX * x / xLength) + 1;
       NS_LOG_LOGIC ("xLength=" << xLength << ", x=" << x << ", m_roomsX=" << m_roomsX);
     }
   NS_LOG_LOGIC ("RoomX: " << n);
   return n;
 }
 
-uint16_t 
+uint16_t
 Building::GetRoomY (Vector position) const
 {
   NS_ASSERT (IsInside (position));
@@ -251,19 +251,19 @@ Building::GetRoomY (Vector position) const
   if (position.y ==  m_buildingBounds.yMax)
     {
       n = m_roomsY;
-    }                                                                   
+    }
   else
     {
       double yLength = m_buildingBounds.yMax - m_buildingBounds.yMin;
       double y = position.y - m_buildingBounds.yMin;
-      n = floor (m_roomsY * y/yLength) + 1;
+      n = floor (m_roomsY * y / yLength) + 1;
       NS_LOG_LOGIC ("yLength=" << yLength << ", y=" << y << ", m_roomsY=" << m_roomsY);
     }
   NS_LOG_LOGIC ("RoomY: " << n);
   return n;
 }
 
-uint16_t 
+uint16_t
 Building::GetFloor (Vector position) const
 {
   NS_ASSERT (IsInside (position));
@@ -272,12 +272,12 @@ Building::GetFloor (Vector position) const
   if (position.z ==  m_buildingBounds.zMax)
     {
       n = m_floors;
-    }                                                                   
+    }
   else
     {
       double zLength = m_buildingBounds.zMax - m_buildingBounds.zMin;
       double z = position.z - m_buildingBounds.zMin;
-      n = floor (m_floors * z/zLength) + 1;
+      n = floor (m_floors * z / zLength) + 1;
       NS_LOG_LOGIC ("zLength=" << zLength << ", z=" << z << ", m_floors=" << m_floors);
     }
   NS_LOG_LOGIC ("floor: " << n);

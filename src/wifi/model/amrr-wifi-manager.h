@@ -53,7 +53,6 @@ public:
   AmrrWifiManager ();
   virtual ~AmrrWifiManager ();
 
-
 private:
   // Overridden from base class.
   void DoInitialize (void);

@@ -72,7 +72,9 @@ SetTimeout (std::string value)
       timeout = ns3::Seconds (atof (value.c_str ()));
       return true;
     }
-  catch (...) { return false; }
+  catch (...) {
+      return false;
+    }
   return false;
 }
 
@@ -138,7 +140,10 @@ main (int argc, char *argv[])
   else
     {
       Ptr<ns3::ofi::LearningController> controller = CreateObject<ns3::ofi::LearningController> ();
-      if (!timeout.IsZero ()) controller->SetAttribute ("ExpirationTime", TimeValue (timeout));
+      if (!timeout.IsZero ())
+        {
+          controller->SetAttribute ("ExpirationTime", TimeValue (timeout));
+        }
       swtch.Install (switchNode, switchDevices, controller);
     }
 

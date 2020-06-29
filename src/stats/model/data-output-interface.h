@@ -36,17 +36,18 @@ class DataCollector;
  *
  * \brief Abstract Data Output Interface class
 s */
-class DataOutputInterface : public Object {
+class DataOutputInterface : public Object
+{
 public:
-  DataOutputInterface();
-  virtual ~DataOutputInterface();
+  DataOutputInterface ();
+  virtual ~DataOutputInterface ();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   /**
    * Outputs information from the provided DataCollector
    * \param dc DataCollector object
@@ -78,12 +79,13 @@ protected:
  * \brief Callback class for the DataOutput classes
  *
  */
-class DataOutputCallback {
+class DataOutputCallback
+{
 public:
   /**
    * Destructor
    */
-  virtual ~DataOutputCallback() {}
+  virtual ~DataOutputCallback () {}
 
   /**
    * Outputs the data from the specified StatisticalSummary

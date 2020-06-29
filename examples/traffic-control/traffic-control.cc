@@ -27,7 +27,7 @@
 #include "ns3/traffic-control-module.h"
 #include "ns3/flow-monitor-module.h"
 
-// This simple example shows how to use TrafficControlHelper to install a 
+// This simple example shows how to use TrafficControlHelper to install a
 // QueueDisc on a device.
 //
 // The default QueueDisc is a pfifo_fast with a capacity of 1000 packets (as in
@@ -165,7 +165,7 @@ main (int argc, char *argv[])
   apps.Stop (Seconds (simulationTime + 0.1));
 
   FlowMonitorHelper flowmon;
-  Ptr<FlowMonitor> monitor = flowmon.InstallAll();
+  Ptr<FlowMonitor> monitor = flowmon.InstallAll ();
 
   Simulator::Stop (Seconds (simulationTime + 5));
   Simulator::Run ();
@@ -203,7 +203,7 @@ main (int argc, char *argv[])
   for (auto p : dscpVec)
     {
       std::cout << "  DSCP value:   0x" << std::hex << static_cast<uint32_t> (p.first) << std::dec
-                << "  count:   "<< p.second << std::endl;
+                << "  count:   " << p.second << std::endl;
     }
 
   Simulator::Destroy ();

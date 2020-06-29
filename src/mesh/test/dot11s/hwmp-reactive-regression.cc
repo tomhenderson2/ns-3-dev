@@ -43,8 +43,7 @@ HwmpReactiveRegressionTest::HwmpReactiveRegressionTest () : TestCase ("HWMP on-d
                                                             m_nodes (0),
                                                             m_time (Seconds (10)),
                                                             m_sentPktsCounter (0)
-{
-}
+{}
 HwmpReactiveRegressionTest::~HwmpReactiveRegressionTest ()
 {
   delete m_nodes;
@@ -54,7 +53,7 @@ HwmpReactiveRegressionTest::DoRun ()
 {
   RngSeedManager::SetSeed (12345);
   // This test is somewhat sensitive to seed selection, since the nodes
-  // are on the fringe of reception range from one another (to create 
+  // are on the fringe of reception range from one another (to create
   // a multi-hop topology).  Some seeds may yield no data transfer because
   // ARP resolution across the mesh may fail too many times
   RngSeedManager::SetRun (1);
@@ -75,7 +74,7 @@ HwmpReactiveRegressionTest::CreateNodes ()
   m_nodes = new NodeContainer;
   m_nodes->Create (6);
   MobilityHelper mobility;
-  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
   positionAlloc->Add (Vector (  0,   0, 0));
   positionAlloc->Add (Vector (  0, 150, 0));
   positionAlloc->Add (Vector (  0, 300, 0));
@@ -165,7 +164,7 @@ HwmpReactiveRegressionTest::SendData (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounter < 300))
     {
       socket->Send (Create<Packet> (20));
-      m_sentPktsCounter ++;
+      m_sentPktsCounter++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0.5),
                                       &HwmpReactiveRegressionTest::SendData, this, socket);
     }
@@ -191,6 +190,5 @@ HwmpReactiveRegressionTest::HandleReadClient (Ptr<Socket> socket)
   Ptr<Packet> packet;
   Address from;
   while ((packet = socket->RecvFrom (from)))
-    {
-    }
+    {}
 }

@@ -86,7 +86,7 @@ protected:
    * \param lcid the LCID
    * \param lcGroup the LC group
    * \param msu the MSU
-   * \returns std::vector<LteCcmRrcSapProvider::LcsConfig> 
+   * \returns std::vector<LteCcmRrcSapProvider::LcsConfig>
    */
   virtual std::vector<LteCcmRrcSapProvider::LcsConfig> DoSetupDataRadioBearer (EpsBearer bearer, uint8_t bearerId, uint16_t rnti, uint8_t lcid, uint8_t lcGroup, LteMacSapUser* msu);
   /**
@@ -131,7 +131,7 @@ protected:
    * \param msu the MSU
    * \returns updated data radio bearer list
    */
-  virtual LteMacSapUser* DoConfigureSignalBearer(LteEnbCmacSapProvider::LcInfo lcinfo,  LteMacSapUser* msu);
+  virtual LteMacSapUser* DoConfigureSignalBearer (LteEnbCmacSapProvider::LcInfo lcinfo,  LteMacSapUser* msu);
   /**
    * \brief Forwards uplink BSR to CCM, called by MAC through CCM SAP interface.
    * \param bsr the BSR
@@ -154,7 +154,7 @@ protected:
 
 protected:
 
-  std::map <uint8_t, double > m_ccPrbOccupancy;//!< The physical resource block occupancy per carrier.
+  std::map <uint8_t, double > m_ccPrbOccupancy; //!< The physical resource block occupancy per carrier.
 
 }; // end of class NoOpComponentCarrierManager
 
@@ -182,7 +182,9 @@ protected:
   virtual void DoUlReceiveSr (uint16_t rnti, uint8_t componentCarrierId) override;
 
 private:
-  uint8_t m_lastCcIdForSr {0}; //!< Last CCID to which a SR was routed
+  uint8_t m_lastCcIdForSr {
+    0
+  };                           //!< Last CCID to which a SR was routed
 }; // end of class RrComponentCarrierManager
 
 } // end of namespace ns3

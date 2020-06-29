@@ -102,8 +102,9 @@ DsrErrorBuffer::DropPacketForErrLink (Ipv4Address source, Ipv4Address nextHop)
         }
     }
 
-  auto new_end = std::remove_if (m_errorBuffer.begin (), m_errorBuffer.end (), [&](const DsrErrorBuffEntry& en)
-                                 { return (en.GetSource () == link[0]) && (en.GetNextHop () == link[1]); });
+  auto new_end = std::remove_if (m_errorBuffer.begin (), m_errorBuffer.end (), [&](const DsrErrorBuffEntry &en)
+                                 { return (en.GetSource () == link[0]) && (en.GetNextHop () == link[1]);
+                                 });
   m_errorBuffer.erase (new_end, m_errorBuffer.end ());
 }
 

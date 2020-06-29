@@ -43,7 +43,7 @@ BsmApplication::GetTypeId (void)
     .SetParent<Application> ()
     .SetGroupName ("Wave")
     .AddConstructor<BsmApplication> ()
-    ;
+  ;
   return tid;
 }
 

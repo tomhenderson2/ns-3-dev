@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2014 Universidad de la República - Uruguay
+ * Copyright (c) 2014 Universidad de la Repblica - Uruguay
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Matías Richart <mrichart@fing.edu.uy>
+ * Author: Matas Richart <mrichart@fing.edu.uy>
  */
 
 #include "ns3/node.h"
@@ -41,6 +41,7 @@ public:
   PowerRateAdaptationTest ();
 
   virtual void DoRun (void);
+
 private:
   /// Test parf function
   void TestParf ();
@@ -59,8 +60,7 @@ private:
 
 PowerRateAdaptationTest::PowerRateAdaptationTest ()
   : TestCase ("PowerRateAdaptation")
-{
-}
+{}
 
 Ptr<Node>
 PowerRateAdaptationTest::ConfigureNode ()

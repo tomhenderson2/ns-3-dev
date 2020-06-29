@@ -38,7 +38,7 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("Ns3TcpInteropTest");
 
-// The below boolean constants should only be changed to 'true'       
+// The below boolean constants should only be changed to 'true'
 // during test debugging (i.e. do not commit the value 'true')
 
 // set to 'true' to have the test suite overwrite the response vectors
@@ -54,11 +54,11 @@ const uint32_t PCAP_SNAPLEN   = 64;         // Don't bother to save much data
 
 
 // ===========================================================================
-// This is a simple test to demonstrate how a known good model (a reference 
+// This is a simple test to demonstrate how a known good model (a reference
 // implementation) may be used to test another model in a relatively simple
 // way.
 //
-// Node zero contains the model under test, in this case the ns-3 TCP 
+// Node zero contains the model under test, in this case the ns-3 TCP
 // implementation.  Node one contains the reference implementation that we
 // assume will generate good test vectors for us.  In this case, a Linux
 // TCP implementation is used to stimulate the ns-3 TCP model with what we
@@ -108,15 +108,15 @@ private:
 };
 
 Ns3TcpInteroperabilityTestCase::Ns3TcpInteroperabilityTestCase ()
-  : TestCase ("Check to see that the ns-3 TCP can work with liblinux2.6.26.so"), m_writeVectors (WRITE_VECTORS), m_writeResults (WRITE_PCAP)
-{
-}
+  : TestCase ("Check to see that the ns-3 TCP can work with liblinux2.6.26.so"),
+    m_writeVectors (WRITE_VECTORS),
+    m_writeResults (WRITE_PCAP)
+{}
 
 Ns3TcpInteroperabilityTestCase::~Ns3TcpInteroperabilityTestCase ()
-{
-}
+{}
 
-void 
+void
 Ns3TcpInteroperabilityTestCase::DoSetup (void)
 {
   //
@@ -127,17 +127,17 @@ Ns3TcpInteroperabilityTestCase::DoSetup (void)
 
   if (m_writeVectors)
     {
-      m_pcapFile.Open (m_pcapFilename, std::ios::out|std::ios::binary);
+      m_pcapFile.Open (m_pcapFilename, std::ios::out | std::ios::binary);
       m_pcapFile.Init (PCAP_LINK_TYPE, PCAP_SNAPLEN);
     }
   else
     {
-      m_pcapFile.Open (m_pcapFilename, std::ios::in|std::ios::binary);
+      m_pcapFile.Open (m_pcapFilename, std::ios::in | std::ios::binary);
       NS_ABORT_MSG_UNLESS (m_pcapFile.GetDataLinkType () == PCAP_LINK_TYPE, "Wrong response vectors in directory");
     }
 }
 
-void 
+void
 Ns3TcpInteroperabilityTestCase::DoTeardown (void)
 {
   m_pcapFile.Close ();
@@ -167,8 +167,8 @@ Ns3TcpInteroperabilityTestCase::Ipv4L3Tx (std::string context, Ptr<const Packet>
       Time tNow = Simulator::Now ();
       int64_t tMicroSeconds = tNow.GetMicroSeconds ();
 
-      m_pcapFile.Write (uint32_t (tMicroSeconds / 1000000), 
-                        uint32_t (tMicroSeconds % 1000000), 
+      m_pcapFile.Write (uint32_t (tMicroSeconds / 1000000),
+                        uint32_t (tMicroSeconds % 1000000),
                         p
                         );
     }
@@ -227,7 +227,7 @@ Ns3TcpInteroperabilityTestCase::DoRun (void)
   devices = pointToPoint.Install (nodes);
 
   //
-  // Install two variants of the internet stack.  The first, on node zero 
+  // Install two variants of the internet stack.  The first, on node zero
   // uses the TCP under test, which is the default ns-3 TCP implementation.
   //
   InternetStackHelper stack;
@@ -260,7 +260,7 @@ Ns3TcpInteroperabilityTestCase::DoRun (void)
   sinkApps.Start (Seconds (0.));
 
   //
-  // We need something to shove data down the pipe, so we create an on-off 
+  // We need something to shove data down the pipe, so we create an on-off
   // application on the source node with the reference TCP implementation.
   // The default behavior is to send for one second, then go quiet for one
   // second, and repeat.
@@ -275,12 +275,12 @@ Ns3TcpInteroperabilityTestCase::DoRun (void)
   // There are currently a limited number of trace hooks in the ns-3 TCP code.
   // Rather than editing TCP to insert a bunch of trace hooks, we can just
   // intercept the packets at the IPv4 layer.  See internet-stack-helper.cc
-  // for complete description of the trace hooks.  We're interested in the 
+  // for complete description of the trace hooks.  We're interested in the
   // responses of the TCP under test, which implies we need to hook the node
   // zero Ipv4 layer three transmit trace source.  We'll then get all of the
   // responses we need
   //
-  Config::Connect ("/NodeList/0/$ns3::Ipv4L3Protocol/Tx", 
+  Config::Connect ("/NodeList/0/$ns3::Ipv4L3Protocol/Tx",
                    MakeCallback (&Ns3TcpInteroperabilityTestCase::Ipv4L3Tx, this));
 
   //
@@ -289,11 +289,11 @@ Ns3TcpInteroperabilityTestCase::DoRun (void)
   // simulation and determine that all of the responses are correct.  We expect
   // that this means generating a pcap trace file from the point-to-point link
   // and examining the packets closely using tcpdump, wireshark or some such
-  // program.  So we provide the ability to generate a pcap trace of the 
+  // program.  So we provide the ability to generate a pcap trace of the
   // test execution for your perusal.
   //
   // Once the validation test is determined to be running exactly as expected,
-  // we allow you to generate a file that contains the response vectors that 
+  // we allow you to generate a file that contains the response vectors that
   // will be checked during the actual execution of the test.
   //
 
@@ -318,7 +318,7 @@ Ns3TcpInteroperabilityTestSuite::Ns3TcpInteroperabilityTestSuite ()
 {
   // We can't use NS_TEST_SOURCEDIR variable here because we use subdirectories
   SetDataDir ("src/test/ns3tcp/response-vectors");
-  
+
   AddTestCase (new Ns3TcpInteroperabilityTestCase, TestCase::QUICK);
 }
 

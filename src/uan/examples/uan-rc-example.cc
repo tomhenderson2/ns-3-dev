@@ -3,7 +3,7 @@
  * Copyright (c) 2009 University of Washington
  *
  * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as 
+ * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
  *
  * This program is distributed in the hope that it will be useful,
@@ -28,26 +28,26 @@
  * a reservation channel and a data channel.  The network is assumed
  * to consist of a single gateway node which services several
  * non-gateway nodes.
- * 
+ *
  * Time is divided into cycles.  The non-gateway nodes transmit RTS packets
  * on the reservation channel in parallel to scheduled data transmissions
  * (scheduled in the previous cycle), and the gateway stores these requests
  * for the duration of the cycle.  At the start of the next cycle
  * the gateway node transmits a CTS which contains packet transmission times
  * for reserved packets as well as bandwidth allocation information
- * 
+ *
  * This script deploys a single gateway node (current UanMacRc only supports
  * a single gateway) in the center of a region and then distributes
  * non-gateway nodes around the gateway with a uniformly distributed range
  * between each node and the gateway.
- * 
+ *
  * The script supports two simulation types.  By default the gateway
  * dynamically determines the optimal parameter settings and
  * simulations are run with varying number of nodes (SimMin to SimMax as
  * set by the command line).  If DoNode=0 is given as a command line option
  * then the mac parameter "a" (approximate expected number of successful
  * RTS arrivals per cycle) is varied as the simulation parameter.
- * 
+ *
  * For questions about this MAC protocol email "lentracy@gmail.com"
  */
 
@@ -67,7 +67,7 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("UanRcExample");
 
-Experiment::Experiment () 
+Experiment::Experiment ()
   : m_simMin (1),
     m_simMax (1),
     m_simStep (1),
@@ -81,8 +81,7 @@ Experiment::Experiment ()
     m_simTime (Seconds (5000)),
     m_gnuplotfile ("uan-rc-example.gpl"),
     m_bytesTotal (0)
-{ 
-}
+{}
 
 void
 Experiment::ReceivePacket (Ptr<Socket> socket)
@@ -104,13 +103,17 @@ Experiment::CreateMode (uint32_t kass,
   std::ostringstream buf;
   buf << name << " " << kass;
 
-  uint32_t rate = m_totalRate/(m_numRates+1)* (kass);
-  uint32_t bw = kass * m_totalRate / (m_numRates+1);
+  uint32_t rate = m_totalRate / (m_numRates + 1) * (kass);
+  uint32_t bw = kass * m_totalRate / (m_numRates + 1);
   uint32_t fcmode;
-  if(upperblock)
-    fcmode = (m_totalRate - bw)/2 + fc;
+  if (upperblock)
+    {
+      fcmode = (m_totalRate - bw) / 2 + fc;
+    }
   else
-    fcmode = (uint32_t)((-((double) m_totalRate ) + (double) bw)/2.0 + (double) fc);
+    {
+      fcmode = (uint32_t)((-((double) m_totalRate ) + (double) bw) / 2.0 + (double) fc);
+    }
 
 
   uint32_t phyrate = m_totalRate;
@@ -133,11 +136,11 @@ Experiment::CreateDualModes (uint32_t fc)
 {
 
 
-  for (uint32_t i=1; i < m_numRates+1; i++)
+  for (uint32_t i = 1; i < m_numRates + 1; i++)
     {
       m_controlModes.AppendMode (CreateMode (i, fc, false, "control "));
     }
-  for (uint32_t i=m_numRates; i > 0; i--)
+  for (uint32_t i = m_numRates; i > 0; i--)
     {
       m_dataModes.AppendMode (CreateMode (i, fc, true, "data "));
     }
@@ -149,13 +152,13 @@ Experiment::Run (uint32_t param)
 
   UanHelper uan;
 
-  m_bytesTotal=0;
+  m_bytesTotal = 0;
 
   uint32_t nNodes;
   uint32_t a;
-  if(m_doNode)
+  if (m_doNode)
     {
-      a=0;
+      a = 0;
       nNodes = param;
     }
   else
@@ -176,7 +179,7 @@ Experiment::Run (uint32_t param)
               "SIFS", TimeValue (m_sifs),
               "MaxPropDelay", TimeValue (pDelay),
               "FrameSize", UintegerValue (m_pktSize));
-  Ptr<UanChannel> chan = CreateObject<UanChannel>();
+  Ptr<UanChannel> chan = CreateObject<UanChannel> ();
 
   NodeContainer sink;
   sink.Create (1);
@@ -197,9 +200,9 @@ Experiment::Run (uint32_t param)
   Ptr<UniformRandomVariable> utheta = CreateObject<UniformRandomVariable> ();
   pos->Add (Vector (m_maxRange, m_maxRange, depth));
 
-  for (uint32_t i=0; i<nNodes; i++)
+  for (uint32_t i = 0; i < nNodes; i++)
     {
-      double theta = utheta->GetValue (0, 2.0*M_PI);
+      double theta = utheta->GetValue (0, 2.0 * M_PI);
       double r = urv->GetValue (0,m_maxRange);
 
       double x = m_maxRange + r*std::cos (theta);
@@ -277,15 +280,13 @@ main (int argc, char *argv[])
 
   exp.CreateDualModes (12000);
 
-  ;
-
   Gnuplot2dDataset ds;
-  for (uint32_t param=exp.m_simMin; param<=exp.m_simMax; param += exp.m_simStep)
+  for (uint32_t param = exp.m_simMin; param <= exp.m_simMax; param += exp.m_simStep)
     {
       uint32_t bytesRx = exp.Run (param);
       NS_LOG_DEBUG ("param=" << param << ":  Received " << bytesRx << " bytes at sink");
 
-      double util = bytesRx*8.0/(exp.m_simTime.GetSeconds ()*exp.m_totalRate);
+      double util = bytesRx * 8.0 / (exp.m_simTime.GetSeconds () * exp.m_totalRate);
 
       ds.Add (param, util);
 

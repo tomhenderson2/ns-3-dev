@@ -83,8 +83,7 @@ public:
 
 Ipv4ForwardingTest::Ipv4ForwardingTest ()
   : TestCase ("UDP socket implementation")
-{
-}
+{}
 
 void Ipv4ForwardingTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -177,7 +176,7 @@ Ipv4ForwardingTest::DoRun (void)
     ipv4->AddAddress (netdev_idx, ipv4Addr);
     ipv4->SetUp (netdev_idx);
     Ptr<Ipv4StaticRouting> ipv4StaticRouting = Ipv4RoutingHelper::GetRouting <Ipv4StaticRouting> (txNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
-    ipv4StaticRouting->SetDefaultRoute(Ipv4Address("10.1.0.1"), netdev_idx);
+    ipv4StaticRouting->SetDefaultRoute (Ipv4Address ("10.1.0.1"), netdev_idx);
   }
 
   // link the two nodes
@@ -209,7 +208,7 @@ Ipv4ForwardingTest::DoRun (void)
   m_receivedPacket = 0;
 
   Ptr<Ipv4> ipv4 = fwNode->GetObject<Ipv4> ();
-  ipv4->SetAttribute("IpForward", BooleanValue (false));
+  ipv4->SetAttribute ("IpForward", BooleanValue (false));
   SendData (txSocket, "10.0.0.2");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0, "IPv4 Forwarding off");
 
@@ -228,6 +227,7 @@ class Ipv4ForwardingTestSuite : public TestSuite
 {
 public:
   Ipv4ForwardingTestSuite ();
+
 private:
 };
 

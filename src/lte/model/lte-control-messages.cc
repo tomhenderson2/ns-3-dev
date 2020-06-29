@@ -31,13 +31,11 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("LteControlMessage");
 
 LteControlMessage::LteControlMessage (void)
-{
-}
+{}
 
 
 LteControlMessage::~LteControlMessage (void)
-{
-}
+{}
 
 
 void
@@ -64,9 +62,7 @@ DlDciLteControlMessage::DlDciLteControlMessage (void)
 
 
 DlDciLteControlMessage::~DlDciLteControlMessage (void)
-{
-
-}
+{}
 
 void
 DlDciLteControlMessage::SetDci (DlDciListElement_s dci)
@@ -93,9 +89,7 @@ UlDciLteControlMessage::UlDciLteControlMessage (void)
 
 
 UlDciLteControlMessage::~UlDciLteControlMessage (void)
-{
-
-}
+{}
 
 void
 UlDciLteControlMessage::SetDci (UlDciListElement_s dci)
@@ -122,9 +116,7 @@ DlCqiLteControlMessage::DlCqiLteControlMessage (void)
 
 
 DlCqiLteControlMessage::~DlCqiLteControlMessage (void)
-{
-
-}
+{}
 
 void
 DlCqiLteControlMessage::SetDlCqi (CqiListElement_s dlcqi)
@@ -152,9 +144,7 @@ BsrLteControlMessage::BsrLteControlMessage (void)
 
 
 BsrLteControlMessage::~BsrLteControlMessage (void)
-{
-
-}
+{}
 
 void
 BsrLteControlMessage::SetBsr (MacCeListElement_s bsr)
@@ -186,7 +176,7 @@ RachPreambleLteControlMessage::SetRapId (uint32_t rapId)
   m_rapId = rapId;
 }
 
-uint32_t 
+uint32_t
 RachPreambleLteControlMessage::GetRapId () const
 {
   return m_rapId;
@@ -208,7 +198,7 @@ RarLteControlMessage::SetRaRnti (uint16_t raRnti)
   m_raRnti = raRnti;
 }
 
-uint16_t 
+uint16_t
 RarLteControlMessage::GetRaRnti () const
 {
   return m_raRnti;
@@ -221,13 +211,13 @@ RarLteControlMessage::AddRar (Rar rar)
   m_rarList.push_back (rar);
 }
 
-std::list<RarLteControlMessage::Rar>::const_iterator 
+std::list<RarLteControlMessage::Rar>::const_iterator
 RarLteControlMessage::RarListBegin () const
 {
   return m_rarList.begin ();
 }
 
-std::list<RarLteControlMessage::Rar>::const_iterator 
+std::list<RarLteControlMessage::Rar>::const_iterator
 RarLteControlMessage::RarListEnd () const
 {
   return m_rarList.end ();
@@ -250,7 +240,7 @@ MibLteControlMessage::SetMib (LteRrcSap::MasterInformationBlock  mib)
   m_mib = mib;
 }
 
-LteRrcSap::MasterInformationBlock 
+LteRrcSap::MasterInformationBlock
 MibLteControlMessage::GetMib () const
 {
   return m_mib;
@@ -291,9 +281,7 @@ DlHarqFeedbackLteControlMessage::DlHarqFeedbackLteControlMessage (void)
 
 
 DlHarqFeedbackLteControlMessage::~DlHarqFeedbackLteControlMessage (void)
-{
-
-}
+{}
 
 void
 DlHarqFeedbackLteControlMessage::SetDlHarqFeedback (DlInfoListElement_s m)

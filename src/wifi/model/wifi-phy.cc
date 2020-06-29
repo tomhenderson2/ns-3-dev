@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/simulator.h"
@@ -835,76 +835,76 @@ WifiPhy::ConfigureDefaultsForStandard (WifiPhyStandard standard)
   NS_LOG_FUNCTION (this << standard);
   switch (standard)
     {
-    case WIFI_PHY_STANDARD_80211a:
-      SetChannelWidth (20);
-      SetFrequency (5180);
-      // Channel number should be aligned by SetFrequency () to 36
-      NS_ASSERT (GetChannelNumber () == 36);
-      break;
-    case WIFI_PHY_STANDARD_80211b:
-      SetChannelWidth (22);
-      SetFrequency (2412);
-      // Channel number should be aligned by SetFrequency () to 1
-      NS_ASSERT (GetChannelNumber () == 1);
-      break;
-    case WIFI_PHY_STANDARD_80211g:
-      SetChannelWidth (20);
-      SetFrequency (2412);
-      // Channel number should be aligned by SetFrequency () to 1
-      NS_ASSERT (GetChannelNumber () == 1);
-      break;
-    case WIFI_PHY_STANDARD_80211_10MHZ:
-      SetChannelWidth (10);
-      SetFrequency (5860);
-      // Channel number should be aligned by SetFrequency () to 172
-      NS_ASSERT (GetChannelNumber () == 172);
-      break;
-    case WIFI_PHY_STANDARD_80211_5MHZ:
-      SetChannelWidth (5);
-      SetFrequency (5860);
-      // Channel number should be aligned by SetFrequency () to 0
-      NS_ASSERT (GetChannelNumber () == 0);
-      break;
-    case WIFI_PHY_STANDARD_holland:
-      SetChannelWidth (20);
-      SetFrequency (5180);
-      // Channel number should be aligned by SetFrequency () to 36
-      NS_ASSERT (GetChannelNumber () == 36);
-      break;
-    case WIFI_PHY_STANDARD_80211n_2_4GHZ:
-      SetChannelWidth (20);
-      SetFrequency (2412);
-      // Channel number should be aligned by SetFrequency () to 1
-      NS_ASSERT (GetChannelNumber () == 1);
-      break;
-    case WIFI_PHY_STANDARD_80211n_5GHZ:
-      SetChannelWidth (20);
-      SetFrequency (5180);
-      // Channel number should be aligned by SetFrequency () to 36
-      NS_ASSERT (GetChannelNumber () == 36);
-      break;
-    case WIFI_PHY_STANDARD_80211ac:
-      SetChannelWidth (80);
-      SetFrequency (5210);
-      // Channel number should be aligned by SetFrequency () to 42
-      NS_ASSERT (GetChannelNumber () == 42);
-      break;
-    case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
-      SetChannelWidth (20);
-      SetFrequency (2412);
-      // Channel number should be aligned by SetFrequency () to 1
-      NS_ASSERT (GetChannelNumber () == 1);
-      break;
-    case WIFI_PHY_STANDARD_80211ax_5GHZ:
-      SetChannelWidth (80);
-      SetFrequency (5210);
-      // Channel number should be aligned by SetFrequency () to 42
-      NS_ASSERT (GetChannelNumber () == 42);
-      break;
-    case WIFI_PHY_STANDARD_UNSPECIFIED:
-    default:
-      NS_LOG_WARN ("Configuring unspecified standard; performing no action");
-      break;
+      case WIFI_PHY_STANDARD_80211a:
+        SetChannelWidth (20);
+        SetFrequency (5180);
+        // Channel number should be aligned by SetFrequency () to 36
+        NS_ASSERT (GetChannelNumber () == 36);
+        break;
+      case WIFI_PHY_STANDARD_80211b:
+        SetChannelWidth (22);
+        SetFrequency (2412);
+        // Channel number should be aligned by SetFrequency () to 1
+        NS_ASSERT (GetChannelNumber () == 1);
+        break;
+      case WIFI_PHY_STANDARD_80211g:
+        SetChannelWidth (20);
+        SetFrequency (2412);
+        // Channel number should be aligned by SetFrequency () to 1
+        NS_ASSERT (GetChannelNumber () == 1);
+        break;
+      case WIFI_PHY_STANDARD_80211_10MHZ:
+        SetChannelWidth (10);
+        SetFrequency (5860);
+        // Channel number should be aligned by SetFrequency () to 172
+        NS_ASSERT (GetChannelNumber () == 172);
+        break;
+      case WIFI_PHY_STANDARD_80211_5MHZ:
+        SetChannelWidth (5);
+        SetFrequency (5860);
+        // Channel number should be aligned by SetFrequency () to 0
+        NS_ASSERT (GetChannelNumber () == 0);
+        break;
+      case WIFI_PHY_STANDARD_holland:
+        SetChannelWidth (20);
+        SetFrequency (5180);
+        // Channel number should be aligned by SetFrequency () to 36
+        NS_ASSERT (GetChannelNumber () == 36);
+        break;
+      case WIFI_PHY_STANDARD_80211n_2_4GHZ:
+        SetChannelWidth (20);
+        SetFrequency (2412);
+        // Channel number should be aligned by SetFrequency () to 1
+        NS_ASSERT (GetChannelNumber () == 1);
+        break;
+      case WIFI_PHY_STANDARD_80211n_5GHZ:
+        SetChannelWidth (20);
+        SetFrequency (5180);
+        // Channel number should be aligned by SetFrequency () to 36
+        NS_ASSERT (GetChannelNumber () == 36);
+        break;
+      case WIFI_PHY_STANDARD_80211ac:
+        SetChannelWidth (80);
+        SetFrequency (5210);
+        // Channel number should be aligned by SetFrequency () to 42
+        NS_ASSERT (GetChannelNumber () == 42);
+        break;
+      case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
+        SetChannelWidth (20);
+        SetFrequency (2412);
+        // Channel number should be aligned by SetFrequency () to 1
+        NS_ASSERT (GetChannelNumber () == 1);
+        break;
+      case WIFI_PHY_STANDARD_80211ax_5GHZ:
+        SetChannelWidth (80);
+        SetFrequency (5210);
+        // Channel number should be aligned by SetFrequency () to 42
+        NS_ASSERT (GetChannelNumber () == 42);
+        break;
+      case WIFI_PHY_STANDARD_UNSPECIFIED:
+      default:
+        NS_LOG_WARN ("Configuring unspecified standard; performing no action");
+        break;
     }
 }
 
@@ -1269,39 +1269,39 @@ WifiPhy::ConfigureStandard (WifiPhyStandard standard)
     }
   switch (standard)
     {
-    case WIFI_PHY_STANDARD_80211a:
-      Configure80211a ();
-      break;
-    case WIFI_PHY_STANDARD_80211b:
-      Configure80211b ();
-      break;
-    case WIFI_PHY_STANDARD_80211g:
-      Configure80211g ();
-      break;
-    case WIFI_PHY_STANDARD_80211_10MHZ:
-      Configure80211_10Mhz ();
-      break;
-    case WIFI_PHY_STANDARD_80211_5MHZ:
-      Configure80211_5Mhz ();
-      break;
-    case WIFI_PHY_STANDARD_holland:
-      ConfigureHolland ();
-      break;
-    case WIFI_PHY_STANDARD_80211n_2_4GHZ:
-    case WIFI_PHY_STANDARD_80211n_5GHZ:
-      Configure80211n ();
-      break;
-    case WIFI_PHY_STANDARD_80211ac:
-      Configure80211ac ();
-      break;
-    case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
-    case WIFI_PHY_STANDARD_80211ax_5GHZ:
-      Configure80211ax ();
-      break;
-    case WIFI_PHY_STANDARD_UNSPECIFIED:
-    default:
-      NS_ASSERT (false);
-      break;
+      case WIFI_PHY_STANDARD_80211a:
+        Configure80211a ();
+        break;
+      case WIFI_PHY_STANDARD_80211b:
+        Configure80211b ();
+        break;
+      case WIFI_PHY_STANDARD_80211g:
+        Configure80211g ();
+        break;
+      case WIFI_PHY_STANDARD_80211_10MHZ:
+        Configure80211_10Mhz ();
+        break;
+      case WIFI_PHY_STANDARD_80211_5MHZ:
+        Configure80211_5Mhz ();
+        break;
+      case WIFI_PHY_STANDARD_holland:
+        ConfigureHolland ();
+        break;
+      case WIFI_PHY_STANDARD_80211n_2_4GHZ:
+      case WIFI_PHY_STANDARD_80211n_5GHZ:
+        Configure80211n ();
+        break;
+      case WIFI_PHY_STANDARD_80211ac:
+        Configure80211ac ();
+        break;
+      case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
+      case WIFI_PHY_STANDARD_80211ax_5GHZ:
+        Configure80211ax ();
+        break;
+      case WIFI_PHY_STANDARD_UNSPECIFIED:
+      default:
+        NS_ASSERT (false);
+        break;
     }
 }
 
@@ -1561,32 +1561,32 @@ WifiPhy::DoChannelSwitch (uint8_t nch)
   NS_ASSERT (!IsStateSwitching ());
   switch (m_state->GetState ())
     {
-    case WifiPhyState::RX:
-      NS_LOG_DEBUG ("drop packet because of channel switching while reception");
-      m_endPhyRxEvent.Cancel ();
-      m_endRxEvent.Cancel ();
-      m_endPreambleDetectionEvent.Cancel ();
-      goto switchChannel;
-      break;
-    case WifiPhyState::TX:
-      NS_LOG_DEBUG ("channel switching postponed until end of current transmission");
-      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetChannelNumber, this, nch);
-      break;
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::IDLE:
-      if (m_endPreambleDetectionEvent.IsRunning ())
-        {
-          m_endPreambleDetectionEvent.Cancel ();
-          m_endRxEvent.Cancel ();
-        }
-      goto switchChannel;
-      break;
-    case WifiPhyState::SLEEP:
-      NS_LOG_DEBUG ("channel switching ignored in sleep mode");
-      break;
-    default:
-      NS_ASSERT (false);
-      break;
+      case WifiPhyState::RX:
+        NS_LOG_DEBUG ("drop packet because of channel switching while reception");
+        m_endPhyRxEvent.Cancel ();
+        m_endRxEvent.Cancel ();
+        m_endPreambleDetectionEvent.Cancel ();
+        goto switchChannel;
+        break;
+      case WifiPhyState::TX:
+        NS_LOG_DEBUG ("channel switching postponed until end of current transmission");
+        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetChannelNumber, this, nch);
+        break;
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::IDLE:
+        if (m_endPreambleDetectionEvent.IsRunning ())
+          {
+            m_endPreambleDetectionEvent.Cancel ();
+            m_endRxEvent.Cancel ();
+          }
+        goto switchChannel;
+        break;
+      case WifiPhyState::SLEEP:
+        NS_LOG_DEBUG ("channel switching ignored in sleep mode");
+        break;
+      default:
+        NS_ASSERT (false);
+        break;
     }
 
   return false;
@@ -1621,32 +1621,32 @@ WifiPhy::DoFrequencySwitch (uint16_t frequency)
   NS_ASSERT (!IsStateSwitching ());
   switch (m_state->GetState ())
     {
-    case WifiPhyState::RX:
-      NS_LOG_DEBUG ("drop packet because of channel/frequency switching while reception");
-      m_endPhyRxEvent.Cancel ();
-      m_endRxEvent.Cancel ();
-      m_endPreambleDetectionEvent.Cancel ();
-      goto switchFrequency;
-      break;
-    case WifiPhyState::TX:
-      NS_LOG_DEBUG ("channel/frequency switching postponed until end of current transmission");
-      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetFrequency, this, frequency);
-      break;
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::IDLE:
-      if (m_endPreambleDetectionEvent.IsRunning ())
-        {
-          m_endPreambleDetectionEvent.Cancel ();
-          m_endRxEvent.Cancel ();
-        }
-      goto switchFrequency;
-      break;
-    case WifiPhyState::SLEEP:
-      NS_LOG_DEBUG ("frequency switching ignored in sleep mode");
-      break;
-    default:
-      NS_ASSERT (false);
-      break;
+      case WifiPhyState::RX:
+        NS_LOG_DEBUG ("drop packet because of channel/frequency switching while reception");
+        m_endPhyRxEvent.Cancel ();
+        m_endRxEvent.Cancel ();
+        m_endPreambleDetectionEvent.Cancel ();
+        goto switchFrequency;
+        break;
+      case WifiPhyState::TX:
+        NS_LOG_DEBUG ("channel/frequency switching postponed until end of current transmission");
+        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetFrequency, this, frequency);
+        break;
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::IDLE:
+        if (m_endPreambleDetectionEvent.IsRunning ())
+          {
+            m_endPreambleDetectionEvent.Cancel ();
+            m_endRxEvent.Cancel ();
+          }
+        goto switchFrequency;
+        break;
+      case WifiPhyState::SLEEP:
+        NS_LOG_DEBUG ("frequency switching ignored in sleep mode");
+        break;
+      default:
+        NS_ASSERT (false);
+        break;
     }
 
   return false;
@@ -1674,29 +1674,29 @@ WifiPhy::SetSleepMode (void)
   m_channelAccessRequested = false;
   switch (m_state->GetState ())
     {
-    case WifiPhyState::TX:
-      NS_LOG_DEBUG ("setting sleep mode postponed until end of current transmission");
-      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-      break;
-    case WifiPhyState::RX:
-      NS_LOG_DEBUG ("setting sleep mode postponed until end of current reception");
-      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-      break;
-    case WifiPhyState::SWITCHING:
-      NS_LOG_DEBUG ("setting sleep mode postponed until end of channel switching");
-      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-      break;
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::IDLE:
-      NS_LOG_DEBUG ("setting sleep mode");
-      m_state->SwitchToSleep ();
-      break;
-    case WifiPhyState::SLEEP:
-      NS_LOG_DEBUG ("already in sleep mode");
-      break;
-    default:
-      NS_ASSERT (false);
-      break;
+      case WifiPhyState::TX:
+        NS_LOG_DEBUG ("setting sleep mode postponed until end of current transmission");
+        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+        break;
+      case WifiPhyState::RX:
+        NS_LOG_DEBUG ("setting sleep mode postponed until end of current reception");
+        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+        break;
+      case WifiPhyState::SWITCHING:
+        NS_LOG_DEBUG ("setting sleep mode postponed until end of channel switching");
+        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+        break;
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::IDLE:
+        NS_LOG_DEBUG ("setting sleep mode");
+        m_state->SwitchToSleep ();
+        break;
+      case WifiPhyState::SLEEP:
+        NS_LOG_DEBUG ("already in sleep mode");
+        break;
+      default:
+        NS_ASSERT (false);
+        break;
     }
 }
 
@@ -1719,27 +1719,27 @@ WifiPhy::ResumeFromSleep (void)
   NS_LOG_FUNCTION (this);
   switch (m_state->GetState ())
     {
-    case WifiPhyState::TX:
-    case WifiPhyState::RX:
-    case WifiPhyState::IDLE:
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::SWITCHING:
-      {
-        NS_LOG_DEBUG ("not in sleep mode, there is nothing to resume");
-        break;
-      }
-    case WifiPhyState::SLEEP:
-      {
-        NS_LOG_DEBUG ("resuming from sleep mode");
-        Time delayUntilCcaEnd = m_interference.GetEnergyDuration (m_ccaEdThresholdW);
-        m_state->SwitchFromSleep (delayUntilCcaEnd);
-        break;
-      }
-    default:
-      {
-        NS_ASSERT (false);
-        break;
-      }
+      case WifiPhyState::TX:
+      case WifiPhyState::RX:
+      case WifiPhyState::IDLE:
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::SWITCHING:
+        {
+          NS_LOG_DEBUG ("not in sleep mode, there is nothing to resume");
+          break;
+        }
+      case WifiPhyState::SLEEP:
+        {
+          NS_LOG_DEBUG ("resuming from sleep mode");
+          Time delayUntilCcaEnd = m_interference.GetEnergyDuration (m_ccaEdThresholdW);
+          m_state->SwitchFromSleep (delayUntilCcaEnd);
+          break;
+        }
+      default:
+        {
+          NS_ASSERT (false);
+          break;
+        }
     }
 }
 
@@ -1749,28 +1749,28 @@ WifiPhy::ResumeFromOff (void)
   NS_LOG_FUNCTION (this);
   switch (m_state->GetState ())
     {
-    case WifiPhyState::TX:
-    case WifiPhyState::RX:
-    case WifiPhyState::IDLE:
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::SWITCHING:
-    case WifiPhyState::SLEEP:
-      {
-        NS_LOG_DEBUG ("not in off mode, there is nothing to resume");
-        break;
-      }
-    case WifiPhyState::OFF:
-      {
-        NS_LOG_DEBUG ("resuming from off mode");
-        Time delayUntilCcaEnd = m_interference.GetEnergyDuration (m_ccaEdThresholdW);
-        m_state->SwitchFromOff (delayUntilCcaEnd);
-        break;
-      }
-    default:
-      {
-        NS_ASSERT (false);
-        break;
-      }
+      case WifiPhyState::TX:
+      case WifiPhyState::RX:
+      case WifiPhyState::IDLE:
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::SWITCHING:
+      case WifiPhyState::SLEEP:
+        {
+          NS_LOG_DEBUG ("not in off mode, there is nothing to resume");
+          break;
+        }
+      case WifiPhyState::OFF:
+        {
+          NS_LOG_DEBUG ("resuming from off mode");
+          Time delayUntilCcaEnd = m_interference.GetEnergyDuration (m_ccaEdThresholdW);
+          m_state->SwitchFromOff (delayUntilCcaEnd);
+          break;
+        }
+      default:
+        {
+          NS_ASSERT (false);
+          break;
+        }
     }
 }
 
@@ -1832,18 +1832,18 @@ WifiPhy::GetPhyTrainingSymbolDuration (WifiTxVector txVector)
 
   switch (txVector.GetPreambleType ())
     {
-    case WIFI_PREAMBLE_HT_MF:
-      return MicroSeconds (4 + (4 * Ndltf) + (4 * Neltf));
-    case WIFI_PREAMBLE_HT_GF:
-      return MicroSeconds ((4 * Ndltf) + (4 * Neltf));
-    case WIFI_PREAMBLE_VHT_SU:
-    case WIFI_PREAMBLE_VHT_MU:
-      return MicroSeconds (4 + (4 * Ndltf));
-    case WIFI_PREAMBLE_HE_SU:
-    case WIFI_PREAMBLE_HE_MU:
-      return MicroSeconds (4 + (8 * Ndltf));
-    default:
-      return MicroSeconds (0);
+      case WIFI_PREAMBLE_HT_MF:
+        return MicroSeconds (4 + (4 * Ndltf) + (4 * Neltf));
+      case WIFI_PREAMBLE_HT_GF:
+        return MicroSeconds ((4 * Ndltf) + (4 * Neltf));
+      case WIFI_PREAMBLE_VHT_SU:
+      case WIFI_PREAMBLE_VHT_MU:
+        return MicroSeconds (4 + (4 * Ndltf));
+      case WIFI_PREAMBLE_HE_SU:
+      case WIFI_PREAMBLE_HE_MU:
+        return MicroSeconds (4 + (8 * Ndltf));
+      default:
+        return MicroSeconds (0);
     }
 }
 
@@ -1852,13 +1852,13 @@ WifiPhy::GetPhyHtSigHeaderDuration (WifiPreamble preamble)
 {
   switch (preamble)
     {
-    case WIFI_PREAMBLE_HT_MF:
-    case WIFI_PREAMBLE_HT_GF:
-      //HT-SIG
-      return MicroSeconds (8);
-    default:
-      //no HT-SIG for non HT
-      return MicroSeconds (0);
+      case WIFI_PREAMBLE_HT_MF:
+      case WIFI_PREAMBLE_HT_GF:
+        //HT-SIG
+        return MicroSeconds (8);
+      default:
+        //no HT-SIG for non HT
+        return MicroSeconds (0);
     }
 }
 
@@ -1867,15 +1867,15 @@ WifiPhy::GetPhySigA1Duration (WifiPreamble preamble)
 {
   switch (preamble)
     {
-    case WIFI_PREAMBLE_VHT_SU:
-    case WIFI_PREAMBLE_HE_SU:
-    case WIFI_PREAMBLE_VHT_MU:
-    case WIFI_PREAMBLE_HE_MU:
-      //VHT-SIG-A1 and HE-SIG-A1
-      return MicroSeconds (4);
-    default:
-      // no SIG-A1
-      return MicroSeconds (0);
+      case WIFI_PREAMBLE_VHT_SU:
+      case WIFI_PREAMBLE_HE_SU:
+      case WIFI_PREAMBLE_VHT_MU:
+      case WIFI_PREAMBLE_HE_MU:
+        //VHT-SIG-A1 and HE-SIG-A1
+        return MicroSeconds (4);
+      default:
+        // no SIG-A1
+        return MicroSeconds (0);
     }
 }
 
@@ -1884,15 +1884,15 @@ WifiPhy::GetPhySigA2Duration (WifiPreamble preamble)
 {
   switch (preamble)
     {
-    case WIFI_PREAMBLE_VHT_SU:
-    case WIFI_PREAMBLE_HE_SU:
-    case WIFI_PREAMBLE_VHT_MU:
-    case WIFI_PREAMBLE_HE_MU:
-      //VHT-SIG-A2 and HE-SIG-A2
-      return MicroSeconds (4);
-    default:
-      // no SIG-A2
-      return MicroSeconds (0);
+      case WIFI_PREAMBLE_VHT_SU:
+      case WIFI_PREAMBLE_HE_SU:
+      case WIFI_PREAMBLE_VHT_MU:
+      case WIFI_PREAMBLE_HE_MU:
+        //VHT-SIG-A2 and HE-SIG-A2
+        return MicroSeconds (4);
+      default:
+        // no SIG-A2
+        return MicroSeconds (0);
     }
 }
 
@@ -1901,12 +1901,12 @@ WifiPhy::GetPhySigBDuration (WifiPreamble preamble)
 {
   switch (preamble)
     {
-    case WIFI_PREAMBLE_VHT_MU:
-    case WIFI_PREAMBLE_HE_MU:
-      return MicroSeconds (4);
-    default:
-      // no SIG-B
-      return MicroSeconds (0);
+      case WIFI_PREAMBLE_VHT_MU:
+      case WIFI_PREAMBLE_HE_MU:
+        return MicroSeconds (4);
+      default:
+        // no SIG-B
+        return MicroSeconds (0);
     }
 }
 
@@ -1916,61 +1916,61 @@ WifiPhy::GetPhyHeaderMode (WifiTxVector txVector)
   WifiPreamble preamble = txVector.GetPreambleType ();
   switch (preamble)
     {
-    case WIFI_PREAMBLE_LONG:
-    case WIFI_PREAMBLE_SHORT:
-      {
-        switch (txVector.GetMode ().GetModulationClass ())
-          {
-            case WIFI_MOD_CLASS_OFDM:
-              {
-                switch (txVector.GetChannelWidth ())
-                  {
-                    case 5:
-                      return WifiPhy::GetOfdmRate1_5MbpsBW5MHz ();
-                    case 10:
-                      return WifiPhy::GetOfdmRate3MbpsBW10MHz ();
-                    case 20:
-                    default:
-                      //(Section 17.3.2 "PPDU frame format"; IEEE Std 802.11-2016)
-                      //actually this is only the first part of the PhyHeader,
-                      //because the last 16 bits of the PhyHeader are using the
-                      //same mode of the payload
-                      return WifiPhy::GetOfdmRate6Mbps ();
-                  }
-              }
-            case WIFI_MOD_CLASS_ERP_OFDM:
-              return WifiPhy::GetErpOfdmRate6Mbps ();
-            case WIFI_MOD_CLASS_DSSS:
-            case WIFI_MOD_CLASS_HR_DSSS:
-              {
-                if (preamble == WIFI_PREAMBLE_LONG || txVector.GetMode () == WifiPhy::GetDsssRate1Mbps ())
-                  {
-                    //(Section 16.2.3 "PPDU field definitions" and Section 16.2.2.2 "Long PPDU format"; IEEE Std 802.11-2016)
-                    return WifiPhy::GetDsssRate1Mbps ();
-                  }
-                else
-                  {
-                    //(Section 16.2.2.3 "Short PPDU format"; IEEE Std 802.11-2016)
-                    return WifiPhy::GetDsssRate2Mbps ();
-                  }
-              }
-            default:
-              NS_FATAL_ERROR ("unsupported modulation class");
-              return WifiMode ();
-          }
-      }
-    case WIFI_PREAMBLE_HT_MF:
-    case WIFI_PREAMBLE_HT_GF:
-    case WIFI_PREAMBLE_VHT_SU:
-    case WIFI_PREAMBLE_VHT_MU:
-    case WIFI_PREAMBLE_HE_SU:
-    case WIFI_PREAMBLE_HE_ER_SU:
-    case WIFI_PREAMBLE_HE_MU:
-    case WIFI_PREAMBLE_HE_TB:
-      return WifiPhy::GetOfdmRate6Mbps ();
-    default:
-      NS_FATAL_ERROR ("unsupported preamble type");
-      return WifiMode ();
+      case WIFI_PREAMBLE_LONG:
+      case WIFI_PREAMBLE_SHORT:
+        {
+          switch (txVector.GetMode ().GetModulationClass ())
+            {
+              case WIFI_MOD_CLASS_OFDM:
+                {
+                  switch (txVector.GetChannelWidth ())
+                    {
+                      case 5:
+                        return WifiPhy::GetOfdmRate1_5MbpsBW5MHz ();
+                      case 10:
+                        return WifiPhy::GetOfdmRate3MbpsBW10MHz ();
+                      case 20:
+                      default:
+                        //(Section 17.3.2 "PPDU frame format"; IEEE Std 802.11-2016)
+                        //actually this is only the first part of the PhyHeader,
+                        //because the last 16 bits of the PhyHeader are using the
+                        //same mode of the payload
+                        return WifiPhy::GetOfdmRate6Mbps ();
+                    }
+                }
+              case WIFI_MOD_CLASS_ERP_OFDM:
+                return WifiPhy::GetErpOfdmRate6Mbps ();
+              case WIFI_MOD_CLASS_DSSS:
+              case WIFI_MOD_CLASS_HR_DSSS:
+                {
+                  if (preamble == WIFI_PREAMBLE_LONG || txVector.GetMode () == WifiPhy::GetDsssRate1Mbps ())
+                    {
+                      //(Section 16.2.3 "PPDU field definitions" and Section 16.2.2.2 "Long PPDU format"; IEEE Std 802.11-2016)
+                      return WifiPhy::GetDsssRate1Mbps ();
+                    }
+                  else
+                    {
+                      //(Section 16.2.2.3 "Short PPDU format"; IEEE Std 802.11-2016)
+                      return WifiPhy::GetDsssRate2Mbps ();
+                    }
+                }
+              default:
+                NS_FATAL_ERROR ("unsupported modulation class");
+                return WifiMode ();
+            }
+        }
+      case WIFI_PREAMBLE_HT_MF:
+      case WIFI_PREAMBLE_HT_GF:
+      case WIFI_PREAMBLE_VHT_SU:
+      case WIFI_PREAMBLE_VHT_MU:
+      case WIFI_PREAMBLE_HE_SU:
+      case WIFI_PREAMBLE_HE_ER_SU:
+      case WIFI_PREAMBLE_HE_MU:
+      case WIFI_PREAMBLE_HE_TB:
+        return WifiPhy::GetOfdmRate6Mbps ();
+      default:
+        NS_FATAL_ERROR ("unsupported preamble type");
+        return WifiMode ();
     }
 }
 
@@ -1980,69 +1980,69 @@ WifiPhy::GetPhyHeaderDuration (WifiTxVector txVector)
   WifiPreamble preamble = txVector.GetPreambleType ();
   switch (txVector.GetPreambleType ())
     {
-    case WIFI_PREAMBLE_LONG:
-    case WIFI_PREAMBLE_SHORT:
-      {
-        switch (txVector.GetMode ().GetModulationClass ())
-          {
-          case WIFI_MOD_CLASS_OFDM:
+      case WIFI_PREAMBLE_LONG:
+      case WIFI_PREAMBLE_SHORT:
+        {
+          switch (txVector.GetMode ().GetModulationClass ())
             {
-              switch (txVector.GetChannelWidth ())
+              case WIFI_MOD_CLASS_OFDM:
                 {
-                case 20:
-                default:
-                  //(Section 17.3.3 "PHY preamble (SYNC))" and Figure 17-4 "OFDM training structure"; IEEE Std 802.11-2016)
-                  //also (Section 17.3.2.4 "Timing related parameters" Table 17-5 "Timing-related parameters"; IEEE Std 802.11-2016)
-                  //We return the duration of the SIGNAL field only, since the
-                  //SERVICE field (which strictly speaking belongs to the PHY
-                  //header, see Section 17.3.2 and Figure 17-1) is sent using the
-                  //payload mode.
-                  return MicroSeconds (4);
-                case 10:
-                  //(Section 17.3.2.4 "Timing related parameters" Table 17-5 "Timing-related parameters"; IEEE Std 802.11-2016)
-                  return MicroSeconds (8);
-                case 5:
-                  //(Section 17.3.2.4 "Timing related parameters" Table 17-5 "Timing-related parameters"; IEEE Std 802.11-2016)
-                  return MicroSeconds (16);
+                  switch (txVector.GetChannelWidth ())
+                    {
+                      case 20:
+                      default:
+                        //(Section 17.3.3 "PHY preamble (SYNC))" and Figure 17-4 "OFDM training structure"; IEEE Std 802.11-2016)
+                        //also (Section 17.3.2.4 "Timing related parameters" Table 17-5 "Timing-related parameters"; IEEE Std 802.11-2016)
+                        //We return the duration of the SIGNAL field only, since the
+                        //SERVICE field (which strictly speaking belongs to the PHY
+                        //header, see Section 17.3.2 and Figure 17-1) is sent using the
+                        //payload mode.
+                        return MicroSeconds (4);
+                      case 10:
+                        //(Section 17.3.2.4 "Timing related parameters" Table 17-5 "Timing-related parameters"; IEEE Std 802.11-2016)
+                        return MicroSeconds (8);
+                      case 5:
+                        //(Section 17.3.2.4 "Timing related parameters" Table 17-5 "Timing-related parameters"; IEEE Std 802.11-2016)
+                        return MicroSeconds (16);
+                    }
                 }
+              case WIFI_MOD_CLASS_ERP_OFDM:
+                return MicroSeconds (4);
+              case WIFI_MOD_CLASS_DSSS:
+              case WIFI_MOD_CLASS_HR_DSSS:
+                {
+                  if ((preamble == WIFI_PREAMBLE_SHORT) && (txVector.GetMode ().GetDataRate (22) > 1000000))
+                    {
+                      //(Section 16.2.2.3 "Short PPDU format" and Figure 16-2 "Short PPDU format"; IEEE Std 802.11-2016)
+                      return MicroSeconds (24);
+                    }
+                  else
+                    {
+                      //(Section 16.2.2.2 "Long PPDU format" and Figure 16-1 "Short PPDU format"; IEEE Std 802.11-2016)
+                      return MicroSeconds (48);
+                    }
+                }
+              default:
+                NS_FATAL_ERROR ("modulation class is not matching the preamble type");
+                return MicroSeconds (0);
             }
-          case WIFI_MOD_CLASS_ERP_OFDM:
-            return MicroSeconds (4);
-          case WIFI_MOD_CLASS_DSSS:
-          case WIFI_MOD_CLASS_HR_DSSS:
-            {
-              if ((preamble == WIFI_PREAMBLE_SHORT) && (txVector.GetMode ().GetDataRate (22) > 1000000))
-                {
-                  //(Section 16.2.2.3 "Short PPDU format" and Figure 16-2 "Short PPDU format"; IEEE Std 802.11-2016)
-                  return MicroSeconds (24);
-                }
-              else
-                {
-                  //(Section 16.2.2.2 "Long PPDU format" and Figure 16-1 "Short PPDU format"; IEEE Std 802.11-2016)
-                  return MicroSeconds (48);
-                }
-            }
-          default:
-            NS_FATAL_ERROR ("modulation class is not matching the preamble type");
-            return MicroSeconds (0);
-          }
-      }
-    case WIFI_PREAMBLE_HT_MF:
-    case WIFI_PREAMBLE_VHT_SU:
-    case WIFI_PREAMBLE_VHT_MU:
-      //L-SIG
-      return MicroSeconds (4);
-    case WIFI_PREAMBLE_HE_SU:
-    case WIFI_PREAMBLE_HE_ER_SU:
-    case WIFI_PREAMBLE_HE_MU:
-    case WIFI_PREAMBLE_HE_TB:
-      //LSIG + R-LSIG
-      return MicroSeconds (8);
-    case WIFI_PREAMBLE_HT_GF:
-      return MicroSeconds (0);
-    default:
-      NS_FATAL_ERROR ("unsupported preamble type");
-      return MicroSeconds (0);
+        }
+      case WIFI_PREAMBLE_HT_MF:
+      case WIFI_PREAMBLE_VHT_SU:
+      case WIFI_PREAMBLE_VHT_MU:
+        //L-SIG
+        return MicroSeconds (4);
+      case WIFI_PREAMBLE_HE_SU:
+      case WIFI_PREAMBLE_HE_ER_SU:
+      case WIFI_PREAMBLE_HE_MU:
+      case WIFI_PREAMBLE_HE_TB:
+        //LSIG + R-LSIG
+        return MicroSeconds (8);
+      case WIFI_PREAMBLE_HT_GF:
+        return MicroSeconds (0);
+      default:
+        NS_FATAL_ERROR ("unsupported preamble type");
+        return MicroSeconds (0);
     }
 }
 
@@ -2058,66 +2058,66 @@ WifiPhy::GetPhyPreambleDuration (WifiTxVector txVector)
   WifiPreamble preamble = txVector.GetPreambleType ();
   switch (txVector.GetPreambleType ())
     {
-    case WIFI_PREAMBLE_LONG:
-    case WIFI_PREAMBLE_SHORT:
-      {
-        switch (txVector.GetMode ().GetModulationClass ())
-          {
-            case WIFI_MOD_CLASS_OFDM:
-              {
-                switch (txVector.GetChannelWidth ())
-                  {
-                    case 20:
-                    default:
-                      //(Section 17.3.3 "PHY preamble (SYNC))" Figure 17-4 "OFDM training structure"
-                      //also Section 17.3.2.3 "Modulation-dependent parameters" Table 17-4 "Modulation-dependent parameters"; IEEE Std 802.11-2016)
-                      return MicroSeconds (16);
-                    case 10:
-                      //(Section 17.3.3 "PHY preamble (SYNC))" Figure 17-4 "OFDM training structure"
-                      //also Section 17.3.2.3 "Modulation-dependent parameters" Table 17-4 "Modulation-dependent parameters"; IEEE Std 802.11-2016)
-                      return MicroSeconds (32);
-                    case 5:
-                      //(Section 17.3.3 "PHY preamble (SYNC))" Figure 17-4 "OFDM training structure"
-                      //also Section 17.3.2.3 "Modulation-dependent parameters" Table 17-4 "Modulation-dependent parameters"; IEEE Std 802.11-2016)
-                      return MicroSeconds (64);
-                  }
-              }
-            case WIFI_MOD_CLASS_ERP_OFDM:
-              return MicroSeconds (16);
-            case WIFI_MOD_CLASS_DSSS:
-            case WIFI_MOD_CLASS_HR_DSSS:
-              {
-                if ((preamble == WIFI_PREAMBLE_SHORT) && (txVector.GetMode ().GetDataRate (22) > 1000000))
-                  {
-                    //(Section 17.2.2.3 "Short PPDU format)" Figure 17-2 "Short PPDU format"; IEEE Std 802.11-2012)
-                    return MicroSeconds (72);
-                  }
-                else
-                  {
-                    //(Section 17.2.2.2 "Long PPDU format)" Figure 17-1 "Long PPDU format"; IEEE Std 802.11-2012)
-                    return MicroSeconds (144);
-                  }
-              }
-            default:
-              NS_FATAL_ERROR ("modulation class is not matching the preamble type");
-              return MicroSeconds (0);
-          }
-      }
-    case WIFI_PREAMBLE_HT_MF:
-    case WIFI_PREAMBLE_VHT_SU:
-    case WIFI_PREAMBLE_VHT_MU:
-    case WIFI_PREAMBLE_HE_SU:
-    case WIFI_PREAMBLE_HE_ER_SU:
-    case WIFI_PREAMBLE_HE_MU:
-    case WIFI_PREAMBLE_HE_TB:
-      //L-STF + L-LTF
-      return MicroSeconds (16);
-    case WIFI_PREAMBLE_HT_GF:
-      //HT-GF-STF + HT-LTF1
-      return MicroSeconds (16);
-    default:
-      NS_FATAL_ERROR ("unsupported preamble type");
-      return MicroSeconds (0);
+      case WIFI_PREAMBLE_LONG:
+      case WIFI_PREAMBLE_SHORT:
+        {
+          switch (txVector.GetMode ().GetModulationClass ())
+            {
+              case WIFI_MOD_CLASS_OFDM:
+                {
+                  switch (txVector.GetChannelWidth ())
+                    {
+                      case 20:
+                      default:
+                        //(Section 17.3.3 "PHY preamble (SYNC))" Figure 17-4 "OFDM training structure"
+                        //also Section 17.3.2.3 "Modulation-dependent parameters" Table 17-4 "Modulation-dependent parameters"; IEEE Std 802.11-2016)
+                        return MicroSeconds (16);
+                      case 10:
+                        //(Section 17.3.3 "PHY preamble (SYNC))" Figure 17-4 "OFDM training structure"
+                        //also Section 17.3.2.3 "Modulation-dependent parameters" Table 17-4 "Modulation-dependent parameters"; IEEE Std 802.11-2016)
+                        return MicroSeconds (32);
+                      case 5:
+                        //(Section 17.3.3 "PHY preamble (SYNC))" Figure 17-4 "OFDM training structure"
+                        //also Section 17.3.2.3 "Modulation-dependent parameters" Table 17-4 "Modulation-dependent parameters"; IEEE Std 802.11-2016)
+                        return MicroSeconds (64);
+                    }
+                }
+              case WIFI_MOD_CLASS_ERP_OFDM:
+                return MicroSeconds (16);
+              case WIFI_MOD_CLASS_DSSS:
+              case WIFI_MOD_CLASS_HR_DSSS:
+                {
+                  if ((preamble == WIFI_PREAMBLE_SHORT) && (txVector.GetMode ().GetDataRate (22) > 1000000))
+                    {
+                      //(Section 17.2.2.3 "Short PPDU format)" Figure 17-2 "Short PPDU format"; IEEE Std 802.11-2012)
+                      return MicroSeconds (72);
+                    }
+                  else
+                    {
+                      //(Section 17.2.2.2 "Long PPDU format)" Figure 17-1 "Long PPDU format"; IEEE Std 802.11-2012)
+                      return MicroSeconds (144);
+                    }
+                }
+              default:
+                NS_FATAL_ERROR ("modulation class is not matching the preamble type");
+                return MicroSeconds (0);
+            }
+        }
+      case WIFI_PREAMBLE_HT_MF:
+      case WIFI_PREAMBLE_VHT_SU:
+      case WIFI_PREAMBLE_VHT_MU:
+      case WIFI_PREAMBLE_HE_SU:
+      case WIFI_PREAMBLE_HE_ER_SU:
+      case WIFI_PREAMBLE_HE_MU:
+      case WIFI_PREAMBLE_HE_TB:
+        //L-STF + L-LTF
+        return MicroSeconds (16);
+      case WIFI_PREAMBLE_HT_GF:
+        //HT-GF-STF + HT-LTF1
+        return MicroSeconds (16);
+      default:
+        NS_FATAL_ERROR ("unsupported preamble type");
+        return MicroSeconds (0);
     }
 }
 
@@ -2259,47 +2259,47 @@ WifiPhy::GetPayloadDuration (uint32_t size, WifiTxVector txVector, uint16_t freq
   Time symbolDuration = Seconds (0);
   switch (payloadMode.GetModulationClass ())
     {
-    case WIFI_MOD_CLASS_OFDM:
-    case WIFI_MOD_CLASS_ERP_OFDM:
-      {
-        //(Section 18.3.2.4 "Timing related parameters" Table 18-5 "Timing-related parameters"; IEEE Std 802.11-2012
-        //corresponds to T_{SYM} in the table)
-        switch (txVector.GetChannelWidth ())
-          {
-          case 20:
-          default:
-            symbolDuration = MicroSeconds (4);
-            break;
-          case 10:
-            symbolDuration = MicroSeconds (8);
-            break;
-          case 5:
-            symbolDuration = MicroSeconds (16);
-            break;
-          }
+      case WIFI_MOD_CLASS_OFDM:
+      case WIFI_MOD_CLASS_ERP_OFDM:
+        {
+          //(Section 18.3.2.4 "Timing related parameters" Table 18-5 "Timing-related parameters"; IEEE Std 802.11-2012
+          //corresponds to T_{SYM} in the table)
+          switch (txVector.GetChannelWidth ())
+            {
+              case 20:
+              default:
+                symbolDuration = MicroSeconds (4);
+                break;
+              case 10:
+                symbolDuration = MicroSeconds (8);
+                break;
+              case 5:
+                symbolDuration = MicroSeconds (16);
+                break;
+            }
+          break;
+        }
+      case WIFI_MOD_CLASS_HT:
+      case WIFI_MOD_CLASS_VHT:
+        {
+          //if short GI data rate is used then symbol duration is 3.6us else symbol duration is 4us
+          //In the future has to create a station manager that only uses these data rates if sender and receiver support GI
+          uint16_t gi = txVector.GetGuardInterval ();
+          NS_ASSERT (gi == 400 || gi == 800);
+          symbolDuration = NanoSeconds (3200 + gi);
+        }
         break;
-      }
-    case WIFI_MOD_CLASS_HT:
-    case WIFI_MOD_CLASS_VHT:
-      {
-        //if short GI data rate is used then symbol duration is 3.6us else symbol duration is 4us
-        //In the future has to create a station manager that only uses these data rates if sender and receiver support GI
-        uint16_t gi = txVector.GetGuardInterval ();
-        NS_ASSERT (gi == 400 || gi == 800);
-        symbolDuration = NanoSeconds (3200 + gi);
-      }
-      break;
-    case WIFI_MOD_CLASS_HE:
-      {
-        //if short GI data rate is used then symbol duration is 3.6us else symbol duration is 4us
-        //In the future has to create a station manager that only uses these data rates if sender and receiver support GI
-        uint16_t gi = txVector.GetGuardInterval ();
-        NS_ASSERT (gi == 800 || gi == 1600 || gi == 3200);
-        symbolDuration = NanoSeconds (12800 + gi);
-      }
-      break;
-    default:
-      break;
+      case WIFI_MOD_CLASS_HE:
+        {
+          //if short GI data rate is used then symbol duration is 3.6us else symbol duration is 4us
+          //In the future has to create a station manager that only uses these data rates if sender and receiver support GI
+          uint16_t gi = txVector.GetGuardInterval ();
+          NS_ASSERT (gi == 800 || gi == 1600 || gi == 3200);
+          symbolDuration = NanoSeconds (12800 + gi);
+        }
+        break;
+      default:
+        break;
     }
 
   double numDataBitsPerSymbol = payloadMode.GetDataRate (txVector) * symbolDuration.GetNanoSeconds () / 1e9;
@@ -2352,50 +2352,50 @@ WifiPhy::GetPayloadDuration (uint32_t size, WifiTxVector txVector, uint16_t freq
 
   switch (payloadMode.GetModulationClass ())
     {
-    case WIFI_MOD_CLASS_OFDM:
-    case WIFI_MOD_CLASS_ERP_OFDM:
-      {
-        //Add signal extension for ERP PHY
-        if (payloadMode.GetModulationClass () == WIFI_MOD_CLASS_ERP_OFDM)
-          {
-            return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ())) + MicroSeconds (6);
-          }
-        else
-          {
-            return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
-          }
-      }
-    case WIFI_MOD_CLASS_HT:
-    case WIFI_MOD_CLASS_VHT:
-      {
-        if (payloadMode.GetModulationClass () == WIFI_MOD_CLASS_HT && Is2_4Ghz (frequency)
-            && (mpdutype == NORMAL_MPDU || mpdutype == SINGLE_MPDU || mpdutype == LAST_MPDU_IN_AGGREGATE)) //at 2.4 GHz
-          {
-            return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ())) + MicroSeconds (6);
-          }
-        else //at 5 GHz
-          {
-            return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
-          }
-      }
-    case WIFI_MOD_CLASS_HE:
-      {
-        if (Is2_4Ghz (frequency)
-            && ((mpdutype == NORMAL_MPDU || mpdutype == SINGLE_MPDU || mpdutype == LAST_MPDU_IN_AGGREGATE))) //at 2.4 GHz
-          {
-            return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ())) + MicroSeconds (6);
-          }
-        else //at 5 GHz
-          {
-            return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
-          }
-      }
-    case WIFI_MOD_CLASS_DSSS:
-    case WIFI_MOD_CLASS_HR_DSSS:
-      return MicroSeconds (lrint (ceil ((size * 8.0) / (payloadMode.GetDataRate (22) / 1.0e6))));
-    default:
-      NS_FATAL_ERROR ("unsupported modulation class");
-      return MicroSeconds (0);
+      case WIFI_MOD_CLASS_OFDM:
+      case WIFI_MOD_CLASS_ERP_OFDM:
+        {
+          //Add signal extension for ERP PHY
+          if (payloadMode.GetModulationClass () == WIFI_MOD_CLASS_ERP_OFDM)
+            {
+              return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ())) + MicroSeconds (6);
+            }
+          else
+            {
+              return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
+            }
+        }
+      case WIFI_MOD_CLASS_HT:
+      case WIFI_MOD_CLASS_VHT:
+        {
+          if (payloadMode.GetModulationClass () == WIFI_MOD_CLASS_HT && Is2_4Ghz (frequency)
+              && (mpdutype == NORMAL_MPDU || mpdutype == SINGLE_MPDU || mpdutype == LAST_MPDU_IN_AGGREGATE)) //at 2.4 GHz
+            {
+              return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ())) + MicroSeconds (6);
+            }
+          else //at 5 GHz
+            {
+              return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
+            }
+        }
+      case WIFI_MOD_CLASS_HE:
+        {
+          if (Is2_4Ghz (frequency)
+              && ((mpdutype == NORMAL_MPDU || mpdutype == SINGLE_MPDU || mpdutype == LAST_MPDU_IN_AGGREGATE))) //at 2.4 GHz
+            {
+              return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ())) + MicroSeconds (6);
+            }
+          else //at 5 GHz
+            {
+              return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
+            }
+        }
+      case WIFI_MOD_CLASS_DSSS:
+      case WIFI_MOD_CLASS_HR_DSSS:
+        return MicroSeconds (lrint (ceil ((size * 8.0) / (payloadMode.GetDataRate (22) / 1.0e6))));
+      default:
+        NS_FATAL_ERROR ("unsupported modulation class");
+        return MicroSeconds (0);
     }
 }
 
@@ -2487,8 +2487,8 @@ WifiPhy::NotifyMonitorSniffRx (Ptr<const WifiPsdu> psdu, uint16_t channelFreqMhz
       aMpdu.mpduRefNumber = ++m_rxMpduReferenceNumber;
       size_t nMpdus = psdu->GetNMpdus ();
       NS_ASSERT_MSG (statusPerMpdu.size () == nMpdus, "Should have one reception status per MPDU");
-      aMpdu.type = (psdu->IsSingle ()) ? SINGLE_MPDU: FIRST_MPDU_IN_AGGREGATE;
-      for (size_t i = 0; i < nMpdus;)
+      aMpdu.type = (psdu->IsSingle ()) ? SINGLE_MPDU : FIRST_MPDU_IN_AGGREGATE;
+      for (size_t i = 0; i < nMpdus; )
         {
           if (statusPerMpdu.at (i)) //packet received without error, hand over to sniffer
             {
@@ -2516,8 +2516,8 @@ WifiPhy::NotifyMonitorSniffTx (Ptr<const WifiPsdu> psdu, uint16_t channelFreqMhz
       NS_ASSERT_MSG (txVector.IsAggregation (), "TxVector with aggregate flag expected here according to PSDU");
       aMpdu.mpduRefNumber = ++m_rxMpduReferenceNumber;
       size_t nMpdus = psdu->GetNMpdus ();
-      aMpdu.type = (psdu->IsSingle ()) ? SINGLE_MPDU: FIRST_MPDU_IN_AGGREGATE;
-      for (size_t i = 0; i < nMpdus;)
+      aMpdu.type = (psdu->IsSingle ()) ? SINGLE_MPDU : FIRST_MPDU_IN_AGGREGATE;
+      for (size_t i = 0; i < nMpdus; )
         {
           m_phyMonitorSniffTxTrace (psdu->GetAmpduSubframe (i), channelFreqMhz, txVector, aMpdu);
           ++i;
@@ -2737,98 +2737,98 @@ WifiPhy::StartReceivePreamble (Ptr<WifiPpdu> ppdu, double rxPowerW)
 
   switch (m_state->GetState ())
     {
-    case WifiPhyState::SWITCHING:
-      NS_LOG_DEBUG ("drop packet because of channel switching");
-      NotifyRxDrop (psdu, CHANNEL_SWITCHING);
-      /*
-       * Packets received on the upcoming channel are added to the event list
-       * during the switching state. This way the medium can be correctly sensed
-       * when the device listens to the channel for the first time after the
-       * switching e.g. after channel switching, the channel may be sensed as
-       * busy due to other devices' transmissions started before the end of
-       * the switching.
-       */
-      if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
-        {
-          //that packet will be noise _after_ the completion of the channel switching.
-          MaybeCcaBusyDuration ();
-        }
-      break;
-    case WifiPhyState::RX:
-      NS_ASSERT (m_currentEvent != 0);
-      if (m_frameCaptureModel != 0
-          && m_frameCaptureModel->IsInCaptureWindow (m_timeLastPreambleDetected)
-          && m_frameCaptureModel->CaptureNewFrame (m_currentEvent, event))
-        {
-          AbortCurrentReception (FRAME_CAPTURE_PACKET_SWITCH);
-          NS_LOG_DEBUG ("Switch to new packet");
-          StartRx (event, rxPowerW);
-        }
-      else
-        {
-          NS_LOG_DEBUG ("Drop packet because already in Rx (power=" <<
-                        rxPowerW << "W)");
-          NotifyRxDrop (psdu, RXING);
-          if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
-            {
-              //that packet will be noise _after_ the reception of the currently-received packet.
-              MaybeCcaBusyDuration ();
-            }
-        }
-      break;
-    case WifiPhyState::TX:
-      NS_LOG_DEBUG ("Drop packet because already in Tx (power=" <<
-                    rxPowerW << "W)");
-      NotifyRxDrop (psdu, TXING);
-      if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
-        {
-          //that packet will be noise _after_ the transmission of the currently-transmitted packet.
-          MaybeCcaBusyDuration ();
-        }
-      break;
-    case WifiPhyState::CCA_BUSY:
-      if (m_currentEvent != 0)
-        {
-          if (m_frameCaptureModel != 0
-              && m_frameCaptureModel->IsInCaptureWindow (m_timeLastPreambleDetected)
-              && m_frameCaptureModel->CaptureNewFrame (m_currentEvent, event))
-            {
-              AbortCurrentReception (FRAME_CAPTURE_PACKET_SWITCH);
-              NS_LOG_DEBUG ("Switch to new packet");
-              StartRx (event, rxPowerW);
-            }
-          else
-            {
-              NS_LOG_DEBUG ("Drop packet because already in Rx (power=" <<
-                            rxPowerW << "W)");
-              NotifyRxDrop (psdu, RXING);
-              if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
-                {
-                  //that packet will be noise _after_ the reception of the currently-received packet.
-                  MaybeCcaBusyDuration ();
-                }
-            }
-        }
-      else
-        {
-          StartRx (event, rxPowerW);
-        }
-      break;
-    case WifiPhyState::IDLE:
-      StartRx (event, rxPowerW);
-      break;
-    case WifiPhyState::SLEEP:
-      NS_LOG_DEBUG ("Drop packet because in sleep mode");
-      NotifyRxDrop (psdu, SLEEPING);
-      if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
-        {
-          //that packet will be noise _after_ the sleep period.
-          MaybeCcaBusyDuration ();
-        }
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid WifiPhy state.");
-      break;
+      case WifiPhyState::SWITCHING:
+        NS_LOG_DEBUG ("drop packet because of channel switching");
+        NotifyRxDrop (psdu, CHANNEL_SWITCHING);
+        /*
+         * Packets received on the upcoming channel are added to the event list
+         * during the switching state. This way the medium can be correctly sensed
+         * when the device listens to the channel for the first time after the
+         * switching e.g. after channel switching, the channel may be sensed as
+         * busy due to other devices' transmissions started before the end of
+         * the switching.
+         */
+        if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
+          {
+            //that packet will be noise _after_ the completion of the channel switching.
+            MaybeCcaBusyDuration ();
+          }
+        break;
+      case WifiPhyState::RX:
+        NS_ASSERT (m_currentEvent != 0);
+        if (m_frameCaptureModel != 0
+            && m_frameCaptureModel->IsInCaptureWindow (m_timeLastPreambleDetected)
+            && m_frameCaptureModel->CaptureNewFrame (m_currentEvent, event))
+          {
+            AbortCurrentReception (FRAME_CAPTURE_PACKET_SWITCH);
+            NS_LOG_DEBUG ("Switch to new packet");
+            StartRx (event, rxPowerW);
+          }
+        else
+          {
+            NS_LOG_DEBUG ("Drop packet because already in Rx (power=" <<
+                          rxPowerW << "W)");
+            NotifyRxDrop (psdu, RXING);
+            if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
+              {
+                //that packet will be noise _after_ the reception of the currently-received packet.
+                MaybeCcaBusyDuration ();
+              }
+          }
+        break;
+      case WifiPhyState::TX:
+        NS_LOG_DEBUG ("Drop packet because already in Tx (power=" <<
+                      rxPowerW << "W)");
+        NotifyRxDrop (psdu, TXING);
+        if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
+          {
+            //that packet will be noise _after_ the transmission of the currently-transmitted packet.
+            MaybeCcaBusyDuration ();
+          }
+        break;
+      case WifiPhyState::CCA_BUSY:
+        if (m_currentEvent != 0)
+          {
+            if (m_frameCaptureModel != 0
+                && m_frameCaptureModel->IsInCaptureWindow (m_timeLastPreambleDetected)
+                && m_frameCaptureModel->CaptureNewFrame (m_currentEvent, event))
+              {
+                AbortCurrentReception (FRAME_CAPTURE_PACKET_SWITCH);
+                NS_LOG_DEBUG ("Switch to new packet");
+                StartRx (event, rxPowerW);
+              }
+            else
+              {
+                NS_LOG_DEBUG ("Drop packet because already in Rx (power=" <<
+                              rxPowerW << "W)");
+                NotifyRxDrop (psdu, RXING);
+                if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
+                  {
+                    //that packet will be noise _after_ the reception of the currently-received packet.
+                    MaybeCcaBusyDuration ();
+                  }
+              }
+          }
+        else
+          {
+            StartRx (event, rxPowerW);
+          }
+        break;
+      case WifiPhyState::IDLE:
+        StartRx (event, rxPowerW);
+        break;
+      case WifiPhyState::SLEEP:
+        NS_LOG_DEBUG ("Drop packet because in sleep mode");
+        NotifyRxDrop (psdu, SLEEPING);
+        if (endRx > (Simulator::Now () + m_state->GetDelayUntilIdle ()))
+          {
+            //that packet will be noise _after_ the sleep period.
+            MaybeCcaBusyDuration ();
+          }
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid WifiPhy state.");
+        break;
     }
 }
 
@@ -3003,8 +3003,8 @@ WifiPhy::GetReceptionStatus (Ptr<const WifiPsdu> psdu, Ptr<Event> event, Time re
   SignalNoiseDbm signalNoise;
   signalNoise.signal = WToDbm (event->GetRxPowerW ());
   signalNoise.noise = WToDbm (event->GetRxPowerW () / snrPer.snr);
-  if (m_random->GetValue () > snrPer.per &&
-      !(m_postReceptionErrorModel && m_postReceptionErrorModel->IsCorrupt (psdu->GetPacket ()->Copy ())))
+  if (m_random->GetValue () > snrPer.per
+      && !(m_postReceptionErrorModel && m_postReceptionErrorModel->IsCorrupt (psdu->GetPacket ()->Copy ())))
     {
       NS_LOG_DEBUG ("Reception succeeded: " << psdu);
       return std::make_pair (true, signalNoise);

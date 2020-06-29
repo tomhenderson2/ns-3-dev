@@ -45,28 +45,32 @@ RawTextConfigSave::~RawTextConfigSave ()
   delete m_os;
   m_os = 0;
 }
-void 
+void
 RawTextConfigSave::SetFilename (std::string filename)
 {
   NS_LOG_FUNCTION (this << filename);
   m_os = new std::ofstream ();
   m_os->open (filename.c_str (), std::ios::out);
 }
-void 
+void
 RawTextConfigSave::Default (void)
 {
   NS_LOG_FUNCTION (this);
   class RawTextDefaultIterator : public AttributeDefaultIterator
   {
-public:
-    RawTextDefaultIterator (std::ostream *os) {
+  public:
+    RawTextDefaultIterator (std::ostream *os)
+    {
       m_os = os;
     }
-private:
-    virtual void StartVisitTypeId (std::string name) {
+
+  private:
+    virtual void StartVisitTypeId (std::string name)
+    {
       m_typeId = name;
     }
-    virtual void DoVisitAttribute (std::string name, std::string defaultValue) {
+    virtual void DoVisitAttribute (std::string name, std::string defaultValue)
+    {
       NS_LOG_DEBUG ("Saving " << m_typeId << "::" << name);
       *m_os << "default " << m_typeId << "::" << name << " \"" << defaultValue << "\"" << std::endl;
     }
@@ -77,7 +81,7 @@ private:
   RawTextDefaultIterator iterator = RawTextDefaultIterator (m_os);
   iterator.Iterate ();
 }
-void 
+void
 RawTextConfigSave::Global (void)
 {
   NS_LOG_FUNCTION (this);
@@ -89,17 +93,19 @@ RawTextConfigSave::Global (void)
       *m_os << "global " << (*i)->GetName () << " \"" << value.Get () << "\"" << std::endl;
     }
 }
-void 
+void
 RawTextConfigSave::Attributes (void)
 {
   NS_LOG_FUNCTION (this);
   class RawTextAttributeIterator : public AttributeIterator
   {
-public:
+  public:
     RawTextAttributeIterator (std::ostream *os)
       : m_os (os) {}
-private:
-    virtual void DoVisitAttribute (Ptr<Object> object, std::string name) {
+
+  private:
+    virtual void DoVisitAttribute (Ptr<Object> object, std::string name)
+    {
       StringValue str;
       object->GetAttribute (name, str);
       NS_LOG_DEBUG ("Saving " << GetCurrentPath ());
@@ -127,7 +133,7 @@ RawTextConfigLoad::~RawTextConfigLoad ()
       m_is = 0;
     }
 }
-void 
+void
 RawTextConfigLoad::SetFilename (std::string filename)
 {
   NS_LOG_FUNCTION (this << filename);
@@ -141,10 +147,10 @@ RawTextConfigLoad::Strip (std::string value)
   std::string::size_type end = value.find ("\"", 1);
   NS_ASSERT (start == 0);
   NS_ASSERT (end == value.size () - 1);
-  return value.substr (start+1, end-start-1);
+  return value.substr (start + 1, end - start - 1);
 }
 
-void 
+void
 RawTextConfigLoad::Default (void)
 {
   NS_LOG_FUNCTION (this);
@@ -163,7 +169,7 @@ RawTextConfigLoad::Default (void)
       *m_is >> type >> name >> value;
     }
 }
-void 
+void
 RawTextConfigLoad::Global (void)
 {
   NS_LOG_FUNCTION (this);
@@ -182,7 +188,7 @@ RawTextConfigLoad::Global (void)
       *m_is >> type >> name >> value;
     }
 }
-void 
+void
 RawTextConfigLoad::Attributes (void)
 {
   NS_LOG_FUNCTION (this);

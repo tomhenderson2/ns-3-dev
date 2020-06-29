@@ -95,13 +95,13 @@ TypeId LteEnbNetDevice::GetTypeId (void)
     .AddAttribute ("UlBandwidth",
                    "Uplink Transmission Bandwidth Configuration in number of Resource Blocks",
                    UintegerValue (25),
-                   MakeUintegerAccessor (&LteEnbNetDevice::SetUlBandwidth, 
+                   MakeUintegerAccessor (&LteEnbNetDevice::SetUlBandwidth,
                                          &LteEnbNetDevice::GetUlBandwidth),
                    MakeUintegerChecker<uint8_t> ())
     .AddAttribute ("DlBandwidth",
                    "Downlink Transmission Bandwidth Configuration in number of Resource Blocks",
                    UintegerValue (25),
-                   MakeUintegerAccessor (&LteEnbNetDevice::SetDlBandwidth, 
+                   MakeUintegerAccessor (&LteEnbNetDevice::SetDlBandwidth,
                                          &LteEnbNetDevice::GetDlBandwidth),
                    MakeUintegerChecker<uint8_t> ())
     .AddAttribute ("CellId",
@@ -143,7 +143,7 @@ LteEnbNetDevice::LteEnbNetDevice ()
   : m_isConstructed (false),
     m_isConfigured (false),
     m_anr (0),
-    m_componentCarrierManager(0)
+    m_componentCarrierManager (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -169,7 +169,7 @@ LteEnbNetDevice::DoDispose ()
       m_anr->Dispose ();
       m_anr = 0;
     }
-  m_componentCarrierManager->Dispose();
+  m_componentCarrierManager->Dispose ();
   m_componentCarrierManager = 0;
   // ComponentCarrierEnb::DoDispose() will call DoDispose
   // of its PHY, MAC, FFR and scheduler instance
@@ -178,7 +178,7 @@ LteEnbNetDevice::DoDispose ()
       m_ccMap.at (i)->Dispose ();
       m_ccMap.at (i) = 0;
     }
-   
+
   LteNetDevice::DoDispose ();
 }
 
@@ -203,7 +203,7 @@ LteEnbNetDevice::GetMac (uint8_t index) const
 }
 
 Ptr<LteEnbPhy>
-LteEnbNetDevice::GetPhy(uint8_t index) const
+LteEnbNetDevice::GetPhy (uint8_t index) const
 {
   return DynamicCast<ComponentCarrierEnb> (m_ccMap.at (index))->GetPhy ();
 }
@@ -217,7 +217,7 @@ LteEnbNetDevice::GetRrc () const
 Ptr<LteEnbComponentCarrierManager>
 LteEnbNetDevice::GetComponentCarrierManager () const
 {
-  return  m_componentCarrierManager;
+  return m_componentCarrierManager;
 }
 
 uint16_t
@@ -229,7 +229,7 @@ LteEnbNetDevice::GetCellId () const
 bool
 LteEnbNetDevice::HasCellId (uint16_t cellId) const
 {
-  for (auto &it: m_ccMap)
+  for (auto &it : m_ccMap)
     {
       if (it.second->GetCellId () == cellId)
         {
@@ -245,24 +245,24 @@ LteEnbNetDevice::GetUlBandwidth () const
   return m_ulBandwidth;
 }
 
-void 
+void
 LteEnbNetDevice::SetUlBandwidth (uint16_t bw)
-{ 
+{
   NS_LOG_FUNCTION (this << bw);
   switch (bw)
-    { 
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_ulBandwidth = bw;
-      break;
+    {
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_ulBandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " << bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " << bw);
+        break;
     }
 }
 
@@ -272,49 +272,49 @@ LteEnbNetDevice::GetDlBandwidth () const
   return m_dlBandwidth;
 }
 
-void 
+void
 LteEnbNetDevice::SetDlBandwidth (uint16_t bw)
 {
   NS_LOG_FUNCTION (this << uint16_t (bw));
   switch (bw)
-    { 
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_dlBandwidth = bw;
-      break;
+    {
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_dlBandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " << bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " << bw);
+        break;
     }
 }
 
-uint32_t 
+uint32_t
 LteEnbNetDevice::GetDlEarfcn () const
 {
   return m_dlEarfcn;
 }
 
-void 
+void
 LteEnbNetDevice::SetDlEarfcn (uint32_t earfcn)
-{ 
+{
   NS_LOG_FUNCTION (this << earfcn);
   m_dlEarfcn = earfcn;
 }
 
-uint32_t 
+uint32_t
 LteEnbNetDevice::GetUlEarfcn () const
 {
   return m_ulEarfcn;
 }
 
-void 
+void
 LteEnbNetDevice::SetUlEarfcn (uint32_t earfcn)
-{ 
+{
   NS_LOG_FUNCTION (this << earfcn);
   m_ulEarfcn = earfcn;
 }
@@ -360,7 +360,7 @@ LteEnbNetDevice::SetCcMap (std::map< uint8_t, Ptr<ComponentCarrierBaseStation> >
   m_ccMap = ccm;
 }
 
-void 
+void
 LteEnbNetDevice::DoInitialize (void)
 {
   NS_LOG_FUNCTION (this);
@@ -368,10 +368,10 @@ LteEnbNetDevice::DoInitialize (void)
   UpdateConfig ();
   for (auto it = m_ccMap.begin (); it != m_ccMap.end (); ++it)
     {
-       it->second->Initialize ();
+      it->second->Initialize ();
     }
   m_rrc->Initialize ();
-  m_componentCarrierManager->Initialize();
+  m_componentCarrierManager->Initialize ();
   m_handoverAlgorithm->Initialize ();
 
   if (m_anr != 0)

@@ -107,8 +107,7 @@ BatteryLifetimeTest::BatteryLifetimeTest ()
 }
 
 BatteryLifetimeTest::~BatteryLifetimeTest ()
-{
-}
+{}
 
 void
 BatteryLifetimeTest::CreateLoadProfiles (void)
@@ -639,7 +638,7 @@ main (int argc, char **argv)
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-  
+
   NS_LOG_DEBUG ("Constant load run.");
 
   BatteryLifetimeTest test;
@@ -883,8 +882,8 @@ BatteryLifetimeTest::VariableLoadTest (std::vector<double> loads,
   Simulator::Destroy ();
 
   // error tolerance = 120s
-  if ((actualLifetime.GetSeconds ()) > (expLifetime.GetSeconds ()) + (120) ||
-      (actualLifetime.GetSeconds ()) < (expLifetime.GetSeconds ()) - (120))
+  if ((actualLifetime.GetSeconds ()) > (expLifetime.GetSeconds ()) + (120)
+      || (actualLifetime.GetSeconds ()) < (expLifetime.GetSeconds ()) - (120))
     {
       std::cerr << "VariableLoadTest: Incorrect lifetime." << std::endl;
       return true;

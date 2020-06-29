@@ -42,6 +42,7 @@ public:
   Experiment (std::string name);
   uint32_t Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
                 const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel);
+
 private:
   void ReceivePacket (Ptr<Socket> socket);
   void SetPosition (Ptr<Node> node, Vector position);
@@ -55,8 +56,7 @@ private:
 };
 
 Experiment::Experiment ()
-{
-}
+{}
 
 Experiment::Experiment (std::string name)
   : m_output (name)

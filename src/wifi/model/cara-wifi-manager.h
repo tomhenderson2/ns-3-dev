@@ -52,7 +52,6 @@ public:
   CaraWifiManager ();
   virtual ~CaraWifiManager ();
 
-
 private:
   // Overridden from base class.
   void DoInitialize (void);

@@ -17,7 +17,7 @@
  *
  * Author: Marco Miozzo  <marco.miozzo@cttc.es>
  *         Nicola Baldo <nbaldo@cttc.es>
- * 
+ *
  */
 
 #ifndef BUILDINGS_PROPAGATION_LOSS_MODEL_H_
@@ -40,15 +40,15 @@ class JakesFadingLossModel;
  * \ingroup propagation
  *
  *  This model provides means for simulating the following propagation
- *  phenomena in the presence of buildings: 
+ *  phenomena in the presence of buildings:
  *
  *   - shadowing (indoor, outdoor)
  *   - external wall penetration loss
  *   - internal wall penetration loss
- *  
+ *
  *  The distance-dependent component of propagation loss is deferred
  *  to derived classes which are expected to implement the GetLoss method.
- *  
+ *
  *  \warning This model works only when MobilityBuildingInfo is aggreegated
  *  to the mobility model
  *
@@ -75,12 +75,12 @@ protected:
   double ExternalWallLoss (Ptr<MobilityBuildingInfo> a) const;
   double HeightLoss (Ptr<MobilityBuildingInfo> n) const;
   double InternalWallsLoss (Ptr<MobilityBuildingInfo> a, Ptr<MobilityBuildingInfo> b) const;
-  
+
   double GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
   double m_lossInternalWall; // in meters
 
-  
+
   class ShadowingLoss
   {
   public:
@@ -88,6 +88,7 @@ protected:
     ShadowingLoss (double shadowingValue, Ptr<MobilityModel> receiver);
     double GetLoss () const;
     Ptr<MobilityModel> GetReceiver (void) const;
+
   protected:
     double m_shadowingValue;
     Ptr<MobilityModel> m_receiver;

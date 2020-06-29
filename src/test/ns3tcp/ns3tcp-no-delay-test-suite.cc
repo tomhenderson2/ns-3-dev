@@ -65,10 +65,9 @@ Ns3TcpNoDelayTestCase::Ns3TcpNoDelayTestCase (bool noDelay)
   : TestCase ("Check that ns-3 TCP Nagle's algorithm works correctly and that we can turn it off."),
     m_noDelay (noDelay),
     m_writeResults (false)
-{
-}
+{}
 
-void 
+void
 Ns3TcpNoDelayTestCase::SinkRx (std::string path, Ptr<const Packet> p, const Address &address)
 {
   m_responses.Add (p->GetSize ());
@@ -83,7 +82,7 @@ Ns3TcpNoDelayTestCase::DoRun (void)
   double simStopTime = 10;  // sec
   Time sinkStopTimeObj = Seconds (sinkStopTime);
   Time writerStopTimeObj = Seconds (writerStopTime);
-  Time simStopTimeObj= Seconds (simStopTime);
+  Time simStopTimeObj = Seconds (simStopTime);
 
   Ptr<Node> n0 = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();
@@ -133,11 +132,11 @@ Ns3TcpNoDelayTestCase::DoRun (void)
   m_inputs.Add (536);
   m_inputs.Add (536);
 
-  // Write one byte after 10 ms to ensure that some data is outstanding 
+  // Write one byte after 10 ms to ensure that some data is outstanding
   // and the window is big enough
   Simulator::Schedule (Seconds (2.010), &SocketWriter::Write, socketWriter, 1);
 
-  // If Nagle is not enabled, i.e. no delay is on, add an input for a 1-byte 
+  // If Nagle is not enabled, i.e. no delay is on, add an input for a 1-byte
   // packet to be received
   if (m_noDelay)
     {

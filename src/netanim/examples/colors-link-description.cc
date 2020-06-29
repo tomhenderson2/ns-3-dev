@@ -31,17 +31,24 @@ using namespace ns3;
 AnimationInterface * pAnim = 0;
 
 /// RGB structure
-struct rgb {
+struct rgb
+{
   uint8_t r; ///< red
   uint8_t g; ///< green
   uint8_t b; ///< blue
 };
 
 struct rgb colors [] = {
-                        { 255, 0, 0 }, // Red
-                        { 0, 255, 0 }, // Blue
-                        { 0, 0, 255 }  // Green
-                        };
+  {
+    255, 0, 0
+  },                                   // Red
+  {
+    0, 255, 0
+  },                                   // Blue
+  {
+    0, 0, 255
+  }                                    // Green
+};
 
 void modify ()
 {
@@ -58,7 +65,7 @@ void modify ()
   pAnim->UpdateLinkDescription (1, 9, oss.str ());
   pAnim->UpdateLinkDescription (1, 10, oss.str ());
   pAnim->UpdateLinkDescription (1, 11, oss.str ());
-  
+
   // Every update change the node description for node 2
   std::ostringstream node0Oss;
   node0Oss << "-----Node:" << Simulator::Now ().GetSeconds ();
@@ -67,16 +74,21 @@ void modify ()
   // Every update change the color for node 4
   static uint32_t index = 0;
   index++;
-  if (index == 3) 
-    index = 0;
+  if (index == 3)
+    {
+      index = 0;
+    }
   struct rgb color = colors[index];
   for (uint32_t nodeId = 4; nodeId < 12; ++nodeId)
-    pAnim->UpdateNodeColor (nodeId, color.r, color.g, color.b); 
+    {
+      pAnim->UpdateNodeColor (nodeId, color.r, color.g, color.b);
+    }
 
 
   if (Simulator::Now ().GetSeconds () < 10) // This is important or the simulation
-    // will run endlessly
-    Simulator::Schedule (Seconds (1), modify);
+    { // will run endlessly
+      Simulator::Schedule (Seconds (1), modify);
+    }
 
 }
 
@@ -88,7 +100,7 @@ int main (int argc, char *argv[])
   uint32_t    nLeftLeaf = 5;
   uint32_t    nRightLeaf = 5;
   uint32_t    nLeaf = 0; // If non-zero, number of both left and right
-  std::string animFile = "dynamic_linknode.xml" ;  // Name of file for animation output
+  std::string animFile = "dynamic_linknode.xml";   // Name of file for animation output
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nLeftLeaf", "Number of left side leaf nodes", nLeftLeaf);
@@ -127,9 +139,9 @@ int main (int argc, char *argv[])
   d.BoundingBox (1, 1, 100, 100);
   // Install on/off app on all right side nodes
   OnOffHelper clientHelper ("ns3::UdpSocketFactory", Address ());
-  clientHelper.SetAttribute 
+  clientHelper.SetAttribute
     ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=1.]"));
-  clientHelper.SetAttribute 
+  clientHelper.SetAttribute
     ("OffTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=1.]"));
   ApplicationContainer clientApps;
 
@@ -150,12 +162,12 @@ int main (int argc, char *argv[])
   // Create the animation object and configure for specified output
   pAnim = new AnimationInterface (animFile);
   Simulator::Schedule (Seconds (1), modify);
-  
+
   // Set up the actual simulation
   Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
 
   Simulator::Run ();
-  std::cout << "Animation Trace file created:" << animFile.c_str ()<< std::endl;
+  std::cout << "Animation Trace file created:" << animFile.c_str () << std::endl;
   Simulator::Destroy ();
   delete pAnim;
   return 0;

@@ -62,7 +62,8 @@ private:
 };
 
 OutdoorRandomWalkTestCase::OutdoorRandomWalkTestCase ()
-  : TestCase ("Test case for the BuildingsChannelConditionModel"), m_buildings ()
+  : TestCase ("Test case for the BuildingsChannelConditionModel"),
+    m_buildings ()
 {}
 
 OutdoorRandomWalkTestCase::~OutdoorRandomWalkTestCase ()
@@ -121,10 +122,10 @@ OutdoorRandomWalkTestCase::DoRun (void)
                                Rectangle (-streetWidth, maxAxisX, -streetWidth, maxAxisY)));
   // create an OutdoorPositionAllocator and set its boundaries to match those of the mobility model
   Ptr<OutdoorPositionAllocator> position = CreateObject<OutdoorPositionAllocator> ();
-  Ptr<UniformRandomVariable> xPos = CreateObject<UniformRandomVariable>();
+  Ptr<UniformRandomVariable> xPos = CreateObject<UniformRandomVariable> ();
   xPos->SetAttribute ("Min", DoubleValue (-streetWidth));
   xPos->SetAttribute ("Max", DoubleValue (maxAxisX));
-  Ptr<UniformRandomVariable> yPos = CreateObject<UniformRandomVariable>();
+  Ptr<UniformRandomVariable> yPos = CreateObject<UniformRandomVariable> ();
   yPos->SetAttribute ("Min", DoubleValue (-streetWidth));
   yPos->SetAttribute ("Max", DoubleValue (maxAxisY));
   position->SetAttribute ("X", PointerValue (xPos));
@@ -133,7 +134,7 @@ OutdoorRandomWalkTestCase::DoRun (void)
   // install the mobility model
   mobility.Install (nodes.Get (0));
 
-  auto mobilityModel = nodes.Get (0)->GetObject<RandomWalk2dOutdoorMobilityModel>();
+  auto mobilityModel = nodes.Get (0)->GetObject<RandomWalk2dOutdoorMobilityModel> ();
 
   // get maxChecks positions, check if they are outdoors
   double testStep = 10; // s

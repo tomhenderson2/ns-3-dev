@@ -64,12 +64,10 @@ DsrFsHeader::DsrFsHeader ()
     m_sourceId (0),
     m_destId (0),
     m_data (0)
-{
-}
+{}
 
 DsrFsHeader::~DsrFsHeader ()
-{
-}
+{}
 
 void DsrFsHeader::SetNextHeader (uint8_t protocol)
 {
@@ -179,12 +177,10 @@ uint32_t DsrFsHeader::Deserialize (Buffer::Iterator start)
 DsrOptionField::DsrOptionField (uint32_t optionsOffset)
   : m_optionData (0),
     m_optionsOffset (optionsOffset)
-{
-}
+{}
 
 DsrOptionField::~DsrOptionField ()
-{
-}
+{}
 
 uint32_t DsrOptionField::GetSerializedSize () const
 {
@@ -200,14 +196,14 @@ void DsrOptionField::Serialize (Buffer::Iterator start) const
   NS_LOG_LOGIC ("fill with " << fill << " bytes padding");
   switch (fill)
     {
-    case 0:
-      return;
-    case 1:
-      DsrOptionPad1Header ().Serialize (start);
-      return;
-    default:
-      DsrOptionPadnHeader (fill).Serialize (start);
-      return;
+      case 0:
+        return;
+      case 1:
+        DsrOptionPad1Header ().Serialize (start);
+        return;
+      default:
+        DsrOptionPadnHeader (fill).Serialize (start);
+        return;
     }
 }
 
@@ -229,14 +225,14 @@ void DsrOptionField::AddDsrOption (DsrOptionHeader const& option)
   NS_LOG_LOGIC ("need " << pad << " bytes padding");
   switch (pad)
     {
-    case 0:
-      break;       // no padding needed
-    case 1:
-      AddDsrOption (DsrOptionPad1Header ());
-      break;
-    default:
-      AddDsrOption (DsrOptionPadnHeader (pad));
-      break;
+      case 0:
+        break;     // no padding needed
+      case 1:
+        AddDsrOption (DsrOptionPad1Header ());
+        break;
+      default:
+        AddDsrOption (DsrOptionPadnHeader (pad));
+        break;
     }
 
   m_optionData.AddAtEnd (option.GetSerializedSize ());
@@ -278,12 +274,10 @@ TypeId DsrRoutingHeader::GetInstanceTypeId () const
 
 DsrRoutingHeader::DsrRoutingHeader ()
   : DsrOptionField (8)
-{
-}
+{}
 
 DsrRoutingHeader::~DsrRoutingHeader ()
-{
-}
+{}
 
 void DsrRoutingHeader::Print (std::ostream &os) const
 {

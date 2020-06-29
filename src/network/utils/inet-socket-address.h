@@ -114,6 +114,7 @@ public:
    * \returns an InetSocketAddress
    */
   static InetSocketAddress ConvertFrom (const Address &address);
+
 private:
   /**
    * \brief Convert to an Address type

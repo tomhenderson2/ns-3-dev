@@ -56,17 +56,15 @@ MpduAggregator::GetTypeId (void)
 }
 
 MpduAggregator::MpduAggregator ()
-{
-}
+{}
 
 MpduAggregator::~MpduAggregator ()
-{
-}
+{}
 
 void
 MpduAggregator::SetEdcaQueues (EdcaQueues edcaQueues)
 {
-    m_edca = edcaQueues;
+  m_edca = edcaQueues;
 }
 
 void
@@ -205,12 +203,12 @@ MpduAggregator::GetAmpduSubframeHeader (uint16_t mpduSize, bool isSingle)
   return hdr;
 }
 
-std::vector<Ptr<WifiMacQueueItem>>
+std::vector<Ptr<WifiMacQueueItem> >
 MpduAggregator::GetNextAmpdu (Ptr<const WifiMacQueueItem> mpdu, WifiTxVector txVector,
                               Time ppduDurationLimit) const
 {
   NS_LOG_FUNCTION (this << *mpdu << ppduDurationLimit);
-  std::vector<Ptr<WifiMacQueueItem>> mpduList;
+  std::vector<Ptr<WifiMacQueueItem> > mpduList;
   Mac48Address recipient = mpdu->GetHeader ().GetAddr1 ();
 
   NS_ASSERT (mpdu->GetHeader ().IsQosData () && !recipient.IsBroadcast ());
@@ -259,8 +257,8 @@ MpduAggregator::GetNextAmpdu (Ptr<const WifiMacQueueItem> mpdu, WifiTxVector txV
           currentAmpduSize = GetSizeIfAggregated (nextMpdu->GetSize (), currentAmpduSize);
 
           NS_LOG_DEBUG ("Adding packet with sequence number " << nextMpdu->GetHeader ().GetSequenceNumber ()
-                        << " to A-MPDU, packet size = " << nextMpdu->GetSize ()
-                        << ", A-MPDU size = " << currentAmpduSize);
+                                                              << " to A-MPDU, packet size = " << nextMpdu->GetSize ()
+                                                              << ", A-MPDU size = " << currentAmpduSize);
 
           // Always use the Normal Ack policy (Implicit Block Ack), for now
           nextMpdu->GetHeader ().SetQosAckPolicy (WifiMacHeader::NORMAL_ACK);

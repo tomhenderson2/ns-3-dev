@@ -45,15 +45,15 @@ std::ostream& operator<< (std::ostream& os, AlohaNoackNetDevice::State state)
 {
   switch (state)
     {
-    case AlohaNoackNetDevice::IDLE:
-      os << "IDLE";
-      break;
-    case AlohaNoackNetDevice::TX:
-      os << "TX";
-      break;
-    case AlohaNoackNetDevice::RX:
-      os << "RX";
-      break;
+      case AlohaNoackNetDevice::IDLE:
+        os << "IDLE";
+        break;
+      case AlohaNoackNetDevice::TX:
+        os << "TX";
+        break;
+      case AlohaNoackNetDevice::RX:
+        os << "RX";
+        break;
     }
   return os;
 }

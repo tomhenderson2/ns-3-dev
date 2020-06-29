@@ -191,11 +191,11 @@ std::ostream &
 operator << (std::ostream &os, const SuperframeField &superframeField)
 {
   os << " Beacon Order = "      << uint32_t  (superframeField.GetBeaconOrder ())
-     << ", Frame Order = "       << uint32_t  (superframeField.GetFrameOrder ())
-     << ", Final CAP slot = "    << uint32_t (superframeField.GetFinalCapSlot ())
-     << ", Battery Life Ext = "  << bool (superframeField.IsBattLifeExt ())
-     << ", PAN Coordinator = "   << bool (superframeField.IsPanCoor ())
-     << ", Association Permit = " << bool (superframeField.IsAssocPermit ());
+  << ", Frame Order = "       << uint32_t  (superframeField.GetFrameOrder ())
+  << ", Final CAP slot = "    << uint32_t (superframeField.GetFinalCapSlot ())
+  << ", Battery Life Ext = "  << bool (superframeField.IsBattLifeExt ())
+  << ", PAN Coordinator = "   << bool (superframeField.IsPanCoor ())
+  << ", Association Permit = " << bool (superframeField.IsAssocPermit ());
   return os;
 }
 
@@ -484,7 +484,7 @@ std::ostream &
 operator << (std::ostream &os, const PendingAddrFields &pendingAddrFields)
 {
   os << " Num. Short Addr = "  << uint32_t  (pendingAddrFields.GetNumShortAddr ())
-     << ", Num. Ext   Addr = "  << uint32_t  (pendingAddrFields.GetNumExtAddr ());
+  << ", Num. Ext   Addr = "  << uint32_t  (pendingAddrFields.GetNumExtAddr ());
   return os;
 }
 

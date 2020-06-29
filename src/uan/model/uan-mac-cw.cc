@@ -45,8 +45,7 @@ UanMacCw::UanMacCw ()
 }
 
 UanMacCw::~UanMacCw ()
-{
-}
+{}
 
 void
 UanMacCw::Clear ()
@@ -113,62 +112,62 @@ UanMacCw::Enqueue (Ptr<Packet> packet, uint16_t protocolNumber, const Address &d
 
   switch (m_state)
     {
-    case CCABUSY:
-      NS_LOG_DEBUG ("Time " << Now ().As (Time::S) << " MAC " << GetAddress () << " Starting enqueue CCABUSY");
-      if (m_txEndEvent.IsRunning ())
-        {
-          NS_LOG_DEBUG ("State is TX");
-        }
-      else
-        {
-          NS_LOG_DEBUG ("State is not TX");
-        }
-
-      NS_ASSERT (m_phy->GetTransducer ()->GetArrivalList ().size () >= 1 || m_phy->IsStateTx ());
-      return false;
-    case RUNNING:
-      NS_LOG_DEBUG ("MAC " << GetAddress () << " Starting enqueue RUNNING");
-      NS_ASSERT (m_phy->GetTransducer ()->GetArrivalList ().size () == 0 && !m_phy->IsStateTx ());
-      return false;
-    case TX:
-    case IDLE:
-      {
-        NS_ASSERT (!m_pktTx);
-
-        UanHeaderCommon header;
-        header.SetDest (Mac8Address::ConvertFrom (dest));
-        header.SetSrc (Mac8Address::ConvertFrom (GetAddress ()));
-        header.SetType (0);
-        header.SetProtocolNumber (0);
-        packet->AddHeader (header);
-
-        m_enqueueLogger (packet, GetTxModeIndex ());
-
-        if (m_phy->IsStateBusy ())
+      case CCABUSY:
+        NS_LOG_DEBUG ("Time " << Now ().As (Time::S) << " MAC " << GetAddress () << " Starting enqueue CCABUSY");
+        if (m_txEndEvent.IsRunning ())
           {
-            m_pktTx = packet;
-            m_pktTxProt = GetTxModeIndex ();
-            m_state = CCABUSY;
-            uint32_t cw = (uint32_t) m_rv->GetValue (0,m_cw);
-            m_savedDelayS = cw * m_slotTime;
-            m_sendTime = Simulator::Now () + m_savedDelayS;
-            NS_LOG_DEBUG ("Time " << Now ().As (Time::S) << ": Addr " << GetAddress () << ": Enqueuing new packet while busy:  (Chose CW " << cw << ", Sending at " << m_sendTime.As (Time::S) << " Packet size: " << packet->GetSize ());
-            NS_ASSERT (m_phy->GetTransducer ()->GetArrivalList ().size () >= 1 || m_phy->IsStateTx ());
+            NS_LOG_DEBUG ("State is TX");
           }
         else
           {
-            NS_ASSERT (m_state != TX);
-            NS_LOG_DEBUG ("Time " << Now ().As (Time::S) << ": Addr " << GetAddress () << ": Enqueuing new packet while idle (sending)");
-            NS_ASSERT (m_phy->GetTransducer ()->GetArrivalList ().size () == 0 && !m_phy->IsStateTx ());
-            m_state = TX;
-            m_phy->SendPacket (packet,GetTxModeIndex ());
-
+            NS_LOG_DEBUG ("State is not TX");
           }
-        break;
-      }
-    default:
-      NS_LOG_DEBUG ("MAC " << GetAddress () << " Starting enqueue SOMETHING ELSE");
-      return false;
+
+        NS_ASSERT (m_phy->GetTransducer ()->GetArrivalList ().size () >= 1 || m_phy->IsStateTx ());
+        return false;
+      case RUNNING:
+        NS_LOG_DEBUG ("MAC " << GetAddress () << " Starting enqueue RUNNING");
+        NS_ASSERT (m_phy->GetTransducer ()->GetArrivalList ().size () == 0 && !m_phy->IsStateTx ());
+        return false;
+      case TX:
+      case IDLE:
+        {
+          NS_ASSERT (!m_pktTx);
+
+          UanHeaderCommon header;
+          header.SetDest (Mac8Address::ConvertFrom (dest));
+          header.SetSrc (Mac8Address::ConvertFrom (GetAddress ()));
+          header.SetType (0);
+          header.SetProtocolNumber (0);
+          packet->AddHeader (header);
+
+          m_enqueueLogger (packet, GetTxModeIndex ());
+
+          if (m_phy->IsStateBusy ())
+            {
+              m_pktTx = packet;
+              m_pktTxProt = GetTxModeIndex ();
+              m_state = CCABUSY;
+              uint32_t cw = (uint32_t) m_rv->GetValue (0,m_cw);
+              m_savedDelayS = cw * m_slotTime;
+              m_sendTime = Simulator::Now () + m_savedDelayS;
+              NS_LOG_DEBUG ("Time " << Now ().As (Time::S) << ": Addr " << GetAddress () << ": Enqueuing new packet while busy:  (Chose CW " << cw << ", Sending at " << m_sendTime.As (Time::S) << " Packet size: " << packet->GetSize ());
+              NS_ASSERT (m_phy->GetTransducer ()->GetArrivalList ().size () >= 1 || m_phy->IsStateTx ());
+            }
+          else
+            {
+              NS_ASSERT (m_state != TX);
+              NS_LOG_DEBUG ("Time " << Now ().As (Time::S) << ": Addr " << GetAddress () << ": Enqueuing new packet while idle (sending)");
+              NS_ASSERT (m_phy->GetTransducer ()->GetArrivalList ().size () == 0 && !m_phy->IsStateTx ());
+              m_state = TX;
+              m_phy->SendPacket (packet,GetTxModeIndex ());
+
+            }
+          break;
+        }
+      default:
+        NS_LOG_DEBUG ("MAC " << GetAddress () << " Starting enqueue SOMETHING ELSE");
+        return false;
     }
 
   return true;

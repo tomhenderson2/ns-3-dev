@@ -33,7 +33,7 @@ namespace ns3 {
  *
  * \brief Helper class that adds ns3::Ipv6ListRouting objects
  *
- * This class is expected to be used in conjunction with 
+ * This class is expected to be used in conjunction with
  * ns3::InternetStackHelper::SetRoutingHelper
  */
 class Ipv6ListRoutingHelper : public Ipv6RoutingHelper
@@ -51,14 +51,14 @@ public:
   virtual ~Ipv6ListRoutingHelper ();
 
   /**
-   * \brief Construct an Ipv6ListRoutingHelper from another previously 
+   * \brief Construct an Ipv6ListRoutingHelper from another previously
    * initialized instance (Copy Constructor).
    */
   Ipv6ListRoutingHelper (const Ipv6ListRoutingHelper &);
 
   /**
-   * \returns pointer to clone of this Ipv6ListRoutingHelper 
-   * 
+   * \returns pointer to clone of this Ipv6ListRoutingHelper
+   *
    * This method is mainly for internal use by the other helpers;
    * clients are expected to free the dynamic memory allocated by this method
    */
@@ -82,6 +82,7 @@ public:
    * This method will be called by ns3::InternetStackHelper::Install
    */
   virtual Ptr<Ipv6RoutingProtocol> Create (Ptr<Node> node) const;
+
 private:
   /**
    * \brief Assignment operator declared private and not implemented to disallow

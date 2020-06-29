@@ -28,7 +28,9 @@ NS_LOG_COMPONENT_DEFINE ("LteUeComponentCarrierManager");
 NS_OBJECT_ENSURE_REGISTERED (LteUeComponentCarrierManager);
 
 LteUeComponentCarrierManager::LteUeComponentCarrierManager ()
-: m_ccmRrcSapUser (0), m_ccmRrcSapProvider (0), m_noOfComponentCarriers(0)
+  : m_ccmRrcSapUser (0),
+    m_ccmRrcSapProvider (0),
+    m_noOfComponentCarriers (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -42,8 +44,8 @@ TypeId
 LteUeComponentCarrierManager::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::LteUeComponentCarrierManager")
-                      .SetParent<Object> ()
-                      .SetGroupName("Lte");
+    .SetParent<Object> ()
+    .SetGroupName ("Lte");
   return tid;
 }
 
@@ -68,13 +70,13 @@ LteUeComponentCarrierManager::GetLteCcmRrcSapProvider ()
 }
 
 
-bool 
+bool
 LteUeComponentCarrierManager::SetComponentCarrierMacSapProviders (uint8_t componentCarrierId, LteMacSapProvider* sap)
 {
   NS_LOG_FUNCTION (this);
   bool result = false;
   std::map <uint8_t, LteMacSapProvider*>::iterator it;
-  it=m_macSapProvidersMap.find (componentCarrierId);
+  it = m_macSapProvidersMap.find (componentCarrierId);
   if (componentCarrierId > m_noOfComponentCarriers)
     {
       NS_FATAL_ERROR ("Inconsistent componentCarrierId or you didn't call SetNumberOfComponentCarriers before calling this method");
@@ -85,11 +87,11 @@ LteUeComponentCarrierManager::SetComponentCarrierMacSapProviders (uint8_t compon
     }
   else
     {
-      m_macSapProvidersMap.insert (std::pair<uint8_t, LteMacSapProvider*>(componentCarrierId, sap));
+      m_macSapProvidersMap.insert (std::pair<uint8_t, LteMacSapProvider*> (componentCarrierId, sap));
       result = true;
     }
   return result;
-  
+
 }
 
 void
@@ -99,7 +101,7 @@ LteUeComponentCarrierManager::SetNumberOfComponentCarriers (uint8_t noOfComponen
   NS_ABORT_MSG_IF (noOfComponentCarriers < MIN_NO_CC || noOfComponentCarriers > MAX_NO_CC, "Number of component carriers should be greater than 0 and less than 6");
   m_noOfComponentCarriers = noOfComponentCarriers;
   //Set the number of component carriers in UE RRC
-  m_ccmRrcSapUser->SetNumberOfComponentCarriers(noOfComponentCarriers);
+  m_ccmRrcSapUser->SetNumberOfComponentCarriers (noOfComponentCarriers);
 }
 
 

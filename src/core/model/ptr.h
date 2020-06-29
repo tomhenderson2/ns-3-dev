@@ -225,8 +225,8 @@ public:
  * \return A Ptr to the newly created \c T.
  */
 template <typename T,
-          typename... Ts>
-Ptr<T> Create (Ts... args);
+          typename ... Ts>
+Ptr<T> Create (Ts ... args);
 
 /** @}*/
 
@@ -401,10 +401,10 @@ namespace ns3 {
  *  friend non-member function implementations
  ************************************************/
 
-template <typename T, typename... Ts>
-Ptr<T> Create (Ts... args)
+template <typename T, typename ... Ts>
+Ptr<T> Create (Ts ... args)
 {
-  return Ptr<T> (new T (args...), false);
+  return Ptr<T> (new T (args ...), false);
 }
 
 template <typename U>

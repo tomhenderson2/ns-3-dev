@@ -18,7 +18,7 @@
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  *          Quincy Tse <quincy.tse@nicta.com.au>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/string.h"
@@ -96,7 +96,6 @@ public:
 
   virtual void DoRun (void);
 
-
 private:
   /// Run one function
   void RunOne (void);
@@ -119,8 +118,7 @@ private:
 
 WifiTest::WifiTest ()
   : TestCase ("Wifi")
-{
-}
+{}
 
 void
 WifiTest::SendOnePacket (Ptr<WifiNetDevice> dev)
@@ -219,8 +217,7 @@ class QosUtilsIsOldPacketTest : public TestCase
 {
 public:
   QosUtilsIsOldPacketTest () : TestCase ("QosUtilsIsOldPacket")
-  {
-  }
+  {}
   virtual void DoRun (void)
   {
     //startingSeq=0, seqNum=2047
@@ -253,7 +250,6 @@ public:
 
   virtual void DoRun (void);
 
-
 private:
   /**
    * Create one function
@@ -280,8 +276,7 @@ private:
 
 InterferenceHelperSequenceTest::InterferenceHelperSequenceTest ()
   : TestCase ("InterferenceHelperSequence")
-{
-}
+{}
 
 void
 InterferenceHelperSequenceTest::SendOnePacket (Ptr<WifiNetDevice> dev)
@@ -428,7 +423,6 @@ public:
 
   virtual void DoRun (void);
 
-
 private:
   /**
    * Send one packet function
@@ -454,8 +448,7 @@ private:
 
 DcfImmediateAccessBroadcastTestCase::DcfImmediateAccessBroadcastTestCase ()
   : TestCase ("Test case for DCF immediate access with broadcast frames")
-{
-}
+{}
 
 void
 DcfImmediateAccessBroadcastTestCase::NotifyPhyTxBegin (Ptr<const Packet> p, double txPowerW)
@@ -574,7 +567,6 @@ public:
 
   virtual void DoRun (void);
 
-
 private:
   uint32_t m_received; ///< received
 
@@ -591,12 +583,10 @@ private:
 Bug730TestCase::Bug730TestCase ()
   : TestCase ("Test case for Bug 730"),
     m_received (0)
-{
-}
+{}
 
 Bug730TestCase::~Bug730TestCase ()
-{
-}
+{}
 
 void
 Bug730TestCase::Receive (std::string context, Ptr<const Packet> p, const Address &adr)
@@ -711,7 +701,6 @@ public:
 
   virtual void DoRun (void);
 
-
 private:
   uint32_t m_received; ///< received packets
   uint32_t m_fragments; ///< transmitted fragments
@@ -737,12 +726,10 @@ QosFragmentationTestCase::QosFragmentationTestCase ()
   : TestCase ("Test case for fragmentation with QoS stations"),
     m_received (0),
     m_fragments (0)
-{
-}
+{}
 
 QosFragmentationTestCase::~QosFragmentationTestCase ()
-{
-}
+{}
 
 void
 QosFragmentationTestCase::Receive (std::string context, Ptr<const Packet> p, const Address &adr)
@@ -871,7 +858,6 @@ public:
 
   virtual void DoRun (void);
 
-
 private:
   /**
    * Get yans wifi phy function
@@ -884,8 +870,7 @@ private:
 
 SetChannelFrequencyTest::SetChannelFrequencyTest ()
   : TestCase ("Test case for setting WifiPhy channel and frequency")
-{
-}
+{}
 
 Ptr<YansWifiPhy>
 SetChannelFrequencyTest::GetYansWifiPhyPtr (const NetDeviceContainer &nc) const
@@ -1213,7 +1198,6 @@ public:
 
   virtual void DoRun (void);
 
-
 private:
   uint32_t m_countInternalCollisions; ///< count internal collisions
 
@@ -1230,12 +1214,10 @@ private:
 Bug2222TestCase::Bug2222TestCase ()
   : TestCase ("Test case for Bug 2222"),
     m_countInternalCollisions (0)
-{
-}
+{}
 
 Bug2222TestCase::~Bug2222TestCase ()
-{
-}
+{}
 
 void
 Bug2222TestCase::TxDataFailedTrace (std::string context, Mac48Address adr)
@@ -1379,12 +1361,10 @@ private:
 Bug2843TestCase::Bug2843TestCase ()
   : TestCase ("Test case for Bug 2843"),
     m_channelWidth (20)
-{
-}
+{}
 
 Bug2843TestCase::~Bug2843TestCase ()
-{
-}
+{}
 
 void
 Bug2843TestCase::StoreDistinctTuple (std::string context,  Ptr<SpectrumSignalParameters> txParams)
@@ -1554,12 +1534,10 @@ Bug2831TestCase::Bug2831TestCase ()
     m_reassocRespCount (0),
     m_countOperationalChannelWidth20 (0),
     m_countOperationalChannelWidth40 (0)
-{
-}
+{}
 
 Bug2831TestCase::~Bug2831TestCase ()
-{
-}
+{}
 
 void
 Bug2831TestCase::ChangeSupportedChannelWidth ()
@@ -1739,12 +1717,10 @@ private:
 
 StaWifiMacScanningTestCase::StaWifiMacScanningTestCase ()
   : TestCase ("Test case for StaWifiMac scanning capability")
-{
-}
+{}
 
 StaWifiMacScanningTestCase::~StaWifiMacScanningTestCase ()
-{
-}
+{}
 
 void
 StaWifiMacScanningTestCase::AssocCallback (std::string context, Mac48Address bssid)
@@ -1962,33 +1938,31 @@ Bug2470TestCase::Bug2470TestCase ()
     m_addbaRejectedCount (0),
     m_addbaNoReplyCount (0),
     m_addbaResetCount (0)
-{
-}
+{}
 
 Bug2470TestCase::~Bug2470TestCase ()
-{
-}
+{}
 
 void
 Bug2470TestCase::AddbaStateChangedCallback (std::string context, Time t, Mac48Address recipient, uint8_t tid, OriginatorBlockAckAgreement::State state)
 {
   switch (state)
     {
-    case OriginatorBlockAckAgreement::ESTABLISHED:
-      m_addbaEstablishedCount++;
-      break;
-    case OriginatorBlockAckAgreement::PENDING:
-      m_addbaPendingCount++;
-      break;
-    case OriginatorBlockAckAgreement::REJECTED:
-      m_addbaRejectedCount++;
-      break;
-    case OriginatorBlockAckAgreement::NO_REPLY:
-      m_addbaNoReplyCount++;
-      break;
-    case OriginatorBlockAckAgreement::RESET:
-      m_addbaResetCount++;
-      break;
+      case OriginatorBlockAckAgreement::ESTABLISHED:
+        m_addbaEstablishedCount++;
+        break;
+      case OriginatorBlockAckAgreement::PENDING:
+        m_addbaPendingCount++;
+        break;
+      case OriginatorBlockAckAgreement::REJECTED:
+        m_addbaRejectedCount++;
+        break;
+      case OriginatorBlockAckAgreement::NO_REPLY:
+        m_addbaNoReplyCount++;
+        break;
+      case OriginatorBlockAckAgreement::RESET:
+        m_addbaResetCount++;
+        break;
     }
 }
 
@@ -2206,7 +2180,7 @@ private:
    * \param sourceDevice pointer to the source NetDevice
    * \param destination address of the destination device
    */
-   void SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination);
+  void SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination);
   /**
    * Transmit final data failed function
    * \param context the context
@@ -2224,12 +2198,10 @@ Issue40TestCase::Issue40TestCase ()
     m_rxCount (0),
     m_txCount (0),
     m_txMacFinalDataFailedCount (0)
-{
-}
+{}
 
 Issue40TestCase::~Issue40TestCase ()
-{
-}
+{}
 
 void
 Issue40TestCase::RxSuccessCallback (std::string context, Ptr<const Packet> p)
@@ -2299,15 +2271,15 @@ Issue40TestCase::RunOne (bool useAmpdu)
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (wifiApNode);
 
-  mobility.SetMobilityModel("ns3::WaypointMobilityModel");
+  mobility.SetMobilityModel ("ns3::WaypointMobilityModel");
   mobility.Install (wifiStaNode);
 
   Config::Connect ("/NodeList/*/DeviceList/*/RemoteStationManager/MacTxFinalDataFailed", MakeCallback (&Issue40TestCase::TxFinalDataFailedCallback, this));
   Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::WifiMac/MacRx", MakeCallback (&Issue40TestCase::RxSuccessCallback, this));
-              
-  Ptr<WaypointMobilityModel> staWaypointMobility = DynamicCast<WaypointMobilityModel>(wifiStaNode.Get(0)->GetObject<MobilityModel>());
-  staWaypointMobility->AddWaypoint (Waypoint (Seconds(1.0), Vector (10.0, 0.0, 0.0)));
-  staWaypointMobility->AddWaypoint (Waypoint (Seconds(1.5), Vector (50.0, 0.0, 0.0)));
+
+  Ptr<WaypointMobilityModel> staWaypointMobility = DynamicCast<WaypointMobilityModel> (wifiStaNode.Get (0)->GetObject<MobilityModel> ());
+  staWaypointMobility->AddWaypoint (Waypoint (Seconds (1.0), Vector (10.0, 0.0, 0.0)));
+  staWaypointMobility->AddWaypoint (Waypoint (Seconds (1.5), Vector (50.0, 0.0, 0.0)));
 
   if (useAmpdu)
     {
@@ -2318,7 +2290,7 @@ Issue40TestCase::RunOne (bool useAmpdu)
       PointerValue ptr;
       ap_mac->GetAttribute ("BE_Txop", ptr);
       ptr.Get<QosTxop> ()->SetAttribute ("UseExplicitBarAfterMissedBlockAck", BooleanValue (false));
-  }
+    }
 
   // Transmit a first data packet before the station moves: it should be sent with a high modulation and successfully received
   Simulator::Schedule (Seconds (0.5), &Issue40TestCase::SendPackets, this, useAmpdu ? 2 : 1, apDevice.Get (0), staDevice.Get (0)->GetAddress ());
@@ -2381,7 +2353,7 @@ private:
    * \param destination address of the destination device
    * \param priority the priority of the packets to send
    */
-   void SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination, uint8_t priority);
+  void SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination, uint8_t priority);
 
   /**
    * Callback that indicates a PSDU is being transmitted
@@ -2395,12 +2367,10 @@ private:
 
 Issue169TestCase::Issue169TestCase ()
   : TestCase ("Test case for issue #169")
-{
-}
+{}
 
 Issue169TestCase::~Issue169TestCase ()
-{
-}
+{}
 
 void
 Issue169TestCase::SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination, uint8_t priority)
@@ -2515,7 +2485,7 @@ private:
    * \param sourceDevice pointer to the source NetDevice
    * \param destination address of the destination device
    */
-   void SendPacket (Ptr<NetDevice> sourceDevice, Address& destination);
+  void SendPacket (Ptr<NetDevice> sourceDevice, Address& destination);
 
   /**
    * Callback that indicates a PSDU is being transmitted
@@ -2537,12 +2507,10 @@ private:
 
 IdealRateManagerChannelWidthTest::IdealRateManagerChannelWidthTest ()
   : TestCase ("Test case for use of channel bonding with Ideal rate manager")
-{
-}
+{}
 
 IdealRateManagerChannelWidthTest::~IdealRateManagerChannelWidthTest ()
-{
-}
+{}
 
 void
 IdealRateManagerChannelWidthTest::ChangeChannelWidth (uint16_t channelWidth)
@@ -2674,7 +2642,7 @@ private:
    * \param sourceDevice pointer to the source NetDevice
    * \param destination address of the destination device
    */
-   void SendPacket (Ptr<NetDevice> sourceDevice, Address& destination);
+  void SendPacket (Ptr<NetDevice> sourceDevice, Address& destination);
 
   /**
    * Callback that indicates a PSDU is being transmitted
@@ -2701,12 +2669,10 @@ private:
 
 IdealRateManagerMimoTest::IdealRateManagerMimoTest ()
   : TestCase ("Test case for use of imbalanced MIMO settings with Ideal rate manager")
-{
-}
+{}
 
 IdealRateManagerMimoTest::~IdealRateManagerMimoTest ()
-{
-}
+{}
 
 void
 IdealRateManagerMimoTest::SetApMimoSettings (uint8_t antennas, uint8_t maxStreams)

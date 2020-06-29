@@ -397,7 +397,6 @@ public:
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
-
 private:
   /* Frame Control 2 Octets */
   /* Frame Control field - see 7.2.1.1 */

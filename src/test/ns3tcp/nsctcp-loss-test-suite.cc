@@ -66,10 +66,9 @@ private:
 NscTcpLossTestCase1::NscTcpLossTestCase1 ()
   : TestCase ("Check that nsc TCP survives loss of first two SYNs"),
     m_writeResults (false)
-{
-}
+{}
 
-void 
+void
 NscTcpLossTestCase1::SinkRx (std::string path, Ptr<const Packet> p, const Address &address)
 {
   m_responses.Add (p->GetSize ());
@@ -84,7 +83,7 @@ NscTcpLossTestCase1::DoRun (void)
   double simStopTime = 60;  // sec
   Time sinkStopTimeObj = Seconds (sinkStopTime);
   Time writerStopTimeObj = Seconds (writerStopTime);
-  Time simStopTimeObj= Seconds (simStopTime);
+  Time simStopTimeObj = Seconds (simStopTime);
 
   Ptr<Node> n0 = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();
@@ -174,10 +173,9 @@ private:
 NscTcpLossTestCase2::NscTcpLossTestCase2 ()
   : TestCase ("Check that nsc TCP survives loss of first data packet"),
     m_writeResults (false)
-{
-}
+{}
 
-void 
+void
 NscTcpLossTestCase2::SinkRx (std::string path, Ptr<const Packet> p, const Address &address)
 {
   m_responses.Add (p->GetSize ());
@@ -192,7 +190,7 @@ NscTcpLossTestCase2::DoRun (void)
   double simStopTime = 60;  // sec
   Time sinkStopTimeObj = Seconds (sinkStopTime);
   Time writerStopTimeObj = Seconds (writerStopTime);
-  Time simStopTimeObj= Seconds (simStopTime);
+  Time simStopTimeObj = Seconds (simStopTime);
 
   Ptr<Node> n0 = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();

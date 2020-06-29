@@ -218,7 +218,6 @@ public:
    */
   typedef void (*RateChangeTracedCallback)(const uint64_t rate, const Mac48Address remoteAddress);
 
-
 private:
   // Overridden from base class.
   void DoInitialize (void);

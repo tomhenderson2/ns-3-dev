@@ -46,7 +46,6 @@ public:
 
   double GetChunkSuccessRate (WifiMode mode, WifiTxVector txVector, double snr, uint64_t nbits) const;
 
-
 private:
   /**
    * Return the coded BER for the given p and b.

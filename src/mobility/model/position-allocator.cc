@@ -32,7 +32,7 @@ NS_LOG_COMPONENT_DEFINE ("PositionAllocator");
 
 NS_OBJECT_ENSURE_REGISTERED (PositionAllocator);
 
-TypeId 
+TypeId
 PositionAllocator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PositionAllocator")
@@ -42,12 +42,10 @@ PositionAllocator::GetTypeId (void)
 }
 
 PositionAllocator::PositionAllocator ()
-{
-}
+{}
 
 PositionAllocator::~PositionAllocator ()
-{
-}
+{}
 
 NS_OBJECT_ENSURE_REGISTERED (ListPositionAllocator);
 
@@ -62,8 +60,7 @@ ListPositionAllocator::GetTypeId (void)
   return tid;
 }
 ListPositionAllocator::ListPositionAllocator ()
-{
-}
+{}
 void
 ListPositionAllocator::Add (Vector v)
 {
@@ -95,7 +92,7 @@ ListPositionAllocator::GetSize (void) const
 
 NS_OBJECT_ENSURE_REGISTERED (GridPositionAllocator);
 
-TypeId 
+TypeId
 GridPositionAllocator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GridPositionAllocator")
@@ -137,8 +134,7 @@ GridPositionAllocator::GetTypeId (void)
 }
 GridPositionAllocator::GridPositionAllocator ()
   : m_current (0)
-{
-}
+{}
 
 void
 GridPositionAllocator::SetMinX (double xMin)
@@ -211,15 +207,16 @@ Vector
 GridPositionAllocator::GetNext (void) const
 {
   double x = 0.0, y = 0.0;
-  switch (m_layoutType) {
-    case ROW_FIRST:
-      x = m_xMin + m_deltaX * (m_current % m_n);
-      y = m_yMin + m_deltaY * (m_current / m_n);
-      break;
-    case COLUMN_FIRST:
-      x = m_xMin + m_deltaX * (m_current / m_n);
-      y = m_yMin + m_deltaY * (m_current % m_n);
-      break;
+  switch (m_layoutType)
+    {
+      case ROW_FIRST:
+        x = m_xMin + m_deltaX * (m_current % m_n);
+        y = m_yMin + m_deltaY * (m_current / m_n);
+        break;
+      case COLUMN_FIRST:
+        x = m_xMin + m_deltaX * (m_current / m_n);
+        y = m_yMin + m_deltaY * (m_current % m_n);
+        break;
     }
   m_current++;
   return Vector (x, y, m_z);
@@ -255,16 +252,14 @@ RandomRectanglePositionAllocator::GetTypeId (void)
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&RandomRectanglePositionAllocator::m_z),
                    MakeDoubleChecker<double> ())
-    ;
+  ;
   return tid;
 }
 
 RandomRectanglePositionAllocator::RandomRectanglePositionAllocator ()
-{
-}
+{}
 RandomRectanglePositionAllocator::~RandomRectanglePositionAllocator ()
-{
-}
+{}
 
 void
 RandomRectanglePositionAllocator::SetX (Ptr<RandomVariableStream> x)
@@ -326,11 +321,9 @@ RandomBoxPositionAllocator::GetTypeId (void)
 }
 
 RandomBoxPositionAllocator::RandomBoxPositionAllocator ()
-{
-}
+{}
 RandomBoxPositionAllocator::~RandomBoxPositionAllocator ()
-{
-}
+{}
 
 void
 RandomBoxPositionAllocator::SetX (Ptr<RandomVariableStream> x)
@@ -405,11 +398,9 @@ RandomDiscPositionAllocator::GetTypeId (void)
 }
 
 RandomDiscPositionAllocator::RandomDiscPositionAllocator ()
-{
-}
+{}
 RandomDiscPositionAllocator::~RandomDiscPositionAllocator ()
-{
-}
+{}
 
 void
 RandomDiscPositionAllocator::SetTheta (Ptr<RandomVariableStream> theta)
@@ -495,8 +486,7 @@ UniformDiscPositionAllocator::UniformDiscPositionAllocator ()
   m_rv = CreateObject<UniformRandomVariable> ();
 }
 UniformDiscPositionAllocator::~UniformDiscPositionAllocator ()
-{
-}
+{}
 
 void
 UniformDiscPositionAllocator::SetRho (double rho)
@@ -527,7 +517,7 @@ UniformDiscPositionAllocator::GetNext (void) const
       x = m_rv->GetValue (-m_rho, m_rho);
       y = m_rv->GetValue (-m_rho, m_rho);
     }
-  while (std::sqrt (x*x + y*y) > m_rho);
+  while (std::sqrt (x * x + y * y) > m_rho);
 
   x += m_x;
   y += m_y;
@@ -543,4 +533,4 @@ UniformDiscPositionAllocator::AssignStreams (int64_t stream)
 }
 
 
-} // namespace ns3 
+} // namespace ns3

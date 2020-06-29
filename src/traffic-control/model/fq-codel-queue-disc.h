@@ -35,7 +35,8 @@ namespace ns3 {
  * \brief A flow queue used by the FqCoDel queue disc
  */
 
-class FqCoDelFlow : public QueueDiscClass {
+class FqCoDelFlow : public QueueDiscClass
+{
 public:
   /**
    * \brief Get the type ID.
@@ -54,11 +55,11 @@ public:
    * \brief Used to determine the status of this flow queue
    */
   enum FlowStatus
-    {
-      INACTIVE,
-      NEW_FLOW,
-      OLD_FLOW
-    };
+  {
+    INACTIVE,
+    NEW_FLOW,
+    OLD_FLOW
+  };
 
   /**
    * \brief Set the deficit for this flow
@@ -109,7 +110,8 @@ private:
  * \brief A FqCoDel packet queue disc
  */
 
-class FqCoDelQueueDisc : public QueueDisc {
+class FqCoDelQueueDisc : public QueueDisc
+{
 public:
   /**
    * \brief Get the type ID.
@@ -123,19 +125,19 @@ public:
 
   virtual ~FqCoDelQueueDisc ();
 
-   /**
-    * \brief Set the quantum value.
-    *
-    * \param quantum The number of bytes each queue gets to dequeue on each round of the scheduling algorithm
-    */
-   void SetQuantum (uint32_t quantum);
+  /**
+   * \brief Set the quantum value.
+   *
+   * \param quantum The number of bytes each queue gets to dequeue on each round of the scheduling algorithm
+   */
+  void SetQuantum (uint32_t quantum);
 
-   /**
-    * \brief Get the quantum value.
-    *
-    * \returns The number of bytes each queue gets to dequeue on each round of the scheduling algorithm
-    */
-   uint32_t GetQuantum (void) const;
+  /**
+   * \brief Get the quantum value.
+   *
+   * \returns The number of bytes each queue gets to dequeue on each round of the scheduling algorithm
+   */
+  uint32_t GetQuantum (void) const;
 
   // Reasons for dropping packets
   static constexpr const char* UNCLASSIFIED_DROP = "Unclassified drop";  //!< No packet filter able to classify packet

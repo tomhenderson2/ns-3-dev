@@ -199,7 +199,6 @@ public:
    */
   PcapHelper::DataLinkType GetPcapDataLinkType (void) const;
 
-
 protected:
   /**
    * \param file the pcap file wrapper
@@ -236,7 +235,6 @@ protected:
   ObjectFactory m_errorRateModel; ///< error rate model
   ObjectFactory m_frameCaptureModel; ///< frame capture model
   ObjectFactory m_preambleDetectionModel; ///< preamble detection model
-
 
 private:
   /**
@@ -501,7 +499,6 @@ public:
   * \return the number of stream indices assigned by this helper
   */
   int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
-
 
 protected:
   ObjectFactory m_stationManager;            ///< station manager

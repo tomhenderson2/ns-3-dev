@@ -13,7 +13,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 // This example is used to validate error rate models for DSSS rates.
@@ -69,7 +69,7 @@ int main (int argc, char *argv[])
           double psNist = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0,snr / 10.0), FrameSize * 8);
           if (psNist < 0.0 || psNist > 1.0)
             {
-              std::cout<<psNist<<std::endl;
+              std::cout << psNist << std::endl;
               //error
               exit (1);
             }

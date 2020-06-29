@@ -67,7 +67,6 @@ public:
    */
   void FillBlockAckBitmap (CtrlBAckResponseHeader *blockAckHeader);
 
-
 private:
   /**
    * Reset portion of bitmap function

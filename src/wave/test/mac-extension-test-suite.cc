@@ -69,6 +69,7 @@ public:
    * \param inCchInterval the CCH interval
    */
   void NotifyGuardStartNow (Time duration, bool inCchInterval);
+
 private:
   /**
    * Test interval after function
@@ -98,11 +99,9 @@ public:
    */
   CoordinationTestListener (ChannelCoordinationTestCase *coordinatorTest)
     : m_coordinatorTest (coordinatorTest)
-  {
-  }
+  {}
   virtual ~CoordinationTestListener (void)
-  {
-  }
+  {}
   virtual void NotifyCchSlotStart (Time duration)
   {
     m_coordinatorTest->NotifyCchStartNow (duration);
@@ -120,11 +119,9 @@ public:
 
 ChannelCoordinationTestCase::ChannelCoordinationTestCase (void)
   : TestCase ("channel-coordination")
-{
-}
+{}
 ChannelCoordinationTestCase::~ChannelCoordinationTestCase (void)
-{
-}
+{}
 
 void
 ChannelCoordinationTestCase::TestIntervalAfter (bool cchi, bool schi, bool guardi)
@@ -352,20 +349,16 @@ private:
    * \param address the address
    * \returns true if successful
    */
-  bool ReceiveVsa (Ptr<const Packet> pkt,const Address & address, uint32_t, uint32_t);
+  bool ReceiveVsa (Ptr<const Packet> pkt,const Address &address, uint32_t, uint32_t);
 
   Ptr<WaveNetDevice>  m_sender; ///< sender
 };
 
 ChannelRoutingTestCase::ChannelRoutingTestCase (void)
   : TestCase ("channel-routing")
-{
-
-}
+{}
 ChannelRoutingTestCase::~ChannelRoutingTestCase (void)
-{
-
-}
+{}
 void
 ChannelRoutingTestCase::SendWsmp (bool shouldSucceed, const TxInfo &txInfo)
 {
@@ -536,6 +529,7 @@ class ChannelAccessTestCase : public TestCase
 public:
   ChannelAccessTestCase (void);
   virtual ~ChannelAccessTestCase (void);
+
 private:
   /**
    * Test continuous function
@@ -599,12 +593,9 @@ private:
 
 ChannelAccessTestCase::ChannelAccessTestCase (void)
   : TestCase ("channel-access")
-{
-}
+{}
 ChannelAccessTestCase::~ChannelAccessTestCase (void)
-{
-
-}
+{}
 void
 ChannelAccessTestCase::TestContinuous (SchInfo &info, bool shouldSucceed)
 {
@@ -677,7 +668,7 @@ bool
 ChannelAccessTestCase::Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender)
 {
   uint8_t *data = new uint8_t [pkt->GetSize ()];
-  pkt->CopyData(data, pkt->GetSize ());
+  pkt->CopyData (data, pkt->GetSize ());
 
   uint32_t seq = data [0];
   seq <<= 8;
@@ -1024,6 +1015,7 @@ class AnnexC_TestCase : public TestCase
 public:
   AnnexC_TestCase ();
   virtual ~AnnexC_TestCase ();
+
 private:
   virtual void DoRun (void);
 
@@ -1051,12 +1043,10 @@ private:
 
 AnnexC_TestCase::AnnexC_TestCase (void)
   : TestCase ("annex-c")
-{
-}
+{}
 
 AnnexC_TestCase::~AnnexC_TestCase (void)
-{
-}
+{}
 
 void
 AnnexC_TestCase::SendPacket  (uint32_t packetSize, const TxInfo & txInfo, uint32_t sequence)
@@ -1091,7 +1081,7 @@ bool
 AnnexC_TestCase::Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender)
 {
   uint8_t *data = new uint8_t [pkt->GetSize ()];
-  pkt->CopyData(data, pkt->GetSize ());
+  pkt->CopyData (data, pkt->GetSize ());
 
   uint32_t seq = data [0];
   seq <<= 8;

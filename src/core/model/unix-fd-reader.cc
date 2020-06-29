@@ -45,7 +45,10 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("FdReader");
 
 FdReader::FdReader ()
-  : m_fd (-1), m_readCallback (0), m_readThread (0), m_stop (false),
+  : m_fd (-1),
+    m_readCallback (0),
+    m_readThread (0),
+    m_stop (false),
     m_destroyEvent ()
 {
   NS_LOG_FUNCTION (this);
@@ -174,7 +177,7 @@ void FdReader::Run (void)
   FD_SET (m_fd, &rfds);
   FD_SET (m_evpipe[0], &rfds);
 
-  for (;;)
+  for (;; )
     {
       int r;
       fd_set readfds = rfds;
@@ -188,7 +191,7 @@ void FdReader::Run (void)
       if (FD_ISSET (m_evpipe[0], &readfds))
         {
           // drain the event pipe
-          for (;;)
+          for (;; )
             {
               char buf[1024];
               ssize_t len = read (m_evpipe[0], buf, sizeof (buf));

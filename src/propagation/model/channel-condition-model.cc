@@ -42,12 +42,10 @@ ChannelCondition::GetTypeId (void)
 }
 
 ChannelCondition::ChannelCondition ()
-{
-}
+{}
 
 ChannelCondition::~ChannelCondition ()
-{
-}
+{}
 
 ChannelCondition::LosConditionValue
 ChannelCondition::GetLosCondition () const
@@ -76,12 +74,10 @@ ChannelConditionModel::GetTypeId (void)
 }
 
 ChannelConditionModel::ChannelConditionModel ()
-{
-}
+{}
 
 ChannelConditionModel::~ChannelConditionModel ()
-{
-}
+{}
 
 // ------------------------------------------------------------------------- //
 
@@ -99,12 +95,10 @@ AlwaysLosChannelConditionModel::GetTypeId (void)
 }
 
 AlwaysLosChannelConditionModel::AlwaysLosChannelConditionModel ()
-{
-}
+{}
 
 AlwaysLosChannelConditionModel::~AlwaysLosChannelConditionModel ()
-{
-}
+{}
 
 Ptr<ChannelCondition>
 AlwaysLosChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
@@ -141,12 +135,10 @@ NeverLosChannelConditionModel::GetTypeId (void)
 }
 
 NeverLosChannelConditionModel::NeverLosChannelConditionModel ()
-{
-}
+{}
 
 NeverLosChannelConditionModel::~NeverLosChannelConditionModel ()
-{
-}
+{}
 
 Ptr<ChannelCondition>
 NeverLosChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
@@ -194,8 +186,7 @@ ThreeGppChannelConditionModel::ThreeGppChannelConditionModel ()
 }
 
 ThreeGppChannelConditionModel::~ThreeGppChannelConditionModel ()
-{
-}
+{}
 
 void ThreeGppChannelConditionModel::DoDispose ()
 {
@@ -319,12 +310,10 @@ ThreeGppRmaChannelConditionModel::GetTypeId (void)
 
 ThreeGppRmaChannelConditionModel::ThreeGppRmaChannelConditionModel ()
   : ThreeGppChannelConditionModel ()
-{
-}
+{}
 
 ThreeGppRmaChannelConditionModel::~ThreeGppRmaChannelConditionModel ()
-{
-}
+{}
 
 double
 ThreeGppRmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -367,12 +356,10 @@ ThreeGppUmaChannelConditionModel::GetTypeId (void)
 
 ThreeGppUmaChannelConditionModel::ThreeGppUmaChannelConditionModel ()
   : ThreeGppChannelConditionModel ()
-{
-}
+{}
 
 ThreeGppUmaChannelConditionModel::~ThreeGppUmaChannelConditionModel ()
-{
-}
+{}
 
 double
 ThreeGppUmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -437,12 +424,10 @@ ThreeGppUmiStreetCanyonChannelConditionModel::GetTypeId (void)
 
 ThreeGppUmiStreetCanyonChannelConditionModel::ThreeGppUmiStreetCanyonChannelConditionModel ()
   : ThreeGppChannelConditionModel ()
-{
-}
+{}
 
 ThreeGppUmiStreetCanyonChannelConditionModel::~ThreeGppUmiStreetCanyonChannelConditionModel ()
-{
-}
+{}
 
 double
 ThreeGppUmiStreetCanyonChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -492,12 +477,10 @@ ThreeGppIndoorMixedOfficeChannelConditionModel::GetTypeId (void)
 
 ThreeGppIndoorMixedOfficeChannelConditionModel::ThreeGppIndoorMixedOfficeChannelConditionModel ()
   : ThreeGppChannelConditionModel ()
-{
-}
+{}
 
 ThreeGppIndoorMixedOfficeChannelConditionModel::~ThreeGppIndoorMixedOfficeChannelConditionModel ()
-{
-}
+{}
 
 double
 ThreeGppIndoorMixedOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -551,12 +534,10 @@ ThreeGppIndoorOpenOfficeChannelConditionModel::GetTypeId (void)
 
 ThreeGppIndoorOpenOfficeChannelConditionModel::ThreeGppIndoorOpenOfficeChannelConditionModel ()
   : ThreeGppChannelConditionModel ()
-{
-}
+{}
 
 ThreeGppIndoorOpenOfficeChannelConditionModel::~ThreeGppIndoorOpenOfficeChannelConditionModel ()
-{
-}
+{}
 
 double
 ThreeGppIndoorOpenOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,

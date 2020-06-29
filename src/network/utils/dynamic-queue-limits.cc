@@ -121,21 +121,21 @@ DynamicQueueLimits::Completed (uint32_t count)
   if ((ovlimit && !inprogress) || (m_prevOvlimit && allPrevCompleted))
     {
       NS_LOG_DEBUG ("Queue starved, increase limit");
-     /*
-      * Queue considered starved if:
-      *   - The queue was over-limit in the last interval,
-      *     and there is no more data in the queue.
-      *  OR
-      *   - The queue was over-limit in the previous interval and
-      *     when enqueuing it was possible that all queued data
-      *     had been consumed.  This covers the case when queue
-      *     may have becomes starved between completion processing
-      *     running and next time enqueue was scheduled.
-      *
-      *     When queue is starved increase the limit by the amount
-      *     of bytes both sent and completed in the last interval,
-      *     plus any previous over-limit.
-      */
+      /*
+       * Queue considered starved if:
+       *   - The queue was over-limit in the last interval,
+       *     and there is no more data in the queue.
+       *  OR
+       *   - The queue was over-limit in the previous interval and
+       *     when enqueuing it was possible that all queued data
+       *     had been consumed.  This covers the case when queue
+       *     may have becomes starved between completion processing
+       *     running and next time enqueue was scheduled.
+       *
+       *     When queue is starved increase the limit by the amount
+       *     of bytes both sent and completed in the last interval,
+       *     plus any previous over-limit.
+       */
       limit += Posdiff (completed, m_prevNumQueued) + m_prevOvlimit;
       m_slackStartTime = Simulator::Now ();
       m_lowestSlack = UINTMAX;
@@ -143,30 +143,30 @@ DynamicQueueLimits::Completed (uint32_t count)
   else if (inprogress && prevInprogress && !allPrevCompleted)
     {
       NS_LOG_DEBUG ("Queue not starved, check decrease limit");
-     /*
-      * Queue was not starved, check if the limit can be decreased.
-      * A decrease is only considered if the queue has been busy in
-      * the whole interval (the check above).
-      *
-      * If there is slack, the amount of execess data queued above
-      * the the amount needed to prevent starvation, the queue limit
-      * can be decreased.  To avoid hysteresis we consider the
-      * minimum amount of slack found over several iterations of the
-      * completion routine.
-      */
+      /*
+       * Queue was not starved, check if the limit can be decreased.
+       * A decrease is only considered if the queue has been busy in
+       * the whole interval (the check above).
+       *
+       * If there is slack, the amount of execess data queued above
+       * the the amount needed to prevent starvation, the queue limit
+       * can be decreased.  To avoid hysteresis we consider the
+       * minimum amount of slack found over several iterations of the
+       * completion routine.
+       */
       uint32_t slack, slackLastObjs;
 
-     /*
-      * Slack is the maximum of
-      *   - The queue limit plus previous over-limit minus twice
-      *     the number of objects completed.  Note that two times
-      *     number of completed bytes is a basis for an upper bound
-      *     of the limit.
-      *   - Portion of objects in the last queuing operation that
-      *     was not part of non-zero previous over-limit.  That is
-      *     "round down" by non-overlimit portion of the last
-      *     queueing operation.
-      */
+      /*
+       * Slack is the maximum of
+       *   - The queue limit plus previous over-limit minus twice
+       *     the number of objects completed.  Note that two times
+       *     number of completed bytes is a basis for an upper bound
+       *     of the limit.
+       *   - Portion of objects in the last queuing operation that
+       *     was not part of non-zero previous over-limit.  That is
+       *     "round down" by non-overlimit portion of the last
+       *     queueing operation.
+       */
       slack = Posdiff (limit + m_prevOvlimit, 2 * (completed - m_numCompleted));
       slackLastObjs = m_prevOvlimit ? Posdiff (m_prevLastObjCnt, m_prevOvlimit) : 0;
 
@@ -186,7 +186,7 @@ DynamicQueueLimits::Completed (uint32_t count)
     }
 
   // Enforce bounds on limit
-  limit = std::min ((uint32_t)std::max (limit, m_minLimit), m_maxLimit);
+  limit = std::min ((uint32_t) std::max (limit, m_minLimit), m_maxLimit);
 
   if (limit != m_limit)
     {

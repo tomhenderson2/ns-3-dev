@@ -36,7 +36,8 @@ namespace ns3 {
  * will also change the network in the other instances.
  *
  */
-class Ipv4AddressGenerator {
+class Ipv4AddressGenerator
+{
 public:
   /**
    * \brief Initialise the base network, mask and address for the generator
@@ -48,7 +49,7 @@ public:
    * \param mask The network mask of the base Ipv4Address
    * \param addr The base address used for initialization
    */
-  static void Init (const Ipv4Address net, const Ipv4Mask mask, 
+  static void Init (const Ipv4Address net, const Ipv4Mask mask,
                     const Ipv4Address addr = "0.0.0.1");
 
   /**

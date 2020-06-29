@@ -165,8 +165,7 @@ private:
 template <class C>
 MemberLteFfrRrcSapProvider<C>::MemberLteFfrRrcSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 void
@@ -207,7 +206,7 @@ class MemberLteFfrRrcSapUser : public LteFfrRrcSapUser
 public:
   /**
    * Constructor
-   * 
+   *
    * \param owner the owner class
    */
   MemberLteFfrRrcSapUser (C* owner);
@@ -218,6 +217,7 @@ public:
   virtual void SetPdschConfigDedicated (uint16_t rnti, LteRrcSap::PdschConfigDedicated pdschConfigDedicated);
 
   virtual void  SendLoadInformation (EpcX2Sap::LoadInformationParams params);
+
 private:
   MemberLteFfrRrcSapUser ();
   C* m_owner; ///< the owner class
@@ -227,8 +227,7 @@ private:
 template <class C>
 MemberLteFfrRrcSapUser<C>::MemberLteFfrRrcSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 uint8_t

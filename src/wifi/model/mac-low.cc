@@ -69,26 +69,19 @@ public:
    */
   PhyMacLowListener (ns3::MacLow *macLow)
     : m_macLow (macLow)
-  {
-  }
+  {}
   virtual ~PhyMacLowListener ()
-  {
-  }
+  {}
   void NotifyRxStart (Time duration)
-  {
-  }
+  {}
   void NotifyRxEndOk (void)
-  {
-  }
+  {}
   void NotifyRxEndError (void)
-  {
-  }
+  {}
   void NotifyTxStart (Time duration, double txPowerDbm)
-  {
-  }
+  {}
   void NotifyMaybeCcaBusyStart (Time duration)
-  {
-  }
+  {}
   void NotifySwitchingStart (Time duration)
   {
     m_macLow->NotifySwitchingStartNow (duration);
@@ -102,11 +95,9 @@ public:
     m_macLow->NotifyOffNow ();
   }
   void NotifyWakeup (void)
-  {
-  }
+  {}
   void NotifyOn (void)
-  {
-  }
+  {}
 
 private:
   ns3::MacLow *m_macLow; ///< the MAC
@@ -269,8 +260,8 @@ void
 MacLow::ResetPhy (void)
 {
   m_phy->TraceDisconnectWithoutContext ("PhyRxPayloadBegin", MakeCallback (&MacLow::RxStartIndication, this));
-  m_phy->SetReceiveOkCallback (MakeNullCallback<void, Ptr<WifiPsdu>, double, WifiTxVector, std::vector<bool>> ());
-  m_phy->SetReceiveErrorCallback (MakeNullCallback<void, Ptr<WifiPsdu>> ());
+  m_phy->SetReceiveOkCallback (MakeNullCallback<void, Ptr<WifiPsdu>, double, WifiTxVector, std::vector<bool> > ());
+  m_phy->SetReceiveErrorCallback (MakeNullCallback<void, Ptr<WifiPsdu> > ());
   RemovePhyMacLowListener (m_phy);
   m_phy = 0;
 }
@@ -478,7 +469,7 @@ MacLow::IsPromisc (void) const
 }
 
 void
-MacLow::SetRxCallback (Callback<void, Ptr<WifiMacQueueItem>> callback)
+MacLow::SetRxCallback (Callback<void, Ptr<WifiMacQueueItem> > callback)
 {
   m_rxCallback = callback;
 }
@@ -585,7 +576,7 @@ MacLow::StartTransmission (Ptr<WifiMacQueueItem> mpdu,
       qosTxop->UpdateCurrentPacket (newMpdu);
 
       //Perform MPDU aggregation if possible
-      std::vector<Ptr<WifiMacQueueItem>> mpduList;
+      std::vector<Ptr<WifiMacQueueItem> > mpduList;
       if (m_mpduAggregator != 0)
         {
           mpduList = m_mpduAggregator->GetNextAmpdu (newMpdu, m_currentTxVector, txopLimit);
@@ -650,7 +641,7 @@ MacLow::NeedCtsToSelf (void) const
 
 bool
 MacLow::IsWithinSizeAndTimeLimits (Ptr<const WifiMacQueueItem> mpdu, WifiTxVector txVector,
-                                    uint32_t ampduSize, Time ppduDurationLimit)
+                                   uint32_t ampduSize, Time ppduDurationLimit)
 {
   NS_ASSERT (mpdu != 0 && mpdu->GetHeader ().IsQosData ());
 
@@ -661,7 +652,7 @@ MacLow::IsWithinSizeAndTimeLimits (Ptr<const WifiMacQueueItem> mpdu, WifiTxVecto
 
 bool
 MacLow::IsWithinSizeAndTimeLimits (uint32_t mpduSize, Mac48Address receiver, uint8_t tid,
-                                    WifiTxVector txVector, uint32_t ampduSize, Time ppduDurationLimit)
+                                   WifiTxVector txVector, uint32_t ampduSize, Time ppduDurationLimit)
 {
   NS_LOG_FUNCTION (this << mpduSize << receiver << +tid << txVector << ampduSize << ppduDurationLimit);
 
@@ -715,7 +706,7 @@ MacLow::RxStartIndication (WifiTxVector txVector, Time psduDuration)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_DEBUG ("PSDU reception started for " << psduDuration.ToDouble (Time::US)
-                << " us (txVector: " << txVector << ")");
+                                              << " us (txVector: " << txVector << ")");
   NS_ASSERT (psduDuration.IsStrictlyPositive ());
 
   if (m_normalAckTimeoutEvent.IsRunning ())
@@ -927,8 +918,8 @@ MacLow::ReceiveOk (Ptr<WifiMacQueueItem> mpdu, double rxSnr, WifiTxVector txVect
               m_waitIfsEvent = Simulator::Schedule (GetSifs (), &MacLow::WaitIfsAfterEndTxFragment, this);
             }
         }
-      else if (m_currentPacket->GetHeader (0).IsQosData () && m_currentTxop->IsQosTxop () &&
-               m_currentTxop->GetTxopLimit ().IsStrictlyPositive () && m_currentTxop->GetTxopRemaining () > GetSifs ())
+      else if (m_currentPacket->GetHeader (0).IsQosData () && m_currentTxop->IsQosTxop ()
+               && m_currentTxop->GetTxopLimit ().IsStrictlyPositive () && m_currentTxop->GetTxopRemaining () > GetSifs ())
         {
           if (m_stationManager->GetRifsPermitted ())
             {
@@ -1463,7 +1454,7 @@ MacLow::GetCtsTxVector (Mac48Address to, WifiMode rtsTxMode) const
   v.SetPreambleType (GetPreambleForTransmission (ctsMode.GetModulationClass (), m_stationManager->GetShortPreambleEnabled (), m_stationManager->UseGreenfieldForDestination (to)));
   v.SetTxPowerLevel (m_stationManager->GetDefaultTxPowerLevel ());
   v.SetChannelWidth (GetChannelWidthForTransmission (ctsMode, m_phy->GetChannelWidth ()));
-   uint16_t ctsTxGuardInterval = ConvertGuardIntervalToNanoSeconds (ctsMode, m_phy->GetShortGuardInterval (), m_phy->GetGuardInterval ());
+  uint16_t ctsTxGuardInterval = ConvertGuardIntervalToNanoSeconds (ctsMode, m_phy->GetShortGuardInterval (), m_phy->GetGuardInterval ());
   v.SetGuardInterval (ctsTxGuardInterval);
   v.SetNss (1);
   return v;
@@ -1479,7 +1470,7 @@ MacLow::GetAckTxVector (Mac48Address to, WifiMode dataTxMode) const
   v.SetPreambleType (GetPreambleForTransmission (ackMode.GetModulationClass (), m_stationManager->GetShortPreambleEnabled (), m_stationManager->UseGreenfieldForDestination (to)));
   v.SetTxPowerLevel (m_stationManager->GetDefaultTxPowerLevel ());
   v.SetChannelWidth (GetChannelWidthForTransmission (ackMode, m_phy->GetChannelWidth ()));
-   uint16_t ackTxGuardInterval = ConvertGuardIntervalToNanoSeconds (ackMode, m_phy->GetShortGuardInterval (), m_phy->GetGuardInterval ());
+  uint16_t ackTxGuardInterval = ConvertGuardIntervalToNanoSeconds (ackMode, m_phy->GetShortGuardInterval (), m_phy->GetGuardInterval ());
   v.SetGuardInterval (ackTxGuardInterval);
   v.SetNss (1);
   return v;
@@ -1495,7 +1486,7 @@ MacLow::GetBlockAckTxVector (Mac48Address to, WifiMode dataTxMode) const
   v.SetPreambleType (GetPreambleForTransmission (blockAckMode.GetModulationClass (), m_stationManager->GetShortPreambleEnabled (), m_stationManager->UseGreenfieldForDestination (to)));
   v.SetTxPowerLevel (m_stationManager->GetDefaultTxPowerLevel ());
   v.SetChannelWidth (GetChannelWidthForTransmission (blockAckMode, m_phy->GetChannelWidth ()));
-uint16_t blockAckTxGuardInterval = ConvertGuardIntervalToNanoSeconds (blockAckMode, m_phy->GetShortGuardInterval (), m_phy->GetGuardInterval ());
+  uint16_t blockAckTxGuardInterval = ConvertGuardIntervalToNanoSeconds (blockAckMode, m_phy->GetShortGuardInterval (), m_phy->GetGuardInterval ());
   v.SetGuardInterval (blockAckTxGuardInterval);
   v.SetNss (1);
   return v;
@@ -1595,7 +1586,7 @@ MacLow::NotifyNav (Ptr<const Packet> packet, const WifiMacHeader &hdr)
            * is permitted to reset its NAV if no PHY-RXSTART.indication is detected from the PHY during a
            * period with a duration of (2 * aSIFSTime) + (CTS_Time) + aRxPHYStartDelay + (2 * aSlotTime)
            * starting at the PHY-RXEND.indication corresponding to the detection of the RTS frame. The
-           * “CTS_Time” shall be calculated using the length of the CTS frame and the data rate at which
+           * CTS_Time shall be calculated using the length of the CTS frame and the data rate at which
            * the RTS frame used for the most recent NAV update was received.
            */
           WifiMacHeader cts;
@@ -1775,7 +1766,7 @@ MacLow::CtsTimeout (void)
   Ptr<QosTxop> qosTxop = DynamicCast<QosTxop> (m_currentTxop);
   if (qosTxop != 0)
     {
-      qosTxop->NotifyMissedCts (std::list<Ptr<WifiMacQueueItem>> (m_currentPacket->begin (), m_currentPacket->end ()));
+      qosTxop->NotifyMissedCts (std::list<Ptr<WifiMacQueueItem> > (m_currentPacket->begin (), m_currentPacket->end ()));
     }
   else
     {
@@ -1842,7 +1833,7 @@ MacLow::SendRtsForPacket (void)
   // a value of aSIFSTime + aSlotTime + aRxPHYStartDelay (IEEE 802.11-2016 sec. 10.3.2.7).
   // aRxPHYStartDelay equals the time to transmit the PHY header.
   Time timerDelay = txDuration + GetSifs () + GetSlotTime ()
-                    + m_phy->CalculatePhyPreambleAndHeaderDuration (rtsTxVector);
+    + m_phy->CalculatePhyPreambleAndHeaderDuration (rtsTxVector);
   NS_ASSERT (m_ctsTimeoutEvent.IsExpired ());
   NotifyCtsTimeoutStartNow (timerDelay);
   m_ctsTimeoutEvent = Simulator::Schedule (timerDelay, &MacLow::CtsTimeout, this);
@@ -1862,7 +1853,7 @@ MacLow::StartDataTxTimers (WifiTxVector dataTxVector)
       WifiTxVector ackTxVector = GetAckTxVector (m_currentPacket->GetAddr1 (),
                                                  dataTxVector.GetMode ());
       Time timerDelay = txDuration + GetSifs () + GetSlotTime ()
-                        + m_phy->CalculatePhyPreambleAndHeaderDuration (ackTxVector);
+        + m_phy->CalculatePhyPreambleAndHeaderDuration (ackTxVector);
       NS_ASSERT (m_normalAckTimeoutEvent.IsExpired ());
       NotifyAckTimeoutStartNow (timerDelay);
       m_normalAckTimeoutEvent = Simulator::Schedule (timerDelay, &MacLow::NormalAckTimeout, this);
@@ -1875,7 +1866,7 @@ MacLow::StartDataTxTimers (WifiTxVector dataTxVector)
       WifiTxVector blockAckTxVector = GetBlockAckTxVector (m_currentPacket->GetAddr1 (),
                                                            dataTxVector.GetMode ());
       Time timerDelay = txDuration + GetSifs () + GetSlotTime ()
-                        + m_phy->CalculatePhyPreambleAndHeaderDuration (blockAckTxVector);
+        + m_phy->CalculatePhyPreambleAndHeaderDuration (blockAckTxVector);
       NS_ASSERT (m_blockAckTimeoutEvent.IsExpired ());
       NotifyAckTimeoutStartNow (timerDelay);
       m_blockAckTimeoutEvent = Simulator::Schedule (timerDelay, &MacLow::BlockAckTimeout, this);
@@ -1894,9 +1885,9 @@ MacLow::StartDataTxTimers (WifiTxVector dataTxVector)
         }
       m_waitIfsEvent = Simulator::Schedule (delay, &MacLow::WaitIfsAfterEndTxFragment, this);
     }
-  else if (m_currentPacket->GetHeader (0).IsQosData () && m_currentTxop->IsQosTxop () &&
-           m_currentTxop->GetTxopLimit ().IsStrictlyPositive () && m_currentTxop->GetTxopRemaining () > GetSifs ())
-   {
+  else if (m_currentPacket->GetHeader (0).IsQosData () && m_currentTxop->IsQosTxop ()
+           && m_currentTxop->GetTxopLimit ().IsStrictlyPositive () && m_currentTxop->GetTxopRemaining () > GetSifs ())
+    {
       Time delay = txDuration;
       if (m_stationManager->GetRifsPermitted ())
         {
@@ -1959,24 +1950,24 @@ MacLow::SendDataPacket (void)
         {
           switch (m_currentPacket->GetHeader (0).GetType ())
             {
-            case WIFI_MAC_DATA:
-              m_currentPacket->GetHeader (0).SetType (WIFI_MAC_DATA_CFACK, false);
-              break;
-            case WIFI_MAC_DATA_CFPOLL:
-              m_currentPacket->GetHeader (0).SetType (WIFI_MAC_DATA_CFACK_CFPOLL, false);
-              break;
-            case WIFI_MAC_DATA_NULL:
-              m_currentPacket->GetHeader (0).SetType (WIFI_MAC_DATA_NULL_CFACK, false);
-              break;
-            case WIFI_MAC_DATA_NULL_CFPOLL:
-              m_currentPacket->GetHeader (0).SetType (WIFI_MAC_DATA_NULL_CFACK_CFPOLL, false);
-              break;
-            case WIFI_MAC_CTL_END:
-              m_currentPacket->GetHeader (0).SetType (WIFI_MAC_CTL_END_ACK, false);
-              break;
-            default:
-              NS_ASSERT (false);
-              break;
+              case WIFI_MAC_DATA:
+                m_currentPacket->GetHeader (0).SetType (WIFI_MAC_DATA_CFACK, false);
+                break;
+              case WIFI_MAC_DATA_CFPOLL:
+                m_currentPacket->GetHeader (0).SetType (WIFI_MAC_DATA_CFACK_CFPOLL, false);
+                break;
+              case WIFI_MAC_DATA_NULL:
+                m_currentPacket->GetHeader (0).SetType (WIFI_MAC_DATA_NULL_CFACK, false);
+                break;
+              case WIFI_MAC_DATA_NULL_CFPOLL:
+                m_currentPacket->GetHeader (0).SetType (WIFI_MAC_DATA_NULL_CFACK_CFPOLL, false);
+                break;
+              case WIFI_MAC_CTL_END:
+                m_currentPacket->GetHeader (0).SetType (WIFI_MAC_CTL_END_ACK, false);
+                break;
+              default:
+                NS_ASSERT (false);
+                break;
             }
           NS_ASSERT (m_cfAckInfo.address != Mac48Address ());
           //Standard says that, for frames of type Data+CF-Ack, Data+CF-Poll+CF-Ack, and CF-Poll+CF-Ack,
@@ -2240,8 +2231,7 @@ MacLow::StoreMpduIfNeeded (Ptr<WifiMacQueueItem> mpdu)
       BufferedPacketI i = (*it).second.second.begin ();
       for (; i != (*it).second.second.end ()
            && QosUtilsMapSeqControlToUniqueInteger ((*i)->GetHeader ().GetSequenceControl (), endSequence) < mappedSeqControl; i++)
-        {
-        }
+        {}
       (*it).second.second.insert (i, mpdu);
 
       //Update block ack cache
@@ -2273,7 +2263,7 @@ MacLow::CreateBlockAckAgreement (const MgtAddBaResponseHeader *respHdr, Mac48Add
   agreement.SetTimeout (respHdr->GetTimeout ());
   agreement.SetStartingSequence (startingSeq);
 
-  std::list<Ptr<WifiMacQueueItem>> buffer (0);
+  std::list<Ptr<WifiMacQueueItem> > buffer (0);
   AgreementKey key (originator, respHdr->GetTid ());
   AgreementValue value (agreement, buffer);
   m_bAckAgreements.insert (std::make_pair (key, value));

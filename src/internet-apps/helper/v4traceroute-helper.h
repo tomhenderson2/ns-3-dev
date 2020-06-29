@@ -92,7 +92,6 @@ public:
    */
   static void PrintTraceRouteAt (Ptr<Node> node, Ptr<OutputStreamWrapper> stream);
 
-
 private:
   /**
    * \brief Do the actual application installation in the node

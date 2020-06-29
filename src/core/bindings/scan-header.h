@@ -4,7 +4,7 @@
 
 using namespace ns3;
 
-namespace 
+namespace
 {
 
 static inline Ptr<Object>
@@ -28,7 +28,7 @@ __dummy_function_to_force_template_instantiation_v2 ()
   t1 > t2;
 
 
-  int64x64_t s1(2), s2(3), s3;
+  int64x64_t s1 (2), s2 (3), s3;
   s1 = s2 + s3;
   s1 = s2 - s3;
   s1 < s2;
@@ -37,7 +37,7 @@ __dummy_function_to_force_template_instantiation_v2 ()
   s1 != s2;
   s1 >= s2;
   s1 > s2;
-  
+
 }
 
 }

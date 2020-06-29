@@ -100,56 +100,56 @@ WifiOfdmMaskSlopesTestCase::WifiOfdmMaskSlopesTestCase (const char* str, WifiPhy
 
   switch (standard)
     {
-    case WIFI_PHY_STANDARD_80211_5MHZ:
-      NS_ASSERT (bw == 5);
-      freq = 5860;
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
-      break;
-    case WIFI_PHY_STANDARD_80211_10MHZ:
-      NS_ASSERT (bw == 10);
-      freq = 5860;
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
-      break;
+      case WIFI_PHY_STANDARD_80211_5MHZ:
+        NS_ASSERT (bw == 5);
+        freq = 5860;
+        m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
+        break;
+      case WIFI_PHY_STANDARD_80211_10MHZ:
+        NS_ASSERT (bw == 10);
+        freq = 5860;
+        m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
+        break;
 
-    // 11g and 11a
-    case WIFI_PHY_STANDARD_80211g:
-      freq = 2412;
-    // no break on purpose
-    case WIFI_PHY_STANDARD_80211a:
-    case WIFI_PHY_STANDARD_holland:
-      NS_ASSERT (bw == 20);
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
-      break;
+      // 11g and 11a
+      case WIFI_PHY_STANDARD_80211g:
+        freq = 2412;
+      // no break on purpose
+      case WIFI_PHY_STANDARD_80211a:
+      case WIFI_PHY_STANDARD_holland:
+        NS_ASSERT (bw == 20);
+        m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
+        break;
 
-    // 11n
-    case WIFI_PHY_STANDARD_80211n_2_4GHZ:
-      freq = 2402 + (bw / 2); //so as to have 2412/2422 for 20/40
-    // no break on purpose
-    case WIFI_PHY_STANDARD_80211n_5GHZ:
-      NS_ASSERT (bw == 20 || bw == 40);
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
-      break;
+      // 11n
+      case WIFI_PHY_STANDARD_80211n_2_4GHZ:
+        freq = 2402 + (bw / 2); //so as to have 2412/2422 for 20/40
+      // no break on purpose
+      case WIFI_PHY_STANDARD_80211n_5GHZ:
+        NS_ASSERT (bw == 20 || bw == 40);
+        m_actualSpectrum = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
+        break;
 
-    // 11ac
-    case WIFI_PHY_STANDARD_80211ac:
-      NS_ASSERT (bw == 20 || bw == 40 || bw == 80 || bw == 160);
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
-      break;
+      // 11ac
+      case WIFI_PHY_STANDARD_80211ac:
+        NS_ASSERT (bw == 20 || bw == 40 || bw == 80 || bw == 160);
+        m_actualSpectrum = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
+        break;
 
-    // 11ax
-    case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
-      NS_ASSERT (bw != 160); // not enough space in 2.4 GHz bands
-      freq = 2402 + (bw / 2); //so as to have 2412/2422 for 20/40
-    // no break on purpose
-    case WIFI_PHY_STANDARD_80211ax_5GHZ:
-      NS_ASSERT (bw == 20 || bw == 40 || bw == 80 || bw == 160);
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
-      break;
+      // 11ax
+      case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
+        NS_ASSERT (bw != 160); // not enough space in 2.4 GHz bands
+        freq = 2402 + (bw / 2); //so as to have 2412/2422 for 20/40
+      // no break on purpose
+      case WIFI_PHY_STANDARD_80211ax_5GHZ:
+        NS_ASSERT (bw == 20 || bw == 40 || bw == 80 || bw == 160);
+        m_actualSpectrum = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw);
+        break;
 
-    // other
-    default:
-      NS_FATAL_ERROR ("Standard unknown or non-OFDM");
-      break;
+      // other
+      default:
+        NS_FATAL_ERROR ("Standard unknown or non-OFDM");
+        break;
     }
 
   NS_LOG_INFO ("Build expected left PSD");
@@ -169,8 +169,7 @@ WifiOfdmMaskSlopesTestCase::WifiOfdmMaskSlopesTestCase (const char* str, WifiPhy
 }
 
 WifiOfdmMaskSlopesTestCase::~WifiOfdmMaskSlopesTestCase ()
-{
-}
+{}
 
 void
 WifiOfdmMaskSlopesTestCase::InterpolateAndAppendValues (IndexPowerVect &vect, IndexPowerPair start, IndexPowerPair stop,

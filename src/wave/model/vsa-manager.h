@@ -88,9 +88,7 @@ struct VsaInfo
       channelNumber (channel),
       repeatRate (repeat),
       sendInterval (interval)
-  {
-
-  }
+  {}
 };
 
 /**
@@ -101,7 +99,7 @@ struct VsaInfo
  *
  * The channel interval and channel number indicating how to transmit VSA frames.
  * However making the VSA transmitted strictly in required channel interval and channel number
- * is hard to achieve. For example, if current channel is assigned “Alternating Access” and higher layer wants
+ * is hard to achieve. For example, if current channel is assigned Alternating Access and higher layer wants
  * VSA transmitted only in CCHI (VSA_TRANSMIT_IN_CCHI), but when packet is dequeued from
  * the internal queue of MAC layer in SCHI and can contend for channel access, how to deal with
  * this case? Reinserting into the head of the queue and dequeuing the second packet is not a good
@@ -151,6 +149,7 @@ public:
    * \param oi cancel VSA transmission specified by organization identifier
    */
   void RemoveByOrganizationIdentifier (const OrganizationIdentifier &oi);
+
 private:
   void DoDispose (void);
   void DoInitialize (void);

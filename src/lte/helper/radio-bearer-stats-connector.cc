@@ -119,8 +119,7 @@ UlRxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path,
 
 RadioBearerStatsConnector::RadioBearerStatsConnector ()
   : m_connected (false)
-{
-}
+{}
 
 void
 RadioBearerStatsConnector::EnableRlcStats (Ptr<RadioBearerStatsCalculator> rlcStats)
@@ -310,9 +309,9 @@ RadioBearerStatsConnector::ConnectTracesDrbEnb (std::string context, uint64_t im
       arg->cellId = cellId;
       arg->stats = m_pdcpStats;
       bool foundTxPdcp = Config::ConnectFailSafe (basePath + "/LtePdcp/TxPDU",
-                       MakeBoundCallback (&DlTxPduCallback, arg));
+                                                  MakeBoundCallback (&DlTxPduCallback, arg));
       bool foundRxPdcp = Config::ConnectFailSafe (basePath + "/LtePdcp/RxPDU",
-                       MakeBoundCallback (&UlRxPduCallback, arg));
+                                                  MakeBoundCallback (&UlRxPduCallback, arg));
       if (!foundTxPdcp && !foundRxPdcp)
         {
           NS_LOG_WARN ("Unable to connect PDCP traces. This may happen if RlcSm is used");
@@ -346,9 +345,9 @@ RadioBearerStatsConnector::ConnectTracesDrbUe (std::string context, uint64_t ims
       arg->cellId = cellId;
       arg->stats = m_pdcpStats;
       bool foundTxPdcp = Config::ConnectFailSafe (basePath + "/LtePdcp/TxPDU",
-                       MakeBoundCallback (&UlTxPduCallback, arg));
+                                                  MakeBoundCallback (&UlTxPduCallback, arg));
       bool foundRxPdcp = Config::ConnectFailSafe (basePath + "/LtePdcp/RxPDU",
-                       MakeBoundCallback (&DlRxPduCallback, arg));
+                                                  MakeBoundCallback (&DlRxPduCallback, arg));
       if (!foundTxPdcp && !foundRxPdcp)
         {
           NS_LOG_WARN ("Unable to connect PDCP traces. This may happen if RlcSm is used");

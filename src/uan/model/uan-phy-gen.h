@@ -56,6 +56,7 @@ public:
   static TypeId GetTypeId (void);
 
   virtual double CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
+
 private:
   double m_thresh;  //!< SINR threshold.
 
@@ -215,10 +216,10 @@ public:
  * clearing time between symbols transmitted on the same frequency.
  * This clearing time combats ISI from channel delay spread and also has
  * a byproduct of possibly reducing interference from other transmitted packets.
- * 
- * Thanks to Randall Plate for the latest model revision based on the following 
+ *
+ * Thanks to Randall Plate for the latest model revision based on the following
  * papers:
- * <ul> 
+ * <ul>
  * <li>Parrish, "System Design Considerations for Undersea Networks: Link and Multiple Access Protocols"
  * <li>Siderius, "Effects of Ocean Thermocline Variability on Noncoherent Underwater Acoustic Communications"
  * <li>Rao, "Channel Coding Techniques for Wireless Communications", ch 2
@@ -247,6 +248,7 @@ public:
                              UanPdp pdp,
                              const UanTransducer::ArrivalList &arrivalList
                              ) const;
+
 private:
   uint32_t m_hops;  //!< Number of hops.
 

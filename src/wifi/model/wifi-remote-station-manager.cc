@@ -324,7 +324,7 @@ WifiRemoteStationManager::GetGuardInterval (void) const
       Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice> (m_wifiPhy->GetDevice ());
       Ptr<HeConfiguration> heConfiguration = device->GetHeConfiguration ();
       NS_ASSERT (heConfiguration); //If HE is supported, we should have a HE configuration attached
-      gi = static_cast<uint16_t>(heConfiguration->GetGuardInterval ().GetNanoSeconds ());
+      gi = static_cast<uint16_t> (heConfiguration->GetGuardInterval ().GetNanoSeconds ());
     }
   return gi;
 }
@@ -596,18 +596,18 @@ WifiRemoteStationManager::GetRtsTxVector (Mac48Address address)
   NS_LOG_FUNCTION (this << address);
   if (address.IsGroup ())
     {
-        WifiMode mode = GetNonUnicastMode ();
-        WifiTxVector v;
-        v.SetMode (mode);
-        v.SetPreambleType (GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled (), UseGreenfieldForDestination (address)));
-        v.SetTxPowerLevel (m_defaultTxPowerLevel);
-        v.SetChannelWidth (GetChannelWidthForTransmission (mode, m_wifiPhy->GetChannelWidth ()));
-        v.SetGuardInterval (ConvertGuardIntervalToNanoSeconds (mode, DynamicCast<WifiNetDevice> (m_wifiPhy->GetDevice ())));
-        v.SetNTx (1);
-        v.SetNss (1);
-        v.SetNess (0);
-        v.SetStbc (0);
-        return v;
+      WifiMode mode = GetNonUnicastMode ();
+      WifiTxVector v;
+      v.SetMode (mode);
+      v.SetPreambleType (GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled (), UseGreenfieldForDestination (address)));
+      v.SetTxPowerLevel (m_defaultTxPowerLevel);
+      v.SetChannelWidth (GetChannelWidthForTransmission (mode, m_wifiPhy->GetChannelWidth ()));
+      v.SetGuardInterval (ConvertGuardIntervalToNanoSeconds (mode, DynamicCast<WifiNetDevice> (m_wifiPhy->GetDevice ())));
+      v.SetNTx (1);
+      v.SetNss (1);
+      v.SetNess (0);
+      v.SetStbc (0);
+      return v;
     }
   return DoGetRtsTxVector (Lookup (address));
 }

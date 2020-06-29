@@ -41,10 +41,11 @@ class NetDevice;
 
 /**
  * \ingroup nsctcp
- * 
+ *
  * \brief Nsc wrapper glue, to interface with the Ipv4 protocol underneath.
  */
-class NscTcpL4Protocol : public IpL4Protocol {
+class NscTcpL4Protocol : public IpL4Protocol
+{
 public:
   static const uint8_t PROT_NUMBER; //!< protocol number (0x6)
   /**
@@ -91,20 +92,20 @@ public:
    * \brief Allocate an IPv4 Endpoint
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (void);
+  Ipv4EndPoint * Allocate (void);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param address address to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ipv4Address address);
+  Ipv4EndPoint * Allocate (Ipv4Address address);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -112,7 +113,7 @@ public:
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -122,9 +123,9 @@ public:
    * \param peerPort remote port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice,
-                          Ipv4Address localAddress, uint16_t localPort,
-                          Ipv4Address peerAddress, uint16_t peerPort);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice,
+                           Ipv4Address localAddress, uint16_t localPort,
+                           Ipv4Address peerAddress, uint16_t peerPort);
 
 
   /**
@@ -146,9 +147,11 @@ public:
   // From IpL4Protocol
   virtual IpL4Protocol::DownTargetCallback GetDownTarget (void) const;
   virtual IpL4Protocol::DownTargetCallback6 GetDownTarget6 (void) const;
+
 protected:
   virtual void DoDispose (void);
   virtual void NotifyNewAggregate ();
+
 private:
   /**
    * \brief Copy constructor

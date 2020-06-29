@@ -18,7 +18,7 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  * Contributors: Thomas Waldecker <twaldecker@rocketmail.com>
- *               Martín Giachino <martin.giachino@gmail.com>
+ *               Martn Giachino <martin.giachino@gmail.com>
  *
  * Brief description: Implementation of a ns2 movement trace file reader.
  *
@@ -107,8 +107,7 @@ public:
         time (t),
         pos (p),
         vel (v)
-    {
-    }
+    {}
     /// Sort by timestamp
     bool operator< (ReferencePoint const & o) const
     {
@@ -127,12 +126,10 @@ public:
       m_timeLimit (timeLimit),
       m_nodeCount (nodes),
       m_nextRefPoint (0)
-  {
-  }
+  {}
   /// Empty
   virtual ~Ns2MobilityHelperTest ()
-  {
-  }
+  {}
   /// Set NS-2 trace to read as single large string (don't forget to add \\n and quote \"'s)
   void SetTrace (std::string const & trace)
   {

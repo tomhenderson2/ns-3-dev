@@ -50,9 +50,9 @@ public:
   /**
    * Send a RRC PDU to the RDCP for transmission
    * This method is to be called
-   * when upper RRC entity has a RRC PDU ready to send   
-   * 
-   * \param params 
+   * when upper RRC entity has a RRC PDU ready to send
+   *
+   * \param params
    */
   virtual void TransmitPdcpSdu (TransmitPdcpSduParameters params) = 0;
 };
@@ -96,7 +96,7 @@ class LtePdcpSpecificLtePdcpSapProvider : public LtePdcpSapProvider
 public:
   /**
    * Constructor
-   * 
+   *
    * \param pdcp PDCP
    */
   LtePdcpSpecificLtePdcpSapProvider (C* pdcp);
@@ -112,13 +112,11 @@ private:
 template <class C>
 LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider (C* pdcp)
   : m_pdcp (pdcp)
-{
-}
+{}
 
 template <class C>
 LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider ()
-{
-}
+{}
 
 template <class C>
 void LtePdcpSpecificLtePdcpSapProvider<C>::TransmitPdcpSdu (TransmitPdcpSduParameters params)
@@ -150,13 +148,11 @@ private:
 template <class C>
 LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser (C* rrc)
   : m_rrc (rrc)
-{
-}
+{}
 
 template <class C>
 LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser ()
-{
-}
+{}
 
 template <class C>
 void LtePdcpSpecificLtePdcpSapUser<C>::ReceivePdcpSdu (ReceivePdcpSduParameters params)

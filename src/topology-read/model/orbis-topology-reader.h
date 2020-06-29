@@ -71,6 +71,7 @@ public:
   virtual NodeContainer Read (void);
 
 private:
+
 private:
   /**
    * \brief Copy constructor

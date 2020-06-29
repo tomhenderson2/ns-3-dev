@@ -54,8 +54,7 @@ SecondsToEmf (double seconds)
 
   // find the largest integer 'b' such that: T/C >= 2^b
   for (b = 1; (seconds / OLSR_C) >= (1 << b); ++b)
-    {
-    }
+    {}
   NS_ASSERT ((seconds / OLSR_C) < (1 << b));
   b--;
   NS_ASSERT ((seconds / OLSR_C) >= (1 << b));
@@ -103,12 +102,10 @@ EmfToSeconds (uint8_t olsrFormat)
 NS_OBJECT_ENSURE_REGISTERED (PacketHeader);
 
 PacketHeader::PacketHeader ()
-{
-}
+{}
 
 PacketHeader::~PacketHeader ()
-{
-}
+{}
 
 TypeId
 PacketHeader::GetTypeId (void)
@@ -162,12 +159,10 @@ NS_OBJECT_ENSURE_REGISTERED (MessageHeader);
 
 MessageHeader::MessageHeader ()
   : m_messageType (MessageHeader::MessageType (0))
-{
-}
+{}
 
 MessageHeader::~MessageHeader ()
-{
-}
+{}
 
 TypeId
 MessageHeader::GetTypeId (void)
@@ -191,21 +186,21 @@ MessageHeader::GetSerializedSize (void) const
   uint32_t size = OLSR_MSG_HEADER_SIZE;
   switch (m_messageType)
     {
-    case MID_MESSAGE:
-      size += m_message.mid.GetSerializedSize ();
-      break;
-    case HELLO_MESSAGE:
-      NS_LOG_DEBUG ("Hello Message Size: " << size << " + " << m_message.hello.GetSerializedSize ());
-      size += m_message.hello.GetSerializedSize ();
-      break;
-    case TC_MESSAGE:
-      size += m_message.tc.GetSerializedSize ();
-      break;
-    case HNA_MESSAGE:
-      size += m_message.hna.GetSerializedSize ();
-      break;
-    default:
-      NS_ASSERT (false);
+      case MID_MESSAGE:
+        size += m_message.mid.GetSerializedSize ();
+        break;
+      case HELLO_MESSAGE:
+        NS_LOG_DEBUG ("Hello Message Size: " << size << " + " << m_message.hello.GetSerializedSize ());
+        size += m_message.hello.GetSerializedSize ();
+        break;
+      case TC_MESSAGE:
+        size += m_message.tc.GetSerializedSize ();
+        break;
+      case HNA_MESSAGE:
+        size += m_message.hna.GetSerializedSize ();
+        break;
+      default:
+        NS_ASSERT (false);
     }
   return size;
 }
@@ -230,20 +225,20 @@ MessageHeader::Serialize (Buffer::Iterator start) const
 
   switch (m_messageType)
     {
-    case MID_MESSAGE:
-      m_message.mid.Serialize (i);
-      break;
-    case HELLO_MESSAGE:
-      m_message.hello.Serialize (i);
-      break;
-    case TC_MESSAGE:
-      m_message.tc.Serialize (i);
-      break;
-    case HNA_MESSAGE:
-      m_message.hna.Serialize (i);
-      break;
-    default:
-      NS_ASSERT (false);
+      case MID_MESSAGE:
+        m_message.mid.Serialize (i);
+        break;
+      case HELLO_MESSAGE:
+        m_message.hello.Serialize (i);
+        break;
+      case TC_MESSAGE:
+        m_message.tc.Serialize (i);
+        break;
+      case HNA_MESSAGE:
+        m_message.hna.Serialize (i);
+        break;
+      default:
+        NS_ASSERT (false);
     }
 
 }
@@ -264,20 +259,20 @@ MessageHeader::Deserialize (Buffer::Iterator start)
   size = OLSR_MSG_HEADER_SIZE;
   switch (m_messageType)
     {
-    case MID_MESSAGE:
-      size += m_message.mid.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
-      break;
-    case HELLO_MESSAGE:
-      size += m_message.hello.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
-      break;
-    case TC_MESSAGE:
-      size += m_message.tc.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
-      break;
-    case HNA_MESSAGE:
-      size += m_message.hna.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
-      break;
-    default:
-      NS_ASSERT (false);
+      case MID_MESSAGE:
+        size += m_message.mid.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
+        break;
+      case HELLO_MESSAGE:
+        size += m_message.hello.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
+        break;
+      case TC_MESSAGE:
+        size += m_message.tc.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
+        break;
+      case HNA_MESSAGE:
+        size += m_message.hna.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
+        break;
+      default:
+        NS_ASSERT (false);
     }
   return size;
 }

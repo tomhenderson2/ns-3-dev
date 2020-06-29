@@ -38,7 +38,7 @@ BridgeHelper::BridgeHelper ()
   m_deviceFactory.SetTypeId ("ns3::BridgeNetDevice");
 }
 
-void 
+void
 BridgeHelper::SetDeviceAttribute (std::string n1, const AttributeValue &v1)
 {
   NS_LOG_FUNCTION_NOARGS ();
@@ -58,7 +58,7 @@ BridgeHelper::Install (Ptr<Node> node, NetDeviceContainer c)
 
   for (NetDeviceContainer::Iterator i = c.Begin (); i != c.End (); ++i)
     {
-      NS_LOG_LOGIC ("**** Add BridgePort "<< *i);
+      NS_LOG_LOGIC ("**** Add BridgePort " << *i);
       dev->AddBridgePort (*i);
     }
   return devs;

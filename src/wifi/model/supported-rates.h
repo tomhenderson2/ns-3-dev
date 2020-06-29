@@ -71,7 +71,6 @@ public:
    */
   void SetSupportedRates (SupportedRates *rates);
 
-
 private:
   /**
    * This member points to the SupportedRates object that contains the
@@ -196,7 +195,6 @@ public:
    */
   friend class ExtendedSupportedRatesIE;
   ExtendedSupportedRatesIE extended; //!< extended supported rates info element
-
 
 private:
   uint8_t m_nRates;                      //!< Number of supported rates

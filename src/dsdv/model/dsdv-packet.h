@@ -132,6 +132,7 @@ public:
   {
     return m_dstSeqNo;
   }
+
 private:
   Ipv4Address m_dst; ///< Destination IP Address
   uint32_t m_hopCount; ///< Number of Hops

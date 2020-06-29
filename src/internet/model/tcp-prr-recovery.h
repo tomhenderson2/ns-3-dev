@@ -84,10 +84,18 @@ public:
   virtual Ptr<TcpRecoveryOps> Fork () override;
 
 private:
-  uint32_t m_prrDelivered                   {0};    //!< total bytes delivered during recovery phase
-  uint32_t m_prrOut                         {0};    //!< total bytes sent during recovery phase
-  uint32_t m_recoveryFlightSize             {0};    //!< value of bytesInFlight at the start of recovery phase
-  ReductionBound_t m_reductionBoundMode     {SSRB}; //!< mode of Reduction Bound to be used
+  uint32_t m_prrDelivered                   {
+    0
+  };                                                //!< total bytes delivered during recovery phase
+  uint32_t m_prrOut                         {
+    0
+  };                                                //!< total bytes sent during recovery phase
+  uint32_t m_recoveryFlightSize             {
+    0
+  };                                                //!< value of bytesInFlight at the start of recovery phase
+  ReductionBound_t m_reductionBoundMode     {
+    SSRB
+  };                                                //!< mode of Reduction Bound to be used
 };
 } // namespace ns3
 

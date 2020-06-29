@@ -103,8 +103,7 @@ QueueDisc::Stats::Stats ()
     nTotalRequeuedBytes (0),
     nTotalMarkedPackets (0),
     nTotalMarkedBytes (0)
-{
-}
+{}
 
 uint32_t
 QueueDisc::Stats::GetNDroppedPackets (std::string reason) const
@@ -181,29 +180,29 @@ QueueDisc::Stats::Print (std::ostream &os) const
   std::map<std::string, uint64_t>::const_iterator itb;
 
   os << std::endl << "Packets/Bytes received: "
-                  << nTotalReceivedPackets << " / "
-                  << nTotalReceivedBytes
+     << nTotalReceivedPackets << " / "
+     << nTotalReceivedBytes
      << std::endl << "Packets/Bytes enqueued: "
-                  << nTotalEnqueuedPackets << " / "
-                  << nTotalEnqueuedBytes
+     << nTotalEnqueuedPackets << " / "
+     << nTotalEnqueuedBytes
      << std::endl << "Packets/Bytes dequeued: "
-                  << nTotalDequeuedPackets << " / "
-                  << nTotalDequeuedBytes
+     << nTotalDequeuedPackets << " / "
+     << nTotalDequeuedBytes
      << std::endl << "Packets/Bytes requeued: "
-                  << nTotalRequeuedPackets << " / "
-                  << nTotalRequeuedBytes
+     << nTotalRequeuedPackets << " / "
+     << nTotalRequeuedBytes
      << std::endl << "Packets/Bytes dropped: "
-                  << nTotalDroppedPackets << " / "
-                  << nTotalDroppedBytes
+     << nTotalDroppedPackets << " / "
+     << nTotalDroppedBytes
      << std::endl << "Packets/Bytes dropped before enqueue: "
-                  << nTotalDroppedPacketsBeforeEnqueue << " / "
-                  << nTotalDroppedBytesBeforeEnqueue;
+     << nTotalDroppedPacketsBeforeEnqueue << " / "
+     << nTotalDroppedBytesBeforeEnqueue;
 
   itp = nDroppedPacketsBeforeEnqueue.begin ();
   itb = nDroppedBytesBeforeEnqueue.begin ();
 
-  while (itp != nDroppedPacketsBeforeEnqueue.end () &&
-         itb != nDroppedBytesBeforeEnqueue.end ())
+  while (itp != nDroppedPacketsBeforeEnqueue.end ()
+         && itb != nDroppedBytesBeforeEnqueue.end ())
     {
       NS_ASSERT (itp->first.compare (itb->first) == 0);
       os << std::endl << "  " << itp->first << ": "
@@ -213,14 +212,14 @@ QueueDisc::Stats::Print (std::ostream &os) const
     }
 
   os << std::endl << "Packets/Bytes dropped after dequeue: "
-                  << nTotalDroppedPacketsAfterDequeue << " / "
-                  << nTotalDroppedBytesAfterDequeue;
+     << nTotalDroppedPacketsAfterDequeue << " / "
+     << nTotalDroppedBytesAfterDequeue;
 
   itp = nDroppedPacketsAfterDequeue.begin ();
   itb = nDroppedBytesAfterDequeue.begin ();
 
-  while (itp != nDroppedPacketsAfterDequeue.end () &&
-         itb != nDroppedBytesAfterDequeue.end ())
+  while (itp != nDroppedPacketsAfterDequeue.end ()
+         && itb != nDroppedBytesAfterDequeue.end ())
     {
       NS_ASSERT (itp->first.compare (itb->first) == 0);
       os << std::endl << "  " << itp->first << ": "
@@ -230,17 +229,17 @@ QueueDisc::Stats::Print (std::ostream &os) const
     }
 
   os << std::endl << "Packets/Bytes sent: "
-                  << nTotalSentPackets << " / "
-                  << nTotalSentBytes
+     << nTotalSentPackets << " / "
+     << nTotalSentBytes
      << std::endl << "Packets/Bytes marked: "
-                  << nTotalMarkedPackets << " / "
-                  << nTotalMarkedBytes;
+     << nTotalMarkedPackets << " / "
+     << nTotalMarkedBytes;
 
   itp = nMarkedPackets.begin ();
   itb = nMarkedBytes.begin ();
 
-  while (itp != nMarkedPackets.end () &&
-         itb != nMarkedBytes.end ())
+  while (itp != nMarkedPackets.end ()
+         && itb != nMarkedBytes.end ())
     {
       NS_ASSERT (itp->first.compare (itb->first) == 0);
       os << std::endl << "  " << itp->first << ": "
@@ -321,12 +320,13 @@ TypeId QueueDisc::GetTypeId (void)
 
 QueueDisc::QueueDisc (QueueDiscSizePolicy policy)
   :  m_nPackets (0),
-     m_nBytes (0),
-     m_maxSize (QueueSize ("1p")),         // to avoid that setting the mode at construction time is ignored
-     m_running (false),
-     m_peeked (false),
-     m_sizePolicy (policy),
-     m_prohibitChangeMode (false)
+    m_nBytes (0),
+    m_maxSize (QueueSize ("1p")),
+    // to avoid that setting the mode at construction time is ignored
+    m_running (false),
+    m_peeked (false),
+    m_sizePolicy (policy),
+    m_prohibitChangeMode (false)
 {
   NS_LOG_FUNCTION (this << (uint16_t)policy);
 
@@ -336,13 +336,13 @@ QueueDisc::QueueDisc (QueueDiscSizePolicy policy)
   // internal queues, the INTERNAL_QUEUE_DROP constant is passed as the reason
   // why the packet is dropped.
   m_internalQueueDbeFunctor = [this] (Ptr<const QueueDiscItem> item)
-    {
-      return DropBeforeEnqueue (item, INTERNAL_QUEUE_DROP);
-    };
+  {
+    return DropBeforeEnqueue (item, INTERNAL_QUEUE_DROP);
+  }
   m_internalQueueDadFunctor = [this] (Ptr<const QueueDiscItem> item)
-    {
-      return DropAfterDequeue (item, INTERNAL_QUEUE_DROP);
-    };
+  {
+    return DropAfterDequeue (item, INTERNAL_QUEUE_DROP);
+  }
 
   // These lambdas call the DropBeforeEnqueue or DropAfterDequeue methods of this
   // QueueDisc object. Given that a callback to the operator() of these lambdas
@@ -351,20 +351,20 @@ QueueDisc::QueueDisc (QueueDiscSizePolicy policy)
   // and the second argument provided by such traces is passed as the reason why
   // the packet is dropped.
   m_childQueueDiscDbeFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
-    {
-      return DropBeforeEnqueue (item,
-                                m_childQueueDiscDropMsg.assign (CHILD_QUEUE_DISC_DROP).append (r).data ());
-    };
+  {
+    return DropBeforeEnqueue (item,
+                              m_childQueueDiscDropMsg.assign (CHILD_QUEUE_DISC_DROP).append (r).data ());
+  }
   m_childQueueDiscDadFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
-    {
-      return DropAfterDequeue (item,
-                               m_childQueueDiscDropMsg.assign (CHILD_QUEUE_DISC_DROP).append (r).data ());
-    };
+  {
+    return DropAfterDequeue (item,
+                             m_childQueueDiscDropMsg.assign (CHILD_QUEUE_DISC_DROP).append (r).data ());
+  }
   m_childQueueDiscMarkFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
-    {
-      return Mark (const_cast<QueueDiscItem *> (PeekPointer (item)),
-                   m_childQueueDiscMarkMsg.assign (CHILD_QUEUE_DISC_MARK).append (r).data ());
-    };
+  {
+    return Mark (const_cast<QueueDiscItem *> (PeekPointer (item)),
+                 m_childQueueDiscMarkMsg.assign (CHILD_QUEUE_DISC_MARK).append (r).data ());
+  }
 }
 
 QueueDisc::QueueDisc (QueueDiscSizePolicy policy, QueueSizeUnit unit)
@@ -429,9 +429,9 @@ QueueDisc::GetStats (void)
   // after a dequeue and then having to decrease it if the packet is dropped after
   // dequeue or requeued
   m_stats.nTotalSentPackets = m_stats.nTotalDequeuedPackets - (m_requeued ? 1 : 0)
-                              - m_stats.nTotalDroppedPacketsAfterDequeue;
+    - m_stats.nTotalDroppedPacketsAfterDequeue;
   m_stats.nTotalSentBytes = m_stats.nTotalDequeuedBytes - (m_requeued ? m_requeued->GetSize () : 0)
-                            - m_stats.nTotalDroppedBytesAfterDequeue;
+    - m_stats.nTotalDroppedBytesAfterDequeue;
 
   return m_stats;
 }
@@ -457,24 +457,24 @@ QueueDisc::GetMaxSize (void) const
 
   switch (m_sizePolicy)
     {
-    case QueueDiscSizePolicy::NO_LIMITS:
-      NS_FATAL_ERROR ("The size of this queue disc is not limited");
+      case QueueDiscSizePolicy::NO_LIMITS:
+        NS_FATAL_ERROR ("The size of this queue disc is not limited");
 
-    case QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE:
-      if (GetNInternalQueues ())
-        {
-          return GetInternalQueue (0)->GetMaxSize ();
-        }
+      case QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE:
+        if (GetNInternalQueues ())
+          {
+            return GetInternalQueue (0)->GetMaxSize ();
+          }
 
-    case QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC:
-      if (GetNQueueDiscClasses ())
-        {
-          return GetQueueDiscClass (0)->GetQueueDisc ()->GetMaxSize ();
-        }
+      case QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC:
+        if (GetNQueueDiscClasses ())
+          {
+            return GetQueueDiscClass (0)->GetQueueDisc ()->GetMaxSize ();
+          }
 
-    case QueueDiscSizePolicy::MULTIPLE_QUEUES:
-    default:
-      return m_maxSize;
+      case QueueDiscSizePolicy::MULTIPLE_QUEUES:
+      default:
+        return m_maxSize;
     }
 }
 
@@ -497,24 +497,24 @@ QueueDisc::SetMaxSize (QueueSize size)
 
   switch (m_sizePolicy)
     {
-    case QueueDiscSizePolicy::NO_LIMITS:
-      NS_FATAL_ERROR ("The size of this queue disc is not limited");
+      case QueueDiscSizePolicy::NO_LIMITS:
+        NS_FATAL_ERROR ("The size of this queue disc is not limited");
 
-    case QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE:
-      if (GetNInternalQueues ())
-        {
-          GetInternalQueue (0)->SetMaxSize (size);
-        }
+      case QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE:
+        if (GetNInternalQueues ())
+          {
+            GetInternalQueue (0)->SetMaxSize (size);
+          }
 
-    case QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC:
-      if (GetNQueueDiscClasses ())
-        {
-          GetQueueDiscClass (0)->GetQueueDisc ()->SetMaxSize (size);
-        }
+      case QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC:
+        if (GetNQueueDiscClasses ())
+          {
+            GetQueueDiscClass (0)->GetQueueDisc ()->SetMaxSize (size);
+          }
 
-    case QueueDiscSizePolicy::MULTIPLE_QUEUES:
-    default:
-      m_maxSize = size;
+      case QueueDiscSizePolicy::MULTIPLE_QUEUES:
+      default:
+        m_maxSize = size;
     }
   return true;
 }
@@ -643,18 +643,18 @@ QueueDisc::AddQueueDiscClass (Ptr<QueueDiscClass> qdClass)
   // set the parent callbacks on the child queue disc, so that it can notify
   // the parent queue disc of packets enqueued, dequeued, dropped, or marked
   qdClass->GetQueueDisc ()->TraceConnectWithoutContext ("Enqueue",
-                                     MakeCallback (&QueueDisc::PacketEnqueued, this));
+                                                        MakeCallback (&QueueDisc::PacketEnqueued, this));
   qdClass->GetQueueDisc ()->TraceConnectWithoutContext ("Dequeue",
-                                     MakeCallback (&QueueDisc::PacketDequeued, this));
+                                                        MakeCallback (&QueueDisc::PacketDequeued, this));
   qdClass->GetQueueDisc ()->TraceConnectWithoutContext ("DropBeforeEnqueue",
-                                     MakeCallback (&ChildQueueDiscDropFunctor::operator(),
-                                                   &m_childQueueDiscDbeFunctor));
+                                                        MakeCallback (&ChildQueueDiscDropFunctor::operator(),
+                                                                      &m_childQueueDiscDbeFunctor));
   qdClass->GetQueueDisc ()->TraceConnectWithoutContext ("DropAfterDequeue",
-                                     MakeCallback (&ChildQueueDiscDropFunctor::operator(),
-                                                   &m_childQueueDiscDadFunctor));
+                                                        MakeCallback (&ChildQueueDiscDropFunctor::operator(),
+                                                                      &m_childQueueDiscDadFunctor));
   qdClass->GetQueueDisc ()->TraceConnectWithoutContext ("Mark",
-                                     MakeCallback (&ChildQueueDiscMarkFunctor::operator(),
-                                                   &m_childQueueDiscMarkFunctor));
+                                                        MakeCallback (&ChildQueueDiscMarkFunctor::operator(),
+                                                                      &m_childQueueDiscMarkFunctor));
   m_classes.push_back (qdClass);
 }
 
@@ -996,7 +996,7 @@ bool
 QueueDisc::Restart (void)
 {
   NS_LOG_FUNCTION (this);
-  Ptr<QueueDiscItem> item = DequeuePacket();
+  Ptr<QueueDiscItem> item = DequeuePacket ();
   if (item == 0)
     {
       NS_LOG_LOGIC ("No packet to send");
@@ -1016,22 +1016,22 @@ QueueDisc::DequeuePacket ()
   // First check if there is a requeued packet
   if (m_requeued != 0)
     {
-        // If the queue where the requeued packet is destined to is not stopped, return
-        // the requeued packet; otherwise, return an empty packet.
-        // If the device does not support flow control, the device queue is never stopped
-        if (!m_devQueueIface || !m_devQueueIface->GetTxQueue (m_requeued->GetTxQueueIndex ())->IsStopped ())
-          {
-            item = m_requeued;
-            m_requeued = 0;
-            if (m_peeked)
-              {
-                // If the packet was requeued because a peek operation was requested
-                // we need to explicitly call PacketDequeued to update statistics
-                // about dequeued packets and fire the dequeue trace.
-                m_peeked = false;
-                PacketDequeued (item);
-              }
-          }
+      // If the queue where the requeued packet is destined to is not stopped, return
+      // the requeued packet; otherwise, return an empty packet.
+      // If the device does not support flow control, the device queue is never stopped
+      if (!m_devQueueIface || !m_devQueueIface->GetTxQueue (m_requeued->GetTxQueueIndex ())->IsStopped ())
+        {
+          item = m_requeued;
+          m_requeued = 0;
+          if (m_peeked)
+            {
+              // If the packet was requeued because a peek operation was requested
+              // we need to explicitly call PacketDequeued to update statistics
+              // about dequeued packets and fire the dequeue trace.
+              m_peeked = false;
+              PacketDequeued (item);
+            }
+        }
     }
   else
     {
@@ -1040,8 +1040,8 @@ QueueDisc::DequeuePacket ()
       // queue disc should try not to dequeue a packet destined to a stopped queue).
       // Otherwise, ask the queue disc to dequeue a packet only if the (unique) queue
       // is not stopped.
-      if (!m_devQueueIface ||
-          m_devQueueIface->GetNTxQueues ()>1 || !m_devQueueIface->GetTxQueue (0)->IsStopped ())
+      if (!m_devQueueIface
+          || m_devQueueIface->GetNTxQueues () > 1 || !m_devQueueIface->GetTxQueue (0)->IsStopped ())
         {
           item = Dequeue ();
           // If the item is not null, add the header to the packet.
@@ -1109,8 +1109,8 @@ QueueDisc::Transmit (Ptr<QueueDiscItem> item)
 
   // if the queue disc is empty or the device queue is now stopped, return false so
   // that the Run method does not attempt to dequeue other packets and exits
-  if (GetNPackets () == 0 ||
-      (m_devQueueIface && m_devQueueIface->GetTxQueue (item->GetTxQueueIndex ())->IsStopped ()))
+  if (GetNPackets () == 0
+      || (m_devQueueIface && m_devQueueIface->GetTxQueue (item->GetTxQueueIndex ())->IsStopped ()))
     {
       return false;
     }

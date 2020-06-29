@@ -28,9 +28,9 @@
 
 using namespace ns3;
 
-static const uint64_t US_PER_NS = (uint64_t)1000;
-static const uint64_t US_PER_SEC = (uint64_t)1000000;
-static const uint64_t NS_PER_SEC = (uint64_t)1000000000;
+static const uint64_t US_PER_NS = (uint64_t) 1000;
+static const uint64_t US_PER_SEC = (uint64_t) 1000000;
+static const uint64_t NS_PER_SEC = (uint64_t) 1000000000;
 
 uint64_t
 GetRealtimeInNs (void)
@@ -64,14 +64,14 @@ PerfStream (ostream &stream, uint32_t n, const char *buffer, uint32_t size)
     }
 }
 
-int 
+int
 main (int argc, char *argv[])
 {
   uint32_t n = 100000;
   uint32_t iter = 50;
   bool doStream = false;
   bool binmode = true;
- 
+
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("n", "How many times to write (defaults to 100000", n);
@@ -108,7 +108,8 @@ main (int argc, char *argv[])
           uint64_t et = GetRealtimeInNs () - start;
           result = min (result, et);
           stream.close ();
-          std::cout << "."; std::cout.flush ();
+          std::cout << ".";
+          std::cout.flush ();
         }
       cout << std::endl;
     }
@@ -129,7 +130,8 @@ main (int argc, char *argv[])
           result = std::min (result, et);
           fclose (file);
           file = 0;
-          std::cout << "."; std::cout.flush ();
+          std::cout << ".";
+          std::cout.flush ();
         }
       std::cout << std::endl;
     }

@@ -16,7 +16,7 @@
  * Foundation, Include., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Nicola Baldo <nbaldo@cttc.es>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include <iomanip>

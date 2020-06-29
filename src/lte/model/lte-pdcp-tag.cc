@@ -46,7 +46,7 @@ PdcpTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PdcpTag")
     .SetParent<Tag> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<PdcpTag> ();
   return tid;
 }

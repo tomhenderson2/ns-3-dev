@@ -34,20 +34,21 @@ namespace ns3 {
  *
  * Corresponds to Linux struct in_ifaddr.  A list of these addresses
  * is stored in Ipv4Interface.  This class is modelled after how current
- * Linux handles IP aliasing for IPv4.  Notably, aliasing of IPv4 
+ * Linux handles IP aliasing for IPv4.  Notably, aliasing of IPv4
  * interfaces (e.g., "eth0:1") is not used, and instead an interface
  * is assigned possibly multiple addresses, with each address being
- * classified as being primary and secondary.  See the iproute2 
+ * classified as being primary and secondary.  See the iproute2
  * documentation for this distinction.
  */
-class Ipv4InterfaceAddress 
+class Ipv4InterfaceAddress
 {
 public:
   /**
    * \enum InterfaceAddressScope_e
    * \brief Address scope.
    */
-  enum InterfaceAddressScope_e {
+  enum InterfaceAddressScope_e
+  {
     HOST,
     LINK,
     GLOBAL
@@ -97,7 +98,7 @@ public:
    * \returns the broadcast address
    */
   Ipv4Address GetBroadcast (void) const;
- 
+
   /**
    * \brief Set the scope.
    * \param scope the scope of address
@@ -168,13 +169,13 @@ std::ostream& operator<< (std::ostream& os, const Ipv4InterfaceAddress &addr);
 
 inline bool operator == (const Ipv4InterfaceAddress &a, const Ipv4InterfaceAddress &b)
 {
-  return (a.m_local == b.m_local && a.m_mask == b.m_mask &&
-          a.m_broadcast == b.m_broadcast && a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
+  return (a.m_local == b.m_local && a.m_mask == b.m_mask
+          && a.m_broadcast == b.m_broadcast && a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
 }
 inline bool operator != (const Ipv4InterfaceAddress &a, const Ipv4InterfaceAddress &b)
 {
-  return (a.m_local != b.m_local || a.m_mask != b.m_mask ||
-          a.m_broadcast != b.m_broadcast || a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
+  return (a.m_local != b.m_local || a.m_mask != b.m_mask
+          || a.m_broadcast != b.m_broadcast || a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
 }
 
 

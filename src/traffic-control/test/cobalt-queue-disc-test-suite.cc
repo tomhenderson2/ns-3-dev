@@ -73,17 +73,14 @@ private:
 CobaltQueueDiscTestItem::CobaltQueueDiscTestItem (Ptr<Packet> p, const Address & addr,uint16_t protocol, bool ecnCapable)
   : QueueDiscItem (p, addr, ecnCapable),
     m_ecnCapablePacket (ecnCapable)
-{
-}
+{}
 
 CobaltQueueDiscTestItem::~CobaltQueueDiscTestItem ()
-{
-}
+{}
 
 void
 CobaltQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 CobaltQueueDiscTestItem::Mark (void)
@@ -249,8 +246,7 @@ public:
 
 CobaltQueueDiscDropTest::CobaltQueueDiscDropTest ()
   : TestCase ("Drop tests verification for both packets and bytes mode")
-{
-}
+{}
 
 void
 CobaltQueueDiscDropTest::RunDropTest (QueueSizeUnit mode)

@@ -84,7 +84,8 @@ class Packet;
  * to interface between NS3 and the communications layer being
  * used for inter-task packet transfers.
  */
-class GrantedTimeWindowMpiInterface : public ParallelCommunicationInterface, Object
+class GrantedTimeWindowMpiInterface : public ParallelCommunicationInterface,
+                                      Object
 {
 public:
   static TypeId GetTypeId (void);

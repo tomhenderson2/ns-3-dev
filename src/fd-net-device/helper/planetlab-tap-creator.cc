@@ -18,7 +18,7 @@
  *
  * Author: Alina Quereilhac <alina.quereilhac@inria.fr>
  *         Claudio Freire <klaussfreire@sourceforge.net>
- *         
+ *
  */
 
 #include <unistd.h>
@@ -80,8 +80,7 @@ ReceiveVifFd (int fd, char *vif_name)
   msg.msg_controllen = sizeof(ccmsg);
 
   while (((rv = recvmsg (fd, &msg, 0)) == -1) && errno == EINTR)
-    {
-    }
+    {}
   ABORT_IF (rv == -1, "Could not receive fd from Vsys", 0);
   ABORT_IF (!rv, "Could not receive fd from Vsys (EOF)", 0);
 
@@ -143,7 +142,7 @@ SetTunUp (const char *ip, const char *prefix, const char *if_name)
   FILE *out;
   char errbuff[4096];
 
-  memset(errbuff, 0, 4096);
+  memset (errbuff, 0, 4096);
 
   in = fopen (VSYS_VIFUP_IN, "a");
 
@@ -165,10 +164,10 @@ SetTunUp (const char *ip, const char *prefix, const char *if_name)
   // close pipe to indicate end parameter passing and flush the fifo
   fclose (in);
 
-  fread((void*)errbuff, 4096, 1, out);
- 
+  fread ((void*)errbuff, 4096, 1, out);
+
   // the error buffer will not be empty if we read an error
-  ABORT_IF (strcmp(errbuff, "") != 0, errbuff, 0);
+  ABORT_IF (strcmp (errbuff, "") != 0, errbuff, 0);
 
   fclose (out);
 }
@@ -183,28 +182,28 @@ main (int argc, char *argv[])
   int iftype = IFF_TUN;
   char if_name[4096];
 
-  memset(if_name, 0, 4096);
+  memset (if_name, 0, 4096);
   opterr = 0;
 
   while ((c = getopt (argc, argv, "vi:n:tp:")) != -1)
     {
       switch (c)
         {
-        case 'i':
-          ip = optarg;            // ip address of the new device
-          break;
-        case 'n':
-          prefix = optarg;        // prefix for the new device
-          break;
-        case 't':
-          iftype = IFF_TAP;       // mode for the device (TAP or TUN)
-          break;
-        case 'p':
-          path = optarg;          // path back to the tap bridge
-          break;
-        case 'v':
-          gVerbose = true;
-          break;
+          case 'i':
+            ip = optarg;          // ip address of the new device
+            break;
+          case 'n':
+            prefix = optarg;      // prefix for the new device
+            break;
+          case 't':
+            iftype = IFF_TAP;     // mode for the device (TAP or TUN)
+            break;
+          case 'p':
+            path = optarg;        // path back to the tap bridge
+            break;
+          case 'v':
+            gVerbose = true;
+            break;
         }
     }
 

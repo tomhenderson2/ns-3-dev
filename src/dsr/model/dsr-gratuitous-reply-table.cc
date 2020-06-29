@@ -52,8 +52,7 @@ TypeId DsrGraReply::GetTypeId ()
 }
 
 DsrGraReply::DsrGraReply ()
-{
-}
+{}
 
 DsrGraReply::~DsrGraReply ()
 {

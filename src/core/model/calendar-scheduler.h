@@ -199,19 +199,19 @@ private:
    * \param [in] bucket The bucket to draw from.
    * \return The next event from the \c bucket.
    */
-  Scheduler::Event & (*NextEvent) (Bucket & bucket);
+  Scheduler::Event & (*NextEvent)(Bucket & bucket);
   /**
    * Ordering function to identify the insertion point, according to \c m_reverse.
    * \param [in] newEvent The new event being inserted.
    * \param [in] it The current position in the bucket being examined.
    * \return \c true if the \c newEvent belongs before \it.
    */
-  bool (*Order) (const EventKey & newEvent, const EventKey & it);
+  bool (*Order)(const EventKey & newEvent, const EventKey & it);
   /**
    * Pop the next event from the bucket, according to \c m_reverse.
    * \param [in] bucket The bucket to pop from.
    */
-  void (*Pop) (Bucket &);
+  void (*Pop)(Bucket &);
   /**
    * Bucket ordering.
    * If \c false (default), store events in increasing time stamp order.

@@ -62,12 +62,10 @@ ItuR1411NlosOverRooftopPropagationLossModelTestCase::ItuR1411NlosOverRooftopProp
     m_env (env),
     m_city (city),
     m_lossRef (refValue)
-{
-}
+{}
 
 ItuR1411NlosOverRooftopPropagationLossModelTestCase::~ItuR1411NlosOverRooftopPropagationLossModelTestCase ()
-{
-}
+{}
 
 
 
@@ -92,7 +90,7 @@ ItuR1411NlosOverRooftopPropagationLossModelTestCase::DoRun (void)
 
   NS_LOG_INFO ("Calculated loss: " << loss);
   NS_LOG_INFO ("Theoretical loss: " << m_lossRef);
- 
+
   NS_TEST_ASSERT_MSG_EQ_TOL (loss, m_lossRef, 0.1, "Wrong loss!");
 
 }

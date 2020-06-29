@@ -78,12 +78,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 Ipv4StaticRoutingSlash32TestCase::Ipv4StaticRoutingSlash32TestCase ()
   : TestCase ("Slash 32 static routing example")
-{
-}
+{}
 
 Ipv4StaticRoutingSlash32TestCase::~Ipv4StaticRoutingSlash32TestCase ()
-{
-}
+{}
 
 void
 Ipv4StaticRoutingSlash32TestCase::ReceivePkt (Ptr<Socket> socket)
@@ -172,7 +170,7 @@ Ipv4StaticRoutingSlash32TestCase::DoRun (void)
   ipv4C->AddAddress (ifIndexC, ifInAddrC);
   ipv4C->SetMetric (ifIndexC, 1);
   ipv4C->SetUp (ifIndexC);
- 
+
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
   // Create static routes from A to C
   Ptr<Ipv4StaticRouting> staticRoutingA = ipv4RoutingHelper.GetStaticRouting (ipv4A);

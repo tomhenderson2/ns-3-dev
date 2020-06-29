@@ -224,9 +224,9 @@ int main (int argc, char *argv[])
       throughput = (rxBytes * 8) / (simulationTime * 1000000.0); //Mbit/s
       std::cout << "AP Throughput: " << throughput << " Mbit/s" << std::endl;
       if (throughput == 0)
-      {
-        error = true;
-      }
+        {
+          error = true;
+        }
     }
   if (staHasTraffic)
     {
@@ -234,9 +234,9 @@ int main (int argc, char *argv[])
       throughput = (rxBytes * 8) / (simulationTime * 1000000.0); //Mbit/s
       std::cout << "STA Throughput: " << throughput << " Mbit/s" << std::endl;
       if (throughput == 0)
-      {
-        error = true;
-      }
+        {
+          error = true;
+        }
     }
 
   Simulator::Destroy ();

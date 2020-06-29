@@ -28,7 +28,7 @@
  *
  *  n0 -- n1 -- n2 -- n3
  *
- *  n0 has UdpEchoClient 
+ *  n0 has UdpEchoClient
  *  n3 has UdpEchoServer
  *
  *  n0 IP: 10.1.1.1
@@ -47,7 +47,7 @@ main (int argc, char *argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-  
+
   LogComponentEnable ("UdpEchoClientApplication", LOG_LEVEL_INFO);
   LogComponentEnable ("UdpEchoServerApplication", LOG_LEVEL_INFO);
 

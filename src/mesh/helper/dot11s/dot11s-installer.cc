@@ -26,7 +26,7 @@
 namespace ns3 {
 using namespace dot11s;
 NS_OBJECT_ENSURE_REGISTERED (Dot11sStack);
-  
+
 TypeId
 Dot11sStack::GetTypeId ()
 {
@@ -34,24 +34,21 @@ Dot11sStack::GetTypeId ()
     .SetParent<MeshStack> ()
     .SetGroupName ("Mesh")
     .AddConstructor<Dot11sStack> ()
-    .AddAttribute ("Root", 
+    .AddAttribute ("Root",
                    "The MAC address of root mesh point.",
                    Mac48AddressValue (Mac48Address ("ff:ff:ff:ff:ff:ff")),
                    MakeMac48AddressAccessor (&Dot11sStack::m_root),
                    MakeMac48AddressChecker ());
   return tid;
 }
-Dot11sStack::Dot11sStack () :
-  m_root (Mac48Address ("ff:ff:ff:ff:ff:ff"))
-{
-}
+Dot11sStack::Dot11sStack ()
+  : m_root (Mac48Address ("ff:ff:ff:ff:ff:ff"))
+{}
 Dot11sStack::~Dot11sStack ()
-{
-}
+{}
 void
 Dot11sStack::DoDispose ()
-{
-}
+{}
 bool
 Dot11sStack::InstallStack (Ptr<MeshPointDevice> mp)
 {

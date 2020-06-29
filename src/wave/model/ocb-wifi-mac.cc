@@ -166,11 +166,11 @@ OcbWifiMac::Enqueue (Ptr<Packet> packet, Mac48Address to)
       if (GetHtSupported () || GetVhtSupported ())
         {
           m_stationManager->AddAllSupportedMcs (to);
-          m_stationManager->AddStationHtCapabilities (to, GetHtCapabilities());
+          m_stationManager->AddStationHtCapabilities (to, GetHtCapabilities ());
         }
       if (GetVhtSupported ())
         {
-          m_stationManager->AddStationVhtCapabilities (to, GetVhtCapabilities());
+          m_stationManager->AddStationVhtCapabilities (to, GetVhtCapabilities ());
         }
       m_stationManager->AddAllSupportedModes (to);
       m_stationManager->RecordDisassociated (to);
@@ -258,11 +258,11 @@ OcbWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu)
       if (GetHtSupported () || GetVhtSupported ())
         {
           m_stationManager->AddAllSupportedMcs (from);
-          m_stationManager->AddStationHtCapabilities (from, GetHtCapabilities());
+          m_stationManager->AddStationHtCapabilities (from, GetHtCapabilities ());
         }
       if (GetVhtSupported ())
         {
-          m_stationManager->AddStationVhtCapabilities (from, GetVhtCapabilities());
+          m_stationManager->AddStationVhtCapabilities (from, GetVhtCapabilities ());
         }
       m_stationManager->AddAllSupportedModes (from);
       m_stationManager->RecordDisassociated (from);
@@ -334,39 +334,39 @@ OcbWifiMac::ConfigureEdca (uint32_t cwmin, uint32_t cwmax, uint32_t aifsn, enum 
   Ptr<Txop> dcf;
   switch (ac)
     {
-    case AC_VO:
-      dcf = RegularWifiMac::GetVOQueue ();
-      dcf->SetMinCw ((cwmin + 1) / 4 - 1);
-      dcf->SetMaxCw ((cwmin + 1) / 2 - 1);
-      dcf->SetAifsn (aifsn);
-      break;
-    case AC_VI:
-      dcf = RegularWifiMac::GetVIQueue ();
-      dcf->SetMinCw ((cwmin + 1) / 2 - 1);
-      dcf->SetMaxCw (cwmin);
-      dcf->SetAifsn (aifsn);
-      break;
-    case AC_BE:
-      dcf = RegularWifiMac::GetBEQueue ();
-      dcf->SetMinCw (cwmin);
-      dcf->SetMaxCw (cwmax);
-      dcf->SetAifsn (aifsn);
-      break;
-    case AC_BK:
-      dcf = RegularWifiMac::GetBKQueue ();
-      dcf->SetMinCw (cwmin);
-      dcf->SetMaxCw (cwmax);
-      dcf->SetAifsn (aifsn);
-      break;
-    case AC_BE_NQOS:
-      dcf = RegularWifiMac::GetTxop ();
-      dcf->SetMinCw (cwmin);
-      dcf->SetMaxCw (cwmax);
-      dcf->SetAifsn (aifsn);
-      break;
-    case AC_UNDEF:
-      NS_FATAL_ERROR ("I don't know what to do with this");
-      break;
+      case AC_VO:
+        dcf = RegularWifiMac::GetVOQueue ();
+        dcf->SetMinCw ((cwmin + 1) / 4 - 1);
+        dcf->SetMaxCw ((cwmin + 1) / 2 - 1);
+        dcf->SetAifsn (aifsn);
+        break;
+      case AC_VI:
+        dcf = RegularWifiMac::GetVIQueue ();
+        dcf->SetMinCw ((cwmin + 1) / 2 - 1);
+        dcf->SetMaxCw (cwmin);
+        dcf->SetAifsn (aifsn);
+        break;
+      case AC_BE:
+        dcf = RegularWifiMac::GetBEQueue ();
+        dcf->SetMinCw (cwmin);
+        dcf->SetMaxCw (cwmax);
+        dcf->SetAifsn (aifsn);
+        break;
+      case AC_BK:
+        dcf = RegularWifiMac::GetBKQueue ();
+        dcf->SetMinCw (cwmin);
+        dcf->SetMaxCw (cwmax);
+        dcf->SetAifsn (aifsn);
+        break;
+      case AC_BE_NQOS:
+        dcf = RegularWifiMac::GetTxop ();
+        dcf->SetMinCw (cwmin);
+        dcf->SetMaxCw (cwmax);
+        dcf->SetAifsn (aifsn);
+        break;
+      case AC_UNDEF:
+        NS_FATAL_ERROR ("I don't know what to do with this");
+        break;
     }
 }
 

@@ -121,7 +121,7 @@ RegularWifiMac::DoDispose ()
 
   m_channelAccessManager->Dispose ();
   m_channelAccessManager = 0;
-  
+
   WifiMac::DoDispose ();
 }
 
@@ -875,69 +875,69 @@ RegularWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu)
 
       switch (actionHdr.GetCategory ())
         {
-        case WifiActionHeader::BLOCK_ACK:
+          case WifiActionHeader::BLOCK_ACK:
 
-          switch (actionHdr.GetAction ().blockAck)
-            {
-            case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
+            switch (actionHdr.GetAction ().blockAck)
               {
-                MgtAddBaRequestHeader reqHdr;
-                packet->RemoveHeader (reqHdr);
-
-                //We've received an ADDBA Request. Our policy here is
-                //to automatically accept it, so we get the ADDBA
-                //Response on it's way immediately.
-                SendAddBaResponse (&reqHdr, from);
-                //This frame is now completely dealt with, so we're done.
-                return;
-              }
-            case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
-              {
-                MgtAddBaResponseHeader respHdr;
-                packet->RemoveHeader (respHdr);
-
-                //We've received an ADDBA Response. We assume that it
-                //indicates success after an ADDBA Request we have
-                //sent (we could, in principle, check this, but it
-                //seems a waste given the level of the current model)
-                //and act by locally establishing the agreement on
-                //the appropriate queue.
-                AcIndex ac = QosUtilsMapTidToAc (respHdr.GetTid ());
-                m_edca[ac]->GotAddBaResponse (&respHdr, from);
-                //This frame is now completely dealt with, so we're done.
-                return;
-              }
-            case WifiActionHeader::BLOCK_ACK_DELBA:
-              {
-                MgtDelBaHeader delBaHdr;
-                packet->RemoveHeader (delBaHdr);
-
-                if (delBaHdr.IsByOriginator ())
+                case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
                   {
-                    //This DELBA frame was sent by the originator, so
-                    //this means that an ingoing established
-                    //agreement exists in MacLow and we need to
-                    //destroy it.
-                    m_low->DestroyBlockAckAgreement (from, delBaHdr.GetTid ());
+                    MgtAddBaRequestHeader reqHdr;
+                    packet->RemoveHeader (reqHdr);
+
+                    //We've received an ADDBA Request. Our policy here is
+                    //to automatically accept it, so we get the ADDBA
+                    //Response on it's way immediately.
+                    SendAddBaResponse (&reqHdr, from);
+                    //This frame is now completely dealt with, so we're done.
+                    return;
                   }
-                else
+                case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
                   {
-                    //We must have been the originator. We need to
-                    //tell the correct queue that the agreement has
-                    //been torn down
-                    AcIndex ac = QosUtilsMapTidToAc (delBaHdr.GetTid ());
-                    m_edca[ac]->GotDelBaFrame (&delBaHdr, from);
+                    MgtAddBaResponseHeader respHdr;
+                    packet->RemoveHeader (respHdr);
+
+                    //We've received an ADDBA Response. We assume that it
+                    //indicates success after an ADDBA Request we have
+                    //sent (we could, in principle, check this, but it
+                    //seems a waste given the level of the current model)
+                    //and act by locally establishing the agreement on
+                    //the appropriate queue.
+                    AcIndex ac = QosUtilsMapTidToAc (respHdr.GetTid ());
+                    m_edca[ac]->GotAddBaResponse (&respHdr, from);
+                    //This frame is now completely dealt with, so we're done.
+                    return;
                   }
-                //This frame is now completely dealt with, so we're done.
-                return;
+                case WifiActionHeader::BLOCK_ACK_DELBA:
+                  {
+                    MgtDelBaHeader delBaHdr;
+                    packet->RemoveHeader (delBaHdr);
+
+                    if (delBaHdr.IsByOriginator ())
+                      {
+                        //This DELBA frame was sent by the originator, so
+                        //this means that an ingoing established
+                        //agreement exists in MacLow and we need to
+                        //destroy it.
+                        m_low->DestroyBlockAckAgreement (from, delBaHdr.GetTid ());
+                      }
+                    else
+                      {
+                        //We must have been the originator. We need to
+                        //tell the correct queue that the agreement has
+                        //been torn down
+                        AcIndex ac = QosUtilsMapTidToAc (delBaHdr.GetTid ());
+                        m_edca[ac]->GotDelBaFrame (&delBaHdr, from);
+                      }
+                    //This frame is now completely dealt with, so we're done.
+                    return;
+                  }
+                default:
+                  NS_FATAL_ERROR ("Unsupported Action field in Block Ack Action frame");
+                  return;
               }
-            default:
-              NS_FATAL_ERROR ("Unsupported Action field in Block Ack Action frame");
-              return;
-            }
-        default:
-          NS_FATAL_ERROR ("Unsupported Action frame received");
-          return;
+          default:
+            NS_FATAL_ERROR ("Unsupported Action frame received");
+            return;
         }
     }
   NS_FATAL_ERROR ("Don't know how to handle frame (type=" << hdr->GetType ());
@@ -1227,46 +1227,46 @@ RegularWifiMac::FinishConfigureStandard (WifiPhyStandard standard)
   uint32_t cwmax = 0;
   switch (standard)
     {
-    case WIFI_PHY_STANDARD_80211ax_5GHZ:
-    case WIFI_PHY_STANDARD_80211ac:
-    case WIFI_PHY_STANDARD_80211n_5GHZ:
-      {
-        EnableAggregation ();
-        //To be removed once deprecated attributes are removed
-        Ptr<HtConfiguration> htConfiguration = GetHtConfiguration ();
-        NS_ASSERT (htConfiguration);
-        htConfiguration->SetRifsSupported (m_rifsSupported);
-        SetQosSupported (true);
+      case WIFI_PHY_STANDARD_80211ax_5GHZ:
+      case WIFI_PHY_STANDARD_80211ac:
+      case WIFI_PHY_STANDARD_80211n_5GHZ:
+        {
+          EnableAggregation ();
+          //To be removed once deprecated attributes are removed
+          Ptr<HtConfiguration> htConfiguration = GetHtConfiguration ();
+          NS_ASSERT (htConfiguration);
+          htConfiguration->SetRifsSupported (m_rifsSupported);
+          SetQosSupported (true);
+          cwmin = 15;
+          cwmax = 1023;
+          break;
+        }
+      case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
+      case WIFI_PHY_STANDARD_80211n_2_4GHZ:
+        {
+          EnableAggregation ();
+          //To be removed once deprecated RifsSupported attribute is removed
+          Ptr<HtConfiguration> htConfiguration = GetHtConfiguration ();
+          NS_ASSERT (htConfiguration);
+          htConfiguration->SetRifsSupported (m_rifsSupported);
+          SetQosSupported (true);
+        }
+      case WIFI_PHY_STANDARD_80211g:
+        SetErpSupported (true);
+      case WIFI_PHY_STANDARD_holland:
+      case WIFI_PHY_STANDARD_80211a:
+      case WIFI_PHY_STANDARD_80211_10MHZ:
+      case WIFI_PHY_STANDARD_80211_5MHZ:
         cwmin = 15;
         cwmax = 1023;
         break;
-      }
-    case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
-    case WIFI_PHY_STANDARD_80211n_2_4GHZ:
-      {
-        EnableAggregation ();
-        //To be removed once deprecated RifsSupported attribute is removed
-        Ptr<HtConfiguration> htConfiguration = GetHtConfiguration ();
-        NS_ASSERT (htConfiguration);
-        htConfiguration->SetRifsSupported (m_rifsSupported);
-        SetQosSupported (true);
-      }
-    case WIFI_PHY_STANDARD_80211g:
-      SetErpSupported (true);
-    case WIFI_PHY_STANDARD_holland:
-    case WIFI_PHY_STANDARD_80211a:
-    case WIFI_PHY_STANDARD_80211_10MHZ:
-    case WIFI_PHY_STANDARD_80211_5MHZ:
-      cwmin = 15;
-      cwmax = 1023;
-      break;
-    case WIFI_PHY_STANDARD_80211b:
-      SetDsssSupported (true);
-      cwmin = 31;
-      cwmax = 1023;
-      break;
-    default:
-      NS_FATAL_ERROR ("Unsupported WifiPhyStandard in RegularWifiMac::FinishConfigureStandard ()");
+      case WIFI_PHY_STANDARD_80211b:
+        SetDsssSupported (true);
+        cwmin = 31;
+        cwmax = 1023;
+        break;
+      default:
+        NS_FATAL_ERROR ("Unsupported WifiPhyStandard in RegularWifiMac::FinishConfigureStandard ()");
     }
 
   ConfigureContentionWindow (cwmin, cwmax);

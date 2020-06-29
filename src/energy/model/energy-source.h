@@ -35,7 +35,7 @@
 #include "ns3/energy-harvester.h"
 
 namespace ns3 {
-  
+
 /**
  * \defgroup energy Energy Models
  *
@@ -75,9 +75,9 @@ namespace ns3 {
  * energy in different units (eg. kWh), a simple converter function should
  * suffice.
  */
-  
+
 class EnergyHarvester;
-  
+
 class EnergySource : public Object
 {
 public:
@@ -168,7 +168,7 @@ public:
    * here. Called by EnergySourceContainer, which is aggregated to the node.
    */
   void DisposeDeviceModels (void);
-  
+
   /**
    * \param energyHarvesterPtr Pointer to energy harvester.
    *
@@ -179,7 +179,6 @@ public:
    * energy source does not impact the simulation results.
    */
   void ConnectEnergyHarvester (Ptr<EnergyHarvester> energyHarvesterPtr);
-
 
 private:
   /**
@@ -201,14 +200,13 @@ private:
    * sure device models are installed onto the corresponding node.
    */
   Ptr<Node> m_node;
-    
+
   /**
   * Vector of EnergyHarvester pointer connected to the same energy source.
   * This vector is used by the CalculateTotalCurrent method to determine the
   * total power provided by the energy harvesters connected to the energy source.
   */
   std::vector< Ptr<EnergyHarvester> > m_harvesters;
-
 
 protected:
   /**

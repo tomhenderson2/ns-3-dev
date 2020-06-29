@@ -46,16 +46,36 @@ NS_OBJECT_ENSURE_REGISTERED (UdpTraceClient);
  * \brief Default trace to send
  */
 struct UdpTraceClient::TraceEntry UdpTraceClient::g_defaultEntries[] = {
-  { 0, 534, 'I'},
-  { 40, 1542, 'P'},
-  { 120, 134, 'B'},
-  { 80, 390, 'B'},
-  { 240, 765, 'P'},
-  { 160, 407, 'B'},
-  { 200, 504, 'B'},
-  { 360, 903, 'P'},
-  { 280, 421, 'B'},
-  { 320, 587, 'B'}
+  {
+    0, 534, 'I'
+  },
+  {
+    40, 1542, 'P'
+  },
+  {
+    120, 134, 'B'
+  },
+  {
+    80, 390, 'B'
+  },
+  {
+    240, 765, 'P'
+  },
+  {
+    160, 407, 'B'
+  },
+  {
+    200, 504, 'B'
+  },
+  {
+    360, 903, 'P'
+  },
+  {
+    280, 421, 'B'
+  },
+  {
+    320, 587, 'B'
+  }
 };
 
 TypeId
@@ -63,7 +83,7 @@ UdpTraceClient::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UdpTraceClient")
     .SetParent<Application> ()
-    .SetGroupName("Applications")
+    .SetGroupName ("Applications")
     .AddConstructor<UdpTraceClient> ()
     .AddAttribute ("RemoteAddress",
                    "The destination Address of the outbound packets",
@@ -256,7 +276,7 @@ UdpTraceClient::StartApplication (void)
     {
       TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
       m_socket = Socket::CreateSocket (GetNode (), tid);
-      if (Ipv4Address::IsMatchingType(m_peerAddress) == true)
+      if (Ipv4Address::IsMatchingType (m_peerAddress) == true)
         {
           if (m_socket->Bind () == -1)
             {
@@ -264,7 +284,7 @@ UdpTraceClient::StartApplication (void)
             }
           m_socket->Connect (InetSocketAddress (Ipv4Address::ConvertFrom (m_peerAddress), m_peerPort));
         }
-      else if (Ipv6Address::IsMatchingType(m_peerAddress) == true)
+      else if (Ipv6Address::IsMatchingType (m_peerAddress) == true)
         {
           if (m_socket->Bind6 () == -1)
             {
@@ -311,7 +331,7 @@ UdpTraceClient::SendPacket (uint32_t size)
   NS_LOG_FUNCTION (this << size);
   Ptr<Packet> p;
   uint32_t packetSize;
-  if (size>12)
+  if (size > 12)
     {
       packetSize = size - 12; // 12 is the size of the SeqTsHeader
     }
@@ -325,11 +345,11 @@ UdpTraceClient::SendPacket (uint32_t size)
   p->AddHeader (seqTs);
 
   std::stringstream addressString;
-  if (Ipv4Address::IsMatchingType(m_peerAddress) == true)
+  if (Ipv4Address::IsMatchingType (m_peerAddress) == true)
     {
       addressString << Ipv4Address::ConvertFrom (m_peerAddress);
     }
-  else if (Ipv6Address::IsMatchingType(m_peerAddress) == true)
+  else if (Ipv6Address::IsMatchingType (m_peerAddress) == true)
     {
       addressString << Ipv6Address::ConvertFrom (m_peerAddress);
     }

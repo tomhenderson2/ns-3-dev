@@ -43,11 +43,9 @@ public:
    */
   PhyListener (ns3::ChannelAccessManager *cam)
     : m_cam (cam)
-  {
-  }
+  {}
   virtual ~PhyListener ()
-  {
-  }
+  {}
   void NotifyRxStart (Time duration)
   {
     m_cam->NotifyRxStartNow (duration);
@@ -280,7 +278,7 @@ ChannelAccessManager::NeedBackoffUponAccess (Ptr<Txop> txop)
           // to correctly align the backoff start time at the next slot boundary
           // (performed by the next call to ChannelAccessManager::RequestAccess())
           Time delay = (txop->IsQosTxop () ? Seconds (0)
-                                           : m_sifs + txop->GetAifsn () * m_slot);
+                        : m_sifs + txop->GetAifsn () * m_slot);
           txop->UpdateBackoffSlotsNow (0, Simulator::Now () + delay);
         }
       else
@@ -454,7 +452,7 @@ ChannelAccessManager::GetBackoffStartFor (Ptr<Txop> txop)
 {
   NS_LOG_FUNCTION (this << txop);
   Time mostRecentEvent = MostRecent ({txop->GetBackoffStart (),
-                                     GetAccessGrantStart () + (txop->GetAifsn () * m_slot)});
+                                      GetAccessGrantStart () + (txop->GetAifsn () * m_slot)});
   NS_LOG_DEBUG ("Backoff start: " << mostRecentEvent.As (Time::US));
 
   return mostRecentEvent;

@@ -47,29 +47,29 @@ LlcSnapHeader::GetType (void)
   return m_etherType;
 }
 
-uint32_t 
+uint32_t
 LlcSnapHeader::GetSerializedSize (void) const
 {
   NS_LOG_FUNCTION (this);
   return LLC_SNAP_HEADER_LENGTH;
 }
 
-TypeId 
+TypeId
 LlcSnapHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LlcSnapHeader")
     .SetParent<Header> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<LlcSnapHeader> ()
   ;
   return tid;
 }
-TypeId 
+TypeId
 LlcSnapHeader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
-void 
+void
 LlcSnapHeader::Print (std::ostream &os) const
 {
   NS_LOG_FUNCTION (this << &os);
@@ -93,7 +93,7 @@ LlcSnapHeader::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
-  i.Next (5+1);
+  i.Next (5 + 1);
   m_etherType = i.ReadNtohU16 ();
   return GetSerializedSize ();
 }

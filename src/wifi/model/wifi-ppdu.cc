@@ -114,19 +114,18 @@ WifiPpdu::WifiPpdu (Ptr<const WifiPsdu> psdu, WifiTxVector txVector, Time ppduDu
           m_heSig.SetMcs (txVector.GetMode ().GetMcsValue ());
           m_heSig.SetBssColor (txVector.GetBssColor ());
           m_heSig.SetChannelWidth (m_channelWidth);
-          m_heSig.SetGuardIntervalAndLtfSize (txVector.GetGuardInterval (), 2/*NLTF currently unused*/);
+          m_heSig.SetGuardIntervalAndLtfSize (txVector.GetGuardInterval (), 2 /*NLTF currently unused*/);
           m_heSig.SetNStreams (txVector.GetNss ());
           break;
         }
-        default:
+      default:
         NS_FATAL_ERROR ("unsupported modulation class");
         break;
     }
 }
 
 WifiPpdu::~WifiPpdu ()
-{
-}
+{}
 
 WifiTxVector
 WifiPpdu::GetTxVector (void) const
@@ -396,7 +395,7 @@ WifiPpdu::GetTxVector (void) const
           txVector.SetMode (mode);
           txVector.SetChannelWidth (m_htSig.GetChannelWidth ());
           txVector.SetNss (1 + (m_htSig.GetMcs () / 8));
-          txVector.SetGuardInterval(m_htSig.GetShortGuardInterval () ? 400 : 800);
+          txVector.SetGuardInterval (m_htSig.GetShortGuardInterval () ? 400 : 800);
           txVector.SetAggregation (m_htSig.GetAggregation ());
           break;
         }
@@ -535,15 +534,15 @@ WifiPpdu::GetTxDuration (void) const
     {
       case WIFI_MOD_CLASS_DSSS:
       case WIFI_MOD_CLASS_HR_DSSS:
-          ppduDuration = MicroSeconds (m_dsssSig.GetLength ()) + WifiPhy::CalculatePhyPreambleAndHeaderDuration (txVector);
-          break;
+        ppduDuration = MicroSeconds (m_dsssSig.GetLength ()) + WifiPhy::CalculatePhyPreambleAndHeaderDuration (txVector);
+        break;
       case WIFI_MOD_CLASS_OFDM:
       case WIFI_MOD_CLASS_ERP_OFDM:
-          ppduDuration = WifiPhy::CalculateTxDuration (m_lSig.GetLength (), txVector, m_frequency);
-          break;
+        ppduDuration = WifiPhy::CalculateTxDuration (m_lSig.GetLength (), txVector, m_frequency);
+        break;
       case WIFI_MOD_CLASS_HT:
-          ppduDuration = WifiPhy::CalculateTxDuration (m_htSig.GetHtLength (), txVector, m_frequency);
-          break;
+        ppduDuration = WifiPhy::CalculateTxDuration (m_htSig.GetHtLength (), txVector, m_frequency);
+        break;
       case WIFI_MOD_CLASS_VHT:
         {
           Time tSymbol = NanoSeconds (3200 + txVector.GetGuardInterval ());

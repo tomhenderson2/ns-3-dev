@@ -4,7 +4,7 @@
 
 using namespace ns3;
 
-namespace 
+namespace
 {
 void __foo ()
 {

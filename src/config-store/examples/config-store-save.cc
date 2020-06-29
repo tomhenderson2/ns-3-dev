@@ -19,16 +19,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void) {
+  static TypeId GetTypeId (void)
+  {
     static TypeId tid = TypeId ("ns3::ConfigExample")
       .SetParent<Object> ()
       .AddAttribute ("TestInt16", "help text",
                      IntegerValue (-2),
                      MakeIntegerAccessor (&ConfigExample::m_int16),
                      MakeIntegerChecker<int16_t> ())
-      ;
-      return tid;
-    }
+    ;
+    return tid;
+  }
   int16_t m_int16; ///< value to configure
 };
 
@@ -37,12 +38,12 @@ NS_OBJECT_ENSURE_REGISTERED (ConfigExample);
 // Assign a new default value to A::TestInt16 (-5)
 // Configure a TestInt16 value for a special instance of A (to -3)
 // View the output from the config store
-// 
+//
 int main (int argc, char *argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-  
+
   Config::SetDefault ("ns3::ConfigExample::TestInt16", IntegerValue (-5));
 
   Ptr<ConfigExample> a_obj = CreateObject<ConfigExample> ();
@@ -56,12 +57,12 @@ int main (int argc, char *argv[])
 
   // These test objects are not rooted in any ns-3 configuration namespace.
   // This is usually done automatically for ns3 nodes and channels, but
-  // we can establish a new root and anchor one of them there (note; we 
+  // we can establish a new root and anchor one of them there (note; we
   // can't use two objects of the same type as roots).  Rooting one of these
   // is necessary for it to show up in the config namespace so that
   // ConfigureAttributes() will work below.
   Config::RegisterRootNamespaceObject (b_obj);
-  
+
 #ifdef HAVE_LIBXML2
   // Output config store to XML format
   Config::SetDefault ("ns3::ConfigStore::Filename", StringValue ("output-attributes.xml"));
@@ -79,7 +80,7 @@ int main (int argc, char *argv[])
   ConfigStore outputConfig2;
   outputConfig2.ConfigureDefaults ();
   outputConfig2.ConfigureAttributes ();
- 
+
   Simulator::Run ();
 
   Simulator::Destroy ();

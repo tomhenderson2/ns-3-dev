@@ -38,8 +38,7 @@ public:
 
 NetworkNumberAllocatorTestCase::NetworkNumberAllocatorTestCase ()
   : TestCase ("Make sure the network number allocator is working on some of network prefixes.")
-{
-}
+{}
 void
 NetworkNumberAllocatorTestCase::DoTeardown (void)
 {
@@ -88,6 +87,7 @@ class AddressAllocatorTestCase : public TestCase
 {
 public:
   AddressAllocatorTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -95,8 +95,7 @@ private:
 
 AddressAllocatorTestCase::AddressAllocatorTestCase ()
   : TestCase ("Sanity check on allocation of addresses")
-{
-}
+{}
 
 void
 AddressAllocatorTestCase::DoRun (void)
@@ -125,7 +124,7 @@ AddressAllocatorTestCase::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("0.0.1.4"), "105");
 }
 
-void 
+void
 AddressAllocatorTestCase::DoTeardown (void)
 {
   Ipv4AddressGenerator::Reset ();
@@ -149,8 +148,7 @@ public:
 
 NetworkAndAddressTestCase::NetworkAndAddressTestCase ()
   : TestCase ("Make sure Network and address allocation play together.")
-{
-}
+{}
 
 void
 NetworkAndAddressTestCase::DoTeardown (void)
@@ -177,7 +175,7 @@ NetworkAndAddressTestCase::DoRun (void)
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.0.0.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("4.0.0.5"), "203");
 
-  Ipv4AddressGenerator::Init (Ipv4Address ("0.3.0.0"), 
+  Ipv4AddressGenerator::Init (Ipv4Address ("0.3.0.0"),
                               Ipv4Mask ("255.255.0.0"), Ipv4Address ("0.0.0.3"));
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.0.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("0.3.0.3"), "204");
@@ -212,6 +210,7 @@ class ExampleAddressGeneratorTestCase : public TestCase
 {
 public:
   ExampleAddressGeneratorTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -219,8 +218,7 @@ private:
 
 ExampleAddressGeneratorTestCase::ExampleAddressGeneratorTestCase ()
   : TestCase ("A quick kindof-semi-almost-real example")
-{
-}
+{}
 
 void
 ExampleAddressGeneratorTestCase::DoTeardown (void)
@@ -233,7 +231,7 @@ ExampleAddressGeneratorTestCase::DoRun (void)
 {
   Ipv4Address address;
   //
-  // First, initialize our /24 network to 192.168.0.0 and begin 
+  // First, initialize our /24 network to 192.168.0.0 and begin
   // allocating with ip address 0.0.0.3 out of that prefix.
   //
   Ipv4AddressGenerator::Init (Ipv4Address ("192.168.0.0"),
@@ -245,7 +243,7 @@ ExampleAddressGeneratorTestCase::DoRun (void)
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.255.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("192.168.0.5"), "302");
   //
-  // Allocate the next network out of our /24 network (this should be 
+  // Allocate the next network out of our /24 network (this should be
   // 192.168.1.0) and begin allocating with IP address 0.0.0.3 out of that
   // prefix.
   //
@@ -270,6 +268,7 @@ class AddressCollisionTestCase : public TestCase
 {
 public:
   AddressCollisionTestCase ();
+
 private:
   void DoRun (void);
   void DoTeardown (void);
@@ -277,8 +276,7 @@ private:
 
 AddressCollisionTestCase::AddressCollisionTestCase ()
   : TestCase ("Make sure that the address collision logic works.")
-{
-}
+{}
 
 void
 AddressCollisionTestCase::DoTeardown (void)
@@ -342,6 +340,7 @@ class Ipv4AddressGeneratorTestSuite : public TestSuite
 {
 public:
   Ipv4AddressGeneratorTestSuite ();
+
 private:
 };
 

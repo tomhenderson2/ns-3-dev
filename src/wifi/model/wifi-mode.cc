@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include <cmath>
@@ -77,22 +77,22 @@ WifiMode::GetPhyRate (uint16_t channelWidth, uint16_t guardInterval, uint8_t nss
   dataRate = GetDataRate (channelWidth, guardInterval, nss);
   switch (GetCodeRate ())
     {
-    case WIFI_CODE_RATE_5_6:
-      phyRate = dataRate * 6 / 5;
-      break;
-    case WIFI_CODE_RATE_3_4:
-      phyRate = dataRate * 4 / 3;
-      break;
-    case WIFI_CODE_RATE_2_3:
-      phyRate = dataRate * 3 / 2;
-      break;
-    case WIFI_CODE_RATE_1_2:
-      phyRate = dataRate * 2 / 1;
-      break;
-    case WIFI_CODE_RATE_UNDEFINED:
-    default:
-      phyRate = dataRate;
-      break;
+      case WIFI_CODE_RATE_5_6:
+        phyRate = dataRate * 6 / 5;
+        break;
+      case WIFI_CODE_RATE_3_4:
+        phyRate = dataRate * 4 / 3;
+        break;
+      case WIFI_CODE_RATE_2_3:
+        phyRate = dataRate * 3 / 2;
+        break;
+      case WIFI_CODE_RATE_1_2:
+        phyRate = dataRate * 2 / 1;
+        break;
+      case WIFI_CODE_RATE_UNDEFINED:
+      default:
+        phyRate = dataRate;
+        break;
     }
   return phyRate;
 }
@@ -139,33 +139,33 @@ WifiMode::GetDataRate (uint16_t channelWidth, uint16_t guardInterval, uint8_t ns
       usableSubCarriers = 48;
       switch (channelWidth)
         {
-        case 20:
-        default:
-          symbolRate = (1 / 4.0) * 1e6;
-          break;
-        case 10:
-          symbolRate = (1 / 8.0) * 1e6;
-          break;
-        case 5:
-          symbolRate = (1 / 16.0) * 1e6;
-          break;
+          case 20:
+          default:
+            symbolRate = (1 / 4.0) * 1e6;
+            break;
+          case 10:
+            symbolRate = (1 / 8.0) * 1e6;
+            break;
+          case 5:
+            symbolRate = (1 / 16.0) * 1e6;
+            break;
         }
 
       switch (GetCodeRate ())
         {
-        case WIFI_CODE_RATE_3_4:
-          codingRate = (3.0 / 4.0);
-          break;
-        case WIFI_CODE_RATE_2_3:
-          codingRate = (2.0 / 3.0);
-          break;
-        case WIFI_CODE_RATE_1_2:
-          codingRate = (1.0 / 2.0);
-          break;
-        case WIFI_CODE_RATE_UNDEFINED:
-        default:
-          NS_FATAL_ERROR ("trying to get datarate for a mcs without any coding rate defined");
-          break;
+          case WIFI_CODE_RATE_3_4:
+            codingRate = (3.0 / 4.0);
+            break;
+          case WIFI_CODE_RATE_2_3:
+            codingRate = (2.0 / 3.0);
+            break;
+          case WIFI_CODE_RATE_1_2:
+            codingRate = (1.0 / 2.0);
+            break;
+          case WIFI_CODE_RATE_UNDEFINED:
+          default:
+            NS_FATAL_ERROR ("trying to get datarate for a mcs without any coding rate defined");
+            break;
         }
 
       dataRate = lrint (ceil (symbolRate * usableSubCarriers * numberOfBitsPerSubcarrier * codingRate));
@@ -184,55 +184,55 @@ WifiMode::GetDataRate (uint16_t channelWidth, uint16_t guardInterval, uint8_t ns
         {
           switch (channelWidth)
             {
-            case 20:
-            default:
-              usableSubCarriers = 52;
-              break;
-            case 40:
-            case 80:
-            case 160:
-              usableSubCarriers = 108;
-              break;
+              case 20:
+              default:
+                usableSubCarriers = 52;
+                break;
+              case 40:
+              case 80:
+              case 160:
+                usableSubCarriers = 108;
+                break;
             }
         }
       else //WIFI_MOD_CLASS_VHT
         {
           switch (channelWidth)
             {
-            case 20:
-            default:
-              usableSubCarriers = 52;
-              break;
-            case 40:
-              usableSubCarriers = 108;
-              break;
-            case 80:
-              usableSubCarriers = 234;
-              break;
-            case 160:
-              usableSubCarriers = 468;
-              break;
+              case 20:
+              default:
+                usableSubCarriers = 52;
+                break;
+              case 40:
+                usableSubCarriers = 108;
+                break;
+              case 80:
+                usableSubCarriers = 234;
+                break;
+              case 160:
+                usableSubCarriers = 468;
+                break;
             }
         }
 
       switch (GetCodeRate ())
         {
-        case WIFI_CODE_RATE_5_6:
-          codingRate = (5.0 / 6.0);
-          break;
-        case WIFI_CODE_RATE_3_4:
-          codingRate = (3.0 / 4.0);
-          break;
-        case WIFI_CODE_RATE_2_3:
-          codingRate = (2.0 / 3.0);
-          break;
-        case WIFI_CODE_RATE_1_2:
-          codingRate = (1.0 / 2.0);
-          break;
-        case WIFI_CODE_RATE_UNDEFINED:
-        default:
-          NS_FATAL_ERROR ("trying to get datarate for a mcs without any coding rate defined with nss: " << +nss);
-          break;
+          case WIFI_CODE_RATE_5_6:
+            codingRate = (5.0 / 6.0);
+            break;
+          case WIFI_CODE_RATE_3_4:
+            codingRate = (3.0 / 4.0);
+            break;
+          case WIFI_CODE_RATE_2_3:
+            codingRate = (2.0 / 3.0);
+            break;
+          case WIFI_CODE_RATE_1_2:
+            codingRate = (1.0 / 2.0);
+            break;
+          case WIFI_CODE_RATE_UNDEFINED:
+          default:
+            NS_FATAL_ERROR ("trying to get datarate for a mcs without any coding rate defined with nss: " << +nss);
+            break;
         }
 
       dataRate = lrint (ceil (symbolRate * usableSubCarriers * numberOfBitsPerSubcarrier * codingRate));
@@ -244,39 +244,39 @@ WifiMode::GetDataRate (uint16_t channelWidth, uint16_t guardInterval, uint8_t ns
 
       switch (channelWidth)
         {
-        case 20:
-        default:
-          usableSubCarriers = 234;
-          break;
-        case 40:
-          usableSubCarriers = 468;
-          break;
-        case 80:
-          usableSubCarriers = 980;
-          break;
-        case 160:
-          usableSubCarriers = 1960;
-          break;
+          case 20:
+          default:
+            usableSubCarriers = 234;
+            break;
+          case 40:
+            usableSubCarriers = 468;
+            break;
+          case 80:
+            usableSubCarriers = 980;
+            break;
+          case 160:
+            usableSubCarriers = 1960;
+            break;
         }
 
       switch (GetCodeRate ())
         {
-        case WIFI_CODE_RATE_5_6:
-          codingRate = (5.0 / 6.0);
-          break;
-        case WIFI_CODE_RATE_3_4:
-          codingRate = (3.0 / 4.0);
-          break;
-        case WIFI_CODE_RATE_2_3:
-          codingRate = (2.0 / 3.0);
-          break;
-        case WIFI_CODE_RATE_1_2:
-          codingRate = (1.0 / 2.0);
-          break;
-        case WIFI_CODE_RATE_UNDEFINED:
-        default:
-          NS_FATAL_ERROR ("trying to get datarate for a mcs without any coding rate defined with nss: " << +nss);
-          break;
+          case WIFI_CODE_RATE_5_6:
+            codingRate = (5.0 / 6.0);
+            break;
+          case WIFI_CODE_RATE_3_4:
+            codingRate = (3.0 / 4.0);
+            break;
+          case WIFI_CODE_RATE_2_3:
+            codingRate = (2.0 / 3.0);
+            break;
+          case WIFI_CODE_RATE_1_2:
+            codingRate = (1.0 / 2.0);
+            break;
+          case WIFI_CODE_RATE_UNDEFINED:
+          default:
+            NS_FATAL_ERROR ("trying to get datarate for a mcs without any coding rate defined with nss: " << +nss);
+            break;
         }
 
       dataRate = lrint (ceil (symbolRate * usableSubCarriers * numberOfBitsPerSubcarrier * codingRate));
@@ -297,66 +297,66 @@ WifiMode::GetCodeRate (void) const
     {
       switch (item->mcsValue % 8)
         {
-        case 0:
-        case 1:
-        case 3:
-          return WIFI_CODE_RATE_1_2;
-        case 2:
-        case 4:
-        case 6:
-          return WIFI_CODE_RATE_3_4;
-        case 5:
-          return WIFI_CODE_RATE_2_3;
-        case 7:
-          return WIFI_CODE_RATE_5_6;
-        default:
-          return WIFI_CODE_RATE_UNDEFINED;
+          case 0:
+          case 1:
+          case 3:
+            return WIFI_CODE_RATE_1_2;
+          case 2:
+          case 4:
+          case 6:
+            return WIFI_CODE_RATE_3_4;
+          case 5:
+            return WIFI_CODE_RATE_2_3;
+          case 7:
+            return WIFI_CODE_RATE_5_6;
+          default:
+            return WIFI_CODE_RATE_UNDEFINED;
         }
     }
   else if (item->modClass == WIFI_MOD_CLASS_VHT)
     {
       switch (item->mcsValue)
         {
-        case 0:
-        case 1:
-        case 3:
-          return WIFI_CODE_RATE_1_2;
-        case 2:
-        case 4:
-        case 6:
-        case 8:
-          return WIFI_CODE_RATE_3_4;
-        case 5:
-          return WIFI_CODE_RATE_2_3;
-        case 7:
-        case 9:
-          return WIFI_CODE_RATE_5_6;
-        default:
-          return WIFI_CODE_RATE_UNDEFINED;
+          case 0:
+          case 1:
+          case 3:
+            return WIFI_CODE_RATE_1_2;
+          case 2:
+          case 4:
+          case 6:
+          case 8:
+            return WIFI_CODE_RATE_3_4;
+          case 5:
+            return WIFI_CODE_RATE_2_3;
+          case 7:
+          case 9:
+            return WIFI_CODE_RATE_5_6;
+          default:
+            return WIFI_CODE_RATE_UNDEFINED;
         }
     }
   else if (item->modClass == WIFI_MOD_CLASS_HE)
     {
       switch (item->mcsValue)
         {
-        case 0:
-        case 1:
-        case 3:
-          return WIFI_CODE_RATE_1_2;
-        case 2:
-        case 4:
-        case 6:
-        case 8:
-        case 10:
-          return WIFI_CODE_RATE_3_4;
-        case 5:
-          return WIFI_CODE_RATE_2_3;
-        case 7:
-        case 9:
-        case 11:
-          return WIFI_CODE_RATE_5_6;
-        default:
-          return WIFI_CODE_RATE_UNDEFINED;
+          case 0:
+          case 1:
+          case 3:
+            return WIFI_CODE_RATE_1_2;
+          case 2:
+          case 4:
+          case 6:
+          case 8:
+          case 10:
+            return WIFI_CODE_RATE_3_4;
+          case 5:
+            return WIFI_CODE_RATE_2_3;
+          case 7:
+          case 9:
+          case 11:
+            return WIFI_CODE_RATE_5_6;
+          default:
+            return WIFI_CODE_RATE_UNDEFINED;
         }
     }
   else
@@ -373,47 +373,47 @@ WifiMode::GetConstellationSize (void) const
     {
       switch (item->mcsValue % 8)
         {
-        case 0:
-          return 2;
-        case 1:
-        case 2:
-          return 4;
-        case 3:
-        case 4:
-          return 16;
-        case 5:
-        case 6:
-        case 7:
-          return 64;
-        default:
-          return 0;
+          case 0:
+            return 2;
+          case 1:
+          case 2:
+            return 4;
+          case 3:
+          case 4:
+            return 16;
+          case 5:
+          case 6:
+          case 7:
+            return 64;
+          default:
+            return 0;
         }
     }
   else if (item->modClass == WIFI_MOD_CLASS_VHT || item->modClass == WIFI_MOD_CLASS_HE)
     {
       switch (item->mcsValue)
         {
-        case 0:
-          return 2;
-        case 1:
-        case 2:
-          return 4;
-        case 3:
-        case 4:
-          return 16;
-        case 5:
-        case 6:
-        case 7:
-          return 64;
-        case 8:
-        case 9:
-          return 256;
-        case 10:
-        case 11:
-          NS_ASSERT (item->modClass != WIFI_MOD_CLASS_VHT);
-          return 1024;
-        default:
-          return 0;
+          case 0:
+            return 2;
+          case 1:
+          case 2:
+            return 4;
+          case 3:
+          case 4:
+            return 16;
+          case 5:
+          case 6:
+          case 7:
+            return 64;
+          case 8:
+          case 9:
+            return 256;
+          case 10:
+          case 11:
+            NS_ASSERT (item->modClass != WIFI_MOD_CLASS_VHT);
+            return 1024;
+          default:
+            return 0;
         }
     }
   else
@@ -476,75 +476,75 @@ WifiMode::GetNonHtReferenceRate (void) const
       WifiCodeRate codeRate = GetCodeRate ();
       switch (GetConstellationSize ())
         {
-        case 2:
-          if (codeRate == WIFI_CODE_RATE_1_2)
-            {
-              dataRate = 6000000;
-            }
-          else if (codeRate == WIFI_CODE_RATE_3_4)
-            {
-              dataRate = 9000000;
-            }
-          else
-            {
-              NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-            }
-          break;
-        case 4:
-          if (codeRate == WIFI_CODE_RATE_1_2)
-            {
-              dataRate = 12000000;
-            }
-          else if (codeRate == WIFI_CODE_RATE_3_4)
-            {
-              dataRate = 18000000;
-            }
-          else
-            {
-              NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-            }
-          break;
-        case 16:
-          if (codeRate == WIFI_CODE_RATE_1_2)
-            {
-              dataRate = 24000000;
-            }
-          else if (codeRate == WIFI_CODE_RATE_3_4)
-            {
-              dataRate = 36000000;
-            }
-          else
-            {
-              NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-            }
-          break;
-        case 64:
-          if (codeRate == WIFI_CODE_RATE_1_2 || codeRate == WIFI_CODE_RATE_2_3)
-            {
-              dataRate = 48000000;
-            }
-          else if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
-            {
-              dataRate = 54000000;
-            }
-          else
-            {
-              NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-            }
-          break;
-        case 256:
-        case 1024:
-          if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
-            {
-              dataRate = 54000000;
-            }
-          else
-            {
-              NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-            }
-          break;
-        default:
-          NS_FATAL_ERROR ("Wrong constellation size");
+          case 2:
+            if (codeRate == WIFI_CODE_RATE_1_2)
+              {
+                dataRate = 6000000;
+              }
+            else if (codeRate == WIFI_CODE_RATE_3_4)
+              {
+                dataRate = 9000000;
+              }
+            else
+              {
+                NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
+              }
+            break;
+          case 4:
+            if (codeRate == WIFI_CODE_RATE_1_2)
+              {
+                dataRate = 12000000;
+              }
+            else if (codeRate == WIFI_CODE_RATE_3_4)
+              {
+                dataRate = 18000000;
+              }
+            else
+              {
+                NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
+              }
+            break;
+          case 16:
+            if (codeRate == WIFI_CODE_RATE_1_2)
+              {
+                dataRate = 24000000;
+              }
+            else if (codeRate == WIFI_CODE_RATE_3_4)
+              {
+                dataRate = 36000000;
+              }
+            else
+              {
+                NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
+              }
+            break;
+          case 64:
+            if (codeRate == WIFI_CODE_RATE_1_2 || codeRate == WIFI_CODE_RATE_2_3)
+              {
+                dataRate = 48000000;
+              }
+            else if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
+              {
+                dataRate = 54000000;
+              }
+            else
+              {
+                NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
+              }
+            break;
+          case 256:
+          case 1024:
+            if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
+              {
+                dataRate = 54000000;
+              }
+            else
+              {
+                NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
+              }
+            break;
+          default:
+            NS_FATAL_ERROR ("Wrong constellation size");
         }
     }
   else
@@ -560,17 +560,17 @@ WifiMode::IsHigherCodeRate (WifiMode mode) const
   WifiCodeRate codeRate = mode.GetCodeRate ();
   switch (GetCodeRate ())
     {
-    case WIFI_CODE_RATE_1_2:
-      return false; //This is the smallest code rate.
-    case WIFI_CODE_RATE_2_3:
-      return (codeRate == WIFI_CODE_RATE_1_2);
-    case WIFI_CODE_RATE_3_4:
-      return (codeRate == WIFI_CODE_RATE_1_2 || codeRate == WIFI_CODE_RATE_2_3);
-    case WIFI_CODE_RATE_5_6:
-      return (codeRate == WIFI_CODE_RATE_1_2 || codeRate == WIFI_CODE_RATE_2_3 || codeRate == WIFI_CODE_RATE_3_4);
-    default:
-      NS_FATAL_ERROR ("Wifi Code Rate not defined");
-      return false;
+      case WIFI_CODE_RATE_1_2:
+        return false; //This is the smallest code rate.
+      case WIFI_CODE_RATE_2_3:
+        return (codeRate == WIFI_CODE_RATE_1_2);
+      case WIFI_CODE_RATE_3_4:
+        return (codeRate == WIFI_CODE_RATE_1_2 || codeRate == WIFI_CODE_RATE_2_3);
+      case WIFI_CODE_RATE_5_6:
+        return (codeRate == WIFI_CODE_RATE_1_2 || codeRate == WIFI_CODE_RATE_2_3 || codeRate == WIFI_CODE_RATE_3_4);
+      default:
+        NS_FATAL_ERROR ("Wifi Code Rate not defined");
+        return false;
     }
 }
 
@@ -580,67 +580,65 @@ WifiMode::IsHigherDataRate (WifiMode mode) const
   WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
   switch (item->modClass)
     {
-    case WIFI_MOD_CLASS_DSSS:
-      if (mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS)
-        {
-          return (GetConstellationSize () > mode.GetConstellationSize ());
-        }
-      else
-        {
-          return false;
-        }
-    case WIFI_MOD_CLASS_HR_DSSS:
-      if (mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS)
-        {
-          return true;
-        }
-      else
-        {
-          return (GetConstellationSize () > mode.GetConstellationSize ());
-        }
-    case WIFI_MOD_CLASS_ERP_OFDM:
-    case WIFI_MOD_CLASS_OFDM:
-    case WIFI_MOD_CLASS_HT:
-    case WIFI_MOD_CLASS_VHT:
-    case WIFI_MOD_CLASS_HE:
-      if (mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS)
-        {
-          return true;
-        }
-      else if (mode.GetModulationClass () == WIFI_MOD_CLASS_HR_DSSS)
-        {
-          return (mode.GetConstellationSize () > GetConstellationSize ());
-        }
-      else
-        {
-          if (GetConstellationSize () > mode.GetConstellationSize ())
-            {
-              return true;
-            }
-          else if (GetConstellationSize () == mode.GetConstellationSize ())
-            {
-              return IsHigherCodeRate (mode);
-            }
-          else
-            {
-              return false;
-            }
-        }
-    default:
-      NS_FATAL_ERROR ("Modulation class not defined");
-      return false;
+      case WIFI_MOD_CLASS_DSSS:
+        if (mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS)
+          {
+            return (GetConstellationSize () > mode.GetConstellationSize ());
+          }
+        else
+          {
+            return false;
+          }
+      case WIFI_MOD_CLASS_HR_DSSS:
+        if (mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS)
+          {
+            return true;
+          }
+        else
+          {
+            return (GetConstellationSize () > mode.GetConstellationSize ());
+          }
+      case WIFI_MOD_CLASS_ERP_OFDM:
+      case WIFI_MOD_CLASS_OFDM:
+      case WIFI_MOD_CLASS_HT:
+      case WIFI_MOD_CLASS_VHT:
+      case WIFI_MOD_CLASS_HE:
+        if (mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS)
+          {
+            return true;
+          }
+        else if (mode.GetModulationClass () == WIFI_MOD_CLASS_HR_DSSS)
+          {
+            return (mode.GetConstellationSize () > GetConstellationSize ());
+          }
+        else
+          {
+            if (GetConstellationSize () > mode.GetConstellationSize ())
+              {
+                return true;
+              }
+            else if (GetConstellationSize () == mode.GetConstellationSize ())
+              {
+                return IsHigherCodeRate (mode);
+              }
+            else
+              {
+                return false;
+              }
+          }
+      default:
+        NS_FATAL_ERROR ("Modulation class not defined");
+        return false;
     }
 }
 
 WifiMode::WifiMode ()
   : m_uid (0)
-{
-}
+{}
 
 WifiMode::WifiMode (uint32_t uid)
   : m_uid (uid)
-{
-}
+{}
 
 WifiMode::WifiMode (std::string name)
 {
@@ -650,8 +648,7 @@ WifiMode::WifiMode (std::string name)
 ATTRIBUTE_HELPER_CPP (WifiMode);
 
 WifiModeFactory::WifiModeFactory ()
-{
-}
+{}
 
 WifiMode
 WifiModeFactory::CreateWifiMode (std::string uniqueName,

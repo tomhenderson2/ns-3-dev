@@ -61,11 +61,14 @@ public:
   virtual void Print (std::ostream &os) const;
 
   /// SduStatus_t typedef
-  typedef enum { FULL_SDU       = 1,
-                 FIRST_SEGMENT  = 2,
-                 MIDDLE_SEGMENT = 3,
-                 LAST_SEGMENT   = 4,
-                 ANY_SEGMENT    = 5 } SduStatus_t; ///< SduStatus_t enumeration
+  typedef enum
+  {
+    FULL_SDU       = 1,
+    FIRST_SEGMENT  = 2,
+    MIDDLE_SEGMENT = 3,
+    LAST_SEGMENT   = 4,
+    ANY_SEGMENT    = 5
+  } SduStatus_t;                                   ///< SduStatus_t enumeration
 
 private:
   uint8_t m_sduStatus; ///< SDU status

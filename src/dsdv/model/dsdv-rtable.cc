@@ -62,11 +62,9 @@ RoutingTableEntry::RoutingTableEntry (Ptr<NetDevice> dev,
   m_ipv4Route->SetOutputDevice (dev);
 }
 RoutingTableEntry::~RoutingTableEntry ()
-{
-}
+{}
 RoutingTable::RoutingTable ()
-{
-}
+{}
 
 bool
 RoutingTable::LookupRoute (Ipv4Address id,

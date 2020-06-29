@@ -48,13 +48,11 @@ LrWpanLqiTag::GetInstanceTypeId (void) const
 
 LrWpanLqiTag::LrWpanLqiTag (void)
   : m_lqi (0)
-{
-}
+{}
 
 LrWpanLqiTag::LrWpanLqiTag (uint8_t lqi)
   : m_lqi (lqi)
-{
-}
+{}
 
 uint32_t
 LrWpanLqiTag::GetSerializedSize (void) const

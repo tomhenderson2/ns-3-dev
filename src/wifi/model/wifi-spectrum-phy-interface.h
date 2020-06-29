@@ -63,7 +63,6 @@ public:
   Ptr<AntennaModel> GetRxAntenna ();
   void StartRx (Ptr<SpectrumSignalParameters> params);
 
-
 private:
   virtual void DoDispose (void);
   Ptr<SpectrumWifiPhy> m_spectrumWifiPhy; ///< spectrum PHY

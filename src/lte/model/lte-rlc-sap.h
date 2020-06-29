@@ -104,13 +104,11 @@ private:
 template <class C>
 LteRlcSpecificLteRlcSapProvider<C>::LteRlcSpecificLteRlcSapProvider (C* rlc)
   : m_rlc (rlc)
-{
-}
+{}
 
 template <class C>
 LteRlcSpecificLteRlcSapProvider<C>::LteRlcSpecificLteRlcSapProvider ()
-{
-}
+{}
 
 template <class C>
 void LteRlcSpecificLteRlcSapProvider<C>::TransmitPdcpPdu (TransmitPdcpPduParameters params)
@@ -142,13 +140,11 @@ private:
 template <class C>
 LteRlcSpecificLteRlcSapUser<C>::LteRlcSpecificLteRlcSapUser (C* pdcp)
   : m_pdcp (pdcp)
-{
-}
+{}
 
 template <class C>
 LteRlcSpecificLteRlcSapUser<C>::LteRlcSpecificLteRlcSapUser ()
-{
-}
+{}
 
 template <class C>
 void LteRlcSpecificLteRlcSapUser<C>::ReceivePdcpPdu (Ptr<Packet> p)

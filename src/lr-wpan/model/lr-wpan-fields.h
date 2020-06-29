@@ -137,7 +137,6 @@ public:
    */
   Buffer::Iterator Deserialize (Buffer::Iterator i);
 
-
 private:
   // Superframe Specification field
   // See IEEE 802.14.15-2011 5.2.2.1.2

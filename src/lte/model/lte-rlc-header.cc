@@ -32,14 +32,13 @@ LteRlcHeader::LteRlcHeader ()
   : m_headerLength (0),
     m_framingInfo (0xff),
     m_sequenceNumber (0xfffa)
-{
-}
+{}
 
 LteRlcHeader::~LteRlcHeader ()
 {
-    m_headerLength = 0;
-    m_framingInfo = 0xff;
-    m_sequenceNumber = 0xfffb;
+  m_headerLength = 0;
+  m_framingInfo = 0xff;
+  m_sequenceNumber = 0xfffb;
 }
 
 void
@@ -71,11 +70,11 @@ void
 LteRlcHeader::PushExtensionBit (uint8_t extensionBit)
 {
   m_extensionBits.push_back (extensionBit);
-  if (m_extensionBits.size() == 1)
+  if (m_extensionBits.size () == 1)
     {
       m_headerLength = 2; // Only fixed part
     }
-  else if (m_extensionBits.size() % 2)
+  else if (m_extensionBits.size () % 2)
     {
       m_headerLength += 1;
     }
@@ -116,7 +115,7 @@ LteRlcHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRlcHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteRlcHeader> ()
   ;
   return tid;
@@ -178,8 +177,8 @@ void LteRlcHeader::Serialize (Buffer::Iterator start) const
   i.WriteU8 ( m_sequenceNumber.GetValue () & 0x00FF );
   it1++;
 
-  while ( it1 != m_extensionBits.end () &&
-          it2 != m_lengthIndicators.end () )
+  while ( it1 != m_extensionBits.end ()
+          && it2 != m_lengthIndicators.end () )
     {
       uint16_t oddLi, evenLi;
       uint8_t oddE, evenE;
@@ -190,8 +189,8 @@ void LteRlcHeader::Serialize (Buffer::Iterator start) const
       it1++;
       it2++;
 
-      if ( it1 != m_extensionBits.end () &&
-           it2 != m_lengthIndicators.end () )
+      if ( it1 != m_extensionBits.end ()
+           && it2 != m_lengthIndicators.end () )
         {
           evenE = *it1;
           evenLi = *it2;

@@ -44,12 +44,10 @@ private:
 
 LrWpanSpectrumValueHelperTestCase::LrWpanSpectrumValueHelperTestCase ()
   : TestCase ("Test the 802.15.4 SpectrumValue helper class")
-{
-}
+{}
 
 LrWpanSpectrumValueHelperTestCase::~LrWpanSpectrumValueHelperTestCase ()
-{
-}
+{}
 
 void
 LrWpanSpectrumValueHelperTestCase::DoRun (void)

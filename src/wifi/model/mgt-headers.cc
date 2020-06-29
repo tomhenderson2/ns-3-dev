@@ -33,8 +33,7 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (MgtProbeRequestHeader);
 
 MgtProbeRequestHeader::~MgtProbeRequestHeader ()
-{
-}
+{}
 
 void
 MgtProbeRequestHeader::SetSsid (Ssid ssid)
@@ -185,12 +184,10 @@ MgtProbeRequestHeader::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (MgtProbeResponseHeader);
 
 MgtProbeResponseHeader::MgtProbeResponseHeader ()
-{
-}
+{}
 
 MgtProbeResponseHeader::~MgtProbeResponseHeader ()
-{
-}
+{}
 
 uint64_t
 MgtProbeResponseHeader::GetTimestamp ()
@@ -519,12 +516,10 @@ NS_OBJECT_ENSURE_REGISTERED (MgtAssocRequestHeader);
 
 MgtAssocRequestHeader::MgtAssocRequestHeader ()
   : m_listenInterval (0)
-{
-}
+{}
 
 MgtAssocRequestHeader::~MgtAssocRequestHeader ()
-{
-}
+{}
 
 void
 MgtAssocRequestHeader::SetSsid (Ssid ssid)
@@ -706,12 +701,10 @@ NS_OBJECT_ENSURE_REGISTERED (MgtReassocRequestHeader);
 
 MgtReassocRequestHeader::MgtReassocRequestHeader ()
   : m_currentApAddr (Mac48Address ())
-{
-}
+{}
 
 MgtReassocRequestHeader::~MgtReassocRequestHeader ()
-{
-}
+{}
 
 void
 MgtReassocRequestHeader::SetSsid (Ssid ssid)
@@ -903,12 +896,10 @@ NS_OBJECT_ENSURE_REGISTERED (MgtAssocResponseHeader);
 
 MgtAssocResponseHeader::MgtAssocResponseHeader ()
   : m_aid (0)
-{
-}
+{}
 
 MgtAssocResponseHeader::~MgtAssocResponseHeader ()
-{
-}
+{}
 
 StatusCode
 MgtAssocResponseHeader::GetStatusCode (void)
@@ -1166,12 +1157,10 @@ MgtAssocResponseHeader::Deserialize (Buffer::Iterator start)
  *   ActionFrame
  **********************************************************/
 WifiActionHeader::WifiActionHeader ()
-{
-}
+{}
 
 WifiActionHeader::~WifiActionHeader ()
-{
-}
+{}
 
 void
 WifiActionHeader::SetAction (WifiActionHeader::CategoryValue type,
@@ -1180,30 +1169,30 @@ WifiActionHeader::SetAction (WifiActionHeader::CategoryValue type,
   m_category = static_cast<uint8_t> (type);
   switch (type)
     {
-    case BLOCK_ACK:
-      {
-        m_actionValue = static_cast<uint8_t> (action.blockAck);
-        break;
-      }
-    case MESH:
-      {
-        m_actionValue = static_cast<uint8_t> (action.meshAction);
-        break;
-      }
-    case MULTIHOP:
-      {
-        m_actionValue = static_cast<uint8_t> (action.multihopAction);
-        break;
-      }
-    case SELF_PROTECTED:
-      {
-        m_actionValue = static_cast<uint8_t> (action.selfProtectedAction);
-        break;
-      }
-    case VENDOR_SPECIFIC_ACTION:
-      {
-        break;
-      }
+      case BLOCK_ACK:
+        {
+          m_actionValue = static_cast<uint8_t> (action.blockAck);
+          break;
+        }
+      case MESH:
+        {
+          m_actionValue = static_cast<uint8_t> (action.meshAction);
+          break;
+        }
+      case MULTIHOP:
+        {
+          m_actionValue = static_cast<uint8_t> (action.multihopAction);
+          break;
+        }
+      case SELF_PROTECTED:
+        {
+          m_actionValue = static_cast<uint8_t> (action.selfProtectedAction);
+          break;
+        }
+      case VENDOR_SPECIFIC_ACTION:
+        {
+          break;
+        }
     }
 }
 
@@ -1212,19 +1201,19 @@ WifiActionHeader::GetCategory ()
 {
   switch (m_category)
     {
-    case BLOCK_ACK:
-      return BLOCK_ACK;
-    case MESH:
-      return MESH;
-    case MULTIHOP:
-      return MULTIHOP;
-    case SELF_PROTECTED:
-      return SELF_PROTECTED;
-    case VENDOR_SPECIFIC_ACTION:
-      return VENDOR_SPECIFIC_ACTION;
-    default:
-      NS_FATAL_ERROR ("Unknown action value");
-      return SELF_PROTECTED;
+      case BLOCK_ACK:
+        return BLOCK_ACK;
+      case MESH:
+        return MESH;
+      case MULTIHOP:
+        return MULTIHOP;
+      case SELF_PROTECTED:
+        return SELF_PROTECTED;
+      case VENDOR_SPECIFIC_ACTION:
+        return VENDOR_SPECIFIC_ACTION;
+      default:
+        NS_FATAL_ERROR ("Unknown action value");
+        return SELF_PROTECTED;
     }
 }
 
@@ -1235,104 +1224,104 @@ WifiActionHeader::GetAction ()
   retval.selfProtectedAction = PEER_LINK_OPEN; //Needs to be initialized to something to quiet valgrind in default cases
   switch (m_category)
     {
-    case BLOCK_ACK:
-      switch (m_actionValue)
-        {
-        case BLOCK_ACK_ADDBA_REQUEST:
-          retval.blockAck = BLOCK_ACK_ADDBA_REQUEST;
-          break;
-        case BLOCK_ACK_ADDBA_RESPONSE:
-          retval.blockAck = BLOCK_ACK_ADDBA_RESPONSE;
-          break;
-        case BLOCK_ACK_DELBA:
-          retval.blockAck = BLOCK_ACK_DELBA;
-          break;
-        }
-      break;
+      case BLOCK_ACK:
+        switch (m_actionValue)
+          {
+            case BLOCK_ACK_ADDBA_REQUEST:
+              retval.blockAck = BLOCK_ACK_ADDBA_REQUEST;
+              break;
+            case BLOCK_ACK_ADDBA_RESPONSE:
+              retval.blockAck = BLOCK_ACK_ADDBA_RESPONSE;
+              break;
+            case BLOCK_ACK_DELBA:
+              retval.blockAck = BLOCK_ACK_DELBA;
+              break;
+          }
+        break;
 
-    case SELF_PROTECTED:
-      switch (m_actionValue)
-        {
-        case PEER_LINK_OPEN:
-          retval.selfProtectedAction = PEER_LINK_OPEN;
-          break;
-        case PEER_LINK_CONFIRM:
-          retval.selfProtectedAction = PEER_LINK_CONFIRM;
-          break;
-        case PEER_LINK_CLOSE:
-          retval.selfProtectedAction = PEER_LINK_CLOSE;
-          break;
-        case GROUP_KEY_INFORM:
-          retval.selfProtectedAction = GROUP_KEY_INFORM;
-          break;
-        case GROUP_KEY_ACK:
-          retval.selfProtectedAction = GROUP_KEY_ACK;
-          break;
-        default:
-          NS_FATAL_ERROR ("Unknown mesh peering management action code");
-          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-        }
-      break;
+      case SELF_PROTECTED:
+        switch (m_actionValue)
+          {
+            case PEER_LINK_OPEN:
+              retval.selfProtectedAction = PEER_LINK_OPEN;
+              break;
+            case PEER_LINK_CONFIRM:
+              retval.selfProtectedAction = PEER_LINK_CONFIRM;
+              break;
+            case PEER_LINK_CLOSE:
+              retval.selfProtectedAction = PEER_LINK_CLOSE;
+              break;
+            case GROUP_KEY_INFORM:
+              retval.selfProtectedAction = GROUP_KEY_INFORM;
+              break;
+            case GROUP_KEY_ACK:
+              retval.selfProtectedAction = GROUP_KEY_ACK;
+              break;
+            default:
+              NS_FATAL_ERROR ("Unknown mesh peering management action code");
+              retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+          }
+        break;
 
-    case MESH:
-      switch (m_actionValue)
-        {
-        case LINK_METRIC_REPORT:
-          retval.meshAction = LINK_METRIC_REPORT;
-          break;
-        case PATH_SELECTION:
-          retval.meshAction = PATH_SELECTION;
-          break;
-        case PORTAL_ANNOUNCEMENT:
-          retval.meshAction = PORTAL_ANNOUNCEMENT;
-          break;
-        case CONGESTION_CONTROL_NOTIFICATION:
-          retval.meshAction = CONGESTION_CONTROL_NOTIFICATION;
-          break;
-        case MDA_SETUP_REQUEST:
-          retval.meshAction = MDA_SETUP_REQUEST;
-          break;
-        case MDA_SETUP_REPLY:
-          retval.meshAction = MDA_SETUP_REPLY;
-          break;
-        case MDAOP_ADVERTISMENT_REQUEST:
-          retval.meshAction = MDAOP_ADVERTISMENT_REQUEST;
-          break;
-        case MDAOP_ADVERTISMENTS:
-          retval.meshAction = MDAOP_ADVERTISMENTS;
-          break;
-        case MDAOP_SET_TEARDOWN:
-          retval.meshAction = MDAOP_SET_TEARDOWN;
-          break;
-        case TBTT_ADJUSTMENT_REQUEST:
-          retval.meshAction = TBTT_ADJUSTMENT_REQUEST;
-          break;
-        case TBTT_ADJUSTMENT_RESPONSE:
-          retval.meshAction = TBTT_ADJUSTMENT_RESPONSE;
-          break;
-        default:
-          NS_FATAL_ERROR ("Unknown mesh peering management action code");
-          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-        }
-      break;
+      case MESH:
+        switch (m_actionValue)
+          {
+            case LINK_METRIC_REPORT:
+              retval.meshAction = LINK_METRIC_REPORT;
+              break;
+            case PATH_SELECTION:
+              retval.meshAction = PATH_SELECTION;
+              break;
+            case PORTAL_ANNOUNCEMENT:
+              retval.meshAction = PORTAL_ANNOUNCEMENT;
+              break;
+            case CONGESTION_CONTROL_NOTIFICATION:
+              retval.meshAction = CONGESTION_CONTROL_NOTIFICATION;
+              break;
+            case MDA_SETUP_REQUEST:
+              retval.meshAction = MDA_SETUP_REQUEST;
+              break;
+            case MDA_SETUP_REPLY:
+              retval.meshAction = MDA_SETUP_REPLY;
+              break;
+            case MDAOP_ADVERTISMENT_REQUEST:
+              retval.meshAction = MDAOP_ADVERTISMENT_REQUEST;
+              break;
+            case MDAOP_ADVERTISMENTS:
+              retval.meshAction = MDAOP_ADVERTISMENTS;
+              break;
+            case MDAOP_SET_TEARDOWN:
+              retval.meshAction = MDAOP_SET_TEARDOWN;
+              break;
+            case TBTT_ADJUSTMENT_REQUEST:
+              retval.meshAction = TBTT_ADJUSTMENT_REQUEST;
+              break;
+            case TBTT_ADJUSTMENT_RESPONSE:
+              retval.meshAction = TBTT_ADJUSTMENT_RESPONSE;
+              break;
+            default:
+              NS_FATAL_ERROR ("Unknown mesh peering management action code");
+              retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+          }
+        break;
 
-    case MULTIHOP: //not yet supported
-      switch (m_actionValue)
-        {
-        case PROXY_UPDATE: //not used so far
-          retval.multihopAction = PROXY_UPDATE;
-          break;
-        case PROXY_UPDATE_CONFIRMATION: //not used so far
-          retval.multihopAction = PROXY_UPDATE;
-          break;
-        default:
-          NS_FATAL_ERROR ("Unknown mesh peering management action code");
-          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-        }
-      break;
-    default:
-      NS_FATAL_ERROR ("Unsupported mesh action");
-      retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+      case MULTIHOP: //not yet supported
+        switch (m_actionValue)
+          {
+            case PROXY_UPDATE: //not used so far
+              retval.multihopAction = PROXY_UPDATE;
+              break;
+            case PROXY_UPDATE_CONFIRMATION: //not used so far
+              retval.multihopAction = PROXY_UPDATE;
+              break;
+            default:
+              NS_FATAL_ERROR ("Unknown mesh peering management action code");
+              retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+          }
+        break;
+      default:
+        NS_FATAL_ERROR ("Unsupported mesh action");
+        retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
     }
   return retval;
 }
@@ -1451,8 +1440,7 @@ MgtAddBaRequestHeader::MgtAddBaRequestHeader ()
   : m_dialogToken (1),
     m_amsduSupport (1),
     m_bufferSize (0)
-{
-}
+{}
 
 TypeId
 MgtAddBaRequestHeader::GetTypeId (void)
@@ -1473,8 +1461,7 @@ MgtAddBaRequestHeader::GetInstanceTypeId (void) const
 
 void
 MgtAddBaRequestHeader::Print (std::ostream &os) const
-{
-}
+{}
 
 uint32_t
 MgtAddBaRequestHeader::GetSerializedSize (void) const
@@ -1630,8 +1617,7 @@ MgtAddBaResponseHeader::MgtAddBaResponseHeader ()
   : m_dialogToken (1),
     m_amsduSupport (1),
     m_bufferSize (0)
-{
-}
+{}
 
 TypeId
 MgtAddBaResponseHeader::GetTypeId ()
@@ -1796,8 +1782,7 @@ NS_OBJECT_ENSURE_REGISTERED (MgtDelBaHeader);
 
 MgtDelBaHeader::MgtDelBaHeader ()
   : m_reasonCode (1)
-{
-}
+{}
 
 TypeId
 MgtDelBaHeader::GetTypeId (void)
@@ -1818,8 +1803,7 @@ MgtDelBaHeader::GetInstanceTypeId (void) const
 
 void
 MgtDelBaHeader::Print (std::ostream &os) const
-{
-}
+{}
 
 uint32_t
 MgtDelBaHeader::GetSerializedSize (void) const

@@ -54,14 +54,13 @@ TypeId Radvd::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Radvd")
     .SetParent<Application> ()
-    .SetGroupName("Internet-Apps")
+    .SetGroupName ("Internet-Apps")
     .AddConstructor<Radvd> ()
     .AddAttribute ("AdvertisementJitter",
                    "Uniform variable to provide jitter between min and max values of AdvInterval",
-                   StringValue("ns3::UniformRandomVariable"),
+                   StringValue ("ns3::UniformRandomVariable"),
                    MakePointerAccessor (&Radvd::m_jitter),
                    MakePointerChecker<UniformRandomVariable> ());
-  ;
   return tid;
 }
 
@@ -165,7 +164,7 @@ void Radvd::AddConfiguration (Ptr<RadvdInterface> routerInterface)
   m_configurations.push_back (routerInterface);
 }
 
-int64_t 
+int64_t
 Radvd:: AssignStreams (int64_t stream)
 {
   NS_LOG_FUNCTION (this << stream);
@@ -249,8 +248,8 @@ void Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
   m_sendSockets[config->GetInterface ()]->GetSockName (sockAddr);
   Ipv6Address src = Inet6SocketAddress::ConvertFrom (sockAddr).GetIpv6 ();
 
-  /* as we know interface index that will be used to send RA and 
-   * we always send RA with router's link-local address, we can 
+  /* as we know interface index that will be used to send RA and
+   * we always send RA with router's link-local address, we can
    * calculate checksum here.
    */
   raHdr.CalculatePseudoHeaderChecksum (src, dst, p->GetSize () + raHdr.GetSerializedSize (), 58 /* ICMPv6 */);
@@ -273,7 +272,9 @@ void Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
       if (config->IsInitialRtrAdv ())
         {
           if (delay > MAX_INITIAL_RTR_ADVERT_INTERVAL)
-            delay = MAX_INITIAL_RTR_ADVERT_INTERVAL;
+            {
+              delay = MAX_INITIAL_RTR_ADVERT_INTERVAL;
+            }
         }
 
       NS_LOG_INFO ("Reschedule in " << delay << " milliseconds");
@@ -313,53 +314,53 @@ void Radvd::HandleRead (Ptr<Socket> socket)
 
           switch (type)
             {
-            case Icmpv6Header::ICMPV6_ND_ROUTER_SOLICITATION:
-              packet->RemoveHeader (rsHdr);
-              NS_LOG_INFO ("Received ICMPv6 Router Solicitation from " << hdr.GetSourceAddress () << " code = " << (uint32_t)rsHdr.GetCode ());
+              case Icmpv6Header::ICMPV6_ND_ROUTER_SOLICITATION:
+                packet->RemoveHeader (rsHdr);
+                NS_LOG_INFO ("Received ICMPv6 Router Solicitation from " << hdr.GetSourceAddress () << " code = " << (uint32_t)rsHdr.GetCode ());
 
-              for (RadvdInterfaceListCI it = m_configurations.begin (); it != m_configurations.end (); it++)
-                {
-                  if (ipInterfaceIndex == (*it)->GetInterface ())
-                    {
-                      /* calculate minimum delay between RA */
-                      delay = static_cast<uint64_t> (m_jitter->GetValue (0, MAX_RA_DELAY_TIME) + 0.5);
-                      t = Simulator::Now () + MilliSeconds (delay); /* absolute time of solicited RA */
+                for (RadvdInterfaceListCI it = m_configurations.begin (); it != m_configurations.end (); it++)
+                  {
+                    if (ipInterfaceIndex == (*it)->GetInterface ())
+                      {
+                        /* calculate minimum delay between RA */
+                        delay = static_cast<uint64_t> (m_jitter->GetValue (0, MAX_RA_DELAY_TIME) + 0.5);
+                        t = Simulator::Now () + MilliSeconds (delay); /* absolute time of solicited RA */
 
-                      if (Simulator::Now () < (*it)->GetLastRaTxTime () + MilliSeconds (MIN_DELAY_BETWEEN_RAS) )
-                        {
-                          t += MilliSeconds (MIN_DELAY_BETWEEN_RAS);
-                        }
+                        if (Simulator::Now () < (*it)->GetLastRaTxTime () + MilliSeconds (MIN_DELAY_BETWEEN_RAS) )
+                          {
+                            t += MilliSeconds (MIN_DELAY_BETWEEN_RAS);
+                          }
 
-                      /* if our solicited RA is before the next periodic RA, we schedule it */
-                      bool scheduleSingle = true;
+                        /* if our solicited RA is before the next periodic RA, we schedule it */
+                        bool scheduleSingle = true;
 
-                      if (m_solicitedEventIds.find ((*it)->GetInterface ()) != m_solicitedEventIds.end ())
-                        {
-                          if (m_solicitedEventIds[(*it)->GetInterface ()].IsRunning ())
-                            {
-                              scheduleSingle = false;
-                            }
-                        }
+                        if (m_solicitedEventIds.find ((*it)->GetInterface ()) != m_solicitedEventIds.end ())
+                          {
+                            if (m_solicitedEventIds[(*it)->GetInterface ()].IsRunning ())
+                              {
+                                scheduleSingle = false;
+                              }
+                          }
 
-                      if (m_unsolicitedEventIds.find ((*it)->GetInterface ()) != m_unsolicitedEventIds.end ())
-                        {
-                          if (t.GetTimeStep () > static_cast<int64_t> (m_unsolicitedEventIds[(*it)->GetInterface ()].GetTs ()))
-                            {
-                              scheduleSingle = false;
-                            }
-                        }
+                        if (m_unsolicitedEventIds.find ((*it)->GetInterface ()) != m_unsolicitedEventIds.end ())
+                          {
+                            if (t.GetTimeStep () > static_cast<int64_t> (m_unsolicitedEventIds[(*it)->GetInterface ()].GetTs ()))
+                              {
+                                scheduleSingle = false;
+                              }
+                          }
 
-                      if (scheduleSingle)
-                        {
-                          NS_LOG_INFO ("schedule new RA");
-                          m_solicitedEventIds[(*it)->GetInterface ()] = Simulator::Schedule (MilliSeconds (delay), &Radvd::Send,
-                                                                                             this, (*it), Ipv6Address::GetAllNodesMulticast (), false);
-                        }
-                    }
-                }
-              break;
-            default:
-              break;
+                        if (scheduleSingle)
+                          {
+                            NS_LOG_INFO ("schedule new RA");
+                            m_solicitedEventIds[(*it)->GetInterface ()] = Simulator::Schedule (MilliSeconds (delay), &Radvd::Send,
+                                                                                               this, (*it), Ipv6Address::GetAllNodesMulticast (), false);
+                          }
+                      }
+                  }
+                break;
+              default:
+                break;
             }
         }
     }

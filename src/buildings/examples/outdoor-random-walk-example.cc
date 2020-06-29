@@ -54,7 +54,7 @@ PrintGnuplottableBuildingListToFile (std::string filename)
 
 /**
  * This is an example on how to use the RandomWalk2dOutdoorMobilityModel class.
- * The script outdoor-random-walk-example.sh can be used to visualize the 
+ * The script outdoor-random-walk-example.sh can be used to visualize the
  * positions visited by the random walk.
  */
 int
@@ -108,10 +108,10 @@ main (int argc, char *argv[])
                                Rectangle (-streetWidth, maxAxisX, -streetWidth, maxAxisY)));
   // create an OutdoorPositionAllocator and set its boundaries to match those of the mobility model
   Ptr<OutdoorPositionAllocator> position = CreateObject<OutdoorPositionAllocator> ();
-  Ptr<UniformRandomVariable> xPos = CreateObject<UniformRandomVariable>();
+  Ptr<UniformRandomVariable> xPos = CreateObject<UniformRandomVariable> ();
   xPos->SetAttribute ("Min", DoubleValue (-streetWidth));
   xPos->SetAttribute ("Max", DoubleValue (maxAxisX));
-  Ptr<UniformRandomVariable> yPos = CreateObject<UniformRandomVariable>();
+  Ptr<UniformRandomVariable> yPos = CreateObject<UniformRandomVariable> ();
   yPos->SetAttribute ("Min", DoubleValue (-streetWidth));
   yPos->SetAttribute ("Max", DoubleValue (maxAxisY));
   position->SetAttribute ("X", PointerValue (xPos));

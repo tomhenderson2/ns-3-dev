@@ -31,12 +31,10 @@ TcpOptionTS::TcpOptionTS ()
   : TcpOption (),
     m_timestamp (0),
     m_echo (0)
-{
-}
+{}
 
 TcpOptionTS::~TcpOptionTS ()
-{
-}
+{}
 
 TypeId
 TcpOptionTS::GetTypeId (void)

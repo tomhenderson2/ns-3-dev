@@ -91,17 +91,17 @@ ExampleAsTestCase::DoRun (void)
   ss << "bash -c './waf --run-no-build " << m_program
      << " --command-template=\"" << GetCommandTemplate () << "\""
 
-    // redirect std::clog, std::cerr to std::cout
-     << " 2>&1 "
+  // redirect std::clog, std::cerr to std::cout
+  << " 2>&1 "
 
-    // Suppress the waf lines from output; waf output contains directory paths which will
-    // obviously differ during a test run
-     << " | grep -v 'Waf:' "
-     << GetPostProcessingCommand ()
-     << " > " << testFile
+  // Suppress the waf lines from output; waf output contains directory paths which will
+  // obviously differ during a test run
+  << " | grep -v 'Waf:' "
+  << GetPostProcessingCommand ()
+  << " > " << testFile
 
-    // Get the status of waf
-     << "; exit ${PIPESTATUS[0]}'";
+  // Get the status of waf
+  << "; exit ${PIPESTATUS[0]}'";
 
   int status = std::system (ss.str ().c_str ());
 

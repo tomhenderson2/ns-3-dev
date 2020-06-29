@@ -166,8 +166,7 @@ LrWpanPhy::LrWpanPhy (void)
 }
 
 LrWpanPhy::~LrWpanPhy (void)
-{
-}
+{}
 
 void
 LrWpanPhy::DoDispose (void)
@@ -330,7 +329,7 @@ LrWpanPhy::StartRx (Ptr<SpectrumSignalParameters> spectrumRxParams)
 
       // Add any incoming packet to the current interference before checking the
       // SINR.
-      NS_LOG_DEBUG (this << " receiving packet with power: " << 10 * log10(LrWpanSpectrumValueHelper::TotalAvgPower (lrWpanRxParams->psd, m_phyPIBAttributes.phyCurrentChannel)) + 30 << "dBm");
+      NS_LOG_DEBUG (this << " receiving packet with power: " << 10 * log10 (LrWpanSpectrumValueHelper::TotalAvgPower (lrWpanRxParams->psd, m_phyPIBAttributes.phyCurrentChannel)) + 30 << "dBm");
       m_signal->AddSignal (lrWpanRxParams->psd);
       Ptr<SpectrumValue> interferenceAndNoise = m_signal->GetSignalPsd ();
       *interferenceAndNoise -= *lrWpanRxParams->psd;
@@ -465,7 +464,7 @@ LrWpanPhy::EndRx (Ptr<SpectrumSignalParameters> par)
 
   if (params == 0)
     {
-      NS_LOG_LOGIC ("Node: " << m_device->GetAddress() << " Removing interferent: " << *(par->psd));
+      NS_LOG_LOGIC ("Node: " << m_device->GetAddress () << " Removing interferent: " << *(par->psd));
       return;
     }
 
@@ -656,23 +655,23 @@ LrWpanPhy::PlmeGetAttributeRequest (LrWpanPibAttributeIdentifier id)
 
   switch (id)
     {
-    case phyCurrentChannel:
-    case phyChannelsSupported:
-    case phyTransmitPower:
-    case phyCCAMode:
-    case phyCurrentPage:
-    case phyMaxFrameDuration:
-    case phySHRDuration:
-    case phySymbolsPerOctet:
-      {
-        status = IEEE_802_15_4_PHY_SUCCESS;
-        break;
-      }
-    default:
-      {
-        status = IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE;
-        break;
-      }
+      case phyCurrentChannel:
+      case phyChannelsSupported:
+      case phyTransmitPower:
+      case phyCCAMode:
+      case phyCurrentPage:
+      case phyMaxFrameDuration:
+      case phySHRDuration:
+      case phySymbolsPerOctet:
+        {
+          status = IEEE_802_15_4_PHY_SUCCESS;
+          break;
+        }
+      default:
+        {
+          status = IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE;
+          break;
+        }
     }
   if (!m_plmeGetAttributeConfirmCallback.IsNull ())
     {
@@ -899,92 +898,92 @@ LrWpanPhy::PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier id,
 
   switch (id)
     {
-    case phyCurrentChannel:
-      {
-        if (!ChannelSupported (attribute->phyCurrentChannel))
-          {
-            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-          }
-        if (m_phyPIBAttributes.phyCurrentChannel != attribute->phyCurrentChannel)
-          {
-            // Cancel a pending transceiver state change.
-            // Switch off the transceiver.
-            // TODO: Is switching off the transceiver the right choice?
-            m_trxState = IEEE_802_15_4_PHY_TRX_OFF;
-            if (m_trxStatePending != IEEE_802_15_4_PHY_IDLE)
-              {
-                m_trxStatePending = IEEE_802_15_4_PHY_IDLE;
-                m_setTRXState.Cancel ();
-                if (!m_plmeSetTRXStateConfirmCallback.IsNull ())
-                  {
-                    m_plmeSetTRXStateConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
-                  }
-              }
+      case phyCurrentChannel:
+        {
+          if (!ChannelSupported (attribute->phyCurrentChannel))
+            {
+              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+            }
+          if (m_phyPIBAttributes.phyCurrentChannel != attribute->phyCurrentChannel)
+            {
+              // Cancel a pending transceiver state change.
+              // Switch off the transceiver.
+              // TODO: Is switching off the transceiver the right choice?
+              m_trxState = IEEE_802_15_4_PHY_TRX_OFF;
+              if (m_trxStatePending != IEEE_802_15_4_PHY_IDLE)
+                {
+                  m_trxStatePending = IEEE_802_15_4_PHY_IDLE;
+                  m_setTRXState.Cancel ();
+                  if (!m_plmeSetTRXStateConfirmCallback.IsNull ())
+                    {
+                      m_plmeSetTRXStateConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
+                    }
+                }
 
-            // Any packet in transmission or reception will be corrupted.
-            if (m_currentRxPacket.first)
-              {
-                m_currentRxPacket.second = true;
-              }
-            if (PhyIsBusy ())
-              {
-                m_currentTxPacket.second = true;
-                m_pdDataRequest.Cancel ();
-                m_currentTxPacket.first = 0;
-                if (!m_pdDataConfirmCallback.IsNull ())
-                  {
-                    m_pdDataConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
-                  }
-              }
-            m_phyPIBAttributes.phyCurrentChannel = attribute->phyCurrentChannel;
-            LrWpanSpectrumValueHelper psdHelper;
-            m_txPsd = psdHelper.CreateTxPowerSpectralDensity (m_phyPIBAttributes.phyTransmitPower, m_phyPIBAttributes.phyCurrentChannel);
-          }
-        break;
-      }
-    case phyChannelsSupported:
-      {   // only the first element is considered in the array
-        if ((attribute->phyChannelsSupported[0] & 0xf8000000) != 0)
-          {    //5 MSBs reserved
-            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-          }
-        else
-          {
-            m_phyPIBAttributes.phyChannelsSupported[0] = attribute->phyChannelsSupported[0];
-          }
-        break;
-      }
-    case phyTransmitPower:
-      {
-        if (attribute->phyTransmitPower > 0xbf)
-          {
-            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-          }
-        else
-          {
-            m_phyPIBAttributes.phyTransmitPower = attribute->phyTransmitPower;
-            LrWpanSpectrumValueHelper psdHelper;
-            m_txPsd = psdHelper.CreateTxPowerSpectralDensity (m_phyPIBAttributes.phyTransmitPower, m_phyPIBAttributes.phyCurrentChannel);
-          }
-        break;
-      }
-    case phyCCAMode:
-      {
-        if ((attribute->phyCCAMode < 1) || (attribute->phyCCAMode > 3))
-          {
-            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-          }
-        else
-          {
-            m_phyPIBAttributes.phyCCAMode = attribute->phyCCAMode;
-          }
-        break;
-      }
-    default:
-      {
-        status = IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE;
-        break;
-      }
+              // Any packet in transmission or reception will be corrupted.
+              if (m_currentRxPacket.first)
+                {
+                  m_currentRxPacket.second = true;
+                }
+              if (PhyIsBusy ())
+                {
+                  m_currentTxPacket.second = true;
+                  m_pdDataRequest.Cancel ();
+                  m_currentTxPacket.first = 0;
+                  if (!m_pdDataConfirmCallback.IsNull ())
+                    {
+                      m_pdDataConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
+                    }
+                }
+              m_phyPIBAttributes.phyCurrentChannel = attribute->phyCurrentChannel;
+              LrWpanSpectrumValueHelper psdHelper;
+              m_txPsd = psdHelper.CreateTxPowerSpectralDensity (m_phyPIBAttributes.phyTransmitPower, m_phyPIBAttributes.phyCurrentChannel);
+            }
+          break;
+        }
+      case phyChannelsSupported:
+        { // only the first element is considered in the array
+          if ((attribute->phyChannelsSupported[0] & 0xf8000000) != 0)
+            {  //5 MSBs reserved
+              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+            }
+          else
+            {
+              m_phyPIBAttributes.phyChannelsSupported[0] = attribute->phyChannelsSupported[0];
+            }
+          break;
+        }
+      case phyTransmitPower:
+        {
+          if (attribute->phyTransmitPower > 0xbf)
+            {
+              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+            }
+          else
+            {
+              m_phyPIBAttributes.phyTransmitPower = attribute->phyTransmitPower;
+              LrWpanSpectrumValueHelper psdHelper;
+              m_txPsd = psdHelper.CreateTxPowerSpectralDensity (m_phyPIBAttributes.phyTransmitPower, m_phyPIBAttributes.phyCurrentChannel);
+            }
+          break;
+        }
+      case phyCCAMode:
+        {
+          if ((attribute->phyCCAMode < 1) || (attribute->phyCCAMode > 3))
+            {
+              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+            }
+          else
+            {
+              m_phyPIBAttributes.phyCCAMode = attribute->phyCCAMode;
+            }
+          break;
+        }
+      default:
+        {
+          status = IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE;
+          break;
+        }
     }
 
   if (!m_plmeSetAttributeConfirmCallback.IsNull ())

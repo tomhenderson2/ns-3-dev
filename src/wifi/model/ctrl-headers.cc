@@ -32,12 +32,10 @@ NS_OBJECT_ENSURE_REGISTERED (CtrlBAckRequestHeader);
 CtrlBAckRequestHeader::CtrlBAckRequestHeader ()
   : m_barAckPolicy (false),
     m_baType (BASIC_BLOCK_ACK)
-{
-}
+{}
 
 CtrlBAckRequestHeader::~CtrlBAckRequestHeader ()
-{
-}
+{}
 
 TypeId
 CtrlBAckRequestHeader::GetTypeId (void)
@@ -275,8 +273,7 @@ CtrlBAckResponseHeader::CtrlBAckResponseHeader ()
 }
 
 CtrlBAckResponseHeader::~CtrlBAckResponseHeader ()
-{
-}
+{}
 
 TypeId
 CtrlBAckResponseHeader::GetTypeId (void)
@@ -516,20 +513,20 @@ CtrlBAckResponseHeader::SerializeBitmap (Buffer::Iterator start) const
   switch (m_baType)
     {
       case BASIC_BLOCK_ACK:
-          for (uint8_t j = 0; j < 64; j++)
-            {
-              i.WriteHtolsbU16 (bitmap.m_bitmap[j]);
-            }
-          break;
+        for (uint8_t j = 0; j < 64; j++)
+          {
+            i.WriteHtolsbU16 (bitmap.m_bitmap[j]);
+          }
+        break;
       case COMPRESSED_BLOCK_ACK:
-          i.WriteHtolsbU64 (bitmap.m_compressedBitmap);
-          break;
+        i.WriteHtolsbU64 (bitmap.m_compressedBitmap);
+        break;
       case EXTENDED_COMPRESSED_BLOCK_ACK:
-          i.WriteHtolsbU64 (bitmap.m_extendedCompressedBitmap[0]);
-          i.WriteHtolsbU64 (bitmap.m_extendedCompressedBitmap[1]);
-          i.WriteHtolsbU64 (bitmap.m_extendedCompressedBitmap[2]);
-          i.WriteHtolsbU64 (bitmap.m_extendedCompressedBitmap[3]);
-          break;
+        i.WriteHtolsbU64 (bitmap.m_extendedCompressedBitmap[0]);
+        i.WriteHtolsbU64 (bitmap.m_extendedCompressedBitmap[1]);
+        i.WriteHtolsbU64 (bitmap.m_extendedCompressedBitmap[2]);
+        i.WriteHtolsbU64 (bitmap.m_extendedCompressedBitmap[3]);
+        break;
       case MULTI_TID_BLOCK_ACK:
         NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
         break;
@@ -547,20 +544,20 @@ CtrlBAckResponseHeader::DeserializeBitmap (Buffer::Iterator start)
   switch (m_baType)
     {
       case BASIC_BLOCK_ACK:
-          for (uint8_t j = 0; j < 64; j++)
-            {
-              bitmap.m_bitmap[j] = i.ReadLsbtohU16 ();
-            }
-          break;
+        for (uint8_t j = 0; j < 64; j++)
+          {
+            bitmap.m_bitmap[j] = i.ReadLsbtohU16 ();
+          }
+        break;
       case COMPRESSED_BLOCK_ACK:
-          bitmap.m_compressedBitmap = i.ReadLsbtohU64 ();
-          break;
+        bitmap.m_compressedBitmap = i.ReadLsbtohU64 ();
+        break;
       case EXTENDED_COMPRESSED_BLOCK_ACK:
-          bitmap.m_extendedCompressedBitmap[0] = i.ReadLsbtohU64 ();
-          bitmap.m_extendedCompressedBitmap[1] = i.ReadLsbtohU64 ();
-          bitmap.m_extendedCompressedBitmap[2] = i.ReadLsbtohU64 ();
-          bitmap.m_extendedCompressedBitmap[3] = i.ReadLsbtohU64 ();
-          break;
+        bitmap.m_extendedCompressedBitmap[0] = i.ReadLsbtohU64 ();
+        bitmap.m_extendedCompressedBitmap[1] = i.ReadLsbtohU64 ();
+        bitmap.m_extendedCompressedBitmap[2] = i.ReadLsbtohU64 ();
+        bitmap.m_extendedCompressedBitmap[3] = i.ReadLsbtohU64 ();
+        break;
       case MULTI_TID_BLOCK_ACK:
         NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
         break;
@@ -595,7 +592,7 @@ CtrlBAckResponseHeader::SetReceivedPacket (uint16_t seq)
       case EXTENDED_COMPRESSED_BLOCK_ACK:
         {
           uint16_t index = IndexInBitmap (seq);
-          bitmap.m_extendedCompressedBitmap[index/64] |= (uint64_t (0x0000000000000001) << index);
+          bitmap.m_extendedCompressedBitmap[index / 64] |= (uint64_t (0x0000000000000001) << index);
           break;
         }
       case MULTI_TID_BLOCK_ACK:
@@ -664,7 +661,7 @@ CtrlBAckResponseHeader::IsPacketReceived (uint16_t seq) const
         {
           uint64_t mask = uint64_t (0x0000000000000001);
           uint16_t index = IndexInBitmap (seq);
-          return (((bitmap.m_extendedCompressedBitmap[index/64] >> index) & mask) == 1) ? true : false;
+          return (((bitmap.m_extendedCompressedBitmap[index / 64] >> index) & mask) == 1) ? true : false;
         }
       case MULTI_TID_BLOCK_ACK:
         {
@@ -706,7 +703,7 @@ CtrlBAckResponseHeader::IsFragmentReceived (uint16_t seq, uint8_t frag) const
         {
           uint64_t mask = uint64_t (0x0000000000000001);
           uint16_t index = IndexInBitmap (seq);
-          return (((bitmap.m_extendedCompressedBitmap[index/64] >> index) & mask) == 1) ? true : false;
+          return (((bitmap.m_extendedCompressedBitmap[index / 64] >> index) & mask) == 1) ? true : false;
         }
       case MULTI_TID_BLOCK_ACK:
         {

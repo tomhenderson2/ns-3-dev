@@ -33,7 +33,7 @@ using namespace ns3;
  */
 
 int main (int argc, char *argv[])
-{	
+{
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (false));
 
   double eNbTxPower = 30;
@@ -47,7 +47,7 @@ int main (int argc, char *argv[])
 
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-  
+
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
 
   uint16_t bandwidth = 25;
@@ -68,8 +68,8 @@ int main (int argc, char *argv[])
 
   // Install Mobility Model
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));   		// eNB1
-  positionAlloc->Add (Vector (d1, 0.0, 0.0));  		// UE1
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0));                  // eNB1
+  positionAlloc->Add (Vector (d1, 0.0, 0.0));           // UE1
 
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");

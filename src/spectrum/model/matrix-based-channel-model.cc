@@ -23,8 +23,7 @@
 
 namespace ns3 {
 
-MatrixBasedChannelModel::~MatrixBasedChannelModel()
-{
-}
+MatrixBasedChannelModel::~MatrixBasedChannelModel ()
+{}
 
 }

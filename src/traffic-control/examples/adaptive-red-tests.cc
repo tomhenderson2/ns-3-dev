@@ -21,7 +21,7 @@
  */
 
 /**
- * NOTE: These validation tests are same as provided in ns-2 
+ * NOTE: These validation tests are same as provided in ns-2
  * (ns/tcl/test/test-suite-adaptive-red.tcl)
  *
  * In this code, tests 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14 and 15 refer to tests
@@ -211,10 +211,10 @@ main (int argc, char *argv[])
 
   cmd.Parse (argc, argv);
   if ((aredTest < 1) || (aredTest == 5) || (aredTest > 15))
-     {
+    {
       std::cout << "Invalid test number. Supported tests are 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14 or 15" << std::endl;
-       exit (1);
-     }
+      exit (1);
+    }
 
   NS_LOG_INFO ("Create nodes");
   NodeContainer c;
@@ -503,8 +503,8 @@ main (int argc, char *argv[])
 
   QueueDisc::Stats st = queueDiscs.Get (0)->GetStats ();
 
-  if (st.GetNDroppedPackets (RedQueueDisc::UNFORCED_DROP) == 0 &&
-      st.GetNMarkedPackets (RedQueueDisc::UNFORCED_MARK) == 0)
+  if (st.GetNDroppedPackets (RedQueueDisc::UNFORCED_DROP) == 0
+      && st.GetNMarkedPackets (RedQueueDisc::UNFORCED_MARK) == 0)
     {
       std::cout << "There should be some unforced drops or marks" << std::endl;
       exit (1);

@@ -55,16 +55,14 @@ WaveformGeneratorTestCase::TraceWave (Ptr<const Packet> newPkt)
 
 WaveformGeneratorTestCase::WaveformGeneratorTestCase (double period, double dutyCycle, double stop)
   : TestCase ("Check stop method"),
-  m_period (period),
-  m_dutyCycle (dutyCycle),
-  m_stop (stop),
-  m_fails (0)
-{
-}
+    m_period (period),
+    m_dutyCycle (dutyCycle),
+    m_stop (stop),
+    m_fails (0)
+{}
 
 WaveformGeneratorTestCase::~WaveformGeneratorTestCase ()
-{
-}
+{}
 
 
 void

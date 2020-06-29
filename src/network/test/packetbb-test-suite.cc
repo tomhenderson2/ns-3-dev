@@ -1,8 +1,8 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /* vim: set ts=2 sw=2 sta expandtab ai si cin: */
-/* 
+/*
  * Copyright (c) 2009 Drexel University
- * 
+ *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
- * 
+ *
  * Author: Tom Wambold <tom5760@gmail.com>
  */
 
@@ -108,10 +108,10 @@ PbbTestCase::TestDeserialize (void)
   uint32_t numbytes = newPacket->Deserialize (m_refBuffer.Begin ());
 
   NS_TEST_ASSERT_MSG_EQ (numbytes, m_refBuffer.GetSize (),
-                                      "deserialization failed, did not use all bytes");
+                         "deserialization failed, did not use all bytes");
 
   NS_TEST_ASSERT_MSG_EQ (*newPacket, *m_refPacket,
-                                      "deserialization failed, objects do not match");
+                         "deserialization failed, objects do not match");
 }
 
 /**
@@ -196,7 +196,7 @@ PbbTestSuite::PbbTestSuite ()
     Ptr<PbbPacket> packet = Create<PbbPacket> ();
     packet->SetSequenceNumber (4);
 
-    Ptr<PbbTlv> tlv = Create<PbbTlv>();
+    Ptr<PbbTlv> tlv = Create<PbbTlv> ();
     tlv->SetType (1);
 
     packet->TlvPushBack (tlv);
@@ -227,11 +227,11 @@ PbbTestSuite::PbbTestSuite ()
     Ptr<PbbPacket> packet = Create<PbbPacket> ();
     packet->SetSequenceNumber (5);
 
-    Ptr<PbbTlv> tlv1 = Create<PbbTlv>();
+    Ptr<PbbTlv> tlv1 = Create<PbbTlv> ();
     tlv1->SetType (1);
     packet->TlvPushBack (tlv1);
 
-    Ptr<PbbTlv> tlv2 = Create<PbbTlv>();
+    Ptr<PbbTlv> tlv2 = Create<PbbTlv> ();
     tlv2->SetType (2);
     tlv2->SetTypeExt (100);
     packet->TlvPushBack (tlv2);
@@ -265,11 +265,11 @@ PbbTestSuite::PbbTestSuite ()
     Ptr<PbbPacket> packet = Create<PbbPacket> ();
     packet->SetSequenceNumber (6);
 
-    Ptr<PbbTlv> tlv1 = Create<PbbTlv>();
+    Ptr<PbbTlv> tlv1 = Create<PbbTlv> ();
     tlv1->SetType (1);
     packet->TlvPushBack (tlv1);
 
-    Ptr<PbbTlv> tlv2 = Create<PbbTlv>();
+    Ptr<PbbTlv> tlv2 = Create<PbbTlv> ();
     tlv2->SetType (2);
     tlv2->SetTypeExt (100);
 
@@ -382,11 +382,11 @@ PbbTestSuite::PbbTestSuite ()
     Ptr<PbbPacket> packet = Create<PbbPacket> ();
     packet->SetSequenceNumber (7);
 
-    Ptr<PbbTlv> tlv1 = Create<PbbTlv>();
+    Ptr<PbbTlv> tlv1 = Create<PbbTlv> ();
     tlv1->SetType (1);
     packet->TlvPushBack (tlv1);
 
-    Ptr<PbbTlv> tlv2 = Create<PbbTlv>();
+    Ptr<PbbTlv> tlv2 = Create<PbbTlv> ();
     tlv2->SetType (2);
     tlv2->SetTypeExt (100);
 

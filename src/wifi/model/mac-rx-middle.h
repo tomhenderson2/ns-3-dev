@@ -44,7 +44,7 @@ public:
   /**
    * typedef for callback
    */
-  typedef Callback<void, Ptr<WifiMacQueueItem>> ForwardUpCallback;
+  typedef Callback<void, Ptr<WifiMacQueueItem> > ForwardUpCallback;
 
   MacRxMiddle ();
   ~MacRxMiddle ();
@@ -69,7 +69,6 @@ public:
    * \param mpdu the MPDU
    */
   void Receive (Ptr<WifiMacQueueItem> mpdu);
-
 
 private:
   /// allow MacRxMiddleTest associated class access

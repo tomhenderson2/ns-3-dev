@@ -46,13 +46,9 @@ NS_OBJECT_ENSURE_REGISTERED (UanPhyDual);
 NS_OBJECT_ENSURE_REGISTERED (UanPhyCalcSinrDual);
 
 UanPhyCalcSinrDual::UanPhyCalcSinrDual ()
-{
-
-}
+{}
 UanPhyCalcSinrDual::~UanPhyCalcSinrDual ()
-{
-
-}
+{}
 
 TypeId
 UanPhyCalcSinrDual::GetTypeId (void)
@@ -131,8 +127,7 @@ UanPhyDual::UanPhyDual ()
 }
 
 UanPhyDual::~UanPhyDual ()
-{
-}
+{}
 
 void
 UanPhyDual::Clear ()

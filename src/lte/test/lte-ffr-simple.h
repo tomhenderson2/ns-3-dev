@@ -95,7 +95,7 @@ public:
    * \param [in] rnti
    * \param [in] pdschPa PdschConfiDedicated.pa
    */
-  typedef void (* PdschTracedCallback)(uint16_t rnti, uint8_t pdschPa);
+  typedef void (*PdschTracedCallback)(uint16_t rnti, uint8_t pdschPa);
 
 protected:
   // inherited from Object

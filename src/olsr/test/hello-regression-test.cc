@@ -40,15 +40,15 @@
 namespace ns3 {
 namespace olsr {
 
-HelloRegressionTest::HelloRegressionTest () :
-  TestCase ("Test OLSR Hello messages generation"),
-  m_time (Seconds (5)), m_countA (0), m_countB (0)
-{
-}
+HelloRegressionTest::HelloRegressionTest ()
+  : TestCase ("Test OLSR Hello messages generation"),
+    m_time (Seconds (5)),
+    m_countA (0),
+    m_countB (0)
+{}
 
 HelloRegressionTest::~HelloRegressionTest ()
-{
-}
+{}
 
 void
 HelloRegressionTest::DoRun ()

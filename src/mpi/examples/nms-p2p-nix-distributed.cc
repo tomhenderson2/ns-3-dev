@@ -62,12 +62,12 @@ main (int argc, char *argv[])
 {
   typedef std::vector<NodeContainer> vectorOfNodeContainer;
   typedef std::vector<vectorOfNodeContainer> vectorOfVectorOfNodeContainer;
-  typedef std::vector<vectorOfVectorOfNodeContainer> vectorOfVectorOfVectorOfNodeContainer;  
+  typedef std::vector<vectorOfVectorOfNodeContainer> vectorOfVectorOfVectorOfNodeContainer;
 
   typedef std::vector<Ipv4InterfaceContainer> vectorOfIpv4InterfaceContainer;
   typedef std::vector<vectorOfIpv4InterfaceContainer> vectorOfVectorOfIpv4InterfaceContainer;
   typedef std::vector<vectorOfVectorOfIpv4InterfaceContainer> vectorOfVectorOfVectorOfIpv4InterfaceContainer;
- 
+
   typedef std::vector<NetDeviceContainer> vectorOfNetDeviceContainer;
   typedef std::vector<vectorOfNetDeviceContainer> vectorOfVectorOfNetDeviceContainer;
 
@@ -100,41 +100,41 @@ main (int argc, char *argv[])
   if (nCN < 2)
     {
       std::cout << "Number of total CNs (" << nCN << ") lower than minimum of 2"
-           << std::endl;
+                << std::endl;
       return 1;
     }
   if (systemCount > nCN)
     {
       std::cout << "Number of total CNs (" << nCN << ") should be >= systemCount ("
-           << systemCount << ")." << std::endl;
+                << systemCount << ")." << std::endl;
       return 1;
     }
 
   std::cout << "Number of CNs: " << nCN << ", LAN nodes: " << nLANClients << std::endl;
-  
 
 
-  vectorOfNodeContainer nodes_netLR(nCN);
-  vectorOfVectorOfNodeContainer nodes_net0(nCN,vectorOfNodeContainer(3));
-  vectorOfVectorOfNodeContainer nodes_net1(nCN,vectorOfNodeContainer(6));
-  vectorOfVectorOfNodeContainer nodes_net2(nCN,vectorOfNodeContainer(14));
-  vectorOfVectorOfNodeContainer nodes_net3(nCN,vectorOfNodeContainer(9));
-     
-  vectorOfVectorOfVectorOfNodeContainer nodes_net2LAN(nCN,vectorOfVectorOfNodeContainer(7,vectorOfNodeContainer(nLANClients)));
-  vectorOfVectorOfVectorOfNodeContainer nodes_net3LAN(nCN,vectorOfVectorOfNodeContainer(5,vectorOfNodeContainer(nLANClients)));
-  
+
+  vectorOfNodeContainer nodes_netLR (nCN);
+  vectorOfVectorOfNodeContainer nodes_net0 (nCN,vectorOfNodeContainer (3));
+  vectorOfVectorOfNodeContainer nodes_net1 (nCN,vectorOfNodeContainer (6));
+  vectorOfVectorOfNodeContainer nodes_net2 (nCN,vectorOfNodeContainer (14));
+  vectorOfVectorOfNodeContainer nodes_net3 (nCN,vectorOfNodeContainer (9));
+
+  vectorOfVectorOfVectorOfNodeContainer nodes_net2LAN (nCN,vectorOfVectorOfNodeContainer (7,vectorOfNodeContainer (nLANClients)));
+  vectorOfVectorOfVectorOfNodeContainer nodes_net3LAN (nCN,vectorOfVectorOfNodeContainer (5,vectorOfNodeContainer (nLANClients)));
+
   PointToPointHelper p2p_2gb200ms, p2p_1gb5ms, p2p_100mb1ms;
   InternetStackHelper stack;
-  
-  Ipv4InterfaceContainer ifs;  
 
-  vectorOfVectorOfIpv4InterfaceContainer ifs0(nCN,vectorOfIpv4InterfaceContainer(3));
-  vectorOfVectorOfIpv4InterfaceContainer ifs1(nCN,vectorOfIpv4InterfaceContainer(6));
-  vectorOfVectorOfIpv4InterfaceContainer ifs2(nCN,vectorOfIpv4InterfaceContainer(14));
-  vectorOfVectorOfIpv4InterfaceContainer ifs3(nCN,vectorOfIpv4InterfaceContainer(9));
-  vectorOfVectorOfVectorOfIpv4InterfaceContainer ifs2LAN(nCN,vectorOfVectorOfIpv4InterfaceContainer(7,vectorOfIpv4InterfaceContainer(nLANClients)));
-  vectorOfVectorOfVectorOfIpv4InterfaceContainer ifs3LAN(nCN,vectorOfVectorOfIpv4InterfaceContainer(5,vectorOfIpv4InterfaceContainer(nLANClients)));
-  
+  Ipv4InterfaceContainer ifs;
+
+  vectorOfVectorOfIpv4InterfaceContainer ifs0 (nCN,vectorOfIpv4InterfaceContainer (3));
+  vectorOfVectorOfIpv4InterfaceContainer ifs1 (nCN,vectorOfIpv4InterfaceContainer (6));
+  vectorOfVectorOfIpv4InterfaceContainer ifs2 (nCN,vectorOfIpv4InterfaceContainer (14));
+  vectorOfVectorOfIpv4InterfaceContainer ifs3 (nCN,vectorOfIpv4InterfaceContainer (9));
+  vectorOfVectorOfVectorOfIpv4InterfaceContainer ifs2LAN (nCN,vectorOfVectorOfIpv4InterfaceContainer (7,vectorOfIpv4InterfaceContainer (nLANClients)));
+  vectorOfVectorOfVectorOfIpv4InterfaceContainer ifs3LAN (nCN,vectorOfVectorOfIpv4InterfaceContainer (5,vectorOfIpv4InterfaceContainer (nLANClients)));
+
   Ipv4AddressHelper address;
   std::ostringstream oss;
   p2p_1gb5ms.SetDeviceAttribute ("DataRate", StringValue ("1Gbps"));
@@ -229,7 +229,7 @@ main (int argc, char *argv[])
         {
           ndc2[i] = p2p_1gb5ms.Install (nodes_net2[z][i]);
         }
-      vectorOfVectorOfNetDeviceContainer ndc2LAN(7, vectorOfNetDeviceContainer(nLANClients));
+      vectorOfVectorOfNetDeviceContainer ndc2LAN (7, vectorOfNetDeviceContainer (nLANClients));
       for (int i = 0; i < 7; ++i)
         {
           oss.str ("");
@@ -267,7 +267,7 @@ main (int argc, char *argv[])
         {
           ndc3[i] = p2p_1gb5ms.Install (nodes_net3[z][i]);
         }
-      vectorOfVectorOfNetDeviceContainer ndc3LAN(5, vectorOfNetDeviceContainer(nLANClients));
+      vectorOfVectorOfNetDeviceContainer ndc3LAN (5, vectorOfNetDeviceContainer (nLANClients));
       for (int i = 0; i < 5; ++i)
         {
           oss.str ("");
@@ -380,7 +380,7 @@ main (int argc, char *argv[])
   if (nCN > 1)
     {
       std::cout << "Forming Ring Topology..." << std::endl;
-      vectorOfNodeContainer nodes_ring(nCN);
+      vectorOfNodeContainer nodes_ring (nCN);
       for (uint32_t z = 0; z < nCN - 1; ++z)
         {
           nodes_ring[z].Add (nodes_net0[z][0].Get (0));
@@ -388,7 +388,7 @@ main (int argc, char *argv[])
         }
       nodes_ring[nCN - 1].Add (nodes_net0[nCN - 1][0].Get (0));
       nodes_ring[nCN - 1].Add (nodes_net0[0][0].Get (0));
-      vectorOfNetDeviceContainer ndc_ring(nCN);
+      vectorOfNetDeviceContainer ndc_ring (nCN);
       for (uint32_t z = 0; z < nCN; ++z)
         {
           ndc_ring[z] = p2p_2gb200ms.Install (nodes_ring[z]);
@@ -605,7 +605,7 @@ main (int argc, char *argv[])
   TIMER_TYPE routingEnd;
   TIMER_NOW (routingEnd);
   std::cout << "Routing tables population took "
-       << TIMER_DIFF (routingEnd, routingStart) << std::endl;
+            << TIMER_DIFF (routingEnd, routingStart) << std::endl;
 
   std::cout << "Running simulator..." << std::endl;
   TIMER_NOW (t1);

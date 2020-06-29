@@ -39,15 +39,13 @@ static const int Type0AllocationRbg[4] = {
 NS_OBJECT_ENSURE_REGISTERED (LteFfrAlgorithm);
 
 
-LteFfrAlgorithm::LteFfrAlgorithm () :
-  m_needReconfiguration (true)
-{
-}
+LteFfrAlgorithm::LteFfrAlgorithm ()
+  : m_needReconfiguration (true)
+{}
 
 
 LteFfrAlgorithm::~LteFfrAlgorithm ()
-{
-}
+{}
 
 
 TypeId
@@ -55,7 +53,7 @@ LteFfrAlgorithm::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::LteFfrAlgorithm")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddAttribute ("FrCellTypeId",
                    "Downlink FR cell type ID for automatic configuration,"
                    "default value is 0 and it means that user needs to configure FR algorithm manually,"
@@ -92,18 +90,18 @@ LteFfrAlgorithm::SetUlBandwidth (uint16_t bw)
   NS_LOG_FUNCTION (this << bw);
   switch (bw)
     {
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_ulBandwidth = bw;
-      break;
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_ulBandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " <<  bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " <<  bw);
+        break;
     }
 }
 
@@ -120,18 +118,18 @@ LteFfrAlgorithm::SetDlBandwidth (uint16_t bw)
   NS_LOG_FUNCTION (this << bw);
   switch (bw)
     {
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_dlBandwidth = bw;
-      break;
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_dlBandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " << bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " << bw);
+        break;
     }
 }
 

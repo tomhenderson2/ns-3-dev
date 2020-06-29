@@ -79,6 +79,7 @@ public:
    * \returns a Ptr to the last created server application
    */
   Ptr<UdpServer> GetServer (void);
+
 private:
   ObjectFactory m_factory; //!< Object factory.
   Ptr<UdpServer> m_server; //!< The last created server application

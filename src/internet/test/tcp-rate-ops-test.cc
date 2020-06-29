@@ -70,16 +70,15 @@ TcpRateLinuxBasicTest::TcpRateLinuxBasicTest (uint32_t cWnd, SequenceNumber32 ta
                                               SequenceNumber32 nextTx, uint32_t lostOut,
                                               uint32_t retransOut, uint32_t testCase, std::string testName)
   : TestCase (testName),
-  m_cWnd (cWnd),
-  m_inFlight (0),
-  m_segmentSize (1),
-  m_delivered (0),
-  m_deliveredTime (Seconds (0)),
-  m_tailSeq (tailSeq),
-  m_nextTx (nextTx),
-  m_testCase (testCase)
-{
-}
+    m_cWnd (cWnd),
+    m_inFlight (0),
+    m_segmentSize (1),
+    m_delivered (0),
+    m_deliveredTime (Seconds (0)),
+    m_tailSeq (tailSeq),
+    m_nextTx (nextTx),
+    m_testCase (testCase)
+{}
 
 void
 TcpRateLinuxBasicTest::DoRun ()
@@ -160,8 +159,7 @@ public:
   static TypeId GetTypeId (void);
 
   MimicCongControl ()
-  {
-  }
+  {}
 
   virtual bool HasCongControl () const
   {
@@ -267,8 +265,12 @@ private:
   Ptr<MimicCongControl>        m_congCtl;     //!< Dummy congestion control.
   bool                         m_sackEnabled; //!< Sack Variable
   std::vector<uint32_t>        m_toDrop;      //!< List of SequenceNumber to drop
-  uint32_t                     m_bytesInFlight {0}; //!< Bytes inflight
-  SequenceNumber32             m_lastAckRecv {SequenceNumber32 (1)};   //!< Last ACK received.
+  uint32_t                     m_bytesInFlight {
+    0
+  };                                                //!< Bytes inflight
+  SequenceNumber32             m_lastAckRecv {
+    SequenceNumber32 (1)
+  };                                                                   //!< Last ACK received.
   bool                         m_isDupAck;    //!< Whether ACK is DupAck
   TcpRateLinux::TcpRateConnection        m_prevRate;    //!< Previous rate
   TcpRateLinux::TcpRateSample  m_prevRateSample; //!< Previous rate sample
@@ -277,10 +279,9 @@ private:
 TcpRateLinuxWithSocketsTest::TcpRateLinuxWithSocketsTest (const std::string &desc, bool sackEnabled,
                                                           std::vector<uint32_t> &toDrop)
   : TcpGeneralTest (desc),
-  m_sackEnabled (sackEnabled),
-  m_toDrop (toDrop)
-{
-}
+    m_sackEnabled (sackEnabled),
+    m_toDrop (toDrop)
+{}
 
 Ptr<TcpSocketMsgBase>
 TcpRateLinuxWithSocketsTest::CreateSenderSocket (Ptr<Node> node)
@@ -385,8 +386,7 @@ TcpRateLinuxWithSocketsTest::RateSampleUpdatedTrace (const TcpRateLinux::TcpRate
 
 void
 TcpRateLinuxWithSocketsTest::FinalChecks ()
-{
-}
+{}
 
 /**
  * \ingroup internet-tests
@@ -427,8 +427,12 @@ private:
   /** \brief Test with arbitary SACK scenario */
   void TestWithSackBlocks ();
 
-  uint32_t               m_expectedDelivered {0}; //!< Amount of expected delivered data
-  uint32_t               m_expectedAckedSacked {0}; //!< Amount of expected acked sacked data
+  uint32_t               m_expectedDelivered {
+    0
+  };                                              //!< Amount of expected delivered data
+  uint32_t               m_expectedAckedSacked {
+    0
+  };                                                //!< Amount of expected acked sacked data
   uint32_t               m_segmentSize;           //!< Segment size
   TcpTxBuffer            m_txBuf;                 //!< Tcp Tx buffer
   Ptr<TcpRateOps>        m_rateOps;               //!< Rate operations
@@ -437,7 +441,7 @@ private:
 TcpRateLinuxWithBufferTest::TcpRateLinuxWithBufferTest (uint32_t segmentSize,
                                                         std::string testString)
   : TestCase (testString),
-  m_segmentSize (segmentSize)
+    m_segmentSize (segmentSize)
 {
   m_rateOps  = CreateObject <TcpRateLinux> ();
   m_rateOps->TraceConnectWithoutContext ("TcpRateUpdated",
@@ -532,8 +536,7 @@ TcpRateLinuxWithBufferTest::TestWithSackBlocks ()
 
 void
 TcpRateLinuxWithBufferTest::DoTeardown ()
-{
-}
+{}
 
 
 /**

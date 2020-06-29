@@ -89,7 +89,7 @@ public:
   void SendBandwidthRequest (uint8_t uiuc, uint16_t allocationSize);
   /**
    * Process bandwidth request
-   * \param bwRequestHdr the bandwidth request 
+   * \param bwRequestHdr the bandwidth request
    */
   void ProcessBandwidthRequest (const BandwidthRequestHeader &bwRequestHdr);
   /// Set subframe ratio
@@ -99,6 +99,7 @@ public:
    * \returns the symbols per the frame allocated
    */
   uint32_t GetSymbolsPerFrameAllocated (void);
+
 private:
   /// Bandwidth manager type conversion operator
   BandwidthManager (const BandwidthManager &);

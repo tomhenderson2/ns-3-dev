@@ -44,12 +44,10 @@ private:
 
 BriteTopologyStructureTestCase::BriteTopologyStructureTestCase ()
   : TestCase ("Test that two brite topologies created with same seed value produce same graph (not an exact test)")
-{
-}
+{}
 
 BriteTopologyStructureTestCase::~BriteTopologyStructureTestCase ()
-{
-}
+{}
 
 void BriteTopologyStructureTestCase::DoRun (void)
 {
@@ -99,12 +97,10 @@ private:
 
 BriteTopologyFunctionTestCase::BriteTopologyFunctionTestCase ()
   : TestCase ("Test that packets can be send across a BRITE topology using UDP")
-{
-}
+{}
 
 BriteTopologyFunctionTestCase::~BriteTopologyFunctionTestCase ()
-{
-}
+{}
 
 void BriteTopologyFunctionTestCase::DoRun (void)
 {

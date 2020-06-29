@@ -29,7 +29,7 @@
 namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE ("Dot11sPeerManagementProtocol");
-  
+
 namespace dot11s {
 
 NS_OBJECT_ENSURE_REGISTERED ( PeerLink);
@@ -93,25 +93,24 @@ PeerLink::PeerStateNames[6] = { "IDLE", "OPN_SNT", "CNF_RCVD", "OPN_RCVD", "ESTA
 //-----------------------------------------------------------------------------
 // PeerLink public interface
 //-----------------------------------------------------------------------------
-PeerLink::PeerLink () :
-  m_peerAddress (Mac48Address::GetBroadcast ()),
-  m_peerMeshPointAddress (Mac48Address::GetBroadcast ()),
-  m_localLinkId (0),
-  m_peerLinkId (0),
-  m_assocId (0),
-  m_peerAssocId (0),
-  m_lastBeacon (Seconds (0)),
-  m_beaconInterval (Seconds (0)),
-  m_packetFail (0),
-  m_state (IDLE),
-  m_retryCounter (0),
-  m_maxPacketFail (3)
+PeerLink::PeerLink ()
+  : m_peerAddress (Mac48Address::GetBroadcast ()),
+    m_peerMeshPointAddress (Mac48Address::GetBroadcast ()),
+    m_localLinkId (0),
+    m_peerLinkId (0),
+    m_assocId (0),
+    m_peerAssocId (0),
+    m_lastBeacon (Seconds (0)),
+    m_beaconInterval (Seconds (0)),
+    m_packetFail (0),
+    m_state (IDLE),
+    m_retryCounter (0),
+    m_maxPacketFail (3)
 {
   NS_LOG_FUNCTION (this);
 }
 PeerLink::~PeerLink ()
-{
-}
+{}
 void
 PeerLink::DoDispose ()
 {
@@ -376,246 +375,246 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
 {
   switch (m_state)
     {
-    case IDLE:
-      switch (event)
-        {
-        case CNCL:
-        case CLS_ACPT:
-          m_state = IDLE;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, IDLE, IDLE);
-          break;
-        case REQ_RJCT:
-          SendPeerLinkClose (reasoncode);
-          break;
-        case ACTOPN:
-          m_state = OPN_SNT;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, IDLE, OPN_SNT);
-          SendPeerLinkOpen ();
-          SetRetryTimer ();
-          break;
-        case OPN_ACPT:
-          m_state = OPN_RCVD;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, IDLE, OPN_RCVD);
-          SendPeerLinkConfirm ();
-          SendPeerLinkOpen ();
-          SetRetryTimer ();
-          break;
-        default:
-          //11B.5.3.4 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
-          break;
-        }
-      break;
-    case OPN_SNT:
-      switch (event)
-        {
-        case TOR1:
-          SendPeerLinkOpen ();
-          m_retryCounter++;
-          SetRetryTimer ();
-          break;
-        case CNF_ACPT:
-          m_state = CNF_RCVD;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, CNF_RCVD);
-          ClearRetryTimer ();
-          SetConfirmTimer ();
-          break;
-        case OPN_ACPT:
-          m_state = OPN_RCVD;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, OPN_RCVD);
-          SendPeerLinkConfirm ();
-          break;
-        case CLS_ACPT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
-          SetHoldingTimer ();
-          break;
-        case OPN_RJCT:
-        case CNF_RJCT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (reasoncode);
-          SetHoldingTimer ();
-          break;
-        case TOR2:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (REASON11S_MESH_MAX_RETRIES);
-          SetHoldingTimer ();
-          break;
-        case CNCL:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
-          SetHoldingTimer ();
-          break;
-        default:
-          //11B.5.3.5 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
-          break;
-        }
-      break;
-    case CNF_RCVD:
-      switch (event)
-        {
-        case CNF_ACPT:
-          break;
-        case OPN_ACPT:
-          m_state = ESTAB;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, ESTAB);
-          ClearConfirmTimer ();
-          SendPeerLinkConfirm ();
-          NS_ASSERT (m_peerMeshPointAddress != Mac48Address::GetBroadcast ());
-          break;
-        case CLS_ACPT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
-          ClearConfirmTimer ();
-          SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
-          SetHoldingTimer ();
-          break;
-        case CNF_RJCT:
-        case OPN_RJCT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
-          ClearConfirmTimer ();
-          SendPeerLinkClose (reasoncode);
-          SetHoldingTimer ();
-          break;
-        case CNCL:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
-          ClearConfirmTimer ();
-          SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
-          SetHoldingTimer ();
-          break;
-        case TOC:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
-          SendPeerLinkClose (REASON11S_MESH_CONFIRM_TIMEOUT);
-          SetHoldingTimer ();
-          break;
-        default:
-          //11B.5.3.6 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
-          break;
-        }
-      break;
-    case OPN_RCVD:
-      switch (event)
-        {
-        case TOR1:
-          SendPeerLinkOpen ();
-          m_retryCounter++;
-          SetRetryTimer ();
-          break;
-        case CNF_ACPT:
-          m_state = ESTAB;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, ESTAB);
-          ClearRetryTimer ();
-          NS_ASSERT (m_peerMeshPointAddress != Mac48Address::GetBroadcast ());
-          break;
-        case CLS_ACPT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
-          SetHoldingTimer ();
-          break;
-        case OPN_RJCT:
-        case CNF_RJCT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (reasoncode);
-          SetHoldingTimer ();
-          break;
-        case TOR2:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (REASON11S_MESH_MAX_RETRIES);
-          SetHoldingTimer ();
-          break;
-        case CNCL:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
-          SetHoldingTimer ();
-          break;
-        default:
-          //11B.5.3.7 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
-          break;
-        }
-      break;
-    case ESTAB:
-      switch (event)
-        {
-        case OPN_ACPT:
-          SendPeerLinkConfirm ();
-          break;
-        case CLS_ACPT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, ESTAB, HOLDING);
-          SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
-          SetHoldingTimer ();
-          break;
-        case OPN_RJCT:
-        case CNF_RJCT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, ESTAB, HOLDING);
-          ClearRetryTimer ();
-          SendPeerLinkClose (reasoncode);
-          SetHoldingTimer ();
-          break;
-        case CNCL:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, ESTAB, HOLDING);
-          SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
-          SetHoldingTimer ();
-          break;
-        default:
-          //11B.5.3.8 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
-          break;
-        }
-      break;
-    case HOLDING:
-      switch (event)
-        {
-        case CLS_ACPT:
-          ClearHoldingTimer ();
-          // fall through:
-        case TOH:
-          m_state = IDLE;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING, IDLE);
-          break;
-        case OPN_ACPT:
-        case CNF_ACPT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING, HOLDING);
-          // reason not spec in D2.0
-          SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
-          break;
-        case OPN_RJCT:
-        case CNF_RJCT:
-          m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING, HOLDING);
-          SendPeerLinkClose (reasoncode);
-          break;
-        default:
-          //11B.5.3.9 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
-          break;
-        }
-      break;
+      case IDLE:
+        switch (event)
+          {
+            case CNCL:
+            case CLS_ACPT:
+              m_state = IDLE;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, IDLE, IDLE);
+              break;
+            case REQ_RJCT:
+              SendPeerLinkClose (reasoncode);
+              break;
+            case ACTOPN:
+              m_state = OPN_SNT;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, IDLE, OPN_SNT);
+              SendPeerLinkOpen ();
+              SetRetryTimer ();
+              break;
+            case OPN_ACPT:
+              m_state = OPN_RCVD;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, IDLE, OPN_RCVD);
+              SendPeerLinkConfirm ();
+              SendPeerLinkOpen ();
+              SetRetryTimer ();
+              break;
+            default:
+              //11B.5.3.4 of 802.11s Draft D3.0
+              //All other events shall be ignored in this state
+              break;
+          }
+        break;
+      case OPN_SNT:
+        switch (event)
+          {
+            case TOR1:
+              SendPeerLinkOpen ();
+              m_retryCounter++;
+              SetRetryTimer ();
+              break;
+            case CNF_ACPT:
+              m_state = CNF_RCVD;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, CNF_RCVD);
+              ClearRetryTimer ();
+              SetConfirmTimer ();
+              break;
+            case OPN_ACPT:
+              m_state = OPN_RCVD;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, OPN_RCVD);
+              SendPeerLinkConfirm ();
+              break;
+            case CLS_ACPT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
+              SetHoldingTimer ();
+              break;
+            case OPN_RJCT:
+            case CNF_RJCT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (reasoncode);
+              SetHoldingTimer ();
+              break;
+            case TOR2:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (REASON11S_MESH_MAX_RETRIES);
+              SetHoldingTimer ();
+              break;
+            case CNCL:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
+              SetHoldingTimer ();
+              break;
+            default:
+              //11B.5.3.5 of 802.11s Draft D3.0
+              //All other events shall be ignored in this state
+              break;
+          }
+        break;
+      case CNF_RCVD:
+        switch (event)
+          {
+            case CNF_ACPT:
+              break;
+            case OPN_ACPT:
+              m_state = ESTAB;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, ESTAB);
+              ClearConfirmTimer ();
+              SendPeerLinkConfirm ();
+              NS_ASSERT (m_peerMeshPointAddress != Mac48Address::GetBroadcast ());
+              break;
+            case CLS_ACPT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
+              ClearConfirmTimer ();
+              SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
+              SetHoldingTimer ();
+              break;
+            case CNF_RJCT:
+            case OPN_RJCT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
+              ClearConfirmTimer ();
+              SendPeerLinkClose (reasoncode);
+              SetHoldingTimer ();
+              break;
+            case CNCL:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
+              ClearConfirmTimer ();
+              SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
+              SetHoldingTimer ();
+              break;
+            case TOC:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
+              SendPeerLinkClose (REASON11S_MESH_CONFIRM_TIMEOUT);
+              SetHoldingTimer ();
+              break;
+            default:
+              //11B.5.3.6 of 802.11s Draft D3.0
+              //All other events shall be ignored in this state
+              break;
+          }
+        break;
+      case OPN_RCVD:
+        switch (event)
+          {
+            case TOR1:
+              SendPeerLinkOpen ();
+              m_retryCounter++;
+              SetRetryTimer ();
+              break;
+            case CNF_ACPT:
+              m_state = ESTAB;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, ESTAB);
+              ClearRetryTimer ();
+              NS_ASSERT (m_peerMeshPointAddress != Mac48Address::GetBroadcast ());
+              break;
+            case CLS_ACPT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
+              SetHoldingTimer ();
+              break;
+            case OPN_RJCT:
+            case CNF_RJCT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (reasoncode);
+              SetHoldingTimer ();
+              break;
+            case TOR2:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (REASON11S_MESH_MAX_RETRIES);
+              SetHoldingTimer ();
+              break;
+            case CNCL:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
+              SetHoldingTimer ();
+              break;
+            default:
+              //11B.5.3.7 of 802.11s Draft D3.0
+              //All other events shall be ignored in this state
+              break;
+          }
+        break;
+      case ESTAB:
+        switch (event)
+          {
+            case OPN_ACPT:
+              SendPeerLinkConfirm ();
+              break;
+            case CLS_ACPT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, ESTAB, HOLDING);
+              SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
+              SetHoldingTimer ();
+              break;
+            case OPN_RJCT:
+            case CNF_RJCT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, ESTAB, HOLDING);
+              ClearRetryTimer ();
+              SendPeerLinkClose (reasoncode);
+              SetHoldingTimer ();
+              break;
+            case CNCL:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, ESTAB, HOLDING);
+              SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
+              SetHoldingTimer ();
+              break;
+            default:
+              //11B.5.3.8 of 802.11s Draft D3.0
+              //All other events shall be ignored in this state
+              break;
+          }
+        break;
+      case HOLDING:
+        switch (event)
+          {
+            case CLS_ACPT:
+              ClearHoldingTimer ();
+            // fall through:
+            case TOH:
+              m_state = IDLE;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING, IDLE);
+              break;
+            case OPN_ACPT:
+            case CNF_ACPT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING, HOLDING);
+              // reason not spec in D2.0
+              SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
+              break;
+            case OPN_RJCT:
+            case CNF_RJCT:
+              m_state = HOLDING;
+              m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING, HOLDING);
+              SendPeerLinkClose (reasoncode);
+              break;
+            default:
+              //11B.5.3.9 of 802.11s Draft D3.0
+              //All other events shall be ignored in this state
+              break;
+          }
+        break;
     }
 }
 void

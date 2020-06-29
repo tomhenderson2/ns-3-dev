@@ -38,7 +38,7 @@
 namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE ("BSScheduler");
-  
+
 NS_OBJECT_ENSURE_REGISTERED (BSScheduler);
 
 TypeId
@@ -46,9 +46,9 @@ BSScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BSScheduler")
     .SetParent<Object> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     // No AddConstructor because this is an abstract class.
-    ;
+  ;
   return tid;
 }
 
@@ -61,9 +61,7 @@ BSScheduler::BSScheduler ()
 
 BSScheduler::BSScheduler (Ptr<BaseStationNetDevice> bs)
   : m_downlinkBursts (new std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > ())
-{
-
-}
+{}
 
 BSScheduler::~BSScheduler (void)
 {

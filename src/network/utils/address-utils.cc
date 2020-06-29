@@ -63,7 +63,7 @@ void WriteTo (Buffer::Iterator &i, Mac16Address ad)
   NS_LOG_FUNCTION (&i << &ad);
   uint8_t mac[2];
   ad.CopyTo (mac);
-  i.Write (mac+1, 1);
+  i.Write (mac + 1, 1);
   i.Write (mac, 1);
 }
 
@@ -104,7 +104,7 @@ void ReadFrom (Buffer::Iterator &i, Mac16Address &ad)
 {
   NS_LOG_FUNCTION (&i << &ad);
   uint8_t mac[2];
-  i.Read (mac+1, 1);
+  i.Read (mac + 1, 1);
   i.Read (mac, 1);
   ad.CopyFrom (mac);
 }

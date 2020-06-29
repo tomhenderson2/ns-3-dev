@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef HE_CAPABILITIES_H
@@ -187,7 +187,6 @@ public:
    * \return the maximum A-MPDU length
    */
   uint32_t GetMaxAmpduLength (void) const;
-
 
 private:
   //MAC Capabilities Info fields

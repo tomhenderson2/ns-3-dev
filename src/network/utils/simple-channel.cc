@@ -31,12 +31,12 @@ NS_LOG_COMPONENT_DEFINE ("SimpleChannel");
 
 NS_OBJECT_ENSURE_REGISTERED (SimpleChannel);
 
-TypeId 
+TypeId
 SimpleChannel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SimpleChannel")
     .SetParent<Channel> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SimpleChannel> ()
     .AddAttribute ("Delay", "Transmission delay through the channel",
                    TimeValue (Seconds (0)),

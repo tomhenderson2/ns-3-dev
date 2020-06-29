@@ -43,12 +43,10 @@ TypeId Ipv6PmtuCache::GetTypeId ()
 }
 
 Ipv6PmtuCache::Ipv6PmtuCache ()
-{
-}
+{}
 
 Ipv6PmtuCache::~Ipv6PmtuCache ()
-{
-}
+{}
 
 void Ipv6PmtuCache::DoDispose ()
 {

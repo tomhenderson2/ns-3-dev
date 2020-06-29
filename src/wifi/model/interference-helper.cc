@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/simulator.h"
@@ -43,12 +43,10 @@ Event::Event (Ptr<const WifiPpdu> ppdu, WifiTxVector txVector, Time duration, do
     m_startTime (Simulator::Now ()),
     m_endTime (m_startTime + duration),
     m_rxPowerW (rxPower)
-{
-}
+{}
 
 Event::~Event ()
-{
-}
+{}
 
 Ptr<const WifiPsdu>
 Event::GetPsdu (void) const
@@ -95,9 +93,9 @@ Event::GetTxVector (void) const
 std::ostream & operator << (std::ostream &os, const Event &event)
 {
   os << "start=" << event.GetStartTime () << ", end=" << event.GetEndTime ()
-     << ", TXVECTOR=" << event.GetTxVector ()
-     << ", power=" << event.GetRxPowerW () << "W"
-     << ", PPDU=" << event.GetPpdu ();
+  << ", TXVECTOR=" << event.GetTxVector ()
+  << ", power=" << event.GetRxPowerW () << "W"
+  << ", PPDU=" << event.GetPpdu ();
   return os;
 }
 
@@ -109,8 +107,7 @@ std::ostream & operator << (std::ostream &os, const Event &event)
 InterferenceHelper::NiChange::NiChange (double power, Ptr<Event> event)
   : m_power (power),
     m_event (event)
-{
-}
+{}
 
 double
 InterferenceHelper::NiChange::GetPower (void) const
@@ -249,11 +246,11 @@ InterferenceHelper::CalculateSnr (double signal, double noiseInterference, WifiT
   double noiseFloor = m_noiseFigure * Nt;
   double noise = noiseFloor + noiseInterference;
   double snr = signal / noise; //linear scale
-  NS_LOG_DEBUG ("bandwidth(MHz)=" << channelWidth << ", signal(W)= " << signal << ", noise(W)=" << noiseFloor << ", interference(W)=" << noiseInterference << ", snr=" << RatioToDb(snr) << "dB");
+  NS_LOG_DEBUG ("bandwidth(MHz)=" << channelWidth << ", signal(W)= " << signal << ", noise(W)=" << noiseFloor << ", interference(W)=" << noiseInterference << ", snr=" << RatioToDb (snr) << "dB");
   double gain = 1;
   if (m_numRxAntennas > txVector.GetNss ())
     {
-      gain = static_cast<double>(m_numRxAntennas) / txVector.GetNss (); //compute gain offered by diversity for AWGN
+      gain = static_cast<double> (m_numRxAntennas) / txVector.GetNss (); //compute gain offered by diversity for AWGN
     }
   NS_LOG_DEBUG ("SNR improvement thanks to diversity: " << 10 * std::log10 (gain) << "dB");
   snr *= gain;
@@ -270,7 +267,8 @@ InterferenceHelper::CalculateNoiseInterferenceW (Ptr<Event> event, NiChanges *ni
       noiseInterferenceW = it->second.GetPower () - event->GetRxPowerW ();
     }
   it = m_niChanges.find (event->GetStartTime ());
-  for (; it != m_niChanges.end () && it->second.GetEvent () != event; ++it);
+  for (; it != m_niChanges.end () && it->second.GetEvent () != event; ++it)
+    {}
   ni->emplace (event->GetStartTime (), NiChange (0, event));
   while (++it != m_niChanges.end () && it->second.GetEvent () != event)
     {
@@ -764,7 +762,7 @@ InterferenceHelper::CalculateSnr (Ptr<Event> event) const
   double snr = CalculateSnr (event->GetRxPowerW (),
                              noiseInterferenceW,
                              event->GetTxVector ());
- return snr;
+  return snr;
 }
 
 struct InterferenceHelper::SnrPer
@@ -795,12 +793,12 @@ InterferenceHelper::CalculateHtPhyHeaderSnrPer (Ptr<Event> event) const
   double snr = CalculateSnr (event->GetRxPowerW (),
                              noiseInterferenceW,
                              event->GetTxVector ());
-  
+
   /* calculate the SNIR at the start of the PHY header and accumulate
    * all SNIR changes in the SNIR vector.
    */
   double per = CalculateHtPhyHeaderPer (event, &ni);
-  
+
   struct SnrPer snrPer;
   snrPer.snr = snr;
   snrPer.per = per;

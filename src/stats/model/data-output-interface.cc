@@ -28,11 +28,11 @@ NS_LOG_COMPONENT_DEFINE ("DataOutputInterface");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataOutputInterface::DataOutputInterface()
+DataOutputInterface::DataOutputInterface ()
 {
   NS_LOG_FUNCTION (this);
 }
-DataOutputInterface::~DataOutputInterface()
+DataOutputInterface::~DataOutputInterface ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -44,10 +44,10 @@ DataOutputInterface::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("Stats")
     // No AddConstructor because this is an abstract class.
-    ;
+  ;
   return tid;
 }
-  
+
 void
 DataOutputInterface::DoDispose ()
 {

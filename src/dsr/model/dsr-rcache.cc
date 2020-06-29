@@ -80,21 +80,17 @@ void Link::Print () const
 
 DsrNodeStab::DsrNodeStab (Time nodeStab)
   : m_nodeStability (nodeStab + Simulator::Now ())
-{
-}
+{}
 
 DsrNodeStab::~DsrNodeStab ()
-{
-}
+{}
 
 DsrLinkStab::DsrLinkStab (Time linkStab)
   : m_linkStability (linkStab + Simulator::Now ())
-{
-}
+{}
 
 DsrLinkStab::~DsrLinkStab ()
-{
-}
+{}
 
 void DsrLinkStab::Print ( ) const
 {
@@ -111,12 +107,10 @@ DsrRouteCacheEntry::DsrRouteCacheEntry (IP_VECTOR const  & ip, Ipv4Address dst, 
     m_reqCount (0),
     m_blackListState (false),
     m_blackListTimeout (Simulator::Now ())
-{
-}
+{}
 
 DsrRouteCacheEntry::~DsrRouteCacheEntry ()
-{
-}
+{}
 
 void
 DsrRouteCacheEntry::Invalidate (Time badLinkLifetime)

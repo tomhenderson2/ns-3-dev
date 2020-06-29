@@ -24,16 +24,17 @@ namespace ns3 {
 namespace dot11s {
 
 NS_OBJECT_ENSURE_REGISTERED (HwmpTag);
-  
+
 //Class HwmpTag:
-HwmpTag::HwmpTag () :
-  m_address (Mac48Address::GetBroadcast ()), m_ttl (0), m_metric (0), m_seqno (0)
-{
-}
+HwmpTag::HwmpTag ()
+  : m_address (Mac48Address::GetBroadcast ()),
+    m_ttl (0),
+    m_metric (0),
+    m_seqno (0)
+{}
 
 HwmpTag::~HwmpTag ()
-{
-}
+{}
 
 void
 HwmpTag::SetAddress (Mac48Address retransmitter)
@@ -94,7 +95,7 @@ HwmpTag::GetTypeId ()
     .SetParent<Tag> ()
     .SetGroupName ("Mesh")
     .AddConstructor<HwmpTag> ()
-    ;
+  ;
   return tid;
 }
 

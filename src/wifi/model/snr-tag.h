@@ -64,7 +64,6 @@ public:
    */
   double Get (void) const;
 
-
 private:
   double m_snr;  //!< SNR value in linear scale
 };

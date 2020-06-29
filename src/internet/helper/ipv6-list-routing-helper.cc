@@ -26,10 +26,9 @@
 namespace ns3 {
 
 Ipv6ListRoutingHelper::Ipv6ListRoutingHelper ()
-{
-}
+{}
 
-Ipv6ListRoutingHelper::~Ipv6ListRoutingHelper()
+Ipv6ListRoutingHelper::~Ipv6ListRoutingHelper ()
 {
   for (std::list<std::pair<const Ipv6RoutingHelper *, int16_t> >::iterator i = m_list.begin ();
        i != m_list.end (); ++i)
@@ -46,18 +45,18 @@ Ipv6ListRoutingHelper::Ipv6ListRoutingHelper (const Ipv6ListRoutingHelper &o)
     }
 }
 
-Ipv6ListRoutingHelper* 
-Ipv6ListRoutingHelper::Copy (void) const 
+Ipv6ListRoutingHelper*
+Ipv6ListRoutingHelper::Copy (void) const
 {
-  return new Ipv6ListRoutingHelper (*this); 
+  return new Ipv6ListRoutingHelper (*this);
 }
 
-void 
+void
 Ipv6ListRoutingHelper::Add (const Ipv6RoutingHelper &routing, int16_t priority)
 {
   m_list.push_back (std::make_pair (const_cast<const Ipv6RoutingHelper *> (routing.Copy ()), priority));
 }
-Ptr<Ipv6RoutingProtocol> 
+Ptr<Ipv6RoutingProtocol>
 Ipv6ListRoutingHelper::Create (Ptr<Node> node) const
 {
   Ptr<Ipv6ListRouting> list = CreateObject<Ipv6ListRouting> ();

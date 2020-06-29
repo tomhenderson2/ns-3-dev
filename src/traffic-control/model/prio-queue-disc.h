@@ -46,7 +46,8 @@ typedef std::array<uint16_t, 16> Priomap;
  * packet is assigned the priority band specified by the first element of the
  * priomap array.
  */
-class PrioQueueDisc : public QueueDisc {
+class PrioQueueDisc : public QueueDisc
+{
 public:
   /**
    * \brief Get the type ID.
@@ -58,7 +59,7 @@ public:
    */
   PrioQueueDisc ();
 
-  virtual ~PrioQueueDisc();
+  virtual ~PrioQueueDisc ();
 
   /**
    * Set the band (class) assigned to packets with specified priority.

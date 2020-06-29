@@ -87,8 +87,7 @@ public:
 
 SixlowpanHc1ImplTest::SixlowpanHc1ImplTest ()
   : TestCase ("Sixlowpan implementation")
-{
-}
+{}
 
 void SixlowpanHc1ImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
 {
@@ -220,6 +219,7 @@ class SixlowpanHc1TestSuite : public TestSuite
 {
 public:
   SixlowpanHc1TestSuite ();
+
 private:
 };
 

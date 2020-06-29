@@ -44,12 +44,10 @@ TypeId Ipv6OptionDemux::GetTypeId ()
 }
 
 Ipv6OptionDemux::Ipv6OptionDemux ()
-{
-}
+{}
 
 Ipv6OptionDemux::~Ipv6OptionDemux ()
-{
-}
+{}
 
 void Ipv6OptionDemux::DoDispose ()
 {

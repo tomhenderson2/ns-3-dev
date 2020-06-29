@@ -19,7 +19,7 @@
  */
 
 #ifndef IPV6_INTERFACE_ADDRESS_H
-#define IPV6_INTERFACE_ADDRESS_H 
+#define IPV6_INTERFACE_ADDRESS_H
 
 #include <stdint.h>
 
@@ -223,14 +223,14 @@ std::ostream& operator<< (std::ostream& os, const Ipv6InterfaceAddress &addr);
 /* follow Ipv4InterfaceAddress way, maybe not inline them */
 inline bool operator == (const Ipv6InterfaceAddress& a, const Ipv6InterfaceAddress& b)
 {
-  return (a.m_address == b.m_address && a.m_prefix == b.m_prefix &&
-          a.m_state == b.m_state && a.m_scope == b.m_scope);
+  return (a.m_address == b.m_address && a.m_prefix == b.m_prefix
+          && a.m_state == b.m_state && a.m_scope == b.m_scope);
 }
 
 inline bool operator != (const Ipv6InterfaceAddress& a, const Ipv6InterfaceAddress& b)
 {
-  return (a.m_address != b.m_address || a.m_prefix != b.m_prefix ||
-          a.m_state != b.m_state || a.m_scope != b.m_scope);
+  return (a.m_address != b.m_address || a.m_prefix != b.m_prefix
+          || a.m_state != b.m_state || a.m_scope != b.m_scope);
 }
 
 } /* namespace ns3 */

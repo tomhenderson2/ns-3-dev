@@ -26,7 +26,7 @@ namespace ns3
 {
 using namespace flame;
 NS_OBJECT_ENSURE_REGISTERED (FlameStack);
-  
+
 TypeId
 FlameStack::GetTypeId ()
 {
@@ -37,15 +37,12 @@ FlameStack::GetTypeId ()
   return tid;
 }
 FlameStack::FlameStack ()
-{
-}
+{}
 FlameStack::~FlameStack ()
-{
-}
+{}
 void
 FlameStack::DoDispose ()
-{
-}
+{}
 bool
 FlameStack::InstallStack (Ptr<MeshPointDevice> mp)
 {

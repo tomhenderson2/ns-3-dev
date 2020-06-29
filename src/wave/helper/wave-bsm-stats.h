@@ -60,7 +60,7 @@ public:
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   /**
    * \brief Increments the count of transmitted packets
    * \return none
@@ -236,7 +236,7 @@ public:
 private:
   int m_wavePktSendCount; ///< packet sent count
   int m_waveByteSendCount; ///< byte sent count
-  int m_wavePktReceiveCount; ///< packet receive count 
+  int m_wavePktReceiveCount; ///< packet receive count
   std::vector <int> m_wavePktInCoverageReceiveCounts; ///< packet in ceoverage receive counts
   std::vector <int> m_wavePktExpectedReceiveCounts; ///< packet expected receive counts
   std::vector <int> m_waveTotalPktInCoverageReceiveCounts; ///< total packet in coverage receive counts

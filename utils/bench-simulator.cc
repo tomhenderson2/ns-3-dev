@@ -52,8 +52,7 @@ public:
     : m_population (population),
       m_total (total),
       m_count (0)
-  {
-  }
+  {}
 
   /**
    * Set random stream
@@ -84,6 +83,7 @@ public:
 
   /// Run function
   void RunBench (void);
+
 private:
   /// callback function
   void Cb (void);
@@ -258,7 +258,7 @@ int main (int argc, char *argv[])
     {
       factory.SetTypeId ("ns3::PriorityQueueScheduler");
     }
-      
+
   Simulator::SetScheduler (factory);
 
   LOGME (std::setprecision (g_fwidth - 6));

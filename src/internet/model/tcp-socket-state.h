@@ -107,36 +107,36 @@ public:
    *        is not implemented.
    */
   typedef enum
-    {
-      Off        = 0,   //!< Disable
-      On         = 1,   //!< Enable
-      AcceptOnly = 2,   //!< Enable only when the peer endpoint is ECN capable
-    } UseEcn_t;
+  {
+    Off        = 0,     //!< Disable
+    On         = 1,     //!< Enable
+    AcceptOnly = 2,     //!< Enable only when the peer endpoint is ECN capable
+  } UseEcn_t;
 
   /**
    * \brief ECN code points
    */
   typedef enum
-    {
-      NotECT   = 0,   //!< Unmarkable
-      Ect1     = 1,   //!< Markable
-      Ect0     = 2,   //!< Markable
-      CongExp  = 3,   //!< Marked
-    } EcnCodePoint_t;
+  {
+    NotECT   = 0,     //!< Unmarkable
+    Ect1     = 1,     //!< Markable
+    Ect0     = 2,     //!< Markable
+    CongExp  = 3,     //!< Marked
+  } EcnCodePoint_t;
 
   /**
    * \brief ECN Modes
    */
   typedef enum
-    {
-      ClassicEcn,  //!< ECN functionality as described in RFC 3168.
-      DctcpEcn,    //!< ECN functionality as described in RFC 8257. Note: this mode is specific to DCTCP.
-    } EcnMode_t;
+  {
+    ClassicEcn,    //!< ECN functionality as described in RFC 3168.
+    DctcpEcn,      //!< ECN functionality as described in RFC 8257. Note: this mode is specific to DCTCP.
+  } EcnMode_t;
 
-   /**
-   * \brief Definition of the Ecn state machine
-   *
-   */
+  /**
+  * \brief Definition of the Ecn state machine
+  *
+  */
   typedef enum
   {
     ECN_DISABLED = 0, /**< ECN disabled traffic                                                                          */
@@ -159,42 +159,86 @@ public:
   static const char* const EcnStateName[TcpSocketState::ECN_CWR_SENT + 1];
 
   // Congestion control
-  TracedValue<uint32_t>  m_cWnd             {0}; //!< Congestion window
-  TracedValue<uint32_t>  m_cWndInfl         {0}; //!< Inflated congestion window trace (used only for backward compatibility purpose)
-  TracedValue<uint32_t>  m_ssThresh         {0}; //!< Slow start threshold
-  uint32_t               m_initialCWnd      {0}; //!< Initial cWnd value
-  uint32_t               m_initialSsThresh  {0}; //!< Initial Slow Start Threshold value
+  TracedValue<uint32_t>  m_cWnd             {
+    0
+  };                                             //!< Congestion window
+  TracedValue<uint32_t>  m_cWndInfl         {
+    0
+  };                                             //!< Inflated congestion window trace (used only for backward compatibility purpose)
+  TracedValue<uint32_t>  m_ssThresh         {
+    0
+  };                                             //!< Slow start threshold
+  uint32_t               m_initialCWnd      {
+    0
+  };                                             //!< Initial cWnd value
+  uint32_t               m_initialSsThresh  {
+    0
+  };                                             //!< Initial Slow Start Threshold value
 
   // Segment
-  uint32_t               m_segmentSize   {0}; //!< Segment size
-  SequenceNumber32       m_lastAckedSeq  {0}; //!< Last sequence ACKed
+  uint32_t               m_segmentSize   {
+    0
+  };                                          //!< Segment size
+  SequenceNumber32       m_lastAckedSeq  {
+    0
+  };                                          //!< Last sequence ACKed
 
-  TracedValue<TcpCongState_t> m_congState {CA_OPEN}; //!< State in the Congestion state machine
+  TracedValue<TcpCongState_t> m_congState {
+    CA_OPEN
+  };                                                 //!< State in the Congestion state machine
 
-  TracedValue<EcnState_t> m_ecnState {ECN_DISABLED}; //!< Current ECN State, represented as combination of EcnState values
+  TracedValue<EcnState_t> m_ecnState {
+    ECN_DISABLED
+  };                                                 //!< Current ECN State, represented as combination of EcnState values
 
-  TracedValue<SequenceNumber32> m_highTxMark     {0}; //!< Highest seqno ever sent, regardless of ReTx
-  TracedValue<SequenceNumber32> m_nextTxSequence {0}; //!< Next seqnum to be sent (SND.NXT), ReTx pushes it back
+  TracedValue<SequenceNumber32> m_highTxMark     {
+    0
+  };                                                  //!< Highest seqno ever sent, regardless of ReTx
+  TracedValue<SequenceNumber32> m_nextTxSequence {
+    0
+  };                                                  //!< Next seqnum to be sent (SND.NXT), ReTx pushes it back
 
-  uint32_t               m_rcvTimestampValue     {0}; //!< Receiver Timestamp value
-  uint32_t               m_rcvTimestampEchoReply {0}; //!< Sender Timestamp echoed by the receiver
+  uint32_t               m_rcvTimestampValue     {
+    0
+  };                                                  //!< Receiver Timestamp value
+  uint32_t               m_rcvTimestampEchoReply {
+    0
+  };                                                  //!< Sender Timestamp echoed by the receiver
 
   // Pacing related variables
-  bool                   m_pacing            {false}; //!< Pacing status
-  DataRate               m_maxPacingRate     {0};    //!< Max Pacing rate
-  DataRate               m_currentPacingRate {0};    //!< Current Pacing rate
+  bool                   m_pacing            {
+    false
+  };                                                  //!< Pacing status
+  DataRate               m_maxPacingRate     {
+    0
+  };                                                 //!< Max Pacing rate
+  DataRate               m_currentPacingRate {
+    0
+  };                                                 //!< Current Pacing rate
 
-  Time                   m_minRtt  {Time::Max ()};   //!< Minimum RTT observed throughout the connection
+  Time                   m_minRtt  {
+    Time::Max ()
+  };                                                 //!< Minimum RTT observed throughout the connection
 
-  TracedValue<uint32_t>  m_bytesInFlight {0};        //!< Bytes in flight
-  TracedValue<Time>      m_lastRtt {Seconds (0.0)};  //!< Last RTT sample collected
+  TracedValue<uint32_t>  m_bytesInFlight {
+    0
+  };                                                 //!< Bytes in flight
+  TracedValue<Time>      m_lastRtt {
+    Seconds (0.0)
+  };                                                 //!< Last RTT sample collected
 
   Ptr<TcpRxBuffer>       m_rxBuffer;                 //!< Rx buffer (reordering buffer)
 
-  EcnMode_t              m_ecnMode {ClassicEcn}; //!< ECN mode
-  UseEcn_t               m_useEcn {Off};         //!< Socket ECN capability
+  EcnMode_t              m_ecnMode {
+    ClassicEcn
+  };                                             //!< ECN mode
+  UseEcn_t               m_useEcn {
+    Off
+  };                                             //!< Socket ECN capability
 
-  EcnCodePoint_t         m_ectCodePoint {Ect0};  //!< ECT code point to use
+  EcnCodePoint_t         m_ectCodePoint {
+    Ect0
+  };                                             //!< ECT code point to use
 
   /**
    * \brief Get cwnd in segments rather than bytes
@@ -221,25 +265,25 @@ public:
 
 namespace TracedValueCallback {
 
-  /**
-   * \ingroup tcp
-   * TracedValue Callback signature for TcpCongState_t
-   *
-   * \param [in] oldValue original value of the traced variable
-   * \param [in] newValue new value of the traced variable
-   */
-  typedef void (* TcpCongState)(const TcpSocketState::TcpCongState_t oldValue,
-                                const TcpSocketState::TcpCongState_t newValue);
+/**
+ * \ingroup tcp
+ * TracedValue Callback signature for TcpCongState_t
+ *
+ * \param [in] oldValue original value of the traced variable
+ * \param [in] newValue new value of the traced variable
+ */
+typedef void (*TcpCongState)(const TcpSocketState::TcpCongState_t oldValue,
+                             const TcpSocketState::TcpCongState_t newValue);
 
-   /**
-   * \ingroup tcp
-   * TracedValue Callback signature for EcnState_t
-   *
-   * \param [in] oldValue original value of the traced variable
-   * \param [in] newValue new value of the traced variable
-   */
-  typedef void (* EcnState)(const TcpSocketState::EcnState_t oldValue,
-                            const TcpSocketState::EcnState_t newValue);
+/**
+* \ingroup tcp
+* TracedValue Callback signature for EcnState_t
+*
+* \param [in] oldValue original value of the traced variable
+* \param [in] newValue new value of the traced variable
+*/
+typedef void (*EcnState)(const TcpSocketState::EcnState_t oldValue,
+                         const TcpSocketState::EcnState_t newValue);
 
 }  // namespace TracedValueCallback
 

@@ -123,8 +123,7 @@ LteCellSelectionTestCase::UeSetup_t::UeSetup_t (
     checkPoint (checkPoint),
     expectedCellId1 (expectedCellId1),
     expectedCellId2 (expectedCellId2)
-{
-}
+{}
 
 
 LteCellSelectionTestCase::LteCellSelectionTestCase (
@@ -372,8 +371,8 @@ LteCellSelectionTestCase::CheckPoint (Ptr<LteUeNetDevice> ueDev,
     }
   else
     {
-      bool pass = (actualCellId == expectedCellId1) ||
-        (actualCellId == expectedCellId2);
+      bool pass = (actualCellId == expectedCellId1)
+        || (actualCellId == expectedCellId2);
       NS_TEST_ASSERT_MSG_EQ (pass, true,
                              "IMSI " << ueDev->GetImsi ()
                                      << " has attached to an unexpected cell"
@@ -384,7 +383,7 @@ LteCellSelectionTestCase::CheckPoint (Ptr<LteUeNetDevice> ueDev,
 
   if (expectedCellId1 > 0)
     {
-      NS_TEST_ASSERT_MSG_EQ (m_lastState.at (static_cast<unsigned int>(ueDev->GetImsi () - 1)),
+      NS_TEST_ASSERT_MSG_EQ (m_lastState.at (static_cast<unsigned int> (ueDev->GetImsi () - 1)),
                              LteUeRrc::CONNECTED_NORMALLY,
                              "UE " << ueDev->GetImsi ()
                                    << " is not at CONNECTED_NORMALLY state");
@@ -398,7 +397,7 @@ LteCellSelectionTestCase::StateTransitionCallback (
   LteUeRrc::State oldState, LteUeRrc::State newState)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti << oldState << newState);
-  m_lastState.at (static_cast<unsigned int>(imsi - 1)) = newState;
+  m_lastState.at (static_cast<unsigned int> (imsi - 1)) = newState;
 }
 
 

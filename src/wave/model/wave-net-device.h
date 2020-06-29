@@ -73,9 +73,7 @@ struct TxInfo
     : channelNumber (CCH),
       priority (7),
       txPowerLevel (8)
-  {
-
-  }
+  {}
   /**
    * Initializer
    * \param channel the channel
@@ -90,9 +88,7 @@ struct TxInfo
       dataRate (rate),
       preamble (preamble),
       txPowerLevel (powerLevel)
-  {
-
-  }
+  {}
 };
 
 /**
@@ -123,7 +119,7 @@ struct TxProfile
       txPowerLevel (4),
       preamble (WIFI_PREAMBLE_LONG)
   {
-      dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
+    dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
   }
   /**
    * Initializer
@@ -136,8 +132,8 @@ struct TxProfile
       adaptable (adapt),
       txPowerLevel (powerLevel)
   {
-      dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
-      preamble = WIFI_PREAMBLE_LONG;
+    dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
+    preamble = WIFI_PREAMBLE_LONG;
   }
 };
 
@@ -384,7 +380,7 @@ private:
   typedef std::map<uint32_t, Ptr<OcbWifiMac> >::const_iterator MacEntitiesI;
   MacEntities m_macEntities; ///< MAC entities
   /// PhyEntities typedef
-  typedef std::vector<Ptr<WifiPhy> > PhyEntities; 
+  typedef std::vector<Ptr<WifiPhy> > PhyEntities;
   /// PhyEntities iterator typedef
   typedef std::vector<Ptr<WifiPhy> >::const_iterator PhyEntitiesI;
   PhyEntities m_phyEntities; ///< Phy entities
@@ -392,7 +388,7 @@ private:
   Ptr<ChannelManager> m_channelManager; ///< the channel manager
   Ptr<ChannelScheduler> m_channelScheduler; ///< the channel scheduler
   Ptr<ChannelCoordinator> m_channelCoordinator; ///< the channel coordinator
-  Ptr<VsaManager> m_vsaManager; ///< the VSA manager 
+  Ptr<VsaManager> m_vsaManager; ///< the VSA manager
   TxProfile *m_txProfile; ///< transmit profile
   /**
    * \todo The Address arguments should be passed

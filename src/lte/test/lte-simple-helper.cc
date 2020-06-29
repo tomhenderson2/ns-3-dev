@@ -61,7 +61,7 @@ LteSimpleHelper::~LteSimpleHelper (void)
 TypeId LteSimpleHelper::GetTypeId (void)
 {
   static TypeId
-  tid =
+    tid =
     TypeId ("ns3::LteSimpleHelper")
     .SetParent<Object> ()
     .AddConstructor<LteSimpleHelper> ()
@@ -246,18 +246,18 @@ LteSimpleHelper::EnableRlcTraces (void)
 }
 
 
-  /**
-   * DL transmit PDU callback
-   *
-   * \param rlcStats the stats calculator
-   * \param path
-   * \param rnti the RNTI
-   * \param lcid the LCID
-   * \param packetSize the packet size
-   */
+/**
+ * DL transmit PDU callback
+ *
+ * \param rlcStats the stats calculator
+ * \param path
+ * \param rnti the RNTI
+ * \param lcid the LCID
+ * \param packetSize the packet size
+ */
 void
 LteSimpleHelperDlTxPduCallback (Ptr<RadioBearerStatsCalculator> rlcStats, std::string path,
-                 uint16_t rnti, uint8_t lcid, uint32_t packetSize)
+                                uint16_t rnti, uint8_t lcid, uint32_t packetSize)
 {
   NS_LOG_FUNCTION (rlcStats << path << rnti << (uint16_t)lcid << packetSize);
   uint64_t imsi = 111;
@@ -265,19 +265,19 @@ LteSimpleHelperDlTxPduCallback (Ptr<RadioBearerStatsCalculator> rlcStats, std::s
   rlcStats->DlTxPdu (cellId, imsi, rnti, lcid, packetSize);
 }
 
-  /**
-   * DL receive PDU callback
-   *
-   * \param rlcStats the stats calculator
-   * \param path
-   * \param rnti the RNTI
-   * \param lcid the LCID
-   * \param packetSize the packet size
-   * \param delay the delay
-   */
+/**
+ * DL receive PDU callback
+ *
+ * \param rlcStats the stats calculator
+ * \param path
+ * \param rnti the RNTI
+ * \param lcid the LCID
+ * \param packetSize the packet size
+ * \param delay the delay
+ */
 void
 LteSimpleHelperDlRxPduCallback (Ptr<RadioBearerStatsCalculator> rlcStats, std::string path,
-                 uint16_t rnti, uint8_t lcid, uint32_t packetSize, uint64_t delay)
+                                uint16_t rnti, uint8_t lcid, uint32_t packetSize, uint64_t delay)
 {
   NS_LOG_FUNCTION (rlcStats << path << rnti << (uint16_t)lcid << packetSize << delay);
   uint64_t imsi = 333;
@@ -290,24 +290,24 @@ LteSimpleHelper::EnableDlRlcTraces (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-                //   Config::Connect ("/NodeList/*/DeviceList/*/LteRlc/TxPDU",
-                //                    MakeBoundCallback (&LteSimpleHelperDlTxPduCallback, m_rlcStats));
-                //   Config::Connect ("/NodeList/*/DeviceList/*/LteRlc/RxPDU",
-                //                    MakeBoundCallback (&LteSimpleHelperDlRxPduCallback, m_rlcStats));
+  //   Config::Connect ("/NodeList/*/DeviceList/*/LteRlc/TxPDU",
+  //                    MakeBoundCallback (&LteSimpleHelperDlTxPduCallback, m_rlcStats));
+  //   Config::Connect ("/NodeList/*/DeviceList/*/LteRlc/RxPDU",
+  //                    MakeBoundCallback (&LteSimpleHelperDlRxPduCallback, m_rlcStats));
 }
 
-  /**
-   * UL transmit PDU callback
-   *
-   * \param rlcStats the stats calculator
-   * \param path
-   * \param rnti the RNTI
-   * \param lcid the LCID
-   * \param packetSize the packet size
-   */
+/**
+ * UL transmit PDU callback
+ *
+ * \param rlcStats the stats calculator
+ * \param path
+ * \param rnti the RNTI
+ * \param lcid the LCID
+ * \param packetSize the packet size
+ */
 void
 LteSimpleHelperUlTxPduCallback (Ptr<RadioBearerStatsCalculator> rlcStats, std::string path,
-                 uint16_t rnti, uint8_t lcid, uint32_t packetSize)
+                                uint16_t rnti, uint8_t lcid, uint32_t packetSize)
 {
   NS_LOG_FUNCTION (rlcStats << path << rnti << (uint16_t)lcid << packetSize);
   uint64_t imsi = 1111;
@@ -315,19 +315,19 @@ LteSimpleHelperUlTxPduCallback (Ptr<RadioBearerStatsCalculator> rlcStats, std::s
   rlcStats->UlTxPdu (cellId, imsi, rnti, lcid, packetSize);
 }
 
-  /**
-   * UL receive PDU callback
-   *
-   * \param rlcStats the stats calculator
-   * \param path
-   * \param rnti the RNTI
-   * \param lcid the LCID
-   * \param packetSize the packet size
-   * \param delay the delay
-   */
+/**
+ * UL receive PDU callback
+ *
+ * \param rlcStats the stats calculator
+ * \param path
+ * \param rnti the RNTI
+ * \param lcid the LCID
+ * \param packetSize the packet size
+ * \param delay the delay
+ */
 void
 LteSimpleHelperUlRxPduCallback (Ptr<RadioBearerStatsCalculator> rlcStats, std::string path,
-                 uint16_t rnti, uint8_t lcid, uint32_t packetSize, uint64_t delay)
+                                uint16_t rnti, uint8_t lcid, uint32_t packetSize, uint64_t delay)
 {
   NS_LOG_FUNCTION (rlcStats << path << rnti << (uint16_t)lcid << packetSize << delay);
   uint64_t imsi = 444;
@@ -341,10 +341,10 @@ LteSimpleHelper::EnableUlRlcTraces (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-                  //   Config::Connect ("/NodeList/*/DeviceList/*/LteRlc/TxPDU",
-                  //                    MakeBoundCallback (&LteSimpleHelperUlTxPduCallback, m_rlcStats));
-                  //   Config::Connect ("/NodeList/*/DeviceList/*/LteRlc/RxPDU",
-                  //                    MakeBoundCallback (&LteSimpleHelperUlRxPduCallback, m_rlcStats));
+  //   Config::Connect ("/NodeList/*/DeviceList/*/LteRlc/TxPDU",
+  //                    MakeBoundCallback (&LteSimpleHelperUlTxPduCallback, m_rlcStats));
+  //   Config::Connect ("/NodeList/*/DeviceList/*/LteRlc/RxPDU",
+  //                    MakeBoundCallback (&LteSimpleHelperUlRxPduCallback, m_rlcStats));
 }
 
 
@@ -360,10 +360,10 @@ LteSimpleHelper::EnableDlPdcpTraces (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-                  //   Config::Connect ("/NodeList/*/DeviceList/*/LtePdcp/TxPDU",
-                  //                    MakeBoundCallback (&LteSimpleHelperDlTxPduCallback, m_pdcpStats));
-                  //   Config::Connect ("/NodeList/*/DeviceList/*/LtePdcp/RxPDU",
-                  //                    MakeBoundCallback (&LteSimpleHelperDlRxPduCallback, m_pdcpStats));
+  //   Config::Connect ("/NodeList/*/DeviceList/*/LtePdcp/TxPDU",
+  //                    MakeBoundCallback (&LteSimpleHelperDlTxPduCallback, m_pdcpStats));
+  //   Config::Connect ("/NodeList/*/DeviceList/*/LtePdcp/RxPDU",
+  //                    MakeBoundCallback (&LteSimpleHelperDlRxPduCallback, m_pdcpStats));
 }
 
 void
@@ -371,10 +371,10 @@ LteSimpleHelper::EnableUlPdcpTraces (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-                  //   Config::Connect ("/NodeList/*/DeviceList/*/LtePdcp/TxPDU",
-                  //                    MakeBoundCallback (&LteSimpleHelperUlTxPduCallback, m_pdcpStats));
-                  //   Config::Connect ("/NodeList/*/DeviceList/*/LtePdcp/RxPDU",
-                  //                    MakeBoundCallback (&LteSimpleHelperUlRxPduCallback, m_pdcpStats));
+  //   Config::Connect ("/NodeList/*/DeviceList/*/LtePdcp/TxPDU",
+  //                    MakeBoundCallback (&LteSimpleHelperUlTxPduCallback, m_pdcpStats));
+  //   Config::Connect ("/NodeList/*/DeviceList/*/LtePdcp/RxPDU",
+  //                    MakeBoundCallback (&LteSimpleHelperUlRxPduCallback, m_pdcpStats));
 }
 
 

@@ -57,8 +57,7 @@ LrWpanMacHeader::LrWpanMacHeader (enum LrWpanMacType wpanMacType,
 
 
 LrWpanMacHeader::~LrWpanMacHeader ()
-{
-}
+{}
 
 
 enum LrWpanMacHeader::LrWpanMacType
@@ -66,20 +65,20 @@ LrWpanMacHeader::GetType (void) const
 {
   switch (m_fctrlFrmType)
     {
-    case 0:
-      return LRWPAN_MAC_BEACON;
-      break;
-    case 1:
-      return LRWPAN_MAC_DATA;
-      break;
-    case 2:
-      return LRWPAN_MAC_ACKNOWLEDGMENT;
-      break;
-    case 3:
-      return LRWPAN_MAC_COMMAND;
-      break;
-    default:
-      return LRWPAN_MAC_RESERVED;
+      case 0:
+        return LRWPAN_MAC_BEACON;
+        break;
+      case 1:
+        return LRWPAN_MAC_DATA;
+        break;
+      case 2:
+        return LRWPAN_MAC_ACKNOWLEDGMENT;
+        break;
+      case 3:
+        return LRWPAN_MAC_COMMAND;
+        break;
+      default:
+        return LRWPAN_MAC_RESERVED;
     }
 }
 
@@ -501,30 +500,30 @@ LrWpanMacHeader::Print (std::ostream &os) const
 
   switch (m_fctrlDstAddrMode)
     {
-    case NOADDR:
-      break;
-    case SHORTADDR:
-      os << ", Dst Addr Pan ID = " << static_cast<uint16_t> (m_addrDstPanId)
-         << ", m_addrShortDstAddr = " << m_addrShortDstAddr;
-      break;
-    case EXTADDR:
-      os << ", Dst Addr Pan ID = " << static_cast<uint16_t> (m_addrDstPanId)
-         << ", m_addrExtDstAddr = " << m_addrExtDstAddr;
-      break;
+      case NOADDR:
+        break;
+      case SHORTADDR:
+        os << ", Dst Addr Pan ID = " << static_cast<uint16_t> (m_addrDstPanId)
+           << ", m_addrShortDstAddr = " << m_addrShortDstAddr;
+        break;
+      case EXTADDR:
+        os << ", Dst Addr Pan ID = " << static_cast<uint16_t> (m_addrDstPanId)
+           << ", m_addrExtDstAddr = " << m_addrExtDstAddr;
+        break;
     }
 
   switch (m_fctrlSrcAddrMode)
     {
-    case NOADDR:
-      break;
-    case SHORTADDR:
-      os << ", Src Addr Pan ID = " << static_cast<uint16_t> (m_addrSrcPanId)
-         << ", m_addrShortSrcAddr = " << m_addrShortSrcAddr;
-      break;
-    case EXTADDR:
-      os << ", Src Addr Pan ID = " << static_cast<uint32_t> (m_addrSrcPanId)
-         << ", m_addrExtSrcAddr = " << m_addrExtDstAddr;
-      break;
+      case NOADDR:
+        break;
+      case SHORTADDR:
+        os << ", Src Addr Pan ID = " << static_cast<uint16_t> (m_addrSrcPanId)
+           << ", m_addrShortSrcAddr = " << m_addrShortSrcAddr;
+        break;
+      case EXTADDR:
+        os << ", Src Addr Pan ID = " << static_cast<uint32_t> (m_addrSrcPanId)
+           << ", m_addrExtSrcAddr = " << m_addrExtDstAddr;
+        break;
     }
 
   if (IsSecEnable ())
@@ -535,19 +534,19 @@ LrWpanMacHeader::Print (std::ostream &os) const
 
       switch (m_secctrlKeyIdMode)
         {
-        case IMPLICIT:
-          break;
-        case NOKEYSOURCE:
-          os << ", Key Id - Key Index = " << static_cast<uint32_t> (m_auxKeyIdKeyIndex);
-          break;
-        case SHORTKEYSOURCE:
-          os << ", Key Id - Key Source 32 =" << static_cast<uint32_t> (m_auxKeyIdKeySrc32)
-             << ", Key Id - Key Index = " << static_cast<uint32_t> (m_auxKeyIdKeyIndex);
-          break;
-        case LONGKEYSOURCE:
-          os << ", Key Id - Key Source 64 =" << static_cast<uint64_t> (m_auxKeyIdKeySrc64)
-             << ", Key Id - Key Index = " << static_cast<uint32_t> (m_auxKeyIdKeyIndex);
-          break;
+          case IMPLICIT:
+            break;
+          case NOKEYSOURCE:
+            os << ", Key Id - Key Index = " << static_cast<uint32_t> (m_auxKeyIdKeyIndex);
+            break;
+          case SHORTKEYSOURCE:
+            os << ", Key Id - Key Source 32 =" << static_cast<uint32_t> (m_auxKeyIdKeySrc32)
+               << ", Key Id - Key Index = " << static_cast<uint32_t> (m_auxKeyIdKeyIndex);
+            break;
+          case LONGKEYSOURCE:
+            os << ", Key Id - Key Source 64 =" << static_cast<uint64_t> (m_auxKeyIdKeySrc64)
+               << ", Key Id - Key Index = " << static_cast<uint32_t> (m_auxKeyIdKeyIndex);
+            break;
         }
     }
 }
@@ -570,42 +569,42 @@ LrWpanMacHeader::GetSerializedSize (void) const
 
   switch (m_fctrlDstAddrMode)
     {
-    case NOADDR:
-      break;
-    case SHORTADDR:
-      size += 4;
-      break;
-    case EXTADDR:
-      size += 10;
-      break;
+      case NOADDR:
+        break;
+      case SHORTADDR:
+        size += 4;
+        break;
+      case EXTADDR:
+        size += 10;
+        break;
     }
 
   switch (m_fctrlSrcAddrMode)
     {
-    case NOADDR:
-      break;
-    case SHORTADDR:
-      // check if PAN Id compression is enabled
-      if (!IsPanIdComp ())
-        {
-          size += 4;
-        }
-      else
-        {
-          size += 2;
-        }
-      break;
-    case EXTADDR:
-      // check if PAN Id compression is enabled
-      if (!IsPanIdComp ())
-        {
-          size += 10;
-        }
-      else
-        {
-          size += 8;
-        }
-      break;
+      case NOADDR:
+        break;
+      case SHORTADDR:
+        // check if PAN Id compression is enabled
+        if (!IsPanIdComp ())
+          {
+            size += 4;
+          }
+        else
+          {
+            size += 2;
+          }
+        break;
+      case EXTADDR:
+        // check if PAN Id compression is enabled
+        if (!IsPanIdComp ())
+          {
+            size += 10;
+          }
+        else
+          {
+            size += 8;
+          }
+        break;
     }
 
 
@@ -615,17 +614,17 @@ LrWpanMacHeader::GetSerializedSize (void) const
       size += 5;
       switch (m_secctrlKeyIdMode)
         {
-        case IMPLICIT:
-          break;
-        case NOKEYSOURCE:
-          size += 1;
-          break;
-        case SHORTKEYSOURCE:
-          size += 5;
-          break;
-        case LONGKEYSOURCE:
-          size += 9;
-          break;
+          case IMPLICIT:
+            break;
+          case NOKEYSOURCE:
+            size += 1;
+            break;
+          case SHORTKEYSOURCE:
+            size += 5;
+            break;
+          case LONGKEYSOURCE:
+            size += 9;
+            break;
         }
     }
   return (size);
@@ -643,36 +642,36 @@ LrWpanMacHeader::Serialize (Buffer::Iterator start) const
 
   switch (m_fctrlDstAddrMode)
     {
-    case NOADDR:
-      break;
-    case SHORTADDR:
-      i.WriteHtolsbU16 (GetDstPanId ());
-      WriteTo (i, m_addrShortDstAddr);
-      break;
-    case EXTADDR:
-      i.WriteHtolsbU16 (GetDstPanId ());
-      WriteTo (i, m_addrExtDstAddr);
-      break;
+      case NOADDR:
+        break;
+      case SHORTADDR:
+        i.WriteHtolsbU16 (GetDstPanId ());
+        WriteTo (i, m_addrShortDstAddr);
+        break;
+      case EXTADDR:
+        i.WriteHtolsbU16 (GetDstPanId ());
+        WriteTo (i, m_addrExtDstAddr);
+        break;
     }
 
   switch (m_fctrlSrcAddrMode)
     {
-    case NOADDR:
-      break;
-    case SHORTADDR:
-      if (!IsPanIdComp ())
-        {
-          i.WriteHtolsbU16 (GetSrcPanId ());
-        }
-      WriteTo (i, m_addrShortSrcAddr);
-      break;
-    case EXTADDR:
-      if (!IsPanIdComp ())
-        {
-          i.WriteHtolsbU16 (GetSrcPanId ());
-        }
-      WriteTo (i, m_addrExtSrcAddr);
-      break;
+      case NOADDR:
+        break;
+      case SHORTADDR:
+        if (!IsPanIdComp ())
+          {
+            i.WriteHtolsbU16 (GetSrcPanId ());
+          }
+        WriteTo (i, m_addrShortSrcAddr);
+        break;
+      case EXTADDR:
+        if (!IsPanIdComp ())
+          {
+            i.WriteHtolsbU16 (GetSrcPanId ());
+          }
+        WriteTo (i, m_addrExtSrcAddr);
+        break;
     }
 
   if (IsSecEnable ())
@@ -682,19 +681,19 @@ LrWpanMacHeader::Serialize (Buffer::Iterator start) const
 
       switch (m_secctrlKeyIdMode)
         {
-        case IMPLICIT:
-          break;
-        case NOKEYSOURCE:
-          i.WriteU8 (GetKeyIdIndex ());
-          break;
-        case SHORTKEYSOURCE:
-          i.WriteHtolsbU32 (GetKeyIdSrc32 ());
-          i.WriteU8 (GetKeyIdIndex ());
-          break;
-        case LONGKEYSOURCE:
-          i.WriteHtolsbU64 (GetKeyIdSrc64 ());
-          i.WriteU8 (GetKeyIdIndex ());
-          break;
+          case IMPLICIT:
+            break;
+          case NOKEYSOURCE:
+            i.WriteU8 (GetKeyIdIndex ());
+            break;
+          case SHORTKEYSOURCE:
+            i.WriteHtolsbU32 (GetKeyIdSrc32 ());
+            i.WriteU8 (GetKeyIdIndex ());
+            break;
+          case LONGKEYSOURCE:
+            i.WriteHtolsbU64 (GetKeyIdSrc64 ());
+            i.WriteU8 (GetKeyIdIndex ());
+            break;
         }
     }
 }
@@ -711,50 +710,50 @@ LrWpanMacHeader::Deserialize (Buffer::Iterator start)
   SetSeqNum (i.ReadU8 ());
   switch (m_fctrlDstAddrMode)
     {
-    case NOADDR:
-      break;
-    case SHORTADDR:
-      m_addrDstPanId = i.ReadLsbtohU16 ();
-      ReadFrom (i, m_addrShortDstAddr);
-      break;
-    case EXTADDR:
-      m_addrDstPanId = i.ReadLsbtohU16 ();
-      ReadFrom (i, m_addrExtDstAddr);
-      break;
+      case NOADDR:
+        break;
+      case SHORTADDR:
+        m_addrDstPanId = i.ReadLsbtohU16 ();
+        ReadFrom (i, m_addrShortDstAddr);
+        break;
+      case EXTADDR:
+        m_addrDstPanId = i.ReadLsbtohU16 ();
+        ReadFrom (i, m_addrExtDstAddr);
+        break;
     }
 
   switch (m_fctrlSrcAddrMode)
     {
-    case NOADDR:
-      break;
-    case SHORTADDR:
-      if (!IsPanIdComp ())
-        {
-          m_addrSrcPanId = i.ReadLsbtohU16 ();
-        }
-      else
-        {
-          if (m_fctrlDstAddrMode > 0)
-            {
-              m_addrSrcPanId = m_addrDstPanId;
-            }
-        }
-      ReadFrom (i, m_addrShortSrcAddr);
-      break;
-    case EXTADDR:
-      if (!IsPanIdComp ())
-        {
-          m_addrSrcPanId = i.ReadLsbtohU16 ();
-        }
-      else
-        {
-          if (m_fctrlDstAddrMode > 0)
-            {
-              m_addrSrcPanId = m_addrDstPanId;
-            }
-        }
-      ReadFrom (i, m_addrExtSrcAddr);
-      break;
+      case NOADDR:
+        break;
+      case SHORTADDR:
+        if (!IsPanIdComp ())
+          {
+            m_addrSrcPanId = i.ReadLsbtohU16 ();
+          }
+        else
+          {
+            if (m_fctrlDstAddrMode > 0)
+              {
+                m_addrSrcPanId = m_addrDstPanId;
+              }
+          }
+        ReadFrom (i, m_addrShortSrcAddr);
+        break;
+      case EXTADDR:
+        if (!IsPanIdComp ())
+          {
+            m_addrSrcPanId = i.ReadLsbtohU16 ();
+          }
+        else
+          {
+            if (m_fctrlDstAddrMode > 0)
+              {
+                m_addrSrcPanId = m_addrDstPanId;
+              }
+          }
+        ReadFrom (i, m_addrExtSrcAddr);
+        break;
     }
 
   if (IsSecEnable ())
@@ -764,17 +763,17 @@ LrWpanMacHeader::Deserialize (Buffer::Iterator start)
 
       switch (m_secctrlKeyIdMode)
         {
-        case IMPLICIT:
-          break;
-        case NOKEYSOURCE:
-          SetKeyId (i.ReadU8 ());
-          break;
-        case SHORTKEYSOURCE:
-          SetKeyId (i.ReadLsbtohU32 (),i.ReadU8 ());
-          break;
-        case LONGKEYSOURCE:
-          SetKeyId (i.ReadLsbtohU64 (),i.ReadU8 ());
-          break;
+          case IMPLICIT:
+            break;
+          case NOKEYSOURCE:
+            SetKeyId (i.ReadU8 ());
+            break;
+          case SHORTKEYSOURCE:
+            SetKeyId (i.ReadLsbtohU32 (),i.ReadU8 ());
+            break;
+          case LONGKEYSOURCE:
+            SetKeyId (i.ReadLsbtohU64 (),i.ReadU8 ());
+            break;
         }
     }
   return i.GetDistanceFrom (start);

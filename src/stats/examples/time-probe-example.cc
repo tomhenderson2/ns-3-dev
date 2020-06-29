@@ -18,7 +18,7 @@
 
 //
 // This example is designed to show the main features of an ns3::TimeProbe.
-// A test object is used to emit values through a trace source.  The 
+// A test object is used to emit values through a trace source.  The
 // example shows three ways to use a ns3::TimeProbe to hook the output
 // of this trace source (in addition to hooking the raw trace source).
 //
@@ -47,7 +47,7 @@ NS_LOG_COMPONENT_DEFINE ("TimeProbeExample");
 
 //
 // This is our test object, an object that emits values according to
-// a Poisson arrival process.   It emits a traced Time value as a 
+// a Poisson arrival process.   It emits a traced Time value as a
 // trace source; this takes the value of interarrival time
 //
 class Emitter : public Object
@@ -59,13 +59,14 @@ public:
    */
   static TypeId GetTypeId (void);
   Emitter ();
+
 private:
   void DoInitialize (void);
 //  void Emit (void);
   void Emit (void);
 
-  TracedValue<Time> m_interval;  
-  Time m_last;  
+  TracedValue<Time> m_interval;
+  Time m_last;
   Ptr<ExponentialRandomVariable> m_var;
 };
 

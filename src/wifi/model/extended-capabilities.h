@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Authors: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef EXTENDED_CAPABILITIES_H
@@ -159,7 +159,6 @@ public:
    * \return the eighth byte in the Extended Capabilities information element
    */
   uint8_t GetExtendedCapabilitiesByte8 (void) const;
-
 
 private:
   //fields if HT supported

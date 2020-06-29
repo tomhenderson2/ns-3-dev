@@ -563,8 +563,7 @@ public:
    *
    * \param [in] header The header
    */
-  typedef void (* TracedCallback)(const WifiMacHeader &header);
-
+  typedef void (*TracedCallback)(const WifiMacHeader &header);
 
 private:
   /**

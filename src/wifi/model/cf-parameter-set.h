@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Authors: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef CF_PARAMETER_SET_H
@@ -103,7 +103,6 @@ public:
    * \param durRemaining the remaining CFP duration in microseconds
    */
   void SetCFPDurRemainingUs (uint64_t durRemaining);
-
 
 private:
   uint8_t m_CFPCount;                 ///< CFP Count

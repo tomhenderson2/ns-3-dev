@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 //
@@ -184,8 +184,7 @@ InterferenceExperiment::InterferenceExperiment ()
     m_droppedB (false),
     m_uidA (0),
     m_uidB (0)
-{
-}
+{}
 
 InterferenceExperiment::Input::Input ()
   : interval (MicroSeconds (0)),
@@ -205,8 +204,7 @@ InterferenceExperiment::Input::Input ()
     preamble (WIFI_PREAMBLE_LONG),
     captureEnabled (false),
     captureMargin (0)
-{
-}
+{}
 
 void
 InterferenceExperiment::Run (struct InterferenceExperiment::Input input)

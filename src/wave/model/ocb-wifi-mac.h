@@ -175,6 +175,7 @@ public:
 
 protected:
   virtual void FinishConfigureStandard (enum WifiPhyStandard standard);
+
 private:
   virtual void Receive (Ptr<WifiMacQueueItem> mpdu);
 

@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef THRESHOLD_PREAMBLE_DETECTION_MODEL_H
@@ -54,7 +54,6 @@ public:
    *         false otherwise
    */
   bool IsPreambleDetected (double rssi, double snr, double channelWidth) const;
-
 
 private:
   double m_threshold; ///< SNR threshold in dB used to decide whether a preamble is successfully received

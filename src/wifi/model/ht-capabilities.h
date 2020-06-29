@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Ghada Badawy <gbadawy@gmail.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef HT_CAPABILITIES_H
@@ -281,7 +281,6 @@ public:
    * \return the receive highest supported antennas
    */
   uint8_t GetRxHighestSupportedAntennas (void) const;
-
 
 private:
   //HT Capabilities Info field

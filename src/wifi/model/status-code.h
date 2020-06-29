@@ -77,7 +77,6 @@ public:
    */
   Buffer::Iterator Deserialize (Buffer::Iterator start);
 
-
 private:
   uint16_t m_code; ///< status code
 };

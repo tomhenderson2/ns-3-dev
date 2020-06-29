@@ -34,7 +34,6 @@ class BlockAckAgreement
   /// Provide access to MacLow class
   friend class MacLow;
 
-
 public:
   /**
    * Constructor for BlockAckAgreement with given peer and TID.
@@ -151,7 +150,6 @@ public:
    *         false otherwise
    */
   bool IsHtSupported (void) const;
-
 
 protected:
   Mac48Address m_peer;       //!< Peer address

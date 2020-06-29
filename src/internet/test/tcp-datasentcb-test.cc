@@ -43,8 +43,7 @@ public:
   static TypeId GetTypeId (void);
 
   TcpSocketHalfAck () : TcpSocketMsgBase ()
-  {
-  }
+  {}
 
 protected:
   virtual Ptr<TcpSocketBase> Fork ();
@@ -79,7 +78,9 @@ TcpSocketHalfAck::ReceivedData (Ptr<Packet> packet, const TcpHeader &tcpHeader)
   Ptr<Packet> halved = packet->Copy ();
 
   if (times % 2 == 0)
-    halved->RemoveAtEnd (packet->GetSize () / 2);
+    {
+      halved->RemoveAtEnd (packet->GetSize () / 2);
+    }
 
   times++;
 
@@ -109,11 +110,11 @@ public:
    * \param size Packet size.
    * \param packets Number of packets.
    */
-  TcpDataSentCbTestCase (const std::string &desc, uint32_t size, uint32_t packets) :
-    TcpGeneralTest (desc),
-    m_pktSize (size),
-    m_pktCount (packets),
-    m_notifiedData (0)
+  TcpDataSentCbTestCase (const std::string &desc, uint32_t size, uint32_t packets)
+    : TcpGeneralTest (desc),
+      m_pktSize (size),
+      m_pktCount (packets),
+      m_notifiedData (0)
   { }
 
 protected:

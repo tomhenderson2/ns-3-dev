@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef WIFI_PHY_LISTENER_H
@@ -37,8 +37,7 @@ public:
   ****************************************************************/
 
   virtual ~WifiPhyListener ()
-  {
-  }
+  {}
 
   /**
    * \param duration the expected duration of the packet reception.

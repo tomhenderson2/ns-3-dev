@@ -35,8 +35,7 @@ TypeId UanPhyCalcSinr::GetTypeId (void)
 
 void
 UanPhyCalcSinr::Clear ()
-{
-}
+{}
 
 void
 UanPhyCalcSinr::DoDispose ()
@@ -58,8 +57,7 @@ TypeId UanPhyPer::GetTypeId (void)
 
 void
 UanPhyPer::Clear ()
-{
-}
+{}
 
 void
 UanPhyPer::DoDispose ()
@@ -83,7 +81,7 @@ TypeId UanPhy::GetTypeId (void)
     .AddTraceSource ("PhyTxEnd",
                      "Trace source indicating a packet has "
                      "been completely transmitted over the channel.",
-                   MakeTraceSourceAccessor (&UanPhy::m_phyTxEndTrace),
+                     MakeTraceSourceAccessor (&UanPhy::m_phyTxEndTrace),
                      "ns3::Packet::TracedCallback")
     .AddTraceSource ("PhyTxDrop",
                      "Trace source indicating a packet has "

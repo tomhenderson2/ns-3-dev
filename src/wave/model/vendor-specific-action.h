@@ -130,7 +130,7 @@ std::istream& operator >> (std::istream& is, const OrganizationIdentifier& oi);
 
 /**
  * see IEEE 802.11-2007 chapter 7.3.1.11
- * Table 7-24—Category values
+ * Table 7-24Category values
  */
 const static uint8_t CATEGORY_OF_VSA = 127;
 

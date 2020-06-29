@@ -29,8 +29,7 @@ RvBatteryModelHelper::RvBatteryModelHelper ()
 }
 
 RvBatteryModelHelper::~RvBatteryModelHelper ()
-{
-}
+{}
 
 void
 RvBatteryModelHelper::Set (std::string name, const AttributeValue &v)

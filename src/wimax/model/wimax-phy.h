@@ -361,19 +361,19 @@ public:
    */
   virtual void SetMobility (Ptr<Object> mobility);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   virtual int64_t AssignStreams (int64_t stream) = 0;
 
 private:
   /**
-   * Get modulation FEC parameters 
+   * Get modulation FEC parameters
    * \param modulationType the modultion type
    * \param bitsPerSymbol the number of bits per symbol page
    * \param fecCode the FEC code

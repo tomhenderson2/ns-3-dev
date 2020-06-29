@@ -428,7 +428,7 @@ LrWpanCsmaCa::CanProceed ()
   else
     {
       //time the PHY takes to switch from Rx to Tx and Tx to Rx
-      transactionSymbols += (m_mac->GetPhy ()->aTurnaroundTime *2);
+      transactionSymbols += (m_mac->GetPhy ()->aTurnaroundTime * 2);
     }
   transactionSymbols +=  m_mac->GetIfsSize ();
 

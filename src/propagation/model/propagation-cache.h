@@ -35,8 +35,8 @@ template<class T>
 class PropagationCache
 {
 public:
-  PropagationCache () {};
-  ~PropagationCache () {};
+  PropagationCache () {}
+  ~PropagationCache () {}
 
   /**
    * Get the model associated with the path
@@ -54,7 +54,7 @@ public:
         return 0;
       }
     return it->second;
-  };
+  }
 
   /**
    * Add a model to the path
@@ -67,8 +67,9 @@ public:
   {
     PropagationPathIdentifier key = PropagationPathIdentifier (a, b, modelUid);
     NS_ASSERT (m_pathCache.find (key) == m_pathCache.end ());
-    m_pathCache.insert (std::make_pair (key, data)); 
-  };
+    m_pathCache.insert (std::make_pair (key, data));
+  }
+
 private:
   /// Each path is identified by
   struct PropagationPathIdentifier
@@ -79,9 +80,11 @@ private:
      * @param b 2nd node mobility model
      * @param modelUid model UID
      */
-    PropagationPathIdentifier (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b, uint32_t modelUid) :
-      m_srcMobility (a), m_dstMobility (b), m_spectrumModelUid (modelUid)
-    {};
+    PropagationPathIdentifier (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b, uint32_t modelUid)
+      : m_srcMobility (a),
+        m_dstMobility (b),
+        m_spectrumModelUid (modelUid)
+    {}
     Ptr<const MobilityModel> m_srcMobility; //!< 1st node mobility model
     Ptr<const MobilityModel> m_dstMobility; //!< 2nd node mobility model
     uint32_t m_spectrumModelUid; //!< model UID
@@ -119,6 +122,7 @@ private:
 
   /// Typedef: PropagationPathIdentifier, Ptr<T>
   typedef std::map<PropagationPathIdentifier, Ptr<T> > PathCache;
+
 private:
   PathCache m_pathCache; //!< Path cache
 };

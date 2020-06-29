@@ -157,8 +157,7 @@ private:
         dataRate (WifiMode ("OfdmRate6MbpsBW10MHz")),
         preamble (WIFI_PREAMBLE_LONG),
         txPowerLevel (4)
-    {
-    }
+    {}
   };
   std::map<uint32_t, WaveChannel *> m_channels; ///< list of channels
 };

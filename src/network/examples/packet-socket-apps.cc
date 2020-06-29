@@ -42,7 +42,7 @@ int main (int argc, char *argv[])
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("verbose", "turn on log components", verbose);
-  cmd.Parse(argc, argv);
+  cmd.Parse (argc, argv);
 
   if (verbose)
     {
@@ -54,7 +54,7 @@ int main (int argc, char *argv[])
   NodeContainer nodes;
   nodes.Create (2);
 
-  ns3::PacketMetadata::Enable();
+  ns3::PacketMetadata::Enable ();
 
   PacketSocketHelper packetSocket;
 

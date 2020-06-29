@@ -35,13 +35,13 @@ NS_LOG_COMPONENT_DEFINE ("LteRrcTest");
  * \ingroup tests
  *
  * \brief Test rrc connection establishment.
- */ 
+ */
 class LteRrcConnectionEstablishmentTestCase : public TestCase
 {
 public:
   /**
    *
-   * 
+   *
    * \param nUes number of UEs in the test
    * \param nBearers number of bearers to be setup in each connection
    * \param tConnBase connection time base value for all UEs in ms
@@ -69,7 +69,7 @@ protected:
 
   /**
    * Build name string function
-   * 
+   *
    * \param nUes number of UEs in the test
    * \param nBearers number of bearers to be setup in each connection
    * \param tConnBase connection time base value for all UEs in ms
@@ -138,7 +138,7 @@ protected:
   Ptr<LteHelper> m_lteHelper; ///< LTE helper
 
   /// key: IMSI
-  std::map<uint64_t, bool> m_isConnectionEstablished; 
+  std::map<uint64_t, bool> m_isConnectionEstablished;
 };
 
 
@@ -186,10 +186,10 @@ LteRrcConnectionEstablishmentTestCase::BuildNameString (uint32_t nUes,
 }
 
 LteRrcConnectionEstablishmentTestCase::LteRrcConnectionEstablishmentTestCase (
-    uint32_t nUes, uint32_t nBearers,
-    uint32_t tConnBase, uint32_t tConnIncrPerUe, uint32_t delayDiscStart,
-    bool errorExpected, bool useIdealRrc, bool admitRrcConnectionRequest,
-    std::string description)
+  uint32_t nUes, uint32_t nBearers,
+  uint32_t tConnBase, uint32_t tConnIncrPerUe, uint32_t delayDiscStart,
+  bool errorExpected, bool useIdealRrc, bool admitRrcConnectionRequest,
+  std::string description)
   : TestCase (BuildNameString (nUes, nBearers,
                                tConnBase, tConnIncrPerUe, delayDiscStart,
                                useIdealRrc, admitRrcConnectionRequest,
@@ -422,14 +422,14 @@ LteRrcConnectionEstablishmentTestCase::CheckConnected (Ptr<NetDevice> ueDevice, 
     }
   else
     {
-       NS_LOG_WARN (this << " RNTI " << rnti << " thinks that it has"
-                         << " established connection but the eNodeB thinks"
-                         << " that the UE has failed on connection setup.");
-       /*
-        * The standard specifies that this case would exceed the maximum
-        * retransmission limit at UE RLC (SRB1), which will then trigger an RLF.
-        * However, this behaviour is not implemented yet.
-        */
+      NS_LOG_WARN (this << " RNTI " << rnti << " thinks that it has"
+                        << " established connection but the eNodeB thinks"
+                        << " that the UE has failed on connection setup.");
+      /*
+       * The standard specifies that this case would exceed the maximum
+       * retransmission limit at UE RLC (SRB1), which will then trigger an RLF.
+       * However, this behaviour is not implemented yet.
+       */
     }
 
   // Verifying other attributes on both sides.
@@ -527,7 +527,7 @@ LteRrcConnectionEstablishmentTestCase::CheckNotConnected (Ptr<NetDevice> ueDevic
 
 void
 LteRrcConnectionEstablishmentTestCase::ConnectionEstablishedCallback (
-    std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << imsi << cellId);
   m_isConnectionEstablished[imsi] = true;
@@ -536,8 +536,8 @@ LteRrcConnectionEstablishmentTestCase::ConnectionEstablishedCallback (
 
 void
 LteRrcConnectionEstablishmentTestCase::ConnectionTimeoutCallback (
-    std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
-    uint8_t connEstFailCount)
+  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
+  uint8_t connEstFailCount)
 {
   NS_LOG_FUNCTION (this << imsi << cellId);
 }
@@ -549,7 +549,7 @@ LteRrcConnectionEstablishmentTestCase::ConnectionTimeoutCallback (
  * \ingroup tests
  *
  * \brief Lte Rrc Connection Establishment Error Test Case
- */ 
+ */
 class LteRrcConnectionEstablishmentErrorTestCase
   : public LteRrcConnectionEstablishmentTestCase
 {
@@ -563,6 +563,7 @@ public:
    */
   LteRrcConnectionEstablishmentErrorTestCase (Time jumpAwayTime,
                                               std::string description = "");
+
 protected:
   virtual void DoRun (void);
 
@@ -734,7 +735,7 @@ LteRrcConnectionEstablishmentErrorTestCase::JumpBack ()
  * \ingroup tests
  *
  * \brief Lte Rrc Test Suite
- */ 
+ */
 class LteRrcTestSuite : public TestSuite
 {
 public:
@@ -791,21 +792,21 @@ LteRrcTestSuite::LteRrcTestSuite ()
 
   // Test cases with transmission error
   AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (
-                   Seconds (0.020214),
-                   "failure at RRC Connection Request"),
+                 Seconds (0.020214),
+                 "failure at RRC Connection Request"),
                TestCase::QUICK);
   AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (
-                   Seconds (0.025),
-                   "failure at RRC Connection Setup"),
+                 Seconds (0.025),
+                 "failure at RRC Connection Setup"),
                TestCase::QUICK);
   /*
    * With RLF implementation we now do support the Idle mode,
    * thus it solve Bug 1762 Comment #25.
    */
-   AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (
-                    Seconds (0.030),
-                    "failure at RRC Connection Setup Complete"),
-                TestCase::QUICK);
+  AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (
+                 Seconds (0.030),
+                 "failure at RRC Connection Setup Complete"),
+               TestCase::QUICK);
 
 }
 

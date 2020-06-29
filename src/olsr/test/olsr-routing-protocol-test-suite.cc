@@ -64,11 +64,9 @@ public:
 
 OlsrMprTestCase::OlsrMprTestCase ()
   : TestCase ("Check OLSR MPR computing mechanism")
-{
-}
+{}
 OlsrMprTestCase::~OlsrMprTestCase ()
-{
-}
+{}
 void
 OlsrMprTestCase::DoRun ()
 {

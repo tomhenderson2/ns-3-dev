@@ -40,10 +40,10 @@ class RandomVariableStream;
 class Socket;
 
 /**
- * \ingroup applications 
+ * \ingroup applications
  * \defgroup onoff OnOffApplication
  *
- * This traffic generator follows an On/Off pattern: after 
+ * This traffic generator follows an On/Off pattern: after
  * Application::StartApplication
  * is called, "On" and "Off" states alternate. The duration of each of
  * these states is determined with the onTime and the offTime random
@@ -86,13 +86,13 @@ class Socket;
 *
  * If the attribute "EnableSeqTsSizeHeader" is enabled, the application will
  * use some bytes of the payload to store an header with a sequence number,
- * a timestamp, and the size of the packet sent. Support for extracting 
- * statistics from this header have been added to \c ns3::PacketSink 
+ * a timestamp, and the size of the packet sent. Support for extracting
+ * statistics from this header have been added to \c ns3::PacketSink
  * (enable its "EnableSeqTsSizeHeader" attribute), or users may extract
  * the header via trace sources.  Note that the continuity of the sequence
  * number may be disrupted across On/Off cycles.
 */
-class OnOffApplication : public Application 
+class OnOffApplication : public Application
 {
 public:
   /**
@@ -103,7 +103,7 @@ public:
 
   OnOffApplication ();
 
-  virtual ~OnOffApplication();
+  virtual ~OnOffApplication ();
 
   /**
    * \brief Set the total number of bytes to send.
@@ -121,17 +121,18 @@ public:
    */
   Ptr<Socket> GetSocket (void) const;
 
- /**
-  * \brief Assign a fixed random variable stream number to the random variables
-  * used by this model.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * \brief Assign a fixed random variable stream number to the random variables
+   * used by this model.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 protected:
   virtual void DoDispose (void);
+
 private:
   // inherited from Application base class.
   virtual void StartApplication (void);    // Called at time specified by Start
@@ -173,9 +174,13 @@ private:
   EventId         m_startStopEvent;     //!< Event id for next start or stop event
   EventId         m_sendEvent;    //!< Event id of pending "send packet" event
   TypeId          m_tid;          //!< Type of the socket used
-  uint32_t        m_seq {0};      //!< Sequence
+  uint32_t        m_seq {
+    0
+  };                              //!< Sequence
   Ptr<Packet>     m_unsentPacket; //!< Unsent packet cached for future attempt
-  bool            m_enableSeqTsSizeHeader {false}; //!< Enable or disable the use of SeqTsSizeHeader
+  bool            m_enableSeqTsSizeHeader {
+    false
+  };                                               //!< Enable or disable the use of SeqTsSizeHeader
 
 
   /// Traced Callback: transmitted packets.

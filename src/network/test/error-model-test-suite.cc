@@ -1,7 +1,7 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
  * Copyright (c) 2007 University of Washington
- * Copyright (c) 2013 ResiliNets, ITTC, University of Kansas 
+ * Copyright (c) 2013 ResiliNets, ITTC, University of Kansas
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -22,7 +22,7 @@
  *
  * Author: Truc Anh N. Nguyen   <annguyen@ittc.ku.edu>
  *         ResiliNets Research Group   http://wiki.ittc.ku.edu/resilinets
- *         James P.G. Sterbenz <jpgs@ittc.ku.edu>, director 
+ *         James P.G. Sterbenz <jpgs@ittc.ku.edu>, director
  */
 
 #include "ns3/test.h"
@@ -99,22 +99,22 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 ErrorModelSimple::ErrorModelSimple ()
-  : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"), m_count (0), m_drops (0)
-{
-}
+  : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"),
+    m_count (0),
+    m_drops (0)
+{}
 
 ErrorModelSimple::~ErrorModelSimple ()
-{
-}
+{}
 
-bool 
+bool
 ErrorModelSimple::Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr)
 {
   m_count++;
   return true;
 }
 
-void 
+void
 ErrorModelSimple::DropEvent (Ptr<const Packet> p)
 {
   m_drops++;
@@ -137,7 +137,7 @@ ErrorModelSimple::DoRun (void)
 
   output->SetReceiveCallback (MakeCallback (&ErrorModelSimple::Receive, this));
   Ptr<UniformRandomVariable> uv = CreateObject<UniformRandomVariable> ();
-  // Set this variable to a specific stream 
+  // Set this variable to a specific stream
   uv->SetStream (50);
 
   Ptr<RateErrorModel> em = CreateObject<RateErrorModel> ();
@@ -196,13 +196,13 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 BurstErrorModelSimple::BurstErrorModelSimple ()
-  : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"), m_count (0), m_drops (0)
-{
-}
+  : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"),
+    m_count (0),
+    m_drops (0)
+{}
 
 BurstErrorModelSimple::~BurstErrorModelSimple ()
-{
-}
+{}
 
 bool
 BurstErrorModelSimple::Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr)
@@ -259,7 +259,7 @@ BurstErrorModelSimple::DoRun (void)
   // That means for 10000 packets, we expect a total of about 250 packet drops.
   // For this specific RNG seed, we see 9740 receptions and 260 drops.
   NS_TEST_ASSERT_MSG_EQ (m_count, 9740, "Wrong number of receptions.");
-  NS_TEST_ASSERT_MSG_EQ (m_drops, 260 , "Wrong number of drops.");
+  NS_TEST_ASSERT_MSG_EQ (m_drops, 260, "Wrong number of drops.");
 }
 
 /**

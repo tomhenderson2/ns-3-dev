@@ -151,8 +151,7 @@ WimaxNetDevice::WimaxNetDevice (void)
 }
 
 WimaxNetDevice::~WimaxNetDevice (void)
-{
-}
+{}
 
 void
 WimaxNetDevice::DoDispose (void)

@@ -40,7 +40,7 @@ public:
   static TypeId GetTypeId (void);
 
   ConstantWifiAckPolicySelector ();
-  virtual ~ConstantWifiAckPolicySelector();
+  virtual ~ConstantWifiAckPolicySelector ();
 
   /**
    * Update the transmission parameters related to the acknowledgment policy for

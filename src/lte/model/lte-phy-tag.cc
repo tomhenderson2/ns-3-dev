@@ -33,7 +33,7 @@ LtePhyTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LtePhyTag")
     .SetParent<Tag> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LtePhyTag> ()
   ;
   return tid;
@@ -46,17 +46,14 @@ LtePhyTag::GetInstanceTypeId (void) const
 }
 
 LtePhyTag::LtePhyTag ()
-{
-}
+{}
 
 LtePhyTag::LtePhyTag (uint16_t cellId)
   : m_cellId (cellId)
-{
-}
+{}
 
 LtePhyTag::~LtePhyTag ()
-{
-}
+{}
 
 uint32_t
 LtePhyTag::GetSerializedSize (void) const

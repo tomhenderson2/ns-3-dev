@@ -970,8 +970,8 @@ void DsrRouting::CheckSendBuffer ()
               Ptr<const Packet> mtP = cleanP->Copy ();
               // Put the data packet in the maintenance queue for data packet retransmission
               DsrMaintainBuffEntry newEntry (/*Packet=*/ mtP, /*Ipv4Address=*/ m_mainAddress, /*nextHop=*/ nextHop,
-                                                      /*source=*/ m_mainAddress, /*destination=*/ destination, /*ackId=*/ 0,
-                                                      /*SegsLeft=*/ nodeList.size () - 2, /*expire time=*/ m_maxMaintainTime);
+                                                         /*source=*/ m_mainAddress, /*destination=*/ destination, /*ackId=*/ 0,
+                                                         /*SegsLeft=*/ nodeList.size () - 2, /*expire time=*/ m_maxMaintainTime);
               bool result = m_maintainBuffer.Enqueue (newEntry); // Enqueue the packet the the maintenance buffer
               if (result)
                 {
@@ -1210,8 +1210,8 @@ DsrRouting::PacketNewRoute (Ptr<Packet> packet,
       SetRoute (nextHop, m_mainAddress);
       // Put the data packet in the maintenance queue for data packet retransmission
       DsrMaintainBuffEntry newEntry (/*Packet=*/ mtP, /*Ipv4Address=*/ m_mainAddress, /*nextHop=*/ nextHop,
-                                              /*source=*/ source, /*destination=*/ destination, /*ackId=*/ 0,
-                                              /*SegsLeft=*/ nodeList.size () - 2, /*expire time=*/ m_maxMaintainTime);
+                                                 /*source=*/ source, /*destination=*/ destination, /*ackId=*/ 0,
+                                                 /*SegsLeft=*/ nodeList.size () - 2, /*expire time=*/ m_maxMaintainTime);
       bool result = m_maintainBuffer.Enqueue (newEntry);     // Enqueue the packet the the maintenance buffer
 
       if (result)
@@ -1500,8 +1500,8 @@ DsrRouting::Send (Ptr<Packet> packet,
           NS_LOG_DEBUG ("maintain packet size " << cleanP->GetSize ());
           // Put the data packet in the maintenance queue for data packet retransmission
           DsrMaintainBuffEntry newEntry (/*Packet=*/ mtP, /*ourAddress=*/ m_mainAddress, /*nextHop=*/ nextHop,
-                                                  /*source=*/ source, /*destination=*/ destination, /*ackId=*/ 0,
-                                                  /*SegsLeft=*/ nodeList.size () - 2, /*expire time=*/ m_maxMaintainTime);
+                                                     /*source=*/ source, /*destination=*/ destination, /*ackId=*/ 0,
+                                                     /*SegsLeft=*/ nodeList.size () - 2, /*expire time=*/ m_maxMaintainTime);
           bool result = m_maintainBuffer.Enqueue (newEntry);       // Enqueue the packet the the maintenance buffer
           if (result)
             {
@@ -1788,8 +1788,8 @@ DsrRouting::SendPacketFromBuffer (DsrOptionSRHeader const &sourceRoute, Ipv4Addr
           Ptr<const Packet> mtP = p->Copy ();
           // Put the data packet in the maintenance queue for data packet retransmission
           DsrMaintainBuffEntry newEntry (/*Packet=*/ mtP, /*ourAddress=*/ m_mainAddress, /*nextHop=*/ nextHop,
-                                      /*source=*/ source, /*destination=*/ destination, /*ackId=*/ 0,
-                                      /*SegsLeft=*/ nodeList.size () - 2, /*expire time=*/ m_maxMaintainTime);
+                                                     /*source=*/ source, /*destination=*/ destination, /*ackId=*/ 0,
+                                                     /*SegsLeft=*/ nodeList.size () - 2, /*expire time=*/ m_maxMaintainTime);
           bool result = m_maintainBuffer.Enqueue (newEntry);       // Enqueue the packet the the maintenance buffer
 
           if (result)
@@ -2037,8 +2037,8 @@ DsrRouting::CallCancelPacketTimer (uint16_t ackId, Ipv4Header const& ipv4Header,
    */
   Ptr<Packet> mainP = Create<Packet> ();
   DsrMaintainBuffEntry newEntry (/*Packet=*/ mainP, /*ourAddress=*/ sender, /*nextHop=*/ receiver,
-                                          /*source=*/ realSrc, /*destination=*/ realDst, /*ackId=*/ ackId,
-                                          /*SegsLeft=*/ 0, /*expire time=*/ Simulator::Now ());
+                                             /*source=*/ realSrc, /*destination=*/ realDst, /*ackId=*/ ackId,
+                                             /*SegsLeft=*/ 0, /*expire time=*/ Simulator::Now ());
   CancelNetworkPacketTimer (newEntry);  // Only need to cancel network packet timer
 }
 
@@ -2684,8 +2684,8 @@ DsrRouting::ForwardPacket (Ptr<const Packet> packet,
   Ptr<const Packet> mtP = p->Copy ();
 
   DsrMaintainBuffEntry newEntry (/*Packet=*/ mtP, /*ourAddress=*/ m_mainAddress, /*nextHop=*/ nextHop,
-                              /*source=*/ source, /*destination=*/ targetAddress, /*ackId=*/ m_ackId,
-                              /*SegsLeft=*/ sourceRoute.GetSegmentsLeft (), /*expire time=*/ m_maxMaintainTime);
+                                             /*source=*/ source, /*destination=*/ targetAddress, /*ackId=*/ m_ackId,
+                                             /*SegsLeft=*/ sourceRoute.GetSegmentsLeft (), /*expire time=*/ m_maxMaintainTime);
   bool result = m_maintainBuffer.Enqueue (newEntry);
 
   if (result)
@@ -3427,19 +3427,19 @@ DsrRouting::Receive (Ptr<Packet> p,
                   NS_LOG_DEBUG ("The receive status " << status);
                   switch (status)
                     {
-                    case IpL4Protocol::RX_OK:
-                    // fall through
-                    case IpL4Protocol::RX_ENDPOINT_CLOSED:
-                    // fall through
-                    case IpL4Protocol::RX_CSUM_FAILED:
-                      break;
-                    case IpL4Protocol::RX_ENDPOINT_UNREACH:
-                      if (ip.GetDestination ().IsBroadcast () == true
-                          || ip.GetDestination ().IsMulticast () == true)
-                        {
-                          break;       // Do not reply to broadcast or multicast
-                        }
-                      // Another case to suppress ICMP is a subnet-directed broadcast
+                      case IpL4Protocol::RX_OK:
+                      // fall through
+                      case IpL4Protocol::RX_ENDPOINT_CLOSED:
+                      // fall through
+                      case IpL4Protocol::RX_CSUM_FAILED:
+                        break;
+                      case IpL4Protocol::RX_ENDPOINT_UNREACH:
+                        if (ip.GetDestination ().IsBroadcast () == true
+                            || ip.GetDestination ().IsMulticast () == true)
+                          {
+                            break;     // Do not reply to broadcast or multicast
+                          }
+                        // Another case to suppress ICMP is a subnet-directed broadcast
                     }
                   return status;
                 }

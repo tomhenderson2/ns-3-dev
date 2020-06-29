@@ -48,16 +48,16 @@ TcpHybla::GetTypeId (void)
 
 TcpHybla::TcpHybla ()
   : TcpNewReno (),
-  m_rho (1.0),
-  m_cWndCnt (0)
+    m_rho (1.0),
+    m_cWndCnt (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpHybla::TcpHybla (const TcpHybla &sock)
   : TcpNewReno (sock),
-  m_rho (sock.m_rho),
-  m_cWndCnt (sock.m_cWndCnt)
+    m_rho (sock.m_rho),
+    m_cWndCnt (sock.m_cWndCnt)
 {
   NS_LOG_FUNCTION (this);
 }

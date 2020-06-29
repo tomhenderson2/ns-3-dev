@@ -37,8 +37,7 @@ public:
 
 DropTailQueueTestCase::DropTailQueueTestCase ()
   : TestCase ("Sanity check on the drop tail queue implementation")
-{
-}
+{}
 void
 DropTailQueueTestCase::DoRun (void)
 {

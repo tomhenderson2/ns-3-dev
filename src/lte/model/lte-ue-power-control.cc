@@ -73,7 +73,7 @@ LteUePowerControl::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteUePowerControl")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteUePowerControl> ()
     .AddAttribute ("ClosedLoop",
                    "If true Closed Loop mode will be active, otherwise Open Loop",
@@ -221,17 +221,17 @@ LteUePowerControl::SetAlpha (double value)
   uint32_t temp = value * 10;
   switch (temp)
     {
-    case 0:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-      break;
-    default:
-      NS_FATAL_ERROR ("Unexpected Alpha value");
+      case 0:
+      case 4:
+      case 5:
+      case 6:
+      case 7:
+      case 8:
+      case 9:
+      case 10:
+        break;
+      default:
+        NS_FATAL_ERROR ("Unexpected Alpha value");
     }
 
   if (m_alpha.empty ())
@@ -284,40 +284,40 @@ LteUePowerControl::ReportTpc (uint8_t tpc)
     {
       switch (tpc)
         {
-        case 0:
-          delta = -1;
-          break;
-        case 1:
-          delta = 0;
-          break;
-        case 2:
-          delta = 1;
-          break;
-        case 3:
-          delta = 3;
-          break;
-        default:
-          NS_FATAL_ERROR ("Unexpected TPC value");
+          case 0:
+            delta = -1;
+            break;
+          case 1:
+            delta = 0;
+            break;
+          case 2:
+            delta = 1;
+            break;
+          case 3:
+            delta = 3;
+            break;
+          default:
+            NS_FATAL_ERROR ("Unexpected TPC value");
         }
     }
   else
     {
       switch (tpc)
         {
-        case 0:
-          delta = -4;
-          break;
-        case 1:
-          delta = -1;
-          break;
-        case 2:
-          delta = 1;
-          break;
-        case 3:
-          delta = 4;
-          break;
-        default:
-          NS_FATAL_ERROR ("Unexpected TPC value");
+          case 0:
+            delta = -4;
+            break;
+          case 1:
+            delta = -1;
+            break;
+          case 2:
+            delta = 1;
+            break;
+          case 3:
+            delta = 4;
+            break;
+          default:
+            NS_FATAL_ERROR ("Unexpected TPC value");
         }
     }
 

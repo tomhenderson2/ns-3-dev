@@ -209,6 +209,7 @@ public:
   {
     return m_nodeStability - Simulator::Now ();
   }
+
 private:
   Time m_nodeStability; ///< the node stability
 };
@@ -657,12 +658,10 @@ public:
         m_hardwareAddress (mac),
         m_expireTime (t),
         close (false)
-    {
-    }
+    {}
 
     Neighbor ()
-    {
-    }              // For Python bindings
+    {}              // For Python bindings
   };
   /**
    * \brief Return expire time for neighbor node with address addr, if exists, else return 0.

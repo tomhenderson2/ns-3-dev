@@ -54,7 +54,7 @@ OnOffApplication::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::OnOffApplication")
     .SetParent<Application> ()
-    .SetGroupName("Applications")
+    .SetGroupName ("Applications")
     .AddConstructor<OnOffApplication> ()
     .AddAttribute ("DataRate", "The data rate in on state.",
                    DataRateValue (DataRate ("500kb/s")),
@@ -76,12 +76,12 @@ OnOffApplication::GetTypeId (void)
     .AddAttribute ("OnTime", "A RandomVariableStream used to pick the duration of the 'On' state.",
                    StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
                    MakePointerAccessor (&OnOffApplication::m_onTime),
-                   MakePointerChecker <RandomVariableStream>())
+                   MakePointerChecker <RandomVariableStream> ())
     .AddAttribute ("OffTime", "A RandomVariableStream used to pick the duration of the 'Off' state.",
                    StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
                    MakePointerAccessor (&OnOffApplication::m_offTime),
-                   MakePointerChecker <RandomVariableStream>())
-    .AddAttribute ("MaxBytes", 
+                   MakePointerChecker <RandomVariableStream> ())
+    .AddAttribute ("MaxBytes",
                    "The total number of bytes to send. Once these bytes are sent, "
                    "no packet is sent again, even in on state. The value zero means "
                    "that there is no limit.",
@@ -124,12 +124,12 @@ OnOffApplication::OnOffApplication ()
   NS_LOG_FUNCTION (this);
 }
 
-OnOffApplication::~OnOffApplication()
+OnOffApplication::~OnOffApplication ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-void 
+void
 OnOffApplication::SetMaxBytes (uint64_t maxBytes)
 {
   NS_LOG_FUNCTION (this << maxBytes);
@@ -143,7 +143,7 @@ OnOffApplication::GetSocket (void) const
   return m_socket;
 }
 
-int64_t 
+int64_t
 OnOffApplication::AssignStreams (int64_t stream)
 {
   NS_LOG_FUNCTION (this << stream);
@@ -175,10 +175,10 @@ void OnOffApplication::StartApplication () // Called at time specified by Start
       m_socket = Socket::CreateSocket (GetNode (), m_tid);
       int ret = -1;
 
-      if (! m_local.IsInvalid())
+      if (!m_local.IsInvalid ())
         {
-          NS_ABORT_MSG_IF ((Inet6SocketAddress::IsMatchingType (m_peer) && InetSocketAddress::IsMatchingType (m_local)) ||
-                           (InetSocketAddress::IsMatchingType (m_peer) && Inet6SocketAddress::IsMatchingType (m_local)),
+          NS_ABORT_MSG_IF ((Inet6SocketAddress::IsMatchingType (m_peer) && InetSocketAddress::IsMatchingType (m_local))
+                           || (InetSocketAddress::IsMatchingType (m_peer) && Inet6SocketAddress::IsMatchingType (m_local)),
                            "Incompatible peer and local address IP version");
           ret = m_socket->Bind (m_local);
         }
@@ -188,8 +188,8 @@ void OnOffApplication::StartApplication () // Called at time specified by Start
             {
               ret = m_socket->Bind6 ();
             }
-          else if (InetSocketAddress::IsMatchingType (m_peer) ||
-                   PacketSocketAddress::IsMatchingType (m_peer))
+          else if (InetSocketAddress::IsMatchingType (m_peer)
+                   || PacketSocketAddress::IsMatchingType (m_peer))
             {
               ret = m_socket->Bind ();
             }
@@ -223,7 +223,7 @@ void OnOffApplication::StopApplication () // Called at time specified by Stop
   NS_LOG_FUNCTION (this);
 
   CancelEvents ();
-  if(m_socket != 0)
+  if (m_socket != 0)
     {
       m_socket->Close ();
     }
@@ -284,7 +284,7 @@ void OnOffApplication::ScheduleNextTx ()
       uint32_t bits = m_pktSize * 8 - m_residualBits;
       NS_LOG_LOGIC ("bits = " << bits);
       Time nextTime (Seconds (bits /
-                              static_cast<double>(m_cbrRate.GetBitRate ()))); // Time till next packet
+                              static_cast<double> (m_cbrRate.GetBitRate ()))); // Time till next packet
       NS_LOG_LOGIC ("nextTime = " << nextTime.As (Time::S));
       m_sendEvent = Simulator::Schedule (nextTime,
                                          &OnOffApplication::SendPacket, this);
@@ -292,7 +292,7 @@ void OnOffApplication::ScheduleNextTx ()
   else
     { // All done, cancel any pending events
       StopApplication ();
-      exit(1);
+      exit (1);
     }
 }
 
@@ -356,22 +356,22 @@ void OnOffApplication::SendPacket ()
       if (InetSocketAddress::IsMatchingType (m_peer))
         {
           NS_LOG_INFO ("At time " << Simulator::Now ().GetSeconds ()
-                       << "s on-off application sent "
-                       <<  packet->GetSize () << " bytes to "
-                       << InetSocketAddress::ConvertFrom(m_peer).GetIpv4 ()
-                       << " port " << InetSocketAddress::ConvertFrom (m_peer).GetPort ()
-                       << " total Tx " << m_totBytes << " bytes");
+                                  << "s on-off application sent "
+                                  <<  packet->GetSize () << " bytes to "
+                                  << InetSocketAddress::ConvertFrom (m_peer).GetIpv4 ()
+                                  << " port " << InetSocketAddress::ConvertFrom (m_peer).GetPort ()
+                                  << " total Tx " << m_totBytes << " bytes");
           m_txTraceWithAddresses (packet, localAddress, InetSocketAddress::ConvertFrom (m_peer));
         }
       else if (Inet6SocketAddress::IsMatchingType (m_peer))
         {
           NS_LOG_INFO ("At time " << Simulator::Now ().GetSeconds ()
-                       << "s on-off application sent "
-                       <<  packet->GetSize () << " bytes to "
-                       << Inet6SocketAddress::ConvertFrom(m_peer).GetIpv6 ()
-                       << " port " << Inet6SocketAddress::ConvertFrom (m_peer).GetPort ()
-                       << " total Tx " << m_totBytes << " bytes");
-          m_txTraceWithAddresses (packet, localAddress, Inet6SocketAddress::ConvertFrom(m_peer));
+                                  << "s on-off application sent "
+                                  <<  packet->GetSize () << " bytes to "
+                                  << Inet6SocketAddress::ConvertFrom (m_peer).GetIpv6 ()
+                                  << " port " << Inet6SocketAddress::ConvertFrom (m_peer).GetPort ()
+                                  << " total Tx " << m_totBytes << " bytes");
+          m_txTraceWithAddresses (packet, localAddress, Inet6SocketAddress::ConvertFrom (m_peer));
         }
     }
   else

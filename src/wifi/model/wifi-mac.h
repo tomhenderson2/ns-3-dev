@@ -321,7 +321,6 @@ public:
    */
   Ptr<HeConfiguration> GetHeConfiguration (void) const;
 
-
 protected:
   /**
    * \param dcf the DCF to be configured
@@ -333,7 +332,6 @@ protected:
    * Configure the DCF with appropriate values depending on the given access category.
    */
   void ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax, bool isDsss, AcIndex ac);
-
 
 private:
   /**

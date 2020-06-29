@@ -69,8 +69,7 @@ public:
       m_nextHopAddr (n),
       tstamp (exp),
       m_ipv4Route (r)
-  {
-  }
+  {}
   /**
    * Compare send buffer entries
    * \param o entry to compare

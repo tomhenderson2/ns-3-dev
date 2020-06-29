@@ -152,8 +152,7 @@ private:
 template <class C>
 MemberLteAnrSapProvider<C>::MemberLteAnrSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 
 template <class C>
@@ -225,8 +224,7 @@ private:
 template <class C>
 MemberLteAnrSapUser<C>::MemberLteAnrSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 
 template <class C>

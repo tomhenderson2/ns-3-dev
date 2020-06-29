@@ -68,8 +68,7 @@ struct BlackList
     : m_neighborAddress (ip),
       m_expireTime (t),
       m_linkStates (PROBABLE)
-  {
-  }
+  {}
 };
 /**
  * The route request table entries
@@ -95,8 +94,7 @@ public:
   DsrReceivedRreqEntry (Ipv4Address d = Ipv4Address (), uint16_t i = 0)
     : m_destination (d),
       m_identification (i)
-  {
-  }
+  {}
   /**
    * \brief Compare send buffer entries (destination address and identification)
    * \param o another DsrReceivedRreqEntry
@@ -185,6 +183,7 @@ public:
     return m_expire - Simulator::Now ();
   }
   // \}
+
 private:
   Ipv4Address m_destination; //!< IPv4 address of the destinaton
   Ipv4Address m_source;      //!< IPv4 address of the source

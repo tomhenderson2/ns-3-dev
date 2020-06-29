@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2009 The Georgia Institute of Technology 
+ * Copyright (c) 2009 The Georgia Institute of Technology
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -31,7 +31,7 @@ namespace ns3 {
  *
  * \brief Helper class that adds Nix-vector routing to nodes.
  *
- * This class is expected to be used in conjunction with 
+ * This class is expected to be used in conjunction with
  * ns3::InternetStackHelper::SetRoutingHelper
  *
  */
@@ -45,14 +45,14 @@ public:
   Ipv4NixVectorHelper ();
 
   /**
-   * \brief Construct an Ipv4NixVectorHelper from another previously 
+   * \brief Construct an Ipv4NixVectorHelper from another previously
    * initialized instance (Copy Constructor).
    */
   Ipv4NixVectorHelper (const Ipv4NixVectorHelper &);
 
   /**
-   * \returns pointer to clone of this Ipv4NixVectorHelper 
-   * 
+   * \returns pointer to clone of this Ipv4NixVectorHelper
+   *
    * This method is mainly for internal use by the other helpers;
    * clients are expected to free the dynamic memory allocated by this method
    */

@@ -52,7 +52,6 @@ public:
   AarfcdWifiManager ();
   virtual ~AarfcdWifiManager ();
 
-
 private:
   // Overridden from base class.
   void DoInitialize (void);

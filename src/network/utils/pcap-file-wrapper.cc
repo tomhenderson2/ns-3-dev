@@ -29,12 +29,12 @@ NS_LOG_COMPONENT_DEFINE ("PcapFileWrapper");
 
 NS_OBJECT_ENSURE_REGISTERED (PcapFileWrapper);
 
-TypeId 
+TypeId
 PcapFileWrapper::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PcapFileWrapper")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<PcapFileWrapper> ()
     .AddAttribute ("CaptureSize",
                    "Maximum length of captured packets (cf. pcap snaplen)",
@@ -45,7 +45,7 @@ PcapFileWrapper::GetTypeId (void)
                    "Whether packet timestamps in the PCAP file are nanoseconds or microseconds(default).",
                    BooleanValue (false),
                    MakeBooleanAccessor (&PcapFileWrapper::m_nanosecMode),
-                   MakeBooleanChecker())
+                   MakeBooleanChecker ())
   ;
   return tid;
 }
@@ -59,23 +59,23 @@ PcapFileWrapper::PcapFileWrapper ()
 PcapFileWrapper::~PcapFileWrapper ()
 {
   NS_LOG_FUNCTION (this);
-  Close ();   
+  Close ();
 }
 
-bool 
+bool
 PcapFileWrapper::Fail (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_file.Fail ();
 }
 
-bool 
+bool
 PcapFileWrapper::Eof (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_file.Eof ();
 }
-void 
+void
 PcapFileWrapper::Clear (void)
 {
   NS_LOG_FUNCTION (this);
@@ -108,18 +108,18 @@ PcapFileWrapper::Init (uint32_t dataLinkType, uint32_t snapLen, int32_t tzCorrec
   if (snapLen != std::numeric_limits<uint32_t>::max ())
     {
       m_file.Init (dataLinkType, snapLen, tzCorrection, false, m_nanosecMode);
-    } 
+    }
   else
     {
       m_file.Init (dataLinkType, m_snapLen, tzCorrection, false, m_nanosecMode);
-    } 
+    }
 }
 
 void
 PcapFileWrapper::Write (Time t, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (this << t << p);
-  if (m_file.IsNanoSecMode())
+  if (m_file.IsNanoSecMode ())
     {
       uint64_t current = t.GetNanoSeconds ();
       uint64_t s       = current / 1000000000;
@@ -139,7 +139,7 @@ void
 PcapFileWrapper::Write (Time t, const Header &header, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (this << t << &header << p);
-  if (m_file.IsNanoSecMode())
+  if (m_file.IsNanoSecMode ())
     {
       uint64_t current = t.GetNanoSeconds ();
       uint64_t s       = current / 1000000000;
@@ -159,7 +159,7 @@ void
 PcapFileWrapper::Write (Time t, uint8_t const *buffer, uint32_t length)
 {
   NS_LOG_FUNCTION (this << t << &buffer << length);
-  if (m_file.IsNanoSecMode())
+  if (m_file.IsNanoSecMode ())
     {
       uint64_t current = t.GetNanoSeconds ();
       uint64_t s       = current / 1000000000;
@@ -175,7 +175,7 @@ PcapFileWrapper::Write (Time t, uint8_t const *buffer, uint32_t length)
     }
 }
 
-Ptr<Packet> 
+Ptr<Packet>
 PcapFileWrapper::Read (Time &t)
 {
   uint32_t tsSec;
@@ -184,23 +184,23 @@ PcapFileWrapper::Read (Time &t)
   uint32_t origLen;
   uint32_t readLen;
 
-  uint32_t maxBytes=65536;
+  uint32_t maxBytes = 65536;
   uint8_t  datbuf[maxBytes];
 
   m_file.Read (datbuf,maxBytes,tsSec,tsUsec,inclLen,origLen,readLen);
 
-  if (m_file.Fail())
+  if (m_file.Fail ())
     {
       return 0;
     }
 
-  if (m_file.IsNanoSecMode())
+  if (m_file.IsNanoSecMode ())
     {
-      t = NanoSeconds(tsSec*1000000000ULL+tsUsec);
+      t = NanoSeconds (tsSec * 1000000000ULL + tsUsec);
     }
   else
     {
-      t = MicroSeconds(tsSec*1000000ULL+tsUsec);
+      t = MicroSeconds (tsSec * 1000000ULL + tsUsec);
     }
 
   return Create<Packet> (datbuf,origLen);

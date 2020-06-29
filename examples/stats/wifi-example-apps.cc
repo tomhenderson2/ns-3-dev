@@ -48,7 +48,7 @@ Sender::GetTypeId (void)
     .AddAttribute ("PacketSize", "The size of packets transmitted.",
                    UintegerValue (64),
                    MakeUintegerAccessor (&Sender::m_pktSize),
-                   MakeUintegerChecker<uint32_t>(1))
+                   MakeUintegerChecker<uint32_t> (1))
     .AddAttribute ("Destination", "Target host address.",
                    Ipv4AddressValue ("255.255.255.255"),
                    MakeIpv4AddressAccessor (&Sender::m_destAddr),
@@ -56,15 +56,15 @@ Sender::GetTypeId (void)
     .AddAttribute ("Port", "Destination app port.",
                    UintegerValue (1603),
                    MakeUintegerAccessor (&Sender::m_destPort),
-                   MakeUintegerChecker<uint32_t>())
+                   MakeUintegerChecker<uint32_t> ())
     .AddAttribute ("NumPackets", "Total number of packets to send.",
                    UintegerValue (30),
                    MakeUintegerAccessor (&Sender::m_numPkts),
-                   MakeUintegerChecker<uint32_t>(1))
+                   MakeUintegerChecker<uint32_t> (1))
     .AddAttribute ("Interval", "Delay between transmissions.",
                    StringValue ("ns3::ConstantRandomVariable[Constant=0.5]"),
                    MakePointerAccessor (&Sender::m_interval),
-                   MakePointerChecker <RandomVariableStream>())
+                   MakePointerChecker <RandomVariableStream> ())
     .AddTraceSource ("Tx", "A new packet is created and is sent",
                      MakeTraceSourceAccessor (&Sender::m_txTrace),
                      "ns3::Packet::TracedCallback")
@@ -73,14 +73,14 @@ Sender::GetTypeId (void)
 }
 
 
-Sender::Sender()
+Sender::Sender ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_interval = CreateObject<ConstantRandomVariable> ();
   m_socket = 0;
 }
 
-Sender::~Sender()
+Sender::~Sender ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -99,7 +99,8 @@ void Sender::StartApplication ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  if (m_socket == 0) {
+  if (m_socket == 0)
+    {
       Ptr<SocketFactory> socketFactory = GetNode ()->GetObject<SocketFactory>
           (UdpSocketFactory::GetTypeId ());
       m_socket = socketFactory->CreateSocket ();
@@ -127,7 +128,7 @@ void Sender::SendPacket ()
   NS_LOG_INFO ("Sending packet at " << Simulator::Now () << " to " <<
                m_destAddr);
 
-  Ptr<Packet> packet = Create<Packet>(m_pktSize);
+  Ptr<Packet> packet = Create<Packet> (m_pktSize);
 
   TimestampTag timestamp;
   timestamp.SetTimestamp (Simulator::Now ());
@@ -140,7 +141,8 @@ void Sender::SendPacket ()
   // Report the event to the trace.
   m_txTrace (packet);
 
-  if (++m_count < m_numPkts) {
+  if (++m_count < m_numPkts)
+    {
       m_sendEvent = Simulator::Schedule (Seconds (m_interval->GetValue ()),
                                          &Sender::SendPacket, this);
     }
@@ -163,20 +165,20 @@ Receiver::GetTypeId (void)
     .AddAttribute ("Port", "Listening port.",
                    UintegerValue (1603),
                    MakeUintegerAccessor (&Receiver::m_port),
-                   MakeUintegerChecker<uint32_t>())
+                   MakeUintegerChecker<uint32_t> ())
   ;
   return tid;
 }
 
-Receiver::Receiver() :
-  m_calc (0),
-  m_delay (0)
+Receiver::Receiver ()
+  : m_calc (0),
+    m_delay (0)
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_socket = 0;
 }
 
-Receiver::~Receiver()
+Receiver::~Receiver ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -196,11 +198,12 @@ Receiver::StartApplication ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  if (m_socket == 0) {
+  if (m_socket == 0)
+    {
       Ptr<SocketFactory> socketFactory = GetNode ()->GetObject<SocketFactory>
           (UdpSocketFactory::GetTypeId ());
       m_socket = socketFactory->CreateSocket ();
-      InetSocketAddress local = 
+      InetSocketAddress local =
         InetSocketAddress (Ipv4Address::GetAny (), m_port);
       m_socket->Bind (local);
     }
@@ -215,7 +218,8 @@ Receiver::StopApplication ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  if (m_socket != 0) {
+  if (m_socket != 0)
+    {
       m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
     }
 
@@ -242,8 +246,10 @@ Receiver::Receive (Ptr<Socket> socket)
 
   Ptr<Packet> packet;
   Address from;
-  while ((packet = socket->RecvFrom (from))) {
-      if (InetSocketAddress::IsMatchingType (from)) {
+  while ((packet = socket->RecvFrom (from)))
+    {
+      if (InetSocketAddress::IsMatchingType (from))
+        {
           NS_LOG_INFO ("Received " << packet->GetSize () << " bytes from " <<
                        InetSocketAddress::ConvertFrom (from).GetIpv4 ());
         }
@@ -251,15 +257,18 @@ Receiver::Receive (Ptr<Socket> socket)
       TimestampTag timestamp;
       // Should never not be found since the sender is adding it, but
       // you never know.
-      if (packet->FindFirstMatchingByteTag (timestamp)) {
+      if (packet->FindFirstMatchingByteTag (timestamp))
+        {
           Time tx = timestamp.GetTimestamp ();
 
-          if (m_delay != 0) {
+          if (m_delay != 0)
+            {
               m_delay->Update (Simulator::Now () - tx);
             }
         }
 
-      if (m_calc != 0) {
+      if (m_calc != 0)
+        {
           m_calc->Update ();
         }
 
@@ -275,7 +284,7 @@ Receiver::Receive (Ptr<Socket> socket)
 //----------------------------------------------------------------------
 //-- TimestampTag
 //------------------------------------------------------
-TypeId 
+TypeId
 TimestampTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("TimestampTag")
@@ -289,24 +298,24 @@ TimestampTag::GetTypeId (void)
   ;
   return tid;
 }
-TypeId 
+TypeId
 TimestampTag::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-uint32_t 
+uint32_t
 TimestampTag::GetSerializedSize (void) const
 {
   return 8;
 }
-void 
+void
 TimestampTag::Serialize (TagBuffer i) const
 {
   int64_t t = m_timestamp.GetNanoSeconds ();
   i.Write ((const uint8_t *)&t, 8);
 }
-void 
+void
 TimestampTag::Deserialize (TagBuffer i)
 {
   int64_t t;
@@ -325,7 +334,7 @@ TimestampTag::GetTimestamp (void) const
   return m_timestamp;
 }
 
-void 
+void
 TimestampTag::Print (std::ostream &os) const
 {
   os << "t=" << m_timestamp;

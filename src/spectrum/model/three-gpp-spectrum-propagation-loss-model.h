@@ -60,7 +60,7 @@ public:
    * Destructor
    */
   ~ThreeGppSpectrumPropagationLossModel ();
-  
+
   void DoDispose () override;
 
   /**
@@ -79,7 +79,7 @@ public:
    * Get the channel model object
    * \return a pointer to the object implementing the MatrixBasedChannelModel interface
    */
-  Ptr<MatrixBasedChannelModel> GetChannelModel() const;
+  Ptr<MatrixBasedChannelModel> GetChannelModel () const;
 
   /**
    * Add a device-antenna pair
@@ -126,8 +126,8 @@ public:
    * \return the received PSD
    */
   Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity (Ptr<const SpectrumValue> txPsd,
-                                                           Ptr<const MobilityModel> a,
-                                                           Ptr<const MobilityModel> b) const override;
+                                                   Ptr<const MobilityModel> a,
+                                                   Ptr<const MobilityModel> b) const override;
 
 private:
   /**

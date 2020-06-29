@@ -106,14 +106,14 @@ std::ostream & operator << (std::ostream & os, const Printer & p)
   if (p.m_haveInt)
     {
       os << std::fixed << std::setprecision (22)
-         << p.m_value;
+      << p.m_value;
 
     }
 
   os << std::hex  << std::setfill ('0')
-     << " (0x" << std::setw (16) << p.m_high
-     << " 0x"  << std::setw (16) << p.m_low  << ")"
-     << std::dec  << std::setfill (' ');
+  << " (0x" << std::setw (16) << p.m_high
+  << " 0x"  << std::setw (16) << p.m_low  << ")"
+  << std::dec  << std::setfill (' ');
   return os;
 }
 
@@ -1196,11 +1196,18 @@ Int64x64ImplTestCase::DoRun (void)
   switch (int64x64_t::implementation)
     {
       /* *NS_CHECK_STYLE_OFF* */
-    case (int64x64_t::int128_impl) : std::cout << "int128_impl"; break;
-    case (int64x64_t::cairo_impl)  : std::cout << "cairo_impl";  break;
-    case (int64x64_t::ld_impl)     : std::cout << "ld_impl";     break;
-    default :                        std::cout << "unknown!";    
-      /* *NS_CHECK_STYLE_ON* */
+      case (int64x64_t::int128_impl):
+        std::cout << "int128_impl";
+        break;
+      case (int64x64_t::cairo_impl):
+        std::cout << "cairo_impl";
+        break;
+      case (int64x64_t::ld_impl):
+        std::cout << "ld_impl";
+        break;
+      default:
+        std::cout << "unknown!";
+        /* *NS_CHECK_STYLE_ON* */
     }
   std::cout << std::endl;
 

@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Mirko Banchi <mk.banchi@gmail.com>
- *          Cecchi Niccolò <insa@igeek.it>
+ *          Cecchi Niccol <insa@igeek.it>
  */
 
 #include "ns3/socket.h"
@@ -34,22 +34,22 @@ QosUtilsMapTidToAc (uint8_t tid)
   NS_ASSERT_MSG (tid < 8, "Tid " << +tid << " out of range");
   switch (tid)
     {
-    case 0:
-    case 3:
-      return AC_BE;
-      break;
-    case 1:
-    case 2:
-      return AC_BK;
-      break;
-    case 4:
-    case 5:
-      return AC_VI;
-      break;
-    case 6:
-    case 7:
-      return AC_VO;
-      break;
+      case 0:
+      case 3:
+        return AC_BE;
+        break;
+      case 1:
+      case 2:
+        return AC_BK;
+        break;
+      case 4:
+      case 5:
+        return AC_VI;
+        break;
+      case 6:
+      case 7:
+        return AC_VO;
+        break;
     }
   return AC_UNDEF;
 }
@@ -125,28 +125,28 @@ GetTid (Ptr<const Packet> packet, const WifiMacHeader hdr)
         {
           switch (actionHdr.GetAction ().blockAck)
             {
-            case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
-              {
-                MgtAddBaRequestHeader reqHdr;
-                pkt->RemoveHeader (reqHdr);
-                return reqHdr.GetTid ();
-              }
-            case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
-              {
-                MgtAddBaResponseHeader respHdr;
-                pkt->RemoveHeader (respHdr);
-                return respHdr.GetTid ();
-              }
-            case WifiActionHeader::BLOCK_ACK_DELBA:
-              {
-                MgtDelBaHeader delHdr;
-                pkt->RemoveHeader (delHdr);
-                return delHdr.GetTid ();
-              }
-            default:
-              {
-                NS_FATAL_ERROR ("Cannot extract Traffic ID from this BA action frame");
-              }
+              case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
+                {
+                  MgtAddBaRequestHeader reqHdr;
+                  pkt->RemoveHeader (reqHdr);
+                  return reqHdr.GetTid ();
+                }
+              case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
+                {
+                  MgtAddBaResponseHeader respHdr;
+                  pkt->RemoveHeader (respHdr);
+                  return respHdr.GetTid ();
+                }
+              case WifiActionHeader::BLOCK_ACK_DELBA:
+                {
+                  MgtDelBaHeader delHdr;
+                  pkt->RemoveHeader (delHdr);
+                  return delHdr.GetTid ();
+                }
+              default:
+                {
+                  NS_FATAL_ERROR ("Cannot extract Traffic ID from this BA action frame");
+                }
             }
         }
       else

@@ -38,8 +38,7 @@ NS_OBJECT_ENSURE_REGISTERED (LteSimpleSpectrumPhy);
 
 LteSimpleSpectrumPhy::LteSimpleSpectrumPhy ()
   : m_cellId (0)
-{
-}
+{}
 
 
 LteSimpleSpectrumPhy::~LteSimpleSpectrumPhy ()

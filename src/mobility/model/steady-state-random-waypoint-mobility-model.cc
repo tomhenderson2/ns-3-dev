@@ -83,9 +83,9 @@ SteadyStateRandomWaypointMobilityModel::GetTypeId (void)
   return tid;
 }
 
-SteadyStateRandomWaypointMobilityModel::SteadyStateRandomWaypointMobilityModel () :
-  alreadyStarted (false)
-{ 
+SteadyStateRandomWaypointMobilityModel::SteadyStateRandomWaypointMobilityModel ()
+  : alreadyStarted (false)
+{
   m_speed = CreateObject<UniformRandomVariable> ();
   m_pause = CreateObject<UniformRandomVariable> ();
   m_x1_r = CreateObject<UniformRandomVariable> ();
@@ -134,25 +134,25 @@ SteadyStateRandomWaypointMobilityModel::DoInitializePrivate (void)
   m_helper.Pause ();
 
   // calculate the steady-state probability that a node is initially paused
-  double expectedPauseTime = (m_minPause + m_maxPause)/2;
+  double expectedPauseTime = (m_minPause + m_maxPause) / 2;
   double a = m_maxX - m_minX;
   double b = m_maxY - m_minY;
   double v0 = m_minSpeed;
   double v1 = m_maxSpeed;
-  double log1 = b*b / a*std::log (std::sqrt ((a*a)/(b*b) + 1) + a/b);
-  double log2 = a*a / b*std::log (std::sqrt ((b*b)/(a*a) + 1) + b/a);
-  double expectedTravelTime = 1.0/6.0*(log1 + log2);
-  expectedTravelTime += 1.0/15.0*((a*a*a)/(b*b) + (b*b*b)/(a*a)) -
-    1.0/15.0*std::sqrt (a*a + b*b)*((a*a)/(b*b) + (b*b)/(a*a) - 3);
+  double log1 = b * b / a*std::log (std::sqrt ((a * a) / (b * b) + 1) + a / b);
+  double log2 = a * a / b*std::log (std::sqrt ((b * b) / (a * a) + 1) + b / a);
+  double expectedTravelTime = 1.0 / 6.0 * (log1 + log2);
+  expectedTravelTime += 1.0 / 15.0 * ((a * a * a) / (b * b) + (b * b * b) / (a * a)) -
+    1.0 / 15.0 * std::sqrt (a * a + b * b) * ((a * a) / (b * b) + (b * b) / (a * a) - 3);
   if (v0 == v1)
     {
       expectedTravelTime /= v0;
     }
   else
     {
-      expectedTravelTime *= std::log (v1/v0)/(v1 - v0);
+      expectedTravelTime *= std::log (v1 / v0) / (v1 - v0);
     }
-  double probabilityPaused = expectedPauseTime/(expectedPauseTime + expectedTravelTime);
+  double probabilityPaused = expectedPauseTime / (expectedPauseTime + expectedTravelTime);
   NS_ASSERT (probabilityPaused >= 0 && probabilityPaused <= 1);
 
   double u = m_u_r->GetValue (0, 1);
@@ -163,20 +163,20 @@ SteadyStateRandomWaypointMobilityModel::DoInitializePrivate (void)
       Time pause;
       if (m_minPause != m_maxPause)
         {
-          if (u < (2*m_minPause/(m_minPause + m_maxPause)))
+          if (u < (2 * m_minPause / (m_minPause + m_maxPause)))
             {
-              pause = Seconds (u*(m_minPause + m_maxPause)/2);
+              pause = Seconds (u * (m_minPause + m_maxPause) / 2);
             }
           else
             {
               // there is an error in equation 20 in the Tech. Report MCS-03-04
               // this error is corrected in the TMC 2004 paper and below
-              pause = Seconds (m_maxPause - std::sqrt ((1 - u)*(m_maxPause*m_maxPause - m_minPause*m_minPause)));
+              pause = Seconds (m_maxPause - std::sqrt ((1 - u) * (m_maxPause * m_maxPause - m_minPause * m_minPause)));
             }
         }
       else // if pause is constant
         {
-          pause = Seconds (u*expectedPauseTime);
+          pause = Seconds (u * expectedPauseTime);
         }
       NS_ASSERT (!m_event.IsRunning ());
       m_event = Simulator::Schedule (pause, &SteadyStateRandomWaypointMobilityModel::BeginWalk, this);
@@ -193,13 +193,13 @@ SteadyStateRandomWaypointMobilityModel::DoInitializePrivate (void)
           x2 = m_x2_r->GetValue (0, a);
           y2 = m_y2_r->GetValue (0, b);
           u1 = m_u_r->GetValue (0, 1);
-          r = std::sqrt (((x2 - x1)*(x2 - x1) + (y2 - y1)*(y2 - y1))/(a*a + b*b));
+          r = std::sqrt (((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)) / (a * a + b * b));
           NS_ASSERT (r <= 1);
         }
       double u2 = m_u_r->GetValue (0, 1);
-      m_helper.SetPosition (Vector (m_minX + u2*x1 + (1 - u2)*x2, m_minY + u2*y1 + (1 - u2)*y2, m_z));
+      m_helper.SetPosition (Vector (m_minX + u2 * x1 + (1 - u2) * x2, m_minY + u2 * y1 + (1 - u2) * y2, m_z));
       NS_ASSERT (!m_event.IsRunning ());
-      m_event = Simulator::ScheduleNow (&SteadyStateRandomWaypointMobilityModel::SteadyStateBeginWalk, this, 
+      m_event = Simulator::ScheduleNow (&SteadyStateRandomWaypointMobilityModel::SteadyStateBeginWalk, this,
                                         Vector (m_minX + x2, m_minY + y2, m_z));
     }
   NotifyCourseChange ();
@@ -215,16 +215,16 @@ SteadyStateRandomWaypointMobilityModel::SteadyStateBeginWalk (const Vector &dest
   NS_ASSERT (m_minX <= destination.x && destination.x <= m_maxX);
   NS_ASSERT (m_minY <= destination.y && destination.y <= m_maxY);
   double u = m_u_r->GetValue (0, 1);
-  double speed = std::pow (m_maxSpeed, u)/std::pow (m_minSpeed, u - 1);
+  double speed = std::pow (m_maxSpeed, u) / std::pow (m_minSpeed, u - 1);
   double dx = (destination.x - m_current.x);
   double dy = (destination.y - m_current.y);
   double dz = (destination.z - m_current.z);
-  double k = speed / std::sqrt (dx*dx + dy*dy + dz*dz);
+  double k = speed / std::sqrt (dx * dx + dy * dy + dz * dz);
 
-  m_helper.SetVelocity (Vector (k*dx, k*dy, k*dz));
+  m_helper.SetVelocity (Vector (k * dx, k * dy, k * dz));
   m_helper.Unpause ();
   Time travelDelay = Seconds (CalculateDistance (destination, m_current) / speed);
-  m_event = Simulator::Schedule (travelDelay, 
+  m_event = Simulator::Schedule (travelDelay,
                                  &SteadyStateRandomWaypointMobilityModel::Start, this);
   NotifyCourseChange ();
 }
@@ -241,9 +241,9 @@ SteadyStateRandomWaypointMobilityModel::BeginWalk (void)
   double dx = (destination.x - m_current.x);
   double dy = (destination.y - m_current.y);
   double dz = (destination.z - m_current.z);
-  double k = speed / std::sqrt (dx*dx + dy*dy + dz*dz);
+  double k = speed / std::sqrt (dx * dx + dy * dy + dz * dz);
 
-  m_helper.SetVelocity (Vector (k*dx, k*dy, k*dz));
+  m_helper.SetVelocity (Vector (k * dx, k * dy, k * dz));
   m_helper.Unpause ();
   Time travelDelay = Seconds (CalculateDistance (destination, m_current) / speed);
   m_event = Simulator::Schedule (travelDelay,
@@ -267,7 +267,7 @@ SteadyStateRandomWaypointMobilityModel::DoGetPosition (void) const
   m_helper.Update ();
   return m_helper.GetCurrentPosition ();
 }
-void 
+void
 SteadyStateRandomWaypointMobilityModel::DoSetPosition (const Vector &position)
 {
   if (alreadyStarted)

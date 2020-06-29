@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Nicola Baldo <nbaldo@cttc.es>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/log.h"
@@ -42,7 +42,6 @@ public:
   TxDurationTest ();
   virtual ~TxDurationTest ();
   virtual void DoRun (void);
-
 
 private:
   /**
@@ -79,12 +78,10 @@ private:
 
 TxDurationTest::TxDurationTest ()
   : TestCase ("Wifi TX Duration")
-{
-}
+{}
 
 TxDurationTest::~TxDurationTest ()
-{
-}
+{}
 
 bool
 TxDurationTest::CheckPayloadDuration (uint32_t size, WifiMode payloadMode, uint16_t channelWidth, uint16_t guardInterval, WifiPreamble preamble, Time knownDuration)

@@ -90,21 +90,21 @@ WScalingTestCase::CreateReceiverSocket (Ptr<Node> node)
 
   switch (m_configuration)
     {
-    case DISABLED:
-      socket->SetAttribute ("WindowScaling", BooleanValue (false));
-      break;
+      case DISABLED:
+        socket->SetAttribute ("WindowScaling", BooleanValue (false));
+        break;
 
-    case ENABLED_RECEIVER:
-      socket->SetAttribute ("WindowScaling", BooleanValue (true));
-      break;
+      case ENABLED_RECEIVER:
+        socket->SetAttribute ("WindowScaling", BooleanValue (true));
+        break;
 
-    case ENABLED_SENDER:
-      socket->SetAttribute ("WindowScaling", BooleanValue (false));
-      break;
+      case ENABLED_SENDER:
+        socket->SetAttribute ("WindowScaling", BooleanValue (false));
+        break;
 
-    case ENABLED:
-      socket->SetAttribute ("WindowScaling", BooleanValue (true));
-      break;
+      case ENABLED:
+        socket->SetAttribute ("WindowScaling", BooleanValue (true));
+        break;
     }
 
   return socket;
@@ -117,21 +117,21 @@ WScalingTestCase::CreateSenderSocket (Ptr<Node> node)
 
   switch (m_configuration)
     {
-    case DISABLED:
-      socket->SetAttribute ("WindowScaling", BooleanValue (false));
-      break;
+      case DISABLED:
+        socket->SetAttribute ("WindowScaling", BooleanValue (false));
+        break;
 
-    case ENABLED_RECEIVER:
-      socket->SetAttribute ("WindowScaling", BooleanValue (false));
-      break;
+      case ENABLED_RECEIVER:
+        socket->SetAttribute ("WindowScaling", BooleanValue (false));
+        break;
 
-    case ENABLED_SENDER:
-      socket->SetAttribute ("WindowScaling", BooleanValue (true));
-      break;
+      case ENABLED_SENDER:
+        socket->SetAttribute ("WindowScaling", BooleanValue (true));
+        break;
 
-    case ENABLED:
-      socket->SetAttribute ("WindowScaling", BooleanValue (true));
-      break;
+      case ENABLED:
+        socket->SetAttribute ("WindowScaling", BooleanValue (true));
+        break;
     }
 
   return socket;
@@ -142,7 +142,7 @@ WScalingTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho w
 {
   NS_LOG_INFO (h);
 
-  if (! (h.GetFlags() & TcpHeader::SYN))
+  if (!(h.GetFlags () & TcpHeader::SYN))
     {
       NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::WINSCALE), false,
                              "wscale present in non-SYN packets");

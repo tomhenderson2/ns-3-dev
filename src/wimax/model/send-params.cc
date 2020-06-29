@@ -24,12 +24,10 @@
 namespace ns3 {
 
 SendParams::SendParams (void)
-{
-}
+{}
 
 SendParams::~SendParams (void)
-{
-}
+{}
 
 // -----------------------------------------
 
@@ -39,11 +37,9 @@ OfdmSendParams::OfdmSendParams (Ptr<PacketBurst> burst, uint8_t modulationType,
     m_burst (burst),
     m_modulationType (modulationType),
     m_direction (direction)
-{
-}
+{}
 
 OfdmSendParams::~OfdmSendParams ()
-{
-}
+{}
 
 } // namespace ns3

@@ -40,6 +40,7 @@ class LtePdcp : public Object // SimpleRefCount<LtePdcp>
   friend class LtePdcpSpecificLteRlcSapUser;
   /// allow LtePdcpSpecificLtePdcpSapProvider<LtePdcp> class friend access
   friend class LtePdcpSpecificLtePdcpSapProvider<LtePdcp>;
+
 public:
   LtePdcp ();
   virtual ~LtePdcp ();
@@ -104,16 +105,16 @@ public:
     uint16_t rxSn; ///< RX sequence number
   };
 
-  /** 
-   * 
+  /**
+   *
    * \return the current status of the PDCP
    */
   Status GetStatus ();
 
   /**
    * Set the status of the PDCP
-   * 
-   * \param s 
+   *
+   * \param s
    */
   void SetStatus (Status s);
 
@@ -125,7 +126,7 @@ public:
    *             the sending RLC instance.
    * \param [in] size Packet size.
    */
-  typedef void (* PduTxTracedCallback)
+  typedef void (*PduTxTracedCallback)
     (uint16_t rnti, uint8_t lcid, uint32_t size);
 
   /**
@@ -137,9 +138,9 @@ public:
    * \param [in] size Packet size.
    * \param [in] delay Delay since packet sent, in ns..
    */
-  typedef void (* PduRxTracedCallback)
+  typedef void (*PduRxTracedCallback)
     (const uint16_t rnti, const uint8_t lcid,
-     const uint32_t size, const uint64_t delay);
+    const uint32_t size, const uint64_t delay);
 
 protected:
   /**
@@ -159,7 +160,7 @@ protected:
    */
   virtual void DoReceivePdu (Ptr<Packet> p);
 
-  LteRlcSapUser* m_rlcSapUser; ///< RLC SAP user 
+  LteRlcSapUser* m_rlcSapUser; ///< RLC SAP user
   LteRlcSapProvider* m_rlcSapProvider; ///< RLC SAP provider
 
   uint16_t m_rnti; ///< RNTI
@@ -172,7 +173,7 @@ protected:
   TracedCallback<uint16_t, uint8_t, uint32_t> m_txPdu;
   /**
    * Used to inform of a PDU reception from the RLC SAP user.
-   * The parameters are RNTI, LCID, bytes delivered and delivery delay in nanoseconds. 
+   * The parameters are RNTI, LCID, bytes delivered and delivery delay in nanoseconds.
    */
   TracedCallback<uint16_t, uint8_t, uint32_t, uint64_t> m_rxPdu;
 

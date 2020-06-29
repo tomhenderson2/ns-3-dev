@@ -28,7 +28,7 @@
 #include <map>
 
 namespace ns3 {
-  class LteUeCcmRrcSapProvider;
+class LteUeCcmRrcSapProvider;
 
 /**
  * \brief Component carrier manager implementation which simply does nothing.
@@ -59,7 +59,7 @@ public:
   /// let the forwarder class access the protected and private members
   friend class MemberLteUeCcmRrcSapProvider<SimpleUeComponentCarrierManager>;
   //friend class MemberLteUeCcmRrcSapUser<SimpleUeComponentCarrierManager>;
-  
+
   /// allow SimpleUeCcmMacSapProvider class friend access
   friend class SimpleUeCcmMacSapProvider;
   /// allow SimpleUeCcmMacSapUser class friend access
@@ -131,10 +131,10 @@ protected:
    *
    */
   void DoReset ();
-  
+
 protected:
-  
-  LteMacSapUser* m_ccmMacSapUser;//!< Interface to the UE RLC instance.
+
+  LteMacSapUser* m_ccmMacSapUser; //!< Interface to the UE RLC instance.
   LteMacSapProvider* m_ccmMacSapProvider; //!< Receive API calls from the UE RLC instance
 
 }; // end of class SimpleUeComponentCarrierManager

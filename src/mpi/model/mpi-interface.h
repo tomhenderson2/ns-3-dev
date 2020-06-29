@@ -37,7 +37,7 @@ class ParallelCommunicationInterface;
  * \ingroup mpi
  *
  * \brief Singleton used to interface to the communications infrastructure
- * when running NS3 in parallel.  
+ * when running NS3 in parallel.
  *
  * Delegates the implementation to the specific parallel
  * infrastructure being used.  Implementation is defined in the
@@ -94,6 +94,7 @@ public:
    * Serialize and send a packet to the specified node and net device
    */
   static void SendPacket (Ptr<Packet> p, const Time &rxTime, uint32_t node, uint32_t dev);
+
 private:
 
   /**

@@ -41,12 +41,10 @@ DsdvHeader::DsdvHeader (Ipv4Address dst, uint32_t hopCount, uint32_t dstSeqNo)
   : m_dst (dst),
     m_hopCount (hopCount),
     m_dstSeqNo (dstSeqNo)
-{
-}
+{}
 
 DsdvHeader::~DsdvHeader ()
-{
-}
+{}
 
 TypeId
 DsdvHeader::GetTypeId (void)

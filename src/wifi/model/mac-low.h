@@ -63,7 +63,7 @@ public:
   /**
    * typedef for a callback for MacLowRx
    */
-  typedef Callback<void, Ptr<WifiMacQueueItem>> MacLowRxCallback;
+  typedef Callback<void, Ptr<WifiMacQueueItem> > MacLowRxCallback;
 
   MacLow ();
   virtual ~MacLow ();
@@ -263,7 +263,7 @@ public:
    * This callback typically forwards incoming packets to
    * an instance of ns3::MacRxMiddle.
    */
-  void SetRxCallback (Callback<void, Ptr<WifiMacQueueItem>> callback);
+  void SetRxCallback (Callback<void, Ptr<WifiMacQueueItem> > callback);
   /**
    * \param channelAccessManager pointer to ChannelAccessManager in order to listen to NAV events
    *        for every incoming and outgoing packet.
@@ -341,7 +341,7 @@ public:
    * and for the Ack frame (if any).
    */
   Time CalculateOverheadTxTime (Ptr<const WifiMacQueueItem> item,
-                               const MacLowTransmissionParameters& params) const;
+                                const MacLowTransmissionParameters& params) const;
 
   /**
    * \param mpdu packet to send
@@ -508,7 +508,6 @@ public:
    * \param aggr pointer to the MPDU aggregator.
    */
   void SetMpduAggregator (const Ptr<MpduAggregator> aggr);
-
 
 private:
   /**
@@ -958,10 +957,10 @@ private:
   /*
    * BlockAck data structures.
    */
-  typedef std::list<Ptr<WifiMacQueueItem>>::iterator BufferedPacketI; //!< buffered packet iterator typedef
+  typedef std::list<Ptr<WifiMacQueueItem> >::iterator BufferedPacketI; //!< buffered packet iterator typedef
 
   typedef std::pair<Mac48Address, uint8_t> AgreementKey; //!< agreement key typedef
-  typedef std::pair<BlockAckAgreement, std::list<Ptr<WifiMacQueueItem>> > AgreementValue; //!< agreement value typedef
+  typedef std::pair<BlockAckAgreement, std::list<Ptr<WifiMacQueueItem> > > AgreementValue; //!< agreement value typedef
 
   typedef std::map<AgreementKey, AgreementValue> Agreements; //!< agreements
   typedef std::map<AgreementKey, AgreementValue>::iterator AgreementsI; //!< agreements iterator

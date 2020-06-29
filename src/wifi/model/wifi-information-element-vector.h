@@ -59,7 +59,7 @@ public:
    */
   virtual uint32_t Deserialize (Buffer::Iterator start);
   /**
-   * Deserialize a number of WifiInformationElements 
+   * Deserialize a number of WifiInformationElements
    *
    * The size of this Header should equal start.GetDistanceFrom (end).
    *
@@ -114,7 +114,6 @@ public:
    *         false otherwise
    */
   virtual bool operator== (const WifiInformationElementVector & a) const;
-
 
 protected:
   /**

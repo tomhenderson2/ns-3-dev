@@ -100,7 +100,7 @@ public:
 
   /**
    * The states of the UE RRC entity
-   * 
+   *
    */
   enum State
   {
@@ -135,9 +135,11 @@ public:
 
 
   // inherited from Object
+
 private:
   virtual void DoInitialize (void);
   virtual void DoDispose (void);
+
 public:
   /**
    * \brief Get the type ID.
@@ -177,26 +179,26 @@ public:
 
   /**
    * set the CMAC SAP this RRC should interact with
-   * \brief This function is overloaded to maintain backward compatibility 
+   * \brief This function is overloaded to maintain backward compatibility
    * \param s the CMAC SAP Provider to be used by this RRC
    */
   void SetLteUeCmacSapProvider (LteUeCmacSapProvider * s);
   /**
    * set the CMAC SAP this RRC should interact with
-   * \brief This function is overloaded to maintain backward compatibility 
+   * \brief This function is overloaded to maintain backward compatibility
    * \param s the CMAC SAP Provider to be used by this RRC
    * \param index the index
    */
   void SetLteUeCmacSapProvider (LteUeCmacSapProvider * s, uint8_t index);
 
   /**
-   * \brief This function is overloaded to maintain backward compatibility 
+   * \brief This function is overloaded to maintain backward compatibility
    * \return s the CMAC SAP User interface offered to the MAC by this RRC
    */
   LteUeCmacSapUser* GetLteUeCmacSapUser ();
   /**
    * \brief This function is overloaded to maintain backward compatibility
-   * \param index the index  
+   * \param index the index
    * \return s the CMAC SAP User interface offered to the MAC by this RRC
    */
   LteUeCmacSapUser* GetLteUeCmacSapUser (uint8_t index);
@@ -225,16 +227,16 @@ public:
    */
   void SetLteMacSapProvider (LteMacSapProvider* s);
 
-  /** 
+  /**
    * Set the AS SAP user to interact with the NAS entity
-   * 
+   *
    * \param s the AS SAP user
    */
   void SetAsSapUser (LteAsSapUser* s);
 
-  /** 
-   * 
-   * 
+  /**
+   *
+   *
    * \return the AS SAP provider exported by this RRC
    */
   LteAsSapProvider* GetAsSapProvider ();
@@ -253,8 +255,8 @@ public:
    */
   LteUeCcmRrcSapUser* GetLteCcmRrcSapUser ();
 
-  /** 
-   * 
+  /**
+   *
    * \param imsi the unique UE identifier
    */
   void SetImsi (uint64_t imsi);
@@ -284,12 +286,12 @@ public:
    */
   uint16_t GetCellId () const;
 
-  /** 
+  /**
    * \return the uplink bandwidth in RBs
    */
   uint8_t GetUlBandwidth () const;
 
-  /** 
+  /**
    * \return the downlink bandwidth in RBs
    */
   uint8_t GetDlBandwidth () const;
@@ -299,7 +301,7 @@ public:
    */
   uint32_t GetDlEarfcn () const;
 
-  /** 
+  /**
    * \return the uplink carrier frequency (EARFCN)
    */
   uint32_t GetUlEarfcn () const;
@@ -317,9 +319,9 @@ public:
    */
   uint16_t GetPreviousCellId () const;
 
-  /** 
-   * 
-   * 
+  /**
+   *
+   *
    * \param val true if RLC SM is to be used, false if RLC UM/AM are to be used
    */
   void SetUseRlcSm (bool val);
@@ -330,7 +332,7 @@ public:
    * \param [in] imsi
    * \param [in] cellId
    */
-  typedef void (* CellSelectionTracedCallback)
+  typedef void (*CellSelectionTracedCallback)
     (uint64_t imsi, uint16_t cellId);
 
   /**
@@ -340,7 +342,7 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (* ImsiCidRntiTracedCallback)
+  typedef void (*ImsiCidRntiTracedCallback)
     (uint64_t imsi, uint16_t cellId, uint16_t rnti);
 
   /**
@@ -352,7 +354,7 @@ public:
    * \param [in] rnti
    * \param [in] otherCid
    */
-  typedef void (* MibSibHandoverTracedCallback)
+  typedef void (*MibSibHandoverTracedCallback)
     (uint64_t imsi, uint16_t cellId, uint16_t rnti, uint16_t otherCid);
 
   /**
@@ -364,9 +366,9 @@ public:
    * \param [in] oldState
    * \param [in] newState
    */
-  typedef void (* StateTracedCallback)
+  typedef void (*StateTracedCallback)
     (uint64_t imsi, uint16_t cellId, uint16_t rnti,
-     State oldState, State newState);
+    State oldState, State newState);
 
   /**
     * TracedCallback signature for secondary carrier configuration events.
@@ -374,7 +376,7 @@ public:
     * \param [in] Pointer to UE RRC
     * \param [in] List of LteRrcSap::SCellToAddMod
     */
-  typedef void (* SCarrierConfiguredTracedCallback)
+  typedef void (*SCarrierConfiguredTracedCallback)
     (Ptr<LteUeRrc>, std::list<LteRrcSap::SCellToAddMod>);
 
   /**
@@ -388,7 +390,7 @@ public:
    * \param [in] count
    */
   typedef void (*PhySyncDetectionTracedCallback)
-      (uint64_t imsi, uint16_t rnti, uint16_t cellId, std::string type, uint16_t count);
+    (uint64_t imsi, uint16_t rnti, uint16_t cellId, std::string type, uint16_t count);
 
   /**
    * TracedCallback signature for imsi, cellId, rnti and counter for
@@ -399,9 +401,8 @@ public:
    * \param [in] rnti
    * \param [in] count
    */
-  typedef void (* ImsiCidRntiCountTracedCallback)
-  (uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t count);
-
+  typedef void (*ImsiCidRntiCountTracedCallback)
+    (uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t count);
 
 private:
 
@@ -425,7 +426,7 @@ private:
   void DoNotifyRandomAccessSuccessful ();
   /// Notify random access failed function
   void DoNotifyRandomAccessFailed ();
- 
+
   // LTE AS SAP methods
   /**
    * Set CSG white list function
@@ -531,7 +532,7 @@ private:
    */
   void DoSetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
 
- 
+
   // INTERNAL METHODS
 
   /**
@@ -654,7 +655,7 @@ private:
    *
    * As for SaveUeMeasurements, this function aims to store the latest measurements
    * related to the secondary component carriers.
-   * in the current implementation it saves only measurements related on the serving 
+   * in the current implementation it saves only measurements related on the serving
    * secondary carriers while, measurements related to the Neighbor Cell are filtered
    */
 
@@ -1090,7 +1091,7 @@ private:
 
   /**
    * \brief Internal storage of the latest measurement results from all detected
-   *        detected Secondary carrier component, indexed by the carrier component ID 
+   *        detected Secondary carrier component, indexed by the carrier component ID
    *        where the measurement was taken from.
    *
    * Each *measurement result* comprises of RSRP (in dBm) and RSRQ (in dB).
@@ -1337,7 +1338,7 @@ private:
   void ResetRlfParams ();
 
 public:
-  /** 
+  /**
    * The number of component carriers.
    */
   uint16_t m_numberOfComponentCarriers;

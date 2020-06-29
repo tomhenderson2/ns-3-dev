@@ -59,7 +59,7 @@ public:
 
   /**
    * Set the contention window size.
-   *   
+   *
    * \param cw Contention window size.
    */
   virtual void SetCw (uint32_t cw);
@@ -103,12 +103,13 @@ public:
    * \param [in] packet The Packet being received.
    * \param [in] proto The protocol number.
    */
-  typedef void (* QueueTracedCallback)
+  typedef void (*QueueTracedCallback)
     (Ptr<const Packet> packet, uint16_t proto);
 
 private:
   /** Enum defining possible Phy states. */
-  typedef enum {
+  typedef enum
+  {
     IDLE,     //!< Idle state.
     CCABUSY,  //!< Channel busy.
     RUNNING,  //!< Delay timer running.

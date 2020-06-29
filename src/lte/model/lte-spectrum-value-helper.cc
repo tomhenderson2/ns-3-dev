@@ -52,7 +52,7 @@ NS_LOG_COMPONENT_DEFINE ("LteSpectrumValueHelper");
 /**
  * Table 5.7.3-1 "E-UTRA channel numbers" from 3GPP TS 36.101
  * The table was converted to C syntax doing a cut & paste from TS 36.101 and running the following filter:
- * awk '{if ((NR % 7) == 1) printf("{"); printf ("%s",$0); if ((NR % 7) == 0) printf("},\n"); else printf(", ");}' | sed 's/ – /, /g'
+ * awk '{if ((NR % 7) == 1) printf("{"); printf ("%s",$0); if ((NR % 7) == 0) printf("},\n"); else printf(", ");}' | sed 's/  /, /g'
  */
 static const struct EutraChannelNumbers
 {
@@ -98,7 +98,7 @@ static const struct EutraChannelNumbers
 /// number of EUTRA bands
 #define NUM_EUTRA_BANDS (sizeof (g_eutraChannelNumbers) / sizeof (EutraChannelNumbers))
 
-double 
+double
 LteSpectrumValueHelper::GetCarrierFrequency (uint32_t earfcn)
 {
   NS_LOG_FUNCTION (earfcn);
@@ -107,7 +107,7 @@ LteSpectrumValueHelper::GetCarrierFrequency (uint32_t earfcn)
       // FDD downlink
       return GetDownlinkCarrierFrequency (earfcn);
     }
-  else 
+  else
     {
       // either FDD uplink or TDD (for which uplink & downlink have same frequency)
       return GetUplinkCarrierFrequency (earfcn);
@@ -120,8 +120,8 @@ LteSpectrumValueHelper::GetDownlinkCarrierBand (uint32_t nDl)
   NS_LOG_FUNCTION (nDl);
   for (uint16_t i = 0; i < NUM_EUTRA_BANDS; ++i)
     {
-      if (g_eutraChannelNumbers[i].rangeNdl1 <= nDl &&
-          g_eutraChannelNumbers[i].rangeNdl2 >= nDl)
+      if (g_eutraChannelNumbers[i].rangeNdl1 <= nDl
+          && g_eutraChannelNumbers[i].rangeNdl2 >= nDl)
         {
           NS_LOG_LOGIC ("entry " << i << " fDlLow=" << g_eutraChannelNumbers[i].fDlLow);
           return i;
@@ -137,8 +137,8 @@ LteSpectrumValueHelper::GetUplinkCarrierBand (uint32_t nUl)
   NS_LOG_FUNCTION (nUl);
   for (uint16_t i = 0; i < NUM_EUTRA_BANDS; ++i)
     {
-      if (g_eutraChannelNumbers[i].rangeNul1 <= nUl &&
-          g_eutraChannelNumbers[i].rangeNul2 >= nUl)
+      if (g_eutraChannelNumbers[i].rangeNul1 <= nUl
+          && g_eutraChannelNumbers[i].rangeNul2 >= nUl)
         {
           NS_LOG_LOGIC ("entry " << i << " fUlLow=" << g_eutraChannelNumbers[i].fUlLow);
           return i;
@@ -172,26 +172,26 @@ LteSpectrumValueHelper::GetUplinkCarrierFrequency (uint32_t nUl)
   return 1.0e6 * (g_eutraChannelNumbers[i].fUlLow + 0.1 * (nUl - g_eutraChannelNumbers[i].nOffsUl));
 }
 
-double 
+double
 LteSpectrumValueHelper::GetChannelBandwidth (uint16_t transmissionBandwidth)
 {
   NS_LOG_FUNCTION (transmissionBandwidth);
   switch (transmissionBandwidth)
-    { 
-    case 6:
-      return 1.4e6;
-    case 15:
-      return 3.0e6;
-    case 25:
-      return 5.0e6;
-    case 50:
-      return 10.0e6;
-    case 75:
-      return 15.0e6;
-    case 100:
-      return 20.0e6;
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " << transmissionBandwidth);
+    {
+      case 6:
+        return 1.4e6;
+      case 15:
+        return 3.0e6;
+      case 25:
+        return 5.0e6;
+      case 50:
+        return 10.0e6;
+      case 75:
+        return 15.0e6;
+      case 100:
+        return 20.0e6;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " << transmissionBandwidth);
     }
 }
 
@@ -213,10 +213,9 @@ struct LteSpectrumModelId
 };
 
 LteSpectrumModelId::LteSpectrumModelId (uint32_t f, uint8_t b)
-  : earfcn (f), 
+  : earfcn (f),
     bandwidth (b)
-{
-}
+{}
 
 /**
  * Constructor
@@ -230,7 +229,7 @@ operator < (const LteSpectrumModelId& a, const LteSpectrumModelId& b)
 {
   return ( (a.earfcn < b.earfcn) || ( (a.earfcn == b.earfcn) && (a.bandwidth < b.bandwidth) ) );
 }
- 
+
 
 static std::map<LteSpectrumModelId, Ptr<SpectrumModel> > g_lteSpectrumModelMap; ///< LTE spectrum model map
 
@@ -255,7 +254,7 @@ LteSpectrumValueHelper::GetSpectrumModel (uint32_t earfcn, uint16_t txBandwidthC
       Bands rbs;
       for (uint8_t numrb = 0; numrb < txBandwidthConfiguration; ++numrb)
         {
-          BandInfo rb; 
+          BandInfo rb;
           rb.fl = f;
           f += 90e3;
           rb.fc = f;
@@ -270,7 +269,7 @@ LteSpectrumValueHelper::GetSpectrumModel (uint32_t earfcn, uint16_t txBandwidthC
   return ret;
 }
 
-Ptr<SpectrumValue> 
+Ptr<SpectrumValue>
 LteSpectrumValueHelper::CreateTxPowerSpectralDensity (uint32_t earfcn, uint16_t txBandwidthConfiguration, double powerTx, std::vector <int> activeRbs)
 {
   NS_LOG_FUNCTION (earfcn << txBandwidthConfiguration << powerTx << activeRbs);
@@ -343,7 +342,7 @@ LteSpectrumValueHelper::CreateUlTxPowerSpectralDensity (uint16_t earfcn, uint16_
   // powerTx is expressed in dBm. We must convert it into natural unit.
   double powerTxW = std::pow (10., (powerTx - 30) / 10);
 
-  double txPowerDensity = (powerTxW / (activeRbs.size() * 180000));
+  double txPowerDensity = (powerTxW / (activeRbs.size () * 180000));
 
   for (std::vector <int>::iterator it = activeRbs.begin (); it != activeRbs.end (); it++)
     {

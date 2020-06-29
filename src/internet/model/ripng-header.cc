@@ -29,9 +29,11 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (RipNgRte);
 
 RipNgRte::RipNgRte ()
-  : m_prefix ("::"), m_tag (0), m_prefixLen (0), m_metric (16)
-{
-}
+  : m_prefix ("::"),
+    m_tag (0),
+    m_prefixLen (0),
+    m_metric (16)
+{}
 
 TypeId RipNgRte::GetTypeId (void)
 {
@@ -137,8 +139,7 @@ NS_OBJECT_ENSURE_REGISTERED (RipNgHeader);
 
 RipNgHeader::RipNgHeader ()
   : m_command (0)
-{
-}
+{}
 
 TypeId RipNgHeader::GetTypeId (void)
 {
@@ -158,7 +159,7 @@ void RipNgHeader::Print (std::ostream & os) const
 {
   os << "command " << int(m_command);
   for (std::list<RipNgRte>::const_iterator iter = m_rteList.begin ();
-      iter != m_rteList.end (); iter ++)
+       iter != m_rteList.end (); iter++)
     {
       os << " | ";
       iter->Print (os);
@@ -180,10 +181,10 @@ void RipNgHeader::Serialize (Buffer::Iterator start) const
   i.WriteU16 (0);
 
   for (std::list<RipNgRte>::const_iterator iter = m_rteList.begin ();
-      iter != m_rteList.end (); iter ++)
+       iter != m_rteList.end (); iter++)
     {
       iter->Serialize (i);
-      i.Next(iter->GetSerializedSize ());
+      i.Next (iter->GetSerializedSize ());
     }
 }
 
@@ -214,8 +215,8 @@ uint32_t RipNgHeader::Deserialize (Buffer::Iterator start)
       return 0;
     }
 
-  uint8_t rteNumber = i.GetRemainingSize ()/20;
-  for (uint8_t n=0; n<rteNumber; n++)
+  uint8_t rteNumber = i.GetRemainingSize () / 20;
+  for (uint8_t n = 0; n < rteNumber; n++)
     {
       RipNgRte rte;
       i.Next (rte.Deserialize (i));

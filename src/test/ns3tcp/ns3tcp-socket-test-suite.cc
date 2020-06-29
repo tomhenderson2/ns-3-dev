@@ -64,10 +64,9 @@ private:
 Ns3TcpSocketTestCase1::Ns3TcpSocketTestCase1 ()
   : TestCase ("Check that ns-3 TCP successfully transfers an application data write of various sizes (point-to-point)"),
     m_writeResults (false)
-{
-}
+{}
 
-void 
+void
 Ns3TcpSocketTestCase1::SinkRx (std::string path, Ptr<const Packet> p, const Address &address)
 {
   m_responses.Add (p->GetSize ());
@@ -82,7 +81,7 @@ Ns3TcpSocketTestCase1::DoRun (void)
   double simStopTime = 60;  // sec
   Time sinkStopTimeObj = Seconds (sinkStopTime);
   Time writerStopTimeObj = Seconds (writerStopTime);
-  Time simStopTimeObj= Seconds (simStopTime);
+  Time simStopTimeObj = Seconds (simStopTime);
 
   Ptr<Node> n0 = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();
@@ -169,10 +168,9 @@ private:
 Ns3TcpSocketTestCase2::Ns3TcpSocketTestCase2 ()
   : TestCase ("Check to see that ns-3 TCP successfully transfers an application data write of various sizes (CSMA)"),
     m_writeResults (false)
-{
-}
+{}
 
-void 
+void
 Ns3TcpSocketTestCase2::SinkRx (std::string path, Ptr<const Packet> p, const Address &address)
 {
   m_responses.Add (p->GetSize ());
@@ -187,7 +185,7 @@ Ns3TcpSocketTestCase2::DoRun (void)
   double simStopTime = 60;  // sec
   Time sinkStopTimeObj = Seconds (sinkStopTime);
   Time writerStopTimeObj = Seconds (writerStopTime);
-  Time simStopTimeObj= Seconds (simStopTime);
+  Time simStopTimeObj = Seconds (simStopTime);
 
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (1000));
 

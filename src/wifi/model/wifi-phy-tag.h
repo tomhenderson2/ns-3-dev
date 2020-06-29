@@ -76,7 +76,6 @@ public:
   void Deserialize (TagBuffer i);
   void Print (std::ostream &os) const;
 
-
 private:
   WifiPreamble m_preamble;          ///< preamble type
   WifiModulationClass m_modulation; ///< modulation used for transmission

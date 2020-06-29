@@ -37,6 +37,7 @@ class Bug780Test : public TestCase
 public:
   Bug780Test ();
   ~Bug780Test ();
+
 private:
   /// Total simulation time
   const Time m_time;

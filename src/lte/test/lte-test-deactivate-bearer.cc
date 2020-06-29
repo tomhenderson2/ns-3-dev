@@ -118,12 +118,10 @@ LenaDeactivateBearerTestCase::LenaDeactivateBearerTestCase (std::vector<uint16_t
     m_interval (interval),
     m_estThrPssDl (estThrPssDl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaDeactivateBearerTestCase::~LenaDeactivateBearerTestCase ()
-{
-}
+{}
 
 void
 LenaDeactivateBearerTestCase::DoRun (void)

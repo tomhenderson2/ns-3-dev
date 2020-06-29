@@ -154,7 +154,7 @@ private:
   /**
    * \brief Response callback for L2 routing protocol. This will be executed when routing information is ready.
    *
-   * \param success     True is route found. 
+   * \param success     True is route found.
    * \param packet      Packet to send
    * \param src         Source MAC address
    * \param dst         Destination MAC address

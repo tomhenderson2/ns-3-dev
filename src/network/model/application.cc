@@ -35,12 +35,12 @@ NS_OBJECT_ENSURE_REGISTERED (Application);
 
 // Application Methods
 
-TypeId 
+TypeId
 Application::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Application")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddAttribute ("StartTime", "Time at which the application will start",
                    TimeValue (Seconds (0.0)),
                    MakeTimeAccessor (&Application::m_startTime),
@@ -54,13 +54,13 @@ Application::GetTypeId (void)
 }
 
 // \brief Application Constructor
-Application::Application()
+Application::Application ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 // \brief Application Destructor
-Application::~Application()
+Application::~Application ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -107,7 +107,7 @@ Ptr<Node> Application::GetNode () const
   return m_node;
 }
 
-void 
+void
 Application::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this);

@@ -32,8 +32,7 @@ const uint16_t LrWpanMacTrailer::LR_WPAN_MAC_FCS_LENGTH = 2;
 LrWpanMacTrailer::LrWpanMacTrailer (void)
   : m_fcs (0),
     m_calcFcs (false)
-{
-}
+{}
 
 TypeId
 LrWpanMacTrailer::GetTypeId (void)

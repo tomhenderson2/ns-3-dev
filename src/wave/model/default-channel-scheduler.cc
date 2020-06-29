@@ -40,11 +40,9 @@ public:
    */
   CoordinationListener (DefaultChannelScheduler * scheduler)
     : m_scheduler (scheduler)
-  {
-  }
+  {}
   virtual ~CoordinationListener ()
-  {
-  }
+  {}
   virtual void NotifyCchSlotStart (Time duration)
   {
     m_scheduler->NotifyCchSlotStart (duration);
@@ -57,6 +55,7 @@ public:
   {
     m_scheduler->NotifyGuardSlotStart (duration, cchi);
   }
+
 private:
   DefaultChannelScheduler * m_scheduler; ///< the scheduler
 };
@@ -339,11 +338,11 @@ DefaultChannelScheduler::AssignDefaultCchAccess (void)
     }
   // CCH MAC is to attach single-PHY device and wake up for transmission.
   Ptr<OcbWifiMac> cchMacEntity = m_device->GetMac (CCH);
-  if (Now ().GetMilliSeconds() != 0)
+  if (Now ().GetMilliSeconds () != 0)
     {
-	  m_phy->SetChannelNumber (CCH);
-	  Time switchTime = m_phy->GetChannelSwitchDelay ();
-	  cchMacEntity->MakeVirtualBusy (switchTime);
+      m_phy->SetChannelNumber (CCH);
+      Time switchTime = m_phy->GetChannelSwitchDelay ();
+      cchMacEntity->MakeVirtualBusy (switchTime);
     }
   cchMacEntity->SetWifiPhy (m_phy);
   cchMacEntity->Resume ();

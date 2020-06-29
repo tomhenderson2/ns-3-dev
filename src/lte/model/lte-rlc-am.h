@@ -58,9 +58,9 @@ public:
    * \param txOpParams the LteMacSapUser::TxOpportunityParameters
    */
   virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
-    /**
-   * Notify HARQ delivery failure
-   */
+  /**
+ * Notify HARQ delivery failure
+ */
   virtual void DoNotifyHarqDeliveryFailure ();
   virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
 
@@ -71,37 +71,37 @@ private:
    * in which case this method does nothing.
    */
   void ExpireReorderingTimer (void);
-  /// Expire poll retransmitter 
+  /// Expire poll retransmitter
   void ExpirePollRetransmitTimer (void);
   /// Expire RBS timer
   void ExpireRbsTimer (void);
 
-  /** 
+  /**
    * method called when the T_status_prohibit timer expires
-   * 
+   *
    */
   void ExpireStatusProhibitTimer (void);
 
-  /** 
+  /**
    * method called when the T_status_prohibit timer expires
-   * 
+   *
    * \param seqNumber SequenceNumber10
    * \returns true is inside receivign window
    */
   bool IsInsideReceivingWindow (SequenceNumber10 seqNumber);
-// 
+//
 //   void ReassembleOutsideWindow (void);
 //   void ReassembleSnLessThan (uint16_t seqNumber);
-// 
+//
 
-  /** 
+  /**
    * Reassemble and deliver
-   * 
+   *
    * \param packet the packet
    */
   void ReassembleAndDeliver (Ptr<Packet> packet);
 
-  /** 
+  /**
    * Report buffer status
    */
   void DoReportBufferStatus ();
@@ -117,9 +117,9 @@ private:
      * \param pdu the PDU
      * \param time the arrival time
      */
-    TxPdu (const Ptr<Packet> &pdu, const Time &time) :
-      m_pdu (pdu),
-      m_waitingSince (time)
+    TxPdu (const Ptr<Packet> &pdu, const Time &time)
+      : m_pdu (pdu),
+        m_waitingSince (time)
     { }
 
     TxPdu () = delete;
@@ -138,35 +138,35 @@ private:
     Time        m_waitingSince; ///!< Layer arrival time
   };
 
-  std::vector <RetxPdu> m_txedBuffer;  ///< Buffer for transmitted and retransmitted PDUs 
-                                       ///< that have not been acked but are not considered 
-                                       ///< for retransmission 
+  std::vector <RetxPdu> m_txedBuffer;  ///< Buffer for transmitted and retransmitted PDUs
+                                       ///< that have not been acked but are not considered
+                                       ///< for retransmission
   std::vector <RetxPdu> m_retxBuffer;  ///< Buffer for PDUs considered for retransmission
 
-    uint32_t m_txonBufferSize; ///< transmit on buffer size
-    uint32_t m_retxBufferSize; ///< retransmit buffer size
-    uint32_t m_txedBufferSize; ///< transmit ed buffer size
+  uint32_t m_txonBufferSize;   ///< transmit on buffer size
+  uint32_t m_retxBufferSize;   ///< retransmit buffer size
+  uint32_t m_txedBufferSize;   ///< transmit ed buffer size
 
-    bool     m_statusPduRequested; ///< status PDU requested
-    uint32_t m_statusPduBufferSize; ///< status PDU buffer size
+  bool     m_statusPduRequested;   ///< status PDU requested
+  uint32_t m_statusPduBufferSize;   ///< status PDU buffer size
 
-    /// PduBuffer structure
-    struct PduBuffer
-    {
-      SequenceNumber10  m_seqNumber; ///< sequence number
-      std::list < Ptr<Packet> >  m_byteSegments; ///< byte segments
+  /// PduBuffer structure
+  struct PduBuffer
+  {
+    SequenceNumber10  m_seqNumber;   ///< sequence number
+    std::list < Ptr<Packet> >  m_byteSegments;   ///< byte segments
 
-      bool      m_pduComplete; ///< PDU complete?
-    };
+    bool      m_pduComplete;   ///< PDU complete?
+  };
 
-    std::map <uint16_t, PduBuffer > m_rxonBuffer; ///< Reception buffer
+  std::map <uint16_t, PduBuffer > m_rxonBuffer;   ///< Reception buffer
 
-    Ptr<Packet> m_controlPduBuffer;               ///< Control PDU buffer (just one PDU)
+  Ptr<Packet> m_controlPduBuffer;                 ///< Control PDU buffer (just one PDU)
 
-    // SDU reassembly
+  // SDU reassembly
 //   std::vector < Ptr<Packet> > m_reasBuffer;     // Reassembling buffer
-// 
-    std::list < Ptr<Packet> > m_sdusBuffer;       ///< List of SDUs in a packet (PDU)
+//
+  std::list < Ptr<Packet> > m_sdusBuffer;         ///< List of SDUs in a packet (PDU)
 
   /**
    * State variables. See section 7.1 in TS 36.322
@@ -213,16 +213,19 @@ private:
   uint16_t m_maxRetxThreshold;  ///< \todo How these parameters are configured???
   uint16_t m_pollPdu; ///< poll PDU
   uint16_t m_pollByte; ///< poll byte
-  
-  bool m_txOpportunityForRetxAlwaysBigEnough; ///< transmit opportunity for retransmit? 
+
+  bool m_txOpportunityForRetxAlwaysBigEnough; ///< transmit opportunity for retransmit?
   bool m_pollRetransmitTimerJustExpired; ///< poll retransmit timer just expired?
 
   /**
    * SDU Reassembling state
    */
-  typedef enum { NONE            = 0,
-                 WAITING_S0_FULL = 1,
-                 WAITING_SI_SF   = 2 } ReassemblingState_t;
+  typedef enum
+  {
+    NONE            = 0,
+    WAITING_S0_FULL = 1,
+    WAITING_SI_SF   = 2
+  } ReassemblingState_t;
   ReassemblingState_t m_reassemblingState; ///< reassembling state
   Ptr<Packet> m_keepS0; ///< keep S0
 

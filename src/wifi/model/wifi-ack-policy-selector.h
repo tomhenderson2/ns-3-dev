@@ -42,7 +42,7 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-  virtual ~WifiAckPolicySelector();
+  virtual ~WifiAckPolicySelector ();
 
   virtual void DoDispose (void);
 

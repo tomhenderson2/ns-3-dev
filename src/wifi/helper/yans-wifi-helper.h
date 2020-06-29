@@ -140,7 +140,6 @@ public:
   */
   int64_t AssignStreams (Ptr<YansWifiChannel> c, int64_t stream);
 
-
 private:
   std::vector<ObjectFactory> m_propagationLoss; ///< vector of propagation loss models
   ObjectFactory m_propagationDelay; ///< propagation delay model

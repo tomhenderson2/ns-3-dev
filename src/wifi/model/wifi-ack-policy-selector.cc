@@ -33,7 +33,7 @@ WifiAckPolicySelector::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WifiAckPolicySelector")
     .SetParent<Object> ()
-    .SetGroupName("Wifi")
+    .SetGroupName ("Wifi")
   ;
   return tid;
 }

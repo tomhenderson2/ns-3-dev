@@ -128,7 +128,7 @@ public:
   void SetVerbose (bool verbose);
 
 private:
-  
+
   /**
    * Start the elapsed wallclock timestamp and print the start time.
    * This is triggered by the constructor.

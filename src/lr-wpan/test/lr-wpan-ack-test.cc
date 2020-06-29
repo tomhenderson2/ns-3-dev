@@ -273,8 +273,8 @@ LrWpanAckTestCase::DoRun (void)
   m_replyArrivalTime = Seconds (0);
 
   // Adding exteneded addresses.
-  dev0->GetMac()->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:01"));
-  dev1->GetMac()->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:02"));
+  dev0->GetMac ()->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:01"));
+  dev1->GetMac ()->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:02"));
 
   // Changing callbacks for those with exteneded addressing.
   cb0 = MakeBoundCallback (&LrWpanAckTestCase::ExtendedAddressingDataConfirm, this, dev0);

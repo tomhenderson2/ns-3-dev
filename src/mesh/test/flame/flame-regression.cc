@@ -45,8 +45,7 @@ FlameRegressionTest::FlameRegressionTest () : TestCase ("FLAME regression test")
                                               m_nodes (0),
                                               m_time (Seconds (10)),
                                               m_sentPktsCounter (0)
-{
-}
+{}
 
 FlameRegressionTest::~FlameRegressionTest ()
 {
@@ -95,7 +94,7 @@ FlameRegressionTest::CreateDevices ()
   // 1. setup WiFi
   YansWifiPhyHelper wifiPhy = YansWifiPhyHelper::Default ();
   // This test suite output was originally based on YansErrorRateModel
-  wifiPhy.SetErrorRateModel ("ns3::YansErrorRateModel"); 
+  wifiPhy.SetErrorRateModel ("ns3::YansErrorRateModel");
   YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default ();
   Ptr<YansWifiChannel> chan = wifiChannel.Create ();
   wifiPhy.SetChannel (chan);
@@ -155,7 +154,7 @@ FlameRegressionTest::SendData (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounter < 300))
     {
       socket->Send (Create<Packet> (20));
-      m_sentPktsCounter ++;
+      m_sentPktsCounter++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (1.1),
                                       &FlameRegressionTest::SendData, this, socket);
     }
@@ -181,6 +180,5 @@ FlameRegressionTest::HandleReadClient (Ptr<Socket> socket)
   Ptr<Packet> packet;
   Address from;
   while ((packet = socket->RecvFrom (from)))
-    {
-    }
+    {}
 }

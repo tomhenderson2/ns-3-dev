@@ -86,7 +86,7 @@ private:
   friend class RemoteChannelBundleManager;
 
   /**
-   * Non blocking receive of pending messages.  
+   * Non blocking receive of pending messages.
    */
   void HandleArrivingMessagesNonBlocking (void);
 
@@ -166,7 +166,7 @@ private:
    * for the specified bundle at regular intervals.   Will canceled
    * and rescheduled when packets are sent.
    */
-  void NullMessageEventHandler(RemoteChannelBundle* bundle);
+  void NullMessageEventHandler (RemoteChannelBundle* bundle);
 
   typedef std::list<EventId> DestroyEvents;
 

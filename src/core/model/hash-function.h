@@ -110,8 +110,8 @@ public:
  * See Hash::Function::Hash32 or Hash::Function::Hash64
  * @{
  */
-typedef uint32_t (*Hash32Function_ptr) (const char *, const std::size_t);
-typedef uint64_t (*Hash64Function_ptr) (const char *, const std::size_t);
+typedef uint32_t (*Hash32Function_ptr)(const char *, const std::size_t);
+typedef uint64_t (*Hash64Function_ptr)(const char *, const std::size_t);
 /**@}*/
 
 /**

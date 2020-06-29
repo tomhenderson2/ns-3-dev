@@ -17,7 +17,7 @@
  *
  * Author: Marco Miozzo  <marco.miozzo@cttc.es>
  *         Nicola Baldo <nbaldo@cttc.es>
- * 
+ *
  */
 
 #ifndef HYBRID_BUILDINGS_PROPAGATION_LOSS_MODEL_H_
@@ -62,30 +62,30 @@ public:
   ~HybridBuildingsPropagationLossModel ();
 
 
-  /** 
+  /**
    * set the environment type
-   * 
-   * \param env 
+   *
+   * \param env
    */
   void SetEnvironment (EnvironmentType env);
 
-  /** 
+  /**
    * set the size of the city
-   * 
-   * \param size 
+   *
+   * \param size
    */
   void SetCitySize (CitySize size);
 
-  /** 
+  /**
    * set the propagation frequency
-   * 
-   * \param freq 
+   *
+   * \param freq
    */
   void SetFrequency (double freq);
 
-  /** 
+  /**
    * set the rooftop height
-   * 
+   *
    * \param rooftopHeight
    */
   void SetRooftopHeight (double rooftopHeight);
@@ -97,7 +97,6 @@ public:
    */
   virtual double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
-  
 private:
 
   double OkumuraHata (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;

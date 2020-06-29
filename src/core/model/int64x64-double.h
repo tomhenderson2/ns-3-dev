@@ -253,7 +253,7 @@ public:
   }
 
 private:
-  
+
   /**
    * \name Arithmetic Operators
    * Arithmetic operators for int64x64_t.

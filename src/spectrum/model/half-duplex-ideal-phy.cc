@@ -50,8 +50,7 @@ HalfDuplexIdealPhy::HalfDuplexIdealPhy ()
 
 
 HalfDuplexIdealPhy::~HalfDuplexIdealPhy ()
-{
-}
+{}
 
 void
 HalfDuplexIdealPhy::DoDispose ()
@@ -81,18 +80,18 @@ std::ostream& operator<< (std::ostream& os, HalfDuplexIdealPhy::State s)
 {
   switch (s)
     {
-    case HalfDuplexIdealPhy::IDLE:
-      os << "IDLE";
-      break;
-    case HalfDuplexIdealPhy::RX:
-      os << "RX";
-      break;
-    case HalfDuplexIdealPhy::TX:
-      os << "TX";
-      break;
-    default:
-      os << "UNKNOWN";
-      break;
+      case HalfDuplexIdealPhy::IDLE:
+        os << "IDLE";
+        break;
+      case HalfDuplexIdealPhy::RX:
+        os << "RX";
+        break;
+      case HalfDuplexIdealPhy::TX:
+        os << "TX";
+        break;
+      default:
+        os << "UNKNOWN";
+        break;
     }
   return os;
 }
@@ -286,32 +285,32 @@ HalfDuplexIdealPhy::StartTx (Ptr<Packet> p)
 
   switch (m_state)
     {
-    case RX:
-      AbortRx ();
-    // fall through
+      case RX:
+        AbortRx ();
+      // fall through
 
-    case IDLE:
-      {
-        m_txPacket = p;
-        ChangeState (TX);
-        Ptr<HalfDuplexIdealPhySignalParameters> txParams = Create<HalfDuplexIdealPhySignalParameters> ();
-        Time txTimeSeconds = m_rate.CalculateBytesTxTime (p->GetSize ());
-        txParams->duration = txTimeSeconds;
-        txParams->txPhy = GetObject<SpectrumPhy> ();
-        txParams->txAntenna = m_antenna;
-        txParams->psd = m_txPsd;
-        txParams->data = m_txPacket;
+      case IDLE:
+        {
+          m_txPacket = p;
+          ChangeState (TX);
+          Ptr<HalfDuplexIdealPhySignalParameters> txParams = Create<HalfDuplexIdealPhySignalParameters> ();
+          Time txTimeSeconds = m_rate.CalculateBytesTxTime (p->GetSize ());
+          txParams->duration = txTimeSeconds;
+          txParams->txPhy = GetObject<SpectrumPhy> ();
+          txParams->txAntenna = m_antenna;
+          txParams->psd = m_txPsd;
+          txParams->data = m_txPacket;
 
-        NS_LOG_LOGIC (this << " tx power: " << 10 * std::log10 (Integral (*(txParams->psd))) + 30 << " dBm");
-        m_channel->StartTx (txParams);
-        Simulator::Schedule (txTimeSeconds, &HalfDuplexIdealPhy::EndTx, this);
-      }
-      break;
+          NS_LOG_LOGIC (this << " tx power: " << 10 * std::log10 (Integral (*(txParams->psd))) + 30 << " dBm");
+          m_channel->StartTx (txParams);
+          Simulator::Schedule (txTimeSeconds, &HalfDuplexIdealPhy::EndTx, this);
+        }
+        break;
 
-    case TX:
+      case TX:
 
-      return true;
-      break;
+        return true;
+        break;
     }
   return false;
 }
@@ -355,41 +354,41 @@ HalfDuplexIdealPhy::StartRx (Ptr<SpectrumSignalParameters> spectrumParams)
       // signal is of known type
       switch (m_state)
         {
-        case TX:
-          // the PHY will not notice this incoming signal
-          break;
+          case TX:
+            // the PHY will not notice this incoming signal
+            break;
 
-        case RX:
-          // we should check if we should re-sync on a new incoming signal and discard the old one
-          // (somebody calls this the "capture" effect)
-          // criteria considered to do might include the following:
-          //  1) signal strength (e.g., as returned by rxPsd.Norm ())
-          //  2) how much time has passed since previous RX attempt started
-          // if re-sync (capture) is done, then we should call AbortRx ()
-          break;
+          case RX:
+            // we should check if we should re-sync on a new incoming signal and discard the old one
+            // (somebody calls this the "capture" effect)
+            // criteria considered to do might include the following:
+            //  1) signal strength (e.g., as returned by rxPsd.Norm ())
+            //  2) how much time has passed since previous RX attempt started
+            // if re-sync (capture) is done, then we should call AbortRx ()
+            break;
 
-        case IDLE:
-          // preamble detection and synchronization is supposed to be always successful.
+          case IDLE:
+            // preamble detection and synchronization is supposed to be always successful.
 
-          Ptr<Packet> p = rxParams->data;
-          m_phyRxStartTrace (p);
-          m_rxPacket = p;
-          m_rxPsd = rxParams->psd;
-          ChangeState (RX);
-          if (!m_phyMacRxStartCallback.IsNull ())
-            {
-              NS_LOG_LOGIC (this << " calling m_phyMacRxStartCallback");
-              m_phyMacRxStartCallback ();
-            }
-          else
-            {
-              NS_LOG_LOGIC (this << " m_phyMacRxStartCallback is NULL");
-            }
-          m_interference.StartRx (p, rxParams->psd);
-          NS_LOG_LOGIC (this << " scheduling EndRx with delay " << rxParams->duration);
-          m_endRxEventId = Simulator::Schedule (rxParams->duration, &HalfDuplexIdealPhy::EndRx, this);
+            Ptr<Packet> p = rxParams->data;
+            m_phyRxStartTrace (p);
+            m_rxPacket = p;
+            m_rxPsd = rxParams->psd;
+            ChangeState (RX);
+            if (!m_phyMacRxStartCallback.IsNull ())
+              {
+                NS_LOG_LOGIC (this << " calling m_phyMacRxStartCallback");
+                m_phyMacRxStartCallback ();
+              }
+            else
+              {
+                NS_LOG_LOGIC (this << " m_phyMacRxStartCallback is NULL");
+              }
+            m_interference.StartRx (p, rxParams->psd);
+            NS_LOG_LOGIC (this << " scheduling EndRx with delay " << rxParams->duration);
+            m_endRxEventId = Simulator::Schedule (rxParams->duration, &HalfDuplexIdealPhy::EndRx, this);
 
-          break;
+            break;
 
         }
     }

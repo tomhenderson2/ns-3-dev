@@ -82,8 +82,7 @@ public:
    * Not implemented
    */
   virtual void ChangeState (int newState)
-  {
-  }
+  {}
 
   /**
    * \brief Handles energy depletion.
@@ -91,8 +90,7 @@ public:
    * Not implemented
    */
   virtual void HandleEnergyDepletion (void)
-  {
-  }
+  {}
 
   /**
    * \brief Handles energy recharged.
@@ -100,8 +98,7 @@ public:
    * Not implemented
    */
   virtual void HandleEnergyRecharged (void)
-  {
-  }
+  {}
 
   /**
    * \brief Handles energy changed.
@@ -109,8 +106,7 @@ public:
    * Not implemented
    */
   virtual void HandleEnergyChanged (void)
-  {
-  }
+  {}
 
   /**
    * \param current the current draw of device.
@@ -118,6 +114,7 @@ public:
    * Set the actual current draw of the device.
    */
   void SetCurrentA (double current);
+
 private:
   void DoDispose (void);
 

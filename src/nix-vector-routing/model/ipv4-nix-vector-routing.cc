@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2009 The Georgia Institute of Technology 
+ * Copyright (c) 2009 The Georgia Institute of Technology
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -36,7 +36,7 @@ NS_OBJECT_ENSURE_REGISTERED (Ipv4NixVectorRouting);
 
 bool Ipv4NixVectorRouting::g_isCacheDirty = false;
 
-TypeId 
+TypeId
 Ipv4NixVectorRouting::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv4NixVectorRouting")
@@ -68,7 +68,7 @@ Ipv4NixVectorRouting::SetIpv4 (Ptr<Ipv4> ipv4)
   m_ipv4 = ipv4;
 }
 
-void 
+void
 Ipv4NixVectorRouting::DoDispose ()
 {
   NS_LOG_FUNCTION_NOARGS ();
@@ -129,7 +129,7 @@ Ipv4NixVectorRouting::GetNixVector (Ptr<Node> source, Ipv4Address dest, Ptr<NetD
   Ptr<NixVector> nixVector = Create<NixVector> ();
 
   // not in cache, must build the nix vector
-  // First, we have to figure out the nodes 
+  // First, we have to figure out the nodes
   // associated with these IPs
   Ptr<Node> destNode = GetNodeByIp (dest);
   if (destNode == 0)
@@ -148,7 +148,7 @@ Ipv4NixVectorRouting::GetNixVector (Ptr<Node> source, Ipv4Address dest, Ptr<NetD
     }
   else
     {
-      // otherwise proceed as normal 
+      // otherwise proceed as normal
       // and build the nix vector
       std::vector< Ptr<Node> > parentVector;
 
@@ -209,8 +209,8 @@ Ipv4NixVectorRouting::BuildNixVectorLocal (Ptr<NixVector> nixVector)
 
   uint32_t numberOfDevices = m_node->GetNDevices ();
 
-  // here we are building a nix vector to 
-  // ourself, so we need to find the loopback 
+  // here we are building a nix vector to
+  // ourself, so we need to find the loopback
   // interface and add that to the nix vector
   Ipv4Address loopback ("127.0.0.1");
   for (uint32_t i = 0; i < numberOfDevices; i++)
@@ -220,7 +220,7 @@ Ipv4NixVectorRouting::BuildNixVectorLocal (Ptr<NixVector> nixVector)
       if (ifAddr.GetLocal () == loopback)
         {
           NS_LOG_LOGIC ("Adding loopback to nix.");
-          NS_LOG_LOGIC ("Adding Nix: " << i << " with " << nixVector->BitCount (numberOfDevices) 
+          NS_LOG_LOGIC ("Adding Nix: " << i << " with " << nixVector->BitCount (numberOfDevices)
                                        << " bits, for node " << m_node->GetId ());
           nixVector->AddNeighborIndex (i, nixVector->BitCount (numberOfDevices));
           return true;
@@ -274,8 +274,8 @@ Ipv4NixVectorRouting::BuildNixVector (const std::vector< Ptr<Node> > & parentVec
       GetAdjacentNetDevices (localNetDevice, channel, netDeviceContainer);
 
       // Finally we can get the adjacent nodes
-      // and scan through them.  If we find the 
-      // node that matches "dest" then we can add 
+      // and scan through them.  If we find the
+      // node that matches "dest" then we can add
       // the index  to the nix vector.
       // the index corresponds to the neighbor index
       uint32_t offset = 0;
@@ -292,11 +292,11 @@ Ipv4NixVectorRouting::BuildNixVector (const std::vector< Ptr<Node> > & parentVec
 
       totalNeighbors += netDeviceContainer.GetN ();
     }
-  NS_LOG_LOGIC ("Adding Nix: " << destId << " with " 
+  NS_LOG_LOGIC ("Adding Nix: " << destId << " with "
                                << nixVector->BitCount (totalNeighbors) << " bits, for node " << parentNode->GetId ());
   nixVector->AddNeighborIndex (destId, nixVector->BitCount (totalNeighbors));
 
-  // recurse through parent vector, grabbing the path 
+  // recurse through parent vector, grabbing the path
   // and building the nix vector
   BuildNixVector (parentVector, source, (parentVector.at (dest))->GetId (), nixVector);
   return true;
@@ -313,7 +313,7 @@ Ipv4NixVectorRouting::GetAdjacentNetDevices (Ptr<NetDevice> netDevice, Ptr<Chann
       if (remoteDevice != netDevice)
         {
           Ptr<BridgeNetDevice> bd = NetDeviceIsBridged (remoteDevice);
-          // we have a bridged device, we need to add all 
+          // we have a bridged device, we need to add all
           // bridged devices
           if (bd)
             {
@@ -344,7 +344,7 @@ Ipv4NixVectorRouting::GetAdjacentNetDevices (Ptr<NetDevice> netDevice, Ptr<Chann
 
 Ptr<Node>
 Ipv4NixVectorRouting::GetNodeByIp (Ipv4Address dest)
-{ 
+{
   NS_LOG_FUNCTION_NOARGS ();
 
   NodeContainer allNodes = NodeContainer::GetGlobal ();
@@ -472,7 +472,7 @@ Ipv4NixVectorRouting::FindNetDeviceForNixIndex (uint32_t nodeIndex, Ipv4Address 
         {
           // found the proper net device
           index = i;
-          Ptr<NetDevice> gatewayDevice = netDeviceContainer.Get (nodeIndex-totalNeighbors);
+          Ptr<NetDevice> gatewayDevice = netDeviceContainer.Get (nodeIndex - totalNeighbors);
           Ptr<Node> gatewayNode = gatewayDevice->GetNode ();
           Ptr<Ipv4> ipv4 = gatewayNode->GetObject<Ipv4> ();
 
@@ -487,7 +487,7 @@ Ipv4NixVectorRouting::FindNetDeviceForNixIndex (uint32_t nodeIndex, Ipv4Address 
   return index;
 }
 
-Ptr<Ipv4Route> 
+Ptr<Ipv4Route>
 Ipv4NixVectorRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
 {
   NS_LOG_FUNCTION_NOARGS ();
@@ -518,10 +518,10 @@ Ipv4NixVectorRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<
     {
       NS_LOG_LOGIC ("Nix-vector contents: " << *nixVectorInCache);
 
-      // create a new nix vector to be used, 
+      // create a new nix vector to be used,
       // we want to keep the cached version clean
       nixVectorForPacket = Create<NixVector> ();
-      nixVectorForPacket = nixVectorInCache->Copy (); 
+      nixVectorForPacket = nixVectorInCache->Copy ();
 
       // Get the interface number that we go out of, by extracting
       // from the nix-vector
@@ -535,7 +535,7 @@ Ipv4NixVectorRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<
       uint32_t numberOfBits = nixVectorForPacket->BitCount (m_totalNeighbors);
       uint32_t nodeIndex = nixVectorForPacket->ExtractNeighborIndex (numberOfBits);
 
-      // Search here in a cache for this node index 
+      // Search here in a cache for this node index
       // and look for a Ipv4Route
       rtentry = GetIpv4RouteInCache (header.GetDestination ());
 
@@ -593,7 +593,7 @@ Ipv4NixVectorRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<
 
       NS_LOG_LOGIC ("Nix-vector contents: " << *nixVectorInCache << " : Remaining bits: " << nixVectorForPacket->GetRemainingBits ());
 
-      // Add  nix-vector in the packet class 
+      // Add  nix-vector in the packet class
       // make sure the packet exists first
       if (p)
         {
@@ -610,7 +610,7 @@ Ipv4NixVectorRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<
   return rtentry;
 }
 
-bool 
+bool
 Ipv4NixVectorRouting::RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const NetDevice> idev,
                                   UnicastForwardCallback ucb, MulticastForwardCallback mcb,
                                   LocalDeliverCallback lcb, ErrorCallback ecb)
@@ -704,7 +704,7 @@ Ipv4NixVectorRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::
   std::ostream* os = stream->GetStream ();
 
   *os << "Node: " << m_ipv4->GetObject<Node> ()->GetId ()
-      << ", Time: " << Now().As (unit)
+      << ", Time: " << Now ().As (unit)
       << ", Local time: " << GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", Nix Routing" << std::endl;
 
@@ -748,7 +748,7 @@ Ipv4NixVectorRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::
   *os << std::endl;
 }
 
-// virtual functions from Ipv4RoutingProtocol 
+// virtual functions from Ipv4RoutingProtocol
 void
 Ipv4NixVectorRouting::NotifyInterfaceUp (uint32_t i)
 {
@@ -771,7 +771,7 @@ Ipv4NixVectorRouting::NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddr
 }
 
 bool
-Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source, 
+Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
                            Ptr<Node> dest, std::vector< Ptr<Node> > & parentVector,
                            Ptr<NetDevice> oif)
 {
@@ -783,7 +783,7 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
   // reset the parent vector
   parentVector.assign (numberOfNodes, 0); // initialize to 0
 
-  // Add the source node to the queue, set its parent to itself 
+  // Add the source node to the queue, set its parent to itself
   greyNodeList.push (source);
   parentVector.at (source->GetId ()) = source;
 
@@ -792,15 +792,15 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
     {
       Ptr<Node> currNode = greyNodeList.front ();
       Ptr<Ipv4> ipv4 = currNode->GetObject<Ipv4> ();
- 
-      if (currNode == dest) 
+
+      if (currNode == dest)
         {
           NS_LOG_LOGIC ("Made it to Node " << currNode->GetId ());
           return true;
         }
 
-      // if this is the first iteration of the loop and a 
-      // specific output interface was given, make sure 
+      // if this is the first iteration of the loop and a
+      // specific output interface was given, make sure
       // we go this way
       if (currNode == source && oif)
         {
@@ -821,7 +821,7 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
             }
           Ptr<Channel> channel = oif->GetChannel ();
           if (channel == 0)
-            { 
+            {
               return false;
             }
 
@@ -832,7 +832,7 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
 
           // Finally we can get the adjacent nodes
           // and scan through them.  We push them
-          // to the greyNode queue, if they aren't 
+          // to the greyNode queue, if they aren't
           // already there.
           for (NetDeviceContainer::Iterator iter = netDeviceContainer.Begin (); iter != netDeviceContainer.End (); iter++)
             {
@@ -840,7 +840,7 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
 
               // check to see if this node has been pushed before
               // by checking to see if it has a parent
-              // if it doesn't (null or 0), then set its parent and 
+              // if it doesn't (null or 0), then set its parent and
               // push to the queue
               if (parentVector.at (remoteNode->GetId ()) == 0)
                 {
@@ -877,7 +877,7 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
                 }
               Ptr<Channel> channel = localNetDevice->GetChannel ();
               if (channel == 0)
-                { 
+                {
                   continue;
                 }
 
@@ -888,7 +888,7 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
 
               // Finally we can get the adjacent nodes
               // and scan through them.  We push them
-              // to the greyNode queue, if they aren't 
+              // to the greyNode queue, if they aren't
               // already there.
               for (NetDeviceContainer::Iterator iter = netDeviceContainer.Begin (); iter != netDeviceContainer.End (); iter++)
                 {
@@ -896,7 +896,7 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
 
                   // check to see if this node has been pushed before
                   // by checking to see if it has a parent
-                  // if it doesn't (null or 0), then set its parent and 
+                  // if it doesn't (null or 0), then set its parent and
                   // push to the queue
                   if (parentVector.at (remoteNode->GetId ()) == 0)
                     {
@@ -916,7 +916,7 @@ Ipv4NixVectorRouting::BFS (uint32_t numberOfNodes, Ptr<Node> source,
   return false;
 }
 
-void 
+void
 Ipv4NixVectorRouting::CheckCacheStateAndFlush (void) const
 {
   if (g_isCacheDirty)

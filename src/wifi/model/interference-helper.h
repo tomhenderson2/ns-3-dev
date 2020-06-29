@@ -93,7 +93,6 @@ public:
    */
   WifiTxVector GetTxVector (void) const;
 
-
 private:
   Ptr<const WifiPpdu> m_ppdu; ///< PPDU
   WifiTxVector m_txVector; ///< TXVECTOR
@@ -241,7 +240,6 @@ public:
    */
   void EraseEvents (void);
 
-
 protected:
   /**
    * Calculate SNR (linear ratio) from the given signal power and noise+interference power.
@@ -266,14 +264,13 @@ protected:
    */
   double CalculateChunkSuccessRate (double snir, Time duration, WifiMode mode, WifiTxVector txVector) const;
 
-
 private:
   /**
    * Noise and Interference (thus Ni) event.
    */
   class NiChange
   {
-public:
+  public:
     /**
      * Create a NiChange at the given time and the amount of NI change.
      *
@@ -300,8 +297,7 @@ public:
      */
     Ptr<Event> GetEvent (void) const;
 
-
-private:
+  private:
     double m_power; ///< power in watts
     Ptr<Event> m_event; ///< event
   };

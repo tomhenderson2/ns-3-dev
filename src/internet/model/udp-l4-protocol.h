@@ -58,7 +58,8 @@ class NetDevice;
  * \ingroup udp
  * \brief Implementation of the UDP protocol
  */
-class UdpL4Protocol : public IpL4Protocol {
+class UdpL4Protocol : public IpL4Protocol
+{
 public:
   /**
    * \brief Get the type ID.
@@ -88,20 +89,20 @@ public:
    * \brief Allocate an IPv4 Endpoint
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (void);
+  Ipv4EndPoint * Allocate (void);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param address address to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ipv4Address address);
+  Ipv4EndPoint * Allocate (Ipv4Address address);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -109,7 +110,7 @@ public:
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -119,28 +120,28 @@ public:
    * \param peerPort remote port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice,
-                          Ipv4Address localAddress, uint16_t localPort,
-                          Ipv4Address peerAddress, uint16_t peerPort);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice,
+                           Ipv4Address localAddress, uint16_t localPort,
+                           Ipv4Address peerAddress, uint16_t peerPort);
 
   /**
    * \brief Allocate an IPv6 Endpoint
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (void);
+  Ipv6EndPoint * Allocate6 (void);
   /**
    * \brief Allocate an IPv6 Endpoint
    * \param address address to use
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (Ipv6Address address);
+  Ipv6EndPoint * Allocate6 (Ipv6Address address);
   /**
    * \brief Allocate an IPv6 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (Ptr<NetDevice> boundNetDevice, uint16_t port);
+  Ipv6EndPoint * Allocate6 (Ptr<NetDevice> boundNetDevice, uint16_t port);
   /**
    * \brief Allocate an IPv6 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -148,7 +149,7 @@ public:
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port);
+  Ipv6EndPoint * Allocate6 (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port);
   /**
    * \brief Allocate an IPv6 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -158,9 +159,9 @@ public:
    * \param peerPort remote port to use
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (Ptr<NetDevice> boundNetDevice,
-                           Ipv6Address localAddress, uint16_t localPort,
-                           Ipv6Address peerAddress, uint16_t peerPort);
+  Ipv6EndPoint * Allocate6 (Ptr<NetDevice> boundNetDevice,
+                            Ipv6Address localAddress, uint16_t localPort,
+                            Ipv6Address peerAddress, uint16_t peerPort);
 
   /**
    * \brief Remove an IPv4 Endpoint.
@@ -183,7 +184,7 @@ public:
    * \param dport The destination port number
    */
   void Send (Ptr<Packet> packet,
-             Ipv4Address saddr, Ipv4Address daddr, 
+             Ipv4Address saddr, Ipv4Address daddr,
              uint16_t sport, uint16_t dport);
   /**
    * \brief Send a packet via UDP (IPv4)
@@ -195,7 +196,7 @@ public:
    * \param route The route
    */
   void Send (Ptr<Packet> packet,
-             Ipv4Address saddr, Ipv4Address daddr, 
+             Ipv4Address saddr, Ipv4Address daddr,
              uint16_t sport, uint16_t dport, Ptr<Ipv4Route> route);
   /**
    * \brief Send a packet via UDP (IPv6)
@@ -206,7 +207,7 @@ public:
    * \param dport The destination port number
    */
   void Send (Ptr<Packet> packet,
-             Ipv6Address saddr, Ipv6Address daddr, 
+             Ipv6Address saddr, Ipv6Address daddr,
              uint16_t sport, uint16_t dport);
   /**
    * \brief Send a packet via UDP (IPv6)
@@ -218,7 +219,7 @@ public:
    * \param route The route
    */
   void Send (Ptr<Packet> packet,
-             Ipv6Address saddr, Ipv6Address daddr, 
+             Ipv6Address saddr, Ipv6Address daddr,
              uint16_t sport, uint16_t dport, Ptr<Ipv6Route> route);
 
   // inherited from Ipv4L4Protocol
@@ -252,6 +253,7 @@ protected:
    * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
    */
   virtual void NotifyNewAggregate ();
+
 private:
   Ptr<Node> m_node; //!< the node this stack is associated with
   Ipv4EndPointDemux *m_endPoints; //!< A list of IPv4 end points.

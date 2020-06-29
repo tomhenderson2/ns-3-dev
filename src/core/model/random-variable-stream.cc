@@ -63,7 +63,7 @@ RandomVariableStream::GetTypeId (void)
                    IntegerValue (-1),
                    MakeIntegerAccessor (&RandomVariableStream::SetStream,
                                         &RandomVariableStream::GetStream),
-                   MakeIntegerChecker<int64_t>())
+                   MakeIntegerChecker<int64_t> ())
     .AddAttribute ("Antithetic", "Set this RNG stream to generate antithetic values",
                    BooleanValue (false),
                    MakeBooleanAccessor (&RandomVariableStream::SetAntithetic,
@@ -145,17 +145,17 @@ TypeId
 UniformRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UniformRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<UniformRandomVariable> ()
     .AddAttribute ("Min", "The lower bound on the values returned by this RNG stream.",
                    DoubleValue (0),
                    MakeDoubleAccessor (&UniformRandomVariable::m_min),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Max", "The upper bound on the values returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&UniformRandomVariable::m_max),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -216,13 +216,13 @@ TypeId
 ConstantRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ConstantRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<ConstantRandomVariable> ()
     .AddAttribute ("Constant", "The constant value returned by this RNG stream.",
                    DoubleValue (0),
                    MakeDoubleAccessor (&ConstantRandomVariable::m_constant),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -271,17 +271,17 @@ TypeId
 SequentialRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SequentialRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<SequentialRandomVariable> ()
     .AddAttribute ("Min", "The first value of the sequence.",
                    DoubleValue (0),
                    MakeDoubleAccessor (&SequentialRandomVariable::m_min),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Max", "One more than the last value of the sequence.",
                    DoubleValue (0),
                    MakeDoubleAccessor (&SequentialRandomVariable::m_max),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Increment", "The sequence random variable increment.",
                    StringValue ("ns3::ConstantRandomVariable[Constant=1]"),
                    MakePointerAccessor (&SequentialRandomVariable::m_increment),
@@ -289,12 +289,11 @@ SequentialRandomVariable::GetTypeId (void)
     .AddAttribute ("Consecutive", "The number of times each member of the sequence is repeated.",
                    IntegerValue (1),
                    MakeIntegerAccessor (&SequentialRandomVariable::m_consecutive),
-                   MakeIntegerChecker<uint32_t>());
+                   MakeIntegerChecker<uint32_t> ());
   return tid;
 }
 SequentialRandomVariable::SequentialRandomVariable ()
-  :
-    m_current            (0),
+  : m_current            (0),
     m_currentConsecutive (0),
     m_isCurrentSet       (false)
 {
@@ -370,17 +369,17 @@ TypeId
 ExponentialRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ExponentialRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<ExponentialRandomVariable> ()
     .AddAttribute ("Mean", "The mean of the values returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&ExponentialRandomVariable::m_mean),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Bound", "The upper bound on the values returned by this RNG stream.",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&ExponentialRandomVariable::m_bound),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -452,27 +451,27 @@ TypeId
 ParetoRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ParetoRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<ParetoRandomVariable> ()
     .AddAttribute ("Mean", "The mean parameter for the Pareto distribution returned by this RNG stream.",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&ParetoRandomVariable::m_mean),
-                   MakeDoubleChecker<double>(),
+                   MakeDoubleChecker<double> (),
                    TypeId::DEPRECATED,
                    "Not anymore used. Use 'Scale' instead - changing this attribute has no effect.")
     .AddAttribute ("Scale", "The scale parameter for the Pareto distribution returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&ParetoRandomVariable::m_scale),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Shape", "The shape parameter for the Pareto distribution returned by this RNG stream.",
                    DoubleValue (2.0),
                    MakeDoubleAccessor (&ParetoRandomVariable::m_shape),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Bound", "The upper bound on the values returned by this RNG stream (if non-zero).",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&ParetoRandomVariable::m_bound),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -556,21 +555,21 @@ TypeId
 WeibullRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WeibullRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<WeibullRandomVariable> ()
     .AddAttribute ("Scale", "The scale parameter for the Weibull distribution returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&WeibullRandomVariable::m_scale),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Shape", "The shape parameter for the Weibull distribution returned by this RNG stream.",
                    DoubleValue (1),
                    MakeDoubleAccessor (&WeibullRandomVariable::m_shape),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Bound", "The upper bound on the values returned by this RNG stream.",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&WeibullRandomVariable::m_bound),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -652,27 +651,26 @@ TypeId
 NormalRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NormalRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<NormalRandomVariable> ()
     .AddAttribute ("Mean", "The mean value for the normal distribution returned by this RNG stream.",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&NormalRandomVariable::m_mean),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Variance", "The variance value for the normal distribution returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&NormalRandomVariable::m_variance),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Bound", "The bound on the values returned by this RNG stream.",
                    DoubleValue (INFINITE_VALUE),
                    MakeDoubleAccessor (&NormalRandomVariable::m_bound),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
 NormalRandomVariable::NormalRandomVariable ()
-  :
-    m_nextValid (false)
+  : m_nextValid (false)
 {
   // m_mean, m_variance, and m_bound are initialized after constructor
   // by attributes
@@ -770,17 +768,17 @@ TypeId
 LogNormalRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LogNormalRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<LogNormalRandomVariable> ()
     .AddAttribute ("Mu", "The mu value for the log-normal distribution returned by this RNG stream.",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&LogNormalRandomVariable::m_mu),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Sigma", "The sigma value for the log-normal distribution returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&LogNormalRandomVariable::m_sigma),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -890,23 +888,22 @@ TypeId
 GammaRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GammaRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<GammaRandomVariable> ()
     .AddAttribute ("Alpha", "The alpha value for the gamma distribution returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&GammaRandomVariable::m_alpha),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Beta", "The beta value for the gamma distribution returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&GammaRandomVariable::m_beta),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
 GammaRandomVariable::GammaRandomVariable ()
-  :
-    m_nextValid (false)
+  : m_nextValid (false)
 {
   // m_alpha and m_beta are initialized after constructor by
   // attributes
@@ -1066,17 +1063,17 @@ TypeId
 ErlangRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ErlangRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<ErlangRandomVariable> ()
     .AddAttribute ("K", "The k value for the Erlang distribution returned by this RNG stream.",
                    IntegerValue (1),
                    MakeIntegerAccessor (&ErlangRandomVariable::m_k),
-                   MakeIntegerChecker<uint32_t>())
+                   MakeIntegerChecker<uint32_t> ())
     .AddAttribute ("Lambda", "The lambda value for the Erlang distribution returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&ErlangRandomVariable::m_lambda),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -1178,21 +1175,21 @@ TypeId
 TriangularRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TriangularRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<TriangularRandomVariable> ()
     .AddAttribute ("Mean", "The mean value for the triangular distribution returned by this RNG stream.",
                    DoubleValue (0.5),
                    MakeDoubleAccessor (&TriangularRandomVariable::m_mean),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Min", "The lower bound on the values returned by this RNG stream.",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&TriangularRandomVariable::m_min),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("Max", "The upper bound on the values returned by this RNG stream.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&TriangularRandomVariable::m_max),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -1273,17 +1270,17 @@ TypeId
 ZipfRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ZipfRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<ZipfRandomVariable> ()
     .AddAttribute ("N", "The n value for the Zipf distribution returned by this RNG stream.",
                    IntegerValue (1),
                    MakeIntegerAccessor (&ZipfRandomVariable::m_n),
-                   MakeIntegerChecker<uint32_t>())
+                   MakeIntegerChecker<uint32_t> ())
     .AddAttribute ("Alpha", "The alpha value for the Zipf distribution returned by this RNG stream.",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&ZipfRandomVariable::m_alpha),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -1364,13 +1361,13 @@ TypeId
 ZetaRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ZetaRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<ZetaRandomVariable> ()
     .AddAttribute ("Alpha", "The alpha value for the zeta distribution returned by this RNG stream.",
                    DoubleValue (3.14),
                    MakeDoubleAccessor (&ZetaRandomVariable::m_alpha),
-                   MakeDoubleChecker<double>())
+                   MakeDoubleChecker<double> ())
   ;
   return tid;
 }
@@ -1448,15 +1445,14 @@ TypeId
 DeterministicRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DeterministicRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<DeterministicRandomVariable> ()
   ;
   return tid;
 }
 DeterministicRandomVariable::DeterministicRandomVariable ()
-  :
-    m_count (0),
+  : m_count (0),
     m_next (0),
     m_data (0)
 {
@@ -1544,7 +1540,7 @@ TypeId
 EmpiricalRandomVariable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EmpiricalRandomVariable")
-    .SetParent<RandomVariableStream>()
+    .SetParent<RandomVariableStream> ()
     .SetGroupName ("Core")
     .AddConstructor<EmpiricalRandomVariable> ()
     .AddAttribute ("Interpolate",
@@ -1587,14 +1583,14 @@ EmpiricalRandomVariable::PreSample (double & value)
     {
       Validate ();
     }
- 
+
   // Get a uniform random variable in [0, 1].
   double r = Peek ()->RandU01 ();
   if (IsAntithetic ())
     {
       r = (1 - r);
     }
- 
+
   value = r;
   bool valid = false;
   // check extrema
@@ -1621,7 +1617,7 @@ EmpiricalRandomVariable::GetValue (void)
     {
       return value;
     }
-  
+
   // value now has the (unused) URNG selector
   if (m_interpolate)
     {
@@ -1638,10 +1634,10 @@ double
 EmpiricalRandomVariable::DoSampleCDF (double r)
 {
   NS_LOG_FUNCTION (this << r);
-  
+
   ValueCDF selector (0, r);
   auto bound = std::upper_bound (m_emp.begin (), m_emp.end (), selector);
-  
+
   return bound->value;
 }
 
@@ -1683,7 +1679,7 @@ EmpiricalRandomVariable::DoInterpolate (double r)
   double c2 = upper->cdf;
   double v1 = lower->value;
   double v2 = upper->value;
-  
+
   double value = (v1 + ((v2 - v1) / (c2 - c1)) * (r - c1));
   return value;
 }

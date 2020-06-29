@@ -48,7 +48,7 @@ public:
   /**
    * Reference-counting destructor.
    */
-  ~GnuplotDataset();
+  ~GnuplotDataset ();
 
   /**
    * Reference-counting assignment operator.
@@ -120,7 +120,8 @@ public:
   /**
    * The plotting style to use for this dataset.
    */
-  enum Style {
+  enum Style
+  {
     LINES,
     POINTS,
     LINES_POINTS,
@@ -134,7 +135,8 @@ public:
   /**
    * Whether errorbars should be used for this dataset.
    */
-  enum ErrorBars {
+  enum ErrorBars
+  {
     NONE,
     X,
     Y,
@@ -144,7 +146,7 @@ public:
   /**
    * \param title the title to be associated to this dataset.
    *
-   * Create an empty dataset. Usually, the dataset's title is 
+   * Create an empty dataset. Usually, the dataset's title is
    * displayed in the legend box.
    */
   Gnuplot2dDataset (const std::string& title = "Untitled");
@@ -170,8 +172,8 @@ public:
    * \param errorBars the style of errorbars to display.
    *
    * If you use any style other than none, you need
-   * to make sure you store the delta information in 
-   * this dataset with the right GnuplotDataset::Add 
+   * to make sure you store the delta information in
+   * this dataset with the right GnuplotDataset::Add
    * method.
    */
   void SetErrorBars (enum ErrorBars errorBars);
@@ -196,8 +198,8 @@ public:
   /**
    * \param x x coord to new data point
    * \param y y coord to new data point
-   * \param xErrorDelta x data point uncertainty 
-   * \param yErrorDelta y data point uncertainty 
+   * \param xErrorDelta x data point uncertainty
+   * \param yErrorDelta y data point uncertainty
    *
    * Use this method with error bar style XY.
    */
@@ -214,7 +216,8 @@ private:
   /**
    * A point in a 2D plot
    */
-  struct Point {
+  struct Point
+  {
     bool empty; //!< the point is empty
     double x; //!< X coordinate
     double y; //!< Y coordinate
@@ -275,7 +278,7 @@ public:
   /**
    * \param title the title to be associated to this dataset.
    *
-   * Create an empty dataset. Usually, the dataset's title is 
+   * Create an empty dataset. Usually, the dataset's title is
    * displayed in the legend box.
    */
   Gnuplot3dDataset (const std::string& title = "Untitled");
@@ -311,7 +314,8 @@ private:
   /**
    * A point in a 3D plot
    */
-  struct Point {
+  struct Point
+  {
     bool empty; //!< the point is empty
     double x; //!< X coordinate
     double y; //!< Y coordinate
@@ -375,9 +379,9 @@ public:
    * \param outputFilename the name of the file where the rendering of the
    *        graph will be generated if you feed the command stream output by
    *        Gnuplot::GenerateOutput to the gnuplot program.
-   * \param title title line of the plot page 
+   * \param title title line of the plot page
    */
-  Gnuplot (const std::string& outputFilename="", const std::string& title = "");
+  Gnuplot (const std::string& outputFilename = "", const std::string& title = "");
 
   /**
    * \param outputFilename the name of the file where the rendering of the
@@ -517,7 +521,7 @@ public:
    * be generated.
    */
   void GenerateOutput (std::ostream &os);
- 
+
   /**
    * \param osControl the output stream on which the relevant gnuplot
    * control commands should be generated. Including output file and

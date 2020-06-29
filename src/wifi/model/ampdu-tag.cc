@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Ghada Badawy <gbadawy@gmail.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ampdu-tag.h"
@@ -44,9 +44,8 @@ AmpduTag::GetInstanceTypeId (void) const
 
 AmpduTag::AmpduTag ()
   : m_nbOfMpdus (0),
-    m_duration (Seconds(0))
-{
-}
+    m_duration (Seconds (0))
+{}
 
 void
 AmpduTag::SetRemainingNbOfMpdus (uint8_t nbOfMpdus)
@@ -57,7 +56,7 @@ AmpduTag::SetRemainingNbOfMpdus (uint8_t nbOfMpdus)
 void
 AmpduTag::SetRemainingAmpduDuration (Time duration)
 {
-  NS_ASSERT (m_duration <= MilliSeconds(10));
+  NS_ASSERT (m_duration <= MilliSeconds (10));
   m_duration = duration;
 }
 

@@ -235,8 +235,7 @@ public:
       m_ackId (ackId),
       m_segsLeft (segs),
       m_expire (exp + Simulator::Now ())
-  {
-  }
+  {}
 
   // Fields
   /**
@@ -398,8 +397,7 @@ public:
    * Default constructor
    */
   DsrMaintainBuffer ()
-  {
-  }
+  {}
   /// Push entry in queue, if there is no entry with the same packet and destination address in queue.
   /// \param entry Maintain Buffer Entry
   /// \return true on success adding the Entry.

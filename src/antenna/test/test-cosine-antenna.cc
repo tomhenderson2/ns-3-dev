@@ -33,7 +33,8 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("TestCosineAntennaModel");
 
-enum CosineAntennaModelGainTestCondition  {
+enum CosineAntennaModelGainTestCondition
+{
   EQUAL = 0,
   LESSTHAN = 1
 };
@@ -43,7 +44,6 @@ class CosineAntennaModelTestCase : public TestCase
 public:
   static std::string BuildNameString (Angles a, double b, double o, double g);
   CosineAntennaModelTestCase (Angles a, double b, double o, double g, double expectedGainDb, CosineAntennaModelGainTestCondition cond);
-
 
 private:
   virtual void DoRun (void);
@@ -59,9 +59,9 @@ private:
 std::string CosineAntennaModelTestCase::BuildNameString (Angles a, double b, double o, double g)
 {
   std::ostringstream oss;
-  oss <<  "theta=" << a.theta << " , phi=" << a.phi 
+  oss <<  "theta=" << a.theta << " , phi=" << a.phi
       << ", beamdwidth=" << b << "deg"
-      << ", orientation=" << o 
+      << ", orientation=" << o
       << ", maxGain=" << g << " dB";
   return oss.str ();
 }
@@ -75,8 +75,7 @@ CosineAntennaModelTestCase::CosineAntennaModelTestCase (Angles a, double b, doub
     m_g (g),
     m_expectedGain (expectedGainDb),
     m_cond (cond)
-{
-}
+{}
 
 void
 CosineAntennaModelTestCase::DoRun ()
@@ -88,16 +87,16 @@ CosineAntennaModelTestCase::DoRun ()
   a->SetAttribute ("Orientation", DoubleValue (m_o));
   a->SetAttribute ("MaxGain", DoubleValue (m_g));
   double actualGain = a->GetGainDb (m_a);
-  switch (m_cond) 
+  switch (m_cond)
     {
-    case EQUAL:
-      NS_TEST_EXPECT_MSG_EQ_TOL (actualGain, m_expectedGain, 0.001, "wrong value of the radiation pattern");
-      break;
-    case LESSTHAN:
-      NS_TEST_EXPECT_MSG_LT (actualGain, m_expectedGain, "gain higher than expected");
-      break;
-    default:
-      break;
+      case EQUAL:
+        NS_TEST_EXPECT_MSG_EQ_TOL (actualGain, m_expectedGain, 0.001, "wrong value of the radiation pattern");
+        break;
+      case LESSTHAN:
+        NS_TEST_EXPECT_MSG_LT (actualGain, m_expectedGain, "gain higher than expected");
+        break;
+      default:
+        break;
     }
 }
 
@@ -112,7 +111,7 @@ public:
 
 CosineAntennaModelTestSuite::CosineAntennaModelTestSuite ()
   : TestSuite ("cosine-antenna-model", UNIT)
-{ 
+{
   // to calculate the azimut angle offset for a given gain in db:
   // phideg = (2*acos(10^(targetgaindb/(20*n))))*180/pi
   // e.g., with a 60 deg beamwidth, gain is -20dB at +- 74.945 degrees from boresight
@@ -201,6 +200,6 @@ CosineAntennaModelTestSuite::CosineAntennaModelTestSuite ()
   AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians (-100),  9.5),       100,        -150,        4,             1,     EQUAL), TestCase::QUICK);
   AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians (-200),  9.5),       100,        -150,       -1,            -4,     EQUAL), TestCase::QUICK);
 
-};
+}
 
 static CosineAntennaModelTestSuite staticCosineAntennaModelTestSuiteInstance;

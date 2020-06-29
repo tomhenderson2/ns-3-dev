@@ -43,7 +43,6 @@ public:
   ConstantRateWifiManager ();
   virtual ~ConstantRateWifiManager ();
 
-
 private:
   //overridden from base class
   WifiRemoteStation* DoCreateStation (void) const;

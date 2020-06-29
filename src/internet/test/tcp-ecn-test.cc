@@ -113,8 +113,7 @@ public:
    */
   TcpSocketCongestedRouter (const TcpSocketCongestedRouter &other)
     : TcpSocketMsgBase (other)
-  {
-  }
+  {}
 
   void SetTestCase (uint8_t testCase);
 
@@ -391,13 +390,12 @@ TcpSocketCongestedRouter::Fork (void)
 
 TcpEcnTest::TcpEcnTest (uint32_t testcase, const std::string &desc)
   : TcpGeneralTest (desc),
-  m_cwndChangeCount (0),
-  m_senderSent (0),
-  m_senderReceived (0),
-  m_receiverReceived (0),
-  m_testcase (testcase)
-{
-}
+    m_cwndChangeCount (0),
+    m_senderSent (0),
+    m_senderReceived (0),
+    m_receiverReceived (0),
+    m_testcase (testcase)
+{}
 
 void
 TcpEcnTest::ConfigureProperties ()

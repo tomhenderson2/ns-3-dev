@@ -1,8 +1,8 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /* vim: set ts=2 sw=2 sta expandtab ai si cin: */
-/* 
+/*
  * Copyright (c) 2009 Drexel University
- * 
+ *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
- * 
+ *
  * Author: Tom Wambold <tom5760@gmail.com>
  */
 /* These classes implement RFC 5444 - The Generalized Mobile Ad Hoc Network
@@ -265,7 +265,7 @@ PbbTlvBlock::Print (std::ostream &os, int level) const
 
   for (ConstIterator iter = Begin (); iter != End (); iter++)
     {
-      (*iter)->Print (os, level+2);
+      (*iter)->Print (os, level + 2);
     }
 
   os << prefix << "\t]" << std::endl;
@@ -506,7 +506,7 @@ PbbAddressTlvBlock::Print (std::ostream &os, int level) const
 
   for (ConstIterator iter = Begin (); iter != End (); iter++)
     {
-      (*iter)->Print (os, level+2);
+      (*iter)->Print (os, level + 2);
     }
 
   os << prefix << "\t]" << std::endl;
@@ -839,7 +839,7 @@ PbbPacket::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PbbPacket")
     .SetParent<Header> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<PbbPacket> ()
   ;
   return tid;
@@ -988,7 +988,9 @@ PbbPacket::operator== (const PbbPacket &other) const
   if (HasSequenceNumber ())
     {
       if (GetSequenceNumber () != other.GetSequenceNumber ())
-        return false;
+        {
+          return false;
+        }
     }
 
   if (m_tlvList != other.m_tlvList)
@@ -1515,16 +1517,16 @@ PbbMessage::DeserializeMessage (Buffer::Iterator &start)
 
   switch (addrlen)
     {
-    case 0:
-    case IPV4:
-      newmsg = Create<PbbMessageIpv4> ();
-      break;
-    case IPV6:
-      newmsg = Create<PbbMessageIpv6> ();
-      break;
-    default:
-      return 0;
-      break;
+      case 0:
+      case IPV4:
+        newmsg = Create<PbbMessageIpv4> ();
+        break;
+      case IPV6:
+        newmsg = Create<PbbMessageIpv6> ();
+        break;
+      default:
+        return 0;
+        break;
     }
   newmsg->Deserialize (start);
   return newmsg;
@@ -1616,13 +1618,13 @@ PbbMessage::Print (std::ostream &os, int level) const
       os << prefix << "\tseqnum = " << GetSequenceNumber () << std::endl;
     }
 
-  m_tlvList.Print (os, level+1);
+  m_tlvList.Print (os, level + 1);
 
   for (ConstAddressBlockIterator iter = AddressBlockBegin ();
        iter != AddressBlockEnd ();
        iter++)
     {
-      (*iter)->Print (os, level+1);
+      (*iter)->Print (os, level + 1);
     }
   os << prefix << "}" << std::endl;
 }
@@ -2410,7 +2412,7 @@ PbbAddressBlock::Print (std::ostream &os, int level) const
       os << prefix << "\t\t" << (int)(*iter) << std::endl;
     }
 
-  m_addressTlvList.Print (os, level+1);
+  m_addressTlvList.Print (os, level + 1);
 }
 
 bool
@@ -2468,15 +2470,15 @@ PbbAddressBlock::GetPrefixFlags (void) const
   NS_LOG_FUNCTION (this);
   switch (PrefixSize ())
     {
-    case 0:
-      return 0;
-      break;
-    case 1:
-      return AHAS_SINGLE_PRE_LEN;
-      break;
-    default:
-      return AHAS_MULTI_PRE_LEN;
-      break;
+      case 0:
+        return 0;
+        break;
+      case 1:
+        return AHAS_SINGLE_PRE_LEN;
+        break;
+      default:
+        return AHAS_MULTI_PRE_LEN;
+        break;
     }
 
   /* Quiet compiler */
@@ -2488,7 +2490,7 @@ PbbAddressBlock::GetHeadTail (uint8_t *head, uint8_t &headlen,
                               uint8_t *tail, uint8_t &taillen) const
 {
   NS_LOG_FUNCTION (this << &head << static_cast<uint32_t> (headlen)
-                   << &tail << static_cast<uint32_t> (taillen));
+                        << &tail << static_cast<uint32_t> (taillen));
   headlen = GetAddressLength ();
   taillen = headlen;
 
@@ -2817,8 +2819,8 @@ PbbTlv::GetSerializedSize (void) const
       if (GetValue ().GetSize () > 255)
         {
           size += 2;
-        } 
-      else 
+        }
+      else
         {
           size++;
         }
@@ -2852,14 +2854,14 @@ PbbTlv::Serialize (Buffer::Iterator &start) const
         {
           flags |= THAS_MULTI_INDEX;
           start.WriteU8 (GetIndexStop ());
-        } 
+        }
       else
         {
           flags |= THAS_SINGLE_INDEX;
         }
     }
 
-  if (HasValue ()) 
+  if (HasValue ())
     {
       flags |= THAS_VALUE;
 
@@ -3028,7 +3030,7 @@ PbbTlv::operator!= (const PbbTlv &other) const
 
 /* End PbbTlv Class */
 
-void 
+void
 PbbAddressTlv::SetIndexStart (uint8_t index)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (index));
@@ -3049,7 +3051,7 @@ PbbAddressTlv::HasIndexStart (void) const
   return PbbTlv::HasIndexStart ();
 }
 
-void 
+void
 PbbAddressTlv::SetIndexStop (uint8_t index)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (index));

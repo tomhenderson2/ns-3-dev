@@ -58,6 +58,7 @@ class UniformRandomVariable;
 class Ipv4ClickRouting : public Ipv4RoutingProtocol
 {
 #ifdef NS3_CLICK
+
 public:
   // Allow test cases to access private members
   friend class ::ClickTrivialTest;
@@ -70,6 +71,7 @@ public:
   virtual ~Ipv4ClickRouting ();
 
   Ptr<UniformRandomVariable> GetRandomVariable (void);
+
 protected:
   virtual void DoInitialize (void);
 
@@ -122,7 +124,6 @@ public:
    * \brief Sets an interface to run on promiscuous mode.
    */
   void SetPromisc (int ifid);
-
 
 private:
   simclick_node_t *m_simNode;

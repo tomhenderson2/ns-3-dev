@@ -49,12 +49,10 @@ private:
 
 Ns3WimaxFragmentationTestCase::Ns3WimaxFragmentationTestCase ()
   : TestCase ("Test the packet fragmentation and defragmentation.")
-{
-}
+{}
 
 Ns3WimaxFragmentationTestCase::~Ns3WimaxFragmentationTestCase ()
-{
-}
+{}
 
 void
 Ns3WimaxFragmentationTestCase::DoRun (void)

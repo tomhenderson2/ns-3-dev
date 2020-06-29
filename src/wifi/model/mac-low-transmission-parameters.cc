@@ -29,8 +29,7 @@ MacLowTransmissionParameters::MacLowTransmissionParameters ()
     m_waitAck (ACK_NONE),
     m_sendBar (BLOCK_ACK_REQUEST_NONE),
     m_sendRts (false)
-{
-}
+{}
 
 void
 MacLowTransmissionParameters::EnableNextData (uint32_t size)
@@ -49,21 +48,21 @@ MacLowTransmissionParameters::EnableBlockAck (BlockAckType type)
 {
   switch (type)
     {
-    case BlockAckType::BASIC_BLOCK_ACK:
-      m_waitAck = BLOCK_ACK_BASIC;
-      break;
-    case BlockAckType::COMPRESSED_BLOCK_ACK:
-      m_waitAck = BLOCK_ACK_COMPRESSED;
-      break;
-    case BlockAckType::EXTENDED_COMPRESSED_BLOCK_ACK:
-      m_waitAck = BLOCK_ACK_EXTENDED_COMPRESSED;
-      break;
-    case BlockAckType::MULTI_TID_BLOCK_ACK:
-      m_waitAck = BLOCK_ACK_MULTI_TID;
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown Block ack type");
-      break;
+      case BlockAckType::BASIC_BLOCK_ACK:
+        m_waitAck = BLOCK_ACK_BASIC;
+        break;
+      case BlockAckType::COMPRESSED_BLOCK_ACK:
+        m_waitAck = BLOCK_ACK_COMPRESSED;
+        break;
+      case BlockAckType::EXTENDED_COMPRESSED_BLOCK_ACK:
+        m_waitAck = BLOCK_ACK_EXTENDED_COMPRESSED;
+        break;
+      case BlockAckType::MULTI_TID_BLOCK_ACK:
+        m_waitAck = BLOCK_ACK_MULTI_TID;
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown Block ack type");
+        break;
     }
 
   // Reset m_sendBar
@@ -75,21 +74,21 @@ MacLowTransmissionParameters::EnableBlockAckRequest (BlockAckType type)
 {
   switch (type)
     {
-    case BlockAckType::BASIC_BLOCK_ACK:
-      m_sendBar = BLOCK_ACK_REQUEST_BASIC;
-      break;
-    case BlockAckType::COMPRESSED_BLOCK_ACK:
-      m_sendBar = BLOCK_ACK_REQUEST_COMPRESSED;
-      break;
-    case BlockAckType::EXTENDED_COMPRESSED_BLOCK_ACK:
-      m_sendBar = BLOCK_ACK_REQUEST_EXTENDED_COMPRESSED;
-      break;
-    case BlockAckType::MULTI_TID_BLOCK_ACK:
-      m_sendBar = BLOCK_ACK_REQUEST_MULTI_TID;
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown Block Ack Request type");
-      break;
+      case BlockAckType::BASIC_BLOCK_ACK:
+        m_sendBar = BLOCK_ACK_REQUEST_BASIC;
+        break;
+      case BlockAckType::COMPRESSED_BLOCK_ACK:
+        m_sendBar = BLOCK_ACK_REQUEST_COMPRESSED;
+        break;
+      case BlockAckType::EXTENDED_COMPRESSED_BLOCK_ACK:
+        m_sendBar = BLOCK_ACK_REQUEST_EXTENDED_COMPRESSED;
+        break;
+      case BlockAckType::MULTI_TID_BLOCK_ACK:
+        m_sendBar = BLOCK_ACK_REQUEST_MULTI_TID;
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown Block Ack Request type");
+        break;
     }
 
   // Reset m_waitAck
@@ -140,15 +139,15 @@ MacLowTransmissionParameters::MustWaitBlockAck (void) const
   bool ret;
   switch (m_waitAck)
     {
-    case BLOCK_ACK_BASIC:
-    case BLOCK_ACK_COMPRESSED:
-    case BLOCK_ACK_EXTENDED_COMPRESSED:
-    case BLOCK_ACK_MULTI_TID:
-      ret = true;
-      break;
-    default:
-      ret = false;
-      break;
+      case BLOCK_ACK_BASIC:
+      case BLOCK_ACK_COMPRESSED:
+      case BLOCK_ACK_EXTENDED_COMPRESSED:
+      case BLOCK_ACK_MULTI_TID:
+        ret = true;
+        break;
+      default:
+        ret = false;
+        break;
     }
   return ret;
 }
@@ -159,21 +158,21 @@ MacLowTransmissionParameters::GetBlockAckType (void) const
   BlockAckType type;
   switch (m_waitAck)
     {
-    case BLOCK_ACK_BASIC:
-      type = BlockAckType::BASIC_BLOCK_ACK;
-      break;
-    case BLOCK_ACK_COMPRESSED:
-      type = BlockAckType::COMPRESSED_BLOCK_ACK;
-      break;
-    case BLOCK_ACK_EXTENDED_COMPRESSED:
-      type = BlockAckType::EXTENDED_COMPRESSED_BLOCK_ACK;
-      break;
-    case BLOCK_ACK_MULTI_TID:
-      type = BlockAckType::MULTI_TID_BLOCK_ACK;
-      break;
-    default:
-      NS_FATAL_ERROR ("Block ack is not used");
-      break;
+      case BLOCK_ACK_BASIC:
+        type = BlockAckType::BASIC_BLOCK_ACK;
+        break;
+      case BLOCK_ACK_COMPRESSED:
+        type = BlockAckType::COMPRESSED_BLOCK_ACK;
+        break;
+      case BLOCK_ACK_EXTENDED_COMPRESSED:
+        type = BlockAckType::EXTENDED_COMPRESSED_BLOCK_ACK;
+        break;
+      case BLOCK_ACK_MULTI_TID:
+        type = BlockAckType::MULTI_TID_BLOCK_ACK;
+        break;
+      default:
+        NS_FATAL_ERROR ("Block ack is not used");
+        break;
     }
   return type;
 }
@@ -184,15 +183,15 @@ MacLowTransmissionParameters::MustSendBlockAckRequest (void) const
   bool ret;
   switch (m_sendBar)
     {
-    case BLOCK_ACK_REQUEST_BASIC:
-    case BLOCK_ACK_REQUEST_COMPRESSED:
-    case BLOCK_ACK_REQUEST_EXTENDED_COMPRESSED:
-    case BLOCK_ACK_REQUEST_MULTI_TID:
-      ret = true;
-      break;
-    default:
-      ret = false;
-      break;
+      case BLOCK_ACK_REQUEST_BASIC:
+      case BLOCK_ACK_REQUEST_COMPRESSED:
+      case BLOCK_ACK_REQUEST_EXTENDED_COMPRESSED:
+      case BLOCK_ACK_REQUEST_MULTI_TID:
+        ret = true;
+        break;
+      default:
+        ret = false;
+        break;
     }
   return ret;
 }
@@ -203,21 +202,21 @@ MacLowTransmissionParameters::GetBlockAckRequestType (void) const
   BlockAckType type;
   switch (m_sendBar)
     {
-    case BLOCK_ACK_REQUEST_BASIC:
-      type = BlockAckType::BASIC_BLOCK_ACK;
-      break;
-    case BLOCK_ACK_REQUEST_COMPRESSED:
-      type = BlockAckType::COMPRESSED_BLOCK_ACK;
-      break;
-    case BLOCK_ACK_REQUEST_EXTENDED_COMPRESSED:
-      type = BlockAckType::EXTENDED_COMPRESSED_BLOCK_ACK;
-      break;
-    case BLOCK_ACK_REQUEST_MULTI_TID:
-      type = BlockAckType::MULTI_TID_BLOCK_ACK;
-      break;
-    default:
-      NS_FATAL_ERROR ("Block ack request must not be sent");
-      break;
+      case BLOCK_ACK_REQUEST_BASIC:
+        type = BlockAckType::BASIC_BLOCK_ACK;
+        break;
+      case BLOCK_ACK_REQUEST_COMPRESSED:
+        type = BlockAckType::COMPRESSED_BLOCK_ACK;
+        break;
+      case BLOCK_ACK_REQUEST_EXTENDED_COMPRESSED:
+        type = BlockAckType::EXTENDED_COMPRESSED_BLOCK_ACK;
+        break;
+      case BLOCK_ACK_REQUEST_MULTI_TID:
+        type = BlockAckType::MULTI_TID_BLOCK_ACK;
+        break;
+      default:
+        NS_FATAL_ERROR ("Block ack request must not be sent");
+        break;
     }
   return type;
 }
@@ -244,48 +243,48 @@ MacLowTransmissionParameters::GetNextPacketSize (void) const
 std::ostream &operator << (std::ostream &os, const MacLowTransmissionParameters &params)
 {
   os << "["
-     << "send rts=" << params.m_sendRts << ", "
-     << "next size=" << params.m_nextSize << ", "
-     << "ack=";
+  << "send rts=" << params.m_sendRts << ", "
+  << "next size=" << params.m_nextSize << ", "
+  << "ack=";
   switch (params.m_waitAck)
     {
-    case MacLowTransmissionParameters::ACK_NONE:
-      os << "none, ";
-      break;
-    case MacLowTransmissionParameters::ACK_NORMAL:
-      os << "normal, ";
-      break;
-    case MacLowTransmissionParameters::BLOCK_ACK_BASIC:
-      os << "basic-block-ack, ";
-      break;
-    case MacLowTransmissionParameters::BLOCK_ACK_COMPRESSED:
-      os << "compressed-block-ack, ";
-      break;
-    case MacLowTransmissionParameters::BLOCK_ACK_EXTENDED_COMPRESSED:
-      os << "extended-compressed-block-ack, ";
-      break;
-    case MacLowTransmissionParameters::BLOCK_ACK_MULTI_TID:
-      os << "multi-tid-block-ack, ";
-      break;
+      case MacLowTransmissionParameters::ACK_NONE:
+        os << "none, ";
+        break;
+      case MacLowTransmissionParameters::ACK_NORMAL:
+        os << "normal, ";
+        break;
+      case MacLowTransmissionParameters::BLOCK_ACK_BASIC:
+        os << "basic-block-ack, ";
+        break;
+      case MacLowTransmissionParameters::BLOCK_ACK_COMPRESSED:
+        os << "compressed-block-ack, ";
+        break;
+      case MacLowTransmissionParameters::BLOCK_ACK_EXTENDED_COMPRESSED:
+        os << "extended-compressed-block-ack, ";
+        break;
+      case MacLowTransmissionParameters::BLOCK_ACK_MULTI_TID:
+        os << "multi-tid-block-ack, ";
+        break;
     }
   os << "bar=";
   switch (params.m_sendBar)
     {
-    case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_NONE:
-      os << "none";
-      break;
-    case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_BASIC:
-      os << "basic";
-      break;
-    case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_COMPRESSED:
-      os << "compressed";
-      break;
-    case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_EXTENDED_COMPRESSED:
-      os << "extended-compressed";
-      break;
-    case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_MULTI_TID:
-      os << "multi-tid";
-      break;
+      case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_NONE:
+        os << "none";
+        break;
+      case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_BASIC:
+        os << "basic";
+        break;
+      case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_COMPRESSED:
+        os << "compressed";
+        break;
+      case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_EXTENDED_COMPRESSED:
+        os << "extended-compressed";
+        break;
+      case MacLowTransmissionParameters::BLOCK_ACK_REQUEST_MULTI_TID:
+        os << "multi-tid";
+        break;
     }
   os << "]";
   return os;

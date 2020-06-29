@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef WIFI_MODE_H
@@ -220,7 +220,6 @@ public:
    */
   WifiMode (std::string name);
 
-
 private:
   /// allow WifiModeFactory class access
   friend class WifiModeFactory;
@@ -330,7 +329,6 @@ public:
   static WifiMode CreateWifiMcs (std::string uniqueName,
                                  uint8_t mcsValue,
                                  WifiModulationClass modClass);
-
 
 private:
   /// allow WifiMode class access

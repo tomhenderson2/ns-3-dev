@@ -105,8 +105,7 @@ private:
 
 
 UanExperiment::UanExperiment ()
-{
-}
+{}
 
 void
 UanExperiment::SetupPositions ()
@@ -156,7 +155,7 @@ UanExperiment::PrintReceivedPacket (Ptr<Socket> socket)
       uint8_t energyReading;
       packet->CopyData (&energyReading, 1);
 
-      if(Mac8Address::IsMatchingType (srcAddress))
+      if (Mac8Address::IsMatchingType (srcAddress))
         {
           NS_LOG_UNCOND ( "Time: " << Simulator::Now ().GetHours () << "h" << " | Node: " <<
                           Mac8Address::ConvertFrom (srcAddress) << " | Energy: " <<

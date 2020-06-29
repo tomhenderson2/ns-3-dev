@@ -153,14 +153,14 @@ Cost231PropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b
 
   double distance_km = distance * 1e-3;
 
-  double C_H = 0.8 + ((1.11 * std::log10(frequency_MHz)) - 0.7) * m_SSAntennaHeight - (1.56 * std::log10(frequency_MHz));
+  double C_H = 0.8 + ((1.11 * std::log10 (frequency_MHz)) - 0.7) * m_SSAntennaHeight - (1.56 * std::log10 (frequency_MHz));
 
   // from the COST231 wiki entry
   // See also http://www.lx.it.pt/cost231/final_report.htm
   // Ch. 4, eq. 4.4.3, pg. 135
 
-  double loss_in_db = 46.3 + (33.9 * std::log10(frequency_MHz)) - (13.82 * std::log10 (m_BSAntennaHeight)) - C_H
-		  	  	  + ((44.9 - 6.55 * std::log10 (m_BSAntennaHeight)) * std::log10 (distance_km)) + m_shadowing;
+  double loss_in_db = 46.3 + (33.9 * std::log10 (frequency_MHz)) - (13.82 * std::log10 (m_BSAntennaHeight)) - C_H
+    + ((44.9 - 6.55 * std::log10 (m_BSAntennaHeight)) * std::log10 (distance_km)) + m_shadowing;
 
   NS_LOG_DEBUG ("dist =" << distance << ", Path Loss = " << loss_in_db);
 

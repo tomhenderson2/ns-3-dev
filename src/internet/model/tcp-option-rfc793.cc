@@ -31,12 +31,10 @@ NS_LOG_COMPONENT_DEFINE ("TcpOptionRfc793");
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionEnd);
 
 TcpOptionEnd::TcpOptionEnd () : TcpOption ()
-{
-}
+{}
 
 TcpOptionEnd::~TcpOptionEnd ()
-{
-}
+{}
 
 TypeId
 TcpOptionEnd::GetTypeId (void)
@@ -103,12 +101,10 @@ NS_OBJECT_ENSURE_REGISTERED (TcpOptionNOP);
 
 TcpOptionNOP::TcpOptionNOP ()
   : TcpOption ()
-{
-}
+{}
 
 TcpOptionNOP::~TcpOptionNOP ()
-{
-}
+{}
 
 TypeId
 TcpOptionNOP::GetTypeId (void)
@@ -174,12 +170,10 @@ NS_OBJECT_ENSURE_REGISTERED (TcpOptionMSS);
 TcpOptionMSS::TcpOptionMSS ()
   : TcpOption (),
     m_mss (1460)
-{
-}
+{}
 
 TcpOptionMSS::~TcpOptionMSS ()
-{
-}
+{}
 
 TypeId
 TcpOptionMSS::GetTypeId (void)

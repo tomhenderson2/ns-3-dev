@@ -51,12 +51,10 @@ private:
 
 LtePdcpSpecificLteRlcSapUser::LtePdcpSpecificLteRlcSapUser (LtePdcp* pdcp)
   : m_pdcp (pdcp)
-{
-}
+{}
 
 LtePdcpSpecificLteRlcSapUser::LtePdcpSpecificLteRlcSapUser ()
-{
-}
+{}
 
 void
 LtePdcpSpecificLteRlcSapUser::ReceivePdcpPdu (Ptr<Packet> p)
@@ -91,7 +89,7 @@ LtePdcp::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LtePdcp")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddTraceSource ("TxPDU",
                      "PDU transmission notified to the RLC.",
                      MakeTraceSourceAccessor (&LtePdcp::m_txPdu),
@@ -100,7 +98,7 @@ LtePdcp::GetTypeId (void)
                      "PDU received.",
                      MakeTraceSourceAccessor (&LtePdcp::m_rxPdu),
                      "ns3::LtePdcp::PduRxTracedCallback")
-    ;
+  ;
   return tid;
 }
 
@@ -155,7 +153,7 @@ LtePdcp::GetLteRlcSapUser ()
   return m_rlcSapUser;
 }
 
-LtePdcp::Status 
+LtePdcp::Status
 LtePdcp::GetStatus ()
 {
   Status s;
@@ -164,7 +162,7 @@ LtePdcp::GetStatus ()
   return s;
 }
 
-void 
+void
 LtePdcp::SetStatus (Status s)
 {
   m_txSequenceNumber = s.txSn;
@@ -215,8 +213,8 @@ LtePdcp::DoReceivePdu (Ptr<Packet> p)
   PdcpTag pdcpTag;
   Time delay;
   p->FindFirstMatchingByteTag (pdcpTag);
-  delay = Simulator::Now() - pdcpTag.GetSenderTimestamp ();
-  m_rxPdu(m_rnti, m_lcid, p->GetSize (), delay.GetNanoSeconds ());
+  delay = Simulator::Now () - pdcpTag.GetSenderTimestamp ();
+  m_rxPdu (m_rnti, m_lcid, p->GetSize (), delay.GetNanoSeconds ());
 
   LtePdcpHeader pdcpHeader;
   p->RemoveHeader (pdcpHeader);

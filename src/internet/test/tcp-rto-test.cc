@@ -201,12 +201,12 @@ protected:
 
   virtual void ConfigureEnvironment ();
 
-    /**
-   * \brief Called when a packet has been dropped.
-   * \param ipH IPv4 header.
-   * \param tcpH TCP header.
-   * \param p The packet.
-   */
+  /**
+ * \brief Called when a packet has been dropped.
+ * \param ipH IPv4 header.
+ * \param tcpH TCP header.
+ * \param p The packet.
+ */
   void PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
 
 private:
@@ -230,7 +230,7 @@ TcpSsThreshRtoTest::ConfigureEnvironment ()
 {
   TcpGeneralTest::ConfigureEnvironment ();
   SetAppPktCount (100);
-  SetAppPktInterval (MicroSeconds(100));
+  SetAppPktInterval (MicroSeconds (100));
   SetPropagationDelay (MilliSeconds (1));
 }
 
@@ -239,7 +239,7 @@ TcpSsThreshRtoTest::CreateSenderSocket (Ptr<Node> node)
 {
   Ptr<TcpSocketMsgBase> socket = TcpGeneralTest::CreateSenderSocket (node);
   socket->SetAttribute ("MinRto", TimeValue (m_minRtoTime));
-  NS_LOG_DEBUG("TcpSsThreshRtoTest create sender socket");
+  NS_LOG_DEBUG ("TcpSsThreshRtoTest create sender socket");
 
   return socket;
 }
@@ -247,11 +247,11 @@ TcpSsThreshRtoTest::CreateSenderSocket (Ptr<Node> node)
 Ptr<ErrorModel>
 TcpSsThreshRtoTest::CreateReceiverErrorModel ()
 {
-  NS_LOG_DEBUG("TcpSsThreshRtoTest create errorModel");
+  NS_LOG_DEBUG ("TcpSsThreshRtoTest create errorModel");
 
   Ptr<TcpSeqErrorModel> errorModel = CreateObject<TcpSeqErrorModel> ();
 
-  for (uint32_t i = 0; i<3; ++i)
+  for (uint32_t i = 0; i < 3; ++i)
     {
       errorModel->AddSeqToKill (SequenceNumber32 (m_seqToDrop));
     }
@@ -263,7 +263,7 @@ TcpSsThreshRtoTest::CreateReceiverErrorModel ()
 
 void
 TcpSsThreshRtoTest::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH,
-                            Ptr<const Packet> p)
+                                Ptr<const Packet> p)
 {
   NS_LOG_DEBUG ("DROPPED! " << tcpH);
 }
@@ -292,7 +292,7 @@ TcpSsThreshRtoTest::BeforeRTOExpired (const Ptr<const TcpSocketState> tcb, Socke
   if (who == SENDER)
     {
       m_bytesInFlightBeforeRto = m_bytesInFlight;
-      NS_LOG_DEBUG("BytesInFlight before RTO Expired " << m_bytesInFlight);
+      NS_LOG_DEBUG ("BytesInFlight before RTO Expired " << m_bytesInFlight);
     }
 }
 
@@ -300,10 +300,10 @@ void
 TcpSsThreshRtoTest::AfterRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho who)
 {
   NS_LOG_DEBUG ("After RTO for " << who);
-  Ptr<TcpSocketMsgBase> senderSocket = GetSenderSocket();
+  Ptr<TcpSocketMsgBase> senderSocket = GetSenderSocket ();
 
-  // compute the ssThresh according to RFC 5681, using the 
-  uint32_t ssThresh = std::max(m_bytesInFlightBeforeRto/2, 2*tcb->m_segmentSize);
+  // compute the ssThresh according to RFC 5681, using the
+  uint32_t ssThresh = std::max (m_bytesInFlightBeforeRto / 2, 2 * tcb->m_segmentSize);
 
   NS_LOG_DEBUG ("ssThresh " << ssThresh << " m_ssThreshSocket " << m_ssThreshSocket);
 
@@ -386,7 +386,7 @@ TcpTimeRtoTest::CreateReceiverErrorModel ()
   Ptr<TcpSeqErrorModel> errorModel = CreateObject<TcpSeqErrorModel> ();
 
   // Drop packet for 7 times. At the 7th, the connection should be dropped.
-  for (uint32_t i = 0; i<7; ++i)
+  for (uint32_t i = 0; i < 7; ++i)
     {
       errorModel->AddSeqToKill (SequenceNumber32 (1));
     }
@@ -434,13 +434,13 @@ TcpTimeRtoTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
               Time clockGranularity = GetClockGranularity (SENDER);
               m_previousRTO = rttEstimator->GetEstimate ();
 
-              if (clockGranularity > rttEstimator->GetVariation ()*4)
+              if (clockGranularity > rttEstimator->GetVariation () * 4)
                 {
                   m_previousRTO += clockGranularity;
                 }
               else
                 {
-                  m_previousRTO += rttEstimator->GetVariation ()*4;
+                  m_previousRTO += rttEstimator->GetVariation () * 4;
                 }
 
               m_previousRTO = Max (m_previousRTO, GetMinRto (SENDER));
@@ -458,9 +458,7 @@ TcpTimeRtoTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
         }
     }
   else if (who == RECEIVER)
-    {
-
-    }
+    {}
 }
 
 void
@@ -478,7 +476,7 @@ TcpTimeRtoTest::AfterRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho 
 
   if (actualRto < Seconds (60))
     {
-      NS_TEST_ASSERT_MSG_EQ_TOL (actualRto, m_previousRTO+m_previousRTO, Seconds (0.01),
+      NS_TEST_ASSERT_MSG_EQ_TOL (actualRto, m_previousRTO + m_previousRTO, Seconds (0.01),
                                  "RTO has not doubled after an expiration");
       m_previousRTO += m_previousRTO;
     }
@@ -526,7 +524,7 @@ public:
         Time minRto = Seconds (0.5);
         // With RTO of 0.5 seconds, BytesInFlight winds down to zero before RTO
         AddTestCase (new TcpSsThreshRtoTest ((*it), seqToDrop, minRto, (*it).GetName () + " RTO ssthresh testing, set to 2*MSL"), TestCase::QUICK);
-        // With RTO of 0.005 seconds, FlightSize/2 > 2*SMSS 
+        // With RTO of 0.005 seconds, FlightSize/2 > 2*SMSS
         minRto = Seconds (0.005);
         AddTestCase (new TcpSsThreshRtoTest ((*it), seqToDrop, minRto, (*it).GetName () + " RTO ssthresh testing, set to half of BytesInFlight"), TestCase::QUICK);
         AddTestCase (new TcpTimeRtoTest ((*it), (*it).GetName () + " RTO timing testing"), TestCase::QUICK);

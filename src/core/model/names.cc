@@ -80,7 +80,9 @@ public:
 };
 
 NameNode::NameNode ()
-  : m_parent (0), m_name (""), m_object (0)
+  : m_parent (0),
+    m_name (""),
+    m_object (0)
 {}
 
 NameNode::NameNode (const NameNode &nameNode)
@@ -102,7 +104,9 @@ NameNode::operator = (const NameNode &rhs)
 }
 
 NameNode::NameNode (NameNode *parent, std::string name, Ptr<Object> object)
-  : m_parent (parent), m_name (name), m_object (object)
+  : m_parent (parent),
+    m_name (name),
+    m_object (object)
 {
   NS_LOG_FUNCTION (this << parent << name << object);
 }
@@ -249,7 +253,7 @@ public:
   Ptr<Object> Find (Ptr<Object> context, std::string name);
 
 private:
-  
+
   /**
    * Check if an object has a name.
    *
@@ -630,7 +634,7 @@ NamesPriv::Find (std::string path)
   //
   // The start of the search is always at the root of the name space.
   //
-  for (;;)
+  for (;; )
     {
       NS_LOG_LOGIC ("Looking for the object of name " << remaining);
       offset = remaining.find ("/");

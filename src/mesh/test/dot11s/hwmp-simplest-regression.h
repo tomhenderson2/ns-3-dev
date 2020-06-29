@@ -39,7 +39,7 @@ using namespace ns3;
  *
  *                                        !!! PMP routines:
  * <-----------|----------->|             Beacon
- *             |<-----------|             Peer Link Open frame 
+ *             |<-----------|             Peer Link Open frame
  *             |----------->|             Peer Link Open frame
  *             |----------->|             Peer Link Confirm frame
  *             |<-----------|             Peer Link Confirm frame
@@ -71,7 +71,7 @@ class HwmpSimplestRegressionTest : public TestCase
 {
 public:
   HwmpSimplestRegressionTest ();
-  virtual ~HwmpSimplestRegressionTest();
+  virtual ~HwmpSimplestRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function

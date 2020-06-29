@@ -48,7 +48,6 @@ private:
   uint16_t m_lastSequenceControl; ///< last sequence control
   Fragments m_fragments; ///< fragments
 
-
 public:
   OriginatorRxStatus ()
   {

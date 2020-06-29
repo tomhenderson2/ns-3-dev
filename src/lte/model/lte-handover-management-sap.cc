@@ -25,13 +25,11 @@ namespace ns3 {
 
 
 LteHandoverManagementSapProvider::~LteHandoverManagementSapProvider ()
-{
-}
+{}
 
 
 LteHandoverManagementSapUser::~LteHandoverManagementSapUser ()
-{
-}
+{}
 
 
 } // end of namespace ns3

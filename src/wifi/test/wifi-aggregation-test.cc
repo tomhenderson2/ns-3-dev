@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/string.h"
@@ -66,8 +66,7 @@ private:
 
 AmpduAggregationTest::AmpduAggregationTest ()
   : TestCase ("Check the correctness of MPDU aggregation operations")
-{
-}
+{}
 
 void
 AmpduAggregationTest::DoRun (void)
@@ -272,8 +271,7 @@ private:
 
 TwoLevelAggregationTest::TwoLevelAggregationTest ()
   : TestCase ("Check the correctness of two-level aggregation operations")
-{
-}
+{}
 
 void
 TwoLevelAggregationTest::DoRun (void)
@@ -489,8 +487,7 @@ private:
 
 HeAggregationTest::HeAggregationTest ()
   : TestCase ("Check the correctness of 802.11ax aggregation operations")
-{
-}
+{}
 
 void
 HeAggregationTest::DoRunSubTest (uint16_t bufferSize)
@@ -583,16 +580,16 @@ HeAggregationTest::DoRunSubTest (uint16_t bufferSize)
       hdr.SetQosTid (0);
 
       m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (Create<WifiMacQueueItem> (pkt, hdr));
-  }
+    }
 
   WifiTxVector txVector = m_mac->GetBEQueue ()->GetLow ()->GetDataTxVector (Create<const WifiMacQueueItem> (pkt, hdr));
 
-  auto mpduList = m_mac->GetBEQueue ()->GetLow ()->GetMpduAggregator ()-> GetNextAmpdu (Create<WifiMacQueueItem> (pkt, hdr),
-                                                                                        txVector);
+  auto mpduList = m_mac->GetBEQueue ()->GetLow ()->GetMpduAggregator ()->GetNextAmpdu (Create<WifiMacQueueItem> (pkt, hdr),
+                                                                                       txVector);
   NS_TEST_EXPECT_MSG_EQ (mpduList.empty (), false, "MPDU aggregation failed");
   NS_TEST_EXPECT_MSG_EQ (mpduList.size (), bufferSize, "A-MPDU should countain " << bufferSize << " MPDUs");
   uint16_t expectedRemainingPacketsInQueue = 300 - bufferSize + 1;
-  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), expectedRemainingPacketsInQueue, "queue should contain 300 - "<< bufferSize - 1 << " = "<< expectedRemainingPacketsInQueue << " packets");
+  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), expectedRemainingPacketsInQueue, "queue should contain 300 - " << bufferSize - 1 << " = " << expectedRemainingPacketsInQueue << " packets");
 
   Simulator::Destroy ();
 
@@ -641,9 +638,8 @@ public:
 
   virtual void DoRun (void);
 
-
 private:
-  std::list<Ptr<const Packet>> m_packetList; ///< List of packets passed to the MAC
+  std::list<Ptr<const Packet> > m_packetList; ///< List of packets passed to the MAC
   std::vector<std::size_t> m_nMpdus;         ///< Number of MPDUs in PSDUs passed to the PHY
   std::vector<std::size_t> m_nMsdus;         ///< Number of MSDUs in MPDUs passed to the PHY
 
@@ -668,12 +664,10 @@ private:
 
 PreservePacketsInAmpdus::PreservePacketsInAmpdus ()
   : TestCase ("Test case to check that the Wifi Mac forwards up the same packets received at sender side.")
-{
-}
+{}
 
 PreservePacketsInAmpdus::~PreservePacketsInAmpdus ()
-{
-}
+{}
 
 void
 PreservePacketsInAmpdus::NotifyMacTransmit (Ptr<const Packet> packet)
@@ -790,11 +784,11 @@ PreservePacketsInAmpdus::DoRun (void)
   Ptr<QosTxop> qosTxop = ptr.Get<QosTxop> ();
 
   sta_device->GetMac ()->TraceConnectWithoutContext ("MacTx",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyMacTransmit, this));
+                                                     MakeCallback (&PreservePacketsInAmpdus::NotifyMacTransmit, this));
   qosTxop->GetLow ()->GetPhy ()->TraceConnectWithoutContext ("PhyTxPsduBegin",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyPsduForwardedDown, this));
+                                                             MakeCallback (&PreservePacketsInAmpdus::NotifyPsduForwardedDown, this));
   ap_device->GetMac ()->TraceConnectWithoutContext ("MacRx",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyMacForwardUp, this));
+                                                    MakeCallback (&PreservePacketsInAmpdus::NotifyMacForwardUp, this));
 
   Simulator::Stop (Seconds (5));
   Simulator::Run ();

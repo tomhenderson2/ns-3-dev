@@ -42,7 +42,7 @@ class BenchHeader : public Header
 public:
   BenchHeader ();
   /**
-   * Returns true if the header has been deserialized and the 
+   * Returns true if the header has been deserialized and the
    * deserialization was correct.  If Deserialize() has not yet been
    * called on the header, will return false.
    *
@@ -60,6 +60,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   /**
    * Get type name function
@@ -75,14 +76,14 @@ BenchHeader<N>::BenchHeader ()
 {}
 
 template <int N>
-bool 
+bool
 BenchHeader<N>::IsOk (void) const
 {
   return m_ok;
 }
 
 template <int N>
-std::string 
+std::string
 BenchHeader<N>::GetTypeName (void)
 {
   std::ostringstream oss;
@@ -91,7 +92,7 @@ BenchHeader<N>::GetTypeName (void)
 }
 
 template <int N>
-TypeId 
+TypeId
 BenchHeader<N>::GetTypeId (void)
 {
   static TypeId tid = TypeId (GetTypeName ().c_str ())
@@ -99,30 +100,30 @@ BenchHeader<N>::GetTypeId (void)
     .SetGroupName ("Utils")
     .HideFromDocumentation ()
     .AddConstructor<BenchHeader <N> > ()
-    ;
+  ;
   return tid;
 }
 template <int N>
-TypeId 
+TypeId
 BenchHeader<N>::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
 template <int N>
-void 
+void
 BenchHeader<N>::Print (std::ostream &os) const
 {
   NS_ASSERT (false);
 }
 template <int N>
-uint32_t 
+uint32_t
 BenchHeader<N>::GetSerializedSize (void) const
 {
   return N;
 }
 template <int N>
-void 
+void
 BenchHeader<N>::Serialize (Buffer::Iterator start) const
 {
   start.WriteU8 (N, N);
@@ -151,7 +152,8 @@ public:
    * Get the bench tag name.
    * \return the name.
    */
-  static std::string GetName (void) {
+  static std::string GetName (void)
+  {
     std::ostringstream oss;
     oss << "anon::BenchTag<" << N << ">";
     return oss.str ();
@@ -160,34 +162,40 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void) {
+  static TypeId GetTypeId (void)
+  {
     static TypeId tid = TypeId (GetName ().c_str ())
       .SetParent<Tag> ()
       .SetGroupName ("Utils")
       .HideFromDocumentation ()
       .AddConstructor<BenchTag<N> > ()
-      ;
+    ;
     return tid;
   }
-  virtual TypeId GetInstanceTypeId (void) const {
+  virtual TypeId GetInstanceTypeId (void) const
+  {
     return GetTypeId ();
   }
-  virtual uint32_t GetSerializedSize (void) const {
+  virtual uint32_t GetSerializedSize (void) const
+  {
     return N;
   }
-  virtual void Serialize (TagBuffer buf) const {
+  virtual void Serialize (TagBuffer buf) const
+  {
     for (uint32_t i = 0; i < N; ++i)
       {
         buf.WriteU8 (N);
       }
   }
-  virtual void Deserialize (TagBuffer buf) {
+  virtual void Deserialize (TagBuffer buf)
+  {
     for (uint32_t i = 0; i < N; ++i)
       {
         buf.ReadU8 ();
       }
   }
-  virtual void Print (std::ostream &os) const {
+  virtual void Print (std::ostream &os) const
+  {
     os << "N=" << N;
   }
   BenchTag ()
@@ -195,7 +203,7 @@ public:
 };
 
 
-static void 
+static void
 benchD (uint32_t n)
 {
   BenchHeader<25> ipv4;
@@ -203,23 +211,24 @@ benchD (uint32_t n)
   BenchTag<16> tag1;
   BenchTag<17> tag2;
 
-  for (uint32_t i = 0; i < n; i++) {
-    Ptr<Packet> p = Create<Packet> (2000);
-    p->AddPacketTag (tag1);
-    p->AddHeader (udp);
-    p->RemovePacketTag (tag1);
-    p->AddPacketTag (tag2);
-    p->AddHeader (ipv4);
-    Ptr<Packet> o = p->Copy ();
-    o->RemoveHeader (ipv4);
-    p->RemovePacketTag (tag2);
-    o->RemoveHeader (udp);
-  }
+  for (uint32_t i = 0; i < n; i++)
+    {
+      Ptr<Packet> p = Create<Packet> (2000);
+      p->AddPacketTag (tag1);
+      p->AddHeader (udp);
+      p->RemovePacketTag (tag1);
+      p->AddPacketTag (tag2);
+      p->AddHeader (ipv4);
+      Ptr<Packet> o = p->Copy ();
+      o->RemoveHeader (ipv4);
+      p->RemovePacketTag (tag2);
+      o->RemoveHeader (udp);
+    }
 }
 
 
 
-static void 
+static void
 benchA (uint32_t n)
 {
   BenchHeader<25> ipv4;
@@ -228,28 +237,30 @@ benchA (uint32_t n)
   // The original version of this program did not use BenchHeader::IsOK ()
   // Below are two asserts that suggest how it can be used.
   NS_ASSERT_MSG (ipv4.IsOk () == false, "IsOk() should be false before deserialization");
-  for (uint32_t i = 0; i < n; i++) {
-    Ptr<Packet> p = Create<Packet> (2000);
-    p->AddHeader (udp);
-    p->AddHeader (ipv4);
-    Ptr<Packet> o = p->Copy ();
-    o->RemoveHeader (ipv4);
-    o->RemoveHeader (udp);
-  }
+  for (uint32_t i = 0; i < n; i++)
+    {
+      Ptr<Packet> p = Create<Packet> (2000);
+      p->AddHeader (udp);
+      p->AddHeader (ipv4);
+      Ptr<Packet> o = p->Copy ();
+      o->RemoveHeader (ipv4);
+      o->RemoveHeader (udp);
+    }
   NS_ASSERT_MSG (ipv4.IsOk () == true, "IsOk() should be true after deserialization");
 }
 
-static void 
+static void
 benchB (uint32_t n)
 {
   BenchHeader<25> ipv4;
   BenchHeader<8> udp;
 
-  for (uint32_t i = 0; i < n; i++) {
-    Ptr<Packet> p = Create<Packet> (2000);
-    p->AddHeader (udp);
-    p->AddHeader (ipv4);
-  }
+  for (uint32_t i = 0; i < n; i++)
+    {
+      Ptr<Packet> p = Create<Packet> (2000);
+      p->AddHeader (udp);
+      p->AddHeader (ipv4);
+    }
 }
 
 static void
@@ -260,7 +271,7 @@ C2 (Ptr<Packet> p)
   p->RemoveHeader (udp);
 }
 
-static void 
+static void
 C1 (Ptr<Packet> p)
 {
   BenchHeader<25> ipv4;
@@ -274,12 +285,13 @@ benchC (uint32_t n)
   BenchHeader<25> ipv4;
   BenchHeader<8> udp;
 
-  for (uint32_t i = 0; i < n; i++) {
-    Ptr<Packet> p = Create<Packet> (2000);
-    p->AddHeader (udp);
-    p->AddHeader (ipv4);
-    C1 (p);
-  }
+  for (uint32_t i = 0; i < n; i++)
+    {
+      Ptr<Packet> p = Create<Packet> (2000);
+      p->AddHeader (udp);
+      p->AddHeader (ipv4);
+      C1 (p);
+    }
 }
 
 static void
@@ -288,26 +300,27 @@ benchFragment (uint32_t n)
   BenchHeader<25> ipv4;
   BenchHeader<8> udp;
 
-  for (uint32_t i= 0; i < n; i++) {
-    Ptr<Packet> p = Create<Packet> (2000);
-    p->AddHeader (udp);
-    p->AddHeader (ipv4);
+  for (uint32_t i = 0; i < n; i++)
+    {
+      Ptr<Packet> p = Create<Packet> (2000);
+      p->AddHeader (udp);
+      p->AddHeader (ipv4);
 
-    Ptr<Packet> frag0 = p->CreateFragment (0, 250);
-    Ptr<Packet> frag1 = p->CreateFragment (250, 250);
-    Ptr<Packet> frag2 = p->CreateFragment (500, 500);
-    Ptr<Packet> frag3 = p->CreateFragment (1000, 500);
-    Ptr<Packet> frag4 = p->CreateFragment (1500, 500);
+      Ptr<Packet> frag0 = p->CreateFragment (0, 250);
+      Ptr<Packet> frag1 = p->CreateFragment (250, 250);
+      Ptr<Packet> frag2 = p->CreateFragment (500, 500);
+      Ptr<Packet> frag3 = p->CreateFragment (1000, 500);
+      Ptr<Packet> frag4 = p->CreateFragment (1500, 500);
 
-    /* Mix fragments in different order */
-    frag2->AddAtEnd (frag3);
-    frag4->AddAtEnd (frag1);
-    frag2->AddAtEnd (frag4);
-    frag0->AddAtEnd (frag2);
+      /* Mix fragments in different order */
+      frag2->AddAtEnd (frag3);
+      frag4->AddAtEnd (frag1);
+      frag2->AddAtEnd (frag4);
+      frag0->AddAtEnd (frag2);
 
-    frag0->RemoveHeader (ipv4);
-    frag0->RemoveHeader (udp);
-  }
+      frag0->RemoveHeader (ipv4);
+      frag0->RemoveHeader (udp);
+    }
 }
 
 static void
@@ -329,24 +342,24 @@ benchByteTags (uint32_t n)
 }
 
 static uint64_t
-runBenchOneIteration (void (*bench) (uint32_t), uint32_t n)
+runBenchOneIteration (void (*bench)(uint32_t), uint32_t n)
 {
   SystemWallClockMs time;
   time.Start ();
-  (*bench) (n);
+  (*bench)(n);
   uint64_t deltaMs = time.End ();
   return deltaMs;
 }
 
 
 static void
-runBench (void (*bench) (uint32_t), uint32_t n, uint32_t minIterations, char const *name)
+runBench (void (*bench)(uint32_t), uint32_t n, uint32_t minIterations, char const *name)
 {
-  uint64_t minDelay = std::numeric_limits<uint64_t>::max();
+  uint64_t minDelay = std::numeric_limits<uint64_t>::max ();
   for (uint32_t i = 0; i < minIterations; i++)
     {
-      uint64_t delay = runBenchOneIteration(bench, n);
-      minDelay = std::min(minDelay, delay);
+      uint64_t delay = runBenchOneIteration (bench, n);
+      minDelay = std::min (minDelay, delay);
     }
   double ps = n;
   ps *= 1000;
@@ -373,7 +386,7 @@ int main (int argc, char *argv[])
   if (n == 0)
     {
       std::cerr << "Error-- number of packets must be specified " <<
-        "by command-line argument --n=(number of packets)" << std::endl;
+      "by command-line argument --n=(number of packets)" << std::endl;
       exit (1);
     }
   std::cout << "Running bench-packets with n=" << n << std::endl;

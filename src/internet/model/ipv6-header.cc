@@ -255,7 +255,7 @@ std::string Ipv6Header::DscpTypeToString (DscpType dscp) const
         return "CS7";
       default:
         return "Unrecognized DSCP";
-    };
+    }
 }
 
 Ipv6Header::EcnType
@@ -281,7 +281,7 @@ std::string Ipv6Header::EcnTypeToString (EcnType ecn) const
         return "CE";
       default:
         return "Unknown ECN codepoint";
-    };
+    }
 }
 
 } /* namespace ns3 */

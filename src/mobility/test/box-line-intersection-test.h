@@ -88,10 +88,16 @@ private:
    */
   Vector CreatePosition (uint16_t index, double boxHeight);
 
-  uint16_t m_indexPos1 {0}; //!< First position index
-  uint16_t m_indexPos2 {0}; //!< Second position index
+  uint16_t m_indexPos1 {
+    0
+  };                        //!< First position index
+  uint16_t m_indexPos2 {
+    0
+  };                        //!< Second position index
   Box m_box; //!< The box to check the intersection with
-  bool m_intersect {false}; /**< Flag to indicate the intersection.
+  bool m_intersect {
+    false
+  };                        /**< Flag to indicate the intersection.
                              * True, for intersection, false otherwise.
                              */
 

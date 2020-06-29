@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "he-capabilities.h"
@@ -494,10 +494,10 @@ std::ostream &
 operator << (std::ostream &os, const HeCapabilities &HeCapabilities)
 {
   os << HeCapabilities.GetHeMacCapabilitiesInfo1 () << "|"
-     << +HeCapabilities.GetHeMacCapabilitiesInfo2 () << "|"
-     << HeCapabilities.GetHePhyCapabilitiesInfo1 () << "|"
-     << +HeCapabilities.GetHePhyCapabilitiesInfo2 () << "|"
-     << HeCapabilities.GetSupportedMcsAndNss ();
+  << +HeCapabilities.GetHeMacCapabilitiesInfo2 () << "|"
+  << HeCapabilities.GetHePhyCapabilitiesInfo1 () << "|"
+  << +HeCapabilities.GetHePhyCapabilitiesInfo2 () << "|"
+  << HeCapabilities.GetSupportedMcsAndNss ();
   return os;
 }
 

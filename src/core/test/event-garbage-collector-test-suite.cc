@@ -61,7 +61,9 @@ public:
 };
 
 EventGarbageCollectorTestCase::EventGarbageCollectorTestCase ()
-  : TestCase ("EventGarbageCollector"), m_counter (0), m_events (0)
+  : TestCase ("EventGarbageCollector"),
+    m_counter (0),
+    m_events (0)
 {}
 
 EventGarbageCollectorTestCase::~EventGarbageCollectorTestCase ()

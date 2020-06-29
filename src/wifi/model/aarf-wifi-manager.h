@@ -50,7 +50,6 @@ public:
   AarfWifiManager ();
   virtual ~AarfWifiManager ();
 
-
 private:
   // Overridden from base class.
   void DoInitialize (void);

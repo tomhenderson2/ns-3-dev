@@ -56,7 +56,6 @@ public:
   ArfWifiManager ();
   virtual ~ArfWifiManager ();
 
-
 private:
   // Overridden from base class.
   void DoInitialize (void);

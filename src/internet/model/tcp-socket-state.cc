@@ -98,8 +98,7 @@ TcpSocketState::TcpSocketState (const TcpSocketState &other)
     m_lastRtt (other.m_lastRtt),
     m_ecnMode (other.m_ecnMode),
     m_useEcn (other.m_useEcn)
-{
-}
+{}
 
 const char* const
 TcpSocketState::TcpCongStateName[TcpSocketState::CA_LAST_STATE] =

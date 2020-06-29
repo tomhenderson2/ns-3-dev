@@ -46,12 +46,10 @@ private:
 OneIntegerAverageTestCase::OneIntegerAverageTestCase ()
   : TestCase ("Average Object Test using One Integer")
 
-{
-}
+{}
 
 OneIntegerAverageTestCase::~OneIntegerAverageTestCase ()
-{
-}
+{}
 
 void
 OneIntegerAverageTestCase::DoRun (void)
@@ -115,12 +113,10 @@ private:
 FiveIntegersAverageTestCase::FiveIntegersAverageTestCase ()
   : TestCase ("Average Object Test using Five Integers")
 
-{
-}
+{}
 
 FiveIntegersAverageTestCase::~FiveIntegersAverageTestCase ()
-{
-}
+{}
 
 void
 FiveIntegersAverageTestCase::DoRun (void)
@@ -184,12 +180,10 @@ private:
 FiveDoublesAverageTestCase::FiveDoublesAverageTestCase ()
   : TestCase ("Average Object Test using Five Double Values")
 
-{
-}
+{}
 
 FiveDoublesAverageTestCase::~FiveDoublesAverageTestCase ()
-{
-}
+{}
 
 void
 FiveDoublesAverageTestCase::DoRun (void)

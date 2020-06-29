@@ -105,7 +105,7 @@ public:
    * \tparam Ts \deduced Argument types.
    * \param [in] args arguments
    */
-  template <typename... Ts>
+  template <typename ... Ts>
   void SetArguments (Ts&&... args);
   /**@}*/
 
@@ -150,7 +150,7 @@ Watchdog::SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr)
   m_impl = MakeTimerImpl (memPtr, objPtr);
 }
 
-template <typename... Ts>
+template <typename ... Ts>
 void
 Watchdog::SetArguments (Ts&&... args)
 {
@@ -159,7 +159,7 @@ Watchdog::SetArguments (Ts&&... args)
       NS_FATAL_ERROR ("You cannot set the arguments of a Watchdog before setting its function.");
       return;
     }
-  m_impl->SetArgs (std::forward<Ts>(args)...);
+  m_impl->SetArgs (std::forward<Ts> (args) ...);
 }
 
 } // namespace ns3

@@ -61,7 +61,7 @@ public:
    */
   static TypeId GetTypeId (void);
   JakesProcess ();
-  virtual ~JakesProcess();
+  virtual ~JakesProcess ();
   virtual void DoDispose ();
 
   /**
@@ -80,6 +80,7 @@ public:
    * \param model the propagation model using this class
    */
   void SetPropagationLossModel (Ptr<const PropagationLossModel> model);
+
 private:
   /**
    * This class Represents a single oscillator
@@ -104,6 +105,7 @@ private:
     double m_phase; //!< Phase \f$\phi_n\f$ of the oscillator
     double m_omega; //!< Rotation speed of the oscillator \f$\omega_d \cos(\alpha_n)\f$
   };
+
 private:
 
   /**
@@ -122,6 +124,7 @@ private:
    *
    */
   void ConstructOscillators ();
+
 private:
   std::vector<Oscillator> m_oscillators; //!< Vector of oscillators
   double m_omegaDopplerMax; //!< max rotation speed Doppler frequency

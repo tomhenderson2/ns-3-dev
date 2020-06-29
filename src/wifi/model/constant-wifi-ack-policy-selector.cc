@@ -33,7 +33,7 @@ ConstantWifiAckPolicySelector::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::ConstantWifiAckPolicySelector")
     .SetParent<WifiAckPolicySelector> ()
     .AddConstructor<ConstantWifiAckPolicySelector> ()
-    .SetGroupName("Wifi")
+    .SetGroupName ("Wifi")
     .AddAttribute ("UseExplicitBar",
                    "Specify whether to send Block Ack Requests (if true) or use"
                    " Implicit Block Ack Request ack policy (if false).",

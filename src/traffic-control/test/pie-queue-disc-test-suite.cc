@@ -69,17 +69,14 @@ private:
 
 PieQueueDiscTestItem::PieQueueDiscTestItem (Ptr<Packet> p, const Address & addr)
   : QueueDiscItem (p, addr, 0)
-{
-}
+{}
 
 PieQueueDiscTestItem::~PieQueueDiscTestItem ()
-{
-}
+{}
 
 void
 PieQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 PieQueueDiscTestItem::Mark (void)
@@ -98,6 +95,7 @@ class PieQueueDiscTestCase : public TestCase
 public:
   PieQueueDiscTestCase ();
   virtual void DoRun (void);
+
 private:
   /**
    * Enqueue function
@@ -135,8 +133,7 @@ private:
 
 PieQueueDiscTestCase::PieQueueDiscTestCase ()
   : TestCase ("Sanity check on the pie queue disc implementation")
-{
-}
+{}
 
 void
 PieQueueDiscTestCase::RunPieTest (QueueSizeUnit mode)

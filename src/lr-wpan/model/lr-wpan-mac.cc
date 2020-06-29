@@ -1793,7 +1793,7 @@ LrWpanMac::GetMacMaxFrameRetries (void) const
 void
 LrWpanMac::PrintTransmitQueueSize (void)
 {
-  NS_LOG_DEBUG("Transit Queue Size: "<<m_txQueue.size());
+  NS_LOG_DEBUG ("Transit Queue Size: " << m_txQueue.size ());
 }
 
 void

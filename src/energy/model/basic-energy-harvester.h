@@ -45,7 +45,7 @@ namespace ns3 {
  * energy as (time in seconds * power in Watt).
  *
  */
-class BasicEnergyHarvester: public EnergyHarvester
+class BasicEnergyHarvester : public EnergyHarvester
 {
 public:
   static TypeId GetTypeId (void);

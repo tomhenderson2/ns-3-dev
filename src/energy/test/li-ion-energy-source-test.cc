@@ -42,8 +42,7 @@ public:
 
 LiIonEnergyTestCase::LiIonEnergyTestCase ()
   : TestCase ("Li-Ion energy source test case")
-{
-}
+{}
 
 LiIonEnergyTestCase::~LiIonEnergyTestCase ()
 {

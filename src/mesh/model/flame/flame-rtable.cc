@@ -29,7 +29,7 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("FlameRtable");
 
 namespace flame {
-  
+
 NS_OBJECT_ENSURE_REGISTERED (FlameRtable);
 
 TypeId
@@ -49,13 +49,11 @@ FlameRtable::GetTypeId ()
   ;
   return tid;
 }
-FlameRtable::FlameRtable () :
-  m_lifetime (Seconds (120))
-{
-}
+FlameRtable::FlameRtable ()
+  : m_lifetime (Seconds (120))
+{}
 FlameRtable::~FlameRtable ()
-{
-}
+{}
 void
 FlameRtable::DoDispose ()
 {

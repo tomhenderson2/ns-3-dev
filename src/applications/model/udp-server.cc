@@ -46,7 +46,7 @@ UdpServer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UdpServer")
     .SetParent<Application> ()
-    .SetGroupName("Applications")
+    .SetGroupName ("Applications")
     .AddConstructor<UdpServer> ()
     .AddAttribute ("Port",
                    "Port on which we listen for incoming packets.",
@@ -73,7 +73,7 @@ UdpServer::UdpServer ()
   : m_lossCounter (0)
 {
   NS_LOG_FUNCTION (this);
-  m_received=0;
+  m_received = 0;
 }
 
 UdpServer::~UdpServer ()
@@ -140,7 +140,7 @@ UdpServer::StartApplication (void)
       TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
       m_socket6 = Socket::CreateSocket (GetNode (), tid);
       Inet6SocketAddress local = Inet6SocketAddress (Ipv6Address::GetAny (),
-                                                   m_port);
+                                                     m_port);
       if (m_socket6->Bind (local) == -1)
         {
           NS_FATAL_ERROR ("Failed to bind socket");
@@ -182,7 +182,7 @@ UdpServer::HandleRead (Ptr<Socket> socket)
           if (InetSocketAddress::IsMatchingType (from))
             {
               NS_LOG_INFO ("TraceDelay: RX " << packet->GetSize () <<
-                           " bytes from "<< InetSocketAddress::ConvertFrom (from).GetIpv4 () <<
+                           " bytes from " << InetSocketAddress::ConvertFrom (from).GetIpv4 () <<
                            " Sequence Number: " << currentSequenceNumber <<
                            " Uid: " << packet->GetUid () <<
                            " TXtime: " << seqTs.GetTs () <<
@@ -192,7 +192,7 @@ UdpServer::HandleRead (Ptr<Socket> socket)
           else if (Inet6SocketAddress::IsMatchingType (from))
             {
               NS_LOG_INFO ("TraceDelay: RX " << packet->GetSize () <<
-                           " bytes from "<< Inet6SocketAddress::ConvertFrom (from).GetIpv6 () <<
+                           " bytes from " << Inet6SocketAddress::ConvertFrom (from).GetIpv6 () <<
                            " Sequence Number: " << currentSequenceNumber <<
                            " Uid: " << packet->GetUid () <<
                            " TXtime: " << seqTs.GetTs () <<

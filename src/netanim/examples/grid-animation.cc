@@ -70,7 +70,7 @@ int main (int argc, char *argv[])
   ApplicationContainer clientApps;
 
   // Create an on/off app sending packets
-  AddressValue remoteAddress (InetSocketAddress (grid.GetIpv4Address (xSize-1,ySize-1), 1000));
+  AddressValue remoteAddress (InetSocketAddress (grid.GetIpv4Address (xSize - 1,ySize - 1), 1000));
   clientHelper.SetAttribute ("Remote", remoteAddress);
   clientApps.Add (clientHelper.Install (grid.GetNode (0,0)));
 

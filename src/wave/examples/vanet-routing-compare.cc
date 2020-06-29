@@ -264,8 +264,7 @@ RoutingStats::RoutingStats ()
     m_cumulativeTxBytes (0),
     m_TxPkts (0),
     m_cumulativeTxPkts (0)
-{
-}
+{}
 
 uint32_t
 RoutingStats::GetRxBytes ()
@@ -509,12 +508,10 @@ RoutingHelper::RoutingHelper ()
     m_nSinks (0),
     m_routingTables (0),
     m_log (0)
-{
-}
+{}
 
 RoutingHelper::~RoutingHelper ()
-{
-}
+{}
 
 void
 RoutingHelper::Install (NodeContainer & c,
@@ -564,40 +561,40 @@ RoutingHelper::SetupRoutingProtocol (NodeContainer & c)
 
   switch (m_protocol)
     {
-    case 0:
-      m_protocolName = "NONE";
-      break;
-    case 1:
-      if (m_routingTables != 0)
-        {
-          olsr.PrintRoutingTableAllAt (rtt, rtw);
-        }
-      list.Add (olsr, 100);
-      m_protocolName = "OLSR";
-      break;
-    case 2:
-      if (m_routingTables != 0)
-        {
-          aodv.PrintRoutingTableAllAt (rtt, rtw);
-        }
-      list.Add (aodv, 100);
-      m_protocolName = "AODV";
-      break;
-    case 3:
-      if (m_routingTables != 0)
-        {
-          dsdv.PrintRoutingTableAllAt (rtt, rtw);
-        }
-      list.Add (dsdv, 100);
-      m_protocolName = "DSDV";
-      break;
-    case 4:
-      // setup is later
-      m_protocolName = "DSR";
-      break;
-    default:
-      NS_FATAL_ERROR ("No such protocol:" << m_protocol);
-      break;
+      case 0:
+        m_protocolName = "NONE";
+        break;
+      case 1:
+        if (m_routingTables != 0)
+          {
+            olsr.PrintRoutingTableAllAt (rtt, rtw);
+          }
+        list.Add (olsr, 100);
+        m_protocolName = "OLSR";
+        break;
+      case 2:
+        if (m_routingTables != 0)
+          {
+            aodv.PrintRoutingTableAllAt (rtt, rtw);
+          }
+        list.Add (aodv, 100);
+        m_protocolName = "AODV";
+        break;
+      case 3:
+        if (m_routingTables != 0)
+          {
+            dsdv.PrintRoutingTableAllAt (rtt, rtw);
+          }
+        list.Add (dsdv, 100);
+        m_protocolName = "DSDV";
+        break;
+      case 4:
+        // setup is later
+        m_protocolName = "DSR";
+        break;
+      default:
+        NS_FATAL_ERROR ("No such protocol:" << m_protocol);
+        break;
     }
 
   if (m_protocol < 4)
@@ -793,12 +790,10 @@ WifiPhyStats::GetTypeId (void)
 WifiPhyStats::WifiPhyStats ()
   : m_phyTxPkts (0),
     m_phyTxBytes (0)
-{
-}
+{}
 
 WifiPhyStats::~WifiPhyStats ()
-{
-}
+{}
 
 void
 WifiPhyStats::PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble, uint8_t txPower)
@@ -921,12 +916,10 @@ protected:
 };
 
 WifiApp::WifiApp ()
-{
-}
+{}
 
 WifiApp::~WifiApp ()
-{
-}
+{}
 
 void
 WifiApp::Simulate (int argc, char **argv)
@@ -963,53 +956,43 @@ WifiApp::Simulate (int argc, char **argv)
 
 void
 WifiApp::SetDefaultAttributeValues ()
-{
-}
+{}
 
 void
 WifiApp::ParseCommandLineArguments (int argc, char **argv)
-{
-}
+{}
 
 void
 WifiApp::ConfigureNodes ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureChannels ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureDevices ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureMobility ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureApplications ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureTracing ()
-{
-}
+{}
 
 void
 WifiApp::RunSimulation ()
-{
-}
+{}
 
 void
 WifiApp::ProcessOutputs ()
-{
-}
+{}
 
 /**
  * \ingroup wave
@@ -1040,8 +1023,7 @@ public:
 };
 
 ConfigStoreHelper::ConfigStoreHelper ()
-{
-}
+{}
 
 void
 ConfigStoreHelper::LoadConfig (std::string configFilename)
@@ -1265,7 +1247,7 @@ private:
   std::string m_phyMode; ///< phy mode
   uint32_t m_80211mode; ///< 80211 mode
 
-  std::string m_traceFile; ///< trace file 
+  std::string m_traceFile; ///< trace file
   std::string m_logFile; ///< log file
   uint32_t m_mobility; ///< mobility
   uint32_t m_nNodes; ///< number of nodes
@@ -2406,28 +2388,28 @@ VanetRoutingExperiment::WriteCsvHeader ()
   //blank out the last output file and write the column headers
   std::ofstream out (m_CSVfileName.c_str ());
   out << "SimulationSecond," <<
-    "ReceiveRate," <<
-    "PacketsReceived," <<
-    "NumberOfSinks," <<
-    "RoutingProtocol," <<
-    "TransmissionPower," <<
-    "WavePktsSent," <<
-    "WavePtksReceived," <<
-    "WavePktsPpr," <<
-    "ExpectedWavePktsReceived," <<
-    "ExpectedWavePktsInCoverageReceived," <<
-    "BSM_PDR1," <<
-    "BSM_PDR2," <<
-    "BSM_PDR3," <<
-    "BSM_PDR4," <<
-    "BSM_PDR5," <<
-    "BSM_PDR6," <<
-    "BSM_PDR7," <<
-    "BSM_PDR8," <<
-    "BSM_PDR9," <<
-    "BSM_PDR10," <<
-    "MacPhyOverhead" <<
-    std::endl;
+  "ReceiveRate," <<
+  "PacketsReceived," <<
+  "NumberOfSinks," <<
+  "RoutingProtocol," <<
+  "TransmissionPower," <<
+  "WavePktsSent," <<
+  "WavePtksReceived," <<
+  "WavePktsPpr," <<
+  "ExpectedWavePktsReceived," <<
+  "ExpectedWavePktsInCoverageReceived," <<
+  "BSM_PDR1," <<
+  "BSM_PDR2," <<
+  "BSM_PDR3," <<
+  "BSM_PDR4," <<
+  "BSM_PDR5," <<
+  "BSM_PDR6," <<
+  "BSM_PDR7," <<
+  "BSM_PDR8," <<
+  "BSM_PDR9," <<
+  "BSM_PDR10," <<
+  "MacPhyOverhead" <<
+  std::endl;
   out.close ();
 
   std::ofstream out2 (m_CSVfileName2.c_str ());

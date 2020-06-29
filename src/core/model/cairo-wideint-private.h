@@ -1,7 +1,7 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /* cairo - a vector graphics library with display and print output
  *
- * Copyright © 2004 Keith Packard
+ * Copyright  2004 Keith Packard
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -79,7 +79,7 @@ typedef unsigned __int64 uint64_t;
 #  define HAVE_UINT64_T 1
 # endif
 # ifndef INT16_MIN
-#  define INT16_MIN     (-32767-1)
+#  define INT16_MIN     (-32767 - 1)
 # endif
 # ifndef INT16_MAX
 #  define INT16_MAX     (32767)
@@ -110,7 +110,8 @@ extern "C" {
 
 extern const char * cairo_impl64;
 
-typedef struct _cairo_uint64 {
+typedef struct _cairo_uint64
+{
   uint32_t    lo, hi;
 } cairo_uint64_t, cairo_int64_t;
 
@@ -207,12 +208,14 @@ typedef int64_t     cairo_int64_t;
  * a function which returns both for the 'native' type as well
  */
 
-typedef struct _cairo_uquorem64 {
+typedef struct _cairo_uquorem64
+{
   cairo_uint64_t      quo;
   cairo_uint64_t      rem;
 } cairo_uquorem64_t;
 
-typedef struct _cairo_quorem64 {
+typedef struct _cairo_quorem64
+{
   cairo_int64_t       quo;
   cairo_int64_t       rem;
 } cairo_quorem64_t;
@@ -233,7 +236,8 @@ _cairo_int64_divrem (cairo_int64_t num, cairo_int64_t den);
 
 extern const char * cairo_impl128;
 
-typedef struct cairo_uint128 {
+typedef struct cairo_uint128
+{
   cairo_uint64_t      lo, hi;
 } cairo_uint128_t, cairo_int128_t;
 
@@ -320,12 +324,14 @@ typedef int128_t        cairo_int128_t;
 
 #endif  /* HAVE_UINT128_T */
 
-typedef struct _cairo_uquorem128 {
+typedef struct _cairo_uquorem128
+{
   cairo_uint128_t     quo;
   cairo_uint128_t     rem;
 } cairo_uquorem128_t;
 
-typedef struct _cairo_quorem128 {
+typedef struct _cairo_quorem128
+{
   cairo_int128_t      quo;
   cairo_int128_t      rem;
 } cairo_quorem128_t;

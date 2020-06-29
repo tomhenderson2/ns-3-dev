@@ -29,7 +29,7 @@ namespace ns3 {
 
 /**
  * \brief Isotropic antenna model
- * 
+ *
  * This is the simplest antenna model. The gain of this antenna is the same in all directions.
  */
 class IsotropicAntennaModel : public AntennaModel
@@ -47,7 +47,7 @@ protected:
 
   /**
    * gain of the antenna in dB, in all directions
-   * 
+   *
    */
   double m_gainDb;
 };

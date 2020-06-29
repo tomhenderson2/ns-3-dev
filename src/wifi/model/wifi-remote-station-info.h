@@ -53,6 +53,7 @@ public:
    * \returns the frame error rate
    */
   double GetFrameErrorRate () const;
+
 private:
   /**
    * \brief Calculate averaging coefficient for frame error rate. Depends on time of the last update.

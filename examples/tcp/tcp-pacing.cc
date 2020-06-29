@@ -22,8 +22,8 @@
 
 // This programs illustrates how TCP pacing can be used and how user can set
 // pacing rate. The program gives information about each flow like transmitted
-// and received bytes (packets) and throughput of that flow. Currently, it is 
-// using TCP NewReno but in future after having congestion control algorithms 
+// and received bytes (packets) and throughput of that flow. Currently, it is
+// using TCP NewReno but in future after having congestion control algorithms
 // which can change pacing rate can be used.
 
 #include <string>

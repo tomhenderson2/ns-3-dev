@@ -128,8 +128,8 @@ namespace TracedValueCallback
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-  typedef void (* LrWpanPhyEnumeration)(LrWpanPhyEnumeration oldValue,
-                                        LrWpanPhyEnumeration newValue);
+typedef void (*LrWpanPhyEnumeration)(LrWpanPhyEnumeration oldValue,
+                                     LrWpanPhyEnumeration newValue);
 }  // namespace TracedValueCallback
 
 /**
@@ -487,7 +487,7 @@ public:
    * TracedValue \c TrxStateValue.  The \c TrxState TracedCallback will
    * be removed in a future release.
    */
-  typedef void (* StateTracedCallback)
+  typedef void (*StateTracedCallback)
     (Time time, LrWpanPhyEnumeration oldState, LrWpanPhyEnumeration newState);
 
 protected:

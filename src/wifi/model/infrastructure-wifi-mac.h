@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef INFRASTRUCTURE_WIFI_MAC_H
@@ -70,7 +70,6 @@ public:
    * \return true if PCF is supported, false otherwise
    */
   bool GetPcfSupported () const;
-
 
 private:
   /**

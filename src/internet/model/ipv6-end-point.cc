@@ -35,8 +35,7 @@ Ipv6EndPoint::Ipv6EndPoint (Ipv6Address addr, uint16_t port)
     m_peerAddr (Ipv6Address::GetAny ()),
     m_peerPort (0),
     m_rxEnabled (true)
-{
-}
+{}
 
 Ipv6EndPoint::~Ipv6EndPoint ()
 {
@@ -119,7 +118,7 @@ void Ipv6EndPoint::ForwardUp (Ptr<Packet> p, Ipv6Header header, uint16_t port, P
     }
 }
 
-void Ipv6EndPoint::ForwardIcmp (Ipv6Address src, uint8_t ttl, uint8_t type, 
+void Ipv6EndPoint::ForwardIcmp (Ipv6Address src, uint8_t ttl, uint8_t type,
                                 uint8_t code, uint32_t info)
 {
   if (!m_icmpCallback.IsNull ())

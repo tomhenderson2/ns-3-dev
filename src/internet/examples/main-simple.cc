@@ -46,7 +46,7 @@ SocketPrinter (Ptr<Socket> socket)
 {
   Ptr<Packet> packet;
   while ((packet = socket->Recv ()))
-    { 
+    {
       std::cout << "at=" << Simulator::Now ().GetSeconds () << "s, rx bytes=" << packet->GetSize () << std::endl;
     }
 }
@@ -89,7 +89,7 @@ int main (int argc, char *argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-  
+
   RunSimulation ();
 
   return 0;

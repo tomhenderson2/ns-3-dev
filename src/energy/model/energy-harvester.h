@@ -32,7 +32,7 @@
 #include "ns3/energy-source-container.h"
 
 namespace ns3 {
-    
+
 class EnergySource;
 
 /**
@@ -131,7 +131,7 @@ private:
 protected:
 
 };
-    
+
 } // namespace ns3
 
 #endif /* defined(ENERGY_HARVESTER_H) */

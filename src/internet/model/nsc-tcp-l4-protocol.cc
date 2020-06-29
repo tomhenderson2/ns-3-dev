@@ -58,7 +58,8 @@ const uint8_t NscTcpL4Protocol::PROT_NUMBER = 6;
  * \ingroup nsctcp
  * \brief Nsc interface implementation class.
  */
-class NscInterfaceImpl : public ISendCallback, public IInterruptCallback 
+class NscInterfaceImpl : public ISendCallback,
+                         public IInterruptCallback
 {
 public:
   /**
@@ -66,6 +67,7 @@ public:
    * \param prot the NSC TCP protocol
    */
   NscInterfaceImpl (Ptr<NscTcpL4Protocol> prot);
+
 private:
   /**
    * \brief Invoked by NSCs 'ethernet driver' to re-inject a packet into ns-3.
@@ -91,14 +93,14 @@ private:
    * printk/printf/debug output.
    */
   virtual void gettime (unsigned int *, unsigned int *);
+
 private:
   Ptr<NscTcpL4Protocol> m_prot; //!< the NSC TCP protocol
 };
 
 NscInterfaceImpl::NscInterfaceImpl (Ptr<NscTcpL4Protocol> prot)
   : m_prot (prot)
-{
-}
+{}
 
 void
 NscInterfaceImpl::send_callback (const void *data, int datalen)
@@ -119,22 +121,22 @@ NscInterfaceImpl::gettime (unsigned int *sec, unsigned int *usec)
 
 #undef NS_LOG_APPEND_CONTEXT
 #define NS_LOG_APPEND_CONTEXT                                   \
-  if (m_node) { std::clog << Simulator::Now ().GetSeconds () << " [node " << m_node->GetId () << "] "; } 
+  if (m_node) { std::clog << Simulator::Now ().GetSeconds () << " [node " << m_node->GetId () << "] "; }
 
-TypeId 
+TypeId
 NscTcpL4Protocol::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NscTcpL4Protocol")
     .SetParent<IpL4Protocol> ()
     .SetGroupName ("Internet")
-    .AddConstructor<NscTcpL4Protocol>()
+    .AddConstructor<NscTcpL4Protocol> ()
     .AddAttribute ("SocketList", "The list of sockets associated to this protocol.",
                    ObjectVectorValue (),
                    MakeObjectVectorAccessor (&NscTcpL4Protocol::m_sockets),
                    MakeObjectVectorChecker<NscTcpSocketImpl> ())
     .AddAttribute ("Library",
                    "Set the linux library to be used to create the stack",
-                   TypeId::ATTR_GET|TypeId::ATTR_CONSTRUCT,
+                   TypeId::ATTR_GET | TypeId::ATTR_CONSTRUCT,
                    StringValue ("liblinux2.6.26.so"),
                    MakeStringAccessor (&NscTcpL4Protocol::GetNscLibrary,&NscTcpL4Protocol::SetNscLibrary),
                    MakeStringChecker ())
@@ -161,7 +163,7 @@ NscTcpL4Protocol::NscTcpL4Protocol ()
     m_softTimer (Timer::CANCEL_ON_DESTROY)
 {
   m_dlopenHandle = NULL;
-  NS_LOG_LOGIC ("Made a NscTcpL4Protocol "<<this);
+  NS_LOG_LOGIC ("Made a NscTcpL4Protocol " << this);
 }
 
 NscTcpL4Protocol::~NscTcpL4Protocol ()
@@ -173,22 +175,24 @@ NscTcpL4Protocol::~NscTcpL4Protocol ()
 void
 NscTcpL4Protocol::SetNscLibrary (const std::string &soname)
 {
-  if (soname!="")
+  if (soname != "")
     {
       m_nscLibrary = soname;
       NS_ASSERT (!m_dlopenHandle);
       m_dlopenHandle = dlopen (soname.c_str (), RTLD_NOW);
       if (m_dlopenHandle == NULL)
-        NS_FATAL_ERROR (dlerror ());
+        {
+          NS_FATAL_ERROR (dlerror ());
+        }
     }
 }
 
-std::string 
+std::string
 NscTcpL4Protocol::GetNscLibrary () const
 {
   return m_nscLibrary;
 }
-void 
+void
 NscTcpL4Protocol::SetNode (Ptr<Node> node)
 {
   m_node = node;
@@ -208,7 +212,7 @@ NscTcpL4Protocol::SetNode (Ptr<Node> node)
   NS_ASSERT (hzval > 0);
 
   m_softTimer.SetFunction (&NscTcpL4Protocol::SoftInterrupt, this);
-  m_softTimer.SetDelay (MilliSeconds (1000/hzval));
+  m_softTimer.SetDelay (MilliSeconds (1000 / hzval));
   m_nscStack->init (hzval);
   // This enables stack and NSC debug messages
   // m_nscStack->set_diagnostic(1000);
@@ -226,7 +230,7 @@ NscTcpL4Protocol::SetNode (Ptr<Node> node)
 
 void
 NscTcpL4Protocol::NotifyNewAggregate ()
-{ 
+{
   if (m_node == 0)
     {
       Ptr<Node>node = this->GetObject<Node> ();
@@ -247,12 +251,12 @@ NscTcpL4Protocol::NotifyNewAggregate ()
   IpL4Protocol::NotifyNewAggregate ();
 }
 
-int 
+int
 NscTcpL4Protocol::GetProtocolNumber (void) const
 {
   return PROT_NUMBER;
 }
-int 
+int
 NscTcpL4Protocol::GetVersion (void) const
 {
   return 2;
@@ -323,7 +327,7 @@ NscTcpL4Protocol::Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, 
 }
 
 Ipv4EndPoint *
-NscTcpL4Protocol::Allocate (Ptr<NetDevice> boundNetDevice, 
+NscTcpL4Protocol::Allocate (Ptr<NetDevice> boundNetDevice,
                             Ipv4Address localAddress, uint16_t localPort,
                             Ipv4Address peerAddress, uint16_t peerPort)
 {
@@ -333,7 +337,7 @@ NscTcpL4Protocol::Allocate (Ptr<NetDevice> boundNetDevice,
                                 peerAddress, peerPort);
 }
 
-void 
+void
 NscTcpL4Protocol::DeAllocate (Ipv4EndPoint *endPoint)
 {
   NS_LOG_FUNCTION (this << endPoint);
@@ -367,7 +371,7 @@ NscTcpL4Protocol::Receive (Ptr<Packet> packet,
 
   uint8_t *buf = new uint8_t[packetSize];
   packet->CopyData (buf, packetSize);
-  const uint8_t *data = const_cast<uint8_t *>(buf);
+  const uint8_t *data = const_cast<uint8_t *> (buf);
 
   // deliver complete packet to the NSC network stack
   m_nscStack->if_receive_packet (0, data, packetSize);
@@ -378,7 +382,7 @@ NscTcpL4Protocol::Receive (Ptr<Packet> packet,
 }
 
 IpL4Protocol::RxStatus
-NscTcpL4Protocol::Receive(Ptr<Packet>, Ipv6Header const &, Ptr<Ipv6Interface>)
+NscTcpL4Protocol::Receive (Ptr<Packet>, Ipv6Header const &, Ptr<Ipv6Interface>)
 {
   return IpL4Protocol::RX_ENDPOINT_UNREACH;
 }
@@ -401,15 +405,15 @@ void NscTcpL4Protocol::send_callback (const void* data, int datalen)
   // create packet, without IP header. The TCP header is not touched.
   // Not using the IP header makes integration easier, but it destroys
   // eg. ECN.
-  const uint8_t *rawdata = reinterpret_cast<const uint8_t *>(data);
+  const uint8_t *rawdata = reinterpret_cast<const uint8_t *> (data);
   rawdata += 20; // skip IP header. IP options aren't supported at this time.
   datalen -= 20;
   p = Create<Packet> (rawdata, datalen);
 
   // we need the real source/destination ipv4 addresses for Send ().
-  const uint32_t *ipheader = reinterpret_cast<const uint32_t *>(data);
-  ipv4Saddr = *(ipheader+3);
-  ipv4Daddr = *(ipheader+4);
+  const uint32_t *ipheader = reinterpret_cast<const uint32_t *> (data);
+  ipv4Saddr = *(ipheader + 3);
+  ipv4Daddr = *(ipheader + 4);
 
   Ipv4Address saddr (ntohl (ipv4Saddr));
   Ipv4Address daddr (ntohl (ipv4Daddr));
@@ -429,7 +433,8 @@ void NscTcpL4Protocol::wakeup ()
 
   Ipv4EndPointDemux::EndPoints endPoints = m_endPoints->GetAllEndPoints ();
   for (Ipv4EndPointDemux::EndPointsI endPoint = endPoints.begin ();
-       endPoint != endPoints.end (); endPoint++) {
+       endPoint != endPoints.end (); endPoint++)
+    {
       // NSC HACK: (ab)use TcpSocket::ForwardUp for signalling
       (*endPoint)->ForwardUp (NULL, Ipv4Header (), 0, 0);
     }
@@ -442,8 +447,8 @@ void NscTcpL4Protocol::gettime (unsigned int* sec, unsigned int* usec)
   // printk output.
   Time t = Simulator::Now ();
   int64_t us = t.GetMicroSeconds ();
-  *sec = us / (1000*1000);
-  *usec = us - *sec * (1000*1000);
+  *sec = us / (1000 * 1000);
+  *usec = us - *sec * (1000 * 1000);
 }
 
 
@@ -503,8 +508,7 @@ NscTcpL4Protocol::SetDownTarget (IpL4Protocol::DownTargetCallback callback)
 
 void
 NscTcpL4Protocol::SetDownTarget6 (IpL4Protocol::DownTargetCallback6 callback)
-{
-}
+{}
 
 IpL4Protocol::DownTargetCallback
 NscTcpL4Protocol::GetDownTarget (void) const

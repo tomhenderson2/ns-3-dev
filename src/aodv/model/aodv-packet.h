@@ -19,7 +19,7 @@
  *      NS-2 AODV model developed by the CMU/MONARCH group and optimized and
  *      tuned by Samir Das and Mahesh Marina, University of Cincinnati;
  *
- *      AODV-UU implementation by Erik Nordström of Uppsala University
+ *      AODV-UU implementation by Erik Nordstrm of Uppsala University
  *      http://core.it.uu.se/core/index.php/AODV-UU
  *
  * Authors: Elena Buchatskaia <borovkovaes@iitp.ru>
@@ -95,6 +95,7 @@ public:
    * \return true if the headers are equal
    */
   bool operator== (TypeHeader const & o) const;
+
 private:
   MessageType m_type; ///< type of the message
   bool m_valid; ///< Indicates if the message is valid
@@ -143,7 +144,7 @@ public:
    * \param origin the origin IP address
    * \param originSeqNo the origin sequence number
    */
-   RreqHeader (uint8_t flags = 0, uint8_t reserved = 0, uint8_t hopCount = 0,
+  RreqHeader (uint8_t flags = 0, uint8_t reserved = 0, uint8_t hopCount = 0,
               uint32_t requestID = 0, Ipv4Address dst = Ipv4Address (),
               uint32_t dstSeqNo = 0, Ipv4Address origin = Ipv4Address (),
               uint32_t originSeqNo = 0);
@@ -295,6 +296,7 @@ public:
    * \return true if the RREQ headers are equal
    */
   bool operator== (RreqHeader const & o) const;
+
 private:
   uint8_t        m_flags;          ///< |J|R|G|D|U| bit flags, see RFC
   uint8_t        m_reserved;       ///< Not used (must be 0)
@@ -472,6 +474,7 @@ public:
    * \return true if the RREP headers are equal
    */
   bool operator== (RrepHeader const & o) const;
+
 private:
   uint8_t       m_flags;                  ///< A - acknowledgment required flag
   uint8_t       m_prefixSize;         ///< Prefix Size
@@ -523,6 +526,7 @@ public:
    * \return true if the RREQ headers are equal
    */
   bool operator== (RrepAckHeader const & o) const;
+
 private:
   uint8_t       m_reserved; ///< Not used (must be 0)
 };
@@ -612,6 +616,7 @@ public:
    * \return true if the RERR headers are equal
    */
   bool operator== (RerrHeader const & o) const;
+
 private:
   uint8_t m_flag;            ///< No delete flag
   uint8_t m_reserved;        ///< Not used (must be 0)

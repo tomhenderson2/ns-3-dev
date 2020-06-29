@@ -33,7 +33,8 @@ namespace ns3 {
  * queue discs as the number of device transmission queues. Packets are
  * directly enqueued into and dequeued from child queue discs.
  */
-class MqQueueDisc : public QueueDisc {
+class MqQueueDisc : public QueueDisc
+{
 public:
   /**
    * \brief Get the type ID.
@@ -45,12 +46,12 @@ public:
    */
   MqQueueDisc ();
 
-  virtual ~MqQueueDisc();
+  virtual ~MqQueueDisc ();
 
- /**
-   * \brief Return the wake mode adopted by this queue disc.
-   * \return the wake mode adopted by this queue disc.
-   */
+  /**
+    * \brief Return the wake mode adopted by this queue disc.
+    * \return the wake mode adopted by this queue disc.
+    */
   WakeMode GetWakeMode (void) const;
 
 private:

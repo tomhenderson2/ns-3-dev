@@ -96,7 +96,7 @@ public:
 
 protected:
   virtual void DoDispose (void);
-  
+
 };  // class UanPhyCalcSinr
 
 /**
@@ -210,13 +210,13 @@ public:
    * \param [in] sinr The SINR.
    * \param [in] mode The channel mode.
    */
-  typedef void (* TracedCallback)
+  typedef void (*TracedCallback)
     (Ptr<const Packet> pkt, double sinr, UanTxMode mode);
 
-  
+
   /**
-   * Set the DeviceEnergyModel callback for UanPhy device. 
-   * 
+   * Set the DeviceEnergyModel callback for UanPhy device.
+   *
    * \param callback The DeviceEnergyModel change state callback.
    */
   virtual void SetEnergyModelCallback (DeviceEnergyModel::ChangeStateCallback callback) = 0;
@@ -487,14 +487,14 @@ public:
    */
   void NotifyRxDrop (Ptr<const Packet> packet);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream First stream index to use.
-  * \return The number of stream indices assigned by this model.
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream First stream index to use.
+   * \return The number of stream indices assigned by this model.
+   */
   virtual int64_t AssignStreams (int64_t stream) = 0;
 
   /**

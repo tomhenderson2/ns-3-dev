@@ -129,6 +129,7 @@ public:
    */
   Ptr<MeshPointDevice>
   GetMeshPoint () const;
+
 protected:
   /// Host mesh point
   Ptr<MeshPointDevice> m_mp;

@@ -37,17 +37,18 @@ namespace ns3 {
 //--------------------------------------------
 template <typename T  = uint32_t>
 class MinMaxAvgTotalCalculator : public DataCalculator,
-                                 public StatisticalSummary {
+                                 public StatisticalSummary
+{
 public:
-  MinMaxAvgTotalCalculator();
-  virtual ~MinMaxAvgTotalCalculator();
+  MinMaxAvgTotalCalculator ();
+  virtual ~MinMaxAvgTotalCalculator ();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   /**
    * Updates all variables of MinMaxAvgTotalCalculator
    * \param i value of type T to use for updating the calculator
@@ -68,42 +69,66 @@ public:
    * Returns the count
    * \return Count
    */
-  long getCount () const { return m_count; }
+  long getCount () const
+  {
+    return m_count;
+  }
   /**
    * Returns the sum
    * \return Total
    */
-  double getSum () const { return m_total; }
+  double getSum () const
+  {
+    return m_total;
+  }
   /**
    * Returns the minimum value
    * \return Min
    */
-  double getMin () const { return m_min; }
+  double getMin () const
+  {
+    return m_min;
+  }
   /**
    * Returns the maximum value
    * \return Max
    */
-  double getMax () const { return m_max; }
+  double getMax () const
+  {
+    return m_max;
+  }
   /**
    * Returns the mean value
    * \return Mean
    */
-  double getMean () const { return m_meanCurr; }
+  double getMean () const
+  {
+    return m_meanCurr;
+  }
   /**
    * Returns the standard deviation
    * \return Standard deviation
    */
-  double getStddev () const { return std::sqrt (m_varianceCurr); }
+  double getStddev () const
+  {
+    return std::sqrt (m_varianceCurr);
+  }
   /**
    * Returns the current variance
    * \return Variance
    */
-  double getVariance () const { return m_varianceCurr; }
+  double getVariance () const
+  {
+    return m_varianceCurr;
+  }
   /**
    * Returns the sum of squares
    * \return Sum of squares
    */
-  double getSqrSum () const { return m_squareTotal; }
+  double getSqrSum () const
+  {
+    return m_squareTotal;
+  }
 
 protected:
   virtual void DoDispose (void);
@@ -127,7 +152,7 @@ protected:
 
 //----------------------------------------------
 template <typename T>
-MinMaxAvgTotalCalculator<T>::MinMaxAvgTotalCalculator()
+MinMaxAvgTotalCalculator<T>::MinMaxAvgTotalCalculator ()
 {
   m_count = 0;
 
@@ -143,10 +168,9 @@ MinMaxAvgTotalCalculator<T>::MinMaxAvgTotalCalculator()
 }
 
 template <typename T>
-MinMaxAvgTotalCalculator<T>::~MinMaxAvgTotalCalculator()
-{
-}
-  
+MinMaxAvgTotalCalculator<T>::~MinMaxAvgTotalCalculator ()
+{}
+
 template <typename T>
 void
 MinMaxAvgTotalCalculator<T>::DoDispose (void)
@@ -166,19 +190,20 @@ MinMaxAvgTotalCalculator<T>::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("Stats")
     .AddConstructor<MinMaxAvgTotalCalculator<T> > ()
-    ;
+  ;
   return tid;
 }
-  
+
 template <typename T>
 void
 MinMaxAvgTotalCalculator<T>::Update (const T i)
 {
-  if (m_enabled) {
+  if (m_enabled)
+    {
       m_count++;
 
       m_total       += i;
-      m_squareTotal += i*i;
+      m_squareTotal += i * i;
 
       if (m_count == 1)
         {
@@ -265,17 +290,18 @@ MinMaxAvgTotalCalculator<T>::Output (DataOutputCallback &callback) const
 //------------------------------------------------------------
 //--------------------------------------------
 template <typename T  = uint32_t>
-class CounterCalculator : public DataCalculator {
+class CounterCalculator : public DataCalculator
+{
 public:
-  CounterCalculator();
-  virtual ~CounterCalculator();
+  CounterCalculator ();
+  virtual ~CounterCalculator ();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   /**
    * Increments count by 1
    */
@@ -309,15 +335,13 @@ protected:
 
 //--------------------------------------------
 template <typename T>
-CounterCalculator<T>::CounterCalculator() :
-  m_count (0)
-{
-}
+CounterCalculator<T>::CounterCalculator ()
+  : m_count (0)
+{}
 
 template <typename T>
-CounterCalculator<T>::~CounterCalculator()
-{
-}
+CounterCalculator<T>::~CounterCalculator ()
+{}
 /* static */
 template <typename T>
 TypeId
@@ -329,7 +353,7 @@ CounterCalculator<T>::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("Stats")
     .AddConstructor<CounterCalculator<T> > ()
-    ;
+  ;
   return tid;
 }
 
@@ -345,7 +369,8 @@ template <typename T>
 void
 CounterCalculator<T>::Update ()
 {
-  if (m_enabled) {
+  if (m_enabled)
+    {
       m_count++;
     }
   // end CounterCalculator::Update
@@ -355,7 +380,8 @@ template <typename T>
 void
 CounterCalculator<T>::Update (const T i)
 {
-  if (m_enabled) {
+  if (m_enabled)
+    {
       m_count += i;
     }
   // end CounterCalculator::Update

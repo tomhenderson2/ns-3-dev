@@ -47,7 +47,8 @@ public:
   /**
    * Modulation type.
    */
-  typedef enum {
+  typedef enum
+  {
     PSK,   //!< Phase shift keying.
     QAM,   //!< Quadrature amplitude modulation.
     FSK,   //!< Frequency shift keying.
@@ -112,7 +113,7 @@ private:
 
 };  // class UanTxMode
 
-  
+
 /**
  * Writes tx mode entry to stream os.
  *
@@ -284,11 +285,10 @@ public:
    */
   uint32_t GetNModes (void) const;
 
-
 private:
   /** The vector of modes in this list. */
   std::vector<UanTxMode> m_modes;
-  
+
   friend std::ostream &operator << (std::ostream &os, const UanModesList &ml);
   friend std::istream &operator >> (std::istream &is, UanModesList &ml);
 

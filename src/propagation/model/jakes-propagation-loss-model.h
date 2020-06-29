@@ -43,7 +43,7 @@ public:
   static TypeId GetTypeId ();
   JakesPropagationLossModel ();
   virtual ~JakesPropagationLossModel ();
-  
+
 private:
   friend class JakesProcess;
 

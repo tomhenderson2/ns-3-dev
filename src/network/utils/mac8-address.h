@@ -107,7 +107,6 @@ public:
    */
   static Mac8Address Allocate ();
 
-
 private:
   uint8_t m_address;  //!< The address.
 

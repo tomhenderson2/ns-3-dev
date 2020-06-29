@@ -548,7 +548,7 @@ public:
    *
    * \param [in] value Current value of Time
    */
-  typedef void (* TracedCallback)(Time value);
+  typedef void (*TracedCallback)(Time value);
 
 private:
   /** How to convert between other units and the current unit. */
@@ -740,7 +740,7 @@ namespace TracedValueCallback {
    * \param [in] oldValue Original value of the traced variable
    * \param [in] newValue New value of the traced variable
    */
-typedef void (* Time)(Time oldValue, Time newValue);
+typedef void (*Time)(Time oldValue, Time newValue);
 
 }  // namespace TracedValueCallback
 

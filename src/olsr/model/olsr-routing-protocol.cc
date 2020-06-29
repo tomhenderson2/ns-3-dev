@@ -196,12 +196,12 @@ RoutingProtocol::GetTypeId (void)
 
 RoutingProtocol::RoutingProtocol ()
   : m_routingTableAssociation (0),
-  m_ipv4 (0),
-  m_helloTimer (Timer::CANCEL_ON_DESTROY),
-  m_tcTimer (Timer::CANCEL_ON_DESTROY),
-  m_midTimer (Timer::CANCEL_ON_DESTROY),
-  m_hnaTimer (Timer::CANCEL_ON_DESTROY),
-  m_queuedMessagesTimer (Timer::CANCEL_ON_DESTROY)
+    m_ipv4 (0),
+    m_helloTimer (Timer::CANCEL_ON_DESTROY),
+    m_tcTimer (Timer::CANCEL_ON_DESTROY),
+    m_midTimer (Timer::CANCEL_ON_DESTROY),
+    m_hnaTimer (Timer::CANCEL_ON_DESTROY),
+    m_queuedMessagesTimer (Timer::CANCEL_ON_DESTROY)
 {
   m_uniformRandomVariable = CreateObject<UniformRandomVariable> ();
 
@@ -209,8 +209,7 @@ RoutingProtocol::RoutingProtocol ()
 }
 
 RoutingProtocol::~RoutingProtocol ()
-{
-}
+{}
 
 void
 RoutingProtocol::SetIpv4 (Ptr<Ipv4> ipv4)
@@ -511,37 +510,37 @@ RoutingProtocol::RecvOlsr (Ptr<Socket> socket)
         {
           switch (messageHeader.GetMessageType ())
             {
-            case olsr::MessageHeader::HELLO_MESSAGE:
-              NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
-                            << "s OLSR node " << m_mainAddress
-                            << " received HELLO message of size " << messageHeader.GetSerializedSize ());
-              ProcessHello (messageHeader, receiverIfaceAddr, senderIfaceAddr);
-              break;
+              case olsr::MessageHeader::HELLO_MESSAGE:
+                NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
+                              << "s OLSR node " << m_mainAddress
+                              << " received HELLO message of size " << messageHeader.GetSerializedSize ());
+                ProcessHello (messageHeader, receiverIfaceAddr, senderIfaceAddr);
+                break;
 
-            case olsr::MessageHeader::TC_MESSAGE:
-              NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
-                            << "s OLSR node " << m_mainAddress
-                            << " received TC message of size " << messageHeader.GetSerializedSize ());
-              ProcessTc (messageHeader, senderIfaceAddr);
-              break;
+              case olsr::MessageHeader::TC_MESSAGE:
+                NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
+                              << "s OLSR node " << m_mainAddress
+                              << " received TC message of size " << messageHeader.GetSerializedSize ());
+                ProcessTc (messageHeader, senderIfaceAddr);
+                break;
 
-            case olsr::MessageHeader::MID_MESSAGE:
-              NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
-                            << "s OLSR node " << m_mainAddress
-                            <<  " received MID message of size " << messageHeader.GetSerializedSize ());
-              ProcessMid (messageHeader, senderIfaceAddr);
-              break;
-            case olsr::MessageHeader::HNA_MESSAGE:
-              NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
-                            << "s OLSR node " << m_mainAddress
-                            <<  " received HNA message of size " << messageHeader.GetSerializedSize ());
-              ProcessHna (messageHeader, senderIfaceAddr);
-              break;
+              case olsr::MessageHeader::MID_MESSAGE:
+                NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
+                              << "s OLSR node " << m_mainAddress
+                              <<  " received MID message of size " << messageHeader.GetSerializedSize ());
+                ProcessMid (messageHeader, senderIfaceAddr);
+                break;
+              case olsr::MessageHeader::HNA_MESSAGE:
+                NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
+                              << "s OLSR node " << m_mainAddress
+                              <<  " received HNA message of size " << messageHeader.GetSerializedSize ());
+                ProcessHna (messageHeader, senderIfaceAddr);
+                break;
 
-            default:
-              NS_LOG_DEBUG ("OLSR message type " <<
-                            int (messageHeader.GetMessageType ()) <<
-                            " not implemented");
+              default:
+                NS_LOG_DEBUG ("OLSR message type " <<
+                              int (messageHeader.GetMessageType ()) <<
+                              " not implemented");
             }
         }
       else
@@ -2019,36 +2018,37 @@ RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
       const char *linkTypeName;
       switch (lt)
         {
-        case OLSR_UNSPEC_LINK:
-          linkTypeName = "UNSPEC_LINK";
-          break;
-        case OLSR_ASYM_LINK:
-          linkTypeName = "ASYM_LINK";
-          break;
-        case OLSR_SYM_LINK:
-          linkTypeName = "SYM_LINK";
-          break;
-        case OLSR_LOST_LINK:
-          linkTypeName = "LOST_LINK";
-          break;
-        default: linkTypeName = "(invalid value!)";
-          
+          case OLSR_UNSPEC_LINK:
+            linkTypeName = "UNSPEC_LINK";
+            break;
+          case OLSR_ASYM_LINK:
+            linkTypeName = "ASYM_LINK";
+            break;
+          case OLSR_SYM_LINK:
+            linkTypeName = "SYM_LINK";
+            break;
+          case OLSR_LOST_LINK:
+            linkTypeName = "LOST_LINK";
+            break;
+          default:
+            linkTypeName = "(invalid value!)";
+
         }
 
       const char *neighborTypeName;
       switch (nt)
         {
-        case OLSR_NOT_NEIGH:
-          neighborTypeName = "NOT_NEIGH";
-          break;
-        case OLSR_SYM_NEIGH:
-          neighborTypeName = "SYM_NEIGH";
-          break;
-        case OLSR_MPR_NEIGH:
-          neighborTypeName = "MPR_NEIGH";
-          break;
-        default:
-          neighborTypeName = "(invalid value!)";
+          case OLSR_NOT_NEIGH:
+            neighborTypeName = "NOT_NEIGH";
+            break;
+          case OLSR_SYM_NEIGH:
+            neighborTypeName = "SYM_NEIGH";
+            break;
+          case OLSR_MPR_NEIGH:
+            neighborTypeName = "MPR_NEIGH";
+            break;
+          default:
+            neighborTypeName = "(invalid value!)";
         }
 
       NS_LOG_DEBUG ("Looking at HELLO link messages with Link Type "
@@ -3046,20 +3046,16 @@ bool RoutingProtocol::RouteInput  (Ptr<const Packet> p,
 }
 void
 RoutingProtocol::NotifyInterfaceUp (uint32_t i)
-{
-}
+{}
 void
 RoutingProtocol::NotifyInterfaceDown (uint32_t i)
-{
-}
+{}
 void
 RoutingProtocol::NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address)
-{
-}
+{}
 void
 RoutingProtocol::NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address)
-{
-}
+{}
 
 
 void

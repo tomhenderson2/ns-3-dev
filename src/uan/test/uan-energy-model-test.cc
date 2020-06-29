@@ -89,8 +89,7 @@ AcousticModemEnergyTestCase::AcousticModemEnergyTestCase ()
     m_bytesRx (0),
     m_sentPackets (0),
     m_packetSize (17)
-{
-}
+{}
 
 AcousticModemEnergyTestCase::~AcousticModemEnergyTestCase ()
 {
@@ -248,8 +247,7 @@ AcousticModemEnergyDepletionTestCase::AcousticModemEnergyDepletionTestCase ()
     m_simTime (25),
     m_callbackCount (0),
     m_packetSize (17)
-{
-}
+{}
 
 AcousticModemEnergyDepletionTestCase::~AcousticModemEnergyDepletionTestCase ()
 {

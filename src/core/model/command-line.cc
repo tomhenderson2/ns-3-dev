@@ -64,7 +64,7 @@ CommandLine::CommandLine (const std::string filename)
   std::string basename = SystemPath::Split (filename).back ();
   m_shortName = basename.substr (0, basename.rfind (".cc"));
 }
-  
+
 CommandLine::CommandLine (const CommandLine &cmd)
 {
   Copy (cmd);
@@ -137,7 +137,7 @@ CommandLine::Parse (std::vector<std::string> args)
   NS_LOG_FUNCTION (this << args.size () << args);
 
   PrintDoxygenUsage ();
-  
+
   m_nonOptionCount = 0;
 
   if (args.size () > 0)
@@ -322,14 +322,14 @@ CommandLine::PrintHelp (std::ostream &os) const
 
   os << std::endl;
   os
-    << "General Arguments:\n"
-    << "    --PrintGlobals:              Print the list of globals.\n"
-    << "    --PrintGroups:               Print the list of groups.\n"
-    << "    --PrintGroup=[group]:        Print all TypeIds of group.\n"
-    << "    --PrintTypeIds:              Print all TypeIds.\n"
-    << "    --PrintAttributes=[typeid]:  Print all attributes of typeid.\n"
-    << "    --PrintHelp:                 Print this help message.\n"
-    << std::endl;
+  << "General Arguments:\n"
+  << "    --PrintGlobals:              Print the list of globals.\n"
+  << "    --PrintGroups:               Print the list of groups.\n"
+  << "    --PrintGroup=[group]:        Print all TypeIds of group.\n"
+  << "    --PrintTypeIds:              Print all TypeIds.\n"
+  << "    --PrintAttributes=[typeid]:  Print all attributes of typeid.\n"
+  << "    --PrintHelp:                 Print this help message.\n"
+  << std::endl;
 }
 
 #include <unistd.h>  // getcwd
@@ -344,7 +344,7 @@ CommandLine::PrintDoxygenUsage (void) const
     {
       return;
     }
- 
+
   if (m_shortName.size () == 0)
     {
       NS_FATAL_ERROR ("No file name on example-to-run; forgot to use CommandLine var (__FILE__)?");
@@ -356,19 +356,19 @@ CommandLine::PrintDoxygenUsage (void) const
                     m_nonOptions.begin () + m_NNonOptions);
 
   std::string outf = SystemPath::Append (std::string (envVar), m_shortName + ".command-line");
-  
+
   NS_LOG_INFO ("Writing CommandLine doxy to " << outf);
-  
+
   std::fstream os (outf, std::fstream::out);
 
-  
+
   os << "/**\n \\file " << m_shortName << ".cc\n"
      << "<h3>Usage</h3>\n"
      << "<code>$ ./waf --run \"" << m_shortName
      << (m_options.size ()  ? " [Program Options]" : "")
      << (nonOptions.size () ? " [Program Arguments]" : "")
      << "\"</code>\n";
-    
+
   if (m_usage.length ())
     {
       os << m_usage << std::endl;
@@ -797,7 +797,8 @@ CommandLineHelper::UserItemParse<bool> (const std::string value, bool & val)
 {
   std::string src = value;
   std::transform (src.begin (), src.end (), src.begin (),
-                  [](char c) {return static_cast<char> (std::tolower (c)); });
+                  [] (char c) {return static_cast<char> (std::tolower (c));
+                  });
   if (src.length () == 0)
     {
       val = !val;

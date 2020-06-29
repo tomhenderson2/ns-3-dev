@@ -218,7 +218,7 @@ public:
   /**
    * Set DSA response
    * \param dsaRsp the DSA response
-   */ 
+   */
   void SetDsaRsp (DsaRsp dsaRsp);
   /**
    * Get DSA response
@@ -251,6 +251,7 @@ public:
    * \param val the service flows allocated flag
    */
   void SetAreServiceFlowsAllocated (bool val);
+
 private:
   /// Initialize
   void Initialize (void);

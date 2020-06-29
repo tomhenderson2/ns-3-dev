@@ -32,8 +32,7 @@
 namespace ns3 {
 
 Ipv4RoutingHelper::~Ipv4RoutingHelper ()
-{
-}
+{}
 
 void
 Ipv4RoutingHelper::PrintRoutingTableAllAt (Time printTime, Ptr<OutputStreamWrapper> stream, Time::Unit unit)
@@ -144,7 +143,7 @@ Ipv4RoutingHelper::PrintArpCache (Ptr<Node> node, Ptr<OutputStreamWrapper> strea
         }
       *os << " at time " << Simulator::Now ().GetSeconds () << "\n";
 
-      for (uint32_t i=0; i<ipv4->GetNInterfaces(); i++)
+      for (uint32_t i = 0; i < ipv4->GetNInterfaces (); i++)
         {
           Ptr<ArpCache> arpCache = ipv4->GetInterface (i)->GetArpCache ();
           if (arpCache)
@@ -175,7 +174,7 @@ Ipv4RoutingHelper::PrintArpCacheEvery (Time printInterval, Ptr<Node> node, Ptr<O
         }
       *os << " at time " << Simulator::Now ().GetSeconds () << "\n";
 
-      for (uint32_t i=0; i<ipv4->GetNInterfaces(); i++)
+      for (uint32_t i = 0; i < ipv4->GetNInterfaces (); i++)
         {
           Ptr<ArpCache> arpCache = ipv4->GetInterface (i)->GetArpCache ();
           if (arpCache)

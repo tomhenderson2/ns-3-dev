@@ -28,8 +28,8 @@
 namespace ns3 {
 
 /**
- * 
- * \brief Cosine Antenna Model 
+ *
+ * \brief Cosine Antenna Model
  *
  * This class implements the cosine model as described in:
  *
@@ -61,9 +61,9 @@ private:
 
   /**
    * this is the variable "n" in the paper by Chunjian
-   * 
+   *
    */
-  double m_exponent; 
+  double m_exponent;
 
   double m_beamwidthRadians;
 

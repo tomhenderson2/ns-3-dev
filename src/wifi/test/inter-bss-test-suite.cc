@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Authors: Sbastien Deronne <sebastien.deronne@gmail.com>
  *          Scott Carpenter <scarpenter44@windstream.net>
  */
 
@@ -197,8 +197,7 @@ TestInterBssConstantObssPdAlgo::TestInterBssConstantObssPdAlgo ()
     m_bssColor1 (1),
     m_bssColor2 (2),
     m_bssColor3 (3)
-{
-}
+{}
 
 Ptr<ListPositionAllocator>
 TestInterBssConstantObssPdAlgo::AllocatePositions (double d1, double d2, double d3, double d4, double d5)
@@ -408,7 +407,7 @@ TestInterBssConstantObssPdAlgo::RunOne (void)
   RngSeedManager::SetSeed (1);
   RngSeedManager::SetRun (1);
   int64_t streamNumber = 2;
-  
+
   Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/BE_MaxAmpduSize", UintegerValue (0));
 
   ResetResults ();

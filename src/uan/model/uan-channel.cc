@@ -68,12 +68,10 @@ UanChannel::UanChannel ()
   : Channel (),
     m_prop (0),
     m_cleared (false)
-{
-}
+{}
 
 UanChannel::~UanChannel ()
-{
-}
+{}
 
 void
 UanChannel::Clear ()

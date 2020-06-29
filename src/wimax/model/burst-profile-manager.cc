@@ -37,14 +37,13 @@ TypeId BurstProfileManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BurstProfileManager")
     .SetParent<Object> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 
 BurstProfileManager::BurstProfileManager (Ptr<WimaxNetDevice> device)
   : m_device (device)
-{
-}
+{}
 
 BurstProfileManager::~BurstProfileManager (void)
 {

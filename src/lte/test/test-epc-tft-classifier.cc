@@ -43,8 +43,8 @@ NS_LOG_COMPONENT_DEFINE ("TestEpcTftClassifier");
  * \ingroup lte-test
  * \ingroup tests
  *
- * \brief Test case to check the functionality of the Tft Classifier. Test 
- * consist of defining different TFT configurations, i.e. direction, ports, 
+ * \brief Test case to check the functionality of the Tft Classifier. Test
+ * consist of defining different TFT configurations, i.e. direction, ports,
  * address, and it is checking if the clasiffication of UDP packets is
  * done correctly.
  */
@@ -153,8 +153,7 @@ EpcTftClassifierTestCase::EpcTftClassifierTestCase (Ptr<EpcTftClassifier> c,
 }
 
 EpcTftClassifierTestCase::~EpcTftClassifierTestCase ()
-{
-}
+{}
 
 std::string
 EpcTftClassifierTestCase::BuildNameString (Ptr<EpcTftClassifier> c,
@@ -239,7 +238,7 @@ EpcTftClassifierTestSuite::EpcTftClassifierTestSuite ()
   // the format '0::ffff:1.2.3.4' is not supported by the Ipv6Address class
   /////////////////////////////////////////////////////////////////////////////////
 
-  for (bool useIpv6: {false, true})
+  for (bool useIpv6 : {false, true})
     {
       //////////////////////////
       // check some TFT matches

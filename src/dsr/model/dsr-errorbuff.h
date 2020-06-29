@@ -63,8 +63,7 @@ public:
       m_nextHop (n),
       m_expire (exp + Simulator::Now ()),
       m_protocol (p)
-  {
-  }
+  {}
   /**
    * Compare send buffer entries
    * \param o another DsrErrorBuffEntry
@@ -93,7 +92,7 @@ public:
     m_packet = p;
   }
   /**
-   * Get destination address 
+   * Get destination address
    * \returns the destination IPv4 address
    */
   Ipv4Address GetDestination () const
@@ -141,7 +140,7 @@ public:
     m_nextHop = n;
   }
   /**
-   * Set expire time 
+   * Set expire time
    * \param exp the expire time
    */
   void SetExpireTime (Time exp)
@@ -200,8 +199,7 @@ public:
    * Default constructor
    */
   DsrErrorBuffer ()
-  {
-  }
+  {}
   /**
    * Push entry in queue, if there is no entry with the same packet and destination address in queue.
    *

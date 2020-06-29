@@ -57,12 +57,10 @@ SpectrumInterferenceTestCase::SpectrumInterferenceTestCase (Ptr<SpectrumValue> s
     m_txBytes (txBytes),
     m_rxCorrectKnownOutcome (rxCorrect),
     m_mySpectrumModel (s->GetSpectrumModel ())
-{
-}
+{}
 
 SpectrumInterferenceTestCase::~SpectrumInterferenceTestCase ()
-{
-}
+{}
 
 
 

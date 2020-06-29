@@ -267,43 +267,43 @@ WifiMac::ConfigureStandard (WifiPhyStandard standard)
   NS_LOG_FUNCTION (this << standard);
   switch (standard)
     {
-    case WIFI_PHY_STANDARD_80211a:
-      Configure80211a ();
-      break;
-    case WIFI_PHY_STANDARD_80211b:
-      Configure80211b ();
-      break;
-    case WIFI_PHY_STANDARD_80211g:
-      Configure80211g ();
-      break;
-    case WIFI_PHY_STANDARD_80211_10MHZ:
-      Configure80211_10Mhz ();
-      break;
-    case WIFI_PHY_STANDARD_80211_5MHZ:
-      Configure80211_5Mhz ();
-      break;
-    case WIFI_PHY_STANDARD_holland:
-      Configure80211a ();
-      break;
-    case WIFI_PHY_STANDARD_80211n_2_4GHZ:
-      Configure80211n_2_4Ghz ();
-      break;
-    case WIFI_PHY_STANDARD_80211n_5GHZ:
-      Configure80211n_5Ghz ();
-      break;
-    case WIFI_PHY_STANDARD_80211ac:
-      Configure80211ac ();
-      break;
-    case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
-      Configure80211ax_2_4Ghz ();
-      break;
-    case WIFI_PHY_STANDARD_80211ax_5GHZ:
-      Configure80211ax_5Ghz ();
-      break;
-    case WIFI_PHY_STANDARD_UNSPECIFIED:
-    default:
-      NS_FATAL_ERROR ("Wifi standard not found");
-      break;
+      case WIFI_PHY_STANDARD_80211a:
+        Configure80211a ();
+        break;
+      case WIFI_PHY_STANDARD_80211b:
+        Configure80211b ();
+        break;
+      case WIFI_PHY_STANDARD_80211g:
+        Configure80211g ();
+        break;
+      case WIFI_PHY_STANDARD_80211_10MHZ:
+        Configure80211_10Mhz ();
+        break;
+      case WIFI_PHY_STANDARD_80211_5MHZ:
+        Configure80211_5Mhz ();
+        break;
+      case WIFI_PHY_STANDARD_holland:
+        Configure80211a ();
+        break;
+      case WIFI_PHY_STANDARD_80211n_2_4GHZ:
+        Configure80211n_2_4Ghz ();
+        break;
+      case WIFI_PHY_STANDARD_80211n_5GHZ:
+        Configure80211n_5Ghz ();
+        break;
+      case WIFI_PHY_STANDARD_80211ac:
+        Configure80211ac ();
+        break;
+      case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
+        Configure80211ax_2_4Ghz ();
+        break;
+      case WIFI_PHY_STANDARD_80211ax_5GHZ:
+        Configure80211ax_5Ghz ();
+        break;
+      case WIFI_PHY_STANDARD_UNSPECIFIED:
+      default:
+        NS_FATAL_ERROR ("Wifi standard not found");
+        break;
     }
   FinishConfigureStandard (standard);
 }
@@ -415,75 +415,75 @@ WifiMac::ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax, bool isDss
   /* see IEEE 802.11 section 7.3.2.29 */
   switch (ac)
     {
-    case AC_VO:
-      dcf->SetMinCw ((cwmin + 1) / 4 - 1);
-      dcf->SetMaxCw ((cwmin + 1) / 2 - 1);
-      dcf->SetAifsn (2);
-      if (isDsss)
-        {
-          dcf->SetTxopLimit (MicroSeconds (3264));
-        }
-      else
-        {
-          dcf->SetTxopLimit (MicroSeconds (1504));
-        }
-      break;
-    case AC_VI:
-      dcf->SetMinCw ((cwmin + 1) / 2 - 1);
-      dcf->SetMaxCw (cwmin);
-      dcf->SetAifsn (2);
-      if (isDsss)
-        {
-          dcf->SetTxopLimit (MicroSeconds (6016));
-        }
-      else
-        {
-          dcf->SetTxopLimit (MicroSeconds (3008));
-        }
-      break;
-    case AC_BE:
-      dcf->SetMinCw (cwmin);
-      dcf->SetMaxCw (cwmax);
-      dcf->SetAifsn (3);
-      dcf->SetTxopLimit (MicroSeconds (0));
-      break;
-    case AC_BK:
-      dcf->SetMinCw (cwmin);
-      dcf->SetMaxCw (cwmax);
-      dcf->SetAifsn (7);
-      dcf->SetTxopLimit (MicroSeconds (0));
-      break;
-    case AC_BE_NQOS:
-      dcf->SetMinCw (cwmin);
-      dcf->SetMaxCw (cwmax);
-      dcf->SetAifsn (2);
-      dcf->SetTxopLimit (MicroSeconds (0));
-      break;
-    case AC_UNDEF:
-      NS_FATAL_ERROR ("I don't know what to do with this");
-      break;
+      case AC_VO:
+        dcf->SetMinCw ((cwmin + 1) / 4 - 1);
+        dcf->SetMaxCw ((cwmin + 1) / 2 - 1);
+        dcf->SetAifsn (2);
+        if (isDsss)
+          {
+            dcf->SetTxopLimit (MicroSeconds (3264));
+          }
+        else
+          {
+            dcf->SetTxopLimit (MicroSeconds (1504));
+          }
+        break;
+      case AC_VI:
+        dcf->SetMinCw ((cwmin + 1) / 2 - 1);
+        dcf->SetMaxCw (cwmin);
+        dcf->SetAifsn (2);
+        if (isDsss)
+          {
+            dcf->SetTxopLimit (MicroSeconds (6016));
+          }
+        else
+          {
+            dcf->SetTxopLimit (MicroSeconds (3008));
+          }
+        break;
+      case AC_BE:
+        dcf->SetMinCw (cwmin);
+        dcf->SetMaxCw (cwmax);
+        dcf->SetAifsn (3);
+        dcf->SetTxopLimit (MicroSeconds (0));
+        break;
+      case AC_BK:
+        dcf->SetMinCw (cwmin);
+        dcf->SetMaxCw (cwmax);
+        dcf->SetAifsn (7);
+        dcf->SetTxopLimit (MicroSeconds (0));
+        break;
+      case AC_BE_NQOS:
+        dcf->SetMinCw (cwmin);
+        dcf->SetMaxCw (cwmax);
+        dcf->SetAifsn (2);
+        dcf->SetTxopLimit (MicroSeconds (0));
+        break;
+      case AC_UNDEF:
+        NS_FATAL_ERROR ("I don't know what to do with this");
+        break;
     }
 }
 
 Ptr<HtConfiguration>
 WifiMac::GetHtConfiguration (void) const
 {
-      Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice> (GetDevice ());
-      return device->GetHtConfiguration ();
+  Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice> (GetDevice ());
+  return device->GetHtConfiguration ();
 }
 
 Ptr<VhtConfiguration>
 WifiMac::GetVhtConfiguration (void) const
 {
-      Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice> (GetDevice ());
-      return device->GetVhtConfiguration ();
+  Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice> (GetDevice ());
+  return device->GetVhtConfiguration ();
 }
 
 Ptr<HeConfiguration>
 WifiMac::GetHeConfiguration (void) const
 {
-      Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice> (GetDevice ());
-      return device->GetHeConfiguration ();
+  Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice> (GetDevice ());
+  return device->GetHeConfiguration ();
 }
 
 } //namespace ns3

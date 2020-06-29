@@ -54,8 +54,8 @@ MeshPointDevice::GetTypeId ()
   return tid;
 }
 
-MeshPointDevice::MeshPointDevice () :
-  m_ifIndex (0)
+MeshPointDevice::MeshPointDevice ()
+  : m_ifIndex (0)
 {
   NS_LOG_FUNCTION (this);
   m_channel = CreateObject<BridgeChannel> ();
@@ -129,7 +129,9 @@ MeshPointDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort, Ptr<const Packe
       return;
     }
   else
-    Forward (incomingPort, packet->Copy (), protocol, src48, dst48);
+    {
+      Forward (incomingPort, packet->Copy (), protocol, src48, dst48);
+    }
 }
 
 void
@@ -140,7 +142,7 @@ MeshPointDevice::Forward (Ptr<NetDevice> inport, Ptr<const Packet> packet, uint1
   // pass through routing protocol
   NS_LOG_DEBUG ("Forwarding from " << src << " to " << dst << " at " << m_address);
   bool result = m_routingProtocol->RequestRoute (inport->GetIfIndex (), src, dst, packet, protocol, MakeCallback (
-                                     &MeshPointDevice::DoSend, this));
+                                                   &MeshPointDevice::DoSend, this));
   if (result == false)
     {
       NS_LOG_DEBUG ("Request to forward packet " << packet << " to destination " << dst << " failed; dropping packet");
@@ -452,8 +454,11 @@ MeshPointDevice::DoSend (bool success, Ptr<Packet> packet, Mac48Address src, Mac
         }
     }
 }
-MeshPointDevice::Statistics::Statistics () :
-  unicastData (0), unicastDataBytes (0), broadcastData (0), broadcastDataBytes (0)
+MeshPointDevice::Statistics::Statistics ()
+  : unicastData (0),
+    unicastDataBytes (0),
+    broadcastData (0),
+    broadcastDataBytes (0)
 {
   NS_LOG_FUNCTION (this);
 }

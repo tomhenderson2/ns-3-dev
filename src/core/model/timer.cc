@@ -89,19 +89,19 @@ Timer::GetDelayLeft (void) const
   NS_LOG_FUNCTION (this);
   switch (GetState ())
     {
-    case Timer::RUNNING:
-      return Simulator::GetDelayLeft (m_event);
-      break;
-    case Timer::EXPIRED:
-      return TimeStep (0);
-      break;
-    case Timer::SUSPENDED:
-      return m_delayLeft;
-      break;
-    default:
-      NS_ASSERT (false);
-      return TimeStep (0);
-      break;
+      case Timer::RUNNING:
+        return Simulator::GetDelayLeft (m_event);
+        break;
+      case Timer::EXPIRED:
+        return TimeStep (0);
+        break;
+      case Timer::SUSPENDED:
+        return m_delayLeft;
+        break;
+      default:
+        NS_ASSERT (false);
+        return TimeStep (0);
+        break;
     }
 }
 
@@ -186,7 +186,7 @@ Timer::Suspend (void)
   else if (m_flags & REMOVE_ON_DESTROY)
     {
       m_event.Remove ();
-    } 
+    }
   m_flags |= TIMER_SUSPENDED;
 }
 

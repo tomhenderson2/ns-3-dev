@@ -225,7 +225,7 @@ ReceivePacket (Ptr<const Packet> packet, const Address &)
 }
 
 void
-Throughput(bool firstWrite, Time binSize, std::string fileName)
+Throughput (bool firstWrite, Time binSize, std::string fileName)
 {
   std::ofstream output;
 
@@ -240,8 +240,8 @@ Throughput(bool firstWrite, Time binSize, std::string fileName)
     }
 
   //Instantaneous throughput every 200 ms
-  double  throughput = (ByteCounter - oldByteCounter)*8/binSize.GetSeconds ()/1024/1024;
-  output << Simulator::Now().GetSeconds() << " " << throughput << std::endl;
+  double  throughput = (ByteCounter - oldByteCounter) * 8 / binSize.GetSeconds () / 1024 / 1024;
+  output << Simulator::Now ().GetSeconds () << " " << throughput << std::endl;
   oldByteCounter = ByteCounter;
   Simulator::Schedule (binSize, &Throughput, firstWrite, binSize, fileName);
 }
@@ -524,9 +524,9 @@ main (int argc, char *argv[])
   Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/LteUeRrc/RandomAccessError",
                                  MakeCallback (&NotifyRandomAccessErrorUe));
   Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionTimeout",
-                                   MakeCallback (&NotifyConnectionTimeoutUe));
+                                 MakeCallback (&NotifyConnectionTimeoutUe));
   Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/LteUeMac/RaResponseTimeout",
-                                   MakeCallback (&NotifyRaResponseTimeoutUe));
+                                 MakeCallback (&NotifyRaResponseTimeoutUe));
 
   //Trace sink for the packet sink of UE
   std::ostringstream oss;
@@ -534,10 +534,10 @@ main (int argc, char *argv[])
   Config::ConnectWithoutContext (oss.str (), MakeCallback (&ReceivePacket));
 
   bool firstWrite = true;
-  std::string rrcType = useIdealRrc == 1 ? "ideal_rrc":"real_rrc";
+  std::string rrcType = useIdealRrc == 1 ? "ideal_rrc" : "real_rrc";
   std::string fileName = "rlf_dl_thrput_" + std::to_string (enbNodes.GetN ()) + "_eNB_" + rrcType;
   Time binSize = Seconds (0.2);
-  Simulator::Schedule (Seconds(0.47), &Throughput, firstWrite, binSize, fileName);
+  Simulator::Schedule (Seconds (0.47), &Throughput, firstWrite, binSize, fileName);
 
   NS_LOG_INFO ("Starting simulation...");
 

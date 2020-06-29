@@ -49,7 +49,7 @@ NS_OBJECT_ENSURE_REGISTERED (UdpL4Protocol);
 /* see http://www.iana.org/assignments/protocol-numbers */
 const uint8_t UdpL4Protocol::PROT_NUMBER = 17;
 
-TypeId 
+TypeId
 UdpL4Protocol::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UdpL4Protocol")
@@ -65,7 +65,8 @@ UdpL4Protocol::GetTypeId (void)
 }
 
 UdpL4Protocol::UdpL4Protocol ()
-  : m_endPoints (new Ipv4EndPointDemux ()), m_endPoints6 (new Ipv6EndPointDemux ())
+  : m_endPoints (new Ipv4EndPointDemux ()),
+    m_endPoints6 (new Ipv6EndPointDemux ())
 {
   NS_LOG_FUNCTION (this);
 }
@@ -75,7 +76,7 @@ UdpL4Protocol::~UdpL4Protocol ()
   NS_LOG_FUNCTION (this);
 }
 
-void 
+void
 UdpL4Protocol::SetNode (Ptr<Node> node)
 {
   m_node = node;
@@ -104,18 +105,18 @@ UdpL4Protocol::NotifyNewAggregate ()
           node->AggregateObject (udpFactory);
         }
     }
-  
+
   // We set at least one of our 2 down targets to the IPv4/IPv6 send
   // functions.  Since these functions have different prototypes, we
   // need to keep track of whether we are connected to an IPv4 or
   // IPv6 lower layer and call the appropriate one.
-  
-  if (ipv4 != 0 && m_downTarget.IsNull())
+
+  if (ipv4 != 0 && m_downTarget.IsNull ())
     {
       ipv4->Insert (this);
       this->SetDownTarget (MakeCallback (&Ipv4::Send, ipv4));
     }
-  if (ipv6 != 0 && m_downTarget6.IsNull())
+  if (ipv6 != 0 && m_downTarget6.IsNull ())
     {
       ipv6->Insert (this);
       this->SetDownTarget6 (MakeCallback (&Ipv6::Send, ipv6));
@@ -123,7 +124,7 @@ UdpL4Protocol::NotifyNewAggregate ()
   IpL4Protocol::NotifyNewAggregate ();
 }
 
-int 
+int
 UdpL4Protocol::GetProtocolNumber (void) const
 {
   return PROT_NUMBER;
@@ -208,7 +209,7 @@ UdpL4Protocol::Allocate (Ptr<NetDevice> boundNetDevice,
                                 peerAddress, peerPort);
 }
 
-void 
+void
 UdpL4Protocol::DeAllocate (Ipv4EndPoint *endPoint)
 {
   NS_LOG_FUNCTION (this << endPoint);
@@ -253,20 +254,20 @@ UdpL4Protocol::Allocate6 (Ptr<NetDevice> boundNetDevice,
                                  peerAddress, peerPort);
 }
 
-void 
+void
 UdpL4Protocol::DeAllocate (Ipv6EndPoint *endPoint)
 {
   NS_LOG_FUNCTION (this << endPoint);
   m_endPoints6->DeAllocate (endPoint);
 }
 
-void 
+void
 UdpL4Protocol::ReceiveIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
                             uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo,
                             Ipv4Address payloadSource,Ipv4Address payloadDestination,
                             const uint8_t payload[8])
 {
-  NS_LOG_FUNCTION (this << icmpSource << icmpTtl << icmpType << icmpCode << icmpInfo 
+  NS_LOG_FUNCTION (this << icmpSource << icmpTtl << icmpType << icmpCode << icmpInfo
                         << payloadSource << payloadDestination);
   uint16_t src, dst;
   src = payload[0] << 8;
@@ -282,18 +283,18 @@ UdpL4Protocol::ReceiveIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
   else
     {
       NS_LOG_DEBUG ("no endpoint found source=" << payloadSource <<
-                    ", destination="<<payloadDestination<<
+                    ", destination=" << payloadDestination <<
                     ", src=" << src << ", dst=" << dst);
     }
 }
 
-void 
+void
 UdpL4Protocol::ReceiveIcmp (Ipv6Address icmpSource, uint8_t icmpTtl,
                             uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo,
                             Ipv6Address payloadSource,Ipv6Address payloadDestination,
                             const uint8_t payload[8])
 {
-  NS_LOG_FUNCTION (this << icmpSource << icmpTtl << icmpType << icmpCode << icmpInfo 
+  NS_LOG_FUNCTION (this << icmpSource << icmpTtl << icmpType << icmpCode << icmpInfo
                         << payloadSource << payloadDestination);
   uint16_t src, dst;
   src = payload[0] << 8;
@@ -309,7 +310,7 @@ UdpL4Protocol::ReceiveIcmp (Ipv6Address icmpSource, uint8_t icmpTtl,
   else
     {
       NS_LOG_DEBUG ("no endpoint found source=" << payloadSource <<
-                    ", destination="<<payloadDestination<<
+                    ", destination=" << payloadDestination <<
                     ", src=" << src << ", dst=" << dst);
     }
 }
@@ -321,7 +322,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 {
   NS_LOG_FUNCTION (this << packet << header);
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
     }
@@ -330,18 +331,18 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 
   // We only peek at the header for now (instead of removing it) so that it will be intact
   // if we have to pass it to a IPv6 endpoint via:
-  // 
+  //
   //   UdpL4Protocol::Receive (Ptr<Packet> packet, Ipv6Address &src, Ipv6Address &dst, ...)
 
   packet->PeekHeader (udpHeader);
 
-  if(!udpHeader.IsChecksumOk ())
+  if (!udpHeader.IsChecksumOk ())
     {
       NS_LOG_INFO ("Bad checksum : dropping packet!");
       return IpL4Protocol::RX_CSUM_FAILED;
     }
 
-  NS_LOG_DEBUG ("Looking up dst " << header.GetDestination () << " port " << udpHeader.GetDestinationPort ()); 
+  NS_LOG_DEBUG ("Looking up dst " << header.GetDestination () << " port " << udpHeader.GetDestinationPort ());
   Ipv4EndPointDemux::EndPoints endPoints =
     m_endPoints->Lookup (header.GetDestination (), udpHeader.GetDestinationPort (),
                          header.GetSource (), udpHeader.GetSourcePort (), interface);
@@ -349,7 +350,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
     {
       if (this->GetObject<Ipv6L3Protocol> () != 0)
         {
-          NS_LOG_LOGIC ("  No Ipv4 endpoints matched on UdpL4Protocol, trying Ipv6 "<<this);
+          NS_LOG_LOGIC ("  No Ipv4 endpoints matched on UdpL4Protocol, trying Ipv6 " << this);
           Ptr<Ipv6Interface> fakeInterface;
           Ipv6Header ipv6Header;
           Ipv6Address src = Ipv6Address::MakeIpv4MappedAddress (header.GetSource ());
@@ -363,11 +364,11 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
       return IpL4Protocol::RX_ENDPOINT_UNREACH;
     }
 
-  packet->RemoveHeader(udpHeader);
+  packet->RemoveHeader (udpHeader);
   for (Ipv4EndPointDemux::EndPointsI endPoint = endPoints.begin ();
        endPoint != endPoints.end (); endPoint++)
     {
-      (*endPoint)->ForwardUp (packet->Copy (), header, udpHeader.GetSourcePort (), 
+      (*endPoint)->ForwardUp (packet->Copy (), header, udpHeader.GetSourcePort (),
                               interface);
     }
   return IpL4Protocol::RX_OK;
@@ -380,7 +381,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 {
   NS_LOG_FUNCTION (this << packet << header.GetSourceAddress () << header.GetDestinationAddress ());
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
     }
@@ -389,16 +390,16 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 
   packet->RemoveHeader (udpHeader);
 
-  if(!udpHeader.IsChecksumOk () && !header.GetSourceAddress ().IsIpv4MappedAddress ())
+  if (!udpHeader.IsChecksumOk () && !header.GetSourceAddress ().IsIpv4MappedAddress ())
     {
       NS_LOG_INFO ("Bad checksum : dropping packet!");
       return IpL4Protocol::RX_CSUM_FAILED;
     }
 
-  NS_LOG_DEBUG ("Looking up dst " << header.GetDestinationAddress () << " port " << udpHeader.GetDestinationPort ()); 
+  NS_LOG_DEBUG ("Looking up dst " << header.GetDestinationAddress () << " port " << udpHeader.GetDestinationPort ());
   Ipv6EndPointDemux::EndPoints endPoints =
     m_endPoints6->Lookup (header.GetDestinationAddress (), udpHeader.GetDestinationPort (),
-                         header.GetSourceAddress (), udpHeader.GetSourcePort (), interface);
+                          header.GetSourceAddress (), udpHeader.GetSourcePort (), interface);
   if (endPoints.empty ())
     {
       NS_LOG_LOGIC ("RX_ENDPOINT_UNREACH");
@@ -413,14 +414,14 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 }
 
 void
-UdpL4Protocol::Send (Ptr<Packet> packet, 
-                     Ipv4Address saddr, Ipv4Address daddr, 
+UdpL4Protocol::Send (Ptr<Packet> packet,
+                     Ipv4Address saddr, Ipv4Address daddr,
                      uint16_t sport, uint16_t dport)
 {
   NS_LOG_FUNCTION (this << packet << saddr << daddr << sport << dport);
 
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
       udpHeader.InitializeChecksum (saddr,
@@ -436,14 +437,14 @@ UdpL4Protocol::Send (Ptr<Packet> packet,
 }
 
 void
-UdpL4Protocol::Send (Ptr<Packet> packet, 
-                     Ipv4Address saddr, Ipv4Address daddr, 
+UdpL4Protocol::Send (Ptr<Packet> packet,
+                     Ipv4Address saddr, Ipv4Address daddr,
                      uint16_t sport, uint16_t dport, Ptr<Ipv4Route> route)
 {
   NS_LOG_FUNCTION (this << packet << saddr << daddr << sport << dport << route);
 
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
       udpHeader.InitializeChecksum (saddr,
@@ -466,7 +467,7 @@ UdpL4Protocol::Send (Ptr<Packet> packet,
   NS_LOG_FUNCTION (this << packet << saddr << daddr << sport << dport);
 
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
       udpHeader.InitializeChecksum (saddr,
@@ -489,7 +490,7 @@ UdpL4Protocol::Send (Ptr<Packet> packet,
   NS_LOG_FUNCTION (this << packet << saddr << daddr << sport << dport << route);
 
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
       udpHeader.InitializeChecksum (saddr,

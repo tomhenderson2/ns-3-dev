@@ -16,7 +16,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Ghada Badawy <gbadawy@rim.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ht-capabilities.h"
@@ -553,9 +553,9 @@ std::ostream &
 operator << (std::ostream &os, const HtCapabilities &htcapabilities)
 {
   os << bool (htcapabilities.GetLdpc ())
-     << "|" << bool (htcapabilities.GetSupportedChannelWidth ())
-     << "|" << bool (htcapabilities.GetGreenfield ())
-     << "|" << bool (htcapabilities.GetShortGuardInterval20 ()) << "|";
+  << "|" << bool (htcapabilities.GetSupportedChannelWidth ())
+  << "|" << bool (htcapabilities.GetGreenfield ())
+  << "|" << bool (htcapabilities.GetShortGuardInterval20 ()) << "|";
   for (uint8_t i = 0; i < MAX_SUPPORTED_MCS; i++)
     {
       os << htcapabilities.IsSupportedMcs (i) << " ";

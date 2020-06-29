@@ -56,12 +56,10 @@ private:
 
 WifiErrorRateModelsTestCaseDsss::WifiErrorRateModelsTestCaseDsss ()
   : TestCase ("WifiErrorRateModel test case DSSS")
-{
-}
+{}
 
 WifiErrorRateModelsTestCaseDsss::~WifiErrorRateModelsTestCaseDsss ()
-{
-}
+{}
 
 void
 WifiErrorRateModelsTestCaseDsss::DoRun (void)
@@ -166,12 +164,10 @@ private:
 
 WifiErrorRateModelsTestCaseNist::WifiErrorRateModelsTestCaseNist ()
   : TestCase ("WifiErrorRateModel test case NIST")
-{
-}
+{}
 
 WifiErrorRateModelsTestCaseNist::~WifiErrorRateModelsTestCaseNist ()
-{
-}
+{}
 
 void
 WifiErrorRateModelsTestCaseNist::DoRun (void)
@@ -317,12 +313,10 @@ private:
 
 WifiErrorRateModelsTestCaseMimo::WifiErrorRateModelsTestCaseMimo ()
   : TestCase ("WifiErrorRateModel test case MIMO")
-{
-}
+{}
 
 WifiErrorRateModelsTestCaseMimo::~WifiErrorRateModelsTestCaseMimo ()
-{
-}
+{}
 
 void
 WifiErrorRateModelsTestCaseMimo::DoRun (void)
@@ -377,7 +371,7 @@ WifiErrorRateModelsTestCaseMimo::DoRun (void)
   chunkSuccess = interference.CalculateChunkSuccessRate (snr, duration, mode, txVector);
   NS_TEST_ASSERT_MSG_GT (chunkSuccess, sisoChunkSuccess, "CSR not within tolerance for 2x2:1 MIMO");
 
- // MIMO 2x2:2: expect no SNR gain in AWGN channel
+  // MIMO 2x2:2: expect no SNR gain in AWGN channel
   txVector.SetNss (2);
   txVector.SetNTx (2);
   interference.SetNumberOfReceiveAntennas (2);

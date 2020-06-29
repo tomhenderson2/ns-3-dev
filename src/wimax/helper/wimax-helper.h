@@ -55,7 +55,8 @@ class UplinkScheduler;
  * during creation.
  */
 
-class WimaxHelper : public PcapHelperForDevice, public AsciiTraceHelperForDevice
+class WimaxHelper : public PcapHelperForDevice,
+                    public AsciiTraceHelperForDevice
 {
 public:
   /**
@@ -254,14 +255,14 @@ public:
    */
   static void EnableLogComponents (void);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
   /**
@@ -270,7 +271,7 @@ public:
   * have been assigned. The Install() method should have previously been
   * called by the user.
   *
-  * \param c NetDeviceContainer of the set of net devices for which the 
+  * \param c NetDeviceContainer of the set of net devices for which the
   *          WimaxNetDevice should be modified to use a fixed stream
   * \param stream first stream index to use
   * \return the number of stream indices assigned by this helper

@@ -53,13 +53,13 @@ NS_LOG_COMPONENT_DEFINE ("LtePathlossModelTest");
 
 /**
  * This TestSuite tests the BuildingPathlossModel by reproducing
- * several communication scenarios 
+ * several communication scenarios
  */
 
 
 void
 LteTestPathlossDlSchedCallback (LtePathlossModelSystemTestCase *testcase, std::string path,
-		                        DlSchedulingCallbackInfo dlInfo)
+                                DlSchedulingCallbackInfo dlInfo)
 {
   testcase->DlScheduling (dlInfo);
 }
@@ -129,11 +129,11 @@ LtePathlossModelTestSuite::LtePathlossModelTestSuite ()
 
 
   double txPowerDbm = 30; // default eNB TX power over whole bandwidth
-  double txPowerLin = std::pow (10, (txPowerDbm - 30)/10);
+  double txPowerLin = std::pow (10, (txPowerDbm - 30) / 10);
   double ktDbm = -174;    // reference LTE noise PSD
   double noisePowerDbm = ktDbm + 10 * std::log10 (25 * 180000); // corresponds to kT*bandwidth in linear units
   double receiverNoiseFigureDb = 9.0; // default UE noise figure
-  double noiseLin = std::pow (10, (noisePowerDbm-30+receiverNoiseFigureDb)/10);
+  double noiseLin = std::pow (10, (noisePowerDbm - 30 + receiverNoiseFigureDb) / 10);
 
   // reference values obtained with the octave script src/lte/test/reference/lte_pathloss.m
 
@@ -141,31 +141,31 @@ LtePathlossModelTestSuite::LtePathlossModelTestSuite ()
   double dist[] = {100.0, 500.0, 1500};
 
   int numOfTests = sizeof (loss) / sizeof (double);
-  for ( int i = 0 ; i < numOfTests; i++ )
-  {
-    //     double lossDb = txPowerDbm - snrEfficiencyMcs[i].snrDb - noisePowerDbm - receiverNoiseFigureDb;
-    double sinrLin = (txPowerLin/(pow(10, loss[i]/10))) / noiseLin;
-    //     double sinrDb = txPowerDbm- noisePowerDbm - receiverNoiseFigureDb - loss[i];
-    double sinrDb = 10 * std::log10 (sinrLin);
-    NS_LOG_INFO (" Ptx " << txPowerDbm << " Pn " << noisePowerDbm << " Fn " << receiverNoiseFigureDb << " Pl " << loss[i] << " dist " << dist[i]);
+  for ( int i = 0; i < numOfTests; i++ )
+    {
+      //     double lossDb = txPowerDbm - snrEfficiencyMcs[i].snrDb - noisePowerDbm - receiverNoiseFigureDb;
+      double sinrLin = (txPowerLin / (pow (10, loss[i] / 10))) / noiseLin;
+      //     double sinrDb = txPowerDbm- noisePowerDbm - receiverNoiseFigureDb - loss[i];
+      double sinrDb = 10 * std::log10 (sinrLin);
+      NS_LOG_INFO (" Ptx " << txPowerDbm << " Pn " << noisePowerDbm << " Fn " << receiverNoiseFigureDb << " Pl " << loss[i] << " dist " << dist[i]);
 
-    int mcs = -1;
-    int numSnrEfficiencyMcsEntries = sizeof (snrEfficiencyMcs) / sizeof (SnrEfficiencyMcs);
-    for (int j = 0; j < numSnrEfficiencyMcsEntries && snrEfficiencyMcs[j].snrDb < sinrDb; ++j)
-      {
-        mcs = snrEfficiencyMcs[j].mcsIndex;
-      }
+      int mcs = -1;
+      int numSnrEfficiencyMcsEntries = sizeof (snrEfficiencyMcs) / sizeof (SnrEfficiencyMcs);
+      for (int j = 0; j < numSnrEfficiencyMcsEntries && snrEfficiencyMcs[j].snrDb < sinrDb; ++j)
+        {
+          mcs = snrEfficiencyMcs[j].mcsIndex;
+        }
 
-    std::ostringstream name;
-    name << " snr= " << sinrDb << " dB, "
-         << " mcs= " << snrEfficiencyMcs[i].mcsIndex;
-    AddTestCase (new LtePathlossModelSystemTestCase (name.str (),  sinrDb, dist[i], mcs), TestCase::QUICK);
-  }
-
-
+      std::ostringstream name;
+      name << " snr= " << sinrDb << " dB, "
+           << " mcs= " << snrEfficiencyMcs[i].mcsIndex;
+      AddTestCase (new LtePathlossModelSystemTestCase (name.str (),  sinrDb, dist[i], mcs), TestCase::QUICK);
+    }
 
 
-  
+
+
+
 }
 
 static LtePathlossModelTestSuite ltePathlossModelTestSuite;
@@ -174,21 +174,20 @@ static LtePathlossModelTestSuite ltePathlossModelTestSuite;
 
 
 LtePathlossModelSystemTestCase::LtePathlossModelSystemTestCase (std::string name, double snrDb, double dist, uint16_t mcsIndex)
-: TestCase (name),
-m_snrDb (snrDb),
-m_distance (dist),
-m_mcsIndex (mcsIndex)
+  : TestCase (name),
+    m_snrDb (snrDb),
+    m_distance (dist),
+    m_mcsIndex (mcsIndex)
 {
   std::ostringstream sstream1, sstream2;
-  sstream1 << " snr=" << snrDb 
-  << " mcs=" << mcsIndex << " distance=" << dist;
-  
+  sstream1 << " snr=" << snrDb
+           << " mcs=" << mcsIndex << " distance=" << dist;
+
   NS_LOG_INFO ("Creating LtePathlossModelSystemTestCase: " + sstream1.str ());
 }
 
 LtePathlossModelSystemTestCase::~LtePathlossModelSystemTestCase ()
-{
-}
+{}
 
 void
 LtePathlossModelSystemTestCase::DoRun (void)
@@ -216,44 +215,44 @@ LtePathlossModelSystemTestCase::DoRun (void)
   lteHelper->SetPathlossModelAttribute ("ShadowSigmaOutdoor", DoubleValue (0.0));
   lteHelper->SetPathlossModelAttribute ("ShadowSigmaIndoor", DoubleValue (0.0));
   lteHelper->SetPathlossModelAttribute ("ShadowSigmaExtWalls", DoubleValue (0.0));
-  
+
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
   NodeContainer ueNodes;
   enbNodes.Create (1);
   ueNodes.Create (1);
   NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes );
-  
+
   // Install Mobility Model
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (allNodes);
   BuildingsHelper::Install (allNodes);
 
-  
+
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
   NetDeviceContainer ueDevs;
   lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
-  
+
   Ptr<MobilityModel> mm_enb = enbNodes.Get (0)->GetObject<MobilityModel> ();
   mm_enb->SetPosition (Vector (0.0, 0.0, 30.0));
   Ptr<MobilityModel> mm_ue = ueNodes.Get (0)->GetObject<MobilityModel> ();
   mm_ue->SetPosition (Vector (m_distance, 0.0, 1.0));
-  
+
   Ptr<LteEnbNetDevice> lteEnbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
   Ptr<LteEnbPhy> enbPhy = lteEnbDev->GetPhy ();
   enbPhy->SetAttribute ("TxPower", DoubleValue (30.0));
   enbPhy->SetAttribute ("NoiseFigure", DoubleValue (5.0));
-  
+
   Ptr<LteUeNetDevice> lteUeDev = ueDevs.Get (0)->GetObject<LteUeNetDevice> ();
   Ptr<LteUePhy> uePhy = lteUeDev->GetPhy ();
   uePhy->SetAttribute ("TxPower", DoubleValue (23.0));
   uePhy->SetAttribute ("NoiseFigure", DoubleValue (9.0));
-  
-  
+
+
   // Attach a UE to a eNB
   lteHelper->Attach (ueDevs, enbDevs.Get (0));
 
@@ -261,7 +260,7 @@ LtePathlossModelSystemTestCase::DoRun (void)
   enum EpsBearer::Qci q = EpsBearer::GBR_CONV_VOICE;
   EpsBearer bearer (q);
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
-  
+
   // Use testing chunk processor in the PHY layer
   // It will be used to test that the SNR is as intended
   //Ptr<LtePhy> uePhy = ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetObject<LtePhy> ();
@@ -269,16 +268,16 @@ LtePathlossModelSystemTestCase::DoRun (void)
   LteSpectrumValueCatcher sinrCatcher;
   testSinr->AddCallback (MakeCallback (&LteSpectrumValueCatcher::ReportValue, &sinrCatcher));
   uePhy->GetDownlinkSpectrumPhy ()->AddCtrlSinrChunkProcessor (testSinr);
-   
+
 //   Config::Connect ("/NodeList/0/DeviceList/0/LteEnbMac/DlScheduling",
 //                    MakeBoundCallback (&LteTestPathlossDlSchedCallback, this));
 
   lteHelper->EnableMacTraces ();
   lteHelper->EnableRlcTraces ();
-                   
+
   Simulator::Stop (Seconds (0.035));
   Simulator::Run ();
-  
+
   double calculatedSinrDb = 10.0 * std::log10 (sinrCatcher.GetValue ()->operator[] (0));
   NS_LOG_INFO ("Distance " << m_distance << " Calculated SINR " << calculatedSinrDb << " ref " << m_snrDb);
   Simulator::Destroy ();
@@ -290,19 +289,19 @@ void
 LtePathlossModelSystemTestCase::DlScheduling (DlSchedulingCallbackInfo dlInfo)
 {
   static bool firstTime = true;
-  
+
   if ( firstTime )
-  {
-    firstTime = false;
-    NS_LOG_INFO ("SNR\tRef_MCS\tCalc_MCS");
-  }
-  
-  
+    {
+      firstTime = false;
+      NS_LOG_INFO ("SNR\tRef_MCS\tCalc_MCS");
+    }
+
+
   // need to allow for RRC connection establishment + SRS transmission
   if (Simulator::Now () > MilliSeconds (21))
-  {
-    NS_LOG_INFO (m_snrDb << "\t" << m_mcsIndex << "\t" << (uint16_t)dlInfo.mcsTb1);
-    
-    NS_TEST_ASSERT_MSG_EQ ((uint16_t)dlInfo.mcsTb1, m_mcsIndex, "Wrong MCS index");
-  }
+    {
+      NS_LOG_INFO (m_snrDb << "\t" << m_mcsIndex << "\t" << (uint16_t)dlInfo.mcsTb1);
+
+      NS_TEST_ASSERT_MSG_EQ ((uint16_t)dlInfo.mcsTb1, m_mcsIndex, "Wrong MCS index");
+    }
 }

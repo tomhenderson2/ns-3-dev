@@ -209,8 +209,7 @@ private:
 template <class C>
 EnbMacMemberLteMacSapProvider<C>::EnbMacMemberLteMacSapProvider (C* mac)
   : m_mac (mac)
-{
-}
+{}
 
 template <class C>
 void EnbMacMemberLteMacSapProvider<C>::TransmitPdu (TransmitPduParameters params)

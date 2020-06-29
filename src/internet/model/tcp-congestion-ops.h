@@ -80,9 +80,9 @@ public:
    * \param tcb internal congestion state
    */
   virtual void Init (Ptr<TcpSocketState> tcb)
-    {
-      NS_UNUSED (tcb);
-    }
+  {
+    NS_UNUSED (tcb);
+  }
 
   /**
    * \brief Get the slow start threshold after a loss event

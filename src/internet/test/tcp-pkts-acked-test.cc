@@ -91,8 +91,7 @@ public:
   static TypeId GetTypeId (void);
 
   DummyCongControl ()
-  {
-  }
+  {}
 
   /**
    * \brief Set the callback to be used when an ACK is received.
@@ -128,8 +127,7 @@ TcpPktsAckedOpenTest::TcpPktsAckedOpenTest (const std::string &desc)
   : TcpGeneralTest (desc),
     m_segmentsAcked (0),
     m_segmentsReceived (0)
-{
-}
+{}
 
 void
 TcpPktsAckedOpenTest::ConfigureEnvironment ()

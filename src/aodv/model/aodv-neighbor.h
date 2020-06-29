@@ -19,7 +19,7 @@
  *      NS-2 AODV model developed by the CMU/MONARCH group and optimized and
  *      tuned by Samir Das and Mahesh Marina, University of Cincinnati;
  *
- *      AODV-UU implementation by Erik Nordström of Uppsala University
+ *      AODV-UU implementation by Erik Nordstrm of Uppsala University
  *      http://core.it.uu.se/core/index.php/AODV-UU
  *
  * Authors: Elena Buchatskaia <borovkovaes@iitp.ru>
@@ -80,8 +80,7 @@ public:
         m_hardwareAddress (mac),
         m_expireTime (t),
         close (false)
-    {
-    }
+    {}
   };
   /**
    * Return expire time for neighbor node with address addr, if exists, else return 0.
@@ -161,7 +160,7 @@ private:
 
   /**
    * Find MAC address by IP using list of ARP caches
-   * 
+   *
    * \param addr the IP address to lookup
    * \returns the MAC address for the IP address
    */

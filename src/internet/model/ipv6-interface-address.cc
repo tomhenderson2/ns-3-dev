@@ -30,7 +30,7 @@ namespace ns3
 
 NS_LOG_COMPONENT_DEFINE ("Ipv6InterfaceAddress");
 
-Ipv6InterfaceAddress::Ipv6InterfaceAddress () 
+Ipv6InterfaceAddress::Ipv6InterfaceAddress ()
   : m_address (Ipv6Address ()),
     m_prefix (Ipv6Prefix ()),
     m_state (TENTATIVE_OPTIMISTIC),
@@ -58,14 +58,13 @@ Ipv6InterfaceAddress::Ipv6InterfaceAddress (Ipv6Address address, Ipv6Prefix pref
   m_nsDadUid = 0;
 }
 
-Ipv6InterfaceAddress::Ipv6InterfaceAddress (const Ipv6InterfaceAddress& o) 
+Ipv6InterfaceAddress::Ipv6InterfaceAddress (const Ipv6InterfaceAddress& o)
   : m_address (o.m_address),
     m_prefix (o.m_prefix),
     m_state (o.m_state),
     m_scope (o.m_scope),
     m_nsDadUid (o.m_nsDadUid)
-{
-}
+{}
 
 Ipv6InterfaceAddress::~Ipv6InterfaceAddress ()
 {
@@ -151,8 +150,8 @@ bool Ipv6InterfaceAddress::IsInSameSubnet (Ipv6Address b) const
       return true;
     }
 
-  if ((bAddr.IsLinkLocalMulticast () && aAddr.IsLinkLocal ()) ||
-      (aAddr.IsLinkLocalMulticast () && bAddr.IsLinkLocal ()))
+  if ((bAddr.IsLinkLocalMulticast () && aAddr.IsLinkLocal ())
+      || (aAddr.IsLinkLocalMulticast () && bAddr.IsLinkLocal ()))
     {
       return true;
     }
@@ -164,20 +163,20 @@ std::ostream& operator<< (std::ostream& os, const Ipv6InterfaceAddress &addr)
 {
   os << "address: " << addr.GetAddress () << addr.GetPrefix () << "; scope: ";
   switch (addr.GetScope ())
-  {
-    case Ipv6InterfaceAddress::HOST:
-      os << "HOST";
-      break;
-    case Ipv6InterfaceAddress::LINKLOCAL:
-      os << "LINK-LOCAL";
-      break;
-    case Ipv6InterfaceAddress::GLOBAL:
-      os << "GLOBAL";
-      break;
-    default:
-      os << "UNKNOWN";
-      break;
-  }
+    {
+      case Ipv6InterfaceAddress::HOST:
+        os << "HOST";
+        break;
+      case Ipv6InterfaceAddress::LINKLOCAL:
+        os << "LINK-LOCAL";
+        break;
+      case Ipv6InterfaceAddress::GLOBAL:
+        os << "GLOBAL";
+        break;
+      default:
+        os << "UNKNOWN";
+        break;
+    }
   return os;
 }
 

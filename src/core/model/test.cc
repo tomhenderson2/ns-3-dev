@@ -104,11 +104,11 @@ struct TestCaseFailure
 std::ostream & operator << (std::ostream & os, const TestCaseFailure & failure)
 {
   os << "    test=\""  << failure.cond
-     << "\" actual=\"" << failure.actual
-     << "\" limit=\""  << failure.limit
-     << "\" in=\""     << failure.file
-     << ":"            << failure.line
-     << "\" "          << failure.message;
+  << "\" actual=\"" << failure.actual
+  << "\" limit=\""  << failure.limit
+  << "\" in=\""     << failure.file
+  << ":"            << failure.line
+  << "\" "          << failure.message;
 
   return os;
 }
@@ -258,8 +258,12 @@ private:
 TestCaseFailure::TestCaseFailure (std::string _cond, std::string _actual,
                                   std::string _limit, std::string _message,
                                   std::string _file, int32_t _line)
-  : cond (_cond), actual (_actual), limit (_limit),
-    message (_message), file (_file), line (_line)
+  : cond (_cond),
+    actual (_actual),
+    limit (_limit),
+    message (_message),
+    file (_file),
+    line (_line)
 {
   NS_LOG_FUNCTION (this << _cond << _actual << _limit << _message << _file << _line);
 }
@@ -681,26 +685,26 @@ TestRunnerImpl::PrintReport (TestCase *test, std::ostream *os, bool xml, int lev
     {
       *os << Indent (level) << "<Test>" << std::endl;
       *os << Indent (level + 1) << "<Name>" << ReplaceXmlSpecialCharacters (test->m_name)
-          << "</Name>" << std::endl;
+      << "</Name>" << std::endl;
       *os << Indent (level + 1) << "<Result>" << statusString << "</Result>" << std::endl;
       *os << Indent (level + 1) << "<Time real=\"" << real << "\" user=\"" << user
-          << "\" system=\"" << system << "\"/>" << std::endl;
+      << "\" system=\"" << system << "\"/>" << std::endl;
       for (uint32_t i = 0; i < test->m_result->failure.size (); i++)
         {
           TestCaseFailure failure = test->m_result->failure[i];
           *os << Indent (level + 2) << "<FailureDetails>" << std::endl
-              << Indent (level + 3) << "<Condition>"
-              << ReplaceXmlSpecialCharacters (failure.cond) << "</Condition>" << std::endl
-              << Indent (level + 3) << "<Actual>"
-              << ReplaceXmlSpecialCharacters (failure.actual) << "</Actual>" << std::endl
-              << Indent (level + 3) << "<Limit>"
-              << ReplaceXmlSpecialCharacters (failure.limit) << "</Limit>" << std::endl
-              << Indent (level + 3) << "<Message>"
-              << ReplaceXmlSpecialCharacters (failure.message) << "</Message>" << std::endl
-              << Indent (level + 3) << "<File>"
-              << ReplaceXmlSpecialCharacters (failure.file) << "</File>" << std::endl
-              << Indent (level + 3) << "<Line>" << failure.line << "</Line>" << std::endl
-              << Indent (level + 2) << "</FailureDetails>" << std::endl;
+          << Indent (level + 3) << "<Condition>"
+          << ReplaceXmlSpecialCharacters (failure.cond) << "</Condition>" << std::endl
+          << Indent (level + 3) << "<Actual>"
+          << ReplaceXmlSpecialCharacters (failure.actual) << "</Actual>" << std::endl
+          << Indent (level + 3) << "<Limit>"
+          << ReplaceXmlSpecialCharacters (failure.limit) << "</Limit>" << std::endl
+          << Indent (level + 3) << "<Message>"
+          << ReplaceXmlSpecialCharacters (failure.message) << "</Message>" << std::endl
+          << Indent (level + 3) << "<File>"
+          << ReplaceXmlSpecialCharacters (failure.file) << "</File>" << std::endl
+          << Indent (level + 3) << "<Line>" << failure.line << "</Line>" << std::endl
+          << Indent (level + 2) << "</FailureDetails>" << std::endl;
         }
       for (uint32_t i = 0; i < test->m_children.size (); i++)
         {
@@ -712,7 +716,7 @@ TestRunnerImpl::PrintReport (TestCase *test, std::ostream *os, bool xml, int lev
   else
     {
       *os << Indent (level) << statusString << " " << test->GetName ()
-          << " " << real << " s" << std::endl;
+      << " " << real << " s" << std::endl;
       if (m_verbose)
         {
           for (uint32_t i = 0; i < test->m_result->failure.size (); i++)
@@ -736,35 +740,35 @@ TestRunnerImpl::PrintHelp (const char *program_name) const
 {
   NS_LOG_FUNCTION (this << program_name);
   std::cout << "Usage: " << program_name << " [OPTIONS]" << std::endl
-            << std::endl
-            << "Options: " << std::endl
-            << "  --help                 : print these options" << std::endl
-            << "  --print-test-name-list : print the list of names of tests available" << std::endl
-            << "  --list                 : an alias for --print-test-name-list" << std::endl
-            << "  --print-test-types     : print the type of tests along with their names" << std::endl
-            << "  --print-test-type-list : print the list of types of tests available" << std::endl
-            << "  --print-temp-dir       : print name of temporary directory before running " << std::endl
-            << "                           the tests" << std::endl
-            << "  --test-type=TYPE       : process only tests of type TYPE" << std::endl
-            << "  --test-name=NAME       : process only test whose name matches NAME" << std::endl
-            << "  --suite=NAME           : an alias (here for compatibility reasons only) " << std::endl
-            << "                           for --test-name=NAME" << std::endl
-            << "  --assert-on-failure    : when a test fails, crash immediately (useful" << std::endl
-            << "                           when running under a debugger" << std::endl
-            << "  --stop-on-failure      : when a test fails, stop immediately" << std::endl
-            << "  --fullness=FULLNESS    : choose the duration of tests to run: QUICK, " << std::endl
-            << "                           EXTENSIVE, or TAKES_FOREVER, where EXTENSIVE " << std::endl
-            << "                           includes QUICK and TAKES_FOREVER includes " << std::endl
-            << "                           QUICK and EXTENSIVE (only QUICK tests are " << std::endl
-            << "                           run by default)" << std::endl
-            << "  --verbose              : print details of test execution" << std::endl
-            << "  --xml                  : format test run output as xml" << std::endl
-            << "  --tempdir=DIR          : set temp dir for tests to store output files" << std::endl
-            << "  --datadir=DIR          : set data dir for tests to read reference files" << std::endl
-            << "  --out=FILE             : send test result to FILE instead of standard "
-            << "output" << std::endl
-            << "  --append=FILE          : append test result to FILE instead of standard "
-            << "output" << std::endl
+  << std::endl
+  << "Options: " << std::endl
+  << "  --help                 : print these options" << std::endl
+  << "  --print-test-name-list : print the list of names of tests available" << std::endl
+  << "  --list                 : an alias for --print-test-name-list" << std::endl
+  << "  --print-test-types     : print the type of tests along with their names" << std::endl
+  << "  --print-test-type-list : print the list of types of tests available" << std::endl
+  << "  --print-temp-dir       : print name of temporary directory before running " << std::endl
+  << "                           the tests" << std::endl
+  << "  --test-type=TYPE       : process only tests of type TYPE" << std::endl
+  << "  --test-name=NAME       : process only test whose name matches NAME" << std::endl
+  << "  --suite=NAME           : an alias (here for compatibility reasons only) " << std::endl
+  << "                           for --test-name=NAME" << std::endl
+  << "  --assert-on-failure    : when a test fails, crash immediately (useful" << std::endl
+  << "                           when running under a debugger" << std::endl
+  << "  --stop-on-failure      : when a test fails, stop immediately" << std::endl
+  << "  --fullness=FULLNESS    : choose the duration of tests to run: QUICK, " << std::endl
+  << "                           EXTENSIVE, or TAKES_FOREVER, where EXTENSIVE " << std::endl
+  << "                           includes QUICK and TAKES_FOREVER includes " << std::endl
+  << "                           QUICK and EXTENSIVE (only QUICK tests are " << std::endl
+  << "                           run by default)" << std::endl
+  << "  --verbose              : print details of test execution" << std::endl
+  << "  --xml                  : format test run output as xml" << std::endl
+  << "  --tempdir=DIR          : set temp dir for tests to store output files" << std::endl
+  << "  --datadir=DIR          : set data dir for tests to read reference files" << std::endl
+  << "  --out=FILE             : send test result to FILE instead of standard "
+  << "output" << std::endl
+  << "  --append=FILE          : append test result to FILE instead of standard "
+  << "output" << std::endl
   ;
 }
 
@@ -829,7 +833,7 @@ TestRunnerImpl::FilterTests (std::string testName,
 
       // Remove any test cases that should be skipped.
       std::vector<TestCase *>::iterator j;
-      for (j = test->m_children.begin (); j != test->m_children.end ();)
+      for (j = test->m_children.begin (); j != test->m_children.end (); )
         {
           TestCase *testCase = *j;
 

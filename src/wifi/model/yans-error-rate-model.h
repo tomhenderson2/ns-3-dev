@@ -63,7 +63,6 @@ public:
 
   virtual double GetChunkSuccessRate (WifiMode mode, WifiTxVector txVector, double snr, uint64_t nbits) const;
 
-
 private:
   /**
    * Return BER of BPSK with the given parameters.

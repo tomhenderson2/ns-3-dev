@@ -43,10 +43,9 @@ using namespace dot11s;
  */
 struct MeshHeaderTest : public TestCase
 {
-  MeshHeaderTest () :
-    TestCase ("Dot11sMeshHeader roundtrip serialization")
-  {
-  }
+  MeshHeaderTest ()
+    : TestCase ("Dot11sMeshHeader roundtrip serialization")
+  {}
   void DoRun ();
 };
 
@@ -131,14 +130,14 @@ private:
   std::vector<Mac48Address> precursors; ///< precursors
 };
 
-HwmpRtableTest::HwmpRtableTest () :
-  TestCase ("HWMP routing table"), 
-  dst ("01:00:00:01:00:01"), 
-  hop ("01:00:00:01:00:03"),
-  iface (8010), 
-  metric (10), 
-  seqnum (1), 
-  expire (Seconds (10))
+HwmpRtableTest::HwmpRtableTest ()
+  : TestCase ("HWMP routing table"),
+    dst ("01:00:00:01:00:01"),
+    hop ("01:00:00:01:00:03"),
+    iface (8010),
+    metric (10),
+    seqnum (1),
+    expire (Seconds (10))
 {
   precursors.push_back (Mac48Address ("00:10:20:30:40:50"));
   precursors.push_back (Mac48Address ("00:11:22:33:44:55"));
@@ -223,10 +222,9 @@ HwmpRtableTest::DoRun ()
 /// Built-in self test for PeerLinkFrameStart
 struct PeerLinkFrameStartTest : public TestCase
 {
-  PeerLinkFrameStartTest () :
-    TestCase ("PeerLinkFrames (open, confirm, close) unit tests")
-  {
-  }
+  PeerLinkFrameStartTest ()
+    : TestCase ("PeerLinkFrames (open, confirm, close) unit tests")
+  {}
   virtual void DoRun ();
 };
 

@@ -121,7 +121,7 @@ private:
    */
   class ThreeGppHttpObjectTracker
   {
-public:
+  public:
     /// Creates a new instance with all counters begin at zero.
     ThreeGppHttpObjectTracker ();
     /**
@@ -151,7 +151,8 @@ public:
     bool IsEmpty () const;
     /// \return Number of whole objects that have been received so far.
     uint16_t GetNumOfObjectsReceived () const;
-private:
+
+  private:
     /**
      * Each entry is the size (in bytes) of object transmitted. A new entry is
      * pushed to the back when a new object is transmitted. The frontmost entry
@@ -300,13 +301,13 @@ ThreeGppHttpObjectTestCase::ThreeGppHttpObjectTestCase (const std::string &name,
                                                         uint32_t          mtuSize,
                                                         bool              useIpv6)
   : TestCase (name),
-  m_rngRun (rngRun),
-  m_tcpType (tcpType),
-  m_channelDelay (channelDelay),
-  m_mtuSize (mtuSize),
-  m_useIpv6 (useIpv6),
-  m_numOfPagesReceived (0),
-  m_numOfPacketDrops (0)
+    m_rngRun (rngRun),
+    m_tcpType (tcpType),
+    m_channelDelay (channelDelay),
+    m_mtuSize (mtuSize),
+    m_useIpv6 (useIpv6),
+    m_numOfPagesReceived (0),
+    m_numOfPacketDrops (0)
 {
   NS_LOG_FUNCTION (this << GetName ());
 
@@ -549,7 +550,7 @@ ThreeGppHttpObjectTestCase::DoTeardown ()
 
 ThreeGppHttpObjectTestCase::ThreeGppHttpObjectTracker::ThreeGppHttpObjectTracker ()
   : m_rxBuffer (0),
-  m_numOfObjectsReceived (0)
+    m_numOfObjectsReceived (0)
 {
   NS_LOG_FUNCTION (this);
 }

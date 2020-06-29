@@ -46,8 +46,7 @@ HwmpProactiveRegressionTest::HwmpProactiveRegressionTest () : TestCase ("HWMP pr
                                                               m_nodes (0),
                                                               m_time (Seconds (5)),
                                                               m_sentPktsCounter (0)
-{
-}
+{}
 
 HwmpProactiveRegressionTest::~HwmpProactiveRegressionTest ()
 {
@@ -120,7 +119,7 @@ HwmpProactiveRegressionTest::CreateDevices ()
   mesh.SetMacType ("RandomStart", TimeValue (Seconds (0.1)));
   mesh.SetNumberOfInterfaces (1);
   NetDeviceContainer meshDevices = mesh.Install (wifiPhy, *m_nodes);
-  // Five devices, 9 streams per device 
+  // Five devices, 9 streams per device
   streamsUsed += mesh.AssignStreams (meshDevices, streamsUsed);
   NS_TEST_ASSERT_MSG_EQ (streamsUsed, (meshDevices.GetN () * 9), "Stream mismatch");
   // No streams used here, by default
@@ -153,7 +152,7 @@ HwmpProactiveRegressionTest::SendData (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounter < 300))
     {
       socket->Send (Create<Packet> (100));
-      m_sentPktsCounter ++;
+      m_sentPktsCounter++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0.5),
                                       &HwmpProactiveRegressionTest::SendData, this, socket);
     }
@@ -179,6 +178,5 @@ HwmpProactiveRegressionTest::HandleReadClient (Ptr<Socket> socket)
   Ptr<Packet> packet;
   Address from;
   while ((packet = socket->RecvFrom (from)))
-    {
-    }
+    {}
 }

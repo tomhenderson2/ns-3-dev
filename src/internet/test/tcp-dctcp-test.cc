@@ -74,8 +74,7 @@ TcpDctcpCodePointsTest::TcpDctcpCodePointsTest (uint8_t testCase, const std::str
     m_receiverSent (0),
     m_senderReceived (0),
     m_testCase (testCase)
-{
-}
+{}
 
 void
 TcpDctcpCodePointsTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
@@ -211,10 +210,10 @@ public:
    */
   TcpDctcpCongestedRouter (const TcpDctcpCongestedRouter &other)
     : TcpSocketMsgBase (other)
-  {
-  }
+  {}
 
   void SetTestCase (uint8_t testCase);
+
 protected:
   virtual uint32_t SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool withAck);
   virtual void ReTxTimeout ();
@@ -557,8 +556,7 @@ TcpDctcpToNewReno::TcpDctcpToNewReno (uint32_t cWnd, uint32_t segmentSize, uint3
     m_rtt (rtt),
     m_highTxMark (highTxMark),
     m_lastAckedSeq (lastAckedSeq)
-{
-}
+{}
 
 void
 TcpDctcpToNewReno::DoRun ()
@@ -641,8 +639,7 @@ TcpDctcpDecrementTest::TcpDctcpDecrementTest (uint32_t cWnd, uint32_t segmentSiz
     m_rtt (rtt),
     m_nextTxSequence (nextTxSequence),
     m_lastAckedSeq (lastAckedSeq)
-{
-}
+{}
 
 void
 TcpDctcpDecrementTest::DoRun ()

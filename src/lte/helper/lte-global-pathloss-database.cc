@@ -31,10 +31,9 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("LteGlobalPathlossDatabase");
 
 LteGlobalPathlossDatabase::~LteGlobalPathlossDatabase (void)
-{
-}
+{}
 
-void 
+void
 LteGlobalPathlossDatabase::Print ()
 {
   NS_LOG_FUNCTION (this);
@@ -57,24 +56,24 @@ LteGlobalPathlossDatabase::GetPathloss (uint16_t cellId, uint64_t imsi)
 {
   NS_LOG_FUNCTION (this);
   std::map<uint16_t, std::map<uint64_t, double> >::iterator cellIt = m_pathlossMap.find (cellId);
-  if (cellIt == m_pathlossMap.end())
+  if (cellIt == m_pathlossMap.end ())
     {
       return std::numeric_limits<double>::infinity ();
     }
   std::map<uint64_t, double>::iterator ueIt = cellIt->second.find (imsi);
-  if (ueIt ==  cellIt->second.end())
+  if (ueIt ==  cellIt->second.end ())
     {
       return std::numeric_limits<double>::infinity ();
     }
   return ueIt->second;
 }
- 
+
 
 void
-DownlinkLteGlobalPathlossDatabase::UpdatePathloss (std::string context, 
-                                        Ptr<const SpectrumPhy> txPhy,
-                                        Ptr<const SpectrumPhy> rxPhy,
-                                        double lossDb)
+DownlinkLteGlobalPathlossDatabase::UpdatePathloss (std::string context,
+                                                   Ptr<const SpectrumPhy> txPhy,
+                                                   Ptr<const SpectrumPhy> rxPhy,
+                                                   double lossDb)
 {
   NS_LOG_FUNCTION (this << lossDb);
   uint16_t cellId = txPhy->GetDevice ()->GetObject<LteEnbNetDevice> ()->GetCellId ();
@@ -84,10 +83,10 @@ DownlinkLteGlobalPathlossDatabase::UpdatePathloss (std::string context,
 
 
 void
-UplinkLteGlobalPathlossDatabase::UpdatePathloss (std::string context, 
-                                        Ptr<const SpectrumPhy> txPhy,
-                                        Ptr<const SpectrumPhy> rxPhy,
-                                        double lossDb)
+UplinkLteGlobalPathlossDatabase::UpdatePathloss (std::string context,
+                                                 Ptr<const SpectrumPhy> txPhy,
+                                                 Ptr<const SpectrumPhy> rxPhy,
+                                                 double lossDb)
 {
   NS_LOG_FUNCTION (this << lossDb);
   uint16_t imsi = txPhy->GetDevice ()->GetObject<LteUeNetDevice> ()->GetImsi ();

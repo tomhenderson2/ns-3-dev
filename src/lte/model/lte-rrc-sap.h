@@ -182,32 +182,32 @@ public:
     double pa = 0;
     switch (pdschConfigDedicated.pa)
       {
-      case PdschConfigDedicated::dB_6:
-        pa = -6;
-        break;
-      case PdschConfigDedicated::dB_4dot77:
-        pa = -4.77;
-        break;
-      case PdschConfigDedicated::dB_3:
-        pa = -3;
-        break;
-      case PdschConfigDedicated::dB_1dot77:
-        pa = -1.77;
-        break;
-      case PdschConfigDedicated::dB0:
-        pa = 0;
-        break;
-      case PdschConfigDedicated::dB1:
-        pa = 1;
-        break;
-      case PdschConfigDedicated::dB2:
-        pa = 2;
-        break;
-      case PdschConfigDedicated::dB3:
-        pa = 3;
-        break;
-      default:
-        break;
+        case PdschConfigDedicated::dB_6:
+          pa = -6;
+          break;
+        case PdschConfigDedicated::dB_4dot77:
+          pa = -4.77;
+          break;
+        case PdschConfigDedicated::dB_3:
+          pa = -3;
+          break;
+        case PdschConfigDedicated::dB_1dot77:
+          pa = -1.77;
+          break;
+        case PdschConfigDedicated::dB0:
+          pa = 0;
+          break;
+        case PdschConfigDedicated::dB1:
+          pa = 1;
+          break;
+        case PdschConfigDedicated::dB2:
+          pa = 2;
+          break;
+        case PdschConfigDedicated::dB3:
+          pa = 3;
+          break;
+        default:
+          break;
       }
     return pa;
   }
@@ -257,7 +257,9 @@ public:
   ///TxFailParams structure
   struct TxFailParam
   {
-    uint8_t connEstFailCount {0}; ///< Number of times that the UE detects T300 expiry on the same cell
+    uint8_t connEstFailCount {
+      0
+    };                            ///< Number of times that the UE detects T300 expiry on the same cell
   };
 
   /// RachConfigCommon structure
@@ -726,7 +728,7 @@ public:
   {
     uint16_t alpha; ///< alpha value
   };
-  
+
   /// PrachConfigSCell structure
   struct PrachConfigSCell
   {
@@ -750,10 +752,10 @@ public:
   };
 
   /// UlConfiguration structure
-  struct UlConfiguration 
-  { 
+  struct UlConfiguration
+  {
     FreqInfo ulFreqInfo; ///< UL frequency info
-    UlPowerControlCommonSCell ulPowerControlCommonSCell; ///< 3GPP TS 36.331 v.11.10 R11 pag.223 
+    UlPowerControlCommonSCell ulPowerControlCommonSCell; ///< 3GPP TS 36.331 v.11.10 R11 pag.223
     SoundingRsUlConfigCommon soundingRsUlConfigCommon; ///< sounding RS UL config common
     PrachConfigSCell prachConfigSCell; ///< PRACH config SCell
     //PushConfigCommon pushConfigCommon; //NOT IMPLEMENTED!
@@ -845,7 +847,7 @@ public:
     bool haveNonCriticalExtension; ///< have critical extension?
     /// 3GPP TS 36.331 v.11.10 R11 Sec. 6.2.2 pag. 147 (also known as ETSI TS 136 331 v.11.10 Feb-2015)
     NonCriticalExtensionConfiguration nonCriticalExtension;
- };
+  };
 
   /// RrcConnectionReconfigurationCompleted structure
   struct RrcConnectionReconfigurationCompleted
@@ -876,8 +878,7 @@ public:
 
   /// RrcConnectionReestablishmentReject structure
   struct RrcConnectionReestablishmentReject
-  {
-  };
+  {};
 
   /// RrcConnectionRelease structure
   struct RrcConnectionRelease
@@ -986,7 +987,7 @@ public:
    *
    * \param rnti the C-RNTI of the UE
    */
-   virtual void SendIdealUeContextRemoveRequest (uint16_t rnti) = 0;
+  virtual void SendIdealUeContextRemoveRequest (uint16_t rnti) = 0;
 
 };
 
@@ -1330,13 +1331,11 @@ private:
 template <class C>
 MemberLteUeRrcSapUser<C>::MemberLteUeRrcSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberLteUeRrcSapUser<C>::MemberLteUeRrcSapUser ()
-{
-}
+{}
 
 template <class C>
 void
@@ -1428,13 +1427,11 @@ private:
 template <class C>
 MemberLteUeRrcSapProvider<C>::MemberLteUeRrcSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberLteUeRrcSapProvider<C>::MemberLteUeRrcSapProvider ()
-{
-}
+{}
 
 template <class C>
 void
@@ -1533,13 +1530,11 @@ private:
 template <class C>
 MemberLteEnbRrcSapUser<C>::MemberLteEnbRrcSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberLteEnbRrcSapUser<C>::MemberLteEnbRrcSapUser ()
-{
-}
+{}
 
 template <class C>
 void
@@ -1668,13 +1663,11 @@ private:
 template <class C>
 MemberLteEnbRrcSapProvider<C>::MemberLteEnbRrcSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberLteEnbRrcSapProvider<C>::MemberLteEnbRrcSapProvider ()
-{
-}
+{}
 
 template <class C>
 void

@@ -45,7 +45,7 @@ class TcpHeader;
  * \ingroup nsctcp
  *
  * \brief Socket logic for the NSC TCP sockets.
- * 
+ *
  * Most of the TCP internal
  * logic is handled by the NSC tcp library itself; this class maps ns3::Socket
  * calls to the NSC TCP library.
@@ -102,7 +102,7 @@ public:
   virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags);
   virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags,
                                 Address &fromAddress);
-  virtual int GetSockName (Address &address) const; 
+  virtual int GetSockName (Address &address) const;
   virtual bool SetAllowBroadcast (bool allowBroadcast);
   virtual bool GetAllowBroadcast () const;
   virtual void BindToNetDevice (Ptr<NetDevice> netdevice); // NetDevice with my m_endPoint
@@ -133,7 +133,7 @@ private:
    * \param port the incoming port
    * \param incomingInterface the incoming interface
    */
-  void ForwardUp (Ptr<Packet> p, Ipv4Header header, uint16_t port, 
+  void ForwardUp (Ptr<Packet> p, Ipv4Header header, uint16_t port,
                   Ptr<Ipv4Interface> incomingInterface);
   /**
    * \brief Kill this socket by zeroing its attributes (IPv4)

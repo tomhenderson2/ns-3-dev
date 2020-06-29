@@ -153,7 +153,7 @@ public:
    */
   uint8_t GetNumberOfLinks ();
   /**
-   * Set mesh ID to a string value 
+   * Set mesh ID to a string value
    * \param s the mesh ID string value
    */
   void SetMeshId (std::string s);
@@ -179,7 +179,7 @@ public:
    */
   void NotifyBeaconSent (uint32_t interface, Time beaconInterval);
   // \}
-  
+
   /**
    * \brief: Report statistics
    * \param os the output stream
@@ -203,13 +203,12 @@ public:
    * \param [in] src MAC address of source interface.
    * \param [in] dst MAC address of destination interface.
    */
-  typedef void (* LinkOpenCloseTracedCallback)
+  typedef void (*LinkOpenCloseTracedCallback)
     (Mac48Address src, const Mac48Address dst);
-   
 
 private:
   virtual void DoInitialize ();
-  
+
   // Private structures
   /// Keeps information about beacon of peer station: beacon interval, association ID, last time we have received a beacon
   struct BeaconInfo
@@ -286,6 +285,7 @@ private:
   void NotifyLinkOpen (Mac48Address peerMp, Mac48Address peerIface, Mac48Address myIface, uint32_t interface);
   /// Aux. method to register closed links
   void NotifyLinkClose (Mac48Address peerMp, Mac48Address peerIface, Mac48Address myIface, uint32_t interface);
+
 private:
   PeerManagementProtocolMacMap m_plugins; ///< plugins
   Mac48Address m_address; ///< address
@@ -324,7 +324,8 @@ private:
   LinkEventCallback m_linkCloseTraceSrc;
 
   /// Statistics structure
-  struct Statistics {
+  struct Statistics
+  {
     uint16_t linksTotal; ///< total links
     uint16_t linksOpened; ///< opened links
     uint16_t linksClosed; ///< links closed
@@ -332,7 +333,7 @@ private:
     /**
      * Constructor
      *
-     * \param t 
+     * \param t
      */
     Statistics (uint16_t t = 0);
     /**

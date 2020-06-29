@@ -65,8 +65,7 @@ public:
       m_ucb (ucb),
       m_ecb (ecb),
       m_expire (Seconds (0))
-  {
-  }
+  {}
 
   /**
    * Compare queue entries
@@ -185,8 +184,7 @@ class PacketQueue
 public:
   /// Default c-tor
   PacketQueue ()
-  {
-  }
+  {}
   /**
    * Push entry in queue, if there is no entry with the same packet and destination address in queue.
    * \param entry QueueEntry to compare
@@ -195,7 +193,7 @@ public:
   bool Enqueue (QueueEntry & entry);
   /**
    * Return first found (the earliest) entry for given destination
-   * 
+   *
    * \param dst the destination IP address
    * \param entry the queue entry
    * \returns true if successful

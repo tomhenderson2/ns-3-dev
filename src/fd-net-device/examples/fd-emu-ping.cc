@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2012 University of Washington, 2012 INRIA 
+ * Copyright (c) 2012 University of Washington, 2012 INRIA
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -18,27 +18,27 @@
 
 // Allow ns-3 to ping a real host somewhere, using emulation mode
 //
-//   +----------------------+    
+//   +----------------------+
 //   |          host        |
-//   +----------------------+    
-//   |    ns-3 simulation   |                                      
-//   +----------------------+                  
-//   |      ns-3 Node       |                 
-//   |  +----------------+  |                 
-//   |  |    ns-3 TCP    |  |              
-//   |  +----------------+  |              
-//   |  |    ns-3 IPv4   |  |                 
-//   |  +----------------+  |                 
-//   |  |   FdNetDevice  |  |                
-//   |--+----------------+--+     
-//   |       | eth0 |       |                
-//   |       +------+       |    
+//   +----------------------+
+//   |    ns-3 simulation   |
+//   +----------------------+
+//   |      ns-3 Node       |
+//   |  +----------------+  |
+//   |  |    ns-3 TCP    |  |
+//   |  +----------------+  |
+//   |  |    ns-3 IPv4   |  |
+//   |  +----------------+  |
+//   |  |   FdNetDevice  |  |
+//   |--+----------------+--+
+//   |       | eth0 |       |
+//   |       +------+       |
 //   |          |           |
-//   +----------|-----------+ 
+//   +----------|-----------+
 //              |
 //              |         +---------+
-//              .---------| GW host |--- (Internet) -----                             
-//                        +---------+ 
+//              .---------| GW host |--- (Internet) -----
+//                        +---------+
 //
 /// To use this example:
 //  1) You need to decide on a physical device on your real system, and either

@@ -817,9 +817,9 @@ TcpSocketBase::Send (Ptr<Packet> p, uint32_t flags)
           return -1;
         }
 
-      m_rateOps->CalculateAppLimited(m_tcb->m_cWnd, m_tcb->m_bytesInFlight, m_tcb->m_segmentSize,
-                                     m_txBuffer->TailSequence (), m_tcb->m_nextTxSequence,
-                                     m_txBuffer->GetLost (), m_txBuffer->GetRetransmitsCount ());
+      m_rateOps->CalculateAppLimited (m_tcb->m_cWnd, m_tcb->m_bytesInFlight, m_tcb->m_segmentSize,
+                                      m_txBuffer->TailSequence (), m_tcb->m_nextTxSequence,
+                                      m_txBuffer->GetLost (), m_txBuffer->GetRetransmitsCount ());
 
       // Submit the data to lower layers
       NS_LOG_LOGIC ("txBufSize=" << m_txBuffer->Size () << " state " << TcpStateName[m_state]);
@@ -1041,37 +1041,37 @@ TcpSocketBase::DoClose (void)
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-    case SYN_RCVD:
-    case ESTABLISHED:
-      // send FIN to close the peer
-      SendEmptyPacket (TcpHeader::FIN);
-      NS_LOG_DEBUG ("ESTABLISHED -> FIN_WAIT_1");
-      m_state = FIN_WAIT_1;
-      break;
-    case CLOSE_WAIT:
-      // send FIN+ACK to close the peer
-      SendEmptyPacket (TcpHeader::FIN | TcpHeader::ACK);
-      NS_LOG_DEBUG ("CLOSE_WAIT -> LAST_ACK");
-      m_state = LAST_ACK;
-      break;
-    case SYN_SENT:
-    case CLOSING:
-      // Send RST if application closes in SYN_SENT and CLOSING
-      SendRST ();
-      CloseAndNotify ();
-      break;
-    case LISTEN:
-      // In this state, move to CLOSED and tear down the end point
-      CloseAndNotify ();
-      break;
-    case LAST_ACK:
-    case CLOSED:
-    case FIN_WAIT_1:
-    case FIN_WAIT_2:
-    case TIME_WAIT:
-    default: /* mute compiler */
-      // Do nothing in these five states
-      break;
+      case SYN_RCVD:
+      case ESTABLISHED:
+        // send FIN to close the peer
+        SendEmptyPacket (TcpHeader::FIN);
+        NS_LOG_DEBUG ("ESTABLISHED -> FIN_WAIT_1");
+        m_state = FIN_WAIT_1;
+        break;
+      case CLOSE_WAIT:
+        // send FIN+ACK to close the peer
+        SendEmptyPacket (TcpHeader::FIN | TcpHeader::ACK);
+        NS_LOG_DEBUG ("CLOSE_WAIT -> LAST_ACK");
+        m_state = LAST_ACK;
+        break;
+      case SYN_SENT:
+      case CLOSING:
+        // Send RST if application closes in SYN_SENT and CLOSING
+        SendRST ();
+        CloseAndNotify ();
+        break;
+      case LISTEN:
+        // In this state, move to CLOSED and tear down the end point
+        CloseAndNotify ();
+        break;
+      case LAST_ACK:
+      case CLOSED:
+      case FIN_WAIT_1:
+      case FIN_WAIT_2:
+      case TIME_WAIT:
+      default: /* mute compiler */
+        // Do nothing in these five states
+        break;
     }
   return 0;
 }
@@ -1142,7 +1142,7 @@ TcpSocketBase::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
       return;
     }
 
-  if (header.GetEcn() == Ipv4Header::ECN_CE && m_ecnCESeq < tcpHeader.GetSequenceNumber ())
+  if (header.GetEcn () == Ipv4Header::ECN_CE && m_ecnCESeq < tcpHeader.GetSequenceNumber ())
     {
       NS_LOG_INFO ("Received CE flag is valid");
       NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_CE_RCVD");
@@ -1150,7 +1150,7 @@ TcpSocketBase::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
       m_tcb->m_ecnState = TcpSocketState::ECN_CE_RCVD;
       m_congestionControl->CwndEvent (m_tcb, TcpSocketState::CA_EVENT_ECN_IS_CE);
     }
-  else if (header.GetEcn() != Ipv4Header::ECN_NotECT && m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
+  else if (header.GetEcn () != Ipv4Header::ECN_NotECT && m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
     {
       m_congestionControl->CwndEvent (m_tcb, TcpSocketState::CA_EVENT_ECN_NO_CE);
     }
@@ -1181,7 +1181,7 @@ TcpSocketBase::ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port,
       return;
     }
 
-  if (header.GetEcn() == Ipv6Header::ECN_CE && m_ecnCESeq < tcpHeader.GetSequenceNumber ())
+  if (header.GetEcn () == Ipv6Header::ECN_CE && m_ecnCESeq < tcpHeader.GetSequenceNumber ())
     {
       NS_LOG_INFO ("Received CE flag is valid");
       NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_CE_RCVD");
@@ -1189,7 +1189,7 @@ TcpSocketBase::ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port,
       m_tcb->m_ecnState = TcpSocketState::ECN_CE_RCVD;
       m_congestionControl->CwndEvent (m_tcb, TcpSocketState::CA_EVENT_ECN_IS_CE);
     }
-  else if (header.GetEcn() != Ipv6Header::ECN_NotECT)
+  else if (header.GetEcn () != Ipv6Header::ECN_NotECT)
     {
       m_congestionControl->CwndEvent (m_tcb, TcpSocketState::CA_EVENT_ECN_NO_CE);
     }
@@ -1371,51 +1371,51 @@ TcpSocketBase::DoForwardUp (Ptr<Packet> packet, const Address &fromAddress,
   // C.f.: tcp_rcv_state_process() in tcp_input.c in Linux kernel
   switch (m_state)
     {
-    case ESTABLISHED:
-      ProcessEstablished (packet, tcpHeader);
-      break;
-    case LISTEN:
-      ProcessListen (packet, tcpHeader, fromAddress, toAddress);
-      break;
-    case TIME_WAIT:
-      // Do nothing
-      break;
-    case CLOSED:
-      // Send RST if the incoming packet is not a RST
-      if ((tcpHeader.GetFlags () & ~(TcpHeader::PSH | TcpHeader::URG)) != TcpHeader::RST)
-        { // Since m_endPoint is not configured yet, we cannot use SendRST here
-          TcpHeader h;
-          Ptr<Packet> p = Create<Packet> ();
-          h.SetFlags (TcpHeader::RST);
-          h.SetSequenceNumber (m_tcb->m_nextTxSequence);
-          h.SetAckNumber (m_tcb->m_rxBuffer->NextRxSequence ());
-          h.SetSourcePort (tcpHeader.GetDestinationPort ());
-          h.SetDestinationPort (tcpHeader.GetSourcePort ());
-          h.SetWindowSize (AdvertisedWindowSize ());
-          AddOptions (h);
-          m_txTrace (p, h, this);
-          m_tcp->SendPacket (p, h, toAddress, fromAddress, m_boundnetdevice);
-        }
-      break;
-    case SYN_SENT:
-      ProcessSynSent (packet, tcpHeader);
-      break;
-    case SYN_RCVD:
-      ProcessSynRcvd (packet, tcpHeader, fromAddress, toAddress);
-      break;
-    case FIN_WAIT_1:
-    case FIN_WAIT_2:
-    case CLOSE_WAIT:
-      ProcessWait (packet, tcpHeader);
-      break;
-    case CLOSING:
-      ProcessClosing (packet, tcpHeader);
-      break;
-    case LAST_ACK:
-      ProcessLastAck (packet, tcpHeader);
-      break;
-    default: // mute compiler
-      break;
+      case ESTABLISHED:
+        ProcessEstablished (packet, tcpHeader);
+        break;
+      case LISTEN:
+        ProcessListen (packet, tcpHeader, fromAddress, toAddress);
+        break;
+      case TIME_WAIT:
+        // Do nothing
+        break;
+      case CLOSED:
+        // Send RST if the incoming packet is not a RST
+        if ((tcpHeader.GetFlags () & ~(TcpHeader::PSH | TcpHeader::URG)) != TcpHeader::RST)
+          { // Since m_endPoint is not configured yet, we cannot use SendRST here
+            TcpHeader h;
+            Ptr<Packet> p = Create<Packet> ();
+            h.SetFlags (TcpHeader::RST);
+            h.SetSequenceNumber (m_tcb->m_nextTxSequence);
+            h.SetAckNumber (m_tcb->m_rxBuffer->NextRxSequence ());
+            h.SetSourcePort (tcpHeader.GetDestinationPort ());
+            h.SetDestinationPort (tcpHeader.GetSourcePort ());
+            h.SetWindowSize (AdvertisedWindowSize ());
+            AddOptions (h);
+            m_txTrace (p, h, this);
+            m_tcp->SendPacket (p, h, toAddress, fromAddress, m_boundnetdevice);
+          }
+        break;
+      case SYN_SENT:
+        ProcessSynSent (packet, tcpHeader);
+        break;
+      case SYN_RCVD:
+        ProcessSynRcvd (packet, tcpHeader, fromAddress, toAddress);
+        break;
+      case FIN_WAIT_1:
+      case FIN_WAIT_2:
+      case CLOSE_WAIT:
+        ProcessWait (packet, tcpHeader);
+        break;
+      case CLOSING:
+        ProcessClosing (packet, tcpHeader);
+        break;
+      case LAST_ACK:
+        ProcessLastAck (packet, tcpHeader);
+        break;
+      default: // mute compiler
+        break;
     }
 
   if (m_rWnd.Get () != 0 && m_persistEvent.IsRunning ())
@@ -1515,15 +1515,15 @@ TcpSocketBase::IsTcpOptionEnabled (uint8_t kind) const
 
   switch (kind)
     {
-    case TcpOption::TS:
-      return m_timestampEnabled;
-    case TcpOption::WINSCALE:
-      return m_winScalingEnabled;
-    case TcpOption::SACKPERMITTED:
-    case TcpOption::SACK:
-      return m_sackEnabled;
-    default:
-      break;
+      case TcpOption::TS:
+        return m_timestampEnabled;
+      case TcpOption::WINSCALE:
+        return m_winScalingEnabled;
+      case TcpOption::SACKPERMITTED:
+      case TcpOption::SACK:
+        return m_sackEnabled;
+      default:
+        break;
     }
   return false;
 }
@@ -1542,11 +1542,11 @@ TcpSocketBase::ReadOptions (const TcpHeader &tcpHeader, uint32_t *bytesSacked)
       // Check only for ACK options here
       switch (option->GetKind ())
         {
-        case TcpOption::SACK:
-          *bytesSacked = ProcessOptionSack (option);
-          break;
-        default:
-          continue;
+          case TcpOption::SACK:
+            *bytesSacked = ProcessOptionSack (option);
+            break;
+          default:
+            continue;
         }
     }
 }
@@ -1596,7 +1596,7 @@ TcpSocketBase::EnterRecovery (uint32_t currentDelivered)
     {
       m_recoveryOps->EnterRecovery (m_tcb, m_dupAckCount, UnAckDataCount (), currentDelivered);
       NS_LOG_INFO (m_dupAckCount << " dupack. Enter fast recovery mode." <<
-                  "Reset cwnd to " << m_tcb->m_cWnd << ", ssthresh to " <<
+                   "Reset cwnd to " << m_tcb->m_cWnd << ", ssthresh to " <<
                    m_tcb->m_ssThresh << " at fast recovery seqnum " << m_recover <<
                    " calculated in flight: " << bytesInFlight);
     }
@@ -1668,7 +1668,7 @@ TcpSocketBase::DupAck (uint32_t currentDelivered)
       // after receiving new ACK smaller than m_recover. After that, m_dupackCount
       // can be equal and larger than m_retxThresh and we should avoid entering
       // CA_RECOVERY and reducing sending rate again.
-      NS_ASSERT((m_dupAckCount <= m_retxThresh) || m_recoverActive);
+      NS_ASSERT ((m_dupAckCount <= m_retxThresh) || m_recoverActive);
 
       // RFC 6675, Section 5, continuing:
       // ... and take the following steps:
@@ -1766,12 +1766,12 @@ TcpSocketBase::ReceivedAck (Ptr<Packet> packet, const TcpHeader& tcpHeader)
       uint32_t priorInFlight = m_tcb->m_bytesInFlight.Get ();
       uint32_t currentLost = m_txBuffer->GetLost ();
       uint32_t lost = (currentLost > previousLost) ?
-            currentLost - previousLost :
-            previousLost - currentLost;
+        currentLost - previousLost :
+        previousLost - currentLost;
       auto rateSample = m_rateOps->GenerateSample (currentDelivered, lost,
-                                              false, priorInFlight, m_tcb->m_minRtt);
+                                                   false, priorInFlight, m_tcb->m_minRtt);
       auto rateConn = m_rateOps->GetConnectionRate ();
-      m_congestionControl->CongControl(m_tcb, rateConn, rateSample);
+      m_congestionControl->CongControl (m_tcb, rateConn, rateSample);
     }
 
   // If there is any data piggybacked, store it into m_rxBuffer
@@ -1786,8 +1786,8 @@ TcpSocketBase::ReceivedAck (Ptr<Packet> packet, const TcpHeader& tcpHeader)
 }
 
 void
-TcpSocketBase::ProcessAck(const SequenceNumber32 &ackNumber, bool scoreboardUpdated,
-                          uint32_t currentDelivered, const SequenceNumber32 &oldHeadSequence)
+TcpSocketBase::ProcessAck (const SequenceNumber32 &ackNumber, bool scoreboardUpdated,
+                           uint32_t currentDelivered, const SequenceNumber32 &oldHeadSequence)
 {
   NS_LOG_FUNCTION (this << ackNumber << scoreboardUpdated);
   // RFC 6675, Section 5, 2nd paragraph:
@@ -1817,8 +1817,8 @@ TcpSocketBase::ProcessAck(const SequenceNumber32 &ackNumber, bool scoreboardUpda
 
   bool isDupack = m_sackEnabled ?
     scoreboardUpdated
-    : ackNumber == oldHeadSequence &&
-    ackNumber < m_tcb->m_highTxMark;
+    : ackNumber == oldHeadSequence
+    && ackNumber < m_tcb->m_highTxMark;
 
   NS_LOG_DEBUG ("ACK of " << ackNumber <<
                 " SND.UNA=" << oldHeadSequence <<
@@ -2004,7 +2004,7 @@ TcpSocketBase::ProcessAck(const SequenceNumber32 &ackNumber, bool scoreboardUpda
               // Recalculate the segs acked, that are from m_recover to ackNumber
               // (which are the ones we have not passed to PktsAcked and that
               // can increase cWnd)
-              segsAcked = static_cast<uint32_t>(ackNumber - m_recover) / m_tcb->m_segmentSize;
+              segsAcked = static_cast<uint32_t> (ackNumber - m_recover) / m_tcb->m_segmentSize;
               m_congestionControl->PktsAcked (m_tcb, segsAcked, m_tcb->m_lastRtt);
               m_congestionControl->CwndEvent (m_tcb, TcpSocketState::CA_EVENT_COMPLETE_CWR);
               m_congestionControl->CongestionStateSet (m_tcb, TcpSocketState::CA_OPEN);
@@ -2241,10 +2241,10 @@ TcpSocketBase::ProcessSynRcvd (Ptr<Packet> packet, const TcpHeader& tcpHeader,
       if (m_tcb->m_useEcn != TcpSocketState::Off && (tcpHeader.GetFlags () & (TcpHeader::CWR | TcpHeader::ECE)) == (TcpHeader::CWR | TcpHeader::ECE))
         {
           NS_LOG_INFO ("Received ECN SYN packet");
-          SendEmptyPacket (TcpHeader::SYN | TcpHeader::ACK |TcpHeader::ECE);
+          SendEmptyPacket (TcpHeader::SYN | TcpHeader::ACK | TcpHeader::ECE);
           NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_IDLE");
           m_tcb->m_ecnState = TcpSocketState::ECN_IDLE;
-       }
+        }
       else
         {
           m_tcb->m_ecnState = TcpSocketState::ECN_DISABLED;
@@ -2476,8 +2476,8 @@ TcpSocketBase::PeerClose (Ptr<Packet> p, const TcpHeader& tcpHeader)
 void
 TcpSocketBase::DoPeerClose (void)
 {
-  NS_ASSERT (m_state == ESTABLISHED || m_state == SYN_RCVD ||
-             m_state == FIN_WAIT_1 || m_state == FIN_WAIT_2);
+  NS_ASSERT (m_state == ESTABLISHED || m_state == SYN_RCVD
+             || m_state == FIN_WAIT_1 || m_state == FIN_WAIT_2);
 
   // Move the state to CLOSE_WAIT
   NS_LOG_DEBUG (TcpStateName[m_state] << " -> CLOSE_WAIT");
@@ -2807,8 +2807,8 @@ TcpSocketBase::CompleteFork (Ptr<Packet> p, const TcpHeader& h,
   /* Check if we received an ECN SYN packet. Change the ECN state of receiver to ECN_IDLE if sender has sent an ECN SYN
    * packet and the traffic is ECN Capable
    */
-  if (m_tcb->m_useEcn != TcpSocketState::Off &&
-      (h.GetFlags () & (TcpHeader::CWR | TcpHeader::ECE)) == (TcpHeader::CWR | TcpHeader::ECE))
+  if (m_tcb->m_useEcn != TcpSocketState::Off
+      && (h.GetFlags () & (TcpHeader::CWR | TcpHeader::ECE)) == (TcpHeader::CWR | TcpHeader::ECE))
     {
       SendEmptyPacket (TcpHeader::SYN | TcpHeader::ACK | TcpHeader::ECE);
       NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_IDLE");
@@ -2925,7 +2925,7 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
   bool isStartOfTransmission = BytesInFlight () == 0U;
   TcpTxItem *outItem = m_txBuffer->CopyFromSequence (maxSize, seq);
 
-  m_rateOps->SkbSent(outItem, isStartOfTransmission);
+  m_rateOps->SkbSent (outItem, isStartOfTransmission);
 
   bool isRetransmission = outItem->IsRetrans ();
   Ptr<Packet> p = outItem->GetPacketCopy ();
@@ -2959,7 +2959,7 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
     }
 
   // Sender should reduce the Congestion Window as a response to receiver's ECN Echo notification only once per window
-  if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get() > m_ecnCWRSeq.Get () && !isRetransmission)
+  if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get () > m_ecnCWRSeq.Get () && !isRetransmission)
     {
       NS_LOG_INFO ("Backoff mechanism by reducing CWND  by half because we've received ECN Echo");
       m_congestionControl->ReduceCwnd (m_tcb);
@@ -3037,7 +3037,7 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
   UpdateRttHistory (seq, sz, isRetransmission);
 
   // Update bytes sent during recovery phase
-  if(m_tcb->m_congState == TcpSocketState::CA_RECOVERY)
+  if (m_tcb->m_congState == TcpSocketState::CA_RECOVERY)
     {
       m_recoveryOps->UpdateBytesSent (sz);
     }
@@ -3380,7 +3380,7 @@ TcpSocketBase::ReceivedData (Ptr<Packet> p, const TcpHeader& tcpHeader)
           m_congestionControl->CwndEvent (m_tcb, TcpSocketState::CA_EVENT_NON_DELAYED_ACK);
           if (m_tcb->m_ecnState == TcpSocketState::ECN_CE_RCVD || m_tcb->m_ecnState == TcpSocketState::ECN_SENDING_ECE)
             {
-              NS_LOG_DEBUG("Congestion algo " << m_congestionControl->GetName ());
+              NS_LOG_DEBUG ("Congestion algo " << m_congestionControl->GetName ());
               SendEmptyPacket (TcpHeader::ACK | TcpHeader::ECE);
               NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_SENDING_ECE");
               m_tcb->m_ecnState = TcpSocketState::ECN_SENDING_ECE;
@@ -4260,9 +4260,9 @@ TcpSocketBase::UpdateCongState (TcpSocketState::TcpCongState_t oldValue,
   m_congStateTrace (oldValue, newValue);
 }
 
- void
+void
 TcpSocketBase::UpdateEcnState (TcpSocketState::EcnState_t oldValue,
-                                TcpSocketState::EcnState_t newValue)
+                               TcpSocketState::EcnState_t newValue)
 {
   m_ecnStateTrace (oldValue, newValue);
 }
@@ -4319,7 +4319,7 @@ TcpSocketBase::SafeSubtraction (uint32_t a, uint32_t b)
 {
   if (a > b)
     {
-      return a-b;
+      return a - b;
     }
 
   return 0;
@@ -4359,15 +4359,13 @@ RttHistory::RttHistory (SequenceNumber32 s, uint32_t c, Time t)
     count (c),
     time (t),
     retx (false)
-{
-}
+{}
 
 RttHistory::RttHistory (const RttHistory& h)
   : seq (h.seq),
     count (h.count),
     time (h.time),
     retx (h.retx)
-{
-}
+{}
 
 } // namespace ns3

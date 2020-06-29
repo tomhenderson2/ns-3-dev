@@ -378,7 +378,8 @@ FqCoDelQueueDisc::DoDequeue (void)
         {
           NS_LOG_DEBUG ("Dequeued packet " << item->GetPacket ());
         }
-    } while (item == 0);
+    }
+  while (item == 0);
 
   flow->IncreaseDeficit (item->GetSize () * -1);
 
@@ -476,7 +477,8 @@ FqCoDelQueueDisc::FqCoDelDrop (void)
       item = qd->GetInternalQueue (0)->Dequeue ();
       DropAfterDequeue (item, OVERLIMIT_DROP);
       len += item->GetSize ();
-    } while (++count < m_dropBatchSize && len < threshold);
+    }
+  while (++count < m_dropBatchSize && len < threshold);
 
   return index;
 }

@@ -111,14 +111,14 @@ public:
   /**
    * Set the spectrum model used by the created SpectrumAnalyzer instances to represent incoming signals
    *
-   * @param m 
+   * @param m
    */
   void SetRxSpectrumModel (Ptr<SpectrumModel> m);
 
 
-  /** 
+  /**
    * Enable ASCII output. This will create one filename for every created SpectrumAnalyzer instance.
-   * 
+   *
    * @param prefix the prefix of the filename of the traces that will be created.
    */
   void EnableAsciiAll (std::string prefix);
@@ -138,7 +138,6 @@ public:
    * @return a device container which contains all the devices created by this method.
    */
   NetDeviceContainer Install (std::string nodeName) const;
-
 
 private:
   ObjectFactory m_phy;      //!< Object factory for the phy objects

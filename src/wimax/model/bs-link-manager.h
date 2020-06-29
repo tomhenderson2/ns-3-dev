@@ -71,6 +71,7 @@ public:
    * \param uiuc the ranging
    */
   void VerifyInvitedRanging (Cid cid, uint8_t uiuc);
+
 private:
   /// copy constructor (disabled)
   BSLinkManager (const BSLinkManager &);

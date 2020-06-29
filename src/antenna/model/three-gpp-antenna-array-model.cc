@@ -48,45 +48,45 @@ ThreeGppAntennaArrayModel::GetTypeId (void)
     .SetParent<Object> ()
     .AddConstructor<ThreeGppAntennaArrayModel> ()
     .AddAttribute ("AntennaHorizontalSpacing",
-               "Horizontal spacing between antenna elements, in multiples of wave length",
-               DoubleValue (0.5),
-               MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_disH),
-               MakeDoubleChecker<double> ())
+                   "Horizontal spacing between antenna elements, in multiples of wave length",
+                   DoubleValue (0.5),
+                   MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_disH),
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("AntennaVerticalSpacing",
-               "Vertical spacing between antenna elements, in multiples of wave length",
-               DoubleValue (0.5),
-               MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_disV),
-               MakeDoubleChecker<double> ())
+                   "Vertical spacing between antenna elements, in multiples of wave length",
+                   DoubleValue (0.5),
+                   MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_disV),
+                   MakeDoubleChecker<double> ())
     .AddAttribute ("NumColumns",
-               "Horizontal size of the array",
-               UintegerValue (4),
-               MakeUintegerAccessor (&ThreeGppAntennaArrayModel::m_numColumns),
-               MakeUintegerChecker<uint32_t> ())
+                   "Horizontal size of the array",
+                   UintegerValue (4),
+                   MakeUintegerAccessor (&ThreeGppAntennaArrayModel::m_numColumns),
+                   MakeUintegerChecker<uint32_t> ())
     .AddAttribute ("NumRows",
-               "Vertical size of the array",
-               UintegerValue (4),
-               MakeUintegerAccessor (&ThreeGppAntennaArrayModel::m_numRows),
-               MakeUintegerChecker<uint32_t> ())
+                   "Vertical size of the array",
+                   UintegerValue (4),
+                   MakeUintegerAccessor (&ThreeGppAntennaArrayModel::m_numRows),
+                   MakeUintegerChecker<uint32_t> ())
     .AddAttribute ("BearingAngle",
-               "The bearing angle in radians",
-               DoubleValue (0.0),
-               MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_alpha),
-               MakeDoubleChecker<double> (-M_PI, M_PI))
+                   "The bearing angle in radians",
+                   DoubleValue (0.0),
+                   MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_alpha),
+                   MakeDoubleChecker<double> (-M_PI, M_PI))
     .AddAttribute ("DowntiltAngle",
-               "The downtilt angle in radians",
-               DoubleValue (0.0),
-               MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_beta),
-               MakeDoubleChecker<double> (0, M_PI))
+                   "The downtilt angle in radians",
+                   DoubleValue (0.0),
+                   MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_beta),
+                   MakeDoubleChecker<double> (0, M_PI))
     .AddAttribute ("ElementGain",
-               "Directional gain of an antenna element in dBi",
-               DoubleValue (4.97),
-               MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_gE),
-               MakeDoubleChecker<double> (0, 8))
+                   "Directional gain of an antenna element in dBi",
+                   DoubleValue (4.97),
+                   MakeDoubleAccessor (&ThreeGppAntennaArrayModel::m_gE),
+                   MakeDoubleChecker<double> (0, 8))
     .AddAttribute ("IsotropicElements",
-               "If true, use an isotropic radiation pattern (for testing purposes)",
-               BooleanValue (false),
-               MakeBooleanAccessor (&ThreeGppAntennaArrayModel::m_isIsotropic),
-               MakeBooleanChecker ())
+                   "If true, use an isotropic radiation pattern (for testing purposes)",
+                   BooleanValue (false),
+                   MakeBooleanAccessor (&ThreeGppAntennaArrayModel::m_isIsotropic),
+                   MakeBooleanChecker ())
   ;
   return tid;
 }
@@ -114,7 +114,7 @@ ThreeGppAntennaArrayModel::SetBeamformingVector (const ComplexVector &beamformin
 }
 
 const ThreeGppAntennaArrayModel::ComplexVector &
-ThreeGppAntennaArrayModel::GetBeamformingVector(void) const
+ThreeGppAntennaArrayModel::GetBeamformingVector (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_beamformingVector;
@@ -128,25 +128,29 @@ ThreeGppAntennaArrayModel::GetElementFieldPattern (Angles a) const
   // normalize phi (if needed)
   a.phi = fmod (a.phi + M_PI, 2 * M_PI);
   if (a.phi < 0)
+    {
       a.phi += M_PI;
-  else 
+    }
+  else
+    {
       a.phi -= M_PI;
+    }
 
   NS_ASSERT_MSG (a.theta >= 0 && a.theta <= M_PI, "The vertical angle should be between 0 and M_PI");
   NS_ASSERT_MSG (a.phi >= -M_PI && a.phi <= M_PI, "The horizontal angle should be between -M_PI and M_PI");
 
   // convert the theta and phi angles from GCS to LCS using eq. 7.1-7 and 7.1-8 in 3GPP TR 38.901
   // NOTE we assume a fixed slant angle of 0 degrees
-  double thetaPrime = std::acos (cos (m_beta)*cos (a.theta) + sin (m_beta)*cos (a.phi-m_alpha)*sin (a.theta));
-  double phiPrime = std::arg (std::complex<double> (cos (m_beta)*sin (a.theta)*cos (a.phi-m_alpha) - sin (m_beta)*cos (a.theta), sin (a.phi-m_alpha)*sin (a.theta)));
+  double thetaPrime = std::acos (cos (m_beta) * cos (a.theta) + sin (m_beta) * cos (a.phi - m_alpha) * sin (a.theta));
+  double phiPrime = std::arg (std::complex<double> (cos (m_beta) * sin (a.theta) * cos (a.phi - m_alpha) - sin (m_beta) * cos (a.theta), sin (a.phi - m_alpha) * sin (a.theta)));
   NS_LOG_DEBUG (a.theta << " " << thetaPrime << " " << a.phi << " " << phiPrime);
 
   double aPrimeDb = GetRadiationPattern (thetaPrime, phiPrime);
   double aPrime = pow (10, aPrimeDb / 10); // convert to linear
 
-  // compute psi using eq. 7.1-15 in 3GPP TR 38.901, assuming that the slant 
+  // compute psi using eq. 7.1-15 in 3GPP TR 38.901, assuming that the slant
   // angle (gamma) is 0
-  double psi = std::arg (std::complex<double> (cos (m_beta) * sin (a.theta) - sin (m_beta) * cos (a.theta)* cos (a.phi - m_alpha), sin (m_beta)* sin (a.phi-m_alpha)));
+  double psi = std::arg (std::complex<double> (cos (m_beta) * sin (a.theta) - sin (m_beta) * cos (a.theta) * cos (a.phi - m_alpha), sin (m_beta) * sin (a.phi - m_alpha)));
   NS_LOG_DEBUG ("psi " << psi);
 
   // compute the antenna element field pattern in the vertical polarization using
@@ -159,7 +163,7 @@ ThreeGppAntennaArrayModel::GetElementFieldPattern (Angles a) const
   // in 3GPP TR 38.901
   double fieldTheta = cos (psi) * fieldThetaPrime;
   double fieldPhi = sin (psi) * fieldThetaPrime;
-  NS_LOG_DEBUG (a.phi/M_PI*180 << " " << a.theta/M_PI*180 << " " << fieldTheta*fieldTheta + fieldPhi*fieldPhi);
+  NS_LOG_DEBUG (a.phi / M_PI * 180 << " " << a.theta / M_PI * 180 << " " << fieldTheta * fieldTheta + fieldPhi * fieldPhi);
 
   return std::make_pair (fieldPhi, fieldTheta);
 }
@@ -168,9 +172,9 @@ double
 ThreeGppAntennaArrayModel::GetRadiationPattern (double thetaRadian, double phiRadian) const
 {
   if (m_isIsotropic)
-  {
-    return 0;
-  }
+    {
+      return 0;
+    }
 
   // convert the angles in degrees
   double thetaDeg = thetaRadian * 180 / M_PI;
@@ -186,7 +190,7 @@ ThreeGppAntennaArrayModel::GetRadiationPattern (double thetaRadian, double phiRa
   double A_v = -1 * std::min (SLA,12 * pow ((thetaDeg - 90) / 65,2)); // vertical cut of the radiation power pattern (dB)
   double A_h = -1 * std::min (A_M,12 * pow (phiDeg / 65,2)); // horizontal cut of the radiation power pattern (dB)
 
-  double A = m_gE - 1 * std::min (A_M,- A_v - A_h); // 3D radiation power pattern (dB)
+  double A = m_gE - 1 * std::min (A_M,-A_v - A_h);  // 3D radiation power pattern (dB)
 
   return A; // 3D radiation power pattern in dB
 }
@@ -205,9 +209,9 @@ ThreeGppAntennaArrayModel::GetElementLocation (uint64_t index) const
   // convert the coordinates to the GCS using the rotation matrix 7.1-4 in 3GPP
   // TR 38.901
   Vector loc;
-  loc.x = cos(m_alpha)*cos (m_beta)*xPrime - sin (m_alpha)*yPrime + cos (m_alpha)*sin (m_beta)*zPrime;
-  loc.y = sin (m_alpha)*cos(m_beta)*xPrime + cos (m_alpha)*yPrime + sin (m_alpha)*sin (m_beta)*zPrime;
-  loc.z = -sin (m_beta)*xPrime+cos(m_beta)*zPrime;
+  loc.x = cos (m_alpha) * cos (m_beta) * xPrime - sin (m_alpha) * yPrime + cos (m_alpha) * sin (m_beta) * zPrime;
+  loc.y = sin (m_alpha) * cos (m_beta) * xPrime + cos (m_alpha) * yPrime + sin (m_alpha) * sin (m_beta) * zPrime;
+  loc.z = -sin (m_beta) * xPrime + cos (m_beta) * zPrime;
   return loc;
 }
 

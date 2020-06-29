@@ -52,7 +52,7 @@ public:
 
 private:
   virtual void DoDispose (void);
-  static Ptr<BuildingListPriv> *DoGet (void);
+  static Ptr<BuildingListPriv> * DoGet (void);
   static void Delete (void);
   std::vector<Ptr<Building> > m_buildings;
 };
@@ -104,8 +104,7 @@ BuildingListPriv::BuildingListPriv ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 BuildingListPriv::~BuildingListPriv ()
-{
-}
+{}
 void
 BuildingListPriv::DoDispose (void)
 {

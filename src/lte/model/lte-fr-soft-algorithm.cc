@@ -59,7 +59,7 @@ static const struct FrSoftUplinkDefaultConfiguration
 {
   uint8_t cellId; ///< cell ID
   uint8_t ulBandwidth; ///< UL bandwidth
-  uint8_t ulEdgeSubBandOffset; ///< UL edge subband offset  
+  uint8_t ulEdgeSubBandOffset; ///< UL edge subband offset
   uint8_t ulEdgeSubBandwidth; ///< UL endge subbandwidth
 } g_frSoftUplinkDefaultConfiguration[] = {
   { 1, 15, 0, 5},
@@ -120,7 +120,7 @@ LteFrSoftAlgorithm::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::LteFrSoftAlgorithm")
     .SetParent<LteFfrAlgorithm> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteFrSoftAlgorithm> ()
     .AddAttribute ("UlEdgeSubBandOffset",
                    "Uplink Edge SubBand Offset in number of Resource Block Groups",

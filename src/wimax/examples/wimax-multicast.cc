@@ -112,17 +112,17 @@ int main (int argc, char *argv[])
 
   switch (schedType)
     {
-    case 0:
-      scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
-      break;
-    case 1:
-      scheduler = WimaxHelper::SCHED_TYPE_MBQOS;
-      break;
-    case 2:
-      scheduler = WimaxHelper::SCHED_TYPE_RTPS;
-      break;
-    default:
-      scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
+      case 0:
+        scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
+        break;
+      case 1:
+        scheduler = WimaxHelper::SCHED_TYPE_MBQOS;
+        break;
+      case 2:
+        scheduler = WimaxHelper::SCHED_TYPE_RTPS;
+        break;
+      default:
+        scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
     }
 
   ssNodes.Create (nbSS);

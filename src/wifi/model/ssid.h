@@ -77,7 +77,6 @@ public:
    */
   char* PeekString (void) const;
 
-
 private:
   uint8_t m_ssid[33]; //!< Raw SSID value
   uint8_t m_length;   //!< Length of the SSID

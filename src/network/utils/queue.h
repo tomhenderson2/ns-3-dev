@@ -469,13 +469,11 @@ Queue<Item>::GetTypeId (void)
 template <typename Item>
 Queue<Item>::Queue ()
   : NS_LOG_TEMPLATE_DEFINE ("Queue")
-{
-}
+{}
 
 template <typename Item>
 Queue<Item>::~Queue ()
-{
-}
+{}
 
 template <typename Item>
 bool

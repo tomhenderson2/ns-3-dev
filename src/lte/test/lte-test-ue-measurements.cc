@@ -129,8 +129,7 @@ LteUeMeasurementsTestCase::LteUeMeasurementsTestCase (std::string name,
 }
 
 LteUeMeasurementsTestCase::~LteUeMeasurementsTestCase ()
-{
-}
+{}
 
 void
 LteUeMeasurementsTestCase::DoRun (void)
@@ -325,10 +324,10 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   config.reportInterval = LteRrcSap::ReportConfigEutra::MS120;
   expectedTime.clear ();
   expectedTime << 200 << 320 << 440 << 560 << 680 << 800 << 920 << 1040 << 1160 << 1280
-               << 1400 << 1520 << 1640 << 1760 << 1880 << 2000 << 2120;
+  << 1400 << 1520 << 1640 << 1760 << 1880 << 2000 << 2120;
   expectedRsrp.clear ();
   expectedRsrp << 67 << 67 << 57 << 57 << 66 << 47 << 47 << 66 << 66 << 57
-               << 51 << 51 << 47 << 47 << 51 << 57 << 57;
+  << 51 << 51 << 47 << 47 << 51 << 57 << 57;
   AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with very low threshold",
                                                         config, expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
@@ -337,10 +336,10 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   config.threshold1.range = 54;
   expectedTime.clear ();
   expectedTime << 200 << 320 << 440 << 560 << 680 << 1000 << 1120 << 1240 << 1360 << 2000
-               << 2120;
+  << 2120;
   expectedRsrp.clear ();
   expectedRsrp << 67 << 67 << 57 << 57 << 66 << 66 << 66 << 57 << 57 << 57
-               << 57;
+  << 57;
   AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with normal threshold",
                                                         config, expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
@@ -349,10 +348,10 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   config.timeToTrigger = 64;
   expectedTime.clear ();
   expectedTime << 264 << 384 << 504 << 624 << 744 << 1064 << 1184 << 1304 << 1424 << 2064
-               << 2184;
+  << 2184;
   expectedRsrp.clear ();
   expectedRsrp << 67 << 67 << 57 << 66 << 66 << 66 << 66 << 57 << 51 << 57
-               << 57;
+  << 57;
   AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with short time-to-trigger",
                                                         config, expectedTime, expectedRsrp),
                TestCase::QUICK);
@@ -382,10 +381,10 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   config.timeToTrigger = 0;
   expectedTime.clear ();
   expectedTime << 200 << 320 << 440 << 560 << 680 << 1000 << 1120 << 1240 << 1360 << 1480
-               << 2200;
+  << 2200;
   expectedRsrp.clear ();
   expectedRsrp << 67 << 67 << 57 << 57 << 66 << 66 << 66 << 57 << 57 << 51
-               << 67;
+  << 67;
   AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with hysteresis",
                                                         config, expectedTime, expectedRsrp),
                TestCase::QUICK);
@@ -466,10 +465,10 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   config.hysteresis = 0;
   expectedTime.clear ();
   expectedTime << 200 << 320 << 440 << 560 << 680 << 800 << 920 << 1040 << 1160 << 1280
-               << 1400 << 1520 << 1640 << 1760 << 1880 << 2000 << 2120;
+  << 1400 << 1520 << 1640 << 1760 << 1880 << 2000 << 2120;
   expectedRsrp.clear ();
   expectedRsrp << 67 << 67 << 57 << 57 << 66 << 47 << 47 << 66 << 66 << 57
-               << 51 << 51 << 47 << 47 << 51 << 57 << 57;
+  << 51 << 51 << 47 << 47 << 51 << 57 << 57;
   AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with very high threshold",
                                                         config, expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);

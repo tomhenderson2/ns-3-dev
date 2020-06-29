@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2009 The Georgia Institute of Technology 
+ * Copyright (c) 2009 The Georgia Institute of Technology
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -221,14 +221,14 @@ private:
   virtual void NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address);
   virtual void SetIpv4 (Ptr<Ipv4> ipv4);
   virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
- 
+
   /**
    * Flushes routing caches if required.
    */
   void CheckCacheStateAndFlush (void) const;
 
   /**
-   * Flag to mark when caches are dirty and need to be flushed.  
+   * Flag to mark when caches are dirty and need to be flushed.
    * Used for lazy cleanup of caches when there are many topology changes.
    */
   static bool g_isCacheDirty;

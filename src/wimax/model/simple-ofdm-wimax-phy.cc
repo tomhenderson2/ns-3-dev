@@ -46,7 +46,7 @@ TypeId SimpleOfdmWimaxPhy::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::SimpleOfdmWimaxPhy")
     .SetParent<WimaxPhy> ()
     .SetGroupName ("Wimax")
-    
+
     .AddConstructor<SimpleOfdmWimaxPhy> ()
 
     .AddAttribute ("NoiseFigure",
@@ -181,9 +181,7 @@ SimpleOfdmWimaxPhy::SimpleOfdmWimaxPhy (char * tracesPath)
 }
 
 SimpleOfdmWimaxPhy::~SimpleOfdmWimaxPhy (void)
-{
-
-}
+{}
 
 void
 SimpleOfdmWimaxPhy::ActivateLoss (bool loss)
@@ -253,7 +251,7 @@ void
 SimpleOfdmWimaxPhy::Send (SendParams *params)
 {
   OfdmSendParams *o_params = dynamic_cast<OfdmSendParams*> (params);
-  NS_ASSERT (o_params !=0);
+  NS_ASSERT (o_params != 0);
   Send (o_params->GetBurst (),
         (WimaxPhy::ModulationType) o_params->GetModulationType (),
         o_params->GetDirection ());
@@ -299,7 +297,7 @@ SimpleOfdmWimaxPhy::StartSendDummyFecBlock (bool isFirstBlock,
   SimpleOfdmWimaxChannel *channel = dynamic_cast<SimpleOfdmWimaxChannel*> (PeekPointer (GetChannel ()));
   NS_ASSERT (channel != 0);
 
-  if (m_nrRemainingBlocksToSend==1)
+  if (m_nrRemainingBlocksToSend == 1)
     {
       isLastFecBlock = true;
     }
@@ -394,48 +392,46 @@ SimpleOfdmWimaxPhy::StartReceive (uint32_t burstSize,
 
   switch (GetState ())
     {
-    case PHY_STATE_SCANNING:
-      if (frequency == GetScanningFrequency ())
-        {
-          Simulator::Cancel (GetChnlSrchTimeoutEvent ());
-          SetScanningCallback ();
-          SetSimplex (frequency);
-          SetState (PHY_STATE_IDLE);
-        }
-      break;
-    case PHY_STATE_IDLE:
-      if (frequency == GetRxFrequency ())
-        {
-          if (isFirstBlock)
-            {
-              NotifyRxBegin (burst);
-              m_receivedFecBlocks->clear ();
-              m_nrRecivedFecBlocks=0;
-              SetBlockParameters (burstSize, modulationType);
-              m_blockTime = GetBlockTransmissionTime (modulationType);
-            }
+      case PHY_STATE_SCANNING:
+        if (frequency == GetScanningFrequency ())
+          {
+            Simulator::Cancel (GetChnlSrchTimeoutEvent ());
+            SetScanningCallback ();
+            SetSimplex (frequency);
+            SetState (PHY_STATE_IDLE);
+          }
+        break;
+      case PHY_STATE_IDLE:
+        if (frequency == GetRxFrequency ())
+          {
+            if (isFirstBlock)
+              {
+                NotifyRxBegin (burst);
+                m_receivedFecBlocks->clear ();
+                m_nrRecivedFecBlocks = 0;
+                SetBlockParameters (burstSize, modulationType);
+                m_blockTime = GetBlockTransmissionTime (modulationType);
+              }
 
-          Simulator::Schedule (m_blockTime,
-                               &SimpleOfdmWimaxPhy::EndReceiveFecBlock,
-                               this,
-                               burstSize,
-                               modulationType,
-                               direction,
-                               drop,
-                               burst);
+            Simulator::Schedule (m_blockTime,
+                                 &SimpleOfdmWimaxPhy::EndReceiveFecBlock,
+                                 this,
+                                 burstSize,
+                                 modulationType,
+                                 direction,
+                                 drop,
+                                 burst);
 
-          SetState (PHY_STATE_RX);
-        }
-      break;
-    case PHY_STATE_RX:
-      // drop
-      break;
-    case PHY_STATE_TX:
-      if (IsDuplex () && frequency == GetRxFrequency ())
-        {
-
-        }
-      break;
+            SetState (PHY_STATE_RX);
+          }
+        break;
+      case PHY_STATE_RX:
+        // drop
+        break;
+      case PHY_STATE_TX:
+        if (IsDuplex () && frequency == GetRxFrequency ())
+          {}
+        break;
     }
 }
 
@@ -631,34 +627,34 @@ SimpleOfdmWimaxPhy::GetModulationFecParams (WimaxPhy::ModulationType modulationT
 {
   switch (modulationType)
     {
-    case MODULATION_TYPE_BPSK_12:
-      bitsPerSymbol = 1;
-      fecCode = (double) 1 / 2;
-      break;
-    case MODULATION_TYPE_QPSK_12:
-      bitsPerSymbol = 2;
-      fecCode = (double) 1 / 2;
-      break;
-    case MODULATION_TYPE_QPSK_34:
-      bitsPerSymbol = 2;
-      fecCode = (double) 3 / 4;
-      break;
-    case MODULATION_TYPE_QAM16_12:
-      bitsPerSymbol = 4;
-      fecCode = (double) 1 / 2;
-      break;
-    case MODULATION_TYPE_QAM16_34:
-      bitsPerSymbol = 4;
-      fecCode = (double) 3 / 4;
-      break;
-    case MODULATION_TYPE_QAM64_23:
-      bitsPerSymbol = 6;
-      fecCode = (double) 2 / 3;
-      break;
-    case MODULATION_TYPE_QAM64_34:
-      bitsPerSymbol = 6;
-      fecCode = 0.75;
-      break;
+      case MODULATION_TYPE_BPSK_12:
+        bitsPerSymbol = 1;
+        fecCode = (double) 1 / 2;
+        break;
+      case MODULATION_TYPE_QPSK_12:
+        bitsPerSymbol = 2;
+        fecCode = (double) 1 / 2;
+        break;
+      case MODULATION_TYPE_QPSK_34:
+        bitsPerSymbol = 2;
+        fecCode = (double) 3 / 4;
+        break;
+      case MODULATION_TYPE_QAM16_12:
+        bitsPerSymbol = 4;
+        fecCode = (double) 1 / 2;
+        break;
+      case MODULATION_TYPE_QAM16_34:
+        bitsPerSymbol = 4;
+        fecCode = (double) 3 / 4;
+        break;
+      case MODULATION_TYPE_QAM64_23:
+        bitsPerSymbol = 6;
+        fecCode = (double) 2 / 3;
+        break;
+      case MODULATION_TYPE_QAM64_34:
+        bitsPerSymbol = 6;
+        fecCode = 0.75;
+        break;
     }
 }
 
@@ -680,27 +676,27 @@ SimpleOfdmWimaxPhy::DoGetDataRate (WimaxPhy::ModulationType modulationType) cons
 {
   switch (modulationType)
     {
-    case MODULATION_TYPE_BPSK_12:
-      return m_dataRateBpsk12;
-      break;
-    case MODULATION_TYPE_QPSK_12:
-      return m_dataRateQpsk12;
-      break;
-    case MODULATION_TYPE_QPSK_34:
-      return m_dataRateQpsk34;
-      break;
-    case MODULATION_TYPE_QAM16_12:
-      return m_dataRateQam16_12;
-      break;
-    case MODULATION_TYPE_QAM16_34:
-      return m_dataRateQam16_34;
-      break;
-    case MODULATION_TYPE_QAM64_23:
-      return m_dataRateQam64_23;
-      break;
-    case MODULATION_TYPE_QAM64_34:
-      return m_dataRateQam64_34;
-      break;
+      case MODULATION_TYPE_BPSK_12:
+        return m_dataRateBpsk12;
+        break;
+      case MODULATION_TYPE_QPSK_12:
+        return m_dataRateQpsk12;
+        break;
+      case MODULATION_TYPE_QPSK_34:
+        return m_dataRateQpsk34;
+        break;
+      case MODULATION_TYPE_QAM16_12:
+        return m_dataRateQam16_12;
+        break;
+      case MODULATION_TYPE_QAM16_34:
+        return m_dataRateQam16_34;
+        break;
+      case MODULATION_TYPE_QAM64_23:
+        return m_dataRateQam64_23;
+        break;
+      case MODULATION_TYPE_QAM64_34:
+        return m_dataRateQam64_34;
+        break;
     }
   NS_FATAL_ERROR ("Invalid modulation type");
   return 0;
@@ -742,30 +738,30 @@ SimpleOfdmWimaxPhy::GetFecBlockSize (WimaxPhy::ModulationType modulationType) co
   uint32_t blockSize = 0;
   switch (modulationType)
     {
-    case MODULATION_TYPE_BPSK_12:
-      blockSize = 12;
-      break;
-    case MODULATION_TYPE_QPSK_12:
-      blockSize = 24;
-      break;
-    case MODULATION_TYPE_QPSK_34:
-      blockSize = 36;
-      break;
-    case MODULATION_TYPE_QAM16_12:
-      blockSize = 48;
-      break;
-    case MODULATION_TYPE_QAM16_34:
-      blockSize = 72;
-      break;
-    case MODULATION_TYPE_QAM64_23:
-      blockSize = 96;
-      break;
-    case MODULATION_TYPE_QAM64_34:
-      blockSize = 108;
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid modulation type");
-      break;
+      case MODULATION_TYPE_BPSK_12:
+        blockSize = 12;
+        break;
+      case MODULATION_TYPE_QPSK_12:
+        blockSize = 24;
+        break;
+      case MODULATION_TYPE_QPSK_34:
+        blockSize = 36;
+        break;
+      case MODULATION_TYPE_QAM16_12:
+        blockSize = 48;
+        break;
+      case MODULATION_TYPE_QAM16_34:
+        blockSize = 72;
+        break;
+      case MODULATION_TYPE_QAM64_23:
+        blockSize = 96;
+        break;
+      case MODULATION_TYPE_QAM64_34:
+        blockSize = 108;
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid modulation type");
+        break;
     }
   return blockSize * 8; // in bits
 }
@@ -777,30 +773,30 @@ SimpleOfdmWimaxPhy::GetCodedFecBlockSize (WimaxPhy::ModulationType modulationTyp
   uint32_t blockSize = 0;
   switch (modulationType)
     {
-    case MODULATION_TYPE_BPSK_12:
-      blockSize = 24;
-      break;
-    case MODULATION_TYPE_QPSK_12:
-      blockSize = 48;
-      break;
-    case MODULATION_TYPE_QPSK_34:
-      blockSize = 48;
-      break;
-    case MODULATION_TYPE_QAM16_12:
-      blockSize = 96;
-      break;
-    case MODULATION_TYPE_QAM16_34:
-      blockSize = 96;
-      break;
-    case MODULATION_TYPE_QAM64_23:
-      blockSize = 144;
-      break;
-    case MODULATION_TYPE_QAM64_34:
-      blockSize = 144;
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid modulation type");
-      break;
+      case MODULATION_TYPE_BPSK_12:
+        blockSize = 24;
+        break;
+      case MODULATION_TYPE_QPSK_12:
+        blockSize = 48;
+        break;
+      case MODULATION_TYPE_QPSK_34:
+        blockSize = 48;
+        break;
+      case MODULATION_TYPE_QAM16_12:
+        blockSize = 96;
+        break;
+      case MODULATION_TYPE_QAM16_34:
+        blockSize = 96;
+        break;
+      case MODULATION_TYPE_QAM64_23:
+        blockSize = 144;
+        break;
+      case MODULATION_TYPE_QAM64_34:
+        blockSize = 144;
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid modulation type");
+        break;
     }
   return blockSize * 8; // in bits
 }
@@ -837,46 +833,46 @@ SimpleOfdmWimaxPhy::DoGetFrameDurationCode (void) const
   uint8_t retval = 0;
   switch (duration)
     {
-    case 25:
-      {
-        retval = FRAME_DURATION_2_POINT_5_MS;
-        break;
-      }
-    case 40:
-      {
-        retval = FRAME_DURATION_4_MS;
-        break;
-      }
-    case 50:
-      {
-        retval = FRAME_DURATION_5_MS;
-        break;
-      }
-    case 80:
-      {
-        retval = FRAME_DURATION_8_MS;
-        break;
-      }
-    case 100:
-      {
-        retval = FRAME_DURATION_10_MS;
-        break;
-      }
-    case 125:
-      {
-        retval = FRAME_DURATION_12_POINT_5_MS;
-        break;
-      }
-    case 200:
-      {
-        retval = FRAME_DURATION_20_MS;
-        break;
-      }
-    default:
-      {
-        NS_FATAL_ERROR ("Invalid frame duration = " << duration);
-        retval = 0;
-      }
+      case 25:
+        {
+          retval = FRAME_DURATION_2_POINT_5_MS;
+          break;
+        }
+      case 40:
+        {
+          retval = FRAME_DURATION_4_MS;
+          break;
+        }
+      case 50:
+        {
+          retval = FRAME_DURATION_5_MS;
+          break;
+        }
+      case 80:
+        {
+          retval = FRAME_DURATION_8_MS;
+          break;
+        }
+      case 100:
+        {
+          retval = FRAME_DURATION_10_MS;
+          break;
+        }
+      case 125:
+        {
+          retval = FRAME_DURATION_12_POINT_5_MS;
+          break;
+        }
+      case 200:
+        {
+          retval = FRAME_DURATION_20_MS;
+          break;
+        }
+      default:
+        {
+          NS_FATAL_ERROR ("Invalid frame duration = " << duration);
+          retval = 0;
+        }
     }
   return retval;
 }
@@ -886,29 +882,29 @@ SimpleOfdmWimaxPhy::DoGetFrameDuration (uint8_t frameDurationCode) const
 {
   switch (frameDurationCode)
     {
-    case FRAME_DURATION_2_POINT_5_MS:
-      return Seconds (2.5);
-      break;
-    case FRAME_DURATION_4_MS:
-      return Seconds (4);
-      break;
-    case FRAME_DURATION_5_MS:
-      return Seconds (5);
-      break;
-    case FRAME_DURATION_8_MS:
-      return Seconds (8);
-      break;
-    case FRAME_DURATION_10_MS:
-      return Seconds (10);
-      break;
-    case FRAME_DURATION_12_POINT_5_MS:
-      return Seconds (12.5);
-      break;
-    case FRAME_DURATION_20_MS:
-      return Seconds (20);
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid modulation type");
+      case FRAME_DURATION_2_POINT_5_MS:
+        return Seconds (2.5);
+        break;
+      case FRAME_DURATION_4_MS:
+        return Seconds (4);
+        break;
+      case FRAME_DURATION_5_MS:
+        return Seconds (5);
+        break;
+      case FRAME_DURATION_8_MS:
+        return Seconds (8);
+        break;
+      case FRAME_DURATION_10_MS:
+        return Seconds (10);
+        break;
+      case FRAME_DURATION_12_POINT_5_MS:
+        return Seconds (12.5);
+        break;
+      case FRAME_DURATION_20_MS:
+        return Seconds (20);
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid modulation type");
     }
   return Seconds (0);
 }

@@ -121,7 +121,6 @@ public:
    */
   int64_t AssignStreams (int64_t stream);
 
-
 private:
   void Receive (Ptr<WifiMacQueueItem> mpdu);
   /**

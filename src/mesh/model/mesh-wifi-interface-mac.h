@@ -99,7 +99,7 @@ public:
   /**
    * Install plugin.
    *
-   * \param plugin 
+   * \param plugin
    *
    * \todo return unique ID to allow user to unregister plugins
    */
@@ -120,7 +120,7 @@ public:
   /**
    * Switch frequency channel.
    *
-   * \param new_id 
+   * \param new_id
    */
   void SwitchFrequencyChannel (uint16_t new_id);
 
@@ -134,7 +134,7 @@ public:
   /**
    * Check supported rates.
    *
-   * \param rates 
+   * \param rates
    * \return true if rates are supported
    */
   bool CheckSupportedRates (SupportedRates rates) const;
@@ -176,6 +176,7 @@ public:
    * \return the number of stream indices assigned by this model
    */
   int64_t AssignStreams (int64_t stream);
+
 private:
   /**
    * Frame receive handler
@@ -240,7 +241,7 @@ private:
     /**
      * Print statistics.
      *
-     * \param os 
+     * \param os
      */
     void Print (std::ostream & os) const;
     /// constructor

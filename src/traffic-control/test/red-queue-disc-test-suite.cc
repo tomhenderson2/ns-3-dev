@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright © 2011 Marcos Talau
+ * Copyright  2011 Marcos Talau
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -37,7 +37,8 @@ using namespace ns3;
  *
  * \brief Red Queue Disc Test Item
  */
-class RedQueueDiscTestItem : public QueueDiscItem {
+class RedQueueDiscTestItem : public QueueDiscItem
+{
 public:
   /**
    * Constructor
@@ -49,7 +50,7 @@ public:
   RedQueueDiscTestItem (Ptr<Packet> p, const Address & addr, bool ecnCapable);
   virtual ~RedQueueDiscTestItem ();
   virtual void AddHeader (void);
-  virtual bool Mark(void);
+  virtual bool Mark (void);
 
 private:
   RedQueueDiscTestItem ();
@@ -70,17 +71,14 @@ private:
 RedQueueDiscTestItem::RedQueueDiscTestItem (Ptr<Packet> p, const Address & addr, bool ecnCapable)
   : QueueDiscItem (p, addr, 0),
     m_ecnCapablePacket (ecnCapable)
-{
-}
+{}
 
 RedQueueDiscTestItem::~RedQueueDiscTestItem ()
-{
-}
+{}
 
 void
 RedQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 RedQueueDiscTestItem::Mark (void)
@@ -103,6 +101,7 @@ class RedQueueDiscTestCase : public TestCase
 public:
   RedQueueDiscTestCase ();
   virtual void DoRun (void);
+
 private:
   /**
    * Enqueue function
@@ -121,8 +120,7 @@ private:
 
 RedQueueDiscTestCase::RedQueueDiscTestCase ()
   : TestCase ("Sanity check on the red queue implementation")
-{
-}
+{}
 
 void
 RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
@@ -146,7 +144,7 @@ RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
                          "Verify that we can actually set the attribute QW");
 
   Address dest;
-  
+
   if (mode == QueueSizeUnit::BYTES)
     {
       // pktSize should be same as MeanPktSize to avoid performance gap between byte and packet mode
@@ -229,7 +227,8 @@ RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
                          "There should be zero drops due to queue limit");
 
   // save number of drops from tests
-  struct d {
+  struct d
+  {
     uint32_t test3;
     uint32_t test4;
     uint32_t test5;
@@ -255,8 +254,8 @@ RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
   Enqueue (queue, pktSize, 300, false);
   st = queue->GetStats ();
   drop.test3 = st.GetNDroppedPackets (RedQueueDisc::UNFORCED_DROP)
-               + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
-               + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
+    + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
+    + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
   NS_TEST_EXPECT_MSG_NE (drop.test3, 0, "There should be some dropped packets");
 
 
@@ -275,8 +274,8 @@ RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
   Enqueue (queue, pktSize, 300, false);
   st = queue->GetStats ();
   drop.test4 = st.GetNDroppedPackets (RedQueueDisc::UNFORCED_DROP)
-               + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
-               + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
+    + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
+    + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
   NS_TEST_EXPECT_MSG_GT (drop.test4, drop.test3, "Test 4 should have more drops than test 3");
 
 
@@ -297,8 +296,8 @@ RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
   Enqueue (queue, pktSize, 300, false);
   st = queue->GetStats ();
   drop.test5 = st.GetNDroppedPackets (RedQueueDisc::UNFORCED_DROP)
-               + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
-               + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
+    + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
+    + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
   NS_TEST_EXPECT_MSG_GT (drop.test5, drop.test3, "Test 5 should have more drops than test 3");
 
 
@@ -318,8 +317,8 @@ RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
   Enqueue (queue, pktSize, 300, false);
   st = queue->GetStats ();
   drop.test6 = st.GetNDroppedPackets (RedQueueDisc::UNFORCED_DROP)
-               + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
-               + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
+    + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
+    + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
   NS_TEST_EXPECT_MSG_GT (drop.test6, drop.test3, "Test 6 should have more drops than test 3");
 
 
@@ -339,8 +338,8 @@ RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
   Enqueue (queue, pktSize, 300, false);
   st = queue->GetStats ();
   drop.test7 = st.GetNDroppedPackets (RedQueueDisc::UNFORCED_DROP)
-               + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
-               + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
+    + st.GetNDroppedPackets (RedQueueDisc::FORCED_DROP)
+    + st.GetNDroppedPackets (QueueDisc::INTERNAL_QUEUE_DROP);
   NS_TEST_EXPECT_MSG_GT (drop.test7, drop.test3, "Test 7 should have more drops than test 3");
 
 
@@ -496,7 +495,7 @@ RedQueueDiscTestCase::RunRedTest (QueueSizeUnit mode)
 
 }
 
-void 
+void
 RedQueueDiscTestCase::Enqueue (Ptr<RedQueueDisc> queue, uint32_t size, uint32_t nPkt, bool ecnCapable)
 {
   Address dest;

@@ -46,13 +46,13 @@ class WifiPsdu;
  * arg3: TXVECTOR of PSDU
  * arg4: vector of per-MPDU status of reception.
  */
-typedef Callback<void, Ptr<WifiPsdu>, double, WifiTxVector, std::vector<bool>> RxOkCallback;
+typedef Callback<void, Ptr<WifiPsdu>, double, WifiTxVector, std::vector<bool> > RxOkCallback;
 /**
  * Callback if PSDU unsuccessfully received
  *
  * arg1: PSDU received unsuccessfully
  */
-typedef Callback<void, Ptr<WifiPsdu>> RxErrorCallback;
+typedef Callback<void, Ptr<WifiPsdu> > RxErrorCallback;
 
 /**
  * \ingroup wifi
@@ -237,7 +237,7 @@ public:
    *             the \pname{state}.
    * \param [in] state The state.
    */
-  typedef void (* StateTracedCallback)(Time start, Time duration, WifiPhyState state);
+  typedef void (*StateTracedCallback)(Time start, Time duration, WifiPhyState state);
 
   /**
    * TracedCallback signature for receive end OK event.
@@ -247,7 +247,7 @@ public:
    * \param [in] mode   The transmission mode of the packet.
    * \param [in] preamble The preamble of the packet.
    */
-  typedef void (* RxOkTracedCallback)(Ptr<const Packet> packet, double snr, WifiMode mode, WifiPreamble preamble);
+  typedef void (*RxOkTracedCallback)(Ptr<const Packet> packet, double snr, WifiMode mode, WifiPreamble preamble);
 
   /**
    * TracedCallback signature for receive end error event.
@@ -255,7 +255,7 @@ public:
    * \param [in] packet       The received packet.
    * \param [in] snr          The SNR of the received packet in linear scale.
    */
-  typedef void (* RxEndErrorTracedCallback)(Ptr<const Packet> packet, double snr);
+  typedef void (*RxEndErrorTracedCallback)(Ptr<const Packet> packet, double snr);
 
   /**
    * TracedCallback signature for transmit event.
@@ -265,9 +265,8 @@ public:
    * \param [in] preamble The preamble of the packet.
    * \param [in] power  The transmit power level.
    */
-  typedef void (* TxTracedCallback)(Ptr<const Packet> packet, WifiMode mode,
-                                    WifiPreamble preamble, uint8_t power);
-
+  typedef void (*TxTracedCallback)(Ptr<const Packet> packet, WifiMode mode,
+                                   WifiPreamble preamble, uint8_t power);
 
 private:
   /**

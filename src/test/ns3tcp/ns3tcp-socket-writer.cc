@@ -23,9 +23,11 @@
 namespace ns3
 {
 
-SocketWriter::SocketWriter () : m_node (0), m_socket (0), m_isSetup (false), m_isConnected (false)
-{
-}
+SocketWriter::SocketWriter () : m_node (0),
+                                m_socket (0),
+                                m_isSetup (false),
+                                m_isConnected (false)
+{}
 
 SocketWriter::~SocketWriter ()
 {
@@ -41,10 +43,10 @@ SocketWriter::GetTypeId (void)
     .SetParent<Application> ()
     .SetGroupName ("Stats")
     .AddConstructor<SocketWriter> ()
-    ;
+  ;
   return tid;
 }
-  
+
 void
 SocketWriter::StartApplication ()
 {
@@ -54,8 +56,7 @@ SocketWriter::StartApplication ()
 
 void
 SocketWriter::StopApplication ()
-{
-}
+{}
 
 void
 SocketWriter::Setup (Ptr<Node> node, Address peer)

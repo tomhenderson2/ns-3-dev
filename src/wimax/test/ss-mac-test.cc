@@ -49,12 +49,10 @@ private:
 
 Ns3WimaxNetworkEntryTestCase::Ns3WimaxNetworkEntryTestCase ()
   : TestCase ("Test the network entry procedure")
-{
-}
+{}
 
 Ns3WimaxNetworkEntryTestCase::~Ns3WimaxNetworkEntryTestCase ()
-{
-}
+{}
 
 void
 Ns3WimaxNetworkEntryTestCase::DoRun (void)
@@ -110,12 +108,10 @@ private:
 
 Ns3WimaxManagementConnectionsTestCase::Ns3WimaxManagementConnectionsTestCase ()
   : TestCase ("Test if the management connections are correctly setup")
-{
-}
+{}
 
 Ns3WimaxManagementConnectionsTestCase::~Ns3WimaxManagementConnectionsTestCase ()
-{
-}
+{}
 
 void
 Ns3WimaxManagementConnectionsTestCase::DoRun (void)

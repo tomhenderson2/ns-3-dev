@@ -48,12 +48,10 @@ TypeId Ipv6OptionHeader::GetInstanceTypeId () const
 Ipv6OptionHeader::Ipv6OptionHeader ()
   : m_type (0),
     m_length (0)
-{
-}
+{}
 
 Ipv6OptionHeader::~Ipv6OptionHeader ()
-{
-}
+{}
 
 void Ipv6OptionHeader::SetType (uint8_t type)
 {
@@ -70,7 +68,7 @@ void Ipv6OptionHeader::SetLength (uint8_t length)
   m_length = length;
 }
 
-uint8_t Ipv6OptionHeader::GetLength () const 
+uint8_t Ipv6OptionHeader::GetLength () const
 {
   return m_length;
 }
@@ -95,7 +93,7 @@ void Ipv6OptionHeader::Serialize (Buffer::Iterator start) const
   i.Write (m_data.Begin (), m_data.End ());
 }
 
-uint32_t Ipv6OptionHeader::Deserialize (Buffer::Iterator start) 
+uint32_t Ipv6OptionHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -114,7 +112,9 @@ uint32_t Ipv6OptionHeader::Deserialize (Buffer::Iterator start)
 
 Ipv6OptionHeader::Alignment Ipv6OptionHeader::GetAlignment () const
 {
-  return (Alignment){ 1,0};
+  return (Alignment){
+           1,0
+  };
 }
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6OptionPad1Header);
@@ -140,8 +140,7 @@ Ipv6OptionPad1Header::Ipv6OptionPad1Header ()
 }
 
 Ipv6OptionPad1Header::~Ipv6OptionPad1Header ()
-{
-}
+{}
 
 void Ipv6OptionPad1Header::Print (std::ostream &os) const
 {
@@ -160,7 +159,7 @@ void Ipv6OptionPad1Header::Serialize (Buffer::Iterator start) const
   i.WriteU8 (GetType ());
 }
 
-uint32_t Ipv6OptionPad1Header::Deserialize (Buffer::Iterator start) 
+uint32_t Ipv6OptionPad1Header::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -194,8 +193,7 @@ Ipv6OptionPadnHeader::Ipv6OptionPadnHeader (uint32_t pad)
 }
 
 Ipv6OptionPadnHeader::~Ipv6OptionPadnHeader ()
-{
-}
+{}
 
 void Ipv6OptionPadnHeader::Print (std::ostream &os) const
 {
@@ -220,7 +218,7 @@ void Ipv6OptionPadnHeader::Serialize (Buffer::Iterator start) const
     }
 }
 
-uint32_t Ipv6OptionPadnHeader::Deserialize (Buffer::Iterator start) 
+uint32_t Ipv6OptionPadnHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -255,22 +253,21 @@ Ipv6OptionJumbogramHeader::Ipv6OptionJumbogramHeader ()
 }
 
 Ipv6OptionJumbogramHeader::~Ipv6OptionJumbogramHeader ()
-{
-}
+{}
 
 void Ipv6OptionJumbogramHeader::SetDataLength (uint32_t dataLength)
 {
   m_dataLength = dataLength;
 }
 
-uint32_t Ipv6OptionJumbogramHeader::GetDataLength () const 
+uint32_t Ipv6OptionJumbogramHeader::GetDataLength () const
 {
   return m_dataLength;
 }
 
 void Ipv6OptionJumbogramHeader::Print (std::ostream &os) const
 {
-  os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << " data length = " << (uint32_t)m_dataLength << " )"; 
+  os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << " data length = " << (uint32_t)m_dataLength << " )";
 }
 
 uint32_t Ipv6OptionJumbogramHeader::GetSerializedSize () const
@@ -287,7 +284,7 @@ void Ipv6OptionJumbogramHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtonU32 (m_dataLength);
 }
 
-uint32_t Ipv6OptionJumbogramHeader::Deserialize (Buffer::Iterator start) 
+uint32_t Ipv6OptionJumbogramHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -300,7 +297,9 @@ uint32_t Ipv6OptionJumbogramHeader::Deserialize (Buffer::Iterator start)
 
 Ipv6OptionHeader::Alignment Ipv6OptionJumbogramHeader::GetAlignment () const
 {
-  return (Alignment){ 4,2}; //4n+2
+  return (Alignment){
+           4,2
+  };                        //4n+2
 }
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6OptionRouterAlertHeader);
@@ -328,8 +327,7 @@ Ipv6OptionRouterAlertHeader::Ipv6OptionRouterAlertHeader ()
 }
 
 Ipv6OptionRouterAlertHeader::~Ipv6OptionRouterAlertHeader ()
-{
-}
+{}
 
 void Ipv6OptionRouterAlertHeader::SetValue (uint16_t value)
 {
@@ -360,7 +358,7 @@ void Ipv6OptionRouterAlertHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtonU16 (m_value);
 }
 
-uint32_t Ipv6OptionRouterAlertHeader::Deserialize (Buffer::Iterator start) 
+uint32_t Ipv6OptionRouterAlertHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -373,7 +371,9 @@ uint32_t Ipv6OptionRouterAlertHeader::Deserialize (Buffer::Iterator start)
 
 Ipv6OptionHeader::Alignment Ipv6OptionRouterAlertHeader::GetAlignment () const
 {
-  return (Alignment){ 2,0}; //2n+0
+  return (Alignment){
+           2,0
+  };                        //2n+0
 }
 
 } /* namespace ns3 */

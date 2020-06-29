@@ -57,11 +57,11 @@ class AcousticModemEnergyModel : public DeviceEnergyModel
 public:
   /** Callback type for energy depletion handling. */
   typedef Callback<void> AcousticModemEnergyDepletionCallback;
-  
+
   /** Callback type for energy recharge handling. */
   typedef Callback<void> AcousticModemEnergyRechargeCallback;
 
-public:  
+public:
   /**
    * Register this type.
    * \return The object TypeId.
@@ -159,7 +159,7 @@ public:
    * Sets callback for energy depletion handling.
    */
   void SetEnergyDepletionCallback (AcousticModemEnergyDepletionCallback callback);
-  
+
   /**
    * \param callback Callback function.
    *
@@ -183,14 +183,13 @@ public:
    * \brief Handles energy recharged.
    */
   virtual void HandleEnergyRecharged (void);
-  
+
   /**
    * \brief Handles energy changed.
    *
    * Not implemented
    */
   virtual void HandleEnergyChanged (void);
-
 
 private:
   void DoDispose (void);
@@ -235,7 +234,7 @@ private:
 
   /** Energy depletion callback. */
   AcousticModemEnergyDepletionCallback m_energyDepletionCallback;
-  
+
   /** Energy recharge callback. */
   AcousticModemEnergyRechargeCallback m_energyRechargeCallback;
 

@@ -44,7 +44,7 @@ class SequenceNumberTestObj : public Object
 
 public:
 
-  SequenceNumberTestObj () 
+  SequenceNumberTestObj ()
   {
     m_testTracedSequenceNumber = SequenceNumber32 (0);
   }
@@ -113,8 +113,7 @@ SequenceNumberTestCase::SequenceNumberTestCase ()
 }
 
 SequenceNumberTestCase::~SequenceNumberTestCase ()
-{
-}
+{}
 
 void
 SequenceNumberTestCase::SequenceNumberTracer (SequenceNumber32 oldval, SequenceNumber32 newval)
@@ -169,15 +168,15 @@ void SequenceNumberTestCase::DoRun (void)
     SEQ_TEST_ASSERT (num2 > num1);
     SEQ_TEST_ASSERT (num2 >= num1);
 
-    SEQ_TEST_ASSERT (num1+num2 > num1);
-    SEQ_TEST_ASSERT (num1+num2 >= num1);
-    SEQ_TEST_ASSERT (num1 < num1+num2);
-    SEQ_TEST_ASSERT (num1 <= num1+num2);
+    SEQ_TEST_ASSERT (num1 + num2 > num1);
+    SEQ_TEST_ASSERT (num1 + num2 >= num1);
+    SEQ_TEST_ASSERT (num1 < num1 + num2);
+    SEQ_TEST_ASSERT (num1 <= num1 + num2);
 
-    SEQ_TEST_ASSERT (num1 < num1+num3);
-    SEQ_TEST_ASSERT (num1 <= num1+num3);
-    SEQ_TEST_ASSERT (num1+num3 > num1);
-    SEQ_TEST_ASSERT (num1+num3 >= num1);
+    SEQ_TEST_ASSERT (num1 < num1 + num3);
+    SEQ_TEST_ASSERT (num1 <= num1 + num3);
+    SEQ_TEST_ASSERT (num1 + num3 > num1);
+    SEQ_TEST_ASSERT (num1 + num3 >= num1);
   }
 
   {
@@ -218,7 +217,7 @@ class SequenceNumberTestSuite : public TestSuite
 {
 public:
   SequenceNumberTestSuite ()
-    : TestSuite ("sequence-number", UNIT) 
+    : TestSuite ("sequence-number", UNIT)
   {
     AddTestCase (new SequenceNumberTestCase (), TestCase::QUICK);
   }

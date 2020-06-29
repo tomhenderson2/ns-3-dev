@@ -120,7 +120,7 @@ class Tag;
  *       shared. This portion is copied before the #Remove or #Replace is
  *       performed.
  */
-class PacketTagList 
+class PacketTagList
 {
 public:
   /**
@@ -216,7 +216,7 @@ public:
   /**
    * \returns pointer to head of tag list
    */
-  const struct PacketTagList::TagData *Head (void) const;
+  const struct PacketTagList::TagData * Head (void) const;
 
 private:
   /**
@@ -228,7 +228,7 @@ private:
    */
   static
   TagData * CreateTagData (size_t dataSize);
-  
+
   /**
    * Typedef of method function pointer for copy-on-write operations
    *
@@ -294,8 +294,7 @@ namespace ns3 {
 
 PacketTagList::PacketTagList ()
   : m_next ()
-{
-}
+{}
 
 PacketTagList::PacketTagList (PacketTagList const &o)
   : m_next (o.m_next)
@@ -310,13 +309,13 @@ PacketTagList &
 PacketTagList::operator = (PacketTagList const &o)
 {
   // self assignment
-  if (m_next == o.m_next) 
+  if (m_next == o.m_next)
     {
       return *this;
     }
   RemoveAll ();
   m_next = o.m_next;
-  if (m_next != 0) 
+  if (m_next != 0)
     {
       m_next->count++;
     }
@@ -335,18 +334,18 @@ PacketTagList::RemoveAll (void)
   for (struct TagData *cur = m_next; cur != 0; cur = cur->next)
     {
       cur->count--;
-      if (cur->count > 0) 
+      if (cur->count > 0)
         {
           break;
         }
-      if (prev != 0) 
+      if (prev != 0)
         {
           prev->~TagData ();
           std::free (prev);
         }
       prev = cur;
     }
-  if (prev != 0) 
+  if (prev != 0)
     {
       prev->~TagData ();
       std::free (prev);

@@ -35,7 +35,7 @@ namespace ns3 {
  *  Also called the Hata Model PCS Extension, it is a radio propagation model
  *  that extends the Hata Model (which in turn is based on the Okumura Model)
  *  to cover a more elaborated range of frequencies. COST (COperation
- *  europ�enne dans le domaine de la recherche Scientifique et Technique)
+ *  europenne dans le domaine de la recherche Scientifique et Technique)
  *  is a European Union Forum for cooperative scientific research which has
  *  developed this model accordingly to various experiments and researches.
  *  This model is applicable to urban areas. To further evaluate Path Loss
@@ -123,6 +123,7 @@ public:
    * \param shadowing the shadowing value
    */
   void SetShadowing (double shadowing);
+
 private:
   /**
    * \brief Copy constructor

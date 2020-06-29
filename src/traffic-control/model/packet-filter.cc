@@ -27,7 +27,7 @@ NS_LOG_COMPONENT_DEFINE ("PacketFilter");
 
 NS_OBJECT_ENSURE_REGISTERED (PacketFilter);
 
-TypeId 
+TypeId
 PacketFilter::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PacketFilter")
@@ -42,7 +42,7 @@ PacketFilter::PacketFilter ()
   NS_LOG_FUNCTION (this);
 }
 
-PacketFilter::~PacketFilter()
+PacketFilter::~PacketFilter ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -53,10 +53,10 @@ PacketFilter::Classify (Ptr<QueueDiscItem> item) const
   NS_LOG_FUNCTION (this << item);
 
   if (!CheckProtocol (item))
-  {
-    NS_LOG_LOGIC ("Unable to classify packets of this protocol");
-    return PF_NO_MATCH;
-  }
+    {
+      NS_LOG_LOGIC ("Unable to classify packets of this protocol");
+      return PF_NO_MATCH;
+    }
 
   return DoClassify (item);
 }

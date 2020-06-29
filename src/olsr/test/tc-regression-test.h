@@ -79,6 +79,7 @@ class TcRegressionTest : public TestCase
 public:
   TcRegressionTest ();
   ~TcRegressionTest ();
+
 private:
   /// Total simulation time
   const Time m_time;

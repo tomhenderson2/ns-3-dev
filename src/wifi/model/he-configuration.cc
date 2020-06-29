@@ -57,8 +57,8 @@ HeConfiguration::GetTypeId (void)
                    MakeUintegerAccessor (&HeConfiguration::GetMpduBufferSize,
                                          &HeConfiguration::SetMpduBufferSize),
                    MakeUintegerChecker<uint16_t> (64, 256))
-    ;
-    return tid;
+  ;
+  return tid;
 }
 
 void

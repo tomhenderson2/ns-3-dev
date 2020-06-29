@@ -47,14 +47,12 @@ public:
 
 };
 
-Ipv4L3ProtocolTestCase::Ipv4L3ProtocolTestCase () :
-  TestCase ("Verify the IPv4 layer 3 protocol")
-{
-}
+Ipv4L3ProtocolTestCase::Ipv4L3ProtocolTestCase ()
+  : TestCase ("Verify the IPv4 layer 3 protocol")
+{}
 
 Ipv4L3ProtocolTestCase::~Ipv4L3ProtocolTestCase ()
-{
-}
+{}
 void
 Ipv4L3ProtocolTestCase::DoRun (void)
 {
@@ -95,14 +93,14 @@ Ipv4L3ProtocolTestCase::DoRun (void)
                          "Wrong Interface Address Removed??");
   num = interface->GetNAddresses ();
   NS_TEST_ASSERT_MSG_EQ (num, 2, "Should find 2 addresses??");
-  
+
   /* Remove a non-existent Address */
   output = interface->RemoveAddress (Ipv4Address ("253.123.9.81"));
   NS_TEST_ASSERT_MSG_EQ (Ipv4InterfaceAddress (), output,
                          "Removed non-existent address??");
   num = interface->GetNAddresses ();
   NS_TEST_ASSERT_MSG_EQ (num, 2, "Should find 2 addresses??");
-  
+
   /* Remove a Loopback Address */
   output = interface->RemoveAddress (Ipv4Address::GetLoopback ());
   NS_TEST_ASSERT_MSG_EQ (Ipv4InterfaceAddress (), output,
@@ -112,7 +110,7 @@ Ipv4L3ProtocolTestCase::DoRun (void)
 
   /* Test Ipv4Address::RemoveAddress(i, address) */
   bool result = ipv4->RemoveAddress (index, Ipv4Address
-("192.168.0.2"));
+                                       ("192.168.0.2"));
   NS_TEST_ASSERT_MSG_EQ (true, result, "Unable to remove Address??");
   num = interface->GetNAddresses ();
   NS_TEST_ASSERT_MSG_EQ (num, 1, "Should find 1 addresses??");
@@ -134,7 +132,7 @@ Ipv4L3ProtocolTestCase::DoRun (void)
   Simulator::Destroy ();
 }
 
-  
+
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -144,8 +142,8 @@ Ipv4L3ProtocolTestCase::DoRun (void)
 class IPv4L3ProtocolTestSuite : public TestSuite
 {
 public:
-  IPv4L3ProtocolTestSuite () :
-    TestSuite ("ipv4-protocol", UNIT)
+  IPv4L3ProtocolTestSuite ()
+    : TestSuite ("ipv4-protocol", UNIT)
   {
     AddTestCase (new Ipv4L3ProtocolTestCase (), TestCase::QUICK);
   }

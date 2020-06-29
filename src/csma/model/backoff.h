@@ -34,17 +34,18 @@ namespace ns3 {
  * when many net devices can write to the same channel
  */
 
-class Backoff {
+class Backoff
+{
 public:
   /**
    * Minimum number of backoff slots (when multiplied by m_slotTime, determines minimum backoff time)
    */
-  uint32_t m_minSlots; 
+  uint32_t m_minSlots;
 
   /**
    * Maximum number of backoff slots (when multiplied by m_slotTime, determines maximum backoff time)
    */
-  uint32_t m_maxSlots; 
+  uint32_t m_maxSlots;
 
   /**
    * Caps the exponential function when the number of retries reaches m_ceiling.
@@ -95,14 +96,14 @@ public:
    */
   void IncrNumRetries (void);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 private:

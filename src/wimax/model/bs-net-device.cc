@@ -57,7 +57,7 @@ TypeId BaseStationNetDevice::GetTypeId (void)
 
     .SetParent<WimaxNetDevice> ()
 
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
 
     .AddConstructor<BaseStationNetDevice> ()
 
@@ -254,8 +254,7 @@ BaseStationNetDevice::BaseStationNetDevice (Ptr<Node> node,
 }
 
 BaseStationNetDevice::~BaseStationNetDevice (void)
-{
-}
+{}
 
 void
 BaseStationNetDevice::DoDispose (void)
@@ -532,16 +531,15 @@ BaseStationNetDevice::Start (void)
 
 void
 BaseStationNetDevice::Stop (void)
-{
-}
+{}
 
 void
 BaseStationNetDevice::StartFrame (void)
 {
   //setting DL/UL subframe allocation for this frame
   uint32_t symbolsPerFrame = GetPhy ()->GetSymbolsPerFrame ();
-  SetNrDlSymbols ((symbolsPerFrame / 2) - static_cast<uint32_t> (std::ceil (GetTtg ()*m_psDuration.GetSeconds ()/m_symbolDuration.GetSeconds ())));
-  SetNrUlSymbols ((symbolsPerFrame / 2) - static_cast<uint32_t> (std::ceil (GetRtg ()*m_psDuration.GetSeconds ()/m_symbolDuration.GetSeconds ())));
+  SetNrDlSymbols ((symbolsPerFrame / 2) - static_cast<uint32_t> (std::ceil (GetTtg () * m_psDuration.GetSeconds () / m_symbolDuration.GetSeconds ())));
+  SetNrUlSymbols ((symbolsPerFrame / 2) - static_cast<uint32_t> (std::ceil (GetRtg () * m_psDuration.GetSeconds () / m_symbolDuration.GetSeconds ())));
 
   m_frameStartTime = Simulator::Now ();
 
@@ -725,17 +723,17 @@ BaseStationNetDevice::DoReceive (Ptr<Packet> packet)
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-            case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
-              {
-                packet->RemoveHeader (rngReq);
-                m_linkManager->ProcessRangingRequest (cid, rngReq);
+              case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
+                {
+                  packet->RemoveHeader (rngReq);
+                  m_linkManager->ProcessRangingRequest (cid, rngReq);
+                  break;
+                }
+              case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
+                // from other base station, ignore
                 break;
-              }
-            case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
-              // from other base station, ignore
-              break;
-            default:
-              NS_FATAL_ERROR ("Invalid message type");
+              default:
+                NS_FATAL_ERROR ("Invalid message type");
             }
         }
       else if (m_cidFactory->IsBasic (cid)) // basic management connection
@@ -745,17 +743,17 @@ BaseStationNetDevice::DoReceive (Ptr<Packet> packet)
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-            case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
-              {
-                packet->RemoveHeader (rngReq);
-                m_linkManager->ProcessRangingRequest (cid, rngReq);
+              case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
+                {
+                  packet->RemoveHeader (rngReq);
+                  m_linkManager->ProcessRangingRequest (cid, rngReq);
+                  break;
+                }
+              case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
+                // from other base station, ignore
                 break;
-              }
-            case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
-              // from other base station, ignore
-              break;
-            default:
-              NS_FATAL_ERROR ("Invalid message type");
+              default:
+                NS_FATAL_ERROR ("Invalid message type");
             }
         }
       else if (m_cidFactory->IsPrimary (cid)) // primary management connection
@@ -765,34 +763,34 @@ BaseStationNetDevice::DoReceive (Ptr<Packet> packet)
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-            case ManagementMessageType::MESSAGE_TYPE_REG_REQ:
-              // not yet implemented
-              break;
-            case ManagementMessageType::MESSAGE_TYPE_REG_RSP:
-              // from other base station, ignore
-              break;
-            case ManagementMessageType::MESSAGE_TYPE_DSA_REQ:
-              {
-                DsaReq dsaReq;
-                packet->RemoveHeader (dsaReq);
-                GetServiceFlowManager ()->AllocateServiceFlows (dsaReq, cid);
+              case ManagementMessageType::MESSAGE_TYPE_REG_REQ:
+                // not yet implemented
                 break;
-              }
-            case ManagementMessageType::MESSAGE_TYPE_DSA_RSP:
+              case ManagementMessageType::MESSAGE_TYPE_REG_RSP:
+                // from other base station, ignore
+                break;
+              case ManagementMessageType::MESSAGE_TYPE_DSA_REQ:
+                {
+                  DsaReq dsaReq;
+                  packet->RemoveHeader (dsaReq);
+                  GetServiceFlowManager ()->AllocateServiceFlows (dsaReq, cid);
+                  break;
+                }
+              case ManagementMessageType::MESSAGE_TYPE_DSA_RSP:
 
-              /*from other base station, as DSA initiated
-               from BS is not supported, ignore*/
-              break;
-            case ManagementMessageType::MESSAGE_TYPE_DSA_ACK:
-              {
-                Simulator::Cancel (GetServiceFlowManager ()->GetDsaAckTimeoutEvent ());
-                DsaAck dsaAck;
-                packet->RemoveHeader (dsaAck);
-                GetServiceFlowManager ()->ProcessDsaAck (dsaAck, cid);
+                /*from other base station, as DSA initiated
+                 from BS is not supported, ignore*/
                 break;
-              }
-            default:
-              NS_FATAL_ERROR ("Invalid message type");
+              case ManagementMessageType::MESSAGE_TYPE_DSA_ACK:
+                {
+                  Simulator::Cancel (GetServiceFlowManager ()->GetDsaAckTimeoutEvent ());
+                  DsaAck dsaAck;
+                  packet->RemoveHeader (dsaAck);
+                  GetServiceFlowManager ()->ProcessDsaAck (dsaAck, cid);
+                  break;
+                }
+              default:
+                NS_FATAL_ERROR ("Invalid message type");
             }
         }
       else if (cid.IsBroadcast ()) // broadcast connection

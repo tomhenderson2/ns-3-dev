@@ -38,7 +38,8 @@
  * one of the nsc_errno numbers below, etc.
  *
  */
-enum nsc_errno {
+enum nsc_errno
+{
   NSC_EUNKNOWN = -1,
   NSC_EADDRINUSE = -10,
   NSC_EADDRNOTAVAIL = -11,

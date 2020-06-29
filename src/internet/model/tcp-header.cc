@@ -44,12 +44,10 @@ TcpHeader::TcpHeader ()
     m_calcChecksum (false),
     m_goodChecksum (true),
     m_optionsLen (0)
-{
-}
+{}
 
 TcpHeader::~TcpHeader ()
-{
-}
+{}
 
 std::string
 TcpHeader::FlagsToString (uint8_t flags, const std::string& delimiter)
@@ -492,7 +490,7 @@ TcpHeader::GetOptionList () const
 }
 
 Ptr<const TcpOption>
-TcpHeader::GetOption(uint8_t kind) const
+TcpHeader::GetOption (uint8_t kind) const
 {
   TcpOptionList::const_iterator i;
 
@@ -527,14 +525,14 @@ bool
 operator== (const TcpHeader &lhs, const TcpHeader &rhs)
 {
   return (
-    lhs.m_sourcePort      == rhs.m_sourcePort
-    && lhs.m_destinationPort == rhs.m_destinationPort
-    && lhs.m_sequenceNumber  == rhs.m_sequenceNumber
-    && lhs.m_ackNumber       == rhs.m_ackNumber
-    && lhs.m_flags           == rhs.m_flags
-    && lhs.m_windowSize      == rhs.m_windowSize
-    && lhs.m_urgentPointer   == rhs.m_urgentPointer
-    );
+           lhs.m_sourcePort      == rhs.m_sourcePort
+           && lhs.m_destinationPort == rhs.m_destinationPort
+           && lhs.m_sequenceNumber  == rhs.m_sequenceNumber
+           && lhs.m_ackNumber       == rhs.m_ackNumber
+           && lhs.m_flags           == rhs.m_flags
+           && lhs.m_windowSize      == rhs.m_windowSize
+           && lhs.m_urgentPointer   == rhs.m_urgentPointer
+           );
 }
 
 std::ostream&

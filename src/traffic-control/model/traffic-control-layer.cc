@@ -168,7 +168,7 @@ TrafficControlLayer::ScanDevices (void)
                   else if (ndi->second.m_rootQueueDisc->GetWakeMode () == QueueDisc::WAKE_CHILD)
                     {
                       NS_ABORT_MSG_IF (ndi->second.m_rootQueueDisc->GetNQueueDiscClasses () != ndqi->GetNTxQueues (),
-                                      "The number of child queue discs does not match the number of netdevice queues");
+                                       "The number of child queue discs does not match the number of netdevice queues");
 
                       qd = ndi->second.m_rootQueueDisc->GetQueueDiscClass (i)->GetQueueDisc ();
                     }
@@ -192,7 +192,8 @@ TrafficControlLayer::ScanDevices (void)
             {
               q->SetNetDeviceQueueInterface (ndqi);
               q->SetSendCallback ([dev] (Ptr<QueueDiscItem> item)
-                                  { dev->Send (item->GetPacket (), item->GetAddress (), item->GetProtocol ()); });
+                                  { dev->Send (item->GetPacket (), item->GetAddress (), item->GetProtocol ());
+                                  });
             }
         }
     }
@@ -335,7 +336,7 @@ TrafficControlLayer::Receive (Ptr<NetDevice> device, Ptr<const Packet> p,
     }
 
   NS_ABORT_MSG_IF (!found, "Handler for protocol " << p << " and device " << device <<
-                           " not found. It isn't forwarded up; it dies here.");
+                   " not found. It isn't forwarded up; it dies here.");
 }
 
 void

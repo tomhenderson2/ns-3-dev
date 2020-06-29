@@ -19,7 +19,7 @@
  *      NS-2 AODV model developed by the CMU/MONARCH group and optimized and
  *      tuned by Samir Das and Mahesh Marina, University of Cincinnati;
  *
- *      AODV-UU implementation by Erik Nordström of Uppsala University
+ *      AODV-UU implementation by Erik Nordstrm of Uppsala University
  *      http://core.it.uu.se/core/index.php/AODV-UU
  *
  * Authors: Elena Buchatskaia <borovkovaes@iitp.ru>
@@ -68,8 +68,7 @@ public:
    */
   DeferredRouteOutputTag (int32_t o = -1) : Tag (),
                                             m_oif (o)
-  {
-  }
+  {}
 
   /**
    * \brief Get the type ID.
@@ -313,8 +312,7 @@ RoutingProtocol::SetMaxQueueTime (Time t)
 }
 
 RoutingProtocol::~RoutingProtocol ()
-{
-}
+{}
 
 void
 RoutingProtocol::DoDispose ()
@@ -1143,26 +1141,26 @@ RoutingProtocol::RecvAodv (Ptr<Socket> socket)
     }
   switch (tHeader.Get ())
     {
-    case AODVTYPE_RREQ:
-      {
-        RecvRequest (packet, receiver, sender);
-        break;
-      }
-    case AODVTYPE_RREP:
-      {
-        RecvReply (packet, receiver, sender);
-        break;
-      }
-    case AODVTYPE_RERR:
-      {
-        RecvError (packet, sender);
-        break;
-      }
-    case AODVTYPE_RREP_ACK:
-      {
-        RecvReplyAck (sender);
-        break;
-      }
+      case AODVTYPE_RREQ:
+        {
+          RecvRequest (packet, receiver, sender);
+          break;
+        }
+      case AODVTYPE_RREP:
+        {
+          RecvReply (packet, receiver, sender);
+          break;
+        }
+      case AODVTYPE_RERR:
+        {
+          RecvError (packet, sender);
+          break;
+        }
+      case AODVTYPE_RREP_ACK:
+        {
+          RecvReplyAck (sender);
+          break;
+        }
     }
 }
 

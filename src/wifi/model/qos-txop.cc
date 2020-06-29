@@ -257,13 +257,13 @@ QosTxop::PeekNextFrame (uint8_t tid, Mac48Address recipient)
 
   // lambda to peek the next frame
   auto peek = [this, &tid, &recipient, &it] (Ptr<WifiMacQueue> queue)
-    {
-      if (tid == 8 && recipient.IsBroadcast ())  // undefined TID and recipient
-        {
-          return queue->PeekFirstAvailable (m_qosBlockedDestinations, it);
-        }
-      return queue->PeekByTidAndAddress (tid, recipient, it);
-    };
+  {
+    if (tid == 8 && recipient.IsBroadcast ())    // undefined TID and recipient
+      {
+        return queue->PeekFirstAvailable (m_qosBlockedDestinations, it);
+      }
+    return queue->PeekByTidAndAddress (tid, recipient, it);
+  }
 
   // check if there is a packet in the BlockAckManager retransmit queue
   it = peek (m_baManager->GetRetransmitQueue ());
@@ -323,8 +323,8 @@ QosTxop::DequeuePeekedFrame (Ptr<const WifiMacQueueItem> peekedItem, WifiTxVecto
 
   // do not dequeue the frame if it is a QoS data frame that does not meet the
   // max A-MPDU size limit (if applicable) or the duration limit (if applicable)
-  if (peekedItem->GetHeader ().IsQosData () &&
-      !m_low->IsWithinSizeAndTimeLimits (peekedItem, txVector, ampduSize, ppduDurationLimit))
+  if (peekedItem->GetHeader ().IsQosData ()
+      && !m_low->IsWithinSizeAndTimeLimits (peekedItem, txVector, ampduSize, ppduDurationLimit))
     {
       return 0;
     }
@@ -570,9 +570,9 @@ QosTxop::NotifyAccessGranted (void)
                   ppduDurationLimit = GetTxopRemaining () - m_low->CalculateOverheadTxTime (peekedItem, params);
                 }
 
-                // dequeue the peeked item if it fits within the TXOP duration, if any
-                item = DequeuePeekedFrame (peekedItem, m_low->GetDataTxVector (peekedItem),
-                                          !NeedFragmentation (), 0, ppduDurationLimit);
+              // dequeue the peeked item if it fits within the TXOP duration, if any
+              item = DequeuePeekedFrame (peekedItem, m_low->GetDataTxVector (peekedItem),
+                                         !NeedFragmentation (), 0, ppduDurationLimit);
             }
 
           if (item == 0)
@@ -709,7 +709,7 @@ void QosTxop::NotifyInternalCollision (void)
 }
 
 void
-QosTxop::NotifyMissedCts (std::list<Ptr<WifiMacQueueItem>> mpduList)
+QosTxop::NotifyMissedCts (std::list<Ptr<WifiMacQueueItem> > mpduList)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_DEBUG ("missed cts");
@@ -738,10 +738,10 @@ QosTxop::NotifyMissedCts (std::list<Ptr<WifiMacQueueItem>> mpduList)
       // if a BA agreement is established, store the MPDUs in the block ack manager
       // retransmission queue. Otherwise, this QosTxop will handle the retransmission
       // of the (single) frame
-      if (mpduList.size () > 1 ||
-          (mpduList.front ()->GetHeader ().IsQosData ()
-           && GetBaAgreementEstablished (mpduList.front ()->GetHeader ().GetAddr1 (),
-                                         mpduList.front ()->GetHeader ().GetQosTid ())))
+      if (mpduList.size () > 1
+          || (mpduList.front ()->GetHeader ().IsQosData ()
+              && GetBaAgreementEstablished (mpduList.front ()->GetHeader ().GetAddr1 (),
+                                            mpduList.front ()->GetHeader ().GetQosTid ())))
         {
           for (auto it = mpduList.rbegin (); it != mpduList.rend (); it++)
             {

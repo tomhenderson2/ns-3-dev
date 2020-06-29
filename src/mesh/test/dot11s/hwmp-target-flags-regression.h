@@ -70,7 +70,7 @@ class HwmpDoRfRegressionTest : public TestCase
 {
 public:
   HwmpDoRfRegressionTest ();
-  virtual ~HwmpDoRfRegressionTest();
+  virtual ~HwmpDoRfRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function

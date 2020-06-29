@@ -34,7 +34,7 @@
 #include "ns3/ipv6-extension-header.h"
 
 
-namespace ns3 
+namespace ns3
 {
 
 NS_LOG_COMPONENT_DEFINE ("Ping6Application");
@@ -44,34 +44,34 @@ NS_OBJECT_ENSURE_REGISTERED (Ping6);
 TypeId Ping6::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ping6")
-    .SetParent<Application>()
-    .SetGroupName("Internet-Apps")
-    .AddConstructor<Ping6>()
-    .AddAttribute ("MaxPackets", 
+    .SetParent<Application> ()
+    .SetGroupName ("Internet-Apps")
+    .AddConstructor<Ping6> ()
+    .AddAttribute ("MaxPackets",
                    "The maximum number of packets the application will send",
                    UintegerValue (100),
                    MakeUintegerAccessor (&Ping6::m_count),
-                   MakeUintegerChecker<uint32_t>())
-    .AddAttribute ("Interval", 
+                   MakeUintegerChecker<uint32_t> ())
+    .AddAttribute ("Interval",
                    "The time to wait between packets",
                    TimeValue (Seconds (1.0)),
                    MakeTimeAccessor (&Ping6::m_interval),
                    MakeTimeChecker ())
-    .AddAttribute ("RemoteIpv6", 
+    .AddAttribute ("RemoteIpv6",
                    "The Ipv6Address of the outbound packets",
                    Ipv6AddressValue (),
                    MakeIpv6AddressAccessor (&Ping6::m_peerAddress),
                    MakeIpv6AddressChecker ())
-    .AddAttribute ("LocalIpv6", 
+    .AddAttribute ("LocalIpv6",
                    "Local Ipv6Address of the sender",
                    Ipv6AddressValue (),
                    MakeIpv6AddressAccessor (&Ping6::m_localAddress),
                    MakeIpv6AddressChecker ())
-    .AddAttribute ("PacketSize", 
+    .AddAttribute ("PacketSize",
                    "Size of packets generated",
                    UintegerValue (100),
                    MakeUintegerAccessor (&Ping6::m_size),
-                   MakeUintegerChecker<uint32_t>())
+                   MakeUintegerChecker<uint32_t> ())
   ;
   return tid;
 }
@@ -116,7 +116,7 @@ void Ping6::StartApplication ()
   ScheduleTransmit (Seconds (0.));
 }
 
-void Ping6::SetLocal (Ipv6Address ipv6) 
+void Ping6::SetLocal (Ipv6Address ipv6)
 {
   NS_LOG_FUNCTION (this << ipv6);
   m_localAddress = ipv6;
@@ -134,7 +134,7 @@ void Ping6::StopApplication ()
 
   if (m_socket)
     {
-      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> >());
+      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
     }
 
   Simulator::Cancel (m_sendEvent);
@@ -167,7 +167,7 @@ void Ping6::Send ()
   if (m_ifIndex > 0)
     {
       /* hack to have ifIndex in Ipv6RawSocketImpl
-       * maybe add a SetIfIndex in Ipv6RawSocketImpl directly 
+       * maybe add a SetIfIndex in Ipv6RawSocketImpl directly
        */
       for (uint32_t i = 0; i < GetNode ()->GetObject<Ipv6> ()->GetNAddresses (m_ifIndex); i++)
         {
@@ -180,21 +180,21 @@ void Ping6::Send ()
               break;
             }
         }
-     }
+    }
   else
     {
       src = m_localAddress;
     }
 
   uint32_t size = m_size;
-  if (m_size<4)
+  if (m_size < 4)
     {
       NS_LOG_WARN ("ICMPv6 echo request payload size must be >= 4");
       size = 4;
     }
 
   uint8_t* data = new uint8_t[size];
-  memset(data, 0, size);
+  memset (data, 0, size);
   data[0] = 0xDE;
   data[1] = 0xAD;
   data[2] = 0xBE;
@@ -207,7 +207,7 @@ void Ping6::Send ()
   req.SetSeq (m_seq);
   m_seq++;
 
-  /* we do not calculate pseudo header checksum here, because we are not sure about 
+  /* we do not calculate pseudo header checksum here, because we are not sure about
    * source IPv6 address. Checksum is calculated in Ipv6RawSocketImpl.
    */
 
@@ -243,7 +243,7 @@ void Ping6::HandleRead (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
 
-  Ptr<Packet> packet=0;
+  Ptr<Packet> packet = 0;
   Address from;
   while ((packet = socket->RecvFrom (from)))
     {
@@ -262,27 +262,27 @@ void Ping6::HandleRead (Ptr<Socket> socket)
 
           switch (type)
             {
-            case Icmpv6Header::ICMPV6_ECHO_REPLY:
-              packet->RemoveHeader (reply);
+              case Icmpv6Header::ICMPV6_ECHO_REPLY:
+                packet->RemoveHeader (reply);
 
-              NS_LOG_INFO ("Received Echo Reply size  = " << std::dec << packet->GetSize () <<
-                           " bytes from " << address.GetIpv6 () <<
-                           " id =  " << (uint16_t)reply.GetId () <<
-                           " seq = " << (uint16_t)reply.GetSeq () <<
-                           " Hop Count = " << (uint16_t) (64 - hdr.GetHopLimit ()));
-              break;
-            case Icmpv6Header::ICMPV6_ERROR_DESTINATION_UNREACHABLE:
-              packet->RemoveHeader (destUnreach);
+                NS_LOG_INFO ("Received Echo Reply size  = " << std::dec << packet->GetSize () <<
+                             " bytes from " << address.GetIpv6 () <<
+                             " id =  " << (uint16_t)reply.GetId () <<
+                             " seq = " << (uint16_t)reply.GetSeq () <<
+                             " Hop Count = " << (uint16_t) (64 - hdr.GetHopLimit ()));
+                break;
+              case Icmpv6Header::ICMPV6_ERROR_DESTINATION_UNREACHABLE:
+                packet->RemoveHeader (destUnreach);
 
-              NS_LOG_INFO ("Received Destination Unreachable from " << address.GetIpv6 ());
-              break;
-            case Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED:
-              packet->RemoveHeader (timeExceeded);
+                NS_LOG_INFO ("Received Destination Unreachable from " << address.GetIpv6 ());
+                break;
+              case Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED:
+                packet->RemoveHeader (timeExceeded);
 
-              NS_LOG_INFO ("Received Time Exceeded from " << address.GetIpv6 ());
-              break;
-            default:
-              break;
+                NS_LOG_INFO ("Received Time Exceeded from " << address.GetIpv6 ());
+                break;
+              default:
+                break;
             }
         }
     }

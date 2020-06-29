@@ -48,8 +48,7 @@ private:
 
 TcpRxBufferTestCase::TcpRxBufferTestCase ()
   : TestCase ("TcpRxBuffer Test")
-{
-}
+{}
 
 void
 TcpRxBufferTestCase::DoRun ()
@@ -340,8 +339,7 @@ TcpRxBufferTestCase::TestUpdateSACKList ()
 
 void
 TcpRxBufferTestCase::DoTeardown ()
-{
-}
+{}
 
 
 /**

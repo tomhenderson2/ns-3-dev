@@ -55,7 +55,8 @@ public:
   ~PeerLink ();
   void DoDispose ();
   /// Peer Link state:
-  enum  PeerState {
+  enum  PeerState
+  {
     IDLE,
     OPN_SNT,
     CNF_RCVD,
@@ -69,7 +70,7 @@ public:
   static const char* const PeerStateNames[6];
   /**
    * Process beacon received from peer
-   * 
+   *
    * \param lastBeacon the last beacon
    * \param BeaconInterval the beacon interval
    */
@@ -78,7 +79,7 @@ public:
    * \brief Method used to detect peer link changes
    *
    * \param cb is a callback, which notifies, that on interface (uint32_t), peer link
-   * with address (Mac48Address) was opened (bool is true) or closed (bool is false) 
+   * with address (Mac48Address) was opened (bool is true) or closed (bool is false)
    */
   void  SetLinkStatusCallback (Callback<void, uint32_t, Mac48Address, bool> cb);
   /**
@@ -129,6 +130,7 @@ public:
    * \param os the output stream
    */
   void Report (std::ostream & os) const;
+
 private:
   /// Peer link events, see 802.11s draft 11B.3.3.2
   enum  PeerEvent
@@ -264,6 +266,7 @@ private:
   //\}
   /// Several successive beacons were lost, close link
   void BeaconLoss ();
+
 private:
 
   /**

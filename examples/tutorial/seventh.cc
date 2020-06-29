@@ -99,8 +99,7 @@ MyApp::MyApp ()
     m_sendEvent (),
     m_running (false),
     m_packetsSent (0)
-{
-}
+{}
 
 MyApp::~MyApp ()
 {
@@ -114,7 +113,7 @@ TypeId MyApp::GetTypeId (void)
     .SetParent<Application> ()
     .SetGroupName ("Tutorial")
     .AddConstructor<MyApp> ()
-    ;
+  ;
   return tid;
 }
 

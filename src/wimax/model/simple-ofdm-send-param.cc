@@ -71,9 +71,7 @@ simpleOfdmSendParam::simpleOfdmSendParam (uint32_t burstSize,
 }
 
 simpleOfdmSendParam::~simpleOfdmSendParam (void)
-{
-
-}
+{}
 
 void
 simpleOfdmSendParam::SetFecBlock (const bvec &fecBlock)

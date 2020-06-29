@@ -41,6 +41,7 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   /// Config store output stream
   std::ofstream *m_os;
@@ -60,13 +61,14 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   /**
    * Strip out attribute value
    * \param value the input string
    * \returns the updated string
    */
-  std::string Strip (std::string value); 
+  std::string Strip (std::string value);
   /// Config store input stream
   std::ifstream *m_is;
 };

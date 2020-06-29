@@ -72,7 +72,7 @@ public:
    */
   NS_DEPRECATED
   static void MakeConsistent (Ptr<MobilityModel> mm);
-  
+
 };
 
 

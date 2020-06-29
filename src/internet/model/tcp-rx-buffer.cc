@@ -51,13 +51,15 @@ TcpRxBuffer::GetTypeId (void)
  * initialized below is insignificant.
  */
 TcpRxBuffer::TcpRxBuffer (uint32_t n)
-  : m_nextRxSeq (n), m_gotFin (false), m_size (0), m_maxBuffer (32768), m_availBytes (0)
-{
-}
+  : m_nextRxSeq (n),
+    m_gotFin (false),
+    m_size (0),
+    m_maxBuffer (32768),
+    m_availBytes (0)
+{}
 
 TcpRxBuffer::~TcpRxBuffer ()
-{
-}
+{}
 
 SequenceNumber32
 TcpRxBuffer::NextRxSequence (void) const
@@ -127,7 +129,10 @@ TcpRxBuffer::SetFinSequence (const SequenceNumber32& s)
 
   m_gotFin = true;
   m_finSeq = s;
-  if (m_nextRxSeq == m_finSeq) ++m_nextRxSeq;
+  if (m_nextRxSeq == m_finSeq)
+    {
+      ++m_nextRxSeq;
+    }
 }
 
 bool
@@ -148,12 +153,21 @@ TcpRxBuffer::Add (Ptr<Packet> p, TcpHeader const& tcph)
                            << ", when NextRxSeq=" << m_nextRxSeq << ", buffsize=" << m_size);
 
   // Trim packet to fit Rx window specification
-  if (headSeq < m_nextRxSeq) headSeq = m_nextRxSeq;
+  if (headSeq < m_nextRxSeq)
+    {
+      headSeq = m_nextRxSeq;
+    }
   if (m_data.size ())
     {
       SequenceNumber32 maxSeq = m_data.begin ()->first + SequenceNumber32 (m_maxBuffer);
-      if (maxSeq < tailSeq) tailSeq = maxSeq;
-      if (tailSeq < headSeq) headSeq = tailSeq;
+      if (maxSeq < tailSeq)
+        {
+          tailSeq = maxSeq;
+        }
+      if (tailSeq < headSeq)
+        {
+          headSeq = tailSeq;
+        }
     }
   // Remove overlapped bytes from packet
   BufIterator i = m_data.begin ();
@@ -214,7 +228,7 @@ TcpRxBuffer::Add (Ptr<Packet> p, TcpHeader const& tcph)
       else if (i->first > m_nextRxSeq)
         {
           break;
-        };
+        }
       m_nextRxSeq = i->first + SequenceNumber32 (i->second->GetSize ());
       m_availBytes += i->second->GetSize ();
       ClearSackList (m_nextRxSeq);
@@ -223,7 +237,7 @@ TcpRxBuffer::Add (Ptr<Packet> p, TcpHeader const& tcph)
   if (m_gotFin && m_nextRxSeq == m_finSeq)
     { // Account for the FIN packet
       ++m_nextRxSeq;
-    };
+    }
   return true;
 }
 
@@ -367,7 +381,10 @@ TcpRxBuffer::Extract (uint32_t maxSize)
 
   uint32_t extractSize = std::min (maxSize, m_availBytes);
   NS_LOG_LOGIC ("Requested to extract " << extractSize << " bytes from TcpRxBuffer of size=" << m_size);
-  if (extractSize == 0) return nullptr;  // No contiguous block to return
+  if (extractSize == 0)
+    {
+      return nullptr;                    // No contiguous block to return
+    }
   NS_ASSERT (m_data.size ()); // At least we have something to extract
   Ptr<Packet> outPkt = Create<Packet> (); // The packet that contains all the data to return
   BufIterator i;

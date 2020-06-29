@@ -256,21 +256,21 @@ EpcMmeApplication::RecvFromS11Socket (Ptr<Socket> socket)
 
   switch (msgType)
     {
-    case GtpcHeader::CreateSessionResponse:
-      DoRecvCreateSessionResponse (header, packet);
-      break;
+      case GtpcHeader::CreateSessionResponse:
+        DoRecvCreateSessionResponse (header, packet);
+        break;
 
-    case GtpcHeader::ModifyBearerResponse:
-      DoRecvModifyBearerResponse (header, packet);
-      break;
+      case GtpcHeader::ModifyBearerResponse:
+        DoRecvModifyBearerResponse (header, packet);
+        break;
 
-    case GtpcHeader::DeleteBearerRequest:
-      DoRecvDeleteBearerRequest (header, packet);
-      break;
+      case GtpcHeader::DeleteBearerRequest:
+        DoRecvDeleteBearerRequest (header, packet);
+        break;
 
-    default:
-      NS_FATAL_ERROR ("GTP-C message not supported");
-      break;
+      default:
+        NS_FATAL_ERROR ("GTP-C message not supported");
+        break;
     }
 }
 

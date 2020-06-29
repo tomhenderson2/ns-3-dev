@@ -30,8 +30,7 @@ Ipv6QueueDiscItem::Ipv6QueueDiscItem (Ptr<Packet> p, const Address& addr,
   : QueueDiscItem (p, addr, protocol),
     m_header (header),
     m_headerAdded (false)
-{
-}
+{}
 
 Ipv6QueueDiscItem::~Ipv6QueueDiscItem ()
 {
@@ -101,10 +100,10 @@ Ipv6QueueDiscItem::GetUint8Value (QueueItem::Uint8Values field, uint8_t& value) 
 
   switch (field)
     {
-    case IP_DSFIELD:
-      value = m_header.GetTrafficClass ();
-      ret = true;
-      break;
+      case IP_DSFIELD:
+        value = m_header.GetTrafficClass ();
+        ret = true;
+        break;
     }
 
   return ret;

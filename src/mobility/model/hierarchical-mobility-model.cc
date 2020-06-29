@@ -24,7 +24,7 @@ namespace ns3 {
 
 NS_OBJECT_ENSURE_REGISTERED (HierarchicalMobilityModel);
 
-TypeId 
+TypeId
 HierarchicalMobilityModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::HierarchicalMobilityModel")
@@ -48,8 +48,7 @@ HierarchicalMobilityModel::GetTypeId (void)
 HierarchicalMobilityModel::HierarchicalMobilityModel ()
   : m_child (0),
     m_parent (0)
-{
-}
+{}
 
 void
 HierarchicalMobilityModel::SetChild (Ptr<MobilityModel> model)
@@ -72,7 +71,7 @@ HierarchicalMobilityModel::SetChild (Ptr<MobilityModel> model)
     }
 }
 
-void 
+void
 HierarchicalMobilityModel::SetParent (Ptr<MobilityModel> model)
 {
   Vector pos;
@@ -97,13 +96,13 @@ HierarchicalMobilityModel::SetParent (Ptr<MobilityModel> model)
 }
 
 
-Ptr<MobilityModel> 
+Ptr<MobilityModel>
 HierarchicalMobilityModel::GetChild (void) const
 {
   return m_child;
 }
 
-Ptr<MobilityModel> 
+Ptr<MobilityModel>
 HierarchicalMobilityModel::GetParent (void) const
 {
   return m_parent;
@@ -122,7 +121,7 @@ HierarchicalMobilityModel::DoGetPosition (void) const
                  parentPosition.y + childPosition.y,
                  parentPosition.z + childPosition.z);
 }
-void 
+void
 HierarchicalMobilityModel::DoSetPosition (const Vector &position)
 {
   if (m_child == 0)
@@ -162,13 +161,13 @@ HierarchicalMobilityModel::DoGetVelocity (void) const
     }
 }
 
-void 
+void
 HierarchicalMobilityModel::ParentChanged (Ptr<const MobilityModel> model)
 {
   MobilityModel::NotifyCourseChange ();
 }
 
-void 
+void
 HierarchicalMobilityModel::ChildChanged (Ptr<const MobilityModel> model)
 {
   MobilityModel::NotifyCourseChange ();

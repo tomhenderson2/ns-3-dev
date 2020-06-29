@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright © 2011 Marcos Talau
+ * Copyright  2011 Marcos Talau
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -95,20 +95,20 @@ public:
    * \brief Destructor
    *
    * Destructor
-   */ 
+   */
   virtual ~RedQueueDisc ();
 
   /**
    * \brief Used in Feng's Adaptive RED
    */
   enum FengStatus
-    {
-      Above,        //!< When m_qAvg > m_maxTh
-      Between,      //!< When m_maxTh < m_qAvg < m_minTh
-      Below,        //!< When m_qAvg < m_minTh
-    };
+  {
+    Above,          //!< When m_qAvg > m_maxTh
+    Between,        //!< When m_maxTh < m_qAvg < m_minTh
+    Below,          //!< When m_qAvg < m_minTh
+  };
 
-  /** 
+  /**
    * \brief Drop types
    */
   enum
@@ -118,61 +118,61 @@ public:
     DTYPE_UNFORCED,    //!< An "unforced" (random) drop
   };
 
-   /**
-    * \brief Set the alpha value to adapt m_curMaxP.
-    *
-    * \param alpha The value of alpha to adapt m_curMaxP.
-    */
-   void SetAredAlpha (double alpha);
+  /**
+   * \brief Set the alpha value to adapt m_curMaxP.
+   *
+   * \param alpha The value of alpha to adapt m_curMaxP.
+   */
+  void SetAredAlpha (double alpha);
 
-   /**
-    * \brief Get the alpha value to adapt m_curMaxP.
-    *
-    * \returns The alpha value to adapt m_curMaxP.
-    */
-   double GetAredAlpha (void);
+  /**
+   * \brief Get the alpha value to adapt m_curMaxP.
+   *
+   * \returns The alpha value to adapt m_curMaxP.
+   */
+  double GetAredAlpha (void);
 
-   /**
-    * \brief Set the beta value to adapt m_curMaxP.
-    *
-    * \param beta The value of beta to adapt m_curMaxP.
-    */
-   void SetAredBeta (double beta);
+  /**
+   * \brief Set the beta value to adapt m_curMaxP.
+   *
+   * \param beta The value of beta to adapt m_curMaxP.
+   */
+  void SetAredBeta (double beta);
 
-   /**
-    * \brief Get the beta value to adapt m_curMaxP.
-    *
-    * \returns The beta value to adapt m_curMaxP.
-    */
-   double GetAredBeta (void);
+  /**
+   * \brief Get the beta value to adapt m_curMaxP.
+   *
+   * \returns The beta value to adapt m_curMaxP.
+   */
+  double GetAredBeta (void);
 
-   /**
-    * \brief Set the alpha value to adapt m_curMaxP in Feng's Adaptive RED.
-    *
-    * \param a The value of alpha to adapt m_curMaxP in Feng's Adaptive RED.
-    */
-   void SetFengAdaptiveA (double a);
+  /**
+   * \brief Set the alpha value to adapt m_curMaxP in Feng's Adaptive RED.
+   *
+   * \param a The value of alpha to adapt m_curMaxP in Feng's Adaptive RED.
+   */
+  void SetFengAdaptiveA (double a);
 
-   /**
-    * \brief Get the alpha value to adapt m_curMaxP in Feng's Adaptive RED.
-    *
-    * \returns The alpha value to adapt m_curMaxP in Feng's Adaptive RED.
-    */
-   double GetFengAdaptiveA (void);
+  /**
+   * \brief Get the alpha value to adapt m_curMaxP in Feng's Adaptive RED.
+   *
+   * \returns The alpha value to adapt m_curMaxP in Feng's Adaptive RED.
+   */
+  double GetFengAdaptiveA (void);
 
-   /**
-    * \brief Set the beta value to adapt m_curMaxP in Feng's Adaptive RED.
-    *
-    * \param b The value of beta to adapt m_curMaxP in Feng's Adaptive RED.
-    */
-   void SetFengAdaptiveB (double b);
+  /**
+   * \brief Set the beta value to adapt m_curMaxP in Feng's Adaptive RED.
+   *
+   * \param b The value of beta to adapt m_curMaxP in Feng's Adaptive RED.
+   */
+  void SetFengAdaptiveB (double b);
 
-   /**
-    * \brief Get the beta value to adapt m_curMaxP in Feng's Adaptive RED.
-    *
-    * \returns The beta value to adapt m_curMaxP in Feng's Adaptive RED.
-    */
-   double GetFengAdaptiveB (void);
+  /**
+   * \brief Get the beta value to adapt m_curMaxP in Feng's Adaptive RED.
+   *
+   * \returns The beta value to adapt m_curMaxP in Feng's Adaptive RED.
+   */
+  double GetFengAdaptiveB (void);
 
   /**
    * \brief Set the thresh limits of RED.
@@ -182,14 +182,14 @@ public:
    */
   void SetTh (double minTh, double maxTh);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
   // Reasons for dropping packets
@@ -229,15 +229,15 @@ private:
    * \returns new average queue size
    */
   double Estimator (uint32_t nQueued, uint32_t m, double qAvg, double qW);
-   /**
-    * \brief Update m_curMaxP
-    * \param newAve new average queue length
-    */
+  /**
+   * \brief Update m_curMaxP
+   * \param newAve new average queue length
+   */
   void UpdateMaxP (double newAve);
-   /**
-    * \brief Update m_curMaxP based on Feng's Adaptive RED
-    * \param newAve new average queue length
-    */
+  /**
+   * \brief Update m_curMaxP based on Feng's Adaptive RED
+   * \param newAve new average queue length
+   */
   void UpdateMaxPFeng (double newAve);
   /**
    * \brief Check if a packet needs to be dropped due to probability mark

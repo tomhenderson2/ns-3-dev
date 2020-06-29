@@ -98,8 +98,7 @@ MyApp::MyApp ()
     m_sendEvent (),
     m_running (false),
     m_packetsSent (0)
-{
-}
+{}
 
 MyApp::~MyApp ()
 {
@@ -113,7 +112,7 @@ TypeId MyApp::GetTypeId (void)
     .SetParent<Application> ()
     .SetGroupName ("Tutorial")
     .AddConstructor<MyApp> ()
-    ;
+  ;
   return tid;
 }
 
@@ -194,7 +193,7 @@ main (int argc, char *argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-  
+
   NodeContainer nodes;
   nodes.Create (2);
 

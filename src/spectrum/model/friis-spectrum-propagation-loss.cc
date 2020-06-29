@@ -29,12 +29,10 @@ NS_OBJECT_ENSURE_REGISTERED (FriisSpectrumPropagationLossModel);
 
 
 FriisSpectrumPropagationLossModel::FriisSpectrumPropagationLossModel ()
-{
-}
+{}
 
 FriisSpectrumPropagationLossModel::~FriisSpectrumPropagationLossModel ()
-{
-}
+{}
 
 
 TypeId

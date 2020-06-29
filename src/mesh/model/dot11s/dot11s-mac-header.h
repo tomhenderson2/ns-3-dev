@@ -91,8 +91,8 @@ public:
 
   /**
    * Set mesh TTL subfield corresponding to the remaining number of hops
-   * the MSDU/MMPDU is forwarded. 
-   * 
+   * the MSDU/MMPDU is forwarded.
+   *
    * \param TTL the TTL value to set
    */
   void SetMeshTtl (uint8_t TTL);
@@ -116,6 +116,7 @@ public:
   virtual uint32_t GetSerializedSize () const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_meshFlags; ///< mesh flags
   uint8_t m_meshTtl; ///< mesh TTL

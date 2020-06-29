@@ -77,7 +77,7 @@ private:
    * \param address the address
    * \returns true if successful
    */
-  bool ReceiveVsa (Ptr<const Packet> pkt,const Address & address, uint32_t, uint32_t);
+  bool ReceiveVsa (Ptr<const Packet> pkt,const Address &address, uint32_t, uint32_t);
   /// Create WAVE nodes function
   void CreateWaveNodes (void);
 
@@ -280,7 +280,7 @@ main (int argc, char *argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-  
+
   WaveNetDeviceExample example;
   std::cout << "run WAVE WSMP routing service case:" << std::endl;
   example.SendWsmpExample ();

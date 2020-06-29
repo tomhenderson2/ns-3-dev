@@ -151,13 +151,13 @@ NullMessageMpiInterface::Enable (int* pargc, char*** pargv)
   g_initialized = true;
 }
 
-void 
-NullMessageMpiInterface::InitializeSendReceiveBuffers(void)
+void
+NullMessageMpiInterface::InitializeSendReceiveBuffers (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
   NS_ASSERT (g_enabled);
 
-  g_numNeighbors = RemoteChannelBundleManager::Size();
+  g_numNeighbors = RemoteChannelBundleManager::Size ();
 
   // Post a non-blocking receive for all peers
   g_requests = new MPI_Request[g_numNeighbors];
@@ -165,8 +165,8 @@ NullMessageMpiInterface::InitializeSendReceiveBuffers(void)
   int index = 0;
   for (uint32_t rank = 0; rank < g_size; ++rank)
     {
-      Ptr<RemoteChannelBundle> bundle = RemoteChannelBundleManager::Find(rank);
-      if (bundle) 
+      Ptr<RemoteChannelBundle> bundle = RemoteChannelBundleManager::Find (rank);
+      if (bundle)
         {
           g_pRxBuffers[index] = new char[NULL_MESSAGE_MAX_MPI_MSG_SIZE];
           MPI_Irecv (g_pRxBuffers[index], NULL_MESSAGE_MAX_MPI_MSG_SIZE, MPI_CHAR, rank, 0,
@@ -249,7 +249,7 @@ NullMessageMpiInterface::ReceiveMessagesBlocking ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  ReceiveMessages(true);
+  ReceiveMessages (true);
 }
 
 
@@ -258,7 +258,7 @@ NullMessageMpiInterface::ReceiveMessagesNonBlocking ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  ReceiveMessages(false);
+  ReceiveMessages (false);
 }
 
 
@@ -274,10 +274,11 @@ NullMessageMpiInterface::ReceiveMessages (bool blocking)
   bool stop = false;
 
 
-  if (!g_numNeighbors) {
-    // Not communicating with anyone.
-    return;
-  }
+  if (!g_numNeighbors)
+    {
+      // Not communicating with anyone.
+      return;
+    }
 
   do
     {

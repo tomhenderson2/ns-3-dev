@@ -1,7 +1,7 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
  * Copyright 2007 University of Washington
- * 
+ *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
@@ -39,12 +39,12 @@ NS_LOG_COMPONENT_DEFINE ("PacketSink");
 
 NS_OBJECT_ENSURE_REGISTERED (PacketSink);
 
-TypeId 
+TypeId
 PacketSink::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PacketSink")
     .SetParent<Application> ()
-    .SetGroupName("Applications")
+    .SetGroupName ("Applications")
     .AddConstructor<PacketSink> ()
     .AddAttribute ("Local",
                    "The Address on which to Bind the rx socket.",
@@ -83,7 +83,7 @@ PacketSink::PacketSink ()
   m_totalRx = 0;
 }
 
-PacketSink::~PacketSink()
+PacketSink::~PacketSink ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -160,13 +160,13 @@ void PacketSink::StartApplication ()    // Called at time specified by Start
 void PacketSink::StopApplication ()     // Called at time specified by Stop
 {
   NS_LOG_FUNCTION (this);
-  while(!m_socketList.empty ()) //these are accepted sockets, close them
+  while (!m_socketList.empty ()) //these are accepted sockets, close them
     {
       Ptr<Socket> acceptedSocket = m_socketList.front ();
       m_socketList.pop_front ();
       acceptedSocket->Close ();
     }
-  if (m_socket) 
+  if (m_socket)
     {
       m_socket->Close ();
       m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
@@ -189,20 +189,20 @@ void PacketSink::HandleRead (Ptr<Socket> socket)
       if (InetSocketAddress::IsMatchingType (from))
         {
           NS_LOG_INFO ("At time " << Simulator::Now ().GetSeconds ()
-                       << "s packet sink received "
-                       <<  packet->GetSize () << " bytes from "
-                       << InetSocketAddress::ConvertFrom(from).GetIpv4 ()
-                       << " port " << InetSocketAddress::ConvertFrom (from).GetPort ()
-                       << " total Rx " << m_totalRx << " bytes");
+                                  << "s packet sink received "
+                                  <<  packet->GetSize () << " bytes from "
+                                  << InetSocketAddress::ConvertFrom (from).GetIpv4 ()
+                                  << " port " << InetSocketAddress::ConvertFrom (from).GetPort ()
+                                  << " total Rx " << m_totalRx << " bytes");
         }
       else if (Inet6SocketAddress::IsMatchingType (from))
         {
           NS_LOG_INFO ("At time " << Simulator::Now ().GetSeconds ()
-                       << "s packet sink received "
-                       <<  packet->GetSize () << " bytes from "
-                       << Inet6SocketAddress::ConvertFrom(from).GetIpv6 ()
-                       << " port " << Inet6SocketAddress::ConvertFrom (from).GetPort ()
-                       << " total Rx " << m_totalRx << " bytes");
+                                  << "s packet sink received "
+                                  <<  packet->GetSize () << " bytes from "
+                                  << Inet6SocketAddress::ConvertFrom (from).GetIpv6 ()
+                                  << " port " << Inet6SocketAddress::ConvertFrom (from).GetPort ()
+                                  << " total Rx " << m_totalRx << " bytes");
         }
       socket->GetSockName (localAddress);
       m_rxTrace (packet, from);
@@ -259,7 +259,7 @@ void PacketSink::HandlePeerClose (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
 }
- 
+
 void PacketSink::HandlePeerError (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);

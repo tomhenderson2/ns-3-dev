@@ -17,7 +17,7 @@
  *
  * Author: Marco Miozzo  <marco.miozzo@cttc.es>
  *         Nicola Baldo <nbaldo@cttc.es>
- * 
+ *
  */
 
 #ifndef PROPAGATION_ENVIRONMENT_H
@@ -31,24 +31,24 @@ namespace ns3 {
  * \ingroup propagation
  *
  * The type of propagation environment
- * 
+ *
  */
 enum EnvironmentType
-  {
-    UrbanEnvironment, SubUrbanEnvironment, OpenAreasEnvironment
-  };
+{
+  UrbanEnvironment, SubUrbanEnvironment, OpenAreasEnvironment
+};
 
 
 /**
  * \ingroup propagation
  *
  * The size of the city in which propagation takes place
- * 
+ *
  */
 enum CitySize
-  {
-    SmallCity, MediumCity, LargeCity
-  };
+{
+  SmallCity, MediumCity, LargeCity
+};
 
 
 } // namespace ns3

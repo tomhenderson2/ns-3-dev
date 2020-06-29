@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2017 Kungliga Tekniska Högskolan
+ * Copyright (c) 2017 Kungliga Tekniska Hgskolan
  *               2017 Universita' degli Studi di Napoli Federico II
  *
  * This program is free software; you can redistribute it and/or modify
@@ -42,7 +42,8 @@ using namespace ns3;
  *
  * \brief Tbf Queue Disc Test Item
  */
-class TbfQueueDiscTestItem : public QueueDiscItem {
+class TbfQueueDiscTestItem : public QueueDiscItem
+{
 public:
   /**
    * Constructor
@@ -72,17 +73,14 @@ private:
 
 TbfQueueDiscTestItem::TbfQueueDiscTestItem (Ptr<Packet> p, const Address & addr)
   : QueueDiscItem (p, addr, 0)
-{
-}
+{}
 
 TbfQueueDiscTestItem::~TbfQueueDiscTestItem ()
-{
-}
+{}
 
 void
 TbfQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 TbfQueueDiscTestItem::Mark (void)
@@ -101,6 +99,7 @@ class TbfQueueDiscTestCase : public TestCase
 public:
   TbfQueueDiscTestCase ();
   virtual void DoRun (void);
+
 private:
   /**
    * Enqueue function
@@ -125,8 +124,7 @@ private:
 
 TbfQueueDiscTestCase::TbfQueueDiscTestCase ()
   : TestCase ("Sanity check on the TBF queue implementation")
-{
-}
+{}
 
 void
 TbfQueueDiscTestCase::RunTbfTest (QueueSizeUnit mode)

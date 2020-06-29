@@ -284,6 +284,7 @@ public:
    * \brief Set service flow manager
    */
   void SetServiceFlowManager (Ptr<BsServiceFlowManager> );
+
 private:
   virtual void DoDispose (void);
   /**

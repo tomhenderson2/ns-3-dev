@@ -34,12 +34,10 @@ TypeId ConstantVelocityMobilityModel::GetTypeId (void)
 }
 
 ConstantVelocityMobilityModel::ConstantVelocityMobilityModel ()
-{
-}
+{}
 
 ConstantVelocityMobilityModel::~ConstantVelocityMobilityModel ()
-{
-}
+{}
 
 void
 ConstantVelocityMobilityModel::SetVelocity (const Vector &speed)
@@ -57,7 +55,7 @@ ConstantVelocityMobilityModel::DoGetPosition (void) const
   m_helper.Update ();
   return m_helper.GetCurrentPosition ();
 }
-void 
+void
 ConstantVelocityMobilityModel::DoSetPosition (const Vector &position)
 {
   m_helper.SetPosition (position);

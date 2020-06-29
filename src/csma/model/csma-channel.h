@@ -34,17 +34,18 @@ class CsmaNetDevice;
 
 /**
  * \ingroup csma
- * \brief CsmaNetDevice Record 
+ * \brief CsmaNetDevice Record
  *
  * Stores the information related to each net device that is
- * connected to the channel. 
+ * connected to the channel.
  */
-class CsmaDeviceRec {
+class CsmaDeviceRec
+{
 public:
   Ptr< CsmaNetDevice > devicePtr; //!< Pointer to the net device
   bool                 active;    //!< Is net device enabled to TX/RX
 
-  CsmaDeviceRec();
+  CsmaDeviceRec ();
 
   /**
    * \brief Constructor
@@ -52,7 +53,7 @@ public:
    *
    * \param device the device to record
    */
-  CsmaDeviceRec(Ptr< CsmaNetDevice > device);
+  CsmaDeviceRec (Ptr< CsmaNetDevice > device);
 
   /**
    * Copy constructor
@@ -69,7 +70,7 @@ public:
 
 /**
  * Current state of the channel
- */ 
+ */
 enum WireState
 {
   IDLE,            /**< Channel is IDLE, no packet is being transmitted */
@@ -87,7 +88,7 @@ enum WireState
  * take into account the distances between stations or the speed of
  * light to determine collisions.
  */
-class CsmaChannel : public Channel 
+class CsmaChannel : public Channel
 {
 public:
 

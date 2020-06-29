@@ -44,7 +44,7 @@ X2IfaceInfo::~X2IfaceInfo (void)
   m_localUserPlaneSocket = 0;
 }
 
-X2IfaceInfo& 
+X2IfaceInfo&
 X2IfaceInfo::operator= (const X2IfaceInfo& value)
 {
   NS_LOG_FUNCTION (this);
@@ -68,7 +68,7 @@ X2CellInfo::~X2CellInfo (void)
   m_remoteCellId = 0;
 }
 
-X2CellInfo& 
+X2CellInfo&
 X2CellInfo::operator= (const X2CellInfo& value)
 {
   NS_LOG_FUNCTION (this);
@@ -110,7 +110,7 @@ EpcX2::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2")
     .SetParent<Object> ()
-    .SetGroupName("Lte");
+    .SetGroupName ("Lte");
   return tid;
 }
 
@@ -166,7 +166,7 @@ EpcX2::AddX2Interface (uint16_t localCellId, Ipv4Address localX2Address, uint16_
 }
 
 
-void 
+void
 EpcX2::RecvFromX2cSocket (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
@@ -228,7 +228,7 @@ EpcX2::RecvFromX2cSocket (Ptr<Socket> socket)
 
           NS_LOG_INFO ("X2 HandoverRequestAck header: " << x2HoReqAckHeader);
 
-          EpcX2SapUser::HandoverRequestAckParams params;          
+          EpcX2SapUser::HandoverRequestAckParams params;
           params.oldEnbUeX2apId = x2HoReqAckHeader.GetOldEnbUeX2apId ();
           params.newEnbUeX2apId = x2HoReqAckHeader.GetNewEnbUeX2apId ();
           params.sourceCellId   = cellsInfo->m_localCellId;
@@ -253,7 +253,7 @@ EpcX2::RecvFromX2cSocket (Ptr<Socket> socket)
 
           NS_LOG_INFO ("X2 HandoverPreparationFailure header: " << x2HoPrepFailHeader);
 
-          EpcX2SapUser::HandoverPreparationFailureParams params;          
+          EpcX2SapUser::HandoverPreparationFailureParams params;
           params.oldEnbUeX2apId = x2HoPrepFailHeader.GetOldEnbUeX2apId ();
           params.sourceCellId   = cellsInfo->m_localCellId;
           params.targetCellId   = cellsInfo->m_remoteCellId;
@@ -294,25 +294,25 @@ EpcX2::RecvFromX2cSocket (Ptr<Socket> socket)
         {
           NS_LOG_LOGIC ("Recv X2 message: SN STATUS TRANSFER");
 
-            EpcX2SnStatusTransferHeader x2SnStatusXferHeader;
-            packet->RemoveHeader (x2SnStatusXferHeader);
+          EpcX2SnStatusTransferHeader x2SnStatusXferHeader;
+          packet->RemoveHeader (x2SnStatusXferHeader);
 
-            NS_LOG_INFO ("X2 SnStatusTransfer header: " << x2SnStatusXferHeader);
+          NS_LOG_INFO ("X2 SnStatusTransfer header: " << x2SnStatusXferHeader);
 
-            EpcX2SapUser::SnStatusTransferParams params;
-            params.oldEnbUeX2apId = x2SnStatusXferHeader.GetOldEnbUeX2apId ();
-            params.newEnbUeX2apId = x2SnStatusXferHeader.GetNewEnbUeX2apId ();
-            params.sourceCellId   = cellsInfo->m_remoteCellId;
-            params.targetCellId   = cellsInfo->m_localCellId;
-            params.erabsSubjectToStatusTransferList = x2SnStatusXferHeader.GetErabsSubjectToStatusTransferList ();
+          EpcX2SapUser::SnStatusTransferParams params;
+          params.oldEnbUeX2apId = x2SnStatusXferHeader.GetOldEnbUeX2apId ();
+          params.newEnbUeX2apId = x2SnStatusXferHeader.GetNewEnbUeX2apId ();
+          params.sourceCellId   = cellsInfo->m_remoteCellId;
+          params.targetCellId   = cellsInfo->m_localCellId;
+          params.erabsSubjectToStatusTransferList = x2SnStatusXferHeader.GetErabsSubjectToStatusTransferList ();
 
-            NS_LOG_LOGIC ("oldEnbUeX2apId = " << params.oldEnbUeX2apId);
-            NS_LOG_LOGIC ("newEnbUeX2apId = " << params.newEnbUeX2apId);
-            NS_LOG_LOGIC ("sourceCellId = " << params.sourceCellId);
-            NS_LOG_LOGIC ("targetCellId = " << params.targetCellId);
-            NS_LOG_LOGIC ("erabsList size = " << params.erabsSubjectToStatusTransferList.size ());
+          NS_LOG_LOGIC ("oldEnbUeX2apId = " << params.oldEnbUeX2apId);
+          NS_LOG_LOGIC ("newEnbUeX2apId = " << params.newEnbUeX2apId);
+          NS_LOG_LOGIC ("sourceCellId = " << params.sourceCellId);
+          NS_LOG_LOGIC ("targetCellId = " << params.targetCellId);
+          NS_LOG_LOGIC ("erabsList size = " << params.erabsSubjectToStatusTransferList.size ());
 
-            m_x2SapUser->RecvSnStatusTransfer (params);
+          m_x2SapUser->RecvSnStatusTransfer (params);
         }
     }
   else if (procedureCode == EpcX2Header::UeContextRelease)
@@ -367,7 +367,7 @@ EpcX2::RecvFromX2cSocket (Ptr<Socket> socket)
 }
 
 
-void 
+void
 EpcX2::RecvFromX2uSocket (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);

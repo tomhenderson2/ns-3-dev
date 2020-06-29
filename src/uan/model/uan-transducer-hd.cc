@@ -32,19 +32,17 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("UanTransducerHd");
 
 NS_OBJECT_ENSURE_REGISTERED (UanTransducerHd);
-  
+
 UanTransducerHd::UanTransducerHd ()
   : UanTransducer (),
     m_state (RX),
     m_endTxTime (Seconds (0)),
     m_cleared (false),
     m_rxGainDb (0)
-{
-}
+{}
 
 UanTransducerHd::~UanTransducerHd ()
-{
-}
+{}
 
 void
 UanTransducerHd::Clear ()
@@ -189,12 +187,12 @@ UanTransducerHd::Transmit (Ptr<UanPhy> src,
   if (m_state == TX)
     {
       m_endTxEvent.Cancel ();
-      src->NotifyTxDrop(packet);           // traced source netanim
+      src->NotifyTxDrop (packet);           // traced source netanim
     }
   else
     {
       m_state = TX;
-      src->NotifyTxBegin(packet);             // traced source netanim
+      src->NotifyTxBegin (packet);             // traced source netanim
     }
 
 
@@ -218,7 +216,7 @@ UanTransducerHd::Transmit (Ptr<UanPhy> src,
 
   m_endTxEvent = Simulator::Schedule (delay, &UanTransducerHd::EndTx, this);
   m_endTxTime = Simulator::Now () + delay;
-  Simulator::Schedule(delay, &UanPhy::NotifyTxEnd, src, packet);    // traced source netanim
+  Simulator::Schedule (delay, &UanPhy::NotifyTxEnd, src, packet);    // traced source netanim
 }
 
 void

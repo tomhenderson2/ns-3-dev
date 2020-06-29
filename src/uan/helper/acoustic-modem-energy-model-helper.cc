@@ -34,8 +34,7 @@ AcousticModemEnergyModelHelper::AcousticModemEnergyModelHelper ()
 }
 
 AcousticModemEnergyModelHelper::~AcousticModemEnergyModelHelper ()
-{
-}
+{}
 
 void
 AcousticModemEnergyModelHelper::Set (std::string name, const AttributeValue &v)

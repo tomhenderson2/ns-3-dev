@@ -44,13 +44,13 @@ namespace ns3 {
  * this interface.  This interface is called through the
  * MpiInterface.
  */
-  class ParallelCommunicationInterface
+class ParallelCommunicationInterface
 {
 public:
   /**
     * Destructor
     */
-  virtual ~ParallelCommunicationInterface() {}
+  virtual ~ParallelCommunicationInterface () {}
   /**
    * Deletes storage used by the parallel environment.
    */

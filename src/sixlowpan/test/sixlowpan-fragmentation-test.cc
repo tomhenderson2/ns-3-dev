@@ -471,6 +471,7 @@ class SixlowpanFragmentationTestSuite : public TestSuite
 {
 public:
   SixlowpanFragmentationTestSuite ();
+
 private:
 };
 

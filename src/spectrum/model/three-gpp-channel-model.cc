@@ -235,7 +235,7 @@ ThreeGppChannelModel::GetTypeId (void)
                    DoubleValue (1),
                    MakeDoubleAccessor (&ThreeGppChannelModel::m_blockerSpeed),
                    MakeDoubleChecker<double> ())
-    ;
+  ;
   return tid;
 }
 
@@ -272,8 +272,8 @@ void
 ThreeGppChannelModel::SetScenario (const std::string &scenario)
 {
   NS_LOG_FUNCTION (this);
-  NS_ASSERT_MSG (scenario == "RMa" || scenario == "UMa" || scenario == "UMi-StreetCanyon" ||
-                 scenario == "InH-OfficeOpen" || scenario == "InH-OfficeMixed",
+  NS_ASSERT_MSG (scenario == "RMa" || scenario == "UMa" || scenario == "UMi-StreetCanyon"
+                 || scenario == "InH-OfficeOpen" || scenario == "InH-OfficeMixed",
                  "Unknown scenario, choose between RMa, UMa, UMi-StreetCanyon, InH-OfficeOpen or InH-OfficeMixed");
   m_scenario = scenario;
 }
@@ -467,7 +467,7 @@ ThreeGppChannelModel::GetThreeGppTable (bool los, bool o2i, double hBS, double h
               table3gpp->m_uLgZSD = uLgZSD;
               table3gpp->m_sigLgZSD = 0.49;
               table3gpp->m_offsetZOD = offsetZOD;
-              table3gpp->m_cDS = std::max (0.25, -3.4084 * log10 (fcGHz) + 6.5622) * 1e-9;;
+              table3gpp->m_cDS = std::max (0.25, -3.4084 * log10 (fcGHz) + 6.5622) * 1e-9;
               table3gpp->m_cASD = 2;
               table3gpp->m_cASA = 15;
               table3gpp->m_cZSA = 7;
@@ -724,17 +724,17 @@ ThreeGppChannelModel::ChannelMatrixNeedsUpdate (Ptr<const ThreeGppChannelMatrix>
 
   // if the los condition is different the channel has to be updated
   if (channelMatrix->m_los != los)
-  {
-    NS_LOG_DEBUG ("old los condition " << channelMatrix->m_los << " new los condition " << los);
-    update = true;
-  }
+    {
+      NS_LOG_DEBUG ("old los condition " << channelMatrix->m_los << " new los condition " << los);
+      update = true;
+    }
 
   // if the coherence time is over the channel has to be updated
-  if (!m_updatePeriod.IsZero () && Simulator::Now() - channelMatrix->m_generatedTime > m_updatePeriod)
-  {
-    NS_LOG_DEBUG ("Generation time " << channelMatrix->m_generatedTime.GetNanoSeconds () << " now " << Simulator::Now ().GetNanoSeconds ());
-    update = true;
-  }
+  if (!m_updatePeriod.IsZero () && Simulator::Now () - channelMatrix->m_generatedTime > m_updatePeriod)
+    {
+      NS_LOG_DEBUG ("Generation time " << channelMatrix->m_generatedTime.GetNanoSeconds () << " now " << Simulator::Now ().GetNanoSeconds ());
+      update = true;
+    }
 
   return update;
 }
@@ -772,10 +772,10 @@ ThreeGppChannelModel::GetChannel (Ptr<const MobilityModel> aMob,
       update = ChannelMatrixNeedsUpdate (channelMatrix, los);
     }
   else
-  {
-    NS_LOG_DEBUG ("channel matrix not found");
-    notFound = true;
-  }
+    {
+      NS_LOG_DEBUG ("channel matrix not found");
+      notFound = true;
+    }
 
   // If the channel is not present in the map or if it has to be updated
   // generate a new realization
@@ -805,7 +805,7 @@ ThreeGppChannelModel::GetChannel (Ptr<const MobilityModel> aMob,
 
       // store or replace the channel matrix in the channel map
       m_channelMap[channelId] = channelMatrix;
-  }
+    }
 
   return channelMatrix;
 }
@@ -998,41 +998,41 @@ ThreeGppChannelModel::GetNewChannel (Vector locUT, bool los, bool o2i,
   //Not sure why the other cases are in Table 7.5-2.
   switch (numOfCluster) // Table 7.5-2
     {
-    case 4:
-      C_NLOS = 0.779;
-      break;
-    case 5:
-      C_NLOS = 0.860;
-      break;
-    case 8:
-      C_NLOS = 1.018;
-      break;
-    case 10:
-      C_NLOS = 1.090;
-      break;
-    case 11:
-      C_NLOS = 1.123;
-      break;
-    case 12:
-      C_NLOS = 1.146;
-      break;
-    case 14:
-      C_NLOS = 1.190;
-      break;
-    case 15:
-      C_NLOS = 1.221;
-      break;
-    case 16:
-      C_NLOS = 1.226;
-      break;
-    case 19:
-      C_NLOS = 1.273;
-      break;
-    case 20:
-      C_NLOS = 1.289;
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalide cluster number");
+      case 4:
+        C_NLOS = 0.779;
+        break;
+      case 5:
+        C_NLOS = 0.860;
+        break;
+      case 8:
+        C_NLOS = 1.018;
+        break;
+      case 10:
+        C_NLOS = 1.090;
+        break;
+      case 11:
+        C_NLOS = 1.123;
+        break;
+      case 12:
+        C_NLOS = 1.146;
+        break;
+      case 14:
+        C_NLOS = 1.190;
+        break;
+      case 15:
+        C_NLOS = 1.221;
+        break;
+      case 16:
+        C_NLOS = 1.226;
+        break;
+      case 19:
+        C_NLOS = 1.273;
+        break;
+      case 20:
+        C_NLOS = 1.289;
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalide cluster number");
     }
 
   if (los)
@@ -1047,29 +1047,29 @@ ThreeGppChannelModel::GetNewChannel (Vector locUT, bool los, bool o2i,
   double C_theta;
   switch (numOfCluster) //Table 7.5-4
     {
-    case 8:
-      C_NLOS = 0.889;
-      break;
-    case 10:
-      C_NLOS = 0.957;
-      break;
-    case 11:
-      C_NLOS = 1.031;
-      break;
-    case 12:
-      C_NLOS = 1.104;
-      break;
-    case 15:
-      C_NLOS = 1.1088;
-      break;
-    case 19:
-      C_NLOS = 1.184;
-      break;
-    case 20:
-      C_NLOS = 1.178;
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalide cluster number");
+      case 8:
+        C_NLOS = 0.889;
+        break;
+      case 10:
+        C_NLOS = 0.957;
+        break;
+      case 11:
+        C_NLOS = 1.031;
+        break;
+      case 12:
+        C_NLOS = 1.104;
+        break;
+      case 15:
+        C_NLOS = 1.1088;
+        break;
+      case 19:
+        C_NLOS = 1.184;
+        break;
+      case 20:
+        C_NLOS = 1.178;
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalide cluster number");
     }
 
   if (los)
@@ -1217,20 +1217,20 @@ ThreeGppChannelModel::GetNewChannel (Vector locUT, bool los, bool o2i,
     {
       switch (ind)
         {
-        case 0:
-          angle_degree = clusterAoa;
-          break;
-        case 1:
-          angle_degree = clusterZoa;
-          break;
-        case 2:
-          angle_degree = clusterAod;
-          break;
-        case 3:
-          angle_degree = clusterZod;
-          break;
-        default:
-          NS_FATAL_ERROR ("Programming Error");
+          case 0:
+            angle_degree = clusterAoa;
+            break;
+          case 1:
+            angle_degree = clusterZoa;
+            break;
+          case 2:
+            angle_degree = clusterAod;
+            break;
+          case 3:
+            angle_degree = clusterZod;
+            break;
+          default:
+            NS_FATAL_ERROR ("Programming Error");
         }
 
       for (uint8_t nIndex = 0; nIndex < sizeTemp; nIndex++)
@@ -1255,20 +1255,20 @@ ThreeGppChannelModel::GetNewChannel (Vector locUT, bool los, bool o2i,
         }
       switch (ind)
         {
-        case 0:
-          clusterAoa = angle_degree;
-          break;
-        case 1:
-          clusterZoa = angle_degree;
-          break;
-        case 2:
-          clusterAod = angle_degree;
-          break;
-        case 3:
-          clusterZod = angle_degree;
-          break;
-        default:
-          NS_FATAL_ERROR ("Programming Error");
+          case 0:
+            clusterAoa = angle_degree;
+            break;
+          case 1:
+            clusterZoa = angle_degree;
+            break;
+          case 2:
+            clusterAod = angle_degree;
+            break;
+          case 3:
+            clusterZod = angle_degree;
+            break;
+          default:
+            NS_FATAL_ERROR ("Programming Error");
         }
     }
 
@@ -1436,38 +1436,38 @@ ThreeGppChannelModel::GetNewChannel (Vector locUT, bool los, bool o2i,
 
                       switch (mIndex)
                         {
-                        case 9:
-                        case 10:
-                        case 11:
-                        case 12:
-                        case 17:
-                        case 18:
-                          raysSub2 += (exp (std::complex<double> (0, initialPhase[0])) * rxFieldPatternTheta * txFieldPatternTheta +
-                                       +exp (std::complex<double> (0, initialPhase[1])) * std::sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi +
-                                       +exp (std::complex<double> (0, initialPhase[2])) * std::sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta +
-                                       +exp (std::complex<double> (0, initialPhase[3])) * rxFieldPatternPhi * txFieldPatternPhi)
-                            * exp (std::complex<double> (0, rxPhaseDiff))
-                            * exp (std::complex<double> (0, txPhaseDiff));
-                          break;
-                        case 13:
-                        case 14:
-                        case 15:
-                        case 16:
-                          raysSub3 += (exp (std::complex<double> (0, initialPhase[0])) * rxFieldPatternTheta * txFieldPatternTheta +
-                                       +exp (std::complex<double> (0, initialPhase[1])) * std::sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi +
-                                       +exp (std::complex<double> (0, initialPhase[2])) * std::sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta +
-                                       +exp (std::complex<double> (0, initialPhase[3])) * rxFieldPatternPhi * txFieldPatternPhi)
-                            * exp (std::complex<double> (0, rxPhaseDiff))
-                            * exp (std::complex<double> (0, txPhaseDiff));
-                          break;
-                        default:                        //case 1,2,3,4,5,6,7,8,19,20
-                          raysSub1 += (exp (std::complex<double> (0, initialPhase[0])) * rxFieldPatternTheta * txFieldPatternTheta +
-                                       +exp (std::complex<double> (0, initialPhase[1])) * std::sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi +
-                                       +exp (std::complex<double> (0, initialPhase[2])) * std::sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta +
-                                       +exp (std::complex<double> (0, initialPhase[3])) * rxFieldPatternPhi * txFieldPatternPhi)
-                            * exp (std::complex<double> (0, rxPhaseDiff))
-                            * exp (std::complex<double> (0, txPhaseDiff));
-                          break;
+                          case 9:
+                          case 10:
+                          case 11:
+                          case 12:
+                          case 17:
+                          case 18:
+                            raysSub2 += (exp (std::complex<double> (0, initialPhase[0])) * rxFieldPatternTheta * txFieldPatternTheta +
+                                         +exp (std::complex<double> (0, initialPhase[1])) * std::sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi +
+                                         +exp (std::complex<double> (0, initialPhase[2])) * std::sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta +
+                                         +exp (std::complex<double> (0, initialPhase[3])) * rxFieldPatternPhi * txFieldPatternPhi)
+                              * exp (std::complex<double> (0, rxPhaseDiff))
+                              * exp (std::complex<double> (0, txPhaseDiff));
+                            break;
+                          case 13:
+                          case 14:
+                          case 15:
+                          case 16:
+                            raysSub3 += (exp (std::complex<double> (0, initialPhase[0])) * rxFieldPatternTheta * txFieldPatternTheta +
+                                         +exp (std::complex<double> (0, initialPhase[1])) * std::sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi +
+                                         +exp (std::complex<double> (0, initialPhase[2])) * std::sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta +
+                                         +exp (std::complex<double> (0, initialPhase[3])) * rxFieldPatternPhi * txFieldPatternPhi)
+                              * exp (std::complex<double> (0, rxPhaseDiff))
+                              * exp (std::complex<double> (0, txPhaseDiff));
+                            break;
+                          default:                      //case 1,2,3,4,5,6,7,8,19,20
+                            raysSub1 += (exp (std::complex<double> (0, initialPhase[0])) * rxFieldPatternTheta * txFieldPatternTheta +
+                                         +exp (std::complex<double> (0, initialPhase[1])) * std::sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi +
+                                         +exp (std::complex<double> (0, initialPhase[2])) * std::sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta +
+                                         +exp (std::complex<double> (0, initialPhase[3])) * rxFieldPatternPhi * txFieldPatternPhi)
+                              * exp (std::complex<double> (0, rxPhaseDiff))
+                              * exp (std::complex<double> (0, txPhaseDiff));
+                            break;
                         }
                     }
                   raysSub1 *= sqrt (clusterPower[nIndex] / raysPerCluster);
@@ -1496,9 +1496,9 @@ ThreeGppChannelModel::GetNewChannel (Vector locUT, bool los, bool o2i,
               double lambda = 3e8 / m_frequency; // the wavelength of the carrier frequency
 
               ray = (rxFieldPatternTheta * txFieldPatternTheta - rxFieldPatternPhi * txFieldPatternPhi)
-                  * exp (std::complex<double> (0, - 2 * M_PI * dis3D / lambda))
-                  * exp (std::complex<double> (0, rxPhaseDiff))
-                  * exp (std::complex<double> (0, txPhaseDiff));
+                * exp (std::complex<double> (0, -2 * M_PI * dis3D / lambda))
+                * exp (std::complex<double> (0, rxPhaseDiff))
+                * exp (std::complex<double> (0, txPhaseDiff));
 
               double K_linear = pow (10,K_factor / 10);
               // the LOS path should be attenuated if blockage is enabled.

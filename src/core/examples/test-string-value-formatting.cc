@@ -76,7 +76,7 @@ FormattingTestObject::GetTypeId (void)
     .AddAttribute ("OnTime", "A RandomVariableStream used to pick the duration of the 'On' state.",
                    StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
                    MakePointerAccessor (&FormattingTestObject::m_testVariable),
-                   MakePointerChecker <RandomVariableStream>())
+                   MakePointerChecker <RandomVariableStream> ())
   ;
   return tid;
 }

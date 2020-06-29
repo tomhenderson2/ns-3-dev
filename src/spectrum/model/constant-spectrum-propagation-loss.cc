@@ -55,7 +55,7 @@ ConstantSpectrumPropagationLossModel::GetTypeId (void)
                    MakeDoubleAccessor (&ConstantSpectrumPropagationLossModel::SetLossDb,
                                        &ConstantSpectrumPropagationLossModel::GetLossDb),
                    MakeDoubleChecker<double> ())
-    ;
+  ;
   return tid;
 }
 

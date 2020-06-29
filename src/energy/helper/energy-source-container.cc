@@ -39,12 +39,10 @@ EnergySourceContainer::GetTypeId (void)
 }
 
 EnergySourceContainer::EnergySourceContainer ()
-{
-}
+{}
 
 EnergySourceContainer::~EnergySourceContainer ()
-{
-}
+{}
 
 EnergySourceContainer::EnergySourceContainer (Ptr<EnergySource> source)
 {

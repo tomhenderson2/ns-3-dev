@@ -396,7 +396,7 @@ private:
    *  \tparam V \deduced Class type.
    */
   template <typename U,  typename V>
-  struct PtrToMemberTraits <U (V::*)(void)>
+  struct PtrToMemberTraits <U (V::*) (void)>
   {
     /** Value. */
     enum
@@ -415,7 +415,7 @@ private:
    *  \tparam V \deduced Class type.
    */
   template <typename U,  typename V>
-  struct PtrToMemberTraits <U (V::*)(void) const>
+  struct PtrToMemberTraits <U (V::*) (void) const>
   {
     /** Value. */
     enum
@@ -436,7 +436,7 @@ private:
    */
   template <typename U,  typename V,
             typename W1>
-  struct PtrToMemberTraits <U (V::*)(W1)>
+  struct PtrToMemberTraits <U (V::*) (W1)>
   {
     /** Value. */
     enum
@@ -458,7 +458,7 @@ private:
    */
   template <typename U,  typename V,
             typename W1>
-  struct PtrToMemberTraits <U (V::*)(W1) const>
+  struct PtrToMemberTraits <U (V::*) (W1) const>
   {
     /** Value. */
     enum
@@ -481,7 +481,7 @@ private:
    */
   template <typename U,  typename V,
             typename W1, typename W2>
-  struct PtrToMemberTraits <U (V::*)(W1,W2)>
+  struct PtrToMemberTraits <U (V::*) (W1,W2)>
   {
     /** Value. */
     enum
@@ -505,7 +505,7 @@ private:
    */
   template <typename U,  typename V,
             typename W1, typename W2>
-  struct PtrToMemberTraits <U (V::*)(W1,W2) const>
+  struct PtrToMemberTraits <U (V::*) (W1,W2) const>
   {
     /** Value. */
     enum
@@ -530,7 +530,7 @@ private:
    */
   template <typename U,  typename V,
             typename W1, typename W2, typename W3>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3)>
+  struct PtrToMemberTraits <U (V::*) (W1,W2,W3)>
   {
     /** Value. */
     enum
@@ -556,7 +556,7 @@ private:
    */
   template <typename U,  typename V,
             typename W1, typename W2, typename W3>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3) const>
+  struct PtrToMemberTraits <U (V::*) (W1,W2,W3) const>
   {
     /** Value. */
     enum
@@ -584,7 +584,7 @@ private:
   template <typename U,  typename V,
             typename W1, typename W2, typename W3,
             typename W4>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4)>
+  struct PtrToMemberTraits <U (V::*) (W1,W2,W3,W4)>
   {
     /** Value. */
     enum
@@ -613,7 +613,7 @@ private:
   template <typename U,  typename V,
             typename W1, typename W2, typename W3,
             typename W4>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4) const>
+  struct PtrToMemberTraits <U (V::*) (W1,W2,W3,W4) const>
   {
     /** Value. */
     enum
@@ -643,7 +643,7 @@ private:
   template <typename U,  typename V,
             typename W1, typename W2, typename W3,
             typename W4, typename W5>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4,W5)>
+  struct PtrToMemberTraits <U (V::*) (W1,W2,W3,W4,W5)>
   {
     /** Value. */
     enum
@@ -674,7 +674,7 @@ private:
   template <typename U,  typename V,
             typename W1, typename W2, typename W3,
             typename W4, typename W5>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4,W5) const>
+  struct PtrToMemberTraits <U (V::*) (W1,W2,W3,W4,W5) const>
   {
     /** Value. */
     enum
@@ -706,7 +706,7 @@ private:
   template <typename U,  typename V,
             typename W1, typename W2, typename W3,
             typename W4, typename W5, typename W6>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4,W5,W6)>
+  struct PtrToMemberTraits <U (V::*) (W1,W2,W3,W4,W5,W6)>
   {
     /** Value. */
     enum
@@ -739,7 +739,7 @@ private:
   template <typename U,  typename V,
             typename W1, typename W2, typename W3,
             typename W4, typename W5, typename W6>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4,W5,W6) const>
+  struct PtrToMemberTraits <U (V::*) (W1,W2,W3,W4,W5,W6) const>
   {
     /** Value. */
     enum

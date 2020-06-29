@@ -41,7 +41,7 @@ int64_t RandomVariableStreamHelper::AssignStreams (std::string path, int64_t str
   Config::MatchContainer mc = Config::LookupMatches (path);
 
   std::size_t i = 0;
-  for ( ; i < mc.GetN (); ++i)
+  for (; i < mc.GetN (); ++i)
     {
       PointerValue ptr = mc.Get (i);
       Ptr<RandomVariableStream> rvs = ptr.Get<RandomVariableStream> ();

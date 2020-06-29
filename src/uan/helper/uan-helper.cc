@@ -86,9 +86,7 @@ UanHelper::UanHelper ()
 }
 
 UanHelper::~UanHelper ()
-{
-
-}
+{}
 
 
 void

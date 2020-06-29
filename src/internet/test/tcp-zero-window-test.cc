@@ -75,8 +75,7 @@ TcpZeroWindowTest::TcpZeroWindowTest (const std::string &desc)
     m_windowUpdated (false),
     m_senderFinished (false),
     m_receiverFinished (false)
-{
-}
+{}
 
 void
 TcpZeroWindowTest::ConfigureEnvironment ()
@@ -247,9 +246,7 @@ TcpZeroWindowTest::ProcessedAck (const Ptr<const TcpSocketState> tcb,
         }
     }
   else if (who == RECEIVER)
-    {
-
-    }
+    {}
 }
 
 

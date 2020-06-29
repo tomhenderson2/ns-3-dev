@@ -184,7 +184,7 @@ private:
   bool m_offered;                        //!< Specify if the client has got any offer
   std::list<DhcpHeader> m_offerList;     //!< Stores all the offers given to the client
   uint32_t m_tran;                       //!< Stores the current transaction number to be used
-  TracedCallback<const Ipv4Address&> m_newLease;//!< Trace of new lease
+  TracedCallback<const Ipv4Address&> m_newLease; //!< Trace of new lease
   TracedCallback<const Ipv4Address&> m_expiry;  //!< Trace of lease expire
 };
 

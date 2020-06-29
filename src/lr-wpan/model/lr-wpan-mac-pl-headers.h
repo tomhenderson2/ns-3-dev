@@ -153,7 +153,6 @@ public:
    */
   MacCommand GetCommandFrameType (void) const;
 
-
 private:
   /** The command Frame Identifier*/
   uint8_t m_cmdFrameId;

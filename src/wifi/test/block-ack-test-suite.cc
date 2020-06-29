@@ -47,7 +47,7 @@ using namespace ns3;
  * section 9.10.3 in IEEE802.11 standard:
  *
  * "[...] The sequence number space is considered divided into two parts, one of which
- * is “old” and one of which is “new” by means of a boundary created by adding half the
+ * is old and one of which is new by means of a boundary created by adding half the
  * sequence number range to the current start of receive window (modulo 2^12)."
  */
 //-------------------------------------------------------------------------------------
@@ -78,6 +78,7 @@ class PacketBufferingCaseA : public TestCase
 public:
   PacketBufferingCaseA ();
   virtual ~PacketBufferingCaseA ();
+
 private:
   virtual void DoRun (void);
   std::list<uint16_t> m_expectedBuffer; ///< expected test buffer
@@ -94,8 +95,7 @@ PacketBufferingCaseA::PacketBufferingCaseA ()
 }
 
 PacketBufferingCaseA::~PacketBufferingCaseA ()
-{
-}
+{}
 
 void
 PacketBufferingCaseA::DoRun (void)
@@ -175,6 +175,7 @@ class PacketBufferingCaseB : public TestCase
 public:
   PacketBufferingCaseB ();
   virtual ~PacketBufferingCaseB ();
+
 private:
   virtual void DoRun (void);
   std::list<uint16_t> m_expectedBuffer; ///< expected test buffer
@@ -192,8 +193,7 @@ PacketBufferingCaseB::PacketBufferingCaseB ()
 }
 
 PacketBufferingCaseB::~PacketBufferingCaseB ()
-{
-}
+{}
 
 void
 PacketBufferingCaseB::DoRun (void)
@@ -261,14 +261,14 @@ class OriginatorBlockAckWindowTest : public TestCase
 {
 public:
   OriginatorBlockAckWindowTest ();
+
 private:
   virtual void DoRun ();
 };
 
 OriginatorBlockAckWindowTest::OriginatorBlockAckWindowTest ()
   : TestCase ("Check the correctness of the originator block ack window")
-{
-}
+{}
 
 void
 OriginatorBlockAckWindowTest::DoRun (void)
@@ -556,6 +556,7 @@ class CtrlBAckResponseHeaderTest : public TestCase
 {
 public:
   CtrlBAckResponseHeaderTest ();
+
 private:
   virtual void DoRun ();
   CtrlBAckResponseHeader m_blockAckHdr; ///< block ack header
@@ -563,8 +564,7 @@ private:
 
 CtrlBAckResponseHeaderTest::CtrlBAckResponseHeaderTest ()
   : TestCase ("Check the correctness of block ack compressed bitmap")
-{
-}
+{}
 
 void
 CtrlBAckResponseHeaderTest::DoRun (void)
@@ -670,7 +670,9 @@ class BlockAckAggregationDisabledTest : public TestCase
      * \param duration TXOP duration
      */
     void Trace (Time startTime, Time duration);
-    Time m_max {Seconds (0)};  ///< max TXOP duration
+    Time m_max {
+      Seconds (0)
+    };                         ///< max TXOP duration
   };
 
 public:
@@ -682,7 +684,6 @@ public:
   virtual ~BlockAckAggregationDisabledTest ();
 
   virtual void DoRun (void);
-
 
 private:
   bool m_txop; ///< true for non-null TXOP limit
@@ -732,12 +733,10 @@ BlockAckAggregationDisabledTest::BlockAckAggregationDisabledTest (bool txop)
     m_txSinceBar (0),
     m_nBar (0),
     m_nBa (0)
-{
-}
+{}
 
 BlockAckAggregationDisabledTest::~BlockAckAggregationDisabledTest ()
-{
-}
+{}
 
 void
 BlockAckAggregationDisabledTest::L7Receive (std::string context, Ptr<const Packet> p, const Address &adr)

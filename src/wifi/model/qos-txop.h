@@ -210,7 +210,7 @@ public:
    *
    * \param mpduList the list of MPDUs that were not transmitted
    */
-  void NotifyMissedCts (std::list<Ptr<WifiMacQueueItem>> mpduList);
+  void NotifyMissedCts (std::list<Ptr<WifiMacQueueItem> > mpduList);
 
   /**
    * Event handler when an ADDBA response is received.
@@ -436,7 +436,6 @@ public:
    * \return Mac48Address
    */
   Mac48Address MapDestAddressForAggregation (const WifiMacHeader &hdr);
-
 
 private:
   /// allow AggregationCapableTransmissionListener class access

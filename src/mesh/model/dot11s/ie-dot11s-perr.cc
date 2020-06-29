@@ -24,11 +24,9 @@
 namespace ns3 {
 namespace dot11s {
 IePerr::IePerr ()
-{
-}
+{}
 IePerr::~IePerr ()
-{
-}
+{}
 WifiInformationElementId
 IePerr::ElementId () const
 {
@@ -53,7 +51,7 @@ IePerr::GetNumOfDest () const
 void
 IePerr::SerializeInformationField (Buffer::Iterator i) const
 {
-  i.WriteU8 (0);// TTL
+  i.WriteU8 (0); // TTL
   i.WriteU8 (m_addressUnits.size ()); // number of Destinations
   for (unsigned int j = 0; j < m_addressUnits.size (); j++)
     {
@@ -91,7 +89,7 @@ IePerr::GetInformationFieldSize () const
     + 1   //NumOfDests
     + 1  * m_addressUnits.size () //ModeFlags
     + (6 + 4) * m_addressUnits.size ()
-    + 2* m_addressUnits.size (); // Reason Code
+    + 2 * m_addressUnits.size (); // Reason Code
   return retval;
 }
 
@@ -105,7 +103,7 @@ IePerr::AddAddressUnit (HwmpProtocol::FailedDestination unit)
           return;
         }
     }
- if ((m_addressUnits.size () + 1) * 13 + 2 > 255)
+  if ((m_addressUnits.size () + 1) * 13 + 2 > 255)
     {
       return;
     }
@@ -118,7 +116,7 @@ IePerr::IsFull () const
   return (GetInformationFieldSize ()
           > 255
           -   2 /* ID + LENGTH*/
-          -  13// 10 /* Size of Mac48Address + uint32_t (one unit)*/
+          -  13 // 10 /* Size of Mac48Address + uint32_t (one unit)*/
           );
 }
 std::vector<HwmpProtocol::FailedDestination>

@@ -57,14 +57,14 @@ RipNgHelper::Create (Ptr<Node> node) const
 
   std::map<Ptr<Node>, std::set<uint32_t> >::const_iterator it = m_interfaceExclusions.find (node);
 
-  if(it != m_interfaceExclusions.end ())
+  if (it != m_interfaceExclusions.end ())
     {
       ripng->SetInterfaceExclusions (it->second);
     }
 
   std::map< Ptr<Node>, std::map<uint32_t, uint8_t> >::const_iterator iter = m_interfaceMetrics.find (node);
 
-  if(iter != m_interfaceMetrics.end ())
+  if (iter != m_interfaceMetrics.end ())
     {
       std::map<uint32_t, uint8_t>::const_iterator subiter;
       for (subiter = iter->second.begin (); subiter != iter->second.end (); subiter++)

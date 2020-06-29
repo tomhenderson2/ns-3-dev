@@ -91,8 +91,8 @@ int main (int argc, char *argv[])
     }
   else
     {
-      Ptr<LrWpanMac> mac0 = dev0->GetMac();
-      Ptr<LrWpanMac> mac1 = dev1->GetMac();
+      Ptr<LrWpanMac> mac0 = dev0->GetMac ();
+      Ptr<LrWpanMac> mac1 = dev1->GetMac ();
       mac0->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:01"));
       mac1->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:02"));
     }

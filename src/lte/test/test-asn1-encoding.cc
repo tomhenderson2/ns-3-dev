@@ -139,8 +139,7 @@ protected:
 };
 
 RrcHeaderTestCase::RrcHeaderTestCase (std::string s) : TestCase (s)
-{
-}
+{}
 
 LteRrcSap::RadioResourceConfigDedicated
 RrcHeaderTestCase::CreateRadioResourceConfigDedicated ()
@@ -305,8 +304,7 @@ public:
 };
 
 RrcConnectionRequestTestCase::RrcConnectionRequestTestCase () : RrcHeaderTestCase ("Testing RrcConnectionRequest")
-{
-}
+{}
 
 void
 RrcConnectionRequestTestCase::DoRun (void)
@@ -357,8 +355,7 @@ public:
 };
 
 RrcConnectionSetupTestCase::RrcConnectionSetupTestCase () : RrcHeaderTestCase ("Testing RrcConnectionSetupTestCase")
-{
-}
+{}
 
 void
 RrcConnectionSetupTestCase::DoRun (void)
@@ -411,8 +408,7 @@ public:
 };
 
 RrcConnectionSetupCompleteTestCase::RrcConnectionSetupCompleteTestCase () : RrcHeaderTestCase ("Testing RrcConnectionSetupCompleteTestCase")
-{
-}
+{}
 
 void
 RrcConnectionSetupCompleteTestCase::DoRun (void)
@@ -463,8 +459,7 @@ public:
 
 RrcConnectionReconfigurationCompleteTestCase::RrcConnectionReconfigurationCompleteTestCase ()
   : RrcHeaderTestCase ("Testing RrcConnectionReconfigurationCompleteTestCase")
-{
-}
+{}
 
 void
 RrcConnectionReconfigurationCompleteTestCase::DoRun (void)
@@ -515,8 +510,7 @@ public:
 
 RrcConnectionReconfigurationTestCase::RrcConnectionReconfigurationTestCase ()
   : RrcHeaderTestCase ("Testing RrcConnectionReconfigurationTestCase")
-{
-}
+{}
 
 void
 RrcConnectionReconfigurationTestCase::DoRun (void)
@@ -603,7 +597,7 @@ RrcConnectionReconfigurationTestCase::DoRun (void)
   reportConfigToAddMod.reportConfigEutra.reportQuantity = LteRrcSap::ReportConfigEutra::SAME_AS_TRIGGER_QUANTITY;
   reportConfigToAddMod.reportConfigEutra.maxReportCells = 5;
   reportConfigToAddMod.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN60;
-  reportConfigToAddMod.reportConfigEutra.reportAmount = 16; 
+  reportConfigToAddMod.reportConfigEutra.reportAmount = 16;
   msg.measConfig.reportConfigToAddModList.push_back (reportConfigToAddMod);
 
   // Set measIdToAddModList
@@ -724,8 +718,7 @@ public:
 };
 
 HandoverPreparationInfoTestCase::HandoverPreparationInfoTestCase () : RrcHeaderTestCase ("Testing HandoverPreparationInfoTestCase")
-{
-}
+{}
 
 void
 HandoverPreparationInfoTestCase::DoRun (void)
@@ -803,8 +796,7 @@ public:
 };
 
 RrcConnectionReestablishmentRequestTestCase::RrcConnectionReestablishmentRequestTestCase () : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentRequestTestCase")
-{
-}
+{}
 
 void
 RrcConnectionReestablishmentRequestTestCase::DoRun (void)
@@ -858,8 +850,7 @@ public:
 };
 
 RrcConnectionReestablishmentTestCase::RrcConnectionReestablishmentTestCase () : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentTestCase")
-{
-}
+{}
 
 void
 RrcConnectionReestablishmentTestCase::DoRun (void)
@@ -911,8 +902,7 @@ public:
 };
 
 RrcConnectionReestablishmentCompleteTestCase::RrcConnectionReestablishmentCompleteTestCase () : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentCompleteTestCase")
-{
-}
+{}
 
 void
 RrcConnectionReestablishmentCompleteTestCase::DoRun (void)
@@ -962,8 +952,7 @@ public:
 };
 
 RrcConnectionRejectTestCase::RrcConnectionRejectTestCase () : RrcHeaderTestCase ("Testing RrcConnectionRejectTestCase")
-{
-}
+{}
 
 void
 RrcConnectionRejectTestCase::DoRun (void)
@@ -1013,8 +1002,7 @@ public:
 };
 
 MeasurementReportTestCase::MeasurementReportTestCase () : RrcHeaderTestCase ("Testing MeasurementReportTestCase")
-{
-}
+{}
 
 void
 MeasurementReportTestCase::DoRun (void)

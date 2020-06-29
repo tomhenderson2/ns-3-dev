@@ -37,7 +37,7 @@
 //       ./waf --run="tcp-star-server --nNodes=25"
 //       ./waf --run="tcp-star-server --ns3::OnOffApplication::DataRate=10000"
 //       ./waf --run="tcp-star-server --ns3::OnOffApplication::PacketSize=500"
-// See the ns-3 tutorial for more info on the command line: 
+// See the ns-3 tutorial for more info on the command line:
 // http://www.nsnam.org/tutorials.html
 
 
@@ -59,7 +59,7 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("TcpServer");
 
-int 
+int
 main (int argc, char *argv[])
 {
   // Users may find it convenient to turn on explicit debugging
@@ -86,7 +86,7 @@ main (int argc, char *argv[])
   NodeContainer serverNode;
   NodeContainer clientNodes;
   serverNode.Create (1);
-  clientNodes.Create (N-1);
+  clientNodes.Create (N - 1);
   NodeContainer allNodes = NodeContainer (serverNode, clientNodes);
 
   // Install network stacks on the nodes
@@ -94,8 +94,8 @@ main (int argc, char *argv[])
   internet.Install (allNodes);
 
   //Collect an adjacency list of nodes for the p2p topology
-  std::vector<NodeContainer> nodeAdjacencyList (N-1);
-  for(uint32_t i=0; i<nodeAdjacencyList.size (); ++i)
+  std::vector<NodeContainer> nodeAdjacencyList (N - 1);
+  for (uint32_t i = 0; i < nodeAdjacencyList.size (); ++i)
     {
       nodeAdjacencyList[i] = NodeContainer (serverNode, clientNodes.Get (i));
     }
@@ -105,8 +105,8 @@ main (int argc, char *argv[])
   PointToPointHelper p2p;
   p2p.SetDeviceAttribute ("DataRate", StringValue ("5Mbps"));
   p2p.SetChannelAttribute ("Delay", StringValue ("2ms"));
-  std::vector<NetDeviceContainer> deviceAdjacencyList (N-1);
-  for(uint32_t i=0; i<deviceAdjacencyList.size (); ++i)
+  std::vector<NetDeviceContainer> deviceAdjacencyList (N - 1);
+  for (uint32_t i = 0; i < deviceAdjacencyList.size (); ++i)
     {
       deviceAdjacencyList[i] = p2p.Install (nodeAdjacencyList[i]);
     }
@@ -114,11 +114,11 @@ main (int argc, char *argv[])
   // Later, we add IP addresses.
   NS_LOG_INFO ("Assign IP Addresses.");
   Ipv4AddressHelper ipv4;
-  std::vector<Ipv4InterfaceContainer> interfaceAdjacencyList (N-1);
-  for(uint32_t i=0; i<interfaceAdjacencyList.size (); ++i)
+  std::vector<Ipv4InterfaceContainer> interfaceAdjacencyList (N - 1);
+  for (uint32_t i = 0; i < interfaceAdjacencyList.size (); ++i)
     {
       std::ostringstream subnet;
-      subnet<<"10.1."<<i+1<<".0";
+      subnet << "10.1." << i + 1 << ".0";
       ipv4.SetBase (subnet.str ().c_str (), "255.255.255.0");
       interfaceAdjacencyList[i] = ipv4.Assign (deviceAdjacencyList[i]);
     }
@@ -142,7 +142,7 @@ main (int argc, char *argv[])
   //normally wouldn't need a loop here but the server IP address is different
   //on each p2p subnet
   ApplicationContainer clientApps;
-  for(uint32_t i=0; i<clientNodes.GetN (); ++i)
+  for (uint32_t i = 0; i < clientNodes.GetN (); ++i)
     {
       AddressValue remoteAddress
         (InetSocketAddress (interfaceAdjacencyList[i].GetAddress (0), port));

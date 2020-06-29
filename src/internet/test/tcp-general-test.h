@@ -59,8 +59,7 @@ public:
   static TypeId GetTypeId (void);
 
   TcpSocketMsgBase () : TcpSocketBase ()
-  {
-  }
+  {}
 
   /**
    * \brief Constructor.
@@ -179,8 +178,7 @@ public:
       m_bytesToAck (125),
       m_bytesLeftToBeAcked (0),
       m_lastAckedSeq (1)
-  {
-  }
+  {}
 
   /**
    * \brief Constructor.
@@ -191,8 +189,7 @@ public:
       m_bytesToAck (other.m_bytesToAck),
       m_bytesLeftToBeAcked (other.m_bytesLeftToBeAcked),
       m_lastAckedSeq (other.m_lastAckedSeq)
-  {
-  }
+  {}
 
   /**
    * \brief Set the bytes to be ACKed.
@@ -614,7 +611,10 @@ protected:
    *
    * \param pktSize size of the packet
    */
-  void SetAppPktSize (uint32_t pktSize) { m_pktSize = pktSize; }
+  void SetAppPktSize (uint32_t pktSize)
+  {
+    m_pktSize = pktSize;
+  }
 
   /**
    * \brief Set app packet count
@@ -623,49 +623,70 @@ protected:
    *
    * \param pktCount count of packets to generate
    */
-  void SetAppPktCount (uint32_t pktCount) { m_pktCount = pktCount; }
+  void SetAppPktCount (uint32_t pktCount)
+  {
+    m_pktCount = pktCount;
+  }
 
   /**
    * \brief Interval between app-generated packet
    *
    * \param pktInterval interval
    */
-  void SetAppPktInterval (Time pktInterval) { m_interPacketInterval = pktInterval; }
+  void SetAppPktInterval (Time pktInterval)
+  {
+    m_interPacketInterval = pktInterval;
+  }
 
   /**
    * \brief Propagation delay of the bottleneck link
    *
    * \param propDelay propagation delay
    */
-  void SetPropagationDelay (Time propDelay) { m_propagationDelay = propDelay; }
+  void SetPropagationDelay (Time propDelay)
+  {
+    m_propagationDelay = propDelay;
+  }
 
   /**
    * \brief Set the initial time at which the application sends the first data packet
    *
    * \param startTime start time
    */
-  void SetTransmitStart (Time startTime) { m_startTime = startTime; }
+  void SetTransmitStart (Time startTime)
+  {
+    m_startTime = startTime;
+  }
 
   /**
    * \brief Congestion control of the sender socket
    *
    * \param congControl typeid of the congestion control algorithm
    */
-  void SetCongestionControl (TypeId congControl) { m_congControlTypeId = congControl; }
+  void SetCongestionControl (TypeId congControl)
+  {
+    m_congControlTypeId = congControl;
+  }
 
   /**
    * \brief recovery algorithm of the sender socket
    *
    * \param recovery typeid of the recovery algorithm
    */
-  void SetRecoveryAlgorithm (TypeId reccovery) { m_recoveryTypeId = reccovery; }
+  void SetRecoveryAlgorithm (TypeId reccovery)
+  {
+    m_recoveryTypeId = reccovery;
+  }
 
   /**
    * \brief MTU of the bottleneck link
    *
    * \param mtu MTU
    */
-  void SetMTU (uint32_t mtu) { m_mtu = mtu; }
+  void SetMTU (uint32_t mtu)
+  {
+    m_mtu = mtu;
+  }
 
   /**
    * \brief State on Ack state machine changes
@@ -951,8 +972,7 @@ protected:
    * \brief Performs the (eventual) final checks through test asserts
    */
   virtual void FinalChecks ()
-  {
-  }
+  {}
 
   /**
    * \brief Get the channel Propagation Delay

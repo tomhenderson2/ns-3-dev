@@ -281,7 +281,7 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
       //
       NS_FATAL_ERROR ("TapFdNetDeviceHelper::CreateFileDescriptor(): Back from execlp(), status = " <<
                       status << ", errno = " << ::strerror (errno));
-      }
+    }
   else
     {
       NS_LOG_DEBUG ("Parent process");

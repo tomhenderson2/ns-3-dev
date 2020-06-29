@@ -44,7 +44,7 @@ NS_LOG_COMPONENT_DEFINE ("BuildingsPathlossTest");
 
 /**
  * This TestSuite tests the BuildingPathlossModel by reproducing
- * several communication scenarios 
+ * several communication scenarios
  */
 
 
@@ -143,12 +143,10 @@ BuildingsPathlossTestCase::BuildingsPathlossTestCase (double freq, uint16_t m1, 
     m_env (env),
     m_city (city),
     m_lossRef (refValue)
-{
-}
+{}
 
 BuildingsPathlossTestCase::~BuildingsPathlossTestCase ()
-{
-}
+{}
 
 void
 BuildingsPathlossTestCase::DoRun (void)
@@ -156,13 +154,13 @@ BuildingsPathlossTestCase::DoRun (void)
   NS_LOG_FUNCTION (this);
 
   // the building basically occupies the negative x plane, so any node
-  // in this area will fall in the building 
+  // in this area will fall in the building
   Ptr<Building> building1 = CreateObject<Building> ();
   building1->SetBoundaries (Box (-3000, -1, -4000, 4000.0, 0.0, 12));
   building1->SetBuildingType (Building::Residential);
   building1->SetExtWallsType (Building::ConcreteWithWindows);
   building1->SetNFloors (3);
-  
+
   Ptr<MobilityModel> mma = CreateMobilityModel (m_mobilityModelIndex1);
   Ptr<MobilityModel> mmb = CreateMobilityModel (m_mobilityModelIndex2);
 
@@ -179,7 +177,7 @@ BuildingsPathlossTestCase::DoRun (void)
 
   NS_LOG_INFO ("Calculated loss: " << loss);
   NS_LOG_INFO ("Theoretical loss: " << m_lossRef);
- 
+
   NS_TEST_ASSERT_MSG_EQ_TOL (loss, m_lossRef, 0.1, "Wrong loss !");
   Simulator::Destroy ();
 }
@@ -195,7 +193,7 @@ BuildingsPathlossTestCase::CreateMobilityModel (uint16_t index)
    * constructor of the test suite, which caused subtle bugs due to
    * "static initialization order fiasco". An example of such a subtle
    * bug is that logging via NS_LOG failed for some modules.
-   * 
+   *
    */
 
   double hm = 1;
@@ -203,67 +201,67 @@ BuildingsPathlossTestCase::CreateMobilityModel (uint16_t index)
   double henbHeight = 10.0;
 
   Ptr<MobilityModel> mm;
-  
+
   switch (index)
     {
-    case 1:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (0.0, 0.0, hb));
-      break;
+      case 1:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (0.0, 0.0, hb));
+        break;
 
-    case 2:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (2000, 0.0, hm));
-      break;
+      case 2:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (2000, 0.0, hm));
+        break;
 
-    case 3:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (100, 0.0, hm));
-      break;
+      case 3:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (100, 0.0, hm));
+        break;
 
-    case 4:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (900, 0.0, hm));
-      break;
+      case 4:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (900, 0.0, hm));
+        break;
 
-    case 5:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (-5, 0.0, hm));
-      break;
+      case 5:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (-5, 0.0, hm));
+        break;
 
-    case 6:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (-5, 30, henbHeight));
-      break;
+      case 6:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (-5, 30, henbHeight));
+        break;
 
-    case 7:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (-2000, 0.0, hm));
-      break;
+      case 7:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (-2000, 0.0, hm));
+        break;
 
-    case 8:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (-100, 0.0, hm));
-      break;
+      case 8:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (-100, 0.0, hm));
+        break;
 
-    case 9:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (0, 0.0, hm));
-      break;
+      case 9:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (0, 0.0, hm));
+        break;
 
-    case 10:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (-100, 0.0, henbHeight));
-      break;
+      case 10:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (-100, 0.0, henbHeight));
+        break;
 
-    case 11:
-      mm = CreateObject<ConstantPositionMobilityModel> ();
-      mm->SetPosition (Vector (-500, 0.0, henbHeight));
-      break;
+      case 11:
+        mm = CreateObject<ConstantPositionMobilityModel> ();
+        mm->SetPosition (Vector (-500, 0.0, henbHeight));
+        break;
 
-    default:
-      mm = 0;
-      break;
+      default:
+        mm = 0;
+        break;
     }
   Ptr<MobilityBuildingInfo> buildingInfo = CreateObject<MobilityBuildingInfo> ();
   mm->AggregateObject (buildingInfo); // operation usually done by BuildingsHelper::Install

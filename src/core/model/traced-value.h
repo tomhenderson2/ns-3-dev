@@ -79,17 +79,17 @@ namespace TracedValueCallback {
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (* Bool)  (bool     oldValue, bool     newValue);
-typedef void (* Int8)  (int8_t   oldValue, int8_t   newValue);
-typedef void (* Uint8) (uint8_t  oldValue, uint8_t  newValue);
-typedef void (* Int16) (int16_t  oldValue, int16_t  newValue);
-typedef void (* Uint16)(uint16_t oldValue, uint16_t newValue);
-typedef void (* Int32) (int32_t  oldValue, int32_t  newValue);
-typedef void (* Uint32)(uint32_t oldValue, uint32_t newValue);
-typedef void (* Int64) (int64_t  oldValue, int64_t  newValue);
-typedef void (* Uint64)(uint64_t oldValue, uint64_t newValue);
-typedef void (* Double)(double   oldValue, double   newValue);
-typedef void (* Void)  (void);
+typedef void (*Bool)(bool     oldValue, bool     newValue);
+typedef void (*Int8)(int8_t   oldValue, int8_t   newValue);
+typedef void (*Uint8)(uint8_t  oldValue, uint8_t  newValue);
+typedef void (*Int16)(int16_t  oldValue, int16_t  newValue);
+typedef void (*Uint16)(uint16_t oldValue, uint16_t newValue);
+typedef void (*Int32)(int32_t  oldValue, int32_t  newValue);
+typedef void (*Uint32)(uint32_t oldValue, uint32_t newValue);
+typedef void (*Int64)(int64_t  oldValue, int64_t  newValue);
+typedef void (*Uint64)(uint64_t oldValue, uint64_t newValue);
+typedef void (*Double)(double   oldValue, double   newValue);
+typedef void (*Void)(void);
 /**@}*/
 }  // namespace TracedValueCallback
 
@@ -457,222 +457,222 @@ bool operator > (const U &lhs, const TracedValue<T> &rhs)
  *     the underlying values.
  */
 template <typename T, typename U>
-auto operator + (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () + rhs.Get ())>
+auto operator + (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () + rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x+x");
-  return TracedValue<decltype(lhs.Get () + rhs.Get ())> (lhs.Get () + rhs.Get ());
+  return TracedValue<decltype (lhs.Get () + rhs.Get ())> (lhs.Get () + rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator + (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () + rhs)>
+auto operator + (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () + rhs)>
 {
   TRACED_VALUE_DEBUG ("x+");
-  return TracedValue<decltype(lhs.Get () + rhs)> (lhs.Get () + rhs);
+  return TracedValue<decltype (lhs.Get () + rhs)> (lhs.Get () + rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator + (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs + rhs.Get ())>
+auto operator + (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs + rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("+x");
-  return TracedValue<decltype(lhs + rhs.Get ())> (lhs + rhs.Get ());
+  return TracedValue<decltype (lhs + rhs.Get ())> (lhs + rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator - (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () - rhs.Get ())>
+auto operator - (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () - rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x-x");
-  return TracedValue<decltype(lhs.Get () - rhs.Get ())> (lhs.Get () - rhs.Get ());
+  return TracedValue<decltype (lhs.Get () - rhs.Get ())> (lhs.Get () - rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator - (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () - rhs)>
+auto operator - (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () - rhs)>
 {
   TRACED_VALUE_DEBUG ("x-");
-  return TracedValue<decltype(lhs.Get () - rhs)> (lhs.Get () - rhs);
+  return TracedValue<decltype (lhs.Get () - rhs)> (lhs.Get () - rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator - (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs - rhs.Get ())>
+auto operator - (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs - rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("-x");
-  return TracedValue<decltype(lhs - rhs.Get ())> (lhs - rhs.Get ());
+  return TracedValue<decltype (lhs - rhs.Get ())> (lhs - rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator * (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () * rhs.Get ())>
+auto operator * (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () * rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x*x");
-  return TracedValue<decltype(lhs.Get () * rhs.Get ())> (lhs.Get () * rhs.Get ());
+  return TracedValue<decltype (lhs.Get () * rhs.Get ())> (lhs.Get () * rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator * (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () * rhs)>
+auto operator * (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () * rhs)>
 {
   TRACED_VALUE_DEBUG ("x*");
-  return TracedValue<decltype(lhs.Get () * rhs)> (lhs.Get () * rhs);
+  return TracedValue<decltype (lhs.Get () * rhs)> (lhs.Get () * rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator * (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs + rhs.Get ())>
+auto operator * (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs + rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("*x");
-  return TracedValue<decltype(lhs + rhs.Get ())> (lhs * rhs.Get ());
+  return TracedValue<decltype (lhs + rhs.Get ())> (lhs * rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator / (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () / rhs.Get ())>
+auto operator / (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () / rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x/x");
-  return TracedValue<decltype(lhs.Get () / rhs.Get ())> (lhs.Get () / rhs.Get ());
+  return TracedValue<decltype (lhs.Get () / rhs.Get ())> (lhs.Get () / rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator / (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () / rhs)>
+auto operator / (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () / rhs)>
 {
   TRACED_VALUE_DEBUG ("x/");
-  return TracedValue<decltype(lhs.Get () / rhs)> (lhs.Get () / rhs);
+  return TracedValue<decltype (lhs.Get () / rhs)> (lhs.Get () / rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator / (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs / rhs.Get ())>
+auto operator / (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs / rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("/x");
-  return TracedValue<decltype(lhs / rhs.Get ())> (lhs / rhs.Get ());
+  return TracedValue<decltype (lhs / rhs.Get ())> (lhs / rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator % (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () % rhs.Get ())>
+auto operator % (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () % rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x%x");
-  return TracedValue<decltype(lhs.Get () % rhs.Get ())> (lhs.Get () % rhs.Get ());
+  return TracedValue<decltype (lhs.Get () % rhs.Get ())> (lhs.Get () % rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator % (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () % rhs)>
+auto operator % (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () % rhs)>
 {
   TRACED_VALUE_DEBUG ("x%");
-  return TracedValue<decltype(lhs.Get () % rhs)> (lhs.Get () % rhs);
+  return TracedValue<decltype (lhs.Get () % rhs)> (lhs.Get () % rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator % (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs % rhs.Get ())>
+auto operator % (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs % rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("%x");
-  return TracedValue<decltype(lhs % rhs.Get ())> (lhs % rhs.Get ());
+  return TracedValue<decltype (lhs % rhs.Get ())> (lhs % rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator ^ (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () ^ rhs.Get ())>
+auto operator ^ (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () ^ rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x^x");
-  return TracedValue<decltype(lhs.Get () ^ rhs.Get ())> (lhs.Get () ^ rhs.Get ());
+  return TracedValue<decltype (lhs.Get () ^ rhs.Get ())> (lhs.Get () ^ rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator ^ (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () ^ rhs)>
+auto operator ^ (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () ^ rhs)>
 {
   TRACED_VALUE_DEBUG ("x^");
-  return TracedValue<decltype(lhs.Get () ^ rhs)> (lhs.Get () ^ rhs);
+  return TracedValue<decltype (lhs.Get () ^ rhs)> (lhs.Get () ^ rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator ^ (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs ^ rhs.Get ())>
+auto operator ^ (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs ^ rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("^x");
-  return TracedValue<decltype(lhs ^ rhs.Get ())> (lhs ^ rhs.Get ());
+  return TracedValue<decltype (lhs ^ rhs.Get ())> (lhs ^ rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator | (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () | rhs.Get ())>
+auto operator | (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () | rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x|x");
-  return TracedValue<decltype(lhs.Get () | rhs.Get ())> (lhs.Get () | rhs.Get ());
+  return TracedValue<decltype (lhs.Get () | rhs.Get ())> (lhs.Get () | rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator | (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () | rhs)>
+auto operator | (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () | rhs)>
 {
   TRACED_VALUE_DEBUG ("x|");
-  return TracedValue<decltype(lhs.Get () | rhs)> (lhs.Get () | rhs);
+  return TracedValue<decltype (lhs.Get () | rhs)> (lhs.Get () | rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator | (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs | rhs.Get ())>
+auto operator | (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs | rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("|x");
-  return TracedValue<decltype(lhs | rhs.Get ())> (lhs | rhs.Get ());
+  return TracedValue<decltype (lhs | rhs.Get ())> (lhs | rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator & (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () & rhs.Get ())>
+auto operator & (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () & rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x&x");
-  return TracedValue<decltype(lhs.Get () & rhs.Get ())> (lhs.Get () & rhs.Get ());
+  return TracedValue<decltype (lhs.Get () & rhs.Get ())> (lhs.Get () & rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator & (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () & rhs)>
+auto operator & (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () & rhs)>
 {
   TRACED_VALUE_DEBUG ("x&");
-  return TracedValue<decltype(lhs.Get () & rhs)> (lhs.Get () & rhs);
+  return TracedValue<decltype (lhs.Get () & rhs)> (lhs.Get () & rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator & (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs & rhs.Get ())>
+auto operator & (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs & rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("&x");
-  return TracedValue<decltype(lhs & rhs.Get ())> (lhs & rhs.Get ());
+  return TracedValue<decltype (lhs & rhs.Get ())> (lhs & rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator << (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () << rhs.Get ())>
+auto operator << (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () << rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x<<x");
-  return TracedValue<decltype(lhs.Get () << rhs.Get ())> (lhs.Get () << rhs.Get ());
+  return TracedValue<decltype (lhs.Get () << rhs.Get ())> (lhs.Get () << rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator << (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () << rhs)>
+auto operator << (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () << rhs)>
 {
   TRACED_VALUE_DEBUG ("x<<");
-  return TracedValue<decltype(lhs.Get () << rhs)> (lhs.Get () << rhs);
+  return TracedValue<decltype (lhs.Get () << rhs)> (lhs.Get () << rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator << (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs << rhs.Get ())>
+auto operator << (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs << rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("<<x");
-  return TracedValue<decltype(lhs << rhs.Get ())> (lhs << rhs.Get ());
+  return TracedValue<decltype (lhs << rhs.Get ())> (lhs << rhs.Get ());
 }
 
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator >> (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype(lhs.Get () >> rhs.Get ())>
+auto operator >> (const TracedValue<T> &lhs, const TracedValue<U> &rhs)->TracedValue<decltype (lhs.Get () >> rhs.Get ())>
 {
   TRACED_VALUE_DEBUG ("x>>x");
-  return TracedValue<decltype(lhs.Get () >> rhs.Get ())> (lhs.Get () >> rhs.Get ());
+  return TracedValue<decltype (lhs.Get () >> rhs.Get ())> (lhs.Get () >> rhs.Get ());
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator >> (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype(lhs.Get () >> rhs)>
+auto operator >> (const TracedValue<T> &lhs, const U &rhs)->TracedValue<decltype (lhs.Get () >> rhs)>
 {
   TRACED_VALUE_DEBUG ("x>>");
-  return TracedValue<decltype(lhs.Get () >> rhs)> (lhs.Get () >> rhs);
+  return TracedValue<decltype (lhs.Get () >> rhs)> (lhs.Get () >> rhs);
 }
 /** \copydoc operator+(const TracedValue<T>&lhs,const TracedValue<U>&rhs) */
 template <typename T, typename U>
-auto operator >> (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype(lhs >> rhs.Get ())>
+auto operator >> (const U &lhs, const TracedValue<T> &rhs)->TracedValue<decltype (lhs >> rhs.Get ())>
 {
   TRACED_VALUE_DEBUG (">>x");
-  return TracedValue<decltype(lhs >> rhs.Get ())> (lhs >> rhs.Get ());
+  return TracedValue<decltype (lhs >> rhs.Get ())> (lhs >> rhs.Get ());
 }
 
 /**

@@ -1,6 +1,6 @@
 /* -*-  Mode: C++; c-file-style: "gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2016 Sébastien Deronne
+ * Copyright (c) 2016 Sbastien Deronne
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ht-operation.h"
@@ -493,23 +493,23 @@ std::ostream &
 operator << (std::ostream &os, const HtOperation &htOperation)
 {
   os << bool (htOperation.GetPrimaryChannel ())
-     << "|" << +htOperation.GetSecondaryChannelOffset ()
-     << "|" << bool (htOperation.GetStaChannelWidth ())
-     << "|" << bool (htOperation.GetRifsMode ())
-     << "|" << +htOperation.GetHtProtection ()
-     << "|" << bool (htOperation.GetNonGfHtStasPresent ())
-     << "|" << bool (htOperation.GetObssNonHtStasPresent ())
-     << "|" << bool (htOperation.GetDualBeacon ())
-     << "|" << bool (htOperation.GetDualCtsProtection ())
-     << "|" << bool (htOperation.GetStbcBeacon ())
-     << "|" << bool (htOperation.GetLSigTxopProtectionFullSupport ())
-     << "|" << bool (htOperation.GetPcoActive ())
-     << "|" << bool (htOperation.GetPhase ())
-     << "|" << htOperation.GetRxHighestSupportedDataRate ()
-     << "|" << bool (htOperation.GetTxMcsSetDefined ())
-     << "|" << bool (htOperation.GetTxRxMcsSetUnequal ())
-     << "|" << +htOperation.GetTxMaxNSpatialStreams ()
-     << "|" << bool (htOperation.GetTxUnequalModulation ()) << "|";
+  << "|" << +htOperation.GetSecondaryChannelOffset ()
+  << "|" << bool (htOperation.GetStaChannelWidth ())
+  << "|" << bool (htOperation.GetRifsMode ())
+  << "|" << +htOperation.GetHtProtection ()
+  << "|" << bool (htOperation.GetNonGfHtStasPresent ())
+  << "|" << bool (htOperation.GetObssNonHtStasPresent ())
+  << "|" << bool (htOperation.GetDualBeacon ())
+  << "|" << bool (htOperation.GetDualCtsProtection ())
+  << "|" << bool (htOperation.GetStbcBeacon ())
+  << "|" << bool (htOperation.GetLSigTxopProtectionFullSupport ())
+  << "|" << bool (htOperation.GetPcoActive ())
+  << "|" << bool (htOperation.GetPhase ())
+  << "|" << htOperation.GetRxHighestSupportedDataRate ()
+  << "|" << bool (htOperation.GetTxMcsSetDefined ())
+  << "|" << bool (htOperation.GetTxRxMcsSetUnequal ())
+  << "|" << +htOperation.GetTxMaxNSpatialStreams ()
+  << "|" << bool (htOperation.GetTxUnequalModulation ()) << "|";
   for (uint8_t i = 0; i < MAX_SUPPORTED_MCS; i++)
     {
       os << htOperation.IsSupportedMcs (i) << " ";

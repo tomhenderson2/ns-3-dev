@@ -42,8 +42,7 @@ ServiceFlowRecord::ServiceFlowRecord (void)
 }
 
 ServiceFlowRecord::~ServiceFlowRecord (void)
-{
-}
+{}
 
 void
 ServiceFlowRecord::SetGrantSize (uint32_t grantSize)

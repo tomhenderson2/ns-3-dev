@@ -32,7 +32,7 @@ class RemoteChannelBundle;
 
 /*
  * \ingroup mpi
- * 
+ *
  * \brief Singleton for managing the RemoteChannelBundles for each process.
  *
  * Manages collective tasks associated with the bundle collection.
@@ -54,7 +54,7 @@ public:
 
   /**
    * \return number of remote channel bundles
-   * 
+   *
    */
   static std::size_t Size (void);
 
@@ -80,12 +80,10 @@ private:
    * Private ctor to prevent creation outside of singleton pattern.
    */
   RemoteChannelBundleManager ()
-  {
-  }
+  {}
 
   ~RemoteChannelBundleManager ()
-  {
-  }
+  {}
 
   /*
    * Container for all remote channel bundles for this task.

@@ -64,8 +64,8 @@ public:
    *
    * \param a receiver MAC address
    */
-  FlameTag (Mac48Address a = Mac48Address ()) :
-    receiver (a){}
+  FlameTag (Mac48Address a = Mac48Address ())
+    : receiver (a){}
 
   /**
    * \brief Get the type ID.
@@ -144,6 +144,7 @@ public:
   void Report (std::ostream & os) const;
   /// Reset statistics function
   void ResetStats ();
+
 private:
   /**
    * assignment operator

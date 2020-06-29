@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2018 Sébastien Deronne
+ * Copyright (c) 2018 Sbastien Deronne
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "wifi-phy-header.h"
@@ -27,12 +27,10 @@ NS_OBJECT_ENSURE_REGISTERED (DsssSigHeader);
 DsssSigHeader::DsssSigHeader ()
   : m_rate (0b00001010),
     m_length (0)
-{
-}
+{}
 
 DsssSigHeader::~DsssSigHeader ()
-{
-}
+{}
 
 TypeId
 DsssSigHeader::GetTypeId (void)
@@ -155,12 +153,10 @@ NS_OBJECT_ENSURE_REGISTERED (LSigHeader);
 LSigHeader::LSigHeader ()
   : m_rate (0b1101),
     m_length (0)
-{
-}
+{}
 
 LSigHeader::~LSigHeader ()
-{
-}
+{}
 
 TypeId
 LSigHeader::GetTypeId (void)
@@ -340,12 +336,10 @@ HtSigHeader::HtSigHeader ()
     m_htLength (0),
     m_aggregation (0),
     m_sgi (0)
-{
-}
+{}
 
 HtSigHeader::~HtSigHeader ()
-{
-}
+{}
 
 TypeId
 HtSigHeader::GetTypeId (void)
@@ -479,12 +473,10 @@ VhtSigHeader::VhtSigHeader ()
     m_sgi_disambiguation (0),
     m_suMcs (0),
     m_mu (false)
-{
-}
+{}
 
 VhtSigHeader::~VhtSigHeader ()
-{
-}
+{}
 
 TypeId
 VhtSigHeader::GetTypeId (void)
@@ -604,7 +596,7 @@ VhtSigHeader::SetShortGuardIntervalDisambiguation (bool disambiguation)
 {
   m_sgi_disambiguation = disambiguation ? 1 : 0;
 }
-  
+
 bool
 VhtSigHeader::GetShortGuardIntervalDisambiguation (void) const
 {
@@ -690,12 +682,10 @@ HeSigHeader::HeSigHeader ()
     m_gi_ltf_size (0),
     m_nsts (0),
     m_mu (false)
-{
-}
+{}
 
 HeSigHeader::~HeSigHeader ()
-{
-}
+{}
 
 TypeId
 HeSigHeader::GetTypeId (void)

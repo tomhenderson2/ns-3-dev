@@ -33,6 +33,7 @@ class NetworkAllocatorHelperTestCase : public TestCase
 {
 public:
   NetworkAllocatorHelperTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -40,8 +41,7 @@ private:
 
 NetworkAllocatorHelperTestCase::NetworkAllocatorHelperTestCase ()
   : TestCase ("Make sure the network allocator part is working on some common network prefixes.")
-{
-}
+{}
 
 void
 NetworkAllocatorHelperTestCase::DoTeardown (void)
@@ -85,6 +85,7 @@ class AddressAllocatorHelperTestCase : public TestCase
 {
 public:
   AddressAllocatorHelperTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -92,8 +93,7 @@ private:
 
 AddressAllocatorHelperTestCase::AddressAllocatorHelperTestCase ()
   : TestCase ("Make sure the address allocator part is working")
-{
-}
+{}
 
 void
 AddressAllocatorHelperTestCase::DoTeardown (void)
@@ -144,8 +144,7 @@ public:
 
 ResetAllocatorHelperTestCase::ResetAllocatorHelperTestCase ()
   : TestCase ("Make sure the reset to base behavior is working")
-{
-}
+{}
 
 void
 ResetAllocatorHelperTestCase::DoRun (void)
@@ -155,7 +154,7 @@ ResetAllocatorHelperTestCase::DoRun (void)
   Ipv4AddressHelper h;
 
   //
-  // We're going to use some of the same addresses allocated above, 
+  // We're going to use some of the same addresses allocated above,
   // so reset the Ipv4AddressGenerator to make it forget we did.
   //
 
@@ -216,12 +215,10 @@ private:
 
 IpAddressHelperTestCasev4::IpAddressHelperTestCasev4 ()
   : TestCase ("IpAddressHelper Ipv4 test case (similar to IPv6)")
-{
-}
+{}
 
 IpAddressHelperTestCasev4::~IpAddressHelperTestCasev4 ()
-{
-}
+{}
 
 void
 IpAddressHelperTestCasev4::DoRun (void)
@@ -252,7 +249,7 @@ IpAddressHelperTestCasev4::DoRun (void)
   ip1.SetBase ("192.168.0.0", "255.255.255.0", "0.0.0.100");
   ipAddr1 = ip1.NewAddress ();
   NS_TEST_ASSERT_MSG_EQ (ipAddr1, Ipv4Address ("192.168.0.100"), "Ipv4AddressHelper failure");
-  
+
   // rollover
   ip1.SetBase ("192.168.0.0", "255.255.255.0", "0.0.0.254");
   ipAddr1 = ip1.NewAddress (); // .254
@@ -289,6 +286,7 @@ class Ipv4AddressHelperTestSuite : public TestSuite
 {
 public:
   Ipv4AddressHelperTestSuite ();
+
 private:
 };
 

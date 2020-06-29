@@ -54,7 +54,7 @@ RunSingleSample (std::string mode, Ptr<EmpiricalRandomVariable> erv)
 {
   std::cout << "------------------------------" << std::endl;
   std::cout << "Sampling " << mode << std::endl;
-  
+
   std::cout << std::endl;
   std::cout << "Binned sample" << std::endl;
   double value = erv->GetValue ();
@@ -178,7 +178,7 @@ int main (int argc, char *argv[])
     {
       std::cout << "Antithetic sampling disabled" << std::endl;
     }
-  
+
   // Create the ERV in sampling mode
   Ptr<EmpiricalRandomVariable> erv = CreateObject<EmpiricalRandomVariable> ();
   erv->SetInterpolate (false);
@@ -201,7 +201,7 @@ int main (int argc, char *argv[])
       std::cout << std::endl;
       return 0;
     }
-  
+
   RunBothModes ("normal", erv, n);
 
   if (!disableAnti)
@@ -210,6 +210,6 @@ int main (int argc, char *argv[])
       RunBothModes ("antithetic", erv, n);
       erv->SetAntithetic (false);
     }
-  
+
   return 0;
 }

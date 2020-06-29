@@ -90,8 +90,7 @@ LteInterferenceHardFrTestCase::LteInterferenceHardFrTestCase (std::string name, 
 }
 
 LteInterferenceHardFrTestCase::~LteInterferenceHardFrTestCase ()
-{
-}
+{}
 
 void
 LteInterferenceHardFrTestCase::DoRun (void)
@@ -252,8 +251,7 @@ LteInterferenceStrictFrTestCase::LteInterferenceStrictFrTestCase (std::string na
 }
 
 LteInterferenceStrictFrTestCase::~LteInterferenceStrictFrTestCase ()
-{
-}
+{}
 
 void
 LteInterferenceStrictFrTestCase::DoRun (void)

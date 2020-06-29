@@ -110,64 +110,64 @@ BriteTopologyHelper::BuildBriteNodeInfoList (void)
 
       switch (g->GetNodePtr (i)->GetNodeInfo ()->GetNodeType ())
         {
-        case brite::NodeConf::RT_NODE:
+          case brite::NodeConf::RT_NODE:
 
-          if (((brite::RouterNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASId () == -1)
-            {
-              m_numAs = nodeInfo.asId = 0;
-            }
-          else
-            {
-              m_numAs = nodeInfo.asId = ((brite::RouterNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASId ();
-            }
+            if (((brite::RouterNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASId () == -1)
+              {
+                m_numAs = nodeInfo.asId = 0;
+              }
+            else
+              {
+                m_numAs = nodeInfo.asId = ((brite::RouterNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASId ();
+              }
 
-          switch (((brite::RouterNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetRouterType ())
-            {
-            case brite::RouterNodeConf::RT_NONE:
-              nodeInfo.type = "RT_NONE ";
-              break;
-            case brite::RouterNodeConf::RT_LEAF:
-              nodeInfo.type = "RT_LEAF ";
-              break;
-            case brite::RouterNodeConf::RT_BORDER:
-              nodeInfo.type = "RT_BORDER";
-              break;
-            case brite::RouterNodeConf::RT_STUB:
-              nodeInfo.type = "RT_STUB ";
-              break;
-            case brite::RouterNodeConf::RT_BACKBONE:
-              nodeInfo.type = "RT_BACKBONE ";
-              break;
-            default:
-              NS_FATAL_ERROR ("Topology::Output(): Improperly classfied Router node encountered...");
-            }
-          break;
+            switch (((brite::RouterNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetRouterType ())
+              {
+                case brite::RouterNodeConf::RT_NONE:
+                  nodeInfo.type = "RT_NONE ";
+                  break;
+                case brite::RouterNodeConf::RT_LEAF:
+                  nodeInfo.type = "RT_LEAF ";
+                  break;
+                case brite::RouterNodeConf::RT_BORDER:
+                  nodeInfo.type = "RT_BORDER";
+                  break;
+                case brite::RouterNodeConf::RT_STUB:
+                  nodeInfo.type = "RT_STUB ";
+                  break;
+                case brite::RouterNodeConf::RT_BACKBONE:
+                  nodeInfo.type = "RT_BACKBONE ";
+                  break;
+                default:
+                  NS_FATAL_ERROR ("Topology::Output(): Improperly classfied Router node encountered...");
+              }
+            break;
 
-        case brite::NodeConf::AS_NODE:
-          m_numAs = nodeInfo.asId =
-              ((brite::ASNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASId ();
+          case brite::NodeConf::AS_NODE:
+            m_numAs = nodeInfo.asId =
+                ((brite::ASNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASId ();
 
-          switch (((brite::ASNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASType ())
-            {
-            case brite::ASNodeConf::AS_NONE:
-              nodeInfo.type = "AS_NONE ";
-              break;
-            case brite::ASNodeConf::AS_LEAF:
-              nodeInfo.type = "AS_LEAF ";
-              break;
-            case brite::ASNodeConf::AS_STUB:
-              nodeInfo.type = "AS_STUB ";
-              break;
-            case brite::ASNodeConf::AS_BORDER:
-              nodeInfo.type = "AS_BORDER ";
-              break;
-            case brite::ASNodeConf::AS_BACKBONE:
-              nodeInfo.type = "AS_BACKBONE ";
-              break;
-            default:
-              NS_FATAL_ERROR ("Topology::Output(): Improperly classfied AS node encountered...");
-            }
-          break;
+            switch (((brite::ASNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASType ())
+              {
+                case brite::ASNodeConf::AS_NONE:
+                  nodeInfo.type = "AS_NONE ";
+                  break;
+                case brite::ASNodeConf::AS_LEAF:
+                  nodeInfo.type = "AS_LEAF ";
+                  break;
+                case brite::ASNodeConf::AS_STUB:
+                  nodeInfo.type = "AS_STUB ";
+                  break;
+                case brite::ASNodeConf::AS_BORDER:
+                  nodeInfo.type = "AS_BORDER ";
+                  break;
+                case brite::ASNodeConf::AS_BACKBONE:
+                  nodeInfo.type = "AS_BACKBONE ";
+                  break;
+                default:
+                  NS_FATAL_ERROR ("Topology::Output(): Improperly classfied AS node encountered...");
+              }
+            break;
         }
 
       m_briteNodeInfoList.push_back (nodeInfo);
@@ -197,69 +197,69 @@ BriteTopologyHelper::BuildBriteEdgeInfoList (void)
 
       switch ((*el)->GetConf ()->GetEdgeType ())
         {
-        case brite::EdgeConf::RT_EDGE:
-          edgeInfo.delay = ((brite::RouterEdgeConf*)((*el)->GetConf ()))->GetDelay ();
-          edgeInfo.bandwidth = (*el)->GetConf ()->GetBW ();
-          //If there is only one AS, BRITE will use -1 as AS Number.  We want it to be 0 instead.
-          edgeInfo.asFrom = (((brite::RouterNodeConf*)((*el)->GetSrc ()->GetNodeInfo ()))->GetASId () == -1) ? 0 : ((brite::RouterNodeConf*)((*el)->GetSrc ()->GetNodeInfo ()))->GetASId ();
-          edgeInfo.asTo = (((brite::RouterNodeConf*)((*el)->GetDst ()->GetNodeInfo ()))->GetASId () == -1) ? 0 : ((brite::RouterNodeConf*)((*el)->GetDst ()->GetNodeInfo ()))->GetASId ();
-          break;
+          case brite::EdgeConf::RT_EDGE:
+            edgeInfo.delay = ((brite::RouterEdgeConf*)((*el)->GetConf ()))->GetDelay ();
+            edgeInfo.bandwidth = (*el)->GetConf ()->GetBW ();
+            //If there is only one AS, BRITE will use -1 as AS Number.  We want it to be 0 instead.
+            edgeInfo.asFrom = (((brite::RouterNodeConf*)((*el)->GetSrc ()->GetNodeInfo ()))->GetASId () == -1) ? 0 : ((brite::RouterNodeConf*)((*el)->GetSrc ()->GetNodeInfo ()))->GetASId ();
+            edgeInfo.asTo = (((brite::RouterNodeConf*)((*el)->GetDst ()->GetNodeInfo ()))->GetASId () == -1) ? 0 : ((brite::RouterNodeConf*)((*el)->GetDst ()->GetNodeInfo ()))->GetASId ();
+            break;
 
-        case brite::EdgeConf::AS_EDGE:
-          edgeInfo.delay =  -1;     /* No delay for AS Edges */
-          edgeInfo.bandwidth = (*el)->GetConf ()->GetBW ();
-          edgeInfo.asFrom = ((brite::ASNodeConf*)((*el)->GetSrc ()->GetNodeInfo ()))->GetASId ();
-          edgeInfo.asTo = ((brite::ASNodeConf*)((*el)->GetDst ()->GetNodeInfo ()))->GetASId ();
-          break;
+          case brite::EdgeConf::AS_EDGE:
+            edgeInfo.delay =  -1;   /* No delay for AS Edges */
+            edgeInfo.bandwidth = (*el)->GetConf ()->GetBW ();
+            edgeInfo.asFrom = ((brite::ASNodeConf*)((*el)->GetSrc ()->GetNodeInfo ()))->GetASId ();
+            edgeInfo.asTo = ((brite::ASNodeConf*)((*el)->GetDst ()->GetNodeInfo ()))->GetASId ();
+            break;
 
-        default:
-          NS_FATAL_ERROR ("Topology::Output(): Invalid Edge type encountered...");
+          default:
+            NS_FATAL_ERROR ("Topology::Output(): Invalid Edge type encountered...");
         }
 
       switch ((*el)->GetConf ()->GetEdgeType ())
         {
-        case brite::EdgeConf::RT_EDGE:
-          switch (((brite::RouterEdgeConf*)(*el)->GetConf ())->GetRouterEdgeType ())
-            {
-            case brite::RouterEdgeConf::RT_NONE:
-              edgeInfo.type = "E_RT_NONE ";
-              break;
-            case brite::RouterEdgeConf::RT_STUB:
-              edgeInfo.type = "E_RT_STUB ";
-              break;
-            case brite::RouterEdgeConf::RT_BORDER:
-              edgeInfo.type = "E_RT_BORDER ";
-              break;
-            case brite::RouterEdgeConf::RT_BACKBONE:
-              edgeInfo.type = "E_RT_BACKBONE ";
-              break;
-            default:
-              NS_FATAL_ERROR ("Output(): Invalid router edge type...");
-            }
-          break;
+          case brite::EdgeConf::RT_EDGE:
+            switch (((brite::RouterEdgeConf*)(*el)->GetConf ())->GetRouterEdgeType ())
+              {
+                case brite::RouterEdgeConf::RT_NONE:
+                  edgeInfo.type = "E_RT_NONE ";
+                  break;
+                case brite::RouterEdgeConf::RT_STUB:
+                  edgeInfo.type = "E_RT_STUB ";
+                  break;
+                case brite::RouterEdgeConf::RT_BORDER:
+                  edgeInfo.type = "E_RT_BORDER ";
+                  break;
+                case brite::RouterEdgeConf::RT_BACKBONE:
+                  edgeInfo.type = "E_RT_BACKBONE ";
+                  break;
+                default:
+                  NS_FATAL_ERROR ("Output(): Invalid router edge type...");
+              }
+            break;
 
-        case brite::EdgeConf::AS_EDGE:
-          switch (((brite::ASEdgeConf*)((*el)->GetConf ()))->GetASEdgeType ())
-            {
-            case brite::ASEdgeConf::AS_NONE:
-              edgeInfo.type = "E_AS_NONE ";
-              break;
-            case brite::ASEdgeConf::AS_STUB:
-              edgeInfo.type = "E_AS_STUB ";
-              break;
-            case brite::ASEdgeConf::AS_BORDER:
-              edgeInfo.type = "E_AS_BORDER ";
-              break;
-            case brite::ASEdgeConf::AS_BACKBONE:
-              edgeInfo.type = "E_AS_BACKBONE ";
-              break;
-            default:
-              NS_FATAL_ERROR ("BriteOutput(): Invalid AS edge type...");
-            }
-          break;
+          case brite::EdgeConf::AS_EDGE:
+            switch (((brite::ASEdgeConf*)((*el)->GetConf ()))->GetASEdgeType ())
+              {
+                case brite::ASEdgeConf::AS_NONE:
+                  edgeInfo.type = "E_AS_NONE ";
+                  break;
+                case brite::ASEdgeConf::AS_STUB:
+                  edgeInfo.type = "E_AS_STUB ";
+                  break;
+                case brite::ASEdgeConf::AS_BORDER:
+                  edgeInfo.type = "E_AS_BORDER ";
+                  break;
+                case brite::ASEdgeConf::AS_BACKBONE:
+                  edgeInfo.type = "E_AS_BACKBONE ";
+                  break;
+                default:
+                  NS_FATAL_ERROR ("BriteOutput(): Invalid AS edge type...");
+              }
+            break;
 
-        default:
-          NS_FATAL_ERROR ("BriteOutput(): Invalid edge type...");
+          default:
+            NS_FATAL_ERROR ("BriteOutput(): Invalid edge type...");
 
         }
 
@@ -457,7 +457,7 @@ BriteTopologyHelper::ConstructTopology ()
       // Set the link delay
       // The brite value for delay is given in milliseconds
       m_britePointToPointHelper.SetChannelAttribute ("Delay",
-                                                     TimeValue (Seconds ((*it).delay/1000.0)));
+                                                     TimeValue (Seconds ((*it).delay / 1000.0)));
 
       // The brite value for data rate is given in Mbps
       m_britePointToPointHelper.SetDeviceAttribute ("DataRate",

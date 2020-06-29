@@ -138,10 +138,13 @@ public:
   virtual uint32_t Deserialize (Buffer::Iterator start);
   virtual void Print (std::ostream &os) const;
   virtual TypeId GetInstanceTypeId (void) const;
+
 private:
   Mac8Address m_dest;  //!< The destination address.
   Mac8Address m_src;   //!< The source address.
-  UanProtocolBits m_uanProtocolBits {0};  //!< The type and protocol bits
+  UanProtocolBits m_uanProtocolBits {
+    0
+  };                                      //!< The type and protocol bits
 
 };  // class UanHeaderCommon
 

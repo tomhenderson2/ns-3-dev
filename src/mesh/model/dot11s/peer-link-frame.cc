@@ -28,11 +28,12 @@ namespace ns3 {
 namespace dot11s {
 NS_OBJECT_ENSURE_REGISTERED (PeerLinkOpenStart);
 
-PeerLinkOpenStart::PeerLinkOpenStart () :
-  m_capability (0), m_rates (SupportedRates ()), m_meshId (),
-  m_config (IeConfiguration ())
-{
-}
+PeerLinkOpenStart::PeerLinkOpenStart ()
+  : m_capability (0),
+    m_rates (SupportedRates ()),
+    m_meshId (),
+    m_config (IeConfiguration ())
+{}
 void
 PeerLinkOpenStart::SetPlinkOpenStart (PeerLinkOpenStart::PlinkOpenStartFields fields)
 {
@@ -50,7 +51,7 @@ PeerLinkOpenStart::GetFields () const
   retval.rates = m_rates;
   retval.meshId = m_meshId;
   retval.config = m_config;
-  
+
   return retval;
 }
 TypeId
@@ -80,7 +81,7 @@ PeerLinkOpenStart::Print (std::ostream &os) const
 uint32_t
 PeerLinkOpenStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
+  uint32_t size = 0; //Peering protocol
   size += 2; //capability
   size += m_rates.GetSerializedSize ();
   size += m_rates.extended.GetSerializedSize ();
@@ -92,7 +93,7 @@ void
 PeerLinkOpenStart::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  
+
   i.WriteHtolsbU16 (m_capability);
   i = m_rates.Serialize (i);
   i = m_rates.extended.Serialize (i);
@@ -103,7 +104,7 @@ uint32_t
 PeerLinkOpenStart::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  
+
   m_capability = i.ReadLsbtohU16 ();
   i = m_rates.Deserialize (i);
   i = m_rates.extended.DeserializeIfPresent (i);
@@ -123,7 +124,7 @@ PeerLinkOpenStart::Deserialize (Buffer::Iterator start)
       NS_FATAL_ERROR ("Broken frame: Element ID does not match IE itself!");
     }
   i.Next (m_config.GetInformationFieldSize ());
- 
+
   return i.GetDistanceFrom (start);
 }
 bool
@@ -131,14 +132,13 @@ operator== (const PeerLinkOpenStart & a, const PeerLinkOpenStart & b)
 {
   return ((a.m_capability == b.m_capability)
           && (a.m_meshId.IsEqual (b.m_meshId)) && (a.m_config == b.m_config));
-  
+
 }
 NS_OBJECT_ENSURE_REGISTERED (PeerLinkCloseStart);
 
-PeerLinkCloseStart::PeerLinkCloseStart () :
-  m_meshId ()
-{
-}
+PeerLinkCloseStart::PeerLinkCloseStart ()
+  : m_meshId ()
+{}
 void
 PeerLinkCloseStart::SetPlinkCloseStart (PeerLinkCloseStart::PlinkCloseStartFields fields)
 {
@@ -150,7 +150,7 @@ PeerLinkCloseStart::GetFields () const
   PlinkCloseStartFields retval;
   /// \todo protocol version:
   retval.meshId = m_meshId;
-  
+
   return retval;
 }
 TypeId
@@ -176,7 +176,7 @@ PeerLinkCloseStart::Print (std::ostream &os) const
 uint32_t
 PeerLinkCloseStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
+  uint32_t size = 0; //Peering protocol
   size += m_meshId.GetInformationFieldSize () + 2;
   return size;
 }
@@ -190,7 +190,7 @@ uint32_t
 PeerLinkCloseStart::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  
+
   uint8_t id = i.ReadU8 ();
   uint8_t length = i.ReadU8 ();
   m_meshId.DeserializeInformationField (i, length);
@@ -208,11 +208,12 @@ operator== (const PeerLinkCloseStart & a, const PeerLinkCloseStart & b)
 }
 NS_OBJECT_ENSURE_REGISTERED (PeerLinkConfirmStart);
 
-PeerLinkConfirmStart::PeerLinkConfirmStart () :
-  m_capability (0), m_aid (0), m_rates (SupportedRates ()),
-  m_config (IeConfiguration ())
-{
-}
+PeerLinkConfirmStart::PeerLinkConfirmStart ()
+  : m_capability (0),
+    m_aid (0),
+    m_rates (SupportedRates ()),
+    m_config (IeConfiguration ())
+{}
 void
 PeerLinkConfirmStart::SetPlinkConfirmStart (PeerLinkConfirmStart::PlinkConfirmStartFields fields)
 {
@@ -230,7 +231,7 @@ PeerLinkConfirmStart::GetFields () const
   retval.aid = m_aid;
   retval.rates = m_rates;
   retval.config = m_config;
-  
+
   return retval;
 }
 TypeId
@@ -258,7 +259,7 @@ PeerLinkConfirmStart::Print (std::ostream &os) const
 uint32_t
 PeerLinkConfirmStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
+  uint32_t size = 0; //Peering protocol
   size += 2; //capability
   size += 2; //AID of remote peer
   size += m_rates.GetSerializedSize ();
@@ -270,7 +271,7 @@ void
 PeerLinkConfirmStart::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  
+
   i.WriteHtolsbU16 (m_capability);
   i.WriteHtolsbU16 (m_aid);
   i = m_rates.Serialize (i);
@@ -281,7 +282,7 @@ uint32_t
 PeerLinkConfirmStart::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  
+
   m_capability = i.ReadLsbtohU16 ();
   m_aid = i.ReadLsbtohU16 ();
   i = m_rates.Deserialize (i);

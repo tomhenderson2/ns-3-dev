@@ -81,7 +81,7 @@ ComponentCarrierUe::DoInitialize (void)
 {
   NS_LOG_FUNCTION (this);
   m_phy->Initialize ();
-  m_mac->Initialize();
+  m_mac->Initialize ();
 }
 
 void
@@ -99,7 +99,7 @@ ComponentCarrierUe::GetPhy () const
   return m_phy;
 }
 
-void 
+void
 ComponentCarrierUe::SetMac (Ptr<LteUeMac> s)
 {
   NS_LOG_FUNCTION (this);

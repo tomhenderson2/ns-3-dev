@@ -34,12 +34,12 @@ NS_LOG_COMPONENT_DEFINE ("CosineAntennaModel");
 NS_OBJECT_ENSURE_REGISTERED (CosineAntennaModel);
 
 
-TypeId 
+TypeId
 CosineAntennaModel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::CosineAntennaModel")
     .SetParent<AntennaModel> ()
-    .SetGroupName("Antenna")
+    .SetGroupName ("Antenna")
     .AddConstructor<CosineAntennaModel> ()
     .AddAttribute ("Beamwidth",
                    "The 3dB beamwidth (degrees)",
@@ -62,9 +62,9 @@ CosineAntennaModel::GetTypeId ()
   return tid;
 }
 
-void 
+void
 CosineAntennaModel::SetBeamwidth (double beamwidthDegrees)
-{ 
+{
   NS_LOG_FUNCTION (this << beamwidthDegrees);
   m_beamwidthRadians = DegreesToRadians (beamwidthDegrees);
   m_exponent = -3.0 / (20 * std::log10 (std::cos (m_beamwidthRadians / 4.0)));
@@ -77,7 +77,7 @@ CosineAntennaModel::GetBeamwidth () const
   return RadiansToDegrees (m_beamwidthRadians);
 }
 
-void 
+void
 CosineAntennaModel::SetOrientation (double orientationDegrees)
 {
   NS_LOG_FUNCTION (this << orientationDegrees);
@@ -90,7 +90,7 @@ CosineAntennaModel::GetOrientation () const
   return RadiansToDegrees (m_orientationRadians);
 }
 
-double 
+double
 CosineAntennaModel::GetGainDb (Angles a)
 {
   NS_LOG_FUNCTION (this << a);
@@ -100,11 +100,11 @@ CosineAntennaModel::GetGainDb (Angles a)
   // make sure phi is in (-pi, pi]
   while (phi <= -M_PI)
     {
-      phi += M_PI+M_PI;
+      phi += M_PI + M_PI;
     }
   while (phi > M_PI)
     {
-      phi -= M_PI+M_PI;
+      phi -= M_PI + M_PI;
     }
 
   NS_LOG_LOGIC ("phi = " << phi );

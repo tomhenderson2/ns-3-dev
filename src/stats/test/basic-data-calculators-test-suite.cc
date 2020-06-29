@@ -44,12 +44,10 @@ private:
 OneIntegerTestCase::OneIntegerTestCase ()
   : TestCase ("Basic Statistical Functions using One Integer")
 
-{
-}
+{}
 
 OneIntegerTestCase::~OneIntegerTestCase ()
-{
-}
+{}
 
 void
 OneIntegerTestCase::DoRun (void)
@@ -87,14 +85,14 @@ OneIntegerTestCase::DoRun (void)
   stddev = std::sqrt (variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount(),    count,    TOLERANCE, "Count value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum(),      sum,      TOLERANCE, "Sum value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin(),      min,      TOLERANCE, "Min value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax(),      max,      TOLERANCE, "Max value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean(),     mean,     TOLERANCE, "Mean value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev(),   stddev,   TOLERANCE, "Stddev value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance(), variance, TOLERANCE, "Variance value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum(),   sqrSum,   TOLERANCE, "SqrSum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount (),    count,    TOLERANCE, "Count value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum (),      sum,      TOLERANCE, "Sum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin (),      min,      TOLERANCE, "Min value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax (),      max,      TOLERANCE, "Max value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean (),     mean,     TOLERANCE, "Mean value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev (),   stddev,   TOLERANCE, "Stddev value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance (), variance, TOLERANCE, "Variance value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum (),   sqrSum,   TOLERANCE, "SqrSum value wrong");
 }
 
 
@@ -115,12 +113,10 @@ private:
 FiveIntegersTestCase::FiveIntegersTestCase ()
   : TestCase ("Basic Statistical Functions using Five Integers")
 
-{
-}
+{}
 
 FiveIntegersTestCase::~FiveIntegersTestCase ()
-{
-}
+{}
 
 void
 FiveIntegersTestCase::DoRun (void)
@@ -158,14 +154,14 @@ FiveIntegersTestCase::DoRun (void)
   stddev = std::sqrt (variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount(),    count,    TOLERANCE, "Count value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum(),      sum,      TOLERANCE, "Sum value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin(),      min,      TOLERANCE, "Min value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax(),      max,      TOLERANCE, "Max value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean(),     mean,     TOLERANCE, "Mean value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev(),   stddev,   TOLERANCE, "Stddev value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance(), variance, TOLERANCE, "Variance value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum(),   sqrSum,   TOLERANCE, "SqrSum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount (),    count,    TOLERANCE, "Count value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum (),      sum,      TOLERANCE, "Sum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin (),      min,      TOLERANCE, "Min value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax (),      max,      TOLERANCE, "Max value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean (),     mean,     TOLERANCE, "Mean value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev (),   stddev,   TOLERANCE, "Stddev value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance (), variance, TOLERANCE, "Variance value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum (),   sqrSum,   TOLERANCE, "SqrSum value wrong");
 }
 
 
@@ -186,12 +182,10 @@ private:
 FiveDoublesTestCase::FiveDoublesTestCase ()
   : TestCase ("Basic Statistical Functions using Five Double Values")
 
-{
-}
+{}
 
 FiveDoublesTestCase::~FiveDoublesTestCase ()
-{
-}
+{}
 
 void
 FiveDoublesTestCase::DoRun (void)
@@ -229,14 +223,14 @@ FiveDoublesTestCase::DoRun (void)
   stddev = std::sqrt (variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount(),    count,    TOLERANCE, "Count value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum(),      sum,      TOLERANCE, "Sum value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin(),      min,      TOLERANCE, "Min value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax(),      max,      TOLERANCE, "Max value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean(),     mean,     TOLERANCE, "Mean value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev(),   stddev,   TOLERANCE, "Stddev value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance(), variance, TOLERANCE, "Variance value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum(),   sqrSum,   TOLERANCE, "SqrSum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount (),    count,    TOLERANCE, "Count value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum (),      sum,      TOLERANCE, "Sum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin (),      min,      TOLERANCE, "Min value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax (),      max,      TOLERANCE, "Max value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean (),     mean,     TOLERANCE, "Mean value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev (),   stddev,   TOLERANCE, "Stddev value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance (), variance, TOLERANCE, "Variance value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum (),   sqrSum,   TOLERANCE, "SqrSum value wrong");
 }
 
 

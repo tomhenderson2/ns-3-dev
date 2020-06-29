@@ -229,11 +229,9 @@ public:
    */
   bool IsBusy (void) const;
 
-
 protected:
   // Inherited from ns3::Object
   void DoDispose (void);
-
 
 private:
   /**
@@ -297,7 +295,7 @@ private:
   /**
    * typedef for a vector of Txops
    */
-  typedef std::vector<Ptr<Txop>> Txops;
+  typedef std::vector<Ptr<Txop> > Txops;
 
   Txops m_txops;                //!< the vector of managed Txops
   Time m_lastAckTimeoutEnd;     //!< the last Ack timeout end time

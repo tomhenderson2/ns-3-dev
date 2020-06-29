@@ -101,7 +101,8 @@ std::string
 EnumChecker::GetName (int value) const
 {
   auto it = std::find_if (m_valueSet.begin (), m_valueSet.end (),
-                          [value] (Value v) { return v.first == value; } );
+                          [value] (Value v) { return v.first == value;
+                          } );
   NS_ASSERT_MSG (it != m_valueSet.end (),
                  "invalid enum value " << value << "! Missed entry in MakeEnumChecker?");
   return it->second;
@@ -110,7 +111,8 @@ int
 EnumChecker::GetValue (const std::string name) const
 {
   auto it = std::find_if (m_valueSet.begin (), m_valueSet.end (),
-                          [name] (Value v) { return v.second == name; } );
+                          [name] (Value v) { return v.second == name;
+                          } );
   NS_ASSERT_MSG (it != m_valueSet.end (),
                  "name " << name << " not a valid enum value. Missed entry in MakeEnumChecker?");
   return it->first;
@@ -126,7 +128,8 @@ EnumChecker::Check (const AttributeValue &value) const
     }
   auto pvalue = p->Get ();
   auto it = std::find_if (m_valueSet.begin (), m_valueSet.end (),
-                          [pvalue] (Value v) { return v.first == pvalue; } );
+                          [pvalue] (Value v) { return v.first == pvalue;
+                          } );
   return (it != m_valueSet.end ()) ? true : false;
 }
 std::string

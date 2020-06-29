@@ -38,10 +38,10 @@ PacketTagList::TagData *
 PacketTagList::CreateTagData (size_t dataSize)
 {
   NS_ASSERT_MSG (dataSize
-                 < std::numeric_limits<decltype(TagData::size)>::max (),
+                 < std::numeric_limits<decltype (TagData::size)>::max (),
                  "Requested TagData size " << dataSize
-                 << " exceeds maximum "
-                 << std::numeric_limits<decltype(TagData::size)>::max () );
+                                           << " exceeds maximum "
+                                           << std::numeric_limits<decltype (TagData::size)>::max () );
 
   void * p = std::malloc (sizeof (TagData) + dataSize - 1);
   // The matching frees are in RemoveAll and RemoveWriter
@@ -256,12 +256,12 @@ PacketTagList::ReplaceWriter (Tag & tag, bool preMerge,
   return found;
 }
 
-void 
+void
 PacketTagList::Add (const Tag &tag) const
 {
   NS_LOG_FUNCTION (this << tag.GetInstanceTypeId ());
   // ensure this id was not yet added
-  for (struct TagData *cur = m_next; cur != 0; cur = cur->next) 
+  for (struct TagData *cur = m_next; cur != 0; cur = cur->next)
     {
       NS_ASSERT_MSG (cur->tid != tag.GetInstanceTypeId (),
                      "Error: cannot add the same kind of tag twice.");
@@ -281,9 +281,9 @@ PacketTagList::Peek (Tag &tag) const
 {
   NS_LOG_FUNCTION (this << tag.GetInstanceTypeId ());
   TypeId tid = tag.GetInstanceTypeId ();
-  for (struct TagData *cur = m_next; cur != 0; cur = cur->next) 
+  for (struct TagData *cur = m_next; cur != 0; cur = cur->next)
     {
-      if (cur->tid == tid) 
+      if (cur->tid == tid)
         {
           /* found tag */
           tag.Deserialize (TagBuffer (cur->data, cur->data + cur->size));

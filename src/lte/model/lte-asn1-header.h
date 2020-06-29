@@ -52,7 +52,7 @@ public:
   // Pure virtual methods, to be implemented in child classes
   virtual uint32_t Deserialize (Buffer::Iterator bIterator) = 0;
   virtual void Print (std::ostream &os) const = 0;
-    
+
   /**
    * This function serializes class attributes to m_serializationResult
    * local Buffer.  As ASN1 encoding produces a bitstream that does not have
@@ -457,15 +457,15 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
- template <int N>
+  template <int N>
   Buffer::Iterator DeserializeBitstring (std::bitset<N> *bitstring,
                                          Buffer::Iterator bIterator);
- /**
-  * Deserialize a bitstring
-  * \param bitstring buffer to store the result
-  * \param bIterator buffer iterator
-  * \returns the modified buffer iterator
-  */
+  /**
+   * Deserialize a bitstring
+   * \param bitstring buffer to store the result
+   * \param bIterator buffer iterator
+   * \returns the modified buffer iterator
+   */
   Buffer::Iterator DeserializeBitstring (std::bitset<1> *bitstring,
                                          Buffer::Iterator bIterator);
   /**

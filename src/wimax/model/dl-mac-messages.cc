@@ -31,12 +31,10 @@ DcdChannelEncodings::DcdChannelEncodings (void)
   : m_bsEirp (0),
     m_eirXPIrMax (0),
     m_frequency (0)
-{
-}
+{}
 
 DcdChannelEncodings::~DcdChannelEncodings (void)
-{
-}
+{}
 
 void
 DcdChannelEncodings::SetBsEirp (uint16_t bs_eirp)
@@ -109,12 +107,10 @@ OfdmDcdChannelEncodings::OfdmDcdChannelEncodings (void)
     m_baseStationId (Mac48Address ("00:00:00:00:00:00")),
     m_frameDurationCode (0),
     m_frameNumber (0)
-{
-}
+{}
 
 OfdmDcdChannelEncodings::~OfdmDcdChannelEncodings (void)
-{
-}
+{}
 
 void
 OfdmDcdChannelEncodings::SetChannelNr (uint8_t channelNr)
@@ -227,12 +223,10 @@ OfdmDlBurstProfile::OfdmDlBurstProfile (void)
     m_length (0),
     m_diuc (0),
     m_fecCodeType (0)
-{
-}
+{}
 
 OfdmDlBurstProfile::~OfdmDlBurstProfile (void)
-{
-}
+{}
 
 void
 OfdmDlBurstProfile::SetType (uint8_t type)
@@ -318,12 +312,10 @@ Dcd::Dcd (void)
   : m_reserved (0),
     m_configurationChangeCount (0),
     m_nrDlBurstProfiles (0)
-{
-}
+{}
 
 Dcd::~Dcd (void)
-{
-}
+{}
 
 void
 Dcd::SetConfigurationChangeCount (uint8_t configurationChangeCount)
@@ -384,7 +376,7 @@ Dcd::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Dcd")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<Dcd> ()
   ;
   return tid;
@@ -460,12 +452,10 @@ OfdmDlMapIe::OfdmDlMapIe (void)
     m_diuc (0),
     m_preamblePresent (0),
     m_startTime (0)
-{
-}
+{}
 
 OfdmDlMapIe::~OfdmDlMapIe (void)
-{
-}
+{}
 
 void
 OfdmDlMapIe::SetCid (Cid cid)
@@ -550,12 +540,10 @@ NS_OBJECT_ENSURE_REGISTERED (DlMap);
 DlMap::DlMap (void)
   : m_dcdCount (0),
     m_baseStationId (Mac48Address ("00:00:00:00:00:00"))
-{
-}
+{}
 
 DlMap::~DlMap (void)
-{
-}
+{}
 
 void
 DlMap::SetDcdCount (uint8_t dcdCount)
@@ -604,7 +592,7 @@ DlMap::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DlMap")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<DlMap> ()
   ;
   return tid;

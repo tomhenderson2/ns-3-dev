@@ -35,7 +35,7 @@ TypeId WimaxConnection::GetTypeId (void)
 
     .SetParent<Object> ()
 
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
 
     .AddAttribute ("Type",
                    "Connection type",
@@ -69,12 +69,10 @@ WimaxConnection::WimaxConnection (Cid cid, enum Cid::Type type)
     m_cidType (type),
     m_queue (CreateObject<WimaxMacQueue> (1024)),
     m_serviceFlow (0)
-{
-}
+{}
 
 WimaxConnection::~WimaxConnection (void)
-{
-}
+{}
 
 void
 WimaxConnection::DoDispose (void)
@@ -155,26 +153,26 @@ WimaxConnection::GetTypeStr (void) const
 {
   switch (m_cidType)
     {
-    case Cid::BROADCAST:
-      return "Broadcast";
-      break;
-    case Cid::INITIAL_RANGING:
-      return "Initial Ranging";
-      break;
-    case Cid::BASIC:
-      return "Basic";
-      break;
-    case Cid::PRIMARY:
-      return "Primary";
-      break;
-    case Cid::TRANSPORT:
-      return "Transport";
-      break;
-    case Cid::MULTICAST:
-      return "Multicast";
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid connection type");
+      case Cid::BROADCAST:
+        return "Broadcast";
+        break;
+      case Cid::INITIAL_RANGING:
+        return "Initial Ranging";
+        break;
+      case Cid::BASIC:
+        return "Basic";
+        break;
+      case Cid::PRIMARY:
+        return "Primary";
+        break;
+      case Cid::TRANSPORT:
+        return "Transport";
+        break;
+      case Cid::MULTICAST:
+        return "Multicast";
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid connection type");
     }
 
   return "";

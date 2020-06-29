@@ -138,7 +138,6 @@ public:
   void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
   bool SupportsSendFrom (void) const;
 
-
 protected:
   void DoDispose (void);
   void DoInitialize (void);
@@ -151,7 +150,6 @@ protected:
    * \param to the destination address
    */
   void ForwardUp (Ptr<const Packet> packet, Mac48Address from, Mac48Address to);
-
 
 private:
   /**

@@ -52,6 +52,7 @@ public:
 
 protected:
   virtual void DoDispose (void);
+
 private:
   Ptr<TcpL4Protocol> m_tcp; //!< the associated TCP L4 protocol
 };

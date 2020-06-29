@@ -30,8 +30,8 @@ namespace ns3 {
  * \ingroup antenna
  *
  * \brief Class implementing the antenna model defined in 3GPP TR 38.901 V15.0.0
- * 
- * \note the current implementation supports the modeling of antenna arrays 
+ *
+ * \note the current implementation supports the modeling of antenna arrays
  * composed of a single panel and with single (vertical) polarization.
  */
 class ThreeGppAntennaArrayModel : public Object

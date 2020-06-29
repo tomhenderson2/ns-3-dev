@@ -86,9 +86,9 @@ DropTailQueue<Item>::GetTypeId (void)
 }
 
 template <typename Item>
-DropTailQueue<Item>::DropTailQueue () :
-  Queue<Item> (),
-  NS_LOG_TEMPLATE_DEFINE ("DropTailQueue")
+DropTailQueue<Item>::DropTailQueue ()
+  : Queue<Item> (),
+    NS_LOG_TEMPLATE_DEFINE ("DropTailQueue")
 {
   NS_LOG_FUNCTION (this);
 }

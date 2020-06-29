@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "cf-parameter-set.h"
@@ -28,8 +28,7 @@ CfParameterSet::CfParameterSet ()
     m_CFPMaxDuration (0),
     m_CFPDurRemaining (0),
     m_pcfSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 CfParameterSet::ElementId () const
@@ -150,9 +149,9 @@ std::ostream &
 operator << (std::ostream &os, const CfParameterSet &cfParameterSet)
 {
   os <<  (uint16_t)cfParameterSet.GetCFPCount ()
-     << "|" << (uint16_t)cfParameterSet.GetCFPPeriod ()
-     << "|" << cfParameterSet.GetCFPMaxDurationUs ()
-     << "|" << cfParameterSet.GetCFPDurRemainingUs ();
+  << "|" << (uint16_t)cfParameterSet.GetCFPPeriod ()
+  << "|" << cfParameterSet.GetCFPMaxDurationUs ()
+  << "|" << cfParameterSet.GetCFPDurRemainingUs ();
 
   return os;
 }

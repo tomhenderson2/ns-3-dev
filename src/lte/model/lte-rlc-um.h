@@ -107,9 +107,9 @@ private:
      * \param pdu the PDU
      * \param time the arrival time
      */
-    TxPdu (const Ptr<Packet> &pdu, const Time &time) :
-      m_pdu (pdu),
-      m_waitingSince (time)
+    TxPdu (const Ptr<Packet> &pdu, const Time &time)
+      : m_pdu (pdu),
+        m_waitingSince (time)
     { }
 
     TxPdu () = delete;
@@ -148,9 +148,12 @@ private:
   /**
    * Reassembling state
    */
-  typedef enum { NONE            = 0,
-                 WAITING_S0_FULL = 1,
-                 WAITING_SI_SF   = 2 } ReassemblingState_t;
+  typedef enum
+  {
+    NONE            = 0,
+    WAITING_S0_FULL = 1,
+    WAITING_SI_SF   = 2
+  } ReassemblingState_t;
   ReassemblingState_t m_reassemblingState; ///< reassembling state
   Ptr<Packet> m_keepS0; ///< keep S0
 

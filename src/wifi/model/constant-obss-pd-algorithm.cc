@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/log.h"
@@ -65,7 +65,7 @@ ConstantObssPdAlgorithm::ReceiveHeSig (HePreambleParameters params)
 {
   NS_LOG_FUNCTION (this << +params.bssColor << WToDbm (params.rssiW));
 
-  Ptr<StaWifiMac> mac = m_device->GetMac ()->GetObject<StaWifiMac>();
+  Ptr<StaWifiMac> mac = m_device->GetMac ()->GetObject<StaWifiMac> ();
   if (mac && !mac->IsAssociated ())
     {
       NS_LOG_DEBUG ("This is not an associated STA: skip OBSS PD algorithm");
@@ -95,7 +95,7 @@ ConstantObssPdAlgorithm::ReceiveHeSig (HePreambleParameters params)
     {
       if (WToDbm (params.rssiW) < m_obssPdLevel)
         {
-          NS_LOG_DEBUG ("Frame is OBSS and RSSI " << WToDbm(params.rssiW) << " is below OBSS-PD level of " << m_obssPdLevel << "; reset PHY to IDLE");
+          NS_LOG_DEBUG ("Frame is OBSS and RSSI " << WToDbm (params.rssiW) << " is below OBSS-PD level of " << m_obssPdLevel << "; reset PHY to IDLE");
           ResetPhy (params);
         }
       else

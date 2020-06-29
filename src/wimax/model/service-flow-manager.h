@@ -68,7 +68,7 @@ public:
    * Get service flow by flow id
    * \param sfid the service flow id
    * \returns pointer to the service flow object corresponding to the flow id
-   */ 
+   */
   ServiceFlow* GetServiceFlow (uint32_t sfid) const;
   /**
    * Get service flow by CID
@@ -122,6 +122,7 @@ public:
                            uint16_t DstPort,
                            uint8_t Proto,
                            ServiceFlow::Direction dir) const;
+
 private:
   std::vector<ServiceFlow*> * m_serviceFlows; ///< the service flows
 };

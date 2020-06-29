@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "ns3/log.h"
@@ -109,8 +109,7 @@ TestThresholdPreambleDetectionWithoutFrameCapture::TestThresholdPreambleDetectio
   : TestCase ("Threshold preamble detection model test when no frame capture model is applied"),
     m_countRxSuccess (0),
     m_countRxFailure (0)
-{
-}
+{}
 
 void
 TestThresholdPreambleDetectionWithoutFrameCapture::SendPacket (double rxPowerDbm)
@@ -385,7 +384,7 @@ TestThresholdPreambleDetectionWithoutFrameCapture::DoRun (void)
   // Since it takes 152.8us to transmit the packet, PHY should be back to IDLE at time 152.8us.
   Simulator::Schedule (Seconds (11.0) + NanoSeconds (152799), &TestThresholdPreambleDetectionWithoutFrameCapture::CheckPhyState, this, WifiPhyState::RX);
   Simulator::Schedule (Seconds (11.0) + NanoSeconds (152800), &TestThresholdPreambleDetectionWithoutFrameCapture::CheckPhyState, this, WifiPhyState::IDLE);
-  
+
   // RX power < CCA-PD < CCA-ED
   rxPowerDbm = -83;
 
@@ -458,17 +457,16 @@ private:
 };
 
 TestThresholdPreambleDetectionWithFrameCapture::TestThresholdPreambleDetectionWithFrameCapture ()
-: TestCase ("Threshold preamble detection model test when simple frame capture model is applied"),
-m_countRxSuccess (0),
-m_countRxFailure (0)
-{
-}
+  : TestCase ("Threshold preamble detection model test when simple frame capture model is applied"),
+    m_countRxSuccess (0),
+    m_countRxFailure (0)
+{}
 
 void
 TestThresholdPreambleDetectionWithFrameCapture::SendPacket (double rxPowerDbm)
 {
   WifiTxVector txVector = WifiTxVector (WifiPhy::GetHeMcs7 (), 0, WIFI_PREAMBLE_HE_SU, 800, 1, 1, 0, 20, false, false);
-  
+
   Ptr<Packet> pkt = Create<Packet> (1000);
   WifiMacHeader hdr;
 
@@ -487,7 +485,7 @@ TestThresholdPreambleDetectionWithFrameCapture::SendPacket (double rxPowerDbm)
   txParams->txPhy = 0;
   txParams->duration = txDuration;
   txParams->ppdu = ppdu;
-  
+
   m_phy->StartRx (txParams);
 }
 
@@ -863,28 +861,28 @@ TestThresholdPreambleDetectionWithFrameCapture::DoRun (void)
   // CASE 18: send two packets with second one 50 dB higher within the 4us window
 
   Simulator::Schedule (Seconds (18.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm);
-  Simulator::Schedule (Seconds (18.0) + MicroSeconds (2.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm+50);
+  Simulator::Schedule (Seconds (18.0) + MicroSeconds (2.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm + 50);
   // The second packet should be received successfully
   Simulator::Schedule (Seconds (18.1), &TestThresholdPreambleDetectionWithFrameCapture::CheckRxPacketCount, this, 3, 6);
 
   // CASE 19: send two packets with second one 10 dB higher within the 4us window
 
   Simulator::Schedule (Seconds (19.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm);
-  Simulator::Schedule (Seconds (19.0) + MicroSeconds (2.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm+10);
+  Simulator::Schedule (Seconds (19.0) + MicroSeconds (2.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm + 10);
   // The second packet should be captured, but not decoded since SNR to low for used MCS
   Simulator::Schedule (Seconds (19.1), &TestThresholdPreambleDetectionWithFrameCapture::CheckRxPacketCount, this, 3, 7);
 
   // CASE 20: send two packets with second one 50 dB higher in the same time
 
   Simulator::Schedule (Seconds (20.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm);
-  Simulator::Schedule (Seconds (20.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm+50);
+  Simulator::Schedule (Seconds (20.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm + 50);
   // The second packet should be received successfully, same as in CASE 13
   Simulator::Schedule (Seconds (20.1), &TestThresholdPreambleDetectionWithFrameCapture::CheckRxPacketCount, this, 4, 7);
 
   // CASE 21: send two packets with second one 10 dB higher in the same time
 
   Simulator::Schedule (Seconds (21.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm);
-  Simulator::Schedule (Seconds (21.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm+10);
+  Simulator::Schedule (Seconds (21.0), &TestThresholdPreambleDetectionWithFrameCapture::SendPacket, this, rxPowerDbm + 10);
   // The second packet should be captured, but not decoded since SNR to low for used MCS, same as in CASE 19
   Simulator::Schedule (Seconds (21.1), &TestThresholdPreambleDetectionWithFrameCapture::CheckRxPacketCount, this, 4, 8);
 
@@ -961,22 +959,21 @@ private:
 };
 
 TestSimpleFrameCaptureModel::TestSimpleFrameCaptureModel ()
-: TestCase ("Simple frame capture model test"),
-  m_rxSuccess1000B (false),
-  m_rxSuccess1500B (false),
-  m_rxDropped1000B (false),
-  m_rxDropped1500B (false)
-{
-}
+  : TestCase ("Simple frame capture model test"),
+    m_rxSuccess1000B (false),
+    m_rxSuccess1500B (false),
+    m_rxDropped1000B (false),
+    m_rxDropped1500B (false)
+{}
 
 void
 TestSimpleFrameCaptureModel::SendPacket (double rxPowerDbm, uint32_t packetSize)
 {
   WifiTxVector txVector = WifiTxVector (WifiPhy::GetHeMcs0 (), 0, WIFI_PREAMBLE_HE_SU, 800, 1, 1, 0, 20, false, false);
-  
+
   Ptr<Packet> pkt = Create<Packet> (packetSize);
   WifiMacHeader hdr;
-  
+
   hdr.SetType (WIFI_MAC_QOSDATA);
   hdr.SetQosTid (0);
 
@@ -992,7 +989,7 @@ TestSimpleFrameCaptureModel::SendPacket (double rxPowerDbm, uint32_t packetSize)
   txParams->txPhy = 0;
   txParams->duration = txDuration;
   txParams->ppdu = ppdu;
-  
+
   m_phy->StartRx (txParams);
 }
 
@@ -1169,9 +1166,8 @@ private:
 };
 
 TestPhyHeadersReception::TestPhyHeadersReception ()
-: TestCase ("PHY headers reception test")
-{
-}
+  : TestCase ("PHY headers reception test")
+{}
 
 void
 TestPhyHeadersReception::SendPacket (double rxPowerDbm)
@@ -1246,7 +1242,7 @@ TestPhyHeadersReception::DoRun (void)
 
   // RX power > CCA-ED
   double rxPowerDbm = -50;
-  
+
   // CASE 1: send one packet followed by a second one with same power between the end of the 4us preamble detection window
   // and the start of L-SIG of the first packet: reception should be aborted since L-SIG cannot be decoded (SNR too low).
 
@@ -1293,7 +1289,7 @@ TestPhyHeadersReception::DoRun (void)
 
   // CASE 4: send one packet followed by a second one 3 dB weaker between the end of L-SIG and the start of HE-SIG of the first packet:
   // PHY header reception should succeed.
-  
+
   Simulator::Schedule (Seconds (4.0), &TestPhyHeadersReception::SendPacket, this, rxPowerDbm);
   Simulator::Schedule (Seconds (4.0) + MicroSeconds (25), &TestPhyHeadersReception::SendPacket, this, rxPowerDbm - 3);
   // At 10 us, STA PHY STATE should be CCA_BUSY.
@@ -1313,7 +1309,7 @@ TestPhyHeadersReception::DoRun (void)
 
   // CASE 5: send one packet followed by a second one with same power between the end of the 4us preamble detection window
   // and the start of L-SIG of the first packet: reception should be aborted since L-SIG cannot be decoded (SNR too low).
-  
+
   Simulator::Schedule (Seconds (5.0), &TestPhyHeadersReception::SendPacket, this, rxPowerDbm);
   Simulator::Schedule (Seconds (5.0) + MicroSeconds (10), &TestPhyHeadersReception::SendPacket, this, rxPowerDbm);
   // At 10 us, STA PHY STATE should be CCA_BUSY.
@@ -1424,7 +1420,7 @@ private:
   /**
    * Reset bitmaps function
    */
-  void ResetBitmaps();
+  void ResetBitmaps ();
 
   /**
    * Send A-MPDU with 3 MPDUs of different size (i-th MSDU will have 100 bytes more than (i-1)-th).
@@ -1483,15 +1479,14 @@ private:
 };
 
 TestAmpduReception::TestAmpduReception ()
-: TestCase ("A-MPDU reception test"),
-  m_rxSuccessBitmapAmpdu1 (0),
-  m_rxSuccessBitmapAmpdu2 (0),
-  m_rxFailureBitmapAmpdu1 (0),
-  m_rxFailureBitmapAmpdu2 (0),
-  m_rxDroppedBitmapAmpdu1 (0),
-  m_rxDroppedBitmapAmpdu2 (0)
-{
-}
+  : TestCase ("A-MPDU reception test"),
+    m_rxSuccessBitmapAmpdu1 (0),
+    m_rxSuccessBitmapAmpdu2 (0),
+    m_rxFailureBitmapAmpdu1 (0),
+    m_rxFailureBitmapAmpdu2 (0),
+    m_rxDroppedBitmapAmpdu1 (0),
+    m_rxDroppedBitmapAmpdu2 (0)
+{}
 
 TestAmpduReception::~TestAmpduReception ()
 {
@@ -1499,7 +1494,7 @@ TestAmpduReception::~TestAmpduReception ()
 }
 
 void
-TestAmpduReception::ResetBitmaps()
+TestAmpduReception::ResetBitmaps ()
 {
   m_rxSuccessBitmapAmpdu1 = 0;
   m_rxSuccessBitmapAmpdu2 = 0;
@@ -1683,14 +1678,14 @@ TestAmpduReception::SendAmpduWithThreeMpdus (double rxPowerDbm, uint32_t referen
   hdr.SetType (WIFI_MAC_QOSDATA);
   hdr.SetQosTid (0);
 
-  std::vector<Ptr<WifiMacQueueItem>> mpduList;
+  std::vector<Ptr<WifiMacQueueItem> > mpduList;
   for (size_t i = 0; i < 3; ++i)
     {
       Ptr<Packet> p = Create<Packet> (referencePacketSize + i * 100);
       mpduList.push_back (Create<WifiMacQueueItem> (p, hdr));
     }
   Ptr<WifiPsdu> psdu = Create<WifiPsdu> (mpduList);
-  
+
   Time txDuration = m_phy->CalculateTxDuration (psdu->GetSize (), txVector, m_phy->GetFrequency ());
 
   Ptr<WifiPpdu> ppdu = Create<WifiPpdu> (psdu, txVector, txDuration, FREQUENCY);
@@ -1702,7 +1697,7 @@ TestAmpduReception::SendAmpduWithThreeMpdus (double rxPowerDbm, uint32_t referen
   txParams->txPhy = 0;
   txParams->duration = txDuration;
   txParams->ppdu = ppdu;
-  
+
   m_phy->StartRx (txParams);
 }
 
@@ -2003,7 +1998,7 @@ TestAmpduReception::DoRun (void)
   // A-MPDU 2
   Simulator::Schedule (Seconds (12.0) + MicroSeconds (10), &TestAmpduReception::SendAmpduWithThreeMpdus, this, rxPowerDbm + 3, 1300);
 
- // All MPDUs of A-MPDU 1 should have been received with errors (PHY header reception failed and thus incorrect decoding of payload).
+  // All MPDUs of A-MPDU 1 should have been received with errors (PHY header reception failed and thus incorrect decoding of payload).
   Simulator::Schedule (Seconds (12.1), &TestAmpduReception::CheckRxSuccessBitmapAmpdu1, this, 0b00000000);
   Simulator::Schedule (Seconds (12.1), &TestAmpduReception::CheckRxFailureBitmapAmpdu1, this, 0b00000000);
   Simulator::Schedule (Seconds (12.1), &TestAmpduReception::CheckRxDroppedBitmapAmpdu1, this, 0b00000111);

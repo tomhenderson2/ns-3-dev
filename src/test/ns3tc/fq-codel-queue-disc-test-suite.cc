@@ -44,7 +44,8 @@ int32_t hash;
  * Simple test packet filter able to classify IPv4 packets
  *
  */
-class Ipv4TestPacketFilter : public Ipv4PacketFilter {
+class Ipv4TestPacketFilter : public Ipv4PacketFilter
+{
 public:
   /**
    * \brief Get the type ID.
@@ -72,12 +73,10 @@ Ipv4TestPacketFilter::GetTypeId (void)
 }
 
 Ipv4TestPacketFilter::Ipv4TestPacketFilter ()
-{
-}
+{}
 
 Ipv4TestPacketFilter::~Ipv4TestPacketFilter ()
-{
-}
+{}
 
 int32_t
 Ipv4TestPacketFilter::DoClassify (Ptr<QueueDiscItem> item) const
@@ -106,12 +105,10 @@ private:
 
 FqCoDelQueueDiscNoSuitableFilter::FqCoDelQueueDiscNoSuitableFilter ()
   : TestCase ("Test packets that are not classified by any filter")
-{
-}
+{}
 
 FqCoDelQueueDiscNoSuitableFilter::~FqCoDelQueueDiscNoSuitableFilter ()
-{
-}
+{}
 
 void
 FqCoDelQueueDiscNoSuitableFilter::DoRun (void)
@@ -158,12 +155,10 @@ private:
 
 FqCoDelQueueDiscIPFlowsSeparationAndPacketLimit::FqCoDelQueueDiscIPFlowsSeparationAndPacketLimit ()
   : TestCase ("Test IP flows separation and packet limit")
-{
-}
+{}
 
 FqCoDelQueueDiscIPFlowsSeparationAndPacketLimit::~FqCoDelQueueDiscIPFlowsSeparationAndPacketLimit ()
-{
-}
+{}
 
 void
 FqCoDelQueueDiscIPFlowsSeparationAndPacketLimit::AddPacket (Ptr<FqCoDelQueueDisc> queue, Ipv4Header hdr)
@@ -227,12 +222,10 @@ private:
 
 FqCoDelQueueDiscDeficit::FqCoDelQueueDiscDeficit ()
   : TestCase ("Test credits and flows status")
-{
-}
+{}
 
 FqCoDelQueueDiscDeficit::~FqCoDelQueueDiscDeficit ()
-{
-}
+{}
 
 void
 FqCoDelQueueDiscDeficit::AddPacket (Ptr<FqCoDelQueueDisc> queue, Ipv4Header hdr)
@@ -369,12 +362,10 @@ private:
 
 FqCoDelQueueDiscTCPFlowsSeparation::FqCoDelQueueDiscTCPFlowsSeparation ()
   : TestCase ("Test TCP flows separation")
-{
-}
+{}
 
 FqCoDelQueueDiscTCPFlowsSeparation::~FqCoDelQueueDiscTCPFlowsSeparation ()
-{
-}
+{}
 
 void
 FqCoDelQueueDiscTCPFlowsSeparation::AddPacket (Ptr<FqCoDelQueueDisc> queue, Ipv4Header ipHdr, TcpHeader tcpHdr)
@@ -455,12 +446,10 @@ private:
 
 FqCoDelQueueDiscUDPFlowsSeparation::FqCoDelQueueDiscUDPFlowsSeparation ()
   : TestCase ("Test UDP flows separation")
-{
-}
+{}
 
 FqCoDelQueueDiscUDPFlowsSeparation::~FqCoDelQueueDiscUDPFlowsSeparation ()
-{
-}
+{}
 
 void
 FqCoDelQueueDiscUDPFlowsSeparation::AddPacket (Ptr<FqCoDelQueueDisc> queue, Ipv4Header ipHdr, UdpHeader udpHdr)
@@ -544,12 +533,10 @@ private:
 
 FqCoDelQueueDiscECNMarking::FqCoDelQueueDiscECNMarking ()
   : TestCase ("Test ECN marking")
-{
-}
+{}
 
 FqCoDelQueueDiscECNMarking::~FqCoDelQueueDiscECNMarking ()
-{
-}
+{}
 
 void
 FqCoDelQueueDiscECNMarking::AddPacket (Ptr<FqCoDelQueueDisc> queue, Ipv4Header hdr, u_int32_t nPkt, u_int32_t nPktEnqueued, u_int32_t nQueueFlows)
@@ -632,7 +619,7 @@ FqCoDelQueueDiscECNMarking::DoRun (void)
   Ptr<CoDelQueueDisc> q2 = queueDisc->GetQueueDiscClass (2)->GetQueueDisc ()->GetObject <CoDelQueueDisc> ();
   Ptr<CoDelQueueDisc> q3 = queueDisc->GetQueueDiscClass (3)->GetQueueDisc ()->GetObject <CoDelQueueDisc> ();
   Ptr<CoDelQueueDisc> q4 = queueDisc->GetQueueDiscClass (4)->GetQueueDisc ()->GetObject <CoDelQueueDisc> ();
-  
+
 
   //Ensure there are some remaining packets in the flow queues to check for flow queues with ECN capable packets
   NS_TEST_EXPECT_MSG_NE (queueDisc->GetQueueDiscClass (0)->GetQueueDisc ()->GetNPackets (), 0, "There should be some remaining packets");
@@ -641,31 +628,31 @@ FqCoDelQueueDiscECNMarking::DoRun (void)
   NS_TEST_EXPECT_MSG_NE (queueDisc->GetQueueDiscClass (3)->GetQueueDisc ()->GetNPackets (), 0, "There should be some remaining packets");
   NS_TEST_EXPECT_MSG_NE (queueDisc->GetQueueDiscClass (4)->GetQueueDisc ()->GetNPackets (), 0, "There should be some remaining packets");
 
- // As packets in flow queues are ECN capable
+  // As packets in flow queues are ECN capable
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK), 6, "There should be 6 marked packets"
-                        "with 20 packets, total bytes in the queue = 120 * 20 = 2400. First packet dequeues at 110ms which is greater than"
-                        "test's default target value 5ms. Sojourn time has just gone above target from below, need to stay above for at"
-                        "least q->interval before packet can be dropped. Second packet dequeues at 220ms which is greater than last dequeue"
-                        "time plus q->interval(test default 100ms) so the packet is marked. Third packet dequeues at 330ms and the sojourn"
-                        "time stayed above the target and dropnext value is less than 320 hence the packet is marked. 4 subsequent packets"
-                        "are marked as the sojourn time stays above the target. With 8th dequeue number of bytes in queue = 120 * 12 = 1440"
-                        "which is less m_minBytes(test's default value 1500 bytes) hence the packets stop getting marked");
+                         "with 20 packets, total bytes in the queue = 120 * 20 = 2400. First packet dequeues at 110ms which is greater than"
+                         "test's default target value 5ms. Sojourn time has just gone above target from below, need to stay above for at"
+                         "least q->interval before packet can be dropped. Second packet dequeues at 220ms which is greater than last dequeue"
+                         "time plus q->interval(test default 100ms) so the packet is marked. Third packet dequeues at 330ms and the sojourn"
+                         "time stayed above the target and dropnext value is less than 320 hence the packet is marked. 4 subsequent packets"
+                         "are marked as the sojourn time stays above the target. With 8th dequeue number of bytes in queue = 120 * 12 = 1440"
+                         "which is less m_minBytes(test's default value 1500 bytes) hence the packets stop getting marked");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK), 6, "There should be 6 marked packets");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK), 6, "There should be 6 marked packets");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
-  
+
   // As packets in flow queues are not ECN capable
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP), 4, "There should be 4 dropped packets"
-                        "with 20 packets, total bytes in the queue = 120 * 20 = 2400. First packet dequeues at 110ms which is greater than"
-                        "test's default target value 5ms. Sojourn time has just gone above target from below, need to stay above for at"
-                        "least q->interval before packet can be dropped. Second packet dequeues at 220ms which is greater than last dequeue"
-                        "time plus q->interval(test default 100ms) so packet is dropped and next is dequeued. 4th packet dequeues at 330ms"
-                        "and the sojourn time stayed above the target and dropnext value is less than 320 hence the packet is dropped and next"
-                        "packet is dequeued. 6th packet dequeues at 440ms and 2 more packets are dropped as dropnext value is increased twice."
-                        "12 Packets remaining in the queue, total number of bytes int the queue = 120 * 12 = 1440 which is less"
-                        "m_minBytes(test's default value 1500 bytes) hence the packets stop getting dropped");
+                         "with 20 packets, total bytes in the queue = 120 * 20 = 2400. First packet dequeues at 110ms which is greater than"
+                         "test's default target value 5ms. Sojourn time has just gone above target from below, need to stay above for at"
+                         "least q->interval before packet can be dropped. Second packet dequeues at 220ms which is greater than last dequeue"
+                         "time plus q->interval(test default 100ms) so packet is dropped and next is dequeued. 4th packet dequeues at 330ms"
+                         "and the sojourn time stayed above the target and dropnext value is less than 320 hence the packet is dropped and next"
+                         "packet is dequeued. 6th packet dequeues at 440ms and 2 more packets are dropped as dropnext value is increased twice."
+                         "12 Packets remaining in the queue, total number of bytes int the queue = 120 * 12 = 1440 which is less"
+                         "m_minBytes(test's default value 1500 bytes) hence the packets stop getting dropped");
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK), 0, "There should not be any marked packets");
   NS_TEST_EXPECT_MSG_EQ (q4->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP), 4, "There should be 4 dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q4->GetStats ().GetNMarkedPackets (CoDelQueueDisc::TARGET_EXCEEDED_MARK), 0, "There should not be any marked packets");
@@ -682,10 +669,10 @@ FqCoDelQueueDiscECNMarking::DoRun (void)
 
   // Test case 2, CeThreshold set to 2ms
   queueDisc = CreateObjectWithAttributes<FqCoDelQueueDisc> ("MaxSize", StringValue ("10240p"), "UseEcn", BooleanValue (true),
-                                                                                   "CeThreshold", TimeValue (MilliSeconds (2)));
+                                                            "CeThreshold", TimeValue (MilliSeconds (2)));
   queueDisc->SetQuantum (1514);
   queueDisc->Initialize ();
-  
+
   // Add 20 ECT0 (ECN capable) packets from first flow
   hdr.SetDestination (Ipv4Address ("10.10.1.2"));
   hdr.SetEcn (Ipv4Header::ECN_ECT0);
@@ -728,15 +715,15 @@ FqCoDelQueueDiscECNMarking::DoRun (void)
   // As packets in flow queues are ECN capable
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 0, "There should not be any marked packets"
-                        "with quantum of 1514, 13 packets of size 120 bytes can be dequeued. sojourn time of 13th packet is 1.3ms which is"
-                        "less than CE threshold");
+                         "with quantum of 1514, 13 packets of size 120 bytes can be dequeued. sojourn time of 13th packet is 1.3ms which is"
+                         "less than CE threshold");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 6, "There should be 6 marked packets"
-                        "with quantum of 1514, 13 packets of size 120 bytes can be dequeued. sojourn time of 8th packet is 2.1ms which is greater"
-                        "than CE threshold and subsequent packet also have sojourn time more 8th packet hence remaining packet are marked.");
+                         "with quantum of 1514, 13 packets of size 120 bytes can be dequeued. sojourn time of 8th packet is 2.1ms which is greater"
+                         "than CE threshold and subsequent packet also have sojourn time more 8th packet hence remaining packet are marked.");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNDroppedPackets (CoDelQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 13, "There should be 13 marked packets"
-                        "with quantum of 1514, 13 packets of size 120 bytes can be dequeued and all of them have sojourn time more than CE threshold");
+                         "with quantum of 1514, 13 packets of size 120 bytes can be dequeued and all of them have sojourn time more than CE threshold");
 
   // As packets in flow queues are not ECN capable
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNMarkedPackets (CoDelQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 0, "There should not be any marked packets");
@@ -761,20 +748,20 @@ FqCoDelQueueDiscECNMarking::DoRun (void)
  * creation capability of set associative hashing in FqCodel.
  * We modified DoClassify () and CheckProtocol () so that we could control
  * the hash returned for each packet. In the beginning, we use flow hashes
- * ranging from 0 to 7. These must go into different queues in the same set. 
- * The set number for these is obtained using outerHash, which is 0.  
+ * ranging from 0 to 7. These must go into different queues in the same set.
+ * The set number for these is obtained using outerHash, which is 0.
  * When a new packet arrives with flow hash 1024, outerHash = 0 is obtained
  * and the first set is iteratively searched.
- * The packet is eventually added to queue 0 since the tags of queues 
- * in the set do not match with the hash of the flow. The tag of queue 0 is 
+ * The packet is eventually added to queue 0 since the tags of queues
+ * in the set do not match with the hash of the flow. The tag of queue 0 is
  * updated as 1024. When a packet with hash 1025 arrives, outerHash = 0
- * is obtained and the first set is iteratively searched. 
+ * is obtained and the first set is iteratively searched.
  * Since there is no match, it is added to queue 0 and the tag of queue 0 is
  * updated to 1025.
  *
  * The variable outerHash stores the nearest multiple of 8 that is lesser than
  * the hash. When a flow hash of 20 arrives, the value of outerHash
- * is 16. Since m_flowIndices[16] wasn’t previously allotted, a new flow
+ * is 16. Since m_flowIndices[16] wasnt previously allotted, a new flow
  * is created, and the tag corresponding to this queue is set to 20.
 */
 
@@ -783,19 +770,18 @@ class FqCoDelQueueDiscSetLinearProbing : public TestCase
 public:
   FqCoDelQueueDiscSetLinearProbing ();
   virtual ~FqCoDelQueueDiscSetLinearProbing ();
+
 private:
   virtual void DoRun (void);
   void AddPacket (Ptr<FqCoDelQueueDisc> queue, Ipv4Header hdr);
 };
 
 FqCoDelQueueDiscSetLinearProbing::FqCoDelQueueDiscSetLinearProbing ()
-    : TestCase ("Test credits and flows status")
-{
-}
+  : TestCase ("Test credits and flows status")
+{}
 
 FqCoDelQueueDiscSetLinearProbing::~FqCoDelQueueDiscSetLinearProbing ()
-{
-}
+{}
 
 void
 FqCoDelQueueDiscSetLinearProbing::AddPacket (Ptr<FqCoDelQueueDisc> queue, Ipv4Header hdr)

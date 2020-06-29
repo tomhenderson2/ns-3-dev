@@ -19,7 +19,7 @@
  *      NS-2 AODV model developed by the CMU/MONARCH group and optimized and
  *      tuned by Samir Das and Mahesh Marina, University of Cincinnati;
  *
- *      AODV-UU implementation by Erik Nordström of Uppsala University
+ *      AODV-UU implementation by Erik Nordstrm of Uppsala University
  *      http://core.it.uu.se/core/index.php/AODV-UU
  *
  * Authors: Elena Buchatskaia <borovkovaes@iitp.ru>
@@ -63,8 +63,7 @@ RoutingTableEntry::RoutingTableEntry (Ptr<NetDevice> dev, Ipv4Address dst, bool 
 }
 
 RoutingTableEntry::~RoutingTableEntry ()
-{
-}
+{}
 
 bool
 RoutingTableEntry::InsertPrecursor (Ipv4Address id)
@@ -178,21 +177,21 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream) const
       << "\t" << m_iface.GetLocal () << "\t";
   switch (m_flag)
     {
-    case VALID:
-      {
-        *os << "UP";
-        break;
-      }
-    case INVALID:
-      {
-        *os << "DOWN";
-        break;
-      }
-    case IN_SEARCH:
-      {
-        *os << "IN_SEARCH";
-        break;
-      }
+      case VALID:
+        {
+          *os << "UP";
+          break;
+        }
+      case INVALID:
+        {
+          *os << "DOWN";
+          break;
+        }
+      case IN_SEARCH:
+        {
+          *os << "IN_SEARCH";
+          break;
+        }
     }
   *os << "\t";
   *os << std::setiosflags (std::ios::fixed) <<
@@ -207,8 +206,7 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream) const
 
 RoutingTable::RoutingTable (Time t)
   : m_badLinkLifetime (t)
-{
-}
+{}
 
 bool
 RoutingTable::LookupRoute (Ipv4Address id, RoutingTableEntry & rt)

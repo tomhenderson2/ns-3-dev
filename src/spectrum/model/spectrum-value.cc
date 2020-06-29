@@ -28,15 +28,12 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("SpectrumValue");
 
 SpectrumValue::SpectrumValue ()
-{
-}
+{}
 
 SpectrumValue::SpectrumValue (Ptr<const SpectrumModel> sof)
   : m_spectrumModel (sof),
     m_values (sof->GetNumBands ())
-{
-
-}
+{}
 
 double&
 SpectrumValue::operator[] (size_t index)

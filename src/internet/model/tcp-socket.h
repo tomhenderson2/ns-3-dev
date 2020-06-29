@@ -53,7 +53,7 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
- 
+
   TcpSocket (void);
   virtual ~TcpSocket (void);
 
@@ -62,7 +62,8 @@ public:
    * \brief Names of the 11 TCP states
    *
    */
-  typedef enum {
+  typedef enum
+  {
     CLOSED = 0,   /**< Socket is finished                                     */
     LISTEN,       /**< Listening for a connection                             */
     SYN_SENT,     /**< Sent a connection request, waiting for ack             */
@@ -259,8 +260,8 @@ private:
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (* TcpStatesTracedValueCallback)(const TcpSocket::TcpStates_t oldValue,
-                                              const TcpSocket::TcpStates_t newValue);
+typedef void (*TcpStatesTracedValueCallback)(const TcpSocket::TcpStates_t oldValue,
+                                             const TcpSocket::TcpStates_t newValue);
 
 } // namespace ns3
 

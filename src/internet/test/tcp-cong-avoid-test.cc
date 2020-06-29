@@ -68,6 +68,7 @@ public:
   TcpNewRenoCongAvoidNormalTest (uint32_t segmentSize, uint32_t packetSize,
                                  uint32_t packets, TypeId& congControl,
                                  const std::string &desc);
+
 protected:
   virtual void CWndTrace (uint32_t oldValue, uint32_t newValue);
   virtual void QueueDrop (SocketWho who);

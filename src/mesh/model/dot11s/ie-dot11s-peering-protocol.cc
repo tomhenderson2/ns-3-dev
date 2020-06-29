@@ -26,10 +26,9 @@ IePeeringProtocol::GetInformationFieldSize () const
 {
   return 1;
 }
-IePeeringProtocol::IePeeringProtocol () :
-  m_protocol (0)
-{
-}
+IePeeringProtocol::IePeeringProtocol ()
+  : m_protocol (0)
+{}
 WifiInformationElementId
 IePeeringProtocol::ElementId () const
 {

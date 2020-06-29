@@ -408,23 +408,43 @@ operator << (std::ostream & os, const TimeWithUnit & timeU)
   switch (timeU.m_unit)
     {
       // *NS_CHECK_STYLE_OFF*
-    case Time::Y:    unit = "y";    break;
-    case Time::D:    unit = "d";    break;
-    case Time::H:    unit = "h";    break;
-    case Time::MIN:  unit = "min";  break;
-    case Time::S:    unit = "s";    break;
-    case Time::MS:   unit = "ms";   break;
-    case Time::US:   unit = "us";   break;
-    case Time::NS:   unit = "ns";   break;
-    case Time::PS:   unit = "ps";   break;
-    case Time::FS:   unit = "fs";   break;
+      case Time::Y:
+        unit = "y";
+        break;
+      case Time::D:
+        unit = "d";
+        break;
+      case Time::H:
+        unit = "h";
+        break;
+      case Time::MIN:
+        unit = "min";
+        break;
+      case Time::S:
+        unit = "s";
+        break;
+      case Time::MS:
+        unit = "ms";
+        break;
+      case Time::US:
+        unit = "us";
+        break;
+      case Time::NS:
+        unit = "ns";
+        break;
+      case Time::PS:
+        unit = "ps";
+        break;
+      case Time::FS:
+        unit = "fs";
+        break;
       // *NS_CHECK_STYLE_ON*
 
-    case Time::LAST:
-    default:
-      NS_ABORT_MSG ("can't be reached");
-      unit = "unreachable";
-      break;
+      case Time::LAST:
+      default:
+        NS_ABORT_MSG ("can't be reached");
+        unit = "unreachable";
+        break;
     }
 
   int64x64_t v = timeU.m_time.To (timeU.m_unit);

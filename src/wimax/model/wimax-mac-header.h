@@ -80,6 +80,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_type; ///< MAC header type
 };
@@ -212,6 +213,7 @@ public:
    * \returns true if HCS is validated
    */
   bool check_hcs (void) const;
+
 private:
   uint8_t m_ht; ///< Header type
   uint8_t m_ec; ///< Encryption Control
@@ -342,6 +344,7 @@ public:
    * \returns true if HCS is validated
    */
   bool check_hcs (void) const;
+
 private:
   uint8_t m_ht; ///< Header type
   uint8_t m_ec; ///< Encryption Control

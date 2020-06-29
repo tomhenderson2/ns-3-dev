@@ -35,11 +35,12 @@ using namespace ns3;
 
 //----------------------------------------------------------------------
 //------------------------------------------------------
-class Sender : public Application {
+class Sender : public Application
+{
 public:
   static TypeId GetTypeId (void);
-  Sender();
-  virtual ~Sender();
+  Sender ();
+  virtual ~Sender ();
 
 protected:
   virtual void DoDispose (void);
@@ -70,11 +71,12 @@ private:
 
 
 //------------------------------------------------------
-class Receiver : public Application {
+class Receiver : public Application
+{
 public:
   static TypeId GetTypeId (void);
-  Receiver();
-  virtual ~Receiver();
+  Receiver ();
+  virtual ~Receiver ();
 
   void SetCounter (Ptr<CounterCalculator<> > calc);
   void SetDelayTracker (Ptr<TimeMinMaxAvgTotalCalculator> delay);
@@ -102,7 +104,8 @@ private:
 
 
 //------------------------------------------------------
-class TimestampTag : public Tag {
+class TimestampTag : public Tag
+{
 public:
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;

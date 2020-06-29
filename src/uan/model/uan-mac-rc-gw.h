@@ -85,14 +85,14 @@ public:
    * \param [in] ctlRate CTL rate in Bps.
    * \param [in] actualX Current retry rate.
    */
-  typedef void (* CycleCallback)
+  typedef void (*CycleCallback)
     (Time now, Time delay, uint32_t numRts, uint32_t totalBytes,
-     double secs, uint32_t ctlRate, double actualX);
+    double secs, uint32_t ctlRate, double actualX);
 
-  
 private:
   /** Gateway state. */
-  enum State {
+  enum State
+  {
     IDLE,     //!< Initial idle state.
     INCYCLE,  //!< Cycling through nodes.
     CTSING    //!< Sending CTS.
@@ -124,7 +124,7 @@ private:
   };
   /** Forwarding up callback. */
   Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> m_forwardUpCb;
-  
+
   Ptr<UanPhy> m_phy;            //!< PHY layer attached to this MAC.
   Time m_maxDelta;              //!< Maximum propagation delay between gateway and non-gateway nodes .
   Time m_sifs;                  //!< Spacing between frames to account for timing error and processing delay.
@@ -216,7 +216,7 @@ private:
    * \param deltaK Propagation delay.
    * \return Alpha parameter.
    */
-   double ComputeAlpha (uint32_t totalFrames, uint32_t totalBytes, uint32_t n, uint32_t a, double deltaK);
+  double ComputeAlpha (uint32_t totalFrames, uint32_t totalBytes, uint32_t n, uint32_t a, double deltaK);
   /**
    * Get the expected propagation delay to each node.
    *
@@ -282,6 +282,7 @@ private:
    * \return Optimum number.
    */
   uint32_t FindOptA (void);
+
 protected:
   virtual void DoDispose ();
 

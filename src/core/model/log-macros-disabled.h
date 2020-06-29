@@ -64,10 +64,10 @@
  * Empty logging macro implementation, used when logging is disabled.
  */
 #define NS_LOG_NOOP_INTERNAL(msg)                \
-  do if (false)                                  \
-    {                                            \
-      std::clog << msg;                          \
-    }  while (false)
+  do {if (false)                                  \
+        {                                            \
+          std::clog << msg;                          \
+        }} while (false)
 
 #define NS_LOG(level, msg) \
   NS_LOG_NOOP_INTERNAL (msg)
@@ -79,10 +79,10 @@
  * Empty logging macro implementation, used when logging is disabled.
  */
 #define NS_LOG_NOOP_FUNC_INTERNAL(msg)           \
-  do if (false)                                  \
-    {                                            \
-      ns3::ParameterLogger (std::clog) << msg;   \
-    } while (false)
+  do {if (false)                                  \
+        {                                            \
+          ns3::ParameterLogger (std::clog) << msg;   \
+        }} while (false)
 
 #define NS_LOG_FUNCTION(parameters) \
   NS_LOG_NOOP_FUNC_INTERNAL (parameters)

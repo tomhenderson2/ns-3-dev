@@ -23,10 +23,9 @@
 
 namespace ns3 {
 namespace dot11s {
-IeLinkMetricReport::IeLinkMetricReport () :
-  m_metric (0)
-{
-}
+IeLinkMetricReport::IeLinkMetricReport ()
+  : m_metric (0)
+{}
 IeLinkMetricReport::IeLinkMetricReport (uint32_t metric)
 {
   m_metric = metric;

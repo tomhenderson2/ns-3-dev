@@ -85,10 +85,18 @@ public:
    */
   struct RateInformation
   {
-    uint64_t m_delivered {0};          //!< Connection's delivered data at the time the packet was sent
-    Time m_deliveredTime {Time::Max ()};//!< Connection's delivered time at the time the packet was sent
-    Time m_firstSent     {Time::Max ()};//!< Connection's first sent time at the time the packet was sent
-    bool m_isAppLimited  {false};      //!< Connection's app limited at the time the packet was sent
+    uint64_t m_delivered {
+      0
+    };                                 //!< Connection's delivered data at the time the packet was sent
+    Time m_deliveredTime {
+      Time::Max ()
+    };                                  //!< Connection's delivered time at the time the packet was sent
+    Time m_firstSent     {
+      Time::Max ()
+    };                                  //!< Connection's first sent time at the time the packet was sent
+    bool m_isAppLimited  {
+      false
+    };                                 //!< Connection's app limited at the time the packet was sent
   };
 
   /**
@@ -103,12 +111,24 @@ private:
   // its internal lists and counters
   friend class TcpTxBuffer;
 
-  SequenceNumber32 m_startSeq {0};   //!< Sequence number of the item (if transmitted)
-  Ptr<Packet> m_packet {nullptr};    //!< Application packet (can be null)
-  bool m_lost          {false};      //!< Indicates if the segment has been lost (RTO)
-  bool m_retrans       {false};      //!< Indicates if the segment is retransmitted
-  Time m_lastSent      {Time::Max ()};//!< Timestamp of the time at which the segment has been sent last time
-  bool m_sacked        {false};      //!< Indicates if the segment has been SACKed
+  SequenceNumber32 m_startSeq {
+    0
+  };                                 //!< Sequence number of the item (if transmitted)
+  Ptr<Packet> m_packet {
+    nullptr
+  };                                 //!< Application packet (can be null)
+  bool m_lost          {
+    false
+  };                                 //!< Indicates if the segment has been lost (RTO)
+  bool m_retrans       {
+    false
+  };                                 //!< Indicates if the segment is retransmitted
+  Time m_lastSent      {
+    Time::Max ()
+  };                                  //!< Timestamp of the time at which the segment has been sent last time
+  bool m_sacked        {
+    false
+  };                                 //!< Indicates if the segment has been SACKed
 
   RateInformation m_rateInfo;        //!< Rate information of the item
 };

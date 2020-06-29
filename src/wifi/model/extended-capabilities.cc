@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Authors: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #include "extended-capabilities.h"
@@ -82,8 +82,7 @@ ExtendedCapabilities::ExtendedCapabilities ()
     m_maxNumberOfMsdusInAmsdu (0),
     m_htSupported (0),
     m_vhtSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 ExtendedCapabilities::ElementId () const

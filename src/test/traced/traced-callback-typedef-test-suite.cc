@@ -48,8 +48,7 @@ class TracedCallbackTypedefTestCase : public TestCase
 public:
   TracedCallbackTypedefTestCase ();
   virtual ~TracedCallbackTypedefTestCase ()
-  {
-  }
+  {}
 
   /**
    * Number of arguments passed to callback.
@@ -414,8 +413,7 @@ public:
 
 TracedCallbackTypedefTestCase::TracedCallbackTypedefTestCase ()
   : TestCase ("Check basic TracedCallback operation")
-{
-}
+{}
 
 void
 TracedCallbackTypedefTestCase::DoRun (void)

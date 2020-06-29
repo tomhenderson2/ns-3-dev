@@ -52,7 +52,7 @@ LteStatsCalculator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteStatsCalculator")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteStatsCalculator> ()
   ;
   return tid;
@@ -254,7 +254,7 @@ LteStatsCalculator::FindCellIdFromEnbMac (std::string path, uint16_t rnti)
   oss << rnti;
   p += "/LteEnbRrc/UeMap/" + oss.str ();
   uint16_t cellId = FindCellIdFromEnbRlcPath (p);
-  NS_LOG_LOGIC ("FindCellIdFromEnbMac: " << path << ", "<< rnti << ", " << cellId);
+  NS_LOG_LOGIC ("FindCellIdFromEnbMac: " << path << ", " << rnti << ", " << cellId);
   return cellId;
 }
 

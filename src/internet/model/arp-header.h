@@ -31,7 +31,7 @@ namespace ns3 {
  * \ingroup arp
  * \brief The packet header for an ARP packet
  */
-class ArpHeader : public Header 
+class ArpHeader : public Header
 {
 public:
   /**
@@ -107,7 +107,8 @@ public:
   /**
    * \brief Enumeration listing the possible ARP types
    */
-  enum ArpType_e {
+  enum ArpType_e
+  {
     ARP_TYPE_REQUEST = 1,
     ARP_TYPE_REPLY   = 2
   };

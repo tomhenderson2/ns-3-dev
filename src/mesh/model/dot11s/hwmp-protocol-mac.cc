@@ -34,17 +34,17 @@
 namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE ("HwmpProtocolMac");
-  
+
 namespace dot11s {
 
-HwmpProtocolMac::HwmpProtocolMac (uint32_t ifIndex, Ptr<HwmpProtocol> protocol) :
-  m_ifIndex (ifIndex), m_protocol (protocol)
+HwmpProtocolMac::HwmpProtocolMac (uint32_t ifIndex, Ptr<HwmpProtocol> protocol)
+  : m_ifIndex (ifIndex),
+    m_protocol (protocol)
 {
   NS_LOG_FUNCTION (this << ifIndex << protocol);
 }
 HwmpProtocolMac::~HwmpProtocolMac ()
-{
-}
+{}
 void
 HwmpProtocolMac::SetParent (Ptr<MeshWifiInterfaceMac> parent)
 {
@@ -74,13 +74,13 @@ HwmpProtocolMac::ReceiveData (Ptr<Packet> packet, const WifiMacHeader & header)
   Mac48Address source;
   switch (meshHdr.GetAddressExt ())
     {
-    case 0:
-      source = header.GetAddr4 ();
-      destination = header.GetAddr3 ();
-      break;
-    default:
-      NS_FATAL_ERROR (
-        "6-address scheme is not yet supported and 4-address extension is not supposed to be used for data frames.");
+      case 0:
+        source = header.GetAddr4 ();
+        destination = header.GetAddr3 ();
+        break;
+      default:
+        NS_FATAL_ERROR (
+          "6-address scheme is not yet supported and 4-address extension is not supposed to be used for data frames.");
     }
   tag.SetSeqno (meshHdr.GetMeshSeqno ());
   tag.SetTtl (meshHdr.GetMeshTtl ());
@@ -219,7 +219,7 @@ HwmpProtocolMac::GetWifiActionHeader ()
   WifiActionHeader actionHdr;
   WifiActionHeader::ActionValue action;
   action.meshAction = WifiActionHeader::PATH_SELECTION;
-  actionHdr.SetAction (WifiActionHeader::MESH, action); 
+  actionHdr.SetAction (WifiActionHeader::MESH, action);
   return actionHdr;
 }
 void
@@ -452,11 +452,22 @@ HwmpProtocolMac::GetChannelId () const
 {
   return m_parent->GetFrequencyChannel ();
 }
-HwmpProtocolMac::Statistics::Statistics () :
-  txPreq (0), rxPreq (0), txPrep (0), rxPrep (0), txPerr (0), rxPerr (0), txMgt (0), txMgtBytes (0),
-  rxMgt (0), rxMgtBytes (0), txData (0), txDataBytes (0), rxData (0), rxDataBytes (0)
-{
-}
+HwmpProtocolMac::Statistics::Statistics ()
+  : txPreq (0),
+    rxPreq (0),
+    txPrep (0),
+    rxPrep (0),
+    txPerr (0),
+    rxPerr (0),
+    txMgt (0),
+    txMgtBytes (0),
+    rxMgt (0),
+    rxMgtBytes (0),
+    txData (0),
+    txDataBytes (0),
+    rxData (0),
+    rxDataBytes (0)
+{}
 void
 HwmpProtocolMac::Statistics::Print (std::ostream & os) const
 {

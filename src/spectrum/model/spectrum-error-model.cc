@@ -36,13 +36,12 @@ SpectrumErrorModel::GetTypeId ()
     .SetParent<Object> ()
     .SetGroupName ("Spectrum")
     // No AddConstructor because this is an abstract class.
-    ;
+  ;
   return tid;
 }
 
 SpectrumErrorModel::~SpectrumErrorModel ()
-{
-}
+{}
 
 
 NS_OBJECT_ENSURE_REGISTERED (ShannonSpectrumErrorModel);
@@ -55,7 +54,7 @@ ShannonSpectrumErrorModel::GetTypeId ()
     .SetParent<SpectrumErrorModel> ()
     .SetGroupName ("Spectrum")
     .AddConstructor<ShannonSpectrumErrorModel> ()
-    ;
+  ;
   return tid;
 }
 

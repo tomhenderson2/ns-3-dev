@@ -32,8 +32,7 @@
 namespace ns3 {
 
 Ipv6RoutingHelper::~Ipv6RoutingHelper ()
-{
-}
+{}
 
 void
 Ipv6RoutingHelper::PrintRoutingTableAllAt (Time printTime, Ptr<OutputStreamWrapper> stream, Time::Unit unit)
@@ -144,7 +143,7 @@ Ipv6RoutingHelper::PrintNdiscCache (Ptr<Node> node, Ptr<OutputStreamWrapper> str
         }
       *os << " at time " << Simulator::Now ().GetSeconds () << "\n";
 
-      for (uint32_t i=0; i<ipv6->GetNInterfaces(); i++)
+      for (uint32_t i = 0; i < ipv6->GetNInterfaces (); i++)
         {
           Ptr<NdiscCache> ndiscCache = ipv6->GetInterface (i)->GetNdiscCache ();
           if (ndiscCache)
@@ -175,7 +174,7 @@ Ipv6RoutingHelper::PrintNdiscCacheEvery (Time printInterval, Ptr<Node> node, Ptr
         }
       *os << " at time " << Simulator::Now ().GetSeconds () << "\n";
 
-      for (uint32_t i=0; i<ipv6->GetNInterfaces(); i++)
+      for (uint32_t i = 0; i < ipv6->GetNInterfaces (); i++)
         {
           Ptr<NdiscCache> ndiscCache = ipv6->GetInterface (i)->GetNdiscCache ();
           if (ndiscCache)

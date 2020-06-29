@@ -136,7 +136,6 @@ public:
     DeleteBearerResponse      = 100,
   };
 
-
 private:
   /**
    * TEID flag.
@@ -162,7 +161,6 @@ private:
    * GTP Sequence number field
    */
   uint32_t m_sequenceNumber;
-
 
 protected:
   /**
@@ -228,7 +226,8 @@ public:
 };
 
 
-class GtpcCreateSessionRequestMessage : public GtpcHeader, public GtpcIes
+class GtpcCreateSessionRequestMessage : public GtpcHeader,
+                                        public GtpcIes
 {
 public:
   GtpcCreateSessionRequestMessage ();
@@ -274,7 +273,8 @@ private:
 };
 
 
-class GtpcCreateSessionResponseMessage : public GtpcHeader, public GtpcIes
+class GtpcCreateSessionResponseMessage : public GtpcHeader,
+                                         public GtpcIes
 {
 public:
   GtpcCreateSessionResponseMessage ();
@@ -317,7 +317,8 @@ private:
 };
 
 
-class GtpcModifyBearerRequestMessage : public GtpcHeader, public GtpcIes
+class GtpcModifyBearerRequestMessage : public GtpcHeader,
+                                       public GtpcIes
 {
 public:
   GtpcModifyBearerRequestMessage ();
@@ -357,7 +358,8 @@ private:
 };
 
 
-class GtpcModifyBearerResponseMessage : public GtpcHeader, public GtpcIes
+class GtpcModifyBearerResponseMessage : public GtpcHeader,
+                                        public GtpcIes
 {
 public:
   GtpcModifyBearerResponseMessage ();
@@ -382,7 +384,8 @@ private:
 };
 
 
-class GtpcDeleteBearerCommandMessage : public GtpcHeader, public GtpcIes
+class GtpcDeleteBearerCommandMessage : public GtpcHeader,
+                                       public GtpcIes
 {
 public:
   GtpcDeleteBearerCommandMessage ();
@@ -412,7 +415,8 @@ private:
 };
 
 
-class GtpcDeleteBearerRequestMessage : public GtpcHeader, public GtpcIes
+class GtpcDeleteBearerRequestMessage : public GtpcHeader,
+                                       public GtpcIes
 {
 public:
   GtpcDeleteBearerRequestMessage ();
@@ -437,7 +441,8 @@ private:
 };
 
 
-class GtpcDeleteBearerResponseMessage : public GtpcHeader, public GtpcIes
+class GtpcDeleteBearerResponseMessage : public GtpcHeader,
+                                        public GtpcIes
 {
 public:
   GtpcDeleteBearerResponseMessage ();

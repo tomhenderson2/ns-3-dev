@@ -57,7 +57,7 @@ LteSpectrumSignalParametersDataFrame::LteSpectrumSignalParametersDataFrame ()
 }
 
 LteSpectrumSignalParametersDataFrame::LteSpectrumSignalParametersDataFrame (const LteSpectrumSignalParametersDataFrame& p)
-: SpectrumSignalParameters (p)
+  : SpectrumSignalParameters (p)
 {
   NS_LOG_FUNCTION (this << &p);
   cellId = p.cellId;
@@ -83,7 +83,7 @@ LteSpectrumSignalParametersDlCtrlFrame::LteSpectrumSignalParametersDlCtrlFrame (
 }
 
 LteSpectrumSignalParametersDlCtrlFrame::LteSpectrumSignalParametersDlCtrlFrame (const LteSpectrumSignalParametersDlCtrlFrame& p)
-: SpectrumSignalParameters (p)
+  : SpectrumSignalParameters (p)
 {
   NS_LOG_FUNCTION (this << &p);
   cellId = p.cellId;
@@ -105,7 +105,7 @@ LteSpectrumSignalParametersUlSrsFrame::LteSpectrumSignalParametersUlSrsFrame ()
 }
 
 LteSpectrumSignalParametersUlSrsFrame::LteSpectrumSignalParametersUlSrsFrame (const LteSpectrumSignalParametersUlSrsFrame& p)
-: SpectrumSignalParameters (p)
+  : SpectrumSignalParameters (p)
 {
   NS_LOG_FUNCTION (this << &p);
   cellId = p.cellId;

@@ -48,7 +48,7 @@ static const struct FfrEnhancedDownlinkDefaultConfiguration
   uint8_t cellId; ///< cell ID
   uint8_t dlBandwidth; ///< DL bandwidth
   uint8_t dlSubBandOffset; ///< DL subband offset
-  uint8_t dlReuse3SubBandwidth; ///< reuse 3 subbandwidth 
+  uint8_t dlReuse3SubBandwidth; ///< reuse 3 subbandwidth
   uint8_t dlReuse1SubBandwidth; ///< reuse 1 subbandwidth
 } g_ffrEnhancedDownlinkDefaultConfiguration[] = {
   { 1, 25, 0, 4, 4},
@@ -125,7 +125,7 @@ LteFfrEnhancedAlgorithm::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::LteFfrEnhancedAlgorithm")
     .SetParent<LteFfrAlgorithm> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteFfrEnhancedAlgorithm> ()
     .AddAttribute ("UlSubBandOffset",
                    "Uplink SubBand Offset for this cell in number of Resource Block Groups",

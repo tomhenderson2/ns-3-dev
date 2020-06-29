@@ -34,8 +34,7 @@ CidFactory::CidFactory (void)
     m_primaryIdentifier (m_m + 1),
     m_transportOrSecondaryIdentifier (2 * m_m + 1),
     m_multicastPollingIdentifier (0xff00)
-{
-}
+{}
 
 Cid
 CidFactory::AllocateBasic (void)
@@ -75,23 +74,23 @@ CidFactory::Allocate (enum Cid::Type type)
 {
   switch (type)
     {
-    case Cid::BROADCAST:
-      return Cid::Broadcast ();
-    case Cid::INITIAL_RANGING:
-      return Cid::InitialRanging ();
-    case Cid::BASIC:
-      return AllocateBasic ();
-    case Cid::PRIMARY:
-      return AllocatePrimary ();
-    case Cid::TRANSPORT:
-      return AllocateTransportOrSecondary ();
-    case Cid::MULTICAST:
-      return AllocateMulticast ();
-    case Cid::PADDING:
-      return Cid::Padding ();
-    default:
-      NS_FATAL_ERROR ("Cannot be reached");
-      return 0; // quiet compiler
+      case Cid::BROADCAST:
+        return Cid::Broadcast ();
+      case Cid::INITIAL_RANGING:
+        return Cid::InitialRanging ();
+      case Cid::BASIC:
+        return AllocateBasic ();
+      case Cid::PRIMARY:
+        return AllocatePrimary ();
+      case Cid::TRANSPORT:
+        return AllocateTransportOrSecondary ();
+      case Cid::MULTICAST:
+        return AllocateMulticast ();
+      case Cid::PADDING:
+        return Cid::Padding ();
+      default:
+        NS_FATAL_ERROR ("Cannot be reached");
+        return 0; // quiet compiler
     }
 }
 

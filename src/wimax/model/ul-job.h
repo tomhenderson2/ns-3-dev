@@ -171,6 +171,7 @@ class PriorityUlJob : public Object
    * \brief this class implements an auxiliary struct to compute the priority of the rtPS and nrtPS in
    * the intermediate queue
    */
+
 public:
   PriorityUlJob ();
   /**
@@ -201,7 +202,7 @@ private:
   Ptr<UlJob> m_job; ///< the job
 };
 
-/// SortProcess structure 
+/// SortProcess structure
 struct SortProcess : public std::binary_function<PriorityUlJob*, PriorityUlJob*, bool>
 {
   /**
@@ -210,8 +211,8 @@ struct SortProcess : public std::binary_function<PriorityUlJob*, PriorityUlJob*,
    * \param right right side input
    * \returns true if left is logically less then right for given comparison
    */
-   bool operator () (PriorityUlJob& left, PriorityUlJob& right) const
-   { 
+  bool operator () (PriorityUlJob& left, PriorityUlJob& right) const
+  {
     if (left.GetPriority () < right.GetPriority ())
       {
         return true;
@@ -237,7 +238,7 @@ struct SortProcess : public std::binary_function<PriorityUlJob*, PriorityUlJob*,
 };
 
 /// SortProcessPtr structure
-struct SortProcessPtr: public std::binary_function< Ptr<PriorityUlJob>, Ptr<PriorityUlJob>, bool>
+struct SortProcessPtr : public std::binary_function< Ptr<PriorityUlJob>, Ptr<PriorityUlJob>, bool>
 {
   /**
    * \brief comparison operator
@@ -246,7 +247,7 @@ struct SortProcessPtr: public std::binary_function< Ptr<PriorityUlJob>, Ptr<Prio
    * \returns true if left is logically less then right for given comparison
    */
   bool operator () (Ptr<PriorityUlJob>& left, Ptr<PriorityUlJob>& right) const
-  { 
+  {
     if (left->GetPriority () < right->GetPriority ())
       {
         return true;

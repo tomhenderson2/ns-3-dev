@@ -32,13 +32,13 @@ const double ns3::NaN = zero / zero;
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataCalculator::DataCalculator() :
-  m_enabled (true)
+DataCalculator::DataCalculator ()
+  : m_enabled (true)
 {
   NS_LOG_FUNCTION (this);
 }
 
-DataCalculator::~DataCalculator()
+DataCalculator::~DataCalculator ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -51,10 +51,10 @@ DataCalculator::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("Stats")
     // No AddConstructor because this is an abstract class.
-    ;
+  ;
   return tid;
 }
-  
+
 void
 DataCalculator::DoDispose (void)
 {

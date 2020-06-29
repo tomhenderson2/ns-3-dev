@@ -33,7 +33,8 @@ namespace ns3 {
  * Types of ethernet packets. Indicates the type of the current
  * header.
  */
-enum ethernet_header_t {
+enum ethernet_header_t
+{
   LENGTH,     /**< Basic ethernet packet, no tags, type/length field
                  indicates packet length or IP/ARP packet */
   VLAN,       /**< Single tagged packet. Header includes VLAN tag */
@@ -49,7 +50,7 @@ enum ethernet_header_t {
  * the packet. Eventually the class will be improved to also support
  * VLAN tags in packet headers.
  */
-class EthernetHeader : public Header 
+class EthernetHeader : public Header
 {
 public:
 
@@ -115,6 +116,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   static const int PREAMBLE_SIZE = 8; //!< size of the preamble_sfd header field
   static const int LENGTH_SIZE = 2;   //!< size of the length_type header field

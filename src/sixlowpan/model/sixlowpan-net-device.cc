@@ -126,8 +126,8 @@ TypeId SixLowPanNetDevice::GetTypeId (void)
 
 SixLowPanNetDevice::SixLowPanNetDevice ()
   : m_node (0),
-  m_netDevice (0),
-  m_ifIndex (0)
+    m_netDevice (0),
+    m_ifIndex (0)
 {
   NS_LOG_FUNCTION (this);
   m_netDevice = 0;
@@ -326,26 +326,26 @@ void SixLowPanNetDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort,
 
   switch ( dispatchVal )
     {
-    case SixLowPanDispatch::LOWPAN_IPv6:
-      NS_LOG_DEBUG ( "Packet without compression. Length: " << copyPkt->GetSize () );
-      {
-        SixLowPanIpv6 uncompressedHdr;
-        copyPkt->RemoveHeader (uncompressedHdr);
+      case SixLowPanDispatch::LOWPAN_IPv6:
+        NS_LOG_DEBUG ( "Packet without compression. Length: " << copyPkt->GetSize () );
+        {
+          SixLowPanIpv6 uncompressedHdr;
+          copyPkt->RemoveHeader (uncompressedHdr);
+          isPktDecompressed = true;
+        }
+        break;
+      case SixLowPanDispatch::LOWPAN_HC1:
+        DecompressLowPanHc1 (copyPkt, realSrc, realDst);
         isPktDecompressed = true;
-      }
-      break;
-    case SixLowPanDispatch::LOWPAN_HC1:
-      DecompressLowPanHc1 (copyPkt, realSrc, realDst);
-      isPktDecompressed = true;
-      break;
-    case SixLowPanDispatch::LOWPAN_IPHC:
-      DecompressLowPanIphc (copyPkt, realSrc, realDst);
-      isPktDecompressed = true;
-      break;
-    default:
-      NS_LOG_DEBUG ("Unsupported 6LoWPAN encoding: dropping.");
-      m_dropTrace (DROP_UNKNOWN_EXTENSION, copyPkt, m_node->GetObject<SixLowPanNetDevice> (), GetIfIndex ());
-      break;
+        break;
+      case SixLowPanDispatch::LOWPAN_IPHC:
+        DecompressLowPanIphc (copyPkt, realSrc, realDst);
+        isPktDecompressed = true;
+        break;
+      default:
+        NS_LOG_DEBUG ("Unsupported 6LoWPAN encoding: dropping.");
+        m_dropTrace (DROP_UNKNOWN_EXTENSION, copyPkt, m_node->GetObject<SixLowPanNetDevice> (), GetIfIndex ());
+        break;
     }
 
   if ( !isPktDecompressed )
@@ -818,38 +818,38 @@ SixLowPanNetDevice::DecompressLowPanHc1 (Ptr<Packet> packet, Address const &src,
       const uint8_t* prefix;
       uint8_t address[16];
 
-    case SixLowPanHc1::HC1_PIII:
-      prefix = encoding.GetSrcPrefix ();
-      interface = encoding.GetSrcInterface ();
-      for (int j = 0; j < 8; j++)
-        {
-          address[j + 8] = interface[j];
-          address[j] = prefix[j];
-        }
-      ipHeader.SetSourceAddress ( Ipv6Address (address) );
-      break;
-    case SixLowPanHc1::HC1_PIIC:
-      prefix = encoding.GetSrcPrefix ();
-      for (int j = 0; j < 8; j++)
-        {
-          address[j + 8] = 0;
-          address[j] = prefix[j];
-        }
-      ipHeader.SetSourceAddress (Ipv6Address::MakeAutoconfiguredAddress (src, Ipv6Address (address)));
-      break;
-    case SixLowPanHc1::HC1_PCII:
-      interface = encoding.GetSrcInterface ();
-      address[0] = 0xfe;
-      address[1] = 0x80;
-      for (int j = 0; j < 8; j++)
-        {
-          address[j + 8] = interface[j];
-        }
-      ipHeader.SetSourceAddress ( Ipv6Address (address) );
-      break;
-    case SixLowPanHc1::HC1_PCIC:
-      ipHeader.SetSourceAddress (Ipv6Address::MakeAutoconfiguredLinkLocalAddress (src));
-      break;
+      case SixLowPanHc1::HC1_PIII:
+        prefix = encoding.GetSrcPrefix ();
+        interface = encoding.GetSrcInterface ();
+        for (int j = 0; j < 8; j++)
+          {
+            address[j + 8] = interface[j];
+            address[j] = prefix[j];
+          }
+        ipHeader.SetSourceAddress ( Ipv6Address (address) );
+        break;
+      case SixLowPanHc1::HC1_PIIC:
+        prefix = encoding.GetSrcPrefix ();
+        for (int j = 0; j < 8; j++)
+          {
+            address[j + 8] = 0;
+            address[j] = prefix[j];
+          }
+        ipHeader.SetSourceAddress (Ipv6Address::MakeAutoconfiguredAddress (src, Ipv6Address (address)));
+        break;
+      case SixLowPanHc1::HC1_PCII:
+        interface = encoding.GetSrcInterface ();
+        address[0] = 0xfe;
+        address[1] = 0x80;
+        for (int j = 0; j < 8; j++)
+          {
+            address[j + 8] = interface[j];
+          }
+        ipHeader.SetSourceAddress ( Ipv6Address (address) );
+        break;
+      case SixLowPanHc1::HC1_PCIC:
+        ipHeader.SetSourceAddress (Ipv6Address::MakeAutoconfiguredLinkLocalAddress (src));
+        break;
     }
 
   switch (encoding.GetDstCompression ())
@@ -858,38 +858,38 @@ SixLowPanNetDevice::DecompressLowPanHc1 (Ptr<Packet> packet, Address const &src,
       const uint8_t* prefix;
       uint8_t address[16];
 
-    case SixLowPanHc1::HC1_PIII:
-      prefix = encoding.GetDstPrefix ();
-      interface = encoding.GetDstInterface ();
-      for (int j = 0; j < 8; j++)
-        {
-          address[j + 8] = interface[j];
-          address[j] = prefix[j];
-        }
-      ipHeader.SetDestinationAddress ( Ipv6Address (address) );
-      break;
-    case SixLowPanHc1::HC1_PIIC:
-      prefix = encoding.GetDstPrefix ();
-      for (int j = 0; j < 8; j++)
-        {
-          address[j + 8] = 0;
-          address[j] = prefix[j];
-        }
-      ipHeader.SetDestinationAddress (Ipv6Address::MakeAutoconfiguredAddress (dst, Ipv6Address (address)));
-      break;
-    case SixLowPanHc1::HC1_PCII:
-      interface = encoding.GetDstInterface ();
-      address[0] = 0xfe;
-      address[1] = 0x80;
-      for (int j = 0; j < 8; j++)
-        {
-          address[j + 8] = interface[j];
-        }
-      ipHeader.SetDestinationAddress ( Ipv6Address (address) );
-      break;
-    case SixLowPanHc1::HC1_PCIC:
-      ipHeader.SetDestinationAddress (Ipv6Address::MakeAutoconfiguredLinkLocalAddress (dst));
-      break;
+      case SixLowPanHc1::HC1_PIII:
+        prefix = encoding.GetDstPrefix ();
+        interface = encoding.GetDstInterface ();
+        for (int j = 0; j < 8; j++)
+          {
+            address[j + 8] = interface[j];
+            address[j] = prefix[j];
+          }
+        ipHeader.SetDestinationAddress ( Ipv6Address (address) );
+        break;
+      case SixLowPanHc1::HC1_PIIC:
+        prefix = encoding.GetDstPrefix ();
+        for (int j = 0; j < 8; j++)
+          {
+            address[j + 8] = 0;
+            address[j] = prefix[j];
+          }
+        ipHeader.SetDestinationAddress (Ipv6Address::MakeAutoconfiguredAddress (dst, Ipv6Address (address)));
+        break;
+      case SixLowPanHc1::HC1_PCII:
+        interface = encoding.GetDstInterface ();
+        address[0] = 0xfe;
+        address[1] = 0x80;
+        for (int j = 0; j < 8; j++)
+          {
+            address[j + 8] = interface[j];
+          }
+        ipHeader.SetDestinationAddress ( Ipv6Address (address) );
+        break;
+      case SixLowPanHc1::HC1_PCIC:
+        ipHeader.SetDestinationAddress (Ipv6Address::MakeAutoconfiguredLinkLocalAddress (dst));
+        break;
     }
 
   if ( !encoding.IsTcflCompression () )
@@ -1149,16 +1149,16 @@ SixLowPanNetDevice::CanCompressLowPanNhc (uint8_t nextHeader)
 
   switch (nextHeader)
     {
-    case Ipv6Header::IPV6_UDP:
-    case Ipv6Header::IPV6_EXT_HOP_BY_HOP:
-    case Ipv6Header::IPV6_EXT_ROUTING:
-    case Ipv6Header::IPV6_EXT_FRAGMENTATION:
-    case Ipv6Header::IPV6_IPV6:
-      ret = true;
-      break;
-    case Ipv6Header::IPV6_EXT_MOBILITY:
-    default:
-      ret = false;
+      case Ipv6Header::IPV6_UDP:
+      case Ipv6Header::IPV6_EXT_HOP_BY_HOP:
+      case Ipv6Header::IPV6_EXT_ROUTING:
+      case Ipv6Header::IPV6_EXT_FRAGMENTATION:
+      case Ipv6Header::IPV6_IPV6:
+        ret = true;
+        break;
+      case Ipv6Header::IPV6_EXT_MOBILITY:
+      default:
+        ret = false;
     }
   return ret;
 }
@@ -1232,28 +1232,28 @@ SixLowPanNetDevice::DecompressLowPanIphc (Ptr<Packet> packet, Address const &src
   uint8_t traf = 0x00;
   switch (encoding.GetTf ())
     {
-    case SixLowPanIphc::TF_FULL:
-      traf |= encoding.GetEcn ();
-      traf = ( traf << 6 ) | encoding.GetDscp ();
-      ipHeader.SetTrafficClass (traf);
-      ipHeader.SetFlowLabel ( encoding.GetFlowLabel () & 0xfff ); //Add 4-bit pad
-      break;
-    case SixLowPanIphc::TF_DSCP_ELIDED:
-      traf |= encoding.GetEcn ();
-      traf <<= 2;   // Add 2-bit pad
-      ipHeader.SetTrafficClass (traf);
-      ipHeader.SetFlowLabel (encoding.GetFlowLabel ());
-      break;
-    case SixLowPanIphc::TF_FL_ELIDED:
-      traf |= encoding.GetEcn ();
-      traf = ( traf << 6 ) | encoding.GetDscp ();
-      ipHeader.SetTrafficClass (traf);
-      ipHeader.SetFlowLabel (0);
-      break;
-    case SixLowPanIphc::TF_ELIDED:
-      ipHeader.SetFlowLabel (0);
-      ipHeader.SetTrafficClass (0);
-      break;
+      case SixLowPanIphc::TF_FULL:
+        traf |= encoding.GetEcn ();
+        traf = ( traf << 6 ) | encoding.GetDscp ();
+        ipHeader.SetTrafficClass (traf);
+        ipHeader.SetFlowLabel ( encoding.GetFlowLabel () & 0xfff ); //Add 4-bit pad
+        break;
+      case SixLowPanIphc::TF_DSCP_ELIDED:
+        traf |= encoding.GetEcn ();
+        traf <<= 2; // Add 2-bit pad
+        ipHeader.SetTrafficClass (traf);
+        ipHeader.SetFlowLabel (encoding.GetFlowLabel ());
+        break;
+      case SixLowPanIphc::TF_FL_ELIDED:
+        traf |= encoding.GetEcn ();
+        traf = ( traf << 6 ) | encoding.GetDscp ();
+        ipHeader.SetTrafficClass (traf);
+        ipHeader.SetFlowLabel (0);
+        break;
+      case SixLowPanIphc::TF_ELIDED:
+        ipHeader.SetFlowLabel (0);
+        ipHeader.SetTrafficClass (0);
+        break;
     }
 
   if ( encoding.GetNh () )
@@ -1574,186 +1574,186 @@ SixLowPanNetDevice::DecompressLowPanNhc (Ptr<Packet> packet, Address const &src,
 
   switch (actualEncodedHeaderType)
     {
-    case SixLowPanNhcExtension::EID_HOPBYHOP_OPTIONS_H:
-      actualHeaderType = Ipv6Header::IPV6_EXT_HOP_BY_HOP;
-      if ( encoding.GetNh () )
-        {
-          // Next Header
-          uint8_t dispatchRawVal = 0;
-          SixLowPanDispatch::NhcDispatch_e dispatchVal;
+      case SixLowPanNhcExtension::EID_HOPBYHOP_OPTIONS_H:
+        actualHeaderType = Ipv6Header::IPV6_EXT_HOP_BY_HOP;
+        if ( encoding.GetNh () )
+          {
+            // Next Header
+            uint8_t dispatchRawVal = 0;
+            SixLowPanDispatch::NhcDispatch_e dispatchVal;
 
-          packet->CopyData (&dispatchRawVal, sizeof(dispatchRawVal));
-          dispatchVal = SixLowPanDispatch::GetNhcDispatchType (dispatchRawVal);
+            packet->CopyData (&dispatchRawVal, sizeof(dispatchRawVal));
+            dispatchVal = SixLowPanDispatch::GetNhcDispatchType (dispatchRawVal);
 
-          if (dispatchVal == SixLowPanDispatch::LOWPAN_UDPNHC)
-            {
-              blobData [0] = Ipv6Header::IPV6_UDP;
-              DecompressLowPanUdpNhc (packet, srcAddress, dstAddress);
-            }
-          else
-            {
-              blobData [0] = DecompressLowPanNhc (packet, src, dst, srcAddress, dstAddress);
-            }
-        }
-      else
-        {
-          blobData [0] = encoding.GetNextHeader ();
-        }
+            if (dispatchVal == SixLowPanDispatch::LOWPAN_UDPNHC)
+              {
+                blobData [0] = Ipv6Header::IPV6_UDP;
+                DecompressLowPanUdpNhc (packet, srcAddress, dstAddress);
+              }
+            else
+              {
+                blobData [0] = DecompressLowPanNhc (packet, src, dst, srcAddress, dstAddress);
+              }
+          }
+        else
+          {
+            blobData [0] = encoding.GetNextHeader ();
+          }
 
-      // manually add some padding if needed
-      if ((blobSize + 2) % 8 > 0)
-        {
-          paddingSize = 8 - (blobSize + 2) % 8;
-        }
-      if (paddingSize == 1)
-        {
-          blobData[blobSize + 2] = 0;
-        }
-      else if (paddingSize > 1)
-        {
-          blobData[blobSize + 2] = 1;
-          blobData[blobSize + 2 + 1] = paddingSize - 2;
-          for (uint8_t i = 0; i < paddingSize - 2; i++)
-            {
-              blobData[blobSize + 2 + 2 + i] = 0;
-            }
-        }
-      blobData [1] = ((blobSize + 2 + paddingSize) >> 3) - 1;
-      blob.AddAtStart (blobSize + 2 + paddingSize);
-      blob.Begin ().Write (blobData, blobSize + 2 + paddingSize);
-      hopHeader.Deserialize (blob.Begin ());
+        // manually add some padding if needed
+        if ((blobSize + 2) % 8 > 0)
+          {
+            paddingSize = 8 - (blobSize + 2) % 8;
+          }
+        if (paddingSize == 1)
+          {
+            blobData[blobSize + 2] = 0;
+          }
+        else if (paddingSize > 1)
+          {
+            blobData[blobSize + 2] = 1;
+            blobData[blobSize + 2 + 1] = paddingSize - 2;
+            for (uint8_t i = 0; i < paddingSize - 2; i++)
+              {
+                blobData[blobSize + 2 + 2 + i] = 0;
+              }
+          }
+        blobData [1] = ((blobSize + 2 + paddingSize) >> 3) - 1;
+        blob.AddAtStart (blobSize + 2 + paddingSize);
+        blob.Begin ().Write (blobData, blobSize + 2 + paddingSize);
+        hopHeader.Deserialize (blob.Begin ());
 
-      packet->AddHeader (hopHeader);
-      break;
+        packet->AddHeader (hopHeader);
+        break;
 
-    case SixLowPanNhcExtension::EID_ROUTING_H:
-      actualHeaderType = Ipv6Header::IPV6_EXT_ROUTING;
-      if ( encoding.GetNh () )
-        {
-          // Next Header
-          uint8_t dispatchRawVal = 0;
-          SixLowPanDispatch::NhcDispatch_e dispatchVal;
+      case SixLowPanNhcExtension::EID_ROUTING_H:
+        actualHeaderType = Ipv6Header::IPV6_EXT_ROUTING;
+        if ( encoding.GetNh () )
+          {
+            // Next Header
+            uint8_t dispatchRawVal = 0;
+            SixLowPanDispatch::NhcDispatch_e dispatchVal;
 
-          packet->CopyData (&dispatchRawVal, sizeof(dispatchRawVal));
-          dispatchVal = SixLowPanDispatch::GetNhcDispatchType (dispatchRawVal);
+            packet->CopyData (&dispatchRawVal, sizeof(dispatchRawVal));
+            dispatchVal = SixLowPanDispatch::GetNhcDispatchType (dispatchRawVal);
 
-          if (dispatchVal == SixLowPanDispatch::LOWPAN_UDPNHC)
-            {
-              blobData [0] = Ipv6Header::IPV6_UDP;
-              DecompressLowPanUdpNhc (packet, srcAddress, dstAddress);
-            }
-          else
-            {
-              blobData [0] = DecompressLowPanNhc (packet, src, dst, srcAddress, dstAddress);
-            }
-        }
-      else
-        {
-          blobData [0] = encoding.GetNextHeader ();
-        }
-      blobData [1] = ((blobSize + 2) >> 3) - 1;
-      blob.AddAtStart (blobSize + 2);
-      blob.Begin ().Write (blobData, blobSize + 2);
-      routingHeader.Deserialize (blob.Begin ());
-      packet->AddHeader (routingHeader);
-      break;
+            if (dispatchVal == SixLowPanDispatch::LOWPAN_UDPNHC)
+              {
+                blobData [0] = Ipv6Header::IPV6_UDP;
+                DecompressLowPanUdpNhc (packet, srcAddress, dstAddress);
+              }
+            else
+              {
+                blobData [0] = DecompressLowPanNhc (packet, src, dst, srcAddress, dstAddress);
+              }
+          }
+        else
+          {
+            blobData [0] = encoding.GetNextHeader ();
+          }
+        blobData [1] = ((blobSize + 2) >> 3) - 1;
+        blob.AddAtStart (blobSize + 2);
+        blob.Begin ().Write (blobData, blobSize + 2);
+        routingHeader.Deserialize (blob.Begin ());
+        packet->AddHeader (routingHeader);
+        break;
 
-    case SixLowPanNhcExtension::EID_FRAGMENTATION_H:
-      actualHeaderType = Ipv6Header::IPV6_EXT_FRAGMENTATION;
-      if ( encoding.GetNh () )
-        {
-          // Next Header
-          uint8_t dispatchRawVal = 0;
-          SixLowPanDispatch::NhcDispatch_e dispatchVal;
+      case SixLowPanNhcExtension::EID_FRAGMENTATION_H:
+        actualHeaderType = Ipv6Header::IPV6_EXT_FRAGMENTATION;
+        if ( encoding.GetNh () )
+          {
+            // Next Header
+            uint8_t dispatchRawVal = 0;
+            SixLowPanDispatch::NhcDispatch_e dispatchVal;
 
-          packet->CopyData (&dispatchRawVal, sizeof(dispatchRawVal));
-          dispatchVal = SixLowPanDispatch::GetNhcDispatchType (dispatchRawVal);
+            packet->CopyData (&dispatchRawVal, sizeof(dispatchRawVal));
+            dispatchVal = SixLowPanDispatch::GetNhcDispatchType (dispatchRawVal);
 
-          if (dispatchVal == SixLowPanDispatch::LOWPAN_UDPNHC)
-            {
-              blobData [0] = Ipv6Header::IPV6_UDP;
-              DecompressLowPanUdpNhc (packet, srcAddress, dstAddress);
-            }
-          else
-            {
-              blobData [0] = DecompressLowPanNhc (packet, src, dst, srcAddress, dstAddress);
-            }
-        }
-      else
-        {
-          blobData [0] = encoding.GetNextHeader ();
-        }
-      blobData [1] = 0;
+            if (dispatchVal == SixLowPanDispatch::LOWPAN_UDPNHC)
+              {
+                blobData [0] = Ipv6Header::IPV6_UDP;
+                DecompressLowPanUdpNhc (packet, srcAddress, dstAddress);
+              }
+            else
+              {
+                blobData [0] = DecompressLowPanNhc (packet, src, dst, srcAddress, dstAddress);
+              }
+          }
+        else
+          {
+            blobData [0] = encoding.GetNextHeader ();
+          }
+        blobData [1] = 0;
 
-      blob.AddAtStart (blobSize + 2);
-      blob.Begin ().Write (blobData, blobSize + 2);
+        blob.AddAtStart (blobSize + 2);
+        blob.Begin ().Write (blobData, blobSize + 2);
 
-      fragHeader.Deserialize (blob.Begin ());
-      packet->AddHeader (fragHeader);
-      break;
+        fragHeader.Deserialize (blob.Begin ());
+        packet->AddHeader (fragHeader);
+        break;
 
-    case SixLowPanNhcExtension::EID_DESTINATION_OPTIONS_H:
-      actualHeaderType = Ipv6Header::IPV6_EXT_DESTINATION;
-      if ( encoding.GetNh () )
-        {
-          // Next Header
-          uint8_t dispatchRawVal = 0;
-          SixLowPanDispatch::NhcDispatch_e dispatchVal;
+      case SixLowPanNhcExtension::EID_DESTINATION_OPTIONS_H:
+        actualHeaderType = Ipv6Header::IPV6_EXT_DESTINATION;
+        if ( encoding.GetNh () )
+          {
+            // Next Header
+            uint8_t dispatchRawVal = 0;
+            SixLowPanDispatch::NhcDispatch_e dispatchVal;
 
-          packet->CopyData (&dispatchRawVal, sizeof(dispatchRawVal));
-          dispatchVal = SixLowPanDispatch::GetNhcDispatchType (dispatchRawVal);
+            packet->CopyData (&dispatchRawVal, sizeof(dispatchRawVal));
+            dispatchVal = SixLowPanDispatch::GetNhcDispatchType (dispatchRawVal);
 
-          if (dispatchVal == SixLowPanDispatch::LOWPAN_UDPNHC)
-            {
-              blobData [0] = Ipv6Header::IPV6_UDP;
-              DecompressLowPanUdpNhc (packet, srcAddress, dstAddress);
-            }
-          else
-            {
-              blobData [0] = DecompressLowPanNhc (packet, src, dst, srcAddress, dstAddress);
-            }
-        }
-      else
-        {
-          blobData [0] = encoding.GetNextHeader ();
-        }
+            if (dispatchVal == SixLowPanDispatch::LOWPAN_UDPNHC)
+              {
+                blobData [0] = Ipv6Header::IPV6_UDP;
+                DecompressLowPanUdpNhc (packet, srcAddress, dstAddress);
+              }
+            else
+              {
+                blobData [0] = DecompressLowPanNhc (packet, src, dst, srcAddress, dstAddress);
+              }
+          }
+        else
+          {
+            blobData [0] = encoding.GetNextHeader ();
+          }
 
-      // manually add some padding if needed
-      if ((blobSize + 2) % 8 > 0)
-        {
-          paddingSize = 8 - (blobSize + 2) % 8;
-        }
-      if (paddingSize == 1)
-        {
-          blobData[blobSize + 2] = 0;
-        }
-      else if (paddingSize > 1)
-        {
-          blobData[blobSize + 2] = 1;
-          blobData[blobSize + 2 + 1] = paddingSize - 2;
-          for (uint8_t i = 0; i < paddingSize - 2; i++)
-            {
-              blobData[blobSize + 2 + 2 + i] = 0;
-            }
-        }
-      blobData [1] = ((blobSize + 2 + paddingSize) >> 3) - 1;
-      blob.AddAtStart (blobSize + 2 + paddingSize);
-      blob.Begin ().Write (blobData, blobSize + 2 + paddingSize);
-      destHeader.Deserialize (blob.Begin ());
+        // manually add some padding if needed
+        if ((blobSize + 2) % 8 > 0)
+          {
+            paddingSize = 8 - (blobSize + 2) % 8;
+          }
+        if (paddingSize == 1)
+          {
+            blobData[blobSize + 2] = 0;
+          }
+        else if (paddingSize > 1)
+          {
+            blobData[blobSize + 2] = 1;
+            blobData[blobSize + 2 + 1] = paddingSize - 2;
+            for (uint8_t i = 0; i < paddingSize - 2; i++)
+              {
+                blobData[blobSize + 2 + 2 + i] = 0;
+              }
+          }
+        blobData [1] = ((blobSize + 2 + paddingSize) >> 3) - 1;
+        blob.AddAtStart (blobSize + 2 + paddingSize);
+        blob.Begin ().Write (blobData, blobSize + 2 + paddingSize);
+        destHeader.Deserialize (blob.Begin ());
 
-      packet->AddHeader (destHeader);
-      break;
-    case SixLowPanNhcExtension::EID_MOBILITY_H:
-      // \todo: IPv6 Mobility Header is not supported in ns-3
-      NS_ABORT_MSG ("IPv6 Mobility Header is not supported in ns-3 yet");
-      break;
-    case SixLowPanNhcExtension::EID_IPv6_H:
-      actualHeaderType = Ipv6Header::IPV6_IPV6;
-      DecompressLowPanIphc (packet, src, dst);
-      break;
-    default:
-      NS_ABORT_MSG ("Trying to decode unknown Extension Header");
-      break;
+        packet->AddHeader (destHeader);
+        break;
+      case SixLowPanNhcExtension::EID_MOBILITY_H:
+        // \todo: IPv6 Mobility Header is not supported in ns-3
+        NS_ABORT_MSG ("IPv6 Mobility Header is not supported in ns-3 yet");
+        break;
+      case SixLowPanNhcExtension::EID_IPv6_H:
+        actualHeaderType = Ipv6Header::IPV6_IPV6;
+        DecompressLowPanIphc (packet, src, dst);
+        break;
+      default:
+        NS_ABORT_MSG ("Trying to decode unknown Extension Header");
+        break;
     }
 
   NS_LOG_DEBUG ( "Rebuilt packet: " << *packet << " Size " << packet->GetSize () );
@@ -1831,30 +1831,30 @@ SixLowPanNetDevice::DecompressLowPanUdpNhc (Ptr<Packet> packet, Ipv6Address sadd
   switch ( encoding.GetPorts () )
     {
       uint16_t temp;
-    case SixLowPanUdpNhcExtension::PORTS_INLINE:
-      udpHeader.SetSourcePort (encoding.GetSrcPort ());
-      udpHeader.SetDestinationPort (encoding.GetDstPort ());
-      break;
-    case SixLowPanUdpNhcExtension::PORTS_ALL_SRC_LAST_DST:
-      udpHeader.SetSourcePort (encoding.GetSrcPort ());
-      temp = 0xf0;
-      temp |= (temp << 8) | encoding.GetDstPort ();
-      udpHeader.SetDestinationPort (temp);
-      break;
-    case SixLowPanUdpNhcExtension::PORTS_LAST_SRC_ALL_DST:
-      temp = 0xf0;
-      temp |= (temp << 8) | encoding.GetSrcPort ();
-      udpHeader.SetSourcePort (temp);
-      udpHeader.SetDestinationPort (encoding.GetDstPort ());
-      break;
-    case SixLowPanUdpNhcExtension::PORTS_LAST_SRC_LAST_DST:
-      temp = 0xf0b;
-      temp |= (temp << 4) | encoding.GetSrcPort ();
-      udpHeader.SetSourcePort (temp);
-      temp = 0xf0b;
-      temp |= (temp << 4) | encoding.GetDstPort ();
-      udpHeader.SetDestinationPort (temp);
-      break;
+      case SixLowPanUdpNhcExtension::PORTS_INLINE:
+        udpHeader.SetSourcePort (encoding.GetSrcPort ());
+        udpHeader.SetDestinationPort (encoding.GetDstPort ());
+        break;
+      case SixLowPanUdpNhcExtension::PORTS_ALL_SRC_LAST_DST:
+        udpHeader.SetSourcePort (encoding.GetSrcPort ());
+        temp = 0xf0;
+        temp |= (temp << 8) | encoding.GetDstPort ();
+        udpHeader.SetDestinationPort (temp);
+        break;
+      case SixLowPanUdpNhcExtension::PORTS_LAST_SRC_ALL_DST:
+        temp = 0xf0;
+        temp |= (temp << 8) | encoding.GetSrcPort ();
+        udpHeader.SetSourcePort (temp);
+        udpHeader.SetDestinationPort (encoding.GetDstPort ());
+        break;
+      case SixLowPanUdpNhcExtension::PORTS_LAST_SRC_LAST_DST:
+        temp = 0xf0b;
+        temp |= (temp << 4) | encoding.GetSrcPort ();
+        udpHeader.SetSourcePort (temp);
+        temp = 0xf0b;
+        temp |= (temp << 4) | encoding.GetDstPort ();
+        udpHeader.SetDestinationPort (temp);
+        break;
     }
 
   // Get the C field and checksum
@@ -1993,21 +1993,21 @@ bool SixLowPanNetDevice::ProcessFragment (Ptr<Packet>& packet, Address const &sr
 
       switch ( dispatchValFrag1 )
         {
-        case SixLowPanDispatch::LOWPAN_IPv6:
-          {
-            SixLowPanIpv6 uncompressedHdr;
-            p->RemoveHeader (uncompressedHdr);
-          }
-          break;
-        case SixLowPanDispatch::LOWPAN_HC1:
-          DecompressLowPanHc1 (p, src, dst);
-          break;
-        case SixLowPanDispatch::LOWPAN_IPHC:
-          DecompressLowPanIphc (p, src, dst);
-          break;
-        default:
-          NS_FATAL_ERROR ("Unsupported 6LoWPAN encoding, exiting.");
-          break;
+          case SixLowPanDispatch::LOWPAN_IPv6:
+            {
+              SixLowPanIpv6 uncompressedHdr;
+              p->RemoveHeader (uncompressedHdr);
+            }
+            break;
+          case SixLowPanDispatch::LOWPAN_HC1:
+            DecompressLowPanHc1 (p, src, dst);
+            break;
+          case SixLowPanDispatch::LOWPAN_IPHC:
+            DecompressLowPanIphc (p, src, dst);
+            break;
+          default:
+            NS_FATAL_ERROR ("Unsupported 6LoWPAN encoding, exiting.");
+            break;
         }
 
       key.second = std::pair<uint16_t, uint16_t> (frag1Header.GetDatagramSize (), frag1Header.GetDatagramTag ());
@@ -2257,7 +2257,7 @@ SixLowPanNetDevice::FragmentsTimeoutsListI_t SixLowPanNetDevice::SetTimeout (Fra
     }
   m_timeoutEventList.emplace_back (Simulator::Now () + m_fragmentExpirationTimeout, key, iif);
 
-  SixLowPanNetDevice::FragmentsTimeoutsListI_t iter = --m_timeoutEventList.end();
+  SixLowPanNetDevice::FragmentsTimeoutsListI_t iter = --m_timeoutEventList.end ();
 
   return (iter);
 }

@@ -19,7 +19,7 @@
  *      NS-2 AODV model developed by the CMU/MONARCH group and optimized and
  *      tuned by Samir Das and Mahesh Marina, University of Cincinnati;
  *
- *      AODV-UU implementation by Erik Nordström of Uppsala University
+ *      AODV-UU implementation by Erik Nordstrm of Uppsala University
  *      http://core.it.uu.se/core/index.php/AODV-UU
  *
  * Authors: Elena Buchatskaia <borovkovaes@iitp.ru>
@@ -82,7 +82,8 @@ RequestQueue::DropPacketWithDst (Ipv4Address dst)
         }
     }
   auto new_end = std::remove_if (m_queue.begin (), m_queue.end (),
-                                 [&](const QueueEntry& en) { return en.GetIpv4Header ().GetDestination () == dst; });
+                                 [&](const QueueEntry &en) { return en.GetIpv4Header ().GetDestination () == dst;
+                                 });
   m_queue.erase (new_end, m_queue.end ());
 }
 

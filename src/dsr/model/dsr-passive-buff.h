@@ -70,8 +70,7 @@ public:
       m_segsLeft (seg),
       m_expire (exp + Simulator::Now ()),
       m_protocol (p)
-  {
-  }
+  {}
   /**
    * Compare send buffer entries
    * \param o passive buffer entry to compare
@@ -279,12 +278,12 @@ public:
   /// Finds whether a packet with destination dst exists in the queue
   /// \param dst Destination.
   /// \return true if there is a packet.
- bool Find (Ipv4Address dst);
+  bool Find (Ipv4Address dst);
   /// Check if all the entries in passive buffer entry is all equal or not
- /// \note For real this function checks if at most one entry is equal. If it is,
- /// that entry is removed. Further entries are NOT checked. This could be a bug.
- /// \param entry The Entry to check
- /// \return true if an Entry was found and removed.
+  /// \note For real this function checks if at most one entry is equal. If it is,
+  /// that entry is removed. Further entries are NOT checked. This could be a bug.
+  /// \param entry The Entry to check
+  /// \return true if an Entry was found and removed.
   bool AllEqual (DsrPassiveBuffEntry & entry);
   /// Number of entries
   /// \return The number of entries.

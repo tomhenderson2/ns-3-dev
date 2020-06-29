@@ -44,9 +44,8 @@ class UanPacketArrival
 public:
 
   /** Default constructor. */
-  UanPacketArrival () 
-  {
-  }
+  UanPacketArrival ()
+  {}
 
   /**
    * Constructor.
@@ -63,11 +62,10 @@ public:
       m_txMode (txMode),
       m_pdp (pdp),
       m_arrTime (arrTime)
-  {
-  }
+  {}
 
   /** Destructor */
-  ~UanPacketArrival()
+  ~UanPacketArrival ()
   {
     m_packet = 0;
   }
@@ -117,6 +115,7 @@ public:
   {
     return m_pdp;
   }
+
 private:
   Ptr<Packet> m_packet;  //!< The arrived packet.
   double m_rxPowerDb;    //!< The received power, in dB.
@@ -145,7 +144,8 @@ public:
   static TypeId GetTypeId (void);
 
   /** Transducer state. */
-  enum State {
+  enum State
+  {
     TX,  //!< Transmitting.
     RX   //!< Receiving.
   };
@@ -171,7 +171,7 @@ public:
   virtual bool IsRx (void) const = 0;
   /**
    * Is the state transmitting?
-   * 
+   *
    * \return True if there is a packet being transmitted from this transducer.
    */
   virtual bool IsTx (void) const = 0;
@@ -186,7 +186,7 @@ public:
    *
    * \param gainDb Gain added at receiver, in dB.
    */
-  virtual void SetRxGainDb (double gainDb) = 0;  
+  virtual void SetRxGainDb (double gainDb) = 0;
   /**
    * Get the receiver gain added to signal at receiver in dB.
    *
@@ -221,7 +221,7 @@ public:
   virtual void Transmit (Ptr<UanPhy> src, Ptr<Packet> packet, double txPowerDb, UanTxMode txMode) = 0;
   /**
    * Attach this transducer to a channel.
-   * 
+   *
    * \param chan The channel
    */
   virtual void SetChannel (Ptr<UanChannel> chan) = 0;

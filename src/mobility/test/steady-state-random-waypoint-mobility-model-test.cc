@@ -44,6 +44,7 @@ public:
 private:
   std::vector<Ptr<MobilityModel> > mobilityStack; ///< modility model
   double count; ///< count
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -54,7 +55,7 @@ private:
 void
 SteadyStateRandomWaypointTest::DoTeardown (void)
 {
-  mobilityStack.clear();
+  mobilityStack.clear ();
 }
 
 void
@@ -86,7 +87,7 @@ SteadyStateRandomWaypointTest::DoRun (void)
       // Add this mobility model to the stack.
       mobilityStack.push_back (model);
       Simulator::Schedule (Seconds (0.0), &Object::Initialize, model);
-    } 
+    }
 
   Simulator::Schedule (Seconds (0.001), &SteadyStateRandomWaypointTest::DistribCompare, this);
   Simulator::Schedule (Seconds (totalTime), &SteadyStateRandomWaypointTest::DistribCompare, this);

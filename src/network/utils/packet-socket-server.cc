@@ -44,7 +44,7 @@ PacketSocketServer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PacketSocketServer")
     .SetParent<Application> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<PacketSocketServer> ()
     .AddTraceSource ("Rx", "A packet has been received",
                      MakeTraceSourceAccessor (&PacketSocketServer::m_rxTrace),
@@ -116,14 +116,14 @@ PacketSocketServer::HandleRead (Ptr<Socket> socket)
     {
       if (PacketSocketAddress::IsMatchingType (from))
         {
-          m_pktRx ++;
+          m_pktRx++;
           m_bytesRx += packet->GetSize ();
           NS_LOG_INFO ("At time " << Simulator::Now ().GetSeconds ()
-                       << "s packet sink received "
-                       << packet->GetSize () << " bytes from "
-                       << PacketSocketAddress::ConvertFrom (from)
-                       << " total Rx " << m_pktRx << " packets"
-                       << " and " << m_bytesRx << " bytes");
+                                  << "s packet sink received "
+                                  << packet->GetSize () << " bytes from "
+                                  << PacketSocketAddress::ConvertFrom (from)
+                                  << " total Rx " << m_pktRx << " packets"
+                                  << " and " << m_bytesRx << " bytes");
           m_rxTrace (packet, from);
         }
     }

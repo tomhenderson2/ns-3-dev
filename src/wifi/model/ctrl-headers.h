@@ -143,7 +143,6 @@ public:
    */
   uint16_t GetStartingSequenceControl (void) const;
 
-
 private:
   /**
    * Set the starting sequence control with the given
@@ -358,7 +357,6 @@ public:
    * Reset the bitmap to 0.
    */
   void ResetBitmap (void);
-
 
 private:
   /**

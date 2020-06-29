@@ -116,7 +116,7 @@ LteLinkAdaptationTestSuite::LteLinkAdaptationTestSuite ()
   double noisePowerDbm = ktDbm + 10 * std::log10 (25 * 180000); // corresponds to kT*bandwidth in linear units
   double receiverNoiseFigureDb = 9.0; // default UE noise figure
 
-  for ( int i = 0 ; i < numOfTests; i++ )
+  for ( int i = 0; i < numOfTests; i++ )
     {
       double lossDb = txPowerDbm - snrEfficiencyMcs[i].snrDb - noisePowerDbm - receiverNoiseFigureDb;
 
@@ -142,15 +142,14 @@ LteLinkAdaptationTestCase::LteLinkAdaptationTestCase (std::string name, double s
     m_mcsIndex (mcsIndex)
 {
   std::ostringstream sstream1, sstream2;
-  sstream1 << " snr=" << snrDb 
+  sstream1 << " snr=" << snrDb
            << " mcs=" << mcsIndex;
 
   NS_LOG_INFO ("Creating LteLinkAdaptationTestCase: " + sstream1.str ());
 }
 
 LteLinkAdaptationTestCase::~LteLinkAdaptationTestCase ()
-{
-}
+{}
 
 void
 LteLinkAdaptationTestCase::DoRun (void)

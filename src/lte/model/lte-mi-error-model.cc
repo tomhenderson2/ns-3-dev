@@ -27,7 +27,7 @@
 *
 * Subsequent integration in LENA and extension done by:
 *      Marco Miozzo <marco.miozzo@cttc.es>
-*/ 
+*/
 
 #include <list>
 #include <vector>
@@ -42,86 +42,88 @@ namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE ("LteMiErrorModel");
 
-  /// global table of the effective code rates (ECR)s that have BLER performance curves
-  static const double BlerCurvesEcrMap[38] = {
-    // QPSK (M=2)
-    0.01, 0.026, 0.04,   // ECRs of MCS0 retx
-    0.08, 0.1, 0.11, 0.15, 0.19, 0.24, 0.3, 0.37, 0.44, 0.51, // ECRs of MCSs
-    // 16QAM (M=4)
-    0.075, 0.1, 0.15, // ECRs of MCS10 retx
-    0.3, 0.33, 0.37, 0.42, 0.48, 0.54, 0.6,// ECRs of MCSs
-    // 64QAM (M=6)
-    0.1075, 0.143, 0.215,// ECRs of MCS17 retx
-    0.43, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.89, 0.92// ECRs of MCSs
-  };
+/// global table of the effective code rates (ECR)s that have BLER performance curves
+static const double BlerCurvesEcrMap[38] = {
+  // QPSK (M=2)
+  0.01, 0.026, 0.04,     // ECRs of MCS0 retx
+  0.08, 0.1, 0.11, 0.15, 0.19, 0.24, 0.3, 0.37, 0.44, 0.51,   // ECRs of MCSs
+  // 16QAM (M=4)
+  0.075, 0.1, 0.15,   // ECRs of MCS10 retx
+  0.3, 0.33, 0.37, 0.42, 0.48, 0.54, 0.6,  // ECRs of MCSs
+  // 64QAM (M=6)
+  0.1075, 0.143, 0.215,  // ECRs of MCS17 retx
+  0.43, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.89, 0.92  // ECRs of MCSs
+};
 
-  /// Table codifing standard MCSs ECR to available ECRs
-  static const uint8_t McsEcrBlerTableMapping[29] = {
-    3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
-    16, 17, 18, 19, 20, 21, 22,
-    26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37    
-  };
+/// Table codifing standard MCSs ECR to available ECRs
+static const uint8_t McsEcrBlerTableMapping[29] = {
+  3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+  16, 17, 18, 19, 20, 21, 22,
+  26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37
+};
 
-  /// Table of ECR of the standard MCSs
-  static const double McsEcrTable [29] = {0.08, 0.1, 0.11, 0.15, 0.19, 0.24, 0.3, 0.37, 0.44, 0.51, 0.3, 0.33, 0.37, 0.42, 0.48, 0.54, 0.6, 0.43, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.89, 0.92
-  };
+/// Table of ECR of the standard MCSs
+static const double McsEcrTable [29] = {
+  0.08, 0.1, 0.11, 0.15, 0.19, 0.24, 0.3, 0.37, 0.44, 0.51, 0.3, 0.33, 0.37, 0.42, 0.48, 0.54, 0.6, 0.43, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.89, 0.92
+};
 
 #if 0 // currently unused
-  // Table with ECRs obtained with retransmissions with BLER curves
-  static const double HarqRetxEcr[9] = {0.00064, 0.000512, 0.000041, 0.09, 0.027, 0.0081, 0.185, 0.079, 0.034
-  };
+// Table with ECRs obtained with retransmissions with BLER curves
+static const double HarqRetxEcr[9] = {
+  0.00064, 0.000512, 0.000041, 0.09, 0.027, 0.0081, 0.185, 0.079, 0.034
+};
 #endif
- 
-  /** PCFICH-PDCCH Error model based on 3GPP R4-081920 "LTE PDCCH/PCFICH
-   *  Demodulation Performance Results with Implementation Margin" 
-   *  X axis */
-  static const double PdcchPcfichBlerCurveXaxis[PDCCH_PCFICH_CURVE_SIZE] = {
-      -10,-9.8,-9.6, -9.4, -9.2, -9.0, -8.8, -8.6, -8.4, -8.2, -8.0,
-      -7.8, -7.6, -7.4, -7.2, -7.0, -6.8, -6.6, -6.4,   -6.2, -6.0, 
-      -5.8, -5.6, -5.4, -5.2, -5.0, -4.8, -4.6, -4.4, -4.2, -4.0, 
-      -3.8, -3.6, -3.4, -3.2, -3.0, -2.8, -2.6, -2.4, -2.2, -2.0, 
-      -1.8, -1.6, -1.4, -1.2, -1.0
-  };
-  
-  /** PCFICH-PDCCH Error model based on 3GPP R4-081920 "LTE PDCCH/PCFICH
-   *  Demodulation Performance Results with Implementation Margin" 
-   *  Y axis */
-  static const double PdcchPcfichBlerCurveYaxis[PDCCH_PCFICH_CURVE_SIZE] = {
-    0.922602, 0.871559, 0.82334, 0.777789, 0.734758, 0.694107, 0.655706,
-    0.619429, 0.585159, 0.552785, 0.520927, 0.479229, 0.440869, 0.405579,
-    0.373114, 0.343104, 0.309947,0.279994, 0.252936, 0.228492, 0.206048,
-    0.181449, 0.159787, 0.140711, 0.123912, 0.109119, 0.0916184, 0.0769244,
-    0.0645871, 0.0542285, 0.0454971, 0.037584, 0.0310472, 0.0256473, 
-    0.0211866, 0.0175023, 0.0144636, 0.0119524, 0.00987724, 0.00816236,
-    0.00673821, 0.00532283, 0.00420476, 0.00332154, 0.00262385, 0.0020727
-  
-  };
-  
-#if 0 // currently unused
-  static const int TbsIndex[32] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 10, 11, 12, 13, 14, 15, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, -1, -1, -1};
-#endif
-  
-  /// as K column of table 5.1.3-3 of TS 36,212
-  static const uint16_t cbSizeTable[188] = {
-    
-    40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152,
-    160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 264,
-    272, 280, 288, 296, 304, 312, 320, 328, 336, 344, 352, 360, 368, 376,
-    384, 392, 400, 408, 416, 424, 432, 440, 448, 456, 464, 472, 480, 488,
-    496, 504, 512, 528, 544, 560, 576, 592, 608, 624, 640, 656, 672, 688,
-    704, 720, 736, 752, 768, 784, 800, 816, 832, 848, 864, 880, 896, 912,
-    928, 944, 960, 976, 992, 1008, 1024, 1056, 1088, 1120, 1152, 1184, 1216,
-    1248, 1280, 1312, 1344, 1376, 1408, 1440, 1472, 1504, 1536, 1568, 1600,
-    1632, 1664, 1696, 1728, 1760, 1792, 1824, 1856, 1888, 1920, 1952, 1984,
-    2016, 2048, 2112, 2176, 2240, 2304, 2368, 2432, 2496, 2560, 2624, 2688,
-    2752, 2816, 2880, 2944, 3008, 3072, 3136, 3200, 3264, 3328, 3392, 3456,
-    3520, 3584, 3648, 3712, 3776, 3840, 3904, 3968, 4032, 4096, 4160, 4224,
-    4288, 4352, 4416, 4480, 4544, 4608, 4672, 4736, 4800, 4864, 4928, 4992,
-    5056, 5120, 5184, 5248, 5312, 5376, 5440, 5504, 5568, 5632, 5696, 5760,
-    5824, 5888, 5952, 6016, 6080, 6144
-  };
 
-/// MI size table  
+/** PCFICH-PDCCH Error model based on 3GPP R4-081920 "LTE PDCCH/PCFICH
+ *  Demodulation Performance Results with Implementation Margin"
+ *  X axis */
+static const double PdcchPcfichBlerCurveXaxis[PDCCH_PCFICH_CURVE_SIZE] = {
+  -10,-9.8,-9.6, -9.4, -9.2, -9.0, -8.8, -8.6, -8.4, -8.2, -8.0,
+  -7.8, -7.6, -7.4, -7.2, -7.0, -6.8, -6.6, -6.4,   -6.2, -6.0,
+  -5.8, -5.6, -5.4, -5.2, -5.0, -4.8, -4.6, -4.4, -4.2, -4.0,
+  -3.8, -3.6, -3.4, -3.2, -3.0, -2.8, -2.6, -2.4, -2.2, -2.0,
+  -1.8, -1.6, -1.4, -1.2, -1.0
+};
+
+/** PCFICH-PDCCH Error model based on 3GPP R4-081920 "LTE PDCCH/PCFICH
+ *  Demodulation Performance Results with Implementation Margin"
+ *  Y axis */
+static const double PdcchPcfichBlerCurveYaxis[PDCCH_PCFICH_CURVE_SIZE] = {
+  0.922602, 0.871559, 0.82334, 0.777789, 0.734758, 0.694107, 0.655706,
+  0.619429, 0.585159, 0.552785, 0.520927, 0.479229, 0.440869, 0.405579,
+  0.373114, 0.343104, 0.309947,0.279994, 0.252936, 0.228492, 0.206048,
+  0.181449, 0.159787, 0.140711, 0.123912, 0.109119, 0.0916184, 0.0769244,
+  0.0645871, 0.0542285, 0.0454971, 0.037584, 0.0310472, 0.0256473,
+  0.0211866, 0.0175023, 0.0144636, 0.0119524, 0.00987724, 0.00816236,
+  0.00673821, 0.00532283, 0.00420476, 0.00332154, 0.00262385, 0.0020727
+
+};
+
+#if 0 // currently unused
+static const int TbsIndex[32] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 10, 11, 12, 13, 14, 15, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, -1, -1, -1};
+#endif
+
+/// as K column of table 5.1.3-3 of TS 36,212
+static const uint16_t cbSizeTable[188] = {
+
+  40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152,
+  160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 264,
+  272, 280, 288, 296, 304, 312, 320, 328, 336, 344, 352, 360, 368, 376,
+  384, 392, 400, 408, 416, 424, 432, 440, 448, 456, 464, 472, 480, 488,
+  496, 504, 512, 528, 544, 560, 576, 592, 608, 624, 640, 656, 672, 688,
+  704, 720, 736, 752, 768, 784, 800, 816, 832, 848, 864, 880, 896, 912,
+  928, 944, 960, 976, 992, 1008, 1024, 1056, 1088, 1120, 1152, 1184, 1216,
+  1248, 1280, 1312, 1344, 1376, 1408, 1440, 1472, 1504, 1536, 1568, 1600,
+  1632, 1664, 1696, 1728, 1760, 1792, 1824, 1856, 1888, 1920, 1952, 1984,
+  2016, 2048, 2112, 2176, 2240, 2304, 2368, 2432, 2496, 2560, 2624, 2688,
+  2752, 2816, 2880, 2944, 3008, 3072, 3136, 3200, 3264, 3328, 3392, 3456,
+  3520, 3584, 3648, 3712, 3776, 3840, 3904, 3968, 4032, 4096, 4160, 4224,
+  4288, 4352, 4416, 4480, 4544, 4608, 4672, 4736, 4800, 4864, 4928, 4992,
+  5056, 5120, 5184, 5248, 5312, 5376, 5440, 5504, 5568, 5632, 5696, 5760,
+  5824, 5888, 5952, 6016, 6080, 6144
+};
+
+/// MI size table
 static const uint16_t cbMiSizeTable [9] = {40, 104, 160, 256, 512, 1024, 2560, 4032, 6144};
 
 
@@ -168,7 +170,7 @@ static const double bEcrTable [9][38] = {
     -1.000, -1.000, -1.000, -1.000, -1.000, -1.000, -1.000, // 16QAM
     -1.000, -1.000, -1.000, // 64QAM retx
     -1.000, -1.000, -1.000, -1.000, -1.000, -1.000, -1.000, -1.000, -1.000, -1.000, -1.000, -1.000 // 64QAM
-  },  
+  },
   // CB of 104 bits
   {
     0.01940, 0.05020, 0.07592, // QPSK retx
@@ -242,9 +244,9 @@ static const double bEcrTable [9][38] = {
     0.49780, 0.51606, 0.5600, 0.6027, 0.6494, 0.6948, 0.7407, 0.7842, 0.8284, 0.8692, 0.9058, 0.9325  // 64QAM
   },
 };
-  
 
-/// CECR table  
+
+/// CECR table
 static const double cEcrTable [9][38] = {
   // CB of 40 bits
   {
@@ -327,68 +329,68 @@ static const double cEcrTable [9][38] = {
     0.00303, 0.00377, 0.00507, // 64QAM retx
     0.0060, 0.00609, 0.0061, 0.0066, 0.0069, 0.0080, 0.0081, 0.0080, 0.0077, 0.0068, 0.0066, 0.0058 // 64QAM
   }
-    
+
 };
 
 
-double 
+double
 LteMiErrorModel::Mib (const SpectrumValue& sinr, const std::vector<int>& map, uint8_t mcs)
 {
   NS_LOG_FUNCTION (sinr << &map << (uint32_t) mcs);
-  
+
   double MI;
   double MIsum = 0.0;
   SpectrumValue sinrCopy = sinr;
-  
+
   for (uint32_t i = 0; i < map.size (); i++)
     {
       double sinrLin = sinrCopy[map.at (i)];
       if (mcs <= MI_QPSK_MAX_ID) // QPSK
         {
 
-          if (sinrLin > MI_map_qpsk_axis[MI_MAP_QPSK_SIZE-1])
+          if (sinrLin > MI_map_qpsk_axis[MI_MAP_QPSK_SIZE - 1])
             {
               MI = 1;
             }
-          else 
-            { 
+          else
+            {
               // since the values in MI_map_qpsk_axis are uniformly spaced, we have
               // index = ((sinrLin - value[0]) / (value[SIZE-1] - value[0])) * (SIZE-1)
               // the scaling coefficient is always the same, so we use a static const
               // to speed up the calculation
-              static const double scalingCoeffQpsk = 
-                (MI_MAP_QPSK_SIZE - 1) / (MI_map_qpsk_axis[MI_MAP_QPSK_SIZE-1] - MI_map_qpsk_axis[0]);
+              static const double scalingCoeffQpsk =
+                (MI_MAP_QPSK_SIZE - 1) / (MI_map_qpsk_axis[MI_MAP_QPSK_SIZE - 1] - MI_map_qpsk_axis[0]);
               double sinrIndexDouble = (sinrLin -  MI_map_qpsk_axis[0]) * scalingCoeffQpsk + 1;
-              uint32_t sinrIndex = std::max(0.0, std::floor (sinrIndexDouble));
+              uint32_t sinrIndex = std::max (0.0, std::floor (sinrIndexDouble));
               NS_ASSERT_MSG (sinrIndex < MI_MAP_QPSK_SIZE, "MI map out of data");
               MI = MI_map_qpsk[sinrIndex];
             }
         }
       else
         {
-          if (mcs > MI_QPSK_MAX_ID && mcs <= MI_16QAM_MAX_ID )	// 16-QAM
+          if (mcs > MI_QPSK_MAX_ID && mcs <= MI_16QAM_MAX_ID )  // 16-QAM
             {
-              if (sinrLin > MI_map_16qam_axis[MI_MAP_16QAM_SIZE-1])
+              if (sinrLin > MI_map_16qam_axis[MI_MAP_16QAM_SIZE - 1])
                 {
                   MI = 1;
                 }
-              else 
+              else
                 {
                   // since the values in MI_map_16QAM_axis are uniformly spaced, we have
                   // index = ((sinrLin - value[0]) / (value[SIZE-1] - value[0])) * (SIZE-1)
                   // the scaling coefficient is always the same, so we use a static const
                   // to speed up the calculation
-                  static const double scalingCoeff16qam = 
-                    (MI_MAP_16QAM_SIZE - 1) / (MI_map_16qam_axis[MI_MAP_16QAM_SIZE-1] - MI_map_16qam_axis[0]);
+                  static const double scalingCoeff16qam =
+                    (MI_MAP_16QAM_SIZE - 1) / (MI_map_16qam_axis[MI_MAP_16QAM_SIZE - 1] - MI_map_16qam_axis[0]);
                   double sinrIndexDouble = (sinrLin -  MI_map_16qam_axis[0]) * scalingCoeff16qam + 1;
-                  uint32_t sinrIndex = std::max(0.0, std::floor (sinrIndexDouble));
+                  uint32_t sinrIndex = std::max (0.0, std::floor (sinrIndexDouble));
                   NS_ASSERT_MSG (sinrIndex < MI_MAP_16QAM_SIZE, "MI map out of data");
                   MI = MI_map_16qam[sinrIndex];
                 }
             }
           else // 64-QAM
             {
-              if (sinrLin > MI_map_64qam_axis[MI_MAP_64QAM_SIZE-1])
+              if (sinrLin > MI_map_64qam_axis[MI_MAP_64QAM_SIZE - 1])
                 {
                   MI = 1;
                 }
@@ -398,10 +400,10 @@ LteMiErrorModel::Mib (const SpectrumValue& sinr, const std::vector<int>& map, ui
                   // index = ((sinrLin - value[0]) / (value[SIZE-1] - value[0])) * (SIZE-1)
                   // the scaling coefficient is always the same, so we use a static const
                   // to speed up the calculation
-                  static const double scalingCoeff64qam = 
-                    (MI_MAP_64QAM_SIZE - 1) / (MI_map_64qam_axis[MI_MAP_64QAM_SIZE-1] - MI_map_64qam_axis[0]);
+                  static const double scalingCoeff64qam =
+                    (MI_MAP_64QAM_SIZE - 1) / (MI_map_64qam_axis[MI_MAP_64QAM_SIZE - 1] - MI_map_64qam_axis[0]);
                   double sinrIndexDouble = (sinrLin -  MI_map_64qam_axis[0]) * scalingCoeff64qam + 1;
-                  uint32_t sinrIndex = std::max(0.0, std::floor (sinrIndexDouble));
+                  uint32_t sinrIndex = std::max (0.0, std::floor (sinrIndexDouble));
                   NS_ASSERT_MSG (sinrIndex < MI_MAP_64QAM_SIZE, "MI map out of data");
                   MI = MI_map_64qam[sinrIndex];
                 }
@@ -416,7 +418,7 @@ LteMiErrorModel::Mib (const SpectrumValue& sinr, const std::vector<int>& map, ui
 }
 
 
-double 
+double
 LteMiErrorModel::MappingMiBler (double mib, uint8_t ecrId, uint16_t cbSize)
 {
   NS_LOG_FUNCTION (mib << (uint32_t) ecrId << (uint32_t) cbSize);
@@ -425,7 +427,7 @@ LteMiErrorModel::MappingMiBler (double mib, uint8_t ecrId, uint16_t cbSize)
 
   NS_ASSERT_MSG (ecrId <= MI_64QAM_BLER_MAX_ID, "ECR out of range [0..37]: " << (uint16_t) ecrId);
   int cbIndex = 1;
-  while ((cbIndex < 9)&&(cbMiSizeTable[cbIndex]<= cbSize))
+  while ((cbIndex < 9)&&(cbMiSizeTable[cbIndex] <= cbSize))
     {
       cbIndex++;
     }
@@ -433,29 +435,29 @@ LteMiErrorModel::MappingMiBler (double mib, uint8_t ecrId, uint16_t cbSize)
   NS_LOG_LOGIC (" ECRid " << (uint16_t)ecrId << " ECR " << BlerCurvesEcrMap[ecrId] << " CB size " << cbSize << " CB size curve " << cbMiSizeTable[cbIndex]);
 
   b = bEcrTable[cbIndex][ecrId];
-  if (b<0.0)
+  if (b < 0.0)
     {
       //take the lowest CB size including this CB for removing CB size
       //quatization errors
       int i = cbIndex;
-      while ((i<9)&&(b<0))
+      while ((i < 9)&&(b < 0))
         {
           b = bEcrTable[i++][ecrId];
         }
     }
   c = cEcrTable[cbIndex][ecrId];
-  if (c<0.0)
+  if (c < 0.0)
     {
       //take the lowest CB size including this CB for removing CB size
       //quatization errors
       int i = cbIndex;
-      while ((i<9)&&(c<0))
+      while ((i < 9)&&(c < 0))
         {
           c = cEcrTable[i++][ecrId];
         }
     }
   // see IEEE802.16m EMD formula 55 of section 4.3.2.1
-  double bler = 0.5*( 1 - erf((mib-b)/(sqrt(2)*c)) );
+  double bler = 0.5 * ( 1 - erf ((mib - b) / (sqrt (2) * c)) );
   NS_LOG_LOGIC ("MIB: " << mib << " BLER:" << bler << " b:" << b << " c:" << c);
   return bler;
 }
@@ -471,24 +473,24 @@ LteMiErrorModel::GetPcfichPdcchError (const SpectrumValue& sinr)
   SpectrumValue sinrCopy = sinr;
   Values::iterator sinrIt = sinrCopy.ValuesBegin ();
   uint16_t rb = 0;
-  NS_ASSERT (sinrIt!=sinrCopy.ValuesEnd ());
-  while (sinrIt!=sinrCopy.ValuesEnd ())
+  NS_ASSERT (sinrIt != sinrCopy.ValuesEnd ());
+  while (sinrIt != sinrCopy.ValuesEnd ())
     {
       double sinrLin = *sinrIt;
-      if (sinrLin > MI_map_qpsk_axis[MI_MAP_QPSK_SIZE-1])
+      if (sinrLin > MI_map_qpsk_axis[MI_MAP_QPSK_SIZE - 1])
         {
           MI = 1;
         }
-      else 
-        { 
+      else
+        {
           // since the values in MI_map_qpsk_axis are uniformly spaced, we have
           // index = ((sinrLin - value[0]) / (value[SIZE-1] - value[0])) * (SIZE-1)
-              // the scaling coefficient is always the same, so we use a static const
-              // to speed up the calculation
-          static const double scalingCoeffQpsk = 
-            (MI_MAP_QPSK_SIZE - 1) / (MI_map_qpsk_axis[MI_MAP_QPSK_SIZE-1] - MI_map_qpsk_axis[0]);
+          // the scaling coefficient is always the same, so we use a static const
+          // to speed up the calculation
+          static const double scalingCoeffQpsk =
+            (MI_MAP_QPSK_SIZE - 1) / (MI_map_qpsk_axis[MI_MAP_QPSK_SIZE - 1] - MI_map_qpsk_axis[0]);
           double sinrIndexDouble = (sinrLin -  MI_map_qpsk_axis[0]) * scalingCoeffQpsk + 1;
-          uint32_t sinrIndex = std::max(0.0, std::floor (sinrIndexDouble));
+          uint32_t sinrIndex = std::max (0.0, std::floor (sinrIndexDouble));
           NS_ASSERT_MSG (sinrIndex < MI_MAP_QPSK_SIZE, "MI map out of data");
           MI = MI_map_qpsk[sinrIndex];
         }
@@ -500,27 +502,27 @@ LteMiErrorModel::GetPcfichPdcchError (const SpectrumValue& sinr)
   // return to the effective SINR value
   int j = 0;
   double esinr = 0.0;
-  while ((j<MI_MAP_QPSK_SIZE)&&(MI_map_qpsk[j] < MI))
+  while ((j < MI_MAP_QPSK_SIZE)&&(MI_map_qpsk[j] < MI))
     {
       j++;
     }
-  if (MI > MI_map_qpsk[MI_MAP_QPSK_SIZE-1])
+  if (MI > MI_map_qpsk[MI_MAP_QPSK_SIZE - 1])
     {
-      esinr = MI_map_qpsk_axis[MI_MAP_QPSK_SIZE-1];
+      esinr = MI_map_qpsk_axis[MI_MAP_QPSK_SIZE - 1];
     }
-  else 
+  else
     {
-      NS_ASSERT_MSG (j<MI_MAP_QPSK_SIZE, "MI map out of data");
-      // take the closest value (when possible)  
-      if (j>0)
+      NS_ASSERT_MSG (j < MI_MAP_QPSK_SIZE, "MI map out of data");
+      // take the closest value (when possible)
+      if (j > 0)
         {
-          if ((MI_map_qpsk[j]-MI)<(MI-MI_map_qpsk[j-1]))
+          if ((MI_map_qpsk[j] - MI) < (MI - MI_map_qpsk[j - 1]))
             {
               esinr = MI_map_qpsk_axis[j];
             }
           else
             {
-              esinr = MI_map_qpsk_axis[j-1];
+              esinr = MI_map_qpsk_axis[j - 1];
             }
         }
       else
@@ -529,24 +531,24 @@ LteMiErrorModel::GetPcfichPdcchError (const SpectrumValue& sinr)
         }
     }
 
-  double esirnDb = 10*log10 (esinr); 
+  double esirnDb = 10 * log10 (esinr);
 //   NS_LOG_DEBUG ("Effective SINR " << esirnDb << " max " << 10*log10 (MI_map_qpsk [MI_MAP_QPSK_SIZE-1]));
   uint16_t i = 0;
   double errorRate = 0.0;
-  while ((i<PDCCH_PCFICH_CURVE_SIZE)&&(PdcchPcfichBlerCurveXaxis[i] < esirnDb))
+  while ((i < PDCCH_PCFICH_CURVE_SIZE)&&(PdcchPcfichBlerCurveXaxis[i] < esirnDb))
     {
       i++;
     }
-  if (esirnDb > PdcchPcfichBlerCurveXaxis[PDCCH_PCFICH_CURVE_SIZE-1])
+  if (esirnDb > PdcchPcfichBlerCurveXaxis[PDCCH_PCFICH_CURVE_SIZE - 1])
     {
       errorRate = 0.0;
     }
-  else 
+  else
     {
-      NS_ASSERT_MSG (i<PDCCH_PCFICH_CURVE_SIZE, "PDCCH-PCFICH map out of data");
+      NS_ASSERT_MSG (i < PDCCH_PCFICH_CURVE_SIZE, "PDCCH-PCFICH map out of data");
       errorRate = PdcchPcfichBlerCurveYaxis[i];
-    }  
-  
+    }
+
   return (errorRate);
 }
 
@@ -558,11 +560,11 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
 {
   NS_LOG_FUNCTION (sinr << &map << (uint32_t) size << (uint32_t) mcs);
 
-  double tbMi = Mib(sinr, map, mcs);
+  double tbMi = Mib (sinr, map, mcs);
   double MI = 0.0;
   double Reff = 0.0;
   NS_ASSERT (mcs < 29);
-  if (miHistory.size ()>0)
+  if (miHistory.size () > 0)
     {
       // evaluate R_eff and MI_eff
       uint16_t codeBitsSum = 0;
@@ -571,12 +573,12 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
         {
           NS_LOG_DEBUG (" Sum MI " << miHistory.at (i).m_mi << " Ci " << miHistory.at (i).m_codeBits);
           codeBitsSum += miHistory.at (i).m_codeBits;
-          miSum += (miHistory.at (i).m_mi*miHistory.at (i).m_codeBits);
+          miSum += (miHistory.at (i).m_mi * miHistory.at (i).m_codeBits);
         }
-      codeBitsSum += (((double)size*8.0) / McsEcrTable [mcs]);
-      miSum += (tbMi*(((double)size*8.0) / McsEcrTable [mcs]));
+      codeBitsSum += (((double)size * 8.0) / McsEcrTable [mcs]);
+      miSum += (tbMi * (((double)size * 8.0) / McsEcrTable [mcs]));
       Reff = miHistory.at (0).m_infoBits / (double)codeBitsSum; // information bits are the size of the first TB
-      MI = miSum / (double)codeBitsSum;      
+      MI = miSum / (double)codeBitsSum;
     }
   else
     {
@@ -604,7 +606,7 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
   else
     {
       uint32_t L = 24;
-      C = ceil ((double)B / ((double)(Z-L)));
+      C = ceil ((double)B / ((double)(Z - L)));
       B1 = B + C * L;
     }
   // first segmentation: K+ = minimum K in table such that C * K >= B1
@@ -623,10 +625,10 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
   int mid = 0;
   do
     {
-      mid = (min+max) / 2;
-      if (B1 > cbSizeTable[mid]*C)
+      mid = (min + max) / 2;
+      if (B1 > cbSizeTable[mid] * C)
         {
-          if (B1 < cbSizeTable[mid+1]*C)
+          if (B1 < cbSizeTable[mid + 1] * C)
             {
               break;
             }
@@ -637,7 +639,7 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
         }
       else
         {
-          if (B1 > cbSizeTable[mid-1]*C)
+          if (B1 > cbSizeTable[mid - 1] * C)
             {
               break;
             }
@@ -646,18 +648,19 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
               max = mid - 1;
             }
         }
-  } while ((cbSizeTable[mid]*C != B1) && (min < max));
+    }
+  while ((cbSizeTable[mid] * C != B1) && (min < max));
   // adjust binary search to the largest integer value of K containing B1
-  if (B1 > cbSizeTable[mid]*C)
+  if (B1 > cbSizeTable[mid] * C)
     {
-      mid ++;
+      mid++;
     }
 
   uint16_t KplusId = mid;
   Kplus = cbSizeTable[mid];
 
 
-  if (C==1)
+  if (C == 1)
     {
       Cplus = 1;
       Cminus = 0;
@@ -672,11 +675,11 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
       Cminus = floor ((((double) C * Kplus) - (double)B1) / (double)deltaK);
       Cplus = C - Cminus;
     }
-  NS_LOG_INFO ("--------------------LteMiErrorModel: TB size of " << B << " needs of " << B1 << " bits reparted in " << C << " CBs as "<< Cplus << " block(s) of " << Kplus << " and " << Cminus << " of " << Kminus);
+  NS_LOG_INFO ("--------------------LteMiErrorModel: TB size of " << B << " needs of " << B1 << " bits reparted in " << C << " CBs as " << Cplus << " block(s) of " << Kplus << " and " << Cminus << " of " << Kminus);
 
   double errorRate = 1.0;
   uint8_t ecrId = 0;
-  if (miHistory.size ()==0)
+  if (miHistory.size () == 0)
     {
       // first tx -> get ECR from MCS
       ecrId = McsEcrBlerTableMapping[mcs];
@@ -690,7 +693,7 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
         {
           // Modulation order 2
           uint8_t i = MI_QPSK_MAX_ID;
-          while ((BlerCurvesEcrMap[i]>Reff)&&(i>0))
+          while ((BlerCurvesEcrMap[i] > Reff)&&(i > 0))
             {
               i--;
             }
@@ -700,7 +703,7 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
         {
           // Modulation order 4
           uint8_t i = MI_16QAM_MAX_ID;
-          while ((BlerCurvesEcrMap[i]>Reff)&&(i>MI_QPSK_MAX_ID + 1))
+          while ((BlerCurvesEcrMap[i] > Reff)&&(i > MI_QPSK_MAX_ID + 1))
             {
               i--;
             }
@@ -710,7 +713,7 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
         {
           // Modulation order 6
           uint8_t i = MI_64QAM_MAX_ID;
-          while ((BlerCurvesEcrMap[i]>Reff)&&(i>MI_16QAM_MAX_ID + 1))
+          while ((BlerCurvesEcrMap[i] > Reff)&&(i > MI_16QAM_MAX_ID + 1))
             {
               i--;
             }
@@ -719,7 +722,7 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
       NS_LOG_DEBUG ("HARQ ECR " << (uint16_t)ecrId);
     }
 
-  if (C!=1)
+  if (C != 1)
     {
       double cbler = MappingMiBler (MI, ecrId, Kplus);
       errorRate *= pow (1.0 - cbler, Cplus);
@@ -740,7 +743,7 @@ LteMiErrorModel::GetTbDecodificationStats (const SpectrumValue& sinr, const std:
 }
 
 
-  
+
 
 } // namespace ns3
 

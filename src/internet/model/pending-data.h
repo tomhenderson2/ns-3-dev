@@ -38,7 +38,8 @@ class Packet;
  *
  * \brief class for managing I/O between applications and TCP
  */
-class PendingData {
+class PendingData
+{
 public:
   PendingData ();
   /**
@@ -66,7 +67,10 @@ public:
    * Returns the size of the pending data
    * \returns size of pending data
    */
-  uint32_t Size () const { return size; }
+  uint32_t Size () const
+  {
+    return size;
+  }
 
   /**
    * \brief Remove all associated data
@@ -90,7 +94,7 @@ public:
    *
    * The variables seqFront and seqOffset correspond to a sequence number
    * space in use by the user.  What is significant in this method is the
-   * difference between them; i.e. the quantity (seqOffset - seqFront). 
+   * difference between them; i.e. the quantity (seqOffset - seqFront).
    * This difference is subtracted from Size(), yielding the number of
    * bytes beyond seqOffset, from the user perspective, in the PendingData
    * buffer.
@@ -98,19 +102,19 @@ public:
    * If the first number specified is not a sequence number that corresponds
    * to the first data byte in the PendingData buffer, the computation
    * returned will be in error.
-   * 
-   * \return number of bytes 
+   *
+   * \return number of bytes
    * \param seqFront sequence number of assumed first byte in the PendingData
-   * \param seqOffset sequence number of offset 
+   * \param seqOffset sequence number of offset
    */
   virtual uint32_t SizeFromSeq (const SequenceNumber32& seqFront, const SequenceNumber32& seqOffset);
   // Inquire available data from offset
   /**
    * \return number of bytes in the data buffer beyond the offset specified
-   * \param offset offset (from zero) 
+   * \param offset offset (from zero)
    */
   virtual uint32_t SizeFromOffset (uint32_t offset);
-  // Available size from sequence difference 
+  // Available size from sequence difference
   /**
    * Subtracts seqFront from seqOffset after enforcing seqFront is less
    * than seqOffset
@@ -139,11 +143,11 @@ public:
    */
   virtual Ptr<Packet> CopyFromSeq (uint32_t s, const SequenceNumber32& f, const SequenceNumber32& o);
   /**
-   * Permits object to clear any pending data between seqFront and 
+   * Permits object to clear any pending data between seqFront and
    * seqOffset - 1).  Callers should check the return value to determine
    * whether any data was removed from the front.
    *
-   * \param seqFront sequence number to start to try to remove from 
+   * \param seqFront sequence number to start to try to remove from
    * \param seqOffset first sequence number in buffer that should be retained
    * \return number of bytes from the front that were removed from the buffer
    */
@@ -171,6 +175,7 @@ public:
    * \returns copy of pending data
    */
   PendingData*   CopySD (uint32_t s, uint8_t* d);
+
 public:
   uint32_t size;        //!< Number of data bytes
   std::vector<Ptr<Packet> > data;         //!< Corresponding data (may be null)

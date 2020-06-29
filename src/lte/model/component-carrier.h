@@ -136,7 +136,7 @@ public:
   void SetCsgIndication (bool csgIndication);
 
   /**
-   * \brief Set as primary carrier 
+   * \brief Set as primary carrier
    * \param primaryCarrier true to set as primary carrier
    */
   void SetAsPrimary (bool primaryCarrier);
@@ -148,16 +148,30 @@ public:
   bool IsPrimary () const;
 
 protected:
-  uint32_t m_csgId {0}; ///< CSG ID
-  bool m_csgIndication {false}; ///< CSG indication
+  uint32_t m_csgId {
+    0
+  };                    ///< CSG ID
+  bool m_csgIndication {
+    false
+  };                            ///< CSG indication
 
-  bool m_primaryCarrier {false}; ///< whether the carrier is primary
+  bool m_primaryCarrier {
+    false
+  };                             ///< whether the carrier is primary
 
-  uint16_t m_dlBandwidth {0};   ///< downlink bandwidth in RBs */
-  uint16_t m_ulBandwidth {0};   ///< uplink bandwidth in RBs */
+  uint16_t m_dlBandwidth {
+    0
+  };                            ///< downlink bandwidth in RBs */
+  uint16_t m_ulBandwidth {
+    0
+  };                            ///< uplink bandwidth in RBs */
 
-  uint32_t m_dlEarfcn {0};    ///< downlink carrier frequency */
-  uint32_t m_ulEarfcn {0};    ///< uplink carrier frequency */
+  uint32_t m_dlEarfcn {
+    0
+  };                          ///< downlink carrier frequency */
+  uint32_t m_ulEarfcn {
+    0
+  };                          ///< uplink carrier frequency */
 };
 
 /**
@@ -198,7 +212,9 @@ public:
   void SetCellId (uint16_t cellId);
 
 protected:
-  uint16_t m_cellId {0}; ///< Cell identifier
+  uint16_t m_cellId {
+    0
+  };                     ///< Cell identifier
 };
 
 } // namespace ns3

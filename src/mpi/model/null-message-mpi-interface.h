@@ -39,7 +39,7 @@ class Packet;
  * \ingroup mpi
  *
  * \brief Non-blocking send buffers for Null Message implementation.
- * 
+ *
  * One buffer is allocated for each non-blocking send.
  */
 class NullMessageSentBuffer
@@ -107,7 +107,7 @@ public:
    * \param pargc number of command line arguments
    * \param pargv command line arguments
    *
-   * Sets up interface.   Calls MPI Init and 
+   * Sets up interface.   Calls MPI Init and
    * posts receives.
    */
   virtual void Enable (int* pargc, char*** pargv);
@@ -139,7 +139,7 @@ public:
    * \param guaranteeUpdate guarantee update time for the Null Message
    * \bundle the destination bundle for the Null Message.
    *
-   * \brief Send a Null Message to across the specified bundle.  
+   * \brief Send a Null Message to across the specified bundle.
    *
    * Guarantee update time is the lower bound time on the next
    * possible event from this MPI task to the remote MPI task across

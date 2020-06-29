@@ -88,12 +88,12 @@ MinstrelHtWifiManager::GetTypeId (void)
                    "The percentage to try other rates (for legacy Minstrel)",
                    UintegerValue (10),
                    MakeUintegerAccessor (&MinstrelHtWifiManager::m_lookAroundRate),
-                   MakeUintegerChecker<uint8_t>(0, 100))
+                   MakeUintegerChecker<uint8_t> (0, 100))
     .AddAttribute ("EWMA",
                    "EWMA level",
                    UintegerValue (75),
                    MakeUintegerAccessor (&MinstrelHtWifiManager::m_ewmaLevel),
-                   MakeUintegerChecker<uint8_t>(0, 100))
+                   MakeUintegerChecker<uint8_t> (0, 100))
     .AddAttribute ("SampleColumn",
                    "The number of columns used for sampling",
                    UintegerValue (10),
@@ -849,9 +849,9 @@ MinstrelHtWifiManager::DoGetDataTxVector (WifiRemoteStation *st)
       if ((group.sgi && !GetShortGuardIntervalSupported (station)) || group.chWidth > GetChannelWidth (station)  ||  group.streams > GetNumberOfSupportedStreams (station))
         {
           NS_FATAL_ERROR ("Inconsistent group selected. Group: (" << +group.streams <<
-                         "," << +group.sgi << "," << group.chWidth << ")" <<
-                         " Station capabilities: (" << GetNumberOfSupportedStreams (station) <<
-                         "," << GetShortGuardIntervalSupported (station) << "," << GetChannelWidth (station) << ")");
+                          "," << +group.sgi << "," << group.chWidth << ")" <<
+                          " Station capabilities: (" << GetNumberOfSupportedStreams (station) <<
+                          "," << GetShortGuardIntervalSupported (station) << "," << GetChannelWidth (station) << ")");
         }
       WifiMode mode = GetMcsSupported (station, mcsIndex);
       uint64_t dataRate = mode.GetDataRate (group.chWidth, group.sgi ? 400 : 800, group.streams);
@@ -1613,14 +1613,14 @@ MinstrelHtWifiManager::PrintTable (MinstrelHtWifiRemoteStation *station)
     }
 
   station->m_statsFile << "               best   ____________rate__________    ________statistics________    ________last_______    ______sum-of________\n" <<
-    " mode guard #  rate  [name   idx airtime  max_tp]  [avg(tp) avg(prob) sd(prob)]  [prob.|retry|suc|att]  [#success | #attempts]\n";
+  " mode guard #  rate  [name   idx airtime  max_tp]  [avg(tp) avg(prob) sd(prob)]  [prob.|retry|suc|att]  [#success | #attempts]\n";
   for (uint8_t i = 0; i < m_numGroups; i++)
     {
       StatsDump (station, i, station->m_statsFile);
     }
 
   station->m_statsFile << "\nTotal packet count::    ideal " << Max (0, station->m_totalPacketsCount - station->m_samplePacketsCount) <<
-    "              lookaround " << station->m_samplePacketsCount << "\n";
+  "              lookaround " << station->m_samplePacketsCount << "\n";
   station->m_statsFile << "Average # of aggregated frames per A-MPDU: " << station->m_avgAmpduLen << "\n\n";
 
   station->m_statsFile.flush ();
@@ -1700,15 +1700,15 @@ MinstrelHtWifiManager::StatsDump (MinstrelHtWifiRemoteStation *station, uint8_t 
           of << std::setw (6) << txTime.GetMicroSeconds () << "  ";
 
           of << std::setw (7) << CalculateThroughput (station, groupId, i, 100) / 100 << "   " <<
-            std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].throughput / 100 << "   " <<
-            std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].ewmaProb << "  " <<
-            std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].ewmsdProb << "  " <<
-            std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].prob << "  " <<
-            std::setw (2) << station->m_groupsTable[groupId].m_ratesTable[i].retryCount << "   " <<
-            std::setw (3) << station->m_groupsTable[groupId].m_ratesTable[i].prevNumRateSuccess << "  " <<
-            std::setw (3) << station->m_groupsTable[groupId].m_ratesTable[i].prevNumRateAttempt << "   " <<
-            std::setw (9) << station->m_groupsTable[groupId].m_ratesTable[i].successHist << "   " <<
-            std::setw (9) << station->m_groupsTable[groupId].m_ratesTable[i].attemptHist << "\n";
+          std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].throughput / 100 << "   " <<
+          std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].ewmaProb << "  " <<
+          std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].ewmsdProb << "  " <<
+          std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].prob << "  " <<
+          std::setw (2) << station->m_groupsTable[groupId].m_ratesTable[i].retryCount << "   " <<
+          std::setw (3) << station->m_groupsTable[groupId].m_ratesTable[i].prevNumRateSuccess << "  " <<
+          std::setw (3) << station->m_groupsTable[groupId].m_ratesTable[i].prevNumRateAttempt << "   " <<
+          std::setw (9) << station->m_groupsTable[groupId].m_ratesTable[i].successHist << "   " <<
+          std::setw (9) << station->m_groupsTable[groupId].m_ratesTable[i].attemptHist << "\n";
         }
     }
 }

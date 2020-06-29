@@ -70,8 +70,7 @@ ClickInternetStackHelper::Initialize ()
 }
 
 ClickInternetStackHelper::~ClickInternetStackHelper ()
-{
-}
+{}
 
 ClickInternetStackHelper::ClickInternetStackHelper (const ClickInternetStackHelper &o)
 {
@@ -129,7 +128,7 @@ ClickInternetStackHelper::SetDefines (NodeContainer c, std::map<std::string, std
 {
   for (NodeContainer::Iterator i = c.Begin (); i != c.End (); ++i)
     {
-	  SetDefines (*i, defines);
+      SetDefines (*i, defines);
     }
 }
 

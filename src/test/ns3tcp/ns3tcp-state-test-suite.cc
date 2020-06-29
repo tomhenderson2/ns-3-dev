@@ -73,8 +73,7 @@ public:
   Ns3TcpStateTestCase ();
   Ns3TcpStateTestCase (uint32_t testCase);
   virtual ~Ns3TcpStateTestCase ()
-  {
-  }
+  {}
 
 private:
   virtual void DoSetup (void);
@@ -109,8 +108,7 @@ Ns3TcpStateTestCase::Ns3TcpStateTestCase ()
     m_writeResults (WRITE_PCAP),
     m_writeLogging (WRITE_LOGGING),
     m_needToClose (true)
-{
-}
+{}
 
 Ns3TcpStateTestCase::Ns3TcpStateTestCase (uint32_t testCase)
   : TestCase ("Check the operation of the TCP state machine for several cases"),
@@ -121,8 +119,7 @@ Ns3TcpStateTestCase::Ns3TcpStateTestCase (uint32_t testCase)
     m_writeResults (WRITE_PCAP),
     m_writeLogging (WRITE_LOGGING),
     m_needToClose (true)
-{
-}
+{}
 
 void
 Ns3TcpStateTestCase::DoSetup (void)
@@ -394,57 +391,57 @@ Ns3TcpStateTestCase::DoRun (void)
   std::string caseDescription;
   switch (m_testCase)
     {
-    case 0:
-      m_totalTxBytes = 1000;
-      caseDescription = "Verify connection establishment";
-      break;
-    case 1:
-      m_totalTxBytes = 100 * 1000;
-      caseDescription = "Verify a bigger (100 pkts) transfer: Sliding window operation, etc.";
-      break;
-    case 2:
-      m_totalTxBytes = 1000;
-      caseDescription = "Survive a SYN lost";
-      dropListN0.push_back (0);
-      break;
-    case 3:
-      m_totalTxBytes = 2000;
-      caseDescription = "Survive a SYN+ACK lost";
-      dropListN1.push_back (0);
-      break;
-    case 4:
-      m_totalTxBytes = 2000;
-      caseDescription = "Survive a ACK (last packet in 3-way handshake) lost";
-      dropListN0.push_back (1);
-      break;
-    case 5:
-      m_totalTxBytes = 0;
-      caseDescription = "Immediate FIN upon SYN_RCVD";
-      m_needToClose = false;
-      dropListN0.push_back (1); // Hide the ACK in 3WHS
-      Simulator::Schedule (Seconds (0.002), &Socket::Close, localSocket);
-      break;
-    case 6:
-      m_totalTxBytes = 5000;
-      caseDescription = "Simulated simultaneous close";
-      dropListN1.push_back (5); // Hide the ACK-to-FIN from n2
-      break;
-    case 7:
-      m_totalTxBytes = 5000;
-      caseDescription = "FIN check 1: Loss of initiator's FIN. Wait until app close";
-      m_needToClose = false;
-      dropListN0.push_back (7); // Hide the FIN from n0
-      Simulator::Schedule (Seconds (0.04), &Socket::Close, localSocket);
-      break;
-    case 8:
-      m_totalTxBytes = 5000;
-      caseDescription = "FIN check 2: Loss responder's FIN. FIN will be resent after last ack timeout";
-      dropListN1.push_back (6); // Hide the FIN from n2
-      break;
-    default:
-      NS_FATAL_ERROR ("Program fatal error: specified test case not supported: "
-                      << m_testCase);
-      break;
+      case 0:
+        m_totalTxBytes = 1000;
+        caseDescription = "Verify connection establishment";
+        break;
+      case 1:
+        m_totalTxBytes = 100 * 1000;
+        caseDescription = "Verify a bigger (100 pkts) transfer: Sliding window operation, etc.";
+        break;
+      case 2:
+        m_totalTxBytes = 1000;
+        caseDescription = "Survive a SYN lost";
+        dropListN0.push_back (0);
+        break;
+      case 3:
+        m_totalTxBytes = 2000;
+        caseDescription = "Survive a SYN+ACK lost";
+        dropListN1.push_back (0);
+        break;
+      case 4:
+        m_totalTxBytes = 2000;
+        caseDescription = "Survive a ACK (last packet in 3-way handshake) lost";
+        dropListN0.push_back (1);
+        break;
+      case 5:
+        m_totalTxBytes = 0;
+        caseDescription = "Immediate FIN upon SYN_RCVD";
+        m_needToClose = false;
+        dropListN0.push_back (1); // Hide the ACK in 3WHS
+        Simulator::Schedule (Seconds (0.002), &Socket::Close, localSocket);
+        break;
+      case 6:
+        m_totalTxBytes = 5000;
+        caseDescription = "Simulated simultaneous close";
+        dropListN1.push_back (5); // Hide the ACK-to-FIN from n2
+        break;
+      case 7:
+        m_totalTxBytes = 5000;
+        caseDescription = "FIN check 1: Loss of initiator's FIN. Wait until app close";
+        m_needToClose = false;
+        dropListN0.push_back (7); // Hide the FIN from n0
+        Simulator::Schedule (Seconds (0.04), &Socket::Close, localSocket);
+        break;
+      case 8:
+        m_totalTxBytes = 5000;
+        caseDescription = "FIN check 2: Loss responder's FIN. FIN will be resent after last ack timeout";
+        dropListN1.push_back (6); // Hide the FIN from n2
+        break;
+      default:
+        NS_FATAL_ERROR ("Program fatal error: specified test case not supported: "
+                        << m_testCase);
+        break;
     }
 
   Ptr<ReceiveListErrorModel> errN0 = CreateObject<ReceiveListErrorModel> ();

@@ -26,18 +26,18 @@ namespace ns3
 {
 
 NS_LOG_COMPONENT_DEFINE ("Jakes");
-  
+
 NS_OBJECT_ENSURE_REGISTERED (JakesPropagationLossModel);
 
 
-JakesPropagationLossModel::JakesPropagationLossModel()
+JakesPropagationLossModel::JakesPropagationLossModel ()
 {
   m_uniformVariable = CreateObject<UniformRandomVariable> ();
   m_uniformVariable->SetAttribute ("Min", DoubleValue (-1.0 * M_PI));
   m_uniformVariable->SetAttribute ("Max", DoubleValue (M_PI));
 }
 
-JakesPropagationLossModel::~JakesPropagationLossModel()
+JakesPropagationLossModel::~JakesPropagationLossModel ()
 {}
 
 TypeId

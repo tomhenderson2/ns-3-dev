@@ -60,7 +60,7 @@ public:
    */
   class Link
   {
-public:
+  public:
     /**
      * \brief Constant iterator to scan the map of link attributes.
      */
@@ -126,7 +126,7 @@ public:
      */
     ConstAttributesIterator AttributesEnd (void) const;
 
-private:
+  private:
     Link ();
     std::string m_fromName; //!< Name of the node the links originates from.
     Ptr< Node > m_fromPtr;  //!< The node the links originates from.

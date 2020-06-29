@@ -49,8 +49,7 @@ PointToPointStarHelper::PointToPointStarHelper (uint32_t numSpokes,
 }
 
 PointToPointStarHelper::~PointToPointStarHelper ()
-{
-}
+{}
 
 Ptr<Node>
 PointToPointStarHelper::GetHub () const
@@ -94,14 +93,14 @@ PointToPointStarHelper::SpokeCount () const
   return m_spokes.GetN ();
 }
 
-void 
+void
 PointToPointStarHelper::InstallStack (InternetStackHelper stack)
 {
   stack.Install (m_hub);
   stack.Install (m_spokes);
 }
 
-void 
+void
 PointToPointStarHelper::AssignIpv4Addresses (Ipv4AddressHelper address)
 {
   for (uint32_t i = 0; i < m_spokes.GetN (); ++i)
@@ -112,7 +111,7 @@ PointToPointStarHelper::AssignIpv4Addresses (Ipv4AddressHelper address)
     }
 }
 
-void 
+void
 PointToPointStarHelper::AssignIpv6Addresses (Ipv6Address addrBase, Ipv6Prefix prefix)
 {
   Ipv6AddressGenerator::Init (addrBase, prefix);
@@ -133,7 +132,7 @@ PointToPointStarHelper::AssignIpv6Addresses (Ipv6Address addrBase, Ipv6Prefix pr
     }
 }
 
-void 
+void
 PointToPointStarHelper::BoundingBox (double ulx, double uly,
                                      double lrx, double lry)
 {
@@ -164,20 +163,20 @@ PointToPointStarHelper::BoundingBox (double ulx, double uly,
       hubLoc = CreateObject<ConstantPositionMobilityModel> ();
       hub->AggregateObject (hubLoc);
     }
-  Vector hubVec (ulx + xDist/2.0, uly + yDist/2.0, 0);
+  Vector hubVec (ulx + xDist / 2.0, uly + yDist / 2.0, 0);
   hubLoc->SetPosition (hubVec);
 
   double spokeDist;
   if (xDist > yDist)
     {
-      spokeDist = yDist/4.0;
+      spokeDist = yDist / 4.0;
     }
   else
     {
-      spokeDist = xDist/4.0;
+      spokeDist = xDist / 4.0;
     }
 
-  double theta = 2*M_PI/m_spokes.GetN ();
+  double theta = 2 * M_PI / m_spokes.GetN ();
   for (uint32_t i = 0; i < m_spokes.GetN (); ++i)
     {
       Ptr<Node> spokeNode = m_spokes.Get (i);
@@ -187,8 +186,8 @@ PointToPointStarHelper::BoundingBox (double ulx, double uly,
           spokeLoc = CreateObject<ConstantPositionMobilityModel> ();
           spokeNode->AggregateObject (spokeLoc);
         }
-      Vector spokeVec (hubVec.x + std::cos (theta*i) * spokeDist,
-                       hubVec.y + std::sin (theta*i) * spokeDist,
+      Vector spokeVec (hubVec.x + std::cos (theta * i) * spokeDist,
+                       hubVec.y + std::sin (theta * i) * spokeDist,
                        0);
       spokeLoc->SetPosition (spokeVec);
     }

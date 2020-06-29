@@ -216,7 +216,6 @@ public:
    */
   bool IsValid (void) const;
 
-
 private:
   WifiMode m_mode;               /**< The DATARATE parameter in Table 15-4.
                                  It is the value that will be passed

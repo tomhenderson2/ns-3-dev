@@ -45,61 +45,61 @@ QueueSize::DoParse (const std::string s, QueueSizeUnit *unit, uint32_t *value)
         {
           // bytes
           *unit = QueueSizeUnit::BYTES;
-          *value = static_cast<uint32_t>(r);
+          *value = static_cast<uint32_t> (r);
         }
       else if (trailer == "kB" || trailer == "KB")
         {
           // kilobytes
           *unit = QueueSizeUnit::BYTES;
-          *value = static_cast<uint32_t>(r * 1000);
+          *value = static_cast<uint32_t> (r * 1000);
         }
       else if (trailer == "KiB")
         {
           // kibibytes
           *unit = QueueSizeUnit::BYTES;
-          *value = static_cast<uint32_t>(r * 1024);
+          *value = static_cast<uint32_t> (r * 1024);
         }
       else if (trailer == "MB")
         {
           // MegaBytes
           *unit = QueueSizeUnit::BYTES;
-          *value = static_cast<uint32_t>(r * 1000000);
+          *value = static_cast<uint32_t> (r * 1000000);
         }
       else if (trailer == "MiB")
         {
           // MebiBytes
           *unit = QueueSizeUnit::BYTES;
-          *value = static_cast<uint32_t>(r * 1048576);
+          *value = static_cast<uint32_t> (r * 1048576);
         }
       else if (trailer == "p")
         {
           // packets
           *unit = QueueSizeUnit::PACKETS;
-          *value = static_cast<uint32_t>(r);
+          *value = static_cast<uint32_t> (r);
         }
       else if (trailer == "kp" || trailer == "Kp")
         {
           // kilopackets
           *unit = QueueSizeUnit::PACKETS;
-          *value = static_cast<uint32_t>(r * 1000);
+          *value = static_cast<uint32_t> (r * 1000);
         }
       else if (trailer == "Kip")
         {
           // kibipackets
           *unit = QueueSizeUnit::PACKETS;
-          *value = static_cast<uint32_t>(r * 1024);
+          *value = static_cast<uint32_t> (r * 1024);
         }
       else if (trailer == "Mp")
         {
           // MegaPackets
           *unit = QueueSizeUnit::PACKETS;
-          *value = static_cast<uint32_t>(r * 1000000);
+          *value = static_cast<uint32_t> (r * 1000000);
         }
       else if (trailer == "Mip")
         {
           // MebiPackets
           *unit = QueueSizeUnit::PACKETS;
-          *value = static_cast<uint32_t>(r * 1048576);
+          *value = static_cast<uint32_t> (r * 1048576);
         }
       else
         {
@@ -121,49 +121,49 @@ QueueSize::QueueSize (QueueSizeUnit unit, uint32_t value)
   : m_unit (unit),
     m_value (value)
 {
-  NS_LOG_FUNCTION (this << static_cast<uint16_t>(unit) << value);
+  NS_LOG_FUNCTION (this << static_cast<uint16_t> (unit) << value);
 }
 
 bool QueueSize::operator < (const QueueSize& rhs) const
 {
   NS_ABORT_MSG_IF (m_unit != rhs.GetUnit (), "Cannot compare heterogeneous sizes");
 
-  return m_value<rhs.m_value;
+  return m_value < rhs.m_value;
 }
 
 bool QueueSize::operator <= (const QueueSize& rhs) const
 {
   NS_ABORT_MSG_IF (m_unit != rhs.GetUnit (), "Cannot compare heterogeneous sizes");
 
-  return m_value<=rhs.m_value;
+  return m_value <= rhs.m_value;
 }
 
 bool QueueSize::operator >  (const QueueSize& rhs) const
 {
   NS_ABORT_MSG_IF (m_unit != rhs.GetUnit (), "Cannot compare heterogeneous sizes");
 
-  return m_value>rhs.m_value;
+  return m_value > rhs.m_value;
 }
 
 bool QueueSize::operator >= (const QueueSize& rhs) const
 {
   NS_ABORT_MSG_IF (m_unit != rhs.GetUnit (), "Cannot compare heterogeneous sizes");
 
-  return m_value>=rhs.m_value;
+  return m_value >= rhs.m_value;
 }
 
 bool QueueSize::operator == (const QueueSize& rhs) const
 {
   NS_ABORT_MSG_IF (m_unit != rhs.GetUnit (), "Cannot compare heterogeneous sizes");
 
-  return m_value==rhs.m_value;
+  return m_value == rhs.m_value;
 }
 
 bool QueueSize::operator != (const QueueSize& rhs) const
 {
   NS_ABORT_MSG_IF (m_unit != rhs.GetUnit (), "Cannot compare heterogeneous sizes");
 
-  return m_value!=rhs.m_value;
+  return m_value != rhs.m_value;
 }
 
 QueueSizeUnit QueueSize::GetUnit () const

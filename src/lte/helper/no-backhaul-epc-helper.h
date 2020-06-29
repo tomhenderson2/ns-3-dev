@@ -89,10 +89,10 @@ protected:
    * \param enb2LteDev LTE device of ENB2
    * \param enb2X2Address Address for ENB2
    */
-  virtual void DoAddX2Interface(const Ptr<EpcX2> &enb1X2, const Ptr<NetDevice> &enb1LteDev,
-                                const Ipv4Address &enb1X2Address,
-                                const Ptr<EpcX2> &enb2X2, const Ptr<NetDevice> &enb2LteDev,
-                                const Ipv4Address &enb2X2Address) const;
+  virtual void DoAddX2Interface (const Ptr<EpcX2> &enb1X2, const Ptr<NetDevice> &enb1LteDev,
+                                 const Ipv4Address &enb1X2Address,
+                                 const Ptr<EpcX2> &enb2X2, const Ptr<NetDevice> &enb2LteDev,
+                                 const Ipv4Address &enb2X2Address) const;
 
   /**
    * \brief DoActivateEpsBearerForUe: Schedule ActivateEpsBearer on the UE
@@ -187,7 +187,7 @@ private:
   /**
    * Helper to assign addresses to S5 NetDevices
    */
-  Ipv4AddressHelper m_s5Ipv4AddressHelper; 
+  Ipv4AddressHelper m_s5Ipv4AddressHelper;
 
   /**
    * The data rate to be used for the next S5 link to be created

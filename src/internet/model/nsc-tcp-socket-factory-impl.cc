@@ -22,8 +22,7 @@ namespace ns3 {
 
 NscTcpSocketFactoryImpl::NscTcpSocketFactoryImpl ()
   : m_tcp (0)
-{
-}
+{}
 NscTcpSocketFactoryImpl::~NscTcpSocketFactoryImpl ()
 {
   NS_ASSERT (m_tcp == 0);
@@ -41,7 +40,7 @@ NscTcpSocketFactoryImpl::CreateSocket (void)
   return m_tcp->CreateSocket ();
 }
 
-void 
+void
 NscTcpSocketFactoryImpl::DoDispose (void)
 {
   m_tcp = 0;

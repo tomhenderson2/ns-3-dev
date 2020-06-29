@@ -50,12 +50,10 @@ private:
 
 Ns3WimaxCsParamTlvTestCase::Ns3WimaxCsParamTlvTestCase ()
   : TestCase ("Test the CS parameters tlv implementation.")
-{
-}
+{}
 
 Ns3WimaxCsParamTlvTestCase::~Ns3WimaxCsParamTlvTestCase ()
-{
-}
+{}
 
 void
 Ns3WimaxCsParamTlvTestCase::DoRun (void)
@@ -147,12 +145,10 @@ private:
 
 Ns3WimaxSfTlvTestCase::Ns3WimaxSfTlvTestCase ()
   : TestCase ("Test the service flow tlv implementation.")
-{
-}
+{}
 
 Ns3WimaxSfTlvTestCase::~Ns3WimaxSfTlvTestCase ()
-{
-}
+{}
 
 void
 Ns3WimaxSfTlvTestCase::DoRun (void)

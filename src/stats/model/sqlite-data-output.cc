@@ -126,8 +126,7 @@ SqliteDataOutput::Output (DataCollector &dc)
   // end SqliteDataOutput::Output
 }
 
-SqliteDataOutput::SqliteOutputCallback::SqliteOutputCallback
-  (const Ptr<SQLiteOutput> &db, std::string run)
+SqliteDataOutput::SqliteOutputCallback::SqliteOutputCallback (const Ptr<SQLiteOutput> &db, std::string run)
   : m_db (db),
     m_runLabel (run)
 {

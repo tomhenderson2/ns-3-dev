@@ -35,7 +35,7 @@
 
 #include "ipv6-address-helper.h"
 
-namespace ns3 
+namespace ns3
 {
 
 NS_LOG_COMPONENT_DEFINE ("Ipv6AddressHelper");
@@ -138,7 +138,7 @@ Ipv6Address Ipv6AddressHelper::NewAddress (void)
   NS_ASSERT_MSG (m_address.CombinePrefix (m_prefix) == Ipv6Address::GetZero (),
                  "Ipv6AddressHelper::NewAddress(): Too many hosts in the network: " << m_address << " " << m_prefix);
 
-  for (uint8_t i=0; i<16; i++)
+  for (uint8_t i = 0; i < 16; i++)
     {
       addrBuf[i] = netBuf[i] | hostBuf[i];
     }
@@ -149,12 +149,12 @@ Ipv6Address Ipv6AddressHelper::NewAddress (void)
   uint16_t sum;
   sum = static_cast<uint16_t> (hostBuf[15]) + 1;
   hostBuf[15] += 1;
-  for (uint8_t index=0; index<15; index++)
+  for (uint8_t index = 0; index < 15; index++)
     {
-      if (sum > hostBuf[15-index])
+      if (sum > hostBuf[15 - index])
         {
-          sum = static_cast<uint16_t> (hostBuf[14-index]) + 1;
-          hostBuf[14-index] += 1;
+          sum = static_cast<uint16_t> (hostBuf[14 - index]) + 1;
+          hostBuf[14 - index] += 1;
         }
       else
         {
@@ -175,31 +175,31 @@ void Ipv6AddressHelper::NewNetwork (void)
   uint8_t addBuf[16];
   m_network.GetBytes (netBuf);
 
-  uint8_t prefixIndex = (m_prefix.GetPrefixLength ()-1)/8;
-  uint8_t prefixPosition = (8-(m_prefix.GetPrefixLength ()%8))%8;
+  uint8_t prefixIndex = (m_prefix.GetPrefixLength () - 1) / 8;
+  uint8_t prefixPosition = (8 - (m_prefix.GetPrefixLength () % 8)) % 8;
 
-  for (uint8_t index=0; index<16; index++)
+  for (uint8_t index = 0; index < 16; index++)
     {
       addBuf[index] = 0;
-      if (index==prefixIndex)
+      if (index == prefixIndex)
         {
-          addBuf[index] = (1<<prefixPosition);
+          addBuf[index] = (1 << prefixPosition);
         }
     }
 
   uint16_t sum[16];
-  for (uint8_t index=0; index<16; index++)
+  for (uint8_t index = 0; index < 16; index++)
     {
       sum[index] = static_cast<uint16_t> (netBuf[index]) + static_cast<uint16_t> (addBuf[index]);
       netBuf[index] += addBuf[index];
     }
 
-  for (uint8_t index=0; index<15; index++)
+  for (uint8_t index = 0; index < 15; index++)
     {
-      if (sum[15-index] > netBuf[15-index])
+      if (sum[15 - index] > netBuf[15 - index])
         {
-          sum[14-index] = static_cast<uint16_t> (netBuf[14-index]) + 1;
-          netBuf[14-index] += 1;
+          sum[14 - index] = static_cast<uint16_t> (netBuf[14 - index]) + 1;
+          netBuf[14 - index] += 1;
         }
     }
 
@@ -212,7 +212,7 @@ Ipv6InterfaceContainer Ipv6AddressHelper::Assign (const NetDeviceContainer &c)
   NS_LOG_FUNCTION (this);
   Ipv6InterfaceContainer retval;
 
-  for (uint32_t i = 0; i < c.GetN (); ++i) 
+  for (uint32_t i = 0; i < c.GetN (); ++i)
     {
       Ptr<NetDevice> device = c.Get (i);
 
@@ -269,7 +269,7 @@ Ipv6InterfaceContainer Ipv6AddressHelper::Assign (const NetDeviceContainer &c, s
 {
   NS_LOG_FUNCTION (this);
   Ipv6InterfaceContainer retval;
-  for (uint32_t i = 0; i < c.GetN (); ++i) 
+  for (uint32_t i = 0; i < c.GetN (); ++i)
     {
       Ptr<NetDevice> device = c.Get (i);
 
@@ -330,7 +330,7 @@ Ipv6InterfaceContainer Ipv6AddressHelper::AssignWithoutAddress (const NetDeviceC
 {
   NS_LOG_FUNCTION (this);
   std::vector<bool> withConfiguration;
-  for (uint32_t i = 0; i < c.GetN (); ++i) 
+  for (uint32_t i = 0; i < c.GetN (); ++i)
     {
       withConfiguration.push_back (false);
     }

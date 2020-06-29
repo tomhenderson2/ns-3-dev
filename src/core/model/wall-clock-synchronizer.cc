@@ -317,7 +317,7 @@ WallClockSynchronizer::SpinWait (uint64_t ns)
   NS_LOG_FUNCTION (this << ns);
 // We just sit here and spin, wasting CPU cycles until we get to the right
 // time or are told to leave.
-  for (;;)
+  for (;; )
     {
       if (GetNormalizedRealtime () >= ns)
         {

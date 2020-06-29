@@ -62,7 +62,6 @@ class OriginatorBlockAckAgreement : public BlockAckAgreement
   /// allow OriginatorBlockAckWindowTest class access
   friend class ::OriginatorBlockAckWindowTest;
 
-
 public:
   /**
    * Constructor
@@ -94,7 +93,7 @@ public:
   *    state the next transmission will be treated as if the BA agreement is not created yet.
   *
   *  REJECTED (not used for now):
-  *    The agreement's state becomes REJECTED if an ADDBAResponse frame is received from recipient 
+  *    The agreement's state becomes REJECTED if an ADDBAResponse frame is received from recipient
   *    and the Status Code field is set to failure.
   */
   /// State enumeration
@@ -193,7 +192,6 @@ public:
    * \param mpdu the discarded MPDU
    */
   void NotifyDiscardedMpdu (Ptr<const WifiMacQueueItem> mpdu);
-
 
 private:
   /**

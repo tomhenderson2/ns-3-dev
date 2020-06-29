@@ -23,7 +23,7 @@
  *
  * By default, TCP timestamps, window scale, and SACK are disabled because
  * they were not supported in ns-3 at the time of this paper.  TCP timestamp
- * and window scale can be enabled by command line arguments.  
+ * and window scale can be enabled by command line arguments.
  *
  */
 
@@ -105,7 +105,7 @@ main (int argc, char *argv[])
       internetStack.Install (lefts);
       internetStack.Install (rights);
 
-      // at the time this program was written, these were not implemented 
+      // at the time this program was written, these were not implemented
       // in ns3 tcp, so disable for comparison
       Config::Set ("/NodeList/*/$ns3::Ns3NscStack<linux2.6.26>/net.ipv4.tcp_sack", StringValue ("0"));
       if (enableTimestamps == false)

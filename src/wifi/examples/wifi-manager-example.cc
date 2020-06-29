@@ -16,8 +16,8 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Tom Henderson <tomhend@u.washington.edu>
- *          Matías Richart <mrichart@fing.edu.uy>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Matas Richart <mrichart@fing.edu.uy>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 // Test the operation of a wifi manager as the SNR is varied, and create
@@ -116,8 +116,7 @@ struct StandardInfo
       m_xMin (xMin),
       m_xMax (xMax),
       m_yMax (yMax)
-  {
-  }
+  {}
   std::string m_name; ///< name
   WifiPhyStandard m_standard; ///< standard
   uint16_t m_width; ///< channel width

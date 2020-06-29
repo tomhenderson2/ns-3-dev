@@ -95,6 +95,7 @@ public:
    * \returns the burst profile for SS
    */
   uint8_t GetBurstProfileToRequest (void);
+
 private:
   /// Type conversion operator
   BurstProfileManager (const BurstProfileManager &);

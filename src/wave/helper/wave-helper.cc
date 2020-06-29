@@ -259,12 +259,10 @@ YansWavePhyHelper::EnableAsciiInternal (
 
 /********************************** WaveHelper ******************************************/
 WaveHelper::WaveHelper ()
-{
-}
+{}
 
 WaveHelper::~WaveHelper ()
-{
-}
+{}
 
 WaveHelper
 WaveHelper::Default (void)

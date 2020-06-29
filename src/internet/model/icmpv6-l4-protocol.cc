@@ -94,7 +94,7 @@ TypeId Icmpv6L4Protocol::GetTypeId ()
                    TimeValue (Seconds (5)),
                    MakeTimeAccessor (&Icmpv6L4Protocol::m_delayFirstProbe),
                    MakeTimeChecker ())
-    ;
+  ;
   return tid;
 }
 
@@ -208,7 +208,7 @@ void Icmpv6L4Protocol::DoDAD (Ipv6Address target, Ptr<Ipv6Interface> interface)
     }
 
   /** \todo disable multicast loopback to prevent NS probing to be received by the sender */
-  
+
   NdiscCache::Ipv6PayloadHeaderPair p = ForgeNS ("::",Ipv6Address::MakeSolicitedAddress (target), target, interface->GetDevice ()->GetAddress ());
 
   /* update last packet UID */
@@ -234,50 +234,50 @@ enum IpL4Protocol::RxStatus Icmpv6L4Protocol::Receive (Ptr<Packet> packet, Ipv6H
 
   switch (type)
     {
-    case Icmpv6Header::ICMPV6_ND_ROUTER_SOLICITATION:
-      if (ipv6->IsForwarding (ipv6->GetInterfaceForDevice (interface->GetDevice ())))
-        {
-          HandleRS (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-        }
-      break;
-    case Icmpv6Header::ICMPV6_ND_ROUTER_ADVERTISEMENT:
-      if (!ipv6->IsForwarding (ipv6->GetInterfaceForDevice (interface->GetDevice ())))
-        {
-          HandleRA (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-        }
-      break;
-    case Icmpv6Header::ICMPV6_ND_NEIGHBOR_SOLICITATION:
-      HandleNS (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-      break;
-    case Icmpv6Header::ICMPV6_ND_NEIGHBOR_ADVERTISEMENT:
-      HandleNA (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-      break;
-    case Icmpv6Header::ICMPV6_ND_REDIRECTION:
-      HandleRedirection (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-      break;
-    case Icmpv6Header::ICMPV6_ECHO_REQUEST:
-      HandleEchoRequest (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-      break;
-    case Icmpv6Header::ICMPV6_ECHO_REPLY:
-      // EchoReply does not contain any info about L4
-      // so we can not forward it up.
-      /// \todo implement request / reply consistency check.
-      break;
-    case Icmpv6Header::ICMPV6_ERROR_DESTINATION_UNREACHABLE:
-      HandleDestinationUnreachable (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-      break;
-    case Icmpv6Header::ICMPV6_ERROR_PACKET_TOO_BIG:
-      HandlePacketTooBig (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-      break;
-    case Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED:
-      HandleTimeExceeded (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-      break;
-    case Icmpv6Header::ICMPV6_ERROR_PARAMETER_ERROR:
-      HandleParameterError (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
-      break;
-    default:
-      NS_LOG_LOGIC ("Unknown ICMPv6 message type=" << type);
-      break;
+      case Icmpv6Header::ICMPV6_ND_ROUTER_SOLICITATION:
+        if (ipv6->IsForwarding (ipv6->GetInterfaceForDevice (interface->GetDevice ())))
+          {
+            HandleRS (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+          }
+        break;
+      case Icmpv6Header::ICMPV6_ND_ROUTER_ADVERTISEMENT:
+        if (!ipv6->IsForwarding (ipv6->GetInterfaceForDevice (interface->GetDevice ())))
+          {
+            HandleRA (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+          }
+        break;
+      case Icmpv6Header::ICMPV6_ND_NEIGHBOR_SOLICITATION:
+        HandleNS (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+        break;
+      case Icmpv6Header::ICMPV6_ND_NEIGHBOR_ADVERTISEMENT:
+        HandleNA (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+        break;
+      case Icmpv6Header::ICMPV6_ND_REDIRECTION:
+        HandleRedirection (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+        break;
+      case Icmpv6Header::ICMPV6_ECHO_REQUEST:
+        HandleEchoRequest (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+        break;
+      case Icmpv6Header::ICMPV6_ECHO_REPLY:
+        // EchoReply does not contain any info about L4
+        // so we can not forward it up.
+        /// \todo implement request / reply consistency check.
+        break;
+      case Icmpv6Header::ICMPV6_ERROR_DESTINATION_UNREACHABLE:
+        HandleDestinationUnreachable (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+        break;
+      case Icmpv6Header::ICMPV6_ERROR_PACKET_TOO_BIG:
+        HandlePacketTooBig (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+        break;
+      case Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED:
+        HandleTimeExceeded (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+        break;
+      case Icmpv6Header::ICMPV6_ERROR_PARAMETER_ERROR:
+        HandleParameterError (p, header.GetSourceAddress (), header.GetDestinationAddress (), interface);
+        break;
+      default:
+        NS_LOG_LOGIC ("Unknown ICMPv6 message type=" << type);
+        break;
     }
 
   return IpL4Protocol::RX_OK;
@@ -338,7 +338,7 @@ void Icmpv6L4Protocol::HandleRA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
 
   p->RemoveHeader (raHeader);
 
-  if (raHeader.GetLifeTime())
+  if (raHeader.GetLifeTime ())
     {
       defaultRouter = src;
     }
@@ -350,33 +350,33 @@ void Icmpv6L4Protocol::HandleRA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
 
       switch (type)
         {
-        case Icmpv6Header::ICMPV6_OPT_PREFIX:
-          p->RemoveHeader (prefixHdr);
-          ipv6->AddAutoconfiguredAddress (ipv6->GetInterfaceForDevice (interface->GetDevice ()), prefixHdr.GetPrefix (), prefixHdr.GetPrefixLength (),
-                                          prefixHdr.GetFlags (), prefixHdr.GetValidTime (), prefixHdr.GetPreferredTime (), defaultRouter);
-          break;
-        case Icmpv6Header::ICMPV6_OPT_MTU:
-          /* take in account the first MTU option */
-          if (!hasMtu)
-            {
-              p->RemoveHeader (mtuHdr);
-              hasMtu = true;
-              /** \todo case of multiple prefix on single interface */
-              /* interface->GetDevice ()->SetMtu (m.GetMtu ()); */
-            }
-          break;
-        case Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE:
-          /* take in account the first LLA option */
-          if (!hasLla)
-            {
-              p->RemoveHeader (llaHdr);
-              ReceiveLLA (llaHdr, src, dst, interface);
-              hasLla = true;
-            }
-          break;
-        default:
-          /* unknown option, quit */
-          next = false;
+          case Icmpv6Header::ICMPV6_OPT_PREFIX:
+            p->RemoveHeader (prefixHdr);
+            ipv6->AddAutoconfiguredAddress (ipv6->GetInterfaceForDevice (interface->GetDevice ()), prefixHdr.GetPrefix (), prefixHdr.GetPrefixLength (),
+                                            prefixHdr.GetFlags (), prefixHdr.GetValidTime (), prefixHdr.GetPreferredTime (), defaultRouter);
+            break;
+          case Icmpv6Header::ICMPV6_OPT_MTU:
+            /* take in account the first MTU option */
+            if (!hasMtu)
+              {
+                p->RemoveHeader (mtuHdr);
+                hasMtu = true;
+                /** \todo case of multiple prefix on single interface */
+                /* interface->GetDevice ()->SetMtu (m.GetMtu ()); */
+              }
+            break;
+          case Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE:
+            /* take in account the first LLA option */
+            if (!hasLla)
+              {
+                p->RemoveHeader (llaHdr);
+                ReceiveLLA (llaHdr, src, dst, interface);
+                hasLla = true;
+              }
+            break;
+          default:
+            /* unknown option, quit */
+            next = false;
         }
     }
 }
@@ -646,7 +646,7 @@ void Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
   if (!entry)
     {
       /* ouch!! we might be victim of a DAD */
-      
+
       Ipv6InterfaceAddress ifaddr;
       bool found = false;
       uint32_t i = 0;
@@ -887,7 +887,7 @@ void Icmpv6L4Protocol::HandlePacketTooBig (Ptr<Packet> p, Ipv6Address const &src
   origPkt->CopyData (payload, 8);
 
   Ptr<Ipv6L3Protocol> ipv6 = m_node->GetObject<Ipv6L3Protocol> ();
-  ipv6->SetPmtu(ipHeader.GetDestinationAddress(), tooBig.GetMtu ());
+  ipv6->SetPmtu (ipHeader.GetDestinationAddress (), tooBig.GetMtu ());
 
   Forward (src, tooBig, tooBig.GetMtu (), ipHeader, payload);
 }

@@ -38,7 +38,8 @@ NS_LOG_COMPONENT_DEFINE ("SimpleNetDevice");
 /**
  * \brief SimpleNetDevice tag to store source, destination and protocol of each packet.
  */
-class SimpleTag : public Tag {
+class SimpleTag : public Tag
+{
 public:
   /**
    * \brief Get the type ID.
@@ -100,7 +101,7 @@ SimpleTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SimpleTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SimpleTag> ()
   ;
   return tid;
@@ -114,7 +115,7 @@ SimpleTag::GetInstanceTypeId (void) const
 uint32_t
 SimpleTag::GetSerializedSize (void) const
 {
-  return 8+8+2;
+  return 8 + 8 + 2;
 }
 void
 SimpleTag::Serialize (TagBuffer i) const
@@ -183,12 +184,12 @@ SimpleTag::Print (std::ostream &os) const
 
 NS_OBJECT_ENSURE_REGISTERED (SimpleNetDevice);
 
-TypeId 
+TypeId
 SimpleNetDevice::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SimpleNetDevice")
     .SetParent<NetDevice> ()
-    .SetGroupName("Network") 
+    .SetGroupName ("Network")
     .AddConstructor<SimpleNetDevice> ()
     .AddAttribute ("ReceiveErrorModel",
                    "The receiver error model used to simulate packet loss",
@@ -254,7 +255,7 @@ SimpleNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol,
     {
       packetType = NetDevice::PACKET_MULTICAST;
     }
-  else 
+  else
     {
       packetType = NetDevice::PACKET_OTHERHOST;
     }
@@ -270,7 +271,7 @@ SimpleNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol,
     }
 }
 
-void 
+void
 SimpleNetDevice::SetChannel (Ptr<SimpleChannel> channel)
 {
   NS_LOG_FUNCTION (this << channel);
@@ -301,19 +302,19 @@ SimpleNetDevice::SetReceiveErrorModel (Ptr<ErrorModel> em)
   m_receiveErrorModel = em;
 }
 
-void 
+void
 SimpleNetDevice::SetIfIndex (const uint32_t index)
 {
   NS_LOG_FUNCTION (this << index);
   m_ifIndex = index;
 }
-uint32_t 
+uint32_t
 SimpleNetDevice::GetIfIndex (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_ifIndex;
 }
-Ptr<Channel> 
+Ptr<Channel>
 SimpleNetDevice::GetChannel (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -325,7 +326,7 @@ SimpleNetDevice::SetAddress (Address address)
   NS_LOG_FUNCTION (this << address);
   m_address = Mac48Address::ConvertFrom (address);
 }
-Address 
+Address
 SimpleNetDevice::GetAddress (void) const
 {
   //
@@ -334,32 +335,32 @@ SimpleNetDevice::GetAddress (void) const
   NS_LOG_FUNCTION (this);
   return m_address;
 }
-bool 
+bool
 SimpleNetDevice::SetMtu (const uint16_t mtu)
 {
   NS_LOG_FUNCTION (this << mtu);
   m_mtu = mtu;
   return true;
 }
-uint16_t 
+uint16_t
 SimpleNetDevice::GetMtu (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_mtu;
 }
-bool 
+bool
 SimpleNetDevice::IsLinkUp (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_linkUp;
 }
-void 
+void
 SimpleNetDevice::AddLinkChangeCallback (Callback<void> callback)
 {
- NS_LOG_FUNCTION (this << &callback);
- m_linkChangeCallbacks.ConnectWithoutContext (callback);
+  NS_LOG_FUNCTION (this << &callback);
+  m_linkChangeCallbacks.ConnectWithoutContext (callback);
 }
-bool 
+bool
 SimpleNetDevice::IsBroadcast (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -375,7 +376,7 @@ SimpleNetDevice::GetBroadcast (void) const
   NS_LOG_FUNCTION (this);
   return Mac48Address ("ff:ff:ff:ff:ff:ff");
 }
-bool 
+bool
 SimpleNetDevice::IsMulticast (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -385,7 +386,7 @@ SimpleNetDevice::IsMulticast (void) const
     }
   return true;
 }
-Address 
+Address
 SimpleNetDevice::GetMulticast (Ipv4Address multicastGroup) const
 {
   NS_LOG_FUNCTION (this << multicastGroup);
@@ -398,7 +399,7 @@ Address SimpleNetDevice::GetMulticast (Ipv6Address addr) const
   return Mac48Address::GetMulticast (addr);
 }
 
-bool 
+bool
 SimpleNetDevice::IsPointToPoint (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -409,14 +410,14 @@ SimpleNetDevice::IsPointToPoint (void) const
   return false;
 }
 
-bool 
+bool
 SimpleNetDevice::IsBridge (void) const
 {
   NS_LOG_FUNCTION (this);
   return false;
 }
 
-bool 
+bool
 SimpleNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (this << packet << dest << protocolNumber);
@@ -501,19 +502,19 @@ SimpleNetDevice::TransmitComplete ()
   return;
 }
 
-Ptr<Node> 
+Ptr<Node>
 SimpleNetDevice::GetNode (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_node;
 }
-void 
+void
 SimpleNetDevice::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
   m_node = node;
 }
-bool 
+bool
 SimpleNetDevice::NeedsArp (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -523,7 +524,7 @@ SimpleNetDevice::NeedsArp (void) const
     }
   return true;
 }
-void 
+void
 SimpleNetDevice::SetReceiveCallback (NetDevice::ReceiveCallback cb)
 {
   NS_LOG_FUNCTION (this << &cb);

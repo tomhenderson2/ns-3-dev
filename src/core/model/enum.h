@@ -113,7 +113,7 @@ public:
    * \returns The enum value.
    */
   int GetValue (const std::string name) const;
-  
+
   // Inherited
   virtual bool Check (const AttributeValue &value) const;
   virtual std::string GetValueTypeName (void) const;

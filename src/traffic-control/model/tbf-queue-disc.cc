@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2017 Kungliga Tekniska Högskolan
+ * Copyright (c) 2017 Kungliga Tekniska Hgskolan
  *               2017 Universita' degli Studi di Napoli Federico II
  *
  * This program is free software; you can redistribute it and/or modify
@@ -234,7 +234,7 @@ TbfQueueDisc::DoDequeue (void)
       NS_LOG_LOGIC ("Required to dequeue next packet " << pktSize);
       btoks -= pktSize;
 
-      if ((btoks|ptoks) >= 0) // else packet blocked
+      if ((btoks | ptoks) >= 0) // else packet blocked
         {
           Ptr<QueueDiscItem> item = GetQueueDiscClass (0)->GetQueueDisc ()->Dequeue ();
           if (!item)
@@ -255,7 +255,7 @@ TbfQueueDisc::DoDequeue (void)
 
       // the watchdog timer setup.
       /* A packet gets blocked if the above if condition is not satisfied, i.e.
-      both the ptoks and btoks are less than zero. In that case we have to 
+      both the ptoks and btoks are less than zero. In that case we have to
       schedule the waking of queue when enough tokens are available. */
       if (m_id.IsExpired () == true)
         {
@@ -263,7 +263,7 @@ TbfQueueDisc::DoDequeue (void)
                                              m_peakRate.CalculateBytesTxTime (-ptoks));
 
           m_id = Simulator::Schedule (requiredDelayTime, &QueueDisc::Run, this);
-          NS_LOG_LOGIC("Waking Event Scheduled in " << requiredDelayTime);
+          NS_LOG_LOGIC ("Waking Event Scheduled in " << requiredDelayTime);
         }
     }
   return 0;
@@ -334,13 +334,13 @@ TbfQueueDisc::CheckConfig (void)
   if (m_burst <= m_mtu)
     {
       NS_LOG_WARN ("The size of the first bucket (" << m_burst << ") should be "
-                    << "greater than the size of the second bucket (" << m_mtu << ").");
+                                                    << "greater than the size of the second bucket (" << m_mtu << ").");
     }
 
   if (m_peakRate > DataRate ("0bps") && m_peakRate <= m_rate)
     {
       NS_LOG_WARN ("The rate for the second bucket (" << m_peakRate << ") should be "
-                    << "greater than the rate for the first bucket (" << m_rate << ").");
+                                                      << "greater than the rate for the first bucket (" << m_rate << ").");
     }
 
   return true;

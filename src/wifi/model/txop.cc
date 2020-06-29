@@ -819,15 +819,15 @@ Txop::SendCfFrame (WifiMacType frameType, Mac48Address addr)
     {
       switch (frameType)
         {
-        case WIFI_MAC_DATA_NULL_CFPOLL:
-          m_currentHdr.SetType (WIFI_MAC_DATA_CFPOLL);
-          break;
-        case WIFI_MAC_DATA_NULL:
-          m_currentHdr.SetType (WIFI_MAC_DATA);
-          break;
-        default:
-          NS_ASSERT (false);
-          break;
+          case WIFI_MAC_DATA_NULL_CFPOLL:
+            m_currentHdr.SetType (WIFI_MAC_DATA_CFPOLL);
+            break;
+          case WIFI_MAC_DATA_NULL:
+            m_currentHdr.SetType (WIFI_MAC_DATA);
+            break;
+          default:
+            NS_ASSERT (false);
+            break;
         }
     }
   else

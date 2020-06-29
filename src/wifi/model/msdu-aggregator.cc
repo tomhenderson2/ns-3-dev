@@ -53,17 +53,15 @@ MsduAggregator::GetTypeId (void)
 }
 
 MsduAggregator::MsduAggregator ()
-{
-}
+{}
 
 MsduAggregator::~MsduAggregator ()
-{
-}
+{}
 
 void
 MsduAggregator::SetEdcaQueues (EdcaQueues map)
 {
-    m_edca = map;
+  m_edca = map;
 }
 
 uint16_t
@@ -250,7 +248,7 @@ MsduAggregator::GetMaxAmsduSize (Mac48Address recipient, uint8_t tid,
       // element (see Table 9-19 of 802.11-2016 as amended by 802.11ax)
       NS_ABORT_MSG_IF (!vhtCapabilities, "VHT Capabilities element not received");
 
-      maxAmsduSize = std::min (maxAmsduSize, static_cast<uint16_t>(vhtCapabilities->GetMaxMpduLength () - 56));
+      maxAmsduSize = std::min (maxAmsduSize, static_cast<uint16_t> (vhtCapabilities->GetMaxMpduLength () - 56));
     }
   else if (modulation == WIFI_MOD_CLASS_HT)
     {
@@ -265,7 +263,7 @@ MsduAggregator::GetMaxAmsduSize (Mac48Address recipient, uint8_t tid,
       // the maximum A-MSDU size is indirectly constrained by the maximum PSDU size
       // supported by the recipient (see Table 9-19 of 802.11-2016)
 
-      maxAmsduSize = std::min (maxAmsduSize, static_cast<uint16_t>(3839));
+      maxAmsduSize = std::min (maxAmsduSize, static_cast<uint16_t> (3839));
     }
 
   return maxAmsduSize;

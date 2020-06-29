@@ -34,7 +34,8 @@
 namespace ns3 {
 
 class QueueDisc;
-template <typename Item> class Queue;
+template <typename Item>
+class Queue;
 class NetDeviceQueueInterface;
 
 /**
@@ -46,7 +47,8 @@ class NetDeviceQueueInterface;
  * their classes can subclass QueueDiscClass and add the required parameters
  * as attributes.
  */
-class QueueDiscClass : public Object {
+class QueueDiscClass : public Object
+{
 public:
   /**
    * \brief Get the type ID.
@@ -178,7 +180,8 @@ enum QueueDiscSizePolicy
  * The design and implementation of this class is heavily inspired by Linux.
  * For more details, see the traffic-control model page.
  */
-class QueueDisc : public Object {
+class QueueDisc : public Object
+{
 public:
 
   /// \brief Structure that keeps the queue disc statistics
@@ -494,10 +497,10 @@ public:
    *        be activated when a netdevice wakes a transmission queue
    */
   enum WakeMode
-    {
-      WAKE_ROOT = 0x00,
-      WAKE_CHILD = 0x01
-    };
+  {
+    WAKE_ROOT = 0x00,
+    WAKE_CHILD = 0x01
+  };
 
   /**
    * When setting up the wake callbacks on the netdevice queues, it is necessary to

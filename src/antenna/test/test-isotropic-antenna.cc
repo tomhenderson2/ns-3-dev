@@ -34,7 +34,6 @@ public:
   static std::string BuildNameString (Angles a);
   IsotropicAntennaModelTestCase (Angles a, double expectedGainDb);
 
-
 private:
   virtual void DoRun (void);
 
@@ -54,8 +53,7 @@ IsotropicAntennaModelTestCase::IsotropicAntennaModelTestCase (Angles a, double e
   : TestCase (BuildNameString (a)),
     m_a (a),
     m_expectedGain (expectedGainDb)
-{
-}
+{}
 
 void
 IsotropicAntennaModelTestCase::DoRun ()
@@ -87,6 +85,6 @@ IsotropicAntennaModelTestSuite::IsotropicAntennaModelTestSuite ()
   AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI_2, M_PI),   0.0), TestCase::QUICK);
   AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI_2, M_PI_2), 0.0), TestCase::QUICK);
 
-};
+}
 
 static IsotropicAntennaModelTestSuite staticIsotropicAntennaModelTestSuiteInstance;

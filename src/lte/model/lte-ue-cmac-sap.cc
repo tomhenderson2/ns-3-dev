@@ -26,11 +26,9 @@ namespace ns3 {
 
 
 LteUeCmacSapProvider::~LteUeCmacSapProvider ()
-{
-}
+{}
 
 LteUeCmacSapUser::~LteUeCmacSapUser ()
-{
-}
+{}
 
 } // namespace ns3

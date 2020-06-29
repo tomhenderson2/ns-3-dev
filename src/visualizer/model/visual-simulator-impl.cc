@@ -65,8 +65,7 @@ VisualSimulatorImpl::VisualSimulatorImpl ()
 }
 
 VisualSimulatorImpl::~VisualSimulatorImpl ()
-{
-}
+{}
 
 void
 VisualSimulatorImpl::DoDispose (void)
@@ -99,13 +98,13 @@ VisualSimulatorImpl::SetScheduler (ObjectFactory schedulerFactory)
 }
 
 // System ID for non-distributed simulation is always zero
-uint32_t 
+uint32_t
 VisualSimulatorImpl::GetSystemId (void) const
 {
   return m_simulator->GetSystemId ();
 }
 
-bool 
+bool
 VisualSimulatorImpl::IsFinished (void) const
 {
   return m_simulator->IsFinished ();
@@ -117,39 +116,39 @@ VisualSimulatorImpl::Run (void)
   if (!Py_IsInitialized ())
     {
       #if PY_MAJOR_VERSION >= 3
-        const wchar_t *argv[] = { L"python", NULL};
-        Py_Initialize ();
-        PySys_SetArgv (1, (wchar_t**) argv);
+      const wchar_t *argv[] = { L"python", NULL};
+      Py_Initialize ();
+      PySys_SetArgv (1, (wchar_t**) argv);
       #else
-        const char *argv[] = { "python", NULL};
-        Py_Initialize ();
-        PySys_SetArgv (1, (char**) argv);
+      const char *argv[] = { "python", NULL};
+      Py_Initialize ();
+      PySys_SetArgv (1, (char**) argv);
       #endif
       PyRun_SimpleString (
-                          "import visualizer\n"
-                          "visualizer.start();\n"
-                          );
+        "import visualizer\n"
+        "visualizer.start();\n"
+        );
     }
   else
     {
       PyGILState_STATE __py_gil_state = PyGILState_Ensure ();
-    
+
       PyRun_SimpleString (
-                          "import visualizer\n"
-                          "visualizer.start();\n"
-                          );
+        "import visualizer\n"
+        "visualizer.start();\n"
+        );
 
       PyGILState_Release (__py_gil_state);
     }
 }
 
-void 
+void
 VisualSimulatorImpl::Stop (void)
 {
   m_simulator->Stop ();
 }
 
-void 
+void
 VisualSimulatorImpl::Stop (Time const &delay)
 {
   m_simulator->Stop (delay);
@@ -188,7 +187,7 @@ VisualSimulatorImpl::Now (void) const
   return m_simulator->Now ();
 }
 
-Time 
+Time
 VisualSimulatorImpl::GetDelayLeft (const EventId &id) const
 {
   return m_simulator->GetDelayLeft (id);
@@ -212,7 +211,7 @@ VisualSimulatorImpl::IsExpired (const EventId &id) const
   return m_simulator->IsExpired (id);
 }
 
-Time 
+Time
 VisualSimulatorImpl::GetMaximumSimulationTime (void) const
 {
   return m_simulator->GetMaximumSimulationTime ();

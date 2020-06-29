@@ -36,9 +36,9 @@
 namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE ("PeerManagementProtocol");
-  
+
 namespace dot11s {
-  
+
 /***************************************************
  * PeerManager
  ***************************************************/
@@ -88,8 +88,11 @@ PeerManagementProtocol::GetTypeId (void)
   ;
   return tid;
 }
-PeerManagementProtocol::PeerManagementProtocol () :
-  m_lastAssocId (0), m_lastLocalLinkId (1), m_enableBca (true), m_maxBeaconShift (15)
+PeerManagementProtocol::PeerManagementProtocol ()
+  : m_lastAssocId (0),
+    m_lastLocalLinkId (1),
+    m_enableBca (true),
+    m_maxBeaconShift (15)
 {
   m_beaconShift = CreateObject<UniformRandomVariable> ();
 }
@@ -249,7 +252,7 @@ PeerManagementProtocol::ConfigurationMismatch (uint32_t interface, Mac48Address 
 void
 PeerManagementProtocol::TransmissionFailure (uint32_t interface, Mac48Address peerAddress)
 {
-  NS_LOG_DEBUG ("transmission failed between "<<GetAddress () << " and " << peerAddress << " failed, link will be closed");
+  NS_LOG_DEBUG ("transmission failed between " << GetAddress () << " and " << peerAddress << " failed, link will be closed");
   Ptr<PeerLink> peerLink = FindPeerLink (interface, peerAddress);
   if (peerLink != 0)
     {
@@ -259,7 +262,7 @@ PeerManagementProtocol::TransmissionFailure (uint32_t interface, Mac48Address pe
 void
 PeerManagementProtocol::TransmissionSuccess (uint32_t interface, Mac48Address peerAddress)
 {
-  NS_LOG_DEBUG ("transmission success "<< GetAddress () << " and " << peerAddress);
+  NS_LOG_DEBUG ("transmission success " << GetAddress () << " and " << peerAddress);
   Ptr<PeerLink> peerLink = FindPeerLink (interface, peerAddress);
   if (peerLink != 0)
     {
@@ -347,8 +350,12 @@ PeerManagementProtocol::GetPeerLinks () const
     {
       for (PeerLinksOnInterface::const_iterator i = iface->second.begin ();
            i != iface->second.end (); i++)
-        if ((*i)->LinkIsEstab ())
-          links.push_back (*i);
+        {
+          if ((*i)->LinkIsEstab ())
+            {
+              links.push_back (*i);
+            }
+        }
     }
   return links;
 }
@@ -423,8 +430,8 @@ PeerManagementProtocol::CheckBeaconCollisions (uint32_t interface)
               continue;
             }
           if (
-            ((int16_t) ((*j)->GetLastBeacon () - lastBeaconInTimeElement) >= 0) &&
-            (((*j)->GetLastBeacon () - lastBeaconInTimeElement) % (4 * TimeToTu (beaconInterval->second)) == 0)
+            ((int16_t) ((*j)->GetLastBeacon () - lastBeaconInTimeElement) >= 0)
+            && (((*j)->GetLastBeacon () - lastBeaconInTimeElement) % (4 * TimeToTu (beaconInterval->second)) == 0)
             )
             {
               ShiftOwnBeacon (interface);
@@ -498,11 +505,11 @@ PeerManagementProtocol::PeerLinkStatus (uint32_t interface, Mac48Address peerAdd
 {
   PeerManagementProtocolMacMap::iterator plugin = m_plugins.find (interface);
   NS_ASSERT (plugin != m_plugins.end ());
-  NS_LOG_DEBUG ("Link between me:" << m_address << " my interface:" 
-                    << plugin->second->GetAddress ()
-                    << " and peer mesh point:" << peerMeshPointAddress << " and its interface:" << peerAddress
-                    << ", at my interface ID:" << interface << ". State movement:" << PeerLink::PeerStateNames[ostate] 
-                    << " -> " << PeerLink::PeerStateNames[nstate]);
+  NS_LOG_DEBUG ("Link between me:" << m_address << " my interface:"
+                                   << plugin->second->GetAddress ()
+                                   << " and peer mesh point:" << peerMeshPointAddress << " and its interface:" << peerAddress
+                                   << ", at my interface ID:" << interface << ". State movement:" << PeerLink::PeerStateNames[ostate]
+                                   << " -> " << PeerLink::PeerStateNames[nstate]);
   if ((nstate == PeerLink::ESTAB) && (ostate != PeerLink::ESTAB))
     {
       NotifyLinkOpen (peerMeshPointAddress, peerAddress, plugin->second->GetAddress (), interface);
@@ -545,10 +552,11 @@ PeerManagementProtocol::NotifyBeaconSent (uint32_t interface, Time beaconInterva
   Simulator::Schedule (beaconInterval - TuToTime (m_maxBeaconShift + 1), &PeerManagementProtocol::CheckBeaconCollisions,this, interface);
   m_beaconInterval[interface] = beaconInterval;
 }
-PeerManagementProtocol::Statistics::Statistics (uint16_t t) :
-  linksTotal (t), linksOpened (0), linksClosed (0)
-{
-}
+PeerManagementProtocol::Statistics::Statistics (uint16_t t)
+  : linksTotal (t),
+    linksOpened (0),
+    linksClosed (0)
+{}
 void
 PeerManagementProtocol::Statistics::Print (std::ostream & os) const
 {

@@ -45,7 +45,10 @@ public:
    * \brief Set the underlying stack
    * \param stack the stack
    */
-  void SetStack (INetStack *stack) { m_stack = stack; }
+  void SetStack (INetStack *stack)
+  {
+    m_stack = stack;
+  }
 
 private:
   /**

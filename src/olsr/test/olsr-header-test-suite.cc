@@ -40,8 +40,7 @@ public:
 
 OlsrEmfTestCase::OlsrEmfTestCase ()
   : TestCase ("Check Emf olsr time conversion")
-{
-}
+{}
 void
 OlsrEmfTestCase::DoRun (void)
 {
@@ -70,8 +69,7 @@ public:
 
 OlsrMidTestCase::OlsrMidTestCase ()
   : TestCase ("Check Mid olsr messages")
-{
-}
+{}
 void
 OlsrMidTestCase::DoRun (void)
 {
@@ -183,8 +181,7 @@ public:
 
 OlsrHelloTestCase::OlsrHelloTestCase ()
   : TestCase ("Check Hello olsr messages")
-{
-}
+{}
 void
 OlsrHelloTestCase::DoRun (void)
 {
@@ -250,8 +247,7 @@ public:
 
 OlsrTcTestCase::OlsrTcTestCase ()
   : TestCase ("Check Tc olsr messages")
-{
-}
+{}
 void
 OlsrTcTestCase::DoRun (void)
 {
@@ -295,8 +291,7 @@ public:
 
 OlsrHnaTestCase::OlsrHnaTestCase ()
   : TestCase ("Check Hna olsr messages")
-{
-}
+{}
 
 void
 OlsrHnaTestCase::DoRun (void)

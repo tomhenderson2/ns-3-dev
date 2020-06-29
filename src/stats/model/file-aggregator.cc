@@ -64,16 +64,16 @@ FileAggregator::FileAggregator (const std::string &outputFileName,
   // Set the values separator.
   switch (m_fileType)
     {
-    case COMMA_SEPARATED:
-      m_separator = ",";
-      break;
-    case TAB_SEPARATED:
-      m_separator = "\t";
-      break;
-    default:
-      // Space separated.
-      m_separator = " ";
-      break;
+      case COMMA_SEPARATED:
+        m_separator = ",";
+        break;
+      case TAB_SEPARATED:
+        m_separator = "\t";
+        break;
+      default:
+        // Space separated.
+        m_separator = " ";
+        break;
     }
 
   m_file.open (m_outputFileName.c_str ());

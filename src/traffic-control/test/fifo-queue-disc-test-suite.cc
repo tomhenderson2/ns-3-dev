@@ -70,17 +70,14 @@ private:
 
 FifoQueueDiscTestItem::FifoQueueDiscTestItem (Ptr<Packet> p, const Address & addr)
   : QueueDiscItem (p, addr, 0)
-{
-}
+{}
 
 FifoQueueDiscTestItem::~FifoQueueDiscTestItem ()
-{
-}
+{}
 
 void
 FifoQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 FifoQueueDiscTestItem::Mark (void)
@@ -99,6 +96,7 @@ class FifoQueueDiscTestCase : public TestCase
 public:
   FifoQueueDiscTestCase ();
   virtual void DoRun (void);
+
 private:
   /**
    * Run test function
@@ -116,8 +114,7 @@ private:
 
 FifoQueueDiscTestCase::FifoQueueDiscTestCase ()
   : TestCase ("Sanity check on the fifo queue disc implementation")
-{
-}
+{}
 
 void
 FifoQueueDiscTestCase::DoRunFifoTest (Ptr<FifoQueueDisc> q, uint32_t qSize, uint32_t pktSize)
@@ -141,7 +138,7 @@ FifoQueueDiscTestCase::DoRunFifoTest (Ptr<FifoQueueDisc> q, uint32_t qSize, uint
     }
 
   // no room for another packet
-  NS_TEST_EXPECT_MSG_EQ (q->Enqueue (Create<FifoQueueDiscTestItem> (p, dest)), 
+  NS_TEST_EXPECT_MSG_EQ (q->Enqueue (Create<FifoQueueDiscTestItem> (p, dest)),
                          false, "There should be no room for another packet");
 
   // dequeue and check packet order
@@ -149,8 +146,8 @@ FifoQueueDiscTestCase::DoRunFifoTest (Ptr<FifoQueueDisc> q, uint32_t qSize, uint
     {
       item = q->Dequeue ();
       NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "A packet should have been dequeued");
-      NS_TEST_EXPECT_MSG_EQ (q->GetCurrentSize ().GetValue (), (numPackets-i) * modeSize, "There should be " << numPackets-i << " packet(s) in there");
-      NS_TEST_EXPECT_MSG_EQ (item->GetPacket ()->GetUid (), uids[i-1], "was this the right packet?");
+      NS_TEST_EXPECT_MSG_EQ (q->GetCurrentSize ().GetValue (), (numPackets - i) * modeSize, "There should be " << numPackets - i << " packet(s) in there");
+      NS_TEST_EXPECT_MSG_EQ (item->GetPacket ()->GetUid (), uids[i - 1], "was this the right packet?");
     }
 
   item = q->Dequeue ();
@@ -171,12 +168,12 @@ FifoQueueDiscTestCase::RunFifoTest (QueueSizeUnit mode)
   NS_TEST_EXPECT_MSG_EQ (queue->GetNInternalQueues (), 0, "Verify that the queue disc has no internal queue");
 
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("MaxSize",
-                                                      QueueSizeValue (QueueSize (mode, numPackets*modeSize))),
+                                                      QueueSizeValue (QueueSize (mode, numPackets * modeSize))),
                          true, "Verify that we can actually set the attribute MaxSize");
 
   queue->Initialize ();
 
-  DoRunFifoTest (queue, numPackets*modeSize, pktSize);
+  DoRunFifoTest (queue, numPackets * modeSize, pktSize);
 
 
   // test 2: set the limit on the queue disc after initialization
@@ -187,10 +184,10 @@ FifoQueueDiscTestCase::RunFifoTest (QueueSizeUnit mode)
   queue->Initialize ();
 
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("MaxSize",
-                                                      QueueSizeValue (QueueSize (mode, numPackets*modeSize))),
+                                                      QueueSizeValue (QueueSize (mode, numPackets * modeSize))),
                          true, "Verify that we can actually set the attribute MaxSize");
 
-  DoRunFifoTest (queue, numPackets*modeSize, pktSize);
+  DoRunFifoTest (queue, numPackets * modeSize, pktSize);
 
 
   // test 3: set the limit on the internal queue before initialization
@@ -206,13 +203,13 @@ FifoQueueDiscTestCase::RunFifoTest (QueueSizeUnit mode)
     }
   else
     {
-      factory.Set ("MaxSize", QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, numPackets*pktSize)));
+      factory.Set ("MaxSize", QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, numPackets * pktSize)));
     }
   queue->AddInternalQueue (factory.Create<QueueDisc::InternalQueue> ());
 
   queue->Initialize ();
 
-  DoRunFifoTest (queue, numPackets*modeSize, pktSize);
+  DoRunFifoTest (queue, numPackets * modeSize, pktSize);
 
 
   // test 4: set the limit on the internal queue after initialization
@@ -235,11 +232,11 @@ FifoQueueDiscTestCase::RunFifoTest (QueueSizeUnit mode)
   else
     {
       NS_TEST_EXPECT_MSG_EQ (iq->SetAttributeFailSafe ("MaxSize",
-                                                       QueueSizeValue (QueueSize  (QueueSizeUnit::BYTES, numPackets*pktSize))),
+                                                       QueueSizeValue (QueueSize  (QueueSizeUnit::BYTES, numPackets * pktSize))),
                              true, "Verify that we can actually set the attribute MaxSize on the internal queue");
     }
 
-  DoRunFifoTest (queue, numPackets*modeSize, pktSize);
+  DoRunFifoTest (queue, numPackets * modeSize, pktSize);
 }
 
 void

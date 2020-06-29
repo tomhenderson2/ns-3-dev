@@ -51,8 +51,7 @@ public:
    */
   FdNetDeviceHelper ();
   virtual ~FdNetDeviceHelper ()
-  {
-  }
+  {}
 
   /**
    * \param n1 the name of the attribute to set

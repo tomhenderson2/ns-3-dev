@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2012 University of Washington, 2012 INRIA 
+ * Copyright (c) 2012 University of Washington, 2012 INRIA
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -20,26 +20,26 @@
 // the simulated node from the host.
 //
 //
-//   +-------------------------------------+    
+//   +-------------------------------------+
 //   |          PlanetLab host             |
-//   +-------------------------------------+    
-//   |    ns-3 simulation   |              |                       
-//   +----------------------+              |    
-//   |       ns-3 Node      |              |   
-//   |  +----------------+  |              |   
-//   |  |    ns-3 TCP    |  |              |   
-//   |  +----------------+  |              |   
-//   |  |    ns-3 IPv4   |  |              |   
-//   |  +----------------+  |              |   
-//   |  |   FdNetDevice  |  |              |  
+//   +-------------------------------------+
+//   |    ns-3 simulation   |              |
+//   +----------------------+              |
+//   |       ns-3 Node      |              |
+//   |  +----------------+  |              |
+//   |  |    ns-3 TCP    |  |              |
+//   |  +----------------+  |              |
+//   |  |    ns-3 IPv4   |  |              |
+//   |  +----------------+  |              |
+//   |  |   FdNetDevice  |  |              |
 //   |--+----------------+--+    +------+  |
-//   |       | TAP  |            | eth0 |  | 
+//   |       | TAP  |            | eth0 |  |
 //   |       +------+            +------+  |
 //   |       1.2.3.4                 |     |
-//   +-------------------------------|-----+ 
+//   +-------------------------------|-----+
 //                                   |
 //                                   |
-//                                   ------------ (Internet) -----                             
+//                                   ------------ (Internet) -----
 //
 // To use this example:
 //  1) A ns-3 creator binary will create the TAP device for you in the host machine.

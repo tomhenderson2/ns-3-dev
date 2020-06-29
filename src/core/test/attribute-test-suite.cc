@@ -53,8 +53,8 @@ public:
    * \param [in] oldValue original value of the traced variable
    * \param [in] newValue new value of the traced variable
    */
-  typedef void (* TracedValueCallback)(const ValueClassTest oldValue,
-                                       const ValueClassTest newValue);
+  typedef void (*TracedValueCallback)(const ValueClassTest oldValue,
+                                      const ValueClassTest newValue);
 };
 
 
@@ -152,7 +152,7 @@ public:
       .AddAttribute ("TestRandom", "help text",
                      StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
                      MakePointerAccessor (&AttributeObjectTest::m_random),
-                     MakePointerChecker <RandomVariableStream>())
+                     MakePointerChecker <RandomVariableStream> ())
       .AddAttribute ("TestFloat", "help text",
                      DoubleValue (-1.1),
                      MakeDoubleAccessor (&AttributeObjectTest::m_float),
@@ -335,7 +335,7 @@ private:
   TracedValue<int8_t> m_intSrc1;
   TracedValue<int8_t> m_intSrc2;
 
-  typedef void (* NumericTracedCallback) (double, int, float);
+  typedef void (*NumericTracedCallback)(double, int, float);
   TracedCallback<double, int, float> m_cb;
   TracedValue<ValueClassTest> m_valueSrc;
   Ptr<Derived> m_ptr;
@@ -376,7 +376,8 @@ template <typename T>
 AttributeTestCase<T>::~AttributeTestCase ()
 {}
 
-template <typename T> bool
+template <typename T>
+bool
 AttributeTestCase<T>::CheckGetCodePaths (
   Ptr<Object> p,
   std::string attributeName,
@@ -404,7 +405,8 @@ AttributeTestCase<T>::CheckGetCodePaths (
 // ===========================================================================
 // The actual Attribute type test cases are specialized for each Attribute type
 // ===========================================================================
-template <> void
+template <>
+void
 AttributeTestCase<BooleanValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -482,7 +484,8 @@ AttributeTestCase<BooleanValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, true, "Attribute not set properly by SetAttributeFailSafe() (getter/setter) via StringValue");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<IntegerValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -592,7 +595,8 @@ AttributeTestCase<IntegerValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, true, "Error in SetAttributeFailSafe() but value changes");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<UintegerValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -663,7 +667,8 @@ AttributeTestCase<UintegerValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, false, "Unexpectedly could SetAttributeFailSafe() via StringValue to -1");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<DoubleValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -689,7 +694,8 @@ AttributeTestCase<DoubleValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, true, "Attribute not set properly by SetAttributeFailSafe() via DoubleValue");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<EnumValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -760,7 +766,8 @@ AttributeTestCase<EnumValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, true, "Error in SetAttributeFailSafe() but value changes");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<TimeValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;

@@ -83,6 +83,7 @@ class OcbWifiMacTestCase : public TestCase
 public:
   OcbWifiMacTestCase (void);
   virtual ~OcbWifiMacTestCase (void);
+
 private:
   virtual void DoRun (void);
 
@@ -165,12 +166,10 @@ private:
 
 OcbWifiMacTestCase::OcbWifiMacTestCase (void)
   : TestCase ("Association time: Ap+Sta mode vs Adhoc mode vs Ocb mode")
-{
-}
+{}
 
 OcbWifiMacTestCase::~OcbWifiMacTestCase (void)
-{
-}
+{}
 
 // mobility is like walk on line with velocity 5 m/s
 // We prefer to update 0.5m every 0.1s rather than 5m every 1s

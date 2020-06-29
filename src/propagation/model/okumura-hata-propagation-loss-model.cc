@@ -17,7 +17,7 @@
  *
  * Author: Marco Miozzo  <marco.miozzo@cttc.es>,
  *         Nicola Baldo <nbaldo@cttc.es>
- * 
+ *
  */
 #include "ns3/log.h"
 #include "ns3/double.h"
@@ -65,22 +65,20 @@ OkumuraHataPropagationLossModel::GetTypeId (void)
 
 OkumuraHataPropagationLossModel::OkumuraHataPropagationLossModel ()
   : PropagationLossModel ()
-{
-}
+{}
 
 OkumuraHataPropagationLossModel::~OkumuraHataPropagationLossModel ()
-{
-}
+{}
 
 double
 OkumuraHataPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
 {
   double loss = 0.0;
   double fmhz = m_frequency / 1e6;
-  double dist = a->GetDistanceFrom (b) / 1000.0; 
+  double dist = a->GetDistanceFrom (b) / 1000.0;
   if (m_frequency <= 1.500e9)
     {
-      // standard Okumura Hata 
+      // standard Okumura Hata
       // see eq. (4.4.1) in the COST 231 final report
       double log_f = std::log10 (fmhz);
       double hb = (a->GetPosition ().z > b->GetPosition ().z ? a->GetPosition ().z : b->GetPosition ().z);
@@ -144,10 +142,10 @@ OkumuraHataPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityMode
   return loss;
 }
 
-double 
+double
 OkumuraHataPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-						Ptr<MobilityModel> a,
-						Ptr<MobilityModel> b) const
+                                                Ptr<MobilityModel> a,
+                                                Ptr<MobilityModel> b) const
 {
   return (txPowerDbm - GetLoss (a, b));
 }

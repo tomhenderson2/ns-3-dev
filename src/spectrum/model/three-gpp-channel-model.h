@@ -57,7 +57,7 @@ public:
    * Destructor
    */
   ~ThreeGppChannelModel ();
-  
+
   void DoDispose () override;
 
   /**
@@ -130,15 +130,15 @@ public:
 
 private:
   /**
-   * Extends the struct ChannelMatrix by including information that are used 
+   * Extends the struct ChannelMatrix by including information that are used
    * within the class ThreeGppChannelModel
    */
   struct ThreeGppChannelMatrix : public MatrixBasedChannelModel::ChannelMatrix
   {
     bool m_los; //!< true if LOS, false if NLOS
-    
+
     // TODO these are not currently used, they have to be correctly set when including the spatial consistent update procedure
-    /*The following parameters are stored for spatial consistent updating. The notation is 
+    /*The following parameters are stored for spatial consistent updating. The notation is
     that of 3GPP technical reports, but it can apply also to other channel realizations*/
     MatrixBasedChannelModel::Double2DVector m_nonSelfBlocking; //!< store the blockages
     Vector m_preLocUT; //!< location of UT when generating the previous channel

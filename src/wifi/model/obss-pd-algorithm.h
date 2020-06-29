@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 #ifndef OBSS_PD_ALGORITHM_H
@@ -80,14 +80,13 @@ public:
    * \param [in] txPowerMaxDbmSiso The SISO TX power restricted level (dBm)
    * \param [in] txPowerMaxDbmMimo The MIMO TX power restricted level (dBm)
    */
-  typedef void (* ResetTracedCallback)(uint8_t bssColor, double rssiDbm, bool powerRestricted, double txPowerMaxDbmSiso, double txPowerMaxDbmMimo);
+  typedef void (*ResetTracedCallback)(uint8_t bssColor, double rssiDbm, bool powerRestricted, double txPowerMaxDbmSiso, double txPowerMaxDbmMimo);
 
 protected:
   virtual void DoDispose (void);
 
   Ptr<WifiNetDevice> m_device; ///< Pointer to the WifiNetDevice
   double m_obssPdLevel;        ///< Current OBSS PD level (dBm)
-
 
 private:
   double m_obssPdLevelMin; ///< Minimum OBSS PD level (dBm)

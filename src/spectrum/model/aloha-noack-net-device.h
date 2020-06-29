@@ -39,7 +39,8 @@ namespace ns3 {
 class SpectrumChannel;
 class Channel;
 class SpectrumErrorModel;
-template <typename Item> class Queue;
+template <typename Item>
+class Queue;
 
 
 

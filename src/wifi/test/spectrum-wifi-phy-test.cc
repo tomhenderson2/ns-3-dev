@@ -92,14 +92,12 @@ private:
 SpectrumWifiPhyBasicTest::SpectrumWifiPhyBasicTest ()
   : TestCase ("SpectrumWifiPhy test case receives one packet"),
     m_count (0)
-{
-}
+{}
 
 SpectrumWifiPhyBasicTest::SpectrumWifiPhyBasicTest (std::string name)
   : TestCase (name),
     m_count (0)
-{
-}
+{}
 
 // Make a Wi-Fi signal to inject directly to the StartRx() method
 Ptr<SpectrumSignalParameters>
@@ -150,8 +148,7 @@ SpectrumWifiPhyBasicTest::SpectrumWifiPhyRxFailure (Ptr<WifiPsdu> psdu)
 }
 
 SpectrumWifiPhyBasicTest::~SpectrumWifiPhyBasicTest ()
-{
-}
+{}
 
 // Create necessary objects, and inject signals.  Test that the expected
 // number of packet receptions occur.
@@ -204,11 +201,9 @@ public:
       m_notifyRxEndOk (0),
       m_notifyRxEndError (0),
       m_notifyMaybeCcaBusyStart (0)
-  {
-  }
+  {}
   virtual ~TestPhyListener ()
-  {
-  }
+  {}
   virtual void NotifyRxStart (Time duration)
   {
     NS_LOG_FUNCTION (this << duration);
@@ -234,24 +229,20 @@ public:
     ++m_notifyMaybeCcaBusyStart;
   }
   virtual void NotifySwitchingStart (Time duration)
-  {
-  }
+  {}
   virtual void NotifySleep (void)
-  {
-  }
+  {}
   virtual void NotifyOff (void)
-  {
-  }
+  {}
   virtual void NotifyWakeup (void)
-  {
-  }
+  {}
   virtual void NotifyOn (void)
-  {
-  }
+  {}
   uint32_t m_notifyRxStart; ///< notify receive start
   uint32_t m_notifyRxEndOk; ///< notify receive end OK
   uint32_t m_notifyRxEndError; ///< notify receive end error
   uint32_t m_notifyMaybeCcaBusyStart; ///< notify maybe CCA busy start
+
 private:
 };
 
@@ -266,6 +257,7 @@ class SpectrumWifiPhyListenerTest : public SpectrumWifiPhyBasicTest
 public:
   SpectrumWifiPhyListenerTest ();
   virtual ~SpectrumWifiPhyListenerTest ();
+
 private:
   virtual void DoSetup (void);
   virtual void DoRun (void);
@@ -274,12 +266,10 @@ private:
 
 SpectrumWifiPhyListenerTest::SpectrumWifiPhyListenerTest ()
   : SpectrumWifiPhyBasicTest ("SpectrumWifiPhy test operation of WifiPhyListener")
-{
-}
+{}
 
 SpectrumWifiPhyListenerTest::~SpectrumWifiPhyListenerTest ()
-{
-}
+{}
 
 void
 SpectrumWifiPhyListenerTest::DoSetup (void)

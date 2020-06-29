@@ -34,8 +34,7 @@ WifiTxVector::WifiTxVector ()
     m_stbc (false),
     m_bssColor (0),
     m_modeInitialized (false)
-{
-}
+{}
 
 WifiTxVector::WifiTxVector (WifiMode mode,
                             uint8_t powerLevel,
@@ -60,8 +59,7 @@ WifiTxVector::WifiTxVector (WifiMode mode,
     m_stbc (stbc),
     m_bssColor (bssColor),
     m_modeInitialized (true)
-{
-}
+{}
 
 bool
 WifiTxVector::GetModeInitialized (void) const
@@ -245,15 +243,15 @@ WifiTxVector::IsValid (void) const
 std::ostream & operator << ( std::ostream &os, const WifiTxVector &v)
 {
   os << "mode: " << v.GetMode () <<
-    " txpwrlvl: " << +v.GetTxPowerLevel () <<
-    " preamble: " << v.GetPreambleType () <<
-    " channel width: " << v.GetChannelWidth () <<
-    " GI: " << v.GetGuardInterval () <<
-    " NTx: " << +v.GetNTx () <<
-    " Nss: " << +v.GetNss () <<
-    " Ness: " << +v.GetNess () <<
-    " MPDU aggregation: " << v.IsAggregation () <<
-    " STBC: " << v.IsStbc ();
+  " txpwrlvl: " << +v.GetTxPowerLevel () <<
+  " preamble: " << v.GetPreambleType () <<
+  " channel width: " << v.GetChannelWidth () <<
+  " GI: " << v.GetGuardInterval () <<
+  " NTx: " << +v.GetNTx () <<
+  " Nss: " << +v.GetNss () <<
+  " Ness: " << +v.GetNess () <<
+  " MPDU aggregation: " << v.IsAggregation () <<
+  " STBC: " << v.IsStbc ();
   return os;
 }
 

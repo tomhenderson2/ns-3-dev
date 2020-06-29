@@ -36,8 +36,7 @@
 
 namespace ns3 {
 DsdvHelper::~DsdvHelper ()
-{
-}
+{}
 
 DsdvHelper::DsdvHelper () : Ipv4RoutingHelper ()
 {

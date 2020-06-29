@@ -73,6 +73,7 @@ public:
   virtual void StartTransmission (Ptr<WifiMacQueueItem> mpdu,
                                   MacLowTransmissionParameters parameters,
                                   Ptr<Txop> txop);
+
 private:
   /**
    * Return a TXVECTOR for the DATA frame given the destination.

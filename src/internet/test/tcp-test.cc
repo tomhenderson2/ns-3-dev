@@ -77,6 +77,7 @@ public:
                uint32_t serverWriteSize,
                uint32_t serverReadSize,
                bool useIpv6);
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -203,8 +204,7 @@ TcpTestCase::TcpTestCase (uint32_t totalStreamSize,
     m_serverWriteSize (serverWriteSize),
     m_serverReadSize (serverReadSize),
     m_useIpv6 (useIpv6)
-{
-}
+{}
 
 void
 TcpTestCase::DoRun (void)
@@ -216,7 +216,7 @@ TcpTestCase::DoRun (void)
   m_sourceTxPayload = new uint8_t [m_totalBytes];
   m_sourceRxPayload = new uint8_t [m_totalBytes];
   m_serverRxPayload = new uint8_t [m_totalBytes];
-  for(uint32_t i = 0; i < m_totalBytes; ++i)
+  for (uint32_t i = 0; i < m_totalBytes; ++i)
     {
       uint8_t m = (uint8_t)(97 + (i % 26));
       m_sourceTxPayload[i] = m;
@@ -432,9 +432,9 @@ TcpTestCase::SetupDefaultSim (void)
 void
 TcpTestCase::SetupDefaultSim6 (void)
 {
-  Ipv6Prefix prefix = Ipv6Prefix(64);
-  Ipv6Address ipaddr0 = Ipv6Address("2001:0100:f00d:cafe::1");
-  Ipv6Address ipaddr1 = Ipv6Address("2001:0100:f00d:cafe::2");
+  Ipv6Prefix prefix = Ipv6Prefix (64);
+  Ipv6Address ipaddr0 = Ipv6Address ("2001:0100:f00d:cafe::1");
+  Ipv6Address ipaddr1 = Ipv6Address ("2001:0100:f00d:cafe::2");
   Ptr<Node> node0 = CreateInternetNode6 ();
   Ptr<Node> node1 = CreateInternetNode6 ();
   Ptr<SimpleNetDevice> dev0 = AddSimpleNetDevice6 (node0, ipaddr0, prefix);

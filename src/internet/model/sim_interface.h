@@ -30,7 +30,7 @@
  */
 struct INetStack
 {
-  virtual ~INetStack() {}
+  virtual ~INetStack () {}
 
   /**
    * \brief Initialize the stack
@@ -86,7 +86,7 @@ struct INetStack
    * from a stack, for example a packet trace file.
    * \return short one-word name of the stack
    */
-  virtual const char *get_name () = 0;
+  virtual const char * get_name () = 0;
 
   /**
    * \brief Get the timer_interrupt frequency
@@ -121,17 +121,26 @@ struct INetStack
    * \brief Create a new UDP socket
    * \returns A new UDP socket.
    */
-  virtual struct INetDatagramSocket *new_udp_socket () { return NULL; }
+  virtual struct INetDatagramSocket * new_udp_socket ()
+  {
+    return NULL;
+  }
   /**
    * \brief Create a new TCP socket
    * \returns A new TCP socket.
    */
-  virtual struct INetStreamSocket *new_tcp_socket () { return NULL; }
+  virtual struct INetStreamSocket * new_tcp_socket ()
+  {
+    return NULL;
+  }
   /**
    * \brief Create a new SCTP socket
    * \returns A new SCTP socket.
    */
-  virtual struct INetStreamSocket *new_sctp_socket () { return NULL; }
+  virtual struct INetStreamSocket * new_sctp_socket ()
+  {
+    return NULL;
+  }
 
   // The following I've made optional to implement for now. Eases
   // integration of new features.
@@ -204,9 +213,7 @@ struct INetStack
    * \brief Show the NSC configuration
    */
   virtual void show_config ()
-  {
-    ;
-  }
+  {}
 
   /**
    * \brief Optional function to get variables for this stack
@@ -258,7 +265,7 @@ struct INetStack
  */
 struct INetStreamSocket
 {
-  virtual ~INetStreamSocket() {}
+  virtual ~INetStreamSocket () {}
 
   /**
    * \brief Connect to a remote peer
@@ -328,7 +335,8 @@ struct INetStreamSocket
    * \param salen sockaddr structure length
    * \returns -1 on error (always returns -1)
    */
-  virtual int getpeername (struct sockaddr *sa, size_t *salen) {
+  virtual int getpeername (struct sockaddr *sa, size_t *salen)
+  {
     return -1;
   }
   /**
@@ -340,7 +348,8 @@ struct INetStreamSocket
    * \param salen sockaddr structure length
    * \returns -1 on error (always returns -1)
    */
-  virtual int getsockname (struct sockaddr *sa, size_t *salen) {
+  virtual int getsockname (struct sockaddr *sa, size_t *salen)
+  {
     return -1;
   }
   /**
@@ -378,7 +387,7 @@ struct INetStreamSocket
  */
 struct INetDatagramSocket
 {
-  virtual ~INetDatagramSocket() {}
+  virtual ~INetDatagramSocket () {}
 
   /**
    * \brief Set the destination address and port
@@ -398,7 +407,7 @@ struct INetDatagramSocket
  */
 struct ISendCallback
 {
-  virtual ~ISendCallback() {}
+  virtual ~ISendCallback () {}
 
   /**
    * \brief Invoked by NSCs 'ethernet driver' to re-inject a packet into ns-3.
@@ -414,7 +423,7 @@ struct ISendCallback
  */
 struct IInterruptCallback
 {
-  virtual ~IInterruptCallback() {}
+  virtual ~IInterruptCallback () {}
 
   /**
    * \brief Called by the NSC stack whenever something of interest has happened
@@ -427,10 +436,10 @@ struct IInterruptCallback
 };
 
 typedef int (*FRandom)();
-typedef INetStack *(*FCreateStack)(ISendCallback *, IInterruptCallback *, 
+typedef INetStack *(*FCreateStack)(ISendCallback *, IInterruptCallback *,
                                    FRandom);
 
-#define CREATE_STACK_FUNC(a,b,c) extern "C" INetStack *nsc_create_stack ( \
-    ISendCallback *a, IInterruptCallback *b, FRandom c)
+#define CREATE_STACK_FUNC(a,b,c) extern "C" INetStack * nsc_create_stack ( \
+    ISendCallback * a, IInterruptCallback * b, FRandom c)
 
 #endif /* NSC_SIM_INTERFACE_H */

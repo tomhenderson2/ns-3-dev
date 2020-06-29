@@ -591,13 +591,25 @@ private:
   TracedValue<SequenceNumber32> m_firstByteSeq; //!< Sequence number of the first byte in data (SND.UNA)
   std::pair <PacketList::const_iterator, SequenceNumber32> m_highestSack; //!< Highest SACK byte
 
-  uint32_t m_lostOut   {0}; //!< Number of lost bytes
-  uint32_t m_sackedOut {0}; //!< Number of sacked bytes
-  uint32_t m_retrans   {0}; //!< Number of retransmitted bytes
+  uint32_t m_lostOut   {
+    0
+  };                        //!< Number of lost bytes
+  uint32_t m_sackedOut {
+    0
+  };                        //!< Number of sacked bytes
+  uint32_t m_retrans   {
+    0
+  };                        //!< Number of retransmitted bytes
 
-  uint32_t m_dupAckThresh {0}; //!< Duplicate Ack threshold from TcpSocketBase
-  uint32_t m_segmentSize {0}; //!< Segment size from TcpSocketBase
-  bool     m_renoSack {false}; //!< Indicates if AddRenoSack was called
+  uint32_t m_dupAckThresh {
+    0
+  };                           //!< Duplicate Ack threshold from TcpSocketBase
+  uint32_t m_segmentSize {
+    0
+  };                          //!< Segment size from TcpSocketBase
+  bool     m_renoSack {
+    false
+  };                           //!< Indicates if AddRenoSack was called
 
   static Callback<void, TcpTxItem *> m_nullCb; //!< Null callback for an item
 };

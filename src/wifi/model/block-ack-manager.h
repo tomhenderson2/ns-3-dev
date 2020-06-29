@@ -79,7 +79,6 @@ private:
    */
   BlockAckManager& operator= (const BlockAckManager& block);
 
-
 public:
   /**
    * \brief Get the type ID.
@@ -378,7 +377,7 @@ public:
    * \param [in] tid the TID.
    * \param [in] state The state.
    */
-  typedef void (* AgreementStateTracedCallback)(Time now, Mac48Address recipient, uint8_t tid, OriginatorBlockAckAgreement::State state);
+  typedef void (*AgreementStateTracedCallback)(Time now, Mac48Address recipient, uint8_t tid, OriginatorBlockAckAgreement::State state);
 
   /**
    * \param mpdu the discarded frame
@@ -435,15 +434,15 @@ private:
   /**
    * typedef for a list of WifiMacQueueItem.
    */
-  typedef std::list<Ptr<WifiMacQueueItem>> PacketQueue;
+  typedef std::list<Ptr<WifiMacQueueItem> > PacketQueue;
   /**
    * typedef for an iterator for PacketQueue.
    */
-  typedef std::list<Ptr<WifiMacQueueItem>>::iterator PacketQueueI;
+  typedef std::list<Ptr<WifiMacQueueItem> >::iterator PacketQueueI;
   /**
    * typedef for a const iterator for PacketQueue.
    */
-  typedef std::list<Ptr<WifiMacQueueItem>>::const_iterator PacketQueueCI;
+  typedef std::list<Ptr<WifiMacQueueItem> >::const_iterator PacketQueueCI;
   /**
    * typedef for a map between MAC address and block ack agreement.
    */

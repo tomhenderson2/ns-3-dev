@@ -3,7 +3,7 @@
  * Copyright (c) 2005,2006,2007 INRIA
  *
  * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as 
+ * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
  *
  * This program is distributed in the hope that it will be useful,
@@ -38,7 +38,7 @@ NS_LOG_COMPONENT_DEFINE ("PropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (PropagationLossModel);
 
-TypeId 
+TypeId
 PropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PropagationLossModel")
@@ -50,12 +50,10 @@ PropagationLossModel::GetTypeId (void)
 
 PropagationLossModel::PropagationLossModel ()
   : m_next (0)
-{
-}
+{}
 
 PropagationLossModel::~PropagationLossModel ()
-{
-}
+{}
 
 void
 PropagationLossModel::SetNext (Ptr<PropagationLossModel> next)
@@ -98,7 +96,7 @@ PropagationLossModel::AssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (RandomPropagationLossModel);
 
-TypeId 
+TypeId
 RandomPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RandomPropagationLossModel")
@@ -114,12 +112,10 @@ RandomPropagationLossModel::GetTypeId (void)
 }
 RandomPropagationLossModel::RandomPropagationLossModel ()
   : PropagationLossModel ()
-{
-}
+{}
 
 RandomPropagationLossModel::~RandomPropagationLossModel ()
-{
-}
+{}
 
 double
 RandomPropagationLossModel::DoCalcRxPower (double txPowerDbm,
@@ -127,7 +123,7 @@ RandomPropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                            Ptr<MobilityModel> b) const
 {
   double rxc = -m_variable->GetValue ();
-  NS_LOG_DEBUG ("attenuation coefficient="<<rxc<<"Db");
+  NS_LOG_DEBUG ("attenuation coefficient=" << rxc << "Db");
   return txPowerDbm + rxc;
 }
 
@@ -142,14 +138,14 @@ RandomPropagationLossModel::DoAssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (FriisPropagationLossModel);
 
-TypeId 
+TypeId
 FriisPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FriisPropagationLossModel")
     .SetParent<PropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<FriisPropagationLossModel> ()
-    .AddAttribute ("Frequency", 
+    .AddAttribute ("Frequency",
                    "The carrier frequency (in Hz) at which propagation occurs  (default is 5.15 GHz).",
                    DoubleValue (5.150e9),
                    MakeDoubleAccessor (&FriisPropagationLossModel::SetFrequency,
@@ -159,7 +155,7 @@ FriisPropagationLossModel::GetTypeId (void)
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&FriisPropagationLossModel::m_systemLoss),
                    MakeDoubleChecker<double> ())
-    .AddAttribute ("MinLoss", 
+    .AddAttribute ("MinLoss",
                    "The minimum value (dB) of the total loss, used at short ranges. Note: ",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&FriisPropagationLossModel::SetMinLoss,
@@ -170,8 +166,7 @@ FriisPropagationLossModel::GetTypeId (void)
 }
 
 FriisPropagationLossModel::FriisPropagationLossModel ()
-{
-}
+{}
 void
 FriisPropagationLossModel::SetSystemLoss (double systemLoss)
 {
@@ -210,7 +205,7 @@ FriisPropagationLossModel::GetFrequency (void) const
 double
 FriisPropagationLossModel::DbmToW (double dbm) const
 {
-  double mw = std::pow (10.0,dbm/10.0);
+  double mw = std::pow (10.0,dbm / 10.0);
   return mw / 1000.0;
 }
 
@@ -221,7 +216,7 @@ FriisPropagationLossModel::DbmFromW (double w) const
   return dbm;
 }
 
-double 
+double
 FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                           Ptr<MobilityModel> a,
                                           Ptr<MobilityModel> b) const
@@ -242,7 +237,7 @@ FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
    * L: system loss
    * lambda: wavelength (m)
    *
-   * Here, we ignore tx and rx gain and the input and output values 
+   * Here, we ignore tx and rx gain and the input and output values
    * are in dB or dBm:
    *
    *                           lambda^2
@@ -256,7 +251,7 @@ FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
    * lambda: wavelength (m)
    */
   double distance = a->GetDistanceFrom (b);
-  if (distance < 3*m_lambda)
+  if (distance < 3 * m_lambda)
     {
       NS_LOG_WARN ("distance not within the far field region => inaccurate propagation loss value");
     }
@@ -267,7 +262,7 @@ FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
   double numerator = m_lambda * m_lambda;
   double denominator = 16 * M_PI * M_PI * distance * distance * m_systemLoss;
   double lossDb = -10 * log10 (numerator / denominator);
-  NS_LOG_DEBUG ("distance=" << distance<< "m, loss=" << lossDb <<"dB");
+  NS_LOG_DEBUG ("distance=" << distance << "m, loss=" << lossDb << "dB");
   return txPowerDbm - std::max (lossDb, m_minLoss);
 }
 
@@ -282,14 +277,14 @@ FriisPropagationLossModel::DoAssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (TwoRayGroundPropagationLossModel);
 
-TypeId 
+TypeId
 TwoRayGroundPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TwoRayGroundPropagationLossModel")
     .SetParent<PropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<TwoRayGroundPropagationLossModel> ()
-    .AddAttribute ("Frequency", 
+    .AddAttribute ("Frequency",
                    "The carrier frequency (in Hz) at which propagation occurs  (default is 5.15 GHz).",
                    DoubleValue (5.150e9),
                    MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::SetFrequency,
@@ -315,8 +310,7 @@ TwoRayGroundPropagationLossModel::GetTypeId (void)
 }
 
 TwoRayGroundPropagationLossModel::TwoRayGroundPropagationLossModel ()
-{
-}
+{}
 void
 TwoRayGroundPropagationLossModel::SetSystemLoss (double systemLoss)
 {
@@ -357,7 +351,7 @@ TwoRayGroundPropagationLossModel::GetFrequency (void) const
   return m_frequency;
 }
 
-double 
+double
 TwoRayGroundPropagationLossModel::DbmToW (double dbm) const
 {
   double mw = std::pow (10.0,dbm / 10.0);
@@ -371,7 +365,7 @@ TwoRayGroundPropagationLossModel::DbmFromW (double w) const
   return dbm;
 }
 
-double 
+double
 TwoRayGroundPropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                                  Ptr<MobilityModel> a,
                                                  Ptr<MobilityModel> b) const
@@ -414,7 +408,7 @@ TwoRayGroundPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   // Calculate a crossover distance, under which we use Friis
   /*
-   * 
+   *
    * dCross = (4 * pi * Ht * Hr) / lambda
    *
    */
@@ -483,8 +477,7 @@ LogDistancePropagationLossModel::GetTypeId (void)
 }
 
 LogDistancePropagationLossModel::LogDistancePropagationLossModel ()
-{
-}
+{}
 
 void
 LogDistancePropagationLossModel::SetPathLossExponent (double n)
@@ -529,8 +522,8 @@ LogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm,
    */
   double pathLossDb = 10 * m_exponent * std::log10 (distance / m_referenceDistance);
   double rxc = -m_referenceLoss - pathLossDb;
-  NS_LOG_DEBUG ("distance="<<distance<<"m, reference-attenuation="<< -m_referenceLoss<<"dB, "<<
-                "attenuation coefficient="<<rxc<<"db");
+  NS_LOG_DEBUG ("distance=" << distance << "m, reference-attenuation=" << -m_referenceLoss << "dB, " <<
+                "attenuation coefficient=" << rxc << "db");
   return txPowerDbm + rxc;
 }
 
@@ -592,10 +585,9 @@ ThreeLogDistancePropagationLossModel::GetTypeId (void)
 }
 
 ThreeLogDistancePropagationLossModel::ThreeLogDistancePropagationLossModel ()
-{
-}
+{}
 
-double 
+double
 ThreeLogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                                      Ptr<MobilityModel> a,
                                                      Ptr<MobilityModel> b) const
@@ -688,14 +680,12 @@ NakagamiPropagationLossModel::GetTypeId (void)
                    StringValue ("ns3::GammaRandomVariable"),
                    MakePointerAccessor (&NakagamiPropagationLossModel::m_gammaRandomVariable),
                    MakePointerChecker<GammaRandomVariable> ());
-  ;
   return tid;
 
 }
 
 NakagamiPropagationLossModel::NakagamiPropagationLossModel ()
-{
-}
+{}
 
 double
 NakagamiPropagationLossModel::DoCalcRxPower (double txPowerDbm,
@@ -729,7 +719,7 @@ NakagamiPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   // switch between Erlang- and Gamma distributions: this is only for
   // speed. (Gamma is equal to Erlang for any positive integer m.)
-  unsigned int int_m = static_cast<unsigned int>(std::floor (m));
+  unsigned int int_m = static_cast<unsigned int> (std::floor (m));
 
   if (int_m == m)
     {
@@ -743,7 +733,7 @@ NakagamiPropagationLossModel::DoCalcRxPower (double txPowerDbm,
   double resultPowerDbm = 10 * std::log10 (resultPowerW) + 30;
 
   NS_LOG_DEBUG ("Nakagami distance=" << distance << "m, " <<
-                "power=" << powerW <<"W, " <<
+                "power=" << powerW << "W, " <<
                 "resultPower=" << resultPowerW << "W=" << resultPowerDbm << "dBm");
 
   return resultPowerDbm;
@@ -761,7 +751,7 @@ NakagamiPropagationLossModel::DoAssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (FixedRssLossModel);
 
-TypeId 
+TypeId
 FixedRssLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FixedRssLossModel")
@@ -777,12 +767,10 @@ FixedRssLossModel::GetTypeId (void)
 }
 FixedRssLossModel::FixedRssLossModel ()
   : PropagationLossModel ()
-{
-}
+{}
 
 FixedRssLossModel::~FixedRssLossModel ()
-{
-}
+{}
 
 void
 FixedRssLossModel::SetRss (double rss)
@@ -808,7 +796,7 @@ FixedRssLossModel::DoAssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (MatrixPropagationLossModel);
 
-TypeId 
+TypeId
 MatrixPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MatrixPropagationLossModel")
@@ -824,15 +812,14 @@ MatrixPropagationLossModel::GetTypeId (void)
 }
 
 MatrixPropagationLossModel::MatrixPropagationLossModel ()
-  : PropagationLossModel (), m_default (std::numeric_limits<double>::max ())
-{
-}
+  : PropagationLossModel (),
+    m_default (std::numeric_limits<double>::max ())
+{}
 
 MatrixPropagationLossModel::~MatrixPropagationLossModel ()
-{
-}
+{}
 
-void 
+void
 MatrixPropagationLossModel::SetDefaultLoss (double loss)
 {
   m_default = loss;
@@ -861,7 +848,7 @@ MatrixPropagationLossModel::SetLoss (Ptr<MobilityModel> ma, Ptr<MobilityModel> m
     }
 }
 
-double 
+double
 MatrixPropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                            Ptr<MobilityModel> a,
                                            Ptr<MobilityModel> b) const
@@ -905,8 +892,7 @@ RangePropagationLossModel::GetTypeId (void)
 }
 
 RangePropagationLossModel::RangePropagationLossModel ()
-{
-}
+{}
 
 double
 RangePropagationLossModel::DoCalcRxPower (double txPowerDbm,

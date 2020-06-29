@@ -95,18 +95,18 @@ BlockAckManager::ExistsAgreementInState (Mac48Address recipient, uint8_t tid,
     {
       switch (state)
         {
-        case OriginatorBlockAckAgreement::ESTABLISHED:
-          return it->second.first.IsEstablished ();
-        case OriginatorBlockAckAgreement::PENDING:
-          return it->second.first.IsPending ();
-        case OriginatorBlockAckAgreement::REJECTED:
-          return it->second.first.IsRejected ();
-        case OriginatorBlockAckAgreement::NO_REPLY:
-          return it->second.first.IsNoReply ();
-        case OriginatorBlockAckAgreement::RESET:
-          return it->second.first.IsReset ();
-        default:
-          NS_FATAL_ERROR ("Invalid state for block ack agreement");
+          case OriginatorBlockAckAgreement::ESTABLISHED:
+            return it->second.first.IsEstablished ();
+          case OriginatorBlockAckAgreement::PENDING:
+            return it->second.first.IsPending ();
+          case OriginatorBlockAckAgreement::REJECTED:
+            return it->second.first.IsRejected ();
+          case OriginatorBlockAckAgreement::NO_REPLY:
+            return it->second.first.IsNoReply ();
+          case OriginatorBlockAckAgreement::RESET:
+            return it->second.first.IsReset ();
+          default:
+            NS_FATAL_ERROR ("Invalid state for block ack agreement");
         }
     }
   return false;
@@ -121,7 +121,7 @@ BlockAckManager::CreateAgreement (const MgtAddBaRequestHeader *reqHdr, Mac48Addr
   agreement.SetStartingSequence (reqHdr->GetStartingSequence ());
   /* For now we assume that originator doesn't use this field. Use of this field
      is mandatory only for recipient */
-  agreement.SetBufferSize (reqHdr->GetBufferSize());
+  agreement.SetBufferSize (reqHdr->GetBufferSize ());
   agreement.SetTimeout (reqHdr->GetTimeout ());
   agreement.SetAmsduSupport (reqHdr->IsAmsduSupported ());
   agreement.SetHtSupported (m_stationManager->GetHtSupported ());
@@ -220,9 +220,9 @@ BlockAckManager::UpdateAgreement (const MgtAddBaResponseHeader *respHdr, Mac48Ad
           agreement.SetDelayedBlockAck ();
         }
       if (!it->second.first.IsEstablished ())
-      {
-        m_agreementState (Simulator::Now (), recipient, tid, OriginatorBlockAckAgreement::ESTABLISHED);
-      }
+        {
+          m_agreementState (Simulator::Now (), recipient, tid, OriginatorBlockAckAgreement::ESTABLISHED);
+        }
       agreement.SetState (OriginatorBlockAckAgreement::ESTABLISHED);
       if (agreement.GetTimeout () != 0)
         {
@@ -275,8 +275,8 @@ BlockAckManager::StorePacket (Ptr<WifiMacQueueItem> mpdu)
 
       uint16_t dist = agreementIt->second.first.GetDistance ((*it)->GetHeader ().GetSequenceNumber ());
 
-      if (mpduDist < dist ||
-          (mpduDist == dist && mpdu->GetHeader ().GetFragmentNumber () < (*it)->GetHeader ().GetFragmentNumber ()))
+      if (mpduDist < dist
+          || (mpduDist == dist && mpdu->GetHeader ().GetFragmentNumber () < (*it)->GetHeader ().GetFragmentNumber ()))
         {
           break;
         }
@@ -420,9 +420,9 @@ BlockAckManager::NotifyGotAck (Ptr<const WifiMacQueueItem> mpdu)
           queueIt = it->second.second.erase (queueIt);
         }
       else
-      {
-        queueIt++;
-      }
+        {
+          queueIt++;
+        }
     }
 
   it->second.first.NotifyAckedMpdu (mpdu);
@@ -451,9 +451,9 @@ BlockAckManager::NotifyMissedAck (Ptr<WifiMacQueueItem> mpdu)
           queueIt = it->second.second.erase (queueIt);
         }
       else
-      {
-        queueIt++;
-      }
+        {
+          queueIt++;
+        }
     }
 
   // insert in the retransmission queue
@@ -556,7 +556,7 @@ BlockAckManager::NotifyGotBlockAck (const CtrlBAckResponseHeader *blockAck, Mac4
       NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
     }
 }
-  
+
 void
 BlockAckManager::NotifyMissedBlockAck (Mac48Address recipient, uint8_t tid)
 {
@@ -716,9 +716,9 @@ BlockAckManager::NotifyAgreementEstablished (Mac48Address recipient, uint8_t tid
   AgreementsI it = m_agreements.find (std::make_pair (recipient, tid));
   NS_ASSERT (it != m_agreements.end ());
   if (!it->second.first.IsEstablished ())
-  {
-    m_agreementState (Simulator::Now (), recipient, tid, OriginatorBlockAckAgreement::ESTABLISHED);
-  }
+    {
+      m_agreementState (Simulator::Now (), recipient, tid, OriginatorBlockAckAgreement::ESTABLISHED);
+    }
   it->second.first.SetState (OriginatorBlockAckAgreement::ESTABLISHED);
   it->second.first.SetStartingSequence (startingSeq);
 }
@@ -956,8 +956,8 @@ BlockAckManager::InsertInRetryQueue (Ptr<WifiMacQueueItem> mpdu)
 
       uint16_t dist = agreementIt->second.first.GetDistance ((*it)->GetHeader ().GetSequenceNumber ());
 
-      if (mpduDist < dist ||
-          (mpduDist == dist && mpdu->GetHeader ().GetFragmentNumber () < (*it)->GetHeader ().GetFragmentNumber ()))
+      if (mpduDist < dist
+          || (mpduDist == dist && mpdu->GetHeader ().GetFragmentNumber () < (*it)->GetHeader ().GetFragmentNumber ()))
         {
           break;
         }

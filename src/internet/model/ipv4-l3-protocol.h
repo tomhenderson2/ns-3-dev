@@ -56,7 +56,7 @@ class Icmpv4L4Protocol;
  * \ingroup ipv4
  *
  * \brief Implement the IPv4 layer.
- * 
+ *
  * This is the actual implementation of IP.  It contains APIs to send and
  * receive packets at the IP layer, as well as APIs for IP routing.
  *
@@ -87,14 +87,14 @@ public:
   static TypeId GetTypeId (void);
   static const uint16_t PROT_NUMBER; //!< Protocol number (0x0800)
 
-  Ipv4L3Protocol();
+  Ipv4L3Protocol ();
   virtual ~Ipv4L3Protocol ();
 
   /**
    * \enum DropReason
    * \brief Reason why a packet has been dropped.
    */
-  enum DropReason 
+  enum DropReason
   {
     DROP_TTL_EXPIRED = 1,   /**< Packet TTL has expired */
     DROP_NO_ROUTE,   /**< No route to host */
@@ -164,7 +164,7 @@ public:
    * Higher-level layers call this method to send a packet
    * down the stack to the MAC and PHY layers.
    */
-  void Send (Ptr<Packet> packet, Ipv4Address source, 
+  void Send (Ptr<Packet> packet, Ipv4Address source,
              Ipv4Address destination, uint8_t protocol, Ptr<Ipv4Route> route);
   /**
    * \param packet packet to send
@@ -229,8 +229,8 @@ public:
    * \param [in] packet The packet.
    * \param [in] interface
    */
-  typedef void (* SentTracedCallback)
-      (const Ipv4Header & header, Ptr<const Packet> packet, uint32_t interface);
+  typedef void (*SentTracedCallback)
+    (const Ipv4Header & header, Ptr<const Packet> packet, uint32_t interface);
 
   /**
    * TracedCallback signature for packet transmission or reception events.
@@ -242,8 +242,8 @@ public:
    * \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
    * and will be changed to \c Ptr<const Ipv4> in a future release.
    */
-  typedef void (* TxRxTracedCallback)
-      (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
+  typedef void (*TxRxTracedCallback)
+    (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
 
   /**
    * TracedCallback signature for packet drop events.
@@ -256,10 +256,10 @@ public:
    * \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
    * and will be changed to \c Ptr<const Ipv4> in a future release.
    */
-  typedef void (* DropTracedCallback)
-      (const Ipv4Header & header, Ptr<const Packet> packet,
-          DropReason reason, Ptr<Ipv4> ipv4,
-          uint32_t interface);
+  typedef void (*DropTracedCallback)
+    (const Ipv4Header & header, Ptr<const Packet> packet,
+    DropReason reason, Ptr<Ipv4> ipv4,
+    uint32_t interface);
 
 protected:
 
@@ -269,6 +269,7 @@ protected:
    * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
    */
   virtual void NotifyNewAggregate ();
+
 private:
   /**
    * \brief Ipv4L3ProtocolTestCase test case.
@@ -281,7 +282,7 @@ private:
    *
    * Defined but not implemented to avoid misuse
    */
-  Ipv4L3Protocol(const Ipv4L3Protocol &);
+  Ipv4L3Protocol (const Ipv4L3Protocol &);
 
   /**
    * \brief Copy constructor.
@@ -319,13 +320,13 @@ private:
    * \return newly created IPv4 header
    */
   Ipv4Header BuildHeader (
-      Ipv4Address source,
-      Ipv4Address destination,
-      uint8_t protocol,
-      uint16_t payloadSize,
-      uint8_t ttl,
-      uint8_t tos,
-      bool mayFragment);
+    Ipv4Address source,
+    Ipv4Address destination,
+    uint8_t protocol,
+    uint16_t payloadSize,
+    uint8_t ttl,
+    uint8_t tos,
+    bool mayFragment);
 
   /**
    * \brief Send packet with route.
@@ -344,9 +345,9 @@ private:
    * \param p packet to forward
    * \param header IPv4 header to add to the packet
    */
-  void 
-  IpForward (Ptr<Ipv4Route> rtentry, 
-             Ptr<const Packet> p, 
+  void
+  IpForward (Ptr<Ipv4Route> rtentry,
+             Ptr<const Packet> p,
              const Ipv4Header &header);
 
   /**
@@ -356,8 +357,8 @@ private:
    * \param header IPv4 header to add to the packet
    */
   void
-  IpMulticastForward (Ptr<Ipv4MulticastRoute> mrtentry, 
-                      Ptr<const Packet> p, 
+  IpMulticastForward (Ptr<Ipv4MulticastRoute> mrtentry,
+                      Ptr<const Packet> p,
                       const Ipv4Header &header);
 
   /**

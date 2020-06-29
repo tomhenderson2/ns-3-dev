@@ -30,12 +30,10 @@ NS_OBJECT_ENSURE_REGISTERED (SpectrumPropagationLossModel);
 
 SpectrumPropagationLossModel::SpectrumPropagationLossModel ()
   : m_next (0)
-{
-}
+{}
 
 SpectrumPropagationLossModel::~SpectrumPropagationLossModel ()
-{
-}
+{}
 
 void
 SpectrumPropagationLossModel::DoDispose ()

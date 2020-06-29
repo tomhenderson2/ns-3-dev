@@ -18,7 +18,7 @@
  */
 
 #define NS_LOG_APPEND_CONTEXT                                   \
-  if (m_node) { std::clog << Simulator::Now ().GetSeconds () << " [node " << m_node->GetId () << "] "; } 
+  if (m_node) { std::clog << Simulator::Now ().GetSeconds () << " [node " << m_node->GetId () << "] "; }
 
 #include "ns3/node.h"
 #include "ns3/inet-socket-address.h"
@@ -90,8 +90,9 @@ NscTcpSocketImpl::NscTcpSocketImpl ()
   NS_LOG_FUNCTION (this);
 }
 
-NscTcpSocketImpl::NscTcpSocketImpl(const NscTcpSocketImpl& sock)
-  : TcpSocket (sock), //copy the base class callbacks
+NscTcpSocketImpl::NscTcpSocketImpl (const NscTcpSocketImpl& sock)
+  : TcpSocket (sock),
+    //copy the base class callbacks
     m_delAckMaxCount (sock.m_delAckMaxCount),
     m_delAckTimeout (sock.m_delAckTimeout),
     m_noDelay (sock.m_noDelay),
@@ -127,7 +128,7 @@ NscTcpSocketImpl::NscTcpSocketImpl(const NscTcpSocketImpl& sock)
   NS_LOG_FUNCTION (this);
   NS_LOG_LOGIC ("Invoked the copy constructor");
   //copy the pending data if necessary
-  if(!sock.m_txBuffer.empty () )
+  if (!sock.m_txBuffer.empty () )
     {
       m_txBuffer = sock.m_txBuffer;
     }
@@ -161,13 +162,13 @@ void
 NscTcpSocketImpl::SetNode (Ptr<Node> node)
 {
   m_node = node;
-  // Initialize some variables 
+  // Initialize some variables
   m_cWnd = m_initialCWnd * m_segmentSize;
   m_ssThresh = m_initialSsThresh;
   m_rxWindowSize = m_advertisedWindowSize;
 }
 
-void 
+void
 NscTcpSocketImpl::SetTcp (Ptr<NscTcpL4Protocol> tcp)
 {
   m_nscTcpSocket = tcp->m_nscStack->new_tcp_socket ();
@@ -195,7 +196,7 @@ NscTcpSocketImpl::GetNode (void) const
   return m_node;
 }
 
-void 
+void
 NscTcpSocketImpl::Destroy (void)
 {
   NS_LOG_FUNCTION (this);
@@ -211,8 +212,8 @@ NscTcpSocketImpl::FinishBind (void)
     {
       return -1;
     }
-  m_endPoint->SetRxCallback (MakeCallback (&NscTcpSocketImpl::ForwardUp, Ptr<NscTcpSocketImpl>(this)));
-  m_endPoint->SetDestroyCallback (MakeCallback (&NscTcpSocketImpl::Destroy, Ptr<NscTcpSocketImpl>(this)));
+  m_endPoint->SetRxCallback (MakeCallback (&NscTcpSocketImpl::ForwardUp, Ptr<NscTcpSocketImpl> (this)));
+  m_endPoint->SetDestroyCallback (MakeCallback (&NscTcpSocketImpl::Destroy, Ptr<NscTcpSocketImpl> (this)));
   m_localAddress = m_endPoint->GetLocalAddress ();
   m_localPort = m_endPoint->GetLocalPort ();
   return 0;
@@ -232,10 +233,10 @@ NscTcpSocketImpl::Bind6 ()
   m_errno = ERROR_AFNOSUPPORT;
   return (-1);
 }
-int 
+int
 NscTcpSocketImpl::Bind (const Address &address)
 {
-  NS_LOG_FUNCTION (this<<address);
+  NS_LOG_FUNCTION (this << address);
   if (!InetSocketAddress::IsMatchingType (address))
     {
       return ERROR_INVAL;
@@ -246,22 +247,22 @@ NscTcpSocketImpl::Bind (const Address &address)
   if (ipv4 == Ipv4Address::GetAny () && port == 0)
     {
       m_endPoint = m_tcp->Allocate ();
-      NS_LOG_LOGIC ("NscTcpSocketImpl "<<this<<" got an endpoint: "<<m_endPoint);
+      NS_LOG_LOGIC ("NscTcpSocketImpl " << this << " got an endpoint: " << m_endPoint);
     }
   else if (ipv4 == Ipv4Address::GetAny () && port != 0)
     {
       m_endPoint = m_tcp->Allocate (GetBoundNetDevice (), port);
-      NS_LOG_LOGIC ("NscTcpSocketImpl "<<this<<" got an endpoint: "<<m_endPoint);
+      NS_LOG_LOGIC ("NscTcpSocketImpl " << this << " got an endpoint: " << m_endPoint);
     }
   else if (ipv4 != Ipv4Address::GetAny () && port == 0)
     {
       m_endPoint = m_tcp->Allocate (ipv4);
-      NS_LOG_LOGIC ("NscTcpSocketImpl "<<this<<" got an endpoint: "<<m_endPoint);
+      NS_LOG_LOGIC ("NscTcpSocketImpl " << this << " got an endpoint: " << m_endPoint);
     }
   else if (ipv4 != Ipv4Address::GetAny () && port != 0)
     {
       m_endPoint = m_tcp->Allocate (GetBoundNetDevice (), ipv4, port);
-      NS_LOG_LOGIC ("NscTcpSocketImpl "<<this<<" got an endpoint: "<<m_endPoint);
+      NS_LOG_LOGIC ("NscTcpSocketImpl " << this << " got an endpoint: " << m_endPoint);
     }
 
   m_localPort = port;
@@ -281,14 +282,14 @@ NscTcpSocketImpl::BindToNetDevice (Ptr<NetDevice> netdevice)
   return;
 }
 
-int 
+int
 NscTcpSocketImpl::ShutdownSend (void)
 {
   NS_LOG_FUNCTION (this);
   m_shutdownSend = true;
   return 0;
 }
-int 
+int
 NscTcpSocketImpl::ShutdownRecv (void)
 {
   NS_LOG_FUNCTION (this);
@@ -425,511 +426,533 @@ void
 NscTcpSocketImpl::NSCWakeup ()
 {
   NS_LOG_FUNCTION (this);
-  switch (m_state) {
-    case SYN_SENT:
-      if (!m_nscTcpSocket->is_connected ())
+  switch (m_state)
+    {
+      case SYN_SENT:
+        if (!m_nscTcpSocket->is_connected ())
+          {
+            break;
+          }
+        m_state = ESTABLISHED;
+        Simulator::ScheduleNow (&NscTcpSocketImpl::ConnectionSucceeded, this);
+      // fall through to schedule read/write events
+      case ESTABLISHED:
+        if (!m_txBuffer.empty ())
+          {
+            Simulator::ScheduleNow (&NscTcpSocketImpl::SendPendingData, this);
+          }
+        else
+          {
+            if (GetTxAvailable ())
+              {
+                NotifySend (GetTxAvailable ());
+              }
+          }
+        Simulator::ScheduleNow (&NscTcpSocketImpl::ReadPendingData, this);
         break;
-      m_state = ESTABLISHED;
-      Simulator::ScheduleNow (&NscTcpSocketImpl::ConnectionSucceeded, this);
-    // fall through to schedule read/write events
-    case ESTABLISHED:
-      if (!m_txBuffer.empty ())
-        {
-          Simulator::ScheduleNow (&NscTcpSocketImpl::SendPendingData, this);
-        }
-      else
-        {
-          if (GetTxAvailable ())
-            {
-              NotifySend (GetTxAvailable ());
-            }
-        }
-      Simulator::ScheduleNow (&NscTcpSocketImpl::ReadPendingData, this);
-      break;
-    case LISTEN:
-      Simulator::ScheduleNow (&NscTcpSocketImpl::Accept, this);
-      break;
-    case CLOSED: break;
-    default:
-      NS_LOG_DEBUG (this << " invalid state: " << m_state);
+      case LISTEN:
+        Simulator::ScheduleNow (&NscTcpSocketImpl::Accept, this);
+        break;
+      case CLOSED:
+        break;
+      default:
+        NS_LOG_DEBUG (this << " invalid state: " << m_state);
     }
 }
 
 Ptr<Packet>
-NscTcpSocketImpl::Recv (uint32_t maxSize, uint32_tNS_LOG_FUNCTION (this)ON_NOARGS ();
-  if (m_deliveryQueue.empty () )
-    {
-      m_errno = ERROR_AGAIN;
-      return 0;
-    }
-  Ptr<Packet> p = m_deliveryQueue.front ();
-  if (p->GetSize () <= maxSize)
-    {
-      m_deliveryQueue.pop ();
-      m_rxAvailable -= p->GetSize ();
-    }
-  else
-    {
-      m_errno = ERROR_AGAIN;
-      p = 0;
-    }
-  return p;
-}
+NscTcpSocketImpl::Recv (uint32_t maxSize, uint32_tNS_LOG_FUNCTION (this) ON_NOARGS ();
+                        if (m_deliveryQueue.empty () )
+                        {
+                          m_errno = ERROR_AGAIN;
+                          return 0;
+                        }
+                        Ptr<Packet> p = m_deliveryQueue.front ();
+                        if (p->GetSize () <= maxSize)
+                        {
+                          m_deliveryQueue.pop ();
+                          m_rxAvailable -= p->GetSize ();
+                        }
+                        else
+                        {
+                          m_errno = ERROR_AGAIN;
+                          p = 0;
+                        }
+                        return p;
+                        }
 
-Ptr<Packet>
-NscTcpSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags,
-                            Address &fromAddress)
-{
-  NS_LOG_FUNCTION (this << maxSize << flags);
-  Ptr<Packet> packet = Recv (maxSize, flags);
-  GetPeerName (fromAddress);
-  return packet;
-}
+                        Ptr<Packet>
+                        NscTcpSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags,
+                                                    Address & fromAddress)
+                        {
+                          NS_LOG_FUNCTION (this << maxSize << flags);
+                          Ptr<Packet> packet = Recv (maxSize, flags);
+                          GetPeerName (fromAddress);
+                          return packet;
+                        }
 
-int
-NscTcpSocketImpl::GetSockName (Address &address) const
-{
-  NS_LOG_FUNCTION (this << address);
-  address = InetSocketAddress (m_localAddress, m_localPort);
-  return 0;
-}
+                        int
+                        NscTcpSocketImpl::GetSockName (Address & address) const
+                        {
+                          NS_LOG_FUNCTION (this << address);
+                          address = InetSocketAddress (m_localAddress, m_localPort);
+                          return 0;
+                        }
 
-int
-NscTcpSocketImpl::GetPeerName (Address &address) const
-{
-  NS_LOG_FUNCTION (this << address);
+                        int
+                        NscTcpSocketImpl::GetPeerName (Address & address) const
+                        {
+                          NS_LOG_FUNCTION (this << address);
 
-  if (!m_endPoint)
-    {
-      m_errno = ERROR_NOTCONN;
-      return -1;
-    }
-  address = InetSocketAddress (m_endPoint->GetPeerAddress (),
-                               m_endPoint->GetPeerPort ());
-  return 0;
-}
+                          if (!m_endPoint)
+                          {
+                            m_errno = ERROR_NOTCONN;
+                            return -1;
+                          }
+                          address = InetSocketAddress (m_endPoint->GetPeerAddress (),
+                                                       m_endPoint->GetPeerPort ());
+                          return 0;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetRxAvailable (void) const
-{
-  NS_LOG_FUNCTION (this);
-  // We separately maintain this state to avoid walking the queue 
-  // every time this might be called
-  return m_rxAvailable;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetRxAvailable (void) const
+                        {
+                          NS_LOG_FUNCTION (this);
+                          // We separately maintain this state to avoid walking the queue
+                          // every time this might be called
+                          return m_rxAvailable;
+                        }
 
-void
-NscTcpSocketImpl::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
-                             Ptr<Ipv4Interface> incomingInterface)
-{
-  NSCWakeup ();
-}
+                        void
+                        NscTcpSocketImpl::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
+                                                     Ptr<Ipv4Interface> incomingInterface)
+                        {
+                          NSCWakeup ();
+                        }
 
-void NscTcpSocketImpl::CompleteFork (void)
-{
-  // The address pairs (m_localAddress, m_localPort, m_remoteAddress, m_remotePort)
-  // are bogus, but this isn't important at the moment, because
-  // address <-> Socket handling is done by NSC internally.
-  // We only need to add the new ns-3 socket to the list of sockets, so
-  // we use plain Allocate() instead of Allocate(m_localAddress, ... )
-  struct sockaddr_in sin;
-  size_t sin_len = sizeof(sin);
+                        void NscTcpSocketImpl::CompleteFork (void)
+                        {
+                          // The address pairs (m_localAddress, m_localPort, m_remoteAddress, m_remotePort)
+                          // are bogus, but this isn't important at the moment, because
+                          // address <-> Socket handling is done by NSC internally.
+                          // We only need to add the new ns-3 socket to the list of sockets, so
+                          // we use plain Allocate() instead of Allocate(m_localAddress, ... )
+                          struct sockaddr_in sin;
+                          size_t sin_len = sizeof(sin);
 
-  if (0 == m_nscTcpSocket->getpeername ((struct sockaddr*) &sin, &sin_len)) {
-      m_remotePort = ntohs (sin.sin_port);
-      m_remoteAddress = Ipv4Address::Deserialize ((const uint8_t*) &sin.sin_addr);
-      m_peerAddress = InetSocketAddress (m_remoteAddress, m_remotePort);
-    }
+                          if (0 == m_nscTcpSocket->getpeername ((struct sockaddr*) &sin, &sin_len))
+                          {
+                            m_remotePort = ntohs (sin.sin_port);
+                            m_remoteAddress = Ipv4Address::Deserialize ((const uint8_t*) &sin.sin_addr);
+                            m_peerAddress = InetSocketAddress (m_remoteAddress, m_remotePort);
+                          }
 
-  m_endPoint = m_tcp->Allocate ();
+                          m_endPoint = m_tcp->Allocate ();
 
-  //the cloned socket with be in listen state, so manually change state
-  NS_ASSERT (m_state == LISTEN);
-  m_state = ESTABLISHED;
+                          //the cloned socket with be in listen state, so manually change state
+                          NS_ASSERT (m_state == LISTEN);
+                          m_state = ESTABLISHED;
 
-  sin_len = sizeof(sin);
+                          sin_len = sizeof(sin);
 
-  if (0 == m_nscTcpSocket->getsockname ((struct sockaddr *) &sin, &sin_len))
-    m_localAddress = Ipv4Address::Deserialize ((const uint8_t*) &sin.sin_addr);
+                          if (0 == m_nscTcpSocket->getsockname ((struct sockaddr *) &sin, &sin_len))
+                          {
+                            m_localAddress = Ipv4Address::Deserialize ((const uint8_t*) &sin.sin_addr);
+                          }
 
-  NS_LOG_LOGIC ("NscTcpSocketImpl " << this << " accepted connection from " 
-                                    << m_remoteAddress << ":" << m_remotePort
-                                    << " to " << m_localAddress << ":" << m_localPort);
-  //equivalent to FinishBind
-  m_endPoint->SetRxCallback (MakeCallback (&NscTcpSocketImpl::ForwardUp, Ptr<NscTcpSocketImpl>(this)));
-  m_endPoint->SetDestroyCallback (MakeCallback (&NscTcpSocketImpl::Destroy, Ptr<NscTcpSocketImpl>(this)));
+                          NS_LOG_LOGIC ("NscTcpSocketImpl " << this << " accepted connection from "
+                                                            << m_remoteAddress << ":" << m_remotePort
+                                                            << " to " << m_localAddress << ":" << m_localPort);
+                          //equivalent to FinishBind
+                          m_endPoint->SetRxCallback (MakeCallback (&NscTcpSocketImpl::ForwardUp, Ptr<NscTcpSocketImpl> (this)));
+                          m_endPoint->SetDestroyCallback (MakeCallback (&NscTcpSocketImpl::Destroy, Ptr<NscTcpSocketImpl> (this)));
 
-  NotifyNewConnectionCreated (this, m_peerAddress);
-}
+                          NotifyNewConnectionCreated (this, m_peerAddress);
+                        }
 
-void NscTcpSocketImpl::ConnectionSucceeded ()
-{ // We would preferred to have scheduled an event directly to
-  // NotifyConnectionSucceeded, but (sigh) these are protected
-  // and we can get the address of it :(
-  struct sockaddr_in sin;
-  size_t sin_len = sizeof(sin);
-  if (0 == m_nscTcpSocket->getsockname ((struct sockaddr *) &sin, &sin_len)) {
-      m_localAddress = Ipv4Address::Deserialize ((const uint8_t*)&sin.sin_addr);
-      m_localPort = ntohs (sin.sin_port);
-    }
+                        void NscTcpSocketImpl::ConnectionSucceeded ()
+                        { // We would preferred to have scheduled an event directly to
+                          // NotifyConnectionSucceeded, but (sigh) these are protected
+                          // and we can get the address of it :(
+                          struct sockaddr_in sin;
+                          size_t sin_len = sizeof(sin);
+                          if (0 == m_nscTcpSocket->getsockname ((struct sockaddr *) &sin, &sin_len))
+                          {
+                            m_localAddress = Ipv4Address::Deserialize ((const uint8_t*)&sin.sin_addr);
+                            m_localPort = ntohs (sin.sin_port);
+                          }
 
-  NS_LOG_LOGIC ("NscTcpSocketImpl " << this << " connected to "
-                                    << m_remoteAddress << ":" << m_remotePort
-                                    << " from " << m_localAddress << ":" << m_localPort);
-  NotifyConnectionSucceeded ();
-}
+                          NS_LOG_LOGIC ("NscTcpSocketImpl " << this << " connected to "
+                                                            << m_remoteAddress << ":" << m_remotePort
+                                                            << " from " << m_localAddress << ":" << m_localPort);
+                          NotifyConnectionSucceeded ();
+                        }
 
 
-bool NscTcpSocketImpl::Accept (void)
-{
-  if (m_state == CLOSED)
-    {  // Happens if application closes listening socket after Accept() was scheduled.
-      return false;
-    }
-  NS_ASSERT (m_state == LISTEN);
+                        bool NscTcpSocketImpl::Accept (void)
+                        {
+                          if (m_state == CLOSED)
+                          { // Happens if application closes listening socket after Accept() was scheduled.
+                            return false;
+                          }
+                          NS_ASSERT (m_state == LISTEN);
 
-  if (!m_nscTcpSocket->is_listening ())
-    {
-      return false;
-    }
-  INetStreamSocket *newsock;
-  int res = m_nscTcpSocket->accept (&newsock);
-  if (res != 0)
-    {
-      return false;
-    }
+                          if (!m_nscTcpSocket->is_listening ())
+                          {
+                            return false;
+                          }
+                          INetStreamSocket *newsock;
+                          int res = m_nscTcpSocket->accept (&newsock);
+                          if (res != 0)
+                          {
+                            return false;
+                          }
 // We could obtain a fromAddress using getpeername, but we've already
 // finished the tcp handshake here, i.e. this is a new connection
 // and not a connection request.
 // if (!NotifyConnectionRequest(fromAddress))
 //   return true;
 
-  // Clone the socket
-  Ptr<NscTcpSocketImpl> newSock = Copy ();
-  newSock->m_nscTcpSocket = newsock;
-  NS_LOG_LOGIC ("Cloned a NscTcpSocketImpl " << newSock);
+                          // Clone the socket
+                          Ptr<NscTcpSocketImpl> newSock = Copy ();
+                          newSock->m_nscTcpSocket = newsock;
+                          NS_LOG_LOGIC ("Cloned a NscTcpSocketImpl " << newSock);
 
-  Simulator::ScheduleNow (&NscTcpSocketImpl::CompleteFork, newSock);
-  return true;
-}
+                          Simulator::ScheduleNow (&NscTcpSocketImpl::CompleteFork, newSock);
+                          return true;
+                        }
 
-bool NscTcpSocketImpl::ReadPendingData (void)
-{
-  if (m_state != ESTABLISHED)
-    {
-      return false;
-    }
-  int len, err;
-  uint8_t buffer[8192];
-  len = sizeof(buffer);
-  m_errno = ERROR_NOTERROR;
-  err = m_nscTcpSocket->read_data (buffer, &len);
-  if (err == 0 && len == 0)
-    {
-      NS_LOG_LOGIC ("ReadPendingData got EOF from socket");
-      m_state = CLOSE_WAIT;
-      return false;
-    }
-  m_errno = GetNativeNs3Errno (err);
-  switch (m_errno)
-    {
-    case ERROR_NOTERROR: break;   // some data was sent
-    case ERROR_AGAIN: return false;
-    default:
-      NS_LOG_WARN ("Error (" << err << ") " <<
-                   "during read_data, ns-3 errno set to" << m_errno);
-      m_state = CLOSED;
-      return false;
-    }
+                        bool NscTcpSocketImpl::ReadPendingData (void)
+                        {
+                          if (m_state != ESTABLISHED)
+                          {
+                            return false;
+                          }
+                          int len, err;
+                          uint8_t buffer[8192];
+                          len = sizeof(buffer);
+                          m_errno = ERROR_NOTERROR;
+                          err = m_nscTcpSocket->read_data (buffer, &len);
+                          if (err == 0 && len == 0)
+                          {
+                            NS_LOG_LOGIC ("ReadPendingData got EOF from socket");
+                            m_state = CLOSE_WAIT;
+                            return false;
+                          }
+                          m_errno = GetNativeNs3Errno (err);
+                          switch (m_errno)
+                          {
+                            case ERROR_NOTERROR:
+                              break; // some data was sent
+                            case ERROR_AGAIN:
+                              return false;
+                            default:
+                              NS_LOG_WARN ("Error (" << err << ") " <<
+                                           "during read_data, ns-3 errno set to" << m_errno);
+                              m_state = CLOSED;
+                              return false;
+                          }
 
-  Ptr<Packet> p =  Create<Packet> (buffer, len);
+                          Ptr<Packet> p =  Create<Packet> (buffer, len);
 
-  m_deliveryQueue.push (p);
-  m_rxAvailable += p->GetSize ();
+                          m_deliveryQueue.push (p);
+                          m_rxAvailable += p->GetSize ();
 
-  NotifyDataRecv ();
-  return true;
-}
+                          NotifyDataRecv ();
+                          return true;
+                        }
 
-bool NscTcpSocketImpl::SendPendingData (void)
-{
-  NS_LOG_FUNCTION (this);
-  NS_LOG_LOGIC ("ENTERING SendPendingData");
+                        bool NscTcpSocketImpl::SendPendingData (void)
+                        {
+                          NS_LOG_FUNCTION (this);
+                          NS_LOG_LOGIC ("ENTERING SendPendingData");
 
-  if (m_txBuffer.empty ())
-    {
-      return false;
-    }
+                          if (m_txBuffer.empty ())
+                          {
+                            return false;
+                          }
 
-  int ret;
-  size_t size, written = 0;
+                          int ret;
+                          size_t size, written = 0;
 
-  do {
-      NS_ASSERT (!m_txBuffer.empty ());
-      Ptr<Packet> &p = m_txBuffer.front ();
-      size = p->GetSize ();
-      NS_ASSERT (size > 0);
+                          do
+                          {
+                            NS_ASSERT (!m_txBuffer.empty ());
+                            Ptr<Packet> &p = m_txBuffer.front ();
+                            size = p->GetSize ();
+                            NS_ASSERT (size > 0);
 
-      m_errno = ERROR_NOTERROR;
+                            m_errno = ERROR_NOTERROR;
 
-      uint8_t *buf = new uint8_t[size];
-      p->CopyData (buf, size);
-      ret = m_nscTcpSocket->send_data ((const char *)buf, size);
-      delete[] buf;
+                            uint8_t *buf = new uint8_t[size];
+                            p->CopyData (buf, size);
+                            ret = m_nscTcpSocket->send_data ((const char *)buf, size);
+                            delete[] buf;
 
-      if (ret <= 0)
-        {
-          break;
-        }
-      written += ret;
+                            if (ret <= 0)
+                            {
+                              break;
+                            }
+                            written += ret;
 
-      NS_ASSERT (m_txBufferSize >= (size_t)ret);
-      m_txBufferSize -= ret;
+                            NS_ASSERT (m_txBufferSize >= (size_t)ret);
+                            m_txBufferSize -= ret;
 
-      if ((size_t)ret < size)
-        {
-          p->RemoveAtStart (ret);
-          break;
-        }
+                            if ((size_t)ret < size)
+                            {
+                              p->RemoveAtStart (ret);
+                              break;
+                            }
 
-      m_txBuffer.pop ();
+                            m_txBuffer.pop ();
 
-      if (m_txBuffer.empty ())
-        {
-          if (m_closeOnEmpty)
-            {
-              m_nscTcpSocket->disconnect ();
-              m_state = CLOSED;
-            }
-          break;
-        }
-    } while ((size_t) ret == size);
+                            if (m_txBuffer.empty ())
+                            {
+                              if (m_closeOnEmpty)
+                              {
+                                m_nscTcpSocket->disconnect ();
+                                m_state = CLOSED;
+                              }
+                              break;
+                            }
+                          }
+                          while ((size_t) ret == size);
 
-  if (written > 0)
-    {
-      NS_LOG_DEBUG ("Notifying data sent, remaining txbuffer size: " << m_txBufferSize);
-      Simulator::ScheduleNow (&NscTcpSocketImpl::NotifyDataSent, this, ret);
-      return true;
-    }
-  else
-    {
-      NS_LOG_DEBUG ("Not notifying data sent, return value " << ret);
-    }
-  return false;
-}
+                          if (written > 0)
+                          {
+                            NS_LOG_DEBUG ("Notifying data sent, remaining txbuffer size: " << m_txBufferSize);
+                            Simulator::ScheduleNow (&NscTcpSocketImpl::NotifyDataSent, this, ret);
+                            return true;
+                          }
+                          else
+                          {
+                            NS_LOG_DEBUG ("Not notifying data sent, return value " << ret);
+                          }
+                          return false;
+                        }
 
-Ptr<NscTcpSocketImpl> NscTcpSocketImpl::Copy ()
-{
-  return CopyObject<NscTcpSocketImpl> (this);
-}
+                        Ptr<NscTcpSocketImpl> NscTcpSocketImpl::Copy ()
+                        {
+                          return CopyObject<NscTcpSocketImpl> (this);
+                        }
 
-void
-NscTcpSocketImpl::SetSndBufSize (uint32_t size)
-{
-  m_sndBufSize = size;
-}
+                        void
+                        NscTcpSocketImpl::SetSndBufSize (uint32_t size)
+                        {
+                          m_sndBufSize = size;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetSndBufSize (void) const
-{
-  return m_sndBufSize;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetSndBufSize (void) const
+                        {
+                          return m_sndBufSize;
+                        }
 
-void
-NscTcpSocketImpl::SetRcvBufSize (uint32_t size)
-{
-  m_rcvBufSize = size;
-}
+                        void
+                        NscTcpSocketImpl::SetRcvBufSize (uint32_t size)
+                        {
+                          m_rcvBufSize = size;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetRcvBufSize (void) const
-{
-  return m_rcvBufSize;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetRcvBufSize (void) const
+                        {
+                          return m_rcvBufSize;
+                        }
 
-void
-NscTcpSocketImpl::SetSegSize (uint32_t size)
-{
-  m_segmentSize = size;
-}
+                        void
+                        NscTcpSocketImpl::SetSegSize (uint32_t size)
+                        {
+                          m_segmentSize = size;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetSegSize (void) const
-{
-  return m_segmentSize;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetSegSize (void) const
+                        {
+                          return m_segmentSize;
+                        }
 
-void
-NscTcpSocketImpl::SetAdvWin (uint32_t window)
-{
-  m_advertisedWindowSize = window;
-}
+                        void
+                        NscTcpSocketImpl::SetAdvWin (uint32_t window)
+                        {
+                          m_advertisedWindowSize = window;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetAdvWin (void) const
-{
-  return m_advertisedWindowSize;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetAdvWin (void) const
+                        {
+                          return m_advertisedWindowSize;
+                        }
 
-void
-NscTcpSocketImpl::SetInitialSSThresh (uint32_t threshold)
-{
-  m_initialSsThresh = threshold;
-}
+                        void
+                        NscTcpSocketImpl::SetInitialSSThresh (uint32_t threshold)
+                        {
+                          m_initialSsThresh = threshold;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetInitialSSThresh (void) const
-{
-  return m_initialSsThresh;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetInitialSSThresh (void) const
+                        {
+                          return m_initialSsThresh;
+                        }
 
-void
-NscTcpSocketImpl::SetInitialCwnd (uint32_t cwnd)
-{
-  m_initialCWnd = cwnd;
-}
+                        void
+                        NscTcpSocketImpl::SetInitialCwnd (uint32_t cwnd)
+                        {
+                          m_initialCWnd = cwnd;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetInitialCwnd (void) const
-{
-  return m_initialCWnd;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetInitialCwnd (void) const
+                        {
+                          return m_initialCWnd;
+                        }
 
-void 
-NscTcpSocketImpl::SetConnTimeout (Time timeout)
-{
-  m_cnTimeout = timeout;
-}
+                        void
+                        NscTcpSocketImpl::SetConnTimeout (Time timeout)
+                        {
+                          m_cnTimeout = timeout;
+                        }
 
-Time
-NscTcpSocketImpl::GetConnTimeout (void) const
-{
-  return m_cnTimeout;
-}
+                        Time
+                        NscTcpSocketImpl::GetConnTimeout (void) const
+                        {
+                          return m_cnTimeout;
+                        }
 
-void 
-NscTcpSocketImpl::SetSynRetries (uint32_t count)
-{
-  m_synRetries = count;
-}
+                        void
+                        NscTcpSocketImpl::SetSynRetries (uint32_t count)
+                        {
+                          m_synRetries = count;
+                        }
 
-uint32_t 
-NscTcpSocketImpl::GetSynRetries (void) const
-{
-  return m_synRetries;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetSynRetries (void) const
+                        {
+                          return m_synRetries;
+                        }
 
-void 
-NscTcpSocketImpl::SetDelAckTimeout (Time timeout)
-{
-  m_delAckTimeout = timeout;
-}
+                        void
+                        NscTcpSocketImpl::SetDelAckTimeout (Time timeout)
+                        {
+                          m_delAckTimeout = timeout;
+                        }
 
-void
-NscTcpSocketImpl::SetDataRetries (uint32_t retries)
-{
-  NS_LOG_FUNCTION (this << retries);
-  m_dataRetries = retries;
-}
+                        void
+                        NscTcpSocketImpl::SetDataRetries (uint32_t retries)
+                        {
+                          NS_LOG_FUNCTION (this << retries);
+                          m_dataRetries = retries;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetDataRetries (void) const
-{
-  NS_LOG_FUNCTION (this);
-  return m_dataRetries;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetDataRetries (void) const
+                        {
+                          NS_LOG_FUNCTION (this);
+                          return m_dataRetries;
+                        }
 
-Time
-NscTcpSocketImpl::GetDelAckTimeout (void) const
-{
-  return m_delAckTimeout;
-}
+                        Time
+                        NscTcpSocketImpl::GetDelAckTimeout (void) const
+                        {
+                          return m_delAckTimeout;
+                        }
 
-void
-NscTcpSocketImpl::SetDelAckMaxCount (uint32_t count)
-{
-  m_delAckMaxCount = count;
-}
+                        void
+                        NscTcpSocketImpl::SetDelAckMaxCount (uint32_t count)
+                        {
+                          m_delAckMaxCount = count;
+                        }
 
-uint32_t
-NscTcpSocketImpl::GetDelAckMaxCount (void) const
-{
-  return m_delAckMaxCount;
-}
+                        uint32_t
+                        NscTcpSocketImpl::GetDelAckMaxCount (void) const
+                        {
+                          return m_delAckMaxCount;
+                        }
 
-void
-NscTcpSocketImpl::SetTcpNoDelay (bool noDelay)
-{
-  m_noDelay = noDelay;
-}
+                        void
+                        NscTcpSocketImpl::SetTcpNoDelay (bool noDelay)
+                        {
+                          m_noDelay = noDelay;
+                        }
 
-bool
-NscTcpSocketImpl::GetTcpNoDelay (void) const
-{
-  return m_noDelay;
-}
+                        bool
+                        NscTcpSocketImpl::GetTcpNoDelay (void) const
+                        {
+                          return m_noDelay;
+                        }
 
-void 
-NscTcpSocketImpl::SetPersistTimeout (Time timeout)
-{
-  m_persistTimeout = timeout;
-}
+                        void
+                        NscTcpSocketImpl::SetPersistTimeout (Time timeout)
+                        {
+                          m_persistTimeout = timeout;
+                        }
 
-Time
-NscTcpSocketImpl::GetPersistTimeout (void) const
-{
-  return m_persistTimeout;
-}
+                        Time
+                        NscTcpSocketImpl::GetPersistTimeout (void) const
+                        {
+                          return m_persistTimeout;
+                        }
 
-enum Socket::SocketErrno
-NscTcpSocketImpl::GetNativeNs3Errno (int error) const
-{
-  enum nsc_errno err;
+                        enum Socket::SocketErrno
+                        NscTcpSocketImpl::GetNativeNs3Errno (int error) const
+                        {
+                          enum nsc_errno err;
 
-  if (error >= 0)
-    {
-      return ERROR_NOTERROR;
-    }
-  err = (enum nsc_errno) error;
-  switch (err)
-    {
-    case NSC_EADDRINUSE:   // fallthrough
-    case NSC_EADDRNOTAVAIL: return ERROR_AFNOSUPPORT;
-    case NSC_EINPROGRESS:   // Although nsc sockets are nonblocking, we pretend they're not.
-    case NSC_EAGAIN: return ERROR_AGAIN;
-    case NSC_EISCONN:   // fallthrough
-    case NSC_EALREADY: return ERROR_ISCONN;
-    case NSC_ECONNREFUSED: return ERROR_NOROUTETOHOST;   /// \todo better mapping?
-    case NSC_ECONNRESET:   // for no, all of these fall through
-    case NSC_EHOSTDOWN:
-    case NSC_ENETUNREACH:
-    case NSC_EHOSTUNREACH: return ERROR_NOROUTETOHOST;
-    case NSC_EMSGSIZE: return ERROR_MSGSIZE;
-    case NSC_ENOTCONN: return ERROR_NOTCONN;
-    case NSC_ESHUTDOWN: return ERROR_SHUTDOWN;
-    case NSC_ETIMEDOUT: return ERROR_NOTCONN;   /// \todo this mapping isn't correct
-    case NSC_ENOTDIR:   // used by eg. sysctl(2). Shouldn't happen normally,
-    // but is triggered by e.g. show_config().
-    case NSC_EUNKNOWN: return ERROR_INVAL;   // Catches stacks that 'return -1' without real mapping
-    }
-  NS_ASSERT_MSG (0, "Unknown NSC error");
-  return ERROR_INVAL;
-}
+                          if (error >= 0)
+                          {
+                            return ERROR_NOTERROR;
+                          }
+                          err = (enum nsc_errno) error;
+                          switch (err)
+                          {
+                            case NSC_EADDRINUSE: // fallthrough
+                            case NSC_EADDRNOTAVAIL:
+                              return ERROR_AFNOSUPPORT;
+                            case NSC_EINPROGRESS: // Although nsc sockets are nonblocking, we pretend they're not.
+                            case NSC_EAGAIN:
+                              return ERROR_AGAIN;
+                            case NSC_EISCONN: // fallthrough
+                            case NSC_EALREADY:
+                              return ERROR_ISCONN;
+                            case NSC_ECONNREFUSED:
+                              return ERROR_NOROUTETOHOST; /// \todo better mapping?
+                            case NSC_ECONNRESET: // for no, all of these fall through
+                            case NSC_EHOSTDOWN:
+                            case NSC_ENETUNREACH:
+                            case NSC_EHOSTUNREACH:
+                              return ERROR_NOROUTETOHOST;
+                            case NSC_EMSGSIZE:
+                              return ERROR_MSGSIZE;
+                            case NSC_ENOTCONN:
+                              return ERROR_NOTCONN;
+                            case NSC_ESHUTDOWN:
+                              return ERROR_SHUTDOWN;
+                            case NSC_ETIMEDOUT:
+                              return ERROR_NOTCONN; /// \todo this mapping isn't correct
+                            case NSC_ENOTDIR: // used by eg. sysctl(2). Shouldn't happen normally,
+                            // but is triggered by e.g. show_config().
+                            case NSC_EUNKNOWN:
+                              return ERROR_INVAL; // Catches stacks that 'return -1' without real mapping
+                          }
+                          NS_ASSERT_MSG (0, "Unknown NSC error");
+                          return ERROR_INVAL;
+                        }
 
-bool
-NscTcpSocketImpl::SetAllowBroadcast (bool allowBroadcast)
-{
-  if (allowBroadcast)
-    {
-      return false;
-    }
-  return true;
-}
+                        bool
+                        NscTcpSocketImpl::SetAllowBroadcast (bool allowBroadcast)
+                        {
+                          if (allowBroadcast)
+                          {
+                            return false;
+                          }
+                          return true;
+                        }
 
-bool
-NscTcpSocketImpl::GetAllowBroadcast () const
-{
-  return false;
-}
+                        bool
+                        NscTcpSocketImpl::GetAllowBroadcast () const
+                        {
+                          return false;
+                        }
 
-} // namespace ns3
+                        } // namespace ns3

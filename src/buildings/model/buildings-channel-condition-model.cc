@@ -44,12 +44,10 @@ BuildingsChannelConditionModel::GetTypeId (void)
 
 BuildingsChannelConditionModel::BuildingsChannelConditionModel ()
   : ChannelConditionModel ()
-{
-}
+{}
 
 BuildingsChannelConditionModel::~BuildingsChannelConditionModel ()
-{
-}
+{}
 
 Ptr<ChannelCondition>
 BuildingsChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,

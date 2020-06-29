@@ -64,10 +64,11 @@ struct RoutingTableEntry
   uint32_t distance; //!< Distance in hops to the destination.
 
   RoutingTableEntry () : // default values
-    destAddr (), nextAddr (),
-    interface (0), distance (0)
-  {
-  }
+                         destAddr (),
+                         nextAddr (),
+                         interface (0),
+                         distance (0)
+  {}
 };
 
 class RoutingProtocol;
@@ -130,14 +131,14 @@ public:
    * \param [in] header
    * \param [in] messages
    */
-  typedef void (* PacketTxRxTracedCallback)(const PacketHeader & header, const MessageList & messages);
+  typedef void (*PacketTxRxTracedCallback)(const PacketHeader & header, const MessageList & messages);
 
   /**
    * TracedCallback signature for routing table computation.
    *
    * \param [in] size Final routing table size.
    */
-  typedef void (* TableChangeTracedCallback) (uint32_t size);
+  typedef void (*TableChangeTracedCallback)(uint32_t size);
 
 private:
   std::set<uint32_t> m_interfaceExclusions; //!< Set of interfaces excluded by OSLR.
@@ -199,6 +200,7 @@ public:
 
 protected:
   virtual void DoInitialize (void);
+
 private:
   std::map<Ipv4Address, RoutingTableEntry> m_table; //!< Data structure for the routing table.
 

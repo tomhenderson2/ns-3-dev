@@ -192,21 +192,21 @@ IdealWifiManager::GetSnrThreshold (WifiTxVector txVector)
 {
   NS_LOG_FUNCTION (this << txVector);
   auto it = std::find_if (m_thresholds.begin (), m_thresholds.end (),
-      [&txVector] (const std::pair<double, WifiTxVector>& p) -> bool {
-          return ((txVector.GetMode () == p.second.GetMode ()) && (txVector.GetNss () == p.second.GetNss ()) && (txVector.GetChannelWidth () == p.second.GetChannelWidth ()));
-      }
-  );
+                          [&txVector] (const std::pair<double, WifiTxVector>&p)->bool {
+                            return ((txVector.GetMode () == p.second.GetMode ()) && (txVector.GetNss () == p.second.GetNss ()) && (txVector.GetChannelWidth () == p.second.GetChannelWidth ()));
+                          }
+                          );
   if (it == m_thresholds.end ())
     {
       //This means capabilities have changed in runtime, hence rebuild SNR thresholds
       BuildSnrThresholds ();
       it = std::find_if (m_thresholds.begin (), m_thresholds.end (),
-          [&txVector] (const std::pair<double, WifiTxVector>& p) -> bool {
-              return ((txVector.GetMode () == p.second.GetMode ()) && (txVector.GetNss () == p.second.GetNss ()) && (txVector.GetChannelWidth () == p.second.GetChannelWidth ()));
-          }
-      );
+                         [&txVector] (const std::pair<double, WifiTxVector>&p)->bool {
+                           return ((txVector.GetMode () == p.second.GetMode ()) && (txVector.GetNss () == p.second.GetNss ()) && (txVector.GetChannelWidth () == p.second.GetChannelWidth ()));
+                         }
+                         );
       NS_ASSERT_MSG (it != m_thresholds.end (), "SNR threshold not found");
-  }
+    }
   return it->first;
 }
 

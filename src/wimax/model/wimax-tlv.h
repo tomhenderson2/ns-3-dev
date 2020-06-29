@@ -36,7 +36,7 @@ namespace ns3 {
 
 /**
  * \ingroup wimax
- * The value field of a tlv can take different values (uint8_t, uint16, 
+ * The value field of a tlv can take different values (uint8_t, uint16,
  * vector, ...). This class is a virtual interface
  * from which all the types of tlv values should derive
  */
@@ -44,8 +44,7 @@ class TlvValue
 {
 public:
   virtual ~TlvValue ()
-  {
-  }
+  {}
   /**
    * Get serialized size in bytes
    * \returns the serialized size
@@ -60,7 +59,7 @@ public:
    * Deserialize from a buffer
    * \param start the iterator
    * \param valueLen the maximum length of the value
-   * \returns the  
+   * \returns the
    */
   virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen ) = 0;
   /**
@@ -68,6 +67,7 @@ public:
    * \returns the TLV value
    */
   virtual TlvValue * Copy (void) const = 0;
+
 private:
 };
 
@@ -130,7 +130,7 @@ public:
    */
   uint64_t GetLength (void) const;
   /**
-   * Peek value 
+   * Peek value
    * \returns the TLV value
    */
   TlvValue* PeekValue (void);
@@ -165,7 +165,7 @@ private:
 // ==============================================================================
 /**
  * \ingroup wimax
- * \brief U8TlvValue class 
+ * \brief U8TlvValue class
  */
 class U8TlvValue : public TlvValue
 {
@@ -193,10 +193,11 @@ public:
    */
   uint8_t GetValue (void) const;
   /**
-   * Copy 
+   * Copy
    * \returns a U8 TLV value
    */
   U8TlvValue * Copy (void) const;
+
 private:
   uint8_t  m_value; ///< value
 };
@@ -204,7 +205,7 @@ private:
 // ==============================================================================
 /**
  * \ingroup wimax
- * \brief U16TlvValue class 
+ * \brief U16TlvValue class
  */
 class U16TlvValue : public TlvValue
 {
@@ -227,15 +228,16 @@ public:
    */
   uint32_t Deserialize (Buffer::Iterator start);
   /**
-   * Get value 
+   * Get value
    * \returns the value
    */
   uint16_t GetValue (void) const;
   /**
-   * Copy 
+   * Copy
    * \returns the U16 TLV value
    */
   virtual U16TlvValue * Copy (void) const;
+
 private:
   uint16_t  m_value; ///< value
 };
@@ -243,7 +245,7 @@ private:
 // ==============================================================================
 /**
  * \ingroup wimax
- * \brief U32TlvValue class 
+ * \brief U32TlvValue class
  */
 class U32TlvValue : public TlvValue
 {
@@ -276,6 +278,7 @@ public:
    * \returns the U32 TLV Value
    */
   virtual U32TlvValue * Copy (void) const;
+
 private:
   uint32_t  m_value; ///< value
 };
@@ -312,10 +315,11 @@ public:
    */
   void Add (const Tlv & val);
   /**
-   * Copy 
+   * Copy
    * \returns the vector TLV value
    */
   virtual VectorTlvValue * Copy (void) const = 0;
+
 private:
   std::vector<Tlv*>  * m_tlvList; ///< tlv list
 };
@@ -323,7 +327,7 @@ private:
 // ==============================================================================
 /**
  * \ingroup wimax
- * \brief SfVectorTlvValue class 
+ * \brief SfVectorTlvValue class
  */
 class SfVectorTlvValue : public VectorTlvValue
 {
@@ -385,6 +389,7 @@ public:
   CsParamVectorTlvValue ();
   virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
   virtual CsParamVectorTlvValue * Copy (void) const;
+
 private:
 };
 
@@ -412,6 +417,7 @@ public:
   ClassificationRuleVectorTlvValue ();
   virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
   virtual ClassificationRuleVectorTlvValue * Copy (void) const;
+
 private:
 };
 
@@ -456,6 +462,7 @@ public:
    * \returns the TOS TLV value
    */
   virtual TosTlvValue * Copy () const;
+
 private:
   uint8_t m_low; ///< low
   uint8_t m_high; ///< high
@@ -465,7 +472,7 @@ private:
 // ==============================================================================
 /**
  * \ingroup wimax
- * \brief PortRangeTlvValue class 
+ * \brief PortRangeTlvValue class
  */
 class PortRangeTlvValue : public TlvValue
 {
@@ -504,6 +511,7 @@ public:
    * \returns the port range tlv value
    */
   virtual PortRangeTlvValue * Copy (void) const;
+
 private:
   std::vector<struct PortRange> * m_portRange; ///< port range
 };
@@ -543,6 +551,7 @@ public:
    * \returns the protocol tlv value
    */
   virtual ProtocolTlvValue * Copy (void) const;
+
 private:
   std::vector<uint8_t> * m_protocol; ///< protocol
 };
@@ -586,8 +595,9 @@ public:
    */
   Iterator End () const;
   virtual Ipv4AddressTlvValue * Copy () const;
+
 private:
-  std::vector<struct ipv4Addr> * m_ipv4Addr; ///< ipv4 addr 
+  std::vector<struct ipv4Addr> * m_ipv4Addr; ///< ipv4 addr
 };
 
 }

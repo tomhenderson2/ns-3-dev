@@ -109,7 +109,7 @@ uint32_t
 SeqTsEchoHeader::GetSerializedSize (void) const
 {
   NS_LOG_FUNCTION (this);
-  return 4+8+8;
+  return 4 + 8 + 8;
 }
 
 void

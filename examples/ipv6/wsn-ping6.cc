@@ -26,7 +26,7 @@
 //        WSN (802.15.4)
 //
 // - ICMPv6 echo request flows from n0 to n1 and back with ICMPv6 echo reply
-// - DropTail queues 
+// - DropTail queues
 // - Tracing of queues and packet receptions to file "wsn-ping6.tr"
 //
 // This example is based on the "ping6.cc" example.
@@ -86,11 +86,11 @@ int main (int argc, char **argv)
   LrWpanHelper lrWpanHelper;
   // Add and install the LrWpanNetDevice for each node
   // lrWpanHelper.EnableLogComponents();
-  NetDeviceContainer devContainer = lrWpanHelper.Install(nodes);
+  NetDeviceContainer devContainer = lrWpanHelper.Install (nodes);
   lrWpanHelper.AssociateToPan (devContainer, 10);
 
-  std::cout << "Created " << devContainer.GetN() << " devices" << std::endl;
-  std::cout << "There are " << nodes.GetN() << " nodes" << std::endl;
+  std::cout << "Created " << devContainer.GetN () << " devices" << std::endl;
+  std::cout << "There are " << nodes.GetN () << " nodes" << std::endl;
 
   /* Install IPv4/IPv6 stack */
   NS_LOG_INFO ("Install Internet stack.");

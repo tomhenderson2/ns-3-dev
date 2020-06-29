@@ -132,7 +132,7 @@ double MultModM (double a, double s, double c, double m)
     {
       return v += m;
     }
-  else 
+  else
     {
       return v;
     }
@@ -209,7 +209,7 @@ void MatMatModM (const Matrix A, const Matrix B,
 
 //-------------------------------------------------------------------------
 /**
- * Compute the matrix B = (A^(2^e) Mod m);  works also if A = B. 
+ * Compute the matrix B = (A^(2^e) Mod m);  works also if A = B.
  *
  * \param [in] src Matrix input argument \c A.
  * \param [out] dst Matrix output \c B.
@@ -313,12 +313,12 @@ struct Precalculated PowerOfTwoConstants (void)
 void PowerOfTwoMatrix (int n, Matrix a1p, Matrix a2p)
 {
   static struct Precalculated constants = PowerOfTwoConstants ();
-  for (int i = 0; i < 3; i ++)
+  for (int i = 0; i < 3; i++)
     {
       for (int j = 0; j < 3; j++)
         {
-          a1p[i][j] = constants.a1[n-1][i][j];
-          a2p[i][j] = constants.a2[n-1][i][j];
+          a1p[i][j] = constants.a1[n - 1][i][j];
+          a2p[i][j] = constants.a2[n - 1][i][j];
         }
     }
 }

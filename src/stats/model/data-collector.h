@@ -44,19 +44,20 @@ typedef std::list<std::pair<std::string, std::string> > MetadataList;
 /**
  * \ingroup dataoutput
  * \class DataCollector
- * \brief Collects data 
+ * \brief Collects data
  */
-class DataCollector : public Object {
+class DataCollector : public Object
+{
 public:
-  DataCollector();
-  virtual ~DataCollector();
+  DataCollector ();
+  virtual ~DataCollector ();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
-  
+
   /**
    * Provide specific parameters to the DataCollector
    * \param experiment Label for the experiment
@@ -75,27 +76,42 @@ public:
    * Return the experiment label
    * \return Experiment label
    */
-  std::string GetExperimentLabel () const { return m_experimentLabel; }
+  std::string GetExperimentLabel () const
+  {
+    return m_experimentLabel;
+  }
   /**
    * Return the strategy label
    * \return Strategy label
    */
-  std::string GetStrategyLabel () const { return m_strategyLabel; }
+  std::string GetStrategyLabel () const
+  {
+    return m_strategyLabel;
+  }
   /**
    * Return the input label
    * \return Input label
    */
-  std::string GetInputLabel () const { return m_inputLabel; }
+  std::string GetInputLabel () const
+  {
+    return m_inputLabel;
+  }
   /**
    * Return the runID label
    * \return Run label
    */
-  std::string GetRunLabel () const { return m_runLabel; }
+  std::string GetRunLabel () const
+  {
+    return m_runLabel;
+  }
   /**
    * Return the description label
    * \return Description label
    */
-  std::string GetDescription () const { return m_description; }
+  std::string GetDescription () const
+  {
+    return m_description;
+  }
 
   /**
    * Add the key and the value as a pair of strings to the metadata list

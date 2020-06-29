@@ -2445,7 +2445,7 @@ private:
  * point is selected.  In either case the interpolating mode will *not*
  * interpolate (since there is no value beyond `r` to work with), but
  * simply return the extremal CDF value, as in sampling.
- * 
+ *
  * Here is an example of how to use this class:
  *
  *    // Create the RNG with a non-uniform distribution between 0 and 10.
@@ -2538,7 +2538,7 @@ public:
    * \return The floating point next value in the empirical distribution
    * using linear interpolation.
    */
-    virtual double Interpolate (void);
+  virtual double Interpolate (void);
 
   /**
    * \brief Switch the mode between sampling the CDF and interpolating.
@@ -2580,19 +2580,19 @@ private:
    * It is a fatal error to fail validation.
    */
   void Validate (void);
-   /**
-   * \brief Do the initial rng draw and check against the extrema.
-   *
-   * If the extrema apply, \c value will have the extremal value
-   * and the return will be \c true.
-   *
-   * If the extrema do not apply \c value will have the URNG value
-   * and the return will be \c false.
-   *
-   * \param [out] value The extremal value, or the URNG.
-   * \returns \c true if \p value is the extremal result,
-   *          or \c false if \p value is the URNG value.
-   */
+  /**
+  * \brief Do the initial rng draw and check against the extrema.
+  *
+  * If the extrema apply, \c value will have the extremal value
+  * and the return will be \c true.
+  *
+  * If the extrema do not apply \c value will have the URNG value
+  * and the return will be \c false.
+  *
+  * \param [out] value The extremal value, or the URNG.
+  * \returns \c true if \p value is the extremal result,
+  *          or \c false if \p value is the URNG value.
+  */
   bool PreSample (double & value);
   /**
    * \brief Sample the CDF as a histogram (without interpolation).

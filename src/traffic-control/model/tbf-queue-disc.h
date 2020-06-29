@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2017 Kungliga Tekniska Högskolan
+ * Copyright (c) 2017 Kungliga Tekniska Hgskolan
  *               2017 Universita' degli Studi di Napoli Federico II
  *
  * This program is free software; you can redistribute it and/or modify

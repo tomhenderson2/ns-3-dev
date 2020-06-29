@@ -53,14 +53,14 @@ class RocketfuelTopologyReaderTest : public TestCase
 {
 public:
   RocketfuelTopologyReaderTest ();
+
 private:
   virtual void DoRun (void);
 };
 
 RocketfuelTopologyReaderTest::RocketfuelTopologyReaderTest ()
   : TestCase ("RocketfuelTopologyReaderTest")
-{
-}
+{}
 
 
 void
@@ -98,6 +98,7 @@ class RocketfuelTopologyReaderTestSuite : public TestSuite
 {
 public:
   RocketfuelTopologyReaderTestSuite ();
+
 private:
 };
 

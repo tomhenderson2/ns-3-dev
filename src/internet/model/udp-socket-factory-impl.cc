@@ -26,8 +26,7 @@ namespace ns3 {
 
 UdpSocketFactoryImpl::UdpSocketFactoryImpl ()
   : m_udp (0)
-{
-}
+{}
 UdpSocketFactoryImpl::~UdpSocketFactoryImpl ()
 {
   NS_ASSERT (m_udp == 0);
@@ -45,7 +44,7 @@ UdpSocketFactoryImpl::CreateSocket (void)
   return m_udp->CreateSocket ();
 }
 
-void 
+void
 UdpSocketFactoryImpl::DoDispose (void)
 {
   m_udp = 0;

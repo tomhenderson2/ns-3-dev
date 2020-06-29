@@ -64,13 +64,13 @@ ThreeGppSpectrumPropagationLossModel::GetTypeId (void)
     .SetParent<SpectrumPropagationLossModel> ()
     .SetGroupName ("Spectrum")
     .AddConstructor<ThreeGppSpectrumPropagationLossModel> ()
-    .AddAttribute("ChannelModel", 
-                  "The channel model. It needs to implement the MatrixBasedChannelModel interface",
-                  StringValue("ns3::ThreeGppChannelModel"),
-                  MakePointerAccessor (&ThreeGppSpectrumPropagationLossModel::SetChannelModel,
-                                       &ThreeGppSpectrumPropagationLossModel::GetChannelModel),
-      MakePointerChecker<MatrixBasedChannelModel> ())
-    ;
+    .AddAttribute ("ChannelModel",
+                   "The channel model. It needs to implement the MatrixBasedChannelModel interface",
+                   StringValue ("ns3::ThreeGppChannelModel"),
+                   MakePointerAccessor (&ThreeGppSpectrumPropagationLossModel::SetChannelModel,
+                                        &ThreeGppSpectrumPropagationLossModel::GetChannelModel),
+                   MakePointerChecker<MatrixBasedChannelModel> ())
+  ;
   return tid;
 }
 
@@ -171,9 +171,9 @@ ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> tx
       double temp_doppler = 2 * M_PI * ((sin (params->m_angle[MatrixBasedChannelModel::ZOA_INDEX][cIndex] * M_PI / 180) * cos (params->m_angle[MatrixBasedChannelModel::AOA_INDEX][cIndex] * M_PI / 180) * uSpeed.x
                                          + sin (params->m_angle[MatrixBasedChannelModel::ZOA_INDEX][cIndex] * M_PI / 180) * sin (params->m_angle[MatrixBasedChannelModel::AOA_INDEX][cIndex] * M_PI / 180) * uSpeed.y
                                          + cos (params->m_angle[MatrixBasedChannelModel::ZOA_INDEX][cIndex] * M_PI / 180) * uSpeed.z)
-                                         + (sin (params->m_angle[MatrixBasedChannelModel::ZOD_INDEX][cIndex] * M_PI / 180) * cos (params->m_angle[MatrixBasedChannelModel::AOD_INDEX][cIndex] * M_PI / 180) * sSpeed.x
-                                         + sin (params->m_angle[MatrixBasedChannelModel::ZOD_INDEX][cIndex] * M_PI / 180) * sin (params->m_angle[MatrixBasedChannelModel::AOD_INDEX][cIndex] * M_PI / 180) * sSpeed.y
-                                         + cos (params->m_angle[MatrixBasedChannelModel::ZOD_INDEX][cIndex] * M_PI / 180) * sSpeed.z))
+                                        + (sin (params->m_angle[MatrixBasedChannelModel::ZOD_INDEX][cIndex] * M_PI / 180) * cos (params->m_angle[MatrixBasedChannelModel::AOD_INDEX][cIndex] * M_PI / 180) * sSpeed.x
+                                           + sin (params->m_angle[MatrixBasedChannelModel::ZOD_INDEX][cIndex] * M_PI / 180) * sin (params->m_angle[MatrixBasedChannelModel::AOD_INDEX][cIndex] * M_PI / 180) * sSpeed.y
+                                           + cos (params->m_angle[MatrixBasedChannelModel::ZOD_INDEX][cIndex] * M_PI / 180) * sSpeed.z))
         * slotTime * GetFrequency () / 3e8;
       doppler.push_back (exp (std::complex<double> (0, temp_doppler)));
     }
@@ -181,7 +181,7 @@ ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> tx
   // apply the doppler term and the propagation delay to the long term component
   // to obtain the beamforming gain
   auto vit = tempPsd->ValuesBegin (); // psd iterator
-  auto sbit = tempPsd->ConstBandsBegin(); // band iterator
+  auto sbit = tempPsd->ConstBandsBegin (); // band iterator
   while (vit != tempPsd->ValuesEnd ())
     {
       std::complex<double> subsbandGain (0.0,0.0);
@@ -213,15 +213,15 @@ ThreeGppSpectrumPropagationLossModel::GetLongTerm (uint32_t aId, uint32_t bId,
   // b as the u-node or viceversa
   ThreeGppAntennaArrayModel::ComplexVector sW, uW;
   if (!channelMatrix->IsReverse (aId, bId))
-  {
-    sW = aW;
-    uW = bW;
-  }
+    {
+      sW = aW;
+      uW = bW;
+    }
   else
-  {
-    sW = bW;
-    uW = aW;
-  }
+    {
+      sW = bW;
+      uW = aW;
+    }
 
   // compute the long term key, the key is unique for each tx-rx pair
   uint32_t x1 = std::min (aId, bId);
@@ -233,23 +233,23 @@ ThreeGppSpectrumPropagationLossModel::GetLongTerm (uint32_t aId, uint32_t bId,
 
   // look for the long term in the map and check if it is valid
   if (m_longTermMap.find (longTermId) != m_longTermMap.end ())
-  {
-    NS_LOG_DEBUG ("found the long term component in the map");
-    longTerm = m_longTermMap[longTermId]->m_longTerm;
+    {
+      NS_LOG_DEBUG ("found the long term component in the map");
+      longTerm = m_longTermMap[longTermId]->m_longTerm;
 
-    // check if the channel matrix has been updated
-    // or the s beam has been changed
-    // or the u beam has been changed
-    update = (m_longTermMap[longTermId]->m_channel->m_generatedTime != channelMatrix->m_generatedTime
-              || m_longTermMap[longTermId]->m_sW != sW
-              || m_longTermMap[longTermId]->m_uW != uW);
+      // check if the channel matrix has been updated
+      // or the s beam has been changed
+      // or the u beam has been changed
+      update = (m_longTermMap[longTermId]->m_channel->m_generatedTime != channelMatrix->m_generatedTime
+                || m_longTermMap[longTermId]->m_sW != sW
+                || m_longTermMap[longTermId]->m_uW != uW);
 
-  }
+    }
   else
-  {
-    NS_LOG_DEBUG ("long term component NOT found");
-    notFound = true;
-  }
+    {
+      NS_LOG_DEBUG ("long term component NOT found");
+      notFound = true;
+    }
 
   if (update || notFound)
     {

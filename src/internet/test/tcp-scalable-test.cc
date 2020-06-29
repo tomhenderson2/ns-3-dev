@@ -72,8 +72,7 @@ TcpScalableIncrementTest::TcpScalableIncrementTest (uint32_t cWnd,
     m_cWnd (cWnd),
     m_segmentSize (segmentSize),
     m_segmentsAcked (segmentsAcked)
-{
-}
+{}
 
 void
 TcpScalableIncrementTest::DoRun ()
@@ -135,8 +134,7 @@ TcpScalableDecrementTest::TcpScalableDecrementTest (uint32_t cWnd,
   : TestCase (name),
     m_cWnd (cWnd),
     m_segmentSize (segmentSize)
-{
-}
+{}
 
 void
 TcpScalableDecrementTest::DoRun ()

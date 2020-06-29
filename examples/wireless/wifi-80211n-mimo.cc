@@ -13,7 +13,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
+ * Author: Sbastien Deronne <sebastien.deronne@gmail.com>
  */
 
 // This example is used to validate 802.11n MIMO.
@@ -162,11 +162,11 @@ int main (int argc, char *argv[])
           StringValue ctrlRate;
           if (frequency == 2.4)
             {
-                ctrlRate = StringValue ("ErpOfdmRate24Mbps");
+              ctrlRate = StringValue ("ErpOfdmRate24Mbps");
             }
           else
             {
-                ctrlRate = StringValue ("OfdmRate24Mbps");
+              ctrlRate = StringValue ("OfdmRate24Mbps");
             }
           wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
                                         "DataMode", StringValue (modes[i]),

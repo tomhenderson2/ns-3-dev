@@ -40,12 +40,10 @@ UanNetDevice::UanNetDevice ()
   : NetDevice (),
     m_mtu (64000),
     m_cleared (false)
-{
-}
+{}
 
 UanNetDevice::~UanNetDevice ()
-{
-}
+{}
 
 void
 UanNetDevice::Clear ()
@@ -408,7 +406,7 @@ UanNetDevice::SetAddress (Address address)
 }
 
 void
-UanNetDevice::SetSleepMode (bool sleep)
+UanNetDevice::SetSleepMode (bool sleep )
 {
   m_phy->SetSleepMode (sleep);
 }

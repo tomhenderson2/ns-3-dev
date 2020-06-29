@@ -113,7 +113,7 @@ PfifoFastQueueDisc::DoDequeue (void)
           return item;
         }
     }
-  
+
   NS_LOG_LOGIC ("Queue empty");
   return item;
 }
@@ -172,9 +172,9 @@ PfifoFastQueueDisc::CheckConfig (void)
       return false;
     }
 
-  if (GetInternalQueue (0)-> GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS ||
-      GetInternalQueue (1)-> GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS ||
-      GetInternalQueue (2)-> GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS)
+  if (GetInternalQueue (0)->GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS
+      || GetInternalQueue (1)->GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS
+      || GetInternalQueue (2)->GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS)
     {
       NS_LOG_ERROR ("PfifoFastQueueDisc needs 3 internal queues operating in packet mode");
       return false;

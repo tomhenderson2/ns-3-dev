@@ -23,11 +23,10 @@
 
 namespace ns3 {
 
-Ipv4ListRoutingHelper::Ipv4ListRoutingHelper()
-{
-}
+Ipv4ListRoutingHelper::Ipv4ListRoutingHelper ()
+{}
 
-Ipv4ListRoutingHelper::~Ipv4ListRoutingHelper()
+Ipv4ListRoutingHelper::~Ipv4ListRoutingHelper ()
 {
   for (std::list<std::pair<const Ipv4RoutingHelper *, int16_t> >::iterator i = m_list.begin ();
        i != m_list.end (); ++i)
@@ -45,19 +44,19 @@ Ipv4ListRoutingHelper::Ipv4ListRoutingHelper (const Ipv4ListRoutingHelper &o)
     }
 }
 
-Ipv4ListRoutingHelper* 
-Ipv4ListRoutingHelper::Copy (void) const 
+Ipv4ListRoutingHelper*
+Ipv4ListRoutingHelper::Copy (void) const
 {
-  return new Ipv4ListRoutingHelper (*this); 
+  return new Ipv4ListRoutingHelper (*this);
 }
 
-void 
+void
 Ipv4ListRoutingHelper::Add (const Ipv4RoutingHelper &routing, int16_t priority)
 {
   m_list.push_back (std::make_pair (const_cast<const Ipv4RoutingHelper *> (routing.Copy ()), priority));
 }
 
-Ptr<Ipv4RoutingProtocol> 
+Ptr<Ipv4RoutingProtocol>
 Ipv4ListRoutingHelper::Create (Ptr<Node> node) const
 {
   Ptr<Ipv4ListRouting> list = CreateObject<Ipv4ListRouting> ();

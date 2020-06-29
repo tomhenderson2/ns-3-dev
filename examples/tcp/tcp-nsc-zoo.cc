@@ -96,7 +96,7 @@ int main (int argc, char *argv[])
     }
   // the freebsd stack is not yet built by default, so its commented out for now.
   // internetStack.SetNscStack ("libfreebsd5.so");
-  for (unsigned int i =4; i < MaxNodes; i++)
+  for (unsigned int i = 4; i < MaxNodes; i++)
     {
       internetStack.Install (n.Get (i));
     }
@@ -125,9 +125,9 @@ int main (int argc, char *argv[])
             }
           Address remoteAddress (InetSocketAddress (ipv4Interfaces.GetAddress (j), servPort));
           OnOffHelper clientHelper ("ns3::TcpSocketFactory", remoteAddress);
-          clientHelper.SetAttribute 
+          clientHelper.SetAttribute
             ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-          clientHelper.SetAttribute 
+          clientHelper.SetAttribute
             ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
           ApplicationContainer clientApp = clientHelper.Install (n.Get (i));
           clientApp.Start (Seconds (j)); /* delay startup depending on node number */

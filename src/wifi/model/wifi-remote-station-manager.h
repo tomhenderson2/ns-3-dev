@@ -57,7 +57,7 @@ struct WifiRemoteStationState;
  */
 struct WifiRemoteStation
 {
-  virtual ~WifiRemoteStation () {};
+  virtual ~WifiRemoteStation () {}
   WifiRemoteStationState *m_state;  //!< Remote station state
 };
 
@@ -884,7 +884,6 @@ public:
    */
   typedef void (*RateChangeTracedCallback)(DataRate oldRate, DataRate newRate, Mac48Address remoteAddress);
 
-
 protected:
   virtual void DoDispose (void);
   /**
@@ -1056,7 +1055,6 @@ protected:
    * \return a pointer to the WifiMac
    */
   Ptr<WifiMac> GetMac (void) const;
-
 
 private:
   /**

@@ -23,7 +23,7 @@
 #include "ns3/node.h"
 #include "ns3/names.h"
 
-#include "ipv6-l3-protocol.h" 
+#include "ipv6-l3-protocol.h"
 #include "icmpv6-l4-protocol.h"
 #include "ndisc-cache.h"
 #include "ipv6-interface.h"
@@ -47,7 +47,7 @@ TypeId NdiscCache::GetTypeId ()
                    MakeUintegerChecker<uint32_t> ())
   ;
   return tid;
-} 
+}
 
 NdiscCache::NdiscCache ()
 {
@@ -600,26 +600,26 @@ void NdiscCache::Entry::Print (std::ostream &os) const
 {
   os << m_ipv6Address << " lladdr " << m_macAddress << " state ";
   switch (m_state)
-  {
-    case INCOMPLETE:
-      os << "INCOMPLETE";
-      break;
-    case REACHABLE:
-      os << "REACHABLE";
-      break;
-    case STALE:
-      os << "STALE";
-      break;
-    case DELAY:
-      os << "DELAY";
-      break;
-    case PROBE:
-      os << "PROBE";
-      break;
-    case PERMANENT:
-      os << "PERMANENT";
-      break;
-  }
+    {
+      case INCOMPLETE:
+        os << "INCOMPLETE";
+        break;
+      case REACHABLE:
+        os << "REACHABLE";
+        break;
+      case STALE:
+        os << "STALE";
+        break;
+      case DELAY:
+        os << "DELAY";
+        break;
+      case PROBE:
+        os << "PROBE";
+        break;
+      case PERMANENT:
+        os << "PERMANENT";
+        break;
+    }
 }
 
 std::ostream& operator << (std::ostream& os, NdiscCache::Entry const& entry)

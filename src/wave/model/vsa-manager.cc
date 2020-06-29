@@ -52,9 +52,7 @@ VsaManager::VsaManager (void)
 }
 
 VsaManager::~VsaManager (void)
-{
-
-}
+{}
 
 void
 VsaManager::DoDispose (void)

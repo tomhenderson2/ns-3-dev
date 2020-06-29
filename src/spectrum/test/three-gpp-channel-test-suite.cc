@@ -78,12 +78,10 @@ private:
 
 ThreeGppChannelMatrixComputationTest::ThreeGppChannelMatrixComputationTest ()
   : TestCase ("Check the dimensions and the norm of the channel matrix")
-{
-}
+{}
 
 ThreeGppChannelMatrixComputationTest::~ThreeGppChannelMatrixComputationTest ()
-{
-}
+{}
 
 void
 ThreeGppChannelMatrixComputationTest::DoComputeNorm (Ptr<ThreeGppChannelModel> channelModel, Ptr<MobilityModel> txMob, Ptr<MobilityModel> rxMob, Ptr<ThreeGppAntennaArrayModel> txAntenna, Ptr<ThreeGppAntennaArrayModel> rxAntenna)
@@ -96,17 +94,17 @@ ThreeGppChannelMatrixComputationTest::DoComputeNorm (Ptr<ThreeGppChannelModel> c
   double channelNorm = 0;
   uint8_t numTotClusters = channelMatrix->m_channel.at (0).at (0).size ();
   for (uint8_t cIndex = 0; cIndex < numTotClusters; cIndex++)
-  {
-    double clusterNorm = 0;
-    for (uint64_t sIndex = 0; sIndex < txAntennaElements; sIndex++)
     {
-      for (uint32_t uIndex = 0; uIndex < rxAntennaElements; uIndex++)
-      {
-        clusterNorm += std::pow (std::abs (channelMatrix->m_channel.at (uIndex).at (sIndex).at (cIndex)), 2);
-      }
+      double clusterNorm = 0;
+      for (uint64_t sIndex = 0; sIndex < txAntennaElements; sIndex++)
+        {
+          for (uint32_t uIndex = 0; uIndex < rxAntennaElements; uIndex++)
+            {
+              clusterNorm += std::pow (std::abs (channelMatrix->m_channel.at (uIndex).at (sIndex).at (cIndex)), 2);
+            }
+        }
+      channelNorm += clusterNorm;
     }
-    channelNorm += clusterNorm;
-  }
   m_normVector.push_back (channelNorm);
 }
 
@@ -114,8 +112,12 @@ void
 ThreeGppChannelMatrixComputationTest::DoRun (void)
 {
   // Build the scenario for the test
-  uint8_t txAntennaElements[] {2, 2}; // tx antenna dimensions
-  uint8_t rxAntennaElements[] {2, 2}; // rx antenna dimensions
+  uint8_t txAntennaElements[] {
+    2, 2
+  };                                  // tx antenna dimensions
+  uint8_t rxAntennaElements[] {
+    2, 2
+  };                                  // rx antenna dimensions
   uint32_t updatePeriodMs = 100; // update period in ms
 
   // create the channel condition model
@@ -126,7 +128,7 @@ ThreeGppChannelMatrixComputationTest::DoRun (void)
   channelModel->SetAttribute ("Frequency", DoubleValue (60.0e9));
   channelModel->SetAttribute ("Scenario", StringValue ("RMa"));
   channelModel->SetAttribute ("ChannelConditionModel", PointerValue (channelConditionModel));
-  channelModel->SetAttribute ("UpdatePeriod", TimeValue (MilliSeconds (updatePeriodMs-1)));
+  channelModel->SetAttribute ("UpdatePeriod", TimeValue (MilliSeconds (updatePeriodMs - 1)));
 
   // create the tx and rx nodes
   NodeContainer nodes;
@@ -166,26 +168,26 @@ ThreeGppChannelMatrixComputationTest::DoRun (void)
   // test if the channel matrix is correctly generated
   uint16_t numIt = 1000;
   for (uint16_t i = 0; i < numIt; i++)
-  {
-    Simulator::Schedule (MilliSeconds (updatePeriodMs * i), &ThreeGppChannelMatrixComputationTest::DoComputeNorm, this, channelModel, txMob, rxMob, txAntenna, rxAntenna);
-  }
+    {
+      Simulator::Schedule (MilliSeconds (updatePeriodMs * i), &ThreeGppChannelMatrixComputationTest::DoComputeNorm, this, channelModel, txMob, rxMob, txAntenna, rxAntenna);
+    }
 
   Simulator::Run ();
 
   // compute the sample mean
   double sampleMean = 0;
   for (auto i : m_normVector)
-  {
-    sampleMean += i;
-  }
+    {
+      sampleMean += i;
+    }
   sampleMean /= numIt;
 
   // compute the sample standard deviation
   double sampleStd = 0;
   for (auto i : m_normVector)
-  {
-    sampleStd += ((i - sampleMean) * (i - sampleMean));
-  }
+    {
+      sampleStd += ((i - sampleMean) * (i - sampleMean));
+    }
   sampleStd = std::sqrt (sampleStd / (numIt - 1));
 
   // perform the one sample t-test with a significance level of 0.05 to test
@@ -242,12 +244,10 @@ private:
 
 ThreeGppChannelMatrixUpdateTest::ThreeGppChannelMatrixUpdateTest ()
   : TestCase ("Check if the channel realizations are correctly updated during the simulation")
-{
-}
+{}
 
 ThreeGppChannelMatrixUpdateTest::~ThreeGppChannelMatrixUpdateTest ()
-{
-}
+{}
 
 void
 ThreeGppChannelMatrixUpdateTest::DoGetChannel (Ptr<ThreeGppChannelModel> channelModel, Ptr<MobilityModel> txMob, Ptr<MobilityModel> rxMob, Ptr<ThreeGppAntennaArrayModel> txAntenna, Ptr<ThreeGppAntennaArrayModel> rxAntenna, bool update)
@@ -256,16 +256,16 @@ ThreeGppChannelMatrixUpdateTest::DoGetChannel (Ptr<ThreeGppChannelModel> channel
   Ptr<const ThreeGppChannelModel::ChannelMatrix> channelMatrix = channelModel->GetChannel (txMob, rxMob, txAntenna, rxAntenna);
 
   if (m_currentChannel == 0)
-  {
-    // this is the first time we compute the channel matrix, we initialize
-    // m_currentChannel
-    m_currentChannel = channelMatrix;
-  }
+    {
+      // this is the first time we compute the channel matrix, we initialize
+      // m_currentChannel
+      m_currentChannel = channelMatrix;
+    }
   else
-  {
-    // compare the old and the new channel matrices
-    NS_TEST_ASSERT_MSG_EQ ((m_currentChannel != channelMatrix),  update, Simulator::Now ().GetMilliSeconds () << " The channel matrix is not correctly updated");
-  }
+    {
+      // compare the old and the new channel matrices
+      NS_TEST_ASSERT_MSG_EQ ((m_currentChannel != channelMatrix),  update, Simulator::Now ().GetMilliSeconds () << " The channel matrix is not correctly updated");
+    }
 }
 
 void
@@ -273,8 +273,12 @@ ThreeGppChannelMatrixUpdateTest::DoRun (void)
 {
   // Build the scenario for the test
 
-  uint8_t txAntennaElements[] {2, 2}; // tx antenna dimensions
-  uint8_t rxAntennaElements[] {4, 4}; // rx antenna dimensions
+  uint8_t txAntennaElements[] {
+    2, 2
+  };                                  // tx antenna dimensions
+  uint8_t rxAntennaElements[] {
+    4, 4
+  };                                  // rx antenna dimensions
   uint32_t updatePeriodMs = 100; // update period in ms
 
   // create the channel condition model
@@ -392,12 +396,10 @@ private:
 
 ThreeGppSpectrumPropagationLossModelTest::ThreeGppSpectrumPropagationLossModelTest ()
   : TestCase ("Test case for the ThreeGppSpectrumPropagationLossModel class")
-{
-}
+{}
 
 ThreeGppSpectrumPropagationLossModelTest::~ThreeGppSpectrumPropagationLossModelTest ()
-{
-}
+{}
 
 void
 ThreeGppSpectrumPropagationLossModelTest::DoBeamforming (Ptr<NetDevice> thisDevice, Ptr<ThreeGppAntennaArrayModel> thisAntenna, Ptr<NetDevice> otherDevice, Ptr<ThreeGppAntennaArrayModel> otherAntenna)
@@ -412,9 +414,9 @@ ThreeGppSpectrumPropagationLossModelTest::DoBeamforming (Ptr<NetDevice> thisDevi
 
   double hAngleRadian = fmod (completeAngle.phi, 2.0 * M_PI); // the azimuth angle
   if (hAngleRadian < 0)
-  {
-    hAngleRadian += 2.0 * M_PI;     
-  } 
+    {
+      hAngleRadian += 2.0 * M_PI;
+    }
   double vAngleRadian = completeAngle.theta; // the elevation angle
 
   int totNoArrayElements = thisAntenna->GetNumberOfElements ();
@@ -437,13 +439,13 @@ ThreeGppSpectrumPropagationLossModelTest::ArePsdEqual (Ptr<SpectrumValue> first,
 {
   bool ret = true;
   for (uint8_t i = 0; i < first->GetSpectrumModel ()->GetNumBands (); i++)
-  {
-    if ((*first) [i] != (*second) [i])
     {
-      ret = false;
-      continue;
+      if ((*first) [i] != (*second) [i])
+        {
+          ret = false;
+          continue;
+        }
     }
-  }
   return ret;
 }
 
@@ -460,8 +462,12 @@ ThreeGppSpectrumPropagationLossModelTest::DoRun ()
   // Build the scenario for the test
   Config::SetDefault ("ns3::ThreeGppChannelModel::UpdatePeriod", TimeValue (MilliSeconds (100)));
 
-  uint8_t txAntennaElements[] {4, 4}; // tx antenna dimensions
-  uint8_t rxAntennaElements[] {4, 4}; // rx antenna dimensions
+  uint8_t txAntennaElements[] {
+    4, 4
+  };                                  // tx antenna dimensions
+  uint8_t rxAntennaElements[] {
+    4, 4
+  };                                  // rx antenna dimensions
 
   // create the ChannelConditionModel object to be used to retrieve the
   // channel condition
@@ -470,8 +476,8 @@ ThreeGppSpectrumPropagationLossModelTest::DoRun ()
   // create the ThreeGppSpectrumPropagationLossModel object, set frequency,
   // scenario and channel condition model to be used
   Ptr<ThreeGppSpectrumPropagationLossModel> lossModel = CreateObject<ThreeGppSpectrumPropagationLossModel> ();
-  lossModel->SetChannelModelAttribute ("Frequency", DoubleValue(2.4e9));
-  lossModel->SetChannelModelAttribute ("Scenario", StringValue("UMa"));
+  lossModel->SetChannelModelAttribute ("Frequency", DoubleValue (2.4e9));
+  lossModel->SetChannelModelAttribute ("Scenario", StringValue ("UMa"));
   lossModel->SetChannelModelAttribute ("ChannelConditionModel", PointerValue (condModel));  // create the ThreeGppChannelModel object used to generate the channel matrix
 
   // create the tx and rx nodes

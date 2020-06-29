@@ -30,27 +30,27 @@
 namespace ns3 {
 
 /**
-* \brief Define the RNTI that has generated the 
+* \brief Define the RNTI that has generated the
 */
 class SrsCqiRntiVsp : public VendorSpecificValue
 {
-  public:
+public:
   /**
    * \brief SRS CQI RNTI VSP
    *
-   * \param rnti the RNTI 
+   * \param rnti the RNTI
    */
   SrsCqiRntiVsp (uint16_t rnti);
   virtual ~SrsCqiRntiVsp ();
-  
+
   /**
    * \brief Get RNTI function
    *
-   * \returns the RNTI 
+   * \returns the RNTI
    */
   uint16_t GetRnti ();
-  
-  private:
+
+private:
   uint16_t m_rnti; ///< the rnti
 };
 

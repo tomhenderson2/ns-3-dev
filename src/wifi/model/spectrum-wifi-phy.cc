@@ -17,7 +17,7 @@
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  *          Ghada Badawy <gbadawy@gmail.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com>
+ *          Sbastien Deronne <sebastien.deronne@gmail.com>
  *
  * Ported from yans-wifi-phy.cc by several contributors starting
  * with Nicola Baldo and Dean Armstrong
@@ -274,25 +274,25 @@ SpectrumWifiPhy::GetTxPowerSpectralDensity (uint16_t centerFrequency, uint16_t c
   Ptr<SpectrumValue> v;
   switch (modulationClass)
     {
-    case WIFI_MOD_CLASS_OFDM:
-    case WIFI_MOD_CLASS_ERP_OFDM:
-      v = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth));
-      break;
-    case WIFI_MOD_CLASS_DSSS:
-    case WIFI_MOD_CLASS_HR_DSSS:
-      NS_ABORT_MSG_IF (channelWidth != 22, "Invalid channel width for DSSS");
-      v = WifiSpectrumValueHelper::CreateDsssTxPowerSpectralDensity (centerFrequency, txPowerW, GetGuardBandwidth (channelWidth));
-      break;
-    case WIFI_MOD_CLASS_HT:
-    case WIFI_MOD_CLASS_VHT:
-      v = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth));
-      break;
-    case WIFI_MOD_CLASS_HE:
-      v = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth));
-      break;
-    default:
-      NS_FATAL_ERROR ("modulation class unknown: " << modulationClass);
-      break;
+      case WIFI_MOD_CLASS_OFDM:
+      case WIFI_MOD_CLASS_ERP_OFDM:
+        v = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth));
+        break;
+      case WIFI_MOD_CLASS_DSSS:
+      case WIFI_MOD_CLASS_HR_DSSS:
+        NS_ABORT_MSG_IF (channelWidth != 22, "Invalid channel width for DSSS");
+        v = WifiSpectrumValueHelper::CreateDsssTxPowerSpectralDensity (centerFrequency, txPowerW, GetGuardBandwidth (channelWidth));
+        break;
+      case WIFI_MOD_CLASS_HT:
+      case WIFI_MOD_CLASS_VHT:
+        v = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth));
+        break;
+      case WIFI_MOD_CLASS_HE:
+        v = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth));
+        break;
+      default:
+        NS_FATAL_ERROR ("modulation class unknown: " << modulationClass);
+        break;
     }
   return v;
 }
@@ -339,32 +339,32 @@ SpectrumWifiPhy::GetBandBandwidth (void) const
   uint32_t bandBandwidth = 0;
   switch (GetStandard ())
     {
-    case WIFI_PHY_STANDARD_80211a:
-    case WIFI_PHY_STANDARD_80211g:
-    case WIFI_PHY_STANDARD_holland:
-    case WIFI_PHY_STANDARD_80211b:
-    case WIFI_PHY_STANDARD_80211n_2_4GHZ:
-    case WIFI_PHY_STANDARD_80211n_5GHZ:
-    case WIFI_PHY_STANDARD_80211ac:
-      // Use OFDM subcarrier width of 312.5 KHz as band granularity
-      bandBandwidth = 312500;
-      break;
-    case WIFI_PHY_STANDARD_80211_10MHZ:
-      // Use OFDM subcarrier width of 156.25 KHz as band granularity
-      bandBandwidth = 156250;
-      break;
-    case WIFI_PHY_STANDARD_80211_5MHZ:
-      // Use OFDM subcarrier width of 78.125 KHz as band granularity
-      bandBandwidth = 78125;
-      break;
-    case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
-    case WIFI_PHY_STANDARD_80211ax_5GHZ:
-      // Use OFDM subcarrier width of 78.125 KHz as band granularity
-      bandBandwidth = 78125;
-      break;
-    default:
-      NS_FATAL_ERROR ("Standard unknown: " << GetStandard ());
-      break;
+      case WIFI_PHY_STANDARD_80211a:
+      case WIFI_PHY_STANDARD_80211g:
+      case WIFI_PHY_STANDARD_holland:
+      case WIFI_PHY_STANDARD_80211b:
+      case WIFI_PHY_STANDARD_80211n_2_4GHZ:
+      case WIFI_PHY_STANDARD_80211n_5GHZ:
+      case WIFI_PHY_STANDARD_80211ac:
+        // Use OFDM subcarrier width of 312.5 KHz as band granularity
+        bandBandwidth = 312500;
+        break;
+      case WIFI_PHY_STANDARD_80211_10MHZ:
+        // Use OFDM subcarrier width of 156.25 KHz as band granularity
+        bandBandwidth = 156250;
+        break;
+      case WIFI_PHY_STANDARD_80211_5MHZ:
+        // Use OFDM subcarrier width of 78.125 KHz as band granularity
+        bandBandwidth = 78125;
+        break;
+      case WIFI_PHY_STANDARD_80211ax_2_4GHZ:
+      case WIFI_PHY_STANDARD_80211ax_5GHZ:
+        // Use OFDM subcarrier width of 78.125 KHz as band granularity
+        bandBandwidth = 78125;
+        break;
+      default:
+        NS_FATAL_ERROR ("Standard unknown: " << GetStandard ());
+        break;
     }
   return bandBandwidth;
 }

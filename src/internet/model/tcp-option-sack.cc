@@ -34,12 +34,10 @@ NS_OBJECT_ENSURE_REGISTERED (TcpOptionSack);
 
 TcpOptionSack::TcpOptionSack ()
   : TcpOption ()
-{
-}
+{}
 
 TcpOptionSack::~TcpOptionSack ()
-{
-}
+{}
 
 TypeId
 TcpOptionSack::GetTypeId (void)

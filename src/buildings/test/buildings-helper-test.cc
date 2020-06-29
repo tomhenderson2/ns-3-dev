@@ -51,15 +51,14 @@ PositionInBuilding::PositionInBuilding ()
     rx (0),
     ry (0),
     fn (0)
-{
-}
+{}
 
 /**
  * data to construct a Building object. We don't want to pass Building
  * objects to the TestCase constructor because otherwise BuildingList
  * would contain all of them (even if only one is meant to be in the
  * test case).
- * 
+ *
  */
 struct BuildingData
 {
@@ -85,8 +84,7 @@ BuildingData::BuildingData ()
     nrx (0),
     nry (0),
     nf (0)
-{
-}
+{}
 
 class BuildingsHelperOneTestCase : public TestCase
 {
@@ -99,7 +97,7 @@ private:
 
   PositionInBuilding m_pib;
   BuildingData m_bd;
-  
+
 };
 
 std::string BuildingsHelperOneTestCase::BuildNameString (PositionInBuilding pib, BuildingData bd)
@@ -107,11 +105,11 @@ std::string BuildingsHelperOneTestCase::BuildNameString (PositionInBuilding pib,
   std::ostringstream oss;
   oss <<  "pos=" << pib.pos;
   if (pib.indoor)
-    {     
+    {
       oss << ", bid=" << pib.bid
-	  << ", rx=" << pib.rx 
-	  << ", ry=" << pib.ry
-	  << ", fn=" << pib.fn;    
+          << ", rx=" << pib.rx
+          << ", ry=" << pib.ry
+          << ", fn=" << pib.fn;
     }
   else
     {
@@ -125,8 +123,7 @@ BuildingsHelperOneTestCase::BuildingsHelperOneTestCase (PositionInBuilding pib, 
   : TestCase (BuildNameString (pib, bd)),
     m_pib (pib),
     m_bd (bd)
-{
-}
+{}
 
 void
 BuildingsHelperOneTestCase::DoRun ()
@@ -138,7 +135,7 @@ BuildingsHelperOneTestCase::DoRun ()
   NodeContainer nodes;
   nodes.Create (1);
   mobility.Install (nodes);
-  
+
   Ptr<ConstantPositionMobilityModel> bmm = nodes.Get (0)->GetObject<ConstantPositionMobilityModel> ();
   bmm->SetPosition (m_pib.pos);
 
@@ -151,7 +148,7 @@ BuildingsHelperOneTestCase::DoRun ()
   Ptr<MobilityBuildingInfo> buildingInfo = CreateObject<MobilityBuildingInfo> (b);
   bmm->AggregateObject (buildingInfo); // operation usually done by BuildingsHelper::Install
 
-  
+
   NS_TEST_ASSERT_MSG_EQ (buildingInfo->IsIndoor (), m_pib.indoor, "indoor/outdoor mismatch");
   if (m_pib.indoor)
     {
@@ -163,7 +160,7 @@ BuildingsHelperOneTestCase::DoRun ()
       NS_TEST_ASSERT_MSG_EQ ((uint32_t) buildingInfo->GetRoomNumberY (), m_pib.ry, "y room number mismatch");
     }
 
-  Simulator::Destroy ();  
+  Simulator::Destroy ();
 }
 
 
@@ -193,7 +190,7 @@ BuildingsHelperTestSuite::BuildingsHelperTestSuite ()
   b1.zmax = 4;
   b1.nrx = 1;
   b1.nry = 1;
-  b1.nf = 1;  
+  b1.nf = 1;
 
   Vector vp1 (1.5, 1.5, 0.5);
   PositionInBuilding p1;
@@ -319,7 +316,7 @@ BuildingsHelperTestSuite::BuildingsHelperTestSuite ()
   PositionInBuilding q7;
   q7.pos = vq7;
   q7.indoor = false;
-  AddTestCase (new BuildingsHelperOneTestCase (q7, b2), TestCase::QUICK);     
+  AddTestCase (new BuildingsHelperOneTestCase (q7, b2), TestCase::QUICK);
 }
 
 static BuildingsHelperTestSuite buildingsHelperAntennaTestSuiteInstance;

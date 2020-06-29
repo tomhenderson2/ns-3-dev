@@ -108,7 +108,7 @@ public:
    * received, or to notify CCM about PRB occupancy, and similar. Functions that are
    * specific for the communication between MAC and CCM.
    *
-   * \returns LteCcmMacSapUser* 
+   * \returns LteCcmMacSapUser*
    */
   virtual LteCcmMacSapUser* GetLteCcmMacSapUser ();
 
@@ -120,7 +120,7 @@ public:
    * component carriers based on the logic implemented in the
    * specific component carrier manager.
    *
-   * \returns LteMacSapProvider* 
+   * \returns LteMacSapProvider*
    */
   virtual LteMacSapProvider* GetLteMacSapProvider ();
 
@@ -151,7 +151,6 @@ public:
    */
   virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
 
-
 protected:
 
   // inherited from Object
@@ -165,7 +164,7 @@ protected:
    */
   virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
-  std::map <uint16_t, std::map<uint8_t, LteMacSapUser*> > m_ueAttached;//!< The map that contains the rnti, lcid, SAP of the RLC instance
+  std::map <uint16_t, std::map<uint8_t, LteMacSapUser*> > m_ueAttached; //!< The map that contains the rnti, lcid, SAP of the RLC instance
   std::map <uint16_t, std::map<uint8_t, LteEnbCmacSapProvider::LcInfo> > m_rlcLcInstantiated; //!< This map contains logical channel configuration per flow Id (rnti, lcid).
   std::map <uint16_t, uint8_t> m_enabledComponentCarrier; //!< This map tells for each RNTI the number of enabled component carriers.
   std::map <uint16_t, uint8_t> m_ueState; //!< Map of RRC states per UE (rnti, state), e.g. CONNECTED_NORMALLY
@@ -185,7 +184,7 @@ protected:
    * LteMacSapProvider interface and class that implements LteEnbComponentCarrierManager base class
    * e.g.:EnbMacMemberLteMacSapProvider <LteEnbComponentCarrierManagerImpl>
    */
-  LteMacSapProvider* m_macSapProvider;//!< A pointer to main SAP interface of the MAC instance, which is in this case handled by CCM.
+  LteMacSapProvider* m_macSapProvider; //!< A pointer to main SAP interface of the MAC instance, which is in this case handled by CCM.
   // This map is initialized in LteHelper when the Component Carrier Manager is initialized, contains
   // component carrier id and a pointer to the corresponding LteMacSapProvider interface of the
   // MAC instance

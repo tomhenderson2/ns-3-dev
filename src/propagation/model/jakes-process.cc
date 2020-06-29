@@ -31,10 +31,10 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("JakesProcess");
 
 /// Represents a single oscillator
-JakesProcess::Oscillator::Oscillator (std::complex<double> amplitude, double initialPhase, double omega) :
-  m_amplitude (amplitude),
-  m_phase (initialPhase),
-  m_omega (omega)
+JakesProcess::Oscillator::Oscillator (std::complex<double> amplitude, double initialPhase, double omega)
+  : m_amplitude (amplitude),
+    m_phase (initialPhase),
+    m_omega (omega)
 {}
 
 std::complex<double>
@@ -70,10 +70,10 @@ JakesProcess::SetPropagationLossModel (Ptr<const PropagationLossModel> propagati
   Ptr<const JakesPropagationLossModel> jakes = propagationModel->GetObject<JakesPropagationLossModel> ();
   NS_ASSERT_MSG (jakes != 0, "Jakes Process can work only with JakesPropagationLossModel!");
   m_jakes = jakes;
-  
+
   NS_ASSERT (m_nOscillators != 0);
   NS_ASSERT (m_omegaDopplerMax != 0);
-  
+
   ConstructOscillators ();
 }
 
@@ -109,17 +109,16 @@ JakesProcess::ConstructOscillators ()
       double psi = m_jakes->GetUniformRandomVariable ()->GetValue ();
       std::complex<double> amplitude = std::complex<double> (std::cos (psi), std::sin (psi)) * 2.0 / std::sqrt (m_nOscillators);
       /// 3. Construct oscillator:
-      m_oscillators.push_back (Oscillator (amplitude, phi, omega)); 
+      m_oscillators.push_back (Oscillator (amplitude, phi, omega));
     }
 }
 
-JakesProcess::JakesProcess () :
-  m_omegaDopplerMax (0),
-  m_nOscillators (0)
-{
-}
+JakesProcess::JakesProcess ()
+  : m_omegaDopplerMax (0),
+    m_nOscillators (0)
+{}
 
-JakesProcess::~JakesProcess()
+JakesProcess::~JakesProcess ()
 {
   m_oscillators.clear ();
 }

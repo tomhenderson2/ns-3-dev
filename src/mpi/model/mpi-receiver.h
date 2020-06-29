@@ -55,6 +55,7 @@ public:
    * \param callback the callback itself
    */
   void SetReceiveCallback (Callback<void, Ptr<Packet> > callback);
+
 private:
   virtual void DoDispose (void);
 

@@ -121,8 +121,7 @@ TracerouteExample::TracerouteExample ()
     totalTime (100),
     pcap (false),
     printRoutes (false)
-{
-}
+{}
 
 bool
 TracerouteExample::Configure (int argc, char **argv)
@@ -163,8 +162,7 @@ TracerouteExample::Run ()
 
 void
 TracerouteExample::Report (std::ostream &)
-{
-}
+{}
 
 void
 TracerouteExample::CreateNodes ()

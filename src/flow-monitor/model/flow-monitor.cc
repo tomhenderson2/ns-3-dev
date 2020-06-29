@@ -33,7 +33,7 @@ NS_LOG_COMPONENT_DEFINE ("FlowMonitor");
 
 NS_OBJECT_ENSURE_REGISTERED (FlowMonitor);
 
-TypeId 
+TypeId
 FlowMonitor::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FlowMonitor")
@@ -73,7 +73,7 @@ FlowMonitor::GetTypeId (void)
   return tid;
 }
 
-TypeId 
+TypeId
 FlowMonitor::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
@@ -92,8 +92,8 @@ FlowMonitor::DoDispose (void)
   Simulator::Cancel (m_startEvent);
   Simulator::Cancel (m_stopEvent);
   for (std::list<Ptr<FlowClassifier> >::iterator iter = m_classifiers.begin ();
-      iter != m_classifiers.end ();
-      iter ++)
+       iter != m_classifiers.end ();
+       iter++)
     {
       *iter = 0;
     }
@@ -224,7 +224,7 @@ FlowMonitor::ReportLastRx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packe
           stats.jitterSum += jitter;
           stats.jitterHistogram.AddValue (jitter.GetSeconds ());
         }
-      else 
+      else
         {
           stats.jitterSum -= jitter;
           stats.jitterHistogram.AddValue (-jitter.GetSeconds ());
@@ -279,7 +279,7 @@ FlowMonitor::ReportDrop (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetI
     }
   ++stats.packetsDropped[reasonCode];
   stats.bytesDropped[reasonCode] += packetSize;
-  NS_LOG_DEBUG ("++stats.packetsDropped[" << reasonCode<< "]; // becomes: " << stats.packetsDropped[reasonCode]);
+  NS_LOG_DEBUG ("++stats.packetsDropped[" << reasonCode << "]; // becomes: " << stats.packetsDropped[reasonCode]);
 
   TrackedPacketMap::iterator tracked = m_trackedPackets.find (std::make_pair (flowId, packetId));
   if (tracked != m_trackedPackets.end ())
@@ -477,8 +477,8 @@ FlowMonitor::SerializeToXmlStream (std::ostream &os, uint16_t indent, bool enabl
   os << std::string ( indent, ' ' ) << "</FlowStats>\n";
 
   for (std::list<Ptr<FlowClassifier> >::iterator iter = m_classifiers.begin ();
-      iter != m_classifiers.end ();
-      iter ++)
+       iter != m_classifiers.end ();
+       iter++)
     {
       (*iter)->SerializeToXmlStream (os, indent);
     }
@@ -514,7 +514,7 @@ void
 FlowMonitor::SerializeToXmlFile (std::string fileName, bool enableHistograms, bool enableProbes)
 {
   NS_LOG_FUNCTION (this << fileName << enableHistograms << enableProbes);
-  std::ofstream os (fileName.c_str (), std::ios::out|std::ios::binary);
+  std::ofstream os (fileName.c_str (), std::ios::out | std::ios::binary);
   os << "<?xml version=\"1.0\" ?>\n";
   SerializeToXmlStream (os, 0, enableHistograms, enableProbes);
   os.close ();

@@ -36,14 +36,11 @@ NS_LOG_COMPONENT_DEFINE ("UplinkSchedulerMBQoS");
 NS_OBJECT_ENSURE_REGISTERED (UplinkSchedulerMBQoS);
 
 UplinkSchedulerMBQoS::UplinkSchedulerMBQoS ()
-{
-}
+{}
 
 UplinkSchedulerMBQoS::UplinkSchedulerMBQoS (Time time)
   : m_windowInterval (time)
-{
-
-}
+{}
 
 UplinkSchedulerMBQoS::~UplinkSchedulerMBQoS (void)
 {
@@ -58,7 +55,7 @@ UplinkSchedulerMBQoS::GetTypeId (void)
 
     .SetParent<UplinkScheduler> ()
 
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
 
     .AddAttribute ("WindowInterval",
                    "The time to wait to reset window",
@@ -354,7 +351,7 @@ UplinkSchedulerMBQoS::Schedule (void)
             }
         }
     }
-  NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds ()<< " high queue has " << m_uplinkJobs_high.size ()<< " jobs - after sched");
+  NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds () << " high queue has " << m_uplinkJobs_high.size () << " jobs - after sched");
 
   uint32_t availableSymbolsAux = availableSymbols;
   uint32_t symbolsUsed = 0;
@@ -369,7 +366,7 @@ UplinkSchedulerMBQoS::Schedule (void)
   CheckMinimumBandwidth (availableSymbolsAux);
 
   // Scheduling high priority queue
-  NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds ()<< " high queue has " << m_uplinkJobs_high.size ()<< " jobs");
+  NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds () << " high queue has " << m_uplinkJobs_high.size () << " jobs");
   while ((availableSymbols) && (!m_uplinkJobs_high.empty ()))
     {
 
@@ -411,11 +408,11 @@ UplinkSchedulerMBQoS::Schedule (void)
       m_uplinkJobs_high.pop_front ();
     }
 
-  NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds ()<< " interqueue has " << m_uplinkJobs_inter.size ()<< " jobs");
+  NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds () << " interqueue has " << m_uplinkJobs_inter.size () << " jobs");
   /* Scheduling intermediate priority queue */
   while ((availableSymbols) && (!m_uplinkJobs_inter.empty ()))
     {
-      NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds ()<< " Scheduling interqueue");
+      NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds () << " Scheduling interqueue");
       Ptr<UlJob> job = m_uplinkJobs_inter.front ();
       OfdmUlMapIe ulMapIe;
       SSRecord * ssRecord = job->GetSsRecord ();
@@ -515,7 +512,7 @@ bool UplinkSchedulerMBQoS::ServiceBandwidthRequestsBytes (ServiceFlow *serviceFl
       if (availableSymbols >= allocSizeSymbols)
         {
           NS_LOG_DEBUG (
-            "At " << Simulator::Now ().GetSeconds ()<<" BS uplink scheduler, "
+            "At " << Simulator::Now ().GetSeconds () << " BS uplink scheduler, "
                   << serviceFlow->GetSchedulingTypeStr ()
                   << " allocation, size: " << allocSizeSymbols << " symbols"
                   << ", CID: "
@@ -534,7 +531,8 @@ bool UplinkSchedulerMBQoS::ServiceBandwidthRequestsBytes (ServiceFlow *serviceFl
 
           AddUplinkAllocation (ulMapIe, allocSizeSymbols, symbolsToAllocation,
                                availableSymbols);
-        } else
+        }
+      else
         {
           return false;
         }
@@ -613,14 +611,14 @@ UplinkSchedulerMBQoS::EnqueueJob (UlJob::JobPriority priority, Ptr<UlJob> job)
 {
   switch (priority)
     {
-    case UlJob::HIGH:
-      m_uplinkJobs_high.push_back (job);
-      break;
-    case UlJob::INTERMEDIATE:
-      m_uplinkJobs_inter.push_back (job);
-      break;
-    case UlJob::LOW:
-      m_uplinkJobs_low.push_back (job);
+      case UlJob::HIGH:
+        m_uplinkJobs_high.push_back (job);
+        break;
+      case UlJob::INTERMEDIATE:
+        m_uplinkJobs_inter.push_back (job);
+        break;
+      case UlJob::LOW:
+        m_uplinkJobs_low.push_back (job);
     }
 }
 
@@ -630,17 +628,17 @@ UplinkSchedulerMBQoS::DequeueJob (UlJob::JobPriority priority)
   Ptr<UlJob> job_front;
   switch (priority)
     {
-    case UlJob::HIGH:
-      job_front = m_uplinkJobs_high.front ();
-      m_uplinkJobs_high.pop_front ();
-      break;
-    case UlJob::INTERMEDIATE:
-      job_front = m_uplinkJobs_inter.front ();
-      m_uplinkJobs_inter.pop_front ();
-      break;
-    case UlJob::LOW:
-      job_front = m_uplinkJobs_low.front ();
-      m_uplinkJobs_low.pop_front ();
+      case UlJob::HIGH:
+        job_front = m_uplinkJobs_high.front ();
+        m_uplinkJobs_high.pop_front ();
+        break;
+      case UlJob::INTERMEDIATE:
+        job_front = m_uplinkJobs_inter.front ();
+        m_uplinkJobs_inter.pop_front ();
+        break;
+      case UlJob::LOW:
+        job_front = m_uplinkJobs_low.front ();
+        m_uplinkJobs_low.pop_front ();
     }
   return job_front;
 }
@@ -667,8 +665,8 @@ UplinkSchedulerMBQoS::CheckDeadline (uint32_t &availableSymbols)
 
               NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds () << " reserved traffic rate: "
                                   << job->GetServiceFlow ()->GetMinReservedTrafficRate ()
-                                  <<" deadline: "<<job->GetDeadline ().GetSeconds () << " frame start: "<<GetBs ()->m_frameStartTime.GetSeconds ()
-                                  <<" frame duration: "<< frame_duration );
+                                  << " deadline: " << job->GetDeadline ().GetSeconds () << " frame start: " << GetBs ()->m_frameStartTime.GetSeconds ()
+                                  << " frame duration: " << frame_duration );
 
               // should be schedule in this frame to max latency
               if (frame >= 3)
@@ -1010,49 +1008,49 @@ UplinkSchedulerMBQoS::SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *service
 
   switch (serviceFlow->GetSchedulingType ())
     {
-    case ServiceFlow::SF_TYPE_UGS:
-      {
-        if (serviceFlow->GetIsMulticast () == true)
-          {
-            modulation = serviceFlow->GetModulation ();
-          }
-        else
-          {
-            modulation = ssRecord->GetModulationType ();
-          }
-        uint32_t grantSize = GetBs ()->GetPhy ()->GetNrSymbols (bytesPerFrame, modulation);
-        serviceFlow->GetRecord ()->SetGrantSize (grantSize);
+      case ServiceFlow::SF_TYPE_UGS:
+        {
+          if (serviceFlow->GetIsMulticast () == true)
+            {
+              modulation = serviceFlow->GetModulation ();
+            }
+          else
+            {
+              modulation = ssRecord->GetModulationType ();
+            }
+          uint32_t grantSize = GetBs ()->GetPhy ()->GetNrSymbols (bytesPerFrame, modulation);
+          serviceFlow->GetRecord ()->SetGrantSize (grantSize);
 
-        uint32_t toleratedJitter = serviceFlow->GetToleratedJitter ();
+          uint32_t toleratedJitter = serviceFlow->GetToleratedJitter ();
 
-        if (toleratedJitter > frameDurationMSec)
-          {
-            delayNrFrames = (uint8_t)(toleratedJitter / frameDurationMSec);
-          }
+          if (toleratedJitter > frameDurationMSec)
+            {
+              delayNrFrames = (uint8_t)(toleratedJitter / frameDurationMSec);
+            }
 
-        uint16_t interval = delayNrFrames * frameDurationMSec;
-        serviceFlow->SetUnsolicitedGrantInterval (interval);
-      }
-      break;
-    case ServiceFlow::SF_TYPE_RTPS:
-      {
-        serviceFlow->SetUnsolicitedPollingInterval (20);
-      }
-      break;
-    case ServiceFlow::SF_TYPE_NRTPS:
-      {
-        // no real-time guarantees are given to NRTPS, serviced based on available bandwidth
-        uint16_t interval = 1000;
-        serviceFlow->SetUnsolicitedPollingInterval (interval);
-      }
-      break;
-    case ServiceFlow::SF_TYPE_BE:
-      {
-        // no real-time guarantees are given to BE, serviced based on available bandwidth
-      }
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid scheduling type");
+          uint16_t interval = delayNrFrames * frameDurationMSec;
+          serviceFlow->SetUnsolicitedGrantInterval (interval);
+        }
+        break;
+      case ServiceFlow::SF_TYPE_RTPS:
+        {
+          serviceFlow->SetUnsolicitedPollingInterval (20);
+        }
+        break;
+      case ServiceFlow::SF_TYPE_NRTPS:
+        {
+          // no real-time guarantees are given to NRTPS, serviced based on available bandwidth
+          uint16_t interval = 1000;
+          serviceFlow->SetUnsolicitedPollingInterval (interval);
+        }
+        break;
+      case ServiceFlow::SF_TYPE_BE:
+        {
+          // no real-time guarantees are given to BE, serviced based on available bandwidth
+        }
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid scheduling type");
     }
 }
 
@@ -1108,8 +1106,8 @@ UplinkSchedulerMBQoS::ProcessBandwidthRequest (const BandwidthRequestHeader &bwR
   Time currentTime = Simulator::Now ();
   Time period = deadline; // So that deadline is properly updated..
 
-  NS_LOG_DEBUG ("At "<<Simulator::Now ().GetSeconds ()<<" at BS uplink scheduler, processing bandwidth request from." <<
-                ssRecord->GetMacAddress () << " and sf " << serviceFlow->GetSchedulingType () <<" with deadline in " << deadline.GetSeconds () << " and size " << size << " aggreg size " << bwRequestHdr.GetBr ());
+  NS_LOG_DEBUG ("At " << Simulator::Now ().GetSeconds () << " at BS uplink scheduler, processing bandwidth request from." <<
+                ssRecord->GetMacAddress () << " and sf " << serviceFlow->GetSchedulingType () << " with deadline in " << deadline.GetSeconds () << " and size " << size << " aggreg size " << bwRequestHdr.GetBr ());
 
   // Record data in job
   job->SetSsRecord (ssRecord);
@@ -1124,18 +1122,18 @@ UplinkSchedulerMBQoS::ProcessBandwidthRequest (const BandwidthRequestHeader &bwR
   // Enqueue job in Uplink Scheduler
   switch (serviceFlow->GetSchedulingType ())
     {
-    case ServiceFlow::SF_TYPE_RTPS:
-      EnqueueJob (UlJob::INTERMEDIATE, job);
-      break;
-    case ServiceFlow::SF_TYPE_NRTPS:
-      EnqueueJob (UlJob::INTERMEDIATE, job);
-      break;
-    case ServiceFlow::SF_TYPE_BE:
-      EnqueueJob (UlJob::LOW, job);
-      break;
-    default:
-      EnqueueJob (UlJob::LOW, job);
-      break;
+      case ServiceFlow::SF_TYPE_RTPS:
+        EnqueueJob (UlJob::INTERMEDIATE, job);
+        break;
+      case ServiceFlow::SF_TYPE_NRTPS:
+        EnqueueJob (UlJob::INTERMEDIATE, job);
+        break;
+      case ServiceFlow::SF_TYPE_BE:
+        EnqueueJob (UlJob::LOW, job);
+        break;
+      default:
+        EnqueueJob (UlJob::LOW, job);
+        break;
     }
 }
 

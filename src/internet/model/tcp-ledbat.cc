@@ -101,7 +101,7 @@ TcpLedbat::TcpLedbat (void)
   m_sndCwndCnt = 0;
   m_flag = LEDBAT_CAN_SS;
   m_minCwnd = 2;
-};
+}
 
 void TcpLedbat::InitCircBuf (struct OwdCircBuf &buffer)
 {
@@ -217,7 +217,7 @@ void TcpLedbat::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsA
   double inc =  (m_sndCwndCnt * 1.0) / (m_target.GetMilliSeconds () * tcb->m_cWnd.Get ());
   cwnd += (inc * tcb->m_segmentSize);
 
-  max_cwnd = static_cast<uint32_t>(tcb->m_highTxMark.Get () - tcb->m_lastAckedSeq) + segmentsAcked * tcb->m_segmentSize;
+  max_cwnd = static_cast<uint32_t> (tcb->m_highTxMark.Get () - tcb->m_lastAckedSeq) + segmentsAcked * tcb->m_segmentSize;
   cwnd = std::min (cwnd, max_cwnd);
   cwnd = std::max (cwnd, m_minCwnd * tcb->m_segmentSize);
   tcb->m_cWnd = cwnd;

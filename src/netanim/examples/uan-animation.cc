@@ -3,7 +3,7 @@
  * Copyright (c) 2010 Andrea Sacco
  *
  * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as 
+ * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
  *
  * This program is distributed in the hope that it will be useful,
@@ -22,7 +22,7 @@
 /**
  * \file uan-animation.cc
  * \ingroup uan
- * 
+ *
  * This example showcases the "CW-MAC" described in System Design Considerations for Undersea Networks
  * article in the IEEE Journal on Selected Areas of Communications 2008 by Nathan Parrish, Leonard Tracy
  * and Sumit Roy.  The MAC protocol is implemented in the class UanMacCw.  CW-MAC is similar in nature
@@ -30,7 +30,7 @@
  * the slot time and the contention window size.  The contention window size is the backoff window
  * size in slots, and the slot time is the duration of each slot.  These parameters should be set
  * according to the overall network size, internode spacing and the number of nodes in the network.
- * 
+ *
  * This example deploys nodes randomly (according to RNG seed of course) in a finite square region with
  * the X and Y coordinates of the nodes distributed uniformly.  The CW parameter is varied throughout
  * the simulation in order to show the variation in throughput with respect to changes in CW.
@@ -49,7 +49,7 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("UanCwExample");
 
-NetAnimExperiment::NetAnimExperiment () 
+NetAnimExperiment::NetAnimExperiment ()
   : m_numNodes (15),
     m_dataRate (80),
     m_depth (70),
@@ -62,8 +62,7 @@ NetAnimExperiment::NetAnimExperiment ()
     m_avgs (3),
     m_slotTime (Seconds (0.2)),
     m_simTime (Seconds (1000))
-{
-}
+{}
 
 void
 NetAnimExperiment::ResetData ()
@@ -79,7 +78,7 @@ NetAnimExperiment::IncrementCw (uint32_t cw)
   NS_ASSERT (m_throughputs.size () == m_avgs);
 
   double avgThroughput = 0.0;
-  for (uint32_t i=0; i<m_avgs; i++)
+  for (uint32_t i = 0; i < m_avgs; i++)
     {
       avgThroughput += m_throughputs[i];
     }
@@ -135,7 +134,7 @@ NetAnimExperiment::Run (UanHelper &uan)
 
 #ifdef UAN_PROP_BH_INSTALLED
   Ptr<UanPropModelBh> prop = CreateObjectWithAttributes<UanPropModelBh> ("ConfigFile", StringValue ("exbhconfig.cfg"));
-#else 
+#else
   Ptr<UanPropModelIdeal> prop = CreateObjectWithAttributes<UanPropModelIdeal> ();
 #endif //UAN_PROP_BH_INSTALLED
   Ptr<UanChannel> channel = CreateObjectWithAttributes<UanChannel> ("PropagationModel", PointerValue (prop));
@@ -160,7 +159,7 @@ NetAnimExperiment::Run (UanHelper &uan)
         double x = urv->GetValue ();
         double y = urv->GetValue ();
         double newr = std::sqrt ((x - m_boundary / 2.0) * (x - m_boundary / 2.0)
-                            + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
+                                 + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
         rsum += newr;
         minr = std::min (minr, newr);
         pos->Add (Vector (x, y, m_depth));
@@ -219,7 +218,7 @@ NetAnimExperiment::Run (UanHelper &uan)
     m_bytesTotal = 0;
 
     std::string traceFileName = "uan-animation.xml";
-    AnimationInterface anim(traceFileName.c_str ());
+    AnimationInterface anim (traceFileName.c_str ());
 
     Simulator::Run ();
     sinkNode = 0;
@@ -227,20 +226,20 @@ NetAnimExperiment::Run (UanHelper &uan)
     pos = 0;
     channel = 0;
     prop = 0;
-    for (uint32_t i=0; i < nc.GetN (); i++)
+    for (uint32_t i = 0; i < nc.GetN (); i++)
       {
         nc.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sink.GetN (); i++)
+    for (uint32_t i = 0; i < sink.GetN (); i++)
       {
         sink.Get (i) = 0;
       }
 
-    for (uint32_t i=0; i < devices.GetN (); i++)
+    for (uint32_t i = 0; i < devices.GetN (); i++)
       {
         devices.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sinkdev.GetN (); i++)
+    for (uint32_t i = 0; i < sinkdev.GetN (); i++)
       {
         sinkdev.Get (i) = 0;
       }

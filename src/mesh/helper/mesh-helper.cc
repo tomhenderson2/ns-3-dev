@@ -18,7 +18,7 @@
  * Author: Kirill Andreev <andreev@iitp.ru>
  *         Pavel Boyko <boyko@iitp.ru>
  */
- 
+
 #include "mesh-helper.h"
 #include "ns3/simulator.h"
 #include "ns3/pointer.h"
@@ -31,13 +31,12 @@
 
 namespace ns3
 {
-MeshHelper::MeshHelper () :
-  m_nInterfaces (1),
-  m_spreadChannelPolicy (ZERO_CHANNEL),
-  m_stack (0),
-  m_standard (WIFI_PHY_STANDARD_80211a)
-{
-}
+MeshHelper::MeshHelper ()
+  : m_nInterfaces (1),
+    m_spreadChannelPolicy (ZERO_CHANNEL),
+    m_stack (0),
+    m_standard (WIFI_PHY_STANDARD_80211a)
+{}
 MeshHelper::~MeshHelper ()
 {
   m_stack = 0;
@@ -192,7 +191,7 @@ MeshHelper::SetAckPolicySelectorForAc (AcIndex ac, std::string type,
   m_ackPolicySelector[ac].Set (n6, v6);
   m_ackPolicySelector[ac].Set (n7, v7);
 }
-void 
+void
 MeshHelper::SetStandard (enum WifiPhyStandard standard)
 {
   m_standard = standard;
@@ -282,7 +281,7 @@ MeshHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
           for (std::vector<Ptr<NetDevice> >::iterator i = ifaces.begin (); i != ifaces.end (); i++)
             {
               wifi = DynamicCast<WifiNetDevice> (*i);
-           
+
               // Handle any random numbers in the PHY objects.
               currentStream += wifi->GetPhy ()->AssignStreams (currentStream);
 
@@ -322,7 +321,7 @@ MeshHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
                   rmac->GetAttribute ("BK_Txop", ptr);
                   Ptr<QosTxop> bk_txop = ptr.Get<QosTxop> ();
                   currentStream += bk_txop->AssignStreams (currentStream);
-               }
+                }
             }
         }
     }

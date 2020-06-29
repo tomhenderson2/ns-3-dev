@@ -39,7 +39,7 @@ NS_OBJECT_ENSURE_REGISTERED (SimpleUeComponentCarrierManager);
 
 /// SimpleUeCcmMacSapProvider class
 class SimpleUeCcmMacSapProvider : public LteMacSapProvider
-{ 
+{
 public:
   /**
    * Constructor
@@ -58,8 +58,7 @@ private:
 
 SimpleUeCcmMacSapProvider::SimpleUeCcmMacSapProvider (SimpleUeComponentCarrierManager* mac)
   : m_mac (mac)
-{
-}
+{}
 
 void
 SimpleUeCcmMacSapProvider::TransmitPdu (TransmitPduParameters params)
@@ -80,7 +79,7 @@ SimpleUeCcmMacSapProvider::ReportBufferStatus (ReportBufferStatusParameters para
 
 /// SimpleUeCcmMacSapUser class
 class SimpleUeCcmMacSapUser : public LteMacSapUser
-{ 
+{
 public:
   /**
    * Constructor
@@ -94,20 +93,18 @@ public:
   virtual void ReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
   virtual void NotifyHarqDeliveryFailure ();
 
-
 private:
   SimpleUeComponentCarrierManager* m_mac; ///< the component carrier manager
 };
 
 SimpleUeCcmMacSapUser::SimpleUeCcmMacSapUser (SimpleUeComponentCarrierManager* mac)
   : m_mac (mac)
-{
-}
+{}
 
 void
 SimpleUeCcmMacSapUser::NotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams)
 {
-  NS_LOG_INFO ("SimpleUeCcmMacSapUser::NotifyTxOpportunity for ccId:"<<(uint32_t)txOpParams.componentCarrierId);
+  NS_LOG_INFO ("SimpleUeCcmMacSapUser::NotifyTxOpportunity for ccId:" << (uint32_t)txOpParams.componentCarrierId);
   m_mac->DoNotifyTxOpportunity (txOpParams);
 }
 
@@ -158,9 +155,9 @@ SimpleUeComponentCarrierManager::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::SimpleUeComponentCarrierManager")
     .SetParent<LteUeComponentCarrierManager> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<SimpleUeComponentCarrierManager> ()
-    ;
+  ;
   return tid;
 }
 
@@ -192,7 +189,7 @@ void
 SimpleUeComponentCarrierManager::DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params)
 {
   NS_LOG_FUNCTION (this);
-   std::map <uint8_t, LteMacSapProvider*>::iterator it =  m_macSapProvidersMap.find (params.componentCarrierId);
+  std::map <uint8_t, LteMacSapProvider*>::iterator it =  m_macSapProvidersMap.find (params.componentCarrierId);
   NS_ABORT_MSG_IF (it == m_macSapProvidersMap.end (), "could not find Sap for ComponentCarrier " << (uint16_t) params.componentCarrierId);
   // with this algorithm all traffic is on Primary Carrier, is it?
   it->second->TransmitPdu (params);
@@ -206,39 +203,39 @@ SimpleUeComponentCarrierManager::DoReportBufferStatus (LteMacSapProvider::Report
   std::map <uint8_t, LteMacSapProvider*>::iterator it =  m_macSapProvidersMap.find (0);
   NS_ABORT_MSG_IF (it == m_macSapProvidersMap.end (), "could not find Sap for ComponentCarrier");
 
-  NS_LOG_DEBUG ("Size of component carrier LC map "<< m_componentCarrierLcMap.size());
+  NS_LOG_DEBUG ("Size of component carrier LC map " << m_componentCarrierLcMap.size ());
 
-  for (std::map <uint8_t, std::map<uint8_t, LteMacSapProvider*> >::iterator ccLcMapIt = m_componentCarrierLcMap.begin();
-                                                                   ccLcMapIt != m_componentCarrierLcMap.end(); ccLcMapIt++)
+  for (std::map <uint8_t, std::map<uint8_t, LteMacSapProvider*> >::iterator ccLcMapIt = m_componentCarrierLcMap.begin ();
+       ccLcMapIt != m_componentCarrierLcMap.end (); ccLcMapIt++)
     {
-      NS_LOG_DEBUG ("BSR from RLC for CC id = "<< (uint16_t)ccLcMapIt->first);
+      NS_LOG_DEBUG ("BSR from RLC for CC id = " << (uint16_t)ccLcMapIt->first);
       std::map <uint8_t, LteMacSapProvider*>::iterator it = ccLcMapIt->second.find (params.lcid);
-      if (it !=ccLcMapIt->second.end())
+      if (it != ccLcMapIt->second.end ())
         {
           it->second->ReportBufferStatus (params);
         }
     }
 }
 
-void 
+void
 SimpleUeComponentCarrierManager::DoNotifyHarqDeliveryFailure ()
 {
- NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION (this);
 }
 
 
-void 
+void
 SimpleUeComponentCarrierManager::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams)
 {
   NS_LOG_FUNCTION (this);
   std::map<uint8_t, LteMacSapUser*>::iterator lcidIt = m_lcAttached.find (txOpParams.lcid);
   NS_ABORT_MSG_IF (lcidIt == m_lcAttached.end (), "could not find LCID" << (uint16_t) txOpParams.lcid);
   NS_LOG_DEBUG (this << " lcid = " << (uint32_t) txOpParams.lcid << " layer= "
-                << (uint16_t) txOpParams.layer << " componentCarierId "
-                << (uint16_t) txOpParams.componentCarrierId << " rnti " << txOpParams.rnti);
+                     << (uint16_t) txOpParams.layer << " componentCarierId "
+                     << (uint16_t) txOpParams.componentCarrierId << " rnti " << txOpParams.rnti);
 
   NS_LOG_DEBUG (this << " MAC is asking component carrier id = " << (uint16_t) txOpParams.componentCarrierId
-                << " with lcid = " << (uint32_t) txOpParams.lcid << " to transmit "<< txOpParams.bytes<< " bytes");
+                     << " with lcid = " << (uint32_t) txOpParams.lcid << " to transmit " << txOpParams.bytes << " bytes");
   (*lcidIt).second->NotifyTxOpportunity (txOpParams);
 }
 void
@@ -276,7 +273,7 @@ SimpleUeComponentCarrierManager::DoRemoveLc (uint8_t lcid)
     }
   NS_ABORT_MSG_IF (res.size () == 0, "LCID " << lcid << " not found in the ComponentCarrierManager map");
 
-  return res; 
+  return res;
 
 }
 
@@ -317,7 +314,7 @@ SimpleUeComponentCarrierManager::DoAddLc (uint8_t lcId,  LteUeCmacSapProvider::L
       elem.lcConfig = lcConfig;
       elem.msu = m_ccmMacSapUser;
       res.insert (res.end (), elem);
-      
+
       ccLcMapIt = m_componentCarrierLcMap.find (ncc);
       if (ccLcMapIt != m_componentCarrierLcMap.end ())
         {
@@ -333,8 +330,8 @@ SimpleUeComponentCarrierManager::DoAddLc (uint8_t lcId,  LteUeCmacSapProvider::L
           ccLcMapIt->second.insert (std::pair <uint8_t, LteMacSapProvider*> (lcId, m_macSapProvidersMap.at (ncc)));
         }
     }
-  
-  return res;  
+
+  return res;
 }
 
 LteMacSapUser*
@@ -369,6 +366,6 @@ SimpleUeComponentCarrierManager::DoConfigureSignalBearer (uint8_t lcid,  LteUeCm
     }
 
   return m_ccmMacSapUser;
- } 
+}
 
 } // end of namespace ns3

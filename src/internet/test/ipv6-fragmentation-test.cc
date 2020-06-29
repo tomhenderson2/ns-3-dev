@@ -71,33 +71,57 @@ class UdpSocketImpl;
  *
  * \brief Tag used in IPv6 Fragmentation Test
  */
-class IPv6TestTag : public Tag {
+class IPv6TestTag : public Tag
+{
 private:
   uint64_t token; //!< Token carried by the tag.
+
 public:
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId () {
+  static TypeId GetTypeId ()
+  {
     static TypeId tid = TypeId ("ns3::IPv6TestTag").SetParent<Tag> ().AddConstructor<IPv6TestTag> ();
     return tid;
   }
-  virtual TypeId GetInstanceTypeId () const { return GetTypeId (); }
-  virtual uint32_t GetSerializedSize () const { return sizeof (token); }
-  virtual void Serialize (TagBuffer buffer) const { buffer.WriteU64 (token); }
-  virtual void Deserialize (TagBuffer buffer) { token = buffer.ReadU64 (); }
-  virtual void Print (std::ostream &os) const { os << "token=" << token; }
+  virtual TypeId GetInstanceTypeId () const
+  {
+    return GetTypeId ();
+  }
+  virtual uint32_t GetSerializedSize () const
+  {
+    return sizeof (token);
+  }
+  virtual void Serialize (TagBuffer buffer) const
+  {
+    buffer.WriteU64 (token);
+  }
+  virtual void Deserialize (TagBuffer buffer)
+  {
+    token = buffer.ReadU64 ();
+  }
+  virtual void Print (std::ostream &os) const
+  {
+    os << "token=" << token;
+  }
   /**
    * \brief Set the token.
    * \param token The token.
    */
-  void SetToken (uint64_t token) { this->token = token; }
+  void SetToken (uint64_t token)
+  {
+    this->token = token;
+  }
   /**
    * \brief Get the token.
    * \returns The token.
    */
-  uint64_t GetToken () { return token; }
+  uint64_t GetToken ()
+  {
+    return token;
+  }
 };
 
 
@@ -474,7 +498,7 @@ Ipv6FragmentationTest::DoRun (void)
   // We check tags
   clientDevErrorModel->Disable ();
   serverDevErrorModel->Disable ();
-  for (int i= 0; i<5; i++)
+  for (int i = 0; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 

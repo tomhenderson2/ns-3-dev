@@ -38,7 +38,7 @@ namespace ns3 {
 
 // class LteRlcSapProvider;
 // class LteRlcSapUser;
-// 
+//
 // class LteMacSapProvider;
 // class LteMacSapUser;
 
@@ -53,6 +53,7 @@ class LteRlc : public Object // SimpleRefCount<LteRlc>
   friend class LteRlcSpecificLteMacSapUser;
   /// allow LteRlcSpecificLteRlcSapProvider<LteRlc> class friend access
   friend class LteRlcSpecificLteRlcSapProvider<LteRlc>;
+
 public:
   LteRlc ();
   virtual ~LteRlc ();
@@ -114,7 +115,7 @@ public:
    *             the sending RLC instance.
    * \param [in] bytes The number of bytes to transmit
    */
-  typedef void (* NotifyTxTracedCallback)
+  typedef void (*NotifyTxTracedCallback)
     (uint16_t rnti, uint8_t lcid, uint32_t bytes);
 
   /**
@@ -126,17 +127,17 @@ public:
    * \param [in] bytes The packet size.
    * \param [in] delay Delay since sender timestamp, in ns.
    */
-  typedef void (* ReceiveTracedCallback)
+  typedef void (*ReceiveTracedCallback)
     (uint16_t rnti, uint8_t lcid, uint32_t bytes, uint64_t delay);
 
   /// \todo MRE What is the sense to duplicate all the interfaces here???
   // NB to avoid the use of multiple inheritance
-  
+
 protected:
   // Interface forwarded by LteRlcSapProvider
   /**
    * Transmit PDCP PDU
-   * 
+   *
    * \param p packet
    */
   virtual void DoTransmitPdcpPdu (Ptr<Packet> p) = 0;
@@ -149,17 +150,17 @@ protected:
    * Notify transmit opportunity
    *
    * \param params LteMacSapUser::TxOpportunityParameters
-   */ 
+   */
   virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters params) = 0;
   /**
    * Notify HARQ delivery failure
-   */ 
+   */
   virtual void DoNotifyHarqDeliveryFailure () = 0;
   /**
    * Receive PDU function
    *
    * \param params the LteMacSapUser::ReceivePduParameters
-   */ 
+   */
   virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters params) = 0;
 
   LteMacSapUser* m_macSapUser; ///< MAC SAP user
@@ -206,8 +207,6 @@ public:
   virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
   virtual void DoNotifyHarqDeliveryFailure ();
   virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
-
-
 
 private:
   /// Report buffer status

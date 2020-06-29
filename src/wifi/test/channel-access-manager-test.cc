@@ -130,8 +130,7 @@ class MacLowStub : public MacLow
 {
 public:
   MacLowStub ()
-  {
-  }
+  {}
   /**
    * This function indicates whether Simulator::Now is in the CF period.
    *
@@ -177,7 +176,6 @@ public:
    * \param i the index of the Txop
    */
   void NotifyChannelSwitching (uint32_t i);
-
 
 private:
   /**
@@ -302,7 +300,7 @@ private:
    * \param expectedGrantTime the expected grant time
    * \param state TxopTest
    */
-  void DoAccessRequest (uint64_t txTime, uint64_t expectedGrantTime, Ptr<TxopTest<TxopType>> state);
+  void DoAccessRequest (uint64_t txTime, uint64_t expectedGrantTime, Ptr<TxopTest<TxopType> > state);
   /**
    * Add CCA busy event function
    * \param at the event time
@@ -322,7 +320,7 @@ private:
    */
   void AddRxStartEvt (uint64_t at, uint64_t duration);
 
-  typedef std::vector<Ptr<TxopTest<TxopType>>> TxopTests; //!< the TXOP tests typedef
+  typedef std::vector<Ptr<TxopTest<TxopType> > > TxopTests; //!< the TXOP tests typedef
 
   Ptr<MacLowStub> m_low; //!< the MAC low stubbed
   Ptr<ChannelAccessManager> m_ChannelAccessManager; //!< the channel access manager
@@ -342,8 +340,7 @@ TxopTest<TxopType>::TxopTest (ChannelAccessManagerTest<TxopType> *test, uint32_t
   : m_test (test),
     m_i (i),
     m_accessRequested (false)
-{
-}
+{}
 
 template <typename TxopType>
 void
@@ -406,26 +403,23 @@ TxopTest<TxopType>::NotifyChannelSwitching (void)
 template <typename TxopType>
 void
 TxopTest<TxopType>::NotifySleep (void)
-{
-}
+{}
 
 template <typename TxopType>
 void
 TxopTest<TxopType>::NotifyWakeUp (void)
-{
-}
+{}
 
 template <typename TxopType>
 ChannelAccessManagerTest<TxopType>::ChannelAccessManagerTest ()
   : TestCase ("ChannelAccessManager")
-{
-}
+{}
 
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::NotifyAccessGranted (uint32_t i)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[i];
+  Ptr<TxopTest<TxopType> > state = m_txop[i];
   NS_TEST_EXPECT_MSG_EQ (state->m_expectedGrants.empty (), false, "Have expected grants");
   if (!state->m_expectedGrants.empty ())
     {
@@ -450,7 +444,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::NotifyInternalCollision (uint32_t i)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[i];
+  Ptr<TxopTest<TxopType> > state = m_txop[i];
   NS_TEST_EXPECT_MSG_EQ (state->m_expectedInternalCollision.empty (), false, "Have expected internal collisions");
   if (!state->m_expectedInternalCollision.empty ())
     {
@@ -465,7 +459,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::GenerateBackoff (uint32_t i)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[i];
+  Ptr<TxopTest<TxopType> > state = m_txop[i];
   NS_TEST_EXPECT_MSG_EQ (state->m_expectedBackoff.empty (), false, "Have expected backoffs");
   if (!state->m_expectedBackoff.empty ())
     {
@@ -480,7 +474,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::NotifyChannelSwitching (uint32_t i)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[i];
+  Ptr<TxopTest<TxopType> > state = m_txop[i];
   if (!state->m_expectedGrants.empty ())
     {
       std::pair<uint64_t, uint64_t> expected = state->m_expectedGrants.front ();
@@ -494,7 +488,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::ExpectInternalCollision (uint64_t time, uint32_t nSlots, uint32_t from)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[from];
+  Ptr<TxopTest<TxopType> > state = m_txop[from];
   struct TxopTest<TxopType>::ExpectedBackoff col;
   col.at = time;
   col.nSlots = nSlots;
@@ -505,7 +499,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::ExpectBackoff (uint64_t time, uint32_t nSlots, uint32_t from)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[from];
+  Ptr<TxopTest<TxopType> > state = m_txop[from];
   struct TxopTest<TxopType>::ExpectedBackoff backoff;
   backoff.at = time;
   backoff.nSlots = nSlots;
@@ -546,7 +540,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::AddTxop (uint32_t aifsn)
 {
-  Ptr<TxopTest<TxopType>> txop = CreateObject<TxopTest<TxopType>> (this, m_txop.size ());
+  Ptr<TxopTest<TxopType> > txop = CreateObject<TxopTest<TxopType> > (this, m_txop.size ());
   txop->SetAifsn (aifsn);
   m_txop.push_back (txop);
   txop->SetChannelAccessManager (m_ChannelAccessManager);
@@ -562,7 +556,7 @@ ChannelAccessManagerTest<TxopType>::EndTest (void)
 
   for (typename TxopTests::const_iterator i = m_txop.begin (); i != m_txop.end (); i++)
     {
-      Ptr<TxopTest<TxopType>> state = *i;
+      Ptr<TxopTest<TxopType> > state = *i;
       NS_TEST_EXPECT_MSG_EQ (state->m_expectedGrants.empty (), true, "Have no expected grants");
       NS_TEST_EXPECT_MSG_EQ (state->m_expectedInternalCollision.empty (), true, "Have no internal collisions");
       NS_TEST_EXPECT_MSG_EQ (state->m_expectedBackoff.empty (), true, "Have no expected backoffs");
@@ -647,7 +641,7 @@ ChannelAccessManagerTest<TxopType>::AddAckTimeoutReset (uint64_t at)
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::AddAccessRequest (uint64_t at, uint64_t txTime,
-                                            uint64_t expectedGrantTime, uint32_t from)
+                                                      uint64_t expectedGrantTime, uint32_t from)
 {
   AddAccessRequestWithSuccessfullAck (at, txTime, expectedGrantTime, 0, from);
 }
@@ -655,7 +649,7 @@ ChannelAccessManagerTest<TxopType>::AddAccessRequest (uint64_t at, uint64_t txTi
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::AddAccessRequestWithAckTimeout (uint64_t at, uint64_t txTime,
-                                                          uint64_t expectedGrantTime, uint32_t from)
+                                                                    uint64_t expectedGrantTime, uint32_t from)
 {
   Simulator::Schedule (MicroSeconds (at) - Now (),
                        &ChannelAccessManagerTest::DoAccessRequest, this,
@@ -665,7 +659,7 @@ ChannelAccessManagerTest<TxopType>::AddAccessRequestWithAckTimeout (uint64_t at,
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::AddAccessRequestWithSuccessfullAck (uint64_t at, uint64_t txTime,
-                                                              uint64_t expectedGrantTime, uint32_t ackDelay, uint32_t from)
+                                                                        uint64_t expectedGrantTime, uint32_t ackDelay, uint32_t from)
 {
   NS_ASSERT (ackDelay < m_ackTimeoutValue);
   Simulator::Schedule (MicroSeconds (at) - Now (),
@@ -677,7 +671,7 @@ ChannelAccessManagerTest<TxopType>::AddAccessRequestWithSuccessfullAck (uint64_t
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::DoAccessRequest (uint64_t txTime, uint64_t expectedGrantTime,
-                                                     Ptr<TxopTest<TxopType>> state)
+                                                     Ptr<TxopTest<TxopType> > state)
 {
   if (m_ChannelAccessManager->NeedBackoffUponAccess (state))
     {

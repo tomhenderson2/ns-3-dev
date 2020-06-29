@@ -30,12 +30,10 @@ NS_LOG_COMPONENT_DEFINE ("PppHeader");
 NS_OBJECT_ENSURE_REGISTERED (PppHeader);
 
 PppHeader::PppHeader ()
-{
-}
+{}
 
 PppHeader::~PppHeader ()
-{
-}
+{}
 
 TypeId
 PppHeader::GetTypeId (void)
@@ -54,23 +52,23 @@ PppHeader::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 
-void 
+void
 PppHeader::Print (std::ostream &os) const
 {
   std::string proto;
 
-  switch(m_protocol)
+  switch (m_protocol)
     {
-    case 0x0021: /* IPv4 */
-      proto = "IP (0x0021)";
-      break;
-    case 0x0057: /* IPv6 */
-      proto = "IPv6 (0x0057)";
-      break;
-    default:
-      NS_ASSERT_MSG (false, "PPP Protocol number not defined!");
+      case 0x0021: /* IPv4 */
+        proto = "IP (0x0021)";
+        break;
+      case 0x0057: /* IPv6 */
+        proto = "IPv6 (0x0057)";
+        break;
+      default:
+        NS_ASSERT_MSG (false, "PPP Protocol number not defined!");
     }
-  os << "Point-to-Point Protocol: " << proto; 
+  os << "Point-to-Point Protocol: " << proto;
 }
 
 uint32_t
@@ -95,7 +93,7 @@ PppHeader::Deserialize (Buffer::Iterator start)
 void
 PppHeader::SetProtocol (uint16_t protocol)
 {
-  m_protocol=protocol;
+  m_protocol = protocol;
 }
 
 uint16_t

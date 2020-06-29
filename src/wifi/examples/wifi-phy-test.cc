@@ -95,16 +95,14 @@ PsrExperiment::Receive (Ptr<WifiPsdu> psdu, double snr, WifiTxVector txVector, s
 }
 
 PsrExperiment::PsrExperiment ()
-{
-}
+{}
 PsrExperiment::Input::Input ()
   : distance (5.0),
     txMode ("OfdmRate6Mbps"),
     txPowerLevel (0),
     packetSize (2304),
     nPackets (400)
-{
-}
+{}
 
 struct PsrExperiment::Output
 PsrExperiment::Run (struct PsrExperiment::Input input)
@@ -180,6 +178,7 @@ public:
    * \returns the experiment output
    */
   struct CollisionExperiment::Output Run (struct CollisionExperiment::Input input);
+
 private:
   /// Send A function
   void SendA (void) const;
@@ -243,8 +242,7 @@ CollisionExperiment::Receive (Ptr<WifiPsdu> psdu, double snr, WifiTxVector txVec
 }
 
 CollisionExperiment::CollisionExperiment ()
-{
-}
+{}
 CollisionExperiment::Input::Input ()
   : interval (MicroSeconds (0)),
     xA (-5),
@@ -256,8 +254,7 @@ CollisionExperiment::Input::Input ()
     packetSizeA (2304),
     packetSizeB (2304),
     nPackets (400)
-{
-}
+{}
 
 struct CollisionExperiment::Output
 CollisionExperiment::Run (struct CollisionExperiment::Input input)

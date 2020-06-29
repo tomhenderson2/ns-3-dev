@@ -430,7 +430,7 @@ private:
   class AnimPacketInfo
 
   {
-public:
+  public:
     AnimPacketInfo ();
     /**
      * Constructor
@@ -562,7 +562,7 @@ public:
   /// AnimXmlElement class
   class AnimXmlElement
   {
-public:
+  public:
     /**
      * Constructor
      *
@@ -595,7 +595,7 @@ public:
      */
     std::string ToString (bool autoClose = true);
 
-private:
+  private:
     std::string m_tagName; ///< tag name
     std::string m_text; ///< element string
     std::vector<std::string> m_attributes; ///< list of attributes
