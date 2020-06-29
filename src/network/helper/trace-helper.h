@@ -566,12 +566,14 @@ public:
   /**
    * @brief Construct a PcapHelperForDevice
    */
-  PcapHelperForDevice () {}
+  PcapHelperForDevice ()
+  {}
 
   /**
    * @brief Destroy a PcapHelperForDevice
    */
-  virtual ~PcapHelperForDevice () {}
+  virtual ~PcapHelperForDevice ()
+  {}
 
   /**
    * @brief Enable pcap output the indicated net device.
@@ -655,12 +657,14 @@ public:
   /**
    * @brief Construct an AsciiTraceHelperForDevice.
    */
-  AsciiTraceHelperForDevice () {}
+  AsciiTraceHelperForDevice ()
+  {}
 
   /**
    * @brief Destroy an AsciiTraceHelperForDevice.
    */
-  virtual ~AsciiTraceHelperForDevice () {}
+  virtual ~AsciiTraceHelperForDevice ()
+  {}
 
   /**
    * @brief Enable ascii trace output on the indicated net device.

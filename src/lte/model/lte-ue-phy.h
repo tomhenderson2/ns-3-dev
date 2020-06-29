@@ -307,8 +307,7 @@ public:
    * \param [in] oldState
    * \param [in] newState
    */
-  typedef void (*StateTracedCallback)
-    (uint16_t cellId, uint16_t rnti, State oldState, State newState);
+  typedef void (*StateTracedCallback)(uint16_t cellId, uint16_t rnti, State oldState, State newState);
 
   /**
    * TracedCallback signature for cell RSRP and SINR report.
@@ -319,9 +318,8 @@ public:
    * \param [in] sinr
    * \param [in] componentCarrierId
    */
-  typedef void (*RsrpSinrTracedCallback)
-    (uint16_t cellId, uint16_t rnti,
-    double rsrp, double sinr, uint8_t componentCarrierId);
+  typedef void (*RsrpSinrTracedCallback)(uint16_t cellId, uint16_t rnti,
+                                         double rsrp, double sinr, uint8_t componentCarrierId);
 
   /**
    * TracedCallback signature for cell RSRP and RSRQ.
@@ -333,9 +331,8 @@ public:
    * \param [in] isServingCell
    * \param [in] componentCarrierId
    */
-  typedef void (*RsrpRsrqTracedCallback)
-    (uint16_t rnti, uint16_t cellId, double rsrp, double rsrq,
-    bool isServingCell, uint8_t componentCarrierId);
+  typedef void (*RsrpRsrqTracedCallback)(uint16_t rnti, uint16_t cellId, double rsrp, double rsrq,
+                                         bool isServingCell, uint8_t componentCarrierId);
 
   /**
    * TracedCallback signature for UL Phy resource blocks.
@@ -343,8 +340,7 @@ public:
    * \param [in] rnti
    * \param [in] rbs Vector of resource blocks allocated for UL.
    */
-  typedef void (*UlPhyResourceBlocksTracedCallback)
-    (uint16_t rnti, const std::vector<int>& rbs);
+  typedef void (*UlPhyResourceBlocksTracedCallback)(uint16_t rnti, const std::vector<int>& rbs);
 
   /**
    * TracedCallback signature for spectral value.
@@ -352,8 +348,7 @@ public:
    * \param [in] rnti
    * \param [in] psd The spectral power density.
    */
-  typedef void (*PowerSpectralDensityTracedCallback)
-    (uint16_t rnti, Ptr<SpectrumValue> psd);
+  typedef void (*PowerSpectralDensityTracedCallback)(uint16_t rnti, Ptr<SpectrumValue> psd);
 
 private:
 

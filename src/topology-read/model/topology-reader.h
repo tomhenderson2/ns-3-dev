@@ -234,7 +234,7 @@ private:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* TOPOLOGY_READER_H */

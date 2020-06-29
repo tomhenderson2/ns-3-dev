@@ -168,10 +168,10 @@ int main (int argc, char **argv)
 
   std::ofstream out (CSVfileName.c_str ());
   out << "SimulationSecond," <<
-  "ReceiveRate," <<
-  "PacketsReceived," <<
-  "NumberOfSinks," <<
-  std::endl;
+    "ReceiveRate," <<
+    "PacketsReceived," <<
+    "NumberOfSinks," <<
+    std::endl;
   out.close ();
 
   SeedManager::SetSeed (12345);

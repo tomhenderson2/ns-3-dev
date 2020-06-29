@@ -60,8 +60,8 @@ private:
 
 LteEarfcnTestCase::LteEarfcnTestCase (const char* str, uint32_t earfcn, double f)
   :   TestCase (str),
-    m_earfcn (earfcn),
-    m_f (f)
+      m_earfcn (earfcn),
+      m_f (f)
 {
   NS_LOG_FUNCTION (this << str << earfcn << f);
 }

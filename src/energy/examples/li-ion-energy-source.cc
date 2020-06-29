@@ -48,7 +48,7 @@ static void
 PrintCellInfo (Ptr<LiIonEnergySource> es)
 {
   std::cout << "At " << Simulator::Now ().GetSeconds () << " Cell voltage: " << es->GetSupplyVoltage () << " V Remaining Capacity: " <<
-  es->GetRemainingEnergy () / (3.6 * 3600) << " Ah" << std::endl;
+    es->GetRemainingEnergy () / (3.6 * 3600) << " Ah" << std::endl;
 
   if (!Simulator::IsFinished ())
     {

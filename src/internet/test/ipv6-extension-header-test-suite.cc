@@ -43,7 +43,8 @@ using namespace ns3;
 class TestEmptyOptionField : public TestCase
 {
 public:
-  TestEmptyOptionField () : TestCase ("TestEmptyOptionField") {}
+  TestEmptyOptionField () : TestCase ("TestEmptyOptionField")
+  {}
 
   virtual void DoRun ()
   {
@@ -104,7 +105,8 @@ public:
 class TestOptionWithoutAlignment : public TestCase
 {
 public:
-  TestOptionWithoutAlignment () : TestCase ("TestOptionWithoutAlignment") {}
+  TestOptionWithoutAlignment () : TestCase ("TestOptionWithoutAlignment")
+  {}
 
   virtual void DoRun ()
   {
@@ -181,7 +183,8 @@ public:
 class TestOptionWithAlignment : public TestCase
 {
 public:
-  TestOptionWithAlignment () : TestCase ("TestOptionWithAlignment") {}
+  TestOptionWithAlignment () : TestCase ("TestOptionWithAlignment")
+  {}
 
   virtual void DoRun ()
   {
@@ -230,7 +233,8 @@ public:
 class TestFulfilledAlignment : public TestCase
 {
 public:
-  TestFulfilledAlignment () : TestCase ("TestCorrectAlignment") {}
+  TestFulfilledAlignment () : TestCase ("TestCorrectAlignment")
+  {}
 
   virtual void DoRun ()
   {

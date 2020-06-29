@@ -170,14 +170,14 @@ int main (int argc, char *argv[])
 
   std::cout << "wifiType: " << wifiType << " distance: " << distance << "m; time: " << simulationTime << "; TxPower: 16 dBm (40 mW)" << std::endl;
   std::cout << std::setw (5) << "index" <<
-  std::setw (6) << "MCS" <<
-  std::setw (13) << "Rate (Mb/s)" <<
-  std::setw (12) << "Tput (Mb/s)" <<
-  std::setw (10) << "Received " <<
-  std::setw (12) << "Signal (dBm)" <<
-  std::setw (12) << "Noi+Inf(dBm)" <<
-  std::setw (9) << "SNR (dB)" <<
-  std::endl;
+    std::setw (6) << "MCS" <<
+    std::setw (13) << "Rate (Mb/s)" <<
+    std::setw (12) << "Tput (Mb/s)" <<
+    std::setw (10) << "Received " <<
+    std::setw (12) << "Signal (dBm)" <<
+    std::setw (12) << "Noi+Inf(dBm)" <<
+    std::setw (9) << "SNR (dB)" <<
+    std::endl;
   for (uint16_t i = startIndex; i <= stopIndex; i++)
     {
       uint32_t payloadSize;
@@ -578,24 +578,24 @@ int main (int argc, char *argv[])
           throughput = totalBytesRx * 8 / (simulationTime * 1000000.0); //Mbit/s
         }
       std::cout << std::setw (5) << i <<
-      std::setw (6) << (i % 8) <<
-      std::setprecision (2) << std::fixed <<
-      std::setw (10) << datarate <<
-      std::setw (12) << throughput <<
-      std::setw (8) << totalPacketsThrough;
+        std::setw (6) << (i % 8) <<
+        std::setprecision (2) << std::fixed <<
+        std::setw (10) << datarate <<
+        std::setw (12) << throughput <<
+        std::setw (8) << totalPacketsThrough;
       if (totalPacketsThrough > 0)
         {
           std::cout << std::setw (12) << g_signalDbmAvg <<
-          std::setw (12) << g_noiseDbmAvg <<
-          std::setw (12) << (g_signalDbmAvg - g_noiseDbmAvg) <<
-          std::endl;
+            std::setw (12) << g_noiseDbmAvg <<
+            std::setw (12) << (g_signalDbmAvg - g_noiseDbmAvg) <<
+            std::endl;
         }
       else
         {
           std::cout << std::setw (12) << "N/A" <<
-          std::setw (12) << "N/A" <<
-          std::setw (12) << "N/A" <<
-          std::endl;
+            std::setw (12) << "N/A" <<
+            std::setw (12) << "N/A" <<
+            std::endl;
         }
       Simulator::Destroy ();
     }

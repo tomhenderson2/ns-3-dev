@@ -154,7 +154,8 @@ XmlConfigSave::Attributes (void)
   {
   public:
     XmlTextAttributeIterator (xmlTextWriterPtr writer)
-      : m_writer (writer) {}
+      : m_writer (writer)
+    {}
 
   private:
     virtual void DoVisitAttribute (Ptr<Object> object, std::string name)

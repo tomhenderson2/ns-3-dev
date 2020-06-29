@@ -147,7 +147,8 @@ class UanPhyListener
 {
 public:
   /** Default destructor */
-  virtual ~UanPhyListener () { }
+  virtual ~UanPhyListener ()
+  { }
   /** Called when UanPhy begins receiving packet. */
   virtual void NotifyRxStart (void) = 0;
   /** Called when UanPhy finishes receiving packet without error. */
@@ -210,8 +211,7 @@ public:
    * \param [in] sinr The SINR.
    * \param [in] mode The channel mode.
    */
-  typedef void (*TracedCallback)
-    (Ptr<const Packet> pkt, double sinr, UanTxMode mode);
+  typedef void (*TracedCallback)(Ptr<const Packet> pkt, double sinr, UanTxMode mode);
 
 
   /**

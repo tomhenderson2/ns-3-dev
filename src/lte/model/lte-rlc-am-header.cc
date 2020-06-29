@@ -642,4 +642,4 @@ uint32_t LteRlcAmHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-}; // namespace ns3
+}  // namespace ns3

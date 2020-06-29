@@ -56,7 +56,7 @@ private:
 
 
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif /* LTE_VENDOR_SPECIFIC_PARAMETERS */
 

@@ -388,10 +388,10 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
                       NS_LOG_LOGIC ("Did not reach a destination! stoptime = " << last_pos[iNodeId].m_targetArrivalTime << ", at = " <<  at);
                       double actuallytraveled = at - last_pos[iNodeId].m_travelStartTime;
                       Vector reached = Vector (
-                          last_pos[iNodeId].m_startPosition.x + last_pos[iNodeId].m_speed.x * actuallytraveled,
-                          last_pos[iNodeId].m_startPosition.y + last_pos[iNodeId].m_speed.y * actuallytraveled,
-                          0
-                          );
+                        last_pos[iNodeId].m_startPosition.x + last_pos[iNodeId].m_speed.x * actuallytraveled,
+                        last_pos[iNodeId].m_startPosition.y + last_pos[iNodeId].m_speed.y * actuallytraveled,
+                        0
+                        );
                       NS_LOG_LOGIC ("Final point = " << last_pos[iNodeId].m_finalPosition << ", actually reached = " << reached);
                       last_pos[iNodeId].m_stopEvent.Cancel ();
                       last_pos[iNodeId].m_finalPosition = reached;

@@ -139,8 +139,8 @@ SteadyStateRandomWaypointMobilityModel::DoInitializePrivate (void)
   double b = m_maxY - m_minY;
   double v0 = m_minSpeed;
   double v1 = m_maxSpeed;
-  double log1 = b * b / a*std::log (std::sqrt ((a * a) / (b * b) + 1) + a / b);
-  double log2 = a * a / b*std::log (std::sqrt ((b * b) / (a * a) + 1) + b / a);
+  double log1 = b * b / a * std::log (std::sqrt ((a * a) / (b * b) + 1) + a / b);
+  double log2 = a * a / b * std::log (std::sqrt ((b * b) / (a * a) + 1) + b / a);
   double expectedTravelTime = 1.0 / 6.0 * (log1 + log2);
   expectedTravelTime += 1.0 / 15.0 * ((a * a * a) / (b * b) + (b * b * b) / (a * a)) -
     1.0 / 15.0 * std::sqrt (a * a + b * b) * ((a * a) / (b * b) + (b * b) / (a * a) - 3);

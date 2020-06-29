@@ -71,8 +71,7 @@ public:
    * \param [in] preambleTxCounter
    * \param [in] maxPreambleTxLimit
    */
-  typedef void (*RaResponseTimeoutTracedCallback)
-    (uint64_t imsi, bool contention, uint8_t preambleTxCounter, uint8_t maxPreambleTxLimit);
+  typedef void (*RaResponseTimeoutTracedCallback)(uint64_t imsi, bool contention, uint8_t preambleTxCounter, uint8_t maxPreambleTxLimit);
 
   /**
   * \brief Get the LTE MAC SAP provider

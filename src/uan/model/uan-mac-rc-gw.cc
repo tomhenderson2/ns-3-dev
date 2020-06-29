@@ -547,7 +547,7 @@ UanMacRcGw::ComputeAlpha (uint32_t totalFrames, uint32_t totalBytes, uint32_t n,
     }
   else
     {
-      double w = totalBytes * 8.0 + totalFrames*m_sifs.GetSeconds () * m_totalRate;
+      double w = totalBytes * 8.0 + totalFrames * m_sifs.GetSeconds () * m_totalRate;
       double v = m_rtsSize * 8.0 + 2 * lrae;
       double u = (2 * m_maxDelta.GetSeconds () - 2 * deltaK) * m_totalRate;
 

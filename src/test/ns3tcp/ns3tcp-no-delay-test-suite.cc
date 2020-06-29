@@ -48,7 +48,8 @@ class Ns3TcpNoDelayTestCase : public TestCase
 {
 public:
   Ns3TcpNoDelayTestCase (bool noDelay);
-  virtual ~Ns3TcpNoDelayTestCase () {}
+  virtual ~Ns3TcpNoDelayTestCase ()
+  {}
 
 private:
   virtual void DoRun (void);

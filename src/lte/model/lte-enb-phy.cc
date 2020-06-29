@@ -1174,4 +1174,4 @@ LteEnbPhy::ReportUlHarqFeedback (UlInfoListElement_s mes)
   m_enbPhySapUser->UlInfoListElementHarqFeeback (mes);
 }
 
-};
+}

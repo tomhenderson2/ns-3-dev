@@ -213,7 +213,7 @@ RandomWalk2dOutdoorMobilityModel::IsLineClearOfBuildings ( Vector currentPositio
                                     << " intersects the line between " << currentPosition
                                     << " and " << nextPosition);
           auto intersection = CalculateIntersectionFromOutside (
-              currentPosition, nextPosition, (*bit)->GetBoundaries ());
+            currentPosition, nextPosition, (*bit)->GetBoundaries ());
           double distance = CalculateDistance (intersection, currentPosition);
           intersectBuilding = true;
           if (distance < minIntersectionDistance)

@@ -327,8 +327,8 @@ Ipv4AddressGeneratorImpl::GetAddress (
   uint32_t index = MaskToIndex (mask);
 
   return Ipv4Address (
-           (m_netTable[index].network << m_netTable[index].shift) |
-           m_netTable[index].addr);
+    (m_netTable[index].network << m_netTable[index].shift) |
+    m_netTable[index].addr);
 }
 
 Ipv4Address
@@ -348,8 +348,8 @@ Ipv4AddressGeneratorImpl::NextAddress (const Ipv4Mask mask)
                        "Ipv4AddressGeneratorImpl::NextAddress(): Address overflow");
 
   Ipv4Address addr = Ipv4Address (
-      (m_netTable[index].network << m_netTable[index].shift) |
-      m_netTable[index].addr);
+    (m_netTable[index].network << m_netTable[index].shift) |
+    m_netTable[index].addr);
 
   ++m_netTable[index].addr;
 //

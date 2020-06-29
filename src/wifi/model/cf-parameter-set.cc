@@ -149,9 +149,9 @@ std::ostream &
 operator << (std::ostream &os, const CfParameterSet &cfParameterSet)
 {
   os <<  (uint16_t)cfParameterSet.GetCFPCount ()
-  << "|" << (uint16_t)cfParameterSet.GetCFPPeriod ()
-  << "|" << cfParameterSet.GetCFPMaxDurationUs ()
-  << "|" << cfParameterSet.GetCFPDurRemainingUs ();
+     << "|" << (uint16_t)cfParameterSet.GetCFPPeriod ()
+     << "|" << cfParameterSet.GetCFPMaxDurationUs ()
+     << "|" << cfParameterSet.GetCFPDurRemainingUs ();
 
   return os;
 }

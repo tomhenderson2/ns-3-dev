@@ -63,6 +63,6 @@ public:
 private:
   uint32_t m_len; ///< length
 };
-};
+}
 #endif
 

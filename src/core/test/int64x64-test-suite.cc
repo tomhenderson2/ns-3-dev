@@ -106,14 +106,14 @@ std::ostream & operator << (std::ostream & os, const Printer & p)
   if (p.m_haveInt)
     {
       os << std::fixed << std::setprecision (22)
-      << p.m_value;
+         << p.m_value;
 
     }
 
   os << std::hex  << std::setfill ('0')
-  << " (0x" << std::setw (16) << p.m_high
-  << " 0x"  << std::setw (16) << p.m_low  << ")"
-  << std::dec  << std::setfill (' ');
+     << " (0x" << std::setw (16) << p.m_high
+     << " 0x"  << std::setw (16) << p.m_low  << ")"
+     << std::dec  << std::setfill (' ');
   return os;
 }
 
@@ -1207,7 +1207,7 @@ Int64x64ImplTestCase::DoRun (void)
         break;
       default:
         std::cout << "unknown!";
-        /* *NS_CHECK_STYLE_ON* */
+      /* *NS_CHECK_STYLE_ON* */
     }
   std::cout << std::endl;
 

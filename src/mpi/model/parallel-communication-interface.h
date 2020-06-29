@@ -50,7 +50,8 @@ public:
   /**
     * Destructor
     */
-  virtual ~ParallelCommunicationInterface () {}
+  virtual ~ParallelCommunicationInterface ()
+  {}
   /**
    * Deletes storage used by the parallel environment.
    */

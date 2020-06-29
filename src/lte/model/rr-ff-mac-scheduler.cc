@@ -52,9 +52,9 @@ NS_OBJECT_ENSURE_REGISTERED (RrFfMacScheduler);
 
 RrFfMacScheduler::RrFfMacScheduler ()
   :   m_cschedSapUser (0),
-    m_schedSapUser (0),
-    m_nextRntiDl (0),
-    m_nextRntiUl (0)
+      m_schedSapUser (0),
+      m_nextRntiDl (0),
+      m_nextRntiUl (0)
 {
   m_amc = CreateObject <LteAmc> ();
   m_cschedSapProvider = new MemberCschedSapProvider<RrFfMacScheduler> (this);

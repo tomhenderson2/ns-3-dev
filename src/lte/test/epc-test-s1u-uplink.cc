@@ -141,11 +141,11 @@ EpsBearerTagUdpClient::GetTypeId (void)
                    MakeTimeAccessor (&EpsBearerTagUdpClient::m_interval),
                    MakeTimeChecker ())
     .AddAttribute (
-      "RemoteAddress",
-      "The destination Ipv4Address of the outbound packets",
-      Ipv4AddressValue (),
-      MakeIpv4AddressAccessor (&EpsBearerTagUdpClient::m_peerAddress),
-      MakeIpv4AddressChecker ())
+    "RemoteAddress",
+    "The destination Ipv4Address of the outbound packets",
+    Ipv4AddressValue (),
+    MakeIpv4AddressAccessor (&EpsBearerTagUdpClient::m_peerAddress),
+    MakeIpv4AddressChecker ())
     .AddAttribute ("RemotePort", "The destination port of the outbound packets",
                    UintegerValue (100),
                    MakeUintegerAccessor (&EpsBearerTagUdpClient::m_peerPort),

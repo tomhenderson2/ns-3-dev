@@ -63,17 +63,17 @@ void Create2dPlot ()
 
   // Create the 2-D dataset.
   for (time = -5.0; time <= +5.0; time += 1.0)
-  {
-  // Calculate the 2-D curve
-  //
-  //                   2
-  //     value  =  time   .
-  //
-  value = time * time;
+    {
+      // Calculate the 2-D curve
+      //
+      //                   2
+      //     value  =  time   .
+      //
+      value = time * time;
 
-  // Add this point to the plot.
-  aggregator->Write2d (datasetContext, time, value);
-  }
+      // Add this point to the plot.
+      aggregator->Write2d (datasetContext, time, value);
+    }
 
   // Disable logging of data for the aggregator.
   aggregator->Disable ();

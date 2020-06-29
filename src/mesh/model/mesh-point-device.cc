@@ -468,19 +468,19 @@ MeshPointDevice::Report (std::ostream & os) const
 {
   NS_LOG_FUNCTION (this);
   os << "<Statistics" << std::endl <<
-  "txUnicastData=\"" << m_txStats.unicastData << "\"" << std::endl <<
-  "txUnicastDataBytes=\"" << m_txStats.unicastDataBytes << "\"" << std::endl <<
-  "txBroadcastData=\"" << m_txStats.broadcastData << "\"" << std::endl <<
-  "txBroadcastDataBytes=\"" << m_txStats.broadcastDataBytes << "\"" << std::endl <<
-  "rxUnicastData=\"" << m_rxStats.unicastData << "\"" << std::endl <<
-  "rxUnicastDataBytes=\"" << m_rxStats.unicastDataBytes << "\"" << std::endl <<
-  "rxBroadcastData=\"" << m_rxStats.broadcastData << "\"" << std::endl <<
-  "rxBroadcastDataBytes=\"" << m_rxStats.broadcastDataBytes << "\"" << std::endl <<
-  "fwdUnicastData=\"" << m_fwdStats.unicastData << "\"" << std::endl <<
-  "fwdUnicastDataBytes=\"" << m_fwdStats.unicastDataBytes << "\"" << std::endl <<
-  "fwdBroadcastData=\"" << m_fwdStats.broadcastData << "\"" << std::endl <<
-  "fwdBroadcastDataBytes=\"" << m_fwdStats.broadcastDataBytes << "\"" << std::endl <<
-  "/>" << std::endl;
+    "txUnicastData=\"" << m_txStats.unicastData << "\"" << std::endl <<
+    "txUnicastDataBytes=\"" << m_txStats.unicastDataBytes << "\"" << std::endl <<
+    "txBroadcastData=\"" << m_txStats.broadcastData << "\"" << std::endl <<
+    "txBroadcastDataBytes=\"" << m_txStats.broadcastDataBytes << "\"" << std::endl <<
+    "rxUnicastData=\"" << m_rxStats.unicastData << "\"" << std::endl <<
+    "rxUnicastDataBytes=\"" << m_rxStats.unicastDataBytes << "\"" << std::endl <<
+    "rxBroadcastData=\"" << m_rxStats.broadcastData << "\"" << std::endl <<
+    "rxBroadcastDataBytes=\"" << m_rxStats.broadcastDataBytes << "\"" << std::endl <<
+    "fwdUnicastData=\"" << m_fwdStats.unicastData << "\"" << std::endl <<
+    "fwdUnicastDataBytes=\"" << m_fwdStats.unicastDataBytes << "\"" << std::endl <<
+    "fwdBroadcastData=\"" << m_fwdStats.broadcastData << "\"" << std::endl <<
+    "fwdBroadcastDataBytes=\"" << m_fwdStats.broadcastDataBytes << "\"" << std::endl <<
+    "/>" << std::endl;
 }
 
 void

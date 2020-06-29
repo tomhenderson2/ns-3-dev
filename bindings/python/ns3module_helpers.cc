@@ -110,7 +110,7 @@ _wrap_Simulator_Schedule (PyNs3Simulator *PYBINDGEN_UNUSED (dummy), PyObject *ar
 
   py_EventId = PyObject_New (PyNs3EventId, &PyNs3EventId_Type);
   py_EventId->obj = new ns3::EventId (
-      ns3::Simulator::Schedule (*((PyNs3Time *) py_time)->obj, py_event_impl));
+    ns3::Simulator::Schedule (*((PyNs3Time *) py_time)->obj, py_event_impl));
   return (PyObject *) py_EventId;
 
 error:

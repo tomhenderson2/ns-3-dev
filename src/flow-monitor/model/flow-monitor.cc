@@ -431,20 +431,20 @@ FlowMonitor::SerializeToXmlStream (std::ostream &os, uint16_t indent, bool enabl
       os << std::string ( indent, ' ' );
 #define ATTRIB(name) << " " # name "=\"" << flowI->second.name << "\""
       os << "<Flow flowId=\"" << flowI->first << "\""
-      ATTRIB (timeFirstTxPacket)
-      ATTRIB (timeFirstRxPacket)
-      ATTRIB (timeLastTxPacket)
-      ATTRIB (timeLastRxPacket)
-      ATTRIB (delaySum)
-      ATTRIB (jitterSum)
-      ATTRIB (lastDelay)
-      ATTRIB (txBytes)
-      ATTRIB (rxBytes)
-      ATTRIB (txPackets)
-      ATTRIB (rxPackets)
-      ATTRIB (lostPackets)
-      ATTRIB (timesForwarded)
-      << ">\n";
+        ATTRIB (timeFirstTxPacket)
+        ATTRIB (timeFirstRxPacket)
+        ATTRIB (timeLastTxPacket)
+        ATTRIB (timeLastRxPacket)
+        ATTRIB (delaySum)
+        ATTRIB (jitterSum)
+        ATTRIB (lastDelay)
+        ATTRIB (txBytes)
+        ATTRIB (rxBytes)
+        ATTRIB (txPackets)
+        ATTRIB (rxPackets)
+        ATTRIB (lostPackets)
+        ATTRIB (timesForwarded)
+         << ">\n";
 #undef ATTRIB
 
       indent += 2;
@@ -452,15 +452,15 @@ FlowMonitor::SerializeToXmlStream (std::ostream &os, uint16_t indent, bool enabl
         {
           os << std::string ( indent, ' ' );
           os << "<packetsDropped reasonCode=\"" << reasonCode << "\""
-          << " number=\"" << flowI->second.packetsDropped[reasonCode]
-          << "\" />\n";
+             << " number=\"" << flowI->second.packetsDropped[reasonCode]
+             << "\" />\n";
         }
       for (uint32_t reasonCode = 0; reasonCode < flowI->second.bytesDropped.size (); reasonCode++)
         {
           os << std::string ( indent, ' ' );
           os << "<bytesDropped reasonCode=\"" << reasonCode << "\""
-          << " bytes=\"" << flowI->second.bytesDropped[reasonCode]
-          << "\" />\n";
+             << " bytes=\"" << flowI->second.bytesDropped[reasonCode]
+             << "\" />\n";
         }
       if (enableHistograms)
         {

@@ -553,9 +553,9 @@ std::ostream &
 operator << (std::ostream &os, const HtCapabilities &htcapabilities)
 {
   os << bool (htcapabilities.GetLdpc ())
-  << "|" << bool (htcapabilities.GetSupportedChannelWidth ())
-  << "|" << bool (htcapabilities.GetGreenfield ())
-  << "|" << bool (htcapabilities.GetShortGuardInterval20 ()) << "|";
+     << "|" << bool (htcapabilities.GetSupportedChannelWidth ())
+     << "|" << bool (htcapabilities.GetGreenfield ())
+     << "|" << bool (htcapabilities.GetShortGuardInterval20 ()) << "|";
   for (uint8_t i = 0; i < MAX_SUPPORTED_MCS; i++)
     {
       os << htcapabilities.IsSupportedMcs (i) << " ";

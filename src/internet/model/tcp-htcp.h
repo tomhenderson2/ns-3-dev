@@ -93,7 +93,7 @@ private:
   double m_defaultBackoff;           //!< default value when throughput ratio less than default
   double m_throughputRatio;          //!< ratio of two consequence throughput
   Time m_delta;                      //!< Time in second that has elapsed since the
-                                     //last congestion event experienced by a flow
+  //last congestion event experienced by a flow
   Time m_deltaL;                     //!< Threshold for switching between standard and new increase function
   Time m_lastCon;                    //!< Time of the last congestion for the flow
   Time m_minRtt;                     //!< Minimum RTT in each congestion period

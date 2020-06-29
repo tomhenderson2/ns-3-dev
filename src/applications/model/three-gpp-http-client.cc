@@ -250,7 +250,7 @@ ThreeGppHttpClient::ConnectionSucceededCallback (Ptr<Socket> socket)
                                              this));
       NS_ASSERT (m_embeddedObjectsToBeRequested == 0);
       m_eventRequestMainObject = Simulator::ScheduleNow (
-          &ThreeGppHttpClient::RequestMainObject, this);
+        &ThreeGppHttpClient::RequestMainObject, this);
     }
   else
     {
@@ -651,7 +651,7 @@ ThreeGppHttpClient::ReceiveEmbeddedObject (Ptr<Packet> packet, const Address &fr
                                 << " more embedded object(s) to be requested.");
               // Immediately request another using the existing connection.
               m_eventRequestEmbeddedObject = Simulator::ScheduleNow (
-                  &ThreeGppHttpClient::RequestEmbeddedObject, this);
+                &ThreeGppHttpClient::RequestEmbeddedObject, this);
             }
           else
             {
@@ -743,7 +743,7 @@ ThreeGppHttpClient::EnterParsingTime ()
                         << " will complete in "
                         << parsingTime.GetSeconds () << " seconds.");
       m_eventParseMainObject = Simulator::Schedule (
-          parsingTime, &ThreeGppHttpClient::ParseMainObject, this);
+        parsingTime, &ThreeGppHttpClient::ParseMainObject, this);
       SwitchToState (PARSING_MAIN_OBJECT);
     }
   else
@@ -773,7 +773,7 @@ ThreeGppHttpClient::ParseMainObject ()
            * existing connection.
            */
           m_eventRequestEmbeddedObject = Simulator::ScheduleNow (
-              &ThreeGppHttpClient::RequestEmbeddedObject, this);
+            &ThreeGppHttpClient::RequestEmbeddedObject, this);
         }
       else
         {
@@ -808,7 +808,7 @@ ThreeGppHttpClient::EnterReadingTime ()
 
       // Schedule a request of another main object once the reading time expires.
       m_eventRequestMainObject = Simulator::Schedule (
-          readingTime, &ThreeGppHttpClient::RequestMainObject, this);
+        readingTime, &ThreeGppHttpClient::RequestMainObject, this);
       SwitchToState (READING);
     }
   else

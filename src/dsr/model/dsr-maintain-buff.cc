@@ -87,8 +87,9 @@ DsrMaintainBuffer::DropPacketWithNextHop (Ipv4Address nextHop)
   NS_LOG_INFO ("Drop Packet With next hop " << nextHop);
 
   auto new_end = std::remove_if (m_maintainBuffer.begin (), m_maintainBuffer.end (), [&](const DsrMaintainBuffEntry &en)
-                                 { return en.GetNextHop () == nextHop;
-                                 });
+      {
+        return en.GetNextHop () == nextHop;
+      });
   m_maintainBuffer.erase (new_end, m_maintainBuffer.end ());
 }
 

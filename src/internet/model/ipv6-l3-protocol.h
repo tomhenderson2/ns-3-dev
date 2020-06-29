@@ -375,8 +375,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] interface
    */
-  typedef void (*SentTracedCallback)
-    (const Ipv6Header & header, Ptr<const Packet> packet, uint32_t interface);
+  typedef void (*SentTracedCallback)(const Ipv6Header & header, Ptr<const Packet> packet, uint32_t interface);
 
   /**
    * TracedCallback signature for packet transmission or reception events.
@@ -388,8 +387,7 @@ public:
    * \deprecated The non-const \c Ptr<Ipv6> argument is deprecated
    * and will be changed to \c Ptr<const Ipv6> in a future release.
    */
-  typedef void (*TxRxTracedCallback)
-    (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
+  typedef void (*TxRxTracedCallback)(Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
 
   /**
    * TracedCallback signature for packet drop events.
@@ -402,10 +400,9 @@ public:
    * \deprecated The non-const \c Ptr<Ipv6> argument is deprecated
    * and will be changed to \c Ptr<const Ipv6> in a future release.
    */
-  typedef void (*DropTracedCallback)
-    (const Ipv6Header & header, Ptr<const Packet> packet,
-    DropReason reason, Ptr<Ipv6> ipv6,
-    uint32_t interface);
+  typedef void (*DropTracedCallback)(const Ipv6Header & header, Ptr<const Packet> packet,
+                                     DropReason reason, Ptr<Ipv6> ipv6,
+                                     uint32_t interface);
 
   /**
    * Adds a multicast address to the list of addresses to pass to local deliver.

@@ -65,20 +65,20 @@ std::ostream& operator<< (std::ostream& os, EpcTft::Direction& d)
 std::ostream& operator<< (std::ostream& os, EpcTft::PacketFilter& f)
 {
   os << " direction: " << f.direction
-  << " remoteAddress: "  << f.remoteAddress
-  << " remoteMask: "  << f.remoteMask
-  << " remoteIpv6Address: "  << f.remoteIpv6Address
-  << " remoteIpv6Prefix: "  << f.remoteIpv6Prefix
-  << " localAddress: "  << f.localAddress
-  << " localMask: "  << f.localMask
-  << " localIpv6Address: "  << f.localIpv6Address
-  << " localIpv6Prefix: "  << f.localIpv6Prefix
-  << " remotePortStart: "   << f.remotePortStart
-  << " remotePortEnd: "   << f.remotePortEnd
-  << " localPortStart: "   << f.localPortStart
-  << " localPortEnd: "   << f.localPortEnd
-  << " typeOfService: 0x" << std::hex << (uint16_t) f.typeOfService << std::dec
-  << " typeOfServiceMask: 0x" << std::hex << (uint16_t) f.typeOfServiceMask << std::dec;
+     << " remoteAddress: "  << f.remoteAddress
+     << " remoteMask: "  << f.remoteMask
+     << " remoteIpv6Address: "  << f.remoteIpv6Address
+     << " remoteIpv6Prefix: "  << f.remoteIpv6Prefix
+     << " localAddress: "  << f.localAddress
+     << " localMask: "  << f.localMask
+     << " localIpv6Address: "  << f.localIpv6Address
+     << " localIpv6Prefix: "  << f.localIpv6Prefix
+     << " remotePortStart: "   << f.remotePortStart
+     << " remotePortEnd: "   << f.remotePortEnd
+     << " localPortStart: "   << f.localPortStart
+     << " localPortEnd: "   << f.localPortEnd
+     << " typeOfService: 0x" << std::hex << (uint16_t) f.typeOfService << std::dec
+     << " typeOfServiceMask: 0x" << std::hex << (uint16_t) f.typeOfServiceMask << std::dec;
   return os;
 }
 

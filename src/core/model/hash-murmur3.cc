@@ -626,10 +626,10 @@ Murmur3::GetHash32  (const char * buffer, const std::size_t size)
   using namespace Murmur3Implementation;
 
   MurmurHash3_x86_32_incr (buffer, size,
-                           m_hash32, (void *) & m_hash32);
+                           m_hash32, (void *) &m_hash32);
   m_size32 += static_cast<uint32_t> (size);
   uint32_t hash;
-  MurmurHash3_x86_32_fin  (m_size32, m_hash32, (void *) & hash);
+  MurmurHash3_x86_32_fin  (m_size32, m_hash32, (void *) &hash);
 
   return hash;
 }

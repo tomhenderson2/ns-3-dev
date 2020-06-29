@@ -165,10 +165,9 @@ public:
    * \param [in] tbs1Size
    * \param [in] component carrier id
    */
-  typedef void (*DlSchedulingTracedCallback)
-    (const uint32_t frame, const uint32_t subframe, const uint16_t rnti,
-    const uint8_t mcs0, const uint16_t tbs0Size,
-    const uint8_t mcs1, const uint16_t tbs1Size, const uint8_t ccId);
+  typedef void (*DlSchedulingTracedCallback)(const uint32_t frame, const uint32_t subframe, const uint16_t rnti,
+                                             const uint8_t mcs0, const uint16_t tbs0Size,
+                                             const uint8_t mcs1, const uint16_t tbs1Size, const uint8_t ccId);
 
   /**
    *  TracedCallback signature for UL scheduling events.
@@ -179,9 +178,8 @@ public:
    * \param [in] mcs  The MCS for transport block
    * \param [in] tbsSize
    */
-  typedef void (*UlSchedulingTracedCallback)
-    (const uint32_t frame, const uint32_t subframe, const uint16_t rnti,
-    const uint8_t mcs, const uint16_t tbsSize);
+  typedef void (*UlSchedulingTracedCallback)(const uint32_t frame, const uint32_t subframe, const uint16_t rnti,
+                                             const uint8_t mcs, const uint16_t tbsSize);
 
 private:
 

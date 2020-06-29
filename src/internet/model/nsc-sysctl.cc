@@ -36,7 +36,8 @@ public:
    * \brief Constructor
    * \param name name of the attribute
    */
-  NscStackStringAccessor (std::string name) : m_name (name) {}
+  NscStackStringAccessor (std::string name) : m_name (name)
+  {}
 
   virtual bool Set (ObjectBase * object, const AttributeValue &val) const;
   virtual bool Get (const ObjectBase * object, AttributeValue &val) const;

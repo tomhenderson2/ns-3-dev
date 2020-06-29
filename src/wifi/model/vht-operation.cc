@@ -164,9 +164,9 @@ std::ostream &
 operator << (std::ostream &os, const VhtOperation &VhtOperation)
 {
   os << +VhtOperation.GetChannelWidth () << "|"
-  << +VhtOperation.GetChannelCenterFrequencySegment0 () << "|"
-  << +VhtOperation.GetChannelCenterFrequencySegment1 () << "|"
-  << VhtOperation.GetBasicVhtMcsAndNssSet ();
+     << +VhtOperation.GetChannelCenterFrequencySegment0 () << "|"
+     << +VhtOperation.GetChannelCenterFrequencySegment1 () << "|"
+     << VhtOperation.GetBasicVhtMcsAndNssSet ();
   return os;
 }
 

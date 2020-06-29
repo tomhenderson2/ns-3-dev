@@ -459,7 +459,7 @@ public:
    *
    * \return The set of NACK'ed frames.
    */
-  const std::set<uint8_t> &GetNackedFrames (void) const;
+  const std::set<uint8_t> & GetNackedFrames (void) const;
   /**
    * Get the reservation frame number being ACKed.
    *

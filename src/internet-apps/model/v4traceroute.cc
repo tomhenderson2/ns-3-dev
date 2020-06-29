@@ -242,7 +242,7 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
 
           // GetData () gets 64 bits of data, but the received packet
           // only contains 32 bits of data.
-          uint8_t data [8];
+          uint8_t data[8];
           timeoutResp.GetData (data);
 
           // Get the 7th and 8th Octect to obtain the Sequence number from

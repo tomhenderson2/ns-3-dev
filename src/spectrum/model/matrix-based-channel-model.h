@@ -129,6 +129,6 @@ public:
 
 };
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif // MATRIX_BASED_CHANNEL_H

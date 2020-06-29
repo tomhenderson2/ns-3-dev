@@ -236,7 +236,8 @@ protected:
                            uint32_t packetSize);
 
 private:
-  virtual void DoReset (void) { }
+  virtual void DoReset (void)
+  { }
   double m_dropRatio; //!< Drop ratio
   Ptr<UniformRandomVariable> m_prng; //!< Random variable
 };

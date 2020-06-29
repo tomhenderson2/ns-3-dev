@@ -457,7 +457,7 @@ TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listSt
               NS_LOG_INFO ("we are at " << beginOfCurrentPacket <<
                            " searching for " << seq <<
                            " and now we recurse because packet ends at "
-                           << beginOfCurrentPacket + currentPacket->GetSize ());
+                                        << beginOfCurrentPacket + currentPacket->GetSize ());
               TcpTxItem *firstPart = new TcpTxItem ();
               SplitItems (firstPart, currentItem, seq - beginOfCurrentPacket);
 
@@ -1467,12 +1467,12 @@ operator<< (std::ostream & os, TcpTxBuffer const & tcpTxBuf)
     }
 
   os << "Sent list: " << ss.str () << ", size = " << tcpTxBuf.m_sentList.size () <<
-  " Total size: " << tcpTxBuf.m_size <<
-  " m_firstByteSeq = " << tcpTxBuf.m_firstByteSeq <<
-  " m_sentSize = " << tcpTxBuf.m_sentSize <<
-  " m_retransOut = " << tcpTxBuf.m_retrans <<
-  " m_lostOut = " << tcpTxBuf.m_lostOut <<
-  " m_sackedOut = " << tcpTxBuf.m_sackedOut;
+    " Total size: " << tcpTxBuf.m_size <<
+    " m_firstByteSeq = " << tcpTxBuf.m_firstByteSeq <<
+    " m_sentSize = " << tcpTxBuf.m_sentSize <<
+    " m_retransOut = " << tcpTxBuf.m_retrans <<
+    " m_lostOut = " << tcpTxBuf.m_lostOut <<
+    " m_sackedOut = " << tcpTxBuf.m_sackedOut;
 
   NS_ASSERT (sentSize == tcpTxBuf.m_sentSize);
   NS_ASSERT (tcpTxBuf.m_size - tcpTxBuf.m_sentSize == appSize);

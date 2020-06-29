@@ -125,8 +125,7 @@ public:
    * \param [in] packet The Packet.
    * \param [in] mode The UanTxMode.
    */
-  typedef void (*PacketModeTracedCallback)
-    (Ptr<const Packet> packet, UanTxMode mode);
+  typedef void (*PacketModeTracedCallback)(Ptr<const Packet> packet, UanTxMode mode);
 
   uint32_t GetTxModeIndex ();
   void SetTxModeIndex (uint32_t txModeIndex);

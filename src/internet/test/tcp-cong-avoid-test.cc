@@ -54,7 +54,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpNewRenoCongAvoidTest");
  * it checks that the increment has not passed the 1 MSS limit.
  */
 class
-TcpNewRenoCongAvoidNormalTest : public TcpGeneralTest
+  TcpNewRenoCongAvoidNormalTest : public TcpGeneralTest
 {
 public:
   /**

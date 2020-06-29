@@ -161,7 +161,8 @@ public:
   /**
     * \brief Deconstructor
     */
-  virtual ~EpsBearer () { }
+  virtual ~EpsBearer ()
+  { }
 
   /**
    * \brief SetRelease

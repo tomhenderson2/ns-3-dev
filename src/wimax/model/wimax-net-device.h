@@ -438,8 +438,7 @@ public:
    * The TracedCallback signature will then match \c Packet::Mac48Address
    * and this typedef can be removed.
    */
-  typedef void (*TxRxTracedCallback)
-    (Ptr<const Packet> packet, const Mac48Address & mac);
+  typedef void (*TxRxTracedCallback)(Ptr<const Packet> packet, const Mac48Address & mac);
   /**
    * \deprecated The `const Mac48Address &` argument is deprecated
    * and will be changed to \c Mac48Address in a future release.

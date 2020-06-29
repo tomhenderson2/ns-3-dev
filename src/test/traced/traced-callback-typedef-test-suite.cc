@@ -426,11 +426,11 @@ TracedCallbackTypedefTestCase::DoRun (void)
   if (TypeName<U> (0) == TypeName<T1> (0)) {                              \
       std::cout << # U << " matches " << # T1  << std::endl; }              \
   else                                                                  \
-    NS_TEST_ASSERT_MSG_EQ                                               \
-      (TypeName<U> (0), TypeName<T1> (0),                               \
-      "the typedef " << # U <<                                         \
-      " used to match the typedef " << # T1 <<                         \
-      " but no longer does.  Please add a new CHECK call.")
+  NS_TEST_ASSERT_MSG_EQ                                               \
+    (TypeName<U> (0), TypeName<T1> (0),                               \
+    "the typedef " << # U <<                                         \
+    " used to match the typedef " << # T1 <<                         \
+    " but no longer does.  Please add a new CHECK call.")
 
 #define CHECK(U, T1, T2, T3, T4, T5)                                    \
   CreateObject< Checker<T1, T2, T3, T4, T5> > ()->Invoke<U> ()

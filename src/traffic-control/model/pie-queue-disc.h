@@ -156,7 +156,7 @@ private:
   Ptr<UniformRandomVariable> m_uv;              //!< Rng stream
 };
 
-};   // namespace ns3
+}    // namespace ns3
 
 #endif
 

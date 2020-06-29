@@ -104,7 +104,7 @@ BSScheduler::CheckForFragmentation (Ptr<WimaxConnection> connection,
     GetNrBytes (availableSymbols, modulationType);
 
   uint32_t headerSize = connection->GetQueue ()->GetFirstPacketHdrSize (
-      MacHeaderType::HEADER_TYPE_GENERIC);
+    MacHeaderType::HEADER_TYPE_GENERIC);
   NS_LOG_INFO ("\t availableByte = " << availableByte <<
                " headerSize = " << headerSize);
 

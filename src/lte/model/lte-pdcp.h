@@ -126,8 +126,7 @@ public:
    *             the sending RLC instance.
    * \param [in] size Packet size.
    */
-  typedef void (*PduTxTracedCallback)
-    (uint16_t rnti, uint8_t lcid, uint32_t size);
+  typedef void (*PduTxTracedCallback)(uint16_t rnti, uint8_t lcid, uint32_t size);
 
   /**
    * TracedCallback signature for PDU receive event.
@@ -138,9 +137,8 @@ public:
    * \param [in] size Packet size.
    * \param [in] delay Delay since packet sent, in ns..
    */
-  typedef void (*PduRxTracedCallback)
-    (const uint16_t rnti, const uint8_t lcid,
-    const uint32_t size, const uint64_t delay);
+  typedef void (*PduRxTracedCallback)(const uint16_t rnti, const uint8_t lcid,
+                                      const uint32_t size, const uint64_t delay);
 
 protected:
   /**

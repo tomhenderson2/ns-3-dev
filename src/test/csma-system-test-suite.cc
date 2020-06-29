@@ -623,8 +623,8 @@ CsmaPacketSocketTestCase::DoRun (void)
 
   // create the shared medium used by all csma devices.
   Ptr<CsmaChannel> channel = CreateObjectWithAttributes<CsmaChannel> (
-      "DataRate", DataRateValue (DataRate (5000000)),
-      "Delay", TimeValue (MilliSeconds (2)));
+    "DataRate", DataRateValue (DataRate (5000000)),
+    "Delay", TimeValue (MilliSeconds (2)));
 
   // use a helper function to connect our nodes to the shared channel.
   CsmaHelper csma;

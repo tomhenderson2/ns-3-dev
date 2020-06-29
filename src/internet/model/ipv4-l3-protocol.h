@@ -229,8 +229,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] interface
    */
-  typedef void (*SentTracedCallback)
-    (const Ipv4Header & header, Ptr<const Packet> packet, uint32_t interface);
+  typedef void (*SentTracedCallback)(const Ipv4Header & header, Ptr<const Packet> packet, uint32_t interface);
 
   /**
    * TracedCallback signature for packet transmission or reception events.
@@ -242,8 +241,7 @@ public:
    * \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
    * and will be changed to \c Ptr<const Ipv4> in a future release.
    */
-  typedef void (*TxRxTracedCallback)
-    (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
+  typedef void (*TxRxTracedCallback)(Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
 
   /**
    * TracedCallback signature for packet drop events.
@@ -256,10 +254,9 @@ public:
    * \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
    * and will be changed to \c Ptr<const Ipv4> in a future release.
    */
-  typedef void (*DropTracedCallback)
-    (const Ipv4Header & header, Ptr<const Packet> packet,
-    DropReason reason, Ptr<Ipv4> ipv4,
-    uint32_t interface);
+  typedef void (*DropTracedCallback)(const Ipv4Header & header, Ptr<const Packet> packet,
+                                     DropReason reason, Ptr<Ipv4> ipv4,
+                                     uint32_t interface);
 
 protected:
 

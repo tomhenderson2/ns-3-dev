@@ -205,13 +205,13 @@ std::ostream& operator<< (std::ostream& os, Ipv6RoutingTableEntry const& route)
       if (route.IsGateway ())
         {
           os << "host: " << route.GetDest () <<
-          ", out: " << route.GetInterface () <<
-          ", next hop: " << route.GetGateway ();
+            ", out: " << route.GetInterface () <<
+            ", next hop: " << route.GetGateway ();
         }
       else
         {
           os << "host: " << route.GetDest () <<
-          ", out: " << route.GetInterface ();
+            ", out: " << route.GetInterface ();
         }
     }
   else if (route.IsNetwork ())
@@ -219,15 +219,15 @@ std::ostream& operator<< (std::ostream& os, Ipv6RoutingTableEntry const& route)
       if (route.IsGateway ())
         {
           os << "network: " << route.GetDestNetwork () <<
-          "/ " << int(route.GetDestNetworkPrefix ().GetPrefixLength ()) <<
-          ", out: " << route.GetInterface () <<
-          ", next hop: " << route.GetGateway ();
+            "/ " << int(route.GetDestNetworkPrefix ().GetPrefixLength ()) <<
+            ", out: " << route.GetInterface () <<
+            ", next hop: " << route.GetGateway ();
         }
       else
         {
           os << "network: " << route.GetDestNetwork () <<
-          "/" << int(route.GetDestNetworkPrefix ().GetPrefixLength ()) <<
-          ", out: " << route.GetInterface ();
+            "/" << int(route.GetDestNetworkPrefix ().GetPrefixLength ()) <<
+            ", out: " << route.GetInterface ();
         }
     }
   else
@@ -301,9 +301,9 @@ Ipv6MulticastRoutingTableEntry Ipv6MulticastRoutingTableEntry::CreateMulticastRo
 std::ostream& operator<< (std::ostream& os, Ipv6MulticastRoutingTableEntry const& route)
 {
   os << "origin: " << route.GetOrigin () <<
-  ", group: " << route.GetGroup () <<
-  ", input interface: " << route.GetInputInterface () <<
-  ", output interfaces: ";
+    ", group: " << route.GetGroup () <<
+    ", input interface: " << route.GetInputInterface () <<
+    ", output interfaces: ";
 
   for (uint32_t i = 0; i < route.GetNOutputInterfaces (); ++i)
     {

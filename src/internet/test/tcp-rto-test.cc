@@ -357,8 +357,8 @@ private:
 
 TcpTimeRtoTest::TcpTimeRtoTest (TypeId &congControl, const std::string &desc)
   :   TcpGeneralTest (desc),
-    m_senderSentSegments (0),
-    m_closed (false)
+      m_senderSentSegments (0),
+      m_closed (false)
 {
   m_congControlTypeId = congControl;
 }

@@ -117,7 +117,7 @@ protected:
 
 
 // end namespace ns3
-};
+}
 
 
 #endif /* PACKET_DATA_CALCULATORS_H */

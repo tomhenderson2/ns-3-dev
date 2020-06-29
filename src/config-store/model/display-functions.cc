@@ -188,7 +188,7 @@ cell_tooltip_callback (GtkWidget *widget, gint x, gint y, gboolean keyboard_tip,
                     }
                 }
             }
-out: if (col == 0)
+out:      if (col == 0)
             {
               std::string tip = tid.GetAttribute (attrIndex).help;
               gtk_tooltip_set_text (tooltip, tip.c_str ());

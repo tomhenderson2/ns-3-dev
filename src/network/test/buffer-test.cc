@@ -56,7 +56,8 @@ public:
 
 
 BufferTest::BufferTest ()
-  : TestCase ("Buffer") {}
+  : TestCase ("Buffer")
+{}
 
 void
 BufferTest::EnsureWrittenBytes (Buffer b, uint32_t n, uint8_t array[], const char *file, int line)

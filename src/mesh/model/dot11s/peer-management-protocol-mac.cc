@@ -362,25 +362,25 @@ void
 PeerManagementProtocolMac::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  "txOpen=\"" << txOpen << "\"" << std::endl <<
-  "txConfirm=\"" << txConfirm << "\"" << std::endl <<
-  "txClose=\"" << txClose << "\"" << std::endl <<
-  "rxOpen=\"" << rxOpen << "\"" << std::endl <<
-  "rxConfirm=\"" << rxConfirm << "\"" << std::endl <<
-  "rxClose=\"" << rxClose << "\"" << std::endl <<
-  "dropped=\"" << dropped << "\"" << std::endl <<
-  "brokenMgt=\"" << brokenMgt << "\"" << std::endl <<
-  "txMgt=\"" << txMgt << "\"" << std::endl <<
-  "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
-  "rxMgt=\"" << rxMgt << "\"" << std::endl <<
-  "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
-  "beaconShift=\"" << beaconShift << "\"/>" << std::endl;
+    "txOpen=\"" << txOpen << "\"" << std::endl <<
+    "txConfirm=\"" << txConfirm << "\"" << std::endl <<
+    "txClose=\"" << txClose << "\"" << std::endl <<
+    "rxOpen=\"" << rxOpen << "\"" << std::endl <<
+    "rxConfirm=\"" << rxConfirm << "\"" << std::endl <<
+    "rxClose=\"" << rxClose << "\"" << std::endl <<
+    "dropped=\"" << dropped << "\"" << std::endl <<
+    "brokenMgt=\"" << brokenMgt << "\"" << std::endl <<
+    "txMgt=\"" << txMgt << "\"" << std::endl <<
+    "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
+    "rxMgt=\"" << rxMgt << "\"" << std::endl <<
+    "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
+    "beaconShift=\"" << beaconShift << "\"/>" << std::endl;
 }
 void
 PeerManagementProtocolMac::Report (std::ostream & os) const
 {
   os << "<PeerManagementProtocolMac "
-  "address=\"" << m_parent->GetAddress () << "\">" << std::endl;
+    "address=\"" << m_parent->GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</PeerManagementProtocolMac>" << std::endl;
 }

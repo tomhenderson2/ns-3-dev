@@ -221,13 +221,13 @@ std::ostream& operator<< (std::ostream& os, Ipv4RoutingTableEntry const& route)
       if (route.IsGateway ())
         {
           os << "host=" << route.GetDest () <<
-          ", out=" << route.GetInterface () <<
-          ", next hop=" << route.GetGateway ();
+            ", out=" << route.GetInterface () <<
+            ", next hop=" << route.GetGateway ();
         }
       else
         {
           os << "host=" << route.GetDest () <<
-          ", out=" << route.GetInterface ();
+            ", out=" << route.GetInterface ();
         }
     }
   else if (route.IsNetwork ())
@@ -235,15 +235,15 @@ std::ostream& operator<< (std::ostream& os, Ipv4RoutingTableEntry const& route)
       if (route.IsGateway ())
         {
           os << "network=" << route.GetDestNetwork () <<
-          ", mask=" << route.GetDestNetworkMask () <<
-          ",out=" << route.GetInterface () <<
-          ", next hop=" << route.GetGateway ();
+            ", mask=" << route.GetDestNetworkMask () <<
+            ",out=" << route.GetInterface () <<
+            ", next hop=" << route.GetGateway ();
         }
       else
         {
           os << "network=" << route.GetDestNetwork () <<
-          ", mask=" << route.GetDestNetworkMask () <<
-          ",out=" << route.GetInterface ();
+            ", mask=" << route.GetDestNetworkMask () <<
+            ",out=" << route.GetInterface ();
         }
     }
   else
@@ -360,9 +360,9 @@ std::ostream&
 operator<< (std::ostream& os, Ipv4MulticastRoutingTableEntry const& route)
 {
   os << "origin=" << route.GetOrigin () <<
-  ", group=" << route.GetGroup () <<
-  ", input interface=" << route.GetInputInterface () <<
-  ", output interfaces=";
+    ", group=" << route.GetGroup () <<
+    ", input interface=" << route.GetInputInterface () <<
+    ", output interfaces=";
 
   for (uint32_t i = 0; i < route.GetNOutputInterfaces (); ++i)
     {

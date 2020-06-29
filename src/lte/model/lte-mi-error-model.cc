@@ -63,7 +63,7 @@ static const uint8_t McsEcrBlerTableMapping[29] = {
 };
 
 /// Table of ECR of the standard MCSs
-static const double McsEcrTable [29] = {
+static const double McsEcrTable[29] = {
   0.08, 0.1, 0.11, 0.15, 0.19, 0.24, 0.3, 0.37, 0.44, 0.51, 0.3, 0.33, 0.37, 0.42, 0.48, 0.54, 0.6, 0.43, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.89, 0.92
 };
 
@@ -124,7 +124,7 @@ static const uint16_t cbSizeTable[188] = {
 };
 
 /// MI size table
-static const uint16_t cbMiSizeTable [9] = {40, 104, 160, 256, 512, 1024, 2560, 4032, 6144};
+static const uint16_t cbMiSizeTable[9] = {40, 104, 160, 256, 512, 1024, 2560, 4032, 6144};
 
 
 /// MI map QPSK
@@ -161,7 +161,7 @@ static const double MI_map_64qam_axis[MI_MAP_64QAM_SIZE] = {
 
 
 /// BECR table
-static const double bEcrTable [9][38] = {
+static const double bEcrTable[9][38] = {
   // CB of 40 bits
   {
     0.02472, 0.06352, 0.09516, // QPSK retx
@@ -247,7 +247,7 @@ static const double bEcrTable [9][38] = {
 
 
 /// CECR table
-static const double cEcrTable [9][38] = {
+static const double cEcrTable[9][38] = {
   // CB of 40 bits
   {
     0.00543, 0.01337, 0.01969, // QPSK retx

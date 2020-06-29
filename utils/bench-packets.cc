@@ -199,7 +199,8 @@ public:
     os << "N=" << N;
   }
   BenchTag ()
-    : Tag () {}
+    : Tag ()
+  {}
 };
 
 
@@ -386,7 +387,7 @@ int main (int argc, char *argv[])
   if (n == 0)
     {
       std::cerr << "Error-- number of packets must be specified " <<
-      "by command-line argument --n=(number of packets)" << std::endl;
+        "by command-line argument --n=(number of packets)" << std::endl;
       exit (1);
     }
   std::cout << "Running bench-packets with n=" << n << std::endl;

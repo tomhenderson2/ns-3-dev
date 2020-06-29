@@ -84,9 +84,9 @@ EnbRrcMemberLteEnbCmacSapUser::EnbRrcMemberLteEnbCmacSapUser (LteEnbRrc* rrc, ui
   : m_rrc (rrc)
     ,
     m_componentCarrierId
-{
-  componentCarrierId
-}
+    {
+     componentCarrierId
+    }
 {}
 
 uint16_t
@@ -960,8 +960,8 @@ UeManager::RecvRrcConnectionRequest (LteRrcSap::RrcConnectionRequest msg)
 
               RecordDataRadioBearersToBeStarted ();
               m_connectionSetupTimeout = Simulator::Schedule (
-                  m_rrc->m_connectionSetupTimeoutDuration,
-                  &LteEnbRrc::ConnectionSetupTimeout, m_rrc, m_rnti);
+                m_rrc->m_connectionSetupTimeoutDuration,
+                &LteEnbRrc::ConnectionSetupTimeout, m_rrc, m_rnti);
               SwitchToState (CONNECTION_SETUP);
             }
           else
@@ -974,8 +974,8 @@ UeManager::RecvRrcConnectionRequest (LteRrcSap::RrcConnectionRequest msg)
               m_rrc->m_rrcSapUser->SendRrcConnectionReject (m_rnti, rejectMsg);
 
               m_connectionRejectedTimeout = Simulator::Schedule (
-                  m_rrc->m_connectionRejectedTimeoutDuration,
-                  &LteEnbRrc::ConnectionRejectedTimeout, m_rrc, m_rnti);
+                m_rrc->m_connectionRejectedTimeoutDuration,
+                &LteEnbRrc::ConnectionRejectedTimeout, m_rrc, m_rnti);
               SwitchToState (CONNECTION_REJECTED);
             }
         }

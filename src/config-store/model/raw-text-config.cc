@@ -101,7 +101,8 @@ RawTextConfigSave::Attributes (void)
   {
   public:
     RawTextAttributeIterator (std::ostream *os)
-      : m_os (os) {}
+      : m_os (os)
+    {}
 
   private:
     virtual void DoVisitAttribute (Ptr<Object> object, std::string name)

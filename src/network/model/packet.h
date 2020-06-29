@@ -723,8 +723,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] address The address.
    */
-  typedef void (*AddressTracedCallback)
-    (Ptr<const Packet> packet, const Address &address);
+  typedef void (*AddressTracedCallback)(Ptr<const Packet> packet, const Address &address);
 
   /**
    * TracedCallback signature for packet and source/destination addresses.
@@ -733,8 +732,7 @@ public:
    * \param [in] srcAddress The source address.
    * \param [in] destAddress The destination address.
    */
-  typedef void (*TwoAddressTracedCallback)
-    (const Ptr<const Packet> packet, const Address &srcAddress, const Address &destAddress);
+  typedef void (*TwoAddressTracedCallback)(const Ptr<const Packet> packet, const Address &srcAddress, const Address &destAddress);
 
   /**
    * TracedCallback signature for packet and Mac48Address.
@@ -742,8 +740,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] mac The Mac48Address.
    */
-  typedef void (*Mac48AddressTracedCallback)
-    (Ptr<const Packet> packet, Mac48Address mac);
+  typedef void (*Mac48AddressTracedCallback)(Ptr<const Packet> packet, Mac48Address mac);
 
   /**
    * TracedCallback signature for changes in packet size.
@@ -751,8 +748,7 @@ public:
    * \param [in] oldSize The previous packet's size.
    * \param [in] newSize The actual packet's size.
    */
-  typedef void (*SizeTracedCallback)
-    (uint32_t oldSize, uint32_t newSize);
+  typedef void (*SizeTracedCallback)(uint32_t oldSize, uint32_t newSize);
 
   /**
    * TracedCallback signature for packet and SINR.
@@ -760,8 +756,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] sinr The received SINR.
    */
-  typedef void (*SinrTracedCallback)
-    (Ptr<const Packet> packet, double sinr);
+  typedef void (*SinrTracedCallback)(Ptr<const Packet> packet, double sinr);
 
 private:
   /**

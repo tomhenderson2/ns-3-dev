@@ -348,8 +348,8 @@ public:
    * \param lifetime the lifetime
    */
   RrepHeader (uint8_t prefixSize = 0, uint8_t hopCount = 0, Ipv4Address dst =
-                Ipv4Address (), uint32_t dstSeqNo = 0, Ipv4Address origin =
-                Ipv4Address (), Time lifetime = MilliSeconds (0));
+              Ipv4Address (), uint32_t dstSeqNo = 0, Ipv4Address origin =
+              Ipv4Address (), Time lifetime = MilliSeconds (0));
   /**
    * \brief Get the type ID.
    * \return the object TypeId

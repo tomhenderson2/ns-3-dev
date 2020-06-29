@@ -404,7 +404,7 @@ CounterCalculator<T>::Output (DataOutputCallback &callback) const
 }
 
 // end namespace ns3
-};
+}
 
 
 #endif /* BASIC_DATA_CALCULATORS_H */

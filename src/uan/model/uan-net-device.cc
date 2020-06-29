@@ -299,7 +299,7 @@ UanNetDevice::IsPointToPoint () const
 bool
 UanNetDevice::Send (Ptr<Packet> packet, const Address &dest, uint16_t protocolNumber)
 {
-  uint8_t tmp [6];
+  uint8_t tmp[6];
   dest.CopyTo (tmp);
   Mac8Address udest (tmp[0]);
 

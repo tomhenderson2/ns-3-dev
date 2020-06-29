@@ -79,32 +79,32 @@ CalendarScheduler::SetReverse (bool reverse)
   if (m_reverse)
     {
       NextEvent = [] (Bucket & bucket)->Scheduler::Event &
-      {
-        return bucket.back ();
-      }
-      Order = [] (const EventKey &a, const EventKey &b)->bool
-      {
-        return a > b;
-      };
+        {
+          return bucket.back ();
+        }
+        Order = [] (const EventKey &a, const EventKey &b)->bool
+        {
+          return a > b;
+        };
       Pop = [] (Bucket & bucket)->void
-      {
-        bucket.pop_back ();
-      };
+        {
+          bucket.pop_back ();
+        };
     }
   else
     {
       NextEvent = [] (Bucket & bucket)->Scheduler::Event &
-      {
-        return bucket.front ();
-      }
-      Order = [] (const EventKey &a, const EventKey &b)->bool
-      {
-        return a < b;
-      };
+        {
+          return bucket.front ();
+        }
+        Order = [] (const EventKey &a, const EventKey &b)->bool
+        {
+          return a < b;
+        };
       Pop = [] (Bucket & bucket)->void
-      {
-        bucket.pop_front ();
-      };
+        {
+          bucket.pop_front ();
+        };
     }
 }
 void

@@ -392,8 +392,8 @@ IidManager::AllocateUid (std::string name)
   if (m_hashmap.count (hash) == 1)
     {
       NS_LOG_ERROR ("Hash chaining TypeId for '" << name << "'.  "
-                    << "This is not a bug, but is extremely unlikely.  "
-                    << "Please contact the ns3 developers.");
+                                                 << "This is not a bug, but is extremely unlikely.  "
+                                                 << "Please contact the ns3 developers.");
       // ns3 developer contacted about this message:
       // You have four options (in order of difficulty):
       //   1. Let it ride, and play the odds that a third collision

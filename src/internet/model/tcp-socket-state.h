@@ -51,7 +51,8 @@ public:
   /**
    * \brief TcpSocketState Constructor
    */
-  TcpSocketState () : Object () { }
+  TcpSocketState () : Object ()
+  { }
 
   /**
    * \brief Copy constructor.

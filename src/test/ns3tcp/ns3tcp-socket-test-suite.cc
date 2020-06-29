@@ -49,7 +49,8 @@ class Ns3TcpSocketTestCase1 : public TestCase
 {
 public:
   Ns3TcpSocketTestCase1 ();
-  virtual ~Ns3TcpSocketTestCase1 () {}
+  virtual ~Ns3TcpSocketTestCase1 ()
+  {}
 
 private:
   virtual void DoRun (void);
@@ -153,7 +154,8 @@ class Ns3TcpSocketTestCase2 : public TestCase
 {
 public:
   Ns3TcpSocketTestCase2 ();
-  virtual ~Ns3TcpSocketTestCase2 () {}
+  virtual ~Ns3TcpSocketTestCase2 ()
+  {}
 
 private:
   virtual void DoRun (void);

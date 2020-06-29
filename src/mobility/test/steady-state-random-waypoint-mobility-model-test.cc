@@ -38,8 +38,10 @@ class SteadyStateRandomWaypointTest : public TestCase
 {
 public:
   SteadyStateRandomWaypointTest ()
-    : TestCase ("Check steady-state rwp mobility model velocity and position distributions") {}
-  virtual ~SteadyStateRandomWaypointTest () {}
+    : TestCase ("Check steady-state rwp mobility model velocity and position distributions")
+  {}
+  virtual ~SteadyStateRandomWaypointTest ()
+  {}
 
 private:
   std::vector<Ptr<MobilityModel> > mobilityStack; ///< modility model

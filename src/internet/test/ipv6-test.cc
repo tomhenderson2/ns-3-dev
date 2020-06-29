@@ -97,14 +97,14 @@ Ipv6L3ProtocolTestCase::DoRun ()
                          "interface has always a link-local address"); /* interface has always a link-local address */
 
   Ipv6InterfaceAddress ifaceAddr1 = Ipv6InterfaceAddress (
-      "2001:1234:5678:9000::1", Ipv6Prefix (64));
+    "2001:1234:5678:9000::1", Ipv6Prefix (64));
   interface->AddAddress (ifaceAddr1);
   Ipv6InterfaceAddress ifaceAddr2 = Ipv6InterfaceAddress (
-      "2001:ffff:5678:9000::1", Ipv6Prefix (64));
+    "2001:ffff:5678:9000::1", Ipv6Prefix (64));
   interface->AddAddress (ifaceAddr2);
 
   Ipv6InterfaceAddress ifaceAddr3 = Ipv6InterfaceAddress (
-      "2001:ffff:5678:9001::2", Ipv6Prefix (64));
+    "2001:ffff:5678:9001::2", Ipv6Prefix (64));
   interface2->AddAddress (ifaceAddr3);
 
   uint32_t num = interface->GetNAddresses ();

@@ -202,7 +202,7 @@ public:
           break;
         default:
           name += " (unknown!?!)";
-          /* *NS_CHECK_STYLE_ON* */
+        /* *NS_CHECK_STYLE_ON* */
       }
     return name;
   }

@@ -179,7 +179,7 @@ std::ostream &
 operator << (std::ostream &os, const HeOperation &HeOperation)
 {
   os << HeOperation.GetHeOperationParameters () << "|"
-  << HeOperation.GetBasicHeMcsAndNssSet ();
+     << HeOperation.GetBasicHeMcsAndNssSet ();
   return os;
 }
 

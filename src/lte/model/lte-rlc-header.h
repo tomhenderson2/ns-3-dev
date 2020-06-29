@@ -143,6 +143,6 @@ private:
 
 };
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif // LTE_RLC_HEADER_H

@@ -134,7 +134,7 @@ UeStateTransition (uint64_t imsi, uint16_t cellId, uint16_t rnti, LteUeRrc::Stat
 {
   std::cout << Simulator::Now ().GetSeconds ()
             << " UE with IMSI " << imsi << " RNTI " << rnti << " connected to cell " << cellId <<
-  " transitions from " << ToString (oldState) << " to " << ToString (newState) << std::endl;
+    " transitions from " << ToString (oldState) << " to " << ToString (newState) << std::endl;
 }
 
 void

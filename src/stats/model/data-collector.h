@@ -175,6 +175,6 @@ private:
 };
 
 // end namespace ns3
-};
+}
 
 #endif /* DATA_COLLECTOR_H */

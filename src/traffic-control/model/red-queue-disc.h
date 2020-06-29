@@ -314,6 +314,6 @@ private:
   Ptr<UniformRandomVariable> m_uv;  //!< rng stream
 };
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif // RED_QUEUE_DISC_H

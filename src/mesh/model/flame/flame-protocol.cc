@@ -363,19 +363,19 @@ void
 FlameProtocol::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  "txUnicast=\"" << txUnicast << "\" "
-  "txBroadcast=\"" << txBroadcast << "\" "
-  "txBytes=\"" << txBytes << "\" "
-  "droppedTtl=\"" << droppedTtl << "\" "
-  "totalDropped=\"" << totalDropped << "\"/>" << std::endl;
+    "txUnicast=\"" << txUnicast << "\" "
+    "txBroadcast=\"" << txBroadcast << "\" "
+    "txBytes=\"" << txBytes << "\" "
+    "droppedTtl=\"" << droppedTtl << "\" "
+    "totalDropped=\"" << totalDropped << "\"/>" << std::endl;
 }
 void
 FlameProtocol::Report (std::ostream & os) const
 {
   os << "<Flame "
-  "address=\"" << m_address << "\"" << std::endl <<
-  "broadcastInterval=\"" << m_broadcastInterval.GetSeconds () << "\"" << std::endl <<
-  "maxCost=\"" << (uint16_t) m_maxCost << "\">" << std::endl;
+    "address=\"" << m_address << "\"" << std::endl <<
+    "broadcastInterval=\"" << m_broadcastInterval.GetSeconds () << "\"" << std::endl <<
+    "maxCost=\"" << (uint16_t) m_maxCost << "\">" << std::endl;
   m_stats.Print (os);
   for (FlamePluginMap::const_iterator plugin = m_interfaces.begin (); plugin != m_interfaces.end (); plugin++)
     {

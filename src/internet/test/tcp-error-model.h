@@ -86,7 +86,8 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-  TcpSeqErrorModel () : TcpGeneralErrorModel () { }
+  TcpSeqErrorModel () : TcpGeneralErrorModel ()
+  { }
 
   /**
    * \brief Add the sequence number to the list of segments to be killed

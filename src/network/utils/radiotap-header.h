@@ -278,7 +278,7 @@ public:
    * @param partial_aid The partial_aid value.
    */
   void SetVhtFields (uint16_t known, uint8_t flags,
-                     uint8_t bandwidth, uint8_t mcs_nss [4],
+                     uint8_t bandwidth, uint8_t mcs_nss[4],
                      uint8_t coding, uint8_t group_id,
                      uint16_t partial_aid);
 

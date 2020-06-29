@@ -170,7 +170,7 @@ public:
    * \param i Index number of tap to return (0 based).
    * \return Tap object at index i.
    */
-  const Tap &GetTap (uint32_t i) const;
+  const Tap & GetTap (uint32_t i) const;
   /**
    * Get the delay time resolution (time duration between arrivals).
    *

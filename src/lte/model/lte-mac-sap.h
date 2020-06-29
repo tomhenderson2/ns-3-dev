@@ -124,7 +124,8 @@ public:
     /**
      * \brief TxOpportunityParameters default constructor (DEPRECATED)
      */
-    TxOpportunityParameters () { }
+    TxOpportunityParameters ()
+    { }
 
     uint32_t bytes;  /**< the number of bytes to transmit */
     uint8_t layer; /**<  the layer of transmission (MIMO) */
@@ -158,7 +159,8 @@ public:
     /**
      * \brief ReceivePduParameters default constructor (DEPRECATED)
      */
-    ReceivePduParameters () { }
+    ReceivePduParameters ()
+    { }
 
     /**
      * \brief ReceivePduParameters constructor

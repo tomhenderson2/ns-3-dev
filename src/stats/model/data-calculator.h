@@ -192,7 +192,7 @@ private:
 
 
 // end namespace ns3
-};
+}
 
 
 #endif /* DATA_CALCULATOR_H */

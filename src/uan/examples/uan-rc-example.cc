@@ -205,8 +205,8 @@ Experiment::Run (uint32_t param)
       double theta = utheta->GetValue (0, 2.0 * M_PI);
       double r = urv->GetValue (0,m_maxRange);
 
-      double x = m_maxRange + r*std::cos (theta);
-      double y = m_maxRange + r*std::sin (theta);
+      double x = m_maxRange + r * std::cos (theta);
+      double y = m_maxRange + r * std::sin (theta);
 
       pos->Add (Vector (x, y, depth));
 

@@ -181,8 +181,7 @@ public:
    * \param [in] oldState The old State.
    * \param [in] newState the new State.
    */
-  typedef void (*StateTracedCallback)
-    (const State oldState, const State newState);
+  typedef void (*StateTracedCallback)(const State oldState, const State newState);
 
 private:
 

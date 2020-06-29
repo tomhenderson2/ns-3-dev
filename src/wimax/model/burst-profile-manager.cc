@@ -167,8 +167,8 @@ BurstProfileManager::GetBurstProfileToRequest (void)
    actually be determined based on SS's distance, power, signal etc*/
 
   return GetBurstProfile (
-           m_device->GetObject<SubscriberStationNetDevice> ()->GetModulationType (),
-           WimaxNetDevice::DIRECTION_DOWNLINK);
+    m_device->GetObject<SubscriberStationNetDevice> ()->GetModulationType (),
+    WimaxNetDevice::DIRECTION_DOWNLINK);
 }
 
 } // namespace ns3

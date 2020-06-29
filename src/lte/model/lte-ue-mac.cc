@@ -244,14 +244,14 @@ LteUeMac::GetTypeId (void)
 
 LteUeMac::LteUeMac ()
   :  m_bsrPeriodicity (MilliSeconds (1)),
-    // ideal behavior
-    m_bsrLast (MilliSeconds (0)),
-    m_freshUlBsr (false),
-    m_harqProcessId (0),
-    m_rnti (0),
-    m_imsi (0),
-    m_rachConfigured (false),
-    m_waitingForRaResponse (false)
+     // ideal behavior
+     m_bsrLast (MilliSeconds (0)),
+     m_freshUlBsr (false),
+     m_harqProcessId (0),
+     m_rnti (0),
+     m_imsi (0),
+     m_rachConfigured (false),
+     m_waitingForRaResponse (false)
 
 {
   NS_LOG_FUNCTION (this);

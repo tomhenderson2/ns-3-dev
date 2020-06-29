@@ -195,8 +195,8 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream) const
     }
   *os << "\t";
   *os << std::setiosflags (std::ios::fixed) <<
-  std::setiosflags (std::ios::left) << std::setprecision (2) <<
-  std::setw (14) << (m_lifeTime - Simulator::Now ()).GetSeconds ();
+    std::setiosflags (std::ios::left) << std::setprecision (2) <<
+    std::setw (14) << (m_lifeTime - Simulator::Now ()).GetSeconds ();
   *os << "\t" << m_hops << "\n";
 }
 

@@ -45,7 +45,8 @@ public:
    */
   QueueDiscFactory (ObjectFactory factory);
 
-  virtual ~QueueDiscFactory () {}
+  virtual ~QueueDiscFactory ()
+  {}
 
   /**
    * \brief Add a factory to create an internal queue
@@ -123,7 +124,8 @@ public:
    * objects.
    */
   TrafficControlHelper ();
-  virtual ~TrafficControlHelper () {}
+  virtual ~TrafficControlHelper ()
+  {}
 
   /**
    * \returns a new TrafficControlHelper with a default configuration

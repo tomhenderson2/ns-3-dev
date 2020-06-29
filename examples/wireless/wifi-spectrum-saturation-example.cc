@@ -124,12 +124,12 @@ int main (int argc, char *argv[])
 
   std::cout << "wifiType: " << wifiType << " distance: " << distance << "m" << std::endl;
   std::cout << std::setw (5) << "index" <<
-  std::setw (6) << "MCS" <<
-  std::setw (8) << "width" <<
-  std::setw (12) << "Rate (Mb/s)" <<
-  std::setw (12) << "Tput (Mb/s)" <<
-  std::setw (10) << "Received " <<
-  std::endl;
+    std::setw (6) << "MCS" <<
+    std::setw (8) << "width" <<
+    std::setw (12) << "Rate (Mb/s)" <<
+    std::setw (12) << "Tput (Mb/s)" <<
+    std::setw (10) << "Received " <<
+    std::endl;
   for (uint16_t i = startIndex; i <= stopIndex; i++)
     {
       uint32_t payloadSize;
@@ -660,12 +660,12 @@ int main (int argc, char *argv[])
       totalPacketsThrough = DynamicCast<UdpServer> (serverApp.Get (0))->GetReceived ();
       throughput = totalPacketsThrough * payloadSize * 8 / (simulationTime * 1000000.0); //Mbit/s
       std::cout << std::setw (5) << i <<
-      std::setw (6) << (i % 8) + 8 * (i / 32) <<
-      std::setw (8) << channelWidth <<
-      std::setw (10) << datarate <<
-      std::setw (12) << throughput <<
-      std::setw (8) << totalPacketsThrough <<
-      std::endl;
+        std::setw (6) << (i % 8) + 8 * (i / 32) <<
+        std::setw (8) << channelWidth <<
+        std::setw (10) << datarate <<
+        std::setw (12) << throughput <<
+        std::setw (8) << totalPacketsThrough <<
+        std::endl;
       Simulator::Destroy ();
     }
   return 0;

@@ -35,8 +35,10 @@ template<class T>
 class PropagationCache
 {
 public:
-  PropagationCache () {}
-  ~PropagationCache () {}
+  PropagationCache ()
+  {}
+  ~PropagationCache ()
+  {}
 
   /**
    * Get the model associated with the path

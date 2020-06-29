@@ -203,8 +203,7 @@ public:
    * \param [in] src MAC address of source interface.
    * \param [in] dst MAC address of destination interface.
    */
-  typedef void (*LinkOpenCloseTracedCallback)
-    (Mac48Address src, const Mac48Address dst);
+  typedef void (*LinkOpenCloseTracedCallback)(Mac48Address src, const Mac48Address dst);
 
 private:
   virtual void DoInitialize ();

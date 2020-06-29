@@ -82,8 +82,9 @@ RequestQueue::DropPacketWithDst (Ipv4Address dst)
         }
     }
   auto new_end = std::remove_if (m_queue.begin (), m_queue.end (),
-                                 [&](const QueueEntry &en) { return en.GetIpv4Header ().GetDestination () == dst;
-                                 });
+                                 [&](const QueueEntry &en) {
+        return en.GetIpv4Header ().GetDestination () == dst;
+      });
   m_queue.erase (new_end, m_queue.end ());
 }
 

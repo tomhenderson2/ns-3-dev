@@ -168,7 +168,8 @@ public:
     NetDeviceStatistics () : transmittedBytes (0),
                              receivedBytes (0),
                              transmittedPackets (0),
-                             receivedPackets (0) {}
+                             receivedPackets (0)
+    {}
     uint64_t transmittedBytes; ///< transmitted bytes
     uint64_t receivedBytes; ///< received bytes
     uint32_t transmittedPackets; ///< transmitted packets

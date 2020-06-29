@@ -523,20 +523,20 @@ void
 MeshWifiInterfaceMac::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  /// \todo txBeacons
-  "rxBeacons=\"" << recvBeacons << "\" "
-  "txFrames=\"" << sentFrames << "\" "
-  "txBytes=\"" << sentBytes << "\" "
-  "rxFrames=\"" << recvFrames << "\" "
-  "rxBytes=\"" << recvBytes << "\"/>" << std::endl;
+    /// \todo txBeacons
+    "rxBeacons=\"" << recvBeacons << "\" "
+    "txFrames=\"" << sentFrames << "\" "
+    "txBytes=\"" << sentBytes << "\" "
+    "rxFrames=\"" << recvFrames << "\" "
+    "rxBytes=\"" << recvBytes << "\"/>" << std::endl;
 }
 void
 MeshWifiInterfaceMac::Report (std::ostream & os) const
 {
   os << "<Interface "
-  "BeaconInterval=\"" << GetBeaconInterval ().GetSeconds () << "\" "
-  "Channel=\"" << GetFrequencyChannel () << "\" "
-  "Address = \"" << GetAddress () << "\">" << std::endl;
+    "BeaconInterval=\"" << GetBeaconInterval ().GetSeconds () << "\" "
+    "Channel=\"" << GetFrequencyChannel () << "\" "
+    "Address = \"" << GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</Interface>" << std::endl;
 }

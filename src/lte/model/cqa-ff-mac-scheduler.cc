@@ -129,9 +129,9 @@ bool CqaKeyDescComparator (uint16_t key1, uint16_t key2)
 
 CqaFfMacScheduler::CqaFfMacScheduler ()
   :   m_cschedSapUser (0),
-    m_schedSapUser (0),
-    m_timeWindow (99.0),
-    m_nextRntiUl (0)
+      m_schedSapUser (0),
+      m_timeWindow (99.0),
+      m_nextRntiUl (0)
 {
   m_amc = CreateObject <LteAmc> ();
   m_cschedSapProvider = new MemberCschedSapProvider<CqaFfMacScheduler> (this);

@@ -322,14 +322,14 @@ CommandLine::PrintHelp (std::ostream &os) const
 
   os << std::endl;
   os
-  << "General Arguments:\n"
-  << "    --PrintGlobals:              Print the list of globals.\n"
-  << "    --PrintGroups:               Print the list of groups.\n"
-  << "    --PrintGroup=[group]:        Print all TypeIds of group.\n"
-  << "    --PrintTypeIds:              Print all TypeIds.\n"
-  << "    --PrintAttributes=[typeid]:  Print all attributes of typeid.\n"
-  << "    --PrintHelp:                 Print this help message.\n"
-  << std::endl;
+    << "General Arguments:\n"
+    << "    --PrintGlobals:              Print the list of globals.\n"
+    << "    --PrintGroups:               Print the list of groups.\n"
+    << "    --PrintGroup=[group]:        Print all TypeIds of group.\n"
+    << "    --PrintTypeIds:              Print all TypeIds.\n"
+    << "    --PrintAttributes=[typeid]:  Print all attributes of typeid.\n"
+    << "    --PrintHelp:                 Print this help message.\n"
+    << std::endl;
 }
 
 #include <unistd.h>  // getcwd
@@ -797,8 +797,9 @@ CommandLineHelper::UserItemParse<bool> (const std::string value, bool & val)
 {
   std::string src = value;
   std::transform (src.begin (), src.end (), src.begin (),
-                  [] (char c) {return static_cast<char> (std::tolower (c));
-                  });
+                  [] (char c) {
+      return static_cast<char> (std::tolower (c));
+    });
   if (src.length () == 0)
     {
       val = !val;

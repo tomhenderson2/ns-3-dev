@@ -487,8 +487,7 @@ public:
    * TracedValue \c TrxStateValue.  The \c TrxState TracedCallback will
    * be removed in a future release.
    */
-  typedef void (*StateTracedCallback)
-    (Time time, LrWpanPhyEnumeration oldState, LrWpanPhyEnumeration newState);
+  typedef void (*StateTracedCallback)(Time time, LrWpanPhyEnumeration oldState, LrWpanPhyEnumeration newState);
 
 protected:
   /**

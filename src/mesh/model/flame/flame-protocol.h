@@ -65,7 +65,8 @@ public:
    * \param a receiver MAC address
    */
   FlameTag (Mac48Address a = Mac48Address ())
-    : receiver (a){}
+    : receiver (a)
+  {}
 
   /**
    * \brief Get the type ID.

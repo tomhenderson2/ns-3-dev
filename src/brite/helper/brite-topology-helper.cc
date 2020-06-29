@@ -145,7 +145,7 @@ BriteTopologyHelper::BuildBriteNodeInfoList (void)
 
           case brite::NodeConf::AS_NODE:
             m_numAs = nodeInfo.asId =
-                ((brite::ASNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASId ();
+              ((brite::ASNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASId ();
 
             switch (((brite::ASNodeConf*)(g->GetNodePtr (i)->GetNodeInfo ()))->GetASType ())
               {

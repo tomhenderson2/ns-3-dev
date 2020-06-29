@@ -257,16 +257,16 @@ QosTxop::PeekNextFrame (uint8_t tid, Mac48Address recipient)
 
   // lambda to peek the next frame
   auto peek = [this, &tid, &recipient, &it] (Ptr<WifiMacQueue> queue)
-  {
-    if (tid == 8 && recipient.IsBroadcast ())    // undefined TID and recipient
-      {
-        return queue->PeekFirstAvailable (m_qosBlockedDestinations, it);
-      }
-    return queue->PeekByTidAndAddress (tid, recipient, it);
-  }
+    {
+      if (tid == 8 && recipient.IsBroadcast ())  // undefined TID and recipient
+        {
+          return queue->PeekFirstAvailable (m_qosBlockedDestinations, it);
+        }
+      return queue->PeekByTidAndAddress (tid, recipient, it);
+    }
 
-  // check if there is a packet in the BlockAckManager retransmit queue
-  it = peek (m_baManager->GetRetransmitQueue ());
+    // check if there is a packet in the BlockAckManager retransmit queue
+    it = peek (m_baManager->GetRetransmitQueue ());
   // remove old packets
   while (it != m_baManager->GetRetransmitQueue ()->end () && IsQosOldPacket (*it))
     {

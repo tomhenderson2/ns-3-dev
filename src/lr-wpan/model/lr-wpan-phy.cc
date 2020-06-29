@@ -52,23 +52,23 @@ const uint32_t LrWpanPhy::aTurnaroundTime = 12;  // RX-to-TX or TX-to-RX in symb
 // The index follows LrWpanPhyOption
 const LrWpanPhyDataAndSymbolRates
 LrWpanPhy::dataSymbolRates[7] = { { 20.0, 20.0},
-                                  { 40.0, 40.0},
-                                  { 250.0, 12.5},
-                                  { 250.0, 50.0},
-                                  { 100.0, 25.0},
-                                  { 250.0, 62.5},
-                                  { 250.0, 62.5}};
+  { 40.0, 40.0},
+  { 250.0, 12.5},
+  { 250.0, 50.0},
+  { 100.0, 25.0},
+  { 250.0, 62.5},
+  { 250.0, 62.5}};
 // IEEE802.15.4-2006 Table 19 and Table 20 in section 6.3.
 // The PHR is 1 octet and it follows phySymbolsPerOctet in Table 23
 // The index follows LrWpanPhyOption
 const LrWpanPhyPpduHeaderSymbolNumber
 LrWpanPhy::ppduHeaderSymbolNumbers[7] = { { 32.0, 8.0, 8.0},
-                                          { 32.0, 8.0, 8.0},
-                                          { 2.0, 1.0, 0.4},
-                                          { 6.0, 1.0, 1.6},
-                                          { 8.0, 2.0, 2.0},
-                                          { 8.0, 2.0, 2.0},
-                                          { 8.0, 2.0, 2.0}};
+  { 32.0, 8.0, 8.0},
+  { 2.0, 1.0, 0.4},
+  { 6.0, 1.0, 1.6},
+  { 8.0, 2.0, 2.0},
+  { 8.0, 2.0, 2.0},
+  { 8.0, 2.0, 2.0}};
 
 TypeId
 LrWpanPhy::GetTypeId (void)

@@ -93,9 +93,9 @@ Event::GetTxVector (void) const
 std::ostream & operator << (std::ostream &os, const Event &event)
 {
   os << "start=" << event.GetStartTime () << ", end=" << event.GetEndTime ()
-  << ", TXVECTOR=" << event.GetTxVector ()
-  << ", power=" << event.GetRxPowerW () << "W"
-  << ", PPDU=" << event.GetPpdu ();
+     << ", TXVECTOR=" << event.GetTxVector ()
+     << ", power=" << event.GetRxPowerW () << "W"
+     << ", PPDU=" << event.GetPpdu ();
   return os;
 }
 

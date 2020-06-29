@@ -42,12 +42,18 @@ public:
   {
     return false;
   }
-  void NotifyInterfaceUp (uint32_t interface) {}
-  void NotifyInterfaceDown (uint32_t interface) {}
-  void NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address) {}
-  void NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address) {}
-  void SetIpv4 (Ptr<Ipv4> ipv4) {}
-  void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const {}
+  void NotifyInterfaceUp (uint32_t interface)
+  {}
+  void NotifyInterfaceDown (uint32_t interface)
+  {}
+  void NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address)
+  {}
+  void NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address)
+  {}
+  void SetIpv4 (Ptr<Ipv4> ipv4)
+  {}
+  void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const
+  {}
 };
 
 /**
@@ -69,12 +75,18 @@ public:
   {
     return false;
   }
-  void NotifyInterfaceUp (uint32_t interface) {}
-  void NotifyInterfaceDown (uint32_t interface) {}
-  void NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address) {}
-  void NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address) {}
-  void SetIpv4 (Ptr<Ipv4> ipv4) {}
-  void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const {}
+  void NotifyInterfaceUp (uint32_t interface)
+  {}
+  void NotifyInterfaceDown (uint32_t interface)
+  {}
+  void NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address)
+  {}
+  void NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address)
+  {}
+  void SetIpv4 (Ptr<Ipv4> ipv4)
+  {}
+  void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const
+  {}
 };
 
 /**

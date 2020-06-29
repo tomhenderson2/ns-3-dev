@@ -170,7 +170,8 @@ class TracedValueCallbackTestCase : public TestCase
 {
 public:
   TracedValueCallbackTestCase ();
-  virtual ~TracedValueCallbackTestCase () {}
+  virtual ~TracedValueCallbackTestCase ()
+  {}
 
 private:
 
@@ -185,7 +186,8 @@ private:
 
   public:
     /** Constructor. */
-    CheckTvCb (void)  : m_value (0)  { }
+    CheckTvCb (void)  : m_value (0)
+    { }
 
     /** Register this type. */
     static TypeId GetTypeId (void)

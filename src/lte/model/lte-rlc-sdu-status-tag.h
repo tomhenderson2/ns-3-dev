@@ -75,6 +75,6 @@ private:
 };
 
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif // LTE_RLC_SDU_STATUS_TAG_H

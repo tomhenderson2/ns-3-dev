@@ -111,8 +111,8 @@ RemoteChannelBundle::Send (Time time)
 std::ostream& operator<< (std::ostream& out, ns3::RemoteChannelBundle& bundle )
 {
   out << "RemoteChannelBundle Rank = " << bundle.m_remoteSystemId
-  << ", GuaranteeTime = "  << bundle.m_guaranteeTime
-  << ", Delay = " << bundle.m_delay << std::endl;
+      << ", GuaranteeTime = "  << bundle.m_guaranteeTime
+      << ", Delay = " << bundle.m_delay << std::endl;
 
   for (std::map < uint32_t, Ptr < Channel > > ::const_iterator pair = bundle.m_channels.begin ();
        pair != bundle.m_channels.end ();

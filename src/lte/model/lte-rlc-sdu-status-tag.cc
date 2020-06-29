@@ -76,4 +76,4 @@ LteRlcSduStatusTag::Print (std::ostream &os) const
   os << "SDU Status=" << (uint32_t) m_sduStatus;
 }
 
-}; // namespace ns3
+}  // namespace ns3

@@ -32,7 +32,7 @@
     #include <hash_map.h>
 namespace sgi {
 using ::hash_map;
-};                                       // inherit globals
+}                                        // inherit globals
   #else
     #if __GNUC__ < 4 // GCC 3.x
       #include <ext/hash_map>

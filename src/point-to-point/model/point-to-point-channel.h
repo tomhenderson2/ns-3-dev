@@ -140,10 +140,9 @@ protected:
    * \deprecated The non-const \c Ptr<NetDevice> argument is deprecated
    * and will be changed to \c Ptr<const NetDevice> in a future release.
    */
-  typedef void (*TxRxAnimationCallback)
-    (Ptr<const Packet> packet,
-    Ptr<NetDevice> txDevice, Ptr<NetDevice> rxDevice,
-    Time duration, Time lastBitTime);
+  typedef void (*TxRxAnimationCallback)(Ptr<const Packet> packet,
+                                        Ptr<NetDevice> txDevice, Ptr<NetDevice> rxDevice,
+                                        Time duration, Time lastBitTime);
 
 private:
   /** Each point to point link has exactly two net devices. */
@@ -196,7 +195,8 @@ private:
      */
     Link () : m_state (INITIALIZING),
               m_src (0),
-              m_dst (0) {}
+              m_dst (0)
+    {}
 
     WireState                  m_state; //!< State of the link
     Ptr<PointToPointNetDevice> m_src;   //!< First NetDevice

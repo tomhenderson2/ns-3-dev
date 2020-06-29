@@ -111,7 +111,8 @@ private:
   class ObjectStore
   {
   public:
-    virtual ~ObjectStore () {}
+    virtual ~ObjectStore ()
+    {}
     /**
      * Return ith object in store
      * \param i index

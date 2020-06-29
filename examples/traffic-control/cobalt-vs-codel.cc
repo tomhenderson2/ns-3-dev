@@ -123,7 +123,7 @@ void experiment (std::string queue_disc_type)
 
   // Configure the senders and sinks net devices
   // and the channels between the senders/sinks and the gateways
-  NetDeviceContainer devices [5];
+  NetDeviceContainer devices[5];
   for (uint8_t i = 0; i < 5; i++)
     {
       devices [i] = accessLink.Install (tcpSender.Get (i), gateway.Get (0));
@@ -146,12 +146,12 @@ void experiment (std::string queue_disc_type)
   Ipv4AddressHelper address;
   address.SetBase ("10.0.0.0", "255.255.255.0");
 
-  Ipv4InterfaceContainer interfaces [5];
+  Ipv4InterfaceContainer interfaces[5];
   Ipv4InterfaceContainer interfaces_sink;
   Ipv4InterfaceContainer interfaces_gateway;
-  Ipv4InterfaceContainer udpinterfaces [2];
+  Ipv4InterfaceContainer udpinterfaces[2];
 
-  NetDeviceContainer udpdevices [2];
+  NetDeviceContainer udpdevices[2];
 
   for (uint8_t i = 0; i < 5; i++)
     {

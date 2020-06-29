@@ -51,7 +51,7 @@ public:
   virtual State GetState (void) const;
   virtual bool IsRx (void) const;
   virtual bool IsTx (void) const;
-  virtual const ArrivalList &GetArrivalList (void) const;
+  virtual const ArrivalList & GetArrivalList (void) const;
   virtual double ApplyRxGainDb (double rxPowerDb, UanTxMode mode);
   virtual void SetRxGainDb (double gainDb);
   virtual double GetRxGainDb (void);
@@ -60,7 +60,7 @@ public:
   virtual void SetChannel (Ptr<UanChannel> chan);
   virtual Ptr<UanChannel> GetChannel (void) const;
   virtual void AddPhy (Ptr<UanPhy>);
-  virtual const UanPhyList &GetPhyList (void) const;
+  virtual const UanPhyList & GetPhyList (void) const;
   virtual void Clear (void);
 
 private:

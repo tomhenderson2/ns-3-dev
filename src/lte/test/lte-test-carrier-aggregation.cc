@@ -82,7 +82,7 @@ TestCarrierAggregationSuite::TestCarrierAggregationSuite ()
   if (CarrierAggregationTestCase::s_writeResults) // write result vectors to file
     {
       std::cout << "\n Running TestCarrierAggregationSuite with activated option to write results to files."
-      "Dl results will be written to " << dlResultsFileName << " and uplink results to " << ulResultsFileName << std::endl;
+        "Dl results will be written to " << dlResultsFileName << " and uplink results to " << ulResultsFileName << std::endl;
 
       bool abort = false;
 

@@ -1040,7 +1040,7 @@ MinstrelWifiManager::PrintTable (MinstrelWifiRemoteStation *station)
     }
 
   station->m_statsFile << "best   _______________rate________________    ________statistics________    ________last_______    ______sum-of________\n" <<
-  "rate  [      name       idx airtime max_tp]  [avg(tp) avg(prob) sd(prob)]  [prob.|retry|suc|att]  [#success | #attempts]\n";
+    "rate  [      name       idx airtime max_tp]  [avg(tp) avg(prob) sd(prob)]  [prob.|retry|suc|att]  [#success | #attempts]\n";
 
   uint16_t maxTpRate = station->m_maxTpRate;
   uint16_t maxTpRate2 = station->m_maxTpRate2;
@@ -1077,19 +1077,19 @@ MinstrelWifiManager::PrintTable (MinstrelWifiRemoteStation *station)
 
       float tmpTh = rate.throughput / 100000.0f;
       station->m_statsFile << "   " <<
-      std::setw (17) << GetSupported (station, i) << "  " <<
-      std::setw (2) << i << "  " <<
-      std::setw (4) << rate.perfectTxTime.GetMicroSeconds () <<
-      std::setw (8) << "    -----    " <<
-      std::setw (8) << tmpTh << "    " <<
-      std::setw (3) << rate.ewmaProb / 180 <<
-      std::setw (3) << "       ---      " <<
-      std::setw (3) << rate.prob / 180 << "     " <<
-      std::setw (1) << rate.adjustedRetryCount << "   " <<
-      std::setw (3) << rate.prevNumRateSuccess << " " <<
-      std::setw (3) << rate.prevNumRateAttempt << "   " <<
-      std::setw (9) << rate.successHist << "   " <<
-      std::setw (9) << rate.attemptHist << "\n";
+        std::setw (17) << GetSupported (station, i) << "  " <<
+        std::setw (2) << i << "  " <<
+        std::setw (4) << rate.perfectTxTime.GetMicroSeconds () <<
+        std::setw (8) << "    -----    " <<
+        std::setw (8) << tmpTh << "    " <<
+        std::setw (3) << rate.ewmaProb / 180 <<
+        std::setw (3) << "       ---      " <<
+        std::setw (3) << rate.prob / 180 << "     " <<
+        std::setw (1) << rate.adjustedRetryCount << "   " <<
+        std::setw (3) << rate.prevNumRateSuccess << " " <<
+        std::setw (3) << rate.prevNumRateAttempt << "   " <<
+        std::setw (9) << rate.successHist << "   " <<
+        std::setw (9) << rate.attemptHist << "\n";
     }
   station->m_statsFile << "\nTotal packet count:    ideal " << station->m_totalPacketsCount - station->m_samplePacketsCount
                        << "      lookaround " << station->m_samplePacketsCount << "\n\n";

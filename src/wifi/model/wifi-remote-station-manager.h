@@ -57,7 +57,8 @@ struct WifiRemoteStationState;
  */
 struct WifiRemoteStation
 {
-  virtual ~WifiRemoteStation () {}
+  virtual ~WifiRemoteStation ()
+  {}
   WifiRemoteStationState *m_state;  //!< Remote station state
 };
 

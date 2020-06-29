@@ -106,8 +106,8 @@ public:
   static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK = "CE threshold exceeded mark";  //!< Sojourn time above CE threshold
 
 private:
-  friend class::CoDelQueueDiscNewtonStepTest;  // Test code
-  friend class::CoDelQueueDiscControlLawTest;  // Test code
+  friend class ::CoDelQueueDiscNewtonStepTest;  // Test code
+  friend class ::CoDelQueueDiscControlLawTest;  // Test code
   /**
    * \brief Add a packet to the queue
    *

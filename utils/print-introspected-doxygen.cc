@@ -742,7 +742,8 @@ PrintAttributesTid (std::ostream &os, const TypeId tid)
               {
               public:
                 StringBeginMatcher (const std::string s)
-                  : m_string (s) { }
+                  : m_string (s)
+                { }
                 bool operator () (const std::string t)
                 {
                   std::size_t pos = m_string.find (t);
@@ -870,7 +871,7 @@ PrintTraceSourcesTid (std::ostream & os, const TypeId tid)
       os << listLineStart
          <<   boldStart << info.name << boldStop << ": "
          <<   info.help << breakBoth
-      //    '%' prevents doxygen from linking to the Callback class...
+        //    '%' prevents doxygen from linking to the Callback class...
          <<   "%Callback signature: "
          <<   info.callback
          <<   std::endl;
@@ -1173,7 +1174,7 @@ PrintAllLogComponents (std::ostream & os)
   const std::string sep (" | ");
 
   os << std::setw (widthL) << std::left << "Log Component" << sep
-  // Header line has to be padded to same length as separator line
+    // Header line has to be padded to same length as separator line
      << std::setw (widthR) << std::left << "File " << std::endl;
   os << ":" << std::string (widthL - 1, '-') << sep
      << ":" << std::string (widthR - 1, '-') << std::endl;
@@ -1602,7 +1603,7 @@ int main (int argc, char *argv[])
   if (!outputText)
     {
       std::cout << "/* -*- Mode:C++; c-file-style:\"gnu\"; "
-      "indent-tabs-mode:nil; -*- */\n"
+        "indent-tabs-mode:nil; -*- */\n"
                 << std::endl;
     }
 

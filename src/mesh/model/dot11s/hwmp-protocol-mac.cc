@@ -472,26 +472,26 @@ void
 HwmpProtocolMac::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  "txPreq= \"" << txPreq << "\"" << std::endl <<
-  "txPrep=\"" << txPrep << "\"" << std::endl <<
-  "txPerr=\"" << txPerr << "\"" << std::endl <<
-  "rxPreq=\"" << rxPreq << "\"" << std::endl <<
-  "rxPrep=\"" << rxPrep << "\"" << std::endl <<
-  "rxPerr=\"" << rxPerr << "\"" << std::endl <<
-  "txMgt=\"" << txMgt << "\"" << std::endl <<
-  "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
-  "rxMgt=\"" << rxMgt << "\"" << std::endl <<
-  "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
-  "txData=\"" << txData << "\"" << std::endl <<
-  "txDataBytes=\"" << txDataBytes << "\"" << std::endl <<
-  "rxData=\"" << rxData << "\"" << std::endl <<
-  "rxDataBytes=\"" << rxDataBytes << "\"/>" << std::endl;
+    "txPreq= \"" << txPreq << "\"" << std::endl <<
+    "txPrep=\"" << txPrep << "\"" << std::endl <<
+    "txPerr=\"" << txPerr << "\"" << std::endl <<
+    "rxPreq=\"" << rxPreq << "\"" << std::endl <<
+    "rxPrep=\"" << rxPrep << "\"" << std::endl <<
+    "rxPerr=\"" << rxPerr << "\"" << std::endl <<
+    "txMgt=\"" << txMgt << "\"" << std::endl <<
+    "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
+    "rxMgt=\"" << rxMgt << "\"" << std::endl <<
+    "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
+    "txData=\"" << txData << "\"" << std::endl <<
+    "txDataBytes=\"" << txDataBytes << "\"" << std::endl <<
+    "rxData=\"" << rxData << "\"" << std::endl <<
+    "rxDataBytes=\"" << rxDataBytes << "\"/>" << std::endl;
 }
 void
 HwmpProtocolMac::Report (std::ostream & os) const
 {
   os << "<HwmpProtocolMac" << std::endl <<
-  "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
+    "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</HwmpProtocolMac>" << std::endl;
 }

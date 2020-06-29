@@ -43,15 +43,23 @@ public:
   {
     return false;
   }
-  void NotifyInterfaceUp (uint32_t interface) {}
-  void NotifyInterfaceDown (uint32_t interface) {}
-  void NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address) {}
-  void NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address) {}
+  void NotifyInterfaceUp (uint32_t interface)
+  {}
+  void NotifyInterfaceDown (uint32_t interface)
+  {}
+  void NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address)
+  {}
+  void NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address)
+  {}
   void NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address::
-                         GetZero ()) {}
-  void NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse) {}
-  void SetIpv6 (Ptr<Ipv6> ipv6) {}
-  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const {}
+                       GetZero ())
+  {}
+  void NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse)
+  {}
+  void SetIpv6 (Ptr<Ipv6> ipv6)
+  {}
+  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const
+  {}
 };
 
 /**
@@ -73,15 +81,23 @@ public:
   {
     return false;
   }
-  void NotifyInterfaceUp (uint32_t interface) {}
-  void NotifyInterfaceDown (uint32_t interface) {}
-  void NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address) {}
-  void NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address) {}
+  void NotifyInterfaceUp (uint32_t interface)
+  {}
+  void NotifyInterfaceDown (uint32_t interface)
+  {}
+  void NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address)
+  {}
+  void NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address)
+  {}
   void NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address::
-                         GetZero ()) {}
-  void NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse) {}
-  void SetIpv6 (Ptr<Ipv6> ipv6) {}
-  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const {}
+                       GetZero ())
+  {}
+  void NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse)
+  {}
+  void SetIpv6 (Ptr<Ipv6> ipv6)
+  {}
+  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const
+  {}
 };
 
 /**

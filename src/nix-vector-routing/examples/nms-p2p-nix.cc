@@ -490,7 +490,7 @@ main (int argc, char *argv[])
               PacketSinkHelper sinkHelper ("ns3::TcpSocketFactory",
                                            InetSocketAddress (Ipv4Address::GetAny (), 9999));
               ApplicationContainer sinkApp = sinkHelper.Install (
-                  nodes_net2LAN[z][i][j].Get (0));
+                nodes_net2LAN[z][i][j].Get (0));
               sinkApp.Start (Seconds (0.0));
               // Sources
               r1 = 2 + (int)(4 * urng->GetValue ());
@@ -514,7 +514,7 @@ main (int argc, char *argv[])
               PacketSinkHelper sinkHelper ("ns3::TcpSocketFactory",
                                            InetSocketAddress (Ipv4Address::GetAny (), 9999));
               ApplicationContainer sinkApp = sinkHelper.Install (
-                  nodes_net3LAN[z][i][j].Get (0));
+                nodes_net3LAN[z][i][j].Get (0));
               sinkApp.Start (Seconds (0.0));
               // Sources
               r1 = 2 + (int)(4 * urng->GetValue ());

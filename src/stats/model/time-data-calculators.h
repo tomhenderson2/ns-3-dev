@@ -75,7 +75,7 @@ protected:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* TIME_DATA_CALCULATORS_H */

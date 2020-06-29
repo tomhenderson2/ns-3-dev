@@ -320,13 +320,13 @@ TypeId QueueDisc::GetTypeId (void)
 
 QueueDisc::QueueDisc (QueueDiscSizePolicy policy)
   :  m_nPackets (0),
-    m_nBytes (0),
-    m_maxSize (QueueSize ("1p")),
-    // to avoid that setting the mode at construction time is ignored
-    m_running (false),
-    m_peeked (false),
-    m_sizePolicy (policy),
-    m_prohibitChangeMode (false)
+     m_nBytes (0),
+     m_maxSize (QueueSize ("1p")),
+     // to avoid that setting the mode at construction time is ignored
+     m_running (false),
+     m_peeked (false),
+     m_sizePolicy (policy),
+     m_prohibitChangeMode (false)
 {
   NS_LOG_FUNCTION (this << (uint16_t)policy);
 
@@ -336,35 +336,35 @@ QueueDisc::QueueDisc (QueueDiscSizePolicy policy)
   // internal queues, the INTERNAL_QUEUE_DROP constant is passed as the reason
   // why the packet is dropped.
   m_internalQueueDbeFunctor = [this] (Ptr<const QueueDiscItem> item)
-  {
-    return DropBeforeEnqueue (item, INTERNAL_QUEUE_DROP);
-  }
-  m_internalQueueDadFunctor = [this] (Ptr<const QueueDiscItem> item)
-  {
-    return DropAfterDequeue (item, INTERNAL_QUEUE_DROP);
-  }
+    {
+      return DropBeforeEnqueue (item, INTERNAL_QUEUE_DROP);
+    }
+    m_internalQueueDadFunctor = [this] (Ptr<const QueueDiscItem> item)
+    {
+      return DropAfterDequeue (item, INTERNAL_QUEUE_DROP);
+    }
 
-  // These lambdas call the DropBeforeEnqueue or DropAfterDequeue methods of this
-  // QueueDisc object. Given that a callback to the operator() of these lambdas
-  // is connected to the DropBeforeEnqueue and DropAfterDequeue traces of the
-  // child queue discs, the concatenation of the CHILD_QUEUE_DISC_DROP constant
-  // and the second argument provided by such traces is passed as the reason why
-  // the packet is dropped.
-  m_childQueueDiscDbeFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
-  {
-    return DropBeforeEnqueue (item,
-                              m_childQueueDiscDropMsg.assign (CHILD_QUEUE_DISC_DROP).append (r).data ());
-  }
-  m_childQueueDiscDadFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
-  {
-    return DropAfterDequeue (item,
-                             m_childQueueDiscDropMsg.assign (CHILD_QUEUE_DISC_DROP).append (r).data ());
-  }
-  m_childQueueDiscMarkFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
-  {
-    return Mark (const_cast<QueueDiscItem *> (PeekPointer (item)),
-                 m_childQueueDiscMarkMsg.assign (CHILD_QUEUE_DISC_MARK).append (r).data ());
-  }
+    // These lambdas call the DropBeforeEnqueue or DropAfterDequeue methods of this
+    // QueueDisc object. Given that a callback to the operator() of these lambdas
+    // is connected to the DropBeforeEnqueue and DropAfterDequeue traces of the
+    // child queue discs, the concatenation of the CHILD_QUEUE_DISC_DROP constant
+    // and the second argument provided by such traces is passed as the reason why
+    // the packet is dropped.
+    m_childQueueDiscDbeFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
+    {
+      return DropBeforeEnqueue (item,
+                                m_childQueueDiscDropMsg.assign (CHILD_QUEUE_DISC_DROP).append (r).data ());
+    }
+    m_childQueueDiscDadFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
+    {
+      return DropAfterDequeue (item,
+                               m_childQueueDiscDropMsg.assign (CHILD_QUEUE_DISC_DROP).append (r).data ());
+    }
+    m_childQueueDiscMarkFunctor = [this] (Ptr<const QueueDiscItem> item, const char* r)
+    {
+      return Mark (const_cast<QueueDiscItem *> (PeekPointer (item)),
+                   m_childQueueDiscMarkMsg.assign (CHILD_QUEUE_DISC_MARK).append (r).data ());
+    }
 }
 
 QueueDisc::QueueDisc (QueueDiscSizePolicy policy, QueueSizeUnit unit)

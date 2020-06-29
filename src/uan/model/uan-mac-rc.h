@@ -85,7 +85,7 @@ public:
    *
    * \return The list of packets.
    */
-  const std::list<std::pair <Ptr<Packet>, Mac8Address > > &GetPktList (void) const;
+  const std::list<std::pair <Ptr<Packet>, Mac8Address > > & GetPktList (void) const;
   /**
    * Get the frame number.
    *
@@ -196,8 +196,7 @@ public:
    * \param [in] packet The Packet being received.
    * \param [in] proto The protocol number.
    */
-  typedef void (*QueueTracedCallback)
-    (Ptr<const Packet> packet, uint32_t proto);
+  typedef void (*QueueTracedCallback)(Ptr<const Packet> packet, uint32_t proto);
 
 private:
   /** MAC state. */

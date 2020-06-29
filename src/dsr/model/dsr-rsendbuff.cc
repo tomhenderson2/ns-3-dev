@@ -97,8 +97,9 @@ DsrSendBuffer::DropPacketWithDst (Ipv4Address dst)
         }
     }
   auto new_end = std::remove_if (m_sendBuffer.begin (), m_sendBuffer.end (), [&](const DsrSendBuffEntry &en)
-                                 { return en.GetDestination () == dst;
-                                 });
+      {
+        return en.GetDestination () == dst;
+      });
   m_sendBuffer.erase (new_end, m_sendBuffer.end ());
 }
 

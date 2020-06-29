@@ -63,9 +63,9 @@ operator<< (std::ostream& os, const CandidateQueue& q)
   for (CIter_t iter = list.begin (); iter != list.end (); iter++)
     {
       os << "<"
-      << (*iter)->GetVertexId () << ", "
-      << (*iter)->GetDistanceFromRoot () << ", "
-      << (*iter)->GetVertexType () << ">" << std::endl;
+         << (*iter)->GetVertexId () << ", "
+         << (*iter)->GetDistanceFromRoot () << ", "
+         << (*iter)->GetVertexType () << ">" << std::endl;
     }
   os << "*** CandidateQueue End ***";
   return os;
@@ -101,9 +101,9 @@ CandidateQueue::Push (SPFVertex *vNew)
   NS_LOG_FUNCTION (this << vNew);
 
   CandidateList_t::iterator i = std::upper_bound (
-      m_candidates.begin (), m_candidates.end (), vNew,
-      &CandidateQueue::CompareSPFVertex
-      );
+    m_candidates.begin (), m_candidates.end (), vNew,
+    &CandidateQueue::CompareSPFVertex
+    );
   m_candidates.insert (i, vNew);
 }
 

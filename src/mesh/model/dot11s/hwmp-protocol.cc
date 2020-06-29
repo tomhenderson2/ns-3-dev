@@ -423,7 +423,7 @@ HwmpProtocol::ReceivePreq (IePreq preq, Mac48Address from, uint32_t interface, M
   preq.IncrementMetric (metric);
   //acceptance cretirea:
   std::map<Mac48Address, std::pair<uint32_t, uint32_t> >::const_iterator i = m_hwmpSeqnoMetricDatabase.find (
-      preq.GetOriginatorAddress ());
+    preq.GetOriginatorAddress ());
   bool freshInfo (true);
   if (i != m_hwmpSeqnoMetricDatabase.end ())
     {
@@ -617,7 +617,7 @@ HwmpProtocol::ReceivePrep (IePrep prep, Mac48Address from, uint32_t interface, M
   prep.IncrementMetric (metric);
   //acceptance cretirea:
   std::map<Mac48Address, std::pair<uint32_t, uint32_t> >::const_iterator i = m_hwmpSeqnoMetricDatabase.find (
-      prep.GetOriginatorAddress ());
+    prep.GetOriginatorAddress ());
   bool freshInfo (true);
   uint32_t sequence = prep.GetDestinationSeqNumber ();
   if (i != m_hwmpSeqnoMetricDatabase.end ())
@@ -1073,8 +1073,8 @@ HwmpProtocol::ShouldSendPreq (Mac48Address dst)
   if (i == m_preqTimeouts.end ())
     {
       m_preqTimeouts[dst].preqTimeout = Simulator::Schedule (
-          Time (m_dot11MeshHWMPnetDiameterTraversalTime * 2),
-          &HwmpProtocol::RetryPathDiscovery, this, dst, 1);
+        Time (m_dot11MeshHWMPnetDiameterTraversalTime * 2),
+        &HwmpProtocol::RetryPathDiscovery, this, dst, 1);
       m_preqTimeouts[dst].whenScheduled = Simulator::Now ();
       return true;
     }
@@ -1120,8 +1120,8 @@ HwmpProtocol::RetryPathDiscovery (Mac48Address dst, uint8_t numOfRetry)
       i->second->RequestDestination (dst, originator_seqno, dst_seqno);
     }
   m_preqTimeouts[dst].preqTimeout = Simulator::Schedule (
-      Time ((2 * (numOfRetry + 1)) *  m_dot11MeshHWMPnetDiameterTraversalTime),
-      &HwmpProtocol::RetryPathDiscovery, this, dst, numOfRetry);
+    Time ((2 * (numOfRetry + 1)) *  m_dot11MeshHWMPnetDiameterTraversalTime),
+    &HwmpProtocol::RetryPathDiscovery, this, dst, numOfRetry);
 }
 //Proactive PREQ routines:
 void
@@ -1225,37 +1225,37 @@ HwmpProtocol::Statistics::Statistics ()
 void HwmpProtocol::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  "txUnicast=\"" << txUnicast << "\" "
-  "txBroadcast=\"" << txBroadcast << "\" "
-  "txBytes=\"" << txBytes << "\" "
-  "droppedTtl=\"" << droppedTtl << "\" "
-  "totalQueued=\"" << totalQueued << "\" "
-  "totalDropped=\"" << totalDropped << "\" "
-  "initiatedPreq=\"" << initiatedPreq << "\" "
-  "initiatedPrep=\"" << initiatedPrep << "\" "
-  "initiatedPerr=\"" << initiatedPerr << "\"/>" << std::endl;
+    "txUnicast=\"" << txUnicast << "\" "
+    "txBroadcast=\"" << txBroadcast << "\" "
+    "txBytes=\"" << txBytes << "\" "
+    "droppedTtl=\"" << droppedTtl << "\" "
+    "totalQueued=\"" << totalQueued << "\" "
+    "totalDropped=\"" << totalDropped << "\" "
+    "initiatedPreq=\"" << initiatedPreq << "\" "
+    "initiatedPrep=\"" << initiatedPrep << "\" "
+    "initiatedPerr=\"" << initiatedPerr << "\"/>" << std::endl;
 }
 void
 HwmpProtocol::Report (std::ostream & os) const
 {
   os << "<Hwmp "
-  "address=\"" << m_address << "\"" << std::endl <<
-  "maxQueueSize=\"" << m_maxQueueSize << "\"" << std::endl <<
-  "Dot11MeshHWMPmaxPREQretries=\"" << (uint16_t)m_dot11MeshHWMPmaxPREQretries << "\"" << std::endl <<
-  "Dot11MeshHWMPnetDiameterTraversalTime=\"" << m_dot11MeshHWMPnetDiameterTraversalTime.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPpreqMinInterval=\"" << m_dot11MeshHWMPpreqMinInterval.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPperrMinInterval=\"" << m_dot11MeshHWMPperrMinInterval.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPactiveRootTimeout=\"" << m_dot11MeshHWMPactiveRootTimeout.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPactivePathTimeout=\"" << m_dot11MeshHWMPactivePathTimeout.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPpathToRootInterval=\"" << m_dot11MeshHWMPpathToRootInterval.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPrannInterval=\"" << m_dot11MeshHWMPrannInterval.GetSeconds () << "\"" << std::endl <<
-  "isRoot=\"" << m_isRoot << "\"" << std::endl <<
-  "maxTtl=\"" << (uint16_t)m_maxTtl << "\"" << std::endl <<
-  "unicastPerrThreshold=\"" << (uint16_t)m_unicastPerrThreshold << "\"" << std::endl <<
-  "unicastPreqThreshold=\"" << (uint16_t)m_unicastPreqThreshold << "\"" << std::endl <<
-  "unicastDataThreshold=\"" << (uint16_t)m_unicastDataThreshold << "\"" << std::endl <<
-  "doFlag=\"" << m_doFlag << "\"" << std::endl <<
-  "rfFlag=\"" << m_rfFlag << "\">" << std::endl;
+    "address=\"" << m_address << "\"" << std::endl <<
+    "maxQueueSize=\"" << m_maxQueueSize << "\"" << std::endl <<
+    "Dot11MeshHWMPmaxPREQretries=\"" << (uint16_t)m_dot11MeshHWMPmaxPREQretries << "\"" << std::endl <<
+    "Dot11MeshHWMPnetDiameterTraversalTime=\"" << m_dot11MeshHWMPnetDiameterTraversalTime.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPpreqMinInterval=\"" << m_dot11MeshHWMPpreqMinInterval.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPperrMinInterval=\"" << m_dot11MeshHWMPperrMinInterval.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPactiveRootTimeout=\"" << m_dot11MeshHWMPactiveRootTimeout.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPactivePathTimeout=\"" << m_dot11MeshHWMPactivePathTimeout.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPpathToRootInterval=\"" << m_dot11MeshHWMPpathToRootInterval.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPrannInterval=\"" << m_dot11MeshHWMPrannInterval.GetSeconds () << "\"" << std::endl <<
+    "isRoot=\"" << m_isRoot << "\"" << std::endl <<
+    "maxTtl=\"" << (uint16_t)m_maxTtl << "\"" << std::endl <<
+    "unicastPerrThreshold=\"" << (uint16_t)m_unicastPerrThreshold << "\"" << std::endl <<
+    "unicastPreqThreshold=\"" << (uint16_t)m_unicastPreqThreshold << "\"" << std::endl <<
+    "unicastDataThreshold=\"" << (uint16_t)m_unicastDataThreshold << "\"" << std::endl <<
+    "doFlag=\"" << m_doFlag << "\"" << std::endl <<
+    "rfFlag=\"" << m_rfFlag << "\">" << std::endl;
   m_stats.Print (os);
   for (HwmpProtocolMacMap::const_iterator plugin = m_interfaces.begin (); plugin != m_interfaces.end (); plugin++)
     {

@@ -137,7 +137,7 @@ private:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* OMNET_DATA_OUTPUT_H */

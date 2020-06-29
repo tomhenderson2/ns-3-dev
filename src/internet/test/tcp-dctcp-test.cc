@@ -479,9 +479,9 @@ TcpDctcpCodePointsTest::CreateSenderSocket (Ptr<Node> node)
   else if (m_testCase == 3)
     {
       Ptr<TcpDctcpCongestedRouter> socket = DynamicCast<TcpDctcpCongestedRouter> (
-          CreateSocket (node,
-                        TcpDctcpCongestedRouter::GetTypeId (),
-                        TcpDctcp::GetTypeId ()));
+        CreateSocket (node,
+                      TcpDctcpCongestedRouter::GetTypeId (),
+                      TcpDctcp::GetTypeId ()));
       socket->SetTestCase (m_testCase);
       return socket;
     }

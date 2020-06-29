@@ -203,12 +203,12 @@ main (int argc, char *argv[])
   //blank out the last output file and write the column headers
   std::ofstream out (CSVfileName.c_str ());
   out << "SimulationSecond," <<
-  "ReceiveRate," <<
-  "PacketsReceived," <<
-  "NumberOfSinks," <<
-  "RoutingProtocol," <<
-  "TransmissionPower" <<
-  std::endl;
+    "ReceiveRate," <<
+    "PacketsReceived," <<
+    "NumberOfSinks," <<
+    "RoutingProtocol," <<
+    "TransmissionPower" <<
+    std::endl;
   out.close ();
 
   int nSinks = 10;

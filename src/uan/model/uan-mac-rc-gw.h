@@ -85,9 +85,8 @@ public:
    * \param [in] ctlRate CTL rate in Bps.
    * \param [in] actualX Current retry rate.
    */
-  typedef void (*CycleCallback)
-    (Time now, Time delay, uint32_t numRts, uint32_t totalBytes,
-    double secs, uint32_t ctlRate, double actualX);
+  typedef void (*CycleCallback)(Time now, Time delay, uint32_t numRts, uint32_t totalBytes,
+                                double secs, uint32_t ctlRate, double actualX);
 
 private:
   /** Gateway state. */

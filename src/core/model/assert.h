@@ -90,7 +90,7 @@
       if (!(condition))                               \
         {                                             \
           std::cerr << "assert failed. cond=\"" <<    \
-          # condition << "\", ";                    \
+            # condition << "\", ";                    \
           NS_FATAL_ERROR (message);                   \
         }                                             \
     } while (false)

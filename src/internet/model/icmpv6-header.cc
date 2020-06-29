@@ -993,8 +993,8 @@ void Icmpv6Echo::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "( type = " << (GetType () == 128 ? "128 (Request)" : "129 (Reply)") <<
-  " code = " << (uint32_t)GetCode () <<
-  " checksum = "  << (uint32_t)GetChecksum () << ")";
+    " code = " << (uint32_t)GetCode () <<
+    " checksum = "  << (uint32_t)GetChecksum () << ")";
 }
 
 uint32_t Icmpv6Echo::GetSerializedSize () const

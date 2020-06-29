@@ -79,12 +79,12 @@ WimaxMacQueue::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("Wimax")
     .AddAttribute (
-      "MaxSize",
-      "Maximum size",
-      UintegerValue (1024),
-      MakeUintegerAccessor (&WimaxMacQueue::GetMaxSize,
-                            &WimaxMacQueue::SetMaxSize),
-      MakeUintegerChecker<uint32_t> ())
+    "MaxSize",
+    "Maximum size",
+    UintegerValue (1024),
+    MakeUintegerAccessor (&WimaxMacQueue::GetMaxSize,
+                          &WimaxMacQueue::SetMaxSize),
+    MakeUintegerChecker<uint32_t> ())
     .AddTraceSource ("Enqueue",
                      "Enqueue trace",
                      MakeTraceSourceAccessor (&WimaxMacQueue::m_traceEnqueue),
@@ -274,7 +274,7 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType, uint32_t available
                    "\n\t\t maxFragmentSize=" << maxFragmentSize << ""
                    "\n\t\t fragmentOffset=" << fragmentOffset <<
                    "\n\t\t payloadSize=" << packet->GetSize ()
-                                            << std::endl);
+                                           << std::endl);
       Ptr<Packet> fragment = packet->CreateFragment (fragmentOffset,
                                                      maxFragmentSize);
       m_bytes -= maxFragmentSize;

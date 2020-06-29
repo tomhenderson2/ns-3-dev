@@ -51,7 +51,8 @@ class NscTcpLossTestCase1 : public TestCase
 {
 public:
   NscTcpLossTestCase1 ();
-  virtual ~NscTcpLossTestCase1 () {}
+  virtual ~NscTcpLossTestCase1 ()
+  {}
 
 private:
   virtual void DoRun (void);
@@ -158,7 +159,8 @@ class NscTcpLossTestCase2 : public TestCase
 {
 public:
   NscTcpLossTestCase2 ();
-  virtual ~NscTcpLossTestCase2 () {}
+  virtual ~NscTcpLossTestCase2 ()
+  {}
 
 private:
   virtual void DoRun (void);

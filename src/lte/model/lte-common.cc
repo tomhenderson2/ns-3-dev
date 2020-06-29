@@ -374,5 +374,5 @@ EutranMeasurementMapping::IeValue2ActualQQualMin (int8_t qQualMinIeValue)
   return actual;
 }
 
-}; // namespace ns3
+}  // namespace ns3
 

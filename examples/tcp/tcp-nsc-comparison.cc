@@ -202,7 +202,7 @@ main (int argc, char *argv[])
     {
       pktsink = apps.Get (i)->GetObject<PacketSink> ();
       std::cout << "Rx(" << i << ") = " << pktsink->GetTotalRx () <<
-      " bytes (" << pktsink->GetTotalRx () * 8 / (stopTime - startTime) << " bps), ";
+        " bytes (" << pktsink->GetTotalRx () * 8 / (stopTime - startTime) << " bps), ";
     }
   std::cout << std::endl;
 

@@ -63,7 +63,8 @@ public:
   {
     FlowStats () : delayFromFirstProbeSum (Seconds (0)),
                    bytes (0),
-                   packets (0) {}
+                   packets (0)
+    {}
 
     /// packetsDropped[reasonCode] => number of dropped packets
     std::vector<uint32_t> packetsDropped;

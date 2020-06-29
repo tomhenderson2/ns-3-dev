@@ -143,4 +143,4 @@ WimaxMacToMacHeader::Deserialize (Buffer::Iterator start)
 void
 WimaxMacToMacHeader::Print (std::ostream &os) const
 {}
-};
+}

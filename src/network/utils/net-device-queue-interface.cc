@@ -186,8 +186,8 @@ NetDeviceQueueInterface::NetDeviceQueueInterface ()
 
   // the default select queue callback returns 0
   m_selectQueueCallback = [] (Ptr<QueueItem> item) {
-    return 0;
-  }
+      return 0;
+    }
 }
 
 NetDeviceQueueInterface::~NetDeviceQueueInterface ()

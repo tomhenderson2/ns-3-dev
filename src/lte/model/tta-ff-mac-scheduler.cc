@@ -50,8 +50,8 @@ NS_OBJECT_ENSURE_REGISTERED (TtaFfMacScheduler);
 
 TtaFfMacScheduler::TtaFfMacScheduler ()
   :   m_cschedSapUser (0),
-    m_schedSapUser (0),
-    m_nextRntiUl (0)
+      m_schedSapUser (0),
+      m_nextRntiUl (0)
 {
   m_amc = CreateObject <LteAmc> ();
   m_cschedSapProvider = new MemberCschedSapProvider<TtaFfMacScheduler> (this);

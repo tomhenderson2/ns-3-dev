@@ -85,7 +85,8 @@ public:
   /**
    * Destructor
    */
-  virtual ~DataOutputCallback () {}
+  virtual ~DataOutputCallback ()
+  {}
 
   /**
    * Outputs the data from the specified StatisticalSummary
@@ -150,7 +151,7 @@ public:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* DATA_OUTPUT_INTERFACE_H */

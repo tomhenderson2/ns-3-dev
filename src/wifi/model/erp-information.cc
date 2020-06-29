@@ -124,8 +124,8 @@ std::ostream &
 operator << (std::ostream &os, const ErpInformation &erpInformation)
 {
   os <<  bool (erpInformation.GetBarkerPreambleMode ())
-  << "|" << bool (erpInformation.GetUseProtection ())
-  << "|" << bool (erpInformation.GetNonErpPresent ());
+     << "|" << bool (erpInformation.GetUseProtection ())
+     << "|" << bool (erpInformation.GetNonErpPresent ());
 
   return os;
 }

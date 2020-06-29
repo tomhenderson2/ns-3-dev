@@ -243,9 +243,9 @@ MacLowTransmissionParameters::GetNextPacketSize (void) const
 std::ostream &operator << (std::ostream &os, const MacLowTransmissionParameters &params)
 {
   os << "["
-  << "send rts=" << params.m_sendRts << ", "
-  << "next size=" << params.m_nextSize << ", "
-  << "ack=";
+     << "send rts=" << params.m_sendRts << ", "
+     << "next size=" << params.m_nextSize << ", "
+     << "ack=";
   switch (params.m_waitAck)
     {
       case MacLowTransmissionParameters::ACK_NONE:

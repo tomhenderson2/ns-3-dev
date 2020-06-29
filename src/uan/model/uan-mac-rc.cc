@@ -357,7 +357,7 @@ UanMacRc::ReceiveOkFromPhy (Ptr<Packet> pkt, double sinr, UanTxMode mode)
           UanHeaderRcCtsGlobal ctsg;
           pkt->RemoveHeader (ctsg);
           m_currentRate = ctsg.GetRateNum ();
-          m_retryRate = m_minRetryRate + m_retryStep*ctsg.GetRetryRate ();
+          m_retryRate = m_minRetryRate + m_retryStep * ctsg.GetRetryRate ();
 
           UanHeaderRcRts rhtmp;
 

@@ -221,7 +221,7 @@ private:
    *
    * \return The global instance.
    */
-  static UanTxModeFactory &GetFactory (void);
+  static UanTxModeFactory & GetFactory (void);
 
   /**
    * Get a mode by id.
@@ -229,14 +229,14 @@ private:
    * \param uid The unique id to find.
    * \return The corresponding mode.
    */
-  UanTxModeItem &GetModeItem (uint32_t uid);
+  UanTxModeItem & GetModeItem (uint32_t uid);
 
   /**
    * Get a mode by name.
    * \param name The mode name to find.
    * \return The corresponding mode.
    */
-  UanTxModeItem &GetModeItem (std::string name);
+  UanTxModeItem & GetModeItem (std::string name);
 
   /**
    * Create a public UanTxMode from an internal UanTxModeItem.

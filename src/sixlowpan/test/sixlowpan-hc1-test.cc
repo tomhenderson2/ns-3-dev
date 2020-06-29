@@ -197,8 +197,8 @@ SixlowpanHc1ImplTest::DoRun (void)
   // Unicast test
   SendData (txSocket, "2001:0100::1");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 180, "trivial");
-  uint8_t rxBuffer [180];
-  uint8_t txBuffer [180] = "\"Can you tell me where my country lies?\" \\ said the unifaun to his true love's eyes. \\ \"It lies with me!\" cried the Queen of Maybe \\ - for her merchandise, he traded in his prize.";
+  uint8_t rxBuffer[180];
+  uint8_t txBuffer[180] = "\"Can you tell me where my country lies?\" \\ said the unifaun to his true love's eyes. \\ \"It lies with me!\" cried the Queen of Maybe \\ - for her merchandise, he traded in his prize.";
   m_receivedPacket->CopyData (rxBuffer, 180);
   NS_TEST_EXPECT_MSG_EQ (memcmp (rxBuffer, txBuffer, 180), 0, "trivial");
 

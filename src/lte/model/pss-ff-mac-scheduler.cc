@@ -53,9 +53,9 @@ NS_OBJECT_ENSURE_REGISTERED (PssFfMacScheduler);
 
 PssFfMacScheduler::PssFfMacScheduler ()
   :   m_cschedSapUser (0),
-    m_schedSapUser (0),
-    m_timeWindow (99.0),
-    m_nextRntiUl (0)
+      m_schedSapUser (0),
+      m_timeWindow (99.0),
+      m_nextRntiUl (0)
 {
   m_amc = CreateObject <LteAmc> ();
   m_cschedSapProvider = new MemberCschedSapProvider<PssFfMacScheduler> (this);

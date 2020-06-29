@@ -47,11 +47,13 @@ class ATestTagBase : public Tag
 {
 public:
   ATestTagBase () : m_error (false),
-                    m_data (0) {}
+                    m_data (0)
+  {}
   /// Constructor
   /// \param data Tag data
   ATestTagBase (uint8_t data) : m_error (false),
-                                m_data (data) {}
+                                m_data (data)
+  {}
   /**
    * Register this type.
    * \return The TypeId.
@@ -138,11 +140,13 @@ public:
     os << N << "(" << m_data << ")";
   }
   ATestTag ()
-    : ATestTagBase () {}
+    : ATestTagBase ()
+  {}
   /// Constructor
   /// \param data Tag data
   ATestTag (uint8_t data)
-    : ATestTagBase (data) {}
+    : ATestTagBase (data)
+  {}
 };
 
 // Previous versions of ns-3 limited the tag size to 20 bytes or less
@@ -231,7 +235,8 @@ class ATestHeaderBase : public Header
 {
 public:
   ATestHeaderBase () : Header (),
-                       m_error (false) {}
+                       m_error (false)
+  {}
   /**
    * Register this type.
    * \return The TypeId.
@@ -304,9 +309,11 @@ public:
       }
     return N;
   }
-  virtual void Print (std::ostream &os) const {}
+  virtual void Print (std::ostream &os) const
+  {}
   ATestHeader ()
-    : ATestHeaderBase () {}
+    : ATestHeaderBase ()
+  {}
 
 };
 
@@ -322,7 +329,8 @@ class ATestTrailerBase : public Trailer
 {
 public:
   ATestTrailerBase () : Trailer (),
-                        m_error (false) {}
+                        m_error (false)
+  {}
   /**
    * Register this type.
    * \return The TypeId.
@@ -397,9 +405,11 @@ public:
       }
     return N;
   }
-  virtual void Print (std::ostream &os) const {}
+  virtual void Print (std::ostream &os) const
+  {}
   ATestTrailer ()
-    : ATestTrailerBase () {}
+    : ATestTrailerBase ()
+  {}
 
 };
 
@@ -422,7 +432,8 @@ struct Expected
   Expected (uint32_t n_, uint32_t start_, uint32_t end_)
     : n (n_),
       start (start_),
-      end (end_) {}
+      end (end_)
+  {}
 
   uint32_t n;     //!< Number of elements
   uint32_t start; //!< Start
@@ -463,7 +474,8 @@ private:
 
 
 PacketTest::PacketTest ()
-  : TestCase ("Packet") {}
+  : TestCase ("Packet")
+{}
 
 void
 PacketTest::DoCheck (Ptr<const Packet> p, const char *file, int line, uint32_t n, ...)

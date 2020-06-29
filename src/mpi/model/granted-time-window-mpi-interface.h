@@ -85,7 +85,7 @@ class Packet;
  * used for inter-task packet transfers.
  */
 class GrantedTimeWindowMpiInterface : public ParallelCommunicationInterface,
-                                      Object
+                                             Object
 {
 public:
   static TypeId GetTypeId (void);

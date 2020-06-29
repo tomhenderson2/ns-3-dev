@@ -133,9 +133,9 @@ void
 QueueDiscItem::Print (std::ostream& os) const
 {
   os << GetPacket () << " "
-  << "Dst addr " << m_address << " "
-  << "proto " << (uint16_t) m_protocol << " "
-  << "txq " << (uint8_t) m_txq
+     << "Dst addr " << m_address << " "
+     << "proto " << (uint16_t) m_protocol << " "
+     << "txq " << (uint8_t) m_txq
   ;
 }
 

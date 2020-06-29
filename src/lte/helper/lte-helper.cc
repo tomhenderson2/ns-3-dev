@@ -76,9 +76,9 @@ LteHelper::LteHelper (void)
   : m_fadingStreamsAssigned (false),
     m_imsiCounter (0),
     m_cellIdCounter
-{
-  1
-}
+    {
+     1
+    }
 {
   NS_LOG_FUNCTION (this);
   m_enbNetDeviceFactory.SetTypeId (LteEnbNetDevice::GetTypeId ());

@@ -392,9 +392,8 @@ public:
    * \param [in] oldState
    * \param [in] newState
    */
-  typedef void (*StateTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-    const State oldState, const State newState);
+  typedef void (*StateTracedCallback)(const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
+                                      const State oldState, const State newState);
 
 private:
 
@@ -1055,8 +1054,7 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (*NewUeContextTracedCallback)
-    (const uint16_t cellId, const uint16_t rnti);
+  typedef void (*NewUeContextTracedCallback)(const uint16_t cellId, const uint16_t rnti);
 
   /**
    * TracedCallback signature for connection and handover end events.
@@ -1065,8 +1063,7 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (*ConnectionHandoverTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti);
+  typedef void (*ConnectionHandoverTracedCallback)(const uint64_t imsi, const uint16_t cellId, const uint16_t rnti);
 
   /**
    * TracedCallback signature for handover start events.
@@ -1076,9 +1073,8 @@ public:
    * \param [in] rnti
    * \param [in] targetCid
    */
-  typedef void (*HandoverStartTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-    const uint16_t targetCid);
+  typedef void (*HandoverStartTracedCallback)(const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
+                                              const uint16_t targetCid);
 
   /**
    * TracedCallback signature for receive measurement report events.
@@ -1090,9 +1086,8 @@ public:
    * \todo The \c LteRrcSap::MeasurementReport argument should be
    * changed to a const reference since the argument is large.
    */
-  typedef void (*ReceiveReportTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-    const LteRrcSap::MeasurementReport report);
+  typedef void (*ReceiveReportTracedCallback)(const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
+                                              const LteRrcSap::MeasurementReport report);
 
   /**
    * TracedCallback signature for timer expiry events
@@ -1102,9 +1097,8 @@ public:
    * \param [in] cellId
    * \param [in] cause
    */
-  typedef void (*TimerExpiryTracedCallback)
-    (const uint64_t imsi, const uint16_t rnti, const uint16_t cellId,
-    const std::string cause);
+  typedef void (*TimerExpiryTracedCallback)(const uint64_t imsi, const uint16_t rnti, const uint16_t cellId,
+                                            const std::string cause);
 
 private:
 

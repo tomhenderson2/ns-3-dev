@@ -30,7 +30,8 @@
  */
 struct INetStack
 {
-  virtual ~INetStack () {}
+  virtual ~INetStack ()
+  {}
 
   /**
    * \brief Initialize the stack
@@ -246,7 +247,8 @@ struct INetStack
    *
    * \param level debugging/diagnostic level
    */
-  virtual void set_diagnostic (int level) {}
+  virtual void set_diagnostic (int level)
+  {}
 
   /**
    * \brief Simple interface to support sending any textual command to a stack
@@ -265,7 +267,8 @@ struct INetStack
  */
 struct INetStreamSocket
 {
-  virtual ~INetStreamSocket () {}
+  virtual ~INetStreamSocket ()
+  {}
 
   /**
    * \brief Connect to a remote peer
@@ -387,7 +390,8 @@ struct INetStreamSocket
  */
 struct INetDatagramSocket
 {
-  virtual ~INetDatagramSocket () {}
+  virtual ~INetDatagramSocket ()
+  {}
 
   /**
    * \brief Set the destination address and port
@@ -407,7 +411,8 @@ struct INetDatagramSocket
  */
 struct ISendCallback
 {
-  virtual ~ISendCallback () {}
+  virtual ~ISendCallback ()
+  {}
 
   /**
    * \brief Invoked by NSCs 'ethernet driver' to re-inject a packet into ns-3.
@@ -423,7 +428,8 @@ struct ISendCallback
  */
 struct IInterruptCallback
 {
-  virtual ~IInterruptCallback () {}
+  virtual ~IInterruptCallback ()
+  {}
 
   /**
    * \brief Called by the NSC stack whenever something of interest has happened

@@ -50,9 +50,9 @@ NS_OBJECT_ENSURE_REGISTERED (FdBetFfMacScheduler);
 
 FdBetFfMacScheduler::FdBetFfMacScheduler ()
   :   m_cschedSapUser (0),
-    m_schedSapUser (0),
-    m_timeWindow (99.0),
-    m_nextRntiUl (0)
+      m_schedSapUser (0),
+      m_timeWindow (99.0),
+      m_nextRntiUl (0)
 {
   m_amc = CreateObject <LteAmc> ();
   m_cschedSapProvider = new MemberCschedSapProvider<FdBetFfMacScheduler> (this);

@@ -91,7 +91,7 @@ private:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* ORBIS_TOPOLOGY_READER_H */

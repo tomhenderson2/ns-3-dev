@@ -526,9 +526,9 @@ TcpEcnTest::CreateSenderSocket (Ptr<Node> node)
   if (m_testcase == 5 || m_testcase == 6)
     {
       Ptr<TcpSocketCongestedRouter> socket = DynamicCast<TcpSocketCongestedRouter> (
-          CreateSocket (node,
-                        TcpSocketCongestedRouter::GetTypeId (),
-                        m_congControlTypeId));
+        CreateSocket (node,
+                      TcpSocketCongestedRouter::GetTypeId (),
+                      m_congControlTypeId));
       socket->SetTestCase (m_testcase);
       return socket;
     }

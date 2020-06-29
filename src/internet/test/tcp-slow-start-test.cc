@@ -45,7 +45,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpSlowStartTest");
  * \see CWndTrace
  */
 class
-TcpSlowStartNormalTest : public TcpGeneralTest
+  TcpSlowStartNormalTest : public TcpGeneralTest
 {
 public:
   /**
@@ -218,7 +218,7 @@ TcpSlowStartNormalTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, Socke
  * Slow start behavior should not change.
  */
 class
-TcpSlowStartAttackerTest : public TcpSlowStartNormalTest
+  TcpSlowStartAttackerTest : public TcpSlowStartNormalTest
 {
 public:
   /**
@@ -250,9 +250,9 @@ Ptr<TcpSocketMsgBase>
 TcpSlowStartAttackerTest::CreateReceiverSocket (Ptr<Node> node)
 {
   Ptr<TcpSocketSmallAcks> socket = DynamicCast<TcpSocketSmallAcks> (
-      CreateSocket (node,
-                    TcpSocketSmallAcks::GetTypeId (),
-                    m_congControlTypeId));
+    CreateSocket (node,
+                  TcpSocketSmallAcks::GetTypeId (),
+                  m_congControlTypeId));
   socket->SetBytesToAck (125);
 
   return socket;

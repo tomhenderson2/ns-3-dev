@@ -751,7 +751,7 @@ LteSpectrumPhy::StartRxData (Ptr<LteSpectrumSignalParametersDataFrame> params)
           else
             {
               NS_LOG_LOGIC (this << " not in sync with this signal (cellId="
-                            << params->cellId  << ", m_cellId=" << m_cellId << ")");
+                                 << params->cellId  << ", m_cellId=" << m_cellId << ")");
             }
         }
         break;
@@ -807,7 +807,7 @@ LteSpectrumPhy::StartRxDlCtrl (Ptr<LteSpectrumSignalParametersDlCtrlFrame> lteDl
             case RX_DL_CTRL:
               NS_ASSERT_MSG (m_cellId != cellId, "any other DlCtrl should be from a different cell");
               NS_LOG_LOGIC (this << " ignoring other DlCtrl (cellId="
-                            << cellId  << ", m_cellId=" << m_cellId << ")");
+                                 << cellId  << ", m_cellId=" << m_cellId << ")");
               break;
 
             case IDLE:
@@ -829,7 +829,7 @@ LteSpectrumPhy::StartRxDlCtrl (Ptr<LteSpectrumSignalParametersDlCtrlFrame> lteDl
               else
                 {
                   NS_LOG_LOGIC (this << " not synchronizing with this signal (cellId="
-                                << cellId  << ", m_cellId=" << m_cellId << ")");
+                                     << cellId  << ", m_cellId=" << m_cellId << ")");
                 }
               break;
 
@@ -907,7 +907,7 @@ LteSpectrumPhy::StartRxUlSrs (Ptr<LteSpectrumSignalParametersUlSrsFrame> lteUlSr
           else
             {
               NS_LOG_LOGIC (this << " not in sync with this signal (cellId="
-                            << cellId  << ", m_cellId=" << m_cellId << ")");
+                                 << cellId  << ", m_cellId=" << m_cellId << ")");
             }
         }
         break;

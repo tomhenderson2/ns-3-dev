@@ -93,7 +93,7 @@ public:
    *
    * \return UanTxMode.
    */
-  inline const UanTxMode &GetTxMode (void) const
+  inline const UanTxMode & GetTxMode (void) const
   {
     return m_txMode;
   }
@@ -180,7 +180,7 @@ public:
    *
    * \return List of all packets currently crossing this node in the water.
    */
-  virtual const ArrivalList &GetArrivalList (void) const = 0;
+  virtual const ArrivalList & GetArrivalList (void) const = 0;
   /**
    * Set the receiver gain.
    *
@@ -244,7 +244,7 @@ public:
    *
    * \return List of attached physical layers.
    */
-  virtual const UanPhyList &GetPhyList (void) const = 0;
+  virtual const UanPhyList & GetPhyList (void) const = 0;
   /**
    * Clears all pointer references.
    */

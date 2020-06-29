@@ -136,7 +136,7 @@ private:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* ROCKETFUEL_TOPOLOGY_READER_H */
