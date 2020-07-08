@@ -36,18 +36,18 @@
 namespace ns3 {
 
 typedef struct ErrorTableData
-  {
-    int m_mcs;
-    std::map<double, double> m_snrPer;
-  }ErrorTableData;
+{
+  int m_mcs;
+  std::map<double, double> m_snrPer;
+} ErrorTableData;
 
 typedef struct ErrorTableInfo
-  {
-    WifiModulationClass m_wifiModClass;
-    uint64_t m_frameSize;
-  }ErrorTableInfo;
+{
+  WifiModulationClass m_wifiModClass;
+  uint64_t m_frameSize;
+} ErrorTableInfo;
 
-inline bool operator <(const ErrorTableInfo& l, const ErrorTableInfo& r)
+inline bool operator < (const ErrorTableInfo& l, const ErrorTableInfo& r)
 {
   if (l.m_frameSize < r.m_frameSize)
     {
@@ -57,13 +57,13 @@ inline bool operator <(const ErrorTableInfo& l, const ErrorTableInfo& r)
     {
       return (l.m_wifiModClass < r.m_wifiModClass);
     }
-  else 
+  else
     {
       return 0;
     }
 }
 
-inline bool operator ==(const ErrorTableInfo& l, const ErrorTableInfo& r)
+inline bool operator == (const ErrorTableInfo& l, const ErrorTableInfo& r)
 {
   return ((l.m_frameSize == r.m_frameSize) & (l.m_wifiModClass == r.m_wifiModClass));
 }
@@ -79,7 +79,7 @@ class MatlabOfdmErrorRateModel : public ErrorRateModel
 
 public:
   static TypeId GetTypeId (void);
- 
+
   MatlabOfdmErrorRateModel ();
 
   /**
@@ -107,7 +107,7 @@ public:
    */
   virtual double GetChunkSuccessRate (WifiMode mode, WifiTxVector txVector, double snr, uint64_t nbits) const;
   virtual double GetFrameSuccessRate (WifiMode mode, WifiTxVector txVector, double snr, uint64_t frameSizeBytes) const;
-  
+
   /**
    * Temporary debugging method to print out file contents
    */
@@ -118,14 +118,14 @@ public:
    */
   void SetFileName (std::string fileName);
   /**
-   * Method to load the .dat file with the SNR and PER values, for the corresponding error model 
+   * Method to load the .dat file with the SNR and PER values, for the corresponding error model
    */
   void LoadFile ( ErrorTableInfo data, std::string filePath);
 //protected:
   virtual void DoInitialize (void);
 
 private:
-  
+
   /**
    * Round SNR to the specified precision
    */
@@ -134,7 +134,7 @@ private:
    * Returns the frame success rate for a given WifiTxVector, snr and frame size.
    */
   double FetchFsr (WifiTxVector txVector, double snr, uint64_t frameSizeBytes) const;
-  
+
   /**
    * \brief Utility function to convert WifiMode to an MCS value
    * \param mode WifiMode
@@ -146,8 +146,8 @@ private:
   std::vector<ErrorTableInfo> m_errorTableInfo;
   //mutable std::map<double,double> m_errorTableCache[8];
 
-  mutable std::map<ErrorTableInfo, std::vector<ErrorTableData>> m_errorTable;
-  
+  mutable std::map<ErrorTableInfo, std::vector<ErrorTableData> > m_errorTable;
+
 };
 
 } //namespace ns3

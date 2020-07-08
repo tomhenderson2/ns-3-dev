@@ -71,8 +71,8 @@ double
 MatlabOfdmErrorRateModel::RoundSnr (double snr) const
 {
   NS_LOG_FUNCTION (this << snr);
-  double multiplier = round(std::pow (10.0, SNR_PRECISION));
-  return std::floor(snr * multiplier + 0.5)/multiplier;
+  double multiplier = round (std::pow (10.0, SNR_PRECISION));
+  return std::floor (snr * multiplier + 0.5) / multiplier;
 }
 
 uint8_t
@@ -129,7 +129,7 @@ MatlabOfdmErrorRateModel::GetMcsForMode (WifiMode mode) const
     }
   else if (mode.GetModulationClass () == WIFI_MOD_CLASS_HT||mode.GetModulationClass () == WIFI_MOD_CLASS_VHT||mode.GetModulationClass () == WIFI_MOD_CLASS_HE)
     {
-       mcs = mode.GetMcsValue();
+      mcs = mode.GetMcsValue ();
     }
   NS_ABORT_MSG_IF (mcs == 0xff, "Error, MCS value for mode not found");
   return mcs;
@@ -141,10 +141,10 @@ MatlabOfdmErrorRateModel::FetchFsr (WifiTxVector txVector, double snr, uint64_t 
   NS_LOG_FUNCTION (this << txVector.GetMode () << snr << frameSizeBytes);
   double per;
   std::map<double, double>::iterator it;
-  WifiMode mode = txVector.GetMode();
-  uint8_t mcs = GetMcsForMode (txVector.GetMode ()); 
-  ErrorTableInfo index = {mode.GetModulationClass (), frameSizeBytes}; 
-  if ( std::find(m_errorTableInfo.begin(), m_errorTableInfo.end(), index) == m_errorTableInfo.end() )
+  WifiMode mode = txVector.GetMode ();
+  uint8_t mcs = GetMcsForMode (txVector.GetMode ());
+  ErrorTableInfo index = {mode.GetModulationClass (), frameSizeBytes};
+  if ( std::find (m_errorTableInfo.begin (), m_errorTableInfo.end (), index) == m_errorTableInfo.end () )
     {
       if (frameSizeBytes < 400)
         {
@@ -188,34 +188,35 @@ MatlabOfdmErrorRateModel::FetchFsr (WifiTxVector txVector, double snr, uint64_t 
 
   // HT: for mcs greater than 7, use 0 - 7 curves for data rate
   if (mode.GetModulationClass () == WIFI_MOD_CLASS_HT)
-     {
-        mcs = mcs % 8;
-     }  
+    {
+      mcs = mcs % 8;
+    }
 
   std::vector<ErrorTableData> ETD_v = m_errorTable[index];
-  int mcs_found=0;
-  uint8_t ind=0;
-  while (ind < ETD_v.size())
-  {     
-   if (ETD_v[ind].m_mcs==mcs)
+  int mcs_found = 0;
+  uint8_t ind = 0;
+  while (ind < ETD_v.size ())
+    {
+      if (ETD_v[ind].m_mcs == mcs)
         {
-          mcs_found=1;
+          mcs_found = 1;
           break;
         }
-   ind++;
-  }   
-  
-  if (mcs_found==1)      
-   {
-    mcs = (uint8_t)ind;
-   }else
-   {
-    NS_FATAL_ERROR("SNR PER table missing for MCS: " << (unsigned)mcs <<" in MatlabOfdmErrorModel.");
-   }
-  
+      ind++;
+    }
+
+  if (mcs_found == 1)
+    {
+      mcs = (uint8_t)ind;
+    }
+  else
+    {
+      NS_FATAL_ERROR ("SNR PER table missing for MCS: " << (unsigned)mcs << " in MatlabOfdmErrorModel.");
+    }
+
   it = m_errorTable[index][mcs].m_snrPer.find (snr);
-  double minSnr =  m_errorTable[index][mcs].m_snrPer.begin()->first;
-  double maxSnr = (--m_errorTable[index][mcs].m_snrPer.end())->first;
+  double minSnr =  m_errorTable[index][mcs].m_snrPer.begin ()->first;
+  double maxSnr = (--m_errorTable[index][mcs].m_snrPer.end ())->first;
   if (it == m_errorTable[index][mcs].m_snrPer.end ())
     {
       if (snr < minSnr )
@@ -223,16 +224,16 @@ MatlabOfdmErrorRateModel::FetchFsr (WifiTxVector txVector, double snr, uint64_t 
           return 0;
         }
       else if ( snr > maxSnr)
-        { 
+        {
           return 1;
         }
       else
         {
-          double a=0, b=0, prev_snr=0, next_snr=0;
-          
-          for (std::map<double, double>::iterator i = m_errorTable[index][mcs].m_snrPer.begin(); i != m_errorTable[index][mcs].m_snrPer.end(); i++)
+          double a = 0, b = 0, prev_snr = 0, next_snr = 0;
+
+          for (std::map<double, double>::iterator i = m_errorTable[index][mcs].m_snrPer.begin (); i != m_errorTable[index][mcs].m_snrPer.end (); i++)
             {
-              if(i->first < snr)
+              if (i->first < snr)
                 {
                   prev_snr = i->first;
                   a = i->second;
@@ -244,7 +245,7 @@ MatlabOfdmErrorRateModel::FetchFsr (WifiTxVector txVector, double snr, uint64_t 
                   break;
                 }
             }
-          per = a + (snr - prev_snr)*(b - a)/(next_snr-prev_snr);
+          per = a + (snr - prev_snr) * (b - a) / (next_snr - prev_snr);
         }
     }
   else
@@ -252,11 +253,11 @@ MatlabOfdmErrorRateModel::FetchFsr (WifiTxVector txVector, double snr, uint64_t 
       per = it->second;
     }
   if (frameSizeBytes != index.m_frameSize)
-    {  
-       //From IEEE document 11-14/0803r1 (Packet Length for Box 0 Calibration)
-       double newPer;
-       newPer = (1-std::pow((1-per),(frameSizeBytes/double(index.m_frameSize))));
-       return 1 - newPer;
+    {
+      //From IEEE document 11-14/0803r1 (Packet Length for Box 0 Calibration)
+      double newPer;
+      newPer = (1 - std::pow ((1 - per),(frameSizeBytes / double(index.m_frameSize))));
+      return 1 - newPer;
     }
 
   return 1 - per;
@@ -267,29 +268,29 @@ MatlabOfdmErrorRateModel::GetFrameSuccessRate (WifiMode mode, WifiTxVector txVec
 {
   NS_LOG_FUNCTION (this << snr << frameSizeBytes);
   NS_ASSERT (frameSizeBytes > 0);
-  
+
   uint64_t nbits = 8 * frameSizeBytes;
-  double snrValue = RoundSnr(10.0 * std::log10 (snr));
-   if (mode.GetModulationClass () == WIFI_MOD_CLASS_OFDM
+  double snrValue = RoundSnr (10.0 * std::log10 (snr));
+  if (mode.GetModulationClass () == WIFI_MOD_CLASS_OFDM
       || mode.GetModulationClass () == WIFI_MOD_CLASS_HT ||mode.GetModulationClass () == WIFI_MOD_CLASS_VHT||mode.GetModulationClass () == WIFI_MOD_CLASS_HE)
     {
-     // std::cout << " Frame: "<< frameSizeBytes <<", AWGN/Effective SNR(dB):  "<< RoundSnr(10.0 * std::log10 (snr)) <<", PER:  "<< 1-FetchFsr (txVector, snrValue, frameSizeBytes) << std::endl; 
+      // std::cout << " Frame: "<< frameSizeBytes <<", AWGN/Effective SNR(dB):  "<< RoundSnr(10.0 * std::log10 (snr)) <<", PER:  "<< 1-FetchFsr (txVector, snrValue, frameSizeBytes) << std::endl;
       return FetchFsr (txVector, snrValue, frameSizeBytes);
     }
   else if (mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS || mode.GetModulationClass () == WIFI_MOD_CLASS_HR_DSSS)
     {
       switch (mode.GetDataRate (20, 0, 1))
         {
-        case 1000000:
-          return DsssErrorRateModel::GetDsssDbpskSuccessRate (snr, nbits);
-        case 2000000:
-          return DsssErrorRateModel::GetDsssDqpskSuccessRate (snr, nbits);
-        case 5500000:
-          return DsssErrorRateModel::GetDsssDqpskCck5_5SuccessRate (snr, nbits);
-        case 11000000:
-          return DsssErrorRateModel::GetDsssDqpskCck11SuccessRate (snr, nbits);
-        default:
-          NS_ASSERT ("undefined DSSS/HR-DSSS datarate");
+          case 1000000:
+            return DsssErrorRateModel::GetDsssDbpskSuccessRate (snr, nbits);
+          case 2000000:
+            return DsssErrorRateModel::GetDsssDqpskSuccessRate (snr, nbits);
+          case 5500000:
+            return DsssErrorRateModel::GetDsssDqpskCck5_5SuccessRate (snr, nbits);
+          case 11000000:
+            return DsssErrorRateModel::GetDsssDqpskCck11SuccessRate (snr, nbits);
+          default:
+            NS_ASSERT ("undefined DSSS/HR-DSSS datarate");
         }
     }
   return 0;
@@ -300,9 +301,9 @@ MatlabOfdmErrorRateModel::GetChunkSuccessRate (WifiMode mode, WifiTxVector txVec
 {
   NS_LOG_FUNCTION (this << mode << snr << phy_nbits);
   NS_ASSERT (phy_nbits > 0);
-  double code_rate = (double)mode.GetDataRate(txVector)/(double)mode.GetPhyRate (txVector);
-  uint64_t data_bits = phy_nbits*code_rate;
-  double a= GetFrameSuccessRate (mode, txVector, snr, (data_bits/8));
+  double code_rate = (double)mode.GetDataRate (txVector) / (double)mode.GetPhyRate (txVector);
+  uint64_t data_bits = phy_nbits * code_rate;
+  double a = GetFrameSuccessRate (mode, txVector, snr, (data_bits / 8));
   return a;
 }
 
@@ -313,20 +314,20 @@ MatlabOfdmErrorRateModel::SetFileName (std::string fileName)
   m_traceFile = fileName;
 }
 
-void 
+void
 MatlabOfdmErrorRateModel::LoadFile ( ErrorTableInfo data, std::string filePath)
 {
   NS_LOG_FUNCTION (this << data.m_wifiModClass << data.m_frameSize << filePath);
-  m_traceFile = filePath; 
-  m_errorTableInfo.push_back(data);
-  
+  m_traceFile = filePath;
+  m_errorTableInfo.push_back (data);
+
   std::ifstream infile (m_traceFile);
   if (!infile.is_open ())
     {
       NS_ABORT_MSG ("file " << m_traceFile << " could not be opened");
     }
   ErrorTableData readValues;
-  m_errorTableValues.clear();
+  m_errorTableValues.clear ();
   std::string line;
   int lineCount = -1;
   //Reading the file, parsing the data and storing in the defined data structure
@@ -353,13 +354,13 @@ MatlabOfdmErrorRateModel::LoadFile ( ErrorTableInfo data, std::string filePath)
           double x,y;
           while (iss >> x >> y)
             {
-              readValues.m_snrPer[RoundSnr(x)] = y;
+              readValues.m_snrPer[RoundSnr (x)] = y;
             }
         }
     }
   m_errorTableValues.push_back (readValues);
   //m_errorTable[data]= m_errorTableValues;
-  m_errorTable.insert(std::pair<ErrorTableInfo, std::vector<ErrorTableData>>(data, m_errorTableValues));
+  m_errorTable.insert (std::pair<ErrorTableInfo, std::vector<ErrorTableData> > (data, m_errorTableValues));
 
   //Performing Sanity Checks
   unsigned int j = 0;
@@ -389,30 +390,30 @@ MatlabOfdmErrorRateModel::LoadFile ( ErrorTableInfo data, std::string filePath)
     }
   infile.close ();
 }
-  
+
 void
 MatlabOfdmErrorRateModel::DoInitialize (void)
 {
   NS_LOG_FUNCTION (this);
   ErrorTableInfo index;
-  
+
   index = {WIFI_MOD_CLASS_OFDM, 32};
-  LoadFile(index, "src/wifi/model/error-rate-model-data/error-11a-32.dat");
+  LoadFile (index, "src/wifi/model/error-rate-model-data/error-11a-32.dat");
   index = {WIFI_MOD_CLASS_OFDM, 1458};
-  LoadFile(index, "src/wifi/model/error-rate-model-data/error-11a-1458.dat");
+  LoadFile (index, "src/wifi/model/error-rate-model-data/error-11a-1458.dat");
   index = {WIFI_MOD_CLASS_HT, 32};
-  LoadFile(index, "src/wifi/model/error-rate-model-data/error-11n-32.dat");
+  LoadFile (index, "src/wifi/model/error-rate-model-data/error-11n-32.dat");
   index = {WIFI_MOD_CLASS_HT, 1458};
-  LoadFile(index, "src/wifi/model/error-rate-model-data/error-11n-1458.dat");
+  LoadFile (index, "src/wifi/model/error-rate-model-data/error-11n-1458.dat");
   index = {WIFI_MOD_CLASS_VHT, 32};
-  LoadFile(index, "src/wifi/model/error-rate-model-data/error-11ac-32.dat");
+  LoadFile (index, "src/wifi/model/error-rate-model-data/error-11ac-32.dat");
   index = {WIFI_MOD_CLASS_VHT, 1458};
-  LoadFile(index, "src/wifi/model/error-rate-model-data/error-11ac-1458.dat");
+  LoadFile (index, "src/wifi/model/error-rate-model-data/error-11ac-1458.dat");
   index = {WIFI_MOD_CLASS_HE, 32};
-  LoadFile(index, "src/wifi/model/error-rate-model-data/error-11ax-32.dat");
+  LoadFile (index, "src/wifi/model/error-rate-model-data/error-11ax-32.dat");
   index = {WIFI_MOD_CLASS_HE, 1458};
-  LoadFile(index, "src/wifi/model/error-rate-model-data/error-11ax-1458.dat");
-  
+  LoadFile (index, "src/wifi/model/error-rate-model-data/error-11ax-1458.dat");
+
 }
 
 void
