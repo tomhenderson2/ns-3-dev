@@ -17,6 +17,7 @@ New user-visible features
 - (build system) Added "--enable-asserts" and "--enable-logs" to waf configure,
    to selectively enable asserts and/or logs in release and optimized builds.
 - (tcp) Support for dynamic pacing rate among TCP congestion controls
+- (traffic-control) Support for L4S mode to FqCoDel queue disc
 
 Bugs fixed
 ----------
