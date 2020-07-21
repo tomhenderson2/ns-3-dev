@@ -1152,16 +1152,16 @@ TcpSocketBase::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
   bool isDetectCE = ((m_tcb->m_ecnMode == TcpSocketState::ClassicEcn && m_state == ESTABLISHED) || m_tcb->m_ecnMode == TcpSocketState::EcnPp)
                     && !(tcpHeader.GetFlags() & TcpHeader::RST || tcpHeader.GetFlags() & TcpHeader::FIN);
 
-  if (header.GetEcn() == Ipv4Header::ECN_CE && isDetectCE)
+  if (header.GetEcn () == Ipv4Header::ECN_CE && isDetectCE)
     {
-      if((tcpHeader.GetFlags() & TcpHeader::SYN) || m_ecnCESeq < tcpHeader.GetSequenceNumber ())
-      {
-       NS_LOG_INFO ("Received CE flag is valid");
-        NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_CE_RCVD");
-       m_ecnCESeq = tcpHeader.GetSequenceNumber ();
-        m_tcb->m_ecnState = TcpSocketState::ECN_CE_RCVD;
-        m_congestionControl->CwndEvent (m_tcb, TcpSocketState::CA_EVENT_ECN_IS_CE);
-      }
+      if ((tcpHeader.GetFlags () & TcpHeader::SYN) || m_ecnCESeq < tcpHeader.GetSequenceNumber ())
+        {
+          NS_LOG_INFO ("Received CE flag is valid");
+          NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_CE_RCVD");
+          m_ecnCESeq = tcpHeader.GetSequenceNumber ();
+          m_tcb->m_ecnState = TcpSocketState::ECN_CE_RCVD;
+          m_congestionControl->CwndEvent (m_tcb, TcpSocketState::CA_EVENT_ECN_IS_CE);
+        }
     }
   else if (header.GetEcn() != Ipv4Header::ECN_NotECT && m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
     {
@@ -1197,9 +1197,9 @@ TcpSocketBase::ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port,
   // Based on ECN++ draft, no congestion response for RST and FIN packet, so ignore CE in RST and FIN receiver
   bool isDetectCE = ((m_tcb->m_ecnMode == TcpSocketState::ClassicEcn && m_state == ESTABLISHED) || m_tcb->m_ecnMode == TcpSocketState::EcnPp)
                       && !(tcpHeader.GetFlags() & TcpHeader::RST || tcpHeader.GetFlags() & TcpHeader::FIN);
-  if (header.GetEcn() == Ipv6Header::ECN_CE && !isDetectCE)
+  if (header.GetEcn () == Ipv6Header::ECN_CE && !isDetectCE)
     {
-      if((tcpHeader.GetFlags() & TcpHeader::SYN) || m_ecnCESeq < tcpHeader.GetSequenceNumber ())
+      if ((tcpHeader.GetFlags () & TcpHeader::SYN) || m_ecnCESeq < tcpHeader.GetSequenceNumber ())
         {
           NS_LOG_INFO ("Received CE flag is valid");
           NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_CE_RCVD");
@@ -2906,12 +2906,14 @@ TcpSocketBase::AddSocketTags (const Ptr<Packet> &p, bool withEct) const
       SocketIpTosTag ipTosTag;
       if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (!CheckNoEcn (GetIpTos ()) || withEct))
         {
-          if(withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT){
-            ipTosTag.SetTos (MarkEcnCodePoint (GetIpTos (), TcpSocketState::Ect0));
-          }
-          else{
-            ipTosTag.SetTos (MarkEcnCodePoint (GetIpTos (), m_tcb->m_ectCodePoint));            
-          }
+          if (withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT)
+            {
+              ipTosTag.SetTos (MarkEcnCodePoint (GetIpTos (), TcpSocketState::Ect0));
+            }
+          else
+            {
+              ipTosTag.SetTos (MarkEcnCodePoint (GetIpTos (), m_tcb->m_ectCodePoint));            
+            }
         }
       else
         {
@@ -2925,12 +2927,14 @@ TcpSocketBase::AddSocketTags (const Ptr<Packet> &p, bool withEct) const
       if ((m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (p->GetSize () > 0 || withEct)) || m_tcb->m_ecnMode == TcpSocketState::DctcpEcn)
         {
           SocketIpTosTag ipTosTag;
-          if(withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT){
-            ipTosTag.SetTos (MarkEcnCodePoint (GetIpTos (), TcpSocketState::Ect0));
-          }
-          else{
-            ipTosTag.SetTos (MarkEcnCodePoint (GetIpTos (), m_tcb->m_ectCodePoint));            
-          }
+          if (withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT)
+            {
+              ipTosTag.SetTos (MarkEcnCodePoint (GetIpTos (), TcpSocketState::Ect0));
+            }
+          else
+            {
+              ipTosTag.SetTos (MarkEcnCodePoint (GetIpTos (), m_tcb->m_ectCodePoint));            
+            }
           p->AddPacketTag (ipTosTag);
         }
       else
@@ -2940,7 +2944,6 @@ TcpSocketBase::AddSocketTags (const Ptr<Packet> &p, bool withEct) const
           ipTosTag.SetTos (ClearEcnBits (GetIpTos ()));
           p->AddPacketTag (ipTosTag);
         }
-
     }
 
   if (IsManualIpv6Tclass ())
@@ -2948,11 +2951,13 @@ TcpSocketBase::AddSocketTags (const Ptr<Packet> &p, bool withEct) const
       SocketIpv6TclassTag ipTclassTag;
       if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (!CheckNoEcn (GetIpv6Tclass ()) || withEct))
         {
-          if(withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT){
-            ipTclassTag.SetTclass (MarkEcnCodePoint (GetIpv6Tclass (), TcpSocketState::Ect0));
-          }
-          else{
-            ipTclassTag.SetTclass (MarkEcnCodePoint (GetIpv6Tclass (), m_tcb->m_ectCodePoint));
+          if (withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT)
+            {
+              ipTclassTag.SetTclass (MarkEcnCodePoint (GetIpv6Tclass (), TcpSocketState::Ect0));
+            }
+          else
+            {
+              ipTclassTag.SetTclass (MarkEcnCodePoint (GetIpv6Tclass (), m_tcb->m_ectCodePoint));
           }
         }
       else
@@ -2967,12 +2972,14 @@ TcpSocketBase::AddSocketTags (const Ptr<Packet> &p, bool withEct) const
       if ((m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (p->GetSize () > 0 || withEct)) || m_tcb->m_ecnMode == TcpSocketState::DctcpEcn)
         {
           SocketIpv6TclassTag ipTclassTag;
-          if(withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT){
-            ipTclassTag.SetTclass (MarkEcnCodePoint (GetIpv6Tclass (), TcpSocketState::Ect0));
-          }
-          else{
-            ipTclassTag.SetTclass (MarkEcnCodePoint (GetIpv6Tclass (), m_tcb->m_ectCodePoint));
-          }
+          if (withEct && m_tcb->m_ectCodePoint == TcpSocketState::NotECT)
+            {
+              ipTclassTag.SetTclass (MarkEcnCodePoint (GetIpv6Tclass (), TcpSocketState::Ect0));
+            }
+          else
+            {
+              ipTclassTag.SetTclass (MarkEcnCodePoint (GetIpv6Tclass (), m_tcb->m_ectCodePoint));
+            }
           p->AddPacketTag (ipTclassTag);
         }
       else
@@ -3053,7 +3060,7 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
   // Sender should reduce the Congestion Window as a response to receiver's ECN Echo notification only once per window
   // In case of ECN++: Sender should reduce the Congestion Window even for the retransmission packet
   bool isRequiredCWR = (m_tcb->m_ecnMode == TcpSocketState::ClassicEcn && !isRetransmission) || m_tcb->m_ecnMode == TcpSocketState::EcnPp;
-  if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get() > m_ecnCWRSeq.Get () && isRequiredCWR)
+  if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get () > m_ecnCWRSeq.Get () && isRequiredCWR)
     {
       NS_LOG_INFO ("Backoff mechanism by reducing CWND  by half because we've received ECN Echo");
       m_congestionControl->ReduceCwnd (m_tcb);
@@ -4452,70 +4459,6 @@ TcpSocketBase::GetHighRxAck (void) const
 {
   return m_highRxAckMark.Get ();
 }
-
-/*
- * if ECN capable, check whether the SYN packet is an ECN SYN negotiation packet.
- * if yes: turn to ECN_IDLE
- * if no: turn to ECN_DISABLE
- */
-bool TcpSocketBase::CheckEcnRvdSyn (const TcpHeader& tcpHeader)
-{
-  NS_ASSERT ((tcpHeader.GetFlags () & TcpHeader::SYN) && !(tcpHeader.GetFlags () & TcpHeader::ACK));
-
-  uint8_t ecnflags = tcpHeader.GetFlags() & (TcpHeader::CWR | TcpHeader::ECE);
-
-  if ((m_ecnMode == EcnMode_t::ClassicEcn || m_ecnMode == EcnMode_t::EcnPp) &&
-      ecnflags == (TcpHeader::CWR | TcpHeader::ECE))
-    {
-      return true;
-    }
-  return false;
-}
-
-/*
- * if ECN capable, check whether the SYN/ACK packet is an ECN negotiation packet.
- * if yes: turn to ECN_IDLE
- * if no: turn to ECN_DISABLE
- */
-bool TcpSocketBase::CheckEcnRvdSynAck (const TcpHeader& tcpHeader)
-{
-  NS_ASSERT ((tcpHeader.GetFlags () & TcpHeader::SYN) && (tcpHeader.GetFlags () & TcpHeader::ACK));
-
-  uint8_t ecnflags = tcpHeader.GetFlags() & (TcpHeader::CWR | TcpHeader::ECE);
-
-  if ((m_ecnMode == EcnMode_t::ClassicEcn || m_ecnMode == EcnMode_t::EcnPp) &&
-      ecnflags == TcpHeader::ECE)
-    {
-      NS_LOG_INFO ("Received ECN-capable SYN-ACK packet.");
-      // Based on ECN++ draft and RFC 5562 chap 3.2.
-      // If sender received SYN/ACK with CE then sendout ACK|ECE
-      if (m_ecnMode == EcnMode_t::EcnPp && m_tcb->m_ecnState == TcpSocketState::ECN_CE_RCVD)
-        {
-          NS_LOG_DEBUG ("Receiving SYN/ACK with CE mark");
-          SendEmptyPacket (TcpHeader::ACK | TcpHeader::ECE);
-        }
-      else
-        {
-          SendEmptyPacket (TcpHeader::ACK);
-        }
-      NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_IDLE");
-      m_tcb->m_ecnState = TcpSocketState::ECN_IDLE;
-      return true;
-    }
-
-  SendEmptyPacket (TcpHeader::ACK);
-  m_tcb->m_ecnState = TcpSocketState::ECN_DISABLED;
-  return false;
-}
-
-bool TcpSocketBase::CheckEcnRvdEcnEcho (const TcpHeader& tcpHeader)
-{
-  if((m_ecnMode == EcnMode_t::ClassicEcn || m_ecnMode == EcnMode_t::EcnPp) &&
-     (tcpHeader.GetFlags() & (TcpHeader::SYN | TcpHeader::ECE)) == TcpHeader::ECE)
-    {
-      return true;
-    }
-  return false;
 
 void
 TcpSocketBase::SetEcnMode (TcpSocketState::EcnMode_t ecnMode)

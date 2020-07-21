@@ -180,9 +180,12 @@ int main (int argc, char *argv[])
 
   dir += (currentTime + "/");
   std::string dirToSave = "mkdir -p " + dir;
-  system (dirToSave.c_str ());
-  system ((dirToSave + "/pcap/").c_str ());
-  system ((dirToSave + "/cwndTraces/").c_str ());
+  if (system (dirToSave.c_str ()) == -1
+      || system ((dirToSave + "/pcap/").c_str ()) == -1
+      || system ((dirToSave + "/cwndTraces/").c_str ()) == -1)
+    {
+      exit (1);
+    }
   p2p.EnablePcapAll (dir + "pcap/N", true);
   Simulator::Schedule (Seconds (0.01), &ConfigTracing);
 

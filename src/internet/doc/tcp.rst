@@ -938,7 +938,7 @@ The following enum represents the modes of ECN:
     {
       ClassicEcn,  //!< ECN functionality as described in RFC 3168.
       DctcpEcn,    //!< ECN functionality as described in RFC 8257. Note: this mode is specific to DCTCP.
-      EcnPp,       //!< ECN++ to reinforce ClassicEcn, marking ECT in TCP control packets
+      EcnPp,       //!< ECN++ to extend ClassicEcn for marking additional TCP segments
     } EcnMode_t;
 
 The following are some important ECN parameters:
@@ -1077,13 +1077,13 @@ ECN++: Adding Explicit Congestion Notification (ECN) to TCP Control Packets
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Classic ECN (RFC 3168) specifies ECN support solely for TCP data packets. ECN++
-extends the ECN support for TCP control packets: SYN, SYN/ACK, pure ACK, Window
-probe, FIN, RST and Retransmitted packets.
+extends the ECN support for TCP control packets: SYN/ACK, pure ACK, Window
+probe, FIN, RST and retransmitted packets.
 
-More information about ECN++ is available in the Internet draft:
+More information about ECN++ is available in the Internet-Draft:
 https://tools.ietf.org/html/draft-ietf-tcpm-generalized-ecn-02
 
-Current implementation of ECN++ is based on this Internet draft and is referred
+Current implementation of ECN++ is based on this draft and is referred to
 as ``EcnPp``.
 
 Enabling ECN++
@@ -1096,15 +1096,18 @@ value of the attribute ``ns3::TcpSocketBase::EcnMode`` from NoEcn to EcnPp.
 
   Config::SetDefault ("ns3::TcpSocketBase::EcnMode", StringValue ("EcnPp"))
 
+ECN Support for SYN
+^^^^^^^^^^^^^^^^^^^
+As described in the draft, the initial SYN is not sent with ECT.
 
 ECN Support for SYN/ACK packets
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. The sender of SYN/ACK packet sets ECT(0) in IP header.
 
-2. If the sender of SYN/ACK packet gets congestion feedback, it uses ECN+ for
-congestion response i.e., it reduces the initial congestion window from 10
-segments to 1 segment.
+2. If the sender of SYN/ACK packet gets congestion feedback, it uses ECN++ for
+congestion response; i.e., it reduces the initial congestion window to
+1 segment.
 
 3. If the sender of SYN/ACK faces a timeout, it will re-send SYN/ACK with
 ECT(0) in IP header.
