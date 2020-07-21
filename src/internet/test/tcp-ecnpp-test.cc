@@ -39,17 +39,17 @@ namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE ("TcpEcnPpTestSuite");
 
- /**
-  * \ingroup internet-test
-  * \ingroup tests
-  *
-  * \brief A TCP socket which sends certain data packets with CE flags.
-  *
-  * The SendEmptyPacket function of this class are trying to construct CE SYN/ACK for case 6 and 7.
-  * The SendEmptyPacket function alse helps to construct W probe packet for case 1, 2, 3, 4 and 5.
-  * PersistTimeout function helps to construct CE W probe packet for 1, 2, 3, 4 and 5.
-  *
-  */
+/**
+ * \ingroup internet-test
+ * \ingroup tests
+ *
+ * \brief A TCP socket which sends certain data packets with CE flags.
+ *
+ * The SendEmptyPacket function of this class are trying to construct CE SYN/ACK for case 6 and 7.
+ * The SendEmptyPacket function alse helps to construct W probe packet for case 1, 2, 3, 4 and 5.
+ * PersistTimeout function helps to construct CE W probe packet for 1, 2, 3, 4 and 5.
+ *
+ */
 class TcpSocketCongestionRouter : public TcpSocketMsgBase
 {
 public:
@@ -62,10 +62,9 @@ public:
 
   TcpSocketCongestionRouter (const TcpSocketCongestionRouter &other)
     : TcpSocketMsgBase (other),
-    m_testcase (other.m_testcase),
-    m_who (other.m_who)
-  {
-  }
+      m_testcase (other.m_testcase),
+      m_who (other.m_who)
+  {}
 
   enum SocketWho
   {
@@ -79,7 +78,7 @@ protected:
   virtual void SendEmptyPacket (uint8_t flags);
   virtual void PersistTimeout ();
   virtual Ptr<TcpSocketBase> Fork (void);
-  void SetCE(Ptr<Packet> p);
+  void SetCE (Ptr<Packet> p);
 
 private:
   uint32_t m_controlPacketSent;
@@ -138,10 +137,10 @@ TcpSocketCongestionRouter::SendEmptyPacket (uint8_t flags)
     }
 
   bool withEct = false;
-  if (m_tcb->m_ecnMode == TcpSocketState::EcnPp && ((flags == (TcpHeader::SYN|TcpHeader::ACK|TcpHeader::ECE)) ||
-    (flags == (TcpHeader::FIN|TcpHeader::ACK)) || (flags == TcpHeader::RST)))
+  if (m_tcb->m_ecnMode == TcpSocketState::EcnPp && ((flags == (TcpHeader::SYN | TcpHeader::ACK | TcpHeader::ECE))
+                                                    || (flags == (TcpHeader::FIN | TcpHeader::ACK)) || (flags == TcpHeader::RST)))
     {
-        withEct = true;
+      withEct = true;
     }
 
   AddSocketTags (p, withEct);
@@ -225,16 +224,16 @@ TcpSocketCongestionRouter::SendEmptyPacket (uint8_t flags)
   m_txTrace (p, header, this);
 
   // CE mark in control packet for test logic
-  if ((m_testcase == 6 || m_testcase == 7) && flags == (TcpHeader::SYN|TcpHeader::ACK|TcpHeader::ECE) && m_who == RECEIVER)
-  {
-    SetCE(p);
-  }
+  if ((m_testcase == 6 || m_testcase == 7) && flags == (TcpHeader::SYN | TcpHeader::ACK | TcpHeader::ECE) && m_who == RECEIVER)
+    {
+      SetCE (p);
+    }
 
-  if(m_testcase < 6 && (m_controlPacketSent < 6 && m_controlPacketSent > 3)  && m_who == RECEIVER)
-  {
-    NS_LOG_DEBUG("set Window size = 0, trying to trigger W probe");
-    header.SetWindowSize (0);
-  }
+  if (m_testcase < 6 && (m_controlPacketSent < 6 && m_controlPacketSent > 3)  && m_who == RECEIVER)
+    {
+      NS_LOG_DEBUG ("set Window size = 0, trying to trigger W probe");
+      header.SetWindowSize (0);
+    }
 
   if (m_endPoint != nullptr)
     {
@@ -285,7 +284,7 @@ TcpSocketCongestionRouter::PersistTimeout ()
   //Set ECT in W Probe packet when ECN++ enabled
   if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
     {
-      NS_LOG_DEBUG("Setting ECT for W probe");
+      NS_LOG_DEBUG ("Setting ECT for W probe");
       SocketIpTosTag ipTosTag;
       ipTosTag.SetTos (MarkEcnCodePoint (0, m_tcb->m_ectCodePoint));
       p->AddPacketTag (ipTosTag);
@@ -299,9 +298,9 @@ TcpSocketCongestionRouter::PersistTimeout ()
   // Congestion response for W probe in ECN++ will be postpone until the data packet send out.
 
   if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5)
-  {
-    SetCE(p);
-  }
+    {
+      SetCE (p);
+    }
 
   if (m_endPoint != nullptr)
     {
@@ -322,7 +321,7 @@ TcpSocketCongestionRouter::PersistTimeout ()
   m_persistEvent = Simulator::Schedule (m_persistTimeout, &TcpSocketCongestionRouter::PersistTimeout, this);
 }
 
-void TcpSocketCongestionRouter::SetCE(Ptr<Packet> p)
+void TcpSocketCongestionRouter::SetCE (Ptr<Packet> p)
 {
   SocketIpTosTag ipTosTag;
   ipTosTag.SetTos (MarkEcnCe (0));
@@ -347,7 +346,7 @@ void TcpSocketCongestionRouter::SetCE(Ptr<Packet> p)
  * case 5: SENDER EcnPp       RECEIVER EcnPp
  * The first five cases are trying to test the following things:
  * 1. ECT, CWR and ECE setting correctness in SYN, SYN/ACK and ACK in negotiation phases
- * 2. ECT setting correctness for W probe， FIN packet and RST packet
+ * 2. ECT setting correctness for W probe FIN packet and RST packet
  * 3. Congestion response when W probe suffers congestion, if we treat W probe as a special data packet
  *
  * To test the congestion response for SYN/ACK packet, case 6 and 7 are constructed.
@@ -387,14 +386,13 @@ private:
 
 TcpEcnPpTest::TcpEcnPpTest (uint32_t testcase, const std::string &desc)
   : TcpGeneralTest (desc),
-  m_testcase (testcase),
-  m_senderSent (0),
-  m_senderReceived (0),
-  m_receiverSent (0),
-  m_receiverReceived (0),
-  m_cwndChangeCount (0)
-{
-}
+    m_testcase (testcase),
+    m_senderSent (0),
+    m_senderReceived (0),
+    m_receiverSent (0),
+    m_receiverReceived (0),
+    m_cwndChangeCount (0)
+{}
 
 void TcpEcnPpTest::ConfigureProperties ()
 {
@@ -403,26 +401,26 @@ void TcpEcnPpTest::ConfigureProperties ()
   SetUseEcn (RECEIVER, TcpSocketState::Off);
 
   if (m_testcase == 1 || m_testcase == 2 || m_testcase == 5 || m_testcase == 7)
-  {
-    SetUseEcn (SENDER, TcpSocketState::On);
-    SetEcnMode (SENDER, TcpSocketState::EcnPp);
-  }
+    {
+      SetUseEcn (SENDER, TcpSocketState::On);
+      SetEcnMode (SENDER, TcpSocketState::EcnPp);
+    }
   else if (m_testcase == 4 || m_testcase == 6)
-  {
-    SetUseEcn (SENDER, TcpSocketState::On);
-    SetEcnMode (SENDER, TcpSocketState::ClassicEcn);
-  }
+    {
+      SetUseEcn (SENDER, TcpSocketState::On);
+      SetEcnMode (SENDER, TcpSocketState::ClassicEcn);
+    }
 
   if (m_testcase == 3 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6 || m_testcase == 7)
-  {
-    SetUseEcn (RECEIVER, TcpSocketState::On);
-    SetEcnMode (RECEIVER, TcpSocketState::EcnPp);
-  }
+    {
+      SetUseEcn (RECEIVER, TcpSocketState::On);
+      SetEcnMode (RECEIVER, TcpSocketState::EcnPp);
+    }
   else if (m_testcase == 2)
-  {
-    SetUseEcn (RECEIVER, TcpSocketState::On);
-    SetEcnMode (RECEIVER, TcpSocketState::ClassicEcn);
-  }
+    {
+      SetUseEcn (RECEIVER, TcpSocketState::On);
+      SetEcnMode (RECEIVER, TcpSocketState::ClassicEcn);
+    }
 }
 
 Ptr<TcpSocketMsgBase> TcpEcnPpTest::CreateSenderSocket (Ptr<Node> node)
@@ -449,11 +447,11 @@ TcpEcnPpTest::CWndTrace (uint32_t oldValue, uint32_t newValue)
       if (newValue < oldValue)
         {
           m_cwndChangeCount++;
-          NS_LOG_DEBUG("CWndTrace" << oldValue << " " << newValue);
+          NS_LOG_DEBUG ("CWndTrace" << oldValue << " " << newValue);
           if (m_cwndChangeCount == 2) // bacause of trying to trigger W probe, there is one retransmission
-          {
-            NS_TEST_ASSERT_MSG_EQ (newValue, oldValue / 2, "Congestion window should be reduced by half");
-          }
+            {
+              NS_TEST_ASSERT_MSG_EQ (newValue, oldValue / 2, "Congestion window should be reduced by half");
+            }
         }
     }
 }
@@ -461,172 +459,172 @@ TcpEcnPpTest::CWndTrace (uint32_t oldValue, uint32_t newValue)
 void
 TcpEcnPpTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
 {
-  NS_LOG_FUNCTION(this << m_testcase << who);
+  NS_LOG_FUNCTION (this << m_testcase << who);
 
   if (who == RECEIVER)
-  {
-    m_receiverReceived++;
-    NS_LOG_DEBUG("Packet size is: " << p->GetSize() << " at packet: " << m_receiverReceived);
-    if (m_receiverReceived == 1) // SYN for negotiation test in TCP header
     {
-      NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::SYN), 0, "SYN should be received as first message at the receiver");
-      if (m_testcase == 1 || m_testcase == 2 || m_testcase == 4 ||m_testcase == 5)
-      {
-        NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ECE) && ((h.GetFlags ()) & TcpHeader::CWR), 0, "The flags ECE + CWR should be set in the TCP header of SYN at receiver when sender is ECN Capable");
-      }
-      else if (m_testcase == 3)
-      {
-        NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE) || ((h.GetFlags ()) & TcpHeader::CWR), 0, "The flags ECE + CWR should not be set in the TCP header of SYN at receiver when sender is not ECN Capable");
-      }
+      m_receiverReceived++;
+      NS_LOG_DEBUG ("Packet size is: " << p->GetSize () << " at packet: " << m_receiverReceived);
+      if (m_receiverReceived == 1) // SYN for negotiation test in TCP header
+        {
+          NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::SYN), 0, "SYN should be received as first message at the receiver");
+          if (m_testcase == 1 || m_testcase == 2 || m_testcase == 4 ||m_testcase == 5)
+            {
+              NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ECE) && ((h.GetFlags ()) & TcpHeader::CWR), 0, "The flags ECE + CWR should be set in the TCP header of SYN at receiver when sender is ECN Capable");
+            }
+          else if (m_testcase == 3)
+            {
+              NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE) || ((h.GetFlags ()) & TcpHeader::CWR), 0, "The flags ECE + CWR should not be set in the TCP header of SYN at receiver when sender is not ECN Capable");
+            }
 
+        }
+
+      if (m_receiverReceived == 2) // ACK for negotiation test in TCP header
+        {
+          NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ACK), 0, "ACK should be received as second message at receiver");
+          if (m_testcase == 1 || m_testcase == 2 || m_testcase == 3 || m_testcase == 4 || m_testcase == 5)
+            {
+              NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE), 0, "ECE should not be set if the SYN/ACK not CE in any cases");
+            }
+
+          // test if ACK with ECE in TCP header when received SYN/ACK with CE mark
+          if (m_testcase == 6)
+            {
+              NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE), 0, "ECE should not be set if the sender is classicECN when received SYN/ACK with CE mark");
+            }
+          else if (m_testcase == 7)
+            {
+              NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ECE), 0, "ECE should be set if the sender is EcnPp when received SYN/ACK with CE mark");
+            }
+        }
+
+      if (h.GetFlags () & TcpHeader::CWR) // just for debug to findout which data packet carried CWR because of previous ECE
+        {
+          NS_LOG_DEBUG ("CWR at: " << m_receiverReceived);
+        }
+
+      if (m_receiverReceived == 12) // The next data packet after CE W probe
+        {
+          if (m_testcase == 1 || m_testcase == 3)
+            {
+              NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::CWR), 0, "The flag ECE should not be set in the TCP header even if W probe get congestion");
+            }
+
+          if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5)
+            {
+              NS_TEST_ASSERT_MSG_NE ((h.GetFlags () & TcpHeader::CWR), 0, "The flag ECE should be set in the TCP header if W probe get congestion");
+            }
+        }
     }
-
-    if (m_receiverReceived == 2) // ACK for negotiation test in TCP header
-    {
-      NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ACK), 0, "ACK should be received as second message at receiver");
-      if (m_testcase == 1 || m_testcase == 2 || m_testcase == 3 || m_testcase == 4 || m_testcase == 5)
-      {
-        NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE), 0, "ECE should not be set if the SYN/ACK not CE in any cases");
-      }
-
-      // test if ACK with ECE in TCP header when received SYN/ACK with CE mark
-      if (m_testcase == 6)
-      {
-        NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE), 0, "ECE should not be set if the sender is classicECN when received SYN/ACK with CE mark");
-      }
-      else if (m_testcase == 7)
-      {
-        NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ECE), 0, "ECE should be set if the sender is EcnPp when received SYN/ACK with CE mark");
-      }
-    }
-
-    if (h.GetFlags () & TcpHeader::CWR) // just for debug to findout which data packet carried CWR because of previous ECE
-    {
-      NS_LOG_DEBUG("CWR at: " << m_receiverReceived);
-    }
-
-    if (m_receiverReceived == 12) // The next data packet after CE W probe
-    {
-      if (m_testcase == 1 || m_testcase == 3)
-      {
-        NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::CWR), 0, "The flag ECE should not be set in the TCP header even if W probe get congestion");
-      }
-
-      if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5)
-      {
-        NS_TEST_ASSERT_MSG_NE ((h.GetFlags () & TcpHeader::CWR), 0, "The flag ECE should be set in the TCP header if W probe get congestion");
-      }
-    }
-  }
 
   if (who == SENDER)
-  {
-    m_senderReceived++;
-    if (m_senderReceived == 1) // SYN/ACK for negotiation test in TCP header
     {
-      NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::SYN) && ((h.GetFlags ()) & TcpHeader::ACK), 0, "SYN+ACK received as first message at sender");
-      if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5|| m_testcase == 6 || m_testcase == 7)
-      {
-        NS_TEST_ASSERT_MSG_NE ((h.GetFlags () & TcpHeader::ECE), 0, "The flag ECE should be set in the TCP header of SYN/ACK at sender when both receiver and sender are ECN Capable");
-      }
-      else if (m_testcase == 1 || m_testcase == 3)
-      {
-        NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE), 0, "The flag ECE should not be set in the TCP header of SYN/ACK at sender when either receiver or sender are not ECN Capable");
-      }
-    }
+      m_senderReceived++;
+      if (m_senderReceived == 1) // SYN/ACK for negotiation test in TCP header
+        {
+          NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::SYN) && ((h.GetFlags ()) & TcpHeader::ACK), 0, "SYN+ACK received as first message at sender");
+          if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5|| m_testcase == 6 || m_testcase == 7)
+            {
+              NS_TEST_ASSERT_MSG_NE ((h.GetFlags () & TcpHeader::ECE), 0, "The flag ECE should be set in the TCP header of SYN/ACK at sender when both receiver and sender are ECN Capable");
+            }
+          else if (m_testcase == 1 || m_testcase == 3)
+            {
+              NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE), 0, "The flag ECE should not be set in the TCP header of SYN/ACK at sender when either receiver or sender are not ECN Capable");
+            }
+        }
 
-    if ((h.GetFlags () & TcpHeader::ECE) == TcpHeader::ECE) // just for debug to findout which ACK carried ECE because of CE
-    {
-      NS_LOG_DEBUG("ECE at: " << m_senderReceived);
-    }
+      if ((h.GetFlags () & TcpHeader::ECE) == TcpHeader::ECE) // just for debug to findout which ACK carried ECE because of CE
+        {
+          NS_LOG_DEBUG ("ECE at: " << m_senderReceived);
+        }
 
-    if (m_senderReceived == 6) // ACK for W probe
-    {
-      if (m_testcase == 1 || m_testcase == 3)
-      {
-        NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE), 0, "The flag ECE should not be set in the TCP header even if W probe get congestion");
-      }
+      if (m_senderReceived == 6) // ACK for W probe
+        {
+          if (m_testcase == 1 || m_testcase == 3)
+            {
+              NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE), 0, "The flag ECE should not be set in the TCP header even if W probe get congestion");
+            }
 
-      if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5)
-      {
-        NS_TEST_ASSERT_MSG_NE ((h.GetFlags () & TcpHeader::ECE), 0, "The flag ECE should be set in the TCP header if W probe get congestion");
-      }
+          if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5)
+            {
+              NS_TEST_ASSERT_MSG_NE ((h.GetFlags () & TcpHeader::ECE), 0, "The flag ECE should be set in the TCP header if W probe get congestion");
+            }
+        }
     }
-  }
 }
 
 void TcpEcnPpTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
 {
-  NS_LOG_FUNCTION(this << m_testcase << who);
+  NS_LOG_FUNCTION (this << m_testcase << who);
   SocketIpTosTag ipTosTag;
   p->PeekPacketTag (ipTosTag);
   uint16_t ipTos = static_cast<uint16_t> (ipTosTag.GetTos () & 0x3);
   if (who == SENDER)
-  {
-    m_senderSent++;
-    if (m_senderSent == 1) // SYN for negotiation test in IP header
     {
-      if (m_testcase == 1 || m_testcase == 2 || m_testcase == 3 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6 || m_testcase == 7)
-      {
-        NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in SYN");
-      }
-    }
+      m_senderSent++;
+      if (m_senderSent == 1) // SYN for negotiation test in IP header
+        {
+          if (m_testcase == 1 || m_testcase == 2 || m_testcase == 3 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6 || m_testcase == 7)
+            {
+              NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in SYN");
+            }
+        }
 
-    if (m_senderSent == 2) //ACK for negotiation test in IP header
-    {
-      if (m_testcase == 1 || m_testcase == 2 || m_testcase == 3 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6 || m_testcase == 7)
-      {
-        NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in pure ACK");
-      }
-    }
+      if (m_senderSent == 2) //ACK for negotiation test in IP header
+        {
+          if (m_testcase == 1 || m_testcase == 2 || m_testcase == 3 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6 || m_testcase == 7)
+            {
+              NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in pure ACK");
+            }
+        }
 
-    if (p->GetSize() == 1) // W probe
-    {
-      NS_LOG_DEBUG("W probe being triggered " << m_senderSent);
-      if (m_testcase == 1 || m_testcase == 3)
-      {
-        NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in W probe if the sender is NoEcn");
-      }
-      if (m_testcase == 2 || m_testcase == 4|| m_testcase == 5)
-      {
-        NS_TEST_ASSERT_MSG_EQ (ipTos, 0x2, "IP TOS should have ECT set in W probe if the sender is ClassicEcn/EcnPp");
-      }
-    }
+      if (p->GetSize () == 1) // W probe
+        {
+          NS_LOG_DEBUG ("W probe being triggered " << m_senderSent);
+          if (m_testcase == 1 || m_testcase == 3)
+            {
+              NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in W probe if the sender is NoEcn");
+            }
+          if (m_testcase == 2 || m_testcase == 4|| m_testcase == 5)
+            {
+              NS_TEST_ASSERT_MSG_EQ (ipTos, 0x2, "IP TOS should have ECT set in W probe if the sender is ClassicEcn/EcnPp");
+            }
+        }
 
-    if (h.GetFlags() & TcpHeader::FIN) // FIN
-    {
-      NS_LOG_DEBUG("Send out FIN packet");
-      if (m_testcase == 1 || m_testcase == 3)
-      {
-        NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in FIN if the sender is not EcnPp");
-      }
-      if (m_testcase == 2 || m_testcase == 5) // classicEcn will set ECT in FIN
-      {
-        NS_TEST_ASSERT_MSG_EQ (ipTos, 0x2, "IP TOS should have ECT set in FIN if the sender is EcnPp");
-      }
-    }
+      if (h.GetFlags () & TcpHeader::FIN) // FIN
+        {
+          NS_LOG_DEBUG ("Send out FIN packet");
+          if (m_testcase == 1 || m_testcase == 3)
+            {
+              NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in FIN if the sender is not EcnPp");
+            }
+          if (m_testcase == 2 || m_testcase == 5) // classicEcn will set ECT in FIN
+            {
+              NS_TEST_ASSERT_MSG_EQ (ipTos, 0x2, "IP TOS should have ECT set in FIN if the sender is EcnPp");
+            }
+        }
 
-    if (h.GetFlags() & TcpHeader::RST) // RST in IP header
-    {
-      NS_LOG_DEBUG("Send out RST packet");
+      if (h.GetFlags () & TcpHeader::RST) // RST in IP header
+        {
+          NS_LOG_DEBUG ("Send out RST packet");
+        }
     }
-  }
 
   if (who == RECEIVER)
-  {
-    m_receiverSent++;
-    if (m_receiverSent == 1) // SYN/ACK for negotiation test
     {
-      if (m_testcase == 4 || m_testcase == 5 || m_testcase == 6 || m_testcase == 7)
-      {
-        NS_TEST_ASSERT_MSG_EQ (ipTos, 0x2, "IP TOS should have ECT set in SYN/ACK");
-      }
-      else if (m_testcase == 1 || m_testcase == 2 || m_testcase == 3)
-      {
-        NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in SYN/ACK");
-      }
+      m_receiverSent++;
+      if (m_receiverSent == 1) // SYN/ACK for negotiation test
+        {
+          if (m_testcase == 4 || m_testcase == 5 || m_testcase == 6 || m_testcase == 7)
+            {
+              NS_TEST_ASSERT_MSG_EQ (ipTos, 0x2, "IP TOS should have ECT set in SYN/ACK");
+            }
+          else if (m_testcase == 1 || m_testcase == 2 || m_testcase == 3)
+            {
+              NS_TEST_ASSERT_MSG_EQ (ipTos, 0x0, "IP TOS should not have ECT set in SYN/ACK");
+            }
+        }
     }
-  }
 }
 /**
  * \ingroup internet-test
@@ -657,4 +655,4 @@ public:
   }
 } g_tcpECNPpTestSuite;
 
-}// namespace ns3
+} // namespace ns3

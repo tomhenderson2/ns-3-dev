@@ -48,14 +48,14 @@ std::string dir = "Plots/";
 static void PrintCWndCb (uint32_t oldval, uint32_t newval)
 {
   std::ofstream fPlotQueue (dir + "cwndTraces/plotn0.txt", std::ios::out | std::ios::app);
-  fPlotQueue << Simulator::Now ().GetSeconds () << " " << newval/536.0 << std::endl;
+  fPlotQueue << Simulator::Now ().GetSeconds () << " " << newval / 536.0 << std::endl;
   fPlotQueue.close ();
 }
 
 static void PrintCWndCb1 (uint32_t oldval, uint32_t newval)
 {
   std::ofstream fPlotQueue (dir + "cwndTraces/plotn1.txt", std::ios::out | std::ios::app);
-  fPlotQueue << Simulator::Now ().GetSeconds () << " " << newval/536.0 << std::endl;
+  fPlotQueue << Simulator::Now ().GetSeconds () << " " << newval / 536.0 << std::endl;
   fPlotQueue.close ();
 }
 
@@ -71,8 +71,8 @@ int main (int argc, char *argv[])
   time_t rawtime;
   struct tm * timeinfo;
   time (&rawtime);
-  timeinfo = localtime(&rawtime);
-  strftime(buffer,sizeof(buffer),"%d-%m-%Y-%I-%M-%S",timeinfo);
+  timeinfo = localtime (&rawtime);
+  strftime (buffer,sizeof(buffer),"%d-%m-%Y-%I-%M-%S",timeinfo);
   std::string currentTime (buffer);
 
   CommandLine cmd;
@@ -82,14 +82,14 @@ int main (int argc, char *argv[])
 
   std::string redLinkDataRate = "1Mbps";
   std::string redLinkDelay = "5ms";
-  std::string EcnMode ="EcnPp";
+  std::string EcnMode = "EcnPp";
   bool useEcn = true;
   uint32_t meanPktSize = 500;
   uint32_t maxBytes = 0;
 
   NS_LOG_INFO ("Create nodes.");
   NodeContainer c;
-  c.Create(6);
+  c.Create (6);
   NodeContainer n0n2 = NodeContainer (c.Get (0), c.Get (2));
   NodeContainer n1n2 = NodeContainer (c.Get (1), c.Get (2));
   NodeContainer n2n3 = NodeContainer (c.Get (2), c.Get (3));
@@ -116,7 +116,7 @@ int main (int argc, char *argv[])
   NetDeviceContainer devn0n2 = p2p.Install (n0n2);
   NetDeviceContainer devn1n2 = p2p.Install (n1n2);
   NetDeviceContainer devn3n4 = p2p.Install (n3n4);
-  NetDeviceContainer devn3n5= p2p.Install (n3n5);
+  NetDeviceContainer devn3n5 = p2p.Install (n3n5);
 
   PointToPointHelper p2pRouter;
   p2pRouter.SetDeviceAttribute ("DataRate", StringValue (redLinkDataRate));
@@ -134,7 +134,7 @@ int main (int argc, char *argv[])
   QueueDiscContainer queueDiscs;
   queueDiscs = tchRed.Install (devn2n3);
 
-  NS_LOG_INFO("Assign IP Address.");
+  NS_LOG_INFO ("Assign IP Address.");
   Ipv4AddressHelper ipv4;
 
   ipv4.SetBase ("10.1.1.0", "255.255.255.0");
@@ -152,29 +152,29 @@ int main (int argc, char *argv[])
   ipv4.SetBase ("10.1.5.0", "255.255.255.0");
   Ipv4InterfaceContainer i3i5 = ipv4.Assign (devn3n5);
 
-  NS_LOG_INFO("Set up routing.");
+  NS_LOG_INFO ("Set up routing.");
   Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
 
-  NS_LOG_INFO("Install Applications.");
-  PacketSinkHelper sink ("ns3::TcpSocketFactory",InetSocketAddress(Ipv4Address::GetAny(),50000));
-  ApplicationContainer sinkApp = sink.Install(c.Get(4));
+  NS_LOG_INFO ("Install Applications.");
+  PacketSinkHelper sink ("ns3::TcpSocketFactory",InetSocketAddress (Ipv4Address::GetAny (),50000));
+  ApplicationContainer sinkApp = sink.Install (c.Get (4));
   sinkApp.Start (Seconds (0.0));
   sinkApp.Stop (Seconds (100.0));
 
-  PacketSinkHelper sink1 ("ns3::TcpSocketFactory",InetSocketAddress(Ipv4Address::GetAny(),50001));
-  ApplicationContainer sinkApp1 = sink1.Install(c.Get(5));
+  PacketSinkHelper sink1 ("ns3::TcpSocketFactory",InetSocketAddress (Ipv4Address::GetAny (),50001));
+  ApplicationContainer sinkApp1 = sink1.Install (c.Get (5));
   sinkApp1.Start (Seconds (0.0));
   sinkApp1.Stop (Seconds (100.0));
 
   BulkSendHelper clientHelper ("ns3::TcpSocketFactory", InetSocketAddress (i3i4.GetAddress (1), 50000));
   clientHelper.SetAttribute ("MaxBytes", UintegerValue (maxBytes));
-  ApplicationContainer sourceApp = clientHelper.Install(c.Get(0));
+  ApplicationContainer sourceApp = clientHelper.Install (c.Get (0));
   sourceApp.Start (Seconds (0.0));
   sourceApp.Stop (Seconds (100.0));
 
   BulkSendHelper clientHelper1 ("ns3::TcpSocketFactory", InetSocketAddress (i3i5.GetAddress (1), 50001));
   clientHelper1.SetAttribute ("MaxBytes", UintegerValue (maxBytes));
-  ApplicationContainer sourceApp1 = clientHelper1.Install(c.Get(1));
+  ApplicationContainer sourceApp1 = clientHelper1.Install (c.Get (1));
   sourceApp1.Start (Seconds (0.0));
   sourceApp1.Stop (Seconds (100.0));
 
