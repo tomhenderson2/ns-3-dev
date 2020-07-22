@@ -468,7 +468,10 @@ main (int argc, char *argv[])
   
   std::string dir = "results/FqCoDel-L4S/";
   std::string dirToSave = "mkdir -p " + dir;
-  system (dirToSave.c_str ());
+  if (system (dirToSave.c_str ()) == -1)
+    {
+      exit (1);
+    }
 
   std::string pingTraceFile = dir + "ping.dat";
   std::string n0TcpRttTraceFile = dir + "n0-tcp-rtt.dat";
