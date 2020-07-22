@@ -23,6 +23,7 @@
 #include "ns3/traced-value.h"
 #include "ns3/sequence-number.h"
 #include "tcp-rx-buffer.h"
+#include "ns3/tcp-chirp.h"
 
 namespace ns3 {
 
@@ -182,9 +183,16 @@ public:
   // Pacing related variables
   bool                   m_pacing            {false}; //!< Pacing status
   DataRate               m_maxPacingRate     {0};    //!< Max Pacing rate
-  DataRate               m_currentPacingRate {0};    //!< Current Pacing rate
+  TracedValue<DataRate>  m_currentPacingRate {0};    //!< Current Pacing rate
+  uint16_t               m_pacingSsRatio {0};        //!< SS pacing ratio
+  uint16_t               m_pacingCaRatio {0};        //!< CA pacing ratio
+  bool                   m_paceInitialWindow {false}; //!< Enable/Disable pacing for the initial window
+
+  Ptr<Chirp>             m_chirp {nullptr};
 
   Time                   m_minRtt  {Time::Max ()};   //!< Minimum RTT observed throughout the connection
+  Time                   m_lastRttMeasurment;
+
 
   TracedValue<uint32_t>  m_bytesInFlight {0};        //!< Bytes in flight
   TracedValue<Time>      m_lastRtt {Seconds (0.0)};  //!< Last RTT sample collected

@@ -277,6 +277,10 @@ TcpVegas::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
     {
       TcpNewReno::SlowStart (tcb, segmentsAcked);
     }
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 std::string

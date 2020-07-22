@@ -128,6 +128,10 @@ TcpBic::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
                        "Until now " << m_cWndCnt);
         }
     }
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 uint32_t
@@ -279,6 +283,10 @@ TcpBic::ReduceCwnd (Ptr<TcpSocketState> tcb)
   NS_LOG_FUNCTION (this << tcb);
 
   tcb->m_cWnd = std::max (tcb->m_cWnd.Get () / 2, tcb->m_segmentSize);
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 Ptr<TcpCongestionOps>

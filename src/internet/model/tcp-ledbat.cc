@@ -185,6 +185,10 @@ void TcpLedbat::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
       m_flag &= ~LEDBAT_CAN_SS;
       CongestionAvoidance (tcb, segmentsAcked);
     }
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 void TcpLedbat::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)

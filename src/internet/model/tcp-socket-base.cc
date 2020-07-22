@@ -196,6 +196,10 @@ TcpSocketBase::GetTypeId (void)
                      "Highest ack received from peer",
                      MakeTraceSourceAccessor (&TcpSocketBase::m_highRxAckMark),
                      "ns3::TracedValueCallback::SequenceNumber32")
+    .AddTraceSource ("CurrentPacingRate",
+                     "The current TCP pacing rate",
+                     MakeTraceSourceAccessor (&TcpSocketBase::m_currentPacingRateTrace),
+                     "ns3::TracedValueCallback::DataRate")
     .AddTraceSource ("CongestionWindow",
                      "The TCP connection's congestion window",
                      MakeTraceSourceAccessor (&TcpSocketBase::m_cWndTrace),
@@ -255,6 +259,10 @@ TcpSocketBase::TcpSocketBase (void)
   m_tcb->m_sendEmptyPacketCallback = MakeCallback (&TcpSocketBase::SendEmptyPacket, this);
 
   bool ok;
+
+  ok = m_tcb->TraceConnectWithoutContext ("CurrentPacingRate",
+                                          MakeCallback (&TcpSocketBase::UpdateCurrentPacingRate, this));
+  NS_ASSERT (ok == true);
 
   ok = m_tcb->TraceConnectWithoutContext ("CongestionWindow",
                                           MakeCallback (&TcpSocketBase::UpdateCwnd, this));
@@ -386,6 +394,9 @@ TcpSocketBase::TcpSocketBase (const TcpSocketBase& sock)
     }
 
   bool ok;
+
+  ok = m_tcb->TraceConnectWithoutContext ("CurrentPacingRate",
+                                          MakeCallback (&TcpSocketBase::UpdateCurrentPacingRate, this));
 
   ok = m_tcb->TraceConnectWithoutContext ("CongestionWindow",
                                           MakeCallback (&TcpSocketBase::UpdateCwnd, this));
@@ -2168,6 +2179,10 @@ TcpSocketBase::ProcessSynSent (Ptr<Packet> packet, const TcpHeader& tcpHeader)
         {
           m_tcb->m_ecnState = TcpSocketState::ECN_DISABLED;
         }
+      if (PacingEnabled ())
+        {
+          m_congestionControl->UpdatePacingRate (m_tcb);
+        }
       SendPendingData (m_connected);
       Simulator::ScheduleNow (&TcpSocketBase::ConnectionSucceeded, this);
       // Always respond to first data packet to speed up the connection.
@@ -2226,6 +2241,10 @@ TcpSocketBase::ProcessSynRcvd (Ptr<Packet> packet, const TcpHeader& tcpHeader,
       m_delAckCount = m_delAckMaxCount;
       NotifyNewConnectionCreated (this, fromAddress);
       ReceivedAck (packet, tcpHeader);
+      if (PacingEnabled ())
+        {
+          m_congestionControl->UpdatePacingRate (m_tcb);
+        }
       // As this connection is established, the socket is available to send data now
       if (GetTxAvailable () > 0)
         {
@@ -2937,14 +2956,23 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
   // peer when it is not retransmission.
   NS_ASSERT (isRetransmission || ((m_highRxAckMark + SequenceNumber32 (m_rWnd)) >= (seq + SequenceNumber32 (maxSize))));
 
-  if (m_tcb->m_pacing)
+  if (PacingEnabled () || m_congestionControl->IsChirping (m_tcb))
     {
       NS_LOG_INFO ("Pacing is enabled");
       if (m_pacingTimer.IsExpired ())
         {
-          NS_LOG_DEBUG ("Current Pacing Rate " << m_tcb->m_currentPacingRate);
-          NS_LOG_DEBUG ("Timer is in expired state, activate it " << m_tcb->m_currentPacingRate.CalculateBytesTxTime (sz));
-          m_pacingTimer.Schedule (m_tcb->m_currentPacingRate.CalculateBytesTxTime (sz));
+          if (m_tcb->m_chirp != nullptr)
+            {
+              Time t = GetNextPacingTime (seq);
+              NS_LOG_DEBUG ("Timer is in expired state, activate it using chirp " << t);
+              m_pacingTimer.Schedule (t);
+            }
+          else
+            {
+              NS_LOG_DEBUG ("Current Pacing Rate " << m_tcb->m_currentPacingRate);
+              NS_LOG_DEBUG ("Timer is in expired state, activate it " << DataRate (m_tcb->m_currentPacingRate).CalculateBytesTxTime (sz));
+              m_pacingTimer.Schedule (DataRate (m_tcb->m_currentPacingRate).CalculateBytesTxTime (sz));
+            }
         }
       else
         {
@@ -2959,7 +2987,8 @@ TcpSocketBase::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool with
     }
 
   // Sender should reduce the Congestion Window as a response to receiver's ECN Echo notification only once per window
-  if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get() > m_ecnCWRSeq.Get () && !isRetransmission)
+  if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get() > m_ecnCWRSeq.Get () 
+      && !isRetransmission  && !m_congestionControl->IsChirping (m_tcb))
     {
       NS_LOG_INFO ("Backoff mechanism by reducing CWND  by half because we've received ECN Echo");
       m_congestionControl->ReduceCwnd (m_tcb);
@@ -3103,13 +3132,29 @@ TcpSocketBase::SendPendingData (bool withAck)
   // else branch to control silly window syndrome and Nagle)
   while (availableWindow > 0)
     {
-      if (m_tcb->m_pacing)
+      if (PacingEnabled () || m_congestionControl->IsChirping (m_tcb))
         {
           NS_LOG_INFO ("Pacing is enabled");
           if (m_pacingTimer.IsRunning ())
             {
               NS_LOG_INFO ("Skipping Packet due to pacing" << m_pacingTimer.GetDelayLeft ());
               break;
+            }
+          /*Reason for "halt" chirp: Mismatch between bytes cwnd and packet oriented chirps.
+           * In Linux kernel CC modules can stop transmission by controlling cwnd because
+           * it is packet-based. Here the module does not know how many bytes each packet will have.
+           * No chirp or chirp is "do not send any packets"/"halt"*/
+          if (m_congestionControl->IsChirping (m_tcb) && (!m_tcb->m_chirp ||
+                                                          (m_tcb->m_chirp && m_tcb->m_chirp->N == 0)))
+            {
+              /*Modules not implementing chirping will return nullptr*/
+              m_tcb->m_chirp = m_congestionControl->NewChirp (m_tcb);
+
+              /*No not send packet as the chirp is a "halt" chirp*/
+              if (m_tcb->m_chirp && m_tcb->m_chirp->N == 0)
+                {
+                  break;
+                }
             }
           NS_LOG_INFO ("Timer is not running");
         }
@@ -3198,14 +3243,14 @@ TcpSocketBase::SendPendingData (bool withAck)
                         " sent seq " << m_tcb->m_nextTxSequence <<
                         " size " << sz);
           ++nPacketsSent;
-          if (m_tcb->m_pacing)
+          if (PacingEnabled () && !m_congestionControl->IsChirping (m_tcb))
             {
               NS_LOG_INFO ("Pacing is enabled");
               if (m_pacingTimer.IsExpired ())
                 {
                   NS_LOG_DEBUG ("Current Pacing Rate " << m_tcb->m_currentPacingRate);
-                  NS_LOG_DEBUG ("Timer is in expired state, activate it " << m_tcb->m_currentPacingRate.CalculateBytesTxTime (sz));
-                  m_pacingTimer.Schedule (m_tcb->m_currentPacingRate.CalculateBytesTxTime (sz));
+                  NS_LOG_DEBUG ("Timer is in expired state, activate it " << DataRate (m_tcb->m_currentPacingRate).CalculateBytesTxTime (sz));
+                  m_pacingTimer.Schedule (DataRate (m_tcb->m_currentPacingRate).CalculateBytesTxTime (sz));
                   break;
                 }
             }
@@ -3426,7 +3471,8 @@ TcpSocketBase::EstimateRtt (const TcpHeader& tcpHeader)
       RttHistory& h = m_history.front ();
       if (!h.retx && ackSeq >= (h.seq + SequenceNumber32 (h.count)))
         { // Ok to use this sample
-          if (m_timestampEnabled && tcpHeader.HasOption (TcpOption::TS))
+          if (m_timestampEnabled && tcpHeader.HasOption (TcpOption::TS) 
+              && !m_congestionControl->IsChirping (m_tcb)) // 1ms granularity provided by TCP TS is not enough
             {
               Ptr<const TcpOptionTS> ts;
               ts = DynamicCast<const TcpOptionTS> (tcpHeader.GetOption (TcpOption::TS));
@@ -3453,10 +3499,12 @@ TcpSocketBase::EstimateRtt (const TcpHeader& tcpHeader)
   if (!m.IsZero ())
     {
       m_rtt->Measurement (m);                // Log the measurement
+      m_tcb->m_lastRttMeasurment = m;        // Need immediate RTT in Paced Chirping
       // RFC 6298, clause 2.4
       m_rto = Max (m_rtt->GetEstimate () + Max (m_clockGranularity, m_rtt->GetVariation () * 4), m_minRto);
       m_tcb->m_lastRtt = m_rtt->GetEstimate ();
-      m_tcb->m_minRtt = std::min (m_tcb->m_lastRtt.Get (), m_tcb->m_minRtt);
+      //m_tcb->m_minRtt = std::min (m_tcb->m_lastRtt.Get (), m_tcb->m_minRtt);
+      m_tcb->m_minRtt = std::min (m, m_tcb->m_minRtt);  // For Paced Chirping. Better aligned with Linux?
       NS_LOG_INFO (this << m_tcb->m_lastRtt << m_tcb->m_minRtt);
     }
 }
@@ -3632,6 +3680,7 @@ TcpSocketBase::ReTxTimeout ()
 
   SendPendingData (m_connected);
 
+  /* This might give Paced Chirping issues. Comment out should help if this happens. */
   NS_ASSERT_MSG (BytesInFlight () <= m_tcb->m_segmentSize,
                  "In flight (" << BytesInFlight () <<
                  ") there is more than one segment (" << m_tcb->m_segmentSize << ")");
@@ -3967,6 +4016,41 @@ TcpSocketBase::GetAllowBroadcast (void) const
   return false;
 }
 
+Time
+TcpSocketBase::GetNextPacingTime (SequenceNumber32 seq) const
+{
+  NS_ASSERT (m_tcb->m_chirp != nullptr);
+  Ptr<Chirp> c = m_tcb->m_chirp;
+  uint64_t gap = c->initialGapNs;
+
+  if (c->gapStepNs > c->initialGapNs)
+    {
+      c->initialGapNs = 0;
+    }
+  else
+    {
+      c->initialGapNs -= c->gapStepNs;
+    }
+
+  c->timestamps.push_back (Simulator::Now ());
+  /* todo: check if seq is the same as nextTxSequence*/
+  c->seqNumbers.push_back (m_tcb->m_nextTxSequence);
+  c->cntOut++;
+
+  if (c->cntOut == c->N) 
+    {
+      /* Chirp is complete, apply guard interval */
+      gap = c->guardIntervalNs;
+      m_tcb->m_chirp = nullptr; /* Module should have a copy */
+      c->endSeq = seq;
+    }
+  if (c->cntOut == 1) 
+    {
+      c->startSeq = seq;
+    }
+  return Time(gap);
+}
+
 void
 TcpSocketBase::AddOptions (TcpHeader& header)
 {
@@ -4236,6 +4320,12 @@ TcpSocketBase::SetRetxThresh (uint32_t retxThresh)
 }
 
 void
+TcpSocketBase::UpdateCurrentPacingRate (DataRate oldValue, DataRate newValue)
+{
+  m_currentPacingRateTrace (oldValue, newValue);
+}
+
+void
 TcpSocketBase::UpdateCwnd (uint32_t oldValue, uint32_t newValue)
 {
   m_cWndTrace (oldValue, newValue);
@@ -4331,6 +4421,42 @@ TcpSocketBase::NotifyPacingPerformed (void)
   NS_LOG_FUNCTION (this);
   NS_LOG_INFO ("Performing Pacing");
   SendPendingData (m_connected);
+}
+
+bool
+TcpSocketBase::PacingEnabled (void) const
+{
+  if (!m_tcb->m_pacing)
+    {
+      return false;
+    }
+  else
+    {
+      if (m_tcb->m_paceInitialWindow)
+        {
+          return true;
+        }
+      SequenceNumber32 highTxMark = m_tcb->m_highTxMark; // cast traced value
+      if (highTxMark.GetValue () > (GetInitialCwnd () * m_tcb->m_segmentSize))
+        {
+          return true;
+        }
+    }
+  return false;
+}
+
+void
+TcpSocketBase::SetPacingStatus (bool pacing)
+{
+  NS_LOG_FUNCTION (this << pacing);
+  m_tcb->m_pacing = pacing;
+}
+
+void
+TcpSocketBase::SetPaceInitialWindow (bool paceWindow)
+{
+  NS_LOG_FUNCTION (this << paceWindow);
+  m_tcb->m_paceInitialWindow = paceWindow;
 }
 
 void

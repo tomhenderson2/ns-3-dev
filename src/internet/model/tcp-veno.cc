@@ -230,6 +230,10 @@ TcpVeno::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
   // Reset cntRtt & minRtt every RTT
   m_cntRtt = 0;
   m_minRtt = Time::Max ();
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 std::string

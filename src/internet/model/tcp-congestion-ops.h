@@ -21,6 +21,7 @@
 
 #include "tcp-rate-ops.h"
 #include "tcp-socket-state.h"
+#include "ns3/tcp-chirp.h"
 
 namespace ns3 {
 
@@ -80,6 +81,16 @@ public:
    * \param tcb internal congestion state
    */
   virtual void Init (Ptr<TcpSocketState> tcb)
+    {
+      NS_UNUSED (tcb);
+    }
+
+  /**
+   * \brief Update pacing rate
+   *
+   * \param tcb internal congestion state
+   */
+  virtual void UpdatePacingRate (Ptr<TcpSocketState> tcb)
     {
       NS_UNUSED (tcb);
     }
@@ -209,6 +220,28 @@ public:
    * \return a pointer of the copied object
    */
   virtual Ptr<TcpCongestionOps> Fork () = 0;
+
+  /**
+   * \brief Generate a chirp description
+   *
+   * \return a pointer to a chirp description
+   */
+  virtual Ptr<Chirp> NewChirp (Ptr<TcpSocketState> tcb)
+    {
+      NS_UNUSED (tcb);
+      return nullptr;
+    }
+
+  /**
+   * \brief Indicate if module is chirping.
+   *
+   * \return boolean. If module is chirping return true, otherwise return false.
+   */
+  virtual bool IsChirping (Ptr<TcpSocketState> tcb)
+    {
+      NS_UNUSED (tcb);
+      return false;
+    }
 };
 
 /**
@@ -244,6 +277,7 @@ public:
   virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
                                 uint32_t bytesInFlight);
   virtual void ReduceCwnd (Ptr<TcpSocketState> tcb);
+  virtual void UpdatePacingRate (Ptr<TcpSocketState> tcb);
   virtual Ptr<TcpCongestionOps> Fork ();
 
 protected:

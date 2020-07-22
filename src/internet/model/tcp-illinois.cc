@@ -212,6 +212,10 @@ TcpIllinois::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
                        " ssthresh " << tcb->m_ssThresh);
         }
     }
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 void
