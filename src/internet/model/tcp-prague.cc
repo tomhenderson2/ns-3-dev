@@ -854,16 +854,33 @@ TcpPrague::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
 
   if (tcb->m_cWnd < tcb->m_ssThresh)
     {
-      TcpNewReno::SlowStart (tcb, segmentsAcked);
-      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd <<
-                   " ssthresh " << tcb->m_ssThresh);
+      if (segmentsAcked >= 1)
+        {
+          if (m_linuxCwnd)
+            {
+              tcb->m_cWnd += segmentsAcked;
+            }
+          else
+            {
+              tcb->m_cWnd += tcb->m_segmentSize;
+            }  
+          NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd << " ssthresh " << tcb->m_ssThresh);
+        }
     }
 
   if (tcb->m_cWnd >= tcb->m_ssThresh)
     {
       if (segmentsAcked > 0)
-        {
-          double adder = static_cast<double> (tcb->m_segmentSize * tcb->m_segmentSize) / tcb->m_cWnd.Get ();
+        { 
+          double adder;
+          if (m_linuxCwnd)
+            {
+              adder = static_cast<double> (segmentsAcked * segmentsAcked) / tcb->m_cWnd.Get ();
+            }
+          else
+            {
+              adder = static_cast<double> (tcb->m_segmentSize * tcb->m_segmentSize) / tcb->m_cWnd.Get ();
+            }
           adder *= m_aiAckIncrease;
           adder = std::max (1.0, adder);
           tcb->m_cWnd += static_cast<uint32_t> (adder);

@@ -324,6 +324,8 @@ private:
   Time m_alphaStamp {};       //!< EWMA update timestamp
   double_t m_aiAckIncrease;    // AI increase per non-CE ACKed MSS
 
+  bool m_linuxCwnd {true};  // If set to true, cWnd updates during SS and CA are done similar to Linux, without a cap of MSS
+
 };
 
 } // namespace ns3
