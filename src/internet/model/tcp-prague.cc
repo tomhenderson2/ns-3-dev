@@ -184,7 +184,7 @@ TcpPrague::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Tim
         {
           bytesEcn = 0.0;
         }
-      if (!ShouldUpdateEwma (tcb))
+      if (!ShouldUpdateEwma (tcb) && m_round > 0)
       {
         return;
       }  
@@ -192,21 +192,17 @@ TcpPrague::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Tim
 
       AiAckIncrease (tcb);
       Reset (tcb);
+      m_alphaStamp = Simulator::Now ();
+      // call prague_new_round
+	  if (!(tcb->m_cWnd < tcb->m_ssThresh))
+	    {
+	      m_round++;
+	    }
     }
 
   if (IsChirping (tcb))
     {
       PacedChirping (tcb, segmentsAcked, rtt);
-    }
-
-  // call prague_new_round
-  if (!(tcb->m_cWnd < tcb->m_ssThresh))
-    {
-      m_round++;
-      if (!m_round)
-        {
-          m_round = m_rttTransitionDelay;
-        }
     }
 }
 
@@ -795,26 +791,26 @@ TcpPrague::IsRttIndependent (Ptr<TcpSocketState> tcb)
   return false;
 }
 
-uint32_t
+double_t
 TcpPrague::GetTargetRtt (Ptr<TcpSocketState> tcb)
 {
   // equivalent to prague_target_rtt
   /* Referred from TcpOptionTS::NowToTsValue */
-  uint64_t target = (uint64_t) m_rttTarget.GetMilliSeconds ();
+  double_t target = m_rttTarget.GetSeconds ();
   if (m_rttScalingMode != RttScalingMode_t::RTT_CONTROL_ADDITIVE)
     {
-      return (target & 0xFFFFFFFF);
+      return target;
     }
   Time lastRtt = tcb->m_lastRtt;
-  target += (uint64_t) lastRtt.GetMilliSeconds ();
-  return (target & 0xFFFFFFFF);
+  target += lastRtt.GetSeconds ();
+  return target;
 }
 
 bool
 TcpPrague::ShouldUpdateEwma (Ptr<TcpSocketState> tcb)
 {
   // equivalent to prague_should_update_ewma
-  bool e2eRttElapsed = !(tcb->m_nextTxSequence < m_nextSeqRound);
+  bool e2eRttElapsed = !(tcb->m_nextTxSequence < m_nextSeq);
 
   if (!e2eRttElapsed)
     {
@@ -825,7 +821,9 @@ TcpPrague::ShouldUpdateEwma (Ptr<TcpSocketState> tcb)
       return true;
     }
   // bool targetRttElapsed = (GetTargetRtt (tcb) <= std::max(1u /*tcp_mstamp*/ - m_alphaStamp, 0u)); // TODO: find ns-3 equivalent of tcp_mstamp
-  return !IsRttIndependent (tcb) /* || targetRttElapsed */;
+  // Current attempt is to use Simulator time
+  bool targetRttElapsed = (GetTargetRtt (tcb) <= std::max(Simulator::Now ().GetSeconds () - m_alphaStamp.GetSeconds (), 0.0)); 
+  return !IsRttIndependent (tcb) || targetRttElapsed;
 }
 
 void
@@ -844,8 +842,8 @@ TcpPrague::AiAckIncrease (Ptr<TcpSocketState> tcb)
   if (m_rttScalingMode == RttScalingMode_t::RTT_CONTROL_RATE || m_rttScalingMode == RttScalingMode_t::RTT_CONTROL_ADDITIVE)
     {
       // call prague_rate_scaled_ai_ack_increase
-      uint32_t target = GetTargetRtt (tcb);
-      if (lastRtt.GetSeconds() > target)
+      double_t target = GetTargetRtt (tcb);
+      if (lastRtt.GetSeconds () > target)
         {
           m_aiAckIncrease = 1;
           return;
@@ -855,7 +853,7 @@ TcpPrague::AiAckIncrease (Ptr<TcpSocketState> tcb)
   else
     {
       // call prague_scalable_ai_ack_increase
-      double_t R0 = Seconds (0.016).GetSeconds (), R1 = MilliSeconds (0.0015).GetSeconds ();
+      double_t R0 = Seconds (0.016).GetSeconds (), R1 = MilliSeconds (0.0015).GetSeconds (); // 16ms and 1.5ms
       double_t increase = R0 / 8 + std::min (std::max (lastRtt.GetSeconds () - R1, 0.0), R0);
       increase = increase * lastRtt.GetSeconds () / R0 * R0;
       m_aiAckIncrease = increase;
@@ -880,6 +878,7 @@ TcpPrague::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
         {
           double adder = static_cast<double> (tcb->m_segmentSize * tcb->m_segmentSize) / tcb->m_cWnd.Get ();
           adder *= m_aiAckIncrease;
+          std::cout << "Value of m_aiAckIncrease " << m_aiAckIncrease << "\n";
           adder = std::max (1.0, adder);
           tcb->m_cWnd += static_cast<uint32_t> (adder);
           NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd <<

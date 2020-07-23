@@ -600,6 +600,14 @@ protected:
   void SetUseEcn (SocketWho who, TcpSocketState::UseEcn_t useEcn);
 
   /**
+   * \brief Forcefully set the delayed ACK timeout
+   *
+   * \param who socket to force
+   * \param time time to delay an ACK
+   */
+  void SetDelAckTimeout (SocketWho who, Time time);
+
+  /**
    * \brief Enable or disable pacing in the TCP socket
    * 
    * \param who socket

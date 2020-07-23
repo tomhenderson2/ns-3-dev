@@ -951,6 +951,7 @@ TcpGeneralTest::SetInitialCwnd (SocketWho who, uint32_t initialCwnd)
       NS_FATAL_ERROR ("Not defined");
     }
 }
+
 void
 TcpGeneralTest::SetUseEcn (SocketWho who, TcpSocketState::UseEcn_t useEcn)
 {
@@ -961,6 +962,23 @@ TcpGeneralTest::SetUseEcn (SocketWho who, TcpSocketState::UseEcn_t useEcn)
    else if (who == RECEIVER)
     {
       m_receiverSocket->SetUseEcn (useEcn);
+    }
+  else
+    {
+      NS_FATAL_ERROR ("Not defined");
+    }
+}
+
+void
+TcpGeneralTest::SetDelAckTimeout (SocketWho who, Time time)
+{
+  if (who == SENDER)
+    {
+      m_senderSocket->SetDelAckTimeout (time);
+    }
+   else if (who == RECEIVER)
+    {
+      m_receiverSocket->SetDelAckTimeout (time);
     }
   else
     {

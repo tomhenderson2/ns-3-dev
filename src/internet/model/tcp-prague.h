@@ -264,7 +264,7 @@ private:
    * 
    * \param tcb internal congestion state
    */
-  uint32_t GetTargetRtt (Ptr<TcpSocketState> tcb);
+  double_t GetTargetRtt (Ptr<TcpSocketState> tcb);
 
   /**
    * \brief Update the cWnd increase factor per ACK during AI
@@ -336,11 +336,10 @@ private:
 
   /* Related to RTT Independence */
   uint32_t m_round = 0;                 //!< Round count since last slow start exit
-  RttScalingMode_t m_rttScalingMode {RTT_CONTROL_NONE};  //!< RTT independence scaling mode
+  RttScalingMode_t m_rttScalingMode {RTT_CONTROL_RATE};  //!< RTT independence scaling mode
   Time m_rttTarget {MilliSeconds (15)};                //!< RTT scaling target
-  uint32_t m_rttTransitionDelay {100};  //!< Amount of post-SS rounds to transition to be RTT independent
-  uint32_t m_alphaStamp;       //!< EWMA update timestamp
-  SequenceNumber32 m_nextSeqRound;    //!< Next sequence we send at start of a round
+  uint32_t m_rttTransitionDelay {0 /*100 */};  //!< Amount of post-SS rounds to transition to be RTT independent
+  Time m_alphaStamp {};       //!< EWMA update timestamp
   double_t m_aiAckIncrease;    // AI increase per non-CE ACKed MSS
 
 };
