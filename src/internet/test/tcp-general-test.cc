@@ -1020,6 +1020,7 @@ TcpGeneralTest::SetPaceInitialWindow (SocketWho who, bool paceWindow)
     }
 }
 
+void
 TcpGeneralTest::SetEcnMode (SocketWho who, TcpSocketState::EcnMode_t ecnMode)
 {
   if (who == SENDER)
