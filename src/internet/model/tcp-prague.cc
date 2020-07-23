@@ -865,7 +865,6 @@ TcpPrague::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
         {
           double adder = static_cast<double> (tcb->m_segmentSize * tcb->m_segmentSize) / tcb->m_cWnd.Get ();
           adder *= m_aiAckIncrease;
-          std::cout << "Value of m_aiAckIncrease " << m_aiAckIncrease << "\n";
           adder = std::max (1.0, adder);
           tcb->m_cWnd += static_cast<uint32_t> (adder);
           NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd <<
