@@ -96,24 +96,6 @@ public:
    */
   virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
                           const Time &rtt);
-
-  /**
-   * \brief Returns true when Congestion Control Algorithm implements CongControl
-   *
-   * \return true if CC implements CongControl function
-   */
-  virtual bool HasCongControl () const;
-
-  /**
-   * \brief Called when packets are delivered to update cwnd and pacing rate
-   *
-   * \param tcb internal congestion state
-   * \param rc Rate information for the connection
-   * \param rs Rate sample (over a period of time) information
-   */
-  virtual void CongControl (Ptr<TcpSocketState> tcb,
-                            const TcpRateOps::TcpRateConnection &rc,
-                            const TcpRateOps::TcpRateSample &rs);
                           
   /**
    * \brief Trigger events/calculations on occurrence of congestion window event

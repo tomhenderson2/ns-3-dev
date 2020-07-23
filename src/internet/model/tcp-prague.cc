@@ -140,23 +140,10 @@ TcpPrague::ReduceCwnd (Ptr<TcpSocketState> tcb)
 
   uint32_t val = (int)((1 - m_alpha / 2.0) * tcb->m_cWnd);
   tcb->m_cWnd = std::max (val, 2 * tcb->m_segmentSize);
-  if (tcb->m_pacing && !HasCongControl ())
+  if (tcb->m_pacing)
     {
       UpdatePacingRate (tcb);
     }
-}
-
-bool
-TcpPrague::HasCongControl () const
-{
-  NS_LOG_FUNCTION (this);
-  return true;  
-}
-
-void TcpPrague::CongControl (Ptr<TcpSocketState> tcb, const TcpRateOps::TcpRateConnection &rc, const TcpRateOps::TcpRateSample &rs)
-{
-  NS_LOG_FUNCTION (this << tcb << rc << rs);
-  UpdatePacingRate (tcb);
 }
 
 void
@@ -887,6 +874,10 @@ TcpPrague::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
     }
 
   AiAckIncrease (tcb);
+  if (tcb->m_pacing)
+    {
+      UpdatePacingRate (tcb);
+    }
 }
 
 } // namespace ns3
