@@ -58,6 +58,11 @@ TypeId TcpPrague::GetTypeId (void)
                    BooleanValue (false),
                    MakeBooleanAccessor (&TcpPrague::m_useEct0),
                    MakeBooleanChecker ())
+    .AddAttribute ("EnablePacedChirping",
+                   "Parameter for enabling Paced Chirping",
+                   BooleanValue (false),
+                   MakeBooleanAccessor (&TcpPrague::SetPraguePacedChirping),
+                   MakeBooleanChecker ())
     .AddAttribute ("RttTarget",
                    "Target RTT to achieve",
                    TimeValue (MilliSeconds (15)),
