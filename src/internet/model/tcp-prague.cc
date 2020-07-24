@@ -58,11 +58,23 @@ TypeId TcpPrague::GetTypeId (void)
                    BooleanValue (false),
                    MakeBooleanAccessor (&TcpPrague::m_useEct0),
                    MakeBooleanChecker ())
-    .AddAttribute ("EnablePacedChirping",
-                   "Parameter for enabling Paced Chirping",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&TcpPrague::SetPraguePacedChirping),
-                   MakeBooleanChecker ())
+    .AddAttribute ("RttTarget",
+                   "Target RTT to achieve",
+                   TimeValue (MilliSeconds (15)),
+                   MakeTimeAccessor (&TcpPrague::SetTargetRtt),
+                   MakeTimeChecker ())
+    .AddAttribute ("RttTransitionDelay",
+                   "Number of rounds post Slow Start after which RTT independence is enabled",
+                   UintegerValue (100),
+                   MakeUintegerAccessor (&TcpPrague::m_rttTransitionDelay),
+                   MakeUintegerChecker<uint32_t> ())
+    .AddAttribute ("RttScalingMode", "RTT Independence Scaling Heuristic",
+                   EnumValue (TcpPrague::RTT_CONTROL_NONE),
+                   MakeEnumAccessor (&TcpPrague::SetRttScalingMode),
+                   MakeEnumChecker (TcpPrague::RTT_CONTROL_NONE, "None",
+                                    TcpPrague::RTT_CONTROL_RATE, "Rate",
+                                    TcpPrague::RTT_CONTROL_SCALABLE, "Scalable",
+                                    TcpPrague::RTT_CONTROL_ADDITIVE, "Additive"))
     .AddTraceSource ("PraguePacedChirpingCurrentChirp",
                      "Trace last fully received chirp.",
                      MakeTraceSourceAccessor (&TcpPrague::m_chirpTrace),
@@ -766,6 +778,24 @@ TcpPrague::PrintChirp (Ptr<Chirp> c)
   std::cerr << ss.str ();
 }
 
+void
+TcpPrague::SetTargetRtt (Time targetRtt)
+{
+  m_rttTarget = targetRtt;
+}
+
+void
+TcpPrague::SetRttTransitionDelay (uint32_t rounds)
+{
+  m_rttTransitionDelay = rounds;
+}
+
+void
+TcpPrague::SetRttScalingMode (TcpPrague::RttScalingMode_t scalingMode)
+{
+  m_rttScalingMode = scalingMode;
+}
+
 bool
 TcpPrague::IsRttIndependent (Ptr<TcpSocketState> tcb)
 {
@@ -778,18 +808,18 @@ TcpPrague::IsRttIndependent (Ptr<TcpSocketState> tcb)
   return false;
 }
 
-double_t
+Time
 TcpPrague::GetTargetRtt (Ptr<TcpSocketState> tcb)
 {
   // equivalent to prague_target_rtt
   /* Referred from TcpOptionTS::NowToTsValue */
-  double_t target = m_rttTarget.GetSeconds ();
+  Time target = m_rttTarget;
   if (m_rttScalingMode != RttScalingMode_t::RTT_CONTROL_ADDITIVE)
     {
       return target;
     }
   Time lastRtt = tcb->m_lastRtt;
-  target += lastRtt.GetSeconds ();
+  target += lastRtt;
   return target;
 }
 
@@ -809,7 +839,7 @@ TcpPrague::ShouldUpdateEwma (Ptr<TcpSocketState> tcb)
     }
   // bool targetRttElapsed = (GetTargetRtt (tcb) <= std::max(1u /*tcp_mstamp*/ - m_alphaStamp, 0u)); // TODO: find ns-3 equivalent of tcp_mstamp
   // Current attempt is to use Simulator time
-  bool targetRttElapsed = (GetTargetRtt (tcb) <= std::max(Simulator::Now ().GetSeconds () - m_alphaStamp.GetSeconds (), 0.0)); 
+  bool targetRttElapsed = (GetTargetRtt (tcb).GetSeconds () <= std::max(Simulator::Now ().GetSeconds () - m_alphaStamp.GetSeconds (), 0.0)); 
   return !IsRttIndependent (tcb) || targetRttElapsed;
 }
 
@@ -829,13 +859,13 @@ TcpPrague::AiAckIncrease (Ptr<TcpSocketState> tcb)
   if (m_rttScalingMode == RttScalingMode_t::RTT_CONTROL_RATE || m_rttScalingMode == RttScalingMode_t::RTT_CONTROL_ADDITIVE)
     {
       // call prague_rate_scaled_ai_ack_increase
-      double_t target = GetTargetRtt (tcb);
-      if (lastRtt.GetSeconds () > target)
+      Time target = GetTargetRtt (tcb);
+      if (lastRtt.GetSeconds () > target.GetSeconds ())
         {
           m_aiAckIncrease = 1;
           return;
         }
-      m_aiAckIncrease = 1.0 * lastRtt.GetSeconds () * lastRtt.GetSeconds () / (target * target);
+      m_aiAckIncrease = 1.0 * lastRtt.GetSeconds () * lastRtt.GetSeconds () / (target.GetSeconds () * target.GetSeconds ());
     }
   else
     {
