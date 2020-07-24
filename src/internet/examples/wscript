@@ -7,3 +7,11 @@ def build(bld):
     obj = bld.create_ns3_program('main-simple',
                                  ['network', 'internet', 'applications'])
     obj.source = 'main-simple.cc'
+
+    obj = bld.create_ns3_program('ecnpp-example',
+                                  ['point-to-point', 'internet', 'applications', 'flow-monitor', 'traffic-control'])
+    obj.source = 'tcp-ecnpp-example.cc'
+
+    obj = bld.create_ns3_program('accecn-example',
+                                      ['point-to-point', 'internet', 'applications', 'flow-monitor', 'traffic-control'])
+    obj.source = 'tcp-accecn-example.cc'

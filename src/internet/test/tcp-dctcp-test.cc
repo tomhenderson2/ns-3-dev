@@ -103,7 +103,7 @@ TcpDctcpCodePointsTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socke
         {
           if (m_senderSent == 1)
             {
-              NS_TEST_ASSERT_MSG_EQ (foundTag, false, "IP TOS should not have ECT1 for SYN packet for DCTCP traffic");
+              NS_TEST_ASSERT_MSG_EQ (unsigned (ipTosTag.GetTos ()), 0x0, "IP TOS should not have ECT1 for SYN packet for DCTCP traffic");
             }
           if (m_senderSent == 3)
             {
@@ -134,11 +134,11 @@ TcpDctcpCodePointsTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socke
         {
           if (m_receiverSent == 1)
             {
-              NS_TEST_ASSERT_MSG_EQ (foundTag, false, "IP TOS should have neither ECT0 nor ECT1 for SYN+ACK packet for non-DCTCP traffic");
+              NS_TEST_ASSERT_MSG_EQ (unsigned (ipTosTag.GetTos ()), 0x0, "IP TOS should have neither ECT0 nor ECT1 for SYN+ACK packet for non-DCTCP traffic");
             }
           if (m_receiverSent == 2)
             {
-              NS_TEST_ASSERT_MSG_EQ (foundTag, false, "IP TOS should not have ECT1 for pure ACK packets for non-DCTCP traffic but ECN enabled traffic");
+              NS_TEST_ASSERT_MSG_EQ (unsigned (ipTosTag.GetTos ()), 0x0, "IP TOS should not have ECT1 for pure ACK packets for non-DCTCP traffic but ECN enabled traffic");
             }
         }
     }

@@ -33,7 +33,7 @@ namespace ns3 {
  * \ingroup congestionOps
  *
  * \brief An implementation of PRAGUE. This model currently implements all features of
- * ns3::TcpDctcp, along with Paced Chirping.
+ * ns3::TcpDctcp, along with Paced Chirping and RTT Independence.
  */
 
 class TcpPrague : public TcpNewReno
@@ -96,24 +96,6 @@ public:
    */
   virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
                           const Time &rtt);
-
-  /**
-   * \brief Returns true when Congestion Control Algorithm implements CongControl
-   *
-   * \return true if CC implements CongControl function
-   */
-  virtual bool HasCongControl () const;
-
-  /**
-   * \brief Called when packets are delivered to update cwnd and pacing rate
-   *
-   * \param tcb internal congestion state
-   * \param rc Rate information for the connection
-   * \param rs Rate sample (over a period of time) information
-   */
-  virtual void CongControl (Ptr<TcpSocketState> tcb,
-                            const TcpRateOps::TcpRateConnection &rc,
-                            const TcpRateOps::TcpRateSample &rs);
                           
   /**
    * \brief Trigger events/calculations on occurrence of congestion window event
@@ -143,6 +125,61 @@ public:
     Inactive,
     Active
   } PcState_t;
+
+  void AiAckIncrease (Ptr<TcpSocketState> tcb);
+
+  /**
+   * \brief Congestion avoidance algorithm implementation
+   *
+   * Mimic the function \pname{cong_avoid} in Linux. New segments have been ACKed,
+   * and the congestion control duty is to update the window.
+   *
+   * The function is allowed to change directly cWnd and/or ssThresh.
+   *
+   * \param tcb internal congestion state
+   * \param segmentsAcked count of segments acked
+   */
+  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+
+  /**
+   * \brief Return target RTT, equivalent to prague_target_rtt in Linux
+   * 
+   * \param tcb internal congestion state
+   * \return The target RTT
+   */
+  Time GetTargetRtt (Ptr<TcpSocketState> tcb);
+
+  /**
+   * \brief Sets the target RTT
+   *
+   * \param rttTarget The target RTT
+   */
+  void SetTargetRtt (Time targetRtt);
+
+  /**
+   * \brief Sets the number of post-SS rounds after which RTT independence is enabled
+   *
+   * \param rounds The RTT independence transition round delay 
+   */
+  void SetRttTransitionDelay (uint32_t rounds);
+
+  /**
+   * \brief Decide RTT scaling heuristics mode
+   */
+  typedef enum
+  {
+    RTT_CONTROL_NONE,      //!< No RTT Independence
+    RTT_CONTROL_RATE,      //!< Flows with e2e RTT < target try to achieve same throughput
+    RTT_CONTROL_SCALABLE,  //!< At low RTT, trade throughput balance for same marks/RTT
+    RTT_CONTROL_ADDITIVE   //!< Behave as a flow operating with extra target RTT
+  } RttScalingMode_t;
+
+  /**
+   * \brief Sets the RTT independence scaling heuristic
+   *
+   * \param scalingMode The RTT independence scaling mode 
+   */
+  void SetRttScalingMode (RttScalingMode_t scalingMode);
 
 private:
   /**
@@ -260,44 +297,10 @@ private:
   bool ShouldUpdateEwma (Ptr<TcpSocketState> tcb);
 
   /**
-   * \brief Return target RTT, equivalent to prague_target_rtt in Linux
-   * 
-   * \param tcb internal congestion state
-   */
-  uint32_t GetTargetRtt (Ptr<TcpSocketState> tcb);
-
-  /**
    * \brief Update the cWnd increase factor per ACK during AI
    * 
    * \param tcb internal congestion state
    */
-  void AiAckIncrease (Ptr<TcpSocketState> tcb);
-
-  /**
-   * \brief Congestion avoidance algorithm implementation
-   *
-   * Mimic the function \pname{cong_avoid} in Linux. New segments have been ACKed,
-   * and the congestion control duty is to update the window.
-   *
-   * The function is allowed to change directly cWnd and/or ssThresh.
-   *
-   * \param tcb internal congestion state
-   * \param segmentsAcked count of segments acked
-   */
-  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
-
-  /**
-   * \brief Decide RTT scaling heuristics mode
-   */
-  typedef enum
-  {
-    RTT_CONTROL_NONE,      //!< No RTT Independence
-    RTT_CONTROL_RATE,      //!< Flows with e2e RTT < target try to achieve same throughput
-    RTT_CONTROL_SCALABLE,  //!< At low RTT, trade throughput balance for same marks/RTT
-    RTT_CONTROL_ADDITIVE   //!< Behave as a flow operating with extra target RTT
-  } RttScalingMode_t;
-
-
 
   uint32_t m_ackedBytesEcn;             //!< Number of acked bytes which are marked
   uint32_t m_ackedBytesTotal;           //!< Total number of acked bytes
@@ -337,11 +340,12 @@ private:
   /* Related to RTT Independence */
   uint32_t m_round = 0;                 //!< Round count since last slow start exit
   RttScalingMode_t m_rttScalingMode {RTT_CONTROL_NONE};  //!< RTT independence scaling mode
-  Time m_rttTarget {MilliSeconds (15)};                //!< RTT scaling target
-  uint32_t m_rttTransitionDelay {100};  //!< Amount of post-SS rounds to transition to be RTT independent
-  uint32_t m_alphaStamp;       //!< EWMA update timestamp
-  SequenceNumber32 m_nextSeqRound;    //!< Next sequence we send at start of a round
+  Time m_rttTarget;                //!< RTT scaling target
+  uint32_t m_rttTransitionDelay;  //!< Amount of post-SS rounds to transition to be RTT independent
+  Time m_alphaStamp;       //!< EWMA update timestamp
   double_t m_aiAckIncrease;    // AI increase per non-CE ACKed MSS
+
+  bool m_linuxCwnd {false};  // If set to true, cWnd updates during SS and CA are done similar to Linux, without a cap of MSS
 
 };
 
