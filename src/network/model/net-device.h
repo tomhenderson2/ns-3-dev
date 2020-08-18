@@ -149,9 +149,10 @@ public:
   /**
    * \return true if link is up; false otherwise
    */
+  /* TODO: NS_DEPRECATED */
   virtual bool IsLinkUp (void) const = 0;
   /**
-   * TracedCallback signature for link changed event.
+   * TracedCallback signature for link changed event. (TO BE DEPRECATED)
    */
   typedef void (* LinkChangeTracedCallback) (void);
   /**
@@ -162,6 +163,7 @@ public:
    * by the IP/ARP layer to flush the ARP cache and by IPv6 stack
    * to flush NDISC cache whenever the link goes up.
    */
+  /* TODO: NS_DEPRECATED */
   virtual void AddLinkChangeCallback (Callback<void> callback) = 0;
   /**
    * \return true if this interface supports a broadcast address,
