@@ -95,6 +95,12 @@ public:
    */
   virtual uint32_t Hash (uint32_t perturbation) const;
 
+  /**
+   * \brief Determines if the packet is of L4S traffic by checking it's ECN_ECT1 bit 
+   * \Returns true if the packet is of L4S traffic, false otherwise
+   */
+  virtual bool IsL4S (void);
+
 private:
   /**
    * \brief Default constructor
