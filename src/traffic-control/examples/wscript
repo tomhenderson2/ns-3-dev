@@ -30,5 +30,5 @@ def build(bld):
     obj = bld.create_ns3_program('pi-square-example', ['point-to-point', 'internet', 'applications', 'flow-monitor', 'traffic-control'])
     obj.source = 'pi-square-example.cc'
 
-    obj = bld.create_ns3_program('dual-q-coupled-pi-square-example', ['point-to-point', 'internet', 'applications', 'flow-monitor', 'traffic-control'])
-    obj.source = 'dual-q-coupled-pi-square-example.cc'
+    obj = bld.create_ns3_program('dualq-coupled-pi2-example', ['point-to-point', 'internet', 'applications', 'flow-monitor', 'traffic-control'])
+    obj.source = 'dualq-coupled-pi2-example.cc'
