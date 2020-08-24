@@ -71,7 +71,7 @@ std::stringstream filePlotQueueDiscAvg;
 void
 CheckQueueDiscSize (Ptr<QueueDisc> queue)
 {
-  uint32_t qSize = StaticCast<DualQCoupledPiSquareQueueDisc> (queue)->GetQueueSize ();
+  uint32_t qSize = StaticCast<DualQCoupledPi2QueueDisc> (queue)->GetQueueSize ();
 
   avgQueueDiscSize += qSize;
   checkTimes++;
@@ -200,7 +200,7 @@ main (int argc, char *argv[])
 
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (1000));
   Config::SetDefault ("ns3::TcpSocket::DelAckCount", UintegerValue (1));
-  Config::SetDefault ("ns3::TcpSocketBase::UseEcn", BooleanValue (true));
+  Config::SetDefault ("ns3::TcpSocketBase::EcnMode", StringValue ("ClassicEcn"));
   GlobalValue::Bind ("ChecksumEnabled", BooleanValue (false));
 
   uint32_t meanPktSize = 1000;
@@ -217,11 +217,11 @@ main (int argc, char *argv[])
 
   TrafficControlHelper tchPfifo;
   uint16_t handle = tchPfifo.SetRootQueueDisc ("ns3::PfifoFastQueueDisc");
-  tchPfifo.AddInternalQueues (handle, 3, "ns3::DropTailQueue", "MaxPackets", UintegerValue (1000));
+  tchPfifo.AddInternalQueues (handle, 3, "ns3::DropTailQueue", "MaxSize", StringValue ("1000p"));
 
   TrafficControlHelper tchDualQCoupledPiSquare;
   handle = tchDualQCoupledPiSquare.SetRootQueueDisc ("ns3::DualQCoupledPiSquareQueueDisc");
-  tchDualQCoupledPiSquare.AddInternalQueues (handle, 2, "ns3::DropTailQueue", "MaxPackets", UintegerValue (1000));
+  tchDualQCoupledPiSquare.AddInternalQueues (handle, 2, "ns3::DropTailQueue", "MaxSize", StringValue ("1000p"));
 
   NS_LOG_INFO ("Create channels");
   PointToPointHelper p2p;

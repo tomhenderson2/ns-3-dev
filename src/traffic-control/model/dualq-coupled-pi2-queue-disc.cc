@@ -1,6 +1,7 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
  * Copyright (c) 2017 NITK Surathkal
+ * Copyright (c) 2019 Tom Henderson (update to IETF draft -10)
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -19,8 +20,11 @@
  *
  */
 
-#include "math.h"
+#include <cmath>
+#include <cstddef>
 #include "ns3/log.h"
+#include "ns3/fatal-error.h"
+#include "ns3/assert.h"
 #include "ns3/enum.h"
 #include "ns3/uinteger.h"
 #include "ns3/double.h"
@@ -28,238 +32,136 @@
 #include "ns3/abort.h"
 #include "ns3/object-factory.h"
 #include "ns3/string.h"
-#include "dual-q-coupled-pi-square-queue-disc.h"
 #include "ns3/drop-tail-queue.h"
-#define min (a,b)((a) < (b) ? (a) : (b))
+#include "ns3/net-device-queue-interface.h"
+#include "dualq-coupled-pi2-queue-disc.h"
 
 namespace ns3 {
 
-NS_LOG_COMPONENT_DEFINE ("DualQCoupledPiSquareQueueDisc");
+NS_LOG_COMPONENT_DEFINE ("DualQCoupledPi2QueueDisc");
 
-class DualQCoupledPiSquareTimestampTag : public Tag
+NS_OBJECT_ENSURE_REGISTERED (DualQCoupledPi2QueueDisc);
+
+const std::size_t CLASSIC = 0;
+const std::size_t L4S = 1;
+
+TypeId DualQCoupledPi2QueueDisc::GetTypeId (void)
 {
-public:
-  DualQCoupledPiSquareTimestampTag ();
-  /**
-   * \brief Get the type ID.
-   * \return the object TypeId
-   */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
-
-  /**
-   * \brief Gets the Tag creation time
-   *
-   * \return the time object stored in the tag
-   */
-  Time GetTxTime (void) const;
-
-private:
-  uint64_t m_creationTime; //!< Tag creation time
-};
-
-DualQCoupledPiSquareTimestampTag::DualQCoupledPiSquareTimestampTag ()
-  : m_creationTime (Simulator::Now ().GetTimeStep ())
-{
-}
-
-TypeId
-DualQCoupledPiSquareTimestampTag::GetTypeId (void)
-{
-  static TypeId tid = TypeId ("ns3::DualQCoupledPiSquareTimestampTag")
-    .SetParent<Tag> ()
-    .AddConstructor<DualQCoupledPiSquareTimestampTag> ()
-    .AddAttribute ("CreationTime",
-                   "The time at which the timestamp was created",
-                   StringValue ("0.0s"),
-                   MakeTimeAccessor (&DualQCoupledPiSquareTimestampTag::GetTxTime),
-                   MakeTimeChecker ())
-  ;
-  return tid;
-}
-
-TypeId
-DualQCoupledPiSquareTimestampTag::GetInstanceTypeId (void) const
-{
-  return GetTypeId ();
-}
-
-uint32_t
-DualQCoupledPiSquareTimestampTag::GetSerializedSize (void) const
-{
-  return sizeof (uint64_t);
-}
-
-void
-DualQCoupledPiSquareTimestampTag::Serialize (TagBuffer i) const
-{
-  i.WriteU64 (m_creationTime);
-}
-
-void
-DualQCoupledPiSquareTimestampTag::Deserialize (TagBuffer i)
-{
-  m_creationTime = i.ReadU64 ();
-}
-
-void
-DualQCoupledPiSquareTimestampTag::Print (std::ostream &os) const
-{
-  os << "CreationTime=" << m_creationTime;
-}
-
-Time
-DualQCoupledPiSquareTimestampTag::GetTxTime (void) const
-{
-  return TimeStep (m_creationTime);
-}
-
-NS_OBJECT_ENSURE_REGISTERED (DualQCoupledPiSquareQueueDisc);
-
-TypeId DualQCoupledPiSquareQueueDisc::GetTypeId (void)
-{
-  static TypeId tid = TypeId ("ns3::DualQCoupledPiSquareQueueDisc")
+  static TypeId tid = TypeId ("ns3::DualQCoupledPi2QueueDisc")
     .SetParent<QueueDisc> ()
     .SetGroupName ("TrafficControl")
-    .AddConstructor<DualQCoupledPiSquareQueueDisc> ()
-    .AddAttribute ("Mode",
-                   "Determines unit for QueueLimit",
-                   EnumValue (QUEUE_DISC_MODE_PACKETS),
-                   MakeEnumAccessor (&DualQCoupledPiSquareQueueDisc::SetMode),
-                   MakeEnumChecker (QUEUE_DISC_MODE_BYTES, "QUEUE_DISC_MODE_BYTES",
-                                    QUEUE_DISC_MODE_PACKETS, "QUEUE_DISC_MODE_PACKETS"))
-    .AddAttribute ("MeanPktSize",
-                   "Average of packet size",
-                   UintegerValue (1000),
-                   MakeUintegerAccessor (&DualQCoupledPiSquareQueueDisc::m_meanPktSize),
+    .AddConstructor<DualQCoupledPi2QueueDisc> ()
+    .AddAttribute ("Mtu",
+                   "Device MTU (bytes); if zero, will be automatically configured",
+                   UintegerValue (0),
+                   MakeUintegerAccessor (&DualQCoupledPi2QueueDisc::m_mtu),
                    MakeUintegerChecker<uint32_t> ())
     .AddAttribute ("A",
-                   "Value of alpha",
-                   DoubleValue (10),
-                   MakeDoubleAccessor (&DualQCoupledPiSquareQueueDisc::m_alpha),
+                   "Value of alpha (Hz)",
+                   DoubleValue (0.15),
+                   MakeDoubleAccessor (&DualQCoupledPi2QueueDisc::m_alpha),
                    MakeDoubleChecker<double> ())
     .AddAttribute ("B",
-                   "Value of beta",
-                   DoubleValue (100),
-                   MakeDoubleAccessor (&DualQCoupledPiSquareQueueDisc::m_beta),
+                   "Value of beta (Hz)",
+                   DoubleValue (3),
+                   MakeDoubleAccessor (&DualQCoupledPi2QueueDisc::m_beta),
                    MakeDoubleChecker<double> ())
     .AddAttribute ("Tupdate",
                    "Time period to calculate drop probability",
-                   TimeValue (Seconds (0.016)),
-                   MakeTimeAccessor (&DualQCoupledPiSquareQueueDisc::m_tUpdate),
+                   TimeValue (Seconds (0.015)),
+                   MakeTimeAccessor (&DualQCoupledPi2QueueDisc::m_tUpdate),
                    MakeTimeChecker ())
-    .AddAttribute ("Supdate",
-                   "Start time of the update timer",
-                   TimeValue (Seconds (0.0)),
-                   MakeTimeAccessor (&DualQCoupledPiSquareQueueDisc::m_sUpdate),
+    .AddAttribute ("Tshift",
+                   "Time offset for TS-FIFO scheduler",
+                   TimeValue (MilliSeconds (50)),
+                   MakeTimeAccessor (&DualQCoupledPi2QueueDisc::m_tShift),
                    MakeTimeChecker ())
     .AddAttribute ("QueueLimit",
-                   "Queue limit in bytes/packets",
-                   UintegerValue (25),
-                   MakeUintegerAccessor (&DualQCoupledPiSquareQueueDisc::SetQueueLimit),
+                   "Queue limit in bytes",
+                   UintegerValue (1562500), // 250 ms at 50 Mbps
+                   MakeUintegerAccessor (&DualQCoupledPi2QueueDisc::m_queueLimit),
                    MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("ClassicQueueDelayReference",
-                   "Desired queue delay of Classic traffic",
-                   TimeValue (Seconds (0.015)),
-                   MakeTimeAccessor (&DualQCoupledPiSquareQueueDisc::m_classicQueueDelayRef),
+    .AddAttribute ("Target",
+                   "PI AQM Classic queue delay target",
+                   TimeValue (MilliSeconds (15)),
+                   MakeTimeAccessor (&DualQCoupledPi2QueueDisc::m_target),
                    MakeTimeChecker ())
     .AddAttribute ("L4SMarkThresold",
                    "L4S marking threshold in Time",
-                   TimeValue (Seconds (0.001)),
-                   MakeTimeAccessor (&DualQCoupledPiSquareQueueDisc::m_l4sThreshold),
+                   TimeValue (MicroSeconds (475)),
+                   MakeTimeAccessor (&DualQCoupledPi2QueueDisc::m_minTh),
                    MakeTimeChecker ())
     .AddAttribute ("K",
                    "Coupling factor",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&DualQCoupledPiSquareQueueDisc::m_k),
-                   MakeUintegerChecker<uint32_t> ())
+                   DoubleValue (2),
+                   MakeDoubleAccessor (&DualQCoupledPi2QueueDisc::m_k),
+                   MakeDoubleChecker<double> ())
+    .AddAttribute ("StartTime",  // Only if user wants to change queue start time
+                   "Simulation time to start scheduling the update timer",
+                   TimeValue (Seconds (0.0)),
+                   MakeTimeAccessor (&DualQCoupledPi2QueueDisc::m_startTime),
+                   MakeTimeChecker ())
+    .AddTraceSource ("ProbCL",
+                     "Coupled probability (p_CL)",
+                     MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_pCL),
+                     "ns3::TracedValueCallback::Double")
+    .AddTraceSource ("ProbL",
+                     "L4S mark probability (p_L)",
+                     MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_pL),
+                     "ns3::TracedValueCallback::Double")
+    .AddTraceSource ("ProbC",
+                     "Classic drop/mark probability (p_C)",
+                     MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_pC),
+                     "ns3::TracedValueCallback::Double")
+    .AddTraceSource ("ClassicSojournTime",
+                     "Sojourn time of the last packet dequeued from the Classic queue",
+                     MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_traceClassicSojourn),
+                     "ns3::Time::TracedCallback")
+    .AddTraceSource ("L4sSojournTime",
+                     "Sojourn time of the last packet dequeued from the L4S queue",
+                      MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_traceL4sSojourn),
+                     "ns3::Time::TracedCallback")
   ;
-
   return tid;
 }
 
-DualQCoupledPiSquareQueueDisc::DualQCoupledPiSquareQueueDisc ()
+DualQCoupledPi2QueueDisc::DualQCoupledPi2QueueDisc ()
   : QueueDisc ()
 {
   NS_LOG_FUNCTION (this);
   m_uv = CreateObject<UniformRandomVariable> ();
-  m_rtrsEvent = Simulator::Schedule (m_sUpdate, &DualQCoupledPiSquareQueueDisc::CalculateP, this);
+  m_rtrsEvent = Simulator::Schedule (m_startTime, &DualQCoupledPi2QueueDisc::DualPi2Update, this);
 }
 
-DualQCoupledPiSquareQueueDisc::~DualQCoupledPiSquareQueueDisc ()
+DualQCoupledPi2QueueDisc::~DualQCoupledPi2QueueDisc ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-DualQCoupledPiSquareQueueDisc::DoDispose (void)
+DualQCoupledPi2QueueDisc::DoDispose (void)
 {
   NS_LOG_FUNCTION (this);
-  m_uv = 0;
-  Simulator::Remove (m_rtrsEvent);
+  m_rtrsEvent.Cancel ();
   QueueDisc::DoDispose ();
 }
 
 void
-DualQCoupledPiSquareQueueDisc::SetMode (QueueDiscMode mode)
-{
-  NS_LOG_FUNCTION (this << mode);
-  m_mode = mode;
-}
-
-DualQCoupledPiSquareQueueDisc::QueueDiscMode
-DualQCoupledPiSquareQueueDisc::GetMode (void)
-{
-  NS_LOG_FUNCTION (this);
-  return m_mode;
-}
-
-void
-DualQCoupledPiSquareQueueDisc::SetQueueLimit (uint32_t lim)
+DualQCoupledPi2QueueDisc::SetQueueLimit (uint32_t lim)
 {
   NS_LOG_FUNCTION (this << lim);
   m_queueLimit = lim;
 }
 
 uint32_t
-DualQCoupledPiSquareQueueDisc::GetQueueSize (void)
+DualQCoupledPi2QueueDisc::GetQueueSize (void) const
 {
   NS_LOG_FUNCTION (this);
-  if (GetMode () == QUEUE_DISC_MODE_BYTES)
-    {
-      return (GetInternalQueue (0)->GetNBytes () + GetInternalQueue (1)->GetNBytes ());
-    }
-  else if (GetMode () == QUEUE_DISC_MODE_PACKETS)
-    {
-      return (GetInternalQueue (0)->GetNPackets () + GetInternalQueue (1)->GetNPackets ());
-    }
-  else
-    {
-      NS_ABORT_MSG ("Unknown Dual Queue PI Square mode.");
-    }
-}
-
-Time
-DualQCoupledPiSquareQueueDisc::GetQueueDelay (void)
-{
-  NS_LOG_FUNCTION (this);
-  return m_qDelay;
-}
-
-double
-DualQCoupledPiSquareQueueDisc::GetDropProb (void)
-{
-  NS_LOG_FUNCTION (this);
-  return m_dropProb;
+  return (GetInternalQueue (CLASSIC)->GetNBytes () + GetInternalQueue (L4S)->GetNBytes ());
 }
 
 int64_t
-DualQCoupledPiSquareQueueDisc::AssignStreams (int64_t stream)
+DualQCoupledPi2QueueDisc::AssignStreams (int64_t stream)
 {
   NS_LOG_FUNCTION (this << stream);
   m_uv->SetStream (stream);
@@ -267,19 +169,31 @@ DualQCoupledPiSquareQueueDisc::AssignStreams (int64_t stream)
 }
 
 bool
-DualQCoupledPiSquareQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
+DualQCoupledPi2QueueDisc::IsL4S (Ptr<QueueDiscItem> item)
+{
+  uint8_t tosByte = 0;
+  if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte))
+    {
+      // ECT(1) or CE
+      if ((tosByte & 0x3) == 1 || (tosByte & 0x3) == 3)
+        {
+          NS_LOG_DEBUG ("L4S detected: " << static_cast<uint16_t> (tosByte & 0x3));
+          return true;
+        }
+    }
+  NS_LOG_DEBUG ("Classic detected: " << static_cast<uint16_t> (tosByte & 0x3));
+  return false;
+}
+
+bool
+DualQCoupledPi2QueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
 {
   NS_LOG_FUNCTION (this << item);
-  uint8_t queueNumber;
-
-  // attach arrival time to packet
-  Ptr<Packet> p = item->GetPacket ();
-  DualQCoupledPiSquareTimestampTag tag;
-  p->AddPacketTag (tag);
+  std::size_t queueNumber = CLASSIC;
 
   uint32_t nQueued = GetQueueSize ();
-  if ((GetMode () == QUEUE_DISC_MODE_PACKETS && nQueued >= m_queueLimit)
-      || (GetMode () == QUEUE_DISC_MODE_BYTES && nQueued + item->GetSize () > m_queueLimit))
+  // in pseudocode, it compares to MTU, not packet size
+  if (nQueued + item->GetSize () > m_queueLimit)
     {
       // Drops due to queue limit
       DropBeforeEnqueue (item, FORCED_DROP);
@@ -287,163 +201,192 @@ DualQCoupledPiSquareQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
     }
   else
     {
-      if (item->IsL4S ())
+      if (IsL4S (item))
         {
-          queueNumber = 1;
-        }
-      else
-        {
-          queueNumber = 0;
+          queueNumber = L4S;
         }
     }
 
   bool retval = GetInternalQueue (queueNumber)->Enqueue (item);
-  NS_LOG_LOGIC ("Number packets in queue-number " << queueNumber << ": " << GetInternalQueue (queueNumber)->GetNPackets ());
+  NS_LOG_LOGIC ("Packets enqueued in queue-" << queueNumber << ": " << GetInternalQueue (queueNumber)->GetNPackets ());
   return retval;
 }
 
 void
-DualQCoupledPiSquareQueueDisc::InitializeParams (void)
+DualQCoupledPi2QueueDisc::InitializeParams (void)
 {
-  m_tShift = 2 * m_classicQueueDelayRef;
-  m_alphaU = m_alpha * m_tUpdate.GetSeconds ();
-  m_betaU = m_beta * m_tUpdate.GetSeconds ();
-  m_minL4SLength = 2 * m_meanPktSize;
-  m_dropProb = 0.0;
-  m_qDelayOld = Time (Seconds (0));
+  if (m_mtu == 0)
+    {
+      Ptr<NetDeviceQueueInterface> ndqi = GetNetDeviceQueueInterface ();
+      Ptr<NetDevice> dev;
+      // if the NetDeviceQueueInterface object is aggregated to a
+      // NetDevice, get the MTU of such NetDevice
+      if (ndqi && (dev = ndqi->GetObject<NetDevice> ()))
+        {
+          m_mtu = dev->GetMtu ();
+        }
+    }
+  NS_ABORT_MSG_IF (m_mtu < 68, "Error: MTU does not meet RFC 791 minimum");
+  m_thLen = 2 * m_mtu;
+  m_prevQ = Time (Seconds (0));
+  m_pCL = 0;
+  m_pC = 0;
+  m_pL = 0;
 }
 
-void DualQCoupledPiSquareQueueDisc::CalculateP ()
+void
+DualQCoupledPi2QueueDisc::DualPi2Update ()
 {
   NS_LOG_FUNCTION (this);
 
   // Use queuing time of first-in Classic packet
   Ptr<const QueueDiscItem> item;
-  Time qDelay;
-  bool updateProb = true;
+  Time curQ = Seconds (0);
 
-  if ((item = GetInternalQueue (0)->Peek ()) != 0)
+  if ((item = GetInternalQueue (CLASSIC)->Peek ()) != 0)
     {
-      DualQCoupledPiSquareTimestampTag tag;
-      item->GetPacket ()->PeekPacketTag (tag);
-      qDelay = Simulator::Now () - tag.GetTxTime ();
-    }
-  else
-    {
-      qDelay = Time (Seconds (0));
+      curQ = Simulator::Now () - item->GetTimeStamp ();
     }
 
-  // If qdelay is zero and qlen is not, it means qlen is very small,
-  // less than dequeue_rate, so we do not update probabilty in this round
-  if (qDelay == 0 && GetQueueSize () > 0)
-    {
-      m_rtrsEvent = Simulator::Schedule (m_tUpdate, &DualQCoupledPiSquareQueueDisc::CalculateP, this);
-      return;
-    }
-  double delta = m_alphaU * (qDelay.GetSeconds () - m_classicQueueDelayRef.GetSeconds ()) +
-    m_betaU * (qDelay.GetSeconds () - m_qDelayOld.GetSeconds ());
-
-  m_dropProb += delta;
-
-  // Non-linear drop in probability: Reduce drop probability quickly if delay
-  // is 0 for 2 consecutive Tupdate periods
-  if ((qDelay == 0) && (m_qDelayOld == 0) && updateProb)
-    {
-      m_dropProb = (m_dropProb * 0.98);
-    }
-
-  m_dropProb = (m_dropProb > 0) ? m_dropProb : 0;
-  m_dropProb = (m_dropProb < 1) ? m_dropProb : 1;
-
-  m_l4sDropProb = m_dropProb * m_k;
-  m_classicDropProb = m_dropProb * m_dropProb;
-  m_qDelayOld = qDelay;
-  m_rtrsEvent = Simulator::Schedule (m_tUpdate, &DualQCoupledPiSquareQueueDisc::CalculateP, this);
+  m_baseProb = m_baseProb + m_alpha * (curQ - m_target).GetSeconds () + m_beta * (curQ - m_prevQ).GetSeconds ();
+  // clamp p' to within [0,1]; page 34 of Internet-Draft
+  m_baseProb = std::max<double> (m_baseProb, 0);
+  m_baseProb = std::min<double> (m_baseProb, 1);
+  m_pCL = m_baseProb * m_k;
+  m_pCL = std::min<double> (m_pCL, 1);
+  m_pC = m_baseProb * m_baseProb;
+  m_prevQ = curQ;
+  m_rtrsEvent = Simulator::Schedule (m_tUpdate, &DualQCoupledPi2QueueDisc::DualPi2Update, this);
 }
 
 Ptr<QueueDiscItem>
-DualQCoupledPiSquareQueueDisc::DoDequeue ()
+DualQCoupledPi2QueueDisc::DoDequeue ()
 {
   NS_LOG_FUNCTION (this);
-  Ptr<const QueueDiscItem> item1;
-  Ptr<const QueueDiscItem> item2;
-  Time classicQueueTime;
-  Time l4sQueueTime;
-  DualQCoupledPiSquareTimestampTag tag1;
-  DualQCoupledPiSquareTimestampTag tag2;
-
+  Ptr<QueueDiscItem> item;
   while (GetQueueSize () > 0)
     {
-      if ((item1 = GetInternalQueue (0)->Peek ()) != 0)
+      if (Scheduler () == L4S)
         {
-          item1->GetPacket ()->PeekPacketTag (tag1);
-          classicQueueTime = tag1.GetTxTime ();
-        }
-      else
-        {
-          classicQueueTime = Time (Seconds (0));
-        }
-
-      if ((item2 = GetInternalQueue (1)->Peek ()) != 0)
-        {
-          item2->GetPacket ()->PeekPacketTag (tag2);
-          l4sQueueTime = tag2.GetTxTime ();
-        }
-      else
-        {
-          l4sQueueTime = Time (Seconds (0));
-        }
-
-      if (l4sQueueTime.GetSeconds () + m_tShift.GetSeconds () >= classicQueueTime.GetSeconds () && GetInternalQueue (1)->Peek () != 0 )
-        {
-          Ptr<QueueDiscItem> item = GetInternalQueue (1)->Dequeue ();
-          DualQCoupledPiSquareTimestampTag tag;
-          item->GetPacket ()->PeekPacketTag (tag);
-          bool minL4SQueueSizeFlag = false;
-          if (GetMode () == QUEUE_DISC_MODE_BYTES && GetInternalQueue (1)->GetNBytes () > 2 * m_meanPktSize)
+          item = GetInternalQueue (L4S)->Dequeue ();
+          m_traceL4sSojourn (Simulator::Now () - item->GetTimeStamp ());
+          double pPrimeL = Laqm (Simulator::Now () - item->GetTimeStamp ());
+          if (pPrimeL > m_pCL)
             {
-              minL4SQueueSizeFlag = true;
+              NS_LOG_DEBUG ("Laqm probability " << std::min<double> (pPrimeL, 1) << " is driving p_L");
             }
-          else if (GetMode () == QUEUE_DISC_MODE_PACKETS && GetInternalQueue (1)->GetNPackets () > 2 )
+          else
             {
-              minL4SQueueSizeFlag = true;
+              NS_LOG_DEBUG ("coupled probability " << std::min<double> (m_pCL, 1) << " is driving p_L");
             }
-
-          if ((Simulator::Now () - tag.GetTxTime () > m_l4sThreshold && minL4SQueueSizeFlag) || (m_l4sDropProb > m_uv->GetValue ()))
+          double pL = std::max<double> (pPrimeL, m_pCL);
+          pL = std::min<double> (pL, 1); // clamp p_L at 1
+          m_pL = pL; // Trace the value of p_L
+          if (Recur (pL))
             {
               bool retval = Mark (item, UNFORCED_L4S_MARK);
-              NS_ASSERT (retval == true); // Make sure we can mark in L4S queue
+              NS_ASSERT_MSG (retval == true, "Make sure we can mark in L4S queue");
+              NS_LOG_DEBUG ("L-queue packet is marked");
+            }
+          else
+            {
+              NS_LOG_DEBUG ("L-queue packet is not marked");
             }
           return item;
         }
       else
         {
-          Ptr<QueueDiscItem> item = GetInternalQueue (0)->Dequeue ();
-          if (m_classicDropProb / (m_k * 1.0) >  m_uv->GetValue ())
+          item = GetInternalQueue (CLASSIC)->Dequeue ();
+          m_traceClassicSojourn (Simulator::Now () - item->GetTimeStamp ());
+          // Heuristic in Linux code; never drop if less than 2 MTU in queue
+          if (GetInternalQueue (CLASSIC)->GetNBytes () < 2 * m_mtu)
+            {
+              return item;
+            }
+          if (m_pC > m_uv->GetValue ())
             {
               if (!Mark (item, UNFORCED_CLASSIC_MARK))
                 {
                   DropAfterDequeue (item, UNFORCED_CLASSIC_DROP);
+                  NS_LOG_DEBUG ("C-queue packet is dropped");
                   continue;
                 }
               else
                 {
+                  NS_LOG_DEBUG ("C-queue packet is marked");
                   return item;
                 }
             }
+          NS_LOG_DEBUG ("C-queue packet is neither marked nor dropped");
           return item;
         }
     }
   return 0;
 }
 
+std::size_t
+DualQCoupledPi2QueueDisc::Scheduler () const
+{
+  NS_LOG_FUNCTION (this);
+  Time cqTime = Seconds (0);
+  Time lqTime = Seconds (0);
+  Ptr<const QueueDiscItem> peekedItem;
+  if ((peekedItem = GetInternalQueue (CLASSIC)->Peek ()) != 0)
+    {
+      cqTime = Simulator::Now () - peekedItem->GetTimeStamp ();
+    }
+  if ((peekedItem = GetInternalQueue (L4S)->Peek ()) != 0)
+    {
+      lqTime = Simulator::Now () - peekedItem->GetTimeStamp ();
+    }
+  NS_ASSERT_MSG (GetQueueSize () > 0, "Trying to schedule an empty queue");
+  // return 0 if classic, 1 if L4S
+  if (GetInternalQueue (L4S)->Peek () != 0 && ((lqTime + m_tShift) > cqTime))
+    {
+      return L4S;
+    }
+  else if (GetInternalQueue (CLASSIC)->Peek () != 0)
+    {
+      return CLASSIC;
+    }
+  else if (GetInternalQueue (L4S)->Peek () != 0)
+    {
+      NS_FATAL_ERROR ("Should be unreachable");
+    }
+  return L4S;
+}
+
+double
+DualQCoupledPi2QueueDisc::Laqm (Time lqTime) const
+{
+  NS_LOG_FUNCTION (this << lqTime.GetSeconds ());
+  if (lqTime > m_minTh)
+    {
+      return 1;
+    }
+  return 0;
+}
+
+bool
+DualQCoupledPi2QueueDisc::Recur (double likelihood)
+{
+  NS_LOG_FUNCTION (this << likelihood);
+  m_count += likelihood;
+  if (m_count > 1)
+    {
+      m_count -= 1;
+      return true;
+    }
+  return false;
+}
+
 Ptr<const QueueDiscItem>
-DualQCoupledPiSquareQueueDisc::DoPeek () const
+DualQCoupledPi2QueueDisc::DoPeek () const
 {
   NS_LOG_FUNCTION (this);
   Ptr<const QueueDiscItem> item;
 
-  for (uint32_t i = 0; i < GetNInternalQueues (); i++)
+  for (std::size_t i = 0; i < GetNInternalQueues (); i++)
     {
       if ((item = GetInternalQueue (i)->Peek ()) != 0)
         {
@@ -459,69 +402,46 @@ DualQCoupledPiSquareQueueDisc::DoPeek () const
 }
 
 bool
-DualQCoupledPiSquareQueueDisc::CheckConfig (void)
+DualQCoupledPi2QueueDisc::CheckConfig (void)
 {
   NS_LOG_FUNCTION (this);
   if (GetNQueueDiscClasses () > 0)
     {
-      NS_LOG_ERROR ("DualQCoupledPiSquareQueueDisc cannot have classes");
+      NS_LOG_ERROR ("DualQCoupledPi2QueueDisc cannot have classes");
       return false;
     }
 
   if (GetNPacketFilters () > 0)
     {
-      NS_LOG_ERROR ("DualQCoupledPiSquareQueueDisc cannot have packet filters");
+      NS_LOG_ERROR ("DualQCoupledPi2QueueDisc cannot have packet filters");
       return false;
     }
 
   if (GetNInternalQueues () == 0)
     {
       // Create 2 DropTail queues
-      Ptr<InternalQueue> queue1 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("Mode", EnumValue (m_mode));
-      Ptr<InternalQueue> queue2 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("Mode", EnumValue (m_mode));
-      if (m_mode == QUEUE_DISC_MODE_PACKETS)
-        {
-          QueueSize queueSize (PACKETS, m_queueLimit);
-          queue1->SetMaxSize (queueSize);
-          queue2->SetMaxSize (queueSize);
-        }
-      else
-        {
-          QueueSize queueSize (BYTES, m_queueLimit);
-          queue1->SetMaxSize (queueSize);
-          queue2->SetMaxSize (queueSize);
-        }
+      Ptr<InternalQueue> queue0 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", QueueSizeValue (GetMaxSize ()));
+      Ptr<InternalQueue> queue1 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", QueueSizeValue (GetMaxSize ()));
+      QueueSize queueSize (BYTES, m_queueLimit);
+      queue0->SetMaxSize (queueSize);
+      queue1->SetMaxSize (queueSize);
+      AddInternalQueue (queue0);
       AddInternalQueue (queue1);
-      AddInternalQueue (queue2);
     }
 
   if (GetNInternalQueues () != 2)
     {
-      NS_LOG_ERROR ("DualQCoupledPiSquareQueueDisc needs 2 internal queue");
+      NS_LOG_ERROR ("DualQCoupledPi2QueueDisc needs 2 internal queue");
       return false;
     }
 
-  if ((GetInternalQueue (0)->GetMaxSize ().GetUnit () == PACKETS && m_mode == QUEUE_DISC_MODE_BYTES)
-      || (GetInternalQueue (0)->GetMaxSize ().GetUnit () == BYTES && m_mode == QUEUE_DISC_MODE_PACKETS))
-    {
-      NS_LOG_ERROR ("The mode provided for Classic traffic queue does not match the mode set on the DualQCoupledPiSquareQueueDisc");
-      return false;
-    }
-
-  if ((GetInternalQueue (1)->GetMaxSize ().GetUnit () == PACKETS && m_mode == QUEUE_DISC_MODE_BYTES)
-      || (GetInternalQueue (1)->GetMaxSize ().GetUnit () == BYTES && m_mode == QUEUE_DISC_MODE_PACKETS))
-    {
-      NS_LOG_ERROR ("The mode provided for L4S traffic queue does not match the mode set on the DualQCoupledPiSquareQueueDisc");
-      return false;
-    }
-
-  if (GetInternalQueue (0)->GetMaxSize ().GetValue () < m_queueLimit)
+  if (GetInternalQueue (CLASSIC)->GetMaxSize ().GetValue () < m_queueLimit)
     {
       NS_LOG_ERROR ("The size of the internal Classic traffic queue is less than the queue disc limit");
       return false;
     }
 
-  if (GetInternalQueue (1)->GetMaxSize ().GetValue() < m_queueLimit)
+  if (GetInternalQueue (L4S)->GetMaxSize ().GetValue() < m_queueLimit)
     {
       NS_LOG_ERROR ("The size of the internal L4S traffic queue is less than the queue disc limit");
       return false;
