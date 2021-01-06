@@ -130,9 +130,9 @@ private:
   uint32_t m_count;
 
   /**
-   * \brief Number of packets sent.
+   * \brief Number of packets received.
    */
-  uint32_t m_sent;
+  uint32_t m_recv;
 
   /**
    * \brief Size of the packet.
@@ -183,6 +183,16 @@ private:
    * \brief Out interface (i.e. for link-local communication).
    */
   uint32_t m_ifIndex;
+
+  /**
+   * \brief Produce ping-style output if true
+   */
+  bool m_verbose;
+
+  /**
+   * All sent but not answered packets. Map icmp seqno -> when sent
+   */
+  std::map<uint16_t, Time> m_sentMap;
 
   /**
    * \brief Routers addresses for routing type 0.

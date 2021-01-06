@@ -26,6 +26,8 @@
 #include "ns3/packet.h"
 #include "ns3/socket.h"
 #include "ns3/uinteger.h"
+#include "ns3/boolean.h"
+#include "ns3/ipv6.h"
 #include "ns3/inet6-socket-address.h"
 #include "ns3/icmpv6-header.h"
 #include "ns3/ipv6-raw-socket-factory.h"
@@ -71,6 +73,11 @@ TypeId Ping6::GetTypeId ()
                    UintegerValue (100),
                    MakeUintegerAccessor (&Ping6::m_size),
                    MakeUintegerChecker<uint32_t>())
+    .AddAttribute ("Verbose",
+                   "Produce usual output.",
+                   BooleanValue (false),
+                   MakeBooleanAccessor (&Ping6::m_verbose),
+                   MakeBooleanChecker ())
   ;
   return tid;
 }
@@ -78,12 +85,13 @@ TypeId Ping6::GetTypeId ()
 Ping6::Ping6 ()
 {
   NS_LOG_FUNCTION (this);
-  m_sent = 0;
+  m_recv = 0;
   m_socket = 0;
   m_seq = 0;
   m_ipInterfaceIndex = 0;
   m_ifIndex = 0;
   m_sendEvent = EventId ();
+  m_verbose = false:
 }
 
 Ping6::~Ping6 ()
@@ -101,6 +109,11 @@ void Ping6::DoDispose ()
 void Ping6::StartApplication ()
 {
   NS_LOG_FUNCTION (this);
+
+  if (m_verbose)
+    {
+      std::cout << "PING " << m_peerAddress << " - " << m_size << " bytes of data - " << m_size + 48 << " bytes including ICMPv6 and IPv6 headers.\n";
+    }
 
   if (!m_socket)
     {
@@ -145,6 +158,22 @@ void Ping6::StopApplication ()
     }
 
   Simulator::Cancel (m_sendEvent);
+
+  if (m_verbose)
+    {
+      std::ostringstream os;
+      os.precision (4);
+      os << "--- " << m_peerAddress << " ping statistics ---\n"
+         << m_seq << " packets transmitted, " << m_recv << " received, "
+         << ((m_seq - m_recv) * 100 / m_seq) << "% packet loss, "
+         << "time " << (Simulator::Now () - m_started).As (Time::MS) << "\n";
+
+      if (m_avgRtt.Count () > 0)
+        os << "rtt min/avg/max/mdev = " << m_avgRtt.Min () << "/" << m_avgRtt.Avg () << "/"
+           << m_avgRtt.Max () << "/" << m_avgRtt.Stddev ()
+           << " ms\n";
+      std::cout << os.str ();
+    }
 }
 
 void Ping6::SetIfIndex (uint32_t ifIndex)
@@ -234,11 +263,12 @@ void Ping6::Send ()
     }
 
   m_socket->SendTo (p, 0, Inet6SocketAddress (m_peerAddress, 0));
-  ++m_sent;
+  m_sentMap.insert (std::make_pair (m_seq - 1, Simulator::Now ()));
+
 
   NS_LOG_INFO ("Sent " << p->GetSize () << " bytes to " << m_peerAddress);
 
-  if (m_sent < m_count)
+  if (m_seq < m_count)
     {
       ScheduleTransmit (m_interval);
     }
@@ -261,6 +291,7 @@ void Ping6::HandleRead (Ptr<Socket> socket)
           Icmpv6DestinationUnreachable destUnreach;
           Icmpv6TimeExceeded timeExceeded;
           Inet6SocketAddress address = Inet6SocketAddress::ConvertFrom (from);
+          uint32_t recvSize = packet->GetSize ();
 
           packet->RemoveHeader (hdr);
 
@@ -271,6 +302,25 @@ void Ping6::HandleRead (Ptr<Socket> socket)
             {
             case Icmpv6Header::ICMPV6_ECHO_REPLY:
               packet->RemoveHeader (reply);
+
+              m_recv ++;
+
+              if (m_verbose)
+                {
+                  auto i = m_sentMap.find (reply.GetSeq ());
+                  if (i == m_sentMap.end ())
+                    {
+                      return;
+                    }
+                  Time sendTime = i->second;
+                  NS_ASSERT (Simulator::Now () >= sendTime);
+                  Time delta = Simulator::Now () - sendTime;
+
+                  std::cout << recvSize << " bytes from " << address.GetIpv6 () << ":"
+                            << " icmp_seq=" << reply.GetSeq ()
+                            << " hop count=" << (unsigned)hdr.GetHopLimit ()
+                            << " time=" << delta.As (Time::MS) << "\n";
+                }
 
               NS_LOG_INFO ("Received Echo Reply size  = " << std::dec << packet->GetSize () <<
                            " bytes from " << address.GetIpv6 () <<
