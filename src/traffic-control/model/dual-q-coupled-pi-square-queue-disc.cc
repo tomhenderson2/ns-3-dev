@@ -481,13 +481,15 @@ DualQCoupledPiSquareQueueDisc::CheckConfig (void)
       Ptr<InternalQueue> queue2 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", QueueSizeValue (GetMaxSize ()));
       if (m_mode == QUEUE_DISC_MODE_PACKETS)
         {
-          queue1->SetMaxPackets (m_queueLimit);
-          queue2->SetMaxPackets (m_queueLimit);
+          QueueSize queueSize (PACKETS, m_queueLimit);
+          queue1->SetMaxSize (queueSize);
+          queue2->SetMaxSize (queueSize);
         }
       else
         {
-          queue1->SetMaxBytes (m_queueLimit);
-          queue2->SetMaxBytes (m_queueLimit);
+          QueueSize queueSize (BYTES, m_queueLimit);
+          queue1->SetMaxSize (queueSize);
+          queue2->SetMaxSize (queueSize);
         }
       AddInternalQueue (queue1);
       AddInternalQueue (queue2);
@@ -499,29 +501,27 @@ DualQCoupledPiSquareQueueDisc::CheckConfig (void)
       return false;
     }
 
-  if ((GetInternalQueue (0)->GetMode () == QueueBase::QUEUE_MODE_PACKETS && m_mode == QUEUE_DISC_MODE_BYTES)
-      || (GetInternalQueue (0)->GetMode () == QueueBase::QUEUE_MODE_BYTES && m_mode == QUEUE_DISC_MODE_PACKETS))
+  if ((GetInternalQueue (0)->GetMaxSize ().GetUnit () == PACKETS && m_mode == QUEUE_DISC_MODE_BYTES)
+      || (GetInternalQueue (0)->GetMaxSize ().GetUnit () == BYTES && m_mode == QUEUE_DISC_MODE_PACKETS))
     {
       NS_LOG_ERROR ("The mode provided for Classic traffic queue does not match the mode set on the DualQCoupledPiSquareQueueDisc");
       return false;
     }
 
-  if ((GetInternalQueue (1)->GetMode () == QueueBase::QUEUE_MODE_PACKETS && m_mode == QUEUE_DISC_MODE_BYTES)
-      || (GetInternalQueue (1)->GetMode () == QueueBase::QUEUE_MODE_BYTES && m_mode == QUEUE_DISC_MODE_PACKETS))
+  if ((GetInternalQueue (1)->GetMaxSize ().GetUnit () == PACKETS && m_mode == QUEUE_DISC_MODE_BYTES)
+      || (GetInternalQueue (1)->GetMaxSize ().GetUnit () == BYTES && m_mode == QUEUE_DISC_MODE_PACKETS))
     {
       NS_LOG_ERROR ("The mode provided for L4S traffic queue does not match the mode set on the DualQCoupledPiSquareQueueDisc");
       return false;
     }
 
-  if ((m_mode ==  QUEUE_DISC_MODE_PACKETS && GetInternalQueue (0)->GetMaxPackets () < m_queueLimit)
-      || (m_mode ==  QUEUE_DISC_MODE_BYTES && GetInternalQueue (0)->GetMaxBytes () < m_queueLimit))
+  if (GetInternalQueue (0)->GetMaxSize ().GetValue () < m_queueLimit)
     {
       NS_LOG_ERROR ("The size of the internal Classic traffic queue is less than the queue disc limit");
       return false;
     }
 
-  if ((m_mode ==  QUEUE_DISC_MODE_PACKETS && GetInternalQueue (1)->GetMaxPackets () < m_queueLimit)
-      || (m_mode ==  QUEUE_DISC_MODE_BYTES && GetInternalQueue (1)->GetMaxBytes () < m_queueLimit))
+  if (GetInternalQueue (1)->GetMaxSize ().GetValue() < m_queueLimit)
     {
       NS_LOG_ERROR ("The size of the internal L4S traffic queue is less than the queue disc limit");
       return false;
