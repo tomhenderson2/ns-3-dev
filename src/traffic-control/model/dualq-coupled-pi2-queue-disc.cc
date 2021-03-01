@@ -136,13 +136,6 @@ DualQCoupledPi2QueueDisc::GetQueueSize (void)
   return (GetInternalQueue (0)->GetNBytes () + GetInternalQueue (1)->GetNBytes ());
 }
 
-double
-DualQCoupledPi2QueueDisc::GetDropProb (void)
-{
-  NS_LOG_FUNCTION (this);
-  return m_dropProb;
-}
-
 int64_t
 DualQCoupledPi2QueueDisc::AssignStreams (int64_t stream)
 {
@@ -213,7 +206,8 @@ DualQCoupledPi2QueueDisc::InitializeParams (void)
   m_prevQ = Time (Seconds (0));
 }
 
-void DualQCoupledPi2QueueDisc::DualPi2Update ()
+void
+DualQCoupledPi2QueueDisc::DualPi2Update ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -307,7 +301,7 @@ DualQCoupledPi2QueueDisc::Scheduler () const
     {
       NS_FATAL_ERROR ("Should be unreachable");
     }
-  return 0;
+  return 1;
 }
 
 double
