@@ -477,8 +477,8 @@ DualQCoupledPiSquareQueueDisc::CheckConfig (void)
   if (GetNInternalQueues () == 0)
     {
       // Create 2 DropTail queues
-      Ptr<InternalQueue> queue1 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("Mode", EnumValue (m_mode));
-      Ptr<InternalQueue> queue2 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("Mode", EnumValue (m_mode));
+      Ptr<InternalQueue> queue1 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", QueueSizeValue (GetMaxSize ()));
+      Ptr<InternalQueue> queue2 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", QueueSizeValue (GetMaxSize ()));
       if (m_mode == QUEUE_DISC_MODE_PACKETS)
         {
           queue1->SetMaxPackets (m_queueLimit);
