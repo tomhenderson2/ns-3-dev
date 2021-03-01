@@ -140,7 +140,7 @@ private:
   Time m_target;                //!< Queue delay target for Classic traffic
   Time m_tUpdate;               //!< Time period after which CalculateP () is called
   Time m_tShift;                //!< Scheduler time bias
-  uint32_t m_meanPktSize;       //!< Average packet size in bytes
+  uint32_t m_mtu;               //!< Device MTU (bytes)
   double m_alpha;               //!< Parameter to PI Square controller
   double m_beta;                //!< Parameter to PI Square controller
   Time m_minTh;                 //!< L4S marking threshold (in time)

@@ -31,6 +31,7 @@
 #include "ns3/object-factory.h"
 #include "ns3/string.h"
 #include "ns3/drop-tail-queue.h"
+#include "ns3/net-device-queue-interface.h"
 #include "dualq-coupled-pi2-queue-disc.h"
 
 namespace ns3 {
@@ -51,11 +52,10 @@ TypeId DualQCoupledPi2QueueDisc::GetTypeId (void)
                    MakeEnumAccessor (&DualQCoupledPi2QueueDisc::SetMode),
                    MakeEnumChecker (QUEUE_DISC_MODE_BYTES, "QUEUE_DISC_MODE_BYTES",
                                     QUEUE_DISC_MODE_PACKETS, "QUEUE_DISC_MODE_PACKETS"))
-    .AddAttribute ("MeanPktSize",
-                   // Replaced by MTU in draft -10
-                   "Average of packet size (bytes)",
-                   UintegerValue (1000),
-                   MakeUintegerAccessor (&DualQCoupledPi2QueueDisc::m_meanPktSize),
+    .AddAttribute ("Mtu",
+                   "Device MTU (bytes); if zero, will be automatically configured",
+                   UintegerValue (0),
+                   MakeUintegerAccessor (&DualQCoupledPi2QueueDisc::m_mtu),
                    MakeUintegerChecker<uint32_t> ())
     .AddAttribute ("A",
                    "Value of alpha (Hz)",
@@ -204,7 +204,18 @@ DualQCoupledPi2QueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
 void
 DualQCoupledPi2QueueDisc::InitializeParams (void)
 {
-  m_thLen = 2 * m_meanPktSize;
+  if (m_mtu == 0)
+    {
+      Ptr<NetDeviceQueueInterface> ndqi = GetNetDeviceQueueInterface ();
+      Ptr<NetDevice> dev;
+      // if the NetDeviceQueueInterface object is aggregated to a
+      // NetDevice, get the MTU of such NetDevice
+      if (ndqi && (dev = ndqi->GetObject<NetDevice> ()))
+        {
+          m_mtu = dev->GetMtu ();
+        }
+    }
+  m_thLen = 2 * m_mtu;
   m_prevQ = Time (Seconds (0));
 }
 
