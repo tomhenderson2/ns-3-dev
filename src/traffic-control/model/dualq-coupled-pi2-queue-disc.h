@@ -43,7 +43,9 @@ class UniformRandomVariable;
  * \ingroup traffic-control
  *
  * Implements DualQ Coupled PI2 queue disc based on appendix A pseudocode
- * from draft-ietf-tsvwg-aqm-dualq-coupled-10.txt
+ * from draft-ietf-tsvwg-aqm-dualq-coupled-10.txt.  The following differences
+ * exist with respect to what is specified in draft 10 appendix A:
+ * 1) a heuristic to avoid drops in C-queue if fewer than 2 MTU in the queue
  */
 class DualQCoupledPi2QueueDisc : public QueueDisc
 {
