@@ -27,5 +27,5 @@ def build(bld):
     obj = bld.create_ns3_program('fqcodel-l4s-example', ['point-to-point', 'internet', 'applications', 'flow-monitor','internet-apps', 'traffic-control'])
     obj.source = 'fqcodel-l4s-example.cc'
 
-    obj = bld.create_ns3_program('dual-q-coupled-pi-square-example', ['point-to-point', 'internet', 'applications', 'flow-monitor', 'traffic-control'])
-    obj.source = 'dual-q-coupled-pi-square-example.cc'
+    obj = bld.create_ns3_program('dualq-coupled-pi2-example', ['point-to-point', 'internet', 'applications', 'flow-monitor', 'traffic-control'])
+    obj.source = 'dualq-coupled-pi2-example.cc'
