@@ -227,12 +227,12 @@ void DualQCoupledPi2QueueDisc::DualPi2Update ()
     }
 
   m_baseProb = m_baseProb + m_alpha * (curQ - m_target).GetSeconds () + m_beta * (curQ - m_prevQ).GetSeconds ();
+  // clamp p' to within [0,1]; page 34 of Internet-Draft
   m_baseProb = std::max<double> (m_baseProb, 0);
-
-  m_pCL = m_baseProb * m_k;
-  m_pC = m_baseProb * m_baseProb;
-  m_baseProb = std::max<double> (m_baseProb, 0);  // bound p' from [0,1]
   m_baseProb = std::min<double> (m_baseProb, 1);
+  m_pCL = m_baseProb * m_k;
+  m_pCL = std::min<double> (m_pCL, 1);
+  m_pC = m_baseProb * m_baseProb;
   m_prevQ = curQ;
   m_rtrsEvent = Simulator::Schedule (m_tUpdate, &DualQCoupledPi2QueueDisc::DualPi2Update, this);
 }
@@ -249,6 +249,7 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
           item = GetInternalQueue (1)->Dequeue ();
           double pPrimeL = Laqm (Simulator::Now () - item->GetTimeStamp ());
           double pL = std::max<double> (pPrimeL, m_pCL);
+          pL = std::min<double> (pL, 1); // clamp p_L at 1
           if (Recur (pL))
             {
               bool retval = Mark (item, UNFORCED_L4S_MARK);
