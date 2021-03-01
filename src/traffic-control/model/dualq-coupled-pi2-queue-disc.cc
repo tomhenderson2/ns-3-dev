@@ -97,6 +97,26 @@ TypeId DualQCoupledPi2QueueDisc::GetTypeId (void)
                    TimeValue (Seconds (0.0)),
                    MakeTimeAccessor (&DualQCoupledPi2QueueDisc::m_startTime),
                    MakeTimeChecker ())
+    .AddTraceSource ("ProbCL",
+                     "Coupled probability (p_CL)",
+                     MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_pCL),
+                     "ns3::TracedValueCallback::Double")
+    .AddTraceSource ("ProbL",
+                     "L4S mark probability (p_L)",
+                     MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_pL),
+                     "ns3::TracedValueCallback::Double")
+    .AddTraceSource ("ProbC",
+                     "Classic drop/mark probability (p_C)",
+                     MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_pC),
+                     "ns3::TracedValueCallback::Double")
+    .AddTraceSource ("ClassicSojournTime",
+                     "Sojourn time of the last packet dequeued from the Classic queue",
+                     MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_traceClassicSojourn),
+                     "ns3::Time::TracedCallback")
+    .AddTraceSource ("L4sSojournTime",
+                     "Sojourn time of the last packet dequeued from the L4S queue",
+                      MakeTraceSourceAccessor (&DualQCoupledPi2QueueDisc::m_traceL4sSojourn),
+                     "ns3::Time::TracedCallback")
   ;
   return tid;
 }
@@ -205,6 +225,9 @@ DualQCoupledPi2QueueDisc::InitializeParams (void)
   NS_ABORT_MSG_IF (m_mtu < 68, "Error: MTU does not meet RFC 791 minimum");
   m_thLen = 2 * m_mtu;
   m_prevQ = Time (Seconds (0));
+  m_pCL = 0;
+  m_pC = 0;
+  m_pL = 0;
 }
 
 void
@@ -242,6 +265,7 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
       if (Scheduler () == 1)
         {
           item = GetInternalQueue (1)->Dequeue ();
+          m_traceL4sSojourn (Simulator::Now () - item->GetTimeStamp ());
           double pPrimeL = Laqm (Simulator::Now () - item->GetTimeStamp ());
           if (pPrimeL > m_pCL)
             {
@@ -253,6 +277,7 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
             }
           double pL = std::max<double> (pPrimeL, m_pCL);
           pL = std::min<double> (pL, 1); // clamp p_L at 1
+          m_pL = pL; // Trace the value of p_L
           if (Recur (pL))
             {
               bool retval = Mark (item, UNFORCED_L4S_MARK);
@@ -268,6 +293,7 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
       else
         {
           item = GetInternalQueue (0)->Dequeue ();
+          m_traceClassicSojourn (Simulator::Now () - item->GetTimeStamp ());
           // Heuristic in Linux code; never drop if less than 2 MTU in queue
           if (GetInternalQueue (0)->GetNBytes () < 2 * m_mtu)
             {

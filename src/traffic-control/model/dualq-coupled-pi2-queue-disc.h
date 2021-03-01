@@ -32,11 +32,10 @@
 #include "ns3/event-id.h"
 #include "ns3/simulator.h"
 #include "ns3/random-variable-stream.h"
-#include "ns3/trace-source-accessor.h"
+#include "ns3/traced-value.h"
 
 namespace ns3 {
 
-class TraceContainer;
 class UniformRandomVariable;
 
 /**
@@ -155,8 +154,11 @@ private:
   Time m_lqTime;                //!< Arrival time of a packet of L4S Traffic
   uint32_t m_thLen;             //!< Minimum threshold (in bytes) for marking L4S traffic
   double m_baseProb;            //!< Variable used in calculation of drop probability
-  double m_pC;                  //!< Variable used in calculation of drop probability of Classic traffic
-  double m_pCL;                 //!< Variable used in calculation of drop probability of L4S traffic
+  TracedValue<double> m_pCL;    //!< Coupled probability
+  TracedValue<double> m_pC;     //!< Classic drop/mark probability
+  TracedValue<double> m_pL;     //!< L4S mark probability
+  TracedCallback<Time> m_traceClassicSojourn;   //!< Classic sojourn time
+  TracedCallback<Time> m_traceL4sSojourn;       //!< L4S sojourn time
   Time m_prevQ;                 //!< Old value of queue delay
   EventId m_rtrsEvent;          //!< Event used to decide the decision of interval of drop probability calculation
   Ptr<UniformRandomVariable> m_uv;  //!< Rng stream
