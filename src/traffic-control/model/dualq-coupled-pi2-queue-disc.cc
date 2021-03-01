@@ -21,6 +21,7 @@
  */
 
 #include <cmath>
+#include <cstddef>
 #include "ns3/log.h"
 #include "ns3/fatal-error.h"
 #include "ns3/assert.h"
@@ -40,6 +41,9 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("DualQCoupledPi2QueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (DualQCoupledPi2QueueDisc);
+
+const std::size_t CLASSIC = 0;
+const std::size_t L4S = 1;
 
 TypeId DualQCoupledPi2QueueDisc::GetTypeId (void)
 {
@@ -154,7 +158,7 @@ uint32_t
 DualQCoupledPi2QueueDisc::GetQueueSize (void)
 {
   NS_LOG_FUNCTION (this);
-  return (GetInternalQueue (0)->GetNBytes () + GetInternalQueue (1)->GetNBytes ());
+  return (GetInternalQueue (CLASSIC)->GetNBytes () + GetInternalQueue (L4S)->GetNBytes ());
 }
 
 int64_t
@@ -186,7 +190,7 @@ bool
 DualQCoupledPi2QueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
 {
   NS_LOG_FUNCTION (this << item);
-  uint8_t queueNumber = 0; // Classic
+  std::size_t queueNumber = CLASSIC;
 
   uint32_t nQueued = GetQueueSize ();
   // in pseudocode, it compares to MTU, not packet size
@@ -200,7 +204,7 @@ DualQCoupledPi2QueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
     {
       if (IsL4S (item))
         {
-          queueNumber = 1;
+          queueNumber = L4S;
         }
     }
 
@@ -240,7 +244,7 @@ DualQCoupledPi2QueueDisc::DualPi2Update ()
   Ptr<const QueueDiscItem> item;
   Time curQ = Seconds (0);
 
-  if ((item = GetInternalQueue (0)->Peek ()) != 0)
+  if ((item = GetInternalQueue (CLASSIC)->Peek ()) != 0)
     {
       curQ = Simulator::Now () - item->GetTimeStamp ();
     }
@@ -263,9 +267,9 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
   Ptr<QueueDiscItem> item;
   while (GetQueueSize () > 0)
     {
-      if (Scheduler () == 1)
+      if (Scheduler () == L4S)
         {
-          item = GetInternalQueue (1)->Dequeue ();
+          item = GetInternalQueue (L4S)->Dequeue ();
           m_traceL4sSojourn (Simulator::Now () - item->GetTimeStamp ());
           double pPrimeL = Laqm (Simulator::Now () - item->GetTimeStamp ());
           if (pPrimeL > m_pCL)
@@ -293,10 +297,10 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
         }
       else
         {
-          item = GetInternalQueue (0)->Dequeue ();
+          item = GetInternalQueue (CLASSIC)->Dequeue ();
           m_traceClassicSojourn (Simulator::Now () - item->GetTimeStamp ());
           // Heuristic in Linux code; never drop if less than 2 MTU in queue
-          if (GetInternalQueue (0)->GetNBytes () < 2 * m_mtu)
+          if (GetInternalQueue (CLASSIC)->GetNBytes () < 2 * m_mtu)
             {
               return item;
             }
@@ -321,36 +325,36 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
   return 0;
 }
 
-uint32_t
+std::size_t
 DualQCoupledPi2QueueDisc::Scheduler () const
 {
   NS_LOG_FUNCTION (this);
   Time cqTime = Seconds (0);
   Time lqTime = Seconds (0);
   Ptr<const QueueDiscItem> peekedItem;
-  if ((peekedItem = GetInternalQueue (0)->Peek ()) != 0)
+  if ((peekedItem = GetInternalQueue (CLASSIC)->Peek ()) != 0)
     {
       cqTime = Simulator::Now () - peekedItem->GetTimeStamp ();
     }
-  if ((peekedItem = GetInternalQueue (1)->Peek ()) != 0)
+  if ((peekedItem = GetInternalQueue (L4S)->Peek ()) != 0)
     {
       lqTime = Simulator::Now () - peekedItem->GetTimeStamp ();
     }
   NS_ASSERT_MSG (GetQueueSize () > 0, "Trying to schedule an empty queue");
   // return 0 if classic, 1 if L4S
-  if (GetInternalQueue (1)->Peek () != 0 && ((lqTime + m_tShift) > cqTime))
+  if (GetInternalQueue (L4S)->Peek () != 0 && ((lqTime + m_tShift) > cqTime))
     {
-      return 1;
+      return L4S;
     }
-  else if (GetInternalQueue (0)->Peek () != 0)
+  else if (GetInternalQueue (CLASSIC)->Peek () != 0)
     {
-      return 0;
+      return CLASSIC;
     }
-  else if (GetInternalQueue (1)->Peek () != 0)
+  else if (GetInternalQueue (L4S)->Peek () != 0)
     {
       NS_FATAL_ERROR ("Should be unreachable");
     }
-  return 1;
+  return L4S;
 }
 
 double
@@ -383,7 +387,7 @@ DualQCoupledPi2QueueDisc::DoPeek () const
   NS_LOG_FUNCTION (this);
   Ptr<const QueueDiscItem> item;
 
-  for (uint32_t i = 0; i < GetNInternalQueues (); i++)
+  for (std::size_t i = 0; i < GetNInternalQueues (); i++)
     {
       if ((item = GetInternalQueue (i)->Peek ()) != 0)
         {
@@ -417,13 +421,13 @@ DualQCoupledPi2QueueDisc::CheckConfig (void)
   if (GetNInternalQueues () == 0)
     {
       // Create 2 DropTail queues
+      Ptr<InternalQueue> queue0 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", QueueSizeValue (GetMaxSize ()));
       Ptr<InternalQueue> queue1 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", QueueSizeValue (GetMaxSize ()));
-      Ptr<InternalQueue> queue2 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", QueueSizeValue (GetMaxSize ()));
       QueueSize queueSize (BYTES, m_queueLimit);
+      queue0->SetMaxSize (queueSize);
       queue1->SetMaxSize (queueSize);
-      queue2->SetMaxSize (queueSize);
+      AddInternalQueue (queue0);
       AddInternalQueue (queue1);
-      AddInternalQueue (queue2);
     }
 
   if (GetNInternalQueues () != 2)
@@ -432,13 +436,13 @@ DualQCoupledPi2QueueDisc::CheckConfig (void)
       return false;
     }
 
-  if (GetInternalQueue (0)->GetMaxSize ().GetValue () < m_queueLimit)
+  if (GetInternalQueue (CLASSIC)->GetMaxSize ().GetValue () < m_queueLimit)
     {
       NS_LOG_ERROR ("The size of the internal Classic traffic queue is less than the queue disc limit");
       return false;
     }
 
-  if (GetInternalQueue (1)->GetMaxSize ().GetValue() < m_queueLimit)
+  if (GetInternalQueue (L4S)->GetMaxSize ().GetValue() < m_queueLimit)
     {
       NS_LOG_ERROR ("The size of the internal L4S traffic queue is less than the queue disc limit");
       return false;

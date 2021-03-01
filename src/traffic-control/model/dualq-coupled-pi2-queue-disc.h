@@ -136,7 +136,7 @@ private:
    * \param cqTime Classic sojourn time
    * \return either 0 (Classic) or 1 (L4S)
    */
-  uint32_t Scheduler (void) const;
+  std::size_t Scheduler (void) const;
 
   // Values supplied by user
   Time m_target;                //!< Queue delay target for Classic traffic
