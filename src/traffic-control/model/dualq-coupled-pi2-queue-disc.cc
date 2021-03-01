@@ -242,12 +242,25 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
         {
           item = GetInternalQueue (1)->Dequeue ();
           double pPrimeL = Laqm (Simulator::Now () - item->GetTimeStamp ());
+          if (pPrimeL > m_pCL)
+            {
+              NS_LOG_DEBUG ("Laqm probability " << std::min<double> (pPrimeL, 1) << " is driving p_L");
+            }
+          else
+            {
+              NS_LOG_DEBUG ("coupled probability " << std::min<double> (m_pCL, 1) << " is driving p_L");
+            }
           double pL = std::max<double> (pPrimeL, m_pCL);
           pL = std::min<double> (pL, 1); // clamp p_L at 1
           if (Recur (pL))
             {
               bool retval = Mark (item, UNFORCED_L4S_MARK);
               NS_ASSERT_MSG (retval == true, "Make sure we can mark in L4S queue");
+              NS_LOG_DEBUG ("L-queue packet is marked");
+            }
+          else
+            {
+              NS_LOG_DEBUG ("L-queue packet is not marked");
             }
           return item;
         }
@@ -259,13 +272,16 @@ DualQCoupledPi2QueueDisc::DoDequeue ()
               if (!Mark (item, UNFORCED_CLASSIC_MARK))
                 {
                   DropAfterDequeue (item, UNFORCED_CLASSIC_DROP);
+                  NS_LOG_DEBUG ("C-queue packet is dropped");
                   continue;
                 }
               else
                 {
+                  NS_LOG_DEBUG ("C-queue packet is marked");
                   return item;
                 }
             }
+          NS_LOG_DEBUG ("C-queue packet is neither marked nor dropped");
           return item;
         }
     }
