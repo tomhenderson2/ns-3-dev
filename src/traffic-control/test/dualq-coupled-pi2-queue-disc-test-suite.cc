@@ -137,6 +137,7 @@ DualQCoupledPi2QueueDiscTestCase::RunPiSquareTest (void)
 
   uint32_t qSize = 50;
   Ptr<DualQCoupledPi2QueueDisc> queue = CreateObject<DualQCoupledPi2QueueDisc> ();
+  queue->SetAttribute ("Mtu", UintegerValue (1500));
 
   // test 1: simple enqueue/dequeue with defaults, no drops
 
@@ -198,6 +199,7 @@ DualQCoupledPi2QueueDiscTestCase::RunPiSquareTest (void)
 
   // test 2: more data with defaults, unforced drops but no forced drops
   queue = CreateObject<DualQCoupledPi2QueueDisc> ();
+  queue->SetAttribute ("Mtu", UintegerValue (1500));
   pktSize = 1000;  // pktSize != 0 because DequeueThreshold always works in bytes
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("QueueLimit", UintegerValue (qSize)), true,
                          "Verify that we can actually set the attribute QueueLimit");
@@ -207,13 +209,11 @@ DualQCoupledPi2QueueDiscTestCase::RunPiSquareTest (void)
                          "Verify that we can actually set the attribute B");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Tupdate", TimeValue (Seconds (0.016))), true,
                          "Verify that we can actually set the attribute Tupdate");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Supdate", TimeValue (Seconds (0.0))), true,
-                         "Verify that we can actually set the attribute Supdate");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("L4SMarkThresold", TimeValue (Seconds (0.001))), true,
                          "Verify that we can actually set the attribute L4SMarkThresold");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("K", UintegerValue (2)), true,
+  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("K", DoubleValue (2)), true,
                          "Verify that we can actually set the attribute K");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("ClassicQueueDelayReference", TimeValue (Seconds (0.15))), true,
+  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Target", TimeValue (Seconds (0.15))), true,
                          "Verify that we can actually set the attribute QueueDelayReference");
   queue->Initialize ();
   EnqueueWithDelay (queue, pktSize, 200, StringValue ("L4S"));
@@ -231,6 +231,7 @@ DualQCoupledPi2QueueDiscTestCase::RunPiSquareTest (void)
 
   // test 3: Test by sending L4S traffic only
   queue = CreateObject<DualQCoupledPi2QueueDisc> ();
+  queue->SetAttribute ("Mtu", UintegerValue (1500));
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("QueueLimit", UintegerValue (qSize)), true,
                          "Verify that we can actually set the attribute QueueLimit");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("A", DoubleValue (10)), true,
@@ -239,13 +240,11 @@ DualQCoupledPi2QueueDiscTestCase::RunPiSquareTest (void)
                          "Verify that we can actually set the attribute B");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Tupdate", TimeValue (Seconds (0.016))), true,
                          "Verify that we can actually set the attribute Tupdate");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Supdate", TimeValue (Seconds (0.0))), true,
-                         "Verify that we can actually set the attribute Supdate");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("L4SMarkThresold", TimeValue (Seconds (0.001))), true,
                          "Verify that we can actually set the attribute L4SMarkThresold");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("K", UintegerValue (2)), true,
+  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("K", DoubleValue (2)), true,
                          "Verify that we can actually set the attribute K");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("ClassicQueueDelayReference", TimeValue (Seconds (0.15))), true,
+  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Target", TimeValue (Seconds (0.15))), true,
                          "Verify that we can actually set the attribute QueueDelayReference");
   queue->Initialize ();
   EnqueueWithDelay (queue, pktSize, 400, StringValue ("L4S"));
@@ -262,6 +261,7 @@ DualQCoupledPi2QueueDiscTestCase::RunPiSquareTest (void)
 
   // test 4: Test by sending Classic traffic only
   queue = CreateObject<DualQCoupledPi2QueueDisc> ();
+  queue->SetAttribute ("Mtu", UintegerValue (1500));
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("QueueLimit", UintegerValue (qSize)), true,
                          "Verify that we can actually set the attribute QueueLimit");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("A", DoubleValue (10)), true,
@@ -270,13 +270,11 @@ DualQCoupledPi2QueueDiscTestCase::RunPiSquareTest (void)
                          "Verify that we can actually set the attribute B");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Tupdate", TimeValue (Seconds (0.016))), true,
                          "Verify that we can actually set the attribute Tupdate");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Supdate", TimeValue (Seconds (0.0))), true,
-                         "Verify that we can actually set the attribute Supdate");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("L4SMarkThresold", TimeValue (Seconds (0.001))), true,
                          "Verify that we can actually set the attribute L4SMarkThresold");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("K", UintegerValue (2)), true,
+  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("K", DoubleValue (2)), true,
                          "Verify that we can actually set the attribute K");
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("ClassicQueueDelayReference", TimeValue (Seconds (0.15))), true,
+  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Target", TimeValue (Seconds (0.15))), true,
                          "Verify that we can actually set the attribute QueueDelayReference");
   queue->Initialize ();
   EnqueueWithDelay (queue, pktSize, 400, StringValue ("Classic"));
@@ -348,7 +346,7 @@ static class DualQCoupledPi2QueueDiscTestSuite : public TestSuite
 {
 public:
   DualQCoupledPi2QueueDiscTestSuite ()
-    : TestSuite ("dual-q-coupled-pi-square-queue-disc", UNIT)
+    : TestSuite ("dualq-coupled-pi2-queue-disc", UNIT)
   {
     AddTestCase (new DualQCoupledPi2QueueDiscTestCase (), TestCase::QUICK);
   }
