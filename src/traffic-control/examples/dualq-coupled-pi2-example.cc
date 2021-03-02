@@ -40,7 +40,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("DualQCoupledPiSquareExample");
+NS_LOG_COMPONENT_DEFINE ("DualQCoupledPi2Example");
 
 uint32_t checkTimes;
 double avgQueueDiscSize;
@@ -71,9 +71,9 @@ std::stringstream filePlotQueueDiscAvg;
 void
 CheckQueueDiscSize (Ptr<QueueDisc> queue)
 {
-  uint32_t qSize = StaticCast<DualQCoupledPiSquareQueueDisc> (queue)->GetQueueSize ();
+  QueueSize qSize = queue->GetCurrentSize ();
 
-  avgQueueDiscSize += qSize;
+  avgQueueDiscSize += qSize.GetValue ();
   checkTimes++;
 
   // check queue disc size every 1/100 of a second
@@ -153,17 +153,15 @@ BuildAppsTest ()
 int
 main (int argc, char *argv[])
 {
-  LogComponentEnable ("DualQCoupledPiSquareQueueDisc", LOG_LEVEL_INFO);
-
-  std::string dualQCoupledPiSquareLinkDataRate = "1.5Mbps";
-  std::string dualQCoupledPiSquareLinkDelay = "20ms";
+  std::string dualQCoupledPi2LinkDataRate = "1.5Mbps";
+  std::string dualQCoupledPi2LinkDelay = "20ms";
 
   std::string pathOut;
   bool writeForPlot = false;
   bool writePcap = false;
   bool flowMonitor = false;
 
-  bool printDualQCoupledPiSquareStats = true;
+  bool printDualQCoupledPi2Stats = true;
 
   global_start_time = 0.0;
   sink_start_time = global_start_time;
@@ -200,16 +198,11 @@ main (int argc, char *argv[])
 
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (1000));
   Config::SetDefault ("ns3::TcpSocket::DelAckCount", UintegerValue (1));
-  Config::SetDefault ("ns3::TcpSocketBase::EcnMode", StringValue ("ClassicEcn"));
-  GlobalValue::Bind ("ChecksumEnabled", BooleanValue (false));
+  Config::SetDefault ("ns3::TcpSocketBase::UseEcn", StringValue ("On"));
 
-  uint32_t meanPktSize = 1000;
-
-  // DualQCoupledPiSquare parameters
-  NS_LOG_INFO ("Set DualQCoupledPiSquare params");
-  Config::SetDefault ("ns3::DualQCoupledPiSquareQueueDisc::Mode", StringValue ("QUEUE_DISC_MODE_PACKETS"));
-  Config::SetDefault ("ns3::DualQCoupledPiSquareQueueDisc::MeanPktSize", UintegerValue (meanPktSize));
-  Config::SetDefault ("ns3::DualQCoupledPiSquareQueueDisc::QueueLimit", UintegerValue (100));
+  // DualQCoupledPi2 parameters
+  NS_LOG_INFO ("Set DualQCoupledPi2 params");
+  Config::SetDefault ("ns3::DualQCoupledPi2QueueDisc::QueueLimit", UintegerValue (100));
 
   NS_LOG_INFO ("Install internet stack on all nodes.");
   InternetStackHelper internet;
@@ -219,9 +212,9 @@ main (int argc, char *argv[])
   uint16_t handle = tchPfifo.SetRootQueueDisc ("ns3::PfifoFastQueueDisc");
   tchPfifo.AddInternalQueues (handle, 3, "ns3::DropTailQueue", "MaxSize", StringValue ("1000p"));
 
-  TrafficControlHelper tchDualQCoupledPiSquare;
-  handle = tchDualQCoupledPiSquare.SetRootQueueDisc ("ns3::DualQCoupledPiSquareQueueDisc");
-  tchDualQCoupledPiSquare.AddInternalQueues (handle, 2, "ns3::DropTailQueue", "MaxSize", StringValue ("1000p"));
+  TrafficControlHelper tch;
+  handle = tch.SetRootQueueDisc ("ns3::DualQCoupledPi2QueueDisc");
+  tch.AddInternalQueues (handle, 2, "ns3::DropTailQueue", "MaxSize", StringValue ("1000p"));
 
   NS_LOG_INFO ("Create channels");
   PointToPointHelper p2p;
@@ -247,11 +240,11 @@ main (int argc, char *argv[])
   tchPfifo.Install (devn1n2);
 
   p2p.SetQueue ("ns3::DropTailQueue");
-  p2p.SetDeviceAttribute ("DataRate", StringValue (dualQCoupledPiSquareLinkDataRate));
-  p2p.SetChannelAttribute ("Delay", StringValue (dualQCoupledPiSquareLinkDelay));
+  p2p.SetDeviceAttribute ("DataRate", StringValue (dualQCoupledPi2LinkDataRate));
+  p2p.SetChannelAttribute ("Delay", StringValue (dualQCoupledPi2LinkDelay));
   devn2n3 = p2p.Install (n2n3);
-  // only backbone link has DualQCoupledPiSquare queue disc
-  queueDiscs = tchDualQCoupledPiSquare.Install (devn2n3);
+  // only backbone link has DualQCoupledPi2 queue disc
+  queueDiscs = tch.Install (devn2n3);
 
   p2p.SetQueue ("ns3::DropTailQueue");
   p2p.SetDeviceAttribute ("DataRate", StringValue ("10Mbps"));
@@ -327,9 +320,9 @@ main (int argc, char *argv[])
       flowmon->SerializeToXmlFile (stmp.str ().c_str (), false, false);
     }
 
-  if (printDualQCoupledPiSquareStats)
+  if (printDualQCoupledPi2Stats)
     {
-      std::cout << "*** DualQCoupledPiSquare stats from Node 2 queue ***" << std::endl;
+      std::cout << "*** DualQCoupledPi2 stats from Node 2 queue ***" << std::endl;
       std::cout << st << std::endl;
     }
 

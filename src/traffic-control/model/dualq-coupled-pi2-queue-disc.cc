@@ -77,7 +77,6 @@ TypeId DualQCoupledPi2QueueDisc::GetTypeId (void)
                    MakeTimeAccessor (&DualQCoupledPi2QueueDisc::m_tShift),
                    MakeTimeChecker ())
     .AddAttribute ("QueueLimit",
-                   "Queue limit in bytes/packets",
                    "Queue limit in bytes",
                    UintegerValue (1562500), // 250 ms at 50 Mbps
                    MakeUintegerAccessor (&DualQCoupledPi2QueueDisc::m_queueLimit),
@@ -155,7 +154,7 @@ DualQCoupledPi2QueueDisc::SetQueueLimit (uint32_t lim)
 }
 
 uint32_t
-DualQCoupledPi2QueueDisc::GetQueueSize (void)
+DualQCoupledPi2QueueDisc::GetQueueSize (void) const
 {
   NS_LOG_FUNCTION (this);
   return (GetInternalQueue (CLASSIC)->GetNBytes () + GetInternalQueue (L4S)->GetNBytes ());

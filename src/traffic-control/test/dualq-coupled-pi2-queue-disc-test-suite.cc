@@ -20,7 +20,7 @@
  */
 
 #include "ns3/test.h"
-#include "ns3/dual-q-coupled-pi-square-queue-disc.h"
+#include "ns3/dualq-coupled-pi2-queue-disc.h"
 #include "ns3/drop-tail-queue.h"
 #include "ns3/uinteger.h"
 #include "ns3/string.h"
@@ -112,49 +112,38 @@ DualQueueClassicQueueDiscTestItem::IsL4S (void)
   return false;
 }
 
-class DualQCoupledPiSquareQueueDiscTestCase : public TestCase
+class DualQCoupledPi2QueueDiscTestCase : public TestCase
 {
 public:
-  DualQCoupledPiSquareQueueDiscTestCase ();
+  DualQCoupledPi2QueueDiscTestCase ();
   virtual void DoRun (void);
 private:
-  void Enqueue (Ptr<DualQCoupledPiSquareQueueDisc> queue, uint32_t size, uint32_t nPkt, StringValue trafficType);
-  void EnqueueWithDelay (Ptr<DualQCoupledPiSquareQueueDisc> queue, uint32_t size, uint32_t nPkt, StringValue trafficType);
-  void Dequeue (Ptr<DualQCoupledPiSquareQueueDisc> queue, uint32_t nPkt);
-  void DequeueWithDelay (Ptr<DualQCoupledPiSquareQueueDisc> queue, double delay, uint32_t nPkt);
-  void RunPiSquareTest (StringValue mode);
+  void Enqueue (Ptr<DualQCoupledPi2QueueDisc> queue, uint32_t size, uint32_t nPkt, StringValue trafficType);
+  void EnqueueWithDelay (Ptr<DualQCoupledPi2QueueDisc> queue, uint32_t size, uint32_t nPkt, StringValue trafficType);
+  void Dequeue (Ptr<DualQCoupledPi2QueueDisc> queue, uint32_t nPkt);
+  void DequeueWithDelay (Ptr<DualQCoupledPi2QueueDisc> queue, double delay, uint32_t nPkt);
+  void RunPiSquareTest (void);
 };
 
-DualQCoupledPiSquareQueueDiscTestCase::DualQCoupledPiSquareQueueDiscTestCase ()
+DualQCoupledPi2QueueDiscTestCase::DualQCoupledPi2QueueDiscTestCase ()
   : TestCase ("Sanity check on the DualQ Coupled PI Square queue disc implementation")
 {
 }
 
 void
-DualQCoupledPiSquareQueueDiscTestCase::RunPiSquareTest (StringValue mode)
+DualQCoupledPi2QueueDiscTestCase::RunPiSquareTest (void)
 {
-  uint32_t pktSize = 0;
-
-  // 1 for packets; pktSize for bytes
-  uint32_t modeSize = 1;
+  uint32_t pktSize = 1000;
 
   uint32_t qSize = 50;
-  Ptr<DualQCoupledPiSquareQueueDisc> queue = CreateObject<DualQCoupledPiSquareQueueDisc> ();
-
+  Ptr<DualQCoupledPi2QueueDisc> queue = CreateObject<DualQCoupledPi2QueueDisc> ();
 
   // test 1: simple enqueue/dequeue with defaults, no drops
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Mode", mode), true,
-                         "Verify that we can actually set the attribute Mode");
 
   Address dest;
 
-  if (queue->GetMode () == DualQCoupledPiSquareQueueDisc::QUEUE_DISC_MODE_BYTES)
-    {
-      // pktSize should be same as MeanPktSize to avoid performance gap between byte and packet mode
-      pktSize = 1000;
-      modeSize = pktSize;
-      qSize = qSize * modeSize;
-    }
+  // pktSize should be same as MeanPktSize to avoid performance gap between byte and packet mode
+  qSize = qSize * pktSize;
 
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("QueueLimit", UintegerValue (qSize)), true,
                          "Verify that we can actually set the attribute QueueLimit");
@@ -170,32 +159,32 @@ DualQCoupledPiSquareQueueDiscTestCase::RunPiSquareTest (StringValue mode)
   p8 = Create<Packet> (pktSize);
 
   queue->Initialize ();
-  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 0 * modeSize, "There should be no packets in there");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 0 * pktSize, "There should be no packets in there");
   queue->Enqueue (Create<DualQueueClassicQueueDiscTestItem> (p1, dest, 0));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 1 * modeSize, "There should be one packet in there");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 1 * pktSize, "There should be one packet in there");
   queue->Enqueue (Create<DualQueueClassicQueueDiscTestItem> (p2, dest, 0));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 2 * modeSize, "There should be two packets in there");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 2 * pktSize, "There should be two packets in there");
   queue->Enqueue (Create<DualQueueClassicQueueDiscTestItem> (p3, dest, 0));
   queue->Enqueue (Create<DualQueueClassicQueueDiscTestItem> (p4, dest, 0));
   queue->Enqueue (Create<DualQueueL4SQueueDiscTestItem> (p5, dest, 0));
   queue->Enqueue (Create<DualQueueL4SQueueDiscTestItem> (p6, dest, 0));
   queue->Enqueue (Create<DualQueueL4SQueueDiscTestItem> (p7, dest, 0));
   queue->Enqueue (Create<DualQueueL4SQueueDiscTestItem> (p8, dest, 0));
-  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 8 * modeSize, "There should be eight packets in there");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 8 * pktSize, "There should be eight packets in there");
 
   Ptr<QueueDiscItem> item;
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the first packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 7 * modeSize, "There should be seven packets in there");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 7 * pktSize, "There should be seven packets in there");
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the second packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 6 * modeSize, "There should be six packet in there");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 6 * pktSize, "There should be six packet in there");
 
   item = queue->Dequeue ();
   NS_TEST_EXPECT_MSG_EQ ((item != 0), true, "I want to remove the third packet");
-  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 5 * modeSize, "There should be five packets in there");
+  NS_TEST_EXPECT_MSG_EQ (queue->GetQueueSize (), 5 * pktSize, "There should be five packets in there");
 
   item = queue->Dequeue ();
   item = queue->Dequeue ();
@@ -208,10 +197,8 @@ DualQCoupledPiSquareQueueDiscTestCase::RunPiSquareTest (StringValue mode)
 
 
   // test 2: more data with defaults, unforced drops but no forced drops
-  queue = CreateObject<DualQCoupledPiSquareQueueDisc> ();
+  queue = CreateObject<DualQCoupledPi2QueueDisc> ();
   pktSize = 1000;  // pktSize != 0 because DequeueThreshold always works in bytes
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Mode", mode), true,
-                         "Verify that we can actually set the attribute Mode");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("QueueLimit", UintegerValue (qSize)), true,
                          "Verify that we can actually set the attribute QueueLimit");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("A", DoubleValue (10)), true,
@@ -234,18 +221,16 @@ DualQCoupledPiSquareQueueDiscTestCase::RunPiSquareTest (StringValue mode)
   DequeueWithDelay (queue, 0.012, 400);
   Simulator::Stop (Seconds (8.0));
   Simulator::Run ();
-  uint32_t test2ClassicMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPiSquareQueueDisc::UNFORCED_CLASSIC_MARK);
-  uint32_t test2L4SMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPiSquareQueueDisc::UNFORCED_L4S_MARK);
+  uint32_t test2ClassicMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPi2QueueDisc::UNFORCED_CLASSIC_MARK);
+  uint32_t test2L4SMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPi2QueueDisc::UNFORCED_L4S_MARK);
   NS_TEST_EXPECT_MSG_NE (test2ClassicMark, 0, "There should some unforced classic marks");
   NS_TEST_EXPECT_MSG_NE (test2L4SMark, 0, "There should some unforced l4s marks");
   NS_TEST_EXPECT_MSG_GT (test2L4SMark, test2ClassicMark, "Packets of L4S traffic should have more unforced marks than packets of Classic traffic");
   QueueDisc::Stats st = queue->GetStats ();
-  NS_TEST_EXPECT_MSG_NE (st.GetNDroppedPackets (DualQCoupledPiSquareQueueDisc::FORCED_DROP), 0, "There should be some forced drops");
+  NS_TEST_EXPECT_MSG_NE (st.GetNDroppedPackets (DualQCoupledPi2QueueDisc::FORCED_DROP), 0, "There should be some forced drops");
 
   // test 3: Test by sending L4S traffic only
-  queue = CreateObject<DualQCoupledPiSquareQueueDisc> ();
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Mode", mode), true,
-                         "Verify that we can actually set the attribute Mode");
+  queue = CreateObject<DualQCoupledPi2QueueDisc> ();
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("QueueLimit", UintegerValue (qSize)), true,
                          "Verify that we can actually set the attribute QueueLimit");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("A", DoubleValue (10)), true,
@@ -268,17 +253,15 @@ DualQCoupledPiSquareQueueDiscTestCase::RunPiSquareTest (StringValue mode)
   Simulator::Stop (Seconds (8.0));
   Simulator::Run ();
   st = queue->GetStats ();
-  uint32_t test3ClassicDrop = queue->GetStats ().GetNMarkedPackets (DualQCoupledPiSquareQueueDisc::UNFORCED_CLASSIC_DROP);
+  uint32_t test3ClassicDrop = queue->GetStats ().GetNMarkedPackets (DualQCoupledPi2QueueDisc::UNFORCED_CLASSIC_DROP);
   NS_TEST_EXPECT_MSG_EQ (test3ClassicDrop, 0, "There should be zero unforced classic drops since only L4S traffic is pumped ");
-  uint32_t test3ClassicMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPiSquareQueueDisc::UNFORCED_CLASSIC_MARK);
+  uint32_t test3ClassicMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPi2QueueDisc::UNFORCED_CLASSIC_MARK);
   NS_TEST_EXPECT_MSG_EQ (test3ClassicMark, 0, "There should be zero unforced classic marks since only L4S traffic is pumped");
-  uint32_t test3L4SMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPiSquareQueueDisc::UNFORCED_L4S_MARK);
+  uint32_t test3L4SMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPi2QueueDisc::UNFORCED_L4S_MARK);
   NS_TEST_EXPECT_MSG_NE (test3L4SMark, 0, "There should be some L4S marks");
 
   // test 4: Test by sending Classic traffic only
-  queue = CreateObject<DualQCoupledPiSquareQueueDisc> ();
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("Mode", mode), true,
-                         "Verify that we can actually set the attribute Mode");
+  queue = CreateObject<DualQCoupledPi2QueueDisc> ();
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("QueueLimit", UintegerValue (qSize)), true,
                          "Verify that we can actually set the attribute QueueLimit");
   NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("A", DoubleValue (10)), true,
@@ -300,16 +283,16 @@ DualQCoupledPiSquareQueueDiscTestCase::RunPiSquareTest (StringValue mode)
   DequeueWithDelay (queue, 0.012, 400);
   Simulator::Stop (Seconds (8.0));
   Simulator::Run ();
-  uint32_t test4ClassicDrop = queue->GetStats ().GetNMarkedPackets (DualQCoupledPiSquareQueueDisc::UNFORCED_CLASSIC_DROP);
+  uint32_t test4ClassicDrop = queue->GetStats ().GetNMarkedPackets (DualQCoupledPi2QueueDisc::UNFORCED_CLASSIC_DROP);
   NS_TEST_EXPECT_MSG_EQ (test4ClassicDrop, 0, "There should be zero unforced classic drops since packets are ECN capable ");
-  uint32_t test4ClassicMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPiSquareQueueDisc::UNFORCED_CLASSIC_MARK);
+  uint32_t test4ClassicMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPi2QueueDisc::UNFORCED_CLASSIC_MARK);
   NS_TEST_EXPECT_MSG_NE (test4ClassicMark, 0, "There should be some unforced classic marks");
-  uint32_t test4L4SMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPiSquareQueueDisc::UNFORCED_L4S_MARK);
+  uint32_t test4L4SMark = queue->GetStats ().GetNMarkedPackets (DualQCoupledPi2QueueDisc::UNFORCED_L4S_MARK);
   NS_TEST_EXPECT_MSG_EQ (test4L4SMark, 0, "There should be zero L4S marks since only Classic traffic is pumped");
 }
 
 void
-DualQCoupledPiSquareQueueDiscTestCase::Enqueue (Ptr<DualQCoupledPiSquareQueueDisc> queue, uint32_t size, uint32_t nPkt, StringValue trafficType)
+DualQCoupledPi2QueueDiscTestCase::Enqueue (Ptr<DualQCoupledPi2QueueDisc> queue, uint32_t size, uint32_t nPkt, StringValue trafficType)
 {
   Address dest;
   for (uint32_t i = 0; i < nPkt; i++)
@@ -326,18 +309,18 @@ DualQCoupledPiSquareQueueDiscTestCase::Enqueue (Ptr<DualQCoupledPiSquareQueueDis
 }
 
 void
-DualQCoupledPiSquareQueueDiscTestCase::EnqueueWithDelay (Ptr<DualQCoupledPiSquareQueueDisc> queue, uint32_t size, uint32_t nPkt, StringValue trafficType)
+DualQCoupledPi2QueueDiscTestCase::EnqueueWithDelay (Ptr<DualQCoupledPi2QueueDisc> queue, uint32_t size, uint32_t nPkt, StringValue trafficType)
 {
   Address dest;
   double delay = 0.01;  // enqueue packets with delay
   for (uint32_t i = 0; i < nPkt; i++)
     {
-      Simulator::Schedule (Time (Seconds (i * delay)), &DualQCoupledPiSquareQueueDiscTestCase::Enqueue, this, queue, size, 1, trafficType);
+      Simulator::Schedule (Time (Seconds (i * delay)), &DualQCoupledPi2QueueDiscTestCase::Enqueue, this, queue, size, 1, trafficType);
     }
 }
 
 void
-DualQCoupledPiSquareQueueDiscTestCase::Dequeue (Ptr<DualQCoupledPiSquareQueueDisc> queue, uint32_t nPkt)
+DualQCoupledPi2QueueDiscTestCase::Dequeue (Ptr<DualQCoupledPi2QueueDisc> queue, uint32_t nPkt)
 {
   for (uint32_t i = 0; i < nPkt; i++)
     {
@@ -346,28 +329,27 @@ DualQCoupledPiSquareQueueDiscTestCase::Dequeue (Ptr<DualQCoupledPiSquareQueueDis
 }
 
 void
-DualQCoupledPiSquareQueueDiscTestCase::DequeueWithDelay (Ptr<DualQCoupledPiSquareQueueDisc> queue, double delay, uint32_t nPkt)
+DualQCoupledPi2QueueDiscTestCase::DequeueWithDelay (Ptr<DualQCoupledPi2QueueDisc> queue, double delay, uint32_t nPkt)
 {
   for (uint32_t i = 0; i < nPkt; i++)
     {
-      Simulator::Schedule (Time (Seconds ((i + 1) * delay)), &DualQCoupledPiSquareQueueDiscTestCase::Dequeue, this, queue, 1);
+      Simulator::Schedule (Time (Seconds ((i + 1) * delay)), &DualQCoupledPi2QueueDiscTestCase::Dequeue, this, queue, 1);
     }
 }
 
 void
-DualQCoupledPiSquareQueueDiscTestCase::DoRun (void)
+DualQCoupledPi2QueueDiscTestCase::DoRun (void)
 {
-  RunPiSquareTest (StringValue ("QUEUE_DISC_MODE_PACKETS"));
-  RunPiSquareTest (StringValue ("QUEUE_DISC_MODE_BYTES"));
+  RunPiSquareTest ();
   Simulator::Destroy ();
 }
 
-static class DualQCoupledPiSquareQueueDiscTestSuite : public TestSuite
+static class DualQCoupledPi2QueueDiscTestSuite : public TestSuite
 {
 public:
-  DualQCoupledPiSquareQueueDiscTestSuite ()
+  DualQCoupledPi2QueueDiscTestSuite ()
     : TestSuite ("dual-q-coupled-pi-square-queue-disc", UNIT)
   {
-    AddTestCase (new DualQCoupledPiSquareQueueDiscTestCase (), TestCase::QUICK);
+    AddTestCase (new DualQCoupledPi2QueueDiscTestCase (), TestCase::QUICK);
   }
-} g_DualQCoupledPiSquareQueueTestSuite;
+} g_DualQCoupledPi2QueueTestSuite;
