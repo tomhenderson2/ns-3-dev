@@ -14,4 +14,5 @@ Traffic Control Layer
    fq-codel
    cobalt
    pie
+   fq-pie
    mq
