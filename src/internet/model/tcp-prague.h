@@ -157,7 +157,6 @@ public:
 
   // documented in base class
   virtual Ptr<TcpCongestionOps> Fork ();
-  virtual void ReduceCwnd (Ptr<TcpSocketState> tcb);
   virtual void CwndEvent (Ptr<TcpSocketState> tcb,
                           const TcpSocketState::TcpCAEvent_t event);
   virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,

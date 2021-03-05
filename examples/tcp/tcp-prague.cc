@@ -125,9 +125,9 @@
 //
 // Program options
 // ---------------
-//    --firstTcpType:       First TCP type (cubic, prague, or reno) [prague]
-//    --secondTcpType:      Second TCP type (cubic, prague, or reno) [cubic]
-//    --m3QueueType:        M3 queue type (fq, dualq, or codel) [fq]
+//    --firstTcpType:       First TCP type (cubic, dctcp, prague, or linuxreno) [prague]
+//    --secondTcpType:      Second TCP type (cubic, dctcp, prague, or linuxreno) [cubic]
+//    --m3QueueType:        M3 queue type (fq or dualq) [dualq]
 //    --baseRtt:            base RTT [80ms]
 //    --controlScenario:    control scenario (disable M1 bottleneck) [false]
 //    --link3rate:          data rate of link 3 for FIFO scenarios [50Mbps]
@@ -293,22 +293,19 @@ ScheduleFirstPacketSinkConnection (void)
 void
 ScheduleSecondTcpCwndTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContextFailSafe ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeBoundCallback (&TraceSecondCwnd, ofStream));
-//  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeBoundCallback (&TraceSecondCwnd, ofStream));
+  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeBoundCallback (&TraceSecondCwnd, ofStream));
 }
 
 void
 ScheduleSecondTcpRttTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContextFailSafe ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/RTT", MakeBoundCallback (&TraceSecondRtt, ofStream));
-//  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/RTT", MakeBoundCallback (&TraceSecondRtt, ofStream));
+  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/RTT", MakeBoundCallback (&TraceSecondRtt, ofStream));
 }
 
 void
 ScheduleSecondPacketSinkConnection (void)
 {
-  Config::ConnectWithoutContextFailSafe ("/NodeList/10/ApplicationList/*/$ns3::PacketSink/Rx", MakeCallback (&TraceSecondRx));
-  // Config::ConnectWithoutContext ("/NodeList/10/ApplicationList/*/$ns3::PacketSink/Rx", MakeCallback (&TraceSecondRx));
+  Config::ConnectWithoutContext ("/NodeList/10/ApplicationList/*/$ns3::PacketSink/Rx", MakeCallback (&TraceSecondRx));
 }
 
 int
@@ -318,27 +315,27 @@ main (int argc, char *argv[])
   // variables not configured at command line               //
   ////////////////////////////////////////////////////////////
   Time stopTime = Seconds (70);
-  Time baseRtt = MilliSeconds (80);
+  Time baseRtt = MilliSeconds (20);
   uint32_t pingSize = 100; // bytes
   Time pingInterval = MilliSeconds (100);
   Time marksSamplingInterval = MilliSeconds (100);
   Time throughputSamplingInterval = MilliSeconds (200);
   DataRate link3Rate ("50Mbps");
   double link5RateRatio = 0.95;
-  std::string pingTraceFile = "tsvwg-scenarios-ping.dat";
-  std::string firstTcpRttTraceFile = "tsvwg-scenarios-first-tcp-rtt.dat";
-  std::string firstTcpCwndTraceFile = "tsvwg-scenarios-first-tcp-cwnd.dat";
-  std::string firstTcpThroughputTraceFile = "tsvwg-scenarios-first-tcp-throughput.dat";
-  std::string secondTcpRttTraceFile = "tsvwg-scenarios-second-tcp-rtt.dat";
-  std::string secondTcpCwndTraceFile = "tsvwg-scenarios-second-tcp-cwnd.dat";
-  std::string secondTcpThroughputTraceFile = "tsvwg-scenarios-second-tcp-throughput.dat";
-  std::string m1DropTraceFile = "tsvwg-scenarios-m1-drops.dat";
-  std::string m1DropsFrequencyTraceFile = "tsvwg-scenarios-m1-drops-frequency.dat";
-  std::string m1LengthTraceFile = "tsvwg-scenarios-m1-length.dat";
-  std::string m3MarkTraceFile = "tsvwg-scenarios-m3-marks.dat";
-  std::string m3MarksFrequencyTraceFile = "tsvwg-scenarios-m3-marks-frequency.dat";
-  std::string m3DropTraceFile = "tsvwg-scenarios-m3-drops.dat";
-  std::string m3LengthTraceFile = "tsvwg-scenarios-m3-length.dat";
+  std::string pingTraceFile = "tcp-prague-example-ping.dat";
+  std::string firstTcpRttTraceFile = "tcp-prague-example-first-tcp-rtt.dat";
+  std::string firstTcpCwndTraceFile = "tcp-prague-example-first-tcp-cwnd.dat";
+  std::string firstTcpThroughputTraceFile = "tcp-prague-example-first-tcp-throughput.dat";
+  std::string secondTcpRttTraceFile = "tcp-prague-example-second-tcp-rtt.dat";
+  std::string secondTcpCwndTraceFile = "tcp-prague-example-second-tcp-cwnd.dat";
+  std::string secondTcpThroughputTraceFile = "tcp-prague-example-second-tcp-throughput.dat";
+  std::string m1DropTraceFile = "tcp-prague-example-m1-drops.dat";
+  std::string m1DropsFrequencyTraceFile = "tcp-prague-example-m1-drops-frequency.dat";
+  std::string m1LengthTraceFile = "tcp-prague-example-m1-length.dat";
+  std::string m3MarkTraceFile = "tcp-prague-example-m3-marks.dat";
+  std::string m3MarksFrequencyTraceFile = "tcp-prague-example-m3-marks-frequency.dat";
+  std::string m3DropTraceFile = "tcp-prague-example-m3-drops.dat";
+  std::string m3LengthTraceFile = "tcp-prague-example-m3-length.dat";
 
   ////////////////////////////////////////////////////////////
   // variables configured at command line                   //
@@ -348,7 +345,8 @@ main (int argc, char *argv[])
   std::string firstTcpType = "prague";
   std::string secondTcpType = "";
   bool enableSecondTcp = false;
-  std::string m3QueueType = "fq";
+  std::string m3QueueType = "dualq";
+  bool shouldPaceInitialWindow = false;
 
   ////////////////////////////////////////////////////////////
   // Override ns-3 defaults                                 //
@@ -369,6 +367,8 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::CoDelQueueDisc::UseEcn", BooleanValue (true));
   Config::SetDefault ("ns3::CoDelQueueDisc::CeThreshold", TimeValue (MilliSeconds (1)));
   Config::SetDefault ("ns3::CoDelQueueDisc::UseL4s", BooleanValue (true));
+  // Enable TCP pacing (Prague does this by default)
+  Config::SetDefault ("ns3::TcpSocketState::EnablePacing", BooleanValue (true));
 
   ////////////////////////////////////////////////////////////
   // command-line argument parsing                          //
@@ -376,11 +376,12 @@ main (int argc, char *argv[])
   CommandLine cmd;
   cmd.AddValue ("firstTcpType", "First TCP type (prague or reno)", firstTcpType);
   cmd.AddValue ("secondTcpType", "Second TCP type (prague or reno)", secondTcpType);
-  cmd.AddValue ("m3QueueType", "M3 queue type (fq or codel)", m3QueueType);
+  cmd.AddValue ("m3QueueType", "M3 queue type (fq or dualq)", m3QueueType);
   cmd.AddValue ("baseRtt", "base RTT", baseRtt);
   cmd.AddValue ("controlScenario", "control scenario (disable M1 bottleneck)", controlScenario);
   cmd.AddValue ("link3rate", "data rate of link 3 for FIFO scenarios", link3Rate);
   cmd.AddValue ("link5rateRatio", "ratio of data rate of link 5 to link 3", link5RateRatio);
+  cmd.AddValue ("shouldPaceInitialWindow", "Flag to enable/disable pacing of TCP initial window", shouldPaceInitialWindow);
   cmd.AddValue ("stopTime", "simulation stop time", stopTime);
   cmd.AddValue ("enablePcap", "enable Pcap", enablePcap);
   cmd.AddValue ("pingTraceFile", "filename for ping tracing", pingTraceFile);
@@ -399,32 +400,52 @@ main (int argc, char *argv[])
   cmd.AddValue ("m3LengthTraceFile", "filename for m3 queue length tracing", m3LengthTraceFile);
   cmd.Parse (argc, argv);
 
+  // Pace during TCP's initial window (Linux does not do this)
+  Config::SetDefault ("ns3::TcpSocketState::PaceInitialWindow", BooleanValue (shouldPaceInitialWindow));
   Config::SetDefault ("ns3::TcpSocketState::MaxPacingRate", DataRateValue (link3Rate));
   Time oneWayDelay = baseRtt / 2;
 
   TypeId firstTcpTypeId;
-  if (firstTcpType == "reno")
+  if (firstTcpType == "linuxreno")
     {
-      firstTcpTypeId = TcpNewReno::GetTypeId ();
+      firstTcpTypeId = TcpLinuxReno::GetTypeId ();
     }
   else if (firstTcpType == "prague")
     {
       firstTcpTypeId = TcpPrague::GetTypeId ();
     }
+  else if (firstTcpType == "dctcp")
+    {
+      firstTcpTypeId = TcpDctcp::GetTypeId ();
+    }
+  else if (firstTcpType == "cubic")
+    {
+      firstTcpTypeId = TcpCubic::GetTypeId ();
+    }
   else
     {
-      NS_FATAL_ERROR ("Fatal error:  tcp unsupported");
+      NS_FATAL_ERROR ("Fatal error:  tcp " << firstTcpType << " unsupported");
     }
   TypeId secondTcpTypeId;
-  if (secondTcpType == "reno")
+  if (secondTcpType == "linuxreno")
     {
       enableSecondTcp = true;
-      secondTcpTypeId = TcpNewReno::GetTypeId ();
+      secondTcpTypeId = TcpLinuxReno::GetTypeId ();
     }
   else if (secondTcpType == "prague")
     {
       enableSecondTcp = true;
       secondTcpTypeId = TcpPrague::GetTypeId ();
+    }
+  else if (secondTcpType == "dctcp")
+    {
+      enableSecondTcp = true;
+      secondTcpTypeId = TcpDctcp::GetTypeId ();
+    }
+  else if (secondTcpType == "cubic")
+    {
+      enableSecondTcp = true;
+      secondTcpTypeId = TcpCubic::GetTypeId ();
     }
   else if (secondTcpType == "")
     {
@@ -432,23 +453,24 @@ main (int argc, char *argv[])
     }
   else
     {
-      NS_FATAL_ERROR ("Fatal error:  tcp unsupported");
+      NS_FATAL_ERROR ("Fatal error:  tcp " << secondTcpType << " unsupported");
     }
   TypeId m3QueueTypeId;
   if (m3QueueType == "fq")
     {
       m3QueueTypeId = FqCoDelQueueDisc::GetTypeId ();
     }
-  else if (m3QueueType == "codel")
+  else if (m3QueueType == "dualq")
     {
-      m3QueueTypeId = CoDelQueueDisc::GetTypeId ();
+      m3QueueTypeId = DualQCoupledPi2QueueDisc::GetTypeId ();
     }
   else
     {
-      NS_FATAL_ERROR ("Fatal error:  m3QueueType unsupported");
+      NS_FATAL_ERROR ("Fatal error:  m3QueueType " << m3QueueType << " unsupported");
     }
 
   Config::SetDefault ("ns3::TcpSocketBase::UseEcn", StringValue ("On"));
+  Config::SetDefault ("ns3::TcpDctcp::UseEct0", BooleanValue (false));
 
   // Report on configuration
   NS_LOG_DEBUG ("first TCP: " << firstTcpTypeId.GetName () << "; second TCP: " << secondTcpTypeId.GetName () << "; M3 queue: " << m3QueueTypeId.GetName () << "; control: " << controlScenario);
@@ -462,11 +484,14 @@ main (int argc, char *argv[])
   std::ofstream firstTcpThroughputOfStream;
   firstTcpThroughputOfStream.open (firstTcpThroughputTraceFile.c_str (), std::ofstream::out);
   std::ofstream secondTcpRttOfStream;
-  secondTcpRttOfStream.open (secondTcpRttTraceFile.c_str (), std::ofstream::out);
   std::ofstream secondTcpCwndOfStream;
-  secondTcpCwndOfStream.open (secondTcpCwndTraceFile.c_str (), std::ofstream::out);
   std::ofstream secondTcpThroughputOfStream;
-  secondTcpThroughputOfStream.open (secondTcpThroughputTraceFile.c_str (), std::ofstream::out);
+  if (enableSecondTcp)
+    {
+      secondTcpRttOfStream.open (secondTcpRttTraceFile.c_str (), std::ofstream::out);
+      secondTcpCwndOfStream.open (secondTcpCwndTraceFile.c_str (), std::ofstream::out);
+      secondTcpThroughputOfStream.open (secondTcpThroughputTraceFile.c_str (), std::ofstream::out);
+    }
   std::ofstream m1DropOfStream;
   m1DropOfStream.open (m1DropTraceFile.c_str (), std::ofstream::out);
   std::ofstream m3DropOfStream;
@@ -691,16 +716,19 @@ main (int argc, char *argv[])
   Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleFirstPacketSinkConnection);
   Simulator::Schedule (throughputSamplingInterval, &TraceFirstThroughput, &firstTcpThroughputOfStream, throughputSamplingInterval);
   // Setup scheduled traces; TCP traces must be hooked after socket creation
-  Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondTcpRttTraceConnection, &secondTcpRttOfStream);
-  Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondTcpCwndTraceConnection, &secondTcpCwndOfStream);
-  Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondPacketSinkConnection);
-  Simulator::Schedule (throughputSamplingInterval, &TraceSecondThroughput, &secondTcpThroughputOfStream, throughputSamplingInterval);
+  if (enableSecondTcp)
+    {
+      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondTcpRttTraceConnection, &secondTcpRttOfStream);
+      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondTcpCwndTraceConnection, &secondTcpCwndOfStream);
+      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondPacketSinkConnection);
+      Simulator::Schedule (throughputSamplingInterval, &TraceSecondThroughput, &secondTcpThroughputOfStream, throughputSamplingInterval);
+    }
   Simulator::Schedule (marksSamplingInterval, &TraceMarksFrequency, &m3MarksFrequencyOfStream, marksSamplingInterval);
   Simulator::Schedule (marksSamplingInterval, &TraceDropsFrequency, &m1DropsFrequencyOfStream, marksSamplingInterval);
 
   if (enablePcap)
     {
-      p2p.EnablePcapAll ("tsvwg-scenarios", false);
+      p2p.EnablePcapAll ("tcp-prague-example", false);
     }
 
   Simulator::Stop (stopTime);
@@ -710,9 +738,12 @@ main (int argc, char *argv[])
   firstTcpCwndOfStream.close ();
   firstTcpRttOfStream.close ();
   firstTcpThroughputOfStream.close ();
-  secondTcpCwndOfStream.close ();
-  secondTcpRttOfStream.close ();
-  secondTcpThroughputOfStream.close ();
+  if (enableSecondTcp)
+    {
+      secondTcpCwndOfStream.close ();
+      secondTcpRttOfStream.close ();
+      secondTcpThroughputOfStream.close ();
+    }
   m1DropOfStream.close ();
   m3DropOfStream.close ();
   m3MarkOfStream.close ();

@@ -140,23 +140,15 @@ TcpPrague::Init (Ptr<TcpSocketState> tcb)
   NewRound (tcb);
 }
 
+// Step 9, Section 3.3 of RFC 8257 (DCTCP).  GetSsThresh() is called upon
+// entering the CWR state, and then later, when CWR is exited,
+// cwnd is set to ssthresh (this value).  bytesInFlight is ignored.
 uint32_t
-TcpPrague::GetSsThresh (Ptr<const TcpSocketState> state,
-                        uint32_t bytesInFlight)
+TcpPrague::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
 {
-  NS_LOG_FUNCTION (this << state << bytesInFlight);
-
-  return state->m_ssThresh;
-}
-
-void
-TcpPrague::ReduceCwnd (Ptr<TcpSocketState> tcb)
-{
-  NS_LOG_FUNCTION (this << tcb);
-
-  uint32_t cwnd_segs = tcb->m_cWnd / tcb->m_segmentSize;
-  double_t reduction = m_alpha * cwnd_segs / 2.0;
-  m_cWndCnt -= reduction;
+  NS_LOG_FUNCTION (this << tcb << bytesInFlight);
+  NS_ASSERT_MSG (m_alpha <= 1, "m_alpha not <= 1: " << m_alpha);
+  return static_cast<uint32_t> ((1 - m_alpha / 2.0) * tcb->m_cWnd);
 }
 
 uint32_t
@@ -217,6 +209,10 @@ TcpPrague::UpdateCwnd (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
       m_cWndCnt--;
       tcb->m_cWnd += tcb->m_segmentSize;
       CwndChanged (tcb);
+    }
+  else
+    {
+      NS_LOG_DEBUG ("No change to cwnd; m_cWndCnt: " << m_cWndCnt);
     }
 }
 
