@@ -1082,6 +1082,10 @@ TcpTxBuffer::BytesInFlight () const
                  "Count of sacked " << m_sackedOut << " and lost " << m_lostOut <<
                  " is out of sync with sent list size " << m_sentSize <<
                  " " << *this);
+  if (m_sackedOut > 0)
+    {
+      std::cout << Simulator::Now ().GetSeconds () << " m_sackedOut= " << m_sackedOut << std::endl;
+    }
   uint32_t leftOut = m_sackedOut + m_lostOut;
   uint32_t retrans = m_retrans;
 

@@ -32,6 +32,7 @@
 #include "ns3/tcp-tx-buffer.h"
 #include "ns3/tcp-rx-buffer.h"
 #include "ns3/rtt-estimator.h"
+#include "ns3/tcp-prr-recovery.h"
 
 #include "tcp-general-test.h"
 
@@ -42,7 +43,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpGeneralTest");
 TcpGeneralTest::TcpGeneralTest (const std::string &desc)
   : TestCase (desc),
     m_congControlTypeId (TcpNewReno::GetTypeId ()),
-    m_recoveryTypeId (TcpClassicRecovery::GetTypeId ()),
+    m_recoveryTypeId (TcpPrrRecovery::GetTypeId ()),
     m_remoteAddr (Ipv4Address::GetAny (), 4477)
 {
   NS_LOG_FUNCTION (this << desc);

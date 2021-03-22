@@ -25,6 +25,7 @@
 #include "tcp-socket-state.h"
 
 #include "ns3/log.h"
+#include "ns3/simulator.h"
 
 namespace ns3 {
 
@@ -74,6 +75,7 @@ TcpPrrRecovery::EnterRecovery (Ptr<TcpSocketState> tcb, uint32_t dupAckCount,
 {
   NS_LOG_FUNCTION (this << tcb << dupAckCount << unAckDataCount);
   NS_UNUSED (dupAckCount);
+  std::cout << Simulator::Now ().GetSeconds () << " Entering recovery; deliveredBytes = " << deliveredBytes << std::endl;
 
   m_prrOut = 0;
   m_prrDelivered = 0;

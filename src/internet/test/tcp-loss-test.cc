@@ -173,6 +173,7 @@ class TcpLossTestSuite : public TestSuite
 public:
   TcpLossTestSuite () : TestSuite ("tcp-loss-test", UNIT)
   {
+#if 0
     // For large transfer tests, the three sequence numbers passed in
     // are the segment (i.e. not byte) number that should be dropped first,
     // then the second drop, and then the last segment number to send
@@ -184,6 +185,9 @@ public:
     // second sequence number will evaluate to less than 1000 considering
     // the sequence space wrap, so check this case also.
     AddTestCase (new TcpLargeTransferLossTest (1000, 3294967, 3295100, "large-transfer-loss-with-wrap"), TestCase::EXTENSIVE);
+#endif
+    // https://gitlab.com/nsnam/ns-3-dev/-/issues/59
+    AddTestCase (new TcpLargeTransferLossTest (11, 40, 100, "check-prr-received"), TestCase::QUICK);
   }
 };
 
