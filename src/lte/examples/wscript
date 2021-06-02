@@ -55,6 +55,9 @@ def build(bld):
     obj = bld.create_ns3_program('lena-x2-handover-measures',
                                  ['lte'])
     obj.source = 'lena-x2-handover-measures.cc'
+    obj = bld.create_ns3_program('lte-tcp-x2-handover',
+                                 ['lte', 'config-store'])
+    obj.source = 'lte-tcp-x2-handover.cc'
     obj = bld.create_ns3_program('lena-frequency-reuse',
                                  ['lte'])
     obj.source = 'lena-frequency-reuse.cc'
