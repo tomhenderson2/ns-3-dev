@@ -182,6 +182,23 @@ public:
   typedef void (* UlSchedulingTracedCallback)
     (const uint32_t frame, const uint32_t subframe, const uint16_t rnti,
      const uint8_t mcs, const uint16_t tbsSize);
+
+  /**
+   * TracedCallback signature for downlink CQI reporting events.
+   *
+   * \param [in] report downlink CQI report
+   */
+  typedef void (* DlCqiReportTracedCallback)
+    (const FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& report);
+
+  /**
+   * TracedCallback signature for downlink CQI reporting events.
+   *
+   * \param [in] report downlink CQI report
+   */
+  typedef void (* UlCqiReportTracedCallback)
+    (const FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& report);
+  
   
 private:
 
@@ -434,6 +451,16 @@ private:
                  uint8_t, uint16_t, uint8_t> m_ulScheduling;
   
   uint8_t m_macChTtiDelay; ///< delay of MAC, PHY and channel in terms of TTIs
+
+  /**
+   * Trace information regarding DL CQI reports
+   */
+  TracedCallback<const FfMacSchedSapProvider::SchedDlCqiInfoReqParameters&> m_dlCqiReportTrace;
+
+  /**
+   * Trace information regarding UL CQI reports
+   */
+  TracedCallback<const FfMacSchedSapProvider::SchedUlCqiInfoReqParameters&> m_ulCqiReportTrace;
 
 
   std::map <uint16_t, DlHarqProcessesBuffer_t> m_miDlHarqProcessesPackets; ///< Packet under transmission of the DL HARQ process

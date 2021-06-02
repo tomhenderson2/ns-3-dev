@@ -373,6 +373,14 @@ LteEnbMac::GetTypeId (void)
                    UintegerValue (0),
                    MakeUintegerAccessor (&LteEnbMac::m_componentCarrierId),
                    MakeUintegerChecker<uint8_t> (0,4))
+   .AddTraceSource ("DlCqiReport",
+                    "Downlink CQI report provided to scheduler",
+                     MakeTraceSourceAccessor (&LteEnbMac::m_dlCqiReportTrace),
+                     "ns3::LteEnbMac::DlCqiReportTracedCallback")
+   .AddTraceSource ("UlCqiReport",
+                    "Uplink CQI report provided to scheduler",
+                     MakeTraceSourceAccessor (&LteEnbMac::m_ulCqiReportTrace),
+                     "ns3::LteEnbMac::UlCqiReportTracedCallback")
   ;
 
   return tid;
@@ -516,6 +524,7 @@ LteEnbMac::DoSubframeIndication (uint32_t frameNo, uint32_t subframeNo)
       dlcqiInfoReq.m_cqiList.insert (dlcqiInfoReq.m_cqiList.begin (), m_dlCqiReceived.begin (), m_dlCqiReceived.end ());
       m_dlCqiReceived.erase (m_dlCqiReceived.begin (), m_dlCqiReceived.end ());
       m_schedSapProvider->SchedDlCqiInfoReq (dlcqiInfoReq);
+      m_dlCqiReportTrace (dlcqiInfoReq);
     }
 
   if (!m_receivedRachPreambleCount.empty ())
@@ -601,6 +610,7 @@ LteEnbMac::DoSubframeIndication (uint32_t frameNo, uint32_t subframeNo)
           m_ulCqiReceived.at (i).m_sfnSf = ((0x3FF & (frameNo - 1)) << 4) | (0xF & 10);
         }
       m_schedSapProvider->SchedUlCqiInfoReq (m_ulCqiReceived.at (i));
+      m_ulCqiReportTrace (m_ulCqiReceived.at (i));
     }
     m_ulCqiReceived.clear ();
   
