@@ -21,7 +21,7 @@
  */
 
 #define NS_LOG_APPEND_CONTEXT                                           \
-  if ( m_aggregated) { std::clog << "[node " << GetObject<Node> ( )->GetId ( )  << "] "; }
+  if (m_aggregated) { std::clog << "[node " << GetObject<Node> ()->GetId ()  << "] "; }
 
 #include "position-aware.h"
 #include <ns3/double.h>
@@ -30,332 +30,343 @@
 #include <ns3/trace-source-accessor.h>
 #include <ns3/node.h>
 
-NS_LOG_COMPONENT_DEFINE ( "PositionAware");
-namespace ns3 {
-NS_OBJECT_ENSURE_REGISTERED ( PositionAware);
+NS_LOG_COMPONENT_DEFINE ("PositionAware");
 
-PositionAware::PositionAware ( ) :
-  m_aggregated ( false)
+namespace ns3 {
+
+NS_OBJECT_ENSURE_REGISTERED (PositionAware);
+
+PositionAware::PositionAware ()
+  : m_aggregated (false)
 {
-  NS_LOG_FUNCTION ( this);
-  m_timeout_timer.SetFunction ( &PositionAware::HandleTimeout,
-                                this);
+  NS_LOG_FUNCTION (this);
+  m_timeoutTimer.SetFunction (&PositionAware::HandleTimeout, this);
 }
 
-PositionAware::~PositionAware ( )
+PositionAware::~PositionAware ()
 {
-  NS_LOG_FUNCTION_NOARGS ( );
+  NS_LOG_FUNCTION (this);
 }
 
 TypeId
-PositionAware::GetTypeId ( void)
+PositionAware::GetTypeId (void)
 {
-  static TypeId tid = TypeId ( "ns3::PositionAware")
-    .SetParent<Object> ( )
-    .AddConstructor<PositionAware> ( )
-    .AddAttribute ( "LastPosition","The Reference position.",
-                    TypeId::ATTR_SET | TypeId::ATTR_GET,
-                    VectorValue ( Vector ( 0.0, 0.0, 0.0)),
-                    MakeVectorAccessor ( &PositionAware::SetPosition,
-                                         &PositionAware::GetPosition),
-                    MakeVectorChecker ( ))
-    .AddAttribute ( "DeltaPosition","The minimum m_delta_position from reference to trigger a position change",
-                    TypeId::ATTR_SET | TypeId::ATTR_GET,
-                    DoubleValue (0.0),
-                    MakeDoubleAccessor ( &PositionAware::SetDeltaPosition,
-                                         &PositionAware::GetDeltaPosition),
-                    MakeDoubleChecker<double> ( ))
-    .AddAttribute ( "Timeout","The time it takes before we give up on a position change",
-                    TypeId::ATTR_SET | TypeId::ATTR_GET,
-                    TimeValue ( Seconds ( 0.0)),
-                    MakeTimeAccessor ( &PositionAware::SetTimeout,
-                                       &PositionAware::GetTimeout),
-                    MakeTimeChecker ( ))
-    .AddTraceSource ( "Timeout",
-                      "The m_timeout was reached",
-                      MakeTraceSourceAccessor ( &PositionAware::m_timeout_trace),
-                      "ns3::PositionAware::TimeoutCallback")
-    .AddTraceSource ( "PositionChange",
-                      "The Position has changed by 'm_delta_position'",
-                      MakeTraceSourceAccessor ( &PositionAware::m_position_change_trace),
-                      "ns3::PositionAware::PositionChangeCallback")
+  static TypeId tid = TypeId ("ns3::PositionAware")
+    .SetParent<Object> ()
+    .AddConstructor<PositionAware> ()
+    .AddAttribute ("ReferencePosition",
+                   "The Reference position.",
+                   TypeId::ATTR_SET | TypeId::ATTR_GET,
+                   VectorValue (Vector (0.0, 0.0, 0.0)),
+                   MakeVectorAccessor (&PositionAware::SetReferencePosition,
+                                       &PositionAware::GetReferencePosition),
+                   MakeVectorChecker ())
+    .AddAttribute ("DeltaPosition",
+                   "The minimum position change from reference to trigger PositionChange",
+                   TypeId::ATTR_SET | TypeId::ATTR_GET,
+                   DoubleValue (0.0),
+                   MakeDoubleAccessor (&PositionAware::SetDeltaPosition,
+                                       &PositionAware::GetDeltaPosition),
+                   MakeDoubleChecker<double> ())
+    .AddAttribute ("Timeout",
+                   "The duration before reporting Timeout if the position delta is not met",
+                   TypeId::ATTR_SET | TypeId::ATTR_GET,
+                   TimeValue (Seconds (0.0)),
+                   MakeTimeAccessor (&PositionAware::SetTimeout,
+                                     &PositionAware::GetTimeout),
+                   MakeTimeChecker ())
+    .AddTraceSource ("Timeout",
+                     "The Timeout duration was reached",
+                     MakeTraceSourceAccessor (&PositionAware::m_timeoutTrace),
+                     "ns3::PositionAware::TimeoutCallback")
+    .AddTraceSource ("PositionChange",
+                     "The Position has changed by DeltaPosition",
+                     MakeTraceSourceAccessor (&PositionAware::m_positionChangeTrace),
+                     "ns3::PositionAware::PositionChangeCallback")
   ;
   return tid;
 }
 
 
 double
-PositionAware::GetDeltaPosition ( ) const
+PositionAware::GetDeltaPosition () const
 {
-  return m_delta_position;
+  return m_deltaPosition;
 }
 
 void
-PositionAware::SetDeltaPosition ( const double& delta_position)
+PositionAware::SetDeltaPosition (const double& delta_position)
 {
-  m_delta_position = delta_position;
-  if (m_distance_scheduled || m_timeout_scheduled)
+  m_deltaPosition = delta_position;
+  if (m_positionChangeScheduled || m_timeoutScheduled)
     {
       ScheduleNext ();
     }
 }
 
 Time
-PositionAware::GetTimeout ( ) const
+PositionAware::GetTimeout () const
 {
   return m_timeout;
 }
 
 void
-PositionAware::SetTimeout ( const Time& timeout)
+PositionAware::SetTimeout (const Time& timeout)
 {
-  m_timeout_timer.SetDelay ( timeout);
+  m_timeoutTimer.SetDelay (timeout);
   m_timeout = timeout;
-  if (m_distance_scheduled || m_timeout_scheduled)
+  if (m_positionChangeScheduled || m_timeoutScheduled)
     {
       ScheduleNext ();
     }
 }
 
 Vector
-PositionAware::GetPosition ( ) const
+PositionAware::GetReferencePosition () const
 {
-  return m_last_position;
+  return m_referencePosition;
 }
 
 void
-PositionAware::SetPosition ( const Vector& position)
+PositionAware::SetReferencePosition (const Vector& position)
 {
-  m_last_position = position;
+  m_referencePosition = position;
 }
 
 void
-PositionAware::CourseChange ( Ptr<const MobilityModel> mobility_model)
+PositionAware::CourseChange (Ptr<const MobilityModel> mobilityModel)
 {
-  NS_LOG_FUNCTION ( this);
-  double deltaP_mag = CalculateDistance ( mobility_model->GetPosition ( ),
-                                          m_last_position);
-  Time threshold = m_timeout - (Simulator::Now () - m_last_event);
-  if ( m_timeout_scheduled) //Currently going to timeout first
+  NS_LOG_FUNCTION (this << mobilityModel);
+  double distance = CalculateDistance (mobilityModel->GetPosition (),
+                                       m_referencePosition);
+  NS_ABORT_MSG_IF (distance >= m_deltaPosition, "Distance " << distance
+    << " met or exceeded threshold " << m_deltaPosition << " unexpectedly");
+  Time delayLeft;
+  if (m_timeoutScheduled)
     {
-      threshold = m_timeout_timer.GetDelayLeft ( );
-      NS_LOG_DEBUG ("Timeout already scheduled, delay left=" << threshold.As (Time::S));
+      delayLeft = m_timeoutTimer.GetDelayLeft ();
+      NS_LOG_DEBUG ("Timeout already scheduled, delay left=" << delayLeft.As (Time::S));
     }
   else
     {
-      NS_LOG_DEBUG ("Timeout not scheduled, delay left=" << threshold.As (Time::S));
+      NS_LOG_DEBUG ("Timeout not scheduled");
     }
-  if ( deltaP_mag >= m_delta_position)  //shouldn't happen
+  if (m_positionChangeScheduled)
     {
-      NS_LOG_ERROR ("Something Broke");
-      HandlePositionChange ( );
-      return;
+      CancelPositionChange ();
     }
-  if ( m_distance_scheduled)
-    {
-      CancelPositionChange ( );//cancel scheduled event;
-    }
-  m_speed = CalculateDistance ( mobility_model->GetVelocity ( ),Vector ( ));
-  NS_LOG_DEBUG ("New Speed is: " << m_speed);
-  if ( 0.0 == m_speed)     //Not Moving
+  // Speed can be calculated as the cartesian distance of velocity from origin
+  m_speed = CalculateDistance (mobilityModel->GetVelocity (), Vector (0, 0, 0));
+  NS_LOG_DEBUG ("New Speed is: " << m_speed << " m/s");
+  if (0.0 == m_speed)
     {
       NS_LOG_DEBUG ("Not moving");
-      if ( !m_timeout_scheduled)
+      if (!m_timeoutScheduled)
         {
-          ScheduleTimeout ( );//Schedule m_timeout
+          ScheduleTimeout ();
         }
     }
-  else if ( 0.0 == deltaP_mag)   //Wasn't Moving, but is now,
+  else if (0.0 == distance)
     {
-      double t = m_delta_position / m_speed;
-      NS_LOG_DEBUG ("Wasn't moving, but is now: t = " << t << " threshold= " << threshold.As (Time::S));
-      if ( m_timeout_scheduled)
+      double t = m_deltaPosition / m_speed;
+      NS_LOG_DEBUG ("Wasn't moving, but is now: t = " << t << " delayLeft= " << delayLeft.As (Time::S));
+      if (t < delayLeft.GetSeconds ())
         {
-          CancelTimeout ( );    //cancel timer
+          NS_LOG_DEBUG ("Position change threshold occurs before m_timeout");
+          SchedulePositionChange (Seconds (t)); //schedule positionchange
         }
-      if ( t < threshold.GetSeconds ()) //if position change occurs before m_timeout
+      else
         {
-          SchedulePositionChange (Seconds ( t));//schedule positionchange
-        }
-      else //if position change is too slow
-        {
-          if ( !m_timeout_scheduled) //if there is no m_timeout scheduled
+          if (!m_timeoutScheduled) //if there is no m_timeout scheduled
             {
-              ScheduleTimeout ( );//schedule m_timeout
+              NS_LOG_DEBUG ("Position change occurs after m_timeout");
+              ScheduleTimeout (); //schedule m_timeout
             }
         }
     }
   else
     {
-      NS_LOG_DEBUG ("Was moving and is moving");
-      //Was moving and is moving a different direction now.
+      NS_LOG_DEBUG ("Was moving and is moving a different direction now");
       Vector deltaP;
-      deltaP.x = mobility_model->GetPosition ( ).x - m_last_position.x;
-      deltaP.y = mobility_model->GetPosition ( ).y - m_last_position.y;
-      deltaP.z = mobility_model->GetPosition ( ).z - m_last_position.z;
-      Vector V = mobility_model->GetVelocity ( );
+      deltaP.x = mobilityModel->GetPosition ().x - m_referencePosition.x;
+      deltaP.y = mobilityModel->GetPosition ().y - m_referencePosition.y;
+      deltaP.z = mobilityModel->GetPosition ().z - m_referencePosition.z;
+      Vector V = mobilityModel->GetVelocity ();
       //common values for both test and calculation
-      double dot_product = deltaP.x * V.x + deltaP.y * V.y + deltaP.z * V.z;
-      double PV = deltaP_mag * m_speed;
-      double DD = m_delta_position * m_delta_position;
-      double PP = deltaP_mag * deltaP_mag;
+      double dotProduct = deltaP.x * V.x + deltaP.y * V.y + deltaP.z * V.z;
+      double PV = distance * m_speed;
+      double DD = m_deltaPosition * m_deltaPosition;
+      double PP = distance * distance;
       double a = m_speed * m_speed;
       //No divisions, no sqrt for test;
       double c = PP - DD;                         //1-
-      double b = 2.0 * dot_product;               //1*
-      double t = threshold.GetSeconds ( );
+      double b = 2.0 * dotProduct;               //1*
+      double t = delayLeft.GetSeconds ();
       double TT = t * t;                          //1*
       double BB = b * b;                          //1*
       double A4 = 4.0 * a;                        //1*
       double LHS = BB - A4 * c;                   //1*1-
       double RHS = A4 * a * TT + BB + A4 * b * t; //4*2+
-      if ( LHS < RHS)//We cross m_delta_position before we cross m_timeout
+      if (LHS < RHS)
         {
-          double DP = dot_product * dot_product;
-          t = (sqrt ( DD * a + DP - PV * PV) + dot_product) / a;//2*1/3 + 1sqrt
-          SchedulePositionChange (Seconds ( t));
-          if ( m_timeout_scheduled)
+          NS_LOG_DEBUG ("We cross m_deltaPosition before we cross m_timeout");
+          double DP = dotProduct * dotProduct;
+          t = (sqrt (DD * a + DP - PV * PV) + dotProduct) / a; //2*1/3 + 1sqrt
+          SchedulePositionChange (Seconds (t));
+          if (m_timeoutScheduled)
             {
-              CancelTimeout ( );
+              CancelTimeout ();
             }
         }
-      else //We cross m_timeout before we cross m_delta_position
+      else
         {
-          if ( !m_timeout_scheduled)
+          NS_LOG_DEBUG ("We cross timeout threshold before we cross DeltaPosition");
+          if (!m_timeoutScheduled)
             {
-              ScheduleTimeout ( );
+              ScheduleTimeout ();
             }
         }
     }
 }
 
 void
-PositionAware::HandleTimeout ( )
+PositionAware::HandleTimeout ()
 {
-  NS_LOG_FUNCTION ( this);
-  m_timeout_trace ( this);
-  ScheduleNext ( );
+  NS_LOG_FUNCTION (this);
+  m_timeoutTrace (this);
+  ScheduleNext ();
 }
 
 void
-PositionAware::HandlePositionChange ( )
+PositionAware::HandlePositionChange ()
 {
-  NS_LOG_FUNCTION ( this);
-  m_position_change_trace ( this);
-  ScheduleNext ( );
+  NS_LOG_FUNCTION (this);
+  m_positionChangeTrace (this);
+  ScheduleNext ();
 }
 
 void
-PositionAware::ScheduleNext ( )
+PositionAware::ScheduleNext ()
 {
-  NS_LOG_FUNCTION ( this);
-  //update position, m_speed should be same as set by changecourse
-  m_last_position = m_mobility_ptr->GetPosition ( );
-  m_last_event = Simulator::Now ();
+  NS_LOG_FUNCTION (this);
+  // update position, m_speed should be same as set by CourseChange()
+  m_referencePosition = m_mobilityPtr->GetPosition ();
+  m_lastEvent = Simulator::Now ();
   //Assume that this is called by HandleTimeout or HandlePosition
   //Don't assume timer or position change is repeated
   //assume we are starting fresh
-  if ( m_timeout_scheduled)
+  if (m_timeoutScheduled)
     {
-      CancelTimeout ( );
+      CancelTimeout ();
     }
-  if ( m_timeout.GetSeconds () * m_speed >= m_delta_position) //if before next timeout could cross threshold   //m_timeout m_delta_position exceeds threshold
+  if (m_timeout.GetSeconds () * m_speed >= m_deltaPosition)
     {
-      double t = m_delta_position / m_speed;
-      SchedulePositionChange (Seconds ( t));
+      double t = m_deltaPosition / m_speed;
+      NS_LOG_DEBUG ("Scheduling position change in " << t << " sec");
+      SchedulePositionChange (Seconds (t));
     }
-  else  //m_timeout m_delta_position is shorter than threshold.
+  else
     {
-      ScheduleTimeout ( );
-      if ( m_distance_scheduled)
+      NS_LOG_DEBUG ("Scheduling timeout change in " << m_timeout.GetSeconds () << " sec");
+      ScheduleTimeout ();
+      if (m_positionChangeScheduled)
         {
-          CancelPositionChange ( );
+          CancelPositionChange ();
         }
     }
 }
 
 void
-PositionAware::CancelPositionChange ( )
+PositionAware::CancelPositionChange ()
 {
   NS_LOG_FUNCTION (this);
-  Simulator::Cancel ( m_scheduled_event);
-  m_distance_scheduled = false;
+  Simulator::Cancel (m_scheduledEvent);
+  m_positionChangeScheduled = false;
 }
 
 void
-PositionAware::CancelTimeout ( )
+PositionAware::CancelTimeout ()
 {
   NS_LOG_FUNCTION (this);
-  if ( m_timeout_scheduled)
+  if (m_timeoutScheduled)
     {
       NS_LOG_DEBUG ("There is a timer to cancel");
-      m_timeout_timer.Cancel ( );
-      m_timeout_scheduled = false;
+      m_timeoutTimer.Cancel ();
+      m_timeoutScheduled = false;
     }
 }
 
 void
-PositionAware::ScheduleTimeout ( )
+PositionAware::ScheduleTimeout ()
 {
   NS_LOG_FUNCTION (this);
-  if ( m_timeout_scheduled)
+  if (m_timeoutScheduled)
     {
-      CancelTimeout ( );
+      CancelTimeout ();
     }
-  if ( ns3::Time (0.0) == m_timeout)
+  if (Seconds (0) == m_timeout)
     {
       NS_LOG_DEBUG ("Timeout set to 0, timeout notifications disabled");
     }
-  m_timeout_timer.Schedule (m_timeout - (Simulator::Now () - m_last_event) );     //remaining time in timeout threshold since last event
-  NS_LOG_DEBUG ("Timeout scheduled for " << Simulator::Now () + (m_timeout - (Simulator::Now () - m_last_event)));
-  m_timeout_scheduled = true;
+  if (m_timeout > (Simulator::Now () - m_lastEvent))
+    {
+      m_timeoutTimer.Schedule (m_timeout - (Simulator::Now () - m_lastEvent) );     //remaining time in timeout threshold since last event
+      NS_LOG_DEBUG ("Timeout scheduled for " << (Simulator::Now () + (m_timeout - (Simulator::Now () - m_lastEvent))).As (Time::S));
+      m_timeoutScheduled = true;
+    }
+  else
+    {
+      NS_LOG_DEBUG ("Timeout not set because m_timeout <= Now()- m_lastEvent");
+    }
 }
 
 void
-PositionAware::SchedulePositionChange ( const Time& _t)
+PositionAware::SchedulePositionChange (const Time& t)
 {
   NS_LOG_FUNCTION (this);
-  if (0.0 == m_delta_position)
+  if (0.0 == m_deltaPosition)
     {
       NS_LOG_DEBUG ("Delta Position is 0; position notification disabled");
       return;
     }
-  m_scheduled_event =  Simulator::Schedule ( _t,&PositionAware::HandlePositionChange, this);
-  NS_LOG_DEBUG ("Position change scheduled for " << Simulator::Now () + _t);
-  m_distance_scheduled = true;
+  m_scheduledEvent =  Simulator::Schedule (t, &PositionAware::HandlePositionChange, this);
+  NS_LOG_DEBUG ("Position change scheduled for " << (Simulator::Now () + t).As (Time::S));
+  m_positionChangeScheduled = true;
 }
 
 void
-PositionAware::NotifyNewAggregate ( )
+PositionAware::NotifyNewAggregate ()
 {
-  NS_LOG_FUNCTION ( this);
-  if (( 0.0 == m_delta_position) && (ns3::Time (0.0) == m_timeout))
+  NS_LOG_FUNCTION (this);
+  if ((0.0 == m_deltaPosition) && (Seconds (0) == m_timeout))
     {
-      NS_LOG_WARN ("Both delta_position and timeout set to 0, position aware is effectively disabled");
+      NS_LOG_WARN ("Both delta_position and timeout set to 0, PositionChange is effectively disabled");
     }
 
-  if ( false == m_aggregated)
+  if (false == m_aggregated)
     {
-      Ptr<Node> node = GetObject<Node> ( );
-      NS_LOG_DEBUG ( "Node: " << node->GetId ( ));
-      m_mobility_ptr = GetObject<MobilityModel> ( );
-      if (nullptr == m_mobility_ptr)
+      if (GetObject<Node> ())
         {
-          NS_FATAL_ERROR ( "Must install Mobility before PostionAware");
+          NS_LOG_DEBUG ("Node: " << GetObject<Node> ()->GetId ());
         }
-      m_mobility_ptr->TraceConnectWithoutContext ( "CourseChange",
-                                                   MakeCallback ( &PositionAware::CourseChange,
+      m_mobilityPtr = GetObject<MobilityModel> ();
+      if (nullptr == m_mobilityPtr)
+        {
+          NS_FATAL_ERROR ("Must install Mobility before PostionAware");
+        }
+      m_mobilityPtr->TraceConnectWithoutContext ("CourseChange",
+                                                   MakeCallback (&PositionAware::CourseChange,
                                                                   this)
                                                    );
-      m_speed = CalculateDistance ( Vector ( ),m_mobility_ptr->GetVelocity ( ));
-      ScheduleNext ( );
+      m_speed = CalculateDistance (Vector (), m_mobilityPtr->GetVelocity ());
+      ScheduleNext ();
       m_aggregated = true;
     }
   else
     {
       NS_LOG_DEBUG ("Already Aggregated");
     }
-  BaseType::NotifyNewAggregate ( );
+  Object::NotifyNewAggregate ();
 }
 
-}//namespace ns3
+} //namespace ns3

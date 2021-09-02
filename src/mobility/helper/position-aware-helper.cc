@@ -32,10 +32,10 @@ NS_LOG_COMPONENT_DEFINE ("PositionAwareHelper");
 
 namespace ns3 {
 
-PositionAwareHelper::PositionAwareHelper (const Time& time, const double& delta_position)
+PositionAwareHelper::PositionAwareHelper (const Time& time, const double& deltaPosition)
 {
   SetTimeout (time);
-  SetDeltaPosition (delta_position);
+  SetDeltaPosition (deltaPosition);
 }
 
 PositionAwareHelper::~PositionAwareHelper ()
@@ -51,38 +51,38 @@ Time PositionAwareHelper::GetTimeout () const
   return m_timeout;
 }
 
-void PositionAwareHelper::SetDeltaPosition (const double& delta_position)
+void PositionAwareHelper::SetDeltaPosition (const double& deltaPosition)
 {
-  m_delta_position = delta_position;
+  m_deltaPosition = deltaPosition;
 }
 
-double PositionAwareHelper::GetDistance () const
+double PositionAwareHelper::GetDeltaPosition () const
 {
-  return m_delta_position;
+  return m_deltaPosition;
 }
 
 void PositionAwareHelper::Install (Ptr<Node> node) const
 {
-  NS_LOG_FUNCTION ( this);
-  NS_ASSERT_MSG (0 != node->GetObject<MobilityModel>(),
+  NS_LOG_FUNCTION (this);
+  NS_ASSERT_MSG (0 != node->GetObject<MobilityModel> (),
                  "Must install MobilityModel before PositionAware");
-  NS_ASSERT_MSG (0 == node->GetObject<PositionAware>(),
+  NS_ASSERT_MSG (0 == node->GetObject<PositionAware> (),
                  "PositionAware Already installed");
-  Ptr<PositionAware> position_aware = CreateObject<PositionAware>();
-  position_aware->SetDeltaPosition (m_delta_position);
-  position_aware->SetTimeout (m_timeout);
-  node->AggregateObject (position_aware);
+  Ptr<PositionAware> positionAware = CreateObject<PositionAware> ();
+  positionAware->SetDeltaPosition (m_deltaPosition);
+  positionAware->SetTimeout (m_timeout);
+  node->AggregateObject (positionAware);
 }
 
-void PositionAwareHelper::Install (std::string& node_name) const
+void PositionAwareHelper::Install (std::string& nodeName) const
 {
-  NS_LOG_FUNCTION ( this);
-  Install (Names::Find<Node> (node_name));
+  NS_LOG_FUNCTION (this);
+  Install (Names::Find<Node> (nodeName));
 }
 
 void PositionAwareHelper::Install (NodeContainer container) const
 {
-  NS_LOG_FUNCTION ( this);
+  NS_LOG_FUNCTION (this);
   for (NodeContainer::Iterator i = container.Begin (); i != container.End (); ++i)
     {
       Install (*i);
@@ -91,8 +91,8 @@ void PositionAwareHelper::Install (NodeContainer container) const
 
 void PositionAwareHelper::InstallAll (void)
 {
-  NS_LOG_FUNCTION ( this);
+  NS_LOG_FUNCTION (this);
   Install (NodeContainer::GetGlobal ());
 }
 
-}//namespace ns3
+} //namespace ns3

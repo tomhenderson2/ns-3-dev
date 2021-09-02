@@ -41,10 +41,10 @@ public:
    * @brief Construct a new Position Aware Helper object with a given delta_position and timeout
    *
    * @param time desired timeout
-   * @param delta_position desired delta_position (distance the object must move to trigger callback)
+   * @param deltaPosition desired delta_position (distance the object must move to trigger callback)
    * @note Using the helper overrides the values that exist in the attribute system
    */
-  PositionAwareHelper (const Time& time,const double& delta_position);
+  PositionAwareHelper (const Time& time,const double& deltaPosition);
   ~PositionAwareHelper ();
   /**
    * @brief Set the Timeout
@@ -61,15 +61,15 @@ public:
   /**
    * @brief Set the delta position (the distance the object can move from reference position)
    *
-   * @param delta_position delta position (the distance the object can move from reference position)
+   * @param deltaPosition delta position (the distance the object can move from reference position)
    */
-  void SetDeltaPosition (const double& delta_position);
+  void SetDeltaPosition (const double& deltaPosition);
   /**
    * @brief Get the delta position (the distance the object can move from reference position)
    *
    * @return delta position (the distance the object can move from reference position)
    */
-  double GetDistance () const;
+  double GetDeltaPosition () const;
   /**
    * @brief Installs position aware on single node
    *
@@ -101,11 +101,11 @@ private:
   /// Timeout to use while creating objects
   Time m_timeout;
   /// delta positions to use while creating objects
-  double m_delta_position;
+  double m_deltaPosition;
 };
 
-}//namespace ns3
+} //namespace ns3
 
 
-#endif//POSITION_AWARE_HELPER_H
+#endif //POSITION_AWARE_HELPER_H
 
