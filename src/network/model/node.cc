@@ -112,6 +112,13 @@ Node::GetId (void) const
   return m_id;
 }
 
+uint32_t
+Node::GetIdPlusOne (void) const
+{
+  NS_LOG_FUNCTION (this);
+  return m_id + 1;
+}
+
 Time
 Node::GetLocalTime (void) const
 {

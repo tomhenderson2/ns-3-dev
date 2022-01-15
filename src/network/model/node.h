@@ -78,6 +78,8 @@ public:
    */
   uint32_t GetId (void) const;
 
+  uint32_t GetIdPlusOne (void) const;
+
   /**
    * In the future, ns3 nodes may have clock that returned a local time
    * different from the virtual time Simulator::Now().
