@@ -35,50 +35,60 @@ CircleMobilityModel::GetTypeId (void)
           .SetParent<MobilityModel> ()
           .SetGroupName ("Mobility")
           .AddConstructor<CircleMobilityModel> ()
-          .AddAttribute ("MinMaxRadius", "The min and max of radius of the circle in meters.",
-                         Vector2DValue (Vector2D (100.0, 1500.0)),
-                         MakeVector2DAccessor (&CircleMobilityModel::m_radiusMinMax),
-                         MakeVector2DChecker ())
-          .AddAttribute ("MinMaxStartAngle",
-                         "The min and max starting angle  if the circle in degree.",
-                         Vector2DValue (Vector2D (0.0, 360.0)),
-                         MakeVector2DAccessor (&CircleMobilityModel::m_startAngleMinMax),
-                         MakeVector2DChecker ())
-          .AddAttribute ("MinMaxSpeed", "The min and max speed of the object (m/s).",
-                         Vector2DValue (Vector2D (0.0, 100.0)),
-                         MakeVector2DAccessor (&CircleMobilityModel::m_speedMinMax),
-                         MakeVector2DChecker ())
-
+          .AddAttribute ("Origin", 
+                         "Origin for circular motion. CircleMobilityModel::SetPosition () "
+                         "may override this value before initialization",
+                         VectorValue (Vector (0, 0, 0)),
+                         MakeVectorAccessor (&CircleMobilityModel::SetOrigin,
+                                             &CircleMobilityModel::GetOrigin),
+                         MakeVectorChecker ())
+          .AddAttribute ("Radius", "Radius (m) for circular motion",
+                         DoubleValue (0),
+                         MakeDoubleAccessor (&CircleMobilityModel::SetRadius,
+                                             &CircleMobilityModel::GetRadius),
+                         MakeDoubleChecker ())
+          .AddAttribute ("StartAngle", "Start angle (degrees) for circular motion",
+                         DoubleValue (0),
+                         MakeDoubleAccessor (&CircleMobilityModel::SetStartAngle,
+                                             &CircleMobilityModel::GetStartAngle),
+                         MakeDoubleChecker ())
+          .AddAttribute ("Speed", "Speed (m/s) for circular motion",
+                         DoubleValue (0),
+                         MakeDoubleAccessor (&CircleMobilityModel::SetSpeed,
+                                             &CircleMobilityModel::GetSpeed),
+                         MakeDoubleChecker (0,))
           .AddAttribute ("Clockwise", "The direction of circular movement", 
                          BooleanValue (false),
-                         MakeBooleanAccessor (&CircleMobilityModel::m_clockwise),
+                         MakeBooleanAccessor (&CircleMobilityModel::SetClockwise,
+                                              &CircleMobilityModel::GetClockwise),
                          MakeBooleanChecker ())
-          .AddAttribute ("RandomizeDirection", "The direction of circular movement",
-                         BooleanValue (true),
-                         MakeBooleanAccessor (&CircleMobilityModel::m_randomizeDirection),
-                         MakeBooleanChecker ())
-
-          .AddAttribute ("UseConfiguredOrigin", "Use the origins configured through attribute",
-                         BooleanValue (false),
-                         MakeBooleanAccessor (&CircleMobilityModel::m_useConfiguredOrigin),
-                         MakeBooleanChecker ())
-          .AddAttribute (
-              "UseInitialPositionAsOrigin",
-              "Use the initial position of the node (provided by PositionAllocator) as origin",
-              BooleanValue (false),
-              MakeBooleanAccessor (&CircleMobilityModel::m_useInitialPositionAsOrigin),
-              MakeBooleanChecker ())
-
-          .AddAttribute ("MinOrigin", "Min origin of the circle in meters.",
-                         Vector3DValue (Vector3D (0.0, 0.0, 0.0)),
-                         MakeVector3DAccessor (&CircleMobilityModel::m_originMin),
-                         MakeVector3DChecker ())
-          .AddAttribute ("MaxOrigin", "Max origin of the circle in meters.",
-                         Vector3DValue (Vector3D (1000.0, 1000.0, 1000.0)),
-                         MakeVector3DAccessor (&CircleMobilityModel::m_originMax),
-                         MakeVector3DChecker ())
+          .AddAttribute ("RadiusRandomVariable",
+                         "A random variable used to pick the radius (m).",
+                         StringValue ("ns3::UniformRandomVariable[Min=100.0|Max=1500.0]"),
+                         MakePointerAccessor (&CircleMobilityModel::m_radiusRv),
+                         MakePointerChecker<RandomVariableStream> ());
+          .AddAttribute ("StartAngleRandomVariable",
+                         "A random variable used to pick the start angle (degrees).",
+                         StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=360.0]"),
+                         MakePointerAccessor (&CircleMobilityModel::m_startAngleRv),
+                         MakePointerChecker<RandomVariableStream> ());
+          .AddAttribute ("SpeedRandomVariable",
+                         "A random variable used to pick the speed (m/s).",
+                         StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=100.0]"),
+                         MakePointerAccessor (&CircleMobilityModel::m_speedRv),
+                         MakePointerChecker<RandomVariableStream> ());
+          .AddAttribute ("ClockwiseRandomVariable",
+                         "A random variable used to select clockwise (true) or counter-clockwise (false) direction." 
+                         StringValue ("ns3::BernoulliRandomVariable[Mean=0.5]"),
+                         MakePointerAccessor (&CircleMobilityModel::m_clockwiseRv),
+                         MakePointerChecker<BernoulliRandomVariable> ());
       ;
   return tid;
+}
+
+CircleMobilityModel::CircleMobilityModel ()
+{
+  NS_LOG_FUNCTION (this);
 }
 
 /*
@@ -103,98 +113,61 @@ CircleMobilityModel::DoGetPosition (void) const
   return Vector (m_origin.x + m_radius * cosAngle, m_origin.y + m_radius * sinAngle, m_origin.z);
 }
 
+Vector
+CircleMobilityModel::DoGetPositionWithReference (const Vector& referencePosition) const
+{
+  // TODO: Implement something here if needed for HierarchicalMobility
+}
+
 void
 CircleMobilityModel::DoSetPosition (const Vector &position)
 {
-  m_position=position;
-  Ptr<UniformRandomVariable> rn = CreateObject<UniformRandomVariable> ();
-  m_radius = rn->GetValue (m_radiusMinMax.x, m_radiusMinMax.y);
-  m_startAngle = rn->GetValue (m_startAngleMinMax.x, m_startAngleMinMax.x);
-  m_speed = rn->GetValue (m_speedMinMax.x, m_speedMinMax.y);
-  if (m_randomizeDirection)
-    {
-      m_clockwise = rn->GetValue (1, 100) > 50 ? false : true;
-    }
-  if (m_useInitialPositionAsOrigin)
+  NS_LOG_FUNCTION (this << position);
+  if (!IsInitialized ())
     {
       m_origin = position;
     }
-  else if (m_useConfiguredOrigin)
-    {
-      m_origin = Vector (rn->GetValue (m_originMin.x, m_originMax.x),
-                         rn->GetValue (m_originMin.y, m_originMax.y),
-                         rn->GetValue (m_originMin.z, m_originMax.z));
-    }
   else
     {
-      // Set Origin of the Circle According to the initial position of the object passed by PositionAllocator or user
-      // Usually the possition of the node will be passed by a PositionAllocator
-      // calculate the origin of the circle according to the initial position of the object passed by PositionAllocator or user
-      double cosAngle = cos (m_startAngle);
-      double sinAngle = sin (m_startAngle);
-      m_origin =
-          Vector (position.x - m_radius * cosAngle, position.y - m_radius * sinAngle, position.z);
+      NS_FATAL_ERROR ("This model does not support SetPosition () after initialization");
     }
-  m_lastUpdate = Simulator::Now ();
-  NotifyCourseChange ();
-  m_parametersInitialized=true;
- 
 }
 
 void
 CircleMobilityModel::DoInitialize (void)
 { 
-  m_position= DoGetPosition();
+  NS_LOG_FUNCTION (this);
+  //
+  // Set m_radius, m_startAngle, m_speed, m_clockwise from random variables
+  // 
+  MobilityModel::DoInitialize ();
+  NotifyCourseChange ();
+}
 
-  if(!m_parametersInitialized){
-   Ptr<UniformRandomVariable> rn = CreateObject<UniformRandomVariable> ();
-  m_radius = rn->GetValue (m_radiusMinMax.x, m_radiusMinMax.y);
-
-  m_startAngle = rn->GetValue (m_startAngleMinMax.x, m_startAngleMinMax.x);
-  m_speed = rn->GetValue (m_speedMinMax.x, m_speedMinMax.y);
-  if (m_randomizeDirection)
+void
+CircleMobilityModel::SetOrigin (Vector v)
+{
+  NS_LOG_FUNCTION (this << v);
+  if (!IsInitialized ())
     {
-      m_clockwise = rn->GetValue (1, 100) > 50 ? false : true;
-    }
-  if (m_useInitialPositionAsOrigin)
-    {
-      m_origin = m_position;
-    }
-  else if (m_useConfiguredOrigin)
-    {
-      m_origin = Vector (rn->GetValue (m_originMin.x, m_originMax.x),
-                         rn->GetValue (m_originMin.y, m_originMax.y),
-                         rn->GetValue (m_originMin.z, m_originMax.z));
+      m_origin = v;
     }
   else
     {
-      // Set Origin of the circle according to the initial position of the object passed by PositionAllocator or user
-      // Usually the possition of the node will be passed by a PositionAllocator
-      // calculate the origin of the circle according to the initial position of the object passed by PositionAllocator or user
-      double cosAngle = cos (m_startAngle);
-      double sinAngle = sin (m_startAngle);
-      m_origin =
-          Vector (m_position.x - m_radius * cosAngle, m_position.y - m_radius * sinAngle, m_position.z);
+      // Implement policy for changing origin after initialization.
+      // If allowed, make sure that GetPosition and GetVelocity will
+      // continue to deliver the right answer, and make sure to call
+      // NotifyCourseChange ();
     }
-  MobilityModel::DoInitialize ();
-  m_parametersInitialized=true;
-  }
 }
-/*
- * In the function SetParameters, the  initial parameters are set.
- */
-void
-CircleMobilityModel::SetParameters (const Vector &Origin, const double Radius,
-                                    const double StartAngle, const bool Clockwise,
-                                    const double Speed)
+
+Vector
+CircleMobilityModel::GetOrigin (void) const
 {
-  m_origin = Origin;
-  m_radius = Radius;
-  m_startAngle = StartAngle;
-  m_clockwise = Clockwise;
-  m_speed = Speed;
-  NotifyCourseChange ();
+  return m_origin;
 }
+
+// Add similar set/get for other variables
 
 /*
  * In the function DoGetVelocity, the velocity of the object at the circle 
@@ -215,6 +188,17 @@ CircleMobilityModel::DoGetVelocity (void) const
   double cosAngle = cos (angle);
   double sinAngle = sin (angle);
   return Vector (-sinAngle * m_speed, cosAngle * m_speed, 0.0);
+}
+
+int64_t
+CircleMobilityModel::AssignStreams (int64_t stream)
+{
+  NS_LOG_FUNCTION (this << stream);
+  m_radiusRv->SetStream (stream++);
+  m_startingAngleRv->SetStream (stream++);
+  m_speedRv->SetStream (stream++);
+  m_clockwiseRv->SetStream (stream++);
+  return stream;
 }
 
 } // namespace ns3
