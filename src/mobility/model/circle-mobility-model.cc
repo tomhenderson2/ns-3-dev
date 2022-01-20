@@ -35,6 +35,12 @@ CircleMobilityModel::GetTypeId (void)
           .SetParent<MobilityModel> ()
           .SetGroupName ("Mobility")
           .AddConstructor<CircleMobilityModel> ()
+          .AddAttribute ("InitializeRandom",
+                         "If true, use random variables (defined in other attributes) to initialize Radius, StartAngle, Speed, and Clockwise. "
+                         "If false, initialize to the constants defined in the parameter attributes. ",
+                         BooleanValue (false),  // or could be default true
+                         MakeBooleanAccessor (&CircleMobilityModel::m_initializeRandom),
+                         MakeBooleanChecker ())
           .AddAttribute ("Origin", 
                          "Origin for circular motion. CircleMobilityModel::SetPosition () "
                          "may override this value before initialization",
@@ -137,9 +143,17 @@ void
 CircleMobilityModel::DoInitialize (void)
 { 
   NS_LOG_FUNCTION (this);
-  //
-  // Set m_radius, m_startAngle, m_speed, m_clockwise from random variables
-  // 
+  if (m_initializeRandom)
+    {
+      //
+      // Set m_radius, m_startAngle, m_speed, m_clockwise from random variables
+      // that were configured in the other attributes
+      // 
+    }
+  else
+    {
+      // Do nothing; the variables will have been set from attributes
+    }
   MobilityModel::DoInitialize ();
   NotifyCourseChange ();
 }
