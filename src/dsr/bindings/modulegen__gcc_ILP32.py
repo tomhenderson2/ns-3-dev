@@ -4160,9 +4160,9 @@ def register_Ns3WifiMode_methods(root_module, cls):
                    'uint32_t', 
                    [], 
                    is_const=True)
-    ## wifi-mode.h (module 'wifi'): std::string const & ns3::WifiMode::GetUniqueName() const [member function]
+    ## wifi-mode.h (module 'wifi'): std::string ns3::WifiMode::GetUniqueName() const [member function]
     cls.add_method('GetUniqueName', 
-                   'std::string const &', 
+                   'std::string', 
                    [], 
                    is_const=True)
     ## wifi-mode.h (module 'wifi'): bool ns3::WifiMode::IsAllowed(uint16_t channelWidth, uint8_t nss) const [member function]
