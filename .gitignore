@@ -30,6 +30,8 @@ coverity
 TAGS
 
 .lock-ns3_*
+.lock-waf_*_build
+.waf*
 
 build-dir/
 build/
