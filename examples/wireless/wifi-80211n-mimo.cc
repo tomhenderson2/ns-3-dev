@@ -96,11 +96,13 @@ int main (int argc, char *argv[])
   double step = 5; //meters
   bool shortGuardInterval = false;
   bool channelBonding = false;
+  bool preambleDetection = false;
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("step", "Granularity of the results to be plotted in meters", step);
   cmd.AddValue ("simulationTime", "Simulation time per step (in seconds)", simulationTime);
   cmd.AddValue ("channelBonding", "Enable/disable channel bonding (channel width = 20 MHz if false, channel width = 40 MHz if true)", channelBonding);
+  cmd.AddValue ("preambleDetection", "Enable/disable preamble detection model", preambleDetection);
   cmd.AddValue ("shortGuardInterval", "Enable/disable short guard interval", shortGuardInterval);
   cmd.AddValue ("frequency", "Whether working in the 2.4 or 5.0 GHz band (other values gets rejected)", frequency);
   cmd.AddValue ("udp", "UDP if set to 1, TCP otherwise", udp);
@@ -136,6 +138,10 @@ int main (int argc, char *argv[])
           YansWifiChannelHelper channel = YansWifiChannelHelper::Default ();
           YansWifiPhyHelper phy;
           phy.SetChannel (channel.Create ());
+          if (!preambleDetection)
+            {
+              phy.DisablePreambleDetectionModel ();
+            }
 
           // Set MIMO capabilities
           phy.Set ("Antennas", UintegerValue (nStreams));
