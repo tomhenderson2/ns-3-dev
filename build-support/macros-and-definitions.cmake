@@ -2079,6 +2079,11 @@ endfunction()
 
 function(check_python_packages packages missing_packages)
   set(missing)
+  # ns-3 heuristic to append PYTHONPATH to look for pybindgen one-level up
+  FILE(GLOB path_to_check "${CMAKE_CURRENT_SOURCE_DIR}/../pybindgen*")
+  # Select first found directory (multiple directories, or a symlink, may exist)
+  list(GET path_to_check 0 first_path_to_check)
+  set(ENV{PYTHONPATH} "${PYTHONPATH}:${first_path_to_check}")
   foreach(package ${packages})
     execute_process(
       COMMAND ${Python3_EXECUTABLE} -c "import ${package}"
