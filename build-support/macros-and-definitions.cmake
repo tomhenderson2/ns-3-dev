@@ -683,6 +683,7 @@ macro(process_options)
 
     # LibRT
     mark_as_advanced(LIBRT)
+    set(ENABLE_REALTIME FALSE)
     if(${NS3_REALTIME})
       if(APPLE)
         message(
@@ -692,7 +693,6 @@ macro(process_options)
         find_library(LIBRT rt QUIET)
         if(NOT ${LIBRT_FOUND})
           message(FATAL_ERROR "LibRT was not found.")
-          set(ENABLE_REALTIME FALSE)
         else()
           message(STATUS "LibRT was found.")
           set(ENABLE_REALTIME TRUE)
@@ -703,15 +703,15 @@ macro(process_options)
   endif()
 
   set(THREADS_ENABLED FALSE)
-  set(PTHREADS_FOUND FALSE)
+  set(THREADS_FOUND FALSE)
   if(${NS3_PTHREAD})
     set(THREADS_PREFER_PTHREAD_FLAG)
     find_package(Threads QUIET)
     if(${CMAKE_USE_PTHREADS_INIT})
       include_directories(${THREADS_PTHREADS_INCLUDE_DIR})
-      set(PTHREADS_FOUND TRUE)
       set(HAVE_PTHREAD_H TRUE) # for core-config.h
       set(THREADS_ENABLED TRUE)
+      set(THREADS_FOUND TRUE)
     endif()
   endif()
 
