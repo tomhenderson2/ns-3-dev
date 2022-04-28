@@ -587,7 +587,7 @@ FlentApplicationResults::DoRun (void)
               throughput += std::atof (((*itrTcpDownload).asString ()).c_str ());
             }
           NS_TEST_ASSERT_MSG_LT (throughput/count, 50, flentFiles[i] + " TCP Download throughput should be less than 50");
-          NS_TEST_ASSERT_MSG_GT (throughput/count, 43, flentFiles[i] + " TCP Download throughput should be greater than 43");
+          NS_TEST_ASSERT_MSG_GT (throughput/count, 38, flentFiles[i] + " TCP Download throughput should be greater than 43");
 
           count = 0;
           for (auto itrPing = root["results"]["Ping (ms) ICMP"].begin (); itrPing != root["results"]["Ping (ms) ICMP"].end (); itrPing++)
@@ -628,7 +628,7 @@ FlentApplicationResults::DoRun (void)
               throughput += std::atof (((*itrTcpDownload).asString ()).c_str ());
             }
           NS_TEST_ASSERT_MSG_LT (throughput/count, 12, flentFiles[i] + " TCP Download throughput should be less than 12");
-          NS_TEST_ASSERT_MSG_GT (throughput/count, 11, flentFiles[i] + " TCP Download throughput should be greater than 11");
+          NS_TEST_ASSERT_MSG_GT (throughput/count, 9, flentFiles[i] + " TCP Download throughput should be greater than 11");
 
           count = 0;
           throughput = 0.0;
@@ -642,7 +642,7 @@ FlentApplicationResults::DoRun (void)
               throughput += std::atof(((*itrTcpDownload).asString()).c_str());
             }
           NS_TEST_ASSERT_MSG_LT (throughput/count, 12, flentFiles[i] + " TCP Download throughput should be less than 12");
-          NS_TEST_ASSERT_MSG_GT (throughput/count, 11, flentFiles[i] + " TCP Download throughput should be greater than 11");
+          NS_TEST_ASSERT_MSG_GT (throughput/count, 9, flentFiles[i] + " TCP Download throughput should be greater than 11");
 
           count = 0;
           for (auto itrPing = root["results"]["Ping (ms) ICMP"].begin (); itrPing != root["results"]["Ping (ms) ICMP"].end (); itrPing++)
@@ -654,7 +654,7 @@ FlentApplicationResults::DoRun (void)
                 count += 1;
                 pingLatency += std::atof (((*itrPing).asString ()).c_str ());
             }
-          NS_TEST_ASSERT_MSG_LT (pingLatency/count, 84, flentFiles[i] + " Ping latency should be less than 84");
+          NS_TEST_ASSERT_MSG_LT (pingLatency/count, 85, flentFiles[i] + " Ping latency should be less than 84");
           NS_TEST_ASSERT_MSG_GT (pingLatency/count, 80, flentFiles[i] + " Ping latency throughput should be greater than 80");
         }
     }
