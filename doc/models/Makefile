@@ -119,6 +119,22 @@ SOURCEFIGS = \
 	$(SRC)/applications/doc/http-num-of-embedded-objects.png \
 	$(SRC)/applications/doc/http-parsing-time.png \
 	$(SRC)/applications/doc/http-reading-time.png \
+	$(SRC)/applications/doc/ns3-cubic-80ms-ping.png \
+	$(SRC)/applications/doc/ns3-cubic-80ms-rrul.png \
+	$(SRC)/applications/doc/ns3-cubic-80ms-tcp_download.png \
+	$(SRC)/applications/doc/ns3-cubic-80ms-tcp_upload.png \
+	$(SRC)/applications/doc/testbed-cubic-80ms-ping.png \
+	$(SRC)/applications/doc/testbed-cubic-80ms-rrul.png \
+	$(SRC)/applications/doc/testbed-cubic-80ms-tcp_download.png \
+	$(SRC)/applications/doc/testbed-cubic-80ms-tcp_upload.png \
+	$(SRC)/applications/doc/ns3-cubic-10ms-ping.png \
+	$(SRC)/applications/doc/ns3-cubic-10ms-rrul.png \
+	$(SRC)/applications/doc/ns3-cubic-10ms-tcp_download.png \
+	$(SRC)/applications/doc/ns3-cubic-10ms-tcp_upload.png \
+	$(SRC)/applications/doc/testbed-cubic-10ms-ping.png \
+	$(SRC)/applications/doc/testbed-cubic-10ms-rrul.png \
+	$(SRC)/applications/doc/testbed-cubic-10ms-tcp_download.png \
+	$(SRC)/applications/doc/testbed-cubic-10ms-tcp_upload.png \
 	$(SRC)/network/doc/packet.dia \
 	$(SRC)/network/doc/node.dia \
 	$(SRC)/network/doc/buffer.dia \
