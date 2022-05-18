@@ -19,7 +19,8 @@ https://www.nsnam.org/release/ns-allinone-3.36.1.tar.bz2
 
 ### Supported platforms
 
-The supported platforms are the same as for the ns-3.36 release.
+The supported platforms are the same as for the ns-3.36 release.  Linux
+systems based on musl libc may also work with this release.
 
 ### New user-visible features
 
@@ -33,15 +34,13 @@ The supported platforms are the same as for the ns-3.36 release.
 - (build) - .ns3rc file parsing was fixed to support multiline lists and to skip comments
 - (build) - Allow module examples in subdirectories other than 'examples'
 - (build) - Report more supported features in the configuration message
+- (energy) #658 - Update energy source after updating the current drain
 - (openflow) - Update documentation and add compilation flag required by Clang
 - (stats) - Fix missing macro definition (STATS_HAS_SQLITE3) for sqlite3 support
 - (wifi) - Check that PHY band is allowed before setting channel
 - (wifi) - Fix computation of maximum allowed channel width
 - (wifi) - Fix VHT Operation Channel Width encoding
-- (wifi) - Check CCA once transmission is completed
 - (wifi) - Always add PPDU received with unsupported modulation as interference
-- (wifi) - Do not recalculate RX duration in PhyEntity::StartReceivePreamble
-- (wifi) - Do not pass CCA busy duration to SwitchFromSleep and SwitchFromOff
 - (wifi) #639 - Remove FCS before deserializing Wi-Fi frames
 - (wifi) - Do not change protection when aggregating MSDU to DL MU PPDU
 - (wifi) - IdealWifiManager was not using the appropriate default mode
