@@ -587,6 +587,9 @@ FlentApplicationResults::DoRun (void)
               throughput += std::atof (((*itrTcpDownload).asString ()).c_str ());
             }
           NS_TEST_ASSERT_MSG_LT (throughput/count, 50, flentFiles[i] + " TCP Download throughput should be less than 50");
+          // Bounds loosened to accomodate the chnages in the throughput during the start of the test
+          // Increase the tcp_download test run time to 60s and change the bound back to 43
+          // once the open issue https://gitlab.com/nsnam/ns-3-dev/-/issues/170 is resolved.
           NS_TEST_ASSERT_MSG_GT (throughput/count, 38, flentFiles[i] + " TCP Download throughput should be greater than 43");
 
           count = 0;
@@ -628,6 +631,9 @@ FlentApplicationResults::DoRun (void)
               throughput += std::atof (((*itrTcpDownload).asString ()).c_str ());
             }
           NS_TEST_ASSERT_MSG_LT (throughput/count, 12, flentFiles[i] + " TCP Download throughput should be less than 12");
+          // Bounds loosened to accomodate the chnages in the throughput during the start of the test
+          // Increase the rrul test run time to 60s and change the bound back to 11
+          // once the open issue https://gitlab.com/nsnam/ns-3-dev/-/issues/170 is resolved.
           NS_TEST_ASSERT_MSG_GT (throughput/count, 9, flentFiles[i] + " TCP Download throughput should be greater than 11");
 
           count = 0;
@@ -642,6 +648,9 @@ FlentApplicationResults::DoRun (void)
               throughput += std::atof(((*itrTcpDownload).asString()).c_str());
             }
           NS_TEST_ASSERT_MSG_LT (throughput/count, 12, flentFiles[i] + " TCP Download throughput should be less than 12");
+          // Bounds loosened to accomodate the chnages in the throughput during the start of the test
+          // Increase the rrul test run time to 60s and change the bound back to 11
+          // once the open issue https://gitlab.com/nsnam/ns-3-dev/-/issues/170 is resolved.
           NS_TEST_ASSERT_MSG_GT (throughput/count, 9, flentFiles[i] + " TCP Download throughput should be greater than 11");
 
           count = 0;
@@ -654,6 +663,9 @@ FlentApplicationResults::DoRun (void)
                 count += 1;
                 pingLatency += std::atof (((*itrPing).asString ()).c_str ());
             }
+          // Bounds loosened to accomodate the chnages in the latency during the start of the test
+          // Increase the rrul test run time to 60s and change the bound back to 84
+          // once the open issue https://gitlab.com/nsnam/ns-3-dev/-/issues/170 is resolved.
           NS_TEST_ASSERT_MSG_LT (pingLatency/count, 85, flentFiles[i] + " Ping latency should be less than 84");
           NS_TEST_ASSERT_MSG_GT (pingLatency/count, 80, flentFiles[i] + " Ping latency throughput should be greater than 80");
         }
