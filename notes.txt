@@ -1,0 +1,18 @@
+From Gabriel:
+I think cppyy is a suitable alternative. I have Visualizer working on it,
+so we don't need to lose that.
+Some of the python examples/tests are working too.
+
+There is no need to scan nor compile the bindings, so it is a lot cheaper
+to tests python things along c++.
+Just a "pip install cppyy" and a small glue code away.
+
+The glue code should be copied to build/bindings/python/ns/__init__.py.
+Needs to be updated to read c4che info from the lock.
+https://gitlab.com/Gabrielcarvfer/ns-3-dev/-/blob/cppyy_bindings/bindings/python/ns__init__.py
+
+It does have its drawbacks: object lifetime shenanigans due to Ptr not
+being recognized as a smart-pointer,
+fall-through conversions via operator Address are not supported, some
+templates need to be manually instantiated before using, etc.
+We can work around them in the glue code or from the C++ side.
