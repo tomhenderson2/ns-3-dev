@@ -22,13 +22,7 @@
 
 import sys
 
-import ns.applications
-import ns.core
-import ns.internet
-import ns.mobility
-import ns.network
-import ns.point_to_point
-import ns.wifi
+from ns import ns
 
 # void
 # DevTxTrace (std::string context, Ptr<const Packet> p, Mac48Address address)

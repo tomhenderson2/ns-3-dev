@@ -756,14 +756,14 @@ macro(process_options)
   if(${NS3_PYTHON_BINDINGS})
     if(NOT ${Python3_FOUND})
       message(
-        FATAL_ERROR
+        ${HIGHLIGHTED_STATUS}
           "Bindings: python bindings require Python, but it could not be found"
       )
     else()
-      check_python_packages("pybindgen" missing_packages)
+      check_python_packages("cppyy" missing_packages)
       if(missing_packages)
         message(
-          FATAL_ERROR
+          ${HIGHLIGHTED_STATUS}
             "Bindings: python bindings disabled due to the following missing dependencies: ${missing_packages}"
         )
       else()

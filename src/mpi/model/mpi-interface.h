@@ -30,7 +30,7 @@
 #include <ns3/nstime.h>
 #include <ns3/packet.h>
 
-#include "mpi.h"
+#include "mpi-forward-declares.h"
 
 namespace ns3 {
 /**

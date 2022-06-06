@@ -19,36 +19,27 @@
 from __future__ import print_function
 import sys
 
-import ns.applications
-import ns.core
-import ns.flow_monitor
-import ns.internet
-import ns.mobility
-import ns.network
-import ns.olsr
-import ns.wifi
-try:
-    import ns.visualizer
-except ImportError:
-    pass
+from ns import ns
 
 DISTANCE = 20 # (m)
 NUM_NODES_SIDE = 3
 
 def main(argv):
 
-    cmd = ns.core.CommandLine()
+    cmd = ns.getCommandLine(__file__)
 
-    cmd.NumNodesSide = None
-    cmd.AddValue("NumNodesSide", "Grid side number of nodes (total number of nodes will be this number squared)")
+    NumNodesSide = "2"
+    cmd.AddValue("NumNodesSide", "Grid side number of nodes (total number of nodes will be this number squared)", ns.null_callback(), NumNodesSide)
 
-    cmd.Results = None
-    cmd.AddValue("Results", "Write XML results to file")
+    Results = "output.xml"
+    cmd.AddValue("Results", "Write XML results to file", ns.null_callback(), Results)
 
-    cmd.Plot = None
-    cmd.AddValue("Plot", "Plot the results using the matplotlib python module")
+    Plot = "true"
+    cmd.AddValue("Plot", "Plot the results using the matplotlib python module", ns.null_callback(), Plot)
 
     cmd.Parse(argv)
+    Plot = bool(Plot)
+    NumNodesSide = int(NumNodesSide)
 
     wifi = ns.wifi.WifiHelper()
     wifiMac = ns.wifi.WifiMacHelper()
@@ -71,8 +62,9 @@ def main(argv):
     ipv4Addresses.SetBase(ns.network.Ipv4Address("10.0.0.0"), ns.network.Ipv4Mask("255.255.255.0"))
 
     port = 9   # Discard port(RFC 863)
+    inetAddress = ns.network.InetSocketAddress(ns.network.Ipv4Address("10.0.0.1"), port)
     onOffHelper = ns.applications.OnOffHelper("ns3::UdpSocketFactory",
-                                  ns.network.Address(ns.network.InetSocketAddress(ns.network.Ipv4Address("10.0.0.1"), port)))
+                                  ns.network.Address(ns.addressFromInetSocketAddress(inetAddress)))
     onOffHelper.SetAttribute("DataRate", ns.network.DataRateValue(ns.network.DataRate("100kbps")))
     onOffHelper.SetAttribute("OnTime", ns.core.StringValue ("ns3::ConstantRandomVariable[Constant=1]"))
     onOffHelper.SetAttribute("OffTime", ns.core.StringValue ("ns3::ConstantRandomVariable[Constant=0]"))
@@ -80,17 +72,18 @@ def main(argv):
     addresses = []
     nodes = []
 
-    if cmd.NumNodesSide is None:
+    if NumNodesSide is None:
         num_nodes_side = NUM_NODES_SIDE
     else:
-        num_nodes_side = int(cmd.NumNodesSide)
+        num_nodes_side = NumNodesSide
 
+    nodes = ns.NodeContainer(num_nodes_side*num_nodes_side)
+    accumulator = 0
     for xi in range(num_nodes_side):
         for yi in range(num_nodes_side):
 
-            node = ns.network.Node()
-            nodes.append(node)
-
+            node = nodes.Get(accumulator)
+            accumulator += 1
             internet.Install(ns.network.NodeContainer(node))
 
             mobility = ns.mobility.ConstantPositionMobilityModel()
@@ -154,7 +147,7 @@ def main(argv):
     monitor.CheckForLostPackets()
     classifier = flowmon_helper.GetClassifier()
 
-    if cmd.Results is None:
+    if Results is None:
         for flow_id, flow_stats in monitor.GetFlowStats():
             t = classifier.FindFlow(flow_id)
             proto = {6: 'TCP', 17: 'UDP'} [t.protocol]
@@ -162,10 +155,10 @@ def main(argv):
                 (flow_id, proto, t.sourceAddress, t.sourcePort, t.destinationAddress, t.destinationPort))
             print_stats(sys.stdout, flow_stats)
     else:
-        print (monitor.SerializeToXmlFile(cmd.Results, True, True))
+        print (monitor.SerializeToXmlFile(Results, True, True))
 
 
-    if cmd.Plot is not None:
+    if Plot is not None:
         import pylab
         delays = []
         for flow_id, flow_stats in monitor.GetFlowStats():

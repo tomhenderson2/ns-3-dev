@@ -25,6 +25,8 @@
  */
 
 #include "mpi-interface.h"
+#undef MPI_Comm
+#include "mpi.h"
 
 #include <ns3/global-value.h>
 #include <ns3/string.h>

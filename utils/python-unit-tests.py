@@ -19,13 +19,9 @@
 # Author: Gustavo J. A. M. Carneiro <gjc@inescporto.pt>
 
 import unittest
+from ns import ns
 from ns.core import Simulator, Seconds, Config, int64x64_t
-import ns.core
-import ns.network
-import ns.internet
-import ns.mobility
-import ns.csma
-import ns.applications
+
 
 UINT32_MAX = 0xFFFFFFFF
 

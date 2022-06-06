@@ -16,12 +16,7 @@
 #  * Ported to Python by Mohit P. Tahiliani
 #  */
 
-import ns.core
-import ns.network
-import ns.csma
-import ns.internet
-import ns.point_to_point
-import ns.applications
+from ns import ns
 import sys
 
 # // Default Network Topology

@@ -17,7 +17,7 @@
 #  *
 #  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
 #  */
-#
+# 
 # Python version of sample-simulator.cc
 
 ## \file
@@ -26,7 +26,7 @@
 #  Python example program demonstrating use of various Schedule functions.
 
 
-import ns.core
+from ns import ns
 
 class MyModel(object):
     """Simple model object to illustrate event handling."""
@@ -62,19 +62,25 @@ def RandomFunction(model):
 def CancelledEvent():
     print ("I should never be called... ")
 
-def main(dummy_argv):
-    ns.core.CommandLine().Parse(dummy_argv)
+ns.cppyy.cppdef("""using namespace ns3; Ptr<UniformRandomVariable> get_rng(){ return CreateObject<UniformRandomVariable>(); };""")
 
+def main(dummy_argv):
+    cmd = ns.getCommandLine(__file__)
+    cmd.Parse(dummy_argv)
+    
     model = MyModel()
-    v = ns.core.UniformRandomVariable()
+    v = ns.cppyy.gbl.get_rng()
     v.SetAttribute("Min", ns.core.DoubleValue (10))
     v.SetAttribute("Max", ns.core.DoubleValue (20))
 
-    ns.core.Simulator.Schedule(ns.core.Seconds(10.0), ExampleFunction, model)
+    ev = ns.Event(ExampleFunction, model)
+    ns.core.Simulator.Schedule(ns.core.Seconds(10.0), ev)
 
-    ns.core.Simulator.Schedule(ns.core.Seconds(v.GetValue()), RandomFunction, model)
+    ev2 = ns.Event(RandomFunction, model)
+    ns.core.Simulator.Schedule(ns.core.Seconds(v.GetValue()), ev2)
 
-    id = ns.core.Simulator.Schedule(ns.core.Seconds(30.0), CancelledEvent)
+    ev3 = ns.Event(CancelledEvent)
+    id = ns.core.Simulator.Schedule(ns.core.Seconds(30.0), ev3)
     ns.core.Simulator.Cancel(id)
 
     ns.core.Simulator.Run()
