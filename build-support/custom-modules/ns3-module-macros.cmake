@@ -199,6 +199,25 @@ function(build_lib)
   # Write a module header that includes all headers from that module
   write_module_header("${BLIB_LIBNAME}" "${BLIB_HEADER_FILES}")
 
+  if(${SWIG_FOUND})
+    set_property(SOURCE ${CMAKE_BINARY_DIR}/swig/${BLIB_LIBNAME}-module.i
+            PROPERTY
+            CPLUSPLUS ON
+            SWIG_MODULE_NAME ${BLIB_LIBNAME}
+            )
+    swig_add_library(${BLIB_LIBNAME}-bindings-python
+            LANGUAGE python
+            SOURCES ${CMAKE_BINARY_DIR}/swig/${BLIB_LIBNAME}-module.i
+            )
+    swig_link_libraries(${BLIB_LIBNAME}-bindings-python ${lib${BLIB_LIBNAME}})
+    set_target_properties(
+            _${BLIB_LIBNAME}-bindings-python
+            PROPERTIES OUTPUT_NAME _${BLIB_LIBNAME}
+            LIBRARY_OUTPUT_DIRECTORY ${CMAKE_OUTPUT_DIRECTORY}/bindings/python/ns3
+            LIBRARY_OUTPUT_DIRECTORY_${OUTPUTCONFIG} ${CMAKE_OUTPUT_DIRECTORY}/bindings/python/ns3
+    )
+  endif()
+
   # Copy all header files to outputfolder/include before each build
   copy_headers_before_building_lib(
     ${BLIB_LIBNAME} ${CMAKE_HEADER_OUTPUT_DIRECTORY} "${BLIB_HEADER_FILES}"
@@ -553,7 +572,7 @@ function(write_module_header name header_files)
   list(APPEND contents "
     // Module headers: "
   )
-
+  set(header_includes)
   # Write each header listed to the contents variable
   foreach(header ${header_files})
     get_filename_component(head ${header} NAME)
@@ -561,20 +580,25 @@ function(write_module_header name header_files)
     #include <ns3/${head}>"
     )
     # include \"ns3/${head}\"")
+    list(APPEND header_includes "#include <ns3/${head}>\n")
   endforeach()
 
   # Common module footer
   list(APPEND contents "
 #endif "
   )
-  if(EXISTS ${CMAKE_HEADER_OUTPUT_DIRECTORY}/${name}-module.h)
-    file(READ ${CMAKE_HEADER_OUTPUT_DIRECTORY}/${name}-module.h oldcontents)
-    string(REPLACE ";" "" contents "${contents}")
-    # If the header-module.h already exists and is the exact same, do not
-    # overwrite it to preserve timestamps
-    if("${contents}" STREQUAL "${oldcontents}")
-      return()
-    endif()
-  endif()
+  #if(EXISTS ${CMAKE_HEADER_OUTPUT_DIRECTORY}/${name}-module.h)
+  #  file(READ ${CMAKE_HEADER_OUTPUT_DIRECTORY}/${name}-module.h oldcontents)
+  #  string(REPLACE ";" "" contents "${contents}")
+  #  # If the header-module.h already exists and is the exact same, do not
+  #  # overwrite it to preserve timestamps
+  #  if("${contents}" STREQUAL "${oldcontents}")
+  #    return()
+  #  endif()
+  #endif()
   file(WRITE ${CMAKE_HEADER_OUTPUT_DIRECTORY}/${name}-module.h ${contents})
+  set(contents %module\ ${name}\n;)#;${header_includes}\n)
+  string(REPLACE "#" "%" header_includes "${header_includes}")
+  list(APPEND contents ${header_includes})
+  file(WRITE ${CMAKE_BINARY_DIR}/swig/${name}-module.i ${contents})
 endfunction()

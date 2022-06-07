@@ -752,6 +752,16 @@ macro(process_options)
     )
   endif()
 
+  find_package(SWIG)
+  if(NOT ${SWIG_FOUND})
+    message(FATAL_ERROR "bork")
+  else()
+    cmake_policy(SET CMP0078 OLD) # Use pre-3.13 CMake naming scheme for swig bindings
+    cmake_policy(SET CMP0086 OLD) # Use pre-3.14 CMake setting, which reads the module name from the file instead of source property
+    include(${SWIG_USE_FILE})
+
+  endif()
+
   set(ENABLE_PYTHON_BINDINGS OFF)
   if(${NS3_PYTHON_BINDINGS})
     if(NOT ${Python3_FOUND})
