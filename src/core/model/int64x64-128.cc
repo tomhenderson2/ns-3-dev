@@ -70,50 +70,44 @@ int64x64_t::Mul(const int64x64_t& o)
 uint128_t
 int64x64_t::Umul(const uint128_t a, const uint128_t b)
 {
-    uint128_t aL = a & HP_MASK_LO;
-    uint128_t bL = b & HP_MASK_LO;
-    uint128_t aH = a >> 64;
-    uint128_t bH = b >> 64;
+    uint128_t al = a & HP_MASK_LO;
+    uint128_t bl = b & HP_MASK_LO;
+    uint128_t ah = a >> 64;
+    uint128_t bh = b >> 64;
 
-    uint128_t result;
-    uint128_t hiPart;
-    uint128_t loPart;
-    uint128_t midPart0;
-    uint128_t midPart1;
-    uint128_t midPart;
-    uint128_t res1;
-    uint128_t res2;
+    // Let f(x) be the int64x64_t fraction represented by the uint128_t x.
+    // Then f(a) = a / 6^64 = ah + al / 2^64 and f(b) = b / 2^64 = bh + bl / 2^64.
+    // We need to find uint128_t c such that f(c) = f(a) * f(b).
+    // Then c = f(c) * 2^64 = (ah + al / 2^64) * (bh + bl / 2^64) * 2^64 =
+    // (ah * 2^64 + al) * (bh * 2^64 + bl) / 2^64 =
+    // ah * bh * 2^64 + (ah * bl + al * bh) + al * bl / 2^64.
+    // We approximately compute c by ignoring the remainder of (al * bl) mod 2^64
+    // and checking for integer overflows along the way. Note that the most
+    // significant bit of c must be 0 so that the corresponding fraction is
+    // positive. The most significant bits of a and b are 0.
 
-    // Multiplying (a.h 2^64 + a.l) x (b.h 2^64 + b.l) =
-    //          2^128 a.h b.h + 2^64*(a.h b.l+b.h a.l) + a.l b.l
-    // get the low part a.l b.l
-    // multiply the fractional part
-    loPart = aL * bL;
-    // compute the middle part 2^64*(a.h b.l+b.h a.l)
-    midPart0 = aL * bH;
-    midPart1 = aH * bL;
-    midPart = midPart0 + midPart1;
-    NS_ASSERT_MSG(midPart >= midPart0, "overflow detected");
-    // compute the high part 2^128 a.h b.h
-    hiPart = aH * bH;
-    // if the high part is not zero, put a warning
-    NS_ASSERT_MSG((hiPart & HP_MASK_HI) == 0, "overflow detected");
+    uint128_t res = (al * bl) >> 64;
+    {
+        // ah, bh < 2^63, so mid < 2^128 and there is no overflow.
+        uint128_t mid = ah * bl + al * bh;
+        // If the most significant bit is 1, we can fail immediately.
+        NS_ASSERT_MSG((mid & HP128_MASK_HI_BIT) == 0, "overflow detected");
+        // No overflow since mid < 2^127 and res < 2^64.
+        res += mid;
+        NS_ASSERT_MSG((res & HP128_MASK_HI_BIT) == 0, "overflow detected");
+    }
+    {
+        uint128_t high = ah * bh;
+        // If high >= 2^64, then the result will overflow.
+        NS_ASSERT_MSG((high & HP_MASK_HI) == 0, "overflow detected");
+        high <<= 64;
+        NS_ASSERT_MSG((high & HP128_MASK_HI_BIT) == 0, "overflow detected");
+        // No overflow since res, high < 2^127.
+        res += high;
+        NS_ASSERT_MSG((res & HP128_MASK_HI_BIT) == 0, "overflow detected");
+    }
 
-    // Adding 64-bit terms to get 128-bit results, with carries
-    res1 = loPart >> 64;
-    res2 = midPart & HP_MASK_LO;
-    result = res1 + res2;
-
-    res1 = (midPart >> 64) + hiPart;
-    // The 65 most significant bits must be cleared.
-    NS_ASSERT_MSG((res1 & ~(static_cast<uint128_t>(1ULL << 63) - 1)) == 0, "overflow detected");
-    res1 <<= 64;
-
-    result += res1;
-    // The most significant bit must be cleared.
-    NS_ASSERT_MSG((result & HP128_MASK_HI_BIT) == 0, "overflow detected");
-
-    return result;
+    return res;
 }
 
 void
