@@ -1,5 +1,3 @@
-FormatStyle: "file"
-
 Checks: >
   -*,
   modernize-redundant-void-arg,
@@ -10,3 +8,7 @@ Checks: >
   readability-braces-around-statements,
   readability-misleading-indentation,
   readability-simplify-boolean-expr,
+
+FormatStyle: "file"
+HeaderFilterRegex: ".*h$"
+WarningsAsErrors: "*"
