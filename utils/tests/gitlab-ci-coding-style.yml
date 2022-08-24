@@ -2,6 +2,17 @@
 #
 # Contains jobs to check the coding style of the codebase.
 
+check-coding-style:
+  stage: coding-style
+  image: python:latest
+  before_script:
+    - apt update
+    - DEBIAN_FRONTEND=noninteractive apt install -y
+      clang clang-format clang-tidy
+  script:
+    - ./ns3 configure --enable-examples --enable-tests
+    - python3 utils/check-coding-style.py --check .
+
 trailing-whitespace:
   stage: coding-style
   image: python:slim
