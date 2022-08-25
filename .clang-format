@@ -1,13 +1,27 @@
 Language: Cpp
 BasedOnStyle: GNU
 
+AlignEscapedNewlines: Left
+AlignTrailingComments: false
 AllowShortFunctionsOnASingleLine: None
 AlwaysBreakTemplateDeclarations: Yes
-ColumnLimit: 80
+BreakConstructorInitializers: BeforeComma
+ColumnLimit: 100
 FixNamespaceComments: true
 IncludeBlocks: Regroup
 IndentWidth: 2
 KeepEmptyLinesAtTheStartOfBlocks: false
+PointerAlignment: Left
 Standard: "c++17"
 UseCRLF: false
 UseTab: Never
+
+# Rules that require clang-format > 10 (default for Ubuntu 20.04)
+
+# EmptyLineBeforeAccessModifier: LogicalBlock # clang-format 12
+# EmptyLineAfterAccessModifier: Always # clang-format 13
+# SeparateDefinitionBlocks: Always # clang-format 14
+# QualifierAlignment: Left # clang-format 14
+
+# Rules to be discussed
+BreakBeforeBraces: Allman # No indentation on braces
