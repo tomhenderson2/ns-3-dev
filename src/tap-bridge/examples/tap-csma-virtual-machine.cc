@@ -58,20 +58,20 @@
 //                   ===============
 //                      CSMA LAN
 //
-#include <iostream>
-#include <fstream>
-
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/csma-module.h"
+#include "ns3/network-module.h"
 #include "ns3/tap-bridge-module.h"
+
+#include <fstream>
+#include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("TapCsmaVirtualMachineExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);

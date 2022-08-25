@@ -23,11 +23,11 @@
 
 #include "ns3/application.h"
 #include "ns3/event-id.h"
-#include "ns3/ptr.h"
 #include "ns3/packet-socket-address.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Socket;
 class Packet;
 
@@ -78,7 +78,6 @@ protected:
   virtual void DoDispose (void);
 
 private:
-
   virtual void StartApplication (void);
   virtual void StopApplication (void);
 
@@ -94,18 +93,18 @@ private:
   void Send (void);
 
   uint32_t m_maxPackets; //!< Maximum number of packets the application will send
-  Time m_interval;       //!< Packet inter-send time
-  uint32_t m_size;       //!< Size of the sent packet
-  uint8_t m_priority;    //!< Priority of the sent packets
+  Time m_interval; //!< Packet inter-send time
+  uint32_t m_size; //!< Size of the sent packet
+  uint8_t m_priority; //!< Priority of the sent packets
 
-  uint32_t m_sent;       //!< Counter for sent packets
-  Ptr<Socket> m_socket;  //!< Socket
+  uint32_t m_sent; //!< Counter for sent packets
+  Ptr<Socket> m_socket; //!< Socket
   PacketSocketAddress m_peerAddress; //!< Remote peer address
   bool m_peerAddressSet; //!< Sanity check
-  EventId m_sendEvent;   //!< Event to send the next packet
+  EventId m_sendEvent; //!< Event to send the next packet
 
   /// Traced Callback: sent packets, source address.
-  TracedCallback<Ptr<const Packet>, const Address &> m_txTrace;
+  TracedCallback<Ptr<const Packet>, const Address&> m_txTrace;
 };
 
 } // namespace ns3

@@ -22,13 +22,14 @@
 #ifndef WIFI_MODE_H
 #define WIFI_MODE_H
 
-#include "wifi-phy-common.h"
 #include "ns3/attribute-helper.h"
 #include "ns3/callback.h"
+#include "wifi-phy-common.h"
+
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 #define SU_STA_ID 65535
 
 class WifiTxVector;
@@ -86,7 +87,7 @@ public:
    * \param channelWidth the considered channel width in MHz
    *
    * \returns the physical bit rate of this non-HT signal.
-  */
+   */
   uint64_t GetPhyRate (uint16_t channelWidth) const;
   /**
    *
@@ -108,7 +109,7 @@ public:
    * \param channelWidth the considered channel width in MHz
    *
    * \returns the data bit rate of this non-HT.
-  */
+   */
   uint64_t GetDataRate (uint16_t channelWidth) const;
 
   /**
@@ -184,7 +185,6 @@ public:
    */
   WifiMode (std::string name);
 
-
 private:
   /// allow WifiModeFactory class access
   friend class WifiModeFactory;
@@ -206,7 +206,7 @@ private:
  * \return true if the two WifiModes are identical,
  *         false otherwise
  */
-bool operator == (const WifiMode &a, const WifiMode &b);
+bool operator== (const WifiMode& a, const WifiMode& b);
 
 /**
  * Check if the two WifiModes are different.
@@ -217,7 +217,7 @@ bool operator == (const WifiMode &a, const WifiMode &b);
  * \return true if the two WifiModes are different,
  *         false otherwise
  */
-bool operator != (const WifiMode &a, const WifiMode &b);
+bool operator!= (const WifiMode& a, const WifiMode& b);
 
 /**
  * Compare two WifiModes
@@ -228,7 +228,7 @@ bool operator != (const WifiMode &a, const WifiMode &b);
  * \return true if a is less than b,
  *         false otherwise
  */
-bool operator < (const WifiMode &a, const WifiMode &b);
+bool operator< (const WifiMode& a, const WifiMode& b);
 
 /**
  * Serialize WifiMode to ostream (human-readable).
@@ -238,7 +238,7 @@ bool operator < (const WifiMode &a, const WifiMode &b);
  *
  * \return std::ostream
  */
-std::ostream & operator << (std::ostream & os, const WifiMode &mode);
+std::ostream& operator<< (std::ostream& os, const WifiMode& mode);
 /**
  * Serialize WifiMode from istream (human-readable).
  *
@@ -247,7 +247,7 @@ std::ostream & operator << (std::ostream & os, const WifiMode &mode);
  *
  * \return std::istream
  */
-std::istream & operator >> (std::istream &is, WifiMode &mode);
+std::istream& operator>> (std::istream& is, WifiMode& mode);
 
 ATTRIBUTE_HELPER_HEADER (WifiMode);
 
@@ -291,7 +291,8 @@ public:
    * \param staId the station ID
    * \return the physical bit rate of the signal in bps.
    */
-  typedef Callback<uint64_t, const WifiTxVector& /* txVector */, uint16_t /* staId */> PhyRateCallback;
+  typedef Callback<uint64_t, const WifiTxVector& /* txVector */, uint16_t /* staId */>
+      PhyRateCallback;
   /**
    * Typedef for callback used to calculate data rate of a WifiMode
    * from a TXVECTOR.
@@ -300,7 +301,8 @@ public:
    * \param staId the station ID
    * \return the data rate of the signal in bps.
    */
-  typedef Callback<uint64_t, const WifiTxVector& /* txVector */, uint16_t /* staId */> DataRateCallback;
+  typedef Callback<uint64_t, const WifiTxVector& /* txVector */, uint16_t /* staId */>
+      DataRateCallback;
   /**
    * Typedef for callback used to calculate Non-HT Reference Rate of
    * an MCS defined in HT or later amendment. For Non-HT modes (DSSS, OFDM,
@@ -340,10 +342,8 @@ public:
    *
    * Create a non-HT WifiMode.
    */
-  static WifiMode CreateWifiMode (std::string uniqueName,
-                                  WifiModulationClass modClass,
-                                  bool isMandatory,
-                                  CodeRateCallback codeRateCallback,
+  static WifiMode CreateWifiMode (std::string uniqueName, WifiModulationClass modClass,
+                                  bool isMandatory, CodeRateCallback codeRateCallback,
                                   ConstellationSizeCallback constellationSizeCallback,
                                   PhyRateCallback phyRateCallback,
                                   DataRateCallback dataRateCallback,
@@ -372,22 +372,18 @@ public:
    *
    * Create a HT or later WifiMode.
    */
-  static WifiMode CreateWifiMcs (std::string uniqueName,
-                                 uint8_t mcsValue,
-                                 WifiModulationClass modClass,
-                                 bool isMandatory,
+  static WifiMode CreateWifiMcs (std::string uniqueName, uint8_t mcsValue,
+                                 WifiModulationClass modClass, bool isMandatory,
                                  CodeRateCallback codeRateCallback,
                                  ConstellationSizeCallback constellationSizeCallback,
-                                 PhyRateCallback phyRateCallback,
-                                 DataRateCallback dataRateCallback,
+                                 PhyRateCallback phyRateCallback, DataRateCallback dataRateCallback,
                                  NonHtReferenceRateCallback nonHtReferenceRateCallback,
                                  AllowedCallback isAllowedCallback);
-
 
 private:
   /// allow WifiMode class access
   friend class WifiMode;
-  friend std::istream & operator >> (std::istream &is, WifiMode &mode);
+  friend std::istream& operator>> (std::istream& is, WifiMode& mode);
 
   /**
    * Return a WifiModeFactory
@@ -404,16 +400,22 @@ private:
    */
   struct WifiModeItem
   {
-    std::string uniqueUid;        ///< unique UID
+    std::string uniqueUid; ///< unique UID
     WifiModulationClass modClass; ///< modulation class
-    bool isMandatory;             ///< flag to indicate whether this mode is mandatory
-    uint8_t mcsValue;             ///< MCS value
-    CodeRateCallback GetCodeRateCallback;                         ///< Callback to retrieve code rate of this WifiModeItem
-    ConstellationSizeCallback GetConstellationSizeCallback;       ///< Callback to retrieve constellation size of this WifiModeItem
-    PhyRateCallback GetPhyRateCallback;                           ///< Callback to calculate PHY rate in bps of this WifiModeItem
-    DataRateCallback GetDataRateCallback;                         ///< Callback to calculate data rate in bps of this WifiModeItem
-    NonHtReferenceRateCallback GetNonHtReferenceRateCallback;     ///< Callback to calculate non-HT reference rate of this WifiModeItem
-    AllowedCallback IsAllowedCallback;                            ///< Callback to check whether a given combination of is allowed
+    bool isMandatory; ///< flag to indicate whether this mode is mandatory
+    uint8_t mcsValue; ///< MCS value
+    CodeRateCallback GetCodeRateCallback; ///< Callback to retrieve code rate of this WifiModeItem
+    ConstellationSizeCallback GetConstellationSizeCallback; ///< Callback to retrieve constellation
+                                                            ///< size of this WifiModeItem
+    PhyRateCallback
+        GetPhyRateCallback; ///< Callback to calculate PHY rate in bps of this WifiModeItem
+    DataRateCallback
+        GetDataRateCallback; ///< Callback to calculate data rate in bps of this WifiModeItem
+    NonHtReferenceRateCallback
+        GetNonHtReferenceRateCallback; ///< Callback to calculate non-HT reference rate of this
+                                       ///< WifiModeItem
+    AllowedCallback
+        IsAllowedCallback; ///< Callback to check whether a given combination of is allowed
   };
 
   /**
@@ -448,6 +450,6 @@ private:
   WifiModeItemList m_itemList; ///< item list
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_MODE_H */

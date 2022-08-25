@@ -18,15 +18,14 @@
  * Author: Benjamin Cizdziel <ben.cizdziel@gmail.com>
  */
 
-#include <ns3/vector.h>
 #include <ns3/random-variable-stream.h>
+#include <ns3/vector.h>
 
 #ifndef GEOGRAPHIC_POSITIONS_H
 #define GEOGRAPHIC_POSITIONS_H
 
 namespace ns3
 {
-
 /**
  * \ingroup mobility
  *
@@ -34,7 +33,6 @@ namespace ns3
  */
 class GeographicPositions
 {
-
 public:
   /**
    * Spheroid model to use for earth: perfect sphere (SPHERE), Geodetic
@@ -68,31 +66,28 @@ public:
    * @return a vector containing the Cartesian coordinates (x, y, z referenced
    * in meters) of the point (origin (0, 0, 0) is center of earth)
    */
-  static Vector GeographicToCartesianCoordinates (double latitude,
-                                                  double longitude,
-                                                  double altitude,
-                                                  EarthSpheroidType sphType);
+  static Vector GeographicToCartesianCoordinates (double latitude, double longitude,
+                                                  double altitude, EarthSpheroidType sphType);
 
-/**
- * Inverse of GeographicToCartesianCoordinates using [1]
- *
- * This function iteratively converts cartesian (ECEF) coordinates to
- * geographic coordinates. The residual delta is 1 m, which is approximately
- * 1 / 30 arc seconds or 9.26e-6 deg.
- *
- * @param pos a vector containing the Cartesian coordinates (x, y, z referenced
- * in meters) of the point (origin (0, 0, 0) is center of earth)
- * @param sphType earth spheroid model to use for conversion
- *
- * @return Vector position where x = latitude (deg), y = longitude (deg),
- * z = altitude above the ellipsoid (m)
- *
- * [1] "Ellipsoidal and Cartesian Coordinates Conversion", Navipedia,
- * European Space Agency, Jul 8, 2019.
- * <https://gssc.esa.int/navipedia/index.php/Ellipsoidal_and_Cartesian_Coordinates_Conversion>
- */
-static Vector CartesianToGeographicCoordinates (Vector pos,
-                                                EarthSpheroidType sphType);
+  /**
+   * Inverse of GeographicToCartesianCoordinates using [1]
+   *
+   * This function iteratively converts cartesian (ECEF) coordinates to
+   * geographic coordinates. The residual delta is 1 m, which is approximately
+   * 1 / 30 arc seconds or 9.26e-6 deg.
+   *
+   * @param pos a vector containing the Cartesian coordinates (x, y, z referenced
+   * in meters) of the point (origin (0, 0, 0) is center of earth)
+   * @param sphType earth spheroid model to use for conversion
+   *
+   * @return Vector position where x = latitude (deg), y = longitude (deg),
+   * z = altitude above the ellipsoid (m)
+   *
+   * [1] "Ellipsoidal and Cartesian Coordinates Conversion", Navipedia,
+   * European Space Agency, Jul 8, 2019.
+   * <https://gssc.esa.int/navipedia/index.php/Ellipsoidal_and_Cartesian_Coordinates_Conversion>
+   */
+  static Vector CartesianToGeographicCoordinates (Vector pos, EarthSpheroidType sphType);
 
   /**
    * Generates uniformly distributed random points (in ECEF Cartesian
@@ -119,16 +114,11 @@ static Vector CartesianToGeographicCoordinates (Vector pos,
    * @return a list containing the vectors (x, y, z location referenced in
    * meters from origin at center of earth) of each point generated
    */
-  static std::list<Vector> RandCartesianPointsAroundGeographicPoint (double originLatitude,
-                                                                     double originLongitude,
-                                                                     double maxAltitude,
-                                                                     int numPoints,
-                                                                     double maxDistFromOrigin,
-                                                                     Ptr<UniformRandomVariable> uniRand);
-
+  static std::list<Vector> RandCartesianPointsAroundGeographicPoint (
+      double originLatitude, double originLongitude, double maxAltitude, int numPoints,
+      double maxDistFromOrigin, Ptr<UniformRandomVariable> uniRand);
 };
 
 } // namespace ns3
 
 #endif /* GEOGRAPHIC_POSITIONS_H */
-

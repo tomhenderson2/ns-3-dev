@@ -19,17 +19,19 @@
  */
 
 #include "lr-wpan-mac-pl-headers.h"
-#include <ns3/simulator.h>
+
 #include <ns3/address-utils.h>
+#include <ns3/simulator.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 /***********************************************************
  *                Beacon MAC Payload
  ***********************************************************/
 
 BeaconPayloadHeader::BeaconPayloadHeader ()
-{}
+{
+}
 
 NS_OBJECT_ENSURE_REGISTERED (BeaconPayloadHeader);
 
@@ -37,10 +39,9 @@ TypeId
 BeaconPayloadHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BeaconPayloadHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("LrWpan")
-    .AddConstructor<BeaconPayloadHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("LrWpan")
+                          .AddConstructor<BeaconPayloadHeader> ();
   return tid;
 }
 
@@ -81,15 +82,13 @@ BeaconPayloadHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-
 void
-BeaconPayloadHeader::Print (std::ostream &os) const
+BeaconPayloadHeader::Print (std::ostream& os) const
 {
   os << "| Superframe Spec Field | = " << m_superframeField
      << "| GTS Spec Field | = " << m_gtsFields.GetGtsSpecField ()
      << "| Pending Spec Field| =" << m_pndAddrFields.GetPndAddrSpecField ();
 }
-
 
 void
 BeaconPayloadHeader::SetSuperframeSpecField (SuperframeField sf)
@@ -127,7 +126,6 @@ BeaconPayloadHeader::GetPndAddrFields (void) const
   return m_pndAddrFields;
 }
 
-
 /***********************************************************
  *                Command MAC Payload
  ***********************************************************/
@@ -148,10 +146,9 @@ TypeId
 CommandPayloadHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::CommandPayloadHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("LrWpan")
-    .AddConstructor<CommandPayloadHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("LrWpan")
+                          .AddConstructor<CommandPayloadHeader> ();
   return tid;
 }
 
@@ -168,28 +165,28 @@ CommandPayloadHeader::GetSerializedSize (void) const
   // TODO: add missing serialize commands size when other commands are added.
   switch (m_cmdFrameId)
     {
-      case ASSOCIATION_REQ:
-        size += m_capabilityInfo.GetSerializedSize ();
-        break;
-      case ASSOCIATION_RESP:
-        size += 3; // (short address + Association Status)
-        break;
-      case DISASSOCIATION_NOTIF:
-        break;
-      case DATA_REQ:
-        break;
-      case PANID_CONFLICT:
-        break;
-      case ORPHAN_NOTIF:
-        break;
-      case BEACON_REQ:
-        break;
-      case COOR_REALIGN:
-        break;
-      case GTS_REQ:
-        break;
-      case CMD_RESERVED:
-        break;
+    case ASSOCIATION_REQ:
+      size += m_capabilityInfo.GetSerializedSize ();
+      break;
+    case ASSOCIATION_RESP:
+      size += 3; // (short address + Association Status)
+      break;
+    case DISASSOCIATION_NOTIF:
+      break;
+    case DATA_REQ:
+      break;
+    case PANID_CONFLICT:
+      break;
+    case ORPHAN_NOTIF:
+      break;
+    case BEACON_REQ:
+      break;
+    case COOR_REALIGN:
+      break;
+    case GTS_REQ:
+      break;
+    case CMD_RESERVED:
+      break;
     }
   return size;
 }
@@ -202,29 +199,29 @@ CommandPayloadHeader::Serialize (Buffer::Iterator start) const
   // TODO: add missing serialize commands when other commands are added.
   switch (m_cmdFrameId)
     {
-      case ASSOCIATION_REQ:
-        i = m_capabilityInfo.Serialize (i);
-        break;
-      case ASSOCIATION_RESP:
-        WriteTo (i,m_shortAddr);
-        i.WriteU8 (m_assocStatus);
-        break;
-      case DISASSOCIATION_NOTIF:
-        break;
-      case DATA_REQ:
-        break;
-      case PANID_CONFLICT:
-        break;
-      case ORPHAN_NOTIF:
-        break;
-      case BEACON_REQ:
-        break;
-      case COOR_REALIGN:
-        break;
-      case GTS_REQ:
-        break;
-      case CMD_RESERVED:
-        break;
+    case ASSOCIATION_REQ:
+      i = m_capabilityInfo.Serialize (i);
+      break;
+    case ASSOCIATION_RESP:
+      WriteTo (i, m_shortAddr);
+      i.WriteU8 (m_assocStatus);
+      break;
+    case DISASSOCIATION_NOTIF:
+      break;
+    case DATA_REQ:
+      break;
+    case PANID_CONFLICT:
+      break;
+    case ORPHAN_NOTIF:
+      break;
+    case BEACON_REQ:
+      break;
+    case COOR_REALIGN:
+      break;
+    case GTS_REQ:
+      break;
+    case CMD_RESERVED:
+      break;
     }
 }
 
@@ -232,71 +229,71 @@ uint32_t
 CommandPayloadHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  m_cmdFrameId = static_cast <MacCommand> (i.ReadU8 ());
+  m_cmdFrameId = static_cast<MacCommand> (i.ReadU8 ());
   // TODO: add missing deserialize commands when other commands are added.
   switch (m_cmdFrameId)
     {
-      case ASSOCIATION_REQ:
-        i = m_capabilityInfo.Deserialize (i);
-        break;
-      case ASSOCIATION_RESP:
-        ReadFrom (i, m_shortAddr);
-        m_assocStatus = static_cast <AssocStatus> (i.ReadU8 ());
-        break;
-      case DISASSOCIATION_NOTIF:
-        break;
-      case DATA_REQ:
-        break;
-      case PANID_CONFLICT:
-        break;
-      case ORPHAN_NOTIF:
-        break;
-      case BEACON_REQ:
-        break;
-      case COOR_REALIGN:
-        break;
-      case GTS_REQ:
-        break;
-      case CMD_RESERVED:
-        break;
+    case ASSOCIATION_REQ:
+      i = m_capabilityInfo.Deserialize (i);
+      break;
+    case ASSOCIATION_RESP:
+      ReadFrom (i, m_shortAddr);
+      m_assocStatus = static_cast<AssocStatus> (i.ReadU8 ());
+      break;
+    case DISASSOCIATION_NOTIF:
+      break;
+    case DATA_REQ:
+      break;
+    case PANID_CONFLICT:
+      break;
+    case ORPHAN_NOTIF:
+      break;
+    case BEACON_REQ:
+      break;
+    case COOR_REALIGN:
+      break;
+    case GTS_REQ:
+      break;
+    case CMD_RESERVED:
+      break;
     }
 
   return i.GetDistanceFrom (start);
 }
 
 void
-CommandPayloadHeader::Print (std::ostream &os) const
+CommandPayloadHeader::Print (std::ostream& os) const
 {
-  os << "| MAC Command Frame ID | = " << (uint32_t) m_cmdFrameId;
+  os << "| MAC Command Frame ID | = " << (uint32_t)m_cmdFrameId;
   switch (m_cmdFrameId)
     {
-      case ASSOCIATION_REQ:
-        os << "| Device Type FFD | = " << m_capabilityInfo.IsDeviceTypeFfd ()
-           << "| Alternative Power Source available | = " << m_capabilityInfo.IsPowSrcAvailable ()
-           << "| Receiver on when Idle | = " << m_capabilityInfo.IsReceiverOnWhenIdle ()
-           << "| Security capable | = " << m_capabilityInfo.IsSecurityCapability ()
-           << "| Allocate address on | = " << m_capabilityInfo.IsShortAddrAllocOn ();
-        break;
-      case ASSOCIATION_RESP:
-        os << "| Assigned Short Address | = " << m_shortAddr
-           << "| Status Response | = " << m_assocStatus;
-        break;
-      case DISASSOCIATION_NOTIF:
-        break;
-      case DATA_REQ:
-        break;
-      case PANID_CONFLICT:
-        break;
-      case ORPHAN_NOTIF:
-        break;
-      case BEACON_REQ:
-        break;
-      case COOR_REALIGN:
-        break;
-      case GTS_REQ:
-        break;
-      case CMD_RESERVED:
-        break;
+    case ASSOCIATION_REQ:
+      os << "| Device Type FFD | = " << m_capabilityInfo.IsDeviceTypeFfd ()
+         << "| Alternative Power Source available | = " << m_capabilityInfo.IsPowSrcAvailable ()
+         << "| Receiver on when Idle | = " << m_capabilityInfo.IsReceiverOnWhenIdle ()
+         << "| Security capable | = " << m_capabilityInfo.IsSecurityCapability ()
+         << "| Allocate address on | = " << m_capabilityInfo.IsShortAddrAllocOn ();
+      break;
+    case ASSOCIATION_RESP:
+      os << "| Assigned Short Address | = " << m_shortAddr
+         << "| Status Response | = " << m_assocStatus;
+      break;
+    case DISASSOCIATION_NOTIF:
+      break;
+    case DATA_REQ:
+      break;
+    case PANID_CONFLICT:
+      break;
+    case ORPHAN_NOTIF:
+      break;
+    case BEACON_REQ:
+      break;
+    case COOR_REALIGN:
+      break;
+    case GTS_REQ:
+      break;
+    case CMD_RESERVED:
+      break;
     }
 }
 
@@ -307,7 +304,7 @@ CommandPayloadHeader::SetCommandFrameType (MacCommand macCommand)
 }
 
 void
-CommandPayloadHeader::SetCapabilityField (CapabilityField  cap)
+CommandPayloadHeader::SetCapabilityField (CapabilityField cap)
 {
   NS_ASSERT (m_cmdFrameId == ASSOCIATION_REQ);
   m_capabilityInfo = cap;
@@ -318,35 +315,35 @@ CommandPayloadHeader::GetCommandFrameType (void) const
 {
   switch (m_cmdFrameId)
     {
-      case 0x01:
-        return ASSOCIATION_REQ;
-        break;
-      case 0x02:
-        return ASSOCIATION_RESP;
-        break;
-      case 0x03:
-        return DISASSOCIATION_NOTIF;
-        break;
-      case 0x04:
-        return DATA_REQ;
-        break;
-      case 0x05:
-        return PANID_CONFLICT;
-        break;
-      case 0x06:
-        return ORPHAN_NOTIF;
-        break;
-      case 0x07:
-        return BEACON_REQ;
-        break;
-      case 0x08:
-        return COOR_REALIGN;
-        break;
-      case 0x09:
-        return GTS_REQ;
-        break;
-      default:
-        return CMD_RESERVED;
+    case 0x01:
+      return ASSOCIATION_REQ;
+      break;
+    case 0x02:
+      return ASSOCIATION_RESP;
+      break;
+    case 0x03:
+      return DISASSOCIATION_NOTIF;
+      break;
+    case 0x04:
+      return DATA_REQ;
+      break;
+    case 0x05:
+      return PANID_CONFLICT;
+      break;
+    case 0x06:
+      return ORPHAN_NOTIF;
+      break;
+    case 0x07:
+      return BEACON_REQ;
+      break;
+    case 0x08:
+      return COOR_REALIGN;
+      break;
+    case 0x09:
+      return GTS_REQ;
+      break;
+    default:
+      return CMD_RESERVED;
     }
 }
 
@@ -358,7 +355,7 @@ CommandPayloadHeader::SetShortAddr (Mac16Address shortAddr)
 }
 
 void
-CommandPayloadHeader::SetAssociationStatus (AssocStatus  status)
+CommandPayloadHeader::SetAssociationStatus (AssocStatus status)
 {
   NS_ASSERT (m_cmdFrameId == ASSOCIATION_RESP);
   m_assocStatus = status;
@@ -385,5 +382,4 @@ CommandPayloadHeader::GetCapabilityField (void) const
   return m_capabilityInfo;
 }
 
-
-} // ns3 namespace
+} // namespace ns3

@@ -22,15 +22,14 @@
 #ifndef LTE_FR_STRICT_ALGORITHM_H
 #define LTE_FR_STRICT_ALGORITHM_H
 
-#include <ns3/lte-ffr-algorithm.h>
-#include <ns3/lte-ffr-sap.h>
-#include <ns3/lte-ffr-rrc-sap.h>
-#include <ns3/lte-rrc-sap.h>
 #include <map>
+#include <ns3/lte-ffr-algorithm.h>
+#include <ns3/lte-ffr-rrc-sap.h>
+#include <ns3/lte-ffr-sap.h>
+#include <ns3/lte-rrc-sap.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \brief Strict Frequency Reuse algorithm implementation
  */
@@ -70,13 +69,15 @@ protected:
   virtual void Reconfigure ();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector <bool> DoGetAvailableDlRbg ();
+  virtual std::vector<bool> DoGetAvailableDlRbg ();
   virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector <bool> DoGetAvailableUlRbg ();
+  virtual std::vector<bool> DoGetAvailableUlRbg ();
   virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo ( std::map <uint16_t, std::vector <double> > ulCqiMap );
+  virtual void
+  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void
+  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
   virtual uint8_t DoGetTpc (uint16_t rnti);
   virtual uint16_t DoGetMinContinuousUlBandwidth ();
 
@@ -116,7 +117,6 @@ private:
   LteFfrRrcSapUser* m_ffrRrcSapUser; ///< FFR RRC SAP user
   LteFfrRrcSapProvider* m_ffrRrcSapProvider; ///< FFR RRC SAP provider
 
-
   uint8_t m_dlCommonSubBandwidth; ///< DL common subbandwidth
   uint8_t m_dlEdgeSubBandOffset; ///< DL edge subband offset
   uint8_t m_dlEdgeSubBandwidth; ///< DL edge subbandwidth
@@ -125,11 +125,11 @@ private:
   uint8_t m_ulEdgeSubBandOffset; ///< UL edge subband offset
   uint8_t m_ulEdgeSubBandwidth; ///< UL edge subbandwidth
 
-  std::vector <bool> m_dlRbgMap; ///< DL RBG map
-  std::vector <bool> m_ulRbgMap; ///< UL RBG map
+  std::vector<bool> m_dlRbgMap; ///< DL RBG map
+  std::vector<bool> m_ulRbgMap; ///< UL RBG map
 
-  std::vector <bool> m_dlEdgeRbgMap; ///< DL edge RBG map
-  std::vector <bool> m_ulEdgeRbgMap; ///< UL edge RBG map
+  std::vector<bool> m_dlEdgeRbgMap; ///< DL edge RBG map
+  std::vector<bool> m_ulEdgeRbgMap; ///< UL edge RBG map
 
   /// SubBand enumeration
   enum SubBand
@@ -139,7 +139,7 @@ private:
     CellEdge
   };
 
-  std::map< uint16_t, uint8_t > m_ues; ///< UEs
+  std::map<uint16_t, uint8_t> m_ues; ///< UEs
   std::vector<uint16_t> m_egdeUes; ///< Edge UEs
 
   uint8_t m_edgeSubBandThreshold; ///< Edge subband threshold
@@ -155,8 +155,6 @@ private:
 
 }; // end of class LteFrStrictAlgorithm
 
-
 } // end of namespace ns3
-
 
 #endif /* LTE_FR_STRICT_ALGORITHM_H */

@@ -18,33 +18,35 @@
  * Authors: Kirill Andreev  <andreev@iitp.ru>
  */
 
-#include "ns3/mesh-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/mobility-helper.h"
+#include "hwmp-simplest-regression.h"
+
+#include "ns3/abort.h"
 #include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/abort.h"
+#include "ns3/mesh-helper.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
 #include "ns3/pcap-test.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-helper.h"
+
 #include <sstream>
-#include "hwmp-simplest-regression.h"
 
 using namespace ns3;
 
 /// Unique PCAP file name prefix
-const char * const PREFIX = "hwmp-simplest-regression-test";
+const char* const PREFIX = "hwmp-simplest-regression-test";
 
-
-HwmpSimplestRegressionTest::HwmpSimplestRegressionTest () : TestCase ("Simplest HWMP regression test"),
-                                                            m_nodes (0),
-                                                            m_time (Seconds (15)),
-                                                            m_sentPktsCounter (0)
+HwmpSimplestRegressionTest::HwmpSimplestRegressionTest ()
+    : TestCase ("Simplest HWMP regression test")
+    , m_nodes (0)
+    , m_time (Seconds (15))
+    , m_sentPktsCounter (0)
 {
 }
 
@@ -75,13 +77,10 @@ HwmpSimplestRegressionTest::CreateNodes ()
   m_nodes = new NodeContainer;
   m_nodes->Create (2);
   MobilityHelper mobility;
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (1 /*meter*/),
-                                 "DeltaY", DoubleValue (0),
-                                 "GridWidth", UintegerValue (2),
-                                 "LayoutType", StringValue ("RowFirst"));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (0.0), "MinY",
+                                 DoubleValue (0.0), "DeltaX", DoubleValue (1 /*meter*/), "DeltaY",
+                                 DoubleValue (0), "GridWidth", UintegerValue (2), "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (*m_nodes);
   Simulator::Schedule (Seconds (10.0), &HwmpSimplestRegressionTest::ResetPosition, this);
@@ -101,17 +100,21 @@ void
 HwmpSimplestRegressionTest::InstallApplications ()
 {
   // client socket
-  m_clientSocket = Socket::CreateSocket (m_nodes->Get (1), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_clientSocket
+      = Socket::CreateSocket (m_nodes->Get (1), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_clientSocket->Bind ();
   m_clientSocket->Connect (InetSocketAddress (m_interfaces.GetAddress (0), 9));
-  m_clientSocket->SetRecvCallback (MakeCallback (&HwmpSimplestRegressionTest::HandleReadClient, this));
+  m_clientSocket->SetRecvCallback (
+      MakeCallback (&HwmpSimplestRegressionTest::HandleReadClient, this));
   Simulator::ScheduleWithContext (m_clientSocket->GetNode ()->GetId (), Seconds (2.0),
                                   &HwmpSimplestRegressionTest::SendData, this, m_clientSocket);
 
   // server socket
-  m_serverSocket = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_serverSocket
+      = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_serverSocket->Bind (InetSocketAddress (Ipv4Address::GetAny (), 9));
-  m_serverSocket->SetRecvCallback (MakeCallback (&HwmpSimplestRegressionTest::HandleReadServer, this));
+  m_serverSocket->SetRecvCallback (
+      MakeCallback (&HwmpSimplestRegressionTest::HandleReadServer, this));
 }
 void
 HwmpSimplestRegressionTest::CreateDevices ()
@@ -161,7 +164,7 @@ HwmpSimplestRegressionTest::SendData (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounter < 300))
     {
       socket->Send (Create<Packet> (100));
-      m_sentPktsCounter ++;
+      m_sentPktsCounter++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0.05),
                                       &HwmpSimplestRegressionTest::SendData, this, socket);
     }

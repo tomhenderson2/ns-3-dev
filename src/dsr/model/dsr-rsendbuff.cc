@@ -30,18 +30,20 @@
  */
 
 #include "dsr-rsendbuff.h"
+
+#include "ns3/ipv4-route.h"
+#include "ns3/log.h"
+#include "ns3/socket.h"
+
 #include <algorithm>
 #include <functional>
-#include "ns3/ipv4-route.h"
-#include "ns3/socket.h"
-#include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("DsrSendBuffer");
 
-namespace dsr {
-
+namespace dsr
+{
 uint32_t
 DsrSendBuffer::GetSize ()
 {
@@ -50,14 +52,16 @@ DsrSendBuffer::GetSize ()
 }
 
 bool
-DsrSendBuffer::Enqueue (DsrSendBuffEntry & entry)
+DsrSendBuffer::Enqueue (DsrSendBuffEntry& entry)
 {
   Purge ();
-  for (std::vector<DsrSendBuffEntry>::const_iterator i = m_sendBuffer.begin (); i
-       != m_sendBuffer.end (); ++i)
+  for (std::vector<DsrSendBuffEntry>::const_iterator i = m_sendBuffer.begin ();
+       i != m_sendBuffer.end (); ++i)
     {
-//      NS_LOG_DEBUG ("packet id " << i->GetPacket ()->GetUid () << " " << entry.GetPacket ()->GetUid ()
-//                                << " dst " << i->GetDestination () << " " << entry.GetDestination ());
+      //      NS_LOG_DEBUG ("packet id " << i->GetPacket ()->GetUid () << " " << entry.GetPacket
+      //      ()->GetUid ()
+      //                                << " dst " << i->GetDestination () << " " <<
+      //                                entry.GetDestination ());
 
       if ((i->GetPacket ()->GetUid () == entry.GetPacket ()->GetUid ())
           && (i->GetDestination () == entry.GetDestination ()))
@@ -66,13 +70,13 @@ DsrSendBuffer::Enqueue (DsrSendBuffEntry & entry)
         }
     }
 
-  entry.SetExpireTime (m_sendBufferTimeout);     // Initialize the send buffer timeout
+  entry.SetExpireTime (m_sendBufferTimeout); // Initialize the send buffer timeout
   /*
    * Drop the most aged packet when buffer reaches to max
    */
   if (m_sendBuffer.size () >= m_maxLen)
     {
-      Drop (m_sendBuffer.front (), "Drop the most aged packet");         // Drop the most aged packet
+      Drop (m_sendBuffer.front (), "Drop the most aged packet"); // Drop the most aged packet
       m_sendBuffer.erase (m_sendBuffer.begin ());
     }
   // enqueue the entry
@@ -88,27 +92,29 @@ DsrSendBuffer::DropPacketWithDst (Ipv4Address dst)
   /*
    * Drop the packet with destination address dst
    */
-  for (std::vector<DsrSendBuffEntry>::iterator i = m_sendBuffer.begin (); i
-       != m_sendBuffer.end (); ++i)
+  for (std::vector<DsrSendBuffEntry>::iterator i = m_sendBuffer.begin (); i != m_sendBuffer.end ();
+       ++i)
     {
       if (i->GetDestination () == dst)
         {
           Drop (*i, "DropPacketWithDst");
         }
     }
-  auto new_end = std::remove_if (m_sendBuffer.begin (), m_sendBuffer.end (), [&](const DsrSendBuffEntry& en)
-                                 { return en.GetDestination () == dst; });
+  auto new_end
+      = std::remove_if (m_sendBuffer.begin (), m_sendBuffer.end (),
+                        [&] (const DsrSendBuffEntry& en) { return en.GetDestination () == dst; });
   m_sendBuffer.erase (new_end, m_sendBuffer.end ());
 }
 
 bool
-DsrSendBuffer::Dequeue (Ipv4Address dst, DsrSendBuffEntry & entry)
+DsrSendBuffer::Dequeue (Ipv4Address dst, DsrSendBuffEntry& entry)
 {
   Purge ();
   /*
    * Dequeue the entry with destination address dst
    */
-  for (std::vector<DsrSendBuffEntry>::iterator i = m_sendBuffer.begin (); i != m_sendBuffer.end (); ++i)
+  for (std::vector<DsrSendBuffEntry>::iterator i = m_sendBuffer.begin (); i != m_sendBuffer.end ();
+       ++i)
     {
       if (i->GetDestination () == dst)
         {
@@ -127,8 +133,8 @@ DsrSendBuffer::Find (Ipv4Address dst)
   /*
    * Make sure if the send buffer contains entry with certain dst
    */
-  for (std::vector<DsrSendBuffEntry>::const_iterator i = m_sendBuffer.begin (); i
-       != m_sendBuffer.end (); ++i)
+  for (std::vector<DsrSendBuffEntry>::const_iterator i = m_sendBuffer.begin ();
+       i != m_sendBuffer.end (); ++i)
     {
       if (i->GetDestination () == dst)
         {
@@ -147,7 +153,7 @@ struct IsExpired
    * \return true if expired
    */
   bool
-  operator() (DsrSendBuffEntry const & e) const
+  operator() (DsrSendBuffEntry const& e) const
   {
     // NS_LOG_DEBUG("Expire time for packet in req queue: "<<e.GetExpireTime ());
     return (e.GetExpireTime () < Seconds (0));
@@ -162,8 +168,8 @@ DsrSendBuffer::Purge ()
    */
   NS_LOG_INFO ("The send buffer size " << m_sendBuffer.size ());
   IsExpired pred;
-  for (std::vector<DsrSendBuffEntry>::iterator i = m_sendBuffer.begin (); i
-       != m_sendBuffer.end (); ++i)
+  for (std::vector<DsrSendBuffEntry>::iterator i = m_sendBuffer.begin (); i != m_sendBuffer.end ();
+       ++i)
     {
       if (pred (*i))
         {
@@ -179,9 +185,9 @@ void
 DsrSendBuffer::Drop (DsrSendBuffEntry en, std::string reason)
 {
   NS_LOG_LOGIC (reason << en.GetPacket ()->GetUid () << " " << en.GetDestination ());
-//  en.GetErrorCallback () (en.GetPacket (), en.GetDestination (),
-//     Socket::ERROR_NOROUTETOHOST);
+  //  en.GetErrorCallback () (en.GetPacket (), en.GetDestination (),
+  //     Socket::ERROR_NOROUTETOHOST);
   return;
 }
-}  // namespace dsr
-}  // namespace ns3
+} // namespace dsr
+} // namespace ns3

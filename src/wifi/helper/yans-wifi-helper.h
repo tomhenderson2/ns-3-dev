@@ -21,17 +21,18 @@
 #ifndef YANS_WIFI_HELPER_H
 #define YANS_WIFI_HELPER_H
 
-#include "wifi-helper.h"
 #include "ns3/yans-wifi-channel.h"
+#include "wifi-helper.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief manage and create wifi channel objects for the YANS model.
  *
  * The intent of this class is to make it easy to create a channel object
  * which implements the YANS channel model. The YANS channel model is described
- * in "Yet Another Network Simulator"; an author-prepared version of this paper  * is at: https://hal.inria.fr/file/index/docid/78318/filename/yans-rr.pdf
+ * in "Yet Another Network Simulator"; an author-prepared version of this paper  * is at:
+ * https://hal.inria.fr/file/index/docid/78318/filename/yans-rr.pdf
  */
 class YansWifiChannelHelper
 {
@@ -79,15 +80,15 @@ public:
    * are therefore not commutative. The final receive power (excluding receiver
    * gains) are calculated in the order the models are added.
    */
-  void AddPropagationLoss (std::string name,
-                           std::string n0 = "", const AttributeValue &v0 = EmptyAttributeValue (),
-                           std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                           std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                           std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                           std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                           std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                           std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                           std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue ());
+  void AddPropagationLoss (std::string name, std::string n0 = "",
+                           const AttributeValue& v0 = EmptyAttributeValue (), std::string n1 = "",
+                           const AttributeValue& v1 = EmptyAttributeValue (), std::string n2 = "",
+                           const AttributeValue& v2 = EmptyAttributeValue (), std::string n3 = "",
+                           const AttributeValue& v3 = EmptyAttributeValue (), std::string n4 = "",
+                           const AttributeValue& v4 = EmptyAttributeValue (), std::string n5 = "",
+                           const AttributeValue& v5 = EmptyAttributeValue (), std::string n6 = "",
+                           const AttributeValue& v6 = EmptyAttributeValue (), std::string n7 = "",
+                           const AttributeValue& v7 = EmptyAttributeValue ());
   /**
    * \param name the name of the model to set
    * \param n0 the name of the attribute to set
@@ -109,15 +110,15 @@ public:
    *
    * Configure a propagation delay for this channel.
    */
-  void SetPropagationDelay (std::string name,
-                            std::string n0 = "", const AttributeValue &v0 = EmptyAttributeValue (),
-                            std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                            std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                            std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                            std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                            std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                            std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                            std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue ());
+  void SetPropagationDelay (std::string name, std::string n0 = "",
+                            const AttributeValue& v0 = EmptyAttributeValue (), std::string n1 = "",
+                            const AttributeValue& v1 = EmptyAttributeValue (), std::string n2 = "",
+                            const AttributeValue& v2 = EmptyAttributeValue (), std::string n3 = "",
+                            const AttributeValue& v3 = EmptyAttributeValue (), std::string n4 = "",
+                            const AttributeValue& v4 = EmptyAttributeValue (), std::string n5 = "",
+                            const AttributeValue& v5 = EmptyAttributeValue (), std::string n6 = "",
+                            const AttributeValue& v6 = EmptyAttributeValue (), std::string n7 = "",
+                            const AttributeValue& v7 = EmptyAttributeValue ());
 
   /**
    * \returns a new channel
@@ -127,25 +128,23 @@ public:
   Ptr<YansWifiChannel> Create (void) const;
 
   /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by the channel.  Typically this corresponds to random variables
-  * used in the propagation loss models.  Return the number of streams
-  * (possibly zero) that have been assigned.
-  *
-  * \param c NetDeviceContainer of the set of net devices for which the
-  *          WifiNetDevice should be modified to use fixed streams
-  * \param stream first stream index to use
-  *
-  * \return the number of stream indices assigned by this helper
-  */
+   * Assign a fixed random variable stream number to the random variables
+   * used by the channel.  Typically this corresponds to random variables
+   * used in the propagation loss models.  Return the number of streams
+   * (possibly zero) that have been assigned.
+   *
+   * \param c NetDeviceContainer of the set of net devices for which the
+   *          WifiNetDevice should be modified to use fixed streams
+   * \param stream first stream index to use
+   *
+   * \return the number of stream indices assigned by this helper
+   */
   int64_t AssignStreams (Ptr<YansWifiChannel> c, int64_t stream);
-
 
 private:
   std::vector<ObjectFactory> m_propagationLoss; ///< vector of propagation loss models
   ObjectFactory m_propagationDelay; ///< propagation delay model
 };
-
 
 /**
  * \brief Make it easy to create and manage PHY objects for the YANS model.
@@ -192,6 +191,6 @@ private:
   Ptr<YansWifiChannel> m_channel; ///< YANS wifi channel
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* YANS_WIFI_HELPER_H */

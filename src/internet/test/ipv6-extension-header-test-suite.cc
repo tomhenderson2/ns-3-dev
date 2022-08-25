@@ -16,9 +16,9 @@
  * Author: Fabian Mauchle <fabian.mauchle@hsr.ch>
  */
 
-#include "ns3/test.h"
 #include "ns3/ipv6-extension-header.h"
 #include "ns3/ipv6-option-header.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -43,19 +43,24 @@ using namespace ns3;
 class TestEmptyOptionField : public TestCase
 {
 public:
-  TestEmptyOptionField () : TestCase ("TestEmptyOptionField") {}
+  TestEmptyOptionField ()
+      : TestCase ("TestEmptyOptionField")
+  {
+  }
 
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     Ipv6ExtensionDestinationHeader header;
-    NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 8, 0, "length of extension header is not a multiple of 8");
+    NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 8, 0,
+                           "length of extension header is not a multiple of 8");
 
     Buffer buf;
     buf.AddAtStart (header.GetSerializedSize ());
     header.Serialize (buf.Begin ());
 
     const uint8_t* data = buf.PeekData ();
-    NS_TEST_EXPECT_MSG_EQ (*(data+2), 1, "padding is missing"); //expecting a padN header
+    NS_TEST_EXPECT_MSG_EQ (*(data + 2), 1, "padding is missing"); // expecting a padN header
   }
 };
 
@@ -81,19 +86,20 @@ class OptionWithoutAlignmentHeader : public Ipv6OptionHeader
 public:
   static const uint8_t TYPE = 42; //!< Option type.
 
-  virtual uint32_t GetSerializedSize () const
+  virtual uint32_t
+  GetSerializedSize () const
   {
     return 4;
   }
 
-  virtual void Serialize (Buffer::Iterator start) const
+  virtual void
+  Serialize (Buffer::Iterator start) const
   {
     start.WriteU8 (TYPE);
-    start.WriteU8 (GetSerializedSize ()-2);
+    start.WriteU8 (GetSerializedSize () - 2);
     start.WriteU16 (0);
   }
 };
-
 
 /**
  * \ingroup internet-test
@@ -104,23 +110,28 @@ public:
 class TestOptionWithoutAlignment : public TestCase
 {
 public:
-  TestOptionWithoutAlignment () : TestCase ("TestOptionWithoutAlignment") {}
+  TestOptionWithoutAlignment ()
+      : TestCase ("TestOptionWithoutAlignment")
+  {
+  }
 
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     Ipv6ExtensionDestinationHeader header;
     OptionWithoutAlignmentHeader optionHeader;
     header.AddOption (optionHeader);
 
-
-    NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 8, 0, "length of extension header is not a multiple of 8");
+    NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 8, 0,
+                           "length of extension header is not a multiple of 8");
 
     Buffer buf;
     buf.AddAtStart (header.GetSerializedSize ());
     header.Serialize (buf.Begin ());
 
     const uint8_t* data = buf.PeekData ();
-    NS_TEST_EXPECT_MSG_EQ (*(data+2), OptionWithoutAlignmentHeader::TYPE, "option without alignment is not first in header field");
+    NS_TEST_EXPECT_MSG_EQ (*(data + 2), OptionWithoutAlignmentHeader::TYPE,
+                           "option without alignment is not first in header field");
   }
 };
 
@@ -151,24 +162,26 @@ class OptionWithAlignmentHeader : public Ipv6OptionHeader
 public:
   static const uint8_t TYPE = 73; //!< Option Type.
 
-  virtual uint32_t GetSerializedSize () const
+  virtual uint32_t
+  GetSerializedSize () const
   {
     return 4;
   }
 
-  virtual void Serialize (Buffer::Iterator start) const
+  virtual void
+  Serialize (Buffer::Iterator start) const
   {
     start.WriteU8 (TYPE);
-    start.WriteU8 (GetSerializedSize ()-2);
+    start.WriteU8 (GetSerializedSize () - 2);
     start.WriteU16 (0);
   }
 
-  virtual Alignment GetAlignment () const
+  virtual Alignment
+  GetAlignment () const
   {
-    return (Alignment){ 4,0};
+    return (Alignment){ 4, 0 };
   }
 };
-
 
 /**
  * \ingroup internet-test
@@ -179,27 +192,34 @@ public:
 class TestOptionWithAlignment : public TestCase
 {
 public:
-  TestOptionWithAlignment () : TestCase ("TestOptionWithAlignment") {}
+  TestOptionWithAlignment ()
+      : TestCase ("TestOptionWithAlignment")
+  {
+  }
 
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     Ipv6ExtensionDestinationHeader header;
     OptionWithAlignmentHeader optionHeader;
     header.AddOption (optionHeader);
-    Ipv6OptionJumbogramHeader jumboHeader; //has an alignment of 4n+2
+    Ipv6OptionJumbogramHeader jumboHeader; // has an alignment of 4n+2
     header.AddOption (jumboHeader);
 
-    NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 8, 0, "length of extension header is not a multiple of 8");
+    NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 8, 0,
+                           "length of extension header is not a multiple of 8");
 
     Buffer buf;
     buf.AddAtStart (header.GetSerializedSize ());
     header.Serialize (buf.Begin ());
 
     const uint8_t* data = buf.PeekData ();
-    NS_TEST_EXPECT_MSG_EQ (*(data+2), 1, "padding is missing"); //expecting a padN header
-    NS_TEST_EXPECT_MSG_EQ (*(data+4), OptionWithAlignmentHeader::TYPE, "option with alignment is not padded correctly");
-    NS_TEST_EXPECT_MSG_EQ (*(data+8), 1, "padding is missing"); //expecting a padN header
-    NS_TEST_EXPECT_MSG_EQ (*(data+10), jumboHeader.GetType (), "option with alignment is not padded correctly");
+    NS_TEST_EXPECT_MSG_EQ (*(data + 2), 1, "padding is missing"); // expecting a padN header
+    NS_TEST_EXPECT_MSG_EQ (*(data + 4), OptionWithAlignmentHeader::TYPE,
+                           "option with alignment is not padded correctly");
+    NS_TEST_EXPECT_MSG_EQ (*(data + 8), 1, "padding is missing"); // expecting a padN header
+    NS_TEST_EXPECT_MSG_EQ (*(data + 10), jumboHeader.GetType (),
+                           "option with alignment is not padded correctly");
   }
 };
 
@@ -228,25 +248,32 @@ public:
 class TestFulfilledAlignment : public TestCase
 {
 public:
-  TestFulfilledAlignment () : TestCase ("TestCorrectAlignment") {}
+  TestFulfilledAlignment ()
+      : TestCase ("TestCorrectAlignment")
+  {
+  }
 
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     Ipv6ExtensionDestinationHeader header;
-    Ipv6OptionJumbogramHeader jumboHeader; //has an alignment of 4n+2
+    Ipv6OptionJumbogramHeader jumboHeader; // has an alignment of 4n+2
     header.AddOption (jumboHeader);
     OptionWithAlignmentHeader optionHeader;
     header.AddOption (optionHeader);
 
-    NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 8, 0, "length of extension header is not a multiple of 8");
+    NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 8, 0,
+                           "length of extension header is not a multiple of 8");
 
     Buffer buf;
     buf.AddAtStart (header.GetSerializedSize ());
     header.Serialize (buf.Begin ());
 
     const uint8_t* data = buf.PeekData ();
-    NS_TEST_EXPECT_MSG_EQ (*(data+2), jumboHeader.GetType (), "option with fulfilled alignment is padded anyway");
-    NS_TEST_EXPECT_MSG_EQ (*(data+8), OptionWithAlignmentHeader::TYPE, "option with fulfilled alignment is padded anyway");
+    NS_TEST_EXPECT_MSG_EQ (*(data + 2), jumboHeader.GetType (),
+                           "option with fulfilled alignment is padded anyway");
+    NS_TEST_EXPECT_MSG_EQ (*(data + 8), OptionWithAlignmentHeader::TYPE,
+                           "option with fulfilled alignment is padded anyway");
   }
 };
 
@@ -260,14 +287,14 @@ class Ipv6ExtensionHeaderTestSuite : public TestSuite
 {
 public:
   Ipv6ExtensionHeaderTestSuite ()
-    : TestSuite ("ipv6-extension-header", UNIT)
+      : TestSuite ("ipv6-extension-header", UNIT)
   {
     AddTestCase (new TestEmptyOptionField, TestCase::QUICK);
     AddTestCase (new TestOptionWithoutAlignment, TestCase::QUICK);
     AddTestCase (new TestOptionWithAlignment, TestCase::QUICK);
     AddTestCase (new TestFulfilledAlignment, TestCase::QUICK);
-
   }
 };
 
-static Ipv6ExtensionHeaderTestSuite ipv6ExtensionHeaderTestSuite; //!< Static variable for test initialization
+static Ipv6ExtensionHeaderTestSuite
+    ipv6ExtensionHeaderTestSuite; //!< Static variable for test initialization

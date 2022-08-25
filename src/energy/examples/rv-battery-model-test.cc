@@ -18,20 +18,21 @@
  * Author: He Wu <mdzz@u.washington.edu>
  */
 
-#include "ns3/rv-battery-model.h"
-#include "ns3/wifi-radio-energy-model.h"
-#include "ns3/rv-battery-model-helper.h"
-#include "ns3/wifi-radio-energy-model-helper.h"
-#include "ns3/energy-source-container.h"
+#include "ns3/command-line.h"
+#include "ns3/config.h"
 #include "ns3/device-energy-model-container.h"
+#include "ns3/double.h"
+#include "ns3/energy-source-container.h"
 #include "ns3/log.h"
 #include "ns3/node.h"
+#include "ns3/rv-battery-model-helper.h"
+#include "ns3/rv-battery-model.h"
 #include "ns3/simulator.h"
-#include "ns3/double.h"
-#include "ns3/config.h"
-#include "ns3/command-line.h"
 #include "ns3/string.h"
+#include "ns3/wifi-radio-energy-model-helper.h"
+#include "ns3/wifi-radio-energy-model.h"
 #include "ns3/yans-wifi-helper.h"
+
 #include <cmath>
 
 using namespace ns3;
@@ -47,9 +48,9 @@ NS_LOG_COMPONENT_DEFINE ("RvBatteryModelTestSuite");
  * The script tests the remaining energy for RvBatteryModel and
  * WifiRadioEnergyModel updates. It does so by
  * mimicking the procedure and results published in
- * D. Rakhmatov, S. Vrudhula, D.A. Wallach, "Battery lifetime prediction for energy-aware computing,"
- * Proceedings of the 2002 International Symposium on Low Power Electronics and Design, 2002. ISLPED '02.
- * doi: 10.1109/LPE.2002.146729
+ * D. Rakhmatov, S. Vrudhula, D.A. Wallach, "Battery lifetime prediction for energy-aware
+ * computing," Proceedings of the 2002 International Symposium on Low Power Electronics and Design,
+ * 2002. ISLPED '02. doi: 10.1109/LPE.2002.146729
  */
 class BatteryLifetimeTest
 {
@@ -59,9 +60,9 @@ public:
 
   /**
    * Creates load profiles according to
-   * D. Rakhmatov, S. Vrudhula, D.A. Wallach, "Battery lifetime prediction for energy-aware computing,"
-   * Proceedings of the 2002 International Symposium on Low Power Electronics and Design, 2002. ISLPED '02.
-   * doi: 10.1109/LPE.2002.146729
+   * D. Rakhmatov, S. Vrudhula, D.A. Wallach, "Battery lifetime prediction for energy-aware
+   * computing," Proceedings of the 2002 International Symposium on Low Power Electronics and
+   * Design, 2002. ISLPED '02. doi: 10.1109/LPE.2002.146729
    */
   void CreateLoadProfiles (void);
 
@@ -84,22 +85,20 @@ public:
    * Runs simulation with variable load and checks the battery lifetime with
    * known results.
    */
-  bool VariableLoadTest (std::vector<double> loads,
-                         std::vector<Time> timeStamps,
-                         Time expLifetime);
+  bool VariableLoadTest (std::vector<double> loads, std::vector<Time> timeStamps, Time expLifetime);
 
   /// Load profile of the battery
   typedef struct LoadProfile
   {
-    std::vector<double> loads;      //!< Loads container
-    std::vector<Time> timeStamps;   //!< Timestamps container
-    Time itsyLifetime;              //!< Expected lifetime for an ITSY battery
-    Time dualFoilLifeTime;          //!< Expected lifetime for a Dualfoil battery
+    std::vector<double> loads; //!< Loads container
+    std::vector<Time> timeStamps; //!< Timestamps container
+    Time itsyLifetime; //!< Expected lifetime for an ITSY battery
+    Time dualFoilLifeTime; //!< Expected lifetime for a Dualfoil battery
   } LoadProfile;
 
   std::vector<LoadProfile> m_loadProfiles; //!< Load profiles
   double m_alpha; //!< Alpha parameter of the battery model
-  double m_beta;  //!< Beta parameter of the battery model
+  double m_beta; //!< Beta parameter of the battery model
 };
 
 BatteryLifetimeTest::BatteryLifetimeTest ()
@@ -133,7 +132,7 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (55.0 * 60);     // 55.0 minutes
+  profile.itsyLifetime = Seconds (55.0 * 60); // 55.0 minutes
   profile.dualFoilLifeTime = Seconds (36.2 * 60); // 36.2 minutes
 
   m_loadProfiles.push_back (profile);
@@ -152,7 +151,7 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (73.9 * 60);     // 73.9 minutes
+  profile.itsyLifetime = Seconds (73.9 * 60); // 73.9 minutes
   profile.dualFoilLifeTime = Seconds (55.8 * 60); // 55.8 minutes
 
   m_loadProfiles.push_back (profile);
@@ -171,7 +170,7 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (88.8 * 60);     // 88.8 minutes
+  profile.itsyLifetime = Seconds (88.8 * 60); // 88.8 minutes
   profile.dualFoilLifeTime = Seconds (71.8 * 60); // 71.8 minutes
 
   m_loadProfiles.push_back (profile);
@@ -190,8 +189,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (137.8 * 60);      // 137.8 minutes
-  profile.dualFoilLifeTime = Seconds (124.9 * 60);  // 124.9 minutes
+  profile.itsyLifetime = Seconds (137.8 * 60); // 137.8 minutes
+  profile.dualFoilLifeTime = Seconds (124.9 * 60); // 124.9 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -209,8 +208,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (185.8 * 60);      // 185.8 minutes
-  profile.dualFoilLifeTime = Seconds (176.7 * 60);  // 176.7 minutes
+  profile.itsyLifetime = Seconds (185.8 * 60); // 185.8 minutes
+  profile.dualFoilLifeTime = Seconds (176.7 * 60); // 176.7 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -228,7 +227,7 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (58.9 * 60);     // 58.9 minutes
+  profile.itsyLifetime = Seconds (58.9 * 60); // 58.9 minutes
   profile.dualFoilLifeTime = Seconds (41.0 * 60); // 41.0 minutes
 
   m_loadProfiles.push_back (profile);
@@ -247,7 +246,7 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (51.1 * 60);     // 51.1 minutes
+  profile.itsyLifetime = Seconds (51.1 * 60); // 51.1 minutes
   profile.dualFoilLifeTime = Seconds (30.8 * 60); // 30.8 minutes
 
   m_loadProfiles.push_back (profile);
@@ -266,7 +265,7 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (55.0 * 60);     // 55.0 minutes
+  profile.itsyLifetime = Seconds (55.0 * 60); // 55.0 minutes
   profile.dualFoilLifeTime = Seconds (37.4 * 60); // 37.4 minutes
 
   m_loadProfiles.push_back (profile);
@@ -285,7 +284,7 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (55.0 * 60);     // 55.0 minutes
+  profile.itsyLifetime = Seconds (55.0 * 60); // 55.0 minutes
   profile.dualFoilLifeTime = Seconds (35.2 * 60); // 35.2 minutes
 
   m_loadProfiles.push_back (profile);
@@ -314,8 +313,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (144.3 * 60);      // 144.3 minutes
-  profile.dualFoilLifeTime = Seconds (132.6 * 60);  // 132.6 minutes
+  profile.itsyLifetime = Seconds (144.3 * 60); // 144.3 minutes
+  profile.dualFoilLifeTime = Seconds (132.6 * 60); // 132.6 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -343,8 +342,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (144.3 * 60);      // 144.3 minutes
-  profile.dualFoilLifeTime = Seconds (107.4 * 60);  // 107.4 minutes
+  profile.itsyLifetime = Seconds (144.3 * 60); // 144.3 minutes
+  profile.dualFoilLifeTime = Seconds (107.4 * 60); // 107.4 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -376,8 +375,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (169.3 * 60);      // 169.3 minutes
-  profile.dualFoilLifeTime = Seconds (155.4 * 60);  // 155.4 minutes
+  profile.itsyLifetime = Seconds (169.3 * 60); // 169.3 minutes
+  profile.dualFoilLifeTime = Seconds (155.4 * 60); // 155.4 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -410,8 +409,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (144.3 * 60);      // 144.3 minutes
-  profile.dualFoilLifeTime = Seconds (131.7 * 60);  // 131.7 minutes
+  profile.itsyLifetime = Seconds (144.3 * 60); // 144.3 minutes
+  profile.dualFoilLifeTime = Seconds (131.7 * 60); // 131.7 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -444,8 +443,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (141.5 * 60);      // 141.5 minutes
-  profile.dualFoilLifeTime = Seconds (126.3 * 60);  // 126.3 minutes
+  profile.itsyLifetime = Seconds (141.5 * 60); // 141.5 minutes
+  profile.dualFoilLifeTime = Seconds (126.3 * 60); // 126.3 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -467,8 +466,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (211.4 * 60);      // 211.4 minutes
-  profile.dualFoilLifeTime = Seconds (209.2 * 60);  // 209.2 minutes
+  profile.itsyLifetime = Seconds (211.4 * 60); // 211.4 minutes
+  profile.dualFoilLifeTime = Seconds (209.2 * 60); // 209.2 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -490,8 +489,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (211.4 * 60);      // 211.4 minutes
-  profile.dualFoilLifeTime = Seconds (200.7 * 60);  // 200.7 minutes
+  profile.itsyLifetime = Seconds (211.4 * 60); // 211.4 minutes
+  profile.dualFoilLifeTime = Seconds (200.7 * 60); // 200.7 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -515,8 +514,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (261.4 * 60);      // 261.4 minutes
-  profile.dualFoilLifeTime = Seconds (251.2 * 60);  // 251.2 minutes
+  profile.itsyLifetime = Seconds (261.4 * 60); // 261.4 minutes
+  profile.dualFoilLifeTime = Seconds (251.2 * 60); // 251.2 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -542,8 +541,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (211.4 * 60);      // 211.4 minutes
-  profile.dualFoilLifeTime = Seconds (204.6 * 60);  // 204.6 minutes
+  profile.itsyLifetime = Seconds (211.4 * 60); // 211.4 minutes
+  profile.dualFoilLifeTime = Seconds (204.6 * 60); // 204.6 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -569,8 +568,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (216.4 * 60);      // 216.4 minutes
-  profile.dualFoilLifeTime = Seconds (208.7 * 60);  // 208.7 minutes
+  profile.itsyLifetime = Seconds (216.4 * 60); // 216.4 minutes
+  profile.dualFoilLifeTime = Seconds (208.7 * 60); // 208.7 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -589,8 +588,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (55.3 * 60);       // 55.3 minutes
-  profile.dualFoilLifeTime = Seconds (33.2 * 60);   // 33.2 minutes
+  profile.itsyLifetime = Seconds (55.3 * 60); // 55.3 minutes
+  profile.dualFoilLifeTime = Seconds (33.2 * 60); // 33.2 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -611,8 +610,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (79.6 * 60);       // 79.6 minutes
-  profile.dualFoilLifeTime = Seconds (55.9 * 60);   // 55.9 minutes
+  profile.itsyLifetime = Seconds (79.6 * 60); // 79.6 minutes
+  profile.dualFoilLifeTime = Seconds (55.9 * 60); // 55.9 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -628,8 +627,8 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 
   profile.loads = loads;
   profile.timeStamps = timeStamps;
-  profile.itsyLifetime = Seconds (112.2 * 60);      // 112.2 minutes
-  profile.dualFoilLifeTime = Seconds (94.5 * 60);   // 94.5 minutes
+  profile.itsyLifetime = Seconds (112.2 * 60); // 112.2 minutes
+  profile.dualFoilLifeTime = Seconds (94.5 * 60); // 94.5 minutes
 
   m_loadProfiles.push_back (profile);
 
@@ -638,7 +637,7 @@ BatteryLifetimeTest::CreateLoadProfiles (void)
 }
 
 int
-main (int argc, char **argv)
+main (int argc, char** argv)
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -685,8 +684,7 @@ main (int argc, char **argv)
     {
       NS_LOG_DEBUG ("========");
       NS_LOG_DEBUG ("Variable load profile C" << i + 1);
-      if (test.VariableLoadTest (test.m_loadProfiles[i].loads,
-                                 test.m_loadProfiles[i].timeStamps,
+      if (test.VariableLoadTest (test.m_loadProfiles[i].loads, test.m_loadProfiles[i].timeStamps,
                                  test.m_loadProfiles[i].itsyLifetime))
         {
           ret = 1;
@@ -702,8 +700,7 @@ main (int argc, char **argv)
     {
       NS_LOG_DEBUG ("========");
       NS_LOG_DEBUG ("Variable load profile C" << i + 1);
-      if (test.VariableLoadTest (test.m_loadProfiles[i].loads,
-                                 test.m_loadProfiles[i].timeStamps,
+      if (test.VariableLoadTest (test.m_loadProfiles[i].loads, test.m_loadProfiles[i].timeStamps,
                                  test.m_loadProfiles[i].dualFoilLifeTime))
         {
           ret = 1;
@@ -727,11 +724,9 @@ BatteryLifetimeTest::ConstantLoadTest (double load, Time expLifetime)
   Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold",
                       StringValue ("2200"));
   // turn off RTS/CTS for frames below 2200 bytes
-  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold",
-                      StringValue ("2200"));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("2200"));
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   // install YansWifiPhy
   WifiHelper wifi;
@@ -752,8 +747,7 @@ BatteryLifetimeTest::ConstantLoadTest (double load, Time expLifetime)
 
   // Add a MAC and disable rate control
   WifiMacHelper wifiMac;
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue (phyMode),
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (phyMode),
                                 "ControlMode", StringValue (phyMode));
   // Set it to ad-hoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
@@ -798,8 +792,7 @@ BatteryLifetimeTest::ConstantLoadTest (double load, Time expLifetime)
 }
 
 bool
-BatteryLifetimeTest::VariableLoadTest (std::vector<double> loads,
-                                       std::vector<Time> timeStamps,
+BatteryLifetimeTest::VariableLoadTest (std::vector<double> loads, std::vector<Time> timeStamps,
                                        Time expLifetime)
 {
   NS_ASSERT (loads.size () == timeStamps.size ());
@@ -814,11 +807,9 @@ BatteryLifetimeTest::VariableLoadTest (std::vector<double> loads,
   Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold",
                       StringValue ("2200"));
   // turn off RTS/CTS for frames below 2200 bytes
-  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold",
-                      StringValue ("2200"));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("2200"));
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   // install YansWifiPhy
   WifiHelper wifi;
@@ -839,8 +830,7 @@ BatteryLifetimeTest::VariableLoadTest (std::vector<double> loads,
 
   // Add a MAC and disable rate control
   WifiMacHelper wifiMac;
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue (phyMode),
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (phyMode),
                                 "ControlMode", StringValue (phyMode));
   // Set it to ad-hoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
@@ -862,13 +852,13 @@ BatteryLifetimeTest::VariableLoadTest (std::vector<double> loads,
   // install on node
   DeviceEnergyModelContainer deviceModels = radioEnergyHelper.Install (devices, sources);
 
-
-  Ptr<WifiRadioEnergyModel> wifiDevicePtr = DynamicCast<WifiRadioEnergyModel> (deviceModels.Get (0));
+  Ptr<WifiRadioEnergyModel> wifiDevicePtr
+      = DynamicCast<WifiRadioEnergyModel> (deviceModels.Get (0));
   // schedule load change events
   for (uint32_t i = 1; i < loads.size (); i++)
     {
-      Simulator::Schedule (timeStamps[i], &WifiRadioEnergyModel::SetIdleCurrentA,
-                           wifiDevicePtr, loads[i]);
+      Simulator::Schedule (timeStamps[i], &WifiRadioEnergyModel::SetIdleCurrentA, wifiDevicePtr,
+                           loads[i]);
     }
 
   // run simulation
@@ -886,12 +876,11 @@ BatteryLifetimeTest::VariableLoadTest (std::vector<double> loads,
   Simulator::Destroy ();
 
   // error tolerance = 120s
-  if (Abs (actualLifetime - expLifetime)  > Seconds (120))
+  if (Abs (actualLifetime - expLifetime) > Seconds (120))
     {
       std::cerr << "VariableLoadTest: Incorrect lifetime." << std::endl;
       return true;
     }
 
-  return false;   // error free
+  return false; // error free
 }
-

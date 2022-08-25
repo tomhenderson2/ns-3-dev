@@ -24,9 +24,11 @@
 
 #include "ns3/wifi-information-element-vector.h"
 
-namespace ns3 {
-
-#define IE11S_MESH_PEERING_PROTOCOL_VERSION ((WifiInformationElementId)74) //to be removed (Protocol ID should be part of the Mesh Peering Management IE)
+namespace ns3
+{
+#define IE11S_MESH_PEERING_PROTOCOL_VERSION \
+  ((WifiInformationElementId)74) // to be removed (Protocol ID should be part of the Mesh Peering
+                                 // Management IE)
 
 class MeshInformationElementVector : public WifiInformationElementVector
 {
@@ -43,6 +45,6 @@ public:
   virtual uint32_t DeserializeSingleIe (Buffer::Iterator start);
 };
 
-}
+} // namespace ns3
 
 #endif

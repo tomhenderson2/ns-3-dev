@@ -30,21 +30,22 @@
  */
 
 #include "dsr-helper.h"
-#include "ns3/node-container.h"
-#include "ns3/node.h"
+
 #include "ns3/callback.h"
-#include "ns3/ptr.h"
-#include "ns3/log.h"
-#include "ns3/tcp-l4-protocol.h"
-#include "ns3/udp-l4-protocol.h"
 #include "ns3/dsr-options.h"
 #include "ns3/dsr-routing.h"
 #include "ns3/ipv4-route.h"
-#include "ns3/node-list.h"
+#include "ns3/log.h"
 #include "ns3/names.h"
+#include "ns3/node-container.h"
+#include "ns3/node-list.h"
+#include "ns3/node.h"
+#include "ns3/ptr.h"
+#include "ns3/tcp-l4-protocol.h"
+#include "ns3/udp-l4-protocol.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("DsrHelper");
 
 DsrHelper::DsrHelper ()
@@ -53,8 +54,8 @@ DsrHelper::DsrHelper ()
   m_agentFactory.SetTypeId ("ns3::dsr::DsrRouting");
 }
 
-DsrHelper::DsrHelper (const DsrHelper &o)
-  : m_agentFactory (o.m_agentFactory)
+DsrHelper::DsrHelper (const DsrHelper& o)
+    : m_agentFactory (o.m_agentFactory)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -89,7 +90,7 @@ DsrHelper::Create (Ptr<Node> node) const
 }
 
 void
-DsrHelper::Set (std::string name, const AttributeValue &value)
+DsrHelper::Set (std::string name, const AttributeValue& value)
 {
   m_agentFactory.Set (name, value);
 }

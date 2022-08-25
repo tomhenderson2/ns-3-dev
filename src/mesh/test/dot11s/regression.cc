@@ -18,12 +18,12 @@
  * Authors: Kirill Andreev <andreev@iitp.ru>
  */
 
-#include "ns3/test.h"
-#include "pmp-regression.h"
-#include "hwmp-reactive-regression.h"
 #include "hwmp-proactive-regression.h"
+#include "hwmp-reactive-regression.h"
 #include "hwmp-simplest-regression.h"
 #include "hwmp-target-flags-regression.h"
+#include "ns3/test.h"
+#include "pmp-regression.h"
 
 using namespace ns3;
 
@@ -36,7 +36,8 @@ using namespace ns3;
 class Dot11sRegressionSuite : public TestSuite
 {
 public:
-  Dot11sRegressionSuite () : TestSuite ("devices-mesh-dot11s-regression", SYSTEM)
+  Dot11sRegressionSuite ()
+      : TestSuite ("devices-mesh-dot11s-regression", SYSTEM)
   {
     // We do not use NS_TEST_SOURCEDIR variable here since mesh/test has
     // subdirectories

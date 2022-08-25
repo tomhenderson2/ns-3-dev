@@ -20,12 +20,12 @@
 #ifndef RECTANGLE_H
 #define RECTANGLE_H
 
-#include "ns3/attribute.h"
 #include "ns3/attribute-helper.h"
+#include "ns3/attribute.h"
 #include "ns3/vector.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  * \brief a 2d rectangle
@@ -37,7 +37,8 @@ public:
   /**
    * enum for naming sides
    */
-  enum Side {
+  enum Side
+  {
     RIGHT,
     LEFT,
     TOP,
@@ -51,8 +52,7 @@ public:
    *
    * Create a rectangle.
    */
-  Rectangle (double _xMin, double _xMax,
-             double _yMin, double _yMax);
+  Rectangle (double _xMin, double _xMax, double _yMin, double _yMax);
   /**
    * Create a zero-sized rectangle located at coordinates (0.0,0.0)
    */
@@ -64,7 +64,7 @@ public:
    * This method compares only the x and y coordinates of the input position.
    * It ignores the z coordinate.
    */
-  bool IsInside (const Vector &position) const;
+  bool IsInside (const Vector& position) const;
   /**
    * \param position the position to test.
    * \return the side of the rectangle the input position is closest to.
@@ -72,7 +72,7 @@ public:
    * This method compares only the x and y coordinates of the input position.
    * It ignores the z coordinate.
    */
-  Side GetClosestSide (const Vector &position) const;
+  Side GetClosestSide (const Vector& position) const;
   /**
    * \param current the current position
    * \param speed the current speed
@@ -83,7 +83,7 @@ public:
    * This method compares only the x and y coordinates of the input position
    * and speed. It ignores the z coordinate.
    */
-  Vector CalculateIntersection (const Vector &current, const Vector &speed) const;
+  Vector CalculateIntersection (const Vector& current, const Vector& speed) const;
 
   double xMin; //!< The x coordinate of the left bound of the rectangle
   double xMax; //!< The x coordinate of the right bound of the rectangle
@@ -91,8 +91,8 @@ public:
   double yMax; //!< The y coordinate of the top bound of the rectangle
 };
 
-std::ostream &operator << (std::ostream &os, const Rectangle &rectangle);
-std::istream &operator >> (std::istream &is, Rectangle &rectangle);
+std::ostream& operator<< (std::ostream& os, const Rectangle& rectangle);
+std::istream& operator>> (std::istream& is, Rectangle& rectangle);
 
 ATTRIBUTE_HELPER_HEADER (Rectangle);
 

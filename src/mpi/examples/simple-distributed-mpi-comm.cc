@@ -56,22 +56,20 @@
  */
 
 #include "mpi-test-fixtures.h"
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mpi-interface.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/ipv4-static-routing-helper.h"
-#include "ns3/ipv4-list-routing-helper.h"
-#include "ns3/point-to-point-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/nix-vector-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/packet-sink.h"
-#include "ns3/packet-sink-helper.h"
-
 #include "mpi.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/mpi-interface.h"
+#include "ns3/network-module.h"
+#include "ns3/nix-vector-helper.h"
+#include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/packet-sink.h"
+#include "ns3/point-to-point-helper.h"
 
 using namespace ns3;
 
@@ -95,29 +93,29 @@ const int NOT_NS_COLOR = NS_COLOR + 1;
 void
 ReportRank (int color, MPI_Comm splitComm)
 {
-  int otherId=0;
-  int otherSize=1;
+  int otherId = 0;
+  int otherSize = 1;
 
   MPI_Comm_rank (splitComm, &otherId);
   MPI_Comm_size (splitComm, &otherSize);
 
   if (color == NS_COLOR)
     {
-      RANK0COUT ( "ns-3 rank:  ");
+      RANK0COUT ("ns-3 rank:  ");
     }
   else
     {
-      RANK0COUT ( "Other rank: ");
+      RANK0COUT ("Other rank: ");
     }
 
-  RANK0COUTAPPEND ( "in MPI_COMM_WORLD: " << SinkTracer::GetWorldRank () << ":" << SinkTracer::GetWorldSize ()
-                    << ", in splitComm: "    << otherId   << ":" << otherSize
-                    << std::endl);
+  RANK0COUTAPPEND ("in MPI_COMM_WORLD: " << SinkTracer::GetWorldRank () << ":"
+                                         << SinkTracer::GetWorldSize () << ", in splitComm: "
+                                         << otherId << ":" << otherSize << std::endl);
 
-}  // ReportRank()
+} // ReportRank()
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   bool nix = true;
   bool nullmsg = false;
@@ -127,9 +125,11 @@ main (int argc, char *argv[])
   bool testing = false;
 
   // Parse command line
-  CommandLine cmd(__FILE__);
+  CommandLine cmd (__FILE__);
   cmd.AddValue ("nix", "Enable the use of nix-vector or global routing", nix);
-  cmd.AddValue ("nullmsg", "Enable the use of null-message synchronization (instead of granted time window)", nullmsg);
+  cmd.AddValue ("nullmsg",
+                "Enable the use of null-message synchronization (instead of granted time window)",
+                nullmsg);
   cmd.AddValue ("tracing", "Enable pcap tracing", tracing);
   cmd.AddValue ("init", "ns-3 should initialize MPI by calling MPI_Init", init);
   cmd.AddValue ("verbose", "verbose output", verbose);
@@ -139,7 +139,7 @@ main (int argc, char *argv[])
   // Defer reporting the configuration until we know the communicator
 
   // Distributed simulation setup; by default use granted time window algorithm.
-  if(nullmsg)
+  if (nullmsg)
     {
       GlobalValue::Bind ("SimulatorImplementationType",
                          StringValue ("ns3::NullMessageSimulatorImpl"));
@@ -155,7 +155,7 @@ main (int argc, char *argv[])
   if (init)
     {
       // Initialize MPI directly
-      MPI_Init(&argc, &argv);
+      MPI_Init (&argc, &argv);
     }
   else
     {
@@ -168,9 +168,10 @@ main (int argc, char *argv[])
   auto worldSize = SinkTracer::GetWorldSize ();
   auto worldRank = SinkTracer::GetWorldRank ();
 
-  if ( (!init) && (worldSize != 2))
+  if ((!init) && (worldSize != 2))
     {
-      RANK0COUT ("This simulation requires exactly 2 logical processors if --init is not set." << std::endl);
+      RANK0COUT ("This simulation requires exactly 2 logical processors if --init is not set."
+                 << std::endl);
       return 1;
     }
 
@@ -193,7 +194,6 @@ main (int argc, char *argv[])
   std::string ns3Ranks;
   // Tag for whether this rank should go into a new communicator
   int color = MPI_UNDEFINED;
-
 
   if (worldSize == 2)
     {
@@ -226,19 +226,21 @@ main (int argc, char *argv[])
       freeComm = true;
     }
 
-
-  if(init)
+  if (init)
     {
       MpiInterface::Enable (splitComm);
     }
 
   // Report the configuration from rank 0 only
   RANK0COUT (cmd.GetName () << "\n");
-  RANK0COUT ("\n" );
-  RANK0COUT ("Configuration:\n" );
+  RANK0COUT ("\n");
+  RANK0COUT ("Configuration:\n");
   RANK0COUT ("Routing:           " << (nix ? "nix-vector" : "global") << "\n");
-  RANK0COUT ("Synchronization:   " << (nullmsg ? "null-message" : "granted time window (YAWNS)") << "\n");
-  RANK0COUT ("MPI_Init called:   " << (init ? "explicitly by this program" : "implicitly by ns3::MpiInterface::Enable()") << "\n" );
+  RANK0COUT ("Synchronization:   " << (nullmsg ? "null-message" : "granted time window (YAWNS)")
+                                   << "\n");
+  RANK0COUT ("MPI_Init called:   "
+             << (init ? "explicitly by this program" : "implicitly by ns3::MpiInterface::Enable()")
+             << "\n");
   RANK0COUT ("ns-3 Communicator: " << ns3Ranks << "\n");
   RANK0COUT ("PCAP tracing:      " << (tracing ? "" : "not") << " enabled\n");
   RANK0COUT ("\n");
@@ -249,7 +251,7 @@ main (int argc, char *argv[])
       ReportRank (color, splitComm);
     }
 
-  if(verbose)
+  if (verbose)
     {
       // Circulate a token to have each rank report in turn
       int token;
@@ -270,7 +272,7 @@ main (int argc, char *argv[])
         {
           MPI_Recv (&token, 1, MPI_INT, worldSize - 1, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
         }
-    }  // circulate token to report rank
+    } // circulate token to report rank
 
   RANK0COUT (std::endl);
 
@@ -286,7 +288,7 @@ main (int argc, char *argv[])
 
       MpiInterface::Disable ();
 
-      if(init)
+      if (init)
         {
           MPI_Finalize ();
         }
@@ -436,14 +438,14 @@ main (int argc, char *argv[])
     {
       if (systemId == 0)
         {
-          routerLink.EnablePcap("router-left", routerDevices, true);
-          leafLink.EnablePcap("leaf-left", leftLeafDevices, true);
+          routerLink.EnablePcap ("router-left", routerDevices, true);
+          leafLink.EnablePcap ("leaf-left", leftLeafDevices, true);
         }
 
       if (systemId == 1)
         {
-          routerLink.EnablePcap("router-right", routerDevices, true);
-          leafLink.EnablePcap("leaf-right", rightLeafDevices, true);
+          routerLink.EnablePcap ("router-right", routerDevices, true);
+          leafLink.EnablePcap ("leaf-right", rightLeafDevices, true);
         }
     }
 
@@ -461,7 +463,8 @@ main (int argc, char *argv[])
           NS_ASSERT_MSG (sink, "Couldn't get PacketSink application.");
           if (testing)
             {
-              sink->TraceConnectWithoutContext ("RxWithAddresses",  MakeCallback(&SinkTracer::SinkTrace));
+              sink->TraceConnectWithoutContext ("RxWithAddresses",
+                                                MakeCallback (&SinkTracer::SinkTrace));
             }
           sinkApp.Add (apps);
         }
@@ -473,16 +476,14 @@ main (int argc, char *argv[])
   if (systemId == 0)
     {
       OnOffHelper clientHelper ("ns3::UdpSocketFactory", Address ());
-      clientHelper.SetAttribute
-        ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper.SetAttribute
-        ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper.SetAttribute ("OffTime",
+                                 StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
 
       ApplicationContainer clientApps;
       for (uint32_t i = 0; i < 4; ++i)
         {
-          AddressValue remoteAddress
-            (InetSocketAddress (rightLeafInterfaces.GetAddress (i), port));
+          AddressValue remoteAddress (InetSocketAddress (rightLeafInterfaces.GetAddress (i), port));
           clientHelper.SetAttribute ("Remote", remoteAddress);
           clientApps.Add (clientHelper.Install (leftLeafNodes.Get (i)));
         }

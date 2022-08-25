@@ -22,11 +22,11 @@
 
 #include "block-ack-agreement.h"
 #include "block-ack-window.h"
+
 #include <map>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 class WifiMacQueueItem;
 class MacRxMiddle;
 class CtrlBAckResponseHeader;
@@ -86,7 +86,7 @@ public:
    * \param blockAckHeader the block ack header
    * \param index the index of the Per AID TID Info subfield (Multi-STA Block Ack only)
    */
-  void FillBlockAckBitmap (CtrlBAckResponseHeader *blockAckHeader, std::size_t index = 0) const;
+  void FillBlockAckBitmap (CtrlBAckResponseHeader* blockAckHeader, std::size_t index = 0) const;
   /**
    * This is called when a Block Ack agreement is destroyed to flush the
    * received packets.
@@ -128,13 +128,14 @@ private:
     bool operator() (const Key& a, const Key& b) const;
   };
 
-  BlockAckWindow m_scoreboard;                                   ///< recipient's scoreboard
-  uint16_t m_winStartB;                                          ///< starting SN for the reordering buffer
-  std::size_t m_winSizeB;                                        ///< size of the receive reordering buffer
-  std::map<Key, Ptr<WifiMacQueueItem>, Compare> m_bufferedMpdus; ///< buffered MPDUs sorted by Seq Number
-  Ptr<MacRxMiddle> m_rxMiddle;                                   ///< the MAC RX Middle on this station
+  BlockAckWindow m_scoreboard; ///< recipient's scoreboard
+  uint16_t m_winStartB; ///< starting SN for the reordering buffer
+  std::size_t m_winSizeB; ///< size of the receive reordering buffer
+  std::map<Key, Ptr<WifiMacQueueItem>, Compare>
+      m_bufferedMpdus; ///< buffered MPDUs sorted by Seq Number
+  Ptr<MacRxMiddle> m_rxMiddle; ///< the MAC RX Middle on this station
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* RECIPIENT_BLOCK_ACK_AGREEMENT_H */

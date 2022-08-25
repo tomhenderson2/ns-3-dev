@@ -23,8 +23,8 @@
 
 #include <ns3/tag.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lr-wpan
  * Represent the LQI (Link Quality Estination).
@@ -60,7 +60,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Set the LQI to the given value.
@@ -75,6 +75,7 @@ public:
    * \return the LQI value
    */
   uint8_t Get (void) const;
+
 private:
   /**
    * The current LQI value of the tag.
@@ -82,6 +83,5 @@ private:
   uint8_t m_lqi;
 };
 
-
-}
+} // namespace ns3
 #endif /* LR_WPAN_LQI_TAG_H */

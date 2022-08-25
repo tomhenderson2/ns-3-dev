@@ -18,45 +18,46 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/packet.h"
-#include "ns3/log.h"
 #include "wifi-psdu.h"
-#include "wifi-mac-trailer.h"
-#include "mpdu-aggregator.h"
+
 #include "ampdu-subframe-header.h"
+#include "mpdu-aggregator.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "wifi-mac-trailer.h"
 #include "wifi-utils.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WifiPsdu");
 
-WifiPsdu::WifiPsdu (Ptr<const Packet> p, const WifiMacHeader & header)
-  : m_isSingle (false)
+WifiPsdu::WifiPsdu (Ptr<const Packet> p, const WifiMacHeader& header)
+    : m_isSingle (false)
 {
   m_mpduList.push_back (Create<WifiMacQueueItem> (p, header));
   m_size = header.GetSerializedSize () + p->GetSize () + WIFI_MAC_FCS_LENGTH;
 }
 
 WifiPsdu::WifiPsdu (Ptr<WifiMacQueueItem> mpdu, bool isSingle)
-  : m_isSingle (isSingle)
+    : m_isSingle (isSingle)
 {
   m_mpduList.push_back (mpdu);
   m_size = mpdu->GetSize ();
 
   if (isSingle)
     {
-      m_size += 4;    // A-MPDU Subframe header size
+      m_size += 4; // A-MPDU Subframe header size
     }
 }
 
 WifiPsdu::WifiPsdu (Ptr<const WifiMacQueueItem> mpdu, bool isSingle)
-  : WifiPsdu (Create<WifiMacQueueItem> (*mpdu), isSingle)
+    : WifiPsdu (Create<WifiMacQueueItem> (*mpdu), isSingle)
 {
 }
 
 WifiPsdu::WifiPsdu (std::vector<Ptr<WifiMacQueueItem>> mpduList)
-  : m_isSingle (mpduList.size () == 1),
-    m_mpduList (mpduList)
+    : m_isSingle (mpduList.size () == 1)
+    , m_mpduList (mpduList)
 {
   NS_ABORT_MSG_IF (mpduList.empty (), "Cannot initialize a WifiPsdu with an empty MPDU list");
 
@@ -193,7 +194,8 @@ WifiPsdu::GetAckPolicyForTid (uint8_t tid) const
           found = true;
         }
       it++;
-    } while (!found && it != m_mpduList.end ());
+    }
+  while (!found && it != m_mpduList.end ());
 
   NS_ABORT_MSG_IF (!found, "No QoS Data frame in the PSDU");
 
@@ -237,7 +239,8 @@ WifiPsdu::GetMaxDistFromStartingSeq (uint16_t startingSeq) const
 
       if (mpdu->GetHeader ().IsQosData () && !QosUtilsIsOldPacket (startingSeq, currSeqNum))
         {
-          uint16_t currDistToStartingSeq = (currSeqNum - startingSeq + SEQNO_SPACE_SIZE) % SEQNO_SPACE_SIZE;
+          uint16_t currDistToStartingSeq
+              = (currSeqNum - startingSeq + SEQNO_SPACE_SIZE) % SEQNO_SPACE_SIZE;
 
           if (!foundFirst || currDistToStartingSeq > maxDistFromStartingSeq)
             {
@@ -262,13 +265,13 @@ WifiPsdu::GetSize (void) const
   return m_size;
 }
 
-const WifiMacHeader &
+const WifiMacHeader&
 WifiPsdu::GetHeader (std::size_t i) const
 {
   return m_mpduList.at (i)->GetHeader ();
 }
 
-WifiMacHeader &
+WifiMacHeader&
 WifiPsdu::GetHeader (std::size_t i)
 {
   return m_mpduList.at (i)->GetHeader ();
@@ -291,8 +294,8 @@ WifiPsdu::GetAmpduSubframe (std::size_t i) const
 {
   NS_ASSERT (i < m_mpduList.size ());
   Ptr<Packet> subframe = m_mpduList.at (i)->GetProtocolDataUnit ();
-  subframe->AddHeader (MpduAggregator::GetAmpduSubframeHeader (static_cast<uint16_t> (subframe->GetSize ()),
-                                                               m_isSingle));
+  subframe->AddHeader (MpduAggregator::GetAmpduSubframeHeader (
+      static_cast<uint16_t> (subframe->GetSize ()), m_isSingle));
   size_t padding = GetAmpduSubframeSize (i) - subframe->GetSize ();
   if (padding > 0)
     {
@@ -306,9 +309,9 @@ std::size_t
 WifiPsdu::GetAmpduSubframeSize (std::size_t i) const
 {
   NS_ASSERT (i < m_mpduList.size ());
-  size_t subframeSize = 4; //A-MPDU Subframe header size
+  size_t subframeSize = 4; // A-MPDU Subframe header size
   subframeSize += m_mpduList.at (i)->GetSize ();
-  if (i != m_mpduList.size () - 1) //add padding if not last
+  if (i != m_mpduList.size () - 1) // add padding if not last
     {
       subframeSize += MpduAggregator::CalculatePadding (subframeSize);
     }
@@ -356,18 +359,19 @@ WifiPsdu::Print (std::ostream& os) const
         {
           os << " (" << *mpdu << ")";
         }
-      }
+    }
   else
     {
-      os << ", " << ((m_isSingle) ? "S-MPDU" : "normal MPDU")
-         << " (" << *(m_mpduList.at (0)) << ")";
+      os << ", " << ((m_isSingle) ? "S-MPDU" : "normal MPDU") << " (" << *(m_mpduList.at (0))
+         << ")";
     }
 }
 
-std::ostream & operator << (std::ostream &os, const WifiPsdu &psdu)
+std::ostream&
+operator<< (std::ostream& os, const WifiPsdu& psdu)
 {
   psdu.Print (os);
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

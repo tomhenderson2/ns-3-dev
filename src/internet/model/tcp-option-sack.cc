@@ -24,16 +24,17 @@
  */
 
 #include "tcp-option-sack.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpOptionSack");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionSack);
 
 TcpOptionSack::TcpOptionSack ()
-  : TcpOption ()
+    : TcpOption ()
 {
 }
 
@@ -45,10 +46,9 @@ TypeId
 TcpOptionSack::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionSack")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionSack> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionSack> ();
   return tid;
 }
 
@@ -59,7 +59,7 @@ TcpOptionSack::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionSack::Print (std::ostream &os) const
+TcpOptionSack::Print (std::ostream& os) const
 {
   os << "blocks: " << GetNumSackBlocks () << ",";
   for (SackList::const_iterator it = m_sackList.begin (); it != m_sackList.end (); ++it)
@@ -89,8 +89,8 @@ TcpOptionSack::Serialize (Buffer::Iterator start) const
     {
       SequenceNumber32 leftEdge = it->first;
       SequenceNumber32 rightEdge = it->second;
-      i.WriteHtonU32 (leftEdge.GetValue ());   // Left edge of the block
-      i.WriteHtonU32 (rightEdge.GetValue ());  // Right edge of the block
+      i.WriteHtonU32 (leftEdge.GetValue ()); // Left edge of the block
+      i.WriteHtonU32 (rightEdge.GetValue ()); // Right edge of the block
     }
 }
 
@@ -156,8 +156,8 @@ TcpOptionSack::GetSackList (void) const
   return m_sackList;
 }
 
-std::ostream &
-operator<< (std::ostream & os, TcpOptionSack const & sackOption)
+std::ostream&
+operator<< (std::ostream& os, TcpOptionSack const& sackOption)
 {
   std::stringstream ss;
   ss << "{";
@@ -170,8 +170,8 @@ operator<< (std::ostream & os, TcpOptionSack const & sackOption)
   return os;
 }
 
-std::ostream &
-operator<< (std::ostream & os, TcpOptionSack::SackBlock const & sackBlock)
+std::ostream&
+operator<< (std::ostream& os, TcpOptionSack::SackBlock const& sackBlock)
 {
   std::stringstream ss;
   ss << "[" << sackBlock.first << ";" << sackBlock.second << "]";

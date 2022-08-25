@@ -19,12 +19,13 @@
  */
 
 #include "block-ack-type.h"
+
 #include "ns3/fatal-error.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 BlockAckType::BlockAckType (Variant v)
-  : m_variant (v)
+    : m_variant (v)
 {
   switch (m_variant)
     {
@@ -45,18 +46,18 @@ BlockAckType::BlockAckType (Variant v)
 }
 
 BlockAckType::BlockAckType ()
-  : BlockAckType (BASIC)
+    : BlockAckType (BASIC)
 {
 }
 
 BlockAckType::BlockAckType (Variant v, std::vector<uint8_t> l)
-  : m_variant (v),
-    m_bitmapLen (l)
+    : m_variant (v)
+    , m_bitmapLen (l)
 {
 }
 
 BlockAckReqType::BlockAckReqType (Variant v)
-  : m_variant (v)
+    : m_variant (v)
 {
   switch (m_variant)
     {
@@ -74,17 +75,18 @@ BlockAckReqType::BlockAckReqType (Variant v)
 }
 
 BlockAckReqType::BlockAckReqType ()
-  : BlockAckReqType (BASIC)
+    : BlockAckReqType (BASIC)
 {
 }
 
 BlockAckReqType::BlockAckReqType (Variant v, uint8_t nSeqControls)
-  : m_variant (v),
-    m_nSeqControls (nSeqControls)
+    : m_variant (v)
+    , m_nSeqControls (nSeqControls)
 {
 }
 
-std::ostream &operator << (std::ostream &os, const BlockAckType &type)
+std::ostream&
+operator<< (std::ostream& os, const BlockAckType& type)
 {
   switch (type.m_variant)
     {
@@ -109,7 +111,8 @@ std::ostream &operator << (std::ostream &os, const BlockAckType &type)
   return os;
 }
 
-std::ostream &operator << (std::ostream &os, const BlockAckReqType &type)
+std::ostream&
+operator<< (std::ostream& os, const BlockAckReqType& type)
 {
   switch (type.m_variant)
     {
@@ -131,4 +134,4 @@ std::ostream &operator << (std::ostream &os, const BlockAckReqType &type)
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

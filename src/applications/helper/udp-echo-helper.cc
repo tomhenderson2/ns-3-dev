@@ -18,13 +18,14 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "udp-echo-helper.h"
-#include "ns3/udp-echo-server.h"
-#include "ns3/udp-echo-client.h"
-#include "ns3/uinteger.h"
+
 #include "ns3/names.h"
+#include "ns3/udp-echo-client.h"
+#include "ns3/udp-echo-server.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 UdpEchoServerHelper::UdpEchoServerHelper (uint16_t port)
 {
   m_factory.SetTypeId (UdpEchoServer::GetTypeId ());
@@ -32,9 +33,7 @@ UdpEchoServerHelper::UdpEchoServerHelper (uint16_t port)
 }
 
 void
-UdpEchoServerHelper::SetAttribute (
-  std::string name,
-  const AttributeValue &value)
+UdpEchoServerHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -87,9 +86,7 @@ UdpEchoClientHelper::UdpEchoClientHelper (Address address)
 }
 
 void
-UdpEchoClientHelper::SetAttribute (
-  std::string name,
-  const AttributeValue &value)
+UdpEchoClientHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -97,19 +94,20 @@ UdpEchoClientHelper::SetAttribute (
 void
 UdpEchoClientHelper::SetFill (Ptr<Application> app, std::string fill)
 {
-  app->GetObject<UdpEchoClient>()->SetFill (fill);
+  app->GetObject<UdpEchoClient> ()->SetFill (fill);
 }
 
 void
 UdpEchoClientHelper::SetFill (Ptr<Application> app, uint8_t fill, uint32_t dataLength)
 {
-  app->GetObject<UdpEchoClient>()->SetFill (fill, dataLength);
+  app->GetObject<UdpEchoClient> ()->SetFill (fill, dataLength);
 }
 
 void
-UdpEchoClientHelper::SetFill (Ptr<Application> app, uint8_t *fill, uint32_t fillLength, uint32_t dataLength)
+UdpEchoClientHelper::SetFill (Ptr<Application> app, uint8_t* fill, uint32_t fillLength,
+                              uint32_t dataLength)
 {
-  app->GetObject<UdpEchoClient>()->SetFill (fill, fillLength, dataLength);
+  app->GetObject<UdpEchoClient> ()->SetFill (fill, fillLength, dataLength);
 }
 
 ApplicationContainer

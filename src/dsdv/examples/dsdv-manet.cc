@@ -29,16 +29,17 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 
-#include <iostream>
-#include <cmath>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
-#include "ns3/internet-module.h"
+#include "ns3/core-module.h"
 #include "ns3/dsdv-helper.h"
+#include "ns3/internet-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/yans-wifi-helper.h"
+
+#include <cmath>
+#include <iostream>
 
 using namespace ns3;
 
@@ -71,17 +72,9 @@ public:
    * \param printRoutes print the routes if true
    * \param CSVfileName The CSV file name
    */
-  void CaseRun (uint32_t nWifis,
-                uint32_t nSinks,
-                double totalTime,
-                std::string rate,
-                std::string phyMode,
-                uint32_t nodeSpeed,
-                uint32_t periodicUpdateInterval,
-                uint32_t settlingTime,
-                double dataStart,
-                bool printRoutes,
-                std::string CSVfileName);
+  void CaseRun (uint32_t nWifis, uint32_t nSinks, double totalTime, std::string rate,
+                std::string phyMode, uint32_t nodeSpeed, uint32_t periodicUpdateInterval,
+                uint32_t settlingTime, double dataStart, bool printRoutes, std::string CSVfileName);
 
 private:
   uint32_t m_nWifis; ///< total number of nodes
@@ -123,20 +116,20 @@ private:
    * Packet receive function
    * \param socket The communication socket
    */
-  void ReceivePacket (Ptr <Socket> socket);
+  void ReceivePacket (Ptr<Socket> socket);
   /**
    * Setup packet receivers
    * \param addr the receiving IPv4 address
    * \param node the receiving node
    * \returns the communication socket
    */
-  Ptr <Socket> SetupPacketReceive (Ipv4Address addr, Ptr <Node> node );
+  Ptr<Socket> SetupPacketReceive (Ipv4Address addr, Ptr<Node> node);
   /// Check network throughput
   void CheckThroughput ();
-
 };
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   DsdvManetExample test;
   uint32_t nWifis = 30;
@@ -159,19 +152,22 @@ int main (int argc, char **argv)
   cmd.AddValue ("phyMode", "Wifi Phy mode[Default:DsssRate11Mbps]", phyMode);
   cmd.AddValue ("rate", "CBR traffic rate[Default:8kbps]", rate);
   cmd.AddValue ("nodeSpeed", "Node speed in RandomWayPoint model[Default:10]", nodeSpeed);
-  cmd.AddValue ("periodicUpdateInterval", "Periodic Interval Time[Default=15]", periodicUpdateInterval);
-  cmd.AddValue ("settlingTime", "Settling Time before sending out an update for changed metric[Default=6]", settlingTime);
+  cmd.AddValue ("periodicUpdateInterval", "Periodic Interval Time[Default=15]",
+                periodicUpdateInterval);
+  cmd.AddValue ("settlingTime",
+                "Settling Time before sending out an update for changed metric[Default=6]",
+                settlingTime);
   cmd.AddValue ("dataStart", "Time at which nodes start to transmit data[Default=50.0]", dataStart);
   cmd.AddValue ("printRoutingTable", "print routing table for nodes[Default:1]", printRoutingTable);
-  cmd.AddValue ("CSVfileName", "The name of the CSV output file name[Default:DsdvManetExample.csv]", CSVfileName);
+  cmd.AddValue ("CSVfileName", "The name of the CSV output file name[Default:DsdvManetExample.csv]",
+                CSVfileName);
   cmd.Parse (argc, argv);
 
   std::ofstream out (CSVfileName.c_str ());
-  out << "SimulationSecond," <<
-  "ReceiveRate," <<
-  "PacketsReceived," <<
-  "NumberOfSinks," <<
-  std::endl;
+  out << "SimulationSecond,"
+      << "ReceiveRate,"
+      << "PacketsReceived,"
+      << "NumberOfSinks," << std::endl;
   out.close ();
 
   SeedManager::SetSeed (12345);
@@ -189,16 +185,16 @@ int main (int argc, char **argv)
 }
 
 DsdvManetExample::DsdvManetExample ()
-  : bytesTotal (0),
-    packetsReceived (0)
+    : bytesTotal (0)
+    , packetsReceived (0)
 {
 }
 
 void
-DsdvManetExample::ReceivePacket (Ptr <Socket> socket)
+DsdvManetExample::ReceivePacket (Ptr<Socket> socket)
 {
   NS_LOG_UNCOND (Simulator::Now ().As (Time::S) << " Received one packet!");
-  Ptr <Packet> packet;
+  Ptr<Packet> packet;
   while ((packet = socket->Recv ()))
     {
       bytesTotal += packet->GetSize ();
@@ -214,30 +210,31 @@ DsdvManetExample::CheckThroughput ()
 
   std::ofstream out (m_CSVfileName.c_str (), std::ios::app);
 
-  out << (Simulator::Now ()).GetSeconds () << "," << kbs << "," << packetsReceived << "," << m_nSinks << std::endl;
+  out << (Simulator::Now ()).GetSeconds () << "," << kbs << "," << packetsReceived << ","
+      << m_nSinks << std::endl;
 
   out.close ();
   packetsReceived = 0;
   Simulator::Schedule (Seconds (1.0), &DsdvManetExample::CheckThroughput, this);
 }
 
-Ptr <Socket>
-DsdvManetExample::SetupPacketReceive (Ipv4Address addr, Ptr <Node> node)
+Ptr<Socket>
+DsdvManetExample::SetupPacketReceive (Ipv4Address addr, Ptr<Node> node)
 {
-
   TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
-  Ptr <Socket> sink = Socket::CreateSocket (node, tid);
+  Ptr<Socket> sink = Socket::CreateSocket (node, tid);
   InetSocketAddress local = InetSocketAddress (addr, port);
   sink->Bind (local);
-  sink->SetRecvCallback (MakeCallback ( &DsdvManetExample::ReceivePacket, this));
+  sink->SetRecvCallback (MakeCallback (&DsdvManetExample::ReceivePacket, this));
 
   return sink;
 }
 
 void
 DsdvManetExample::CaseRun (uint32_t nWifis, uint32_t nSinks, double totalTime, std::string rate,
-                           std::string phyMode, uint32_t nodeSpeed, uint32_t periodicUpdateInterval, uint32_t settlingTime,
-                           double dataStart, bool printRoutes, std::string CSVfileName)
+                           std::string phyMode, uint32_t nodeSpeed, uint32_t periodicUpdateInterval,
+                           uint32_t settlingTime, double dataStart, bool printRoutes,
+                           std::string CSVfileName)
 {
   m_nWifis = nWifis;
   m_nSinks = nSinks;
@@ -280,9 +277,10 @@ DsdvManetExample::CaseRun (uint32_t nWifis, uint32_t nSinks, double totalTime, s
 void
 DsdvManetExample::CreateNodes ()
 {
-  std::cout << "Creating " << (unsigned) m_nWifis << " nodes.\n";
+  std::cout << "Creating " << (unsigned)m_nWifis << " nodes.\n";
   nodes.Create (m_nWifis);
-  NS_ASSERT_MSG (m_nWifis > m_nSinks, "Sinks must be less or equal to the number of nodes in network");
+  NS_ASSERT_MSG (m_nWifis > m_nSinks,
+                 "Sinks must be less or equal to the number of nodes in network");
 }
 
 void
@@ -295,13 +293,14 @@ DsdvManetExample::SetupMobility ()
   pos.Set ("Y", StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1000.0]"));
 
   std::ostringstream speedConstantRandomVariableStream;
-  speedConstantRandomVariableStream << "ns3::ConstantRandomVariable[Constant="
-                                    << m_nodeSpeed
+  speedConstantRandomVariableStream << "ns3::ConstantRandomVariable[Constant=" << m_nodeSpeed
                                     << "]";
 
-  Ptr <PositionAllocator> taPositionAlloc = pos.Create ()->GetObject <PositionAllocator> ();
-  mobility.SetMobilityModel ("ns3::RandomWaypointMobilityModel", "Speed", StringValue (speedConstantRandomVariableStream.str ()),
-                             "Pause", StringValue ("ns3::ConstantRandomVariable[Constant=2.0]"), "PositionAllocator", PointerValue (taPositionAlloc));
+  Ptr<PositionAllocator> taPositionAlloc = pos.Create ()->GetObject<PositionAllocator> ();
+  mobility.SetMobilityModel ("ns3::RandomWaypointMobilityModel", "Speed",
+                             StringValue (speedConstantRandomVariableStream.str ()), "Pause",
+                             StringValue ("ns3::ConstantRandomVariable[Constant=2.0]"),
+                             "PositionAllocator", PointerValue (taPositionAlloc));
   mobility.SetPositionAllocator (taPositionAlloc);
   mobility.Install (nodes);
 }
@@ -318,8 +317,8 @@ DsdvManetExample::CreateDevices (std::string tr_name)
   wifiPhy.SetChannel (wifiChannel.Create ());
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211b);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (m_phyMode), "ControlMode",
-                                StringValue (m_phyMode));
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (m_phyMode),
+                                "ControlMode", StringValue (m_phyMode));
   devices = wifi.Install (wifiPhy, wifiMac, nodes);
 
   AsciiTraceHelper ascii;
@@ -341,7 +340,8 @@ DsdvManetExample::InstallInternetStack (std::string tr_name)
   interfaces = address.Assign (devices);
   if (m_printRoutes)
     {
-      Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> ((tr_name + ".routes"), std::ios::out);
+      Ptr<OutputStreamWrapper> routingStream
+          = Create<OutputStreamWrapper> ((tr_name + ".routes"), std::ios::out);
       dsdv.PrintRoutingTableAllAt (Seconds (m_periodicUpdateInterval), routingStream);
     }
 }
@@ -349,20 +349,22 @@ DsdvManetExample::InstallInternetStack (std::string tr_name)
 void
 DsdvManetExample::InstallApplications ()
 {
-  for (uint32_t i = 0; i <= m_nSinks - 1; i++ )
+  for (uint32_t i = 0; i <= m_nSinks - 1; i++)
     {
       Ptr<Node> node = NodeList::GetNode (i);
       Ipv4Address nodeAddress = node->GetObject<Ipv4> ()->GetAddress (1, 0).GetLocal ();
       Ptr<Socket> sink = SetupPacketReceive (nodeAddress, node);
     }
 
-  for (uint32_t clientNode = 0; clientNode <= m_nWifis - 1; clientNode++ )
+  for (uint32_t clientNode = 0; clientNode <= m_nWifis - 1; clientNode++)
     {
-      for (uint32_t j = 0; j <= m_nSinks - 1; j++ )
+      for (uint32_t j = 0; j <= m_nSinks - 1; j++)
         {
-          OnOffHelper onoff1 ("ns3::UdpSocketFactory", Address (InetSocketAddress (interfaces.GetAddress (j), port)));
+          OnOffHelper onoff1 ("ns3::UdpSocketFactory",
+                              Address (InetSocketAddress (interfaces.GetAddress (j), port)));
           onoff1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"));
-          onoff1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
+          onoff1.SetAttribute ("OffTime",
+                               StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
 
           if (j != clientNode)
             {
@@ -374,4 +376,3 @@ DsdvManetExample::InstallApplications ()
         }
     }
 }
-

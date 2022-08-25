@@ -19,21 +19,23 @@
  *          Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/log.h"
-#include "radio-bearer-stats-calculator.h"
 #include "radio-bearer-stats-connector.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "radio-bearer-stats-calculator.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("RadioBearerStatsConnector");
 
 /**
-  * Less than operator for CellIdRnti, because it is used as key in map
-  */
+ * Less than operator for CellIdRnti, because it is used as key in map
+ */
 bool
-operator < (const RadioBearerStatsConnector::CellIdRnti& a, const RadioBearerStatsConnector::CellIdRnti& b)
+operator< (const RadioBearerStatsConnector::CellIdRnti& a,
+           const RadioBearerStatsConnector::CellIdRnti& b)
 {
-  return ( (a.cellId < b.cellId) || ( (a.cellId == b.cellId) && (a.rnti < b.rnti) ) );
+  return ((a.cellId < b.cellId) || ((a.cellId == b.cellId) && (a.rnti < b.rnti)));
 }
 
 /**
@@ -45,7 +47,7 @@ operator < (const RadioBearerStatsConnector::CellIdRnti& a, const RadioBearerSta
 struct BoundCallbackArgument : public SimpleRefCount<BoundCallbackArgument>
 {
 public:
-  Ptr<RadioBearerStatsCalculator> stats;  //!< statistics calculator
+  Ptr<RadioBearerStatsCalculator> stats; //!< statistics calculator
   uint64_t imsi; //!< imsi
   uint16_t cellId; //!< cellId
 };
@@ -59,8 +61,8 @@ public:
  * \param packetSize
  */
 void
-DlTxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path,
-                 uint16_t rnti, uint8_t lcid, uint32_t packetSize)
+DlTxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path, uint16_t rnti, uint8_t lcid,
+                 uint32_t packetSize)
 {
   NS_LOG_FUNCTION (path << rnti << (uint16_t)lcid << packetSize);
   arg->stats->DlTxPdu (arg->cellId, arg->imsi, rnti, lcid, packetSize);
@@ -76,8 +78,8 @@ DlTxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path,
  * \param delay
  */
 void
-DlRxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path,
-                 uint16_t rnti, uint8_t lcid, uint32_t packetSize, uint64_t delay)
+DlRxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path, uint16_t rnti, uint8_t lcid,
+                 uint32_t packetSize, uint64_t delay)
 {
   NS_LOG_FUNCTION (path << rnti << (uint16_t)lcid << packetSize << delay);
   arg->stats->DlRxPdu (arg->cellId, arg->imsi, rnti, lcid, packetSize, delay);
@@ -92,8 +94,8 @@ DlRxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path,
  * \param packetSize
  */
 void
-UlTxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path,
-                 uint16_t rnti, uint8_t lcid, uint32_t packetSize)
+UlTxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path, uint16_t rnti, uint8_t lcid,
+                 uint32_t packetSize)
 {
   NS_LOG_FUNCTION (path << rnti << (uint16_t)lcid << packetSize);
   arg->stats->UlTxPdu (arg->cellId, arg->imsi, rnti, lcid, packetSize);
@@ -109,16 +111,15 @@ UlTxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path,
  * \param delay
  */
 void
-UlRxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path,
-                 uint16_t rnti, uint8_t lcid, uint32_t packetSize, uint64_t delay)
+UlRxPduCallback (Ptr<BoundCallbackArgument> arg, std::string path, uint16_t rnti, uint8_t lcid,
+                 uint32_t packetSize, uint64_t delay)
 {
   NS_LOG_FUNCTION (path << rnti << (uint16_t)lcid << packetSize << delay);
   arg->stats->UlRxPdu (arg->cellId, arg->imsi, rnti, lcid, packetSize, delay);
 }
 
-
 RadioBearerStatsConnector::RadioBearerStatsConnector ()
-  : m_connected (false)
+    : m_connected (false)
 {
 }
 
@@ -145,8 +146,9 @@ RadioBearerStatsConnector::EnsureConnected ()
       Config::Connect ("/NodeList/*/DeviceList/*/LteEnbRrc/NewUeContext",
                        MakeBoundCallback (&RadioBearerStatsConnector::NotifyNewUeContextEnb, this));
 
-      Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/RandomAccessSuccessful",
-                       MakeBoundCallback (&RadioBearerStatsConnector::NotifyRandomAccessSuccessfulUe, this));
+      Config::Connect (
+          "/NodeList/*/DeviceList/*/LteUeRrc/RandomAccessSuccessful",
+          MakeBoundCallback (&RadioBearerStatsConnector::NotifyRandomAccessSuccessfulUe, this));
 
       Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/Srb1Created",
                        MakeBoundCallback (&RadioBearerStatsConnector::CreatedSrb1Ue, this));
@@ -175,42 +177,51 @@ RadioBearerStatsConnector::StoreUeManagerPath (std::string context, uint16_t cel
 }
 
 void
-RadioBearerStatsConnector::NotifyNewUeContextEnb (RadioBearerStatsConnector* c, std::string context, uint16_t cellId, uint16_t rnti)
+RadioBearerStatsConnector::NotifyNewUeContextEnb (RadioBearerStatsConnector* c, std::string context,
+                                                  uint16_t cellId, uint16_t rnti)
 {
   NS_LOG_FUNCTION (c << context << cellId << rnti);
   c->StoreUeManagerPath (context, cellId, rnti);
 }
 
 void
-RadioBearerStatsConnector::NotifyRandomAccessSuccessfulUe (RadioBearerStatsConnector* c, std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+RadioBearerStatsConnector::NotifyRandomAccessSuccessfulUe (RadioBearerStatsConnector* c,
+                                                           std::string context, uint64_t imsi,
+                                                           uint16_t cellId, uint16_t rnti)
 {
   NS_LOG_FUNCTION (c << context << imsi << cellId << rnti);
   c->ConnectTracesSrb0 (context, imsi, cellId, rnti);
 }
 
 void
-RadioBearerStatsConnector::CreatedDrbEnb (RadioBearerStatsConnector* c, std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t lcid)
+RadioBearerStatsConnector::CreatedDrbEnb (RadioBearerStatsConnector* c, std::string context,
+                                          uint64_t imsi, uint16_t cellId, uint16_t rnti,
+                                          uint8_t lcid)
 {
   NS_LOG_FUNCTION (c << context << imsi << cellId << rnti << (uint16_t)lcid);
   c->ConnectTracesDrbEnb (context, imsi, cellId, rnti, lcid);
 }
 
 void
-RadioBearerStatsConnector::CreatedSrb1Ue (RadioBearerStatsConnector* c, std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+RadioBearerStatsConnector::CreatedSrb1Ue (RadioBearerStatsConnector* c, std::string context,
+                                          uint64_t imsi, uint16_t cellId, uint16_t rnti)
 {
   NS_LOG_FUNCTION (c << context << imsi << cellId << rnti);
   c->ConnectTracesSrb1 (context, imsi, cellId, rnti);
 }
 
 void
-RadioBearerStatsConnector::CreatedDrbUe (RadioBearerStatsConnector* c, std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t lcid)
+RadioBearerStatsConnector::CreatedDrbUe (RadioBearerStatsConnector* c, std::string context,
+                                         uint64_t imsi, uint16_t cellId, uint16_t rnti,
+                                         uint8_t lcid)
 {
   NS_LOG_FUNCTION (c << context << imsi << cellId << rnti << (uint16_t)lcid);
   c->ConnectTracesDrbUe (context, imsi, cellId, rnti, lcid);
 }
 
 void
-RadioBearerStatsConnector::ConnectTracesSrb0 (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+RadioBearerStatsConnector::ConnectTracesSrb0 (std::string context, uint64_t imsi, uint16_t cellId,
+                                              uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << context << imsi << cellId << rnti);
   std::string ueRrcPath = context.substr (0, context.rfind ("/"));
@@ -228,10 +239,8 @@ RadioBearerStatsConnector::ConnectTracesSrb0 (std::string context, uint64_t imsi
       arg->imsi = imsi;
       arg->cellId = cellId;
       arg->stats = m_rlcStats;
-      Config::Connect (ueRrcPath + "/Srb0/LteRlc/TxPDU",
-                       MakeBoundCallback (&UlTxPduCallback, arg));
-      Config::Connect (ueRrcPath + "/Srb0/LteRlc/RxPDU",
-                       MakeBoundCallback (&DlRxPduCallback, arg));
+      Config::Connect (ueRrcPath + "/Srb0/LteRlc/TxPDU", MakeBoundCallback (&UlTxPduCallback, arg));
+      Config::Connect (ueRrcPath + "/Srb0/LteRlc/RxPDU", MakeBoundCallback (&DlRxPduCallback, arg));
       Config::Connect (ueManagerPath + "/Srb0/LteRlc/TxPDU",
                        MakeBoundCallback (&DlTxPduCallback, arg));
       Config::Connect (ueManagerPath + "/Srb0/LteRlc/RxPDU",
@@ -240,7 +249,8 @@ RadioBearerStatsConnector::ConnectTracesSrb0 (std::string context, uint64_t imsi
 }
 
 void
-RadioBearerStatsConnector::ConnectTracesSrb1 (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+RadioBearerStatsConnector::ConnectTracesSrb1 (std::string context, uint64_t imsi, uint16_t cellId,
+                                              uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << context << imsi << cellId << rnti);
   std::string ueRrcPath = context.substr (0, context.rfind ("/"));
@@ -258,10 +268,8 @@ RadioBearerStatsConnector::ConnectTracesSrb1 (std::string context, uint64_t imsi
       arg->imsi = imsi;
       arg->cellId = cellId;
       arg->stats = m_rlcStats;
-      Config::Connect (ueRrcPath + "/Srb1/LteRlc/TxPDU",
-                       MakeBoundCallback (&UlTxPduCallback, arg));
-      Config::Connect (ueRrcPath + "/Srb1/LteRlc/RxPDU",
-                       MakeBoundCallback (&DlRxPduCallback, arg));
+      Config::Connect (ueRrcPath + "/Srb1/LteRlc/TxPDU", MakeBoundCallback (&UlTxPduCallback, arg));
+      Config::Connect (ueRrcPath + "/Srb1/LteRlc/RxPDU", MakeBoundCallback (&DlRxPduCallback, arg));
       Config::Connect (ueManagerPath + "/Srb1/LteRlc/TxPDU",
                        MakeBoundCallback (&DlTxPduCallback, arg));
       Config::Connect (ueManagerPath + "/Srb1/LteRlc/RxPDU",
@@ -285,12 +293,14 @@ RadioBearerStatsConnector::ConnectTracesSrb1 (std::string context, uint64_t imsi
 }
 
 void
-RadioBearerStatsConnector::ConnectTracesDrbEnb (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t lcid)
+RadioBearerStatsConnector::ConnectTracesDrbEnb (std::string context, uint64_t imsi, uint16_t cellId,
+                                                uint16_t rnti, uint8_t lcid)
 {
   NS_LOG_FUNCTION (this << context << imsi << cellId << rnti << (uint16_t)lcid);
   NS_LOG_LOGIC ("expected context should match /NodeList/*/DeviceList/*/LteEnbRrc/");
   std::string basePath;
-  basePath = context.substr (0, context.rfind ("/")) + "/DataRadioBearerMap/" + std::to_string (lcid - 2);
+  basePath = context.substr (0, context.rfind ("/")) + "/DataRadioBearerMap/"
+             + std::to_string (lcid - 2);
   NS_LOG_LOGIC ("basePath = " << basePath);
   if (m_rlcStats)
     {
@@ -298,10 +308,8 @@ RadioBearerStatsConnector::ConnectTracesDrbEnb (std::string context, uint64_t im
       arg->imsi = imsi;
       arg->cellId = cellId;
       arg->stats = m_rlcStats;
-      Config::Connect (basePath + "/LteRlc/TxPDU",
-                       MakeBoundCallback (&DlTxPduCallback, arg));
-      Config::Connect (basePath + "/LteRlc/RxPDU",
-                       MakeBoundCallback (&UlRxPduCallback, arg));
+      Config::Connect (basePath + "/LteRlc/TxPDU", MakeBoundCallback (&DlTxPduCallback, arg));
+      Config::Connect (basePath + "/LteRlc/RxPDU", MakeBoundCallback (&UlRxPduCallback, arg));
     }
   if (m_pdcpStats)
     {
@@ -310,9 +318,9 @@ RadioBearerStatsConnector::ConnectTracesDrbEnb (std::string context, uint64_t im
       arg->cellId = cellId;
       arg->stats = m_pdcpStats;
       bool foundTxPdcp = Config::ConnectFailSafe (basePath + "/LtePdcp/TxPDU",
-                       MakeBoundCallback (&DlTxPduCallback, arg));
+                                                  MakeBoundCallback (&DlTxPduCallback, arg));
       bool foundRxPdcp = Config::ConnectFailSafe (basePath + "/LtePdcp/RxPDU",
-                       MakeBoundCallback (&UlRxPduCallback, arg));
+                                                  MakeBoundCallback (&UlRxPduCallback, arg));
       if (!foundTxPdcp && !foundRxPdcp)
         {
           NS_LOG_WARN ("Unable to connect PDCP traces. This may happen if RlcSm is used");
@@ -321,12 +329,14 @@ RadioBearerStatsConnector::ConnectTracesDrbEnb (std::string context, uint64_t im
 }
 
 void
-RadioBearerStatsConnector::ConnectTracesDrbUe (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t lcid)
+RadioBearerStatsConnector::ConnectTracesDrbUe (std::string context, uint64_t imsi, uint16_t cellId,
+                                               uint16_t rnti, uint8_t lcid)
 {
   NS_LOG_FUNCTION (this << context << imsi << cellId << rnti << (uint16_t)lcid);
   NS_LOG_LOGIC ("expected context should match /NodeList/*/DeviceList/*/LteUeRrc/");
   std::string basePath;
-  basePath = context.substr (0, context.rfind ("/")) + "/DataRadioBearerMap/" + std::to_string (lcid);
+  basePath
+      = context.substr (0, context.rfind ("/")) + "/DataRadioBearerMap/" + std::to_string (lcid);
   NS_LOG_LOGIC ("basePath = " << basePath);
   if (m_rlcStats)
     {
@@ -334,10 +344,8 @@ RadioBearerStatsConnector::ConnectTracesDrbUe (std::string context, uint64_t ims
       arg->imsi = imsi;
       arg->cellId = cellId;
       arg->stats = m_rlcStats;
-      Config::Connect (basePath + "/LteRlc/TxPDU",
-                       MakeBoundCallback (&UlTxPduCallback, arg));
-      Config::Connect (basePath + "/LteRlc/RxPDU",
-                       MakeBoundCallback (&DlRxPduCallback, arg));
+      Config::Connect (basePath + "/LteRlc/TxPDU", MakeBoundCallback (&UlTxPduCallback, arg));
+      Config::Connect (basePath + "/LteRlc/RxPDU", MakeBoundCallback (&DlRxPduCallback, arg));
     }
   if (m_pdcpStats)
     {
@@ -346,9 +354,9 @@ RadioBearerStatsConnector::ConnectTracesDrbUe (std::string context, uint64_t ims
       arg->cellId = cellId;
       arg->stats = m_pdcpStats;
       bool foundTxPdcp = Config::ConnectFailSafe (basePath + "/LtePdcp/TxPDU",
-                       MakeBoundCallback (&UlTxPduCallback, arg));
+                                                  MakeBoundCallback (&UlTxPduCallback, arg));
       bool foundRxPdcp = Config::ConnectFailSafe (basePath + "/LtePdcp/RxPDU",
-                       MakeBoundCallback (&DlRxPduCallback, arg));
+                                                  MakeBoundCallback (&DlRxPduCallback, arg));
       if (!foundTxPdcp && !foundRxPdcp)
         {
           NS_LOG_WARN ("Unable to connect PDCP traces. This may happen if RlcSm is used");
@@ -357,7 +365,8 @@ RadioBearerStatsConnector::ConnectTracesDrbUe (std::string context, uint64_t ims
 }
 
 void
-RadioBearerStatsConnector::DisconnectTracesEnb (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+RadioBearerStatsConnector::DisconnectTracesEnb (std::string context, uint64_t imsi, uint16_t cellId,
+                                                uint16_t rnti)
 {
   NS_LOG_FUNCTION (this);
   /**
@@ -372,7 +381,8 @@ RadioBearerStatsConnector::DisconnectTracesEnb (std::string context, uint64_t im
 }
 
 void
-RadioBearerStatsConnector::DisconnectTracesUe (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+RadioBearerStatsConnector::DisconnectTracesUe (std::string context, uint64_t imsi, uint16_t cellId,
+                                               uint16_t rnti)
 {
   NS_LOG_FUNCTION (this);
   /**

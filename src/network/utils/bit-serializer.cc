@@ -18,14 +18,16 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include <iostream>
 #include "bit-serializer.h"
-#include "ns3/log.h"
-#include "ns3/assert.h"
+
 #include "ns3/abort.h"
+#include "ns3/assert.h"
+#include "ns3/log.h"
 
-namespace ns3 {
+#include <iostream>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("BitSerializer");
 
 BitSerializer::BitSerializer ()
@@ -34,13 +36,15 @@ BitSerializer::BitSerializer ()
   m_padAtEnd = true;
 }
 
-void BitSerializer::InsertPaddingAtEnd (bool padAtEnd)
+void
+BitSerializer::InsertPaddingAtEnd (bool padAtEnd)
 {
   NS_LOG_FUNCTION (this);
   m_padAtEnd = padAtEnd;
 }
 
-void BitSerializer::PadAtStart ()
+void
+BitSerializer::PadAtStart ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -49,14 +53,16 @@ void BitSerializer::PadAtStart ()
   m_blob.insert (m_blob.begin (), padding, false);
 }
 
-void BitSerializer::PadAtEnd ()
+void
+BitSerializer::PadAtEnd ()
 {
   uint8_t padding = 8 - (m_blob.size () % 8);
 
   m_blob.insert (m_blob.end (), padding, false);
 }
 
-void BitSerializer::PushBits (uint64_t value, uint8_t significantBits)
+void
+BitSerializer::PushBits (uint64_t value, uint8_t significantBits)
 {
   NS_LOG_FUNCTION (this << value << +significantBits);
 
@@ -77,7 +83,8 @@ void BitSerializer::PushBits (uint64_t value, uint8_t significantBits)
     }
 }
 
-std::vector<uint8_t> BitSerializer::GetBytes ()
+std::vector<uint8_t>
+BitSerializer::GetBytes ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -100,7 +107,8 @@ std::vector<uint8_t> BitSerializer::GetBytes ()
   return result;
 }
 
-uint8_t BitSerializer::GetBytes (uint8_t *buffer, uint32_t size)
+uint8_t
+BitSerializer::GetBytes (uint8_t* buffer, uint32_t size)
 {
   NS_LOG_FUNCTION (this << buffer << size);
 
@@ -108,7 +116,8 @@ uint8_t BitSerializer::GetBytes (uint8_t *buffer, uint32_t size)
 
   m_padAtEnd ? PadAtEnd () : PadAtStart ();
 
-  NS_ABORT_MSG_IF (m_blob.size () <= 8 * size, "Target buffer is too short, " << m_blob.size () / 8 << " bytes needed" );
+  NS_ABORT_MSG_IF (m_blob.size () <= 8 * size,
+                   "Target buffer is too short, " << m_blob.size () / 8 << " bytes needed");
 
   for (auto it = m_blob.begin (); it != m_blob.end ();)
     {
@@ -121,7 +130,6 @@ uint8_t BitSerializer::GetBytes (uint8_t *buffer, uint32_t size)
         }
       buffer[resultLen] = tmp;
       resultLen++;
-
     }
   m_blob.clear ();
   return resultLen;

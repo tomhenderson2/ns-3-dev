@@ -17,11 +17,11 @@
  *
  */
 
-#include "tcp-general-test.h"
-#include "ns3/node.h"
 #include "ns3/log.h"
-#include "ns3/tcp-option-ts.h"
+#include "ns3/node.h"
 #include "ns3/tcp-header.h"
+#include "ns3/tcp-option-ts.h"
+#include "tcp-general-test.h"
 
 using namespace ns3;
 
@@ -57,14 +57,14 @@ protected:
   virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
 
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
 
   Configuration m_configuration; //!< Test configuration.
 };
 
 TimestampTestCase::TimestampTestCase (TimestampTestCase::Configuration conf)
-  : TcpGeneralTest ("Testing the TCP Timestamp option")
+    : TcpGeneralTest ("Testing the TCP Timestamp option")
 {
   m_configuration = conf;
 }
@@ -124,7 +124,7 @@ TimestampTestCase::CreateSenderSocket (Ptr<Node> node)
 }
 
 void
-TimestampTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TimestampTestCase::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (m_configuration == DISABLED)
     {
@@ -190,15 +190,13 @@ TimestampTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho 
 }
 
 void
-TimestampTestCase::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TimestampTestCase::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
-
     }
   else if (who == RECEIVER)
     {
-
     }
 }
 
@@ -217,8 +215,7 @@ public:
    * \param timeToWait Time to wait (Seconds).
    * \param name Test description.
    */
-  TimestampValueTestCase (double startTime, double timeToWait,
-                          std::string name);
+  TimestampValueTestCase (double startTime, double timeToWait, std::string name);
 
 private:
   virtual void DoRun (void);
@@ -233,15 +230,14 @@ private:
    */
   void Init ();
 
-  double m_startTime;   //!< Start time (Seconds).
-  double m_timeToWait;  //!< Time to wait (Seconds).
-  double m_initValue;   //!< Initialization value (Seconds).
+  double m_startTime; //!< Start time (Seconds).
+  double m_timeToWait; //!< Time to wait (Seconds).
+  double m_initValue; //!< Initialization value (Seconds).
 };
 
-TimestampValueTestCase::TimestampValueTestCase (double startTime,
-                                                double timeToWait,
+TimestampValueTestCase::TimestampValueTestCase (double startTime, double timeToWait,
                                                 std::string name)
-  : TestCase (name)
+    : TestCase (name)
 {
   m_startTime = startTime;
   m_timeToWait = timeToWait;
@@ -250,10 +246,8 @@ TimestampValueTestCase::TimestampValueTestCase (double startTime,
 void
 TimestampValueTestCase::DoRun ()
 {
-  Simulator::Schedule (Seconds (m_startTime + m_timeToWait),
-                       &TimestampValueTestCase::Check, this);
-  Simulator::Schedule (Seconds (m_startTime),
-                       &TimestampValueTestCase::Init, this);
+  Simulator::Schedule (Seconds (m_startTime + m_timeToWait), &TimestampValueTestCase::Check, this);
+  Simulator::Schedule (Seconds (m_startTime), &TimestampValueTestCase::Init, this);
 
   Simulator::Run ();
 }
@@ -278,8 +272,8 @@ TimestampValueTestCase::Check ()
   NS_TEST_ASSERT_MSG_EQ_TOL (MilliSeconds (lastValue - m_initValue), Seconds (m_timeToWait),
                              MilliSeconds (1), "Different TS values");
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (TcpOptionTS::ElapsedTimeFromTsValue (m_initValue), Seconds (m_timeToWait),
-                             MilliSeconds (1), "Estimating Wrong RTT");
+  NS_TEST_ASSERT_MSG_EQ_TOL (TcpOptionTS::ElapsedTimeFromTsValue (m_initValue),
+                             Seconds (m_timeToWait), MilliSeconds (1), "Estimating Wrong RTT");
 }
 
 /**
@@ -292,21 +286,18 @@ class TcpTimestampTestSuite : public TestSuite
 {
 public:
   TcpTimestampTestSuite ()
-    : TestSuite ("tcp-timestamp", UNIT)
+      : TestSuite ("tcp-timestamp", UNIT)
   {
     AddTestCase (new TimestampTestCase (TimestampTestCase::DISABLED), TestCase::QUICK);
     AddTestCase (new TimestampTestCase (TimestampTestCase::ENABLED_RECEIVER), TestCase::QUICK);
     AddTestCase (new TimestampTestCase (TimestampTestCase::ENABLED_SENDER), TestCase::QUICK);
     AddTestCase (new TimestampTestCase (TimestampTestCase::ENABLED), TestCase::QUICK);
     AddTestCase (new TimestampValueTestCase (0.0, 0.01, "Value Check"), TestCase::QUICK);
-    AddTestCase (new TimestampValueTestCase (3.0, 0.5,  "Value Check"), TestCase::QUICK);
-    AddTestCase (new TimestampValueTestCase (5.5, 1.0,  "Value Check"), TestCase::QUICK);
-    AddTestCase (new TimestampValueTestCase (6.0, 2.0,  "Value Check"), TestCase::QUICK);
-    AddTestCase (new TimestampValueTestCase (2.4, 0.7,  "Value Check"), TestCase::QUICK);
-
+    AddTestCase (new TimestampValueTestCase (3.0, 0.5, "Value Check"), TestCase::QUICK);
+    AddTestCase (new TimestampValueTestCase (5.5, 1.0, "Value Check"), TestCase::QUICK);
+    AddTestCase (new TimestampValueTestCase (6.0, 2.0, "Value Check"), TestCase::QUICK);
+    AddTestCase (new TimestampValueTestCase (2.4, 0.7, "Value Check"), TestCase::QUICK);
   }
-
 };
 
 static TcpTimestampTestSuite g_tcpTimestampTestSuite; //!< Static variable for test initialization
-

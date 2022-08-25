@@ -24,16 +24,16 @@
 
 #include "constant-velocity-helper.h"
 #include "mobility-model.h"
-#include "position-allocator.h"
-#include "ns3/ptr.h"
-#include "ns3/object.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
 #include "ns3/box.h"
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
 #include "ns3/random-variable-stream.h"
+#include "position-allocator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  * \brief Gauss-Markov mobility model
@@ -86,6 +86,7 @@ public:
    */
   static TypeId GetTypeId (void);
   GaussMarkovMobilityModel ();
+
 private:
   /**
    * Initialize the model and calculate new velocity, direction, and pitch
@@ -98,7 +99,7 @@ private:
   void DoWalk (Time timeLeft);
   virtual void DoDispose (void);
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
   virtual int64_t DoAssignStreams (int64_t);
   ConstantVelocityHelper m_helper; //!< constant velocity helper
@@ -109,7 +110,7 @@ private:
   double m_meanPitch; //!< current mean pitch
   double m_Velocity; //!< current velocity
   double m_Direction; //!< current direction
-  double m_Pitch;  //!< current pitch
+  double m_Pitch; //!< current pitch
   Ptr<RandomVariableStream> m_rndMeanVelocity; //!< rv used to assign avg velocity
   Ptr<NormalRandomVariable> m_normalVelocity; //!< Gaussian rv used to for next velocity
   Ptr<RandomVariableStream> m_rndMeanDirection; //!< rv used to assign avg direction

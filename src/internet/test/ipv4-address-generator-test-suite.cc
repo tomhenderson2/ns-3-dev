@@ -16,9 +16,9 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/test.h"
 #include "ns3/ipv4-address-generator.h"
 #include "ns3/simulation-singleton.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -37,7 +37,7 @@ public:
 };
 
 NetworkNumberAllocatorTestCase::NetworkNumberAllocatorTestCase ()
-  : TestCase ("Make sure the network number allocator is working on some of network prefixes.")
+    : TestCase ("Make sure the network number allocator is working on some of network prefixes.")
 {
 }
 void
@@ -56,15 +56,15 @@ NetworkNumberAllocatorTestCase::DoRun (void)
   network = Ipv4AddressGenerator::NextNetwork (Ipv4Mask ("255.0.0.0"));
   NS_TEST_EXPECT_MSG_EQ (network, Ipv4Address ("2.0.0.0"), "001");
 
-  Ipv4AddressGenerator::Init (Ipv4Address ("0.1.0.0"),
-                              Ipv4Mask ("255.255.0.0"), Ipv4Address ("0.0.0.0"));
+  Ipv4AddressGenerator::Init (Ipv4Address ("0.1.0.0"), Ipv4Mask ("255.255.0.0"),
+                              Ipv4Address ("0.0.0.0"));
   network = Ipv4AddressGenerator::GetNetwork (Ipv4Mask ("255.255.0.0"));
   NS_TEST_EXPECT_MSG_EQ (network, Ipv4Address ("0.1.0.0"), "003");
   network = Ipv4AddressGenerator::NextNetwork (Ipv4Mask ("255.255.0.0"));
   NS_TEST_EXPECT_MSG_EQ (network, Ipv4Address ("0.2.0.0"), "004");
 
-  Ipv4AddressGenerator::Init (Ipv4Address ("0.0.1.0"),
-                              Ipv4Mask ("255.255.255.0"), Ipv4Address ("0.0.0.0"));
+  Ipv4AddressGenerator::Init (Ipv4Address ("0.0.1.0"), Ipv4Mask ("255.255.255.0"),
+                              Ipv4Address ("0.0.0.0"));
   network = Ipv4AddressGenerator::GetNetwork (Ipv4Mask ("255.255.255.0"));
   NS_TEST_EXPECT_MSG_EQ (network, Ipv4Address ("0.0.1.0"), "005");
   network = Ipv4AddressGenerator::NextNetwork (Ipv4Mask ("255.255.255.0"));
@@ -88,13 +88,14 @@ class AddressAllocatorTestCase : public TestCase
 {
 public:
   AddressAllocatorTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
 };
 
 AddressAllocatorTestCase::AddressAllocatorTestCase ()
-  : TestCase ("Sanity check on allocation of addresses")
+    : TestCase ("Sanity check on allocation of addresses")
 {
 }
 
@@ -110,15 +111,15 @@ AddressAllocatorTestCase::DoRun (void)
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.0.0.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("1.0.0.4"), "101");
 
-  Ipv4AddressGenerator::Init (Ipv4Address ("0.1.0.0"),
-                              Ipv4Mask ("255.255.0.0"), Ipv4Address ("0.0.0.3"));
+  Ipv4AddressGenerator::Init (Ipv4Address ("0.1.0.0"), Ipv4Mask ("255.255.0.0"),
+                              Ipv4Address ("0.0.0.3"));
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.0.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("0.1.0.3"), "102");
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.0.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("0.1.0.4"), "103");
 
-  Ipv4AddressGenerator::Init (Ipv4Address ("0.0.1.0"),
-                              Ipv4Mask ("255.255.255.0"), Ipv4Address ("0.0.0.3"));
+  Ipv4AddressGenerator::Init (Ipv4Address ("0.0.1.0"), Ipv4Mask ("255.255.255.0"),
+                              Ipv4Address ("0.0.0.3"));
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.255.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("0.0.1.3"), "104");
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.255.0"));
@@ -131,7 +132,6 @@ AddressAllocatorTestCase::DoTeardown (void)
   Ipv4AddressGenerator::Reset ();
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup internet-test
@@ -148,7 +148,7 @@ public:
 };
 
 NetworkAndAddressTestCase::NetworkAndAddressTestCase ()
-  : TestCase ("Make sure Network and address allocation play together.")
+    : TestCase ("Make sure Network and address allocation play together.")
 {
 }
 
@@ -177,8 +177,8 @@ NetworkAndAddressTestCase::DoRun (void)
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.0.0.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("4.0.0.5"), "203");
 
-  Ipv4AddressGenerator::Init (Ipv4Address ("0.3.0.0"),
-                              Ipv4Mask ("255.255.0.0"), Ipv4Address ("0.0.0.3"));
+  Ipv4AddressGenerator::Init (Ipv4Address ("0.3.0.0"), Ipv4Mask ("255.255.0.0"),
+                              Ipv4Address ("0.0.0.3"));
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.0.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("0.3.0.3"), "204");
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.0.0"));
@@ -189,8 +189,8 @@ NetworkAndAddressTestCase::DoRun (void)
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.0.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("0.4.0.5"), "207");
 
-  Ipv4AddressGenerator::Init (Ipv4Address ("0.0.3.0"),
-                              Ipv4Mask ("255.255.255.0"), Ipv4Address ("0.0.0.3"));
+  Ipv4AddressGenerator::Init (Ipv4Address ("0.0.3.0"), Ipv4Mask ("255.255.255.0"),
+                              Ipv4Address ("0.0.0.3"));
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.255.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("0.0.3.3"), "208");
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.255.0"));
@@ -212,13 +212,14 @@ class ExampleAddressGeneratorTestCase : public TestCase
 {
 public:
   ExampleAddressGeneratorTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
 };
 
 ExampleAddressGeneratorTestCase::ExampleAddressGeneratorTestCase ()
-  : TestCase ("A quick kindof-semi-almost-real example")
+    : TestCase ("A quick kindof-semi-almost-real example")
 {
 }
 
@@ -236,8 +237,8 @@ ExampleAddressGeneratorTestCase::DoRun (void)
   // First, initialize our /24 network to 192.168.0.0 and begin
   // allocating with ip address 0.0.0.3 out of that prefix.
   //
-  Ipv4AddressGenerator::Init (Ipv4Address ("192.168.0.0"),
-                              Ipv4Mask ("255.255.255.0"), Ipv4Address ("0.0.0.3"));
+  Ipv4AddressGenerator::Init (Ipv4Address ("192.168.0.0"), Ipv4Mask ("255.255.255.0"),
+                              Ipv4Address ("0.0.0.3"));
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.255.0"));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv4Address ("192.168.0.3"), "300");
   address = Ipv4AddressGenerator::NextAddress (Ipv4Mask ("255.255.255.0"));
@@ -250,8 +251,7 @@ ExampleAddressGeneratorTestCase::DoRun (void)
   // prefix.
   //
   Ipv4AddressGenerator::NextNetwork (Ipv4Mask ("255.255.255.0"));
-  Ipv4AddressGenerator::InitAddress (Ipv4Address ("0.0.0.3"),
-                                     Ipv4Mask ("255.255.255.0"));
+  Ipv4AddressGenerator::InitAddress (Ipv4Address ("0.0.0.3"), Ipv4Mask ("255.255.255.0"));
   //
   // The first address we should get is the previous numbers ORed together, which
   // is 192.168.1.3, of course.
@@ -270,13 +270,14 @@ class AddressCollisionTestCase : public TestCase
 {
 public:
   AddressCollisionTestCase ();
+
 private:
   void DoRun (void);
   void DoTeardown (void);
 };
 
 AddressCollisionTestCase::AddressCollisionTestCase ()
-  : TestCase ("Make sure that the address collision logic works.")
+    : TestCase ("Make sure that the address collision logic works.")
 {
 }
 
@@ -331,7 +332,6 @@ AddressCollisionTestCase::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (added, false, "404");
 }
 
-
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -342,11 +342,12 @@ class Ipv4AddressGeneratorTestSuite : public TestSuite
 {
 public:
   Ipv4AddressGeneratorTestSuite ();
+
 private:
 };
 
 Ipv4AddressGeneratorTestSuite::Ipv4AddressGeneratorTestSuite ()
-  : TestSuite ("ipv4-address-generator", UNIT)
+    : TestSuite ("ipv4-address-generator", UNIT)
 {
   AddTestCase (new NetworkNumberAllocatorTestCase (), TestCase::QUICK);
   AddTestCase (new AddressAllocatorTestCase (), TestCase::QUICK);
@@ -355,5 +356,5 @@ Ipv4AddressGeneratorTestSuite::Ipv4AddressGeneratorTestSuite ()
   AddTestCase (new AddressCollisionTestCase (), TestCase::QUICK);
 }
 
-static Ipv4AddressGeneratorTestSuite g_ipv4AddressGeneratorTestSuite; //!< Static variable for test initialization
-
+static Ipv4AddressGeneratorTestSuite
+    g_ipv4AddressGeneratorTestSuite; //!< Static variable for test initialization

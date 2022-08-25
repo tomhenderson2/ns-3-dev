@@ -18,52 +18,52 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 #include "mock-net-device.h"
+
+#include "ns3/boolean.h"
+#include "ns3/channel.h"
+#include "ns3/log.h"
+#include "ns3/mac16-address.h"
+#include "ns3/mac48-address.h"
+#include "ns3/mac64-address.h"
+#include "ns3/mac8-address.h"
 #include "ns3/node.h"
 #include "ns3/packet.h"
-#include "ns3/log.h"
 #include "ns3/pointer.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/boolean.h"
 #include "ns3/simulator.h"
-#include "ns3/channel.h"
-#include "ns3/mac64-address.h"
-#include "ns3/mac48-address.h"
-#include "ns3/mac16-address.h"
-#include "ns3/mac8-address.h"
+#include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MockNetDevice");
 NS_OBJECT_ENSURE_REGISTERED (MockNetDevice);
 
 TypeId
 MockNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::MockNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName("Network")
-    .AddConstructor<MockNetDevice> ()
-    .AddAttribute ("PointToPointMode",
-                   "The device is configured in Point to Point mode",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&MockNetDevice::m_pointToPointMode),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::MockNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("Network")
+            .AddConstructor<MockNetDevice> ()
+            .AddAttribute ("PointToPointMode", "The device is configured in Point to Point mode",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&MockNetDevice::m_pointToPointMode),
+                           MakeBooleanChecker ());
   return tid;
 }
 
 MockNetDevice::MockNetDevice ()
-  : m_node (0),
-    m_mtu (0xffff),
-    m_ifIndex (0),
-    m_linkUp (true)
+    : m_node (0)
+    , m_mtu (0xffff)
+    , m_ifIndex (0)
+    , m_linkUp (true)
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-MockNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol,
-                          Address to, Address from, NetDevice::PacketType packetType)
+MockNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol, Address to, Address from,
+                        NetDevice::PacketType packetType)
 {
   NS_LOG_FUNCTION (this << packet << protocol << to << from);
 
@@ -220,7 +220,8 @@ MockNetDevice::GetMulticast (Ipv4Address multicastGroup) const
   return address;
 }
 
-Address MockNetDevice::GetMulticast (Ipv6Address addr) const
+Address
+MockNetDevice::GetMulticast (Ipv6Address addr) const
 {
   NS_LOG_FUNCTION (this << addr);
   Address address;
@@ -264,7 +265,8 @@ MockNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolN
 }
 
 bool
-MockNetDevice::SendFrom (Ptr<Packet> p, const Address& source, const Address& dest, uint16_t protocolNumber)
+MockNetDevice::SendFrom (Ptr<Packet> p, const Address& source, const Address& dest,
+                         uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (this << p << source << dest << protocolNumber);
   if (p->GetSize () > GetMtu ())
@@ -279,7 +281,6 @@ MockNetDevice::SendFrom (Ptr<Packet> p, const Address& source, const Address& de
 
   return true;
 }
-
 
 Ptr<Node>
 MockNetDevice::GetNode (void) const
@@ -343,6 +344,5 @@ MockNetDevice::SetSendCallback (PromiscReceiveCallback cb)
   NS_LOG_FUNCTION (this << &cb);
   m_sendCallback = cb;
 }
-
 
 } // namespace ns3

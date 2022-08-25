@@ -52,13 +52,14 @@
  */
 
 #include "uan-rc-example.h"
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
+
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/log.h"
-#include "ns3/config.h"
 #include "ns3/callback.h"
+#include "ns3/config.h"
+#include "ns3/core-module.h"
+#include "ns3/log.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/stats-module.h"
 
 #include <fstream>
@@ -68,19 +69,19 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("UanRcExample");
 
 Experiment::Experiment ()
-  : m_simMin (1),
-    m_simMax (1),
-    m_simStep (1),
-    m_numRates (1023),
-    m_totalRate (4096),
-    m_maxRange (3000),
-    m_numNodes (15),
-    m_pktSize (1000),
-    m_doNode (true),
-    m_sifs (Seconds (0.05)),
-    m_simTime (Seconds (5000)),
-    m_gnuplotfile ("uan-rc-example.gpl"),
-    m_bytesTotal (0)
+    : m_simMin (1)
+    , m_simMax (1)
+    , m_simStep (1)
+    , m_numRates (1023)
+    , m_totalRate (4096)
+    , m_maxRange (3000)
+    , m_numNodes (15)
+    , m_pktSize (1000)
+    , m_doNode (true)
+    , m_sifs (Seconds (0.05))
+    , m_simTime (Seconds (5000))
+    , m_gnuplotfile ("uan-rc-example.gpl")
+    , m_bytesTotal (0)
 {
 }
 
@@ -95,49 +96,36 @@ Experiment::ReceivePacket (Ptr<Socket> socket)
 }
 
 UanTxMode
-Experiment::CreateMode (uint32_t kass,
-                        uint32_t fc,
-                        bool upperblock,
-                        std::string name)
+Experiment::CreateMode (uint32_t kass, uint32_t fc, bool upperblock, std::string name)
 {
-
   std::ostringstream buf;
   buf << name << " " << kass;
 
-  uint32_t rate = m_totalRate/(m_numRates+1)* (kass);
-  uint32_t bw = kass * m_totalRate / (m_numRates+1);
+  uint32_t rate = m_totalRate / (m_numRates + 1) * (kass);
+  uint32_t bw = kass * m_totalRate / (m_numRates + 1);
   uint32_t fcmode;
-  if(upperblock)
-    fcmode = (m_totalRate - bw)/2 + fc;
+  if (upperblock)
+    fcmode = (m_totalRate - bw) / 2 + fc;
   else
-    fcmode = (uint32_t)((-((double) m_totalRate ) + (double) bw)/2.0 + (double) fc);
-
+    fcmode = (uint32_t) ((-((double)m_totalRate) + (double)bw) / 2.0 + (double)fc);
 
   uint32_t phyrate = m_totalRate;
 
   UanTxMode mode;
-  mode = UanTxModeFactory::CreateMode (UanTxMode::OTHER,
-                                       rate,
-                                       phyrate,
-                                       fcmode,
-                                       bw,
-                                       2,
-                                       buf.str ());
+  mode = UanTxModeFactory::CreateMode (UanTxMode::OTHER, rate, phyrate, fcmode, bw, 2, buf.str ());
   return mode;
 }
 
-//Creates m_numRates different modes each dividing m_totalRate Hz (assumes 1 bit per hz)
-//centered at frequency fc
+// Creates m_numRates different modes each dividing m_totalRate Hz (assumes 1 bit per hz)
+// centered at frequency fc
 void
 Experiment::CreateDualModes (uint32_t fc)
 {
-
-
-  for (uint32_t i=1; i < m_numRates+1; i++)
+  for (uint32_t i = 1; i < m_numRates + 1; i++)
     {
       m_controlModes.AppendMode (CreateMode (i, fc, false, "control "));
     }
-  for (uint32_t i=m_numRates; i > 0; i--)
+  for (uint32_t i = m_numRates; i > 0; i--)
     {
       m_dataModes.AppendMode (CreateMode (i, fc, true, "data "));
     }
@@ -146,16 +134,15 @@ Experiment::CreateDualModes (uint32_t fc)
 uint32_t
 Experiment::Run (uint32_t param)
 {
-
   UanHelper uan;
 
-  m_bytesTotal=0;
+  m_bytesTotal = 0;
 
   uint32_t nNodes;
   uint32_t a;
-  if(m_doNode)
+  if (m_doNode)
     {
-      a=0;
+      a = 0;
       nNodes = param;
     }
   else
@@ -163,28 +150,23 @@ Experiment::Run (uint32_t param)
       nNodes = m_numNodes;
       a = param;
     }
-  Time pDelay = Seconds ((double) m_maxRange / 1500.0);
+  Time pDelay = Seconds ((double)m_maxRange / 1500.0);
 
-  uan.SetPhy ("ns3::UanPhyDual",
-              "SupportedModesPhy1", UanModesListValue (m_dataModes),
+  uan.SetPhy ("ns3::UanPhyDual", "SupportedModesPhy1", UanModesListValue (m_dataModes),
               "SupportedModesPhy2", UanModesListValue (m_controlModes));
 
-  uan.SetMac ("ns3::UanMacRcGw",
-              "NumberOfRates", UintegerValue (m_numRates),
-              "NumberOfNodes", UintegerValue (nNodes),
-              "MaxReservations", UintegerValue (a),
-              "SIFS", TimeValue (m_sifs),
-              "MaxPropDelay", TimeValue (pDelay),
-              "FrameSize", UintegerValue (m_pktSize));
-  Ptr<UanChannel> chan = CreateObject<UanChannel>();
+  uan.SetMac ("ns3::UanMacRcGw", "NumberOfRates", UintegerValue (m_numRates), "NumberOfNodes",
+              UintegerValue (nNodes), "MaxReservations", UintegerValue (a), "SIFS",
+              TimeValue (m_sifs), "MaxPropDelay", TimeValue (pDelay), "FrameSize",
+              UintegerValue (m_pktSize));
+  Ptr<UanChannel> chan = CreateObject<UanChannel> ();
 
   NodeContainer sink;
   sink.Create (1);
   NetDeviceContainer sinkDev = uan.Install (sink, chan);
 
-  uan.SetMac ("ns3::UanMacRc",
-              "NumberOfRates", UintegerValue (m_numRates),
-              "MaxPropDelay", TimeValue (pDelay));
+  uan.SetMac ("ns3::UanMacRc", "NumberOfRates", UintegerValue (m_numRates), "MaxPropDelay",
+              TimeValue (pDelay));
   NodeContainer nodes;
   nodes.Create (nNodes);
   NetDeviceContainer devices = uan.Install (nodes, chan);
@@ -197,16 +179,15 @@ Experiment::Run (uint32_t param)
   Ptr<UniformRandomVariable> utheta = CreateObject<UniformRandomVariable> ();
   pos->Add (Vector (m_maxRange, m_maxRange, depth));
 
-  for (uint32_t i=0; i<nNodes; i++)
+  for (uint32_t i = 0; i < nNodes; i++)
     {
-      double theta = utheta->GetValue (0, 2.0*M_PI);
-      double r = urv->GetValue (0,m_maxRange);
+      double theta = utheta->GetValue (0, 2.0 * M_PI);
+      double r = urv->GetValue (0, m_maxRange);
 
-      double x = m_maxRange + r*std::cos (theta);
-      double y = m_maxRange + r*std::sin (theta);
+      double x = m_maxRange + r * std::cos (theta);
+      double y = m_maxRange + r * std::sin (theta);
 
       pos->Add (Vector (x, y, depth));
-
     }
 
   mobility.SetPositionAllocator (pos);
@@ -248,25 +229,28 @@ Experiment::Run (uint32_t param)
   return m_bytesTotal;
 }
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   Experiment exp;
   bool quiet = false;
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("TotalRate", "Total channel capacity", exp.m_totalRate);
-  cmd.AddValue ("NumberRates", "Number of divided rates ( (NumberRates+1)%TotalRate should be 0)", exp.m_numRates);
+  cmd.AddValue ("NumberRates", "Number of divided rates ( (NumberRates+1)%TotalRate should be 0)",
+                exp.m_numRates);
   cmd.AddValue ("MaxRange", "Maximum range between gateway and acoustic node", exp.m_maxRange);
-  cmd.AddValue ("SimMin", "Minimum parameter to test (nodes if DoNode=1, \"a\" param otherwise)", exp.m_simMin);
-  cmd.AddValue ("SimMax", "Maximum parameter to test (nodes if DoNode=1, \"a\" param otherwise)", exp.m_simMax);
+  cmd.AddValue ("SimMin", "Minimum parameter to test (nodes if DoNode=1, \"a\" param otherwise)",
+                exp.m_simMin);
+  cmd.AddValue ("SimMax", "Maximum parameter to test (nodes if DoNode=1, \"a\" param otherwise)",
+                exp.m_simMax);
   cmd.AddValue ("SimStep", "Amount to increment param per trial", exp.m_simStep);
   cmd.AddValue ("DataFile", "Filename for GnuPlot", exp.m_gnuplotfile);
   cmd.AddValue ("NumberNodes", "Number of nodes (invalid for doNode=1)", exp.m_numNodes);
   cmd.AddValue ("SIFS", "SIFS time duration", exp.m_sifs);
   cmd.AddValue ("PktSize", "Packet size in bytes", exp.m_pktSize);
   cmd.AddValue ("SimTime", "Simulation time per trial", exp.m_simTime);
-  cmd.AddValue ("DoNode", "1 for do max nodes simulation (invalidates AMin and AMax values)", exp.m_doNode);
+  cmd.AddValue ("DoNode", "1 for do max nodes simulation (invalidates AMin and AMax values)",
+                exp.m_doNode);
   cmd.AddValue ("Quiet", "Run in quiet mode (disable logging)", quiet);
   cmd.Parse (argc, argv);
 
@@ -280,12 +264,12 @@ main (int argc, char *argv[])
   ;
 
   Gnuplot2dDataset ds;
-  for (uint32_t param=exp.m_simMin; param<=exp.m_simMax; param += exp.m_simStep)
+  for (uint32_t param = exp.m_simMin; param <= exp.m_simMax; param += exp.m_simStep)
     {
       uint32_t bytesRx = exp.Run (param);
       NS_LOG_DEBUG ("param=" << param << ":  Received " << bytesRx << " bytes at sink");
 
-      double util = bytesRx*8.0/(exp.m_simTime.GetSeconds ()*exp.m_totalRate);
+      double util = bytesRx * 8.0 / (exp.m_simTime.GetSeconds () * exp.m_totalRate);
 
       ds.Add (param, util);
 
@@ -300,5 +284,4 @@ main (int argc, char *argv[])
       NS_FATAL_ERROR ("Can not open GNU Plot outfile: " << exp.m_gnuplotfile);
     }
   gp.GenerateOutput (of);
-
 }

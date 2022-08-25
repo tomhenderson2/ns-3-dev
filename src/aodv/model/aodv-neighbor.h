@@ -29,19 +29,20 @@
 #ifndef AODVNEIGHBOR_H
 #define AODVNEIGHBOR_H
 
-#include <vector>
+#include "ns3/arp-cache.h"
+#include "ns3/callback.h"
+#include "ns3/ipv4-address.h"
 #include "ns3/simulator.h"
 #include "ns3/timer.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/callback.h"
-#include "ns3/arp-cache.h"
 
-namespace ns3 {
+#include <vector>
 
+namespace ns3
+{
 class WifiMacHeader;
 
-namespace aodv {
-
+namespace aodv
+{
 class RoutingProtocol;
 
 /**
@@ -76,10 +77,10 @@ public:
      * \param t Time expire time
      */
     Neighbor (Ipv4Address ip, Mac48Address mac, Time t)
-      : m_neighborAddress (ip),
-        m_hardwareAddress (mac),
-        m_expireTime (t),
-        close (false)
+        : m_neighborAddress (ip)
+        , m_hardwareAddress (mac)
+        , m_expireTime (t)
+        , close (false)
     {
     }
   };
@@ -106,7 +107,8 @@ public:
   /// Schedule m_ntimer.
   void ScheduleTimer ();
   /// Remove all entries
-  void Clear ()
+  void
+  Clear ()
   {
     m_nb.clear ();
   }
@@ -125,7 +127,8 @@ public:
    * Get callback to ProcessTxError
    * \returns the callback function
    */
-  Callback<void, WifiMacHeader const &> GetTxErrorCallback () const
+  Callback<void, WifiMacHeader const&>
+  GetTxErrorCallback () const
   {
     return m_txErrorCallback;
   }
@@ -134,7 +137,8 @@ public:
    * Set link failure callback
    * \param cb the callback function
    */
-  void SetCallback (Callback<void, Ipv4Address> cb)
+  void
+  SetCallback (Callback<void, Ipv4Address> cb)
   {
     m_handleLinkFailure = cb;
   }
@@ -142,7 +146,8 @@ public:
    * Get link failure callback
    * \returns the link failure callback
    */
-  Callback<void, Ipv4Address> GetCallback () const
+  Callback<void, Ipv4Address>
+  GetCallback () const
   {
     return m_handleLinkFailure;
   }
@@ -151,13 +156,13 @@ private:
   /// link failure callback
   Callback<void, Ipv4Address> m_handleLinkFailure;
   /// TX error callback
-  Callback<void, WifiMacHeader const &> m_txErrorCallback;
+  Callback<void, WifiMacHeader const&> m_txErrorCallback;
   /// Timer for neighbor's list. Schedule Purge().
   Timer m_ntimer;
   /// vector of entries
   std::vector<Neighbor> m_nb;
   /// list of ARP cached to be used for layer 2 notifications processing
-  std::vector<Ptr<ArpCache> > m_arp;
+  std::vector<Ptr<ArpCache>> m_arp;
 
   /**
    * Find MAC address by IP using list of ARP caches
@@ -170,10 +175,10 @@ private:
    * Process layer 2 TX error notification
    * \param hdr header of the packet
    */
-  void ProcessTxError (WifiMacHeader const &hdr);
+  void ProcessTxError (WifiMacHeader const& hdr);
 };
 
-}  // namespace aodv
-}  // namespace ns3
+} // namespace aodv
+} // namespace ns3
 
 #endif /* AODVNEIGHBOR_H */

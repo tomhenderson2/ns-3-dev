@@ -18,28 +18,30 @@
  * Author: David Gross <gdavid.devel@gmail.com>
  */
 
-#include <sstream>
-#include "ns3/node.h"
-#include "ns3/ptr.h"
-#include "ns3/object-vector.h"
 #include "ipv6-option-demux.h"
+
 #include "ipv6-option.h"
+#include "ns3/node.h"
+#include "ns3/object-vector.h"
+#include "ns3/ptr.h"
+
+#include <sstream>
 
 namespace ns3
 {
-
 NS_OBJECT_ENSURE_REGISTERED (Ipv6OptionDemux);
 
-TypeId Ipv6OptionDemux::GetTypeId ()
+TypeId
+Ipv6OptionDemux::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::Ipv6OptionDemux")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("Options", "The set of IPv6 options registered with this demux.",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&Ipv6OptionDemux::m_options),
-                   MakeObjectVectorChecker<Ipv6Option> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Ipv6OptionDemux")
+            .SetParent<Object> ()
+            .SetGroupName ("Internet")
+            .AddAttribute ("Options", "The set of IPv6 options registered with this demux.",
+                           ObjectVectorValue (),
+                           MakeObjectVectorAccessor (&Ipv6OptionDemux::m_options),
+                           MakeObjectVectorChecker<Ipv6Option> ());
   return tid;
 }
 
@@ -51,7 +53,8 @@ Ipv6OptionDemux::~Ipv6OptionDemux ()
 {
 }
 
-void Ipv6OptionDemux::DoDispose ()
+void
+Ipv6OptionDemux::DoDispose ()
 {
   for (Ipv6OptionList_t::iterator it = m_options.begin (); it != m_options.end (); it++)
     {
@@ -63,17 +66,20 @@ void Ipv6OptionDemux::DoDispose ()
   Object::DoDispose ();
 }
 
-void Ipv6OptionDemux::SetNode (Ptr<Node> node)
+void
+Ipv6OptionDemux::SetNode (Ptr<Node> node)
 {
   m_node = node;
 }
 
-void Ipv6OptionDemux::Insert (Ptr<Ipv6Option> option)
+void
+Ipv6OptionDemux::Insert (Ptr<Ipv6Option> option)
 {
   m_options.push_back (option);
 }
 
-Ptr<Ipv6Option> Ipv6OptionDemux::GetOption (int optionNumber)
+Ptr<Ipv6Option>
+Ipv6OptionDemux::GetOption (int optionNumber)
 {
   for (Ipv6OptionList_t::iterator i = m_options.begin (); i != m_options.end (); ++i)
     {
@@ -85,10 +91,10 @@ Ptr<Ipv6Option> Ipv6OptionDemux::GetOption (int optionNumber)
   return 0;
 }
 
-void Ipv6OptionDemux::Remove (Ptr<Ipv6Option> option)
+void
+Ipv6OptionDemux::Remove (Ptr<Ipv6Option> option)
 {
   m_options.remove (option);
 }
 
 } /* namespace ns3 */
-

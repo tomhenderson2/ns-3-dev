@@ -22,19 +22,16 @@
 #ifndef THREE_GPP_HTTP_CLIENT_H
 #define THREE_GPP_HTTP_CLIENT_H
 
-#include <ns3/application.h>
 #include <ns3/address.h>
-#include <ns3/traced-callback.h>
+#include <ns3/application.h>
 #include <ns3/three-gpp-http-header.h>
+#include <ns3/traced-callback.h>
 
-
-namespace ns3 {
-
-
+namespace ns3
+{
 class Socket;
 class Packet;
 class ThreeGppHttpVariables;
-
 
 /**
  * \ingroup applications
@@ -173,7 +170,7 @@ public:
    * \param httpClient Pointer to this instance of ThreeGppHttpClient,
    *                               which is where the trace originated.
    */
-  typedef void (*TracedCallback)(Ptr<const ThreeGppHttpClient> httpClient);
+  typedef void (*TracedCallback) (Ptr<const ThreeGppHttpClient> httpClient);
 
 protected:
   // Inherited from Object base class.
@@ -268,7 +265,7 @@ private:
    * \param packet The received packet.
    * \param from Address of the sender.
    */
-  void ReceiveMainObject (Ptr<Packet> packet, const Address &from);
+  void ReceiveMainObject (Ptr<Packet> packet, const Address& from);
   /**
    * Receive a packet of embedded object from the destination web server. Fires
    * the `RxEmbeddedObjectPacket` trace source.
@@ -291,7 +288,7 @@ private:
    * \param packet The received packet.
    * \param from Address of the sender.
    */
-  void ReceiveEmbeddedObject (Ptr<Packet> packet, const Address &from);
+  void ReceiveEmbeddedObject (Ptr<Packet> packet, const Address& from);
   /**
    * Simulate a consumption of the received packet by subtracting the packet
    * size from the internal counter at #m_objectBytesToBeReceived. Also updates
@@ -347,57 +344,57 @@ private:
   void SwitchToState (State_t state);
 
   /// The current state of the client application. Begins with NOT_STARTED.
-  State_t      m_state;
+  State_t m_state;
   /// The socket for sending and receiving packets to/from the web server.
-  Ptr<Socket>  m_socket;
+  Ptr<Socket> m_socket;
   /// According to the content length specified by the ThreeGppHttpHeader.
-  uint32_t     m_objectBytesToBeReceived;
+  uint32_t m_objectBytesToBeReceived;
   /// The packet constructed of one or more parts with ThreeGppHttpHeader.
-  Ptr<Packet>  m_constructedPacket;
+  Ptr<Packet> m_constructedPacket;
   /// The client time stamp of the ThreeGppHttpHeader from the last received packet.
-  Time         m_objectClientTs;
+  Time m_objectClientTs;
   /// The server time stamp of the ThreeGppHttpHeader from the last received packet.
-  Time         m_objectServerTs;
+  Time m_objectServerTs;
   /// Determined after parsing the main object.
-  uint32_t     m_embeddedObjectsToBeRequested;
+  uint32_t m_embeddedObjectsToBeRequested;
 
   // ATTRIBUTES
 
   /// The `Variables` attribute.
-  Ptr<ThreeGppHttpVariables>    m_httpVariables;
+  Ptr<ThreeGppHttpVariables> m_httpVariables;
   /// The `RemoteServerAddress` attribute. The address of the web server.
-  Address                               m_remoteServerAddress;
+  Address m_remoteServerAddress;
   /// The `RemoteServerPort` attribute.
-  uint16_t                              m_remoteServerPort;
+  uint16_t m_remoteServerPort;
 
   // TRACE SOURCES
 
   /// The `ConnectionEstablished` trace source.
-  ns3::TracedCallback<Ptr<const ThreeGppHttpClient> > m_connectionEstablishedTrace;
+  ns3::TracedCallback<Ptr<const ThreeGppHttpClient>> m_connectionEstablishedTrace;
   /// The `ConnectionClosed` trace source.
-  ns3::TracedCallback<Ptr<const ThreeGppHttpClient> > m_connectionClosedTrace;
+  ns3::TracedCallback<Ptr<const ThreeGppHttpClient>> m_connectionClosedTrace;
   /// The `Tx` trace source.
-  ns3::TracedCallback<Ptr<const Packet> >   m_txTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_txTrace;
   /// The `TxMainObjectRequest` trace source.
-  ns3::TracedCallback<Ptr<const Packet> >     m_txMainObjectRequestTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_txMainObjectRequestTrace;
   /// The `TxEmbeddedObjectRequest` trace source.
-  ns3::TracedCallback<Ptr<const Packet> >     m_txEmbeddedObjectRequestTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_txEmbeddedObjectRequestTrace;
   /// The `TxMainObjectPacket` trace source.
-  ns3::TracedCallback<Ptr<const Packet> >     m_rxMainObjectPacketTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_rxMainObjectPacketTrace;
   /// The `TxMainObject` trace source.
-  ns3::TracedCallback<Ptr<const ThreeGppHttpClient>, Ptr<const Packet>  > m_rxMainObjectTrace;
+  ns3::TracedCallback<Ptr<const ThreeGppHttpClient>, Ptr<const Packet>> m_rxMainObjectTrace;
   /// The `TxEmbeddedObjectPacket` trace source.
-  ns3::TracedCallback<Ptr<const Packet> >     m_rxEmbeddedObjectPacketTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_rxEmbeddedObjectPacketTrace;
   /// The `TxEmbeddedObject` trace source.
-  ns3::TracedCallback<Ptr<const ThreeGppHttpClient>, Ptr<const Packet> > m_rxEmbeddedObjectTrace;
+  ns3::TracedCallback<Ptr<const ThreeGppHttpClient>, Ptr<const Packet>> m_rxEmbeddedObjectTrace;
   /// The `Rx` trace source.
-  ns3::TracedCallback<Ptr<const Packet>, const Address &> m_rxTrace;
+  ns3::TracedCallback<Ptr<const Packet>, const Address&> m_rxTrace;
   /// The `RxDelay` trace source.
-  ns3::TracedCallback<const Time &, const Address &>  m_rxDelayTrace;
+  ns3::TracedCallback<const Time&, const Address&> m_rxDelayTrace;
   /// The `RxRtt` trace source.
-  ns3::TracedCallback<const Time &, const Address &>  m_rxRttTrace;
+  ns3::TracedCallback<const Time&, const Address&> m_rxRttTrace;
   /// The `StateTransition` trace source.
-  ns3::TracedCallback<const std::string &, const std::string &> m_stateTransitionTrace;
+  ns3::TracedCallback<const std::string&, const std::string&> m_stateTransitionTrace;
 
   // EVENTS
 
@@ -419,8 +416,6 @@ private:
 
 }; // end of `class ThreeGppHttpClient`
 
-
-}  // end of `namespace ns3`
-
+} // namespace ns3
 
 #endif /* THREE_GPP_HTTP_CLIENT_H */

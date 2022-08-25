@@ -21,13 +21,15 @@
 #ifndef WIFI_PREQ_INFORMATION_ELEMENT_H
 #define WIFI_PREQ_INFORMATION_ELEMENT_H
 
-#include <vector>
-
 #include "ns3/mac48-address.h"
 #include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
-namespace dot11s {
+#include <vector>
+
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  * \brief Describes an address unit in PREQ information element
@@ -79,6 +81,7 @@ public:
    * \returns the destination sequence number
    */
   uint32_t GetDestSeqNumber () const;
+
 private:
   bool m_do; ///< DO
   bool m_rf; ///< RF
@@ -93,7 +96,7 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const DestinationAddressUnit & a, const DestinationAddressUnit & b);
+  friend bool operator== (const DestinationAddressUnit& a, const DestinationAddressUnit& b);
 };
 /**
  * \ingroup dot11s
@@ -113,12 +116,8 @@ public:
    * \param dest_address
    * \param dest_seq_number
    */
-  void AddDestinationAddressElement (
-    bool doFlag,
-    bool rfFlag,
-    Mac48Address dest_address,
-    uint32_t dest_seq_number
-    );
+  void AddDestinationAddressElement (bool doFlag, bool rfFlag, Mac48Address dest_address,
+                                     uint32_t dest_seq_number);
   /**
    * Delete a destination address unit by destination
    * \param dest_address the destination address
@@ -130,7 +129,7 @@ public:
    * Get all destinations, which are stored in PREQ:
    * \returns the list of destination addresses
    */
-  std::vector<Ptr<DestinationAddressUnit> > GetDestinationList ();
+  std::vector<Ptr<DestinationAddressUnit>> GetDestinationList ();
   /// Set flag indicating that PREQ is unicast
   void SetUnicastPreq ();
   /**
@@ -186,22 +185,22 @@ public:
    * Is unicast PREQ function
    * \returns true if unicast PREQ
    */
-  bool  IsUnicastPreq () const;
+  bool IsUnicastPreq () const;
   /**
    * Check whether Proactive PREP subfield to off
    * \returns true if need not Proactive PREP subfield is off
    */
-  bool  IsNeedNotPrep () const;
+  bool IsNeedNotPrep () const;
   /**
    * Get hop count value
    * \returns the hop count
    */
-  uint8_t  GetHopCount () const;
+  uint8_t GetHopCount () const;
   /**
    * Get TTL value
    * \returns the TTL
    */
-  uint8_t  GetTtl () const;
+  uint8_t GetTtl () const;
   /**
    * Get path discovery id field
    * \returns the path discovery ID
@@ -231,15 +230,15 @@ public:
    * Get destination count
    * \returns the destination count
    */
-  uint8_t  GetDestCount () const;
+  uint8_t GetDestCount () const;
 
   /// Handle TTL
-  void  DecrementTtl ();
+  void DecrementTtl ();
   /**
    * Handle Metric:
    * \param metric the mteric to increment
    */
-  void  IncrementMetric (uint32_t metric);
+  void IncrementMetric (uint32_t metric);
   /**
    * \brief Checks that preq's originator address equals to originator, and
    * this preq is not proactive
@@ -275,8 +274,8 @@ private:
   uint32_t m_originatorSeqNumber; ///< originator sequence number
   uint32_t m_lifetime; ///< lifetime
   uint32_t m_metric; ///< metric
-  uint8_t  m_destCount; ///< destination count
-  std::vector<Ptr<DestinationAddressUnit> >  m_destinations; ///< the destinations
+  uint8_t m_destCount; ///< destination count
+  std::vector<Ptr<DestinationAddressUnit>> m_destinations; ///< the destinations
 
   /**
    * equality operator
@@ -285,14 +284,13 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IePreq & a, const IePreq & b);
+  friend bool operator== (const IePreq& a, const IePreq& b);
 };
 
-bool operator== (const DestinationAddressUnit & a, const DestinationAddressUnit & b);
-bool operator== (const IePreq & a, const IePreq & b);
-std::ostream &operator << (std::ostream &os, const IePreq &preq);
+bool operator== (const DestinationAddressUnit& a, const DestinationAddressUnit& b);
+bool operator== (const IePreq& a, const IePreq& b);
+std::ostream& operator<< (std::ostream& os, const IePreq& preq);
 
 } // namespace dot11s
 } // namespace ns3
 #endif
-

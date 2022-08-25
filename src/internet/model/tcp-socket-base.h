@@ -21,20 +21,21 @@
 #ifndef TCP_SOCKET_BASE_H
 #define TCP_SOCKET_BASE_H
 
-#include <stdint.h>
-#include <queue>
-#include "ns3/traced-value.h"
-#include "ns3/tcp-socket.h"
+#include "ns3/data-rate.h"
 #include "ns3/ipv4-header.h"
 #include "ns3/ipv6-header.h"
-#include "ns3/timer.h"
-#include "ns3/sequence-number.h"
-#include "ns3/data-rate.h"
 #include "ns3/node.h"
+#include "ns3/sequence-number.h"
 #include "ns3/tcp-socket-state.h"
+#include "ns3/tcp-socket.h"
+#include "ns3/timer.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
+#include <queue>
+#include <stdint.h>
 
+namespace ns3
+{
 class Ipv4EndPoint;
 class Ipv6EndPoint;
 class Node;
@@ -72,10 +73,10 @@ public:
    */
   RttHistory (const RttHistory& h); // Copy constructor
 public:
-  SequenceNumber32  seq;  //!< First sequence number in packet sent
-  uint32_t        count;  //!< Number of bytes sent
-  Time            time;   //!< Time this one was sent
-  bool            retx;   //!< True if this has been retransmitted
+  SequenceNumber32 seq; //!< First sequence number in packet sent
+  uint32_t count; //!< Number of bytes sent
+  Time time; //!< Time this one was sent
+  bool retx; //!< True if this has been retransmitted
 };
 
 /**
@@ -315,12 +316,16 @@ public:
    * \brief Get the retransmission threshold (dup ack threshold for a fast retransmit)
    * \return the threshold
    */
-  uint32_t GetRetxThresh (void) const { return m_retxThresh; }
+  uint32_t
+  GetRetxThresh (void) const
+  {
+    return m_retxThresh;
+  }
 
   /**
    * \brief Callback pointer for pacing rate trace chaining
    */
-  TracedCallback<DataRate, DataRate>  m_pacingRateTrace;
+  TracedCallback<DataRate, DataRate> m_pacingRateTrace;
 
   /**
    * \brief Callback pointer for cWnd trace chaining
@@ -342,7 +347,7 @@ public:
    */
   TracedCallback<TcpSocketState::TcpCongState_t, TcpSocketState::TcpCongState_t> m_congStateTrace;
 
-   /**
+  /**
    * \brief Callback pointer for ECN state trace chaining
    */
   TracedCallback<TcpSocketState::EcnState_t, TcpSocketState::EcnState_t> m_ecnStateTrace;
@@ -350,7 +355,7 @@ public:
   /**
    * \brief Callback pointer for high tx mark chaining
    */
-  TracedCallback <SequenceNumber32, SequenceNumber32> m_highTxMarkTrace;
+  TracedCallback<SequenceNumber32, SequenceNumber32> m_highTxMarkTrace;
 
   /**
    * \brief Callback pointer for next tx sequence chaining
@@ -403,13 +408,12 @@ public:
   void UpdateCongState (TcpSocketState::TcpCongState_t oldValue,
                         TcpSocketState::TcpCongState_t newValue);
 
-   /**
+  /**
    * \brief Callback function to hook to EcnState state
    * \param oldValue old ecn state value
    * \param newValue new ecn state value
    */
-  void UpdateEcnState (TcpSocketState::EcnState_t oldValue,
-                        TcpSocketState::EcnState_t newValue);
+  void UpdateEcnState (TcpSocketState::EcnState_t oldValue, TcpSocketState::EcnState_t newValue);
 
   /**
    * \brief Callback function to hook to TcpSocketState high tx mark
@@ -459,10 +463,11 @@ public:
    * \param tos the TOS byte to modify
    * \return TOS with ECT(0) codepoint set
    */
-  inline uint8_t MarkEcnEct0 (uint8_t tos) const
-    {
-      return ((tos & 0xfc) | 0x02);
-    }
+  inline uint8_t
+  MarkEcnEct0 (uint8_t tos) const
+  {
+    return ((tos & 0xfc) | 0x02);
+  }
 
   /**
    * \brief Mark ECT(1) codepoint
@@ -470,10 +475,11 @@ public:
    * \param tos the TOS byte to modify
    * \return TOS with ECT(1) codepoint set
    */
-  inline uint8_t MarkEcnEct1 (uint8_t tos) const
-    {
-      return ((tos & 0xfc) | 0x01);
-    }
+  inline uint8_t
+  MarkEcnEct1 (uint8_t tos) const
+  {
+    return ((tos & 0xfc) | 0x01);
+  }
 
   /**
    * \brief Mark CE codepoint
@@ -481,10 +487,11 @@ public:
    * \param tos the TOS byte to modify
    * \return TOS with CE codepoint set
    */
-  inline uint8_t MarkEcnCe (uint8_t tos) const
-    {
-      return ((tos & 0xfc) | 0x03);
-    }
+  inline uint8_t
+  MarkEcnCe (uint8_t tos) const
+  {
+    return ((tos & 0xfc) | 0x03);
+  }
 
   /**
    * \brief Clears ECN bits from TOS
@@ -492,10 +499,11 @@ public:
    * \param tos the TOS byte to modify
    * \return TOS without ECN bits
    */
-  inline uint8_t ClearEcnBits (uint8_t tos) const
-    {
-      return tos & 0xfc;
-    }
+  inline uint8_t
+  ClearEcnBits (uint8_t tos) const
+  {
+    return tos & 0xfc;
+  }
 
   /**
    * \brief Checks if TOS has no ECN codepoints
@@ -503,10 +511,11 @@ public:
    * \param tos the TOS byte to check
    * \return true if TOS does not have any ECN codepoints set; otherwise false
    */
-  inline bool CheckNoEcn (uint8_t tos) const
-    {
-      return ((tos & 0x03) == 0x00);
-    }
+  inline bool
+  CheckNoEcn (uint8_t tos) const
+  {
+    return ((tos & 0x03) == 0x00);
+  }
 
   /**
    * \brief Checks for ECT(0) codepoint
@@ -514,10 +523,11 @@ public:
    * \param tos the TOS byte to check
    * \return true if TOS has ECT(0) codepoint set; otherwise false
    */
-  inline bool CheckEcnEct0 (uint8_t tos) const
-    {
-      return ((tos & 0x03) == 0x02);
-    }
+  inline bool
+  CheckEcnEct0 (uint8_t tos) const
+  {
+    return ((tos & 0x03) == 0x02);
+  }
 
   /**
    * \brief Checks for ECT(1) codepoint
@@ -525,10 +535,11 @@ public:
    * \param tos the TOS byte to check
    * \return true if TOS has ECT(1) codepoint set; otherwise false
    */
-  inline bool CheckEcnEct1 (uint8_t tos) const
-    {
-      return ((tos & 0x03) == 0x01);
-    }
+  inline bool
+  CheckEcnEct1 (uint8_t tos) const
+  {
+    return ((tos & 0x03) == 0x01);
+  }
 
   /**
    * \brief Checks for CE codepoint
@@ -536,10 +547,11 @@ public:
    * \param tos the TOS byte to check
    * \return true if TOS has CE codepoint set; otherwise false
    */
-  inline bool CheckEcnCe (uint8_t tos) const
-    {
-      return ((tos & 0x03) == 0x03);
-    }
+  inline bool
+  CheckEcnCe (uint8_t tos) const
+  {
+    return ((tos & 0x03) == 0x03);
+  }
 
   /**
    * \brief mark ECN code point
@@ -548,10 +560,11 @@ public:
    * \param codePoint the codepoint to use
    * \return TOS with specified ECN code point
    */
-  inline uint8_t MarkEcnCodePoint (const uint8_t tos, const TcpSocketState::EcnCodePoint_t codePoint) const
-    {
-      return ((tos & 0xfc) | codePoint);
-    }
+  inline uint8_t
+  MarkEcnCodePoint (const uint8_t tos, const TcpSocketState::EcnCodePoint_t codePoint) const
+  {
+    return ((tos & 0xfc) | codePoint);
+  }
 
   /**
    * \brief Set ECN mode of use on the socket
@@ -573,25 +586,32 @@ public:
   void SetPaceInitialWindow (bool paceWindow);
 
   // Necessary implementations of null functions from ns3::Socket
-  virtual enum SocketErrno GetErrno (void) const;    // returns m_errno
+  virtual enum SocketErrno GetErrno (void) const; // returns m_errno
   virtual enum SocketType GetSocketType (void) const; // returns socket type
-  virtual Ptr<Node> GetNode (void) const;            // returns m_node
-  virtual int Bind (void);    // Bind a socket by setting up endpoint in TcpL4Protocol
-  virtual int Bind6 (void);    // Bind a socket by setting up endpoint in TcpL4Protocol
-  virtual int Bind (const Address &address);         // ... endpoint of specific addr or port
-  virtual int Connect (const Address &address);      // Setup endpoint and call ProcessAction() to connect
-  virtual int Listen (void);  // Verify the socket is in a correct state and call ProcessAction() to listen
-  virtual int Close (void);   // Close by app: Kill socket upon tx buffer emptied
-  virtual int ShutdownSend (void);    // Assert the m_shutdownSend flag to prevent send to network
-  virtual int ShutdownRecv (void);    // Assert the m_shutdownRecv flag to prevent forward to app
-  virtual int Send (Ptr<Packet> p, uint32_t flags);  // Call by app to send data to network
-  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address &toAddress); // Same as Send(), toAddress is insignificant
-  virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags); // Return a packet to be forwarded to app
-  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address &fromAddress); // ... and write the remote address at fromAddress
+  virtual Ptr<Node> GetNode (void) const; // returns m_node
+  virtual int Bind (void); // Bind a socket by setting up endpoint in TcpL4Protocol
+  virtual int Bind6 (void); // Bind a socket by setting up endpoint in TcpL4Protocol
+  virtual int Bind (const Address& address); // ... endpoint of specific addr or port
+  virtual int
+  Connect (const Address& address); // Setup endpoint and call ProcessAction() to connect
+  virtual int
+  Listen (void); // Verify the socket is in a correct state and call ProcessAction() to listen
+  virtual int Close (void); // Close by app: Kill socket upon tx buffer emptied
+  virtual int ShutdownSend (void); // Assert the m_shutdownSend flag to prevent send to network
+  virtual int ShutdownRecv (void); // Assert the m_shutdownRecv flag to prevent forward to app
+  virtual int Send (Ptr<Packet> p, uint32_t flags); // Call by app to send data to network
+  virtual int SendTo (Ptr<Packet> p, uint32_t flags,
+                      const Address& toAddress); // Same as Send(), toAddress is insignificant
+  virtual Ptr<Packet> Recv (uint32_t maxSize,
+                            uint32_t flags); // Return a packet to be forwarded to app
+  virtual Ptr<Packet>
+  RecvFrom (uint32_t maxSize, uint32_t flags,
+            Address& fromAddress); // ... and write the remote address at fromAddress
   virtual uint32_t GetTxAvailable (void) const; // Available Tx buffer size
-  virtual uint32_t GetRxAvailable (void) const; // Available-to-read data size, i.e. value of m_rxAvailable
-  virtual int GetSockName (Address &address) const; // Return local addr:port in address
-  virtual int GetPeerName (Address &address) const;
+  virtual uint32_t
+  GetRxAvailable (void) const; // Available-to-read data size, i.e. value of m_rxAvailable
+  virtual int GetSockName (Address& address) const; // Return local addr:port in address
+  virtual int GetPeerName (Address& address) const;
   virtual void BindToNetDevice (Ptr<NetDevice> netdevice); // NetDevice with my m_endPoint
 
   /**
@@ -601,41 +621,39 @@ public:
    * \param [in] header The TcpHeader
    * \param [in] socket This socket
    */
-  typedef void (* TcpTxRxTracedCallback)(const Ptr<const Packet> packet, const TcpHeader& header,
+  typedef void (*TcpTxRxTracedCallback) (const Ptr<const Packet> packet, const TcpHeader& header,
                                          const Ptr<const TcpSocketBase> socket);
 
 protected:
   // Implementing ns3::TcpSocket -- Attribute get/set
   // inherited, no need to doc
 
-  virtual void     SetSndBufSize (uint32_t size);
+  virtual void SetSndBufSize (uint32_t size);
   virtual uint32_t GetSndBufSize (void) const;
-  virtual void     SetRcvBufSize (uint32_t size);
+  virtual void SetRcvBufSize (uint32_t size);
   virtual uint32_t GetRcvBufSize (void) const;
-  virtual void     SetSegSize (uint32_t size);
+  virtual void SetSegSize (uint32_t size);
   virtual uint32_t GetSegSize (void) const;
-  virtual void     SetInitialSSThresh (uint32_t threshold);
+  virtual void SetInitialSSThresh (uint32_t threshold);
   virtual uint32_t GetInitialSSThresh (void) const;
-  virtual void     SetInitialCwnd (uint32_t cwnd);
+  virtual void SetInitialCwnd (uint32_t cwnd);
   virtual uint32_t GetInitialCwnd (void) const;
-  virtual void     SetConnTimeout (Time timeout);
-  virtual Time     GetConnTimeout (void) const;
-  virtual void     SetSynRetries (uint32_t count);
+  virtual void SetConnTimeout (Time timeout);
+  virtual Time GetConnTimeout (void) const;
+  virtual void SetSynRetries (uint32_t count);
   virtual uint32_t GetSynRetries (void) const;
-  virtual void     SetDataRetries (uint32_t retries);
+  virtual void SetDataRetries (uint32_t retries);
   virtual uint32_t GetDataRetries (void) const;
-  virtual void     SetDelAckTimeout (Time timeout);
-  virtual Time     GetDelAckTimeout (void) const;
-  virtual void     SetDelAckMaxCount (uint32_t count);
+  virtual void SetDelAckTimeout (Time timeout);
+  virtual Time GetDelAckTimeout (void) const;
+  virtual void SetDelAckMaxCount (uint32_t count);
   virtual uint32_t GetDelAckMaxCount (void) const;
-  virtual void     SetTcpNoDelay (bool noDelay);
-  virtual bool     GetTcpNoDelay (void) const;
-  virtual void     SetPersistTimeout (Time timeout);
-  virtual Time     GetPersistTimeout (void) const;
-  virtual bool     SetAllowBroadcast (bool allowBroadcast);
-  virtual bool     GetAllowBroadcast (void) const;
-
-
+  virtual void SetTcpNoDelay (bool noDelay);
+  virtual bool GetTcpNoDelay (void) const;
+  virtual void SetPersistTimeout (Time timeout);
+  virtual Time GetPersistTimeout (void) const;
+  virtual bool SetAllowBroadcast (bool allowBroadcast);
+  virtual bool GetAllowBroadcast (void) const;
 
   // Helper functions: Connection set up
 
@@ -659,14 +677,16 @@ protected:
   void ConnectionSucceeded (void);
 
   /**
-   * \brief Configure the endpoint to a local address. Called by Connect() if Bind() didn't specify one.
+   * \brief Configure the endpoint to a local address. Called by Connect() if Bind() didn't specify
+   * one.
    *
    * \returns 0 on success
    */
   int SetupEndpoint (void);
 
   /**
-   * \brief Configure the endpoint v6 to a local address. Called by Connect() if Bind() didn't specify one.
+   * \brief Configure the endpoint v6 to a local address. Called by Connect() if Bind() didn't
+   * specify one.
    *
    * \returns 0 on success
    */
@@ -684,10 +704,8 @@ protected:
    * \param fromAddress the address of the remote host
    * \param toAddress the address the connection is directed to
    */
-  virtual void CompleteFork (Ptr<Packet> p, const TcpHeader& tcpHeader,
-                             const Address& fromAddress, const Address& toAddress);
-
-
+  virtual void CompleteFork (Ptr<Packet> p, const TcpHeader& tcpHeader, const Address& fromAddress,
+                             const Address& toAddress);
 
   // Helper functions: Transfer operation
 
@@ -710,7 +728,8 @@ protected:
    * \param port the remote port
    * \param incomingInterface the incoming interface
    */
-  void ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port, Ptr<Ipv4Interface> incomingInterface);
+  void ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
+                  Ptr<Ipv4Interface> incomingInterface);
 
   /**
    * \brief Called by the L3 protocol when it received a packet to pass on to TCP.
@@ -720,7 +739,8 @@ protected:
    * \param port the remote port
    * \param incomingInterface the incoming interface
    */
-  void ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port, Ptr<Ipv6Interface> incomingInterface);
+  void ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port,
+                   Ptr<Ipv6Interface> incomingInterface);
 
   /**
    * \brief Called by TcpSocketBase::ForwardUp{,6}().
@@ -734,8 +754,8 @@ protected:
    * \param fromAddress the address of the sender of packet
    * \param toAddress the address of the receiver of packet (hopefully, us)
    */
-  virtual void DoForwardUp (Ptr<Packet> packet, const Address &fromAddress,
-                            const Address &toAddress);
+  virtual void DoForwardUp (Ptr<Packet> packet, const Address& fromAddress,
+                            const Address& toAddress);
 
   /**
    * \brief Called by the L3 protocol when it received an ICMP packet to pass on to TCP.
@@ -746,7 +766,8 @@ protected:
    * \param icmpCode the ICMP Code
    * \param icmpInfo the ICMP Info
    */
-  void ForwardIcmp (Ipv4Address icmpSource, uint8_t icmpTtl, uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo);
+  void ForwardIcmp (Ipv4Address icmpSource, uint8_t icmpTtl, uint8_t icmpType, uint8_t icmpCode,
+                    uint32_t icmpInfo);
 
   /**
    * \brief Called by the L3 protocol when it received an ICMPv6 packet to pass on to TCP.
@@ -757,7 +778,8 @@ protected:
    * \param icmpCode the ICMP Code
    * \param icmpInfo the ICMP Info
    */
-  void ForwardIcmp6 (Ipv6Address icmpSource, uint8_t icmpTtl, uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo);
+  void ForwardIcmp6 (Ipv6Address icmpSource, uint8_t icmpTtl, uint8_t icmpType, uint8_t icmpCode,
+                     uint32_t icmpInfo);
 
   /**
    * \brief Send as much pending data as possible according to the Tx window.
@@ -800,7 +822,6 @@ protected:
    * \returns true if it is in range
    */
   bool OutOfRange (SequenceNumber32 head, SequenceNumber32 tail) const;
-
 
   // Helper functions: Connection close
 
@@ -870,7 +891,8 @@ protected:
    * \param packet the packet
    * \param tcpHeader the packet's TCP header
    */
-  void ProcessEstablished (Ptr<Packet> packet, const TcpHeader& tcpHeader); // Received a packet upon ESTABLISHED state
+  void ProcessEstablished (Ptr<Packet> packet,
+                           const TcpHeader& tcpHeader); // Received a packet upon ESTABLISHED state
 
   /**
    * \brief Received a packet upon LISTEN state.
@@ -880,8 +902,8 @@ protected:
    * \param fromAddress the source address
    * \param toAddress the destination address
    */
-  void ProcessListen (Ptr<Packet> packet, const TcpHeader& tcpHeader,
-                      const Address& fromAddress, const Address& toAddress);
+  void ProcessListen (Ptr<Packet> packet, const TcpHeader& tcpHeader, const Address& fromAddress,
+                      const Address& toAddress);
 
   /**
    * \brief Received a packet upon SYN_SENT
@@ -899,8 +921,8 @@ protected:
    * \param fromAddress the source address
    * \param toAddress the destination address
    */
-  void ProcessSynRcvd (Ptr<Packet> packet, const TcpHeader& tcpHeader,
-                       const Address& fromAddress, const Address& toAddress);
+  void ProcessSynRcvd (Ptr<Packet> packet, const TcpHeader& tcpHeader, const Address& fromAddress,
+                       const Address& toAddress);
 
   /**
    * \brief Received a packet upon CLOSE_WAIT, FIN_WAIT_1, FIN_WAIT_2
@@ -980,7 +1002,6 @@ protected:
    */
   void UpdateWindowSize (const TcpHeader& header);
 
-
   // Manage data tx/rx
 
   /**
@@ -1004,8 +1025,8 @@ protected:
    * updated with SACK information
    * \param currentDelivered The number of bytes (S)ACKed
    */
-  virtual void ProcessAck (const SequenceNumber32 &ackNumber, bool scoreboardUpdated,
-                           uint32_t currentDelivered, const SequenceNumber32 &oldHeadSequence);
+  virtual void ProcessAck (const SequenceNumber32& ackNumber, bool scoreboardUpdated,
+                           uint32_t currentDelivered, const SequenceNumber32& oldHeadSequence);
 
   /**
    * \brief Recv of a data, put into buffer, call L7 to get it if necessary
@@ -1028,8 +1049,7 @@ protected:
    * \param isRetransmission Whether or not the segment is a retransmission
    */
 
-  virtual void UpdateRttHistory (const SequenceNumber32 &seq, uint32_t sz,
-                                 bool isRetransmission);
+  virtual void UpdateRttHistory (const SequenceNumber32& seq, uint32_t sz, bool isRetransmission);
 
   /**
    * \brief Update buffers w.r.t. ACK
@@ -1102,7 +1122,7 @@ protected:
    * \param tcpHeader Header of the segment
    * \param [out] bytesSacked Number of bytes SACKed, or 0
    */
-  void ReadOptions (const TcpHeader &tcpHeader, uint32_t *bytesSacked);
+  void ReadOptions (const TcpHeader& tcpHeader, uint32_t* bytesSacked);
 
   /**
    * \brief Return true if the specified option is enabled
@@ -1156,14 +1176,14 @@ protected:
    * \param option SACK option from the header
    * \returns the number of bytes sacked by this option
    */
-  uint32_t ProcessOptionSack(const Ptr<const TcpOption> option);
+  uint32_t ProcessOptionSack (const Ptr<const TcpOption> option);
 
   /**
    * \brief Add the SACK PERMITTED option to the header
    *
    * \param header TcpHeader where the method should add the option
    */
-  void AddOptionSackPermitted (TcpHeader &header);
+  void AddOptionSackPermitted (TcpHeader& header);
 
   /**
    * \brief Add the SACK option to the header
@@ -1182,8 +1202,7 @@ protected:
    * \param option Option from the segment
    * \param seq Sequence number of the segment
    */
-  void ProcessOptionTimestamp (const Ptr<const TcpOption> option,
-                               const SequenceNumber32 &seq);
+  void ProcessOptionTimestamp (const Ptr<const TcpOption> option, const SequenceNumber32& seq);
   /**
    * \brief Add the timestamp option to the header
    *
@@ -1225,7 +1244,7 @@ protected:
    * \brief Add Tags for the Socket
    * \param p Packet
    */
-  void AddSocketTags (const Ptr<Packet> &p) const;
+  void AddSocketTags (const Ptr<Packet>& p) const;
 
   /**
    * Get the current value of the receiver's offered window (RCV.WND)
@@ -1243,44 +1262,46 @@ protected:
 
 protected:
   // Counters and events
-  EventId           m_retxEvent     {}; //!< Retransmission event
-  EventId           m_lastAckEvent  {}; //!< Last ACK timeout event
-  EventId           m_delAckEvent   {}; //!< Delayed ACK timeout event
-  EventId           m_persistEvent  {}; //!< Persist event: Send 1 byte to probe for a non-zero Rx window
-  EventId           m_timewaitEvent {}; //!< TIME_WAIT expiration event: Move this socket to CLOSED state
+  EventId m_retxEvent{}; //!< Retransmission event
+  EventId m_lastAckEvent{}; //!< Last ACK timeout event
+  EventId m_delAckEvent{}; //!< Delayed ACK timeout event
+  EventId m_persistEvent{}; //!< Persist event: Send 1 byte to probe for a non-zero Rx window
+  EventId m_timewaitEvent{}; //!< TIME_WAIT expiration event: Move this socket to CLOSED state
 
   // ACK management
-  uint32_t          m_dupAckCount {0};     //!< Dupack counter
-  uint32_t          m_delAckCount {0};     //!< Delayed ACK counter
-  uint32_t          m_delAckMaxCount {0};  //!< Number of packet to fire an ACK before delay timeout
+  uint32_t m_dupAckCount{ 0 }; //!< Dupack counter
+  uint32_t m_delAckCount{ 0 }; //!< Delayed ACK counter
+  uint32_t m_delAckMaxCount{ 0 }; //!< Number of packet to fire an ACK before delay timeout
 
   // Nagle algorithm
-  bool              m_noDelay {false};     //!< Set to true to disable Nagle's algorithm
+  bool m_noDelay{ false }; //!< Set to true to disable Nagle's algorithm
 
   // Retries
-  uint32_t          m_synCount     {0}; //!< Count of remaining connection retries
-  uint32_t          m_synRetries   {0}; //!< Number of connection attempts
-  uint32_t          m_dataRetrCount {0}; //!< Count of remaining data retransmission attempts
-  uint32_t          m_dataRetries  {0}; //!< Number of data retransmission attempts
+  uint32_t m_synCount{ 0 }; //!< Count of remaining connection retries
+  uint32_t m_synRetries{ 0 }; //!< Number of connection attempts
+  uint32_t m_dataRetrCount{ 0 }; //!< Count of remaining data retransmission attempts
+  uint32_t m_dataRetries{ 0 }; //!< Number of data retransmission attempts
 
   // Timeouts
-  TracedValue<Time> m_rto     {Seconds (0.0)}; //!< Retransmit timeout
-  Time              m_minRto  {Time::Max ()};   //!< minimum value of the Retransmit timeout
-  Time              m_clockGranularity {Seconds (0.001)}; //!< Clock Granularity used in RTO calcs
-  Time              m_delAckTimeout    {Seconds (0.0)};   //!< Time to delay an ACK
-  Time              m_persistTimeout   {Seconds (0.0)};   //!< Time between sending 1-byte probes
-  Time              m_cnTimeout        {Seconds (0.0)};   //!< Timeout for connection retry
+  TracedValue<Time> m_rto{ Seconds (0.0) }; //!< Retransmit timeout
+  Time m_minRto{ Time::Max () }; //!< minimum value of the Retransmit timeout
+  Time m_clockGranularity{ Seconds (0.001) }; //!< Clock Granularity used in RTO calcs
+  Time m_delAckTimeout{ Seconds (0.0) }; //!< Time to delay an ACK
+  Time m_persistTimeout{ Seconds (0.0) }; //!< Time between sending 1-byte probes
+  Time m_cnTimeout{ Seconds (0.0) }; //!< Timeout for connection retry
 
   // History of RTT
-  std::deque<RttHistory>      m_history;         //!< List of sent packet
+  std::deque<RttHistory> m_history; //!< List of sent packet
 
   // Connections to other layers of TCP/IP
-  Ipv4EndPoint*       m_endPoint  {nullptr}; //!< the IPv4 endpoint
-  Ipv6EndPoint*       m_endPoint6 {nullptr}; //!< the IPv6 endpoint
-  Ptr<Node>           m_node;                //!< the associated node
-  Ptr<TcpL4Protocol>  m_tcp;                 //!< the associated TCP L4 protocol
-  Callback<void, Ipv4Address,uint8_t,uint8_t,uint8_t,uint32_t> m_icmpCallback;  //!< ICMP callback
-  Callback<void, Ipv6Address,uint8_t,uint8_t,uint8_t,uint32_t> m_icmpCallback6; //!< ICMPv6 callback
+  Ipv4EndPoint* m_endPoint{ nullptr }; //!< the IPv4 endpoint
+  Ipv6EndPoint* m_endPoint6{ nullptr }; //!< the IPv6 endpoint
+  Ptr<Node> m_node; //!< the associated node
+  Ptr<TcpL4Protocol> m_tcp; //!< the associated TCP L4 protocol
+  Callback<void, Ipv4Address, uint8_t, uint8_t, uint8_t, uint32_t>
+      m_icmpCallback; //!< ICMP callback
+  Callback<void, Ipv6Address, uint8_t, uint8_t, uint8_t, uint32_t>
+      m_icmpCallback6; //!< ICMPv6 callback
 
   Ptr<RttEstimator> m_rtt; //!< Round trip time estimator
 
@@ -1288,65 +1309,73 @@ protected:
   Ptr<TcpTxBuffer> m_txBuffer; //!< Tx buffer
 
   // State-related attributes
-  TracedValue<TcpStates_t> m_state {CLOSED};         //!< TCP state
-  mutable enum SocketErrno m_errno {ERROR_NOTERROR}; //!< Socket error code
-  bool                     m_closeNotified {false};  //!< Told app to close socket
-  bool                     m_closeOnEmpty  {false};  //!< Close socket upon tx buffer emptied
-  bool                     m_shutdownSend  {false};  //!< Send no longer allowed
-  bool                     m_shutdownRecv  {false};  //!< Receive no longer allowed
-  bool                     m_connected     {false};  //!< Connection established
-  double                   m_msl           {0.0};    //!< Max segment lifetime
+  TracedValue<TcpStates_t> m_state{ CLOSED }; //!< TCP state
+  mutable enum SocketErrno m_errno { ERROR_NOTERROR }; //!< Socket error code
+  bool m_closeNotified{ false }; //!< Told app to close socket
+  bool m_closeOnEmpty{ false }; //!< Close socket upon tx buffer emptied
+  bool m_shutdownSend{ false }; //!< Send no longer allowed
+  bool m_shutdownRecv{ false }; //!< Receive no longer allowed
+  bool m_connected{ false }; //!< Connection established
+  double m_msl{ 0.0 }; //!< Max segment lifetime
 
   // Window management
-  uint16_t         m_maxWinSize              {0};  //!< Maximum window size to advertise
-  uint32_t         m_bytesAckedNotProcessed  {0};  //!< Bytes acked, but not processed
-  SequenceNumber32 m_highTxAck               {0};  //!< Highest ack sent
-  TracedValue<uint32_t> m_rWnd               {0};  //!< Receiver window (RCV.WND in RFC793)
-  TracedValue<uint32_t> m_advWnd             {0};  //!< Advertised Window size
-  TracedValue<SequenceNumber32> m_highRxMark {0};  //!< Highest seqno received
-  TracedValue<SequenceNumber32> m_highRxAckMark {0}; //!< Highest ack received
+  uint16_t m_maxWinSize{ 0 }; //!< Maximum window size to advertise
+  uint32_t m_bytesAckedNotProcessed{ 0 }; //!< Bytes acked, but not processed
+  SequenceNumber32 m_highTxAck{ 0 }; //!< Highest ack sent
+  TracedValue<uint32_t> m_rWnd{ 0 }; //!< Receiver window (RCV.WND in RFC793)
+  TracedValue<uint32_t> m_advWnd{ 0 }; //!< Advertised Window size
+  TracedValue<SequenceNumber32> m_highRxMark{ 0 }; //!< Highest seqno received
+  TracedValue<SequenceNumber32> m_highRxAckMark{ 0 }; //!< Highest ack received
 
   // Options
-  bool    m_sackEnabled       {true}; //!< RFC SACK option enabled
-  bool    m_winScalingEnabled {true}; //!< Window Scale option enabled (RFC 7323)
-  uint8_t m_rcvWindShift      {0};    //!< Window shift to apply to outgoing segments
-  uint8_t m_sndWindShift      {0};    //!< Window shift to apply to incoming segments
-  bool     m_timestampEnabled {true}; //!< Timestamp option enabled
-  uint32_t m_timestampToEcho  {0};    //!< Timestamp to echo
+  bool m_sackEnabled{ true }; //!< RFC SACK option enabled
+  bool m_winScalingEnabled{ true }; //!< Window Scale option enabled (RFC 7323)
+  uint8_t m_rcvWindShift{ 0 }; //!< Window shift to apply to outgoing segments
+  uint8_t m_sndWindShift{ 0 }; //!< Window shift to apply to incoming segments
+  bool m_timestampEnabled{ true }; //!< Timestamp option enabled
+  uint32_t m_timestampToEcho{ 0 }; //!< Timestamp to echo
 
-  EventId m_sendPendingDataEvent {}; //!< micro-delay event to send pending data
+  EventId m_sendPendingDataEvent{}; //!< micro-delay event to send pending data
 
   // Fast Retransmit and Recovery
-  SequenceNumber32       m_recover    {0};   //!< Previous highest Tx seqnum for fast recovery (set it to initial seq number)
-  bool                   m_recoverActive {false}; //!< Whether "m_recover" has been set/activated
-                                                  //!< It is used to avoid comparing with the old m_recover value
-                                                  //!< which was set for handling previous congestion event.
-  uint32_t               m_retxThresh {3};   //!< Fast Retransmit threshold
-  bool                   m_limitedTx  {true}; //!< perform limited transmit
+  SequenceNumber32 m_recover{
+    0
+  }; //!< Previous highest Tx seqnum for fast recovery (set it to initial seq number)
+  bool m_recoverActive{ false }; //!< Whether "m_recover" has been set/activated
+                                 //!< It is used to avoid comparing with the old m_recover value
+                                 //!< which was set for handling previous congestion event.
+  uint32_t m_retxThresh{ 3 }; //!< Fast Retransmit threshold
+  bool m_limitedTx{ true }; //!< perform limited transmit
 
   // Transmission Control Block
-  Ptr<TcpSocketState>    m_tcb;               //!< Congestion control information
-  Ptr<TcpCongestionOps>  m_congestionControl; //!< Congestion control
-  Ptr<TcpRecoveryOps>    m_recoveryOps;       //!< Recovery Algorithm
-  Ptr<TcpRateOps>        m_rateOps;           //!< Rate operations
+  Ptr<TcpSocketState> m_tcb; //!< Congestion control information
+  Ptr<TcpCongestionOps> m_congestionControl; //!< Congestion control
+  Ptr<TcpRecoveryOps> m_recoveryOps; //!< Recovery Algorithm
+  Ptr<TcpRateOps> m_rateOps; //!< Rate operations
 
   // Guesses over the other connection end
-  bool m_isFirstPartialAck {true}; //!< First partial ACK during RECOVERY
+  bool m_isFirstPartialAck{ true }; //!< First partial ACK during RECOVERY
 
   // The following two traces pass a packet with a TCP header
   TracedCallback<Ptr<const Packet>, const TcpHeader&,
-                 Ptr<const TcpSocketBase> > m_txTrace; //!< Trace of transmitted packets
+                 Ptr<const TcpSocketBase>>
+      m_txTrace; //!< Trace of transmitted packets
 
   TracedCallback<Ptr<const Packet>, const TcpHeader&,
-                 Ptr<const TcpSocketBase> > m_rxTrace; //!< Trace of received packets
+                 Ptr<const TcpSocketBase>>
+      m_rxTrace; //!< Trace of received packets
 
   // Pacing related variable
-  Timer m_pacingTimer {Timer::CANCEL_ON_DESTROY}; //!< Pacing Event
+  Timer m_pacingTimer{ Timer::CANCEL_ON_DESTROY }; //!< Pacing Event
 
   // Parameters related to Explicit Congestion Notification
-  TracedValue<SequenceNumber32> m_ecnEchoSeq {0};      //!< Sequence number of the last received ECN Echo
-  TracedValue<SequenceNumber32> m_ecnCESeq   {0};      //!< Sequence number of the last received Congestion Experienced
-  TracedValue<SequenceNumber32> m_ecnCWRSeq  {0};      //!< Sequence number of the last sent CWR
+  TracedValue<SequenceNumber32> m_ecnEchoSeq{
+    0
+  }; //!< Sequence number of the last received ECN Echo
+  TracedValue<SequenceNumber32> m_ecnCESeq{
+    0
+  }; //!< Sequence number of the last received Congestion Experienced
+  TracedValue<SequenceNumber32> m_ecnCWRSeq{ 0 }; //!< Sequence number of the last sent CWR
 };
 
 /**
@@ -1356,7 +1385,7 @@ protected:
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (* TcpCongStatesTracedValueCallback)(const TcpSocketState::TcpCongState_t oldValue,
+typedef void (*TcpCongStatesTracedValueCallback) (const TcpSocketState::TcpCongState_t oldValue,
                                                   const TcpSocketState::TcpCongState_t newValue);
 
 /**
@@ -1366,8 +1395,8 @@ typedef void (* TcpCongStatesTracedValueCallback)(const TcpSocketState::TcpCongS
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (* EcnStatesTracedValueCallback)(const TcpSocketState::EcnState_t oldValue,
-                                                  const TcpSocketState::EcnState_t newValue);
+typedef void (*EcnStatesTracedValueCallback) (const TcpSocketState::EcnState_t oldValue,
+                                              const TcpSocketState::EcnState_t newValue);
 
 } // namespace ns3
 

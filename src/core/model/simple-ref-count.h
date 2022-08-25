@@ -22,11 +22,12 @@
 #ifndef SIMPLE_REF_COUNT_H
 #define SIMPLE_REF_COUNT_H
 
-#include "empty.h"
-#include "default-deleter.h"
 #include "assert.h"
-#include <stdint.h>
+#include "default-deleter.h"
+#include "empty.h"
+
 #include <limits>
+#include <stdint.h>
 
 /**
  * \file
@@ -34,8 +35,8 @@
  * ns3::SimpleRefCount declaration and template implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup ptr
  * \brief A template-based reference counting class
@@ -68,20 +69,21 @@ namespace ns3 {
  *
  * Interesting users of this class include ns3::Object as well as ns3::Packet.
  */
-template <typename T, typename PARENT = empty, typename DELETER = DefaultDeleter<T> >
+template <typename T, typename PARENT = empty, typename DELETER = DefaultDeleter<T>>
 class SimpleRefCount : public PARENT
 {
 public:
   /** Default constructor.  */
   SimpleRefCount ()
-    : m_count (1)
-  {}
+      : m_count (1)
+  {
+  }
   /**
    * Copy constructor
    * \param [in] o The object to copy into this one.
    */
-  SimpleRefCount (const SimpleRefCount & o [[maybe_unused]])
-    : m_count (1)
+  SimpleRefCount (const SimpleRefCount& o [[maybe_unused]])
+      : m_count (1)
   {
   }
   /**
@@ -89,7 +91,8 @@ public:
    * \param [in] o The object to copy
    * \returns The copy of \pname{o}
    */
-  SimpleRefCount &operator = ([[maybe_unused]] const SimpleRefCount &o)
+  SimpleRefCount&
+  operator= ([[maybe_unused]] const SimpleRefCount& o)
   {
     return *this;
   }
@@ -99,7 +102,8 @@ public:
    * conjunction with the Ptr template which would make calling Ref
    * unnecessary and dangerous.
    */
-  inline void Ref (void) const
+  inline void
+  Ref (void) const
   {
     NS_ASSERT (m_count < std::numeric_limits<uint32_t>::max ());
     m_count++;
@@ -110,12 +114,13 @@ public:
    * conjunction with the Ptr template which would make calling Ref
    * unnecessary and dangerous.
    */
-  inline void Unref (void) const
+  inline void
+  Unref (void) const
   {
     m_count--;
     if (m_count == 0)
       {
-        DELETER::Delete (static_cast<T*> (const_cast<SimpleRefCount *> (this)));
+        DELETER::Delete (static_cast<T*> (const_cast<SimpleRefCount*> (this)));
       }
   }
 
@@ -125,7 +130,8 @@ public:
    *
    * \return The reference count.
    */
-  inline uint32_t GetReferenceCount (void) const
+  inline uint32_t
+  GetReferenceCount (void) const
   {
     return m_count;
   }

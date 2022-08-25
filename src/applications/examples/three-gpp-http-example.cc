@@ -18,18 +18,17 @@
  * Author: Lauri Sormunen <lauri.sormunen@magister.fi>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppHttpExample");
 
-void
-ServerConnectionEstablished (Ptr<const ThreeGppHttpServer>, Ptr<Socket>)
+void ServerConnectionEstablished (Ptr<const ThreeGppHttpServer>, Ptr<Socket>)
 {
   NS_LOG_INFO ("Client has established a connection to the server.");
 }
@@ -53,7 +52,7 @@ ServerTx (Ptr<const Packet> packet)
 }
 
 void
-ClientRx (Ptr<const Packet> packet, const Address &address)
+ClientRx (Ptr<const Packet> packet, const Address& address)
 {
   NS_LOG_INFO ("Client received a packet of " << packet->GetSize () << " bytes from " << address);
 }
@@ -67,8 +66,8 @@ ClientMainObjectReceived (Ptr<const ThreeGppHttpClient>, Ptr<const Packet> packe
   if (header.GetContentLength () == p->GetSize ()
       && header.GetContentType () == ThreeGppHttpHeader::MAIN_OBJECT)
     {
-      NS_LOG_INFO ("Client has successfully received a main object of "
-                   << p->GetSize () << " bytes.");
+      NS_LOG_INFO ("Client has successfully received a main object of " << p->GetSize ()
+                                                                        << " bytes.");
     }
   else
     {
@@ -85,8 +84,8 @@ ClientEmbeddedObjectReceived (Ptr<const ThreeGppHttpClient>, Ptr<const Packet> p
   if (header.GetContentLength () == p->GetSize ()
       && header.GetContentType () == ThreeGppHttpHeader::EMBEDDED_OBJECT)
     {
-      NS_LOG_INFO ("Client has successfully received an embedded object of "
-                   << p->GetSize () << " bytes.");
+      NS_LOG_INFO ("Client has successfully received an embedded object of " << p->GetSize ()
+                                                                             << " bytes.");
     }
   else
     {
@@ -95,7 +94,7 @@ ClientEmbeddedObjectReceived (Ptr<const ThreeGppHttpClient>, Ptr<const Packet> p
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   double simTimeSec = 300;
   CommandLine cmd (__FILE__);
@@ -104,9 +103,9 @@ main (int argc, char *argv[])
 
   Time::SetResolution (Time::NS);
   LogComponentEnableAll (LOG_PREFIX_TIME);
-  //LogComponentEnableAll (LOG_PREFIX_FUNC);
-  //LogComponentEnable ("ThreeGppHttpClient", LOG_INFO);
-  ///LogComponentEnable ("ThreeGppHttpServer", LOG_INFO);
+  // LogComponentEnableAll (LOG_PREFIX_FUNC);
+  // LogComponentEnable ("ThreeGppHttpClient", LOG_INFO);
+  /// LogComponentEnable ("ThreeGppHttpServer", LOG_INFO);
   LogComponentEnable ("ThreeGppHttpExample", LOG_INFO);
 
   // Setup two nodes
@@ -141,7 +140,8 @@ main (int argc, char *argv[])
   httpServer->TraceConnectWithoutContext ("ConnectionEstablished",
                                           MakeCallback (&ServerConnectionEstablished));
   httpServer->TraceConnectWithoutContext ("MainObject", MakeCallback (&MainObjectGenerated));
-  httpServer->TraceConnectWithoutContext ("EmbeddedObject", MakeCallback (&EmbeddedObjectGenerated));
+  httpServer->TraceConnectWithoutContext ("EmbeddedObject",
+                                          MakeCallback (&EmbeddedObjectGenerated));
   httpServer->TraceConnectWithoutContext ("Tx", MakeCallback (&ServerTx));
 
   // Setup HTTP variables for the server
@@ -150,7 +150,6 @@ main (int argc, char *argv[])
   Ptr<ThreeGppHttpVariables> httpVariables = varPtr.Get<ThreeGppHttpVariables> ();
   httpVariables->SetMainObjectSizeMean (102400); // 100kB
   httpVariables->SetMainObjectSizeStdDev (40960); // 40kB
-
 
   // Create HTTP client helper
   ThreeGppHttpClientHelper clientHelper (serverAddress);
@@ -161,7 +160,8 @@ main (int argc, char *argv[])
 
   // Example of connecting to the trace sources
   httpClient->TraceConnectWithoutContext ("RxMainObject", MakeCallback (&ClientMainObjectReceived));
-  httpClient->TraceConnectWithoutContext ("RxEmbeddedObject", MakeCallback (&ClientEmbeddedObjectReceived));
+  httpClient->TraceConnectWithoutContext ("RxEmbeddedObject",
+                                          MakeCallback (&ClientEmbeddedObjectReceived));
   httpClient->TraceConnectWithoutContext ("Rx", MakeCallback (&ClientRx));
 
   // Stop browsing after 30 minutes

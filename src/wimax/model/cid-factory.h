@@ -20,15 +20,15 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-
 #ifndef CONNECTION_IDENTIFIER_FACTORY_H
 #define CONNECTION_IDENTIFIER_FACTORY_H
 
-#include <stdint.h>
 #include "cid.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  * This class is used exclusively by the BS to allocate CIDs to new connections.

@@ -22,23 +22,23 @@
 #ifndef WIMAX_NET_DEVICE_H
 #define WIMAX_NET_DEVICE_H
 
-#include "ns3/net-device.h"
-#include "ns3/event-id.h"
-#include "ns3/mac48-address.h"
-#include "cid.h"
-#include "wimax-connection.h"
 #include "cid-factory.h"
-#include "mac-messages.h"
+#include "cid.h"
 #include "dl-mac-messages.h"
-#include "ul-mac-messages.h"
-#include "ns3/traced-callback.h"
-#include "ns3/nstime.h"
+#include "mac-messages.h"
+#include "ns3/event-id.h"
 #include "ns3/log.h"
-#include "wimax-phy.h"
+#include "ns3/mac48-address.h"
+#include "ns3/net-device.h"
+#include "ns3/nstime.h"
+#include "ns3/traced-callback.h"
+#include "ul-mac-messages.h"
+#include "wimax-connection.h"
 #include "wimax-mac-header.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 class Packet;
 class TraceContext;
@@ -54,7 +54,8 @@ class UplinkScheduler;
 
 /**
  * \defgroup wimax WiMAX Models
- * This section documents the API of the ns-3 wimax module. For a generic functional description, please refer to the ns-3 manual.
+ * This section documents the API of the ns-3 wimax module. For a generic functional description,
+ * please refer to the ns-3 manual.
  */
 
 /**
@@ -68,7 +69,7 @@ class UplinkScheduler;
 class WimaxNetDevice : public NetDevice
 {
 public:
-  ///Direction enumeration
+  /// Direction enumeration
   enum Direction
   {
     DIRECTION_DOWNLINK,
@@ -211,7 +212,7 @@ public:
    * Set the connection manager of the device
    * \param  connectionManager the commection manager to be installed in the device
    */
-  virtual void SetConnectionManager (Ptr<ConnectionManager> connectionManager );
+  virtual void SetConnectionManager (Ptr<ConnectionManager> connectionManager);
 
   /**
    * Get the burst profile manager
@@ -256,7 +257,7 @@ public:
    * \param source the source MAC address
    * \param dest the destination MAC address
    */
-  void ForwardUp (Ptr<Packet> packet, const Mac48Address &source, const Mac48Address &dest);
+  void ForwardUp (Ptr<Packet> packet, const Mac48Address& source, const Mac48Address& dest);
 
   /**
    * Enqueue a packet
@@ -265,7 +266,9 @@ public:
    * \param connection the wimax connection
    * \returns true if successful
    */
-  virtual bool Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType, Ptr<WimaxConnection> connection) = 0;
+  virtual bool Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType,
+                        Ptr<WimaxConnection> connection)
+      = 0;
   /**
    * Forward a packet down the stack
    * \param burst the packet burst
@@ -276,7 +279,8 @@ public:
   // temp, shall be private
   static uint8_t m_direction; ///< downlink or uplink
 
-  static Time m_frameStartTime; ///< temp, to determine the frame start time at SS side, shall actually be determined by frame start preamble
+  static Time m_frameStartTime; ///< temp, to determine the frame start time at SS side, shall
+                                ///< actually be determined by frame start preamble
 
   /**
    * Set device name
@@ -411,7 +415,8 @@ public:
    * \param protocolNumber the protocol number
    * \returns true if successful
    */
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   /**
    * Set promiscious receive callback function
    * \param cb the promiscious mode callback
@@ -438,8 +443,7 @@ public:
    * The TracedCallback signature will then match \c Packet::Mac48Address
    * and this typedef can be removed.
    */
-  typedef void (* TxRxTracedCallback)
-    (Ptr<const Packet> packet, const Mac48Address & mac);
+  typedef void (*TxRxTracedCallback) (Ptr<const Packet> packet, const Mac48Address& mac);
   /**
    * \deprecated The `const Mac48Address &` argument is deprecated
    * and will be changed to \c Mac48Address in a future release.
@@ -447,7 +451,7 @@ public:
    * and this typedef can be removed.
    * \todo This member variable should be private.
    */
-  TracedCallback<Ptr<const Packet>, const Mac48Address &> m_traceRx;
+  TracedCallback<Ptr<const Packet>, const Mac48Address&> m_traceRx;
   /**
    * \deprecated The `const Mac48Address &` argument is deprecated
    * and will be changed to \c Mac48Address in a future release.
@@ -455,7 +459,7 @@ public:
    * and this typedef can be removed.
    * \todo This member variable should be private.
    */
-  TracedCallback<Ptr<const Packet>, const Mac48Address &> m_traceTx;
+  TracedCallback<Ptr<const Packet>, const Mac48Address&> m_traceTx;
 
   virtual void DoDispose (void);
   virtual Address GetMulticast (Ipv6Address addr) const;
@@ -475,12 +479,12 @@ public:
 
 private:
   /// copy constructor (disabled)
-  WimaxNetDevice (const WimaxNetDevice &);
+  WimaxNetDevice (const WimaxNetDevice&);
   /**
    * assignment operator (disabled)
    * \returns the wimax net device
    */
-  WimaxNetDevice & operator= (const WimaxNetDevice &);
+  WimaxNetDevice& operator= (const WimaxNetDevice&);
 
   /// Maximum MSDU size
   static const uint16_t MAX_MSDU_SIZE = 1500;
@@ -495,10 +499,9 @@ private:
    * \param protocolNumber the protocol number
    * \returns true if successful
    */
-  virtual bool DoSend (Ptr<Packet> packet,
-                       const Mac48Address& source,
-                       const Mac48Address& dest,
-                       uint16_t protocolNumber) = 0;
+  virtual bool DoSend (Ptr<Packet> packet, const Mac48Address& source, const Mac48Address& dest,
+                       uint16_t protocolNumber)
+      = 0;
   /**
    * Receive a packet
    * \param packet the packet received
@@ -528,7 +531,8 @@ private:
   Callback<void> m_linkChange; ///< link change callback
   mutable uint16_t m_mtu; ///< MTU
 
-  /// temp, shall be in BS. defined here to allow SS to access. SS shall actually determine it from DLFP, shall be moved to BS after DLFP is implemented
+  /// temp, shall be in BS. defined here to allow SS to access. SS shall actually determine it from
+  /// DLFP, shall be moved to BS after DLFP is implemented
   static uint32_t m_nrFrames;
 
   /// not sure if it shall be included here
@@ -554,7 +558,6 @@ private:
   Ptr<BandwidthManager> m_bandwidthManager; ///< badnwidth manager
 
   Ptr<Object> m_mobility; ///< modility model
-
 };
 
 } // namespace ns3

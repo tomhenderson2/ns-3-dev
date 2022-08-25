@@ -24,10 +24,11 @@
 #include "ns3/net-device.h"
 #include "ns3/traced-callback.h"
 #include "wifi-standards.h"
+
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 class WifiRemoteStationManager;
 class WifiPhy;
 class WifiMac;
@@ -42,9 +43,9 @@ static const uint16_t MAX_MSDU_SIZE = 2304;
 /**
  * \defgroup wifi Wifi Models
  *
- * This section documents the API of the ns-3 Wifi module. For a generic functional description, please refer to the ns-3 manual.
+ * This section documents the API of the ns-3 Wifi module. For a generic functional description,
+ * please refer to the ns-3 manual.
  */
-
 
 /**
  * \brief Hold together all Wifi-related objects.
@@ -66,8 +67,8 @@ public:
   virtual ~WifiNetDevice ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  WifiNetDevice (const WifiNetDevice &o) = delete;
-  WifiNetDevice &operator = (const WifiNetDevice &) = delete;
+  WifiNetDevice (const WifiNetDevice& o) = delete;
+  WifiNetDevice& operator= (const WifiNetDevice&) = delete;
 
   /**
    * Set the Wifi standard.
@@ -201,10 +202,10 @@ public:
   bool NeedsArp (void) const override;
   void SetReceiveCallback (NetDevice::ReceiveCallback cb) override;
   Address GetMulticast (Ipv6Address addr) const override;
-  bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber) override;
+  bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                 uint16_t protocolNumber) override;
   void SetPromiscReceiveCallback (PromiscReceiveCallback cb) override;
   bool SupportsSendFrom (void) const override;
-
 
 protected:
   void DoDispose (void) override;
@@ -218,7 +219,6 @@ protected:
    * \param to the destination address
    */
   void ForwardUp (Ptr<const Packet> packet, Mac48Address from, Mac48Address to);
-
 
 private:
   /**
@@ -258,6 +258,6 @@ private:
   bool m_configComplete; //!< configuration complete
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_NET_DEVICE_H */

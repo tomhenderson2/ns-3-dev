@@ -25,18 +25,18 @@
 #ifndef IPV6_PACKET_PROBE_H
 #define IPV6_PACKET_PROBE_H
 
-#include "ns3/object.h"
-#include "ns3/callback.h"
 #include "ns3/boolean.h"
-#include "ns3/nstime.h"
-#include "ns3/packet.h"
+#include "ns3/callback.h"
 #include "ns3/ipv6.h"
-#include "ns3/traced-value.h"
-#include "ns3/simulator.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/packet.h"
 #include "ns3/probe.h"
+#include "ns3/simulator.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup ipv6
  *
@@ -76,7 +76,8 @@ public:
    * \param ipv6 set the IPv6 object for the traced packet equal to this
    * \param interface set the IPv6 interface for the traced packet equal to this
    */
-  static void SetValueByPath (std::string path, Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
+  static void SetValueByPath (std::string path, Ptr<const Packet> packet, Ptr<Ipv6> ipv6,
+                              uint32_t interface);
 
   /**
    * \brief connect to a trace source attribute provided by a given object
@@ -125,7 +126,6 @@ private:
   /// The size of the traced packet.
   uint32_t m_packetSizeOld;
 };
-
 
 } // namespace ns3
 

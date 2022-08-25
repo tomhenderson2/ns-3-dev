@@ -23,8 +23,8 @@
 
 #include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup configstore
  * \brief base class for ConfigStore classes using files

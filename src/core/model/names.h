@@ -19,8 +19,8 @@
 #ifndef OBJECT_NAMES_H
 #define OBJECT_NAMES_H
 
-#include "ptr.h"
 #include "object.h"
+#include "ptr.h"
 
 /**
  * \file
@@ -28,8 +28,8 @@
  * Declaration of class ns3::Names.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup config
  * \brief A directory of name and Ptr<Object> associations that allows
@@ -38,7 +38,6 @@ namespace ns3 {
 class Names
 {
 public:
-
   /**
    * \brief Add the association between the string "name" and the
    * Ptr<Object> obj.
@@ -448,7 +447,6 @@ private:
    */
   static Ptr<Object> FindInternal (Ptr<Object> context, std::string name);
 };
-
 
 template <typename T>
 /* static */

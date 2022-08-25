@@ -23,15 +23,15 @@
 #ifndef STA_WIFI_MAC_H
 #define STA_WIFI_MAC_H
 
-#include "wifi-mac.h"
 #include "mgt-headers.h"
+#include "wifi-mac.h"
 
 class TwoLevelAggregationTest;
 class AmpduAggregationTest;
 class HeAggregationTest;
 
-namespace ns3  {
-
+namespace ns3
+{
 class SupportedRates;
 class CapabilityInformation;
 
@@ -43,13 +43,13 @@ class CapabilityInformation;
  */
 struct ApInfo
 {
-  Mac48Address m_bssid;               ///< BSSID
-  Mac48Address m_apAddr;              ///< AP MAC address
-  double m_snr;                       ///< SNR in linear scale
-  bool m_activeProbing;               ///< Flag whether active probing is used or not
-  MgtBeaconHeader m_beacon;           ///< Beacon header
+  Mac48Address m_bssid; ///< BSSID
+  Mac48Address m_apAddr; ///< AP MAC address
+  double m_snr; ///< SNR in linear scale
+  bool m_activeProbing; ///< Flag whether active probing is used or not
+  MgtBeaconHeader m_beacon; ///< Beacon header
   MgtProbeResponseHeader m_probeResp; ///< Probe Response header
-  uint8_t m_linkId;                   ///< ID of the link used to communicate with the AP
+  uint8_t m_linkId; ///< ID of the link used to communicate with the AP
 };
 
 /**
@@ -296,7 +296,8 @@ private:
    * \param aifsn the number of slots that make up an AIFS
    * \param txopLimit the TXOP limit
    */
-  void SetEdcaParameters (AcIndex ac, uint32_t cwMin, uint32_t cwMax, uint8_t aifsn, Time txopLimit);
+  void SetEdcaParameters (AcIndex ac, uint32_t cwMin, uint32_t cwMax, uint8_t aifsn,
+                          Time txopLimit);
   /**
    * Set the MU EDCA parameters.
    *
@@ -306,7 +307,8 @@ private:
    * \param aifsn the number of slots that make up an AIFS
    * \param muEdcaTimer the MU EDCA timer
    */
-  void SetMuEdcaParameters (AcIndex ac, uint16_t cwMin, uint16_t cwMax, uint8_t aifsn, Time muEdcaTimer);
+  void SetMuEdcaParameters (AcIndex ac, uint16_t cwMin, uint16_t cwMax, uint8_t aifsn,
+                            Time muEdcaTimer);
   /**
    * Return the Capability information of the current STA.
    *
@@ -321,29 +323,29 @@ private:
 
   void DoInitialize (void) override;
 
-  MacState m_state;            ///< MAC state
-  uint16_t m_aid;              ///< Association AID
-  Time m_waitBeaconTimeout;    ///< wait beacon timeout
-  Time m_probeRequestTimeout;  ///< probe request timeout
-  Time m_assocRequestTimeout;  ///< association request timeout
-  EventId m_waitBeaconEvent;   ///< wait beacon event
+  MacState m_state; ///< MAC state
+  uint16_t m_aid; ///< Association AID
+  Time m_waitBeaconTimeout; ///< wait beacon timeout
+  Time m_probeRequestTimeout; ///< probe request timeout
+  Time m_assocRequestTimeout; ///< association request timeout
+  EventId m_waitBeaconEvent; ///< wait beacon event
   EventId m_probeRequestEvent; ///< probe request event
   EventId m_assocRequestEvent; ///< association request event
-  EventId m_beaconWatchdog;    ///< beacon watchdog
-  Time m_beaconWatchdogEnd;    ///< beacon watchdog end
+  EventId m_beaconWatchdog; ///< beacon watchdog
+  Time m_beaconWatchdogEnd; ///< beacon watchdog end
   uint32_t m_maxMissedBeacons; ///< maximum missed beacons
-  bool m_activeProbing;        ///< active probing
+  bool m_activeProbing; ///< active probing
   std::vector<ApInfo> m_candidateAps; ///< list of candidate APs to associate to
   // Note: std::multiset<ApInfo> might be a candidate container to implement
   // this sorted list, but we are using a std::vector because we want to sort
   // based on SNR but find duplicates based on BSSID, and in practice this
   // candidate vector should not be too large.
 
-  TracedCallback<Mac48Address> m_assocLogger;   ///< association logger
+  TracedCallback<Mac48Address> m_assocLogger; ///< association logger
   TracedCallback<Mac48Address> m_deAssocLogger; ///< disassociation logger
-  TracedCallback<Time>         m_beaconArrival; ///< beacon arrival logger
+  TracedCallback<Time> m_beaconArrival; ///< beacon arrival logger
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* STA_WIFI_MAC_H */

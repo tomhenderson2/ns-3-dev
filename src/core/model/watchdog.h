@@ -20,8 +20,8 @@
 #ifndef WATCHDOG_H
 #define WATCHDOG_H
 
-#include "nstime.h"
 #include "event-id.h"
+#include "nstime.h"
 
 /**
  * \file
@@ -29,8 +29,8 @@
  * ns3::Watchdog timer class declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 class TimerImpl;
 
 /**
@@ -96,7 +96,6 @@ public:
   template <typename MEM_PTR, typename OBJ_PTR>
   void SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr);
 
-
   /**
    * Set the arguments to be used when invoking the expire function.
    */
@@ -116,7 +115,7 @@ private:
    * The timer implementation, which contains the bound callback
    * function and arguments.
    */
-  TimerImpl *m_impl;
+  TimerImpl* m_impl;
   /** The future event scheduled to expire the timer. */
   EventId m_event;
   /** The absolute time when the timer will expire. */
@@ -125,16 +124,14 @@ private:
 
 } // namespace ns3
 
-
 /********************************************************************
  *  Implementation of the templates declared above.
  ********************************************************************/
 
 #include "timer-impl.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 template <typename FN>
 void
 Watchdog::SetFunction (FN fn)
@@ -159,10 +156,9 @@ Watchdog::SetArguments (Ts&&... args)
       NS_FATAL_ERROR ("You cannot set the arguments of a Watchdog before setting its function.");
       return;
     }
-  m_impl->SetArgs (std::forward<Ts>(args)...);
+  m_impl->SetArgs (std::forward<Ts> (args)...);
 }
 
 } // namespace ns3
-
 
 #endif /* WATCHDOG_H */

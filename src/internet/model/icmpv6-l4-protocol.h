@@ -23,17 +23,16 @@
 #ifndef ICMPV6_L4_PROTOCOL_H
 #define ICMPV6_L4_PROTOCOL_H
 
-#include <list>
-
-#include "ns3/ipv6-address.h"
-#include "ns3/random-variable-stream.h"
-
 #include "icmpv6-header.h"
 #include "ip-l4-protocol.h"
 #include "ndisc-cache.h"
+#include "ns3/ipv6-address.h"
+#include "ns3/random-variable-stream.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 class NetDevice;
 class Node;
 class Packet;
@@ -197,7 +196,8 @@ public:
    * \param seq sequence number
    * \param data auxiliary data
    */
-  void SendEchoReply (Ipv6Address src, Ipv6Address dst, uint16_t id, uint16_t seq, Ptr<Packet> data);
+  void SendEchoReply (Ipv6Address src, Ipv6Address dst, uint16_t id, uint16_t seq,
+                      Ptr<Packet> data);
 
   /**
    * \brief Send a Neighbor Solicitation.
@@ -206,7 +206,8 @@ public:
    * \param target target IPv6 address
    * \param hardwareAddress our mac address
    */
-  virtual void SendNS (Ipv6Address src, Ipv6Address dst, Ipv6Address target, Address hardwareAddress);
+  virtual void SendNS (Ipv6Address src, Ipv6Address dst, Ipv6Address target,
+                       Address hardwareAddress);
 
   /**
    * \brief Send an error Destination Unreachable.
@@ -239,7 +240,8 @@ public:
    * \param code code of the error
    * \param ptr byte of p where the error is located
    */
-  void SendErrorParameterError (Ptr<Packet> malformedPacket, Ipv6Address dst, uint8_t code, uint32_t ptr);
+  void SendErrorParameterError (Ptr<Packet> malformedPacket, Ipv6Address dst, uint8_t code,
+                                uint32_t ptr);
 
   /**
    * \brief Send an ICMPv6 Redirection.
@@ -250,7 +252,9 @@ public:
    * \param redirDestination IPv6 destination address for Icmpv6Redirection
    * \param redirHardwareTarget L2 target address for Icmpv6OptionRdirected
    */
-  void SendRedirection (Ptr<Packet> redirectedPacket, Ipv6Address src, Ipv6Address dst, Ipv6Address redirTarget, Ipv6Address redirDestination, Address redirHardwareTarget);
+  void SendRedirection (Ptr<Packet> redirectedPacket, Ipv6Address src, Ipv6Address dst,
+                        Ipv6Address redirTarget, Ipv6Address redirDestination,
+                        Address redirHardwareTarget);
 
   /**
    * \brief Forge a Neighbor Solicitation.
@@ -260,7 +264,8 @@ public:
    * \param hardwareAddress our mac address
    * \return NS packet (with IPv6 header)
    */
-  NdiscCache::Ipv6PayloadHeaderPair ForgeNS (Ipv6Address src, Ipv6Address dst, Ipv6Address target, Address hardwareAddress);
+  NdiscCache::Ipv6PayloadHeaderPair ForgeNS (Ipv6Address src, Ipv6Address dst, Ipv6Address target,
+                                             Address hardwareAddress);
 
   /**
    * \brief Forge a Neighbor Advertisement.
@@ -270,7 +275,8 @@ public:
    * \param flags flags (bitfield => R (4), S (2), O (1))
    * \return NA packet (with IPv6 header)
    */
-  NdiscCache::Ipv6PayloadHeaderPair ForgeNA (Ipv6Address src, Ipv6Address dst, Address* hardwareAddress, uint8_t flags);
+  NdiscCache::Ipv6PayloadHeaderPair ForgeNA (Ipv6Address src, Ipv6Address dst,
+                                             Address* hardwareAddress, uint8_t flags);
 
   /**
    * \brief Forge a Router Solicitation.
@@ -279,7 +285,8 @@ public:
    * \param hardwareAddress our mac address
    * \return RS packet (with IPv6 header)
    */
-  NdiscCache::Ipv6PayloadHeaderPair ForgeRS (Ipv6Address src, Ipv6Address dst, Address hardwareAddress);
+  NdiscCache::Ipv6PayloadHeaderPair ForgeRS (Ipv6Address src, Ipv6Address dst,
+                                             Address hardwareAddress);
 
   /**
    * \brief Forge an Echo Request.
@@ -290,7 +297,8 @@ public:
    * \param data the data
    * \return Echo Request packet (with IPv6 header)
    */
-  NdiscCache::Ipv6PayloadHeaderPair ForgeEchoRequest (Ipv6Address src, Ipv6Address dst, uint16_t id, uint16_t seq, Ptr<Packet> data);
+  NdiscCache::Ipv6PayloadHeaderPair ForgeEchoRequest (Ipv6Address src, Ipv6Address dst, uint16_t id,
+                                                      uint16_t seq, Ptr<Packet> data);
 
   /**
    * \brief Receive method.
@@ -299,8 +307,7 @@ public:
    * \param interface the interface from which the packet is coming
    * \returns the receive status
    */
-  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p,
-                                               Ipv4Header const &header,
+  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p, Ipv4Header const& header,
                                                Ptr<Ipv4Interface> interface);
 
   /**
@@ -310,8 +317,7 @@ public:
    * \param interface the interface from which the packet is coming
    * \returns the receive status
    */
-  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p,
-                                               Ipv6Header const &header,
+  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p, Ipv6Header const& header,
                                                Ptr<Ipv6Interface> interface);
 
   /**
@@ -332,7 +338,8 @@ public:
    * \param hardwareDestination hardware address
    * \return true if the address is in the ND cache, the hardwareDestination is updated.
    */
-  virtual bool Lookup (Ipv6Address dst, Ptr<NetDevice> device, Ptr<NdiscCache> cache, Address* hardwareDestination);
+  virtual bool Lookup (Ipv6Address dst, Ptr<NetDevice> device, Ptr<NdiscCache> cache,
+                       Address* hardwareDestination);
 
   /**
    * \brief Lookup in the ND cache for the IPv6 address (similar as ARP protocol).
@@ -346,7 +353,8 @@ public:
    * \param hardwareDestination hardware address
    * \return true if the address is in the ND cache, the hardwareDestination is updated.
    */
-  virtual bool Lookup (Ptr<Packet> p, const Ipv6Header & ipHeader, Ipv6Address dst, Ptr<NetDevice> device, Ptr<NdiscCache> cache, Address* hardwareDestination);
+  virtual bool Lookup (Ptr<Packet> p, const Ipv6Header& ipHeader, Ipv6Address dst,
+                       Ptr<NetDevice> device, Ptr<NdiscCache> cache, Address* hardwareDestination);
 
   /**
    * \brief Send a Router Solicitation.
@@ -354,7 +362,7 @@ public:
    * \param dst destination address (usually ff02::2 i.e., all-routers)
    * \param hardwareAddress link-layer address (SHOULD be included if src is not ::)
    */
-  void SendRS (Ipv6Address src, Ipv6Address dst,  Address hardwareAddress);
+  void SendRS (Ipv6Address src, Ipv6Address dst, Address hardwareAddress);
 
   /**
    * \brief Create a neighbor cache.
@@ -392,7 +400,7 @@ protected:
    */
   virtual void DoDispose ();
 
-  typedef std::list<Ptr<NdiscCache> > CacheList; //!< container of NdiscCaches
+  typedef std::list<Ptr<NdiscCache>> CacheList; //!< container of NdiscCaches
 
   /**
    * \brief Notify an ICMPv6 reception to upper layers (if requested).
@@ -402,8 +410,7 @@ protected:
    * \param ipHeader the IP header carried by the ICMP
    * \param payload the data carried by the ICMP
    */
-  void Forward (Ipv6Address source, Icmpv6Header icmp,
-                uint32_t info, Ipv6Header ipHeader,
+  void Forward (Ipv6Address source, Icmpv6Header icmp, uint32_t info, Ipv6Header ipHeader,
                 const uint8_t payload[8]);
 
   /**
@@ -413,7 +420,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleNS (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleNS (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                 Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Receive Router Solicitation method.
@@ -422,7 +430,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleRS (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleRS (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                 Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Router Solicitation Timeout handler.
@@ -430,7 +439,7 @@ protected:
    * \param dst destination address (usually ff02::2 i.e all-routers)
    * \param hardwareAddress link-layer address (SHOULD be included if src is not ::)
    */
-  virtual void HandleRsTimeout (Ipv6Address src, Ipv6Address dst,  Address hardwareAddress);
+  virtual void HandleRsTimeout (Ipv6Address src, Ipv6Address dst, Address hardwareAddress);
 
   /**
    * \brief Receive Router Advertisement method.
@@ -439,7 +448,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleRA (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleRA (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                 Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Receive Echo Request method.
@@ -448,7 +458,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleEchoRequest (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleEchoRequest (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                          Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Receive Neighbor Advertisement method.
@@ -457,7 +468,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleNA (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleNA (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                 Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Receive Redirection method.
@@ -466,7 +478,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleRedirection (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleRedirection (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                          Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Receive Destination Unreachable method.
@@ -475,7 +488,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleDestinationUnreachable (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleDestinationUnreachable (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                                     Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Receive Time Exceeded method.
@@ -484,7 +498,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleTimeExceeded (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleTimeExceeded (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                           Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Receive Packet Too Big method.
@@ -493,7 +508,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandlePacketTooBig (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandlePacketTooBig (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                           Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Receive Parameter Error method.
@@ -502,7 +518,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void HandleParameterError (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void HandleParameterError (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                             Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Link layer address option processing.
@@ -511,7 +528,8 @@ protected:
    * \param dst destination address
    * \param interface the interface from which the packet is coming
    */
-  void ReceiveLLA (Icmpv6OptionLinkLayerAddress lla, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface);
+  void ReceiveLLA (Icmpv6OptionLinkLayerAddress lla, Ipv6Address const& src, Ipv6Address const& dst,
+                   Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Get the cache corresponding to the device.
@@ -572,7 +590,7 @@ protected:
    *
    * Zero indicate a first transmission, greater than zero means retranmsisisons.
    */
-  uint32_t m_rsRetransmissionCount {0};
+  uint32_t m_rsRetransmissionCount{ 0 };
 
   /**
    * \brief Previous multicast RS retransmissions timeout [\RFC{7559}].
@@ -625,10 +643,8 @@ protected:
   EventId m_handleRsTimeoutEvent;
 
   IpL4Protocol::DownTargetCallback6 m_downTarget; //!< callback to Ipv6::Send
-
 };
 
 } /* namespace ns3 */
 
 #endif /* ICMPV6_L4_PROTOCOL_H */
-

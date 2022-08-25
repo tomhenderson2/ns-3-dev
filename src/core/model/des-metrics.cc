@@ -18,7 +18,6 @@
  * Author: Peter D. Barnes, Jr. <pdbarnes@llnl.gov>
  */
 
-
 /**
  * @file
  * @ingroup simulator
@@ -26,20 +25,21 @@
  */
 
 #include "des-metrics.h"
+
 #include "simulator.h"
 #include "system-path.h"
 
-#include <ctime>    // time_t, time()
+#include <ctime> // time_t, time()
 #include <sstream>
 #include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 /* static */
 std::string DesMetrics::m_outputDir; // = "";
 
 void
-DesMetrics::Initialize (std::vector<std::string> args, std::string outDir /* = "" */ )
+DesMetrics::Initialize (std::vector<std::string> args, std::string outDir /* = "" */)
 {
   if (m_initialized)
     {
@@ -67,8 +67,8 @@ DesMetrics::Initialize (std::vector<std::string> args, std::string outDir /* = "
 
   time_t current_time;
   time (&current_time);
-  const char * date = ctime (&current_time);
-  std::string capture_date (date, 24);  // discard trailing newline from ctime
+  const char* date = ctime (&current_time);
+  std::string capture_date (date, 24); // discard trailing newline from ctime
 
   m_os.open (jsonFile.c_str ());
   m_os << "{" << std::endl;
@@ -95,17 +95,16 @@ DesMetrics::Initialize (std::vector<std::string> args, std::string outDir /* = "
   m_os << " \"events\" : [" << std::endl;
 
   m_separator = ' ';
-
 }
 
 void
-DesMetrics::Trace (const Time & now, const Time & delay)
+DesMetrics::Trace (const Time& now, const Time& delay)
 {
   TraceWithContext (Simulator::GetContext (), now, delay);
 }
 
 void
-DesMetrics::TraceWithContext (uint32_t context, const Time & now, const Time & delay)
+DesMetrics::TraceWithContext (uint32_t context, const Time& now, const Time& delay)
 {
   if (!m_initialized)
     {
@@ -124,14 +123,11 @@ DesMetrics::TraceWithContext (uint32_t context, const Time & now, const Time & d
   int32_t send = (sendCtx != Simulator::NO_CONTEXT) ? (int32_t)sendCtx : -1;
   int32_t recv = (context != Simulator::NO_CONTEXT) ? (int32_t)context : -1;
 
-  ss <<                                 "  [\""
-     << send                         << "\",\""
-     << now.GetTimeStep ()           << "\",\""
-     << recv                         << "\",\""
+  ss << "  [\"" << send << "\",\"" << now.GetTimeStep () << "\",\"" << recv << "\",\""
      << (now + delay).GetTimeStep () << "\"]";
 
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
     m_os << ss.str ();
   }
 
@@ -146,7 +142,7 @@ DesMetrics::~DesMetrics (void)
 void
 DesMetrics::Close (void)
 {
-  m_os << std::endl;    // Finish the last event line
+  m_os << std::endl; // Finish the last event line
 
   m_os << " ]" << std::endl;
   m_os << "}" << std::endl;
@@ -155,7 +151,4 @@ DesMetrics::Close (void)
   m_initialized = false;
 }
 
-
-
 } // namespace ns3
-

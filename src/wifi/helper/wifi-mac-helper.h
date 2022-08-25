@@ -24,8 +24,8 @@
 #include "ns3/object-factory.h"
 #include "ns3/wifi-standards.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class WifiMac;
 class WifiNetDevice;
 
@@ -34,12 +34,12 @@ class WifiNetDevice;
  *
  * This class can create MACs of type ns3::ApWifiMac, ns3::StaWifiMac and ns3::AdhocWifiMac.
  * Its purpose is to allow a WifiHelper to configure and install WifiMac objects on a collection
- * of nodes. The WifiMac objects themselves are mainly composed of TxMiddle, RxMiddle, ChannelAccessManager,
- * FrameExchangeManager, WifiRemoteStationManager, MpduAggregator and MsduAggregartor objects, so this helper
- * offers the opportunity to configure attribute values away from their default values, on a
- * per-NodeContainer basis. By default, it creates an Adhoc MAC layer without QoS. Typically,
- * it is used to set type and attribute values, then hand this object over to the WifiHelper that
- * finishes the job of installing.
+ * of nodes. The WifiMac objects themselves are mainly composed of TxMiddle, RxMiddle,
+ * ChannelAccessManager, FrameExchangeManager, WifiRemoteStationManager, MpduAggregator and
+ * MsduAggregartor objects, so this helper offers the opportunity to configure attribute values away
+ * from their default values, on a per-NodeContainer basis. By default, it creates an Adhoc MAC
+ * layer without QoS. Typically, it is used to set type and attribute values, then hand this object
+ * over to the WifiHelper that finishes the job of installing.
  *
  * This class may be further subclassed (WaveMacHelper is an example of this).
  *
@@ -108,23 +108,21 @@ public:
    */
   virtual Ptr<WifiMac> Create (Ptr<WifiNetDevice> device, WifiStandard standard) const;
 
-
 protected:
-  ObjectFactory m_mac;                ///< MAC object factory
-  ObjectFactory m_protectionManager;  ///< Factory to create a protection manager
-  ObjectFactory m_ackManager;         ///< Factory to create an acknowledgment manager
-  ObjectFactory m_muScheduler;        ///< Multi-user Scheduler object factory
+  ObjectFactory m_mac; ///< MAC object factory
+  ObjectFactory m_protectionManager; ///< Factory to create a protection manager
+  ObjectFactory m_ackManager; ///< Factory to create an acknowledgment manager
+  ObjectFactory m_muScheduler; ///< Multi-user Scheduler object factory
 };
 
 } // namespace ns3
-
 
 /***************************************************************
  *  Implementation of the templates declared above.
  ***************************************************************/
 
-namespace ns3 {
-
+namespace ns3
+{
 template <typename... Args>
 void
 WifiMacHelper::SetType (std::string type, Args&&... args)

@@ -19,22 +19,19 @@
  *         Marco Miozzo <mmiozzo@cttc.es>
  */
 
-
 #ifndef TRACE_FADING_LOSS_MODEL_H
 #define TRACE_FADING_LOSS_MODEL_H
 
+#include "ns3/random-variable-stream.h"
 
+#include <map>
+#include <ns3/nstime.h>
 #include <ns3/object.h>
 #include <ns3/spectrum-propagation-loss-model.h>
-#include <map>
-#include "ns3/random-variable-stream.h"
-#include <ns3/nstime.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 class MobilityModel;
-
 
 /**
  * \ingroup spectrum
@@ -58,18 +55,17 @@ public:
   /**
    * \brief The couple of mobility node that form a fading channel realization
    */
-  typedef std::pair<Ptr<const MobilityModel>, Ptr<const MobilityModel> > ChannelRealizationId_t;
+  typedef std::pair<Ptr<const MobilityModel>, Ptr<const MobilityModel>> ChannelRealizationId_t;
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
-
 
 private:
   /**
@@ -84,32 +80,31 @@ private:
                                                    Ptr<const MobilityModel> b) const;
 
   /**
-  * \brief Get the value for a particular sub channel and a given speed
-  * \param subChannel the sub channel for which a value is requested
-  * \param speed the relative speed of the two devices
-  * \return the loss for a particular sub channel
-  */
+   * \brief Get the value for a particular sub channel and a given speed
+   * \param subChannel the sub channel for which a value is requested
+   * \param speed the relative speed of the two devices
+   * \return the loss for a particular sub channel
+   */
   double GetValue (int subChannel, double speed);
 
   /**
-  * \brief Set the trace file name
-  * \param fileName the trace file
-  */
+   * \brief Set the trace file name
+   * \param fileName the trace file
+   */
   void SetTraceFileName (std::string fileName);
   /**
-  * \brief Set the trace time
-  * \param t the trace time
-  */
+   * \brief Set the trace time
+   * \param t the trace time
+   */
   void SetTraceLength (Time t);
 
   /// Load trace function
   void LoadTrace ();
 
+  mutable std::map<ChannelRealizationId_t, int> m_windowOffsetsMap; ///< windows offsets map
 
-
-  mutable std::map <ChannelRealizationId_t, int > m_windowOffsetsMap; ///< windows offsets map
-
-  mutable std::map <ChannelRealizationId_t, Ptr<UniformRandomVariable> > m_startVariableMap; ///< start variable map
+  mutable std::map<ChannelRealizationId_t, Ptr<UniformRandomVariable>>
+      m_startVariableMap; ///< start variable map
 
   /**
    * Vector with fading samples in time domain (for a fixed RB)
@@ -120,12 +115,9 @@ private:
    */
   typedef std::vector<FadingTraceSample> FadingTrace;
 
-
-
   std::string m_traceFile; ///< the trace file name
 
   FadingTrace m_fadingTrace; ///< fading trace
-
 
   Time m_traceLength; ///< the trace time
   uint32_t m_samplesNum; ///< number of samples
@@ -137,10 +129,7 @@ private:
   mutable uint64_t m_lastStream; ///< the last stream
   uint64_t m_streamSetSize; ///< stream set size
   mutable bool m_streamsAssigned; ///< is streams assigned?
-
 };
-
-
 
 } // namespace ns3
 

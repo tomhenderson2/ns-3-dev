@@ -20,14 +20,13 @@
 #ifndef IPV6_LIST_ROUTING_HELPER_H
 #define IPV6_LIST_ROUTING_HELPER_H
 
-#include <stdint.h>
-
-#include <list>
-
 #include "ns3/ipv6-routing-helper.h"
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup ipv6Helpers
  *
@@ -55,10 +54,10 @@ public:
    * initialized instance (Copy Constructor).
    * \param o object to be copied
    */
-  Ipv6ListRoutingHelper (const Ipv6ListRoutingHelper &o);
+  Ipv6ListRoutingHelper (const Ipv6ListRoutingHelper& o);
 
   // Delete assignment operator to avoid misuse
-  Ipv6ListRoutingHelper &operator= (const Ipv6ListRoutingHelper &) = delete;
+  Ipv6ListRoutingHelper& operator= (const Ipv6ListRoutingHelper&) = delete;
 
   /**
    * \returns pointer to clone of this Ipv6ListRoutingHelper
@@ -78,7 +77,7 @@ public:
    * an ns3::Ipv6ListRouting object and add in it routing protocols
    * created with the helpers.
    */
-  void Add (const Ipv6RoutingHelper &routing, int16_t priority);
+  void Add (const Ipv6RoutingHelper& routing, int16_t priority);
   /**
    * \param node the node on which the routing protocol will run
    * \returns a newly-created routing protocol
@@ -86,14 +85,14 @@ public:
    * This method will be called by ns3::InternetStackHelper::Install
    */
   virtual Ptr<Ipv6RoutingProtocol> Create (Ptr<Node> node) const;
+
 private:
   /**
    * \brief Container for pairs of Ipv6RoutingHelper pointer / priority.
    */
-  std::list<std::pair<const Ipv6RoutingHelper *,int16_t> > m_list;
+  std::list<std::pair<const Ipv6RoutingHelper*, int16_t>> m_list;
 };
 
 } // namespace ns3
 
 #endif /* IPV6_LIST_ROUTING_HELPER_H */
-

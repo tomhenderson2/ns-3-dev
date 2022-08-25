@@ -32,39 +32,35 @@
 #ifndef LTE_MI_ERROR_MODEL_H
 #define LTE_MI_ERROR_MODEL_H
 
-
 #include <list>
-#include <vector>
-#include <ns3/ptr.h>
-#include <stdint.h>
-#include <ns3/spectrum-value.h>
 #include <ns3/lte-harq-phy.h>
+#include <ns3/ptr.h>
+#include <ns3/spectrum-value.h>
+#include <stdint.h>
+#include <vector>
 
-
-
-
-namespace ns3 {
-
-  /// PDCCH PCFICH curve size
-  const uint16_t PDCCH_PCFICH_CURVE_SIZE = 46;
-  /// MI map QPSK size
-  const uint16_t MI_MAP_QPSK_SIZE = 797;
-  /// MI map 16QAM size
-  const uint16_t MI_MAP_16QAM_SIZE = 994;
-  /// MI map 64QAM size
-  const uint16_t MI_MAP_64QAM_SIZE = 752;
-  /// MI QPSK maximum ID
-  const uint16_t MI_QPSK_MAX_ID = 9;
-  /// MI 16QAM maximum ID
-  const uint16_t MI_16QAM_MAX_ID = 16;
-  /// MI 64QAM maximum ID
-  const uint16_t MI_64QAM_MAX_ID = 28;  // 29,30 and 31 are reserved
-  /// MI QPSK BLER maximum ID
-  const uint16_t MI_QPSK_BLER_MAX_ID = 12; // MI_QPSK_MAX_ID + 3 RETX
-  /// MI 16QAM BLER maximum ID
-  const uint16_t MI_16QAM_BLER_MAX_ID = 22;
-  /// MI 64QAM BLER maximum ID
-  const uint16_t MI_64QAM_BLER_MAX_ID = 37;
+namespace ns3
+{
+/// PDCCH PCFICH curve size
+const uint16_t PDCCH_PCFICH_CURVE_SIZE = 46;
+/// MI map QPSK size
+const uint16_t MI_MAP_QPSK_SIZE = 797;
+/// MI map 16QAM size
+const uint16_t MI_MAP_16QAM_SIZE = 994;
+/// MI map 64QAM size
+const uint16_t MI_MAP_64QAM_SIZE = 752;
+/// MI QPSK maximum ID
+const uint16_t MI_QPSK_MAX_ID = 9;
+/// MI 16QAM maximum ID
+const uint16_t MI_16QAM_MAX_ID = 16;
+/// MI 64QAM maximum ID
+const uint16_t MI_64QAM_MAX_ID = 28; // 29,30 and 31 are reserved
+/// MI QPSK BLER maximum ID
+const uint16_t MI_QPSK_BLER_MAX_ID = 12; // MI_QPSK_MAX_ID + 3 RETX
+/// MI 16QAM BLER maximum ID
+const uint16_t MI_16QAM_BLER_MAX_ID = 22;
+/// MI 64QAM BLER maximum ID
+const uint16_t MI_64QAM_BLER_MAX_ID = 37;
 
 /// TbStats_t structure
 struct TbStats_t
@@ -73,22 +69,16 @@ struct TbStats_t
   double mi; ///< Mutual information
 };
 
-
-
 /**
  * This class provides the BLER estimation based on mutual information metrics
  */
 class LteMiErrorModel
 {
-
 public:
-
   /**
-   * \brief find the mmib (mean mutual information per bit) for different modulations of the specified TB
-   * \param sinr the perceived sinr values in the whole bandwidth in Watt
-   * \param map the active RBs for the TB
-   * \param mcs the MCS of the TB
-   * \return the mmib
+   * \brief find the mmib (mean mutual information per bit) for different modulations of the
+   * specified TB \param sinr the perceived sinr values in the whole bandwidth in Watt \param map
+   * the active RBs for the TB \param mcs the MCS of the TB \return the mmib
    */
   static double Mib (const SpectrumValue& sinr, const std::vector<int>& map, uint8_t mcs);
   /**
@@ -109,22 +99,19 @@ public:
    * \param miHistory MI of past transmissions (in case of retx)
    * \return the TB error rate and MI
    */
-  static TbStats_t GetTbDecodificationStats (const SpectrumValue& sinr, const std::vector<int>& map, uint16_t size, uint8_t mcs, HarqProcessInfoList_t miHistory);
+  static TbStats_t GetTbDecodificationStats (const SpectrumValue& sinr, const std::vector<int>& map,
+                                             uint16_t size, uint8_t mcs,
+                                             HarqProcessInfoList_t miHistory);
 
   /**
-  * \brief run the error-model algorithm for the specified PCFICH+PDCCH channels
-  * \param sinr the perceived sinr values in the whole bandwidth in Watt
-  * \return the decodification error of the PCFICH+PDCCH channels
-  */
+   * \brief run the error-model algorithm for the specified PCFICH+PDCCH channels
+   * \param sinr the perceived sinr values in the whole bandwidth in Watt
+   * \return the decodification error of the PCFICH+PDCCH channels
+   */
   static double GetPcfichPdcchError (const SpectrumValue& sinr);
 
-
-//private:
-
-
-
+  // private:
 };
-
 
 } // namespace ns3
 

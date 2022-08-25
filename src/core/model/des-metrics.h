@@ -30,14 +30,14 @@
 #include "nstime.h"
 #include "singleton.h"
 
-#include <stdint.h>    // uint32_t
 #include <fstream>
 #include <mutex>
+#include <stdint.h> // uint32_t
 #include <string>
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * @ingroup simulator
  *
@@ -70,8 +70,9 @@ namespace ns3 {
  "simulator_name" : "ns-3",
  "model_name" : "ipv4-raw",
  "capture_date" : "Fri May 27 00:34:27 2016",
- "command_line_arguments" : "ipv4-raw [ns3-dev-test-runner-debug] --test-name=ipv4-raw --stop-on-failure --fullness=QUICK --xml --tempdir=testpy-output/2016-05-27-04-33-35-CUT --out=testpy-output/2016-05-27-04-33-35-CUT/ipv4-raw.xml",
- "events" : [
+ "command_line_arguments" : "ipv4-raw [ns3-dev-test-runner-debug] --test-name=ipv4-raw
+--stop-on-failure --fullness=QUICK --xml --tempdir=testpy-output/2016-05-27-04-33-35-CUT
+--out=testpy-output/2016-05-27-04-33-35-CUT/ipv4-raw.xml", "events" : [
   ["0",0,"0",0],
   ["1",0,"0",0],
   ["0",0,"0",0],
@@ -108,7 +109,6 @@ namespace ns3 {
 class DesMetrics : public Singleton<DesMetrics>
 {
 public:
-
   /**
    * Open the DesMetrics trace file and print the header.
    *
@@ -126,7 +126,7 @@ public:
    * \param now [in] The local simulation time.
    * \param delay [in] The delay to the event.
    */
-  void Trace (const Time & now, const Time & delay);
+  void Trace (const Time& now, const Time& delay);
 
   /**
    * Trace an event (with context) at the time it is scheduled.
@@ -135,7 +135,7 @@ public:
    * \param now [in] The local simulation time.
    * \param delay [in] The delay to the event.
    */
-  void TraceWithContext (uint32_t context,  const Time & now, const Time & delay);
+  void TraceWithContext (uint32_t context, const Time& now, const Time& delay);
 
   /**
    * Destructor, closes the trace file.
@@ -143,7 +143,6 @@ public:
   ~DesMetrics (void);
 
 private:
-
   /** Close the output file. */
   void Close (void);
 
@@ -155,15 +154,14 @@ private:
    */
   static std::string m_outputDir;
 
-  bool m_initialized;    //!< Have we been initialized.
-  std::ofstream m_os;    //!< The output JSON trace file stream.
-  char m_separator;      //!< The separator between event records.
+  bool m_initialized; //!< Have we been initialized.
+  std::ofstream m_os; //!< The output JSON trace file stream.
+  char m_separator; //!< The separator between event records.
 
   /** Mutex to control access to the output file. */
   std::mutex m_mutex;
 
-};  // class DesMetrics
-
+}; // class DesMetrics
 
 } // namespace ns3
 

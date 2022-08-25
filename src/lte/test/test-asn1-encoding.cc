@@ -18,17 +18,16 @@
  * Author: Lluis Parcerisa <lparcerisa@cttc.cat>
  */
 
-#include "ns3/log.h"
-#include "ns3/string.h"
+#include "ns3/boolean.h"
 #include "ns3/double.h"
 #include "ns3/enum.h"
-#include "ns3/boolean.h"
-#include "ns3/test.h"
-#include "ns3/ptr.h"
-#include "ns3/packet.h"
-
+#include "ns3/log.h"
 #include "ns3/lte-rrc-header.h"
 #include "ns3/lte-rrc-sap.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -48,7 +47,8 @@ public:
    * \param pkt the packet
    * \returns the text string
    */
-  static std::string sprintPacketContentsHex (Ptr<Packet> pkt)
+  static std::string
+  sprintPacketContentsHex (Ptr<Packet> pkt)
   {
     uint32_t psize = pkt->GetSize ();
     uint8_t buffer[psize];
@@ -56,7 +56,7 @@ public:
     pkt->CopyData (buffer, psize);
     for (uint32_t i = 0; i < psize; i++)
       {
-        sprintf (&sbuffer[i * 3],"%02x ",buffer[i]);
+        sprintf (&sbuffer[i * 3], "%02x ", buffer[i]);
       }
     return std::string (sbuffer);
   }
@@ -66,7 +66,8 @@ public:
    * \param pkt the packet
    * \returns the text string
    */
-  static std::string sprintPacketContentsBin (Ptr<Packet> pkt)
+  static std::string
+  sprintPacketContentsBin (Ptr<Packet> pkt)
   {
     uint32_t psize = pkt->GetSize ();
     uint8_t buffer[psize];
@@ -83,7 +84,8 @@ public:
    * Function to log packet contents
    * \param pkt the packet
    */
-  static void LogPacketContents (Ptr<Packet> pkt)
+  static void
+  LogPacketContents (Ptr<Packet> pkt)
   {
     NS_LOG_DEBUG ("---- SERIALIZED PACKET CONTENTS (HEX): -------");
     NS_LOG_DEBUG ("Hex: " << TestUtils::sprintPacketContentsHex (pkt));
@@ -96,7 +98,8 @@ public:
    * \param s the string
    */
   template <class T>
-  static void LogPacketInfo (T source,std::string s)
+  static void
+  LogPacketInfo (T source, std::string s)
   {
     NS_LOG_DEBUG ("--------- " << s.data () << " INFO: -------");
     std::ostringstream oss (std::ostringstream::out);
@@ -132,13 +135,15 @@ public:
    * \param rrcd1 LteRrcSap::RadioResourceConfigDedicated # 1
    * \param rrcd2 LteRrcSap::RadioResourceConfigDedicated # 2
    */
-  void AssertEqualRadioResourceConfigDedicated (LteRrcSap::RadioResourceConfigDedicated rrcd1, LteRrcSap::RadioResourceConfigDedicated rrcd2);
+  void AssertEqualRadioResourceConfigDedicated (LteRrcSap::RadioResourceConfigDedicated rrcd1,
+                                                LteRrcSap::RadioResourceConfigDedicated rrcd2);
 
 protected:
   Ptr<Packet> packet; ///< the packet
 };
 
-RrcHeaderTestCase::RrcHeaderTestCase (std::string s) : TestCase (s)
+RrcHeaderTestCase::RrcHeaderTestCase (std::string s)
+    : TestCase (s)
 {
 }
 
@@ -147,7 +152,7 @@ RrcHeaderTestCase::CreateRadioResourceConfigDedicated ()
 {
   LteRrcSap::RadioResourceConfigDedicated rrd;
 
-  rrd.drbToReleaseList = std::list<uint8_t> (4,2);
+  rrd.drbToReleaseList = std::list<uint8_t> (4, 2);
 
   LteRrcSap::SrbToAddMod srbToAddMod;
   srbToAddMod.srbIdentity = 2;
@@ -159,7 +164,7 @@ RrcHeaderTestCase::CreateRadioResourceConfigDedicated ()
   logicalChannelConfig.logicalChannelGroup = 3;
   srbToAddMod.logicalChannelConfig = logicalChannelConfig;
 
-  rrd.srbToAddModList.insert (rrd.srbToAddModList.begin (),srbToAddMod);
+  rrd.srbToAddModList.insert (rrd.srbToAddModList.begin (), srbToAddMod);
 
   LteRrcSap::DrbToAddMod drbToAddMod;
   drbToAddMod.epsBearerIdentity = 1;
@@ -176,12 +181,13 @@ RrcHeaderTestCase::CreateRadioResourceConfigDedicated ()
   logicalChannelConfig2.logicalChannelGroup = 2;
   drbToAddMod.logicalChannelConfig = logicalChannelConfig2;
 
-  rrd.drbToAddModList.insert (rrd.drbToAddModList.begin (),drbToAddMod);
+  rrd.drbToAddModList.insert (rrd.drbToAddModList.begin (), drbToAddMod);
 
   rrd.havePhysicalConfigDedicated = true;
   LteRrcSap::PhysicalConfigDedicated physicalConfigDedicated;
   physicalConfigDedicated.haveSoundingRsUlConfigDedicated = true;
-  physicalConfigDedicated.soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
+  physicalConfigDedicated.soundingRsUlConfigDedicated.type
+      = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
   physicalConfigDedicated.soundingRsUlConfigDedicated.srsBandwidth = 2;
   physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex = 12;
 
@@ -197,9 +203,11 @@ RrcHeaderTestCase::CreateRadioResourceConfigDedicated ()
 }
 
 void
-RrcHeaderTestCase::AssertEqualRadioResourceConfigDedicated (LteRrcSap::RadioResourceConfigDedicated rrcd1, LteRrcSap::RadioResourceConfigDedicated rrcd2)
+RrcHeaderTestCase::AssertEqualRadioResourceConfigDedicated (
+    LteRrcSap::RadioResourceConfigDedicated rrcd1, LteRrcSap::RadioResourceConfigDedicated rrcd2)
 {
-  NS_TEST_ASSERT_MSG_EQ (rrcd1.srbToAddModList.size (), rrcd2.srbToAddModList.size (),"SrbToAddModList different sizes");
+  NS_TEST_ASSERT_MSG_EQ (rrcd1.srbToAddModList.size (), rrcd2.srbToAddModList.size (),
+                         "SrbToAddModList different sizes");
 
   std::list<LteRrcSap::SrbToAddMod> srcSrbToAddModList = rrcd1.srbToAddModList;
   std::list<LteRrcSap::SrbToAddMod>::iterator it1 = srcSrbToAddModList.begin ();
@@ -208,14 +216,22 @@ RrcHeaderTestCase::AssertEqualRadioResourceConfigDedicated (LteRrcSap::RadioReso
 
   for (; it1 != srcSrbToAddModList.end (); it1++, it2++)
     {
-      NS_TEST_ASSERT_MSG_EQ (it1->srbIdentity,it2->srbIdentity, "srbIdentity");
-      NS_TEST_ASSERT_MSG_EQ (it1->logicalChannelConfig.priority,it2->logicalChannelConfig.priority, "logicalChannelConfig.priority");
-      NS_TEST_ASSERT_MSG_EQ (it1->logicalChannelConfig.prioritizedBitRateKbps,it2->logicalChannelConfig.prioritizedBitRateKbps, "logicalChannelConfig.prioritizedBitRateKbps");
-      NS_TEST_ASSERT_MSG_EQ (it1->logicalChannelConfig.bucketSizeDurationMs,it2->logicalChannelConfig.bucketSizeDurationMs, "logicalChannelConfig.bucketSizeDurationMs");
-      NS_TEST_ASSERT_MSG_EQ (it1->logicalChannelConfig.logicalChannelGroup,it2->logicalChannelConfig.logicalChannelGroup, "logicalChannelConfig.logicalChannelGroup");
+      NS_TEST_ASSERT_MSG_EQ (it1->srbIdentity, it2->srbIdentity, "srbIdentity");
+      NS_TEST_ASSERT_MSG_EQ (it1->logicalChannelConfig.priority, it2->logicalChannelConfig.priority,
+                             "logicalChannelConfig.priority");
+      NS_TEST_ASSERT_MSG_EQ (it1->logicalChannelConfig.prioritizedBitRateKbps,
+                             it2->logicalChannelConfig.prioritizedBitRateKbps,
+                             "logicalChannelConfig.prioritizedBitRateKbps");
+      NS_TEST_ASSERT_MSG_EQ (it1->logicalChannelConfig.bucketSizeDurationMs,
+                             it2->logicalChannelConfig.bucketSizeDurationMs,
+                             "logicalChannelConfig.bucketSizeDurationMs");
+      NS_TEST_ASSERT_MSG_EQ (it1->logicalChannelConfig.logicalChannelGroup,
+                             it2->logicalChannelConfig.logicalChannelGroup,
+                             "logicalChannelConfig.logicalChannelGroup");
     }
 
-  NS_TEST_ASSERT_MSG_EQ (rrcd1.drbToAddModList.size (), rrcd2.drbToAddModList.size (),"DrbToAddModList different sizes");
+  NS_TEST_ASSERT_MSG_EQ (rrcd1.drbToAddModList.size (), rrcd2.drbToAddModList.size (),
+                         "DrbToAddModList different sizes");
 
   std::list<LteRrcSap::DrbToAddMod> srcDrbToAddModList = rrcd1.drbToAddModList;
   std::list<LteRrcSap::DrbToAddMod>::iterator it3 = srcDrbToAddModList.begin ();
@@ -224,19 +240,28 @@ RrcHeaderTestCase::AssertEqualRadioResourceConfigDedicated (LteRrcSap::RadioReso
 
   for (; it3 != srcDrbToAddModList.end (); it3++, it4++)
     {
-      NS_TEST_ASSERT_MSG_EQ (it3->epsBearerIdentity,it4->epsBearerIdentity, "epsBearerIdentity");
-      NS_TEST_ASSERT_MSG_EQ (it3->drbIdentity,it4->drbIdentity, "drbIdentity");
-      NS_TEST_ASSERT_MSG_EQ (it3->rlcConfig.choice,it4->rlcConfig.choice, "rlcConfig.choice");
-      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelIdentity,it4->logicalChannelIdentity, "logicalChannelIdentity");
-      NS_TEST_ASSERT_MSG_EQ (it3->epsBearerIdentity,it4->epsBearerIdentity, "epsBearerIdentity");
+      NS_TEST_ASSERT_MSG_EQ (it3->epsBearerIdentity, it4->epsBearerIdentity, "epsBearerIdentity");
+      NS_TEST_ASSERT_MSG_EQ (it3->drbIdentity, it4->drbIdentity, "drbIdentity");
+      NS_TEST_ASSERT_MSG_EQ (it3->rlcConfig.choice, it4->rlcConfig.choice, "rlcConfig.choice");
+      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelIdentity, it4->logicalChannelIdentity,
+                             "logicalChannelIdentity");
+      NS_TEST_ASSERT_MSG_EQ (it3->epsBearerIdentity, it4->epsBearerIdentity, "epsBearerIdentity");
 
-      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelConfig.priority,it4->logicalChannelConfig.priority, "logicalChannelConfig.priority");
-      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelConfig.prioritizedBitRateKbps,it4->logicalChannelConfig.prioritizedBitRateKbps, "logicalChannelConfig.prioritizedBitRateKbps");
-      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelConfig.bucketSizeDurationMs,it4->logicalChannelConfig.bucketSizeDurationMs, "logicalChannelConfig.bucketSizeDurationMs");
-      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelConfig.logicalChannelGroup,it4->logicalChannelConfig.logicalChannelGroup, "logicalChannelConfig.logicalChannelGroup");
+      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelConfig.priority, it4->logicalChannelConfig.priority,
+                             "logicalChannelConfig.priority");
+      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelConfig.prioritizedBitRateKbps,
+                             it4->logicalChannelConfig.prioritizedBitRateKbps,
+                             "logicalChannelConfig.prioritizedBitRateKbps");
+      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelConfig.bucketSizeDurationMs,
+                             it4->logicalChannelConfig.bucketSizeDurationMs,
+                             "logicalChannelConfig.bucketSizeDurationMs");
+      NS_TEST_ASSERT_MSG_EQ (it3->logicalChannelConfig.logicalChannelGroup,
+                             it4->logicalChannelConfig.logicalChannelGroup,
+                             "logicalChannelConfig.logicalChannelGroup");
     }
 
-  NS_TEST_ASSERT_MSG_EQ (rrcd1.drbToReleaseList.size (), rrcd2.drbToReleaseList.size (),"DrbToReleaseList different sizes");
+  NS_TEST_ASSERT_MSG_EQ (rrcd1.drbToReleaseList.size (), rrcd2.drbToReleaseList.size (),
+                         "DrbToReleaseList different sizes");
 
   std::list<uint8_t> srcDrbToReleaseList = rrcd1.drbToReleaseList;
   std::list<uint8_t> dstDrbToReleaseList = rrcd2.drbToReleaseList;
@@ -245,10 +270,11 @@ RrcHeaderTestCase::AssertEqualRadioResourceConfigDedicated (LteRrcSap::RadioReso
 
   for (; it5 != srcDrbToReleaseList.end (); it5++, it6++)
     {
-      NS_TEST_ASSERT_MSG_EQ (*it5, *it6,"element != in DrbToReleaseList");
+      NS_TEST_ASSERT_MSG_EQ (*it5, *it6, "element != in DrbToReleaseList");
     }
 
-  NS_TEST_ASSERT_MSG_EQ (rrcd1.havePhysicalConfigDedicated,rrcd2.havePhysicalConfigDedicated, "HavePhysicalConfigDedicated");
+  NS_TEST_ASSERT_MSG_EQ (rrcd1.havePhysicalConfigDedicated, rrcd2.havePhysicalConfigDedicated,
+                         "HavePhysicalConfigDedicated");
 
   if (rrcd1.havePhysicalConfigDedicated)
     {
@@ -263,9 +289,10 @@ RrcHeaderTestCase::AssertEqualRadioResourceConfigDedicated (LteRrcSap::RadioReso
                              rrcd2.physicalConfigDedicated.soundingRsUlConfigDedicated.srsBandwidth,
                              "soundingRsUlConfigDedicated.srsBandwidth");
 
-      NS_TEST_ASSERT_MSG_EQ (rrcd1.physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex,
-                             rrcd2.physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex,
-                             "soundingRsUlConfigDedicated.srsConfigIndex");
+      NS_TEST_ASSERT_MSG_EQ (
+          rrcd1.physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex,
+          rrcd2.physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex,
+          "soundingRsUlConfigDedicated.srsConfigIndex");
 
       NS_TEST_ASSERT_MSG_EQ (rrcd1.physicalConfigDedicated.haveAntennaInfoDedicated,
                              rrcd2.physicalConfigDedicated.haveAntennaInfoDedicated,
@@ -304,7 +331,8 @@ public:
   virtual void DoRun (void);
 };
 
-RrcConnectionRequestTestCase::RrcConnectionRequestTestCase () : RrcHeaderTestCase ("Testing RrcConnectionRequest")
+RrcConnectionRequestTestCase::RrcConnectionRequestTestCase ()
+    : RrcHeaderTestCase ("Testing RrcConnectionRequest")
 {
 }
 
@@ -321,7 +349,7 @@ RrcConnectionRequestTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionRequestHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionRequestHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -334,11 +362,11 @@ RrcConnectionRequestTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionRequestHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionRequestHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetMmec (),destination.GetMmec (), "Different m_mmec!");
-  NS_TEST_ASSERT_MSG_EQ (source.GetMtmsi (),destination.GetMtmsi (), "Different m_mTmsi!");
+  NS_TEST_ASSERT_MSG_EQ (source.GetMmec (), destination.GetMmec (), "Different m_mmec!");
+  NS_TEST_ASSERT_MSG_EQ (source.GetMtmsi (), destination.GetMtmsi (), "Different m_mTmsi!");
 
   packet = 0;
 }
@@ -356,7 +384,8 @@ public:
   virtual void DoRun (void);
 };
 
-RrcConnectionSetupTestCase::RrcConnectionSetupTestCase () : RrcHeaderTestCase ("Testing RrcConnectionSetupTestCase")
+RrcConnectionSetupTestCase::RrcConnectionSetupTestCase ()
+    : RrcHeaderTestCase ("Testing RrcConnectionSetupTestCase")
 {
 }
 
@@ -374,7 +403,7 @@ RrcConnectionSetupTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionSetupHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionSetupHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -387,12 +416,14 @@ RrcConnectionSetupTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionSetupHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionSetupHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),destination.GetRrcTransactionIdentifier (), "RrcTransactionIdentifier");
+  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),
+                         destination.GetRrcTransactionIdentifier (), "RrcTransactionIdentifier");
 
-  AssertEqualRadioResourceConfigDedicated (source.GetRadioResourceConfigDedicated (),destination.GetRadioResourceConfigDedicated ());
+  AssertEqualRadioResourceConfigDedicated (source.GetRadioResourceConfigDedicated (),
+                                           destination.GetRadioResourceConfigDedicated ());
 
   packet = 0;
 }
@@ -410,7 +441,8 @@ public:
   virtual void DoRun (void);
 };
 
-RrcConnectionSetupCompleteTestCase::RrcConnectionSetupCompleteTestCase () : RrcHeaderTestCase ("Testing RrcConnectionSetupCompleteTestCase")
+RrcConnectionSetupCompleteTestCase::RrcConnectionSetupCompleteTestCase ()
+    : RrcHeaderTestCase ("Testing RrcConnectionSetupCompleteTestCase")
 {
 }
 
@@ -427,7 +459,7 @@ RrcConnectionSetupCompleteTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionSetupCompleteHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionSetupCompleteHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -440,10 +472,11 @@ RrcConnectionSetupCompleteTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionSetupCompleteHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionSetupCompleteHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),destination.GetRrcTransactionIdentifier (), "RrcTransactionIdentifier");
+  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),
+                         destination.GetRrcTransactionIdentifier (), "RrcTransactionIdentifier");
 
   packet = 0;
 }
@@ -462,7 +495,7 @@ public:
 };
 
 RrcConnectionReconfigurationCompleteTestCase::RrcConnectionReconfigurationCompleteTestCase ()
-  : RrcHeaderTestCase ("Testing RrcConnectionReconfigurationCompleteTestCase")
+    : RrcHeaderTestCase ("Testing RrcConnectionReconfigurationCompleteTestCase")
 {
 }
 
@@ -479,7 +512,7 @@ RrcConnectionReconfigurationCompleteTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionReconfigurationCompleteHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionReconfigurationCompleteHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -492,10 +525,11 @@ RrcConnectionReconfigurationCompleteTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionReconfigurationCompleteHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionReconfigurationCompleteHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),destination.GetRrcTransactionIdentifier (), "RrcTransactionIdentifier");
+  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),
+                         destination.GetRrcTransactionIdentifier (), "RrcTransactionIdentifier");
 
   packet = 0;
 }
@@ -514,7 +548,7 @@ public:
 };
 
 RrcConnectionReconfigurationTestCase::RrcConnectionReconfigurationTestCase ()
-  : RrcHeaderTestCase ("Testing RrcConnectionReconfigurationTestCase")
+    : RrcHeaderTestCase ("Testing RrcConnectionReconfigurationTestCase")
 {
 }
 
@@ -590,24 +624,28 @@ RrcConnectionReconfigurationTestCase::DoRun (void)
   reportConfigToAddMod.reportConfigId = 22;
   reportConfigToAddMod.reportConfigEutra.triggerType = LteRrcSap::ReportConfigEutra::EVENT;
   reportConfigToAddMod.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A2;
-  reportConfigToAddMod.reportConfigEutra.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRP;
+  reportConfigToAddMod.reportConfigEutra.threshold1.choice
+      = LteRrcSap::ThresholdEutra::THRESHOLD_RSRP;
   reportConfigToAddMod.reportConfigEutra.threshold1.range = 15;
-  reportConfigToAddMod.reportConfigEutra.threshold2.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
+  reportConfigToAddMod.reportConfigEutra.threshold2.choice
+      = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
   reportConfigToAddMod.reportConfigEutra.threshold2.range = 10;
   reportConfigToAddMod.reportConfigEutra.reportOnLeave = true;
   reportConfigToAddMod.reportConfigEutra.a3Offset = -25;
   reportConfigToAddMod.reportConfigEutra.hysteresis = 18;
   reportConfigToAddMod.reportConfigEutra.timeToTrigger = 100;
-  reportConfigToAddMod.reportConfigEutra.purpose = LteRrcSap::ReportConfigEutra::REPORT_STRONGEST_CELLS;
+  reportConfigToAddMod.reportConfigEutra.purpose
+      = LteRrcSap::ReportConfigEutra::REPORT_STRONGEST_CELLS;
   reportConfigToAddMod.reportConfigEutra.triggerQuantity = LteRrcSap::ReportConfigEutra::RSRQ;
-  reportConfigToAddMod.reportConfigEutra.reportQuantity = LteRrcSap::ReportConfigEutra::SAME_AS_TRIGGER_QUANTITY;
+  reportConfigToAddMod.reportConfigEutra.reportQuantity
+      = LteRrcSap::ReportConfigEutra::SAME_AS_TRIGGER_QUANTITY;
   reportConfigToAddMod.reportConfigEutra.maxReportCells = 5;
   reportConfigToAddMod.reportConfigEutra.reportInterval = LteRrcSap::ReportConfigEutra::MIN60;
   reportConfigToAddMod.reportConfigEutra.reportAmount = 16;
   msg.measConfig.reportConfigToAddModList.push_back (reportConfigToAddMod);
 
   // Set measIdToAddModList
-  LteRrcSap::MeasIdToAddMod measIdToAddMod,measIdToAddMod2;
+  LteRrcSap::MeasIdToAddMod measIdToAddMod, measIdToAddMod2;
   measIdToAddMod.measId = 7;
   measIdToAddMod.measObjectId = 6;
   measIdToAddMod.reportConfigId = 5;
@@ -629,20 +667,26 @@ RrcConnectionReconfigurationTestCase::DoRun (void)
   msg.mobilityControlInfo.haveRachConfigDedicated = true;
   msg.mobilityControlInfo.rachConfigDedicated.raPreambleIndex = 2;
   msg.mobilityControlInfo.rachConfigDedicated.raPrachMaskIndex = 2;
-  msg.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.preambleInfo.numberOfRaPreambles = 4;
-  msg.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.preambleTransMax = 3;
-  msg.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.raResponseWindowSize = 6;
+  msg.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.preambleInfo
+      .numberOfRaPreambles
+      = 4;
+  msg.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo
+      .preambleTransMax
+      = 3;
+  msg.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo
+      .raResponseWindowSize
+      = 6;
 
   msg.haveRadioResourceConfigDedicated = true;
 
   msg.radioResourceConfigDedicated = CreateRadioResourceConfigDedicated ();
 
-  msg.haveNonCriticalExtension = false; //Danilo
+  msg.haveNonCriticalExtension = false; // Danilo
   RrcConnectionReconfigurationHeader source;
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionReconfigurationHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionReconfigurationHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -655,21 +699,36 @@ RrcConnectionReconfigurationTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionReconfigurationHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionReconfigurationHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),destination.GetRrcTransactionIdentifier (), "RrcTransactionIdentifier");
-  NS_TEST_ASSERT_MSG_EQ (source.GetHaveMeasConfig (),destination.GetHaveMeasConfig (), "GetHaveMeasConfig");
-  NS_TEST_ASSERT_MSG_EQ (source.GetHaveMobilityControlInfo (),destination.GetHaveMobilityControlInfo (), "GetHaveMobilityControlInfo");
-  NS_TEST_ASSERT_MSG_EQ (source.GetHaveRadioResourceConfigDedicated (),destination.GetHaveRadioResourceConfigDedicated (), "GetHaveRadioResourceConfigDedicated");
+  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),
+                         destination.GetRrcTransactionIdentifier (), "RrcTransactionIdentifier");
+  NS_TEST_ASSERT_MSG_EQ (source.GetHaveMeasConfig (), destination.GetHaveMeasConfig (),
+                         "GetHaveMeasConfig");
+  NS_TEST_ASSERT_MSG_EQ (source.GetHaveMobilityControlInfo (),
+                         destination.GetHaveMobilityControlInfo (), "GetHaveMobilityControlInfo");
+  NS_TEST_ASSERT_MSG_EQ (source.GetHaveRadioResourceConfigDedicated (),
+                         destination.GetHaveRadioResourceConfigDedicated (),
+                         "GetHaveRadioResourceConfigDedicated");
 
-  if ( source.GetHaveMobilityControlInfo () )
+  if (source.GetHaveMobilityControlInfo ())
     {
-      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().targetPhysCellId,destination.GetMobilityControlInfo ().targetPhysCellId, "GetMobilityControlInfo().targetPhysCellId");
-      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().haveCarrierFreq,destination.GetMobilityControlInfo ().haveCarrierFreq, "GetMobilityControlInfo().haveCarrierFreq");
-      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().haveCarrierBandwidth,destination.GetMobilityControlInfo ().haveCarrierBandwidth, "GetMobilityControlInfo().haveCarrierBandwidth");
-      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().newUeIdentity,destination.GetMobilityControlInfo ().newUeIdentity, "GetMobilityControlInfo().newUeIdentity");
-      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().haveRachConfigDedicated,destination.GetMobilityControlInfo ().haveRachConfigDedicated, "GetMobilityControlInfo().haveRachConfigDedicated");
+      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().targetPhysCellId,
+                             destination.GetMobilityControlInfo ().targetPhysCellId,
+                             "GetMobilityControlInfo().targetPhysCellId");
+      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().haveCarrierFreq,
+                             destination.GetMobilityControlInfo ().haveCarrierFreq,
+                             "GetMobilityControlInfo().haveCarrierFreq");
+      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().haveCarrierBandwidth,
+                             destination.GetMobilityControlInfo ().haveCarrierBandwidth,
+                             "GetMobilityControlInfo().haveCarrierBandwidth");
+      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().newUeIdentity,
+                             destination.GetMobilityControlInfo ().newUeIdentity,
+                             "GetMobilityControlInfo().newUeIdentity");
+      NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().haveRachConfigDedicated,
+                             destination.GetMobilityControlInfo ().haveRachConfigDedicated,
+                             "GetMobilityControlInfo().haveRachConfigDedicated");
 
       if (source.GetMobilityControlInfo ().haveCarrierFreq)
         {
@@ -693,18 +752,21 @@ RrcConnectionReconfigurationTestCase::DoRun (void)
 
       if (source.GetMobilityControlInfo ().haveRachConfigDedicated)
         {
-          NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().rachConfigDedicated.raPreambleIndex,
-                                 destination.GetMobilityControlInfo ().rachConfigDedicated.raPreambleIndex,
-                                 "GetMobilityControlInfo().rachConfigDedicated.raPreambleIndex");
-          NS_TEST_ASSERT_MSG_EQ (source.GetMobilityControlInfo ().rachConfigDedicated.raPrachMaskIndex,
-                                 destination.GetMobilityControlInfo ().rachConfigDedicated.raPrachMaskIndex,
-                                 "GetMobilityControlInfo().rachConfigDedicated.raPrachMaskIndex");
+          NS_TEST_ASSERT_MSG_EQ (
+              source.GetMobilityControlInfo ().rachConfigDedicated.raPreambleIndex,
+              destination.GetMobilityControlInfo ().rachConfigDedicated.raPreambleIndex,
+              "GetMobilityControlInfo().rachConfigDedicated.raPreambleIndex");
+          NS_TEST_ASSERT_MSG_EQ (
+              source.GetMobilityControlInfo ().rachConfigDedicated.raPrachMaskIndex,
+              destination.GetMobilityControlInfo ().rachConfigDedicated.raPrachMaskIndex,
+              "GetMobilityControlInfo().rachConfigDedicated.raPrachMaskIndex");
         }
     }
 
   if (source.GetHaveRadioResourceConfigDedicated ())
     {
-      AssertEqualRadioResourceConfigDedicated (source.GetRadioResourceConfigDedicated (), destination.GetRadioResourceConfigDedicated ());
+      AssertEqualRadioResourceConfigDedicated (source.GetRadioResourceConfigDedicated (),
+                                               destination.GetRadioResourceConfigDedicated ());
     }
 
   packet = 0;
@@ -723,7 +785,8 @@ public:
   virtual void DoRun (void);
 };
 
-HandoverPreparationInfoTestCase::HandoverPreparationInfoTestCase () : RrcHeaderTestCase ("Testing HandoverPreparationInfoTestCase")
+HandoverPreparationInfoTestCase::HandoverPreparationInfoTestCase ()
+    : RrcHeaderTestCase ("Testing HandoverPreparationInfoTestCase")
 {
 }
 
@@ -743,13 +806,20 @@ HandoverPreparationInfoTestCase::DoRun (void)
   msg.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication = true;
   msg.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity = 5;
   msg.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity = 4;
-  msg.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity = 123;
+  msg.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity
+      = 123;
 
   msg.asConfig.sourceSystemInformationBlockType2.freqInfo.ulBandwidth = 100;
   msg.asConfig.sourceSystemInformationBlockType2.freqInfo.ulCarrierFreq = 10;
-  msg.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.preambleInfo.numberOfRaPreambles = 4;
-  msg.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.preambleTransMax = 3;
-  msg.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.raResponseWindowSize = 6;
+  msg.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon
+      .preambleInfo.numberOfRaPreambles
+      = 4;
+  msg.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon
+      .raSupervisionInfo.preambleTransMax
+      = 3;
+  msg.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon
+      .raSupervisionInfo.raResponseWindowSize
+      = 6;
 
   msg.asConfig.sourceMeasConfig.haveQuantityConfig = false;
   msg.asConfig.sourceMeasConfig.haveMeasGapConfig = false;
@@ -760,7 +830,7 @@ HandoverPreparationInfoTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<HandoverPreparationInfoHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<HandoverPreparationInfoHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -773,18 +843,42 @@ HandoverPreparationInfoTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<HandoverPreparationInfoHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<HandoverPreparationInfoHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  AssertEqualRadioResourceConfigDedicated (source.GetAsConfig ().sourceRadioResourceConfig, destination.GetAsConfig ().sourceRadioResourceConfig);
-  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceUeIdentity, destination.GetAsConfig ().sourceUeIdentity, "sourceUeIdentity");
-  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceMasterInformationBlock.dlBandwidth,destination.GetAsConfig ().sourceMasterInformationBlock.dlBandwidth, "dlBandwidth");
-  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceMasterInformationBlock.systemFrameNumber, destination.GetAsConfig ().sourceMasterInformationBlock.systemFrameNumber, "systemFrameNumber");
-  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity, destination.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity, "plmnIdentity");
-  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication, destination.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication, "csgIndication");
-  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity, destination.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity, "cellIdentity");
-  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity, destination.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity, "csgIdentity");
-  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceDlCarrierFreq, destination.GetAsConfig ().sourceDlCarrierFreq, "sourceDlCarrierFreq");
+  AssertEqualRadioResourceConfigDedicated (source.GetAsConfig ().sourceRadioResourceConfig,
+                                           destination.GetAsConfig ().sourceRadioResourceConfig);
+  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceUeIdentity,
+                         destination.GetAsConfig ().sourceUeIdentity, "sourceUeIdentity");
+  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceMasterInformationBlock.dlBandwidth,
+                         destination.GetAsConfig ().sourceMasterInformationBlock.dlBandwidth,
+                         "dlBandwidth");
+  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceMasterInformationBlock.systemFrameNumber,
+                         destination.GetAsConfig ().sourceMasterInformationBlock.systemFrameNumber,
+                         "systemFrameNumber");
+  NS_TEST_ASSERT_MSG_EQ (
+      source.GetAsConfig ()
+          .sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity,
+      destination.GetAsConfig ()
+          .sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity,
+      "plmnIdentity");
+  NS_TEST_ASSERT_MSG_EQ (
+      source.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication,
+      destination.GetAsConfig ()
+          .sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication,
+      "csgIndication");
+  NS_TEST_ASSERT_MSG_EQ (
+      source.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity,
+      destination.GetAsConfig ()
+          .sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity,
+      "cellIdentity");
+  NS_TEST_ASSERT_MSG_EQ (
+      source.GetAsConfig ().sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity,
+      destination.GetAsConfig ()
+          .sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity,
+      "csgIdentity");
+  NS_TEST_ASSERT_MSG_EQ (source.GetAsConfig ().sourceDlCarrierFreq,
+                         destination.GetAsConfig ().sourceDlCarrierFreq, "sourceDlCarrierFreq");
 
   packet = 0;
 }
@@ -802,7 +896,8 @@ public:
   virtual void DoRun (void);
 };
 
-RrcConnectionReestablishmentRequestTestCase::RrcConnectionReestablishmentRequestTestCase () : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentRequestTestCase")
+RrcConnectionReestablishmentRequestTestCase::RrcConnectionReestablishmentRequestTestCase ()
+    : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentRequestTestCase")
 {
 }
 
@@ -821,7 +916,7 @@ RrcConnectionReestablishmentRequestTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionReestablishmentRequestHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionReestablishmentRequestHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -834,12 +929,15 @@ RrcConnectionReestablishmentRequestTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionReestablishmentRequestHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionReestablishmentRequestHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetUeIdentity ().cRnti, destination.GetUeIdentity ().cRnti, "cRnti");
-  NS_TEST_ASSERT_MSG_EQ (source.GetUeIdentity ().physCellId, destination.GetUeIdentity ().physCellId, "physCellId");
-  NS_TEST_ASSERT_MSG_EQ (source.GetReestablishmentCause (),destination.GetReestablishmentCause (), "ReestablishmentCause");
+  NS_TEST_ASSERT_MSG_EQ (source.GetUeIdentity ().cRnti, destination.GetUeIdentity ().cRnti,
+                         "cRnti");
+  NS_TEST_ASSERT_MSG_EQ (source.GetUeIdentity ().physCellId,
+                         destination.GetUeIdentity ().physCellId, "physCellId");
+  NS_TEST_ASSERT_MSG_EQ (source.GetReestablishmentCause (), destination.GetReestablishmentCause (),
+                         "ReestablishmentCause");
 
   packet = 0;
 }
@@ -857,7 +955,8 @@ public:
   virtual void DoRun (void);
 };
 
-RrcConnectionReestablishmentTestCase::RrcConnectionReestablishmentTestCase () : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentTestCase")
+RrcConnectionReestablishmentTestCase::RrcConnectionReestablishmentTestCase ()
+    : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentTestCase")
 {
 }
 
@@ -875,7 +974,7 @@ RrcConnectionReestablishmentTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionReestablishmentHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionReestablishmentHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -888,11 +987,13 @@ RrcConnectionReestablishmentTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionReestablishmentHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionReestablishmentHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (), destination.GetRrcTransactionIdentifier (), "rrcTransactionIdentifier");
-  AssertEqualRadioResourceConfigDedicated (source.GetRadioResourceConfigDedicated (),destination.GetRadioResourceConfigDedicated ());
+  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),
+                         destination.GetRrcTransactionIdentifier (), "rrcTransactionIdentifier");
+  AssertEqualRadioResourceConfigDedicated (source.GetRadioResourceConfigDedicated (),
+                                           destination.GetRadioResourceConfigDedicated ());
 
   packet = 0;
 }
@@ -910,7 +1011,8 @@ public:
   virtual void DoRun (void);
 };
 
-RrcConnectionReestablishmentCompleteTestCase::RrcConnectionReestablishmentCompleteTestCase () : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentCompleteTestCase")
+RrcConnectionReestablishmentCompleteTestCase::RrcConnectionReestablishmentCompleteTestCase ()
+    : RrcHeaderTestCase ("Testing RrcConnectionReestablishmentCompleteTestCase")
 {
 }
 
@@ -927,7 +1029,7 @@ RrcConnectionReestablishmentCompleteTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionReestablishmentCompleteHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionReestablishmentCompleteHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -940,10 +1042,11 @@ RrcConnectionReestablishmentCompleteTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionReestablishmentCompleteHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionReestablishmentCompleteHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (), destination.GetRrcTransactionIdentifier (), "rrcTransactionIdentifier");
+  NS_TEST_ASSERT_MSG_EQ (source.GetRrcTransactionIdentifier (),
+                         destination.GetRrcTransactionIdentifier (), "rrcTransactionIdentifier");
 
   packet = 0;
 }
@@ -961,7 +1064,8 @@ public:
   virtual void DoRun (void);
 };
 
-RrcConnectionRejectTestCase::RrcConnectionRejectTestCase () : RrcHeaderTestCase ("Testing RrcConnectionRejectTestCase")
+RrcConnectionRejectTestCase::RrcConnectionRejectTestCase ()
+    : RrcHeaderTestCase ("Testing RrcConnectionRejectTestCase")
 {
 }
 
@@ -978,7 +1082,7 @@ RrcConnectionRejectTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<RrcConnectionRejectHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<RrcConnectionRejectHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -991,10 +1095,11 @@ RrcConnectionRejectTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<RrcConnectionRejectHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<RrcConnectionRejectHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
-  NS_TEST_ASSERT_MSG_EQ (source.GetMessage ().waitTime, destination.GetMessage ().waitTime, "Different waitTime!");
+  NS_TEST_ASSERT_MSG_EQ (source.GetMessage ().waitTime, destination.GetMessage ().waitTime,
+                         "Different waitTime!");
 
   packet = 0;
 }
@@ -1012,7 +1117,8 @@ public:
   virtual void DoRun (void);
 };
 
-MeasurementReportTestCase::MeasurementReportTestCase () : RrcHeaderTestCase ("Testing MeasurementReportTestCase")
+MeasurementReportTestCase::MeasurementReportTestCase ()
+    : RrcHeaderTestCase ("Testing MeasurementReportTestCase")
 {
 }
 
@@ -1046,7 +1152,7 @@ MeasurementReportTestCase::DoRun (void)
   source.SetMessage (msg);
 
   // Log source info
-  TestUtils::LogPacketInfo<MeasurementReportHeader> (source,"SOURCE");
+  TestUtils::LogPacketInfo<MeasurementReportHeader> (source, "SOURCE");
 
   // Add header
   packet->AddHeader (source);
@@ -1059,16 +1165,19 @@ MeasurementReportTestCase::DoRun (void)
   packet->RemoveHeader (destination);
 
   // Log destination info
-  TestUtils::LogPacketInfo<MeasurementReportHeader> (destination,"DESTINATION");
+  TestUtils::LogPacketInfo<MeasurementReportHeader> (destination, "DESTINATION");
 
   // Check that the destination and source headers contain the same values
   LteRrcSap::MeasResults srcMeas = source.GetMessage ().measResults;
   LteRrcSap::MeasResults dstMeas = destination.GetMessage ().measResults;
 
   NS_TEST_ASSERT_MSG_EQ (srcMeas.measId, dstMeas.measId, "Different measId!");
-  NS_TEST_ASSERT_MSG_EQ (srcMeas.measResultPCell.rsrpResult, dstMeas.measResultPCell.rsrpResult, "Different rsrpResult!");
-  NS_TEST_ASSERT_MSG_EQ (srcMeas.measResultPCell.rsrqResult, dstMeas.measResultPCell.rsrqResult, "Different rsrqResult!");
-  NS_TEST_ASSERT_MSG_EQ (srcMeas.haveMeasResultNeighCells, dstMeas.haveMeasResultNeighCells, "Different haveMeasResultNeighCells!");
+  NS_TEST_ASSERT_MSG_EQ (srcMeas.measResultPCell.rsrpResult, dstMeas.measResultPCell.rsrpResult,
+                         "Different rsrpResult!");
+  NS_TEST_ASSERT_MSG_EQ (srcMeas.measResultPCell.rsrqResult, dstMeas.measResultPCell.rsrqResult,
+                         "Different rsrqResult!");
+  NS_TEST_ASSERT_MSG_EQ (srcMeas.haveMeasResultNeighCells, dstMeas.haveMeasResultNeighCells,
+                         "Different haveMeasResultNeighCells!");
 
   if (srcMeas.haveMeasResultNeighCells)
     {
@@ -1081,10 +1190,16 @@ MeasurementReportTestCase::DoRun (void)
           NS_TEST_ASSERT_MSG_EQ (itsrc->haveCgiInfo, itdst->haveCgiInfo, "Different haveCgiInfo!");
           if (itsrc->haveCgiInfo)
             {
-              NS_TEST_ASSERT_MSG_EQ (itsrc->cgiInfo.plmnIdentity, itdst->cgiInfo.plmnIdentity, "Different cgiInfo.plmnIdentity!");
-              NS_TEST_ASSERT_MSG_EQ (itsrc->cgiInfo.cellIdentity, itdst->cgiInfo.cellIdentity, "Different cgiInfo.cellIdentity!");
-              NS_TEST_ASSERT_MSG_EQ (itsrc->cgiInfo.trackingAreaCode, itdst->cgiInfo.trackingAreaCode, "Different cgiInfo.trackingAreaCode!");
-              NS_TEST_ASSERT_MSG_EQ (itsrc->cgiInfo.plmnIdentityList.size (), itdst->cgiInfo.plmnIdentityList.size (), "Different cgiInfo.plmnIdentityList.size()!");
+              NS_TEST_ASSERT_MSG_EQ (itsrc->cgiInfo.plmnIdentity, itdst->cgiInfo.plmnIdentity,
+                                     "Different cgiInfo.plmnIdentity!");
+              NS_TEST_ASSERT_MSG_EQ (itsrc->cgiInfo.cellIdentity, itdst->cgiInfo.cellIdentity,
+                                     "Different cgiInfo.cellIdentity!");
+              NS_TEST_ASSERT_MSG_EQ (itsrc->cgiInfo.trackingAreaCode,
+                                     itdst->cgiInfo.trackingAreaCode,
+                                     "Different cgiInfo.trackingAreaCode!");
+              NS_TEST_ASSERT_MSG_EQ (itsrc->cgiInfo.plmnIdentityList.size (),
+                                     itdst->cgiInfo.plmnIdentityList.size (),
+                                     "Different cgiInfo.plmnIdentityList.size()!");
 
               if (!itsrc->cgiInfo.plmnIdentityList.empty ())
                 {
@@ -1097,18 +1212,19 @@ MeasurementReportTestCase::DoRun (void)
                 }
             }
 
-          NS_TEST_ASSERT_MSG_EQ (itsrc->haveRsrpResult, itdst->haveRsrpResult, "Different haveRsrpResult!");
+          NS_TEST_ASSERT_MSG_EQ (itsrc->haveRsrpResult, itdst->haveRsrpResult,
+                                 "Different haveRsrpResult!");
           if (itsrc->haveRsrpResult)
             {
               NS_TEST_ASSERT_MSG_EQ (itsrc->rsrpResult, itdst->rsrpResult, "Different rsrpResult!");
             }
 
-          NS_TEST_ASSERT_MSG_EQ (itsrc->haveRsrqResult, itdst->haveRsrqResult, "Different haveRsrqResult!");
+          NS_TEST_ASSERT_MSG_EQ (itsrc->haveRsrqResult, itdst->haveRsrqResult,
+                                 "Different haveRsrqResult!");
           if (itsrc->haveRsrqResult)
             {
               NS_TEST_ASSERT_MSG_EQ (itsrc->rsrqResult, itdst->rsrqResult, "Different rsrqResult!");
             }
-
         }
     }
 
@@ -1128,7 +1244,7 @@ public:
 };
 
 Asn1EncodingSuite::Asn1EncodingSuite ()
-  : TestSuite ("test-asn1-encoding", UNIT)
+    : TestSuite ("test-asn1-encoding", UNIT)
 {
   NS_LOG_FUNCTION (this);
   AddTestCase (new RrcConnectionRequestTestCase (), TestCase::QUICK);
@@ -1145,4 +1261,3 @@ Asn1EncodingSuite::Asn1EncodingSuite ()
 }
 
 Asn1EncodingSuite asn1EncodingSuite;
-

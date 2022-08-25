@@ -26,8 +26,8 @@
 
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 class TcpSocketState;
 
 /**
@@ -44,8 +44,8 @@ private:
    */
   enum SlowStartType
   {
-    DO_NOT_SLOWSTART,           //!< Do not Slow Start
-    DO_SLOWSTART,               //!< Do NewReno Slow Start
+    DO_NOT_SLOWSTART, //!< Do not Slow Start
+    DO_SLOWSTART, //!< Do NewReno Slow Start
   };
 
   /**
@@ -54,8 +54,8 @@ private:
    */
   enum State : uint32_t
   {
-    LEDBAT_VALID_OWD  = (1 << 1),  //!< If valid timestamps are present
-    LEDBAT_CAN_SS     = (1 << 3)   //!< If LEDBAT allows Slow Start
+    LEDBAT_VALID_OWD = (1 << 1), //!< If valid timestamps are present
+    LEDBAT_CAN_SS = (1 << 3) //!< If LEDBAT allows Slow Start
   };
 
 public:
@@ -95,8 +95,7 @@ public:
    * \param segmentsAcked count of segments ACKed
    * \param rtt The estimated rtt
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time& rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
   // Inherited
   virtual Ptr<TcpCongestionOps> Fork ();
@@ -132,7 +131,7 @@ private:
   struct OwdCircBuf
   {
     std::vector<uint32_t> buffer; //!< Vector to store the delay
-    uint32_t min;  //!< The index of minimum value
+    uint32_t min; //!< The index of minimum value
   };
 
   /**
@@ -140,10 +139,10 @@ private:
    *
    * \param buffer The buffer to be initialised
    */
-  void InitCircBuf (struct OwdCircBuf &buffer);
+  void InitCircBuf (struct OwdCircBuf& buffer);
 
   /// Filter function used by LEDBAT for current delay
-  typedef uint32_t (*FilterFunction)(struct OwdCircBuf &);
+  typedef uint32_t (*FilterFunction) (struct OwdCircBuf&);
 
   /**
    * \brief Return the minimum delay of the buffer
@@ -151,7 +150,7 @@ private:
    * \param b The buffer
    * \return The minimum delay
    */
-  static uint32_t MinCircBuf (struct OwdCircBuf &b);
+  static uint32_t MinCircBuf (struct OwdCircBuf& b);
 
   /**
    * \brief Return the value of current delay
@@ -175,7 +174,7 @@ private:
    * \param owd The new delay
    * \param maxlen The maximum permitted length
    */
-  void AddDelay (struct OwdCircBuf &cb, uint32_t owd, uint32_t maxlen);
+  void AddDelay (struct OwdCircBuf& cb, uint32_t owd, uint32_t maxlen);
 
   /**
    * \brief Update the base delay buffer
@@ -184,17 +183,17 @@ private:
    */
   void UpdateBaseDelay (uint32_t owd);
 
-  Time m_target;                     //!< Target Queue Delay
-  double m_gain;                     //!< GAIN value from RFC
-  SlowStartType m_doSs;              //!< Permissible Slow Start State
-  uint32_t m_baseHistoLen;           //!< Length of base delay history buffer
-  uint32_t m_noiseFilterLen;         //!< Length of current delay buffer
-  uint64_t m_lastRollover;           //!< Timestamp of last added delay
-  int32_t m_sndCwndCnt;              //!< The congestion window addition parameter
-  OwdCircBuf m_baseHistory;   //!< Buffer to store the base delay
-  OwdCircBuf m_noiseFilter;   //!< Buffer to store the current delay
-  uint32_t m_flag;                   //!< LEDBAT Flag
-  uint32_t m_minCwnd;                //!< Minimum cWnd value mentioned in RFC 6817
+  Time m_target; //!< Target Queue Delay
+  double m_gain; //!< GAIN value from RFC
+  SlowStartType m_doSs; //!< Permissible Slow Start State
+  uint32_t m_baseHistoLen; //!< Length of base delay history buffer
+  uint32_t m_noiseFilterLen; //!< Length of current delay buffer
+  uint64_t m_lastRollover; //!< Timestamp of last added delay
+  int32_t m_sndCwndCnt; //!< The congestion window addition parameter
+  OwdCircBuf m_baseHistory; //!< Buffer to store the base delay
+  OwdCircBuf m_noiseFilter; //!< Buffer to store the current delay
+  uint32_t m_flag; //!< LEDBAT Flag
+  uint32_t m_minCwnd; //!< Minimum cWnd value mentioned in RFC 6817
 };
 
 } // namespace ns3

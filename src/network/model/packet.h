@@ -20,23 +20,24 @@
 #ifndef PACKET_H
 #define PACKET_H
 
-#include <stdint.h>
 #include "buffer.h"
-#include "header.h"
-#include "trailer.h"
-#include "packet-metadata.h"
-#include "tag.h"
 #include "byte-tag-list.h"
-#include "packet-tag-list.h"
+#include "header.h"
 #include "nix-vector.h"
-#include "ns3/mac48-address.h"
-#include "ns3/callback.h"
 #include "ns3/assert.h"
-#include "ns3/ptr.h"
+#include "ns3/callback.h"
 #include "ns3/deprecated.h"
+#include "ns3/mac48-address.h"
+#include "ns3/ptr.h"
+#include "packet-metadata.h"
+#include "packet-tag-list.h"
+#include "tag.h"
+#include "trailer.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 // Forward declaration
 class Address;
 
@@ -60,7 +61,7 @@ public:
    */
   class Item
   {
-public:
+  public:
     /**
      * \returns the ns3::TypeId associated to this tag.
      */
@@ -85,8 +86,9 @@ public:
      * This method will crash if the type of the tag provided
      * by the user does not match the type of the underlying tag.
      */
-    void GetTag (Tag &tag) const;
-private:
+    void GetTag (Tag& tag) const;
+
+  private:
     /// Friend class
     friend class ByteTagIterator;
     /**
@@ -98,9 +100,9 @@ private:
      */
     Item (TypeId tid, uint32_t start, uint32_t end, TagBuffer buffer);
 
-    TypeId m_tid;       //!< the ns3::TypeId associated to this tag.
-    uint32_t m_start;   //!< the index of the first byte tagged by this tag.
-    uint32_t m_end;     //!< the index of the last byte tagged by this tag.
+    TypeId m_tid; //!< the ns3::TypeId associated to this tag.
+    uint32_t m_start; //!< the index of the first byte tagged by this tag.
+    uint32_t m_end; //!< the index of the last byte tagged by this tag.
     TagBuffer m_buffer; //!< the buffer associated with this tag.
   };
   /**
@@ -111,6 +113,7 @@ private:
    * \returns the next item found and prepare for the next one.
    */
   Item Next (void);
+
 private:
   /// Friend class
   friend class Packet;
@@ -136,7 +139,7 @@ public:
    */
   class Item
   {
-public:
+  public:
     /**
      * \returns the ns3::TypeId associated to this tag.
      */
@@ -149,16 +152,17 @@ public:
      * This method will crash if the type of the tag provided
      * by the user does not match the type of the underlying tag.
      */
-    void GetTag (Tag &tag) const;
-private:
+    void GetTag (Tag& tag) const;
+
+  private:
     /// Friend class
     friend class PacketTagIterator;
     /**
      * Constructor
      * \param data the data to copy.
      */
-    Item (const struct PacketTagList::TagData *data);
-    const struct PacketTagList::TagData *m_data; //!< the tag data
+    Item (const struct PacketTagList::TagData* data);
+    const struct PacketTagList::TagData* m_data; //!< the tag data
   };
   /**
    * \returns true if calling Next is safe, false otherwise.
@@ -168,6 +172,7 @@ private:
    * \returns the next item found and prepare for the next one.
    */
   Item Next (void);
+
 private:
   /// Friend class
   friend class Packet;
@@ -175,8 +180,9 @@ private:
    * Constructor
    * \param head head of the items
    */
-  PacketTagIterator (const struct PacketTagList::TagData *head);
-  const struct PacketTagList::TagData *m_current;  //!< actual position over the set of tags in a packet
+  PacketTagIterator (const struct PacketTagList::TagData* head);
+  const struct PacketTagList::TagData*
+      m_current; //!< actual position over the set of tags in a packet
 };
 
 /**
@@ -231,7 +237,6 @@ private:
 class Packet : public SimpleRefCount<Packet>
 {
 public:
-
   /**
    * \brief Create an empty packet with a new uid (as returned
    * by getUid).
@@ -241,13 +246,13 @@ public:
    * \brief Copy constructor
    * \param o object to copy
    */
-  Packet (const Packet &o);
+  Packet (const Packet& o);
   /**
    * \brief Basic assignment
    * \param o object to copy
    * \return the copied object
    */
-  Packet &operator = (const Packet &o);
+  Packet& operator= (const Packet& o);
   /**
    * \brief Create a packet with a zero-filled payload.
    *
@@ -272,7 +277,7 @@ public:
    * \param magic allows packet deserialization;
    *        asserts when set to false
    */
-  Packet (uint8_t const*buffer, uint32_t size, bool magic);
+  Packet (uint8_t const* buffer, uint32_t size, bool magic);
   /**
    * \brief Create a packet with payload filled with the content
    * of this buffer.
@@ -283,7 +288,7 @@ public:
    * \param buffer the data to store in the packet.
    * \param size the size of the input buffer.
    */
-  Packet (uint8_t const*buffer, uint32_t size);
+  Packet (uint8_t const* buffer, uint32_t size);
   /**
    * \brief Create a new packet which contains a fragment of the original
    * packet.
@@ -312,7 +317,7 @@ public:
    *
    * \param header a reference to the header to add to this packet.
    */
-  void AddHeader (const Header & header);
+  void AddHeader (const Header& header);
   /**
    * \brief Deserialize and remove the header from the internal buffer.
    *
@@ -322,7 +327,7 @@ public:
    * \param header a reference to the header to remove from the internal buffer.
    * \returns the number of bytes removed from the packet.
    */
-  uint32_t RemoveHeader (Header &header);
+  uint32_t RemoveHeader (Header& header);
   /**
    * \brief Deserialize and remove the header from the internal buffer.
    *
@@ -334,7 +339,7 @@ public:
    * \param size number of bytes to deserialize
    * \returns the number of bytes removed from the packet.
    */
-  uint32_t RemoveHeader (Header &header, uint32_t size);
+  uint32_t RemoveHeader (Header& header, uint32_t size);
   /**
    * \brief Deserialize but does _not_ remove the header from the internal buffer.
    * s
@@ -343,7 +348,7 @@ public:
    * \param header a reference to the header to read from the internal buffer.
    * \returns the number of bytes read from the packet.
    */
-  uint32_t PeekHeader (Header &header) const;
+  uint32_t PeekHeader (Header& header) const;
   /**
    * \brief Deserialize but does _not_ remove the header from the internal buffer.
    * s
@@ -355,7 +360,7 @@ public:
    * \param size number of bytes to deserialize
    * \returns the number of bytes read from the packet.
    */
-  uint32_t PeekHeader (Header &header, uint32_t size) const;
+  uint32_t PeekHeader (Header& header, uint32_t size) const;
   /**
    * \brief Add trailer to this packet.
    *
@@ -366,7 +371,7 @@ public:
    *
    * \param trailer a reference to the trailer to add to this packet.
    */
-  void AddTrailer (const Trailer &trailer);
+  void AddTrailer (const Trailer& trailer);
   /**
    * \brief Remove a deserialized trailer from the internal buffer.
    *
@@ -375,7 +380,7 @@ public:
    * \param trailer a reference to the trailer to remove from the internal buffer.
    * \returns the number of bytes removed from the end of the packet.
    */
-  uint32_t RemoveTrailer (Trailer &trailer);
+  uint32_t RemoveTrailer (Trailer& trailer);
   /**
    * \brief Deserialize but does _not_ remove a trailer from the internal buffer.
    *
@@ -384,7 +389,7 @@ public:
    * \param trailer a reference to the trailer to read from the internal buffer.
    * \returns the number of bytes read from the end of the packet.
    */
-  uint32_t PeekTrailer (Trailer &trailer);
+  uint32_t PeekTrailer (Trailer& trailer);
 
   /**
    * \brief Concatenate the input packet at the end of the current
@@ -430,7 +435,7 @@ public:
    *
    * No more than \b size bytes will be copied by this function.
    */
-  uint32_t CopyData (uint8_t *buffer, uint32_t size) const;
+  uint32_t CopyData (uint8_t* buffer, uint32_t size) const;
 
   /**
    * \brief Copy the packet contents to an output stream.
@@ -440,7 +445,7 @@ public:
    * \param size the maximum number of bytes we want to write
    *        in the output stream.
    */
-  void CopyData (std::ostream *os, uint32_t size) const;
+  void CopyData (std::ostream* os, uint32_t size) const;
 
   /**
    * \brief performs a COW copy of the packet.
@@ -484,7 +489,7 @@ public:
    * each of them, the user-provided method Header::DoPrint or
    * Trailer::DoPrint methods.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \brief Return a string representation of the packet
@@ -570,7 +575,7 @@ public:
    * totally evil to allow a trace sink to modify the content of a
    * packet).
    */
-  void AddByteTag (const Tag &tag) const;
+  void AddByteTag (const Tag& tag) const;
 
   /**
    * \brief Tag the indicated byte range of this packet with a new byte tag.
@@ -591,7 +596,7 @@ public:
    * \param start the position of the first byte tagged by this tag
    * \param end the position of the last byte tagged by this tag
    */
-  void AddByteTag (const Tag &tag, uint32_t start, uint32_t end) const;
+  void AddByteTag (const Tag& tag, uint32_t start, uint32_t end) const;
   /**
    * \brief Returns an iterator over the set of byte tags included in this packet
    *
@@ -607,7 +612,7 @@ public:
    * If the requested tag type is found, it is copied in the user's
    * provided tag instance.
    */
-  bool FindFirstMatchingByteTag (Tag &tag) const;
+  bool FindFirstMatchingByteTag (Tag& tag) const;
 
   /**
    * \brief Remove all byte tags stored in this packet.
@@ -620,7 +625,7 @@ public:
    * \brief Iterate over the byte tags present in this packet, and
    * invoke the Print method of each tag stored in the packet.
    */
-  void PrintByteTags (std::ostream &os) const;
+  void PrintByteTags (std::ostream& os) const;
 
   /**
    * \brief Add a packet tag.
@@ -631,7 +636,7 @@ public:
    * modify the state of this packet, which is fairly
    * un-intuitive.  See AddByteTag"()" discussion.
    */
-  void AddPacketTag (const Tag &tag) const;
+  void AddPacketTag (const Tag& tag) const;
   /**
    * \brief Remove a packet tag.
    *
@@ -640,7 +645,7 @@ public:
    * \returns true if the requested tag is found, false
    *          otherwise.
    */
-  bool RemovePacketTag (Tag &tag);
+  bool RemovePacketTag (Tag& tag);
   /**
    * \brief Replace the value of a packet tag.
    *
@@ -651,7 +656,7 @@ public:
    *        the packet is guaranteed to have the new tag value
    *        either way).
    */
-  bool ReplacePacketTag (Tag & tag);
+  bool ReplacePacketTag (Tag& tag);
   /**
    * \brief Search a matching tag and call Tag::Deserialize if it is found.
    *
@@ -659,7 +664,7 @@ public:
    * \returns true if the requested tag is found, false
    *          otherwise.
    */
-  bool PeekPacketTag (Tag &tag) const;
+  bool PeekPacketTag (Tag& tag) const;
   /**
    * \brief Remove all packet tags.
    */
@@ -673,7 +678,7 @@ public:
    * \sa Packet::AddPacketTag, Packet::RemovePacketTag, Packet::PeekPacketTag,
    *  Packet::RemoveAllPacketTags
    */
-  void PrintPacketTags (std::ostream &os) const;
+  void PrintPacketTags (std::ostream& os) const;
 
   /**
    * \brief Returns an object which can be used to iterate over the list of
@@ -715,7 +720,7 @@ public:
    *
    * \param [in] packet The packet.
    */
-  typedef void (* TracedCallback) (Ptr<const Packet> packet);
+  typedef void (*TracedCallback) (Ptr<const Packet> packet);
 
   /**
    * TracedCallback signature for packet and Address.
@@ -723,18 +728,17 @@ public:
    * \param [in] packet The packet.
    * \param [in] address The address.
    */
-  typedef void (* AddressTracedCallback)
-    (Ptr<const Packet> packet, const Address &address);
+  typedef void (*AddressTracedCallback) (Ptr<const Packet> packet, const Address& address);
 
-   /**
-    * TracedCallback signature for packet and source/destination addresses.
-    *
-    * \param [in] packet The packet.
-    * \param [in] srcAddress The source address.
-    * \param [in] destAddress The destination address.
-    */
-  typedef void (* TwoAddressTracedCallback)
-    (const Ptr<const Packet> packet, const Address &srcAddress, const Address &destAddress);
+  /**
+   * TracedCallback signature for packet and source/destination addresses.
+   *
+   * \param [in] packet The packet.
+   * \param [in] srcAddress The source address.
+   * \param [in] destAddress The destination address.
+   */
+  typedef void (*TwoAddressTracedCallback) (const Ptr<const Packet> packet,
+                                            const Address& srcAddress, const Address& destAddress);
 
   /**
    * TracedCallback signature for packet and Mac48Address.
@@ -742,8 +746,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] mac The Mac48Address.
    */
-  typedef void (* Mac48AddressTracedCallback)
-    (Ptr<const Packet> packet, Mac48Address mac);
+  typedef void (*Mac48AddressTracedCallback) (Ptr<const Packet> packet, Mac48Address mac);
 
   /**
    * TracedCallback signature for changes in packet size.
@@ -751,8 +754,7 @@ public:
    * \param [in] oldSize The previous packet's size.
    * \param [in] newSize The actual packet's size.
    */
-  typedef void (* SizeTracedCallback)
-    (uint32_t oldSize, uint32_t newSize);
+  typedef void (*SizeTracedCallback) (uint32_t oldSize, uint32_t newSize);
 
   /**
    * TracedCallback signature for packet and SINR.
@@ -760,9 +762,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] sinr The received SINR.
    */
-  typedef void (* SinrTracedCallback)
-    (Ptr<const Packet> packet, double sinr);
-
+  typedef void (*SinrTracedCallback) (Ptr<const Packet> packet, double sinr);
 
 private:
   /**
@@ -772,8 +772,8 @@ private:
    * \param packetTagList the packet's Tag list
    * \param metadata the packet's metadata
    */
-  Packet (const Buffer &buffer, const ByteTagList &byteTagList,
-          const PacketTagList &packetTagList, const PacketMetadata &metadata);
+  Packet (const Buffer& buffer, const ByteTagList& byteTagList, const PacketTagList& packetTagList,
+          const PacketMetadata& metadata);
 
   /**
    * \brief Deserializes a packet.
@@ -781,12 +781,12 @@ private:
    * \param [in] size the buffer size.
    * \returns the number of deserialized bytes.
    */
-  uint32_t Deserialize (uint8_t const*buffer, uint32_t size);
+  uint32_t Deserialize (uint8_t const* buffer, uint32_t size);
 
-  Buffer m_buffer;                //!< the packet buffer (it's actual contents)
-  ByteTagList m_byteTagList;      //!< the ByteTag list
-  PacketTagList m_packetTagList;  //!< the packet's Tag list
-  PacketMetadata m_metadata;      //!< the packet's metadata
+  Buffer m_buffer; //!< the packet buffer (it's actual contents)
+  ByteTagList m_byteTagList; //!< the ByteTag list
+  PacketTagList m_packetTagList; //!< the packet's Tag list
+  PacketMetadata m_metadata; //!< the packet's metadata
 
   /* Please see comments above about nix-vector */
   mutable Ptr<NixVector> m_nixVector; //!< the packet's Nix vector
@@ -801,7 +801,7 @@ private:
  * \param packet the packet
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const Packet &packet);
+std::ostream& operator<< (std::ostream& os, const Packet& packet);
 
 /**
  * \ingroup network
@@ -850,8 +850,8 @@ std::ostream& operator<< (std::ostream& os, const Packet &packet);
  *  Implementation of inline methods for performance
  ****************************************************/
 
-namespace ns3 {
-
+namespace ns3
+{
 uint32_t
 Packet::GetSize (void) const
 {

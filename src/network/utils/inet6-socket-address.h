@@ -21,13 +21,13 @@
 #ifndef INET6_SOCKET_ADDRESS_H
 #define INET6_SOCKET_ADDRESS_H
 
+#include "ipv6-address.h"
+#include "ns3/address.h"
+
 #include <stdint.h>
 
-#include "ns3/address.h"
-#include "ipv6-address.h"
-
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup address
  * \class Inet6SocketAddress
@@ -97,7 +97,7 @@ public:
    * \param addr the address to test
    * \return true if the address match, false otherwise
    */
-  static bool IsMatchingType (const Address &addr);
+  static bool IsMatchingType (const Address& addr);
 
   /**
    * \brief Get an Address instance which represents this
@@ -110,7 +110,7 @@ public:
    * \param addr the address to convert
    * \return an Inet6SocketAddress instance corresponding to address
    */
-  static Inet6SocketAddress ConvertFrom (const Address &addr);
+  static Inet6SocketAddress ConvertFrom (const Address& addr);
 
 private:
   /**

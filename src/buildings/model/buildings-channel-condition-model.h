@@ -24,8 +24,8 @@
 
 #include "ns3/channel-condition-model.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class MobilityModel;
 
 /**
@@ -46,7 +46,6 @@ public:
    */
   static TypeId GetTypeId (void);
 
-
   /**
    * Constructor for the BuildingsChannelConditionModel class
    */
@@ -64,7 +63,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
+                                                     Ptr<const MobilityModel> b) const override;
 
   /**
    * If this model uses objects of type RandomVariableStream,
@@ -86,9 +86,9 @@ private:
    * \param l2 position
    * \return true if the line of sight is blocked, false otherwise
    */
-  bool IsLineOfSightBlocked (const Vector &l1, const Vector &l2) const;
+  bool IsLineOfSightBlocked (const Vector& l1, const Vector& l2) const;
 };
 
-} // end ns3 namespace
+} // namespace ns3
 
 #endif /* BUILDINGS_CHANNEL_CONDITION_MODEL_H */

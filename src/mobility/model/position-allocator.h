@@ -24,8 +24,8 @@
 #include "ns3/random-variable-stream.h"
 #include "ns3/vector.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  * \brief Allocate a set of positions. The allocation strategy is implemented in subclasses.
@@ -98,9 +98,7 @@ public:
    *             with only X and Y positions.
    * \param [in] delimiter The delimiter character; see CsvReader.
    */
-  void Add (const std::string filePath,
-            double defaultZ = 0,
-            char delimiter = ',');
+  void Add (const std::string filePath, double defaultZ = 0, char delimiter = ',');
 
   /**
    * Return the number of positions stored.  Note that this will not change
@@ -114,7 +112,7 @@ public:
   virtual int64_t AssignStreams (int64_t stream);
 
 private:
-  std::vector<Vector> m_positions;  //!< vector of positions
+  std::vector<Vector> m_positions; //!< vector of positions
   mutable std::vector<Vector>::const_iterator m_current; //!< vector iterator
 };
 
@@ -207,17 +205,16 @@ public:
    */
   enum LayoutType GetLayoutType (void) const;
 
-
   virtual Vector GetNext (void) const;
   virtual int64_t AssignStreams (int64_t stream);
 
 private:
   mutable uint32_t m_current; //!< currently position
-  enum LayoutType m_layoutType;  //!< currently selected layout type
+  enum LayoutType m_layoutType; //!< currently selected layout type
   double m_xMin; //!< minimum boundary on x positions
   double m_yMin; //!< minimum boundary on y positions
   double m_z; //!< z coordinate of all the positions generated
-  uint32_t m_n;  //!< number of positions to allocate on each row or column
+  uint32_t m_n; //!< number of positions to allocate on each row or column
   double m_deltaX; //!< x interval between two consecutive x positions
   double m_deltaY; //!< y interval between two consecutive y positions
 };
@@ -327,12 +324,14 @@ public:
 
   /**
    * \brief Set the random variable that generates position angle, in radians.
-   * \param theta Random variable that represents the angle in radians of a position in a random disc.
+   * \param theta Random variable that represents the angle in radians of a position in a random
+   * disc.
    */
   void SetTheta (Ptr<RandomVariableStream> theta);
   /**
    * \brief Set the random variable that generates position radius, in meters
-   * \param rho Random variable that represents the radius of a position, in meters, in a random disc.
+   * \param rho Random variable that represents the radius of a position, in meters, in a random
+   * disc.
    */
   void SetRho (Ptr<RandomVariableStream> rho);
   /**
@@ -356,21 +355,18 @@ private:
   Ptr<RandomVariableStream> m_rho; //!< pointer to rho's random variable stream
   double m_x; //!< x coordinate of center of disc
   double m_y; //!< y coordinate of center of disc
-  double m_z;  //!< z coordinate of the disc
+  double m_z; //!< z coordinate of the disc
 };
-
 
 /**
  * \ingroup mobility
  * \brief Allocate the positions uniformly (with constant density) randomly within a disc.
  *
- * UniformDiscPositionAllocator allocates the positions randomly within a disc \f$ D \f$ lying on the
- * plane \f$ z\f$ and having center at coordinates \f$ (x,y,z) \f$
- * and radius \f$ \rho \f$. The random positions are chosen such that,
- * for any subset \f$ S \subset D \f$, the expected value of the
- * fraction of points which fall into \f$ S \subset D \f$ corresponds
- * to \f$ \frac{|S|}{|D|} \f$, i.e., to the ratio of the area of the
- * subset to the area of the whole disc.
+ * UniformDiscPositionAllocator allocates the positions randomly within a disc \f$ D \f$ lying on
+ * the plane \f$ z\f$ and having center at coordinates \f$ (x,y,z) \f$ and radius \f$ \rho \f$. The
+ * random positions are chosen such that, for any subset \f$ S \subset D \f$, the expected value of
+ * the fraction of points which fall into \f$ S \subset D \f$ corresponds to \f$ \frac{|S|}{|D|}
+ * \f$, i.e., to the ratio of the area of the subset to the area of the whole disc.
  *
  * \note using UniformDiscPositionAllocator is not equivalent to using
  * a RandomDiscPositionAllocator with a uniformly-distributed radius,
@@ -412,11 +408,11 @@ public:
   virtual int64_t AssignStreams (int64_t stream);
 
 private:
-  Ptr<UniformRandomVariable> m_rv;  //!< pointer to uniform random variable
+  Ptr<UniformRandomVariable> m_rv; //!< pointer to uniform random variable
   double m_rho; //!< value of the radius of the disc
-  double m_x;  //!< x coordinate of center of disc
-  double m_y;  //!< y coordinate of center of disc
-  double m_z;  //!< z coordinate of the disc
+  double m_x; //!< x coordinate of center of disc
+  double m_y; //!< y coordinate of center of disc
+  double m_z; //!< z coordinate of the disc
 };
 
 } // namespace ns3

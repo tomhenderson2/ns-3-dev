@@ -22,44 +22,40 @@
  *   network to all nodes over multiple hops.
  */
 
-#include "ns3/test.h"
-#include "ns3/simulator.h"
-#include "ns3/simple-channel.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/socket.h"
 #include "ns3/boolean.h"
-#include "ns3/double.h"
-#include "ns3/string.h"
 #include "ns3/config.h"
 #include "ns3/data-rate.h"
-#include "ns3/uinteger.h"
-
-#include "ns3/names.h"
-#include "ns3/log.h"
-#include "ns3/node.h"
+#include "ns3/double.h"
 #include "ns3/inet-socket-address.h"
-#include "ns3/random-variable-stream.h"
-
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv4-static-routing.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/udp-socket.h"
-#include "ns3/packet-sink.h"
-
 #include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-l3-protocol.h"
 #include "ns3/ipv4-list-routing-helper.h"
 #include "ns3/ipv4-static-routing-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/simple-net-device-helper.h"
-#include "ns3/packet-sink-helper.h"
+#include "ns3/ipv4-static-routing.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/node.h"
 #include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/packet-sink.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 #include "ns3/trace-helper.h"
-
 #include "ns3/traffic-control-layer.h"
+#include "ns3/udp-socket-factory.h"
+#include "ns3/udp-socket.h"
+#include "ns3/uinteger.h"
 
-#include <string>
-#include <limits>
 #include <functional>
+#include <limits>
+#include <string>
 
 using namespace ns3;
 
@@ -76,7 +72,7 @@ using namespace ns3;
  * across the illustrated topology.
  */
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   // multicast target
   const std::string targetAddr = "239.192.100.1";
@@ -135,37 +131,48 @@ main (int argc, char *argv[])
           //// This is a well-known property of sockets implementation on
           //// many Unix variants.
           //// So, we just log it and fall through to LookupStatic ()
-          auto ipv4 = node->GetObject <Ipv4> ();
-          NS_ASSERT_MSG ((bool) ipv4, "Node " << Names::FindName (node) << " does not have Ipv4 aggregate");
+          auto ipv4 = node->GetObject<Ipv4> ();
+          NS_ASSERT_MSG ((bool)ipv4,
+                         "Node " << Names::FindName (node) << " does not have Ipv4 aggregate");
           auto routing = staticRouting.GetStaticRouting (ipv4);
           routing->AddHostRouteTo (targetAddr.c_str (), ipv4->GetInterfaceForDevice (*diter), 0);
         }
       else
         {
           // route for forwarding
-          staticRouting.AddMulticastRoute (node, Ipv4Address::GetAny (), targetAddr.c_str (), *diter, NetDeviceContainer (*diter));
+          staticRouting.AddMulticastRoute (node, Ipv4Address::GetAny (), targetAddr.c_str (),
+                                           *diter, NetDeviceContainer (*diter));
         }
     }
 
   // set the topology, by default fully-connected
   auto channel = devices.Get (0)->GetChannel ();
-  auto simplechannel = channel->GetObject <SimpleChannel> ();
-  simplechannel->BlackList (Names::Find <SimpleNetDevice> ("A/dev"), Names::Find <SimpleNetDevice> ("D/dev"));
-  simplechannel->BlackList (Names::Find <SimpleNetDevice> ("D/dev"), Names::Find <SimpleNetDevice> ("A/dev"));
+  auto simplechannel = channel->GetObject<SimpleChannel> ();
+  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("A/dev"),
+                            Names::Find<SimpleNetDevice> ("D/dev"));
+  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("D/dev"),
+                            Names::Find<SimpleNetDevice> ("A/dev"));
 
-  simplechannel->BlackList (Names::Find <SimpleNetDevice> ("A/dev"), Names::Find <SimpleNetDevice> ("E/dev"));
-  simplechannel->BlackList (Names::Find <SimpleNetDevice> ("E/dev"), Names::Find <SimpleNetDevice> ("A/dev"));
+  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("A/dev"),
+                            Names::Find<SimpleNetDevice> ("E/dev"));
+  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("E/dev"),
+                            Names::Find<SimpleNetDevice> ("A/dev"));
 
-  simplechannel->BlackList (Names::Find <SimpleNetDevice> ("B/dev"), Names::Find <SimpleNetDevice> ("E/dev"));
-  simplechannel->BlackList (Names::Find <SimpleNetDevice> ("E/dev"), Names::Find <SimpleNetDevice> ("B/dev"));
+  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("B/dev"),
+                            Names::Find<SimpleNetDevice> ("E/dev"));
+  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("E/dev"),
+                            Names::Find<SimpleNetDevice> ("B/dev"));
 
-  simplechannel->BlackList (Names::Find <SimpleNetDevice> ("C/dev"), Names::Find <SimpleNetDevice> ("E/dev"));
-  simplechannel->BlackList (Names::Find <SimpleNetDevice> ("E/dev"), Names::Find <SimpleNetDevice> ("C/dev"));
+  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("C/dev"),
+                            Names::Find<SimpleNetDevice> ("E/dev"));
+  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("E/dev"),
+                            Names::Find<SimpleNetDevice> ("C/dev"));
   // ensure some time progress between re-transmissions
   simplechannel->SetAttribute ("Delay", TimeValue (MilliSeconds (1)));
 
   // sinks
-  PacketSinkHelper sinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), 9));
+  PacketSinkHelper sinkHelper ("ns3::UdpSocketFactory",
+                               InetSocketAddress (Ipv4Address::GetAny (), 9));
   auto sinks = sinkHelper.Install ("B");
   sinks.Add (sinkHelper.Install ("C"));
   sinks.Add (sinkHelper.Install ("D"));
@@ -180,8 +187,7 @@ main (int argc, char *argv[])
   source.Start (Seconds (1.1));
 
   // pcap traces
-  for (auto end = nodes.End (),
-           iter = nodes.Begin (); iter != end; ++iter)
+  for (auto end = nodes.End (), iter = nodes.Begin (); iter != end; ++iter)
     {
       internet.EnablePcapIpv4 ("smf-trace", (*iter)->GetId (), 1, false);
     }
@@ -190,13 +196,12 @@ main (int argc, char *argv[])
   Simulator::Run ();
 
   std::cout << "Node A sent " << 10 * 1024 << " bytes" << std::endl;
-  for (auto end = sinks.End (),
-           iter = sinks.Begin (); iter != end; ++iter)
+  for (auto end = sinks.End (), iter = sinks.Begin (); iter != end; ++iter)
     {
       auto node = (*iter)->GetNode ();
-      auto sink = (*iter)->GetObject <PacketSink> ();
-      std::cout << "Node " << Names::FindName (node)
-                << " received " << sink->GetTotalRx () << " bytes" << std::endl;
+      auto sink = (*iter)->GetObject<PacketSink> ();
+      std::cout << "Node " << Names::FindName (node) << " received " << sink->GetTotalRx ()
+                << " bytes" << std::endl;
     }
 
   Simulator::Destroy ();
@@ -204,4 +209,3 @@ main (int argc, char *argv[])
   Names::Clear ();
   return 0;
 }
-

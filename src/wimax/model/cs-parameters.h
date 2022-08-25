@@ -26,8 +26,8 @@
 #include "ipcs-classifier-record.h"
 #include "wimax-tlv.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wimax
  * \brief CsParameters class
@@ -56,8 +56,8 @@ public:
    */
   CsParameters (enum Action classifierDscAction, IpcsClassifierRecord classifier);
   /**
-   * \brief sets the dynamic service classifier action to ADD, Change or delete. Only ADD is supported
-   * \param action the action enumeration
+   * \brief sets the dynamic service classifier action to ADD, Change or delete. Only ADD is
+   * supported \param action the action enumeration
    */
   void SetClassifierDscAction (enum Action action);
   /**
@@ -84,5 +84,5 @@ private:
   IpcsClassifierRecord m_packetClassifierRule; ///< packet classifier rule
 };
 
-}
+} // namespace ns3
 #endif /* WIMAX_CS_PARAMETERS_H */

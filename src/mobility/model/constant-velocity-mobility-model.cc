@@ -18,18 +18,20 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "constant-velocity-mobility-model.h"
+
 #include "ns3/simulator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (ConstantVelocityMobilityModel);
 
-TypeId ConstantVelocityMobilityModel::GetTypeId (void)
+TypeId
+ConstantVelocityMobilityModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ConstantVelocityMobilityModel")
-    .SetParent<MobilityModel> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<ConstantVelocityMobilityModel> ();
+                          .SetParent<MobilityModel> ()
+                          .SetGroupName ("Mobility")
+                          .AddConstructor<ConstantVelocityMobilityModel> ();
   return tid;
 }
 
@@ -42,14 +44,13 @@ ConstantVelocityMobilityModel::~ConstantVelocityMobilityModel ()
 }
 
 void
-ConstantVelocityMobilityModel::SetVelocity (const Vector &speed)
+ConstantVelocityMobilityModel::SetVelocity (const Vector& speed)
 {
   m_helper.Update ();
   m_helper.SetVelocity (speed);
   m_helper.Unpause ();
   NotifyCourseChange ();
 }
-
 
 Vector
 ConstantVelocityMobilityModel::DoGetPosition (void) const
@@ -58,7 +59,7 @@ ConstantVelocityMobilityModel::DoGetPosition (void) const
   return m_helper.GetCurrentPosition ();
 }
 void
-ConstantVelocityMobilityModel::DoSetPosition (const Vector &position)
+ConstantVelocityMobilityModel::DoSetPosition (const Vector& position)
 {
   m_helper.SetPosition (position);
   NotifyCourseChange ();

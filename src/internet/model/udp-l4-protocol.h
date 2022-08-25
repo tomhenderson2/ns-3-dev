@@ -21,14 +21,14 @@
 #ifndef UDP_L4_PROTOCOL_H
 #define UDP_L4_PROTOCOL_H
 
-#include <stdint.h>
-
+#include "ip-l4-protocol.h"
 #include "ns3/packet.h"
 #include "ns3/ptr.h"
-#include "ip-l4-protocol.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 class Node;
 class Socket;
 class Ipv4EndPointDemux;
@@ -58,7 +58,8 @@ class NetDevice;
  * \ingroup udp
  * \brief Implementation of the UDP protocol
  */
-class UdpL4Protocol : public IpL4Protocol {
+class UdpL4Protocol : public IpL4Protocol
+{
 public:
   /**
    * \brief Get the type ID.
@@ -71,8 +72,8 @@ public:
   virtual ~UdpL4Protocol ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  UdpL4Protocol (const UdpL4Protocol &) = delete;
-  UdpL4Protocol &operator = (const UdpL4Protocol &) = delete;
+  UdpL4Protocol (const UdpL4Protocol&) = delete;
+  UdpL4Protocol& operator= (const UdpL4Protocol&) = delete;
 
   /**
    * Set node associated with this stack
@@ -92,20 +93,20 @@ public:
    * \brief Allocate an IPv4 Endpoint
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (void);
+  Ipv4EndPoint* Allocate (void);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param address address to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ipv4Address address);
+  Ipv4EndPoint* Allocate (Ipv4Address address);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
+  Ipv4EndPoint* Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -113,7 +114,7 @@ public:
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
+  Ipv4EndPoint* Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
   /**
    * \brief Allocate an IPv4 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -123,28 +124,27 @@ public:
    * \param peerPort remote port to use
    * \return the Endpoint
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice,
-                          Ipv4Address localAddress, uint16_t localPort,
-                          Ipv4Address peerAddress, uint16_t peerPort);
+  Ipv4EndPoint* Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address localAddress,
+                          uint16_t localPort, Ipv4Address peerAddress, uint16_t peerPort);
 
   /**
    * \brief Allocate an IPv6 Endpoint
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (void);
+  Ipv6EndPoint* Allocate6 (void);
   /**
    * \brief Allocate an IPv6 Endpoint
    * \param address address to use
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (Ipv6Address address);
+  Ipv6EndPoint* Allocate6 (Ipv6Address address);
   /**
    * \brief Allocate an IPv6 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (Ptr<NetDevice> boundNetDevice, uint16_t port);
+  Ipv6EndPoint* Allocate6 (Ptr<NetDevice> boundNetDevice, uint16_t port);
   /**
    * \brief Allocate an IPv6 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -152,7 +152,7 @@ public:
    * \param port port to use
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port);
+  Ipv6EndPoint* Allocate6 (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port);
   /**
    * \brief Allocate an IPv6 Endpoint
    * \param boundNetDevice Bound NetDevice (if any)
@@ -162,20 +162,19 @@ public:
    * \param peerPort remote port to use
    * \return the Endpoint
    */
-  Ipv6EndPoint *Allocate6 (Ptr<NetDevice> boundNetDevice,
-                           Ipv6Address localAddress, uint16_t localPort,
-                           Ipv6Address peerAddress, uint16_t peerPort);
+  Ipv6EndPoint* Allocate6 (Ptr<NetDevice> boundNetDevice, Ipv6Address localAddress,
+                           uint16_t localPort, Ipv6Address peerAddress, uint16_t peerPort);
 
   /**
    * \brief Remove an IPv4 Endpoint.
    * \param endPoint the end point to remove
    */
-  void DeAllocate (Ipv4EndPoint *endPoint);
+  void DeAllocate (Ipv4EndPoint* endPoint);
   /**
    * \brief Remove an IPv6 Endpoint.
    * \param endPoint the end point to remove
    */
-  void DeAllocate (Ipv6EndPoint *endPoint);
+  void DeAllocate (Ipv6EndPoint* endPoint);
 
   // called by UdpSocket.
   /**
@@ -186,9 +185,8 @@ public:
    * \param sport The source port number
    * \param dport The destination port number
    */
-  void Send (Ptr<Packet> packet,
-             Ipv4Address saddr, Ipv4Address daddr,
-             uint16_t sport, uint16_t dport);
+  void Send (Ptr<Packet> packet, Ipv4Address saddr, Ipv4Address daddr, uint16_t sport,
+             uint16_t dport);
   /**
    * \brief Send a packet via UDP (IPv4)
    * \param packet The packet to send
@@ -198,9 +196,8 @@ public:
    * \param dport The destination port number
    * \param route The route
    */
-  void Send (Ptr<Packet> packet,
-             Ipv4Address saddr, Ipv4Address daddr,
-             uint16_t sport, uint16_t dport, Ptr<Ipv4Route> route);
+  void Send (Ptr<Packet> packet, Ipv4Address saddr, Ipv4Address daddr, uint16_t sport,
+             uint16_t dport, Ptr<Ipv4Route> route);
   /**
    * \brief Send a packet via UDP (IPv6)
    * \param packet The packet to send
@@ -209,9 +206,8 @@ public:
    * \param sport The source port number
    * \param dport The destination port number
    */
-  void Send (Ptr<Packet> packet,
-             Ipv6Address saddr, Ipv6Address daddr,
-             uint16_t sport, uint16_t dport);
+  void Send (Ptr<Packet> packet, Ipv6Address saddr, Ipv6Address daddr, uint16_t sport,
+             uint16_t dport);
   /**
    * \brief Send a packet via UDP (IPv6)
    * \param packet The packet to send
@@ -221,26 +217,21 @@ public:
    * \param dport The destination port number
    * \param route The route
    */
-  void Send (Ptr<Packet> packet,
-             Ipv6Address saddr, Ipv6Address daddr,
-             uint16_t sport, uint16_t dport, Ptr<Ipv6Route> route);
+  void Send (Ptr<Packet> packet, Ipv6Address saddr, Ipv6Address daddr, uint16_t sport,
+             uint16_t dport, Ptr<Ipv6Route> route);
 
   // inherited from Ipv4L4Protocol
-  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p,
-                                               Ipv4Header const &header,
+  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p, Ipv4Header const& header,
                                                Ptr<Ipv4Interface> interface);
-  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p,
-                                               Ipv6Header const &header,
+  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p, Ipv6Header const& header,
                                                Ptr<Ipv6Interface> interface);
 
-  virtual void ReceiveIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
-                            uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo,
-                            Ipv4Address payloadSource,Ipv4Address payloadDestination,
-                            const uint8_t payload[8]);
-  virtual void ReceiveIcmp (Ipv6Address icmpSource, uint8_t icmpTtl,
-                            uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo,
-                            Ipv6Address payloadSource,Ipv6Address payloadDestination,
-                            const uint8_t payload[8]);
+  virtual void ReceiveIcmp (Ipv4Address icmpSource, uint8_t icmpTtl, uint8_t icmpType,
+                            uint8_t icmpCode, uint32_t icmpInfo, Ipv4Address payloadSource,
+                            Ipv4Address payloadDestination, const uint8_t payload[8]);
+  virtual void ReceiveIcmp (Ipv6Address icmpSource, uint8_t icmpTtl, uint8_t icmpType,
+                            uint8_t icmpCode, uint32_t icmpInfo, Ipv6Address payloadSource,
+                            Ipv6Address payloadDestination, const uint8_t payload[8]);
 
   // From IpL4Protocol
   virtual void SetDownTarget (IpL4Protocol::DownTargetCallback cb);
@@ -252,19 +243,20 @@ public:
 protected:
   virtual void DoDispose (void);
   /*
-   * This function will notify other components connected to the node that a new stack member is now connected
-   * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
+   * This function will notify other components connected to the node that a new stack member is now
+   * connected This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect
+   * them together.
    */
   virtual void NotifyNewAggregate ();
+
 private:
   Ptr<Node> m_node; //!< the node this stack is associated with
-  Ipv4EndPointDemux *m_endPoints; //!< A list of IPv4 end points.
-  Ipv6EndPointDemux *m_endPoints6; //!< A list of IPv6 end points.
+  Ipv4EndPointDemux* m_endPoints; //!< A list of IPv4 end points.
+  Ipv6EndPointDemux* m_endPoints6; //!< A list of IPv6 end points.
 
-  std::vector<Ptr<UdpSocketImpl> > m_sockets;      //!< list of sockets
-  IpL4Protocol::DownTargetCallback m_downTarget;   //!< Callback to send packets over IPv4
+  std::vector<Ptr<UdpSocketImpl>> m_sockets; //!< list of sockets
+  IpL4Protocol::DownTargetCallback m_downTarget; //!< Callback to send packets over IPv4
   IpL4Protocol::DownTargetCallback6 m_downTarget6; //!< Callback to send packets over IPv6
-
 };
 
 } // namespace ns3

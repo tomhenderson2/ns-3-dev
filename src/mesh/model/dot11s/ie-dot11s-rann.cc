@@ -19,19 +19,25 @@
  */
 
 #include "ie-dot11s-rann.h"
-#include "ns3/assert.h"
+
 #include "ns3/address-utils.h"
+#include "ns3/assert.h"
 #include "ns3/packet.h"
 
-namespace ns3 {
-namespace dot11s {
-
+namespace ns3
+{
+namespace dot11s
+{
 IeRann::~IeRann ()
 {
 }
-IeRann::IeRann () :
-  m_flags (0), m_hopcount (0), m_ttl (0), m_originatorAddress (Mac48Address::GetBroadcast ()),
-  m_destSeqNumber (0), m_metric (0)
+IeRann::IeRann ()
+    : m_flags (0)
+    , m_hopcount (0)
+    , m_ttl (0)
+    , m_originatorAddress (Mac48Address::GetBroadcast ())
+    , m_destSeqNumber (0)
+    , m_metric (0)
 {
 }
 WifiInformationElementId
@@ -139,41 +145,35 @@ IeRann::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
 uint8_t
 IeRann::GetInformationFieldSize () const
 {
-  uint8_t retval = 1 //Flags
-    + 1   //Hopcount
-    + 1   //TTL
-    + 6   //OriginatorAddress
-    + 4   //DestSeqNumber
-    + 4;  //Metric
+  uint8_t retval = 1 // Flags
+                   + 1 // Hopcount
+                   + 1 // TTL
+                   + 6 // OriginatorAddress
+                   + 4 // DestSeqNumber
+                   + 4; // Metric
   return retval;
 }
 
 void
-IeRann::Print (std::ostream &os) const
+IeRann::Print (std::ostream& os) const
 {
-  os << "RANN=(flags=" << (int) m_flags
-     << ", hop count=" << (int) m_hopcount
-     << ", TTL=" << (int) m_ttl
-     << ", originator address=" << m_originatorAddress
-     << ", dst seq. number=" << m_destSeqNumber
-     << ", metric=" << m_metric
-     << ")";
+  os << "RANN=(flags=" << (int)m_flags << ", hop count=" << (int)m_hopcount
+     << ", TTL=" << (int)m_ttl << ", originator address=" << m_originatorAddress
+     << ", dst seq. number=" << m_destSeqNumber << ", metric=" << m_metric << ")";
 }
 
 bool
-operator== (const IeRann & a, const IeRann & b)
+operator== (const IeRann& a, const IeRann& b)
 {
   return (a.m_flags == b.m_flags && a.m_hopcount == b.m_hopcount && a.m_ttl == b.m_ttl
-          && a.m_originatorAddress == b.m_originatorAddress && a.m_destSeqNumber == b.m_destSeqNumber
-          && a.m_metric == b.m_metric);
+          && a.m_originatorAddress == b.m_originatorAddress
+          && a.m_destSeqNumber == b.m_destSeqNumber && a.m_metric == b.m_metric);
 }
-std::ostream &
-operator << (std::ostream &os, const IeRann &a)
+std::ostream&
+operator<< (std::ostream& os, const IeRann& a)
 {
   a.Print (os);
   return os;
 }
-}
-} // namespace ns3::dot11s
-
-
+} // namespace dot11s
+} // namespace ns3

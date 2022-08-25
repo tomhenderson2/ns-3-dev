@@ -19,15 +19,15 @@
 #ifndef IPV4_ROUTE_H
 #define IPV4_ROUTE_H
 
+#include "ns3/ipv4-address.h"
+#include "ns3/simple-ref-count.h"
+
 #include <list>
 #include <map>
 #include <ostream>
 
-#include "ns3/simple-ref-count.h"
-#include "ns3/ipv4-address.h"
-
-namespace ns3 {
-
+namespace ns3
+{
 class NetDevice;
 
 /**
@@ -88,10 +88,10 @@ public:
 #endif
 
 private:
-  Ipv4Address m_dest;             //!< Destination address.
-  Ipv4Address m_source;           //!< Source address.
-  Ipv4Address m_gateway;          //!< Gateway address.
-  Ptr<NetDevice> m_outputDevice;  //!< Output device.
+  Ipv4Address m_dest; //!< Destination address.
+  Ipv4Address m_source; //!< Source address.
+  Ipv4Address m_gateway; //!< Gateway address.
+  Ptr<NetDevice> m_outputDevice; //!< Output device.
 #ifdef NOTYET
   uint32_t m_inputIfIndex;
 #endif
@@ -154,13 +154,13 @@ public:
    */
   std::map<uint32_t, uint32_t> GetOutputTtlMap () const;
 
-  static const uint32_t MAX_INTERFACES = 16;  //!< Maximum number of multicast interfaces on a router
-  static const uint32_t MAX_TTL = 255;  //!< Maximum time-to-live (TTL)
+  static const uint32_t MAX_INTERFACES = 16; //!< Maximum number of multicast interfaces on a router
+  static const uint32_t MAX_TTL = 255; //!< Maximum time-to-live (TTL)
 
 private:
-  Ipv4Address m_group;      //!< Group
-  Ipv4Address m_origin;     //!< Source of packet
-  uint32_t m_parent;        //!< Source interface
+  Ipv4Address m_group; //!< Group
+  Ipv4Address m_origin; //!< Source of packet
+  uint32_t m_parent; //!< Source interface
   std::map<uint32_t, uint32_t> m_ttls; //!< Time to Live container
 };
 

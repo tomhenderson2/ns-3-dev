@@ -22,51 +22,51 @@
 #ifdef NS3_CLICK
 
 #include "ipv4-l3-click-protocol.h"
-#include "ns3/ipv4-click-routing.h"
-#include "ns3/node.h"
-#include "ns3/socket.h"
-#include "ns3/ethernet-header.h"
-#include "ns3/llc-snap-header.h"
-#include "ns3/net-device.h"
-#include "ns3/uinteger.h"
-#include "ns3/object-vector.h"
 
-#include "ns3/ipv4-raw-socket-impl.h"
 #include "ns3/arp-l3-protocol.h"
-#include "ns3/ip-l4-protocol.h"
+#include "ns3/ethernet-header.h"
 #include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/ip-l4-protocol.h"
+#include "ns3/ipv4-click-routing.h"
+#include "ns3/ipv4-raw-socket-impl.h"
+#include "ns3/llc-snap-header.h"
 #include "ns3/loopback-net-device.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
+#include "ns3/object-vector.h"
+#include "ns3/socket.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Ipv4L3ClickProtocol");
 
 const uint16_t Ipv4L3ClickProtocol::PROT_NUMBER = 0x0800;
-
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv4L3ClickProtocol);
 
 TypeId
 Ipv4L3ClickProtocol::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Ipv4L3ClickProtocol")
-    .SetParent<Ipv4> ()
-    .AddConstructor<Ipv4L3ClickProtocol> ()
-    .SetGroupName ("Click")
-    .AddAttribute ("DefaultTtl", "The TTL value set by default on all outgoing packets generated on this node.",
-                   UintegerValue (64),
-                   MakeUintegerAccessor (&Ipv4L3ClickProtocol::m_defaultTtl),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("InterfaceList", "The set of Ipv4 interfaces associated to this Ipv4 stack.",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&Ipv4L3ClickProtocol::m_interfaces),
-                   MakeObjectVectorChecker<Ipv4Interface> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Ipv4L3ClickProtocol")
+            .SetParent<Ipv4> ()
+            .AddConstructor<Ipv4L3ClickProtocol> ()
+            .SetGroupName ("Click")
+            .AddAttribute (
+                "DefaultTtl",
+                "The TTL value set by default on all outgoing packets generated on this node.",
+                UintegerValue (64), MakeUintegerAccessor (&Ipv4L3ClickProtocol::m_defaultTtl),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "InterfaceList", "The set of Ipv4 interfaces associated to this Ipv4 stack.",
+                ObjectVectorValue (), MakeObjectVectorAccessor (&Ipv4L3ClickProtocol::m_interfaces),
+                MakeObjectVectorChecker<Ipv4Interface> ());
   return tid;
 }
 
 Ipv4L3ClickProtocol::Ipv4L3ClickProtocol ()
-  : m_identification (0)
+    : m_identification (0)
 {
 }
 
@@ -102,7 +102,7 @@ Ipv4L3ClickProtocol::NotifyNewAggregate ()
 {
   if (!m_node)
     {
-      Ptr<Node>node = this->GetObject<Node> ();
+      Ptr<Node> node = this->GetObject<Node> ();
       // verify that it's a valid node and that
       // the node has not been set before
       if (node)
@@ -120,7 +120,6 @@ Ipv4L3ClickProtocol::SetRoutingProtocol (Ptr<Ipv4RoutingProtocol> routingProtoco
   m_routingProtocol = routingProtocol;
   m_routingProtocol->SetIpv4 (this);
 }
-
 
 Ptr<Ipv4RoutingProtocol>
 Ipv4L3ClickProtocol::GetRoutingProtocol (void) const
@@ -147,14 +146,12 @@ Ipv4L3ClickProtocol::GetNInterfaces (void) const
 }
 
 int32_t
-Ipv4L3ClickProtocol::GetInterfaceForAddress (
-  Ipv4Address address) const
+Ipv4L3ClickProtocol::GetInterfaceForAddress (Ipv4Address address) const
 {
   NS_LOG_FUNCTION (this << address);
 
   int32_t interface = 0;
-  for (Ipv4InterfaceList::const_iterator i = m_interfaces.begin ();
-       i != m_interfaces.end ();
+  for (Ipv4InterfaceList::const_iterator i = m_interfaces.begin (); i != m_interfaces.end ();
        i++, interface++)
     {
       for (uint32_t j = 0; j < (*i)->GetNAddresses (); j++)
@@ -170,15 +167,12 @@ Ipv4L3ClickProtocol::GetInterfaceForAddress (
 }
 
 int32_t
-Ipv4L3ClickProtocol::GetInterfaceForPrefix (
-  Ipv4Address address,
-  Ipv4Mask mask) const
+Ipv4L3ClickProtocol::GetInterfaceForPrefix (Ipv4Address address, Ipv4Mask mask) const
 {
   NS_LOG_FUNCTION (this << address << mask);
 
   int32_t interface = 0;
-  for (Ipv4InterfaceList::const_iterator i = m_interfaces.begin ();
-       i != m_interfaces.end ();
+  for (Ipv4InterfaceList::const_iterator i = m_interfaces.begin (); i != m_interfaces.end ();
        i++, interface++)
     {
       for (uint32_t j = 0; j < (*i)->GetNAddresses (); j++)
@@ -194,8 +188,7 @@ Ipv4L3ClickProtocol::GetInterfaceForPrefix (
 }
 
 int32_t
-Ipv4L3ClickProtocol::GetInterfaceForDevice (
-  Ptr<const NetDevice> device) const
+Ipv4L3ClickProtocol::GetInterfaceForDevice (Ptr<const NetDevice> device) const
 {
   NS_LOG_FUNCTION (this << device->GetIfIndex ());
 
@@ -232,13 +225,13 @@ Ipv4L3ClickProtocol::IsDestinationAddress (Ipv4Address address, uint32_t iif) co
   if (address.IsMulticast ())
     {
 #ifdef NOTYET
-      if (MulticastCheckGroup (iif, address ))
+      if (MulticastCheckGroup (iif, address))
 #endif
-      if (true)
-        {
-          NS_LOG_LOGIC ("For me (Ipv4Addr multicast address");
-          return true;
-        }
+        if (true)
+          {
+            NS_LOG_LOGIC ("For me (Ipv4Addr multicast address");
+            return true;
+          }
     }
 
   if (address.IsBroadcast ())
@@ -247,7 +240,7 @@ Ipv4L3ClickProtocol::IsDestinationAddress (Ipv4Address address, uint32_t iif) co
       return true;
     }
 
-  if (GetWeakEsModel ())  // Check other interfaces
+  if (GetWeakEsModel ()) // Check other interfaces
     {
       for (uint32_t j = 0; j < GetNInterfaces (); j++)
         {
@@ -260,7 +253,8 @@ Ipv4L3ClickProtocol::IsDestinationAddress (Ipv4Address address, uint32_t iif) co
               Ipv4InterfaceAddress iaddr = GetAddress (j, i);
               if (address == iaddr.GetLocal ())
                 {
-                  NS_LOG_LOGIC ("For me (destination " << address << " match) on another interface");
+                  NS_LOG_LOGIC ("For me (destination " << address
+                                                       << " match) on another interface");
                   return true;
                 }
               //  This is a small corner case:  match another interface's broadcast address
@@ -340,7 +334,8 @@ Ipv4L3ClickProtocol::SetupLoopback (void)
     }
   interface->SetDevice (device);
   interface->SetNode (m_node);
-  Ipv4InterfaceAddress ifaceAddr = Ipv4InterfaceAddress (Ipv4Address::GetLoopback (), Ipv4Mask::GetLoopback ());
+  Ipv4InterfaceAddress ifaceAddr
+      = Ipv4InterfaceAddress (Ipv4Address::GetLoopback (), Ipv4Mask::GetLoopback ());
   interface->AddAddress (ifaceAddr);
   uint32_t index = AddIpv4Interface (interface);
   Ptr<Node> node = GetObject<Node> ();
@@ -376,7 +371,6 @@ Ipv4L3ClickProtocol::DeleteRawSocket (Ptr<Socket> socket)
     }
   return;
 }
-
 
 void
 Ipv4L3ClickProtocol::SetNode (Ptr<Node> node)
@@ -437,7 +431,7 @@ Ipv4L3ClickProtocol::RemoveAddress (uint32_t i, Ipv4Address address)
 {
   NS_LOG_FUNCTION (this << i << address);
 
-  if (address == Ipv4Address::GetLoopback())
+  if (address == Ipv4Address::GetLoopback ())
     {
       NS_LOG_WARN ("Cannot remove loopback address.");
       return false;
@@ -459,7 +453,7 @@ Ipv4Address
 Ipv4L3ClickProtocol::SourceAddressSelection (uint32_t interfaceIdx, Ipv4Address dest)
 {
   NS_LOG_FUNCTION (this << interfaceIdx << " " << dest);
-  if (GetNAddresses (interfaceIdx) == 1)  // common case
+  if (GetNAddresses (interfaceIdx) == 1) // common case
     {
       return GetAddress (interfaceIdx, 0).GetLocal ();
     }
@@ -483,8 +477,8 @@ Ipv4L3ClickProtocol::SourceAddressSelection (uint32_t interfaceIdx, Ipv4Address 
 }
 
 Ipv4Address
-Ipv4L3ClickProtocol::SelectSourceAddress (Ptr<const NetDevice> device,
-                                          Ipv4Address dst, Ipv4InterfaceAddress::InterfaceAddressScope_e scope)
+Ipv4L3ClickProtocol::SelectSourceAddress (Ptr<const NetDevice> device, Ipv4Address dst,
+                                          Ipv4InterfaceAddress::InterfaceAddressScope_e scope)
 {
   NS_LOG_FUNCTION (device << dst << scope);
   Ipv4Address addr ("0.0.0.0");
@@ -506,7 +500,8 @@ Ipv4L3ClickProtocol::SelectSourceAddress (Ptr<const NetDevice> device,
             {
               continue;
             }
-          if (dst.CombineMask (iaddr.GetMask ())  == iaddr.GetLocal ().CombineMask (iaddr.GetMask ()) )
+          if (dst.CombineMask (iaddr.GetMask ())
+              == iaddr.GetLocal ().CombineMask (iaddr.GetMask ()))
             {
               return iaddr.GetLocal ();
             }
@@ -532,15 +527,14 @@ Ipv4L3ClickProtocol::SelectSourceAddress (Ptr<const NetDevice> device,
             {
               continue;
             }
-          if (iaddr.GetScope () != Ipv4InterfaceAddress::LINK
-              && iaddr.GetScope () <= scope)
+          if (iaddr.GetScope () != Ipv4InterfaceAddress::LINK && iaddr.GetScope () <= scope)
             {
               return iaddr.GetLocal ();
             }
         }
     }
-  NS_LOG_WARN ("Could not find source address for " << dst << " and scope "
-                                                    << scope << ", returning 0");
+  NS_LOG_WARN ("Could not find source address for " << dst << " and scope " << scope
+                                                    << ", returning 0");
   return addr;
 }
 
@@ -627,8 +621,8 @@ Ipv4L3ClickProtocol::SetPromisc (uint32_t i)
   NS_ASSERT (netdev);
   Ptr<Node> node = GetObject<Node> ();
   NS_ASSERT (node);
-  node->RegisterProtocolHandler (MakeCallback (&Ipv4L3ClickProtocol::Receive, this),
-                                 0, netdev,true);
+  node->RegisterProtocolHandler (MakeCallback (&Ipv4L3ClickProtocol::Receive, this), 0, netdev,
+                                 true);
 }
 
 uint32_t
@@ -649,7 +643,7 @@ Ipv4L3ClickProtocol::AddInterface (Ptr<NetDevice> device)
 }
 
 uint32_t
-Ipv4L3ClickProtocol::AddIpv4Interface (Ptr<Ipv4Interface>interface)
+Ipv4L3ClickProtocol::AddIpv4Interface (Ptr<Ipv4Interface> interface)
 {
   NS_LOG_FUNCTION (this << interface);
   uint32_t index = m_interfaces.size ();
@@ -662,13 +656,8 @@ Ipv4L3ClickProtocol::AddIpv4Interface (Ptr<Ipv4Interface>interface)
 /// m_identification on packets that may later be dropped in this stack
 /// and whether that deviates from Linux
 Ipv4Header
-Ipv4L3ClickProtocol::BuildHeader (
-  Ipv4Address source,
-  Ipv4Address destination,
-  uint8_t protocol,
-  uint16_t payloadSize,
-  uint8_t ttl,
-  bool mayFragment)
+Ipv4L3ClickProtocol::BuildHeader (Ipv4Address source, Ipv4Address destination, uint8_t protocol,
+                                  uint16_t payloadSize, uint8_t ttl, bool mayFragment)
 {
   NS_LOG_FUNCTION_NOARGS ();
   Ipv4Header ipHeader;
@@ -698,11 +687,8 @@ Ipv4L3ClickProtocol::BuildHeader (
 }
 
 void
-Ipv4L3ClickProtocol::Send (Ptr<Packet> packet,
-                           Ipv4Address source,
-                           Ipv4Address destination,
-                           uint8_t protocol,
-                           Ptr<Ipv4Route> route)
+Ipv4L3ClickProtocol::Send (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination,
+                           uint8_t protocol, Ptr<Ipv4Route> route)
 {
   NS_LOG_FUNCTION (this << packet << source << destination << uint32_t (protocol) << route);
 
@@ -728,9 +714,7 @@ Ipv4L3ClickProtocol::Send (Ptr<Packet> packet,
 }
 
 void
-Ipv4L3ClickProtocol::SendWithHeader (Ptr<Packet> packet,
-                                     Ipv4Header ipHeader,
-                                     Ptr<Ipv4Route> route)
+Ipv4L3ClickProtocol::SendWithHeader (Ptr<Packet> packet, Ipv4Header ipHeader, Ptr<Ipv4Route> route)
 {
   NS_LOG_FUNCTION (this << packet << ipHeader << route);
 
@@ -777,20 +761,21 @@ Ipv4L3ClickProtocol::SendDown (Ptr<Packet> p, int ifid)
 }
 
 void
-Ipv4L3ClickProtocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address &from,
-                               const Address &to, NetDevice::PacketType packetType)
+Ipv4L3ClickProtocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol,
+                              const Address& from, const Address& to,
+                              NetDevice::PacketType packetType)
 {
   NS_LOG_FUNCTION (this << device << p << from << to);
 
-  NS_LOG_LOGIC ("Packet from " << from << " received on node " <<
-                m_node->GetId ());
+  NS_LOG_LOGIC ("Packet from " << from << " received on node " << m_node->GetId ());
 
   // Forward packet to raw sockets, if any
   if (protocol == Ipv4L3ClickProtocol::PROT_NUMBER && m_sockets.size () > 0)
     {
       Ptr<Packet> packetForRawSocket = p->Copy ();
-      int32_t interface = GetInterfaceForDevice(device);
-      NS_ASSERT_MSG (interface != -1, "Received a packet from an interface that is not known to IPv4");
+      int32_t interface = GetInterfaceForDevice (device);
+      NS_ASSERT_MSG (interface != -1,
+                     "Received a packet from an interface that is not known to IPv4");
       Ptr<Ipv4Interface> ipv4Interface = m_interfaces[interface];
       if (!ipv4Interface->IsUp ())
         {
@@ -804,7 +789,6 @@ Ipv4L3ClickProtocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint1
           ipHeader.EnableChecksum ();
         }
       packetForRawSocket->RemoveHeader (ipHeader);
-
 
       for (SocketList::iterator i = m_sockets.begin (); i != m_sockets.end (); ++i)
         {
@@ -825,11 +809,12 @@ Ipv4L3ClickProtocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint1
   packet->AddHeader (hdr);
 
   Ptr<Ipv4ClickRouting> click = DynamicCast<Ipv4ClickRouting> (GetRoutingProtocol ());
-  click->Receive (packet->Copy (), Mac48Address::ConvertFrom (device->GetAddress ()), Mac48Address::ConvertFrom (to));
+  click->Receive (packet->Copy (), Mac48Address::ConvertFrom (device->GetAddress ()),
+                  Mac48Address::ConvertFrom (to));
 }
 
 void
-Ipv4L3ClickProtocol::LocalDeliver (Ptr<const Packet> packet, Ipv4Header const&ip, uint32_t iif)
+Ipv4L3ClickProtocol::LocalDeliver (Ptr<const Packet> packet, Ipv4Header const& ip, uint32_t iif)
 {
   NS_LOG_FUNCTION (this << packet << &ip);
   Ptr<Packet> p = packet->Copy (); // need to pass a non-const packet up
@@ -842,8 +827,7 @@ Ipv4L3ClickProtocol::LocalDeliver (Ptr<const Packet> packet, Ipv4Header const&ip
       // we need to make a copy in the unlikely event we hit the
       // RX_ENDPOINT_UNREACH codepath
       Ptr<Packet> copy = p->Copy ();
-      enum IpL4Protocol::RxStatus status =
-        protocol->Receive (p, ip, GetInterface (iif));
+      enum IpL4Protocol::RxStatus status = protocol->Receive (p, ip, GetInterface (iif));
       switch (status)
         {
         case IpL4Protocol::RX_OK:
@@ -863,7 +847,8 @@ Ipv4L3ClickProtocol::LocalDeliver (Ptr<const Packet> packet, Ipv4Header const&ip
           for (uint32_t i = 0; i < GetNAddresses (iif); i++)
             {
               Ipv4InterfaceAddress addr = GetAddress (iif, i);
-              if (addr.GetLocal ().CombineMask (addr.GetMask ()) == ip.GetDestination ().CombineMask (addr.GetMask ())
+              if (addr.GetLocal ().CombineMask (addr.GetMask ())
+                      == ip.GetDestination ().CombineMask (addr.GetMask ())
                   && ip.GetDestination ().IsSubnetDirectedBroadcast (addr.GetMask ()))
                 {
                   subnetDirected = true;
@@ -898,7 +883,7 @@ Ipv4L3ClickProtocol::Insert (Ptr<IpL4Protocol> protocol)
   L4ListKey_t key = std::make_pair (protocol->GetProtocolNumber (), -1);
   if (m_protocols.find (key) != m_protocols.end ())
     {
-      NS_LOG_WARN ("Overwriting default protocol " << int(protocol->GetProtocolNumber ()));
+      NS_LOG_WARN ("Overwriting default protocol " << int (protocol->GetProtocolNumber ()));
     }
   m_protocols[key] = protocol;
 }
@@ -911,7 +896,8 @@ Ipv4L3ClickProtocol::Insert (Ptr<IpL4Protocol> protocol, uint32_t interfaceIndex
   L4ListKey_t key = std::make_pair (protocol->GetProtocolNumber (), interfaceIndex);
   if (m_protocols.find (key) != m_protocols.end ())
     {
-      NS_LOG_WARN ("Overwriting protocol " << int(protocol->GetProtocolNumber ()) << " on interface " << int(interfaceIndex));
+      NS_LOG_WARN ("Overwriting protocol " << int (protocol->GetProtocolNumber ())
+                                           << " on interface " << int (interfaceIndex));
     }
   m_protocols[key] = protocol;
 }
@@ -925,7 +911,8 @@ Ipv4L3ClickProtocol::Remove (Ptr<IpL4Protocol> protocol)
   L4List_t::iterator iter = m_protocols.find (key);
   if (iter == m_protocols.end ())
     {
-      NS_LOG_WARN ("Trying to remove an non-existent default protocol " << int(protocol->GetProtocolNumber ()));
+      NS_LOG_WARN ("Trying to remove an non-existent default protocol "
+                   << int (protocol->GetProtocolNumber ()));
     }
   else
     {
@@ -942,7 +929,9 @@ Ipv4L3ClickProtocol::Remove (Ptr<IpL4Protocol> protocol, uint32_t interfaceIndex
   L4List_t::iterator iter = m_protocols.find (key);
   if (iter == m_protocols.end ())
     {
-      NS_LOG_WARN ("Trying to remove an non-existent protocol " << int(protocol->GetProtocolNumber ()) << " on interface " << int(interfaceIndex));
+      NS_LOG_WARN ("Trying to remove an non-existent protocol "
+                   << int (protocol->GetProtocolNumber ()) << " on interface "
+                   << int (interfaceIndex));
     }
   else
     {

@@ -20,10 +20,11 @@
 #ifndef ATTRIBUTE_H
 #define ATTRIBUTE_H
 
-#include <string>
-#include <stdint.h>
 #include "ptr.h"
 #include "simple-ref-count.h"
+
+#include <stdint.h>
+#include <string>
 
 /**
  * \file
@@ -32,8 +33,8 @@
  * ns3::AttributeChecker declarations.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 class AttributeAccessor;
 class AttributeChecker;
 class Attribute;
@@ -125,7 +126,7 @@ public:
    * This method expects that the caller has checked that the input value is
    * valid with AttributeChecker::Check.
    */
-  virtual bool Set (ObjectBase * object, const AttributeValue &value) const = 0;
+  virtual bool Set (ObjectBase* object, const AttributeValue& value) const = 0;
   /**
    * \param [in,out] object The object instance to get the value from
    * \param [out] attribute A pointer to where the value should be set.
@@ -135,7 +136,7 @@ public:
    * This method expects that the caller has checked that the input value is
    * valid with AttributeChecker::Check.
    */
-  virtual bool Get (const ObjectBase * object, AttributeValue &attribute) const = 0;
+  virtual bool Get (const ObjectBase* object, AttributeValue& attribute) const = 0;
 
   /**
    * \return true if this accessor supports the Get operation, false
@@ -176,14 +177,14 @@ public:
    * \param [in] value The AttributeValue to check
    * \return Ptr to a valid value
    */
-  Ptr<AttributeValue> CreateValidValue (const AttributeValue &value) const;
+  Ptr<AttributeValue> CreateValidValue (const AttributeValue& value) const;
   /**
    * \param [in] value A pointer to the value to check
    * \returns true if the input value is both of the right type
    *          and if its value is within the requested range. Returns
    *          false otherwise.
    */
-  virtual bool Check (const AttributeValue &value) const = 0;
+  virtual bool Check (const AttributeValue& value) const = 0;
   /**
    * \returns the c++ fully-qualified typename of the subclass
    *          of the ns3::AttributeValue base class which is associated
@@ -221,7 +222,7 @@ public:
    * \param [out] destination Destination AttributeValue
    * \return true if copy was successful
    */
-  virtual bool Copy (const AttributeValue &source, AttributeValue &destination) const = 0;
+  virtual bool Copy (const AttributeValue& source, AttributeValue& destination) const = 0;
 };
 
 /**
@@ -268,8 +269,8 @@ class EmptyAttributeAccessor : public AttributeAccessor
 public:
   EmptyAttributeAccessor ();
   ~EmptyAttributeAccessor ();
-  virtual bool Set (ObjectBase * object, const AttributeValue &value) const;
-  virtual bool Get (const ObjectBase * object, AttributeValue &attribute) const;
+  virtual bool Set (ObjectBase* object, const AttributeValue& value) const;
+  virtual bool Get (const ObjectBase* object, AttributeValue& attribute) const;
   virtual bool HasGetter (void) const;
   virtual bool HasSetter (void) const;
 };
@@ -298,12 +299,12 @@ class EmptyAttributeChecker : public AttributeChecker
 public:
   EmptyAttributeChecker ();
   ~EmptyAttributeChecker ();
-  virtual bool Check (const AttributeValue &value) const;
+  virtual bool Check (const AttributeValue& value) const;
   virtual std::string GetValueTypeName (void) const;
   virtual bool HasUnderlyingTypeInformation (void) const;
   virtual std::string GetUnderlyingTypeInformation (void) const;
   virtual Ptr<AttributeValue> Create (void) const;
-  virtual bool Copy (const AttributeValue &source, AttributeValue &destination) const;
+  virtual bool Copy (const AttributeValue& source, AttributeValue& destination) const;
 };
 
 /**

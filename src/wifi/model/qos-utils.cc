@@ -19,39 +19,40 @@
  *          Cecchi Niccolò <insa@igeek.it>
  */
 
-#include "ns3/socket.h"
-#include "ns3/queue-item.h"
 #include "qos-utils.h"
-#include "wifi-mac-header.h"
-#include "mgt-headers.h"
+
 #include "ctrl-headers.h"
+#include "mgt-headers.h"
+#include "ns3/queue-item.h"
+#include "ns3/socket.h"
+#include "wifi-mac-header.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 std::size_t
-WifiAddressTidHash::operator()(const WifiAddressTidPair& addressTidPair) const
+WifiAddressTidHash::operator() (const WifiAddressTidPair& addressTidPair) const
 {
   uint8_t buffer[7];
   addressTidPair.first.CopyTo (buffer);
   buffer[6] = addressTidPair.second;
 
   std::string s (buffer, buffer + 7);
-  return std::hash<std::string>{} (s);
+  return std::hash<std::string>{}(s);
 }
 
 std::size_t
-WifiAddressHash::operator()(const Mac48Address& address) const
+WifiAddressHash::operator() (const Mac48Address& address) const
 {
   uint8_t buffer[6];
   address.CopyTo (buffer);
 
   std::string s (buffer, buffer + 6);
-  return std::hash<std::string>{} (s);
+  return std::hash<std::string>{}(s);
 }
 
 WifiAc::WifiAc (uint8_t lowTid, uint8_t highTid)
-  : m_lowTid (lowTid),
-    m_highTid (highTid)
+    : m_lowTid (lowTid)
+    , m_highTid (highTid)
 {
 }
 
@@ -81,7 +82,8 @@ WifiAc::GetOtherTid (uint8_t tid) const
   NS_ABORT_MSG ("TID " << tid << " does not belong to this AC");
 }
 
-bool operator> (enum AcIndex left, enum AcIndex right)
+bool
+operator> (enum AcIndex left, enum AcIndex right)
 {
   NS_ABORT_MSG_IF (left > 3 || right > 3, "Cannot compare non-QoS ACs");
 
@@ -100,27 +102,28 @@ bool operator> (enum AcIndex left, enum AcIndex right)
   return static_cast<uint8_t> (left) > static_cast<uint8_t> (right);
 }
 
-bool operator>= (enum AcIndex left, enum AcIndex right)
+bool
+operator>= (enum AcIndex left, enum AcIndex right)
 {
   NS_ABORT_MSG_IF (left > 3 || right > 3, "Cannot compare non-QoS ACs");
 
   return (left == right || left > right);
 }
 
-bool operator< (enum AcIndex left, enum AcIndex right)
+bool
+operator< (enum AcIndex left, enum AcIndex right)
 {
   return !(left >= right);
 }
 
-bool operator<= (enum AcIndex left, enum AcIndex right)
+bool
+operator<= (enum AcIndex left, enum AcIndex right)
 {
   return !(left > right);
 }
 
-const std::map<AcIndex, WifiAc> wifiAcList = { {AC_BE, {0, 3}},
-                                               {AC_BK, {1, 2}},
-                                               {AC_VI, {4, 5}},
-                                               {AC_VO, {6, 7}} };
+const std::map<AcIndex, WifiAc> wifiAcList
+    = { { AC_BE, { 0, 3 } }, { AC_BK, { 1, 2 } }, { AC_VI, { 4, 5 } }, { AC_VO, { 6, 7 } } };
 
 AcIndex
 QosUtilsMapTidToAc (uint8_t tid)
@@ -272,5 +275,4 @@ SelectQueueByDSField (Ptr<QueueItem> item)
   return static_cast<uint8_t> (QosUtilsMapTidToAc (priority));
 }
 
-
-} //namespace ns3
+} // namespace ns3

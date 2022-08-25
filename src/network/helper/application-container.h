@@ -21,13 +21,14 @@
 #ifndef APPLICATION_CONTAINER_H
 #define APPLICATION_CONTAINER_H
 
-#include <stdint.h>
-#include <vector>
 #include "ns3/application.h"
 #include "ns3/random-variable-stream.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <vector>
 
+namespace ns3
+{
 /**
  * \brief holds a vector of ns3::Application pointers.
  *
@@ -66,7 +67,7 @@ public:
   ApplicationContainer (std::string name);
 
   /// Application container iterator
-  typedef std::vector<Ptr<Application> >::const_iterator Iterator;
+  typedef std::vector<Ptr<Application>>::const_iterator Iterator;
 
   /**
    * \brief Get an iterator which refers to the first Application in the
@@ -224,7 +225,7 @@ public:
   void Stop (Time stop);
 
 private:
-  std::vector<Ptr<Application> > m_applications; //!< Applications smart pointers
+  std::vector<Ptr<Application>> m_applications; //!< Applications smart pointers
 };
 
 } // namespace ns3

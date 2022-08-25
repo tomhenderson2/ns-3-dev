@@ -23,8 +23,8 @@
 
 #include "ns3/mesh-stack-installer.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup dot11s
  * \brief Helper class to allow easy installation of 802.11s stack.
@@ -32,7 +32,6 @@ namespace ns3 {
 class Dot11sStack : public MeshStack
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -75,6 +74,7 @@ public:
    * \param mp The Ptr<MeshPointDevice> to use when setting up the PMP.
    */
   void ResetStats (const Ptr<MeshPointDevice> mp);
+
 private:
   Mac48Address m_root; ///< root
 };
@@ -82,4 +82,3 @@ private:
 } // namespace ns3
 
 #endif
-

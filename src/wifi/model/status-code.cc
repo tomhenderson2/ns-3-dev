@@ -20,8 +20,8 @@
 
 #include "status-code.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 StatusCode::StatusCode ()
 {
 }
@@ -64,8 +64,8 @@ StatusCode::Deserialize (Buffer::Iterator start)
   return start;
 }
 
-std::ostream &
-operator << (std::ostream &os, const StatusCode &code)
+std::ostream&
+operator<< (std::ostream& os, const StatusCode& code)
 {
   if (code.IsSuccess ())
     {
@@ -78,4 +78,4 @@ operator << (std::ostream &os, const StatusCode &code)
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

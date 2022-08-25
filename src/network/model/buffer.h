@@ -20,15 +20,16 @@
 #ifndef BUFFER_H
 #define BUFFER_H
 
+#include "ns3/assert.h"
+
+#include <ostream>
 #include <stdint.h>
 #include <vector>
-#include <ostream>
-#include "ns3/assert.h"
 
 #define BUFFER_FREE_LIST 1
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup packet
  *
@@ -97,7 +98,7 @@ public:
    */
   class Iterator
   {
-public:
+  public:
     inline Iterator ();
     /**
      * go forward by one byte
@@ -123,7 +124,7 @@ public:
      * to the same underlying buffer. Debug builds ensure
      * this with an assert.
      */
-    uint32_t GetDistanceFrom (Iterator const &o) const;
+    uint32_t GetDistanceFrom (Iterator const& o) const;
 
     /**
      * \return true if this iterator points to the end of the byte array.
@@ -142,7 +143,7 @@ public:
      * Write the data in buffer and advance the iterator position
      * by one byte.
      */
-    inline void WriteU8 (uint8_t  data);
+    inline void WriteU8 (uint8_t data);
     /**
      * \param data data to write in buffer
      * \param len number of times data must be written in buffer
@@ -236,7 +237,7 @@ public:
      * Write the data in buffer and advance the iterator position
      * by size bytes.
      */
-    void Write (uint8_t const*buffer, uint32_t size);
+    void Write (uint8_t const* buffer, uint32_t size);
     /**
      * \param start the start of the data to copy
      * \param end the end of the data to copy
@@ -255,7 +256,7 @@ public:
      *
      * Read data, but do not advance the Iterator read.
      */
-    inline uint8_t  PeekU8 (void);
+    inline uint8_t PeekU8 (void);
 
     /**
      * \return the byte read in the buffer.
@@ -263,7 +264,7 @@ public:
      * Read data and advance the Iterator by the number of bytes
      * read.
      */
-    inline uint8_t  ReadU8 (void);
+    inline uint8_t ReadU8 (void);
     /**
      * \return the two bytes read in the buffer.
      *
@@ -344,7 +345,7 @@ public:
      * input buffer and advance the Iterator by the number of
      * bytes read.
      */
-    void Read (uint8_t *buffer, uint32_t size);
+    void Read (uint8_t* buffer, uint32_t size);
 
     /**
      * \param start start iterator of the buffer to copy data into
@@ -381,7 +382,7 @@ public:
      */
     uint32_t GetRemainingSize (void) const;
 
-private:
+  private:
     /// Friend class
     friend class Buffer;
     /**
@@ -389,20 +390,20 @@ private:
      *
      * \param buffer the buffer this iterator refers to
      */
-    inline Iterator (Buffer const*buffer);
+    inline Iterator (Buffer const* buffer);
     /**
      * Constructor - initializes the iterator to point to the buffer end
      *
      * \param buffer the buffer this iterator refers to
      * \param dummy not used param
      */
-    inline Iterator (Buffer const*buffer, bool dummy);
+    inline Iterator (Buffer const* buffer, bool dummy);
     /**
      * Initializes the iterator values
      *
      * \param buffer the buffer this iterator refers to
      */
-    inline void Construct (const Buffer *buffer);
+    inline void Construct (const Buffer* buffer);
     /**
      * Checks that the [start, end) is not in the "virtual zero area".
      *
@@ -481,7 +482,7 @@ private:
      * a pointer to the underlying byte buffer. All offsets are relative
      * to this pointer.
      */
-    uint8_t *m_data;
+    uint8_t* m_data;
   };
 
   /**
@@ -498,7 +499,7 @@ private:
    * Please, try to never ever use this method. It is really
    * evil and is present only for a few specific uses.
    */
-  uint8_t const*PeekData (void) const;
+  uint8_t const* PeekData (void) const;
 
   /**
    * \param start size to reserve
@@ -528,7 +529,7 @@ private:
    * Any call to this method invalidates any Iterator
    * pointing to this Buffer.
    */
-  void AddAtEnd (const Buffer &o);
+  void AddAtEnd (const Buffer& o);
   /**
    * \param start size to remove
    *
@@ -600,7 +601,7 @@ private:
    * @param os the output stream
    * @param size the maximum amount of bytes to copy. If zero, nothing is copied.
    */
-  void CopyData (std::ostream *os, uint32_t size) const;
+  void CopyData (std::ostream* os, uint32_t size) const;
 
   /**
    * Copy the specified amount of data from the buffer to the given buffer.
@@ -609,19 +610,19 @@ private:
    * @param size the maximum amount of bytes to copy. If zero, nothing is copied.
    * @returns the amount of bytes copied
    */
-  uint32_t CopyData (uint8_t *buffer, uint32_t size) const;
+  uint32_t CopyData (uint8_t* buffer, uint32_t size) const;
 
   /**
    * \brief Copy constructor
    * \param o the buffer to copy
    */
-  inline Buffer (Buffer const &o);
+  inline Buffer (Buffer const& o);
   /**
    * \brief Assignment operator
    * \param o the buffer to copy
    * \return a reference to the buffer
    */
-  Buffer &operator = (Buffer const &o);
+  Buffer& operator= (Buffer const& o);
   Buffer ();
   /**
    * \brief Constructor
@@ -642,6 +643,7 @@ private:
    */
   Buffer (uint32_t dataSize, bool initialize);
   ~Buffer ();
+
 private:
   /**
    * This data structure is variable-sized through its last member whose size
@@ -730,26 +732,26 @@ private:
    * \brief Recycle the buffer memory
    * \param data the buffer data storage
    */
-  static void Recycle (struct Buffer::Data *data);
+  static void Recycle (struct Buffer::Data* data);
   /**
    * \brief Create a buffer data storage
    * \param size the storage size to create
    * \returns a pointer to the created buffer storage
    */
-  static struct Buffer::Data *Create (uint32_t size);
+  static struct Buffer::Data* Create (uint32_t size);
   /**
    * \brief Allocate a buffer data storage
    * \param reqSize the storage size to create
    * \returns a pointer to the allocated buffer storage
    */
-  static struct Buffer::Data *Allocate (uint32_t reqSize);
+  static struct Buffer::Data* Allocate (uint32_t reqSize);
   /**
    * \brief Deallocate the buffer memory
    * \param data the buffer data storage
    */
-  static void Deallocate (struct Buffer::Data *data);
+  static void Deallocate (struct Buffer::Data* data);
 
-  struct Data *m_data; //!< the buffer data storage
+  struct Data* m_data; //!< the buffer data storage
 
   /**
    * keep track of the maximum value of m_zeroAreaStart across
@@ -799,7 +801,7 @@ private:
     ~LocalStaticDestructor ();
   };
   static uint32_t g_maxSize; //!< Max observed data size
-  static FreeList *g_freeList; //!< Buffer data container
+  static FreeList* g_freeList; //!< Buffer data container
   static struct LocalStaticDestructor g_localStaticDestructor; //!< Local static destructor
 #endif
 };
@@ -807,32 +809,33 @@ private:
 } // namespace ns3
 
 #include "ns3/assert.h"
+
 #include <cstring>
 
-namespace ns3 {
-
+namespace ns3
+{
 Buffer::Iterator::Iterator ()
-  : m_zeroStart (0),
-    m_zeroEnd (0),
-    m_dataStart (0),
-    m_dataEnd (0),
-    m_current (0),
-    m_data (0)
+    : m_zeroStart (0)
+    , m_zeroEnd (0)
+    , m_dataStart (0)
+    , m_dataEnd (0)
+    , m_current (0)
+    , m_data (0)
 {
 }
-Buffer::Iterator::Iterator (Buffer const*buffer)
+Buffer::Iterator::Iterator (Buffer const* buffer)
 {
   Construct (buffer);
   m_current = m_dataStart;
 }
-Buffer::Iterator::Iterator (Buffer const*buffer, bool dummy)
+Buffer::Iterator::Iterator (Buffer const* buffer, bool dummy)
 {
   Construct (buffer);
   m_current = m_dataEnd;
 }
 
 void
-Buffer::Iterator::Construct (const Buffer *buffer)
+Buffer::Iterator::Construct (const Buffer* buffer)
 {
   m_zeroStart = buffer->m_zeroAreaStart;
   m_zeroEnd = buffer->m_zeroAreaEnd;
@@ -868,8 +871,7 @@ Buffer::Iterator::Prev (uint32_t delta)
 void
 Buffer::Iterator::WriteU8 (uint8_t data)
 {
-  NS_ASSERT_MSG (Check (m_current),
-                 GetWriteErrorMessage ());
+  NS_ASSERT_MSG (Check (m_current), GetWriteErrorMessage ());
 
   if (m_current < m_zeroStart)
     {
@@ -878,16 +880,15 @@ Buffer::Iterator::WriteU8 (uint8_t data)
     }
   else
     {
-      m_data[m_current - (m_zeroEnd-m_zeroStart)] = data;
+      m_data[m_current - (m_zeroEnd - m_zeroStart)] = data;
       m_current++;
     }
 }
 
 void
-Buffer::Iterator::WriteU8 (uint8_t  data, uint32_t len)
+Buffer::Iterator::WriteU8 (uint8_t data, uint32_t len)
 {
-  NS_ASSERT_MSG (CheckNoZero (m_current, m_current + len),
-                 GetWriteErrorMessage ());
+  NS_ASSERT_MSG (CheckNoZero (m_current, m_current + len), GetWriteErrorMessage ());
   if (m_current <= m_zeroStart)
     {
       std::memset (&(m_data[m_current]), data, len);
@@ -895,7 +896,7 @@ Buffer::Iterator::WriteU8 (uint8_t  data, uint32_t len)
     }
   else
     {
-      uint8_t *buffer = &m_data[m_current - (m_zeroEnd-m_zeroStart)];
+      uint8_t* buffer = &m_data[m_current - (m_zeroEnd - m_zeroStart)];
       std::memset (buffer, data, len);
       m_current += len;
     }
@@ -904,9 +905,8 @@ Buffer::Iterator::WriteU8 (uint8_t  data, uint32_t len)
 void
 Buffer::Iterator::WriteHtonU16 (uint16_t data)
 {
-  NS_ASSERT_MSG (CheckNoZero (m_current, m_current + 2),
-                 GetWriteErrorMessage ());
-  uint8_t *buffer;
+  NS_ASSERT_MSG (CheckNoZero (m_current, m_current + 2), GetWriteErrorMessage ());
+  uint8_t* buffer;
   if (m_current + 2 <= m_zeroStart)
     {
       buffer = &m_data[m_current];
@@ -915,18 +915,17 @@ Buffer::Iterator::WriteHtonU16 (uint16_t data)
     {
       buffer = &m_data[m_current - (m_zeroEnd - m_zeroStart)];
     }
-  buffer[0] = (data >> 8)& 0xff;
-  buffer[1] = (data >> 0)& 0xff;
-  m_current+= 2;
+  buffer[0] = (data >> 8) & 0xff;
+  buffer[1] = (data >> 0) & 0xff;
+  m_current += 2;
 }
 
 void
 Buffer::Iterator::WriteHtonU32 (uint32_t data)
 {
-  NS_ASSERT_MSG (CheckNoZero (m_current, m_current + 4),
-                 GetWriteErrorMessage ());
+  NS_ASSERT_MSG (CheckNoZero (m_current, m_current + 4), GetWriteErrorMessage ());
 
-  uint8_t *buffer;
+  uint8_t* buffer;
   if (m_current + 4 <= m_zeroStart)
     {
       buffer = &m_data[m_current];
@@ -935,17 +934,17 @@ Buffer::Iterator::WriteHtonU32 (uint32_t data)
     {
       buffer = &m_data[m_current - (m_zeroEnd - m_zeroStart)];
     }
-  buffer[0] = (data >> 24)& 0xff;
-  buffer[1] = (data >> 16)& 0xff;
-  buffer[2] = (data >> 8)& 0xff;
-  buffer[3] = (data >> 0)& 0xff;
-  m_current+= 4;
+  buffer[0] = (data >> 24) & 0xff;
+  buffer[1] = (data >> 16) & 0xff;
+  buffer[2] = (data >> 8) & 0xff;
+  buffer[3] = (data >> 0) & 0xff;
+  m_current += 4;
 }
 
 uint16_t
 Buffer::Iterator::ReadNtohU16 (void)
 {
-  uint8_t *buffer;
+  uint8_t* buffer;
   if (m_current + 2 <= m_zeroStart)
     {
       buffer = &m_data[m_current];
@@ -969,7 +968,7 @@ Buffer::Iterator::ReadNtohU16 (void)
 uint32_t
 Buffer::Iterator::ReadNtohU32 (void)
 {
-  uint8_t *buffer;
+  uint8_t* buffer;
   if (m_current + 4 <= m_zeroStart)
     {
       buffer = &m_data[m_current];
@@ -997,9 +996,7 @@ Buffer::Iterator::ReadNtohU32 (void)
 uint8_t
 Buffer::Iterator::PeekU8 (void)
 {
-  NS_ASSERT_MSG (m_current >= m_dataStart &&
-                 m_current < m_dataEnd,
-                 GetReadErrorMessage ());
+  NS_ASSERT_MSG (m_current >= m_dataStart && m_current < m_dataEnd, GetReadErrorMessage ());
 
   if (m_current < m_zeroStart)
     {
@@ -1012,7 +1009,7 @@ Buffer::Iterator::PeekU8 (void)
     }
   else
     {
-      uint8_t data = m_data[m_current - (m_zeroEnd-m_zeroStart)];
+      uint8_t data = m_data[m_current - (m_zeroEnd - m_zeroStart)];
       return data;
     }
 }
@@ -1021,7 +1018,7 @@ uint8_t
 Buffer::Iterator::ReadU8 (void)
 {
   uint8_t ret = PeekU8 ();
-  m_current ++;
+  m_current++;
   return ret;
 }
 
@@ -1046,14 +1043,13 @@ Buffer::Iterator::Read (Buffer::Iterator start, uint32_t size)
   start.Write (*this, end);
 }
 
-
-Buffer::Buffer (Buffer const&o)
-  : m_data (o.m_data),
-    m_maxZeroAreaStart (o.m_zeroAreaStart),
-    m_zeroAreaStart (o.m_zeroAreaStart),
-    m_zeroAreaEnd (o.m_zeroAreaEnd),
-    m_start (o.m_start),
-    m_end (o.m_end)
+Buffer::Buffer (Buffer const& o)
+    : m_data (o.m_data)
+    , m_maxZeroAreaStart (o.m_zeroAreaStart)
+    , m_zeroAreaStart (o.m_zeroAreaStart)
+    , m_zeroAreaEnd (o.m_zeroAreaEnd)
+    , m_start (o.m_start)
+    , m_end (o.m_end)
 {
   m_data->m_count++;
   NS_ASSERT (CheckInternalState ());
@@ -1077,8 +1073,6 @@ Buffer::End (void) const
   NS_ASSERT (CheckInternalState ());
   return Buffer::Iterator (this, false);
 }
-
-
 
 } // namespace ns3
 

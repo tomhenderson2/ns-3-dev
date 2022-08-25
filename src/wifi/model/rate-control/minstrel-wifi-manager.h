@@ -24,11 +24,12 @@
 
 #include "ns3/traced-value.h"
 #include "ns3/wifi-remote-station-manager.h"
+
 #include <fstream>
 #include <map>
 
-namespace ns3 {
-
+namespace ns3
+{
 class UniformRandomVariable;
 
 /**
@@ -42,22 +43,22 @@ struct RateInfo
    */
   Time perfectTxTime;
 
-  uint32_t retryCount;          ///< retry limit
-  uint32_t adjustedRetryCount;  ///< adjust the retry limit for this rate
-  uint32_t numRateAttempt;      ///< how many number of attempts so far
-  uint32_t numRateSuccess;      ///< number of successful packets
-  uint32_t prob;                ///< (# packets success)/(# total packets)
+  uint32_t retryCount; ///< retry limit
+  uint32_t adjustedRetryCount; ///< adjust the retry limit for this rate
+  uint32_t numRateAttempt; ///< how many number of attempts so far
+  uint32_t numRateSuccess; ///< number of successful packets
+  uint32_t prob; ///< (# packets success)/(# total packets)
   /**
    * EWMA calculation
    * ewma_prob =[prob *(100 - ewma_level) + (ewma_prob_old * ewma_level)]/100
    */
   uint32_t ewmaProb;
-  uint32_t throughput;  ///< throughput of a rate in bps
+  uint32_t throughput; ///< throughput of a rate in bps
 
-  uint32_t prevNumRateAttempt;  //!< Number of transmission attempts with previous rate.
-  uint32_t prevNumRateSuccess;  //!< Number of successful frames transmitted with previous rate.
-  uint64_t successHist;         //!< Aggregate of all transmission successes.
-  uint64_t attemptHist;         //!< Aggregate of all transmission attempts.
+  uint32_t prevNumRateAttempt; //!< Number of transmission attempts with previous rate.
+  uint32_t prevNumRateSuccess; //!< Number of successful frames transmitted with previous rate.
+  uint64_t successHist; //!< Aggregate of all transmission successes.
+  uint64_t attemptHist; //!< Aggregate of all transmission attempts.
 
   uint8_t numSamplesSkipped; //!< number of samples skipped
   int sampleLimit; //!< sample limit
@@ -72,7 +73,7 @@ typedef std::vector<RateInfo> MinstrelRate;
  * Data structure for a Sample Rate table
  * A vector of a vector uint8_t
  */
-typedef std::vector<std::vector<uint8_t> > SampleRate;
+typedef std::vector<std::vector<uint8_t>> SampleRate;
 
 /**
  * \brief hold per-remote-station state for Minstrel Wifi manager.
@@ -82,7 +83,7 @@ typedef std::vector<std::vector<uint8_t> > SampleRate;
  */
 struct MinstrelWifiRemoteStation : public WifiRemoteStation
 {
-  Time m_nextStatsUpdate;  ///< 10 times every second
+  Time m_nextStatsUpdate; ///< 10 times every second
 
   /**
    * To keep track of the current position in the our random sample table
@@ -90,28 +91,27 @@ struct MinstrelWifiRemoteStation : public WifiRemoteStation
    * then we wrap back to the row 1 column 1.
    * note: there are many other ways to do this.
    */
-  uint8_t m_col;                 ///< column index
-  uint8_t m_index;               ///< vector index
-  uint16_t m_maxTpRate;          ///< the current throughput rate in bps
-  uint16_t m_maxTpRate2;         ///< second highest throughput rate in bps
-  uint16_t m_maxProbRate;        ///< rate with highest probability of success in bps
-  uint8_t m_nModes;              ///< number of modes supported
-  int m_totalPacketsCount;       ///< total number of packets as of now
-  int m_samplePacketsCount;      ///< how many packets we have sample so far
-  int m_numSamplesDeferred;      ///< number samples deferred
-  bool m_isSampling;             ///< a flag to indicate we are currently sampling
-  uint16_t m_sampleRate;         ///< current sample rate in bps
-  bool m_sampleDeferred;         ///< a flag to indicate sample rate is on the second stage
-  uint32_t m_shortRetry;         ///< short retries such as control packets
-  uint32_t m_longRetry;          ///< long retries such as data packets
-  uint32_t m_retry;              ///< total retries short + long
-  uint16_t m_txrate;             ///< current transmit rate in bps
-  bool m_initialized;            ///< for initializing tables
-  MinstrelRate m_minstrelTable;  ///< minstrel table
-  SampleRate m_sampleTable;      ///< sample table
-  std::ofstream m_statsFile;     ///< stats file
+  uint8_t m_col; ///< column index
+  uint8_t m_index; ///< vector index
+  uint16_t m_maxTpRate; ///< the current throughput rate in bps
+  uint16_t m_maxTpRate2; ///< second highest throughput rate in bps
+  uint16_t m_maxProbRate; ///< rate with highest probability of success in bps
+  uint8_t m_nModes; ///< number of modes supported
+  int m_totalPacketsCount; ///< total number of packets as of now
+  int m_samplePacketsCount; ///< how many packets we have sample so far
+  int m_numSamplesDeferred; ///< number samples deferred
+  bool m_isSampling; ///< a flag to indicate we are currently sampling
+  uint16_t m_sampleRate; ///< current sample rate in bps
+  bool m_sampleDeferred; ///< a flag to indicate sample rate is on the second stage
+  uint32_t m_shortRetry; ///< short retries such as control packets
+  uint32_t m_longRetry; ///< long retries such as data packets
+  uint32_t m_retry; ///< total retries short + long
+  uint16_t m_txrate; ///< current transmit rate in bps
+  bool m_initialized; ///< for initializing tables
+  MinstrelRate m_minstrelTable; ///< minstrel table
+  SampleRate m_sampleTable; ///< sample table
+  std::ofstream m_statsFile; ///< stats file
 };
-
 
 /**
  * \brief Implementation of Minstrel Rate Control Algorithm
@@ -174,14 +174,14 @@ public:
    *
    * \param station the station object
    */
-  void UpdateRate (MinstrelWifiRemoteStation *station);
+  void UpdateRate (MinstrelWifiRemoteStation* station);
 
   /**
    * Update the Minstrel Table.
    *
    * \param station the station object
    */
-  void UpdateStats (MinstrelWifiRemoteStation *station);
+  void UpdateStats (MinstrelWifiRemoteStation* station);
 
   /**
    * Find a rate to use from Minstrel Table.
@@ -189,7 +189,7 @@ public:
    * \param station the station object
    * \returns the rate in bps
    */
-  uint16_t FindRate (MinstrelWifiRemoteStation *station);
+  uint16_t FindRate (MinstrelWifiRemoteStation* station);
 
   /**
    * Get data transmit vector.
@@ -197,7 +197,7 @@ public:
    * \param station the station object
    * \returns WifiTxVector
    */
-  WifiTxVector GetDataTxVector (MinstrelWifiRemoteStation *station);
+  WifiTxVector GetDataTxVector (MinstrelWifiRemoteStation* station);
 
   /**
    * Get RTS transmit vector.
@@ -205,7 +205,7 @@ public:
    * \param station the station object
    * \returns WifiTxVector
    */
-  WifiTxVector GetRtsTxVector (MinstrelWifiRemoteStation *station);
+  WifiTxVector GetRtsTxVector (MinstrelWifiRemoteStation* station);
 
   /**
    * Get the number of retries.
@@ -213,55 +213,53 @@ public:
    * \param station the station object
    * \returns the number of retries
    */
-  uint32_t CountRetries (MinstrelWifiRemoteStation *station);
+  uint32_t CountRetries (MinstrelWifiRemoteStation* station);
 
   /**
    * Update packet counters.
    *
    * \param station the station object
    */
-  void UpdatePacketCounters (MinstrelWifiRemoteStation *station);
+  void UpdatePacketCounters (MinstrelWifiRemoteStation* station);
 
   /**
    * Update the number of retries and reset accordingly.
    *
    * \param station the station object
    */
-  void UpdateRetry (MinstrelWifiRemoteStation *station);
+  void UpdateRetry (MinstrelWifiRemoteStation* station);
 
   /**
    * Check for initializations.
    *
    * \param station the station object
    */
-  void CheckInit (MinstrelWifiRemoteStation *station);
+  void CheckInit (MinstrelWifiRemoteStation* station);
 
   /**
    * Initialize Sample Table.
    *
    * \param station the station object
    */
-  void InitSampleTable (MinstrelWifiRemoteStation *station);
+  void InitSampleTable (MinstrelWifiRemoteStation* station);
 
 private:
   void DoInitialize (void) override;
-  WifiRemoteStation * DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation *station,
-                     double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation *station) override;
-  void DoReportDataFailed (WifiRemoteStation *station) override;
-  void DoReportRtsOk (WifiRemoteStation *station,
-                      double ctsSnr, WifiMode ctsMode, double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation *station, double ackSnr, WifiMode ackMode,
-                       double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation *station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation *station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation *station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation *station) override;
+  WifiRemoteStation* DoCreateStation (void) const override;
+  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed (WifiRemoteStation* station) override;
+  void DoReportDataFailed (WifiRemoteStation* station) override;
+  void DoReportRtsOk (WifiRemoteStation* station, double ctsSnr, WifiMode ctsMode,
+                      double rtsSnr) override;
+  void DoReportDataOk (WifiRemoteStation* station, double ackSnr, WifiMode ackMode, double dataSnr,
+                       uint16_t dataChannelWidth, uint8_t dataNss) override;
+  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
 
-  bool DoNeedRetransmission (WifiRemoteStation *st,
-                                 Ptr<const Packet> packet, bool normally) override;
-
+  bool DoNeedRetransmission (WifiRemoteStation* st, Ptr<const Packet> packet,
+                             bool normally) override;
 
   /**
    * Estimate the TxTime of a packet with a given mode.
@@ -283,7 +281,7 @@ private:
    *
    * \param station the station object
    */
-  void RateInit (MinstrelWifiRemoteStation *station);
+  void RateInit (MinstrelWifiRemoteStation* station);
 
   /**
    * Get the next sample from Sample Table.
@@ -291,7 +289,7 @@ private:
    * \param station the station object
    * \returns the next sample
    */
-  uint16_t GetNextSample (MinstrelWifiRemoteStation *station);
+  uint16_t GetNextSample (MinstrelWifiRemoteStation* station);
 
   /**
    * Estimate the time to transmit the given packet with the given number of retries.
@@ -314,21 +312,22 @@ private:
    * \param longRetries long retries
    * \returns the unicast packet time
    */
-  Time CalculateTimeUnicastPacket (Time dataTransmissionTime, uint32_t shortRetries, uint32_t longRetries);
+  Time CalculateTimeUnicastPacket (Time dataTransmissionTime, uint32_t shortRetries,
+                                   uint32_t longRetries);
 
   /**
    * Print Sample Table.
    *
    * \param station the station object
    */
-  void PrintSampleTable (MinstrelWifiRemoteStation *station);
+  void PrintSampleTable (MinstrelWifiRemoteStation* station);
 
   /**
    * Print Minstrel Table.
    *
    * \param station the station object
    */
-  void PrintTable (MinstrelWifiRemoteStation *station);
+  void PrintTable (MinstrelWifiRemoteStation* station);
 
   /**
    * typedef for a vector of a pair of Time, WifiMode.
@@ -337,14 +336,14 @@ private:
    */
   typedef std::map<WifiMode, Time> TxTime;
 
-  TxTime m_calcTxTime;      ///< to hold all the calculated TxTime for all modes
-  Time m_updateStats;       ///< how frequent do we calculate the stats
+  TxTime m_calcTxTime; ///< to hold all the calculated TxTime for all modes
+  Time m_updateStats; ///< how frequent do we calculate the stats
   uint8_t m_lookAroundRate; ///< the % to try other rates than our current rate
-  uint8_t m_ewmaLevel;      ///< exponential weighted moving average
-  uint8_t m_sampleCol;      ///< number of sample columns
-  uint32_t m_pktLen;        ///< packet length used for calculate mode TxTime
-  bool m_printStats;        ///< whether statistics table should be printed.
-  bool m_printSamples;      ///< whether samples table should be printed.
+  uint8_t m_ewmaLevel; ///< exponential weighted moving average
+  uint8_t m_sampleCol; ///< number of sample columns
+  uint32_t m_pktLen; ///< packet length used for calculate mode TxTime
+  bool m_printStats; ///< whether statistics table should be printed.
+  bool m_printSamples; ///< whether samples table should be printed.
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_uniformRandomVariable;
@@ -352,6 +351,6 @@ private:
   TracedValue<uint64_t> m_currentRate; //!< Trace rate changes
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* MINSTREL_WIFI_MANAGER_H */

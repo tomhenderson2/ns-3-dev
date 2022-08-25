@@ -18,14 +18,15 @@
  * Author: Mohamed Amine Ismail <amine.ismail@sophia.inria.fr>
  */
 #include "udp-client-server-helper.h"
-#include "ns3/udp-server.h"
+
+#include "ns3/string.h"
 #include "ns3/udp-client.h"
+#include "ns3/udp-server.h"
 #include "ns3/udp-trace-client.h"
 #include "ns3/uinteger.h"
-#include "ns3/string.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 UdpServerHelper::UdpServerHelper ()
 {
   m_factory.SetTypeId (UdpServer::GetTypeId ());
@@ -38,7 +39,7 @@ UdpServerHelper::UdpServerHelper (uint16_t port)
 }
 
 void
-UdpServerHelper::SetAttribute (std::string name, const AttributeValue &value)
+UdpServerHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -54,7 +55,6 @@ UdpServerHelper::Install (NodeContainer c)
       m_server = m_factory.Create<UdpServer> ();
       node->AddApplication (m_server);
       apps.Add (m_server);
-
     }
   return apps;
 }
@@ -84,7 +84,7 @@ UdpClientHelper::UdpClientHelper (Address address)
 }
 
 void
-UdpClientHelper::SetAttribute (std::string name, const AttributeValue &value)
+UdpClientHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -124,7 +124,7 @@ UdpTraceClientHelper::UdpTraceClientHelper (Address address, std::string filenam
 }
 
 void
-UdpTraceClientHelper::SetAttribute (std::string name, const AttributeValue &value)
+UdpTraceClientHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }

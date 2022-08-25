@@ -18,14 +18,15 @@
  * Author: Andrea Sacco <andrea.sacco85@gmail.com>
  */
 
+#include "simple-device-energy-model.h"
+
+#include "ns3/energy-source.h"
+#include "ns3/log.h"
 #include "ns3/simulator.h"
 #include "ns3/trace-source-accessor.h"
-#include "ns3/energy-source.h"
-#include "simple-device-energy-model.h"
-#include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SimpleDeviceEnergyModel");
 
 NS_OBJECT_ENSURE_REGISTERED (SimpleDeviceEnergyModel);
@@ -33,15 +34,15 @@ NS_OBJECT_ENSURE_REGISTERED (SimpleDeviceEnergyModel);
 TypeId
 SimpleDeviceEnergyModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SimpleDeviceEnergyModel")
-    .SetParent<DeviceEnergyModel> ()
-    .SetGroupName ("Energy")
-    .AddConstructor<SimpleDeviceEnergyModel> ()
-    .AddTraceSource ("TotalEnergyConsumption",
-                     "Total energy consumption of the radio device.",
-                     MakeTraceSourceAccessor (&SimpleDeviceEnergyModel::m_totalEnergyConsumption),
-                     "ns3::TracedValueCallback::Double")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::SimpleDeviceEnergyModel")
+            .SetParent<DeviceEnergyModel> ()
+            .SetGroupName ("Energy")
+            .AddConstructor<SimpleDeviceEnergyModel> ()
+            .AddTraceSource (
+                "TotalEnergyConsumption", "Total energy consumption of the radio device.",
+                MakeTraceSourceAccessor (&SimpleDeviceEnergyModel::m_totalEnergyConsumption),
+                "ns3::TracedValueCallback::Double");
   return tid;
 }
 

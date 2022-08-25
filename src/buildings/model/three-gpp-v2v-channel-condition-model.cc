@@ -19,12 +19,14 @@
  */
 
 #include "three-gpp-v2v-channel-condition-model.h"
-#include "ns3/mobility-model.h"
+
 #include "ns3/log.h"
+#include "ns3/mobility-model.h"
+
 #include <ns3/building-list.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ThreeGppV2vChannelConditionModel");
 
 NS_OBJECT_ENSURE_REGISTERED (ThreeGppV2vUrbanChannelConditionModel);
@@ -33,21 +35,21 @@ TypeId
 ThreeGppV2vUrbanChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppV2vUrbanChannelConditionModel")
-    .SetParent<ThreeGppChannelConditionModel> ()
-    .SetGroupName ("Buildings")
-    .AddConstructor<ThreeGppV2vUrbanChannelConditionModel> ()
-  ;
+                          .SetParent<ThreeGppChannelConditionModel> ()
+                          .SetGroupName ("Buildings")
+                          .AddConstructor<ThreeGppV2vUrbanChannelConditionModel> ();
   return tid;
 }
 
 ThreeGppV2vUrbanChannelConditionModel::ThreeGppV2vUrbanChannelConditionModel ()
-  : ThreeGppChannelConditionModel ()
+    : ThreeGppChannelConditionModel ()
 {
   m_buildingsCcm = CreateObject<BuildingsChannelConditionModel> ();
 }
 
 ThreeGppV2vUrbanChannelConditionModel::~ThreeGppV2vUrbanChannelConditionModel ()
-{}
+{
+}
 
 double
 ThreeGppV2vUrbanChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -99,23 +101,23 @@ TypeId
 ThreeGppV2vHighwayChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppV2vHighwayChannelConditionModel")
-    .SetParent<ThreeGppChannelConditionModel> ()
-    .SetGroupName ("Buildings")
-    .AddConstructor<ThreeGppV2vHighwayChannelConditionModel> ()
-  ;
+                          .SetParent<ThreeGppChannelConditionModel> ()
+                          .SetGroupName ("Buildings")
+                          .AddConstructor<ThreeGppV2vHighwayChannelConditionModel> ();
   return tid;
 }
 
 ThreeGppV2vHighwayChannelConditionModel::ThreeGppV2vHighwayChannelConditionModel ()
-  : ThreeGppChannelConditionModel ()
+    : ThreeGppChannelConditionModel ()
 {
   m_buildingsCcm = CreateObject<BuildingsChannelConditionModel> ();
-  ComputeChCond = std::bind (&ThreeGppV2vHighwayChannelConditionModel::GetChCondAndFixCallback, this,
-                             std::placeholders::_1, std::placeholders::_2);
+  ComputeChCond = std::bind (&ThreeGppV2vHighwayChannelConditionModel::GetChCondAndFixCallback,
+                             this, std::placeholders::_1, std::placeholders::_2);
 }
 
 ThreeGppV2vHighwayChannelConditionModel::~ThreeGppV2vHighwayChannelConditionModel ()
-{}
+{
+}
 
 double
 ThreeGppV2vHighwayChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -168,19 +170,19 @@ ThreeGppV2vHighwayChannelConditionModel::ComputePnlos (Ptr<const MobilityModel> 
 
 Ptr<ChannelCondition>
 ThreeGppV2vHighwayChannelConditionModel::GetChCondAndFixCallback (Ptr<const MobilityModel> a,
-                                                                   Ptr<const MobilityModel> b)
+                                                                  Ptr<const MobilityModel> b)
 {
   Ptr<ChannelCondition> cond;
   if (BuildingList::Begin () != BuildingList::End ())
     {
-      ComputeChCond = std::bind (&ThreeGppV2vHighwayChannelConditionModel::GetChCondWithBuildings, this,
-                                 std::placeholders::_1, std::placeholders::_2);
+      ComputeChCond = std::bind (&ThreeGppV2vHighwayChannelConditionModel::GetChCondWithBuildings,
+                                 this, std::placeholders::_1, std::placeholders::_2);
       cond = GetChCondWithBuildings (a, b);
     }
   else
     {
-      ComputeChCond = std::bind (&ThreeGppV2vHighwayChannelConditionModel::GetChCondWithNoBuildings, this,
-                                 std::placeholders::_1, std::placeholders::_2);
+      ComputeChCond = std::bind (&ThreeGppV2vHighwayChannelConditionModel::GetChCondWithNoBuildings,
+                                 this, std::placeholders::_1, std::placeholders::_2);
       cond = GetChCondWithNoBuildings (a, b);
     }
   return cond;
@@ -188,7 +190,7 @@ ThreeGppV2vHighwayChannelConditionModel::GetChCondAndFixCallback (Ptr<const Mobi
 
 Ptr<ChannelCondition>
 ThreeGppV2vHighwayChannelConditionModel::GetChCondWithBuildings (Ptr<const MobilityModel> a,
-                                                                  Ptr<const MobilityModel> b) const
+                                                                 Ptr<const MobilityModel> b) const
 {
   Ptr<ChannelCondition> cond = m_buildingsCcm->GetChannelCondition (a, b);
   return cond;
@@ -196,7 +198,7 @@ ThreeGppV2vHighwayChannelConditionModel::GetChCondWithBuildings (Ptr<const Mobil
 
 Ptr<ChannelCondition>
 ThreeGppV2vHighwayChannelConditionModel::GetChCondWithNoBuildings (Ptr<const MobilityModel> a,
-                                                                    Ptr<const MobilityModel> b) const
+                                                                   Ptr<const MobilityModel> b) const
 {
   Ptr<ChannelCondition> cond = CreateObject<ChannelCondition> ();
   cond->SetO2iCondition (ChannelCondition::O2iConditionValue::O2O);

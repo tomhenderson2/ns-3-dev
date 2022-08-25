@@ -18,35 +18,34 @@
  * Authors:  Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "fifo-queue-disc.h"
-#include "ns3/object-factory.h"
+
 #include "ns3/drop-tail-queue.h"
+#include "ns3/log.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("FifoQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (FifoQueueDisc);
 
-TypeId FifoQueueDisc::GetTypeId (void)
+TypeId
+FifoQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FifoQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<FifoQueueDisc> ()
-    .AddAttribute ("MaxSize",
-                   "The max queue size",
-                   QueueSizeValue (QueueSize ("1000p")),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::FifoQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<FifoQueueDisc> ()
+            .AddAttribute ("MaxSize", "The max queue size", QueueSizeValue (QueueSize ("1000p")),
+                           MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                           MakeQueueSizeChecker ());
   return tid;
 }
 
 FifoQueueDisc::FifoQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
+    : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -130,8 +129,8 @@ FifoQueueDisc::CheckConfig (void)
   if (GetNInternalQueues () == 0)
     {
       // add a DropTail queue
-      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> >
-                          ("MaxSize", QueueSizeValue (GetMaxSize ())));
+      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem>> (
+          "MaxSize", QueueSizeValue (GetMaxSize ())));
     }
 
   if (GetNInternalQueues () != 1)

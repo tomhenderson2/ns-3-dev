@@ -24,9 +24,9 @@
 // This program demonstrates some basic use of the Object names capability
 //
 
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
 #include "ns3/csma-module.h"
-#include "ns3/applications-module.h"
 #include "ns3/internet-module.h"
 
 using namespace ns3;
@@ -38,12 +38,13 @@ uint32_t bytesReceived = 0;
 void
 RxEvent (std::string context, Ptr<const Packet> packet)
 {
-  std::cout << Simulator::Now ().GetSeconds () << "s " << context << " packet size " << packet->GetSize () << std::endl;
+  std::cout << Simulator::Now ().GetSeconds () << "s " << context << " packet size "
+            << packet->GetSize () << std::endl;
   bytesReceived += packet->GetSize ();
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   bool outputValidated = true;
 

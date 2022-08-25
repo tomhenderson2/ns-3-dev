@@ -22,8 +22,8 @@
 
 #include "ns3/ipv6-address.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup address
  * \ingroup ipv6

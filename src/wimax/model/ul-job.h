@@ -22,14 +22,15 @@
 #ifndef UL_JOB_H
 #define UL_JOB_H
 
-#include <stdint.h>
 #include "ns3/header.h"
-#include "ss-record.h"
-#include "service-flow.h"
 #include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-record.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 class SSRecord;
 class ServiceFlow;
 
@@ -60,8 +61,7 @@ public:
    * Get SS record
    * \returns the SS record
    */
-  SSRecord *
-  GetSsRecord (void);
+  SSRecord* GetSsRecord (void);
   /**
    * Set SS record
    * \param ssRecord the SS record
@@ -81,13 +81,12 @@ public:
    * Get service flow
    * \returns the service flow
    */
-  ServiceFlow *
-  GetServiceFlow (void);
+  ServiceFlow* GetServiceFlow (void);
   /**
    * Set service flow
    * \param serviceFlow
    */
-  void SetServiceFlow (ServiceFlow *serviceFlow);
+  void SetServiceFlow (ServiceFlow* serviceFlow);
 
   /**
    * Get type
@@ -146,7 +145,7 @@ public:
 
 private:
   /// equality operator
-  friend bool operator == (const UlJob &a, const UlJob &b);
+  friend bool operator== (const UlJob& a, const UlJob& b);
 
   Time m_releaseTime; ///< The time after which the job can be processed
   Time m_period; ///< For periodic jobs
@@ -154,11 +153,10 @@ private:
   uint32_t m_size; ///< Number of minislots requested
   enum ServiceFlow::SchedulingType m_schedulingType; ///< Scheduling type of flow
 
-  SSRecord *m_ssRecord; ///< Pointer to SSRecord
+  SSRecord* m_ssRecord; ///< Pointer to SSRecord
 
   ReqType m_type; ///< Type of request, DATA or Unicast req slots
-  ServiceFlow *m_serviceFlow; ///< service flow
-
+  ServiceFlow* m_serviceFlow; ///< service flow
 };
 
 /**
@@ -166,10 +164,9 @@ private:
  */
 class PriorityUlJob : public Object
 {
-
   /**
-   * \brief this class implements an auxiliary struct to compute the priority of the rtPS and nrtPS in
-   * the intermediate queue
+   * \brief this class implements an auxiliary struct to compute the priority of the rtPS and nrtPS
+   * in the intermediate queue
    */
 public:
   PriorityUlJob ();
@@ -188,8 +185,7 @@ public:
    * Get UL job functiion
    * \returns the UL job
    */
-  Ptr<UlJob>
-  GetUlJob (void);
+  Ptr<UlJob> GetUlJob (void);
   /**
    * Set UL job
    * \param job the UL job
@@ -210,16 +206,19 @@ struct SortProcess
    * \param right right side input
    * \returns true if left is logically less then right for given comparison
    */
-   bool operator () (PriorityUlJob& left, PriorityUlJob& right) const
-   {
+  bool
+  operator() (PriorityUlJob& left, PriorityUlJob& right) const
+  {
     if (left.GetPriority () < right.GetPriority ())
       {
         return true;
       }
     else if (left.GetPriority () == right.GetPriority ())
       {
-        int32_t leftBacklogged = left.GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
-        int32_t rightBacklogged = left.GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
+        int32_t leftBacklogged
+            = left.GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
+        int32_t rightBacklogged
+            = left.GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
         if (leftBacklogged <= rightBacklogged)
           {
             return true;
@@ -245,7 +244,8 @@ struct SortProcessPtr
    * \param right right side input
    * \returns true if left is logically less then right for given comparison
    */
-  bool operator () (Ptr<PriorityUlJob>& left, Ptr<PriorityUlJob>& right) const
+  bool
+  operator() (Ptr<PriorityUlJob>& left, Ptr<PriorityUlJob>& right) const
   {
     if (left->GetPriority () < right->GetPriority ())
       {
@@ -253,8 +253,10 @@ struct SortProcessPtr
       }
     else if (left->GetPriority () == right->GetPriority ())
       {
-        int32_t leftBacklogged = left->GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
-        int32_t rightBacklogged = left->GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
+        int32_t leftBacklogged
+            = left->GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
+        int32_t rightBacklogged
+            = left->GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
         if (leftBacklogged <= rightBacklogged)
           {
             return true;
@@ -270,7 +272,6 @@ struct SortProcessPtr
       }
   }
 };
-
 
 } // namespace ns3
 

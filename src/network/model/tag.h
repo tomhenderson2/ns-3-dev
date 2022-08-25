@@ -22,10 +22,11 @@
 
 #include "ns3/object-base.h"
 #include "tag-buffer.h"
+
 #include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup packet
  *
@@ -72,7 +73,7 @@ public:
    * This method is typically invoked from the Packet::PrintByteTags
    * or Packet::PrintPacketTags methods.
    */
-  virtual void Print (std::ostream &os) const = 0;
+  virtual void Print (std::ostream& os) const = 0;
 };
 
 } // namespace ns3

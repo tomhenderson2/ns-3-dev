@@ -20,20 +20,17 @@
  *     Extend to Data and SRS frames
  */
 
-#include "ns3/simulator.h"
-
-#include "ns3/log.h"
-
-#include "ns3/spectrum-test.h"
-
-#include "ns3/lte-phy-tag.h"
-#include "lte-test-ue-phy.h"
-#include "ns3/lte-spectrum-signal-parameters.h"
-
 #include "lte-test-uplink-sinr.h"
 
-#include <ns3/lte-helper.h>
+#include "lte-test-ue-phy.h"
+#include "ns3/log.h"
+#include "ns3/lte-phy-tag.h"
+#include "ns3/lte-spectrum-signal-parameters.h"
+#include "ns3/simulator.h"
+#include "ns3/spectrum-test.h"
+
 #include <ns3/lte-chunk-processor.h>
+#include <ns3/lte-helper.h>
 
 using namespace ns3;
 
@@ -47,7 +44,7 @@ NS_LOG_COMPONENT_DEFINE ("LteUplinkSinrTest");
  * TestSuite
  */
 LteUplinkSinrTestSuite::LteUplinkSinrTestSuite ()
-  : TestSuite ("lte-uplink-sinr", SYSTEM)
+    : TestSuite ("lte-uplink-sinr", SYSTEM)
 {
   /**
    * Build Spectrum Model values for the TX signal
@@ -70,7 +67,8 @@ LteUplinkSinrTestSuite::LteUplinkSinrTestSuite ()
   sm = Create<SpectrumModel> (bands);
 
   /**
-   * TX signals #1: Power Spectral Density (W/Hz) of the signals of interest = [-46 -inf] and [-inf -48] dBm and BW = [20 22] MHz
+   * TX signals #1: Power Spectral Density (W/Hz) of the signals of interest = [-46 -inf] and [-inf
+   * -48] dBm and BW = [20 22] MHz
    */
   Ptr<SpectrumValue> rxPsd1 = Create<SpectrumValue> (sm);
   (*rxPsd1)[0] = 1.255943215755e-15;
@@ -84,12 +82,17 @@ LteUplinkSinrTestSuite::LteUplinkSinrTestSuite ()
   (*theoreticalSinr1)[0] = 3.72589167251055;
   (*theoreticalSinr1)[1] = 3.72255684126076;
 
-  AddTestCase (new LteUplinkDataSinrTestCase (rxPsd1, rxPsd2, theoreticalSinr1, "sdBm = [-46 -inf] and [-inf -48]"), TestCase::QUICK);
+  AddTestCase (new LteUplinkDataSinrTestCase (rxPsd1, rxPsd2, theoreticalSinr1,
+                                              "sdBm = [-46 -inf] and [-inf -48]"),
+               TestCase::QUICK);
 
-  AddTestCase (new LteUplinkSrsSinrTestCase (rxPsd1, rxPsd2, theoreticalSinr1, "sdBm = [-46 -inf] and [-inf -48]"), TestCase::QUICK);
+  AddTestCase (new LteUplinkSrsSinrTestCase (rxPsd1, rxPsd2, theoreticalSinr1,
+                                             "sdBm = [-46 -inf] and [-inf -48]"),
+               TestCase::QUICK);
 
   /**
-   * TX signals #2: Power Spectral Density of the signals of interest = [-63 -inf] and [-inf -61] dBm and BW = [20 22] MHz
+   * TX signals #2: Power Spectral Density of the signals of interest = [-63 -inf] and [-inf -61]
+   * dBm and BW = [20 22] MHz
    */
   Ptr<SpectrumValue> rxPsd3 = Create<SpectrumValue> (sm);
   (*rxPsd3)[0] = 2.505936168136e-17;
@@ -103,25 +106,29 @@ LteUplinkSinrTestSuite::LteUplinkSinrTestSuite ()
   (*theoreticalSinr2)[0] = 0.0743413124381667;
   (*theoreticalSinr2)[1] = 0.1865697965291756;
 
-  AddTestCase (new LteUplinkDataSinrTestCase (rxPsd3, rxPsd4, theoreticalSinr2, "sdBm = [-63 -inf] and [-inf -61]"), TestCase::QUICK);
+  AddTestCase (new LteUplinkDataSinrTestCase (rxPsd3, rxPsd4, theoreticalSinr2,
+                                              "sdBm = [-63 -inf] and [-inf -61]"),
+               TestCase::QUICK);
 
-  AddTestCase (new LteUplinkSrsSinrTestCase (rxPsd3, rxPsd4, theoreticalSinr2, "sdBm = [-63 -inf] and [-inf -61]"), TestCase::QUICK);
-
+  AddTestCase (new LteUplinkSrsSinrTestCase (rxPsd3, rxPsd4, theoreticalSinr2,
+                                             "sdBm = [-63 -inf] and [-inf -61]"),
+               TestCase::QUICK);
 }
 
 static LteUplinkSinrTestSuite lteUplinkSinrTestSuite;
-
 
 /**
  * TestCase Data
  */
 
-LteUplinkDataSinrTestCase::LteUplinkDataSinrTestCase (Ptr<SpectrumValue> sv1, Ptr<SpectrumValue> sv2, Ptr<SpectrumValue> sinr, std::string name)
-  : TestCase ("SINR calculation in uplink data frame: " + name),
-    m_sv1 (sv1),
-    m_sv2 (sv2),
-    m_sm (sv1->GetSpectrumModel ()),
-    m_expectedSinr (sinr)
+LteUplinkDataSinrTestCase::LteUplinkDataSinrTestCase (Ptr<SpectrumValue> sv1,
+                                                      Ptr<SpectrumValue> sv2,
+                                                      Ptr<SpectrumValue> sinr, std::string name)
+    : TestCase ("SINR calculation in uplink data frame: " + name)
+    , m_sv1 (sv1)
+    , m_sv2 (sv2)
+    , m_sm (sv1->GetSpectrumModel ())
+    , m_expectedSinr (sinr)
 {
   NS_LOG_INFO ("Creating LteUplinkDataSinrTestCase");
 }
@@ -129,7 +136,6 @@ LteUplinkDataSinrTestCase::LteUplinkDataSinrTestCase (Ptr<SpectrumValue> sv1, Pt
 LteUplinkDataSinrTestCase::~LteUplinkDataSinrTestCase ()
 {
 }
-
 
 void
 LteUplinkDataSinrTestCase::DoRun (void)
@@ -146,16 +152,17 @@ LteUplinkDataSinrTestCase::DoRun (void)
 
   Ptr<LteChunkProcessor> chunkProcessor = Create<LteChunkProcessor> ();
   LteSpectrumValueCatcher actualSinrCatcher;
-  chunkProcessor->AddCallback (MakeCallback (&LteSpectrumValueCatcher::ReportValue, &actualSinrCatcher));
+  chunkProcessor->AddCallback (
+      MakeCallback (&LteSpectrumValueCatcher::ReportValue, &actualSinrCatcher));
   ulPhy->AddDataSinrChunkProcessor (chunkProcessor);
 
   /**
-  * Generate several calls to LteSpectrumPhy::StartRx corresponding to
-  * several signals. One will be the signal of interest, i.e., the
-  *  LteSpectrumSignalParametersDataFrame of the Packet burst
-  * will have the same CellId of the receiving PHY; the others will have
-  * a different CellId and hence will be the interfering signals
-  */
+   * Generate several calls to LteSpectrumPhy::StartRx corresponding to
+   * several signals. One will be the signal of interest, i.e., the
+   *  LteSpectrumSignalParametersDataFrame of the Packet burst
+   * will have the same CellId of the receiving PHY; the others will have
+   * a different CellId and hence will be the interfering signals
+   */
 
   // Number of packet bursts (2 data + 4 interferences)
   const int numOfDataPbs = 2;
@@ -174,40 +181,37 @@ LteUplinkDataSinrTestCase::DoRun (void)
   // Bursts cellId
   uint16_t pbCellId[numOfPbs];
 
-
-
   /**
    * Build packet burst (Data and interference)
    */
   int pb = 0;
-  for ( int dataPb = 0 ; dataPb < numOfDataPbs ; dataPb++, pb++ )
+  for (int dataPb = 0; dataPb < numOfDataPbs; dataPb++, pb++)
     {
       // Create packet burst
       packetBursts[pb] = CreateObject<PacketBurst> ();
       pbCellId[pb] = cellId;
       // Create packets and add them to the burst
-      for ( int i = 0 ; i < numOfPkts ; i++ )
+      for (int i = 0; i < numOfPkts; i++)
         {
           pkt[pb][i] = Create<Packet> (1000);
 
-          packetBursts[pb]->AddPacket ( pkt[pb][i] );
+          packetBursts[pb]->AddPacket (pkt[pb][i]);
         }
     }
-  for ( int intfPb = 0 ; intfPb < numOfIntfPbs ; intfPb++, pb++ )
+  for (int intfPb = 0; intfPb < numOfIntfPbs; intfPb++, pb++)
     {
       // Create packet burst
       packetBursts[pb] = CreateObject<PacketBurst> ();
       pbCellId[pb] = cellId * (pb + 1);
 
       // Create packets and add them to the burst
-      for ( int i = 0 ; i < numOfPkts ; i++ )
+      for (int i = 0; i < numOfPkts; i++)
         {
           pkt[pb][i] = Create<Packet> (1000);
 
-          packetBursts[pb]->AddPacket ( pkt[pb][i] );
+          packetBursts[pb]->AddPacket (pkt[pb][i]);
         }
     }
-
 
   Ptr<SpectrumValue> noisePsd = Create<SpectrumValue> (m_sm);
   Ptr<SpectrumValue> i1 = Create<SpectrumValue> (m_sm);
@@ -227,8 +231,8 @@ LteUplinkDataSinrTestCase::DoRun (void)
   (*i3)[1] = 7.204059965732e-17;
   (*i4)[1] = 5.722388235428e-17;
 
-  Time ts  = Seconds (1);
-  Time ds  = Seconds (1);
+  Time ts = Seconds (1);
+  Time ds = Seconds (1);
   Time ti1 = Seconds (0);
   Time di1 = Seconds (3);
   Time ti2 = Seconds (0.7);
@@ -260,7 +264,6 @@ LteUplinkDataSinrTestCase::DoRun (void)
   sp2->packetBurst = packetBursts[1];
   sp2->cellId = pbCellId[1];
   Simulator::Schedule (ts, &LteSpectrumPhy::StartRx, ulPhy, sp2);
-
 
   Ptr<LteSpectrumSignalParametersDataFrame> ip1 = Create<LteSpectrumSignalParametersDataFrame> ();
   ip1->psd = i1;
@@ -302,23 +305,23 @@ LteUplinkDataSinrTestCase::DoRun (void)
 
   NS_TEST_EXPECT_MSG_NE (actualSinrCatcher.GetValue (), nullptr, "no actual SINR reported");
 
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL (*(actualSinrCatcher.GetValue ()), *m_expectedSinr, 0.0000001, "Data Frame - Wrong SINR !");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL (*(actualSinrCatcher.GetValue ()), *m_expectedSinr,
+                                            0.0000001, "Data Frame - Wrong SINR !");
   ulPhy->Dispose ();
   Simulator::Destroy ();
-
 }
 
-
 /**
-* TestCase Srs
-*/
+ * TestCase Srs
+ */
 
-LteUplinkSrsSinrTestCase::LteUplinkSrsSinrTestCase (Ptr<SpectrumValue> sv1, Ptr<SpectrumValue> sv2, Ptr<SpectrumValue> sinr, std::string name)
-  : TestCase ("SINR calculation in uplink srs frame: " + name),
-    m_sv1 (sv1),
-    m_sv2 (sv2),
-    m_sm (sv1->GetSpectrumModel ()),
-    m_expectedSinr (sinr)
+LteUplinkSrsSinrTestCase::LteUplinkSrsSinrTestCase (Ptr<SpectrumValue> sv1, Ptr<SpectrumValue> sv2,
+                                                    Ptr<SpectrumValue> sinr, std::string name)
+    : TestCase ("SINR calculation in uplink srs frame: " + name)
+    , m_sv1 (sv1)
+    , m_sv2 (sv2)
+    , m_sm (sv1->GetSpectrumModel ())
+    , m_expectedSinr (sinr)
 {
   NS_LOG_INFO ("Creating LteUplinkSrsSinrTestCase");
 }
@@ -337,8 +340,8 @@ void
 LteUplinkSrsSinrTestCase::DoRun (void)
 {
   /**
-  * Instantiate a single receiving LteSpectrumPhy
-  */
+   * Instantiate a single receiving LteSpectrumPhy
+   */
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   // lteHelper->EnableLogComponents ();
@@ -354,13 +357,13 @@ LteUplinkSrsSinrTestCase::DoRun (void)
   ulPhy->AddCtrlSinrChunkProcessor (chunkProcessor);
 
   /**
-  * Generate several calls to LteSpectrumPhy::StartRx corresponding to
-  * several signals.
-  * One will be the signal of interest, i.e., the
-  *  LteSpectrumSignalParametersUlSrsFrame of the first signal will have the
-  *   same CellId of the receiving PHY; the others will have a different
-  *   CellId and hence will be the interfering signals
-  */
+   * Generate several calls to LteSpectrumPhy::StartRx corresponding to
+   * several signals.
+   * One will be the signal of interest, i.e., the
+   *  LteSpectrumSignalParametersUlSrsFrame of the first signal will have the
+   *   same CellId of the receiving PHY; the others will have a different
+   *   CellId and hence will be the interfering signals
+   */
 
   // Number of packet bursts (2 data + 4 interferences)
   int numOfDataSignals = 2;
@@ -369,24 +372,18 @@ LteUplinkSrsSinrTestCase::DoRun (void)
 
   uint16_t pbCellId[numOfSignals];
 
-
-
   /**
-  * Build packet burst (Data and interference)
-  */
+   * Build packet burst (Data and interference)
+   */
   int pb = 0;
-  for ( int dataPb = 0 ; dataPb < numOfDataSignals ; dataPb++, pb++ )
+  for (int dataPb = 0; dataPb < numOfDataSignals; dataPb++, pb++)
     {
       pbCellId[pb] = cellId;
-
     }
-  for ( int intfPb = 0 ; intfPb < numOfIntfSignals ; intfPb++, pb++ )
+  for (int intfPb = 0; intfPb < numOfIntfSignals; intfPb++, pb++)
     {
-
       pbCellId[pb] = cellId * (pb + 1);
-
     }
-
 
   Ptr<SpectrumValue> noisePsd = Create<SpectrumValue> (m_sm);
   Ptr<SpectrumValue> i1 = Create<SpectrumValue> (m_sm);
@@ -406,8 +403,8 @@ LteUplinkSrsSinrTestCase::DoRun (void)
   (*i3)[1] = 7.204059965732e-17;
   (*i4)[1] = 5.722388235428e-17;
 
-  Time ts  = Seconds (1);
-  Time ds  = Seconds (1);
+  Time ts = Seconds (1);
+  Time ds = Seconds (1);
   Time ti1 = Seconds (0);
   Time di1 = Seconds (3);
   Time ti2 = Seconds (0.7);
@@ -420,8 +417,8 @@ LteUplinkSrsSinrTestCase::DoRun (void)
   ulPhy->SetNoisePowerSpectralDensity (noisePsd);
 
   /**
-  * Schedule the reception of the data signals plus the interference signals
-  */
+   * Schedule the reception of the data signals plus the interference signals
+   */
 
   // 2 UEs send data to the eNB through 2 subcarriers
   Ptr<LteSpectrumSignalParametersUlSrsFrame> sp1 = Create<LteSpectrumSignalParametersUlSrsFrame> ();
@@ -437,7 +434,6 @@ LteUplinkSrsSinrTestCase::DoRun (void)
   sp2->duration = ds;
   sp2->cellId = pbCellId[1];
   Simulator::Schedule (ts, &LteSpectrumPhy::StartRx, ulPhy, sp2);
-
 
   Ptr<LteSpectrumSignalParametersUlSrsFrame> ip1 = Create<LteSpectrumSignalParametersUlSrsFrame> ();
   ip1->psd = i1;
@@ -475,8 +471,8 @@ LteUplinkSrsSinrTestCase::DoRun (void)
   NS_LOG_INFO ("SRS Frame - Theoretical SINR: " << *m_expectedSinr);
   NS_LOG_INFO ("SRS Frame - Calculated SINR: " << *m_actualSinr);
 
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL (*m_actualSinr, *m_expectedSinr, 0.0000001, "Data Frame - Wrong SINR !");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL (*m_actualSinr, *m_expectedSinr, 0.0000001,
+                                            "Data Frame - Wrong SINR !");
   ulPhy->Dispose ();
   Simulator::Destroy ();
-
 }

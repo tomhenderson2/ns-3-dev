@@ -31,24 +31,24 @@
 // - CBR/UDP flows from n0 to n6
 // - Tracing of queues and packet receptions to file "mixed-global-routing.tr"
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
+#include "ns3/csma-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
-#include "ns3/csma-module.h"
-#include "ns3/applications-module.h"
-#include "ns3/internet-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("MixedGlobalRoutingExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   Config::SetDefault ("ns3::OnOffApplication::PacketSize", UintegerValue (210));
   Config::SetDefault ("ns3::OnOffApplication::DataRate", StringValue ("448kb/s"));
@@ -110,9 +110,8 @@ main (int argc, char *argv[])
   // Create the OnOff application to send UDP datagrams of size
   // 210 bytes at a rate of 448 Kb/s
   NS_LOG_INFO ("Create Applications.");
-  uint16_t port = 9;   // Discard port (RFC 863)
-  OnOffHelper onoff ("ns3::UdpSocketFactory",
-                     InetSocketAddress (i5i6.GetAddress (1), port));
+  uint16_t port = 9; // Discard port (RFC 863)
+  OnOffHelper onoff ("ns3::UdpSocketFactory", InetSocketAddress (i5i6.GetAddress (1), port));
   onoff.SetConstantRate (DataRate ("300bps"));
   onoff.SetAttribute ("PacketSize", UintegerValue (50));
 

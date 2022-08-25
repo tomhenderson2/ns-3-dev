@@ -20,13 +20,13 @@
 
 #ifdef NS3_CLICK
 
-#include "ns3/test.h"
+#include "ns3/click-internet-stack-helper.h"
+#include "ns3/ipv4-click-routing.h"
+#include "ns3/ipv4-l3-protocol.h"
 #include "ns3/log.h"
 #include "ns3/node.h"
-#include "ns3/ipv4-l3-protocol.h"
 #include "ns3/simple-net-device.h"
-#include "ns3/ipv4-click-routing.h"
-#include "ns3/click-internet-stack-helper.h"
+#include "ns3/test.h"
 
 #include <click/simclick.h>
 
@@ -64,7 +64,7 @@ public:
 };
 
 ClickIfidFromNameTest::ClickIfidFromNameTest ()
-  : TestCase ("Test SIMCLICK_IFID_FROM_NAME")
+    : TestCase ("Test SIMCLICK_IFID_FROM_NAME")
 {
 }
 
@@ -73,7 +73,8 @@ ClickIfidFromNameTest::DoRun ()
 {
   Ptr<Node> node = CreateObject<Node> ();
   AddClickInternetStack (node);
-  AddNetworkDevice (node, Mac48Address ("00:00:00:00:00:01"), Ipv4Address ("10.1.1.1"), Ipv4Mask ("255.255.255.0"));
+  AddNetworkDevice (node, Mac48Address ("00:00:00:00:00:01"), Ipv4Address ("10.1.1.1"),
+                    Ipv4Mask ("255.255.255.0"));
   Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
   Ptr<Ipv4ClickRouting> click = DynamicCast<Ipv4ClickRouting> (ipv4->GetRoutingProtocol ());
   click->DoInitialize ();
@@ -107,7 +108,7 @@ public:
 };
 
 ClickIpMacAddressFromNameTest::ClickIpMacAddressFromNameTest ()
-  : TestCase ("Test SIMCLICK_IPADDR_FROM_NAME")
+    : TestCase ("Test SIMCLICK_IPADDR_FROM_NAME")
 {
 }
 
@@ -116,29 +117,33 @@ ClickIpMacAddressFromNameTest::DoRun ()
 {
   Ptr<Node> node = CreateObject<Node> ();
   AddClickInternetStack (node);
-  AddNetworkDevice (node, Mac48Address ("00:00:00:00:00:01"), Ipv4Address ("10.1.1.1"), Ipv4Mask ("255.255.255.0"));
-  AddNetworkDevice (node, Mac48Address ("00:00:00:00:00:02"), Ipv4Address ("10.1.1.2"), Ipv4Mask ("255.255.255.0"));
+  AddNetworkDevice (node, Mac48Address ("00:00:00:00:00:01"), Ipv4Address ("10.1.1.1"),
+                    Ipv4Mask ("255.255.255.0"));
+  AddNetworkDevice (node, Mac48Address ("00:00:00:00:00:02"), Ipv4Address ("10.1.1.2"),
+                    Ipv4Mask ("255.255.255.0"));
   Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
   Ptr<Ipv4ClickRouting> click = DynamicCast<Ipv4ClickRouting> (ipv4->GetRoutingProtocol ());
   click->DoInitialize ();
 
-  char *buf = NULL;
-  buf = new char [255];
+  char* buf = NULL;
+  buf = new char[255];
 
   simclick_sim_command (click->m_simNode, SIMCLICK_IPADDR_FROM_NAME, "eth0", buf, 255);
   NS_TEST_EXPECT_MSG_EQ (strcmp (buf, "10.1.1.1"), 0, "eth0 has IP 10.1.1.1");
 
   simclick_sim_command (click->m_simNode, SIMCLICK_MACADDR_FROM_NAME, "eth0", buf, 255);
-  NS_TEST_EXPECT_MSG_EQ (strcmp (buf, "00:00:00:00:00:01"), 0, "eth0 has Mac Address 00:00:00:00:00:01");
+  NS_TEST_EXPECT_MSG_EQ (strcmp (buf, "00:00:00:00:00:01"), 0,
+                         "eth0 has Mac Address 00:00:00:00:00:01");
 
   simclick_sim_command (click->m_simNode, SIMCLICK_IPADDR_FROM_NAME, "eth1", buf, 255);
   NS_TEST_EXPECT_MSG_EQ (strcmp (buf, "10.1.1.2"), 0, "eth1 has IP 10.1.1.2");
 
   simclick_sim_command (click->m_simNode, SIMCLICK_MACADDR_FROM_NAME, "eth1", buf, 255);
-  NS_TEST_EXPECT_MSG_EQ (strcmp (buf, "00:00:00:00:00:02"), 0, "eth0 has Mac Address 00:00:00:00:00:02");
+  NS_TEST_EXPECT_MSG_EQ (strcmp (buf, "00:00:00:00:00:02"), 0,
+                         "eth0 has Mac Address 00:00:00:00:00:02");
 
-  // Not sure how to test the below case, because the Ipv4ClickRouting code is to ASSERT for such inputs
-  // simclick_sim_command (click->m_simNode, SIMCLICK_IPADDR_FROM_NAME, "eth2", buf, 255);
+  // Not sure how to test the below case, because the Ipv4ClickRouting code is to ASSERT for such
+  // inputs simclick_sim_command (click->m_simNode, SIMCLICK_IPADDR_FROM_NAME, "eth2", buf, 255);
   // NS_TEST_EXPECT_MSG_EQ (buf, NULL, "No eth2");
 
   simclick_sim_command (click->m_simNode, SIMCLICK_IPADDR_FROM_NAME, "tap0", buf, 255);
@@ -147,7 +152,7 @@ ClickIpMacAddressFromNameTest::DoRun ()
   simclick_sim_command (click->m_simNode, SIMCLICK_MACADDR_FROM_NAME, "tap0", buf, 255);
   NS_TEST_EXPECT_MSG_EQ (strcmp (buf, "00:00:00:00:00:00"), 0, "tun0 has IP 127.0.0.1");
 
-  delete [] buf;
+  delete[] buf;
 }
 
 class ClickTrivialTest : public TestCase
@@ -158,7 +163,7 @@ public:
 };
 
 ClickTrivialTest::ClickTrivialTest ()
-  : TestCase ("Test SIMCLICK_GET_NODE_NAME and SIMCLICK_IF_READY")
+    : TestCase ("Test SIMCLICK_GET_NODE_NAME and SIMCLICK_IF_READY")
 {
 }
 
@@ -167,15 +172,16 @@ ClickTrivialTest::DoRun ()
 {
   Ptr<Node> node = CreateObject<Node> ();
   AddClickInternetStack (node);
-  AddNetworkDevice (node, Mac48Address ("00:00:00:00:00:01"), Ipv4Address ("10.1.1.1"), Ipv4Mask ("255.255.255.0"));
+  AddNetworkDevice (node, Mac48Address ("00:00:00:00:00:01"), Ipv4Address ("10.1.1.1"),
+                    Ipv4Mask ("255.255.255.0"));
   Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
   Ptr<Ipv4ClickRouting> click = DynamicCast<Ipv4ClickRouting> (ipv4->GetRoutingProtocol ());
   click->SetNodeName ("myNode");
   click->DoInitialize ();
 
   int ret = 0;
-  char *buf = NULL;
-  buf = new char [255];
+  char* buf = NULL;
+  buf = new char[255];
 
   ret = simclick_sim_command (click->m_simNode, SIMCLICK_GET_NODE_NAME, buf, 255);
   NS_TEST_EXPECT_MSG_EQ (strcmp (buf, "myNode"), 0, "Node name is Node");
@@ -189,13 +195,14 @@ ClickTrivialTest::DoRun ()
   ret = simclick_sim_command (click->m_simNode, SIMCLICK_IF_READY, 2);
   NS_TEST_EXPECT_MSG_EQ (ret, 0, "eth1 does not exist, so return 0");
 
-  delete [] buf;
+  delete[] buf;
 }
 
 class ClickIfidFromNameTestSuite : public TestSuite
 {
 public:
-  ClickIfidFromNameTestSuite () : TestSuite ("routing-click", UNIT)
+  ClickIfidFromNameTestSuite ()
+      : TestSuite ("routing-click", UNIT)
   {
     AddTestCase (new ClickTrivialTest, TestCase::QUICK);
     AddTestCase (new ClickIfidFromNameTest, TestCase::QUICK);

@@ -21,17 +21,18 @@
 #ifndef BLOCK_ACK_MANAGER_H
 #define BLOCK_ACK_MANAGER_H
 
-#include <map>
+#include "block-ack-type.h"
 #include "ns3/nstime.h"
 #include "ns3/traced-callback.h"
-#include "wifi-mac-header.h"
 #include "originator-block-ack-agreement.h"
-#include "block-ack-type.h"
+#include "wifi-mac-header.h"
 #include "wifi-mac-queue-item.h"
 #include "wifi-tx-vector.h"
 
-namespace ns3 {
+#include <map>
 
+namespace ns3
+{
 class MgtAddBaResponseHeader;
 class MgtAddBaRequestHeader;
 class CtrlBAckResponseHeader;
@@ -56,11 +57,10 @@ struct Bar
    * \param skipIfNoDataQueued true to hold this BAR if there is no data queued
    */
   Bar (Ptr<const WifiMacQueueItem> bar, uint8_t tid, bool skipIfNoDataQueued = false);
-  Ptr<const WifiMacQueueItem> bar;  ///< BlockAckRequest or MU-BAR Trigger Frame
-  uint8_t tid;                      ///< TID (unused if MU-BAR)
-  bool skipIfNoDataQueued;          ///< do not send if there is no data queued (unused if MU-BAR)
+  Ptr<const WifiMacQueueItem> bar; ///< BlockAckRequest or MU-BAR Trigger Frame
+  uint8_t tid; ///< TID (unused if MU-BAR)
+  bool skipIfNoDataQueued; ///< do not send if there is no data queued (unused if MU-BAR)
 };
-
 
 /**
  * \brief Manages all block ack agreements for an originator station.
@@ -90,8 +90,8 @@ public:
   ~BlockAckManager ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BlockAckManager (const BlockAckManager &) = delete;
-  BlockAckManager &operator= (const BlockAckManager &) = delete;
+  BlockAckManager (const BlockAckManager&) = delete;
+  BlockAckManager& operator= (const BlockAckManager&) = delete;
 
   /**
    * \param recipient Address of peer station involved in block ack mechanism.
@@ -123,7 +123,8 @@ public:
    * Creates a new block ack agreement in pending state. When a ADDBA response
    * with a successful status code is received, the relative agreement becomes established.
    */
-  void CreateAgreement (const MgtAddBaRequestHeader *reqHdr, Mac48Address recipient, bool htSupported = true);
+  void CreateAgreement (const MgtAddBaRequestHeader* reqHdr, Mac48Address recipient,
+                        bool htSupported = true);
   /**
    * \param recipient Address of peer station involved in block ack mechanism.
    * \param tid traffic ID of transmitted packet.
@@ -139,7 +140,7 @@ public:
    *
    * Invoked upon receipt of a ADDBA response frame from <i>recipient</i>.
    */
-  void UpdateAgreement (const MgtAddBaResponseHeader *respHdr, Mac48Address recipient,
+  void UpdateAgreement (const MgtAddBaResponseHeader* respHdr, Mac48Address recipient,
                         uint16_t startingSeq);
   /**
    * \param mpdu MPDU to store.
@@ -196,9 +197,9 @@ public:
    * Note that <i>tids</i> is only used if <i>blockAck</i> is a Multi-STA Block Ack
    * using All-ack context.
    */
-  std::pair<uint16_t,uint16_t> NotifyGotBlockAck (const CtrlBAckResponseHeader& blockAck,
-                                                  Mac48Address recipient, const std::set<uint8_t>& tids,
-                                                  size_t index = 0);
+  std::pair<uint16_t, uint16_t> NotifyGotBlockAck (const CtrlBAckResponseHeader& blockAck,
+                                                   Mac48Address recipient,
+                                                   const std::set<uint8_t>& tids, size_t index = 0);
   /**
    * \param recipient Sender of the expected BlockAck frame.
    * \param tid Traffic ID.
@@ -232,8 +233,8 @@ public:
    * \param tid Traffic ID of transmitted packet.
    *
    * Marks an agreement as rejected. This happens if <i>recipient</i> station reject block ack setup
-   * by an ADDBA Response frame with a failure status code. For now we assume that every QoS station accepts
-   * a block ack setup.
+   * by an ADDBA Response frame with a failure status code. For now we assume that every QoS station
+   * accepts a block ack setup.
    */
   void NotifyAgreementRejected (Mac48Address recipient, uint8_t tid);
   /**
@@ -249,14 +250,16 @@ public:
    * \param recipient Address of peer station involved in block ack mechanism.
    * \param tid Traffic ID of transmitted packet.
    *
-   * Set BA agreement to a transitory state to reset it after not receiving response to ADDBA request.
+   * Set BA agreement to a transitory state to reset it after not receiving response to ADDBA
+   * request.
    */
   void NotifyAgreementReset (Mac48Address recipient, uint8_t tid);
   /**
    * \param nPackets Minimum number of packets for use of block ack.
    *
    * Upon receipt of a BlockAck frame, if total number of packets (packets in WifiMacQueue
-   * and buffered packets) is greater of <i>nPackets</i>, they are transmitted using block ack mechanism.
+   * and buffered packets) is greater of <i>nPackets</i>, they are transmitted using block ack
+   * mechanism.
    */
   void SetBlockAckThreshold (uint8_t nPackets);
 
@@ -346,15 +349,15 @@ public:
   /**
    * typedef for a callback to invoke when an MPDU is successfully ack'ed.
    */
-  typedef Callback <void, Ptr<const WifiMacQueueItem>> TxOk;
+  typedef Callback<void, Ptr<const WifiMacQueueItem>> TxOk;
   /**
    * typedef for a callback to invoke when an MPDU is negatively ack'ed.
    */
-  typedef Callback <void, Ptr<const WifiMacQueueItem>> TxFailed;
+  typedef Callback<void, Ptr<const WifiMacQueueItem>> TxFailed;
   /**
    * typedef for a callback to invoke when an MPDU is dropped.
    */
-  typedef Callback <void, Ptr<const WifiMacQueueItem>> DroppedOldMpdu;
+  typedef Callback<void, Ptr<const WifiMacQueueItem>> DroppedOldMpdu;
 
   /**
    * \param callback the callback to invoke when a
@@ -379,7 +382,8 @@ public:
    * \param [in] tid the TID.
    * \param [in] state The state.
    */
-  typedef void (* AgreementStateTracedCallback)(Time now, Mac48Address recipient, uint8_t tid, OriginatorBlockAckAgreement::State state);
+  typedef void (*AgreementStateTracedCallback) (Time now, Mac48Address recipient, uint8_t tid,
+                                                OriginatorBlockAckAgreement::State state);
 
   /**
    * \param mpdu the discarded frame
@@ -441,17 +445,19 @@ private:
    * typedef for a map between MAC address and block ack agreement.
    */
   typedef std::map<std::pair<Mac48Address, uint8_t>,
-                   std::pair<OriginatorBlockAckAgreement, PacketQueue> > Agreements;
+                   std::pair<OriginatorBlockAckAgreement, PacketQueue>>
+      Agreements;
   /**
    * typedef for an iterator for Agreements.
    */
   typedef std::map<std::pair<Mac48Address, uint8_t>,
-                   std::pair<OriginatorBlockAckAgreement, PacketQueue> >::iterator AgreementsI;
+                   std::pair<OriginatorBlockAckAgreement, PacketQueue>>::iterator AgreementsI;
   /**
    * typedef for a const iterator for Agreements.
    */
   typedef std::map<std::pair<Mac48Address, uint8_t>,
-                   std::pair<OriginatorBlockAckAgreement, PacketQueue> >::const_iterator AgreementsCI;
+                   std::pair<OriginatorBlockAckAgreement, PacketQueue>>::const_iterator
+      AgreementsCI;
 
   /**
    * Handle the given in flight MPDU based on its given status. If the status is
@@ -467,8 +473,8 @@ private:
    * \param now the current time
    * \return an iterator pointing to the next MPDU in the queue of in flight MPDUs
    */
-  PacketQueueI HandleInFlightMpdu (PacketQueueI mpduIt, MpduStatus status,
-                                    const AgreementsI& it, const Time& now);
+  PacketQueueI HandleInFlightMpdu (PacketQueueI mpduIt, MpduStatus status, const AgreementsI& it,
+                                   const Time& now);
 
   /**
    * This data structure contains, for each block ack agreement (recipient, TID), a set of packets
@@ -481,13 +487,14 @@ private:
   std::list<Bar> m_bars; ///< list of BARs
 
   uint8_t m_blockAckThreshold; ///< block ack threshold
-  Ptr<WifiMacQueue> m_queue;   ///< queue
-  Callback<void, Mac48Address, uint8_t, bool> m_blockAckInactivityTimeout; ///< BlockAck inactivity timeout callback
-  Callback<void, Mac48Address, uint8_t> m_blockPackets;   ///< block packets callback
+  Ptr<WifiMacQueue> m_queue; ///< queue
+  Callback<void, Mac48Address, uint8_t, bool>
+      m_blockAckInactivityTimeout; ///< BlockAck inactivity timeout callback
+  Callback<void, Mac48Address, uint8_t> m_blockPackets; ///< block packets callback
   Callback<void, Mac48Address, uint8_t> m_unblockPackets; ///< unblock packets callback
-  TxOk m_txOkCallback;                                    ///< transmit OK callback
-  TxFailed m_txFailedCallback;                            ///< transmit failed callback
-  DroppedOldMpdu m_droppedOldMpduCallback;                ///< the dropped MPDU callback
+  TxOk m_txOkCallback; ///< transmit OK callback
+  TxFailed m_txFailedCallback; ///< transmit failed callback
+  DroppedOldMpdu m_droppedOldMpduCallback; ///< the dropped MPDU callback
 
   /**
    * The trace source fired when a state transition occurred.
@@ -495,6 +502,6 @@ private:
   TracedCallback<Time, Mac48Address, uint8_t, OriginatorBlockAckAgreement::State> m_agreementState;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* BLOCK_ACK_MANAGER_H */

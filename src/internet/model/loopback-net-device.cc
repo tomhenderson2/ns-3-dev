@@ -18,14 +18,15 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "loopback-net-device.h"
-#include "ns3/log.h"
-#include "ns3/simulator.h"
+
 #include "ns3/channel.h"
+#include "ns3/log.h"
 #include "ns3/node.h"
 #include "ns3/packet.h"
+#include "ns3/simulator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LoopbackNetDevice");
 
 NS_OBJECT_ENSURE_REGISTERED (LoopbackNetDevice);
@@ -34,25 +35,24 @@ TypeId
 LoopbackNetDevice::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LoopbackNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<LoopbackNetDevice> ()
-  ;
+                          .SetParent<NetDevice> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<LoopbackNetDevice> ();
   return tid;
 }
 
 LoopbackNetDevice::LoopbackNetDevice ()
-  : m_node (0),
-    m_mtu (0xffff),
-    m_ifIndex (0),
-    m_address (Mac48Address ("00:00:00:00:00:00"))
+    : m_node (0)
+    , m_mtu (0xffff)
+    , m_ifIndex (0)
+    , m_address (Mac48Address ("00:00:00:00:00:00"))
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-LoopbackNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol,
-                            Mac48Address to, Mac48Address from)
+LoopbackNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol, Mac48Address to,
+                            Mac48Address from)
 {
   NS_LOG_FUNCTION (packet << " " << protocol << " " << to << " " << from);
   NetDevice::PacketType packetType;
@@ -130,7 +130,8 @@ LoopbackNetDevice::IsLinkUp (void) const
 
 void
 LoopbackNetDevice::AddLinkChangeCallback (Callback<void> callback)
-{}
+{
+}
 
 bool
 LoopbackNetDevice::IsBroadcast (void) const
@@ -159,7 +160,8 @@ LoopbackNetDevice::GetMulticast (Ipv4Address multicastGroup) const
   return Mac48Address::GetMulticast (multicastGroup);
 }
 
-Address LoopbackNetDevice::GetMulticast (Ipv6Address addr) const
+Address
+LoopbackNetDevice::GetMulticast (Ipv6Address addr) const
 {
   return Mac48Address::GetMulticast (addr);
 }
@@ -182,18 +184,21 @@ LoopbackNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t proto
   NS_LOG_FUNCTION (packet << " " << dest << " " << protocolNumber);
   Mac48Address to = Mac48Address::ConvertFrom (dest);
   NS_ASSERT_MSG (to == GetBroadcast () || to == m_address, "Invalid destination address");
-  Simulator::ScheduleWithContext (m_node->GetId (), Seconds (0.0), &LoopbackNetDevice::Receive, this, packet, protocolNumber, to, m_address);
+  Simulator::ScheduleWithContext (m_node->GetId (), Seconds (0.0), &LoopbackNetDevice::Receive,
+                                  this, packet, protocolNumber, to, m_address);
   return true;
 }
 
 bool
-LoopbackNetDevice::SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+LoopbackNetDevice::SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                             uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (packet << " " << source << " " << dest << " " << protocolNumber);
   Mac48Address to = Mac48Address::ConvertFrom (dest);
   Mac48Address from = Mac48Address::ConvertFrom (source);
   NS_ASSERT_MSG (to.IsBroadcast () || to == m_address, "Invalid destination address");
-  Simulator::ScheduleWithContext (m_node->GetId (), Seconds (0.0), &LoopbackNetDevice::Receive, this, packet, protocolNumber, to, from);
+  Simulator::ScheduleWithContext (m_node->GetId (), Seconds (0.0), &LoopbackNetDevice::Receive,
+                                  this, packet, protocolNumber, to, from);
   return true;
 }
 
@@ -227,7 +232,6 @@ LoopbackNetDevice::DoDispose (void)
   m_node = 0;
   NetDevice::DoDispose ();
 }
-
 
 void
 LoopbackNetDevice::SetPromiscReceiveCallback (PromiscReceiveCallback cb)

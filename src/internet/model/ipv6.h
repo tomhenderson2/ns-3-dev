@@ -23,17 +23,16 @@
 #ifndef IPV6_H
 #define IPV6_H
 
-#include <stdint.h>
-
+#include "ipv6-interface-address.h"
+#include "ns3/callback.h"
+#include "ns3/ipv6-address.h"
 #include "ns3/object.h"
 #include "ns3/socket.h"
-#include "ns3/callback.h"
 
-#include "ns3/ipv6-address.h"
-#include "ipv6-interface-address.h"
+#include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 class NetDevice;
 class Packet;
@@ -165,8 +164,7 @@ public:
    * formed by the input address and mask parameters.  The value -1 is
    * returned if no match is found.
    */
-  virtual int32_t GetInterfaceForPrefix (Ipv6Address address,
-                                         Ipv6Prefix mask) const = 0;
+  virtual int32_t GetInterfaceForPrefix (Ipv6Address address, Ipv6Prefix mask) const = 0;
 
   /**
    * \brief Get the NetDevice of the specified interface number.
@@ -189,7 +187,9 @@ public:
    * \param addOnLinkRoute add on-link route to the network (default true)
    * \returns true if the operation succeeded
    */
-  virtual bool AddAddress (uint32_t interface, Ipv6InterfaceAddress address, bool addOnLinkRoute = true) = 0;
+  virtual bool AddAddress (uint32_t interface, Ipv6InterfaceAddress address,
+                           bool addOnLinkRoute = true)
+      = 0;
 
   /**
    * \brief Get number of addresses on specified IPv6 interface.
@@ -375,7 +375,9 @@ public:
    * \param protocol number of packet
    * \param route route to take
    */
-  virtual void Send (Ptr<Packet> packet, Ipv6Address source, Ipv6Address destination, uint8_t protocol, Ptr<Ipv6Route> route) = 0;
+  virtual void Send (Ptr<Packet> packet, Ipv6Address source, Ipv6Address destination,
+                     uint8_t protocol, Ptr<Ipv6Route> route)
+      = 0;
 
   /**
    * \brief Register the IPv6 Extensions.
@@ -422,4 +424,3 @@ private:
 } // namespace ns3
 
 #endif /* IPV6_H */
-

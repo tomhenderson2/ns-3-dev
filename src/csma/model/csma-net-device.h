@@ -21,29 +21,31 @@
 #ifndef CSMA_NET_DEVICE_H
 #define CSMA_NET_DEVICE_H
 
-#include <cstring>
-#include "ns3/node.h"
-#include "ns3/backoff.h"
 #include "ns3/address.h"
-#include "ns3/net-device.h"
+#include "ns3/backoff.h"
 #include "ns3/callback.h"
-#include "ns3/packet.h"
-#include "ns3/traced-callback.h"
-#include "ns3/nstime.h"
 #include "ns3/data-rate.h"
-#include "ns3/ptr.h"
 #include "ns3/mac48-address.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
 #include "ns3/queue-fwd.h"
+#include "ns3/traced-callback.h"
 
-namespace ns3 {
+#include <cstring>
 
+namespace ns3
+{
 class CsmaChannel;
 class ErrorModel;
 
 /**
  * \defgroup csma CSMA Network Device
  *
- * This section documents the API of the ns-3 csma module. For a generic functional description, please refer to the ns-3 manual.
+ * This section documents the API of the ns-3 csma module. For a generic functional description,
+ * please refer to the ns-3 manual.
  */
 
 /**
@@ -58,7 +60,6 @@ class ErrorModel;
 class CsmaNetDevice : public NetDevice
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -68,10 +69,11 @@ public:
   /**
    * Enumeration of the types of packets supported in the class.
    */
-  enum EncapsulationMode {
-    ILLEGAL,     /**< Encapsulation mode not set */
-    DIX,         /**< DIX II / Ethernet II packet */
-    LLC,         /**< 802.2 LLC/SNAP Packet*/
+  enum EncapsulationMode
+  {
+    ILLEGAL, /**< Encapsulation mode not set */
+    DIX, /**< DIX II / Ethernet II packet */
+    LLC, /**< 802.2 LLC/SNAP Packet*/
   };
 
   /**
@@ -108,8 +110,8 @@ public:
    * \param maxRetries Maximum number of retries before packet is discard
    * \param ceiling Cap on the exponential function when calculating max slots
    */
-  void SetBackoffParams (Time slotTime, uint32_t minSlots, uint32_t maxSlots,
-                         uint32_t maxRetries, uint32_t ceiling);
+  void SetBackoffParams (Time slotTime, uint32_t minSlots, uint32_t maxSlots, uint32_t maxRetries,
+                         uint32_t ceiling);
 
   /**
    * Attach the device to a channel.
@@ -134,14 +136,14 @@ public:
    * \see DropTailQueue
    * \param queue a Ptr to the queue for being assigned to the device.
    */
-  void SetQueue (Ptr<Queue<Packet> > queue);
+  void SetQueue (Ptr<Queue<Packet>> queue);
 
   /**
    * Get a copy of the attached Queue.
    *
    * \return a pointer to the queue.
    */
-  Ptr<Queue<Packet> > GetQueue (void) const;
+  Ptr<Queue<Packet>> GetQueue (void) const;
 
   /**
    * Attach a receive ErrorModel to the CsmaNetDevice.
@@ -209,7 +211,7 @@ public:
    *
    * \returns The encapsulation mode of this device.
    */
-  CsmaNetDevice::EncapsulationMode  GetEncapsulationMode (void);
+  CsmaNetDevice::EncapsulationMode GetEncapsulationMode (void);
 
   //
   // The following methods are inherited from NetDevice base class.
@@ -270,8 +272,7 @@ public:
    * \param protocolNumber protocol number
    * \return true if successful, false otherwise (drop, ...)
    */
-  virtual bool Send (Ptr<Packet> packet, const Address& dest,
-                     uint16_t protocolNumber);
+  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
 
   /**
    * Start sending a packet down the channel, with MAC spoofing
@@ -323,18 +324,17 @@ public:
    */
   virtual Address GetMulticast (Ipv6Address addr) const;
 
-
   virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
   virtual bool SupportsSendFrom (void) const;
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 protected:
@@ -357,21 +357,20 @@ protected:
   void AddHeader (Ptr<Packet> p, Mac48Address source, Mac48Address dest, uint16_t protocolNumber);
 
 private:
-
   /**
    * Operator = is declared but not implemented.  This disables the assignment
    * operator for CsmaNetDevice objects.
    * \param o object to copy
    * \returns the copied object
    */
-  CsmaNetDevice &operator = (const CsmaNetDevice &o);
+  CsmaNetDevice& operator= (const CsmaNetDevice& o);
 
   /**
    * Copy constructor is declared but not implemented.  This disables the
    * copy constructor for CsmaNetDevice objects.
    * \param o object to copy
    */
-  CsmaNetDevice (const CsmaNetDevice &o);
+  CsmaNetDevice (const CsmaNetDevice& o);
 
   /**
    * Initialization function used during object construction.
@@ -469,10 +468,10 @@ private:
    */
   enum TxMachineState
   {
-    READY,   /**< The transmitter is ready to begin transmission of a packet */
-    BUSY,    /**< The transmitter is busy transmitting a packet */
-    GAP,      /**< The transmitter is in the interframe gap time */
-    BACKOFF      /**< The transmitter is waiting for the channel to be free */
+    READY, /**< The transmitter is ready to begin transmission of a packet */
+    BUSY, /**< The transmitter is busy transmitting a packet */
+    GAP, /**< The transmitter is in the interframe gap time */
+    BACKOFF /**< The transmitter is waiting for the channel to be free */
   };
 
   /**
@@ -530,7 +529,7 @@ private:
    * \see class Queue
    * \see class DropTailQueue
    */
-  Ptr<Queue<Packet> > m_queue;
+  Ptr<Queue<Packet>> m_queue;
 
   /**
    * Error model for receive packet events.  When active this model will be
@@ -545,7 +544,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxTrace;
 
   /**
    * The trace source fired when packets coming into the "top" of the device
@@ -553,7 +552,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxDropTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -562,7 +561,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macPromiscRxTrace;
+  TracedCallback<Ptr<const Packet>> m_macPromiscRxTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -571,7 +570,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macRxTrace;
+  TracedCallback<Ptr<const Packet>> m_macRxTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -580,7 +579,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_macRxDropTrace;
 
   /**
    * The trace source fired when the mac layer is forced to begin the backoff
@@ -589,7 +588,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxBackoffTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxBackoffTrace;
 
   /**
    * The trace source fired when a packet begins the transmission process on
@@ -597,7 +596,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxBeginTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxBeginTrace;
 
   /**
    * The trace source fired when a packet ends the transmission process on
@@ -605,7 +604,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxEndTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxEndTrace;
 
   /**
    * The trace source fired when the phy layer drops a packet as it tries
@@ -613,7 +612,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxDropTrace;
 
   /**
    * The trace source fired when a packet begins the reception process from
@@ -621,7 +620,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyRxBeginTrace;
+  TracedCallback<Ptr<const Packet>> m_phyRxBeginTrace;
 
   /**
    * The trace source fired when a packet ends the reception process from
@@ -629,14 +628,14 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyRxEndTrace;
+  TracedCallback<Ptr<const Packet>> m_phyRxEndTrace;
 
   /**
    * The trace source fired when the phy layer drops a packet it has received.
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_phyRxDropTrace;
 
   /**
    * A trace source that emulates a non-promiscuous protocol sniffer connected
@@ -656,7 +655,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_snifferTrace;
+  TracedCallback<Ptr<const Packet>> m_snifferTrace;
 
   /**
    * A trace source that emulates a promiscuous mode protocol sniffer connected
@@ -676,7 +675,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_promiscSnifferTrace;
+  TracedCallback<Ptr<const Packet>> m_promiscSnifferTrace;
 
   /**
    * The Node to which this device is attached.

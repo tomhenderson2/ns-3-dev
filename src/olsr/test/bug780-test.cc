@@ -21,30 +21,34 @@
 // should show about 395 packets; there is a ping outage from time
 // 123-127 due to the mobility.
 
-#include "ns3/test.h"
-#include "ns3/olsr-helper.h"
-#include "ns3/ipv4-list-routing-helper.h"
-#include "ns3/olsr-routing-protocol.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/log.h"
-#include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
+#include "bug780-test.h"
+
 #include "ns3/boolean.h"
+#include "ns3/double.h"
+#include "ns3/icmpv4.h"
+#include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-interface-container.h"
+#include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/log.h"
+#include "ns3/olsr-helper.h"
+#include "ns3/olsr-routing-protocol.h"
 #include "ns3/rng-seed-manager.h"
 #include "ns3/simple-net-device-helper.h"
 #include "ns3/simple-net-device.h"
-#include "ns3/icmpv4.h"
-#include "bug780-test.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-namespace olsr {
-
-Bug780Test::Bug780Test () :
-  TestCase ("Test OLSR bug 780"),
-  m_time (Seconds (200.0)), m_seq (0), m_recvCount (0)
+namespace ns3
+{
+namespace olsr
+{
+Bug780Test::Bug780Test ()
+    : TestCase ("Test OLSR bug 780")
+    , m_time (Seconds (200.0))
+    , m_seq (0)
+    , m_recvCount (0)
 {
 }
 
@@ -166,4 +170,3 @@ Bug780Test::Receive (Ptr<Socket> socket)
 
 } // namespace olsr
 } // namespace ns3
-

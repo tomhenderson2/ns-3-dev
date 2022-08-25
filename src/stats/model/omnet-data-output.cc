@@ -18,15 +18,15 @@
  * Author: Joe Kopena (tjkopena@cs.drexel.edu)
  */
 
-#include <fstream>
-#include <cstdlib>
+#include "omnet-data-output.h"
 
+#include "data-calculator.h"
+#include "data-collector.h"
 #include "ns3/log.h"
 #include "ns3/nstime.h"
 
-#include "data-collector.h"
-#include "data-calculator.h"
-#include "omnet-data-output.h"
+#include <cstdlib>
+#include <fstream>
 
 using namespace ns3;
 
@@ -34,13 +34,13 @@ NS_LOG_COMPONENT_DEFINE ("OmnetDataOutput");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-OmnetDataOutput::OmnetDataOutput()
+OmnetDataOutput::OmnetDataOutput ()
 {
   NS_LOG_FUNCTION (this);
 
   m_filePrefix = "data";
 }
-OmnetDataOutput::~OmnetDataOutput()
+OmnetDataOutput::~OmnetDataOutput ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -49,10 +49,9 @@ TypeId
 OmnetDataOutput::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::OmnetDataOutput")
-    .SetParent<DataOutputInterface> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<OmnetDataOutput> ()
-    ;
+                          .SetParent<DataOutputInterface> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<OmnetDataOutput> ();
   return tid;
 }
 
@@ -67,7 +66,9 @@ OmnetDataOutput::DoDispose ()
 
 //----------------------------------------------
 
-inline bool isNumeric (const std::string& s) {
+inline bool
+isNumeric (const std::string& s)
+{
   bool decimalPtSeen = false;
   bool exponentSeen = false;
   char last = '\0';
@@ -94,49 +95,45 @@ inline bool isNumeric (const std::string& s) {
 }
 
 void
-OmnetDataOutput::Output (DataCollector &dc)
+OmnetDataOutput::Output (DataCollector& dc)
 {
   NS_LOG_FUNCTION (this << &dc);
 
   std::ofstream scalarFile;
-  std::string fn = m_filePrefix +"-"+dc.GetRunLabel ()+ ".sca";
+  std::string fn = m_filePrefix + "-" + dc.GetRunLabel () + ".sca";
   scalarFile.open (fn.c_str (), std::ios_base::out);
 
   /// \todo add timestamp to the runlevel
   scalarFile << "run " << dc.GetRunLabel () << std::endl;
-  scalarFile << "attr experiment \"" << dc.GetExperimentLabel ()
-             << "\"" << std::endl;
-  scalarFile << "attr strategy \"" << dc.GetStrategyLabel ()
-             << "\"" << std::endl;
-  scalarFile << "attr measurement \"" << dc.GetInputLabel ()
-             << "\"" << std::endl;
-  scalarFile << "attr description \"" << dc.GetDescription ()
-             << "\"" << std::endl;
+  scalarFile << "attr experiment \"" << dc.GetExperimentLabel () << "\"" << std::endl;
+  scalarFile << "attr strategy \"" << dc.GetStrategyLabel () << "\"" << std::endl;
+  scalarFile << "attr measurement \"" << dc.GetInputLabel () << "\"" << std::endl;
+  scalarFile << "attr description \"" << dc.GetDescription () << "\"" << std::endl;
 
-  for (MetadataList::iterator i = dc.MetadataBegin ();
-       i != dc.MetadataEnd (); i++) {
+  for (MetadataList::iterator i = dc.MetadataBegin (); i != dc.MetadataEnd (); i++)
+    {
       std::pair<std::string, std::string> blob = (*i);
-      scalarFile << "attr \"" << blob.first << "\" \"" << blob.second << "\""
-                 << std::endl;
+      scalarFile << "attr \"" << blob.first << "\" \"" << blob.second << "\"" << std::endl;
     }
 
   scalarFile << std::endl;
-  if (isNumeric (dc.GetInputLabel ())) {
-      scalarFile << "scalar . measurement \"" << dc.GetInputLabel ()
-                 << "\"" << std::endl;
+  if (isNumeric (dc.GetInputLabel ()))
+    {
+      scalarFile << "scalar . measurement \"" << dc.GetInputLabel () << "\"" << std::endl;
     }
-  for (MetadataList::iterator i = dc.MetadataBegin ();
-       i != dc.MetadataEnd (); i++) {
+  for (MetadataList::iterator i = dc.MetadataBegin (); i != dc.MetadataEnd (); i++)
+    {
       std::pair<std::string, std::string> blob = (*i);
-      if (isNumeric (blob.second)) {
-          scalarFile << "scalar . \"" << blob.first << "\" \"" << blob.second << "\""
-                     << std::endl;
+      if (isNumeric (blob.second))
+        {
+          scalarFile << "scalar . \"" << blob.first << "\" \"" << blob.second << "\"" << std::endl;
         }
     }
   OmnetOutputCallback callback (&scalarFile);
 
-  for (DataCalculatorList::iterator i = dc.DataCalculatorBegin ();
-       i != dc.DataCalculatorEnd (); i++) {
+  for (DataCalculatorList::iterator i = dc.DataCalculatorBegin (); i != dc.DataCalculatorEnd ();
+       i++)
+    {
       (*i)->Output (callback);
     }
 
@@ -146,18 +143,15 @@ OmnetDataOutput::Output (DataCollector &dc)
   // end OmnetDataOutput::Output
 }
 
-
-OmnetDataOutput::OmnetOutputCallback::OmnetOutputCallback
-  (std::ostream *scalar) :
-  m_scalar (scalar)
+OmnetDataOutput::OmnetOutputCallback::OmnetOutputCallback (std::ostream* scalar)
+    : m_scalar (scalar)
 {
   NS_LOG_FUNCTION (this << scalar);
 }
 
 void
-OmnetDataOutput::OmnetOutputCallback::OutputStatistic (std::string context,
-                                                       std::string name,
-                                                       const StatisticalSummary *statSum)
+OmnetDataOutput::OmnetOutputCallback::OutputStatistic (std::string context, std::string name,
+                                                       const StatisticalSummary* statSum)
 {
   NS_LOG_FUNCTION (this << context << name << statSum);
 
@@ -183,8 +177,7 @@ OmnetDataOutput::OmnetOutputCallback::OutputStatistic (std::string context,
 }
 
 void
-OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
-                                                       std::string name,
+OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context, std::string name,
                                                        int val)
 {
   NS_LOG_FUNCTION (this << context << name << val);
@@ -198,8 +191,7 @@ OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
 }
 
 void
-OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
-                                                       std::string name,
+OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context, std::string name,
                                                        uint32_t val)
 {
   NS_LOG_FUNCTION (this << context << name << val);
@@ -213,8 +205,7 @@ OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
 }
 
 void
-OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
-                                                       std::string name,
+OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context, std::string name,
                                                        double val)
 {
   NS_LOG_FUNCTION (this << context << name << val);
@@ -228,8 +219,7 @@ OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
 }
 
 void
-OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
-                                                       std::string name,
+OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context, std::string name,
                                                        std::string val)
 {
   NS_LOG_FUNCTION (this << context << name << val);
@@ -243,8 +233,7 @@ OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
 }
 
 void
-OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context,
-                                                       std::string name,
+OmnetDataOutput::OmnetOutputCallback::OutputSingleton (std::string context, std::string name,
                                                        Time val)
 {
   NS_LOG_FUNCTION (this << context << name << val);

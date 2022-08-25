@@ -20,10 +20,11 @@
 #ifndef TRACE_SOURCE_ACCESSOR_H
 #define TRACE_SOURCE_ACCESSOR_H
 
-#include <stdint.h>
 #include "callback.h"
 #include "ptr.h"
 #include "simple-ref-count.h"
+
+#include <stdint.h>
 
 /**
  * \file
@@ -31,8 +32,8 @@
  * ns3::TraceSourceAccessor and ns3::MakeTraceSourceAccessor declarations.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 class ObjectBase;
 
 /**
@@ -59,7 +60,7 @@ public:
    * \return \c true unless the connection could not be made, typically because
    *         the \c obj couldn't be cast to the correct type.
    */
-  virtual bool ConnectWithoutContext (ObjectBase *obj, const CallbackBase &cb) const = 0;
+  virtual bool ConnectWithoutContext (ObjectBase* obj, const CallbackBase& cb) const = 0;
   /**
    * Connect a Callback to a TraceSource with a context string.
    *
@@ -72,7 +73,7 @@ public:
    * \return \c true unless the connection could not be made, typically because
    *         the \c obj couldn't be cast to the correct type.
    */
-  virtual bool Connect (ObjectBase *obj, std::string context, const CallbackBase &cb) const = 0;
+  virtual bool Connect (ObjectBase* obj, std::string context, const CallbackBase& cb) const = 0;
   /**
    * Disconnect a Callback from a TraceSource (without context).
    *
@@ -81,7 +82,7 @@ public:
    * \return \c true unless the connection could not be made, typically because
    *         the \c obj couldn't be cast to the correct type.
    */
-  virtual bool DisconnectWithoutContext (ObjectBase *obj, const CallbackBase &cb) const = 0;
+  virtual bool DisconnectWithoutContext (ObjectBase* obj, const CallbackBase& cb) const = 0;
   /**
    * Disconnect a Callback from a TraceSource with a context string.
    *
@@ -94,7 +95,7 @@ public:
    * \return \c true unless the connection could not be made, typically because
    *         the \c obj couldn't be cast to the correct type.
    */
-  virtual bool Disconnect (ObjectBase *obj, std::string context, const CallbackBase &cb) const = 0;
+  virtual bool Disconnect (ObjectBase* obj, std::string context, const CallbackBase& cb) const = 0;
 };
 
 /**
@@ -122,21 +123,20 @@ Ptr<const TraceSourceAccessor> MakeTraceSourceAccessor (T a);
  *
  * \returns The empty TraceSourceAccessor (runtime exception if used)
  */
-static inline
-Ptr<const TraceSourceAccessor> MakeEmptyTraceSourceAccessor ()
+static inline Ptr<const TraceSourceAccessor>
+MakeEmptyTraceSourceAccessor ()
 {
   return Ptr<const TraceSourceAccessor> (0);
 }
 
 } // namespace ns3
 
-
 /********************************************************************
  *  Implementation of the templates declared above.
  ********************************************************************/
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup tracing
  * MakeTraceSourceAccessor() implementation.
@@ -152,9 +152,10 @@ DoMakeTraceSourceAccessor (SOURCE T::*a)
 {
   struct Accessor : public TraceSourceAccessor
   {
-    virtual bool ConnectWithoutContext (ObjectBase *obj, const CallbackBase &cb) const
+    virtual bool
+    ConnectWithoutContext (ObjectBase* obj, const CallbackBase& cb) const
     {
-      T *p = dynamic_cast<T*> (obj);
+      T* p = dynamic_cast<T*> (obj);
       if (p == 0)
         {
           return false;
@@ -162,9 +163,10 @@ DoMakeTraceSourceAccessor (SOURCE T::*a)
       (p->*m_source).ConnectWithoutContext (cb);
       return true;
     }
-    virtual bool Connect (ObjectBase *obj, std::string context, const CallbackBase &cb) const
+    virtual bool
+    Connect (ObjectBase* obj, std::string context, const CallbackBase& cb) const
     {
-      T *p = dynamic_cast<T*> (obj);
+      T* p = dynamic_cast<T*> (obj);
       if (p == 0)
         {
           return false;
@@ -172,9 +174,10 @@ DoMakeTraceSourceAccessor (SOURCE T::*a)
       (p->*m_source).Connect (cb, context);
       return true;
     }
-    virtual bool DisconnectWithoutContext (ObjectBase *obj, const CallbackBase &cb) const
+    virtual bool
+    DisconnectWithoutContext (ObjectBase* obj, const CallbackBase& cb) const
     {
-      T *p = dynamic_cast<T*> (obj);
+      T* p = dynamic_cast<T*> (obj);
       if (p == 0)
         {
           return false;
@@ -182,9 +185,10 @@ DoMakeTraceSourceAccessor (SOURCE T::*a)
       (p->*m_source).DisconnectWithoutContext (cb);
       return true;
     }
-    virtual bool Disconnect (ObjectBase *obj, std::string context, const CallbackBase &cb) const
+    virtual bool
+    Disconnect (ObjectBase* obj, std::string context, const CallbackBase& cb) const
     {
-      T *p = dynamic_cast<T*> (obj);
+      T* p = dynamic_cast<T*> (obj);
       if (p == 0)
         {
           return false;
@@ -193,18 +197,18 @@ DoMakeTraceSourceAccessor (SOURCE T::*a)
       return true;
     }
     SOURCE T::*m_source;
-  } *accessor = new Accessor ();
+  }* accessor = new Accessor ();
   accessor->m_source = a;
   return Ptr<const TraceSourceAccessor> (accessor, false);
 }
 
 template <typename T>
-Ptr<const TraceSourceAccessor> MakeTraceSourceAccessor (T a)
+Ptr<const TraceSourceAccessor>
+MakeTraceSourceAccessor (T a)
 {
   return DoMakeTraceSourceAccessor (a);
 }
 
 } // namespace ns3
-
 
 #endif /* TRACE_SOURCE_ACCESSOR_H */

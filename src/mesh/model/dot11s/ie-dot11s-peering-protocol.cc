@@ -19,15 +19,17 @@
  */
 
 #include "ie-dot11s-peering-protocol.h"
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 uint8_t
 IePeeringProtocol::GetInformationFieldSize () const
 {
   return 1;
 }
-IePeeringProtocol::IePeeringProtocol () :
-  m_protocol (0)
+IePeeringProtocol::IePeeringProtocol ()
+    : m_protocol (0)
 {
 }
 WifiInformationElementId
@@ -52,12 +54,11 @@ IePeeringProtocol::Print (std::ostream& os) const
 {
   os << "PeeringProtocol=(peering protocol=" << m_protocol << ")";
 }
-std::ostream &
-operator << (std::ostream &os, const IePeeringProtocol &a)
+std::ostream&
+operator<< (std::ostream& os, const IePeeringProtocol& a)
 {
   a.Print (os);
   return os;
 }
 } // namespace dot11s
 } // namespace ns3
-

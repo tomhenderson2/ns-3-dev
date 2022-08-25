@@ -35,11 +35,11 @@
 // The stopTime defaults to 100 seconds but can be changed by an argument.
 //
 
-#include <string>
-
 #include "ns3/core-module.h"
-#include "ns3/time-probe.h"
 #include "ns3/gnuplot-helper.h"
+#include "ns3/time-probe.h"
+
+#include <string>
 
 using namespace ns3;
 
@@ -59,13 +59,14 @@ public:
    */
   static TypeId GetTypeId (void);
   Emitter ();
+
 private:
   void DoInitialize (void);
   /// Generate data.
   void Emit (void);
 
-  TracedValue<Time> m_interval;  //!< Interarrival time between events.
-  Time m_last;                   //!< Current interarrival time.
+  TracedValue<Time> m_interval; //!< Interarrival time between events.
+  Time m_last; //!< Current interarrival time.
   Ptr<ExponentialRandomVariable> m_var; //!< Random number generator.
 };
 
@@ -75,20 +76,18 @@ TypeId
 Emitter::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Emitter")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<Emitter> ()
-    .AddTraceSource ("Interval",
-                     "Trace source",
-                     MakeTraceSourceAccessor (&Emitter::m_interval),
-                     "ns3::TracedValueCallback::Time")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<Emitter> ()
+                          .AddTraceSource ("Interval", "Trace source",
+                                           MakeTraceSourceAccessor (&Emitter::m_interval),
+                                           "ns3::TracedValueCallback::Time");
   return tid;
 }
 
 Emitter::Emitter (void)
-  : m_interval (Seconds (0)),
-    m_last (Seconds (0))
+    : m_interval (Seconds (0))
+    , m_last (Seconds (0))
 {
   m_var = CreateObject<ExponentialRandomVariable> ();
 }
@@ -117,7 +116,8 @@ NotifyViaTraceSource (std::string context, Time oldVal, Time newVal)
   GlobalValue::GetValueByName ("verbose", verbose);
   if (verbose.Get ())
     {
-      std::cout << "context: " << context << " old " << oldVal.As (Time::S) << " new " << newVal.As (Time::S) << std::endl;
+      std::cout << "context: " << context << " old " << oldVal.As (Time::S) << " new "
+                << newVal.As (Time::S) << std::endl;
     }
 }
 
@@ -133,12 +133,11 @@ NotifyViaProbe (std::string context, double oldVal, double newVal)
     }
 }
 
-static ns3::GlobalValue g_verbose ("verbose",
-                                   "Whether to enable verbose output",
-                                   ns3::BooleanValue (false),
-                                   ns3::MakeBooleanChecker ());
+static ns3::GlobalValue g_verbose ("verbose", "Whether to enable verbose output",
+                                   ns3::BooleanValue (false), ns3::MakeBooleanChecker ());
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   double stopTime = 100.0;
   bool verbose = false;
@@ -163,7 +162,8 @@ int main (int argc, char *argv[])
   // The below shows typical functionality without a probe
   // (connect a sink function to a trace source)
   //
-  connected = emitter->TraceConnect ("Interval", "raw trace source", MakeCallback (&NotifyViaTraceSource));
+  connected = emitter->TraceConnect ("Interval", "raw trace source",
+                                     MakeCallback (&NotifyViaTraceSource));
   NS_ASSERT_MSG (connected, "Trace source not connected");
 
   //
@@ -226,20 +226,14 @@ int main (int argc, char *argv[])
 
   // Plot the interval values
   GnuplotHelper plotHelper;
-  plotHelper.ConfigurePlot ("time-probe-example",
-                            "Emitter interarrivals vs. Time",
-                            "Simulation time (Seconds)",
-                            "Interarrival time (Seconds)",
-                            "png");
+  plotHelper.ConfigurePlot ("time-probe-example", "Emitter interarrivals vs. Time",
+                            "Simulation time (Seconds)", "Interarrival time (Seconds)", "png");
 
   // Helper creates a TimeProbe and hooks it to the /Names/Emitter/Interval
   // source.  Helper also takes the Output of the TimeProbe and plots it
   // as a dataset labeled 'Emitter Interarrival Time'
-  plotHelper.PlotProbe ("ns3::TimeProbe",
-                        "/Names/Emitter/Interval",
-                        "Output",
-                        "Emitter Interarrival Time",
-                        GnuplotAggregator::KEY_INSIDE);
+  plotHelper.PlotProbe ("ns3::TimeProbe", "/Names/Emitter/Interval", "Output",
+                        "Emitter Interarrival Time", GnuplotAggregator::KEY_INSIDE);
 
   // The Emitter object is not associated with an ns-3 node, so
   // it won't get started automatically, so we need to do this ourselves

@@ -16,7 +16,6 @@
  * Contributed by:  Luis Cortes (cortes@gatech.edu)
  */
 
-
 // This script exercises global routing code in a mixed point-to-point
 // and csma/cd environment.  We bring up and down interfaces and observe
 // the effect on global routing.  We explicitly enable the attribute
@@ -62,25 +61,25 @@
 
 // - Tracing of queues and packet receptions to file "dynamic-global-routing.tr"
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/applications-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("DynamicGlobalRoutingExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   // The below value configures the default behavior of global routing.
   // By default, it is disabled.  To respond to interface events, set to true
@@ -148,9 +147,8 @@ main (int argc, char *argv[])
   // Create the OnOff application to send UDP datagrams of size
   // 210 bytes at a rate of 448 Kb/s
   NS_LOG_INFO ("Create Applications.");
-  uint16_t port = 9;   // Discard port (RFC 863)
-  OnOffHelper onoff ("ns3::UdpSocketFactory",
-                     InetSocketAddress (i5i6.GetAddress (1), port));
+  uint16_t port = 9; // Discard port (RFC 863)
+  OnOffHelper onoff ("ns3::UdpSocketFactory", InetSocketAddress (i5i6.GetAddress (1), port));
   onoff.SetConstantRate (DataRate ("2kbps"));
   onoff.SetAttribute ("PacketSize", UintegerValue (50));
 
@@ -160,8 +158,7 @@ main (int argc, char *argv[])
 
   // Create a second OnOff application to send UDP datagrams of size
   // 210 bytes at a rate of 448 Kb/s
-  OnOffHelper onoff2 ("ns3::UdpSocketFactory",
-                      InetSocketAddress (i1i6.GetAddress (1), port));
+  OnOffHelper onoff2 ("ns3::UdpSocketFactory", InetSocketAddress (i1i6.GetAddress (1), port));
   onoff2.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
   onoff2.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
   onoff2.SetAttribute ("DataRate", StringValue ("2kbps"));
@@ -184,7 +181,6 @@ main (int argc, char *argv[])
   apps2.Start (Seconds (11.0));
   apps2.Stop (Seconds (16.0));
 
-
   AsciiTraceHelper ascii;
   Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream ("dynamic-global-routing.tr");
   p2p.EnableAsciiAll (stream);
@@ -200,23 +196,24 @@ main (int argc, char *argv[])
   // then the next p2p is numbered 2
   uint32_t ipv4ifIndex1 = 2;
 
-  Simulator::Schedule (Seconds (2),&Ipv4::SetDown,ipv41, ipv4ifIndex1);
-  Simulator::Schedule (Seconds (4),&Ipv4::SetUp,ipv41, ipv4ifIndex1);
+  Simulator::Schedule (Seconds (2), &Ipv4::SetDown, ipv41, ipv4ifIndex1);
+  Simulator::Schedule (Seconds (4), &Ipv4::SetUp, ipv41, ipv4ifIndex1);
 
   Ptr<Node> n6 = c.Get (6);
   Ptr<Ipv4> ipv46 = n6->GetObject<Ipv4> ();
   // The first ifIndex is 0 for loopback, then the first p2p is numbered 1,
   // then the next p2p is numbered 2
   uint32_t ipv4ifIndex6 = 2;
-  Simulator::Schedule (Seconds (6),&Ipv4::SetDown,ipv46, ipv4ifIndex6);
-  Simulator::Schedule (Seconds (8),&Ipv4::SetUp,ipv46, ipv4ifIndex6);
+  Simulator::Schedule (Seconds (6), &Ipv4::SetDown, ipv46, ipv4ifIndex6);
+  Simulator::Schedule (Seconds (8), &Ipv4::SetUp, ipv46, ipv4ifIndex6);
 
-  Simulator::Schedule (Seconds (12),&Ipv4::SetDown,ipv41, ipv4ifIndex1);
-  Simulator::Schedule (Seconds (14),&Ipv4::SetUp,ipv41, ipv4ifIndex1);
+  Simulator::Schedule (Seconds (12), &Ipv4::SetDown, ipv41, ipv4ifIndex1);
+  Simulator::Schedule (Seconds (14), &Ipv4::SetUp, ipv41, ipv4ifIndex1);
 
   // Trace routing tables
   Ipv4GlobalRoutingHelper g;
-  Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> ("dynamic-global-routing.routes", std::ios::out);
+  Ptr<OutputStreamWrapper> routingStream
+      = Create<OutputStreamWrapper> ("dynamic-global-routing.routes", std::ios::out);
   g.PrintRoutingTableAllAt (Seconds (12), routingStream);
 
   NS_LOG_INFO ("Run Simulation.");

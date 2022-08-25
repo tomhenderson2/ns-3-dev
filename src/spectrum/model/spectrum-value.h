@@ -27,9 +27,8 @@
 #include <ostream>
 #include <vector>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /// Container for element values
 typedef std::vector<double> Values;
 
@@ -40,7 +39,8 @@ typedef std::vector<double> Values;
  *
  * This class implements a Function Space which can represent any
  * function \f$ g: F \in {\sf
- * R\hspace*{-0.9ex}\rule{0.15ex}{1.5ex}\hspace*{0.9ex}}^N \rightarrow {\sf R\hspace*{-0.9ex}\rule{0.15ex}{1.5ex}\hspace*{0.9ex}}  \f$
+ * R\hspace*{-0.9ex}\rule{0.15ex}{1.5ex}\hspace*{0.9ex}}^N \rightarrow {\sf
+ * R\hspace*{-0.9ex}\rule{0.15ex}{1.5ex}\hspace*{0.9ex}}  \f$
  *
  * Every instance of this class represent a particular function \f$ g(F) \f$.
  * The domain of the function space, i.e., \f$ F \f$, is implemented by Bands.
@@ -61,8 +61,8 @@ public:
   /**
    * @brief SpectrumValue constructor
    *
-   * @param sm pointer to the SpectrumModel which implements the set of frequencies to which the values
-   * will be referring.
+   * @param sm pointer to the SpectrumModel which implements the set of frequencies to which the
+   * values will be referring.
    *
    * @warning the intended use if that sm points to a static object
    * which will be there for the whole simulation. This is reasonable
@@ -77,9 +77,7 @@ public:
    */
   SpectrumValue (Ptr<const SpectrumModel> sm);
 
-
   SpectrumValue ();
-
 
   /**
    * Access value at given frequency index
@@ -99,20 +97,17 @@ public:
    */
   const double& operator[] (size_t index) const;
 
-
   /**
    *
    * @return the uid of the embedded SpectrumModel
    */
   SpectrumModelUid_t GetSpectrumModelUid () const;
 
-
   /**
    *
    * @return the  embedded SpectrumModel
    */
   Ptr<const SpectrumModel> GetSpectrumModel () const;
-
 
   /**
    *
@@ -127,7 +122,6 @@ public:
    * @return a const iterator pointing to the end of the embedded Bands
    */
   Bands::const_iterator ConstBandsEnd () const;
-
 
   /**
    *
@@ -168,7 +162,7 @@ public:
    * \param pos position
    * \return the value element in that position (with bounds checking)
    */
-  const double & ValuesAt (uint32_t pos) const;
+  const double& ValuesAt (uint32_t pos) const;
 
   /**
    *  addition operator
@@ -179,7 +173,6 @@ public:
    * @return the value of lhs + rhs
    */
   friend SpectrumValue operator+ (const SpectrumValue& lhs, const SpectrumValue& rhs);
-
 
   /**
    *  addition operator
@@ -200,7 +193,6 @@ public:
    * @return the value of lhs + rhs
    */
   friend SpectrumValue operator+ (double lhs, const SpectrumValue& rhs);
-
 
   /**
    *  subtraction operator
@@ -308,7 +300,6 @@ public:
    */
   friend SpectrumValue operator- (const SpectrumValue& rhs);
 
-
   /**
    * left shift operator
    *
@@ -321,17 +312,15 @@ public:
   SpectrumValue operator<< (int n) const;
 
   /**
-    * right shift operator
-    *
-    * @param n position to shift
-    *
-    * @return the value of *this right shifted by n positions. In other
-    * words, the function of the set of frequencies represented by
-    * *this is left-shifted in frequency by n positions.
-    */
+   * right shift operator
+   *
+   * @param n position to shift
+   *
+   * @return the value of *this right shifted by n positions. In other
+   * words, the function of the set of frequencies represented by
+   * *this is left-shifted in frequency by n positions.
+   */
   SpectrumValue operator>> (int n) const;
-
-
 
   /**
    * Add the Right Hand Side of the operator to *this, component by component
@@ -409,7 +398,6 @@ public:
    */
   SpectrumValue& operator/= (double rhs);
 
-
   /**
    * Assign each component of *this to the value of the Right Hand
    * Side of the operator
@@ -420,8 +408,6 @@ public:
    */
   SpectrumValue& operator= (double rhs);
 
-
-
   /**
    *
    * @param x the operand
@@ -430,7 +416,6 @@ public:
    * the values in x
    */
   friend double Norm (const SpectrumValue& x);
-
 
   /**
    *
@@ -441,7 +426,6 @@ public:
    */
   friend double Sum (const SpectrumValue& x);
 
-
   /**
    * @param x the operand
    *
@@ -449,7 +433,6 @@ public:
    * the values in x
    */
   friend double Prod (const SpectrumValue& x);
-
 
   /**
    *
@@ -460,7 +443,6 @@ public:
    * @return each value in base raised to the exponent
    */
   friend SpectrumValue Pow (const SpectrumValue& lhs, double rhs);
-
 
   /**
    *
@@ -478,8 +460,7 @@ public:
    *
    * @return the logarithm in base 10 of all values in the argument
    */
-  friend SpectrumValue Log10 (const SpectrumValue&  arg);
-
+  friend SpectrumValue Log10 (const SpectrumValue& arg);
 
   /**
    *
@@ -488,7 +469,7 @@ public:
    *
    * @return the logarithm in base 2 of all values in the argument
    */
-  friend SpectrumValue Log2 (const SpectrumValue&  arg);
+  friend SpectrumValue Log2 (const SpectrumValue& arg);
 
   /**
    *
@@ -497,7 +478,7 @@ public:
    *
    * @return the logarithm in base e of all values in the argument
    */
-  friend SpectrumValue Log (const SpectrumValue&  arg);
+  friend SpectrumValue Log (const SpectrumValue& arg);
 
   /**
    *
@@ -506,7 +487,7 @@ public:
    *
    * @return the value of the integral \f$\int_F g(f) df  \f$
    */
-  friend double Integral (const SpectrumValue&  arg);
+  friend double Integral (const SpectrumValue& arg);
 
   /**
    *
@@ -522,8 +503,7 @@ public:
    * is deprecated and will be changed to \c Ptr<const SpectrumPhy>
    * in a future release.
    */
-  typedef void (* TracedCallback)(Ptr<SpectrumValue> value);
-
+  typedef void (*TracedCallback) (Ptr<SpectrumValue> value);
 
 private:
   /**
@@ -608,7 +588,6 @@ private:
 
   Ptr<const SpectrumModel> m_spectrumModel; //!< The spectrum model
 
-
   /**
    * Set of values which implement the codomain of the functions in
    * the Function Space defined by SpectrumValue. There is no restriction
@@ -617,11 +596,9 @@ private:
    *
    */
   Values m_values;
-
-
 };
 
-std::ostream& operator << (std::ostream& os, const SpectrumValue& pvf);
+std::ostream& operator<< (std::ostream& os, const SpectrumValue& pvf);
 
 double Norm (const SpectrumValue& x);
 double Sum (const SpectrumValue& x);
@@ -632,7 +609,6 @@ SpectrumValue Log10 (const SpectrumValue& arg);
 SpectrumValue Log2 (const SpectrumValue& arg);
 SpectrumValue Log (const SpectrumValue& arg);
 double Integral (const SpectrumValue& arg);
-
 
 } // namespace ns3
 

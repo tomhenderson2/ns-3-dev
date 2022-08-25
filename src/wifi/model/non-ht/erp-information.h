@@ -23,8 +23,8 @@
 
 #include "ns3/wifi-information-element.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief The ErpInformation Information Element
  * \ingroup wifi
@@ -40,8 +40,7 @@ public:
   WifiInformationElementId ElementId () const override;
   uint8_t GetInformationFieldSize () const override;
   void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start,
-                                       uint8_t length) override;
+  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
 
   /* This information element is a bit special in that it is only
      included if the STA is an ERP STA. To support this we
@@ -60,7 +59,8 @@ public:
   /**
    * Set the Barker_Preamble_Mode field in the ErpInformation information element.
    *
-   * \param barkerPreambleMode the Barker_Preamble_Mode field in the ErpInformation information element
+   * \param barkerPreambleMode the Barker_Preamble_Mode field in the ErpInformation information
+   * element
    */
   void SetBarkerPreambleMode (uint8_t barkerPreambleMode);
   /**
@@ -95,7 +95,6 @@ public:
    */
   uint8_t GetNonErpPresent (void) const;
 
-
 private:
   uint8_t m_erpInformation; ///< ERP information
 
@@ -111,8 +110,8 @@ private:
  *
  * \returns output stream
  */
-std::ostream &operator << (std::ostream &os, const ErpInformation &erpInformation);
+std::ostream& operator<< (std::ostream& os, const ErpInformation& erpInformation);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* ERP_INFORMATION_H */

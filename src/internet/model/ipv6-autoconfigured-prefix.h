@@ -21,18 +21,16 @@
 #ifndef IPV6_AUTOCONFIGURED_PREFIX_H
 #define IPV6_AUTOCONFIGURED_PREFIX_H
 
-#include <stdint.h>
+#include "ns3/ipv6-address.h"
+#include "ns3/timer.h"
 
 #include <list>
-#include <vector>
 #include <ostream>
-
-#include "ns3/timer.h"
-#include "ns3/ipv6-address.h"
+#include <stdint.h>
+#include <vector>
 
 namespace ns3
 {
-
 /**
  * \ingroup ipv6
  *
@@ -51,7 +49,9 @@ public:
    * \param validLifeTime the valid life time
    * \param router if it the prefix that configure the default gateway
    */
-  Ipv6AutoconfiguredPrefix (Ptr<Node> node, uint32_t interface, Ipv6Address prefix, Ipv6Prefix mask, uint32_t preferredLifeTime, uint32_t validLifeTime, Ipv6Address router = Ipv6Address ("::"));
+  Ipv6AutoconfiguredPrefix (Ptr<Node> node, uint32_t interface, Ipv6Address prefix, Ipv6Prefix mask,
+                            uint32_t preferredLifeTime, uint32_t validLifeTime,
+                            Ipv6Address router = Ipv6Address ("::"));
 
   /**
    * \brief Destructor.
@@ -278,4 +278,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_AUTOCONFIGURED_PREFIX_H */
-

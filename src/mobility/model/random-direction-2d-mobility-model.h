@@ -20,17 +20,17 @@
 #ifndef RANDOM_DIRECTION_MOBILITY_MODEL_H
 #define RANDOM_DIRECTION_MOBILITY_MODEL_H
 
+#include "constant-velocity-helper.h"
+#include "mobility-model.h"
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
 #include "ns3/object.h"
 #include "ns3/ptr.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
-#include "ns3/rectangle.h"
 #include "ns3/random-variable-stream.h"
-#include "mobility-model.h"
-#include "constant-velocity-helper.h"
+#include "ns3/rectangle.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  * \brief Random direction mobility model.
@@ -72,7 +72,7 @@ private:
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
   virtual int64_t DoAssignStreams (int64_t);
 

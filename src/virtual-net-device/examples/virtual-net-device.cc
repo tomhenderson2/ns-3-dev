@@ -42,17 +42,18 @@
 // UDP/IP, but tunneling directly IP-over-IP would also be possible;
 // see src/node/ipv4-raw-socket-factory.h.
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/applications-module.h"
 #include "ns3/virtual-net-device.h"
+
+#include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
@@ -68,13 +69,13 @@ class Tunnel
   Ptr<Socket> m_n3Socket; //!< Socket on the N3 node
   Ptr<Socket> m_n0Socket; //!< Socket on the N0 node
   Ptr<Socket> m_n1Socket; //!< Socket on the N1 node
-  Ipv4Address m_n3Address;  //!< Address of the N3 node
-  Ipv4Address m_n0Address;  //!< Address of the N0 node
-  Ipv4Address m_n1Address;  //!< Address of the N1 node
+  Ipv4Address m_n3Address; //!< Address of the N3 node
+  Ipv4Address m_n0Address; //!< Address of the N0 node
+  Ipv4Address m_n1Address; //!< Address of the N1 node
   Ptr<UniformRandomVariable> m_rng; //!< Random number generator
-  Ptr<VirtualNetDevice> m_n0Tap;  //!< VirtualNetDevice on the N0 node
-  Ptr<VirtualNetDevice> m_n1Tap;  //!< VirtualNetDevice on the N1 node
-  Ptr<VirtualNetDevice> m_n3Tap;  //!< VirtualNetDevice on the N3 node
+  Ptr<VirtualNetDevice> m_n0Tap; //!< VirtualNetDevice on the N0 node
+  Ptr<VirtualNetDevice> m_n1Tap; //!< VirtualNetDevice on the N1 node
+  Ptr<VirtualNetDevice> m_n3Tap; //!< VirtualNetDevice on the N3 node
 
   /**
    * Send a packet through the N0 VirtualNetDevice
@@ -85,7 +86,8 @@ class Tunnel
    * \return true (always)
    */
   bool
-  N0VirtualSend (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+  N0VirtualSend (Ptr<Packet> packet, const Address& source, const Address& dest,
+                 uint16_t protocolNumber)
   {
     NS_LOG_DEBUG ("Send to " << m_n3Address << ": " << *packet);
     m_n0Socket->SendTo (packet, 0, InetSocketAddress (m_n3Address, 667));
@@ -101,7 +103,8 @@ class Tunnel
    * \return true (always)
    */
   bool
-  N1VirtualSend (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+  N1VirtualSend (Ptr<Packet> packet, const Address& source, const Address& dest,
+                 uint16_t protocolNumber)
   {
     NS_LOG_DEBUG ("Send to " << m_n3Address << ": " << *packet);
     m_n1Socket->SendTo (packet, 0, InetSocketAddress (m_n3Address, 667));
@@ -117,7 +120,8 @@ class Tunnel
    * \return true (always)
    */
   bool
-  N3VirtualSend (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+  N3VirtualSend (Ptr<Packet> packet, const Address& source, const Address& dest,
+                 uint16_t protocolNumber)
   {
     if (m_rng->GetValue () < 0.25)
       {
@@ -136,37 +140,42 @@ class Tunnel
    * Receive a packet on the N3 VirtualNetDevice
    * \param socket Receiving socket
    */
-  void N3SocketRecv (Ptr<Socket> socket)
+  void
+  N3SocketRecv (Ptr<Socket> socket)
   {
     Ptr<Packet> packet = socket->Recv (65535, 0);
     NS_LOG_DEBUG ("N3SocketRecv: " << *packet);
-    m_n3Tap->Receive (packet, 0x0800, m_n3Tap->GetAddress (), m_n3Tap->GetAddress (), NetDevice::PACKET_HOST);
+    m_n3Tap->Receive (packet, 0x0800, m_n3Tap->GetAddress (), m_n3Tap->GetAddress (),
+                      NetDevice::PACKET_HOST);
   }
 
   /**
    * Receive a packet on the N0 VirtualNetDevice
    * \param socket Receiving socket
    */
-  void N0SocketRecv (Ptr<Socket> socket)
+  void
+  N0SocketRecv (Ptr<Socket> socket)
   {
     Ptr<Packet> packet = socket->Recv (65535, 0);
     NS_LOG_DEBUG ("N0SocketRecv: " << *packet);
-    m_n0Tap->Receive (packet, 0x0800, m_n0Tap->GetAddress (), m_n0Tap->GetAddress (), NetDevice::PACKET_HOST);
+    m_n0Tap->Receive (packet, 0x0800, m_n0Tap->GetAddress (), m_n0Tap->GetAddress (),
+                      NetDevice::PACKET_HOST);
   }
 
   /**
    * Receive a packet on the N1 VirtualNetDevice
    * \param socket Receiving socket
    */
-  void N1SocketRecv (Ptr<Socket> socket)
+  void
+  N1SocketRecv (Ptr<Socket> socket)
   {
     Ptr<Packet> packet = socket->Recv (65535, 0);
     NS_LOG_DEBUG ("N1SocketRecv: " << *packet);
-    m_n1Tap->Receive (packet, 0x0800, m_n1Tap->GetAddress (), m_n1Tap->GetAddress (), NetDevice::PACKET_HOST);
+    m_n1Tap->Receive (packet, 0x0800, m_n1Tap->GetAddress (), m_n1Tap->GetAddress (),
+                      NetDevice::PACKET_HOST);
   }
 
 public:
-
   /**
    * Constructor
    * \param n3 Pointer of Node 3
@@ -176,9 +185,11 @@ public:
    * \param n0Addr IPv4 address of Node 0
    * \param n1Addr IPv4 address of Node 1
    */
-  Tunnel (Ptr<Node> n3, Ptr<Node> n0, Ptr<Node> n1,
-          Ipv4Address n3Addr, Ipv4Address n0Addr, Ipv4Address n1Addr)
-    : m_n3Address (n3Addr), m_n0Address (n0Addr), m_n1Address (n1Addr)
+  Tunnel (Ptr<Node> n3, Ptr<Node> n0, Ptr<Node> n1, Ipv4Address n3Addr, Ipv4Address n0Addr,
+          Ipv4Address n1Addr)
+      : m_n3Address (n3Addr)
+      , m_n0Address (n0Addr)
+      , m_n1Address (n1Addr)
   {
     m_rng = CreateObject<UniformRandomVariable> ();
     m_n3Socket = Socket::CreateSocket (n3, TypeId::LookupByName ("ns3::UdpSocketFactory"));
@@ -200,7 +211,8 @@ public:
     n0->AddDevice (m_n0Tap);
     Ptr<Ipv4> ipv4 = n0->GetObject<Ipv4> ();
     uint32_t i = ipv4->AddInterface (m_n0Tap);
-    ipv4->AddAddress (i, Ipv4InterfaceAddress (Ipv4Address ("11.0.0.1"), Ipv4Mask ("255.255.255.0")));
+    ipv4->AddAddress (i,
+                      Ipv4InterfaceAddress (Ipv4Address ("11.0.0.1"), Ipv4Mask ("255.255.255.0")));
     ipv4->SetUp (i);
 
     // n1 tap device
@@ -210,7 +222,8 @@ public:
     n1->AddDevice (m_n1Tap);
     ipv4 = n1->GetObject<Ipv4> ();
     i = ipv4->AddInterface (m_n1Tap);
-    ipv4->AddAddress (i, Ipv4InterfaceAddress (Ipv4Address ("11.0.0.1"), Ipv4Mask ("255.255.255.0")));
+    ipv4->AddAddress (i,
+                      Ipv4InterfaceAddress (Ipv4Address ("11.0.0.1"), Ipv4Mask ("255.255.255.0")));
     ipv4->SetUp (i);
 
     // n3 tap device
@@ -220,18 +233,14 @@ public:
     n3->AddDevice (m_n3Tap);
     ipv4 = n3->GetObject<Ipv4> ();
     i = ipv4->AddInterface (m_n3Tap);
-    ipv4->AddAddress (i, Ipv4InterfaceAddress (Ipv4Address ("11.0.0.254"), Ipv4Mask ("255.255.255.0")));
+    ipv4->AddAddress (
+        i, Ipv4InterfaceAddress (Ipv4Address ("11.0.0.254"), Ipv4Mask ("255.255.255.0")));
     ipv4->SetUp (i);
-
   }
-
-
 };
 
-
-
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   // Users may find it convenient to turn on explicit logging
   // for selected modules; the below lines suggest how to do this
@@ -239,7 +248,6 @@ main (int argc, char *argv[])
   LogComponentEnable ("VirtualNetDeviceExample", LOG_LEVEL_INFO);
 #endif
   Packet::EnablePrinting ();
-
 
   // Set up some default values for the simulation.  Use the
   Config::SetDefault ("ns3::OnOffApplication::PacketSize", UintegerValue (210));
@@ -290,13 +298,13 @@ main (int argc, char *argv[])
   Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
 
   // Add the tunnels n0<=>n3 and n1<=>n3
-  Tunnel tunnel (c.Get (3), c.Get (0), c.Get (1),
-                 i3i2.GetAddress (0), i0i2.GetAddress (0), i1i2.GetAddress (0));
+  Tunnel tunnel (c.Get (3), c.Get (0), c.Get (1), i3i2.GetAddress (0), i0i2.GetAddress (0),
+                 i1i2.GetAddress (0));
 
   // Create the OnOff application to send UDP datagrams of size
   // 210 bytes at a rate of 448 Kb/s
   NS_LOG_INFO ("Create Applications.");
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9; // Discard port (RFC 863)
   OnOffHelper onoff ("ns3::UdpSocketFactory",
                      Address (InetSocketAddress (Ipv4Address ("11.0.0.254"), port)));
   onoff.SetConstantRate (DataRate ("448kb/s"));
@@ -309,11 +317,10 @@ main (int argc, char *argv[])
                          Address (InetSocketAddress (Ipv4Address::GetAny (), port)));
   apps = sink.Install (c.Get (3));
   apps.Start (Seconds (1.0));
-  //apps.Stop (Seconds (10.0));
+  // apps.Stop (Seconds (10.0));
 
   // Create a similar flow from n3 to n1, starting at time 1.1 seconds
-  onoff.SetAttribute ("Remote",
-                      AddressValue (InetSocketAddress (Ipv4Address ("11.0.0.1"), port)));
+  onoff.SetAttribute ("Remote", AddressValue (InetSocketAddress (Ipv4Address ("11.0.0.1"), port)));
   apps = onoff.Install (c.Get (3));
   apps.Start (Seconds (1.1));
   apps.Stop (Seconds (10.0));
@@ -321,7 +328,7 @@ main (int argc, char *argv[])
   // Create a packet sink to receive these packets
   apps = sink.Install (c.Get (1));
   apps.Start (Seconds (1.1));
-  //apps.Stop (Seconds (10.0));
+  // apps.Stop (Seconds (10.0));
 
   AsciiTraceHelper ascii;
   p2p.EnableAsciiAll (ascii.CreateFileStream ("virtual-net-device.tr"));

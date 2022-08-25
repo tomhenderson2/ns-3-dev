@@ -19,14 +19,19 @@
  */
 
 #include "ie-dot11s-beacon-timing.h"
+
 #include "ns3/packet.h"
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /*******************************************
  * IeBeaconTimingUnit
  *******************************************/
-IeBeaconTimingUnit::IeBeaconTimingUnit () :
-  m_aid (0), m_lastBeacon (0), m_beaconInterval (0)
+IeBeaconTimingUnit::IeBeaconTimingUnit ()
+    : m_aid (0)
+    , m_lastBeacon (0)
+    , m_beaconInterval (0)
 {
 }
 void
@@ -67,8 +72,8 @@ IeBeaconTiming::ElementId () const
 {
   return IE_BEACON_TIMING;
 }
-IeBeaconTiming::IeBeaconTiming () :
-  m_numOfUnits (0)
+IeBeaconTiming::IeBeaconTiming ()
+    : m_numOfUnits (0)
 {
 }
 IeBeaconTiming::NeighboursTimingUnitsList
@@ -77,16 +82,19 @@ IeBeaconTiming::GetNeighboursTimingElementsList ()
   return m_neighbours;
 }
 void
-IeBeaconTiming::AddNeighboursTimingElementUnit (uint16_t aid, Time last_beacon, Time beacon_interval)
+IeBeaconTiming::AddNeighboursTimingElementUnit (uint16_t aid, Time last_beacon,
+                                                Time beacon_interval)
 {
   if (m_numOfUnits == 50)
     {
       return;
     }
-  //First we lookup if this element already exists
-  for (NeighboursTimingUnitsList::const_iterator i = m_neighbours.begin (); i != m_neighbours.end (); i++)
+  // First we lookup if this element already exists
+  for (NeighboursTimingUnitsList::const_iterator i = m_neighbours.begin ();
+       i != m_neighbours.end (); i++)
     {
-      if (((*i)->GetAid () == AidToU8 (aid)) && ((*i)->GetLastBeacon () == TimestampToU16 (last_beacon))
+      if (((*i)->GetAid () == AidToU8 (aid))
+          && ((*i)->GetLastBeacon () == TimestampToU16 (last_beacon))
           && ((*i)->GetBeaconInterval () == BeaconIntervalToU16 (beacon_interval)))
         {
           return;
@@ -100,11 +108,13 @@ IeBeaconTiming::AddNeighboursTimingElementUnit (uint16_t aid, Time last_beacon, 
   m_numOfUnits++;
 }
 void
-IeBeaconTiming::DelNeighboursTimingElementUnit (uint16_t aid, Time last_beacon, Time beacon_interval)
+IeBeaconTiming::DelNeighboursTimingElementUnit (uint16_t aid, Time last_beacon,
+                                                Time beacon_interval)
 {
   for (NeighboursTimingUnitsList::iterator i = m_neighbours.begin (); i != m_neighbours.end (); i++)
     {
-      if (((*i)->GetAid () == AidToU8 (aid)) && ((*i)->GetLastBeacon () == TimestampToU16 (last_beacon))
+      if (((*i)->GetAid () == AidToU8 (aid))
+          && ((*i)->GetLastBeacon () == TimestampToU16 (last_beacon))
           && ((*i)->GetBeaconInterval () == BeaconIntervalToU16 (beacon_interval)))
         {
           m_neighbours.erase (i);
@@ -125,15 +135,16 @@ IeBeaconTiming::ClearTimingElement ()
 uint8_t
 IeBeaconTiming::GetInformationFieldSize () const
 {
-  return (5 * m_numOfUnits );
+  return (5 * m_numOfUnits);
 }
 void
 IeBeaconTiming::Print (std::ostream& os) const
 {
-  os << "BeaconTiming=(Number of units=" << (uint16_t) m_numOfUnits;
-  for (NeighboursTimingUnitsList::const_iterator j = m_neighbours.begin (); j != m_neighbours.end (); j++)
+  os << "BeaconTiming=(Number of units=" << (uint16_t)m_numOfUnits;
+  for (NeighboursTimingUnitsList::const_iterator j = m_neighbours.begin ();
+       j != m_neighbours.end (); j++)
     {
-      os << "(AID=" << (uint16_t)(*j)->GetAid () << ", Last beacon at=" << (*j)->GetLastBeacon ()
+      os << "(AID=" << (uint16_t) (*j)->GetAid () << ", Last beacon at=" << (*j)->GetLastBeacon ()
          << ", with beacon interval=" << (*j)->GetBeaconInterval () << ")";
     }
   os << ")";
@@ -141,7 +152,8 @@ IeBeaconTiming::Print (std::ostream& os) const
 void
 IeBeaconTiming::SerializeInformationField (Buffer::Iterator i) const
 {
-  for (NeighboursTimingUnitsList::const_iterator j = m_neighbours.begin (); j != m_neighbours.end (); j++)
+  for (NeighboursTimingUnitsList::const_iterator j = m_neighbours.begin ();
+       j != m_neighbours.end (); j++)
     {
       i.WriteU8 ((*j)->GetAid ());
       i.WriteHtolsbU16 ((*j)->GetLastBeacon ());
@@ -162,36 +174,35 @@ IeBeaconTiming::DeserializeInformationField (Buffer::Iterator start, uint8_t len
       m_neighbours.push_back (new_element);
     }
   return i.GetDistanceFrom (start);
-}
-;
+};
 uint16_t
 IeBeaconTiming::TimestampToU16 (Time t)
 {
-  return ((uint16_t)((t.GetMicroSeconds () >> 8) & 0xffff));
-}
-;
+  return ((uint16_t) ((t.GetMicroSeconds () >> 8) & 0xffff));
+};
 
 uint16_t
 IeBeaconTiming::BeaconIntervalToU16 (Time t)
 {
-  return ((uint16_t)(t.GetMicroSeconds () >> 10) & 0xffff);
+  return ((uint16_t) (t.GetMicroSeconds () >> 10) & 0xffff);
 }
 uint8_t
 IeBeaconTiming::AidToU8 (uint16_t x)
 {
-  return (uint8_t)(x & 0xff);
+  return (uint8_t) (x & 0xff);
 }
 bool
-operator== (const IeBeaconTimingUnit & a, const IeBeaconTimingUnit & b)
+operator== (const IeBeaconTimingUnit& a, const IeBeaconTimingUnit& b)
 {
   return ((a.GetAid () == b.GetAid ()) && (a.GetLastBeacon () == b.GetLastBeacon ())
           && (a.GetBeaconInterval () == b.GetBeaconInterval ()));
 }
 bool
-IeBeaconTiming::operator== (WifiInformationElement const & a) const
+IeBeaconTiming::operator== (WifiInformationElement const& a) const
 {
-  try {
-      IeBeaconTiming const & aa = dynamic_cast<IeBeaconTiming const &>(a);
+  try
+    {
+      IeBeaconTiming const& aa = dynamic_cast<IeBeaconTiming const&> (a);
 
       if (m_numOfUnits != aa.m_numOfUnits)
         {
@@ -211,12 +222,11 @@ IeBeaconTiming::operator== (WifiInformationElement const & a) const
       return false;
     }
 }
-std::ostream &
-operator << (std::ostream &os, const IeBeaconTiming &a)
+std::ostream&
+operator<< (std::ostream& os, const IeBeaconTiming& a)
 {
   a.Print (os);
   return os;
 }
 } // namespace dot11s
 } // namespace ns3
-

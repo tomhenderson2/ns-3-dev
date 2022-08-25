@@ -29,8 +29,8 @@
 
 #include "tcp-congestion-ops.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class TcpSocketState;
 
 /**
@@ -100,8 +100,7 @@ public:
    * \param rtt last RTT
    *
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time& rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
   /**
    * \brief Enable/disable Vegas algorithm depending on the congestion state
@@ -130,8 +129,7 @@ public:
    *
    * \return the slow start threshold value
    */
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
   virtual Ptr<TcpCongestionOps> Fork ();
 
@@ -156,14 +154,14 @@ private:
   void DisableVegas ();
 
 private:
-  uint32_t m_alpha;                  //!< Alpha threshold, lower bound of packets in network
-  uint32_t m_beta;                   //!< Beta threshold, upper bound of packets in network
-  uint32_t m_gamma;                  //!< Gamma threshold, limit on increase
-  Time m_baseRtt;                    //!< Minimum of all Vegas RTT measurements seen during connection
-  Time m_minRtt;                     //!< Minimum of all RTT measurements within last RTT
-  uint32_t m_cntRtt;                 //!< Number of RTT measurements during last RTT
-  bool m_doingVegasNow;              //!< If true, do Vegas for this RTT
-  SequenceNumber32 m_begSndNxt;      //!< Right edge during last RTT
+  uint32_t m_alpha; //!< Alpha threshold, lower bound of packets in network
+  uint32_t m_beta; //!< Beta threshold, upper bound of packets in network
+  uint32_t m_gamma; //!< Gamma threshold, limit on increase
+  Time m_baseRtt; //!< Minimum of all Vegas RTT measurements seen during connection
+  Time m_minRtt; //!< Minimum of all RTT measurements within last RTT
+  uint32_t m_cntRtt; //!< Number of RTT measurements during last RTT
+  bool m_doingVegasNow; //!< If true, do Vegas for this RTT
+  SequenceNumber32 m_begSndNxt; //!< Right edge during last RTT
 };
 
 } // namespace ns3

@@ -20,28 +20,27 @@
  */
 
 #include "no-op-handover-algorithm.h"
+
 #include <ns3/log.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("NoOpHandoverAlgorithm");
 
 NS_OBJECT_ENSURE_REGISTERED (NoOpHandoverAlgorithm);
 
-
 NoOpHandoverAlgorithm::NoOpHandoverAlgorithm ()
-  : m_handoverManagementSapUser (0)
+    : m_handoverManagementSapUser (0)
 {
   NS_LOG_FUNCTION (this);
-  m_handoverManagementSapProvider = new MemberLteHandoverManagementSapProvider<NoOpHandoverAlgorithm> (this);
+  m_handoverManagementSapProvider
+      = new MemberLteHandoverManagementSapProvider<NoOpHandoverAlgorithm> (this);
 }
-
 
 NoOpHandoverAlgorithm::~NoOpHandoverAlgorithm ()
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 NoOpHandoverAlgorithm::DoDispose ()
@@ -50,18 +49,15 @@ NoOpHandoverAlgorithm::DoDispose ()
   delete m_handoverManagementSapProvider;
 }
 
-
 TypeId
 NoOpHandoverAlgorithm::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::NoOpHandoverAlgorithm")
-    .SetParent<LteHandoverAlgorithm> ()
-    .SetGroupName("Lte")
-    .AddConstructor<NoOpHandoverAlgorithm> ()
-  ;
+                          .SetParent<LteHandoverAlgorithm> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<NoOpHandoverAlgorithm> ();
   return tid;
 }
-
 
 void
 NoOpHandoverAlgorithm::SetLteHandoverManagementSapUser (LteHandoverManagementSapUser* s)
@@ -70,14 +66,12 @@ NoOpHandoverAlgorithm::SetLteHandoverManagementSapUser (LteHandoverManagementSap
   m_handoverManagementSapUser = s;
 }
 
-
 LteHandoverManagementSapProvider*
 NoOpHandoverAlgorithm::GetLteHandoverManagementSapProvider ()
 {
   NS_LOG_FUNCTION (this);
   return m_handoverManagementSapProvider;
 }
-
 
 void
 NoOpHandoverAlgorithm::DoInitialize ()
@@ -86,13 +80,10 @@ NoOpHandoverAlgorithm::DoInitialize ()
   LteHandoverAlgorithm::DoInitialize ();
 }
 
-
 void
-NoOpHandoverAlgorithm::DoReportUeMeas (uint16_t rnti,
-                                       LteRrcSap::MeasResults measResults)
+NoOpHandoverAlgorithm::DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
 {
-  NS_LOG_FUNCTION (this << rnti << (uint16_t) measResults.measId);
+  NS_LOG_FUNCTION (this << rnti << (uint16_t)measResults.measId);
 }
-
 
 } // end of namespace ns3

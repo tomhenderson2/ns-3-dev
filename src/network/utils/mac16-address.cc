@@ -19,16 +19,18 @@
  */
 
 #include "mac16-address.h"
+
 #include "ns3/address.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
+
+#include <cstring>
 #include <iomanip>
 #include <iostream>
-#include <cstring>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Mac16Address");
 
 ATTRIBUTE_HELPER_CPP (Mac16Address);
@@ -48,11 +50,16 @@ ATTRIBUTE_HELPER_CPP (Mac16Address);
 static char
 AsciiToLowCase (char c)
 {
-  if (c >= ASCII_a && c <= ASCII_z) {
+  if (c >= ASCII_a && c <= ASCII_z)
+    {
       return c;
-    } else if (c >= ASCII_A && c <= ASCII_Z) {
+    }
+  else if (c >= ASCII_A && c <= ASCII_Z)
+    {
       return c + (ASCII_a - ASCII_A);
-    } else {
+    }
+  else
+    {
       return c;
     }
 }
@@ -65,7 +72,7 @@ Mac16Address::Mac16Address ()
   memset (m_address, 0, 2);
 }
 
-Mac16Address::Mac16Address (const char *str)
+Mac16Address::Mac16Address (const char* str)
 {
   NS_LOG_FUNCTION (this << str);
   int i = 0;
@@ -111,7 +118,7 @@ Mac16Address::CopyTo (uint8_t buffer[2]) const
 }
 
 bool
-Mac16Address::IsMatchingType (const Address &address)
+Mac16Address::IsMatchingType (const Address& address)
 {
   NS_LOG_FUNCTION (&address);
   return address.CheckCompatible (GetType (), 2);
@@ -123,7 +130,7 @@ Mac16Address::operator Address () const
 }
 
 Mac16Address
-Mac16Address::ConvertFrom (const Address &address)
+Mac16Address::ConvertFrom (const Address& address)
 {
   NS_LOG_FUNCTION (address);
   NS_ASSERT (address.CheckCompatible (GetType (), 2));
@@ -186,7 +193,7 @@ Mac16Address::GetMulticast (Ipv6Address address)
   NS_LOG_FUNCTION (address);
 
   uint8_t ipv6AddrBuf[16];
-  address.GetBytes(ipv6AddrBuf);
+  address.GetBytes (ipv6AddrBuf);
 
   uint8_t addrBuf[2];
 
@@ -223,7 +230,8 @@ Mac16Address::IsMulticast (void) const
   return false;
 }
 
-std::ostream & operator<< (std::ostream& os, const Mac16Address & address)
+std::ostream&
+operator<< (std::ostream& os, const Mac16Address& address)
 {
   uint8_t ad[2];
   address.CopyTo (ad);
@@ -241,7 +249,8 @@ std::ostream & operator<< (std::ostream& os, const Mac16Address & address)
   return os;
 }
 
-std::istream& operator>> (std::istream& is, Mac16Address & address)
+std::istream&
+operator>> (std::istream& is, Mac16Address& address)
 {
   std::string v;
   is >> v;
@@ -254,18 +263,18 @@ std::istream& operator>> (std::istream& is, Mac16Address & address)
       next = v.find (":", col);
       if (next == std::string::npos)
         {
-          tmp = v.substr (col, v.size ()-col);
-          address.m_address[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, v.size () - col);
+          address.m_address[i] = strtoul (tmp.c_str (), 0, 16);
           break;
         }
       else
         {
-          tmp = v.substr (col, next-col);
-          address.m_address[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, next - col);
+          address.m_address[i] = strtoul (tmp.c_str (), 0, 16);
           col = next + 1;
         }
     }
   return is;
 }
 
-}
+} // namespace ns3

@@ -21,20 +21,19 @@
 #ifndef IPV6_L3_PROTOCOL_H
 #define IPV6_L3_PROTOCOL_H
 
-#include <list>
-
-#include "ns3/traced-callback.h"
-#include "ns3/net-device.h"
-#include "ns3/ipv6.h"
 #include "ns3/ipv6-address.h"
 #include "ns3/ipv6-header.h"
 #include "ns3/ipv6-pmtu-cache.h"
+#include "ns3/ipv6.h"
+#include "ns3/net-device.h"
+#include "ns3/traced-callback.h"
+
+#include <list>
 
 class Ipv6L3ProtocolTestCase;
 
 namespace ns3
 {
-
 class Node;
 class Ipv6Interface;
 class IpL4Protocol;
@@ -100,8 +99,8 @@ public:
   virtual ~Ipv6L3Protocol ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Ipv6L3Protocol (const Ipv6L3Protocol &) = delete;
-  Ipv6L3Protocol & operator = (const Ipv6L3Protocol &) = delete;
+  Ipv6L3Protocol (const Ipv6L3Protocol&) = delete;
+  Ipv6L3Protocol& operator= (const Ipv6L3Protocol&) = delete;
 
   /**
    * \brief Set node associated with this stack.
@@ -153,9 +152,11 @@ public:
    * \param to address of the destination
    * \param packetType type of the packet
    */
-  void Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address &from, const Address &to, NetDevice::PacketType packetType);
+  void Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address& from,
+                const Address& to, NetDevice::PacketType packetType);
 
-  virtual void Send (Ptr<Packet> packet, Ipv6Address source, Ipv6Address destination, uint8_t protocol, Ptr<Ipv6Route> route);
+  virtual void Send (Ptr<Packet> packet, Ipv6Address source, Ipv6Address destination,
+                     uint8_t protocol, Ptr<Ipv6Route> route);
 
   /**
    * \brief Set routing protocol for this stack.
@@ -337,7 +338,9 @@ public:
    * \param preferredTime preferred time of the prefix
    * \param defaultRouter default router address
    */
-  void AddAutoconfiguredAddress (uint32_t interface, Ipv6Address network, Ipv6Prefix mask, uint8_t flags, uint32_t validTime, uint32_t preferredTime, Ipv6Address defaultRouter = Ipv6Address::GetZero ());
+  void AddAutoconfiguredAddress (uint32_t interface, Ipv6Address network, Ipv6Prefix mask,
+                                 uint8_t flags, uint32_t validTime, uint32_t preferredTime,
+                                 Ipv6Address defaultRouter = Ipv6Address::GetZero ());
 
   /**
    * \brief Remove an autoconfigured address.
@@ -348,7 +351,8 @@ public:
    * \param mask network mask
    * \param defaultRouter gateway
    */
-  void RemoveAutoconfiguredAddress (uint32_t interface, Ipv6Address network, Ipv6Prefix mask, Ipv6Address defaultRouter);
+  void RemoveAutoconfiguredAddress (uint32_t interface, Ipv6Address network, Ipv6Prefix mask,
+                                    Ipv6Address defaultRouter);
 
   /**
    * \brief Register the IPv6 Extensions.
@@ -380,8 +384,8 @@ public:
    * \param [in] packet the packet.
    * \param [in] interface the IP-level interface index
    */
-  typedef void (* SentTracedCallback)
-    (const Ipv6Header & header, Ptr<const Packet> packet, uint32_t interface);
+  typedef void (*SentTracedCallback) (const Ipv6Header& header, Ptr<const Packet> packet,
+                                      uint32_t interface);
 
   /**
    * TracedCallback signature for packet transmission or reception events.
@@ -392,8 +396,7 @@ public:
    * \deprecated The non-const \c Ptr<Ipv6> argument is deprecated
    * and will be changed to \c Ptr<const Ipv6> in a future release.
    */
-  typedef void (* TxRxTracedCallback)
-    (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
+  typedef void (*TxRxTracedCallback) (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
 
   /**
    * TracedCallback signature for packet drop events.
@@ -406,10 +409,8 @@ public:
    * \deprecated The non-const \c Ptr<Ipv6> argument is deprecated
    * and will be changed to \c Ptr<const Ipv6> in a future release.
    */
-  typedef void (* DropTracedCallback)
-    (const Ipv6Header & header, Ptr<const Packet> packet,
-     DropReason reason, Ptr<Ipv6> ipv6,
-     uint32_t interface);
+  typedef void (*DropTracedCallback) (const Ipv6Header& header, Ptr<const Packet> packet,
+                                      DropReason reason, Ptr<Ipv6> ipv6, uint32_t interface);
 
   /**
    * Adds a multicast address to the list of addresses to pass to local deliver.
@@ -480,7 +481,8 @@ protected:
   /**
    * \brief Notify other components connected to the node that a new stack member is now connected.
    *
-   * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
+   * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them
+   * together.
    */
   virtual void NotifyNewAggregate ();
 
@@ -499,17 +501,17 @@ private:
   /**
    * \brief Container of the IPv6 Interfaces.
    */
-  typedef std::vector<Ptr<Ipv6Interface> > Ipv6InterfaceList;
+  typedef std::vector<Ptr<Ipv6Interface>> Ipv6InterfaceList;
 
   /**
    * \brief Container of NetDevices registered to IPv6 and their interface indexes.
    */
-  typedef std::map<Ptr<const NetDevice>, uint32_t > Ipv6InterfaceReverseContainer;
+  typedef std::map<Ptr<const NetDevice>, uint32_t> Ipv6InterfaceReverseContainer;
 
   /**
    * \brief Container of the IPv6 Raw Sockets.
    */
-  typedef std::list<Ptr<Ipv6RawSocketImpl> > SocketList;
+  typedef std::list<Ptr<Ipv6RawSocketImpl>> SocketList;
 
   /**
    * \brief Container of the IPv6 L4 keys: protocol number, interface index
@@ -519,17 +521,17 @@ private:
   /**
    * \brief Container of the IPv6 L4 instances.
    */
-  typedef std::map<L4ListKey_t, Ptr<IpL4Protocol> > L4List_t;
+  typedef std::map<L4ListKey_t, Ptr<IpL4Protocol>> L4List_t;
 
   /**
    * \brief Container of the IPv6 Autoconfigured addresses.
    */
-  typedef std::list< Ptr<Ipv6AutoconfiguredPrefix> > Ipv6AutoconfiguredPrefixList;
+  typedef std::list<Ptr<Ipv6AutoconfiguredPrefix>> Ipv6AutoconfiguredPrefixList;
 
   /**
    * \brief Iterator of the container of the IPv6 Autoconfigured addresses.
    */
-  typedef std::list< Ptr<Ipv6AutoconfiguredPrefix> >::iterator Ipv6AutoconfiguredPrefixListI;
+  typedef std::list<Ptr<Ipv6AutoconfiguredPrefix>>::iterator Ipv6AutoconfiguredPrefixListI;
 
   /**
    * \brief Make a copy of the packet, add the header and invoke the TX trace callback
@@ -541,7 +543,8 @@ private:
    * Note: If the TracedCallback API ever is extended, we could consider
    * to check for connected functions before adding the header
    */
-  void CallTxTrace (const Ipv6Header & ipHeader, Ptr<Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
+  void CallTxTrace (const Ipv6Header& ipHeader, Ptr<Packet> packet, Ptr<Ipv6> ipv6,
+                    uint32_t interface);
 
   /**
    * \brief Callback to trace TX (transmission) packets.
@@ -562,14 +565,14 @@ private:
    * \deprecated The non-const \c Ptr<Ipv6> argument is deprecated
    * and will be changed to \c Ptr<const Ipv6> in a future release.
    */
-  TracedCallback<const Ipv6Header &, Ptr<const Packet>, DropReason, Ptr<Ipv6>, uint32_t> m_dropTrace;
+  TracedCallback<const Ipv6Header&, Ptr<const Packet>, DropReason, Ptr<Ipv6>, uint32_t> m_dropTrace;
 
   /// Trace of sent packets
-  TracedCallback<const Ipv6Header &, Ptr<const Packet>, uint32_t> m_sendOutgoingTrace;
+  TracedCallback<const Ipv6Header&, Ptr<const Packet>, uint32_t> m_sendOutgoingTrace;
   /// Trace of unicast forwarded packets
-  TracedCallback<const Ipv6Header &, Ptr<const Packet>, uint32_t> m_unicastForwardTrace;
+  TracedCallback<const Ipv6Header&, Ptr<const Packet>, uint32_t> m_unicastForwardTrace;
   /// Trace of locally delivered packets
-  TracedCallback<const Ipv6Header &, Ptr<const Packet>, uint32_t> m_localDeliverTrace;
+  TracedCallback<const Ipv6Header&, Ptr<const Packet>, uint32_t> m_localDeliverTrace;
 
   /**
    * \brief Construct an IPv6 header.
@@ -581,8 +584,8 @@ private:
    * \param tclass Tclass
    * \return newly created IPv6 header
    */
-  Ipv6Header BuildHeader (Ipv6Address src, Ipv6Address dst, uint8_t protocol,
-                          uint16_t payloadSize, uint8_t hopLimit, uint8_t tclass);
+  Ipv6Header BuildHeader (Ipv6Address src, Ipv6Address dst, uint8_t protocol, uint16_t payloadSize,
+                          uint8_t hopLimit, uint8_t tclass);
 
   /**
    * \brief Send packet with route.
@@ -599,7 +602,8 @@ private:
    * \param p packet to forward
    * \param header IPv6 header to add to the packet
    */
-  void IpForward (Ptr<const NetDevice> idev, Ptr<Ipv6Route> rtentry, Ptr<const Packet> p, const Ipv6Header& header);
+  void IpForward (Ptr<const NetDevice> idev, Ptr<Ipv6Route> rtentry, Ptr<const Packet> p,
+                  const Ipv6Header& header);
 
   /**
    * \brief Forward a multicast packet.
@@ -608,7 +612,8 @@ private:
    * \param p packet to forward
    * \param header IPv6 header to add to the packet
    */
-  void IpMulticastForward (Ptr<const NetDevice> idev, Ptr<Ipv6MulticastRoute> mrtentry, Ptr<const Packet> p, const Ipv6Header& header);
+  void IpMulticastForward (Ptr<const NetDevice> idev, Ptr<Ipv6MulticastRoute> mrtentry,
+                           Ptr<const Packet> p, const Ipv6Header& header);
 
   /**
    * \brief Deliver a packet.
@@ -624,7 +629,8 @@ private:
    * \param ipHeader IPv6 header
    * \param sockErrno error number
    */
-  void RouteInputError (Ptr<const Packet> p, const Ipv6Header& ipHeader, Socket::SocketErrno sockErrno);
+  void RouteInputError (Ptr<const Packet> p, const Ipv6Header& ipHeader,
+                        Socket::SocketErrno sockErrno);
 
   /**
    * \brief Add an IPv6 interface to the stack.
@@ -762,12 +768,14 @@ private:
   /**
    * \brief Container Iterator of the IPv6 multicast addresses.
    */
-  typedef std::map<Ipv6RegisteredMulticastAddressKey_t, uint32_t>::iterator Ipv6RegisteredMulticastAddressIter_t;
+  typedef std::map<Ipv6RegisteredMulticastAddressKey_t, uint32_t>::iterator
+      Ipv6RegisteredMulticastAddressIter_t;
 
   /**
    * \brief Container Const Iterator of the IPv6 multicast addresses.
    */
-  typedef std::map<Ipv6RegisteredMulticastAddressKey_t, uint32_t>::const_iterator Ipv6RegisteredMulticastAddressCIter_t;
+  typedef std::map<Ipv6RegisteredMulticastAddressKey_t, uint32_t>::const_iterator
+      Ipv6RegisteredMulticastAddressCIter_t;
 
   /**
    * \brief Container of the IPv6 multicast addresses.
@@ -782,7 +790,8 @@ private:
   /**
    * \brief Container Const Iterator of the IPv6 multicast addresses.
    */
-  typedef std::map<Ipv6Address, uint32_t>::const_iterator Ipv6RegisteredMulticastAddressNoInterfaceCIter_t;
+  typedef std::map<Ipv6Address, uint32_t>::const_iterator
+      Ipv6RegisteredMulticastAddressNoInterfaceCIter_t;
 
   /**
    * \brief List of multicast IP addresses of interest, divided per interface.
@@ -798,4 +807,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_L3_PROTOCOL_H */
-

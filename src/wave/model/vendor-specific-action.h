@@ -19,17 +19,18 @@
 #ifndef Vendor_Specific_Action_H
 #define Vendor_Specific_Action_H
 
-#include <ostream>
-#include <map>
+#include "ns3/address.h"
+#include "ns3/attribute-helper.h"
+#include "ns3/attribute.h"
 #include "ns3/header.h"
 #include "ns3/packet.h"
 #include "ns3/pointer.h"
-#include "ns3/attribute.h"
-#include "ns3/attribute-helper.h"
-#include "ns3/address.h"
 
-namespace ns3 {
+#include <map>
+#include <ostream>
 
+namespace ns3
+{
 class WifiMac;
 class VendorSpecificContentManager;
 
@@ -60,7 +61,7 @@ public:
    * \param str identifier name
    * \param length identifier length
    */
-  OrganizationIdentifier (const uint8_t *str, uint32_t length);
+  OrganizationIdentifier (const uint8_t* str, uint32_t length);
   /**
    * Assignment operator
    * \param oi object to copy from
@@ -72,8 +73,8 @@ public:
   /// OrganizationIdentifierType enumeration
   enum OrganizationIdentifierType
   {
-    OUI24 = 3,  // 3 bytes
-    OUI36 = 5,   // 5 bytes
+    OUI24 = 3, // 3 bytes
+    OUI36 = 5, // 5 bytes
     Unknown = 0,
   };
 
@@ -113,11 +114,11 @@ public:
   uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-  friend bool operator == (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
-  friend bool operator != (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
-  friend bool operator < (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
-  friend std::ostream& operator << (std::ostream& os, const OrganizationIdentifier& oi);
-  friend std::istream& operator >> (std::istream& is, const OrganizationIdentifier& oi);
+  friend bool operator== (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+  friend bool operator!= (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+  friend bool operator< (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+  friend std::ostream& operator<< (std::ostream& os, const OrganizationIdentifier& oi);
+  friend std::istream& operator>> (std::istream& is, const OrganizationIdentifier& oi);
 
   enum OrganizationIdentifierType m_type; ///< OI type
   uint8_t m_oi[5]; ///< organization identifier
@@ -125,12 +126,12 @@ private:
 
 ATTRIBUTE_HELPER_HEADER (OrganizationIdentifier);
 
-bool operator == (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
-bool operator != (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
-bool operator < (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+bool operator== (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+bool operator!= (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+bool operator< (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
 
-std::ostream& operator << (std::ostream& os, const OrganizationIdentifier& oi);
-std::istream& operator >> (std::istream& is, const OrganizationIdentifier& oi);
+std::ostream& operator<< (std::ostream& os, const OrganizationIdentifier& oi);
+std::istream& operator>> (std::istream& is, const OrganizationIdentifier& oi);
 
 /**
  * see IEEE 802.11-2007 chapter 7.3.1.11
@@ -185,7 +186,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -203,7 +204,9 @@ private:
  * \returns true if the callback could handle the packet successfully;
  *       false otherwise.
  */
-typedef Callback<bool, Ptr<WifiMac>, const OrganizationIdentifier &, Ptr<const Packet>,const Address &> VscCallback;
+typedef Callback<bool, Ptr<WifiMac>, const OrganizationIdentifier&, Ptr<const Packet>,
+                 const Address&>
+    VscCallback;
 
 /**
  * \ingroup wave
@@ -225,30 +228,30 @@ public:
    * \param oi the specific OrganizationIdentifier when receive management information
    * by VendorSpecificAction management frame.
    */
-  void DeregisterVscCallback (OrganizationIdentifier &oi);
+  void DeregisterVscCallback (OrganizationIdentifier& oi);
   /**
    * \param oi the specific OrganizationIdentifier when receive management information
    * by VendorSpecificAction management frame.
    * \return true if registered
    */
-  bool IsVscCallbackRegistered (OrganizationIdentifier &oi);
+  bool IsVscCallbackRegistered (OrganizationIdentifier& oi);
   /**
    * \param oi the specific OrganizationIdentifier when receive management information
    * by VendorSpecificAction management frame.
    * \return VscCallback
    */
-  VscCallback FindVscCallback (OrganizationIdentifier &oi);
+  VscCallback FindVscCallback (OrganizationIdentifier& oi);
 
 private:
   /// VSC callback typedef
-  typedef std::map<OrganizationIdentifier,VscCallback> VscCallbacks;
+  typedef std::map<OrganizationIdentifier, VscCallback> VscCallbacks;
   /// VSC callback iterator typedef
-  typedef std::map<OrganizationIdentifier,VscCallback>::iterator VscCallbacksI;
+  typedef std::map<OrganizationIdentifier, VscCallback>::iterator VscCallbacksI;
 
   VscCallbacks m_callbacks; ///< VSC callbacks
 };
 
 static std::vector<OrganizationIdentifier> OrganizationIdentifiers; ///< the OIs
-}
+} // namespace ns3
 
 #endif /* Vendor_Specific_Action_H */

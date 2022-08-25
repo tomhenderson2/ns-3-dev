@@ -18,14 +18,14 @@
  * Authors: Manuel Requena <manuel.requena@cttc.es>
  */
 
+#include "ns3/applications-module.h"
+#include "ns3/config-store-module.h"
 #include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
 #include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/config-store-module.h"
-#include "ns3/lte-module.h"
 // #include "ns3/gtk-config-store.h"
 
 using namespace ns3;
@@ -49,7 +49,7 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("LenaSimpleEpcBackhaul");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   uint16_t numNodePairs = 2;
   Time simTime = MilliSeconds (1900);
@@ -67,15 +67,17 @@ main (int argc, char *argv[])
   cmd.AddValue ("interPacketInterval", "Inter packet interval", interPacketInterval);
   cmd.AddValue ("disableDl", "Disable downlink data flows", disableDl);
   cmd.AddValue ("disableUl", "Disable uplink data flows", disableUl);
-  cmd.AddValue ("useHelper", "Build the backhaul network using the helper or "
-                             "it is built in the example", useHelper);
+  cmd.AddValue ("useHelper",
+                "Build the backhaul network using the helper or "
+                "it is built in the example",
+                useHelper);
   cmd.Parse (argc, argv);
 
   ConfigStore inputConfig;
   inputConfig.ConfigureDefaults ();
 
   // parse again so you can override default values from the command line
-  cmd.Parse(argc, argv);
+  cmd.Parse (argc, argv);
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   Ptr<EpcHelper> epcHelper;
@@ -111,7 +113,8 @@ main (int argc, char *argv[])
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
 
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
   NodeContainer ueNodes;
@@ -136,7 +139,7 @@ main (int argc, char *argv[])
 
   // Install Mobility Model for SGW
   Ptr<ListPositionAllocator> positionAlloc2 = CreateObject<ListPositionAllocator> ();
-  positionAlloc2->Add (Vector (0.0,  50.0, 0.0));
+  positionAlloc2->Add (Vector (0.0, 50.0, 0.0));
   MobilityHelper mobility2;
   mobility2.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility2.SetPositionAllocator (positionAlloc2);
@@ -189,17 +192,17 @@ main (int argc, char *argv[])
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
   // Attach one UE per eNodeB
   for (uint16_t i = 0; i < numNodePairs; i++)
     {
-      lteHelper->Attach (ueLteDevs.Get(i), enbLteDevs.Get(i));
+      lteHelper->Attach (ueLteDevs.Get (i), enbLteDevs.Get (i));
       // side effect: the default EPS bearer will be activated
     }
-
 
   // Install and start applications on UEs and remote host
   uint16_t dlPort = 1100;
@@ -210,7 +213,8 @@ main (int argc, char *argv[])
     {
       if (!disableDl)
         {
-          PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+          PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
+                                               InetSocketAddress (Ipv4Address::GetAny (), dlPort));
           serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u)));
 
           UdpClientHelper dlClient (ueIpIface.GetAddress (u), dlPort);
@@ -222,13 +226,14 @@ main (int argc, char *argv[])
       if (!disableUl)
         {
           ++ulPort;
-          PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+          PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
+                                               InetSocketAddress (Ipv4Address::GetAny (), ulPort));
           serverApps.Add (ulPacketSinkHelper.Install (remoteHost));
 
           UdpClientHelper ulClient (remoteHostAddr, ulPort);
           ulClient.SetAttribute ("Interval", TimeValue (interPacketInterval));
           ulClient.SetAttribute ("MaxPackets", UintegerValue (1000000));
-          clientApps.Add (ulClient.Install (ueNodes.Get(u)));
+          clientApps.Add (ulClient.Install (ueNodes.Get (u)));
         }
     }
 
@@ -236,7 +241,7 @@ main (int argc, char *argv[])
   clientApps.Start (MilliSeconds (500));
   lteHelper->EnableTraces ();
   // Uncomment to enable PCAP tracing
-  //p2ph.EnablePcapAll("lena-simple-epc-backhaul");
+  // p2ph.EnablePcapAll("lena-simple-epc-backhaul");
 
   Simulator::Stop (simTime);
   Simulator::Run ();

@@ -23,13 +23,13 @@
 
 #include "ns3/test.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class LteTestRrc;
 class LteTestMac;
 class LteTestPdcp;
 
-}
+} // namespace ns3
 
 using namespace ns3;
 
@@ -41,8 +41,8 @@ using namespace ns3;
  */
 class LteRlcUmTransmitterTestSuite : public TestSuite
 {
-  public:
-    LteRlcUmTransmitterTestSuite ();
+public:
+  LteRlcUmTransmitterTestSuite ();
 };
 
 /**
@@ -55,39 +55,38 @@ class LteRlcUmTransmitterTestSuite : public TestSuite
  */
 class LteRlcUmTransmitterTestCase : public TestCase
 {
-  public:
-    /**
-     * Constructor
-     *
-     * \param name the test name
-     */
-    LteRlcUmTransmitterTestCase (std::string name);
-    LteRlcUmTransmitterTestCase ();
-    virtual ~LteRlcUmTransmitterTestCase ();
+public:
+  /**
+   * Constructor
+   *
+   * \param name the test name
+   */
+  LteRlcUmTransmitterTestCase (std::string name);
+  LteRlcUmTransmitterTestCase ();
+  virtual ~LteRlcUmTransmitterTestCase ();
 
-    /**
-     * Check data received function
-     * \param time the time to check
-     * \param shouldReceived shoul dhave received indicator
-     * \param assertMsg the assert message
-     */
-    void CheckDataReceived (Time time, std::string shouldReceived, std::string assertMsg);
+  /**
+   * Check data received function
+   * \param time the time to check
+   * \param shouldReceived shoul dhave received indicator
+   * \param assertMsg the assert message
+   */
+  void CheckDataReceived (Time time, std::string shouldReceived, std::string assertMsg);
 
-  protected:
-    virtual void DoRun (void);
+protected:
+  virtual void DoRun (void);
 
-    Ptr<LteTestPdcp> txPdcp; ///< the transmit PDCP
-    Ptr<LteRlc> txRlc; ///< the RLC
-    Ptr<LteTestMac> txMac; ///< the MAC
+  Ptr<LteTestPdcp> txPdcp; ///< the transmit PDCP
+  Ptr<LteRlc> txRlc; ///< the RLC
+  Ptr<LteTestMac> txMac; ///< the MAC
 
-  private:
-    /**
-     * Check data received function
-     * \param shouldReceived should have received indicator
-     * \param assertMsg the assert message
-     */
-    void DoCheckDataReceived (std::string shouldReceived, std::string assertMsg);
-
+private:
+  /**
+   * Check data received function
+   * \param shouldReceived should have received indicator
+   * \param assertMsg the assert message
+   */
+  void DoCheckDataReceived (std::string shouldReceived, std::string assertMsg);
 };
 
 /**
@@ -98,19 +97,18 @@ class LteRlcUmTransmitterTestCase : public TestCase
  */
 class LteRlcUmTransmitterOneSduTestCase : public LteRlcUmTransmitterTestCase
 {
-  public:
-    /**
-     * Constructor
-     *
-     * \param name the test name
-     */
-    LteRlcUmTransmitterOneSduTestCase (std::string name);
-    LteRlcUmTransmitterOneSduTestCase ();
-    virtual ~LteRlcUmTransmitterOneSduTestCase ();
+public:
+  /**
+   * Constructor
+   *
+   * \param name the test name
+   */
+  LteRlcUmTransmitterOneSduTestCase (std::string name);
+  LteRlcUmTransmitterOneSduTestCase ();
+  virtual ~LteRlcUmTransmitterOneSduTestCase ();
 
-  private:
-    virtual void DoRun (void);
-
+private:
+  virtual void DoRun (void);
 };
 
 /**
@@ -121,19 +119,18 @@ class LteRlcUmTransmitterOneSduTestCase : public LteRlcUmTransmitterTestCase
  */
 class LteRlcUmTransmitterSegmentationTestCase : public LteRlcUmTransmitterTestCase
 {
-  public:
-    /**
-     * Constructor
-     *
-     * \param name the reference name
-     */
-    LteRlcUmTransmitterSegmentationTestCase (std::string name);
-    LteRlcUmTransmitterSegmentationTestCase ();
-    virtual ~LteRlcUmTransmitterSegmentationTestCase ();
+public:
+  /**
+   * Constructor
+   *
+   * \param name the reference name
+   */
+  LteRlcUmTransmitterSegmentationTestCase (std::string name);
+  LteRlcUmTransmitterSegmentationTestCase ();
+  virtual ~LteRlcUmTransmitterSegmentationTestCase ();
 
-  private:
-    virtual void DoRun (void);
-
+private:
+  virtual void DoRun (void);
 };
 
 /**
@@ -144,19 +141,18 @@ class LteRlcUmTransmitterSegmentationTestCase : public LteRlcUmTransmitterTestCa
  */
 class LteRlcUmTransmitterConcatenationTestCase : public LteRlcUmTransmitterTestCase
 {
-  public:
-    /**
-     * Constructor
-     *
-     * \param name the reference name
-     */
-    LteRlcUmTransmitterConcatenationTestCase (std::string name);
-    LteRlcUmTransmitterConcatenationTestCase ();
-    virtual ~LteRlcUmTransmitterConcatenationTestCase ();
+public:
+  /**
+   * Constructor
+   *
+   * \param name the reference name
+   */
+  LteRlcUmTransmitterConcatenationTestCase (std::string name);
+  LteRlcUmTransmitterConcatenationTestCase ();
+  virtual ~LteRlcUmTransmitterConcatenationTestCase ();
 
-  private:
-    virtual void DoRun (void);
-
+private:
+  virtual void DoRun (void);
 };
 
 /**
@@ -167,19 +163,18 @@ class LteRlcUmTransmitterConcatenationTestCase : public LteRlcUmTransmitterTestC
  */
 class LteRlcUmTransmitterReportBufferStatusTestCase : public LteRlcUmTransmitterTestCase
 {
-  public:
-    /**
-     * Constructor
-     *
-     * \param name the reference name
-     */
-    LteRlcUmTransmitterReportBufferStatusTestCase (std::string name);
-    LteRlcUmTransmitterReportBufferStatusTestCase ();
-    virtual ~LteRlcUmTransmitterReportBufferStatusTestCase ();
+public:
+  /**
+   * Constructor
+   *
+   * \param name the reference name
+   */
+  LteRlcUmTransmitterReportBufferStatusTestCase (std::string name);
+  LteRlcUmTransmitterReportBufferStatusTestCase ();
+  virtual ~LteRlcUmTransmitterReportBufferStatusTestCase ();
 
-  private:
-    virtual void DoRun (void);
-
+private:
+  virtual void DoRun (void);
 };
 
 #endif /* LTE_TEST_RLC_UM_TRANSMITTER_H */

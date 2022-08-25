@@ -21,13 +21,11 @@
 
 #include <string>
 
-namespace ns3 {
-
-std::string TapBufferToString (uint8_t *buffer, uint32_t len);
-bool TapStringToBuffer (std::string s, uint8_t *buffer, uint32_t *len);
-
+namespace ns3
+{
+std::string TapBufferToString (uint8_t* buffer, uint32_t len);
+bool TapStringToBuffer (std::string s, uint8_t* buffer, uint32_t* len);
 
 } // namespace ns3
 
 #endif /* TAP_ENCODE_DECODE_H */
-

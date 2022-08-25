@@ -21,13 +21,13 @@
 #ifndef ETHERNET_TRAILER_H
 #define ETHERNET_TRAILER_H
 
-#include "ns3/trailer.h"
 #include "ns3/packet.h"
+#include "ns3/trailer.h"
+
 #include <string>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \ingroup network
  *
@@ -96,10 +96,11 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator end) const;
   virtual uint32_t Deserialize (Buffer::Iterator end);
+
 private:
   /**
    * Enabled FCS calculations. If false, m_fcs is set to 0 and CheckFcs
@@ -107,7 +108,6 @@ private:
    */
   bool m_calcFcs;
   uint32_t m_fcs; //!< Value of the fcs contained in the trailer
-
 };
 
 } // namespace ns3

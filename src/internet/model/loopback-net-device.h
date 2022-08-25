@@ -20,13 +20,14 @@
 #ifndef LOOPBACK_NET_DEVICE_H
 #define LOOPBACK_NET_DEVICE_H
 
-#include "ns3/net-device.h"
 #include "ns3/mac48-address.h"
+#include "ns3/net-device.h"
+
 #include <stdint.h>
 #include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 
 /**
@@ -66,7 +67,8 @@ public:
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -79,6 +81,7 @@ public:
 
 protected:
   virtual void DoDispose (void);
+
 private:
   /**
    * Receive a packet from tge Loopback NetDevice.

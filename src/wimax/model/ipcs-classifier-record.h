@@ -22,12 +22,13 @@
 #ifndef IPCS_CLASSIFIER_RECORD_H
 #define IPCS_CLASSIFIER_RECORD_H
 
-#include <stdint.h>
 #include "ns3/ipv4-address.h"
 #include "wimax-tlv.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  * \brief IpcsClassifierRecord class
@@ -51,11 +52,9 @@ public:
    * \param priority the priority of this classifier
    *
    */
-  IpcsClassifierRecord (Ipv4Address srcAddress, Ipv4Mask srcMask,
-                        Ipv4Address dstAddress, Ipv4Mask dstMask,
-                        uint16_t srcPortLow, uint16_t srcPortHigh,
-                        uint16_t dstPortLow, uint16_t dstPortHigh,
-                        uint8_t protocol,
+  IpcsClassifierRecord (Ipv4Address srcAddress, Ipv4Mask srcMask, Ipv4Address dstAddress,
+                        Ipv4Mask dstMask, uint16_t srcPortLow, uint16_t srcPortHigh,
+                        uint16_t dstPortLow, uint16_t dstPortHigh, uint8_t protocol,
                         uint8_t priority);
   /**
    * \brief Decodes a TLV and creates a classifier
@@ -74,23 +73,23 @@ public:
    */
   void AddSrcAddr (Ipv4Address srcAddress, Ipv4Mask srcMask);
   /**
-    * \brief add a new destination ip address to the classifier
-    * \param dstAddress the destination ip address
-    * \param dstMask the mask to apply on the destination ip address
-    */
+   * \brief add a new destination ip address to the classifier
+   * \param dstAddress the destination ip address
+   * \param dstMask the mask to apply on the destination ip address
+   */
   void AddDstAddr (Ipv4Address dstAddress, Ipv4Mask dstMask);
   /**
    * \brief add a range of source port to the classifier
    * \param srcPortLow the lower boundary of the source port range
    * \param srcPortHigh the higher boundary of the source port range
    */
-  void AddSrcPortRange ( uint16_t srcPortLow, uint16_t srcPortHigh);
+  void AddSrcPortRange (uint16_t srcPortLow, uint16_t srcPortHigh);
   /**
    * \brief add a range of destination port to the classifier
    * \param dstPortLow the lower boundary of the destination port range
    * \param dstPortHigh the higher boundary of the destination port range
    */
-  void AddDstPortRange ( uint16_t dstPortLow, uint16_t dstPortHigh);
+  void AddDstPortRange (uint16_t dstPortLow, uint16_t dstPortHigh);
   /**
    * \brief add a protocol to the classifier
    * \param proto the L4 protocol to add
@@ -115,9 +114,8 @@ public:
    * \param proto The L4 protocol of the packet
    * \return true if there is a match
    */
-  bool CheckMatch (Ipv4Address srcAddress, Ipv4Address dstAddress,
-                   uint16_t srcPort, uint16_t dstPort,
-                   uint8_t proto) const;
+  bool CheckMatch (Ipv4Address srcAddress, Ipv4Address dstAddress, uint16_t srcPort,
+                   uint16_t dstPort, uint8_t proto) const;
   /**
    * \return the cid associated with this classifier
    */
@@ -135,7 +133,6 @@ public:
    * \param cid the connection identifier
    */
   void SetCid (uint16_t cid);
-
 
 private:
   /**

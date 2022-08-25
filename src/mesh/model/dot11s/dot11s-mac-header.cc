@@ -18,13 +18,16 @@
  * Author: Kirill Andreev <andreev@iitp.ru>
  */
 
-#include "ns3/assert.h"
-#include "ns3/address-utils.h"
 #include "dot11s-mac-header.h"
+
+#include "ns3/address-utils.h"
+#include "ns3/assert.h"
 #include "ns3/packet.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /***********************************************************
  *  Here Mesh Mac Header functionality is defined.
  ***********************************************************/
@@ -32,14 +35,18 @@ TypeId
 MeshHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dot11s::MeshHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<MeshHeader> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<MeshHeader> ();
   return tid;
 }
-MeshHeader::MeshHeader () :
-  m_meshFlags (0), m_meshTtl (0), m_meshSeqno (0), m_addr4 (Mac48Address ()), m_addr5 (Mac48Address ()),
-  m_addr6 (Mac48Address ())
+MeshHeader::MeshHeader ()
+    : m_meshFlags (0)
+    , m_meshTtl (0)
+    , m_meshSeqno (0)
+    , m_addr4 (Mac48Address ())
+    , m_addr5 (Mac48Address ())
+    , m_addr6 (Mac48Address ())
 {
 }
 MeshHeader::~MeshHeader ()
@@ -124,7 +131,7 @@ MeshHeader::Serialize (Buffer::Iterator start) const
   i.WriteU8 (m_meshTtl);
   i.WriteHtolsbU32 (m_meshSeqno);
   uint8_t addresses_to_add = GetAddressExt ();
-  //Writing Address extensions:
+  // Writing Address extensions:
   if ((addresses_to_add == 1) || (addresses_to_add == 3))
     {
       WriteTo (i, m_addr4);
@@ -162,18 +169,18 @@ MeshHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 void
-MeshHeader::Print (std::ostream &os) const
+MeshHeader::Print (std::ostream& os) const
 {
-  os << "flags=" << (uint16_t) m_meshFlags << ", ttl=" << (uint16_t) m_meshTtl
-     << ", seqno=" << m_meshSeqno << ", addr4=" << m_addr4
-     << ", addr5=" << m_addr5 << ", addr6=" << m_addr6;
+  os << "flags=" << (uint16_t)m_meshFlags << ", ttl=" << (uint16_t)m_meshTtl
+     << ", seqno=" << m_meshSeqno << ", addr4=" << m_addr4 << ", addr5=" << m_addr5
+     << ", addr6=" << m_addr6;
 }
 bool
-operator== (const MeshHeader & a, const MeshHeader & b)
+operator== (const MeshHeader& a, const MeshHeader& b)
 {
   return ((a.m_meshFlags == b.m_meshFlags) && (a.m_meshTtl == b.m_meshTtl)
-          && (a.m_meshSeqno == b.m_meshSeqno) && (a.m_addr4 == b.m_addr4) && (a.m_addr5 == b.m_addr5)
-          && (a.m_addr6 == b.m_addr6));
+          && (a.m_meshSeqno == b.m_meshSeqno) && (a.m_addr4 == b.m_addr4)
+          && (a.m_addr5 == b.m_addr5) && (a.m_addr6 == b.m_addr6));
 }
 } // namespace dot11s
 } // namespace ns3

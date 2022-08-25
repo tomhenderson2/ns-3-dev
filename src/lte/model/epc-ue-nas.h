@@ -21,22 +21,20 @@
 #ifndef EPC_UE_NAS_H
 #define EPC_UE_NAS_H
 
-
-#include <ns3/object.h>
-#include <ns3/lte-as-sap.h>
 #include <ns3/epc-tft-classifier.h>
+#include <ns3/lte-as-sap.h>
+#include <ns3/object.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 class EpcHelper;
 
 class EpcUeNas : public Object
 {
   /// allow MemberLteAsSapUser<EpcUeNas> class friend access
   friend class MemberLteAsSapUser<EpcUeNas>;
-public:
 
+public:
   /**
    * Constructor
    */
@@ -54,7 +52,6 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-
 
   /**
    *
@@ -100,7 +97,7 @@ public:
    *
    * \param cb the callback
    */
-  void SetForwardUpCallback (Callback <void, Ptr<Packet> > cb);
+  void SetForwardUpCallback (Callback<void, Ptr<Packet>> cb);
 
   /**
    * \brief Causes NAS to tell AS to find a suitable cell and camp to it.
@@ -134,7 +131,6 @@ public:
    */
   void Disconnect ();
 
-
   /**
    * Activate an EPS bearer
    *
@@ -152,7 +148,6 @@ public:
    * \return true if successful, false if an error occurred
    */
   bool Send (Ptr<Packet> p, uint16_t protocolNumber);
-
 
   /**
    * Definition of NAS states as per "LTE - From theory to practice",
@@ -180,11 +175,9 @@ public:
    * \param [in] oldState The old State.
    * \param [in] newState the new State.
    */
-  typedef void (* StateTracedCallback)
-    (const State oldState, const State newState);
+  typedef void (*StateTracedCallback) (const State oldState, const State newState);
 
 private:
-
   // LTE AS SAP methods
   /// Notify successful connection
   void DoNotifyConnectionSuccessful ();
@@ -238,7 +231,7 @@ private:
   uint8_t m_bidCounter; ///< bid counter
   EpcTftClassifier m_tftClassifier; ///< tft classifier
 
-  Callback <void, Ptr<Packet> > m_forwardUpCallback; ///< upward callback
+  Callback<void, Ptr<Packet>> m_forwardUpCallback; ///< upward callback
 
   /// BearerToBeActivated structure
   struct BearerToBeActivated
@@ -255,9 +248,7 @@ private:
    *
    */
   std::list<BearerToBeActivated> m_bearersToBeActivatedListForReconnection;
-
 };
-
 
 } // namespace ns3
 

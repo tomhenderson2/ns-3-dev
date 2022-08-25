@@ -18,14 +18,13 @@
  */
 #include "tcp-tx-item.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 void
-TcpTxItem::Print (std::ostream &os, Time::Unit unit /* = Time::S */) const
+TcpTxItem::Print (std::ostream& os, Time::Unit unit /* = Time::S */) const
 {
   bool comma = false;
-  os << "[" << m_startSeq << ";" << m_startSeq + GetSeqSize () << "|"
-     << GetSeqSize () << "]";
+  os << "[" << m_startSeq << ";" << m_startSeq + GetSeqSize () << "|" << GetSeqSize () << "]";
 
   if (m_lost)
     {
@@ -88,17 +87,16 @@ TcpTxItem::GetPacket (void) const
   return m_packet;
 }
 
-const Time &
+const Time&
 TcpTxItem::GetLastSent (void) const
 {
   return m_lastSent;
 }
 
-TcpTxItem::RateInformation &
+TcpTxItem::RateInformation&
 TcpTxItem::GetRateInformation (void)
 {
   return m_rateInfo;
 }
-
 
 } // namespace ns3

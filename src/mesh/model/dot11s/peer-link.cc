@@ -20,92 +20,73 @@
  *          Pavel Boyko <boyko@iitp.ru>
  */
 
-#include "peer-management-protocol-mac.h"
 #include "ns3/peer-link.h"
+
 #include "ns3/log.h"
 #include "ns3/simulator.h"
 #include "ns3/traced-value.h"
+#include "peer-management-protocol-mac.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Dot11sPeerManagementProtocol");
 
-namespace dot11s {
-
-NS_OBJECT_ENSURE_REGISTERED ( PeerLink);
+namespace dot11s
+{
+NS_OBJECT_ENSURE_REGISTERED (PeerLink);
 
 TypeId
 PeerLink::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::dot11s::PeerLink")
-    .SetParent<Object> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<PeerLink> ()
-    .AddAttribute ( "RetryTimeout",
-                    "Retry timeout",
-                    TimeValue (TimeValue (MicroSeconds (40 * 1024))),
-                    MakeTimeAccessor (
-                      &PeerLink::m_dot11MeshRetryTimeout),
-                    MakeTimeChecker ()
-                    )
-    .AddAttribute ( "HoldingTimeout",
-                    "Holding timeout",
-                    TimeValue (TimeValue (MicroSeconds (40 * 1024))),
-                    MakeTimeAccessor (
-                      &PeerLink::m_dot11MeshHoldingTimeout),
-                    MakeTimeChecker ()
-                    )
-    .AddAttribute ( "ConfirmTimeout",
-                    "Confirm timeout",
-                    TimeValue (TimeValue (MicroSeconds (40 * 1024))),
-                    MakeTimeAccessor (
-                      &PeerLink::m_dot11MeshConfirmTimeout),
-                    MakeTimeChecker ()
-                    )
-    .AddAttribute ( "MaxRetries",
-                    "Maximum number of retries",
-                    UintegerValue (4),
-                    MakeUintegerAccessor (
-                      &PeerLink::m_dot11MeshMaxRetries),
-                    MakeUintegerChecker<uint16_t> ()
-                    )
-    .AddAttribute ( "MaxBeaconLoss",
-                    "Maximum number of lost beacons before link will be closed",
-                    UintegerValue (2),
-                    MakeUintegerAccessor (
-                      &PeerLink::m_maxBeaconLoss),
-                    MakeUintegerChecker<uint16_t> (1)
-                    )
-    .AddAttribute ( "MaxPacketFailure",
-                    "Maximum number of failed packets before link will be closed",
-                    UintegerValue (2),
-                    MakeUintegerAccessor (
-                      &PeerLink::m_maxPacketFail),
-                    MakeUintegerChecker<uint16_t> (1)
-                    )
-  ;
+  static TypeId tid
+      = TypeId ("ns3::dot11s::PeerLink")
+            .SetParent<Object> ()
+            .SetGroupName ("Mesh")
+            .AddConstructor<PeerLink> ()
+            .AddAttribute (
+                "RetryTimeout", "Retry timeout", TimeValue (TimeValue (MicroSeconds (40 * 1024))),
+                MakeTimeAccessor (&PeerLink::m_dot11MeshRetryTimeout), MakeTimeChecker ())
+            .AddAttribute ("HoldingTimeout", "Holding timeout",
+                           TimeValue (TimeValue (MicroSeconds (40 * 1024))),
+                           MakeTimeAccessor (&PeerLink::m_dot11MeshHoldingTimeout),
+                           MakeTimeChecker ())
+            .AddAttribute ("ConfirmTimeout", "Confirm timeout",
+                           TimeValue (TimeValue (MicroSeconds (40 * 1024))),
+                           MakeTimeAccessor (&PeerLink::m_dot11MeshConfirmTimeout),
+                           MakeTimeChecker ())
+            .AddAttribute ("MaxRetries", "Maximum number of retries", UintegerValue (4),
+                           MakeUintegerAccessor (&PeerLink::m_dot11MeshMaxRetries),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("MaxBeaconLoss",
+                           "Maximum number of lost beacons before link will be closed",
+                           UintegerValue (2), MakeUintegerAccessor (&PeerLink::m_maxBeaconLoss),
+                           MakeUintegerChecker<uint16_t> (1))
+            .AddAttribute ("MaxPacketFailure",
+                           "Maximum number of failed packets before link will be closed",
+                           UintegerValue (2), MakeUintegerAccessor (&PeerLink::m_maxPacketFail),
+                           MakeUintegerChecker<uint16_t> (1));
   return tid;
 }
 
-const char* const
-PeerLink::PeerStateNames[6] = { "IDLE", "OPN_SNT", "CNF_RCVD", "OPN_RCVD", "ESTAB", "HOLDING" };
+const char* const PeerLink::PeerStateNames[6]
+    = { "IDLE", "OPN_SNT", "CNF_RCVD", "OPN_RCVD", "ESTAB", "HOLDING" };
 
 //-----------------------------------------------------------------------------
 // PeerLink public interface
 //-----------------------------------------------------------------------------
-PeerLink::PeerLink () :
-  m_peerAddress (Mac48Address::GetBroadcast ()),
-  m_peerMeshPointAddress (Mac48Address::GetBroadcast ()),
-  m_localLinkId (0),
-  m_peerLinkId (0),
-  m_assocId (0),
-  m_peerAssocId (0),
-  m_lastBeacon (Seconds (0)),
-  m_beaconInterval (Seconds (0)),
-  m_packetFail (0),
-  m_state (IDLE),
-  m_retryCounter (0),
-  m_maxPacketFail (3)
+PeerLink::PeerLink ()
+    : m_peerAddress (Mac48Address::GetBroadcast ())
+    , m_peerMeshPointAddress (Mac48Address::GetBroadcast ())
+    , m_localLinkId (0)
+    , m_peerLinkId (0)
+    , m_assocId (0)
+    , m_peerAssocId (0)
+    , m_lastBeacon (Seconds (0))
+    , m_beaconInterval (Seconds (0))
+    , m_packetFail (0)
+    , m_state (IDLE)
+    , m_retryCounter (0)
+    , m_maxPacketFail (3)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -275,7 +256,8 @@ PeerLink::OpenAccept (uint16_t localLinkId, IeConfiguration conf, Mac48Address p
   StateMachine (OPN_ACPT);
 }
 void
-PeerLink::OpenReject (uint16_t localLinkId, IeConfiguration conf, Mac48Address peerMp, PmpReasonCode reason)
+PeerLink::OpenReject (uint16_t localLinkId, IeConfiguration conf, Mac48Address peerMp,
+                      PmpReasonCode reason)
 {
   NS_LOG_FUNCTION (this << localLinkId << peerMp << reason);
   if (m_peerLinkId == 0)
@@ -294,8 +276,8 @@ PeerLink::OpenReject (uint16_t localLinkId, IeConfiguration conf, Mac48Address p
   StateMachine (OPN_RJCT, reason);
 }
 void
-PeerLink::ConfirmAccept (uint16_t localLinkId, uint16_t peerLinkId, uint16_t peerAid, IeConfiguration conf,
-                         Mac48Address peerMp)
+PeerLink::ConfirmAccept (uint16_t localLinkId, uint16_t peerLinkId, uint16_t peerAid,
+                         IeConfiguration conf, Mac48Address peerMp)
 {
   NS_LOG_FUNCTION (this << localLinkId << peerLinkId << peerAid << peerMp);
   if (m_localLinkId != peerLinkId)
@@ -401,8 +383,8 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
           SetRetryTimer ();
           break;
         default:
-          //11B.5.3.4 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
+          // 11B.5.3.4 of 802.11s Draft D3.0
+          // All other events shall be ignored in this state
           break;
         }
       break;
@@ -416,18 +398,21 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
           break;
         case CNF_ACPT:
           m_state = CNF_RCVD;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, CNF_RCVD);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT,
+                                CNF_RCVD);
           ClearRetryTimer ();
           SetConfirmTimer ();
           break;
         case OPN_ACPT:
           m_state = OPN_RCVD;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, OPN_RCVD);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT,
+                                OPN_RCVD);
           SendPeerLinkConfirm ();
           break;
         case CLS_ACPT:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT,
+                                HOLDING);
           ClearRetryTimer ();
           SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
           SetHoldingTimer ();
@@ -435,28 +420,31 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
         case OPN_RJCT:
         case CNF_RJCT:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT,
+                                HOLDING);
           ClearRetryTimer ();
           SendPeerLinkClose (reasoncode);
           SetHoldingTimer ();
           break;
         case TOR2:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT,
+                                HOLDING);
           ClearRetryTimer ();
           SendPeerLinkClose (REASON11S_MESH_MAX_RETRIES);
           SetHoldingTimer ();
           break;
         case CNCL:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_SNT,
+                                HOLDING);
           ClearRetryTimer ();
           SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
           SetHoldingTimer ();
           break;
         default:
-          //11B.5.3.5 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
+          // 11B.5.3.5 of 802.11s Draft D3.0
+          // All other events shall be ignored in this state
           break;
         }
       break;
@@ -467,14 +455,16 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
           break;
         case OPN_ACPT:
           m_state = ESTAB;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, ESTAB);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD,
+                                ESTAB);
           ClearConfirmTimer ();
           SendPeerLinkConfirm ();
           NS_ASSERT (m_peerMeshPointAddress != Mac48Address::GetBroadcast ());
           break;
         case CLS_ACPT:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD,
+                                HOLDING);
           ClearConfirmTimer ();
           SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
           SetHoldingTimer ();
@@ -482,27 +472,30 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
         case CNF_RJCT:
         case OPN_RJCT:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD,
+                                HOLDING);
           ClearConfirmTimer ();
           SendPeerLinkClose (reasoncode);
           SetHoldingTimer ();
           break;
         case CNCL:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD,
+                                HOLDING);
           ClearConfirmTimer ();
           SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
           SetHoldingTimer ();
           break;
         case TOC:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, CNF_RCVD,
+                                HOLDING);
           SendPeerLinkClose (REASON11S_MESH_CONFIRM_TIMEOUT);
           SetHoldingTimer ();
           break;
         default:
-          //11B.5.3.6 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
+          // 11B.5.3.6 of 802.11s Draft D3.0
+          // All other events shall be ignored in this state
           break;
         }
       break;
@@ -516,13 +509,15 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
           break;
         case CNF_ACPT:
           m_state = ESTAB;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, ESTAB);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD,
+                                ESTAB);
           ClearRetryTimer ();
           NS_ASSERT (m_peerMeshPointAddress != Mac48Address::GetBroadcast ());
           break;
         case CLS_ACPT:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD,
+                                HOLDING);
           ClearRetryTimer ();
           SendPeerLinkClose (REASON11S_MESH_CLOSE_RCVD);
           SetHoldingTimer ();
@@ -530,28 +525,31 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
         case OPN_RJCT:
         case CNF_RJCT:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD,
+                                HOLDING);
           ClearRetryTimer ();
           SendPeerLinkClose (reasoncode);
           SetHoldingTimer ();
           break;
         case TOR2:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD,
+                                HOLDING);
           ClearRetryTimer ();
           SendPeerLinkClose (REASON11S_MESH_MAX_RETRIES);
           SetHoldingTimer ();
           break;
         case CNCL:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, OPN_RCVD,
+                                HOLDING);
           ClearRetryTimer ();
           SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
           SetHoldingTimer ();
           break;
         default:
-          //11B.5.3.7 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
+          // 11B.5.3.7 of 802.11s Draft D3.0
+          // All other events shall be ignored in this state
           break;
         }
       break;
@@ -582,8 +580,8 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
           SetHoldingTimer ();
           break;
         default:
-          //11B.5.3.8 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
+          // 11B.5.3.8 of 802.11s Draft D3.0
+          // All other events shall be ignored in this state
           break;
         }
       break;
@@ -600,19 +598,21 @@ PeerLink::StateMachine (PeerEvent event, PmpReasonCode reasoncode)
         case OPN_ACPT:
         case CNF_ACPT:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING,
+                                HOLDING);
           // reason not spec in D2.0
           SendPeerLinkClose (REASON11S_PEERING_CANCELLED);
           break;
         case OPN_RJCT:
         case CNF_RJCT:
           m_state = HOLDING;
-          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING, HOLDING);
+          m_linkStatusCallback (m_interface, m_peerAddress, m_peerMeshPointAddress, HOLDING,
+                                HOLDING);
           SendPeerLinkClose (reasoncode);
           break;
         default:
-          //11B.5.3.9 of 802.11s Draft D3.0
-          //All other events shall be ignored in this state
+          // 11B.5.3.9 of 802.11s Draft D3.0
+          // All other events shall be ignored in this state
           break;
         }
       break;
@@ -638,8 +638,8 @@ PeerLink::SendPeerLinkClose (PmpReasonCode reasoncode)
 {
   IePeerManagement peerElement;
   peerElement.SetPeerClose (m_localLinkId, m_peerLinkId, reasoncode);
-  m_macPlugin->SendPeerLinkManagementFrame (m_peerAddress, m_peerMeshPointAddress, m_assocId, peerElement,
-                                            m_configuration);
+  m_macPlugin->SendPeerLinkManagementFrame (m_peerAddress, m_peerMeshPointAddress, m_assocId,
+                                            peerElement, m_configuration);
 }
 void
 PeerLink::SendPeerLinkOpen ()
@@ -647,16 +647,16 @@ PeerLink::SendPeerLinkOpen ()
   IePeerManagement peerElement;
   peerElement.SetPeerOpen (m_localLinkId);
   NS_ASSERT (m_macPlugin);
-  m_macPlugin->SendPeerLinkManagementFrame (m_peerAddress, m_peerMeshPointAddress, m_assocId, peerElement,
-                                            m_configuration);
+  m_macPlugin->SendPeerLinkManagementFrame (m_peerAddress, m_peerMeshPointAddress, m_assocId,
+                                            peerElement, m_configuration);
 }
 void
 PeerLink::SendPeerLinkConfirm ()
 {
   IePeerManagement peerElement;
   peerElement.SetPeerConfirm (m_localLinkId, m_peerLinkId);
-  m_macPlugin->SendPeerLinkManagementFrame (m_peerAddress, m_peerMeshPointAddress, m_assocId, peerElement,
-                                            m_configuration);
+  m_macPlugin->SendPeerLinkManagementFrame (m_peerAddress, m_peerMeshPointAddress, m_assocId,
+                                            peerElement, m_configuration);
 }
 void
 PeerLink::SetHoldingTimer ()
@@ -703,23 +703,22 @@ PeerLink::ConfirmTimeout ()
   StateMachine (TOC);
 }
 void
-PeerLink::Report (std::ostream & os) const
+PeerLink::Report (std::ostream& os) const
 {
   if (m_state != ESTAB)
     {
       return;
     }
-  os << "<PeerLink" << std::endl <<
-  "localAddress=\"" << m_macPlugin->GetAddress () << "\"" << std::endl <<
-  "peerInterfaceAddress=\"" << m_peerAddress << "\"" << std::endl <<
-  "peerMeshPointAddress=\"" << m_peerMeshPointAddress << "\"" << std::endl <<
-  "metric=\"" << m_macPlugin->GetLinkMetric (m_peerAddress) << "\"" << std::endl <<
-  "lastBeacon=\"" << m_lastBeacon.GetSeconds () << "\"" << std::endl <<
-  "localLinkId=\"" << m_localLinkId << "\"" << std::endl <<
-  "peerLinkId=\"" << m_peerLinkId << "\"" << std::endl <<
-  "assocId=\"" << m_assocId << "\"" << std::endl <<
-  "/>" << std::endl;
+  os << "<PeerLink" << std::endl
+     << "localAddress=\"" << m_macPlugin->GetAddress () << "\"" << std::endl
+     << "peerInterfaceAddress=\"" << m_peerAddress << "\"" << std::endl
+     << "peerMeshPointAddress=\"" << m_peerMeshPointAddress << "\"" << std::endl
+     << "metric=\"" << m_macPlugin->GetLinkMetric (m_peerAddress) << "\"" << std::endl
+     << "lastBeacon=\"" << m_lastBeacon.GetSeconds () << "\"" << std::endl
+     << "localLinkId=\"" << m_localLinkId << "\"" << std::endl
+     << "peerLinkId=\"" << m_peerLinkId << "\"" << std::endl
+     << "assocId=\"" << m_assocId << "\"" << std::endl
+     << "/>" << std::endl;
 }
 } // namespace dot11s
 } // namespace ns3
-

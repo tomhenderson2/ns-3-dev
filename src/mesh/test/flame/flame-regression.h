@@ -18,11 +18,11 @@
  * Authors: Kirill Andreev <andreev@iitp.ru>
  */
 
-#include "ns3/test.h"
-#include "ns3/nstime.h"
-#include "ns3/node-container.h"
 #include "ns3/ipv4-interface-container.h"
+#include "ns3/node-container.h"
+#include "ns3/nstime.h"
 #include "ns3/pcap-file.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -66,7 +66,7 @@ class FlameRegressionTest : public TestCase
 {
 public:
   FlameRegressionTest ();
-  virtual ~FlameRegressionTest();
+  virtual ~FlameRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function
@@ -74,7 +74,7 @@ public:
 
 private:
   /// \internal It is important to have pointers here
-  NodeContainer * m_nodes;
+  NodeContainer* m_nodes;
   /// Simulation time
   Time m_time;
   /// Needed to install applications
@@ -119,4 +119,3 @@ private:
    */
   void HandleReadClient (Ptr<Socket> socket);
 };
-

@@ -21,17 +21,18 @@
 #ifndef WIFI_PHY_STATE_HELPER_H
 #define WIFI_PHY_STATE_HELPER_H
 
-#include <vector>
-#include "ns3/object.h"
 #include "ns3/callback.h"
-#include "ns3/traced-callback.h"
 #include "ns3/nstime.h"
-#include "wifi-phy-state.h"
+#include "ns3/object.h"
+#include "ns3/traced-callback.h"
 #include "wifi-phy-common.h"
+#include "wifi-phy-state.h"
 #include "wifi-ppdu.h"
 
-namespace ns3 {
+#include <vector>
 
+namespace ns3
+{
 class WifiPhyListener;
 class WifiTxVector;
 class WifiMode;
@@ -49,8 +50,7 @@ struct RxSignalInfo;
  * arg3: TXVECTOR of PSDU
  * arg4: vector of per-MPDU status of reception.
  */
-typedef Callback<void, Ptr<WifiPsdu>, RxSignalInfo,
-                       WifiTxVector, std::vector<bool>> RxOkCallback;
+typedef Callback<void, Ptr<WifiPsdu>, RxSignalInfo, WifiTxVector, std::vector<bool>> RxOkCallback;
 /**
  * Callback if PSDU unsuccessfully received
  *
@@ -91,13 +91,13 @@ public:
    *
    * \param listener the WifiPhyListener to register
    */
-  void RegisterListener (WifiPhyListener *listener);
+  void RegisterListener (WifiPhyListener* listener);
   /**
    * Remove WifiPhyListener from this WifiPhyStateHelper.
    *
    * \param listener the WifiPhyListener to unregister
    */
-  void UnregisterListener (WifiPhyListener *listener);
+  void UnregisterListener (WifiPhyListener* listener);
   /**
    * Return the current state of WifiPhy.
    *
@@ -173,7 +173,8 @@ public:
    * \param txPowerDbm the nominal TX power in dBm
    * \param txVector the TX vector for the transmission
    */
-  void SwitchToTx (Time txDuration, WifiConstPsduMap psdus, double txPowerDbm, const WifiTxVector& txVector);
+  void SwitchToTx (Time txDuration, WifiConstPsduMap psdus, double txPowerDbm,
+                   const WifiTxVector& txVector);
   /**
    * Switch state to RX for the given duration.
    *
@@ -232,9 +233,9 @@ public:
    * \param duration the duration of the CCA state
    * \param channelType the channel type for which the CCA busy state is reported.
    * \param per20MhzDurations vector that indicates for how long each 20 MHz subchannel
-   *        (corresponding to the index of the element in the vector) is busy and where a zero duration
-   *        indicates that the subchannel is idle. The vector is non-empty if the PHY supports 802.11ax
-   *        or later and if the operational channel width is larger than 20 MHz.
+   *        (corresponding to the index of the element in the vector) is busy and where a zero
+   * duration indicates that the subchannel is idle. The vector is non-empty if the PHY supports
+   * 802.11ax or later and if the operational channel width is larger than 20 MHz.
    */
   void SwitchMaybeToCcaBusy (Time duration, WifiChannelListType channelType,
                              const std::vector<Time>& per20MhzDurations);
@@ -263,7 +264,7 @@ public:
    *             the \pname{state}.
    * \param [in] state The state.
    */
-  typedef void (* StateTracedCallback)(Time start, Time duration, WifiPhyState state);
+  typedef void (*StateTracedCallback) (Time start, Time duration, WifiPhyState state);
 
   /**
    * TracedCallback signature for receive end OK event.
@@ -273,7 +274,8 @@ public:
    * \param [in] mode   The transmission mode of the packet.
    * \param [in] preamble The preamble of the packet.
    */
-  typedef void (* RxOkTracedCallback)(Ptr<const Packet> packet, double snr, WifiMode mode, WifiPreamble preamble);
+  typedef void (*RxOkTracedCallback) (Ptr<const Packet> packet, double snr, WifiMode mode,
+                                      WifiPreamble preamble);
 
   /**
    * TracedCallback signature for receive end error event.
@@ -281,7 +283,7 @@ public:
    * \param [in] packet       The received packet.
    * \param [in] snr          The SNR of the received packet in linear scale.
    */
-  typedef void (* RxEndErrorTracedCallback)(Ptr<const Packet> packet, double snr);
+  typedef void (*RxEndErrorTracedCallback) (Ptr<const Packet> packet, double snr);
 
   /**
    * TracedCallback signature for transmit event.
@@ -291,15 +293,14 @@ public:
    * \param [in] preamble The preamble of the packet.
    * \param [in] power  The transmit power level.
    */
-  typedef void (* TxTracedCallback)(Ptr<const Packet> packet, WifiMode mode,
-                                    WifiPreamble preamble, uint8_t power);
-
+  typedef void (*TxTracedCallback) (Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble,
+                                    uint8_t power);
 
 private:
   /**
    * typedef for a list of WifiPhyListeners
    */
-  typedef std::vector<WifiPhyListener *> Listeners;
+  typedef std::vector<WifiPhyListener*> Listeners;
 
   /**
    * Log the idle and CCA busy states.
@@ -333,12 +334,11 @@ private:
    * \param duration the duration of the CCA state
    * \param channelType the channel type for which the CCA busy state is reported.
    * \param per20MhzDurations vector that indicates for how long each 20 MHz subchannel
-   *        (corresponding to the index of the element in the vector) is busy and where a zero duration
-   *        indicates that the subchannel is idle. The vector is non-empty if  the PHY supports 802.11ax
-   *        or later and if the operational channel width is larger than 20 MHz.
+   *        (corresponding to the index of the element in the vector) is busy and where a zero
+   * duration indicates that the subchannel is idle. The vector is non-empty if  the PHY supports
+   * 802.11ax or later and if the operational channel width is larger than 20 MHz.
    */
-  void NotifyCcaBusyStart (Time duration,
-                           WifiChannelListType channelType,
+  void NotifyCcaBusyStart (Time duration, WifiChannelListType channelType,
                            const std::vector<Time>& per20MhzDurations);
   /**
    * Notify all WifiPhyListener that we are switching channel with the given channel
@@ -387,13 +387,15 @@ private:
   Time m_previousStateChangeTime; ///< previous state change time
 
   Listeners m_listeners; ///< listeners
-  TracedCallback<Ptr<const Packet>, double, WifiMode, WifiPreamble> m_rxOkTrace; ///< receive OK trace callback
+  TracedCallback<Ptr<const Packet>, double, WifiMode, WifiPreamble>
+      m_rxOkTrace; ///< receive OK trace callback
   TracedCallback<Ptr<const Packet>, double> m_rxErrorTrace; ///< receive error trace callback
-  TracedCallback<Ptr<const Packet>, WifiMode, WifiPreamble, uint8_t> m_txTrace; ///< transmit trace callback
+  TracedCallback<Ptr<const Packet>, WifiMode, WifiPreamble, uint8_t>
+      m_txTrace; ///< transmit trace callback
   RxOkCallback m_rxOkCallback; ///< receive OK callback
   RxErrorCallback m_rxErrorCallback; ///< receive error callback
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_PHY_STATE_HELPER_H */

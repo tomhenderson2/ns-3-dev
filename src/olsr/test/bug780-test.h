@@ -19,13 +19,14 @@
 #ifndef BUG780_TEST_H
 #define BUG780_TEST_H
 
-#include "ns3/test.h"
-#include "ns3/nstime.h"
 #include "ns3/node-container.h"
+#include "ns3/nstime.h"
+#include "ns3/test.h"
 
-namespace ns3 {
-namespace olsr {
-
+namespace ns3
+{
+namespace olsr
+{
 /**
  * \ingroup olsr-test
  * \ingroup tests
@@ -37,6 +38,7 @@ class Bug780Test : public TestCase
 public:
   Bug780Test ();
   ~Bug780Test ();
+
 private:
   /// Total simulation time
   const Time m_time;
@@ -58,7 +60,7 @@ private:
   uint16_t m_recvCount;
 };
 
-}
-}
+} // namespace olsr
+} // namespace ns3
 
 #endif /* BUG780_TEST_H */

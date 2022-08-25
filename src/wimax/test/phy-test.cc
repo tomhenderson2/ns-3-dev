@@ -19,12 +19,12 @@
  *                              <amine.ismail@udcast.com>
  */
 #include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/simulator.h"
-#include "ns3/node-container.h"
 #include "ns3/net-device-container.h"
-#include "ns3/wimax-helper.h"
+#include "ns3/node-container.h"
+#include "ns3/simulator.h"
 #include "ns3/snr-to-block-error-rate-manager.h"
+#include "ns3/test.h"
+#include "ns3/wimax-helper.h"
 
 using namespace ns3;
 
@@ -57,11 +57,10 @@ private:
    * \returns true if successful
    */
   bool DoRunOnce (double FrameDuration);
-
 };
 
 Ns3WimaxSimpleOFDMTestCase::Ns3WimaxSimpleOFDMTestCase ()
-  : TestCase ("Test the Phy model with different frame durations")
+    : TestCase ("Test the Phy model with different frame durations")
 {
 }
 
@@ -91,8 +90,7 @@ Ns3WimaxSimpleOFDMTestCase::DoRunOnce (double FrameDuration)
   Simulator::Run ();
   for (int i = 0; i < 3; i++)
     {
-      if (ssDevs.Get (i)->GetObject<SubscriberStationNetDevice> ()->IsRegistered ()
-          == false)
+      if (ssDevs.Get (i)->GetObject<SubscriberStationNetDevice> ()->IsRegistered () == false)
         {
           NS_LOG_DEBUG ("SS[" << i << "] not registered");
           return true; // Test fail because SS[i] is not registered
@@ -100,15 +98,12 @@ Ns3WimaxSimpleOFDMTestCase::DoRunOnce (double FrameDuration)
     }
   Simulator::Destroy ();
   return (false); // Test was ok, all the SSs are registered
-
 }
 
 void
 Ns3WimaxSimpleOFDMTestCase::DoRun (void)
 {
-
-  double
-    frameDuratioTab[7] = { 0.0025, 0.004, 0.005, 0.008, 0.01, 0.0125, 0.02 };
+  double frameDuratioTab[7] = { 0.0025, 0.004, 0.005, 0.008, 0.01, 0.0125, 0.02 };
   for (int i = 0; i < 7; i++)
     {
       NS_LOG_DEBUG ("Frame Duration = " << frameDuratioTab[i]);
@@ -139,11 +134,10 @@ private:
    * \returns true if successful
    */
   bool DoRunOnce (uint8_t modulationType);
-
 };
 
 Ns3WimaxSNRtoBLERTestCase::Ns3WimaxSNRtoBLERTestCase ()
-  : TestCase ("Test the SNR to block error rate module")
+    : TestCase ("Test the SNR to block error rate module")
 {
 }
 
@@ -151,17 +145,16 @@ Ns3WimaxSNRtoBLERTestCase::~Ns3WimaxSNRtoBLERTestCase ()
 {
 }
 
-bool Ns3WimaxSNRtoBLERTestCase::DoRunOnce (uint8_t modulationType)
+bool
+Ns3WimaxSNRtoBLERTestCase::DoRunOnce (uint8_t modulationType)
 {
-
   SNRToBlockErrorRateManager l_SNRToBlockErrorRateManager;
   l_SNRToBlockErrorRateManager.LoadTraces ();
-  SNRToBlockErrorRateRecord * BLERRec;
+  SNRToBlockErrorRateRecord* BLERRec;
 
   for (double i = -5; i < 40; i += 0.1)
     {
-      BLERRec = l_SNRToBlockErrorRateManager.GetSNRToBlockErrorRateRecord (i,
-                                                                           modulationType);
+      BLERRec = l_SNRToBlockErrorRateManager.GetSNRToBlockErrorRateRecord (i, modulationType);
       delete BLERRec;
     }
   return false;
@@ -188,11 +181,10 @@ public:
   Ns3WimaxPhyTestSuite ();
 };
 Ns3WimaxPhyTestSuite::Ns3WimaxPhyTestSuite ()
-  : TestSuite ("wimax-phy-layer", UNIT)
+    : TestSuite ("wimax-phy-layer", UNIT)
 {
   AddTestCase (new Ns3WimaxSNRtoBLERTestCase, TestCase::QUICK);
   AddTestCase (new Ns3WimaxSimpleOFDMTestCase, TestCase::QUICK);
-
 }
 
 static Ns3WimaxPhyTestSuite ns3WimaxPhyTestSuite; ///< the test suite

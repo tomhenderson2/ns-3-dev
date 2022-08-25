@@ -20,16 +20,16 @@
  *
  */
 #include "building-list.h"
-#include "ns3/simulator.h"
-#include "ns3/object-vector.h"
+
+#include "building.h"
+#include "ns3/assert.h"
 #include "ns3/config.h"
 #include "ns3/log.h"
-#include "ns3/assert.h"
-#include "building-list.h"
-#include "building.h"
+#include "ns3/object-vector.h"
+#include "ns3/simulator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("BuildingList");
 
 /**
@@ -89,7 +89,7 @@ private:
    * Get the Singleton instance of BuildingListPriv (or create one)
    * \return the BuildingListPriv instance
    */
-  static Ptr<BuildingListPriv> *DoGet (void);
+  static Ptr<BuildingListPriv>* DoGet (void);
   /**
    * Dispose the Singleton instance of BuildingListPriv.
    *
@@ -97,7 +97,7 @@ private:
    *
    */
   static void Delete (void);
-  std::vector<Ptr<Building> > m_buildings; //!< Container of Building
+  std::vector<Ptr<Building>> m_buildings; //!< Container of Building
 };
 
 NS_OBJECT_ENSURE_REGISTERED (BuildingListPriv);
@@ -106,13 +106,13 @@ TypeId
 BuildingListPriv::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BuildingListPriv")
-    .SetParent<Object> ()
-    .SetGroupName ("Buildings")
-    .AddAttribute ("BuildingList", "The list of all buildings created during the simulation.",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&BuildingListPriv::m_buildings),
-                   MakeObjectVectorChecker<Building> ())
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Buildings")
+                          .AddAttribute ("BuildingList",
+                                         "The list of all buildings created during the simulation.",
+                                         ObjectVectorValue (),
+                                         MakeObjectVectorAccessor (&BuildingListPriv::m_buildings),
+                                         MakeObjectVectorChecker<Building> ());
   return tid;
 }
 
@@ -121,7 +121,7 @@ BuildingListPriv::Get (void)
 {
   return *DoGet ();
 }
-Ptr<BuildingListPriv> *
+Ptr<BuildingListPriv>*
 BuildingListPriv::DoGet (void)
 {
   static Ptr<BuildingListPriv> ptr = 0;
@@ -141,7 +141,6 @@ BuildingListPriv::Delete (void)
   (*DoGet ()) = 0;
 }
 
-
 BuildingListPriv::BuildingListPriv ()
 {
   NS_LOG_FUNCTION_NOARGS ();
@@ -153,8 +152,7 @@ void
 BuildingListPriv::DoDispose (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  for (std::vector<Ptr<Building> >::iterator i = m_buildings.begin ();
-       i != m_buildings.end (); i++)
+  for (std::vector<Ptr<Building>>::iterator i = m_buildings.begin (); i != m_buildings.end (); i++)
     {
       Ptr<Building> building = *i;
       building->Dispose ();
@@ -164,7 +162,6 @@ BuildingListPriv::DoDispose (void)
   Object::DoDispose ();
 }
 
-
 uint32_t
 BuildingListPriv::Add (Ptr<Building> building)
 {
@@ -172,7 +169,6 @@ BuildingListPriv::Add (Ptr<Building> building)
   m_buildings.push_back (building);
   Simulator::ScheduleWithContext (index, TimeStep (0), &Building::Initialize, building);
   return index;
-
 }
 BuildingList::Iterator
 BuildingListPriv::Begin (void) const
@@ -193,20 +189,21 @@ BuildingListPriv::GetNBuildings (void)
 Ptr<Building>
 BuildingListPriv::GetBuilding (uint32_t n)
 {
-  NS_ASSERT_MSG (n < m_buildings.size (), "Building index " << n <<
-                 " is out of range (only have " << m_buildings.size () << " buildings).");
+  NS_ASSERT_MSG (n < m_buildings.size (), "Building index " << n << " is out of range (only have "
+                                                            << m_buildings.size ()
+                                                            << " buildings).");
   return m_buildings.at (n);
 }
 
-}
+} // namespace ns3
 
 /**
  * The implementation of the public static-based API
  * which calls into the private implementation through
  * the simulation singleton.
  */
-namespace ns3 {
-
+namespace ns3
+{
 uint32_t
 BuildingList::Add (Ptr<Building> building)
 {

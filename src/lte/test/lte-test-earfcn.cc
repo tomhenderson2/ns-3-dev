@@ -18,12 +18,9 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-
-#include "ns3/test.h"
 #include "ns3/log.h"
-
 #include "ns3/lte-spectrum-value-helper.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -59,9 +56,9 @@ private:
 };
 
 LteEarfcnTestCase::LteEarfcnTestCase (const char* str, uint32_t earfcn, double f)
-  :   TestCase (str),
-    m_earfcn (earfcn),
-    m_f (f)
+    : TestCase (str)
+    , m_earfcn (earfcn)
+    , m_f (f)
 {
   NS_LOG_FUNCTION (this << str << earfcn << f);
 }
@@ -103,21 +100,20 @@ private:
 };
 
 LteEarfcnDlTestCase::LteEarfcnDlTestCase (const char* str, uint32_t earfcn, double f)
-  : LteEarfcnTestCase (str, earfcn, f)
+    : LteEarfcnTestCase (str, earfcn, f)
 {
 }
 
 void
 LteEarfcnDlTestCase::DoRun (void)
 {
-//   LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteSpectrumValueHelper", logLevel);
-//   LogComponentEnable ("LteTestEarfcn", logLevel);
+  //   LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteSpectrumValueHelper", logLevel);
+  //   LogComponentEnable ("LteTestEarfcn", logLevel);
 
   double f = LteSpectrumValueHelper::GetDownlinkCarrierFrequency (m_earfcn);
   NS_TEST_ASSERT_MSG_EQ_TOL (f, m_f, 0.0000001, "wrong frequency");
 }
-
 
 /**
  * \ingroup lte-test
@@ -144,7 +140,7 @@ private:
 };
 
 LteEarfcnUlTestCase::LteEarfcnUlTestCase (const char* str, uint32_t earfcn, double f)
-  : LteEarfcnTestCase (str, earfcn, f)
+    : LteEarfcnTestCase (str, earfcn, f)
 {
 }
 
@@ -154,7 +150,6 @@ LteEarfcnUlTestCase::DoRun (void)
   double f = LteSpectrumValueHelper::GetUplinkCarrierFrequency (m_earfcn);
   NS_TEST_ASSERT_MSG_EQ_TOL (f, m_f, 0.0000001, "wrong frequency");
 }
-
 
 /**
  * \ingroup lte-test
@@ -172,7 +167,7 @@ public:
 static LteEarfcnTestSuite g_lteEarfcnTestSuite;
 
 LteEarfcnTestSuite::LteEarfcnTestSuite ()
-  : TestSuite ("lte-earfcn", UNIT)
+    : TestSuite ("lte-earfcn", UNIT)
 {
   NS_LOG_FUNCTION (this);
 

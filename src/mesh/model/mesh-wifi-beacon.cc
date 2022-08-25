@@ -19,11 +19,12 @@
  */
 
 #include "ns3/mesh-wifi-beacon.h"
+
 #include "ns3/nstime.h"
 #include "ns3/wifi-mac-header.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 MeshWifiBeacon::MeshWifiBeacon (Ssid ssid, SupportedRates rates, uint64_t us)
 {
   m_header.SetSsid (ssid);
@@ -46,7 +47,7 @@ MeshWifiBeacon::GetBeaconInterval () const
 Ptr<Packet>
 MeshWifiBeacon::CreatePacket ()
 {
-  Ptr<Packet> packet = Create <Packet> ();
+  Ptr<Packet> packet = Create<Packet> ();
   packet->AddHeader (m_elements);
   packet->AddHeader (BeaconHeader ());
   return packet;
@@ -66,4 +67,3 @@ MeshWifiBeacon::CreateHeader (Mac48Address address, Mac48Address mpAddress)
 }
 
 } // namespace ns3
-

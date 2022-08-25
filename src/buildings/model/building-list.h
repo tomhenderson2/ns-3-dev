@@ -23,11 +23,12 @@
 #ifndef BUILDING_LIST_H_
 #define BUILDING_LIST_H_
 
-#include <vector>
 #include "ns3/ptr.h"
 
-namespace ns3 {
+#include <vector>
 
+namespace ns3
+{
 class Building;
 
 /**
@@ -37,7 +38,7 @@ class BuildingList
 {
 public:
   /// Const Iterator
-  typedef std::vector< Ptr<Building> >::const_iterator Iterator;
+  typedef std::vector<Ptr<Building>>::const_iterator Iterator;
 
   /**
    * \param building building to add
@@ -71,5 +72,3 @@ public:
 } // namespace ns3
 
 #endif /* BUILDING_LIST_H_ */
-
-

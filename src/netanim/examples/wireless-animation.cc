@@ -16,37 +16,37 @@
  * Author: Vikas Pushkar (Adapted from third.cc)
  */
 
-#include "ns3/core-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/csma-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/netanim-module.h"
 #include "ns3/basic-energy-source.h"
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/netanim-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/simple-device-energy-model.h"
-#include "ns3/yans-wifi-helper.h"
 #include "ns3/ssid.h"
 #include "ns3/wifi-radio-energy-model.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WirelessAnimationExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   uint32_t nWifi = 20;
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nWifi", "Number of wifi STA devices", nWifi);
 
-  cmd.Parse (argc,argv);
+  cmd.Parse (argc, argv);
   NodeContainer allNodes;
   NodeContainer wifiStaNodes;
   wifiStaNodes.Create (nWifi);
   allNodes.Add (wifiStaNodes);
-  NodeContainer wifiApNode ;
+  NodeContainer wifiApNode;
   wifiApNode.Create (1);
   allNodes.Add (wifiApNode);
 
@@ -58,18 +58,14 @@ main (int argc, char *argv[])
 
   WifiMacHelper mac;
   Ssid ssid = Ssid ("ns-3-ssid");
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid", SsidValue (ssid),
-               "ActiveProbing", BooleanValue (false));
+  mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid), "ActiveProbing", BooleanValue (false));
 
   NetDeviceContainer staDevices;
   staDevices = wifi.Install (phy, mac, wifiStaNodes);
-  mac.SetType ("ns3::ApWifiMac",
-               "Ssid", SsidValue (ssid));
+  mac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
 
   NetDeviceContainer apDevices;
   apDevices = wifi.Install (phy, mac, wifiApNode);
-
 
   NodeContainer p2pNodes;
   p2pNodes.Add (wifiApNode);
@@ -98,23 +94,20 @@ main (int argc, char *argv[])
   // Mobility
 
   MobilityHelper mobility;
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (10.0),
-                                 "MinY", DoubleValue (10.0),
-                                 "DeltaX", DoubleValue (5.0),
-                                 "DeltaY", DoubleValue (2.0),
-                                 "GridWidth", UintegerValue (5),
-                                 "LayoutType", StringValue ("RowFirst"));
-  mobility.SetMobilityModel ("ns3::RandomWalk2dMobilityModel",
-                             "Bounds", RectangleValue (Rectangle (-50, 50, -25, 50)));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (10.0), "MinY",
+                                 DoubleValue (10.0), "DeltaX", DoubleValue (5.0), "DeltaY",
+                                 DoubleValue (2.0), "GridWidth", UintegerValue (5), "LayoutType",
+                                 StringValue ("RowFirst"));
+  mobility.SetMobilityModel ("ns3::RandomWalk2dMobilityModel", "Bounds",
+                             RectangleValue (Rectangle (-50, 50, -25, 50)));
   mobility.Install (wifiStaNodes);
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (wifiApNode);
   AnimationInterface::SetConstantPosition (p2pNodes.Get (1), 10, 30);
   AnimationInterface::SetConstantPosition (csmaNodes.Get (1), 10, 33);
 
-  Ptr<BasicEnergySource> energySource = CreateObject<BasicEnergySource>();
-  Ptr<WifiRadioEnergyModel> energyModel = CreateObject<WifiRadioEnergyModel>();
+  Ptr<BasicEnergySource> energySource = CreateObject<BasicEnergySource> ();
+  Ptr<WifiRadioEnergyModel> energyModel = CreateObject<WifiRadioEnergyModel> ();
 
   energySource->SetInitialEnergy (300);
   energyModel->SetEnergySource (energySource);
@@ -178,9 +171,10 @@ main (int argc, char *argv[])
     }
 
   anim.EnablePacketMetadata (); // Optional
-  anim.EnableIpv4RouteTracking ("routingtable-wireless.xml", Seconds (0), Seconds (5), Seconds (0.25)); //Optional
-  anim.EnableWifiMacCounters (Seconds (0), Seconds (10)); //Optional
-  anim.EnableWifiPhyCounters (Seconds (0), Seconds (10)); //Optional
+  anim.EnableIpv4RouteTracking ("routingtable-wireless.xml", Seconds (0), Seconds (5),
+                                Seconds (0.25)); // Optional
+  anim.EnableWifiMacCounters (Seconds (0), Seconds (10)); // Optional
+  anim.EnableWifiPhyCounters (Seconds (0), Seconds (10)); // Optional
   Simulator::Run ();
   Simulator::Destroy ();
   return 0;

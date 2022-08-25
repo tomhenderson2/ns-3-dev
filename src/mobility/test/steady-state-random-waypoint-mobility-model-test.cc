@@ -17,14 +17,15 @@
  *
  * Author: Denis Fakhriev <fakhriev@iitp.ru>
  */
-#include <cmath>
-#include "ns3/simulator.h"
 #include "ns3/boolean.h"
-#include "ns3/double.h"
-#include "ns3/test.h"
 #include "ns3/config.h"
-#include "ns3/steady-state-random-waypoint-mobility-model.h"
+#include "ns3/double.h"
 #include "ns3/rng-seed-manager.h"
+#include "ns3/simulator.h"
+#include "ns3/steady-state-random-waypoint-mobility-model.h"
+#include "ns3/test.h"
+
+#include <cmath>
 
 using namespace ns3;
 
@@ -38,11 +39,15 @@ class SteadyStateRandomWaypointTest : public TestCase
 {
 public:
   SteadyStateRandomWaypointTest ()
-    : TestCase ("Check steady-state rwp mobility model velocity and position distributions") {}
-  virtual ~SteadyStateRandomWaypointTest () {}
+      : TestCase ("Check steady-state rwp mobility model velocity and position distributions")
+  {
+  }
+  virtual ~SteadyStateRandomWaypointTest ()
+  {
+  }
 
 private:
-  std::vector<Ptr<MobilityModel> > mobilityStack; ///< modility model
+  std::vector<Ptr<MobilityModel>> mobilityStack; ///< modility model
   double count; ///< count
 private:
   virtual void DoRun (void);
@@ -54,7 +59,7 @@ private:
 void
 SteadyStateRandomWaypointTest::DoTeardown (void)
 {
-  mobilityStack.clear();
+  mobilityStack.clear ();
 }
 
 void
@@ -102,12 +107,13 @@ SteadyStateRandomWaypointTest::DistribCompare ()
   double sum_x = 0;
   double sum_y = 0;
   double sum_v = 0;
-  std::vector<Ptr<MobilityModel> >::iterator i;
+  std::vector<Ptr<MobilityModel>>::iterator i;
   Ptr<MobilityModel> model;
   for (i = mobilityStack.begin (); i != mobilityStack.end (); ++i)
     {
       model = (*i);
-      velocity = std::sqrt (std::pow (model->GetVelocity ().x, 2) + std::pow (model->GetVelocity ().y, 2));
+      velocity = std::sqrt (std::pow (model->GetVelocity ().x, 2)
+                            + std::pow (model->GetVelocity ().y, 2));
       sum_x += model->GetPosition ().x;
       sum_y += model->GetPosition ().y;
       sum_v += velocity;
@@ -127,7 +133,8 @@ SteadyStateRandomWaypointTest::DistribCompare ()
   for (i = mobilityStack.begin (); i != mobilityStack.end (); ++i)
     {
       model = (*i);
-      velocity = std::sqrt (std::pow (model->GetVelocity ().x, 2) + std::pow (model->GetVelocity ().y, 2));
+      velocity = std::sqrt (std::pow (model->GetVelocity ().x, 2)
+                            + std::pow (model->GetVelocity ().y, 2));
       tmp = model->GetPosition ().x - mean_x;
       sum_x += tmp * tmp;
       tmp = model->GetPosition ().y - mean_y;
@@ -152,7 +159,8 @@ SteadyStateRandomWaypointTest::DistribCompare ()
  */
 struct SteadyStateRandomWaypointTestSuite : public TestSuite
 {
-  SteadyStateRandomWaypointTestSuite () : TestSuite ("steady-state-rwp-mobility-model", UNIT)
+  SteadyStateRandomWaypointTestSuite ()
+      : TestSuite ("steady-state-rwp-mobility-model", UNIT)
   {
     AddTestCase (new SteadyStateRandomWaypointTest, TestCase::QUICK);
   }

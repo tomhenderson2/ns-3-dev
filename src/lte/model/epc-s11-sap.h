@@ -21,22 +21,21 @@
 #ifndef EPC_S11_SAP_H
 #define EPC_S11_SAP_H
 
-#include <ns3/address.h>
-#include <ns3/ptr.h>
-#include <ns3/object.h>
-#include <ns3/eps-bearer.h>
-#include <ns3/epc-tft.h>
 #include <list>
+#include <ns3/address.h>
+#include <ns3/epc-tft.h>
+#include <ns3/eps-bearer.h>
+#include <ns3/object.h>
+#include <ns3/ptr.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * EpcS11Sap
  */
 class EpcS11Sap
 {
 public:
-
   virtual ~EpcS11Sap ();
 
   /**
@@ -65,8 +64,6 @@ public:
   {
     uint16_t gci; ///< GCI
   };
-
-
 };
 
 /**
@@ -78,20 +75,17 @@ public:
 class EpcS11SapMme : public EpcS11Sap
 {
 public:
-
- /**
+  /**
    * 3GPP TS 29.274 version 8.3.1 Release 8 section 8.28
    *
    */
   struct BearerContextCreated
   {
-
     EpcS11Sap::Fteid sgwFteid; ///< EPC FTEID
     uint8_t epsBearerId; ///< EPS bearer ID
     EpsBearer bearerLevelQos; ///< EPS bearer
     Ptr<EpcTft> tft; ///< traffic flow template
   };
-
 
   /**
    * Create Session Response message, see 3GPP TS 29.274 7.2.2
@@ -100,7 +94,6 @@ public:
   {
     std::list<BearerContextCreated> bearerContextsCreated; ///< bearer contexts created
   };
-
 
   /**
    * send a Create Session Response message
@@ -126,13 +119,10 @@ public:
   };
 
   /**
-    * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Request message shall be sent on the S11 interface by PGW to SGW and from SGW to MME
-    * \param msg the message
-    */
+   * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Request message shall be sent on
+   * the S11 interface by PGW to SGW and from SGW to MME \param msg the message
+   */
   virtual void DeleteBearerRequest (DeleteBearerRequestMessage msg) = 0;
-
-
-
 
   /**
    * Modify Bearer Response message, see 3GPP TS 29.274 7.2.7
@@ -140,7 +130,8 @@ public:
   struct ModifyBearerResponseMessage : public GtpcMessage
   {
     /// Cause enumeration
-    enum Cause {
+    enum Cause
+    {
       REQUEST_ACCEPTED = 0,
       REQUEST_ACCEPTED_PARTIALLY,
       REQUEST_REJECTED,
@@ -154,7 +145,6 @@ public:
    * \param msg the message
    */
   virtual void ModifyBearerResponse (ModifyBearerResponseMessage msg) = 0;
-
 };
 
 /**
@@ -166,7 +156,6 @@ public:
 class EpcS11SapSgw : public EpcS11Sap
 {
 public:
-
   /// BearerContextToBeCreated structure
   struct BearerContextToBeCreated
   {
@@ -176,7 +165,6 @@ public:
     Ptr<EpcTft> tft; ///< traffic flow template
   };
 
-
   /**
    * Create Session Request message, see 3GPP TS 29.274 7.2.1
    */
@@ -184,7 +172,8 @@ public:
   {
     uint64_t imsi; ///< IMSI
     Uli uli; ///< ULI
-    std::list<BearerContextToBeCreated> bearerContextsToBeCreated; ///< list of bearer contexts to be created
+    std::list<BearerContextToBeCreated>
+        bearerContextsToBeCreated; ///< list of bearer contexts to be created
   };
 
   /**
@@ -205,13 +194,14 @@ public:
    */
   struct DeleteBearerCommandMessage : public GtpcMessage
   {
-    std::list<BearerContextToBeRemoved> bearerContextsToBeRemoved;  ///< list of bearer contexts to be removed
+    std::list<BearerContextToBeRemoved>
+        bearerContextsToBeRemoved; ///< list of bearer contexts to be removed
   };
 
   /**
-    * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Command message shall be sent on the S11 interface by the MME to the SGW
-    * \param msg the DeleteBearerCommandMessage
-    */
+   * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Command message shall be sent on
+   * the S11 interface by the MME to the SGW \param msg the DeleteBearerCommandMessage
+   */
   virtual void DeleteBearerCommand (DeleteBearerCommandMessage msg) = 0;
 
   /// BearerContextRemovedSgwPgw structure
@@ -225,13 +215,14 @@ public:
    */
   struct DeleteBearerResponseMessage : public GtpcMessage
   {
-    std::list<BearerContextRemovedSgwPgw> bearerContextsRemoved;   ///< list of bearer contexts removed
+    std::list<BearerContextRemovedSgwPgw>
+        bearerContextsRemoved; ///< list of bearer contexts removed
   };
 
   /**
-    * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Command message shall be sent on the S11 interface by the MME to the SGW
-    * \param msg the message
-    */
+   * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Command message shall be sent on
+   * the S11 interface by the MME to the SGW \param msg the message
+   */
   virtual void DeleteBearerResponse (DeleteBearerResponseMessage msg) = 0;
 
   /**
@@ -248,14 +239,7 @@ public:
    * \param msg the message
    */
   virtual void ModifyBearerRequest (ModifyBearerRequestMessage msg) = 0;
-
 };
-
-
-
-
-
-
 
 /**
  * Template for the implementation of the EpcS11SapMme as a member
@@ -290,7 +274,7 @@ private:
  */
 template <class C>
 MemberEpcS11SapMme<C>::MemberEpcS11SapMme (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -300,26 +284,25 @@ MemberEpcS11SapMme<C>::MemberEpcS11SapMme ()
 }
 
 template <class C>
-void MemberEpcS11SapMme<C>::CreateSessionResponse (CreateSessionResponseMessage msg)
+void
+MemberEpcS11SapMme<C>::CreateSessionResponse (CreateSessionResponseMessage msg)
 {
   m_owner->DoCreateSessionResponse (msg);
 }
 
 template <class C>
-void MemberEpcS11SapMme<C>::DeleteBearerRequest (DeleteBearerRequestMessage msg)
+void
+MemberEpcS11SapMme<C>::DeleteBearerRequest (DeleteBearerRequestMessage msg)
 {
   m_owner->DoDeleteBearerRequest (msg);
 }
 
 template <class C>
-void MemberEpcS11SapMme<C>::ModifyBearerResponse (ModifyBearerResponseMessage msg)
+void
+MemberEpcS11SapMme<C>::ModifyBearerResponse (ModifyBearerResponseMessage msg)
 {
   m_owner->DoModifyBearerResponse (msg);
 }
-
-
-
-
 
 /**
  * Template for the implementation of the EpcS11SapSgw as a member
@@ -330,11 +313,11 @@ template <class C>
 class MemberEpcS11SapSgw : public EpcS11SapSgw
 {
 public:
-/**
- * Constructor
- *
- * \param owner the owner class
- */
+  /**
+   * Constructor
+   *
+   * \param owner the owner class
+   */
   MemberEpcS11SapSgw (C* owner);
 
   // inherited from EpcS11SapSgw
@@ -355,7 +338,7 @@ private:
  */
 template <class C>
 MemberEpcS11SapSgw<C>::MemberEpcS11SapSgw (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -365,33 +348,33 @@ MemberEpcS11SapSgw<C>::MemberEpcS11SapSgw ()
 }
 
 template <class C>
-void MemberEpcS11SapSgw<C>::CreateSessionRequest (CreateSessionRequestMessage msg)
+void
+MemberEpcS11SapSgw<C>::CreateSessionRequest (CreateSessionRequestMessage msg)
 {
   m_owner->DoCreateSessionRequest (msg);
 }
 
 template <class C>
-void MemberEpcS11SapSgw<C>::ModifyBearerRequest (ModifyBearerRequestMessage msg)
+void
+MemberEpcS11SapSgw<C>::ModifyBearerRequest (ModifyBearerRequestMessage msg)
 {
   m_owner->DoModifyBearerRequest (msg);
 }
 
 template <class C>
-void MemberEpcS11SapSgw<C>::DeleteBearerCommand (DeleteBearerCommandMessage msg)
+void
+MemberEpcS11SapSgw<C>::DeleteBearerCommand (DeleteBearerCommandMessage msg)
 {
   m_owner->DoDeleteBearerCommand (msg);
 }
 
 template <class C>
-void MemberEpcS11SapSgw<C>::DeleteBearerResponse (DeleteBearerResponseMessage msg)
+void
+MemberEpcS11SapSgw<C>::DeleteBearerResponse (DeleteBearerResponseMessage msg)
 {
   m_owner->DoDeleteBearerResponse (msg);
 }
 
-
-
-
-} //namespace ns3
+} // namespace ns3
 
 #endif /* EPC_S11_SAP_H */
-

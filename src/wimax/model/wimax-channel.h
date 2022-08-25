@@ -21,13 +21,14 @@
 #ifndef WIMAX_CHANNEL_H
 #define WIMAX_CHANNEL_H
 
-#include <list>
 #include "ns3/channel.h"
-#include "wimax-connection.h"
 #include "ns3/log.h"
+#include "wimax-connection.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 class WimaxPhy;
 class Packet;
 class Position;
@@ -62,14 +63,14 @@ public:
    */
   Ptr<NetDevice> GetDevice (std::size_t i) const;
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   virtual int64_t AssignStreams (int64_t stream) = 0;
 
 private:

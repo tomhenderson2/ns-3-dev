@@ -18,15 +18,16 @@
  * Author: Kirill Andreev <andreev@iitp.ru>
  */
 
-
 #ifndef MESH_WIFI_MAC_HEADER_H
 #define MESH_WIFI_MAC_HEADER_H
 
 #include "ns3/header.h"
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  *
@@ -45,7 +46,7 @@ public:
    */
   static TypeId GetTypeId ();
   virtual TypeId GetInstanceTypeId () const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Set extended address 4
@@ -116,6 +117,7 @@ public:
   virtual uint32_t GetSerializedSize () const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_meshFlags; ///< mesh flags
   uint8_t m_meshTtl; ///< mesh TTL
@@ -130,9 +132,9 @@ private:
    * \param b right hand side
    * \returns true if equal
    */
-  friend bool operator== (const MeshHeader & a, const MeshHeader & b);
+  friend bool operator== (const MeshHeader& a, const MeshHeader& b);
 };
-bool operator== (const MeshHeader & a, const MeshHeader & b);
+bool operator== (const MeshHeader& a, const MeshHeader& b);
 
 } // namespace dot11s
 } // namespace ns3

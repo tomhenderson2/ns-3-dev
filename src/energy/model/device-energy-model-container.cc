@@ -21,11 +21,12 @@
  */
 
 #include "device-energy-model-container.h"
-#include "ns3/names.h"
+
 #include "ns3/log.h"
+#include "ns3/names.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("DeviceEnergyModelContainer");
 
 DeviceEnergyModelContainer::DeviceEnergyModelContainer ()
@@ -48,8 +49,8 @@ DeviceEnergyModelContainer::DeviceEnergyModelContainer (std::string modelName)
   m_models.push_back (model);
 }
 
-DeviceEnergyModelContainer::DeviceEnergyModelContainer (const DeviceEnergyModelContainer &a,
-                                                        const DeviceEnergyModelContainer &b)
+DeviceEnergyModelContainer::DeviceEnergyModelContainer (const DeviceEnergyModelContainer& a,
+                                                        const DeviceEnergyModelContainer& b)
 {
   NS_LOG_FUNCTION (this << &a << &b);
   *this = a;

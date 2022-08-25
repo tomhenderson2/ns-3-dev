@@ -28,15 +28,15 @@
 #include "ns3/simulator.h"
 #include "ns3/test.h"
 
-
 using namespace ns3;
 
 /**
  * \ingroup lte-test
  * \ingroup tests
  *
- * \brief This is a system test program. The test is based on a scenario with single eNB and several UEs.
- *  The goal of the test is validating if the obtained throughput performance is consistent with the definition of CQA scheduler.
+ * \brief This is a system test program. The test is based on a scenario with single eNB and several
+ * UEs. The goal of the test is validating if the obtained throughput performance is consistent with
+ * the definition of CQA scheduler.
  */
 
 class LenaCqaFfMacSchedulerTestCase1 : public TestCase
@@ -53,7 +53,8 @@ public:
    * \param interval time interval
    * \param errorModelEnabled error model enabled?
    */
-  LenaCqaFfMacSchedulerTestCase1 (uint16_t nUser, double dist, double thrRefDl, double thrRefUl, uint16_t packetSize, uint16_t interval, bool  errorModelEnabled);
+  LenaCqaFfMacSchedulerTestCase1 (uint16_t nUser, double dist, double thrRefDl, double thrRefUl,
+                                  uint16_t packetSize, uint16_t interval, bool errorModelEnabled);
   virtual ~LenaCqaFfMacSchedulerTestCase1 ();
 
 private:
@@ -68,22 +69,21 @@ private:
   virtual void DoRun (void);
   uint16_t m_nUser; ///< number of UE nodes
   double m_dist; ///< distance between the nodes
-  uint16_t m_packetSize;  ///< packet size in bytes
-  uint16_t m_interval;    ///< interval time in ms
+  uint16_t m_packetSize; ///< packet size in bytes
+  uint16_t m_interval; ///< interval time in ms
   double m_thrRefDl; ///< estimated downlink throughput
   double m_thrRefUl; ///< estimated uplink throughput
   bool m_errorModelEnabled; ///< whether error model is enabled
 };
 
-
 /**
  * \ingroup lte-test
  * \ingroup tests
  *
- * \brief This is a system test program. The test is based on a scenario with single eNB and several UEs.
- *  The goal of the test is validating if the obtained throughput performance is consistent with the definition of
-*   CQA scheduler when the UEs with different SINRs.
-*/
+ * \brief This is a system test program. The test is based on a scenario with single eNB and several
+ * UEs. The goal of the test is validating if the obtained throughput performance is consistent with
+ * the definition of CQA scheduler when the UEs with different SINRs.
+ */
 
 class LenaCqaFfMacSchedulerTestCase2 : public TestCase
 {
@@ -97,7 +97,9 @@ public:
    * \param interval the UDP packet time interval
    * \param errorModelEnabled whether the error model enabled is enabled in the test case
    */
-  LenaCqaFfMacSchedulerTestCase2 (std::vector<double> dist, std::vector<uint32_t> estThrCqaDl, std::vector<uint16_t> packetSize, uint16_t interval, bool  errorModelEnabled);
+  LenaCqaFfMacSchedulerTestCase2 (std::vector<double> dist, std::vector<uint32_t> estThrCqaDl,
+                                  std::vector<uint16_t> packetSize, uint16_t interval,
+                                  bool errorModelEnabled);
   virtual ~LenaCqaFfMacSchedulerTestCase2 ();
 
 private:
@@ -112,12 +114,11 @@ private:
   virtual void DoRun (void);
   uint16_t m_nUser; ///< number of UE nodes
   std::vector<double> m_dist; ///< distance between the nodes
-  std::vector<uint16_t> m_packetSize;  ///< packet size in bytes
-  uint16_t m_interval;    ///< UDP interval time in ms
+  std::vector<uint16_t> m_packetSize; ///< packet size in bytes
+  uint16_t m_interval; ///< UDP interval time in ms
   std::vector<uint32_t> m_estThrCqaDl; ///< estimated throughput CQA DL
   bool m_errorModelEnabled; ///< whether the error model is enabled
 };
-
 
 /**
  * \ingroup lte-test

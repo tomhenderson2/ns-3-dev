@@ -18,34 +18,35 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/string.h"
-#include "ns3/test.h"
-#include "ns3/simulator.h"
-#include "ns3/wifi-mac-queue.h"
-#include "ns3/wifi-psdu.h"
-#include "ns3/sta-wifi-mac.h"
-#include "ns3/yans-wifi-phy.h"
+#include "ns3/he-configuration.h"
+#include "ns3/ht-configuration.h"
+#include "ns3/ht-frame-exchange-manager.h"
 #include "ns3/interference-helper.h"
 #include "ns3/mac-tx-middle.h"
-#include "ns3/ht-frame-exchange-manager.h"
-#include "ns3/msdu-aggregator.h"
-#include "ns3/mpdu-aggregator.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/ht-configuration.h"
-#include "ns3/vht-configuration.h"
-#include "ns3/he-configuration.h"
-#include "ns3/node-container.h"
-#include "ns3/yans-wifi-helper.h"
 #include "ns3/mobility-helper.h"
-#include "ns3/pointer.h"
-#include <ns3/attribute-container.h>
-#include "ns3/packet-socket-server.h"
+#include "ns3/mpdu-aggregator.h"
+#include "ns3/msdu-aggregator.h"
+#include "ns3/node-container.h"
 #include "ns3/packet-socket-client.h"
 #include "ns3/packet-socket-helper.h"
-#include "ns3/wifi-default-protection-manager.h"
+#include "ns3/packet-socket-server.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/sta-wifi-mac.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
+#include "ns3/vht-configuration.h"
 #include "ns3/wifi-default-ack-manager.h"
-#include <iterator>
+#include "ns3/wifi-default-protection-manager.h"
+#include "ns3/wifi-mac-queue.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/wifi-psdu.h"
+#include "ns3/yans-wifi-helper.h"
+#include "ns3/yans-wifi-phy.h"
+
 #include <algorithm>
+#include <iterator>
+#include <ns3/attribute-container.h>
 
 using namespace ns3;
 
@@ -70,7 +71,7 @@ private:
   void MpduDiscarded (WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
 
   void DoRun (void) override;
-  Ptr<WifiNetDevice> m_device; ///<WifiNetDevice
+  Ptr<WifiNetDevice> m_device; ///< WifiNetDevice
   Ptr<StaWifiMac> m_mac; ///< Mac
   Ptr<YansWifiPhy> m_phy; ///< Phy
   Ptr<WifiRemoteStationManager> m_manager; ///< remote station manager
@@ -79,13 +80,12 @@ private:
 };
 
 AmpduAggregationTest::AmpduAggregationTest ()
-  : TestCase ("Check the correctness of MPDU aggregation operations"),
-    m_discarded (false)
+    : TestCase ("Check the correctness of MPDU aggregation operations")
+    , m_discarded (false)
 {
 }
 
-void
-AmpduAggregationTest::MpduDiscarded (WifiMacDropReason, Ptr<const WifiMacQueueItem>)
+void AmpduAggregationTest::MpduDiscarded (WifiMacDropReason, Ptr<const WifiMacQueueItem>)
 {
   m_discarded = true;
 }
@@ -127,7 +127,7 @@ AmpduAggregationTest::DoRun (void)
   m_mac->SetDevice (m_device);
   m_mac->SetWifiRemoteStationManager (m_manager);
   m_mac->SetAddress (Mac48Address ("00:00:00:00:00:01"));
-  m_mac->SetWifiPhys ({m_phy});
+  m_mac->SetWifiPhys ({ m_phy });
   m_mac->ConfigureStandard (WIFI_STANDARD_80211n);
   Ptr<FrameExchangeManager> fem = m_mac->GetFrameExchangeManager ();
   Ptr<WifiProtectionManager> protectionManager = CreateObject<WifiDefaultProtectionManager> ();
@@ -196,8 +196,10 @@ AmpduAggregationTest::DoRun (void)
 
   Ptr<const WifiMacQueueItem> peeked = m_mac->GetBEQueue ()->PeekNextMpdu ();
   WifiTxParameters txParams;
-  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (peeked->GetHeader (), m_phy->GetChannelWidth ());
-  Ptr<WifiMacQueueItem> item = m_mac->GetBEQueue ()->GetNextMpdu (peeked, txParams, Time::Min (), true);
+  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (
+      peeked->GetHeader (), m_phy->GetChannelWidth ());
+  Ptr<WifiMacQueueItem> item
+      = m_mac->GetBEQueue ()->GetNextMpdu (peeked, txParams, Time::Min (), true);
 
   auto mpduList = mpduAggregator->GetNextAmpdu (item, txParams, Time::Min ());
 
@@ -238,7 +240,8 @@ AmpduAggregationTest::DoRun (void)
 
   NS_TEST_EXPECT_MSG_EQ (psdu->GetSize (), 4606, "A-MPDU size is not correct");
   NS_TEST_EXPECT_MSG_EQ (mpduList.size (), 3, "A-MPDU should contain 3 MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), 0, "queue should be empty");
+  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), 0,
+                         "queue should be empty");
 
   for (uint32_t i = 0; i < psdu->GetNMpdus (); i++)
     {
@@ -249,8 +252,8 @@ AmpduAggregationTest::DoRun (void)
 
   /*
    * Test behavior when the 802.11n station and another non-QoS station are associated to the AP.
-   * The AP sends an A-MPDU to the 802.11n station followed by the last retransmission of a non-QoS data frame to the non-QoS station.
-   * This is used to reproduce bug 2224.
+   * The AP sends an A-MPDU to the 802.11n station followed by the last retransmission of a non-QoS
+   * data frame to the non-QoS station. This is used to reproduce bug 2224.
    */
   pkt1 = Create<Packet> (1500);
   pkt2 = Create<Packet> (1500);
@@ -278,26 +281,32 @@ AmpduAggregationTest::DoRun (void)
 
   peeked = m_mac->GetBEQueue ()->PeekNextMpdu ();
   txParams.Clear ();
-  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (peeked->GetHeader (), m_phy->GetChannelWidth ());
+  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (
+      peeked->GetHeader (), m_phy->GetChannelWidth ());
   item = m_mac->GetBEQueue ()->GetNextMpdu (peeked, txParams, Time::Min (), true);
 
   mpduList = mpduAggregator->GetNextAmpdu (item, txParams, Time::Min ());
 
-  NS_TEST_EXPECT_MSG_EQ (mpduList.empty (), true, "a single packet for this destination should not result in an A-MPDU");
+  NS_TEST_EXPECT_MSG_EQ (mpduList.empty (), true,
+                         "a single packet for this destination should not result in an A-MPDU");
   // dequeue the MPDU
   htFem->DequeueMpdu (item);
 
   peeked = m_mac->GetBEQueue ()->PeekNextMpdu ();
   txParams.Clear ();
-  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (peeked->GetHeader (), m_phy->GetChannelWidth ());
+  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (
+      peeked->GetHeader (), m_phy->GetChannelWidth ());
   item = m_mac->GetBEQueue ()->GetNextMpdu (peeked, txParams, Time::Min (), true);
 
   mpduList = mpduAggregator->GetNextAmpdu (item, txParams, Time::Min ());
 
-  NS_TEST_EXPECT_MSG_EQ (mpduList.empty (), true, "no MPDU aggregation should be performed if there is no agreement");
+  NS_TEST_EXPECT_MSG_EQ (mpduList.empty (), true,
+                         "no MPDU aggregation should be performed if there is no agreement");
 
-  m_manager->SetMaxSsrc (0); //set to 0 in order to fake that the maximum number of retries has been reached
-  m_mac->TraceConnectWithoutContext ("DroppedMpdu", MakeCallback (&AmpduAggregationTest::MpduDiscarded, this));
+  m_manager->SetMaxSsrc (
+      0); // set to 0 in order to fake that the maximum number of retries has been reached
+  m_mac->TraceConnectWithoutContext ("DroppedMpdu",
+                                     MakeCallback (&AmpduAggregationTest::MpduDiscarded, this));
   htFem->m_dcf = m_mac->GetBEQueue ();
   htFem->NormalAckTimeout (item, txParams.m_txVector);
 
@@ -328,7 +337,7 @@ public:
 
 private:
   void DoRun (void) override;
-  Ptr<WifiNetDevice> m_device; ///<WifiNetDevice
+  Ptr<WifiNetDevice> m_device; ///< WifiNetDevice
   Ptr<StaWifiMac> m_mac; ///< Mac
   Ptr<YansWifiPhy> m_phy; ///< Phy
   Ptr<WifiRemoteStationManager> m_manager; ///< remote station manager
@@ -336,7 +345,7 @@ private:
 };
 
 TwoLevelAggregationTest::TwoLevelAggregationTest ()
-  : TestCase ("Check the correctness of two-level aggregation operations")
+    : TestCase ("Check the correctness of two-level aggregation operations")
 {
 }
 
@@ -378,7 +387,7 @@ TwoLevelAggregationTest::DoRun (void)
   m_mac->SetDevice (m_device);
   m_mac->SetWifiRemoteStationManager (m_manager);
   m_mac->SetAddress (Mac48Address ("00:00:00:00:00:01"));
-  m_mac->SetWifiPhys ({m_phy});
+  m_mac->SetWifiPhys ({ m_phy });
   m_mac->ConfigureStandard (WIFI_STANDARD_80211n);
   Ptr<FrameExchangeManager> fem = m_mac->GetFrameExchangeManager ();
   Ptr<WifiProtectionManager> protectionManager = CreateObject<WifiDefaultProtectionManager> ();
@@ -421,17 +430,21 @@ TwoLevelAggregationTest::DoRun (void)
   Ptr<MsduAggregator> msduAggregator = htFem->GetMsduAggregator ();
   Ptr<MpduAggregator> mpduAggregator = htFem->GetMpduAggregator ();
 
-  m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (Create<WifiMacQueueItem> (Create<Packet> (1500), hdr));
-  m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (Create<WifiMacQueueItem> (Create<Packet> (1500), hdr));
-  m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (Create<WifiMacQueueItem> (Create<Packet> (1500), hdr));
+  m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (
+      Create<WifiMacQueueItem> (Create<Packet> (1500), hdr));
+  m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (
+      Create<WifiMacQueueItem> (Create<Packet> (1500), hdr));
+  m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (
+      Create<WifiMacQueueItem> (Create<Packet> (1500), hdr));
 
   Ptr<const WifiMacQueueItem> peeked = m_mac->GetBEQueue ()->PeekNextMpdu ();
   WifiTxParameters txParams;
-  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (peeked->GetHeader (), m_phy->GetChannelWidth ());
+  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (
+      peeked->GetHeader (), m_phy->GetChannelWidth ());
   htFem->TryAddMpdu (peeked, txParams, Time::Min ());
   Ptr<WifiMacQueueItem> item = msduAggregator->GetNextAmsdu (peeked, txParams, Time::Min ());
 
-  bool result {item};
+  bool result{ item };
   NS_TEST_EXPECT_MSG_EQ (result, true, "aggregation failed");
   NS_TEST_EXPECT_MSG_EQ (item->GetPacketSize (), 3030, "wrong packet size");
 
@@ -449,7 +462,8 @@ TwoLevelAggregationTest::DoRun (void)
 
   peeked = m_mac->GetBEQueue ()->PeekNextMpdu ();
   txParams.Clear ();
-  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (peeked->GetHeader (), m_phy->GetChannelWidth ());
+  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (
+      peeked->GetHeader (), m_phy->GetChannelWidth ());
   htFem->TryAddMpdu (peeked, txParams, Time::Min ());
   item = msduAggregator->GetNextAmsdu (peeked, txParams, Time::Min ());
 
@@ -457,7 +471,8 @@ TwoLevelAggregationTest::DoRun (void)
 
   htFem->DequeueMpdu (peeked);
 
-  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), 0, "queue should be empty");
+  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), 0,
+                         "queue should be empty");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -487,30 +502,33 @@ TwoLevelAggregationTest::DoRun (void)
   respHdr.SetTimeout (reqHdr.GetTimeout ());
   m_mac->GetVIQueue ()->GetBaManager ()->UpdateAgreement (&respHdr, hdr.GetAddr1 (), 0);
 
-  m_mac->SetAttribute ("VI_MaxAmsduSize", UintegerValue (3050));  // max 2 MSDUs per A-MSDU
+  m_mac->SetAttribute ("VI_MaxAmsduSize", UintegerValue (3050)); // max 2 MSDUs per A-MSDU
   m_mac->SetAttribute ("VI_MaxAmpduSize", UintegerValue (65535));
-  m_mac->GetVIQueue ()->SetAttribute ("TxopLimits",
-                                      AttributeContainerValue<TimeValue> (std::vector<Time> {MicroSeconds (3008)}));
-  m_manager->SetAttribute ("DataMode", StringValue ("HtMcs2"));  // 19.5Mbps
+  m_mac->GetVIQueue ()->SetAttribute (
+      "TxopLimits", AttributeContainerValue<TimeValue> (std::vector<Time>{ MicroSeconds (3008) }));
+  m_manager->SetAttribute ("DataMode", StringValue ("HtMcs2")); // 19.5Mbps
 
   hdr.SetQosTid (tid);
 
   // Add 10 MSDUs to the EDCA queue
   for (uint8_t i = 0; i < 10; i++)
     {
-      m_mac->GetVIQueue ()->GetWifiMacQueue ()->Enqueue (Create<WifiMacQueueItem> (Create<Packet> (1300), hdr));
+      m_mac->GetVIQueue ()->GetWifiMacQueue ()->Enqueue (
+          Create<WifiMacQueueItem> (Create<Packet> (1300), hdr));
     }
 
   peeked = m_mac->GetVIQueue ()->PeekNextMpdu ();
   txParams.Clear ();
-  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (peeked->GetHeader (), m_phy->GetChannelWidth ());
-  Time txopLimit = m_mac->GetVIQueue ()->GetTxopLimit ();   // 3.008 ms
+  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (
+      peeked->GetHeader (), m_phy->GetChannelWidth ());
+  Time txopLimit = m_mac->GetVIQueue ()->GetTxopLimit (); // 3.008 ms
 
   // Compute the first MPDU to be aggregated in an A-MPDU. It must contain an A-MSDU
   // aggregating two MSDUs
   item = m_mac->GetVIQueue ()->GetNextMpdu (peeked, txParams, txopLimit, true);
 
-  NS_TEST_EXPECT_MSG_EQ (std::distance (item->begin (), item->end ()), 2, "There must be 2 MSDUs in the A-MSDU");
+  NS_TEST_EXPECT_MSG_EQ (std::distance (item->begin (), item->end ()), 2,
+                         "There must be 2 MSDUs in the A-MSDU");
 
   auto mpduList = mpduAggregator->GetNextAmpdu (item, txParams, txopLimit);
 
@@ -518,11 +536,12 @@ TwoLevelAggregationTest::DoRun (void)
   // do not consider that the preamble is transmitted at a different rate):
   // 19.5 Mbps * 3.008 ms = 7332 bytes
   // Given that the max A-MSDU size is set to 3050, an A-MSDU will contain two MSDUs and have
-  // a size of 2 * 1300 (MSDU size) + 2 * 14 (A-MSDU subframe header size) + 2 (one padding field) = 2630 bytes
-  // Hence, we expect that the A-MPDU will consist of:
-  // - 2 MPDUs containing each an A-MSDU. The size of each MPDU is 2630 (A-MSDU) + 30 (header+trailer) = 2660
-  // - 1 MPDU containing a single MSDU. The size of such MPDU is 1300 (MSDU) + 30 (header+trailer) = 1330
-  // The size of the A-MPDU is 4 + 2660 + 4 + 2660 + 4 + 1330 = 6662
+  // a size of 2 * 1300 (MSDU size) + 2 * 14 (A-MSDU subframe header size) + 2 (one padding field) =
+  // 2630 bytes Hence, we expect that the A-MPDU will consist of:
+  // - 2 MPDUs containing each an A-MSDU. The size of each MPDU is 2630 (A-MSDU) + 30
+  // (header+trailer) = 2660
+  // - 1 MPDU containing a single MSDU. The size of such MPDU is 1300 (MSDU) + 30 (header+trailer) =
+  // 1330 The size of the A-MPDU is 4 + 2660 + 4 + 2660 + 4 + 1330 = 6662
   NS_TEST_EXPECT_MSG_EQ (mpduList.empty (), false, "aggregation failed");
   NS_TEST_EXPECT_MSG_EQ (mpduList.size (), 3, "Unexpected number of MPDUs in the A-MPDU");
   NS_TEST_EXPECT_MSG_EQ (mpduList.at (0)->GetSize (), 2660, "Unexpected size of the first MPDU");
@@ -548,7 +567,8 @@ TwoLevelAggregationTest::DoRun (void)
  * \ingroup wifi-test
  * \ingroup tests
  *
- * \brief 802.11ax aggregation test which permits 64 or 256 MPDUs in A-MPDU according to the negociated buffer size.
+ * \brief 802.11ax aggregation test which permits 64 or 256 MPDUs in A-MPDU according to the
+ * negociated buffer size.
  */
 class HeAggregationTest : public TestCase
 {
@@ -563,7 +583,7 @@ private:
    * \param bufferSize the buffer size
    */
   void DoRunSubTest (uint16_t bufferSize);
-  Ptr<WifiNetDevice> m_device; ///<WifiNetDevice
+  Ptr<WifiNetDevice> m_device; ///< WifiNetDevice
   Ptr<StaWifiMac> m_mac; ///< Mac
   Ptr<YansWifiPhy> m_phy; ///< Phy
   Ptr<WifiRemoteStationManager> m_manager; ///< remote station manager
@@ -571,7 +591,7 @@ private:
 };
 
 HeAggregationTest::HeAggregationTest ()
-  : TestCase ("Check the correctness of 802.11ax aggregation operations")
+    : TestCase ("Check the correctness of 802.11ax aggregation operations")
 {
 }
 
@@ -616,7 +636,7 @@ HeAggregationTest::DoRunSubTest (uint16_t bufferSize)
   m_mac->SetDevice (m_device);
   m_mac->SetWifiRemoteStationManager (m_manager);
   m_mac->SetAddress (Mac48Address ("00:00:00:00:00:01"));
-  m_mac->SetWifiPhys ({m_phy});
+  m_mac->SetWifiPhys ({ m_phy });
   m_mac->ConfigureStandard (WIFI_STANDARD_80211ax);
   Ptr<FrameExchangeManager> fem = m_mac->GetFrameExchangeManager ();
   Ptr<WifiProtectionManager> protectionManager = CreateObject<WifiDefaultProtectionManager> ();
@@ -687,21 +707,27 @@ HeAggregationTest::DoRunSubTest (uint16_t bufferSize)
       hdr.SetQosTid (0);
 
       m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (Create<WifiMacQueueItem> (pkt, hdr));
-  }
+    }
 
   Ptr<const WifiMacQueueItem> peeked = m_mac->GetBEQueue ()->PeekNextMpdu ();
   WifiTxParameters txParams;
-  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (peeked->GetHeader (), m_phy->GetChannelWidth ());
-  Ptr<WifiMacQueueItem> item = m_mac->GetBEQueue ()->GetNextMpdu (peeked, txParams, Time::Min (), true);
+  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (
+      peeked->GetHeader (), m_phy->GetChannelWidth ());
+  Ptr<WifiMacQueueItem> item
+      = m_mac->GetBEQueue ()->GetNextMpdu (peeked, txParams, Time::Min (), true);
 
   auto mpduList = mpduAggregator->GetNextAmpdu (item, txParams, Time::Min ());
   Ptr<WifiPsdu> psdu = Create<WifiPsdu> (mpduList);
   htFem->DequeuePsdu (psdu);
 
   NS_TEST_EXPECT_MSG_EQ (mpduList.empty (), false, "MPDU aggregation failed");
-  NS_TEST_EXPECT_MSG_EQ (mpduList.size (), bufferSize, "A-MPDU should countain " << bufferSize << " MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (mpduList.size (), bufferSize,
+                         "A-MPDU should countain " << bufferSize << " MPDUs");
   uint16_t expectedRemainingPacketsInQueue = 300 - bufferSize;
-  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), expectedRemainingPacketsInQueue, "queue should contain 300 - "<< bufferSize << " = "<< expectedRemainingPacketsInQueue << " packets");
+  NS_TEST_EXPECT_MSG_EQ (
+      m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), expectedRemainingPacketsInQueue,
+      "queue should contain 300 - " << bufferSize << " = " << expectedRemainingPacketsInQueue
+                                    << " packets");
 
   Simulator::Destroy ();
 
@@ -750,11 +776,10 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   std::list<Ptr<const Packet>> m_packetList; ///< List of packets passed to the MAC
-  std::vector<std::size_t> m_nMpdus;         ///< Number of MPDUs in PSDUs passed to the PHY
-  std::vector<std::size_t> m_nMsdus;         ///< Number of MSDUs in MPDUs passed to the PHY
+  std::vector<std::size_t> m_nMpdus; ///< Number of MPDUs in PSDUs passed to the PHY
+  std::vector<std::size_t> m_nMsdus; ///< Number of MSDUs in MPDUs passed to the PHY
 
   /**
    * Callback invoked when an MSDU is passed to the MAC
@@ -776,7 +801,8 @@ private:
 };
 
 PreservePacketsInAmpdus::PreservePacketsInAmpdus ()
-  : TestCase ("Test case to check that the Wifi Mac forwards up the same packets received at sender side.")
+    : TestCase ("Test case to check that the Wifi Mac forwards up the same packets received at "
+                "sender side.")
 {
 }
 
@@ -791,10 +817,11 @@ PreservePacketsInAmpdus::NotifyMacTransmit (Ptr<const Packet> packet)
 }
 
 void
-PreservePacketsInAmpdus::NotifyPsduForwardedDown (WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW)
+PreservePacketsInAmpdus::NotifyPsduForwardedDown (WifiConstPsduMap psduMap, WifiTxVector txVector,
+                                                  double txPowerW)
 {
-  NS_TEST_EXPECT_MSG_EQ ((psduMap.size () == 1 && psduMap.begin ()->first == SU_STA_ID),
-                         true, "No DL MU PPDU expected");
+  NS_TEST_EXPECT_MSG_EQ ((psduMap.size () == 1 && psduMap.begin ()->first == SU_STA_ID), true,
+                         "No DL MU PPDU expected");
 
   if (!psduMap[SU_STA_ID]->GetHeader (0).IsQosData ())
     {
@@ -838,20 +865,15 @@ PreservePacketsInAmpdus::DoRun (void)
 
   WifiMacHelper mac;
   Ssid ssid = Ssid ("ns-3-ssid");
-  mac.SetType ("ns3::StaWifiMac",
-               "BE_MaxAmsduSize", UintegerValue (4500),
-               "BE_MaxAmpduSize", UintegerValue (7500),
-               "Ssid", SsidValue (ssid),
+  mac.SetType ("ns3::StaWifiMac", "BE_MaxAmsduSize", UintegerValue (4500), "BE_MaxAmpduSize",
+               UintegerValue (7500), "Ssid", SsidValue (ssid),
                /* setting blockack threshold for sta's BE queue */
-               "BE_BlockAckThreshold", UintegerValue (2),
-               "ActiveProbing", BooleanValue (false));
+               "BE_BlockAckThreshold", UintegerValue (2), "ActiveProbing", BooleanValue (false));
 
   NetDeviceContainer staDevices;
   staDevices = wifi.Install (phy, mac, wifiStaNode);
 
-  mac.SetType ("ns3::ApWifiMac",
-               "Ssid", SsidValue (ssid),
-               "BeaconGeneration", BooleanValue (true));
+  mac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid), "BeaconGeneration", BooleanValue (true));
 
   NetDeviceContainer apDevices;
   apDevices = wifi.Install (phy, mac, wifiApNode);
@@ -888,8 +910,8 @@ PreservePacketsInAmpdus::DoRun (void)
   wifiStaNode.Get (0)->AddApplication (client);
   client->SetStartTime (Seconds (1));
   client->SetStopTime (Seconds (3.0));
-  Simulator::Schedule (Seconds (1.5), &PacketSocketClient::SetAttribute, client,
-                       "Interval", TimeValue (MicroSeconds (0)));
+  Simulator::Schedule (Seconds (1.5), &PacketSocketClient::SetAttribute, client, "Interval",
+                       TimeValue (MicroSeconds (0)));
 
   Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer> ();
   server->SetLocal (socket);
@@ -897,12 +919,12 @@ PreservePacketsInAmpdus::DoRun (void)
   server->SetStartTime (Seconds (0.0));
   server->SetStopTime (Seconds (4.0));
 
-  sta_device->GetMac ()->TraceConnectWithoutContext ("MacTx",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyMacTransmit, this));
-  sta_device->GetPhy ()->TraceConnectWithoutContext ("PhyTxPsduBegin",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyPsduForwardedDown, this));
-  ap_device->GetMac ()->TraceConnectWithoutContext ("MacRx",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyMacForwardUp, this));
+  sta_device->GetMac ()->TraceConnectWithoutContext (
+      "MacTx", MakeCallback (&PreservePacketsInAmpdus::NotifyMacTransmit, this));
+  sta_device->GetPhy ()->TraceConnectWithoutContext (
+      "PhyTxPsduBegin", MakeCallback (&PreservePacketsInAmpdus::NotifyPsduForwardedDown, this));
+  ap_device->GetMac ()->TraceConnectWithoutContext (
+      "MacRx", MakeCallback (&PreservePacketsInAmpdus::NotifyMacForwardUp, this));
 
   Simulator::Stop (Seconds (5));
   Simulator::Run ();
@@ -936,7 +958,7 @@ public:
 };
 
 WifiAggregationTestSuite::WifiAggregationTestSuite ()
-  : TestSuite ("wifi-aggregation", UNIT)
+    : TestSuite ("wifi-aggregation", UNIT)
 {
   AddTestCase (new AmpduAggregationTest, TestCase::QUICK);
   AddTestCase (new TwoLevelAggregationTest, TestCase::QUICK);

@@ -17,12 +17,12 @@
  *
  */
 
-#include <iostream>
-
-#include "ns3/test.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/test.h"
+
+#include <iostream>
 
 using namespace ns3;
 
@@ -51,11 +51,13 @@ public:
   virtual void DoRun ();
 
 private:
-  bool m_connectionFailed{false}; //!< Connection failure indicator
-  bool m_useEcn {false}; //!< Use ECN (true or false)
+  bool m_connectionFailed{ false }; //!< Connection failure indicator
+  bool m_useEcn{ false }; //!< Use ECN (true or false)
 };
 
-TcpSynConnectionFailedTest::TcpSynConnectionFailedTest (std::string desc, bool useEcn) : TestCase (desc), m_useEcn (useEcn)
+TcpSynConnectionFailedTest::TcpSynConnectionFailedTest (std::string desc, bool useEcn)
+    : TestCase (desc)
+    , m_useEcn (useEcn)
 {
 }
 
@@ -82,8 +84,9 @@ TcpSynConnectionFailedTest::DoRun ()
       tcpSocket->SetUseEcn (TcpSocketState::On);
     }
   socket->Bind ();
-  socket->SetConnectCallback (MakeNullCallback <void, Ptr<Socket>>(),
-                              MakeCallback (&TcpSynConnectionFailedTest::HandleConnectionFailed, this));
+  socket->SetConnectCallback (
+      MakeNullCallback<void, Ptr<Socket>> (),
+      MakeCallback (&TcpSynConnectionFailedTest::HandleConnectionFailed, this));
   socket->Connect (InetSocketAddress (Ipv4Address::GetLoopback (), 9));
 
   Simulator::Run ();
@@ -101,11 +104,15 @@ TcpSynConnectionFailedTest::DoRun ()
 class TcpSynConnectionFailedTestSuite : public TestSuite
 {
 public:
-  TcpSynConnectionFailedTestSuite () : TestSuite ("tcp-syn-connection-failed-test", UNIT)
+  TcpSynConnectionFailedTestSuite ()
+      : TestSuite ("tcp-syn-connection-failed-test", UNIT)
   {
-    AddTestCase (new TcpSynConnectionFailedTest ("TCP SYN connection failed test no ECN", false), TestCase::QUICK);
-    AddTestCase (new TcpSynConnectionFailedTest ("TCP SYN connection failed test with ECN", true), TestCase::QUICK);
+    AddTestCase (new TcpSynConnectionFailedTest ("TCP SYN connection failed test no ECN", false),
+                 TestCase::QUICK);
+    AddTestCase (new TcpSynConnectionFailedTest ("TCP SYN connection failed test with ECN", true),
+                 TestCase::QUICK);
   }
 };
 
-static TcpSynConnectionFailedTestSuite g_TcpSynConnectionFailedTestSuite; //!< Static variable for test initialization
+static TcpSynConnectionFailedTestSuite
+    g_TcpSynConnectionFailedTestSuite; //!< Static variable for test initialization

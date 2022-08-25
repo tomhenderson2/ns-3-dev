@@ -23,29 +23,28 @@
 #ifndef LTE_HELPER_H
 #define LTE_HELPER_H
 
+#include <map>
+#include <ns3/cc-helper.h>
+#include <ns3/component-carrier-enb.h>
 #include <ns3/config.h>
-#include <ns3/simulator.h>
-#include <ns3/names.h>
-#include <ns3/net-device.h>
-#include <ns3/net-device-container.h>
-#include <ns3/node.h>
-#include <ns3/node-container.h>
+#include <ns3/epc-tft.h>
 #include <ns3/eps-bearer.h>
+#include <ns3/mac-stats-calculator.h>
+#include <ns3/mobility-model.h>
+#include <ns3/names.h>
+#include <ns3/net-device-container.h>
+#include <ns3/net-device.h>
+#include <ns3/node-container.h>
+#include <ns3/node.h>
+#include <ns3/phy-rx-stats-calculator.h>
 #include <ns3/phy-stats-calculator.h>
 #include <ns3/phy-tx-stats-calculator.h>
-#include <ns3/phy-rx-stats-calculator.h>
-#include <ns3/mac-stats-calculator.h>
 #include <ns3/radio-bearer-stats-calculator.h>
 #include <ns3/radio-bearer-stats-connector.h>
-#include <ns3/epc-tft.h>
-#include <ns3/mobility-model.h>
-#include <ns3/component-carrier-enb.h>
-#include <ns3/cc-helper.h>
-#include <map>
+#include <ns3/simulator.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 class LteUePhy;
 class LteEnbPhy;
 class SpectrumChannel;
@@ -142,7 +141,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetPathlossModelAttribute (std::string n, const AttributeValue &v);
+  void SetPathlossModelAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set the type of scheduler to be used by eNodeB devices.
@@ -167,7 +166,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetSchedulerAttribute (std::string n, const AttributeValue &v);
+  void SetSchedulerAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set the type of FFR algorithm to be used by eNodeB devices.
@@ -192,7 +191,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetFfrAlgorithmAttribute (std::string n, const AttributeValue &v);
+  void SetFfrAlgorithmAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set the type of handover algorithm to be used by eNodeB devices.
@@ -217,7 +216,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetHandoverAlgorithmAttribute (std::string n, const AttributeValue &v);
+  void SetHandoverAlgorithmAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set an attribute for the eNodeB devices (LteEnbNetDevice) to be created.
@@ -225,7 +224,7 @@ public:
    * \param n the name of the attribute.
    * \param v the value of the attribute
    */
-  void SetEnbDeviceAttribute (std::string n, const AttributeValue &v);
+  void SetEnbDeviceAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set the type of antenna model to be used by eNodeB devices.
@@ -242,7 +241,7 @@ public:
    * \param n the name of the attribute.
    * \param v the value of the attribute
    */
-  void SetEnbAntennaModelAttribute (std::string n, const AttributeValue &v);
+  void SetEnbAntennaModelAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set an attribute for the UE devices (LteUeNetDevice) to be created.
@@ -250,7 +249,7 @@ public:
    * \param n the name of the attribute.
    * \param v the value of the attribute
    */
-  void SetUeDeviceAttribute (std::string n, const AttributeValue &v);
+  void SetUeDeviceAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set the type of antenna model to be used by UE devices.
@@ -267,7 +266,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetUeAntennaModelAttribute (std::string n, const AttributeValue &v);
+  void SetUeAntennaModelAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set the type of spectrum channel to be used in both DL and UL.
@@ -284,7 +283,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetSpectrumChannelAttribute (std::string n, const AttributeValue &v);
+  void SetSpectrumChannelAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set the type of carrier component algorithm to be used by eNodeB devices.
@@ -306,7 +305,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetEnbComponentCarrierManagerAttribute (std::string n, const AttributeValue &v);
+  void SetEnbComponentCarrierManagerAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Set the type of Component Carrier Manager to be used by Ue devices.
@@ -315,7 +314,6 @@ public:
    *
    */
   void SetUeComponentCarrierManagerType (std::string type);
-
 
   /**
    *
@@ -329,7 +327,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetUeComponentCarrierManagerAttribute (std::string n, const AttributeValue &v);
+  void SetUeComponentCarrierManagerAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Create a set of eNodeB devices.
@@ -455,7 +453,8 @@ public:
    * \param tft the Traffic Flow Template that identifies the traffic to go on this bearer
    * \returns bearer ID
    */
-  uint8_t ActivateDedicatedEpsBearer (NetDeviceContainer ueDevices, EpsBearer bearer, Ptr<EpcTft> tft);
+  uint8_t ActivateDedicatedEpsBearer (NetDeviceContainer ueDevices, EpsBearer bearer,
+                                      Ptr<EpcTft> tft);
 
   /**
    * Activate a dedicated EPS bearer on a given UE device.
@@ -469,14 +468,15 @@ public:
 
   /**
    *  \brief Manually trigger dedicated bearer de-activation at specific simulation time
-   *  \param ueDevice the UE on which dedicated bearer to be de-activated must be of the type LteUeNetDevice
-   *  \param enbDevice eNB, must be of the type LteEnbNetDevice
-   *  \param bearerId Bearer Identity which is to be de-activated
+   *  \param ueDevice the UE on which dedicated bearer to be de-activated must be of the type
+   * LteUeNetDevice \param enbDevice eNB, must be of the type LteEnbNetDevice \param bearerId Bearer
+   * Identity which is to be de-activated
    *
    *  \warning Requires the use of EPC mode. See SetEpcHelper() method.
    */
 
-  void DeActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice, uint8_t bearerId);
+  void DeActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice,
+                                     uint8_t bearerId);
   /**
    * Create an X2 interface between all the eNBs in a given set.
    *
@@ -505,9 +505,8 @@ public:
    *
    * \warning Requires the use of EPC mode. See SetEpcHelper() method
    */
-  void HandoverRequest (Time hoTime, Ptr<NetDevice> ueDev,
-                        Ptr<NetDevice> sourceEnbDev, Ptr<NetDevice> targetEnbDev);
-
+  void HandoverRequest (Time hoTime, Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev,
+                        Ptr<NetDevice> targetEnbDev);
 
   /**
    * Manually trigger an X2-based handover.
@@ -521,8 +520,8 @@ public:
    *
    * \warning Requires the use of EPC mode. See SetEpcHelper() method
    */
-  void HandoverRequest (Time hoTime, Ptr<NetDevice> ueDev,
-                        Ptr<NetDevice> sourceEnbDev, uint16_t targetCellId);
+  void HandoverRequest (Time hoTime, Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev,
+                        uint16_t targetCellId);
 
   /**
    * Activate a Data Radio Bearer on a given UE devices (for LTE-only simulation).
@@ -530,7 +529,7 @@ public:
    * \param ueDevices the set of UE devices
    * \param bearer the characteristics of the bearer to be activated
    */
-  void ActivateDataRadioBearer (NetDeviceContainer ueDevices,  EpsBearer bearer);
+  void ActivateDataRadioBearer (NetDeviceContainer ueDevices, EpsBearer bearer);
 
   /**
    * Activate a Data Radio Bearer on a UE device (for LTE-only simulation).
@@ -540,7 +539,7 @@ public:
    * \param ueDevice the UE device
    * \param bearer the characteristics of the bearer to be activated
    */
-  void ActivateDataRadioBearer (Ptr<NetDevice> ueDevice,  EpsBearer bearer);
+  void ActivateDataRadioBearer (Ptr<NetDevice> ueDevice, EpsBearer bearer);
 
   /**
    * Set the type of fading model to be used in both DL and UL.
@@ -557,7 +556,7 @@ public:
    * \param n the name of the attribute
    * \param v the value of the attribute
    */
-  void SetFadingModelAttribute (std::string n, const AttributeValue &v);
+  void SetFadingModelAttribute (std::string n, const AttributeValue& v);
 
   /**
    * Enables full-blown logging for major components of the LENA architecture.
@@ -656,7 +655,7 @@ public:
    *          LteNetDevice should be modified to use a fixed stream
    * \param stream first stream index to use
    * \return the number of stream indices (possibly zero) that have been assigned
-  */
+   */
   int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
 
   /**
@@ -664,19 +663,16 @@ public:
    */
   Ptr<SpectrumChannel> GetUplinkSpectrumChannel (void) const;
 
-
   /**
    * \return a pointer to the SpectrumChannel instance used for the downlink
    */
   Ptr<SpectrumChannel> GetDownlinkSpectrumChannel (void) const;
-
 
 protected:
   // inherited from Object
   virtual void DoInitialize (void);
 
 private:
-
   /**
    * Configure the component carriers
    *
@@ -685,7 +681,8 @@ private:
    * \param ulbw uplink bandwidth for each CC
    * \param dlbw downlink bandwidth for each CC
    */
-  void DoComponentCarrierConfigure (uint32_t ulEarfcn, uint32_t dlEarfcn, uint16_t ulbw, uint16_t dlbw);
+  void DoComponentCarrierConfigure (uint32_t ulEarfcn, uint32_t dlEarfcn, uint16_t ulbw,
+                                    uint16_t dlbw);
   /**
    * Create an eNodeB device (LteEnbNetDevice) on the given node.
    * \param n the node where the device is to be installed
@@ -711,10 +708,7 @@ private:
    * This method is normally scheduled by HandoverRequest() to run at a specific
    * time where a manual handover is desired by the simulation user.
    */
-  void DoHandoverRequest (Ptr<NetDevice> ueDev,
-                          Ptr<NetDevice> sourceEnbDev,
-                          uint16_t targetCellId);
-
+  void DoHandoverRequest (Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev, uint16_t targetCellId);
 
   /**
    *  \brief The actual function to trigger a manual bearer de-activation
@@ -725,7 +719,8 @@ private:
    *  This method is normally scheduled by DeActivateDedicatedEpsBearer() to run at a specific
    *  time when a manual bearer de-activation is desired by the simulation user.
    */
-  void DoDeActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice, uint8_t bearerId);
+  void DoDeActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice,
+                                       uint8_t bearerId);
 
   /// Function that performs a channel model initialization of all component carriers
   void ChannelModelInitialization (void);
@@ -739,7 +734,7 @@ private:
   /// The uplink LTE channel used in the simulation.
   Ptr<SpectrumChannel> m_uplinkChannel;
   /// The path loss model used in the downlink channel.
-  Ptr<Object>  m_downlinkPathlossModel;
+  Ptr<Object> m_downlinkPathlossModel;
   /// The path loss model used in the uplink channel.
   Ptr<Object> m_uplinkPathlossModel;
 
@@ -841,18 +836,15 @@ private:
   /**
    * This contains all the information about each component carrier
    */
-  std::map< uint8_t, ComponentCarrier > m_componentCarrierPhyParams;
+  std::map<uint8_t, ComponentCarrier> m_componentCarrierPhyParams;
 
   /**
    * Number of component carriers that will be installed by default at eNodeB and UE devices.
    */
   uint16_t m_noOfCcs;
 
-};   // end of `class LteHelper`
-
+}; // end of `class LteHelper`
 
 } // namespace ns3
-
-
 
 #endif // LTE_HELPER_H

@@ -18,32 +18,30 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/test.h"
-#include "ns3/socket-factory.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/simple-channel.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/socket.h"
 #include "ns3/boolean.h"
 #include "ns3/enum.h"
-
-#include "ns3/log.h"
-#include "ns3/node.h"
+#include "ns3/icmpv4-l4-protocol.h"
 #include "ns3/inet-socket-address.h"
-
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-l3-protocol.h"
-#include "ns3/icmpv4-l4-protocol.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/rip.h"
-#include "ns3/rip-helper.h"
-#include "ns3/node-container.h"
 #include "ns3/ipv4-static-routing.h"
+#include "ns3/log.h"
+#include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/rip-helper.h"
+#include "ns3/rip.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/udp-socket-factory.h"
 
-#include <string>
 #include <limits>
+#include <string>
 
 using namespace ns3;
 
@@ -82,27 +80,28 @@ public:
 };
 
 Ipv4RipTest::Ipv4RipTest ()
-  : TestCase ("RIP")
+    : TestCase ("RIP")
 {
 }
 
-void Ipv4RipTest::ReceivePkt (Ptr<Socket> socket)
+void
+Ipv4RipTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "Received Packet size is not equal to the Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (),
+                         "Received Packet size is not equal to the Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
 Ipv4RipTest::DoSendData (Ptr<Socket> socket, std::string to)
 {
   Address realTo = InetSocketAddress (Ipv4Address (to.c_str ()), 1234);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, "100");
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
 }
 
 void
@@ -242,15 +241,18 @@ Ipv4RipTest::DoRun (void)
   Ipv4InterfaceContainer iic4 = ipv4.Assign (net4);
 
   Ptr<Ipv4StaticRouting> staticRouting;
-  staticRouting = Ipv4RoutingHelper::GetRouting <Ipv4StaticRouting> (txNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
-  staticRouting->SetDefaultRoute ("10.0.1.2", 1 );
-  staticRouting = Ipv4RoutingHelper::GetRouting <Ipv4StaticRouting> (rxNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
-  staticRouting->SetDefaultRoute ("10.0.2.1", 1 );
+  staticRouting = Ipv4RoutingHelper::GetRouting<Ipv4StaticRouting> (
+      txNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
+  staticRouting->SetDefaultRoute ("10.0.1.2", 1);
+  staticRouting = Ipv4RoutingHelper::GetRouting<Ipv4StaticRouting> (
+      rxNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
+  staticRouting->SetDefaultRoute ("10.0.2.1", 1);
 
   // Create the UDP sockets
   Ptr<SocketFactory> rxSocketFactory = rxNode->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("10.0.2.2"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("10.0.2.2"), 1234)), 0,
+                         "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&Ipv4RipTest::ReceivePkt, this));
 
   Ptr<SocketFactory> txSocketFactory = txNode->GetObject<UdpSocketFactory> ();
@@ -267,7 +269,6 @@ Ipv4RipTest::DoRun (void)
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup internet-test
@@ -304,27 +305,28 @@ public:
 };
 
 Ipv4RipCountToInfinityTest::Ipv4RipCountToInfinityTest ()
-  : TestCase ("RIP counting to infinity")
+    : TestCase ("RIP counting to infinity")
 {
 }
 
-void Ipv4RipCountToInfinityTest::ReceivePkt (Ptr<Socket> socket)
+void
+Ipv4RipCountToInfinityTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "Received Packet size is not equal to the Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (),
+                         "Received Packet size is not equal to the Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
 Ipv4RipCountToInfinityTest::DoSendData (Ptr<Socket> socket, std::string to)
 {
   Address realTo = InetSocketAddress (Ipv4Address (to.c_str ()), 1234);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, "100");
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
 }
 
 void
@@ -471,16 +473,18 @@ Ipv4RipCountToInfinityTest::DoRun (void)
   Ipv4InterfaceContainer iic4 = ipv4.Assign (net4);
 
   Ptr<Ipv4StaticRouting> staticRouting;
-  staticRouting = Ipv4RoutingHelper::GetRouting <Ipv4StaticRouting> (txNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
-  staticRouting->SetDefaultRoute ("10.0.1.2", 1 );
-  staticRouting = Ipv4RoutingHelper::GetRouting <Ipv4StaticRouting> (rxNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
-  staticRouting->SetDefaultRoute ("10.0.2.1", 1 );
-
+  staticRouting = Ipv4RoutingHelper::GetRouting<Ipv4StaticRouting> (
+      txNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
+  staticRouting->SetDefaultRoute ("10.0.1.2", 1);
+  staticRouting = Ipv4RoutingHelper::GetRouting<Ipv4StaticRouting> (
+      rxNode->GetObject<Ipv4> ()->GetRoutingProtocol ());
+  staticRouting->SetDefaultRoute ("10.0.2.1", 1);
 
   // Create the UDP sockets
   Ptr<SocketFactory> rxSocketFactory = rxNode->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("10.0.2.2"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("10.0.2.2"), 1234)), 0,
+                         "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&Ipv4RipCountToInfinityTest::ReceivePkt, this));
 
   Ptr<SocketFactory> txSocketFactory = txNode->GetObject<UdpSocketFactory> ();
@@ -495,7 +499,6 @@ Ipv4RipCountToInfinityTest::DoRun (void)
   Simulator::Destroy ();
 }
 
-
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -504,7 +507,7 @@ Ipv4RipCountToInfinityTest::DoRun (void)
  */
 class Ipv4RipSplitHorizonStrategyTest : public TestCase
 {
-  Rip::SplitHorizonType_e m_setStrategy;      //!< Strategy set.
+  Rip::SplitHorizonType_e m_setStrategy; //!< Strategy set.
   Rip::SplitHorizonType_e m_detectedStrategy; //!< Strategy detected.
 
 public:
@@ -524,18 +527,21 @@ public:
 };
 
 Ipv4RipSplitHorizonStrategyTest::Ipv4RipSplitHorizonStrategyTest (Rip::SplitHorizonType_e strategy)
-  : TestCase ("RIP Split Horizon strategy")
+    : TestCase ("RIP Split Horizon strategy")
 {
   m_setStrategy = strategy;
 }
 
-void Ipv4RipSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
+void
+Ipv4RipSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   Address srcAddr;
-  Ptr<Packet> receivedPacketProbe = socket->RecvFrom (std::numeric_limits<uint32_t>::max (), 0, srcAddr);
-  NS_TEST_ASSERT_MSG_EQ (availableData, receivedPacketProbe->GetSize (), "Received Packet size is not equal to the Rx buffer size");
+  Ptr<Packet> receivedPacketProbe
+      = socket->RecvFrom (std::numeric_limits<uint32_t>::max (), 0, srcAddr);
+  NS_TEST_ASSERT_MSG_EQ (availableData, receivedPacketProbe->GetSize (),
+                         "Received Packet size is not equal to the Rx buffer size");
   Ipv4Address senderAddress = InetSocketAddress::ConvertFrom (srcAddr).GetIpv4 ();
 
   if (senderAddress == "192.168.0.2")
@@ -546,8 +552,7 @@ void Ipv4RipSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
       std::list<RipRte> rtes = hdr.GetRteList ();
 
       // validate the RTEs before processing
-      for (std::list<RipRte>::iterator iter = rtes.begin ();
-          iter != rtes.end (); iter++)
+      for (std::list<RipRte>::iterator iter = rtes.begin (); iter != rtes.end (); iter++)
         {
           if (iter->GetPrefix () == "10.0.1.0")
             {
@@ -562,14 +567,15 @@ void Ipv4RipSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
                   correct = true;
                   m_detectedStrategy = Rip::NO_SPLIT_HORIZON;
                 }
-              NS_TEST_EXPECT_MSG_EQ (correct, true, "RIP: unexpected metric value: " << iter->GetRouteMetric ());
+              NS_TEST_EXPECT_MSG_EQ (correct, true,
+                                     "RIP: unexpected metric value: " << iter->GetRouteMetric ());
             }
         }
     }
 
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
@@ -666,8 +672,10 @@ Ipv4RipSplitHorizonStrategyTest::DoRun (void)
   Ptr<SocketFactory> rxSocketFactory = listener->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
   rxSocket->BindToNetDevice (listenerDev);
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("224.0.0.9"), 520)), 0, "trivial");
-  rxSocket->SetRecvCallback (MakeCallback (&Ipv4RipSplitHorizonStrategyTest::ReceivePktProbe, this));
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("224.0.0.9"), 520)), 0,
+                         "trivial");
+  rxSocket->SetRecvCallback (
+      MakeCallback (&Ipv4RipSplitHorizonStrategyTest::ReceivePktProbe, this));
 
   // ------ Now the tests ------------
 
@@ -681,7 +689,6 @@ Ipv4RipSplitHorizonStrategyTest::DoRun (void)
   Simulator::Destroy ();
 }
 
-
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -691,7 +698,8 @@ Ipv4RipSplitHorizonStrategyTest::DoRun (void)
 class Ipv4RipTestSuite : public TestSuite
 {
 public:
-  Ipv4RipTestSuite () : TestSuite ("ipv4-rip", UNIT)
+  Ipv4RipTestSuite ()
+      : TestSuite ("ipv4-rip", UNIT)
   {
     AddTestCase (new Ipv4RipTest, TestCase::QUICK);
     AddTestCase (new Ipv4RipCountToInfinityTest, TestCase::QUICK);

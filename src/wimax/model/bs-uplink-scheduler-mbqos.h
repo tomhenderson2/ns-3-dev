@@ -23,18 +23,19 @@
 #ifndef UPLINK_SCHEDULER_MBQOS_H
 #define UPLINK_SCHEDULER_MBQOS_H
 
-#include <stdint.h>
-#include "ul-mac-messages.h"
-#include "ns3/nstime.h"
-#include "wimax-phy.h"
-#include "ul-job.h"
-#include "service-flow-record.h"
-#include "ns3/object.h"
 #include "bs-uplink-scheduler.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "service-flow-record.h"
 #include "service-flow.h"
+#include "ul-job.h"
+#include "ul-mac-messages.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 class BaseStationNetDevice;
 class SSRecord;
 class ServiceFlow;
@@ -62,9 +63,10 @@ class UlJob;
  * requirement of both rtPS and nrtPS connections is guaranteed
  * over a window of duration T .
  * Implementation of uplink scheduler:
- * Freitag, J.; da Fonseca, N.L.S., "Uplink Scheduling with Quality of Service in IEEE 802.16 Networks,"
- * Global Telecommunications Conference, 2007. GLOBECOM '07. IEEE , vol., no., pp.2503-2508, 26-30 Nov. 2007
- * URL: http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4411386&isnumber=4410910
+ * Freitag, J.; da Fonseca, N.L.S., "Uplink Scheduling with Quality of Service in IEEE 802.16
+ * Networks," Global Telecommunications Conference, 2007. GLOBECOM '07. IEEE , vol., no.,
+ * pp.2503-2508, 26-30 Nov. 2007 URL:
+ * http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4411386&isnumber=4410910
  */
 class UplinkSchedulerMBQoS : public UplinkScheduler
 {
@@ -98,7 +100,8 @@ public:
    * \param sendDcd send DCD if true
    * \param sendUcd send UCD if true
    */
-  void GetChannelDescriptorsToUpdate (bool &updateDcd, bool &updateUcd, bool &sendDcd, bool &sendUcd);
+  void GetChannelDescriptorsToUpdate (bool& updateDcd, bool& updateUcd, bool& sendDcd,
+                                      bool& sendUcd);
   /**
    * Calculate allocation start time
    * \returns the allocation start time
@@ -111,10 +114,8 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void AddUplinkAllocation (OfdmUlMapIe &ulMapIe,
-                            const uint32_t &allocationSize,
-                            uint32_t &symbolsToAllocation,
-                            uint32_t &availableSymbols);
+  void AddUplinkAllocation (OfdmUlMapIe& ulMapIe, const uint32_t& allocationSize,
+                            uint32_t& symbolsToAllocation, uint32_t& availableSymbols);
 
   /**
    * Schedule function
@@ -129,12 +130,11 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void ServiceUnsolicitedGrants (const SSRecord *ssRecord,
+  void ServiceUnsolicitedGrants (const SSRecord* ssRecord,
                                  enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe &ulMapIe,
+                                 OfdmUlMapIe& ulMapIe,
                                  const WimaxPhy::ModulationType modulationType,
-                                 uint32_t &symbolsToAllocation,
-                                 uint32_t &availableSymbols);
+                                 uint32_t& symbolsToAllocation, uint32_t& availableSymbols);
   /**
    * Service bandwidth requests
    * \param ssRecord the SS record
@@ -144,12 +144,11 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void ServiceBandwidthRequests (const SSRecord *ssRecord,
+  void ServiceBandwidthRequests (const SSRecord* ssRecord,
                                  enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe &ulMapIe,
+                                 OfdmUlMapIe& ulMapIe,
                                  const WimaxPhy::ModulationType modulationType,
-                                 uint32_t &symbolsToAllocation,
-                                 uint32_t &availableSymbols);
+                                 uint32_t& symbolsToAllocation, uint32_t& availableSymbols);
   /**
    * Service bandwidth requests
    * \param serviceFlow the service flow
@@ -160,24 +159,23 @@ public:
    * \param availableSymbols the available symbols
    * \returns true if successful
    */
-  bool ServiceBandwidthRequests (ServiceFlow *serviceFlow,
+  bool ServiceBandwidthRequests (ServiceFlow* serviceFlow,
                                  enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe &ulMapIe,
+                                 OfdmUlMapIe& ulMapIe,
                                  const WimaxPhy::ModulationType modulationType,
-                                 uint32_t &symbolsToAllocation,
-                                 uint32_t &availableSymbols);
+                                 uint32_t& symbolsToAllocation, uint32_t& availableSymbols);
   /**
    * Allocate initial ranging interval
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void AllocateInitialRangingInterval (uint32_t &symbolsToAllocation, uint32_t &availableSymbols);
+  void AllocateInitialRangingInterval (uint32_t& symbolsToAllocation, uint32_t& availableSymbols);
   /**
    * Setup service flow
    * \param ssRecord the SS record
    * \param serviceFlow the service flow
    */
-  void SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *serviceFlow);
+  void SetupServiceFlow (SSRecord* ssRecord, ServiceFlow* serviceFlow);
 
   /**
    * \param availableSymbols available symbols in the uplink frame
@@ -189,7 +187,7 @@ public:
    * the next one, and the amount of bandwidth requested is less than
    * or equal to the amount of available bytes in the next uplink frame.
    */
-  void CheckDeadline (uint32_t &availableSymbols);
+  void CheckDeadline (uint32_t& availableSymbols);
 
   /**
    * \param availableSymbols available symbols in the uplink frame.
@@ -200,7 +198,7 @@ public:
    * according to the priority values. Finally, while there is available
    * bandwidth, the scheduler migrate the requests to the high priority queue.
    */
-  void CheckMinimumBandwidth (uint32_t &availableSymbols);
+  void CheckMinimumBandwidth (uint32_t& availableSymbols);
 
   /**
    * \brief Reset the current window.
@@ -224,7 +222,7 @@ public:
    */
   Ptr<UlJob> DequeueJob (UlJob::JobPriority priority);
 
-  void ProcessBandwidthRequest (const BandwidthRequestHeader &bwRequestHdr);
+  void ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr);
 
   /**
    * \param serviceFlow Service flow of connection
@@ -232,7 +230,7 @@ public:
    *
    * \brief Calculates deadline of a request.
    */
-  Time DetermineDeadline (ServiceFlow *serviceFlow);
+  Time DetermineDeadline (ServiceFlow* serviceFlow);
 
   /**
    * This method is called once to initialize window.
@@ -245,7 +243,7 @@ public:
    *
    * Sum the amount of symbols of each job of a queue
    */
-  uint32_t CountSymbolsQueue (std::list<Ptr<UlJob> > jobs);
+  uint32_t CountSymbolsQueue (std::list<Ptr<UlJob>> jobs);
 
   /**
    * \param job job
@@ -259,7 +257,7 @@ public:
    * Set requested bandwidth
    * \param sfr the service flow record
    */
-  void OnSetRequestedBandwidth (ServiceFlowRecord *sfr);
+  void OnSetRequestedBandwidth (ServiceFlowRecord* sfr);
 
   /**
    * \param ssRecord Subscriber station record
@@ -269,8 +267,8 @@ public:
    *
    * Create and fill information of a job.
    */
-  Ptr<UlJob>
-  CreateUlJob (SSRecord *ssRecord, enum ServiceFlow::SchedulingType schedType, ReqType reqType);
+  Ptr<UlJob> CreateUlJob (SSRecord* ssRecord, enum ServiceFlow::SchedulingType schedType,
+                          ReqType reqType);
 
   /**
    * \param serviceFlow ServiceFlow
@@ -278,8 +276,7 @@ public:
    *
    * Get pending size.
    */
-  uint32_t
-  GetPendingSize (ServiceFlow* serviceFlow);
+  uint32_t GetPendingSize (ServiceFlow* serviceFlow);
 
   /**
    * Service bandwidth requests bytes.
@@ -292,19 +289,20 @@ public:
    * \param allocationSizeBytes the allocation size in bytes
    * \returns true if successful
    */
-  bool
-  ServiceBandwidthRequestsBytes (ServiceFlow *serviceFlow,
-                                 enum ServiceFlow::SchedulingType schedulingType, OfdmUlMapIe &ulMapIe,
-                                 const WimaxPhy::ModulationType modulationType,
-                                 uint32_t &symbolsToAllocation, uint32_t &availableSymbols, uint32_t allocationSizeBytes);
+  bool ServiceBandwidthRequestsBytes (ServiceFlow* serviceFlow,
+                                      enum ServiceFlow::SchedulingType schedulingType,
+                                      OfdmUlMapIe& ulMapIe,
+                                      const WimaxPhy::ModulationType modulationType,
+                                      uint32_t& symbolsToAllocation, uint32_t& availableSymbols,
+                                      uint32_t allocationSizeBytes);
 
 private:
   std::list<OfdmUlMapIe> m_uplinkAllocations; ///< uplink allocations
 
   // queues for scheduler
-  std::list<Ptr<UlJob> > m_uplinkJobs_high; ///< uplink jobs high priority
-  std::list<Ptr<UlJob> > m_uplinkJobs_inter; ///< uplink jobs intermedite priority
-  std::list<Ptr<UlJob> > m_uplinkJobs_low; ///< uplink jobs low priority
+  std::list<Ptr<UlJob>> m_uplinkJobs_high; ///< uplink jobs high priority
+  std::list<Ptr<UlJob>> m_uplinkJobs_inter; ///< uplink jobs intermedite priority
+  std::list<Ptr<UlJob>> m_uplinkJobs_low; ///< uplink jobs low priority
 
   // interval to reset window
   Time m_windowInterval; ///< windows interval

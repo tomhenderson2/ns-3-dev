@@ -54,23 +54,23 @@
 //    ./ns3 run tap-csma&
 //    ping 10.1.1.2
 //
-#include <iostream>
-#include <fstream>
-
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/wifi-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
 #include "ns3/tap-bridge-module.h"
+#include "ns3/wifi-module.h"
+
+#include <fstream>
+#include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("TapCsmaExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   std::string mode = "ConfigureLocal";
   std::string tapName = "thetap";

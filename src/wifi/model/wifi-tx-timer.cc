@@ -18,22 +18,22 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "wifi-tx-timer.h"
+
+#include "ns3/log.h"
 #include "wifi-mac-queue-item.h"
-#include "wifi-tx-vector.h"
 #include "wifi-psdu.h"
+#include "wifi-tx-vector.h"
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WifiTxTimer");
 
 WifiTxTimer::WifiTxTimer ()
-  : m_timeoutEvent (),
-    m_reason (NOT_RUNNING),
-    m_impl (nullptr),
-    m_end (Seconds (0))
+    : m_timeoutEvent ()
+    , m_reason (NOT_RUNNING)
+    , m_impl (nullptr)
+    , m_end (Seconds (0))
 {
 }
 
@@ -51,7 +51,7 @@ WifiTxTimer::Reschedule (const Time& delay)
   if (m_timeoutEvent.IsRunning ())
     {
       NS_LOG_DEBUG ("Rescheduling " << GetReasonString (m_reason) << " timeout in "
-                    << delay.As (Time::US));
+                                    << delay.As (Time::US));
       Time end = Simulator::Now () + delay;
       // If timer expiration is postponed, we have to do nothing but updating
       // the timer expiration, because Expire() will reschedule itself to be
@@ -93,24 +93,24 @@ WifiTxTimer::GetReason (void) const
 std::string
 WifiTxTimer::GetReasonString (Reason reason) const
 {
-#define FOO(x) \
-case WAIT_ ## x: \
-  return # x; \
-  break;
+#define FOO(x)   \
+  case WAIT_##x: \
+    return #x;   \
+    break;
 
   switch (reason)
     {
     case NOT_RUNNING:
       return "NOT_RUNNING";
       break;
-    FOO (CTS);
-    FOO (NORMAL_ACK);
-    FOO (BLOCK_ACK);
-    FOO (NORMAL_ACK_AFTER_DL_MU_PPDU);
-    FOO (BLOCK_ACKS_IN_TB_PPDU);
-    FOO (TB_PPDU_AFTER_BASIC_TF);
-    FOO (QOS_NULL_AFTER_BSRP_TF);
-    FOO (BLOCK_ACK_AFTER_TB_PPDU);
+      FOO (CTS);
+      FOO (NORMAL_ACK);
+      FOO (BLOCK_ACK);
+      FOO (NORMAL_ACK_AFTER_DL_MU_PPDU);
+      FOO (BLOCK_ACKS_IN_TB_PPDU);
+      FOO (TB_PPDU_AFTER_BASIC_TF);
+      FOO (QOS_NULL_AFTER_BSRP_TF);
+      FOO (BLOCK_ACK_AFTER_TB_PPDU);
     default:
       NS_ABORT_MSG ("Unknown reason");
     }
@@ -183,4 +183,4 @@ WifiTxTimer::FeedTraceSource (WifiPsduMap* psduMap, std::set<Mac48Address>* miss
     }
 }
 
-} //namespace ns3
+} // namespace ns3

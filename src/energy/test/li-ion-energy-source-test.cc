@@ -18,17 +18,16 @@
  * Author: Andrea Sacco <andrea.sacco85@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/simple-device-energy-model.h"
 #include "ns3/li-ion-energy-source.h"
+#include "ns3/log.h"
 #include "ns3/node.h"
+#include "ns3/simple-device-energy-model.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LiIonEnergySourceTestSuite");
-
 
 /**
  * \ingroup energy-tests
@@ -47,7 +46,7 @@ public:
 };
 
 LiIonEnergyTestCase::LiIonEnergyTestCase ()
-  : TestCase ("Li-Ion energy source test case")
+    : TestCase ("Li-Ion energy source test case")
 {
 }
 
@@ -79,8 +78,7 @@ LiIonEnergyTestCase::DoRun ()
   Simulator::Run ();
   Simulator::Destroy ();
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (es->GetSupplyVoltage (), 3.6, 1.0e-3,
-                             "Incorrect consumed energy!");
+  NS_TEST_ASSERT_MSG_EQ_TOL (es->GetSupplyVoltage (), 3.6, 1.0e-3, "Incorrect consumed energy!");
 }
 
 /**
@@ -95,7 +93,7 @@ public:
 };
 
 LiIonEnergySourceTestSuite::LiIonEnergySourceTestSuite ()
-  : TestSuite ("li-ion-energy-source", UNIT)
+    : TestSuite ("li-ion-energy-source", UNIT)
 {
   AddTestCase (new LiIonEnergyTestCase, TestCase::QUICK);
 }

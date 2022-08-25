@@ -45,29 +45,30 @@
 // two for the remaining energy on each node and two for the state transitions
 // of each node.
 
+#include "ns3/basic-energy-source-helper.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/mobility-model.h"
 #include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/mobility-model.h"
 #include "ns3/on-off-helper.h"
 #include "ns3/packet-sink-helper.h"
-#include "ns3/basic-energy-source-helper.h"
+#include "ns3/string.h"
+#include "ns3/wifi-net-device.h"
 #include "ns3/wifi-radio-energy-model-helper.h"
 #include "ns3/wifi-utils.h"
-#include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WifiSleep");
 
 template <int node>
-void RemainingEnergyTrace (double oldValue, double newValue)
+void
+RemainingEnergyTrace (double oldValue, double newValue)
 {
   std::stringstream ss;
   ss << "energy_" << node << ".log";
@@ -78,17 +79,20 @@ void RemainingEnergyTrace (double oldValue, double newValue)
 }
 
 template <int node>
-void PhyStateTrace (std::string context, Time start, Time duration, WifiPhyState state)
+void
+PhyStateTrace (std::string context, Time start, Time duration, WifiPhyState state)
 {
   std::stringstream ss;
   ss << "state_" << node << ".log";
 
   static std::fstream f (ss.str ().c_str (), std::ios::out);
 
-  f << Simulator::Now ().GetSeconds () << "    state=" << state << " start=" << start << " duration=" << duration << std::endl;
+  f << Simulator::Now ().GetSeconds () << "    state=" << state << " start=" << start
+    << " duration=" << duration << std::endl;
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string dataRate = "1Mbps";
   uint32_t packetSize = 1000; // bytes
@@ -111,7 +115,10 @@ int main (int argc, char *argv[])
   cmd.AddValue ("voltage", "Supply voltage (Joule)", voltage);
   cmd.AddValue ("txPowerStart", "Minimum available transmission level (dbm)", txPowerStart);
   cmd.AddValue ("txPowerEnd", "Maximum available transmission level (dbm)", txPowerEnd);
-  cmd.AddValue ("nTxPowerLevels", "Number of transmission power levels available between txPowerStart and txPowerEnd included", nTxPowerLevels);
+  cmd.AddValue (
+      "nTxPowerLevels",
+      "Number of transmission power levels available between txPowerStart and txPowerEnd included",
+      nTxPowerLevels);
   cmd.AddValue ("txPowerLevel", "Transmission power level", txPowerLevel);
   cmd.AddValue ("idleCurrent", "The radio Idle current in Ampere", idleCurrent);
   cmd.AddValue ("txCurrent", "The radio Tx current in Ampere", txCurrent);
@@ -125,7 +132,7 @@ int main (int argc, char *argv[])
   WifiHelper wifi;
   if (verbose)
     {
-      wifi.EnableLogComponents ();  // Turn on all Wifi logging
+      wifi.EnableLogComponents (); // Turn on all Wifi logging
     }
   wifi.SetStandard (WIFI_STANDARD_80211b);
 
@@ -139,7 +146,8 @@ int main (int argc, char *argv[])
 
   // Add a mac and set the selected tx power level
   WifiMacHelper wifiMac;
-  wifi.SetRemoteStationManager ("ns3::ArfWifiManager", "DefaultTxPowerLevel", UintegerValue (txPowerLevel));
+  wifi.SetRemoteStationManager ("ns3::ArfWifiManager", "DefaultTxPowerLevel",
+                                UintegerValue (txPowerLevel));
   // Set it to adhoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
   NetDeviceContainer devices = wifi.Install (wifiPhy, wifiMac, c);
@@ -191,14 +199,13 @@ int main (int argc, char *argv[])
   radioEnergyHelper.Set ("IdleCurrentA", DoubleValue (idleCurrent));
   radioEnergyHelper.Set ("TxCurrentA", DoubleValue (txCurrent));
 
-  // compute the efficiency of the power amplifier (eta) assuming that the provided value for tx current
-  // corresponds to the minimum tx power level
+  // compute the efficiency of the power amplifier (eta) assuming that the provided value for tx
+  // current corresponds to the minimum tx power level
   double eta = DbmToW (txPowerStart) / ((txCurrent - idleCurrent) * voltage);
 
-  radioEnergyHelper.SetTxCurrentModel ("ns3::LinearWifiTxCurrentModel",
-                                       "Voltage", DoubleValue (voltage),
-                                       "IdleCurrent", DoubleValue (idleCurrent),
-                                       "Eta", DoubleValue (eta));
+  radioEnergyHelper.SetTxCurrentModel ("ns3::LinearWifiTxCurrentModel", "Voltage",
+                                       DoubleValue (voltage), "IdleCurrent",
+                                       DoubleValue (idleCurrent), "Eta", DoubleValue (eta));
 
   // install an energy source on each node
   for (NodeContainer::Iterator n = c.Begin (); n != c.End (); n++)
@@ -220,8 +227,10 @@ int main (int argc, char *argv[])
     }
 
   // Tracing
-  eSources.Get (0)->TraceConnectWithoutContext ("RemainingEnergy", MakeCallback (&RemainingEnergyTrace<0>));
-  eSources.Get (1)->TraceConnectWithoutContext ("RemainingEnergy", MakeCallback (&RemainingEnergyTrace<1>));
+  eSources.Get (0)->TraceConnectWithoutContext ("RemainingEnergy",
+                                                MakeCallback (&RemainingEnergyTrace<0>));
+  eSources.Get (1)->TraceConnectWithoutContext ("RemainingEnergy",
+                                                MakeCallback (&RemainingEnergyTrace<1>));
 
   Config::Connect ("/NodeList/0/DeviceList/*/Phy/State/State", MakeCallback (&PhyStateTrace<0>));
   Config::Connect ("/NodeList/1/DeviceList/*/Phy/State/State", MakeCallback (&PhyStateTrace<1>));

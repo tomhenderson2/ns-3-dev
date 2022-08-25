@@ -21,12 +21,13 @@
 #ifndef RAW_TEXT_CONFIG_H
 #define RAW_TEXT_CONFIG_H
 
-#include <string>
-#include <fstream>
 #include "file-config.h"
 
-namespace ns3 {
+#include <fstream>
+#include <string>
 
+namespace ns3
+{
 /**
  * \ingroup configstore
  * \brief A class to enable saving of configuration store in a raw text file
@@ -42,9 +43,10 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   /// Config store output stream
-  std::ofstream *m_os;
+  std::ofstream* m_os;
 };
 
 /**
@@ -62,6 +64,7 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   /**
    * Parse (potentially multi-) line configs into type, name, and values.
@@ -75,7 +78,8 @@ private:
    * \returns true if all of type, name, and value parsed; false otherwise
    *
    */
-  virtual bool ParseLine (const std::string &line, std::string &type, std::string &name, std::string &value);
+  virtual bool ParseLine (const std::string& line, std::string& type, std::string& name,
+                          std::string& value);
 
   /**
    * Strip out attribute value
@@ -84,7 +88,7 @@ private:
    */
   std::string Strip (std::string value);
   /// Config store input stream
-  std::ifstream *m_is;
+  std::ifstream* m_is;
 };
 
 } // namespace ns3

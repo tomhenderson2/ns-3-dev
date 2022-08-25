@@ -20,21 +20,20 @@
 
 #include "service-flow-record.h"
 
-namespace ns3 {
-
-ServiceFlowRecord::ServiceFlowRecord (void)
-  : m_grantSize (0),
-    m_grantTimeStamp (Seconds (0)),
-    m_dlTimeStamp (Seconds (0)),
-    m_pktsSent (0),
-    m_pktsRcvd (0),
-    m_bytesSent (0),
-    m_bytesRcvd (0),
-    m_requestedBandwidth (0),
-    m_grantedBandwidth (0),
-    m_bwSinceLastExpiry (0)
+namespace ns3
 {
-
+ServiceFlowRecord::ServiceFlowRecord (void)
+    : m_grantSize (0)
+    , m_grantTimeStamp (Seconds (0))
+    , m_dlTimeStamp (Seconds (0))
+    , m_pktsSent (0)
+    , m_pktsRcvd (0)
+    , m_bytesSent (0)
+    , m_bytesRcvd (0)
+    , m_requestedBandwidth (0)
+    , m_grantedBandwidth (0)
+    , m_bwSinceLastExpiry (0)
+{
   m_lastGrantTime = Seconds (0);
   m_backlogged = 0;
   m_backloggedTemp = 0;
@@ -194,8 +193,7 @@ ServiceFlowRecord::SetGrantedBandwidthTemp (uint32_t grantedBandwidthTemp)
 }
 
 void
-ServiceFlowRecord::UpdateGrantedBandwidthTemp (
-  uint32_t grantedBandwidthTemp)
+ServiceFlowRecord::UpdateGrantedBandwidthTemp (uint32_t grantedBandwidthTemp)
 {
   m_grantedBandwidthTemp += grantedBandwidthTemp;
 }

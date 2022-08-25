@@ -22,12 +22,13 @@
 
 #include "mobility-model.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  *
- * \brief Mobility model for which the current position does not change once it has been set and until it is set again explicitly to a new value.
+ * \brief Mobility model for which the current position does not change once it has been set and
+ * until it is set again explicitly to a new value.
  */
 class ConstantPositionMobilityModel : public MobilityModel
 {
@@ -45,7 +46,7 @@ public:
 
 private:
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
 
   Vector m_position; //!< the constant position

@@ -20,12 +20,13 @@
 #ifndef NODE_CONTAINER_H
 #define NODE_CONTAINER_H
 
-#include <type_traits>
-#include <vector>
 #include "ns3/node.h"
 
-namespace ns3 {
+#include <type_traits>
+#include <vector>
 
+namespace ns3
+{
 /**
  * \brief keep track of a set of node pointers.
  *
@@ -278,8 +279,8 @@ private:
 // Implementation of the templates declared above
 ///////////////////////////////////////////////////////////
 
-namespace ns3 {
-
+namespace ns3
+{
 template <typename... Ts>
 NodeContainer::NodeContainer (const NodeContainer& nc, Ts&&... args)
 {

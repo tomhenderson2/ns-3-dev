@@ -21,10 +21,10 @@
 #ifndef UAN_TRANSDUCER_HD_H
 #define UAN_TRANSDUCER_HD_H
 
-#include "uan-transducer.h"
 #include "ns3/simulator.h"
-namespace ns3 {
-
+#include "uan-transducer.h"
+namespace ns3
+{
 /**
  * \ingroup uan
  *
@@ -51,7 +51,7 @@ public:
   virtual State GetState (void) const;
   virtual bool IsRx (void) const;
   virtual bool IsTx (void) const;
-  virtual const ArrivalList &GetArrivalList (void) const;
+  virtual const ArrivalList& GetArrivalList (void) const;
   virtual double ApplyRxGainDb (double rxPowerDb, UanTxMode mode);
   virtual void SetRxGainDb (double gainDb);
   virtual double GetRxGainDb (void);
@@ -60,18 +60,18 @@ public:
   virtual void SetChannel (Ptr<UanChannel> chan);
   virtual Ptr<UanChannel> GetChannel (void) const;
   virtual void AddPhy (Ptr<UanPhy>);
-  virtual const UanPhyList &GetPhyList (void) const;
+  virtual const UanPhyList& GetPhyList (void) const;
   virtual void Clear (void);
 
 private:
-  State m_state;              //!< Transducer state.
-  ArrivalList m_arrivalList;  //!< List of arriving packets which overlap in time.
-  UanPhyList m_phyList;       //!< List of physical layers attached above this tranducer.
-  Ptr<UanChannel> m_channel;  //!< The attached channel.
-  EventId m_endTxEvent;       //!< Event scheduled for end of transmission.
-  Time m_endTxTime;           //!< Time at which transmission will be completed.
-  bool m_cleared;             //!< Flab when we've been cleared.
-  double m_rxGainDb;          //!< Receive gain in dB.
+  State m_state; //!< Transducer state.
+  ArrivalList m_arrivalList; //!< List of arriving packets which overlap in time.
+  UanPhyList m_phyList; //!< List of physical layers attached above this tranducer.
+  Ptr<UanChannel> m_channel; //!< The attached channel.
+  EventId m_endTxEvent; //!< Event scheduled for end of transmission.
+  Time m_endTxTime; //!< Time at which transmission will be completed.
+  bool m_cleared; //!< Flab when we've been cleared.
+  double m_rxGainDb; //!< Receive gain in dB.
 
   /**
    * Remove an entry from the arrival list.
@@ -81,10 +81,11 @@ private:
   void RemoveArrival (UanPacketArrival arrival);
   /** Handle end of transmission event. */
   void EndTx (void);
+
 protected:
   virtual void DoDispose ();
 
-};  // class UanTransducerHd
+}; // class UanTransducerHd
 
 } // namespace ns3
 

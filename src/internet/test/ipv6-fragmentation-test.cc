@@ -23,43 +23,40 @@
  * This is the test code for ipv6-l3protocol.cc (only the fragmentation and reassembly part).
  */
 
-#include "ns3/test.h"
+#include "ns3/boolean.h"
 #include "ns3/config.h"
-#include "ns3/uinteger.h"
-#include "ns3/socket-factory.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/inet6-socket-address.h"
 #include "ns3/ipv4-raw-socket-factory.h"
+#include "ns3/ipv6-list-routing.h"
 #include "ns3/ipv6-raw-socket-factory.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/socket.h"
-#include "ns3/udp-socket.h"
-
+#include "ns3/ipv6-static-routing.h"
 #include "ns3/log.h"
 #include "ns3/node.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/boolean.h"
-
-#include "ns3/ipv6-static-routing.h"
-#include "ns3/ipv6-list-routing.h"
-#include "ns3/inet6-socket-address.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
+#include "ns3/udp-socket-factory.h"
+#include "ns3/udp-socket.h"
+#include "ns3/uinteger.h"
 #
 #include "ns3/arp-l3-protocol.h"
-#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/error-channel.h"
 #include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/icmpv6-l4-protocol.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-l3-protocol.h"
 #include "ns3/ipv4-list-routing.h"
 #include "ns3/ipv4-static-routing.h"
+#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/traffic-control-layer.h"
 #include "ns3/udp-l4-protocol.h"
 
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/traffic-control-layer.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/error-channel.h"
-
-#include <string>
 #include <limits>
 #include <netinet/in.h>
+#include <string>
 
 using namespace ns3;
 
@@ -71,7 +68,8 @@ class UdpSocketImpl;
  *
  * \brief Tag used in IPv6 Fragmentation Test
  */
-class IPv6TestTag : public Tag {
+class IPv6TestTag : public Tag
+{
 private:
   uint64_t token; //!< Token carried by the tag.
 public:
@@ -79,27 +77,57 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId () {
-    static TypeId tid = TypeId ("ns3::IPv6TestTag").SetParent<Tag> ().AddConstructor<IPv6TestTag> ();
+  static TypeId
+  GetTypeId ()
+  {
+    static TypeId tid
+        = TypeId ("ns3::IPv6TestTag").SetParent<Tag> ().AddConstructor<IPv6TestTag> ();
     return tid;
   }
-  virtual TypeId GetInstanceTypeId () const { return GetTypeId (); }
-  virtual uint32_t GetSerializedSize () const { return sizeof (token); }
-  virtual void Serialize (TagBuffer buffer) const { buffer.WriteU64 (token); }
-  virtual void Deserialize (TagBuffer buffer) { token = buffer.ReadU64 (); }
-  virtual void Print (std::ostream &os) const { os << "token=" << token; }
+  virtual TypeId
+  GetInstanceTypeId () const
+  {
+    return GetTypeId ();
+  }
+  virtual uint32_t
+  GetSerializedSize () const
+  {
+    return sizeof (token);
+  }
+  virtual void
+  Serialize (TagBuffer buffer) const
+  {
+    buffer.WriteU64 (token);
+  }
+  virtual void
+  Deserialize (TagBuffer buffer)
+  {
+    token = buffer.ReadU64 ();
+  }
+  virtual void
+  Print (std::ostream& os) const
+  {
+    os << "token=" << token;
+  }
   /**
    * \brief Set the token.
    * \param token The token.
    */
-  void SetToken (uint64_t token) { this->token = token; }
+  void
+  SetToken (uint64_t token)
+  {
+    this->token = token;
+  }
   /**
    * \brief Get the token.
    * \returns The token.
    */
-  uint64_t GetToken () { return token; }
+  uint64_t
+  GetToken ()
+  {
+    return token;
+  }
 };
-
 
 /**
  * \ingroup internet-test
@@ -109,18 +137,17 @@ public:
  */
 class Ipv6FragmentationTest : public TestCase
 {
-  Ptr<Packet> m_sentPacketClient;      //!< Packet sent by client.
-  Ptr<Packet> m_receivedPacketClient;  //!< Packet received by client.
-  Ptr<Packet> m_receivedPacketServer;  //!< Packet received by server.
+  Ptr<Packet> m_sentPacketClient; //!< Packet sent by client.
+  Ptr<Packet> m_receivedPacketClient; //!< Packet received by client.
+  Ptr<Packet> m_receivedPacketServer; //!< Packet received by server.
 
-
-  Ptr<Socket> m_socketServer;   //!< Server socket.
-  Ptr<Socket> m_socketClient;   //!< Client socket.
-  uint32_t m_dataSize;    //!< Data size.
-  uint8_t *m_data;        //!< Data.
-  uint32_t m_size;        //!< packet size.
-  uint8_t m_icmpType;     //!< ICMP type.
-  uint8_t m_icmpCode;     //!< ICMP code.
+  Ptr<Socket> m_socketServer; //!< Server socket.
+  Ptr<Socket> m_socketClient; //!< Client socket.
+  uint32_t m_dataSize; //!< Data size.
+  uint8_t* m_data; //!< Data.
+  uint32_t m_size; //!< packet size.
+  uint8_t m_icmpType; //!< ICMP type.
+  uint8_t m_icmpCode; //!< ICMP code.
 
 public:
   virtual void DoRun (void);
@@ -169,7 +196,7 @@ public:
    * \param fillSize The fill size.
    * \param dataSize The packet size.
    */
-  void SetFill (uint8_t *fill, uint32_t fillSize, uint32_t dataSize);
+  void SetFill (uint8_t* fill, uint32_t fillSize, uint32_t dataSize);
 
   /**
    * \brief Send a packet.
@@ -198,9 +225,8 @@ public:
   void HandleClientTx (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
 };
 
-
 Ipv6FragmentationTest::Ipv6FragmentationTest ()
-  : TestCase ("Verify the IPv6 layer 3 protocol fragmentation and reassembly")
+    : TestCase ("Verify the IPv6 layer 3 protocol fragmentation and reassembly")
 {
   m_socketServer = 0;
   m_data = 0;
@@ -212,7 +238,7 @@ Ipv6FragmentationTest::Ipv6FragmentationTest ()
 
 Ipv6FragmentationTest::~Ipv6FragmentationTest ()
 {
-  if ( m_data )
+  if (m_data)
     {
       delete[] m_data;
     }
@@ -220,11 +246,9 @@ Ipv6FragmentationTest::~Ipv6FragmentationTest ()
   m_dataSize = 0;
 }
 
-
 void
 Ipv6FragmentationTest::StartServer (Ptr<Node> ServerNode)
 {
-
   if (!m_socketServer)
     {
       TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
@@ -254,7 +278,6 @@ Ipv6FragmentationTest::HandleReadServer (Ptr<Socket> socket)
 void
 Ipv6FragmentationTest::StartClient (Ptr<Node> ClientNode)
 {
-
   if (!m_socketClient)
     {
       TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
@@ -283,21 +306,20 @@ Ipv6FragmentationTest::HandleReadClient (Ptr<Socket> socket)
 }
 
 void
-Ipv6FragmentationTest::HandleReadIcmpClient (Ipv6Address icmpSource,
-                                             uint8_t icmpTtl, uint8_t icmpType,
-                                             uint8_t icmpCode, uint32_t icmpInfo)
+Ipv6FragmentationTest::HandleReadIcmpClient (Ipv6Address icmpSource, uint8_t icmpTtl,
+                                             uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo)
 {
   m_icmpType = icmpType;
   m_icmpCode = icmpCode;
 }
 
 void
-Ipv6FragmentationTest::SetFill (uint8_t *fill, uint32_t fillSize, uint32_t dataSize)
+Ipv6FragmentationTest::SetFill (uint8_t* fill, uint32_t fillSize, uint32_t dataSize)
 {
   if (dataSize != m_dataSize)
     {
-      delete [] m_data;
-      m_data = new uint8_t [dataSize];
+      delete[] m_data;
+      m_data = new uint8_t[dataSize];
       m_dataSize = dataSize;
     }
 
@@ -319,7 +341,8 @@ Ipv6FragmentationTest::SetFill (uint8_t *fill, uint32_t fillSize, uint32_t dataS
   m_size = dataSize;
 }
 
-Ptr<Packet> Ipv6FragmentationTest::SendClient (void)
+Ptr<Packet>
+Ipv6FragmentationTest::SendClient (void)
 {
   Ptr<Packet> p;
   if (m_dataSize)
@@ -340,14 +363,19 @@ Ptr<Packet> Ipv6FragmentationTest::SendClient (void)
   return p;
 }
 
-void Ipv6FragmentationTest::HandleServerRx (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface)
+void
+Ipv6FragmentationTest::HandleServerRx (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface)
 {
-  NS_TEST_EXPECT_MSG_LT_OR_EQ (packet->GetSize (), ipv6->GetMtu (interface), "Received packet size > MTU: packetSizes: " << packet->GetSize ());
+  NS_TEST_EXPECT_MSG_LT_OR_EQ (packet->GetSize (), ipv6->GetMtu (interface),
+                               "Received packet size > MTU: packetSizes: " << packet->GetSize ());
 }
 
-void Ipv6FragmentationTest::HandleClientTx (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface)
+void
+Ipv6FragmentationTest::HandleClientTx (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface)
 {
-  NS_TEST_EXPECT_MSG_LT_OR_EQ (packet->GetSize (), ipv6->GetMtu (interface), "Transmitted packet size > MTU: packetSizes: " << packet->GetSize ());
+  NS_TEST_EXPECT_MSG_LT_OR_EQ (
+      packet->GetSize (), ipv6->GetMtu (interface),
+      "Transmitted packet size > MTU: packetSizes: " << packet->GetSize ());
 }
 
 void
@@ -375,7 +403,8 @@ Ipv6FragmentationTest::DoRun (void)
     Ipv6InterfaceAddress ipv6Addr = Ipv6InterfaceAddress (Ipv6Address ("2001::1"), Ipv6Prefix (32));
     ipv6->AddAddress (netdev_idx, ipv6Addr);
     ipv6->SetUp (netdev_idx);
-    ipv6->TraceConnectWithoutContext ("Rx", MakeCallback (&Ipv6FragmentationTest::HandleServerRx, this));
+    ipv6->TraceConnectWithoutContext ("Rx",
+                                      MakeCallback (&Ipv6FragmentationTest::HandleServerRx, this));
   }
   StartServer (serverNode);
 
@@ -396,7 +425,8 @@ Ipv6FragmentationTest::DoRun (void)
     Ipv6InterfaceAddress ipv6Addr = Ipv6InterfaceAddress (Ipv6Address ("2001::2"), Ipv6Prefix (32));
     ipv6->AddAddress (netdev_idx, ipv6Addr);
     ipv6->SetUp (netdev_idx);
-    ipv6->TraceConnectWithoutContext ("Tx", MakeCallback (&Ipv6FragmentationTest::HandleClientTx, this));
+    ipv6->TraceConnectWithoutContext ("Tx",
+                                      MakeCallback (&Ipv6FragmentationTest::HandleClientTx, this));
   }
   StartClient (clientNode);
 
@@ -406,19 +436,18 @@ Ipv6FragmentationTest::DoRun (void)
   clientDev->SetChannel (channel);
   channel->SetJumpingTime (Seconds (0.5));
 
-
   // some small packets, some rather big ones
-  uint32_t packetSizes[5] = {1500, 2000, 5000, 10000, 65000};
+  uint32_t packetSizes[5] = { 1500, 2000, 5000, 10000, 65000 };
 
   // using the alphabet
   uint8_t fillData[78];
-  for ( uint32_t k = 48; k <= 125; k++ )
+  for (uint32_t k = 48; k <= 125; k++)
     {
       fillData[k - 48] = k;
     }
 
   // First test: normal channel, no errors, no delays
-  for ( int i = 0; i < 5; i++)
+  for (int i = 0; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 
@@ -434,18 +463,19 @@ Ipv6FragmentationTest::DoRun (void)
       uint16_t recvSize = m_receivedPacketServer->GetSize ();
 
       NS_TEST_EXPECT_MSG_EQ (recvSize, packetSizes[i],
-                             "Packet size not correct: recvSize: " << recvSize << " packetSizes[" << i << "]: " << packetSizes[i] );
+                             "Packet size not correct: recvSize: " << recvSize << " packetSizes["
+                                                                   << i << "]: " << packetSizes[i]);
 
       m_receivedPacketServer->CopyData (recvBuffer, 65000);
-      NS_TEST_EXPECT_MSG_EQ (memcmp (m_data, recvBuffer, m_receivedPacketServer->GetSize ()),
-                             0, "Packet content differs");
+      NS_TEST_EXPECT_MSG_EQ (memcmp (m_data, recvBuffer, m_receivedPacketServer->GetSize ()), 0,
+                             "Packet content differs");
     }
 
   // Second test: normal channel, no errors, delays each 2 packets.
   // Each other fragment will arrive out-of-order.
   // The packets should be received correctly since reassembly will reorder the fragments.
   channel->SetJumpingMode (true);
-  for ( int i = 0; i < 5; i++)
+  for (int i = 0; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 
@@ -461,11 +491,12 @@ Ipv6FragmentationTest::DoRun (void)
       uint16_t recvSize = m_receivedPacketServer->GetSize ();
 
       NS_TEST_EXPECT_MSG_EQ (recvSize, packetSizes[i],
-                             "Packet size not correct: recvSize: " << recvSize << " packetSizes[" << i << "]: " << packetSizes[i] );
+                             "Packet size not correct: recvSize: " << recvSize << " packetSizes["
+                                                                   << i << "]: " << packetSizes[i]);
 
       m_receivedPacketServer->CopyData (recvBuffer, 65000);
-      NS_TEST_EXPECT_MSG_EQ (memcmp (m_data, recvBuffer, m_receivedPacketServer->GetSize ()),
-                             0, "Packet content differs");
+      NS_TEST_EXPECT_MSG_EQ (memcmp (m_data, recvBuffer, m_receivedPacketServer->GetSize ()), 0,
+                             "Packet content differs");
     }
   channel->SetJumpingMode (false);
 
@@ -478,7 +509,7 @@ Ipv6FragmentationTest::DoRun (void)
   // Server -> Client : errors disabled (we want to have back the ICMP)
   clientDevErrorModel->Disable ();
   serverDevErrorModel->Enable ();
-  for ( int i = 1; i < 5; i++)
+  for (int i = 1; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 
@@ -498,15 +529,17 @@ Ipv6FragmentationTest::DoRun (void)
 
       NS_TEST_EXPECT_MSG_EQ ((recvSize == 0), true, "Server got a packet, something wrong");
       NS_TEST_EXPECT_MSG_EQ ((m_icmpType == Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED)
-                             && (m_icmpCode == Icmpv6Header::ICMPV6_FRAGTIME),
-                             true, "Client did not receive ICMPv6::TIME_EXCEEDED " << int(m_icmpType) << int(m_icmpCode) );
+                                 && (m_icmpCode == Icmpv6Header::ICMPV6_FRAGTIME),
+                             true,
+                             "Client did not receive ICMPv6::TIME_EXCEEDED " << int (m_icmpType)
+                                                                             << int (m_icmpCode));
     }
 
   // Fourth test: normal channel, no errors, no delays.
   // We check tags
   clientDevErrorModel->Disable ();
   serverDevErrorModel->Disable ();
-  for (int i= 0; i<5; i++)
+  for (int i = 0; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 
@@ -531,7 +564,8 @@ Ipv6FragmentationTest::DoRun (void)
       while (iter.HasNext ())
         {
           ByteTagIterator::Item item = iter.Next ();
-          NS_TEST_EXPECT_MSG_EQ (item.GetTypeId ().GetName (), "ns3::IPv6TestTag", "ByteTag name not correct");
+          NS_TEST_EXPECT_MSG_EQ (item.GetTypeId ().GetName (), "ns3::IPv6TestTag",
+                                 "ByteTag name not correct");
           tagStart = item.GetStart ();
           tagEnd = item.GetEnd ();
           if (end == 0)
@@ -543,7 +577,8 @@ Ipv6FragmentationTest::DoRun (void)
               NS_TEST_EXPECT_MSG_EQ (tagStart, end, "ByteTag End not correct");
             }
           end = tagEnd;
-          IPv6TestTag *byteTag = dynamic_cast<IPv6TestTag *> (item.GetTypeId ().GetConstructor () ());
+          IPv6TestTag* byteTag
+              = dynamic_cast<IPv6TestTag*> (item.GetTypeId ().GetConstructor () ());
           NS_TEST_EXPECT_MSG_NE (byteTag, 0, "ByteTag not found");
           item.GetTag (*byteTag);
           NS_TEST_EXPECT_MSG_EQ (byteTag->GetToken (), 42, "ByteTag value not correct");
@@ -555,7 +590,6 @@ Ipv6FragmentationTest::DoRun (void)
   Simulator::Destroy ();
 }
 
-
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -565,11 +599,12 @@ Ipv6FragmentationTest::DoRun (void)
 class Ipv6FragmentationTestSuite : public TestSuite
 {
 public:
-  Ipv6FragmentationTestSuite () : TestSuite ("ipv6-fragmentation", UNIT)
+  Ipv6FragmentationTestSuite ()
+      : TestSuite ("ipv6-fragmentation", UNIT)
   {
     AddTestCase (new Ipv6FragmentationTest, TestCase::QUICK);
   }
 };
 
-static Ipv6FragmentationTestSuite g_ipv6fragmentationTestSuite; //!< Static variable for test initialization
-
+static Ipv6FragmentationTestSuite
+    g_ipv6fragmentationTestSuite; //!< Static variable for test initialization

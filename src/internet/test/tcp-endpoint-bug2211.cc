@@ -17,12 +17,12 @@
  *
  */
 
-#include <iostream>
-
-#include "ns3/test.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/test.h"
+
+#include <iostream>
 
 using namespace ns3;
 
@@ -69,13 +69,14 @@ public:
    * \param s The receiving socket.
    * \param from The other node IP address.
    */
-  void HandleAccept (Ptr<Socket> s, const Address &from);
+  void HandleAccept (Ptr<Socket> s, const Address& from);
   /**
    * \brief Handle a connection establishment.
    * \param socket The receiving socket.
    */
   void HandleConnect (Ptr<Socket> socket);
   virtual void DoRun ();
+
 private:
   bool m_v6; //!< True to use IPv6.
 };
@@ -83,14 +84,14 @@ private:
 void
 TcpEndPointBug2211Test::Recv (Ptr<Socket> socket)
 {
-  if (socket->GetRxAvailable() == 536 * 2)
+  if (socket->GetRxAvailable () == 536 * 2)
     {
-      socket->Close();
+      socket->Close ();
     }
 }
 
 void
-TcpEndPointBug2211Test::HandleAccept (Ptr<Socket> s, const Address &from)
+TcpEndPointBug2211Test::HandleAccept (Ptr<Socket> s, const Address& from)
 {
   s->SetRecvCallback (MakeCallback (&TcpEndPointBug2211Test::Recv, this));
 }
@@ -104,7 +105,8 @@ TcpEndPointBug2211Test::HandleConnect (Ptr<Socket> socket)
   socket->Close ();
 }
 
-TcpEndPointBug2211Test::TcpEndPointBug2211Test (std::string desc, bool ipVersion) : TestCase (desc)
+TcpEndPointBug2211Test::TcpEndPointBug2211Test (std::string desc, bool ipVersion)
+    : TestCase (desc)
 {
   m_v6 = ipVersion;
 }
@@ -128,13 +130,13 @@ TcpEndPointBug2211Test::DoRun ()
       sink->Bind (Inet6SocketAddress (Ipv6Address::GetAny (), 9));
     }
   sink->Listen ();
-  sink->SetAcceptCallback (MakeNullCallback<bool, Ptr<Socket>, const Address &> (),
+  sink->SetAcceptCallback (MakeNullCallback<bool, Ptr<Socket>, const Address&> (),
                            MakeCallback (&TcpEndPointBug2211Test::HandleAccept, this));
 
   Ptr<Socket> source = Socket::CreateSocket (node, tid);
   source->Bind ();
   source->SetConnectCallback (MakeCallback (&TcpEndPointBug2211Test::HandleConnect, this),
-                              MakeNullCallback <void, Ptr<Socket> >());
+                              MakeNullCallback<void, Ptr<Socket>> ());
   if (m_v6 == false)
     {
       source->Connect (InetSocketAddress (Ipv4Address::GetLoopback (), 9));
@@ -157,14 +159,13 @@ TcpEndPointBug2211Test::DoRun ()
 class TcpEndpointBug2211TestSuite : public TestSuite
 {
 public:
-  TcpEndpointBug2211TestSuite () : TestSuite ("tcp-endpoint-bug2211-test", UNIT)
+  TcpEndpointBug2211TestSuite ()
+      : TestSuite ("tcp-endpoint-bug2211-test", UNIT)
   {
     AddTestCase (new TcpEndPointBug2211Test ("Bug 2211 testcase IPv4", false), TestCase::QUICK);
     AddTestCase (new TcpEndPointBug2211Test ("Bug 2211 testcase IPv6", true), TestCase::QUICK);
   }
 };
 
-static TcpEndpointBug2211TestSuite g_TcpEndPoint2211TestSuite; //!< Static variable for test initialization
-
-
-
+static TcpEndpointBug2211TestSuite
+    g_TcpEndPoint2211TestSuite; //!< Static variable for test initialization

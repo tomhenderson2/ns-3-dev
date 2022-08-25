@@ -22,16 +22,18 @@
  */
 
 #include "propagation-loss-model.h"
-#include "ns3/log.h"
-#include "ns3/mobility-model.h"
+
 #include "ns3/boolean.h"
 #include "ns3/double.h"
-#include "ns3/string.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
 #include "ns3/pointer.h"
+#include "ns3/string.h"
+
 #include <cmath>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PropagationLossModel");
 
 // ------------------------------------------------------------------------- //
@@ -41,15 +43,13 @@ NS_OBJECT_ENSURE_REGISTERED (PropagationLossModel);
 TypeId
 PropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PropagationLossModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Propagation")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PropagationLossModel").SetParent<Object> ().SetGroupName ("Propagation");
   return tid;
 }
 
 PropagationLossModel::PropagationLossModel ()
-  : m_next (0)
+    : m_next (0)
 {
 }
 
@@ -70,8 +70,7 @@ PropagationLossModel::GetNext ()
 }
 
 double
-PropagationLossModel::CalcRxPower (double txPowerDbm,
-                                   Ptr<MobilityModel> a,
+PropagationLossModel::CalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                    Ptr<MobilityModel> b) const
 {
   double self = DoCalcRxPower (txPowerDbm, a, b);
@@ -101,19 +100,21 @@ NS_OBJECT_ENSURE_REGISTERED (RandomPropagationLossModel);
 TypeId
 RandomPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RandomPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<RandomPropagationLossModel> ()
-    .AddAttribute ("Variable", "The random variable used to pick a loss every time CalcRxPower is invoked.",
-                   StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
-                   MakePointerAccessor (&RandomPropagationLossModel::m_variable),
-                   MakePointerChecker<RandomVariableStream> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RandomPropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<RandomPropagationLossModel> ()
+            .AddAttribute (
+                "Variable",
+                "The random variable used to pick a loss every time CalcRxPower is invoked.",
+                StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
+                MakePointerAccessor (&RandomPropagationLossModel::m_variable),
+                MakePointerChecker<RandomVariableStream> ());
   return tid;
 }
 RandomPropagationLossModel::RandomPropagationLossModel ()
-  : PropagationLossModel ()
+    : PropagationLossModel ()
 {
 }
 
@@ -122,12 +123,11 @@ RandomPropagationLossModel::~RandomPropagationLossModel ()
 }
 
 double
-RandomPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                           Ptr<MobilityModel> a,
+RandomPropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                            Ptr<MobilityModel> b) const
 {
   double rxc = -m_variable->GetValue ();
-  NS_LOG_DEBUG ("attenuation coefficient="<<rxc<<"Db");
+  NS_LOG_DEBUG ("attenuation coefficient=" << rxc << "Db");
   return txPowerDbm + rxc;
 }
 
@@ -145,27 +145,27 @@ NS_OBJECT_ENSURE_REGISTERED (FriisPropagationLossModel);
 TypeId
 FriisPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FriisPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<FriisPropagationLossModel> ()
-    .AddAttribute ("Frequency",
-                   "The carrier frequency (in Hz) at which propagation occurs  (default is 5.15 GHz).",
-                   DoubleValue (5.150e9),
-                   MakeDoubleAccessor (&FriisPropagationLossModel::SetFrequency,
-                                       &FriisPropagationLossModel::GetFrequency),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("SystemLoss", "The system loss",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&FriisPropagationLossModel::m_systemLoss),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MinLoss",
-                   "The minimum value (dB) of the total loss, used at short ranges. Note: ",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&FriisPropagationLossModel::SetMinLoss,
-                                       &FriisPropagationLossModel::GetMinLoss),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::FriisPropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<FriisPropagationLossModel> ()
+            .AddAttribute (
+                "Frequency",
+                "The carrier frequency (in Hz) at which propagation occurs  (default is 5.15 GHz).",
+                DoubleValue (5.150e9),
+                MakeDoubleAccessor (&FriisPropagationLossModel::SetFrequency,
+                                    &FriisPropagationLossModel::GetFrequency),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("SystemLoss", "The system loss", DoubleValue (1.0),
+                           MakeDoubleAccessor (&FriisPropagationLossModel::m_systemLoss),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MinLoss",
+                           "The minimum value (dB) of the total loss, used at short ranges. Note: ",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&FriisPropagationLossModel::SetMinLoss,
+                                               &FriisPropagationLossModel::GetMinLoss),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -210,7 +210,7 @@ FriisPropagationLossModel::GetFrequency (void) const
 double
 FriisPropagationLossModel::DbmToW (double dbm) const
 {
-  double mw = std::pow (10.0,dbm/10.0);
+  double mw = std::pow (10.0, dbm / 10.0);
   return mw / 1000.0;
 }
 
@@ -222,8 +222,7 @@ FriisPropagationLossModel::DbmFromW (double w) const
 }
 
 double
-FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                          Ptr<MobilityModel> a,
+FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                           Ptr<MobilityModel> b) const
 {
   /*
@@ -256,7 +255,7 @@ FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
    * lambda: wavelength (m)
    */
   double distance = a->GetDistanceFrom (b);
-  if (distance < 3*m_lambda)
+  if (distance < 3 * m_lambda)
     {
       NS_LOG_WARN ("distance not within the far field region => inaccurate propagation loss value");
     }
@@ -267,7 +266,7 @@ FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
   double numerator = m_lambda * m_lambda;
   double denominator = 16 * M_PI * M_PI * distance * distance * m_systemLoss;
   double lossDb = -10 * log10 (numerator / denominator);
-  NS_LOG_DEBUG ("distance=" << distance<< "m, loss=" << lossDb <<"dB");
+  NS_LOG_DEBUG ("distance=" << distance << "m, loss=" << lossDb << "dB");
   return txPowerDbm - std::max (lossDb, m_minLoss);
 }
 
@@ -285,32 +284,33 @@ NS_OBJECT_ENSURE_REGISTERED (TwoRayGroundPropagationLossModel);
 TypeId
 TwoRayGroundPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TwoRayGroundPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<TwoRayGroundPropagationLossModel> ()
-    .AddAttribute ("Frequency",
-                   "The carrier frequency (in Hz) at which propagation occurs  (default is 5.15 GHz).",
-                   DoubleValue (5.150e9),
-                   MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::SetFrequency,
-                                       &TwoRayGroundPropagationLossModel::GetFrequency),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("SystemLoss", "The system loss",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::m_systemLoss),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MinDistance",
-                   "The distance under which the propagation model refuses to give results (m)",
-                   DoubleValue (0.5),
-                   MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::SetMinDistance,
-                                       &TwoRayGroundPropagationLossModel::GetMinDistance),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("HeightAboveZ",
-                   "The height of the antenna (m) above the node's Z coordinate",
-                   DoubleValue (0),
-                   MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::m_heightAboveZ),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TwoRayGroundPropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<TwoRayGroundPropagationLossModel> ()
+            .AddAttribute (
+                "Frequency",
+                "The carrier frequency (in Hz) at which propagation occurs  (default is 5.15 GHz).",
+                DoubleValue (5.150e9),
+                MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::SetFrequency,
+                                    &TwoRayGroundPropagationLossModel::GetFrequency),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("SystemLoss", "The system loss", DoubleValue (1.0),
+                           MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::m_systemLoss),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "MinDistance",
+                "The distance under which the propagation model refuses to give results (m)",
+                DoubleValue (0.5),
+                MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::SetMinDistance,
+                                    &TwoRayGroundPropagationLossModel::GetMinDistance),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("HeightAboveZ",
+                           "The height of the antenna (m) above the node's Z coordinate",
+                           DoubleValue (0),
+                           MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::m_heightAboveZ),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -360,7 +360,7 @@ TwoRayGroundPropagationLossModel::GetFrequency (void) const
 double
 TwoRayGroundPropagationLossModel::DbmToW (double dbm) const
 {
-  double mw = std::pow (10.0,dbm / 10.0);
+  double mw = std::pow (10.0, dbm / 10.0);
   return mw / 1000.0;
 }
 
@@ -372,8 +372,7 @@ TwoRayGroundPropagationLossModel::DbmFromW (double w) const
 }
 
 double
-TwoRayGroundPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                                 Ptr<MobilityModel> a,
+TwoRayGroundPropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                                  Ptr<MobilityModel> b) const
 {
   /*
@@ -432,7 +431,7 @@ TwoRayGroundPropagationLossModel::DoCalcRxPower (double txPowerDbm,
       NS_LOG_DEBUG ("distance=" << distance << "m, attenuation coefficient=" << pr << "dB");
       return txPowerDbm + pr;
     }
-  else   // Use Two-Ray Pathloss
+  else // Use Two-Ray Pathloss
     {
       tmp = txAntHeight * rxAntHeight;
       double rayNumerator = tmp * tmp;
@@ -441,7 +440,6 @@ TwoRayGroundPropagationLossModel::DoCalcRxPower (double txPowerDbm,
       double rayPr = 10 * std::log10 (rayNumerator / rayDenominator);
       NS_LOG_DEBUG ("distance=" << distance << "m, attenuation coefficient=" << rayPr << "dB");
       return txPowerDbm + rayPr;
-
     }
 }
 
@@ -458,28 +456,27 @@ NS_OBJECT_ENSURE_REGISTERED (LogDistancePropagationLossModel);
 TypeId
 LogDistancePropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LogDistancePropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<LogDistancePropagationLossModel> ()
-    .AddAttribute ("Exponent",
-                   "The exponent of the Path Loss propagation model",
-                   DoubleValue (3.0),
-                   MakeDoubleAccessor (&LogDistancePropagationLossModel::m_exponent),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ReferenceDistance",
-                   "The distance at which the reference loss is calculated (m)",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&LogDistancePropagationLossModel::m_referenceDistance),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ReferenceLoss",
-                   "The reference loss at reference distance (dB). (Default is Friis at 1m with 5.15 GHz)",
-                   DoubleValue (46.6777),
-                   MakeDoubleAccessor (&LogDistancePropagationLossModel::m_referenceLoss),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LogDistancePropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<LogDistancePropagationLossModel> ()
+            .AddAttribute ("Exponent", "The exponent of the Path Loss propagation model",
+                           DoubleValue (3.0),
+                           MakeDoubleAccessor (&LogDistancePropagationLossModel::m_exponent),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "ReferenceDistance", "The distance at which the reference loss is calculated (m)",
+                DoubleValue (1.0),
+                MakeDoubleAccessor (&LogDistancePropagationLossModel::m_referenceDistance),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("ReferenceLoss",
+                           "The reference loss at reference distance (dB). (Default is Friis at 1m "
+                           "with 5.15 GHz)",
+                           DoubleValue (46.6777),
+                           MakeDoubleAccessor (&LogDistancePropagationLossModel::m_referenceLoss),
+                           MakeDoubleChecker<double> ());
   return tid;
-
 }
 
 LogDistancePropagationLossModel::LogDistancePropagationLossModel ()
@@ -504,8 +501,7 @@ LogDistancePropagationLossModel::GetPathLossExponent (void) const
 }
 
 double
-LogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                                Ptr<MobilityModel> a,
+LogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                                 Ptr<MobilityModel> b) const
 {
   double distance = a->GetDistanceFrom (b);
@@ -529,8 +525,8 @@ LogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm,
    */
   double pathLossDb = 10 * m_exponent * std::log10 (distance / m_referenceDistance);
   double rxc = -m_referenceLoss - pathLossDb;
-  NS_LOG_DEBUG ("distance="<<distance<<"m, reference-attenuation="<< -m_referenceLoss<<"dB, "<<
-                "attenuation coefficient="<<rxc<<"db");
+  NS_LOG_DEBUG ("distance=" << distance << "m, reference-attenuation=" << -m_referenceLoss << "dB, "
+                            << "attenuation coefficient=" << rxc << "db");
   return txPowerDbm + rxc;
 }
 
@@ -547,48 +543,39 @@ NS_OBJECT_ENSURE_REGISTERED (ThreeLogDistancePropagationLossModel);
 TypeId
 ThreeLogDistancePropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ThreeLogDistancePropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeLogDistancePropagationLossModel> ()
-    .AddAttribute ("Distance0",
-                   "Beginning of the first (near) distance field",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_distance0),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Distance1",
-                   "Beginning of the second (middle) distance field.",
-                   DoubleValue (200.0),
-                   MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_distance1),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Distance2",
-                   "Beginning of the third (far) distance field.",
-                   DoubleValue (500.0),
-                   MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_distance2),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Exponent0",
-                   "The exponent for the first field.",
-                   DoubleValue (1.9),
-                   MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_exponent0),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Exponent1",
-                   "The exponent for the second field.",
-                   DoubleValue (3.8),
-                   MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_exponent1),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Exponent2",
-                   "The exponent for the third field.",
-                   DoubleValue (3.8),
-                   MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_exponent2),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ReferenceLoss",
-                   "The reference loss at distance d0 (dB). (Default is Friis at 1m with 5.15 GHz)",
-                   DoubleValue (46.6777),
-                   MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_referenceLoss),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ThreeLogDistancePropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<ThreeLogDistancePropagationLossModel> ()
+            .AddAttribute ("Distance0", "Beginning of the first (near) distance field",
+                           DoubleValue (1.0),
+                           MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_distance0),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Distance1", "Beginning of the second (middle) distance field.",
+                           DoubleValue (200.0),
+                           MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_distance1),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Distance2", "Beginning of the third (far) distance field.",
+                           DoubleValue (500.0),
+                           MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_distance2),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Exponent0", "The exponent for the first field.", DoubleValue (1.9),
+                           MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_exponent0),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Exponent1", "The exponent for the second field.", DoubleValue (3.8),
+                           MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_exponent1),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Exponent2", "The exponent for the third field.", DoubleValue (3.8),
+                           MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_exponent2),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "ReferenceLoss",
+                "The reference loss at distance d0 (dB). (Default is Friis at 1m with 5.15 GHz)",
+                DoubleValue (46.6777),
+                MakeDoubleAccessor (&ThreeLogDistancePropagationLossModel::m_referenceLoss),
+                MakeDoubleChecker<double> ());
   return tid;
-
 }
 
 ThreeLogDistancePropagationLossModel::ThreeLogDistancePropagationLossModel ()
@@ -596,8 +583,7 @@ ThreeLogDistancePropagationLossModel::ThreeLogDistancePropagationLossModel ()
 }
 
 double
-ThreeLogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                                     Ptr<MobilityModel> a,
+ThreeLogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                                      Ptr<MobilityModel> b) const
 {
   double distance = a->GetDistanceFrom (b);
@@ -613,25 +599,22 @@ ThreeLogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm,
     }
   else if (distance < m_distance1)
     {
-      pathLossDb = m_referenceLoss
-        + 10 * m_exponent0 * std::log10 (distance / m_distance0);
+      pathLossDb = m_referenceLoss + 10 * m_exponent0 * std::log10 (distance / m_distance0);
     }
   else if (distance < m_distance2)
     {
-      pathLossDb = m_referenceLoss
-        + 10 * m_exponent0 * std::log10 (m_distance1 / m_distance0)
-        + 10 * m_exponent1 * std::log10 (distance / m_distance1);
+      pathLossDb = m_referenceLoss + 10 * m_exponent0 * std::log10 (m_distance1 / m_distance0)
+                   + 10 * m_exponent1 * std::log10 (distance / m_distance1);
     }
   else
     {
-      pathLossDb = m_referenceLoss
-        + 10 * m_exponent0 * std::log10 (m_distance1 / m_distance0)
-        + 10 * m_exponent1 * std::log10 (m_distance2 / m_distance1)
-        + 10 * m_exponent2 * std::log10 (distance / m_distance2);
+      pathLossDb = m_referenceLoss + 10 * m_exponent0 * std::log10 (m_distance1 / m_distance0)
+                   + 10 * m_exponent1 * std::log10 (m_distance2 / m_distance1)
+                   + 10 * m_exponent2 * std::log10 (distance / m_distance2);
     }
 
-  NS_LOG_DEBUG ("ThreeLogDistance distance=" << distance << "m, " <<
-                "attenuation=" << pathLossDb << "dB");
+  NS_LOG_DEBUG ("ThreeLogDistance distance=" << distance << "m, "
+                                             << "attenuation=" << pathLossDb << "dB");
 
   return txPowerDbm - pathLossDb;
 }
@@ -649,48 +632,43 @@ NS_OBJECT_ENSURE_REGISTERED (NakagamiPropagationLossModel);
 TypeId
 NakagamiPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::NakagamiPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<NakagamiPropagationLossModel> ()
-    .AddAttribute ("Distance1",
-                   "Beginning of the second distance field. Default is 80m.",
-                   DoubleValue (80.0),
-                   MakeDoubleAccessor (&NakagamiPropagationLossModel::m_distance1),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Distance2",
-                   "Beginning of the third distance field. Default is 200m.",
-                   DoubleValue (200.0),
-                   MakeDoubleAccessor (&NakagamiPropagationLossModel::m_distance2),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("m0",
-                   "m0 for distances smaller than Distance1. Default is 1.5.",
-                   DoubleValue (1.5),
-                   MakeDoubleAccessor (&NakagamiPropagationLossModel::m_m0),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("m1",
-                   "m1 for distances smaller than Distance2. Default is 0.75.",
-                   DoubleValue (0.75),
-                   MakeDoubleAccessor (&NakagamiPropagationLossModel::m_m1),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("m2",
-                   "m2 for distances greater than Distance2. Default is 0.75.",
-                   DoubleValue (0.75),
-                   MakeDoubleAccessor (&NakagamiPropagationLossModel::m_m2),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ErlangRv",
-                   "Access to the underlying ErlangRandomVariable",
-                   StringValue ("ns3::ErlangRandomVariable"),
-                   MakePointerAccessor (&NakagamiPropagationLossModel::m_erlangRandomVariable),
-                   MakePointerChecker<ErlangRandomVariable> ())
-    .AddAttribute ("GammaRv",
-                   "Access to the underlying GammaRandomVariable",
-                   StringValue ("ns3::GammaRandomVariable"),
-                   MakePointerAccessor (&NakagamiPropagationLossModel::m_gammaRandomVariable),
-                   MakePointerChecker<GammaRandomVariable> ());
+  static TypeId tid
+      = TypeId ("ns3::NakagamiPropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<NakagamiPropagationLossModel> ()
+            .AddAttribute ("Distance1", "Beginning of the second distance field. Default is 80m.",
+                           DoubleValue (80.0),
+                           MakeDoubleAccessor (&NakagamiPropagationLossModel::m_distance1),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Distance2", "Beginning of the third distance field. Default is 200m.",
+                           DoubleValue (200.0),
+                           MakeDoubleAccessor (&NakagamiPropagationLossModel::m_distance2),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("m0", "m0 for distances smaller than Distance1. Default is 1.5.",
+                           DoubleValue (1.5),
+                           MakeDoubleAccessor (&NakagamiPropagationLossModel::m_m0),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("m1", "m1 for distances smaller than Distance2. Default is 0.75.",
+                           DoubleValue (0.75),
+                           MakeDoubleAccessor (&NakagamiPropagationLossModel::m_m1),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("m2", "m2 for distances greater than Distance2. Default is 0.75.",
+                           DoubleValue (0.75),
+                           MakeDoubleAccessor (&NakagamiPropagationLossModel::m_m2),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "ErlangRv", "Access to the underlying ErlangRandomVariable",
+                StringValue ("ns3::ErlangRandomVariable"),
+                MakePointerAccessor (&NakagamiPropagationLossModel::m_erlangRandomVariable),
+                MakePointerChecker<ErlangRandomVariable> ())
+            .AddAttribute (
+                "GammaRv", "Access to the underlying GammaRandomVariable",
+                StringValue ("ns3::GammaRandomVariable"),
+                MakePointerAccessor (&NakagamiPropagationLossModel::m_gammaRandomVariable),
+                MakePointerChecker<GammaRandomVariable> ());
   ;
   return tid;
-
 }
 
 NakagamiPropagationLossModel::NakagamiPropagationLossModel ()
@@ -698,8 +676,7 @@ NakagamiPropagationLossModel::NakagamiPropagationLossModel ()
 }
 
 double
-NakagamiPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                             Ptr<MobilityModel> a,
+NakagamiPropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                              Ptr<MobilityModel> b) const
 {
   // select m parameter
@@ -729,7 +706,7 @@ NakagamiPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   // switch between Erlang- and Gamma distributions: this is only for
   // speed. (Gamma is equal to Erlang for any positive integer m.)
-  unsigned int int_m = static_cast<unsigned int>(std::floor (m));
+  unsigned int int_m = static_cast<unsigned int> (std::floor (m));
 
   if (int_m == m)
     {
@@ -742,9 +719,10 @@ NakagamiPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   double resultPowerDbm = 10 * std::log10 (resultPowerW) + 30;
 
-  NS_LOG_DEBUG ("Nakagami distance=" << distance << "m, " <<
-                "power=" << powerW <<"W, " <<
-                "resultPower=" << resultPowerW << "W=" << resultPowerDbm << "dBm");
+  NS_LOG_DEBUG ("Nakagami distance=" << distance << "m, "
+                                     << "power=" << powerW << "W, "
+                                     << "resultPower=" << resultPowerW << "W=" << resultPowerDbm
+                                     << "dBm");
 
   return resultPowerDbm;
 }
@@ -765,18 +743,16 @@ TypeId
 FixedRssLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FixedRssLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<FixedRssLossModel> ()
-    .AddAttribute ("Rss", "The fixed receiver Rss.",
-                   DoubleValue (-150.0),
-                   MakeDoubleAccessor (&FixedRssLossModel::m_rss),
-                   MakeDoubleChecker<double> ())
-  ;
+                          .SetParent<PropagationLossModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<FixedRssLossModel> ()
+                          .AddAttribute ("Rss", "The fixed receiver Rss.", DoubleValue (-150.0),
+                                         MakeDoubleAccessor (&FixedRssLossModel::m_rss),
+                                         MakeDoubleChecker<double> ());
   return tid;
 }
 FixedRssLossModel::FixedRssLossModel ()
-  : PropagationLossModel ()
+    : PropagationLossModel ()
 {
 }
 
@@ -791,8 +767,7 @@ FixedRssLossModel::SetRss (double rss)
 }
 
 double
-FixedRssLossModel::DoCalcRxPower (double txPowerDbm,
-                                  Ptr<MobilityModel> a,
+FixedRssLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                   Ptr<MobilityModel> b) const
 {
   return m_rss;
@@ -811,20 +786,21 @@ NS_OBJECT_ENSURE_REGISTERED (MatrixPropagationLossModel);
 TypeId
 MatrixPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::MatrixPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<MatrixPropagationLossModel> ()
-    .AddAttribute ("DefaultLoss", "The default value for propagation loss, dB.",
-                   DoubleValue (std::numeric_limits<double>::max ()),
-                   MakeDoubleAccessor (&MatrixPropagationLossModel::m_default),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::MatrixPropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<MatrixPropagationLossModel> ()
+            .AddAttribute ("DefaultLoss", "The default value for propagation loss, dB.",
+                           DoubleValue (std::numeric_limits<double>::max ()),
+                           MakeDoubleAccessor (&MatrixPropagationLossModel::m_default),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
 MatrixPropagationLossModel::MatrixPropagationLossModel ()
-  : PropagationLossModel (), m_default (std::numeric_limits<double>::max ())
+    : PropagationLossModel ()
+    , m_default (std::numeric_limits<double>::max ())
 {
 }
 
@@ -839,7 +815,8 @@ MatrixPropagationLossModel::SetDefaultLoss (double loss)
 }
 
 void
-MatrixPropagationLossModel::SetLoss (Ptr<MobilityModel> ma, Ptr<MobilityModel> mb, double loss, bool symmetric)
+MatrixPropagationLossModel::SetLoss (Ptr<MobilityModel> ma, Ptr<MobilityModel> mb, double loss,
+                                     bool symmetric)
 {
   NS_ASSERT (ma && mb);
 
@@ -862,8 +839,7 @@ MatrixPropagationLossModel::SetLoss (Ptr<MobilityModel> ma, Ptr<MobilityModel> m
 }
 
 double
-MatrixPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                           Ptr<MobilityModel> a,
+MatrixPropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                            Ptr<MobilityModel> b) const
 {
   std::map<MobilityPair, double>::const_iterator i = m_loss.find (std::make_pair (a, b));
@@ -891,16 +867,14 @@ NS_OBJECT_ENSURE_REGISTERED (RangePropagationLossModel);
 TypeId
 RangePropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RangePropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<RangePropagationLossModel> ()
-    .AddAttribute ("MaxRange",
-                   "Maximum Transmission Range (meters)",
-                   DoubleValue (250),
-                   MakeDoubleAccessor (&RangePropagationLossModel::m_range),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RangePropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<RangePropagationLossModel> ()
+            .AddAttribute ("MaxRange", "Maximum Transmission Range (meters)", DoubleValue (250),
+                           MakeDoubleAccessor (&RangePropagationLossModel::m_range),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -909,8 +883,7 @@ RangePropagationLossModel::RangePropagationLossModel ()
 }
 
 double
-RangePropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                          Ptr<MobilityModel> a,
+RangePropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                           Ptr<MobilityModel> b) const
 {
   double distance = a->GetDistanceFrom (b);

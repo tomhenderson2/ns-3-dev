@@ -21,21 +21,20 @@
 #ifndef NDISC_CACHE_H
 #define NDISC_CACHE_H
 
-#include <stdint.h>
-#include <list>
-#include <map>
-
-#include "ns3/packet.h"
-#include "ns3/nstime.h"
-#include "ns3/net-device.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/net-device.h"
+#include "ns3/nstime.h"
+#include "ns3/output-stream-wrapper.h"
+#include "ns3/packet.h"
 #include "ns3/ptr.h"
 #include "ns3/timer.h"
-#include "ns3/output-stream-wrapper.h"
+
+#include <list>
+#include <map>
+#include <stdint.h>
 
 namespace ns3
 {
-
 class NetDevice;
 class Ipv6Interface;
 class Ipv6Header;
@@ -73,8 +72,8 @@ public:
   ~NdiscCache ();
 
   // Delete default and copy constructor, and assignment operator to avoid misuse
-  NdiscCache (NdiscCache const &) = delete;
-  NdiscCache & operator = (NdiscCache const &) = delete;
+  NdiscCache (NdiscCache const&) = delete;
+  NdiscCache& operator= (NdiscCache const&) = delete;
 
   /**
    * \brief Get the NetDevice associated with this cache.
@@ -138,7 +137,8 @@ public:
    * \param interface the IPv6 interface
    * \param icmpv6 the ICMPv6 protocol
    */
-  void SetDevice (Ptr<NetDevice> device, Ptr<Ipv6Interface> interface, Ptr<Icmpv6L4Protocol> icmpv6);
+  void SetDevice (Ptr<NetDevice> device, Ptr<Ipv6Interface> interface,
+                  Ptr<Icmpv6L4Protocol> icmpv6);
 
   /**
    * \brief Print the NDISC cache entries
@@ -159,14 +159,14 @@ public:
    */
   class Entry
   {
-public:
+  public:
     /**
      * \brief Constructor.
      * \param nd The NdiscCache this entry belongs to.
      */
     Entry (NdiscCache* nd);
 
-    virtual ~Entry() = default;
+    virtual ~Entry () = default;
 
     /**
      * \brief Changes the state to this entry to INCOMPLETE.
@@ -359,15 +359,15 @@ public:
      *
      * \param os the output stream to which this Ipv6Address is printed
      */
-    void Print (std::ostream &os) const;
+    void Print (std::ostream& os) const;
 
-protected:
+  protected:
     /**
      * \brief the NdiscCache associated.
      */
     NdiscCache* m_ndCache;
 
-private:
+  private:
     /**
      * \brief The IPv6 address.
      */
@@ -431,11 +431,11 @@ protected:
   /**
    * \brief Neighbor Discovery Cache container
    */
-  typedef std::map<Ipv6Address, NdiscCache::Entry *> Cache;
+  typedef std::map<Ipv6Address, NdiscCache::Entry*> Cache;
   /**
    * \brief Neighbor Discovery Cache container iterator
    */
-  typedef std::map<Ipv6Address, NdiscCache::Entry *>::iterator CacheI;
+  typedef std::map<Ipv6Address, NdiscCache::Entry*>::iterator CacheI;
 
   /**
    * \brief A list of Entry.
@@ -471,10 +471,8 @@ private:
  * \param entry the NdiscCache::Entry
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream& os, NdiscCache::Entry const& entry);
-
+std::ostream& operator<< (std::ostream& os, NdiscCache::Entry const& entry);
 
 } /* namespace ns3 */
 
 #endif /* NDISC_CACHE_H */
-

@@ -20,8 +20,8 @@
 
 #include "ns3/lte-rlc-sdu-status-tag.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (LteRlcSduStatusTag);
 
 LteRlcSduStatusTag::LteRlcSduStatusTag ()
@@ -44,10 +44,9 @@ TypeId
 LteRlcSduStatusTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRlcSduStatusTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Lte")
-    .AddConstructor<LteRlcSduStatusTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<LteRlcSduStatusTag> ();
   return tid;
 }
 TypeId
@@ -72,9 +71,9 @@ LteRlcSduStatusTag::Deserialize (TagBuffer i)
   m_sduStatus = i.ReadU8 ();
 }
 void
-LteRlcSduStatusTag::Print (std::ostream &os) const
+LteRlcSduStatusTag::Print (std::ostream& os) const
 {
-  os << "SDU Status=" << (uint32_t) m_sduStatus;
+  os << "SDU Status=" << (uint32_t)m_sduStatus;
 }
 
 }; // namespace ns3

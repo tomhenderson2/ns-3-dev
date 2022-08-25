@@ -14,13 +14,13 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/applications-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 
 // Default Network Topology
 //
@@ -30,13 +30,12 @@
 //                    ================
 //                      LAN 10.1.2.0
 
-
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("SecondScriptExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   bool verbose = true;
   uint32_t nCsma = 3;
@@ -45,7 +44,7 @@ main (int argc, char *argv[])
   cmd.AddValue ("nCsma", "Number of \"extra\" CSMA nodes/devices", nCsma);
   cmd.AddValue ("verbose", "Tell echo applications to log if true", verbose);
 
-  cmd.Parse (argc,argv);
+  cmd.Parse (argc, argv);
 
   if (verbose)
     {

@@ -20,13 +20,13 @@
 #ifndef PROPAGATION_DELAY_MODEL_H
 #define PROPAGATION_DELAY_MODEL_H
 
-#include "ns3/ptr.h"
-#include "ns3/object.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
 #include "ns3/random-variable-stream.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class MobilityModel;
 
 /**
@@ -62,6 +62,7 @@ public:
    * \return the number of stream indices assigned by this model
    */
   int64_t AssignStreams (int64_t stream);
+
 protected:
   /**
    * Assign a fixed random variable stream number to the random variables used by this model.
@@ -95,6 +96,7 @@ public:
   RandomPropagationDelayModel ();
   virtual ~RandomPropagationDelayModel ();
   Time GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+
 private:
   int64_t DoAssignStreams (int64_t stream) override;
   Ptr<RandomVariableStream> m_variable; //!< random generator
@@ -127,6 +129,7 @@ public:
    * \returns the current propagation speed (m/s).
    */
   double GetSpeed (void) const;
+
 private:
   int64_t DoAssignStreams (int64_t stream) override;
   double m_speed; //!< speed

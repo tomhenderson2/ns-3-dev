@@ -31,10 +31,13 @@
 
 #include "ns3/ipv4-address.h"
 #include "ns3/simulator.h"
+
 #include <vector>
 
-namespace ns3 {
-namespace aodv {
+namespace ns3
+{
+namespace aodv
+{
 /**
  * \ingroup aodv
  *
@@ -47,7 +50,8 @@ public:
    * constructor
    * \param lifetime the lifetime for added entries
    */
-  IdCache (Time lifetime) : m_lifetime (lifetime)
+  IdCache (Time lifetime)
+      : m_lifetime (lifetime)
   {
   }
   /**
@@ -67,7 +71,8 @@ public:
    * Set lifetime for future added entries.
    * \param lifetime the lifetime for entries
    */
-  void SetLifetime (Time lifetime)
+  void
+  SetLifetime (Time lifetime)
   {
     m_lifetime = lifetime;
   }
@@ -75,10 +80,12 @@ public:
    * Return lifetime for existing entries in cache
    * \returns thhe lifetime
    */
-  Time GetLifeTime () const
+  Time
+  GetLifeTime () const
   {
     return m_lifetime;
   }
+
 private:
   /// Unique packet ID
   struct UniqueId
@@ -101,7 +108,8 @@ private:
      * \param u UniqueId entry
      * \return true if expired, false otherwise
      */
-    bool operator() (const struct UniqueId & u) const
+    bool
+    operator() (const struct UniqueId& u) const
     {
       return (u.m_expire < Simulator::Now ());
     }
@@ -112,7 +120,7 @@ private:
   Time m_lifetime;
 };
 
-}  // namespace aodv
-}  // namespace ns3
+} // namespace aodv
+} // namespace ns3
 
 #endif /* AODV_ID_CACHE_H */

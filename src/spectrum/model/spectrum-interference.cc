@@ -18,24 +18,23 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #include "spectrum-interference.h"
+
 #include "spectrum-error-model.h"
 
-#include <ns3/simulator.h>
 #include <ns3/log.h>
+#include <ns3/simulator.h>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SpectrumInterference");
 
 SpectrumInterference::SpectrumInterference ()
-  : m_receiving (false),
-    m_rxSignal (0),
-    m_allSignals (0),
-    m_noise (0),
-    m_errorModel (0)
+    : m_receiving (false)
+    , m_rxSignal (0)
+    , m_allSignals (0)
+    , m_noise (0)
+    , m_errorModel (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -49,10 +48,9 @@ TypeId
 SpectrumInterference::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::SpectrumInterference")
-    .SetParent<Object> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<SpectrumInterference> ()
-    ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Spectrum")
+                          .AddConstructor<SpectrumInterference> ();
   return tid;
 }
 
@@ -92,7 +90,6 @@ SpectrumInterference::EndRx ()
   return m_errorModel->IsRxCorrect ();
 }
 
-
 void
 SpectrumInterference::AddSignal (Ptr<const SpectrumValue> spd, const Time duration)
 {
@@ -101,9 +98,8 @@ SpectrumInterference::AddSignal (Ptr<const SpectrumValue> spd, const Time durati
   Simulator::Schedule (duration, &SpectrumInterference::DoSubtractSignal, this, spd);
 }
 
-
 void
-SpectrumInterference::DoAddSignal  (Ptr<const SpectrumValue> spd)
+SpectrumInterference::DoAddSignal (Ptr<const SpectrumValue> spd)
 {
   NS_LOG_FUNCTION (this << *spd);
   ConditionallyEvaluateChunk ();
@@ -112,7 +108,7 @@ SpectrumInterference::DoAddSignal  (Ptr<const SpectrumValue> spd)
 }
 
 void
-SpectrumInterference::DoSubtractSignal  (Ptr<const SpectrumValue> spd)
+SpectrumInterference::DoSubtractSignal (Ptr<const SpectrumValue> spd)
 {
   NS_LOG_FUNCTION (this << *spd);
   ConditionallyEvaluateChunk ();
@@ -120,14 +116,13 @@ SpectrumInterference::DoSubtractSignal  (Ptr<const SpectrumValue> spd)
   m_lastChangeTime = Now ();
 }
 
-
 void
 SpectrumInterference::ConditionallyEvaluateChunk ()
 {
   NS_LOG_FUNCTION (this);
-  NS_LOG_LOGIC ("m_receiving: " << m_receiving );
+  NS_LOG_LOGIC ("m_receiving: " << m_receiving);
   NS_LOG_LOGIC ("m_lastChangeTime: " << m_lastChangeTime << " Now: " << Now ());
-  bool condition  = m_receiving && (Now () > m_lastChangeTime);
+  bool condition = m_receiving && (Now () > m_lastChangeTime);
   NS_LOG_LOGIC ("if condition: " << condition);
   if (condition)
     {
@@ -157,9 +152,4 @@ SpectrumInterference::SetErrorModel (Ptr<SpectrumErrorModel> e)
   m_errorModel = e;
 }
 
-
-
-
 } // namespace ns3
-
-

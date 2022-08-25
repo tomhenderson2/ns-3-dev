@@ -18,22 +18,19 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef RADIO_ENVIRONMENT_MAP_HELPER_H
 #define RADIO_ENVIRONMENT_MAP_HELPER_H
 
-
-#include <ns3/object.h>
 #include <fstream>
+#include <ns3/object.h>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 class RemSpectrumPhy;
 class Node;
 class NetDevice;
 class SpectrumChannel;
-//class BuildingsMobilityModel;
+// class BuildingsMobilityModel;
 class MobilityModel;
 
 /**
@@ -46,7 +43,6 @@ class MobilityModel;
 class RadioEnvironmentMapHelper : public Object
 {
 public:
-
   RadioEnvironmentMapHelper ();
   virtual ~RadioEnvironmentMapHelper ();
 
@@ -76,7 +72,6 @@ public:
   void Install ();
 
 private:
-
   /**
    * Scheduled by Install() to perform the actual generation of map.
    *
@@ -120,22 +115,22 @@ private:
   /// List of listeners in the environment.
   std::list<RemPoint> m_rem;
 
-  double m_xMin;   ///< The `XMin` attribute.
-  double m_xMax;   ///< The `XMax` attribute.
+  double m_xMin; ///< The `XMin` attribute.
+  double m_xMax; ///< The `XMax` attribute.
   uint16_t m_xRes; ///< The `XRes` attribute.
-  double m_xStep;  ///< Distance along X axis between adjacent listening points.
+  double m_xStep; ///< Distance along X axis between adjacent listening points.
 
-  double m_yMin;   ///< The `YMin` attribute.
-  double m_yMax;   ///< The `YMax` attribute.
+  double m_yMin; ///< The `YMin` attribute.
+  double m_yMax; ///< The `YMax` attribute.
   uint16_t m_yRes; ///< The `YRes` attribute.
-  double m_yStep;  ///< Distance along Y axis between adjacent listening points.
+  double m_yStep; ///< Distance along Y axis between adjacent listening points.
 
-  uint32_t m_maxPointsPerIteration;  ///< The `MaxPointsPerIteration` attribute.
+  uint32_t m_maxPointsPerIteration; ///< The `MaxPointsPerIteration` attribute.
 
-  uint16_t m_earfcn;     ///< The `Earfcn` attribute.
-  uint16_t m_bandwidth;  ///< The `Bandwidth` attribute.
+  uint16_t m_earfcn; ///< The `Earfcn` attribute.
+  uint16_t m_bandwidth; ///< The `Bandwidth` attribute.
 
-  double m_z;  ///< The `Z` attribute.
+  double m_z; ///< The `Z` attribute.
 
   /**
    * The `ChannelPath` attribute. If `Channel` attribute is not set, then
@@ -144,9 +139,9 @@ private:
    */
   std::string m_channelPath;
 
-  std::string m_outputFile;   ///< The `OutputFile` attribute.
+  std::string m_outputFile; ///< The `OutputFile` attribute.
 
-  bool m_stopWhenDone;   ///< The `StopWhenDone` attribute.
+  bool m_stopWhenDone; ///< The `StopWhenDone` attribute.
 
   /**
    * The `Channel` attribute, which is a direct pointer to the DL channel
@@ -156,16 +151,15 @@ private:
    */
   Ptr<SpectrumChannel> m_channel;
 
-  double m_noisePower;  ///< The `NoisePower` attribute.
+  double m_noisePower; ///< The `NoisePower` attribute.
 
-  std::ofstream m_outFile;  ///< Stream the output to a file.
+  std::ofstream m_outFile; ///< Stream the output to a file.
 
-  bool m_useDataChannel;  ///< The `UseDataChannel` attribute.
-  int32_t m_rbId;         ///< The `RbId` attribute.
+  bool m_useDataChannel; ///< The `UseDataChannel` attribute.
+  int32_t m_rbId; ///< The `RbId` attribute.
 
 }; // end of `class RadioEnvironmentMapHelper`
 
-
-} // end of `namespace ns3`
+} // namespace ns3
 
 #endif /* RADIO_ENVIRONMENT_MAP_HELPER_H */

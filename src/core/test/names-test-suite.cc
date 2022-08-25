@@ -14,9 +14,8 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/test.h"
 #include "ns3/names.h"
-
+#include "ns3/test.h"
 
 /**
  * \file
@@ -31,11 +30,10 @@
  * \defgroup names-tests Object Names test suite
  */
 
-namespace ns3 {
-
-namespace tests {
-
-
+namespace ns3
+{
+namespace tests
+{
 /**
  * \ingroup names-tests
  * Simple test object to exercise the Name service.
@@ -47,18 +45,20 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void)
+  static TypeId
+  GetTypeId (void)
   {
     static TypeId tid = TypeId ("TestObject")
-      .SetParent<Object> ()
-      .SetGroupName ("Core")
-      .HideFromDocumentation ()
-      .AddConstructor<TestObject> ();
+                            .SetParent<Object> ()
+                            .SetGroupName ("Core")
+                            .HideFromDocumentation ()
+                            .AddConstructor<TestObject> ();
     return tid;
   }
   /** Constructor. */
   TestObject ()
-  {}
+  {
+  }
 };
 
 /**
@@ -72,18 +72,20 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void)
+  static TypeId
+  GetTypeId (void)
   {
     static TypeId tid = TypeId ("AlternateTestObject")
-      .SetParent<Object> ()
-      .SetGroupName ("Core")
-      .HideFromDocumentation ()
-      .AddConstructor<AlternateTestObject> ();
+                            .SetParent<Object> ()
+                            .SetGroupName ("Core")
+                            .HideFromDocumentation ()
+                            .AddConstructor<AlternateTestObject> ();
     return tid;
   }
   /** Constructor. */
   AlternateTestObject ()
-  {}
+  {
+  }
 };
 
 /**
@@ -112,11 +114,13 @@ private:
 };
 
 BasicAddTestCase::BasicAddTestCase ()
-  : TestCase ("Check low level Names::Add and Names::FindName functionality")
-{}
+    : TestCase ("Check low level Names::Add and Names::FindName functionality")
+{
+}
 
 BasicAddTestCase::~BasicAddTestCase ()
-{}
+{
+}
 
 void
 BasicAddTestCase::DoTeardown (void)
@@ -145,7 +149,8 @@ BasicAddTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (found, "Name One", "Could not Names::Add and Names::FindName an Object");
 
   found = Names::FindName (objectTwo);
-  NS_TEST_ASSERT_MSG_EQ (found, "Name Two", "Could not Names::Add and Names::FindName a second Object");
+  NS_TEST_ASSERT_MSG_EQ (found, "Name Two",
+                         "Could not Names::Add and Names::FindName a second Object");
 
   found = Names::FindName (childOfObjectOne);
   NS_TEST_ASSERT_MSG_EQ (found, "Child", "Could not Names::Add and Names::FindName a child Object");
@@ -177,12 +182,14 @@ private:
 };
 
 StringContextAddTestCase::StringContextAddTestCase ()
-  : TestCase ("Check string context Names::Add and Names::FindName functionality")
+    : TestCase ("Check string context Names::Add and Names::FindName functionality")
 
-{}
+{
+}
 
 StringContextAddTestCase::~StringContextAddTestCase ()
-{}
+{
+}
 
 void
 StringContextAddTestCase::DoTeardown (void)
@@ -211,7 +218,8 @@ StringContextAddTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (found, "Name One", "Could not Names::Add and Names::FindName an Object");
 
   found = Names::FindName (objectTwo);
-  NS_TEST_ASSERT_MSG_EQ (found, "Name Two", "Could not Names::Add and Names::FindName a second Object");
+  NS_TEST_ASSERT_MSG_EQ (found, "Name Two",
+                         "Could not Names::Add and Names::FindName a second Object");
 
   found = Names::FindName (childOfObjectOne);
   NS_TEST_ASSERT_MSG_EQ (found, "Child", "Could not Names::Add and Names::FindName a child Object");
@@ -242,12 +250,14 @@ private:
 };
 
 FullyQualifiedAddTestCase::FullyQualifiedAddTestCase ()
-  : TestCase ("Check fully qualified path Names::Add and Names::FindName functionality")
+    : TestCase ("Check fully qualified path Names::Add and Names::FindName functionality")
 
-{}
+{
+}
 
 FullyQualifiedAddTestCase::~FullyQualifiedAddTestCase ()
-{}
+{
+}
 
 void
 FullyQualifiedAddTestCase::DoTeardown (void)
@@ -276,7 +286,8 @@ FullyQualifiedAddTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (found, "Name One", "Could not Names::Add and Names::FindName an Object");
 
   found = Names::FindName (objectTwo);
-  NS_TEST_ASSERT_MSG_EQ (found, "Name Two", "Could not Names::Add and Names::FindName a second Object");
+  NS_TEST_ASSERT_MSG_EQ (found, "Name Two",
+                         "Could not Names::Add and Names::FindName a second Object");
 
   found = Names::FindName (childOfObjectOne);
   NS_TEST_ASSERT_MSG_EQ (found, "Child", "Could not Names::Add and Names::FindName a child Object");
@@ -311,12 +322,14 @@ private:
 };
 
 RelativeAddTestCase::RelativeAddTestCase ()
-  : TestCase ("Check relative path Names::Add and Names::FindName functionality")
+    : TestCase ("Check relative path Names::Add and Names::FindName functionality")
 
-{}
+{
+}
 
 RelativeAddTestCase::~RelativeAddTestCase ()
-{}
+{
+}
 
 void
 RelativeAddTestCase::DoTeardown (void)
@@ -345,7 +358,8 @@ RelativeAddTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (found, "Name One", "Could not Names::Add and Names::FindName an Object");
 
   found = Names::FindName (objectTwo);
-  NS_TEST_ASSERT_MSG_EQ (found, "Name Two", "Could not Names::Add and Names::FindName a second Object");
+  NS_TEST_ASSERT_MSG_EQ (found, "Name Two",
+                         "Could not Names::Add and Names::FindName a second Object");
 
   found = Names::FindName (childOfObjectOne);
   NS_TEST_ASSERT_MSG_EQ (found, "Child", "Could not Names::Add and Names::FindName a child Object");
@@ -377,11 +391,13 @@ private:
 };
 
 BasicRenameTestCase::BasicRenameTestCase ()
-  : TestCase ("Check low level Names::Rename functionality")
-{}
+    : TestCase ("Check low level Names::Rename functionality")
+{
+}
 
 BasicRenameTestCase::~BasicRenameTestCase ()
-{}
+{
+}
 
 void
 BasicRenameTestCase::DoTeardown (void)
@@ -439,11 +455,13 @@ private:
 };
 
 StringContextRenameTestCase::StringContextRenameTestCase ()
-  : TestCase ("Check string context-based Names::Rename functionality")
-{}
+    : TestCase ("Check string context-based Names::Rename functionality")
+{
+}
 
 StringContextRenameTestCase::~StringContextRenameTestCase ()
-{}
+{
+}
 
 void
 StringContextRenameTestCase::DoTeardown (void)
@@ -501,11 +519,13 @@ private:
 };
 
 FullyQualifiedRenameTestCase::FullyQualifiedRenameTestCase ()
-  : TestCase ("Check fully qualified path Names::Rename functionality")
-{}
+    : TestCase ("Check fully qualified path Names::Rename functionality")
+{
+}
 
 FullyQualifiedRenameTestCase::~FullyQualifiedRenameTestCase ()
-{}
+{
+}
 
 void
 FullyQualifiedRenameTestCase::DoTeardown (void)
@@ -563,11 +583,13 @@ private:
 };
 
 RelativeRenameTestCase::RelativeRenameTestCase ()
-  : TestCase ("Check relative path Names::Rename functionality")
-{}
+    : TestCase ("Check relative path Names::Rename functionality")
+{
+}
 
 RelativeRenameTestCase::~RelativeRenameTestCase ()
-{}
+{
+}
 
 void
 RelativeRenameTestCase::DoTeardown (void)
@@ -625,11 +647,13 @@ private:
 };
 
 FindPathTestCase::FindPathTestCase ()
-  : TestCase ("Check Names::FindPath functionality")
-{}
+    : TestCase ("Check Names::FindPath functionality")
+{
+}
 
 FindPathTestCase::~FindPathTestCase ()
-{}
+{
+}
 
 void
 FindPathTestCase::DoTeardown (void)
@@ -649,10 +673,12 @@ FindPathTestCase::DoRun (void)
   Names::Add ("/Names/Name/Child", childOfObjectOne);
 
   found = Names::FindPath (objectOne);
-  NS_TEST_ASSERT_MSG_EQ (found, "/Names/Name", "Could not Names::Add and Names::FindPath an Object");
+  NS_TEST_ASSERT_MSG_EQ (found, "/Names/Name",
+                         "Could not Names::Add and Names::FindPath an Object");
 
   found = Names::FindPath (childOfObjectOne);
-  NS_TEST_ASSERT_MSG_EQ (found, "/Names/Name/Child", "Could not Names::Add and Names::FindPath a child Object");
+  NS_TEST_ASSERT_MSG_EQ (found, "/Names/Name/Child",
+                         "Could not Names::Add and Names::FindPath a child Object");
 
   Ptr<TestObject> objectNotThere = CreateObject<TestObject> ();
   found = Names::FindPath (objectNotThere);
@@ -680,11 +706,13 @@ private:
 };
 
 BasicFindTestCase::BasicFindTestCase ()
-  : TestCase ("Check low level Names::Find functionality")
-{}
+    : TestCase ("Check low level Names::Find functionality")
+{
+}
 
 BasicFindTestCase::~BasicFindTestCase ()
-{}
+{
+}
 
 void
 BasicFindTestCase::DoTeardown (void)
@@ -710,16 +738,20 @@ BasicFindTestCase::DoRun (void)
   Names::Add ("Name Two/Child", childOfObjectTwo);
 
   found = Names::Find<TestObject> (Ptr<Object> (0, false), "Name One");
-  NS_TEST_ASSERT_MSG_EQ (found, objectOne, "Could not find a previously named Object via object context");
+  NS_TEST_ASSERT_MSG_EQ (found, objectOne,
+                         "Could not find a previously named Object via object context");
 
   found = Names::Find<TestObject> (Ptr<Object> (0, false), "Name Two");
-  NS_TEST_ASSERT_MSG_EQ (found, objectTwo, "Could not find a previously named Object via object context");
+  NS_TEST_ASSERT_MSG_EQ (found, objectTwo,
+                         "Could not find a previously named Object via object context");
 
   found = Names::Find<TestObject> (objectOne, "Child");
-  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectOne, "Could not find a previously named child Object via object context");
+  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectOne,
+                         "Could not find a previously named child Object via object context");
 
   found = Names::Find<TestObject> (objectTwo, "Child");
-  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectTwo, "Could not find a previously named child Object via object context");
+  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectTwo,
+                         "Could not find a previously named child Object via object context");
 }
 
 /**
@@ -744,11 +776,13 @@ private:
 };
 
 StringContextFindTestCase::StringContextFindTestCase ()
-  : TestCase ("Check string context-based Names::Find functionality")
-{}
+    : TestCase ("Check string context-based Names::Find functionality")
+{
+}
 
 StringContextFindTestCase::~StringContextFindTestCase ()
-{}
+{
+}
 
 void
 StringContextFindTestCase::DoTeardown (void)
@@ -774,16 +808,20 @@ StringContextFindTestCase::DoRun (void)
   Names::Add ("Name Two/Child", childOfObjectTwo);
 
   found = Names::Find<TestObject> ("/Names", "Name One");
-  NS_TEST_ASSERT_MSG_EQ (found, objectOne, "Could not find a previously named Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, objectOne,
+                         "Could not find a previously named Object via string context");
 
   found = Names::Find<TestObject> ("/Names", "Name Two");
-  NS_TEST_ASSERT_MSG_EQ (found, objectTwo, "Could not find a previously named Object via stribng context");
+  NS_TEST_ASSERT_MSG_EQ (found, objectTwo,
+                         "Could not find a previously named Object via stribng context");
 
   found = Names::Find<TestObject> ("/Names/Name One", "Child");
-  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectOne, "Could not find a previously named child Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectOne,
+                         "Could not find a previously named child Object via string context");
 
   found = Names::Find<TestObject> ("/Names/Name Two", "Child");
-  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectTwo, "Could not find a previously named child Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectTwo,
+                         "Could not find a previously named child Object via string context");
 }
 
 /**
@@ -808,11 +846,13 @@ private:
 };
 
 FullyQualifiedFindTestCase::FullyQualifiedFindTestCase ()
-  : TestCase ("Check fully qualified path Names::Find functionality")
-{}
+    : TestCase ("Check fully qualified path Names::Find functionality")
+{
+}
 
 FullyQualifiedFindTestCase::~FullyQualifiedFindTestCase ()
-{}
+{
+}
 
 void
 FullyQualifiedFindTestCase::DoTeardown (void)
@@ -838,16 +878,20 @@ FullyQualifiedFindTestCase::DoRun (void)
   Names::Add ("/Names/Name Two/Child", childOfObjectTwo);
 
   found = Names::Find<TestObject> ("/Names/Name One");
-  NS_TEST_ASSERT_MSG_EQ (found, objectOne, "Could not find a previously named Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, objectOne,
+                         "Could not find a previously named Object via string context");
 
   found = Names::Find<TestObject> ("/Names/Name Two");
-  NS_TEST_ASSERT_MSG_EQ (found, objectTwo, "Could not find a previously named Object via stribng context");
+  NS_TEST_ASSERT_MSG_EQ (found, objectTwo,
+                         "Could not find a previously named Object via stribng context");
 
   found = Names::Find<TestObject> ("/Names/Name One/Child");
-  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectOne, "Could not find a previously named child Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectOne,
+                         "Could not find a previously named child Object via string context");
 
   found = Names::Find<TestObject> ("/Names/Name Two/Child");
-  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectTwo, "Could not find a previously named child Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectTwo,
+                         "Could not find a previously named child Object via string context");
 }
 
 /**
@@ -872,11 +916,13 @@ private:
 };
 
 RelativeFindTestCase::RelativeFindTestCase ()
-  : TestCase ("Check relative path Names::Find functionality")
-{}
+    : TestCase ("Check relative path Names::Find functionality")
+{
+}
 
 RelativeFindTestCase::~RelativeFindTestCase ()
-{}
+{
+}
 
 void
 RelativeFindTestCase::DoTeardown (void)
@@ -902,16 +948,20 @@ RelativeFindTestCase::DoRun (void)
   Names::Add ("Name Two/Child", childOfObjectTwo);
 
   found = Names::Find<TestObject> ("Name One");
-  NS_TEST_ASSERT_MSG_EQ (found, objectOne, "Could not find a previously named Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, objectOne,
+                         "Could not find a previously named Object via string context");
 
   found = Names::Find<TestObject> ("Name Two");
-  NS_TEST_ASSERT_MSG_EQ (found, objectTwo, "Could not find a previously named Object via stribng context");
+  NS_TEST_ASSERT_MSG_EQ (found, objectTwo,
+                         "Could not find a previously named Object via stribng context");
 
   found = Names::Find<TestObject> ("Name One/Child");
-  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectOne, "Could not find a previously named child Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectOne,
+                         "Could not find a previously named child Object via string context");
 
   found = Names::Find<TestObject> ("Name Two/Child");
-  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectTwo, "Could not find a previously named child Object via string context");
+  NS_TEST_ASSERT_MSG_EQ (found, childOfObjectTwo,
+                         "Could not find a previously named child Object via string context");
 }
 
 /**
@@ -933,11 +983,13 @@ private:
 };
 
 AlternateFindTestCase::AlternateFindTestCase ()
-  : TestCase ("Check GetObject operation in Names::Find")
-{}
+    : TestCase ("Check GetObject operation in Names::Find")
+{
+}
 
 AlternateFindTestCase::~AlternateFindTestCase ()
-{}
+{
+}
 
 void
 AlternateFindTestCase::DoTeardown (void)
@@ -965,7 +1017,6 @@ AlternateFindTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (foundAlternateTestObject, alternateTestObject,
                          "Could not find a previously named AlternateTestObject via GetObject");
 
-
   foundAlternateTestObject = Names::Find<AlternateTestObject> ("Test Object");
   NS_TEST_ASSERT_MSG_EQ (foundAlternateTestObject, nullptr,
                          "Unexpectedly able to GetObject<AlternateTestObject> on a TestObject");
@@ -987,7 +1038,7 @@ public:
 };
 
 NamesTestSuite::NamesTestSuite ()
-  : TestSuite ("object-name-service")
+    : TestSuite ("object-name-service")
 {
   AddTestCase (new BasicAddTestCase);
   AddTestCase (new StringContextAddTestCase);
@@ -1011,7 +1062,6 @@ NamesTestSuite::NamesTestSuite ()
  */
 static NamesTestSuite g_namesTestSuite;
 
+} // namespace tests
 
-}    // namespace tests
-
-}  // namespace ns3
+} // namespace ns3

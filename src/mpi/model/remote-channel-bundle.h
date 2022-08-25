@@ -31,13 +31,12 @@
 #include "null-message-simulator-impl.h"
 
 #include <ns3/channel.h>
-#include <ns3/ptr.h>
 #include <ns3/pointer.h>
-
+#include <ns3/ptr.h>
 #include <unordered_map>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mpi
  *
@@ -131,7 +130,7 @@ public:
    * Message will be delivered at current simulation time + the time
    * passed in.
    */
-  void Send(Time time);
+  void Send (Time time);
 
   /**
    * Output for debugging purposes.
@@ -140,7 +139,7 @@ public:
    * \param [in] bundle The bundle to print.
    * \return The stream.
    */
-  friend std::ostream& operator<< (std::ostream& out, ns3::RemoteChannelBundle& bundle );
+  friend std::ostream& operator<< (std::ostream& out, ns3::RemoteChannelBundle& bundle);
 
 private:
   /** Remote rank. */
@@ -150,7 +149,7 @@ private:
    * Container of channels that are connected from nodes in this MPI task
    * to nodes in a remote rank.
    */
-  typedef std::unordered_map < uint32_t, Ptr < Channel > > ChannelMap;
+  typedef std::unordered_map<uint32_t, Ptr<Channel>> ChannelMap;
   ChannelMap m_channels; /**< ChannelId to Channel map */
 
   /**
@@ -169,9 +168,8 @@ private:
 
   /** Event scheduled to send Null Message for this bundle. */
   EventId m_nullEventId;
-
 };
 
-}
+} // namespace ns3
 
 #endif

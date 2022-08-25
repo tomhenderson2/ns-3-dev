@@ -19,11 +19,12 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/config-store.h"
+#include "ns3/core-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+
 #include <ns3/buildings-helper.h>
 
 using namespace ns3;
@@ -32,7 +33,8 @@ using namespace ns3;
  * This example show how to configure and how Uplink Power Control works.
  */
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (false));
 
@@ -58,18 +60,18 @@ int main (int argc, char *argv[])
   NodeContainer ueNodes;
   enbNodes.Create (1);
   ueNodes.Create (1);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes);
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes);
 
-/*   the topology is the following:
- *
- *   eNB1-------------------------UE
- *                  d1
- */
+  /*   the topology is the following:
+   *
+   *   eNB1-------------------------UE
+   *                  d1
+   */
 
   // Install Mobility Model
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));   		// eNB1
-  positionAlloc->Add (Vector (d1, 0.0, 0.0));  		// UE1
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // eNB1
+  positionAlloc->Add (Vector (d1, 0.0, 0.0)); // UE1
 
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");

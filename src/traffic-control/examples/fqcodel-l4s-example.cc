@@ -20,7 +20,8 @@
  *          Mohit P. Tahiliani <tahiliani@nitk.edu.in>
  *          Vivek Jain <jain.vivek.anand@gmail.com>
  *          Ankit Deepak <adadeepak8@gmail.com>
- * This script is written using Tom Henderson's L4S evaluation available at https://gitlab.com/tomhend/modules/l4s-evaluation
+ * This script is written using Tom Henderson's L4S evaluation available at
+ * https://gitlab.com/tomhend/modules/l4s-evaluation
  */
 
 // The 9 configurations below test BIC and DCTCP under various scenarios.
@@ -61,8 +62,8 @@
  * Length:            Below 5ms with frequent spikes, average around 3ms
  * Mark Frequency:    Should be around 1 mark per 100ms with around 9 spikes in 10 seconds
  * Congestion Window: Oscillating between around 400 segments and 800 segments
- * TCP RTT:           Below 85ms with frequent spikes up to 95ms (more than the previous configuration)
- * Queue Delay-n0:    Below 5ms with frequent spikes
+ * TCP RTT:           Below 85ms with frequent spikes up to 95ms (more than the previous
+ * configuration) Queue Delay-n0:    Below 5ms with frequent spikes
  */
 
 /** Network topology - For Configuration 3, 4
@@ -76,10 +77,9 @@
  * Throughput:        Fixed just below 100Mbps.
  * Ping RTT:          Oscillating below 1.5ms
  * Drop frequency:    There should not be any drops
- * Length:            Very frequently oscillating between 0.5ms and 1ms with frequent spikes up to 1.2ms
- * Mark Frequency:    Around 160 marks per 100ms
- * Congestion Window: Very frequently oscillating at a low value (below 25)
- * TCP RTT:           Very frequently oscillating, below 5ms
+ * Length:            Very frequently oscillating between 0.5ms and 1ms with frequent spikes up
+ * to 1.2ms Mark Frequency:    Around 160 marks per 100ms Congestion Window: Very frequently
+ * oscillating at a low value (below 25) TCP RTT:           Very frequently oscillating, below 5ms
  * Queue Delay-n0:    Very frequently oscillating between 0.5ms and 1ms with spikes up to 1.2ms
  *
  * Configuration 4: single flow DCTCP with ECN ECT(1), L4S mode enabled on FqCoDel, base RTT of 1ms
@@ -88,10 +88,9 @@
  * Throughput:        Fixed just below 100Mbps.
  * Ping RTT:          Oscillating below 1.5ms
  * Drop frequency:    There should not be any drops
- * Length:            Very frequently oscillating between 0.5ms and 1ms with frequent spikes up to 1.2ms
- * Mark Frequency:    Around 160 marks per 100ms
- * Congestion Window: Very frequently oscillating at a low value (below 25)
- * TCP RTT:           Very frequently oscillating, below 5ms
+ * Length:            Very frequently oscillating between 0.5ms and 1ms with frequent spikes up
+ * to 1.2ms Mark Frequency:    Around 160 marks per 100ms Congestion Window: Very frequently
+ * oscillating at a low value (below 25) TCP RTT:           Very frequently oscillating, below 5ms
  * Queue Delay-n0:    Very frequently oscillating between 0.5ms and 1ms with spikes up to 1.2ms
  */
 
@@ -107,41 +106,33 @@
  * Configuration 5: Two flows TCP BIC without ECN, base RTT of 80 ms
  *
  * Expected Result:
- * Throughput-n0:        Oscillating around 100 before second flow starts, and after that, oscillating around 50.
- * Throughput-n1:        Oscillating around 50.
- * Ping RTT:             Oscillating and reaching around 80.5ms
- * Drop frequency:       Around 1 drop per 100ms, more spikes than the single flow
- * Length:               Around 5ms with spikes reaching 10ms
- * Mark Frequency:       There should not be any marks
- * Congestion Window-n0: Oscillating between 800 segments and 600 segments before second flow starts,
- *                       after that oscillating around 300 segments
- * Congestion Window-n0: Oscillating around 300 segments
- * TCP RTT-n0:           Below 85ms with spikes reaching 90ms before second flow starts, and after that
- *                       below 85ms with spikes reaching 90ms
- * TCP RTT-n0:           Below 85ms with spikes reaching 90ms
- * Queue Delay-n0:       Below 5ms with spikes reaching 10ms before second flow starts and after that
- *                       below 5ms with spikes up to 15ms.
- * Queue Delay-n0:       Below 5ms with spikes up to 15ms.
+ * Throughput-n0:        Oscillating around 100 before second flow starts, and after that,
+ * oscillating around 50. Throughput-n1:        Oscillating around 50. Ping RTT: Oscillating and
+ * reaching around 80.5ms Drop frequency:       Around 1 drop per 100ms, more spikes than the single
+ * flow Length:               Around 5ms with spikes reaching 10ms Mark Frequency:       There
+ * should not be any marks Congestion Window-n0: Oscillating between 800 segments and 600 segments
+ * before second flow starts, after that oscillating around 300 segments Congestion Window-n0:
+ * Oscillating around 300 segments TCP RTT-n0:           Below 85ms with spikes reaching 90ms before
+ * second flow starts, and after that below 85ms with spikes reaching 90ms TCP RTT-n0: Below 85ms
+ * with spikes reaching 90ms Queue Delay-n0:       Below 5ms with spikes reaching 10ms before second
+ * flow starts and after that below 5ms with spikes up to 15ms. Queue Delay-n0:       Below 5ms with
+ * spikes up to 15ms.
  *
  * Configuration 6: Two flows TCP BIC with ECN, base RTT of 80 ms
  *
  * Expected Result:
  *
- * Throughput-n0:        Oscillating around 100 before second flow starts, and after that, oscillating around 50.
- * Throughput-n1:        Oscillating around 50.
- * Ping RTT:             Oscillating and reaching around 80.5ms
- * Drop frequency:       There should not be any drops
- * Mark Frequency:       Around 1 drop per 100ms, more spikes than the single flow
- * Length:               Around 5ms with spikes reaching 15ms
- * Congestion Window-n0: Oscillating between 800 segments and 600 segments before second flow starts,
- *                       after that oscillating around 300 segments
- * Congestion Window-n0: Oscillating around 300 segments
- * TCP RTT-n0:           Below 85ms with spikes reaching 95ms before second flow starts, and after that
- *                       below 85ms with spikes reaching 100ms
- * TCP RTT-n0:           Below 85ms with spikes reaching 100ms
- * Queue Delay-n0:       Below 5ms with spikes reaching 15ms before second flow starts and after that
- *                       below 5ms with spikes up to 20ms.
- * Queue Delay-n0:       Below 5ms with spikes up to 20ms.
+ * Throughput-n0:        Oscillating around 100 before second flow starts, and after that,
+ * oscillating around 50. Throughput-n1:        Oscillating around 50. Ping RTT: Oscillating and
+ * reaching around 80.5ms Drop frequency:       There should not be any drops Mark Frequency: Around
+ * 1 drop per 100ms, more spikes than the single flow Length:               Around 5ms with spikes
+ * reaching 15ms Congestion Window-n0: Oscillating between 800 segments and 600 segments before
+ * second flow starts, after that oscillating around 300 segments Congestion Window-n0: Oscillating
+ * around 300 segments TCP RTT-n0:           Below 85ms with spikes reaching 95ms before second flow
+ * starts, and after that below 85ms with spikes reaching 100ms TCP RTT-n0:           Below 85ms
+ * with spikes reaching 100ms Queue Delay-n0:       Below 5ms with spikes reaching 15ms before
+ * second flow starts and after that below 5ms with spikes up to 20ms. Queue Delay-n0:       Below
+ * 5ms with spikes up to 20ms.
  */
 
 /**Network topology - For Configuration 7, 8
@@ -156,12 +147,10 @@
  * Configuration 7: Two flows DCTCP with ECN ECT(0), CE_threshold = 1ms, base RTT of 1ms
  *
  * Expected Result:
- * Throughput-n0:        Fixed around 100 before second flow starts, and after that, fixed around 50.
- * Throughput-n1:        Fixed around 50.
- * Ping RTT:             Oscillating and reaching around 1.5ms
- * Drop frequency:       There should not be any drops
- * Length:               Around 1ms.
- * Mark Frequency:       Oscillating little above 150 marks per 100ms before second flow start,
+ * Throughput-n0:        Fixed around 100 before second flow starts, and after that, fixed
+ * around 50. Throughput-n1:        Fixed around 50. Ping RTT:             Oscillating and reaching
+ * around 1.5ms Drop frequency:       There should not be any drops Length:               Around
+ * 1ms. Mark Frequency:       Oscillating little above 150 marks per 100ms before second flow start,
  *                       and after that oscillating little below 250 marks per 100ms
  * Congestion Window-n0: Oscillating around 20 segments before second flow starts
  *                       then oscillating around 11 segments
@@ -169,17 +158,15 @@
  * TCP RTT-n0:           Oscillating between 2ms and 5ms before seconds flow starts and after that
  *                       oscillating between 3ms and 5ms
  * TCP RTT-n1:           Oscillating between 3ms and 5ms
- * Queue Delay-n0:       Oscillating frequently below 1ms before second flow starts and after that just below 1.4ms
- * Queue Delay-n1:       Oscillating frequently between 0.4ms and 1.4ms
+ * Queue Delay-n0:       Oscillating frequently below 1ms before second flow starts and after that
+ * just below 1.4ms Queue Delay-n1:       Oscillating frequently between 0.4ms and 1.4ms
  *
  * Configuration 8: Two flows DCTCP with ECN ECT(1), L4S mode enabled on FqCoDel, base RTT of 1ms
  *
- * Throughput-n0:        Fixed around 100 before second flow starts, and after that, fixed around 50.
- * Throughput-n1:        Fixed around 50.
- * Ping RTT:             Oscillating and reaching around 1.5ms
- * Drop frequency:       There should not be any drops
- * Length:               Around 1ms.
- * Mark Frequency:       Oscillating little above 150 marks per 100ms before second flow start,
+ * Throughput-n0:        Fixed around 100 before second flow starts, and after that, fixed
+ * around 50. Throughput-n1:        Fixed around 50. Ping RTT:             Oscillating and reaching
+ * around 1.5ms Drop frequency:       There should not be any drops Length:               Around
+ * 1ms. Mark Frequency:       Oscillating little above 150 marks per 100ms before second flow start,
  *                       and after that oscillating little below 250 marks per 100ms
  * Congestion Window-n0: Oscillating around 20 segments before second flow starts
  *                       then oscillating around 11 segments
@@ -187,8 +174,8 @@
  * TCP RTT-n0:           Oscillating between 2ms and 5ms before seconds flow starts and after that
  *                       oscillating between 3ms and 5ms
  * TCP RTT-n1:           Oscillating between 3ms and 5ms
- * Queue Delay-n0:       Oscillating frequently below 1ms before second flow starts and after that just below 1.4ms
- * Queue Delay-n1:       Oscillating frequently between 0.4ms and 1.4ms
+ * Queue Delay-n0:       Oscillating frequently below 1ms before second flow starts and after that
+ * just below 1.4ms Queue Delay-n1:       Oscillating frequently between 0.4ms and 1.4ms
  */
 
 /**Network topology - For Configuration 9
@@ -200,99 +187,97 @@
  *     1Gbps, 80ms |                    |    1Gbps, 1us
  * n1--------------|                    |---------------n5
  *
- * Configuration 9: One TCP BIC (n0) with base RTT of 80 ms, one DCTCP (n1) with ECN ECT(1), L4S mode enabled, base RTT 1ms
+ * Configuration 9: One TCP BIC (n0) with base RTT of 80 ms, one DCTCP (n1) with ECN ECT(1), L4S
+ * mode enabled, base RTT 1ms
  *
- * Throughput-n0:        Oscillating below 100Mbps before second flow starts, and after that, oscillating around 50Mbps.
- * Throughput-n1:        Oscillating around 50Mbps.
- * Ping RTT:             Oscillating and reaching around 80.5ms
- * Drop frequency:       There should not be any drops
- * Length:               Around 5ms with frequent spikes above 10ms before second flow starts and after that spikes below 10ms.
- * Mark Frequency:       Oscillating 1 marks per 100ms before second flow start,
- *                       and after that oscillating below 200 marks per 100ms
- * Congestion Window-n0: Oscillating around 600 segments before second flow starts
- *                       then oscillating around 300 segments
- * Congestion Window-n1: Oscillating around 300 segments
- * TCP RTT-n0:           Around 85ms with spikes reaching around 95ms before second flow starts and after that around 85ms
- *                       with spikes reaching 100ms
- * TCP RTT-n1:           Around 85ms with spikes reaching 100ms
- * Queue Delay-n0:       Around 5ms with spikes above 10ms before second flow starts and nearly the same after that too.
- * Queue Delay-n1:       Oscillating frequently between 0.4ms and 1.4ms with spikes reaching 3ms.
+ * Throughput-n0:        Oscillating below 100Mbps before second flow starts, and after that,
+ * oscillating around 50Mbps. Throughput-n1:        Oscillating around 50Mbps. Ping RTT: Oscillating
+ * and reaching around 80.5ms Drop frequency:       There should not be any drops Length: Around 5ms
+ * with frequent spikes above 10ms before second flow starts and after that spikes below 10ms. Mark
+ * Frequency:       Oscillating 1 marks per 100ms before second flow start, and after that
+ * oscillating below 200 marks per 100ms Congestion Window-n0: Oscillating around 600 segments
+ * before second flow starts then oscillating around 300 segments Congestion Window-n1: Oscillating
+ * around 300 segments TCP RTT-n0:           Around 85ms with spikes reaching around 95ms before
+ * second flow starts and after that around 85ms with spikes reaching 100ms TCP RTT-n1: Around 85ms
+ * with spikes reaching 100ms Queue Delay-n0:       Around 5ms with spikes above 10ms before second
+ * flow starts and nearly the same after that too. Queue Delay-n1:       Oscillating frequently
+ * between 0.4ms and 1.4ms with spikes reaching 3ms.
  *
  */
 
 /**
-* clients and servers are configured for ICMP measurements and TCP throughput
-* and latency measurements in the downstream direction
-*
-* Depending on the scenario, the middlebox and endpoints will be
-* configured differently. Scenarios can be configured explicitly by
-* scenario Numbers as well as by combinations of input arguments.
-*
-* All link rates are enforced by a point-to-point (P2P) ns-3 model with full
-* duplex operation.  The link rate and delays are enforced by this model
-* (in contrast to netem and shaping in the testbed).  Dynamic queue limits
-* (BQL) are enabled to allow for queueing to occur at the priority queue layer;
-*
-* By default, the ns-3 FQ-CoDel model is installed on all interfaces.
-*
-* The ns-3 FQ-CoDel model uses ns-3 defaults:
-* - 100ms interval
-* - 5ms target
-* - drop batch size of 64 packets
-* - minbytes of 1500
-*
-* Default simulation time is 70 sec.  For single flow experiments, the flow is
-* started at simulation time 5 sec; if a second flow is used, it starts
-* at 15 sec.
-*
-* ping frequency is set at 100ms
-* Note that pings may miss the peak of queue buildups for short-lived flows;
-* hence, we trace also the queue length expressed in units of time at
-* the bottleneck link rate.
-*
-* A command-line option to enable CE Threshold is provided
-*
-* Results will be available in ns-3-dev/results/FqCoDel-L4S consisting of 14 .dat files
-*
-* Measure:
-*  - ping RTT
-*  - TCP RTT estimate
-*  - TCP throughput
-*  - Queue delay
-*
-* IPv4 addressing
-* ----------------------------
-* pingServer       10.1.1.2 (ping source)
-* n0Server         10.1.2.2 (data sender)
-* n1Server         10.1.3.2 (data sender)
-* pingClient       192.168.1.2
-* n4Client         192.168.2.2
-* n5Client         192.168.3.2
-*
-* Program options
-* ---------------
-*    --n0TcpType:           First TCP type (bic, dctcp, or reno) [bic]
-*    --n1TcpType:           Second TCP type (cubic, dctcp, or reno) []
-*    --scenarioNum:         Scenario number from the scenarios avalaible in the file (1-9) [0]
-*    --bottleneckQueueType: n2 queue type (fq or codel) [fq]
-*    --baseRtt:             base RTT [80ms]
-*    --useCeThreshold:      use CE threshold [false]
-*    --useEcn:              use ECN [true]
-*    --ceThreshold:         CE threshold [1ms]
-*    --bottleneckRate       data rate of bottleneck [100Mbps]
-*    --linkrate:            data rate of edge link to bottleneck link [1Gbps]
-*    --stopTime:            simulation stop time [70s]
-*    --enablePcap:          enable Pcap [false]
-*    (additional arguments to control trace names)
-**/
+ * clients and servers are configured for ICMP measurements and TCP throughput
+ * and latency measurements in the downstream direction
+ *
+ * Depending on the scenario, the middlebox and endpoints will be
+ * configured differently. Scenarios can be configured explicitly by
+ * scenario Numbers as well as by combinations of input arguments.
+ *
+ * All link rates are enforced by a point-to-point (P2P) ns-3 model with full
+ * duplex operation.  The link rate and delays are enforced by this model
+ * (in contrast to netem and shaping in the testbed).  Dynamic queue limits
+ * (BQL) are enabled to allow for queueing to occur at the priority queue layer;
+ *
+ * By default, the ns-3 FQ-CoDel model is installed on all interfaces.
+ *
+ * The ns-3 FQ-CoDel model uses ns-3 defaults:
+ * - 100ms interval
+ * - 5ms target
+ * - drop batch size of 64 packets
+ * - minbytes of 1500
+ *
+ * Default simulation time is 70 sec.  For single flow experiments, the flow is
+ * started at simulation time 5 sec; if a second flow is used, it starts
+ * at 15 sec.
+ *
+ * ping frequency is set at 100ms
+ * Note that pings may miss the peak of queue buildups for short-lived flows;
+ * hence, we trace also the queue length expressed in units of time at
+ * the bottleneck link rate.
+ *
+ * A command-line option to enable CE Threshold is provided
+ *
+ * Results will be available in ns-3-dev/results/FqCoDel-L4S consisting of 14 .dat files
+ *
+ * Measure:
+ *  - ping RTT
+ *  - TCP RTT estimate
+ *  - TCP throughput
+ *  - Queue delay
+ *
+ * IPv4 addressing
+ * ----------------------------
+ * pingServer       10.1.1.2 (ping source)
+ * n0Server         10.1.2.2 (data sender)
+ * n1Server         10.1.3.2 (data sender)
+ * pingClient       192.168.1.2
+ * n4Client         192.168.2.2
+ * n5Client         192.168.3.2
+ *
+ * Program options
+ * ---------------
+ *    --n0TcpType:           First TCP type (bic, dctcp, or reno) [bic]
+ *    --n1TcpType:           Second TCP type (cubic, dctcp, or reno) []
+ *    --scenarioNum:         Scenario number from the scenarios avalaible in the file (1-9) [0]
+ *    --bottleneckQueueType: n2 queue type (fq or codel) [fq]
+ *    --baseRtt:             base RTT [80ms]
+ *    --useCeThreshold:      use CE threshold [false]
+ *    --useEcn:              use ECN [true]
+ *    --ceThreshold:         CE threshold [1ms]
+ *    --bottleneckRate       data rate of bottleneck [100Mbps]
+ *    --linkrate:            data rate of edge link to bottleneck link [1Gbps]
+ *    --stopTime:            simulation stop time [70s]
+ *    --enablePcap:          enable Pcap [false]
+ *    (additional arguments to control trace names)
+ **/
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/flow-monitor-helper.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/flow-monitor-helper.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/traffic-control-module.h"
 
 using namespace ns3;
@@ -312,7 +297,8 @@ TraceN0Cwnd (std::ofstream* ofStream, uint32_t oldCwnd, uint32_t newCwnd)
 {
   // TCP segment size is configured below to be 1448 bytes
   // so that we can report cwnd in units of segments
-  *ofStream << Simulator::Now ().GetSeconds () << " " << static_cast<double> (newCwnd) / 1448 << std::endl;
+  *ofStream << Simulator::Now ().GetSeconds () << " " << static_cast<double> (newCwnd) / 1448
+            << std::endl;
 }
 
 void
@@ -320,7 +306,8 @@ TraceN1Cwnd (std::ofstream* ofStream, uint32_t oldCwnd, uint32_t newCwnd)
 {
   // TCP segment size is configured below to be 1448 bytes
   // so that we can report cwnd in units of segments
-  *ofStream << Simulator::Now ().GetSeconds () << " " << static_cast<double> (newCwnd) / 1448 << std::endl;
+  *ofStream << Simulator::Now ().GetSeconds () << " " << static_cast<double> (newCwnd) / 1448
+            << std::endl;
 }
 
 void
@@ -342,13 +329,13 @@ TracePingRtt (std::ofstream* ofStream, Time rtt)
 }
 
 void
-TraceN0Rx (Ptr<const Packet> packet, const Address &address)
+TraceN0Rx (Ptr<const Packet> packet, const Address& address)
 {
   g_n0BytesReceived += packet->GetSize ();
 }
 
 void
-TraceN1Rx (Ptr<const Packet> packet, const Address &address)
+TraceN1Rx (Ptr<const Packet> packet, const Address& address)
 {
   g_n1BytesReceived += packet->GetSize ();
 }
@@ -368,10 +355,11 @@ TraceMark (std::ofstream* ofStream, Ptr<const QueueDiscItem> item, const char* r
 }
 
 void
-TraceQueueLength  (std::ofstream* ofStream, DataRate linkRate, uint32_t oldVal, uint32_t newVal)
+TraceQueueLength (std::ofstream* ofStream, DataRate linkRate, uint32_t oldVal, uint32_t newVal)
 {
   // output in units of ms
-  *ofStream << Simulator::Now ().GetSeconds () << " " << std::fixed << static_cast<double> (newVal * 8) / (linkRate.GetBitRate () / 1000) << std::endl;
+  *ofStream << Simulator::Now ().GetSeconds () << " " << std::fixed
+            << static_cast<double> (newVal * 8) / (linkRate.GetBitRate () / 1000) << std::endl;
 }
 
 void
@@ -379,7 +367,8 @@ TraceDropsFrequency (std::ofstream* ofStream, Time dropsSamplingInterval)
 {
   *ofStream << Simulator::Now ().GetSeconds () << " " << g_dropsObserved << std::endl;
   g_dropsObserved = 0;
-  Simulator::Schedule (dropsSamplingInterval, &TraceDropsFrequency, ofStream, dropsSamplingInterval);
+  Simulator::Schedule (dropsSamplingInterval, &TraceDropsFrequency, ofStream,
+                       dropsSamplingInterval);
 }
 
 void
@@ -387,13 +376,15 @@ TraceMarksFrequency (std::ofstream* ofStream, Time marksSamplingInterval)
 {
   *ofStream << Simulator::Now ().GetSeconds () << " " << g_marksObserved << std::endl;
   g_marksObserved = 0;
-  Simulator::Schedule (marksSamplingInterval, &TraceMarksFrequency, ofStream, marksSamplingInterval);
+  Simulator::Schedule (marksSamplingInterval, &TraceMarksFrequency, ofStream,
+                       marksSamplingInterval);
 }
 
 void
 TraceN0Throughput (std::ofstream* ofStream, Time throughputInterval)
 {
-  *ofStream << Simulator::Now ().GetSeconds () << " " << g_n0BytesReceived * 8 / throughputInterval.GetSeconds () / 1e6 << std::endl;
+  *ofStream << Simulator::Now ().GetSeconds () << " "
+            << g_n0BytesReceived * 8 / throughputInterval.GetSeconds () / 1e6 << std::endl;
   g_n0BytesReceived = 0;
   Simulator::Schedule (throughputInterval, &TraceN0Throughput, ofStream, throughputInterval);
 }
@@ -401,7 +392,8 @@ TraceN0Throughput (std::ofstream* ofStream, Time throughputInterval)
 void
 TraceN1Throughput (std::ofstream* ofStream, Time throughputInterval)
 {
-  *ofStream << Simulator::Now ().GetSeconds () << " " << g_n1BytesReceived * 8 / throughputInterval.GetSeconds () / 1e6 << std::endl;
+  *ofStream << Simulator::Now ().GetSeconds () << " "
+            << g_n1BytesReceived * 8 / throughputInterval.GetSeconds () / 1e6 << std::endl;
   g_n1BytesReceived = 0;
   Simulator::Schedule (throughputInterval, &TraceN1Throughput, ofStream, throughputInterval);
 }
@@ -409,58 +401,67 @@ TraceN1Throughput (std::ofstream* ofStream, Time throughputInterval)
 void
 ScheduleN0TcpCwndTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContext ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeBoundCallback (&TraceN0Cwnd, ofStream));
+  Config::ConnectWithoutContext ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+                                 MakeBoundCallback (&TraceN0Cwnd, ofStream));
 }
 
 void
 ScheduleN0TcpRttTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContext ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/RTT", MakeBoundCallback (&TraceN0Rtt, ofStream));
+  Config::ConnectWithoutContext ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/RTT",
+                                 MakeBoundCallback (&TraceN0Rtt, ofStream));
 }
 
 void
 ScheduleN0PacketSinkConnection (void)
 {
-  Config::ConnectWithoutContext ("/NodeList/6/ApplicationList/*/$ns3::PacketSink/Rx", MakeCallback (&TraceN0Rx));
+  Config::ConnectWithoutContext ("/NodeList/6/ApplicationList/*/$ns3::PacketSink/Rx",
+                                 MakeCallback (&TraceN0Rx));
 }
 
 void
 ScheduleN1TcpCwndTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeBoundCallback (&TraceN1Cwnd, ofStream));
+  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+                                 MakeBoundCallback (&TraceN1Cwnd, ofStream));
 }
 
 void
 ScheduleN1TcpRttTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/RTT", MakeBoundCallback (&TraceN1Rtt, ofStream));
+  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/RTT",
+                                 MakeBoundCallback (&TraceN1Rtt, ofStream));
 }
 
 void
 ScheduleN1PacketSinkConnection (void)
 {
-  Config::ConnectWithoutContext ("/NodeList/7/ApplicationList/*/$ns3::PacketSink/Rx", MakeCallback (&TraceN1Rx));
+  Config::ConnectWithoutContext ("/NodeList/7/ApplicationList/*/$ns3::PacketSink/Rx",
+                                 MakeCallback (&TraceN1Rx));
 }
 
 static void
 PacketDequeue (std::ofstream* n0OfStream, std::ofstream* n1OfStream, Ptr<QueueDiscItem const> item)
 {
   Ptr<Packet> p = item->GetPacket ();
-  Ptr<const Ipv4QueueDiscItem> iqdi = Ptr<const Ipv4QueueDiscItem> (dynamic_cast<const Ipv4QueueDiscItem *> (PeekPointer (item)));
+  Ptr<const Ipv4QueueDiscItem> iqdi
+      = Ptr<const Ipv4QueueDiscItem> (dynamic_cast<const Ipv4QueueDiscItem*> (PeekPointer (item)));
   Ipv4Address address = iqdi->GetHeader ().GetDestination ();
   Time qDelay = Simulator::Now () - item->GetTimeStamp ();
   if (address == "192.168.2.2")
     {
-      *n0OfStream << Simulator::Now ().GetSeconds () << " " << qDelay.GetMicroSeconds () / 1000.0 << std::endl;
+      *n0OfStream << Simulator::Now ().GetSeconds () << " " << qDelay.GetMicroSeconds () / 1000.0
+                  << std::endl;
     }
   else if (address == "192.168.3.2")
     {
-      *n1OfStream << Simulator::Now ().GetSeconds () << " " << qDelay.GetMicroSeconds () / 1000.0 << std::endl;
+      *n1OfStream << Simulator::Now ().GetSeconds () << " " << qDelay.GetMicroSeconds () / 1000.0
+                  << std::endl;
     }
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   ////////////////////////////////////////////////////////////
   // variables not configured at command line               //
@@ -514,10 +515,11 @@ main (int argc, char *argv[])
   ////////////////////////////////////////////////////////////
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (1448));
   // Increase default buffer sizes to improve throughput over long delay paths
-  Config::SetDefault ("ns3::TcpSocket::SndBufSize",UintegerValue (8192000));
-  Config::SetDefault ("ns3::TcpSocket::RcvBufSize",UintegerValue (8192000));
+  Config::SetDefault ("ns3::TcpSocket::SndBufSize", UintegerValue (8192000));
+  Config::SetDefault ("ns3::TcpSocket::RcvBufSize", UintegerValue (8192000));
   Config::SetDefault ("ns3::TcpSocket::InitialCwnd", UintegerValue (10));
-  Config::SetDefault ("ns3::TcpL4Protocol::RecoveryType", TypeIdValue (TcpPrrRecovery::GetTypeId ()));
+  Config::SetDefault ("ns3::TcpL4Protocol::RecoveryType",
+                      TypeIdValue (TcpPrrRecovery::GetTypeId ()));
 
   ////////////////////////////////////////////////////////////
   // command-line argument parsing                          //
@@ -525,7 +527,8 @@ main (int argc, char *argv[])
   CommandLine cmd;
   cmd.AddValue ("n0TcpType", "n0 TCP type (bic, dctcp, or reno)", n0TcpType);
   cmd.AddValue ("n1TcpType", "n1 TCP type (bic, dctcp, or reno)", n1TcpType);
-  cmd.AddValue ("scenarioNum", "Scenario number from the scenarios avalaible in the file (1-9)", scenarioNum);
+  cmd.AddValue ("scenarioNum", "Scenario number from the scenarios avalaible in the file (1-9)",
+                scenarioNum);
   cmd.AddValue ("bottleneckQueueType", "n2 queue type (fq or codel)", queueType);
   cmd.AddValue ("baseRtt", "base RTT", baseRtt);
   cmd.AddValue ("useCeThreshold", "use CE Threshold", useCeThreshold);
@@ -538,17 +541,23 @@ main (int argc, char *argv[])
   cmd.AddValue ("pingTraceFile", "filename for ping tracing", pingTraceFile);
   cmd.AddValue ("n0TcpRttTraceFile", "filename for n0 rtt tracing", n0TcpRttTraceFile);
   cmd.AddValue ("n0TcpCwndTraceFile", "filename for n0 cwnd tracing", n0TcpCwndTraceFile);
-  cmd.AddValue ("n0TcpThroughputTraceFile", "filename for n0 throughput tracing", n0TcpThroughputTraceFile);
+  cmd.AddValue ("n0TcpThroughputTraceFile", "filename for n0 throughput tracing",
+                n0TcpThroughputTraceFile);
   cmd.AddValue ("n1TcpRttTraceFile", "filename for n1 rtt tracing", n1TcpRttTraceFile);
   cmd.AddValue ("n1TcpCwndTraceFile", "filename for n1 cwnd tracing", n1TcpCwndTraceFile);
-  cmd.AddValue ("n1TcpThroughputTraceFile", "filename for n1 throughput tracing", n1TcpThroughputTraceFile);
+  cmd.AddValue ("n1TcpThroughputTraceFile", "filename for n1 throughput tracing",
+                n1TcpThroughputTraceFile);
   cmd.AddValue ("dropTraceFile", "filename for n2 drops tracing", dropTraceFile);
-  cmd.AddValue ("dropsFrequencyTraceFile", "filename for n2 drop frequency tracing", dropsFrequencyTraceFile);
+  cmd.AddValue ("dropsFrequencyTraceFile", "filename for n2 drop frequency tracing",
+                dropsFrequencyTraceFile);
   cmd.AddValue ("lengthTraceFile", "filename for n2 queue length tracing", lengthTraceFile);
   cmd.AddValue ("markTraceFile", "filename for n2 mark tracing", markTraceFile);
-  cmd.AddValue ("marksFrequencyTraceFile", "filename for n2 mark frequency tracing", marksFrequencyTraceFile);
-  cmd.AddValue ("queueDelayN0TraceFile", "filename for n0 queue delay tracing", queueDelayN0TraceFile);
-  cmd.AddValue ("queueDelayN1TraceFile", "filename for n1 queue delay tracing", queueDelayN1TraceFile);
+  cmd.AddValue ("marksFrequencyTraceFile", "filename for n2 mark frequency tracing",
+                marksFrequencyTraceFile);
+  cmd.AddValue ("queueDelayN0TraceFile", "filename for n0 queue delay tracing",
+                queueDelayN0TraceFile);
+  cmd.AddValue ("queueDelayN1TraceFile", "filename for n1 queue delay tracing",
+                queueDelayN1TraceFile);
   cmd.Parse (argc, argv);
   Time oneWayDelay = baseRtt / 2;
   TypeId n0TcpTypeId;
@@ -633,7 +642,8 @@ main (int argc, char *argv[])
         }
       queueTypeId = FqCoDelQueueDisc::GetTypeId ();
     }
-  else if (scenarioNum == 3 || scenarioNum == 4 || scenarioNum == 7 || scenarioNum == 8 || scenarioNum == 9)
+  else if (scenarioNum == 3 || scenarioNum == 4 || scenarioNum == 7 || scenarioNum == 8
+           || scenarioNum == 9)
     {
       Config::SetDefault ("ns3::TcpSocketBase::UseEcn", StringValue ("On"));
       n0TcpTypeId = TcpDctcp::GetTypeId ();
@@ -643,7 +653,8 @@ main (int argc, char *argv[])
       if (scenarioNum == 9)
         {
           n0TcpTypeId = TcpBic::GetTypeId ();
-          // For TCP Bic base RTT is 80 and base RTT for dctcp is set to 1 while setting delay for p2p devices
+          // For TCP Bic base RTT is 80 and base RTT for dctcp is set to 1 while setting delay for
+          // p2p devices
           oneWayDelay = MilliSeconds (40);
         }
       if (scenarioNum == 4 || scenarioNum == 8 || scenarioNum == 9)
@@ -764,7 +775,7 @@ main (int argc, char *argv[])
   tchFq.Install (pingServerDevices);
   tchFq.Install (n0ServerDevices);
   tchFq.Install (n1ServerDevices);
-  tchFq.Install (n2n3Devices.Get (1));  // n2 queue for bottleneck link
+  tchFq.Install (n2n3Devices.Get (1)); // n2 queue for bottleneck link
   tchFq.Install (pingClientDevices);
   tchFq.Install (n4ClientDevices);
   tchFq.Install (n5ClientDevices);
@@ -849,24 +860,34 @@ main (int argc, char *argv[])
   qd = tc->GetRootQueueDiscOnDevice (n2n3Devices.Get (0));
   qd->TraceConnectWithoutContext ("Drop", MakeBoundCallback (&TraceDrop, &dropOfStream));
   qd->TraceConnectWithoutContext ("Mark", MakeBoundCallback (&TraceMark, &markOfStream));
-  qd->TraceConnectWithoutContext ("BytesInQueue", MakeBoundCallback (&TraceQueueLength, &lengthOfStream, bottleneckRate));
-  qd->TraceConnectWithoutContext ("Dequeue", MakeBoundCallback (&PacketDequeue, &queueDelayN0OfStream, &queueDelayN1OfStream));
+  qd->TraceConnectWithoutContext (
+      "BytesInQueue", MakeBoundCallback (&TraceQueueLength, &lengthOfStream, bottleneckRate));
+  qd->TraceConnectWithoutContext (
+      "Dequeue", MakeBoundCallback (&PacketDequeue, &queueDelayN0OfStream, &queueDelayN1OfStream));
 
   // Setup scheduled traces; TCP traces must be hooked after socket creation
-  Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleN0TcpRttTraceConnection, &n0TcpRttOfStream);
-  Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleN0TcpCwndTraceConnection, &n0TcpCwndOfStream);
+  Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleN0TcpRttTraceConnection,
+                       &n0TcpRttOfStream);
+  Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleN0TcpCwndTraceConnection,
+                       &n0TcpCwndOfStream);
   Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleN0PacketSinkConnection);
-  Simulator::Schedule (throughputSamplingInterval, &TraceN0Throughput, &n0TcpThroughputOfStream, throughputSamplingInterval);
+  Simulator::Schedule (throughputSamplingInterval, &TraceN0Throughput, &n0TcpThroughputOfStream,
+                       throughputSamplingInterval);
   // Setup scheduled traces; TCP traces must be hooked after socket creation
   if (enableN1Tcp)
     {
-      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleN1TcpRttTraceConnection, &n1TcpRttOfStream);
-      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleN1TcpCwndTraceConnection, &n1TcpCwndOfStream);
+      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleN1TcpRttTraceConnection,
+                           &n1TcpRttOfStream);
+      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleN1TcpCwndTraceConnection,
+                           &n1TcpCwndOfStream);
       Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleN1PacketSinkConnection);
     }
-  Simulator::Schedule (throughputSamplingInterval, &TraceN1Throughput, &n1TcpThroughputOfStream, throughputSamplingInterval);
-  Simulator::Schedule (marksSamplingInterval, &TraceMarksFrequency, &marksFrequencyOfStream, marksSamplingInterval);
-  Simulator::Schedule (marksSamplingInterval, &TraceDropsFrequency, &dropsFrequencyOfStream, marksSamplingInterval);
+  Simulator::Schedule (throughputSamplingInterval, &TraceN1Throughput, &n1TcpThroughputOfStream,
+                       throughputSamplingInterval);
+  Simulator::Schedule (marksSamplingInterval, &TraceMarksFrequency, &marksFrequencyOfStream,
+                       marksSamplingInterval);
+  Simulator::Schedule (marksSamplingInterval, &TraceDropsFrequency, &dropsFrequencyOfStream,
+                       marksSamplingInterval);
 
   if (enablePcap)
     {

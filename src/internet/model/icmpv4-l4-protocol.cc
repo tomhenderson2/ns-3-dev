@@ -19,19 +19,20 @@
  */
 
 #include "icmpv4-l4-protocol.h"
-#include "ipv4-raw-socket-factory-impl.h"
+
 #include "ipv4-interface.h"
 #include "ipv4-l3-protocol.h"
+#include "ipv4-raw-socket-factory-impl.h"
 #include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/node.h"
-#include "ns3/packet.h"
 #include "ns3/boolean.h"
 #include "ns3/ipv4-route.h"
 #include "ns3/ipv6-interface.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Icmpv4L4Protocol");
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv4L4Protocol);
@@ -43,15 +44,14 @@ TypeId
 Icmpv4L4Protocol::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Icmpv4L4Protocol")
-    .SetParent<IpL4Protocol> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv4L4Protocol> ()
-  ;
+                          .SetParent<IpL4Protocol> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv4L4Protocol> ();
   return tid;
 }
 
 Icmpv4L4Protocol::Icmpv4L4Protocol ()
-  : m_node (0)
+    : m_node (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -112,7 +112,8 @@ Icmpv4L4Protocol::GetProtocolNumber (void) const
 void
 Icmpv4L4Protocol::SendMessage (Ptr<Packet> packet, Ipv4Address dest, uint8_t type, uint8_t code)
 {
-  NS_LOG_FUNCTION (this << packet << dest << static_cast<uint32_t> (type) << static_cast<uint32_t> (code));
+  NS_LOG_FUNCTION (this << packet << dest << static_cast<uint32_t> (type)
+                        << static_cast<uint32_t> (code));
   Ptr<Ipv4> ipv4 = m_node->GetObject<Ipv4> ();
   NS_ASSERT (ipv4 && ipv4->GetRoutingProtocol ());
   Ipv4Header header;
@@ -120,7 +121,7 @@ Icmpv4L4Protocol::SendMessage (Ptr<Packet> packet, Ipv4Address dest, uint8_t typ
   header.SetProtocol (PROT_NUMBER);
   Socket::SocketErrno errno_;
   Ptr<Ipv4Route> route;
-  Ptr<NetDevice> oif (0); //specify non-zero if bound to a source address
+  Ptr<NetDevice> oif (0); // specify non-zero if bound to a source address
   route = ipv4->GetRoutingProtocol ()->RouteOutput (packet, header, oif, errno_);
   if (route)
     {
@@ -135,9 +136,11 @@ Icmpv4L4Protocol::SendMessage (Ptr<Packet> packet, Ipv4Address dest, uint8_t typ
 }
 
 void
-Icmpv4L4Protocol::SendMessage (Ptr<Packet> packet, Ipv4Address source, Ipv4Address dest, uint8_t type, uint8_t code, Ptr<Ipv4Route> route)
+Icmpv4L4Protocol::SendMessage (Ptr<Packet> packet, Ipv4Address source, Ipv4Address dest,
+                               uint8_t type, uint8_t code, Ptr<Ipv4Route> route)
 {
-  NS_LOG_FUNCTION (this << packet << source << dest << static_cast<uint32_t> (type) << static_cast<uint32_t> (code) << route);
+  NS_LOG_FUNCTION (this << packet << source << dest << static_cast<uint32_t> (type)
+                        << static_cast<uint32_t> (code) << route);
   Icmpv4Header icmp;
   icmp.SetType (type);
   icmp.SetCode (code);
@@ -150,25 +153,23 @@ Icmpv4L4Protocol::SendMessage (Ptr<Packet> packet, Ipv4Address source, Ipv4Addre
   m_downTarget (packet, source, dest, PROT_NUMBER, route);
 }
 void
-Icmpv4L4Protocol::SendDestUnreachFragNeeded (Ipv4Header header,
-                                             Ptr<const Packet> orgData,
+Icmpv4L4Protocol::SendDestUnreachFragNeeded (Ipv4Header header, Ptr<const Packet> orgData,
                                              uint16_t nextHopMtu)
 {
   NS_LOG_FUNCTION (this << header << *orgData << nextHopMtu);
   SendDestUnreach (header, orgData, Icmpv4DestinationUnreachable::ICMPV4_FRAG_NEEDED, nextHopMtu);
 }
 void
-Icmpv4L4Protocol::SendDestUnreachPort (Ipv4Header header,
-                                       Ptr<const Packet> orgData)
+Icmpv4L4Protocol::SendDestUnreachPort (Ipv4Header header, Ptr<const Packet> orgData)
 {
   NS_LOG_FUNCTION (this << header << *orgData);
   SendDestUnreach (header, orgData, Icmpv4DestinationUnreachable::ICMPV4_PORT_UNREACHABLE, 0);
 }
 void
-Icmpv4L4Protocol::SendDestUnreach (Ipv4Header header, Ptr<const Packet> orgData,
-                                   uint8_t code, uint16_t nextHopMtu)
+Icmpv4L4Protocol::SendDestUnreach (Ipv4Header header, Ptr<const Packet> orgData, uint8_t code,
+                                   uint16_t nextHopMtu)
 {
-  NS_LOG_FUNCTION (this << header << *orgData << (uint32_t) code << nextHopMtu);
+  NS_LOG_FUNCTION (this << header << *orgData << (uint32_t)code << nextHopMtu);
   Ptr<Packet> p = Create<Packet> ();
   Icmpv4DestinationUnreachable unreach;
   unreach.SetNextHopMtu (nextHopMtu);
@@ -179,7 +180,8 @@ Icmpv4L4Protocol::SendDestUnreach (Ipv4Header header, Ptr<const Packet> orgData,
 }
 
 void
-Icmpv4L4Protocol::SendTimeExceededTtl (Ipv4Header header, Ptr<const Packet> orgData, bool isFragment)
+Icmpv4L4Protocol::SendTimeExceededTtl (Ipv4Header header, Ptr<const Packet> orgData,
+                                       bool isFragment)
 {
   NS_LOG_FUNCTION (this << header << *orgData);
   Ptr<Packet> p = Create<Packet> ();
@@ -189,18 +191,18 @@ Icmpv4L4Protocol::SendTimeExceededTtl (Ipv4Header header, Ptr<const Packet> orgD
   p->AddHeader (time);
   if (!isFragment)
     {
-      SendMessage (p, header.GetSource (), Icmpv4Header::ICMPV4_TIME_EXCEEDED, Icmpv4TimeExceeded::ICMPV4_TIME_TO_LIVE);
+      SendMessage (p, header.GetSource (), Icmpv4Header::ICMPV4_TIME_EXCEEDED,
+                   Icmpv4TimeExceeded::ICMPV4_TIME_TO_LIVE);
     }
   else
     {
-      SendMessage (p, header.GetSource (), Icmpv4Header::ICMPV4_TIME_EXCEEDED, Icmpv4TimeExceeded::ICMPV4_FRAGMENT_REASSEMBLY);
+      SendMessage (p, header.GetSource (), Icmpv4Header::ICMPV4_TIME_EXCEEDED,
+                   Icmpv4TimeExceeded::ICMPV4_FRAGMENT_REASSEMBLY);
     }
 }
 
 void
-Icmpv4L4Protocol::HandleEcho (Ptr<Packet> p,
-                              Icmpv4Header header,
-                              Ipv4Address source,
+Icmpv4L4Protocol::HandleEcho (Ptr<Packet> p, Icmpv4Header header, Ipv4Address source,
                               Ipv4Address destination)
 {
   NS_LOG_FUNCTION (this << p << header << source << destination);
@@ -212,9 +214,8 @@ Icmpv4L4Protocol::HandleEcho (Ptr<Packet> p,
   SendMessage (reply, destination, source, Icmpv4Header::ICMPV4_ECHO_REPLY, 0, 0);
 }
 void
-Icmpv4L4Protocol::Forward (Ipv4Address source, Icmpv4Header icmp,
-                           uint32_t info, Ipv4Header ipHeader,
-                           const uint8_t payload[8])
+Icmpv4L4Protocol::Forward (Ipv4Address source, Icmpv4Header icmp, uint32_t info,
+                           Ipv4Header ipHeader, const uint8_t payload[8])
 {
   NS_LOG_FUNCTION (this << source << icmp << info << ipHeader << payload);
 
@@ -222,14 +223,12 @@ Icmpv4L4Protocol::Forward (Ipv4Address source, Icmpv4Header icmp,
   Ptr<IpL4Protocol> l4 = ipv4->GetProtocol (ipHeader.GetProtocol ());
   if (l4)
     {
-      l4->ReceiveIcmp (source, ipHeader.GetTtl (), icmp.GetType (), icmp.GetCode (),
-                       info, ipHeader.GetSource (), ipHeader.GetDestination (), payload);
+      l4->ReceiveIcmp (source, ipHeader.GetTtl (), icmp.GetType (), icmp.GetCode (), info,
+                       ipHeader.GetSource (), ipHeader.GetDestination (), payload);
     }
 }
 void
-Icmpv4L4Protocol::HandleDestUnreach (Ptr<Packet> p,
-                                     Icmpv4Header icmp,
-                                     Ipv4Address source,
+Icmpv4L4Protocol::HandleDestUnreach (Ptr<Packet> p, Icmpv4Header icmp, Ipv4Address source,
                                      Ipv4Address destination)
 {
   NS_LOG_FUNCTION (this << p << icmp << source << destination);
@@ -242,9 +241,7 @@ Icmpv4L4Protocol::HandleDestUnreach (Ptr<Packet> p,
   Forward (source, icmp, unreach.GetNextHopMtu (), ipHeader, payload);
 }
 void
-Icmpv4L4Protocol::HandleTimeExceeded (Ptr<Packet> p,
-                                      Icmpv4Header icmp,
-                                      Ipv4Address source,
+Icmpv4L4Protocol::HandleTimeExceeded (Ptr<Packet> p, Icmpv4Header icmp, Ipv4Address source,
                                       Ipv4Address destination)
 {
   NS_LOG_FUNCTION (this << p << icmp << source << destination);
@@ -259,15 +256,15 @@ Icmpv4L4Protocol::HandleTimeExceeded (Ptr<Packet> p,
 }
 
 enum IpL4Protocol::RxStatus
-Icmpv4L4Protocol::Receive (Ptr<Packet> p,
-                           Ipv4Header const &header,
+Icmpv4L4Protocol::Receive (Ptr<Packet> p, Ipv4Header const& header,
                            Ptr<Ipv4Interface> incomingInterface)
 {
   NS_LOG_FUNCTION (this << p << header << incomingInterface);
 
   Icmpv4Header icmp;
   p->RemoveHeader (icmp);
-  switch (icmp.GetType ()) {
+  switch (icmp.GetType ())
+    {
     case Icmpv4Header::ICMPV4_ECHO:
       HandleEcho (p, icmp, header.GetSource (), header.GetDestination ());
       break;
@@ -284,11 +281,11 @@ Icmpv4L4Protocol::Receive (Ptr<Packet> p,
   return IpL4Protocol::RX_OK;
 }
 enum IpL4Protocol::RxStatus
-Icmpv4L4Protocol::Receive (Ptr<Packet> p,
-                           Ipv6Header const &header,
+Icmpv4L4Protocol::Receive (Ptr<Packet> p, Ipv6Header const& header,
                            Ptr<Ipv6Interface> incomingInterface)
 {
-  NS_LOG_FUNCTION (this << p << header.GetSource () << header.GetDestination () << incomingInterface);
+  NS_LOG_FUNCTION (this << p << header.GetSource () << header.GetDestination ()
+                        << incomingInterface);
   return IpL4Protocol::RX_ENDPOINT_UNREACH;
 }
 void

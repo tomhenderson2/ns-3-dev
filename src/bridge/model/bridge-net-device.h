@@ -18,13 +18,14 @@
 #ifndef BRIDGE_NET_DEVICE_H
 #define BRIDGE_NET_DEVICE_H
 
-#include "ns3/net-device.h"
-#include "ns3/mac48-address.h"
-#include "ns3/nstime.h"
 #include "ns3/bridge-channel.h"
+#include "ns3/mac48-address.h"
+#include "ns3/net-device.h"
+#include "ns3/nstime.h"
+
+#include <map>
 #include <stdint.h>
 #include <string>
-#include <map>
 
 /**
  * \file
@@ -32,8 +33,8 @@
  * ns3::BridgeNetDevice declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 
 /**
@@ -80,8 +81,8 @@ public:
   virtual ~BridgeNetDevice ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BridgeNetDevice (const BridgeNetDevice &) = delete;
-  BridgeNetDevice & operator = (const BridgeNetDevice &) = delete;
+  BridgeNetDevice (const BridgeNetDevice&) = delete;
+  BridgeNetDevice& operator= (const BridgeNetDevice&) = delete;
 
   /**
    * \brief Add a 'port' to a bridge device
@@ -129,7 +130,8 @@ public:
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -151,7 +153,7 @@ protected:
    * \param packetType the packet type (e.g., host, broadcast, etc.)
    */
   void ReceiveFromDevice (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol,
-                          Address const &source, Address const &destination, PacketType packetType);
+                          Address const& source, Address const& destination, PacketType packetType);
 
   /**
    * \brief Forwards a unicast packet
@@ -161,8 +163,8 @@ protected:
    * \param src the packet source
    * \param dst the packet destination
    */
-  void ForwardUnicast (Ptr<NetDevice> incomingPort, Ptr<const Packet> packet,
-                       uint16_t protocol, Mac48Address src, Mac48Address dst);
+  void ForwardUnicast (Ptr<NetDevice> incomingPort, Ptr<const Packet> packet, uint16_t protocol,
+                       Mac48Address src, Mac48Address dst);
 
   /**
    * \brief Forwards a broadcast or a multicast packet
@@ -172,8 +174,8 @@ protected:
    * \param src the packet source
    * \param dst the packet destination
    */
-  void ForwardBroadcast (Ptr<NetDevice> incomingPort, Ptr<const Packet> packet,
-                         uint16_t protocol, Mac48Address src, Mac48Address dst);
+  void ForwardBroadcast (Ptr<NetDevice> incomingPort, Ptr<const Packet> packet, uint16_t protocol,
+                         Mac48Address src, Mac48Address dst);
 
   /**
    * \brief Learns the port a MAC address is sending from
@@ -194,7 +196,7 @@ private:
   NetDevice::PromiscReceiveCallback m_promiscRxCallback; //!< promiscuous receive callback
 
   Mac48Address m_address; //!< MAC address of the NetDevice
-  Time m_expirationTime;  //!< time it takes for learned MAC state to expire
+  Time m_expirationTime; //!< time it takes for learned MAC state to expire
 
   /**
    * \ingroup bridge
@@ -203,12 +205,12 @@ private:
   struct LearnedState
   {
     Ptr<NetDevice> associatedPort; //!< port associated with the address
-    Time expirationTime;  //!< time it takes for learned MAC state to expire
+    Time expirationTime; //!< time it takes for learned MAC state to expire
   };
   std::map<Mac48Address, LearnedState> m_learnState; //!< Container for known address statuses
   Ptr<Node> m_node; //!< node owning this NetDevice
   Ptr<BridgeChannel> m_channel; //!< virtual bridged channel
-  std::vector< Ptr<NetDevice> > m_ports; //!< bridged ports
+  std::vector<Ptr<NetDevice>> m_ports; //!< bridged ports
   uint32_t m_ifIndex; //!< Interface index
   uint16_t m_mtu; //!< MTU of the bridged NetDevice
   bool m_enableLearning; //!< true if the bridge will learn the node status

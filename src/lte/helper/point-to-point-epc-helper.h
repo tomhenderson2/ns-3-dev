@@ -26,8 +26,8 @@
 
 #include "ns3/no-backhaul-epc-helper.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lte
  * \brief Create an EPC network with PointToPoint links in the backhaul network.
@@ -58,10 +58,10 @@ public:
   virtual void DoDispose ();
 
   // inherited from EpcHelper
-  virtual void AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds);
+  virtual void AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice,
+                       std::vector<uint16_t> cellIds);
 
 private:
-
   /**
    * S1-U interfaces
    */
@@ -79,7 +79,7 @@ private:
   /**
    * The delay to be used for the next S1-U link to be created
    */
-  Time     m_s1uLinkDelay;
+  Time m_s1uLinkDelay;
 
   /**
    * The MTU of the next S1-U link to be created. Note that,
@@ -97,7 +97,7 @@ private:
   /**
    * Enable PCAP generation for S1 link
    */
-  bool        m_s1uLinkEnablePcap;
+  bool m_s1uLinkEnablePcap;
 
   /**
    * Prefix for the PCAP file for the S1 link

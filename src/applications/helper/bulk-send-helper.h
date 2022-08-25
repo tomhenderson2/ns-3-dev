@@ -23,17 +23,18 @@
 #ifndef BULK_SEND_HELPER_H
 #define BULK_SEND_HELPER_H
 
-#include <stdint.h>
-#include <string>
-#include "ns3/object-factory.h"
 #include "ns3/address.h"
+#include "ns3/application-container.h"
 #include "ns3/attribute.h"
 #include "ns3/net-device.h"
 #include "ns3/node-container.h"
-#include "ns3/application-container.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <string>
 
+namespace ns3
+{
 /**
  * \ingroup bulksend
  * \brief A helper to make it easier to instantiate an ns3::BulkSendApplication
@@ -61,7 +62,7 @@ public:
    * \param name the name of the application attribute to set
    * \param value the value of the application attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue &value);
+  void SetAttribute (std::string name, const AttributeValue& value);
 
   /**
    * Install an ns3::BulkSendApplication on each node of the input container
@@ -107,4 +108,3 @@ private:
 } // namespace ns3
 
 #endif /* ON_OFF_HELPER_H */
-

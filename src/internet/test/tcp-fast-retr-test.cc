@@ -17,11 +17,11 @@
  *
  */
 #include "ns3/log.h"
-#include "ns3/tcp-westwood.h"
-#include "tcp-general-test.h"
-#include "ns3/simple-channel.h"
 #include "ns3/node.h"
+#include "ns3/simple-channel.h"
+#include "ns3/tcp-westwood.h"
 #include "tcp-error-model.h"
+#include "tcp-general-test.h"
 
 using namespace ns3;
 
@@ -47,7 +47,7 @@ public:
    * \param seqToKill Sequence number of the packet to drop.
    * \param msg Test message.
    */
-  TcpFastRetrTest (TypeId congControl, uint32_t seqToKill, const std::string &msg);
+  TcpFastRetrTest (TypeId congControl, uint32_t seqToKill, const std::string& msg);
 
   virtual Ptr<ErrorModel> CreateSenderErrorModel ();
   virtual Ptr<ErrorModel> CreateReceiverErrorModel ();
@@ -55,16 +55,15 @@ public:
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
 
 protected:
-  virtual void RcvAck      (const Ptr<const TcpSocketState> tcb,
-                            const TcpHeader& h, SocketWho who);
-  virtual void ProcessedAck (const Ptr<const TcpSocketState> tcb,
-                             const TcpHeader& h, SocketWho who);
+  virtual void RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h, SocketWho who);
+  virtual void ProcessedAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h,
+                             SocketWho who);
 
   virtual void CongStateTrace (const TcpSocketState::TcpCongState_t oldValue,
                                const TcpSocketState::TcpCongState_t newValue);
 
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
 
   virtual void AfterRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho who);
 
@@ -74,20 +73,20 @@ protected:
    * \param tcpH TCP header.
    * \param p The packet.
    */
-  void PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
+  void PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
   virtual void FinalChecks ();
 
   virtual void ConfigureProperties ();
   virtual void ConfigureEnvironment ();
 
-  bool m_pktDropped;      //!< The packet has been dropped.
-  bool m_pktWasDropped;   //!< The packet was dropped (according to the receiver).
-  uint32_t m_seqToKill;   //!< Sequence number to drop.
-  uint32_t m_dupAckReceived;  //!< DipACk received.
+  bool m_pktDropped; //!< The packet has been dropped.
+  bool m_pktWasDropped; //!< The packet was dropped (according to the receiver).
+  uint32_t m_seqToKill; //!< Sequence number to drop.
+  uint32_t m_dupAckReceived; //!< DipACk received.
 
-  SequenceNumber32 m_previousAck;     //!< Previous ACK received.
-  SequenceNumber32 m_sndNextExpSeq;   //!< Sender next expected sequence number.
-  SequenceNumber32 m_rcvNextExpAck;   //!< Receiver next expected sequence number.
+  SequenceNumber32 m_previousAck; //!< Previous ACK received.
+  SequenceNumber32 m_sndNextExpSeq; //!< Sender next expected sequence number.
+  SequenceNumber32 m_rcvNextExpAck; //!< Receiver next expected sequence number.
 
   uint32_t m_countRetr; //!< Retry counter.
 
@@ -96,17 +95,16 @@ protected:
   Ptr<TcpSeqErrorModel> m_errorModel; //!< Error model.
 };
 
-TcpFastRetrTest::TcpFastRetrTest (TypeId typeId, uint32_t seqToKill,
-                                  const std::string &msg)
-  : TcpGeneralTest (msg),
-    m_pktDropped (false),
-    m_pktWasDropped (false),
-    m_seqToKill (seqToKill),
-    m_dupAckReceived (0),
-    m_sndNextExpSeq (0),
-    m_rcvNextExpAck (1),
-    m_countRetr (0),
-    m_bytesRcvButNotAcked (0)
+TcpFastRetrTest::TcpFastRetrTest (TypeId typeId, uint32_t seqToKill, const std::string& msg)
+    : TcpGeneralTest (msg)
+    , m_pktDropped (false)
+    , m_pktWasDropped (false)
+    , m_seqToKill (seqToKill)
+    , m_dupAckReceived (0)
+    , m_sndNextExpSeq (0)
+    , m_rcvNextExpAck (1)
+    , m_countRetr (0)
+    , m_bytesRcvButNotAcked (0)
 {
   m_congControlTypeId = typeId;
 }
@@ -141,7 +139,6 @@ TcpFastRetrTest::CreateReceiverErrorModel ()
   return m_errorModel;
 }
 
-
 Ptr<TcpSocketMsgBase>
 TcpFastRetrTest::CreateSenderSocket (Ptr<Node> node)
 {
@@ -152,7 +149,7 @@ TcpFastRetrTest::CreateSenderSocket (Ptr<Node> node)
 }
 
 void
-TcpFastRetrTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpFastRetrTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
@@ -183,7 +180,7 @@ TcpFastRetrTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho wh
 }
 
 void
-TcpFastRetrTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpFastRetrTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
@@ -193,8 +190,7 @@ TcpFastRetrTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho wh
         {
           // Spotted the retransmission!
           m_countRetr++;
-          NS_TEST_ASSERT_MSG_EQ (m_countRetr, 1,
-                                 "Segment retransmitted too many times");
+          NS_TEST_ASSERT_MSG_EQ (m_countRetr, 1, "Segment retransmitted too many times");
         }
       else
         {
@@ -257,8 +253,7 @@ TcpFastRetrTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho wh
           m_rcvNextExpAck = 50002;
         }
 
-      NS_TEST_ASSERT_MSG_EQ (h.GetAckNumber (), m_rcvNextExpAck,
-                             "ACKing something not considered");
+      NS_TEST_ASSERT_MSG_EQ (h.GetAckNumber (), m_rcvNextExpAck, "ACKing something not considered");
 
       if (m_pktDropped)
         {
@@ -284,8 +279,7 @@ TcpFastRetrTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho wh
 }
 
 void
-TcpFastRetrTest::RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader &h,
-                         SocketWho who)
+TcpFastRetrTest::RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << tcb << h << who);
 
@@ -300,17 +294,15 @@ TcpFastRetrTest::RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader &h
         }
       else if (h.GetAckNumber ().GetValue () == m_seqToKill)
         {
-          NS_TEST_ASSERT_MSG_EQ (GetDupAckCount (SENDER), m_dupAckReceived,
-                                 "Dupack count differs");
+          NS_TEST_ASSERT_MSG_EQ (GetDupAckCount (SENDER), m_dupAckReceived, "Dupack count differs");
 
-          if (GetDupAckCount (SENDER) == 0 &&
-              GetDupAckCount (SENDER) < GetReTxThreshold (SENDER))
+          if (GetDupAckCount (SENDER) == 0 && GetDupAckCount (SENDER) < GetReTxThreshold (SENDER))
             {
               NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb), TcpSocketState::CA_OPEN,
                                      "Not in OPEN state for processing dupack");
             }
-          else if (GetDupAckCount (SENDER) > 0 &&
-                   GetDupAckCount (SENDER) < GetReTxThreshold (SENDER))
+          else if (GetDupAckCount (SENDER) > 0
+                   && GetDupAckCount (SENDER) < GetReTxThreshold (SENDER))
             {
               NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb), TcpSocketState::CA_DISORDER,
                                      "Not in DISORDER state after receiving dupacks");
@@ -330,7 +322,7 @@ TcpFastRetrTest::RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader &h
 }
 
 void
-TcpFastRetrTest::ProcessedAck (const Ptr<const TcpSocketState> tcb, const TcpHeader &h,
+TcpFastRetrTest::ProcessedAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h,
                                SocketWho who)
 {
   NS_LOG_FUNCTION (this << tcb << h << who);
@@ -387,15 +379,12 @@ TcpFastRetrTest::CongStateTrace (const TcpSocketState::TcpCongState_t oldValue,
   if (oldValue == TcpSocketState::CA_OPEN && newValue == TcpSocketState::CA_DISORDER)
     {
     }
-  else if (oldValue == TcpSocketState::CA_OPEN
-           && newValue == TcpSocketState::CA_RECOVERY
+  else if (oldValue == TcpSocketState::CA_OPEN && newValue == TcpSocketState::CA_RECOVERY
            && GetReTxThreshold (SENDER) > 1)
     {
-      NS_TEST_ASSERT_MSG_EQ (true, false,
-                             "Invalid OPEN to RECOVERY state change");
+      NS_TEST_ASSERT_MSG_EQ (true, false, "Invalid OPEN to RECOVERY state change");
     }
-  else if (oldValue == TcpSocketState::CA_DISORDER
-           && newValue == TcpSocketState::CA_RECOVERY)
+  else if (oldValue == TcpSocketState::CA_DISORDER && newValue == TcpSocketState::CA_RECOVERY)
     {
       NS_TEST_ASSERT_MSG_EQ (GetReTxThreshold (SENDER), GetDupAckCount (SENDER),
                              "DISORDER to RECOVERY state change but not reached "
@@ -403,9 +392,8 @@ TcpFastRetrTest::CongStateTrace (const TcpSocketState::TcpCongState_t oldValue,
     }
 }
 
-
 void
-TcpFastRetrTest::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> p)
+TcpFastRetrTest::PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (this << ipH << tcpH);
 
@@ -419,14 +407,10 @@ TcpFastRetrTest::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<c
 void
 TcpFastRetrTest::FinalChecks ()
 {
-  NS_TEST_ASSERT_MSG_EQ (m_pktWasDropped, true,
-                         "Packet was not dropped at all");
-  NS_TEST_ASSERT_MSG_EQ (m_countRetr, 1,
-                         "Segment was not retransmitted at all");
-  NS_TEST_ASSERT_MSG_EQ (m_rcvNextExpAck.GetValue (), 50002,
-                         "Not all data have been transmitted");
+  NS_TEST_ASSERT_MSG_EQ (m_pktWasDropped, true, "Packet was not dropped at all");
+  NS_TEST_ASSERT_MSG_EQ (m_countRetr, 1, "Segment was not retransmitted at all");
+  NS_TEST_ASSERT_MSG_EQ (m_rcvNextExpAck.GetValue (), 50002, "Not all data have been transmitted");
 }
-
 
 /**
  * \ingroup internet-test
@@ -437,7 +421,8 @@ TcpFastRetrTest::FinalChecks ()
 class TcpFastRetrTestSuite : public TestSuite
 {
 public:
-  TcpFastRetrTestSuite () : TestSuite ("tcp-fast-retr-test", UNIT)
+  TcpFastRetrTestSuite ()
+      : TestSuite ("tcp-fast-retr-test", UNIT)
   {
     std::list<TypeId> types;
     types.insert (types.begin (), TcpWestwood::GetTypeId ());
@@ -451,4 +436,3 @@ public:
 };
 
 static TcpFastRetrTestSuite g_TcpFastRetrTestSuite; //!< Static variable for test initialization
-

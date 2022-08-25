@@ -20,27 +20,26 @@
  */
 
 #include "lte-ffr-enhanced-algorithm.h"
+
+#include "ns3/boolean.h"
 #include "ns3/ff-mac-common.h"
 #include "ns3/lte-common.h"
 #include "ns3/lte-vendor-specific-parameters.h"
-#include <ns3/log.h>
-#include "ns3/boolean.h"
-#include <ns3/double.h>
+
 #include <cfloat>
+#include <ns3/double.h>
+#include <ns3/log.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LteFfrEnhancedAlgorithm");
 
 NS_OBJECT_ENSURE_REGISTERED (LteFfrEnhancedAlgorithm);
 
 /// Spectral efficiency for CQI table
-static const double SpectralEfficiencyForCqi[16] = {
-  0.0, // out of range
-  0.15, 0.23, 0.38, 0.6, 0.88, 1.18,
-  1.48, 1.91, 2.41,
-  2.73, 3.32, 3.9, 4.52, 5.12, 5.55
-};
+static const double SpectralEfficiencyForCqi[16]
+    = { 0.0, // out of range
+        0.15, 0.23, 0.38, 0.6, 0.88, 1.18, 1.48, 1.91, 2.41, 2.73, 3.32, 3.9, 4.52, 5.12, 5.55 };
 
 /// FfrEnhancedDownlinkDefaultConfiguration structure
 static const struct FfrEnhancedDownlinkDefaultConfiguration
@@ -51,18 +50,9 @@ static const struct FfrEnhancedDownlinkDefaultConfiguration
   uint8_t dlReuse3SubBandwidth; ///< reuse 3 subbandwidth
   uint8_t dlReuse1SubBandwidth; ///< reuse 1 subbandwidth
 } g_ffrEnhancedDownlinkDefaultConfiguration[] = {
-  { 1, 25, 0, 4, 4},
-  { 2, 25, 8, 4, 4},
-  { 3, 25, 16, 4, 4},
-  { 1, 50, 0, 9, 6},
-  { 2, 50, 15, 9, 6},
-  { 3, 50, 30, 9, 6},
-  { 1, 75, 0, 8, 16},
-  { 2, 75, 24, 8, 16},
-  { 3, 75, 48, 8, 16},
-  { 1, 100, 0, 16, 16},
-  { 2, 100, 32, 16, 16},
-  { 3, 100, 64, 16, 16}
+  { 1, 25, 0, 4, 4 },   { 2, 25, 8, 4, 4 },    { 3, 25, 16, 4, 4 },    { 1, 50, 0, 9, 6 },
+  { 2, 50, 15, 9, 6 },  { 3, 50, 30, 9, 6 },   { 1, 75, 0, 8, 16 },    { 2, 75, 24, 8, 16 },
+  { 3, 75, 48, 8, 16 }, { 1, 100, 0, 16, 16 }, { 2, 100, 32, 16, 16 }, { 3, 100, 64, 16, 16 }
 }; ///< the enhanced downlink default configation
 
 /// FfrEnhancedUplinkDefaultConfiguration structure
@@ -74,42 +64,32 @@ static const struct FfrEnhancedUplinkDefaultConfiguration
   uint8_t ulReuse3SubBandwidth; ///< UL reuse 3 subbandwidth
   uint8_t ulReuse1SubBandwidth; ///< UL reuse 1 subbandwidth
 } g_ffrEnhancedUplinkDefaultConfiguration[] = {
-  { 1, 25, 0, 4, 4},
-  { 2, 25, 8, 4, 4},
-  { 3, 25, 16, 4, 4},
-  { 1, 50, 0, 9, 6},
-  { 2, 50, 15, 9, 6},
-  { 3, 50, 30, 9, 6},
-  { 1, 75, 0, 8, 16},
-  { 2, 75, 24, 8, 16},
-  { 3, 75, 48, 8, 16},
-  { 1, 100, 0, 16, 16},
-  { 2, 100, 32, 16, 16},
-  { 3, 100, 64, 16, 16}
+  { 1, 25, 0, 4, 4 },   { 2, 25, 8, 4, 4 },    { 3, 25, 16, 4, 4 },    { 1, 50, 0, 9, 6 },
+  { 2, 50, 15, 9, 6 },  { 3, 50, 30, 9, 6 },   { 1, 75, 0, 8, 16 },    { 2, 75, 24, 8, 16 },
+  { 3, 75, 48, 8, 16 }, { 1, 100, 0, 16, 16 }, { 2, 100, 32, 16, 16 }, { 3, 100, 64, 16, 16 }
 }; ///< the enhanced uplink default configuration
 
 /** \returns number of downlink configurations */
-const uint16_t NUM_DOWNLINK_CONFS (sizeof (g_ffrEnhancedDownlinkDefaultConfiguration) / sizeof (FfrEnhancedDownlinkDefaultConfiguration));
+const uint16_t NUM_DOWNLINK_CONFS (sizeof (g_ffrEnhancedDownlinkDefaultConfiguration)
+                                   / sizeof (FfrEnhancedDownlinkDefaultConfiguration));
 /** \returns number of uplink configurations */
-const uint16_t NUM_UPLINK_CONFS (sizeof (g_ffrEnhancedUplinkDefaultConfiguration) / sizeof (FfrEnhancedUplinkDefaultConfiguration));
-
+const uint16_t NUM_UPLINK_CONFS (sizeof (g_ffrEnhancedUplinkDefaultConfiguration)
+                                 / sizeof (FfrEnhancedUplinkDefaultConfiguration));
 
 LteFfrEnhancedAlgorithm::LteFfrEnhancedAlgorithm ()
-  : m_ffrSapUser (0),
-    m_ffrRrcSapUser (0),
-    m_measId (0)
+    : m_ffrSapUser (0)
+    , m_ffrRrcSapUser (0)
+    , m_measId (0)
 {
   NS_LOG_FUNCTION (this);
   m_ffrSapProvider = new MemberLteFfrSapProvider<LteFfrEnhancedAlgorithm> (this);
   m_ffrRrcSapProvider = new MemberLteFfrRrcSapProvider<LteFfrEnhancedAlgorithm> (this);
 }
 
-
 LteFfrEnhancedAlgorithm::~LteFfrEnhancedAlgorithm ()
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 LteFfrEnhancedAlgorithm::DoDispose ()
@@ -119,87 +99,93 @@ LteFfrEnhancedAlgorithm::DoDispose ()
   delete m_ffrRrcSapProvider;
 }
 
-
 TypeId
 LteFfrEnhancedAlgorithm::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::LteFfrEnhancedAlgorithm")
-    .SetParent<LteFfrAlgorithm> ()
-    .SetGroupName("Lte")
-    .AddConstructor<LteFfrEnhancedAlgorithm> ()
-    .AddAttribute ("UlSubBandOffset",
-                   "Uplink SubBand Offset for this cell in number of Resource Block Groups",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_ulSubBandOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("UlReuse3SubBandwidth",
-                   "Uplink Reuse 3 SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_ulReuse3SubBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("UlReuse1SubBandwidth",
-                   "Uplink Reuse 1 SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_ulReuse1SubBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlSubBandOffset",
-                   "Downlink SubBand Offset for this cell in number of Resource Block Groups",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_dlSubBandOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlReuse3SubBandwidth",
-                   "Downlink Reuse 3 SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_dlReuse3SubBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlReuse1SubBandwidth",
-                   "Downlink Reuse 1 SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_dlReuse1SubBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("RsrqThreshold",
-                   "If the RSRQ of is worse than this threshold, UE should be served in Edge sub-band",
-                   UintegerValue (26),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_rsrqThreshold),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("CenterAreaPowerOffset",
-                   "PdschConfigDedicated::Pa value for Center Sub-band, default value dB0",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_centerAreaPowerOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("EdgeAreaPowerOffset",
-                   "PdschConfigDedicated::Pa value for Edge Sub-band, default value dB0",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_edgeAreaPowerOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlCqiThreshold",
-                   "If the DL-CQI for RBG of is higher than this threshold, transmission on RBG is possible",
-                   UintegerValue (15),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_dlCqiThreshold),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("UlCqiThreshold",
-                   "If the UL-CQI for RBG of is higher than this threshold, transmission on RBG is possible",
-                   UintegerValue (15),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_ulCqiThreshold),
-                   MakeUintegerChecker <uint8_t> ())
-    .AddAttribute ("CenterAreaTpc",
-                   "TPC value which will be set in DL-DCI for UEs in center area"
-                   "Absolute mode is used, default value 1 is mapped to -1 according to"
-                   "TS36.213 Table 5.1.1.1-2",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_centerAreaTpc),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("EdgeAreaTpc",
-                   "TPC value which will be set in DL-DCI for UEs in edge area"
-                   "Absolute mode is used, default value 1 is mapped to -1 according to"
-                   "TS36.213 Table 5.1.1.1-2",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_edgeAreaTpc),
-                   MakeUintegerChecker<uint8_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteFfrEnhancedAlgorithm")
+            .SetParent<LteFfrAlgorithm> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<LteFfrEnhancedAlgorithm> ()
+            .AddAttribute ("UlSubBandOffset",
+                           "Uplink SubBand Offset for this cell in number of Resource Block Groups",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_ulSubBandOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "UlReuse3SubBandwidth",
+                "Uplink Reuse 3 SubBandwidth Configuration in number of Resource Block Groups",
+                UintegerValue (4),
+                MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_ulReuse3SubBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "UlReuse1SubBandwidth",
+                "Uplink Reuse 1 SubBandwidth Configuration in number of Resource Block Groups",
+                UintegerValue (4),
+                MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_ulReuse1SubBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "DlSubBandOffset",
+                "Downlink SubBand Offset for this cell in number of Resource Block Groups",
+                UintegerValue (0),
+                MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_dlSubBandOffset),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "DlReuse3SubBandwidth",
+                "Downlink Reuse 3 SubBandwidth Configuration in number of Resource Block Groups",
+                UintegerValue (4),
+                MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_dlReuse3SubBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "DlReuse1SubBandwidth",
+                "Downlink Reuse 1 SubBandwidth Configuration in number of Resource Block Groups",
+                UintegerValue (4),
+                MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_dlReuse1SubBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "RsrqThreshold",
+                "If the RSRQ of is worse than this threshold, UE should be served in Edge sub-band",
+                UintegerValue (26),
+                MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_rsrqThreshold),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("CenterAreaPowerOffset",
+                           "PdschConfigDedicated::Pa value for Center Sub-band, default value dB0",
+                           UintegerValue (5),
+                           MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_centerAreaPowerOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("EdgeAreaPowerOffset",
+                           "PdschConfigDedicated::Pa value for Edge Sub-band, default value dB0",
+                           UintegerValue (5),
+                           MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_edgeAreaPowerOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("DlCqiThreshold",
+                           "If the DL-CQI for RBG of is higher than this threshold, transmission "
+                           "on RBG is possible",
+                           UintegerValue (15),
+                           MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_dlCqiThreshold),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("UlCqiThreshold",
+                           "If the UL-CQI for RBG of is higher than this threshold, transmission "
+                           "on RBG is possible",
+                           UintegerValue (15),
+                           MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_ulCqiThreshold),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("CenterAreaTpc",
+                           "TPC value which will be set in DL-DCI for UEs in center area"
+                           "Absolute mode is used, default value 1 is mapped to -1 according to"
+                           "TS36.213 Table 5.1.1.1-2",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_centerAreaTpc),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("EdgeAreaTpc",
+                           "TPC value which will be set in DL-DCI for UEs in edge area"
+                           "Absolute mode is used, default value 1 is mapped to -1 according to"
+                           "TS36.213 Table 5.1.1.1-2",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&LteFfrEnhancedAlgorithm::m_edgeAreaTpc),
+                           MakeUintegerChecker<uint8_t> ());
   return tid;
 }
-
 
 void
 LteFfrEnhancedAlgorithm::SetLteFfrSapUser (LteFfrSapUser* s)
@@ -207,7 +193,6 @@ LteFfrEnhancedAlgorithm::SetLteFfrSapUser (LteFfrSapUser* s)
   NS_LOG_FUNCTION (this << s);
   m_ffrSapUser = s;
 }
-
 
 LteFfrSapProvider*
 LteFfrEnhancedAlgorithm::GetLteFfrSapProvider ()
@@ -223,7 +208,6 @@ LteFfrEnhancedAlgorithm::SetLteFfrRrcSapUser (LteFfrRrcSapUser* s)
   m_ffrRrcSapUser = s;
 }
 
-
 LteFfrRrcSapProvider*
 LteFfrEnhancedAlgorithm::GetLteFfrRrcSapProvider ()
 {
@@ -231,15 +215,14 @@ LteFfrEnhancedAlgorithm::GetLteFfrRrcSapProvider ()
   return m_ffrRrcSapProvider;
 }
 
-
 void
 LteFfrEnhancedAlgorithm::DoInitialize ()
 {
   NS_LOG_FUNCTION (this);
   LteFfrAlgorithm::DoInitialize ();
 
-  NS_ASSERT_MSG (m_dlBandwidth > 24,"DlBandwidth must be at least 25 to use EFFR algorithm");
-  NS_ASSERT_MSG (m_ulBandwidth > 24,"UlBandwidth must be at least 25 to use EFFR algorithm");
+  NS_ASSERT_MSG (m_dlBandwidth > 24, "DlBandwidth must be at least 25 to use EFFR algorithm");
+  NS_ASSERT_MSG (m_ulBandwidth > 24, "UlBandwidth must be at least 25 to use EFFR algorithm");
 
   if (m_frCellTypeId != 0)
     {
@@ -248,7 +231,8 @@ LteFfrEnhancedAlgorithm::DoInitialize ()
     }
 
   NS_LOG_LOGIC (this << " requesting Event A1 measurements"
-                     << " (threshold = 0" << ")");
+                     << " (threshold = 0"
+                     << ")");
   LteRrcSap::ReportConfigEutra reportConfig;
   reportConfig.eventId = LteRrcSap::ReportConfigEutra::EVENT_A1;
   reportConfig.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
@@ -282,8 +266,10 @@ LteFfrEnhancedAlgorithm::SetDownlinkConfiguration (uint16_t cellId, uint8_t band
           && g_ffrEnhancedDownlinkDefaultConfiguration[i].dlBandwidth == m_dlBandwidth)
         {
           m_dlSubBandOffset = g_ffrEnhancedDownlinkDefaultConfiguration[i].dlSubBandOffset;
-          m_dlReuse3SubBandwidth = g_ffrEnhancedDownlinkDefaultConfiguration[i].dlReuse3SubBandwidth;
-          m_dlReuse1SubBandwidth = g_ffrEnhancedDownlinkDefaultConfiguration[i].dlReuse1SubBandwidth;
+          m_dlReuse3SubBandwidth
+              = g_ffrEnhancedDownlinkDefaultConfiguration[i].dlReuse3SubBandwidth;
+          m_dlReuse1SubBandwidth
+              = g_ffrEnhancedDownlinkDefaultConfiguration[i].dlReuse1SubBandwidth;
         }
     }
 }
@@ -335,9 +321,10 @@ LteFfrEnhancedAlgorithm::InitializeDownlinkRbgMaps ()
   m_dlPrimarySegmentRbgMap.resize (m_dlBandwidth / rbgSize, false);
   m_dlSecondarySegmentRbgMap.resize (m_dlBandwidth / rbgSize, true);
 
-  NS_ASSERT_MSG (m_dlSubBandOffset <= m_dlBandwidth,"DlSubBandOffset higher than DlBandwidth");
-  NS_ASSERT_MSG (m_dlSubBandOffset + m_dlReuse3SubBandwidth + m_dlReuse1SubBandwidth <= m_dlBandwidth,
-                 "DlSubBandOffset + DlReuse3SubBandwidth + DlReuse1SubBandwidth  higher than DlBandwidth");
+  NS_ASSERT_MSG (m_dlSubBandOffset <= m_dlBandwidth, "DlSubBandOffset higher than DlBandwidth");
+  NS_ASSERT_MSG (
+      m_dlSubBandOffset + m_dlReuse3SubBandwidth + m_dlReuse1SubBandwidth <= m_dlBandwidth,
+      "DlSubBandOffset + DlReuse3SubBandwidth + DlReuse1SubBandwidth  higher than DlBandwidth");
 
   for (uint8_t i = 0; i < m_dlReuse3SubBandwidth / rbgSize; i++)
     {
@@ -373,7 +360,6 @@ LteFfrEnhancedAlgorithm::InitializeDownlinkRbgMaps ()
     }
 }
 
-
 void
 LteFfrEnhancedAlgorithm::InitializeUplinkRbgMaps ()
 {
@@ -395,11 +381,10 @@ LteFfrEnhancedAlgorithm::InitializeUplinkRbgMaps ()
   m_ulPrimarySegmentRbgMap.resize (m_ulBandwidth, false);
   m_ulSecondarySegmentRbgMap.resize (m_ulBandwidth, true);
 
-
   NS_ASSERT_MSG (m_ulSubBandOffset <= m_ulBandwidth, "UlSubBandOffset higher than UlBandwidth");
-  NS_ASSERT_MSG (m_ulSubBandOffset + m_ulReuse3SubBandwidth + m_ulReuse1SubBandwidth <= m_ulBandwidth,
-                 "UlSubBandOffset + UlReuse3SubBandwidth + UlReuse1SubBandwidth higher than UlBandwidth");
-
+  NS_ASSERT_MSG (
+      m_ulSubBandOffset + m_ulReuse3SubBandwidth + m_ulReuse1SubBandwidth <= m_ulBandwidth,
+      "UlSubBandOffset + UlReuse3SubBandwidth + UlReuse1SubBandwidth higher than UlBandwidth");
 
   for (uint8_t i = 0; i < m_ulReuse3SubBandwidth; i++)
     {
@@ -432,11 +417,10 @@ LteFfrEnhancedAlgorithm::InitializeUplinkRbgMaps ()
 
       index = 2 * offset + i;
       m_ulSecondarySegmentRbgMap[index] = false;
-
     }
 }
 
-std::vector <bool>
+std::vector<bool>
 LteFfrEnhancedAlgorithm::DoGetAvailableDlRbg ()
 {
   NS_LOG_FUNCTION (this);
@@ -451,9 +435,9 @@ LteFfrEnhancedAlgorithm::DoGetAvailableDlRbg ()
       InitializeDownlinkRbgMaps ();
     }
 
-  std::vector <bool> rbgMap = m_dlRbgMap;
+  std::vector<bool> rbgMap = m_dlRbgMap;
 
-  std::map <uint16_t, std::vector<bool> >::iterator it;
+  std::map<uint16_t, std::vector<bool>>::iterator it;
   for (it = m_dlRbgAvailableforUe.begin (); it != m_dlRbgAvailableforUe.end (); it++)
     {
       NS_LOG_INFO ("RNTI : " << it->first);
@@ -461,7 +445,7 @@ LteFfrEnhancedAlgorithm::DoGetAvailableDlRbg ()
       for (uint32_t i = 0; i < rbgMap.size (); i++)
         {
           NS_LOG_INFO ("\t rbgId: " << i << " available " << (int)rbgAvailableMap.at (i));
-          if ( rbgAvailableMap.at (i) == true)
+          if (rbgAvailableMap.at (i) == true)
             {
               rbgMap.at (i) = false;
             }
@@ -478,28 +462,27 @@ LteFfrEnhancedAlgorithm::DoIsDlRbgAvailableForUe (int rbgId, uint16_t rnti)
 
   bool isReuse3Rbg = m_dlReuse3RbgMap[rbgId];
   bool isReuse1Rbg = m_dlReuse1RbgMap[rbgId];
-  bool isPrimarySegmentRbg     = m_dlPrimarySegmentRbgMap[rbgId];
-  bool isSecondarySegmentRbg   = m_dlSecondarySegmentRbgMap[rbgId];
+  bool isPrimarySegmentRbg = m_dlPrimarySegmentRbgMap[rbgId];
+  bool isSecondarySegmentRbg = m_dlSecondarySegmentRbgMap[rbgId];
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
-      m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+      m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
     }
 
   it = m_ues.find (rnti);
 
-  //if UE area is unknown, serve UE in edge area RBGs
+  // if UE area is unknown, serve UE in edge area RBGs
   if (it->second == AreaUnset)
     {
       return isReuse3Rbg;
     }
 
-
   bool isCenterUe = false;
-  bool isEdgeUe   = false;
+  bool isEdgeUe = false;
 
-  if (it->second == CenterArea )
+  if (it->second == CenterArea)
     {
       isCenterUe = true;
     }
@@ -510,17 +493,18 @@ LteFfrEnhancedAlgorithm::DoIsDlRbgAvailableForUe (int rbgId, uint16_t rnti)
 
   if (isPrimarySegmentRbg)
     {
-      NS_LOG_INFO ("PRIMARY SEGMENT RNTI: " << rnti  << "  rbgId: " << rbgId );
+      NS_LOG_INFO ("PRIMARY SEGMENT RNTI: " << rnti << "  rbgId: " << rbgId);
       return (isReuse1Rbg && isCenterUe) || (isReuse3Rbg && isEdgeUe);
     }
   else if (isSecondarySegmentRbg && isCenterUe)
     {
-      //check if RB can be used by UE based on CQI information
-      NS_LOG_INFO ("SECONDARY SEGMENT RNTI: " << rnti  << "  rbgId: " << rbgId );
-      std::map <uint16_t, std::vector<bool> >::iterator it = m_dlRbgAvailableforUe.find (rnti);
+      // check if RB can be used by UE based on CQI information
+      NS_LOG_INFO ("SECONDARY SEGMENT RNTI: " << rnti << "  rbgId: " << rbgId);
+      std::map<uint16_t, std::vector<bool>>::iterator it = m_dlRbgAvailableforUe.find (rnti);
       if (it != m_dlRbgAvailableforUe.end ())
         {
-          NS_LOG_INFO ("RNTI: " << rnti  << "  rbgId: " << rbgId << "  available: " << it->second.at (rbgId));
+          NS_LOG_INFO ("RNTI: " << rnti << "  rbgId: " << rbgId
+                                << "  available: " << it->second.at (rbgId));
           if (it->second.at (rbgId) == true)
             {
               return true;
@@ -532,7 +516,7 @@ LteFfrEnhancedAlgorithm::DoIsDlRbgAvailableForUe (int rbgId, uint16_t rnti)
   return false;
 }
 
-std::vector <bool>
+std::vector<bool>
 LteFfrEnhancedAlgorithm::DoGetAvailableUlRbg ()
 {
   NS_LOG_FUNCTION (this);
@@ -547,9 +531,9 @@ LteFfrEnhancedAlgorithm::DoGetAvailableUlRbg ()
       return m_ulRbgMap;
     }
 
-  std::vector <bool> rbgMap = m_ulRbgMap;
+  std::vector<bool> rbgMap = m_ulRbgMap;
 
-  std::map <uint16_t, std::vector<bool> >::iterator it;
+  std::map<uint16_t, std::vector<bool>>::iterator it;
   for (it = m_ulRbAvailableforUe.begin (); it != m_ulRbAvailableforUe.end (); it++)
     {
       NS_LOG_INFO ("RNTI : " << it->first);
@@ -557,7 +541,7 @@ LteFfrEnhancedAlgorithm::DoGetAvailableUlRbg ()
       for (uint32_t i = 0; i < rbgMap.size (); i++)
         {
           NS_LOG_INFO ("\t rbgId: " << i << " available " << (int)rbAvailableMap.at (i));
-          if ( rbAvailableMap.at (i) == true)
+          if (rbAvailableMap.at (i) == true)
             {
               rbgMap.at (i) = false;
             }
@@ -579,27 +563,27 @@ LteFfrEnhancedAlgorithm::DoIsUlRbgAvailableForUe (int rbgId, uint16_t rnti)
 
   bool isReuse3Rbg = m_ulReuse3RbgMap[rbgId];
   bool isReuse1Rbg = m_ulReuse1RbgMap[rbgId];
-  bool isPrimarySegmentRbg     = m_ulPrimarySegmentRbgMap[rbgId];
-  bool isSecondarySegmentRbg   = m_ulSecondarySegmentRbgMap[rbgId];
+  bool isPrimarySegmentRbg = m_ulPrimarySegmentRbgMap[rbgId];
+  bool isSecondarySegmentRbg = m_ulSecondarySegmentRbgMap[rbgId];
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
-      m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+      m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
     }
 
   it = m_ues.find (rnti);
 
-  //if UE area is unknown, serve UE in edge area RBGs
+  // if UE area is unknown, serve UE in edge area RBGs
   if (it->second == AreaUnset)
     {
       return isReuse3Rbg;
     }
 
   bool isCenterUe = false;
-  bool isEdgeUe   = false;
+  bool isEdgeUe = false;
 
-  if (it->second == CenterArea )
+  if (it->second == CenterArea)
     {
       isCenterUe = true;
     }
@@ -614,12 +598,13 @@ LteFfrEnhancedAlgorithm::DoIsUlRbgAvailableForUe (int rbgId, uint16_t rnti)
     }
   else if (isSecondarySegmentRbg && isCenterUe)
     {
-      //check if RB can be used by UE based on CQI information
-      NS_LOG_INFO ("UL SECONDARY SEGMENT RNTI: " << rnti  << "  rbgId: " << rbgId );
-      std::map <uint16_t, std::vector<bool> >::iterator it = m_ulRbAvailableforUe.find (rnti);
+      // check if RB can be used by UE based on CQI information
+      NS_LOG_INFO ("UL SECONDARY SEGMENT RNTI: " << rnti << "  rbgId: " << rbgId);
+      std::map<uint16_t, std::vector<bool>>::iterator it = m_ulRbAvailableforUe.find (rnti);
       if (it != m_ulRbAvailableforUe.end ())
         {
-          NS_LOG_INFO ("RNTI: " << rnti  << "  rbgId: " << rbgId << "  available: " << it->second.at (rbgId));
+          NS_LOG_INFO ("RNTI: " << rnti << "  rbgId: " << rbgId
+                                << "  available: " << it->second.at (rbgId));
           if (it->second.at (rbgId) == true)
             {
               return true;
@@ -632,24 +617,25 @@ LteFfrEnhancedAlgorithm::DoIsUlRbgAvailableForUe (int rbgId, uint16_t rnti)
 }
 
 void
-LteFfrEnhancedAlgorithm::DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
+LteFfrEnhancedAlgorithm::DoReportDlCqiInfo (
+    const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
 {
   NS_LOG_FUNCTION (this);
 
   m_dlCqi.clear ();
   for (unsigned int i = 0; i < params.m_cqiList.size (); i++)
     {
-      if ( params.m_cqiList.at (i).m_cqiType == CqiListElement_s::A30 )
+      if (params.m_cqiList.at (i).m_cqiType == CqiListElement_s::A30)
         {
           NS_LOG_INFO ("subband CQI reporting high layer configured");
           // subband CQI reporting high layer configured
-          std::map <uint16_t,SbMeasResult_s>::iterator it;
+          std::map<uint16_t, SbMeasResult_s>::iterator it;
           uint16_t rnti = params.m_cqiList.at (i).m_rnti;
 
-          std::map< uint16_t, uint8_t >::iterator ueIt = m_ues.find (rnti);
+          std::map<uint16_t, uint8_t>::iterator ueIt = m_ues.find (rnti);
           if (ueIt != m_ues.end ())
             {
-              if (ueIt->second != CenterArea )
+              if (ueIt->second != CenterArea)
                 {
                   continue;
                 }
@@ -663,7 +649,8 @@ LteFfrEnhancedAlgorithm::DoReportDlCqiInfo (const struct FfMacSchedSapProvider::
           if (it == m_dlCqi.end ())
             {
               // create the new entry
-              m_dlCqi.insert ( std::pair<uint16_t, SbMeasResult_s > (rnti, params.m_cqiList.at (i).m_sbMeasResult) );
+              m_dlCqi.insert (std::pair<uint16_t, SbMeasResult_s> (
+                  rnti, params.m_cqiList.at (i).m_sbMeasResult));
             }
           else
             {
@@ -679,7 +666,7 @@ LteFfrEnhancedAlgorithm::DoReportDlCqiInfo (const struct FfMacSchedSapProvider::
 
   uint32_t rbgSize = GetRbgSize (m_dlBandwidth);
   m_dlRbgAvailableforUe.clear ();
-  std::map <uint16_t,SbMeasResult_s>::iterator it;
+  std::map<uint16_t, SbMeasResult_s>::iterator it;
   for (it = m_dlCqi.begin (); it != m_dlCqi.end (); it++)
     {
       uint16_t rnti = it->first;
@@ -708,11 +695,11 @@ LteFfrEnhancedAlgorithm::DoReportDlCqiInfo (const struct FfMacSchedSapProvider::
           rbgAvailableMap.push_back (rbgAvailable);
         }
 
-      m_dlRbgAvailableforUe.insert ( std::pair<uint16_t, std::vector<bool> > (rnti, rbgAvailableMap ) );
+      m_dlRbgAvailableforUe.insert (std::pair<uint16_t, std::vector<bool>> (rnti, rbgAvailableMap));
     }
 
   m_ulRbAvailableforUe.clear ();
-  for (std::map<uint16_t, std::vector<bool> >::iterator it = m_dlRbgAvailableforUe.begin ();
+  for (std::map<uint16_t, std::vector<bool>>::iterator it = m_dlRbgAvailableforUe.begin ();
        it != m_dlRbgAvailableforUe.end (); it++)
     {
       uint16_t rnti = it->first;
@@ -730,14 +717,15 @@ LteFfrEnhancedAlgorithm::DoReportDlCqiInfo (const struct FfMacSchedSapProvider::
             }
         }
 
-      m_ulRbAvailableforUe.insert ( std::pair<uint16_t, std::vector<bool> > (rnti, ulRbAvailableMap ) );
+      m_ulRbAvailableforUe.insert (std::pair<uint16_t, std::vector<bool>> (rnti, ulRbAvailableMap));
     }
 
   return;
 }
 
 void
-LteFfrEnhancedAlgorithm::DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
+LteFfrEnhancedAlgorithm::DoReportUlCqiInfo (
+    const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
 {
   NS_LOG_FUNCTION (this);
   if (params.m_ulCqi.m_type == UlCqi_s::SRS)
@@ -747,26 +735,26 @@ LteFfrEnhancedAlgorithm::DoReportUlCqiInfo (const struct FfMacSchedSapProvider::
       for (uint32_t j = 0; j < m_ulBandwidth; j++)
         {
           double sinr = LteFfConverter::fpS11dot3toDouble (params.m_ulCqi.m_sinr.at (j));
-          double s = log2 ( 1 + (
-                              std::pow (10, sinr / 10 )  /
-                              ( (-std::log (5.0 * 0.00005 )) / 1.5) ));
+          double s = log2 (1 + (std::pow (10, sinr / 10) / ((-std::log (5.0 * 0.00005)) / 1.5)));
           int cqi = GetCqiFromSpectralEfficiency (s);
-          NS_LOG_INFO (this << " RNTI " << rnti << " new SRS-CQI for RB  " << j << " value " << sinr << " UL-CQI: " << cqi);
+          NS_LOG_INFO (this << " RNTI " << rnti << " new SRS-CQI for RB  " << j << " value " << sinr
+                            << " UL-CQI: " << cqi);
         }
     }
 }
 
 void
-LteFfrEnhancedAlgorithm::DoReportUlCqiInfo ( std::map <uint16_t, std::vector <double> > ulCqiMap )
+LteFfrEnhancedAlgorithm::DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_WARN ("Method should not be called, because it is empty");
 }
 
 double
-LteFfrEnhancedAlgorithm::EstimateUlSinr (uint16_t rnti, uint16_t rb, std::map <uint16_t, std::vector <double> > ulCqiMap)
+LteFfrEnhancedAlgorithm::EstimateUlSinr (uint16_t rnti, uint16_t rb,
+                                         std::map<uint16_t, std::vector<double>> ulCqiMap)
 {
-  std::map <uint16_t, std::vector <double> >::iterator itCqi = ulCqiMap.find (rnti);
+  std::map<uint16_t, std::vector<double>>::iterator itCqi = ulCqiMap.find (rnti);
   if (itCqi == ulCqiMap.end ())
     {
       // no cqi info about this UE
@@ -800,10 +788,11 @@ LteFfrEnhancedAlgorithm::DoGetTpc (uint16_t rnti)
 
   if (!m_enabledInUplink)
     {
-      return 1;     // 1 is mapped to 0 for Accumulated mode, and to -1 in Absolute mode TS36.213 Table 5.1.1.1-2
+      return 1; // 1 is mapped to 0 for Accumulated mode, and to -1 in Absolute mode TS36.213
+                // Table 5.1.1.1-2
     }
 
-  //TS36.213 Table 5.1.1.1-2
+  // TS36.213 Table 5.1.1.1-2
   //   TPC   |   Accumulated Mode  |  Absolute Mode
   //------------------------------------------------
   //    0    |         -1          |      -4
@@ -813,13 +802,13 @@ LteFfrEnhancedAlgorithm::DoGetTpc (uint16_t rnti)
   //------------------------------------------------
   // here Absolute mode is used
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
       return 1;
     }
 
-  if (it->second == EdgeArea )
+  if (it->second == EdgeArea)
     {
       return m_edgeAreaTpc;
     }
@@ -843,37 +832,39 @@ LteFfrEnhancedAlgorithm::DoGetMinContinuousUlBandwidth ()
       return minContinuousUlBandwidth;
     }
 
-  minContinuousUlBandwidth =
-    ((m_ulReuse3SubBandwidth > 0 ) && (m_ulReuse3SubBandwidth < minContinuousUlBandwidth)) ? m_ulReuse3SubBandwidth : minContinuousUlBandwidth;
+  minContinuousUlBandwidth
+      = ((m_ulReuse3SubBandwidth > 0) && (m_ulReuse3SubBandwidth < minContinuousUlBandwidth))
+            ? m_ulReuse3SubBandwidth
+            : minContinuousUlBandwidth;
 
-  minContinuousUlBandwidth =
-    ((m_ulReuse1SubBandwidth > 0 ) && (m_ulReuse1SubBandwidth < minContinuousUlBandwidth)) ? m_ulReuse1SubBandwidth : minContinuousUlBandwidth;
+  minContinuousUlBandwidth
+      = ((m_ulReuse1SubBandwidth > 0) && (m_ulReuse1SubBandwidth < minContinuousUlBandwidth))
+            ? m_ulReuse1SubBandwidth
+            : minContinuousUlBandwidth;
 
   NS_LOG_INFO ("minContinuousUlBandwidth: " << (int)minContinuousUlBandwidth);
 
   return minContinuousUlBandwidth;
 }
 
-
 void
-LteFfrEnhancedAlgorithm::DoReportUeMeas (uint16_t rnti,
-                                         LteRrcSap::MeasResults measResults)
+LteFfrEnhancedAlgorithm::DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
 {
-  NS_LOG_FUNCTION (this << rnti << (uint16_t) measResults.measId);
-  NS_LOG_INFO ("RNTI :" << rnti << " MeasId: " << (uint16_t) measResults.measId
+  NS_LOG_FUNCTION (this << rnti << (uint16_t)measResults.measId);
+  NS_LOG_INFO ("RNTI :" << rnti << " MeasId: " << (uint16_t)measResults.measId
                         << " RSRP: " << (uint16_t)measResults.measResultPCell.rsrpResult
                         << " RSRQ: " << (uint16_t)measResults.measResultPCell.rsrqResult);
 
   if (measResults.measId != m_measId)
     {
-      NS_LOG_WARN ("Ignoring measId " << (uint16_t) measResults.measId);
+      NS_LOG_WARN ("Ignoring measId " << (uint16_t)measResults.measId);
     }
   else
     {
-      std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+      std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
       if (it == m_ues.end ())
         {
-          m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+          m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
         }
 
       it = m_ues.find (rnti);

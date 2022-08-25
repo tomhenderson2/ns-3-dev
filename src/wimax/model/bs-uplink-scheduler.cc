@@ -19,44 +19,45 @@
  */
 
 #include "bs-uplink-scheduler.h"
-#include "bs-net-device.h"
-#include "ns3/simulator.h"
-#include "cid.h"
-#include "burst-profile-manager.h"
-#include "ss-manager.h"
-#include "ns3/log.h"
-#include "ns3/uinteger.h"
-#include "ss-record.h"
-#include "service-flow.h"
-#include "service-flow-record.h"
-#include "bs-link-manager.h"
+
 #include "bandwidth-manager.h"
+#include "bs-link-manager.h"
+#include "bs-net-device.h"
+#include "burst-profile-manager.h"
+#include "cid.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/uinteger.h"
+#include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-manager.h"
+#include "ss-record.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("UplinkScheduler");
 
 NS_OBJECT_ENSURE_REGISTERED (UplinkScheduler);
 
 UplinkScheduler::UplinkScheduler (void)
-  : m_bs (0),
-    m_timeStampIrInterval (Seconds (0)),
-    m_nrIrOppsAllocated (0),
-    m_isIrIntrvlAllocated (false),
-    m_isInvIrIntrvlAllocated (false),
-    m_dcdTimeStamp (Simulator::Now ()),
-    m_ucdTimeStamp (Simulator::Now ())
+    : m_bs (0)
+    , m_timeStampIrInterval (Seconds (0))
+    , m_nrIrOppsAllocated (0)
+    , m_isIrIntrvlAllocated (false)
+    , m_isInvIrIntrvlAllocated (false)
+    , m_dcdTimeStamp (Simulator::Now ())
+    , m_ucdTimeStamp (Simulator::Now ())
 {
 }
 
 UplinkScheduler::UplinkScheduler (Ptr<BaseStationNetDevice> bs)
-  : m_bs (bs),
-    m_timeStampIrInterval (Seconds (0)),
-    m_nrIrOppsAllocated (0),
-    m_isIrIntrvlAllocated (false),
-    m_isInvIrIntrvlAllocated (false),
-    m_dcdTimeStamp (Simulator::Now ()),
-    m_ucdTimeStamp (Simulator::Now ())
+    : m_bs (bs)
+    , m_timeStampIrInterval (Seconds (0))
+    , m_nrIrOppsAllocated (0)
+    , m_isIrIntrvlAllocated (false)
+    , m_isInvIrIntrvlAllocated (false)
+    , m_dcdTimeStamp (Simulator::Now ())
+    , m_ucdTimeStamp (Simulator::Now ())
 {
 }
 
@@ -68,16 +69,12 @@ UplinkScheduler::~UplinkScheduler (void)
 void
 UplinkScheduler::InitOnce ()
 {
-
 }
 
 TypeId
 UplinkScheduler::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UplinkScheduler")
-    .SetParent<Object> ()
-    .SetGroupName("Wimax")
-  ;
+  static TypeId tid = TypeId ("ns3::UplinkScheduler").SetParent<Object> ().SetGroupName ("Wimax");
   return tid;
 }
 
@@ -102,14 +99,12 @@ UplinkScheduler::GetIsIrIntrvlAllocated (void) const
 void
 UplinkScheduler::SetIsIrIntrvlAllocated (bool isIrIntrvlAllocated)
 {
-
   m_isIrIntrvlAllocated = isIrIntrvlAllocated;
 }
 
 bool
 UplinkScheduler::GetIsInvIrIntrvlAllocated (void) const
 {
-
   return m_isInvIrIntrvlAllocated;
 }
 

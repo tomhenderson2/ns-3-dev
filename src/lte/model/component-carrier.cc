@@ -19,75 +19,78 @@
  */
 
 #include "component-carrier.h"
-#include <ns3/uinteger.h>
+
+#include <ns3/abort.h>
 #include <ns3/boolean.h>
 #include <ns3/log.h>
-#include <ns3/abort.h>
+#include <ns3/uinteger.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ComponentCarrier");
 
-NS_OBJECT_ENSURE_REGISTERED ( ComponentCarrier);
+NS_OBJECT_ENSURE_REGISTERED (ComponentCarrier);
 
-TypeId ComponentCarrier::GetTypeId (void)
+TypeId
+ComponentCarrier::GetTypeId (void)
 {
-  static TypeId
-    tid =
-    TypeId ("ns3::ComponentCarrier")
-    .SetParent<Object> ()
-    .AddConstructor<ComponentCarrier> ()
-    .AddAttribute ("UlBandwidth",
-                   "Uplink Transmission Bandwidth Configuration in number of Resource Blocks",
-                   UintegerValue (25),
-                   MakeUintegerAccessor (&ComponentCarrier::SetUlBandwidth,
-                                         &ComponentCarrier::GetUlBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlBandwidth",
-                   "Downlink Transmission Bandwidth Configuration in number of Resource Blocks",
-                   UintegerValue (25),
-                   MakeUintegerAccessor (&ComponentCarrier::SetDlBandwidth,
-                                         &ComponentCarrier::GetDlBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlEarfcn",
-                   "Downlink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
-                   "as per 3GPP 36.101 Section 5.7.3. ",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&ComponentCarrier::SetDlEarfcn,
-                                         &ComponentCarrier::GetDlEarfcn),
-                   MakeUintegerChecker<uint32_t> (0, 262143))
-    .AddAttribute ("UlEarfcn",
-                   "Uplink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
-                   "as per 3GPP 36.101 Section 5.7.3. ",
-                   UintegerValue (18100),
-                   MakeUintegerAccessor (&ComponentCarrier::SetUlEarfcn,
-                                         &ComponentCarrier::GetUlEarfcn),
-                   MakeUintegerChecker<uint32_t> (18000, 262143))
-    .AddAttribute ("CsgId",
-                   "The Closed Subscriber Group (CSG) identity that this eNodeB belongs to",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&ComponentCarrier::SetCsgId,
-                                         &ComponentCarrier::GetCsgId),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("CsgIndication",
-                   "If true, only UEs which are members of the CSG (i.e. same CSG ID) "
-                   "can gain access to the eNodeB, therefore enforcing closed access mode. "
-                   "Otherwise, the eNodeB operates as a non-CSG cell and implements open access mode.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&ComponentCarrier::SetCsgIndication,
-                                        &ComponentCarrier::GetCsgIndication),
-                   MakeBooleanChecker ())
-    .AddAttribute ("PrimaryCarrier",
-                   "If true, this Carrier Component will be the Primary Carrier Component (PCC) "
-                   "Only one PCC per eNodeB is (currently) allowed",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&ComponentCarrier::SetAsPrimary,
-                                        &ComponentCarrier::IsPrimary),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ComponentCarrier")
+            .SetParent<Object> ()
+            .AddConstructor<ComponentCarrier> ()
+            .AddAttribute (
+                "UlBandwidth",
+                "Uplink Transmission Bandwidth Configuration in number of Resource Blocks",
+                UintegerValue (25),
+                MakeUintegerAccessor (&ComponentCarrier::SetUlBandwidth,
+                                      &ComponentCarrier::GetUlBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "DlBandwidth",
+                "Downlink Transmission Bandwidth Configuration in number of Resource Blocks",
+                UintegerValue (25),
+                MakeUintegerAccessor (&ComponentCarrier::SetDlBandwidth,
+                                      &ComponentCarrier::GetDlBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("DlEarfcn",
+                           "Downlink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
+                           "as per 3GPP 36.101 Section 5.7.3. ",
+                           UintegerValue (100),
+                           MakeUintegerAccessor (&ComponentCarrier::SetDlEarfcn,
+                                                 &ComponentCarrier::GetDlEarfcn),
+                           MakeUintegerChecker<uint32_t> (0, 262143))
+            .AddAttribute ("UlEarfcn",
+                           "Uplink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
+                           "as per 3GPP 36.101 Section 5.7.3. ",
+                           UintegerValue (18100),
+                           MakeUintegerAccessor (&ComponentCarrier::SetUlEarfcn,
+                                                 &ComponentCarrier::GetUlEarfcn),
+                           MakeUintegerChecker<uint32_t> (18000, 262143))
+            .AddAttribute (
+                "CsgId", "The Closed Subscriber Group (CSG) identity that this eNodeB belongs to",
+                UintegerValue (0),
+                MakeUintegerAccessor (&ComponentCarrier::SetCsgId, &ComponentCarrier::GetCsgId),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "CsgIndication",
+                "If true, only UEs which are members of the CSG (i.e. same CSG ID) "
+                "can gain access to the eNodeB, therefore enforcing closed access mode. "
+                "Otherwise, the eNodeB operates as a non-CSG cell and implements open access mode.",
+                BooleanValue (false),
+                MakeBooleanAccessor (&ComponentCarrier::SetCsgIndication,
+                                     &ComponentCarrier::GetCsgIndication),
+                MakeBooleanChecker ())
+            .AddAttribute (
+                "PrimaryCarrier",
+                "If true, this Carrier Component will be the Primary Carrier Component (PCC) "
+                "Only one PCC per eNodeB is (currently) allowed",
+                BooleanValue (false),
+                MakeBooleanAccessor (&ComponentCarrier::SetAsPrimary, &ComponentCarrier::IsPrimary),
+                MakeBooleanChecker ());
   return tid;
 }
-ComponentCarrier::ComponentCarrier () : Object ()
+ComponentCarrier::ComponentCarrier ()
+    : Object ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -227,18 +230,17 @@ ComponentCarrier::SetAsPrimary (bool primaryCarrier)
 
 NS_OBJECT_ENSURE_REGISTERED (ComponentCarrierBaseStation);
 
-TypeId ComponentCarrierBaseStation::GetTypeId (void)
+TypeId
+ComponentCarrierBaseStation::GetTypeId (void)
 {
-  static TypeId
-    tid =
-    TypeId ("ns3::ComponentCarrierBaseStation")
-    .SetParent<ComponentCarrier> ()
-    .AddConstructor<ComponentCarrierBaseStation> ()
-  ;
+  static TypeId tid = TypeId ("ns3::ComponentCarrierBaseStation")
+                          .SetParent<ComponentCarrier> ()
+                          .AddConstructor<ComponentCarrierBaseStation> ();
   return tid;
 }
 
-ComponentCarrierBaseStation::ComponentCarrierBaseStation () : ComponentCarrier ()
+ComponentCarrierBaseStation::ComponentCarrierBaseStation ()
+    : ComponentCarrier ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -262,5 +264,3 @@ ComponentCarrierBaseStation::SetCellId (uint16_t cellId)
 }
 
 } // namespace ns3
-
-

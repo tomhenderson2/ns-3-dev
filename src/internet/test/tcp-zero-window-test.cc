@@ -17,13 +17,12 @@
  *
  */
 
-#include "tcp-general-test.h"
-#include "tcp-error-model.h"
-#include "ns3/node.h"
 #include "ns3/log.h"
+#include "ns3/node.h"
+#include "tcp-error-model.h"
+#include "tcp-general-test.h"
 
 using namespace ns3;
-
 
 NS_LOG_COMPONENT_DEFINE ("TcpZeroWindowTestSuite");
 
@@ -40,16 +39,16 @@ public:
    * \brief Constructor.
    * \param desc Test description.
    */
-  TcpZeroWindowTest (const std::string &desc);
+  TcpZeroWindowTest (const std::string& desc);
 
 protected:
-  //virtual void ReceivePacket (Ptr<Socket> socket);
+  // virtual void ReceivePacket (Ptr<Socket> socket);
   virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
 
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  virtual void ProcessedAck (const Ptr<const TcpSocketState> tcb,
-                             const TcpHeader& h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void ProcessedAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h,
+                             SocketWho who);
   void NormalClose (SocketWho who);
   void FinalChecks ();
 
@@ -62,19 +61,19 @@ protected:
   void IncreaseBufSize ();
 
 protected:
-  EventId m_receivePktEvent;  //!< Receive packet event.
-  bool m_zeroWindowProbe;     //!< ZeroWindow probe.
-  bool m_windowUpdated;       //!< Window updated.
-  bool m_senderFinished;      //!< Send finished.
-  bool m_receiverFinished;    //!< Receiver finished.
+  EventId m_receivePktEvent; //!< Receive packet event.
+  bool m_zeroWindowProbe; //!< ZeroWindow probe.
+  bool m_windowUpdated; //!< Window updated.
+  bool m_senderFinished; //!< Send finished.
+  bool m_receiverFinished; //!< Receiver finished.
 };
 
-TcpZeroWindowTest::TcpZeroWindowTest (const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_zeroWindowProbe (false),
-    m_windowUpdated (false),
-    m_senderFinished (false),
-    m_receiverFinished (false)
+TcpZeroWindowTest::TcpZeroWindowTest (const std::string& desc)
+    : TcpGeneralTest (desc)
+    , m_zeroWindowProbe (false)
+    , m_windowUpdated (false)
+    , m_senderFinished (false)
+    , m_receiverFinished (false)
 {
 }
 
@@ -107,14 +106,13 @@ TcpZeroWindowTest::CreateReceiverSocket (Ptr<Node> node)
   Ptr<TcpSocketMsgBase> socket = TcpGeneralTest::CreateReceiverSocket (node);
 
   socket->SetAttribute ("RcvBufSize", UintegerValue (0));
-  Simulator::Schedule (Seconds (10.0),
-                       &TcpZeroWindowTest::IncreaseBufSize, this);
+  Simulator::Schedule (Seconds (10.0), &TcpZeroWindowTest::IncreaseBufSize, this);
 
   return socket;
 }
 
 void
-TcpZeroWindowTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpZeroWindowTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
@@ -122,25 +120,21 @@ TcpZeroWindowTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho 
 
       if (Simulator::Now ().GetSeconds () <= 6.0)
         {
-          NS_TEST_ASSERT_MSG_EQ (p->GetSize (), 0,
-                                 "Data packet sent anyway");
+          NS_TEST_ASSERT_MSG_EQ (p->GetSize (), 0, "Data packet sent anyway");
         }
-      else if (Simulator::Now ().GetSeconds () > 6.0
-               && Simulator::Now ().GetSeconds () <= 7.0)
+      else if (Simulator::Now ().GetSeconds () > 6.0 && Simulator::Now ().GetSeconds () <= 7.0)
         {
           NS_TEST_ASSERT_MSG_EQ (m_zeroWindowProbe, false, "Sent another probe");
 
           if (!m_zeroWindowProbe)
             {
-              NS_TEST_ASSERT_MSG_EQ (p->GetSize (), 1,
-                                     "Data packet sent instead of window probe");
+              NS_TEST_ASSERT_MSG_EQ (p->GetSize (), 1, "Data packet sent instead of window probe");
               NS_TEST_ASSERT_MSG_EQ (h.GetSequenceNumber (), SequenceNumber32 (1),
                                      "Data packet sent instead of window probe");
               m_zeroWindowProbe = true;
             }
         }
-      else if (Simulator::Now ().GetSeconds () > 7.0
-               && Simulator::Now ().GetSeconds () < 10.0)
+      else if (Simulator::Now ().GetSeconds () > 7.0 && Simulator::Now ().GetSeconds () < 10.0)
         {
           NS_FATAL_ERROR ("No packets should be sent before the window update");
         }
@@ -155,23 +149,19 @@ TcpZeroWindowTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho 
                                  "RECEIVER window size is not 0 in the SYN-ACK");
         }
 
-      if (Simulator::Now ().GetSeconds () > 6.0
-          && Simulator::Now ().GetSeconds () <= 7.0)
+      if (Simulator::Now ().GetSeconds () > 6.0 && Simulator::Now ().GetSeconds () <= 7.0)
         {
           NS_TEST_ASSERT_MSG_EQ (h.GetSequenceNumber (), SequenceNumber32 (1),
                                  "Data packet sent instead of window probe");
-          NS_TEST_ASSERT_MSG_EQ (h.GetWindowSize (), 0,
-                                 "No zero window advertised by RECEIVER");
+          NS_TEST_ASSERT_MSG_EQ (h.GetWindowSize (), 0, "No zero window advertised by RECEIVER");
         }
-      else if (Simulator::Now ().GetSeconds () > 7.0
-               && Simulator::Now ().GetSeconds () < 10.0)
+      else if (Simulator::Now ().GetSeconds () > 7.0 && Simulator::Now ().GetSeconds () < 10.0)
         {
           NS_FATAL_ERROR ("No packets should be sent before the window update");
         }
       else if (Simulator::Now ().GetSeconds () >= 10.0)
         {
-          NS_TEST_ASSERT_MSG_EQ (h.GetWindowSize (), 2500,
-                                 "Receiver window not updated");
+          NS_TEST_ASSERT_MSG_EQ (h.GetWindowSize (), 2500, "Receiver window not updated");
         }
     }
 
@@ -182,7 +172,7 @@ TcpZeroWindowTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho 
 }
 
 void
-TcpZeroWindowTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpZeroWindowTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
@@ -196,8 +186,7 @@ TcpZeroWindowTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho 
 
       if (Simulator::Now ().GetSeconds () >= 10.0)
         {
-          NS_TEST_ASSERT_MSG_EQ (h.GetWindowSize (), 2500,
-                                 "Receiver window not updated");
+          NS_TEST_ASSERT_MSG_EQ (h.GetWindowSize (), 2500, "Receiver window not updated");
           m_windowUpdated = true;
         }
     }
@@ -223,19 +212,15 @@ TcpZeroWindowTest::NormalClose (SocketWho who)
 void
 TcpZeroWindowTest::FinalChecks ()
 {
-  NS_TEST_ASSERT_MSG_EQ (m_zeroWindowProbe, true,
-                         "Zero window probe not sent");
-  NS_TEST_ASSERT_MSG_EQ (m_windowUpdated, true,
-                         "Window has not updated during the connection");
-  NS_TEST_ASSERT_MSG_EQ (m_senderFinished, true,
-                         "Connection not closed successfully (SENDER)");
-  NS_TEST_ASSERT_MSG_EQ (m_receiverFinished, true,
-                         "Connection not closed successfully (RECEIVER)");
+  NS_TEST_ASSERT_MSG_EQ (m_zeroWindowProbe, true, "Zero window probe not sent");
+  NS_TEST_ASSERT_MSG_EQ (m_windowUpdated, true, "Window has not updated during the connection");
+  NS_TEST_ASSERT_MSG_EQ (m_senderFinished, true, "Connection not closed successfully (SENDER)");
+  NS_TEST_ASSERT_MSG_EQ (m_receiverFinished, true, "Connection not closed successfully (RECEIVER)");
 }
 
 void
-TcpZeroWindowTest::ProcessedAck (const Ptr<const TcpSocketState> tcb,
-                                 const TcpHeader& h, SocketWho who)
+TcpZeroWindowTest::ProcessedAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h,
+                                 SocketWho who)
 {
   if (who == SENDER)
     {
@@ -248,10 +233,8 @@ TcpZeroWindowTest::ProcessedAck (const Ptr<const TcpSocketState> tcb,
     }
   else if (who == RECEIVER)
     {
-
     }
 }
-
 
 /**
  * \ingroup internet-test
@@ -262,12 +245,11 @@ TcpZeroWindowTest::ProcessedAck (const Ptr<const TcpSocketState> tcb,
 class TcpZeroWindowTestSuite : public TestSuite
 {
 public:
-  TcpZeroWindowTestSuite () : TestSuite ("tcp-zero-window-test", UNIT)
+  TcpZeroWindowTestSuite ()
+      : TestSuite ("tcp-zero-window-test", UNIT)
   {
-    AddTestCase (new TcpZeroWindowTest ("zero window test"),
-                 TestCase::QUICK);
+    AddTestCase (new TcpZeroWindowTest ("zero window test"), TestCase::QUICK);
   }
 };
 
 static TcpZeroWindowTestSuite g_tcpZeroWindowTestSuite; //!< Static variable for test initialization
-

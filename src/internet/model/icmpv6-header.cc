@@ -20,40 +20,40 @@
  *         David Gross <gdavid.devel@gmail.com>
  */
 
-#include "ns3/assert.h"
-#include "ns3/address-utils.h"
-#include "ns3/log.h"
-
 #include "icmpv6-header.h"
+
+#include "ns3/address-utils.h"
+#include "ns3/assert.h"
+#include "ns3/log.h"
 
 namespace ns3
 {
-
 NS_LOG_COMPONENT_DEFINE ("Icmpv6Header");
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6Header);
 
-TypeId Icmpv6Header::GetTypeId ()
+TypeId
+Icmpv6Header::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6Header")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6Header> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6Header> ();
   return tid;
 }
 
-TypeId Icmpv6Header::GetInstanceTypeId () const
+TypeId
+Icmpv6Header::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
 
 Icmpv6Header::Icmpv6Header ()
-  : m_calcChecksum (true),
-    m_checksum (0),
-    m_type (0),
-    m_code (0)
+    : m_calcChecksum (true)
+    , m_checksum (0)
+    , m_type (0)
+    , m_code (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -63,55 +63,65 @@ Icmpv6Header::~Icmpv6Header ()
   NS_LOG_FUNCTION (this);
 }
 
-uint8_t Icmpv6Header::GetType () const
+uint8_t
+Icmpv6Header::GetType () const
 {
   NS_LOG_FUNCTION (this);
   return m_type;
 }
 
-void Icmpv6Header::SetType (uint8_t type)
+void
+Icmpv6Header::SetType (uint8_t type)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (type));
   m_type = type;
 }
 
-uint8_t Icmpv6Header::GetCode () const
+uint8_t
+Icmpv6Header::GetCode () const
 {
   NS_LOG_FUNCTION (this);
   return m_code;
 }
 
-void Icmpv6Header::SetCode (uint8_t code)
+void
+Icmpv6Header::SetCode (uint8_t code)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (code));
   m_code = code;
 }
 
-uint16_t Icmpv6Header::GetChecksum () const
+uint16_t
+Icmpv6Header::GetChecksum () const
 {
   NS_LOG_FUNCTION (this);
   return m_checksum;
 }
 
-void Icmpv6Header::SetChecksum (uint16_t checksum)
+void
+Icmpv6Header::SetChecksum (uint16_t checksum)
 {
   NS_LOG_FUNCTION (this << checksum);
   m_checksum = checksum;
 }
 
-void Icmpv6Header::Print (std::ostream& os) const
+void
+Icmpv6Header::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)m_type << " code = " << (uint32_t)m_code << " checksum = " << (uint32_t)m_checksum << ")";
+  os << "( type = " << (uint32_t)m_type << " code = " << (uint32_t)m_code
+     << " checksum = " << (uint32_t)m_checksum << ")";
 }
 
-uint32_t Icmpv6Header::GetSerializedSize () const
+uint32_t
+Icmpv6Header::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 4;
 }
 
-uint32_t Icmpv6Header::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6Header::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -125,7 +135,8 @@ uint32_t Icmpv6Header::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-void Icmpv6Header::Serialize (Buffer::Iterator start) const
+void
+Icmpv6Header::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -147,7 +158,9 @@ void Icmpv6Header::Serialize (Buffer::Iterator start) const
     }
 }
 
-void Icmpv6Header::CalculatePseudoHeaderChecksum (Ipv6Address src, Ipv6Address dst, uint16_t length, uint8_t protocol)
+void
+Icmpv6Header::CalculatePseudoHeaderChecksum (Ipv6Address src, Ipv6Address dst, uint16_t length,
+                                             uint8_t protocol)
 {
   NS_LOG_FUNCTION (this << src << dst << length << static_cast<uint32_t> (protocol));
 
@@ -184,17 +197,18 @@ Icmpv6NS::Icmpv6NS ()
   m_checksum = 0;
 }
 
-TypeId Icmpv6NS::GetTypeId ()
+TypeId
+Icmpv6NS::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6NS")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6NS> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6NS> ();
   return tid;
 }
 
-TypeId Icmpv6NS::GetInstanceTypeId () const
+TypeId
+Icmpv6NS::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
@@ -220,43 +234,51 @@ Icmpv6NS::~Icmpv6NS ()
   NS_LOG_FUNCTION (this);
 }
 
-uint32_t Icmpv6NS::GetReserved () const
+uint32_t
+Icmpv6NS::GetReserved () const
 {
   NS_LOG_FUNCTION (this);
   return m_reserved;
 }
 
-void Icmpv6NS::SetReserved (uint32_t reserved)
+void
+Icmpv6NS::SetReserved (uint32_t reserved)
 {
   NS_LOG_FUNCTION (this << reserved);
   m_reserved = reserved;
 }
 
-Ipv6Address Icmpv6NS::GetIpv6Target () const
+Ipv6Address
+Icmpv6NS::GetIpv6Target () const
 {
   NS_LOG_FUNCTION (this);
   return m_target;
 }
 
-void Icmpv6NS::SetIpv6Target (Ipv6Address target)
+void
+Icmpv6NS::SetIpv6Target (Ipv6Address target)
 {
   NS_LOG_FUNCTION (this << target);
   m_target = target;
 }
 
-void Icmpv6NS::Print (std::ostream& os) const
+void
+Icmpv6NS::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (NS) code = " << (uint32_t)GetCode () << " target = " << m_target << " checksum = " << (uint32_t)GetChecksum ()  << ")";
+  os << "( type = " << (uint32_t)GetType () << " (NS) code = " << (uint32_t)GetCode ()
+     << " target = " << m_target << " checksum = " << (uint32_t)GetChecksum () << ")";
 }
 
-uint32_t Icmpv6NS::GetSerializedSize () const
+uint32_t
+Icmpv6NS::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 24;
 }
 
-void Icmpv6NS::Serialize (Buffer::Iterator start) const
+void
+Icmpv6NS::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t buff_target[16];
@@ -280,7 +302,8 @@ void Icmpv6NS::Serialize (Buffer::Iterator start) const
     }
 }
 
-uint32_t Icmpv6NS::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6NS::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t buf[16];
@@ -298,17 +321,18 @@ uint32_t Icmpv6NS::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6NA);
 
-TypeId Icmpv6NA::GetTypeId ()
+TypeId
+Icmpv6NA::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6NA")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6NA> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6NA> ();
   return tid;
 }
 
-TypeId Icmpv6NA::GetInstanceTypeId () const
+TypeId
+Icmpv6NA::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
@@ -331,79 +355,93 @@ Icmpv6NA::~Icmpv6NA ()
   NS_LOG_FUNCTION (this);
 }
 
-uint32_t Icmpv6NA::GetReserved () const
+uint32_t
+Icmpv6NA::GetReserved () const
 {
   NS_LOG_FUNCTION (this);
   return m_reserved;
 }
 
-void Icmpv6NA::SetReserved (uint32_t reserved)
+void
+Icmpv6NA::SetReserved (uint32_t reserved)
 {
   NS_LOG_FUNCTION (this << reserved);
   m_reserved = reserved;
 }
 
-Ipv6Address Icmpv6NA::GetIpv6Target () const
+Ipv6Address
+Icmpv6NA::GetIpv6Target () const
 {
   NS_LOG_FUNCTION (this);
   return m_target;
 }
 
-bool Icmpv6NA::GetFlagR () const
+bool
+Icmpv6NA::GetFlagR () const
 {
   NS_LOG_FUNCTION (this);
   return m_flagR;
 }
 
-void Icmpv6NA::SetFlagR (bool r)
+void
+Icmpv6NA::SetFlagR (bool r)
 {
   NS_LOG_FUNCTION (this << r);
   m_flagR = r;
 }
 
-bool Icmpv6NA::GetFlagS () const
+bool
+Icmpv6NA::GetFlagS () const
 {
   NS_LOG_FUNCTION (this);
   return m_flagS;
 }
 
-void Icmpv6NA::SetFlagS (bool s)
+void
+Icmpv6NA::SetFlagS (bool s)
 {
   NS_LOG_FUNCTION (this << s);
   m_flagS = s;
 }
 
-bool Icmpv6NA::GetFlagO () const
+bool
+Icmpv6NA::GetFlagO () const
 {
   NS_LOG_FUNCTION (this);
   return m_flagO;
 }
 
-void Icmpv6NA::SetFlagO (bool o)
+void
+Icmpv6NA::SetFlagO (bool o)
 {
   NS_LOG_FUNCTION (this << o);
   m_flagO = o;
 }
 
-void Icmpv6NA::SetIpv6Target (Ipv6Address target)
+void
+Icmpv6NA::SetIpv6Target (Ipv6Address target)
 {
   NS_LOG_FUNCTION (this << target);
   m_target = target;
 }
 
-void Icmpv6NA::Print (std::ostream& os) const
+void
+Icmpv6NA::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (NA) code = " << (uint32_t)GetCode () << " checksum = " << (uint32_t)GetChecksum () << ")";
+  os << "( type = " << (uint32_t)GetType () << " (NA) code = " << (uint32_t)GetCode ()
+     << " checksum = " << (uint32_t)GetChecksum () << ")";
 }
 
-uint32_t Icmpv6NA::GetSerializedSize () const
+uint32_t
+Icmpv6NA::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 24;
 }
 
-void Icmpv6NA::Serialize (Buffer::Iterator start) const
+void
+Icmpv6NA::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t buff_target[16];
@@ -417,17 +455,17 @@ void Icmpv6NA::Serialize (Buffer::Iterator start) const
 
   if (m_flagR)
     {
-      reserved |= (uint32_t)(1 << 31);
+      reserved |= (uint32_t) (1 << 31);
     }
 
   if (m_flagS)
     {
-      reserved |= (uint32_t)(1<< 30);
+      reserved |= (uint32_t) (1 << 30);
     }
 
   if (m_flagO)
     {
-      reserved |= (uint32_t)(1<< 29);
+      reserved |= (uint32_t) (1 << 29);
     }
 
   i.WriteHtonU32 (reserved);
@@ -444,7 +482,8 @@ void Icmpv6NA::Serialize (Buffer::Iterator start) const
     }
 }
 
-uint32_t Icmpv6NA::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6NA::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t buf[16];
@@ -482,17 +521,18 @@ uint32_t Icmpv6NA::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6RA);
 
-TypeId Icmpv6RA::GetTypeId ()
+TypeId
+Icmpv6RA::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6RA")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6RA> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6RA> ();
   return tid;
 }
 
-TypeId Icmpv6RA::GetInstanceTypeId () const
+TypeId
+Icmpv6RA::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
@@ -517,114 +557,134 @@ Icmpv6RA::~Icmpv6RA ()
   NS_LOG_FUNCTION (this);
 }
 
-void Icmpv6RA::SetCurHopLimit (uint8_t m)
+void
+Icmpv6RA::SetCurHopLimit (uint8_t m)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (m));
   m_curHopLimit = m;
 }
 
-uint8_t Icmpv6RA::GetCurHopLimit () const
+uint8_t
+Icmpv6RA::GetCurHopLimit () const
 {
   NS_LOG_FUNCTION (this);
   return m_curHopLimit;
 }
 
-uint16_t Icmpv6RA::GetLifeTime () const
+uint16_t
+Icmpv6RA::GetLifeTime () const
 {
   NS_LOG_FUNCTION (this);
   return m_LifeTime;
 }
 
-uint32_t Icmpv6RA::GetReachableTime () const
+uint32_t
+Icmpv6RA::GetReachableTime () const
 {
   NS_LOG_FUNCTION (this);
   return m_ReachableTime;
 }
 
-uint32_t Icmpv6RA::GetRetransmissionTime () const
+uint32_t
+Icmpv6RA::GetRetransmissionTime () const
 {
   NS_LOG_FUNCTION (this);
   return m_RetransmissionTimer;
 }
 
-void Icmpv6RA::SetLifeTime (uint16_t l)
+void
+Icmpv6RA::SetLifeTime (uint16_t l)
 {
   NS_LOG_FUNCTION (this << l);
   m_LifeTime = l;
 }
 
-void Icmpv6RA::SetReachableTime (uint32_t r)
+void
+Icmpv6RA::SetReachableTime (uint32_t r)
 {
   NS_LOG_FUNCTION (this << r);
   m_ReachableTime = r;
 }
 
-void Icmpv6RA::SetRetransmissionTime (uint32_t r)
+void
+Icmpv6RA::SetRetransmissionTime (uint32_t r)
 {
   NS_LOG_FUNCTION (this << r);
   m_RetransmissionTimer = r;
 }
 
-bool Icmpv6RA::GetFlagM () const
+bool
+Icmpv6RA::GetFlagM () const
 {
   NS_LOG_FUNCTION (this);
   return m_flagM;
 }
 
-void Icmpv6RA::SetFlagM (bool m)
+void
+Icmpv6RA::SetFlagM (bool m)
 {
   NS_LOG_FUNCTION (this << m);
   m_flagM = m;
 }
 
-bool Icmpv6RA::GetFlagO () const
+bool
+Icmpv6RA::GetFlagO () const
 {
   NS_LOG_FUNCTION (this);
   return m_flagO;
 }
 
-void Icmpv6RA::SetFlagO (bool o)
+void
+Icmpv6RA::SetFlagO (bool o)
 {
   NS_LOG_FUNCTION (this << o);
   m_flagO = o;
 }
 
-bool Icmpv6RA::GetFlagH () const
+bool
+Icmpv6RA::GetFlagH () const
 {
   NS_LOG_FUNCTION (this);
   return m_flagH;
 }
 
-void Icmpv6RA::SetFlagH (bool h)
+void
+Icmpv6RA::SetFlagH (bool h)
 {
   NS_LOG_FUNCTION (this << h);
   m_flagH = h;
 }
 
-uint8_t Icmpv6RA::GetFlags () const
+uint8_t
+Icmpv6RA::GetFlags () const
 {
   NS_LOG_FUNCTION (this);
   return 0;
 }
 
-void Icmpv6RA::SetFlags (uint8_t f)
+void
+Icmpv6RA::SetFlags (uint8_t f)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (f));
 }
 
-void Icmpv6RA::Print (std::ostream& os) const
+void
+Icmpv6RA::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (RA) code = " << (uint32_t)GetCode () << " checksum = " << (uint32_t)GetChecksum () << ")";
+  os << "( type = " << (uint32_t)GetType () << " (RA) code = " << (uint32_t)GetCode ()
+     << " checksum = " << (uint32_t)GetChecksum () << ")";
 }
 
-uint32_t Icmpv6RA::GetSerializedSize () const
+uint32_t
+Icmpv6RA::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 16;
 }
 
-void Icmpv6RA::Serialize (Buffer::Iterator start) const
+void
+Icmpv6RA::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint16_t checksum = 0;
@@ -638,17 +698,17 @@ void Icmpv6RA::Serialize (Buffer::Iterator start) const
 
   if (m_flagM)
     {
-      flags |= (uint8_t)(1<< 7);
+      flags |= (uint8_t) (1 << 7);
     }
 
   if (m_flagO)
     {
-      flags |= (uint8_t)(1<< 6);
+      flags |= (uint8_t) (1 << 6);
     }
 
   if (m_flagH)
     {
-      flags |= (uint8_t)(1<< 5);
+      flags |= (uint8_t) (1 << 5);
     }
   i.WriteU8 (flags);
   i.WriteHtonU16 (GetLifeTime ());
@@ -663,7 +723,8 @@ void Icmpv6RA::Serialize (Buffer::Iterator start) const
   i.WriteU16 (checksum);
 }
 
-uint32_t Icmpv6RA::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6RA::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -700,17 +761,18 @@ uint32_t Icmpv6RA::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6RS);
 
-TypeId Icmpv6RS::GetTypeId ()
+TypeId
+Icmpv6RS::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6RS")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6RS> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6RS> ();
   return tid;
 }
 
-TypeId Icmpv6RS::GetInstanceTypeId () const
+TypeId
+Icmpv6RS::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
@@ -729,31 +791,37 @@ Icmpv6RS::~Icmpv6RS ()
   NS_LOG_FUNCTION (this);
 }
 
-uint32_t Icmpv6RS::GetReserved () const
+uint32_t
+Icmpv6RS::GetReserved () const
 {
   NS_LOG_FUNCTION (this);
   return m_reserved;
 }
 
-void Icmpv6RS::SetReserved (uint32_t reserved)
+void
+Icmpv6RS::SetReserved (uint32_t reserved)
 {
   NS_LOG_FUNCTION (this << reserved);
   m_reserved = reserved;
 }
 
-void Icmpv6RS::Print (std::ostream& os) const
+void
+Icmpv6RS::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (RS) code = " << (uint32_t)GetCode () << " checksum = " << (uint32_t)GetChecksum ()  << ")";
+  os << "( type = " << (uint32_t)GetType () << " (RS) code = " << (uint32_t)GetCode ()
+     << " checksum = " << (uint32_t)GetChecksum () << ")";
 }
 
-uint32_t Icmpv6RS::GetSerializedSize () const
+uint32_t
+Icmpv6RS::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 8;
 }
 
-void Icmpv6RS::Serialize (Buffer::Iterator start) const
+void
+Icmpv6RS::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
 
@@ -776,7 +844,8 @@ void Icmpv6RS::Serialize (Buffer::Iterator start) const
     }
 }
 
-uint32_t Icmpv6RS::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6RS::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -791,26 +860,27 @@ uint32_t Icmpv6RS::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6Redirection);
 
-TypeId Icmpv6Redirection::GetTypeId ()
+TypeId
+Icmpv6Redirection::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6Redirection")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6Redirection> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6Redirection> ();
   return tid;
 }
 
-TypeId Icmpv6Redirection::GetInstanceTypeId () const
+TypeId
+Icmpv6Redirection::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
 
 Icmpv6Redirection::Icmpv6Redirection ()
-  : m_target (Ipv6Address ("")),
-    m_destination (Ipv6Address ("")),
-    m_reserved (0)
+    : m_target (Ipv6Address (""))
+    , m_destination (Ipv6Address (""))
+    , m_reserved (0)
 {
   NS_LOG_FUNCTION (this);
   SetType (ICMPV6_ND_REDIRECTION);
@@ -823,55 +893,66 @@ Icmpv6Redirection::~Icmpv6Redirection ()
   NS_LOG_FUNCTION (this);
 }
 
-void Icmpv6Redirection::SetReserved (uint32_t reserved)
+void
+Icmpv6Redirection::SetReserved (uint32_t reserved)
 {
   NS_LOG_FUNCTION (this << reserved);
   m_reserved = reserved;
 }
 
-uint32_t Icmpv6Redirection::GetReserved () const
+uint32_t
+Icmpv6Redirection::GetReserved () const
 {
   NS_LOG_FUNCTION (this);
   return m_reserved;
 }
 
-Ipv6Address Icmpv6Redirection::GetTarget () const
+Ipv6Address
+Icmpv6Redirection::GetTarget () const
 {
   NS_LOG_FUNCTION (this);
   return m_target;
 }
 
-void Icmpv6Redirection::SetTarget (Ipv6Address target)
+void
+Icmpv6Redirection::SetTarget (Ipv6Address target)
 {
   NS_LOG_FUNCTION (this << target);
   m_target = target;
 }
 
-Ipv6Address Icmpv6Redirection::GetDestination () const
+Ipv6Address
+Icmpv6Redirection::GetDestination () const
 {
   NS_LOG_FUNCTION (this);
   return m_destination;
 }
 
-void Icmpv6Redirection::SetDestination (Ipv6Address destination)
+void
+Icmpv6Redirection::SetDestination (Ipv6Address destination)
 {
   NS_LOG_FUNCTION (this << destination);
   m_destination = destination;
 }
 
-void Icmpv6Redirection::Print (std::ostream& os) const
+void
+Icmpv6Redirection::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (Redirection) code = " << (uint32_t)GetCode () << " checksum = " << (uint32_t)GetChecksum ()  << " target = " << m_target << " destination = " << m_destination << ")";
+  os << "( type = " << (uint32_t)GetType () << " (Redirection) code = " << (uint32_t)GetCode ()
+     << " checksum = " << (uint32_t)GetChecksum () << " target = " << m_target
+     << " destination = " << m_destination << ")";
 }
 
-uint32_t Icmpv6Redirection::GetSerializedSize () const
+uint32_t
+Icmpv6Redirection::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 40;
 }
 
-void Icmpv6Redirection::Serialize (Buffer::Iterator start) const
+void
+Icmpv6Redirection::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t buff[16];
@@ -900,7 +981,8 @@ void Icmpv6Redirection::Serialize (Buffer::Iterator start) const
     }
 }
 
-uint32_t Icmpv6Redirection::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6Redirection::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t buff[16];
@@ -922,17 +1004,18 @@ uint32_t Icmpv6Redirection::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6Echo);
 
-TypeId Icmpv6Echo::GetTypeId ()
+TypeId
+Icmpv6Echo::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6Echo")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6Echo> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6Echo> ();
   return tid;
 }
 
-TypeId Icmpv6Echo::GetInstanceTypeId () const
+TypeId
+Icmpv6Echo::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
@@ -963,46 +1046,52 @@ Icmpv6Echo::~Icmpv6Echo ()
   NS_LOG_FUNCTION (this);
 }
 
-uint16_t Icmpv6Echo::GetId () const
+uint16_t
+Icmpv6Echo::GetId () const
 {
   NS_LOG_FUNCTION (this);
   return m_id;
 }
 
-void Icmpv6Echo::SetId (uint16_t id)
+void
+Icmpv6Echo::SetId (uint16_t id)
 {
   NS_LOG_FUNCTION (this << id);
   m_id = id;
 }
 
-uint16_t Icmpv6Echo::GetSeq () const
+uint16_t
+Icmpv6Echo::GetSeq () const
 {
   NS_LOG_FUNCTION (this);
   return m_seq;
 }
 
-void Icmpv6Echo::SetSeq (uint16_t seq)
+void
+Icmpv6Echo::SetSeq (uint16_t seq)
 {
   NS_LOG_FUNCTION (this << seq);
   m_seq = seq;
 }
 
-void Icmpv6Echo::Print (std::ostream& os) const
+void
+Icmpv6Echo::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (GetType () == 128 ? "128 (Request)" : "129 (Reply)") <<
-  " Id = " << (uint32_t)GetId () <<
-  " SeqNo = " << (uint32_t)GetSeq () <<
-  " checksum = "  << (uint32_t)GetChecksum () << ")";
+  os << "( type = " << (GetType () == 128 ? "128 (Request)" : "129 (Reply)")
+     << " Id = " << (uint32_t)GetId () << " SeqNo = " << (uint32_t)GetSeq ()
+     << " checksum = " << (uint32_t)GetChecksum () << ")";
 }
 
-uint32_t Icmpv6Echo::GetSerializedSize () const
+uint32_t
+Icmpv6Echo::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 8;
 }
 
-void Icmpv6Echo::Serialize (Buffer::Iterator start) const
+void
+Icmpv6Echo::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint16_t checksum = 0;
@@ -1025,7 +1114,8 @@ void Icmpv6Echo::Serialize (Buffer::Iterator start) const
     }
 }
 
-uint32_t Icmpv6Echo::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6Echo::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1041,24 +1131,25 @@ uint32_t Icmpv6Echo::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6DestinationUnreachable);
 
-TypeId Icmpv6DestinationUnreachable::GetTypeId ()
+TypeId
+Icmpv6DestinationUnreachable::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6DestinationUnreachable")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6DestinationUnreachable> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6DestinationUnreachable> ();
   return tid;
 }
 
-TypeId Icmpv6DestinationUnreachable::GetInstanceTypeId () const
+TypeId
+Icmpv6DestinationUnreachable::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
 
 Icmpv6DestinationUnreachable::Icmpv6DestinationUnreachable ()
-  : m_packet (0)
+    : m_packet (0)
 {
   NS_LOG_FUNCTION (this);
   SetType (ICMPV6_ERROR_DESTINATION_UNREACHABLE);
@@ -1069,20 +1160,25 @@ Icmpv6DestinationUnreachable::~Icmpv6DestinationUnreachable ()
   NS_LOG_FUNCTION (this);
 }
 
-void Icmpv6DestinationUnreachable::SetPacket (Ptr<Packet> p)
+void
+Icmpv6DestinationUnreachable::SetPacket (Ptr<Packet> p)
 {
   NS_LOG_FUNCTION (this << *p);
   NS_ASSERT (p->GetSize () <= 1280);
   m_packet = p->Copy ();
 }
 
-void Icmpv6DestinationUnreachable::Print (std::ostream& os) const
+void
+Icmpv6DestinationUnreachable::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (Destination Unreachable) code = " << (uint32_t)GetCode () << " checksum = " << (uint32_t)GetChecksum ()  << ")";
+  os << "( type = " << (uint32_t)GetType ()
+     << " (Destination Unreachable) code = " << (uint32_t)GetCode ()
+     << " checksum = " << (uint32_t)GetChecksum () << ")";
 }
 
-uint32_t Icmpv6DestinationUnreachable::GetSerializedSize () const
+uint32_t
+Icmpv6DestinationUnreachable::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   // The real size of the header is 8 + m_packet->GetSize ()
@@ -1090,7 +1186,8 @@ uint32_t Icmpv6DestinationUnreachable::GetSerializedSize () const
   return 8;
 }
 
-void Icmpv6DestinationUnreachable::Serialize (Buffer::Iterator start) const
+void
+Icmpv6DestinationUnreachable::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint16_t checksum = 0;
@@ -1106,7 +1203,7 @@ void Icmpv6DestinationUnreachable::Serialize (Buffer::Iterator start) const
   iter.WriteU32 (0);
 
   uint32_t size = m_packet->GetSize ();
-  uint8_t *buf = new uint8_t[size];
+  uint8_t* buf = new uint8_t[size];
   m_packet->CopyData (buf, size);
   iter.Write (buf, size);
   delete[] buf;
@@ -1120,7 +1217,8 @@ void Icmpv6DestinationUnreachable::Serialize (Buffer::Iterator start) const
   i.WriteU32 (0);
 }
 
-uint32_t Icmpv6DestinationUnreachable::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6DestinationUnreachable::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1135,25 +1233,26 @@ uint32_t Icmpv6DestinationUnreachable::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6TooBig);
 
-TypeId Icmpv6TooBig::GetTypeId ()
+TypeId
+Icmpv6TooBig::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6TooBig")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6TooBig> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6TooBig> ();
   return tid;
 }
 
-TypeId Icmpv6TooBig::GetInstanceTypeId () const
+TypeId
+Icmpv6TooBig::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
 
 Icmpv6TooBig::Icmpv6TooBig ()
-  : m_packet (0),
-    m_mtu (0)
+    : m_packet (0)
+    , m_mtu (0)
 {
   NS_LOG_FUNCTION (this);
   SetType (ICMPV6_ERROR_PACKET_TOO_BIG);
@@ -1164,32 +1263,38 @@ Icmpv6TooBig::~Icmpv6TooBig ()
   NS_LOG_FUNCTION (this);
 }
 
-void Icmpv6TooBig::SetPacket (Ptr<Packet> p)
+void
+Icmpv6TooBig::SetPacket (Ptr<Packet> p)
 {
   NS_LOG_FUNCTION (this << *p);
   NS_ASSERT (p->GetSize () <= 1280);
   m_packet = p->Copy ();
 }
 
-uint32_t Icmpv6TooBig::GetMtu () const
+uint32_t
+Icmpv6TooBig::GetMtu () const
 {
   NS_LOG_FUNCTION (this);
   return m_mtu;
 }
 
-void Icmpv6TooBig::SetMtu (uint32_t mtu)
+void
+Icmpv6TooBig::SetMtu (uint32_t mtu)
 {
   NS_LOG_FUNCTION (this << mtu);
   m_mtu = mtu;
 }
 
-void Icmpv6TooBig::Print (std::ostream& os)  const
+void
+Icmpv6TooBig::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (Too Big) code = " << (uint32_t)GetCode () << " checksum = " << (uint32_t)GetChecksum () << " mtu = " << (uint32_t)GetMtu () << ")";
+  os << "( type = " << (uint32_t)GetType () << " (Too Big) code = " << (uint32_t)GetCode ()
+     << " checksum = " << (uint32_t)GetChecksum () << " mtu = " << (uint32_t)GetMtu () << ")";
 }
 
-uint32_t Icmpv6TooBig::GetSerializedSize () const
+uint32_t
+Icmpv6TooBig::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   // The real size of the header is 8 + m_packet->GetSize ()
@@ -1197,7 +1302,8 @@ uint32_t Icmpv6TooBig::GetSerializedSize () const
   return 8;
 }
 
-void Icmpv6TooBig::Serialize (Buffer::Iterator start) const
+void
+Icmpv6TooBig::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint16_t checksum = 0;
@@ -1213,7 +1319,7 @@ void Icmpv6TooBig::Serialize (Buffer::Iterator start) const
   iter.WriteHtonU32 (GetMtu ());
 
   uint32_t size = m_packet->GetSize ();
-  uint8_t *buf = new uint8_t[size];
+  uint8_t* buf = new uint8_t[size];
   m_packet->CopyData (buf, size);
   iter.Write (buf, size);
   delete[] buf;
@@ -1227,7 +1333,8 @@ void Icmpv6TooBig::Serialize (Buffer::Iterator start) const
   i.WriteHtonU32 (GetMtu ());
 }
 
-uint32_t Icmpv6TooBig::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6TooBig::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1242,24 +1349,25 @@ uint32_t Icmpv6TooBig::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6TimeExceeded);
 
-TypeId Icmpv6TimeExceeded::GetTypeId ()
+TypeId
+Icmpv6TimeExceeded::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6TimeExceeded")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6TimeExceeded> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6TimeExceeded> ();
   return tid;
 }
 
-TypeId Icmpv6TimeExceeded::GetInstanceTypeId () const
+TypeId
+Icmpv6TimeExceeded::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
 
 Icmpv6TimeExceeded::Icmpv6TimeExceeded ()
-  : m_packet (0)
+    : m_packet (0)
 {
   NS_LOG_FUNCTION (this);
   SetType (ICMPV6_ERROR_TIME_EXCEEDED);
@@ -1270,21 +1378,25 @@ Icmpv6TimeExceeded::~Icmpv6TimeExceeded ()
   NS_LOG_FUNCTION (this);
 }
 
-
-void Icmpv6TimeExceeded::SetPacket (Ptr<Packet> p)
+void
+Icmpv6TimeExceeded::SetPacket (Ptr<Packet> p)
 {
   NS_LOG_FUNCTION (this << *p);
   NS_ASSERT (p->GetSize () <= 1280);
   m_packet = p->Copy ();
 }
 
-void Icmpv6TimeExceeded::Print (std::ostream& os) const
+void
+Icmpv6TimeExceeded::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (Destination Unreachable) code = " << (uint32_t)GetCode () << " checksum = " << (uint32_t)GetChecksum ()  << ")";
+  os << "( type = " << (uint32_t)GetType ()
+     << " (Destination Unreachable) code = " << (uint32_t)GetCode ()
+     << " checksum = " << (uint32_t)GetChecksum () << ")";
 }
 
-uint32_t Icmpv6TimeExceeded::GetSerializedSize () const
+uint32_t
+Icmpv6TimeExceeded::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   // The real size of the header is 8 + m_packet->GetSize ()
@@ -1292,7 +1404,8 @@ uint32_t Icmpv6TimeExceeded::GetSerializedSize () const
   return 8;
 }
 
-void Icmpv6TimeExceeded::Serialize (Buffer::Iterator start) const
+void
+Icmpv6TimeExceeded::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint16_t checksum = 0;
@@ -1308,7 +1421,7 @@ void Icmpv6TimeExceeded::Serialize (Buffer::Iterator start) const
   iter.WriteU32 (0);
 
   uint32_t size = m_packet->GetSize ();
-  uint8_t *buf = new uint8_t[size];
+  uint8_t* buf = new uint8_t[size];
   m_packet->CopyData (buf, size);
   iter.Write (buf, size);
   delete[] buf;
@@ -1322,7 +1435,8 @@ void Icmpv6TimeExceeded::Serialize (Buffer::Iterator start) const
   i.WriteU32 (0);
 }
 
-uint32_t Icmpv6TimeExceeded::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6TimeExceeded::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1337,25 +1451,26 @@ uint32_t Icmpv6TimeExceeded::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6ParameterError);
 
-TypeId Icmpv6ParameterError::GetTypeId ()
+TypeId
+Icmpv6ParameterError::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6ParameterError")
-    .SetParent<Icmpv6Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6ParameterError> ()
-  ;
+                          .SetParent<Icmpv6Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6ParameterError> ();
   return tid;
 }
 
-TypeId Icmpv6ParameterError::GetInstanceTypeId () const
+TypeId
+Icmpv6ParameterError::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
 
 Icmpv6ParameterError::Icmpv6ParameterError ()
-  : m_packet (0),
-    m_ptr (0)
+    : m_packet (0)
+    , m_ptr (0)
 {
   NS_LOG_FUNCTION (this);
   SetType (ICMPV6_ERROR_PARAMETER_ERROR);
@@ -1366,32 +1481,39 @@ Icmpv6ParameterError::~Icmpv6ParameterError ()
   NS_LOG_FUNCTION (this);
 }
 
-void Icmpv6ParameterError::SetPacket (Ptr<Packet> p)
+void
+Icmpv6ParameterError::SetPacket (Ptr<Packet> p)
 {
   NS_LOG_FUNCTION (this << *p);
   NS_ASSERT (p->GetSize () <= 1280);
   m_packet = p->Copy ();
 }
 
-uint32_t Icmpv6ParameterError::GetPtr () const
+uint32_t
+Icmpv6ParameterError::GetPtr () const
 {
   NS_LOG_FUNCTION (this);
   return m_ptr;
 }
 
-void Icmpv6ParameterError::SetPtr (uint32_t ptr)
+void
+Icmpv6ParameterError::SetPtr (uint32_t ptr)
 {
   NS_LOG_FUNCTION (this << ptr);
   m_ptr = ptr;
 }
 
-void Icmpv6ParameterError::Print (std::ostream& os) const
+void
+Icmpv6ParameterError::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " (Destination Unreachable) code = " << (uint32_t)GetCode () << " checksum = " << (uint32_t)GetChecksum ()  << " ptr = " << (uint32_t)GetPtr () << ")";
+  os << "( type = " << (uint32_t)GetType ()
+     << " (Destination Unreachable) code = " << (uint32_t)GetCode ()
+     << " checksum = " << (uint32_t)GetChecksum () << " ptr = " << (uint32_t)GetPtr () << ")";
 }
 
-uint32_t Icmpv6ParameterError::GetSerializedSize () const
+uint32_t
+Icmpv6ParameterError::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   // The real size of the header is 8 + m_packet->GetSize ()
@@ -1399,7 +1521,8 @@ uint32_t Icmpv6ParameterError::GetSerializedSize () const
   return 8;
 }
 
-void Icmpv6ParameterError::Serialize (Buffer::Iterator start) const
+void
+Icmpv6ParameterError::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint16_t checksum = 0;
@@ -1415,7 +1538,7 @@ void Icmpv6ParameterError::Serialize (Buffer::Iterator start) const
   iter.WriteHtonU32 (GetPtr ());
 
   uint32_t size = m_packet->GetSize ();
-  uint8_t *buf = new uint8_t[size];
+  uint8_t* buf = new uint8_t[size];
   m_packet->CopyData (buf, size);
   iter.Write (buf, size);
   delete[] buf;
@@ -1429,7 +1552,8 @@ void Icmpv6ParameterError::Serialize (Buffer::Iterator start) const
   i.WriteHtonU32 (GetPtr ());
 }
 
-uint32_t Icmpv6ParameterError::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6ParameterError::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1444,22 +1568,22 @@ uint32_t Icmpv6ParameterError::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6OptionHeader);
 
-TypeId Icmpv6OptionHeader::GetTypeId ()
+TypeId
+Icmpv6OptionHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6OptionHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6OptionHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6OptionHeader> ();
   return tid;
 }
 
-TypeId Icmpv6OptionHeader::GetInstanceTypeId () const
+TypeId
+Icmpv6OptionHeader::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
-
 
 Icmpv6OptionHeader::Icmpv6OptionHeader ()
 {
@@ -1474,66 +1598,75 @@ Icmpv6OptionHeader::~Icmpv6OptionHeader ()
   NS_LOG_FUNCTION (this);
 }
 
-uint8_t Icmpv6OptionHeader::GetType () const
+uint8_t
+Icmpv6OptionHeader::GetType () const
 {
   NS_LOG_FUNCTION (this);
   return m_type;
 }
 
-void Icmpv6OptionHeader::SetType (uint8_t type)
+void
+Icmpv6OptionHeader::SetType (uint8_t type)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (type));
   m_type = type;
 }
 
-uint8_t Icmpv6OptionHeader::GetLength () const
+uint8_t
+Icmpv6OptionHeader::GetLength () const
 {
   NS_LOG_FUNCTION (this);
   return m_len;
 }
 
-void Icmpv6OptionHeader::SetLength (uint8_t len)
+void
+Icmpv6OptionHeader::SetLength (uint8_t len)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (len));
   m_len = len;
 }
 
-void Icmpv6OptionHeader::Print (std::ostream& os) const
+void
+Icmpv6OptionHeader::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << ")";
 }
 
-uint32_t Icmpv6OptionHeader::GetSerializedSize () const
+uint32_t
+Icmpv6OptionHeader::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
-  return m_len*8;
+  return m_len * 8;
 }
 
-uint32_t Icmpv6OptionHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6OptionHeader::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   return GetSerializedSize ();
 }
 
-void Icmpv6OptionHeader::Serialize (Buffer::Iterator start) const
+void
+Icmpv6OptionHeader::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
 }
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6OptionMtu);
 
-TypeId Icmpv6OptionMtu::GetTypeId ()
+TypeId
+Icmpv6OptionMtu::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6OptionMtu")
-    .SetParent<Icmpv6OptionHeader> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6OptionMtu> ()
-  ;
+                          .SetParent<Icmpv6OptionHeader> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6OptionMtu> ();
   return tid;
 }
 
-TypeId Icmpv6OptionMtu::GetInstanceTypeId () const
+TypeId
+Icmpv6OptionMtu::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
@@ -1548,7 +1681,7 @@ Icmpv6OptionMtu::Icmpv6OptionMtu ()
 }
 
 Icmpv6OptionMtu::Icmpv6OptionMtu (uint32_t mtu)
-  : m_mtu (mtu)
+    : m_mtu (mtu)
 {
   NS_LOG_FUNCTION (this << mtu);
   SetType (Icmpv6Header::ICMPV6_OPT_MTU);
@@ -1561,43 +1694,51 @@ Icmpv6OptionMtu::~Icmpv6OptionMtu ()
   NS_LOG_FUNCTION (this);
 }
 
-uint16_t Icmpv6OptionMtu::GetReserved () const
+uint16_t
+Icmpv6OptionMtu::GetReserved () const
 {
   NS_LOG_FUNCTION (this);
   return m_reserved;
 }
 
-void Icmpv6OptionMtu::SetReserved (uint16_t reserved)
+void
+Icmpv6OptionMtu::SetReserved (uint16_t reserved)
 {
   NS_LOG_FUNCTION (this << reserved);
   m_reserved = reserved;
 }
 
-uint32_t Icmpv6OptionMtu::GetMtu () const
+uint32_t
+Icmpv6OptionMtu::GetMtu () const
 {
   NS_LOG_FUNCTION (this);
   return m_mtu;
 }
 
-void Icmpv6OptionMtu::SetMtu (uint32_t mtu)
+void
+Icmpv6OptionMtu::SetMtu (uint32_t mtu)
 {
   NS_LOG_FUNCTION (this << mtu);
   m_mtu = mtu;
 }
 
-void Icmpv6OptionMtu::Print (std::ostream& os) const
+void
+Icmpv6OptionMtu::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << " MTU = " << m_mtu << ")";
+  os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength ()
+     << " MTU = " << m_mtu << ")";
 }
 
-uint32_t Icmpv6OptionMtu::GetSerializedSize () const
+uint32_t
+Icmpv6OptionMtu::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 8; /* m_len = 1 so the real size is multiple by 8 */
 }
 
-void Icmpv6OptionMtu::Serialize (Buffer::Iterator start) const
+void
+Icmpv6OptionMtu::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1607,7 +1748,8 @@ void Icmpv6OptionMtu::Serialize (Buffer::Iterator start) const
   i.WriteHtonU32 (GetMtu ());
 }
 
-uint32_t Icmpv6OptionMtu::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6OptionMtu::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1620,17 +1762,18 @@ uint32_t Icmpv6OptionMtu::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6OptionPrefixInformation);
 
-TypeId Icmpv6OptionPrefixInformation::GetTypeId ()
+TypeId
+Icmpv6OptionPrefixInformation::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6OptionPrefixInformation")
-    .SetParent<Icmpv6OptionHeader> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6OptionPrefixInformation> ()
-  ;
+                          .SetParent<Icmpv6OptionHeader> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6OptionPrefixInformation> ();
   return tid;
 }
 
-TypeId Icmpv6OptionPrefixInformation::GetInstanceTypeId () const
+TypeId
+Icmpv6OptionPrefixInformation::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
@@ -1667,92 +1810,108 @@ Icmpv6OptionPrefixInformation::~Icmpv6OptionPrefixInformation ()
   NS_LOG_FUNCTION (this);
 }
 
-uint8_t Icmpv6OptionPrefixInformation::GetPrefixLength () const
+uint8_t
+Icmpv6OptionPrefixInformation::GetPrefixLength () const
 {
   NS_LOG_FUNCTION (this);
   return m_prefixLength;
 }
 
-void Icmpv6OptionPrefixInformation::SetPrefixLength (uint8_t prefixLength)
+void
+Icmpv6OptionPrefixInformation::SetPrefixLength (uint8_t prefixLength)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (prefixLength));
   NS_ASSERT (prefixLength <= 128);
   m_prefixLength = prefixLength;
 }
 
-uint8_t Icmpv6OptionPrefixInformation::GetFlags () const
+uint8_t
+Icmpv6OptionPrefixInformation::GetFlags () const
 {
   NS_LOG_FUNCTION (this);
   return m_flags;
 }
 
-void Icmpv6OptionPrefixInformation::SetFlags (uint8_t flags)
+void
+Icmpv6OptionPrefixInformation::SetFlags (uint8_t flags)
 {
   NS_LOG_FUNCTION (this);
   m_flags = flags;
 }
 
-uint32_t Icmpv6OptionPrefixInformation::GetValidTime () const
+uint32_t
+Icmpv6OptionPrefixInformation::GetValidTime () const
 {
   NS_LOG_FUNCTION (this);
   return m_validTime;
 }
 
-void Icmpv6OptionPrefixInformation::SetValidTime (uint32_t validTime)
+void
+Icmpv6OptionPrefixInformation::SetValidTime (uint32_t validTime)
 {
   NS_LOG_FUNCTION (this << validTime);
   m_validTime = validTime;
 }
 
-uint32_t Icmpv6OptionPrefixInformation::GetPreferredTime () const
+uint32_t
+Icmpv6OptionPrefixInformation::GetPreferredTime () const
 {
   NS_LOG_FUNCTION (this);
   return m_preferredTime;
 }
 
-void Icmpv6OptionPrefixInformation::SetPreferredTime (uint32_t preferredTime)
+void
+Icmpv6OptionPrefixInformation::SetPreferredTime (uint32_t preferredTime)
 {
   NS_LOG_FUNCTION (this << preferredTime);
   m_preferredTime = preferredTime;
 }
 
-uint32_t Icmpv6OptionPrefixInformation::GetReserved () const
+uint32_t
+Icmpv6OptionPrefixInformation::GetReserved () const
 {
   NS_LOG_FUNCTION (this);
   return m_preferredTime;
 }
 
-void Icmpv6OptionPrefixInformation::SetReserved (uint32_t reserved)
+void
+Icmpv6OptionPrefixInformation::SetReserved (uint32_t reserved)
 {
   NS_LOG_FUNCTION (this << reserved);
   m_reserved = reserved;
 }
 
-Ipv6Address Icmpv6OptionPrefixInformation::GetPrefix () const
+Ipv6Address
+Icmpv6OptionPrefixInformation::GetPrefix () const
 {
   NS_LOG_FUNCTION (this);
   return m_prefix;
 }
 
-void Icmpv6OptionPrefixInformation::SetPrefix (Ipv6Address prefix)
+void
+Icmpv6OptionPrefixInformation::SetPrefix (Ipv6Address prefix)
 {
   NS_LOG_FUNCTION (this << prefix);
   m_prefix = prefix;
 }
 
-void Icmpv6OptionPrefixInformation::Print (std::ostream& os) const
+void
+Icmpv6OptionPrefixInformation::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << " prefix " << m_prefix << ")";
+  os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << " prefix "
+     << m_prefix << ")";
 }
 
-uint32_t Icmpv6OptionPrefixInformation::GetSerializedSize () const
+uint32_t
+Icmpv6OptionPrefixInformation::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 32;
 }
 
-void Icmpv6OptionPrefixInformation::Serialize (Buffer::Iterator start) const
+void
+Icmpv6OptionPrefixInformation::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1771,7 +1930,8 @@ void Icmpv6OptionPrefixInformation::Serialize (Buffer::Iterator start) const
   i.Write (buf, 16);
 }
 
-uint32_t Icmpv6OptionPrefixInformation::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6OptionPrefixInformation::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1794,17 +1954,18 @@ uint32_t Icmpv6OptionPrefixInformation::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6OptionLinkLayerAddress);
 
-TypeId Icmpv6OptionLinkLayerAddress::GetTypeId ()
+TypeId
+Icmpv6OptionLinkLayerAddress::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6OptionLinkLayerAddress")
-    .SetParent<Icmpv6OptionHeader> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6OptionLinkLayerAddress> ()
-  ;
+                          .SetParent<Icmpv6OptionHeader> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6OptionLinkLayerAddress> ();
   return tid;
 }
 
-TypeId Icmpv6OptionLinkLayerAddress::GetInstanceTypeId () const
+TypeId
+Icmpv6OptionLinkLayerAddress::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
@@ -1813,7 +1974,8 @@ TypeId Icmpv6OptionLinkLayerAddress::GetInstanceTypeId () const
 Icmpv6OptionLinkLayerAddress::Icmpv6OptionLinkLayerAddress (bool source)
 {
   NS_LOG_FUNCTION (this << source);
-  SetType (source ? Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE : Icmpv6Header::ICMPV6_OPT_LINK_LAYER_TARGET);
+  SetType (source ? Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE
+                  : Icmpv6Header::ICMPV6_OPT_LINK_LAYER_TARGET);
 }
 
 Icmpv6OptionLinkLayerAddress::Icmpv6OptionLinkLayerAddress ()
@@ -1825,13 +1987,14 @@ Icmpv6OptionLinkLayerAddress::Icmpv6OptionLinkLayerAddress ()
 Icmpv6OptionLinkLayerAddress::Icmpv6OptionLinkLayerAddress (bool source, Address addr)
 {
   NS_LOG_FUNCTION (this << source << addr);
-  SetType (source ? Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE : Icmpv6Header::ICMPV6_OPT_LINK_LAYER_TARGET);
+  SetType (source ? Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE
+                  : Icmpv6Header::ICMPV6_OPT_LINK_LAYER_TARGET);
   SetAddress (addr);
 
   uint8_t len = (2 + m_addr.GetLength ()) / 8;
-  if ( (2 + m_addr.GetLength ()) % 8 )
+  if ((2 + m_addr.GetLength ()) % 8)
     {
-      len ++;
+      len++;
     }
   SetLength (len);
 }
@@ -1841,32 +2004,38 @@ Icmpv6OptionLinkLayerAddress::~Icmpv6OptionLinkLayerAddress ()
   NS_LOG_FUNCTION (this);
 }
 
-Address Icmpv6OptionLinkLayerAddress::GetAddress () const
+Address
+Icmpv6OptionLinkLayerAddress::GetAddress () const
 {
   NS_LOG_FUNCTION (this);
   return m_addr;
 }
 
-void Icmpv6OptionLinkLayerAddress::SetAddress (Address addr)
+void
+Icmpv6OptionLinkLayerAddress::SetAddress (Address addr)
 {
   NS_LOG_FUNCTION (this << addr);
   m_addr = addr;
 }
 
-void Icmpv6OptionLinkLayerAddress::Print (std::ostream& os) const
+void
+Icmpv6OptionLinkLayerAddress::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << " L2 Address = " << m_addr << ")";
+  os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength ()
+     << " L2 Address = " << m_addr << ")";
 }
 
-uint32_t Icmpv6OptionLinkLayerAddress::GetSerializedSize () const
+uint32_t
+Icmpv6OptionLinkLayerAddress::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
-  uint8_t nb = GetLength() * 8;
+  uint8_t nb = GetLength () * 8;
   return nb;
 }
 
-void Icmpv6OptionLinkLayerAddress::Serialize (Buffer::Iterator start) const
+void
+Icmpv6OptionLinkLayerAddress::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1877,14 +2046,15 @@ void Icmpv6OptionLinkLayerAddress::Serialize (Buffer::Iterator start) const
   m_addr.CopyTo (mac);
   i.Write (mac, m_addr.GetLength ());
 
-  uint8_t len = GetLength ()*8 - (2 + m_addr.GetLength ());
-  for (uint8_t nb = 0; nb<len; nb++)
+  uint8_t len = GetLength () * 8 - (2 + m_addr.GetLength ());
+  for (uint8_t nb = 0; nb < len; nb++)
     {
       i.WriteU8 (0);
     }
 }
 
-uint32_t Icmpv6OptionLinkLayerAddress::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6OptionLinkLayerAddress::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1903,24 +2073,25 @@ uint32_t Icmpv6OptionLinkLayerAddress::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6OptionRedirected);
 
-TypeId Icmpv6OptionRedirected::GetTypeId ()
+TypeId
+Icmpv6OptionRedirected::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Icmpv6OptionRedirected")
-    .SetParent<Icmpv6OptionHeader> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6OptionRedirected> ()
-  ;
+                          .SetParent<Icmpv6OptionHeader> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv6OptionRedirected> ();
   return tid;
 }
 
-TypeId Icmpv6OptionRedirected::GetInstanceTypeId () const
+TypeId
+Icmpv6OptionRedirected::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
 
 Icmpv6OptionRedirected::Icmpv6OptionRedirected ()
-  : m_packet (0)
+    : m_packet (0)
 {
   NS_LOG_FUNCTION (this);
   SetType (Icmpv6Header::ICMPV6_OPT_REDIRECTED);
@@ -1932,7 +2103,8 @@ Icmpv6OptionRedirected::~Icmpv6OptionRedirected ()
   m_packet = 0;
 }
 
-void Icmpv6OptionRedirected::SetPacket (Ptr<Packet> packet)
+void
+Icmpv6OptionRedirected::SetPacket (Ptr<Packet> packet)
 {
   NS_LOG_FUNCTION (this << *packet);
   NS_ASSERT (packet->GetSize () <= 1280);
@@ -1940,19 +2112,22 @@ void Icmpv6OptionRedirected::SetPacket (Ptr<Packet> packet)
   SetLength (1 + (m_packet->GetSize () / 8));
 }
 
-void Icmpv6OptionRedirected::Print (std::ostream& os) const
+void
+Icmpv6OptionRedirected::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << ")";
 }
 
-uint32_t Icmpv6OptionRedirected::GetSerializedSize () const
+uint32_t
+Icmpv6OptionRedirected::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
   return 8 + m_packet->GetSize ();
 }
 
-void Icmpv6OptionRedirected::Serialize (Buffer::Iterator start) const
+void
+Icmpv6OptionRedirected::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1964,13 +2139,14 @@ void Icmpv6OptionRedirected::Serialize (Buffer::Iterator start) const
   i.WriteU32 (0);
 
   uint32_t size = m_packet->GetSize ();
-  uint8_t *buf = new uint8_t[size];
+  uint8_t* buf = new uint8_t[size];
   m_packet->CopyData (buf, size);
   i.Write (buf, size);
   delete[] buf;
 }
 
-uint32_t Icmpv6OptionRedirected::Deserialize (Buffer::Iterator start)
+uint32_t
+Icmpv6OptionRedirected::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
@@ -1991,4 +2167,3 @@ uint32_t Icmpv6OptionRedirected::Deserialize (Buffer::Iterator start)
 }
 
 } /* namespace ns3 */
-

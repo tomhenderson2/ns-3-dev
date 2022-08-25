@@ -23,15 +23,16 @@
 
 #include "ns3/queue-disc.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup traffic-control
  *
  * Simple queue disc implementing the FIFO (First-In First-Out) policy.
  *
  */
-class FifoQueueDisc : public QueueDisc {
+class FifoQueueDisc : public QueueDisc
+{
 public:
   /**
    * \brief Get the type ID.
@@ -45,10 +46,11 @@ public:
    */
   FifoQueueDisc ();
 
-  virtual ~FifoQueueDisc();
+  virtual ~FifoQueueDisc ();
 
   // Reasons for dropping packets
-  static constexpr const char* LIMIT_EXCEEDED_DROP = "Queue disc limit exceeded";  //!< Packet dropped due to queue disc limit exceeded
+  static constexpr const char* LIMIT_EXCEEDED_DROP
+      = "Queue disc limit exceeded"; //!< Packet dropped due to queue disc limit exceeded
 
 private:
   virtual bool DoEnqueue (Ptr<QueueDiscItem> item);

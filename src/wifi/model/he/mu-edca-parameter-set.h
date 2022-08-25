@@ -21,12 +21,13 @@
 #ifndef MU_EDCA_PARAMETER_SET_H
 #define MU_EDCA_PARAMETER_SET_H
 
-#include "ns3/wifi-information-element.h"
 #include "ns3/nstime.h"
+#include "ns3/wifi-information-element.h"
+
 #include <array>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief The MU EDCA Parameter Set
  * \ingroup wifi
@@ -174,22 +175,21 @@ public:
    */
   uint16_t GetSerializedSize () const;
 
-
 private:
   /**
    * MU AC Parameter Record type
    */
   struct ParameterRecord
-    {
-      uint8_t aifsnField;                    ///< the ACI/AIFSN field
-      uint8_t cwMinMax;                      ///< the ECWmin/ECWmax field
-      uint8_t muEdcaTimer;                   ///< the MU EDCA Timer field
-    };
+  {
+    uint8_t aifsnField; ///< the ACI/AIFSN field
+    uint8_t cwMinMax; ///< the ECWmin/ECWmax field
+    uint8_t muEdcaTimer; ///< the MU EDCA Timer field
+  };
 
-  uint8_t m_qosInfo;                         ///< QoS info field
-  std::array<ParameterRecord, 4> m_records;  ///< MU AC Parameter Record fields
+  uint8_t m_qosInfo; ///< QoS info field
+  std::array<ParameterRecord, 4> m_records; ///< MU AC Parameter Record fields
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* MU_EDCA_PARAMETER_SET_H */

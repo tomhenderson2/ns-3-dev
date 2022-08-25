@@ -21,10 +21,10 @@
 #ifndef FLAME_PROTOCOL_H
 #define FLAME_PROTOCOL_H
 
-
 #include "ns3/mesh-l2-routing-protocol.h"
 #include "ns3/nstime.h"
 #include "ns3/tag.h"
+
 #include <map>
 
 /**
@@ -42,8 +42,10 @@
  * see also Linux kernel mailing list discussion at
  * http://lkml.org/lkml/2006/5/23/82
  */
-namespace ns3 {
-namespace flame {
+namespace ns3
+{
+namespace flame
+{
 class FlameProtocolMac;
 class FlameHeader;
 class FlameRtable;
@@ -55,30 +57,31 @@ class FlameTag : public Tag
 {
 public:
   /// transmitter for incoming:
-  Mac48Address  transmitter;
+  Mac48Address transmitter;
   /// Receiver of the packet:
-  Mac48Address  receiver;
+  Mac48Address receiver;
 
   /**
    * Constructor
    *
    * \param a receiver MAC address
    */
-  FlameTag (Mac48Address a = Mac48Address ()) :
-    receiver (a){}
+  FlameTag (Mac48Address a = Mac48Address ())
+      : receiver (a)
+  {
+  }
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static  TypeId  GetTypeId ();
+  static TypeId GetTypeId ();
   // Inherited from Tag
-  TypeId  GetInstanceTypeId () const;
+  TypeId GetInstanceTypeId () const;
   uint32_t GetSerializedSize () const;
-  void  Serialize (TagBuffer i) const;
-  void  Deserialize (TagBuffer i);
-  void  Print (std::ostream &os) const;
-
+  void Serialize (TagBuffer i) const;
+  void Deserialize (TagBuffer i);
+  void Print (std::ostream& os) const;
 };
 
 /**
@@ -98,8 +101,8 @@ public:
   ~FlameProtocol ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FlameProtocol (const FlameProtocol &) = delete;
-  FlameProtocol &operator= (const FlameProtocol &) = delete;
+  FlameProtocol (const FlameProtocol&) = delete;
+  FlameProtocol& operator= (const FlameProtocol&) = delete;
 
   void DoDispose ();
 
@@ -114,8 +117,9 @@ public:
    * \param routeReply the route reply
    * \returns if route exists
    */
-  bool RequestRoute (uint32_t sourceIface, const Mac48Address source, const Mac48Address destination,
-                     Ptr<const Packet> packet, uint16_t protocolType, RouteReplyCallback routeReply);
+  bool RequestRoute (uint32_t sourceIface, const Mac48Address source,
+                     const Mac48Address destination, Ptr<const Packet> packet,
+                     uint16_t protocolType, RouteReplyCallback routeReply);
   /**
    * Cleanup flame headers!
    *
@@ -127,7 +131,8 @@ public:
    * \returns if the route removed
    */
   bool RemoveRoutingStuff (uint32_t fromIface, const Mac48Address source,
-                           const Mac48Address destination, Ptr<Packet> packet, uint16_t& protocolType);
+                           const Mac48Address destination, Ptr<Packet> packet,
+                           uint16_t& protocolType);
   /**
    * \brief Install FLAME on given mesh point.
    * \param mp the MeshPointDevice
@@ -148,9 +153,10 @@ public:
    * Statistics
    * \param os the output stream
    */
-  void Report (std::ostream & os) const;
+  void Report (std::ostream& os) const;
   /// Reset statistics function
   void ResetStats ();
+
 private:
   /// LLC protocol number reserved by flame
   static const uint16_t FLAME_PROTOCOL = 0x4040;
@@ -164,12 +170,13 @@ private:
    * \param fromIface
    * \return true if packet shall be dropped
    */
-  bool HandleDataFrame (uint16_t seqno, Mac48Address source, const FlameHeader flameHdr, Mac48Address receiver, uint32_t fromIface);
+  bool HandleDataFrame (uint16_t seqno, Mac48Address source, const FlameHeader flameHdr,
+                        Mac48Address receiver, uint32_t fromIface);
   /**
    * \name Information about MeshPointDeviceaddress, plugins
    * \{
    */
-  typedef std::map<uint32_t, Ptr<FlameProtocolMac> > FlamePluginMap;
+  typedef std::map<uint32_t, Ptr<FlameProtocolMac>> FlamePluginMap;
   FlamePluginMap m_interfaces; ///< interfaces
   Mac48Address m_address; ///< address
   //\}
@@ -198,12 +205,11 @@ private:
      * Print function
      * \param os the output stream to print to
      */
-    void Print (std::ostream & os) const;
+    void Print (std::ostream& os) const;
     /// constructor
     Statistics ();
   };
   Statistics m_stats; ///< statistics
-
 };
 } // namespace flame
 } // namespace ns3

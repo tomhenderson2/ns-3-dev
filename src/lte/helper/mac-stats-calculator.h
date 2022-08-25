@@ -23,15 +23,16 @@
 #ifndef MAC_STATS_CALCULATOR_H_
 #define MAC_STATS_CALCULATOR_H_
 
+#include "ns3/lte-enb-mac.h"
 #include "ns3/lte-stats-calculator.h"
 #include "ns3/nstime.h"
 #include "ns3/uinteger.h"
-#include <string>
+
 #include <fstream>
-#include "ns3/lte-enb-mac.h"
+#include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lte
  *
@@ -106,7 +107,8 @@ public:
    * componentCarrierId component carrier ID
    */
 
-  void DlScheduling (uint16_t cellId, uint64_t imsi, DlSchedulingCallbackInfo dlSchedulingCallbackInfo);
+  void DlScheduling (uint16_t cellId, uint64_t imsi,
+                     DlSchedulingCallbackInfo dlSchedulingCallbackInfo);
 
   /**
    * Notifies the stats calculator that an uplink scheduling has occurred.
@@ -119,18 +121,19 @@ public:
    * @param sizeTb Size of transport block
    * @param componentCarrierId component carrier ID
    */
-  void UlScheduling (uint16_t cellId, uint64_t imsi,uint32_t frameNo, uint32_t subframeNo,
+  void UlScheduling (uint16_t cellId, uint64_t imsi, uint32_t frameNo, uint32_t subframeNo,
                      uint16_t rnti, uint8_t mcsTb, uint16_t sizeTb, uint8_t componentCarrierId);
-
 
   /**
    * Trace sink for the ns3::LteEnbMac::DlScheduling trace source
    *
    * \param macStats
    * \param path
-   * \param dlSchedulingCallbackInfo DlSchedulingCallbackInfo structure containing all downlink information that is generated what DlScheduling traces is fired
+   * \param dlSchedulingCallbackInfo DlSchedulingCallbackInfo structure containing all downlink
+   * information that is generated what DlScheduling traces is fired
    */
-  static void DlSchedulingCallback (Ptr<MacStatsCalculator> macStats, std::string path, DlSchedulingCallbackInfo dlSchedulingCallbackInfo);
+  static void DlSchedulingCallback (Ptr<MacStatsCalculator> macStats, std::string path,
+                                    DlSchedulingCallbackInfo dlSchedulingCallbackInfo);
 
   /**
    * Trace sink for the ns3::LteEnbMac::UlScheduling trace source
@@ -145,9 +148,8 @@ public:
    * \param componentCarrierId
    */
   static void UlSchedulingCallback (Ptr<MacStatsCalculator> macStats, std::string path,
-                             uint32_t frameNo, uint32_t subframeNo, uint16_t rnti,
-                             uint8_t mcs, uint16_t size, uint8_t componentCarrierId);
-
+                                    uint32_t frameNo, uint32_t subframeNo, uint16_t rnti,
+                                    uint8_t mcs, uint16_t size, uint8_t componentCarrierId);
 
 private:
   /**

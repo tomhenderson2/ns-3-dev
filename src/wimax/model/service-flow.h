@@ -22,13 +22,14 @@
 #ifndef SERVICE_FLOW_H
 #define SERVICE_FLOW_H
 
-#include <stdint.h>
-#include "wimax-phy.h"
-#include "wimax-connection.h"
 #include "cs-parameters.h"
+#include "wimax-connection.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 class ServiceFlowRecord;
 class WimaxConnection;
 
@@ -108,11 +109,8 @@ public:
    * \param dstPort the destination port
    * \param proto the layer 4 protocol
    */
-  bool CheckClassifierMatch (Ipv4Address srcAddress,
-                             Ipv4Address dstAddress,
-                             uint16_t srcPort,
-                             uint16_t dstPort,
-                             uint8_t proto) const;
+  bool CheckClassifierMatch (Ipv4Address srcAddress, Ipv4Address dstAddress, uint16_t srcPort,
+                             uint16_t dstPort, uint8_t proto) const;
   /// default constructor
   ServiceFlow ();
   /**
@@ -126,7 +124,7 @@ public:
    *
    * \param sf service flow
    */
-  ServiceFlow (const ServiceFlow & sf);
+  ServiceFlow (const ServiceFlow& sf);
   /**
    * Constructor
    *
@@ -134,16 +132,14 @@ public:
    * \param direction the direction
    * \param connection the connection object
    */
-  ServiceFlow (uint32_t sfid,
-               enum Direction direction,
-               Ptr<WimaxConnection> connection);
+  ServiceFlow (uint32_t sfid, enum Direction direction, Ptr<WimaxConnection> connection);
   ~ServiceFlow (void);
   /**
    * assignment operator
    * \param o the service flow to assign
    * \returns the service flow
    */
-  ServiceFlow & operator = (ServiceFlow const& o);
+  ServiceFlow& operator= (ServiceFlow const& o);
 
   /// Initial values
   void InitValues (void);
@@ -200,7 +196,7 @@ public:
    * Set service flow record
    * \param record pointer to the service flow record
    */
-  void SetRecord (ServiceFlowRecord *record);
+  void SetRecord (ServiceFlowRecord* record);
   /**
    * Get service flow record
    * \returns pointer to the service flow record
@@ -549,8 +545,6 @@ public:
    */
   void SetModulation (enum WimaxPhy::ModulationType modulationType);
 
-
-
 private:
   uint32_t m_sfid; ///< SFID
   std::string m_serviceClassName; ///< service class name
@@ -587,7 +581,7 @@ private:
   bool m_isMulticast; ///< is multicast?
   enum WimaxPhy::ModulationType m_modulationType; ///< modulation type
   // will be used by the BS
-  ServiceFlowRecord *m_record; ///< service flow record
+  ServiceFlowRecord* m_record; ///< service flow record
 };
 
 } // namespace ns3

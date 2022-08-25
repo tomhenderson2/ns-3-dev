@@ -27,8 +27,8 @@
 
 #include "ns3/tag.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Tag;
 
 class SnrTag : public Tag
@@ -49,7 +49,7 @@ public:
   uint32_t GetSerializedSize (void) const override;
   void Serialize (TagBuffer i) const override;
   void Deserialize (TagBuffer i) override;
-  void Print (std::ostream &os) const override;
+  void Print (std::ostream& os) const override;
 
   /**
    * Set the SNR to the given value.
@@ -64,11 +64,10 @@ public:
    */
   double Get (void) const;
 
-
 private:
-  double m_snr;  //!< SNR value in linear scale
+  double m_snr; //!< SNR value in linear scale
 };
 
-}
+} // namespace ns3
 
 #endif /* SNR_TAG_H */

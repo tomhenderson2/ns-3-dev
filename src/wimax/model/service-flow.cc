@@ -21,12 +21,13 @@
  */
 
 #include "service-flow.h"
-#include "service-flow-record.h"
+
 #include "ns3/simulator.h"
+#include "service-flow-record.h"
 #include "wimax-tlv.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 ServiceFlow::ServiceFlow (Direction direction)
 {
   InitValues ();
@@ -41,17 +42,16 @@ ServiceFlow::ServiceFlow (Direction direction)
 }
 
 ServiceFlow::ServiceFlow ()
-  : m_sfid (0),
-    m_direction (SF_DIRECTION_DOWN),
-    m_type (SF_TYPE_PROVISIONED),
-    m_connection (0),
-    m_isEnabled (false),
-    m_record (new ServiceFlowRecord ())
+    : m_sfid (0)
+    , m_direction (SF_DIRECTION_DOWN)
+    , m_type (SF_TYPE_PROVISIONED)
+    , m_connection (0)
+    , m_isEnabled (false)
+    , m_record (new ServiceFlowRecord ())
 {
   InitValues ();
   m_isMulticast = false;
   m_modulationType = WimaxPhy::MODULATION_TYPE_QPSK_12;
-
 }
 
 ServiceFlow::ServiceFlow (uint32_t sfid, Direction direction, Ptr<WimaxConnection> connection)
@@ -74,10 +74,11 @@ ServiceFlow::ServiceFlow (Tlv tlv)
   m_connection = 0;
   m_isEnabled = 0;
   m_record = new ServiceFlowRecord ();
-  NS_ASSERT_MSG (tlv.GetType () == Tlv::UPLINK_SERVICE_FLOW || tlv.GetType () == Tlv::DOWNLINK_SERVICE_FLOW,
+  NS_ASSERT_MSG (tlv.GetType () == Tlv::UPLINK_SERVICE_FLOW
+                     || tlv.GetType () == Tlv::DOWNLINK_SERVICE_FLOW,
                  "Invalid TLV");
 
-  SfVectorTlvValue * param;
+  SfVectorTlvValue* param;
   param = (SfVectorTlvValue*)(tlv.PeekValue ());
 
   if (tlv.GetType () == Tlv::UPLINK_SERVICE_FLOW)
@@ -136,7 +137,8 @@ ServiceFlow::ServiceFlow (Tlv tlv)
           }
         case SfVectorTlvValue::Service_Flow_Scheduling_Type:
           {
-            m_schedulingType = (ServiceFlow::SchedulingType)((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+            m_schedulingType
+                = (ServiceFlow::SchedulingType) ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
             break;
           }
         case SfVectorTlvValue::Request_Transmission_Policy:
@@ -161,7 +163,8 @@ ServiceFlow::ServiceFlow (Tlv tlv)
           }
         case SfVectorTlvValue::CS_Specification:
           {
-            m_csSpecification = (enum CsSpecification)(((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ());
+            m_csSpecification
+                = (enum CsSpecification) (((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ());
             break;
           }
 
@@ -170,7 +173,6 @@ ServiceFlow::ServiceFlow (Tlv tlv)
             m_convergenceSublayerParam = CsParameters (*(*iter));
             break;
           }
-
         }
     }
   m_isMulticast = false;
@@ -237,7 +239,7 @@ ServiceFlow::GetIsEnabled (void) const
 }
 
 void
-ServiceFlow::SetRecord (ServiceFlowRecord *record)
+ServiceFlow::SetRecord (ServiceFlowRecord* record)
 {
   m_record = record;
 }
@@ -315,7 +317,6 @@ ServiceFlow::PrintQoSParameters (void) const
 }
 // ==============================================================================
 
-
 uint32_t
 ServiceFlow::GetSfid (void) const
 {
@@ -365,8 +366,8 @@ ServiceFlow::GetMinTolerableTrafficRate (void) const
 {
   return m_minTolerableTrafficRate;
 }
-enum
-ServiceFlow::SchedulingType ServiceFlow::GetServiceSchedulingType (void) const
+enum ServiceFlow::SchedulingType
+ServiceFlow::GetServiceSchedulingType (void) const
 {
   return m_schedulingType;
 }
@@ -446,8 +447,8 @@ ServiceFlow::GetArqBlockSize (void) const
 {
   return m_arqBlockSize;
 }
-enum
-ServiceFlow::CsSpecification ServiceFlow::GetCsSpecification (void) const
+enum ServiceFlow::CsSpecification
+ServiceFlow::GetCsSpecification (void) const
 {
   return m_csSpecification;
 }
@@ -477,7 +478,6 @@ ServiceFlow::GetModulation (void) const
 {
   return m_modulationType;
 }
-
 
 // ==============================================================================
 
@@ -698,7 +698,7 @@ ServiceFlow::CopyParametersFrom (ServiceFlow sf)
   m_modulationType = sf.GetModulation ();
 }
 
-ServiceFlow::ServiceFlow (const ServiceFlow & sf)
+ServiceFlow::ServiceFlow (const ServiceFlow& sf)
 {
   m_sfid = sf.GetSfid ();
   m_serviceClassName = sf.GetServiceClassName ();
@@ -733,10 +733,9 @@ ServiceFlow::ServiceFlow (const ServiceFlow & sf)
   m_modulationType = sf.GetModulation ();
 }
 
-ServiceFlow &
-ServiceFlow::operator = (ServiceFlow const& o)
+ServiceFlow&
+ServiceFlow::operator= (ServiceFlow const& o)
 {
-
   m_sfid = o.GetSfid ();
   m_serviceClassName = o.GetServiceClassName ();
   m_qosParamSetType = o.GetQosParamSetType ();
@@ -783,16 +782,16 @@ ServiceFlow::GetSchedulingTypeStr (void) const
   switch (m_schedulingType)
     {
     case SF_TYPE_UGS:
-      return (char*) "UGS";
+      return (char*)"UGS";
       break;
     case SF_TYPE_RTPS:
-      return (char*) "rtPS";
+      return (char*)"rtPS";
       break;
     case SF_TYPE_NRTPS:
-      return (char*) "nrtPS";
+      return (char*)"nrtPS";
       break;
     case SF_TYPE_BE:
-      return (char*) "BE";
+      return (char*)"BE";
       break;
     default:
       NS_FATAL_ERROR ("Invalid scheduling type");
@@ -806,18 +805,24 @@ ServiceFlow::ToTlv (void) const
   SfVectorTlvValue tmpSfVector;
   tmpSfVector.Add (Tlv (SfVectorTlvValue::SFID, 4, U32TlvValue (m_sfid)));
   tmpSfVector.Add (Tlv (SfVectorTlvValue::CID, 2, U16TlvValue (GetCid ())));
-  tmpSfVector.Add (Tlv (SfVectorTlvValue::QoS_Parameter_Set_Type, 1, U8TlvValue (m_qosParamSetType)));
+  tmpSfVector.Add (
+      Tlv (SfVectorTlvValue::QoS_Parameter_Set_Type, 1, U8TlvValue (m_qosParamSetType)));
   tmpSfVector.Add (Tlv (SfVectorTlvValue::Traffic_Priority, 1, U8TlvValue (m_trafficPriority)));
-  tmpSfVector.Add (Tlv (SfVectorTlvValue::Maximum_Sustained_Traffic_Rate, 4, U32TlvValue (m_maxSustainedTrafficRate)));
-  tmpSfVector.Add (Tlv (SfVectorTlvValue::Maximum_Traffic_Burst, 4, U32TlvValue (m_maxTrafficBurst)));
-  tmpSfVector.Add (Tlv (SfVectorTlvValue::Minimum_Reserved_Traffic_Rate, 4, U32TlvValue (m_minReservedTrafficRate)));
-  tmpSfVector.Add (Tlv (SfVectorTlvValue::Minimum_Tolerable_Traffic_Rate, 4, U32TlvValue (m_minTolerableTrafficRate)));
-  tmpSfVector.Add (Tlv (SfVectorTlvValue::Service_Flow_Scheduling_Type, 1, U8TlvValue (m_schedulingType)));
-  tmpSfVector.Add (Tlv (SfVectorTlvValue::Request_Transmission_Policy, 4, U32TlvValue (m_requestTransmissionPolicy)));
+  tmpSfVector.Add (Tlv (SfVectorTlvValue::Maximum_Sustained_Traffic_Rate, 4,
+                        U32TlvValue (m_maxSustainedTrafficRate)));
+  tmpSfVector.Add (
+      Tlv (SfVectorTlvValue::Maximum_Traffic_Burst, 4, U32TlvValue (m_maxTrafficBurst)));
+  tmpSfVector.Add (Tlv (SfVectorTlvValue::Minimum_Reserved_Traffic_Rate, 4,
+                        U32TlvValue (m_minReservedTrafficRate)));
+  tmpSfVector.Add (Tlv (SfVectorTlvValue::Minimum_Tolerable_Traffic_Rate, 4,
+                        U32TlvValue (m_minTolerableTrafficRate)));
+  tmpSfVector.Add (
+      Tlv (SfVectorTlvValue::Service_Flow_Scheduling_Type, 1, U8TlvValue (m_schedulingType)));
+  tmpSfVector.Add (Tlv (SfVectorTlvValue::Request_Transmission_Policy, 4,
+                        U32TlvValue (m_requestTransmissionPolicy)));
   tmpSfVector.Add (Tlv (SfVectorTlvValue::Tolerated_Jitter, 4, U32TlvValue (m_toleratedJitter)));
   tmpSfVector.Add (Tlv (SfVectorTlvValue::Maximum_Latency, 4, U32TlvValue (m_maximumLatency)));
-  tmpSfVector.Add (Tlv (SfVectorTlvValue::Fixed_length_versus_Variable_length_SDU_Indicator,
-                        1,
+  tmpSfVector.Add (Tlv (SfVectorTlvValue::Fixed_length_versus_Variable_length_SDU_Indicator, 1,
                         U8TlvValue (m_fixedversusVariableSduIndicator)));
   tmpSfVector.Add (Tlv (SfVectorTlvValue::SDU_Size, 1, U8TlvValue (m_sduSize)));
   tmpSfVector.Add (Tlv (SfVectorTlvValue::Target_SAID, 2, U16TlvValue (m_targetSAID)));
@@ -834,16 +839,10 @@ ServiceFlow::ToTlv (void) const
 }
 
 bool
-ServiceFlow::CheckClassifierMatch (Ipv4Address srcAddress,
-                                   Ipv4Address dstAddress,
-                                   uint16_t srcPort,
-                                   uint16_t dstPort,
-                                   uint8_t proto) const
+ServiceFlow::CheckClassifierMatch (Ipv4Address srcAddress, Ipv4Address dstAddress, uint16_t srcPort,
+                                   uint16_t dstPort, uint8_t proto) const
 {
-  return m_convergenceSublayerParam.GetPacketClassifierRule ().CheckMatch (srcAddress,
-                                                                           dstAddress,
-                                                                           srcPort,
-                                                                           dstPort,
-                                                                           proto);
+  return m_convergenceSublayerParam.GetPacketClassifierRule ().CheckMatch (srcAddress, dstAddress,
+                                                                           srcPort, dstPort, proto);
 }
 } // namespace ns3

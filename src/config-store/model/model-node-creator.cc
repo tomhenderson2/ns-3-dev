@@ -18,38 +18,36 @@
  */
 
 #include "model-node-creator.h"
-namespace ns3 {
-
+namespace ns3
+{
 ModelCreator::ModelCreator ()
 {
 }
 void
 
-ModelCreator::Build (GtkTreeStore *treestore)
+ModelCreator::Build (GtkTreeStore* treestore)
 {
   m_treestore = treestore;
   m_iters.push_back (0);
-  //this function will go through all the objects and call on them
-  //DoStartVisitObject, DoIterate and DoEndVisitObject
+  // this function will go through all the objects and call on them
+  // DoStartVisitObject, DoIterate and DoEndVisitObject
   Iterate ();
   NS_ASSERT (m_iters.size () == 1);
 }
 
-
 void
-ModelCreator::Add (ModelNode *node)
+ModelCreator::Add (ModelNode* node)
 {
-  GtkTreeIter *parent = m_iters.back ();
-  GtkTreeIter *current = g_new (GtkTreeIter, 1);
+  GtkTreeIter* parent = m_iters.back ();
+  GtkTreeIter* current = g_new (GtkTreeIter, 1);
   gtk_tree_store_append (m_treestore, current, parent);
-  gtk_tree_store_set (m_treestore, current,
-                      COL_NODE, node, -1);
+  gtk_tree_store_set (m_treestore, current, COL_NODE, node, -1);
   m_iters.push_back (current);
 }
 void
 ModelCreator::Remove (void)
 {
-  GtkTreeIter *iter = m_iters.back ();
+  GtkTreeIter* iter = m_iters.back ();
   g_free (iter);
   m_iters.pop_back ();
 }
@@ -57,7 +55,7 @@ ModelCreator::Remove (void)
 void
 ModelCreator::DoVisitAttribute (Ptr<Object> object, std::string name)
 {
-  ModelNode *node = new ModelNode ();
+  ModelNode* node = new ModelNode ();
   node->type = ModelNode::NODE_ATTRIBUTE;
   node->object = object;
   node->name = name;
@@ -67,7 +65,7 @@ ModelCreator::DoVisitAttribute (Ptr<Object> object, std::string name)
 void
 ModelCreator::DoStartVisitObject (Ptr<Object> object)
 {
-  ModelNode *node = new ModelNode ();
+  ModelNode* node = new ModelNode ();
   node->type = ModelNode::NODE_OBJECT;
   node->object = object;
   Add (node);
@@ -80,7 +78,7 @@ ModelCreator::DoEndVisitObject (void)
 void
 ModelCreator::DoStartVisitPointerAttribute (Ptr<Object> object, std::string name, Ptr<Object> value)
 {
-  ModelNode *node = new ModelNode ();
+  ModelNode* node = new ModelNode ();
   node->type = ModelNode::NODE_POINTER;
   node->object = object;
   node->name = name;
@@ -92,9 +90,10 @@ ModelCreator::DoEndVisitPointerAttribute (void)
   Remove ();
 }
 void
-ModelCreator::DoStartVisitArrayAttribute (Ptr<Object> object, std::string name, const ObjectPtrContainerValue &vector)
+ModelCreator::DoStartVisitArrayAttribute (Ptr<Object> object, std::string name,
+                                          const ObjectPtrContainerValue& vector)
 {
-  ModelNode *node = new ModelNode ();
+  ModelNode* node = new ModelNode ();
   node->type = ModelNode::NODE_VECTOR;
   node->object = object;
   node->name = name;
@@ -106,25 +105,24 @@ ModelCreator::DoEndVisitArrayAttribute (void)
   Remove ();
 }
 void
-ModelCreator::DoStartVisitArrayItem (const ObjectPtrContainerValue &vector, uint32_t index, Ptr<Object> item)
+ModelCreator::DoStartVisitArrayItem (const ObjectPtrContainerValue& vector, uint32_t index,
+                                     Ptr<Object> item)
 {
-  GtkTreeIter *parent = m_iters.back ();
-  GtkTreeIter *current = g_new (GtkTreeIter, 1);
-  ModelNode *node = new ModelNode ();
+  GtkTreeIter* parent = m_iters.back ();
+  GtkTreeIter* current = g_new (GtkTreeIter, 1);
+  ModelNode* node = new ModelNode ();
   node->type = ModelNode::NODE_VECTOR_ITEM;
   node->object = item;
   node->index = index;
   gtk_tree_store_append (m_treestore, current, parent);
-  gtk_tree_store_set (m_treestore, current,
-                      COL_NODE, node,
-                      -1);
+  gtk_tree_store_set (m_treestore, current, COL_NODE, node, -1);
   m_iters.push_back (current);
 }
 void
 ModelCreator::DoEndVisitArrayItem (void)
 {
-  GtkTreeIter *iter = m_iters.back ();
+  GtkTreeIter* iter = m_iters.back ();
   g_free (iter);
   m_iters.pop_back ();
 }
-} //end namespace ns3
+} // end namespace ns3

@@ -22,25 +22,27 @@
 #ifndef L2ROUTING_NET_DEVICE_H
 #define L2ROUTING_NET_DEVICE_H
 
-#include "ns3/node.h"
-#include "ns3/net-device.h"
-#include "ns3/mac48-address.h"
 #include "ns3/bridge-channel.h"
+#include "ns3/mac48-address.h"
 #include "ns3/mesh-l2-routing-protocol.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
 #include "ns3/random-variable-stream.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mesh
  *
  * \brief Virtual net device modeling mesh point.
  *
  * Mesh point is a virtual net device which is responsible for
- *   - Aggregating and coordinating 1..* real devices -- mesh interfaces, see MeshInterfaceDevice class.
+ *   - Aggregating and coordinating 1..* real devices -- mesh interfaces, see MeshInterfaceDevice
+ * class.
  *   - Hosting all mesh-related level 2 protocols.
  *
- * One of hosted L2 protocols must implement L2RoutingProtocol interface and is used for packets forwarding.
+ * One of hosted L2 protocols must implement L2RoutingProtocol interface and is used for packets
+ * forwarding.
  *
  * From the level 3 point of view MeshPointDevice is similar to BridgeNetDevice, but the packets,
  * which going through may be changed (because L2 protocols may require their own headers or tags).
@@ -63,8 +65,8 @@ public:
   /// \name Interfaces
   ///@{
   /**
-   * \brief Attach new interface to the station. Interface must support 48-bit MAC address and SendFrom method.
-   * \param port the port used
+   * \brief Attach new interface to the station. Interface must support 48-bit MAC address and
+   * SendFrom method. \param port the port used
    *
    * \attention Only MeshPointDevice can have IP address, but not individual interfaces.
    */
@@ -81,9 +83,8 @@ public:
   /**
    * \return vector of interfaces
    */
-  std::vector<Ptr<NetDevice> > GetInterfaces () const;
+  std::vector<Ptr<NetDevice>> GetInterfaces () const;
   ///@}
-
 
   /// \name Protocols
   ///@{
@@ -118,7 +119,8 @@ public:
   virtual bool IsPointToPoint () const;
   virtual bool IsBridge () const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode () const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp () const;
@@ -134,7 +136,7 @@ public:
    *  Print statistics counters
    *  \param os the output stream
    */
-  void Report (std::ostream & os) const;
+  void Report (std::ostream& os) const;
   /// Reset statistics counters
   void ResetStats ();
   ///@}
@@ -169,7 +171,7 @@ private:
    * \param packetType the packet type
    */
   void ReceiveFromDevice (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol,
-                          Address const &source, Address const &destination, PacketType packetType);
+                          Address const& source, Address const& destination, PacketType packetType);
   /**
    * Forward packet down to interfaces
    *
@@ -179,35 +181,34 @@ private:
    * \param src the source MAC address
    * \param dst the destination MAC address
    */
-  void Forward (Ptr<NetDevice> incomingPort, Ptr<const Packet> packet,
-                uint16_t protocol, const Mac48Address src,
-                const Mac48Address dst);
+  void Forward (Ptr<NetDevice> incomingPort, Ptr<const Packet> packet, uint16_t protocol,
+                const Mac48Address src, const Mac48Address dst);
   /**
-   * \brief Response callback for L2 routing protocol. This will be executed when routing information is ready.
+   * \brief Response callback for L2 routing protocol. This will be executed when routing
+   * information is ready.
    *
    * \param success     True is route found.
    * \param packet      Packet to send
    * \param src         Source MAC address
    * \param dst         Destination MAC address
    * \param protocol    Protocol ID
-   * \param iface       Interface to use (ID) for send (decided by routing protocol). All interfaces will be used if outIface = 0xffffffff
-   * \todo diagnose routing errors
+   * \param iface       Interface to use (ID) for send (decided by routing protocol). All interfaces
+   * will be used if outIface = 0xffffffff \todo diagnose routing errors
    */
-  void
-  DoSend (bool success, Ptr<Packet> packet, Mac48Address src, Mac48Address dst, uint16_t protocol,
-          uint32_t iface);
+  void DoSend (bool success, Ptr<Packet> packet, Mac48Address src, Mac48Address dst,
+               uint16_t protocol, uint32_t iface);
 
 private:
   /// Receive action
-  NetDevice::ReceiveCallback   m_rxCallback;
+  NetDevice::ReceiveCallback m_rxCallback;
   /// Promisc receive action
-  NetDevice::PromiscReceiveCallback  m_promiscRxCallback;
+  NetDevice::PromiscReceiveCallback m_promiscRxCallback;
   /// Mesh point MAC address, supposed to be the address of the first added interface
   Mac48Address m_address;
   /// Parent node
   Ptr<Node> m_node;
   /// List of interfaces
-  std::vector< Ptr<NetDevice> > m_ifaces;
+  std::vector<Ptr<NetDevice>> m_ifaces;
   /// If index
   uint32_t m_ifIndex;
   /// MTU in bytes

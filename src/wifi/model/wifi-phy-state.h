@@ -25,49 +25,50 @@
 #include "ns3/fatal-error.h"
 
 /**
-  * The state of the PHY layer.
-  */
+ * The state of the PHY layer.
+ */
 /// State enumeration
 enum WifiPhyState
 {
   /**
    * The PHY layer is IDLE.
-    */
+   */
   IDLE,
   /**
-    * The PHY layer has sense the medium busy through the CCA mechanism
-    */
+   * The PHY layer has sense the medium busy through the CCA mechanism
+   */
   CCA_BUSY,
   /**
-    * The PHY layer is sending a packet.
-    */
+   * The PHY layer is sending a packet.
+   */
   TX,
   /**
-    * The PHY layer is receiving a packet.
-    */
+   * The PHY layer is receiving a packet.
+   */
   RX,
   /**
-    * The PHY layer is switching to other channel.
-    */
+   * The PHY layer is switching to other channel.
+   */
   SWITCHING,
   /**
-    * The PHY layer is sleeping.
-    */
+   * The PHY layer is sleeping.
+   */
   SLEEP,
   /**
-    * The PHY layer is switched off.
-    */
+   * The PHY layer is switched off.
+   */
   OFF
 };
 
 /**
-* \brief Stream insertion operator.
-*
-* \param os the stream
-* \param state the state
-* \returns a reference to the stream
-*/
-inline std::ostream& operator<< (std::ostream& os, WifiPhyState state)
+ * \brief Stream insertion operator.
+ *
+ * \param os the stream
+ * \param state the state
+ * \returns a reference to the stream
+ */
+inline std::ostream&
+operator<< (std::ostream& os, WifiPhyState state)
 {
   switch (state)
     {

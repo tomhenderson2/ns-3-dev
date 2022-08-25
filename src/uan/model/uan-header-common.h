@@ -22,12 +22,12 @@
 #define UAN_HEADER_COMMON_H
 
 #include "ns3/header.h"
+#include "ns3/mac8-address.h"
 #include "ns3/nstime.h"
 #include "ns3/simulator.h"
-#include "ns3/mac8-address.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup uan
  *
@@ -35,8 +35,8 @@ namespace ns3 {
  */
 struct UanProtocolBits
 {
-  uint8_t  m_type : 4;            //!< type (4 bits)
-  uint8_t  m_protocolNumber : 4;  //!< protocol number (4 bits)
+  uint8_t m_type : 4; //!< type (4 bits)
+  uint8_t m_protocolNumber : 4; //!< protocol number (4 bits)
 };
 
 /**
@@ -75,7 +75,8 @@ public:
    * \param type Header type.
    * \param protocolNumber the layer 3 protocol number
    */
-  UanHeaderCommon (const Mac8Address src, const Mac8Address dest, uint8_t type, uint8_t protocolNumber);
+  UanHeaderCommon (const Mac8Address src, const Mac8Address dest, uint8_t type,
+                   uint8_t protocolNumber);
   /** Destructor */
   virtual ~UanHeaderCommon ();
 
@@ -141,14 +142,15 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual TypeId GetInstanceTypeId (void) const;
-private:
-  Mac8Address m_dest;  //!< The destination address.
-  Mac8Address m_src;   //!< The source address.
-  UanProtocolBits m_uanProtocolBits {0};  //!< The type and protocol bits
 
-};  // class UanHeaderCommon
+private:
+  Mac8Address m_dest; //!< The destination address.
+  Mac8Address m_src; //!< The source address.
+  UanProtocolBits m_uanProtocolBits{ 0 }; //!< The type and protocol bits
+
+}; // class UanHeaderCommon
 
 } // namespace ns3
 

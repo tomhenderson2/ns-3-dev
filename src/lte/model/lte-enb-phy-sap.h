@@ -18,17 +18,15 @@
  * Author: Marco Miozzo <mmiozzo@cttc.es>
  */
 
-
-
 #ifndef LTE_ENB_PHY_SAP_H
 #define LTE_ENB_PHY_SAP_H
 
-#include <ns3/packet.h>
 #include <ns3/ff-mac-common.h>
 #include <ns3/ff-mac-sched-sap.h>
+#include <ns3/packet.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class LteControlMessage;
 
 /**
@@ -55,14 +53,11 @@ public:
   virtual void SendLteControlMessage (Ptr<LteControlMessage> msg) = 0;
 
   /**
-  * \brief Get the delay from MAC to Channel expressed in TTIs
-  * \returns MAC channel TTI delay
-  */
+   * \brief Get the delay from MAC to Channel expressed in TTIs
+   * \returns MAC channel TTI delay
+   */
   virtual uint8_t GetMacChTtiDelay () = 0;
-
-
 };
-
 
 /**
  * Service Access Point (SAP) offered by the eNB-PHY to the eNB-MAC
@@ -74,7 +69,6 @@ class LteEnbPhySapUser
 {
 public:
   virtual ~LteEnbPhySapUser ();
-
 
   /**
    * Called by the Phy to notify the MAC of the reception of a new PHY-PDU
@@ -116,19 +110,14 @@ public:
    */
   virtual void UlInfoListElementHarqFeeback (UlInfoListElement_s params) = 0;
 
-
   /**
    * Notify the HARQ on the DL tranmission status
    *
    * \param params
    */
   virtual void DlInfoListElementHarqFeeback (DlInfoListElement_s params) = 0;
-
 };
 
-
-
 } // namespace ns3
-
 
 #endif // LTE_ENB_PHY_SAP_H

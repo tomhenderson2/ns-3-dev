@@ -15,19 +15,20 @@
  */
 
 #include "v4ping.h"
-#include "ns3/icmpv4.h"
+
 #include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/socket.h"
-#include "ns3/uinteger.h"
 #include "ns3/boolean.h"
+#include "ns3/icmpv4.h"
 #include "ns3/inet-socket-address.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/log.h"
 #include "ns3/packet.h"
+#include "ns3/socket.h"
 #include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("V4Ping");
 
 NS_OBJECT_ENSURE_REGISTERED (V4Ping);
@@ -35,43 +36,38 @@ NS_OBJECT_ENSURE_REGISTERED (V4Ping);
 TypeId
 V4Ping::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::V4Ping")
-    .SetParent<Application> ()
-    .SetGroupName("Internet-Apps")
-    .AddConstructor<V4Ping> ()
-    .AddAttribute ("Remote",
-                   "The address of the machine we want to ping.",
-                   Ipv4AddressValue (),
-                   MakeIpv4AddressAccessor (&V4Ping::m_remote),
-                   MakeIpv4AddressChecker ())
-    .AddAttribute ("Verbose",
-                   "Produce usual output.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&V4Ping::m_verbose),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Interval", "Wait  interval  seconds between sending each packet.",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&V4Ping::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("Size", "The number of data bytes to be sent, real packet will be 8 (ICMP) + 20 (IP) bytes longer.",
-                   UintegerValue (56),
-                   MakeUintegerAccessor (&V4Ping::m_size),
-                   MakeUintegerChecker<uint32_t> (16))
-    .AddTraceSource ("Rtt",
-                     "The rtt calculated by the ping.",
-                     MakeTraceSourceAccessor (&V4Ping::m_traceRtt),
-                     "ns3::Time::TracedCallback");
+  static TypeId tid
+      = TypeId ("ns3::V4Ping")
+            .SetParent<Application> ()
+            .SetGroupName ("Internet-Apps")
+            .AddConstructor<V4Ping> ()
+            .AddAttribute ("Remote", "The address of the machine we want to ping.",
+                           Ipv4AddressValue (), MakeIpv4AddressAccessor (&V4Ping::m_remote),
+                           MakeIpv4AddressChecker ())
+            .AddAttribute ("Verbose", "Produce usual output.", BooleanValue (false),
+                           MakeBooleanAccessor (&V4Ping::m_verbose), MakeBooleanChecker ())
+            .AddAttribute ("Interval", "Wait  interval  seconds between sending each packet.",
+                           TimeValue (Seconds (1)), MakeTimeAccessor (&V4Ping::m_interval),
+                           MakeTimeChecker ())
+            .AddAttribute ("Size",
+                           "The number of data bytes to be sent, real packet will be 8 (ICMP) + 20 "
+                           "(IP) bytes longer.",
+                           UintegerValue (56), MakeUintegerAccessor (&V4Ping::m_size),
+                           MakeUintegerChecker<uint32_t> (16))
+            .AddTraceSource ("Rtt", "The rtt calculated by the ping.",
+                             MakeTraceSourceAccessor (&V4Ping::m_traceRtt),
+                             "ns3::Time::TracedCallback");
   ;
   return tid;
 }
 
 V4Ping::V4Ping ()
-  : m_interval (Seconds (1)),
-    m_size (56),
-    m_socket (0),
-    m_seq (0),
-    m_verbose (false),
-    m_recv (0)
+    : m_interval (Seconds (1))
+    , m_size (56)
+    , m_socket (0)
+    , m_seq (0)
+    , m_verbose (false)
+    , m_recv (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -136,18 +132,17 @@ V4Ping::Receive (Ptr<Socket> socket)
 
           if (i != m_sent.end () && echo.GetIdentifier () == 0)
             {
-              uint32_t * buf = new uint32_t [m_size];
+              uint32_t* buf = new uint32_t[m_size];
               uint32_t dataSize = echo.GetDataSize ();
               uint32_t nodeId;
               uint32_t appId;
               if (dataSize == m_size)
                 {
-                  echo.GetData ((uint8_t *)buf);
-                  Read32 ((const uint8_t *) &buf[0], nodeId);
-                  Read32 ((const uint8_t *) &buf[1], appId);
+                  echo.GetData ((uint8_t*)buf);
+                  Read32 ((const uint8_t*)&buf[0], nodeId);
+                  Read32 ((const uint8_t*)&buf[1], appId);
 
-                  if (nodeId == GetNode ()->GetId () &&
-                      appId == GetApplicationId ())
+                  if (nodeId == GetNode ()->GetId () && appId == GetApplicationId ())
                     {
                       Time sendTime = i->second;
                       NS_ASSERT (Simulator::Now () >= sendTime);
@@ -176,9 +171,9 @@ V4Ping::Receive (Ptr<Socket> socket)
 // Writes data to buffer in little-endian format; least significant byte
 // of data is at lowest buffer address
 void
-V4Ping::Write32 (uint8_t *buffer, const uint32_t data)
+V4Ping::Write32 (uint8_t* buffer, const uint32_t data)
 {
-  NS_LOG_FUNCTION (this << (void *) buffer << data);
+  NS_LOG_FUNCTION (this << (void*)buffer << data);
   buffer[0] = (data >> 0) & 0xff;
   buffer[1] = (data >> 8) & 0xff;
   buffer[2] = (data >> 16) & 0xff;
@@ -187,9 +182,9 @@ V4Ping::Write32 (uint8_t *buffer, const uint32_t data)
 
 // Writes data from a little-endian formatted buffer to data
 void
-V4Ping::Read32 (const uint8_t *buffer, uint32_t &data)
+V4Ping::Read32 (const uint8_t* buffer, uint32_t& data)
 {
-  NS_LOG_FUNCTION (this << (void *) buffer << data);
+  NS_LOG_FUNCTION (this << (void*)buffer << data);
   data = (buffer[3] << 24) + (buffer[2] << 16) + (buffer[1] << 8) + buffer[0];
 }
 
@@ -212,16 +207,17 @@ V4Ping::Send ()
   // be too surprised when you see that this is a little endian convention.
   //
   uint8_t* data = new uint8_t[m_size];
-  for (uint32_t i = 0; i < m_size; ++i) data[i] = 0;
+  for (uint32_t i = 0; i < m_size; ++i)
+    data[i] = 0;
   NS_ASSERT (m_size >= 16);
 
   uint32_t tmp = GetNode ()->GetId ();
-  Write32 (&data[0 * sizeof(uint32_t)], tmp);
+  Write32 (&data[0 * sizeof (uint32_t)], tmp);
 
   tmp = GetApplicationId ();
-  Write32 (&data[1 * sizeof(uint32_t)], tmp);
+  Write32 (&data[1 * sizeof (uint32_t)], tmp);
 
-  Ptr<Packet> dataPacket = Create<Packet> ((uint8_t *) data, m_size);
+  Ptr<Packet> dataPacket = Create<Packet> ((uint8_t*)data, m_size);
   echo.SetData (dataPacket);
   p->AddHeader (echo);
   Icmpv4Header header;
@@ -246,7 +242,8 @@ V4Ping::StartApplication (void)
   m_started = Simulator::Now ();
   if (m_verbose)
     {
-      std::cout << "PING " << m_remote << " - " << m_size << " bytes of data - " << m_size + 28 << " bytes including ICMP and IPv4 headers.\n";
+      std::cout << "PING " << m_remote << " - " << m_size << " bytes of data - " << m_size + 28
+                << " bytes including ICMP and IPv4 headers.\n";
     }
 
   m_socket = Socket::CreateSocket (GetNode (), TypeId::LookupByName ("ns3::Ipv4RawSocketFactory"));
@@ -288,11 +285,9 @@ V4Ping::StopApplication (void)
 
       if (m_avgRtt.Count () > 0)
         os << "rtt min/avg/max/mdev = " << m_avgRtt.Min () << "/" << m_avgRtt.Avg () << "/"
-           << m_avgRtt.Max () << "/" << m_avgRtt.Stddev ()
-           << " ms\n";
+           << m_avgRtt.Max () << "/" << m_avgRtt.Stddev () << " ms\n";
       std::cout << os.str ();
     }
 }
-
 
 } // namespace ns3

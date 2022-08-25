@@ -18,15 +18,17 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include <cmath>
-#include "ns3/packet.h"
 #include "wifi-utils.h"
+
 #include "ctrl-headers.h"
+#include "ns3/packet.h"
 #include "wifi-mac-header.h"
 #include "wifi-mac-trailer.h"
 
-namespace ns3 {
+#include <cmath>
 
+namespace ns3
+{
 double
 DbToRatio (double dB)
 {
@@ -126,7 +128,7 @@ AddWifiMacTrailer (Ptr<Packet> packet)
 }
 
 uint32_t
-GetSize (Ptr<const Packet> packet, const WifiMacHeader *hdr, bool isAmpdu)
+GetSize (Ptr<const Packet> packet, const WifiMacHeader* hdr, bool isAmpdu)
 {
   uint32_t size;
   WifiMacTrailer fcs;
@@ -141,4 +143,4 @@ GetSize (Ptr<const Packet> packet, const WifiMacHeader *hdr, bool isAmpdu)
   return size;
 }
 
-} //namespace ns3
+} // namespace ns3

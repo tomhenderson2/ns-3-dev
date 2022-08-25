@@ -24,8 +24,8 @@
 #include <ostream>
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wifi
  * The different BlockAck variants.
@@ -44,7 +44,7 @@ struct BlockAckType
     MULTI_TID,
     MULTI_STA
   };
-  enum Variant m_variant;           //!< Block Ack variant
+  enum Variant m_variant; //!< Block Ack variant
   std::vector<uint8_t> m_bitmapLen; //!< Length (bytes) of included bitmaps
 
   /**
@@ -84,9 +84,9 @@ struct BlockAckReqType
     EXTENDED_COMPRESSED,
     MULTI_TID
   };
-  enum Variant m_variant;           //!< Block Ack Request variant
-  uint8_t m_nSeqControls;           //!< Number of included Starting Sequence Control fields.
-                                    //!< This member is added for future support of Multi-TID BARs
+  enum Variant m_variant; //!< Block Ack Request variant
+  uint8_t m_nSeqControls; //!< Number of included Starting Sequence Control fields.
+                          //!< This member is added for future support of Multi-TID BARs
 
   /**
    * Default constructor for BlockAckReqType.
@@ -115,7 +115,7 @@ struct BlockAckReqType
  * \param type block ack type
  * \return std::ostream
  */
-std::ostream &operator << (std::ostream &os, const BlockAckType &type);
+std::ostream& operator<< (std::ostream& os, const BlockAckType& type);
 
 /**
  * Serialize BlockAckReqType to ostream in a human-readable form.
@@ -124,8 +124,8 @@ std::ostream &operator << (std::ostream &os, const BlockAckType &type);
  * \param type block ack request type
  * \return std::ostream
  */
-std::ostream &operator << (std::ostream &os, const BlockAckReqType &type);
+std::ostream& operator<< (std::ostream& os, const BlockAckReqType& type);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* BLOCK_ACK_TYPE_H */

@@ -18,12 +18,14 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "tag-buffer.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
+
 #include <cstring>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TagBuffer");
 
 #ifndef TAG_BUFFER_USE_INLINE
@@ -53,7 +55,6 @@ TagBuffer::WriteU32 (uint32_t data)
   WriteU8 ((data >> 16) & 0xff);
   WriteU8 ((data >> 24) & 0xff);
 }
-
 
 uint8_t
 TagBuffer::ReadU8 (void)
@@ -97,7 +98,6 @@ TagBuffer::ReadU32 (void)
 
 #endif /* TAG_BUFFER_USE_INLINE */
 
-
 void
 TagBuffer::WriteU64 (uint64_t data)
 {
@@ -115,14 +115,14 @@ void
 TagBuffer::WriteDouble (double v)
 {
   NS_LOG_FUNCTION (this << v);
-  uint8_t *buf = (uint8_t *)&v;
+  uint8_t* buf = (uint8_t*)&v;
   for (uint32_t i = 0; i < sizeof (double); ++i, ++buf)
     {
       WriteU8 (*buf);
     }
 }
 void
-TagBuffer::Write (const uint8_t *buffer, uint32_t size)
+TagBuffer::Write (const uint8_t* buffer, uint32_t size)
 {
   NS_LOG_FUNCTION (this << &buffer << size);
   for (uint32_t i = 0; i < size; ++i, ++buffer)
@@ -165,7 +165,7 @@ TagBuffer::ReadDouble (void)
 {
   NS_LOG_FUNCTION (this);
   double v;
-  uint8_t *buf = (uint8_t *)&v;
+  uint8_t* buf = (uint8_t*)&v;
   for (uint32_t i = 0; i < sizeof (double); ++i, ++buf)
     {
       *buf = ReadU8 ();
@@ -173,16 +173,16 @@ TagBuffer::ReadDouble (void)
   return v;
 }
 void
-TagBuffer::Read (uint8_t *buffer, uint32_t size)
+TagBuffer::Read (uint8_t* buffer, uint32_t size)
 {
   NS_LOG_FUNCTION (this << &buffer << size);
   std::memcpy (buffer, m_current, size);
   m_current += size;
   NS_ASSERT (m_current <= m_end);
 }
-TagBuffer::TagBuffer (uint8_t *start, uint8_t *end)
-  : m_current (start),
-    m_end (end)
+TagBuffer::TagBuffer (uint8_t* start, uint8_t* end)
+    : m_current (start)
+    , m_end (end)
 {
   NS_LOG_FUNCTION (this << &start << &end);
 }
@@ -202,10 +202,9 @@ TagBuffer::CopyFrom (TagBuffer o)
   NS_ASSERT (o.m_end >= o.m_current);
   NS_ASSERT (m_end >= m_current);
   uintptr_t size = o.m_end - o.m_current;
-  NS_ASSERT (size <= (uintptr_t)(m_end - m_current));
+  NS_ASSERT (size <= (uintptr_t) (m_end - m_current));
   std::memcpy (m_current, o.m_current, size);
   m_current += size;
 }
 
 } // namespace ns3
-

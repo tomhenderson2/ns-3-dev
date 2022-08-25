@@ -22,10 +22,11 @@
 
 #include "ns3/buffer.h"
 #include "ns3/header.h"
+
 #include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
   * \ingroup packet
   *
@@ -64,7 +65,6 @@ namespace ns3 {
 class SllHeader : public Header
 {
 public:
-
   /**
    * Type of the packet.
    */
@@ -74,7 +74,7 @@ public:
     BROADCAST_BY_PEER = 1, /**< packet was broadcast by somebody else */
     MULTICAST_BY_PEER = 2, /**< packet was multicast, but not broadcast, by somebody else */
     INTERCEPTED_PACKET = 3, /**< packet was sent to somebody else by somebody else **/
-    SENT_BY_US  /**< the packet was sent by us */
+    SENT_BY_US /**< the packet was sent by us */
   };
 
   /**
@@ -88,7 +88,8 @@ public:
 
   /**
    * \return ARP header type field in network byte order
-   *  The ARPHRD_ type field is in network byte order; it contains a Linux ARPHRD_ value for the link-layer device type.
+   *  The ARPHRD_ type field is in network byte order; it contains a Linux ARPHRD_ value for the
+   * link-layer device type.
    */
   uint16_t GetArpType () const;
 
@@ -113,15 +114,15 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 protected:
   // declared in packet order
-  PacketType m_packetType;  /**< Packet type */
-  uint16_t m_arphdType;     /**< ARP protocol hardware identifier */
+  PacketType m_packetType; /**< Packet type */
+  uint16_t m_arphdType; /**< ARP protocol hardware identifier */
   uint16_t m_addressLength; /**< Address length */
-  uint64_t m_address;       /**< Address */
-  uint16_t m_protocolType;  /**< protocol type */
+  uint64_t m_address; /**< Address */
+  uint16_t m_protocolType; /**< protocol type */
 };
 
 } // namespace ns3

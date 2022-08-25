@@ -18,26 +18,28 @@
  * Author: Mohamed Amine Ismail <amine.ismail@sophia.inria.fr>
  *                              <amine.ismail@udcast.com>
  */
-#include "ns3/log.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/nstime.h"
+#include "udp-trace-client.h"
+
+#include "ns3/boolean.h"
 #include "ns3/inet-socket-address.h"
 #include "ns3/inet6-socket-address.h"
-#include "ns3/socket.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/log.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
 #include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
-#include "ns3/packet.h"
-#include "ns3/uinteger.h"
-#include "ns3/boolean.h"
+#include "ns3/socket.h"
 #include "ns3/string.h"
+#include "ns3/uinteger.h"
 #include "seq-ts-header.h"
-#include "udp-trace-client.h"
-#include <cstdlib>
+
 #include <cstdio>
+#include <cstdlib>
 #include <fstream>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("UdpTraceClient");
 
 NS_OBJECT_ENSURE_REGISTERED (UdpTraceClient);
@@ -45,53 +47,40 @@ NS_OBJECT_ENSURE_REGISTERED (UdpTraceClient);
 /**
  * \brief Default trace to send
  */
-struct UdpTraceClient::TraceEntry UdpTraceClient::g_defaultEntries[] = {
-  { 0, 534, 'I'},
-  { 40, 1542, 'P'},
-  { 120, 134, 'B'},
-  { 80, 390, 'B'},
-  { 240, 765, 'P'},
-  { 160, 407, 'B'},
-  { 200, 504, 'B'},
-  { 360, 903, 'P'},
-  { 280, 421, 'B'},
-  { 320, 587, 'B'}
-};
+struct UdpTraceClient::TraceEntry UdpTraceClient::g_defaultEntries[]
+    = { { 0, 534, 'I' },   { 40, 1542, 'P' }, { 120, 134, 'B' }, { 80, 390, 'B' },
+        { 240, 765, 'P' }, { 160, 407, 'B' }, { 200, 504, 'B' }, { 360, 903, 'P' },
+        { 280, 421, 'B' }, { 320, 587, 'B' } };
 
 TypeId
 UdpTraceClient::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UdpTraceClient")
-    .SetParent<Application> ()
-    .SetGroupName("Applications")
-    .AddConstructor<UdpTraceClient> ()
-    .AddAttribute ("RemoteAddress",
-                   "The destination Address of the outbound packets",
-                   AddressValue (),
-                   MakeAddressAccessor (&UdpTraceClient::m_peerAddress),
-                   MakeAddressChecker ())
-    .AddAttribute ("RemotePort",
-                   "The destination port of the outbound packets",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&UdpTraceClient::m_peerPort),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("MaxPacketSize",
-                   "The maximum size of a packet (including the SeqTsHeader, 12 bytes).",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&UdpTraceClient::m_maxPacketSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("TraceFilename",
-                   "Name of file to load a trace from. By default, uses a hardcoded trace.",
-                   StringValue (""),
-                   MakeStringAccessor (&UdpTraceClient::SetTraceFile),
-                   MakeStringChecker ())
-    .AddAttribute ("TraceLoop",
-                   "Loops through the trace file, starting again once it is over.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&UdpTraceClient::SetTraceLoop),
-                   MakeBooleanChecker ())
+  static TypeId tid
+      = TypeId ("ns3::UdpTraceClient")
+            .SetParent<Application> ()
+            .SetGroupName ("Applications")
+            .AddConstructor<UdpTraceClient> ()
+            .AddAttribute ("RemoteAddress", "The destination Address of the outbound packets",
+                           AddressValue (), MakeAddressAccessor (&UdpTraceClient::m_peerAddress),
+                           MakeAddressChecker ())
+            .AddAttribute ("RemotePort", "The destination port of the outbound packets",
+                           UintegerValue (100), MakeUintegerAccessor (&UdpTraceClient::m_peerPort),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("MaxPacketSize",
+                           "The maximum size of a packet (including the SeqTsHeader, 12 bytes).",
+                           UintegerValue (1024),
+                           MakeUintegerAccessor (&UdpTraceClient::m_maxPacketSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("TraceFilename",
+                           "Name of file to load a trace from. By default, uses a hardcoded trace.",
+                           StringValue (""), MakeStringAccessor (&UdpTraceClient::SetTraceFile),
+                           MakeStringChecker ())
+            .AddAttribute ("TraceLoop",
+                           "Loops through the trace file, starting again once it is over.",
+                           BooleanValue (true), MakeBooleanAccessor (&UdpTraceClient::SetTraceLoop),
+                           MakeBooleanChecker ())
 
-  ;
+      ;
   return tid;
 }
 
@@ -104,8 +93,7 @@ UdpTraceClient::UdpTraceClient ()
   m_maxPacketSize = 1400;
 }
 
-UdpTraceClient::UdpTraceClient (Ipv4Address ip, uint16_t port,
-                                char *traceFile)
+UdpTraceClient::UdpTraceClient (Ipv4Address ip, uint16_t port, char* traceFile)
 {
   NS_LOG_FUNCTION (this);
   m_sent = 0;
@@ -165,13 +153,12 @@ UdpTraceClient::SetMaxPacketSize (uint16_t maxPacketSize)
   m_maxPacketSize = maxPacketSize;
 }
 
-
-uint16_t UdpTraceClient::GetMaxPacketSize (void)
+uint16_t
+UdpTraceClient::GetMaxPacketSize (void)
 {
   NS_LOG_FUNCTION (this);
   return m_maxPacketSize;
 }
-
 
 void
 UdpTraceClient::DoDispose (void)
@@ -256,21 +243,23 @@ UdpTraceClient::StartApplication (void)
     {
       TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
       m_socket = Socket::CreateSocket (GetNode (), tid);
-      if (Ipv4Address::IsMatchingType(m_peerAddress) == true)
+      if (Ipv4Address::IsMatchingType (m_peerAddress) == true)
         {
           if (m_socket->Bind () == -1)
             {
               NS_FATAL_ERROR ("Failed to bind socket");
             }
-          m_socket->Connect (InetSocketAddress (Ipv4Address::ConvertFrom (m_peerAddress), m_peerPort));
+          m_socket->Connect (
+              InetSocketAddress (Ipv4Address::ConvertFrom (m_peerAddress), m_peerPort));
         }
-      else if (Ipv6Address::IsMatchingType(m_peerAddress) == true)
+      else if (Ipv6Address::IsMatchingType (m_peerAddress) == true)
         {
           if (m_socket->Bind6 () == -1)
             {
               NS_FATAL_ERROR ("Failed to bind socket");
             }
-          m_socket->Connect (Inet6SocketAddress (Ipv6Address::ConvertFrom (m_peerAddress), m_peerPort));
+          m_socket->Connect (
+              Inet6SocketAddress (Ipv6Address::ConvertFrom (m_peerAddress), m_peerPort));
         }
       else if (InetSocketAddress::IsMatchingType (m_peerAddress) == true)
         {
@@ -293,7 +282,7 @@ UdpTraceClient::StartApplication (void)
           NS_ASSERT_MSG (false, "Incompatible address type: " << m_peerAddress);
         }
     }
-  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_socket->SetAllowBroadcast (true);
   m_sendEvent = Simulator::Schedule (Seconds (0.0), &UdpTraceClient::Send, this);
 }
@@ -311,7 +300,7 @@ UdpTraceClient::SendPacket (uint32_t size)
   NS_LOG_FUNCTION (this << size);
   Ptr<Packet> p;
   uint32_t packetSize;
-  if (size>12)
+  if (size > 12)
     {
       packetSize = size - 12; // 12 is the size of the SeqTsHeader
     }
@@ -325,11 +314,11 @@ UdpTraceClient::SendPacket (uint32_t size)
   p->AddHeader (seqTs);
 
   std::stringstream addressString;
-  if (Ipv4Address::IsMatchingType(m_peerAddress) == true)
+  if (Ipv4Address::IsMatchingType (m_peerAddress) == true)
     {
       addressString << Ipv4Address::ConvertFrom (m_peerAddress);
     }
-  else if (Ipv6Address::IsMatchingType(m_peerAddress) == true)
+  else if (Ipv6Address::IsMatchingType (m_peerAddress) == true)
     {
       addressString << Ipv6Address::ConvertFrom (m_peerAddress);
     }
@@ -341,13 +330,11 @@ UdpTraceClient::SendPacket (uint32_t size)
   if ((m_socket->Send (p)) >= 0)
     {
       ++m_sent;
-      NS_LOG_INFO ("Sent " << size << " bytes to "
-                           << addressString.str ());
+      NS_LOG_INFO ("Sent " << size << " bytes to " << addressString.str ());
     }
   else
     {
-      NS_LOG_INFO ("Error while sending " << size << " bytes to "
-                                          << addressString.str ());
+      NS_LOG_INFO ("Error while sending " << size << " bytes to " << addressString.str ());
     }
 }
 
@@ -360,7 +347,7 @@ UdpTraceClient::Send (void)
 
   bool cycled = false;
   Ptr<Packet> p;
-  struct TraceEntry *entry = &m_entries[m_currentEntry];
+  struct TraceEntry* entry = &m_entries[m_currentEntry];
   do
     {
       for (uint32_t i = 0; i < entry->packetSize / m_maxPacketSize; i++)
@@ -383,7 +370,8 @@ UdpTraceClient::Send (void)
 
   if (!cycled || m_traceLoop)
     {
-      m_sendEvent = Simulator::Schedule (MilliSeconds (entry->timeToSend), &UdpTraceClient::Send, this);
+      m_sendEvent
+          = Simulator::Schedule (MilliSeconds (entry->timeToSend), &UdpTraceClient::Send, this);
     }
 }
 

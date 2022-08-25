@@ -18,15 +18,15 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "wifi-default-protection-manager.h"
-#include "wifi-tx-parameters.h"
+
+#include "ns3/log.h"
 #include "wifi-mac-queue-item.h"
 #include "wifi-mac.h"
+#include "wifi-tx-parameters.h"
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WifiDefaultProtectionManager");
 
 NS_OBJECT_ENSURE_REGISTERED (WifiDefaultProtectionManager);
@@ -35,10 +35,9 @@ TypeId
 WifiDefaultProtectionManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WifiDefaultProtectionManager")
-    .SetParent<WifiProtectionManager> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<WifiDefaultProtectionManager> ()
-  ;
+                          .SetParent<WifiProtectionManager> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<WifiDefaultProtectionManager> ();
   return tid;
 }
 
@@ -62,8 +61,7 @@ WifiDefaultProtectionManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
   // by an MU-RTS). Until MU-RTS is implemented, we disable protection also for:
   // - Trigger Frames
   // - DL MU PPDUs containing more than one PSDU
-  if (txParams.m_txVector.IsUlMu ()
-      || mpdu->GetHeader ().IsTrigger ()
+  if (txParams.m_txVector.IsUlMu () || mpdu->GetHeader ().IsTrigger ()
       || (txParams.m_txVector.IsDlMu () && txParams.GetPsduInfoMap ().size () > 1))
     {
       if (txParams.m_protection)
@@ -161,9 +159,10 @@ WifiDefaultProtectionManager::GetPsduProtection (const WifiMacHeader& hdr, uint3
   if (m_mac->GetWifiRemoteStationManager ()->NeedRts (hdr, size))
     {
       WifiRtsCtsProtection* protection = new WifiRtsCtsProtection;
-      protection->rtsTxVector = m_mac->GetWifiRemoteStationManager ()->GetRtsTxVector (hdr.GetAddr1 ());
-      protection->ctsTxVector = m_mac->GetWifiRemoteStationManager ()->GetCtsTxVector (hdr.GetAddr1 (),
-                                                                                       protection->rtsTxVector.GetMode ());
+      protection->rtsTxVector
+          = m_mac->GetWifiRemoteStationManager ()->GetRtsTxVector (hdr.GetAddr1 ());
+      protection->ctsTxVector = m_mac->GetWifiRemoteStationManager ()->GetCtsTxVector (
+          hdr.GetAddr1 (), protection->rtsTxVector.GetMode ());
       return std::unique_ptr<WifiProtection> (protection);
     }
 
@@ -179,4 +178,4 @@ WifiDefaultProtectionManager::GetPsduProtection (const WifiMacHeader& hdr, uint3
   return std::unique_ptr<WifiProtection> (new WifiNoProtection ());
 }
 
-} //namespace ns3
+} // namespace ns3

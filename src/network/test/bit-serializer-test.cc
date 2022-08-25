@@ -17,12 +17,13 @@
  *
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
+#include "ns3/bit-deserializer.h"
+#include "ns3/bit-serializer.h"
+#include "ns3/test.h"
+
 #include <cstdarg>
 #include <iostream>
 #include <sstream>
-#include "ns3/test.h"
-#include "ns3/bit-serializer.h"
-#include "ns3/bit-deserializer.h"
 
 using namespace ns3;
 
@@ -40,10 +41,12 @@ public:
 };
 
 BitSerializerTest::BitSerializerTest ()
-  : TestCase ("BitSerializer")
-{}
+    : TestCase ("BitSerializer")
+{
+}
 
-void BitSerializerTest::DoRun ()
+void
+BitSerializerTest::DoRun ()
 {
   BitSerializer testBitSerializer1;
 
@@ -53,7 +56,9 @@ void BitSerializerTest::DoRun ()
 
   std::vector<uint8_t> result = testBitSerializer1.GetBytes ();
   NS_TEST_EXPECT_MSG_EQ ((result[0] == 0xab) && (result[1] == 0xc0), true,
-                         "Incorrect serialization " << std::hex << +result[0] << +result[1] << " instead of " << 0xab << " " << 0xc0 << std::dec);
+                         "Incorrect serialization " << std::hex << +result[0] << +result[1]
+                                                    << " instead of " << 0xab << " " << 0xc0
+                                                    << std::dec);
 
   BitSerializer testBitSerializer2;
 
@@ -65,7 +70,9 @@ void BitSerializerTest::DoRun ()
 
   result = testBitSerializer2.GetBytes ();
   NS_TEST_EXPECT_MSG_EQ ((result[0] == 0x0a) && (result[1] == 0xbc), true,
-                         "Incorrect serialization " << std::hex << +result[0] << +result[1] << " instead of " << 0x0a << " " << 0xbc << std::dec);
+                         "Incorrect serialization " << std::hex << +result[0] << +result[1]
+                                                    << " instead of " << 0x0a << " " << 0xbc
+                                                    << std::dec);
 }
 
 /**
@@ -82,10 +89,12 @@ public:
 };
 
 BitDeserializerTest::BitDeserializerTest ()
-  : TestCase ("BitDeserializer")
-{}
+    : TestCase ("BitDeserializer")
+{
+}
 
-void BitDeserializerTest::DoRun ()
+void
+BitDeserializerTest::DoRun ()
 {
   uint16_t nibble1;
   uint16_t nibble2;
@@ -104,8 +113,10 @@ void BitDeserializerTest::DoRun ()
   result = (nibble1 == 0x55) && (nibble2 == 0x7) && (nibble3 == 0x0);
 
   NS_TEST_EXPECT_MSG_EQ (result, true,
-                         "Incorrect deserialization " << std::hex << nibble1 << " " << nibble2 << " " << nibble3 <<
-                         " << instead of " << " " << 0x55 << " " << 0x7 << " " << 0x0 << std::dec);
+                         "Incorrect deserialization " << std::hex << nibble1 << " " << nibble2
+                                                      << " " << nibble3 << " << instead of "
+                                                      << " " << 0x55 << " " << 0x7 << " " << 0x0
+                                                      << std::dec);
 
   BitDeserializer testBitDeserializer2;
   std::vector<uint8_t> test2;
@@ -120,9 +131,10 @@ void BitDeserializerTest::DoRun ()
   result = (nibble1 == 0x55) && (nibble2 == 0x7) && (nibble3 == 0x0);
 
   NS_TEST_EXPECT_MSG_EQ (result, true,
-                         "Incorrect deserialization " << std::hex << nibble1 << " " << nibble2 << " " << nibble3 <<
-                         " << instead of " << " " << 0x55 << " " << 0x7 << " " << 0x0 << std::dec);
-
+                         "Incorrect deserialization " << std::hex << nibble1 << " " << nibble2
+                                                      << " " << nibble3 << " << instead of "
+                                                      << " " << 0x55 << " " << 0x7 << " " << 0x0
+                                                      << std::dec);
 }
 
 /**
@@ -137,9 +149,8 @@ public:
   BitSerializerTestSuite ();
 };
 
-
 BitSerializerTestSuite::BitSerializerTestSuite ()
-  : TestSuite ("bit-serializer", UNIT)
+    : TestSuite ("bit-serializer", UNIT)
 {
   AddTestCase (new BitSerializerTest, TestCase::QUICK);
   AddTestCase (new BitDeserializerTest, TestCase::QUICK);

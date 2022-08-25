@@ -32,17 +32,18 @@
 #ifndef DSR_OPTION_HEADER_H
 #define DSR_OPTION_HEADER_H
 
-#include <ostream>
-#include <algorithm>
-
 #include "ns3/header.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
+#include <algorithm>
+#include <ostream>
 
+namespace ns3
+{
 class Time;
-namespace dsr {
+namespace dsr
+{
 /**
  * \class DsrOptionHeader
  * \brief Header for Dsr Options.
@@ -56,8 +57,8 @@ public:
    */
   struct Alignment
   {
-    uint8_t factor;   /**< Factor */
-    uint8_t offset;   /**< Offset */
+    uint8_t factor; /**< Factor */
+    uint8_t offset; /**< Offset */
   };
   /**
    * \brief Get the type identificator.
@@ -101,7 +102,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -171,7 +172,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -220,7 +221,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -348,7 +349,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -440,7 +441,6 @@ private:
   \endverbatim
 */
 
-
 class DsrOptionRrepHeader : public DsrOptionHeader
 {
 public:
@@ -499,7 +499,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -528,8 +528,8 @@ private:
    */
   Ipv4Address m_address;
   /**
-    * \brief type def A vector of IPv4 Address.
-    */
+   * \brief type def A vector of IPv4 Address.
+   */
   typedef std::vector<Ipv4Address> VectorIpv4Address_t;
   /**
    * \brief The vector of Nodes' IPv4 Address.
@@ -639,7 +639,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -667,7 +667,7 @@ public:
    *
    * \param [in] header The DsrOptionsSRHeader
    */
-  typedef void (*TracedCallback)(const DsrOptionSRHeader & header);
+  typedef void (*TracedCallback) (const DsrOptionSRHeader& header);
 
 private:
   /**
@@ -683,8 +683,8 @@ private:
    */
   uint8_t m_salvage;
   /**
-    * \brief A vector of IPv4 Address.
-    */
+   * \brief A vector of IPv4 Address.
+   */
   typedef std::vector<Ipv4Address> VectorIpv4Address_t;
   /**
    * \brief The vector of Nodes' IPv4 Address.
@@ -720,9 +720,9 @@ private:
 /// Error type
 enum ErrorType
 {
-  NODE_UNREACHABLE  = 1,   // !< NODE_UNREACHABLE
-  FLOW_STATE_NOT_SUPPORTED  = 2,   // !< FLOW_STATE_NOT_SUPPORTED
-  OPTION_NOT_SUPPORTED  = 3,   // !< OPTION_NOT_SUPPORTED
+  NODE_UNREACHABLE = 1, // !< NODE_UNREACHABLE
+  FLOW_STATE_NOT_SUPPORTED = 2, // !< FLOW_STATE_NOT_SUPPORTED
+  OPTION_NOT_SUPPORTED = 3, // !< OPTION_NOT_SUPPORTED
 };
 
 class DsrOptionRerrHeader : public DsrOptionHeader
@@ -790,7 +790,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -817,23 +817,23 @@ private:
   /**
    * \brief The error type or route error option
    */
-  uint8_t        m_errorType;
+  uint8_t m_errorType;
   /**
    * \brief The salavage field
    */
-  uint8_t        m_salvage;
+  uint8_t m_salvage;
   /**
    * \brief The specific error message length
    */
-  uint16_t       m_errorLength;
+  uint16_t m_errorLength;
   /**
    * \brief The error source address
    */
-  Ipv4Address    m_errorSrcAddress;
+  Ipv4Address m_errorSrcAddress;
   /**
    * \brief The error destination address
    */
-  Ipv4Address    m_errorDstAddress;
+  Ipv4Address m_errorDstAddress;
   /**
    * \brief The anonymous data of this option
    */
@@ -945,7 +945,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -972,27 +972,27 @@ private:
   /**
    * \brief The error type or route error option
    */
-  uint8_t        m_errorType;
+  uint8_t m_errorType;
   /**
    * \brief The salavage field
    */
-  uint8_t        m_salvage;
+  uint8_t m_salvage;
   /**
    * \brief The error source address
    */
-  Ipv4Address    m_errorSrcAddress;
+  Ipv4Address m_errorSrcAddress;
   /**
    * \brief The error destination address
    */
-  Ipv4Address    m_errorDstAddress;
+  Ipv4Address m_errorDstAddress;
   /**
    * \brief The unreachable node address
    */
-  Ipv4Address    m_unreachNode;
+  Ipv4Address m_unreachNode;
   /**
    * \brief The original destination address
    */
-  Ipv4Address    m_originalDst;
+  Ipv4Address m_originalDst;
 };
 
 /**
@@ -1091,7 +1091,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -1118,23 +1118,23 @@ private:
   /**
    * \brief The error type or route error option
    */
-  uint8_t        m_errorType;
+  uint8_t m_errorType;
   /**
    * \brief The salavage field
    */
-  uint8_t        m_salvage;
+  uint8_t m_salvage;
   /**
    * \brief The error source address
    */
-  Ipv4Address    m_errorSrcAddress;
+  Ipv4Address m_errorSrcAddress;
   /**
    * \brief The error destination address
    */
-  Ipv4Address    m_errorDstAddress;
+  Ipv4Address m_errorDstAddress;
   /**
    * \brief The unsupported option
    */
-  uint16_t       m_unsupport;
+  uint16_t m_unsupport;
 };
 
 /**
@@ -1189,7 +1189,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -1295,7 +1295,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -1333,7 +1333,8 @@ private:
   Ipv4Address m_realDstAddress;
 };
 
-static inline std::ostream & operator<< (std::ostream& os, const DsrOptionSRHeader & sr)
+static inline std::ostream&
+operator<< (std::ostream& os, const DsrOptionSRHeader& sr)
 {
   sr.Print (os);
   return os;

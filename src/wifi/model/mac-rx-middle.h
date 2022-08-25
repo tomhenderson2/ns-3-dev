@@ -21,12 +21,13 @@
 #ifndef MAC_RX_MIDDLE_H
 #define MAC_RX_MIDDLE_H
 
-#include <map>
-#include "ns3/simple-ref-count.h"
 #include "ns3/callback.h"
+#include "ns3/simple-ref-count.h"
 
-namespace ns3 {
+#include <map>
 
+namespace ns3
+{
 class WifiMacHeader;
 class OriginatorRxStatus;
 class Packet;
@@ -64,7 +65,6 @@ public:
    */
   void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
 
-
 private:
   /// allow MacRxMiddleTest associated class access
   friend class MacRxMiddleTest;
@@ -88,7 +88,7 @@ private:
    * \return true if we already received the packet previously,
    *         false otherwise
    */
-  bool IsDuplicate (const WifiMacHeader* hdr, OriginatorRxStatus *originator) const;
+  bool IsDuplicate (const WifiMacHeader* hdr, OriginatorRxStatus* originator) const;
   /**
    * Check if the received packet is a fragment and handle it appropriately.
    * If the packet is not a fragment, the method returns the packet.
@@ -105,30 +105,34 @@ private:
    *         0 if we failed to reassemble the packet (e.g. missing fragments/out-of-order).
    */
   Ptr<const Packet> HandleFragments (Ptr<const Packet> packet, const WifiMacHeader* hdr,
-                                     OriginatorRxStatus *originator);
+                                     OriginatorRxStatus* originator);
 
   /**
    * typedef for a map between address and OriginatorRxStatus
    */
-  typedef std::map <Mac48Address, OriginatorRxStatus *, std::less<Mac48Address> > Originators;
+  typedef std::map<Mac48Address, OriginatorRxStatus*, std::less<Mac48Address>> Originators;
   /**
    * typedef for a map between address, OriginatorRxStatus, and Traffic ID
    */
-  typedef std::map <std::pair<Mac48Address, uint8_t>, OriginatorRxStatus *, std::less<std::pair<Mac48Address,uint8_t> > > QosOriginators;
+  typedef std::map<std::pair<Mac48Address, uint8_t>, OriginatorRxStatus*,
+                   std::less<std::pair<Mac48Address, uint8_t>>>
+      QosOriginators;
   /**
    * typedef for an iterator for Originators
    */
-  typedef std::map <Mac48Address, OriginatorRxStatus *, std::less<Mac48Address> >::iterator OriginatorsI;
+  typedef std::map<Mac48Address, OriginatorRxStatus*, std::less<Mac48Address>>::iterator
+      OriginatorsI;
   /**
    * typedef for an iterator for QosOriginators
    */
-  typedef std::map <std::pair<Mac48Address, uint8_t>, OriginatorRxStatus *, std::less<std::pair<Mac48Address,uint8_t> > >::iterator QosOriginatorsI;
+  typedef std::map<std::pair<Mac48Address, uint8_t>, OriginatorRxStatus*,
+                   std::less<std::pair<Mac48Address, uint8_t>>>::iterator QosOriginatorsI;
 
   Originators m_originatorStatus; ///< originator status
   QosOriginators m_qosOriginatorStatus; ///< QOS originator status
   ForwardUpCallback m_callback; ///< forward up callback
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* MAC_RX_MIDDLE_H */

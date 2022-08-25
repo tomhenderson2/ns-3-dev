@@ -17,13 +17,13 @@
  */
 
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/mobility-module.h"
-
+#include "ns3/network-module.h"
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -38,13 +38,10 @@ int main (int argc, char *argv[])
   // started from (-100,-100) with 20 objects per row,
   // the x interval between each object is 5 meters
   // and the y interval between each object is 20 meters
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (-100.0),
-                                 "MinY", DoubleValue (-100.0),
-                                 "DeltaX", DoubleValue (5.0),
-                                 "DeltaY", DoubleValue (20.0),
-                                 "GridWidth", UintegerValue (20),
-                                 "LayoutType", StringValue ("RowFirst"));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (-100.0), "MinY",
+                                 DoubleValue (-100.0), "DeltaX", DoubleValue (5.0), "DeltaY",
+                                 DoubleValue (20.0), "GridWidth", UintegerValue (20), "LayoutType",
+                                 StringValue ("RowFirst"));
   // each object will be attached a static position.
   // i.e., once set by the "position allocator", the
   // position will never change.
@@ -56,8 +53,7 @@ int main (int argc, char *argv[])
   mobility.Install (nodes);
 
   // iterate our nodes and print their position.
-  for (NodeContainer::Iterator j = nodes.Begin ();
-       j != nodes.End (); ++j)
+  for (NodeContainer::Iterator j = nodes.Begin (); j != nodes.End (); ++j)
     {
       Ptr<Node> object = *j;
       Ptr<MobilityModel> position = object->GetObject<MobilityModel> ();

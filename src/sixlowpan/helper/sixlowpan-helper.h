@@ -23,10 +23,11 @@
 
 #include "ns3/net-device-container.h"
 #include "ns3/object-factory.h"
+
 #include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 class AttributeValue;
 class Time;
@@ -50,8 +51,7 @@ public:
    * \param n1 [in] The name of the attribute to set.
    * \param v1 [in] The value of the attribute to set.
    */
-  void SetDeviceAttribute (std::string n1,
-                           const AttributeValue &v1);
+  void SetDeviceAttribute (std::string n1, const AttributeValue& v1);
 
   /**
    * \brief Install the SixLoWPAN stack on top of an existing NetDevice.
@@ -146,6 +146,5 @@ private:
 };
 
 } // namespace ns3
-
 
 #endif /* SIXLOWPAN_HELPER_H */

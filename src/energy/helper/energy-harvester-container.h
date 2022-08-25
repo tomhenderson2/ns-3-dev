@@ -24,11 +24,12 @@
 
 #include "ns3/energy-harvester.h"
 #include "ns3/object.h"
-#include <vector>
+
 #include <stdint.h>
+#include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 class EnergyHarvester;
 
 /**
@@ -46,7 +47,7 @@ class EnergyHarvesterContainer : public Object
 {
 public:
   /// Const iterator for EnergyHarvester container
-  typedef std::vector< Ptr<EnergyHarvester> >::const_iterator Iterator;
+  typedef std::vector<Ptr<EnergyHarvester>>::const_iterator Iterator;
 
 public:
   /**
@@ -88,8 +89,7 @@ public:
    * will be calling EnergyHarvesterContainer constructor with Ptr<EnergyHarvester>
    * first.
    */
-  EnergyHarvesterContainer (const EnergyHarvesterContainer &a,
-                            const EnergyHarvesterContainer &b);
+  EnergyHarvesterContainer (const EnergyHarvesterContainer& a, const EnergyHarvesterContainer& b);
 
   /**
    * \brief Get an iterator which refers to the first EnergyHarvester pointer
@@ -185,11 +185,9 @@ private:
   virtual void DoInitialize (void);
 
 private:
-  std::vector< Ptr<EnergyHarvester> > m_harvesters; //!< Harvester container
-
+  std::vector<Ptr<EnergyHarvester>> m_harvesters; //!< Harvester container
 };
 
 } // namespace ns3
-
 
 #endif /* defined(ENERGY_HARVESTER_CONTAINER_H) */

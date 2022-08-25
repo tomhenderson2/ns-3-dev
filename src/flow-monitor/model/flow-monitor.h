@@ -21,19 +21,19 @@
 #ifndef FLOW_MONITOR_H
 #define FLOW_MONITOR_H
 
-#include <vector>
-#include <map>
-
-#include "ns3/ptr.h"
-#include "ns3/object.h"
-#include "ns3/flow-probe.h"
+#include "ns3/event-id.h"
 #include "ns3/flow-classifier.h"
+#include "ns3/flow-probe.h"
 #include "ns3/histogram.h"
 #include "ns3/nstime.h"
-#include "ns3/event-id.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+#include <map>
+#include <vector>
 
+namespace ns3
+{
 /**
  * \defgroup flow-monitor Flow Monitor
  * \brief  Collect and store performance data from a simulation
@@ -50,45 +50,44 @@ namespace ns3 {
 class FlowMonitor : public Object
 {
 public:
-
   /// \brief Structure that represents the measured metrics of an individual packet flow
   struct FlowStats
   {
     /// Contains the absolute time when the first packet in the flow
     /// was transmitted, i.e. the time when the flow transmission
     /// starts
-    Time     timeFirstTxPacket;
+    Time timeFirstTxPacket;
 
     /// Contains the absolute time when the first packet in the flow
     /// was received by an end node, i.e. the time when the flow
     /// reception starts
-    Time     timeFirstRxPacket;
+    Time timeFirstRxPacket;
 
     /// Contains the absolute time when the last packet in the flow
     /// was transmitted, i.e. the time when the flow transmission
     /// ends
-    Time     timeLastTxPacket;
+    Time timeLastTxPacket;
 
     /// Contains the absolute time when the last packet in the flow
     /// was received, i.e. the time when the flow reception ends
-    Time     timeLastRxPacket;
+    Time timeLastRxPacket;
 
     /// Contains the sum of all end-to-end delays for all received
     /// packets of the flow.
-    Time     delaySum; // delayCount == rxPackets
+    Time delaySum; // delayCount == rxPackets
 
     /// Contains the sum of all end-to-end delay jitter (delay
     /// variation) values for all received packets of the flow.  Here
     /// we define _jitter_ of a packet as the delay variation
     /// relatively to the last packet of the stream,
-    /// i.e. \f$Jitter\left\{P_N\right\} = \left|Delay\left\{P_N\right\} - Delay\left\{P_{N-1}\right\}\right|\f$.
-    /// This definition is in accordance with the Type-P-One-way-ipdv
-    /// as defined in IETF \RFC{3393}.
-    Time     jitterSum; // jitterCount == rxPackets - 1
+    /// i.e. \f$Jitter\left\{P_N\right\} = \left|Delay\left\{P_N\right\} -
+    /// Delay\left\{P_{N-1}\right\}\right|\f$. This definition is in accordance with the
+    /// Type-P-One-way-ipdv as defined in IETF \RFC{3393}.
+    Time jitterSum; // jitterCount == rxPackets - 1
 
     /// Contains the last measured delay of a packet
     /// It is stored to measure the packet's Jitter
-    Time     lastDelay;
+    Time lastDelay;
 
     /// Total number of transmitted bytes for the flow
     uint64_t txBytes;
@@ -153,11 +152,11 @@ public:
   /// Set the time, counting from the current time, from which to start monitoring flows.
   /// This method overwrites any previous calls to Start()
   /// \param time delta time to start
-  void Start (const Time &time);
+  void Start (const Time& time);
   /// Set the time, counting from the current time, from which to stop monitoring flows.
   /// This method overwrites any previous calls to Stop()
   /// \param time delta time to stop
-  void Stop (const Time &time);
+  void Stop (const Time& time);
   /// Begin monitoring flows *right now*
   void StartRightNow ();
   /// End monitoring flows *right now*
@@ -178,21 +177,24 @@ public:
   /// \param flowId flow identification
   /// \param packetId Packet ID
   /// \param packetSize packet size
-  void ReportFirstTx (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId, uint32_t packetSize);
+  void ReportFirstTx (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId,
+                      uint32_t packetSize);
   /// FlowProbe implementations are supposed to call this method to
   /// report that a known packet is being forwarded.
   /// \param probe the reporting probe
   /// \param flowId flow identification
   /// \param packetId Packet ID
   /// \param packetSize packet size
-  void ReportForwarding (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId, uint32_t packetSize);
+  void ReportForwarding (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId,
+                         uint32_t packetSize);
   /// FlowProbe implementations are supposed to call this method to
   /// report that a known packet is being received.
   /// \param probe the reporting probe
   /// \param flowId flow identification
   /// \param packetId Packet ID
   /// \param packetSize packet size
-  void ReportLastRx (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId, uint32_t packetSize);
+  void ReportLastRx (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId,
+                     uint32_t packetSize);
   /// FlowProbe implementations are supposed to call this method to
   /// report that a known packet is being dropped due to some reason.
   /// \param probe the reporting probe
@@ -200,8 +202,8 @@ public:
   /// \param packetId Packet ID
   /// \param packetSize packet size
   /// \param reasonCode drop reason code
-  void ReportDrop (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId,
-                   uint32_t packetSize, uint32_t reasonCode);
+  void ReportDrop (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId, uint32_t packetSize,
+                   uint32_t reasonCode);
 
   /// Check right now for packets that appear to be lost
   void CheckForLostPackets ();
@@ -221,11 +223,11 @@ public:
   /// Container Const Iterator: FlowId, FlowStats
   typedef std::map<FlowId, FlowStats>::const_iterator FlowStatsContainerCI;
   /// Container: FlowProbe
-  typedef std::vector< Ptr<FlowProbe> > FlowProbeContainer;
+  typedef std::vector<Ptr<FlowProbe>> FlowProbeContainer;
   /// Container Iterator: FlowProbe
-  typedef std::vector< Ptr<FlowProbe> >::iterator FlowProbeContainerI;
+  typedef std::vector<Ptr<FlowProbe>>::iterator FlowProbeContainerI;
   /// Container Const Iterator: FlowProbe
-  typedef std::vector< Ptr<FlowProbe> >::const_iterator FlowProbeContainerCI;
+  typedef std::vector<Ptr<FlowProbe>>::const_iterator FlowProbeContainerCI;
 
   /// Retrieve all collected the flow statistics.  Note, if the
   /// FlowMonitor has not stopped monitoring yet, you should call
@@ -243,7 +245,8 @@ public:
   /// \param indent number of spaces to use as base indentation level
   /// \param enableHistograms if true, include also the histograms in the output
   /// \param enableProbes if true, include also the per-probe/flow pair statistics in the output
-  void SerializeToXmlStream (std::ostream &os, uint16_t indent, bool enableHistograms, bool enableProbes);
+  void SerializeToXmlStream (std::ostream& os, uint16_t indent, bool enableHistograms,
+                             bool enableProbes);
 
   /// Same as SerializeToXmlStream, but returns the output as a std::string
   /// \param indent number of spaces to use as base indentation level
@@ -258,14 +261,11 @@ public:
   /// \param enableProbes if true, include also the per-probe/flow pair statistics in the output
   void SerializeToXmlFile (std::string fileName, bool enableHistograms, bool enableProbes);
 
-
 protected:
-
   virtual void NotifyConstructionCompleted ();
   virtual void DoDispose (void);
 
 private:
-
   /// Structure to represent a single tracked packet data
   struct TrackedPacket
   {
@@ -278,20 +278,20 @@ private:
   FlowStatsContainer m_flowStats;
 
   /// (FlowId,PacketId) --> TrackedPacket
-  typedef std::map< std::pair<FlowId, FlowPacketId>, TrackedPacket> TrackedPacketMap;
+  typedef std::map<std::pair<FlowId, FlowPacketId>, TrackedPacket> TrackedPacketMap;
   TrackedPacketMap m_trackedPackets; //!< Tracked packets
   Time m_maxPerHopDelay; //!< Minimum per-hop delay
   FlowProbeContainer m_flowProbes; //!< all the FlowProbes
 
   // note: this is needed only for serialization
-  std::list<Ptr<FlowClassifier> > m_classifiers; //!< the FlowClassifiers
+  std::list<Ptr<FlowClassifier>> m_classifiers; //!< the FlowClassifiers
 
-  EventId m_startEvent;     //!< Start event
-  EventId m_stopEvent;      //!< Stop event
-  bool m_enabled;           //!< FlowMon is enabled
-  double m_delayBinWidth;   //!< Delay bin width (for histograms)
-  double m_jitterBinWidth;  //!< Jitter bin width (for histograms)
-  double m_packetSizeBinWidth;  //!< packet size bin width (for histograms)
+  EventId m_startEvent; //!< Start event
+  EventId m_stopEvent; //!< Stop event
+  bool m_enabled; //!< FlowMon is enabled
+  double m_delayBinWidth; //!< Delay bin width (for histograms)
+  double m_jitterBinWidth; //!< Jitter bin width (for histograms)
+  double m_packetSizeBinWidth; //!< packet size bin width (for histograms)
   double m_flowInterruptionsBinWidth; //!< Flow interruptions bin width (for histograms)
   Time m_flowInterruptionsMinTime; //!< Flow interruptions minimum time
 
@@ -304,8 +304,6 @@ private:
   void PeriodicCheckForLostPackets ();
 };
 
-
 } // namespace ns3
 
 #endif /* FLOW_MONITOR_H */
-

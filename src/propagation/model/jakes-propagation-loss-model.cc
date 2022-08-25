@@ -19,35 +19,34 @@
  */
 
 #include "jakes-propagation-loss-model.h"
+
 #include "ns3/double.h"
 #include "ns3/log.h"
 
 namespace ns3
 {
-
 NS_LOG_COMPONENT_DEFINE ("Jakes");
 
 NS_OBJECT_ENSURE_REGISTERED (JakesPropagationLossModel);
 
-
-JakesPropagationLossModel::JakesPropagationLossModel()
+JakesPropagationLossModel::JakesPropagationLossModel ()
 {
   m_uniformVariable = CreateObject<UniformRandomVariable> ();
   m_uniformVariable->SetAttribute ("Min", DoubleValue (-1.0 * M_PI));
   m_uniformVariable->SetAttribute ("Max", DoubleValue (M_PI));
 }
 
-JakesPropagationLossModel::~JakesPropagationLossModel()
-{}
+JakesPropagationLossModel::~JakesPropagationLossModel ()
+{
+}
 
 TypeId
 JakesPropagationLossModel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::JakesPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<JakesPropagationLossModel> ()
-  ;
+                          .SetParent<PropagationLossModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<JakesPropagationLossModel> ();
   return tid;
 }
 
@@ -59,16 +58,17 @@ JakesPropagationLossModel::DoDispose ()
 }
 
 double
-JakesPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-                                          Ptr<MobilityModel> a,
+JakesPropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                           Ptr<MobilityModel> b) const
 {
-  Ptr<JakesProcess> pathData = m_propagationCache.GetPathData (a, b, 0 /**Spectrum model uid is not used in PropagationLossModel*/);
+  Ptr<JakesProcess> pathData = m_propagationCache.GetPathData (
+      a, b, 0 /**Spectrum model uid is not used in PropagationLossModel*/);
   if (!pathData)
     {
       pathData = CreateObject<JakesProcess> ();
       pathData->SetPropagationLossModel (this);
-      m_propagationCache.AddPathData (pathData, a, b, 0 /**Spectrum model uid is not used in PropagationLossModel*/);
+      m_propagationCache.AddPathData (
+          pathData, a, b, 0 /**Spectrum model uid is not used in PropagationLossModel*/);
     }
   return txPowerDbm + pathData->GetChannelGainDb ();
 }
@@ -87,4 +87,3 @@ JakesPropagationLossModel::DoAssignStreams (int64_t stream)
 }
 
 } // namespace ns3
-

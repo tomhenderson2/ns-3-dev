@@ -24,18 +24,18 @@
 #ifndef APPLICATION_PACKET_PROBE_H
 #define APPLICATION_PACKET_PROBE_H
 
-#include "ns3/object.h"
-#include "ns3/callback.h"
-#include "ns3/boolean.h"
-#include "ns3/nstime.h"
-#include "ns3/packet.h"
 #include "ns3/application.h"
-#include "ns3/traced-value.h"
-#include "ns3/simulator.h"
+#include "ns3/boolean.h"
+#include "ns3/callback.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/packet.h"
 #include "ns3/probe.h"
+#include "ns3/simulator.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief Probe to translate from a TraceSource to two more easily parsed TraceSources.
  *
@@ -120,7 +120,6 @@ private:
   /// The size of the traced packet.
   uint32_t m_packetSizeOld;
 };
-
 
 } // namespace ns3
 

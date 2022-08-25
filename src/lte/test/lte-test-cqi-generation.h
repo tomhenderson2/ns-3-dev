@@ -61,8 +61,8 @@ public:
    * \param dlMcs DL MCS
    * \param ulMcs UL MCS
    */
-  LteCqiGenerationTestCase (std::string name, bool usePdcchForCqiGeneration,
-                            uint16_t dlMcs, uint16_t ulMcs);
+  LteCqiGenerationTestCase (std::string name, bool usePdcchForCqiGeneration, uint16_t dlMcs,
+                            uint16_t ulMcs);
   virtual ~LteCqiGenerationTestCase ();
 
   /**
@@ -79,8 +79,8 @@ public:
    * \param mcs the MCS
    * \param sizeTb size
    */
-  void UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti,
-                     uint8_t mcs, uint16_t sizeTb);
+  void UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti, uint8_t mcs,
+                     uint16_t sizeTb);
 
 private:
   virtual void DoRun (void);
@@ -88,7 +88,6 @@ private:
   bool m_usePdschForCqiGeneration; ///< use PDCCH for CQI generation
   uint16_t m_dlMcs; ///< the DL MCS
   uint16_t m_ulMcs; ///< the UL MCS
-
 };
 
 /**
@@ -129,8 +128,8 @@ public:
    * \param mcs the MCS
    * \param sizeTb size
    */
-  void UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti,
-                     uint8_t mcs, uint16_t sizeTb);
+  void UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti, uint8_t mcs,
+                     uint16_t sizeTb);
 
 private:
   virtual void DoRun (void);
@@ -140,7 +139,6 @@ private:
 
   uint16_t m_dlMcs; ///< the DL MCS
   uint16_t m_ulMcs; ///< the UL MCS
-
 };
 
 #endif /* LTE_TEST_CQI_GENERATION_H */

@@ -23,19 +23,19 @@
 #ifndef NS3_SOCKET_H
 #define NS3_SOCKET_H
 
-#include "ns3/callback.h"
-#include "ns3/ptr.h"
-#include "ns3/tag.h"
-#include "ns3/object.h"
-#include "ns3/net-device.h"
 #include "address.h"
-#include <stdint.h>
+#include "ns3/callback.h"
 #include "ns3/inet-socket-address.h"
 #include "ns3/inet6-socket-address.h"
+#include "ns3/net-device.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
+#include "ns3/tag.h"
 
-namespace ns3 {
+#include <stdint.h>
 
-
+namespace ns3
+{
 class Node;
 class Packet;
 
@@ -79,7 +79,8 @@ public:
    * \enum SocketErrno
    * \brief Enumeration of the possible errors returned by a socket.
    */
-  enum SocketErrno {
+  enum SocketErrno
+  {
     ERROR_NOTERROR,
     ERROR_ISCONN,
     ERROR_NOTCONN,
@@ -101,7 +102,8 @@ public:
    * \enum SocketType
    * \brief Enumeration of the possible socket types.
    */
-  enum SocketType {
+  enum SocketType
+  {
     NS3_SOCK_STREAM,
     NS3_SOCK_SEQPACKET,
     NS3_SOCK_DGRAM,
@@ -115,7 +117,8 @@ public:
    * Names and corresponding values are derived from
    * the Linux TC_PRIO_* macros
    */
-  enum SocketPriority {
+  enum SocketPriority
+  {
     NS3_PRIO_BESTEFFORT = 0,
     NS3_PRIO_FILLER = 1,
     NS3_PRIO_BULK = 2,
@@ -137,7 +140,7 @@ public:
    */
   enum Ipv6MulticastFilterMode
   {
-    INCLUDE=1,
+    INCLUDE = 1,
     EXCLUDE
   };
 
@@ -160,8 +163,8 @@ public:
    */
   virtual enum Socket::SocketErrno GetErrno (void) const = 0;
   /**
-    * \return the socket type, analogous to getsockopt (SO_TYPE)
-    */
+   * \return the socket type, analogous to getsockopt (SO_TYPE)
+   */
   virtual enum Socket::SocketType GetSocketType (void) const = 0;
   /**
    * \brief Return the node this socket is associated with.
@@ -180,8 +183,8 @@ public:
    *        completed. The callback is passed back a pointer to the
    *        same socket object.
    */
-  void SetConnectCallback (Callback<void, Ptr<Socket> > connectionSucceeded,
-                           Callback<void,  Ptr<Socket> > connectionFailed);
+  void SetConnectCallback (Callback<void, Ptr<Socket>> connectionSucceeded,
+                           Callback<void, Ptr<Socket>> connectionFailed);
   /**
    * \brief Detect socket recv() events such as graceful shutdown or error.
    *
@@ -197,8 +200,8 @@ public:
    * \param errorClose this callback is invoked when the
    *        connection closes abnormally
    */
-  void SetCloseCallbacks (Callback<void, Ptr<Socket> > normalClose,
-                          Callback<void, Ptr<Socket> > errorClose);
+  void SetCloseCallbacks (Callback<void, Ptr<Socket>> normalClose,
+                          Callback<void, Ptr<Socket>> errorClose);
   /**
    * \brief Accept connection requests from remote hosts
    * \param connectionRequest Callback for connection request from peer.
@@ -216,10 +219,8 @@ public:
    *        passed a pointer to the new socket, and the ip address and
    *        port number of the connection originator.
    */
-  void SetAcceptCallback (Callback<bool, Ptr<Socket>,
-                                   const Address &> connectionRequest,
-                          Callback<void, Ptr<Socket>,
-                                   const Address&> newConnectionCreated);
+  void SetAcceptCallback (Callback<bool, Ptr<Socket>, const Address&> connectionRequest,
+                          Callback<void, Ptr<Socket>, const Address&> newConnectionCreated);
   /**
    * \brief Notify application when a packet has been sent from transport
    *        protocol (non-standard socket call)
@@ -227,8 +228,7 @@ public:
    *        underlying transport protocol.  This callback is passed a
    *        pointer to the socket, and the number of bytes sent.
    */
-  void SetDataSentCallback (Callback<void, Ptr<Socket>,
-                                     uint32_t> dataSent);
+  void SetDataSentCallback (Callback<void, Ptr<Socket>, uint32_t> dataSent);
   /**
    * \brief Notify application when space in transmit buffer is added
    *
@@ -254,13 +254,13 @@ public:
    *        from the underlying transport protocol.  This callback
    *        is passed a pointer to the socket.
    */
-  void SetRecvCallback (Callback<void, Ptr<Socket> > receivedData);
+  void SetRecvCallback (Callback<void, Ptr<Socket>> receivedData);
   /**
    * \brief Allocate a local endpoint for this socket.
    * \param address the address to try to allocate
    * \returns 0 on success, -1 on failure.
    */
-  virtual int Bind (const Address &address) = 0;
+  virtual int Bind (const Address& address) = 0;
 
   /**
    * \brief Allocate a local IPv4 endpoint for this socket.
@@ -306,7 +306,7 @@ public:
    * \param address Address of remote.
    * \returns 0 on success, -1 on error (in which case errno is set).
    */
-  virtual int Connect (const Address &address) = 0;
+  virtual int Connect (const Address& address) = 0;
 
   /**
    * \brief Listen for incoming connections.
@@ -388,8 +388,7 @@ public:
    * \returns -1 in case of error or the number of bytes copied in the
    *          internal buffer and accepted for transmission.
    */
-  virtual int SendTo (Ptr<Packet> p, uint32_t flags,
-                      const Address &toAddress) = 0;
+  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress) = 0;
 
   /**
    * Return number of bytes which can be returned from one or
@@ -473,8 +472,7 @@ public:
    * \returns Ptr<Packet> of the next in-sequence packet.  Returns
    * 0 if the socket cannot return a next in-sequence packet.
    */
-  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags,
-                                Address &fromAddress) = 0;
+  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress) = 0;
 
   /////////////////////////////////////////////////////////////////////
   //   The remainder of these public methods are overloaded methods  //
@@ -508,7 +506,6 @@ public:
    */
   int Send (const uint8_t* buf, uint32_t size, uint32_t flags);
 
-
   /**
    * \brief Send data to a specified peer.
    *
@@ -525,8 +522,7 @@ public:
    *          internal buffer and accepted for transmission.
    *
    */
-  int SendTo (const uint8_t* buf, uint32_t size, uint32_t flags,
-              const Address &address);
+  int SendTo (const uint8_t* buf, uint32_t size, uint32_t flags, const Address& address);
 
   /**
    * \brief Read a single packet from the socket
@@ -568,7 +564,7 @@ public:
    * \returns Ptr<Packet> of the next in-sequence packet.  Returns
    * 0 if the socket cannot return a next in-sequence packet.
    */
-  Ptr<Packet> RecvFrom (Address &fromAddress);
+  Ptr<Packet> RecvFrom (Address& fromAddress);
 
   /**
    * \brief Read a single packet from the socket and retrieve the sender
@@ -587,21 +583,20 @@ public:
    * untouched if no packet is received.
    * \returns number of bytes copied into buf
    */
-  int RecvFrom (uint8_t* buf, uint32_t size, uint32_t flags,
-                Address &fromAddress);
+  int RecvFrom (uint8_t* buf, uint32_t size, uint32_t flags, Address& fromAddress);
   /**
    * \brief Get socket address.
    * \param address the address name this socket is associated with.
    * \returns 0 if success, -1 otherwise
    */
-  virtual int GetSockName (Address &address) const = 0;
+  virtual int GetSockName (Address& address) const = 0;
 
   /**
    * \brief Get the peer address of a connected socket.
    * \param address the address this socket is connected to.
    * \returns 0 if success, -1 otherwise
    */
-  virtual int GetPeerName (Address &address) const = 0;
+  virtual int GetPeerName (Address& address) const = 0;
 
   /**
    * \brief Bind a socket to specific device.
@@ -633,7 +628,6 @@ public:
    * \returns Pointer to interface.
    */
   Ptr<NetDevice> GetBoundNetDevice ();
-
 
   /**
    * \brief Configure whether broadcast datagram transmissions are allowed
@@ -962,19 +956,23 @@ public:
    * Based on the filter mode and source addresses this can be interpreted as a
    * join, leave, or modification to source filtering on a multicast group.
    *
-   * Mind that a socket can join only one multicast group. Any attempt to join another group will remove the old one.
+   * Mind that a socket can join only one multicast group. Any attempt to join another group will
+   * remove the old one.
    *
    *
    * \param address Requested multicast address.
    * \param filterMode Socket filtering mode (INCLUDE | EXCLUDE).
-   * \param sourceAddresses All the source addresses on which socket is interested or not interested.
+   * \param sourceAddresses All the source addresses on which socket is interested or not
+   * interested.
    */
-  virtual void Ipv6JoinGroup (Ipv6Address address, Ipv6MulticastFilterMode filterMode, std::vector<Ipv6Address> sourceAddresses);
+  virtual void Ipv6JoinGroup (Ipv6Address address, Ipv6MulticastFilterMode filterMode,
+                              std::vector<Ipv6Address> sourceAddresses);
 
   /**
    * \brief Joins a IPv6 multicast group without filters.
    *
-   * A socket can join only one multicast group. Any attempt to join another group will remove the old one.
+   * A socket can join only one multicast group. Any attempt to join another group will remove the
+   * old one.
    *
    * \param address Group address on which socket wants to join.
    */
@@ -1021,7 +1019,7 @@ protected:
    * \param from the address the connection is incoming from
    * \returns true if the connection must be accepted, false otherwise.
    */
-  bool NotifyConnectionRequest (const Address &from);
+  bool NotifyConnectionRequest (const Address& from);
 
   /**
    * \brief Notify through the callback (if set) that a new connection has been
@@ -1029,7 +1027,7 @@ protected:
    * \param socket The socket receiving the new connection.
    * \param from The address of the node initiating the connection.
    */
-  void NotifyNewConnectionCreated (Ptr<Socket> socket, const Address &from);
+  void NotifyNewConnectionCreated (Ptr<Socket> socket, const Address& from);
 
   /**
    * \brief Notify through the callback (if set) that some data have been sent.
@@ -1079,34 +1077,35 @@ protected:
   Ipv6Address m_ipv6MulticastGroupAddress; //!< IPv6 multicast group address.
 
 private:
-  Callback<void, Ptr<Socket> >                   m_connectionSucceeded;  //!< connection succeeded callback
-  Callback<void, Ptr<Socket> >                   m_connectionFailed;     //!< connection failed callback
-  Callback<void, Ptr<Socket> >                   m_normalClose;          //!< connection closed callback
-  Callback<void, Ptr<Socket> >                   m_errorClose;           //!< connection closed due to errors callback
-  Callback<bool, Ptr<Socket>, const Address &>   m_connectionRequest;    //!< connection request callback
-  Callback<void, Ptr<Socket>, const Address&>    m_newConnectionCreated; //!< connection created callback
-  Callback<void, Ptr<Socket>, uint32_t>          m_dataSent;             //!< data sent callback
-  Callback<void, Ptr<Socket>, uint32_t >         m_sendCb;               //!< packet sent callback
-  Callback<void, Ptr<Socket> >                   m_receivedData;         //!< data received callback
+  Callback<void, Ptr<Socket>> m_connectionSucceeded; //!< connection succeeded callback
+  Callback<void, Ptr<Socket>> m_connectionFailed; //!< connection failed callback
+  Callback<void, Ptr<Socket>> m_normalClose; //!< connection closed callback
+  Callback<void, Ptr<Socket>> m_errorClose; //!< connection closed due to errors callback
+  Callback<bool, Ptr<Socket>, const Address&> m_connectionRequest; //!< connection request callback
+  Callback<void, Ptr<Socket>, const Address&>
+      m_newConnectionCreated; //!< connection created callback
+  Callback<void, Ptr<Socket>, uint32_t> m_dataSent; //!< data sent callback
+  Callback<void, Ptr<Socket>, uint32_t> m_sendCb; //!< packet sent callback
+  Callback<void, Ptr<Socket>> m_receivedData; //!< data received callback
 
   uint8_t m_priority; //!< the socket priority
 
-  //IPv4 options
+  // IPv4 options
   bool m_manualIpTtl; //!< socket has IPv4 TTL set
-  bool m_ipRecvTos;   //!< socket forwards IPv4 TOS tag to L4
-  bool m_ipRecvTtl;   //!< socket forwards IPv4 TTL tag to L4
+  bool m_ipRecvTos; //!< socket forwards IPv4 TOS tag to L4
+  bool m_ipRecvTtl; //!< socket forwards IPv4 TTL tag to L4
 
   uint8_t m_ipTos; //!< the socket IPv4 TOS
   uint8_t m_ipTtl; //!< the socket IPv4 TTL
 
-  //IPv6 options
-  bool m_manualIpv6Tclass;    //!< socket has IPv6 Tclass set
-  bool m_manualIpv6HopLimit;  //!< socket has IPv6 Hop Limit set
-  bool m_ipv6RecvTclass;      //!< socket forwards IPv6 Tclass tag to L4
-  bool m_ipv6RecvHopLimit;    //!< socket forwards IPv6 Hop Limit tag to L4
+  // IPv6 options
+  bool m_manualIpv6Tclass; //!< socket has IPv6 Tclass set
+  bool m_manualIpv6HopLimit; //!< socket has IPv6 Hop Limit set
+  bool m_ipv6RecvTclass; //!< socket forwards IPv6 Tclass tag to L4
+  bool m_ipv6RecvHopLimit; //!< socket forwards IPv6 Hop Limit tag to L4
 
-  uint8_t m_ipv6Tclass;     //!< the socket IPv6 Tclass
-  uint8_t m_ipv6HopLimit;   //!< the socket IPv6 Hop Limit
+  uint8_t m_ipv6Tclass; //!< the socket IPv6 Tclass
+  uint8_t m_ipv6HopLimit; //!< the socket IPv6 Hop Limit
 };
 
 /**
@@ -1151,7 +1150,7 @@ public:
   virtual void Deserialize (TagBuffer i);
 
   // inherited function, no need to doc.
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   uint8_t m_ttl; //!< the ttl carried by the tag
@@ -1199,7 +1198,7 @@ public:
   virtual void Deserialize (TagBuffer i);
 
   // inherited function, no need to doc.
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   uint8_t m_hopLimit; //!< the Hop Limit carried by the tag
@@ -1250,7 +1249,8 @@ public:
   virtual void Deserialize (TagBuffer i);
 
   // inherited function, no need to doc.
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
+
 private:
   bool m_dontFragment; //!< DF bit value for outgoing packets.
 };
@@ -1297,9 +1297,10 @@ public:
   virtual void Deserialize (TagBuffer i);
 
   // inherited function, no need to doc.
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
+
 private:
-  uint8_t m_ipTos;  //!< the TOS carried by the tag
+  uint8_t m_ipTos; //!< the TOS carried by the tag
 };
 
 /**
@@ -1343,9 +1344,10 @@ public:
   virtual void Deserialize (TagBuffer i);
 
   // inherited function, no need to doc.
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
+
 private:
-  uint8_t m_priority;  //!< the priority carried by the tag
+  uint8_t m_priority; //!< the priority carried by the tag
 };
 
 /**
@@ -1390,7 +1392,8 @@ public:
   virtual void Deserialize (TagBuffer i);
 
   // inherited function, no need to doc.
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
+
 private:
   uint8_t m_ipv6Tclass; //!< the Tclass carried by the tag
 };

@@ -24,8 +24,10 @@
 #include "ns3/mesh-wifi-interface-mac.h"
 #include "ns3/wifi-mac-header.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  *
@@ -67,6 +69,7 @@ public:
    * \returns the calculated metric in units of 0.01 TU
    */
   uint32_t CalculateMetric (Mac48Address peerAddress, Ptr<MeshWifiInterfaceMac> mac);
+
 private:
   /**
    * Set number of bytes in test frame (a constant 1024 in the standard)

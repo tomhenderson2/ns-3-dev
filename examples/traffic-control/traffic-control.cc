@@ -19,13 +19,13 @@
  * Author: Stefano Avallone <stefano.avallone@unina.it>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/traffic-control-module.h"
+#include "ns3/core-module.h"
 #include "ns3/flow-monitor-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+#include "ns3/traffic-control-module.h"
 
 // This simple example shows how to use TrafficControlHelper to install a
 // QueueDisc on a device.
@@ -85,9 +85,9 @@ SojournTimeTrace (Time sojournTime)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-  double simulationTime = 10; //seconds
+  double simulationTime = 10; // seconds
   std::string transportProt = "Tcp";
   std::string socketType;
 
@@ -124,12 +124,13 @@ main (int argc, char *argv[])
 
   Ptr<QueueDisc> q = qdiscs.Get (1);
   q->TraceConnectWithoutContext ("PacketsInQueue", MakeCallback (&TcPacketsInQueueTrace));
-  Config::ConnectWithoutContext ("/NodeList/1/$ns3::TrafficControlLayer/RootQueueDiscList/0/SojournTime",
-                                 MakeCallback (&SojournTimeTrace));
+  Config::ConnectWithoutContext (
+      "/NodeList/1/$ns3::TrafficControlLayer/RootQueueDiscList/0/SojournTime",
+      MakeCallback (&SojournTimeTrace));
 
   Ptr<NetDevice> nd = devices.Get (1);
   Ptr<PointToPointNetDevice> ptpnd = DynamicCast<PointToPointNetDevice> (nd);
-  Ptr<Queue<Packet> > queue = ptpnd->GetQueue ();
+  Ptr<Queue<Packet>> queue = ptpnd->GetQueue ();
   queue->TraceConnectWithoutContext ("PacketsInQueue", MakeCallback (&DevicePacketsInQueueTrace));
 
   Ipv4AddressHelper address;
@@ -137,7 +138,7 @@ main (int argc, char *argv[])
 
   Ipv4InterfaceContainer interfaces = address.Assign (devices);
 
-  //Flow
+  // Flow
   uint16_t port = 7;
   Address localAddress (InetSocketAddress (Ipv4Address::GetAny (), port));
   PacketSinkHelper packetSinkHelper (socketType, localAddress);
@@ -150,10 +151,10 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (payloadSize));
 
   OnOffHelper onoff (socketType, Ipv4Address::GetAny ());
-  onoff.SetAttribute ("OnTime",  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+  onoff.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
   onoff.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
   onoff.SetAttribute ("PacketSize", UintegerValue (payloadSize));
-  onoff.SetAttribute ("DataRate", StringValue ("50Mbps")); //bit/s
+  onoff.SetAttribute ("DataRate", StringValue ("50Mbps")); // bit/s
   ApplicationContainer apps;
 
   InetSocketAddress rmt (interfaces.GetAddress (0), port);
@@ -165,7 +166,7 @@ main (int argc, char *argv[])
   apps.Stop (Seconds (simulationTime + 0.1));
 
   FlowMonitorHelper flowmon;
-  Ptr<FlowMonitor> monitor = flowmon.InstallAll();
+  Ptr<FlowMonitor> monitor = flowmon.InstallAll ();
 
   Simulator::Stop (Seconds (simulationTime + 5));
   Simulator::Run ();
@@ -173,11 +174,16 @@ main (int argc, char *argv[])
   Ptr<Ipv4FlowClassifier> classifier = DynamicCast<Ipv4FlowClassifier> (flowmon.GetClassifier ());
   std::map<FlowId, FlowMonitor::FlowStats> stats = monitor->GetFlowStats ();
   std::cout << std::endl << "*** Flow monitor statistics ***" << std::endl;
-  std::cout << "  Tx Packets/Bytes:   " << stats[1].txPackets
-            << " / " << stats[1].txBytes << std::endl;
-  std::cout << "  Offered Load: " << stats[1].txBytes * 8.0 / (stats[1].timeLastTxPacket.GetSeconds () - stats[1].timeFirstTxPacket.GetSeconds ()) / 1000000 << " Mbps" << std::endl;
-  std::cout << "  Rx Packets/Bytes:   " << stats[1].rxPackets
-            << " / " << stats[1].rxBytes << std::endl;
+  std::cout << "  Tx Packets/Bytes:   " << stats[1].txPackets << " / " << stats[1].txBytes
+            << std::endl;
+  std::cout << "  Offered Load: "
+            << stats[1].txBytes * 8.0
+                   / (stats[1].timeLastTxPacket.GetSeconds ()
+                      - stats[1].timeFirstTxPacket.GetSeconds ())
+                   / 1000000
+            << " Mbps" << std::endl;
+  std::cout << "  Rx Packets/Bytes:   " << stats[1].rxPackets << " / " << stats[1].rxBytes
+            << std::endl;
   uint32_t packetsDroppedByQueueDisc = 0;
   uint64_t bytesDroppedByQueueDisc = 0;
   if (stats[1].packetsDropped.size () > Ipv4FlowProbe::DROP_QUEUE_DISC)
@@ -185,8 +191,8 @@ main (int argc, char *argv[])
       packetsDroppedByQueueDisc = stats[1].packetsDropped[Ipv4FlowProbe::DROP_QUEUE_DISC];
       bytesDroppedByQueueDisc = stats[1].bytesDropped[Ipv4FlowProbe::DROP_QUEUE_DISC];
     }
-  std::cout << "  Packets/Bytes Dropped by Queue Disc:   " << packetsDroppedByQueueDisc
-            << " / " << bytesDroppedByQueueDisc << std::endl;
+  std::cout << "  Packets/Bytes Dropped by Queue Disc:   " << packetsDroppedByQueueDisc << " / "
+            << bytesDroppedByQueueDisc << std::endl;
   uint32_t packetsDroppedByNetDevice = 0;
   uint64_t bytesDroppedByNetDevice = 0;
   if (stats[1].packetsDropped.size () > Ipv4FlowProbe::DROP_QUEUE)
@@ -194,16 +200,23 @@ main (int argc, char *argv[])
       packetsDroppedByNetDevice = stats[1].packetsDropped[Ipv4FlowProbe::DROP_QUEUE];
       bytesDroppedByNetDevice = stats[1].bytesDropped[Ipv4FlowProbe::DROP_QUEUE];
     }
-  std::cout << "  Packets/Bytes Dropped by NetDevice:   " << packetsDroppedByNetDevice
-            << " / " << bytesDroppedByNetDevice << std::endl;
-  std::cout << "  Throughput: " << stats[1].rxBytes * 8.0 / (stats[1].timeLastRxPacket.GetSeconds () - stats[1].timeFirstRxPacket.GetSeconds ()) / 1000000 << " Mbps" << std::endl;
-  std::cout << "  Mean delay:   " << stats[1].delaySum.GetSeconds () / stats[1].rxPackets << std::endl;
-  std::cout << "  Mean jitter:   " << stats[1].jitterSum.GetSeconds () / (stats[1].rxPackets - 1) << std::endl;
+  std::cout << "  Packets/Bytes Dropped by NetDevice:   " << packetsDroppedByNetDevice << " / "
+            << bytesDroppedByNetDevice << std::endl;
+  std::cout << "  Throughput: "
+            << stats[1].rxBytes * 8.0
+                   / (stats[1].timeLastRxPacket.GetSeconds ()
+                      - stats[1].timeFirstRxPacket.GetSeconds ())
+                   / 1000000
+            << " Mbps" << std::endl;
+  std::cout << "  Mean delay:   " << stats[1].delaySum.GetSeconds () / stats[1].rxPackets
+            << std::endl;
+  std::cout << "  Mean jitter:   " << stats[1].jitterSum.GetSeconds () / (stats[1].rxPackets - 1)
+            << std::endl;
   auto dscpVec = classifier->GetDscpCounts (1);
   for (auto p : dscpVec)
     {
       std::cout << "  DSCP value:   0x" << std::hex << static_cast<uint32_t> (p.first) << std::dec
-                << "  count:   "<< p.second << std::endl;
+                << "  count:   " << p.second << std::endl;
     }
 
   Simulator::Destroy ();
@@ -211,7 +224,7 @@ main (int argc, char *argv[])
   std::cout << std::endl << "*** Application statistics ***" << std::endl;
   double thr = 0;
   uint64_t totalPacketsThr = DynamicCast<PacketSink> (sinkApp.Get (0))->GetTotalRx ();
-  thr = totalPacketsThr * 8 / (simulationTime * 1000000.0); //Mbit/s
+  thr = totalPacketsThr * 8 / (simulationTime * 1000000.0); // Mbit/s
   std::cout << "  Rx Bytes: " << totalPacketsThr << std::endl;
   std::cout << "  Average Goodput: " << thr << " Mbit/s" << std::endl;
   std::cout << std::endl << "*** TC Layer statistics ***" << std::endl;

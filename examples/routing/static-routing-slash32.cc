@@ -19,27 +19,26 @@
 //
 // (a.a.a.a/32)A<--x.x.x.0/30-->B<--y.y.y.0/30-->C(c.c.c.c/32)
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/csma-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("StaticRoutingSlash32Test");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   // Allow the user to override any of the defaults and the above
   // DefaultValue::Bind ()s at run-time, via command-line arguments
   CommandLine cmd (__FILE__);
@@ -69,12 +68,12 @@ main (int argc, char *argv[])
   Ptr<CsmaNetDevice> deviceA = CreateObject<CsmaNetDevice> ();
   deviceA->SetAddress (Mac48Address::Allocate ());
   nA->AddDevice (deviceA);
-  deviceA->SetQueue (CreateObject<DropTailQueue<Packet> > ());
+  deviceA->SetQueue (CreateObject<DropTailQueue<Packet>> ());
 
   Ptr<CsmaNetDevice> deviceC = CreateObject<CsmaNetDevice> ();
   deviceC->SetAddress (Mac48Address::Allocate ());
   nC->AddDevice (deviceC);
-  deviceC->SetQueue (CreateObject<DropTailQueue<Packet> > ());
+  deviceC->SetQueue (CreateObject<DropTailQueue<Packet>> ());
 
   // Later, we add IP addresses.
   Ipv4AddressHelper ipv4;
@@ -91,12 +90,14 @@ main (int argc, char *argv[])
   int32_t ifIndexA = ipv4A->AddInterface (deviceA);
   int32_t ifIndexC = ipv4C->AddInterface (deviceC);
 
-  Ipv4InterfaceAddress ifInAddrA = Ipv4InterfaceAddress (Ipv4Address ("172.16.1.1"), Ipv4Mask ("/32"));
+  Ipv4InterfaceAddress ifInAddrA
+      = Ipv4InterfaceAddress (Ipv4Address ("172.16.1.1"), Ipv4Mask ("/32"));
   ipv4A->AddAddress (ifIndexA, ifInAddrA);
   ipv4A->SetMetric (ifIndexA, 1);
   ipv4A->SetUp (ifIndexA);
 
-  Ipv4InterfaceAddress ifInAddrC = Ipv4InterfaceAddress (Ipv4Address ("192.168.1.1"), Ipv4Mask ("/32"));
+  Ipv4InterfaceAddress ifInAddrC
+      = Ipv4InterfaceAddress (Ipv4Address ("192.168.1.1"), Ipv4Mask ("/32"));
   ipv4C->AddAddress (ifIndexC, ifInAddrC);
   ipv4C->SetMetric (ifIndexC, 1);
   ipv4C->SetUp (ifIndexC);
@@ -107,11 +108,12 @@ main (int argc, char *argv[])
   // The ifIndex for this outbound route is 1; the first p2p link added
   staticRoutingA->AddHostRouteTo (Ipv4Address ("192.168.1.1"), Ipv4Address ("10.1.1.2"), 1);
   Ptr<Ipv4StaticRouting> staticRoutingB = ipv4RoutingHelper.GetStaticRouting (ipv4B);
-  // The ifIndex we want on node B is 2; 0 corresponds to loopback, and 1 to the first point to point link
+  // The ifIndex we want on node B is 2; 0 corresponds to loopback, and 1 to the first point to
+  // point link
   staticRoutingB->AddHostRouteTo (Ipv4Address ("192.168.1.1"), Ipv4Address ("10.1.1.6"), 2);
   // Create the OnOff application to send UDP datagrams of size
   // 210 bytes at a rate of 448 Kb/s
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9; // Discard port (RFC 863)
   OnOffHelper onoff ("ns3::UdpSocketFactory",
                      Address (InetSocketAddress (ifInAddrC.GetLocal (), port)));
   onoff.SetConstantRate (DataRate (6000));

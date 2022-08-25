@@ -38,24 +38,25 @@
  * to make very large simulations.
  */
 
-#include <chrono>
-#include <sstream>
-
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
 #include "ns3/internet-module.h"
 #include "ns3/network-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/applications-module.h"
+#include "ns3/nix-vector-helper.h"
 #include "ns3/onoff-application.h"
 #include "ns3/packet-sink.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/simulator.h"
-#include "ns3/nix-vector-helper.h"
+
+#include <chrono>
+#include <sstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("CampusNetworkModel");
 
-void Progress ()
+void
+Progress ()
 {
   Simulator::Schedule (Seconds (0.1), Progress);
 }
@@ -73,8 +74,9 @@ public:
    * \param x number of rows
    * \param y number of columns
    */
-  Array2D (const size_t x, const size_t y) :
-    p (new T*[x]), m_xMax (x)
+  Array2D (const size_t x, const size_t y)
+      : p (new T*[x])
+      , m_xMax (x)
   {
     for (size_t i = 0; i < m_xMax; i++)
       p[i] = new T[y];
@@ -93,13 +95,15 @@ public:
    * \param i index to be retrieved
    * \return a pointer to the indexed element
    */
-  T* operator[] (const size_t i)
+  T*
+  operator[] (const size_t i)
   {
     return p[i];
   }
+
 private:
-  T** p;  //!< Stored elements
-  const size_t m_xMax;  //!< maximum number of rows
+  T** p; //!< Stored elements
+  const size_t m_xMax; //!< maximum number of rows
 };
 
 /**
@@ -116,7 +120,9 @@ public:
    * \param y number of columns
    * \param z number of layers
    */
-  Array3D (const size_t x, const size_t y, const size_t z) : p (new Array2D<T>*[x]), m_xMax (x)
+  Array3D (const size_t x, const size_t y, const size_t z)
+      : p (new Array2D<T>*[x])
+      , m_xMax (x)
   {
     for (size_t i = 0; i < m_xMax; i++)
       p[i] = new Array2D<T> (y, z);
@@ -138,17 +144,19 @@ public:
    * \param i index to be retrieved
    * \return a reference to an Array2D of the indexed element
    */
-  Array2D<T>& operator[] (const size_t i)
+  Array2D<T>&
+  operator[] (const size_t i)
   {
     return *(p[i]);
   }
+
 private:
-  Array2D<T>** p;  //!< Stored elements
-  const size_t m_xMax;  //!< maximum number of rows
+  Array2D<T>** p; //!< Stored elements
+  const size_t m_xMax; //!< maximum number of rows
 };
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   auto t0 = std::chrono::steady_clock::now ();
 
@@ -164,35 +172,33 @@ main (int argc, char *argv[])
   cmd.AddValue ("CN", "Number of total CNs [2]", nCN);
   cmd.AddValue ("LAN", "Number of nodes per LAN [42]", nLANClients);
   cmd.AddValue ("NIX", "Toggle nix-vector routing", nix);
-  cmd.Parse (argc,argv);
+  cmd.Parse (argc, argv);
 
   if (useIpv6 && !nix)
     {
-      std::cout << "This script can work in IPv6 only by using NIX"
-           << std::endl;
+      std::cout << "This script can work in IPv6 only by using NIX" << std::endl;
       return 1;
     }
   if (nCN < 2)
     {
-      std::cout << "Number of total CNs (" << nCN << ") lower than minimum of 2"
-           << std::endl;
+      std::cout << "Number of total CNs (" << nCN << ") lower than minimum of 2" << std::endl;
       return 1;
     }
 
   std::cout << "Number of CNs: " << nCN << ", LAN nodes: " << nLANClients << std::endl;
 
-  Array2D<NodeContainer> nodes_net0(nCN, 3);
-  Array2D<NodeContainer> nodes_net1(nCN, 6);
+  Array2D<NodeContainer> nodes_net0 (nCN, 3);
+  Array2D<NodeContainer> nodes_net1 (nCN, 6);
   NodeContainer* nodes_netLR = new NodeContainer[nCN];
-  Array2D<NodeContainer> nodes_net2(nCN, 14);
-  Array3D<NodeContainer> nodes_net2LAN(nCN, 7, nLANClients);
-  Array2D<NodeContainer> nodes_net3(nCN, 9);
-  Array3D<NodeContainer> nodes_net3LAN(nCN, 5, nLANClients);
+  Array2D<NodeContainer> nodes_net2 (nCN, 14);
+  Array3D<NodeContainer> nodes_net2LAN (nCN, 7, nLANClients);
+  Array2D<NodeContainer> nodes_net3 (nCN, 9);
+  Array3D<NodeContainer> nodes_net3LAN (nCN, 5, nLANClients);
 
   PointToPointHelper p2p_2gb200ms, p2p_1gb5ms, p2p_100mb1ms;
   InternetStackHelper stack;
-  Array3D<Address> ifs2LanRemoteAddress(nCN, 7, nLANClients);
-  Array3D<Address> ifs3LanRemoteAddress(nCN, 5, nLANClients);
+  Array3D<Address> ifs2LanRemoteAddress (nCN, 7, nLANClients);
+  Array3D<Address> ifs3LanRemoteAddress (nCN, 5, nLANClients);
 
   Ipv4AddressHelper addressHelperv4;
   Ipv6AddressHelper addressHelperv6;
@@ -304,7 +310,7 @@ main (int argc, char *argv[])
         {
           ndc2[i] = p2p_1gb5ms.Install (nodes_net2[z][i]);
         }
-      Array2D<NetDeviceContainer> ndc2LAN(7, nLANClients);
+      Array2D<NetDeviceContainer> ndc2LAN (7, nLANClients);
       for (int i = 0; i < 7; ++i)
         {
           oss.str ("");
@@ -322,15 +328,17 @@ main (int argc, char *argv[])
             {
               nodes_net2LAN[z][i][j].Create (1);
               stack.Install (nodes_net2LAN[z][i][j]);
-              nodes_net2LAN[z][i][j].Add (nodes_net2[z][i+7].Get (0));
+              nodes_net2LAN[z][i][j].Add (nodes_net2[z][i + 7].Get (0));
               ndc2LAN[i][j] = p2p_100mb1ms.Install (nodes_net2LAN[z][i][j]);
               if (!useIpv6)
                 {
-                  ifs2LanRemoteAddress[z][i][j] = InetSocketAddress (addressHelperv4.Assign (ndc2LAN[i][j]).GetAddress (0), 9999);
+                  ifs2LanRemoteAddress[z][i][j] = InetSocketAddress (
+                      addressHelperv4.Assign (ndc2LAN[i][j]).GetAddress (0), 9999);
                 }
               else
                 {
-                  ifs2LanRemoteAddress[z][i][j] = Inet6SocketAddress (addressHelperv6.Assign (ndc2LAN[i][j]).GetAddress (0,1), 9999);
+                  ifs2LanRemoteAddress[z][i][j] = Inet6SocketAddress (
+                      addressHelperv6.Assign (ndc2LAN[i][j]).GetAddress (0, 1), 9999);
                 }
             }
         }
@@ -355,7 +363,7 @@ main (int argc, char *argv[])
         {
           ndc3[i] = p2p_1gb5ms.Install (nodes_net3[z][i]);
         }
-      Array2D<NetDeviceContainer> ndc3LAN(5, nLANClients);
+      Array2D<NetDeviceContainer> ndc3LAN (5, nLANClients);
       for (int i = 0; i < 5; ++i)
         {
           oss.str ("");
@@ -368,21 +376,22 @@ main (int argc, char *argv[])
             {
               oss << 2001 + z << ":5:" << 10 + i << "::";
               addressHelperv6.SetBase (oss.str ().c_str (), Ipv6Prefix (64));
-
             }
           for (int j = 0; j < nLANClients; ++j)
             {
               nodes_net3LAN[z][i][j].Create (1);
               stack.Install (nodes_net3LAN[z][i][j]);
-              nodes_net3LAN[z][i][j].Add (nodes_net3[z][i+4].Get (0));
+              nodes_net3LAN[z][i][j].Add (nodes_net3[z][i + 4].Get (0));
               ndc3LAN[i][j] = p2p_100mb1ms.Install (nodes_net3LAN[z][i][j]);
               if (!useIpv6)
                 {
-                  ifs3LanRemoteAddress[z][i][j] = InetSocketAddress (addressHelperv4.Assign (ndc3LAN[i][j]).GetAddress (0), 9999);
+                  ifs3LanRemoteAddress[z][i][j] = InetSocketAddress (
+                      addressHelperv4.Assign (ndc3LAN[i][j]).GetAddress (0), 9999);
                 }
               else
                 {
-                  ifs3LanRemoteAddress[z][i][j] = Inet6SocketAddress (addressHelperv6.Assign (ndc3LAN[i][j]).GetAddress (0, 1), 9999);
+                  ifs3LanRemoteAddress[z][i][j] = Inet6SocketAddress (
+                      addressHelperv6.Assign (ndc3LAN[i][j]).GetAddress (0, 1), 9999);
                 }
             }
         }
@@ -396,7 +405,7 @@ main (int argc, char *argv[])
       NodeContainer net0_4, net0_5, net2_4a, net2_4b, net3_5a, net3_5b;
       net0_4.Add (nodes_netLR[z].Get (0));
       net0_4.Add (nodes_net0[z][0].Get (0));
-      net0_5.Add (nodes_netLR[z].Get  (1));
+      net0_5.Add (nodes_netLR[z].Get (1));
       net0_5.Add (nodes_net0[z][1].Get (0));
       net2_4a.Add (nodes_netLR[z].Get (0));
       net2_4a.Add (nodes_net2[z][0].Get (0));
@@ -481,7 +490,6 @@ main (int argc, char *argv[])
           oss << 2001 + z << ":5:254::";
           addressHelperv6.SetBase (oss.str ().c_str (), Ipv6Prefix (64));
           addressHelperv6.Assign (ndc3_5b);
-
         }
 
       std::cout << "  Assigning IP addresses..." << std::endl;
@@ -533,7 +541,6 @@ main (int argc, char *argv[])
           oss << 2001 + z << ":3:1::";
           addressHelperv6.SetBase (oss.str ().c_str (), Ipv6Prefix (64));
           addressHelperv6.Assign (ndcLR);
-
         }
       for (int i = 0; i < 14; ++i)
         {
@@ -549,7 +556,6 @@ main (int argc, char *argv[])
               oss << 2001 + z << ":4:" << 1 + i << "::";
               addressHelperv6.SetBase (oss.str ().c_str (), Ipv6Prefix (64));
               addressHelperv6.Assign (ndc2[i]);
-
             }
         }
       for (int i = 0; i < 9; ++i)
@@ -574,13 +580,13 @@ main (int argc, char *argv[])
     {
       std::cout << "Forming Ring Topology..." << std::endl;
       NodeContainer* nodes_ring = new NodeContainer[nCN];
-      for (int z = 0; z < nCN-1; ++z)
+      for (int z = 0; z < nCN - 1; ++z)
         {
           nodes_ring[z].Add (nodes_net0[z][0].Get (0));
-          nodes_ring[z].Add (nodes_net0[z+1][0].Get (0));
+          nodes_ring[z].Add (nodes_net0[z + 1][0].Get (0));
         }
-      nodes_ring[nCN-1].Add (nodes_net0[nCN-1][0].Get (0));
-      nodes_ring[nCN-1].Add (nodes_net0[0][0].Get (0));
+      nodes_ring[nCN - 1].Add (nodes_net0[nCN - 1][0].Get (0));
+      nodes_ring[nCN - 1].Add (nodes_net0[0][0].Get (0));
       NetDeviceContainer* ndc_ring = new NetDeviceContainer[nCN];
       for (int z = 0; z < nCN; ++z)
         {
@@ -641,8 +647,7 @@ main (int argc, char *argv[])
             {
               // Sinks
               PacketSinkHelper sinkHelper ("ns3::TcpSocketFactory", sinkAddress);
-              ApplicationContainer sinkApp = sinkHelper.Install (
-                  nodes_net2LAN[z][i][j].Get (0));
+              ApplicationContainer sinkApp = sinkHelper.Install (nodes_net2LAN[z][i][j].Get (0));
               sinkApp.Start (Seconds (0.0));
               // Sources
               r1 = 2 + (int)(4 * urng->GetValue ());
@@ -663,8 +668,7 @@ main (int argc, char *argv[])
             {
               // Sinks
               PacketSinkHelper sinkHelper ("ns3::TcpSocketFactory", sinkAddress);
-              ApplicationContainer sinkApp = sinkHelper.Install (
-                  nodes_net3LAN[z][i][j].Get (0));
+              ApplicationContainer sinkApp = sinkHelper.Install (nodes_net3LAN[z][i][j].Get (0));
               sinkApp.Start (Seconds (0.0));
               // Sources
               r1 = 2 + (int)(4 * urng->GetValue ());
@@ -695,9 +699,10 @@ main (int argc, char *argv[])
     }
 
   auto routingEnd = std::chrono::steady_clock::now ();
-  std::cout << "Routing tables population took "
-            << std::chrono::duration_cast<std::chrono::milliseconds> (routingEnd - routingStart).count () << "ms"
-            << std::endl;
+  std::cout
+      << "Routing tables population took "
+      << std::chrono::duration_cast<std::chrono::milliseconds> (routingEnd - routingStart).count ()
+      << "ms" << std::endl;
 
   Simulator::ScheduleNow (Progress);
   std::cout << "Running simulator..." << std::endl;
@@ -708,11 +713,10 @@ main (int argc, char *argv[])
   std::cout << "Simulator finished." << std::endl;
   Simulator::Destroy ();
 
-  auto d1 = std::chrono::duration_cast<std::chrono::seconds>(t1 - t0);
-  auto d2 = std::chrono::duration_cast<std::chrono::seconds>(t2 - t1);
+  auto d1 = std::chrono::duration_cast<std::chrono::seconds> (t1 - t0);
+  auto d2 = std::chrono::duration_cast<std::chrono::seconds> (t2 - t1);
 
-  std::cout << "-----" << std::endl
-            << "Runtime Stats:" << std::endl;
+  std::cout << "-----" << std::endl << "Runtime Stats:" << std::endl;
   std::cout << "Simulator init time: " << d1.count () << "s" << std::endl;
   std::cout << "Simulator run time: " << d2.count () << "s" << std::endl;
   std::cout << "Total elapsed time: " << (d1 + d2).count () << "s" << std::endl;

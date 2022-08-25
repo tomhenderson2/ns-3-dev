@@ -17,24 +17,22 @@
  *
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
-#include "ns3/propagation-delay-model.h"
-#include "ns3/spectrum-propagation-loss-model.h"
-#include "ns3/mobility-model.h"
-#include "ns3/log.h"
-#include "ns3/config.h"
-#include "ns3/simulator.h"
-#include "ns3/names.h"
-#include "ns3/antenna-model.h"
-#include "ns3/spectrum-channel.h"
-#include "ns3/waveform-generator.h"
-#include "ns3/non-communicating-net-device.h"
 #include "waveform-generator-helper.h"
 
+#include "ns3/antenna-model.h"
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
+#include "ns3/names.h"
+#include "ns3/non-communicating-net-device.h"
+#include "ns3/propagation-delay-model.h"
+#include "ns3/simulator.h"
+#include "ns3/spectrum-channel.h"
+#include "ns3/spectrum-propagation-loss-model.h"
+#include "ns3/waveform-generator.h"
 
-
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WaveformGeneratorHelper");
 
 WaveformGeneratorHelper::WaveformGeneratorHelper ()
@@ -68,30 +66,27 @@ WaveformGeneratorHelper::SetTxPowerSpectralDensity (Ptr<SpectrumValue> txPsd)
   m_txPsd = txPsd;
 }
 
-
 void
-WaveformGeneratorHelper::SetPhyAttribute (std::string name, const AttributeValue &v)
+WaveformGeneratorHelper::SetPhyAttribute (std::string name, const AttributeValue& v)
 {
   m_phy.Set (name, v);
 }
 
-
 void
-WaveformGeneratorHelper::SetDeviceAttribute (std::string name, const AttributeValue &v)
+WaveformGeneratorHelper::SetDeviceAttribute (std::string name, const AttributeValue& v)
 {
   m_device.Set (name, v);
 }
 
 void
-WaveformGeneratorHelper::SetAntenna (std::string type,
-                                           std::string n0, const AttributeValue &v0,
-                                           std::string n1, const AttributeValue &v1,
-                                           std::string n2, const AttributeValue &v2,
-                                           std::string n3, const AttributeValue &v3,
-                                           std::string n4, const AttributeValue &v4,
-                                           std::string n5, const AttributeValue &v5,
-                                           std::string n6, const AttributeValue &v6,
-                                           std::string n7, const AttributeValue &v7)
+WaveformGeneratorHelper::SetAntenna (std::string type, std::string n0, const AttributeValue& v0,
+                                     std::string n1, const AttributeValue& v1, std::string n2,
+                                     const AttributeValue& v2, std::string n3,
+                                     const AttributeValue& v3, std::string n4,
+                                     const AttributeValue& v4, std::string n5,
+                                     const AttributeValue& v5, std::string n6,
+                                     const AttributeValue& v6, std::string n7,
+                                     const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (type);
@@ -114,9 +109,10 @@ WaveformGeneratorHelper::Install (NodeContainer c) const
     {
       Ptr<Node> node = *i;
 
-      Ptr<NonCommunicatingNetDevice> dev = m_device.Create ()->GetObject<NonCommunicatingNetDevice> ();
+      Ptr<NonCommunicatingNetDevice> dev
+          = m_device.Create ()->GetObject<NonCommunicatingNetDevice> ();
 
-      Ptr<WaveformGenerator>  phy = m_phy.Create ()->GetObject<WaveformGenerator> ();
+      Ptr<WaveformGenerator> phy = m_phy.Create ()->GetObject<WaveformGenerator> ();
       NS_ASSERT (phy);
 
       dev->SetPhy (phy);
@@ -127,7 +123,8 @@ WaveformGeneratorHelper::Install (NodeContainer c) const
       NS_ASSERT (dev);
       phy->SetDevice (dev);
 
-      NS_ASSERT_MSG (m_txPsd, "you forgot to call WaveformGeneratorHelper::SetTxPowerSpectralDensity ()");
+      NS_ASSERT_MSG (m_txPsd,
+                     "you forgot to call WaveformGeneratorHelper::SetTxPowerSpectralDensity ()");
       phy->SetTxPowerSpectralDensity (m_txPsd);
 
       NS_ASSERT_MSG (m_channel, "you forgot to call WaveformGeneratorHelper::SetChannel ()");
@@ -156,6 +153,5 @@ WaveformGeneratorHelper::Install (std::string nodeName) const
   Ptr<Node> node = Names::Find<Node> (nodeName);
   return Install (node);
 }
-
 
 } // namespace ns3

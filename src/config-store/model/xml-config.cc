@@ -19,22 +19,24 @@
  */
 
 #include "xml-config.h"
+
 #include "attribute-default-iterator.h"
 #include "attribute-iterator.h"
-#include "ns3/fatal-error.h"
-#include "ns3/log.h"
-#include "ns3/global-value.h"
-#include "ns3/string.h"
 #include "ns3/config.h"
+#include "ns3/fatal-error.h"
+#include "ns3/global-value.h"
+#include "ns3/log.h"
+#include "ns3/string.h"
+
 #include <libxml/encoding.h>
 #include <libxml/xmlwriter.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("XmlConfig");
 
 XmlConfigSave::XmlConfigSave ()
-  : m_writer (0)
+    : m_writer (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -102,8 +104,9 @@ XmlConfigSave::Default (void)
 {
   class XmlDefaultIterator : public AttributeDefaultIterator
   {
-public:
-    XmlDefaultIterator (xmlTextWriterPtr writer) {
+  public:
+    XmlDefaultIterator (xmlTextWriterPtr writer)
+    {
       m_writer = writer;
     }
     void
@@ -112,11 +115,15 @@ public:
       m_saveDeprecated = saveDeprecated;
     }
 
-private:
-    virtual void StartVisitTypeId (std::string name) {
+  private:
+    virtual void
+    StartVisitTypeId (std::string name)
+    {
       m_typeid = name;
     }
-    virtual void DoVisitAttribute (std::string name, std::string defaultValue) {
+    virtual void
+    DoVisitAttribute (std::string name, std::string defaultValue)
+    {
       TypeId tid = TypeId::LookupByName (m_typeid);
       ns3::TypeId::SupportLevel supportLevel = TypeId::SupportLevel::SUPPORTED;
       for (std::size_t i = 0; i < tid.GetAttributeN (); i++)
@@ -130,9 +137,8 @@ private:
         }
       if (supportLevel == TypeId::SupportLevel::OBSOLETE)
         {
-          NS_LOG_WARN ("Global attribute "
-                       << m_typeid << "::" << name
-                       << " was not saved because it is OBSOLETE");
+          NS_LOG_WARN ("Global attribute " << m_typeid << "::" << name
+                                           << " was not saved because it is OBSOLETE");
           return;
         }
       else if ((supportLevel == TypeId::SupportLevel::DEPRECATED) && (m_saveDeprecated == false))
@@ -142,21 +148,19 @@ private:
           return;
         }
 
-        int rc;
+      int rc;
       rc = xmlTextWriterStartElement (m_writer, BAD_CAST "default");
       if (rc < 0)
         {
           NS_FATAL_ERROR ("Error at xmlTextWriterStartElement");
         }
       std::string fullname = m_typeid + "::" + name;
-      rc = xmlTextWriterWriteAttribute (m_writer, BAD_CAST "name",
-                                        BAD_CAST fullname.c_str ());
+      rc = xmlTextWriterWriteAttribute (m_writer, BAD_CAST "name", BAD_CAST fullname.c_str ());
       if (rc < 0)
         {
           NS_FATAL_ERROR ("Error at xmlTextWriterWriteAttribute");
         }
-      rc = xmlTextWriterWriteAttribute (m_writer, BAD_CAST "value",
-                                        BAD_CAST defaultValue.c_str ());
+      rc = xmlTextWriterWriteAttribute (m_writer, BAD_CAST "value", BAD_CAST defaultValue.c_str ());
       if (rc < 0)
         {
           NS_FATAL_ERROR ("Error at xmlTextWriterWriteAttribute");
@@ -181,9 +185,11 @@ XmlConfigSave::Attributes (void)
 {
   class XmlTextAttributeIterator : public AttributeIterator
   {
-public:
+  public:
     XmlTextAttributeIterator (xmlTextWriterPtr writer)
-      : m_writer (writer) {}
+        : m_writer (writer)
+    {
+    }
     void
     SetSaveDeprecated (bool saveDeprecated)
     {
@@ -191,7 +197,9 @@ public:
     }
 
   private:
-    virtual void DoVisitAttribute (Ptr<Object> object, std::string name) {
+    virtual void
+    DoVisitAttribute (Ptr<Object> object, std::string name)
+    {
       TypeId tid = object->GetInstanceTypeId ();
       ns3::TypeId::SupportLevel supportLevel = TypeId::SupportLevel::SUPPORTED;
       for (std::size_t i = 0; i < tid.GetAttributeN (); i++)
@@ -229,8 +237,7 @@ public:
         {
           NS_FATAL_ERROR ("Error at xmlTextWriterWriteAttribute");
         }
-      rc = xmlTextWriterWriteAttribute (m_writer, BAD_CAST "value",
-                                        BAD_CAST str.Get ().c_str ());
+      rc = xmlTextWriterWriteAttribute (m_writer, BAD_CAST "value", BAD_CAST str.Get ().c_str ());
       if (rc < 0)
         {
           NS_FATAL_ERROR ("Error at xmlTextWriterWriteAttribute");
@@ -270,8 +277,7 @@ XmlConfigSave::Global (void)
         {
           NS_FATAL_ERROR ("Error at xmlTextWriterWriteAttribute");
         }
-      rc = xmlTextWriterWriteAttribute (m_writer, BAD_CAST "value",
-                                        BAD_CAST value.Get ().c_str ());
+      rc = xmlTextWriterWriteAttribute (m_writer, BAD_CAST "value", BAD_CAST value.Get ().c_str ());
       if (rc < 0)
         {
           NS_FATAL_ERROR ("Error at xmlTextWriterWriteAttribute");
@@ -311,24 +317,24 @@ XmlConfigLoad::Default (void)
   rc = xmlTextReaderRead (reader);
   while (rc > 0)
     {
-      const xmlChar *type = xmlTextReaderConstName (reader);
+      const xmlChar* type = xmlTextReaderConstName (reader);
       if (type == 0)
         {
           NS_FATAL_ERROR ("Invalid value");
         }
       if (std::string ((char*)type) == "default")
         {
-          xmlChar *name = xmlTextReaderGetAttribute (reader, BAD_CAST "name");
+          xmlChar* name = xmlTextReaderGetAttribute (reader, BAD_CAST "name");
           if (name == 0)
             {
               NS_FATAL_ERROR ("Error getting attribute 'name'");
             }
-          xmlChar *value = xmlTextReaderGetAttribute (reader, BAD_CAST "value");
+          xmlChar* value = xmlTextReaderGetAttribute (reader, BAD_CAST "value");
           if (value == 0)
             {
               NS_FATAL_ERROR ("Error getting attribute 'value'");
             }
-          NS_LOG_DEBUG ("default="<<(char*)name<<", value=" <<value);
+          NS_LOG_DEBUG ("default=" << (char*)name << ", value=" << value);
           Config::SetDefault ((char*)name, StringValue ((char*)value));
           xmlFree (name);
           xmlFree (value);
@@ -349,24 +355,24 @@ XmlConfigLoad::Global (void)
   rc = xmlTextReaderRead (reader);
   while (rc > 0)
     {
-      const xmlChar *type = xmlTextReaderConstName (reader);
+      const xmlChar* type = xmlTextReaderConstName (reader);
       if (type == 0)
         {
           NS_FATAL_ERROR ("Invalid value");
         }
       if (std::string ((char*)type) == "global")
         {
-          xmlChar *name = xmlTextReaderGetAttribute (reader, BAD_CAST "name");
+          xmlChar* name = xmlTextReaderGetAttribute (reader, BAD_CAST "name");
           if (name == 0)
             {
               NS_FATAL_ERROR ("Error getting attribute 'name'");
             }
-          xmlChar *value = xmlTextReaderGetAttribute (reader, BAD_CAST "value");
+          xmlChar* value = xmlTextReaderGetAttribute (reader, BAD_CAST "value");
           if (value == 0)
             {
               NS_FATAL_ERROR ("Error getting attribute 'value'");
             }
-          NS_LOG_DEBUG ("global="<<(char*)name<<", value=" <<value);
+          NS_LOG_DEBUG ("global=" << (char*)name << ", value=" << value);
           Config::SetGlobal ((char*)name, StringValue ((char*)value));
           xmlFree (name);
           xmlFree (value);
@@ -387,24 +393,24 @@ XmlConfigLoad::Attributes (void)
   rc = xmlTextReaderRead (reader);
   while (rc > 0)
     {
-      const xmlChar *type = xmlTextReaderConstName (reader);
+      const xmlChar* type = xmlTextReaderConstName (reader);
       if (type == 0)
         {
           NS_FATAL_ERROR ("Invalid value");
         }
       if (std::string ((char*)type) == "value")
         {
-          xmlChar *path = xmlTextReaderGetAttribute (reader, BAD_CAST "path");
+          xmlChar* path = xmlTextReaderGetAttribute (reader, BAD_CAST "path");
           if (path == 0)
             {
               NS_FATAL_ERROR ("Error getting attribute 'path'");
             }
-          xmlChar *value = xmlTextReaderGetAttribute (reader, BAD_CAST "value");
+          xmlChar* value = xmlTextReaderGetAttribute (reader, BAD_CAST "value");
           if (value == 0)
             {
               NS_FATAL_ERROR ("Error getting attribute 'value'");
             }
-          NS_LOG_DEBUG ("path="<<(char*)path << ", value=" << (char*)value);
+          NS_LOG_DEBUG ("path=" << (char*)path << ", value=" << (char*)value);
           Config::Set ((char*)path, StringValue ((char*)value));
           xmlFree (path);
           xmlFree (value);
@@ -413,7 +419,5 @@ XmlConfigLoad::Attributes (void)
     }
   xmlFreeTextReader (reader);
 }
-
-
 
 } // namespace ns3

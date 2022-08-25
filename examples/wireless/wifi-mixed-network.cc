@@ -20,39 +20,42 @@
 
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/string.h"
-#include "ns3/pointer.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
+#include "ns3/ht-configuration.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/udp-client-server-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/qos-txop.h"
-#include "ns3/wifi-mac.h"
 #include "ns3/packet-sink-helper.h"
 #include "ns3/packet-sink.h"
-#include "ns3/ht-configuration.h"
+#include "ns3/pointer.h"
+#include "ns3/qos-txop.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/udp-client-server-helper.h"
+#include "ns3/wifi-mac.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
-// This example shows how to configure mixed networks (i.e. mixed b/g and HT/non-HT) and how are performance in several scenarios.
+// This example shows how to configure mixed networks (i.e. mixed b/g and HT/non-HT) and how are
+// performance in several scenarios.
 //
-// The example compares first g only and mixed b/g cases with various configurations depending on the following parameters:
+// The example compares first g only and mixed b/g cases with various configurations depending on
+// the following parameters:
 // - protection mode that is configured on the AP;
 // - whether short PPDU format is supported by the 802.11b station;
 // - whether short slot time is supported by both the 802.11g station and the AP.
 //
 // The example then compares HT only and mixed HT/non-HT cases.
 //
-// The output results show that the presence of an 802.11b station strongly affects 802.11g performance.
-// Protection mechanisms ensure that the NAV value of 802.11b stations is set correctly in case of 802.11g transmissions.
-// In practice, those protection mechanism add a lot of overhead, resulting in reduced performance. CTS-To-Self introduces
-// less overhead than Rts-Cts, but is not heard by hidden stations (and is thus generally only recommended as a protection
-// mechanism for access points). Since short slot time is disabled once an 802.11b station enters the network, benefits from
-// short slot time are only observed in a g only configuration.
+// The output results show that the presence of an 802.11b station strongly affects 802.11g
+// performance. Protection mechanisms ensure that the NAV value of 802.11b stations is set correctly
+// in case of 802.11g transmissions. In practice, those protection mechanism add a lot of overhead,
+// resulting in reduced performance. CTS-To-Self introduces less overhead than Rts-Cts, but is not
+// heard by hidden stations (and is thus generally only recommended as a protection mechanism for
+// access points). Since short slot time is disabled once an 802.11b station enters the network,
+// benefits from short slot time are only observed in a g only configuration.
 //
 // The user can also select the payload size and can choose either an UDP or a TCP connection.
 // Example: ./ns3 run "wifi-mixed-network --isUdp=1"
@@ -64,21 +67,21 @@ NS_LOG_COMPONENT_DEFINE ("MixedNetwork");
 /** Parameters */
 struct Parameters
 {
-  std::string testName;             //!< Test name
-  bool enableErpProtection;         //!< True to enable ERP protection
-  std::string erpProtectionMode;    //!< ERP protection mode
-  bool enableShortSlotTime;         //!< True to enable short slot time
-  bool enableShortPhyPreamble;      //!< True to enable short PHY preamble
-  WifiStandard apType;              //!< Wifi standard for AP
-  uint32_t nWifiB;                  //!< Number of 802.11b stations
-  bool bHasTraffic;                 //!< True if 802.11b stations generate traffic
-  uint32_t nWifiG;                  //!< Number of 802.11g stations
-  bool gHasTraffic;                 //!< True if 802.11g stations generate traffic
-  uint32_t nWifiN;                  //!< Number of 802.11n stations
-  bool nHasTraffic;                 //!< True if 802.11n stations generate traffic
-  bool isUdp;                       //!< True to generate UDP traffic
-  uint32_t payloadSize;             //!< Payload size in bytes
-  double simulationTime;            //!< Simulation time in seconds
+  std::string testName; //!< Test name
+  bool enableErpProtection; //!< True to enable ERP protection
+  std::string erpProtectionMode; //!< ERP protection mode
+  bool enableShortSlotTime; //!< True to enable short slot time
+  bool enableShortPhyPreamble; //!< True to enable short PHY preamble
+  WifiStandard apType; //!< Wifi standard for AP
+  uint32_t nWifiB; //!< Number of 802.11b stations
+  bool bHasTraffic; //!< True if 802.11b stations generate traffic
+  uint32_t nWifiG; //!< Number of 802.11g stations
+  bool gHasTraffic; //!< True if 802.11g stations generate traffic
+  uint32_t nWifiN; //!< Number of 802.11n stations
+  bool nHasTraffic; //!< True if 802.11n stations generate traffic
+  bool isUdp; //!< True to generate UDP traffic
+  uint32_t payloadSize; //!< Payload size in bytes
+  double simulationTime; //!< Simulation time in seconds
 };
 
 class Experiment
@@ -115,16 +118,13 @@ Experiment::Run (Parameters params)
             << "\n\t erpProtectionMode=" << params.erpProtectionMode
             << "\n\t enableShortSlotTime=" << params.enableShortSlotTime
             << "\n\t enableShortPhyPreamble=" << params.enableShortPhyPreamble
-            << "\n\t apType=" << apTypeString
-            << "\n\t nWifiB=" << params.nWifiB
-            << "\n\t bHasTraffic=" << params.bHasTraffic
-            << "\n\t nWifiG=" << params.nWifiG
-            << "\n\t gHasTraffic=" << params.gHasTraffic
-            << "\n\t nWifiN=" << params.nWifiN
-            << "\n\t nHasTraffic=" << params.nHasTraffic
-            << std::endl;
+            << "\n\t apType=" << apTypeString << "\n\t nWifiB=" << params.nWifiB
+            << "\n\t bHasTraffic=" << params.bHasTraffic << "\n\t nWifiG=" << params.nWifiG
+            << "\n\t gHasTraffic=" << params.gHasTraffic << "\n\t nWifiN=" << params.nWifiN
+            << "\n\t nHasTraffic=" << params.nHasTraffic << std::endl;
 
-  Config::SetDefault ("ns3::WifiRemoteStationManager::ErpProtectionMode", StringValue (params.erpProtectionMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::ErpProtectionMode",
+                      StringValue (params.erpProtectionMode));
 
   double throughput = 0;
   uint32_t nWifiB = params.nWifiB;
@@ -157,9 +157,8 @@ Experiment::Run (Parameters params)
   WifiMacHelper mac;
   Ssid ssid = Ssid ("ns-3-ssid");
 
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid", SsidValue (ssid),
-               "ShortSlotTimeSupported", BooleanValue (params.enableShortSlotTime));
+  mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid), "ShortSlotTimeSupported",
+               BooleanValue (params.enableShortSlotTime));
 
   // Configure the PHY preamble type: long or short
   phy.Set ("ShortPlcpPreambleSupported", BooleanValue (params.enableShortPhyPreamble));
@@ -175,19 +174,16 @@ Experiment::Run (Parameters params)
   // 802.11b/g/n STA
   wifi.SetStandard (WIFI_STANDARD_80211n);
   NetDeviceContainer nStaDevice;
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid", SsidValue (ssid),
-               "BE_BlockAckThreshold", UintegerValue (2),
-               "ShortSlotTimeSupported", BooleanValue (params.enableShortSlotTime));
+  mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid), "BE_BlockAckThreshold",
+               UintegerValue (2), "ShortSlotTimeSupported",
+               BooleanValue (params.enableShortSlotTime));
   nStaDevice = wifi.Install (phy, mac, wifiNStaNodes);
 
   // AP
   NetDeviceContainer apDevice;
   wifi.SetStandard (params.apType);
-  mac.SetType ("ns3::ApWifiMac",
-               "Ssid", SsidValue (ssid),
-               "EnableBeaconJitter", BooleanValue (false),
-               "BE_BlockAckThreshold", UintegerValue (2),
+  mac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid), "EnableBeaconJitter",
+               BooleanValue (false), "BE_BlockAckThreshold", UintegerValue (2),
                "EnableNonErpProtection", BooleanValue (params.enableErpProtection),
                "ShortSlotTimeSupported", BooleanValue (params.enableShortSlotTime));
   apDevice = wifi.Install (phy, mac, wifiApNode);
@@ -214,7 +210,8 @@ Experiment::Run (Parameters params)
       edca->SetTxopLimit (MicroSeconds (3008));
     }
 
-  Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/BE_MaxAmpduSize", UintegerValue (0)); //Disable A-MPDU
+  Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/BE_MaxAmpduSize",
+               UintegerValue (0)); // Disable A-MPDU
 
   // Define mobility model
   MobilityHelper mobility;
@@ -270,7 +267,7 @@ Experiment::Run (Parameters params)
 
       UdpClientHelper client (ApInterface.GetAddress (0), port);
       client.SetAttribute ("MaxPackets", UintegerValue (4294967295u));
-      client.SetAttribute ("Interval", TimeValue (Time ("0.0002"))); //packets/s
+      client.SetAttribute ("Interval", TimeValue (Time ("0.0002"))); // packets/s
       client.SetAttribute ("PacketSize", UintegerValue (payloadSize));
 
       ApplicationContainer clientApps;
@@ -306,10 +303,10 @@ Experiment::Run (Parameters params)
       serverApp.Stop (Seconds (simulationTime + 1));
 
       OnOffHelper onoff ("ns3::TcpSocketFactory", Ipv4Address::GetAny ());
-      onoff.SetAttribute ("OnTime",  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      onoff.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
       onoff.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
       onoff.SetAttribute ("PacketSize", UintegerValue (payloadSize));
-      onoff.SetAttribute ("DataRate", DataRateValue (150000000)); //bit/s
+      onoff.SetAttribute ("DataRate", DataRateValue (150000000)); // bit/s
 
       AddressValue remoteAddress (InetSocketAddress (ApInterface.GetAddress (0), port));
       onoff.SetAttribute ("Remote", remoteAddress);
@@ -340,7 +337,8 @@ Experiment::Run (Parameters params)
   return throughput;
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   Parameters params;
   params.testName = "";
@@ -356,16 +354,17 @@ int main (int argc, char *argv[])
   params.nWifiN = 0;
   params.nHasTraffic = false;
   params.isUdp = true;
-  params.payloadSize = 1472; //bytes
-  params.simulationTime = 10; //seconds
+  params.payloadSize = 1472; // bytes
+  params.simulationTime = 10; // seconds
 
-  bool verifyResults = 0; //used for regression
+  bool verifyResults = 0; // used for regression
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("payloadSize", "Payload size in bytes", params.payloadSize);
   cmd.AddValue ("simulationTime", "Simulation time in seconds", params.simulationTime);
   cmd.AddValue ("isUdp", "UDP if set to 1, TCP otherwise", params.isUdp);
-  cmd.AddValue ("verifyResults", "Enable/disable results verification at the end of the simulation", verifyResults);
+  cmd.AddValue ("verifyResults", "Enable/disable results verification at the end of the simulation",
+                verifyResults);
   cmd.Parse (argc, argv);
 
   Experiment experiment;

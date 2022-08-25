@@ -15,7 +15,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Hemanth Narra <hemanth@ittc.ku.com>, written after OlsrHelper by Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
+ * Authors: Hemanth Narra <hemanth@ittc.ku.com>, written after OlsrHelper by Mathieu Lacage
+ * <mathieu.lacage@sophia.inria.fr>
  *
  * James P.G. Sterbenz <jpgs@ittc.ku.edu>, director
  * ResiliNets Research Group  https://resilinets.org/
@@ -29,17 +30,20 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 #include "dsdv-helper.h"
-#include "ns3/dsdv-routing-protocol.h"
-#include "ns3/node-list.h"
-#include "ns3/names.h"
-#include "ns3/ipv4-list-routing.h"
 
-namespace ns3 {
+#include "ns3/dsdv-routing-protocol.h"
+#include "ns3/ipv4-list-routing.h"
+#include "ns3/names.h"
+#include "ns3/node-list.h"
+
+namespace ns3
+{
 DsdvHelper::~DsdvHelper ()
 {
 }
 
-DsdvHelper::DsdvHelper () : Ipv4RoutingHelper ()
+DsdvHelper::DsdvHelper ()
+    : Ipv4RoutingHelper ()
 {
   m_agentFactory.SetTypeId ("ns3::dsdv::RoutingProtocol");
 }
@@ -59,9 +63,9 @@ DsdvHelper::Create (Ptr<Node> node) const
 }
 
 void
-DsdvHelper::Set (std::string name, const AttributeValue &value)
+DsdvHelper::Set (std::string name, const AttributeValue& value)
 {
   m_agentFactory.Set (name, value);
 }
 
-}
+} // namespace ns3

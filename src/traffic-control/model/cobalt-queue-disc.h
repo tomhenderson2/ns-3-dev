@@ -29,18 +29,18 @@
 #ifndef COBALT_H
 #define COBALT_H
 
-#include "ns3/queue-disc.h"
-#include "ns3/nstime.h"
 #include "ns3/boolean.h"
 #include "ns3/data-rate.h"
+#include "ns3/nstime.h"
+#include "ns3/queue-disc.h"
+#include "ns3/random-variable-stream.h"
 #include "ns3/simulator.h"
 #include "ns3/string.h"
-#include "ns3/traced-value.h"
-#include "ns3/random-variable-stream.h"
 #include "ns3/trace-source-accessor.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 #define REC_INV_SQRT_CACHE (16)
 #define DEFAULT_COBALT_LIMIT 1000
 
@@ -100,10 +100,12 @@ public:
    */
   int64_t GetDropNext (void) const;
 
-  static constexpr const char* TARGET_EXCEEDED_DROP = "Target exceeded drop";  //!< Sojourn time above target
-  static constexpr const char* OVERLIMIT_DROP = "Overlimit drop";  //!< Overlimit dropped packet
-  static constexpr const char* FORCED_MARK = "forcedMark";  //!< forced marks by Codel on ECN-enabled
-  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK = "CE threshold exceeded mark";  //!< Sojourn time above CE threshold
+  static constexpr const char* TARGET_EXCEEDED_DROP
+      = "Target exceeded drop"; //!< Sojourn time above target
+  static constexpr const char* OVERLIMIT_DROP = "Overlimit drop"; //!< Overlimit dropped packet
+  static constexpr const char* FORCED_MARK = "forcedMark"; //!< forced marks by Codel on ECN-enabled
+  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK
+      = "CE threshold exceeded mark"; //!< Sojourn time above CE threshold
 
   /**
    * \brief Get the drop probability of Blue
@@ -143,8 +145,8 @@ private:
   virtual bool CheckConfig (void);
 
   /**
-    * \brief Initialize the queue parameters.
-    */
+   * \brief Initialize the queue parameters.
+   */
   virtual void InitializeParams (void);
 
   /**
@@ -212,7 +214,8 @@ private:
   void CobaltQueueEmpty (int64_t now);
 
   /**
-   * Called to decide whether the current packet should be dropped based on decisions taken by Blue and Codel working parallely
+   * Called to decide whether the current packet should be dropped based on decisions taken by Blue
+   * and Codel working parallely
    *
    * \return true if the packet should be dropped, false otherwise
    * \param item current packet
@@ -222,34 +225,34 @@ private:
 
   // Common to CoDel and Blue
   // Maintained by Cobalt
-  Stats m_stats;                          //!< Cobalt statistics
+  Stats m_stats; //!< Cobalt statistics
 
   // Codel parameters
   // Maintained by Cobalt
-  TracedValue<uint32_t> m_count;          //!< Number of packets dropped since entering drop state
-  TracedValue<int64_t> m_dropNext;       //!< Time to drop next packet
-  TracedValue<bool> m_dropping;           //!< True if in dropping state
-  uint32_t m_recInvSqrt;                  //!< Reciprocal inverse square root
-  uint32_t m_recInvSqrtCache[REC_INV_SQRT_CACHE] = {0};   //!< Cache to maintain some initial values of InvSqrt
+  TracedValue<uint32_t> m_count; //!< Number of packets dropped since entering drop state
+  TracedValue<int64_t> m_dropNext; //!< Time to drop next packet
+  TracedValue<bool> m_dropping; //!< True if in dropping state
+  uint32_t m_recInvSqrt; //!< Reciprocal inverse square root
+  uint32_t m_recInvSqrtCache[REC_INV_SQRT_CACHE]
+      = { 0 }; //!< Cache to maintain some initial values of InvSqrt
 
   // Supplied by user
-  Time m_interval;                        //!< sliding minimum time window width
-  Time m_target;                          //!< target queue delay
-  bool m_useEcn;                          //!< True if ECN is used (packets are marked instead of being dropped)
-  Time m_ceThreshold;                     //!< Threshold above which to CE mark
-  bool m_useL4s;                          //!< True if L4S is used (ECT1 packets are marked at CE threshold)
-  Time m_blueThreshold;                   //!< Threshold to enable blue enhancement
+  Time m_interval; //!< sliding minimum time window width
+  Time m_target; //!< target queue delay
+  bool m_useEcn; //!< True if ECN is used (packets are marked instead of being dropped)
+  Time m_ceThreshold; //!< Threshold above which to CE mark
+  bool m_useL4s; //!< True if L4S is used (ECT1 packets are marked at CE threshold)
+  Time m_blueThreshold; //!< Threshold to enable blue enhancement
 
   // Blue parameters
   // Maintained by Cobalt
-  Ptr<UniformRandomVariable> m_uv;        //!< Rng stream
-  uint32_t m_lastUpdateTimeBlue;          //!< Blue's last update time for drop probability
+  Ptr<UniformRandomVariable> m_uv; //!< Rng stream
+  uint32_t m_lastUpdateTimeBlue; //!< Blue's last update time for drop probability
 
   // Supplied by user
-  double m_increment;                     //!< increment value for marking probability
-  double m_decrement;                     //!< decrement value for marking probability
-  double m_pDrop;                         //!< Drop Probability
-
+  double m_increment; //!< increment value for marking probability
+  double m_decrement; //!< decrement value for marking probability
+  double m_pDrop; //!< Drop Probability
 };
 
 } // namespace ns3

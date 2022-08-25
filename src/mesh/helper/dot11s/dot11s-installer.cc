@@ -18,12 +18,14 @@
  * Authors: Kirill Andreev <andreev@iitp.ru>
  */
 #include "ns3/dot11s-installer.h"
-#include "ns3/peer-management-protocol.h"
-#include "ns3/hwmp-protocol.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/mesh-wifi-interface-mac.h"
 
-namespace ns3 {
+#include "ns3/hwmp-protocol.h"
+#include "ns3/mesh-wifi-interface-mac.h"
+#include "ns3/peer-management-protocol.h"
+#include "ns3/wifi-net-device.h"
+
+namespace ns3
+{
 using namespace dot11s;
 NS_OBJECT_ENSURE_REGISTERED (Dot11sStack);
 
@@ -31,18 +33,17 @@ TypeId
 Dot11sStack::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Dot11sStack")
-    .SetParent<MeshStack> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<Dot11sStack> ()
-    .AddAttribute ("Root",
-                   "The MAC address of root mesh point.",
-                   Mac48AddressValue (Mac48Address ("ff:ff:ff:ff:ff:ff")),
-                   MakeMac48AddressAccessor (&Dot11sStack::m_root),
-                   MakeMac48AddressChecker ());
+                          .SetParent<MeshStack> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<Dot11sStack> ()
+                          .AddAttribute ("Root", "The MAC address of root mesh point.",
+                                         Mac48AddressValue (Mac48Address ("ff:ff:ff:ff:ff:ff")),
+                                         MakeMac48AddressAccessor (&Dot11sStack::m_root),
+                                         MakeMac48AddressChecker ());
   return tid;
 }
-Dot11sStack::Dot11sStack () :
-  m_root (Mac48Address ("ff:ff:ff:ff:ff:ff"))
+Dot11sStack::Dot11sStack ()
+    : m_root (Mac48Address ("ff:ff:ff:ff:ff:ff"))
 {
 }
 Dot11sStack::~Dot11sStack ()
@@ -55,7 +56,7 @@ Dot11sStack::DoDispose ()
 bool
 Dot11sStack::InstallStack (Ptr<MeshPointDevice> mp)
 {
-  //Install Peer management protocol:
+  // Install Peer management protocol:
   Ptr<PeerManagementProtocol> pmp = CreateObject<PeerManagementProtocol> ();
   pmp->SetMeshId ("mesh");
   bool install_ok = pmp->Install (mp);
@@ -63,7 +64,7 @@ Dot11sStack::InstallStack (Ptr<MeshPointDevice> mp)
     {
       return false;
     }
-  //Install HWMP:
+  // Install HWMP:
   Ptr<HwmpProtocol> hwmp = CreateObject<HwmpProtocol> ();
   install_ok = hwmp->Install (mp);
   if (!install_ok)
@@ -74,8 +75,8 @@ Dot11sStack::InstallStack (Ptr<MeshPointDevice> mp)
     {
       hwmp->SetRoot ();
     }
-  //Install interaction between HWMP and Peer management protocol:
-  //PeekPointer()'s to avoid circular Ptr references
+  // Install interaction between HWMP and Peer management protocol:
+  // PeekPointer()'s to avoid circular Ptr references
   pmp->SetPeerLinkStatusCallback (MakeCallback (&HwmpProtocol::PeerLinkStatus, PeekPointer (hwmp)));
   hwmp->SetNeighboursCallback (MakeCallback (&PeerManagementProtocol::GetPeers, PeekPointer (pmp)));
   return true;
@@ -85,8 +86,8 @@ Dot11sStack::Report (const Ptr<MeshPointDevice> mp, std::ostream& os)
 {
   mp->Report (os);
 
-  std::vector<Ptr<NetDevice> > ifaces = mp->GetInterfaces ();
-  for (std::vector<Ptr<NetDevice> >::const_iterator i = ifaces.begin (); i != ifaces.end (); ++i)
+  std::vector<Ptr<NetDevice>> ifaces = mp->GetInterfaces ();
+  for (std::vector<Ptr<NetDevice>>::const_iterator i = ifaces.begin (); i != ifaces.end (); ++i)
     {
       Ptr<WifiNetDevice> device = (*i)->GetObject<WifiNetDevice> ();
       NS_ASSERT (device);
@@ -107,8 +108,8 @@ Dot11sStack::ResetStats (const Ptr<MeshPointDevice> mp)
 {
   mp->ResetStats ();
 
-  std::vector<Ptr<NetDevice> > ifaces = mp->GetInterfaces ();
-  for (std::vector<Ptr<NetDevice> >::const_iterator i = ifaces.begin (); i != ifaces.end (); ++i)
+  std::vector<Ptr<NetDevice>> ifaces = mp->GetInterfaces ();
+  for (std::vector<Ptr<NetDevice>>::const_iterator i = ifaces.begin (); i != ifaces.end (); ++i)
     {
       Ptr<WifiNetDevice> device = (*i)->GetObject<WifiNetDevice> ();
       NS_ASSERT (device);

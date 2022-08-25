@@ -18,21 +18,21 @@
  * Author: Matthieu Coudron <matthieu.coudron@lip6.fr>
  */
 #include "sll-header.h"
+
 #include "ns3/log.h"
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SllHeader");
 
 NS_OBJECT_ENSURE_REGISTERED (SllHeader);
 
 SllHeader::SllHeader ()
-  : m_packetType (UNICAST_FROM_PEER_TO_ME),
-    m_arphdType (0),
-    m_addressLength (0),
-    m_address (0),
-    m_protocolType (0)
+    : m_packetType (UNICAST_FROM_PEER_TO_ME)
+    , m_arphdType (0)
+    , m_addressLength (0)
+    , m_address (0)
+    , m_protocolType (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -42,15 +42,13 @@ SllHeader::~SllHeader ()
   NS_LOG_FUNCTION (this);
 }
 
-
 TypeId
 SllHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SllHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Network")
-    .AddConstructor<SllHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<SllHeader> ();
   return tid;
 }
 
@@ -87,19 +85,19 @@ SllHeader::SetPacketType (PacketType type)
 }
 
 void
-SllHeader::Print (std::ostream &os)  const
+SllHeader::Print (std::ostream& os) const
 {
   os << "SLLHeader packetType=" << m_packetType << " protocol=" << m_protocolType;
 }
 
 uint32_t
-SllHeader::GetSerializedSize (void)  const
+SllHeader::GetSerializedSize (void) const
 {
   return 2 + 2 + 2 + 8 + 2;
 }
 
 void
-SllHeader::Serialize (Buffer::Iterator start)  const
+SllHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
   i.WriteHtonU16 (m_packetType);
@@ -122,4 +120,4 @@ SllHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-}
+} // namespace ns3

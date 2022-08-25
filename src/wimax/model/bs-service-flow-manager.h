@@ -21,15 +21,16 @@
 #ifndef BS_SERVICE_FLOW_MANAGER_H
 #define BS_SERVICE_FLOW_MANAGER_H
 
-#include <stdint.h>
-#include "ns3/event-id.h"
+#include "bs-net-device.h"
 #include "mac-messages.h"
 #include "ns3/buffer.h"
+#include "ns3/event-id.h"
 #include "service-flow-manager.h"
-#include "bs-net-device.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 class Packet;
 class ServiceFlow;
 class WimaxNetDevice;
@@ -47,7 +48,8 @@ public:
   /// Confirmation code enumeration
   enum ConfirmationCode // as per Table 384 (not all codes implemented)
   {
-    CONFIRMATION_CODE_SUCCESS, CONFIRMATION_CODE_REJECT
+    CONFIRMATION_CODE_SUCCESS,
+    CONFIRMATION_CODE_REJECT
   };
 
   /**
@@ -68,7 +70,7 @@ public:
    * \brief Add a new service flow
    * \param serviceFlow the service flow to add
    */
-  void AddServiceFlow (ServiceFlow *serviceFlow);
+  void AddServiceFlow (ServiceFlow* serviceFlow);
   /**
    * \param sfid the service flow identifier
    * \return the service flow which has as identifier sfid
@@ -99,7 +101,7 @@ public:
    * \param dsaReq the DSA request
    * \param cid the connection identifier
    */
-  void AllocateServiceFlows (const DsaReq &dsaReq, Cid cid);
+  void AllocateServiceFlows (const DsaReq& dsaReq, Cid cid);
   /**
    * \brief add a multicast service flow
    * \param sf the service flow
@@ -111,7 +113,7 @@ public:
    * \param dsaAck the message to process
    * \param cid the identifier of the connection on which the message was received
    */
-  void ProcessDsaAck (const DsaAck &dsaAck, Cid cid);
+  void ProcessDsaAck (const DsaAck& dsaAck, Cid cid);
 
   /**
    * \brief process a DSA-Req message
@@ -119,7 +121,7 @@ public:
    * \param cid the identifier of the connection on which the message was received
    * \return a pointer to the service flow
    */
-  ServiceFlow* ProcessDsaReq (const DsaReq &dsaReq, Cid cid);
+  ServiceFlow* ProcessDsaReq (const DsaReq& dsaReq, Cid cid);
 
 private:
   /**
@@ -128,7 +130,7 @@ private:
    * \param transactionId transaction ID
    * \return the DSA response
    */
-  DsaRsp CreateDsaRsp (const ServiceFlow *serviceFlow, uint16_t transactionId);
+  DsaRsp CreateDsaRsp (const ServiceFlow* serviceFlow, uint16_t transactionId);
   /**
    * \return the maximum DSA response retries
    */
@@ -138,7 +140,7 @@ private:
    * \param serviceFlow service flow
    * \param cid the identifier of the connection on which the message was received
    */
-  void ScheduleDsaRsp (ServiceFlow *serviceFlow, Cid cid);
+  void ScheduleDsaRsp (ServiceFlow* serviceFlow, Cid cid);
   Ptr<WimaxNetDevice> m_device; ///< the device
   uint32_t m_sfidIndex; ///< SFID index
   uint8_t m_maxDsaRspRetries; ///< maximum number of DSA response retries

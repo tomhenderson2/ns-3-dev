@@ -21,25 +21,24 @@
 #ifndef IPV6_EXTENSION_H
 #define IPV6_EXTENSION_H
 
-#include <map>
-#include <list>
-#include <tuple>
-
-#include "ns3/object.h"
-#include "ns3/node.h"
-#include "ns3/ptr.h"
 #include "ipv6-interface.h"
-#include "ns3/ipv6-header.h"
 #include "ns3/buffer.h"
-#include "ns3/packet.h"
-#include "ns3/random-variable-stream.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/ipv6-header.h"
 #include "ns3/ipv6-l3-protocol.h"
+#include "ns3/node.h"
+#include "ns3/object.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+#include "ns3/random-variable-stream.h"
 #include "ns3/traced-callback.h"
 
+#include <list>
+#include <map>
+#include <tuple>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup ipv6
  * \defgroup ipv6HeaderExt IPV6 Header extension system.
@@ -103,14 +102,10 @@ public:
    * \param dropReason dropping reason
    * \return the size processed
    */
-  virtual uint8_t Process (Ptr<Packet>& packet,
-                           uint8_t offset,
-                           Ipv6Header const& ipv6Header,
-                           Ipv6Address dst,
-                           uint8_t *nextHeader,
-                           bool& stopProcessing,
-                           bool& isDropped,
-                           Ipv6L3Protocol::DropReason& dropReason) = 0;
+  virtual uint8_t Process (Ptr<Packet>& packet, uint8_t offset, Ipv6Header const& ipv6Header,
+                           Ipv6Address dst, uint8_t* nextHeader, bool& stopProcessing,
+                           bool& isDropped, Ipv6L3Protocol::DropReason& dropReason)
+      = 0;
 
   /**
    * \brief Process options
@@ -127,25 +122,19 @@ public:
    * \param dropReason dropping reason
    * \return the size processed
    */
-  virtual uint8_t ProcessOptions (Ptr<Packet>& packet,
-                                  uint8_t offset,
-                                  uint8_t length,
-                                  Ipv6Header const& ipv6Header,
-                                  Ipv6Address dst,
-                                  uint8_t *nextHeader,
-                                  bool& stopProcessing,
-                                  bool& isDropped,
-                                  Ipv6L3Protocol::DropReason& dropReason
-                                  );
+  virtual uint8_t ProcessOptions (Ptr<Packet>& packet, uint8_t offset, uint8_t length,
+                                  Ipv6Header const& ipv6Header, Ipv6Address dst,
+                                  uint8_t* nextHeader, bool& stopProcessing, bool& isDropped,
+                                  Ipv6L3Protocol::DropReason& dropReason);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 protected:
@@ -196,14 +185,9 @@ public:
    */
   virtual uint8_t GetExtensionNumber () const;
 
-  virtual uint8_t Process (Ptr<Packet>& packet,
-                           uint8_t offset,
-                           Ipv6Header const& ipv6Header,
-                           Ipv6Address dst,
-                           uint8_t *nextHeader,
-                           bool& stopProcessing,
-                           bool& isDropped,
-                           Ipv6L3Protocol::DropReason& dropReason);
+  virtual uint8_t Process (Ptr<Packet>& packet, uint8_t offset, Ipv6Header const& ipv6Header,
+                           Ipv6Address dst, uint8_t* nextHeader, bool& stopProcessing,
+                           bool& isDropped, Ipv6L3Protocol::DropReason& dropReason);
 };
 
 /**
@@ -241,14 +225,9 @@ public:
    */
   virtual uint8_t GetExtensionNumber () const;
 
-  virtual uint8_t Process (Ptr<Packet>& packet,
-                           uint8_t offset,
-                           Ipv6Header const& ipv6Header,
-                           Ipv6Address dst,
-                           uint8_t *nextHeader,
-                           bool& stopProcessing,
-                           bool& isDropped,
-                           Ipv6L3Protocol::DropReason& dropReason);
+  virtual uint8_t Process (Ptr<Packet>& packet, uint8_t offset, Ipv6Header const& ipv6Header,
+                           Ipv6Address dst, uint8_t* nextHeader, bool& stopProcessing,
+                           bool& isDropped, Ipv6L3Protocol::DropReason& dropReason);
 };
 
 /**
@@ -265,9 +244,9 @@ public:
   static const uint8_t EXT_NUMBER = 44;
 
   /**
-    * \brief Get the type identificator.
-    * \return type identificator
-    */
+   * \brief Get the type identificator.
+   * \return type identificator
+   */
   static TypeId GetTypeId ();
 
   /**
@@ -286,14 +265,9 @@ public:
    */
   virtual uint8_t GetExtensionNumber () const;
 
-  virtual uint8_t Process (Ptr<Packet>& packet,
-                           uint8_t offset,
-                           Ipv6Header const& ipv6Header,
-                           Ipv6Address dst,
-                           uint8_t *nextHeader,
-                           bool& stopProcessing,
-                           bool& isDropped,
-                           Ipv6L3Protocol::DropReason& dropReason);
+  virtual uint8_t Process (Ptr<Packet>& packet, uint8_t offset, Ipv6Header const& ipv6Header,
+                           Ipv6Address dst, uint8_t* nextHeader, bool& stopProcessing,
+                           bool& isDropped, Ipv6L3Protocol::DropReason& dropReason);
 
   /**
    * \brief Pair of a packet and an Ipv6 header.
@@ -305,10 +279,11 @@ public:
    *
    * \param packet the packet.
    * \param ipv6Header the IPv6 header.
-   * \param fragmentSize the maximal size of the fragment (unfragmentable part + fragmentation header + fragmentable part).
-   * \param listFragments the list of fragments.
+   * \param fragmentSize the maximal size of the fragment (unfragmentable part + fragmentation
+   * header + fragmentable part). \param listFragments the list of fragments.
    */
-  void GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Header, uint32_t fragmentSize, std::list<Ipv6PayloadHeaderPair>& listFragments);
+  void GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Header, uint32_t fragmentSize,
+                     std::list<Ipv6PayloadHeaderPair>& listFragments);
 
 protected:
   /**
@@ -317,7 +292,6 @@ protected:
   virtual void DoDispose ();
 
 private:
-
   /**
    * Key identifying a fragmented packet
    */
@@ -326,11 +300,11 @@ private:
   /**
    * Container for fragment timeouts.
    */
-  typedef std::list< std::tuple <Time, FragmentKey_t, Ipv6Header > > FragmentsTimeoutsList_t;
+  typedef std::list<std::tuple<Time, FragmentKey_t, Ipv6Header>> FragmentsTimeoutsList_t;
   /**
    * Container Iterator for fragment timeouts.
    */
-  typedef std::list< std::tuple <Time, FragmentKey_t, Ipv6Header > >::iterator FragmentsTimeoutsListI_t;
+  typedef std::list<std::tuple<Time, FragmentKey_t, Ipv6Header>>::iterator FragmentsTimeoutsListI_t;
 
   /**
    * \ingroup ipv6HeaderExt
@@ -339,7 +313,7 @@ private:
    */
   class Fragments : public SimpleRefCount<Fragments>
   {
-public:
+  public:
     /**
      * \brief Constructor.
      */
@@ -394,7 +368,7 @@ public:
      */
     FragmentsTimeoutsListI_t GetTimeoutIter ();
 
-private:
+  private:
     /**
      * \brief If other fragments will be sent.
      */
@@ -403,7 +377,7 @@ private:
     /**
      * \brief The current fragments.
      */
-    std::list<std::pair<Ptr<Packet>, uint16_t> > m_packetFragments;
+    std::list<std::pair<Ptr<Packet>, uint16_t>> m_packetFragments;
 
     /**
      * \brief The unfragmentable part.
@@ -443,7 +417,7 @@ private:
   /**
    * \brief Container for the packet fragments.
    */
-  typedef std::map<FragmentKey_t, Ptr<Fragments> > MapFragments_t;
+  typedef std::map<FragmentKey_t, Ptr<Fragments>> MapFragments_t;
 
   /**
    * \brief The hash of fragmented packets.
@@ -463,8 +437,8 @@ private:
    */
   void HandleTimeout (void);
 
-  FragmentsTimeoutsList_t m_timeoutEventList;  //!< Timeout "events" container
-  EventId m_timeoutEvent;  //!< Event for the next scheduled timeout
+  FragmentsTimeoutsList_t m_timeoutEventList; //!< Timeout "events" container
+  EventId m_timeoutEvent; //!< Event for the next scheduled timeout
   Time m_fragmentExpirationTimeout; //!< Expiration timeout
 };
 
@@ -512,14 +486,9 @@ public:
    */
   virtual uint8_t GetTypeRouting () const;
 
-  virtual uint8_t Process (Ptr<Packet>& packet,
-                           uint8_t offset,
-                           Ipv6Header const& ipv6Header,
-                           Ipv6Address dst,
-                           uint8_t *nextHeader,
-                           bool& stopProcessing,
-                           bool& isDropped,
-                           Ipv6L3Protocol::DropReason& dropReason);
+  virtual uint8_t Process (Ptr<Packet>& packet, uint8_t offset, Ipv6Header const& ipv6Header,
+                           Ipv6Address dst, uint8_t* nextHeader, bool& stopProcessing,
+                           bool& isDropped, Ipv6L3Protocol::DropReason& dropReason);
 };
 
 /**
@@ -581,7 +550,7 @@ private:
   /**
    * \brief Container for the extension routing.
    */
-  typedef std::list<Ptr<Ipv6ExtensionRouting> > Ipv6ExtensionRoutingList_t;
+  typedef std::list<Ptr<Ipv6ExtensionRouting>> Ipv6ExtensionRoutingList_t;
 
   /**
    * \brief List of IPv6 Routing Extensions supported.
@@ -629,14 +598,9 @@ public:
    */
   virtual uint8_t GetTypeRouting () const;
 
-  virtual uint8_t Process (Ptr<Packet>& packet,
-                           uint8_t offset,
-                           Ipv6Header const& ipv6Header,
-                           Ipv6Address dst,
-                           uint8_t *nextHeader,
-                           bool& stopProcessing,
-                           bool& isDropped,
-                           Ipv6L3Protocol::DropReason& dropReason);
+  virtual uint8_t Process (Ptr<Packet>& packet, uint8_t offset, Ipv6Header const& ipv6Header,
+                           Ipv6Address dst, uint8_t* nextHeader, bool& stopProcessing,
+                           bool& isDropped, Ipv6L3Protocol::DropReason& dropReason);
 };
 
 /**
@@ -674,14 +638,9 @@ public:
    */
   virtual uint8_t GetExtensionNumber () const;
 
-  virtual uint8_t Process (Ptr<Packet>& packet,
-                           uint8_t offset,
-                           Ipv6Header const& ipv6Header,
-                           Ipv6Address dst,
-                           uint8_t *nextHeader,
-                           bool& stopProcessing,
-                           bool& isDropped,
-                           Ipv6L3Protocol::DropReason& dropReason);
+  virtual uint8_t Process (Ptr<Packet>& packet, uint8_t offset, Ipv6Header const& ipv6Header,
+                           Ipv6Address dst, uint8_t* nextHeader, bool& stopProcessing,
+                           bool& isDropped, Ipv6L3Protocol::DropReason& dropReason);
 };
 
 /**
@@ -719,17 +678,11 @@ public:
    */
   virtual uint8_t GetExtensionNumber () const;
 
-  virtual uint8_t Process (Ptr<Packet>& packet,
-                           uint8_t offset,
-                           Ipv6Header const& ipv6Header,
-                           Ipv6Address dst,
-                           uint8_t *nextHeader,
-                           bool& stopProcessing,
-                           bool& isDropped,
-                           Ipv6L3Protocol::DropReason& dropReason);
+  virtual uint8_t Process (Ptr<Packet>& packet, uint8_t offset, Ipv6Header const& ipv6Header,
+                           Ipv6Address dst, uint8_t* nextHeader, bool& stopProcessing,
+                           bool& isDropped, Ipv6L3Protocol::DropReason& dropReason);
 };
 
 } /* namespace ns3 */
 
 #endif /* IPV6_EXTENSION_H */
-

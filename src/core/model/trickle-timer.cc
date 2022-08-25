@@ -19,21 +19,22 @@
  */
 
 #include "trickle-timer.h"
+
 #include "log.h"
+
 #include <limits>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TrickleTimer");
 
 TrickleTimer::TrickleTimer ()
-  : m_impl (0),
-    m_timerExpiration (),
-    m_intervalExpiration (),
-    m_currentInterval (Time(0)),
-    m_counter (0),
-    m_uniRand (CreateObject<UniformRandomVariable> ())
+    : m_impl (0)
+    , m_timerExpiration ()
+    , m_intervalExpiration ()
+    , m_currentInterval (Time (0))
+    , m_counter (0)
+    , m_uniRand (CreateObject<UniformRandomVariable> ())
 {
   NS_LOG_FUNCTION (this);
 
@@ -44,15 +45,16 @@ TrickleTimer::TrickleTimer ()
 }
 
 TrickleTimer::TrickleTimer (Time minInterval, uint8_t doublings, uint16_t redundancy)
-  : m_impl (0),
-    m_timerExpiration (),
-    m_intervalExpiration (),
-    m_currentInterval (Time(0)),
-    m_counter (0),
-    m_uniRand (CreateObject<UniformRandomVariable> ())
+    : m_impl (0)
+    , m_timerExpiration ()
+    , m_intervalExpiration ()
+    , m_currentInterval (Time (0))
+    , m_counter (0)
+    , m_uniRand (CreateObject<UniformRandomVariable> ())
 {
   NS_LOG_FUNCTION (this << minInterval << doublings << redundancy);
-  NS_ASSERT_MSG (doublings < std::numeric_limits<decltype(m_ticks)>::digits, "Doublings value is too large");
+  NS_ASSERT_MSG (doublings < std::numeric_limits<decltype (m_ticks)>::digits,
+                 "Doublings value is too large");
 
   m_minInterval = minInterval;
   m_ticks = 1;
@@ -80,7 +82,8 @@ void
 TrickleTimer::SetParameters (Time minInterval, uint8_t doublings, uint16_t redundancy)
 {
   NS_LOG_FUNCTION (this << minInterval << doublings << redundancy);
-  NS_ASSERT_MSG (doublings < std::numeric_limits<decltype(m_ticks)>::digits, "Doublings value is too large");
+  NS_ASSERT_MSG (doublings < std::numeric_limits<decltype (m_ticks)>::digits,
+                 "Doublings value is too large");
 
   m_minInterval = minInterval;
   m_ticks = 1;
@@ -123,7 +126,7 @@ TrickleTimer::GetDoublings (void) const
   while (ticks != 1)
     {
       ticks >>= 1;
-      doublings ++;
+      doublings++;
     }
 
   return doublings;
@@ -162,7 +165,6 @@ TrickleTimer::GetIntervalLeft (void) const
   return TimeStep (0);
 }
 
-
 void
 TrickleTimer::Enable ()
 {
@@ -181,7 +183,8 @@ TrickleTimer::Enable ()
     }
 
   m_currentInterval = m_minInterval * random;
-  m_intervalExpiration = Simulator::Schedule (m_currentInterval, &TrickleTimer::IntervalExpire, this);
+  m_intervalExpiration
+      = Simulator::Schedule (m_currentInterval, &TrickleTimer::IntervalExpire, this);
 
   m_counter = 0;
 
@@ -195,7 +198,7 @@ void
 TrickleTimer::ConsistentEvent ()
 {
   NS_LOG_FUNCTION (this);
-  m_counter ++;
+  m_counter++;
 }
 
 void
@@ -217,7 +220,8 @@ TrickleTimer::Reset ()
   m_intervalExpiration.Cancel ();
   m_timerExpiration.Cancel ();
 
-  m_intervalExpiration = Simulator::Schedule (m_currentInterval, &TrickleTimer::IntervalExpire, this);
+  m_intervalExpiration
+      = Simulator::Schedule (m_currentInterval, &TrickleTimer::IntervalExpire, this);
 
   m_counter = 0;
 
@@ -239,7 +243,7 @@ TrickleTimer::Stop ()
 }
 
 void
-TrickleTimer::TimerExpire(void)
+TrickleTimer::TimerExpire (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -250,7 +254,7 @@ TrickleTimer::TimerExpire(void)
 }
 
 void
-TrickleTimer::IntervalExpire(void)
+TrickleTimer::IntervalExpire (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -260,7 +264,8 @@ TrickleTimer::IntervalExpire(void)
       m_currentInterval = m_maxInterval;
     }
 
-  m_intervalExpiration = Simulator::Schedule (m_currentInterval, &TrickleTimer::IntervalExpire, this);
+  m_intervalExpiration
+      = Simulator::Schedule (m_currentInterval, &TrickleTimer::IntervalExpire, this);
 
   m_counter = 0;
 
@@ -268,7 +273,4 @@ TrickleTimer::IntervalExpire(void)
   m_timerExpiration = Simulator::Schedule (timerExpitation, &TrickleTimer::TimerExpire, this);
 }
 
-
-
 } // namespace ns3
-

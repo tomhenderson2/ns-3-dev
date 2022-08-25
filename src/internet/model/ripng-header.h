@@ -21,15 +21,15 @@
 #ifndef RIPNG_HEADER_H
 #define RIPNG_HEADER_H
 
-#include <list>
 #include "ns3/header.h"
 #include "ns3/ipv6-address.h"
-#include "ns3/packet.h"
 #include "ns3/ipv6-header.h"
+#include "ns3/packet.h"
 
+#include <list>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup ripng
  *
@@ -121,7 +121,6 @@ public:
    */
   uint8_t GetRouteMetric (void) const;
 
-
 private:
   Ipv6Address m_prefix; //!< prefix
   uint16_t m_tag; //!< route tag
@@ -136,7 +135,7 @@ private:
  * \param h the Routing Table Entry
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream & os, const RipNgRte & h);
+std::ostream& operator<< (std::ostream& os, const RipNgRte& h);
 
 /**
  * \ingroup ripng
@@ -237,9 +236,8 @@ private:
  * \param h the RIPng header
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream & os, const RipNgHeader & h);
+std::ostream& operator<< (std::ostream& os, const RipNgHeader& h);
 
-}
+} // namespace ns3
 
 #endif /* RIPNG_HEADER_H */
-

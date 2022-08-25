@@ -20,15 +20,17 @@
  */
 
 #include "object.h"
-#include "object-factory.h"
+
 #include "assert.h"
 #include "attribute.h"
 #include "log.h"
+#include "object-factory.h"
 #include "string.h"
-#include <vector>
-#include <sstream>
+
 #include <cstdlib>
 #include <cstring>
+#include <sstream>
+#include <vector>
 
 /**
  * \file
@@ -36,8 +38,8 @@
  * ns3::Object class implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Object");
 
 /*********************************************************************
@@ -47,8 +49,8 @@ NS_LOG_COMPONENT_DEFINE ("Object");
 NS_OBJECT_ENSURE_REGISTERED (Object);
 
 Object::AggregateIterator::AggregateIterator ()
-  : m_object (0),
-    m_current (0)
+    : m_object (0)
+    , m_current (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -63,17 +65,16 @@ Ptr<const Object>
 Object::AggregateIterator::Next (void)
 {
   NS_LOG_FUNCTION (this);
-  Object *object = m_object->m_aggregates->buffer[m_current];
+  Object* object = m_object->m_aggregates->buffer[m_current];
   m_current++;
   return object;
 }
 Object::AggregateIterator::AggregateIterator (Ptr<const Object> object)
-  : m_object (object),
-    m_current (0)
+    : m_object (object)
+    , m_current (0)
 {
   NS_LOG_FUNCTION (this << object);
 }
-
 
 TypeId
 Object::GetInstanceTypeId (void) const
@@ -85,20 +86,16 @@ Object::GetInstanceTypeId (void) const
 TypeId
 Object::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Object")
-    .SetParent<ObjectBase> ()
-    .SetGroupName ("Core")
-  ;
+  static TypeId tid = TypeId ("ns3::Object").SetParent<ObjectBase> ().SetGroupName ("Core");
   return tid;
 }
 
-
 Object::Object ()
-  : m_tid (Object::GetTypeId ()),
-    m_disposed (false),
-    m_initialized (false),
-    m_aggregates ((struct Aggregates *) std::malloc (sizeof (struct Aggregates))),
-    m_getObjectCount (0)
+    : m_tid (Object::GetTypeId ())
+    , m_disposed (false)
+    , m_initialized (false)
+    , m_aggregates ((struct Aggregates*)std::malloc (sizeof (struct Aggregates)))
+    , m_getObjectCount (0)
 {
   NS_LOG_FUNCTION (this);
   m_aggregates->n = 1;
@@ -111,12 +108,11 @@ Object::~Object ()
   uint32_t n = m_aggregates->n;
   for (uint32_t i = 0; i < n; i++)
     {
-      Object *current = m_aggregates->buffer[i];
+      Object* current = m_aggregates->buffer[i];
       if (current == this)
         {
-          std::memmove (&m_aggregates->buffer[i],
-                        &m_aggregates->buffer[i + 1],
-                        sizeof (Object *) * (m_aggregates->n - (i + 1)));
+          std::memmove (&m_aggregates->buffer[i], &m_aggregates->buffer[i + 1],
+                        sizeof (Object*) * (m_aggregates->n - (i + 1)));
           m_aggregates->n--;
         }
     }
@@ -128,18 +124,18 @@ Object::~Object ()
     }
   m_aggregates = 0;
 }
-Object::Object (const Object &o)
-  : m_tid (o.m_tid),
-    m_disposed (false),
-    m_initialized (false),
-    m_aggregates ((struct Aggregates *) std::malloc (sizeof (struct Aggregates))),
-    m_getObjectCount (0)
+Object::Object (const Object& o)
+    : m_tid (o.m_tid)
+    , m_disposed (false)
+    , m_initialized (false)
+    , m_aggregates ((struct Aggregates*)std::malloc (sizeof (struct Aggregates)))
+    , m_getObjectCount (0)
 {
   m_aggregates->n = 1;
   m_aggregates->buffer[0] = this;
 }
 void
-Object::Construct (const AttributeConstructionList &attributes)
+Object::Construct (const AttributeConstructionList& attributes)
 {
   NS_LOG_FUNCTION (this << &attributes);
   ConstructSelf (attributes);
@@ -155,7 +151,7 @@ Object::DoGetObject (TypeId tid) const
   TypeId objectTid = Object::GetTypeId ();
   for (uint32_t i = 0; i < n; i++)
     {
-      Object *current = m_aggregates->buffer[i];
+      Object* current = m_aggregates->buffer[i];
       TypeId cur = current->GetInstanceTypeId ();
       while (cur != tid && cur != objectTid)
         {
@@ -174,7 +170,7 @@ Object::DoGetObject (TypeId tid) const
           // then, update the sort
           UpdateSortedArray (m_aggregates, i);
           // finally, return the match
-          return const_cast<Object *> (current);
+          return const_cast<Object*> (current);
         }
     }
   return 0;
@@ -195,7 +191,7 @@ restart:
   uint32_t n = m_aggregates->n;
   for (uint32_t i = 0; i < n; i++)
     {
-      Object *current = m_aggregates->buffer[i];
+      Object* current = m_aggregates->buffer[i];
       if (!current->m_initialized)
         {
           current->DoInitialize ();
@@ -226,7 +222,7 @@ restart:
   uint32_t n = m_aggregates->n;
   for (uint32_t i = 0; i < n; i++)
     {
-      Object *current = m_aggregates->buffer[i];
+      Object* current = m_aggregates->buffer[i];
       if (!current->m_disposed)
         {
           current->DoDispose ();
@@ -236,13 +232,13 @@ restart:
     }
 }
 void
-Object::UpdateSortedArray (struct Aggregates *aggregates, uint32_t j) const
+Object::UpdateSortedArray (struct Aggregates* aggregates, uint32_t j) const
 {
   NS_LOG_FUNCTION (this << aggregates << j);
   while (j > 0
          && aggregates->buffer[j]->m_getObjectCount > aggregates->buffer[j - 1]->m_getObjectCount)
     {
-      Object *tmp = aggregates->buffer[j - 1];
+      Object* tmp = aggregates->buffer[j - 1];
       aggregates->buffer[j - 1] = aggregates->buffer[j];
       aggregates->buffer[j] = tmp;
       j--;
@@ -257,17 +253,16 @@ Object::AggregateObject (Ptr<Object> o)
   NS_ASSERT (CheckLoose ());
   NS_ASSERT (o->CheckLoose ());
 
-  Object *other = PeekPointer (o);
+  Object* other = PeekPointer (o);
   // first create the new aggregate buffer.
   uint32_t total = m_aggregates->n + other->m_aggregates->n;
-  struct Aggregates *aggregates =
-    (struct Aggregates *)std::malloc (sizeof(struct Aggregates) + (total - 1) * sizeof(Object*));
+  struct Aggregates* aggregates = (struct Aggregates*)std::malloc (
+      sizeof (struct Aggregates) + (total - 1) * sizeof (Object*));
   aggregates->n = total;
 
   // copy our buffer to the new buffer
-  std::memcpy (&aggregates->buffer[0],
-               &m_aggregates->buffer[0],
-               m_aggregates->n * sizeof(Object*));
+  std::memcpy (&aggregates->buffer[0], &m_aggregates->buffer[0],
+               m_aggregates->n * sizeof (Object*));
 
   // append the other buffer into the new buffer too
   for (uint32_t i = 0; i < other->m_aggregates->n; i++)
@@ -277,23 +272,22 @@ Object::AggregateObject (Ptr<Object> o)
       if (DoGetObject (typeId))
         {
           NS_FATAL_ERROR ("Object::AggregateObject(): "
-                          "Multiple aggregation of objects of type " <<
-                          other->GetInstanceTypeId () <<
-                          " on objects of type " << typeId);
+                          "Multiple aggregation of objects of type "
+                          << other->GetInstanceTypeId () << " on objects of type " << typeId);
         }
       UpdateSortedArray (aggregates, m_aggregates->n + i);
     }
 
   // keep track of the old aggregate buffers for the iteration
   // of NotifyNewAggregates
-  struct Aggregates *a = m_aggregates;
-  struct Aggregates *b = other->m_aggregates;
+  struct Aggregates* a = m_aggregates;
+  struct Aggregates* b = other->m_aggregates;
 
   // Then, assign the new aggregation buffer to every object
   uint32_t n = aggregates->n;
   for (uint32_t i = 0; i < n; i++)
     {
-      Object *current = aggregates->buffer[i];
+      Object* current = aggregates->buffer[i];
       current->m_aggregates = aggregates;
     }
 
@@ -304,12 +298,12 @@ Object::AggregateObject (Ptr<Object> o)
   // NotifyNewAggregate method.
   for (uint32_t i = 0; i < a->n; i++)
     {
-      Object *current = a->buffer[i];
+      Object* current = a->buffer[i];
       current->NotifyNewAggregate ();
     }
   for (uint32_t i = 0; i < b->n; i++)
     {
-      Object *current = b->buffer[i];
+      Object* current = b->buffer[i];
       current->NotifyNewAggregate ();
     }
 
@@ -378,7 +372,7 @@ Object::CheckLoose (void) const
   uint32_t n = m_aggregates->n;
   for (uint32_t i = 0; i < n; i++)
     {
-      Object *current = m_aggregates->buffer[i];
+      Object* current = m_aggregates->buffer[i];
       if (current->GetReferenceCount ())
         {
           nonZeroRefCount = true;
@@ -394,7 +388,7 @@ Object::DoDelete (void)
   NS_LOG_FUNCTION (this);
   for (uint32_t i = 0; i < m_aggregates->n; i++)
     {
-      Object *current = m_aggregates->buffer[i];
+      Object* current = m_aggregates->buffer[i];
       if (current->GetReferenceCount () > 0)
         {
           return;
@@ -408,7 +402,7 @@ Object::DoDelete (void)
   // Ensure we are disposed.
   for (uint32_t i = 0; i < n; i++)
     {
-      Object *current = m_aggregates->buffer[i];
+      Object* current = m_aggregates->buffer[i];
       if (!current->m_disposed)
         {
           current->DoDispose ();
@@ -416,16 +410,15 @@ Object::DoDelete (void)
     }
 
   // Now, actually delete all objects
-  struct Aggregates *aggregates = m_aggregates;
+  struct Aggregates* aggregates = m_aggregates;
   for (uint32_t i = 0; i < n; i++)
     {
       // There is a trick here: each time we call delete below,
       // the deleted object is removed from the aggregate buffer
       // in the destructor so, the index of the next element to
       // lookup is always zero
-      Object *current = aggregates->buffer[0];
+      Object* current = aggregates->buffer[0];
       delete current;
     }
 }
 } // namespace ns3
-

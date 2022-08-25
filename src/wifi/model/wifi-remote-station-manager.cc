@@ -18,27 +18,28 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/log.h"
-#include "ns3/boolean.h"
-#include "ns3/uinteger.h"
-#include "ns3/enum.h"
-#include "ns3/simulator.h"
 #include "wifi-remote-station-manager.h"
-#include "wifi-phy.h"
+
 #include "ap-wifi-mac.h"
+#include "ns3/boolean.h"
+#include "ns3/eht-configuration.h"
+#include "ns3/enum.h"
+#include "ns3/he-configuration.h"
+#include "ns3/ht-configuration.h"
+#include "ns3/ht-phy.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/uinteger.h"
+#include "ns3/vht-configuration.h"
 #include "sta-wifi-mac.h"
 #include "wifi-mac-header.h"
 #include "wifi-mac-queue-item.h"
 #include "wifi-mac-trailer.h"
-#include "ns3/ht-configuration.h"
-#include "ns3/ht-phy.h"
-#include "ns3/vht-configuration.h"
-#include "ns3/he-configuration.h"
-#include "ns3/eht-configuration.h"
 #include "wifi-net-device.h"
+#include "wifi-phy.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WifiRemoteStationManager");
 
 NS_OBJECT_ENSURE_REGISTERED (WifiRemoteStationManager);
@@ -46,83 +47,92 @@ NS_OBJECT_ENSURE_REGISTERED (WifiRemoteStationManager);
 TypeId
 WifiRemoteStationManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiRemoteStationManager")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddAttribute ("MaxSsrc",
-                   "The maximum number of retransmission attempts for any packet with size <= RtsCtsThreshold. "
-                   "This value will not have any effect on some rate control algorithms.",
-                   UintegerValue (7),
-                   MakeUintegerAccessor (&WifiRemoteStationManager::SetMaxSsrc),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MaxSlrc",
-                   "The maximum number of retransmission attempts for any packet with size > RtsCtsThreshold. "
-                   "This value will not have any effect on some rate control algorithms.",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&WifiRemoteStationManager::SetMaxSlrc),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("RtsCtsThreshold",
-                   "If the size of the PSDU is bigger than this value, we use an RTS/CTS handshake before sending the data frame."
-                   "This value will not have any effect on some rate control algorithms.",
-                   UintegerValue (65535),
-                   MakeUintegerAccessor (&WifiRemoteStationManager::SetRtsCtsThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("FragmentationThreshold",
-                   "If the size of the PSDU is bigger than this value, we fragment it such that the size of the fragments are equal or smaller. "
-                   "This value does not apply when it is carried in an A-MPDU. "
-                   "This value will not have any effect on some rate control algorithms.",
-                   UintegerValue (65535),
-                   MakeUintegerAccessor (&WifiRemoteStationManager::DoSetFragmentationThreshold,
-                                         &WifiRemoteStationManager::DoGetFragmentationThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("NonUnicastMode",
-                   "Wifi mode used for non-unicast transmissions.",
-                   WifiModeValue (),
-                   MakeWifiModeAccessor (&WifiRemoteStationManager::m_nonUnicastMode),
-                   MakeWifiModeChecker ())
-    .AddAttribute ("DefaultTxPowerLevel",
-                   "Default power level to be used for transmissions. "
-                   "This is the power level that is used by all those WifiManagers that do not implement TX power control.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiRemoteStationManager::m_defaultTxPowerLevel),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("ErpProtectionMode",
-                   "Protection mode used when non-ERP STAs are connected to an ERP AP: Rts-Cts or Cts-To-Self",
-                   EnumValue (WifiRemoteStationManager::CTS_TO_SELF),
-                   MakeEnumAccessor (&WifiRemoteStationManager::m_erpProtectionMode),
-                   MakeEnumChecker (WifiRemoteStationManager::RTS_CTS, "Rts-Cts",
-                                    WifiRemoteStationManager::CTS_TO_SELF, "Cts-To-Self"))
-    .AddAttribute ("HtProtectionMode",
-                   "Protection mode used when non-HT STAs are connected to a HT AP: Rts-Cts or Cts-To-Self",
-                   EnumValue (WifiRemoteStationManager::CTS_TO_SELF),
-                   MakeEnumAccessor (&WifiRemoteStationManager::m_htProtectionMode),
-                   MakeEnumChecker (WifiRemoteStationManager::RTS_CTS, "Rts-Cts",
-                                    WifiRemoteStationManager::CTS_TO_SELF, "Cts-To-Self"))
-    .AddTraceSource ("MacTxRtsFailed",
-                     "The transmission of a RTS by the MAC layer has failed",
-                     MakeTraceSourceAccessor (&WifiRemoteStationManager::m_macTxRtsFailed),
-                     "ns3::Mac48Address::TracedCallback")
-    .AddTraceSource ("MacTxDataFailed",
-                     "The transmission of a data packet by the MAC layer has failed",
-                     MakeTraceSourceAccessor (&WifiRemoteStationManager::m_macTxDataFailed),
-                     "ns3::Mac48Address::TracedCallback")
-    .AddTraceSource ("MacTxFinalRtsFailed",
-                     "The transmission of a RTS has exceeded the maximum number of attempts",
-                     MakeTraceSourceAccessor (&WifiRemoteStationManager::m_macTxFinalRtsFailed),
-                     "ns3::Mac48Address::TracedCallback")
-    .AddTraceSource ("MacTxFinalDataFailed",
-                     "The transmission of a data packet has exceeded the maximum number of attempts",
-                     MakeTraceSourceAccessor (&WifiRemoteStationManager::m_macTxFinalDataFailed),
-                     "ns3::Mac48Address::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiRemoteStationManager")
+            .SetParent<Object> ()
+            .SetGroupName ("Wifi")
+            .AddAttribute ("MaxSsrc",
+                           "The maximum number of retransmission attempts for any packet with size "
+                           "<= RtsCtsThreshold. "
+                           "This value will not have any effect on some rate control algorithms.",
+                           UintegerValue (7),
+                           MakeUintegerAccessor (&WifiRemoteStationManager::SetMaxSsrc),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MaxSlrc",
+                           "The maximum number of retransmission attempts for any packet with size "
+                           "> RtsCtsThreshold. "
+                           "This value will not have any effect on some rate control algorithms.",
+                           UintegerValue (4),
+                           MakeUintegerAccessor (&WifiRemoteStationManager::SetMaxSlrc),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("RtsCtsThreshold",
+                           "If the size of the PSDU is bigger than this value, we use an RTS/CTS "
+                           "handshake before sending the data frame."
+                           "This value will not have any effect on some rate control algorithms.",
+                           UintegerValue (65535),
+                           MakeUintegerAccessor (&WifiRemoteStationManager::SetRtsCtsThreshold),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "FragmentationThreshold",
+                "If the size of the PSDU is bigger than this value, we fragment it such that the "
+                "size of the fragments are equal or smaller. "
+                "This value does not apply when it is carried in an A-MPDU. "
+                "This value will not have any effect on some rate control algorithms.",
+                UintegerValue (65535),
+                MakeUintegerAccessor (&WifiRemoteStationManager::DoSetFragmentationThreshold,
+                                      &WifiRemoteStationManager::DoGetFragmentationThreshold),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("NonUnicastMode", "Wifi mode used for non-unicast transmissions.",
+                           WifiModeValue (),
+                           MakeWifiModeAccessor (&WifiRemoteStationManager::m_nonUnicastMode),
+                           MakeWifiModeChecker ())
+            .AddAttribute ("DefaultTxPowerLevel",
+                           "Default power level to be used for transmissions. "
+                           "This is the power level that is used by all those WifiManagers that do "
+                           "not implement TX power control.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WifiRemoteStationManager::m_defaultTxPowerLevel),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("ErpProtectionMode",
+                           "Protection mode used when non-ERP STAs are connected to an ERP AP: "
+                           "Rts-Cts or Cts-To-Self",
+                           EnumValue (WifiRemoteStationManager::CTS_TO_SELF),
+                           MakeEnumAccessor (&WifiRemoteStationManager::m_erpProtectionMode),
+                           MakeEnumChecker (WifiRemoteStationManager::RTS_CTS, "Rts-Cts",
+                                            WifiRemoteStationManager::CTS_TO_SELF, "Cts-To-Self"))
+            .AddAttribute ("HtProtectionMode",
+                           "Protection mode used when non-HT STAs are connected to a HT AP: "
+                           "Rts-Cts or Cts-To-Self",
+                           EnumValue (WifiRemoteStationManager::CTS_TO_SELF),
+                           MakeEnumAccessor (&WifiRemoteStationManager::m_htProtectionMode),
+                           MakeEnumChecker (WifiRemoteStationManager::RTS_CTS, "Rts-Cts",
+                                            WifiRemoteStationManager::CTS_TO_SELF, "Cts-To-Self"))
+            .AddTraceSource ("MacTxRtsFailed",
+                             "The transmission of a RTS by the MAC layer has failed",
+                             MakeTraceSourceAccessor (&WifiRemoteStationManager::m_macTxRtsFailed),
+                             "ns3::Mac48Address::TracedCallback")
+            .AddTraceSource ("MacTxDataFailed",
+                             "The transmission of a data packet by the MAC layer has failed",
+                             MakeTraceSourceAccessor (&WifiRemoteStationManager::m_macTxDataFailed),
+                             "ns3::Mac48Address::TracedCallback")
+            .AddTraceSource (
+                "MacTxFinalRtsFailed",
+                "The transmission of a RTS has exceeded the maximum number of attempts",
+                MakeTraceSourceAccessor (&WifiRemoteStationManager::m_macTxFinalRtsFailed),
+                "ns3::Mac48Address::TracedCallback")
+            .AddTraceSource (
+                "MacTxFinalDataFailed",
+                "The transmission of a data packet has exceeded the maximum number of attempts",
+                MakeTraceSourceAccessor (&WifiRemoteStationManager::m_macTxFinalDataFailed),
+                "ns3::Mac48Address::TracedCallback");
   return tid;
 }
 
 WifiRemoteStationManager::WifiRemoteStationManager ()
-  : m_useNonErpProtection (false),
-    m_useNonHtProtection (false),
-    m_shortPreambleEnabled (false),
-    m_shortSlotTimeEnabled (false)
+    : m_useNonErpProtection (false)
+    , m_useNonHtProtection (false)
+    , m_shortPreambleEnabled (false)
+    , m_shortSlotTimeEnabled (false)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -143,11 +153,11 @@ void
 WifiRemoteStationManager::SetupPhy (const Ptr<WifiPhy> phy)
 {
   NS_LOG_FUNCTION (this << phy);
-  //We need to track our PHY because it is the object that knows the
-  //full set of transmit rates that are supported. We need to know
-  //this in order to find the relevant mandatory rates when choosing a
-  //transmit rate for automatic control responses like
-  //acknowledgments.
+  // We need to track our PHY because it is the object that knows the
+  // full set of transmit rates that are supported. We need to know
+  // this in order to find the relevant mandatory rates when choosing a
+  // transmit rate for automatic control responses like
+  // acknowledgments.
   m_wifiPhy = phy;
   m_defaultTxMode = phy->GetDefaultMode ();
   NS_ASSERT (m_defaultTxMode.IsMandatory ());
@@ -162,8 +172,8 @@ void
 WifiRemoteStationManager::SetupMac (const Ptr<WifiMac> mac)
 {
   NS_LOG_FUNCTION (this << mac);
-  //We need to track our MAC because it is the object that knows the
-  //full set of interframe spaces.
+  // We need to track our MAC because it is the object that knows the
+  // full set of interframe spaces.
   m_wifiMac = mac;
   Reset ();
 }
@@ -259,7 +269,7 @@ WifiRemoteStationManager::GetLdpcSupported (void) const
   if (GetHtSupported ())
     {
       Ptr<HtConfiguration> htConfiguration = m_wifiPhy->GetDevice ()->GetHtConfiguration ();
-      NS_ASSERT (htConfiguration); //If HT is supported, we should have a HT configuration attached
+      NS_ASSERT (htConfiguration); // If HT is supported, we should have a HT configuration attached
       return htConfiguration->GetLdpcSupported ();
     }
   return false;
@@ -271,7 +281,7 @@ WifiRemoteStationManager::GetShortGuardIntervalSupported (void) const
   if (GetHtSupported ())
     {
       Ptr<HtConfiguration> htConfiguration = m_wifiPhy->GetDevice ()->GetHtConfiguration ();
-      NS_ASSERT (htConfiguration); //If HT is supported, we should have a HT configuration attached
+      NS_ASSERT (htConfiguration); // If HT is supported, we should have a HT configuration attached
       if (htConfiguration->GetShortGuardIntervalSupported ())
         {
           return true;
@@ -287,8 +297,8 @@ WifiRemoteStationManager::GetGuardInterval (void) const
   if (GetHeSupported ())
     {
       Ptr<HeConfiguration> heConfiguration = m_wifiPhy->GetDevice ()->GetHeConfiguration ();
-      NS_ASSERT (heConfiguration); //If HE is supported, we should have a HE configuration attached
-      gi = static_cast<uint16_t>(heConfiguration->GetGuardInterval ().GetNanoSeconds ());
+      NS_ASSERT (heConfiguration); // If HE is supported, we should have a HE configuration attached
+      gi = static_cast<uint16_t> (heConfiguration->GetGuardInterval ().GetNanoSeconds ());
     }
   return gi;
 }
@@ -300,20 +310,22 @@ WifiRemoteStationManager::GetFragmentationThreshold (void) const
 }
 
 void
-WifiRemoteStationManager::AddSupportedPhyPreamble (Mac48Address address, bool isShortPreambleSupported)
+WifiRemoteStationManager::AddSupportedPhyPreamble (Mac48Address address,
+                                                   bool isShortPreambleSupported)
 {
   NS_LOG_FUNCTION (this << address << isShortPreambleSupported);
   NS_ASSERT (!address.IsGroup ());
-  WifiRemoteStationState *state = LookupState (address);
+  WifiRemoteStationState* state = LookupState (address);
   state->m_shortPreamble = isShortPreambleSupported;
 }
 
 void
-WifiRemoteStationManager::AddSupportedErpSlotTime (Mac48Address address, bool isShortSlotTimeSupported)
+WifiRemoteStationManager::AddSupportedErpSlotTime (Mac48Address address,
+                                                   bool isShortSlotTimeSupported)
 {
   NS_LOG_FUNCTION (this << address << isShortSlotTimeSupported);
   NS_ASSERT (!address.IsGroup ());
-  WifiRemoteStationState *state = LookupState (address);
+  WifiRemoteStationState* state = LookupState (address);
   state->m_shortSlotTime = isShortSlotTimeSupported;
 }
 
@@ -322,16 +334,18 @@ WifiRemoteStationManager::AddSupportedMode (Mac48Address address, WifiMode mode)
 {
   NS_LOG_FUNCTION (this << address << mode);
   NS_ASSERT (!address.IsGroup ());
-  WifiRemoteStationState *state = LookupState (address);
-  for (WifiModeListIterator i = state->m_operationalRateSet.begin (); i != state->m_operationalRateSet.end (); i++)
+  WifiRemoteStationState* state = LookupState (address);
+  for (WifiModeListIterator i = state->m_operationalRateSet.begin ();
+       i != state->m_operationalRateSet.end (); i++)
     {
       if ((*i) == mode)
         {
-          //already in.
+          // already in.
           return;
         }
     }
-  if ((mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS) || (mode.GetModulationClass () == WIFI_MOD_CLASS_HR_DSSS))
+  if ((mode.GetModulationClass () == WIFI_MOD_CLASS_DSSS)
+      || (mode.GetModulationClass () == WIFI_MOD_CLASS_HR_DSSS))
     {
       state->m_dsssSupported = true;
     }
@@ -351,9 +365,9 @@ WifiRemoteStationManager::AddAllSupportedModes (Mac48Address address)
 {
   NS_LOG_FUNCTION (this << address);
   NS_ASSERT (!address.IsGroup ());
-  WifiRemoteStationState *state = LookupState (address);
+  WifiRemoteStationState* state = LookupState (address);
   state->m_operationalRateSet.clear ();
-  for (const auto & mode : m_wifiPhy->GetModeList ())
+  for (const auto& mode : m_wifiPhy->GetModeList ())
     {
       state->m_operationalRateSet.push_back (mode);
       if (mode.IsMandatory ())
@@ -368,9 +382,9 @@ WifiRemoteStationManager::AddAllSupportedMcs (Mac48Address address)
 {
   NS_LOG_FUNCTION (this << address);
   NS_ASSERT (!address.IsGroup ());
-  WifiRemoteStationState *state = LookupState (address);
+  WifiRemoteStationState* state = LookupState (address);
   state->m_operationalMcsSet.clear ();
-  for (const auto & mcs : m_wifiPhy->GetMcsList ())
+  for (const auto& mcs : m_wifiPhy->GetMcsList ())
     {
       state->m_operationalMcsSet.push_back (mcs);
     }
@@ -381,7 +395,7 @@ WifiRemoteStationManager::RemoveAllSupportedMcs (Mac48Address address)
 {
   NS_LOG_FUNCTION (this << address);
   NS_ASSERT (!address.IsGroup ());
-  WifiRemoteStationState *state = LookupState (address);
+  WifiRemoteStationState* state = LookupState (address);
   state->m_operationalMcsSet.clear ();
 }
 
@@ -390,12 +404,13 @@ WifiRemoteStationManager::AddSupportedMcs (Mac48Address address, WifiMode mcs)
 {
   NS_LOG_FUNCTION (this << address << mcs);
   NS_ASSERT (!address.IsGroup ());
-  WifiRemoteStationState *state = LookupState (address);
-  for (WifiModeListIterator i = state->m_operationalMcsSet.begin (); i != state->m_operationalMcsSet.end (); i++)
+  WifiRemoteStationState* state = LookupState (address);
+  for (WifiModeListIterator i = state->m_operationalMcsSet.begin ();
+       i != state->m_operationalMcsSet.end (); i++)
     {
       if ((*i) == mcs)
         {
-          //already in.
+          // already in.
           return;
         }
     }
@@ -518,7 +533,7 @@ WifiRemoteStationManager::GetStaId (Mac48Address address, const WifiTxVector& tx
 }
 
 WifiTxVector
-WifiRemoteStationManager::GetDataTxVector (const WifiMacHeader &header, uint16_t allowedWidth)
+WifiRemoteStationManager::GetDataTxVector (const WifiMacHeader& header, uint16_t allowedWidth)
 {
   NS_LOG_FUNCTION (this << header << allowedWidth);
   Mac48Address address = header.GetAddr1 ();
@@ -527,7 +542,8 @@ WifiRemoteStationManager::GetDataTxVector (const WifiMacHeader &header, uint16_t
       WifiMode mode = GetNonUnicastMode ();
       WifiTxVector v;
       v.SetMode (mode);
-      v.SetPreambleType (GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()));
+      v.SetPreambleType (
+          GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()));
       v.SetTxPowerLevel (m_defaultTxPowerLevel);
       v.SetChannelWidth (GetChannelWidthForTransmission (mode, allowedWidth));
       v.SetGuardInterval (ConvertGuardIntervalToNanoSeconds (mode, m_wifiPhy->GetDevice ()));
@@ -539,7 +555,7 @@ WifiRemoteStationManager::GetDataTxVector (const WifiMacHeader &header, uint16_t
   WifiTxVector txVector;
   if (header.IsMgt ())
     {
-      //Use the lowest basic rate for management frames
+      // Use the lowest basic rate for management frames
       WifiMode mgtMode;
       if (GetNBasicModes () > 0)
         {
@@ -550,7 +566,8 @@ WifiRemoteStationManager::GetDataTxVector (const WifiMacHeader &header, uint16_t
           mgtMode = GetDefaultMode ();
         }
       txVector.SetMode (mgtMode);
-      txVector.SetPreambleType (GetPreambleForTransmission (mgtMode.GetModulationClass (), GetShortPreambleEnabled ()));
+      txVector.SetPreambleType (
+          GetPreambleForTransmission (mgtMode.GetModulationClass (), GetShortPreambleEnabled ()));
       txVector.SetTxPowerLevel (m_defaultTxPowerLevel);
       uint16_t channelWidth = allowedWidth;
       if (!header.GetAddr1 ().IsGroup ())
@@ -563,12 +580,15 @@ WifiRemoteStationManager::GetDataTxVector (const WifiMacHeader &header, uint16_t
         }
 
       txVector.SetChannelWidth (GetChannelWidthForTransmission (mgtMode, channelWidth));
-      txVector.SetGuardInterval (ConvertGuardIntervalToNanoSeconds (mgtMode, m_wifiPhy->GetDevice ()));
+      txVector.SetGuardInterval (
+          ConvertGuardIntervalToNanoSeconds (mgtMode, m_wifiPhy->GetDevice ()));
     }
   else
     {
       txVector = DoGetDataTxVector (Lookup (address), allowedWidth);
-      txVector.SetLdpc (txVector.GetMode ().GetModulationClass () < WIFI_MOD_CLASS_HT ? 0 : UseLdpcForDestination (address));
+      txVector.SetLdpc (txVector.GetMode ().GetModulationClass () < WIFI_MOD_CLASS_HT
+                            ? 0
+                            : UseLdpcForDestination (address));
     }
   Ptr<HeConfiguration> heConfiguration = m_wifiPhy->GetDevice ()->GetHeConfiguration ();
   if (heConfiguration)
@@ -578,9 +598,10 @@ WifiRemoteStationManager::GetDataTxVector (const WifiMacHeader &header, uint16_t
   // If both the allowed width and the TXVECTOR channel width are integer multiple
   // of 20 MHz, then the TXVECTOR channel width must not exceed the allowed width
   NS_ASSERT_MSG ((txVector.GetChannelWidth () % 20 != 0) || (allowedWidth % 20 != 0)
-                 || (txVector.GetChannelWidth () <= allowedWidth),
+                     || (txVector.GetChannelWidth () <= allowedWidth),
                  "TXVECTOR channel width (" << txVector.GetChannelWidth ()
-                 << " MHz) exceeds allowed width (" << allowedWidth << " MHz)");
+                                            << " MHz) exceeds allowed width (" << allowedWidth
+                                            << " MHz)");
   return txVector;
 }
 
@@ -610,13 +631,9 @@ WifiRemoteStationManager::GetCtsToSelfTxVector (void)
       defaultPreamble = WIFI_PREAMBLE_LONG;
     }
 
-  return WifiTxVector (defaultMode,
-                       GetDefaultTxPowerLevel (),
-                       defaultPreamble,
+  return WifiTxVector (defaultMode, GetDefaultTxPowerLevel (), defaultPreamble,
                        ConvertGuardIntervalToNanoSeconds (defaultMode, m_wifiPhy->GetDevice ()),
-                       GetNumberOfAntennas (),
-                       1,
-                       0,
+                       GetNumberOfAntennas (), 1, 0,
                        GetChannelWidthForTransmission (defaultMode, m_wifiPhy->GetChannelWidth ()),
                        false);
 }
@@ -627,17 +644,18 @@ WifiRemoteStationManager::GetRtsTxVector (Mac48Address address)
   NS_LOG_FUNCTION (this << address);
   if (address.IsGroup ())
     {
-        WifiMode mode = GetNonUnicastMode ();
-        WifiTxVector v;
-        v.SetMode (mode);
-        v.SetPreambleType (GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()));
-        v.SetTxPowerLevel (m_defaultTxPowerLevel);
-        v.SetChannelWidth (GetChannelWidthForTransmission (mode, m_wifiPhy->GetChannelWidth ()));
-        v.SetGuardInterval (ConvertGuardIntervalToNanoSeconds (mode, m_wifiPhy->GetDevice ()));
-        v.SetNTx (GetNumberOfAntennas ());
-        v.SetNss (1);
-        v.SetNess (0);
-        return v;
+      WifiMode mode = GetNonUnicastMode ();
+      WifiTxVector v;
+      v.SetMode (mode);
+      v.SetPreambleType (
+          GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()));
+      v.SetTxPowerLevel (m_defaultTxPowerLevel);
+      v.SetChannelWidth (GetChannelWidthForTransmission (mode, m_wifiPhy->GetChannelWidth ()));
+      v.SetGuardInterval (ConvertGuardIntervalToNanoSeconds (mode, m_wifiPhy->GetDevice ()));
+      v.SetNTx (GetNumberOfAntennas ());
+      v.SetNss (1);
+      v.SetNess (0);
+      return v;
     }
   return DoGetRtsTxVector (Lookup (address));
 }
@@ -649,10 +667,12 @@ WifiRemoteStationManager::GetCtsTxVector (Mac48Address to, WifiMode rtsTxMode) c
   WifiMode ctsMode = GetControlAnswerMode (rtsTxMode);
   WifiTxVector v;
   v.SetMode (ctsMode);
-  v.SetPreambleType (GetPreambleForTransmission (ctsMode.GetModulationClass (), GetShortPreambleEnabled ()));
+  v.SetPreambleType (
+      GetPreambleForTransmission (ctsMode.GetModulationClass (), GetShortPreambleEnabled ()));
   v.SetTxPowerLevel (GetDefaultTxPowerLevel ());
   v.SetChannelWidth (GetChannelWidthForTransmission (ctsMode, m_wifiPhy->GetChannelWidth ()));
-  uint16_t ctsTxGuardInterval = ConvertGuardIntervalToNanoSeconds (ctsMode, m_wifiPhy->GetDevice ());
+  uint16_t ctsTxGuardInterval
+      = ConvertGuardIntervalToNanoSeconds (ctsMode, m_wifiPhy->GetDevice ());
   v.SetGuardInterval (ctsTxGuardInterval);
   v.SetNss (1);
   return v;
@@ -665,26 +685,31 @@ WifiRemoteStationManager::GetAckTxVector (Mac48Address to, const WifiTxVector& d
   WifiMode ackMode = GetControlAnswerMode (dataTxVector.GetMode (GetStaId (to, dataTxVector)));
   WifiTxVector v;
   v.SetMode (ackMode);
-  v.SetPreambleType (GetPreambleForTransmission (ackMode.GetModulationClass (), GetShortPreambleEnabled ()));
+  v.SetPreambleType (
+      GetPreambleForTransmission (ackMode.GetModulationClass (), GetShortPreambleEnabled ()));
   v.SetTxPowerLevel (GetDefaultTxPowerLevel ());
   v.SetChannelWidth (GetChannelWidthForTransmission (ackMode, m_wifiPhy->GetChannelWidth ()));
-  uint16_t ackTxGuardInterval = ConvertGuardIntervalToNanoSeconds (ackMode, m_wifiPhy->GetDevice ());
+  uint16_t ackTxGuardInterval
+      = ConvertGuardIntervalToNanoSeconds (ackMode, m_wifiPhy->GetDevice ());
   v.SetGuardInterval (ackTxGuardInterval);
   v.SetNss (1);
   return v;
 }
 
 WifiTxVector
-WifiRemoteStationManager::GetBlockAckTxVector (Mac48Address to, const WifiTxVector& dataTxVector) const
+WifiRemoteStationManager::GetBlockAckTxVector (Mac48Address to,
+                                               const WifiTxVector& dataTxVector) const
 {
   NS_ASSERT (!to.IsGroup ());
   WifiMode blockAckMode = GetControlAnswerMode (dataTxVector.GetMode (GetStaId (to, dataTxVector)));
   WifiTxVector v;
   v.SetMode (blockAckMode);
-  v.SetPreambleType (GetPreambleForTransmission (blockAckMode.GetModulationClass (), GetShortPreambleEnabled ()));
+  v.SetPreambleType (
+      GetPreambleForTransmission (blockAckMode.GetModulationClass (), GetShortPreambleEnabled ()));
   v.SetTxPowerLevel (GetDefaultTxPowerLevel ());
   v.SetChannelWidth (GetChannelWidthForTransmission (blockAckMode, m_wifiPhy->GetChannelWidth ()));
-  uint16_t blockAckTxGuardInterval = ConvertGuardIntervalToNanoSeconds (blockAckMode, m_wifiPhy->GetDevice ());
+  uint16_t blockAckTxGuardInterval
+      = ConvertGuardIntervalToNanoSeconds (blockAckMode, m_wifiPhy->GetDevice ());
   v.SetGuardInterval (blockAckTxGuardInterval);
   v.SetNss (1);
   return v;
@@ -710,18 +735,18 @@ WifiRemoteStationManager::GetControlAnswerMode (WifiMode reqMode) const
   NS_LOG_FUNCTION (this << reqMode);
   WifiMode mode = GetDefaultMode ();
   bool found = false;
-  //First, search the BSS Basic Rate set
+  // First, search the BSS Basic Rate set
   for (uint8_t i = 0; i < GetNBasicModes (); i++)
     {
       WifiMode testMode = GetBasicMode (i);
-      if ((!found || testMode.IsHigherDataRate (mode))
-          && (!testMode.IsHigherDataRate (reqMode))
-          && (IsAllowedControlAnswerModulationClass (reqMode.GetModulationClass (), testMode.GetModulationClass ())))
+      if ((!found || testMode.IsHigherDataRate (mode)) && (!testMode.IsHigherDataRate (reqMode))
+          && (IsAllowedControlAnswerModulationClass (reqMode.GetModulationClass (),
+                                                     testMode.GetModulationClass ())))
         {
           mode = testMode;
-          //We've found a potentially-suitable transmit rate, but we
-          //need to continue and consider all the basic rates before
-          //we can be sure we've got the right one.
+          // We've found a potentially-suitable transmit rate, but we
+          // need to continue and consider all the basic rates before
+          // we can be sure we've got the right one.
           found = true;
         }
     }
@@ -738,16 +763,16 @@ WifiRemoteStationManager::GetControlAnswerMode (WifiMode reqMode) const
                   && (testMode.GetModulationClass () == reqMode.GetModulationClass ()))
                 {
                   mode = testMode;
-                  //We've found a potentially-suitable transmit rate, but we
-                  //need to continue and consider all the basic rates before
-                  //we can be sure we've got the right one.
+                  // We've found a potentially-suitable transmit rate, but we
+                  // need to continue and consider all the basic rates before
+                  // we can be sure we've got the right one.
                   found = true;
                 }
             }
         }
     }
-  //If we found a suitable rate in the BSSBasicRateSet, then we are
-  //done and can return that mode.
+  // If we found a suitable rate in the BSSBasicRateSet, then we are
+  // done and can return that mode.
   if (found)
     {
       NS_LOG_DEBUG ("WifiRemoteStationManager::GetControlAnswerMode returning " << mode);
@@ -771,7 +796,7 @@ WifiRemoteStationManager::GetControlAnswerMode (WifiMode reqMode) const
    * \todo Note that we're ignoring the last sentence for now, because
    * there is not yet any manipulation here of PHY options.
    */
-  for (const auto & thismode : m_wifiPhy->GetModeList ())
+  for (const auto& thismode : m_wifiPhy->GetModeList ())
     {
       /* If the rate:
        *
@@ -782,31 +807,30 @@ WifiRemoteStationManager::GetControlAnswerMode (WifiMode reqMode) const
        *
        * ...then it's our best choice so far.
        */
-      if (thismode.IsMandatory ()
-          && (!found || thismode.IsHigherDataRate (mode))
+      if (thismode.IsMandatory () && (!found || thismode.IsHigherDataRate (mode))
           && (!thismode.IsHigherDataRate (reqMode))
-          && (IsAllowedControlAnswerModulationClass (reqMode.GetModulationClass (), thismode.GetModulationClass ())))
+          && (IsAllowedControlAnswerModulationClass (reqMode.GetModulationClass (),
+                                                     thismode.GetModulationClass ())))
         {
           mode = thismode;
-          //As above; we've found a potentially-suitable transmit
-          //rate, but we need to continue and consider all the
-          //mandatory rates before we can be sure we've got the right one.
+          // As above; we've found a potentially-suitable transmit
+          // rate, but we need to continue and consider all the
+          // mandatory rates before we can be sure we've got the right one.
           found = true;
         }
     }
-  if (GetHtSupported () )
+  if (GetHtSupported ())
     {
-      for (const auto & thismode : m_wifiPhy->GetMcsList ())
+      for (const auto& thismode : m_wifiPhy->GetMcsList ())
         {
-          if (thismode.IsMandatory ()
-              && (!found || thismode.IsHigherDataRate (mode))
+          if (thismode.IsMandatory () && (!found || thismode.IsHigherDataRate (mode))
               && (!thismode.IsHigherCodeRate (reqMode))
               && (thismode.GetModulationClass () == reqMode.GetModulationClass ()))
             {
               mode = thismode;
-              //As above; we've found a potentially-suitable transmit
-              //rate, but we need to continue and consider all the
-              //mandatory rates before we can be sure we've got the right one.
+              // As above; we've found a potentially-suitable transmit
+              // rate, but we need to continue and consider all the
+              // mandatory rates before we can be sure we've got the right one.
               found = true;
             }
         }
@@ -846,7 +870,8 @@ WifiRemoteStationManager::ReportDataFailed (Ptr<const WifiMacQueueItem> mpdu)
 {
   NS_LOG_FUNCTION (this << *mpdu);
   NS_ASSERT (!mpdu->GetHeader ().GetAddr1 ().IsGroup ());
-  AcIndex ac = QosUtilsMapTidToAc ((mpdu->GetHeader ().IsQosData ()) ? mpdu->GetHeader ().GetQosTid () : 0);
+  AcIndex ac = QosUtilsMapTidToAc (
+      (mpdu->GetHeader ().IsQosData ()) ? mpdu->GetHeader ().GetQosTid () : 0);
   bool longMpdu = (mpdu->GetSize () > m_rtsCtsThreshold);
   if (longMpdu)
     {
@@ -861,12 +886,12 @@ WifiRemoteStationManager::ReportDataFailed (Ptr<const WifiMacQueueItem> mpdu)
 }
 
 void
-WifiRemoteStationManager::ReportRtsOk (const WifiMacHeader& header,
-                                       double ctsSnr, WifiMode ctsMode, double rtsSnr)
+WifiRemoteStationManager::ReportRtsOk (const WifiMacHeader& header, double ctsSnr, WifiMode ctsMode,
+                                       double rtsSnr)
 {
   NS_LOG_FUNCTION (this << header << ctsSnr << ctsMode << rtsSnr);
   NS_ASSERT (!header.GetAddr1 ().IsGroup ());
-  WifiRemoteStation *station = Lookup (header.GetAddr1 ());
+  WifiRemoteStation* station = Lookup (header.GetAddr1 ());
   AcIndex ac = QosUtilsMapTidToAc ((header.IsQosData ()) ? header.GetQosTid () : 0);
   station->m_state->m_info.NotifyTxSuccess (m_ssrc[ac]);
   m_ssrc[ac] = 0;
@@ -880,7 +905,7 @@ WifiRemoteStationManager::ReportDataOk (Ptr<const WifiMacQueueItem> mpdu, double
   NS_LOG_FUNCTION (this << *mpdu << ackSnr << ackMode << dataSnr << dataTxVector);
   const WifiMacHeader& hdr = mpdu->GetHeader ();
   NS_ASSERT (!hdr.GetAddr1 ().IsGroup ());
-  WifiRemoteStation *station = Lookup (hdr.GetAddr1 ());
+  WifiRemoteStation* station = Lookup (hdr.GetAddr1 ());
   AcIndex ac = QosUtilsMapTidToAc ((hdr.IsQosData ()) ? hdr.GetQosTid () : 0);
   bool longMpdu = (mpdu->GetSize () > m_rtsCtsThreshold);
   if (longMpdu)
@@ -902,7 +927,7 @@ WifiRemoteStationManager::ReportFinalRtsFailed (const WifiMacHeader& header)
 {
   NS_LOG_FUNCTION (this << header);
   NS_ASSERT (!header.GetAddr1 ().IsGroup ());
-  WifiRemoteStation *station = Lookup (header.GetAddr1 ());
+  WifiRemoteStation* station = Lookup (header.GetAddr1 ());
   AcIndex ac = QosUtilsMapTidToAc ((header.IsQosData ()) ? header.GetQosTid () : 0);
   station->m_state->m_info.NotifyTxFailed ();
   m_ssrc[ac] = 0;
@@ -915,8 +940,9 @@ WifiRemoteStationManager::ReportFinalDataFailed (Ptr<const WifiMacQueueItem> mpd
 {
   NS_LOG_FUNCTION (this << *mpdu);
   NS_ASSERT (!mpdu->GetHeader ().GetAddr1 ().IsGroup ());
-  WifiRemoteStation *station = Lookup (mpdu->GetHeader ().GetAddr1 ());
-  AcIndex ac = QosUtilsMapTidToAc ((mpdu->GetHeader ().IsQosData ()) ? mpdu->GetHeader ().GetQosTid () : 0);
+  WifiRemoteStation* station = Lookup (mpdu->GetHeader ().GetAddr1 ());
+  AcIndex ac = QosUtilsMapTidToAc (
+      (mpdu->GetHeader ().IsQosData ()) ? mpdu->GetHeader ().GetQosTid () : 0);
   station->m_state->m_info.NotifyTxFailed ();
   bool longMpdu = (mpdu->GetSize () > m_rtsCtsThreshold);
   if (longMpdu)
@@ -932,34 +958,38 @@ WifiRemoteStationManager::ReportFinalDataFailed (Ptr<const WifiMacQueueItem> mpd
 }
 
 void
-WifiRemoteStationManager::ReportRxOk (Mac48Address address, RxSignalInfo rxSignalInfo, WifiTxVector txVector)
+WifiRemoteStationManager::ReportRxOk (Mac48Address address, RxSignalInfo rxSignalInfo,
+                                      WifiTxVector txVector)
 {
   NS_LOG_FUNCTION (this << address << rxSignalInfo << txVector);
   if (address.IsGroup ())
     {
       return;
     }
-  WifiRemoteStation *station = Lookup (address);
+  WifiRemoteStation* station = Lookup (address);
   DoReportRxOk (station, rxSignalInfo.snr, txVector.GetMode (GetStaId (address, txVector)));
   station->m_rssiAndUpdateTimePair = std::make_pair (rxSignalInfo.rssi, Simulator::Now ());
 }
 
 void
-WifiRemoteStationManager::ReportAmpduTxStatus (Mac48Address address,
-                                               uint16_t nSuccessfulMpdus, uint16_t nFailedMpdus,
-                                               double rxSnr, double dataSnr, WifiTxVector dataTxVector)
+WifiRemoteStationManager::ReportAmpduTxStatus (Mac48Address address, uint16_t nSuccessfulMpdus,
+                                               uint16_t nFailedMpdus, double rxSnr, double dataSnr,
+                                               WifiTxVector dataTxVector)
 {
-  NS_LOG_FUNCTION (this << address << nSuccessfulMpdus << nFailedMpdus << rxSnr << dataSnr << dataTxVector);
+  NS_LOG_FUNCTION (this << address << nSuccessfulMpdus << nFailedMpdus << rxSnr << dataSnr
+                        << dataTxVector);
   NS_ASSERT (!address.IsGroup ());
   for (uint8_t i = 0; i < nFailedMpdus; i++)
     {
       m_macTxDataFailed (address);
     }
-  DoReportAmpduTxStatus (Lookup (address), nSuccessfulMpdus, nFailedMpdus, rxSnr, dataSnr, dataTxVector.GetChannelWidth (), dataTxVector.GetNss (GetStaId (address, dataTxVector)));
+  DoReportAmpduTxStatus (Lookup (address), nSuccessfulMpdus, nFailedMpdus, rxSnr, dataSnr,
+                         dataTxVector.GetChannelWidth (),
+                         dataTxVector.GetNss (GetStaId (address, dataTxVector)));
 }
 
 bool
-WifiRemoteStationManager::NeedRts (const WifiMacHeader &header, uint32_t size)
+WifiRemoteStationManager::NeedRts (const WifiMacHeader& header, uint32_t size)
 {
   NS_LOG_FUNCTION (this << header << size);
   Mac48Address address = header.GetAddr1 ();
@@ -983,8 +1013,7 @@ WifiRemoteStationManager::NeedRts (const WifiMacHeader &header, uint32_t size)
   else if (m_htProtectionMode == RTS_CTS
            && ((mode.GetModulationClass () == WIFI_MOD_CLASS_HT)
                || (mode.GetModulationClass () == WIFI_MOD_CLASS_VHT))
-           && m_useNonHtProtection
-           && !(m_erpProtectionMode != RTS_CTS && m_useNonErpProtection))
+           && m_useNonHtProtection && !(m_erpProtectionMode != RTS_CTS && m_useNonErpProtection))
     {
       NS_LOG_DEBUG ("WifiRemoteStationManager::NeedRTS returning true to protect non-HT stations");
       return true;
@@ -1006,7 +1035,8 @@ WifiRemoteStationManager::NeedCtsToSelf (WifiTxVector txVector)
           || (mode.GetModulationClass () == WIFI_MOD_CLASS_EHT))
       && m_useNonErpProtection)
     {
-      NS_LOG_DEBUG ("WifiRemoteStationManager::NeedCtsToSelf returning true to protect non-ERP stations");
+      NS_LOG_DEBUG (
+          "WifiRemoteStationManager::NeedCtsToSelf returning true to protect non-ERP stations");
       return true;
     }
   else if (m_htProtectionMode == CTS_TO_SELF
@@ -1015,12 +1045,14 @@ WifiRemoteStationManager::NeedCtsToSelf (WifiTxVector txVector)
            && m_useNonHtProtection
            && !(m_erpProtectionMode != CTS_TO_SELF && m_useNonErpProtection))
     {
-      NS_LOG_DEBUG ("WifiRemoteStationManager::NeedCtsToSelf returning true to protect non-HT stations");
+      NS_LOG_DEBUG (
+          "WifiRemoteStationManager::NeedCtsToSelf returning true to protect non-HT stations");
       return true;
     }
   else if (!m_useNonErpProtection)
     {
-      //search for the BSS Basic Rate set, if the used mode is in the basic set then there is no need for CTS To Self
+      // search for the BSS Basic Rate set, if the used mode is in the basic set then there is no
+      // need for CTS To Self
       for (WifiModeListIterator i = m_bssBasicRateSet.begin (); i != m_bssBasicRateSet.end (); i++)
         {
           if (mode == *i)
@@ -1031,8 +1063,10 @@ WifiRemoteStationManager::NeedCtsToSelf (WifiTxVector txVector)
         }
       if (GetHtSupported ())
         {
-          //search for the BSS Basic MCS set, if the used mode is in the basic set then there is no need for CTS To Self
-          for (WifiModeListIterator i = m_bssBasicMcsSet.begin (); i != m_bssBasicMcsSet.end (); i++)
+          // search for the BSS Basic MCS set, if the used mode is in the basic set then there is no
+          // need for CTS To Self
+          for (WifiModeListIterator i = m_bssBasicMcsSet.begin (); i != m_bssBasicMcsSet.end ();
+               i++)
             {
               if (mode == *i)
                 {
@@ -1078,7 +1112,8 @@ WifiRemoteStationManager::NeedRetransmission (Ptr<const WifiMacQueueItem> mpdu)
 {
   NS_LOG_FUNCTION (this << *mpdu);
   NS_ASSERT (!mpdu->GetHeader ().GetAddr1 ().IsGroup ());
-  AcIndex ac = QosUtilsMapTidToAc ((mpdu->GetHeader ().IsQosData ()) ? mpdu->GetHeader ().GetQosTid () : 0);
+  AcIndex ac = QosUtilsMapTidToAc (
+      (mpdu->GetHeader ().IsQosData ()) ? mpdu->GetHeader ().GetQosTid () : 0);
   bool longMpdu = (mpdu->GetSize () > m_rtsCtsThreshold);
   uint32_t retryCount, maxRetryCount;
   if (longMpdu)
@@ -1092,8 +1127,10 @@ WifiRemoteStationManager::NeedRetransmission (Ptr<const WifiMacQueueItem> mpdu)
       maxRetryCount = m_maxSsrc;
     }
   bool normally = retryCount < maxRetryCount;
-  NS_LOG_DEBUG ("WifiRemoteStationManager::NeedRetransmission count: " << retryCount << " result: " << std::boolalpha << normally);
-  return DoNeedRetransmission (Lookup (mpdu->GetHeader ().GetAddr1 ()), mpdu->GetPacket (), normally);
+  NS_LOG_DEBUG ("WifiRemoteStationManager::NeedRetransmission count: "
+                << retryCount << " result: " << std::boolalpha << normally);
+  return DoNeedRetransmission (Lookup (mpdu->GetHeader ().GetAddr1 ()), mpdu->GetPacket (),
+                               normally);
 }
 
 bool
@@ -1105,8 +1142,10 @@ WifiRemoteStationManager::NeedFragmentation (Ptr<const WifiMacQueueItem> mpdu)
       return false;
     }
   bool normally = mpdu->GetSize () > GetFragmentationThreshold ();
-  NS_LOG_DEBUG ("WifiRemoteStationManager::NeedFragmentation result: " << std::boolalpha << normally);
-  return DoNeedFragmentation (Lookup (mpdu->GetHeader ().GetAddr1 ()), mpdu->GetPacket (), normally);
+  NS_LOG_DEBUG ("WifiRemoteStationManager::NeedFragmentation result: " << std::boolalpha
+                                                                       << normally);
+  return DoNeedFragmentation (Lookup (mpdu->GetHeader ().GetAddr1 ()), mpdu->GetPacket (),
+                              normally);
 }
 
 void
@@ -1124,12 +1163,13 @@ WifiRemoteStationManager::DoSetFragmentationThreshold (uint32_t threshold)
   else
     {
       /*
-       * The length of each fragment shall be an even number of octets, except for the last fragment if an MSDU or
-       * MMPDU, which may be either an even or an odd number of octets.
+       * The length of each fragment shall be an even number of octets, except for the last fragment
+       * if an MSDU or MMPDU, which may be either an even or an odd number of octets.
        */
       if (threshold % 2 != 0)
         {
-          NS_LOG_WARN ("Fragmentation threshold should be an even number. Setting to " << threshold - 1);
+          NS_LOG_WARN ("Fragmentation threshold should be an even number. Setting to "
+                       << threshold - 1);
           m_fragmentationThreshold = threshold - 1;
         }
       else
@@ -1149,11 +1189,15 @@ uint32_t
 WifiRemoteStationManager::GetNFragments (Ptr<const WifiMacQueueItem> mpdu)
 {
   NS_LOG_FUNCTION (this << *mpdu);
-  //The number of bytes a fragment can support is (Threshold - WIFI_HEADER_SIZE - WIFI_FCS).
-  uint32_t nFragments = (mpdu->GetPacket ()->GetSize () / (GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH));
+  // The number of bytes a fragment can support is (Threshold - WIFI_HEADER_SIZE - WIFI_FCS).
+  uint32_t nFragments
+      = (mpdu->GetPacket ()->GetSize ()
+         / (GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH));
 
-  //If the size of the last fragment is not 0.
-  if ((mpdu->GetPacket ()->GetSize () % (GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH)) > 0)
+  // If the size of the last fragment is not 0.
+  if ((mpdu->GetPacket ()->GetSize ()
+       % (GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH))
+      > 0)
     {
       nFragments++;
     }
@@ -1162,7 +1206,8 @@ WifiRemoteStationManager::GetNFragments (Ptr<const WifiMacQueueItem> mpdu)
 }
 
 uint32_t
-WifiRemoteStationManager::GetFragmentSize (Ptr<const WifiMacQueueItem> mpdu, uint32_t fragmentNumber)
+WifiRemoteStationManager::GetFragmentSize (Ptr<const WifiMacQueueItem> mpdu,
+                                           uint32_t fragmentNumber)
 {
   NS_LOG_FUNCTION (this << *mpdu << fragmentNumber);
   NS_ASSERT (!mpdu->GetHeader ().GetAddr1 ().IsGroup ());
@@ -1172,29 +1217,36 @@ WifiRemoteStationManager::GetFragmentSize (Ptr<const WifiMacQueueItem> mpdu, uin
       NS_LOG_DEBUG ("WifiRemoteStationManager::GetFragmentSize returning 0");
       return 0;
     }
-  //Last fragment
+  // Last fragment
   if (fragmentNumber == nFragment - 1)
     {
-      uint32_t lastFragmentSize = mpdu->GetPacket ()->GetSize () - (fragmentNumber * (GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH));
+      uint32_t lastFragmentSize = mpdu->GetPacket ()->GetSize ()
+                                  - (fragmentNumber
+                                     * (GetFragmentationThreshold () - mpdu->GetHeader ().GetSize ()
+                                        - WIFI_MAC_FCS_LENGTH));
       NS_LOG_DEBUG ("WifiRemoteStationManager::GetFragmentSize returning " << lastFragmentSize);
       return lastFragmentSize;
     }
-  //All fragments but the last, the number of bytes is (Threshold - WIFI_HEADER_SIZE - WIFI_FCS).
+  // All fragments but the last, the number of bytes is (Threshold - WIFI_HEADER_SIZE - WIFI_FCS).
   else
     {
-      uint32_t fragmentSize = GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH;
+      uint32_t fragmentSize
+          = GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH;
       NS_LOG_DEBUG ("WifiRemoteStationManager::GetFragmentSize returning " << fragmentSize);
       return fragmentSize;
     }
 }
 
 uint32_t
-WifiRemoteStationManager::GetFragmentOffset (Ptr<const WifiMacQueueItem> mpdu, uint32_t fragmentNumber)
+WifiRemoteStationManager::GetFragmentOffset (Ptr<const WifiMacQueueItem> mpdu,
+                                             uint32_t fragmentNumber)
 {
   NS_LOG_FUNCTION (this << *mpdu << fragmentNumber);
   NS_ASSERT (!mpdu->GetHeader ().GetAddr1 ().IsGroup ());
   NS_ASSERT (fragmentNumber < GetNFragments (mpdu));
-  uint32_t fragmentOffset = fragmentNumber * (GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH);
+  uint32_t fragmentOffset
+      = fragmentNumber
+        * (GetFragmentationThreshold () - mpdu->GetHeader ().GetSize () - WIFI_MAC_FCS_LENGTH);
   NS_LOG_DEBUG ("WifiRemoteStationManager::GetFragmentOffset returning " << fragmentOffset);
   return fragmentOffset;
 }
@@ -1218,7 +1270,7 @@ WifiRemoteStationManager::GetDefaultTxPowerLevel (void) const
 WifiRemoteStationInfo
 WifiRemoteStationManager::GetInfo (Mac48Address address)
 {
-  WifiRemoteStationState *state = LookupState (address);
+  WifiRemoteStationState* state = LookupState (address);
   return state->m_info;
 }
 
@@ -1226,15 +1278,15 @@ double
 WifiRemoteStationManager::GetMostRecentRssi (Mac48Address address) const
 {
   auto stationIt = m_stations.find (address);
-  NS_ASSERT_MSG (stationIt != m_stations.end(), "Address: " << address << " not found");
+  NS_ASSERT_MSG (stationIt != m_stations.end (), "Address: " << address << " not found");
   auto station = stationIt->second;
   auto rssi = station->m_rssiAndUpdateTimePair.first;
   auto ts = station->m_rssiAndUpdateTimePair.second;
-  NS_ASSERT_MSG (ts.IsStrictlyPositive(), "address: " << address << " ts:" << ts);
+  NS_ASSERT_MSG (ts.IsStrictlyPositive (), "address: " << address << " ts:" << ts);
   return rssi;
 }
 
-WifiRemoteStationState *
+WifiRemoteStationState*
 WifiRemoteStationManager::LookupState (Mac48Address address) const
 {
   NS_LOG_FUNCTION (this << address);
@@ -1246,7 +1298,7 @@ WifiRemoteStationManager::LookupState (Mac48Address address) const
       return stateIt->second;
     }
 
-  WifiRemoteStationState *state = new WifiRemoteStationState ();
+  WifiRemoteStationState* state = new WifiRemoteStationState ();
   state->m_state = WifiRemoteStationState::BRAND_NEW;
   state->m_address = address;
   state->m_aid = 0;
@@ -1264,12 +1316,12 @@ WifiRemoteStationManager::LookupState (Mac48Address address) const
   state->m_ness = 0;
   state->m_aggregation = false;
   state->m_qosSupported = false;
-  const_cast<WifiRemoteStationManager *> (this)->m_states.insert ({address, state});
+  const_cast<WifiRemoteStationManager*> (this)->m_states.insert ({ address, state });
   NS_LOG_DEBUG ("WifiRemoteStationManager::LookupState returning new state");
   return state;
 }
 
-WifiRemoteStation *
+WifiRemoteStation*
 WifiRemoteStationManager::Lookup (Mac48Address address) const
 {
   NS_LOG_FUNCTION (this << address);
@@ -1280,12 +1332,12 @@ WifiRemoteStationManager::Lookup (Mac48Address address) const
       return stationIt->second;
     }
 
-  WifiRemoteStationState *state = LookupState (address);
+  WifiRemoteStationState* state = LookupState (address);
 
-  WifiRemoteStation *station = DoCreateStation ();
+  WifiRemoteStation* station = DoCreateStation ();
   station->m_state = state;
   station->m_rssiAndUpdateTimePair = std::make_pair (0, Seconds (0));
-  const_cast<WifiRemoteStationManager *> (this)->m_stations.insert ({address, station});
+  const_cast<WifiRemoteStationManager*> (this)->m_stations.insert ({ address, station });
   return station;
 }
 
@@ -1300,16 +1352,17 @@ void
 WifiRemoteStationManager::SetQosSupport (Mac48Address from, bool qosSupported)
 {
   NS_LOG_FUNCTION (this << from << qosSupported);
-  WifiRemoteStationState *state = LookupState (from);
+  WifiRemoteStationState* state = LookupState (from);
   state->m_qosSupported = qosSupported;
 }
 
 void
-WifiRemoteStationManager::AddStationHtCapabilities (Mac48Address from, HtCapabilities htCapabilities)
+WifiRemoteStationManager::AddStationHtCapabilities (Mac48Address from,
+                                                    HtCapabilities htCapabilities)
 {
-  //Used by all stations to record HT capabilities of remote stations
+  // Used by all stations to record HT capabilities of remote stations
   NS_LOG_FUNCTION (this << from << htCapabilities);
-  WifiRemoteStationState *state = LookupState (from);
+  WifiRemoteStationState* state = LookupState (from);
   if (htCapabilities.GetSupportedChannelWidth () == 1)
     {
       state->m_channelWidth = 40;
@@ -1319,7 +1372,7 @@ WifiRemoteStationManager::AddStationHtCapabilities (Mac48Address from, HtCapabil
       state->m_channelWidth = 20;
     }
   SetQosSupport (from, true);
-  for (const auto & mcs : m_wifiPhy->GetMcsList (WIFI_MOD_CLASS_HT))
+  for (const auto& mcs : m_wifiPhy->GetMcsList (WIFI_MOD_CLASS_HT))
     {
       if (htCapabilities.IsSupportedMcs (mcs.GetMcsValue ()))
         {
@@ -1330,11 +1383,12 @@ WifiRemoteStationManager::AddStationHtCapabilities (Mac48Address from, HtCapabil
 }
 
 void
-WifiRemoteStationManager::AddStationVhtCapabilities (Mac48Address from, VhtCapabilities vhtCapabilities)
+WifiRemoteStationManager::AddStationVhtCapabilities (Mac48Address from,
+                                                     VhtCapabilities vhtCapabilities)
 {
-  //Used by all stations to record VHT capabilities of remote stations
+  // Used by all stations to record VHT capabilities of remote stations
   NS_LOG_FUNCTION (this << from << vhtCapabilities);
-  WifiRemoteStationState *state = LookupState (from);
+  WifiRemoteStationState* state = LookupState (from);
   if (vhtCapabilities.GetSupportedChannelWidthSet () == 1)
     {
       state->m_channelWidth = 160;
@@ -1345,7 +1399,7 @@ WifiRemoteStationManager::AddStationVhtCapabilities (Mac48Address from, VhtCapab
     }
   for (uint8_t i = 1; i <= m_wifiPhy->GetMaxSupportedTxSpatialStreams (); i++)
     {
-      for (const auto & mcs : m_wifiPhy->GetMcsList (WIFI_MOD_CLASS_VHT))
+      for (const auto& mcs : m_wifiPhy->GetMcsList (WIFI_MOD_CLASS_VHT))
         {
           if (vhtCapabilities.IsSupportedMcs (mcs.GetMcsValue (), i))
             {
@@ -1357,12 +1411,14 @@ WifiRemoteStationManager::AddStationVhtCapabilities (Mac48Address from, VhtCapab
 }
 
 void
-WifiRemoteStationManager::AddStationHeCapabilities (Mac48Address from, HeCapabilities heCapabilities)
+WifiRemoteStationManager::AddStationHeCapabilities (Mac48Address from,
+                                                    HeCapabilities heCapabilities)
 {
-  //Used by all stations to record HE capabilities of remote stations
+  // Used by all stations to record HE capabilities of remote stations
   NS_LOG_FUNCTION (this << from << heCapabilities);
-  WifiRemoteStationState *state = LookupState (from);
-  if ((m_wifiPhy->GetPhyBand () == WIFI_PHY_BAND_5GHZ) || (m_wifiPhy->GetPhyBand () == WIFI_PHY_BAND_6GHZ))
+  WifiRemoteStationState* state = LookupState (from);
+  if ((m_wifiPhy->GetPhyBand () == WIFI_PHY_BAND_5GHZ)
+      || (m_wifiPhy->GetPhyBand () == WIFI_PHY_BAND_6GHZ))
     {
       if (heCapabilities.GetChannelWidthSet () & 0x04)
         {
@@ -1372,7 +1428,7 @@ WifiRemoteStationManager::AddStationHeCapabilities (Mac48Address from, HeCapabil
         {
           state->m_channelWidth = 80;
         }
-      //For other cases at 5 GHz, the supported channel width is set by the VHT capabilities
+      // For other cases at 5 GHz, the supported channel width is set by the VHT capabilities
     }
   else if (m_wifiPhy->GetPhyBand () == WIFI_PHY_BAND_2_4GHZ)
     {
@@ -1391,12 +1447,12 @@ WifiRemoteStationManager::AddStationHeCapabilities (Mac48Address from, HeCapabil
     }
   else
     {
-      //todo: Using 3200ns, default value for HeConfiguration::GuardInterval
+      // todo: Using 3200ns, default value for HeConfiguration::GuardInterval
       state->m_guardInterval = 3200;
     }
   for (uint8_t i = 1; i <= m_wifiPhy->GetMaxSupportedTxSpatialStreams (); i++)
     {
-      for (const auto & mcs : m_wifiPhy->GetMcsList (WIFI_MOD_CLASS_HE))
+      for (const auto& mcs : m_wifiPhy->GetMcsList (WIFI_MOD_CLASS_HE))
         {
           if (heCapabilities.GetHighestNssSupported () >= i
               && heCapabilities.GetHighestMcsSupported () >= mcs.GetMcsValue ())
@@ -1410,12 +1466,13 @@ WifiRemoteStationManager::AddStationHeCapabilities (Mac48Address from, HeCapabil
 }
 
 void
-WifiRemoteStationManager::AddStationEhtCapabilities (Mac48Address from, EhtCapabilities ehtCapabilities)
+WifiRemoteStationManager::AddStationEhtCapabilities (Mac48Address from,
+                                                     EhtCapabilities ehtCapabilities)
 {
-  //Used by all stations to record EHT capabilities of remote stations
+  // Used by all stations to record EHT capabilities of remote stations
   NS_LOG_FUNCTION (this << from << ehtCapabilities);
-  WifiRemoteStationState *state = LookupState (from);
-  //TODO: to be completed
+  WifiRemoteStationState* state = LookupState (from);
+  // TODO: to be completed
   state->m_ehtCapabilities = Create<const EhtCapabilities> (ehtCapabilities);
   SetQosSupport (from, true);
 }
@@ -1479,7 +1536,7 @@ WifiRemoteStationManager::GetDefaultMcs (void) const
 }
 
 WifiMode
-WifiRemoteStationManager::GetDefaultModeForSta (const WifiRemoteStation *st) const
+WifiRemoteStationManager::GetDefaultModeForSta (const WifiRemoteStation* st) const
 {
   NS_LOG_FUNCTION (this << st);
 
@@ -1512,7 +1569,7 @@ WifiRemoteStationManager::Reset (void)
       delete (state.second);
     }
   m_states.clear ();
-  for (auto& state: m_stations)
+  for (auto& state : m_stations)
     {
       delete (state.second);
     }
@@ -1575,7 +1632,7 @@ WifiRemoteStationManager::GetNonErpBasicMode (uint8_t i) const
   NS_ASSERT (i < GetNNonErpBasicModes ());
   uint32_t index = 0;
   bool found = false;
-  for (WifiModeListIterator j = m_bssBasicRateSet.begin (); j != m_bssBasicRateSet.end (); )
+  for (WifiModeListIterator j = m_bssBasicRateSet.begin (); j != m_bssBasicRateSet.end ();)
     {
       if (i == index)
         {
@@ -1642,56 +1699,60 @@ WifiRemoteStationManager::GetNonUnicastMode (void) const
 }
 
 bool
-WifiRemoteStationManager::DoNeedRts (WifiRemoteStation *station,
-                                     uint32_t size, bool normally)
+WifiRemoteStationManager::DoNeedRts (WifiRemoteStation* station, uint32_t size, bool normally)
 {
   return normally;
 }
 
 bool
-WifiRemoteStationManager::DoNeedRetransmission (WifiRemoteStation *station,
+WifiRemoteStationManager::DoNeedRetransmission (WifiRemoteStation* station,
                                                 Ptr<const Packet> packet, bool normally)
 {
   return normally;
 }
 
 bool
-WifiRemoteStationManager::DoNeedFragmentation (WifiRemoteStation *station,
-                                               Ptr<const Packet> packet, bool normally)
+WifiRemoteStationManager::DoNeedFragmentation (WifiRemoteStation* station, Ptr<const Packet> packet,
+                                               bool normally)
 {
   return normally;
 }
 
 void
-WifiRemoteStationManager::DoReportAmpduTxStatus (WifiRemoteStation *station, uint16_t nSuccessfulMpdus, uint16_t nFailedMpdus, double rxSnr, double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss)
+WifiRemoteStationManager::DoReportAmpduTxStatus (WifiRemoteStation* station,
+                                                 uint16_t nSuccessfulMpdus, uint16_t nFailedMpdus,
+                                                 double rxSnr, double dataSnr,
+                                                 uint16_t dataChannelWidth, uint8_t dataNss)
 {
   NS_LOG_DEBUG ("DoReportAmpduTxStatus received but the manager does not handle A-MPDUs!");
 }
 
 WifiMode
-WifiRemoteStationManager::GetSupported (const WifiRemoteStation *station, uint8_t i) const
+WifiRemoteStationManager::GetSupported (const WifiRemoteStation* station, uint8_t i) const
 {
   NS_ASSERT (i < GetNSupported (station));
   return station->m_state->m_operationalRateSet[i];
 }
 
 WifiMode
-WifiRemoteStationManager::GetMcsSupported (const WifiRemoteStation *station, uint8_t i) const
+WifiRemoteStationManager::GetMcsSupported (const WifiRemoteStation* station, uint8_t i) const
 {
   NS_ASSERT (i < GetNMcsSupported (station));
   return station->m_state->m_operationalMcsSet[i];
 }
 
 WifiMode
-WifiRemoteStationManager::GetNonErpSupported (const WifiRemoteStation *station, uint8_t i) const
+WifiRemoteStationManager::GetNonErpSupported (const WifiRemoteStation* station, uint8_t i) const
 {
   NS_ASSERT (i < GetNNonErpSupported (station));
-  //IEEE 802.11g standard defines that if the protection mechanism is enabled, RTS, CTS and CTS-To-Self
-  //frames should select a rate in the BSSBasicRateSet that corresponds to an 802.11b basic rate.
-  //This is a implemented here to avoid changes in every RAA, but should maybe be moved in case it breaks standard rules.
+  // IEEE 802.11g standard defines that if the protection mechanism is enabled, RTS, CTS and
+  // CTS-To-Self frames should select a rate in the BSSBasicRateSet that corresponds to an 802.11b
+  // basic rate. This is a implemented here to avoid changes in every RAA, but should maybe be moved
+  // in case it breaks standard rules.
   uint32_t index = 0;
   bool found = false;
-  for (WifiModeListIterator j = station->m_state->m_operationalRateSet.begin (); j != station->m_state->m_operationalRateSet.end (); )
+  for (WifiModeListIterator j = station->m_state->m_operationalRateSet.begin ();
+       j != station->m_state->m_operationalRateSet.end ();)
     {
       if (i == index)
         {
@@ -1711,19 +1772,19 @@ WifiRemoteStationManager::GetNonErpSupported (const WifiRemoteStation *station, 
 }
 
 Mac48Address
-WifiRemoteStationManager::GetAddress (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetAddress (const WifiRemoteStation* station) const
 {
   return station->m_state->m_address;
 }
 
 uint16_t
-WifiRemoteStationManager::GetChannelWidth (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetChannelWidth (const WifiRemoteStation* station) const
 {
   return station->m_state->m_channelWidth;
 }
 
 bool
-WifiRemoteStationManager::GetShortGuardIntervalSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetShortGuardIntervalSupported (const WifiRemoteStation* station) const
 {
   Ptr<const HtCapabilities> htCapabilities = station->m_state->m_htCapabilities;
 
@@ -1735,19 +1796,19 @@ WifiRemoteStationManager::GetShortGuardIntervalSupported (const WifiRemoteStatio
 }
 
 uint16_t
-WifiRemoteStationManager::GetGuardInterval (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetGuardInterval (const WifiRemoteStation* station) const
 {
   return station->m_state->m_guardInterval;
 }
 
 bool
-WifiRemoteStationManager::GetAggregation (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetAggregation (const WifiRemoteStation* station) const
 {
   return station->m_state->m_aggregation;
 }
 
 uint8_t
-WifiRemoteStationManager::GetNumberOfSupportedStreams (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetNumberOfSupportedStreams (const WifiRemoteStation* station) const
 {
   Ptr<const HtCapabilities> htCapabilities = station->m_state->m_htCapabilities;
 
@@ -1759,7 +1820,7 @@ WifiRemoteStationManager::GetNumberOfSupportedStreams (const WifiRemoteStation *
 }
 
 uint8_t
-WifiRemoteStationManager::GetNess (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetNess (const WifiRemoteStation* station) const
 {
   return station->m_state->m_ness;
 }
@@ -1777,52 +1838,53 @@ WifiRemoteStationManager::GetMac (void) const
 }
 
 uint8_t
-WifiRemoteStationManager::GetNSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetNSupported (const WifiRemoteStation* station) const
 {
   return static_cast<uint8_t> (station->m_state->m_operationalRateSet.size ());
 }
 
 bool
-WifiRemoteStationManager::GetQosSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetQosSupported (const WifiRemoteStation* station) const
 {
   return station->m_state->m_qosSupported;
 }
 
 bool
-WifiRemoteStationManager::GetHtSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetHtSupported (const WifiRemoteStation* station) const
 {
   return bool (station->m_state->m_htCapabilities);
 }
 
 bool
-WifiRemoteStationManager::GetVhtSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetVhtSupported (const WifiRemoteStation* station) const
 {
   return bool (station->m_state->m_vhtCapabilities);
 }
 
 bool
-WifiRemoteStationManager::GetHeSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetHeSupported (const WifiRemoteStation* station) const
 {
   return bool (station->m_state->m_heCapabilities);
 }
 
 bool
-WifiRemoteStationManager::GetEhtSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetEhtSupported (const WifiRemoteStation* station) const
 {
   return (bool)(station->m_state->m_ehtCapabilities);
 }
 
 uint8_t
-WifiRemoteStationManager::GetNMcsSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetNMcsSupported (const WifiRemoteStation* station) const
 {
   return static_cast<uint8_t> (station->m_state->m_operationalMcsSet.size ());
 }
 
 uint32_t
-WifiRemoteStationManager::GetNNonErpSupported (const WifiRemoteStation *station) const
+WifiRemoteStationManager::GetNNonErpSupported (const WifiRemoteStation* station) const
 {
   uint32_t size = 0;
-  for (WifiModeListIterator i = station->m_state->m_operationalRateSet.begin (); i != station->m_state->m_operationalRateSet.end (); i++)
+  for (WifiModeListIterator i = station->m_state->m_operationalRateSet.begin ();
+       i != station->m_state->m_operationalRateSet.end (); i++)
     {
       if (i->GetModulationClass () == WIFI_MOD_CLASS_ERP_OFDM)
         {
@@ -1935,4 +1997,4 @@ WifiRemoteStationManager::UseLdpcForDestination (Mac48Address dest) const
   return (GetLdpcSupported () && GetLdpcSupported (dest));
 }
 
-} //namespace ns3
+} // namespace ns3

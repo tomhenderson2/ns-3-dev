@@ -50,21 +50,23 @@
 //       | SS3 |    | SS4 |    | SS5 |
 //       +-----+    +-----+    +-----+
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
-#include "ns3/wimax-module.h"
-#include "ns3/internet-module.h"
+#include "ns3/core-module.h"
 #include "ns3/global-route-manager.h"
+#include "ns3/internet-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/wimax-module.h"
+
 #include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("wimaxIpV4Simulation");
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   // default values
   int nbSS = 4, duration = 7, schedType = 0;
@@ -72,7 +74,6 @@ int main (int argc, char *argv[])
   WimaxHelper::SchedulerType scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
   LogComponentEnable ("UdpClient", LOG_LEVEL_INFO);
   LogComponentEnable ("UdpServer", LOG_LEVEL_INFO);
-
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nbSS", "number of subscriber station to create", nbSS);
@@ -106,11 +107,10 @@ int main (int argc, char *argv[])
 
   NetDeviceContainer ssDevs, bsDevs;
 
-  ssDevs = wimax.Install (ssNodes,
-                          WimaxHelper::DEVICE_TYPE_SUBSCRIBER_STATION,
-                          WimaxHelper::SIMPLE_PHY_TYPE_OFDM,
-                          scheduler);
-  bsDevs = wimax.Install (bsNodes, WimaxHelper::DEVICE_TYPE_BASE_STATION, WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
+  ssDevs = wimax.Install (ssNodes, WimaxHelper::DEVICE_TYPE_SUBSCRIBER_STATION,
+                          WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
+  bsDevs = wimax.Install (bsNodes, WimaxHelper::DEVICE_TYPE_BASE_STATION,
+                          WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
 
   Ptr<SubscriberStationNetDevice>* ss = new Ptr<SubscriberStationNetDevice>[nbSS];
 
@@ -138,7 +138,7 @@ int main (int argc, char *argv[])
   Ipv4InterfaceContainer BSinterface = address.Assign (bsDevs);
   if (verbose)
     {
-      wimax.EnableLogComponents ();  // Turn on all wimax logging
+      wimax.EnableLogComponents (); // Turn on all wimax logging
     }
   /*------------------------------*/
   UdpServerHelper* udpServer = new UdpServerHelper[nbSS / 2];
@@ -170,35 +170,19 @@ int main (int argc, char *argv[])
    */
   for (int i = 0; i < nbSS / 2; i++)
     {
-      IpcsClassifierRecord DlClassifierBe (Ipv4Address ("0.0.0.0"),
-                                           Ipv4Mask ("0.0.0.0"),
-                                           SSinterfaces.GetAddress (i),
-                                           Ipv4Mask ("255.255.255.255"),
-                                           0,
-                                           65000,
-                                           100 + (i * 10),
-                                           100 + (i * 10),
-                                           17,
-                                           1);
-      ServiceFlow DlServiceFlowBe = wimax.CreateServiceFlow (ServiceFlow::SF_DIRECTION_DOWN,
-                                                             ServiceFlow::SF_TYPE_BE,
-                                                             DlClassifierBe);
+      IpcsClassifierRecord DlClassifierBe (
+          Ipv4Address ("0.0.0.0"), Ipv4Mask ("0.0.0.0"), SSinterfaces.GetAddress (i),
+          Ipv4Mask ("255.255.255.255"), 0, 65000, 100 + (i * 10), 100 + (i * 10), 17, 1);
+      ServiceFlow DlServiceFlowBe = wimax.CreateServiceFlow (
+          ServiceFlow::SF_DIRECTION_DOWN, ServiceFlow::SF_TYPE_BE, DlClassifierBe);
       ss[i]->AddServiceFlow (DlServiceFlowBe);
       IpcsClassifierRecord ulClassifierBe (SSinterfaces.GetAddress (i + (nbSS / 2)),
-                                           Ipv4Mask ("255.255.255.255"),
-                                           Ipv4Address ("0.0.0.0"),
-                                           Ipv4Mask ("0.0.0.0"),
-                                           0,
-                                           65000,
-                                           100 + (i * 10),
-                                           100 + (i * 10),
-                                           17,
-                                           1);
-      ServiceFlow ulServiceFlowBe = wimax.CreateServiceFlow (ServiceFlow::SF_DIRECTION_UP,
-                                                             ServiceFlow::SF_TYPE_BE,
-                                                             ulClassifierBe);
+                                           Ipv4Mask ("255.255.255.255"), Ipv4Address ("0.0.0.0"),
+                                           Ipv4Mask ("0.0.0.0"), 0, 65000, 100 + (i * 10),
+                                           100 + (i * 10), 17, 1);
+      ServiceFlow ulServiceFlowBe = wimax.CreateServiceFlow (
+          ServiceFlow::SF_DIRECTION_UP, ServiceFlow::SF_TYPE_BE, ulClassifierBe);
       ss[i + (nbSS / 2)]->AddServiceFlow (ulServiceFlowBe);
-
     }
 
   NS_LOG_INFO ("Starting simulation.....");

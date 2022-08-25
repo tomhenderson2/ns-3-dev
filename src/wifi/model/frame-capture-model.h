@@ -23,8 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Event;
 class Time;
 
@@ -66,11 +66,10 @@ public:
    */
   virtual bool IsInCaptureWindow (Time timePreambleDetected) const;
 
-
 private:
   Time m_captureWindow; //!< Capture window duration
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* FRAME_CAPTURE_MODEL_H */

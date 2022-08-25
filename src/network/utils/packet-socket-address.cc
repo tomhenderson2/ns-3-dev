@@ -18,11 +18,12 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "packet-socket-address.h"
-#include "ns3/net-device.h"
+
 #include "ns3/log.h"
+#include "ns3/net-device.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PacketSocketAddress");
 
 PacketSocketAddress::PacketSocketAddress ()
@@ -103,7 +104,7 @@ PacketSocketAddress::ConvertTo (void) const
   return Address (GetType (), buffer, 7 + copied);
 }
 PacketSocketAddress
-PacketSocketAddress::ConvertFrom (const Address &address)
+PacketSocketAddress::ConvertFrom (const Address& address)
 {
   NS_LOG_FUNCTION (address);
   NS_ASSERT (IsMatchingType (address));
@@ -135,7 +136,7 @@ PacketSocketAddress::ConvertFrom (const Address &address)
   return ad;
 }
 bool
-PacketSocketAddress::IsMatchingType (const Address &address)
+PacketSocketAddress::IsMatchingType (const Address& address)
 {
   NS_LOG_FUNCTION (address);
   return address.IsMatchingType (GetType ());

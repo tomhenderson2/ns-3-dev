@@ -19,9 +19,11 @@
  */
 
 #include "mesh-information-element-vector.h"
-#include "ns3/packet.h"
-#include <algorithm>
+
 #include "ns3/hwmp-protocol.h"
+#include "ns3/packet.h"
+
+#include <algorithm>
 // All information elements:
 #include "ns3/ie-dot11s-beacon-timing.h"
 #include "ns3/ie-dot11s-configuration.h"
@@ -34,8 +36,8 @@
 #include "ns3/ie-dot11s-preq.h"
 #include "ns3/ie-dot11s-rann.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (MeshInformationElementVector);
 
 MeshInformationElementVector::MeshInformationElementVector ()
@@ -46,14 +48,13 @@ MeshInformationElementVector::~MeshInformationElementVector ()
 {
 }
 
-
 TypeId
 MeshInformationElementVector::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::MeshInformationElementVector")
-    .SetParent<WifiInformationElementVector> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<MeshInformationElementVector> ();
+                          .SetParent<WifiInformationElementVector> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<MeshInformationElementVector> ();
   return tid;
 }
 
@@ -117,6 +118,5 @@ MeshInformationElementVector::DeserializeSingleIe (Buffer::Iterator start)
   m_elements.push_back (newElement);
   return i.GetDistanceFrom (start);
 }
-
 
 } // namespace ns3

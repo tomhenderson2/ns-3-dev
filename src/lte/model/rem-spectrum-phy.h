@@ -21,20 +21,18 @@
 #ifndef REM_SPECTRUM_PHY_H
 #define REM_SPECTRUM_PHY_H
 
-
-#include <ns3/spectrum-value.h>
-#include <ns3/mobility-model.h>
-#include <ns3/packet.h>
-#include <ns3/nstime.h>
-#include <ns3/net-device.h>
-#include <ns3/spectrum-phy.h>
-#include <ns3/spectrum-channel.h>
-#include <string>
 #include <fstream>
+#include <ns3/mobility-model.h>
+#include <ns3/net-device.h>
+#include <ns3/nstime.h>
+#include <ns3/packet.h>
+#include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-value.h>
+#include <string>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  *
  * This minimal SpectrumPhy implementation calculates the SINR with
@@ -50,7 +48,6 @@ namespace ns3 {
  */
 class RemSpectrumPhy : public SpectrumPhy
 {
-
 public:
   RemSpectrumPhy ();
   virtual ~RemSpectrumPhy ();
@@ -130,18 +127,8 @@ private:
 
   bool m_useDataChannel; ///< use data channel
   int32_t m_rbId; ///< RBID
-
 };
 
-
-
-
-
-
-}
-
-
-
-
+} // namespace ns3
 
 #endif /* REM_SPECTRUM_PHY_H */

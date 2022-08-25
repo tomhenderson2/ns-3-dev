@@ -19,43 +19,41 @@
  */
 
 #include "uan-mac-rc.h"
-#include "uan-header-rc.h"
-#include "uan-tx-mode.h"
-#include "uan-phy.h"
-#include "uan-header-common.h"
-#include "uan-phy-dual.h"
 
+#include "ns3/assert.h"
+#include "ns3/double.h"
 #include "ns3/log.h"
 #include "ns3/nstime.h"
 #include "ns3/simulator.h"
-#include "ns3/assert.h"
-#include "ns3/double.h"
 #include "ns3/uinteger.h"
+#include "uan-header-common.h"
+#include "uan-header-rc.h"
+#include "uan-phy-dual.h"
+#include "uan-phy.h"
+#include "uan-tx-mode.h"
 
 #include <list>
 #include <utility>
 
-
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("UanMacRc");
 
 NS_OBJECT_ENSURE_REGISTERED (UanMacRc);
 
 Reservation::Reservation ()
-  : m_length (0),
-    m_frameNo (0),
-    m_retryNo (0),
-    m_transmitted (false)
+    : m_length (0)
+    , m_frameNo (0)
+    , m_retryNo (0)
+    , m_transmitted (false)
 {
-
 }
 
-Reservation::Reservation (std::list<std::pair <Ptr<Packet>, Mac8Address > > &list, uint8_t frameNo, uint32_t maxPkts)
-  : m_frameNo (frameNo),
-    m_retryNo (0),
-    m_transmitted (false)
+Reservation::Reservation (std::list<std::pair<Ptr<Packet>, Mac8Address>>& list, uint8_t frameNo,
+                          uint32_t maxPkts)
+    : m_frameNo (frameNo)
+    , m_retryNo (0)
+    , m_transmitted (false)
 {
   uint32_t numPkts = (maxPkts) ? maxPkts : static_cast<uint32_t> (list.size ());
   uint32_t length = 0;
@@ -64,9 +62,7 @@ Reservation::Reservation (std::list<std::pair <Ptr<Packet>, Mac8Address > > &lis
 
   for (uint32_t i = 0; i < numPkts; i++)
     {
-      length += list.front ().first->GetSize () +
-        ch.GetSerializedSize () +
-        dh.GetSerializedSize ();
+      length += list.front ().first->GetSize () + ch.GetSerializedSize () + dh.GetSerializedSize ();
       m_pktList.push_back (list.front ());
       list.pop_front ();
     }
@@ -75,10 +71,10 @@ Reservation::Reservation (std::list<std::pair <Ptr<Packet>, Mac8Address > > &lis
 
 Reservation::~Reservation ()
 {
-  std::list<std::pair <Ptr<Packet>, Mac8Address > >::iterator it;
+  std::list<std::pair<Ptr<Packet>, Mac8Address>>::iterator it;
   for (it = m_pktList.begin (); it != m_pktList.end (); it++)
     {
-      it->first = Ptr<Packet> ((Packet *) 0);
+      it->first = Ptr<Packet> ((Packet*)0);
     }
   m_pktList.clear ();
   m_timestamp.clear ();
@@ -95,7 +91,7 @@ Reservation::GetLength () const
   return m_length;
 }
 
-const std::list<std::pair <Ptr<Packet>, Mac8Address > > &
+const std::list<std::pair<Ptr<Packet>, Mac8Address>>&
 Reservation::GetPktList (void) const
 {
   return m_pktList;
@@ -152,12 +148,12 @@ Reservation::SetTransmitted ([[maybe_unused]] bool t)
 uint32_t UanMacRc::m_cntrlSends = 0;
 
 UanMacRc::UanMacRc ()
-  : UanMac (),
-    m_state (UNASSOCIATED),
-    m_rtsBlocked (false),
-    m_currentRate (10),
-    m_frameNo (0),
-    m_cleared (false)
+    : UanMac ()
+    , m_state (UNASSOCIATED)
+    , m_rtsBlocked (false)
+    , m_currentRate (10)
+    , m_frameNo (0)
+    , m_cleared (false)
 {
   m_ev = CreateObject<ExponentialRandomVariable> ();
 
@@ -186,7 +182,7 @@ UanMacRc::Clear ()
       m_phy->Clear ();
       m_phy = 0;
     }
-  std::list<std::pair <Ptr<Packet>, Mac8Address > >::iterator it;
+  std::list<std::pair<Ptr<Packet>, Mac8Address>>::iterator it;
   for (it = m_pktQueue.begin (); it != m_pktQueue.end (); it++)
     {
       it->first = 0;
@@ -207,63 +203,44 @@ UanMacRc::DoDispose ()
 TypeId
 UanMacRc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UanMacRc")
-    .SetParent<UanMac> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanMacRc> ()
-    .AddAttribute ("RetryRate",
-                   "Number of retry attempts per second (of RTS/GWPING).",
-                   DoubleValue (1 / 5.0),
-                   MakeDoubleAccessor (&UanMacRc::m_retryRate),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxFrames",
-                   "Maximum number of frames to include in a single RTS.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&UanMacRc::m_maxFrames),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("QueueLimit",
-                   "Maximum packets to queue at MAC.",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&UanMacRc::m_queueLimit),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("SIFS",
-                   "Spacing to give between frames (this should match gateway).",
-                   TimeValue (Seconds (0.2)),
-                   MakeTimeAccessor (&UanMacRc::m_sifs),
-                   MakeTimeChecker ())
-    .AddAttribute ("NumberOfRates",
-                   "Number of rate divisions supported by each PHY.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&UanMacRc::m_numRates),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MinRetryRate",
-                   "Smallest allowed RTS retry rate.",
-                   DoubleValue (0.01),
-                   MakeDoubleAccessor (&UanMacRc::m_minRetryRate),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RetryStep",
-                   "Retry rate increment.",
-                   DoubleValue (0.01),
-                   MakeDoubleAccessor (&UanMacRc::m_retryStep),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxPropDelay",
-                   "Maximum possible propagation delay to gateway.",
-                   TimeValue (Seconds (2)),
-                   MakeTimeAccessor (&UanMacRc::m_learnedProp),
-                   MakeTimeChecker ())
-    .AddTraceSource ("Enqueue",
-                     "A  (data) packet arrived at MAC for transmission.",
-                     MakeTraceSourceAccessor (&UanMacRc::m_enqueueLogger),
-                     "ns3::UanMacRc::QueueTracedCallback")
-    .AddTraceSource ("Dequeue",
-                     "A  (data) packet was passed down to PHY from MAC.",
-                     MakeTraceSourceAccessor (&UanMacRc::m_dequeueLogger),
-                     "ns3::UanMacRc::QueueTracedCallback")
-    .AddTraceSource ("RX",
-                     "A packet was destined for and received at this MAC layer.",
-                     MakeTraceSourceAccessor (&UanMacRc::m_rxLogger),
-                     "ns3::UanMac::PacketModeTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UanMacRc")
+            .SetParent<UanMac> ()
+            .SetGroupName ("Uan")
+            .AddConstructor<UanMacRc> ()
+            .AddAttribute ("RetryRate", "Number of retry attempts per second (of RTS/GWPING).",
+                           DoubleValue (1 / 5.0), MakeDoubleAccessor (&UanMacRc::m_retryRate),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxFrames", "Maximum number of frames to include in a single RTS.",
+                           UintegerValue (1), MakeUintegerAccessor (&UanMacRc::m_maxFrames),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("QueueLimit", "Maximum packets to queue at MAC.", UintegerValue (10),
+                           MakeUintegerAccessor (&UanMacRc::m_queueLimit),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("SIFS", "Spacing to give between frames (this should match gateway).",
+                           TimeValue (Seconds (0.2)), MakeTimeAccessor (&UanMacRc::m_sifs),
+                           MakeTimeChecker ())
+            .AddAttribute ("NumberOfRates", "Number of rate divisions supported by each PHY.",
+                           UintegerValue (0), MakeUintegerAccessor (&UanMacRc::m_numRates),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MinRetryRate", "Smallest allowed RTS retry rate.", DoubleValue (0.01),
+                           MakeDoubleAccessor (&UanMacRc::m_minRetryRate),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("RetryStep", "Retry rate increment.", DoubleValue (0.01),
+                           MakeDoubleAccessor (&UanMacRc::m_retryStep),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxPropDelay", "Maximum possible propagation delay to gateway.",
+                           TimeValue (Seconds (2)), MakeTimeAccessor (&UanMacRc::m_learnedProp),
+                           MakeTimeChecker ())
+            .AddTraceSource ("Enqueue", "A  (data) packet arrived at MAC for transmission.",
+                             MakeTraceSourceAccessor (&UanMacRc::m_enqueueLogger),
+                             "ns3::UanMacRc::QueueTracedCallback")
+            .AddTraceSource ("Dequeue", "A  (data) packet was passed down to PHY from MAC.",
+                             MakeTraceSourceAccessor (&UanMacRc::m_dequeueLogger),
+                             "ns3::UanMacRc::QueueTracedCallback")
+            .AddTraceSource ("RX", "A packet was destined for and received at this MAC layer.",
+                             MakeTraceSourceAccessor (&UanMacRc::m_rxLogger),
+                             "ns3::UanMac::PacketModeTracedCallback");
   return tid;
 }
 
@@ -276,13 +253,13 @@ UanMacRc::AssignStreams (int64_t stream)
 }
 
 bool
-UanMacRc::Enqueue (Ptr<Packet> packet, uint16_t protocolNumber, const Address &dest)
+UanMacRc::Enqueue (Ptr<Packet> packet, uint16_t protocolNumber, const Address& dest)
 {
   if (protocolNumber > 0)
     {
-      NS_LOG_WARN ("Warning: UanMacRc does not support multiple protocols.  protocolNumber argument to Enqueue is being ignored");
+      NS_LOG_WARN ("Warning: UanMacRc does not support multiple protocols.  protocolNumber "
+                   "argument to Enqueue is being ignored");
     }
-
 
   if (m_pktQueue.size () >= m_queueLimit)
     {
@@ -329,7 +306,8 @@ UanMacRc::ReceiveOkFromPhy (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTx
 {
   UanHeaderCommon ch;
   pkt->RemoveHeader (ch);
-  if (ch.GetDest () == Mac8Address::ConvertFrom (GetAddress ()) || ch.GetDest () == Mac8Address::GetBroadcast ())
+  if (ch.GetDest () == Mac8Address::ConvertFrom (GetAddress ())
+      || ch.GetDest () == Mac8Address::GetBroadcast ())
     {
       m_rxLogger (pkt, mode);
     }
@@ -340,8 +318,8 @@ UanMacRc::ReceiveOkFromPhy (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTx
 
       if (ch.GetDest () == Mac8Address::ConvertFrom (GetAddress ()))
         {
-          NS_LOG_DEBUG (Now ().As (Time::S) << " Node " << Mac8Address::ConvertFrom (GetAddress ()) <<
-                        " UanMacRc Receiving DATA packet from PHY");
+          NS_LOG_DEBUG (Now ().As (Time::S) << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                                            << " UanMacRc Receiving DATA packet from PHY");
           UanHeaderRcData dh;
           pkt->RemoveHeader (dh);
           m_forwardUpCb (pkt, ch.GetProtocolNumber (), ch.GetSrc ());
@@ -358,7 +336,7 @@ UanMacRc::ReceiveOkFromPhy (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTx
         UanHeaderRcCtsGlobal ctsg;
         pkt->RemoveHeader (ctsg);
         m_currentRate = ctsg.GetRateNum ();
-        m_retryRate = m_minRetryRate + m_retryStep*ctsg.GetRetryRate ();
+        m_retryRate = m_minRetryRate + m_retryStep * ctsg.GetRetryRate ();
 
         UanHeaderRcRts rhtmp;
 
@@ -371,8 +349,9 @@ UanMacRc::ReceiveOkFromPhy (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTx
           }
         else
           {
-            NS_FATAL_ERROR (Now ().As (Time::S) << " Node " <<
-                            Mac8Address::ConvertFrom (GetAddress ()) << " Received window period < 0");
+            NS_FATAL_ERROR (Now ().As (Time::S)
+                            << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                            << " Received window period < 0");
           }
 
         UanHeaderRcCts ctsh;
@@ -393,9 +372,9 @@ UanMacRc::ReceiveOkFromPhy (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTx
                   }
                 else
                   {
-                    NS_LOG_DEBUG (Now ().As (Time::S) << " Node " <<
-                                  Mac8Address::ConvertFrom (GetAddress ()) <<
-                                  " received CTS while state != RTSSENT or GWPING");
+                    NS_LOG_DEBUG (Now ().As (Time::S)
+                                  << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                                  << " received CTS while state != RTSSENT or GWPING");
                   }
               }
           }
@@ -413,17 +392,16 @@ UanMacRc::ReceiveOkFromPhy (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTx
       ProcessAck (pkt);
       break;
     default:
-      NS_FATAL_ERROR ("Unknown packet type " << ch.GetType () << " received at node " << GetAddress ());
+      NS_FATAL_ERROR ("Unknown packet type " << ch.GetType () << " received at node "
+                                             << GetAddress ());
     }
-
 }
 
 void
-UanMacRc::ScheduleData (const UanHeaderRcCts &ctsh, const UanHeaderRcCtsGlobal &ctsg, uint32_t ctsBytes)
+UanMacRc::ScheduleData (const UanHeaderRcCts& ctsh, const UanHeaderRcCtsGlobal& ctsg,
+                        uint32_t ctsBytes)
 {
   NS_ASSERT (m_state == RTSSENT || m_state == GWPSENT);
-
-
 
   std::list<Reservation>::iterator it = m_resList.begin ();
   for (; it != m_resList.end (); it++)
@@ -435,20 +413,19 @@ UanMacRc::ScheduleData (const UanHeaderRcCts &ctsh, const UanHeaderRcCtsGlobal &
     }
   if (it == m_resList.end ())
     {
-      NS_LOG_DEBUG (Now ().As (Time::S) << " Node " <<
-                    Mac8Address::ConvertFrom (GetAddress ()) <<
-                    " received CTS packet with no corresponding reservation!");
+      NS_LOG_DEBUG (Now ().As (Time::S)
+                    << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                    << " received CTS packet with no corresponding reservation!");
       return;
     }
-  NS_LOG_DEBUG (Now ().As (Time::S) <<
-                " Node " << Mac8Address::ConvertFrom (GetAddress ()) <<
-                " received CTS packet.  Scheduling data");
+  NS_LOG_DEBUG (Now ().As (Time::S) << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                                    << " received CTS packet.  Scheduling data");
   it->SetTransmitted ();
 
   double currentBps = m_phy->GetMode (m_currentRate).GetDataRateBps ();
 
-  m_learnedProp = Simulator::Now () - ctsg.GetTxTimeStamp () - Seconds (ctsBytes * 8.0 / currentBps);
-
+  m_learnedProp
+      = Simulator::Now () - ctsg.GetTxTimeStamp () - Seconds (ctsBytes * 8.0 / currentBps);
 
   Time arrTime = ctsg.GetTxTimeStamp () + ctsh.GetDelayToTx ();
   Time txTime = arrTime - m_learnedProp;
@@ -457,11 +434,9 @@ UanMacRc::ScheduleData (const UanHeaderRcCts &ctsh, const UanHeaderRcCtsGlobal &
 
   Time frameDelay = Seconds (0);
 
-  const std::list<std::pair <Ptr<Packet>, Mac8Address > > l = it->GetPktList ();
-  std::list<std::pair <Ptr<Packet>, Mac8Address > >::const_iterator pit;
+  const std::list<std::pair<Ptr<Packet>, Mac8Address>> l = it->GetPktList ();
+  std::list<std::pair<Ptr<Packet>, Mac8Address>>::const_iterator pit;
   pit = l.begin ();
-
-
 
   for (uint8_t i = 0; i < it->GetNoFrames (); i++, pit++)
     {
@@ -481,14 +456,15 @@ UanMacRc::ScheduleData (const UanHeaderRcCts &ctsh, const UanHeaderRcCtsGlobal &
       Time eventTime = startDelay + frameDelay;
       if (eventTime < Time (0))
         {
-          NS_FATAL_ERROR ("Scheduling error resulted in very negative data transmission time! eventTime = " << eventTime.As (Time::S));
+          NS_FATAL_ERROR (
+              "Scheduling error resulted in very negative data transmission time! eventTime = "
+              << eventTime.As (Time::S));
         }
-      NS_LOG_DEBUG (Now ().As (Time::S) <<
-                    " Node " << Mac8Address::ConvertFrom (GetAddress ()) <<
-                    " scheduling with delay " << eventTime.As (Time::S) <<
-                    " propDelay " << m_learnedProp.As (Time::S) <<
-                    " start delay " << startDelay.As (Time::S) <<
-                    " arrival time " << arrTime.As (Time::S));
+      NS_LOG_DEBUG (Now ().As (Time::S)
+                    << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                    << " scheduling with delay " << eventTime.As (Time::S) << " propDelay "
+                    << m_learnedProp.As (Time::S) << " start delay " << startDelay.As (Time::S)
+                    << " arrival time " << arrTime.As (Time::S));
       Simulator::Schedule (eventTime, &UanMacRc::SendPacket, this, pkt, m_currentRate);
       frameDelay = frameDelay + m_sifs + Seconds (pkt->GetSize () / currentBps);
     }
@@ -496,7 +472,6 @@ UanMacRc::ScheduleData (const UanHeaderRcCts &ctsh, const UanHeaderRcCtsGlobal &
   m_state = IDLE;
   if (!m_pktQueue.empty ())
     {
-
       if (m_rtsEvent.IsRunning ())
         {
           m_rtsEvent.Cancel ();
@@ -506,7 +481,6 @@ UanMacRc::ScheduleData (const UanHeaderRcCts &ctsh, const UanHeaderRcCtsGlobal &
       double timeout = m_ev->GetValue ();
       m_rtsEvent = Simulator::Schedule (Seconds (timeout), &UanMacRc::SendRts, this);
     }
-
 }
 
 void
@@ -536,11 +510,10 @@ UanMacRc::SendPacket (Ptr<Packet> pkt, uint32_t rate)
       type = "UNKNOWN";
       break;
     }
-  NS_LOG_DEBUG (Now ().As (Time::S) <<
-                " Node " << Mac8Address::ConvertFrom (GetAddress ()) <<
-                " transmitting " << pkt->GetSize () <<
-                " byte packet of type " << type << " with rate " << rate <<
-                "(" << m_phy->GetMode (rate).GetDataRateBps () << ") to " << ch.GetDest ());
+  NS_LOG_DEBUG (Now ().As (Time::S)
+                << " Node " << Mac8Address::ConvertFrom (GetAddress ()) << " transmitting "
+                << pkt->GetSize () << " byte packet of type " << type << " with rate " << rate
+                << "(" << m_phy->GetMode (rate).GetDataRateBps () << ") to " << ch.GetDest ());
   m_dequeueLogger (pkt, rate);
   m_phy->SendPacket (pkt, rate);
 }
@@ -561,7 +534,8 @@ UanMacRc::ProcessAck (Ptr<Packet> ack)
     }
   if (it == m_resList.end ())
     {
-      NS_LOG_DEBUG ("In " << __func__ << " could not find reservation corresponding to received ACK");
+      NS_LOG_DEBUG ("In " << __func__
+                          << " could not find reservation corresponding to received ACK");
       return;
     }
   if (!it->IsTransmitted ())
@@ -570,18 +544,17 @@ UanMacRc::ProcessAck (Ptr<Packet> ack)
     }
   if (ah.GetNoNacks () > 0)
     {
-      const std::list<std::pair <Ptr<Packet>, Mac8Address > > l = it->GetPktList ();
-      std::list<std::pair <Ptr<Packet>, Mac8Address > >::const_iterator pit;
+      const std::list<std::pair<Ptr<Packet>, Mac8Address>> l = it->GetPktList ();
+      std::list<std::pair<Ptr<Packet>, Mac8Address>>::const_iterator pit;
       pit = l.begin ();
 
-      const std::set<uint8_t> &nacks = ah.GetNackedFrames ();
+      const std::set<uint8_t>& nacks = ah.GetNackedFrames ();
       std::set<uint8_t>::iterator nit = nacks.begin ();
       uint8_t pnum = 0;
       for (; nit != nacks.end (); nit++)
         {
-          NS_LOG_DEBUG (Now ().As (Time::S) << " Node " <<
-                        Mac8Address::ConvertFrom (GetAddress ()) <<
-                        " Received NACK for " << (uint32_t) *nit);
+          NS_LOG_DEBUG (Now ().As (Time::S) << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                                            << " Received NACK for " << (uint32_t)*nit);
           while (pnum < *nit)
             {
               pit++;
@@ -594,15 +567,14 @@ UanMacRc::ProcessAck (Ptr<Packet> ack)
     }
   else
     {
-      NS_LOG_DEBUG (Now ().As (Time::S) << " Node " <<
-                    Mac8Address::ConvertFrom (GetAddress ()) <<
-                    " received ACK for all frames");
+      NS_LOG_DEBUG (Now ().As (Time::S) << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                                        << " received ACK for all frames");
     }
   m_resList.erase (it);
 }
 
 UanHeaderRcRts
-UanMacRc::CreateRtsHeader (const Reservation &res)
+UanMacRc::CreateRtsHeader (const Reservation& res)
 {
   UanHeaderRcRts rh = UanHeaderRcRts ();
 
@@ -629,9 +601,11 @@ UanMacRc::Associate (void)
     {
       Ptr<Packet> pkt = Create<Packet> (0);
       pkt->AddHeader (CreateRtsHeader (res));
-      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()), Mac8Address::GetBroadcast (), static_cast<uint8_t>(TYPE_GWPING), 0));
+      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()),
+                                       Mac8Address::GetBroadcast (),
+                                       static_cast<uint8_t> (TYPE_GWPING), 0));
       NS_LOG_DEBUG (Now ().As (Time::S) << " Sending first GWPING " << *pkt);
-      SendPacket (pkt,m_currentRate + m_numRates);
+      SendPacket (pkt, m_currentRate + m_numRates);
     }
   m_state = GWPSENT;
   NS_ASSERT (!m_rtsEvent.IsRunning ());
@@ -660,9 +634,11 @@ UanMacRc::AssociateTimeout ()
       res.IncrementRetry ();
 
       pkt->AddHeader (CreateRtsHeader (res));
-      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()), Mac8Address::GetBroadcast (), static_cast<uint8_t> (TYPE_GWPING), 0));
+      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()),
+                                       Mac8Address::GetBroadcast (),
+                                       static_cast<uint8_t> (TYPE_GWPING), 0));
 
-      SendPacket (pkt,m_currentRate + m_numRates);
+      SendPacket (pkt, m_currentRate + m_numRates);
       m_resList.push_back (res);
     }
   NS_ASSERT (!m_rtsEvent.IsRunning ());
@@ -670,7 +646,6 @@ UanMacRc::AssociateTimeout ()
   double timeout = m_ev->GetValue ();
   m_rtsEvent = Simulator::Schedule (Seconds (timeout), &UanMacRc::AssociateTimeout, this);
 }
-
 
 void
 UanMacRc::SendRts (void)
@@ -689,19 +664,20 @@ UanMacRc::SendRts (void)
   m_resList.push_back (res);
   Ptr<UanPhyDual> phyDual = m_phy->GetObject<UanPhyDual> ();
   bool phy1ok = IsPhy1Ok ();
-  if (phy1ok && !phyDual->IsPhy2Tx () && !m_rtsBlocked )
+  if (phy1ok && !phyDual->IsPhy2Tx () && !m_rtsBlocked)
     {
       Ptr<Packet> pkt = Create<Packet> (0);
       pkt->AddHeader (CreateRtsHeader (res));
-      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()), Mac8Address::GetBroadcast (), static_cast<uint8_t> (TYPE_RTS), 0));
-      SendPacket (pkt,m_currentRate + m_numRates);
+      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()),
+                                       Mac8Address::GetBroadcast (),
+                                       static_cast<uint8_t> (TYPE_RTS), 0));
+      SendPacket (pkt, m_currentRate + m_numRates);
     }
   m_state = RTSSENT;
   NS_ASSERT (!m_rtsEvent.IsRunning ());
   m_ev->SetAttribute ("Mean", DoubleValue (1 / m_retryRate));
   double timeout = m_ev->GetValue ();
   m_rtsEvent = Simulator::Schedule (Seconds (timeout), &UanMacRc::RtsTimeout, this);
-
 }
 
 // We assume here that packet types are known at detection.
@@ -742,12 +718,11 @@ UanMacRc::RtsTimeout (void)
   bool phy1ok = IsPhy1Ok ();
   if (phy1ok && !phyDual->IsPhy2Tx () && !m_rtsBlocked)
     {
-
       if (m_resList.empty ())
         {
-          NS_FATAL_ERROR (Now ().As (Time::S) << " Node " <<
-                          Mac8Address::ConvertFrom (GetAddress ()) <<
-                          " tried to retry RTS with empty reservation list");
+          NS_FATAL_ERROR (Now ().As (Time::S)
+                          << " Node " << Mac8Address::ConvertFrom (GetAddress ())
+                          << " tried to retry RTS with empty reservation list");
         }
       Ptr<Packet> pkt = Create<Packet> (0);
 
@@ -758,9 +733,10 @@ UanMacRc::RtsTimeout (void)
       res.IncrementRetry ();
       m_resList.push_back (res);
       pkt->AddHeader (CreateRtsHeader (res));
-      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()), Mac8Address::GetBroadcast (), static_cast<uint8_t> (TYPE_RTS), 0));
-      SendPacket (pkt,m_currentRate + m_numRates);
-
+      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()),
+                                       Mac8Address::GetBroadcast (),
+                                       static_cast<uint8_t> (TYPE_RTS), 0));
+      SendPacket (pkt, m_currentRate + m_numRates);
     }
   m_state = RTSSENT;
   NS_ASSERT (!m_rtsEvent.IsRunning ());

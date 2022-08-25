@@ -18,18 +18,15 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef SPECTRUM_SIGNAL_PARAMETERS_H
 #define SPECTRUM_SIGNAL_PARAMETERS_H
 
-
-#include <ns3/simple-ref-count.h>
-#include <ns3/ptr.h>
 #include <ns3/nstime.h>
+#include <ns3/ptr.h>
+#include <ns3/simple-ref-count.h>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 class SpectrumPhy;
 class SpectrumValue;
 class AntennaModel;
@@ -50,7 +47,8 @@ class AntennaModel;
  * directly from this struct, each PHY can test (by using a dynamic
  * cast) if a signal being received belongs to a given technology or not.
  *
- * \note when inheriting from this class, make sure that the assignment operator and the copy constructor work properly, making deep copies if needed.
+ * \note when inheriting from this class, make sure that the assignment operator and the copy
+ * constructor work properly, making deep copies if needed.
  */
 struct SpectrumSignalParameters : public SimpleRefCount<SpectrumSignalParameters>
 {
@@ -90,9 +88,11 @@ struct SpectrumSignalParameters : public SimpleRefCount<SpectrumSignalParameters
    * underwater acoustic communications. Other transmission media to
    * be defined.
    *
-   * \note when SpectrumSignalParameters is copied, only the pointer to the PSD will be copied. This is because SpectrumChannel objects normally overwrite the psd anyway, so there is no point in making a copy.
+   * \note when SpectrumSignalParameters is copied, only the pointer to the PSD will be copied. This
+   * is because SpectrumChannel objects normally overwrite the psd anyway, so there is no point in
+   * making a copy.
    */
-  Ptr <SpectrumValue> psd;
+  Ptr<SpectrumValue> psd;
 
   /**
    * The duration of the packet transmission. It is
@@ -113,10 +113,6 @@ struct SpectrumSignalParameters : public SimpleRefCount<SpectrumSignalParameters
   Ptr<AntennaModel> txAntenna;
 };
 
-
-}
-
-
-
+} // namespace ns3
 
 #endif /* SPECTRUM_SIGNAL_PARAMETERS_H */

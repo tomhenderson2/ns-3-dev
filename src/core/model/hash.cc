@@ -18,8 +18,9 @@
  * Author: Peter D. Barnes, Jr. <pdbarnes@llnl.gov>
  */
 
-#include "log.h"
 #include "hash.h"
+
+#include "log.h"
 
 /**
  * \file
@@ -27,35 +28,35 @@
  * \brief ns3::Hasher implementation.
  */
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Hash");
 
-Hasher& GetStaticHash (void)
+Hasher&
+GetStaticHash (void)
 {
   static Hasher g_hasher = Hasher ();
-  g_hasher.clear();
+  g_hasher.clear ();
   return g_hasher;
 }
 
 Hasher::Hasher ()
 {
-  m_impl = Create <Hash::Function::Murmur3> ();
+  m_impl = Create<Hash::Function::Murmur3> ();
   NS_ASSERT (m_impl);
 }
 
 Hasher::Hasher (Ptr<Hash::Implementation> hp)
-  : m_impl (hp)
+    : m_impl (hp)
 {
   NS_ASSERT (m_impl);
 }
 
-Hasher &
+Hasher&
 Hasher::clear (void)
 {
   m_impl->clear ();
   return *this;
 }
 
-}  // namespace ns3
+} // namespace ns3

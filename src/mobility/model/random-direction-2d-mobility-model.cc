@@ -17,47 +17,48 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "ns3/simulator.h"
-#include <algorithm>
-#include <cmath>
-#include "ns3/log.h"
-#include "ns3/string.h"
-#include "ns3/pointer.h"
 #include "random-direction-2d-mobility-model.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
 
+#include <algorithm>
+#include <cmath>
+
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("RandomDirection2dMobilityModel");
 
 NS_OBJECT_ENSURE_REGISTERED (RandomDirection2dMobilityModel);
 
-
 TypeId
 RandomDirection2dMobilityModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RandomDirection2dMobilityModel")
-    .SetParent<MobilityModel> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<RandomDirection2dMobilityModel> ()
-    .AddAttribute ("Bounds", "The 2d bounding area",
-                   RectangleValue (Rectangle (-100, 100, -100, 100)),
-                   MakeRectangleAccessor (&RandomDirection2dMobilityModel::m_bounds),
-                   MakeRectangleChecker ())
-    .AddAttribute ("Speed", "A random variable to control the speed (m/s).",
-                   StringValue ("ns3::UniformRandomVariable[Min=1.0|Max=2.0]"),
-                   MakePointerAccessor (&RandomDirection2dMobilityModel::m_speed),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("Pause", "A random variable to control the pause (s).",
-                   StringValue ("ns3::ConstantRandomVariable[Constant=2.0]"),
-                   MakePointerAccessor (&RandomDirection2dMobilityModel::m_pause),
-                   MakePointerChecker<RandomVariableStream> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RandomDirection2dMobilityModel")
+            .SetParent<MobilityModel> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<RandomDirection2dMobilityModel> ()
+            .AddAttribute ("Bounds", "The 2d bounding area",
+                           RectangleValue (Rectangle (-100, 100, -100, 100)),
+                           MakeRectangleAccessor (&RandomDirection2dMobilityModel::m_bounds),
+                           MakeRectangleChecker ())
+            .AddAttribute ("Speed", "A random variable to control the speed (m/s).",
+                           StringValue ("ns3::UniformRandomVariable[Min=1.0|Max=2.0]"),
+                           MakePointerAccessor (&RandomDirection2dMobilityModel::m_speed),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("Pause", "A random variable to control the pause (s).",
+                           StringValue ("ns3::ConstantRandomVariable[Constant=2.0]"),
+                           MakePointerAccessor (&RandomDirection2dMobilityModel::m_pause),
+                           MakePointerChecker<RandomVariableStream> ());
   return tid;
 }
 
 RandomDirection2dMobilityModel::RandomDirection2dMobilityModel ()
 {
-  m_direction = CreateObject <UniformRandomVariable> ();
+  m_direction = CreateObject<UniformRandomVariable> ();
 }
 
 void
@@ -87,7 +88,8 @@ RandomDirection2dMobilityModel::BeginPause (void)
   m_helper.Pause ();
   Time pause = Seconds (m_pause->GetValue ());
   m_event.Cancel ();
-  m_event = Simulator::Schedule (pause, &RandomDirection2dMobilityModel::ResetDirectionAndSpeed, this);
+  m_event
+      = Simulator::Schedule (pause, &RandomDirection2dMobilityModel::ResetDirectionAndSpeed, this);
   NotifyCourseChange ();
 }
 
@@ -98,16 +100,13 @@ RandomDirection2dMobilityModel::SetDirectionAndSpeed (double direction)
   m_helper.UpdateWithBounds (m_bounds);
   Vector position = m_helper.GetCurrentPosition ();
   double speed = m_speed->GetValue ();
-  const Vector vector (std::cos (direction) * speed,
-                       std::sin (direction) * speed,
-                       0.0);
+  const Vector vector (std::cos (direction) * speed, std::sin (direction) * speed, 0.0);
   m_helper.SetVelocity (vector);
   m_helper.Unpause ();
   Vector next = m_bounds.CalculateIntersection (position, vector);
   Time delay = Seconds (CalculateDistance (position, next) / speed);
   m_event.Cancel ();
-  m_event = Simulator::Schedule (delay,
-                                 &RandomDirection2dMobilityModel::BeginPause, this);
+  m_event = Simulator::Schedule (delay, &RandomDirection2dMobilityModel::BeginPause, this);
   NotifyCourseChange ();
 }
 void
@@ -141,7 +140,7 @@ RandomDirection2dMobilityModel::DoGetPosition (void) const
   return m_helper.GetCurrentPosition ();
 }
 void
-RandomDirection2dMobilityModel::DoSetPosition (const Vector &position)
+RandomDirection2dMobilityModel::DoSetPosition (const Vector& position)
 {
   m_helper.SetPosition (position);
   m_event.Cancel ();
@@ -160,7 +159,5 @@ RandomDirection2dMobilityModel::DoAssignStreams (int64_t stream)
   m_pause->SetStream (stream + 2);
   return 3;
 }
-
-
 
 } // namespace ns3

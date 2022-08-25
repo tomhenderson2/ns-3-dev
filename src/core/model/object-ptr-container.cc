@@ -18,6 +18,7 @@
  * Authors: Mathieu Lacage <mathieu.lacage@gmail.com>
  */
 #include "object-ptr-container.h"
+
 #include "log.h"
 
 /**
@@ -26,8 +27,8 @@
  * ns3::ObjectPtrContainerValue attribute value implementations.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ObjectPtrContainer");
 
 ObjectPtrContainerValue::ObjectPtrContainerValue ()
@@ -59,7 +60,7 @@ ObjectPtrContainerValue::Get (std::size_t i) const
   NS_LOG_FUNCTION (this << i);
   Iterator it = m_objects.find (i);
   Ptr<Object> value = 0;
-  if ( it != m_objects.end () )
+  if (it != m_objects.end ())
     {
       value = m_objects.find (i)->second;
     }
@@ -89,7 +90,8 @@ ObjectPtrContainerValue::SerializeToString (Ptr<const AttributeChecker> checker)
   return oss.str ();
 }
 bool
-ObjectPtrContainerValue::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
+ObjectPtrContainerValue::DeserializeFromString (std::string value,
+                                                Ptr<const AttributeChecker> checker)
 {
   NS_LOG_FUNCTION (this << value << checker);
   NS_FATAL_ERROR ("cannot deserialize a set of object pointers.");
@@ -97,17 +99,17 @@ ObjectPtrContainerValue::DeserializeFromString (std::string value, Ptr<const Att
 }
 
 bool
-ObjectPtrContainerAccessor::Set (ObjectBase * object, const AttributeValue & value) const
+ObjectPtrContainerAccessor::Set (ObjectBase* object, const AttributeValue& value) const
 {
   // not allowed.
   NS_LOG_FUNCTION (this << object << &value);
   return false;
 }
 bool
-ObjectPtrContainerAccessor::Get (const ObjectBase * object, AttributeValue &value) const
+ObjectPtrContainerAccessor::Get (const ObjectBase* object, AttributeValue& value) const
 {
   NS_LOG_FUNCTION (this << object << &value);
-  ObjectPtrContainerValue *v = dynamic_cast<ObjectPtrContainerValue *> (&value);
+  ObjectPtrContainerValue* v = dynamic_cast<ObjectPtrContainerValue*> (&value);
   if (v == 0)
     {
       return false;
@@ -140,4 +142,4 @@ ObjectPtrContainerAccessor::HasSetter (void) const
   return false;
 }
 
-} // name
+} // namespace ns3

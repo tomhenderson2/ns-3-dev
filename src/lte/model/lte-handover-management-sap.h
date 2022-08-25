@@ -24,9 +24,8 @@
 
 #include <ns3/lte-rrc-sap.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \brief Service Access Point (SAP) offered by the handover algorithm instance
  *        to the eNodeB RRC instance.
@@ -51,11 +50,9 @@ public:
    * LteHandoverManagementSapUser::AddUeMeasReportConfigForHandover. The report
    * may be stored and utilised for the purpose of making handover decision.
    */
-  virtual void ReportUeMeas (uint16_t rnti,
-                             LteRrcSap::MeasResults measResults) = 0;
+  virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
 }; // end of class LteHandoverManagementSapProvider
-
 
 /**
  * \brief Service Access Point (SAP) offered by the eNodeB RRC instance to the
@@ -85,7 +82,8 @@ public:
    *
    * \note This function is only valid before the simulation begins.
    */
-  virtual std::vector<uint8_t> AddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig) = 0;
+  virtual std::vector<uint8_t>
+  AddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig) = 0;
 
   /**
    * \brief Instruct the eNodeB RRC entity to prepare a handover.
@@ -103,8 +101,6 @@ public:
   virtual void TriggerHandover (uint16_t rnti, uint16_t targetCellId) = 0;
 
 }; // end of class LteHandoverManagementSapUser
-
-
 
 /**
  * \brief Template for the implementation of the LteHandoverManagementSapProvider
@@ -133,22 +129,19 @@ private:
 
 }; // end of class MemberLteHandoverManagementSapProvider
 
-
 template <class C>
 MemberLteHandoverManagementSapProvider<C>::MemberLteHandoverManagementSapProvider (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
-
 
 template <class C>
 void
-MemberLteHandoverManagementSapProvider<C>::ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
+MemberLteHandoverManagementSapProvider<C>::ReportUeMeas (uint16_t rnti,
+                                                         LteRrcSap::MeasResults measResults)
 {
   m_owner->DoReportUeMeas (rnti, measResults);
 }
-
-
 
 /**
  * \brief Template for the implementation of the LteHandoverManagementSapUser
@@ -170,7 +163,8 @@ public:
   MemberLteHandoverManagementSapUser () = delete;
 
   // inherited from LteHandoverManagementSapUser
-  virtual std::vector<uint8_t> AddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig);
+  virtual std::vector<uint8_t>
+  AddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig);
   virtual void TriggerHandover (uint16_t rnti, uint16_t targetCellId);
 
 private:
@@ -178,21 +172,19 @@ private:
 
 }; // end of class MemberLteAnrSapUser
 
-
 template <class C>
 MemberLteHandoverManagementSapUser<C>::MemberLteHandoverManagementSapUser (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
-
 
 template <class C>
 std::vector<uint8_t>
-MemberLteHandoverManagementSapUser<C>::AddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig)
+MemberLteHandoverManagementSapUser<C>::AddUeMeasReportConfigForHandover (
+    LteRrcSap::ReportConfigEutra reportConfig)
 {
   return m_owner->DoAddUeMeasReportConfigForHandover (reportConfig);
 }
-
 
 template <class C>
 void
@@ -201,8 +193,6 @@ MemberLteHandoverManagementSapUser<C>::TriggerHandover (uint16_t rnti, uint16_t 
   return m_owner->DoTriggerHandover (rnti, targetCellId);
 }
 
-
 } // end of namespace ns3
-
 
 #endif /* LTE_HANDOVER_MANAGEMENT_SAP_H */

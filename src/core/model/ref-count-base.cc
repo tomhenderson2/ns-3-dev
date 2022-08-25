@@ -22,6 +22,7 @@
  */
 
 #include "ref-count-base.h"
+
 #include "log.h"
 
 /**
@@ -31,8 +32,8 @@
  * \deprecated See \ref ns3::SimpleRefCount
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("RefCountBase");
 
 RefCountBase::~RefCountBase ()

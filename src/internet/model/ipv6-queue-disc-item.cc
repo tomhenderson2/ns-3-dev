@@ -16,20 +16,21 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/log.h"
 #include "ipv6-queue-disc-item.h"
+
+#include "ns3/log.h"
 #include "ns3/tcp-header.h"
 #include "ns3/udp-header.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Ipv6QueueDiscItem");
 
-Ipv6QueueDiscItem::Ipv6QueueDiscItem (Ptr<Packet> p, const Address& addr,
-                                      uint16_t protocol, const Ipv6Header & header)
-  : QueueDiscItem (p, addr, protocol),
-    m_header (header),
-    m_headerAdded (false)
+Ipv6QueueDiscItem::Ipv6QueueDiscItem (Ptr<Packet> p, const Address& addr, uint16_t protocol,
+                                      const Ipv6Header& header)
+    : QueueDiscItem (p, addr, protocol)
+    , m_header (header)
+    , m_headerAdded (false)
 {
 }
 
@@ -38,7 +39,8 @@ Ipv6QueueDiscItem::~Ipv6QueueDiscItem ()
   NS_LOG_FUNCTION (this);
 }
 
-uint32_t Ipv6QueueDiscItem::GetSize (void) const
+uint32_t
+Ipv6QueueDiscItem::GetSize (void) const
 {
   NS_LOG_FUNCTION (this);
   Ptr<Packet> p = GetPacket ();
@@ -57,7 +59,8 @@ Ipv6QueueDiscItem::GetHeader (void) const
   return m_header;
 }
 
-void Ipv6QueueDiscItem::AddHeader (void)
+void
+Ipv6QueueDiscItem::AddHeader (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -77,9 +80,8 @@ Ipv6QueueDiscItem::Print (std::ostream& os) const
     }
   os << GetPacket () << " "
      << "Dst addr " << GetAddress () << " "
-     << "proto " << (uint16_t) GetProtocol () << " "
-     << "txq " << (uint16_t) GetTxQueueIndex ()
-  ;
+     << "proto " << (uint16_t)GetProtocol () << " "
+     << "txq " << (uint16_t)GetTxQueueIndex ();
 }
 
 bool
@@ -157,7 +159,7 @@ Ipv6QueueDiscItem::Hash (uint32_t perturbation) const
 
   // Linux calculates jhash2 (jenkins hash), we calculate murmur3 because it is
   // already available in ns-3
-  uint32_t hash = Hash32 ((char*) buf, 41);
+  uint32_t hash = Hash32 ((char*)buf, 41);
 
   NS_LOG_DEBUG ("Found Ipv6 packet; hash of the five tuple " << hash);
 

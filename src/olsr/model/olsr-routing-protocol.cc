@@ -20,7 +20,6 @@
  *          Gustavo J. A. M. Carneiro <gjc@inescporto.pt>
  */
 
-
 ///
 /// \brief Implementation of OLSR agent and related classes.
 ///
@@ -28,27 +27,31 @@
 /// implemented here.
 ///
 
-#define NS_LOG_APPEND_CONTEXT                                   \
-  if (GetObject<Node> ()) { std::clog << "[node " << GetObject<Node> ()->GetId () << "] "; }
+#define NS_LOG_APPEND_CONTEXT                                        \
+  if (GetObject<Node> ())                                            \
+    {                                                                \
+      std::clog << "[node " << GetObject<Node> ()->GetId () << "] "; \
+    }
 
-
-#include <iomanip>
 #include "olsr-routing-protocol.h"
-#include "ns3/socket-factory.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/names.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/ipv4-routing-protocol.h"
-#include "ns3/ipv4-routing-table-entry.h"
-#include "ns3/ipv4-route.h"
+
 #include "ns3/boolean.h"
-#include "ns3/uinteger.h"
 #include "ns3/enum.h"
-#include "ns3/trace-source-accessor.h"
+#include "ns3/inet-socket-address.h"
 #include "ns3/ipv4-header.h"
 #include "ns3/ipv4-packet-info-tag.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv4-routing-protocol.h"
+#include "ns3/ipv4-routing-table-entry.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/udp-socket-factory.h"
+#include "ns3/uinteger.h"
+
+#include <iomanip>
 
 /********** Useful macros **********/
 
@@ -58,93 +61,87 @@
 /// If given time is previous to the current one, then this macro returns
 /// a number close to 0. This is used for scheduling events at a certain moment.
 ///
-#define DELAY(time) (((time) < (Simulator::Now ())) ? Seconds (0.000001) : \
-                     (time - Simulator::Now () + Seconds (0.000001)))
-
-
+#define DELAY(time)                                    \
+  (((time) < (Simulator::Now ())) ? Seconds (0.000001) \
+                                  : (time - Simulator::Now () + Seconds (0.000001)))
 
 ///
 /// \brief Period at which a node must cite every link and every neighbor.
 ///
 /// We only use this value in order to define OLSR_NEIGHB_HOLD_TIME.
 ///
-#define OLSR_REFRESH_INTERVAL   m_helloInterval
-
+#define OLSR_REFRESH_INTERVAL m_helloInterval
 
 /********** Holding times **********/
 
 /// Neighbor holding time.
-#define OLSR_NEIGHB_HOLD_TIME   Time (3 * OLSR_REFRESH_INTERVAL)
+#define OLSR_NEIGHB_HOLD_TIME Time (3 * OLSR_REFRESH_INTERVAL)
 /// Top holding time.
-#define OLSR_TOP_HOLD_TIME      Time (3 * m_tcInterval)
+#define OLSR_TOP_HOLD_TIME Time (3 * m_tcInterval)
 /// Dup holding time.
-#define OLSR_DUP_HOLD_TIME      Seconds (30)
+#define OLSR_DUP_HOLD_TIME Seconds (30)
 /// MID holding time.
-#define OLSR_MID_HOLD_TIME      Time (3 * m_midInterval)
+#define OLSR_MID_HOLD_TIME Time (3 * m_midInterval)
 /// HNA holding time.
-#define OLSR_HNA_HOLD_TIME      Time (3 * m_hnaInterval)
+#define OLSR_HNA_HOLD_TIME Time (3 * m_hnaInterval)
 
 /********** Link types **********/
 
 /// Unspecified link type.
-#define OLSR_UNSPEC_LINK        0
+#define OLSR_UNSPEC_LINK 0
 /// Asymmetric link type.
-#define OLSR_ASYM_LINK          1
+#define OLSR_ASYM_LINK 1
 /// Symmetric link type.
-#define OLSR_SYM_LINK           2
+#define OLSR_SYM_LINK 2
 /// Lost link type.
-#define OLSR_LOST_LINK          3
+#define OLSR_LOST_LINK 3
 
 /********** Neighbor types **********/
 
 /// Not neighbor type.
-#define OLSR_NOT_NEIGH          0
+#define OLSR_NOT_NEIGH 0
 /// Symmetric neighbor type.
-#define OLSR_SYM_NEIGH          1
+#define OLSR_SYM_NEIGH 1
 /// Asymmetric neighbor type.
-#define OLSR_MPR_NEIGH          2
-
+#define OLSR_MPR_NEIGH 2
 
 /********** Willingness **********/
 
 /// Willingness for forwarding packets from other nodes: never.
-#define OLSR_WILL_NEVER         0
+#define OLSR_WILL_NEVER 0
 /// Willingness for forwarding packets from other nodes: low.
-#define OLSR_WILL_LOW           1
+#define OLSR_WILL_LOW 1
 /// Willingness for forwarding packets from other nodes: medium.
-#define OLSR_WILL_DEFAULT       3
+#define OLSR_WILL_DEFAULT 3
 /// Willingness for forwarding packets from other nodes: high.
-#define OLSR_WILL_HIGH          6
+#define OLSR_WILL_HIGH 6
 /// Willingness for forwarding packets from other nodes: always.
-#define OLSR_WILL_ALWAYS        7
-
+#define OLSR_WILL_ALWAYS 7
 
 /********** Miscellaneous constants **********/
 
 /// Maximum allowed jitter.
-#define OLSR_MAXJITTER          (m_helloInterval.GetSeconds () / 4)
+#define OLSR_MAXJITTER (m_helloInterval.GetSeconds () / 4)
 /// Maximum allowed sequence number.
-#define OLSR_MAX_SEQ_NUM        65535
+#define OLSR_MAX_SEQ_NUM 65535
 /// Random number between [0-OLSR_MAXJITTER] used to jitter OLSR packet transmission.
 #define JITTER (Seconds (m_uniformRandomVariable->GetValue (0, OLSR_MAXJITTER)))
 
-
 /// Maximum number of messages per packet.
-#define OLSR_MAX_MSGS           64
+#define OLSR_MAX_MSGS 64
 
 /// Maximum number of hellos per message (4 possible link types * 3 possible nb types).
-#define OLSR_MAX_HELLOS         12
+#define OLSR_MAX_HELLOS 12
 
 /// Maximum number of addresses advertised on a message.
-#define OLSR_MAX_ADDRS          64
+#define OLSR_MAX_ADDRS 64
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("OlsrRoutingProtocol");
 
-namespace olsr {
-
+namespace olsr
+{
 /********** OLSR class **********/
 
 NS_OBJECT_ENSURE_REGISTERED (RoutingProtocol);
@@ -155,56 +152,50 @@ const uint16_t RoutingProtocol::OLSR_PORT_NUMBER = 698;
 TypeId
 RoutingProtocol::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::olsr::RoutingProtocol")
-    .SetParent<Ipv4RoutingProtocol> ()
-    .SetGroupName ("Olsr")
-    .AddConstructor<RoutingProtocol> ()
-    .AddAttribute ("HelloInterval", "HELLO messages emission interval.",
-                   TimeValue (Seconds (2)),
-                   MakeTimeAccessor (&RoutingProtocol::m_helloInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("TcInterval", "TC messages emission interval.",
-                   TimeValue (Seconds (5)),
-                   MakeTimeAccessor (&RoutingProtocol::m_tcInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("MidInterval", "MID messages emission interval.  Normally it is equal to TcInterval.",
-                   TimeValue (Seconds (5)),
-                   MakeTimeAccessor (&RoutingProtocol::m_midInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("HnaInterval", "HNA messages emission interval.  Normally it is equal to TcInterval.",
-                   TimeValue (Seconds (5)),
-                   MakeTimeAccessor (&RoutingProtocol::m_hnaInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("Willingness", "Willingness of a node to carry and forward traffic for other nodes.",
-                   EnumValue (OLSR_WILL_DEFAULT),
-                   MakeEnumAccessor (&RoutingProtocol::m_willingness),
-                   MakeEnumChecker (OLSR_WILL_NEVER, "never",
-                                    OLSR_WILL_LOW, "low",
-                                    OLSR_WILL_DEFAULT, "default",
-                                    OLSR_WILL_HIGH, "high",
-                                    OLSR_WILL_ALWAYS, "always"))
-    .AddTraceSource ("Rx", "Receive OLSR packet.",
-                     MakeTraceSourceAccessor (&RoutingProtocol::m_rxPacketTrace),
-                     "ns3::olsr::RoutingProtocol::PacketTxRxTracedCallback")
-    .AddTraceSource ("Tx", "Send OLSR packet.",
-                     MakeTraceSourceAccessor (&RoutingProtocol::m_txPacketTrace),
-                     "ns3::olsr::RoutingProtocol::PacketTxRxTracedCallback")
-    .AddTraceSource ("RoutingTableChanged", "The OLSR routing table has changed.",
-                     MakeTraceSourceAccessor (&RoutingProtocol::m_routingTableChanged),
-                     "ns3::olsr::RoutingProtocol::TableChangeTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::olsr::RoutingProtocol")
+            .SetParent<Ipv4RoutingProtocol> ()
+            .SetGroupName ("Olsr")
+            .AddConstructor<RoutingProtocol> ()
+            .AddAttribute ("HelloInterval", "HELLO messages emission interval.",
+                           TimeValue (Seconds (2)),
+                           MakeTimeAccessor (&RoutingProtocol::m_helloInterval), MakeTimeChecker ())
+            .AddAttribute ("TcInterval", "TC messages emission interval.", TimeValue (Seconds (5)),
+                           MakeTimeAccessor (&RoutingProtocol::m_tcInterval), MakeTimeChecker ())
+            .AddAttribute ("MidInterval",
+                           "MID messages emission interval.  Normally it is equal to TcInterval.",
+                           TimeValue (Seconds (5)),
+                           MakeTimeAccessor (&RoutingProtocol::m_midInterval), MakeTimeChecker ())
+            .AddAttribute ("HnaInterval",
+                           "HNA messages emission interval.  Normally it is equal to TcInterval.",
+                           TimeValue (Seconds (5)),
+                           MakeTimeAccessor (&RoutingProtocol::m_hnaInterval), MakeTimeChecker ())
+            .AddAttribute (
+                "Willingness",
+                "Willingness of a node to carry and forward traffic for other nodes.",
+                EnumValue (OLSR_WILL_DEFAULT), MakeEnumAccessor (&RoutingProtocol::m_willingness),
+                MakeEnumChecker (OLSR_WILL_NEVER, "never", OLSR_WILL_LOW, "low", OLSR_WILL_DEFAULT,
+                                 "default", OLSR_WILL_HIGH, "high", OLSR_WILL_ALWAYS, "always"))
+            .AddTraceSource ("Rx", "Receive OLSR packet.",
+                             MakeTraceSourceAccessor (&RoutingProtocol::m_rxPacketTrace),
+                             "ns3::olsr::RoutingProtocol::PacketTxRxTracedCallback")
+            .AddTraceSource ("Tx", "Send OLSR packet.",
+                             MakeTraceSourceAccessor (&RoutingProtocol::m_txPacketTrace),
+                             "ns3::olsr::RoutingProtocol::PacketTxRxTracedCallback")
+            .AddTraceSource ("RoutingTableChanged", "The OLSR routing table has changed.",
+                             MakeTraceSourceAccessor (&RoutingProtocol::m_routingTableChanged),
+                             "ns3::olsr::RoutingProtocol::TableChangeTracedCallback");
   return tid;
 }
 
-
 RoutingProtocol::RoutingProtocol (void)
-  : m_routingTableAssociation (0),
-  m_ipv4 (0),
-  m_helloTimer (Timer::CANCEL_ON_DESTROY),
-  m_tcTimer (Timer::CANCEL_ON_DESTROY),
-  m_midTimer (Timer::CANCEL_ON_DESTROY),
-  m_hnaTimer (Timer::CANCEL_ON_DESTROY),
-  m_queuedMessagesTimer (Timer::CANCEL_ON_DESTROY)
+    : m_routingTableAssociation (0)
+    , m_ipv4 (0)
+    , m_helloTimer (Timer::CANCEL_ON_DESTROY)
+    , m_tcTimer (Timer::CANCEL_ON_DESTROY)
+    , m_midTimer (Timer::CANCEL_ON_DESTROY)
+    , m_hnaTimer (Timer::CANCEL_ON_DESTROY)
+    , m_queuedMessagesTimer (Timer::CANCEL_ON_DESTROY)
 {
   m_uniformRandomVariable = CreateObject<UniformRandomVariable> ();
 
@@ -244,7 +235,8 @@ RoutingProtocol::GetIpv4 (void) const
   return m_ipv4;
 }
 
-void RoutingProtocol::DoDispose (void)
+void
+RoutingProtocol::DoDispose (void)
 {
   m_ipv4 = 0;
   m_hnaRoutingTable = 0;
@@ -256,7 +248,7 @@ void RoutingProtocol::DoDispose (void)
       m_recvSocket = 0;
     }
 
-  for (std::map< Ptr<Socket>, Ipv4InterfaceAddress >::iterator iter = m_sendSockets.begin ();
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::iterator iter = m_sendSockets.begin ();
        iter != m_sendSockets.end (); iter++)
     {
       iter->first->Close ();
@@ -277,8 +269,7 @@ RoutingProtocol::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit 
 
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
 
-  *os << "Node: " << m_ipv4->GetObject<Node> ()->GetId ()
-      << ", Time: " << Now ().As (unit)
+  *os << "Node: " << m_ipv4->GetObject<Node> ()->GetId () << ", Time: " << Now ().As (unit)
       << ", Local time: " << m_ipv4->GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", OLSR Routing table" << std::endl;
 
@@ -319,7 +310,8 @@ RoutingProtocol::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit 
   (*os).copyfmt (oldState);
 }
 
-void RoutingProtocol::DoInitialize ()
+void
+RoutingProtocol::DoInitialize ()
 {
   if (m_mainAddress == Ipv4Address ())
     {
@@ -371,11 +363,10 @@ void RoutingProtocol::DoInitialize ()
       // Create a socket to listen on all the interfaces
       if (!m_recvSocket)
         {
-          m_recvSocket = Socket::CreateSocket (GetObject<Node> (),
-                                               UdpSocketFactory::GetTypeId ());
+          m_recvSocket = Socket::CreateSocket (GetObject<Node> (), UdpSocketFactory::GetTypeId ());
           m_recvSocket->SetAllowBroadcast (true);
           InetSocketAddress inetAddr (Ipv4Address::GetAny (), OLSR_PORT_NUMBER);
-          m_recvSocket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvOlsr,  this));
+          m_recvSocket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvOlsr, this));
           if (m_recvSocket->Bind (inetAddr))
             {
               NS_FATAL_ERROR ("Failed to bind() OLSR socket");
@@ -385,12 +376,12 @@ void RoutingProtocol::DoInitialize ()
         }
 
       // Create a socket to send packets from this specific interfaces
-      Ptr<Socket> socket = Socket::CreateSocket (GetObject<Node> (),
-                                                 UdpSocketFactory::GetTypeId ());
+      Ptr<Socket> socket
+          = Socket::CreateSocket (GetObject<Node> (), UdpSocketFactory::GetTypeId ());
       socket->SetAllowBroadcast (true);
       socket->SetIpTtl (1);
       InetSocketAddress inetAddr (m_ipv4->GetAddress (i, 0).GetLocal (), OLSR_PORT_NUMBER);
-      socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvOlsr,  this));
+      socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvOlsr, this));
       socket->BindToNetDevice (m_ipv4->GetNetDevice (i));
       if (socket->Bind (inetAddr))
         {
@@ -413,12 +404,14 @@ void RoutingProtocol::DoInitialize ()
     }
 }
 
-void RoutingProtocol::SetMainInterface (uint32_t interface)
+void
+RoutingProtocol::SetMainInterface (uint32_t interface)
 {
   m_mainAddress = m_ipv4->GetAddress (interface, 0).GetLocal ();
 }
 
-void RoutingProtocol::SetInterfaceExclusions (std::set<uint32_t> exceptions)
+void
+RoutingProtocol::SetInterfaceExclusions (std::set<uint32_t> exceptions)
 {
   m_interfaceExclusions = exceptions;
 }
@@ -447,7 +440,6 @@ RoutingProtocol::RecvOlsr (Ptr<Socket> socket)
       return;
     }
 
-
   InetSocketAddress inetSourceAddr = InetSocketAddress::ConvertFrom (sourceAddress);
   Ipv4Address senderIfaceAddr = inetSourceAddr.GetIpv4 ();
 
@@ -460,8 +452,8 @@ RoutingProtocol::RecvOlsr (Ptr<Socket> socket)
 
   Ipv4Address receiverIfaceAddr = m_ipv4->GetAddress (recvInterfaceIndex, 0).GetLocal ();
   NS_ASSERT (receiverIfaceAddr != Ipv4Address ());
-  NS_LOG_DEBUG ("OLSR node " << m_mainAddress << " received a OLSR packet from "
-                             << senderIfaceAddr << " to " << receiverIfaceAddr);
+  NS_LOG_DEBUG ("OLSR node " << m_mainAddress << " received a OLSR packet from " << senderIfaceAddr
+                             << " to " << receiverIfaceAddr);
 
   // All routing messages are sent from and to port RT_PORT,
   // so we check it.
@@ -495,10 +487,10 @@ RoutingProtocol::RecvOlsr (Ptr<Socket> socket)
 
   m_rxPacketTrace (olsrPacketHeader, messages);
 
-  for (MessageList::const_iterator messageIter = messages.begin ();
-       messageIter != messages.end (); messageIter++)
+  for (MessageList::const_iterator messageIter = messages.begin (); messageIter != messages.end ();
+       messageIter++)
     {
-      const MessageHeader &messageHeader = *messageIter;
+      const MessageHeader& messageHeader = *messageIter;
       // If ttl is less than or equal to zero, or
       // the receiver is the same as the originator,
       // the message must be silently dropped
@@ -512,21 +504,19 @@ RoutingProtocol::RecvOlsr (Ptr<Socket> socket)
 
       // If the message has been processed it must not be processed again
       bool do_forwarding = true;
-      DuplicateTuple *duplicated = m_state.FindDuplicateTuple
-          (messageHeader.GetOriginatorAddress (),
-          messageHeader.GetMessageSequenceNumber ());
+      DuplicateTuple* duplicated = m_state.FindDuplicateTuple (
+          messageHeader.GetOriginatorAddress (), messageHeader.GetMessageSequenceNumber ());
 
       // Get main address of the peer, which may be different from the packet source address
-//       const IfaceAssocTuple *ifaceAssoc = m_state.FindIfaceAssocTuple (inetSourceAddr.GetIpv4 ());
-//       Ipv4Address peerMainAddress;
-//       if (ifaceAssoc != NULL)
-//         {
-//           peerMainAddress = ifaceAssoc->mainAddr;
-//         }
-//       else
-//         {
-//           peerMainAddress = inetSourceAddr.GetIpv4 () ;
-//         }
+      //       const IfaceAssocTuple *ifaceAssoc = m_state.FindIfaceAssocTuple
+      //       (inetSourceAddr.GetIpv4 ()); Ipv4Address peerMainAddress; if (ifaceAssoc != NULL)
+      //         {
+      //           peerMainAddress = ifaceAssoc->mainAddr;
+      //         }
+      //       else
+      //         {
+      //           peerMainAddress = inetSourceAddr.GetIpv4 () ;
+      //         }
 
       if (duplicated == NULL)
         {
@@ -534,35 +524,34 @@ RoutingProtocol::RecvOlsr (Ptr<Socket> socket)
             {
             case olsr::MessageHeader::HELLO_MESSAGE:
               NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
-                            << " OLSR node " << m_mainAddress
-                            << " received HELLO message of size " << messageHeader.GetSerializedSize ());
+                            << " OLSR node " << m_mainAddress << " received HELLO message of size "
+                            << messageHeader.GetSerializedSize ());
               ProcessHello (messageHeader, receiverIfaceAddr, senderIfaceAddr);
               break;
 
             case olsr::MessageHeader::TC_MESSAGE:
               NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
-                            << " OLSR node " << m_mainAddress
-                            << " received TC message of size " << messageHeader.GetSerializedSize ());
+                            << " OLSR node " << m_mainAddress << " received TC message of size "
+                            << messageHeader.GetSerializedSize ());
               ProcessTc (messageHeader, senderIfaceAddr);
               break;
 
             case olsr::MessageHeader::MID_MESSAGE:
               NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
-                            << " OLSR node " << m_mainAddress
-                            <<  " received MID message of size " << messageHeader.GetSerializedSize ());
+                            << " OLSR node " << m_mainAddress << " received MID message of size "
+                            << messageHeader.GetSerializedSize ());
               ProcessMid (messageHeader, senderIfaceAddr);
               break;
             case olsr::MessageHeader::HNA_MESSAGE:
               NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
-                            << " OLSR node " << m_mainAddress
-                            <<  " received HNA message of size " << messageHeader.GetSerializedSize ());
+                            << " OLSR node " << m_mainAddress << " received HNA message of size "
+                            << messageHeader.GetSerializedSize ());
               ProcessHna (messageHeader, senderIfaceAddr);
               break;
 
             default:
-              NS_LOG_DEBUG ("OLSR message type " <<
-                            int (messageHeader.GetMessageType ()) <<
-                            " not implemented");
+              NS_LOG_DEBUG ("OLSR message type " << int (messageHeader.GetMessageType ())
+                                                 << " not implemented");
             }
         }
       else
@@ -587,10 +576,10 @@ RoutingProtocol::RecvOlsr (Ptr<Socket> socket)
           // HELLO messages are never forwarded.
           // TC and MID messages are forwarded using the default algorithm.
           // Remaining messages are also forwarded using the default algorithm.
-          if (messageHeader.GetMessageType ()  != olsr::MessageHeader::HELLO_MESSAGE)
+          if (messageHeader.GetMessageType () != olsr::MessageHeader::HELLO_MESSAGE)
             {
-              ForwardDefault (messageHeader, duplicated,
-                              receiverIfaceAddr, inetSourceAddr.GetIpv4 ());
+              ForwardDefault (messageHeader, duplicated, receiverIfaceAddr,
+                              inetSourceAddr.GetIpv4 ());
             }
         }
     }
@@ -602,21 +591,20 @@ RoutingProtocol::RecvOlsr (Ptr<Socket> socket)
 ///
 /// \brief This auxiliary function (defined in \RFC{3626}) is used for calculating the MPR Set.
 ///
-/// \param tuple the neighbor tuple which has the main address of the node we are going to calculate its degree to.
-/// \return the degree of the node.
+/// \param tuple the neighbor tuple which has the main address of the node we are going to calculate
+/// its degree to. \return the degree of the node.
 ///
 int
-RoutingProtocol::Degree (NeighborTuple const &tuple)
+RoutingProtocol::Degree (NeighborTuple const& tuple)
 {
   int degree = 0;
   for (TwoHopNeighborSet::const_iterator it = m_state.GetTwoHopNeighbors ().begin ();
        it != m_state.GetTwoHopNeighbors ().end (); it++)
     {
-      TwoHopNeighborTuple const &nb2hop_tuple = *it;
+      TwoHopNeighborTuple const& nb2hop_tuple = *it;
       if (nb2hop_tuple.neighborMainAddr == tuple.neighborMainAddr)
         {
-          const NeighborTuple *nb_tuple =
-            m_state.FindNeighborTuple (nb2hop_tuple.neighborMainAddr);
+          const NeighborTuple* nb_tuple = m_state.FindNeighborTuple (nb2hop_tuple.neighborMainAddr);
           if (nb_tuple == NULL)
             {
               degree++;
@@ -626,7 +614,8 @@ RoutingProtocol::Degree (NeighborTuple const &tuple)
   return degree;
 }
 
-namespace {
+namespace
+{
 ///
 /// \brief Remove all covered 2-hop neighbors from N2 set.
 /// This is a helper function used by MprComputation algorithm.
@@ -635,11 +624,12 @@ namespace {
 /// \param N2 Reference to the 2-hop neighbor set.
 ///
 void
-CoverTwoHopNeighbors (Ipv4Address neighborMainAddr, TwoHopNeighborSet & N2)
+CoverTwoHopNeighbors (Ipv4Address neighborMainAddr, TwoHopNeighborSet& N2)
 {
   // first gather all 2-hop neighbors to be removed
   std::set<Ipv4Address> toRemove;
-  for (TwoHopNeighborSet::iterator twoHopNeigh = N2.begin (); twoHopNeigh != N2.end (); twoHopNeigh++)
+  for (TwoHopNeighborSet::iterator twoHopNeigh = N2.begin (); twoHopNeigh != N2.end ();
+       twoHopNeigh++)
     {
       if (twoHopNeigh->neighborMainAddr == neighborMainAddr)
         {
@@ -647,7 +637,7 @@ CoverTwoHopNeighbors (Ipv4Address neighborMainAddr, TwoHopNeighborSet & N2)
         }
     }
   // Now remove all matching records from N2
-  for (TwoHopNeighborSet::iterator twoHopNeigh = N2.begin (); twoHopNeigh != N2.end (); )
+  for (TwoHopNeighborSet::iterator twoHopNeigh = N2.begin (); twoHopNeigh != N2.end ();)
     {
       if (toRemove.find (twoHopNeigh->twoHopNeighborAddr) != toRemove.end ())
         {
@@ -659,10 +649,10 @@ CoverTwoHopNeighbors (Ipv4Address neighborMainAddr, TwoHopNeighborSet & N2)
         }
     }
 }
-}  // unnamed namespace
+} // unnamed namespace
 
 void
-RoutingProtocol::MprComputation  (void)
+RoutingProtocol::MprComputation (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -702,8 +692,7 @@ RoutingProtocol::MprComputation  (void)
       //  excluding:
       // (i)   the nodes only reachable by members of N with willingness WILL_NEVER
       bool ok = false;
-      for (NeighborSet::const_iterator neigh = N.begin ();
-           neigh != N.end (); neigh++)
+      for (NeighborSet::const_iterator neigh = N.begin (); neigh != N.end (); neigh++)
         {
           if (neigh->neighborMainAddr == twoHopNeigh->neighborMainAddr)
             {
@@ -727,8 +716,7 @@ RoutingProtocol::MprComputation  (void)
       // excluding:
       // (iii) all the symmetric neighbors: the nodes for which there exists a symmetric
       //       link to this node on some interface.
-      for (NeighborSet::const_iterator neigh = N.begin ();
-           neigh != N.end (); neigh++)
+      for (NeighborSet::const_iterator neigh = N.begin (); neigh != N.end (); neigh++)
         {
           if (neigh->neighborMainAddr == twoHopNeigh->twoHopNeighborAddr)
             {
@@ -747,8 +735,7 @@ RoutingProtocol::MprComputation  (void)
   {
     std::ostringstream os;
     os << "[";
-    for (TwoHopNeighborSet::const_iterator iter = N2.begin ();
-         iter != N2.end (); iter++)
+    for (TwoHopNeighborSet::const_iterator iter = N2.begin (); iter != N2.end (); iter++)
       {
         TwoHopNeighborSet::const_iterator next = iter;
         next++;
@@ -761,7 +748,7 @@ RoutingProtocol::MprComputation  (void)
     os << "]";
     NS_LOG_DEBUG ("N2: " << os.str ());
   }
-#endif  //NS3_LOG_ENABLE
+#endif // NS3_LOG_ENABLE
 
   // 1. Start with an MPR set made of all members of N with
   // N_willingness equal to WILL_ALWAYS
@@ -782,11 +769,13 @@ RoutingProtocol::MprComputation  (void)
   // 3. Add to the MPR set those nodes in N, which are the *only*
   // nodes to provide reachability to a node in N2.
   std::set<Ipv4Address> coveredTwoHopNeighbors;
-  for (TwoHopNeighborSet::const_iterator twoHopNeigh = N2.begin (); twoHopNeigh != N2.end (); twoHopNeigh++)
+  for (TwoHopNeighborSet::const_iterator twoHopNeigh = N2.begin (); twoHopNeigh != N2.end ();
+       twoHopNeigh++)
     {
       bool onlyOne = true;
       // try to find another neighbor that can reach twoHopNeigh->twoHopNeighborAddr
-      for (TwoHopNeighborSet::const_iterator otherTwoHopNeigh = N2.begin (); otherTwoHopNeigh != N2.end (); otherTwoHopNeigh++)
+      for (TwoHopNeighborSet::const_iterator otherTwoHopNeigh = N2.begin ();
+           otherTwoHopNeigh != N2.end (); otherTwoHopNeigh++)
         {
           if (otherTwoHopNeigh->twoHopNeighborAddr == twoHopNeigh->twoHopNeighborAddr
               && otherTwoHopNeigh->neighborMainAddr != twoHopNeigh->neighborMainAddr)
@@ -799,8 +788,7 @@ RoutingProtocol::MprComputation  (void)
         {
           NS_LOG_LOGIC ("Neighbor " << twoHopNeigh->neighborMainAddr
                                     << " is the only that can reach 2-hop neigh. "
-                                    << twoHopNeigh->twoHopNeighborAddr
-                                    << " => select as MPR.");
+                                    << twoHopNeigh->twoHopNeighborAddr << " => select as MPR.");
 
           mprSet.insert (twoHopNeigh->neighborMainAddr);
 
@@ -816,14 +804,16 @@ RoutingProtocol::MprComputation  (void)
         }
     }
   // Remove the nodes from N2 which are now covered by a node in the MPR set.
-  for (TwoHopNeighborSet::iterator twoHopNeigh = N2.begin ();
-       twoHopNeigh != N2.end (); )
+  for (TwoHopNeighborSet::iterator twoHopNeigh = N2.begin (); twoHopNeigh != N2.end ();)
     {
-      if (coveredTwoHopNeighbors.find (twoHopNeigh->twoHopNeighborAddr) != coveredTwoHopNeighbors.end ())
+      if (coveredTwoHopNeighbors.find (twoHopNeigh->twoHopNeighborAddr)
+          != coveredTwoHopNeighbors.end ())
         {
-          // This works correctly only because it is known that twoHopNeigh is reachable by exactly one neighbor,
-          // so only one record in N2 exists for each of them. This record is erased here.
-          NS_LOG_LOGIC ("2-hop neigh. " << twoHopNeigh->twoHopNeighborAddr << " is already covered by an MPR.");
+          // This works correctly only because it is known that twoHopNeigh is reachable by exactly
+          // one neighbor, so only one record in N2 exists for each of them. This record is erased
+          // here.
+          NS_LOG_LOGIC ("2-hop neigh. " << twoHopNeigh->twoHopNeighborAddr
+                                        << " is already covered by an MPR.");
           twoHopNeigh = N2.erase (twoHopNeigh);
         }
       else
@@ -836,13 +826,11 @@ RoutingProtocol::MprComputation  (void)
   // least one node in the MPR set:
   while (N2.begin () != N2.end ())
     {
-
 #ifdef NS3_LOG_ENABLE
       {
         std::ostringstream os;
         os << "[";
-        for (TwoHopNeighborSet::const_iterator iter = N2.begin ();
-             iter != N2.end (); iter++)
+        for (TwoHopNeighborSet::const_iterator iter = N2.begin (); iter != N2.end (); iter++)
           {
             TwoHopNeighborSet::const_iterator next = iter;
             next++;
@@ -855,22 +843,21 @@ RoutingProtocol::MprComputation  (void)
         os << "]";
         NS_LOG_DEBUG ("Step 4 iteration: N2=" << os.str ());
       }
-#endif  //NS3_LOG_ENABLE
-
+#endif // NS3_LOG_ENABLE
 
       // 4.1. For each node in N, calculate the reachability, i.e., the
       // number of nodes in N2 which are not yet covered by at
       // least one node in the MPR set, and which are reachable
       // through this 1-hop neighbor
-      std::map<int, std::vector<const NeighborTuple *> > reachability;
+      std::map<int, std::vector<const NeighborTuple*>> reachability;
       std::set<int> rs;
       for (NeighborSet::iterator it = N.begin (); it != N.end (); it++)
         {
-          NeighborTuple const &nb_tuple = *it;
+          NeighborTuple const& nb_tuple = *it;
           int r = 0;
           for (TwoHopNeighborSet::iterator it2 = N2.begin (); it2 != N2.end (); it2++)
             {
-              TwoHopNeighborTuple const &nb2hop_tuple = *it2;
+              TwoHopNeighborTuple const& nb2hop_tuple = *it2;
               if (nb_tuple.neighborMainAddr == nb2hop_tuple.neighborMainAddr)
                 {
                   r++;
@@ -888,7 +875,7 @@ RoutingProtocol::MprComputation  (void)
       // reachability, select the node as MPR whose D(y) is
       // greater. Remove the nodes from N2 which are now covered
       // by a node in the MPR set.
-      NeighborTuple const *max = NULL;
+      NeighborTuple const* max = NULL;
       int max_r = 0;
       for (std::set<int>::iterator it = rs.begin (); it != rs.end (); it++)
         {
@@ -897,10 +884,10 @@ RoutingProtocol::MprComputation  (void)
             {
               continue;
             }
-          for (std::vector<const NeighborTuple *>::iterator it2 = reachability[r].begin ();
+          for (std::vector<const NeighborTuple*>::iterator it2 = reachability[r].begin ();
                it2 != reachability[r].end (); it2++)
             {
-              const NeighborTuple *nb_tuple = *it2;
+              const NeighborTuple* nb_tuple = *it2;
               if (max == NULL || nb_tuple->willingness > max->willingness)
                 {
                   max = nb_tuple;
@@ -937,8 +924,7 @@ RoutingProtocol::MprComputation  (void)
   {
     std::ostringstream os;
     os << "[";
-    for (MprSet::const_iterator iter = mprSet.begin ();
-         iter != mprSet.end (); iter++)
+    for (MprSet::const_iterator iter = mprSet.begin (); iter != mprSet.end (); iter++)
       {
         MprSet::const_iterator next = iter;
         next++;
@@ -951,7 +937,7 @@ RoutingProtocol::MprComputation  (void)
     os << "]";
     NS_LOG_DEBUG ("Computed MPR set for node " << m_mainAddress << ": " << os.str ());
   }
-#endif  //NS3_LOG_ENABLE
+#endif // NS3_LOG_ENABLE
 
   m_state.SetMprSet (mprSet);
 }
@@ -959,8 +945,7 @@ RoutingProtocol::MprComputation  (void)
 Ipv4Address
 RoutingProtocol::GetMainAddress (Ipv4Address iface_addr) const
 {
-  const IfaceAssocTuple *tuple =
-    m_state.FindIfaceAssocTuple (iface_addr);
+  const IfaceAssocTuple* tuple = m_state.FindIfaceAssocTuple (iface_addr);
 
   if (tuple != NULL)
     {
@@ -973,43 +958,41 @@ RoutingProtocol::GetMainAddress (Ipv4Address iface_addr) const
 }
 
 void
-RoutingProtocol::RoutingTableComputation  (void)
+RoutingProtocol::RoutingTableComputation (void)
 {
-  NS_LOG_DEBUG (Simulator::Now ().As (Time::S) << " : Node " << m_mainAddress
-                                               << ": RoutingTableComputation begin...");
+  NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
+                << " : Node " << m_mainAddress << ": RoutingTableComputation begin...");
 
   // 1. All the entries from the routing table are removed.
   Clear ();
 
   // 2. The new routing entries are added starting with the
   // symmetric neighbors (h=1) as the destination nodes.
-  const NeighborSet &neighborSet = m_state.GetNeighbors ();
-  for (NeighborSet::const_iterator it = neighborSet.begin ();
-       it != neighborSet.end (); it++)
+  const NeighborSet& neighborSet = m_state.GetNeighbors ();
+  for (NeighborSet::const_iterator it = neighborSet.begin (); it != neighborSet.end (); it++)
     {
-      NeighborTuple const &nb_tuple = *it;
+      NeighborTuple const& nb_tuple = *it;
       NS_LOG_DEBUG ("Looking at neighbor tuple: " << nb_tuple);
       if (nb_tuple.status == NeighborTuple::STATUS_SYM)
         {
           bool nb_main_addr = false;
-          const LinkTuple *lt = NULL;
-          const LinkSet &linkSet = m_state.GetLinks ();
-          for (LinkSet::const_iterator it2 = linkSet.begin ();
-               it2 != linkSet.end (); it2++)
+          const LinkTuple* lt = NULL;
+          const LinkSet& linkSet = m_state.GetLinks ();
+          for (LinkSet::const_iterator it2 = linkSet.begin (); it2 != linkSet.end (); it2++)
             {
-              LinkTuple const &link_tuple = *it2;
-              NS_LOG_DEBUG ("Looking at link tuple: " << link_tuple
-                                                      << (link_tuple.time >= Simulator::Now () ? "" : " (expired)"));
+              LinkTuple const& link_tuple = *it2;
+              NS_LOG_DEBUG ("Looking at link tuple: "
+                            << link_tuple
+                            << (link_tuple.time >= Simulator::Now () ? "" : " (expired)"));
               if ((GetMainAddress (link_tuple.neighborIfaceAddr) == nb_tuple.neighborMainAddr)
                   && link_tuple.time >= Simulator::Now ())
                 {
-                  NS_LOG_LOGIC ("Link tuple matches neighbor " << nb_tuple.neighborMainAddr
-                                                               << " => adding routing table entry to neighbor");
+                  NS_LOG_LOGIC ("Link tuple matches neighbor "
+                                << nb_tuple.neighborMainAddr
+                                << " => adding routing table entry to neighbor");
                   lt = &link_tuple;
-                  AddEntry (link_tuple.neighborIfaceAddr,
-                            link_tuple.neighborIfaceAddr,
-                            link_tuple.localIfaceAddr,
-                            1);
+                  AddEntry (link_tuple.neighborIfaceAddr, link_tuple.neighborIfaceAddr,
+                            link_tuple.localIfaceAddr, 1);
                   if (link_tuple.neighborIfaceAddr == nb_tuple.neighborMainAddr)
                     {
                       nb_main_addr = true;
@@ -1017,10 +1000,11 @@ RoutingProtocol::RoutingTableComputation  (void)
                 }
               else
                 {
-                  NS_LOG_LOGIC ("Link tuple: linkMainAddress= " << GetMainAddress (link_tuple.neighborIfaceAddr)
-                                                                << "; neighborMainAddr =  " << nb_tuple.neighborMainAddr
-                                                                << "; expired=" << int (link_tuple.time < Simulator::Now ())
-                                                                << " => IGNORE");
+                  NS_LOG_LOGIC ("Link tuple: linkMainAddress= "
+                                << GetMainAddress (link_tuple.neighborIfaceAddr)
+                                << "; neighborMainAddr =  " << nb_tuple.neighborMainAddr
+                                << "; expired=" << int (link_tuple.time < Simulator::Now ())
+                                << " => IGNORE");
                 }
             }
 
@@ -1037,10 +1021,7 @@ RoutingProtocol::RoutingTableComputation  (void)
             {
               NS_LOG_LOGIC ("no R_dest_addr is equal to the main address of the neighbor "
                             "=> adding additional routing entry");
-              AddEntry (nb_tuple.neighborMainAddr,
-                        lt->neighborIfaceAddr,
-                        lt->localIfaceAddr,
-                        1);
+              AddEntry (nb_tuple.neighborMainAddr, lt->neighborIfaceAddr, lt->localIfaceAddr, 1);
             }
         }
     }
@@ -1050,11 +1031,11 @@ RoutingProtocol::RoutingTableComputation  (void)
   //  least one entry in the 2-hop neighbor set where
   //  N_neighbor_main_addr correspond to a neighbor node with
   //  willingness different of WILL_NEVER,
-  const TwoHopNeighborSet &twoHopNeighbors = m_state.GetTwoHopNeighbors ();
+  const TwoHopNeighborSet& twoHopNeighbors = m_state.GetTwoHopNeighbors ();
   for (TwoHopNeighborSet::const_iterator it = twoHopNeighbors.begin ();
        it != twoHopNeighbors.end (); it++)
     {
-      TwoHopNeighborTuple const &nb2hop_tuple = *it;
+      TwoHopNeighborTuple const& nb2hop_tuple = *it;
 
       NS_LOG_LOGIC ("Looking at two-hop neighbor tuple: " << nb2hop_tuple);
 
@@ -1088,8 +1069,8 @@ RoutingProtocol::RoutingTableComputation  (void)
       if (!nb2hopOk)
         {
           NS_LOG_LOGIC ("Two-hop neighbor tuple skipped: 2-hop neighbor "
-                        << nb2hop_tuple.twoHopNeighborAddr
-                        << " is attached to neighbor " << nb2hop_tuple.neighborMainAddr
+                        << nb2hop_tuple.twoHopNeighborAddr << " is attached to neighbor "
+                        << nb2hop_tuple.neighborMainAddr
                         << ", which was not found in the Neighbor Set.");
           continue;
         }
@@ -1110,16 +1091,12 @@ RoutingProtocol::RoutingTableComputation  (void)
       if (foundEntry)
         {
           NS_LOG_LOGIC ("Adding routing entry for two-hop neighbor.");
-          AddEntry (nb2hop_tuple.twoHopNeighborAddr,
-                    entry.nextAddr,
-                    entry.interface,
-                    2);
+          AddEntry (nb2hop_tuple.twoHopNeighborAddr, entry.nextAddr, entry.interface, 2);
         }
       else
         {
           NS_LOG_LOGIC ("NOT adding routing entry for two-hop neighbor ("
-                        << nb2hop_tuple.twoHopNeighborAddr
-                        << " not found in the routing table)");
+                        << nb2hop_tuple.twoHopNeighborAddr << " not found in the routing table)");
         }
     }
 
@@ -1133,11 +1110,10 @@ RoutingProtocol::RoutingTableComputation  (void)
       // corresponds to R_dest_addr of a route entry whose R_dist
       // is equal to h, then a new route entry MUST be recorded in
       // the routing table (if it does not already exist)
-      const TopologySet &topology = m_state.GetTopologySet ();
-      for (TopologySet::const_iterator it = topology.begin ();
-           it != topology.end (); it++)
+      const TopologySet& topology = m_state.GetTopologySet ();
+      for (TopologySet::const_iterator it = topology.begin (); it != topology.end (); it++)
         {
-          const TopologyTuple &topology_tuple = *it;
+          const TopologyTuple& topology_tuple = *it;
           NS_LOG_LOGIC ("Looking at topology tuple: " << topology_tuple);
 
           RoutingTableEntry destAddrEntry, lastAddrEntry;
@@ -1156,19 +1132,17 @@ RoutingProtocol::RoutingTableComputation  (void)
               //                     R_iface_addr = R_iface_addr of the recorded
               //                                    route entry where:
               //                                       R_dest_addr == T_last_addr.
-              AddEntry (topology_tuple.destAddr,
-                        lastAddrEntry.nextAddr,
-                        lastAddrEntry.interface,
+              AddEntry (topology_tuple.destAddr, lastAddrEntry.nextAddr, lastAddrEntry.interface,
                         h + 1);
               added = true;
             }
           else
             {
               NS_LOG_LOGIC ("NOT adding routing table entry based on the topology tuple: "
-                            "have_destAddrEntry=" << have_destAddrEntry
-                                                  << " have_lastAddrEntry=" << have_lastAddrEntry
-                                                  << " lastAddrEntry.distance=" << (int) lastAddrEntry.distance
-                                                  << " (h=" << h << ")");
+                            "have_destAddrEntry="
+                            << have_destAddrEntry << " have_lastAddrEntry=" << have_lastAddrEntry
+                            << " lastAddrEntry.distance=" << (int)lastAddrEntry.distance
+                            << " (h=" << h << ")");
             }
         }
 
@@ -1183,11 +1157,10 @@ RoutingProtocol::RoutingTableComputation  (void)
   // R_dest_addr == I_main_addr (of the multiple interface association entry)
   // AND there is no routing entry such that:
   // R_dest_addr == I_iface_addr
-  const IfaceAssocSet &ifaceAssocSet = m_state.GetIfaceAssocSet ();
-  for (IfaceAssocSet::const_iterator it = ifaceAssocSet.begin ();
-       it != ifaceAssocSet.end (); it++)
+  const IfaceAssocSet& ifaceAssocSet = m_state.GetIfaceAssocSet ();
+  for (IfaceAssocSet::const_iterator it = ifaceAssocSet.begin (); it != ifaceAssocSet.end (); it++)
     {
-      IfaceAssocTuple const &tuple = *it;
+      IfaceAssocTuple const& tuple = *it;
       RoutingTableEntry entry1, entry2;
       bool have_entry1 = Lookup (tuple.mainAddr, entry1);
       bool have_entry2 = Lookup (tuple.ifaceAddr, entry2);
@@ -1199,10 +1172,7 @@ RoutingProtocol::RoutingTableComputation  (void)
           //       R_next_addr  =  R_next_addr  (of the recorded route entry)
           //       R_dist       =  R_dist       (of the recorded route entry)
           //       R_iface_addr =  R_iface_addr (of the recorded route entry).
-          AddEntry (tuple.ifaceAddr,
-                    entry1.nextAddr,
-                    entry1.interface,
-                    entry1.distance);
+          AddEntry (tuple.ifaceAddr, entry1.nextAddr, entry1.interface, entry1.distance);
         }
     }
 
@@ -1211,7 +1181,7 @@ RoutingProtocol::RoutingTableComputation  (void)
   //        R_dest_addr     == A_network_addr/A_netmask
   //   and if the announced network is not announced by the node itself,
   //   then a new routing entry is created.
-  const AssociationSet &associationSet = m_state.GetAssociationSet ();
+  const AssociationSet& associationSet = m_state.GetAssociationSet ();
 
   // Clear HNA routing table
   for (uint32_t i = 0; i < m_hnaRoutingTable->GetNRoutes (); i++)
@@ -1219,24 +1189,26 @@ RoutingProtocol::RoutingTableComputation  (void)
       m_hnaRoutingTable->RemoveRoute (0);
     }
 
-  for (AssociationSet::const_iterator it = associationSet.begin ();
-       it != associationSet.end (); it++)
+  for (AssociationSet::const_iterator it = associationSet.begin (); it != associationSet.end ();
+       it++)
     {
-      AssociationTuple const &tuple = *it;
+      AssociationTuple const& tuple = *it;
 
       // Test if HNA associations received from other gateways
       // are also announced by this node. In such a case, no route
       // is created for this association tuple (go to the next one).
       bool goToNextAssociationTuple = false;
-      const Associations &localHnaAssociations = m_state.GetAssociations ();
+      const Associations& localHnaAssociations = m_state.GetAssociations ();
       NS_LOG_DEBUG ("Nb local associations: " << localHnaAssociations.size ());
       for (Associations::const_iterator assocIterator = localHnaAssociations.begin ();
            assocIterator != localHnaAssociations.end (); assocIterator++)
         {
-          Association const &localHnaAssoc = *assocIterator;
-          if (localHnaAssoc.networkAddr == tuple.networkAddr && localHnaAssoc.netmask == tuple.netmask)
+          Association const& localHnaAssoc = *assocIterator;
+          if (localHnaAssoc.networkAddr == tuple.networkAddr
+              && localHnaAssoc.netmask == tuple.netmask)
             {
-              NS_LOG_DEBUG ("HNA association received from another GW is part of local HNA associations: no route added for network "
+              NS_LOG_DEBUG ("HNA association received from another GW is part of local HNA "
+                            "associations: no route added for network "
                             << tuple.networkAddr << "/" << tuple.netmask);
               goToNextAssociationTuple = true;
             }
@@ -1267,7 +1239,8 @@ RoutingProtocol::RoutingTableComputation  (void)
         {
           addRoute = true;
         }
-      else if (gatewayEntryExists && m_hnaRoutingTable->GetMetric (routeIndex) > gatewayEntry.distance)
+      else if (gatewayEntryExists
+               && m_hnaRoutingTable->GetMetric (routeIndex) > gatewayEntry.distance)
         {
           m_hnaRoutingTable->RemoveRoute (routeIndex);
           addRoute = true;
@@ -1275,12 +1248,9 @@ RoutingProtocol::RoutingTableComputation  (void)
 
       if (addRoute && gatewayEntryExists)
         {
-          m_hnaRoutingTable->AddNetworkRouteTo (tuple.networkAddr,
-                                                tuple.netmask,
-                                                gatewayEntry.nextAddr,
-                                                gatewayEntry.interface,
+          m_hnaRoutingTable->AddNetworkRouteTo (tuple.networkAddr, tuple.netmask,
+                                                gatewayEntry.nextAddr, gatewayEntry.interface,
                                                 gatewayEntry.distance);
-
         }
     }
 
@@ -1288,21 +1258,19 @@ RoutingProtocol::RoutingTableComputation  (void)
   m_routingTableChanged (GetSize ());
 }
 
-
 void
-RoutingProtocol::ProcessHello (const olsr::MessageHeader &msg,
-                               const Ipv4Address &receiverIface,
-                               const Ipv4Address &senderIface)
+RoutingProtocol::ProcessHello (const olsr::MessageHeader& msg, const Ipv4Address& receiverIface,
+                               const Ipv4Address& senderIface)
 {
   NS_LOG_FUNCTION (msg << receiverIface << senderIface);
 
-  const olsr::MessageHeader::Hello &hello = msg.GetHello ();
+  const olsr::MessageHeader::Hello& hello = msg.GetHello ();
 
   LinkSensing (msg, hello, receiverIface, senderIface);
 
 #ifdef NS3_LOG_ENABLE
   {
-    const LinkSet &links = m_state.GetLinks ();
+    const LinkSet& links = m_state.GetLinks ();
     NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
                   << " ** BEGIN dump Link Set for OLSR Node " << m_mainAddress);
     for (LinkSet::const_iterator link = links.begin (); link != links.end (); link++)
@@ -1311,10 +1279,11 @@ RoutingProtocol::ProcessHello (const olsr::MessageHeader &msg,
       }
     NS_LOG_DEBUG ("** END dump Link Set for OLSR Node " << m_mainAddress);
 
-    const NeighborSet &neighbors = m_state.GetNeighbors ();
+    const NeighborSet& neighbors = m_state.GetNeighbors ();
     NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
                   << " ** BEGIN dump Neighbor Set for OLSR Node " << m_mainAddress);
-    for (NeighborSet::const_iterator neighbor = neighbors.begin (); neighbor != neighbors.end (); neighbor++)
+    for (NeighborSet::const_iterator neighbor = neighbors.begin (); neighbor != neighbors.end ();
+         neighbor++)
       {
         NS_LOG_DEBUG (*neighbor);
       }
@@ -1327,7 +1296,7 @@ RoutingProtocol::ProcessHello (const olsr::MessageHeader &msg,
 
 #ifdef NS3_LOG_ENABLE
   {
-    const TwoHopNeighborSet &twoHopNeighbors = m_state.GetTwoHopNeighbors ();
+    const TwoHopNeighborSet& twoHopNeighbors = m_state.GetTwoHopNeighbors ();
     NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
                   << " ** BEGIN dump TwoHopNeighbor Set for OLSR Node " << m_mainAddress);
     for (TwoHopNeighborSet::const_iterator tuple = twoHopNeighbors.begin ();
@@ -1344,15 +1313,14 @@ RoutingProtocol::ProcessHello (const olsr::MessageHeader &msg,
 }
 
 void
-RoutingProtocol::ProcessTc (const olsr::MessageHeader &msg,
-                            const Ipv4Address &senderIface)
+RoutingProtocol::ProcessTc (const olsr::MessageHeader& msg, const Ipv4Address& senderIface)
 {
-  const olsr::MessageHeader::Tc &tc = msg.GetTc ();
+  const olsr::MessageHeader::Tc& tc = msg.GetTc ();
   Time now = Simulator::Now ();
 
   // 1. If the sender interface of this message is not in the symmetric
   // 1-hop neighborhood of this node, the message MUST be discarded.
-  const LinkTuple *link_tuple = m_state.FindSymLinkTuple (senderIface, now);
+  const LinkTuple* link_tuple = m_state.FindSymLinkTuple (senderIface, now);
   if (link_tuple == NULL)
     {
       return;
@@ -1363,8 +1331,8 @@ RoutingProtocol::ProcessTc (const olsr::MessageHeader &msg,
   //    T_seq       >  ANSN,
   // then further processing of this TC message MUST NOT be
   // performed.
-  const TopologyTuple *topologyTuple =
-    m_state.FindNewerTopologyTuple (msg.GetOriginatorAddress (), tc.ansn);
+  const TopologyTuple* topologyTuple
+      = m_state.FindNewerTopologyTuple (msg.GetOriginatorAddress (), tc.ansn);
   if (topologyTuple != NULL)
     {
       return;
@@ -1381,14 +1349,13 @@ RoutingProtocol::ProcessTc (const olsr::MessageHeader &msg,
   for (std::vector<Ipv4Address>::const_iterator i = tc.neighborAddresses.begin ();
        i != tc.neighborAddresses.end (); i++)
     {
-      const Ipv4Address &addr = *i;
+      const Ipv4Address& addr = *i;
       // 4.1. If there exist some tuple in the topology set where:
       //      T_dest_addr == advertised neighbor main address, AND
       //      T_last_addr == originator address,
       // then the holding time of that tuple MUST be set to:
       //      T_time      =  current time + validity time.
-      TopologyTuple *topologyTuple =
-        m_state.FindTopologyTuple (addr, msg.GetOriginatorAddress ());
+      TopologyTuple* topologyTuple = m_state.FindTopologyTuple (addr, msg.GetOriginatorAddress ());
 
       if (topologyTuple != NULL)
         {
@@ -1411,20 +1378,17 @@ RoutingProtocol::ProcessTc (const olsr::MessageHeader &msg,
 
           // Schedules topology tuple deletion
           m_events.Track (Simulator::Schedule (DELAY (topologyTuple.expirationTime),
-                                               &RoutingProtocol::TopologyTupleTimerExpire,
-                                               this,
-                                               topologyTuple.destAddr,
-                                               topologyTuple.lastAddr));
+                                               &RoutingProtocol::TopologyTupleTimerExpire, this,
+                                               topologyTuple.destAddr, topologyTuple.lastAddr));
         }
     }
 
 #ifdef NS3_LOG_ENABLE
   {
-    const TopologySet &topology = m_state.GetTopologySet ();
+    const TopologySet& topology = m_state.GetTopologySet ();
     NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
                   << " ** BEGIN dump TopologySet for OLSR Node " << m_mainAddress);
-    for (TopologySet::const_iterator tuple = topology.begin ();
-         tuple != topology.end (); tuple++)
+    for (TopologySet::const_iterator tuple = topology.begin (); tuple != topology.end (); tuple++)
       {
         NS_LOG_DEBUG (*tuple);
       }
@@ -1434,22 +1398,21 @@ RoutingProtocol::ProcessTc (const olsr::MessageHeader &msg,
 }
 
 void
-RoutingProtocol::ProcessMid (const olsr::MessageHeader &msg,
-                             const Ipv4Address &senderIface)
+RoutingProtocol::ProcessMid (const olsr::MessageHeader& msg, const Ipv4Address& senderIface)
 {
-  const olsr::MessageHeader::Mid &mid = msg.GetMid ();
+  const olsr::MessageHeader::Mid& mid = msg.GetMid ();
   Time now = Simulator::Now ();
 
   NS_LOG_DEBUG ("Node " << m_mainAddress << " ProcessMid from " << senderIface);
   // 1. If the sender interface of this message is not in the symmetric
   // 1-hop neighborhood of this node, the message MUST be discarded.
-  const LinkTuple *linkTuple = m_state.FindSymLinkTuple (senderIface, now);
+  const LinkTuple* linkTuple = m_state.FindSymLinkTuple (senderIface, now);
   if (linkTuple == NULL)
     {
-      NS_LOG_LOGIC ("Node " << m_mainAddress <<
-                    ": the sender interface of this message is not in the "
-                    "symmetric 1-hop neighborhood of this node,"
-                    " the message MUST be discarded.");
+      NS_LOG_LOGIC ("Node " << m_mainAddress
+                            << ": the sender interface of this message is not in the "
+                               "symmetric 1-hop neighborhood of this node,"
+                               " the message MUST be discarded.");
       return;
     }
 
@@ -1458,12 +1421,10 @@ RoutingProtocol::ProcessMid (const olsr::MessageHeader &msg,
        i != mid.interfaceAddresses.end (); i++)
     {
       bool updated = false;
-      IfaceAssocSet &ifaceAssoc = m_state.GetIfaceAssocSetMutable ();
-      for (IfaceAssocSet::iterator tuple = ifaceAssoc.begin ();
-           tuple != ifaceAssoc.end (); tuple++)
+      IfaceAssocSet& ifaceAssoc = m_state.GetIfaceAssocSetMutable ();
+      for (IfaceAssocSet::iterator tuple = ifaceAssoc.begin (); tuple != ifaceAssoc.end (); tuple++)
         {
-          if (tuple->ifaceAddr == *i
-              && tuple->mainAddr == msg.GetOriginatorAddress ())
+          if (tuple->ifaceAddr == *i && tuple->mainAddr == msg.GetOriginatorAddress ())
             {
               NS_LOG_LOGIC ("IfaceAssoc updated: " << *tuple);
               tuple->time = now + msg.GetVTime ();
@@ -1479,21 +1440,22 @@ RoutingProtocol::ProcessMid (const olsr::MessageHeader &msg,
           AddIfaceAssocTuple (tuple);
           NS_LOG_LOGIC ("New IfaceAssoc added: " << tuple);
           // Schedules iface association tuple deletion
-          Simulator::Schedule (DELAY (tuple.time),
-                               &RoutingProtocol::IfaceAssocTupleTimerExpire, this, tuple.ifaceAddr);
+          Simulator::Schedule (DELAY (tuple.time), &RoutingProtocol::IfaceAssocTupleTimerExpire,
+                               this, tuple.ifaceAddr);
         }
     }
 
   // 3. (not part of the RFC) iterate over all NeighborTuple's and
   // TwoHopNeighborTuples, update the neighbor addresses taking into account
   // the new MID information.
-  NeighborSet &neighbors = m_state.GetNeighbors ();
-  for (NeighborSet::iterator neighbor = neighbors.begin (); neighbor != neighbors.end (); neighbor++)
+  NeighborSet& neighbors = m_state.GetNeighbors ();
+  for (NeighborSet::iterator neighbor = neighbors.begin (); neighbor != neighbors.end ();
+       neighbor++)
     {
       neighbor->neighborMainAddr = GetMainAddress (neighbor->neighborMainAddr);
     }
 
-  TwoHopNeighborSet &twoHopNeighbors = m_state.GetTwoHopNeighbors ();
+  TwoHopNeighborSet& twoHopNeighbors = m_state.GetTwoHopNeighbors ();
   for (TwoHopNeighborSet::iterator twoHopNeighbor = twoHopNeighbors.begin ();
        twoHopNeighbor != twoHopNeighbors.end (); twoHopNeighbor++)
     {
@@ -1504,16 +1466,14 @@ RoutingProtocol::ProcessMid (const olsr::MessageHeader &msg,
 }
 
 void
-RoutingProtocol::ProcessHna (const olsr::MessageHeader &msg,
-                             const Ipv4Address &senderIface)
+RoutingProtocol::ProcessHna (const olsr::MessageHeader& msg, const Ipv4Address& senderIface)
 {
-
-  const olsr::MessageHeader::Hna &hna = msg.GetHna ();
+  const olsr::MessageHeader::Hna& hna = msg.GetHna ();
   Time now = Simulator::Now ();
 
   // 1. If the sender interface of this message is not in the symmetric
   // 1-hop neighborhood of this node, the message MUST be discarded.
-  const LinkTuple *link_tuple = m_state.FindSymLinkTuple (senderIface, now);
+  const LinkTuple* link_tuple = m_state.FindSymLinkTuple (senderIface, now);
   if (link_tuple == NULL)
     {
       return;
@@ -1522,10 +1482,12 @@ RoutingProtocol::ProcessHna (const olsr::MessageHeader &msg,
   // 2. Otherwise, for each (network address, netmask) pair in the
   // message:
 
-  for (std::vector<olsr::MessageHeader::Hna::Association>::const_iterator it = hna.associations.begin ();
+  for (std::vector<olsr::MessageHeader::Hna::Association>::const_iterator it
+       = hna.associations.begin ();
        it != hna.associations.end (); it++)
     {
-      AssociationTuple *tuple = m_state.FindAssociationTuple (msg.GetOriginatorAddress (),it->address,it->mask);
+      AssociationTuple* tuple
+          = m_state.FindAssociationTuple (msg.GetOriginatorAddress (), it->address, it->mask);
 
       // 2.1  if an entry in the association set already exists, where:
       //          A_gateway_addr == originator address
@@ -1545,34 +1507,27 @@ RoutingProtocol::ProcessHna (const olsr::MessageHeader &msg,
       //          A_time         =  current time + validity time
       else
         {
-          AssociationTuple assocTuple = {
-            msg.GetOriginatorAddress (),
-            it->address,
-            it->mask,
-            now + msg.GetVTime ()
-          };
+          AssociationTuple assocTuple
+              = { msg.GetOriginatorAddress (), it->address, it->mask, now + msg.GetVTime () };
           AddAssociationTuple (assocTuple);
 
-          //Schedule Association Tuple deletion
+          // Schedule Association Tuple deletion
           Simulator::Schedule (DELAY (assocTuple.expirationTime),
                                &RoutingProtocol::AssociationTupleTimerExpire, this,
-                               assocTuple.gatewayAddr,assocTuple.networkAddr,assocTuple.netmask);
+                               assocTuple.gatewayAddr, assocTuple.networkAddr, assocTuple.netmask);
         }
-
     }
 }
 
 void
-RoutingProtocol::ForwardDefault (olsr::MessageHeader olsrMessage,
-                                 DuplicateTuple *duplicated,
-                                 const Ipv4Address &localIface,
-                                 const Ipv4Address &senderAddress)
+RoutingProtocol::ForwardDefault (olsr::MessageHeader olsrMessage, DuplicateTuple* duplicated,
+                                 const Ipv4Address& localIface, const Ipv4Address& senderAddress)
 {
   Time now = Simulator::Now ();
 
   // If the sender interface address is not in the symmetric
   // 1-hop neighborhood the message must not be forwarded
-  const LinkTuple *linkTuple = m_state.FindSymLinkTuple (senderAddress, now);
+  const LinkTuple* linkTuple = m_state.FindSymLinkTuple (senderAddress, now);
   if (linkTuple == NULL)
     {
       return;
@@ -1582,8 +1537,11 @@ RoutingProtocol::ForwardDefault (olsr::MessageHeader olsrMessage,
   // it must not be retransmitted again
   if (duplicated != NULL && duplicated->retransmitted)
     {
-      NS_LOG_LOGIC (Simulator::Now () << "Node " << m_mainAddress << " does not forward a message received"
-                    " from " << olsrMessage.GetOriginatorAddress () << " because it is duplicated");
+      NS_LOG_LOGIC (Simulator::Now ()
+                    << "Node " << m_mainAddress
+                    << " does not forward a message received"
+                       " from "
+                    << olsrMessage.GetOriginatorAddress () << " because it is duplicated");
       return;
     }
 
@@ -1593,8 +1551,8 @@ RoutingProtocol::ForwardDefault (olsr::MessageHeader olsrMessage,
   bool retransmitted = false;
   if (olsrMessage.GetTimeToLive () > 1)
     {
-      const MprSelectorTuple *mprselTuple =
-        m_state.FindMprSelectorTuple (GetMainAddress (senderAddress));
+      const MprSelectorTuple* mprselTuple
+          = m_state.FindMprSelectorTuple (GetMainAddress (senderAddress));
       if (mprselTuple != NULL)
         {
           olsrMessage.SetTimeToLive (olsrMessage.GetTimeToLive () - 1);
@@ -1624,14 +1582,13 @@ RoutingProtocol::ForwardDefault (olsr::MessageHeader olsrMessage,
       newDup.ifaceList.push_back (localIface);
       AddDuplicateTuple (newDup);
       // Schedule dup tuple deletion
-      Simulator::Schedule (OLSR_DUP_HOLD_TIME,
-                           &RoutingProtocol::DupTupleTimerExpire, this,
+      Simulator::Schedule (OLSR_DUP_HOLD_TIME, &RoutingProtocol::DupTupleTimerExpire, this,
                            newDup.address, newDup.sequenceNumber);
     }
 }
 
 void
-RoutingProtocol::QueueMessage (const olsr::MessageHeader &message, Time delay)
+RoutingProtocol::QueueMessage (const olsr::MessageHeader& message, Time delay)
 {
   m_queuedMessages.push_back (message);
   if (not m_queuedMessagesTimer.IsRunning ())
@@ -1642,8 +1599,7 @@ RoutingProtocol::QueueMessage (const olsr::MessageHeader &message, Time delay)
 }
 
 void
-RoutingProtocol::SendPacket (Ptr<Packet> packet,
-                             const MessageList &containedMessages)
+RoutingProtocol::SendPacket (Ptr<Packet> packet, const MessageList& containedMessages)
 {
   NS_LOG_DEBUG ("OLSR node " << m_mainAddress << " sending a OLSR packet");
 
@@ -1657,8 +1613,8 @@ RoutingProtocol::SendPacket (Ptr<Packet> packet,
   m_txPacketTrace (header, containedMessages);
 
   // Send it
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator i =
-         m_sendSockets.begin (); i != m_sendSockets.end (); i++)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator i = m_sendSockets.begin ();
+       i != m_sendSockets.end (); i++)
     {
       Ptr<Packet> pkt = packet->Copy ();
       Ipv4Address bcast = i->second.GetLocal ().GetSubnetDirectedBroadcast (i->second.GetMask ());
@@ -1667,7 +1623,7 @@ RoutingProtocol::SendPacket (Ptr<Packet> packet,
 }
 
 void
-RoutingProtocol::SendQueuedMessages  (void)
+RoutingProtocol::SendQueuedMessages (void)
 {
   Ptr<Packet> packet = Create<Packet> ();
   int numMessages = 0;
@@ -1677,8 +1633,7 @@ RoutingProtocol::SendQueuedMessages  (void)
   MessageList msglist;
 
   for (std::vector<olsr::MessageHeader>::const_iterator message = m_queuedMessages.begin ();
-       message != m_queuedMessages.end ();
-       message++)
+       message != m_queuedMessages.end (); message++)
     {
       Ptr<Packet> p = Create<Packet> ();
       p->AddHeader (*message);
@@ -1703,7 +1658,7 @@ RoutingProtocol::SendQueuedMessages  (void)
 }
 
 void
-RoutingProtocol::SendHello  (void)
+RoutingProtocol::SendHello (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -1715,17 +1670,16 @@ RoutingProtocol::SendHello  (void)
   msg.SetTimeToLive (1);
   msg.SetHopCount (0);
   msg.SetMessageSequenceNumber (GetMessageSequenceNumber ());
-  olsr::MessageHeader::Hello &hello = msg.GetHello ();
+  olsr::MessageHeader::Hello& hello = msg.GetHello ();
 
   hello.SetHTime (m_helloInterval);
   hello.willingness = m_willingness;
 
-  std::vector<olsr::MessageHeader::Hello::LinkMessage>
-  &linkMessages = hello.linkMessages;
+  std::vector<olsr::MessageHeader::Hello::LinkMessage>& linkMessages = hello.linkMessages;
 
-  const LinkSet &links = m_state.GetLinks ();
-  for (LinkSet::const_iterator link_tuple = links.begin ();
-       link_tuple != links.end (); link_tuple++)
+  const LinkSet& links = m_state.GetLinks ();
+  for (LinkSet::const_iterator link_tuple = links.begin (); link_tuple != links.end ();
+       link_tuple++)
     {
       if (!(GetMainAddress (link_tuple->localIfaceAddr) == m_mainAddress
             && link_tuple->time >= now))
@@ -1759,22 +1713,23 @@ RoutingProtocol::SendHello  (void)
         {
           bool ok = false;
           for (NeighborSet::const_iterator nb_tuple = m_state.GetNeighbors ().begin ();
-               nb_tuple != m_state.GetNeighbors ().end ();
-               nb_tuple++)
+               nb_tuple != m_state.GetNeighbors ().end (); nb_tuple++)
             {
               if (nb_tuple->neighborMainAddr == GetMainAddress (link_tuple->neighborIfaceAddr))
                 {
                   if (nb_tuple->status == NeighborTuple::STATUS_SYM)
                     {
-                      NS_LOG_DEBUG ("I consider neighbor " << GetMainAddress (link_tuple->neighborIfaceAddr)
-                                                           << " to be SYM_NEIGH.");
+                      NS_LOG_DEBUG ("I consider neighbor "
+                                    << GetMainAddress (link_tuple->neighborIfaceAddr)
+                                    << " to be SYM_NEIGH.");
                       nb_type = OLSR_SYM_NEIGH;
                     }
                   else if (nb_tuple->status == NeighborTuple::STATUS_NOT_SYM)
                     {
                       nb_type = OLSR_NOT_NEIGH;
-                      NS_LOG_DEBUG ("I consider neighbor " << GetMainAddress (link_tuple->neighborIfaceAddr)
-                                                           << " to be NOT_NEIGH.");
+                      NS_LOG_DEBUG ("I consider neighbor "
+                                    << GetMainAddress (link_tuple->neighborIfaceAddr)
+                                    << " to be NOT_NEIGH.");
                     }
                   else
                     {
@@ -1786,32 +1741,31 @@ RoutingProtocol::SendHello  (void)
             }
           if (!ok)
             {
-              NS_LOG_WARN ("I don't know the neighbor " << GetMainAddress (link_tuple->neighborIfaceAddr) << "!!!");
+              NS_LOG_WARN ("I don't know the neighbor "
+                           << GetMainAddress (link_tuple->neighborIfaceAddr) << "!!!");
               continue;
             }
         }
 
       olsr::MessageHeader::Hello::LinkMessage linkMessage;
       linkMessage.linkCode = (link_type & 0x03) | ((nb_type << 2) & 0x0f);
-      linkMessage.neighborInterfaceAddresses.push_back
-        (link_tuple->neighborIfaceAddr);
+      linkMessage.neighborInterfaceAddresses.push_back (link_tuple->neighborIfaceAddr);
 
-      std::vector<Ipv4Address> interfaces =
-        m_state.FindNeighborInterfaces (link_tuple->neighborIfaceAddr);
+      std::vector<Ipv4Address> interfaces
+          = m_state.FindNeighborInterfaces (link_tuple->neighborIfaceAddr);
 
-      linkMessage.neighborInterfaceAddresses.insert
-        (linkMessage.neighborInterfaceAddresses.end (),
-        interfaces.begin (), interfaces.end ());
+      linkMessage.neighborInterfaceAddresses.insert (linkMessage.neighborInterfaceAddresses.end (),
+                                                     interfaces.begin (), interfaces.end ());
 
       linkMessages.push_back (linkMessage);
     }
-  NS_LOG_DEBUG ("OLSR HELLO message size: " << int (msg.GetSerializedSize ())
-                                            << " (with " << int (linkMessages.size ()) << " link messages)");
+  NS_LOG_DEBUG ("OLSR HELLO message size: " << int (msg.GetSerializedSize ()) << " (with "
+                                            << int (linkMessages.size ()) << " link messages)");
   QueueMessage (msg, JITTER);
 }
 
 void
-RoutingProtocol::SendTc  (void)
+RoutingProtocol::SendTc (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -1823,7 +1777,7 @@ RoutingProtocol::SendTc  (void)
   msg.SetHopCount (0);
   msg.SetMessageSequenceNumber (GetMessageSequenceNumber ());
 
-  olsr::MessageHeader::Tc &tc = msg.GetTc ();
+  olsr::MessageHeader::Tc& tc = msg.GetTc ();
   tc.ansn = m_ansn;
 
   for (MprSelectorSet::const_iterator mprsel_tuple = m_state.GetMprSelectors ().begin ();
@@ -1835,10 +1789,10 @@ RoutingProtocol::SendTc  (void)
 }
 
 void
-RoutingProtocol::SendMid  (void)
+RoutingProtocol::SendMid (void)
 {
   olsr::MessageHeader msg;
-  olsr::MessageHeader::Mid &mid = msg.GetMid ();
+  olsr::MessageHeader::Mid& mid = msg.GetMid ();
 
   // A node which has only a single interface address participating in
   // the MANET (i.e., running OLSR), MUST NOT generate any MID
@@ -1860,7 +1814,8 @@ RoutingProtocol::SendMid  (void)
   for (uint32_t i = 0; i < m_ipv4->GetNInterfaces (); i++)
     {
       Ipv4Address addr = m_ipv4->GetAddress (i, 0).GetLocal ();
-      if (addr != m_mainAddress && addr != loopback && m_interfaceExclusions.find (i) == m_interfaceExclusions.end ())
+      if (addr != m_mainAddress && addr != loopback
+          && m_interfaceExclusions.find (i) == m_interfaceExclusions.end ())
         {
           mid.interfaceAddresses.push_back (addr);
         }
@@ -1880,9 +1835,8 @@ RoutingProtocol::SendMid  (void)
 }
 
 void
-RoutingProtocol::SendHna  (void)
+RoutingProtocol::SendHna (void)
 {
-
   olsr::MessageHeader msg;
 
   msg.SetVTime (OLSR_HNA_HOLD_TIME);
@@ -1890,16 +1844,16 @@ RoutingProtocol::SendHna  (void)
   msg.SetTimeToLive (255);
   msg.SetHopCount (0);
   msg.SetMessageSequenceNumber (GetMessageSequenceNumber ());
-  olsr::MessageHeader::Hna &hna = msg.GetHna ();
+  olsr::MessageHeader::Hna& hna = msg.GetHna ();
 
-  std::vector<olsr::MessageHeader::Hna::Association> &associations = hna.associations;
+  std::vector<olsr::MessageHeader::Hna::Association>& associations = hna.associations;
 
   // Add all local HNA associations to the HNA message
-  const Associations &localHnaAssociations = m_state.GetAssociations ();
+  const Associations& localHnaAssociations = m_state.GetAssociations ();
   for (Associations::const_iterator it = localHnaAssociations.begin ();
        it != localHnaAssociations.end (); it++)
     {
-      olsr::MessageHeader::Hna::Association assoc = { it->networkAddr, it->netmask};
+      olsr::MessageHeader::Hna::Association assoc = { it->networkAddr, it->netmask };
       associations.push_back (assoc);
     }
   // If there is no HNA associations to send, return without queuing the message
@@ -1917,27 +1871,28 @@ RoutingProtocol::AddHostNetworkAssociation (Ipv4Address networkAddr, Ipv4Mask ne
 {
   // Check if the (networkAddr, netmask) tuple already exist
   // in the list of local HNA associations
-  const Associations &localHnaAssociations = m_state.GetAssociations ();
+  const Associations& localHnaAssociations = m_state.GetAssociations ();
   for (Associations::const_iterator assocIterator = localHnaAssociations.begin ();
        assocIterator != localHnaAssociations.end (); assocIterator++)
     {
-      Association const &localHnaAssoc = *assocIterator;
+      Association const& localHnaAssoc = *assocIterator;
       if (localHnaAssoc.networkAddr == networkAddr && localHnaAssoc.netmask == netmask)
         {
-          NS_LOG_INFO ("HNA association for network " << networkAddr << "/" << netmask << " already exists.");
+          NS_LOG_INFO ("HNA association for network " << networkAddr << "/" << netmask
+                                                      << " already exists.");
           return;
         }
     }
   // If the tuple does not already exist, add it to the list of local HNA associations.
   NS_LOG_INFO ("Adding HNA association for network " << networkAddr << "/" << netmask << ".");
-  m_state.InsertAssociation ( (Association) { networkAddr, netmask} );
+  m_state.InsertAssociation ((Association){ networkAddr, netmask });
 }
 
 void
 RoutingProtocol::RemoveHostNetworkAssociation (Ipv4Address networkAddr, Ipv4Mask netmask)
 {
   NS_LOG_INFO ("Removing HNA association for network " << networkAddr << "/" << netmask << ".");
-  m_state.EraseAssociation ( (Association) { networkAddr, netmask} );
+  m_state.EraseAssociation ((Association){ networkAddr, netmask });
 }
 
 void
@@ -1967,7 +1922,8 @@ RoutingProtocol::SetRoutingTableAssociation (Ptr<Ipv4StaticRouting> routingTable
   // add the routes using non-olsr outgoing interfaces to the list
   // of local HNA associations
   NS_LOG_DEBUG ("Nb local associations before adding some entries from"
-                " the associated routing table: " << m_state.GetAssociations ().size ());
+                " the associated routing table: "
+                << m_state.GetAssociations ().size ());
   for (uint32_t i = 0; i < m_routingTableAssociation->GetNRoutes (); i++)
     {
       Ipv4RoutingTableEntry route = m_routingTableAssociation->GetRoute (i);
@@ -1982,11 +1938,12 @@ RoutingProtocol::SetRoutingTableAssociation (Ptr<Ipv4StaticRouting> routingTable
         }
     }
   NS_LOG_DEBUG ("Nb local associations after having added some entries from "
-                "the associated routing table: " << m_state.GetAssociations ().size ());
+                "the associated routing table: "
+                << m_state.GetAssociations ().size ());
 }
 
 bool
-RoutingProtocol::UsesNonOlsrOutgoingInterface (const Ipv4RoutingTableEntry &route)
+RoutingProtocol::UsesNonOlsrOutgoingInterface (const Ipv4RoutingTableEntry& route)
 {
   std::set<uint32_t>::const_iterator ci = m_interfaceExclusions.find (route.GetInterface ());
   // The outgoing interface is a non-OLSR interface if a match is found
@@ -1995,10 +1952,9 @@ RoutingProtocol::UsesNonOlsrOutgoingInterface (const Ipv4RoutingTableEntry &rout
 }
 
 void
-RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
-                              const olsr::MessageHeader::Hello &hello,
-                              const Ipv4Address &receiverIface,
-                              const Ipv4Address &senderIface)
+RoutingProtocol::LinkSensing (const olsr::MessageHeader& msg,
+                              const olsr::MessageHeader::Hello& hello,
+                              const Ipv4Address& receiverIface, const Ipv4Address& senderIface)
 {
   Time now = Simulator::Now ();
   bool updated = false;
@@ -2008,7 +1964,7 @@ RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
                     << ", senderIface=" << senderIface << ") BEGIN");
 
   NS_ASSERT (msg.GetVTime () > Seconds (0));
-  LinkTuple *link_tuple = m_state.FindLinkTuple (senderIface);
+  LinkTuple* link_tuple = m_state.FindLinkTuple (senderIface);
   if (link_tuple == NULL)
     {
       LinkTuple newLinkTuple;
@@ -2028,16 +1984,15 @@ RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
     }
 
   link_tuple->asymTime = now + msg.GetVTime ();
-  for (std::vector<olsr::MessageHeader::Hello::LinkMessage>::const_iterator linkMessage =
-         hello.linkMessages.begin ();
-       linkMessage != hello.linkMessages.end ();
-       linkMessage++)
+  for (std::vector<olsr::MessageHeader::Hello::LinkMessage>::const_iterator linkMessage
+       = hello.linkMessages.begin ();
+       linkMessage != hello.linkMessages.end (); linkMessage++)
     {
       int lt = linkMessage->linkCode & 0x03; // Link Type
       int nt = (linkMessage->linkCode >> 2) & 0x03; // Neighbor Type
 
 #ifdef NS3_LOG_ENABLE
-      const char *linkTypeName;
+      const char* linkTypeName;
       switch (lt)
         {
         case OLSR_UNSPEC_LINK:
@@ -2054,10 +2009,9 @@ RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
           break;
         default:
           linkTypeName = "(invalid value!)";
-
         }
 
-      const char *neighborTypeName;
+      const char* neighborTypeName;
       switch (nt)
         {
         case OLSR_NOT_NEIGH:
@@ -2074,24 +2028,21 @@ RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
         }
 
       NS_LOG_DEBUG ("Looking at HELLO link messages with Link Type "
-                    << lt << " (" << linkTypeName
-                    << ") and Neighbor Type " << nt
-                    << " (" << neighborTypeName << ")");
+                    << lt << " (" << linkTypeName << ") and Neighbor Type " << nt << " ("
+                    << neighborTypeName << ")");
 #endif // NS3_LOG_ENABLE
 
       // We must not process invalid advertised links
       if ((lt == OLSR_SYM_LINK && nt == OLSR_NOT_NEIGH)
-          || (nt != OLSR_SYM_NEIGH && nt != OLSR_MPR_NEIGH
-              && nt != OLSR_NOT_NEIGH))
+          || (nt != OLSR_SYM_NEIGH && nt != OLSR_MPR_NEIGH && nt != OLSR_NOT_NEIGH))
         {
           NS_LOG_LOGIC ("HELLO link code is invalid => IGNORING");
           continue;
         }
 
-      for (std::vector<Ipv4Address>::const_iterator neighIfaceAddr =
-             linkMessage->neighborInterfaceAddresses.begin ();
-           neighIfaceAddr != linkMessage->neighborInterfaceAddresses.end ();
-           neighIfaceAddr++)
+      for (std::vector<Ipv4Address>::const_iterator neighIfaceAddr
+           = linkMessage->neighborInterfaceAddresses.begin ();
+           neighIfaceAddr != linkMessage->neighborInterfaceAddresses.end (); neighIfaceAddr++)
         {
           NS_LOG_DEBUG ("   -> Neighbor: " << *neighIfaceAddr);
           if (*neighIfaceAddr == receiverIface)
@@ -2105,7 +2056,8 @@ RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
               else if (lt == OLSR_SYM_LINK || lt == OLSR_ASYM_LINK)
                 {
                   NS_LOG_DEBUG (*link_tuple << ": link is SYM or ASYM => should become SYM now"
-                                " (symTime being increased to " << now + msg.GetVTime ());
+                                               " (symTime being increased to "
+                                            << now + msg.GetVTime ());
                   link_tuple->symTime = now + msg.GetVTime ();
                   link_tuple->time = link_tuple->symTime + OLSR_NEIGHB_HOLD_TIME;
                   updated = true;
@@ -2119,7 +2071,8 @@ RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
           else
             {
               NS_LOG_DEBUG ("     \\-> *neighIfaceAddr (" << *neighIfaceAddr
-                                                          << " != receiverIface (" << receiverIface << ") => IGNORING!");
+                                                          << " != receiverIface (" << receiverIface
+                                                          << ") => IGNORING!");
             }
         }
       NS_LOG_DEBUG ("Link tuple updated: " << int (updated));
@@ -2139,15 +2092,14 @@ RoutingProtocol::LinkSensing (const olsr::MessageHeader &msg,
                                            &RoutingProtocol::LinkTupleTimerExpire, this,
                                            link_tuple->neighborIfaceAddr));
     }
-  NS_LOG_DEBUG ("@" << now.As (Time::S) << ": Olsr node " << m_mainAddress
-                    << ": LinkSensing END");
+  NS_LOG_DEBUG ("@" << now.As (Time::S) << ": Olsr node " << m_mainAddress << ": LinkSensing END");
 }
 
 void
-RoutingProtocol::PopulateNeighborSet (const olsr::MessageHeader &msg,
-                                      const olsr::MessageHeader::Hello &hello)
+RoutingProtocol::PopulateNeighborSet (const olsr::MessageHeader& msg,
+                                      const olsr::MessageHeader::Hello& hello)
 {
-  NeighborTuple *nb_tuple = m_state.FindNeighborTuple (msg.GetOriginatorAddress ());
+  NeighborTuple* nb_tuple = m_state.FindNeighborTuple (msg.GetOriginatorAddress ());
   if (nb_tuple != NULL)
     {
       nb_tuple->willingness = hello.willingness;
@@ -2155,8 +2107,8 @@ RoutingProtocol::PopulateNeighborSet (const olsr::MessageHeader &msg,
 }
 
 void
-RoutingProtocol::PopulateTwoHopNeighborSet (const olsr::MessageHeader &msg,
-                                            const olsr::MessageHeader::Hello &hello)
+RoutingProtocol::PopulateTwoHopNeighborSet (const olsr::MessageHeader& msg,
+                                            const olsr::MessageHeader::Hello& hello)
 {
   Time now = Simulator::Now ();
 
@@ -2168,11 +2120,13 @@ RoutingProtocol::PopulateTwoHopNeighborSet (const olsr::MessageHeader &msg,
       NS_LOG_LOGIC ("Looking at link tuple: " << *link_tuple);
       if (GetMainAddress (link_tuple->neighborIfaceAddr) != msg.GetOriginatorAddress ())
         {
-          NS_LOG_LOGIC ("Link tuple ignored: "
-                        "GetMainAddress (link_tuple->neighborIfaceAddr) != msg.GetOriginatorAddress ()");
-          NS_LOG_LOGIC ("(GetMainAddress(" << link_tuple->neighborIfaceAddr << "): "
-                                           << GetMainAddress (link_tuple->neighborIfaceAddr)
-                                           << "; msg.GetOriginatorAddress (): " << msg.GetOriginatorAddress ());
+          NS_LOG_LOGIC (
+              "Link tuple ignored: "
+              "GetMainAddress (link_tuple->neighborIfaceAddr) != msg.GetOriginatorAddress ()");
+          NS_LOG_LOGIC ("(GetMainAddress("
+                        << link_tuple->neighborIfaceAddr
+                        << "): " << GetMainAddress (link_tuple->neighborIfaceAddr)
+                        << "; msg.GetOriginatorAddress (): " << msg.GetOriginatorAddress ());
           continue;
         }
 
@@ -2188,23 +2142,21 @@ RoutingProtocol::PopulateTwoHopNeighborSet (const olsr::MessageHeader &msg,
         {
           int neighborType = (linkMessage->linkCode >> 2) & 0x3;
 #ifdef NS3_LOG_ENABLE
-          const char *neighborTypeNames[3] = { "NOT_NEIGH", "SYM_NEIGH", "MPR_NEIGH" };
-          const char *neighborTypeName = ((neighborType < 3) ?
-                                          neighborTypeNames[neighborType]
-                                          : "(invalid value)");
+          const char* neighborTypeNames[3] = { "NOT_NEIGH", "SYM_NEIGH", "MPR_NEIGH" };
+          const char* neighborTypeName
+              = ((neighborType < 3) ? neighborTypeNames[neighborType] : "(invalid value)");
           NS_LOG_DEBUG ("Looking at Link Message from HELLO message: neighborType="
                         << neighborType << " (" << neighborTypeName << ")");
 #endif // NS3_LOG_ENABLE
 
-          for (std::vector<Ipv4Address>::const_iterator nb2hop_addr_iter =
-                 linkMessage->neighborInterfaceAddresses.begin ();
+          for (std::vector<Ipv4Address>::const_iterator nb2hop_addr_iter
+               = linkMessage->neighborInterfaceAddresses.begin ();
                nb2hop_addr_iter != linkMessage->neighborInterfaceAddresses.end ();
                nb2hop_addr_iter++)
             {
               Ipv4Address nb2hop_addr = GetMainAddress (*nb2hop_addr_iter);
               NS_LOG_DEBUG ("Looking at 2-hop neighbor address from HELLO message: "
-                            << *nb2hop_addr_iter
-                            << " (main address is " << nb2hop_addr << ")");
+                            << *nb2hop_addr_iter << " (main address is " << nb2hop_addr << ")");
               if (neighborType == OLSR_SYM_NEIGH || neighborType == OLSR_MPR_NEIGH)
                 {
                   // If the main address of the 2-hop neighbor address == main address
@@ -2217,8 +2169,8 @@ RoutingProtocol::PopulateTwoHopNeighborSet (const olsr::MessageHeader &msg,
                     }
 
                   // Otherwise, a 2-hop tuple is created
-                  TwoHopNeighborTuple *nb2hop_tuple =
-                    m_state.FindTwoHopNeighborTuple (msg.GetOriginatorAddress (), nb2hop_addr);
+                  TwoHopNeighborTuple* nb2hop_tuple
+                      = m_state.FindTwoHopNeighborTuple (msg.GetOriginatorAddress (), nb2hop_addr);
                   NS_LOG_LOGIC ("Adding the 2-hop neighbor"
                                 << (nb2hop_tuple ? " (refreshing existing entry)" : ""));
                   if (nb2hop_tuple == NULL)
@@ -2230,8 +2182,8 @@ RoutingProtocol::PopulateTwoHopNeighborSet (const olsr::MessageHeader &msg,
                       AddTwoHopNeighborTuple (new_nb2hop_tuple);
                       // Schedules nb2hop tuple deletion
                       m_events.Track (Simulator::Schedule (DELAY (new_nb2hop_tuple.expirationTime),
-                                                           &RoutingProtocol::Nb2hopTupleTimerExpire, this,
-                                                           new_nb2hop_tuple.neighborMainAddr,
+                                                           &RoutingProtocol::Nb2hopTupleTimerExpire,
+                                                           this, new_nb2hop_tuple.neighborMainAddr,
                                                            new_nb2hop_tuple.twoHopNeighborAddr));
                     }
                   else
@@ -2246,13 +2198,15 @@ RoutingProtocol::PopulateTwoHopNeighborSet (const olsr::MessageHeader &msg,
                   // tuples where: N_neighbor_main_addr == Originator
                   // Address AND N_2hop_addr == main address of the
                   // 2-hop neighbor are deleted.
-                  NS_LOG_LOGIC ("2-hop neighbor is NOT_NEIGH => deleting matching 2-hop neighbor state");
+                  NS_LOG_LOGIC (
+                      "2-hop neighbor is NOT_NEIGH => deleting matching 2-hop neighbor state");
                   m_state.EraseTwoHopNeighborTuples (msg.GetOriginatorAddress (), nb2hop_addr);
                 }
               else
                 {
                   NS_LOG_LOGIC ("*** WARNING *** Ignoring link message (inside HELLO) with bad"
-                                " neighbor type value: " << neighborType);
+                                " neighbor type value: "
+                                << neighborType);
                 }
             }
         }
@@ -2262,8 +2216,8 @@ RoutingProtocol::PopulateTwoHopNeighborSet (const olsr::MessageHeader &msg,
 }
 
 void
-RoutingProtocol::PopulateMprSelectorSet (const olsr::MessageHeader &msg,
-                                         const olsr::MessageHeader::Hello &hello)
+RoutingProtocol::PopulateMprSelectorSet (const olsr::MessageHeader& msg,
+                                         const olsr::MessageHeader::Hello& hello)
 {
   NS_LOG_FUNCTION (this);
 
@@ -2271,26 +2225,24 @@ RoutingProtocol::PopulateMprSelectorSet (const olsr::MessageHeader &msg,
 
   typedef std::vector<olsr::MessageHeader::Hello::LinkMessage> LinkMessageVec;
   for (LinkMessageVec::const_iterator linkMessage = hello.linkMessages.begin ();
-       linkMessage != hello.linkMessages.end ();
-       linkMessage++)
+       linkMessage != hello.linkMessages.end (); linkMessage++)
     {
       int nt = linkMessage->linkCode >> 2;
       if (nt == OLSR_MPR_NEIGH)
         {
           NS_LOG_DEBUG ("Processing a link message with neighbor type MPR_NEIGH");
 
-          for (std::vector<Ipv4Address>::const_iterator nb_iface_addr =
-                 linkMessage->neighborInterfaceAddresses.begin ();
-               nb_iface_addr != linkMessage->neighborInterfaceAddresses.end ();
-               nb_iface_addr++)
+          for (std::vector<Ipv4Address>::const_iterator nb_iface_addr
+               = linkMessage->neighborInterfaceAddresses.begin ();
+               nb_iface_addr != linkMessage->neighborInterfaceAddresses.end (); nb_iface_addr++)
             {
               if (GetMainAddress (*nb_iface_addr) == m_mainAddress)
                 {
                   NS_LOG_DEBUG ("Adding entry to mpr selector set for neighbor " << *nb_iface_addr);
 
                   // We must create a new entry into the mpr selector set
-                  MprSelectorTuple *existing_mprsel_tuple =
-                    m_state.FindMprSelectorTuple (msg.GetOriginatorAddress ());
+                  MprSelectorTuple* existing_mprsel_tuple
+                      = m_state.FindMprSelectorTuple (msg.GetOriginatorAddress ());
                   if (existing_mprsel_tuple == NULL)
                     {
                       MprSelectorTuple mprsel_tuple;
@@ -2300,10 +2252,9 @@ RoutingProtocol::PopulateMprSelectorSet (const olsr::MessageHeader &msg,
                       AddMprSelectorTuple (mprsel_tuple);
 
                       // Schedules mpr selector tuple deletion
-                      m_events.Track (Simulator::Schedule
-                                        (DELAY (mprsel_tuple.expirationTime),
-                                        &RoutingProtocol::MprSelTupleTimerExpire, this,
-                                        mprsel_tuple.mainAddr));
+                      m_events.Track (Simulator::Schedule (DELAY (mprsel_tuple.expirationTime),
+                                                           &RoutingProtocol::MprSelTupleTimerExpire,
+                                                           this, mprsel_tuple.mainAddr));
                     }
                   else
                     {
@@ -2313,9 +2264,9 @@ RoutingProtocol::PopulateMprSelectorSet (const olsr::MessageHeader &msg,
             }
         }
     }
-  NS_LOG_DEBUG ("Computed MPR selector set for node " << m_mainAddress << ": " << m_state.PrintMprSelectorSet ());
+  NS_LOG_DEBUG ("Computed MPR selector set for node " << m_mainAddress << ": "
+                                                      << m_state.PrintMprSelectorSet ());
 }
-
 
 #if 0
 ///
@@ -2354,15 +2305,11 @@ OLSR::mac_failed (Ptr<Packet> p)
 }
 #endif
 
-
-
-
 void
-RoutingProtocol::NeighborLoss (const LinkTuple &tuple)
+RoutingProtocol::NeighborLoss (const LinkTuple& tuple)
 {
-  NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
-                << ": OLSR Node " << m_mainAddress
-                << " LinkTuple " << tuple.neighborIfaceAddr << " -> neighbor loss.");
+  NS_LOG_DEBUG (Simulator::Now ().As (Time::S) << ": OLSR Node " << m_mainAddress << " LinkTuple "
+                                               << tuple.neighborIfaceAddr << " -> neighbor loss.");
   LinkTupleUpdated (tuple, OLSR_WILL_DEFAULT);
   m_state.EraseTwoHopNeighborTuples (GetMainAddress (tuple.neighborIfaceAddr));
   m_state.EraseMprSelectorTuples (GetMainAddress (tuple.neighborIfaceAddr));
@@ -2372,7 +2319,7 @@ RoutingProtocol::NeighborLoss (const LinkTuple &tuple)
 }
 
 void
-RoutingProtocol::AddDuplicateTuple (const DuplicateTuple &tuple)
+RoutingProtocol::AddDuplicateTuple (const DuplicateTuple& tuple)
 {
   /*debug("%f: Node %d adds dup tuple: addr = %d seq_num = %d\n",
           Simulator::Now (),
@@ -2383,7 +2330,7 @@ RoutingProtocol::AddDuplicateTuple (const DuplicateTuple &tuple)
 }
 
 void
-RoutingProtocol::RemoveDuplicateTuple (const DuplicateTuple &tuple)
+RoutingProtocol::RemoveDuplicateTuple (const DuplicateTuple& tuple)
 {
   /*debug("%f: Node %d removes dup tuple: addr = %d seq_num = %d\n",
     Simulator::Now (),
@@ -2394,7 +2341,7 @@ RoutingProtocol::RemoveDuplicateTuple (const DuplicateTuple &tuple)
 }
 
 void
-RoutingProtocol::LinkTupleAdded (const LinkTuple &tuple, uint8_t willingness)
+RoutingProtocol::LinkTupleAdded (const LinkTuple& tuple, uint8_t willingness)
 {
   // Creates associated neighbor tuple
   NeighborTuple nb_tuple;
@@ -2414,27 +2361,24 @@ RoutingProtocol::LinkTupleAdded (const LinkTuple &tuple, uint8_t willingness)
 }
 
 void
-RoutingProtocol::RemoveLinkTuple (const LinkTuple &tuple)
+RoutingProtocol::RemoveLinkTuple (const LinkTuple& tuple)
 {
   NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
-                << ": OLSR Node " << m_mainAddress
-                << " LinkTuple " << tuple << " REMOVED.");
+                << ": OLSR Node " << m_mainAddress << " LinkTuple " << tuple << " REMOVED.");
 
   m_state.EraseNeighborTuple (GetMainAddress (tuple.neighborIfaceAddr));
   m_state.EraseLinkTuple (tuple);
 }
 
 void
-RoutingProtocol::LinkTupleUpdated (const LinkTuple &tuple, uint8_t willingness)
+RoutingProtocol::LinkTupleUpdated (const LinkTuple& tuple, uint8_t willingness)
 {
   // Each time a link tuple changes, the associated neighbor tuple must be recomputed
 
   NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
-                << ": OLSR Node " << m_mainAddress
-                << " LinkTuple " << tuple << " UPDATED.");
+                << ": OLSR Node " << m_mainAddress << " LinkTuple " << tuple << " UPDATED.");
 
-  NeighborTuple *nb_tuple =
-    m_state.FindNeighborTuple (GetMainAddress (tuple.neighborIfaceAddr));
+  NeighborTuple* nb_tuple = m_state.FindNeighborTuple (GetMainAddress (tuple.neighborIfaceAddr));
 
   if (nb_tuple == NULL)
     {
@@ -2448,11 +2392,10 @@ RoutingProtocol::LinkTupleUpdated (const LinkTuple &tuple, uint8_t willingness)
 
       bool hasSymmetricLink = false;
 
-      const LinkSet &linkSet = m_state.GetLinks ();
-      for (LinkSet::const_iterator it = linkSet.begin ();
-           it != linkSet.end (); it++)
+      const LinkSet& linkSet = m_state.GetLinks ();
+      for (LinkSet::const_iterator it = linkSet.begin (); it != linkSet.end (); it++)
         {
-          const LinkTuple &link_tuple = *it;
+          const LinkTuple& link_tuple = *it;
           if (GetMainAddress (link_tuple.neighborIfaceAddr) == nb_tuple->neighborMainAddr
               && link_tuple.symTime >= Simulator::Now ())
             {
@@ -2481,168 +2424,170 @@ RoutingProtocol::LinkTupleUpdated (const LinkTuple &tuple, uint8_t willingness)
 }
 
 void
-RoutingProtocol::AddNeighborTuple (const NeighborTuple &tuple)
+RoutingProtocol::AddNeighborTuple (const NeighborTuple& tuple)
 {
-//   debug("%f: Node %d adds neighbor tuple: nb_addr = %d status = %s\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->neighborMainAddr),
-//         ((tuple->status() == OLSR_STATUS_SYM) ? "sym" : "not_sym"));
+  //   debug("%f: Node %d adds neighbor tuple: nb_addr = %d status = %s\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->neighborMainAddr),
+  //         ((tuple->status() == OLSR_STATUS_SYM) ? "sym" : "not_sym"));
 
   m_state.InsertNeighborTuple (tuple);
   IncrementAnsn ();
 }
 
 void
-RoutingProtocol::RemoveNeighborTuple (const NeighborTuple &tuple)
+RoutingProtocol::RemoveNeighborTuple (const NeighborTuple& tuple)
 {
-//   debug("%f: Node %d removes neighbor tuple: nb_addr = %d status = %s\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->neighborMainAddr),
-//         ((tuple->status() == OLSR_STATUS_SYM) ? "sym" : "not_sym"));
+  //   debug("%f: Node %d removes neighbor tuple: nb_addr = %d status = %s\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->neighborMainAddr),
+  //         ((tuple->status() == OLSR_STATUS_SYM) ? "sym" : "not_sym"));
 
   m_state.EraseNeighborTuple (tuple);
   IncrementAnsn ();
 }
 
 void
-RoutingProtocol::AddTwoHopNeighborTuple (const TwoHopNeighborTuple &tuple)
+RoutingProtocol::AddTwoHopNeighborTuple (const TwoHopNeighborTuple& tuple)
 {
-//   debug("%f: Node %d adds 2-hop neighbor tuple: nb_addr = %d nb2hop_addr = %d\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->neighborMainAddr),
-//         OLSR::node_id(tuple->twoHopNeighborAddr));
+  //   debug("%f: Node %d adds 2-hop neighbor tuple: nb_addr = %d nb2hop_addr = %d\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->neighborMainAddr),
+  //         OLSR::node_id(tuple->twoHopNeighborAddr));
 
   m_state.InsertTwoHopNeighborTuple (tuple);
 }
 
 void
-RoutingProtocol::RemoveTwoHopNeighborTuple (const TwoHopNeighborTuple &tuple)
+RoutingProtocol::RemoveTwoHopNeighborTuple (const TwoHopNeighborTuple& tuple)
 {
-//   debug("%f: Node %d removes 2-hop neighbor tuple: nb_addr = %d nb2hop_addr = %d\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->neighborMainAddr),
-//         OLSR::node_id(tuple->twoHopNeighborAddr));
+  //   debug("%f: Node %d removes 2-hop neighbor tuple: nb_addr = %d nb2hop_addr = %d\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->neighborMainAddr),
+  //         OLSR::node_id(tuple->twoHopNeighborAddr));
 
   m_state.EraseTwoHopNeighborTuple (tuple);
 }
 
 void
-RoutingProtocol::IncrementAnsn  (void)
+RoutingProtocol::IncrementAnsn (void)
 {
   m_ansn = (m_ansn + 1) % (OLSR_MAX_SEQ_NUM + 1);
 }
 
 void
-RoutingProtocol::AddMprSelectorTuple (const MprSelectorTuple  &tuple)
+RoutingProtocol::AddMprSelectorTuple (const MprSelectorTuple& tuple)
 {
-//   debug("%f: Node %d adds MPR selector tuple: nb_addr = %d\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->main_addr()));
+  //   debug("%f: Node %d adds MPR selector tuple: nb_addr = %d\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->main_addr()));
 
   m_state.InsertMprSelectorTuple (tuple);
   IncrementAnsn ();
 }
 
 void
-RoutingProtocol::RemoveMprSelectorTuple (const MprSelectorTuple &tuple)
+RoutingProtocol::RemoveMprSelectorTuple (const MprSelectorTuple& tuple)
 {
-//   debug("%f: Node %d removes MPR selector tuple: nb_addr = %d\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->main_addr()));
+  //   debug("%f: Node %d removes MPR selector tuple: nb_addr = %d\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->main_addr()));
 
   m_state.EraseMprSelectorTuple (tuple);
   IncrementAnsn ();
 }
 
 void
-RoutingProtocol::AddTopologyTuple (const TopologyTuple &tuple)
+RoutingProtocol::AddTopologyTuple (const TopologyTuple& tuple)
 {
-//   debug("%f: Node %d adds topology tuple: dest_addr = %d last_addr = %d seq = %d\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->dest_addr()),
-//         OLSR::node_id(tuple->last_addr()),
-//         tuple->seq());
+  //   debug("%f: Node %d adds topology tuple: dest_addr = %d last_addr = %d seq = %d\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->dest_addr()),
+  //         OLSR::node_id(tuple->last_addr()),
+  //         tuple->seq());
 
   m_state.InsertTopologyTuple (tuple);
 }
 
 void
-RoutingProtocol::RemoveTopologyTuple (const TopologyTuple &tuple)
+RoutingProtocol::RemoveTopologyTuple (const TopologyTuple& tuple)
 {
-//   debug("%f: Node %d removes topology tuple: dest_addr = %d last_addr = %d seq = %d\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->dest_addr()),
-//         OLSR::node_id(tuple->last_addr()),
-//         tuple->seq());
+  //   debug("%f: Node %d removes topology tuple: dest_addr = %d last_addr = %d seq = %d\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->dest_addr()),
+  //         OLSR::node_id(tuple->last_addr()),
+  //         tuple->seq());
 
   m_state.EraseTopologyTuple (tuple);
 }
 
 void
-RoutingProtocol::AddIfaceAssocTuple (const IfaceAssocTuple &tuple)
+RoutingProtocol::AddIfaceAssocTuple (const IfaceAssocTuple& tuple)
 {
-//   debug("%f: Node %d adds iface association tuple: main_addr = %d iface_addr = %d\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->main_addr()),
-//         OLSR::node_id(tuple->iface_addr()));
+  //   debug("%f: Node %d adds iface association tuple: main_addr = %d iface_addr = %d\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->main_addr()),
+  //         OLSR::node_id(tuple->iface_addr()));
 
   m_state.InsertIfaceAssocTuple (tuple);
 }
 
 void
-RoutingProtocol::RemoveIfaceAssocTuple (const IfaceAssocTuple &tuple)
+RoutingProtocol::RemoveIfaceAssocTuple (const IfaceAssocTuple& tuple)
 {
-//   debug("%f: Node %d removes iface association tuple: main_addr = %d iface_addr = %d\n",
-//         Simulator::Now (),
-//         OLSR::node_id(ra_addr()),
-//         OLSR::node_id(tuple->main_addr()),
-//         OLSR::node_id(tuple->iface_addr()));
+  //   debug("%f: Node %d removes iface association tuple: main_addr = %d iface_addr = %d\n",
+  //         Simulator::Now (),
+  //         OLSR::node_id(ra_addr()),
+  //         OLSR::node_id(tuple->main_addr()),
+  //         OLSR::node_id(tuple->iface_addr()));
 
   m_state.EraseIfaceAssocTuple (tuple);
 }
 
 void
-RoutingProtocol::AddAssociationTuple (const AssociationTuple &tuple)
+RoutingProtocol::AddAssociationTuple (const AssociationTuple& tuple)
 {
   m_state.InsertAssociationTuple (tuple);
 }
 
 void
-RoutingProtocol::RemoveAssociationTuple (const AssociationTuple &tuple)
+RoutingProtocol::RemoveAssociationTuple (const AssociationTuple& tuple)
 {
   m_state.EraseAssociationTuple (tuple);
 }
 
-uint16_t RoutingProtocol::GetPacketSequenceNumber ()
+uint16_t
+RoutingProtocol::GetPacketSequenceNumber ()
 {
   m_packetSequenceNumber = (m_packetSequenceNumber + 1) % (OLSR_MAX_SEQ_NUM + 1);
   return m_packetSequenceNumber;
 }
 
-uint16_t RoutingProtocol::GetMessageSequenceNumber ()
+uint16_t
+RoutingProtocol::GetMessageSequenceNumber ()
 {
   m_messageSequenceNumber = (m_messageSequenceNumber + 1) % (OLSR_MAX_SEQ_NUM + 1);
   return m_messageSequenceNumber;
 }
 
 void
-RoutingProtocol::HelloTimerExpire  (void)
+RoutingProtocol::HelloTimerExpire (void)
 {
   SendHello ();
   m_helloTimer.Schedule (m_helloInterval);
 }
 
 void
-RoutingProtocol::TcTimerExpire  (void)
+RoutingProtocol::TcTimerExpire (void)
 {
   if (m_state.GetMprSelectors ().size () > 0)
     {
@@ -2656,14 +2601,14 @@ RoutingProtocol::TcTimerExpire  (void)
 }
 
 void
-RoutingProtocol::MidTimerExpire  (void)
+RoutingProtocol::MidTimerExpire (void)
 {
   SendMid ();
   m_midTimer.Schedule (m_midInterval);
 }
 
 void
-RoutingProtocol::HnaTimerExpire  (void)
+RoutingProtocol::HnaTimerExpire (void)
 {
   if (m_state.GetAssociations ().size () > 0)
     {
@@ -2679,8 +2624,7 @@ RoutingProtocol::HnaTimerExpire  (void)
 void
 RoutingProtocol::DupTupleTimerExpire (Ipv4Address address, uint16_t sequenceNumber)
 {
-  DuplicateTuple *tuple =
-    m_state.FindDuplicateTuple (address, sequenceNumber);
+  DuplicateTuple* tuple = m_state.FindDuplicateTuple (address, sequenceNumber);
   if (tuple == NULL)
     {
       return;
@@ -2692,8 +2636,8 @@ RoutingProtocol::DupTupleTimerExpire (Ipv4Address address, uint16_t sequenceNumb
   else
     {
       m_events.Track (Simulator::Schedule (DELAY (tuple->expirationTime),
-                                           &RoutingProtocol::DupTupleTimerExpire, this,
-                                           address, sequenceNumber));
+                                           &RoutingProtocol::DupTupleTimerExpire, this, address,
+                                           sequenceNumber));
     }
 }
 
@@ -2703,7 +2647,7 @@ RoutingProtocol::LinkTupleTimerExpire (Ipv4Address neighborIfaceAddr)
   Time now = Simulator::Now ();
 
   // the tuple parameter may be a stale copy; get a newer version from m_state
-  LinkTuple *tuple = m_state.FindLinkTuple (neighborIfaceAddr);
+  LinkTuple* tuple = m_state.FindLinkTuple (neighborIfaceAddr);
   if (tuple == NULL)
     {
       return;
@@ -2723,9 +2667,8 @@ RoutingProtocol::LinkTupleTimerExpire (Ipv4Address neighborIfaceAddr)
           NeighborLoss (*tuple);
         }
 
-      m_events.Track (Simulator::Schedule (DELAY (tuple->time),
-                                           &RoutingProtocol::LinkTupleTimerExpire, this,
-                                           neighborIfaceAddr));
+      m_events.Track (Simulator::Schedule (
+          DELAY (tuple->time), &RoutingProtocol::LinkTupleTimerExpire, this, neighborIfaceAddr));
     }
   else
     {
@@ -2736,9 +2679,10 @@ RoutingProtocol::LinkTupleTimerExpire (Ipv4Address neighborIfaceAddr)
 }
 
 void
-RoutingProtocol::Nb2hopTupleTimerExpire (Ipv4Address neighborMainAddr, Ipv4Address twoHopNeighborAddr)
+RoutingProtocol::Nb2hopTupleTimerExpire (Ipv4Address neighborMainAddr,
+                                         Ipv4Address twoHopNeighborAddr)
 {
-  TwoHopNeighborTuple *tuple;
+  TwoHopNeighborTuple* tuple;
   tuple = m_state.FindTwoHopNeighborTuple (neighborMainAddr, twoHopNeighborAddr);
   if (tuple == NULL)
     {
@@ -2751,15 +2695,15 @@ RoutingProtocol::Nb2hopTupleTimerExpire (Ipv4Address neighborMainAddr, Ipv4Addre
   else
     {
       m_events.Track (Simulator::Schedule (DELAY (tuple->expirationTime),
-                                           &RoutingProtocol::Nb2hopTupleTimerExpire,
-                                           this, neighborMainAddr, twoHopNeighborAddr));
+                                           &RoutingProtocol::Nb2hopTupleTimerExpire, this,
+                                           neighborMainAddr, twoHopNeighborAddr));
     }
 }
 
 void
 RoutingProtocol::MprSelTupleTimerExpire (Ipv4Address mainAddr)
 {
-  MprSelectorTuple *tuple = m_state.FindMprSelectorTuple (mainAddr);
+  MprSelectorTuple* tuple = m_state.FindMprSelectorTuple (mainAddr);
   if (tuple == NULL)
     {
       return;
@@ -2770,16 +2714,15 @@ RoutingProtocol::MprSelTupleTimerExpire (Ipv4Address mainAddr)
     }
   else
     {
-      m_events.Track (Simulator::Schedule (DELAY (tuple->expirationTime),
-                                           &RoutingProtocol::MprSelTupleTimerExpire,
-                                           this, mainAddr));
+      m_events.Track (Simulator::Schedule (
+          DELAY (tuple->expirationTime), &RoutingProtocol::MprSelTupleTimerExpire, this, mainAddr));
     }
 }
 
 void
 RoutingProtocol::TopologyTupleTimerExpire (Ipv4Address destAddr, Ipv4Address lastAddr)
 {
-  TopologyTuple *tuple = m_state.FindTopologyTuple (destAddr, lastAddr);
+  TopologyTuple* tuple = m_state.FindTopologyTuple (destAddr, lastAddr);
   if (tuple == NULL)
     {
       return;
@@ -2791,15 +2734,15 @@ RoutingProtocol::TopologyTupleTimerExpire (Ipv4Address destAddr, Ipv4Address las
   else
     {
       m_events.Track (Simulator::Schedule (DELAY (tuple->expirationTime),
-                                           &RoutingProtocol::TopologyTupleTimerExpire,
-                                           this, tuple->destAddr, tuple->lastAddr));
+                                           &RoutingProtocol::TopologyTupleTimerExpire, this,
+                                           tuple->destAddr, tuple->lastAddr));
     }
 }
 
 void
 RoutingProtocol::IfaceAssocTupleTimerExpire (Ipv4Address ifaceAddr)
 {
-  IfaceAssocTuple *tuple = m_state.FindIfaceAssocTuple (ifaceAddr);
+  IfaceAssocTuple* tuple = m_state.FindIfaceAssocTuple (ifaceAddr);
   if (tuple == NULL)
     {
       return;
@@ -2810,16 +2753,16 @@ RoutingProtocol::IfaceAssocTupleTimerExpire (Ipv4Address ifaceAddr)
     }
   else
     {
-      m_events.Track (Simulator::Schedule (DELAY (tuple->time),
-                                           &RoutingProtocol::IfaceAssocTupleTimerExpire,
-                                           this, ifaceAddr));
+      m_events.Track (Simulator::Schedule (
+          DELAY (tuple->time), &RoutingProtocol::IfaceAssocTupleTimerExpire, this, ifaceAddr));
     }
 }
 
 void
-RoutingProtocol::AssociationTupleTimerExpire (Ipv4Address gatewayAddr, Ipv4Address networkAddr, Ipv4Mask netmask)
+RoutingProtocol::AssociationTupleTimerExpire (Ipv4Address gatewayAddr, Ipv4Address networkAddr,
+                                              Ipv4Mask netmask)
 {
-  AssociationTuple *tuple = m_state.FindAssociationTuple (gatewayAddr, networkAddr, netmask);
+  AssociationTuple* tuple = m_state.FindAssociationTuple (gatewayAddr, networkAddr, netmask);
   if (tuple == NULL)
     {
       return;
@@ -2831,31 +2774,29 @@ RoutingProtocol::AssociationTupleTimerExpire (Ipv4Address gatewayAddr, Ipv4Addre
   else
     {
       m_events.Track (Simulator::Schedule (DELAY (tuple->expirationTime),
-                                           &RoutingProtocol::AssociationTupleTimerExpire,
-                                           this, gatewayAddr, networkAddr, netmask));
+                                           &RoutingProtocol::AssociationTupleTimerExpire, this,
+                                           gatewayAddr, networkAddr, netmask));
     }
 }
 
 void
-RoutingProtocol::Clear  (void)
+RoutingProtocol::Clear (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_table.clear ();
 }
 
 void
-RoutingProtocol::RemoveEntry (Ipv4Address const &dest)
+RoutingProtocol::RemoveEntry (Ipv4Address const& dest)
 {
   m_table.erase (dest);
 }
 
 bool
-RoutingProtocol::Lookup (Ipv4Address const &dest,
-                         RoutingTableEntry &outEntry) const
+RoutingProtocol::Lookup (Ipv4Address const& dest, RoutingTableEntry& outEntry) const
 {
   // Get the iterator at "dest" position
-  std::map<Ipv4Address, RoutingTableEntry>::const_iterator it =
-    m_table.find (dest);
+  std::map<Ipv4Address, RoutingTableEntry>::const_iterator it = m_table.find (dest);
   // If there is no route to "dest", return NULL
   if (it == m_table.end ())
     {
@@ -2866,8 +2807,7 @@ RoutingProtocol::Lookup (Ipv4Address const &dest,
 }
 
 bool
-RoutingProtocol::FindSendEntry (RoutingTableEntry const &entry,
-                                RoutingTableEntry &outEntry) const
+RoutingProtocol::FindSendEntry (RoutingTableEntry const& entry, RoutingTableEntry& outEntry) const
 {
   outEntry = entry;
   while (outEntry.destAddr != outEntry.nextAddr)
@@ -2881,9 +2821,11 @@ RoutingProtocol::FindSendEntry (RoutingTableEntry const &entry,
 }
 
 Ptr<Ipv4Route>
-RoutingProtocol::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
+RoutingProtocol::RouteOutput (Ptr<Packet> p, const Ipv4Header& header, Ptr<NetDevice> oif,
+                              Socket::SocketErrno& sockerr)
 {
-  NS_LOG_FUNCTION (this << " " << m_ipv4->GetObject<Node> ()->GetId () << " " << header.GetDestination () << " " << oif);
+  NS_LOG_FUNCTION (this << " " << m_ipv4->GetObject<Node> ()->GetId () << " "
+                        << header.GetDestination () << " " << oif);
   Ptr<Ipv4Route> rtentry;
   RoutingTableEntry entry1, entry2;
   bool found = false;
@@ -2931,11 +2873,13 @@ RoutingProtocol::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDe
       rtentry->SetGateway (entry2.nextAddr);
       rtentry->SetOutputDevice (m_ipv4->GetNetDevice (interfaceIdx));
       sockerr = Socket::ERROR_NOTERROR;
-      NS_LOG_DEBUG ("Olsr node " << m_mainAddress
-                                 << ": RouteOutput for dest=" << header.GetDestination ()
-                                 << " --> nextHop=" << entry2.nextAddr
+      NS_LOG_DEBUG ("Olsr node " << m_mainAddress << ": RouteOutput for dest="
+                                 << header.GetDestination () << " --> nextHop=" << entry2.nextAddr
                                  << " interface=" << entry2.interface);
-      NS_LOG_DEBUG ("Found route to " << rtentry->GetDestination () << " via nh " << rtentry->GetGateway () << " with source addr " << rtentry->GetSource () << " and output dev " << rtentry->GetOutputDevice ());
+      NS_LOG_DEBUG ("Found route to " << rtentry->GetDestination () << " via nh "
+                                      << rtentry->GetGateway () << " with source addr "
+                                      << rtentry->GetSource () << " and output dev "
+                                      << rtentry->GetOutputDevice ());
       found = true;
     }
   else
@@ -2945,26 +2889,30 @@ RoutingProtocol::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDe
       if (rtentry)
         {
           found = true;
-          NS_LOG_DEBUG ("Found route to " << rtentry->GetDestination () << " via nh " << rtentry->GetGateway () << " with source addr " << rtentry->GetSource () << " and output dev " << rtentry->GetOutputDevice ());
+          NS_LOG_DEBUG ("Found route to " << rtentry->GetDestination () << " via nh "
+                                          << rtentry->GetGateway () << " with source addr "
+                                          << rtentry->GetSource () << " and output dev "
+                                          << rtentry->GetOutputDevice ());
         }
     }
 
   if (!found)
     {
-      NS_LOG_DEBUG ("Olsr node " << m_mainAddress
-                                 << ": RouteOutput for dest=" << header.GetDestination ()
-                                 << " No route to host");
+      NS_LOG_DEBUG ("Olsr node " << m_mainAddress << ": RouteOutput for dest="
+                                 << header.GetDestination () << " No route to host");
       sockerr = Socket::ERROR_NOROUTETOHOST;
     }
   return rtentry;
 }
 
-bool RoutingProtocol::RouteInput  (Ptr<const Packet> p,
-                                   const Ipv4Header &header, Ptr<const NetDevice> idev,
-                                   UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                                   LocalDeliverCallback lcb, ErrorCallback ecb)
+bool
+RoutingProtocol::RouteInput (Ptr<const Packet> p, const Ipv4Header& header,
+                             Ptr<const NetDevice> idev, UnicastForwardCallback ucb,
+                             MulticastForwardCallback mcb, LocalDeliverCallback lcb,
+                             ErrorCallback ecb)
 {
-  NS_LOG_FUNCTION (this << " " << m_ipv4->GetObject<Node> ()->GetId () << " " << header.GetDestination ());
+  NS_LOG_FUNCTION (this << " " << m_ipv4->GetObject<Node> ()->GetId () << " "
+                        << header.GetDestination ());
 
   Ipv4Address dst = header.GetDestination ();
   Ipv4Address origin = header.GetSource ();
@@ -3032,9 +2980,8 @@ bool RoutingProtocol::RouteInput  (Ptr<const Packet> p,
       rtentry->SetGateway (entry2.nextAddr);
       rtentry->SetOutputDevice (m_ipv4->GetNetDevice (interfaceIdx));
 
-      NS_LOG_DEBUG ("Olsr node " << m_mainAddress
-                                 << ": RouteInput for dest=" << header.GetDestination ()
-                                 << " --> nextHop=" << entry2.nextAddr
+      NS_LOG_DEBUG ("Olsr node " << m_mainAddress << ": RouteInput for dest="
+                                 << header.GetDestination () << " --> nextHop=" << entry2.nextAddr
                                  << " interface=" << entry2.interface);
 
       ucb (rtentry, p, header);
@@ -3049,7 +2996,6 @@ bool RoutingProtocol::RouteInput  (Ptr<const Packet> p,
         }
       else
         {
-
 #ifdef NS3_LOG_ENABLE
           NS_LOG_DEBUG ("Olsr node " << m_mainAddress
                                      << ": RouteInput for dest=" << header.GetDestination ()
@@ -3086,11 +3032,8 @@ RoutingProtocol::NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress a
 {
 }
 
-
 void
-RoutingProtocol::AddEntry (Ipv4Address const &dest,
-                           Ipv4Address const &next,
-                           uint32_t interface,
+RoutingProtocol::AddEntry (Ipv4Address const& dest, Ipv4Address const& next, uint32_t interface,
                            uint32_t distance)
 {
   NS_LOG_FUNCTION (this << dest << next << interface << distance << m_mainAddress);
@@ -3098,7 +3041,7 @@ RoutingProtocol::AddEntry (Ipv4Address const &dest,
   NS_ASSERT (distance > 0);
 
   // Creates a new rt entry with specified values
-  RoutingTableEntry &entry = m_table[dest];
+  RoutingTableEntry& entry = m_table[dest];
 
   entry.destAddr = dest;
   entry.nextAddr = next;
@@ -3107,10 +3050,8 @@ RoutingProtocol::AddEntry (Ipv4Address const &dest,
 }
 
 void
-RoutingProtocol::AddEntry (Ipv4Address const &dest,
-                           Ipv4Address const &next,
-                           Ipv4Address const &interfaceAddress,
-                           uint32_t distance)
+RoutingProtocol::AddEntry (Ipv4Address const& dest, Ipv4Address const& next,
+                           Ipv4Address const& interfaceAddress, uint32_t distance)
 {
   NS_LOG_FUNCTION (this << dest << next << interfaceAddress << distance << m_mainAddress);
 
@@ -3122,7 +3063,7 @@ RoutingProtocol::AddEntry (Ipv4Address const &dest,
     {
       for (uint32_t j = 0; j < m_ipv4->GetNAddresses (i); j++)
         {
-          if (m_ipv4->GetAddress (i,j).GetLocal () == interfaceAddress)
+          if (m_ipv4->GetAddress (i, j).GetLocal () == interfaceAddress)
             {
               AddEntry (dest, next, i, distance);
               return;
@@ -3133,9 +3074,8 @@ RoutingProtocol::AddEntry (Ipv4Address const &dest,
   AddEntry (dest, next, 0, distance);
 }
 
-
 std::vector<RoutingTableEntry>
-RoutingProtocol::GetRoutingTableEntries  (void) const
+RoutingProtocol::GetRoutingTableEntries (void) const
 {
   std::vector<RoutingTableEntry> retval;
   for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator iter = m_table.begin ();
@@ -3147,36 +3087,36 @@ RoutingProtocol::GetRoutingTableEntries  (void) const
 }
 
 MprSet
-RoutingProtocol::GetMprSet  (void) const
+RoutingProtocol::GetMprSet (void) const
 {
   return m_state.GetMprSet ();
 }
 
-const MprSelectorSet &
-RoutingProtocol::GetMprSelectors  (void) const
+const MprSelectorSet&
+RoutingProtocol::GetMprSelectors (void) const
 {
   return m_state.GetMprSelectors ();
 }
 
-const NeighborSet &
-RoutingProtocol::GetNeighbors  (void) const
+const NeighborSet&
+RoutingProtocol::GetNeighbors (void) const
 {
   return m_state.GetNeighbors ();
 }
 
-const TwoHopNeighborSet &
-RoutingProtocol::GetTwoHopNeighbors  (void) const
+const TwoHopNeighborSet&
+RoutingProtocol::GetTwoHopNeighbors (void) const
 {
   return m_state.GetTwoHopNeighbors ();
 }
 
-const TopologySet &
-RoutingProtocol::GetTopologySet  (void) const
+const TopologySet&
+RoutingProtocol::GetTopologySet (void) const
 {
   return m_state.GetTopologySet ();
 }
 
-const OlsrState &
+const OlsrState&
 RoutingProtocol::GetOlsrState (void) const
 {
   return m_state;
@@ -3191,7 +3131,7 @@ RoutingProtocol::AssignStreams (int64_t stream)
 }
 
 bool
-RoutingProtocol::IsMyOwnAddress (const Ipv4Address & a) const
+RoutingProtocol::IsMyOwnAddress (const Ipv4Address& a) const
 {
   std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j;
   for (j = m_sendSockets.begin (); j != m_sendSockets.end (); ++j)
@@ -3227,21 +3167,21 @@ RoutingProtocol::Dump (void)
         }
     }
   NS_LOG_DEBUG (" Routing table");
-  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator iter = m_table.begin (); iter != m_table.end (); iter++)
+  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator iter = m_table.begin ();
+       iter != m_table.end (); iter++)
     {
-      NS_LOG_DEBUG ("  dest=" << iter->first << " --> next=" << iter->second.nextAddr << " via interface " << iter->second.interface);
+      NS_LOG_DEBUG ("  dest=" << iter->first << " --> next=" << iter->second.nextAddr
+                              << " via interface " << iter->second.interface);
     }
   NS_LOG_DEBUG ("");
-#endif  //NS3_LOG_ENABLE
+#endif // NS3_LOG_ENABLE
 }
 
 Ptr<const Ipv4StaticRouting>
-RoutingProtocol::GetRoutingTableAssociation  (void) const
+RoutingProtocol::GetRoutingTableAssociation (void) const
 {
   return m_hnaRoutingTable;
 }
 
 } // namespace olsr
 } // namespace ns3
-
-

@@ -16,34 +16,33 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <unistd.h>
-#include <string>
-#include <iostream>
-#include <iomanip>
-#include <sstream>
-#include <stdlib.h>
-#include <errno.h>
+#include "creator-utils.h"
 
-#include <sys/socket.h>
-#include <sys/un.h>
-#include <sys/ioctl.h>
+#include <arpa/inet.h>
+#include <errno.h>
+#include <iomanip>
+#include <iostream>
 #include <net/ethernet.h>
 #include <net/if.h>
 #include <netinet/in.h>
 #include <netpacket/packet.h>
-#include <arpa/inet.h>
-
-#include "creator-utils.h"
+#include <sstream>
+#include <stdlib.h>
+#include <string>
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
 
 #define EMU_MAGIC 65867
 
 using namespace ns3;
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   int c;
-  char *path = NULL;
+  char* path = NULL;
 
   opterr = 0;
 
@@ -92,4 +91,3 @@ main (int argc, char *argv[])
 
   return 0;
 }
-

@@ -18,6 +18,7 @@
  */
 
 #include "box-line-intersection-test.h"
+
 #include <ns3/simulator.h>
 
 using namespace ns3;
@@ -30,9 +31,8 @@ using namespace ns3;
  * of predefined dimensions.
  */
 
-
 BoxLineIntersectionTestSuite::BoxLineIntersectionTestSuite ()
-  : TestSuite ("box-line-intersection", UNIT)
+    : TestSuite ("box-line-intersection", UNIT)
 {
   // Box in the positive x-plane to check the intersection with.
   Box box = Box (890.0, 990.0, 840.0, 870.0, 0.0, 6.0);
@@ -69,17 +69,17 @@ BoxLineIntersectionTestSuite::BoxLineIntersectionTestSuite ()
 
 static BoxLineIntersectionTestSuite boxLineIntersectionTestSuite; //!< boxLineIntersectionTestSuite
 
-
 /**
  * TestCase
  */
 
-BoxLineIntersectionTestCase::BoxLineIntersectionTestCase (uint16_t indexPos1, uint16_t indexPos2, Box box, bool intersect)
-  : TestCase (BuildNameString (indexPos1, indexPos2, box, intersect)),
-  m_indexPos1 (indexPos1),
-  m_indexPos2 (indexPos2),
-  m_box (box),
-  m_intersect (intersect)
+BoxLineIntersectionTestCase::BoxLineIntersectionTestCase (uint16_t indexPos1, uint16_t indexPos2,
+                                                          Box box, bool intersect)
+    : TestCase (BuildNameString (indexPos1, indexPos2, box, intersect))
+    , m_indexPos1 (indexPos1)
+    , m_indexPos2 (indexPos2)
+    , m_box (box)
+    , m_intersect (intersect)
 {
 }
 
@@ -88,14 +88,14 @@ BoxLineIntersectionTestCase::~BoxLineIntersectionTestCase ()
 }
 
 std::string
-BoxLineIntersectionTestCase::BuildNameString (uint16_t indexPos1, uint16_t indexPos2, Box box, bool intersect)
+BoxLineIntersectionTestCase::BuildNameString (uint16_t indexPos1, uint16_t indexPos2, Box box,
+                                              bool intersect)
 {
   std::ostringstream oss;
   oss << "Box line intersection test : checking"
       << " pos1 index " << indexPos1 << " and pos2 index " << indexPos2
-      << " intersection with the box (" << box.xMin << ", " << box.xMax
-      << ", " << box.yMin << ", " << box.yMax
-      << ", " << box.zMin << ", " << box.zMax
+      << " intersection with the box (" << box.xMin << ", " << box.xMax << ", " << box.yMin << ", "
+      << box.yMax << ", " << box.zMin << ", " << box.zMax
       << "). The expected intersection flag = " << intersect << "  ";
   return oss.str ();
 }
@@ -103,13 +103,13 @@ BoxLineIntersectionTestCase::BuildNameString (uint16_t indexPos1, uint16_t index
 void
 BoxLineIntersectionTestCase::DoRun (void)
 {
-
   Vector pos1 = CreatePosition (m_indexPos1, (m_box.zMax - m_box.zMin));
   Vector pos2 = CreatePosition (m_indexPos2, (m_box.zMax - m_box.zMin));
 
   bool intersect = m_box.IsIntersect (pos1, pos2);
 
-  NS_TEST_ASSERT_MSG_EQ (intersect, m_intersect, "Unexpected result of box and line segment intersection!");
+  NS_TEST_ASSERT_MSG_EQ (intersect, m_intersect,
+                         "Unexpected result of box and line segment intersection!");
   Simulator::Destroy ();
 }
 
@@ -124,7 +124,7 @@ BoxLineIntersectionTestCase::CreatePosition (uint16_t index, double boxHeight)
       pos = Vector (934.0, 852.0, 1.5);
       break;
     case 2:
-      pos = Vector (931.0,861.0, 1.5);
+      pos = Vector (931.0, 861.0, 1.5);
       break;
     case 3:
       pos = Vector (484.0, 298.0, 1.5);

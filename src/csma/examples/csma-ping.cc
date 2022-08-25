@@ -23,36 +23,37 @@
 //  node n0,n1,n3 pings to node n2
 //  node n0 generates protocol 2 (IGMP) to node n3
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/csma-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("CsmaPingExample");
 
-static void SinkRx (Ptr<const Packet> p, const Address &ad)
+static void
+SinkRx (Ptr<const Packet> p, const Address& ad)
 {
-  //std::cout << *p << std::endl;
+  // std::cout << *p << std::endl;
 }
 
-static void PingRtt (std::string context, Time rtt)
+static void
+PingRtt (std::string context, Time rtt)
 {
-  //std::cout << context << " " << rtt << std::endl;
+  // std::cout << context << " " << rtt << std::endl;
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
 
@@ -87,7 +88,6 @@ main (int argc, char *argv[])
   onoff.SetConstantRate (DataRate (15000));
   onoff.SetAttribute ("PacketSize", UintegerValue (1200));
 
-
   ApplicationContainer apps = onoff.Install (c.Get (0));
   apps.Start (Seconds (1.0));
   apps.Stop (Seconds (10.0));
@@ -116,11 +116,9 @@ main (int argc, char *argv[])
   Config::ConnectWithoutContext ("/NodeList/3/ApplicationList/0/$ns3::PacketSink/Rx",
                                  MakeCallback (&SinkRx));
   // finally, print the ping rtts.
-  Config::Connect ("/NodeList/*/ApplicationList/*/$ns3::V4Ping/Rtt",
-                   MakeCallback (&PingRtt));
+  Config::Connect ("/NodeList/*/ApplicationList/*/$ns3::V4Ping/Rtt", MakeCallback (&PingRtt));
 
   Packet::EnablePrinting ();
-
 
   NS_LOG_INFO ("Run Simulation.");
   Simulator::Run ();

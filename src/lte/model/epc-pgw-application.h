@@ -22,14 +22,14 @@
 #ifndef EPC_PGW_APPLICATION_H
 #define EPC_PGW_APPLICATION_H
 
-#include "ns3/virtual-net-device.h"
-#include "ns3/socket.h"
 #include "ns3/application.h"
-#include "ns3/epc-tft-classifier.h"
 #include "ns3/epc-gtpc-header.h"
+#include "ns3/epc-tft-classifier.h"
+#include "ns3/socket.h"
+#include "ns3/virtual-net-device.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lte
  *
@@ -51,7 +51,6 @@ namespace ns3 {
 class EpcPgwApplication : public Application
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -87,7 +86,8 @@ public:
    * \param protocolNumber
    * \return true always
    */
-  bool RecvFromTunDevice (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  bool RecvFromTunDevice (Ptr<Packet> packet, const Address& source, const Address& dest,
+                          uint16_t protocolNumber);
 
   /**
    * Method to be assigned to the receiver callback of the S5-U socket.
@@ -122,7 +122,6 @@ public:
    * \param teid the Tunnel Enpoint IDentifier
    */
   void SendToS5uSocket (Ptr<Packet> packet, Ipv4Address sgwS5uAddress, uint32_t teid);
-
 
   /**
    * Let the PGW be aware of a new SGW
@@ -159,11 +158,9 @@ public:
    *
    * \param [in] packet The data packet sent from the internet.
    */
-  typedef void (* RxTracedCallback)
-    (Ptr<Packet> packet);
+  typedef void (*RxTracedCallback) (Ptr<Packet> packet);
 
 private:
-
   /**
    * Process Create Session Request message
    * \param packet GTPv2-C Create Session Request message
@@ -187,7 +184,6 @@ private:
    * \param packet GTPv2-C Delete Bearer Response message
    */
   void DoRecvDeleteBearerResponse (Ptr<Packet> packet);
-
 
   /**
    * store info for each UE connected to this PGW
@@ -300,17 +296,17 @@ private:
   /**
    * UeInfo stored by UE IPv4 address
    */
-  std::map<Ipv4Address, Ptr<UeInfo> > m_ueInfoByAddrMap;
+  std::map<Ipv4Address, Ptr<UeInfo>> m_ueInfoByAddrMap;
 
   /**
    * UeInfo stored by UE IPv6 address
    */
-  std::map<Ipv6Address, Ptr<UeInfo> > m_ueInfoByAddrMap6;
+  std::map<Ipv6Address, Ptr<UeInfo>> m_ueInfoByAddrMap6;
 
   /**
    * UeInfo stored by IMSI
    */
-  std::map<uint64_t, Ptr<UeInfo> > m_ueInfoByImsiMap;
+  std::map<uint64_t, Ptr<UeInfo>> m_ueInfoByImsiMap;
 
   /**
    * UDP port to be used for GTP-U
@@ -330,12 +326,12 @@ private:
   /**
    * \brief Callback to trace received data packets at Tun NetDevice from internet.
    */
-  TracedCallback<Ptr<Packet> > m_rxTunPktTrace;
+  TracedCallback<Ptr<Packet>> m_rxTunPktTrace;
 
   /**
    * \brief Callback to trace received data packets from S5 socket.
    */
-  TracedCallback<Ptr<Packet> > m_rxS5PktTrace;
+  TracedCallback<Ptr<Packet>> m_rxS5PktTrace;
 };
 
 } // namespace ns3

@@ -16,15 +16,17 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#include "candidate-queue.h"
+
+#include "global-route-manager-impl.h"
+#include "ns3/assert.h"
+#include "ns3/log.h"
+
 #include <algorithm>
 #include <iostream>
-#include "ns3/log.h"
-#include "ns3/assert.h"
-#include "candidate-queue.h"
-#include "global-route-manager-impl.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("CandidateQueue");
 
 /**
@@ -39,9 +41,15 @@ operator<< (std::ostream& os, const SPFVertex::VertexType& t)
 {
   switch (t)
     {
-    case SPFVertex::VertexRouter:  os << "router"; break;
-    case SPFVertex::VertexNetwork: os << "network"; break;
-    default:                       os << "unknown"; break;
+    case SPFVertex::VertexRouter:
+      os << "router";
+      break;
+    case SPFVertex::VertexNetwork:
+      os << "network";
+      break;
+    default:
+      os << "unknown";
+      break;
     };
   return os;
 }
@@ -56,22 +64,20 @@ operator<< (std::ostream& os, const CandidateQueue& q)
   os << "*** CandidateQueue Begin (<id, distance, LSA-type>) ***" << std::endl;
   for (CIter_t iter = list.begin (); iter != list.end (); iter++)
     {
-      os << "<"
-      << (*iter)->GetVertexId () << ", "
-      << (*iter)->GetDistanceFromRoot () << ", "
-      << (*iter)->GetVertexType () << ">" << std::endl;
+      os << "<" << (*iter)->GetVertexId () << ", " << (*iter)->GetDistanceFromRoot () << ", "
+         << (*iter)->GetVertexType () << ">" << std::endl;
     }
   os << "*** CandidateQueue End ***";
   return os;
 }
 
-CandidateQueue::CandidateQueue()
-  : m_candidates ()
+CandidateQueue::CandidateQueue ()
+    : m_candidates ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-CandidateQueue::~CandidateQueue()
+CandidateQueue::~CandidateQueue ()
 {
   NS_LOG_FUNCTION (this);
   Clear ();
@@ -83,25 +89,23 @@ CandidateQueue::Clear (void)
   NS_LOG_FUNCTION (this);
   while (!m_candidates.empty ())
     {
-      SPFVertex *p = Pop ();
+      SPFVertex* p = Pop ();
       delete p;
       p = 0;
     }
 }
 
 void
-CandidateQueue::Push (SPFVertex *vNew)
+CandidateQueue::Push (SPFVertex* vNew)
 {
   NS_LOG_FUNCTION (this << vNew);
 
-  CandidateList_t::iterator i = std::upper_bound (
-      m_candidates.begin (), m_candidates.end (), vNew,
-      &CandidateQueue::CompareSPFVertex
-      );
+  CandidateList_t::iterator i = std::upper_bound (m_candidates.begin (), m_candidates.end (), vNew,
+                                                  &CandidateQueue::CompareSPFVertex);
   m_candidates.insert (i, vNew);
 }
 
-SPFVertex *
+SPFVertex*
 CandidateQueue::Pop (void)
 {
   NS_LOG_FUNCTION (this);
@@ -110,12 +114,12 @@ CandidateQueue::Pop (void)
       return 0;
     }
 
-  SPFVertex *v = m_candidates.front ();
+  SPFVertex* v = m_candidates.front ();
   m_candidates.pop_front ();
   return v;
 }
 
-SPFVertex *
+SPFVertex*
 CandidateQueue::Top (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -141,7 +145,7 @@ CandidateQueue::Size (void) const
   return m_candidates.size ();
 }
 
-SPFVertex *
+SPFVertex*
 CandidateQueue::Find (const Ipv4Address addr) const
 {
   NS_LOG_FUNCTION (this);
@@ -149,7 +153,7 @@ CandidateQueue::Find (const Ipv4Address addr) const
 
   for (; i != m_candidates.end (); i++)
     {
-      SPFVertex *v = *i;
+      SPFVertex* v = *i;
       if (v->GetVertexId () == addr)
         {
           return v;

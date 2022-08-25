@@ -19,11 +19,11 @@
 #ifndef TCPHYBLA_H
 #define TCPHYBLA_H
 
-#include "tcp-congestion-ops.h"
 #include "ns3/traced-value.h"
+#include "tcp-congestion-ops.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class TcpSocketState;
 
 /**
@@ -76,16 +76,16 @@ protected:
   virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked) override;
 
 private:
-  TracedValue<double> m_rho;         //!< Rho parameter
-  Time                m_rRtt;        //!< Reference RTT
-  double              m_cWndCnt;     //!< cWnd integer-to-float counter
+  TracedValue<double> m_rho; //!< Rho parameter
+  Time m_rRtt; //!< Reference RTT
+  double m_cWndCnt; //!< cWnd integer-to-float counter
 
 private:
   /**
    * \brief Recalculate algorithm parameters
    * \param tcb the socket state.
    */
-  void RecalcParam (const Ptr<TcpSocketState> &tcb);
+  void RecalcParam (const Ptr<TcpSocketState>& tcb);
 };
 
 } // namespace ns3

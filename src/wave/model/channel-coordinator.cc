@@ -16,11 +16,12 @@
  * Author: Junling Bu <linlinjavaer@gmail.com>
  */
 #include "channel-coordinator.h"
+
 #include "ns3/log.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ChannelCoordinator");
 
 /****************************************************************
@@ -38,28 +39,25 @@ NS_OBJECT_ENSURE_REGISTERED (ChannelCoordinator);
 TypeId
 ChannelCoordinator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ChannelCoordinator")
-    .SetParent<Object> ()
-    .SetGroupName ("Wave")
-    .AddConstructor<ChannelCoordinator> ()
-    .AddAttribute ("CchInterval", "CCH Interval, default value is 50ms.",
-                   TimeValue (GetDefaultCchInterval ()),
-                   MakeTimeAccessor (&ChannelCoordinator::m_cchi),
-                   MakeTimeChecker ())
-    .AddAttribute ("SchInterval", "SCH Interval, default value is 50ms.",
-                   TimeValue (GetDefaultSchInterval ()),
-                   MakeTimeAccessor (&ChannelCoordinator::m_schi),
-                   MakeTimeChecker ())
-    .AddAttribute ("GuardInterval", "Guard Interval, default value is 4ms.",
-                   TimeValue (GetDefaultGuardInterval ()),
-                   MakeTimeAccessor (&ChannelCoordinator::m_gi),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ChannelCoordinator")
+            .SetParent<Object> ()
+            .SetGroupName ("Wave")
+            .AddConstructor<ChannelCoordinator> ()
+            .AddAttribute ("CchInterval", "CCH Interval, default value is 50ms.",
+                           TimeValue (GetDefaultCchInterval ()),
+                           MakeTimeAccessor (&ChannelCoordinator::m_cchi), MakeTimeChecker ())
+            .AddAttribute ("SchInterval", "SCH Interval, default value is 50ms.",
+                           TimeValue (GetDefaultSchInterval ()),
+                           MakeTimeAccessor (&ChannelCoordinator::m_schi), MakeTimeChecker ())
+            .AddAttribute ("GuardInterval", "Guard Interval, default value is 4ms.",
+                           TimeValue (GetDefaultGuardInterval ()),
+                           MakeTimeAccessor (&ChannelCoordinator::m_gi), MakeTimeChecker ());
   return tid;
 }
 
 ChannelCoordinator::ChannelCoordinator ()
-  : m_guardCount (0)
+    : m_guardCount (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -106,7 +104,7 @@ Time
 ChannelCoordinator::GetDefaultSyncInterval (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  return GetDefaultCchInterval  () + GetDefaultSchInterval  ();
+  return GetDefaultCchInterval () + GetDefaultSchInterval ();
 }
 
 Time
@@ -115,7 +113,7 @@ ChannelCoordinator::GetDefaultGuardInterval (void)
   NS_LOG_FUNCTION_NOARGS ();
   // refer to Annex H of IEEE 1609.4-2010
   const static uint8_t SyncTolerance = 2;
-  const static uint8_t MaxChSwitchTime  = 2;
+  const static uint8_t MaxChSwitchTime = 2;
   const static uint8_t DEFAULT_GUARD_INTERVAL = SyncTolerance + MaxChSwitchTime;
   return MilliSeconds (DEFAULT_GUARD_INTERVAL);
 }
@@ -159,7 +157,7 @@ void
 ChannelCoordinator::SetGuardInterval (Time guard)
 {
   NS_LOG_FUNCTION (this);
-  m_gi =  guard;
+  m_gi = guard;
 }
 
 Time
@@ -337,7 +335,8 @@ ChannelCoordinator::StartChannelCoordination (void)
     }
   if (!IsValidConfig ())
     {
-      NS_FATAL_ERROR ("the channel intervals configured for channel coordination events are invalid");
+      NS_FATAL_ERROR (
+          "the channel intervals configured for channel coordination events are invalid");
     }
   m_guardCount = 0;
   NotifyGuardSlot ();

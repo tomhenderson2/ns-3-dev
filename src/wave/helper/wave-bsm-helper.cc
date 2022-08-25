@@ -20,16 +20,17 @@
  */
 
 #include "ns3/wave-bsm-helper.h"
+
 #include "ns3/log.h"
 
 NS_LOG_COMPONENT_DEFINE ("WaveBsmHelper");
 
-namespace ns3 {
-
+namespace ns3
+{
 std::vector<int> WaveBsmHelper::nodesMoving;
 
 WaveBsmHelper::WaveBsmHelper ()
-  : m_waveBsmStats ()
+    : m_waveBsmStats ()
 {
   m_txSafetyRangesSq.resize (10, 0);
   m_txSafetyRangesSq[0] = 50.0 * 50.0;
@@ -47,7 +48,7 @@ WaveBsmHelper::WaveBsmHelper ()
 }
 
 void
-WaveBsmHelper::SetAttribute (std::string name, const AttributeValue &value)
+WaveBsmHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -83,14 +84,14 @@ WaveBsmHelper::InstallPriv (Ptr<Node> node) const
 }
 
 void
-WaveBsmHelper::Install (Ipv4InterfaceContainer & i,
-                        Time totalTime,          // seconds
+WaveBsmHelper::Install (Ipv4InterfaceContainer& i,
+                        Time totalTime, // seconds
                         uint32_t wavePacketSize, // bytes
-                        Time waveInterval,       // seconds
-                        double gpsAccuracyNs,    // clock drift range in number of ns
-                        std::vector <double> ranges,           // m
-                        int chAccessMode,        // channel access mode
-                        Time txMaxDelay)         // max delay prior to transmit
+                        Time waveInterval, // seconds
+                        double gpsAccuracyNs, // clock drift range in number of ns
+                        std::vector<double> ranges, // m
+                        int chAccessMode, // channel access mode
+                        Time txMaxDelay) // max delay prior to transmit
 {
   int size = ranges.size ();
   m_txSafetyRangesSq.clear ();
@@ -114,16 +115,8 @@ WaveBsmHelper::Install (Ipv4InterfaceContainer & i,
   for (aci = bsmApps.Begin (); aci != bsmApps.End (); ++aci)
     {
       Ptr<BsmApplication> bsmApp = DynamicCast<BsmApplication> (*aci);
-      bsmApp->Setup (i,
-                     nodeId,
-                     totalTime,
-                     wavePacketSize,
-                     waveInterval,
-                     gpsAccuracyNs,
-                     m_txSafetyRangesSq,
-                     GetWaveBsmStats (),
-                     &nodesMoving,
-                     chAccessMode,
+      bsmApp->Setup (i, nodeId, totalTime, wavePacketSize, waveInterval, gpsAccuracyNs,
+                     m_txSafetyRangesSq, GetWaveBsmStats (), &nodesMoving, chAccessMode,
                      txMaxDelay);
       nodeId++;
     }

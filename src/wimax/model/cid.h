@@ -20,15 +20,14 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-
 #ifndef CID_H
 #define CID_H
 
-#include <stdint.h>
 #include <ostream>
+#include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wimax
  * \class Cid
@@ -95,14 +94,14 @@ private:
   /// allow CidFactory class friend access
   friend class CidFactory;
   /// equality operator
-  friend bool operator == (const Cid &lhs, const Cid &rhs);
+  friend bool operator== (const Cid& lhs, const Cid& rhs);
   uint16_t m_identifier; ///< identiifier
 };
 
-bool operator == (const Cid &lhs, const Cid &rhs);
-bool operator != (const Cid &lhs, const Cid &rhs);
+bool operator== (const Cid& lhs, const Cid& rhs);
+bool operator!= (const Cid& lhs, const Cid& rhs);
 
-std::ostream & operator << (std::ostream &os, const Cid &cid);
+std::ostream& operator<< (std::ostream& os, const Cid& cid);
 
 } // namespace ns3
 

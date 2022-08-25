@@ -20,18 +20,18 @@
 #ifndef SIMPLE_NET_DEVICE_H
 #define SIMPLE_NET_DEVICE_H
 
+#include "mac48-address.h"
+#include "ns3/data-rate.h"
+#include "ns3/event-id.h"
+#include "ns3/net-device.h"
+#include "ns3/queue-fwd.h"
+#include "ns3/traced-callback.h"
+
 #include <stdint.h>
 #include <string>
 
-#include "ns3/traced-callback.h"
-#include "ns3/net-device.h"
-#include "ns3/data-rate.h"
-#include "ns3/event-id.h"
-#include "ns3/queue-fwd.h"
-#include "mac48-address.h"
-
-namespace ns3 {
-
+namespace ns3
+{
 class SimpleChannel;
 class Node;
 class ErrorModel;
@@ -86,14 +86,14 @@ public:
    *
    * \param queue Ptr to the new queue.
    */
-  void SetQueue (Ptr<Queue<Packet> > queue);
+  void SetQueue (Ptr<Queue<Packet>> queue);
 
   /**
    * Get a copy of the attached Queue.
    *
    * \returns Ptr to the queue.
    */
-  Ptr<Queue<Packet> > GetQueue (void) const;
+  Ptr<Queue<Packet>> GetQueue (void) const;
 
   /**
    * Attach a receive ErrorModel to the SimpleNetDevice.
@@ -123,7 +123,8 @@ public:
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -142,7 +143,7 @@ private:
   NetDevice::ReceiveCallback m_rxCallback; //!< Receive callback
   NetDevice::PromiscReceiveCallback m_promiscCallback; //!< Promiscuous receive callback
   Ptr<Node> m_node; //!< Node this netDevice is associated to
-  uint16_t m_mtu;   //!< MTU
+  uint16_t m_mtu; //!< MTU
   uint32_t m_ifIndex; //!< Interface index
   Mac48Address m_address; //!< MAC address
   Ptr<ErrorModel> m_receiveErrorModel; //!< Receive error model.
@@ -155,7 +156,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_phyRxDropTrace;
 
   /**
    * The StartTransmission method is used internally to start the process
@@ -180,7 +181,7 @@ private:
    */
   bool m_pointToPointMode;
 
-  Ptr<Queue<Packet> > m_queue; //!< The Queue for outgoing packets.
+  Ptr<Queue<Packet>> m_queue; //!< The Queue for outgoing packets.
   DataRate m_bps; //!< The device nominal Data rate. Zero means infinite
   EventId FinishTransmissionEvent; //!< the Tx Complete event
 

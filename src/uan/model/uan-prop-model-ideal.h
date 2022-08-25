@@ -21,12 +21,12 @@
 #ifndef UAN_PROP_MODEL_IDEAL_H
 #define UAN_PROP_MODEL_IDEAL_H
 
-#include "uan-prop-model.h"
 #include "ns3/mobility-model.h"
 #include "ns3/nstime.h"
+#include "uan-prop-model.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup uan
  *
@@ -51,7 +51,7 @@ public:
   virtual UanPdp GetPdp (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode);
   virtual Time GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode);
 
-};  // class UanPropModelIdeal
+}; // class UanPropModelIdeal
 
 } // namespace ns3
 

@@ -22,16 +22,15 @@
 #ifndef LTE_CONTROL_MESSAGES_H
 #define LTE_CONTROL_MESSAGES_H
 
-#include <ns3/ptr.h>
-#include <ns3/simple-ref-count.h>
+#include <list>
 #include <ns3/ff-mac-common.h>
 #include <ns3/lte-rrc-sap.h>
-#include <list>
+#include <ns3/ptr.h>
+#include <ns3/simple-ref-count.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class LteNetDevice;
-
 
 /**
  * \ingroup lte
@@ -53,8 +52,10 @@ public:
    */
   enum MessageType
   {
-    DL_DCI, UL_DCI, // Downlink/Uplink Data Control Indicator
-    DL_CQI, UL_CQI, // Downlink/Uplink Channel Quality Indicator
+    DL_DCI,
+    UL_DCI, // Downlink/Uplink Data Control Indicator
+    DL_CQI,
+    UL_CQI, // Downlink/Uplink Channel Quality Indicator
     BSR, // Buffer Status Report
     DL_HARQ, // UL HARQ feedback
     RACH_PREAMBLE, // Random Access Preamble
@@ -81,7 +82,6 @@ private:
   MessageType m_type; ///< message type
 };
 
-
 // -----------------------------------------------------------------------
 
 /**
@@ -96,21 +96,20 @@ public:
   virtual ~DlDciLteControlMessage (void);
 
   /**
-  * \brief add a DCI into the message
-  * \param dci the dci
-  */
+   * \brief add a DCI into the message
+   * \param dci the dci
+   */
   void SetDci (DlDciListElement_s dci);
 
   /**
-  * \brief Get dic information
-  * \return dci messages
-  */
+   * \brief Get dic information
+   * \return dci messages
+   */
   DlDciListElement_s GetDci (void);
 
 private:
   DlDciListElement_s m_dci; ///< DCI
 };
-
 
 // ---------------------------------------------------------------------------
 
@@ -126,21 +125,20 @@ public:
   virtual ~UlDciLteControlMessage (void);
 
   /**
-  * \brief add a DCI into the message
-  * \param dci the dci
-  */
+   * \brief add a DCI into the message
+   * \param dci the dci
+   */
   void SetDci (UlDciListElement_s dci);
 
   /**
-  * \brief Get dic information
-  * \return dci messages
-  */
+   * \brief Get dic information
+   * \return dci messages
+   */
   UlDciListElement_s GetDci (void);
 
 private:
   UlDciListElement_s m_dci; ///< DCI
 };
-
 
 // ---------------------------------------------------------------------------
 
@@ -156,21 +154,20 @@ public:
   virtual ~DlCqiLteControlMessage (void);
 
   /**
-  * \brief add a DL-CQI feedback record into the message.
-  * \param dlcqi the DL cqi feedback
-  */
+   * \brief add a DL-CQI feedback record into the message.
+   * \param dlcqi the DL cqi feedback
+   */
   void SetDlCqi (CqiListElement_s dlcqi);
 
   /**
-  * \brief Get DL cqi information
-  * \return dlcqi messages
-  */
+   * \brief Get DL cqi information
+   * \return dlcqi messages
+   */
   CqiListElement_s GetDlCqi (void);
 
 private:
   CqiListElement_s m_dlCqi; ///< DL CQI
 };
-
 
 // ---------------------------------------------------------------------------
 
@@ -186,22 +183,20 @@ public:
   virtual ~BsrLteControlMessage (void);
 
   /**
-  * \brief add a BSR feedback record into the message.
-  * \param bsr the BSR feedback
-  */
+   * \brief add a BSR feedback record into the message.
+   * \param bsr the BSR feedback
+   */
   void SetBsr (MacCeListElement_s bsr);
 
   /**
-  * \brief Get BSR information
-  * \return BSR message
-  */
+   * \brief Get BSR information
+   * \return BSR message
+   */
   MacCeListElement_s GetBsr (void);
 
 private:
   MacCeListElement_s m_bsr; ///< BSR
-
 };
-
 
 // ---------------------------------------------------------------------------
 
@@ -217,22 +212,20 @@ public:
   virtual ~DlHarqFeedbackLteControlMessage (void);
 
   /**
-  * \brief add a DL HARQ feedback record into the message.
-  * \param m the DL HARQ feedback
-  */
+   * \brief add a DL HARQ feedback record into the message.
+   * \param m the DL HARQ feedback
+   */
   void SetDlHarqFeedback (DlInfoListElement_s m);
 
   /**
-  * \brief Get DL HARQ information
-  * \return DL HARQ message
-  */
+   * \brief Get DL HARQ information
+   * \return DL HARQ message
+   */
   DlInfoListElement_s GetDlHarqFeedback (void);
 
 private:
   DlInfoListElement_s m_dlInfoListElement; ///< DL info list element
-
 };
-
 
 // ---------------------------------------------------------------------------
 
@@ -261,9 +254,7 @@ public:
 
 private:
   uint32_t m_rapId; ///< the RAPID
-
 };
-
 
 // ---------------------------------------------------------------------------
 
@@ -321,9 +312,7 @@ public:
 private:
   std::list<Rar> m_rarList; ///< RAR list
   uint16_t m_raRnti; ///< RA RNTI
-
 };
-
 
 // ---------------------------------------------------------------------------
 
@@ -363,7 +352,6 @@ private:
 
 }; // end of class MibLteControlMessage
 
-
 // ---------------------------------------------------------------------------
 
 /**
@@ -402,7 +390,6 @@ private:
 
 }; // end of class Sib1LteControlMessage
 
-
 } // namespace ns3
 
-#endif  // LTE_CONTROL_MESSAGES_H
+#endif // LTE_CONTROL_MESSAGES_H

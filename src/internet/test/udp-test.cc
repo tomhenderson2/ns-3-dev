@@ -22,42 +22,39 @@
  * be in an independent file for clarity purposes.
  */
 
-#include "ns3/test.h"
-#include "ns3/socket-factory.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/simple-channel.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/simple-net-device-helper.h"
-#include "ns3/socket.h"
-#include "ns3/traffic-control-helper.h"
-
+#include "ns3/arp-l3-protocol.h"
 #include "ns3/boolean.h"
-#include "ns3/log.h"
-#include "ns3/node.h"
+#include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/icmpv6-l4-protocol.h"
 #include "ns3/inet-socket-address.h"
 #include "ns3/inet6-socket-address.h"
 #include "ns3/internet-stack-helper.h"
-
-#include "ns3/arp-l3-protocol.h"
 #include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv4-queue-disc-item.h"
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/icmpv4-l4-protocol.h"
-#include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/tcp-l4-protocol.h"
 #include "ns3/ipv4-list-routing.h"
+#include "ns3/ipv4-queue-disc-item.h"
 #include "ns3/ipv4-static-routing.h"
+#include "ns3/ipv6-address-helper.h"
+#include "ns3/ipv6-l3-protocol.h"
 #include "ns3/ipv6-list-routing.h"
 #include "ns3/ipv6-static-routing.h"
-#include "ns3/ipv6-address-helper.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/tcp-l4-protocol.h"
+#include "ns3/test.h"
+#include "ns3/traffic-control-helper.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/udp-socket-factory.h"
 
-#include <string>
 #include <limits>
+#include <string>
 
 using namespace ns3;
-
 
 /**
  * \ingroup internet-test
@@ -80,16 +77,18 @@ public:
 };
 
 UdpSocketLoopbackTest::UdpSocketLoopbackTest ()
-  : TestCase ("UDP loopback test")
+    : TestCase ("UDP loopback test")
 {
 }
 
-void UdpSocketLoopbackTest::ReceivePkt (Ptr<Socket> socket)
+void
+UdpSocketLoopbackTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "ReceivedPacket size is not equal to the Rx buffer size");
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (),
+                         "ReceivedPacket size is not equal to the Rx buffer size");
 }
 
 void
@@ -108,7 +107,9 @@ UdpSocketLoopbackTest::DoRun ()
   txSocket->SendTo (Create<Packet> (246), 0, InetSocketAddress ("127.0.0.1", 80));
   Simulator::Run ();
   Simulator::Destroy ();
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 246, "first socket should not receive it (it is bound specifically to the second interface's address");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 246,
+                         "first socket should not receive it (it is bound specifically to the "
+                         "second interface's address");
 }
 
 /**
@@ -132,19 +133,21 @@ public:
 };
 
 Udp6SocketLoopbackTest::Udp6SocketLoopbackTest ()
-  : TestCase ("UDP6 loopback test")
+    : TestCase ("UDP6 loopback test")
 {
 }
 
-void Udp6SocketLoopbackTest::ReceivePkt (Ptr<Socket> socket)
+void
+Udp6SocketLoopbackTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "ReceivedPacket size is not equal to the Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (),
+                         "ReceivedPacket size is not equal to the Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
@@ -163,7 +166,9 @@ Udp6SocketLoopbackTest::DoRun ()
   txSocket->SendTo (Create<Packet> (246), 0, Inet6SocketAddress ("::1", 80));
   Simulator::Run ();
   Simulator::Destroy ();
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 246, "first socket should not receive it (it is bound specifically to the second interface's address");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 246,
+                         "first socket should not receive it (it is bound specifically to the "
+                         "second interface's address");
 }
 
 /**
@@ -174,9 +179,9 @@ Udp6SocketLoopbackTest::DoRun ()
  */
 class UdpSocketImplTest : public TestCase
 {
-  Ptr<Packet> m_receivedPacket;   //!< Received packet (1).
-  Ptr<Packet> m_receivedPacket2;  //!< Received packet (2).
-  Ptr<Ipv4QueueDiscItem> m_sentPacket;  //!< Sent packet.
+  Ptr<Packet> m_receivedPacket; //!< Received packet (1).
+  Ptr<Packet> m_receivedPacket2; //!< Received packet (2).
+  Ptr<Ipv4QueueDiscItem> m_sentPacket; //!< Sent packet.
 
   /**
    * \brief Get the TOS of the received packet.
@@ -236,40 +241,48 @@ public:
 };
 
 UdpSocketImplTest::UdpSocketImplTest ()
-  : TestCase ("UDP socket implementation")
+    : TestCase ("UDP socket implementation")
 {
 }
 
-void UdpSocketImplTest::ReceivePkt (Ptr<Socket> socket)
+void
+UdpSocketImplTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "ReceivedPacket size is not equal to the Rx buffer size");
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (),
+                         "ReceivedPacket size is not equal to the Rx buffer size");
 }
 
-void UdpSocketImplTest::ReceivePkt2 (Ptr<Socket> socket)
+void
+UdpSocketImplTest::ReceivePkt2 (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket2 = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket2->GetSize (), "ReceivedPacket size is not equal to the Rx buffer size");
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket2->GetSize (),
+                         "ReceivedPacket size is not equal to the Rx buffer size");
 }
 
-void UdpSocketImplTest::SentPkt (Ptr<const QueueDiscItem> item)
+void
+UdpSocketImplTest::SentPkt (Ptr<const QueueDiscItem> item)
 {
   Ptr<const Ipv4QueueDiscItem> ipv4Item = DynamicCast<const Ipv4QueueDiscItem> (item);
   NS_TEST_EXPECT_MSG_NE (ipv4Item, nullptr, "no IPv4 packet");
   Address addr;
-  m_sentPacket = Create<Ipv4QueueDiscItem> (ipv4Item->GetPacket ()->Copy (), addr, 0, ipv4Item->GetHeader ());
+  m_sentPacket = Create<Ipv4QueueDiscItem> (ipv4Item->GetPacket ()->Copy (), addr, 0,
+                                            ipv4Item->GetHeader ());
 }
 
-uint32_t UdpSocketImplTest::GetTos (void)
+uint32_t
+UdpSocketImplTest::GetTos (void)
 {
   return static_cast<uint32_t> (m_sentPacket->GetHeader ().GetTos ());
 }
 
-uint32_t UdpSocketImplTest::GetPriority (void)
+uint32_t
+UdpSocketImplTest::GetPriority (void)
 {
   SocketPriorityTag priorityTag;
   bool found = m_sentPacket->GetPacket ()->PeekPacketTag (priorityTag);
@@ -281,8 +294,7 @@ void
 UdpSocketImplTest::DoSendDataTo (Ptr<Socket> socket, std::string to)
 {
   Address realTo = InetSocketAddress (Ipv4Address (to.c_str ()), 1234);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, "100");
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
 }
 
 void
@@ -367,11 +379,13 @@ UdpSocketImplTest::DoRun (void)
   Ptr<SocketFactory> rxSocketFactory = rxNode->GetObject<UdpSocketFactory> ();
 
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("10.0.0.1"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("10.0.0.1"), 1234)), 0,
+                         "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&UdpSocketImplTest::ReceivePkt, this));
 
   Ptr<Socket> rxSocket2 = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (InetSocketAddress (Ipv4Address ("10.0.1.1"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (InetSocketAddress (Ipv4Address ("10.0.1.1"), 1234)), 0,
+                         "trivial");
   rxSocket2->SetRecvCallback (MakeCallback (&UdpSocketImplTest::ReceivePkt2, this));
 
   Ptr<SocketFactory> txSocketFactory = txNode->GetObject<UdpSocketFactory> ();
@@ -383,7 +397,8 @@ UdpSocketImplTest::DoRun (void)
   // Unicast test
   SendDataTo (txSocket, "10.0.0.1");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 123, "trivial");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 0, "second interface should not receive it");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 0,
+                         "second interface should not receive it");
 
   m_receivedPacket->RemoveAllByteTags ();
   m_receivedPacket2->RemoveAllByteTags ();
@@ -391,8 +406,12 @@ UdpSocketImplTest::DoRun (void)
   // Simple broadcast test
 
   SendDataTo (txSocket, "255.255.255.255");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0, "first socket should not receive it (it is bound specifically to the first interface's address");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 0, "second socket should not receive it (it is bound specifically to the second interface's address");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0,
+                         "first socket should not receive it (it is bound specifically to the "
+                         "first interface's address");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 0,
+                         "second socket should not receive it (it is bound specifically to the "
+                         "second interface's address");
 
   m_receivedPacket->RemoveAllByteTags ();
   m_receivedPacket2->RemoveAllByteTags ();
@@ -405,10 +424,13 @@ UdpSocketImplTest::DoRun (void)
   rxSocket2->Dispose ();
   rxSocket2 = rxSocketFactory->CreateSocket ();
   rxSocket2->SetRecvCallback (MakeCallback (&UdpSocketImplTest::ReceivePkt2, this));
-  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (InetSocketAddress (Ipv4Address ("0.0.0.0"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (InetSocketAddress (Ipv4Address ("0.0.0.0"), 1234)), 0,
+                         "trivial");
 
   SendDataTo (txSocket, "255.255.255.255");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0, "first socket should not receive it (it is bound specifically to the first interface's address");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0,
+                         "first socket should not receive it (it is bound specifically to the "
+                         "first interface's address");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 123, "trivial");
 
   m_receivedPacket = 0;
@@ -418,7 +440,9 @@ UdpSocketImplTest::DoRun (void)
 
   txSocket->BindToNetDevice (net1.Get (1));
   SendDataTo (txSocket, "224.0.0.9");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0, "first socket should not receive it (it is bound specifically to the first interface's address");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0,
+                         "first socket should not receive it (it is bound specifically to the "
+                         "first interface's address");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 123, "recv2: 224.0.0.9");
 
   m_receivedPacket->RemoveAllByteTags ();
@@ -429,7 +453,8 @@ UdpSocketImplTest::DoRun (void)
   Address peerAddress;
   int err = txSocket->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, -1, "socket GetPeerName() should fail when socket is not connected");
-  NS_TEST_EXPECT_MSG_EQ (txSocket->GetErrno (), Socket::ERROR_NOTCONN, "socket error code should be ERROR_NOTCONN");
+  NS_TEST_EXPECT_MSG_EQ (txSocket->GetErrno (), Socket::ERROR_NOTCONN,
+                         "socket error code should be ERROR_NOTCONN");
 
   InetSocketAddress peer ("10.0.0.1", 1234);
   err = txSocket->Connect (peer);
@@ -437,7 +462,8 @@ UdpSocketImplTest::DoRun (void)
 
   err = txSocket->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, 0, "socket GetPeerName() should succeed when socket is connected");
-  NS_TEST_EXPECT_MSG_EQ (peerAddress, peer, "address from socket GetPeerName() should equal the connected address");
+  NS_TEST_EXPECT_MSG_EQ (peerAddress, peer,
+                         "address from socket GetPeerName() should equal the connected address");
 
   m_receivedPacket->RemoveAllByteTags ();
   m_receivedPacket2->RemoveAllByteTags ();
@@ -445,11 +471,12 @@ UdpSocketImplTest::DoRun (void)
   // TOS and priority tests
 
   // Intercept the packets dequeued by the queue disc on the sender node
-  qdiscs.Get (0)->TraceConnectWithoutContext ("Dequeue", MakeCallback (&UdpSocketImplTest::SentPkt, this));
+  qdiscs.Get (0)->TraceConnectWithoutContext ("Dequeue",
+                                              MakeCallback (&UdpSocketImplTest::SentPkt, this));
 
   // The socket is not connected.
-  txSocket->SetIpTos (0x28);  // AF11
-  txSocket->SetPriority (6);  // Interactive
+  txSocket->SetIpTos (0x28); // AF11
+  txSocket->SetPriority (6); // Interactive
   // Send a packet to a specified destination:
   // - for not connected sockets, the tos specified in the destination address (0) is used
   // - since the tos is zero, the priority set for the socket is used
@@ -462,7 +489,7 @@ UdpSocketImplTest::DoRun (void)
   m_receivedPacket->RemoveAllByteTags ();
 
   InetSocketAddress dest ("10.0.0.1", 1234);
-  dest.SetTos (0xb8);  // EF
+  dest.SetTos (0xb8); // EF
   // the connect operation sets the tos (and priority) for the socket
   NS_TEST_EXPECT_MSG_EQ (txSocket->Connect (dest), 0, "the connect operation failed");
 
@@ -475,7 +502,6 @@ UdpSocketImplTest::DoRun (void)
   m_receivedPacket->RemoveAllByteTags ();
 
   Simulator::Destroy ();
-
 }
 
 /**
@@ -486,8 +512,8 @@ UdpSocketImplTest::DoRun (void)
  */
 class Udp6SocketImplTest : public TestCase
 {
-  Ptr<Packet> m_receivedPacket;   //!< Received packet (1).
-  Ptr<Packet> m_receivedPacket2;  //!< Received packet (2).
+  Ptr<Packet> m_receivedPacket; //!< Received packet (1).
+  Ptr<Packet> m_receivedPacket2; //!< Received packet (2).
 
   /**
    * \brief Send data.
@@ -512,14 +538,14 @@ public:
    * \param packet The received packet.
    * \param from The source address.
    */
-  void ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from);
+  void ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address& from);
   /**
    * \brief Receive packets (2).
    * \param socket The receiving socket.
    * \param packet The received packet.
    * \param from The source address.
    */
-  void ReceivePacket2 (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from);
+  void ReceivePacket2 (Ptr<Socket> socket, Ptr<Packet> packet, const Address& from);
   /**
    * \brief Receive packets (1).
    * \param socket The receiving socket.
@@ -533,48 +559,53 @@ public:
 };
 
 Udp6SocketImplTest::Udp6SocketImplTest ()
-  : TestCase ("UDP6 socket implementation")
+    : TestCase ("UDP6 socket implementation")
 {
 }
 
-void Udp6SocketImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
+void
+Udp6SocketImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address& from)
 {
   m_receivedPacket = packet;
 }
 
-void Udp6SocketImplTest::ReceivePacket2 (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
+void
+Udp6SocketImplTest::ReceivePacket2 (Ptr<Socket> socket, Ptr<Packet> packet, const Address& from)
 {
   m_receivedPacket2 = packet;
 }
 
-void Udp6SocketImplTest::ReceivePkt (Ptr<Socket> socket)
+void
+Udp6SocketImplTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "ReceivedPacket size is not equal to the Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (),
+                         "ReceivedPacket size is not equal to the Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
-void Udp6SocketImplTest::ReceivePkt2 (Ptr<Socket> socket)
+void
+Udp6SocketImplTest::ReceivePkt2 (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket2 = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket2->GetSize (), "ReceivedPacket size is not equal to the Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket2->GetSize (),
+                         "ReceivedPacket size is not equal to the Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
 Udp6SocketImplTest::DoSendDataTo (Ptr<Socket> socket, std::string to)
 {
   Address realTo = Inet6SocketAddress (Ipv6Address (to.c_str ()), 1234);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, "200");
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "200");
 }
 
 void
@@ -651,12 +682,14 @@ Udp6SocketImplTest::DoRun (void)
   // Create the UDP sockets
   Ptr<SocketFactory> rxSocketFactory = rxNode->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("2001:0100::1"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("2001:0100::1"), 1234)),
+                         0, "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&Udp6SocketImplTest::ReceivePkt, this));
 
   Ptr<Socket> rxSocket2 = rxSocketFactory->CreateSocket ();
   rxSocket2->SetRecvCallback (MakeCallback (&Udp6SocketImplTest::ReceivePkt2, this));
-  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (Inet6SocketAddress (Ipv6Address ("2001:0100:1::1"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (
+      rxSocket2->Bind (Inet6SocketAddress (Ipv6Address ("2001:0100:1::1"), 1234)), 0, "trivial");
 
   Ptr<SocketFactory> txSocketFactory = txNode->GetObject<UdpSocketFactory> ();
   Ptr<Socket> txSocket = txSocketFactory->CreateSocket ();
@@ -679,11 +712,14 @@ Udp6SocketImplTest::DoRun (void)
   rxSocket2->Dispose ();
   rxSocket2 = rxSocketFactory->CreateSocket ();
   rxSocket2->SetRecvCallback (MakeCallback (&Udp6SocketImplTest::ReceivePkt2, this));
-  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (Inet6SocketAddress (Ipv6Address ("::"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (Inet6SocketAddress (Ipv6Address ("::"), 1234)), 0,
+                         "trivial");
 
   txSocket->BindToNetDevice (net1.Get (1));
   SendDataTo (txSocket, "ff02::1");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0, "first socket should not receive it (it is bound specifically to the second interface's address");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 0,
+                         "first socket should not receive it (it is bound specifically to the "
+                         "second interface's address");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 123, "recv2: ff02::1");
 
   m_receivedPacket->RemoveAllByteTags ();
@@ -693,7 +729,8 @@ Udp6SocketImplTest::DoRun (void)
   Address peerAddress;
   int err = txSocket->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, -1, "socket GetPeerName() should fail when socket is not connected");
-  NS_TEST_EXPECT_MSG_EQ (txSocket->GetErrno (), Socket::ERROR_NOTCONN, "socket error code should be ERROR_NOTCONN");
+  NS_TEST_EXPECT_MSG_EQ (txSocket->GetErrno (), Socket::ERROR_NOTCONN,
+                         "socket error code should be ERROR_NOTCONN");
 
   Inet6SocketAddress peer ("2001:0100::1", 1234);
   err = txSocket->Connect (peer);
@@ -701,12 +738,11 @@ Udp6SocketImplTest::DoRun (void)
 
   err = txSocket->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, 0, "socket GetPeerName() should succeed when socket is connected");
-  NS_TEST_EXPECT_MSG_EQ (peerAddress, peer, "address from socket GetPeerName() should equal the connected address");
+  NS_TEST_EXPECT_MSG_EQ (peerAddress, peer,
+                         "address from socket GetPeerName() should equal the connected address");
 
   Simulator::Destroy ();
-
 }
-
 
 /**
  * \ingroup internet-test
@@ -717,7 +753,8 @@ Udp6SocketImplTest::DoRun (void)
 class UdpTestSuite : public TestSuite
 {
 public:
-  UdpTestSuite () : TestSuite ("udp", UNIT)
+  UdpTestSuite ()
+      : TestSuite ("udp", UNIT)
   {
     AddTestCase (new UdpSocketImplTest, TestCase::QUICK);
     AddTestCase (new UdpSocketLoopbackTest, TestCase::QUICK);
@@ -727,4 +764,3 @@ public:
 };
 
 static UdpTestSuite g_udpTestSuite; //!< Static variable for test initialization
-

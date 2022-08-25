@@ -20,9 +20,9 @@
 #ifndef JAKES_STATIONARY_LOSS_MODEL_H
 #define JAKES_STATIONARY_LOSS_MODEL_H
 
-#include "ns3/propagation-loss-model.h"
-#include "ns3/propagation-cache.h"
 #include "ns3/jakes-process.h"
+#include "ns3/propagation-cache.h"
+#include "ns3/propagation-loss-model.h"
 
 namespace ns3
 {
@@ -45,8 +45,8 @@ public:
   virtual ~JakesPropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  JakesPropagationLossModel (const JakesPropagationLossModel &) = delete;
-  JakesPropagationLossModel & operator = (const JakesPropagationLossModel &) = delete;
+  JakesPropagationLossModel (const JakesPropagationLossModel&) = delete;
+  JakesPropagationLossModel& operator= (const JakesPropagationLossModel&) = delete;
 
 protected:
   virtual void DoDispose () override;
@@ -54,8 +54,7 @@ protected:
 private:
   friend class JakesProcess;
 
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
 
   int64_t DoAssignStreams (int64_t stream) override;
@@ -73,4 +72,3 @@ private:
 } // namespace ns3
 
 #endif /* JAKES_STATIONARY_LOSS_MODEL_H */
-

@@ -19,35 +19,34 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  *
  */
-#include "ns3/log.h"
-#include "ns3/double.h"
-#include "ns3/enum.h"
-#include "ns3/mobility-model.h"
-#include <cmath>
-
 #include "kun-2600-mhz-propagation-loss-model.h"
 
-namespace ns3 {
+#include "ns3/double.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
 
+#include <cmath>
+
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Kun2600MhzPropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (Kun2600MhzPropagationLossModel);
-
 
 TypeId
 Kun2600MhzPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Kun2600MhzPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<Kun2600MhzPropagationLossModel> ()
-    ;
+                          .SetParent<PropagationLossModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<Kun2600MhzPropagationLossModel> ();
 
   return tid;
 }
 
 Kun2600MhzPropagationLossModel::Kun2600MhzPropagationLossModel ()
-  : PropagationLossModel ()
+    : PropagationLossModel ()
 {
 }
 
@@ -64,9 +63,8 @@ Kun2600MhzPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel
 }
 
 double
-Kun2600MhzPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-					       Ptr<MobilityModel> a,
-					       Ptr<MobilityModel> b) const
+Kun2600MhzPropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
+                                               Ptr<MobilityModel> b) const
 {
   return (txPowerDbm - GetLoss (a, b));
 }
@@ -76,6 +74,5 @@ Kun2600MhzPropagationLossModel::DoAssignStreams (int64_t stream)
 {
   return 0;
 }
-
 
 } // namespace ns3

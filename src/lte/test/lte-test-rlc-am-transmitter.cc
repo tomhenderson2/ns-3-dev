@@ -18,14 +18,13 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-
-#include "ns3/lte-rlc-header.h"
-#include "ns3/lte-rlc-am.h"
-
 #include "lte-test-rlc-am-transmitter.h"
+
 #include "lte-test-entities.h"
+#include "ns3/log.h"
+#include "ns3/lte-rlc-am.h"
+#include "ns3/lte-rlc-header.h"
+#include "ns3/simulator.h"
 
 using namespace ns3;
 
@@ -36,7 +35,7 @@ NS_LOG_COMPONENT_DEFINE ("LteRlcAmTransmitterTest");
  */
 
 LteRlcAmTransmitterTestSuite::LteRlcAmTransmitterTestSuite ()
-  : TestSuite ("lte-rlc-am-transmitter", SYSTEM)
+    : TestSuite ("lte-rlc-am-transmitter", SYSTEM)
 {
   // LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
   // LogComponentEnable ("LteRlcAmTransmitterTest", logLevel);
@@ -44,15 +43,14 @@ LteRlcAmTransmitterTestSuite::LteRlcAmTransmitterTestSuite ()
   AddTestCase (new LteRlcAmTransmitterOneSduTestCase ("One SDU, one PDU"), TestCase::QUICK);
   AddTestCase (new LteRlcAmTransmitterSegmentationTestCase ("Segmentation"), TestCase::QUICK);
   AddTestCase (new LteRlcAmTransmitterConcatenationTestCase ("Concatenation"), TestCase::QUICK);
-  AddTestCase (new LteRlcAmTransmitterReportBufferStatusTestCase ("ReportBufferStatus primitive"), TestCase::QUICK);
-
+  AddTestCase (new LteRlcAmTransmitterReportBufferStatusTestCase ("ReportBufferStatus primitive"),
+               TestCase::QUICK);
 }
 
 static LteRlcAmTransmitterTestSuite lteRlcAmTransmitterTestSuite;
 
-
 LteRlcAmTransmitterTestCase::LteRlcAmTransmitterTestCase (std::string name)
-  : TestCase (name)
+    : TestCase (name)
 {
 }
 
@@ -95,13 +93,14 @@ LteRlcAmTransmitterTestCase::DoRun (void)
 
   txRlc->SetLteMacSapProvider (txMac->GetLteMacSapProvider ());
   txMac->SetLteMacSapUser (txRlc->GetLteMacSapUser ());
-
 }
 
 void
-LteRlcAmTransmitterTestCase::CheckDataReceived (Time time, std::string shouldReceived, std::string assertMsg)
+LteRlcAmTransmitterTestCase::CheckDataReceived (Time time, std::string shouldReceived,
+                                                std::string assertMsg)
 {
-  Simulator::Schedule (time, &LteRlcAmTransmitterTestCase::DoCheckDataReceived, this, shouldReceived, assertMsg);
+  Simulator::Schedule (time, &LteRlcAmTransmitterTestCase::DoCheckDataReceived, this,
+                       shouldReceived, assertMsg);
 }
 
 void
@@ -110,12 +109,11 @@ LteRlcAmTransmitterTestCase::DoCheckDataReceived (std::string shouldReceived, st
   NS_TEST_ASSERT_MSG_EQ (shouldReceived, txMac->GetDataReceived (), assertMsg);
 }
 
-
 /**
  * Test 4.1.1.1 One SDU, One PDU
  */
 LteRlcAmTransmitterOneSduTestCase::LteRlcAmTransmitterOneSduTestCase (std::string name)
-  : LteRlcAmTransmitterTestCase (name)
+    : LteRlcAmTransmitterTestCase (name)
 {
 }
 
@@ -148,7 +146,7 @@ LteRlcAmTransmitterOneSduTestCase::DoRun (void)
  * Test 4.1.1.2 Segmentation (One SDU => n PDUs)
  */
 LteRlcAmTransmitterSegmentationTestCase::LteRlcAmTransmitterSegmentationTestCase (std::string name)
-  : LteRlcAmTransmitterTestCase (name)
+    : LteRlcAmTransmitterTestCase (name)
 {
 }
 
@@ -190,8 +188,9 @@ LteRlcAmTransmitterSegmentationTestCase::DoRun (void)
 /**
  * Test 4.1.1.3 Concatenation (n SDUs => One PDU)
  */
-LteRlcAmTransmitterConcatenationTestCase::LteRlcAmTransmitterConcatenationTestCase (std::string name)
-  : LteRlcAmTransmitterTestCase (name)
+LteRlcAmTransmitterConcatenationTestCase::LteRlcAmTransmitterConcatenationTestCase (
+    std::string name)
+    : LteRlcAmTransmitterTestCase (name)
 {
 }
 
@@ -227,8 +226,9 @@ LteRlcAmTransmitterConcatenationTestCase::DoRun (void)
 /**
  * Test 4.1.1.4 Report Buffer Status (test primitive parameters)
  */
-LteRlcAmTransmitterReportBufferStatusTestCase::LteRlcAmTransmitterReportBufferStatusTestCase (std::string name)
-  : LteRlcAmTransmitterTestCase (name)
+LteRlcAmTransmitterReportBufferStatusTestCase::LteRlcAmTransmitterReportBufferStatusTestCase (
+    std::string name)
+    : LteRlcAmTransmitterTestCase (name)
 {
 }
 
@@ -246,40 +246,40 @@ LteRlcAmTransmitterReportBufferStatusTestCase::DoRun (void)
   // d) Test the parameters of the ReportBufferStatus primitive
   //
 
-//   txMac->SendTxOpportunity (Seconds (0.1), (2+2) + (10+6));
+  //   txMac->SendTxOpportunity (Seconds (0.1), (2+2) + (10+6));
 
   // PDCP entity sends data
   txPdcp->SendData (Seconds (0.100), "ABCDEFGHIJ"); // 10
-  txPdcp->SendData (Seconds (0.150), "KLMNOPQRS");  // 9
-  txPdcp->SendData (Seconds (0.200), "TUVWXYZ");    // 7
+  txPdcp->SendData (Seconds (0.150), "KLMNOPQRS"); // 9
+  txPdcp->SendData (Seconds (0.200), "TUVWXYZ"); // 7
 
-  txMac->SendTxOpportunity (Seconds (0.250), (4+2) + (10+6));
+  txMac->SendTxOpportunity (Seconds (0.250), (4 + 2) + (10 + 6));
   CheckDataReceived (Seconds (0.300), "ABCDEFGHIJKLMNOP", "SDU #1 is not OK");
 
-  txPdcp->SendData (Seconds (0.350), "ABCDEFGH");     // 8
+  txPdcp->SendData (Seconds (0.350), "ABCDEFGH"); // 8
   txPdcp->SendData (Seconds (0.400), "IJKLMNOPQRST"); // 12
-  txPdcp->SendData (Seconds (0.450), "UVWXYZ");       // 6
+  txPdcp->SendData (Seconds (0.450), "UVWXYZ"); // 6
 
   txMac->SendTxOpportunity (Seconds (0.500), 4 + 3);
   CheckDataReceived (Seconds (0.550), "QRS", "SDU #2 is not OK");
 
-  txPdcp->SendData (Seconds (0.600), "ABCDEFGH");     // 8
+  txPdcp->SendData (Seconds (0.600), "ABCDEFGH"); // 8
   txPdcp->SendData (Seconds (0.650), "IJKLMNOPQRST"); // 12
-  txPdcp->SendData (Seconds (0.700), "UVWXYZ");       // 6
+  txPdcp->SendData (Seconds (0.700), "UVWXYZ"); // 6
 
-  txPdcp->SendData (Seconds (0.750), "ABCDEFGHIJ");   // 10
-  txPdcp->SendData (Seconds (0.800), "KLMNOPQRST");   // 10
-  txPdcp->SendData (Seconds (0.850), "UVWXYZ");       // 6
+  txPdcp->SendData (Seconds (0.750), "ABCDEFGHIJ"); // 10
+  txPdcp->SendData (Seconds (0.800), "KLMNOPQRST"); // 10
+  txPdcp->SendData (Seconds (0.850), "UVWXYZ"); // 6
 
   txMac->SendTxOpportunity (Seconds (0.900), 4 + 7);
   CheckDataReceived (Seconds (0.950), "TUVWXYZ", "SDU #3 is not OK");
 
-  txMac->SendTxOpportunity (Seconds (1.000), (4+2) + (8+2));
+  txMac->SendTxOpportunity (Seconds (1.000), (4 + 2) + (8 + 2));
   CheckDataReceived (Seconds (1.050), "ABCDEFGHIJ", "SDU #4 is not OK");
 
-  txPdcp->SendData (Seconds (1.100), "ABCDEFGHIJ");   // 10
-  txPdcp->SendData (Seconds (1.150), "KLMNOPQRSTU");  // 11
-  txPdcp->SendData (Seconds (1.200), "VWXYZ");        // 5
+  txPdcp->SendData (Seconds (1.100), "ABCDEFGHIJ"); // 10
+  txPdcp->SendData (Seconds (1.150), "KLMNOPQRSTU"); // 11
+  txPdcp->SendData (Seconds (1.200), "VWXYZ"); // 5
 
   txMac->SendTxOpportunity (Seconds (1.250), 4 + 3);
   CheckDataReceived (Seconds (1.300), "KLM", "SDU #5 is not OK");
@@ -290,10 +290,12 @@ LteRlcAmTransmitterReportBufferStatusTestCase::DoRun (void)
   txMac->SendTxOpportunity (Seconds (1.450), 4 + 4);
   CheckDataReceived (Seconds (1.500), "QRST", "SDU #7 is not OK");
 
-  txMac->SendTxOpportunity (Seconds (1.550), (4+2+1+2+1+2+1) + (6+8+12+6+10+10+3));
-  CheckDataReceived (Seconds (1.600), "UVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVW", "SDU #8 is not OK");
+  txMac->SendTxOpportunity (Seconds (1.550),
+                            (4 + 2 + 1 + 2 + 1 + 2 + 1) + (6 + 8 + 12 + 6 + 10 + 10 + 3));
+  CheckDataReceived (Seconds (1.600), "UVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVW",
+                     "SDU #8 is not OK");
 
-  txMac->SendTxOpportunity (Seconds (1.650), (4+2+1+2) + (3+10+10+7));
+  txMac->SendTxOpportunity (Seconds (1.650), (4 + 2 + 1 + 2) + (3 + 10 + 10 + 7));
   CheckDataReceived (Seconds (1.700), "XYZABCDEFGHIJKLMNOPQRSTUVWXYZ", "SDU #9 is not OK");
 
   Simulator::Stop (Seconds (2));

@@ -19,11 +19,12 @@
  */
 
 #include "energy-model-helper.h"
+
 #include "ns3/config.h"
 #include "ns3/names.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /*
  * EnergySourceHelper
  */
@@ -49,8 +50,8 @@ EnergySourceHelper::Install (NodeContainer c) const
        * Check if EnergySourceContainer is already aggregated to target node. If
        * not, create a new EnergySourceContainer and aggregate it to node.
        */
-      Ptr<EnergySourceContainer> EnergySourceContainerOnNode =
-        (*i)->GetObject<EnergySourceContainer> ();
+      Ptr<EnergySourceContainer> EnergySourceContainerOnNode
+          = (*i)->GetObject<EnergySourceContainer> ();
       if (!EnergySourceContainerOnNode)
         {
           ObjectFactory fac;
@@ -61,7 +62,7 @@ EnergySourceHelper::Install (NodeContainer c) const
         }
       else
         {
-          EnergySourceContainerOnNode->Add (src);  // append new EnergySource
+          EnergySourceContainerOnNode->Add (src); // append new EnergySource
         }
     }
   return container;
@@ -88,8 +89,7 @@ DeviceEnergyModelHelper::~DeviceEnergyModelHelper ()
 }
 
 DeviceEnergyModelContainer
-DeviceEnergyModelHelper::Install (Ptr<NetDevice> device,
-                                  Ptr<EnergySource> source) const
+DeviceEnergyModelHelper::Install (Ptr<NetDevice> device, Ptr<EnergySource> source) const
 {
   NS_ASSERT (device);
   NS_ASSERT (source);

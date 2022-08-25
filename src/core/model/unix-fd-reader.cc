@@ -19,20 +19,19 @@
  * Author: Tom Goff <thomas.goff@boeing.com>
  */
 
-#include <sys/select.h>
+#include "unix-fd-reader.h"
 
-#include <cerrno>
-#include <cstring>
-#include <unistd.h>  // close()
-#include <fcntl.h>
-#include <thread>
-
-#include "log.h"
 #include "fatal-error.h"
+#include "log.h"
 #include "simple-ref-count.h"
 #include "simulator.h"
 
-#include "unix-fd-reader.h"
+#include <cerrno>
+#include <cstring>
+#include <fcntl.h>
+#include <sys/select.h>
+#include <thread>
+#include <unistd.h> // close()
 
 /**
  * \file
@@ -40,13 +39,15 @@
  * ns3::FdReader implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("FdReader");
 
 FdReader::FdReader ()
-  : m_fd (-1), m_readCallback (0), m_stop (false),
-    m_destroyEvent ()
+    : m_fd (-1)
+    , m_readCallback (0)
+    , m_stop (false)
+    , m_destroyEvent ()
 {
   NS_LOG_FUNCTION (this);
   m_evpipe[0] = -1;
@@ -59,12 +60,13 @@ FdReader::~FdReader ()
   Stop ();
 }
 
-void FdReader::Start (int fd, Callback<void, uint8_t *, ssize_t> readCallback)
+void
+FdReader::Start (int fd, Callback<void, uint8_t*, ssize_t> readCallback)
 {
   NS_LOG_FUNCTION (this << fd << &readCallback);
   int tmp;
 
-  NS_ASSERT_MSG (!m_readThread.joinable(), "read thread already exists");
+  NS_ASSERT_MSG (!m_readThread.joinable (), "read thread already exists");
 
   // create a pipe for inter-thread event notification
   tmp = pipe (m_evpipe);
@@ -98,8 +100,7 @@ void FdReader::Start (int fd, Callback<void, uint8_t *, ssize_t> readCallback)
       // hold a reference to ensure that this object is not
       // deallocated before the destroy-time event fires
       this->Ref ();
-      m_destroyEvent =
-        Simulator::ScheduleDestroy (&FdReader::DestroyEvent, this);
+      m_destroyEvent = Simulator::ScheduleDestroy (&FdReader::DestroyEvent, this);
     }
 
   //
@@ -110,14 +111,16 @@ void FdReader::Start (int fd, Callback<void, uint8_t *, ssize_t> readCallback)
   m_readThread = std::thread (&FdReader::Run, this);
 }
 
-void FdReader::DestroyEvent (void)
+void
+FdReader::DestroyEvent (void)
 {
   NS_LOG_FUNCTION (this);
   Stop ();
   this->Unref ();
 }
 
-void FdReader::Stop (void)
+void
+FdReader::Stop (void)
 {
   NS_LOG_FUNCTION (this);
   m_stop = true;
@@ -160,7 +163,8 @@ void FdReader::Stop (void)
 }
 
 // This runs in a separate thread
-void FdReader::Run (void)
+void
+FdReader::Run (void)
 {
   NS_LOG_FUNCTION (this);
   int nfds;

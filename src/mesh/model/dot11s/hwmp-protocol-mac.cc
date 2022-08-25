@@ -18,28 +18,30 @@
  * Author: Kirill Andreev <andreev@iitp.ru>
  */
 
+#include "hwmp-protocol-mac.h"
+
+#include "dot11s-mac-header.h"
+#include "hwmp-tag.h"
+#include "ie-dot11s-perr.h"
+#include "ie-dot11s-prep.h"
+#include "ie-dot11s-preq.h"
+#include "ie-dot11s-rann.h"
+#include "ns3/log.h"
 #include "ns3/mesh-wifi-interface-mac.h"
+#include "ns3/nstime.h"
 #include "ns3/packet.h"
 #include "ns3/simulator.h"
-#include "ns3/nstime.h"
-#include "ns3/log.h"
 #include "ns3/wifi-mac-header.h"
-#include "dot11s-mac-header.h"
-#include "hwmp-protocol-mac.h"
-#include "hwmp-tag.h"
-#include "ie-dot11s-preq.h"
-#include "ie-dot11s-prep.h"
-#include "ie-dot11s-rann.h"
-#include "ie-dot11s-perr.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("HwmpProtocolMac");
 
-namespace dot11s {
-
-HwmpProtocolMac::HwmpProtocolMac (uint32_t ifIndex, Ptr<HwmpProtocol> protocol) :
-  m_ifIndex (ifIndex), m_protocol (protocol)
+namespace dot11s
+{
+HwmpProtocolMac::HwmpProtocolMac (uint32_t ifIndex, Ptr<HwmpProtocol> protocol)
+    : m_ifIndex (ifIndex)
+    , m_protocol (protocol)
 {
   NS_LOG_FUNCTION (this << ifIndex << protocol);
 }
@@ -54,7 +56,7 @@ HwmpProtocolMac::SetParent (Ptr<MeshWifiInterfaceMac> parent)
 }
 
 bool
-HwmpProtocolMac::ReceiveData (Ptr<Packet> packet, const WifiMacHeader & header)
+HwmpProtocolMac::ReceiveData (Ptr<Packet> packet, const WifiMacHeader& header)
 {
   NS_LOG_FUNCTION (this << packet << header);
   NS_ASSERT (header.IsData ());
@@ -80,24 +82,25 @@ HwmpProtocolMac::ReceiveData (Ptr<Packet> packet, const WifiMacHeader & header)
       destination = header.GetAddr3 ();
       break;
     default:
-      NS_FATAL_ERROR (
-        "6-address scheme is not yet supported and 4-address extension is not supposed to be used for data frames.");
+      NS_FATAL_ERROR ("6-address scheme is not yet supported and 4-address extension is not "
+                      "supposed to be used for data frames.");
     }
   tag.SetSeqno (meshHdr.GetMeshSeqno ());
   tag.SetTtl (meshHdr.GetMeshTtl ());
   packet->AddPacketTag (tag);
 
-  if ((destination == Mac48Address::GetBroadcast ()) && (m_protocol->DropDataFrame (meshHdr.GetMeshSeqno (),
-                                                                                    source)))
+  if ((destination == Mac48Address::GetBroadcast ())
+      && (m_protocol->DropDataFrame (meshHdr.GetMeshSeqno (), source)))
     {
-      NS_LOG_DEBUG ("Dropping frame; source " << source << " dest " << destination << " seqno " << meshHdr.GetMeshSeqno ());
+      NS_LOG_DEBUG ("Dropping frame; source " << source << " dest " << destination << " seqno "
+                                              << meshHdr.GetMeshSeqno ());
       return false;
     }
   return true;
 }
 
 bool
-HwmpProtocolMac::ReceiveAction (Ptr<Packet> packet, const WifiMacHeader & header)
+HwmpProtocolMac::ReceiveAction (Ptr<Packet> packet, const WifiMacHeader& header)
 {
   NS_LOG_FUNCTION (this << packet << header);
   m_stats.rxMgt++;
@@ -155,8 +158,9 @@ HwmpProtocolMac::ReceiveAction (Ptr<Packet> packet, const WifiMacHeader & header
           NS_ASSERT (perr);
           m_stats.rxPerr++;
           std::vector<HwmpProtocol::FailedDestination> destinations = perr->GetAddressUnitVector ();
-          for (std::vector<HwmpProtocol::FailedDestination>::const_iterator i = destinations.begin (); i
-               != destinations.end (); i++)
+          for (std::vector<HwmpProtocol::FailedDestination>::const_iterator i
+               = destinations.begin ();
+               i != destinations.end (); i++)
             {
               failedDestinations.push_back (*i);
             }
@@ -164,14 +168,15 @@ HwmpProtocolMac::ReceiveAction (Ptr<Packet> packet, const WifiMacHeader & header
     }
   if (failedDestinations.size () > 0)
     {
-      m_protocol->ReceivePerr (failedDestinations, header.GetAddr2 (), m_ifIndex, header.GetAddr3 ());
+      m_protocol->ReceivePerr (failedDestinations, header.GetAddr2 (), m_ifIndex,
+                               header.GetAddr3 ());
     }
   NS_ASSERT (packet->GetSize () == 0);
   return false;
 }
 
 bool
-HwmpProtocolMac::Receive (Ptr<Packet> packet, const WifiMacHeader & header)
+HwmpProtocolMac::Receive (Ptr<Packet> packet, const WifiMacHeader& header)
 {
   NS_LOG_FUNCTION (this << packet << header);
   if (header.IsData ())
@@ -191,7 +196,7 @@ HwmpProtocolMac::Receive (Ptr<Packet> packet, const WifiMacHeader & header)
     }
 }
 bool
-HwmpProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader & header, Mac48Address from,
+HwmpProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader& header, Mac48Address from,
                                        Mac48Address to)
 {
   NS_LOG_FUNCTION (this << packet << header << from << to);
@@ -244,14 +249,14 @@ HwmpProtocolMac::SendPreqVector (std::vector<IePreq> preq)
     }
   packet->AddHeader (elements);
   packet->AddHeader (GetWifiActionHeader ());
-  //create 802.11 header:
+  // create 802.11 header:
   WifiMacHeader hdr;
   hdr.SetType (WIFI_MAC_MGT_ACTION);
   hdr.SetDsNotFrom ();
   hdr.SetDsNotTo ();
   hdr.SetAddr2 (m_parent->GetAddress ());
   hdr.SetAddr3 (m_protocol->GetAddress ());
-  //Send Management frame
+  // Send Management frame
   std::vector<Mac48Address> receivers = m_protocol->GetPreqReceivers (m_ifIndex);
   for (std::vector<Mac48Address>::const_iterator i = receivers.begin (); i != receivers.end (); i++)
     {
@@ -263,7 +268,8 @@ HwmpProtocolMac::SendPreqVector (std::vector<IePreq> preq)
     }
 }
 void
-HwmpProtocolMac::RequestDestination (Mac48Address dst, uint32_t originator_seqno, uint32_t dst_seqno)
+HwmpProtocolMac::RequestDestination (Mac48Address dst, uint32_t originator_seqno,
+                                     uint32_t dst_seqno)
 {
   NS_LOG_FUNCTION (this << dst << originator_seqno << dst_seqno);
   for (std::vector<IePreq>::iterator i = m_myPreq.begin (); i != m_myPreq.end (); i++)
@@ -273,7 +279,8 @@ HwmpProtocolMac::RequestDestination (Mac48Address dst, uint32_t originator_seqno
           continue;
         }
       NS_ASSERT (i->GetDestCount () > 0);
-      i->AddDestinationAddressElement (m_protocol->GetDoFlag (), m_protocol->GetRfFlag (), dst, dst_seqno);
+      i->AddDestinationAddressElement (m_protocol->GetDoFlag (), m_protocol->GetRfFlag (), dst,
+                                       dst_seqno);
     }
   IePreq preq;
   preq.SetHopcount (0);
@@ -282,7 +289,8 @@ HwmpProtocolMac::RequestDestination (Mac48Address dst, uint32_t originator_seqno
   preq.SetOriginatorAddress (m_protocol->GetAddress ());
   preq.SetOriginatorSeqNumber (originator_seqno);
   preq.SetLifetime (m_protocol->GetActivePathLifetime ());
-  preq.AddDestinationAddressElement (m_protocol->GetDoFlag (), m_protocol->GetRfFlag (), dst, dst_seqno);
+  preq.AddDestinationAddressElement (m_protocol->GetDoFlag (), m_protocol->GetRfFlag (), dst,
+                                     dst_seqno);
   m_myPreq.push_back (preq);
   SendMyPreq ();
 }
@@ -298,9 +306,10 @@ HwmpProtocolMac::SendMyPreq ()
     {
       return;
     }
-  //reschedule sending PREQ
+  // reschedule sending PREQ
   NS_ASSERT (!m_preqTimer.IsRunning ());
-  m_preqTimer = Simulator::Schedule (m_protocol->GetPreqMinInterval (), &HwmpProtocolMac::SendMyPreq, this);
+  m_preqTimer
+      = Simulator::Schedule (m_protocol->GetPreqMinInterval (), &HwmpProtocolMac::SendMyPreq, this);
   SendPreqVector (m_myPreq);
   m_myPreq.clear ();
 }
@@ -308,13 +317,13 @@ void
 HwmpProtocolMac::SendPrep (IePrep prep, Mac48Address receiver)
 {
   NS_LOG_FUNCTION (this << receiver);
-  //Create packet
+  // Create packet
   Ptr<Packet> packet = Create<Packet> ();
   MeshInformationElementVector elements;
   elements.AddInformationElement (Ptr<IePrep> (&prep));
   packet->AddHeader (elements);
   packet->AddHeader (GetWifiActionHeader ());
-  //create 802.11 header:
+  // create 802.11 header:
   WifiMacHeader hdr;
   hdr.SetType (WIFI_MAC_MGT_ACTION);
   hdr.SetDsNotFrom ();
@@ -322,22 +331,22 @@ HwmpProtocolMac::SendPrep (IePrep prep, Mac48Address receiver)
   hdr.SetAddr1 (receiver);
   hdr.SetAddr2 (m_parent->GetAddress ());
   hdr.SetAddr3 (m_protocol->GetAddress ());
-  //Send Management frame
+  // Send Management frame
   m_stats.txPrep++;
   m_stats.txMgt++;
   m_stats.txMgtBytes += packet->GetSize ();
   m_parent->SendManagementFrame (packet, hdr);
 }
 void
-HwmpProtocolMac::ForwardPerr (std::vector<HwmpProtocol::FailedDestination> failedDestinations, std::vector<
-                                Mac48Address> receivers)
+HwmpProtocolMac::ForwardPerr (std::vector<HwmpProtocol::FailedDestination> failedDestinations,
+                              std::vector<Mac48Address> receivers)
 {
   NS_LOG_FUNCTION (this);
   Ptr<Packet> packet = Create<Packet> ();
-  Ptr<IePerr> perr = Create <IePerr> ();
+  Ptr<IePerr> perr = Create<IePerr> ();
   MeshInformationElementVector elements;
-  for (std::vector<HwmpProtocol::FailedDestination>::const_iterator i = failedDestinations.begin (); i
-       != failedDestinations.end (); i++)
+  for (std::vector<HwmpProtocol::FailedDestination>::const_iterator i = failedDestinations.begin ();
+       i != failedDestinations.end (); i++)
     {
       if (!perr->IsFull ())
         {
@@ -355,7 +364,7 @@ HwmpProtocolMac::ForwardPerr (std::vector<HwmpProtocol::FailedDestination> faile
     }
   packet->AddHeader (elements);
   packet->AddHeader (GetWifiActionHeader ());
-  //create 802.11 header:
+  // create 802.11 header:
   WifiMacHeader hdr;
   hdr.SetType (WIFI_MAC_MGT_ACTION);
   hdr.SetDsNotFrom ();
@@ -367,7 +376,7 @@ HwmpProtocolMac::ForwardPerr (std::vector<HwmpProtocol::FailedDestination> faile
       receivers.clear ();
       receivers.push_back (Mac48Address::GetBroadcast ());
     }
-  //Send Management frame
+  // Send Management frame
   for (std::vector<Mac48Address>::const_iterator i = receivers.begin (); i != receivers.end (); i++)
     {
       //
@@ -383,19 +392,19 @@ HwmpProtocolMac::ForwardPerr (std::vector<HwmpProtocol::FailedDestination> faile
     }
 }
 void
-HwmpProtocolMac::InitiatePerr (std::vector<HwmpProtocol::FailedDestination> failedDestinations, std::vector<
-                                 Mac48Address> receivers)
+HwmpProtocolMac::InitiatePerr (std::vector<HwmpProtocol::FailedDestination> failedDestinations,
+                               std::vector<Mac48Address> receivers)
 {
   NS_LOG_FUNCTION (this);
-  //All duplicates in PERR are checked here, and there is no reason to
-  //check it at any other place
+  // All duplicates in PERR are checked here, and there is no reason to
+  // check it at any other place
   {
     std::vector<Mac48Address>::const_iterator end = receivers.end ();
     for (std::vector<Mac48Address>::const_iterator i = receivers.begin (); i != end; i++)
       {
         bool should_add = true;
-        for (std::vector<Mac48Address>::const_iterator j = m_myPerr.receivers.begin (); j
-             != m_myPerr.receivers.end (); j++)
+        for (std::vector<Mac48Address>::const_iterator j = m_myPerr.receivers.begin ();
+             j != m_myPerr.receivers.end (); j++)
           {
             if ((*i) == (*j))
               {
@@ -411,11 +420,14 @@ HwmpProtocolMac::InitiatePerr (std::vector<HwmpProtocol::FailedDestination> fail
   }
   {
     std::vector<HwmpProtocol::FailedDestination>::const_iterator end = failedDestinations.end ();
-    for (std::vector<HwmpProtocol::FailedDestination>::const_iterator i = failedDestinations.begin (); i != end; i++)
+    for (std::vector<HwmpProtocol::FailedDestination>::const_iterator i
+         = failedDestinations.begin ();
+         i != end; i++)
       {
         bool should_add = true;
-        for (std::vector<HwmpProtocol::FailedDestination>::const_iterator j = m_myPerr.destinations.begin (); j
-             != m_myPerr.destinations.end (); j++)
+        for (std::vector<HwmpProtocol::FailedDestination>::const_iterator j
+             = m_myPerr.destinations.begin ();
+             j != m_myPerr.destinations.end (); j++)
           {
             if (((*i).destination == (*j).destination) && ((*j).seqnum > (*i).seqnum))
               {
@@ -439,7 +451,8 @@ HwmpProtocolMac::SendMyPerr ()
     {
       return;
     }
-  m_perrTimer = Simulator::Schedule (m_protocol->GetPerrMinInterval (), &HwmpProtocolMac::SendMyPerr, this);
+  m_perrTimer
+      = Simulator::Schedule (m_protocol->GetPerrMinInterval (), &HwmpProtocolMac::SendMyPerr, this);
   ForwardPerr (m_myPerr.destinations, m_myPerr.receivers);
   m_myPerr.destinations.clear ();
   m_myPerr.receivers.clear ();
@@ -454,35 +467,48 @@ HwmpProtocolMac::GetChannelId () const
 {
   return m_parent->GetFrequencyChannel ();
 }
-HwmpProtocolMac::Statistics::Statistics () :
-  txPreq (0), rxPreq (0), txPrep (0), rxPrep (0), txPerr (0), rxPerr (0), txMgt (0), txMgtBytes (0),
-  rxMgt (0), rxMgtBytes (0), txData (0), txDataBytes (0), rxData (0), rxDataBytes (0)
+HwmpProtocolMac::Statistics::Statistics ()
+    : txPreq (0)
+    , rxPreq (0)
+    , txPrep (0)
+    , rxPrep (0)
+    , txPerr (0)
+    , rxPerr (0)
+    , txMgt (0)
+    , txMgtBytes (0)
+    , rxMgt (0)
+    , rxMgtBytes (0)
+    , txData (0)
+    , txDataBytes (0)
+    , rxData (0)
+    , rxDataBytes (0)
 {
 }
 void
-HwmpProtocolMac::Statistics::Print (std::ostream & os) const
+HwmpProtocolMac::Statistics::Print (std::ostream& os) const
 {
   os << "<Statistics "
-  "txPreq= \"" << txPreq << "\"" << std::endl <<
-  "txPrep=\"" << txPrep << "\"" << std::endl <<
-  "txPerr=\"" << txPerr << "\"" << std::endl <<
-  "rxPreq=\"" << rxPreq << "\"" << std::endl <<
-  "rxPrep=\"" << rxPrep << "\"" << std::endl <<
-  "rxPerr=\"" << rxPerr << "\"" << std::endl <<
-  "txMgt=\"" << txMgt << "\"" << std::endl <<
-  "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
-  "rxMgt=\"" << rxMgt << "\"" << std::endl <<
-  "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
-  "txData=\"" << txData << "\"" << std::endl <<
-  "txDataBytes=\"" << txDataBytes << "\"" << std::endl <<
-  "rxData=\"" << rxData << "\"" << std::endl <<
-  "rxDataBytes=\"" << rxDataBytes << "\"/>" << std::endl;
+        "txPreq= \""
+     << txPreq << "\"" << std::endl
+     << "txPrep=\"" << txPrep << "\"" << std::endl
+     << "txPerr=\"" << txPerr << "\"" << std::endl
+     << "rxPreq=\"" << rxPreq << "\"" << std::endl
+     << "rxPrep=\"" << rxPrep << "\"" << std::endl
+     << "rxPerr=\"" << rxPerr << "\"" << std::endl
+     << "txMgt=\"" << txMgt << "\"" << std::endl
+     << "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl
+     << "rxMgt=\"" << rxMgt << "\"" << std::endl
+     << "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl
+     << "txData=\"" << txData << "\"" << std::endl
+     << "txDataBytes=\"" << txDataBytes << "\"" << std::endl
+     << "rxData=\"" << rxData << "\"" << std::endl
+     << "rxDataBytes=\"" << rxDataBytes << "\"/>" << std::endl;
 }
 void
-HwmpProtocolMac::Report (std::ostream & os) const
+HwmpProtocolMac::Report (std::ostream& os) const
 {
-  os << "<HwmpProtocolMac" << std::endl <<
-  "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
+  os << "<HwmpProtocolMac" << std::endl
+     << "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</HwmpProtocolMac>" << std::endl;
 }
@@ -498,7 +524,6 @@ HwmpProtocolMac::AssignStreams (int64_t stream)
 {
   return m_protocol->AssignStreams (stream);
 }
-
 
 } // namespace dot11s
 } // namespace ns3

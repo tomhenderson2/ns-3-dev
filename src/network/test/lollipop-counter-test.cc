@@ -18,12 +18,11 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
+#include "ns3/lollipop-counter.h"
 #include "ns3/test.h"
 
-#include "ns3/lollipop-counter.h"
-
-#include <string>
 #include <limits>
+#include <string>
 
 using namespace ns3;
 
@@ -35,22 +34,19 @@ using namespace ns3;
  */
 class LollipopCounterTest : public TestCase
 {
-
 public:
   virtual void DoRun (void);
   LollipopCounterTest ();
-
 };
 
 LollipopCounterTest::LollipopCounterTest ()
-  : TestCase ("Lollipop Counter implementation")
+    : TestCase ("Lollipop Counter implementation")
 {
 }
 
 void
 LollipopCounterTest::DoRun (void)
 {
-
   LollipopCounter<uint8_t> counter8a;
   LollipopCounter<uint8_t> counter8b;
 
@@ -58,7 +54,6 @@ LollipopCounterTest::DoRun (void)
   bool lesser;
   bool equal;
   bool isComparable;
-
 
   // tests with uint8_t
   counter8a = 240;
@@ -148,9 +143,7 @@ LollipopCounterTest::DoRun (void)
   counter8b = ++counter8a;
   NS_TEST_EXPECT_MSG_EQ ((0 == counter8b), true, "Correct interpretation of prefix operator");
   NS_TEST_EXPECT_MSG_EQ ((0 == counter8a), true, "Correct interpretation of prefix operator");
-
 }
-
 
 /**
  * \ingroup network-test
@@ -162,13 +155,15 @@ class LolipopCounterTestSuite : public TestSuite
 {
 public:
   LolipopCounterTestSuite ();
+
 private:
 };
 
 LolipopCounterTestSuite::LolipopCounterTestSuite ()
-  : TestSuite ("lollipop-counter", UNIT)
+    : TestSuite ("lollipop-counter", UNIT)
 {
   AddTestCase (new LollipopCounterTest (), TestCase::QUICK);
 }
 
-static LolipopCounterTestSuite g_lollipopCounterTestSuite; //!< Static variable for test initialization
+static LolipopCounterTestSuite
+    g_lollipopCounterTestSuite; //!< Static variable for test initialization

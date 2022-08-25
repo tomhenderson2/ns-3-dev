@@ -22,13 +22,12 @@
 #ifndef LTE_ENB_CPHY_SAP_H
 #define LTE_ENB_CPHY_SAP_H
 
-#include <stdint.h>
-#include <ns3/ptr.h>
-
 #include <ns3/lte-rrc-sap.h>
+#include <ns3/ptr.h>
+#include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class LteEnbNetDevice;
 
 /**
@@ -40,7 +39,6 @@ class LteEnbNetDevice;
 class LteEnbCphySapProvider
 {
 public:
-
   /**
    * destructor
    */
@@ -118,24 +116,20 @@ public:
   virtual int8_t GetReferenceSignalPower () = 0;
 };
 
-
 /**
  * Service Access Point (SAP) offered by the UE PHY to the UE RRC for control purposes
  *
  * This is the CPHY SAP User, i.e., the part of the SAP that contains the RRC
  * methods called by the PHY
-*/
+ */
 class LteEnbCphySapUser
 {
 public:
-
   /**
    * destructor
    */
   virtual ~LteEnbCphySapUser ();
-
 };
-
 
 /**
  * Template for the implementation of the LteEnbCphySapProvider as a member
@@ -160,8 +154,8 @@ public:
   virtual void AddUe (uint16_t rnti);
   virtual void RemoveUe (uint16_t rnti);
   virtual void SetPa (uint16_t rnti, double pa);
-  virtual void SetTransmissionMode (uint16_t  rnti, uint8_t txMode);
-  virtual void SetSrsConfigurationIndex (uint16_t  rnti, uint16_t srsCi);
+  virtual void SetTransmissionMode (uint16_t rnti, uint8_t txMode);
+  virtual void SetSrsConfigurationIndex (uint16_t rnti, uint16_t srsCi);
   virtual void SetMasterInformationBlock (LteRrcSap::MasterInformationBlock mib);
   virtual void SetSystemInformationBlockType1 (LteRrcSap::SystemInformationBlockType1 sib1);
   virtual int8_t GetReferenceSignalPower ();
@@ -173,7 +167,7 @@ private:
 
 template <class C>
 MemberLteEnbCphySapProvider<C>::MemberLteEnbCphySapProvider (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -188,7 +182,6 @@ MemberLteEnbCphySapProvider<C>::SetCellId (uint16_t cellId)
 {
   m_owner->DoSetCellId (cellId);
 }
-
 
 template <class C>
 void
@@ -227,14 +220,14 @@ MemberLteEnbCphySapProvider<C>::SetPa (uint16_t rnti, double pa)
 
 template <class C>
 void
-MemberLteEnbCphySapProvider<C>::SetTransmissionMode (uint16_t  rnti, uint8_t txMode)
+MemberLteEnbCphySapProvider<C>::SetTransmissionMode (uint16_t rnti, uint8_t txMode)
 {
   m_owner->DoSetTransmissionMode (rnti, txMode);
 }
 
 template <class C>
 void
-MemberLteEnbCphySapProvider<C>::SetSrsConfigurationIndex (uint16_t  rnti, uint16_t srsCi)
+MemberLteEnbCphySapProvider<C>::SetSrsConfigurationIndex (uint16_t rnti, uint16_t srsCi)
 {
   m_owner->DoSetSrsConfigurationIndex (rnti, srsCi);
 }
@@ -248,7 +241,8 @@ MemberLteEnbCphySapProvider<C>::SetMasterInformationBlock (LteRrcSap::MasterInfo
 
 template <class C>
 void
-MemberLteEnbCphySapProvider<C>::SetSystemInformationBlockType1 (LteRrcSap::SystemInformationBlockType1 sib1)
+MemberLteEnbCphySapProvider<C>::SetSystemInformationBlockType1 (
+    LteRrcSap::SystemInformationBlockType1 sib1)
 {
   m_owner->DoSetSystemInformationBlockType1 (sib1);
 }
@@ -285,7 +279,7 @@ private:
 
 template <class C>
 MemberLteEnbCphySapUser<C>::MemberLteEnbCphySapUser (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -294,12 +288,6 @@ MemberLteEnbCphySapUser<C>::MemberLteEnbCphySapUser ()
 {
 }
 
-
-
-
-
-
 } // namespace ns3
-
 
 #endif // LTE_ENB_CPHY_SAP_H

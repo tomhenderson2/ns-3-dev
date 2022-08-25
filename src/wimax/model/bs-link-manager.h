@@ -23,15 +23,16 @@
 #ifndef LINK_MANAGER_H
 #define LINK_MANAGER_H
 
-#include <stdint.h>
-#include "wimax-net-device.h"
 #include "bs-net-device.h"
-#include "ns3/event-id.h"
 #include "cid.h"
 #include "mac-messages.h"
+#include "ns3/event-id.h"
+#include "wimax-net-device.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  *
@@ -54,8 +55,8 @@ public:
   ~BSLinkManager (void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BSLinkManager (const BSLinkManager &) = delete;
-  BSLinkManager &operator= (const BSLinkManager &) = delete;
+  BSLinkManager (const BSLinkManager&) = delete;
+  BSLinkManager& operator= (const BSLinkManager&) = delete;
 
   /**
    * \return the ranging opportunities to allocate
@@ -73,11 +74,12 @@ public:
 
   void ProcessRangingRequest (Cid cid, RngReq rngreq);
   /**
-   * \brief Verifies at the end of an invited ranging interval if SS sent ranging message in it or not
-   * \param cid the connection identifier in which the ranging message was received
-   * \param uiuc the ranging
+   * \brief Verifies at the end of an invited ranging interval if SS sent ranging message in it or
+   * not \param cid the connection identifier in which the ranging message was received \param uiuc
+   * the ranging
    */
   void VerifyInvitedRanging (Cid cid, uint8_t uiuc);
+
 private:
   /**
    * Perform ranging function
@@ -91,19 +93,19 @@ private:
    * \param rngreq the ranging request
    * \param rngrsp the ranging response
    */
-  void PerformInitialRanging (Cid cid, RngReq *rngreq, RngRsp *rngrsp);
+  void PerformInitialRanging (Cid cid, RngReq* rngreq, RngRsp* rngrsp);
   /**
    * Perform inivted ranging function
    * \param cid the CID
    * \param rngrsp the ranging response
    */
-  void PerformInvitedRanging (Cid cid, RngRsp *rngrsp);
+  void PerformInvitedRanging (Cid cid, RngRsp* rngrsp);
 
   /**
    * Set parameters to adjust function
    * \param rngrsp the ranging response
    */
-  void SetParametersToAdjust (RngRsp *rngrsp);
+  void SetParametersToAdjust (RngRsp* rngrsp);
   /**
    * Abort ranging function
    * \param cid the CID
@@ -111,27 +113,27 @@ private:
    * \param ssRecord the SS record
    * \param isNewSS true if a new SS
    */
-  void AbortRanging (Cid cid, RngRsp *rngrsp, SSRecord *ssRecord, bool isNewSS);
+  void AbortRanging (Cid cid, RngRsp* rngrsp, SSRecord* ssRecord, bool isNewSS);
   /**
    * Accept ranging function
    * \param cid the CID
    * \param rngrsp the ranging response
    * \param ssRecord the SS record
    */
-  void AcceptRanging (Cid cid, RngRsp *rngrsp, SSRecord *ssRecord);
+  void AcceptRanging (Cid cid, RngRsp* rngrsp, SSRecord* ssRecord);
   /**
    * Continue ranging function
    * \param cid the CID
    * \param rngrsp the ranging response
    * \param ssRecord the SS record
    */
-  void ContinueRanging (Cid cid, RngRsp *rngrsp, SSRecord *ssRecord);
+  void ContinueRanging (Cid cid, RngRsp* rngrsp, SSRecord* ssRecord);
   /**
    * Schedule range response message function
    * \param cid the CID
    * \param rngrsp the ranging response
    */
-  void ScheduleRngRspMessage (Cid cid, RngRsp *rngrsp);
+  void ScheduleRngRspMessage (Cid cid, RngRsp* rngrsp);
   /**
    * Deallocate CIDs function
    * \param cid the CID
@@ -164,7 +166,8 @@ private:
   // ranging parameters
   uint32_t m_signalQuality; ///< signal quality
   uint8_t m_signalQualityThreshold; ///< signal quality threshold
-  int tries; ///< variable to test multiple RNG-REQ by the SS for example undecodable at BS or lost RNG-RSP
+  int tries; ///< variable to test multiple RNG-REQ by the SS for example undecodable at BS or lost
+             ///< RNG-RSP
 };
 
 } // namespace ns3

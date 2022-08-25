@@ -23,14 +23,14 @@
 #define WIFI_RADIO_ENERGY_MODEL_H
 
 #include "ns3/device-energy-model.h"
-#include "ns3/traced-value.h"
 #include "ns3/event-id.h"
 #include "ns3/nstime.h"
+#include "ns3/traced-value.h"
 #include "wifi-phy-listener.h"
 #include "wifi-phy-state.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class WifiTxCurrentModel;
 
 /**
@@ -76,7 +76,6 @@ public:
   void NotifyWakeup (void) override;
   void NotifyOn (void) override;
 
-
 private:
   /**
    * A helper function that makes scheduling m_changeStateCallback possible.
@@ -97,7 +96,6 @@ private:
 
   EventId m_switchToIdleEvent; ///< switch to idle event
 };
-
 
 /**
  * \ingroup energy
@@ -331,8 +329,7 @@ public:
   /**
    * \returns Pointer to the PHY listener.
    */
-  WifiRadioEnergyModelPhyListener * GetPhyListener (void);
-
+  WifiRadioEnergyModelPhyListener* GetPhyListener (void);
 
 private:
   void DoDispose (void);
@@ -373,8 +370,8 @@ private:
   TracedValue<double> m_totalEnergyConsumption;
 
   // State variables.
-  WifiPhyState m_currentState;  ///< current state the radio is in
-  Time m_lastUpdateTime;          ///< time stamp of previous energy update
+  WifiPhyState m_currentState; ///< current state the radio is in
+  Time m_lastUpdateTime; ///< time stamp of previous energy update
 
   uint8_t m_nPendingChangeState; ///< pending state change
 
@@ -385,7 +382,7 @@ private:
   WifiRadioEnergyRechargedCallback m_energyRechargedCallback;
 
   /// WifiPhy listener
-  WifiRadioEnergyModelPhyListener *m_listener;
+  WifiRadioEnergyModelPhyListener* m_listener;
 
   EventId m_switchToOffEvent; ///< switch to off event
 };

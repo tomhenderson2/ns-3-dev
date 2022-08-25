@@ -18,30 +18,31 @@
  * Author: Mitch Watrous (watrous@u.washington.edu)
  */
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <sstream>
-
 #include "gnuplot-helper.h"
+
 #include "ns3/abort.h"
 #include "ns3/assert.h"
 #include "ns3/config.h"
-#include "ns3/log.h"
 #include "ns3/get-wildcard-matches.h"
+#include "ns3/log.h"
 
-namespace ns3 {
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("GnuplotHelper");
 
 GnuplotHelper::GnuplotHelper ()
-  : m_aggregator                     (0),
-    m_plotProbeCount                 (0),
-    m_outputFileNameWithoutExtension ("gnuplot-helper"),
-    m_title                          ("Gnuplot Helper Plot"),
-    m_xLegend                        ("X Values"),
-    m_yLegend                        ("Y Values"),
-    m_terminalType                   ("png")
+    : m_aggregator (0)
+    , m_plotProbeCount (0)
+    , m_outputFileNameWithoutExtension ("gnuplot-helper")
+    , m_title ("Gnuplot Helper Plot")
+    , m_xLegend ("X Values")
+    , m_yLegend ("Y Values")
+    , m_terminalType ("png")
 {
   NS_LOG_FUNCTION (this);
 
@@ -49,18 +50,16 @@ GnuplotHelper::GnuplotHelper ()
   // constructed later when needed.
 }
 
-GnuplotHelper::GnuplotHelper (const std::string &outputFileNameWithoutExtension,
-                              const std::string &title,
-                              const std::string &xLegend,
-                              const std::string &yLegend,
-                              const std::string &terminalType)
-  : m_aggregator                     (0),
-    m_plotProbeCount                 (0),
-    m_outputFileNameWithoutExtension (outputFileNameWithoutExtension),
-    m_title                          (title),
-    m_xLegend                        (xLegend),
-    m_yLegend                        (yLegend),
-    m_terminalType                   (terminalType)
+GnuplotHelper::GnuplotHelper (const std::string& outputFileNameWithoutExtension,
+                              const std::string& title, const std::string& xLegend,
+                              const std::string& yLegend, const std::string& terminalType)
+    : m_aggregator (0)
+    , m_plotProbeCount (0)
+    , m_outputFileNameWithoutExtension (outputFileNameWithoutExtension)
+    , m_title (title)
+    , m_xLegend (xLegend)
+    , m_yLegend (yLegend)
+    , m_terminalType (terminalType)
 {
   NS_LOG_FUNCTION (this);
 
@@ -74,38 +73,34 @@ GnuplotHelper::~GnuplotHelper ()
 }
 
 void
-GnuplotHelper::ConfigurePlot (const std::string &outputFileNameWithoutExtension,
-                              const std::string &title,
-                              const std::string &xLegend,
-                              const std::string &yLegend,
-                              const std::string &terminalType)
+GnuplotHelper::ConfigurePlot (const std::string& outputFileNameWithoutExtension,
+                              const std::string& title, const std::string& xLegend,
+                              const std::string& yLegend, const std::string& terminalType)
 {
-  NS_LOG_FUNCTION (this << outputFileNameWithoutExtension << title
-                        << xLegend << yLegend <<  terminalType);
+  NS_LOG_FUNCTION (this << outputFileNameWithoutExtension << title << xLegend << yLegend
+                        << terminalType);
 
   // See if an aggregator has already been constructed.
   if (m_aggregator)
     {
-      NS_LOG_WARN ("An existing aggregator object " << m_aggregator <<
-                   " may be destroyed if no references remain.");
+      NS_LOG_WARN ("An existing aggregator object "
+                   << m_aggregator << " may be destroyed if no references remain.");
     }
 
   // Store these so that they can be used to construct the aggregator.
   m_outputFileNameWithoutExtension = outputFileNameWithoutExtension;
-  m_title                          = title;
-  m_xLegend                        = xLegend;
-  m_yLegend                        = yLegend;
-  m_terminalType                   = terminalType;
+  m_title = title;
+  m_xLegend = xLegend;
+  m_yLegend = yLegend;
+  m_terminalType = terminalType;
 
   // Construct the aggregator.
   ConstructAggregator ();
 }
 
 void
-GnuplotHelper::PlotProbe (const std::string &typeId,
-                          const std::string &path,
-                          const std::string &probeTraceSource,
-                          const std::string &title,
+GnuplotHelper::PlotProbe (const std::string& typeId, const std::string& path,
+                          const std::string& probeTraceSource, const std::string& title,
                           enum GnuplotAggregator::KeyLocation keyLocation)
 {
   NS_LOG_FUNCTION (this << typeId << path << probeTraceSource << title << keyLocation);
@@ -114,7 +109,7 @@ GnuplotHelper::PlotProbe (const std::string &typeId,
   Ptr<GnuplotAggregator> aggregator = GetAggregator ();
 
   // Add a subtitle to the title to show the trace source's path.
-  aggregator->SetTitle ( m_title + " \\n\\nTrace Source Path: " + path);
+  aggregator->SetTitle (m_title + " \\n\\nTrace Source Path: " + path);
 
   // Set the default dataset plotting style for the values.
   aggregator->Set2dDatasetDefaultStyle (Gnuplot2dDataset::LINES_POINTS);
@@ -162,11 +157,7 @@ GnuplotHelper::PlotProbe (const std::string &typeId,
       // is only one matching config path.  There is no need to find
       // the wildcard matches because the passed in path has none.
       matchIdentifier = "0";
-      ConnectProbeToAggregator (typeId,
-                                matchIdentifier,
-                                path,
-                                probeTraceSource,
-                                title);
+      ConnectProbeToAggregator (typeId, matchIdentifier, path, probeTraceSource, title);
     }
   else if (matchCount > 0)
     {
@@ -182,15 +173,10 @@ GnuplotHelper::PlotProbe (const std::string &typeId,
           // of the wildcards.
           std::string wildcardSeparator = " ";
           std::string matchedPath = matches.GetMatchedPath (i) + lastToken;
-          std::string wildcardMatches = GetWildcardMatches (path,
-                                                            matchedPath,
-                                                            wildcardSeparator);
+          std::string wildcardMatches = GetWildcardMatches (path, matchedPath, wildcardSeparator);
 
           // Connect the probe to the aggregator for this match.
-          ConnectProbeToAggregator (typeId,
-                                    matchIdentifier,
-                                    matchedPath,
-                                    probeTraceSource,
+          ConnectProbeToAggregator (typeId, matchIdentifier, matchedPath, probeTraceSource,
                                     title + "-" + wildcardMatches);
         }
     }
@@ -202,9 +188,8 @@ GnuplotHelper::PlotProbe (const std::string &typeId,
 }
 
 void
-GnuplotHelper::AddProbe (const std::string &typeId,
-                         const std::string &probeName,
-                         const std::string &path)
+GnuplotHelper::AddProbe (const std::string& typeId, const std::string& probeName,
+                         const std::string& path)
 {
   NS_LOG_FUNCTION (this << typeId << probeName << path);
 
@@ -238,7 +223,7 @@ GnuplotHelper::AddProbe (const std::string &typeId,
 }
 
 void
-GnuplotHelper::AddTimeSeriesAdaptor (const std::string &adaptorName)
+GnuplotHelper::AddTimeSeriesAdaptor (const std::string& adaptorName)
 {
   NS_LOG_FUNCTION (this << adaptorName);
 
@@ -262,7 +247,8 @@ Ptr<Probe>
 GnuplotHelper::GetProbe (std::string probeName) const
 {
   // Look for the probe.
-  std::map<std::string, std::pair <Ptr<Probe>, std::string> >::const_iterator mapIterator = m_probeMap.find (probeName);
+  std::map<std::string, std::pair<Ptr<Probe>, std::string>>::const_iterator mapIterator
+      = m_probeMap.find (probeName);
 
   // Return the probe if it has been added.
   if (mapIterator != m_probeMap.end ())
@@ -307,14 +293,13 @@ GnuplotHelper::ConstructAggregator ()
 }
 
 void
-GnuplotHelper::ConnectProbeToAggregator (const std::string &typeId,
-                                         const std::string &matchIdentifier,
-                                         const std::string &path,
-                                         const std::string &probeTraceSource,
-                                         const std::string &title)
+GnuplotHelper::ConnectProbeToAggregator (const std::string& typeId,
+                                         const std::string& matchIdentifier,
+                                         const std::string& path,
+                                         const std::string& probeTraceSource,
+                                         const std::string& title)
 {
-  NS_LOG_FUNCTION (this << typeId << matchIdentifier << path << probeTraceSource
-                        << title);
+  NS_LOG_FUNCTION (this << typeId << matchIdentifier << path << probeTraceSource << title);
 
   Ptr<GnuplotAggregator> aggregator = GetAggregator ();
 
@@ -327,8 +312,7 @@ GnuplotHelper::ConnectProbeToAggregator (const std::string &typeId,
   std::string probeName = probeNameStream.str ();
 
   // Create a unique dataset context string for this probe.
-  std::string probeContext = probeName
-    + "/" + matchIdentifier + "/" + probeTraceSource;
+  std::string probeContext = probeName + "/" + matchIdentifier + "/" + probeTraceSource;
 
   // Add the probe to the map of probes, which will keep the probe in
   // memory after this function ends.
@@ -342,89 +326,77 @@ GnuplotHelper::ConnectProbeToAggregator (const std::string &typeId,
   // Connect the probe to the adaptor.
   if (m_probeMap[probeName].second == "ns3::DoubleProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkDouble,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkDouble, m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::BooleanProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkBoolean,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource, MakeCallback (&TimeSeriesAdaptor::TraceSinkBoolean,
+                                          m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::PacketProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource, MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                                          m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::ApplicationPacketProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource, MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                                          m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Ipv4PacketProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource, MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                                          m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Ipv6PacketProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource, MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                                          m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Uinteger8Probe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger8,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource, MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger8,
+                                          m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Uinteger16Probe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger16,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource, MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger16,
+                                          m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Uinteger32Probe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource, MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                                          m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::TimeProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkDouble,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkDouble, m_timeSeriesAdaptorMap[probeContext]));
     }
   else
     {
-      NS_FATAL_ERROR ("Unknown probe type " << m_probeMap[probeName].second << "; need to add support in the helper for this");
+      NS_FATAL_ERROR ("Unknown probe type " << m_probeMap[probeName].second
+                                            << "; need to add support in the helper for this");
     }
 
   // Connect the adaptor to the aggregator.
   std::string adaptorTraceSource = "Output";
-  m_timeSeriesAdaptorMap[probeContext]->TraceConnect
-    (adaptorTraceSource,
-    probeContext,
-    MakeCallback (&GnuplotAggregator::Write2d, aggregator));
+  m_timeSeriesAdaptorMap[probeContext]->TraceConnect (
+      adaptorTraceSource, probeContext, MakeCallback (&GnuplotAggregator::Write2d, aggregator));
 
   // Add the dataset to the plot.
   aggregator->Add2dDataset (probeContext, title);
 }
 
 } // namespace ns3
-

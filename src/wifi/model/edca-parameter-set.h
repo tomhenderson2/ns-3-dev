@@ -23,8 +23,8 @@
 
 #include "wifi-information-element.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief The EDCA Parameter Set
  * \ingroup wifi
@@ -289,19 +289,18 @@ public:
    */
   uint16_t GetVoTxopLimit (void) const;
 
-
 private:
-  uint8_t m_qosInfo;  ///< QOS info
+  uint8_t m_qosInfo; ///< QOS info
   uint8_t m_reserved; ///< reserved
-  uint32_t m_acBE;    ///< AC_BE
-  uint32_t m_acBK;    ///< AC_BK
-  uint32_t m_acVI;    ///< AC_VI
-  uint32_t m_acVO;    ///< AC_VO
+  uint32_t m_acBE; ///< AC_BE
+  uint32_t m_acBK; ///< AC_BK
+  uint32_t m_acVI; ///< AC_VI
+  uint32_t m_acVO; ///< AC_VO
 
   /// This is used to decide whether this element should be added to the frame or not
   bool m_qosSupported;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* EDCA_PARAMETER_SET_H */

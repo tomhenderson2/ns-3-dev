@@ -15,13 +15,13 @@
  *
  */
 
-#include "ns3/test.h"
-#include "ns3/rtt-estimator.h"
 #include "ns3/attribute.h"
-#include "ns3/nstime.h"
 #include "ns3/config.h"
-#include "ns3/log.h"
 #include "ns3/double.h"
+#include "ns3/log.h"
+#include "ns3/nstime.h"
+#include "ns3/rtt-estimator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -61,7 +61,7 @@ private:
 };
 
 RttEstimatorTestCase::RttEstimatorTestCase ()
-  : TestCase ("Rtt Estimator Test")
+    : TestCase ("Rtt Estimator Test")
 {
 }
 
@@ -77,10 +77,11 @@ void
 RttEstimatorTestCase::CheckValuesWithTolerance (Ptr<RttEstimator> rtt, Time m, Time e, Time v)
 {
   rtt->Measurement (m);
-  NS_TEST_EXPECT_MSG_EQ_TOL (rtt->GetEstimate (), e, Time (NanoSeconds (1)), "Estimate not correct");
-  NS_TEST_EXPECT_MSG_EQ_TOL (rtt->GetVariation (), v, Time (NanoSeconds (1)), "Estimate not correct");
+  NS_TEST_EXPECT_MSG_EQ_TOL (rtt->GetEstimate (), e, Time (NanoSeconds (1)),
+                             "Estimate not correct");
+  NS_TEST_EXPECT_MSG_EQ_TOL (rtt->GetVariation (), v, Time (NanoSeconds (1)),
+                             "Estimate not correct");
 }
-
 
 void
 RttEstimatorTestCase::DoRun (void)
@@ -125,12 +126,15 @@ RttEstimatorTestCase::DoRun (void)
   // Initial value:  SRTT <- measurement; RTTVAR <- measurement/2
   CheckValues (rtt, Time (Seconds (1)), Time (Seconds (1)), Time (MilliSeconds (500)));
   // Subsequent values:  according to RFC 6298
-  CheckValues (rtt, Time (MilliSeconds (1200)), Time (MilliSeconds (1025)), Time (MilliSeconds (425)));
+  CheckValues (rtt, Time (MilliSeconds (1200)), Time (MilliSeconds (1025)),
+               Time (MilliSeconds (425)));
   Ptr<RttEstimator> copy = rtt->Copy ();
-  CheckValues (rtt, Time (MilliSeconds (900)), Time (MicroSeconds (1009375)), Time (MilliSeconds (350)));
+  CheckValues (rtt, Time (MilliSeconds (900)), Time (MicroSeconds (1009375)),
+               Time (MilliSeconds (350)));
 
   // Check behavior of copy; should have inherited state
-  CheckValues (copy, Time (MilliSeconds (900)), Time (MicroSeconds (1009375)), Time (MilliSeconds (350)));
+  CheckValues (copy, Time (MilliSeconds (900)), Time (MicroSeconds (1009375)),
+               Time (MilliSeconds (350)));
 
   // Floating point arithmetic due to alpha and beta settings
   rtt->Reset ();
@@ -139,8 +143,10 @@ RttEstimatorTestCase::DoRun (void)
   ok = rtt->SetAttributeFailSafe ("Beta", DoubleValue (0.1));
   NS_TEST_EXPECT_MSG_EQ (ok, true, "Attribute should be settable");
   CheckValuesWithTolerance (rtt, Time (Seconds (1.2)), Time (Seconds (1.2)), Time (Seconds (0.6)));
-  CheckValuesWithTolerance (rtt, Time (MilliSeconds (950)), Time (MilliSeconds (1175)), Time (MilliSeconds (565)));
-  CheckValuesWithTolerance (rtt, Time (MilliSeconds (1400)), Time (MicroSeconds (1197500)), Time (MilliSeconds (531)));
+  CheckValuesWithTolerance (rtt, Time (MilliSeconds (950)), Time (MilliSeconds (1175)),
+                            Time (MilliSeconds (565)));
+  CheckValuesWithTolerance (rtt, Time (MilliSeconds (1400)), Time (MicroSeconds (1197500)),
+                            Time (MilliSeconds (531)));
 
   // Check boundary values; 0 will not update, 1 will use most recent value
   rtt->Reset ();
@@ -182,12 +188,10 @@ class RttEstimatorTestSuite : public TestSuite
 {
 public:
   RttEstimatorTestSuite ()
-    : TestSuite ("rtt-estimator", UNIT)
+      : TestSuite ("rtt-estimator", UNIT)
   {
     AddTestCase (new RttEstimatorTestCase, TestCase::QUICK);
   }
-
 };
 
-static RttEstimatorTestSuite  g_rttEstimatorTestSuite; //!< Static variable for test initialization
-
+static RttEstimatorTestSuite g_rttEstimatorTestSuite; //!< Static variable for test initialization

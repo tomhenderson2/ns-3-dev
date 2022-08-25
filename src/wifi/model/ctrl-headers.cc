@@ -19,15 +19,16 @@
  */
 
 #include "ctrl-headers.h"
-#include "wifi-tx-vector.h"
-#include "ns3/he-phy.h"
-#include "wifi-utils.h"
+
 #include "ns3/address-utils.h"
+#include "ns3/he-phy.h"
+#include "wifi-tx-vector.h"
+#include "wifi-utils.h"
+
 #include <algorithm>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /***********************************
  *       Block ack request
  ***********************************/
@@ -35,8 +36,8 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (CtrlBAckRequestHeader);
 
 CtrlBAckRequestHeader::CtrlBAckRequestHeader ()
-  : m_barAckPolicy (false),
-    m_barType (BlockAckReqType::BASIC)
+    : m_barAckPolicy (false)
+    , m_barType (BlockAckReqType::BASIC)
 {
 }
 
@@ -48,10 +49,9 @@ TypeId
 CtrlBAckRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::CtrlBAckRequestHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<CtrlBAckRequestHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<CtrlBAckRequestHeader> ();
   return tid;
 }
 
@@ -62,7 +62,7 @@ CtrlBAckRequestHeader::GetInstanceTypeId (void) const
 }
 
 void
-CtrlBAckRequestHeader::Print (std::ostream &os) const
+CtrlBAckRequestHeader::Print (std::ostream& os) const
 {
   os << "TID_INFO=" << m_tidInfo << ", StartingSeq=" << std::hex << m_startingSeq << std::dec;
 }
@@ -71,20 +71,20 @@ uint32_t
 CtrlBAckRequestHeader::GetSerializedSize () const
 {
   uint32_t size = 0;
-  size += 2; //Bar control
+  size += 2; // Bar control
   switch (m_barType.m_variant)
     {
-      case BlockAckReqType::BASIC:
-      case BlockAckReqType::COMPRESSED:
-      case BlockAckReqType::EXTENDED_COMPRESSED:
-        size += 2;
-        break;
-      case BlockAckReqType::MULTI_TID:
-        size += (2 + 2) * (m_tidInfo + 1);
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckReqType::BASIC:
+    case BlockAckReqType::COMPRESSED:
+    case BlockAckReqType::EXTENDED_COMPRESSED:
+      size += 2;
+      break;
+    case BlockAckReqType::MULTI_TID:
+      size += (2 + 2) * (m_tidInfo + 1);
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   return size;
 }
@@ -96,17 +96,17 @@ CtrlBAckRequestHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtolsbU16 (GetBarControl ());
   switch (m_barType.m_variant)
     {
-      case BlockAckReqType::BASIC:
-      case BlockAckReqType::COMPRESSED:
-      case BlockAckReqType::EXTENDED_COMPRESSED:
-        i.WriteHtolsbU16 (GetStartingSequenceControl ());
-        break;
-      case BlockAckReqType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckReqType::BASIC:
+    case BlockAckReqType::COMPRESSED:
+    case BlockAckReqType::EXTENDED_COMPRESSED:
+      i.WriteHtolsbU16 (GetStartingSequenceControl ());
+      break;
+    case BlockAckReqType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
 }
 
@@ -117,17 +117,17 @@ CtrlBAckRequestHeader::Deserialize (Buffer::Iterator start)
   SetBarControl (i.ReadLsbtohU16 ());
   switch (m_barType.m_variant)
     {
-      case BlockAckReqType::BASIC:
-      case BlockAckReqType::COMPRESSED:
-      case BlockAckReqType::EXTENDED_COMPRESSED:
-        SetStartingSequenceControl (i.ReadLsbtohU16 ());
-        break;
-      case BlockAckReqType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckReqType::BASIC:
+    case BlockAckReqType::COMPRESSED:
+    case BlockAckReqType::EXTENDED_COMPRESSED:
+      SetStartingSequenceControl (i.ReadLsbtohU16 ());
+      break;
+    case BlockAckReqType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   return i.GetDistanceFrom (start);
 }
@@ -138,20 +138,20 @@ CtrlBAckRequestHeader::GetBarControl (void) const
   uint16_t res = 0;
   switch (m_barType.m_variant)
     {
-      case BlockAckReqType::BASIC:
-        break;
-      case BlockAckReqType::COMPRESSED:
-        res |= (0x02 << 1);
-        break;
-      case BlockAckReqType::EXTENDED_COMPRESSED:
-        res |= (0x01 << 1);
-        break;
-      case BlockAckReqType::MULTI_TID:
-        res |= (0x03 << 1);
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckReqType::BASIC:
+      break;
+    case BlockAckReqType::COMPRESSED:
+      res |= (0x02 << 1);
+      break;
+    case BlockAckReqType::EXTENDED_COMPRESSED:
+      res |= (0x01 << 1);
+      break;
+    case BlockAckReqType::MULTI_TID:
+      res |= (0x03 << 1);
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   res |= (m_tidInfo << 12) & (0xf << 12);
   return res;
@@ -265,7 +265,6 @@ CtrlBAckRequestHeader::IsMultiTid (void) const
   return m_barType.m_variant == BlockAckReqType::MULTI_TID;
 }
 
-
 /***********************************
  *       Block ack response
  ***********************************/
@@ -273,8 +272,8 @@ CtrlBAckRequestHeader::IsMultiTid (void) const
 NS_OBJECT_ENSURE_REGISTERED (CtrlBAckResponseHeader);
 
 CtrlBAckResponseHeader::CtrlBAckResponseHeader ()
-  : m_baAckPolicy (false),
-    m_tidInfo (0)
+    : m_baAckPolicy (false)
+    , m_tidInfo (0)
 {
   SetType (BlockAckType::BASIC);
 }
@@ -287,10 +286,9 @@ TypeId
 CtrlBAckResponseHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::CtrlBAckResponseHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<CtrlBAckResponseHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<CtrlBAckResponseHeader> ();
   return tid;
 }
 
@@ -301,19 +299,19 @@ CtrlBAckResponseHeader::GetInstanceTypeId (void) const
 }
 
 void
-CtrlBAckResponseHeader::Print (std::ostream &os) const
+CtrlBAckResponseHeader::Print (std::ostream& os) const
 {
   if (m_baType.m_variant != BlockAckType::MULTI_STA)
     {
-      os << "TID_INFO=" << m_tidInfo << ", StartingSeq=0x" << std::hex << m_baInfo[0].m_startingSeq << std::dec;
+      os << "TID_INFO=" << m_tidInfo << ", StartingSeq=0x" << std::hex << m_baInfo[0].m_startingSeq
+         << std::dec;
     }
   else
     {
       for (std::size_t i = 0; i < m_baInfo.size (); i++)
         {
-          os << "{AID=" << GetAid11 (i)
-             << ", TID=" << GetTidInfo (i)
-             << ", StartingSeq=0x" << std::hex << m_baInfo[i].m_startingSeq << std::dec << "}";
+          os << "{AID=" << GetAid11 (i) << ", TID=" << GetTidInfo (i) << ", StartingSeq=0x"
+             << std::hex << m_baInfo[i].m_startingSeq << std::dec << "}";
         }
     }
 }
@@ -324,26 +322,26 @@ CtrlBAckResponseHeader::GetSerializedSize (void) const
   // This method only makes use of the configured BA type, so that functions like
   // GetBlockAckSize () can easily return the size of a Block Ack of a given type
   uint32_t size = 0;
-  size += 2; //BA control
+  size += 2; // BA control
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-        size += (2 + m_baType.m_bitmapLen[0]);
-        break;
-      case BlockAckType::MULTI_TID:
-        size += (2 + 2 + 8) * (m_tidInfo + 1); //Multi-TID block ack
-        break;
-      case BlockAckType::MULTI_STA:
-        for (auto& bitmapLen : m_baType.m_bitmapLen)
-          {
-            size += 2 /* AID TID Info */ + (bitmapLen > 0 ? 2 : 0) /* BA SSC */ + bitmapLen;
-          }
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckType::BASIC:
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+      size += (2 + m_baType.m_bitmapLen[0]);
+      break;
+    case BlockAckType::MULTI_TID:
+      size += (2 + 2 + 8) * (m_tidInfo + 1); // Multi-TID block ack
+      break;
+    case BlockAckType::MULTI_STA:
+      for (auto& bitmapLen : m_baType.m_bitmapLen)
+        {
+          size += 2 /* AID TID Info */ + (bitmapLen > 0 ? 2 : 0) /* BA SSC */ + bitmapLen;
+        }
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   return size;
 }
@@ -355,38 +353,38 @@ CtrlBAckResponseHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtolsbU16 (GetBaControl ());
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-        i.WriteHtolsbU16 (GetStartingSequenceControl ());
-        i = SerializeBitmap (i);
-        break;
-      case BlockAckType::MULTI_STA:
-        for (std::size_t index = 0; index < m_baInfo.size (); index++)
-          {
-            i.WriteHtolsbU16 (m_baInfo[index].m_aidTidInfo);
-            if (GetAid11 (index) != 2045)
-              {
-                if (m_baInfo[index].m_bitmap.size () > 0)
-                  {
-                    i.WriteHtolsbU16 (GetStartingSequenceControl (index));
-                    i = SerializeBitmap (i, index);
-                  }
-              }
-            else
-              {
-                uint32_t reserved = 0;
-                i.WriteHtolsbU32 (reserved);
-                WriteTo (i, m_baInfo[index].m_ra);
-              }
-          }
-        break;
-      case BlockAckType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckType::BASIC:
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+      i.WriteHtolsbU16 (GetStartingSequenceControl ());
+      i = SerializeBitmap (i);
+      break;
+    case BlockAckType::MULTI_STA:
+      for (std::size_t index = 0; index < m_baInfo.size (); index++)
+        {
+          i.WriteHtolsbU16 (m_baInfo[index].m_aidTidInfo);
+          if (GetAid11 (index) != 2045)
+            {
+              if (m_baInfo[index].m_bitmap.size () > 0)
+                {
+                  i.WriteHtolsbU16 (GetStartingSequenceControl (index));
+                  i = SerializeBitmap (i, index);
+                }
+            }
+          else
+            {
+              uint32_t reserved = 0;
+              i.WriteHtolsbU32 (reserved);
+              WriteTo (i, m_baInfo[index].m_ra);
+            }
+        }
+      break;
+    case BlockAckType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
 }
 
@@ -397,51 +395,52 @@ CtrlBAckResponseHeader::Deserialize (Buffer::Iterator start)
   SetBaControl (i.ReadLsbtohU16 ());
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-        SetStartingSequenceControl (i.ReadLsbtohU16 ());
-        i = DeserializeBitmap (i);
-        break;
-      case BlockAckType::MULTI_STA:
-        {
-          std::size_t index = 0;
-          while (i.GetRemainingSize () > 0)
-            {
-              m_baInfo.push_back (BaInfoInstance ());
-              m_baType.m_bitmapLen.push_back (0);  // updated by next call to SetStartingSequenceControl
+    case BlockAckType::BASIC:
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+      SetStartingSequenceControl (i.ReadLsbtohU16 ());
+      i = DeserializeBitmap (i);
+      break;
+    case BlockAckType::MULTI_STA:
+      {
+        std::size_t index = 0;
+        while (i.GetRemainingSize () > 0)
+          {
+            m_baInfo.push_back (BaInfoInstance ());
+            m_baType.m_bitmapLen.push_back (
+                0); // updated by next call to SetStartingSequenceControl
 
-              m_baInfo.back ().m_aidTidInfo = i.ReadLsbtohU16 ();
+            m_baInfo.back ().m_aidTidInfo = i.ReadLsbtohU16 ();
 
-              if (GetAid11 (index) != 2045)
-                {
-                  // the Block Ack Starting Sequence Control and Block Ack Bitmap subfields
-                  // are only present in Block acknowledgement context, i.e., if the Ack Type
-                  // subfield is set to 0 and the TID subfield is set to a value from 0 to 7.
-                  if (!GetAckType (index) && GetTidInfo (index) < 8)
-                    {
-                      SetStartingSequenceControl (i.ReadLsbtohU16 (), index);
-                      i = DeserializeBitmap (i, index);
-                    }
-                }
-              else
-                {
-                  i.ReadLsbtohU32 ();  // next 4 bytes are reserved
-                  ReadFrom (i, m_baInfo.back ().m_ra);
-                  // the length of this Per AID TID Info subfield is 12, so set
-                  // the bitmap length to 8 to simulate the correct size
-                  m_baType.m_bitmapLen.back () = 8;
-                }
-              index++;
-            }
-        }
-        break;
-      case BlockAckType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+            if (GetAid11 (index) != 2045)
+              {
+                // the Block Ack Starting Sequence Control and Block Ack Bitmap subfields
+                // are only present in Block acknowledgement context, i.e., if the Ack Type
+                // subfield is set to 0 and the TID subfield is set to a value from 0 to 7.
+                if (!GetAckType (index) && GetTidInfo (index) < 8)
+                  {
+                    SetStartingSequenceControl (i.ReadLsbtohU16 (), index);
+                    i = DeserializeBitmap (i, index);
+                  }
+              }
+            else
+              {
+                i.ReadLsbtohU32 (); // next 4 bytes are reserved
+                ReadFrom (i, m_baInfo.back ().m_ra);
+                // the length of this Per AID TID Info subfield is 12, so set
+                // the bitmap length to 8 to simulate the correct size
+                m_baType.m_bitmapLen.back () = 8;
+              }
+            index++;
+          }
+      }
+      break;
+    case BlockAckType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   return i.GetDistanceFrom (start);
 }
@@ -460,10 +459,10 @@ CtrlBAckResponseHeader::SetType (BlockAckType type)
 
   for (auto& bitmapLen : m_baType.m_bitmapLen)
     {
-      m_baInfo.push_back ({.m_aidTidInfo = 0,
-                           .m_startingSeq = 0,
-                           .m_bitmap = std::vector<uint8_t> (bitmapLen, 0),
-                           .m_ra = Mac48Address ()});
+      m_baInfo.push_back ({ .m_aidTidInfo = 0,
+                            .m_startingSeq = 0,
+                            .m_bitmap = std::vector<uint8_t> (bitmapLen, 0),
+                            .m_ra = Mac48Address () });
     }
 }
 
@@ -651,23 +650,23 @@ CtrlBAckResponseHeader::GetBaControl (void) const
     }
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-        break;
-      case BlockAckType::COMPRESSED:
-        res |= (0x02 << 1);
-        break;
-      case BlockAckType::EXTENDED_COMPRESSED:
-        res |= (0x01 << 1);
-        break;
-      case BlockAckType::MULTI_TID:
-        res |= (0x03 << 1);
-        break;
-      case BlockAckType::MULTI_STA:
-        res |= (0x0b << 1);
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckType::BASIC:
+      break;
+    case BlockAckType::COMPRESSED:
+      res |= (0x02 << 1);
+      break;
+    case BlockAckType::EXTENDED_COMPRESSED:
+      res |= (0x01 << 1);
+      break;
+    case BlockAckType::MULTI_TID:
+      res |= (0x03 << 1);
+      break;
+    case BlockAckType::MULTI_STA:
+      res |= (0x0b << 1);
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   if (m_baType.m_variant != BlockAckType::MULTI_STA)
     {
@@ -769,11 +768,11 @@ CtrlBAckResponseHeader::SetStartingSequenceControl (uint16_t seqControl, std::si
         }
       if (((seqControl >> 3) & 0x0001) == 0 && ((seqControl >> 1) & 0x0003) == 0)
         {
-          SetType ({BlockAckType::COMPRESSED, {8}});
+          SetType ({ BlockAckType::COMPRESSED, { 8 } });
         }
       else if (((seqControl >> 3) & 0x0001) == 0 && ((seqControl >> 1) & 0x0003) == 2)
         {
-          SetType ({BlockAckType::COMPRESSED, {32}});
+          SetType ({ BlockAckType::COMPRESSED, { 32 } });
         }
       else
         {
@@ -824,21 +823,21 @@ CtrlBAckResponseHeader::SerializeBitmap (Buffer::Iterator start, std::size_t ind
   Buffer::Iterator i = start;
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-      case BlockAckType::MULTI_STA:
-          for (const auto& byte : m_baInfo[index].m_bitmap)
-            {
-              i.WriteU8 (byte);
-            }
-          break;
-      case BlockAckType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckType::BASIC:
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+    case BlockAckType::MULTI_STA:
+      for (const auto& byte : m_baInfo[index].m_bitmap)
+        {
+          i.WriteU8 (byte);
+        }
+      break;
+    case BlockAckType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   return i;
 }
@@ -853,21 +852,21 @@ CtrlBAckResponseHeader::DeserializeBitmap (Buffer::Iterator start, std::size_t i
   Buffer::Iterator i = start;
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-      case BlockAckType::MULTI_STA:
-          for (uint8_t j = 0; j < m_baType.m_bitmapLen[index]; j++)
-            {
-              m_baInfo[index].m_bitmap[j] = i.ReadU8 ();
-            }
-          break;
-      case BlockAckType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckType::BASIC:
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+    case BlockAckType::MULTI_STA:
+      for (uint8_t j = 0; j < m_baType.m_bitmapLen[index]; j++)
+        {
+          m_baInfo[index].m_bitmap[j] = i.ReadU8 ();
+        }
+      break;
+    case BlockAckType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   return i;
 }
@@ -885,25 +884,25 @@ CtrlBAckResponseHeader::SetReceivedPacket (uint16_t seq, std::size_t index)
     }
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-        /* To set correctly basic block ack bitmap we need fragment number too.
-            So if it's not specified, we consider packet not fragmented. */
-        m_baInfo[index].m_bitmap[IndexInBitmap (seq) * 2] |= 0x01;
+    case BlockAckType::BASIC:
+      /* To set correctly basic block ack bitmap we need fragment number too.
+          So if it's not specified, we consider packet not fragmented. */
+      m_baInfo[index].m_bitmap[IndexInBitmap (seq) * 2] |= 0x01;
+      break;
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+    case BlockAckType::MULTI_STA:
+      {
+        uint16_t i = IndexInBitmap (seq, index);
+        m_baInfo[index].m_bitmap[i / 8] |= (uint8_t (0x01) << (i % 8));
         break;
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-      case BlockAckType::MULTI_STA:
-        {
-          uint16_t i = IndexInBitmap (seq, index);
-          m_baInfo[index].m_bitmap[i / 8] |= (uint8_t (0x01) << (i % 8));
-          break;
-        }
-      case BlockAckType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+      }
+    case BlockAckType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
 }
 
@@ -917,21 +916,21 @@ CtrlBAckResponseHeader::SetReceivedFragment (uint16_t seq, uint8_t frag)
     }
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-        m_baInfo[0].m_bitmap[IndexInBitmap (seq) * 2 + frag / 8] |= (0x01 << (frag % 8));
-        break;
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-      case BlockAckType::MULTI_STA:
-        /* We can ignore this...compressed block ack doesn't support
-           acknowledgment of single fragments */
-        break;
-      case BlockAckType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckType::BASIC:
+      m_baInfo[0].m_bitmap[IndexInBitmap (seq) * 2 + frag / 8] |= (0x01 << (frag % 8));
+      break;
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+    case BlockAckType::MULTI_STA:
+      /* We can ignore this...compressed block ack doesn't support
+         acknowledgment of single fragments */
+      break;
+    case BlockAckType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
 }
 
@@ -942,8 +941,8 @@ CtrlBAckResponseHeader::IsPacketReceived (uint16_t seq, std::size_t index) const
                  "index can only be non null for Multi-STA Block Ack");
   NS_ASSERT (index < m_baInfo.size ());
 
-  if (m_baType.m_variant == BlockAckType::MULTI_STA
-      && GetAckType (index) && GetTidInfo (index) == 14)
+  if (m_baType.m_variant == BlockAckType::MULTI_STA && GetAckType (index)
+      && GetTidInfo (index) == 14)
     {
       // All-ack context
       return true;
@@ -954,23 +953,23 @@ CtrlBAckResponseHeader::IsPacketReceived (uint16_t seq, std::size_t index) const
     }
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-        /*It's impossible to say if an entire packet was correctly received. */
-        return false;
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-      case BlockAckType::MULTI_STA:
-        {
-          uint16_t i = IndexInBitmap (seq, index);
-          uint8_t mask = uint8_t (0x01) << (i % 8);
-          return (m_baInfo[index].m_bitmap[i / 8] & mask) != 0;
-        }
-      case BlockAckType::MULTI_TID:
-        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid BA type");
-        break;
+    case BlockAckType::BASIC:
+      /*It's impossible to say if an entire packet was correctly received. */
+      return false;
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+    case BlockAckType::MULTI_STA:
+      {
+        uint16_t i = IndexInBitmap (seq, index);
+        uint8_t mask = uint8_t (0x01) << (i % 8);
+        return (m_baInfo[index].m_bitmap[i / 8] & mask) != 0;
+      }
+    case BlockAckType::MULTI_TID:
+      NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid BA type");
+      break;
     }
   return false;
 }
@@ -985,24 +984,24 @@ CtrlBAckResponseHeader::IsFragmentReceived (uint16_t seq, uint8_t frag) const
     }
   switch (m_baType.m_variant)
     {
-      case BlockAckType::BASIC:
-        return (m_baInfo[0].m_bitmap[IndexInBitmap (seq) * 2 + frag / 8] & (0x01 << (frag % 8))) != 0;
-      case BlockAckType::COMPRESSED:
-      case BlockAckType::EXTENDED_COMPRESSED:
-      case BlockAckType::MULTI_STA:
-        /* We can ignore this...compressed block ack doesn't support
-           acknowledgement of single fragments */
-        return false;
-      case BlockAckType::MULTI_TID:
-        {
-          NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
-          break;
-        }
-      default:
-        {
-          NS_FATAL_ERROR ("Invalid BA type");
-          break;
-        }
+    case BlockAckType::BASIC:
+      return (m_baInfo[0].m_bitmap[IndexInBitmap (seq) * 2 + frag / 8] & (0x01 << (frag % 8))) != 0;
+    case BlockAckType::COMPRESSED:
+    case BlockAckType::EXTENDED_COMPRESSED:
+    case BlockAckType::MULTI_STA:
+      /* We can ignore this...compressed block ack doesn't support
+         acknowledgement of single fragments */
+      return false;
+    case BlockAckType::MULTI_TID:
+      {
+        NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
+        break;
+      }
+    default:
+      {
+        NS_FATAL_ERROR ("Invalid BA type");
+        break;
+      }
     }
   return false;
 }
@@ -1068,20 +1067,19 @@ CtrlBAckResponseHeader::ResetBitmap (std::size_t index)
   m_baInfo[index].m_bitmap.assign (m_baType.m_bitmapLen[index], 0);
 }
 
-
 /***********************************
  * Trigger frame - User Info field
  ***********************************/
 
 CtrlTriggerUserInfoField::CtrlTriggerUserInfoField (uint8_t triggerType)
-  : m_aid12 (0),
-    m_ruAllocation (0),
-    m_ulFecCodingType (false),
-    m_ulMcs (0),
-    m_ulDcm (false),
-    m_ulTargetRssi (0),
-    m_triggerType (triggerType),
-    m_basicTriggerDependentUserInfo (0)
+    : m_aid12 (0)
+    , m_ruAllocation (0)
+    , m_ulFecCodingType (false)
+    , m_ulMcs (0)
+    , m_ulDcm (false)
+    , m_ulTargetRssi (0)
+    , m_triggerType (triggerType)
+    , m_basicTriggerDependentUserInfo (0)
 {
   memset (&m_bits26To31, 0, sizeof (m_bits26To31));
 }
@@ -1114,26 +1112,28 @@ CtrlTriggerUserInfoField::operator= (const CtrlTriggerUserInfoField& userInfo)
 }
 
 void
-CtrlTriggerUserInfoField::Print (std::ostream &os) const
+CtrlTriggerUserInfoField::Print (std::ostream& os) const
 {
-  os << ", USER_INFO AID=" << m_aid12 << ", RU_Allocation=" << +m_ruAllocation << ", MCS=" << +m_ulMcs;
+  os << ", USER_INFO AID=" << m_aid12 << ", RU_Allocation=" << +m_ruAllocation
+     << ", MCS=" << +m_ulMcs;
 }
 
 uint32_t
 CtrlTriggerUserInfoField::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  size += 5;   // User Info (excluding Trigger Dependent User Info)
+  size += 5; // User Info (excluding Trigger Dependent User Info)
 
   switch (m_triggerType)
     {
-      case BASIC_TRIGGER:
-      case BFRP_TRIGGER:
-        size += 1;
-        break;
-      case MU_BAR_TRIGGER:
-        size += m_muBarTriggerDependentUserInfo.GetSerializedSize (); // BAR Control and BAR Information
-        break;
+    case BASIC_TRIGGER:
+    case BFRP_TRIGGER:
+      size += 1;
+      break;
+    case MU_BAR_TRIGGER:
+      size += m_muBarTriggerDependentUserInfo
+                  .GetSerializedSize (); // BAR Control and BAR Information
+      break;
       // The Trigger Dependent User Info subfield is not present in the other variants
     }
 
@@ -1144,12 +1144,13 @@ Buffer::Iterator
 CtrlTriggerUserInfoField::Serialize (Buffer::Iterator start) const
 {
   NS_ABORT_MSG_IF (m_triggerType == BFRP_TRIGGER, "BFRP Trigger frame is not supported");
-  NS_ABORT_MSG_IF (m_triggerType == GCR_MU_BAR_TRIGGER, "GCR-MU-BAR Trigger frame is not supported");
+  NS_ABORT_MSG_IF (m_triggerType == GCR_MU_BAR_TRIGGER,
+                   "GCR-MU-BAR Trigger frame is not supported");
   NS_ABORT_MSG_IF (m_triggerType == NFRP_TRIGGER, "NFRP Trigger frame is not supported");
 
   Buffer::Iterator i = start;
 
-  uint32_t userInfo = 0;   // User Info except the MSB
+  uint32_t userInfo = 0; // User Info except the MSB
   userInfo |= (m_aid12 & 0x0fff);
   userInfo |= (m_ruAllocation << 12);
   userInfo |= (m_ulFecCodingType ? 1 << 20 : 0);
@@ -1190,7 +1191,8 @@ Buffer::Iterator
 CtrlTriggerUserInfoField::Deserialize (Buffer::Iterator start)
 {
   NS_ABORT_MSG_IF (m_triggerType == BFRP_TRIGGER, "BFRP Trigger frame is not supported");
-  NS_ABORT_MSG_IF (m_triggerType == GCR_MU_BAR_TRIGGER, "GCR-MU-BAR Trigger frame is not supported");
+  NS_ABORT_MSG_IF (m_triggerType == GCR_MU_BAR_TRIGGER,
+                   "GCR-MU-BAR Trigger frame is not supported");
   NS_ABORT_MSG_IF (m_triggerType == NFRP_TRIGGER, "NFRP Trigger frame is not supported");
 
   Buffer::Iterator i = start;
@@ -1215,11 +1217,11 @@ CtrlTriggerUserInfoField::Deserialize (Buffer::Iterator start)
       m_bits26To31.raRuInformation.moreRaRu = (userInfo >> 31) & 0x01;
     }
 
-  m_ulTargetRssi = i.ReadU8 () & 0x7f;  // B39 is reserved
+  m_ulTargetRssi = i.ReadU8 () & 0x7f; // B39 is reserved
 
   if (m_triggerType == BASIC_TRIGGER)
     {
-      m_basicTriggerDependentUserInfo= i.ReadU8 ();
+      m_basicTriggerDependentUserInfo = i.ReadU8 ();
     }
   else if (m_triggerType == MU_BAR_TRIGGER)
     {
@@ -1452,7 +1454,7 @@ CtrlTriggerUserInfoField::GetMoreRaRu (void) const
 void
 CtrlTriggerUserInfoField::SetUlTargetRssiMaxTxPower (void)
 {
-  m_ulTargetRssi = 127;  // see Table 9-25i of 802.11ax amendment D3.0
+  m_ulTargetRssi = 127; // see Table 9-25i of 802.11ax amendment D3.0
 }
 
 void
@@ -1478,14 +1480,15 @@ CtrlTriggerUserInfoField::GetUlTargetRssi (void) const
 }
 
 void
-CtrlTriggerUserInfoField::SetBasicTriggerDepUserInfo (uint8_t spacingFactor, uint8_t tidLimit, AcIndex prefAc)
+CtrlTriggerUserInfoField::SetBasicTriggerDepUserInfo (uint8_t spacingFactor, uint8_t tidLimit,
+                                                      AcIndex prefAc)
 {
   NS_ABORT_MSG_IF (m_triggerType != BASIC_TRIGGER, "Not a Basic Trigger Frame");
 
   m_basicTriggerDependentUserInfo = (spacingFactor & 0x03)
-                                     | (tidLimit & 0x07) << 2
-                                     // B5 is reserved
-                                     | (prefAc & 0x03) << 6;
+                                    | (tidLimit & 0x07) << 2
+                                    // B5 is reserved
+                                    | (prefAc & 0x03) << 6;
 }
 
 uint8_t
@@ -1517,7 +1520,7 @@ CtrlTriggerUserInfoField::SetMuBarTriggerDepUserInfo (const CtrlBAckRequestHeade
 {
   NS_ABORT_MSG_IF (m_triggerType != MU_BAR_TRIGGER, "Not a MU-BAR Trigger frame");
   NS_ABORT_MSG_IF (bar.GetType ().m_variant != BlockAckReqType::COMPRESSED
-                   && bar.GetType ().m_variant != BlockAckReqType::MULTI_TID,
+                       && bar.GetType ().m_variant != BlockAckReqType::MULTI_TID,
                    "BAR Control indicates it is neither the Compressed nor the Multi-TID variant");
   m_muBarTriggerDependentUserInfo = bar;
 }
@@ -1537,19 +1540,19 @@ CtrlTriggerUserInfoField::GetMuBarTriggerDepUserInfo (void) const
 NS_OBJECT_ENSURE_REGISTERED (CtrlTriggerHeader);
 
 CtrlTriggerHeader::CtrlTriggerHeader ()
-  : m_triggerType (0),
-    m_ulLength (0),
-    m_moreTF (false),
-    m_csRequired (false),
-    m_ulBandwidth (0),
-    m_giAndLtfType (0),
-    m_apTxPower (0),
-    m_ulSpatialReuse (0)
+    : m_triggerType (0)
+    , m_ulLength (0)
+    , m_moreTF (false)
+    , m_csRequired (false)
+    , m_ulBandwidth (0)
+    , m_giAndLtfType (0)
+    , m_apTxPower (0)
+    , m_ulSpatialReuse (0)
 {
 }
 
 CtrlTriggerHeader::CtrlTriggerHeader (TriggerFrameType type, const WifiTxVector& txVector)
-  : CtrlTriggerHeader ()
+    : CtrlTriggerHeader ()
 {
   m_triggerType = type;
   SetUlBandwidth (txVector.GetChannelWidth ());
@@ -1603,10 +1606,9 @@ TypeId
 CtrlTriggerHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::CtrlTriggerHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<CtrlTriggerHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<CtrlTriggerHeader> ();
   return tid;
 }
 
@@ -1617,7 +1619,7 @@ CtrlTriggerHeader::GetInstanceTypeId (void) const
 }
 
 void
-CtrlTriggerHeader::Print (std::ostream &os) const
+CtrlTriggerHeader::Print (std::ostream& os) const
 {
   os << "TriggerType=" << GetTypeString () << ", Bandwidth=" << +GetUlBandwidth ()
      << ", UL Length=" << m_ulLength;
@@ -1632,7 +1634,7 @@ uint32_t
 CtrlTriggerHeader::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  size += 8;  // Common Info (excluding Trigger Dependent Common Info)
+  size += 8; // Common Info (excluding Trigger Dependent Common Info)
 
   // Add the size of the Trigger Dependent Common Info subfield
   if (m_triggerType == GCR_MU_BAR_TRIGGER)
@@ -1645,7 +1647,7 @@ CtrlTriggerHeader::GetSerializedSize (void) const
       size += ui.GetSerializedSize ();
     }
 
-  size += 2;  // Padding field
+  size += 2; // Padding field
 
   return size;
 }
@@ -1654,7 +1656,8 @@ void
 CtrlTriggerHeader::Serialize (Buffer::Iterator start) const
 {
   NS_ABORT_MSG_IF (m_triggerType == BFRP_TRIGGER, "BFRP Trigger frame is not supported");
-  NS_ABORT_MSG_IF (m_triggerType == GCR_MU_BAR_TRIGGER, "GCR-MU-BAR Trigger frame is not supported");
+  NS_ABORT_MSG_IF (m_triggerType == GCR_MU_BAR_TRIGGER,
+                   "GCR-MU-BAR Trigger frame is not supported");
   NS_ABORT_MSG_IF (m_triggerType == NFRP_TRIGGER, "NFRP Trigger frame is not supported");
 
   Buffer::Iterator i = start;
@@ -1676,7 +1679,7 @@ CtrlTriggerHeader::Serialize (Buffer::Iterator start) const
       i = ui.Serialize (i);
     }
 
-  i.WriteHtolsbU16 (0xffff);   // Padding field, used as delimiter
+  i.WriteHtolsbU16 (0xffff); // Padding field, used as delimiter
 }
 
 uint32_t
@@ -1697,7 +1700,8 @@ CtrlTriggerHeader::Deserialize (Buffer::Iterator start)
   m_userInfoFields.clear ();
 
   NS_ABORT_MSG_IF (m_triggerType == BFRP_TRIGGER, "BFRP Trigger frame is not supported");
-  NS_ABORT_MSG_IF (m_triggerType == GCR_MU_BAR_TRIGGER, "GCR-MU-BAR Trigger frame is not supported");
+  NS_ABORT_MSG_IF (m_triggerType == GCR_MU_BAR_TRIGGER,
+                   "GCR-MU-BAR Trigger frame is not supported");
   NS_ABORT_MSG_IF (m_triggerType == NFRP_TRIGGER, "NFRP Trigger frame is not supported");
 
   bool isPadding = false;
@@ -1734,19 +1738,19 @@ CtrlTriggerHeader::GetType (void) const
   return static_cast<TriggerFrameType> (m_triggerType);
 }
 
-const char *
+const char*
 CtrlTriggerHeader::GetTypeString (void) const
 {
   return GetTypeString (GetType ());
 }
 
-const char *
+const char*
 CtrlTriggerHeader::GetTypeString (TriggerFrameType type)
 {
 #define FOO(x) \
-case x: \
-  return # x; \
-  break;
+  case x:      \
+    return #x; \
+    break;
 
   switch (type)
     {
@@ -1835,9 +1839,8 @@ CtrlTriggerHeader::GetHeTbTxVector (uint16_t staId) const
   v.SetChannelWidth (GetUlBandwidth ());
   v.SetGuardInterval (GetGuardInterval ());
   v.SetLength (GetUlLength ());
-  v.SetHeMuUserInfo (staId, {userInfoIt->GetRuAllocation (),
-                             HePhy::GetHeMcs (userInfoIt->GetUlMcs ()),
-                             userInfoIt->GetNss ()});
+  v.SetHeMuUserInfo (staId, { userInfoIt->GetRuAllocation (),
+                              HePhy::GetHeMcs (userInfoIt->GetUlMcs ()), userInfoIt->GetNss () });
   return v;
 }
 
@@ -2000,8 +2003,9 @@ CtrlTriggerHeader::AddUserInfoField (void)
 CtrlTriggerUserInfoField&
 CtrlTriggerHeader::AddUserInfoField (const CtrlTriggerUserInfoField& userInfo)
 {
-  NS_ABORT_MSG_IF (userInfo.GetType () != m_triggerType,
-                   "Trying to add a User Info field of a type other than the type of the Trigger Frame");
+  NS_ABORT_MSG_IF (
+      userInfo.GetType () != m_triggerType,
+      "Trying to add a User Info field of a type other than the type of the Trigger Frame");
   m_userInfoFields.push_back (userInfo);
   return m_userInfoFields.back ();
 }
@@ -2041,8 +2045,9 @@ CtrlTriggerHeader::FindUserInfoWithAid (ConstIterator start, uint16_t aid12) con
 {
   // the lambda function returns true if a User Info field has the AID12 subfield
   // equal to the given aid12 value
-  return std::find_if (start, end (), [aid12] (const CtrlTriggerUserInfoField& ui) -> bool
-                                      { return (ui.GetAid12 () == aid12); });
+  return std::find_if (start, end (), [aid12] (const CtrlTriggerUserInfoField& ui) -> bool {
+    return (ui.GetAid12 () == aid12);
+  });
 }
 
 CtrlTriggerHeader::ConstIterator
@@ -2093,4 +2098,4 @@ CtrlTriggerHeader::IsValid (void) const
   return true;
 }
 
-}  //namespace ns3
+} // namespace ns3

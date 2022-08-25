@@ -22,6 +22,7 @@
 #define BUILD_VERSION_H_
 
 #include "ns3/int64x64.h"
+
 #include <string>
 
 /**
@@ -30,8 +31,8 @@
  * class ns3::Version definition
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup core
  * \defgroup buildversion Build version reporting
@@ -94,7 +95,8 @@ namespace ns3 {
  * | TagDistance        | 1        |       |
  * | CommitHash         | g6ad7f05 | g at front of hash indicates a git hash |
  * | DirtyWorkingTree   | Variable | Depends on status of git working and stage areas |
- * | BuildProfile       | Variable | Depends on the value of --build-profile option of ns3 configure |
+ * | BuildProfile       | Variable | Depends on the value of --build-profile option of ns3 configure
+ * |
  */
 class Version
 {
@@ -268,8 +270,8 @@ public:
    */
   static std::string LongVersion (void);
 
-};  // class Version
+}; // class Version
 
-}  // namespace ns3
+} // namespace ns3
 
 #endif

@@ -21,17 +21,14 @@
 
 #include "lte-ccm-mac-sap.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 LteCcmMacSapProvider::~LteCcmMacSapProvider ()
 {
 }
 
-
 LteCcmMacSapUser::~LteCcmMacSapUser ()
 {
 }
-
 
 } // end of namespace ns3

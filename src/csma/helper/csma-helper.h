@@ -20,17 +20,17 @@
 #ifndef CSMA_HELPER_H
 #define CSMA_HELPER_H
 
-#include <string>
-
 #include "ns3/attribute.h"
-#include "ns3/object-factory.h"
+#include "ns3/csma-channel.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
-#include "ns3/csma-channel.h"
+#include "ns3/object-factory.h"
 #include "ns3/trace-helper.h"
 
-namespace ns3 {
+#include <string>
 
+namespace ns3
+{
 class Packet;
 
 /**
@@ -50,7 +50,9 @@ public:
    * Construct a CsmaHelper.
    */
   CsmaHelper ();
-  virtual ~CsmaHelper () {}
+  virtual ~CsmaHelper ()
+  {
+  }
 
   /**
    * \param type the type of queue
@@ -66,11 +68,11 @@ public:
    * Set the type of queue to create and associated to each
    * CsmaNetDevice created through CsmaHelper::Install.
    */
-  void SetQueue (std::string type,
-                 std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                 std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                 std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                 std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue ());
+  void SetQueue (std::string type, std::string n1 = "",
+                 const AttributeValue& v1 = EmptyAttributeValue (), std::string n2 = "",
+                 const AttributeValue& v2 = EmptyAttributeValue (), std::string n3 = "",
+                 const AttributeValue& v3 = EmptyAttributeValue (), std::string n4 = "",
+                 const AttributeValue& v4 = EmptyAttributeValue ());
 
   /**
    * \param n1 the name of the attribute to set
@@ -79,7 +81,7 @@ public:
    * Set these attributes on each ns3::CsmaNetDevice created
    * by CsmaHelper::Install
    */
-  void SetDeviceAttribute (std::string n1, const AttributeValue &v1);
+  void SetDeviceAttribute (std::string n1, const AttributeValue& v1);
 
   /**
    * \param n1 the name of the attribute to set
@@ -88,7 +90,7 @@ public:
    * Set these attributes on each ns3::CsmaChannel created
    * by CsmaHelper::Install
    */
-  void SetChannelAttribute (std::string n1, const AttributeValue &v1);
+  void SetChannelAttribute (std::string n1, const AttributeValue& v1);
 
   /**
    * Disable flow control only if you know what you are doing. By disabling
@@ -176,7 +178,7 @@ public:
    * \param c The NodeContainer holding the nodes to be changed.
    * \returns A container holding the added net devices.
    */
-  NetDeviceContainer Install (const NodeContainer &c) const;
+  NetDeviceContainer Install (const NodeContainer& c) const;
 
   /**
    * For each Ptr<node> in the provided container, this method creates an
@@ -188,7 +190,7 @@ public:
    * \param channel The channel to attach to the devices.
    * \returns A container holding the added net devices.
    */
-  NetDeviceContainer Install (const NodeContainer &c, Ptr<CsmaChannel> channel) const;
+  NetDeviceContainer Install (const NodeContainer& c, Ptr<CsmaChannel> channel) const;
 
   /**
    * For each Ptr<node> in the provided container, this method creates an
@@ -200,23 +202,22 @@ public:
    * \param channelName The name of the channel to attach to the devices.
    * \returns A container holding the added net devices.
    */
-  NetDeviceContainer Install (const NodeContainer &c, std::string channelName) const;
+  NetDeviceContainer Install (const NodeContainer& c, std::string channelName) const;
 
   /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model. Return the number of streams (possibly zero) that
-  * have been assigned. The Install() method should have previously been
-  * called by the user.
-  *
-  * \param c NetDeviceContainer of the set of net devices for which the
-  *          CsmaNetDevice should be modified to use a fixed stream
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this helper
-  */
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model. Return the number of streams (possibly zero) that
+   * have been assigned. The Install() method should have previously been
+   * called by the user.
+   *
+   * \param c NetDeviceContainer of the set of net devices for which the
+   *          CsmaNetDevice should be modified to use a fixed stream
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this helper
+   */
   int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
 
 private:
-
   /**
    * This method creates an ns3::CsmaNetDevice with the attributes configured by
    * CsmaHelper::SetDeviceAttribute and then adds the device to the node and
@@ -239,7 +240,8 @@ private:
    * \param promiscuous If true capture all possible packets available at the device.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename);
+  virtual void EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous,
+                                   bool explicitFilename);
 
   /**
    * \brief Enable ascii trace output on the indicated net device.
@@ -252,15 +254,13 @@ private:
    * \param nd Net device for which you want to enable tracing.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
-                                    std::string prefix,
-                                    Ptr<NetDevice> nd,
-                                    bool explicitFilename);
+  virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream, std::string prefix,
+                                    Ptr<NetDevice> nd, bool explicitFilename);
 
-  ObjectFactory m_queueFactory;   //!< factory for the queues
-  ObjectFactory m_deviceFactory;  //!< factory for the NetDevices
+  ObjectFactory m_queueFactory; //!< factory for the queues
+  ObjectFactory m_deviceFactory; //!< factory for the NetDevices
   ObjectFactory m_channelFactory; //!< factory for the channel
-  bool m_enableFlowControl;       //!< whether to enable flow control
+  bool m_enableFlowControl; //!< whether to enable flow control
 };
 
 } // namespace ns3

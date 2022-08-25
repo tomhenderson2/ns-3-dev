@@ -24,12 +24,11 @@
 #ifndef TCPLP_H
 #define TCPLP_H
 
+#include "ns3/traced-value.h"
 #include "tcp-congestion-ops.h"
 
-#include "ns3/traced-value.h"
-
-namespace ns3 {
-
+namespace ns3
+{
 class TcpSocketState;
 
 /**
@@ -72,8 +71,7 @@ public:
    * \param segmentsAcked count of segments acked
    * \param rtt last rtt
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time& rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
   virtual std::string GetName () const;
 
@@ -95,18 +93,18 @@ private:
    */
   enum State
   {
-    LP_VALID_OWD = (1 << 1),    /**< Calculated One-Way Delay is valid */
-    LP_WITHIN_THR = (1 << 3),   /**< TcpLp is within Threshold */
-    LP_WITHIN_INF = (1 << 4),   /**< TcpLp is within Inference */
+    LP_VALID_OWD = (1 << 1), /**< Calculated One-Way Delay is valid */
+    LP_WITHIN_THR = (1 << 3), /**< TcpLp is within Threshold */
+    LP_WITHIN_INF = (1 << 4), /**< TcpLp is within Inference */
   };
 
-  uint32_t            m_flag;       //!<TcpLp state flag
-  uint32_t            m_sOwd;       //!<Smoothed One-Way Delay
-  uint32_t            m_owdMin;     //!<Minimum One-Way Delay
-  uint32_t            m_owdMax;     //!<Maximum One-Way Delay
-  uint32_t            m_owdMaxRsv;  //!<Reserved Maximum One-Way Delay
-  Time                m_lastDrop;   //!<Last time when cwnd was reduced
-  Time                m_inference;  //!<Current inference period
+  uint32_t m_flag; //!< TcpLp state flag
+  uint32_t m_sOwd; //!< Smoothed One-Way Delay
+  uint32_t m_owdMin; //!< Minimum One-Way Delay
+  uint32_t m_owdMax; //!< Maximum One-Way Delay
+  uint32_t m_owdMaxRsv; //!< Reserved Maximum One-Way Delay
+  Time m_lastDrop; //!< Last time when cwnd was reduced
+  Time m_inference; //!< Current inference period
 
 private:
   /**

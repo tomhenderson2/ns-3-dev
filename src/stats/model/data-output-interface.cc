@@ -18,9 +18,9 @@
  * Author: Joe Kopena (tjkopena@cs.drexel.edu)
  */
 
-#include "ns3/log.h"
-
 #include "data-output-interface.h"
+
+#include "ns3/log.h"
 
 using namespace ns3;
 
@@ -28,11 +28,11 @@ NS_LOG_COMPONENT_DEFINE ("DataOutputInterface");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataOutputInterface::DataOutputInterface()
+DataOutputInterface::DataOutputInterface ()
 {
   NS_LOG_FUNCTION (this);
 }
-DataOutputInterface::~DataOutputInterface()
+DataOutputInterface::~DataOutputInterface ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -40,11 +40,10 @@ DataOutputInterface::~DataOutputInterface()
 TypeId
 DataOutputInterface::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::DataOutputInterface")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    // No AddConstructor because this is an abstract class.
-    ;
+  static TypeId tid
+      = TypeId ("ns3::DataOutputInterface").SetParent<Object> ().SetGroupName ("Stats")
+      // No AddConstructor because this is an abstract class.
+      ;
   return tid;
 }
 

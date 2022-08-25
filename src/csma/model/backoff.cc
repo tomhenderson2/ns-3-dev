@@ -19,10 +19,11 @@
  */
 
 #include "backoff.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Backoff");
 
 Backoff::Backoff ()
@@ -38,7 +39,8 @@ Backoff::Backoff ()
   ResetBackoffTime ();
 }
 
-Backoff::Backoff(Time slotTime, uint32_t minSlots, uint32_t maxSlots, uint32_t ceiling, uint32_t maxRetries)
+Backoff::Backoff (Time slotTime, uint32_t minSlots, uint32_t maxSlots, uint32_t ceiling,
+                  uint32_t maxRetries)
 {
   m_slotTime = slotTime;
   m_minSlots = minSlots;
@@ -54,7 +56,7 @@ Backoff::GetBackoffTime (void)
 {
   uint32_t ceiling;
 
-  if ((m_ceiling > 0) &&(m_numBackoffRetries > m_ceiling))
+  if ((m_ceiling > 0) && (m_numBackoffRetries > m_ceiling))
     {
       ceiling = m_ceiling;
     }

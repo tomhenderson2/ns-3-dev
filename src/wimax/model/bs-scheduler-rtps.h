@@ -24,15 +24,16 @@
 #ifndef BS_SCHEDULER_RTPS_H
 #define BS_SCHEDULER_RTPS_H
 
-#include <list>
+#include "bs-scheduler.h"
+#include "dl-mac-messages.h"
+#include "ns3/packet-burst.h"
 #include "ns3/packet.h"
 #include "wimax-phy.h"
-#include "ns3/packet-burst.h"
-#include "dl-mac-messages.h"
-#include "bs-scheduler.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 class BaseStationNetDevice;
 class GenericMacHeader;
 class WimaxConnection;
@@ -78,8 +79,7 @@ public:
    * downlink sub-frame
    * \returns  all the downlink bursts scheduled for the next downlink sub-frame
    */
-  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > >*
-  GetDownlinkBursts (void) const;
+  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* GetDownlinkBursts (void) const;
 
   /**
    * \brief This function adds a downlink burst to the list of downlink bursts
@@ -102,7 +102,7 @@ public:
    * \returns false if no initial ranging or broadcast connection has packets
    * to transmit, true otherwise
    */
-  bool SelectIRandBCConnection (Ptr<WimaxConnection> &connection);
+  bool SelectIRandBCConnection (Ptr<WimaxConnection>& connection);
   /**
    * \brief Check for Basic and Primary connections that have packets to transmit.
    * \param connection will point to a basic or primary connection
@@ -110,7 +110,7 @@ public:
    * \returns false if no basic or primary connection has packets
    * to transmit, true otherwise
    */
-  bool SelectMenagementConnection (Ptr<WimaxConnection> &connection);
+  bool SelectMenagementConnection (Ptr<WimaxConnection>& connection);
   /**
    * \brief Check for UGS connections that have packets to transmit.
    *
@@ -119,61 +119,61 @@ public:
    * \param connection will point to a connection that has packets to be sent
    * \return true if successful
    */
-  bool SelectUGSConnection (Ptr<WimaxConnection> &connection);
+  bool SelectUGSConnection (Ptr<WimaxConnection>& connection);
   /**
    * \brief Check for rtPS connections that have packets to transmit.
    * \param connection will point to a connection that has packets to be sent
    * \returns false if no connection has packets to be sent, true otherwise
    */
-  bool SelectRTPSConnection (Ptr<WimaxConnection> &connection);
+  bool SelectRTPSConnection (Ptr<WimaxConnection>& connection);
   /**
    * \brief Check for nrtPS connections that have packets to transmit.
    * \param connection will point to a connection that has packets to be sent
    * \returns false if no connection has packets to be sent, true otherwise
    */
-  bool SelectNRTPSConnection (Ptr<WimaxConnection> &connection);
+  bool SelectNRTPSConnection (Ptr<WimaxConnection>& connection);
   /**
    * \brief Check for BE connections that have packets to transmit.
    * \param connection will point to a connection that has packets to be sent
    * \returns false if no connection has packets to be sent, true otherwise
    */
-  bool SelectBEConnection (Ptr<WimaxConnection> &connection);
+  bool SelectBEConnection (Ptr<WimaxConnection>& connection);
 
   /**
    * \brief Selects a connection from the list of connections having packets to be sent .
    * \param connection will point to a connection that has packets to be sent
    * \returns false if no connection has packets to be sent, true otherwise
    */
-  bool SelectConnection (Ptr<WimaxConnection> &connection);
+  bool SelectConnection (Ptr<WimaxConnection>& connection);
 
   /**
    * \brief schedules the broadcast connections
    * \param availableSymbols the remaining free OFDM symbols in the current subframe
    */
-  void BSSchedulerBroadcastConnection (uint32_t &availableSymbols);
+  void BSSchedulerBroadcastConnection (uint32_t& availableSymbols);
 
   /**
    * \brief schedules the IR connections
    * \param availableSymbols the remaining free OFDM symbols in the current subframe
    */
-  void BSSchedulerInitialRangingConnection (uint32_t &availableSymbols);
+  void BSSchedulerInitialRangingConnection (uint32_t& availableSymbols);
 
   /**
    * \brief schedules the basic connections
    * \param availableSymbols the remaining free OFDM symbols in the current subframe
    */
-  void BSSchedulerBasicConnection (uint32_t &availableSymbols);
+  void BSSchedulerBasicConnection (uint32_t& availableSymbols);
 
   /**
    * \brief schedules the primary connection
    * \param availableSymbols the remaining free OFDM symbols in the current subframe
    */
-  void BSSchedulerPrimaryConnection (uint32_t &availableSymbols);
+  void BSSchedulerPrimaryConnection (uint32_t& availableSymbols);
   /**
    * \brief schedules the UGS connection
    * \param availableSymbols the remaining free OFDM symbols in the current subframe
    */
-  void BSSchedulerUGSConnection (uint32_t &availableSymbols);
+  void BSSchedulerUGSConnection (uint32_t& availableSymbols);
   /**
    * \brief Downlink Scheduler for rtPS connections.
    *
@@ -189,19 +189,19 @@ public:
    * symbols for rtPS connections, the Channel Saturation Control function
    * is called to redistribute the available bandwidth.
    */
-  void BSSchedulerRTPSConnection (uint32_t &availableSymbols);
+  void BSSchedulerRTPSConnection (uint32_t& availableSymbols);
 
   /**
    * \brief schedules the NRTPS connections
    * \param availableSymbols the remaining free OFDM symbols in the current subframe
    */
-  void BSSchedulerNRTPSConnection (uint32_t &availableSymbols);
+  void BSSchedulerNRTPSConnection (uint32_t& availableSymbols);
 
   /**
    * \brief schedules the BE connection
    * \param availableSymbols the remaining free OFDM symbols in the current subframe
    */
-  void BSSchedulerBEConnection (uint32_t &availableSymbols);
+  void BSSchedulerBEConnection (uint32_t& availableSymbols);
 
   /**
    * \brief Creates a downlink UGS burst
@@ -210,11 +210,12 @@ public:
    * \param availableSymbols maximum number of OFDM symbols to be used by the burst
    * \returns a Burst (list of packets)
    */
-  Ptr<PacketBurst> CreateUgsBurst (ServiceFlow *serviceFlow,
-                                   WimaxPhy::ModulationType modulationType, uint32_t availableSymbols);
+  Ptr<PacketBurst> CreateUgsBurst (ServiceFlow* serviceFlow,
+                                   WimaxPhy::ModulationType modulationType,
+                                   uint32_t availableSymbols);
 
 private:
-  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > *m_downlinkBursts; ///< down link bursts
+  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* m_downlinkBursts; ///< down link bursts
 };
 
 } // namespace ns3

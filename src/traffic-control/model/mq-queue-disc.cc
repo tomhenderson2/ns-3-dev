@@ -19,27 +19,28 @@
  *          Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "mq-queue-disc.h"
 
-namespace ns3 {
+#include "ns3/log.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MqQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (MqQueueDisc);
 
-TypeId MqQueueDisc::GetTypeId (void)
+TypeId
+MqQueueDisc::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MqQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<MqQueueDisc> ()
-  ;
+                          .SetParent<QueueDisc> ()
+                          .SetGroupName ("TrafficControl")
+                          .AddConstructor<MqQueueDisc> ();
   return tid;
 }
 
 MqQueueDisc::MqQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::NO_LIMITS)
+    : QueueDisc (QueueDiscSizePolicy::NO_LIMITS)
 {
   NS_LOG_FUNCTION (this);
 }

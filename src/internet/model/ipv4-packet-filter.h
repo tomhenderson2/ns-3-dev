@@ -27,15 +27,16 @@
 #include "ns3/object.h"
 #include "ns3/packet-filter.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup ipv4
  * \ingroup traffic-control
  *
  * Ipv4PacketFilter is the abstract base class for filters defined for IPv4 packets.
  */
-class Ipv4PacketFilter: public PacketFilter {
+class Ipv4PacketFilter : public PacketFilter
+{
 public:
   /**
    * \brief Get the type ID.

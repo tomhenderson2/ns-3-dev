@@ -26,8 +26,8 @@
 
 #include <list>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lte
  * \brief The packet header for the AM Radio Link Control (RLC) protocol packets
@@ -39,7 +39,6 @@ namespace ns3 {
 class LteRlcAmHeader : public Header
 {
 public:
-
   /**
    * \brief Constructor
    *
@@ -68,13 +67,15 @@ public:
   bool IsControlPdu (void) const;
 
   /// DataControlPdu_t enumeration
-  typedef enum {
+  typedef enum
+  {
     CONTROL_PDU = 0,
-    DATA_PDU    = 1
+    DATA_PDU = 1
   } DataControlPdu_t; ///< DataControlPdu_t typedef
 
   /// ControlPduType_t enumeration
-  typedef enum {
+  typedef enum
+  {
     STATUS_PDU = 000,
   } ControPduType_t; ///< ControPduType_t typedef
 
@@ -109,14 +110,16 @@ public:
   uint8_t GetFramingInfo () const;
 
   /// FramingInfoFirstByte_t enumeration
-  typedef enum {
-    FIRST_BYTE    = 0x00,
+  typedef enum
+  {
+    FIRST_BYTE = 0x00,
     NO_FIRST_BYTE = 0x02
   } FramingInfoFirstByte_t; ///< FramingInfoFirstByte_t typedef
 
   /// FramingInfoLastByte_t enumeration
-  typedef enum {
-    LAST_BYTE    = 0x00,
+  typedef enum
+  {
+    LAST_BYTE = 0x00,
     NO_LAST_BYTE = 0x01
   } FramingInfoLastByte_t; ///< FramingInfoLastByte_t typedef
 
@@ -147,8 +150,9 @@ public:
   uint16_t PopLengthIndicator (void);
 
   /// ExtensionBit_t typedef
-  typedef enum {
-    DATA_FIELD_FOLLOWS  = 0,
+  typedef enum
+  {
+    DATA_FIELD_FOLLOWS = 0,
     E_LI_FIELDS_FOLLOWS = 1
   } ExtensionBit_t; ///< ExtensionBit_t typedef
 
@@ -166,7 +170,8 @@ public:
   uint8_t GetResegmentationFlag () const;
 
   /// ResegmentationFlag_t typedef
-  typedef enum {
+  typedef enum
+  {
     PDU = 0,
     SEGMENT = 1
   } ResegmentationFlag_t; ///< ResegmentationFlag_t typedef
@@ -185,9 +190,10 @@ public:
   uint8_t GetPollingBit () const;
 
   /// PollingBit_t enumeration
-  typedef enum {
+  typedef enum
+  {
     STATUS_REPORT_NOT_REQUESTED = 0,
-    STATUS_REPORT_IS_REQUESTED  = 1
+    STATUS_REPORT_IS_REQUESTED = 1
   } PollingBit_t; ///< PollingBit_t typedef
 
   /**
@@ -204,9 +210,10 @@ public:
   uint8_t GetLastSegmentFlag () const;
 
   /// LastSegmentFlag_t typedef
-  typedef enum {
+  typedef enum
+  {
     NO_LAST_PDU_SEGMENT = 0,
-    LAST_PDU_SEGMENT    = 1
+    LAST_PDU_SEGMENT = 1
   } LastSegmentFlag_t; ///< LastSegmentFlag_t enumeration
 
   /**
@@ -245,14 +252,13 @@ public:
    */
   SequenceNumber10 GetAckSn () const;
 
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -282,7 +288,6 @@ public:
    */
   bool IsNackPresent (SequenceNumber10 nack);
 
-
   /**
    * Retrieve one NACK from the CONTROL PDU
    *
@@ -291,33 +296,31 @@ public:
    */
   int PopNack (void);
 
-
 private:
   uint16_t m_headerLength; ///< header length
-  uint8_t  m_dataControlBit; ///< data control bit
+  uint8_t m_dataControlBit; ///< data control bit
 
   // Data PDU fields
-  uint8_t  m_resegmentationFlag; ///< resegmentation flag
-  uint8_t  m_pollingBit; ///< polling bit
-  uint8_t  m_framingInfo;      ///<  2 bits
+  uint8_t m_resegmentationFlag; ///< resegmentation flag
+  uint8_t m_pollingBit; ///< polling bit
+  uint8_t m_framingInfo; ///<  2 bits
   SequenceNumber10 m_sequenceNumber; ///< sequence number
-  uint8_t  m_lastSegmentFlag; ///< last segment flag
+  uint8_t m_lastSegmentFlag; ///< last segment flag
   uint16_t m_segmentOffset; ///< segment offset
   uint16_t m_lastOffset; ///< last offset
 
-  std::list <uint8_t> m_extensionBits; ///< Includes extensionBit of the fixed part
-  std::list <uint16_t> m_lengthIndicators; ///< length indicators
+  std::list<uint8_t> m_extensionBits; ///< Includes extensionBit of the fixed part
+  std::list<uint16_t> m_lengthIndicators; ///< length indicators
 
   // Control PDU fields
-  uint8_t  m_controlPduType; ///< control PDU type
+  uint8_t m_controlPduType; ///< control PDU type
 
   // Status PDU fields
   SequenceNumber10 m_ackSn; ///< ack sn
-  std::list <int> m_nackSnList; ///< nack sn list
+  std::list<int> m_nackSnList; ///< nack sn list
 
-  std::list <uint8_t> m_extensionBits1; ///< Includes E1 after ACK_SN
-  std::list <uint8_t> m_extensionBits2; ///< extension bits 2
-
+  std::list<uint8_t> m_extensionBits1; ///< Includes E1 after ACK_SN
+  std::list<uint8_t> m_extensionBits2; ///< extension bits 2
 };
 
 }; // namespace ns3

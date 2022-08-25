@@ -23,8 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wifi
  * \brief the interface for Wifi's preamble detection models
@@ -53,7 +53,6 @@ public:
   virtual bool IsPreambleDetected (double rssi, double snr, double channelWidth) const = 0;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* PREAMBLE_DETECTION_MODEL_H */
-

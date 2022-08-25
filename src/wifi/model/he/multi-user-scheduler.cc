@@ -18,18 +18,19 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/abort.h"
 #include "multi-user-scheduler.h"
-#include "ns3/qos-txop.h"
+
 #include "he-configuration.h"
 #include "he-frame-exchange-manager.h"
-#include "ns3/wifi-protection.h"
+#include "ns3/abort.h"
+#include "ns3/log.h"
+#include "ns3/qos-txop.h"
 #include "ns3/wifi-acknowledgment.h"
 #include "ns3/wifi-mac-trailer.h"
+#include "ns3/wifi-protection.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MultiUserScheduler");
 
 NS_OBJECT_ENSURE_REGISTERED (MultiUserScheduler);
@@ -37,38 +38,36 @@ NS_OBJECT_ENSURE_REGISTERED (MultiUserScheduler);
 TypeId
 MultiUserScheduler::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::MultiUserScheduler")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddAttribute ("AccessReqInterval",
-                   "Duration of the interval between two consecutive requests for "
-                   "channel access made by the MultiUserScheduler. Such requests are "
-                   "made independently of the presence of frames in the queues of the "
-                   "AP and are intended to allow the AP to coordinate UL MU transmissions "
-                   "even without DL traffic. A null duration indicates that such "
-                   "requests shall not be made.",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&MultiUserScheduler::m_accessReqInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("AccessReqAc",
-                   "The Access Category for which the MultiUserScheduler makes requests "
-                   "for channel access.",
-                   EnumValue (AcIndex::AC_BE),
-                   MakeEnumAccessor (&MultiUserScheduler::m_accessReqAc),
-                   MakeEnumChecker (AcIndex::AC_BE, "AC_BE",
-                                    AcIndex::AC_VI, "AC_VI",
-                                    AcIndex::AC_VO, "AC_VO",
-                                    AcIndex::AC_BK, "AC_BK"))
-    .AddAttribute ("DelayAccessReqUponAccess",
-                   "If enabled, the access request interval is measured starting "
-                   "from the last time an EDCA function obtained channel access. "
-                   "Otherwise, the access request interval is measured starting "
-                   "from the last time the MultiUserScheduler made a request for "
-                   "channel access.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&MultiUserScheduler::m_restartTimerUponAccess),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::MultiUserScheduler")
+            .SetParent<Object> ()
+            .SetGroupName ("Wifi")
+            .AddAttribute ("AccessReqInterval",
+                           "Duration of the interval between two consecutive requests for "
+                           "channel access made by the MultiUserScheduler. Such requests are "
+                           "made independently of the presence of frames in the queues of the "
+                           "AP and are intended to allow the AP to coordinate UL MU transmissions "
+                           "even without DL traffic. A null duration indicates that such "
+                           "requests shall not be made.",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&MultiUserScheduler::m_accessReqInterval),
+                           MakeTimeChecker ())
+            .AddAttribute ("AccessReqAc",
+                           "The Access Category for which the MultiUserScheduler makes requests "
+                           "for channel access.",
+                           EnumValue (AcIndex::AC_BE),
+                           MakeEnumAccessor (&MultiUserScheduler::m_accessReqAc),
+                           MakeEnumChecker (AcIndex::AC_BE, "AC_BE", AcIndex::AC_VI, "AC_VI",
+                                            AcIndex::AC_VO, "AC_VO", AcIndex::AC_BK, "AC_BK"))
+            .AddAttribute ("DelayAccessReqUponAccess",
+                           "If enabled, the access request interval is measured starting "
+                           "from the last time an EDCA function obtained channel access. "
+                           "Otherwise, the access request interval is measured starting "
+                           "from the last time the MultiUserScheduler made a request for "
+                           "channel access.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&MultiUserScheduler::m_restartTimerUponAccess),
+                           MakeBooleanChecker ());
   return tid;
 }
 
@@ -102,8 +101,8 @@ MultiUserScheduler::NotifyNewAggregate ()
   if (!m_apMac)
     {
       Ptr<ApWifiMac> apMac = this->GetObject<ApWifiMac> ();
-      //verify that it's a valid AP mac and that
-      //the AP mac was not set before
+      // verify that it's a valid AP mac and that
+      // the AP mac was not set before
       if (apMac)
         {
           this->SetWifiMac (apMac);
@@ -119,7 +118,8 @@ MultiUserScheduler::DoInitialize (void)
 
   if (m_accessReqInterval.IsStrictlyPositive ())
     {
-      m_accessReqTimer = Simulator::Schedule (m_accessReqInterval, &MultiUserScheduler::AccessReqTimeout, this);
+      m_accessReqTimer
+          = Simulator::Schedule (m_accessReqInterval, &MultiUserScheduler::AccessReqTimeout, this);
     }
 }
 
@@ -158,7 +158,8 @@ MultiUserScheduler::AccessReqTimeout (void)
     }
 
   // restart timer
-  m_accessReqTimer = Simulator::Schedule (m_accessReqInterval, &MultiUserScheduler::AccessReqTimeout, this);
+  m_accessReqTimer
+      = Simulator::Schedule (m_accessReqInterval, &MultiUserScheduler::AccessReqTimeout, this);
 }
 
 MultiUserScheduler::TxFormat
@@ -176,8 +177,8 @@ MultiUserScheduler::NotifyAccessGranted (Ptr<QosTxop> edca, Time availableTime, 
     {
       // restart access timer
       m_accessReqTimer.Cancel ();
-      m_accessReqTimer = Simulator::Schedule (m_accessReqInterval,
-                                              &MultiUserScheduler::AccessReqTimeout, this);
+      m_accessReqTimer
+          = Simulator::Schedule (m_accessReqInterval, &MultiUserScheduler::AccessReqTimeout, this);
     }
 
   TxFormat txFormat = SelectTxFormat ();
@@ -305,4 +306,4 @@ MultiUserScheduler::GetMaxSizeOfQosNullAmpdu (const CtrlTriggerHeader& trigger) 
   return maxSize;
 }
 
-} //namespace ns3
+} // namespace ns3

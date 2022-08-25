@@ -21,40 +21,39 @@
  */
 
 #include "wimax-mac-queue.h"
+
+#include "ns3/log.h"
 #include "ns3/packet.h"
+#include "ns3/simulator.h"
 #include "ns3/trace-source-accessor.h"
 #include "ns3/uinteger.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WimaxMacQueue");
 
 NS_OBJECT_ENSURE_REGISTERED (WimaxMacQueue);
 
 WimaxMacQueue::QueueElement::QueueElement (void)
-  : m_packet (Create<Packet> ()),
-    m_hdrType (MacHeaderType ()),
-    m_hdr (
-      GenericMacHeader ()),
-    m_timeStamp (Seconds (0)),
-    m_fragmentation (false),
-    m_fragmentNumber (0),
-    m_fragmentOffset (0)
+    : m_packet (Create<Packet> ())
+    , m_hdrType (MacHeaderType ())
+    , m_hdr (GenericMacHeader ())
+    , m_timeStamp (Seconds (0))
+    , m_fragmentation (false)
+    , m_fragmentNumber (0)
+    , m_fragmentOffset (0)
 {
 }
 
-WimaxMacQueue::QueueElement::QueueElement (Ptr<Packet> packet,
-                                           const MacHeaderType &hdrType,
-                                           const GenericMacHeader &hdr, Time timeStamp)
-  : m_packet (packet),
-    m_hdrType (hdrType),
-    m_hdr (hdr),
-    m_timeStamp (timeStamp),
-    m_fragmentation (false),
-    m_fragmentNumber (0),
-    m_fragmentOffset (0)
+WimaxMacQueue::QueueElement::QueueElement (Ptr<Packet> packet, const MacHeaderType& hdrType,
+                                           const GenericMacHeader& hdr, Time timeStamp)
+    : m_packet (packet)
+    , m_hdrType (hdrType)
+    , m_hdr (hdr)
+    , m_timeStamp (timeStamp)
+    , m_fragmentation (false)
+    , m_fragmentNumber (0)
+    , m_fragmentOffset (0)
 {
 }
 
@@ -78,44 +77,37 @@ TypeId
 WimaxMacQueue::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WimaxMacQueue")
-    .SetParent<Object> ()
-    .SetGroupName("Wimax")
-    .AddAttribute (
-      "MaxSize",
-      "Maximum size",
-      UintegerValue (1024),
-      MakeUintegerAccessor (&WimaxMacQueue::GetMaxSize,
-                            &WimaxMacQueue::SetMaxSize),
-      MakeUintegerChecker<uint32_t> ())
-    .AddTraceSource ("Enqueue",
-                     "Enqueue trace",
-                     MakeTraceSourceAccessor (&WimaxMacQueue::m_traceEnqueue),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("Dequeue",
-                     "Dequeue trace",
-                     MakeTraceSourceAccessor (&WimaxMacQueue::m_traceDequeue),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("Drop",
-                     "Drop trace",
-                     MakeTraceSourceAccessor (&WimaxMacQueue::m_traceDrop),
-                     "ns3::Packet::TracedCallback")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Wimax")
+                          .AddAttribute ("MaxSize", "Maximum size", UintegerValue (1024),
+                                         MakeUintegerAccessor (&WimaxMacQueue::GetMaxSize,
+                                                               &WimaxMacQueue::SetMaxSize),
+                                         MakeUintegerChecker<uint32_t> ())
+                          .AddTraceSource ("Enqueue", "Enqueue trace",
+                                           MakeTraceSourceAccessor (&WimaxMacQueue::m_traceEnqueue),
+                                           "ns3::Packet::TracedCallback")
+                          .AddTraceSource ("Dequeue", "Dequeue trace",
+                                           MakeTraceSourceAccessor (&WimaxMacQueue::m_traceDequeue),
+                                           "ns3::Packet::TracedCallback")
+                          .AddTraceSource ("Drop", "Drop trace",
+                                           MakeTraceSourceAccessor (&WimaxMacQueue::m_traceDrop),
+                                           "ns3::Packet::TracedCallback");
   return tid;
 }
 
 WimaxMacQueue::WimaxMacQueue (void)
-  : m_maxSize (0),
-    m_bytes (0),
-    m_nrDataPackets (0),
-    m_nrRequestPackets (0)
+    : m_maxSize (0)
+    , m_bytes (0)
+    , m_nrDataPackets (0)
+    , m_nrRequestPackets (0)
 {
 }
 
 WimaxMacQueue::WimaxMacQueue (uint32_t maxSize)
-  : m_maxSize (maxSize),
-    m_bytes (0),
-    m_nrDataPackets (0),
-    m_nrRequestPackets (0)
+    : m_maxSize (maxSize)
+    , m_bytes (0)
+    , m_nrDataPackets (0)
+    , m_nrRequestPackets (0)
 {
 }
 
@@ -136,13 +128,11 @@ WimaxMacQueue::GetMaxSize (void) const
 }
 
 bool
-WimaxMacQueue::Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType,
-                        const GenericMacHeader &hdr)
+WimaxMacQueue::Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType,
+                        const GenericMacHeader& hdr)
 {
-
   if (m_queue.size () == m_maxSize)
     {
-
       m_traceDrop (packet);
       return false;
     }
@@ -192,9 +182,10 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType)
       if (!element.m_fragmentation)
         {
           NS_LOG_INFO ("FRAG_DEBUG: Enqueued Packet IS NOT a fragment" << std::endl);
-          /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request Header
-            has already been added to the packet) in which case Generic MAC Header will not be added to it.
-            this will only happen in the case of SS as only SS sends the bandwidth request packet. */
+          /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request
+            Header has already been added to the packet) in which case Generic MAC Header will not
+            be added to it. this will only happen in the case of SS as only SS sends the bandwidth
+            request packet. */
           m_bytes -= element.GetSize ();
           if (element.m_hdrType.GetType () == MacHeaderType::HEADER_TYPE_GENERIC)
             {
@@ -218,23 +209,24 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType)
           uint32_t fragmentSize = element.m_packet->GetSize () - fragmentOffset;
 
           NS_LOG_INFO ("\t Create a fragment"
-                       "\n\t\t fragmentOffset=" << fragmentOffset <<
-                       "\n\t\t packetSize=" << element.m_packet->GetSize () <<
-                       "\n\t\t fragmentSize=" << fragmentSize << std::endl);
+                       "\n\t\t fragmentOffset="
+                       << fragmentOffset << "\n\t\t packetSize=" << element.m_packet->GetSize ()
+                       << "\n\t\t fragmentSize=" << fragmentSize << std::endl);
 
-          Ptr<Packet> fragment = packet->CreateFragment (fragmentOffset,fragmentSize);
+          Ptr<Packet> fragment = packet->CreateFragment (fragmentOffset, fragmentSize);
 
           FragmentationSubheader fragmentSubhdr;
           NS_LOG_INFO ("\t Latest Fragment" << std::endl);
-          fragmentSubhdr.SetFc (2);   // This is the latest fragment
+          fragmentSubhdr.SetFc (2); // This is the latest fragment
           fragmentSubhdr.SetFsn (element.m_fragmentNumber);
 
           NS_LOG_INFO ("\t FragmentSize=" << fragment->GetSize () << std::endl);
           fragment->AddHeader (fragmentSubhdr);
 
-          /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request Header
-          has already been added to the packet) in which case Generic MAC Header will not be added to it.
-          this will only happen in the case of SS as only SS sends the bandwidth request packet. */
+          /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request
+          Header has already been added to the packet) in which case Generic MAC Header will not be
+          added to it. this will only happen in the case of SS as only SS sends the bandwidth
+          request packet. */
           if (element.m_hdrType.GetType () == MacHeaderType::HEADER_TYPE_GENERIC)
             {
               uint8_t tmpType = element.m_hdr.GetType ();
@@ -242,7 +234,7 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType)
               element.m_hdr.SetType (tmpType);
 
               uint32_t length = fragmentSize + element.m_hdr.GetSerializedSize ()
-                + fragmentSubhdr.GetSerializedSize ();
+                                + fragmentSubhdr.GetSerializedSize ();
               element.m_hdr.SetLen ((uint16_t)length);
 
               fragment->AddHeader (element.m_hdr);
@@ -265,8 +257,8 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType, uint32_t available
       NS_LOG_INFO ("FRAG_DEBUG: Dequeue function" << std::endl);
       QueueElement element = Front (packetType);
 
-      uint32_t headerSize = 2 + element.m_hdr.GetSerializedSize () +
-        element.m_hdrType.GetSerializedSize ();
+      uint32_t headerSize
+          = 2 + element.m_hdr.GetSerializedSize () + element.m_hdrType.GetSerializedSize ();
 
       // Create a fragment
       uint32_t maxFragmentSize = availableByte - headerSize;
@@ -274,14 +266,13 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType, uint32_t available
 
       Ptr<Packet> packet = element.m_packet->Copy ();
       NS_LOG_INFO ("\t Create a fragment"
-                   "\n\t\t availableByte=" << availableByte <<
-                   "\n\t\t headerSize=" << headerSize <<
-                   "\n\t\t maxFragmentSize=" << maxFragmentSize << ""
-                   "\n\t\t fragmentOffset=" << fragmentOffset <<
-                   "\n\t\t payloadSize=" << packet->GetSize ()
-                                            << std::endl);
-      Ptr<Packet> fragment = packet->CreateFragment (fragmentOffset,
-                                                     maxFragmentSize);
+                   "\n\t\t availableByte="
+                   << availableByte << "\n\t\t headerSize=" << headerSize
+                   << "\n\t\t maxFragmentSize=" << maxFragmentSize
+                   << ""
+                      "\n\t\t fragmentOffset="
+                   << fragmentOffset << "\n\t\t payloadSize=" << packet->GetSize () << std::endl);
+      Ptr<Packet> fragment = packet->CreateFragment (fragmentOffset, maxFragmentSize);
       m_bytes -= maxFragmentSize;
 
       FragmentationSubheader fragmentSubhdr;
@@ -303,9 +294,11 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType, uint32_t available
       SetFragmentNumber (packetType);
       SetFragmentOffset (packetType, maxFragmentSize);
 
-      /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request Header
-        has already been added to the packet) in which case Generic MAC Header will not be added to it.
-            this will only happen in the case of SS as only SS sends the bandwidth request packet. */
+      /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request
+        Header has already been added to the packet) in which case Generic MAC Header will not be
+        added to it.
+            this will only happen in the case of SS as only SS sends the bandwidth request packet.
+      */
       if (element.m_hdrType.GetType () == MacHeaderType::HEADER_TYPE_GENERIC)
         {
           uint8_t tmpType = element.m_hdr.GetType ();
@@ -313,7 +306,7 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType, uint32_t available
           element.m_hdr.SetType (tmpType);
 
           uint32_t length = maxFragmentSize + element.m_hdr.GetSerializedSize ()
-            + fragmentSubhdr.GetSerializedSize ();
+                            + fragmentSubhdr.GetSerializedSize ();
           element.m_hdr.SetLen ((uint16_t)length);
 
           fragment->AddHeader (element.m_hdr);
@@ -327,7 +320,7 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType, uint32_t available
 }
 
 Ptr<Packet>
-WimaxMacQueue::Peek (GenericMacHeader &hdr) const
+WimaxMacQueue::Peek (GenericMacHeader& hdr) const
 {
   if (!IsEmpty ())
     {
@@ -344,7 +337,7 @@ WimaxMacQueue::Peek (GenericMacHeader &hdr) const
 }
 
 Ptr<Packet>
-WimaxMacQueue::Peek (GenericMacHeader &hdr, Time &timeStamp) const
+WimaxMacQueue::Peek (GenericMacHeader& hdr, Time& timeStamp) const
 {
   if (!IsEmpty ())
     {
@@ -369,9 +362,10 @@ WimaxMacQueue::Peek (MacHeaderType::HeaderType packetType) const
       QueueElement element = Front (packetType);
       Ptr<Packet> packet = element.m_packet->Copy ();
 
-      /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request Header
-       has already been added to the packet) in which case Generic MAC Header will not be added to it.
-       this will only happen in the case of SS as only SS sends the bandwidth request packet. */
+      /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request
+       Header has already been added to the packet) in which case Generic MAC Header will not be
+       added to it. this will only happen in the case of SS as only SS sends the bandwidth request
+       packet. */
       if (element.m_hdrType.GetType () == MacHeaderType::HEADER_TYPE_GENERIC)
         {
           packet->AddHeader (element.m_hdr);
@@ -383,8 +377,7 @@ WimaxMacQueue::Peek (MacHeaderType::HeaderType packetType) const
 }
 
 Ptr<Packet>
-WimaxMacQueue::Peek (MacHeaderType::HeaderType packetType,
-                     Time &timeStamp) const
+WimaxMacQueue::Peek (MacHeaderType::HeaderType packetType, Time& timeStamp) const
 {
   if (!IsEmpty ())
     {
@@ -392,9 +385,10 @@ WimaxMacQueue::Peek (MacHeaderType::HeaderType packetType,
       timeStamp = element.m_timeStamp;
       Ptr<Packet> packet = element.m_packet->Copy ();
 
-      /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request Header
-       has already been added to the packet) in which case Generic MAC Header will not be added to it.
-       this will only happen in the case of SS as only SS sends the bandwidth request packet. */
+      /*check because may be it is a bandwidth request packet (in which case a Bandwidth Request
+       Header has already been added to the packet) in which case Generic MAC Header will not be
+       added to it. this will only happen in the case of SS as only SS sends the bandwidth request
+       packet. */
       if (element.m_hdrType.GetType () == MacHeaderType::HEADER_TYPE_GENERIC)
         {
           packet->AddHeader (element.m_hdr);
@@ -417,7 +411,8 @@ WimaxMacQueue::GetNBytes (void) const
   return m_bytes;
 }
 
-uint32_t WimaxMacQueue::GetQueueLengthWithMACOverhead (void)
+uint32_t
+WimaxMacQueue::GetQueueLengthWithMACOverhead (void)
 {
   uint32_t queueSize = GetNBytes ();
   // Add MAC Overhead
@@ -435,8 +430,8 @@ WimaxMacQueue::Front (MacHeaderType::HeaderType packetType) const
 {
   QueueElement element;
 
-  for (std::deque<QueueElement>::const_iterator iter = m_queue.begin (); iter
-       != m_queue.end (); ++iter)
+  for (std::deque<QueueElement>::const_iterator iter = m_queue.begin (); iter != m_queue.end ();
+       ++iter)
     {
       element = *iter;
       if (element.m_hdrType.GetType () == packetType)
@@ -453,8 +448,7 @@ WimaxMacQueue::Pop (MacHeaderType::HeaderType packetType)
 {
   QueueElement element;
 
-  for (std::deque<QueueElement>::iterator iter = m_queue.begin (); iter
-       != m_queue.end (); ++iter)
+  for (std::deque<QueueElement>::iterator iter = m_queue.begin (); iter != m_queue.end (); ++iter)
     {
       element = *iter;
       if (element.m_hdrType.GetType () == packetType)
@@ -486,7 +480,7 @@ WimaxMacQueue::IsEmpty (MacHeaderType::HeaderType packetType) const
   return true;
 }
 
-const WimaxMacQueue::PacketQueue &
+const WimaxMacQueue::PacketQueue&
 WimaxMacQueue::GetPacketQueue (void) const
 {
   return m_queue;
@@ -496,8 +490,8 @@ bool
 WimaxMacQueue::CheckForFragmentation (MacHeaderType::HeaderType packetType)
 {
   QueueElement element;
-  for (std::deque<QueueElement>::const_iterator iter = m_queue.begin (); iter
-       != m_queue.end (); ++iter)
+  for (std::deque<QueueElement>::const_iterator iter = m_queue.begin (); iter != m_queue.end ();
+       ++iter)
     {
       element = *iter;
       if (element.m_hdrType.GetType () == packetType)
@@ -509,7 +503,8 @@ WimaxMacQueue::CheckForFragmentation (MacHeaderType::HeaderType packetType)
   if (element.m_fragmentation)
     {
       NS_LOG_INFO ("FRAG_DEBUG: CheckForFragmentation"
-                   "\n\t\t m_fragmentation is true " << std::endl);
+                   "\n\t\t m_fragmentation is true "
+                   << std::endl);
     }
 
   return element.m_fragmentation;
@@ -519,8 +514,8 @@ uint32_t
 WimaxMacQueue::GetFirstPacketHdrSize (MacHeaderType::HeaderType packetType)
 {
   QueueElement element;
-  for (std::deque<QueueElement>::const_iterator iter = m_queue.begin (); iter
-       != m_queue.end (); ++iter)
+  for (std::deque<QueueElement>::const_iterator iter = m_queue.begin (); iter != m_queue.end ();
+       ++iter)
     {
       element = *iter;
       if (element.m_hdrType.GetType () == packetType)
@@ -535,13 +530,11 @@ WimaxMacQueue::GetFirstPacketHdrSize (MacHeaderType::HeaderType packetType)
   if (element.m_hdrType.GetType () == MacHeaderType::HEADER_TYPE_GENERIC)
     {
       hdrSize += element.m_hdr.GetSerializedSize ();
-      NS_LOG_INFO ("\t\t\t m_hdr.GetSerializedSize=" <<
-                   element.m_hdr.GetSerializedSize ());
+      NS_LOG_INFO ("\t\t\t m_hdr.GetSerializedSize=" << element.m_hdr.GetSerializedSize ());
     }
 
   hdrSize += element.m_hdrType.GetSerializedSize ();
-  NS_LOG_INFO ("\t\t\t m_hdrType.GetSerializedSize=" <<
-               element.m_hdrType.GetSerializedSize ());
+  NS_LOG_INFO ("\t\t\t m_hdrType.GetSerializedSize=" << element.m_hdrType.GetSerializedSize ());
 
   if (CheckForFragmentation (packetType))
     {
@@ -558,8 +551,8 @@ uint32_t
 WimaxMacQueue::GetFirstPacketPayloadSize (MacHeaderType::HeaderType packetType)
 {
   QueueElement element;
-  for (std::deque<QueueElement>::const_iterator iter = m_queue.begin (); iter
-       != m_queue.end (); ++iter)
+  for (std::deque<QueueElement>::const_iterator iter = m_queue.begin (); iter != m_queue.end ();
+       ++iter)
     {
       element = *iter;
       if (element.m_hdrType.GetType () == packetType)
@@ -572,15 +565,14 @@ WimaxMacQueue::GetFirstPacketPayloadSize (MacHeaderType::HeaderType packetType)
 
   if (CheckForFragmentation (packetType))
     {
-      NS_LOG_INFO ("\t\t\t fullPayloadSize=" << element.m_packet->GetSize ()
-                                             << "\n\t\t\t fragmentOffset=" << element.m_fragmentOffset
-                                             << "\n\t\t\t (fragment)payloadSize=" <<
-                   element.m_packet->GetSize () - element.m_fragmentOffset);
+      NS_LOG_INFO ("\t\t\t fullPayloadSize="
+                   << element.m_packet->GetSize () << "\n\t\t\t fragmentOffset="
+                   << element.m_fragmentOffset << "\n\t\t\t (fragment)payloadSize="
+                   << element.m_packet->GetSize () - element.m_fragmentOffset);
 
       return element.m_packet->GetSize () - element.m_fragmentOffset;
     }
-  NS_LOG_INFO ("\t\t payloadSize=" <<
-               element.m_packet->GetSize ());
+  NS_LOG_INFO ("\t\t payloadSize=" << element.m_packet->GetSize ());
 
   return element.m_packet->GetSize ();
 }
@@ -590,8 +582,8 @@ WimaxMacQueue::GetFirstPacketRequiredByte (MacHeaderType::HeaderType packetType)
 {
   NS_LOG_INFO ("\t GetFirstPacketRequiredByte ()");
 
-  uint32_t requiredByte = GetFirstPacketPayloadSize (packetType) +
-    GetFirstPacketHdrSize (packetType);
+  uint32_t requiredByte
+      = GetFirstPacketPayloadSize (packetType) + GetFirstPacketHdrSize (packetType);
 
   NS_LOG_INFO ("\t Required Bytes = " << requiredByte << std::endl);
 
@@ -601,8 +593,7 @@ WimaxMacQueue::GetFirstPacketRequiredByte (MacHeaderType::HeaderType packetType)
 void
 WimaxMacQueue::SetFragmentation (MacHeaderType::HeaderType packetType)
 {
-  for (std::deque<QueueElement>::iterator iter = m_queue.begin (); iter
-       != m_queue.end (); ++iter)
+  for (std::deque<QueueElement>::iterator iter = m_queue.begin (); iter != m_queue.end (); ++iter)
     {
       if (iter->m_hdrType.GetType () == packetType)
         {
@@ -615,8 +606,7 @@ WimaxMacQueue::SetFragmentation (MacHeaderType::HeaderType packetType)
 void
 WimaxMacQueue::SetFragmentNumber (MacHeaderType::HeaderType packetType)
 {
-  for (std::deque<QueueElement>::iterator iter = m_queue.begin (); iter
-       != m_queue.end (); ++iter)
+  for (std::deque<QueueElement>::iterator iter = m_queue.begin (); iter != m_queue.end (); ++iter)
     {
       if (iter->m_hdrType.GetType () == packetType)
         {
@@ -629,8 +619,7 @@ WimaxMacQueue::SetFragmentNumber (MacHeaderType::HeaderType packetType)
 void
 WimaxMacQueue::SetFragmentOffset (MacHeaderType::HeaderType packetType, uint32_t offset)
 {
-  for (std::deque<QueueElement>::iterator iter = m_queue.begin (); iter
-       != m_queue.end (); ++iter)
+  for (std::deque<QueueElement>::iterator iter = m_queue.begin (); iter != m_queue.end (); ++iter)
     {
       if (iter->m_hdrType.GetType () == packetType)
         {

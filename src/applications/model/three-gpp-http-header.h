@@ -25,9 +25,8 @@
 #include <ns3/header.h>
 #include <ns3/nstime.h>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 class Packet;
 
 /**
@@ -71,7 +70,7 @@ public:
   virtual uint32_t GetSerializedSize () const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \return The string representation of the header.
@@ -81,9 +80,9 @@ public:
   /// The possible types of content (default = NOT_SET).
   enum ContentType_t
   {
-    NOT_SET,         ///< Integer equivalent = 0.
-    MAIN_OBJECT,     ///< Integer equivalent = 1.
-    EMBEDDED_OBJECT  ///< Integer equivalent = 2.
+    NOT_SET, ///< Integer equivalent = 0.
+    MAIN_OBJECT, ///< Integer equivalent = 1.
+    EMBEDDED_OBJECT ///< Integer equivalent = 2.
   };
 
   /**
@@ -127,15 +126,13 @@ public:
   Time GetServerTs () const;
 
 private:
-  uint16_t m_contentType;   //!<" Content type field in integer format.
+  uint16_t m_contentType; //!<" Content type field in integer format.
   uint32_t m_contentLength; //!<" Content length field (in bytes unit).
-  uint64_t m_clientTs;      //!<" Client time stamp field (in time step unit).
-  uint64_t m_serverTs;      //!<" Server time stamp field (in time step unit).
+  uint64_t m_clientTs; //!<" Client time stamp field (in time step unit).
+  uint64_t m_serverTs; //!<" Server time stamp field (in time step unit).
 
 }; // end of `class ThreeGppHttpHeader`
 
-
-} // end of `namespace ns3`
-
+} // namespace ns3
 
 #endif /* THREE_GPP_HTTP_HEADER_H */

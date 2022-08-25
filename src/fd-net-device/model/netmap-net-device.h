@@ -21,15 +21,16 @@
 #ifndef NETMAP_NET_DEVICE_H
 #define NETMAP_NET_DEVICE_H
 
-#include "ns3/net-device-queue-interface.h"
-#include <mutex>
-#include <thread>
 #include "fd-net-device.h"
-#include <net/netmap_user.h>
+#include "ns3/net-device-queue-interface.h"
+
 #include <atomic>
+#include <mutex>
+#include <net/netmap_user.h>
+#include <thread>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup fd-net-device
  *
@@ -116,13 +117,13 @@ public:
    * \brief Set netmap interface representation.
    * \param nifp the netmap interface representation
    */
-  void SetNetmapIfp (struct netmap_if *nifp);
+  void SetNetmapIfp (struct netmap_if* nifp);
 
 private:
   FdReader::Data DoRead (void);
 
   uint32_t m_bufferSize; //!< size of the read buffer
-  struct netmap_if *m_nifp; //!< Netmap interface representation
+  struct netmap_if* m_nifp; //!< Netmap interface representation
 };
 
 /**
@@ -167,7 +168,7 @@ public:
    * \brief Set the netmap interface representation
    * \param nifp the pointer to netmap interface representation
    */
-  void SetNetmapInterfaceRepresentation (struct netmap_if *nifp);
+  void SetNetmapInterfaceRepresentation (struct netmap_if* nifp);
 
   /**
    * \brief Set the netmap transmission rings info
@@ -189,7 +190,7 @@ public:
    * \param length the packet length
    * \return the number of written bytes
    */
-  virtual ssize_t Write (uint8_t *buffer, size_t length);
+  virtual ssize_t Write (uint8_t* buffer, size_t length);
 
 private:
   Ptr<FdReader> DoCreateFdReader (void);
@@ -202,7 +203,7 @@ private:
    */
   virtual void SyncAndNotifyQueue ();
 
-  struct netmap_if *m_nifp; //!< Netmap interface representation
+  struct netmap_if* m_nifp; //!< Netmap interface representation
   uint32_t m_nTxRings; //!< Number of transmission rings
   uint32_t m_nTxRingsSlots; //!< Number of slots in the transmission rings
   uint32_t m_nRxRings; //!< Number of receiver rings
@@ -211,7 +212,8 @@ private:
   uint32_t m_totalQueuedBytes; //!< Total queued bytes
   std::thread m_syncAndNotifyQueueThread; //!< Thread used to perform the flow control
   std::atomic<bool> m_syncAndNotifyQueueThreadRun; //!< Running flag of the flow control thread
-  uint8_t m_syncAndNotifyQueuePeriod; //!< The period of time in us after which the device syncs the netmap ring and notifies queue status
+  uint8_t m_syncAndNotifyQueuePeriod; //!< The period of time in us after which the device syncs the
+                                      //!< netmap ring and notifies queue status
 };
 
 } // namespace ns3

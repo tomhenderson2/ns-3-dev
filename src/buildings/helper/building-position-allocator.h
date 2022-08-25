@@ -21,16 +21,16 @@
 #ifndef BUILDING_POSITION_ALLOCATOR_H
 #define BUILDING_POSITION_ALLOCATOR_H
 
-#include <ns3/ptr.h>
-#include <ns3/position-allocator.h>
-#include <ns3/node-container.h>
 #include "ns3/random-variable-stream.h"
 
-namespace ns3 {
+#include <ns3/node-container.h>
+#include <ns3/position-allocator.h>
+#include <ns3/ptr.h>
 
+namespace ns3
+{
 class Building;
 class UniformRandomVariable;
-
 
 /**
  * Allocate each position by randomly choosing a building from the list
@@ -61,9 +61,9 @@ public:
   int64_t AssignStreams (int64_t stream);
 
 private:
-
   bool m_withReplacement; //!< If true, the building will be randomly selected with replacement
-  mutable std::vector< Ptr<Building> > m_buildingListWithoutReplacement; //!< List of building without replacement
+  mutable std::vector<Ptr<Building>>
+      m_buildingListWithoutReplacement; //!< List of building without replacement
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_rand;
@@ -151,35 +151,32 @@ public:
   // inherited from PositionAllocator
   virtual Vector GetNext (void) const;
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 private:
-
   /**
    * Room informations
    */
   struct RoomInfo
   {
     Ptr<Building> b; //!< Building
-    uint32_t roomx;  //!< Room (x coord)
-    uint32_t roomy;  //!< Room (y coord)
-    uint32_t floor;  //!< Room (floor number)
+    uint32_t roomx; //!< Room (x coord)
+    uint32_t roomy; //!< Room (y coord)
+    uint32_t floor; //!< Room (floor number)
   };
   mutable std::vector<RoomInfo> m_roomListWithoutReplacement; //!< Container of rooms
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_rand;
 };
-
-
 
 /**
  * Walks a given NodeContainer sequentially, and for each node allocate a new
@@ -217,7 +214,6 @@ public:
   int64_t AssignStreams (int64_t);
 
 private:
-
   NodeContainer m_nodes; //!< Nodes container
   mutable NodeContainer::Iterator m_nodeIt; //!< Nodes iterator
 
@@ -232,7 +228,6 @@ private:
 class FixedRoomPositionAllocator : public PositionAllocator
 {
 public:
-
   /**
    *
    *
@@ -242,10 +237,7 @@ public:
    * \param b pointer to the chosen building
    *
    */
-  FixedRoomPositionAllocator (uint32_t x,
-                              uint32_t y,
-                              uint32_t z,
-                              Ptr<Building> b);
+  FixedRoomPositionAllocator (uint32_t x, uint32_t y, uint32_t z, Ptr<Building> b);
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
@@ -265,7 +257,6 @@ public:
   int64_t AssignStreams (int64_t);
 
 private:
-
   uint32_t roomx; //!< Index of the room on the x-axis
   uint32_t roomy; //!< Index of the room on the y-axis
   uint32_t floor; //!< Index of the room on the z-axis (i.e., floor number)
@@ -275,7 +266,6 @@ private:
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_rand;
 };
-
 
 } // namespace ns3
 

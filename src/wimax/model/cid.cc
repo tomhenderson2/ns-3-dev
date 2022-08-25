@@ -25,8 +25,8 @@
 // 0 will match IR CID, -1 will match broadcast CID 0xFFFF, hence 60000
 #define CID_UNINITIALIZED 60000
 
-namespace ns3 {
-
+namespace ns3
+{
 Cid::Cid (void)
 {
   m_identifier = CID_UNINITIALIZED;
@@ -90,8 +90,8 @@ Cid::InitialRanging (void)
  * \param rhs right hand side
  * \returns true if equal
  */
-bool operator == (const Cid &lhs,
-                  const Cid &rhs)
+bool
+operator== (const Cid& lhs, const Cid& rhs)
 {
   return lhs.m_identifier == rhs.m_identifier;
 }
@@ -102,8 +102,8 @@ bool operator == (const Cid &lhs,
  * \param rhs right hand side
  * \returns true if not equal
  */
-bool operator != (const Cid &lhs,
-                  const Cid &rhs)
+bool
+operator!= (const Cid& lhs, const Cid& rhs)
 {
   return !(lhs == rhs);
 }
@@ -114,7 +114,8 @@ bool operator != (const Cid &lhs,
  * \param cid CID
  * \returns output stream
  */
-std::ostream & operator << (std::ostream &os, const Cid &cid)
+std::ostream&
+operator<< (std::ostream& os, const Cid& cid)
 {
   os << cid.GetIdentifier ();
   return os;

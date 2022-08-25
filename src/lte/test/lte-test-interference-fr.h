@@ -28,7 +28,6 @@
 
 using namespace ns3;
 
-
 /**
  * \ingroup lte-test
  * \ingroup tests
@@ -42,7 +41,6 @@ class LteInterferenceFrTestSuite : public TestSuite
 public:
   LteInterferenceFrTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -63,7 +61,8 @@ public:
    * \param dlSinr the DL SINR
    * \param ulSinr the UL SINR
    */
-  LteInterferenceHardFrTestCase (std::string name, double d1, double d2, double dlSinr, double ulSinr);
+  LteInterferenceHardFrTestCase (std::string name, double d1, double d2, double dlSinr,
+                                 double ulSinr);
   virtual ~LteInterferenceHardFrTestCase ();
 
 private:
@@ -95,8 +94,8 @@ public:
    * \param edgeUlSinr the UL SINR
    * \param rspqThreshold RSPQ threshold
    */
-  LteInterferenceStrictFrTestCase (std::string name, double d1, double d2,
-                                   double commonDlSinr, double commonUlSinr, double edgeDlSinr, double edgeUlSinr,
+  LteInterferenceStrictFrTestCase (std::string name, double d1, double d2, double commonDlSinr,
+                                   double commonUlSinr, double edgeDlSinr, double edgeUlSinr,
                                    uint32_t rspqThreshold);
   virtual ~LteInterferenceStrictFrTestCase ();
 

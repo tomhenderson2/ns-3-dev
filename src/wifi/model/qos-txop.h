@@ -23,13 +23,13 @@
 #ifndef QOS_TXOP_H
 #define QOS_TXOP_H
 
-#include "ns3/traced-value.h"
 #include "block-ack-manager.h"
-#include "txop.h"
+#include "ns3/traced-value.h"
 #include "qos-utils.h"
+#include "txop.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class QosBlockedDestinations;
 class MgtAddBaResponseHeader;
 class MgtDelBaHeader;
@@ -188,14 +188,14 @@ public:
    * \param respHdr ADDBA response header.
    * \param recipient address of the recipient.
    */
-  void GotAddBaResponse (const MgtAddBaResponseHeader *respHdr, Mac48Address recipient);
+  void GotAddBaResponse (const MgtAddBaResponseHeader* respHdr, Mac48Address recipient);
   /**
    * Event handler when a DELBA frame is received.
    *
    * \param delBaHdr DELBA header.
    * \param recipient address of the recipient.
    */
-  void GotDelBaFrame (const MgtDelBaHeader *delBaHdr, Mac48Address recipient);
+  void GotDelBaFrame (const MgtDelBaHeader* delBaHdr, Mac48Address recipient);
   /**
    * Callback when ADDBA response is not received after timeout.
    *
@@ -218,7 +218,7 @@ public:
    * Store the packet in the front of the internal queue until it
    * can be sent safely.
    */
-  void PushFront (Ptr<const Packet> packet, const WifiMacHeader &hdr);
+  void PushFront (Ptr<const Packet> packet, const WifiMacHeader& hdr);
 
   /**
    * Set threshold for block ack mechanism. If number of packets in the
@@ -286,15 +286,16 @@ public:
    *
    * \return the next sequence number.
    */
-  uint16_t GetNextSequenceNumberFor (const WifiMacHeader *hdr);
+  uint16_t GetNextSequenceNumberFor (const WifiMacHeader* hdr);
   /**
-   * Return the next sequence number for the Traffic ID and destination, but do not pick it (i.e. the current sequence number remains unchanged).
+   * Return the next sequence number for the Traffic ID and destination, but do not pick it (i.e.
+   * the current sequence number remains unchanged).
    *
    * \param hdr Wi-Fi header.
    *
    * \return the next sequence number.
    */
-  uint16_t PeekNextSequenceNumberFor (const WifiMacHeader *hdr);
+  uint16_t PeekNextSequenceNumberFor (const WifiMacHeader* hdr);
   /**
    * Peek the next frame to transmit to the given receiver and of the given TID
    * from the EDCA queue. If <i>tid</i> is equal to 8 (invalid value) and <i>recipient</i>
@@ -330,8 +331,9 @@ public:
    * \param initialFrame true if the frame is the initial PPDU of a TXOP
    * \return the frame to transmit or a null pointer if no frame meets the time constraints
    */
-  Ptr<WifiMacQueueItem> GetNextMpdu (Ptr<const WifiMacQueueItem> peekedItem, WifiTxParameters& txParams,
-                                     Time availableTime, bool initialFrame);
+  Ptr<WifiMacQueueItem> GetNextMpdu (Ptr<const WifiMacQueueItem> peekedItem,
+                                     WifiTxParameters& txParams, Time availableTime,
+                                     bool initialFrame);
 
   /**
    * Assign a sequence number to the given MPDU, if it is not a fragment
@@ -457,13 +459,13 @@ protected:
     /// Destructor (a virtual method is needed to make this struct polymorphic)
     virtual ~QosLinkEntity () = default;
 
-    Time startTxop {0};                         //!< the start TXOP time
-    Time txopDuration {0};                      //!< the duration of a TXOP
-    uint32_t muCwMin {0};                       //!< the MU CW minimum
-    uint32_t muCwMax {0};                       //!< the MU CW maximum
-    uint8_t muAifsn {0};                        //!< the MU AIFSN
-    Time muEdcaTimer {0};                       //!< the MU EDCA Timer
-    Time muEdcaTimerStartTime {0};              //!< last start time of the MU EDCA Timer
+    Time startTxop{ 0 }; //!< the start TXOP time
+    Time txopDuration{ 0 }; //!< the duration of a TXOP
+    uint32_t muCwMin{ 0 }; //!< the MU CW minimum
+    uint32_t muCwMax{ 0 }; //!< the MU CW maximum
+    uint8_t muAifsn{ 0 }; //!< the MU AIFSN
+    Time muEdcaTimer{ 0 }; //!< the MU EDCA Timer
+    Time muEdcaTimerStartTime{ 0 }; //!< last start time of the MU EDCA Timer
   };
 
   void DoDispose (void) override;
@@ -492,23 +494,27 @@ private:
    */
   bool IsQosOldPacket (Ptr<const WifiMacQueueItem> mpdu);
 
-  AcIndex m_ac;                                         //!< the access category
+  AcIndex m_ac; //!< the access category
   Ptr<QosBlockedDestinations> m_qosBlockedDestinations; //!< the QoS blocked destinations
-  Ptr<BlockAckManager> m_baManager;                     //!< the block ack manager
-  uint8_t m_blockAckThreshold;                          /**< the block ack threshold (use BA mechanism if number of packets in queue reaches
-                                                             this value. If this value is 0, block ack is never used. When A-MPDU is enabled,
-                                                             block ack mechanism is used regardless of this value) */
-  uint16_t m_blockAckInactivityTimeout;                 //!< the BlockAck inactivity timeout value (in TUs, i.e. blocks of 1024 microseconds)
-  Time m_addBaResponseTimeout;                          //!< timeout for ADDBA response
-  Time m_failedAddBaTimeout;                            //!< timeout after failed BA agreement
-  bool m_useExplicitBarAfterMissedBlockAck;             //!< flag whether explicit BlockAckRequest should be sent upon missed BlockAck Response
+  Ptr<BlockAckManager> m_baManager; //!< the block ack manager
+  uint8_t m_blockAckThreshold; /**< the block ack threshold (use BA mechanism if number of packets
+                                  in queue reaches this value. If this value is 0, block ack is
+                                  never used. When A-MPDU is enabled, block ack mechanism is used
+                                  regardless of this value) */
+  uint16_t m_blockAckInactivityTimeout; //!< the BlockAck inactivity timeout value (in TUs, i.e.
+                                        //!< blocks of 1024 microseconds)
+  Time m_addBaResponseTimeout; //!< timeout for ADDBA response
+  Time m_failedAddBaTimeout; //!< timeout after failed BA agreement
+  bool m_useExplicitBarAfterMissedBlockAck; //!< flag whether explicit BlockAckRequest should be
+                                            //!< sent upon missed BlockAck Response
 
   /// TracedCallback for TXOP trace typedef
-  typedef TracedCallback<Time /* start time */, Time /* duration */, uint8_t /* link ID*/> TxopTracedCallback;
+  typedef TracedCallback<Time /* start time */, Time /* duration */, uint8_t /* link ID*/>
+      TxopTracedCallback;
 
   TxopTracedCallback m_txopTrace; //!< TXOP trace callback
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* QOS_TXOP_H */

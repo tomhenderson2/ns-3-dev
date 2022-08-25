@@ -18,9 +18,9 @@
  *         Mohamed Amine Ismail <amine.ismail@sophia.inria.fr>
  *
  */
-#include "ns3/test.h"
-#include "ns3/service-flow.h"
 #include "ns3/mac-messages.h"
+#include "ns3/service-flow.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -28,7 +28,6 @@ using namespace ns3;
  * \ingroup wimax
  * \defgroup wimax-test wimax module tests
  */
-
 
 /**
  * \ingroup wimax-test
@@ -44,11 +43,10 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 DsaRequestTestCase::DsaRequestTestCase ()
-  : TestCase ("Test the DSA request messages")
+    : TestCase ("Test the DSA request messages")
 {
 }
 
@@ -83,16 +81,25 @@ DsaRequestTestCase::DoRun (void)
 
   ServiceFlow sfRecv = dsaReqRecv.GetServiceFlow ();
 
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetDirection (), ServiceFlow::SF_DIRECTION_DOWN, "The sfRecv had the wrong direction.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetDirection (), ServiceFlow::SF_DIRECTION_DOWN,
+                         "The sfRecv had the wrong direction.");
   NS_TEST_ASSERT_MSG_EQ (sfRecv.GetSfid (), 100, "The sfRecv had the wrong sfid.");
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetCsSpecification (), ServiceFlow::IPV4, "The sfRecv had the wrong cs specification.");
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetServiceSchedulingType (), ServiceFlow::SF_TYPE_UGS, "The sfRecv had the wrong service scheduling type.");
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMaxSustainedTrafficRate (), 1000000, "The sfRecv had the wrong maximum sustained traffic rate.");
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMinReservedTrafficRate (), 1000000, "The sfRecv had the wrong minimum reserved traffic rate.");
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMinTolerableTrafficRate (), 1000000, "The sfRecv had the wrong minimum tolerable traffic rate.");
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMaximumLatency (), 10, "The sfRecv had the wrong maximum latency.");
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMaxTrafficBurst (), 1000, "The sfRecv had the wrong maximum traffic burst.");
-  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetTrafficPriority (), 1, "The sfRecv had the wrong traffic priority.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetCsSpecification (), ServiceFlow::IPV4,
+                         "The sfRecv had the wrong cs specification.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetServiceSchedulingType (), ServiceFlow::SF_TYPE_UGS,
+                         "The sfRecv had the wrong service scheduling type.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMaxSustainedTrafficRate (), 1000000,
+                         "The sfRecv had the wrong maximum sustained traffic rate.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMinReservedTrafficRate (), 1000000,
+                         "The sfRecv had the wrong minimum reserved traffic rate.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMinTolerableTrafficRate (), 1000000,
+                         "The sfRecv had the wrong minimum tolerable traffic rate.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMaximumLatency (), 10,
+                         "The sfRecv had the wrong maximum latency.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetMaxTrafficBurst (), 1000,
+                         "The sfRecv had the wrong maximum traffic burst.");
+  NS_TEST_ASSERT_MSG_EQ (sfRecv.GetTrafficPriority (), 1,
+                         "The sfRecv had the wrong traffic priority.");
 }
 
 /**
@@ -108,7 +115,7 @@ public:
 };
 
 Ns3WimaxMacMessagesTestSuite::Ns3WimaxMacMessagesTestSuite ()
-  : TestSuite ("wimax-mac-messages", UNIT)
+    : TestSuite ("wimax-mac-messages", UNIT)
 {
   AddTestCase (new DsaRequestTestCase, TestCase::QUICK);
 }

@@ -20,13 +20,14 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
 #include "yans-wifi-phy.h"
-#include "yans-wifi-channel.h"
+
 #include "interference-helper.h"
+#include "ns3/log.h"
+#include "yans-wifi-channel.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("YansWifiPhy");
 
 NS_OBJECT_ENSURE_REGISTERED (YansWifiPhy);
@@ -35,10 +36,9 @@ TypeId
 YansWifiPhy::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::YansWifiPhy")
-    .SetParent<WifiPhy> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<YansWifiPhy> ()
-  ;
+                          .SetParent<WifiPhy> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<YansWifiPhy> ();
   return tid;
 }
 
@@ -51,7 +51,7 @@ void
 YansWifiPhy::SetInterferenceHelper (const Ptr<InterferenceHelper> helper)
 {
   WifiPhy::SetInterferenceHelper (helper);
-  //add dummy band for Yans
+  // add dummy band for Yans
   WifiSpectrumBand band;
   band.first = 0;
   band.second = 0;
@@ -89,7 +89,8 @@ void
 YansWifiPhy::StartTx (Ptr<const WifiPpdu> ppdu)
 {
   NS_LOG_FUNCTION (this << ppdu);
-  NS_LOG_DEBUG ("Start transmission: signal power before antenna gain=" << GetPowerDbm (ppdu->GetTxVector ().GetTxPowerLevel ()) << "dBm");
+  NS_LOG_DEBUG ("Start transmission: signal power before antenna gain="
+                << GetPowerDbm (ppdu->GetTxVector ().GetTxPowerLevel ()) << "dBm");
   m_channel->Send (this, ppdu, GetTxPowerForTransmission (ppdu) + GetTxGain ());
 }
 
@@ -107,4 +108,4 @@ YansWifiPhy::GetTxMaskRejectionParams (void) const
   return std::make_tuple (0.0, 0.0, 0.0);
 }
 
-} //namespace ns3
+} // namespace ns3

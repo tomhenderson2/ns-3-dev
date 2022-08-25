@@ -20,30 +20,27 @@
  *
  */
 
-#include <cmath>
-
-#include "ns3/log.h"
-#include "ns3/mobility-model.h"
-#include "ns3/double.h"
-#include "ns3/pointer.h"
-#include "ns3/okumura-hata-propagation-loss-model.h"
-#include "ns3/itu-r-1411-los-propagation-loss-model.h"
-#include "ns3/itu-r-1411-nlos-over-rooftop-propagation-loss-model.h"
-#include "ns3/itu-r-1238-propagation-loss-model.h"
-#include "ns3/kun-2600-mhz-propagation-loss-model.h"
-#include <ns3/mobility-building-info.h>
-#include "ns3/enum.h"
-
 #include "hybrid-buildings-propagation-loss-model.h"
 
+#include "ns3/double.h"
+#include "ns3/enum.h"
+#include "ns3/itu-r-1238-propagation-loss-model.h"
+#include "ns3/itu-r-1411-los-propagation-loss-model.h"
+#include "ns3/itu-r-1411-nlos-over-rooftop-propagation-loss-model.h"
+#include "ns3/kun-2600-mhz-propagation-loss-model.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
+#include "ns3/okumura-hata-propagation-loss-model.h"
+#include "ns3/pointer.h"
 
-namespace ns3 {
+#include <cmath>
+#include <ns3/mobility-building-info.h>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("HybridBuildingsPropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (HybridBuildingsPropagationLossModel);
-
-
 
 HybridBuildingsPropagationLossModel::HybridBuildingsPropagationLossModel ()
 {
@@ -61,48 +58,40 @@ HybridBuildingsPropagationLossModel::~HybridBuildingsPropagationLossModel ()
 TypeId
 HybridBuildingsPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::HybridBuildingsPropagationLossModel")
+  static TypeId tid
+      = TypeId ("ns3::HybridBuildingsPropagationLossModel")
 
-    .SetParent<BuildingsPropagationLossModel> ()
+            .SetParent<BuildingsPropagationLossModel> ()
 
-    .AddConstructor<HybridBuildingsPropagationLossModel> ()
-    .SetGroupName ("Buildings")
+            .AddConstructor<HybridBuildingsPropagationLossModel> ()
+            .SetGroupName ("Buildings")
 
-    .AddAttribute ("Frequency",
-                   "The Frequency  (default is 2.106 GHz).",
-                   DoubleValue (2160e6),
-                   MakeDoubleAccessor (&HybridBuildingsPropagationLossModel::SetFrequency),
-                   MakeDoubleChecker<double> ())
+            .AddAttribute ("Frequency", "The Frequency  (default is 2.106 GHz).",
+                           DoubleValue (2160e6),
+                           MakeDoubleAccessor (&HybridBuildingsPropagationLossModel::SetFrequency),
+                           MakeDoubleChecker<double> ())
 
-    .AddAttribute ("Los2NlosThr",
-                   " Threshold from LoS to NLoS in ITU 1411 [m].",
-                   DoubleValue (200.0),
-                   MakeDoubleAccessor (&HybridBuildingsPropagationLossModel::m_itu1411NlosThreshold),
-                   MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "Los2NlosThr", " Threshold from LoS to NLoS in ITU 1411 [m].", DoubleValue (200.0),
+                MakeDoubleAccessor (&HybridBuildingsPropagationLossModel::m_itu1411NlosThreshold),
+                MakeDoubleChecker<double> ())
 
-    .AddAttribute ("Environment",
-                   "Environment Scenario",
-                   EnumValue (UrbanEnvironment),
-                   MakeEnumAccessor (&HybridBuildingsPropagationLossModel::SetEnvironment),
-                   MakeEnumChecker (UrbanEnvironment, "Urban",
-                                    SubUrbanEnvironment, "SubUrban",
-                                    OpenAreasEnvironment, "OpenAreas"))
+            .AddAttribute ("Environment", "Environment Scenario", EnumValue (UrbanEnvironment),
+                           MakeEnumAccessor (&HybridBuildingsPropagationLossModel::SetEnvironment),
+                           MakeEnumChecker (UrbanEnvironment, "Urban", SubUrbanEnvironment,
+                                            "SubUrban", OpenAreasEnvironment, "OpenAreas"))
 
-    .AddAttribute ("CitySize",
-                   "Dimension of the city",
-                   EnumValue (LargeCity),
-                   MakeEnumAccessor (&HybridBuildingsPropagationLossModel::SetCitySize),
-                   MakeEnumChecker (SmallCity, "Small",
-                                    MediumCity, "Medium",
-                                    LargeCity, "Large"))
+            .AddAttribute (
+                "CitySize", "Dimension of the city", EnumValue (LargeCity),
+                MakeEnumAccessor (&HybridBuildingsPropagationLossModel::SetCitySize),
+                MakeEnumChecker (SmallCity, "Small", MediumCity, "Medium", LargeCity, "Large"))
 
-    .AddAttribute ("RooftopLevel",
-                   "The height of the rooftop level in meters",
-                   DoubleValue (20.0),
-                   MakeDoubleAccessor (&HybridBuildingsPropagationLossModel::SetRooftopHeight),
-                   MakeDoubleChecker<double> (0.0, 90.0))
+            .AddAttribute (
+                "RooftopLevel", "The height of the rooftop level in meters", DoubleValue (20.0),
+                MakeDoubleAccessor (&HybridBuildingsPropagationLossModel::SetRooftopHeight),
+                MakeDoubleChecker<double> (0.0, 90.0))
 
-    ;
+      ;
 
   return tid;
 }
@@ -138,24 +127,24 @@ HybridBuildingsPropagationLossModel::SetRooftopHeight (double rooftopHeight)
   m_ituR1411NlosOverRooftop->SetAttribute ("RooftopLevel", DoubleValue (rooftopHeight));
 }
 
-
 double
 HybridBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
 {
-  NS_ASSERT_MSG ((a->GetPosition ().z >= 0) && (b->GetPosition ().z >= 0), "HybridBuildingsPropagationLossModel does not support underground nodes (placed at z < 0)");
-
+  NS_ASSERT_MSG (
+      (a->GetPosition ().z >= 0) && (b->GetPosition ().z >= 0),
+      "HybridBuildingsPropagationLossModel does not support underground nodes (placed at z < 0)");
 
   double distance = a->GetDistanceFrom (b);
 
   // get the MobilityBuildingInfo pointers
   Ptr<MobilityBuildingInfo> a1 = a->GetObject<MobilityBuildingInfo> ();
   Ptr<MobilityBuildingInfo> b1 = b->GetObject<MobilityBuildingInfo> ();
-  NS_ASSERT_MSG (a1 && b1 , "HybridBuildingsPropagationLossModel only works with MobilityBuildingInfo");
+  NS_ASSERT_MSG (a1 && b1,
+                 "HybridBuildingsPropagationLossModel only works with MobilityBuildingInfo");
 
   double loss = 0.0;
   bool isAIndoor = a1->IsIndoor ();
   bool isBIndoor = b1->IsIndoor ();
-
 
   if (!isAIndoor) // a is outdoor
     {
@@ -218,7 +207,6 @@ HybridBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<Mobility
               // nodes are in same building -> indoor communication ITU-R P.1238
               loss = ItuR1238 (a, b) + InternalWallsLoss (a1, b1);
               NS_LOG_INFO (this << " I-I (same building) ITUR1238 : " << loss);
-
             }
           else
             {
@@ -247,7 +235,7 @@ HybridBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<Mobility
             }
           else
             {
-              loss = ItuR1411 (a, b) + ExternalWallLoss (a1)  + HeightLoss (a1);
+              loss = ItuR1411 (a, b) + ExternalWallLoss (a1) + HeightLoss (a1);
               NS_LOG_INFO (this << " I-O (<1000)  ITUR1411 + BEL + HG: " << loss);
             }
         } // end if (isBIndoor)
@@ -257,7 +245,6 @@ HybridBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<Mobility
 
   return loss;
 }
-
 
 double
 HybridBuildingsPropagationLossModel::OkumuraHata (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
@@ -288,8 +275,7 @@ HybridBuildingsPropagationLossModel::ItuR1411 (Ptr<MobilityModel> a, Ptr<Mobilit
 double
 HybridBuildingsPropagationLossModel::ItuR1238 (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
 {
-  return m_ituR1238->GetLoss (a,b);
+  return m_ituR1238->GetLoss (a, b);
 }
-
 
 } // namespace ns3

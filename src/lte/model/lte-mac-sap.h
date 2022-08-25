@@ -23,15 +23,14 @@
 
 #include <ns3/packet.h>
 
-namespace ns3 {
-
-
-
+namespace ns3
+{
 /**
  * Service Access Point (SAP) offered by the MAC to the RLC
  * See Femto Forum MAC Scheduler Interface Specification v 1.11, Figure 1
  *
- * This is the MAC SAP Provider, i.e., the part of the SAP that contains the MAC methods called by the RLC
+ * This is the MAC SAP Provider, i.e., the part of the SAP that contains the MAC methods called by
+ * the RLC
  */
 class LteMacSapProvider
 {
@@ -44,12 +43,15 @@ public:
    */
   struct TransmitPduParameters
   {
-    Ptr<Packet> pdu;  /**< the RLC PDU */
-    uint16_t    rnti; /**< the C-RNTI identifying the UE */
-    uint8_t     lcid; /**< the logical channel id corresponding to the sending RLC instance */
-    uint8_t     layer; /**< the layer value that was passed by the MAC in the call to NotifyTxOpportunity that generated this PDU */
-    uint8_t     harqProcessId; /**< the HARQ process id that was passed by the MAC in the call to NotifyTxOpportunity that generated this PDU */
-    uint8_t componentCarrierId; /**< the component carrier id corresponding to the sending Mac istance */
+    Ptr<Packet> pdu; /**< the RLC PDU */
+    uint16_t rnti; /**< the C-RNTI identifying the UE */
+    uint8_t lcid; /**< the logical channel id corresponding to the sending RLC instance */
+    uint8_t layer; /**< the layer value that was passed by the MAC in the call to
+                      NotifyTxOpportunity that generated this PDU */
+    uint8_t harqProcessId; /**< the HARQ process id that was passed by the MAC in the call to
+                              NotifyTxOpportunity that generated this PDU */
+    uint8_t componentCarrierId; /**< the component carrier id corresponding to the sending Mac
+                                   istance */
   };
 
   /**
@@ -60,19 +62,18 @@ public:
    */
   virtual void TransmitPdu (TransmitPduParameters params) = 0;
 
-
   /**
    * Parameters for LteMacSapProvider::ReportBufferStatus
    */
   struct ReportBufferStatusParameters
   {
-    uint16_t rnti;  /**< the C-RNTI identifying the UE */
-    uint8_t lcid;  /**< the logical channel id corresponding to the sending RLC instance */
-    uint32_t txQueueSize;  /**< the current size of the RLC transmission queue */
-    uint16_t txQueueHolDelay;  /**< the Head Of Line delay of the transmission queue */
-    uint32_t retxQueueSize;  /**<  the current size of the RLC retransmission queue in bytes */
-    uint16_t retxQueueHolDelay;  /**<  the Head Of Line delay of the retransmission queue */
-    uint16_t statusPduSize;  /**< the current size of the pending STATUS RLC  PDU message in bytes */
+    uint16_t rnti; /**< the C-RNTI identifying the UE */
+    uint8_t lcid; /**< the logical channel id corresponding to the sending RLC instance */
+    uint32_t txQueueSize; /**< the current size of the RLC transmission queue */
+    uint16_t txQueueHolDelay; /**< the Head Of Line delay of the transmission queue */
+    uint32_t retxQueueSize; /**<  the current size of the RLC retransmission queue in bytes */
+    uint16_t retxQueueHolDelay; /**<  the Head Of Line delay of the retransmission queue */
+    uint16_t statusPduSize; /**< the current size of the pending STATUS RLC  PDU message in bytes */
   };
 
   /**
@@ -81,16 +82,14 @@ public:
    * \param params ReportBufferStatusParameters
    */
   virtual void ReportBufferStatus (ReportBufferStatusParameters params) = 0;
-
-
 };
-
 
 /**
  * Service Access Point (SAP) offered by the MAC to the RLC
  * See Femto Forum MAC Scheduler Interface Specification v 1.11, Figure 1
  *
- * This is the MAC SAP User, i.e., the part of the SAP that contains the RLC methods called by the MAC
+ * This is the MAC SAP User, i.e., the part of the SAP that contains the RLC methods called by the
+ * MAC
  */
 class LteMacSapUser
 {
@@ -111,8 +110,8 @@ public:
      * \param rnti RNTI
      * \param lcId Logical Channel ID
      */
-    TxOpportunityParameters (uint32_t bytes, uint8_t layer, uint8_t harqId,
-                             uint8_t ccId, uint16_t rnti, uint8_t lcId)
+    TxOpportunityParameters (uint32_t bytes, uint8_t layer, uint8_t harqId, uint8_t ccId,
+                             uint16_t rnti, uint8_t lcId)
     {
       this->bytes = bytes;
       this->layer = layer;
@@ -124,9 +123,11 @@ public:
     /**
      * \brief TxOpportunityParameters default constructor (DEPRECATED)
      */
-    TxOpportunityParameters () { }
+    TxOpportunityParameters ()
+    {
+    }
 
-    uint32_t bytes;  /**< the number of bytes to transmit */
+    uint32_t bytes; /**< the number of bytes to transmit */
     uint8_t layer; /**<  the layer of transmission (MIMO) */
     uint8_t harqId; /**< the HARQ ID */
     uint8_t componentCarrierId; /**< the component carrier id */
@@ -158,7 +159,9 @@ public:
     /**
      * \brief ReceivePduParameters default constructor (DEPRECATED)
      */
-    ReceivePduParameters () { }
+    ReceivePduParameters ()
+    {
+    }
 
     /**
      * \brief ReceivePduParameters constructor
@@ -166,13 +169,13 @@ public:
      * \param rnti RNTI
      * \param lcid Logical Channel ID
      */
-    ReceivePduParameters (const Ptr<Packet> &p, uint16_t rnti, uint8_t lcid)
+    ReceivePduParameters (const Ptr<Packet>& p, uint16_t rnti, uint8_t lcid)
     {
       this->p = p;
       this->rnti = rnti;
       this->lcid = lcid;
     }
-    Ptr<Packet> p;  /**< the RLC PDU to be received */
+    Ptr<Packet> p; /**< the RLC PDU to be received */
     uint16_t rnti; /**< the C-RNTI identifying the UE */
     uint8_t lcid; /**< the logical channel id */
   };
@@ -182,7 +185,6 @@ public:
    * \param params the ReceivePduParameters
    */
   virtual void ReceivePdu (ReceivePduParameters params) = 0;
-
 };
 
 /// EnbMacMemberLteMacSapProvider class
@@ -205,27 +207,26 @@ private:
   C* m_mac; ///< the MAC class
 };
 
-
 template <class C>
 EnbMacMemberLteMacSapProvider<C>::EnbMacMemberLteMacSapProvider (C* mac)
-  : m_mac (mac)
+    : m_mac (mac)
 {
 }
 
 template <class C>
-void EnbMacMemberLteMacSapProvider<C>::TransmitPdu (TransmitPduParameters params)
+void
+EnbMacMemberLteMacSapProvider<C>::TransmitPdu (TransmitPduParameters params)
 {
   m_mac->DoTransmitPdu (params);
 }
 
 template <class C>
-void EnbMacMemberLteMacSapProvider<C>::ReportBufferStatus (ReportBufferStatusParameters params)
+void
+EnbMacMemberLteMacSapProvider<C>::ReportBufferStatus (ReportBufferStatusParameters params)
 {
   m_mac->DoReportBufferStatus (params);
 }
 
-
 } // namespace ns3
-
 
 #endif // LTE_MAC_SAP_H

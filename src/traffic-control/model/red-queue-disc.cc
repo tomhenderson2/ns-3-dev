@@ -56,175 +56,124 @@
  * comments have also been ported from NS-2
  */
 
-#include "ns3/log.h"
-#include "ns3/enum.h"
-#include "ns3/uinteger.h"
-#include "ns3/double.h"
-#include "ns3/simulator.h"
-#include "ns3/abort.h"
 #include "red-queue-disc.h"
+
+#include "ns3/abort.h"
+#include "ns3/double.h"
 #include "ns3/drop-tail-queue.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("RedQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (RedQueueDisc);
 
-TypeId RedQueueDisc::GetTypeId (void)
+TypeId
+RedQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RedQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName("TrafficControl")
-    .AddConstructor<RedQueueDisc> ()
-    .AddAttribute ("MeanPktSize",
-                   "Average of packet size",
-                   UintegerValue (500),
-                   MakeUintegerAccessor (&RedQueueDisc::m_meanPktSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("IdlePktSize",
-                   "Average packet size used during idle times. Used when m_cautions = 3",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&RedQueueDisc::m_idlePktSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Wait",
-                   "True for waiting between dropped packets",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RedQueueDisc::m_isWait),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Gentle",
-                   "True to increases dropping probability slowly when average queue exceeds maxthresh",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RedQueueDisc::m_isGentle),
-                   MakeBooleanChecker ())
-    .AddAttribute ("ARED",
-                   "True to enable ARED",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RedQueueDisc::m_isARED),
-                   MakeBooleanChecker ())
-    .AddAttribute ("AdaptMaxP",
-                   "True to adapt m_curMaxP",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RedQueueDisc::m_isAdaptMaxP),
-                   MakeBooleanChecker ())
-    .AddAttribute ("FengAdaptive",
-                   "True to enable Feng's Adaptive RED",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RedQueueDisc::m_isFengAdaptive),
-                   MakeBooleanChecker ())
-    .AddAttribute ("NLRED",
-                   "True to enable Nonlinear RED",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RedQueueDisc::m_isNonlinear),
-                   MakeBooleanChecker ())
-    .AddAttribute ("MinTh",
-                   "Minimum average length threshold in packets/bytes",
-                   DoubleValue (5),
-                   MakeDoubleAccessor (&RedQueueDisc::m_minTh),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxTh",
-                   "Maximum average length threshold in packets/bytes",
-                   DoubleValue (15),
-                   MakeDoubleAccessor (&RedQueueDisc::m_maxTh),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxSize",
-                   "The maximum number of packets accepted by this queue disc",
-                   QueueSizeValue (QueueSize ("25p")),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("QW",
-                   "Queue weight related to the exponential weighted moving average (EWMA)",
-                   DoubleValue (0.002),
-                   MakeDoubleAccessor (&RedQueueDisc::m_qW),
-                   MakeDoubleChecker <double> ())
-    .AddAttribute ("LInterm",
-                   "The maximum probability of dropping a packet",
-                   DoubleValue (50),
-                   MakeDoubleAccessor (&RedQueueDisc::m_lInterm),
-                   MakeDoubleChecker <double> ())
-    .AddAttribute ("TargetDelay",
-                   "Target average queuing delay in ARED",
-                   TimeValue (Seconds (0.005)),
-                   MakeTimeAccessor (&RedQueueDisc::m_targetDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("Interval",
-                   "Time interval to update m_curMaxP",
-                   TimeValue (Seconds (0.5)),
-                   MakeTimeAccessor (&RedQueueDisc::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("Top",
-                   "Upper bound for m_curMaxP in ARED",
-                   DoubleValue (0.5),
-                   MakeDoubleAccessor (&RedQueueDisc::m_top),
-                   MakeDoubleChecker <double> (0, 1))
-    .AddAttribute ("Bottom",
-                   "Lower bound for m_curMaxP in ARED",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&RedQueueDisc::m_bottom),
-                   MakeDoubleChecker <double> (0, 1))
-    .AddAttribute ("Alpha",
-                   "Increment parameter for m_curMaxP in ARED",
-                   DoubleValue (0.01),
-                   MakeDoubleAccessor (&RedQueueDisc::SetAredAlpha),
-                   MakeDoubleChecker <double> (0, 1))
-    .AddAttribute ("Beta",
-                   "Decrement parameter for m_curMaxP in ARED",
-                   DoubleValue (0.9),
-                   MakeDoubleAccessor (&RedQueueDisc::SetAredBeta),
-                   MakeDoubleChecker <double> (0, 1))
-    .AddAttribute ("FengAlpha",
-                   "Decrement parameter for m_curMaxP in Feng's Adaptive RED",
-                   DoubleValue (3.0),
-                   MakeDoubleAccessor (&RedQueueDisc::SetFengAdaptiveA),
-                   MakeDoubleChecker <double> ())
-    .AddAttribute ("FengBeta",
-                   "Increment parameter for m_curMaxP in Feng's Adaptive RED",
-                   DoubleValue (2.0),
-                   MakeDoubleAccessor (&RedQueueDisc::SetFengAdaptiveB),
-                   MakeDoubleChecker <double> ())
-    .AddAttribute ("LastSet",
-                   "Store the last time m_curMaxP was updated",
-                   TimeValue (Seconds (0.0)),
-                   MakeTimeAccessor (&RedQueueDisc::m_lastSet),
-                   MakeTimeChecker ())
-    .AddAttribute ("Rtt",
-                   "Round Trip Time to be considered while automatically setting m_bottom",
-                   TimeValue (Seconds (0.1)),
-                   MakeTimeAccessor (&RedQueueDisc::m_rtt),
-                   MakeTimeChecker ())
-    .AddAttribute ("Ns1Compat",
-                   "NS-1 compatibility",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RedQueueDisc::m_isNs1Compat),
-                   MakeBooleanChecker ())
-    .AddAttribute ("LinkBandwidth",
-                   "The RED link bandwidth",
-                   DataRateValue (DataRate ("1.5Mbps")),
-                   MakeDataRateAccessor (&RedQueueDisc::m_linkBandwidth),
-                   MakeDataRateChecker ())
-    .AddAttribute ("LinkDelay",
-                   "The RED link delay",
-                   TimeValue (MilliSeconds (20)),
-                   MakeTimeAccessor (&RedQueueDisc::m_linkDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("UseEcn",
-                   "True to use ECN (packets are marked instead of being dropped)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RedQueueDisc::m_useEcn),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UseHardDrop",
-                   "True to always drop packets above max threshold",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RedQueueDisc::m_useHardDrop),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RedQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<RedQueueDisc> ()
+            .AddAttribute ("MeanPktSize", "Average of packet size", UintegerValue (500),
+                           MakeUintegerAccessor (&RedQueueDisc::m_meanPktSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("IdlePktSize",
+                           "Average packet size used during idle times. Used when m_cautions = 3",
+                           UintegerValue (0), MakeUintegerAccessor (&RedQueueDisc::m_idlePktSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Wait", "True for waiting between dropped packets", BooleanValue (true),
+                           MakeBooleanAccessor (&RedQueueDisc::m_isWait), MakeBooleanChecker ())
+            .AddAttribute ("Gentle",
+                           "True to increases dropping probability slowly when average queue "
+                           "exceeds maxthresh",
+                           BooleanValue (true), MakeBooleanAccessor (&RedQueueDisc::m_isGentle),
+                           MakeBooleanChecker ())
+            .AddAttribute ("ARED", "True to enable ARED", BooleanValue (false),
+                           MakeBooleanAccessor (&RedQueueDisc::m_isARED), MakeBooleanChecker ())
+            .AddAttribute ("AdaptMaxP", "True to adapt m_curMaxP", BooleanValue (false),
+                           MakeBooleanAccessor (&RedQueueDisc::m_isAdaptMaxP),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "FengAdaptive", "True to enable Feng's Adaptive RED", BooleanValue (false),
+                MakeBooleanAccessor (&RedQueueDisc::m_isFengAdaptive), MakeBooleanChecker ())
+            .AddAttribute ("NLRED", "True to enable Nonlinear RED", BooleanValue (false),
+                           MakeBooleanAccessor (&RedQueueDisc::m_isNonlinear),
+                           MakeBooleanChecker ())
+            .AddAttribute ("MinTh", "Minimum average length threshold in packets/bytes",
+                           DoubleValue (5), MakeDoubleAccessor (&RedQueueDisc::m_minTh),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxTh", "Maximum average length threshold in packets/bytes",
+                           DoubleValue (15), MakeDoubleAccessor (&RedQueueDisc::m_maxTh),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxSize", "The maximum number of packets accepted by this queue disc",
+                           QueueSizeValue (QueueSize ("25p")),
+                           MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                           MakeQueueSizeChecker ())
+            .AddAttribute ("QW",
+                           "Queue weight related to the exponential weighted moving average (EWMA)",
+                           DoubleValue (0.002), MakeDoubleAccessor (&RedQueueDisc::m_qW),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("LInterm", "The maximum probability of dropping a packet",
+                           DoubleValue (50), MakeDoubleAccessor (&RedQueueDisc::m_lInterm),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TargetDelay", "Target average queuing delay in ARED",
+                           TimeValue (Seconds (0.005)),
+                           MakeTimeAccessor (&RedQueueDisc::m_targetDelay), MakeTimeChecker ())
+            .AddAttribute ("Interval", "Time interval to update m_curMaxP",
+                           TimeValue (Seconds (0.5)), MakeTimeAccessor (&RedQueueDisc::m_interval),
+                           MakeTimeChecker ())
+            .AddAttribute ("Top", "Upper bound for m_curMaxP in ARED", DoubleValue (0.5),
+                           MakeDoubleAccessor (&RedQueueDisc::m_top),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("Bottom", "Lower bound for m_curMaxP in ARED", DoubleValue (0.0),
+                           MakeDoubleAccessor (&RedQueueDisc::m_bottom),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("Alpha", "Increment parameter for m_curMaxP in ARED", DoubleValue (0.01),
+                           MakeDoubleAccessor (&RedQueueDisc::SetAredAlpha),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("Beta", "Decrement parameter for m_curMaxP in ARED", DoubleValue (0.9),
+                           MakeDoubleAccessor (&RedQueueDisc::SetAredBeta),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("FengAlpha", "Decrement parameter for m_curMaxP in Feng's Adaptive RED",
+                           DoubleValue (3.0), MakeDoubleAccessor (&RedQueueDisc::SetFengAdaptiveA),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("FengBeta", "Increment parameter for m_curMaxP in Feng's Adaptive RED",
+                           DoubleValue (2.0), MakeDoubleAccessor (&RedQueueDisc::SetFengAdaptiveB),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("LastSet", "Store the last time m_curMaxP was updated",
+                           TimeValue (Seconds (0.0)), MakeTimeAccessor (&RedQueueDisc::m_lastSet),
+                           MakeTimeChecker ())
+            .AddAttribute ("Rtt",
+                           "Round Trip Time to be considered while automatically setting m_bottom",
+                           TimeValue (Seconds (0.1)), MakeTimeAccessor (&RedQueueDisc::m_rtt),
+                           MakeTimeChecker ())
+            .AddAttribute ("Ns1Compat", "NS-1 compatibility", BooleanValue (false),
+                           MakeBooleanAccessor (&RedQueueDisc::m_isNs1Compat),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "LinkBandwidth", "The RED link bandwidth", DataRateValue (DataRate ("1.5Mbps")),
+                MakeDataRateAccessor (&RedQueueDisc::m_linkBandwidth), MakeDataRateChecker ())
+            .AddAttribute ("LinkDelay", "The RED link delay", TimeValue (MilliSeconds (20)),
+                           MakeTimeAccessor (&RedQueueDisc::m_linkDelay), MakeTimeChecker ())
+            .AddAttribute ("UseEcn",
+                           "True to use ECN (packets are marked instead of being dropped)",
+                           BooleanValue (false), MakeBooleanAccessor (&RedQueueDisc::m_useEcn),
+                           MakeBooleanChecker ())
+            .AddAttribute ("UseHardDrop", "True to always drop packets above max threshold",
+                           BooleanValue (true), MakeBooleanAccessor (&RedQueueDisc::m_useHardDrop),
+                           MakeBooleanChecker ());
 
   return tid;
 }
 
-RedQueueDisc::RedQueueDisc () :
-  QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
+RedQueueDisc::RedQueueDisc ()
+    : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
 {
   NS_LOG_FUNCTION (this);
   m_uv = CreateObject<UniformRandomVariable> ();
@@ -367,7 +316,8 @@ RedQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
   m_qAvg = Estimator (nQueued, m + 1, m_qAvg, m_qW);
 
   NS_LOG_DEBUG ("\t bytesInQueue  " << GetInternalQueue (0)->GetNBytes () << "\tQavg " << m_qAvg);
-  NS_LOG_DEBUG ("\t packetsInQueue  " << GetInternalQueue (0)->GetNPackets () << "\tQavg " << m_qAvg);
+  NS_LOG_DEBUG ("\t packetsInQueue  " << GetInternalQueue (0)->GetNPackets () << "\tQavg "
+                                      << m_qAvg);
 
   m_count++;
   m_countBytes += item->GetSize ();
@@ -375,8 +325,7 @@ RedQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
   uint32_t dropType = DTYPE_NONE;
   if (m_qAvg >= m_minTh && nQueued > 1)
     {
-      if ((!m_isGentle && m_qAvg >= m_maxTh) ||
-          (m_isGentle && m_qAvg >= 2 * m_maxTh))
+      if ((!m_isGentle && m_qAvg >= m_maxTh) || (m_isGentle && m_qAvg >= 2 * m_maxTh))
         {
           NS_LOG_DEBUG ("adding DROP FORCED MARK");
           dropType = DTYPE_FORCED;
@@ -479,10 +428,11 @@ RedQueueDisc::InitializeParams (void)
     {
       m_minTh = 5.0;
 
-      // set m_minTh to max(m_minTh, targetqueue/2.0) [Ref: http://www.icir.org/floyd/papers/adaptiveRed.pdf]
-      double targetqueue = m_targetDelay.GetSeconds() * m_ptc;
+      // set m_minTh to max(m_minTh, targetqueue/2.0) [Ref:
+      // http://www.icir.org/floyd/papers/adaptiveRed.pdf]
+      double targetqueue = m_targetDelay.GetSeconds () * m_ptc;
 
-      if (m_minTh < targetqueue / 2.0 )
+      if (m_minTh < targetqueue / 2.0)
         {
           m_minTh = targetqueue / 2.0;
         }
@@ -519,19 +469,19 @@ RedQueueDisc::InitializeParams (void)
     }
   m_idleTime = NanoSeconds (0);
 
-/*
- * If m_qW=0, set it to a reasonable value of 1-exp(-1/C)
- * This corresponds to choosing m_qW to be of that value for
- * which the packet time constant -1/ln(1-m)qW) per default RTT
- * of 100ms is an order of magnitude more than the link capacity, C.
- *
- * If m_qW=-1, then the queue weight is set to be a function of
- * the bandwidth and the link propagation delay.  In particular,
- * the default RTT is assumed to be three times the link delay and
- * transmission delay, if this gives a default RTT greater than 100 ms.
- *
- * If m_qW=-2, set it to a reasonable value of 1-exp(-10/C).
- */
+  /*
+   * If m_qW=0, set it to a reasonable value of 1-exp(-1/C)
+   * This corresponds to choosing m_qW to be of that value for
+   * which the packet time constant -1/ln(1-m)qW) per default RTT
+   * of 100ms is an order of magnitude more than the link capacity, C.
+   *
+   * If m_qW=-1, then the queue weight is set to be a function of
+   * the bandwidth and the link propagation delay.  In particular,
+   * the default RTT is assumed to be three times the link delay and
+   * transmission delay, if this gives a default RTT greater than 100 ms.
+   *
+   * If m_qW=-2, set it to a reasonable value of 1-exp(-10/C).
+   */
   if (m_qW == 0.0)
     {
       m_qW = 1.0 - std::exp (-1.0 / m_ptc);
@@ -557,20 +507,19 @@ RedQueueDisc::InitializeParams (void)
       // Set bottom to at most 1/W, where W is the delay-bandwidth
       // product in packets for a connection.
       // So W = m_linkBandwidth.GetBitRate () / (8.0 * m_meanPktSize * m_rtt.GetSeconds())
-      double bottom1 = (8.0 * m_meanPktSize * m_rtt.GetSeconds()) / m_linkBandwidth.GetBitRate();
+      double bottom1 = (8.0 * m_meanPktSize * m_rtt.GetSeconds ()) / m_linkBandwidth.GetBitRate ();
       if (bottom1 < m_bottom)
         {
           m_bottom = bottom1;
         }
     }
 
-  NS_LOG_DEBUG ("\tm_delay " << m_linkDelay.GetSeconds () << "; m_isWait "
-                             << m_isWait << "; m_qW " << m_qW << "; m_ptc " << m_ptc
-                             << "; m_minTh " << m_minTh << "; m_maxTh " << m_maxTh
-                             << "; m_isGentle " << m_isGentle << "; th_diff " << th_diff
-                             << "; lInterm " << m_lInterm << "; va " << m_vA <<  "; cur_max_p "
-                             << m_curMaxP << "; v_b " << m_vB <<  "; m_vC "
-                             << m_vC << "; m_vD " <<  m_vD);
+  NS_LOG_DEBUG ("\tm_delay " << m_linkDelay.GetSeconds () << "; m_isWait " << m_isWait << "; m_qW "
+                             << m_qW << "; m_ptc " << m_ptc << "; m_minTh " << m_minTh
+                             << "; m_maxTh " << m_maxTh << "; m_isGentle " << m_isGentle
+                             << "; th_diff " << th_diff << "; lInterm " << m_lInterm << "; va "
+                             << m_vA << "; cur_max_p " << m_curMaxP << "; v_b " << m_vB << "; m_vC "
+                             << m_vC << "; m_vD " << m_vD);
 }
 
 // Updating m_curMaxP, following the pseudocode
@@ -641,7 +590,7 @@ RedQueueDisc::Estimator (uint32_t nQueued, uint32_t m, double qAvg, double qW)
     }
   else if (m_isFengAdaptive)
     {
-      UpdateMaxPFeng (newAve);  // Update m_curMaxP in MIMD fashion.
+      UpdateMaxPFeng (newAve); // Update m_curMaxP in MIMD fashion.
     }
 
   return newAve;
@@ -667,7 +616,7 @@ RedQueueDisc::DropEarly (Ptr<QueueDiscItem> item, uint32_t qSize)
       double pkts = m_ptc * 0.05;
       double fraction = std::pow ((1 - m_qW), pkts);
 
-      if ((double) qSize < fraction * m_qAvg)
+      if ((double)qSize < fraction * m_qAvg)
         {
           // Queue could have been empty for 0.05 seconds
           return 0;
@@ -760,11 +709,11 @@ double
 RedQueueDisc::ModifyP (double p, uint32_t size)
 {
   NS_LOG_FUNCTION (this << p << size);
-  double count1 = (double) m_count;
+  double count1 = (double)m_count;
 
   if (GetMaxSize ().GetUnit () == QueueSizeUnit::BYTES)
     {
-      count1 = (double) (m_countBytes / m_meanPktSize);
+      count1 = (double)(m_countBytes / m_meanPktSize);
     }
 
   if (m_isWait)
@@ -871,8 +820,8 @@ RedQueueDisc::CheckConfig (void)
   if (GetNInternalQueues () == 0)
     {
       // add a DropTail queue
-      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> >
-                          ("MaxSize", QueueSizeValue (GetMaxSize ())));
+      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem>> (
+          "MaxSize", QueueSizeValue (GetMaxSize ())));
     }
 
   if (GetNInternalQueues () != 1)

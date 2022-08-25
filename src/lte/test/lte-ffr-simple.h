@@ -22,17 +22,15 @@
 #ifndef LTE_FFR_SIMPLE_H
 #define LTE_FFR_SIMPLE_H
 
-#include <ns3/lte-ffr-algorithm.h>
-#include <ns3/lte-ffr-sap.h>
-#include <ns3/lte-ffr-rrc-sap.h>
-#include <ns3/lte-rrc-sap.h>
-
-#include <ns3/traced-callback.h>
 #include <map>
+#include <ns3/lte-ffr-algorithm.h>
+#include <ns3/lte-ffr-rrc-sap.h>
+#include <ns3/lte-ffr-sap.h>
+#include <ns3/lte-rrc-sap.h>
+#include <ns3/traced-callback.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \ingroup lte-test
  * \ingroup tests
@@ -95,7 +93,7 @@ public:
    * \param [in] rnti
    * \param [in] pdschPa PdschConfiDedicated.pa
    */
-  typedef void (* PdschTracedCallback)(uint16_t rnti, uint8_t pdschPa);
+  typedef void (*PdschTracedCallback) (uint16_t rnti, uint8_t pdschPa);
 
 protected:
   // inherited from Object
@@ -105,13 +103,15 @@ protected:
   virtual void Reconfigure ();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector <bool> DoGetAvailableDlRbg ();
+  virtual std::vector<bool> DoGetAvailableDlRbg ();
   virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector <bool> DoGetAvailableUlRbg ();
+  virtual std::vector<bool> DoGetAvailableUlRbg ();
   virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo ( std::map <uint16_t, std::vector <double> > ulCqiMap );
+  virtual void
+  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void
+  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
   virtual uint8_t DoGetTpc (uint16_t rnti);
   virtual uint16_t DoGetMinContinuousUlBandwidth ();
 
@@ -120,7 +120,6 @@ protected:
   virtual void DoRecvLoadInformation (EpcX2Sap::LoadInformationParams params);
 
 private:
-
   /// Update PDSCH config dedicated function
   void UpdatePdschConfigDedicated ();
 
@@ -138,10 +137,10 @@ private:
   uint8_t m_ulOffset; ///< UL offset
   uint8_t m_ulSubBand; ///< UL subband
 
-  std::vector <bool> m_dlRbgMap; ///< DL RBG map
-  std::vector <bool> m_ulRbgMap; ///< UL RBG map
+  std::vector<bool> m_dlRbgMap; ///< DL RBG map
+  std::vector<bool> m_ulRbgMap; ///< UL RBG map
 
-  std::map <uint16_t, LteRrcSap::PdschConfigDedicated> m_ues; ///< UEs
+  std::map<uint16_t, LteRrcSap::PdschConfigDedicated> m_ues; ///< UEs
 
   // The expected measurement identity
   uint8_t m_measId; ///< measure ID
@@ -150,8 +149,8 @@ private:
 
   LteRrcSap::PdschConfigDedicated m_pdschConfigDedicated; ///< PDSCH config dedicated
 
-  TracedCallback<uint16_t, uint8_t> m_changePdschConfigDedicatedTrace; ///< PDSCH config dedicated change trace callback
-
+  TracedCallback<uint16_t, uint8_t>
+      m_changePdschConfigDedicatedTrace; ///< PDSCH config dedicated change trace callback
 
   // Uplink Power Control
   uint32_t m_tpc; ///< transmission power control to be used
@@ -160,8 +159,6 @@ private:
 
 }; // end of class LteFfrSimple
 
-
 } // end of namespace ns3
-
 
 #endif /* LTE_FFR_SIMPLE_H */

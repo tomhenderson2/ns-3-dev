@@ -20,12 +20,12 @@
 #ifndef MOBILITY_MODEL_H
 #define MOBILITY_MODEL_H
 
-#include "ns3/vector.h"
 #include "ns3/object.h"
 #include "ns3/traced-callback.h"
+#include "ns3/vector.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  * \brief Keep track of the current position and velocity of an object.
@@ -62,11 +62,11 @@ public:
    * \return the current position based on the provided referencePosition
    * \sa ns3::MobilityModel::DoGetPositionWithReference
    */
-  Vector GetPositionWithReference (const Vector &referencePosition) const;
+  Vector GetPositionWithReference (const Vector& referencePosition) const;
   /**
    * \param position the position to set.
    */
-  void SetPosition (const Vector &position);
+  void SetPosition (const Vector& position);
   /**
    * \return the current velocity.
    */
@@ -96,7 +96,7 @@ public:
    *
    * \param [in] model Value of the MobilityModel.
    */
-  typedef void (* TracedCallback)(Ptr<const MobilityModel> model);
+  typedef void (*TracedCallback) (Ptr<const MobilityModel> model);
 
 protected:
   /**
@@ -104,6 +104,7 @@ protected:
    * position changes to notify course change listeners.
    */
   void NotifyCourseChange (void) const;
+
 private:
   /**
    * \return the current position.
@@ -126,7 +127,7 @@ private:
    * Concrete subclasses of this base class must
    * implement this method.
    */
-  virtual void DoSetPosition (const Vector &position) = 0;
+  virtual void DoSetPosition (const Vector& position) = 0;
   /**
    * \return the current velocity.
    *
@@ -147,8 +148,7 @@ private:
    * Used to alert subscribers that a change in direction, velocity,
    * or position has occurred.
    */
-  ns3::TracedCallback<Ptr<const MobilityModel> > m_courseChangeTrace;
-
+  ns3::TracedCallback<Ptr<const MobilityModel>> m_courseChangeTrace;
 };
 
 } // namespace ns3

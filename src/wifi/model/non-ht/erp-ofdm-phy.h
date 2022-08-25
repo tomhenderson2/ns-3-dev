@@ -31,8 +31,8 @@
  * Declaration of ns3::ErpOfdmPhy class.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief PHY entity for ERP-OFDM (11g)
  * \ingroup wifi
@@ -54,7 +54,8 @@ public:
    */
   virtual ~ErpOfdmPhy ();
 
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration) override;
+  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector,
+                           Time ppduDuration) override;
   uint32_t GetMaxPsduSize (void) const override;
 
   /**
@@ -206,9 +207,11 @@ private:
    */
   static WifiMode CreateErpOfdmMode (std::string uniqueName, bool isMandatory);
 
-  static const ModulationLookupTable m_erpOfdmModulationLookupTable; //!< lookup table to retrieve code rate and constellation size corresponding to a unique name of modulation
-}; //class ErpOfdmPhy
+  static const ModulationLookupTable
+      m_erpOfdmModulationLookupTable; //!< lookup table to retrieve code rate and constellation size
+                                      //!< corresponding to a unique name of modulation
+}; // class ErpOfdmPhy
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* ERP_OFDM_PHY_H */

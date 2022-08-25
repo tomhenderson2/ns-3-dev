@@ -19,10 +19,11 @@
  */
 
 #include "udp-header.h"
+
 #include "ns3/address-utils.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (UdpHeader);
 
 /* The magic values below are used only for debugging.
@@ -30,12 +31,12 @@ NS_OBJECT_ENSURE_REGISTERED (UdpHeader);
  * problems so you can see the patterns in memory.
  */
 UdpHeader::UdpHeader ()
-  : m_sourcePort (0xfffd),
-    m_destinationPort (0xfffd),
-    m_payloadSize (0),
-    m_checksum (0),
-    m_calcChecksum (false),
-    m_goodChecksum (true)
+    : m_sourcePort (0xfffd)
+    , m_destinationPort (0xfffd)
+    , m_payloadSize (0)
+    , m_checksum (0)
+    , m_calcChecksum (false)
+    , m_goodChecksum (true)
 {
 }
 UdpHeader::~UdpHeader ()
@@ -72,27 +73,21 @@ UdpHeader::GetDestinationPort (void) const
   return m_destinationPort;
 }
 void
-UdpHeader::InitializeChecksum (Address source,
-                               Address destination,
-                               uint8_t protocol)
+UdpHeader::InitializeChecksum (Address source, Address destination, uint8_t protocol)
 {
   m_source = source;
   m_destination = destination;
   m_protocol = protocol;
 }
 void
-UdpHeader::InitializeChecksum (Ipv4Address source,
-                               Ipv4Address destination,
-                               uint8_t protocol)
+UdpHeader::InitializeChecksum (Ipv4Address source, Ipv4Address destination, uint8_t protocol)
 {
   m_source = source;
   m_destination = destination;
   m_protocol = protocol;
 }
 void
-UdpHeader::InitializeChecksum (Ipv6Address source,
-                               Ipv6Address destination,
-                               uint8_t protocol)
+UdpHeader::InitializeChecksum (Ipv6Address source, Ipv6Address destination, uint8_t protocol)
 {
   m_source = source;
   m_destination = destination;
@@ -154,10 +149,9 @@ TypeId
 UdpHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UdpHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<UdpHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<UdpHeader> ();
   return tid;
 }
 TypeId
@@ -166,12 +160,10 @@ UdpHeader::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 void
-UdpHeader::Print (std::ostream &os) const
+UdpHeader::Print (std::ostream& os) const
 {
-  os << "length: " << m_payloadSize + GetSerializedSize ()
-     << " "
-     << m_sourcePort << " > " << m_destinationPort
-  ;
+  os << "length: " << m_payloadSize + GetSerializedSize () << " " << m_sourcePort << " > "
+     << m_destinationPort;
 }
 
 uint32_t
@@ -196,7 +188,7 @@ UdpHeader::Serialize (Buffer::Iterator start) const
       i.WriteHtonU16 (m_payloadSize);
     }
 
-  if ( m_checksum == 0)
+  if (m_checksum == 0)
     {
       i.WriteU16 (0);
 

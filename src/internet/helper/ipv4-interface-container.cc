@@ -19,11 +19,12 @@
  */
 
 #include "ipv4-interface-container.h"
-#include "ns3/node-list.h"
+
 #include "ns3/names.h"
+#include "ns3/node-list.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 Ipv4InterfaceContainer::Ipv4InterfaceContainer ()
 {
 }
@@ -31,7 +32,8 @@ Ipv4InterfaceContainer::Ipv4InterfaceContainer ()
 void
 Ipv4InterfaceContainer::Add (const Ipv4InterfaceContainer& other)
 {
-  for (InterfaceVector::const_iterator i = other.m_interfaces.begin (); i != other.m_interfaces.end (); i++)
+  for (InterfaceVector::const_iterator i = other.m_interfaces.begin ();
+       i != other.m_interfaces.end (); i++)
     {
       m_interfaces.push_back (*i);
     }
@@ -75,7 +77,8 @@ Ipv4InterfaceContainer::Add (Ptr<Ipv4> ipv4, uint32_t interface)
 {
   m_interfaces.push_back (std::make_pair (ipv4, interface));
 }
-void Ipv4InterfaceContainer::Add (std::pair<Ptr<Ipv4>, uint32_t> a)
+void
+Ipv4InterfaceContainer::Add (std::pair<Ptr<Ipv4>, uint32_t> a)
 {
   Add (a.first, a.second);
 }
@@ -91,6 +94,5 @@ Ipv4InterfaceContainer::Get (uint32_t i) const
 {
   return m_interfaces[i];
 }
-
 
 } // namespace ns3

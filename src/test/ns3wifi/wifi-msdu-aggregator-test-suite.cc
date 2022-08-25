@@ -18,19 +18,19 @@
  * Author: Dean Armstrong <deanarm@gmail.com>
  */
 
+#include "ns3/boolean.h"
+#include "ns3/double.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/packet-sink.h"
+#include "ns3/ssid.h"
 #include "ns3/string.h"
 #include "ns3/test.h"
 #include "ns3/uinteger.h"
-#include "ns3/boolean.h"
-#include "ns3/double.h"
-#include "ns3/ssid.h"
-#include "ns3/packet-sink.h"
 #include "ns3/yans-wifi-helper.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/on-off-helper.h"
 
 using namespace ns3;
 
@@ -51,8 +51,8 @@ private:
 };
 
 WifiMsduAggregatorThroughputTest::WifiMsduAggregatorThroughputTest ()
-  : TestCase ("MsduAggregator throughput test"),
-    m_writeResults (false)
+    : TestCase ("MsduAggregator throughput test")
+    , m_writeResults (false)
 {
 }
 
@@ -72,42 +72,33 @@ WifiMsduAggregatorThroughputTest::DoRun (void)
   // increasing the complexity of the simulation.
   std::string phyMode ("DsssRate1Mbps");
   wifi.SetStandard (WIFI_STANDARD_80211b);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue (phyMode),
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (phyMode),
                                 "ControlMode", StringValue (phyMode));
 
   // Setup the AP, which will be the source of traffic for this test
   // and thus has an aggregator on AC_BE.
   NodeContainer ap;
   ap.Create (1);
-  wifiMac.SetType ("ns3::ApWifiMac",
-                   "QosSupported", BooleanValue (true),
-                   "Ssid", SsidValue (ssid),
-                   "BeaconGeneration", BooleanValue (true),
-                   "BeaconInterval", TimeValue (MicroSeconds (102400)),
-                   "BE_MaxAmsduSize", UintegerValue (4000));
+  wifiMac.SetType ("ns3::ApWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid),
+                   "BeaconGeneration", BooleanValue (true), "BeaconInterval",
+                   TimeValue (MicroSeconds (102400)), "BE_MaxAmsduSize", UintegerValue (4000));
 
   NetDeviceContainer apDev = wifi.Install (wifiPhy, wifiMac, ap);
 
   // Setup one STA, which will be the sink for traffic in this test.
   NodeContainer sta;
   sta.Create (1);
-  wifiMac.SetType ("ns3::StaWifiMac",
-                   "QosSupported", BooleanValue (true),
-                   "Ssid", SsidValue (ssid),
+  wifiMac.SetType ("ns3::StaWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid),
                    "ActiveProbing", BooleanValue (false));
   NetDeviceContainer staDev = wifi.Install (wifiPhy, wifiMac, sta);
 
   // Our devices will have fixed positions
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (5.0),
-                                 "DeltaY", DoubleValue (10.0),
-                                 "GridWidth", UintegerValue (2),
-                                 "LayoutType", StringValue ("RowFirst"));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (0.0), "MinY",
+                                 DoubleValue (0.0), "DeltaX", DoubleValue (5.0), "DeltaY",
+                                 DoubleValue (10.0), "GridWidth", UintegerValue (2), "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.Install (sta);
   mobility.Install (ap);
 
@@ -132,8 +123,7 @@ WifiMsduAggregatorThroughputTest::DoRun (void)
   // and then off at 9 seconds, so we turn the sink off at 9 seconds
   // too in order to measure throughput in a fixed window.
   PacketSinkHelper packetSink ("ns3::UdpSocketFactory",
-                               InetSocketAddress (Ipv4Address::GetAny (),
-                                                  udpPort));
+                               InetSocketAddress (Ipv4Address::GetAny (), udpPort));
   ApplicationContainer sinkApp = packetSink.Install (sta.Get (0));
   sinkApp.Start (Seconds (0));
   sinkApp.Stop (Seconds (9.0));
@@ -145,8 +135,7 @@ WifiMsduAggregatorThroughputTest::DoRun (void)
   //
   // We configure this traffic stream to operate between 1 and 9 seconds.
   OnOffHelper onoff ("ns3::UdpSocketFactory",
-                     InetSocketAddress (staNodeInterface.GetAddress (0),
-                                        udpPort));
+                     InetSocketAddress (staNodeInterface.GetAddress (0), udpPort));
   onoff.SetAttribute ("PacketSize", UintegerValue (100));
   onoff.SetConstantRate (DataRate ("1Mbps"));
   ApplicationContainer sourceApp = onoff.Install (ap.Get (0));
@@ -167,8 +156,7 @@ WifiMsduAggregatorThroughputTest::DoRun (void)
   // Now the simulation is complete we note the total number of octets
   // receive at the packet sink so that we can shortly test that this
   // is plausible.
-  uint32_t totalOctetsThrough =
-    DynamicCast<PacketSink>(sinkApp.Get (0))->GetTotalRx ();
+  uint32_t totalOctetsThrough = DynamicCast<PacketSink> (sinkApp.Get (0))->GetTotalRx ();
 
   // Check that throughput was acceptable. This threshold is set based
   // on inspection of a trace where things are working. Basically, we
@@ -183,10 +171,9 @@ WifiMsduAggregatorThroughputTest::DoRun (void)
   // If aggregation is turned off, then we get about 350 kilobytes in
   // the same test, so we'll definitely catch the major failures.
   NS_TEST_ASSERT_MSG_GT (totalOctetsThrough, 600000,
-                         "A-MSDU test fails for low throughput of "
-                         << totalOctetsThrough << " octets");
+                         "A-MSDU test fails for low throughput of " << totalOctetsThrough
+                                                                    << " octets");
 }
-
 
 /**
  * \ingroup wifi-test
@@ -205,7 +192,7 @@ public:
 };
 
 WifiMsduAggregatorTestSuite::WifiMsduAggregatorTestSuite ()
-  : TestSuite ("wifi-msdu-aggregator", SYSTEM)
+    : TestSuite ("wifi-msdu-aggregator", SYSTEM)
 {
   AddTestCase (new WifiMsduAggregatorThroughputTest, TestCase::QUICK);
 }

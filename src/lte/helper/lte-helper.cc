@@ -16,66 +16,67 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Author: Nicola Baldo <nbaldo@cttc.es> (re-wrote from scratch this helper)
- *         Giuseppe Piro <g.piro@poliba.it> (parts of the PHY & channel  creation & configuration copied from the GSoC 2011 code)
- * Modified by: Danilo Abrignani <danilo.abrignani@unibo.it> (Carrier Aggregation - GSoC 2015)
- *              Biljana Bojovic <biljana.bojovic@cttc.es> (Carrier Aggregation)
+ *         Giuseppe Piro <g.piro@poliba.it> (parts of the PHY & channel  creation & configuration
+ * copied from the GSoC 2011 code) Modified by: Danilo Abrignani <danilo.abrignani@unibo.it>
+ * (Carrier Aggregation - GSoC 2015) Biljana Bojovic <biljana.bojovic@cttc.es> (Carrier Aggregation)
  */
 
 #include "lte-helper.h"
-#include <ns3/string.h>
-#include <ns3/log.h>
+
+#include <iostream>
 #include <ns3/abort.h>
-#include <ns3/pointer.h>
-#include <ns3/lte-enb-rrc.h>
-#include <ns3/epc-ue-nas.h>
+#include <ns3/buildings-propagation-loss-model.h>
 #include <ns3/epc-enb-application.h>
-#include <ns3/lte-ue-rrc.h>
-#include <ns3/lte-ue-mac.h>
+#include <ns3/epc-enb-s1-sap.h>
+#include <ns3/epc-helper.h>
+#include <ns3/epc-ue-nas.h>
+#include <ns3/epc-x2.h>
+#include <ns3/ff-mac-scheduler.h>
+#include <ns3/friis-spectrum-propagation-loss.h>
+#include <ns3/isotropic-antenna-model.h>
+#include <ns3/log.h>
+#include <ns3/lte-anr.h>
+#include <ns3/lte-chunk-processor.h>
+#include <ns3/lte-enb-component-carrier-manager.h>
 #include <ns3/lte-enb-mac.h>
 #include <ns3/lte-enb-net-device.h>
 #include <ns3/lte-enb-phy.h>
-#include <ns3/lte-ue-phy.h>
-#include <ns3/lte-spectrum-phy.h>
-#include <ns3/lte-chunk-processor.h>
-#include <ns3/multi-model-spectrum-channel.h>
-#include <ns3/friis-spectrum-propagation-loss.h>
-#include <ns3/trace-fading-loss-model.h>
-#include <ns3/isotropic-antenna-model.h>
-#include <ns3/lte-ue-net-device.h>
-#include <ns3/ff-mac-scheduler.h>
+#include <ns3/lte-enb-rrc.h>
 #include <ns3/lte-ffr-algorithm.h>
 #include <ns3/lte-handover-algorithm.h>
-#include <ns3/lte-enb-component-carrier-manager.h>
-#include <ns3/lte-ue-component-carrier-manager.h>
-#include <ns3/lte-anr.h>
-#include <ns3/lte-rlc.h>
-#include <ns3/lte-rlc-um.h>
 #include <ns3/lte-rlc-am.h>
-#include <ns3/epc-enb-s1-sap.h>
+#include <ns3/lte-rlc-um.h>
+#include <ns3/lte-rlc.h>
 #include <ns3/lte-rrc-protocol-ideal.h>
 #include <ns3/lte-rrc-protocol-real.h>
+#include <ns3/lte-spectrum-phy.h>
+#include <ns3/lte-spectrum-value-helper.h>
+#include <ns3/lte-ue-component-carrier-manager.h>
+#include <ns3/lte-ue-mac.h>
+#include <ns3/lte-ue-net-device.h>
+#include <ns3/lte-ue-phy.h>
+#include <ns3/lte-ue-rrc.h>
 #include <ns3/mac-stats-calculator.h>
+#include <ns3/multi-model-spectrum-channel.h>
+#include <ns3/object-factory.h>
+#include <ns3/object-map.h>
+#include <ns3/phy-rx-stats-calculator.h>
 #include <ns3/phy-stats-calculator.h>
 #include <ns3/phy-tx-stats-calculator.h>
-#include <ns3/phy-rx-stats-calculator.h>
-#include <ns3/epc-helper.h>
-#include <iostream>
-#include <ns3/buildings-propagation-loss-model.h>
-#include <ns3/lte-spectrum-value-helper.h>
-#include <ns3/epc-x2.h>
-#include <ns3/object-map.h>
-#include <ns3/object-factory.h>
+#include <ns3/pointer.h>
+#include <ns3/string.h>
+#include <ns3/trace-fading-loss-model.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LteHelper");
 
 NS_OBJECT_ENSURE_REGISTERED (LteHelper);
 
 LteHelper::LteHelper (void)
-  : m_fadingStreamsAssigned (false),
-    m_imsiCounter (0),
-    m_cellIdCounter {1}
+    : m_fadingStreamsAssigned (false)
+    , m_imsiCounter (0)
+    , m_cellIdCounter{ 1 }
 {
   NS_LOG_FUNCTION (this);
   m_enbNetDeviceFactory.SetTypeId (LteEnbNetDevice::GetTypeId ());
@@ -95,7 +96,6 @@ LteHelper::DoInitialize (void)
   m_phyRxStats = CreateObject<PhyRxStatsCalculator> ();
   m_macStats = CreateObject<MacStatsCalculator> ();
   Object::DoInitialize ();
-
 }
 
 LteHelper::~LteHelper (void)
@@ -103,98 +103,94 @@ LteHelper::~LteHelper (void)
   NS_LOG_FUNCTION (this);
 }
 
-TypeId LteHelper::GetTypeId (void)
+TypeId
+LteHelper::GetTypeId (void)
 {
-  static TypeId
-    tid =
-    TypeId ("ns3::LteHelper")
-    .SetParent<Object> ()
-    .AddConstructor<LteHelper> ()
-    .AddAttribute ("Scheduler",
-                   "The type of scheduler to be used for eNBs. "
-                   "The allowed values for this attributes are the type names "
-                   "of any class inheriting from ns3::FfMacScheduler.",
-                   StringValue ("ns3::PfFfMacScheduler"),
-                   MakeStringAccessor (&LteHelper::SetSchedulerType,
-                                       &LteHelper::GetSchedulerType),
-                   MakeStringChecker ())
-    .AddAttribute ("FfrAlgorithm",
-                   "The type of FFR algorithm to be used for eNBs. "
-                   "The allowed values for this attributes are the type names "
-                   "of any class inheriting from ns3::LteFfrAlgorithm.",
-                   StringValue ("ns3::LteFrNoOpAlgorithm"),
-                   MakeStringAccessor (&LteHelper::SetFfrAlgorithmType,
-                                       &LteHelper::GetFfrAlgorithmType),
-                   MakeStringChecker ())
-    .AddAttribute ("HandoverAlgorithm",
-                   "The type of handover algorithm to be used for eNBs. "
-                   "The allowed values for this attributes are the type names "
-                   "of any class inheriting from ns3::LteHandoverAlgorithm.",
-                   StringValue ("ns3::NoOpHandoverAlgorithm"),
-                   MakeStringAccessor (&LteHelper::SetHandoverAlgorithmType,
-                                       &LteHelper::GetHandoverAlgorithmType),
-                   MakeStringChecker ())
-    .AddAttribute ("PathlossModel",
-                   "The type of pathloss model to be used. "
-                   "The allowed values for this attributes are the type names "
-                   "of any class inheriting from ns3::PropagationLossModel.",
-                   TypeIdValue (FriisPropagationLossModel::GetTypeId ()),
-                   MakeTypeIdAccessor (&LteHelper::SetPathlossModelType),
-                   MakeTypeIdChecker ())
-    .AddAttribute ("FadingModel",
-                   "The type of fading model to be used."
-                   "The allowed values for this attributes are the type names "
-                   "of any class inheriting from ns3::SpectrumPropagationLossModel."
-                   "If the type is set to an empty string, no fading model is used.",
-                   StringValue (""),
-                   MakeStringAccessor (&LteHelper::SetFadingModel),
-                   MakeStringChecker ())
-    .AddAttribute ("UseIdealRrc",
-                   "If true, LteRrcProtocolIdeal will be used for RRC signaling. "
-                   "If false, LteRrcProtocolReal will be used.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&LteHelper::m_useIdealRrc),
-                   MakeBooleanChecker ())
-    .AddAttribute ("AnrEnabled",
-                   "Activate or deactivate Automatic Neighbour Relation function",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&LteHelper::m_isAnrEnabled),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UsePdschForCqiGeneration",
-                   "If true, DL-CQI will be calculated from PDCCH as signal and PDSCH as interference "
-                   "If false, DL-CQI will be calculated from PDCCH as signal and PDCCH as interference  ",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&LteHelper::m_usePdschForCqiGeneration),
-                   MakeBooleanChecker ())
-    .AddAttribute ("EnbComponentCarrierManager",
-                   "The type of Component Carrier Manager to be used for eNBs. "
-                   "The allowed values for this attributes are the type names "
-                   "of any class inheriting ns3::LteEnbComponentCarrierManager.",
-                   StringValue ("ns3::NoOpComponentCarrierManager"),
-                   MakeStringAccessor (&LteHelper::SetEnbComponentCarrierManagerType,
-                                       &LteHelper::GetEnbComponentCarrierManagerType),
-                   MakeStringChecker ())
-    .AddAttribute ("UeComponentCarrierManager",
-                   "The type of Component Carrier Manager to be used for UEs. "
-                   "The allowed values for this attributes are the type names "
-                   "of any class inheriting ns3::LteUeComponentCarrierManager.",
-                   StringValue ("ns3::SimpleUeComponentCarrierManager"),
-                   MakeStringAccessor (&LteHelper::SetUeComponentCarrierManagerType,
-                                       &LteHelper::GetUeComponentCarrierManagerType),
-                   MakeStringChecker ())
-    .AddAttribute ("UseCa",
-                   "If true, Carrier Aggregation feature is enabled and a valid Component Carrier Map is expected."
-                   "If false, single carrier simulation.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&LteHelper::m_useCa),
-                   MakeBooleanChecker ())
-    .AddAttribute ("NumberOfComponentCarriers",
-                   "Set the number of Component carrier to use "
-                   "If it is more than one and m_useCa is false, it will raise an error ",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteHelper::m_noOfCcs),
-                   MakeUintegerChecker<uint16_t> (MIN_NO_CC, MAX_NO_CC))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteHelper")
+            .SetParent<Object> ()
+            .AddConstructor<LteHelper> ()
+            .AddAttribute (
+                "Scheduler",
+                "The type of scheduler to be used for eNBs. "
+                "The allowed values for this attributes are the type names "
+                "of any class inheriting from ns3::FfMacScheduler.",
+                StringValue ("ns3::PfFfMacScheduler"),
+                MakeStringAccessor (&LteHelper::SetSchedulerType, &LteHelper::GetSchedulerType),
+                MakeStringChecker ())
+            .AddAttribute ("FfrAlgorithm",
+                           "The type of FFR algorithm to be used for eNBs. "
+                           "The allowed values for this attributes are the type names "
+                           "of any class inheriting from ns3::LteFfrAlgorithm.",
+                           StringValue ("ns3::LteFrNoOpAlgorithm"),
+                           MakeStringAccessor (&LteHelper::SetFfrAlgorithmType,
+                                               &LteHelper::GetFfrAlgorithmType),
+                           MakeStringChecker ())
+            .AddAttribute ("HandoverAlgorithm",
+                           "The type of handover algorithm to be used for eNBs. "
+                           "The allowed values for this attributes are the type names "
+                           "of any class inheriting from ns3::LteHandoverAlgorithm.",
+                           StringValue ("ns3::NoOpHandoverAlgorithm"),
+                           MakeStringAccessor (&LteHelper::SetHandoverAlgorithmType,
+                                               &LteHelper::GetHandoverAlgorithmType),
+                           MakeStringChecker ())
+            .AddAttribute ("PathlossModel",
+                           "The type of pathloss model to be used. "
+                           "The allowed values for this attributes are the type names "
+                           "of any class inheriting from ns3::PropagationLossModel.",
+                           TypeIdValue (FriisPropagationLossModel::GetTypeId ()),
+                           MakeTypeIdAccessor (&LteHelper::SetPathlossModelType),
+                           MakeTypeIdChecker ())
+            .AddAttribute ("FadingModel",
+                           "The type of fading model to be used."
+                           "The allowed values for this attributes are the type names "
+                           "of any class inheriting from ns3::SpectrumPropagationLossModel."
+                           "If the type is set to an empty string, no fading model is used.",
+                           StringValue (""), MakeStringAccessor (&LteHelper::SetFadingModel),
+                           MakeStringChecker ())
+            .AddAttribute ("UseIdealRrc",
+                           "If true, LteRrcProtocolIdeal will be used for RRC signaling. "
+                           "If false, LteRrcProtocolReal will be used.",
+                           BooleanValue (true), MakeBooleanAccessor (&LteHelper::m_useIdealRrc),
+                           MakeBooleanChecker ())
+            .AddAttribute ("AnrEnabled",
+                           "Activate or deactivate Automatic Neighbour Relation function",
+                           BooleanValue (true), MakeBooleanAccessor (&LteHelper::m_isAnrEnabled),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "UsePdschForCqiGeneration",
+                "If true, DL-CQI will be calculated from PDCCH as signal and PDSCH as interference "
+                "If false, DL-CQI will be calculated from PDCCH as signal and PDCCH as "
+                "interference  ",
+                BooleanValue (true), MakeBooleanAccessor (&LteHelper::m_usePdschForCqiGeneration),
+                MakeBooleanChecker ())
+            .AddAttribute ("EnbComponentCarrierManager",
+                           "The type of Component Carrier Manager to be used for eNBs. "
+                           "The allowed values for this attributes are the type names "
+                           "of any class inheriting ns3::LteEnbComponentCarrierManager.",
+                           StringValue ("ns3::NoOpComponentCarrierManager"),
+                           MakeStringAccessor (&LteHelper::SetEnbComponentCarrierManagerType,
+                                               &LteHelper::GetEnbComponentCarrierManagerType),
+                           MakeStringChecker ())
+            .AddAttribute ("UeComponentCarrierManager",
+                           "The type of Component Carrier Manager to be used for UEs. "
+                           "The allowed values for this attributes are the type names "
+                           "of any class inheriting ns3::LteUeComponentCarrierManager.",
+                           StringValue ("ns3::SimpleUeComponentCarrierManager"),
+                           MakeStringAccessor (&LteHelper::SetUeComponentCarrierManagerType,
+                                               &LteHelper::GetUeComponentCarrierManagerType),
+                           MakeStringChecker ())
+            .AddAttribute ("UseCa",
+                           "If true, Carrier Aggregation feature is enabled and a valid Component "
+                           "Carrier Map is expected."
+                           "If false, single carrier simulation.",
+                           BooleanValue (false), MakeBooleanAccessor (&LteHelper::m_useCa),
+                           MakeBooleanChecker ())
+            .AddAttribute ("NumberOfComponentCarriers",
+                           "Set the number of Component carrier to use "
+                           "If it is more than one and m_useCa is false, it will raise an error ",
+                           UintegerValue (1), MakeUintegerAccessor (&LteHelper::m_noOfCcs),
+                           MakeUintegerChecker<uint16_t> (MIN_NO_CC, MAX_NO_CC));
   return tid;
 }
 
@@ -204,7 +200,7 @@ LteHelper::DoDispose ()
   NS_LOG_FUNCTION (this);
   m_downlinkChannel = 0;
   m_uplinkChannel = 0;
-  m_componentCarrierPhyParams.clear();
+  m_componentCarrierPhyParams.clear ();
   Object::DoDispose ();
 }
 
@@ -231,7 +227,8 @@ LteHelper::ChannelModelInitialization (void)
   m_uplinkChannel = m_channelFactory.Create<SpectrumChannel> ();
 
   m_downlinkPathlossModel = m_pathlossModelFactory.Create ();
-  Ptr<SpectrumPropagationLossModel> dlSplm = m_downlinkPathlossModel->GetObject<SpectrumPropagationLossModel> ();
+  Ptr<SpectrumPropagationLossModel> dlSplm
+      = m_downlinkPathlossModel->GetObject<SpectrumPropagationLossModel> ();
   if (dlSplm)
     {
       NS_LOG_LOGIC (this << " using a SpectrumPropagationLossModel in DL");
@@ -241,12 +238,15 @@ LteHelper::ChannelModelInitialization (void)
     {
       NS_LOG_LOGIC (this << " using a PropagationLossModel in DL");
       Ptr<PropagationLossModel> dlPlm = m_downlinkPathlossModel->GetObject<PropagationLossModel> ();
-      NS_ASSERT_MSG (dlPlm, " " << m_downlinkPathlossModel << " is neither PropagationLossModel nor SpectrumPropagationLossModel");
+      NS_ASSERT_MSG (dlPlm,
+                     " " << m_downlinkPathlossModel
+                         << " is neither PropagationLossModel nor SpectrumPropagationLossModel");
       m_downlinkChannel->AddPropagationLossModel (dlPlm);
     }
 
   m_uplinkPathlossModel = m_pathlossModelFactory.Create ();
-  Ptr<SpectrumPropagationLossModel> ulSplm = m_uplinkPathlossModel->GetObject<SpectrumPropagationLossModel> ();
+  Ptr<SpectrumPropagationLossModel> ulSplm
+      = m_uplinkPathlossModel->GetObject<SpectrumPropagationLossModel> ();
   if (ulSplm)
     {
       NS_LOG_LOGIC (this << " using a SpectrumPropagationLossModel in UL");
@@ -256,7 +256,9 @@ LteHelper::ChannelModelInitialization (void)
     {
       NS_LOG_LOGIC (this << " using a PropagationLossModel in UL");
       Ptr<PropagationLossModel> ulPlm = m_uplinkPathlossModel->GetObject<PropagationLossModel> ();
-      NS_ASSERT_MSG (ulPlm, " " << m_uplinkPathlossModel << " is neither PropagationLossModel nor SpectrumPropagationLossModel");
+      NS_ASSERT_MSG (ulPlm,
+                     " " << m_uplinkPathlossModel
+                         << " is neither PropagationLossModel nor SpectrumPropagationLossModel");
       m_uplinkChannel->AddPropagationLossModel (ulPlm);
     }
   if (!m_fadingModelType.empty ())
@@ -290,7 +292,7 @@ LteHelper::GetSchedulerType () const
 }
 
 void
-LteHelper::SetSchedulerAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetSchedulerAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this << n);
   m_schedulerFactory.Set (n, v);
@@ -311,7 +313,7 @@ LteHelper::SetFfrAlgorithmType (std::string type)
 }
 
 void
-LteHelper::SetFfrAlgorithmAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetFfrAlgorithmAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this << n);
   m_ffrAlgorithmFactory.Set (n, v);
@@ -332,12 +334,11 @@ LteHelper::SetHandoverAlgorithmType (std::string type)
 }
 
 void
-LteHelper::SetHandoverAlgorithmAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetHandoverAlgorithmAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this << n);
   m_handoverAlgorithmFactory.Set (n, v);
 }
-
 
 std::string
 LteHelper::GetEnbComponentCarrierManagerType () const
@@ -354,7 +355,7 @@ LteHelper::SetEnbComponentCarrierManagerType (std::string type)
 }
 
 void
-LteHelper::SetEnbComponentCarrierManagerAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetEnbComponentCarrierManagerAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this << n);
   m_enbComponentCarrierManagerFactory.Set (n, v);
@@ -375,7 +376,7 @@ LteHelper::SetUeComponentCarrierManagerType (std::string type)
 }
 
 void
-LteHelper::SetUeComponentCarrierManagerAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetUeComponentCarrierManagerAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this << n);
   m_ueComponentCarrierManagerFactory.Set (n, v);
@@ -390,19 +391,18 @@ LteHelper::SetPathlossModelType (TypeId type)
 }
 
 void
-LteHelper::SetPathlossModelAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetPathlossModelAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this << n);
   m_pathlossModelFactory.Set (n, v);
 }
 
 void
-LteHelper::SetEnbDeviceAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetEnbDeviceAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this);
   m_enbNetDeviceFactory.Set (n, v);
 }
-
 
 void
 LteHelper::SetEnbAntennaModelType (std::string type)
@@ -412,14 +412,14 @@ LteHelper::SetEnbAntennaModelType (std::string type)
 }
 
 void
-LteHelper::SetEnbAntennaModelAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetEnbAntennaModelAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this);
   m_enbAntennaModelFactory.Set (n, v);
 }
 
 void
-LteHelper::SetUeDeviceAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetUeDeviceAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this);
   m_ueNetDeviceFactory.Set (n, v);
@@ -433,7 +433,7 @@ LteHelper::SetUeAntennaModelType (std::string type)
 }
 
 void
-LteHelper::SetUeAntennaModelAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetUeAntennaModelAttribute (std::string n, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this);
   m_ueAntennaModelFactory.Set (n, v);
@@ -452,7 +452,7 @@ LteHelper::SetFadingModel (std::string type)
 }
 
 void
-LteHelper::SetFadingModelAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetFadingModelAttribute (std::string n, const AttributeValue& v)
 {
   m_fadingModelFactory.Set (n, v);
 }
@@ -465,7 +465,7 @@ LteHelper::SetSpectrumChannelType (std::string type)
 }
 
 void
-LteHelper::SetSpectrumChannelAttribute (std::string n, const AttributeValue &v)
+LteHelper::SetSpectrumChannelAttribute (std::string n, const AttributeValue& v)
 {
   m_channelFactory.Set (n, v);
 }
@@ -474,7 +474,7 @@ NetDeviceContainer
 LteHelper::InstallEnbDevice (NodeContainer c)
 {
   NS_LOG_FUNCTION (this);
-  Initialize ();  // will run DoInitialize () if necessary
+  Initialize (); // will run DoInitialize () if necessary
   NetDeviceContainer devices;
   for (NodeContainer::Iterator i = c.Begin (); i != c.End (); ++i)
     {
@@ -499,7 +499,6 @@ LteHelper::InstallUeDevice (NodeContainer c)
   return devices;
 }
 
-
 Ptr<NetDevice>
 LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
 {
@@ -507,22 +506,22 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
   uint16_t cellId = m_cellIdCounter; // \todo Remove, eNB has no cell ID
 
   Ptr<LteEnbNetDevice> dev = m_enbNetDeviceFactory.Create<LteEnbNetDevice> ();
-  Ptr<LteHandoverAlgorithm> handoverAlgorithm = m_handoverAlgorithmFactory.Create<LteHandoverAlgorithm> ();
+  Ptr<LteHandoverAlgorithm> handoverAlgorithm
+      = m_handoverAlgorithmFactory.Create<LteHandoverAlgorithm> ();
 
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != 0, "CC map is not clean");
-  DoComponentCarrierConfigure (dev->GetUlEarfcn (), dev->GetDlEarfcn (),
-                               dev->GetUlBandwidth (), dev->GetDlBandwidth ());
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != m_noOfCcs,
-                   "CC map size (" << m_componentCarrierPhyParams.size () <<
-                   ") must be equal to number of carriers (" <<
-                   m_noOfCcs << ")");
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != 0, "CC map is not clean");
+  DoComponentCarrierConfigure (dev->GetUlEarfcn (), dev->GetDlEarfcn (), dev->GetUlBandwidth (),
+                               dev->GetDlBandwidth ());
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != m_noOfCcs,
+                   "CC map size (" << m_componentCarrierPhyParams.size ()
+                                   << ") must be equal to number of carriers (" << m_noOfCcs
+                                   << ")");
   // create component carrier map for this eNb device
-  std::map<uint8_t,Ptr<ComponentCarrierBaseStation> > ccMap;
-  for (std::map<uint8_t, ComponentCarrier >::iterator it = m_componentCarrierPhyParams.begin ();
-       it != m_componentCarrierPhyParams.end ();
-       ++it)
+  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccMap;
+  for (std::map<uint8_t, ComponentCarrier>::iterator it = m_componentCarrierPhyParams.begin ();
+       it != m_componentCarrierPhyParams.end (); ++it)
     {
-      Ptr <ComponentCarrierEnb> cc = CreateObject<ComponentCarrierEnb> ();
+      Ptr<ComponentCarrierEnb> cc = CreateObject<ComponentCarrierEnb> ();
       cc->SetUlBandwidth (it->second.GetUlBandwidth ());
       cc->SetDlBandwidth (it->second.GetDlBandwidth ());
       cc->SetDlEarfcn (it->second.GetDlEarfcn ());
@@ -530,17 +529,18 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
       cc->SetAsPrimary (it->second.IsPrimary ());
       NS_ABORT_MSG_IF (m_cellIdCounter == 65535, "max num cells exceeded");
       cc->SetCellId (m_cellIdCounter++);
-      ccMap [it->first] =  cc;
+      ccMap[it->first] = cc;
     }
   // CC map is not needed anymore
   m_componentCarrierPhyParams.clear ();
 
-  NS_ABORT_MSG_IF (m_useCa && ccMap.size()<2, "You have to either specify carriers or disable carrier aggregation");
+  NS_ABORT_MSG_IF (m_useCa && ccMap.size () < 2,
+                   "You have to either specify carriers or disable carrier aggregation");
   NS_ASSERT (ccMap.size () == m_noOfCcs);
 
   for (auto it = ccMap.begin (); it != ccMap.end (); ++it)
     {
-      NS_LOG_DEBUG (this << "component carrier map size " << (uint16_t) ccMap.size ());
+      NS_LOG_DEBUG (this << "component carrier map size " << (uint16_t)ccMap.size ());
       Ptr<LteSpectrumPhy> dlPhy = CreateObject<LteSpectrumPhy> ();
       Ptr<LteSpectrumPhy> ulPhy = CreateObject<LteSpectrumPhy> ();
       Ptr<LteEnbPhy> phy = CreateObject<LteEnbPhy> (dlPhy, ulPhy);
@@ -552,22 +552,24 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
 
       Ptr<LteChunkProcessor> pCtrl = Create<LteChunkProcessor> ();
       pCtrl->AddCallback (MakeCallback (&LteEnbPhy::GenerateCtrlCqiReport, phy));
-      ulPhy->AddCtrlSinrChunkProcessor (pCtrl);   // for evaluating SRS UL-CQI
+      ulPhy->AddCtrlSinrChunkProcessor (pCtrl); // for evaluating SRS UL-CQI
 
       Ptr<LteChunkProcessor> pData = Create<LteChunkProcessor> ();
       pData->AddCallback (MakeCallback (&LteEnbPhy::GenerateDataCqiReport, phy));
       pData->AddCallback (MakeCallback (&LteSpectrumPhy::UpdateSinrPerceived, ulPhy));
-      ulPhy->AddDataSinrChunkProcessor (pData);   // for evaluating PUSCH UL-CQI
+      ulPhy->AddDataSinrChunkProcessor (pData); // for evaluating PUSCH UL-CQI
 
       Ptr<LteChunkProcessor> pInterf = Create<LteChunkProcessor> ();
       pInterf->AddCallback (MakeCallback (&LteEnbPhy::ReportInterference, phy));
-      ulPhy->AddInterferenceDataChunkProcessor (pInterf);   // for interference power tracing
+      ulPhy->AddInterferenceDataChunkProcessor (pInterf); // for interference power tracing
 
       dlPhy->SetChannel (m_downlinkChannel);
       ulPhy->SetChannel (m_uplinkChannel);
 
       Ptr<MobilityModel> mm = n->GetObject<MobilityModel> ();
-      NS_ASSERT_MSG (mm, "MobilityModel needs to be set on node before calling LteHelper::InstallEnbDevice ()");
+      NS_ASSERT_MSG (
+          mm,
+          "MobilityModel needs to be set on node before calling LteHelper::InstallEnbDevice ()");
       dlPhy->SetMobility (mm);
       ulPhy->SetMobility (mm);
 
@@ -586,9 +588,10 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
     }
 
   Ptr<LteEnbRrc> rrc = CreateObject<LteEnbRrc> ();
-  Ptr<LteEnbComponentCarrierManager> ccmEnbManager = m_enbComponentCarrierManagerFactory.Create<LteEnbComponentCarrierManager> ();
+  Ptr<LteEnbComponentCarrierManager> ccmEnbManager
+      = m_enbComponentCarrierManagerFactory.Create<LteEnbComponentCarrierManager> ();
 
-  //ComponentCarrierManager SAP
+  // ComponentCarrierManager SAP
   rrc->SetLteCcmRrcSapProvider (ccmEnbManager->GetLteCcmRrcSapProvider ());
   ccmEnbManager->SetLteCcmRrcSapUser (rrc->GetLteCcmRrcSapUser ());
   // Set number of component carriers. Note: eNB CCM would also set the
@@ -625,55 +628,105 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
         }
     }
 
-  rrc->SetLteHandoverManagementSapProvider (handoverAlgorithm->GetLteHandoverManagementSapProvider ());
+  rrc->SetLteHandoverManagementSapProvider (
+      handoverAlgorithm->GetLteHandoverManagementSapProvider ());
   handoverAlgorithm->SetLteHandoverManagementSapUser (rrc->GetLteHandoverManagementSapUser ());
 
   // This RRC attribute is used to connect each new RLC instance with the MAC layer
   // (for function such as TransmitPdu, ReportBufferStatusReport).
   // Since in this new architecture, the component carrier manager acts a proxy, it
   // will have its own LteMacSapProvider interface, RLC will see it as through original MAC
-  // interface LteMacSapProvider, but the function call will go now through LteEnbComponentCarrierManager
-  // instance that needs to implement functions of this interface, and its task will be to
-  // forward these calls to the specific MAC of some of the instances of component carriers. This
-  // decision will depend on the specific implementation of the component carrier manager.
+  // interface LteMacSapProvider, but the function call will go now through
+  // LteEnbComponentCarrierManager instance that needs to implement functions of this interface, and
+  // its task will be to forward these calls to the specific MAC of some of the instances of
+  // component carriers. This decision will depend on the specific implementation of the component
+  // carrier manager.
   rrc->SetLteMacSapProvider (ccmEnbManager->GetLteMacSapProvider ());
 
   bool ccmTest;
   for (auto it = ccMap.begin (); it != ccMap.end (); ++it)
     {
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->SetLteEnbCphySapUser (rrc->GetLteEnbCphySapUser (it->first));
-      rrc->SetLteEnbCphySapProvider (DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetLteEnbCphySapProvider (), it->first);
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetPhy ()
+          ->SetLteEnbCphySapUser (rrc->GetLteEnbCphySapUser (it->first));
+      rrc->SetLteEnbCphySapProvider (
+          DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetLteEnbCphySapProvider (),
+          it->first);
 
-      rrc->SetLteEnbCmacSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteEnbCmacSapProvider (),it->first );
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->SetLteEnbCmacSapUser (rrc->GetLteEnbCmacSapUser (it->first));
+      rrc->SetLteEnbCmacSapProvider (
+          DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteEnbCmacSapProvider (),
+          it->first);
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetMac ()
+          ->SetLteEnbCmacSapUser (rrc->GetLteEnbCmacSapUser (it->first));
 
       DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->SetComponentCarrierId (it->first);
       DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->SetComponentCarrierId (it->first);
-      //FFR SAP
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetFfMacScheduler ()->SetLteFfrSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)->GetFfrAlgorithm ()->GetLteFfrSapProvider ());
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetFfrAlgorithm ()->SetLteFfrSapUser (DynamicCast<ComponentCarrierEnb> (it->second)->GetFfMacScheduler ()->GetLteFfrSapUser ());
-      rrc->SetLteFfrRrcSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)->GetFfrAlgorithm ()->GetLteFfrRrcSapProvider (), it->first);
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetFfrAlgorithm ()->SetLteFfrRrcSapUser (rrc->GetLteFfrRrcSapUser (it->first));
-      //FFR SAP END
+      // FFR SAP
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetFfMacScheduler ()
+          ->SetLteFfrSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)
+                                      ->GetFfrAlgorithm ()
+                                      ->GetLteFfrSapProvider ());
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetFfrAlgorithm ()
+          ->SetLteFfrSapUser (DynamicCast<ComponentCarrierEnb> (it->second)
+                                  ->GetFfMacScheduler ()
+                                  ->GetLteFfrSapUser ());
+      rrc->SetLteFfrRrcSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)
+                                        ->GetFfrAlgorithm ()
+                                        ->GetLteFfrRrcSapProvider (),
+                                    it->first);
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetFfrAlgorithm ()
+          ->SetLteFfrRrcSapUser (rrc->GetLteFfrRrcSapUser (it->first));
+      // FFR SAP END
 
       // PHY <--> MAC SAP
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->SetLteEnbPhySapUser (DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteEnbPhySapUser ());
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->SetLteEnbPhySapProvider (DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetLteEnbPhySapProvider ());
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetPhy ()
+          ->SetLteEnbPhySapUser (
+              DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteEnbPhySapUser ());
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetMac ()
+          ->SetLteEnbPhySapProvider (
+              DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetLteEnbPhySapProvider ());
       // PHY <--> MAC SAP END
 
-      //Scheduler SAP
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->SetFfMacSchedSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)->GetFfMacScheduler ()->GetFfMacSchedSapProvider ());
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->SetFfMacCschedSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)->GetFfMacScheduler ()->GetFfMacCschedSapProvider ());
+      // Scheduler SAP
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetMac ()
+          ->SetFfMacSchedSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)
+                                          ->GetFfMacScheduler ()
+                                          ->GetFfMacSchedSapProvider ());
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetMac ()
+          ->SetFfMacCschedSapProvider (DynamicCast<ComponentCarrierEnb> (it->second)
+                                           ->GetFfMacScheduler ()
+                                           ->GetFfMacCschedSapProvider ());
 
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetFfMacScheduler ()->SetFfMacSchedSapUser (DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetFfMacSchedSapUser ());
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetFfMacScheduler ()->SetFfMacCschedSapUser (DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetFfMacCschedSapUser ());
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetFfMacScheduler ()
+          ->SetFfMacSchedSapUser (
+              DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetFfMacSchedSapUser ());
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetFfMacScheduler ()
+          ->SetFfMacCschedSapUser (
+              DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetFfMacCschedSapUser ());
       // Scheduler SAP END
 
-      DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->SetLteCcmMacSapUser (ccmEnbManager->GetLteCcmMacSapUser ());
-      ccmEnbManager->SetCcmMacSapProviders (it->first, DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteCcmMacSapProvider ());
+      DynamicCast<ComponentCarrierEnb> (it->second)
+          ->GetMac ()
+          ->SetLteCcmMacSapUser (ccmEnbManager->GetLteCcmMacSapUser ());
+      ccmEnbManager->SetCcmMacSapProviders (
+          it->first,
+          DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteCcmMacSapProvider ());
 
-      // insert the pointer to the LteMacSapProvider interface of the MAC layer of the specific component carrier
-      ccmTest = ccmEnbManager->SetMacSapProvider (it->first, DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteMacSapProvider());
+      // insert the pointer to the LteMacSapProvider interface of the MAC layer of the specific
+      // component carrier
+      ccmTest = ccmEnbManager->SetMacSapProvider (
+          it->first,
+          DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteMacSapProvider ());
 
       if (ccmTest == false)
         {
@@ -681,16 +734,16 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
         }
     }
 
-
-
   dev->SetNode (n);
   dev->SetAttribute ("CellId", UintegerValue (cellId));
   dev->SetAttribute ("LteEnbComponentCarrierManager", PointerValue (ccmEnbManager));
   dev->SetCcMap (ccMap);
-  std::map<uint8_t,Ptr<ComponentCarrierBaseStation> >::iterator it = ccMap.begin ();
+  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>>::iterator it = ccMap.begin ();
   dev->SetAttribute ("LteEnbRrc", PointerValue (rrc));
   dev->SetAttribute ("LteHandoverAlgorithm", PointerValue (handoverAlgorithm));
-  dev->SetAttribute ("LteFfrAlgorithm", PointerValue (DynamicCast<ComponentCarrierEnb> (it->second)->GetFfrAlgorithm ()));
+  dev->SetAttribute (
+      "LteFfrAlgorithm",
+      PointerValue (DynamicCast<ComponentCarrierEnb> (it->second)->GetFfrAlgorithm ()));
 
   if (m_isAnrEnabled)
     {
@@ -706,13 +759,17 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
       ccPhy->SetDevice (dev);
       ccPhy->GetUlSpectrumPhy ()->SetDevice (dev);
       ccPhy->GetDlSpectrumPhy ()->SetDevice (dev);
-      ccPhy->GetUlSpectrumPhy ()->SetLtePhyRxDataEndOkCallback (MakeCallback (&LteEnbPhy::PhyPduReceived, ccPhy));
-      ccPhy->GetUlSpectrumPhy ()->SetLtePhyRxCtrlEndOkCallback (MakeCallback (&LteEnbPhy::ReceiveLteControlMessageList, ccPhy));
-      ccPhy->GetUlSpectrumPhy ()->SetLtePhyUlHarqFeedbackCallback (MakeCallback (&LteEnbPhy::ReportUlHarqFeedback, ccPhy));
+      ccPhy->GetUlSpectrumPhy ()->SetLtePhyRxDataEndOkCallback (
+          MakeCallback (&LteEnbPhy::PhyPduReceived, ccPhy));
+      ccPhy->GetUlSpectrumPhy ()->SetLtePhyRxCtrlEndOkCallback (
+          MakeCallback (&LteEnbPhy::ReceiveLteControlMessageList, ccPhy));
+      ccPhy->GetUlSpectrumPhy ()->SetLtePhyUlHarqFeedbackCallback (
+          MakeCallback (&LteEnbPhy::ReportUlHarqFeedback, ccPhy));
       NS_LOG_LOGIC ("set the propagation model frequencies");
       double dlFreq = LteSpectrumValueHelper::GetCarrierFrequency (it->second->GetDlEarfcn ());
       NS_LOG_LOGIC ("DL freq: " << dlFreq);
-      bool dlFreqOk = m_downlinkPathlossModel->SetAttributeFailSafe ("Frequency", DoubleValue (dlFreq));
+      bool dlFreqOk
+          = m_downlinkPathlossModel->SetAttributeFailSafe ("Frequency", DoubleValue (dlFreq));
       if (!dlFreqOk)
         {
           NS_LOG_WARN ("DL propagation model does not have a Frequency attribute");
@@ -721,19 +778,21 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
       double ulFreq = LteSpectrumValueHelper::GetCarrierFrequency (it->second->GetUlEarfcn ());
 
       NS_LOG_LOGIC ("UL freq: " << ulFreq);
-      bool ulFreqOk = m_uplinkPathlossModel->SetAttributeFailSafe ("Frequency", DoubleValue (ulFreq));
+      bool ulFreqOk
+          = m_uplinkPathlossModel->SetAttributeFailSafe ("Frequency", DoubleValue (ulFreq));
       if (!ulFreqOk)
         {
           NS_LOG_WARN ("UL propagation model does not have a Frequency attribute");
         }
-    }  //end for
+    } // end for
   rrc->SetForwardUpCallback (MakeCallback (&LteEnbNetDevice::Receive, dev));
   dev->Initialize ();
   n->AddDevice (dev);
 
   for (it = ccMap.begin (); it != ccMap.end (); ++it)
     {
-      m_uplinkChannel->AddRx (DynamicCast<ComponentCarrierEnb>(it->second)->GetPhy ()->GetUlSpectrumPhy ());
+      m_uplinkChannel->AddRx (
+          DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetUlSpectrumPhy ());
     }
 
   if (m_epcHelper)
@@ -767,19 +826,18 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
   // of each component carrier. These values must be updated once the UE is attached to the
   // eNB and receives RRC Connection Reconfiguration message. In case of primary carrier or
   // a single carrier, these values will be updated once the UE will receive SIB2 and MIB.
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != 0, "CC map is not clean");
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != 0, "CC map is not clean");
   DoComponentCarrierConfigure (dev->GetDlEarfcn () + 18000, dev->GetDlEarfcn (), 25, 25);
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != m_noOfCcs,
-                   "CC map size (" << m_componentCarrierPhyParams.size () <<
-                   ") must be equal to number of carriers (" <<
-                   m_noOfCcs << ")");
-  std::map<uint8_t, Ptr<ComponentCarrierUe> > ueCcMap;
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != m_noOfCcs,
+                   "CC map size (" << m_componentCarrierPhyParams.size ()
+                                   << ") must be equal to number of carriers (" << m_noOfCcs
+                                   << ")");
+  std::map<uint8_t, Ptr<ComponentCarrierUe>> ueCcMap;
 
-  for (std::map< uint8_t, ComponentCarrier >::iterator it = m_componentCarrierPhyParams.begin();
-       it != m_componentCarrierPhyParams.end();
-       ++it)
+  for (std::map<uint8_t, ComponentCarrier>::iterator it = m_componentCarrierPhyParams.begin ();
+       it != m_componentCarrierPhyParams.end (); ++it)
     {
-      Ptr <ComponentCarrierUe> cc = CreateObject<ComponentCarrierUe> ();
+      Ptr<ComponentCarrierUe> cc = CreateObject<ComponentCarrierUe> ();
       cc->SetUlBandwidth (it->second.GetUlBandwidth ());
       cc->SetDlBandwidth (it->second.GetDlBandwidth ());
       cc->SetDlEarfcn (it->second.GetDlEarfcn ());
@@ -787,13 +845,15 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
       cc->SetAsPrimary (it->second.IsPrimary ());
       Ptr<LteUeMac> mac = CreateObject<LteUeMac> ();
       cc->SetMac (mac);
-      // cc->GetPhy ()->Initialize (); // it is initialized within the LteUeNetDevice::DoInitialize ()
-      ueCcMap.insert (std::pair<uint8_t, Ptr<ComponentCarrierUe> > (it->first, cc));
+      // cc->GetPhy ()->Initialize (); // it is initialized within the LteUeNetDevice::DoInitialize
+      // ()
+      ueCcMap.insert (std::pair<uint8_t, Ptr<ComponentCarrierUe>> (it->first, cc));
     }
   // CC map is not needed anymore
   m_componentCarrierPhyParams.clear ();
 
-  for (std::map<uint8_t, Ptr<ComponentCarrierUe> >::iterator it = ueCcMap.begin (); it != ueCcMap.end (); ++it)
+  for (std::map<uint8_t, Ptr<ComponentCarrierUe>>::iterator it = ueCcMap.begin ();
+       it != ueCcMap.end (); ++it)
     {
       Ptr<LteSpectrumPhy> dlPhy = CreateObject<LteSpectrumPhy> ();
       Ptr<LteSpectrumPhy> ulPhy = CreateObject<LteSpectrumPhy> ();
@@ -811,7 +871,7 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
 
       Ptr<LteChunkProcessor> pInterf = Create<LteChunkProcessor> ();
       pInterf->AddCallback (MakeCallback (&LteUePhy::ReportInterference, phy));
-      dlPhy->AddInterferenceCtrlChunkProcessor (pInterf);   // for RSRQ evaluation of UE Measurements
+      dlPhy->AddInterferenceCtrlChunkProcessor (pInterf); // for RSRQ evaluation of UE Measurements
 
       Ptr<LteChunkProcessor> pCtrl = Create<LteChunkProcessor> ();
       pCtrl->AddCallback (MakeCallback (&LteSpectrumPhy::UpdateSinrPerceived, dlPhy));
@@ -824,8 +884,8 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
       if (m_usePdschForCqiGeneration)
         {
           // CQI calculation based on PDCCH for signal and PDSCH for interference
-          //NOTE: Change in pCtrl chunk processor could impact the RLF detection
-          //since it is based on CTRL SINR.
+          // NOTE: Change in pCtrl chunk processor could impact the RLF detection
+          // since it is based on CTRL SINR.
           pCtrl->AddCallback (MakeCallback (&LteUePhy::GenerateMixedCqiReport, phy));
           Ptr<LteChunkProcessor> pDataInterf = Create<LteChunkProcessor> ();
           pDataInterf->AddCallback (MakeCallback (&LteUePhy::ReportDataInterference, phy));
@@ -841,7 +901,8 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
       ulPhy->SetChannel (m_uplinkChannel);
 
       Ptr<MobilityModel> mm = n->GetObject<MobilityModel> ();
-      NS_ASSERT_MSG (mm, "MobilityModel needs to be set on node before calling LteHelper::InstallUeDevice ()");
+      NS_ASSERT_MSG (
+          mm, "MobilityModel needs to be set on node before calling LteHelper::InstallUeDevice ()");
       dlPhy->SetMobility (mm);
       ulPhy->SetMobility (mm);
 
@@ -850,9 +911,10 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
       dlPhy->SetAntenna (antenna);
       ulPhy->SetAntenna (antenna);
 
-      it->second->SetPhy(phy);
+      it->second->SetPhy (phy);
     }
-  Ptr<LteUeComponentCarrierManager> ccmUe = m_ueComponentCarrierManagerFactory.Create<LteUeComponentCarrierManager> ();
+  Ptr<LteUeComponentCarrierManager> ccmUe
+      = m_ueComponentCarrierManagerFactory.Create<LteUeComponentCarrierManager> ();
 
   Ptr<LteUeRrc> rrc = CreateObject<LteUeRrc> ();
   rrc->SetLteMacSapProvider (ccmUe->GetLteMacSapProvider ());
@@ -864,7 +926,7 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
   ccmUe->SetNumberOfComponentCarriers (m_noOfCcs);
 
   // run intializeSap to create the proper number of MAC and PHY control sap provider/users
-   rrc->InitializeSap();
+  rrc->InitializeSap ();
 
   if (m_useIdealRrc)
     {
@@ -892,7 +954,8 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
   nas->SetAsSapProvider (rrc->GetAsSapProvider ());
   rrc->SetAsSapUser (nas->GetAsSapUser ());
 
-  for (std::map<uint8_t, Ptr<ComponentCarrierUe> >::iterator it = ueCcMap.begin (); it != ueCcMap.end (); ++it)
+  for (std::map<uint8_t, Ptr<ComponentCarrierUe>>::iterator it = ueCcMap.begin ();
+       it != ueCcMap.end (); ++it)
     {
       rrc->SetLteUeCmacSapProvider (it->second->GetMac ()->GetLteUeCmacSapProvider (), it->first);
       it->second->GetMac ()->SetLteUeCmacSapUser (rrc->GetLteUeCmacSapUser (it->first));
@@ -902,9 +965,11 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
       rrc->SetLteUeCphySapProvider (it->second->GetPhy ()->GetLteUeCphySapProvider (), it->first);
       it->second->GetPhy ()->SetComponentCarrierId (it->first);
       it->second->GetPhy ()->SetLteUePhySapUser (it->second->GetMac ()->GetLteUePhySapUser ());
-      it->second->GetMac ()->SetLteUePhySapProvider (it->second->GetPhy ()->GetLteUePhySapProvider ());
+      it->second->GetMac ()->SetLteUePhySapProvider (
+          it->second->GetPhy ()->GetLteUePhySapProvider ());
 
-      bool ccmTest = ccmUe->SetComponentCarrierMacSapProviders (it->first, it->second->GetMac ()->GetLteMacSapProvider());
+      bool ccmTest = ccmUe->SetComponentCarrierMacSapProviders (
+          it->first, it->second->GetMac ()->GetLteMacSapProvider ());
 
       if (ccmTest == false)
         {
@@ -914,7 +979,6 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
 
   NS_ABORT_MSG_IF (m_imsiCounter >= 0xFFFFFFFF, "max num UEs exceeded");
   uint64_t imsi = ++m_imsiCounter;
-
 
   dev->SetNode (n);
   dev->SetAttribute ("Imsi", UintegerValue (imsi));
@@ -926,16 +990,21 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
   // when the default PDP context is created. This is a simplification.
   dev->SetAddress (Mac64Address::Allocate ());
 
-  for (std::map<uint8_t, Ptr<ComponentCarrierUe> >::iterator it = ueCcMap.begin (); it != ueCcMap.end (); ++it)
+  for (std::map<uint8_t, Ptr<ComponentCarrierUe>>::iterator it = ueCcMap.begin ();
+       it != ueCcMap.end (); ++it)
     {
       Ptr<LteUePhy> ccPhy = it->second->GetPhy ();
       ccPhy->SetDevice (dev);
       ccPhy->GetUlSpectrumPhy ()->SetDevice (dev);
       ccPhy->GetDlSpectrumPhy ()->SetDevice (dev);
-      ccPhy->GetDlSpectrumPhy ()->SetLtePhyRxDataEndOkCallback (MakeCallback (&LteUePhy::PhyPduReceived, ccPhy));
-      ccPhy->GetDlSpectrumPhy ()->SetLtePhyRxCtrlEndOkCallback (MakeCallback (&LteUePhy::ReceiveLteControlMessageList, ccPhy));
-      ccPhy->GetDlSpectrumPhy ()->SetLtePhyRxPssCallback (MakeCallback (&LteUePhy::ReceivePss, ccPhy));
-      ccPhy->GetDlSpectrumPhy ()->SetLtePhyDlHarqFeedbackCallback (MakeCallback (&LteUePhy::EnqueueDlHarqFeedback, ccPhy));
+      ccPhy->GetDlSpectrumPhy ()->SetLtePhyRxDataEndOkCallback (
+          MakeCallback (&LteUePhy::PhyPduReceived, ccPhy));
+      ccPhy->GetDlSpectrumPhy ()->SetLtePhyRxCtrlEndOkCallback (
+          MakeCallback (&LteUePhy::ReceiveLteControlMessageList, ccPhy));
+      ccPhy->GetDlSpectrumPhy ()->SetLtePhyRxPssCallback (
+          MakeCallback (&LteUePhy::ReceivePss, ccPhy));
+      ccPhy->GetDlSpectrumPhy ()->SetLtePhyDlHarqFeedbackCallback (
+          MakeCallback (&LteUePhy::EnqueueDlHarqFeedback, ccPhy));
     }
 
   nas->SetDevice (dev);
@@ -953,7 +1022,6 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
 
   return dev;
 }
-
 
 void
 LteHelper::Attach (NetDeviceContainer ueDevices)
@@ -991,8 +1059,7 @@ LteHelper::Attach (Ptr<NetDevice> ueDevice)
   ueNas->Connect ();
 
   // activate default EPS bearer
-  m_epcHelper->ActivateEpsBearer (ueDevice, ueLteDevice->GetImsi (),
-                                  EpcTft::Default (),
+  m_epcHelper->ActivateEpsBearer (ueDevice, ueLteDevice->GetImsi (), EpcTft::Default (),
                                   EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT));
 }
 
@@ -1010,25 +1077,28 @@ void
 LteHelper::Attach (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice, uint8_t componentCarrierId)
 {
   NS_LOG_FUNCTION (this);
-  //enbRrc->SetCellId (enbDevice->GetObject<LteEnbNetDevice> ()->GetCellId ());
+  // enbRrc->SetCellId (enbDevice->GetObject<LteEnbNetDevice> ()->GetCellId ());
 
   Ptr<LteUeNetDevice> ueLteDevice = ueDevice->GetObject<LteUeNetDevice> ();
   Ptr<LteEnbNetDevice> enbLteDevice = enbDevice->GetObject<LteEnbNetDevice> ();
 
   Ptr<EpcUeNas> ueNas = ueLteDevice->GetNas ();
-  Ptr<ComponentCarrierEnb> componentCarrier = DynamicCast<ComponentCarrierEnb> (enbLteDevice->GetCcMap ().at (componentCarrierId));
+  Ptr<ComponentCarrierEnb> componentCarrier
+      = DynamicCast<ComponentCarrierEnb> (enbLteDevice->GetCcMap ().at (componentCarrierId));
   ueNas->Connect (componentCarrier->GetCellId (), componentCarrier->GetDlEarfcn ());
 
   if (m_epcHelper)
     {
       // activate default EPS bearer
-      m_epcHelper->ActivateEpsBearer (ueDevice, ueLteDevice->GetImsi (), EpcTft::Default (), EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT));
+      m_epcHelper->ActivateEpsBearer (ueDevice, ueLteDevice->GetImsi (), EpcTft::Default (),
+                                      EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT));
     }
 
   // tricks needed for the simplified LTE-only simulations
   if (!m_epcHelper)
     {
-      ueDevice->GetObject<LteUeNetDevice> ()->SetTargetEnb (enbDevice->GetObject<LteEnbNetDevice> ());
+      ueDevice->GetObject<LteUeNetDevice> ()->SetTargetEnb (
+          enbDevice->GetObject<LteEnbNetDevice> ());
     }
 }
 
@@ -1065,7 +1135,8 @@ LteHelper::AttachToClosestEnb (Ptr<NetDevice> ueDevice, NetDeviceContainer enbDe
 }
 
 uint8_t
-LteHelper::ActivateDedicatedEpsBearer (NetDeviceContainer ueDevices, EpsBearer bearer, Ptr<EpcTft> tft)
+LteHelper::ActivateDedicatedEpsBearer (NetDeviceContainer ueDevices, EpsBearer bearer,
+                                       Ptr<EpcTft> tft)
 {
   NS_LOG_FUNCTION (this);
   for (NetDeviceContainer::Iterator i = ueDevices.Begin (); i != ueDevices.End (); ++i)
@@ -1075,7 +1146,6 @@ LteHelper::ActivateDedicatedEpsBearer (NetDeviceContainer ueDevices, EpsBearer b
     }
   return 0;
 }
-
 
 uint8_t
 LteHelper::ActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, EpsBearer bearer, Ptr<EpcTft> tft)
@@ -1097,16 +1167,16 @@ LteHelper::ActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, EpsBearer bearer
  * the Enb RRC Connection Established trace source. When
  * UE change its RRC state to CONNECTED_NORMALLY, activation
  * function is called and bearer is activated.
-*/
+ */
 class DrbActivator : public SimpleRefCount<DrbActivator>
 {
 public:
   /**
-  * DrbActivator Constructor
-  *
-  * \param ueDevice the UeNetDevice for which bearer will be activated
-  * \param bearer the bearer configuration
-  */
+   * DrbActivator Constructor
+   *
+   * \param ueDevice the UeNetDevice for which bearer will be activated
+   * \param bearer the bearer configuration
+   */
   DrbActivator (Ptr<NetDevice> ueDevice, EpsBearer bearer);
 
   /**
@@ -1119,7 +1189,8 @@ public:
    * \param cellId
    * \param rnti
    */
-  static void ActivateCallback (Ptr<DrbActivator> a, std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti);
+  static void ActivateCallback (Ptr<DrbActivator> a, std::string context, uint64_t imsi,
+                                uint16_t cellId, uint16_t rnti);
 
   /**
    * Procedure firstly checks if bearer was not activated, if IMSI
@@ -1132,6 +1203,7 @@ public:
    * \param rnti
    */
   void ActivateDrb (uint64_t imsi, uint16_t cellId, uint16_t rnti);
+
 private:
   /**
    * Bearer can be activated only once. This value stores state of
@@ -1154,15 +1226,16 @@ private:
 };
 
 DrbActivator::DrbActivator (Ptr<NetDevice> ueDevice, EpsBearer bearer)
-  : m_active (false),
-    m_ueDevice (ueDevice),
-    m_bearer (bearer),
-    m_imsi (m_ueDevice->GetObject<LteUeNetDevice> ()->GetImsi ())
+    : m_active (false)
+    , m_ueDevice (ueDevice)
+    , m_bearer (bearer)
+    , m_imsi (m_ueDevice->GetObject<LteUeNetDevice> ()->GetImsi ())
 {
 }
 
 void
-DrbActivator::ActivateCallback (Ptr<DrbActivator> a, std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+DrbActivator::ActivateCallback (Ptr<DrbActivator> a, std::string context, uint64_t imsi,
+                                uint16_t cellId, uint16_t rnti)
 {
   NS_LOG_FUNCTION (a << context << imsi << cellId << rnti);
   a->ActivateDrb (imsi, cellId, rnti);
@@ -1193,7 +1266,6 @@ DrbActivator::ActivateDrb (uint64_t imsi, uint16_t cellId, uint16_t rnti)
     }
 }
 
-
 void
 LteHelper::ActivateDataRadioBearer (Ptr<NetDevice> ueDevice, EpsBearer bearer)
 {
@@ -1205,13 +1277,11 @@ LteHelper::ActivateDataRadioBearer (Ptr<NetDevice> ueDevice, EpsBearer bearer)
   // the same behavior by hooking a dedicated DRB activation function
   // to the Enb RRC Connection Established trace source
 
-
   Ptr<LteEnbNetDevice> enbLteDevice = ueDevice->GetObject<LteUeNetDevice> ()->GetTargetEnb ();
 
   std::ostringstream path;
-  path << "/NodeList/" << enbLteDevice->GetNode ()->GetId ()
-       << "/DeviceList/" << enbLteDevice->GetIfIndex ()
-       << "/LteEnbRrc/ConnectionEstablished";
+  path << "/NodeList/" << enbLteDevice->GetNode ()->GetId () << "/DeviceList/"
+       << enbLteDevice->GetIfIndex () << "/LteEnbRrc/ConnectionEstablished";
   Ptr<DrbActivator> arg = Create<DrbActivator> (ueDevice, bearer);
   Config::Connect (path.str (), MakeBoundCallback (&DrbActivator::ActivateCallback, arg));
 }
@@ -1242,24 +1312,33 @@ LteHelper::AddX2Interface (Ptr<Node> enbNode1, Ptr<Node> enbNode2)
 }
 
 void
-LteHelper::HandoverRequest (Time hoTime, Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev, Ptr<NetDevice> targetEnbDev)
+LteHelper::HandoverRequest (Time hoTime, Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev,
+                            Ptr<NetDevice> targetEnbDev)
 {
   NS_LOG_FUNCTION (this << ueDev << sourceEnbDev << targetEnbDev);
-  NS_ASSERT_MSG (m_epcHelper, "Handover requires the use of the EPC - did you forget to call LteHelper::SetEpcHelper () ?");
+  NS_ASSERT_MSG (
+      m_epcHelper,
+      "Handover requires the use of the EPC - did you forget to call LteHelper::SetEpcHelper () ?");
   uint16_t targetCellId = targetEnbDev->GetObject<LteEnbNetDevice> ()->GetCellId ();
-  Simulator::Schedule (hoTime, &LteHelper::DoHandoverRequest, this, ueDev, sourceEnbDev, targetCellId);
+  Simulator::Schedule (hoTime, &LteHelper::DoHandoverRequest, this, ueDev, sourceEnbDev,
+                       targetCellId);
 }
 
 void
-LteHelper::HandoverRequest (Time hoTime, Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev, uint16_t targetCellId)
+LteHelper::HandoverRequest (Time hoTime, Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev,
+                            uint16_t targetCellId)
 {
   NS_LOG_FUNCTION (this << ueDev << sourceEnbDev << targetCellId);
-  NS_ASSERT_MSG (m_epcHelper, "Handover requires the use of the EPC - did you forget to call LteHelper::SetEpcHelper () ?");
-  Simulator::Schedule (hoTime, &LteHelper::DoHandoverRequest, this, ueDev, sourceEnbDev, targetCellId);
+  NS_ASSERT_MSG (
+      m_epcHelper,
+      "Handover requires the use of the EPC - did you forget to call LteHelper::SetEpcHelper () ?");
+  Simulator::Schedule (hoTime, &LteHelper::DoHandoverRequest, this, ueDev, sourceEnbDev,
+                       targetCellId);
 }
 
 void
-LteHelper::DoHandoverRequest (Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev, uint16_t targetCellId)
+LteHelper::DoHandoverRequest (Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev,
+                              uint16_t targetCellId)
 {
   NS_LOG_FUNCTION (this << ueDev << sourceEnbDev << targetCellId);
 
@@ -1269,36 +1348,40 @@ LteHelper::DoHandoverRequest (Ptr<NetDevice> ueDev, Ptr<NetDevice> sourceEnbDev,
 }
 
 void
-LteHelper::DeActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice,Ptr<NetDevice> enbDevice, uint8_t bearerId)
+LteHelper::DeActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice,
+                                         uint8_t bearerId)
 {
   NS_LOG_FUNCTION (this << ueDevice << bearerId);
-  NS_ASSERT_MSG (m_epcHelper, "Dedicated EPS bearers cannot be de-activated when the EPC is not used");
-  NS_ASSERT_MSG (bearerId != 1, "Default bearer cannot be de-activated until and unless and UE is released");
+  NS_ASSERT_MSG (m_epcHelper,
+                 "Dedicated EPS bearers cannot be de-activated when the EPC is not used");
+  NS_ASSERT_MSG (bearerId != 1,
+                 "Default bearer cannot be de-activated until and unless and UE is released");
 
   DoDeActivateDedicatedEpsBearer (ueDevice, enbDevice, bearerId);
 }
 
 void
-LteHelper::DoDeActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice, uint8_t bearerId)
+LteHelper::DoDeActivateDedicatedEpsBearer (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice,
+                                           uint8_t bearerId)
 {
   NS_LOG_FUNCTION (this << ueDevice << bearerId);
 
-  //Extract IMSI and rnti
+  // Extract IMSI and rnti
   uint64_t imsi = ueDevice->GetObject<LteUeNetDevice> ()->GetImsi ();
   uint16_t rnti = ueDevice->GetObject<LteUeNetDevice> ()->GetRrc ()->GetRnti ();
 
-
   Ptr<LteEnbRrc> enbRrc = enbDevice->GetObject<LteEnbNetDevice> ()->GetRrc ();
 
-  enbRrc->DoSendReleaseDataRadioBearer (imsi,rnti,bearerId);
+  enbRrc->DoSendReleaseDataRadioBearer (imsi, rnti, bearerId);
 }
 
 void
-LteHelper::DoComponentCarrierConfigure (uint32_t ulEarfcn, uint32_t dlEarfcn, uint16_t ulbw, uint16_t dlbw)
+LteHelper::DoComponentCarrierConfigure (uint32_t ulEarfcn, uint32_t dlEarfcn, uint16_t ulbw,
+                                        uint16_t dlbw)
 {
   NS_LOG_FUNCTION (this << ulEarfcn << dlEarfcn << ulbw << dlbw);
 
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != 0, "CC map is not clean");
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != 0, "CC map is not clean");
   Ptr<CcHelper> ccHelper = CreateObject<CcHelper> ();
   ccHelper->SetNumberOfComponentCarriers (m_noOfCcs);
   ccHelper->SetUlEarfcn (ulEarfcn);
@@ -1434,7 +1517,8 @@ LteHelper::EnableTraces (void)
 void
 LteHelper::EnableRlcTraces (void)
 {
-  NS_ASSERT_MSG (!m_rlcStats, "please make sure that LteHelper::EnableRlcTraces is called at most once");
+  NS_ASSERT_MSG (!m_rlcStats,
+                 "please make sure that LteHelper::EnableRlcTraces is called at most once");
   m_rlcStats = CreateObject<RadioBearerStatsCalculator> ("RLC");
   m_radioBearerStatsConnector.EnableRlcStats (m_rlcStats);
 }
@@ -1459,19 +1543,21 @@ LteHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
       Ptr<LteEnbNetDevice> lteEnb = DynamicCast<LteEnbNetDevice> (netDevice);
       if (lteEnb)
         {
-          std::map< uint8_t, Ptr <ComponentCarrierBaseStation> > tmpMap = lteEnb->GetCcMap ();
-          std::map< uint8_t, Ptr <ComponentCarrierBaseStation> >::iterator it;
+          std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> tmpMap = lteEnb->GetCcMap ();
+          std::map<uint8_t, Ptr<ComponentCarrierBaseStation>>::iterator it;
           it = tmpMap.begin ();
-          Ptr<LteSpectrumPhy> dlPhy = DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetDownlinkSpectrumPhy ();
-          Ptr<LteSpectrumPhy> ulPhy = DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetUplinkSpectrumPhy ();
+          Ptr<LteSpectrumPhy> dlPhy
+              = DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetDownlinkSpectrumPhy ();
+          Ptr<LteSpectrumPhy> ulPhy
+              = DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetUplinkSpectrumPhy ();
           currentStream += dlPhy->AssignStreams (currentStream);
           currentStream += ulPhy->AssignStreams (currentStream);
         }
       Ptr<LteUeNetDevice> lteUe = DynamicCast<LteUeNetDevice> (netDevice);
       if (lteUe)
         {
-          std::map< uint8_t, Ptr <ComponentCarrierUe> > tmpMap = lteUe->GetCcMap ();
-          std::map< uint8_t, Ptr <ComponentCarrierUe> >::iterator it;
+          std::map<uint8_t, Ptr<ComponentCarrierUe>> tmpMap = lteUe->GetCcMap ();
+          std::map<uint8_t, Ptr<ComponentCarrierUe>>::iterator it;
           it = tmpMap.begin ();
           Ptr<LteSpectrumPhy> dlPhy = it->second->GetPhy ()->GetDownlinkSpectrumPhy ();
           Ptr<LteSpectrumPhy> ulPhy = it->second->GetPhy ()->GetUplinkSpectrumPhy ();
@@ -1483,7 +1569,6 @@ LteHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
     }
   return (currentStream - stream);
 }
-
 
 void
 LteHelper::EnablePhyTraces (void)
@@ -1499,31 +1584,34 @@ LteHelper::EnablePhyTraces (void)
 void
 LteHelper::EnableDlTxPhyTraces (void)
 {
-  Config::Connect ("/NodeList/*/DeviceList/*/ComponentCarrierMap/*/LteEnbPhy/DlPhyTransmission",
-                   MakeBoundCallback (&PhyTxStatsCalculator::DlPhyTransmissionCallback, m_phyTxStats));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/ComponentCarrierMap/*/LteEnbPhy/DlPhyTransmission",
+      MakeBoundCallback (&PhyTxStatsCalculator::DlPhyTransmissionCallback, m_phyTxStats));
 }
 
 void
 LteHelper::EnableUlTxPhyTraces (void)
 {
-  Config::Connect ("/NodeList/*/DeviceList/*/ComponentCarrierMapUe/*/LteUePhy/UlPhyTransmission",
-                   MakeBoundCallback (&PhyTxStatsCalculator::UlPhyTransmissionCallback, m_phyTxStats));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/ComponentCarrierMapUe/*/LteUePhy/UlPhyTransmission",
+      MakeBoundCallback (&PhyTxStatsCalculator::UlPhyTransmissionCallback, m_phyTxStats));
 }
 
 void
 LteHelper::EnableDlRxPhyTraces (void)
 {
-  Config::Connect ("/NodeList/*/DeviceList/*/ComponentCarrierMapUe/*/LteUePhy/DlSpectrumPhy/DlPhyReception",
-                   MakeBoundCallback (&PhyRxStatsCalculator::DlPhyReceptionCallback, m_phyRxStats));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/ComponentCarrierMapUe/*/LteUePhy/DlSpectrumPhy/DlPhyReception",
+      MakeBoundCallback (&PhyRxStatsCalculator::DlPhyReceptionCallback, m_phyRxStats));
 }
 
 void
 LteHelper::EnableUlRxPhyTraces (void)
 {
-  Config::Connect ("/NodeList/*/DeviceList/*/ComponentCarrierMap/*/LteEnbPhy/UlSpectrumPhy/UlPhyReception",
-                   MakeBoundCallback (&PhyRxStatsCalculator::UlPhyReceptionCallback, m_phyRxStats));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/ComponentCarrierMap/*/LteEnbPhy/UlSpectrumPhy/UlPhyReception",
+      MakeBoundCallback (&PhyRxStatsCalculator::UlPhyReceptionCallback, m_phyRxStats));
 }
-
 
 void
 LteHelper::EnableMacTraces (void)
@@ -1531,7 +1619,6 @@ LteHelper::EnableMacTraces (void)
   EnableDlMacTraces ();
   EnableUlMacTraces ();
 }
-
 
 void
 LteHelper::EnableDlMacTraces (void)
@@ -1553,8 +1640,9 @@ void
 LteHelper::EnableDlPhyTraces (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  Config::Connect ("/NodeList/*/DeviceList/*/ComponentCarrierMapUe/*/LteUePhy/ReportCurrentCellRsrpSinr",
-                   MakeBoundCallback (&PhyStatsCalculator::ReportCurrentCellRsrpSinrCallback, m_phyStats));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/ComponentCarrierMapUe/*/LteUePhy/ReportCurrentCellRsrpSinr",
+      MakeBoundCallback (&PhyStatsCalculator::ReportCurrentCellRsrpSinrCallback, m_phyStats));
 }
 
 void
@@ -1565,7 +1653,6 @@ LteHelper::EnableUlPhyTraces (void)
                    MakeBoundCallback (&PhyStatsCalculator::ReportUeSinr, m_phyStats));
   Config::Connect ("/NodeList/*/DeviceList/*/ComponentCarrierMap/*/LteEnbPhy/ReportInterference",
                    MakeBoundCallback (&PhyStatsCalculator::ReportInterference, m_phyStats));
-
 }
 
 Ptr<RadioBearerStatsCalculator>
@@ -1577,7 +1664,8 @@ LteHelper::GetRlcStats (void)
 void
 LteHelper::EnablePdcpTraces (void)
 {
-  NS_ASSERT_MSG (!m_pdcpStats, "please make sure that LteHelper::EnablePdcpTraces is called at most once");
+  NS_ASSERT_MSG (!m_pdcpStats,
+                 "please make sure that LteHelper::EnablePdcpTraces is called at most once");
   m_pdcpStats = CreateObject<RadioBearerStatsCalculator> ("PDCP");
   m_radioBearerStatsConnector.EnablePdcpStats (m_pdcpStats);
 }

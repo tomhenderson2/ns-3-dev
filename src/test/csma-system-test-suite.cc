@@ -19,8 +19,6 @@
 // directory, converted into system tests.  Writing a test suite
 // to test Csma itself is for further study.
 
-#include <string>
-
 #include "ns3/address.h"
 #include "ns3/application-container.h"
 #include "ns3/bridge-helper.h"
@@ -28,19 +26,19 @@
 #include "ns3/config.h"
 #include "ns3/csma-helper.h"
 #include "ns3/csma-star-helper.h"
+#include "ns3/data-rate.h"
 #include "ns3/inet-socket-address.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-global-routing-helper.h"
 #include "ns3/ipv4-static-routing-helper.h"
-#include "ns3/node.h"
-#include "ns3/data-rate.h"
 #include "ns3/node-container.h"
+#include "ns3/node.h"
 #include "ns3/on-off-helper.h"
-#include "ns3/packet.h"
 #include "ns3/packet-sink-helper.h"
-#include "ns3/packet-socket-helper.h"
 #include "ns3/packet-socket-address.h"
+#include "ns3/packet-socket-helper.h"
+#include "ns3/packet.h"
 #include "ns3/pointer.h"
 #include "ns3/simple-channel.h"
 #include "ns3/simulator.h"
@@ -48,6 +46,8 @@
 #include "ns3/test.h"
 #include "ns3/uinteger.h"
 #include "ns3/v4ping-helper.h"
+
+#include <string>
 
 using namespace ns3;
 
@@ -70,13 +70,14 @@ private:
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address &ad);
+  void SinkRx (Ptr<const Packet> p, const Address& ad);
   uint32_t m_count; //!< Counter of received packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
 CsmaBridgeTestCase::CsmaBridgeTestCase ()
-  : TestCase ("Bridge example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0)
+    : TestCase ("Bridge example for Carrier Sense Multiple Access (CSMA) networks")
+    , m_count (0)
 {
 }
 
@@ -85,7 +86,7 @@ CsmaBridgeTestCase::~CsmaBridgeTestCase ()
 }
 
 void
-CsmaBridgeTestCase::SinkRx (Ptr<const Packet> p, const Address &ad)
+CsmaBridgeTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
 {
   m_count++;
 }
@@ -137,7 +138,7 @@ CsmaBridgeTestCase::DoRun (void)
   ipv4.SetBase ("10.1.1.0", "255.255.255.0");
   ipv4.Assign (terminalDevices);
 
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9; // Discard port (RFC 863)
 
   // Create the OnOff application to send UDP datagrams from n0 to n1.
   //
@@ -157,7 +158,8 @@ CsmaBridgeTestCase::DoRun (void)
   app.Start (Seconds (0.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx", MakeCallback (&CsmaBridgeTestCase::SinkRx, this));
+  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
+                                 MakeCallback (&CsmaBridgeTestCase::SinkRx, this));
 
   Simulator::Run ();
   Simulator::Destroy ();
@@ -186,8 +188,8 @@ private:
    * \param ad Sender's address (uused).
    * @{
    */
-  void SinkRxNode1 (Ptr<const Packet> p, const Address &ad);
-  void SinkRxNode2 (Ptr<const Packet> p, const Address &ad);
+  void SinkRxNode1 (Ptr<const Packet> p, const Address& ad);
+  void SinkRxNode2 (Ptr<const Packet> p, const Address& ad);
   /** @} */
 
   /**
@@ -198,12 +200,15 @@ private:
 
   uint32_t m_countNode1; //!< Counter of received packets on node 1.
   uint32_t m_countNode2; //!< Counter of received packets on node 2.
-  uint32_t m_drops;      //!< Counter of dropped packets.
+  uint32_t m_drops; //!< Counter of dropped packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
 CsmaBroadcastTestCase::CsmaBroadcastTestCase ()
-  : TestCase ("Broadcast example for Carrier Sense Multiple Access (CSMA) networks"), m_countNode1 (0), m_countNode2 (0), m_drops (0)
+    : TestCase ("Broadcast example for Carrier Sense Multiple Access (CSMA) networks")
+    , m_countNode1 (0)
+    , m_countNode2 (0)
+    , m_drops (0)
 {
 }
 
@@ -212,13 +217,13 @@ CsmaBroadcastTestCase::~CsmaBroadcastTestCase ()
 }
 
 void
-CsmaBroadcastTestCase::SinkRxNode1 (Ptr<const Packet> p, const Address &ad)
+CsmaBroadcastTestCase::SinkRxNode1 (Ptr<const Packet> p, const Address& ad)
 {
   m_countNode1++;
 }
 
 void
-CsmaBroadcastTestCase::SinkRxNode2 (Ptr<const Packet> p, const Address &ad)
+CsmaBroadcastTestCase::SinkRxNode2 (Ptr<const Packet> p, const Address& ad)
 {
   m_countNode2++;
 }
@@ -266,7 +271,6 @@ CsmaBroadcastTestCase::DoRun (void)
   ipv4.SetBase ("192.168.1.0", "255.255.255.0");
   ipv4.Assign (n1);
 
-
   // RFC 863 discard port ("9") indicates packet should be thrown away
   // by the system.  We allow this silent discard to be overridden
   // by the PacketSink application.
@@ -294,8 +298,10 @@ CsmaBroadcastTestCase::DoRun (void)
   app.Stop (Seconds (10.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx", MakeCallback (&CsmaBroadcastTestCase::SinkRxNode1, this));
-  Config::ConnectWithoutContext ("/NodeList/2/ApplicationList/0/$ns3::PacketSink/Rx", MakeCallback (&CsmaBroadcastTestCase::SinkRxNode2, this));
+  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
+                                 MakeCallback (&CsmaBroadcastTestCase::SinkRxNode1, this));
+  Config::ConnectWithoutContext ("/NodeList/2/ApplicationList/0/$ns3::PacketSink/Rx",
+                                 MakeCallback (&CsmaBroadcastTestCase::SinkRxNode2, this));
 
   Simulator::Run ();
   Simulator::Destroy ();
@@ -324,7 +330,7 @@ private:
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address &ad);
+  void SinkRx (Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a packet is dropped.
@@ -338,7 +344,9 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 CsmaMulticastTestCase::CsmaMulticastTestCase ()
-  : TestCase ("Multicast example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0), m_drops (0)
+    : TestCase ("Multicast example for Carrier Sense Multiple Access (CSMA) networks")
+    , m_count (0)
+    , m_drops (0)
 {
 }
 
@@ -393,8 +401,8 @@ CsmaMulticastTestCase::DoRun (void)
   csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
 
   // We will use these NetDevice containers later, for IP addressing
-  NetDeviceContainer nd0 = csma.Install (c0);  // First LAN
-  NetDeviceContainer nd1 = csma.Install (c1);  // Second LAN
+  NetDeviceContainer nd0 = csma.Install (c0); // First LAN
+  NetDeviceContainer nd1 = csma.Install (c1); // Second LAN
 
   InternetStackHelper internet;
   internet.Install (c);
@@ -424,13 +432,13 @@ CsmaMulticastTestCase::DoRun (void)
   Ipv4StaticRoutingHelper multicast;
 
   // 1) Configure a (static) multicast route on node n2 (multicastRouter)
-  Ptr<Node> multicastRouter = c.Get (2);  // The node in question
-  Ptr<NetDevice> inputIf = nd0.Get (2);  // The input NetDevice
-  NetDeviceContainer outputDevices;  // A container of output NetDevices
-  outputDevices.Add (nd1.Get (0));  // (we only need one NetDevice here)
+  Ptr<Node> multicastRouter = c.Get (2); // The node in question
+  Ptr<NetDevice> inputIf = nd0.Get (2); // The input NetDevice
+  NetDeviceContainer outputDevices; // A container of output NetDevices
+  outputDevices.Add (nd1.Get (0)); // (we only need one NetDevice here)
 
-  multicast.AddMulticastRoute (multicastRouter, multicastSource,
-                               multicastGroup, inputIf, outputDevices);
+  multicast.AddMulticastRoute (multicastRouter, multicastSource, multicastGroup, inputIf,
+                               outputDevices);
 
   // 2) Set up a default multicast route on the sender n0
   Ptr<Node> sender = c.Get (0);
@@ -442,7 +450,7 @@ CsmaMulticastTestCase::DoRun (void)
   // multicast group (node four will be listening).
   //
 
-  uint16_t multicastPort = 9;   // Discard port (RFC 863)
+  uint16_t multicastPort = 9; // Discard port (RFC 863)
 
   // Configure a multicast packet generator.
   //
@@ -470,7 +478,8 @@ CsmaMulticastTestCase::DoRun (void)
   sinkC.Stop (Seconds (10.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/4/ApplicationList/0/$ns3::PacketSink/Rx", MakeCallback (&CsmaMulticastTestCase::SinkRx, this));
+  Config::ConnectWithoutContext ("/NodeList/4/ApplicationList/0/$ns3::PacketSink/Rx",
+                                 MakeCallback (&CsmaMulticastTestCase::SinkRx, this));
 
   //
   // Now, do the actual simulation.
@@ -502,8 +511,8 @@ private:
    * \param ad Sender's address (uused).
    * @{
    */
-  void SinkRxNode0 (Ptr<const Packet> p, const Address &ad);
-  void SinkRxNode1 (Ptr<const Packet> p, const Address &ad);
+  void SinkRxNode0 (Ptr<const Packet> p, const Address& ad);
+  void SinkRxNode1 (Ptr<const Packet> p, const Address& ad);
   /** @} */
 
   /**
@@ -513,12 +522,15 @@ private:
   void DropEvent (Ptr<const Packet> p);
   uint32_t m_countNode0; //!< Counter of received packets on node 0.
   uint32_t m_countNode1; //!< Counter of received packets on node 1.
-  uint32_t m_drops;      //!< Counter of dropped packets.
+  uint32_t m_drops; //!< Counter of dropped packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
 CsmaOneSubnetTestCase::CsmaOneSubnetTestCase ()
-  : TestCase ("One subnet example for Carrier Sense Multiple Access (CSMA) networks"), m_countNode0 (0), m_countNode1 (0), m_drops (0)
+    : TestCase ("One subnet example for Carrier Sense Multiple Access (CSMA) networks")
+    , m_countNode0 (0)
+    , m_countNode1 (0)
+    , m_drops (0)
 {
 }
 
@@ -527,13 +539,13 @@ CsmaOneSubnetTestCase::~CsmaOneSubnetTestCase ()
 }
 
 void
-CsmaOneSubnetTestCase::SinkRxNode0 (Ptr<const Packet> p, const Address &ad)
+CsmaOneSubnetTestCase::SinkRxNode0 (Ptr<const Packet> p, const Address& ad)
 {
   m_countNode0++;
 }
 
 void
-CsmaOneSubnetTestCase::SinkRxNode1 (Ptr<const Packet> p, const Address &ad)
+CsmaOneSubnetTestCase::SinkRxNode1 (Ptr<const Packet> p, const Address& ad)
 {
   m_countNode1++;
 }
@@ -578,7 +590,7 @@ CsmaOneSubnetTestCase::DoRun (void)
   ipv4.SetBase ("10.1.1.0", "255.255.255.0");
   Ipv4InterfaceContainer interfaces = ipv4.Assign (devices);
 
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9; // Discard port (RFC 863)
 
   //
   // Create an OnOff application to send UDP datagrams from node zero
@@ -604,8 +616,7 @@ CsmaOneSubnetTestCase::DoRun (void)
   //
   // Create a similar flow from n3 to n0, starting at time 1.1 seconds
   //
-  onoff.SetAttribute ("Remote",
-                      AddressValue (InetSocketAddress (interfaces.GetAddress (0), port)));
+  onoff.SetAttribute ("Remote", AddressValue (InetSocketAddress (interfaces.GetAddress (0), port)));
   app = onoff.Install (nodes.Get (3));
   app.Start (Seconds (1.1));
   app.Stop (Seconds (10.0));
@@ -614,8 +625,10 @@ CsmaOneSubnetTestCase::DoRun (void)
   app.Start (Seconds (0.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/0/ApplicationList/1/$ns3::PacketSink/Rx", MakeCallback (&CsmaOneSubnetTestCase::SinkRxNode0, this));
-  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx", MakeCallback (&CsmaOneSubnetTestCase::SinkRxNode1, this));
+  Config::ConnectWithoutContext ("/NodeList/0/ApplicationList/1/$ns3::PacketSink/Rx",
+                                 MakeCallback (&CsmaOneSubnetTestCase::SinkRxNode0, this));
+  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
+                                 MakeCallback (&CsmaOneSubnetTestCase::SinkRxNode1, this));
 
   //
   // Now, do the actual simulation.
@@ -647,7 +660,7 @@ private:
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (std::string path, Ptr<const Packet> p, const Address &ad);
+  void SinkRx (std::string path, Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a packet is dropped.
@@ -661,7 +674,9 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 CsmaPacketSocketTestCase::CsmaPacketSocketTestCase ()
-  : TestCase ("Packet socket example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0), m_drops (0)
+    : TestCase ("Packet socket example for Carrier Sense Multiple Access (CSMA) networks")
+    , m_count (0)
+    , m_drops (0)
 {
 }
 
@@ -704,8 +719,7 @@ CsmaPacketSocketTestCase::DoRun (void)
 
   // create the shared medium used by all csma devices.
   Ptr<CsmaChannel> channel = CreateObjectWithAttributes<CsmaChannel> (
-      "DataRate", DataRateValue (DataRate (5000000)),
-      "Delay", TimeValue (MilliSeconds (2)));
+      "DataRate", DataRateValue (DataRate (5000000)), "Delay", TimeValue (MilliSeconds (2)));
 
   // use a helper function to connect our nodes to the shared channel.
   CsmaHelper csma;
@@ -734,8 +748,7 @@ CsmaPacketSocketTestCase::DoRun (void)
   apps.Start (Seconds (1.0));
   apps.Stop (Seconds (10.0));
 
-  PacketSinkHelper sink = PacketSinkHelper ("ns3::PacketSocketFactory",
-                                            socket);
+  PacketSinkHelper sink = PacketSinkHelper ("ns3::PacketSocketFactory", socket);
   apps = sink.Install (nodes.Get (0));
   apps.Start (Seconds (0.0));
   apps.Stop (Seconds (20.0));
@@ -769,7 +782,7 @@ private:
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address &ad);
+  void SinkRx (Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a PING ois received.
@@ -784,14 +797,17 @@ private:
    */
   void DropEvent (Ptr<const Packet> p);
 
-  uint32_t m_countSinkRx;   //!< Counter of received packets.
-  uint32_t m_countPingRtt;  //!< Counter of PING received.
-  uint32_t m_drops;         //!< Counter of dropped packets.
+  uint32_t m_countSinkRx; //!< Counter of received packets.
+  uint32_t m_countPingRtt; //!< Counter of PING received.
+  uint32_t m_drops; //!< Counter of dropped packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
 CsmaPingTestCase::CsmaPingTestCase ()
-  : TestCase ("Ping example for Carrier Sense Multiple Access (CSMA) networks"), m_countSinkRx (0), m_countPingRtt (0), m_drops (0)
+    : TestCase ("Ping example for Carrier Sense Multiple Access (CSMA) networks")
+    , m_countSinkRx (0)
+    , m_countPingRtt (0)
+    , m_drops (0)
 {
 }
 
@@ -800,7 +816,7 @@ CsmaPingTestCase::~CsmaPingTestCase ()
 }
 
 void
-CsmaPingTestCase::SinkRx (Ptr<const Packet> p, const Address &ad)
+CsmaPingTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
 {
   m_countSinkRx++;
 }
@@ -913,7 +929,7 @@ private:
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address &ad);
+  void SinkRx (Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a packet is dropped.
@@ -927,7 +943,10 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 CsmaRawIpSocketTestCase::CsmaRawIpSocketTestCase ()
-  : TestCase ("Raw internet protocol socket example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0), m_drops (0)
+    : TestCase (
+        "Raw internet protocol socket example for Carrier Sense Multiple Access (CSMA) networks")
+    , m_count (0)
+    , m_drops (0)
 {
 }
 
@@ -936,7 +955,7 @@ CsmaRawIpSocketTestCase::~CsmaRawIpSocketTestCase ()
 }
 
 void
-CsmaRawIpSocketTestCase::SinkRx (Ptr<const Packet> p, const Address &ad)
+CsmaRawIpSocketTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
 {
   m_count++;
 }
@@ -1028,7 +1047,7 @@ private:
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address &ad);
+  void SinkRx (Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a packet is dropped.
@@ -1042,7 +1061,9 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 CsmaStarTestCase::CsmaStarTestCase ()
-  : TestCase ("Star example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0), m_drops (0)
+    : TestCase ("Star example for Carrier Sense Multiple Access (CSMA) networks")
+    , m_count (0)
+    , m_drops (0)
 {
 }
 
@@ -1129,7 +1150,7 @@ CsmaStarTestCase::DoRun (void)
   // etc.
   //
   Ipv4AddressHelper address;
-  for(uint32_t i = 0; i < star.SpokeCount (); ++i)
+  for (uint32_t i = 0; i < star.SpokeCount (); ++i)
     {
       std::ostringstream subnet;
       subnet << "10.1." << i << ".0";
@@ -1205,7 +1226,8 @@ CsmaStarTestCase::DoRun (void)
 
   // The hub node should have received 10 packets from the nFill + 1
   // nodes on each spoke.
-  NS_TEST_ASSERT_MSG_EQ (m_count, 10 * ( nSpokes * (nFill + 1)), "Hub node did not receive the proper number of packets");
+  NS_TEST_ASSERT_MSG_EQ (m_count, 10 * (nSpokes * (nFill + 1)),
+                         "Hub node did not receive the proper number of packets");
 }
 
 /**
@@ -1220,7 +1242,7 @@ public:
 };
 
 CsmaSystemTestSuite::CsmaSystemTestSuite ()
-  : TestSuite ("csma-system", UNIT)
+    : TestSuite ("csma-system", UNIT)
 {
   AddTestCase (new CsmaBridgeTestCase, TestCase::QUICK);
   AddTestCase (new CsmaBroadcastTestCase, TestCase::QUICK);

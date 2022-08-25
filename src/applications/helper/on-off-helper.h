@@ -20,18 +20,19 @@
 #ifndef ON_OFF_HELPER_H
 #define ON_OFF_HELPER_H
 
-#include <stdint.h>
-#include <string>
-#include "ns3/object-factory.h"
 #include "ns3/address.h"
+#include "ns3/application-container.h"
 #include "ns3/attribute.h"
 #include "ns3/net-device.h"
 #include "ns3/node-container.h"
-#include "ns3/application-container.h"
+#include "ns3/object-factory.h"
 #include "ns3/onoff-application.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <string>
 
+namespace ns3
+{
 class DataRate;
 
 /**
@@ -60,7 +61,7 @@ public:
    * \param name the name of the application attribute to set
    * \param value the value of the application attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue &value);
+  void SetAttribute (std::string name, const AttributeValue& value);
 
   /**
    * Helper function to set a constant rate source.  Equivalent to
@@ -100,17 +101,17 @@ public:
    */
   ApplicationContainer Install (std::string nodeName) const;
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.  The Install() method should have previously been
-  * called by the user.
-  *
-  * \param stream first stream index to use
-  * \param c NodeContainer of the set of nodes for which the OnOffApplication
-  *          should be modified to use a fixed stream
-  * \return the number of stream indices assigned by this helper
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.  The Install() method should have previously been
+   * called by the user.
+   *
+   * \param stream first stream index to use
+   * \param c NodeContainer of the set of nodes for which the OnOffApplication
+   *          should be modified to use a fixed stream
+   * \return the number of stream indices assigned by this helper
+   */
   int64_t AssignStreams (NodeContainer c, int64_t stream);
 
 private:
@@ -129,4 +130,3 @@ private:
 } // namespace ns3
 
 #endif /* ON_OFF_HELPER_H */
-

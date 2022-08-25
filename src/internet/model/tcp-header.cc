@@ -18,32 +18,34 @@
  * Author: Raj Bhattacharjea <raj.b@gatech.edu>
  */
 
-#include <stdint.h>
-#include <iostream>
 #include "tcp-header.h"
-#include "tcp-option.h"
-#include "ns3/buffer.h"
+
 #include "ns3/address-utils.h"
+#include "ns3/buffer.h"
 #include "ns3/log.h"
+#include "tcp-option.h"
 
-namespace ns3 {
+#include <iostream>
+#include <stdint.h>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpHeader");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpHeader);
 
 TcpHeader::TcpHeader ()
-  : m_sourcePort (0),
-    m_destinationPort (0),
-    m_sequenceNumber (0),
-    m_ackNumber (0),
-    m_length (5),
-    m_flags (0),
-    m_windowSize (0xffff),
-    m_urgentPointer (0),
-    m_calcChecksum (false),
-    m_goodChecksum (true),
-    m_optionsLen (0)
+    : m_sourcePort (0)
+    , m_destinationPort (0)
+    , m_sequenceNumber (0)
+    , m_ackNumber (0)
+    , m_length (5)
+    , m_flags (0)
+    , m_windowSize (0xffff)
+    , m_urgentPointer (0)
+    , m_calcChecksum (false)
+    , m_goodChecksum (true)
+    , m_optionsLen (0)
 {
 }
 
@@ -54,16 +56,7 @@ TcpHeader::~TcpHeader ()
 std::string
 TcpHeader::FlagsToString (uint8_t flags, const std::string& delimiter)
 {
-  static const char* flagNames[8] = {
-    "FIN",
-    "SYN",
-    "RST",
-    "PSH",
-    "ACK",
-    "URG",
-    "ECE",
-    "CWR"
-  };
+  static const char* flagNames[8] = { "FIN", "SYN", "RST", "PSH", "ACK", "URG", "ECE", "CWR" };
   std::string flagsDescription = "";
   for (uint8_t i = 0; i < 8; ++i)
     {
@@ -188,8 +181,7 @@ TcpHeader::GetUrgentPointer () const
 }
 
 void
-TcpHeader::InitializeChecksum (const Ipv4Address &source,
-                               const Ipv4Address &destination,
+TcpHeader::InitializeChecksum (const Ipv4Address& source, const Ipv4Address& destination,
                                uint8_t protocol)
 {
   m_source = source;
@@ -198,8 +190,7 @@ TcpHeader::InitializeChecksum (const Ipv4Address &source,
 }
 
 void
-TcpHeader::InitializeChecksum (const Ipv6Address &source,
-                               const Ipv6Address &destination,
+TcpHeader::InitializeChecksum (const Ipv6Address& source, const Ipv6Address& destination,
                                uint8_t protocol)
 {
   m_source = source;
@@ -208,9 +199,7 @@ TcpHeader::InitializeChecksum (const Ipv6Address &source,
 }
 
 void
-TcpHeader::InitializeChecksum (const Address &source,
-                               const Address &destination,
-                               uint8_t protocol)
+TcpHeader::InitializeChecksum (const Address& source, const Address& destination, uint8_t protocol)
 {
   m_source = source;
   m_destination = destination;
@@ -270,10 +259,9 @@ TypeId
 TcpHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpHeader> ();
   return tid;
 }
 
@@ -284,7 +272,7 @@ TcpHeader::GetInstanceTypeId (void) const
 }
 
 void
-TcpHeader::Print (std::ostream &os)  const
+TcpHeader::Print (std::ostream& os) const
 {
   os << m_sourcePort << " > " << m_destinationPort;
 
@@ -306,20 +294,20 @@ TcpHeader::Print (std::ostream &os)  const
 }
 
 uint32_t
-TcpHeader::GetSerializedSize (void)  const
+TcpHeader::GetSerializedSize (void) const
 {
   return CalculateHeaderLength () * 4;
 }
 
 void
-TcpHeader::Serialize (Buffer::Iterator start)  const
+TcpHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
   i.WriteHtonU16 (m_sourcePort);
   i.WriteHtonU16 (m_destinationPort);
   i.WriteHtonU32 (m_sequenceNumber.GetValue ());
   i.WriteHtonU32 (m_ackNumber.GetValue ());
-  i.WriteHtonU16 (GetLength () << 12 | m_flags); //reserved bits are all zero
+  i.WriteHtonU16 (GetLength () << 12 | m_flags); // reserved bits are all zero
   i.WriteHtonU16 (m_windowSize);
   i.WriteHtonU16 (0);
   i.WriteHtonU16 (m_urgentPointer);
@@ -466,7 +454,8 @@ TcpHeader::AppendOption (Ptr<const TcpOption> option)
     {
       if (!TcpOption::IsKindKnown (option->GetKind ()))
         {
-          NS_LOG_WARN ("The option kind " << static_cast<int> (option->GetKind ()) << " is unknown");
+          NS_LOG_WARN ("The option kind " << static_cast<int> (option->GetKind ())
+                                          << " is unknown");
           return false;
         }
 
@@ -492,7 +481,7 @@ TcpHeader::GetOptionList () const
 }
 
 Ptr<const TcpOption>
-TcpHeader::GetOption(uint8_t kind) const
+TcpHeader::GetOption (uint8_t kind) const
 {
   TcpOptionList::const_iterator i;
 
@@ -524,21 +513,16 @@ TcpHeader::HasOption (uint8_t kind) const
 }
 
 bool
-operator== (const TcpHeader &lhs, const TcpHeader &rhs)
+operator== (const TcpHeader& lhs, const TcpHeader& rhs)
 {
-  return (
-    lhs.m_sourcePort      == rhs.m_sourcePort
-    && lhs.m_destinationPort == rhs.m_destinationPort
-    && lhs.m_sequenceNumber  == rhs.m_sequenceNumber
-    && lhs.m_ackNumber       == rhs.m_ackNumber
-    && lhs.m_flags           == rhs.m_flags
-    && lhs.m_windowSize      == rhs.m_windowSize
-    && lhs.m_urgentPointer   == rhs.m_urgentPointer
-    );
+  return (lhs.m_sourcePort == rhs.m_sourcePort && lhs.m_destinationPort == rhs.m_destinationPort
+          && lhs.m_sequenceNumber == rhs.m_sequenceNumber && lhs.m_ackNumber == rhs.m_ackNumber
+          && lhs.m_flags == rhs.m_flags && lhs.m_windowSize == rhs.m_windowSize
+          && lhs.m_urgentPointer == rhs.m_urgentPointer);
 }
 
 std::ostream&
-operator<< (std::ostream& os, TcpHeader const & tc)
+operator<< (std::ostream& os, TcpHeader const& tc)
 {
   tc.Print (os);
   return os;

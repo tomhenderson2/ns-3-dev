@@ -22,16 +22,16 @@
 #ifndef LTE_NET_DEVICE_H
 #define LTE_NET_DEVICE_H
 
-#include <ns3/net-device.h>
 #include <ns3/event-id.h>
-#include <ns3/mac64-address.h>
-#include <ns3/traced-callback.h>
-#include <ns3/nstime.h>
-#include <ns3/lte-phy.h>
 #include <ns3/lte-control-messages.h>
+#include <ns3/lte-phy.h>
+#include <ns3/mac64-address.h>
+#include <ns3/net-device.h>
+#include <ns3/nstime.h>
+#include <ns3/traced-callback.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 class Packet;
 
@@ -58,8 +58,8 @@ public:
   virtual ~LteNetDevice (void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  LteNetDevice (const LteNetDevice &) = delete;
-  LteNetDevice &operator= (const LteNetDevice &) = delete;
+  LteNetDevice (const LteNetDevice&) = delete;
+  LteNetDevice& operator= (const LteNetDevice&) = delete;
 
   virtual void DoDispose (void);
 
@@ -85,7 +85,8 @@ public:
   virtual Address GetMulticast (Ipv4Address addr) const;
   virtual Address GetMulticast (Ipv6Address addr) const;
   virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   virtual bool SupportsSendFrom (void) const;
 
   /**
@@ -96,7 +97,6 @@ public:
   void Receive (Ptr<Packet> p);
 
 protected:
-
   NetDevice::ReceiveCallback m_rxCallback; ///< receive callback
 
 private:
@@ -110,7 +110,6 @@ private:
 
   Mac64Address m_address; ///< MAC address - only relevant for UEs.
 };
-
 
 } // namespace ns3
 

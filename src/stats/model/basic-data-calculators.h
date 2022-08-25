@@ -25,8 +25,8 @@
 #include "data-output-interface.h"
 #include "ns3/type-name.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup stats
  * \class MinMaxAvgTotalCalculator
@@ -35,12 +35,12 @@ namespace ns3 {
  */
 //------------------------------------------------------------
 //--------------------------------------------
-template <typename T  = uint32_t>
-class MinMaxAvgTotalCalculator : public DataCalculator,
-                                 public StatisticalSummary {
+template <typename T = uint32_t>
+class MinMaxAvgTotalCalculator : public DataCalculator, public StatisticalSummary
+{
 public:
-  MinMaxAvgTotalCalculator();
-  virtual ~MinMaxAvgTotalCalculator();
+  MinMaxAvgTotalCalculator ();
+  virtual ~MinMaxAvgTotalCalculator ();
 
   /**
    * Register this type.
@@ -62,48 +62,80 @@ public:
    * Outputs the data based on the provided callback
    * \param callback
    */
-  virtual void Output (DataOutputCallback &callback) const;
+  virtual void Output (DataOutputCallback& callback) const;
 
   /**
    * Returns the count
    * \return Count
    */
-  long getCount () const { return m_count; }
+  long
+  getCount () const
+  {
+    return m_count;
+  }
   /**
    * Returns the sum
    * \return Total
    */
-  double getSum () const { return m_total; }
+  double
+  getSum () const
+  {
+    return m_total;
+  }
   /**
    * Returns the minimum value
    * \return Min
    */
-  double getMin () const { return m_min; }
+  double
+  getMin () const
+  {
+    return m_min;
+  }
   /**
    * Returns the maximum value
    * \return Max
    */
-  double getMax () const { return m_max; }
+  double
+  getMax () const
+  {
+    return m_max;
+  }
   /**
    * Returns the mean value
    * \return Mean
    */
-  double getMean () const { return m_meanCurr; }
+  double
+  getMean () const
+  {
+    return m_meanCurr;
+  }
   /**
    * Returns the standard deviation
    * \return Standard deviation
    */
-  double getStddev () const { return std::sqrt (m_varianceCurr); }
+  double
+  getStddev () const
+  {
+    return std::sqrt (m_varianceCurr);
+  }
   /**
    * Returns the current variance
    * \return Variance
    */
-  double getVariance () const { return m_varianceCurr; }
+  double
+  getVariance () const
+  {
+    return m_varianceCurr;
+  }
   /**
    * Returns the sum of squares
    * \return Sum of squares
    */
-  double getSqrSum () const { return m_squareTotal; }
+  double
+  getSqrSum () const
+  {
+    return m_squareTotal;
+  }
 
 protected:
   /**
@@ -111,42 +143,42 @@ protected:
    */
   virtual void DoDispose (void);
 
-  uint32_t m_count;      //!< Count value of MinMaxAvgTotalCalculator
+  uint32_t m_count; //!< Count value of MinMaxAvgTotalCalculator
 
-  T m_total;             //!< Total value of MinMaxAvgTotalCalculator
-  T m_squareTotal;       //!< Sum of squares value of MinMaxAvgTotalCalculator
-  T m_min;               //!< Minimum value of MinMaxAvgTotalCalculator
-  T m_max;               //!< Maximum value of MinMaxAvgTotalCalculator
+  T m_total; //!< Total value of MinMaxAvgTotalCalculator
+  T m_squareTotal; //!< Sum of squares value of MinMaxAvgTotalCalculator
+  T m_min; //!< Minimum value of MinMaxAvgTotalCalculator
+  T m_max; //!< Maximum value of MinMaxAvgTotalCalculator
 
-  double m_meanCurr;     //!< Current mean of MinMaxAvgTotalCalculator
-  double m_sCurr;        //!< Current s of MinMaxAvgTotalCalculator
+  double m_meanCurr; //!< Current mean of MinMaxAvgTotalCalculator
+  double m_sCurr; //!< Current s of MinMaxAvgTotalCalculator
   double m_varianceCurr; //!< Current variance of MinMaxAvgTotalCalculator
 
-  double m_meanPrev;     //!< Previous mean of MinMaxAvgTotalCalculator
-  double m_sPrev;        //!< Previous s of MinMaxAvgTotalCalculator
+  double m_meanPrev; //!< Previous mean of MinMaxAvgTotalCalculator
+  double m_sPrev; //!< Previous s of MinMaxAvgTotalCalculator
 
   // end MinMaxAvgTotalCalculator
 };
 
 //----------------------------------------------
 template <typename T>
-MinMaxAvgTotalCalculator<T>::MinMaxAvgTotalCalculator()
+MinMaxAvgTotalCalculator<T>::MinMaxAvgTotalCalculator ()
 {
   m_count = 0;
 
-  m_total       = 0;
+  m_total = 0;
   m_squareTotal = 0;
 
-  m_meanCurr     = NaN;
-  m_sCurr        = NaN;
+  m_meanCurr = NaN;
+  m_sCurr = NaN;
   m_varianceCurr = NaN;
 
-  m_meanPrev     = NaN;
-  m_sPrev        = NaN;
+  m_meanPrev = NaN;
+  m_sPrev = NaN;
 }
 
 template <typename T>
-MinMaxAvgTotalCalculator<T>::~MinMaxAvgTotalCalculator()
+MinMaxAvgTotalCalculator<T>::~MinMaxAvgTotalCalculator ()
 {
 }
 
@@ -163,13 +195,10 @@ template <typename T>
 TypeId
 MinMaxAvgTotalCalculator<T>::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::MinMaxAvgTotalCalculator<"
-                              + TypeNameGet<T> ()
-                              + ">")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<MinMaxAvgTotalCalculator<T> > ()
-    ;
+  static TypeId tid = TypeId ("ns3::MinMaxAvgTotalCalculator<" + TypeNameGet<T> () + ">")
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<MinMaxAvgTotalCalculator<T>> ();
   return tid;
 }
 
@@ -177,11 +206,12 @@ template <typename T>
 void
 MinMaxAvgTotalCalculator<T>::Update (const T i)
 {
-  if (m_enabled) {
+  if (m_enabled)
+    {
       m_count++;
 
-      m_total       += i;
-      m_squareTotal += i*i;
+      m_total += i;
+      m_squareTotal += i * i;
 
       if (m_count == 1)
         {
@@ -214,19 +244,19 @@ MinMaxAvgTotalCalculator<T>::Update (const T i)
       if (m_count == 1)
         {
           // Set the very first values.
-          m_meanCurr     = i;
-          m_sCurr        = 0;
+          m_meanCurr = i;
+          m_sCurr = 0;
           m_varianceCurr = m_sCurr;
         }
       else
         {
           // Save the previous values.
-          m_meanPrev     = m_meanCurr;
-          m_sPrev        = m_sCurr;
+          m_meanPrev = m_meanCurr;
+          m_sPrev = m_sCurr;
 
           // Update the current values.
-          m_meanCurr     = m_meanPrev + (i - m_meanPrev) / m_count;
-          m_sCurr        = m_sPrev    + (i - m_meanPrev) * (i - m_meanCurr);
+          m_meanCurr = m_meanPrev + (i - m_meanPrev) / m_count;
+          m_sCurr = m_sPrev + (i - m_meanPrev) * (i - m_meanCurr);
           m_varianceCurr = m_sCurr / (m_count - 1);
         }
     }
@@ -239,25 +269,24 @@ MinMaxAvgTotalCalculator<T>::Reset ()
 {
   m_count = 0;
 
-  m_total       = 0;
+  m_total = 0;
   m_squareTotal = 0;
 
-  m_meanCurr     = NaN;
-  m_sCurr        = NaN;
+  m_meanCurr = NaN;
+  m_sCurr = NaN;
   m_varianceCurr = NaN;
 
-  m_meanPrev     = NaN;
-  m_sPrev        = NaN;
+  m_meanPrev = NaN;
+  m_sPrev = NaN;
   // end MinMaxAvgTotalCalculator::Reset
 }
 
 template <typename T>
 void
-MinMaxAvgTotalCalculator<T>::Output (DataOutputCallback &callback) const
+MinMaxAvgTotalCalculator<T>::Output (DataOutputCallback& callback) const
 {
   callback.OutputStatistic (m_context, m_key, this);
 }
-
 
 /**
  * \ingroup stats
@@ -267,11 +296,12 @@ MinMaxAvgTotalCalculator<T>::Output (DataOutputCallback &callback) const
  */
 //------------------------------------------------------------
 //--------------------------------------------
-template <typename T  = uint32_t>
-class CounterCalculator : public DataCalculator {
+template <typename T = uint32_t>
+class CounterCalculator : public DataCalculator
+{
 public:
-  CounterCalculator();
-  virtual ~CounterCalculator();
+  CounterCalculator ();
+  virtual ~CounterCalculator ();
 
   /**
    * Register this type.
@@ -299,7 +329,7 @@ public:
    * Outputs the data based on the provided callback
    * \param callback
    */
-  virtual void Output (DataOutputCallback &callback) const;
+  virtual void Output (DataOutputCallback& callback) const;
 
 protected:
   /**
@@ -312,16 +342,15 @@ protected:
   // end CounterCalculator
 };
 
-
 //--------------------------------------------
 template <typename T>
-CounterCalculator<T>::CounterCalculator() :
-  m_count (0)
+CounterCalculator<T>::CounterCalculator ()
+    : m_count (0)
 {
 }
 
 template <typename T>
-CounterCalculator<T>::~CounterCalculator()
+CounterCalculator<T>::~CounterCalculator ()
 {
 }
 /* static */
@@ -329,13 +358,10 @@ template <typename T>
 TypeId
 CounterCalculator<T>::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::CounterCalculator<"
-                              + TypeNameGet<T> ()
-                              + ">")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<CounterCalculator<T> > ()
-    ;
+  static TypeId tid = TypeId ("ns3::CounterCalculator<" + TypeNameGet<T> () + ">")
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<CounterCalculator<T>> ();
   return tid;
 }
 
@@ -351,7 +377,8 @@ template <typename T>
 void
 CounterCalculator<T>::Update ()
 {
-  if (m_enabled) {
+  if (m_enabled)
+    {
       m_count++;
     }
   // end CounterCalculator::Update
@@ -361,7 +388,8 @@ template <typename T>
 void
 CounterCalculator<T>::Update (const T i)
 {
-  if (m_enabled) {
+  if (m_enabled)
+    {
       m_count += i;
     }
   // end CounterCalculator::Update
@@ -377,14 +405,13 @@ CounterCalculator<T>::GetCount () const
 
 template <typename T>
 void
-CounterCalculator<T>::Output (DataOutputCallback &callback) const
+CounterCalculator<T>::Output (DataOutputCallback& callback) const
 {
   callback.OutputSingleton (m_context, m_key, m_count);
   // end CounterCalculator::Output
 }
 
 // end namespace ns3
-};
-
+}; // namespace ns3
 
 #endif /* BASIC_DATA_CALCULATORS_H */

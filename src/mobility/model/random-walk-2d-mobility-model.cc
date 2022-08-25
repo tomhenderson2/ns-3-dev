@@ -18,16 +18,18 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "random-walk-2d-mobility-model.h"
-#include "ns3/enum.h"
+
 #include "ns3/double.h"
-#include "ns3/string.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
 #include "ns3/pointer.h"
 #include "ns3/simulator.h"
-#include "ns3/log.h"
+#include "ns3/string.h"
+
 #include <cmath>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("RandomWalk2d");
 
 NS_OBJECT_ENSURE_REGISTERED (RandomWalk2dMobilityModel);
@@ -35,42 +37,38 @@ NS_OBJECT_ENSURE_REGISTERED (RandomWalk2dMobilityModel);
 TypeId
 RandomWalk2dMobilityModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RandomWalk2dMobilityModel")
-    .SetParent<MobilityModel> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<RandomWalk2dMobilityModel> ()
-    .AddAttribute ("Bounds",
-                   "Bounds of the area to cruise.",
-                   RectangleValue (Rectangle (0.0, 100.0, 0.0, 100.0)),
-                   MakeRectangleAccessor (&RandomWalk2dMobilityModel::m_bounds),
-                   MakeRectangleChecker ())
-    .AddAttribute ("Time",
-                   "Change current direction and speed after moving for this delay.",
-                   TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&RandomWalk2dMobilityModel::m_modeTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("Distance",
-                   "Change current direction and speed after moving for this distance.",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&RandomWalk2dMobilityModel::m_modeDistance),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Mode",
-                   "The mode indicates the condition used to "
-                   "change the current speed and direction",
-                   EnumValue (RandomWalk2dMobilityModel::MODE_DISTANCE),
-                   MakeEnumAccessor (&RandomWalk2dMobilityModel::m_mode),
-                   MakeEnumChecker (RandomWalk2dMobilityModel::MODE_DISTANCE, "Distance",
-                                    RandomWalk2dMobilityModel::MODE_TIME, "Time"))
-    .AddAttribute ("Direction",
-                   "A random variable used to pick the direction (radians).",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=6.283184]"),
-                   MakePointerAccessor (&RandomWalk2dMobilityModel::m_direction),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("Speed",
-                   "A random variable used to pick the speed (m/s).",
-                   StringValue ("ns3::UniformRandomVariable[Min=2.0|Max=4.0]"),
-                   MakePointerAccessor (&RandomWalk2dMobilityModel::m_speed),
-                   MakePointerChecker<RandomVariableStream> ());
+  static TypeId tid
+      = TypeId ("ns3::RandomWalk2dMobilityModel")
+            .SetParent<MobilityModel> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<RandomWalk2dMobilityModel> ()
+            .AddAttribute ("Bounds", "Bounds of the area to cruise.",
+                           RectangleValue (Rectangle (0.0, 100.0, 0.0, 100.0)),
+                           MakeRectangleAccessor (&RandomWalk2dMobilityModel::m_bounds),
+                           MakeRectangleChecker ())
+            .AddAttribute (
+                "Time", "Change current direction and speed after moving for this delay.",
+                TimeValue (Seconds (1.0)),
+                MakeTimeAccessor (&RandomWalk2dMobilityModel::m_modeTime), MakeTimeChecker ())
+            .AddAttribute (
+                "Distance", "Change current direction and speed after moving for this distance.",
+                DoubleValue (1.0), MakeDoubleAccessor (&RandomWalk2dMobilityModel::m_modeDistance),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("Mode",
+                           "The mode indicates the condition used to "
+                           "change the current speed and direction",
+                           EnumValue (RandomWalk2dMobilityModel::MODE_DISTANCE),
+                           MakeEnumAccessor (&RandomWalk2dMobilityModel::m_mode),
+                           MakeEnumChecker (RandomWalk2dMobilityModel::MODE_DISTANCE, "Distance",
+                                            RandomWalk2dMobilityModel::MODE_TIME, "Time"))
+            .AddAttribute ("Direction", "A random variable used to pick the direction (radians).",
+                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=6.283184]"),
+                           MakePointerAccessor (&RandomWalk2dMobilityModel::m_direction),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("Speed", "A random variable used to pick the speed (m/s).",
+                           StringValue ("ns3::UniformRandomVariable[Min=2.0|Max=4.0]"),
+                           MakePointerAccessor (&RandomWalk2dMobilityModel::m_speed),
+                           MakePointerChecker<RandomVariableStream> ());
   return tid;
 }
 
@@ -87,9 +85,7 @@ RandomWalk2dMobilityModel::DoInitializePrivate (void)
   m_helper.Update ();
   double speed = m_speed->GetValue ();
   double direction = m_direction->GetValue ();
-  Vector vector (std::cos (direction) * speed,
-                 std::sin (direction) * speed,
-                 0.0);
+  Vector vector (std::cos (direction) * speed, std::sin (direction) * speed, 0.0);
   m_helper.SetVelocity (vector);
   m_helper.Unpause ();
 
@@ -116,7 +112,8 @@ RandomWalk2dMobilityModel::DoWalk (Time delayLeft)
   m_event.Cancel ();
   if (m_bounds.IsInside (nextPosition))
     {
-      m_event = Simulator::Schedule (delayLeft, &RandomWalk2dMobilityModel::DoInitializePrivate, this);
+      m_event
+          = Simulator::Schedule (delayLeft, &RandomWalk2dMobilityModel::DoInitializePrivate, this);
     }
   else
     {
@@ -163,7 +160,7 @@ RandomWalk2dMobilityModel::DoGetPosition (void) const
   return m_helper.GetCurrentPosition ();
 }
 void
-RandomWalk2dMobilityModel::DoSetPosition (const Vector &position)
+RandomWalk2dMobilityModel::DoSetPosition (const Vector& position)
 {
   NS_ASSERT (m_bounds.IsInside (position));
   m_helper.SetPosition (position);
@@ -182,6 +179,5 @@ RandomWalk2dMobilityModel::DoAssignStreams (int64_t stream)
   m_direction->SetStream (stream + 1);
   return 2;
 }
-
 
 } // namespace ns3

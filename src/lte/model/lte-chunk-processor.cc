@@ -20,13 +20,13 @@
  *        (move from CQI to Ctrl and Data SINR Chunk processors
  */
 
+#include "lte-chunk-processor.h"
 
 #include <ns3/log.h>
 #include <ns3/spectrum-value.h>
-#include "lte-chunk-processor.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LteChunkProcessor");
 
 LteChunkProcessor::LteChunkProcessor ()
@@ -54,7 +54,6 @@ LteChunkProcessor::Start ()
   m_totDuration = MicroSeconds (0);
 }
 
-
 void
 LteChunkProcessor::EvaluateChunk (const SpectrumValue& sinr, Time duration)
 {
@@ -74,9 +73,10 @@ LteChunkProcessor::End ()
   if (m_totDuration.GetSeconds () > 0)
     {
       std::vector<LteChunkProcessorCallback>::iterator it;
-      for (it = m_lteChunkProcessorCallbacks.begin (); it != m_lteChunkProcessorCallbacks.end (); it++)
+      for (it = m_lteChunkProcessorCallbacks.begin (); it != m_lteChunkProcessorCallbacks.end ();
+           it++)
         {
-          (*it)((*m_sumValues) / m_totDuration.GetSeconds ());
+          (*it) ((*m_sumValues) / m_totDuration.GetSeconds ());
         }
     }
   else
@@ -84,8 +84,6 @@ LteChunkProcessor::End ()
       NS_LOG_WARN ("m_numSinr == 0");
     }
 }
-
-
 
 void
 LteSpectrumValueCatcher::ReportValue (const SpectrumValue& value)
@@ -98,6 +96,5 @@ LteSpectrumValueCatcher::GetValue ()
 {
   return m_value;
 }
-
 
 } // namespace ns3

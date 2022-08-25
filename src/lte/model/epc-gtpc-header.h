@@ -21,12 +21,12 @@
 #ifndef EPC_GTPC_HEADER_H
 #define EPC_GTPC_HEADER_H
 
-#include "ns3/header.h"
 #include "ns3/epc-tft.h"
 #include "ns3/eps-bearer.h"
+#include "ns3/header.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lte
  *
@@ -49,7 +49,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get the message size.
@@ -115,12 +115,12 @@ public:
   /// Interface Type enumeration
   enum InterfaceType_t
   {
-    S1U_ENB_GTPU  = 0,
-    S5_SGW_GTPU   = 4,
-    S5_PGW_GTPU   = 5,
-    S5_SGW_GTPC   = 6,
-    S5_PGW_GTPC   = 7,
-    S11_MME_GTPC  = 10,
+    S1U_ENB_GTPU = 0,
+    S5_SGW_GTPU = 4,
+    S5_PGW_GTPU = 5,
+    S5_SGW_GTPC = 6,
+    S5_PGW_GTPC = 7,
+    S11_MME_GTPC = 10,
   };
 
   /// FTEID structure
@@ -134,18 +134,17 @@ public:
   /// Message Type enumeration
   enum MessageType_t
   {
-    Reserved                  = 0,
-    CreateSessionRequest      = 32,
-    CreateSessionResponse     = 33,
-    ModifyBearerRequest       = 34,
-    ModifyBearerResponse      = 35,
-    DeleteSessionRequest      = 36,
-    DeleteSessionResponse     = 37,
-    DeleteBearerCommand       = 66,
-    DeleteBearerRequest       = 99,
-    DeleteBearerResponse      = 100,
+    Reserved = 0,
+    CreateSessionRequest = 32,
+    CreateSessionResponse = 33,
+    ModifyBearerRequest = 34,
+    ModifyBearerResponse = 35,
+    DeleteSessionRequest = 36,
+    DeleteSessionResponse = 37,
+    DeleteBearerCommand = 66,
+    DeleteBearerRequest = 99,
+    DeleteBearerResponse = 100,
   };
-
 
 private:
   /**
@@ -173,20 +172,18 @@ private:
    */
   uint32_t m_sequenceNumber;
 
-
 protected:
   /**
    * Serialize the GTP-C header in the GTP-C messages
    * \param i the buffer iterator
    */
-  void PreSerialize (Buffer::Iterator &i) const;
+  void PreSerialize (Buffer::Iterator& i) const;
   /**
    * Deserialize the GTP-C header in the GTP-C messages
    * \param i the buffer iterator
    * \return number of bytes deserialized
    */
-  uint32_t PreDeserialize (Buffer::Iterator &i);
-
+  uint32_t PreDeserialize (Buffer::Iterator& i);
 };
 
 /**
@@ -201,65 +198,66 @@ public:
    */
   enum Cause_t
   {
-    RESERVED          = 0,
-    REQUEST_ACCEPTED  = 16,
+    RESERVED = 0,
+    REQUEST_ACCEPTED = 16,
   };
 
   const uint32_t serializedSizeImsi = 12; //!< IMSI serialized size
   const uint32_t serializedSizeCause = 6; //!< Cause serialized size
-  const uint32_t serializedSizeEbi = 5;   //!< EBI serialized size
-  const uint32_t serializedSizeBearerQos = 26;  //!< Bearer QoS serialized size
-  const uint32_t serializedSizePacketFilter = 3 + 9 + 9 + 5 + 5 + 3; //!< Packet filter serialized size
+  const uint32_t serializedSizeEbi = 5; //!< EBI serialized size
+  const uint32_t serializedSizeBearerQos = 26; //!< Bearer QoS serialized size
+  const uint32_t serializedSizePacketFilter
+      = 3 + 9 + 9 + 5 + 5 + 3; //!< Packet filter serialized size
   /**
    * \return the BearerTft serialized size
    * \param packetFilters The packet filter
    */
   uint32_t GetSerializedSizeBearerTft (std::list<EpcTft::PacketFilter> packetFilters) const;
   const uint32_t serializedSizeUliEcgi = 12; //!< UliEcgi serialized size
-  const uint32_t serializedSizeFteid = 13;   //!< Fteid serialized size
-  const uint32_t serializedSizeBearerContextHeader = 4;  //!< Fteid serialized size
+  const uint32_t serializedSizeFteid = 13; //!< Fteid serialized size
+  const uint32_t serializedSizeBearerContextHeader = 4; //!< Fteid serialized size
 
   /**
    * Serialize the IMSI
    * \param i Buffer iterator
    * \param imsi The IMSI
    */
-  void SerializeImsi (Buffer::Iterator &i, uint64_t imsi) const;
+  void SerializeImsi (Buffer::Iterator& i, uint64_t imsi) const;
   /**
    * Deserialize the IMSI
    * \param i Buffer iterator
    * \param [out] imsi The IMSI
    * \return the number of deserialized bytes
    */
-  uint32_t DeserializeImsi (Buffer::Iterator &i, uint64_t &imsi);
+  uint32_t DeserializeImsi (Buffer::Iterator& i, uint64_t& imsi);
 
   /**
    * Serialize the Cause
    * \param i Buffer iterator
    * \param cause The Cause
    */
-  void SerializeCause (Buffer::Iterator &i, Cause_t cause) const;
+  void SerializeCause (Buffer::Iterator& i, Cause_t cause) const;
   /**
    * Deserialize the Cause
    * \param i Buffer iterator
    * \param [out] cause The cause
    * \return the number of deserialized bytes
    */
-   uint32_t DeserializeCause (Buffer::Iterator &i, Cause_t &cause);
+  uint32_t DeserializeCause (Buffer::Iterator& i, Cause_t& cause);
 
   /**
    * Serialize the eps Bearer Id
    * \param i Buffer iterator
    * \param  epsBearerId The eps Bearer Id
    */
-  void SerializeEbi (Buffer::Iterator &i, uint8_t epsBearerId) const;
+  void SerializeEbi (Buffer::Iterator& i, uint8_t epsBearerId) const;
   /**
    * Deserialize the eps Bearer Id
    * \param i Buffer iterator
    * \param [out] epsBearerId The eps Bearer Id
    * \return the number of deserialized bytes
    */
-  uint32_t DeserializeEbi (Buffer::Iterator &i, uint8_t &epsBearerId);
+  uint32_t DeserializeEbi (Buffer::Iterator& i, uint8_t& epsBearerId);
 
   /**
    * \param i Buffer iterator
@@ -269,7 +267,7 @@ public:
    * by five bytes. The data is written in network order and the
    * input data is expected to be in host order.
    */
-  void WriteHtonU40 (Buffer::Iterator &i, uint64_t data) const;
+  void WriteHtonU40 (Buffer::Iterator& i, uint64_t data) const;
   /**
    * \param i Buffer iterator
    * \return the five bytes read in the buffer.
@@ -278,77 +276,78 @@ public:
    * read.
    * The data is read in network format and returned in host format.
    */
-  uint64_t ReadNtohU40 (Buffer::Iterator &i);
+  uint64_t ReadNtohU40 (Buffer::Iterator& i);
 
   /**
    * Serialize the eps Bearer QoS
    * \param i Buffer iterator
    * \param bearerQos The Bearer QoS
    */
-  void SerializeBearerQos (Buffer::Iterator &i, EpsBearer bearerQos) const;
+  void SerializeBearerQos (Buffer::Iterator& i, EpsBearer bearerQos) const;
   /**
    * Deserialize the eps Bearer QoS
    * \param i Buffer iterator
    * \param [out] bearerQos The Bearer QoS
    * \return the number of deserialized bytes
    */
-  uint32_t DeserializeBearerQos (Buffer::Iterator &i, EpsBearer &bearerQos);
+  uint32_t DeserializeBearerQos (Buffer::Iterator& i, EpsBearer& bearerQos);
 
   /**
    * Serialize the Bearer TFT
    * \param i Buffer iterator
    * \param packetFilters The Packet filters
    */
-  void SerializeBearerTft (Buffer::Iterator &i, std::list<EpcTft::PacketFilter> packetFilters) const;
+  void SerializeBearerTft (Buffer::Iterator& i,
+                           std::list<EpcTft::PacketFilter> packetFilters) const;
   /**
    * Deserialize the Bearer TFT
    * \param i Buffer iterator
    * \param [out] epcTft The Bearer TFT
    * \return the number of deserialized bytes
    */
-  uint32_t DeserializeBearerTft (Buffer::Iterator &i, Ptr<EpcTft> epcTft);
+  uint32_t DeserializeBearerTft (Buffer::Iterator& i, Ptr<EpcTft> epcTft);
 
   /**
    * Serialize the UliEcgi
    * \param i Buffer iterator
    * \param uliEcgi The UliEcgi
    */
-  void SerializeUliEcgi (Buffer::Iterator &i, uint32_t uliEcgi) const;
+  void SerializeUliEcgi (Buffer::Iterator& i, uint32_t uliEcgi) const;
   /**
    * Deserialize the UliEcgi
    * \param i Buffer iterator
    * \param [out] uliEcgi UliEcgi
    * \return the number of deserialized bytes
    */
-  uint32_t DeserializeUliEcgi (Buffer::Iterator &i, uint32_t &uliEcgi);
+  uint32_t DeserializeUliEcgi (Buffer::Iterator& i, uint32_t& uliEcgi);
 
   /**
    * Serialize the Fteid_t
    * \param i Buffer iterator
    * \param fteid The Fteid_t
    */
-  void SerializeFteid (Buffer::Iterator &i, GtpcHeader::Fteid_t fteid) const;
+  void SerializeFteid (Buffer::Iterator& i, GtpcHeader::Fteid_t fteid) const;
   /**
    * Deserialize the Fteid
    * \param i Buffer iterator
    * \param [out] fteid Fteid
    * \return the number of deserialized bytes
    */
-  uint32_t DeserializeFteid (Buffer::Iterator &i, GtpcHeader::Fteid_t &fteid);
+  uint32_t DeserializeFteid (Buffer::Iterator& i, GtpcHeader::Fteid_t& fteid);
 
   /**
    * Serialize the Bearer Context Header
    * \param i Buffer iterator
    * \param length The length
    */
-  void SerializeBearerContextHeader (Buffer::Iterator &i, uint16_t length) const;
+  void SerializeBearerContextHeader (Buffer::Iterator& i, uint16_t length) const;
   /**
    * Deserialize the Bearer Context Header
    * \param i Buffer iterator
    * \param [out] length length
    * \return the number of deserialized bytes
    */
-  uint32_t DeserializeBearerContextHeader (Buffer::Iterator &i, uint16_t &length);
+  uint32_t DeserializeBearerContextHeader (Buffer::Iterator& i, uint16_t& length);
 };
 
 /**
@@ -369,7 +368,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetMessageSize (void) const;
 
   /**
@@ -454,7 +453,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetMessageSize (void) const;
 
   /**
@@ -509,7 +508,6 @@ private:
   std::list<BearerContextCreated> m_bearerContextsCreated;
 };
 
-
 /**
  * \ingroup lte
  * GTP-C Modify Bearer Request Message
@@ -528,7 +526,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetMessageSize (void) const;
 
   /**
@@ -574,8 +572,8 @@ public:
   void SetBearerContextsToBeModified (std::list<BearerContextToBeModified> bearerContexts);
 
 private:
-  uint64_t m_imsi;     //!< IMSI
-  uint32_t m_uliEcgi;  //!< UliEcgi
+  uint64_t m_imsi; //!< IMSI
+  uint32_t m_uliEcgi; //!< UliEcgi
 
   /// Bearer Context list
   std::list<BearerContextToBeModified> m_bearerContextsToBeModified;
@@ -599,7 +597,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetMessageSize (void) const;
 
   /**
@@ -635,7 +633,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetMessageSize (void) const;
 
   /// Bearer context
@@ -677,7 +675,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetMessageSize (void) const;
 
   /**
@@ -713,7 +711,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetMessageSize (void) const;
 
   /**

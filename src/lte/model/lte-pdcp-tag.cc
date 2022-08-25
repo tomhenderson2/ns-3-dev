@@ -20,22 +20,22 @@
  */
 
 #include "lte-pdcp-tag.h"
+
 #include "ns3/tag.h"
 #include "ns3/uinteger.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (PdcpTag);
 
 PdcpTag::PdcpTag ()
-  : m_senderTimestamp (Seconds (0))
+    : m_senderTimestamp (Seconds (0))
 {
   // Nothing to do here
 }
 
-
 PdcpTag::PdcpTag (Time senderTimestamp)
-  : m_senderTimestamp (senderTimestamp)
+    : m_senderTimestamp (senderTimestamp)
 
 {
   // Nothing to do here
@@ -44,10 +44,8 @@ PdcpTag::PdcpTag (Time senderTimestamp)
 TypeId
 PdcpTag::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PdcpTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Lte")
-    .AddConstructor<PdcpTag> ();
+  static TypeId tid
+      = TypeId ("ns3::PdcpTag").SetParent<Tag> ().SetGroupName ("Lte").AddConstructor<PdcpTag> ();
   return tid;
 }
 
@@ -60,27 +58,26 @@ PdcpTag::GetInstanceTypeId (void) const
 uint32_t
 PdcpTag::GetSerializedSize (void) const
 {
-  return sizeof(Time);
+  return sizeof (Time);
 }
 
 void
 PdcpTag::Serialize (TagBuffer i) const
 {
   int64_t senderTimestamp = m_senderTimestamp.GetNanoSeconds ();
-  i.Write ((const uint8_t *)&senderTimestamp, sizeof(int64_t));
+  i.Write ((const uint8_t*)&senderTimestamp, sizeof (int64_t));
 }
 
 void
 PdcpTag::Deserialize (TagBuffer i)
 {
   int64_t senderTimestamp;
-  i.Read ((uint8_t *)&senderTimestamp, 8);
-  m_senderTimestamp   = NanoSeconds (senderTimestamp);
-
+  i.Read ((uint8_t*)&senderTimestamp, 8);
+  m_senderTimestamp = NanoSeconds (senderTimestamp);
 }
 
 void
-PdcpTag::Print (std::ostream &os) const
+PdcpTag::Print (std::ostream& os) const
 {
   os << m_senderTimestamp;
 }
@@ -97,6 +94,4 @@ PdcpTag::SetSenderTimestamp (Time senderTimestamp)
   this->m_senderTimestamp = senderTimestamp;
 }
 
-
 } // namespace ns3
-

@@ -15,19 +15,20 @@
  */
 
 #include "tutorial-app.h"
+
 #include "ns3/applications-module.h"
 
 using namespace ns3;
 
 TutorialApp::TutorialApp ()
-  : m_socket (0),
-    m_peer (),
-    m_packetSize (0),
-    m_nPackets (0),
-    m_dataRate (0),
-    m_sendEvent (),
-    m_running (false),
-    m_packetsSent (0)
+    : m_socket (0)
+    , m_peer ()
+    , m_packetSize (0)
+    , m_nPackets (0)
+    , m_dataRate (0)
+    , m_sendEvent ()
+    , m_running (false)
+    , m_packetsSent (0)
 {
 }
 
@@ -37,18 +38,19 @@ TutorialApp::~TutorialApp ()
 }
 
 /* static */
-TypeId TutorialApp::GetTypeId (void)
+TypeId
+TutorialApp::GetTypeId (void)
 {
   static TypeId tid = TypeId ("TutorialApp")
-    .SetParent<Application> ()
-    .SetGroupName ("Tutorial")
-    .AddConstructor<TutorialApp> ()
-    ;
+                          .SetParent<Application> ()
+                          .SetGroupName ("Tutorial")
+                          .AddConstructor<TutorialApp> ();
   return tid;
 }
 
 void
-TutorialApp::Setup (Ptr<Socket> socket, Address address, uint32_t packetSize, uint32_t nPackets, DataRate dataRate)
+TutorialApp::Setup (Ptr<Socket> socket, Address address, uint32_t packetSize, uint32_t nPackets,
+                    DataRate dataRate)
 {
   m_socket = socket;
   m_peer = address;

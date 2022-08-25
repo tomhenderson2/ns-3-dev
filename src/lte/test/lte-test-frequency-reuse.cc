@@ -19,37 +19,34 @@
  *
  */
 
-#include <ns3/simulator.h>
-#include <ns3/log.h>
+#include "lte-test-frequency-reuse.h"
+
+#include "lte-ffr-simple.h"
+#include "lte-simple-spectrum-phy.h"
+#include "ns3/applications-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lte-helper.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/point-to-point-epc-helper.h"
+#include "ns3/point-to-point-module.h"
+
+#include <ns3/boolean.h>
 #include <ns3/callback.h>
 #include <ns3/config.h>
-#include <ns3/string.h>
 #include <ns3/double.h>
 #include <ns3/enum.h>
-#include <ns3/boolean.h>
-#include <ns3/pointer.h>
-
-#include "ns3/mobility-helper.h"
-#include "ns3/lte-helper.h"
-#include "ns3/point-to-point-epc-helper.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/applications-module.h"
-
 #include <ns3/ff-mac-scheduler.h>
+#include <ns3/log.h>
+#include <ns3/lte-common.h>
 #include <ns3/lte-enb-net-device.h>
 #include <ns3/lte-enb-phy.h>
 #include <ns3/lte-enb-rrc.h>
 #include <ns3/lte-ue-net-device.h>
 #include <ns3/lte-ue-phy.h>
 #include <ns3/lte-ue-rrc.h>
-
-#include "lte-ffr-simple.h"
-#include "lte-simple-spectrum-phy.h"
-#include <ns3/lte-common.h>
-
-#include "lte-test-frequency-reuse.h"
-
+#include <ns3/pointer.h>
+#include <ns3/simulator.h>
+#include <ns3/string.h>
 
 using namespace ns3;
 
@@ -60,10 +57,10 @@ NS_LOG_COMPONENT_DEFINE ("LteFrequencyReuseTest");
  */
 
 LteFrequencyReuseTestSuite::LteFrequencyReuseTestSuite ()
-  : TestSuite ("lte-frequency-reuse", SYSTEM)
+    : TestSuite ("lte-frequency-reuse", SYSTEM)
 {
-//  LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_DEBUG);
-//  LogComponentEnable ("LteFrequencyReuseTest", logLevel);
+  //  LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_DEBUG);
+  //  LogComponentEnable ("LteFrequencyReuseTest", logLevel);
 
   std::vector<bool> availableDlRb;
   std::vector<bool> availableUlRb;
@@ -78,16 +75,36 @@ LteFrequencyReuseTestSuite::LteFrequencyReuseTestSuite ()
       availableUlRb.push_back (false);
     }
 
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrPf1", 1, "ns3::PfFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrPf2", 5, "ns3::PfFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrPss1", 1, "ns3::PssFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrPss2", 5, "ns3::PssFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrCqa1", 1, "ns3::CqaFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrCqa2", 5, "ns3::CqaFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrFdTbfq1", 1, "ns3::FdTbfqFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrFdTbfq2", 5, "ns3::FdTbfqFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrTdTbfq1", 1, "ns3::TdTbfqFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrTdTbfq2", 5, "ns3::TdTbfqFfMacScheduler", 25, 25, 0, 12, 0, 12, availableDlRb, availableUlRb), TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrPf1", 1, "ns3::PfFfMacScheduler", 25, 25, 0,
+                                      12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrPf2", 5, "ns3::PfFfMacScheduler", 25, 25, 0,
+                                      12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrPss1", 1, "ns3::PssFfMacScheduler", 25, 25, 0,
+                                      12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrPss2", 5, "ns3::PssFfMacScheduler", 25, 25, 0,
+                                      12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrCqa1", 1, "ns3::CqaFfMacScheduler", 25, 25, 0,
+                                      12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrCqa2", 5, "ns3::CqaFfMacScheduler", 25, 25, 0,
+                                      12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrFdTbfq1", 1, "ns3::FdTbfqFfMacScheduler", 25,
+                                      25, 0, 12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrFdTbfq2", 5, "ns3::FdTbfqFfMacScheduler", 25,
+                                      25, 0, 12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrTdTbfq1", 1, "ns3::TdTbfqFfMacScheduler", 25,
+                                      25, 0, 12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteHardFrTestCase ("DownlinkHardFrTdTbfq2", 5, "ns3::TdTbfqFfMacScheduler", 25,
+                                      25, 0, 12, 0, 12, availableDlRb, availableUlRb),
+               TestCase::QUICK);
 
   availableDlRb.clear ();
   availableUlRb.clear ();
@@ -112,85 +129,149 @@ LteFrequencyReuseTestSuite::LteFrequencyReuseTestSuite ()
       availableUlRb.push_back (false);
     }
 
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrPf1", 1, "ns3::PfFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrPf2", 5, "ns3::PfFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrPss1", 1, "ns3::PssFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrPss2", 5, "ns3::PssFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqa1", 1, "ns3::CqaFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqa2", 5, "ns3::CqaFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqaFdTbfq1", 1, "ns3::FdTbfqFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqaFdTbfq2", 5, "ns3::FdTbfqFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqaTdTbfq1", 1, "ns3::TdTbfqFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
-  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqaTdTbfq2", 5, "ns3::TdTbfqFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb), TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrPf1", 1, "ns3::PfFfMacScheduler", 25, 25,
+                                        6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrPf2", 5, "ns3::PfFfMacScheduler", 25, 25,
+                                        6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrPss1", 1, "ns3::PssFfMacScheduler", 25, 25,
+                                        6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrPss2", 5, "ns3::PssFfMacScheduler", 25, 25,
+                                        6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqa1", 1, "ns3::CqaFfMacScheduler", 25, 25,
+                                        6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqa2", 5, "ns3::CqaFfMacScheduler", 25, 25,
+                                        6, 6, 6, 6, 6, 6, availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqaFdTbfq1", 1,
+                                        "ns3::FdTbfqFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6,
+                                        availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqaFdTbfq2", 5,
+                                        "ns3::FdTbfqFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6,
+                                        availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqaTdTbfq1", 1,
+                                        "ns3::TdTbfqFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6,
+                                        availableDlRb, availableUlRb),
+               TestCase::QUICK);
+  AddTestCase (new LteStrictFrTestCase ("DownlinkStrictFrCqaTdTbfq2", 5,
+                                        "ns3::TdTbfqFfMacScheduler", 25, 25, 6, 6, 6, 6, 6, 6,
+                                        availableDlRb, availableUlRb),
+               TestCase::QUICK);
 
-  AddTestCase (new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCasePf1", "ns3::PfFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCasePss1", "ns3::PssFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCaseFdTbfq1", "ns3::FdTbfqFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCaseTdTbfq1", "ns3::TdTbfqFfMacScheduler"), TestCase::QUICK);
+  AddTestCase (new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCasePf1", "ns3::PfFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (
+      new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCasePss1", "ns3::PssFfMacScheduler"),
+      TestCase::QUICK);
+  AddTestCase (
+      new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"),
+      TestCase::QUICK);
+  AddTestCase (
+      new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCaseFdTbfq1", "ns3::FdTbfqFfMacScheduler"),
+      TestCase::QUICK);
+  AddTestCase (
+      new LteStrictFrAreaTestCase ("LteStrictFrAreaTestCaseTdTbfq1", "ns3::TdTbfqFfMacScheduler"),
+      TestCase::QUICK);
 
-  AddTestCase (new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCasePf1", "ns3::PfFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCasePss1", "ns3::PssFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCaseFdTbfq1", "ns3::FdTbfqFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCaseTdTbfq1", "ns3::TdTbfqFfMacScheduler"), TestCase::QUICK);
+  AddTestCase (new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCasePf1", "ns3::PfFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCasePss1", "ns3::PssFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (
+      new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCaseFdTbfq1", "ns3::FdTbfqFfMacScheduler"),
+      TestCase::QUICK);
+  AddTestCase (
+      new LteSoftFrAreaTestCase ("LteSoftFrAreaTestCaseTdTbfq1", "ns3::TdTbfqFfMacScheduler"),
+      TestCase::QUICK);
 
-  AddTestCase (new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCasePf1", "ns3::PfFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCasePss1", "ns3::PssFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCaseFdTbfq1", "ns3::FdTbfqFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCaseTdTbfq1", "ns3::TdTbfqFfMacScheduler"), TestCase::QUICK);
+  AddTestCase (new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCasePf1", "ns3::PfFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCasePss1", "ns3::PssFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (
+      new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCaseFdTbfq1", "ns3::FdTbfqFfMacScheduler"),
+      TestCase::QUICK);
+  AddTestCase (
+      new LteSoftFfrAreaTestCase ("LteSoftFfrAreaTestCaseTdTbfq1", "ns3::TdTbfqFfMacScheduler"),
+      TestCase::QUICK);
 
-  AddTestCase (new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCasePf1", "ns3::PfFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCasePss1", "ns3::PssFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCaseFdTbfq1", "ns3::FdTbfqFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCaseTdTbfq1", "ns3::TdTbfqFfMacScheduler"), TestCase::QUICK);
+  AddTestCase (
+      new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCasePf1", "ns3::PfFfMacScheduler"),
+      TestCase::QUICK);
+  AddTestCase (
+      new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCasePss1", "ns3::PssFfMacScheduler"),
+      TestCase::QUICK);
+  AddTestCase (
+      new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"),
+      TestCase::QUICK);
+  AddTestCase (new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCaseFdTbfq1",
+                                               "ns3::FdTbfqFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteEnhancedFfrAreaTestCase ("LteEnhancedFfrAreaTestCaseTdTbfq1",
+                                               "ns3::TdTbfqFfMacScheduler"),
+               TestCase::QUICK);
 
-  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCasePf1", "ns3::PfFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCasePss1", "ns3::PssFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCaseCqa1", "ns3::CqaFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCaseFdTbfq1", "ns3::FdTbfqFfMacScheduler"), TestCase::QUICK);
-  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCaseTdTbfq1", "ns3::TdTbfqFfMacScheduler"), TestCase::QUICK);
+  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCasePf1",
+                                                  "ns3::PfFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCasePss1",
+                                                  "ns3::PssFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCaseCqa1",
+                                                  "ns3::CqaFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCaseFdTbfq1",
+                                                  "ns3::FdTbfqFfMacScheduler"),
+               TestCase::QUICK);
+  AddTestCase (new LteDistributedFfrAreaTestCase ("LteDistributedFfrAreaTestCaseTdTbfq1",
+                                                  "ns3::TdTbfqFfMacScheduler"),
+               TestCase::QUICK);
 }
 
 static LteFrequencyReuseTestSuite lteFrequencyReuseTestSuite;
-
 
 /**
  * TestCase Data
  */
 void
-DlDataRxStartNofitication (LteFrTestCase *testcase,
-                           Ptr<const SpectrumValue> spectrumValue)
+DlDataRxStartNofitication (LteFrTestCase* testcase, Ptr<const SpectrumValue> spectrumValue)
 {
   testcase->DlDataRxStart (spectrumValue);
 }
 
 void
-UlDataRxStartNofitication (LteFrTestCase *testcase,
-                           Ptr<const SpectrumValue> spectrumValue)
+UlDataRxStartNofitication (LteFrTestCase* testcase, Ptr<const SpectrumValue> spectrumValue)
 {
   testcase->UlDataRxStart (spectrumValue);
 }
 
-LteFrTestCase::LteFrTestCase (std::string name,
-                              uint32_t userNum,uint16_t dlBandwidth,uint16_t ulBandwidth,
-                              std::vector<bool> availableDlRb, std::vector<bool> availableUlRb)
-  : TestCase ("Test: " + name),
-    m_userNum (userNum),
-    m_dlBandwidth (dlBandwidth),
-    m_ulBandwidth (ulBandwidth),
-    m_availableDlRb (availableDlRb),
-    m_usedMutedDlRbg (false),
-    m_availableUlRb (availableUlRb),
-    m_usedMutedUlRbg (false)
-{}
+LteFrTestCase::LteFrTestCase (std::string name, uint32_t userNum, uint16_t dlBandwidth,
+                              uint16_t ulBandwidth, std::vector<bool> availableDlRb,
+                              std::vector<bool> availableUlRb)
+    : TestCase ("Test: " + name)
+    , m_userNum (userNum)
+    , m_dlBandwidth (dlBandwidth)
+    , m_ulBandwidth (ulBandwidth)
+    , m_availableDlRb (availableDlRb)
+    , m_usedMutedDlRbg (false)
+    , m_availableUlRb (availableUlRb)
+    , m_usedMutedUlRbg (false)
+{
+}
 
 LteFrTestCase::~LteFrTestCase ()
-{}
-
-
+{
+}
 
 void
 LteFrTestCase::DlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
@@ -200,8 +281,9 @@ LteFrTestCase::DlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
   uint32_t i = 0;
   for (it = spectrumValue->ConstValuesBegin (); it != spectrumValue->ConstValuesEnd (); it++)
     {
-      double power =  (*it) * (m_dlBandwidth * 180000);
-      NS_LOG_DEBUG ("RB " << i << " POWER: " << " " << power << " isAvailable: " << m_availableDlRb[i]);
+      double power = (*it) * (m_dlBandwidth * 180000);
+      NS_LOG_DEBUG ("RB " << i << " POWER: "
+                          << " " << power << " isAvailable: " << m_availableDlRb[i]);
 
       if (m_availableDlRb[i] == false && power > 0)
         {
@@ -219,8 +301,9 @@ LteFrTestCase::UlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
   uint32_t i = 0;
   for (it = spectrumValue->ConstValuesBegin (); it != spectrumValue->ConstValuesEnd (); it++)
     {
-      double power =  (*it) * (m_ulBandwidth * 180000);
-      NS_LOG_DEBUG ("RB " << i << " POWER: " << " " << power << " isAvailable: " << m_availableUlRb[i]);
+      double power = (*it) * (m_ulBandwidth * 180000);
+      NS_LOG_DEBUG ("RB " << i << " POWER: "
+                          << " " << power << " isAvailable: " << m_availableUlRb[i]);
 
       if (m_availableUlRb[i] == false && power > 0)
         {
@@ -230,30 +313,30 @@ LteFrTestCase::UlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
     }
 }
 
-
 void
 LteFrTestCase::DoRun (void)
-{}
+{
+}
 
-
-LteHardFrTestCase::LteHardFrTestCase (std::string name, uint32_t userNum,
-                                      std::string schedulerType,
+LteHardFrTestCase::LteHardFrTestCase (std::string name, uint32_t userNum, std::string schedulerType,
                                       uint16_t dlBandwidth, uint16_t ulBandwidth,
                                       uint8_t dlSubBandOffset, uint16_t dlSubBandwidth,
                                       uint8_t ulSubBandOffset, uint16_t ulSubBandwidth,
-                                      std::vector<bool> availableDlRb, std::vector<bool> availableUlRb)
-  : LteFrTestCase (name, userNum, dlBandwidth, ulBandwidth, availableDlRb, availableUlRb),
-    m_schedulerType (schedulerType),
-    m_dlSubBandOffset (dlSubBandOffset),
-    m_dlSubBandwidth (dlSubBandwidth),
-    m_ulSubBandOffset (ulSubBandOffset),
-    m_ulSubBandwidth (ulSubBandwidth)
+                                      std::vector<bool> availableDlRb,
+                                      std::vector<bool> availableUlRb)
+    : LteFrTestCase (name, userNum, dlBandwidth, ulBandwidth, availableDlRb, availableUlRb)
+    , m_schedulerType (schedulerType)
+    , m_dlSubBandOffset (dlSubBandOffset)
+    , m_dlSubBandwidth (dlSubBandwidth)
+    , m_ulSubBandOffset (ulSubBandOffset)
+    , m_ulSubBandwidth (ulSubBandwidth)
 {
   NS_LOG_INFO ("Creating LteDownlinkFrTestCase");
 }
 
 LteHardFrTestCase::~LteHardFrTestCase ()
-{}
+{
+}
 
 void
 LteHardFrTestCase::DoRun (void)
@@ -264,8 +347,8 @@ LteHardFrTestCase::DoRun (void)
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (false));
 
   /**
-    * Simulation Topology
-    */
+   * Simulation Topology
+   */
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   lteHelper->SetFfrAlgorithmType ("ns3::LteFrHardAlgorithm");
@@ -276,13 +359,12 @@ LteHardFrTestCase::DoRun (void)
   lteHelper->SetFfrAlgorithmAttribute ("UlSubBandOffset", UintegerValue (m_ulSubBandOffset));
   lteHelper->SetFfrAlgorithmAttribute ("UlSubBandwidth", UintegerValue (m_ulSubBandwidth));
 
-
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
   NodeContainer ueNodes;
   enbNodes.Create (1);
   ueNodes.Create (m_userNum);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes );
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes);
 
   // Install Mobility Model
   MobilityHelper mobility;
@@ -300,9 +382,9 @@ LteHardFrTestCase::DoRun (void)
   lteHelper->Attach (ueDevs, enbDevs.Get (0));
 
   // Activate the default EPS bearer
-  //Since this test includes the Token Bank Fair Queue Scheduler
+  // Since this test includes the Token Bank Fair Queue Scheduler
   //(ns3::FdTbfqFfMacScheduler) we have to treat the default
-  //bearer as the dedicated bearer with QoS.
+  // bearer as the dedicated bearer with QoS.
   GbrQosInformation qos;
   qos.mbrUl = 1e6;
   qos.mbrDl = 1e6;
@@ -313,63 +395,69 @@ LteHardFrTestCase::DoRun (void)
   EpsBearer bearer (q, qos);
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
 
-  //Test SpectrumPhy to get signals form DL channel
-  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form DL channel
+  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                             ->GetObject<LteEnbNetDevice> ()
+                                             ->GetPhy ()
+                                             ->GetDownlinkSpectrumPhy ()
+                                             ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testDlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
   Ptr<LteEnbNetDevice> eNbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
-  testDlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
+  testDlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
   dlChannel->AddRx (testDlSpectrumPhy);
 
-  testDlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&DlDataRxStartNofitication, this));
+  testDlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&DlDataRxStartNofitication, this));
 
-  //Test SpectrumPhy to get signals form UL channel
-  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetUplinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form UL channel
+  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs.Get (0)
+                                            ->GetObject<LteUeNetDevice> ()
+                                            ->GetPhy ()
+                                            ->GetUplinkSpectrumPhy ()
+                                            ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> ulChannel = ueUlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testUlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
-  testUlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
+  testUlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
   ulChannel->AddRx (testUlSpectrumPhy);
 
-  testUlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&UlDataRxStartNofitication, this));
+  testUlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&UlDataRxStartNofitication, this));
 
   Simulator::Stop (Seconds (0.500));
   Simulator::Run ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedMutedDlRbg, false,
-                         "Scheduler used DL RBG muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedMutedDlRbg, false, "Scheduler used DL RBG muted by FFR Algorithm");
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedMutedUlRbg, false,
-                         "Scheduler used UL RBG muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedMutedUlRbg, false, "Scheduler used UL RBG muted by FFR Algorithm");
 
   Simulator::Destroy ();
 }
 
-
-
-LteStrictFrTestCase::LteStrictFrTestCase (std::string name, uint32_t userNum,
-                                          std::string schedulerType,
-                                          uint16_t dlBandwidth, uint16_t ulBandwidth,
-                                          uint16_t dlCommonSubBandwidth, uint8_t dlEdgeSubBandOffset, uint16_t dlEdgeSubBandwidth,
-                                          uint16_t ulCommonSubBandwidth, uint8_t ulEdgeSubBandOffset, uint16_t ulEdgeSubBandwidth,
-                                          std::vector<bool> availableDlRb, std::vector<bool> availableUlRb)
-  : LteFrTestCase (name, userNum, dlBandwidth, ulBandwidth, availableDlRb, availableUlRb),
-    m_schedulerType (schedulerType),
-    m_dlCommonSubBandwidth (dlCommonSubBandwidth),
-    m_dlEdgeSubBandOffset (dlEdgeSubBandOffset),
-    m_dlEdgeSubBandwidth (dlEdgeSubBandwidth),
-    m_ulCommonSubBandwidth (ulCommonSubBandwidth),
-    m_ulEdgeSubBandOffset (ulEdgeSubBandOffset),
-    m_ulEdgeSubBandwidth (ulEdgeSubBandwidth)
+LteStrictFrTestCase::LteStrictFrTestCase (
+    std::string name, uint32_t userNum, std::string schedulerType, uint16_t dlBandwidth,
+    uint16_t ulBandwidth, uint16_t dlCommonSubBandwidth, uint8_t dlEdgeSubBandOffset,
+    uint16_t dlEdgeSubBandwidth, uint16_t ulCommonSubBandwidth, uint8_t ulEdgeSubBandOffset,
+    uint16_t ulEdgeSubBandwidth, std::vector<bool> availableDlRb, std::vector<bool> availableUlRb)
+    : LteFrTestCase (name, userNum, dlBandwidth, ulBandwidth, availableDlRb, availableUlRb)
+    , m_schedulerType (schedulerType)
+    , m_dlCommonSubBandwidth (dlCommonSubBandwidth)
+    , m_dlEdgeSubBandOffset (dlEdgeSubBandOffset)
+    , m_dlEdgeSubBandwidth (dlEdgeSubBandwidth)
+    , m_ulCommonSubBandwidth (ulCommonSubBandwidth)
+    , m_ulEdgeSubBandOffset (ulEdgeSubBandOffset)
+    , m_ulEdgeSubBandwidth (ulEdgeSubBandwidth)
 {
   NS_LOG_INFO ("Creating LteFrTestCase");
 }
 
 LteStrictFrTestCase::~LteStrictFrTestCase ()
-{}
+{
+}
 
 void
 LteStrictFrTestCase::DoRun (void)
@@ -380,18 +468,22 @@ LteStrictFrTestCase::DoRun (void)
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (false));
 
   /**
-    * Simulation Topology
-    */
+   * Simulation Topology
+   */
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   lteHelper->SetFfrAlgorithmType ("ns3::LteFrStrictAlgorithm");
 
-  lteHelper->SetFfrAlgorithmAttribute ("DlCommonSubBandwidth", UintegerValue (m_dlCommonSubBandwidth));
-  lteHelper->SetFfrAlgorithmAttribute ("DlEdgeSubBandOffset", UintegerValue (m_dlEdgeSubBandOffset));
+  lteHelper->SetFfrAlgorithmAttribute ("DlCommonSubBandwidth",
+                                       UintegerValue (m_dlCommonSubBandwidth));
+  lteHelper->SetFfrAlgorithmAttribute ("DlEdgeSubBandOffset",
+                                       UintegerValue (m_dlEdgeSubBandOffset));
   lteHelper->SetFfrAlgorithmAttribute ("DlEdgeSubBandwidth", UintegerValue (m_dlEdgeSubBandwidth));
 
-  lteHelper->SetFfrAlgorithmAttribute ("UlCommonSubBandwidth", UintegerValue (m_ulCommonSubBandwidth));
-  lteHelper->SetFfrAlgorithmAttribute ("UlEdgeSubBandOffset", UintegerValue (m_ulEdgeSubBandOffset));
+  lteHelper->SetFfrAlgorithmAttribute ("UlCommonSubBandwidth",
+                                       UintegerValue (m_ulCommonSubBandwidth));
+  lteHelper->SetFfrAlgorithmAttribute ("UlEdgeSubBandOffset",
+                                       UintegerValue (m_ulEdgeSubBandOffset));
   lteHelper->SetFfrAlgorithmAttribute ("UlEdgeSubBandwidth", UintegerValue (m_ulEdgeSubBandwidth));
 
   // Create Nodes: eNodeB and UE
@@ -399,7 +491,7 @@ LteStrictFrTestCase::DoRun (void)
   NodeContainer ueNodes;
   enbNodes.Create (1);
   ueNodes.Create (m_userNum);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes );
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes);
 
   // Install Mobility Model
   MobilityHelper mobility;
@@ -417,9 +509,9 @@ LteStrictFrTestCase::DoRun (void)
   lteHelper->Attach (ueDevs, enbDevs.Get (0));
 
   // Activate the default EPS bearer
-  //Since this test includes the Token Bank Fair Queue Scheduler
+  // Since this test includes the Token Bank Fair Queue Scheduler
   //(ns3::FdTbfqFfMacScheduler) we have to treat the default
-  //bearer as the dedicated bearer with QoS.
+  // bearer as the dedicated bearer with QoS.
 
   GbrQosInformation qos;
   qos.mbrUl = 1e6;
@@ -431,58 +523,64 @@ LteStrictFrTestCase::DoRun (void)
   EpsBearer bearer (q, qos);
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
 
-  //Test SpectrumPhy to get signals form DL channel
-  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form DL channel
+  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                             ->GetObject<LteEnbNetDevice> ()
+                                             ->GetPhy ()
+                                             ->GetDownlinkSpectrumPhy ()
+                                             ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testDlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
   Ptr<LteEnbNetDevice> eNbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
-  testDlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
+  testDlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
   dlChannel->AddRx (testDlSpectrumPhy);
 
-  testDlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&DlDataRxStartNofitication, this));
+  testDlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&DlDataRxStartNofitication, this));
 
-  //Test SpectrumPhy to get signals form UL channel
-  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetUplinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form UL channel
+  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs.Get (0)
+                                            ->GetObject<LteUeNetDevice> ()
+                                            ->GetPhy ()
+                                            ->GetUplinkSpectrumPhy ()
+                                            ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> ulChannel = ueUlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testUlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
-  testUlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
+  testUlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
   ulChannel->AddRx (testUlSpectrumPhy);
 
-  testUlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&UlDataRxStartNofitication, this));
+  testUlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&UlDataRxStartNofitication, this));
 
   Simulator::Stop (Seconds (0.500));
   Simulator::Run ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedMutedDlRbg, false,
-                         "Scheduler used DL RBG muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedMutedDlRbg, false, "Scheduler used DL RBG muted by FFR Algorithm");
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedMutedUlRbg, false,
-                         "Scheduler used UL RBG muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedMutedUlRbg, false, "Scheduler used UL RBG muted by FFR Algorithm");
 
   Simulator::Destroy ();
 }
 
 void
-DlDataRxStartNofiticationArea (LteFrAreaTestCase *testcase,
-                               Ptr<const SpectrumValue> spectrumValue)
+DlDataRxStartNofiticationArea (LteFrAreaTestCase* testcase, Ptr<const SpectrumValue> spectrumValue)
 {
   testcase->DlDataRxStart (spectrumValue);
 }
 
 void
-UlDataRxStartNofiticationArea (LteFrAreaTestCase *testcase,
-                               Ptr<const SpectrumValue> spectrumValue)
+UlDataRxStartNofiticationArea (LteFrAreaTestCase* testcase, Ptr<const SpectrumValue> spectrumValue)
 {
   testcase->UlDataRxStart (spectrumValue);
 }
 
 LteFrAreaTestCase::LteFrAreaTestCase (std::string name, std::string schedulerType)
-  : TestCase ("Test: " + name),
-    m_schedulerType (schedulerType)
+    : TestCase ("Test: " + name)
+    , m_schedulerType (schedulerType)
 {
   m_dlBandwidth = 25;
   m_ulBandwidth = 25;
@@ -490,13 +588,14 @@ LteFrAreaTestCase::LteFrAreaTestCase (std::string name, std::string schedulerTyp
   m_usedWrongUlRbg = false;
 }
 LteFrAreaTestCase::~LteFrAreaTestCase ()
-{}
+{
+}
 
 void
 LteFrAreaTestCase::DlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
 {
-  //need time to report new UE measurements, and wait because of filtering
-  if ( (Simulator::Now () - m_teleportTime ) < MilliSeconds (400))
+  // need time to report new UE measurements, and wait because of filtering
+  if ((Simulator::Now () - m_teleportTime) < MilliSeconds (400))
     {
       return;
     }
@@ -506,10 +605,12 @@ LteFrAreaTestCase::DlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
   uint32_t i = 0;
   for (it = spectrumValue->ConstValuesBegin (); it != spectrumValue->ConstValuesEnd (); it++)
     {
-      double power =  (*it) * (m_dlBandwidth * 180000);
-      NS_LOG_DEBUG ("RB " << i << " POWER: " << " " << power);
-      NS_LOG_DEBUG ("RB " << i << " POWER: " << " " << power
-                          << " Available: " << m_expectedDlRb[i] << " Expected Power: " << m_expectedDlPower );
+      double power = (*it) * (m_dlBandwidth * 180000);
+      NS_LOG_DEBUG ("RB " << i << " POWER: "
+                          << " " << power);
+      NS_LOG_DEBUG ("RB " << i << " POWER: "
+                          << " " << power << " Available: " << m_expectedDlRb[i]
+                          << " Expected Power: " << m_expectedDlPower);
 
       if (m_expectedDlRb[i] == false && power > 0)
         {
@@ -527,8 +628,8 @@ LteFrAreaTestCase::DlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
 void
 LteFrAreaTestCase::UlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
 {
-  //need time to report new UE measurements, and wait because of filtering
-  if ( (Simulator::Now () - m_teleportTime ) < MilliSeconds (400))
+  // need time to report new UE measurements, and wait because of filtering
+  if ((Simulator::Now () - m_teleportTime) < MilliSeconds (400))
     {
       return;
     }
@@ -557,7 +658,7 @@ LteFrAreaTestCase::UlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
   // calculation only consider active resource blocks.
   for (it = spectrumValue->ConstValuesBegin (); it != spectrumValue->ConstValuesEnd (); it++)
     {
-      double power =  (*it) * (numActiveRbs * 180000);
+      double power = (*it) * (numActiveRbs * 180000);
       NS_LOG_DEBUG ("RB " << i << " POWER: " << power << " expectedUlPower: " << m_expectedUlPower);
       if (m_expectedUlRb[i] == false && power > 0)
         {
@@ -566,7 +667,8 @@ LteFrAreaTestCase::UlDataRxStart (Ptr<const SpectrumValue> spectrumValue)
       else if (m_expectedUlRb[i] == true && power > 0)
         {
           NS_TEST_ASSERT_MSG_EQ_TOL (power, m_expectedUlPower, 0.01,
-                                     "Wrong Data Channel UL Power level" << Simulator::Now ().As (Time::S));
+                                     "Wrong Data Channel UL Power level"
+                                         << Simulator::Now ().As (Time::S));
         }
       i++;
     }
@@ -625,16 +727,18 @@ LteFrAreaTestCase::SetUlExpectedValues (double expectedUlPower, std::vector<bool
 
 void
 LteFrAreaTestCase::DoRun (void)
-{}
+{
+}
 
 LteStrictFrAreaTestCase::LteStrictFrAreaTestCase (std::string name, std::string schedulerType)
-  : LteFrAreaTestCase (name, schedulerType)
+    : LteFrAreaTestCase (name, schedulerType)
 {
   NS_LOG_INFO ("Creating LteFrTestCase");
 }
 
 LteStrictFrAreaTestCase::~LteStrictFrAreaTestCase ()
-{}
+{
+}
 
 void
 LteStrictFrAreaTestCase::DoRun (void)
@@ -663,7 +767,7 @@ LteStrictFrAreaTestCase::DoRun (void)
   enbNodes.Create (2);
   ueNodes1.Create (1);
   ueNodes2.Create (1);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes1, ueNodes2);
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes1, ueNodes2);
 
   /*
    * The topology is the following:
@@ -676,10 +780,10 @@ LteStrictFrAreaTestCase::DoRun (void)
    */
 
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));   // eNB1
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // eNB1
   positionAlloc->Add (Vector (1000, 0.0, 0.0)); // eNB2
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));  // UE1
-  positionAlloc->Add (Vector (1020, 0.0, 0.0));  // UE2
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // UE1
+  positionAlloc->Add (Vector (1020, 0.0, 0.0)); // UE2
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator (positionAlloc);
@@ -687,10 +791,8 @@ LteStrictFrAreaTestCase::DoRun (void)
   m_ueMobility = ueNodes1.Get (0)->GetObject<MobilityModel> ();
 
   // Disable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (0));
-  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient",
-                      UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient", UintegerValue (0));
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
@@ -725,9 +827,9 @@ LteStrictFrAreaTestCase::DoRun (void)
   lteHelper->Attach (ueDevs2, enbDevs.Get (1));
 
   // Activate the default EPS bearer
-  //Since this test includes the Token Bank Fair Queue Scheduler
+  // Since this test includes the Token Bank Fair Queue Scheduler
   //(ns3::FdTbfqFfMacScheduler) we have to treat the default
-  //bearer as the dedicated bearer with QoS.
+  // bearer as the dedicated bearer with QoS.
   GbrQosInformation qos;
   qos.mbrUl = 1e6;
   qos.mbrDl = 1e6;
@@ -740,32 +842,42 @@ LteStrictFrAreaTestCase::DoRun (void)
   lteHelper->ActivateDataRadioBearer (ueDevs1, bearer);
   lteHelper->ActivateDataRadioBearer (ueDevs2, bearer);
 
-  //Test SpectrumPhy to get signals form DL channel
-  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form DL channel
+  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                             ->GetObject<LteEnbNetDevice> ()
+                                             ->GetPhy ()
+                                             ->GetDownlinkSpectrumPhy ()
+                                             ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testDlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
   Ptr<LteEnbNetDevice> eNbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
-  testDlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
+  testDlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
   dlChannel->AddRx (testDlSpectrumPhy);
 
   testDlSpectrumPhy->SetCellId (1);
 
-  testDlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
+  testDlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
 
-  //Test SpectrumPhy to get signals form UL channel
-  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetUplinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form UL channel
+  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)
+                                            ->GetObject<LteUeNetDevice> ()
+                                            ->GetPhy ()
+                                            ->GetUplinkSpectrumPhy ()
+                                            ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> ulChannel = ueUlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testUlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
-  testUlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
+  testUlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
   ulChannel->AddRx (testUlSpectrumPhy);
 
   testUlSpectrumPhy->SetCellId (1);
 
-  testUlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
+  testUlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
 
   std::vector<bool> expectedDlRbCenterArea;
   expectedDlRbCenterArea.resize (m_dlBandwidth, false);
@@ -787,40 +899,39 @@ LteStrictFrAreaTestCase::DoRun (void)
       expectedUlRbEdgeArea[i] = true;
     }
 
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::TeleportUe, this, 200, 0, 1, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::TeleportUe, this, 200, 0, 1,
+                       expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543,
+                       expectedUlRbCenterArea);
 
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::TeleportUe, this, 800, 0, 2, expectedDlRbEdgeArea );
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.199526, expectedUlRbEdgeArea );
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::TeleportUe, this, 800, 0, 2,
+                       expectedDlRbEdgeArea);
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.199526,
+                       expectedUlRbEdgeArea);
 
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::TeleportUe, this, 200, 0, 1, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::TeleportUe, this, 200, 0, 1,
+                       expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::SetUlExpectedValues, this,
+                       0.0150543, expectedUlRbCenterArea);
 
   Simulator::Stop (Seconds (1.500));
   Simulator::Run ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedWrongDlRbg, false,
-                         "Scheduler used DL RB muted by FFR Algorithm");
-  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false,
-                         "Scheduler used UL RB muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedWrongDlRbg, false, "Scheduler used DL RB muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false, "Scheduler used UL RB muted by FFR Algorithm");
 
   Simulator::Destroy ();
 }
 
 LteSoftFrAreaTestCase::LteSoftFrAreaTestCase (std::string name, std::string schedulerType)
-  : LteFrAreaTestCase (name, schedulerType)
+    : LteFrAreaTestCase (name, schedulerType)
 {
   NS_LOG_INFO ("Creating LteSoftFrAreaTestCase");
 }
 
 LteSoftFrAreaTestCase::~LteSoftFrAreaTestCase ()
-{}
+{
+}
 
 void
 LteSoftFrAreaTestCase::DoRun (void)
@@ -849,7 +960,7 @@ LteSoftFrAreaTestCase::DoRun (void)
   enbNodes.Create (2);
   ueNodes1.Create (1);
   ueNodes2.Create (1);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes1, ueNodes2);
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes1, ueNodes2);
 
   /*
    * The topology is the following:
@@ -862,10 +973,10 @@ LteSoftFrAreaTestCase::DoRun (void)
    */
 
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));   // eNB1
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // eNB1
   positionAlloc->Add (Vector (1000, 0.0, 0.0)); // eNB2
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));  // UE1
-  positionAlloc->Add (Vector (1020, 0.0, 0.0));  // UE2
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // UE1
+  positionAlloc->Add (Vector (1020, 0.0, 0.0)); // UE2
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator (positionAlloc);
@@ -873,10 +984,8 @@ LteSoftFrAreaTestCase::DoRun (void)
   m_ueMobility = ueNodes1.Get (0)->GetObject<MobilityModel> ();
 
   // Disable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (0));
-  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient",
-                      UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient", UintegerValue (0));
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
@@ -909,9 +1018,9 @@ LteSoftFrAreaTestCase::DoRun (void)
   lteHelper->Attach (ueDevs2, enbDevs.Get (1));
 
   // Activate the default EPS bearer
-  //Since this test includes the Token Bank Fair Queue Scheduler
+  // Since this test includes the Token Bank Fair Queue Scheduler
   //(ns3::FdTbfqFfMacScheduler) we have to treat the default
-  //bearer as the dedicated bearer with QoS.
+  // bearer as the dedicated bearer with QoS.
   GbrQosInformation qos;
   qos.mbrUl = 1e6;
   qos.mbrDl = 1e6;
@@ -923,33 +1032,42 @@ LteSoftFrAreaTestCase::DoRun (void)
   lteHelper->ActivateDataRadioBearer (ueDevs1, bearer);
   lteHelper->ActivateDataRadioBearer (ueDevs2, bearer);
 
-  //Test SpectrumPhy to get signals form DL channel
-  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form DL channel
+  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                             ->GetObject<LteEnbNetDevice> ()
+                                             ->GetPhy ()
+                                             ->GetDownlinkSpectrumPhy ()
+                                             ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testDlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
   Ptr<LteEnbNetDevice> eNbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
-  testDlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
+  testDlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
   dlChannel->AddRx (testDlSpectrumPhy);
 
   testDlSpectrumPhy->SetCellId (1);
 
-  testDlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
+  testDlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
 
-  //Test SpectrumPhy to get signals form UL channel
-  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetUplinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form UL channel
+  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)
+                                            ->GetObject<LteUeNetDevice> ()
+                                            ->GetPhy ()
+                                            ->GetUplinkSpectrumPhy ()
+                                            ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> ulChannel = ueUlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testUlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
-  testUlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
+  testUlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
   ulChannel->AddRx (testUlSpectrumPhy);
 
   testUlSpectrumPhy->SetCellId (1);
 
-  testUlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
-
+  testUlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
 
   std::vector<bool> expectedDlRbCenterArea;
   expectedDlRbCenterArea.resize (m_dlBandwidth, false);
@@ -975,20 +1093,20 @@ LteSoftFrAreaTestCase::DoRun (void)
       expectedUlRbEdgeArea[i] = true;
     }
 
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::TeleportUe, this, 200, 0, 1, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::TeleportUe, this, 200, 0, 1,
+                       expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543,
+                       expectedUlRbCenterArea);
 
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::TeleportUe, this, 800, 0, 2, expectedDlRbEdgeArea );
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.199526, expectedUlRbEdgeArea );
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::TeleportUe, this, 800, 0, 2,
+                       expectedDlRbEdgeArea);
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.199526,
+                       expectedUlRbEdgeArea);
 
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::TeleportUe, this, 200, 0, 1, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::TeleportUe, this, 200, 0, 1,
+                       expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::SetUlExpectedValues, this,
+                       0.0150543, expectedUlRbCenterArea);
 
   Simulator::Stop (Seconds (1.500));
   Simulator::Run ();
@@ -998,20 +1116,20 @@ LteSoftFrAreaTestCase::DoRun (void)
                          "Scheduler used DL RBG muted by FFR Algorithm");
 
 #endif
-  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false,
-                         "Scheduler used UL RB muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false, "Scheduler used UL RB muted by FFR Algorithm");
 
   Simulator::Destroy ();
 }
 
 LteSoftFfrAreaTestCase::LteSoftFfrAreaTestCase (std::string name, std::string schedulerType)
-  : LteFrAreaTestCase (name, schedulerType)
+    : LteFrAreaTestCase (name, schedulerType)
 {
   NS_LOG_INFO ("Creating LteSoftFfrAreaTestCase");
 }
 
 LteSoftFfrAreaTestCase::~LteSoftFfrAreaTestCase ()
-{}
+{
+}
 
 void
 LteSoftFfrAreaTestCase::DoRun (void)
@@ -1040,7 +1158,7 @@ LteSoftFfrAreaTestCase::DoRun (void)
   enbNodes.Create (2);
   ueNodes1.Create (1);
   ueNodes2.Create (1);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes1, ueNodes2);
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes1, ueNodes2);
 
   /*
    * The topology is the following:
@@ -1053,10 +1171,10 @@ LteSoftFfrAreaTestCase::DoRun (void)
    */
 
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));   // eNB1
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // eNB1
   positionAlloc->Add (Vector (1000, 0.0, 0.0)); // eNB2
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));  // UE1
-  positionAlloc->Add (Vector (1020, 0.0, 0.0));  // UE2
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // UE1
+  positionAlloc->Add (Vector (1020, 0.0, 0.0)); // UE2
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator (positionAlloc);
@@ -1064,10 +1182,8 @@ LteSoftFfrAreaTestCase::DoRun (void)
   m_ueMobility = ueNodes1.Get (0)->GetObject<MobilityModel> ();
 
   // Disable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (0));
-  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient",
-                      UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient", UintegerValue (0));
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
@@ -1105,9 +1221,9 @@ LteSoftFfrAreaTestCase::DoRun (void)
   lteHelper->Attach (ueDevs2, enbDevs.Get (1));
 
   // Activate the default EPS bearer
-  //Since this test includes the Token Bank Fair Queue Scheduler
+  // Since this test includes the Token Bank Fair Queue Scheduler
   //(ns3::FdTbfqFfMacScheduler) we have to treat the default
-  //bearer as the dedicated bearer with QoS.
+  // bearer as the dedicated bearer with QoS.
   GbrQosInformation qos;
   qos.mbrUl = 1e6;
   qos.mbrDl = 1e6;
@@ -1119,32 +1235,42 @@ LteSoftFfrAreaTestCase::DoRun (void)
   lteHelper->ActivateDataRadioBearer (ueDevs1, bearer);
   lteHelper->ActivateDataRadioBearer (ueDevs2, bearer);
 
-  //Test SpectrumPhy to get signals form DL channel
-  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form DL channel
+  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                             ->GetObject<LteEnbNetDevice> ()
+                                             ->GetPhy ()
+                                             ->GetDownlinkSpectrumPhy ()
+                                             ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testDlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
   Ptr<LteEnbNetDevice> eNbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
-  testDlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
+  testDlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
   dlChannel->AddRx (testDlSpectrumPhy);
 
   testDlSpectrumPhy->SetCellId (1);
 
-  testDlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
+  testDlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
 
-  //Test SpectrumPhy to get signals form UL channel
-  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetUplinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form UL channel
+  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)
+                                            ->GetObject<LteUeNetDevice> ()
+                                            ->GetPhy ()
+                                            ->GetUplinkSpectrumPhy ()
+                                            ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> ulChannel = ueUlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testUlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
-  testUlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
+  testUlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
   ulChannel->AddRx (testUlSpectrumPhy);
 
   testUlSpectrumPhy->SetCellId (1);
 
-  testUlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
+  testUlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
 
   double expectedDlPowerCenterArea = 0.5;
   std::vector<bool> expectedDlRbCenterArea;
@@ -1184,57 +1310,50 @@ LteSoftFfrAreaTestCase::DoRun (void)
       expectedUlRbEdgeArea[i] = true;
     }
 
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::TeleportUe, this, 200, 0,
-                       expectedDlPowerCenterArea, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::TeleportUe, this, 200, 0,
+                       expectedDlPowerCenterArea, expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543,
+                       expectedUlRbCenterArea);
 
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::TeleportUe, this, 600, 0,
-                       expectedDlPowerMiddleArea, expectedDlRbMiddleArea );
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489, expectedUlRbMiddleArea );
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::TeleportUe, this, 600, 0,
+                       expectedDlPowerMiddleArea, expectedDlRbMiddleArea);
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489,
+                       expectedUlRbMiddleArea);
 
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::TeleportUe, this, 800, 0,
-                       expectedDlPowerEdgeArea, expectedDlRbEdgeArea );
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.199526, expectedUlRbEdgeArea );
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::TeleportUe, this, 800, 0,
+                       expectedDlPowerEdgeArea, expectedDlRbEdgeArea);
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.199526,
+                       expectedUlRbEdgeArea);
 
-  Simulator::Schedule (MilliSeconds (1501),
-                       &LteFrAreaTestCase::TeleportUe, this, 600, 0,
-                       expectedDlPowerMiddleArea, expectedDlRbMiddleArea );
-  Simulator::Schedule (MilliSeconds (1501),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489, expectedUlRbMiddleArea );
+  Simulator::Schedule (MilliSeconds (1501), &LteFrAreaTestCase::TeleportUe, this, 600, 0,
+                       expectedDlPowerMiddleArea, expectedDlRbMiddleArea);
+  Simulator::Schedule (MilliSeconds (1501), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489,
+                       expectedUlRbMiddleArea);
 
-  Simulator::Schedule (MilliSeconds (2001),
-                       &LteFrAreaTestCase::TeleportUe, this, 200, 0,
-                       expectedDlPowerCenterArea, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (2001),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0150543, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (2001), &LteFrAreaTestCase::TeleportUe, this, 200, 0,
+                       expectedDlPowerCenterArea, expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (2001), &LteFrAreaTestCase::SetUlExpectedValues, this,
+                       0.0150543, expectedUlRbCenterArea);
 
   Simulator::Stop (Seconds (2.500));
   Simulator::Run ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedWrongDlRbg, false,
-                         "Scheduler used DL RBG muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedWrongDlRbg, false, "Scheduler used DL RBG muted by FFR Algorithm");
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false,
-                         "Scheduler used UL RB muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false, "Scheduler used UL RB muted by FFR Algorithm");
 
   Simulator::Destroy ();
 }
 
-
 LteEnhancedFfrAreaTestCase::LteEnhancedFfrAreaTestCase (std::string name, std::string schedulerType)
-  : LteFrAreaTestCase (name, schedulerType)
+    : LteFrAreaTestCase (name, schedulerType)
 {
   NS_LOG_INFO ("Creating LteEnhancedFfrAreaTestCase");
 }
 
 LteEnhancedFfrAreaTestCase::~LteEnhancedFfrAreaTestCase ()
-{}
+{
+}
 
 void
 LteEnhancedFfrAreaTestCase::DoRun (void)
@@ -1255,7 +1374,6 @@ LteEnhancedFfrAreaTestCase::DoRun (void)
   Config::SetDefault ("ns3::LteUePowerControl::ClosedLoop", BooleanValue (true));
   Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
 
-
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
 
   // Create Nodes: eNodeB and UE
@@ -1265,7 +1383,7 @@ LteEnhancedFfrAreaTestCase::DoRun (void)
   enbNodes.Create (2);
   ueNodes1.Create (1);
   ueNodes2.Create (1);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes1, ueNodes2);
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes1, ueNodes2);
 
   /*
    * The topology is the following:
@@ -1278,10 +1396,10 @@ LteEnhancedFfrAreaTestCase::DoRun (void)
    */
 
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));   // eNB1
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // eNB1
   positionAlloc->Add (Vector (1000, 0.0, 0.0)); // eNB2
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));  // UE1
-  positionAlloc->Add (Vector (1020, 0.0, 0.0));  // UE2
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // UE1
+  positionAlloc->Add (Vector (1020, 0.0, 0.0)); // UE2
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator (positionAlloc);
@@ -1289,17 +1407,15 @@ LteEnhancedFfrAreaTestCase::DoRun (void)
   m_ueMobility = ueNodes1.Get (0)->GetObject<MobilityModel> ();
 
   // Disable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (0));
-  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient",
-                      UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient", UintegerValue (0));
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
   NetDeviceContainer ueDevs1;
   NetDeviceContainer ueDevs2;
   lteHelper->SetSchedulerType (m_schedulerType);
-  lteHelper->SetSchedulerAttribute ("HarqEnabled",  BooleanValue (true));
+  lteHelper->SetSchedulerAttribute ("HarqEnabled", BooleanValue (true));
 
   lteHelper->SetEnbDeviceAttribute ("DlBandwidth", UintegerValue (m_dlBandwidth));
   lteHelper->SetEnbDeviceAttribute ("UlBandwidth", UintegerValue (m_ulBandwidth));
@@ -1334,9 +1450,9 @@ LteEnhancedFfrAreaTestCase::DoRun (void)
   lteHelper->Attach (ueDevs2, enbDevs.Get (1));
 
   // Activate the default EPS bearer
-  //Since this test includes the Token Bank Fair Queue Scheduler
+  // Since this test includes the Token Bank Fair Queue Scheduler
   //(ns3::FdTbfqFfMacScheduler) we have to treat the default
-  //bearer as the dedicated bearer with QoS.
+  // bearer as the dedicated bearer with QoS.
   GbrQosInformation qos;
   qos.mbrUl = 1e6;
   qos.mbrDl = 1e6;
@@ -1348,32 +1464,42 @@ LteEnhancedFfrAreaTestCase::DoRun (void)
   lteHelper->ActivateDataRadioBearer (ueDevs1, bearer);
   lteHelper->ActivateDataRadioBearer (ueDevs2, bearer);
 
-  //Test SpectrumPhy to get signals form DL channel
-  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form DL channel
+  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                             ->GetObject<LteEnbNetDevice> ()
+                                             ->GetPhy ()
+                                             ->GetDownlinkSpectrumPhy ()
+                                             ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testDlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
   Ptr<LteEnbNetDevice> eNbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
-  testDlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
+  testDlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
   dlChannel->AddRx (testDlSpectrumPhy);
 
   testDlSpectrumPhy->SetCellId (1);
 
-  testDlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
+  testDlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
 
-  //Test SpectrumPhy to get signals form UL channel
-  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetUplinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form UL channel
+  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)
+                                            ->GetObject<LteUeNetDevice> ()
+                                            ->GetPhy ()
+                                            ->GetUplinkSpectrumPhy ()
+                                            ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> ulChannel = ueUlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testUlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
-  testUlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
+  testUlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
   ulChannel->AddRx (testUlSpectrumPhy);
 
   testUlSpectrumPhy->SetCellId (1);
 
-  testUlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
+  testUlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
 
   double expectedDlPowerCenterArea = 0.251189;
   std::vector<bool> expectedDlRbCenterArea;
@@ -1418,57 +1544,51 @@ LteEnhancedFfrAreaTestCase::DoRun (void)
       expectedUlRbEdgeArea[i] = true;
     }
 
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteEnhancedFfrAreaTestCase::TeleportUe, this, 100, 0,
-                       expectedDlPowerCenterArea, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.00250905, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (1), &LteEnhancedFfrAreaTestCase::TeleportUe, this, 100, 0,
+                       expectedDlPowerCenterArea, expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.00250905,
+                       expectedUlRbCenterArea);
 
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteEnhancedFfrAreaTestCase::TeleportUe, this, 300, 0,
-                       expectedDlPowerMiddleArea, expectedDlRbMiddleArea );
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0225815, expectedUlRbMiddleArea );
+  Simulator::Schedule (MilliSeconds (501), &LteEnhancedFfrAreaTestCase::TeleportUe, this, 300, 0,
+                       expectedDlPowerMiddleArea, expectedDlRbMiddleArea);
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0225815,
+                       expectedUlRbMiddleArea);
 
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteEnhancedFfrAreaTestCase::TeleportUe, this, 600, 0,
-                       expectedDlPowerEdgeArea, expectedDlRbEdgeArea );
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0903259, expectedUlRbEdgeArea );
+  Simulator::Schedule (MilliSeconds (1001), &LteEnhancedFfrAreaTestCase::TeleportUe, this, 600, 0,
+                       expectedDlPowerEdgeArea, expectedDlRbEdgeArea);
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::SetUlExpectedValues, this,
+                       0.0903259, expectedUlRbEdgeArea);
 
-  Simulator::Schedule (MilliSeconds (1501),
-                       &LteEnhancedFfrAreaTestCase::TeleportUe, this, 100, 0,
-                       expectedDlPowerCenterArea, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (1501),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.00250905, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (1501), &LteEnhancedFfrAreaTestCase::TeleportUe, this, 100, 0,
+                       expectedDlPowerCenterArea, expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (1501), &LteFrAreaTestCase::SetUlExpectedValues, this,
+                       0.00250905, expectedUlRbCenterArea);
 
-  Simulator::Schedule (MilliSeconds (2001),
-                       &LteEnhancedFfrAreaTestCase::TeleportUe, this, 300, 0,
-                       expectedDlPowerMiddleArea, expectedDlRbMiddleArea );
-  Simulator::Schedule (MilliSeconds (2001),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0225815, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (2001), &LteEnhancedFfrAreaTestCase::TeleportUe, this, 300, 0,
+                       expectedDlPowerMiddleArea, expectedDlRbMiddleArea);
+  Simulator::Schedule (MilliSeconds (2001), &LteFrAreaTestCase::SetUlExpectedValues, this,
+                       0.0225815, expectedUlRbCenterArea);
 
   Simulator::Stop (Seconds (2.500));
   Simulator::Run ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedWrongDlRbg, false,
-                         "Scheduler used DL RBG muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedWrongDlRbg, false, "Scheduler used DL RBG muted by FFR Algorithm");
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false,
-                         "Scheduler used UL RB muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false, "Scheduler used UL RB muted by FFR Algorithm");
 
   Simulator::Destroy ();
 }
 
-
-LteDistributedFfrAreaTestCase::LteDistributedFfrAreaTestCase (std::string name, std::string schedulerType)
-  : LteFrAreaTestCase (name, schedulerType)
+LteDistributedFfrAreaTestCase::LteDistributedFfrAreaTestCase (std::string name,
+                                                              std::string schedulerType)
+    : LteFrAreaTestCase (name, schedulerType)
 {
   NS_LOG_INFO ("Creating LteDistributedFfrAreaTestCase");
 }
 
 LteDistributedFfrAreaTestCase::~LteDistributedFfrAreaTestCase ()
-{}
+{
+}
 
 void
 LteDistributedFfrAreaTestCase::DoRun (void)
@@ -1490,10 +1610,8 @@ LteDistributedFfrAreaTestCase::DoRun (void)
   Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
 
   // Disable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (0));
-  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient",
-                      UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrqFilterCoefficient", UintegerValue (0));
 
   uint16_t bandwidth = 25;
 
@@ -1524,7 +1642,8 @@ LteDistributedFfrAreaTestCase::DoRun (void)
 
   // Routing of the Internet Host (towards the LTE network)
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   // interface 0 is localhost, 1 is the p2p device
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
@@ -1535,8 +1654,8 @@ LteDistributedFfrAreaTestCase::DoRun (void)
   enbNodes.Create (2);
   ueNodes1.Create (2);
   ueNodes2.Create (1);
-  NodeContainer ueNodes = NodeContainer ( ueNodes1, ueNodes2);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes1, ueNodes2);
+  NodeContainer ueNodes = NodeContainer (ueNodes1, ueNodes2);
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes1, ueNodes2);
 
   /*
    * The topology is the following:
@@ -1550,12 +1669,12 @@ LteDistributedFfrAreaTestCase::DoRun (void)
 
   // Install Mobility Model
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));                  // eNB1
-  positionAlloc->Add (Vector (1000,  0.0, 0.0));                // eNB2
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // eNB1
+  positionAlloc->Add (Vector (1000, 0.0, 0.0)); // eNB2
 
-  positionAlloc->Add (Vector (200, 0.0, 0.0));                  // UE1
-  positionAlloc->Add (Vector (200, 0.0, 0.0));                  // UE1
-  positionAlloc->Add (Vector (800, 0.0, 0.0));                  // UE2
+  positionAlloc->Add (Vector (200, 0.0, 0.0)); // UE1
+  positionAlloc->Add (Vector (200, 0.0, 0.0)); // UE1
+  positionAlloc->Add (Vector (800, 0.0, 0.0)); // UE2
 
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
@@ -1602,14 +1721,14 @@ LteDistributedFfrAreaTestCase::DoRun (void)
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
   // Attach a UE to a eNB
   lteHelper->Attach (ueDevs1, enbDevs.Get (0));
   lteHelper->Attach (ueDevs2, enbDevs.Get (1));
-
 
   // Install and start applications on UEs and remote host
   uint16_t dlPort = 10000;
@@ -1626,7 +1745,8 @@ LteDistributedFfrAreaTestCase::DoRun (void)
     {
       Ptr<Node> ue = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
 
       for (uint32_t b = 0; b < 1; ++b)
@@ -1664,9 +1784,9 @@ LteDistributedFfrAreaTestCase::DoRun (void)
           ulpf.remotePortStart = ulPort;
           ulpf.remotePortEnd = ulPort;
           tft->Add (ulpf);
-          //Since this test includes the Token Bank Fair Queue Scheduler
+          // Since this test includes the Token Bank Fair Queue Scheduler
           //(ns3::FdTbfqFfMacScheduler) we have to use GBR bearer with
-          //certain QoS.
+          // certain QoS.
           GbrQosInformation qos;
           qos.mbrUl = 1e6;
           qos.mbrDl = 1e6;
@@ -1683,32 +1803,42 @@ LteDistributedFfrAreaTestCase::DoRun (void)
         }
     }
 
-  //Test SpectrumPhy to get signals form DL channel
-  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form DL channel
+  Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                             ->GetObject<LteEnbNetDevice> ()
+                                             ->GetPhy ()
+                                             ->GetDownlinkSpectrumPhy ()
+                                             ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testDlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
   Ptr<LteEnbNetDevice> eNbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
-  testDlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
+  testDlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetDlEarfcn (), m_dlBandwidth));
   dlChannel->AddRx (testDlSpectrumPhy);
 
   testDlSpectrumPhy->SetCellId (2);
 
-  testDlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
+  testDlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&DlDataRxStartNofiticationArea, this));
 
-  //Test SpectrumPhy to get signals form UL channel
-  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetUplinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+  // Test SpectrumPhy to get signals form UL channel
+  Ptr<LteSpectrumPhy> ueUlSpectrumPhy = ueDevs1.Get (0)
+                                            ->GetObject<LteUeNetDevice> ()
+                                            ->GetPhy ()
+                                            ->GetUplinkSpectrumPhy ()
+                                            ->GetObject<LteSpectrumPhy> ();
   Ptr<SpectrumChannel> ulChannel = ueUlSpectrumPhy->GetChannel ();
 
   Ptr<LteSimpleSpectrumPhy> testUlSpectrumPhy = CreateObject<LteSimpleSpectrumPhy> ();
-  testUlSpectrumPhy->SetRxSpectrumModel (LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
+  testUlSpectrumPhy->SetRxSpectrumModel (
+      LteSpectrumValueHelper::GetSpectrumModel (eNbDev->GetUlEarfcn (), m_ulBandwidth));
   ulChannel->AddRx (testUlSpectrumPhy);
 
   testUlSpectrumPhy->SetCellId (2);
 
-  testUlSpectrumPhy->TraceConnectWithoutContext ("RxStart",
-                                                 MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
+  testUlSpectrumPhy->TraceConnectWithoutContext (
+      "RxStart", MakeBoundCallback (&UlDataRxStartNofiticationArea, this));
 
   double expectedDlPowerCenterArea = 1.0;
   std::vector<bool> expectedDlRbCenterArea;
@@ -1742,36 +1872,30 @@ LteDistributedFfrAreaTestCase::DoRun (void)
       expectedUlRbEdgeArea2[i] = true;
     }
 
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::TeleportUe, this, 800, 0,
+                       expectedDlPowerCenterArea, expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (1), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0225815,
+                       expectedUlRbCenterArea);
 
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::TeleportUe, this, 800, 0,
-                       expectedDlPowerCenterArea, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (1),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0225815, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::TeleportUe, this, 400, 0,
+                       expectedDlPowerEdgeArea, expectedDlRbEdgeArea);
+  Simulator::Schedule (MilliSeconds (501), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489,
+                       expectedUlRbEdgeArea);
 
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::TeleportUe, this, 400, 0,
-                       expectedDlPowerEdgeArea, expectedDlRbEdgeArea );
-  Simulator::Schedule (MilliSeconds (501),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489, expectedUlRbEdgeArea );
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::TeleportUe2, this, ueNodes1.Get (0),
+                       600, 0, expectedDlPowerEdgeArea, expectedDlRbEdgeArea2);
+  Simulator::Schedule (MilliSeconds (1001), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489,
+                       expectedUlRbEdgeArea2);
 
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::TeleportUe2, this, ueNodes1.Get (0), 600, 0,
-                       expectedDlPowerEdgeArea, expectedDlRbEdgeArea2 );
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489, expectedUlRbEdgeArea2 );
+  Simulator::Schedule (MilliSeconds (1501), &LteFrAreaTestCase::TeleportUe2, this, ueNodes1.Get (0),
+                       200, 0, expectedDlPowerEdgeArea, expectedDlRbEdgeArea);
+  Simulator::Schedule (MilliSeconds (1501), &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489,
+                       expectedUlRbEdgeArea);
 
-  Simulator::Schedule (MilliSeconds (1501),
-                       &LteFrAreaTestCase::TeleportUe2, this, ueNodes1.Get (0), 200, 0,
-                       expectedDlPowerEdgeArea, expectedDlRbEdgeArea );
-  Simulator::Schedule (MilliSeconds (1501),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.135489, expectedUlRbEdgeArea );
-
-  Simulator::Schedule (MilliSeconds (2001),
-                       &LteFrAreaTestCase::TeleportUe, this, 800, 0,
-                       expectedDlPowerCenterArea, expectedDlRbCenterArea );
-  Simulator::Schedule (MilliSeconds (2001),
-                       &LteFrAreaTestCase::SetUlExpectedValues, this, 0.0225815, expectedUlRbCenterArea );
+  Simulator::Schedule (MilliSeconds (2001), &LteFrAreaTestCase::TeleportUe, this, 800, 0,
+                       expectedDlPowerCenterArea, expectedDlRbCenterArea);
+  Simulator::Schedule (MilliSeconds (2001), &LteFrAreaTestCase::SetUlExpectedValues, this,
+                       0.0225815, expectedUlRbCenterArea);
 
   Simulator::Stop (Seconds (2.500));
   Simulator::Run ();
@@ -1781,9 +1905,7 @@ LteDistributedFfrAreaTestCase::DoRun (void)
                          "Scheduler used DL RBG muted by FFR Algorithm");
 #endif
 
-  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false,
-                         "Scheduler used UL RB muted by FFR Algorithm");
+  NS_TEST_ASSERT_MSG_EQ (m_usedWrongUlRbg, false, "Scheduler used UL RB muted by FFR Algorithm");
 
   Simulator::Destroy ();
-
 }

@@ -21,15 +21,15 @@
 #ifndef FLOW_PROBE_H
 #define FLOW_PROBE_H
 
+#include "ns3/flow-classifier.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+
 #include <map>
 #include <vector>
 
-#include "ns3/object.h"
-#include "ns3/flow-classifier.h"
-#include "ns3/nstime.h"
-
-namespace ns3 {
-
+namespace ns3
+{
 class FlowMonitor;
 
 /// The FlowProbe class is responsible for listening for packet events
@@ -48,8 +48,8 @@ public:
   virtual ~FlowProbe ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FlowProbe (FlowProbe const &) = delete;
-  FlowProbe& operator= (FlowProbe const &) = delete;
+  FlowProbe (FlowProbe const&) = delete;
+  FlowProbe& operator= (FlowProbe const&) = delete;
 
   /// Register this type.
   /// \return The TypeId.
@@ -58,7 +58,12 @@ public:
   /// Structure to hold the statistics of a flow
   struct FlowStats
   {
-    FlowStats () : delayFromFirstProbeSum (Seconds (0)), bytes (0), packets (0) {}
+    FlowStats ()
+        : delayFromFirstProbeSum (Seconds (0))
+        , bytes (0)
+        , packets (0)
+    {
+    }
 
     /// packetsDropped[reasonCode] => number of dropped packets
     std::vector<uint32_t> packetsDropped;
@@ -97,14 +102,12 @@ public:
   /// \param os the output stream
   /// \param indent number of spaces to use as base indentation level
   /// \param index FlowProbe index
-  void SerializeToXmlStream (std::ostream &os, uint16_t indent, uint32_t index) const;
+  void SerializeToXmlStream (std::ostream& os, uint16_t indent, uint32_t index) const;
 
 protected:
   Ptr<FlowMonitor> m_flowMonitor; //!< the FlowMonitor instance
   Stats m_stats; //!< The flow stats
-
 };
-
 
 } // namespace ns3
 

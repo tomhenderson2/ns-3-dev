@@ -27,22 +27,23 @@
 
 #include "remote-channel-bundle-manager.h"
 
-#include "remote-channel-bundle.h"
-#include "null-message-simulator-impl.h"
-
 #include "ns3/simulator.h"
+#include "null-message-simulator-impl.h"
+#include "remote-channel-bundle.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 bool ns3::RemoteChannelBundleManager::g_initialized = false;
-ns3::RemoteChannelBundleManager::RemoteChannelMap ns3::RemoteChannelBundleManager::g_remoteChannelBundles;
+ns3::RemoteChannelBundleManager::RemoteChannelMap
+    ns3::RemoteChannelBundleManager::g_remoteChannelBundles;
 
 Ptr<RemoteChannelBundle>
 RemoteChannelBundleManager::Find (uint32_t systemId)
 {
-  ns3::RemoteChannelBundleManager::RemoteChannelMap::iterator kv = g_remoteChannelBundles.find (systemId);
+  ns3::RemoteChannelBundleManager::RemoteChannelMap::iterator kv
+      = g_remoteChannelBundles.find (systemId);
 
-  if ( kv == g_remoteChannelBundles.end ())
+  if (kv == g_remoteChannelBundles.end ())
     {
       return 0;
     }
@@ -68,7 +69,7 @@ RemoteChannelBundleManager::Add (uint32_t systemId)
 std::size_t
 RemoteChannelBundleManager::Size (void)
 {
-  return g_remoteChannelBundles.size();
+  return g_remoteChannelBundles.size ();
 }
 
 void
@@ -76,9 +77,8 @@ RemoteChannelBundleManager::InitializeNullMessageEvents (void)
 {
   NS_ASSERT (!g_initialized);
 
-  for ( RemoteChannelMap::const_iterator iter = g_remoteChannelBundles.begin ();
-        iter != g_remoteChannelBundles.end ();
-        ++iter )
+  for (RemoteChannelMap::const_iterator iter = g_remoteChannelBundles.begin ();
+       iter != g_remoteChannelBundles.end (); ++iter)
     {
       Ptr<RemoteChannelBundle> bundle = iter->second;
       bundle->Send (bundle->GetDelay ());
@@ -97,8 +97,7 @@ RemoteChannelBundleManager::GetSafeTime (void)
   Time safeTime = Simulator::GetMaximumSimulationTime ();
 
   for (RemoteChannelMap::const_iterator kv = g_remoteChannelBundles.begin ();
-       kv != g_remoteChannelBundles.end ();
-       ++kv)
+       kv != g_remoteChannelBundles.end (); ++kv)
     {
       safeTime = Min (safeTime, kv->second->GetGuaranteeTime ());
     }
@@ -111,7 +110,7 @@ RemoteChannelBundleManager::Destroy (void)
 {
   NS_ASSERT (g_initialized);
 
-  g_remoteChannelBundles.clear();
+  g_remoteChannelBundles.clear ();
   g_initialized = false;
 }
 

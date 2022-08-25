@@ -20,17 +20,18 @@
  */
 
 #include "tcp-option-winscale.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpOptionWinScale");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionWinScale);
 
 TcpOptionWinScale::TcpOptionWinScale ()
-  : TcpOption (),
-    m_scale (0)
+    : TcpOption ()
+    , m_scale (0)
 {
 }
 
@@ -42,10 +43,9 @@ TypeId
 TcpOptionWinScale::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionWinScale")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionWinScale> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionWinScale> ();
   return tid;
 }
 
@@ -56,7 +56,7 @@ TcpOptionWinScale::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionWinScale::Print (std::ostream &os) const
+TcpOptionWinScale::Print (std::ostream& os) const
 {
   os << static_cast<int> (m_scale);
 }

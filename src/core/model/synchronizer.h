@@ -19,9 +19,10 @@
 #ifndef SYNCHRONIZER_H
 #define SYNCHRONIZER_H
 
-#include <stdint.h>
 #include "nstime.h"
 #include "object.h"
+
+#include <stdint.h>
 
 /**
  * @file
@@ -29,8 +30,8 @@
  * ns3::Synchronizer declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * @ingroup realtime
  * @brief Base class used for synchronizing the simulation events to some

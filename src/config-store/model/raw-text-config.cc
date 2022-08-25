@@ -19,24 +19,25 @@
  */
 
 #include "raw-text-config.h"
-#include "attribute-iterator.h"
-#include "attribute-default-iterator.h"
-#include "ns3/global-value.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/config.h"
 
-#include <istream>
-#include <sstream>
+#include "attribute-default-iterator.h"
+#include "attribute-iterator.h"
+#include "ns3/config.h"
+#include "ns3/global-value.h"
+#include "ns3/log.h"
+#include "ns3/string.h"
+
 #include <algorithm>
 #include <functional>
+#include <istream>
+#include <sstream>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("RawTextConfig");
 
 RawTextConfigSave::RawTextConfigSave ()
-  : m_os (0)
+    : m_os (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -63,19 +64,26 @@ RawTextConfigSave::Default (void)
   NS_LOG_FUNCTION (this);
   class RawTextDefaultIterator : public AttributeDefaultIterator
   {
-public:
-    RawTextDefaultIterator (std::ostream *os) {
+  public:
+    RawTextDefaultIterator (std::ostream* os)
+    {
       m_os = os;
     }
-    void SetSaveDeprecated (bool saveDeprecated) {
+    void
+    SetSaveDeprecated (bool saveDeprecated)
+    {
       m_saveDeprecated = saveDeprecated;
     }
 
-private:
-    virtual void StartVisitTypeId (std::string name) {
+  private:
+    virtual void
+    StartVisitTypeId (std::string name)
+    {
       m_typeId = name;
     }
-    virtual void DoVisitAttribute (std::string name, std::string defaultValue) {
+    virtual void
+    DoVisitAttribute (std::string name, std::string defaultValue)
+    {
       NS_LOG_DEBUG ("Saving " << m_typeId << "::" << name);
       TypeId tid = TypeId::LookupByName (m_typeId);
       ns3::TypeId::SupportLevel supportLevel = TypeId::SupportLevel::SUPPORTED;
@@ -90,9 +98,8 @@ private:
         }
       if (supportLevel == TypeId::SupportLevel::OBSOLETE)
         {
-          NS_LOG_WARN ("Global attribute "
-                       << m_typeId << "::" << name
-                       << " was not saved because it is OBSOLETE");
+          NS_LOG_WARN ("Global attribute " << m_typeId << "::" << name
+                                           << " was not saved because it is OBSOLETE");
         }
       else if ((supportLevel == TypeId::SupportLevel::DEPRECATED) && (m_saveDeprecated == false))
         {
@@ -104,9 +111,9 @@ private:
           *m_os << "default " << m_typeId << "::" << name << " \"" << defaultValue << "\""
                 << std::endl;
         }
-      }
+    }
     std::string m_typeId;
-    std::ostream *m_os;
+    std::ostream* m_os;
     bool m_saveDeprecated;
   };
 
@@ -132,16 +139,21 @@ RawTextConfigSave::Attributes (void)
   NS_LOG_FUNCTION (this);
   class RawTextAttributeIterator : public AttributeIterator
   {
-public:
-    RawTextAttributeIterator (std::ostream *os)
-      : m_os (os) {}
+  public:
+    RawTextAttributeIterator (std::ostream* os)
+        : m_os (os)
+    {
+    }
     void
-    SetSaveDeprecated (bool saveDeprecated) {
+    SetSaveDeprecated (bool saveDeprecated)
+    {
       m_saveDeprecated = saveDeprecated;
     }
 
-private:
-    virtual void DoVisitAttribute (Ptr<Object> object, std::string name) {
+  private:
+    virtual void
+    DoVisitAttribute (Ptr<Object> object, std::string name)
+    {
       StringValue str;
 
       ns3::TypeId::SupportLevel supportLevel = TypeId::SupportLevel::SUPPORTED;
@@ -173,7 +185,7 @@ private:
           *m_os << "value " << GetCurrentPath () << " \"" << str.Get () << "\"" << std::endl;
         }
     }
-    std::ostream *m_os;
+    std::ostream* m_os;
     bool m_saveDeprecated;
   };
 
@@ -183,7 +195,7 @@ private:
 }
 
 RawTextConfigLoad::RawTextConfigLoad ()
-  : m_is (0)
+    : m_is (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -212,7 +224,7 @@ RawTextConfigLoad::Strip (std::string value)
   std::string::size_type end = value.find ("\"", 1);
   NS_ABORT_MSG_IF (start != 0, "Ill-formed attribute value: " << value);
   NS_ABORT_MSG_IF (end != value.size () - 1, "Ill-formed attribute value: " << value);
-  return value.substr (start+1, end-start-1);
+  return value.substr (start + 1, end - start - 1);
 }
 
 void
@@ -292,15 +304,16 @@ RawTextConfigLoad::Attributes (void)
 }
 
 bool
-RawTextConfigLoad::ParseLine (const std::string &line, std::string &type, std::string &name, std::string &value)
+RawTextConfigLoad::ParseLine (const std::string& line, std::string& type, std::string& name,
+                              std::string& value)
 {
   NS_LOG_FUNCTION (this << line << type << name << value);
 
   // check for blank line
   {
     std::istringstream iss (line);
-    iss >> std::ws;     // remove all blanks line
-    if (!iss.good ())   // eofbit set if no non-blanks
+    iss >> std::ws; // remove all blanks line
+    if (!iss.good ()) // eofbit set if no non-blanks
       {
         return false;
       }
@@ -308,7 +321,7 @@ RawTextConfigLoad::ParseLine (const std::string &line, std::string &type, std::s
 
   if (line.front () == '#')
     {
-      return false;     // comment line
+      return false; // comment line
     }
 
   // for multiline values, append line to value if type and name not empty
@@ -316,7 +329,7 @@ RawTextConfigLoad::ParseLine (const std::string &line, std::string &type, std::s
     {
       std::istringstream iss (line);
       iss >> type >> name >> std::ws;
-      std::getline (iss, value);   // remaining line, includes embedded spaces
+      std::getline (iss, value); // remaining line, includes embedded spaces
     }
   else
     {
@@ -328,6 +341,5 @@ RawTextConfigLoad::ParseLine (const std::string &line, std::string &type, std::s
   // validate value (see Strip method) and set attribute
   return std::count (value.begin (), value.end (), '"') == 2;
 }
-
 
 } // namespace ns3

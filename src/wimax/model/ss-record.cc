@@ -20,11 +20,13 @@
  */
 
 #include "ss-record.h"
+
 #include "service-flow.h"
+
 #include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 SSRecord::SSRecord (void)
 {
   Initialize ();
@@ -77,7 +79,8 @@ SSRecord::SetIPAddress (Ipv4Address IPAddress)
   m_IPAddress = IPAddress;
 }
 
-Ipv4Address SSRecord::GetIPAddress (void)
+Ipv4Address
+SSRecord::GetIPAddress (void)
 {
   return m_IPAddress;
 }
@@ -221,17 +224,20 @@ SSRecord::GetPollMeBit (void) const
 }
 
 void
-SSRecord::AddServiceFlow (ServiceFlow *serviceFlow)
+SSRecord::AddServiceFlow (ServiceFlow* serviceFlow)
 {
   m_serviceFlows->push_back (serviceFlow);
 }
 
-std::vector<ServiceFlow*> SSRecord::GetServiceFlows (enum ServiceFlow::SchedulingType schedulingType) const
+std::vector<ServiceFlow*>
+SSRecord::GetServiceFlows (enum ServiceFlow::SchedulingType schedulingType) const
 {
   std::vector<ServiceFlow*> tmpServiceFlows;
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
-      if (((*iter)->GetSchedulingType () == schedulingType) || (schedulingType == ServiceFlow::SF_TYPE_ALL))
+      if (((*iter)->GetSchedulingType () == schedulingType)
+          || (schedulingType == ServiceFlow::SF_TYPE_ALL))
         {
           tmpServiceFlows.push_back ((*iter));
         }
@@ -254,7 +260,8 @@ SSRecord::GetIsBroadcastSS (void)
 bool
 SSRecord::GetHasServiceFlowUgs (void) const
 {
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
       if ((*iter)->GetSchedulingType () == ServiceFlow::SF_TYPE_UGS)
         {
@@ -267,7 +274,8 @@ SSRecord::GetHasServiceFlowUgs (void) const
 bool
 SSRecord::GetHasServiceFlowRtps (void) const
 {
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
       if ((*iter)->GetSchedulingType () == ServiceFlow::SF_TYPE_RTPS)
         {
@@ -280,7 +288,8 @@ SSRecord::GetHasServiceFlowRtps (void) const
 bool
 SSRecord::GetHasServiceFlowNrtps (void) const
 {
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
       if ((*iter)->GetSchedulingType () == ServiceFlow::SF_TYPE_NRTPS)
         {
@@ -293,7 +302,8 @@ SSRecord::GetHasServiceFlowNrtps (void) const
 bool
 SSRecord::GetHasServiceFlowBe (void) const
 {
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
       if ((*iter)->GetSchedulingType () == ServiceFlow::SF_TYPE_BE)
         {
@@ -309,7 +319,8 @@ SSRecord::SetSfTransactionId (uint16_t sfTransactionId)
   m_sfTransactionId = sfTransactionId;
 }
 
-uint16_t SSRecord::GetSfTransactionId (void) const
+uint16_t
+SSRecord::GetSfTransactionId (void) const
 {
   return m_sfTransactionId;
 }

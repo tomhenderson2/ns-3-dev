@@ -21,16 +21,17 @@
 #ifndef PACKET_SOCKET_H
 #define PACKET_SOCKET_H
 
-#include <stdint.h>
-#include <queue>
 #include "ns3/callback.h"
-#include "ns3/traced-callback.h"
+#include "ns3/net-device.h"
 #include "ns3/ptr.h"
 #include "ns3/socket.h"
-#include "ns3/net-device.h"
+#include "ns3/traced-callback.h"
 
-namespace ns3 {
+#include <queue>
+#include <stdint.h>
 
+namespace ns3
+{
 class Node;
 class Packet;
 class NetDevice;
@@ -134,21 +135,20 @@ public:
    * \param address the packet socket address
    * \returns 0 on success, -1 on failure.
    */
-  virtual int Bind (const Address & address);
+  virtual int Bind (const Address& address);
   virtual int Close (void);
   virtual int ShutdownSend (void);
   virtual int ShutdownRecv (void);
-  virtual int Connect (const Address &address);
+  virtual int Connect (const Address& address);
   virtual int Listen (void);
   virtual uint32_t GetTxAvailable (void) const;
   virtual int Send (Ptr<Packet> p, uint32_t flags);
-  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address &toAddress);
+  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress);
   virtual uint32_t GetRxAvailable (void) const;
   virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags);
-  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags,
-                                Address &fromAddress);
-  virtual int GetSockName (Address &address) const;
-  virtual int GetPeerName (Address &address) const;
+  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress);
+  virtual int GetSockName (Address& address) const;
+  virtual int GetPeerName (Address& address) const;
   virtual bool SetAllowBroadcast (bool allowBroadcast);
   virtual bool GetAllowBroadcast () const;
 
@@ -163,16 +163,15 @@ private:
    * \param to destination address
    * \param packetType packet type
    */
-  void ForwardUp (Ptr<NetDevice> device, Ptr<const Packet> packet,
-                  uint16_t protocol, const Address &from, const Address &to,
-                  NetDevice::PacketType packetType);
+  void ForwardUp (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol,
+                  const Address& from, const Address& to, NetDevice::PacketType packetType);
   /**
    * \brief Bind the socket to the NetDevice and register the
    *        protocol handler specified in the address.
    * \param address the packet socket address
    * \returns 0 on success, -1 on failure.
    */
-  int DoBind (const PacketSocketAddress &address);
+  int DoBind (const PacketSocketAddress& address);
 
   /**
    * \brief Get the minimum MTU supported by the NetDevices bound to a specific address
@@ -185,36 +184,37 @@ private:
   /**
    * \brief States of the socket
    */
-  enum State {
+  enum State
+  {
     STATE_OPEN,
-    STATE_BOUND,     // open and bound
+    STATE_BOUND, // open and bound
     STATE_CONNECTED, // open, bound and connected
     STATE_CLOSED
   };
 
-  Ptr<Node> m_node;         //!< the associated node
+  Ptr<Node> m_node; //!< the associated node
   mutable enum SocketErrno m_errno; //!< Socket error code
-  bool m_shutdownSend;      //!< Send no longer allowed
-  bool m_shutdownRecv;      //!< Receive no longer allowed
-  enum State m_state;       //!< Socket state
-  uint16_t m_protocol;      //!< Socket protocol
-  bool m_isSingleDevice;    //!< Is bound to a single netDevice
-  uint32_t m_device;        //!< index of the bound NetDevice
-  Address m_destAddr;       //!< Default destination address
+  bool m_shutdownSend; //!< Send no longer allowed
+  bool m_shutdownRecv; //!< Receive no longer allowed
+  enum State m_state; //!< Socket state
+  uint16_t m_protocol; //!< Socket protocol
+  bool m_isSingleDevice; //!< Is bound to a single netDevice
+  uint32_t m_device; //!< index of the bound NetDevice
+  Address m_destAddr; //!< Default destination address
 
-  std::queue<std::pair<Ptr<Packet>, Address> > m_deliveryQueue; //!< Rx queue
+  std::queue<std::pair<Ptr<Packet>, Address>> m_deliveryQueue; //!< Rx queue
   uint32_t m_rxAvailable; //!< Rx queue size [Bytes]
 
   /// Traced callback: dropped packets
-  TracedCallback<Ptr<const Packet> > m_dropTrace;
+  TracedCallback<Ptr<const Packet>> m_dropTrace;
 
   // Socket options (attributes)
   uint32_t m_rcvBufSize; //!< Rx buffer size [Bytes]
-
 };
 
 /**
- * \brief  This class implements a tag that carries the dest address of a packet and the packet type.
+ * \brief  This class implements a tag that carries the dest address of a packet and the packet
+ * type.
  */
 class PacketSocketTag : public Tag
 {
@@ -237,7 +237,7 @@ public:
    * Set the destination address of the corresponding packet
    * @param a the destination address of the corresponding packet
    */
-  void SetDestAddress(Address a);
+  void SetDestAddress (Address a);
   /**
    * Get the destination address of the corresponding packet
    * @return the destination address of the corresponding packet
@@ -253,14 +253,15 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   NetDevice::PacketType m_packetType; //!< Packet type
   Address m_destAddr; //!< Destination address
 };
 /**
- * \brief  This class implements a tag that carries the ns3 device name from where a packet is coming.
+ * \brief  This class implements a tag that carries the ns3 device name from where a packet is
+ * coming.
  */
 class DeviceNameTag : public Tag
 {
@@ -288,7 +289,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   std::string m_deviceName; //!< Device name
@@ -297,5 +298,3 @@ private:
 } // namespace ns3
 
 #endif /* PACKET_SOCKET_H */
-
-

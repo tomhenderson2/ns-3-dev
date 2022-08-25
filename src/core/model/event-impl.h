@@ -20,8 +20,9 @@
 #ifndef EVENT_IMPL_H
 #define EVENT_IMPL_H
 
-#include <stdint.h>
 #include "simple-ref-count.h"
+
+#include <stdint.h>
 
 /**
  * \file
@@ -29,8 +30,8 @@
  * ns3::EventImpl declarations.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup events
  * \brief A simulation event.
@@ -76,7 +77,7 @@ protected:
   virtual void Notify (void) = 0;
 
 private:
-  bool m_cancel;  /**< Has this event been cancelled. */
+  bool m_cancel; /**< Has this event been cancelled. */
 };
 
 } // namespace ns3

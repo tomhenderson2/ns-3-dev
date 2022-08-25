@@ -31,23 +31,23 @@
 // //
 // // - Tracing of queues and packet receptions to file "fragmentation-ipv6-PMTU.tr"
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/internet-apps-module.h"
-#include "ns3/ipv6-static-routing-helper.h"
-
+#include "ns3/internet-module.h"
 #include "ns3/ipv6-routing-table-entry.h"
+#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("FragmentationIpv6PmtuExample");
 
 int
-main (int argc, char **argv)
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -85,16 +85,16 @@ main (int argc, char **argv)
   csma.SetChannelAttribute ("DataRate", DataRateValue (5000000));
   csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
   csma.SetDeviceAttribute ("Mtu", UintegerValue (2000));
-  NetDeviceContainer d2 = csma.Install (net2);  // CSMA Network with MTU 2000
+  NetDeviceContainer d2 = csma.Install (net2); // CSMA Network with MTU 2000
 
   csma.SetDeviceAttribute ("Mtu", UintegerValue (5000));
-  NetDeviceContainer d1 = csma.Install (net1);  // CSMA Network with MTU 5000
+  NetDeviceContainer d1 = csma.Install (net1); // CSMA Network with MTU 5000
 
   PointToPointHelper pointToPoint;
   pointToPoint.SetDeviceAttribute ("DataRate", DataRateValue (5000000));
   pointToPoint.SetChannelAttribute ("Delay", StringValue ("2ms"));
   pointToPoint.SetDeviceAttribute ("Mtu", UintegerValue (1500));
-  NetDeviceContainer d3 = pointToPoint.Install (net3);  // P2P Network with MTU 1500
+  NetDeviceContainer d3 = pointToPoint.Install (net3); // P2P Network with MTU 1500
 
   NS_LOG_INFO ("Create networks and assign IPv6 Addresses.");
   Ipv6AddressHelper ipv6;

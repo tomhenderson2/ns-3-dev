@@ -21,17 +21,16 @@
 
 #include <cmath>
 #include <cstddef>
-#include <ns3/spectrum-model.h>
-#include <ns3/log.h>
 #include <ns3/assert.h>
+#include <ns3/log.h>
+#include <ns3/spectrum-model.h>
 
-
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SpectrumModel");
 
-bool operator== (const SpectrumModel& lhs, const SpectrumModel& rhs)
+bool
+operator== (const SpectrumModel& lhs, const SpectrumModel& rhs)
 {
   return (lhs.m_uid == rhs.m_uid);
 }
@@ -43,27 +42,26 @@ SpectrumModel::SpectrumModel (const std::vector<double>& centerFreqs)
   NS_ASSERT (centerFreqs.size () > 1);
   m_uid = ++m_uidCount;
 
-  for (std::vector<double>::const_iterator it = centerFreqs.begin ();
-       it != centerFreqs.end ();
+  for (std::vector<double>::const_iterator it = centerFreqs.begin (); it != centerFreqs.end ();
        ++it)
     {
       BandInfo e;
       e.fc = *it;
-      if (it ==  centerFreqs.begin ())
+      if (it == centerFreqs.begin ())
         {
           double delta = ((*(it + 1)) - (*it)) / 2;
-          e.fl =  *it - delta;
-          e.fh =  *it + delta;
+          e.fl = *it - delta;
+          e.fh = *it + delta;
         }
-      else if (it == centerFreqs.end () - 1 )
+      else if (it == centerFreqs.end () - 1)
         {
           double delta = ((*it) - (*(it - 1))) / 2;
-          e.fl  =  *it - delta;
-          e.fh =  *it + delta;
+          e.fl = *it - delta;
+          e.fh = *it + delta;
         }
       else
         {
-          e.fl  = ((*it) + (*(it - 1))) / 2;
+          e.fl = ((*it) + (*(it - 1))) / 2;
           e.fh = ((*(it + 1)) + (*it)) / 2;
         }
       m_bands.push_back (e);
@@ -78,7 +76,7 @@ SpectrumModel::SpectrumModel (const Bands& bands)
 }
 
 SpectrumModel::SpectrumModel (Bands&& bands)
-  : m_bands (std::move (bands))
+    : m_bands (std::move (bands))
 {
   m_uid = ++m_uidCount;
   NS_LOG_INFO ("creating new SpectrumModel, m_uid=" << m_uid);
@@ -109,15 +107,11 @@ SpectrumModel::GetUid () const
 }
 
 bool
-SpectrumModel::IsOrthogonal (const SpectrumModel &other) const
+SpectrumModel::IsOrthogonal (const SpectrumModel& other) const
 {
-  for (Bands::const_iterator myIt = Begin ();
-       myIt != End ();
-       ++myIt)
+  for (Bands::const_iterator myIt = Begin (); myIt != End (); ++myIt)
     {
-      for (Bands::const_iterator otherIt = other.Begin ();
-           otherIt != other.End ();
-           ++otherIt)
+      for (Bands::const_iterator otherIt = other.Begin (); otherIt != other.End (); ++otherIt)
         {
           if (std::max (myIt->fl, otherIt->fl) < std::min (myIt->fh, otherIt->fh))
             {
@@ -127,6 +121,5 @@ SpectrumModel::IsOrthogonal (const SpectrumModel &other) const
     }
   return true;
 }
-
 
 } // namespace ns3

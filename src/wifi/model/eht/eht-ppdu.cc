@@ -18,20 +18,23 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/wifi-psdu.h"
-#include "eht-phy.h"
 #include "eht-ppdu.h"
 
-namespace ns3 {
+#include "eht-phy.h"
+#include "ns3/log.h"
+#include "ns3/wifi-psdu.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("EhtPpdu");
 
-EhtPpdu::EhtPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, uint16_t txCenterFreq,
-                  Time ppduDuration, WifiPhyBand band, uint64_t uid, TxPsdFlag flag, uint8_t p20Index)
-  : HePpdu (psdus, txVector, txCenterFreq, ppduDuration, band, uid, flag, p20Index)
+EhtPpdu::EhtPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector,
+                  uint16_t txCenterFreq, Time ppduDuration, WifiPhyBand band, uint64_t uid,
+                  TxPsdFlag flag, uint8_t p20Index)
+    : HePpdu (psdus, txVector, txCenterFreq, ppduDuration, band, uid, flag, p20Index)
 {
-  NS_LOG_FUNCTION (this << psdus << txVector << txCenterFreq << ppduDuration << band << uid << flag << p20Index);
+  NS_LOG_FUNCTION (this << psdus << txVector << txCenterFreq << ppduDuration << band << uid << flag
+                        << p20Index);
 }
 
 EhtPpdu::~EhtPpdu ()
@@ -48,13 +51,13 @@ EhtPpdu::GetType (void) const
     }
   switch (m_preamble)
     {
-      case WIFI_PREAMBLE_EHT_MU:
-        return WIFI_PPDU_TYPE_DL_MU;
-      case WIFI_PREAMBLE_EHT_TB:
-        return WIFI_PPDU_TYPE_UL_MU;
-      default:
-        NS_ASSERT_MSG (false, "invalid preamble " << m_preamble);
-        return WIFI_PPDU_TYPE_SU;
+    case WIFI_PREAMBLE_EHT_MU:
+      return WIFI_PPDU_TYPE_DL_MU;
+    case WIFI_PREAMBLE_EHT_TB:
+      return WIFI_PPDU_TYPE_UL_MU;
+    default:
+      NS_ASSERT_MSG (false, "invalid preamble " << m_preamble);
+      return WIFI_PPDU_TYPE_SU;
     }
 }
 
@@ -96,4 +99,4 @@ EhtPpdu::Copy (void) const
   return ns3::Copy (Ptr (this));
 }
 
-} //namespace ns3
+} // namespace ns3

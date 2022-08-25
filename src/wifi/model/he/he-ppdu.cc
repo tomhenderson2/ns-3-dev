@@ -20,40 +20,44 @@
  *         Sébastien Deronne <sebastien.deronne@gmail.com> (HeSigHeader)
  */
 
+#include "he-ppdu.h"
+
+#include "he-phy.h"
+#include "ns3/log.h"
 #include "ns3/wifi-phy.h"
 #include "ns3/wifi-psdu.h"
 #include "ns3/wifi-utils.h"
-#include "he-phy.h"
-#include "he-ppdu.h"
-#include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("HePpdu");
 
-std::ostream& operator<< (std::ostream& os, const HePpdu::TxPsdFlag &flag)
+std::ostream&
+operator<< (std::ostream& os, const HePpdu::TxPsdFlag& flag)
 {
   switch (flag)
     {
-      case HePpdu::PSD_NON_HE_TB:
-        return (os << "PSD_NON_HE_TB");
-      case HePpdu::PSD_HE_TB_NON_OFDMA_PORTION:
-        return (os << "PSD_HE_TB_NON_OFDMA_PORTION");
-      case HePpdu::PSD_HE_TB_OFDMA_PORTION:
-        return (os << "PSD_HE_TB_OFDMA_PORTION");
-      default:
-        NS_FATAL_ERROR ("Invalid PSD flag");
-        return (os << "INVALID");
+    case HePpdu::PSD_NON_HE_TB:
+      return (os << "PSD_NON_HE_TB");
+    case HePpdu::PSD_HE_TB_NON_OFDMA_PORTION:
+      return (os << "PSD_HE_TB_NON_OFDMA_PORTION");
+    case HePpdu::PSD_HE_TB_OFDMA_PORTION:
+      return (os << "PSD_HE_TB_OFDMA_PORTION");
+    default:
+      NS_FATAL_ERROR ("Invalid PSD flag");
+      return (os << "INVALID");
     }
 }
 
-HePpdu::HePpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, uint16_t txCenterFreq,
+HePpdu::HePpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector, uint16_t txCenterFreq,
                 Time ppduDuration, WifiPhyBand band, uint64_t uid, TxPsdFlag flag, uint8_t p20Index)
-  : OfdmPpdu (psdus.begin ()->second, txVector, txCenterFreq, band, uid, false) //don't instantiate LSigHeader of OfdmPpdu
+    : OfdmPpdu (psdus.begin ()->second, txVector, txCenterFreq, band, uid,
+                false) // don't instantiate LSigHeader of OfdmPpdu
 {
-  NS_LOG_FUNCTION (this << psdus << txVector << txCenterFreq << ppduDuration << band << uid << flag);
+  NS_LOG_FUNCTION (this << psdus << txVector << txCenterFreq << ppduDuration << band << uid
+                        << flag);
 
-  //overwrite with map (since only first element used by OfdmPpdu)
+  // overwrite with map (since only first element used by OfdmPpdu)
   m_psdus.begin ()->second = 0;
   m_psdus.clear ();
   m_psdus = psdus;
@@ -73,7 +77,8 @@ HePpdu::HePpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, ui
 
 HePpdu::HePpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t txCenterFreq,
                 Time ppduDuration, WifiPhyBand band, uint64_t uid)
-  : OfdmPpdu (psdu, txVector, txCenterFreq, band, uid, false) //don't instantiate LSigHeader of OfdmPpdu
+    : OfdmPpdu (psdu, txVector, txCenterFreq, band, uid,
+                false) // don't instantiate LSigHeader of OfdmPpdu
 {
   NS_LOG_FUNCTION (this << psdu << txVector << txCenterFreq << ppduDuration << band << uid);
   NS_ASSERT (!IsMu ());
@@ -95,7 +100,12 @@ HePpdu::SetPhyHeaders (const WifiTxVector& txVector, Time ppduDuration)
       sigExtension = 6;
     }
   uint8_t m = IsDlMu () ? 1 : 2;
-  uint16_t length = ((ceil ((static_cast<double> (ppduDuration.GetNanoSeconds () - (20 * 1000) - (sigExtension * 1000)) / 1000) / 4.0) * 3) - 3 - m);
+  uint16_t length = ((ceil ((static_cast<double> (ppduDuration.GetNanoSeconds () - (20 * 1000)
+                                                  - (sigExtension * 1000))
+                             / 1000)
+                            / 4.0)
+                      * 3)
+                     - 3 - m);
   m_lSig.SetLength (length);
   if (txVector.IsDlMu ())
     {
@@ -108,7 +118,7 @@ HePpdu::SetPhyHeaders (const WifiTxVector& txVector, Time ppduDuration)
     }
   m_heSig.SetBssColor (txVector.GetBssColor ());
   m_heSig.SetChannelWidth (m_channelWidth);
-  m_heSig.SetGuardIntervalAndLtfSize (txVector.GetGuardInterval (), 2/*NLTF currently unused*/);
+  m_heSig.SetGuardIntervalAndLtfSize (txVector.GetGuardInterval (), 2 /*NLTF currently unused*/);
 }
 
 WifiTxVector
@@ -143,10 +153,14 @@ HePpdu::GetTxDuration (void) const
       sigExtension = 6;
     }
   uint8_t m = IsDlMu () ? 1 : 2;
-  //Equation 27-11 of IEEE P802.11ax/D4.0
-  Time calculatedDuration = MicroSeconds (((ceil (static_cast<double> (m_lSig.GetLength () + 3 + m) / 3)) * 4) + 20 + sigExtension);
+  // Equation 27-11 of IEEE P802.11ax/D4.0
+  Time calculatedDuration = MicroSeconds (
+      ((ceil (static_cast<double> (m_lSig.GetLength () + 3 + m) / 3)) * 4) + 20 + sigExtension);
   NS_ASSERT (calculatedDuration > preambleDuration);
-  uint32_t nSymbols = floor (static_cast<double> ((calculatedDuration - preambleDuration).GetNanoSeconds () - (sigExtension * 1000)) / tSymbol.GetNanoSeconds ());
+  uint32_t nSymbols
+      = floor (static_cast<double> ((calculatedDuration - preambleDuration).GetNanoSeconds ()
+                                    - (sigExtension * 1000))
+               / tSymbol.GetNanoSeconds ());
   ppduDuration = preambleDuration + (nSymbols * tSymbol) + MicroSeconds (sigExtension);
   return ppduDuration;
 }
@@ -162,12 +176,12 @@ HePpdu::GetType (void) const
 {
   switch (m_preamble)
     {
-      case WIFI_PREAMBLE_HE_MU:
-        return WIFI_PPDU_TYPE_DL_MU;
-      case WIFI_PREAMBLE_HE_TB:
-        return WIFI_PPDU_TYPE_UL_MU;
-      default:
-        return WIFI_PPDU_TYPE_SU;
+    case WIFI_PREAMBLE_HE_MU:
+      return WIFI_PPDU_TYPE_DL_MU;
+    case WIFI_PREAMBLE_HE_TB:
+      return WIFI_PPDU_TYPE_UL_MU;
+    default:
+      return WIFI_PPDU_TYPE_SU;
     }
 }
 
@@ -289,15 +303,15 @@ HePpdu::PrintPayload (void) const
 }
 
 HePpdu::HeSigHeader::HeSigHeader ()
-  : m_format (1),
-    m_bssColor (0),
-    m_ul_dl (0),
-    m_mcs (0),
-    m_spatialReuse (0),
-    m_bandwidth (0),
-    m_gi_ltf_size (0),
-    m_nsts (0),
-    m_mu (false)
+    : m_format (1)
+    , m_bssColor (0)
+    , m_ul_dl (0)
+    , m_mcs (0)
+    , m_spatialReuse (0)
+    , m_bandwidth (0)
+    , m_gi_ltf_size (0)
+    , m_nsts (0)
+    , m_mu (false)
 {
 }
 
@@ -309,10 +323,9 @@ TypeId
 HePpdu::HeSigHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::HeSigHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<HeSigHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<HeSigHeader> ();
   return tid;
 }
 
@@ -323,25 +336,21 @@ HePpdu::HeSigHeader::GetInstanceTypeId (void) const
 }
 
 void
-HePpdu::HeSigHeader::Print (std::ostream &os) const
+HePpdu::HeSigHeader::Print (std::ostream& os) const
 {
-  os << "MCS=" << +m_mcs
-     << " CHANNEL_WIDTH=" << GetChannelWidth ()
-     << " GI=" << GetGuardInterval ()
-     << " NSTS=" << +m_nsts
-     << " BSSColor=" << +m_bssColor
-     << " MU=" << +m_mu;
+  os << "MCS=" << +m_mcs << " CHANNEL_WIDTH=" << GetChannelWidth () << " GI=" << GetGuardInterval ()
+     << " NSTS=" << +m_nsts << " BSSColor=" << +m_bssColor << " MU=" << +m_mu;
 }
 
 uint32_t
 HePpdu::HeSigHeader::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  size += 4; //HE-SIG-A1
-  size += 4; //HE-SIG-A2
+  size += 4; // HE-SIG-A1
+  size += 4; // HE-SIG-A2
   if (m_mu)
     {
-      size += 1; //HE-SIG-B
+      size += 1; // HE-SIG-B
     }
   return size;
 }
@@ -446,7 +455,7 @@ HePpdu::HeSigHeader::GetGuardInterval (void) const
 {
   if (m_gi_ltf_size == 3)
     {
-      //we currently do not consider DCM nor STBC fields
+      // we currently do not consider DCM nor STBC fields
       return 3200;
     }
   else if (m_gi_ltf_size == 2)
@@ -475,13 +484,13 @@ HePpdu::HeSigHeader::GetNStreams (void) const
 void
 HePpdu::HeSigHeader::Serialize (Buffer::Iterator start) const
 {
-  //HE-SIG-A1
+  // HE-SIG-A1
   uint8_t byte = m_format & 0x01;
   byte |= ((m_ul_dl & 0x01) << 2);
   byte |= ((m_mcs & 0x0f) << 3);
   start.WriteU8 (byte);
   uint16_t bytes = (m_bssColor & 0x3f);
-  bytes |= (0x01 << 6); //Reserved set to 1
+  bytes |= (0x01 << 6); // Reserved set to 1
   bytes |= ((m_spatialReuse & 0x0f) << 7);
   bytes |= ((m_bandwidth & 0x03) << 11);
   bytes |= ((m_gi_ltf_size & 0x03) << 13);
@@ -489,14 +498,14 @@ HePpdu::HeSigHeader::Serialize (Buffer::Iterator start) const
   start.WriteU16 (bytes);
   start.WriteU8 ((m_nsts >> 1) & 0x03);
 
-  //HE-SIG-A2
+  // HE-SIG-A2
   uint32_t sigA2 = 0;
-  sigA2 |= (0x01 << 14); //Set Reserved bit #14 to 1
+  sigA2 |= (0x01 << 14); // Set Reserved bit #14 to 1
   start.WriteU32 (sigA2);
 
   if (m_mu)
     {
-      //HE-SIG-B
+      // HE-SIG-B
       start.WriteU8 (0);
     }
 }
@@ -506,7 +515,7 @@ HePpdu::HeSigHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
-  //HE-SIG-A1
+  // HE-SIG-A1
   uint8_t byte = i.ReadU8 ();
   m_format = (byte & 0x01);
   m_ul_dl = ((byte >> 2) & 0x01);
@@ -520,16 +529,16 @@ HePpdu::HeSigHeader::Deserialize (Buffer::Iterator start)
   byte = i.ReadU8 ();
   m_nsts |= (byte & 0x03) << 1;
 
-  //HE-SIG-A2
+  // HE-SIG-A2
   i.ReadU32 ();
 
   if (m_mu)
     {
-      //HE-SIG-B
+      // HE-SIG-B
       i.ReadU8 ();
     }
 
   return i.GetDistanceFrom (start);
 }
 
-} //namespace ns3
+} // namespace ns3

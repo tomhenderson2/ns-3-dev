@@ -18,17 +18,16 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "global-value.h"
-#include "fatal-error.h"
+
 #include "attribute.h"
+#include "fatal-error.h"
+#include "log.h"
+#include "ns3/core-config.h"
 #include "string.h"
 #include "uinteger.h"
-#include "log.h"
 
-#include "ns3/core-config.h"
-
-#include <cstdlib>  // getenv
-#include <cstring>  // strlen
-
+#include <cstdlib> // getenv
+#include <cstring> // strlen
 
 /**
  * \file
@@ -36,23 +35,22 @@
  * ns3::GlobalValue implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("GlobalValue");
 
-GlobalValue::GlobalValue (std::string name, std::string help,
-                          const AttributeValue &initialValue,
+GlobalValue::GlobalValue (std::string name, std::string help, const AttributeValue& initialValue,
                           Ptr<const AttributeChecker> checker)
-  : m_name (name),
-    m_help (help),
-    m_initialValue (0),
-    m_currentValue (0),
-    m_checker (checker)
+    : m_name (name)
+    , m_help (help)
+    , m_initialValue (0)
+    , m_currentValue (0)
+    , m_checker (checker)
 {
   NS_LOG_FUNCTION (name << help << &initialValue << checker);
   if (!m_checker)
     {
-      NS_FATAL_ERROR ("Checker should not be zero on " << name );
+      NS_FATAL_ERROR ("Checker should not be zero on " << name);
     }
   m_initialValue = m_checker->CreateValidValue (initialValue);
   m_currentValue = m_initialValue;
@@ -69,7 +67,7 @@ GlobalValue::InitializeFromEnv (void)
 {
   NS_LOG_FUNCTION (this);
 
-  const char *envVar = getenv ("NS_GLOBAL_VALUE");
+  const char* envVar = getenv ("NS_GLOBAL_VALUE");
   if (envVar == 0 || std::strlen (envVar) == 0)
     {
       return;
@@ -114,7 +112,7 @@ GlobalValue::GetHelp (void) const
   return m_help;
 }
 void
-GlobalValue::GetValue (AttributeValue &value) const
+GlobalValue::GetValue (AttributeValue& value) const
 {
   NS_LOG_FUNCTION (&value);
   bool ok = m_checker->Copy (*m_currentValue, value);
@@ -122,7 +120,7 @@ GlobalValue::GetValue (AttributeValue &value) const
     {
       return;
     }
-  StringValue *str = dynamic_cast<StringValue *> (&value);
+  StringValue* str = dynamic_cast<StringValue*> (&value);
   if (str == 0)
     {
       NS_FATAL_ERROR ("GlobalValue name=" << m_name << ": input value is not a string");
@@ -138,7 +136,7 @@ GlobalValue::GetChecker (void) const
 }
 
 bool
-GlobalValue::SetValue (const AttributeValue &value)
+GlobalValue::SetValue (const AttributeValue& value)
 {
   NS_LOG_FUNCTION (&value);
 
@@ -152,7 +150,7 @@ GlobalValue::SetValue (const AttributeValue &value)
 }
 
 void
-GlobalValue::Bind (std::string name, const AttributeValue &value)
+GlobalValue::Bind (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (name << &value);
 
@@ -170,7 +168,7 @@ GlobalValue::Bind (std::string name, const AttributeValue &value)
   NS_FATAL_ERROR ("Non-existant global value: " << name);
 }
 bool
-GlobalValue::BindFailSafe (std::string name, const AttributeValue &value)
+GlobalValue::BindFailSafe (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (name << &value);
 
@@ -205,7 +203,7 @@ GlobalValue::ResetInitialValue (void)
 }
 
 bool
-GlobalValue::GetValueByNameFailSafe (std::string name, AttributeValue &value)
+GlobalValue::GetValueByNameFailSafe (std::string name, AttributeValue& value)
 {
   NS_LOG_FUNCTION (name << &value);
   for (GlobalValue::Iterator gvit = GlobalValue::Begin (); gvit != GlobalValue::End (); ++gvit)
@@ -220,7 +218,7 @@ GlobalValue::GetValueByNameFailSafe (std::string name, AttributeValue &value)
 }
 
 void
-GlobalValue::GetValueByName (std::string name, AttributeValue &value)
+GlobalValue::GetValueByName (std::string name, AttributeValue& value)
 {
   NS_LOG_FUNCTION (name << &value);
   if (!GetValueByNameFailSafe (name, value))
@@ -229,7 +227,7 @@ GlobalValue::GetValueByName (std::string name, AttributeValue &value)
     }
 }
 
-GlobalValue::Vector *
+GlobalValue::Vector*
 GlobalValue::GetVector (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
@@ -238,4 +236,3 @@ GlobalValue::GetVector (void)
 }
 
 } // namespace ns3
-

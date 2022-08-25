@@ -22,12 +22,12 @@
 
 #include "constant-velocity-helper.h"
 #include "mobility-model.h"
-#include "position-allocator.h"
 #include "ns3/ptr.h"
 #include "ns3/random-variable-stream.h"
+#include "position-allocator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  * \brief Steady-state random waypoint mobility model.
@@ -61,8 +61,10 @@ public:
    */
   static TypeId GetTypeId (void);
   SteadyStateRandomWaypointMobilityModel ();
+
 protected:
   virtual void DoInitialize (void);
+
 private:
   /**
    * Configure random variables based on attributes; calculate the steady
@@ -75,7 +77,7 @@ private:
    * Start() event at that time.
    * \param destination the destination to move to
    */
-  void SteadyStateBeginWalk (const Vector &destination);
+  void SteadyStateBeginWalk (const Vector& destination);
   /**
    * Start a pause period and schedule the ending of the pause
    */
@@ -85,7 +87,7 @@ private:
    */
   void BeginWalk (void);
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
   virtual int64_t DoAssignStreams (int64_t);
 

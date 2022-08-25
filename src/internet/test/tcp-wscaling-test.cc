@@ -17,16 +17,15 @@
  *
  */
 
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/tcp-header.h"
+#include "ns3/tcp-rx-buffer.h"
+#include "ns3/tcp-tx-buffer.h"
 #include "ns3/test.h"
 #include "tcp-general-test.h"
-#include "ns3/node.h"
-#include "ns3/log.h"
-#include "ns3/tcp-header.h"
-#include "ns3/tcp-tx-buffer.h"
-#include "ns3/tcp-rx-buffer.h"
 
 using namespace ns3;
-
 
 NS_LOG_COMPONENT_DEFINE ("WScalingTestSuite");
 
@@ -58,25 +57,23 @@ public:
    * \param maxSndBufferSize Maximum sender buffer size.
    * \param name Test description.
    */
-  WScalingTestCase (WScalingTestCase::Configuration conf,
-                    uint32_t maxRcvBufferSize,
+  WScalingTestCase (WScalingTestCase::Configuration conf, uint32_t maxRcvBufferSize,
                     uint32_t maxSndBufferSize, std::string name);
 
 protected:
   virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
 
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
 
-  Configuration m_configuration;  //!< Test configuration.
-  uint32_t m_maxRcvBufferSize;    //!< Maximum receiver buffer size.
-  uint32_t m_maxSndBufferSize;    //!< Maximum sender buffer size.
+  Configuration m_configuration; //!< Test configuration.
+  uint32_t m_maxRcvBufferSize; //!< Maximum receiver buffer size.
+  uint32_t m_maxSndBufferSize; //!< Maximum sender buffer size.
 };
 
-WScalingTestCase::WScalingTestCase (WScalingTestCase::Configuration conf,
-                                    uint32_t maxRcvBufferSize,
+WScalingTestCase::WScalingTestCase (WScalingTestCase::Configuration conf, uint32_t maxRcvBufferSize,
                                     uint32_t maxSndBufferSize, std::string name)
-  : TcpGeneralTest (name)
+    : TcpGeneralTest (name)
 {
   m_configuration = conf;
   m_maxRcvBufferSize = maxRcvBufferSize;
@@ -138,11 +135,11 @@ WScalingTestCase::CreateSenderSocket (Ptr<Node> node)
 }
 
 void
-WScalingTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+WScalingTestCase::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_INFO (h);
 
-  if (! (h.GetFlags() & TcpHeader::SYN))
+  if (!(h.GetFlags () & TcpHeader::SYN))
     {
       NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::WINSCALE), false,
                              "wscale present in non-SYN packets");
@@ -226,22 +223,35 @@ class TcpWScalingTestSuite : public TestSuite
 {
 public:
   TcpWScalingTestSuite ()
-    : TestSuite ("tcp-wscaling", UNIT)
+      : TestSuite ("tcp-wscaling", UNIT)
   {
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 200000, 65535, "WS only server"), TestCase::QUICK);
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 65535, 65535, "Window scaling not used, all enabled"), TestCase::QUICK);
-    AddTestCase (new WScalingTestCase (WScalingTestCase::DISABLED, 65535, 65535, "WS disabled"), TestCase::QUICK);
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED_SENDER, 65535, 65535, "WS enabled client"), TestCase::QUICK);
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED_RECEIVER, 65535, 65535, "WS disabled client"), TestCase::QUICK);
+    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 200000, 65535, "WS only server"),
+                 TestCase::QUICK);
+    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 65535, 65535,
+                                       "Window scaling not used, all enabled"),
+                 TestCase::QUICK);
+    AddTestCase (new WScalingTestCase (WScalingTestCase::DISABLED, 65535, 65535, "WS disabled"),
+                 TestCase::QUICK);
+    AddTestCase (
+        new WScalingTestCase (WScalingTestCase::ENABLED_SENDER, 65535, 65535, "WS enabled client"),
+        TestCase::QUICK);
+    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED_RECEIVER, 65535, 65535,
+                                       "WS disabled client"),
+                 TestCase::QUICK);
 
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 65535, 200000, "WS only client"), TestCase::QUICK);
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 131072, 65535, "WS only server"), TestCase::QUICK);
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 65535, 131072, "WS only client"), TestCase::QUICK);
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 4000, 4000, "WS small window, all"), TestCase::QUICK);
-    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED_SENDER, 4000, 4000, "WS small window, sender"), TestCase::QUICK);
+    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 65535, 200000, "WS only client"),
+                 TestCase::QUICK);
+    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 131072, 65535, "WS only server"),
+                 TestCase::QUICK);
+    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED, 65535, 131072, "WS only client"),
+                 TestCase::QUICK);
+    AddTestCase (
+        new WScalingTestCase (WScalingTestCase::ENABLED, 4000, 4000, "WS small window, all"),
+        TestCase::QUICK);
+    AddTestCase (new WScalingTestCase (WScalingTestCase::ENABLED_SENDER, 4000, 4000,
+                                       "WS small window, sender"),
+                 TestCase::QUICK);
   }
-
 };
 
 static TcpWScalingTestSuite g_tcpWScalingTestSuite; //!< Static variable for test initialization
-

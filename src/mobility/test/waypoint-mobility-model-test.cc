@@ -18,11 +18,11 @@
  * Author: Phillip Sitbon <phillip@sitbon.net>
  */
 
-#include "ns3/simulator.h"
 #include "ns3/boolean.h"
 #include "ns3/config.h"
-#include "ns3/waypoint-mobility-model.h"
+#include "ns3/simulator.h"
 #include "ns3/test.h"
+#include "ns3/waypoint-mobility-model.h"
 
 using namespace ns3;
 
@@ -41,9 +41,9 @@ public:
    * \param lazy lazy?
    */
   WaypointMobilityModelNotifyTest (bool lazy)
-    : TestCase (lazy ? "Check Waypoint Mobility Model LAZY notification accuracy"
-                : "Check Waypoint Mobility Model NON-LAZY notification accuracy"),
-      lazyNotify (lazy)
+      : TestCase (lazy ? "Check Waypoint Mobility Model LAZY notification accuracy"
+                       : "Check Waypoint Mobility Model NON-LAZY notification accuracy")
+      , lazyNotify (lazy)
   {
   }
   virtual ~WaypointMobilityModelNotifyTest ()
@@ -51,7 +51,7 @@ public:
   }
 
 private:
-  std::vector<Ptr<MobilityModel> > mobilityStack; ///< mobilty model
+  std::vector<Ptr<MobilityModel>> mobilityStack; ///< mobilty model
   uint32_t mobilityCount; ///< mobility count
   uint32_t waypointCount; ///< waypoint count
   std::deque<Waypoint> waypoints; ///< waypoints
@@ -71,8 +71,8 @@ private:
 void
 WaypointMobilityModelNotifyTest::DoTeardown (void)
 {
-  mobilityStack.clear();
-  waypoints.clear();
+  mobilityStack.clear ();
+  waypoints.clear ();
 }
 
 void
@@ -99,29 +99,32 @@ WaypointMobilityModelNotifyTest::DoRun (void)
   Waypoint wpt (Seconds (0.0), Vector (0.0, 0.0, 0.0));
 
   // Create waypoints
-  for ( uint32_t iw = 0; iw < waypointCount; ++iw )
+  for (uint32_t iw = 0; iw < waypointCount; ++iw)
     {
       wpt.time += Seconds (1.0);
       waypoints.push_back (wpt);
     }
 
   // Add the same waypoints to each node
-  std::vector<Ptr<MobilityModel> >::iterator i;
+  std::vector<Ptr<MobilityModel>>::iterator i;
   for (i = mobilityStack.begin (); i != mobilityStack.end (); ++i)
     {
       Ptr<WaypointMobilityModel> mob = (*i)->GetObject<WaypointMobilityModel> ();
-      mob->TraceConnectWithoutContext ("CourseChange", MakeCallback (&WaypointMobilityModelNotifyTest::CourseChangeCallback, this));
+      mob->TraceConnectWithoutContext (
+          "CourseChange",
+          MakeCallback (&WaypointMobilityModelNotifyTest::CourseChangeCallback, this));
 
-      for ( std::deque<Waypoint>::iterator w = waypoints.begin (); w != waypoints.end (); ++w )
+      for (std::deque<Waypoint>::iterator w = waypoints.begin (); w != waypoints.end (); ++w)
         {
           mob->AddWaypoint (*w);
         }
     }
 
   // Schedule updates at non-waypoint times to make sure lazy notifications don't happen
-  for ( double updateTime = 0.5; updateTime <= ((double)waypointCount + 1.5); updateTime += 1.0 )
+  for (double updateTime = 0.5; updateTime <= ((double)waypointCount + 1.5); updateTime += 1.0)
     {
-      Simulator::Schedule (Seconds (updateTime), &WaypointMobilityModelNotifyTest::ForceUpdates, this);
+      Simulator::Schedule (Seconds (updateTime), &WaypointMobilityModelNotifyTest::ForceUpdates,
+                           this);
     }
 
   Simulator::Stop (Seconds ((double)waypointCount + 2.0));
@@ -131,7 +134,7 @@ WaypointMobilityModelNotifyTest::DoRun (void)
 void
 WaypointMobilityModelNotifyTest::ForceUpdates (void)
 {
-  std::vector<Ptr<MobilityModel> >::iterator i;
+  std::vector<Ptr<MobilityModel>>::iterator i;
   for (i = mobilityStack.begin (); i != mobilityStack.end (); ++i)
     {
       Ptr<WaypointMobilityModel> mob = (*i)->GetObject<WaypointMobilityModel> ();
@@ -147,11 +150,12 @@ WaypointMobilityModelNotifyTest::CourseChangeCallback (Ptr<const MobilityModel> 
 
   NS_TEST_EXPECT_MSG_EQ (now, mob->m_current.time, "Waypoint time not properly updated");
 
-  if ( !lazyNotify )
+  if (!lazyNotify)
     {
       // All waypoints are on second boundaries only
-      NS_TEST_EXPECT_MSG_EQ (sec - ((double)((int)sec)) + sec, sec,
-                             "Course didn't change on one second time boundary with NON-LAZY notifications");
+      NS_TEST_EXPECT_MSG_EQ (
+          sec - ((double)((int)sec)) + sec, sec,
+          "Course didn't change on one second time boundary with NON-LAZY notifications");
     }
   else
     {
@@ -171,7 +175,7 @@ class WaypointMobilityModelAddWaypointTest : public TestCase
 {
 public:
   WaypointMobilityModelAddWaypointTest ()
-    : TestCase ("Check Waypoint Mobility Model waypoint add")
+      : TestCase ("Check Waypoint Mobility Model waypoint add")
   {
   }
   virtual ~WaypointMobilityModelAddWaypointTest ()
@@ -193,7 +197,6 @@ private:
   void CourseChangeCallback (Ptr<const MobilityModel> model);
 };
 
-
 void
 WaypointMobilityModelAddWaypointTest::DoTeardown (void)
 {
@@ -212,7 +215,9 @@ WaypointMobilityModelAddWaypointTest::DoRun (void)
 
   // Create a new mobility model.
   m_mobilityModel = mobilityFactory.Create ()->GetObject<MobilityModel> ();
-  m_mobilityModel->TraceConnectWithoutContext ("CourseChange", MakeCallback (&WaypointMobilityModelAddWaypointTest::CourseChangeCallback, this));
+  m_mobilityModel->TraceConnectWithoutContext (
+      "CourseChange",
+      MakeCallback (&WaypointMobilityModelAddWaypointTest::CourseChangeCallback, this));
 
   // Add this mobility model to the stack.
   Simulator::Schedule (Seconds (0.0), &Object::Initialize, m_mobilityModel);
@@ -236,12 +241,11 @@ WaypointMobilityModelAddWaypointTest::CourseChangeCallback (Ptr<const MobilityMo
 
   NS_TEST_EXPECT_MSG_EQ (now, Seconds (m_waypointCounter), "Waypoint time not properly set");
 
-  if (now < Seconds ((double)m_waypointCount) )
+  if (now < Seconds ((double)m_waypointCount))
     {
-      m_waypointCounter ++;
+      m_waypointCounter++;
       m_nextWaypoint = Waypoint (Seconds (m_waypointCounter), Vector (0.0, 0.0, 0.0));
       mob->AddWaypoint (m_nextWaypoint);
-
     }
 }
 
@@ -253,7 +257,8 @@ WaypointMobilityModelAddWaypointTest::CourseChangeCallback (Ptr<const MobilityMo
  */
 static struct WaypointMobilityModelTestSuite : public TestSuite
 {
-  WaypointMobilityModelTestSuite () : TestSuite ("waypoint-mobility-model", UNIT)
+  WaypointMobilityModelTestSuite ()
+      : TestSuite ("waypoint-mobility-model", UNIT)
   {
     AddTestCase (new WaypointMobilityModelNotifyTest (true), TestCase::QUICK);
     AddTestCase (new WaypointMobilityModelNotifyTest (false), TestCase::QUICK);

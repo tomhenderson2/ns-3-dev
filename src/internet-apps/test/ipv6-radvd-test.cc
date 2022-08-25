@@ -20,14 +20,14 @@
  */
 
 #include "ns3/data-rate.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/simple-net-device-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv6-address-helper.h"
-#include "ns3/ipv6-routing-protocol.h"
-#include "ns3/ipv6-routing-helper.h"
 #include "ns3/ipv6-route.h"
+#include "ns3/ipv6-routing-helper.h"
+#include "ns3/ipv6-routing-protocol.h"
 #include "ns3/radvd-helper.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
 #include "ns3/test.h"
 
 using namespace ns3;
@@ -36,7 +36,6 @@ using namespace ns3;
  * \ingroup radvd
  * \defgroup radvd-test radvd tests
  */
-
 
 /**
  * \ingroup radvd-test
@@ -60,7 +59,8 @@ private:
    * \param r1Dev router device toward node 1
    * \param n1Dev node 1 device
    */
-  void CheckAddresses (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev, Ptr<NetDevice> n1Dev);
+  void CheckAddresses (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev,
+                       Ptr<NetDevice> n1Dev);
   /**
    * Checks the routing between the selected NetDevices.
    * \param n0Dev node 0 device
@@ -68,15 +68,16 @@ private:
    * \param r1Dev router device toward node 1
    * \param n1Dev node 1 device
    */
-  void CheckRouting (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev, Ptr<NetDevice> n1Dev);
+  void CheckRouting (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev,
+                     Ptr<NetDevice> n1Dev);
 
   std::vector<Ipv6Address> m_addresses; //!< Addresses on the nodes
   std::vector<Socket::SocketErrno> m_routingResults; //!< Routing call return values
-  std::vector<Ptr<Ipv6Route> > m_routes; //!< Routing call results
+  std::vector<Ptr<Ipv6Route>> m_routes; //!< Routing call results
 };
 
 RadvdTestCase::RadvdTestCase ()
-  : TestCase ("Radvd test case ")
+    : TestCase ("Radvd test case ")
 {
 }
 
@@ -85,7 +86,8 @@ RadvdTestCase::~RadvdTestCase ()
 }
 
 void
-RadvdTestCase::CheckAddresses (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev, Ptr<NetDevice> n1Dev)
+RadvdTestCase::CheckAddresses (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev,
+                               Ptr<NetDevice> n1Dev)
 {
   Ptr<Ipv6L3Protocol> ipv6;
 
@@ -103,7 +105,8 @@ RadvdTestCase::CheckAddresses (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<N
 }
 
 void
-RadvdTestCase::CheckRouting (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev, Ptr<NetDevice> n1Dev)
+RadvdTestCase::CheckRouting (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev,
+                             Ptr<NetDevice> n1Dev)
 {
   Ptr<Ipv6L3Protocol> ipv6;
   Ptr<Packet> p = Create<Packet> ();
@@ -143,7 +146,7 @@ RadvdTestCase::CheckRouting (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<Net
 void
 RadvdTestCase::DoRun (void)
 {
-   // Create nodes
+  // Create nodes
   Ptr<Node> n0 = CreateObject<Node> ();
   Ptr<Node> r = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();
@@ -175,7 +178,8 @@ RadvdTestCase::DoRun (void)
 
   NetDeviceContainer tmp2;
   tmp2.Add (d1.Get (1)); /* R */
-  Ipv6InterfaceContainer iicr1 = ipv6.AssignWithoutOnLink (tmp2); /* R interface to the first subnet is just statically assigned */
+  Ipv6InterfaceContainer iicr1 = ipv6.AssignWithoutOnLink (
+      tmp2); /* R interface to the first subnet is just statically assigned */
   iicr1.SetForwarding (0, true);
   iic1.Add (iicr1);
 
@@ -196,22 +200,24 @@ RadvdTestCase::DoRun (void)
 
   /* R interface (n0 - R) */
   /* n0 will receive unsolicited (periodic) RA */
-  radvdHelper.AddAnnouncedPrefix (iic1.GetInterfaceIndex (1), Ipv6Address("2001:1::0"), 64);
-  Ptr<RadvdPrefix> prefix = *(radvdHelper.GetRadvdInterface (iic1.GetInterfaceIndex (1))->GetPrefixes ().begin ());
+  radvdHelper.AddAnnouncedPrefix (iic1.GetInterfaceIndex (1), Ipv6Address ("2001:1::0"), 64);
+  Ptr<RadvdPrefix> prefix
+      = *(radvdHelper.GetRadvdInterface (iic1.GetInterfaceIndex (1))->GetPrefixes ().begin ());
   prefix->SetOnLinkFlag (false);
 
   /* R interface (R - n1) */
   /* n1 will have to use RS, as RA are not sent automatically */
-  radvdHelper.AddAnnouncedPrefix(iic2.GetInterfaceIndex (1), Ipv6Address("2001:2::0"), 64);
+  radvdHelper.AddAnnouncedPrefix (iic2.GetInterfaceIndex (1), Ipv6Address ("2001:2::0"), 64);
   radvdHelper.GetRadvdInterface (iic2.GetInterfaceIndex (1))->SetSendAdvert (false);
 
   ApplicationContainer radvdApps = radvdHelper.Install (r);
   radvdApps.Start (Seconds (1.0));
   radvdApps.Stop (Seconds (10.0));
 
-  Simulator::Schedule (Seconds (2), &RadvdTestCase::CheckAddresses, this, d1.Get (0), d1.Get (1), d2.Get (0), d2.Get (1));
-  Simulator::Schedule (Seconds (3), &RadvdTestCase::CheckRouting, this, d1.Get (0), d1.Get (1), d2.Get (0), d2.Get (1));
-
+  Simulator::Schedule (Seconds (2), &RadvdTestCase::CheckAddresses, this, d1.Get (0), d1.Get (1),
+                       d2.Get (0), d2.Get (1));
+  Simulator::Schedule (Seconds (3), &RadvdTestCase::CheckRouting, this, d1.Get (0), d1.Get (1),
+                       d2.Get (0), d2.Get (1));
 
   Simulator::Stop (Seconds (10.0));
 
@@ -219,39 +225,45 @@ RadvdTestCase::DoRun (void)
 
   // Address assignment checks
   NS_TEST_ASSERT_MSG_EQ (m_addresses[0], Ipv6Address ("2001:1::200:ff:fe00:1"),
-                         m_addresses[0] << " instead of " << "2001:1::200:ff:fe00:1");
+                         m_addresses[0] << " instead of "
+                                        << "2001:1::200:ff:fe00:1");
 
   NS_TEST_ASSERT_MSG_EQ (m_addresses[1], Ipv6Address ("2001:1::200:ff:fe00:2"),
-                         m_addresses[1] << " instead of " << "2001:1::200:ff:fe00:2");
+                         m_addresses[1] << " instead of "
+                                        << "2001:1::200:ff:fe00:2");
 
   NS_TEST_ASSERT_MSG_EQ (m_addresses[2], Ipv6Address ("2001:2::200:ff:fe00:3"),
-                         m_addresses[2] << " instead of " << "2001:2::200:ff:fe00:3");
+                         m_addresses[2] << " instead of "
+                                        << "2001:2::200:ff:fe00:3");
 
   NS_TEST_ASSERT_MSG_EQ (m_addresses[3], Ipv6Address ("2001:2::200:ff:fe00:4"),
-                         m_addresses[3] << " instead of " << "2001:2::200:ff:fe00:4");
+                         m_addresses[3] << " instead of "
+                                        << "2001:2::200:ff:fe00:4");
 
   // Routes checks
   NS_TEST_ASSERT_MSG_EQ (m_routingResults[0], Socket::ERROR_NOTERROR,
-                         (int) m_routingResults[0] << " instead of Socket::ERROR_NOTERROR");
+                         (int)m_routingResults[0] << " instead of Socket::ERROR_NOTERROR");
 
   NS_TEST_ASSERT_MSG_EQ (m_routes[0]->GetGateway (), Ipv6Address ("fe80::200:ff:fe00:2"),
-                         m_routes[0]->GetGateway () << " instead of " << "fe80::200:ff:fe00:2");
+                         m_routes[0]->GetGateway () << " instead of "
+                                                    << "fe80::200:ff:fe00:2");
 
   NS_TEST_ASSERT_MSG_EQ (m_routingResults[1], Socket::ERROR_NOROUTETOHOST,
-                         (int) m_routingResults[1] << " instead of Socket::ERROR_NOROUTETOHOST");
+                         (int)m_routingResults[1] << " instead of Socket::ERROR_NOROUTETOHOST");
 
   NS_TEST_ASSERT_MSG_EQ (m_routingResults[2], Socket::ERROR_NOTERROR,
-                         (int) m_routingResults[2] << " instead of Socket::ERROR_NOTERROR");
+                         (int)m_routingResults[2] << " instead of Socket::ERROR_NOTERROR");
 
   NS_TEST_ASSERT_MSG_EQ (m_routes[2]->GetGateway (), Ipv6Address ("::"),
-                         m_routes[2]->GetGateway () << " instead of " << "::");
+                         m_routes[2]->GetGateway () << " instead of "
+                                                    << "::");
 
   NS_TEST_ASSERT_MSG_EQ (m_routingResults[3], Socket::ERROR_NOTERROR,
-                         (int) m_routingResults[3] << " instead of Socket::ERROR_NOTERROR");
+                         (int)m_routingResults[3] << " instead of Socket::ERROR_NOTERROR");
 
   NS_TEST_ASSERT_MSG_EQ (m_routes[3]->GetGateway (), Ipv6Address ("::"),
-                         m_routes[3]->GetGateway () << " instead of " << "::");
-
+                         m_routes[3]->GetGateway () << " instead of "
+                                                    << "::");
 
   Simulator::Destroy ();
 }
@@ -269,10 +281,9 @@ public:
 };
 
 RadvdTestSuite::RadvdTestSuite ()
-  : TestSuite ("radvd", UNIT)
+    : TestSuite ("radvd", UNIT)
 {
   AddTestCase (new RadvdTestCase, TestCase::QUICK);
 }
 
 static RadvdTestSuite radvdTestSuite; //!< Static variable for test initialization
-

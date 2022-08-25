@@ -16,23 +16,23 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/test.h"
 #include "ns3/constant-position-mobility-model.h"
-#include "ns3/spectrum-wifi-helper.h"
-#include "ns3/wifi-spectrum-value-helper.h"
-#include "ns3/multi-model-spectrum-channel.h"
-#include "ns3/spectrum-wifi-phy.h"
-#include "ns3/interference-helper.h"
-#include "ns3/nist-error-rate-model.h"
-#include "ns3/wifi-mac-header.h"
-#include "ns3/wifi-spectrum-signal-parameters.h"
-#include "ns3/wifi-phy-listener.h"
-#include "ns3/log.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/wifi-psdu.h"
-#include "ns3/ofdm-ppdu.h"
-#include "ns3/wifi-utils.h"
 #include "ns3/he-phy.h" //includes OFDM PHY
+#include "ns3/interference-helper.h"
+#include "ns3/log.h"
+#include "ns3/multi-model-spectrum-channel.h"
+#include "ns3/nist-error-rate-model.h"
+#include "ns3/ofdm-ppdu.h"
+#include "ns3/spectrum-wifi-helper.h"
+#include "ns3/spectrum-wifi-phy.h"
+#include "ns3/test.h"
+#include "ns3/wifi-mac-header.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/wifi-phy-listener.h"
+#include "ns3/wifi-psdu.h"
+#include "ns3/wifi-spectrum-signal-parameters.h"
+#include "ns3/wifi-spectrum-value-helper.h"
+#include "ns3/wifi-utils.h"
 
 using namespace ns3;
 
@@ -41,13 +41,14 @@ NS_LOG_COMPONENT_DEFINE ("SpectrumWifiPhyBasicTest");
 static const uint8_t CHANNEL_NUMBER = 36;
 static const uint32_t FREQUENCY = 5180; // MHz
 static const uint16_t CHANNEL_WIDTH = 20; // MHz
-static const uint16_t GUARD_WIDTH = CHANNEL_WIDTH; // MHz (expanded to channel width to model spectrum mask)
+static const uint16_t GUARD_WIDTH
+    = CHANNEL_WIDTH; // MHz (expanded to channel width to model spectrum mask)
 
 class ExtSpectrumWifiPhy : public SpectrumWifiPhy
 {
 public:
-  using SpectrumWifiPhy::SpectrumWifiPhy;
   using SpectrumWifiPhy::GetBand;
+  using SpectrumWifiPhy::SpectrumWifiPhy;
 };
 
 /**
@@ -106,14 +107,14 @@ private:
 };
 
 SpectrumWifiPhyBasicTest::SpectrumWifiPhyBasicTest ()
-  : SpectrumWifiPhyBasicTest ("SpectrumWifiPhy test case receives one packet")
+    : SpectrumWifiPhyBasicTest ("SpectrumWifiPhy test case receives one packet")
 {
 }
 
 SpectrumWifiPhyBasicTest::SpectrumWifiPhyBasicTest (std::string name)
-  : TestCase (name),
-    m_count (0),
-    m_uid (0)
+    : TestCase (name)
+    , m_count (0)
+    , m_uid (0)
 {
 }
 
@@ -121,7 +122,8 @@ SpectrumWifiPhyBasicTest::SpectrumWifiPhyBasicTest (std::string name)
 Ptr<SpectrumSignalParameters>
 SpectrumWifiPhyBasicTest::MakeSignal (double txPowerWatts)
 {
-  WifiTxVector txVector = WifiTxVector (OfdmPhy::GetOfdmRate6Mbps (), 0, WIFI_PREAMBLE_LONG, 800, 1, 1, 0, 20, false);
+  WifiTxVector txVector
+      = WifiTxVector (OfdmPhy::GetOfdmRate6Mbps (), 0, WIFI_PREAMBLE_LONG, 800, 1, 1, 0, 20, false);
 
   Ptr<Packet> pkt = Create<Packet> (1000);
   WifiMacHeader hdr;
@@ -134,7 +136,8 @@ SpectrumWifiPhyBasicTest::MakeSignal (double txPowerWatts)
 
   Ptr<WifiPpdu> ppdu = Create<OfdmPpdu> (psdu, txVector, FREQUENCY, WIFI_PHY_BAND_5GHZ, m_uid++);
 
-  Ptr<SpectrumValue> txPowerSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (FREQUENCY, CHANNEL_WIDTH, txPowerWatts, GUARD_WIDTH);
+  Ptr<SpectrumValue> txPowerSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (
+      FREQUENCY, CHANNEL_WIDTH, txPowerWatts, GUARD_WIDTH);
   Ptr<WifiSpectrumSignalParameters> txParams = Create<WifiSpectrumSignalParameters> ();
   txParams->psd = txPowerSpectrum;
   txParams->txPhy = 0;
@@ -153,7 +156,8 @@ SpectrumWifiPhyBasicTest::SendSignal (double txPowerWatts)
 
 void
 SpectrumWifiPhyBasicTest::SpectrumWifiPhyRxSuccess (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                                                    WifiTxVector txVector, std::vector<bool> statusPerMpdu)
+                                                    WifiTxVector txVector,
+                                                    std::vector<bool> statusPerMpdu)
 {
   NS_LOG_FUNCTION (this << *psdu << rxSignalInfo << txVector);
   m_count++;
@@ -176,14 +180,16 @@ void
 SpectrumWifiPhyBasicTest::DoSetup (void)
 {
   m_phy = CreateObject<SpectrumWifiPhy> ();
-  m_phy->SetOperatingChannel (WifiPhy::ChannelTuple {CHANNEL_NUMBER, 0, WIFI_PHY_BAND_5GHZ, 0});
+  m_phy->SetOperatingChannel (WifiPhy::ChannelTuple{ CHANNEL_NUMBER, 0, WIFI_PHY_BAND_5GHZ, 0 });
   m_phy->ConfigureStandard (WIFI_STANDARD_80211n);
   Ptr<InterferenceHelper> interferenceHelper = CreateObject<InterferenceHelper> ();
   m_phy->SetInterferenceHelper (interferenceHelper);
   Ptr<ErrorRateModel> error = CreateObject<NistErrorRateModel> ();
   m_phy->SetErrorRateModel (error);
-  m_phy->SetReceiveOkCallback (MakeCallback (&SpectrumWifiPhyBasicTest::SpectrumWifiPhyRxSuccess, this));
-  m_phy->SetReceiveErrorCallback (MakeCallback (&SpectrumWifiPhyBasicTest::SpectrumWifiPhyRxFailure, this));
+  m_phy->SetReceiveOkCallback (
+      MakeCallback (&SpectrumWifiPhyBasicTest::SpectrumWifiPhyRxSuccess, this));
+  m_phy->SetReceiveErrorCallback (
+      MakeCallback (&SpectrumWifiPhyBasicTest::SpectrumWifiPhyRxFailure, this));
 }
 
 void
@@ -202,9 +208,12 @@ SpectrumWifiPhyBasicTest::DoRun (void)
   Simulator::Schedule (Seconds (1), &SpectrumWifiPhyBasicTest::SendSignal, this, txPowerWatts);
   Simulator::Schedule (Seconds (2), &SpectrumWifiPhyBasicTest::SendSignal, this, txPowerWatts);
   Simulator::Schedule (Seconds (3), &SpectrumWifiPhyBasicTest::SendSignal, this, txPowerWatts);
-  // Send packets spaced 1 microsecond second apart; none should be received (PHY header reception failure)
-  Simulator::Schedule (MicroSeconds (4000000), &SpectrumWifiPhyBasicTest::SendSignal, this, txPowerWatts);
-  Simulator::Schedule (MicroSeconds (4000001), &SpectrumWifiPhyBasicTest::SendSignal, this, txPowerWatts);
+  // Send packets spaced 1 microsecond second apart; none should be received (PHY header reception
+  // failure)
+  Simulator::Schedule (MicroSeconds (4000000), &SpectrumWifiPhyBasicTest::SendSignal, this,
+                       txPowerWatts);
+  Simulator::Schedule (MicroSeconds (4000001), &SpectrumWifiPhyBasicTest::SendSignal, this,
+                       txPowerWatts);
   Simulator::Run ();
   Simulator::Destroy ();
 
@@ -225,53 +234,63 @@ public:
    *
    */
   TestPhyListener (void)
-    : m_notifyRxStart (0),
-      m_notifyRxEndOk (0),
-      m_notifyRxEndError (0),
-      m_notifyMaybeCcaBusyStart (0)
+      : m_notifyRxStart (0)
+      , m_notifyRxEndOk (0)
+      , m_notifyRxEndError (0)
+      , m_notifyMaybeCcaBusyStart (0)
   {
   }
   virtual ~TestPhyListener ()
   {
   }
-  void NotifyRxStart (Time duration) override
+  void
+  NotifyRxStart (Time duration) override
   {
     NS_LOG_FUNCTION (this << duration);
     ++m_notifyRxStart;
   }
-  void NotifyRxEndOk (void) override
+  void
+  NotifyRxEndOk (void) override
   {
     NS_LOG_FUNCTION (this);
     ++m_notifyRxEndOk;
   }
-  void NotifyRxEndError (void) override
+  void
+  NotifyRxEndError (void) override
   {
     NS_LOG_FUNCTION (this);
     ++m_notifyRxEndError;
   }
-  void NotifyTxStart (Time duration, double txPowerDbm) override
+  void
+  NotifyTxStart (Time duration, double txPowerDbm) override
   {
     NS_LOG_FUNCTION (this << duration << txPowerDbm);
   }
-  void NotifyCcaBusyStart (Time duration, WifiChannelListType channelType,
-                           const std::vector<Time>& /*per20MhzDurations*/) override
+  void
+  NotifyCcaBusyStart (Time duration, WifiChannelListType channelType,
+                      const std::vector<Time>& /*per20MhzDurations*/) override
   {
     NS_LOG_FUNCTION (this << duration << channelType);
     ++m_notifyMaybeCcaBusyStart;
   }
-  void NotifySwitchingStart (Time duration) override
+  void
+  NotifySwitchingStart (Time duration) override
   {
   }
-  void NotifySleep (void) override
+  void
+  NotifySleep (void) override
   {
   }
-  void NotifyOff (void) override
+  void
+  NotifyOff (void) override
   {
   }
-  void NotifyWakeup (void) override
+  void
+  NotifyWakeup (void) override
   {
   }
-  void NotifyOn (void) override
+  void
+  NotifyOn (void) override
   {
   }
   uint32_t m_notifyRxStart; ///< notify receive start
@@ -291,6 +310,7 @@ class SpectrumWifiPhyListenerTest : public SpectrumWifiPhyBasicTest
 public:
   SpectrumWifiPhyListenerTest ();
   virtual ~SpectrumWifiPhyListenerTest ();
+
 private:
   void DoSetup (void) override;
   void DoRun (void) override;
@@ -298,7 +318,7 @@ private:
 };
 
 SpectrumWifiPhyListenerTest::SpectrumWifiPhyListenerTest ()
-  : SpectrumWifiPhyBasicTest ("SpectrumWifiPhy test operation of WifiPhyListener")
+    : SpectrumWifiPhyBasicTest ("SpectrumWifiPhy test operation of WifiPhyListener")
 {
 }
 
@@ -322,7 +342,9 @@ SpectrumWifiPhyListenerTest::DoRun (void)
   Simulator::Run ();
 
   NS_TEST_ASSERT_MSG_EQ (m_count, 1, "Didn't receive right number of packets");
-  NS_TEST_ASSERT_MSG_EQ (m_listener->m_notifyMaybeCcaBusyStart, 2, "Didn't receive NotifyCcaBusyStart (once preamble is detected + prolonged by L-SIG reception, then switched to Rx by at the beginning of data)");
+  NS_TEST_ASSERT_MSG_EQ (m_listener->m_notifyMaybeCcaBusyStart, 2,
+                         "Didn't receive NotifyCcaBusyStart (once preamble is detected + prolonged "
+                         "by L-SIG reception, then switched to Rx by at the beginning of data)");
   NS_TEST_ASSERT_MSG_EQ (m_listener->m_notifyRxStart, 1, "Didn't receive NotifyRxStart");
   NS_TEST_ASSERT_MSG_EQ (m_listener->m_notifyRxEndOk, 1, "Didn't receive NotifyRxEnd");
 
@@ -380,21 +402,22 @@ private:
 };
 
 SpectrumWifiPhyFilterTest::SpectrumWifiPhyFilterTest ()
-  : TestCase ("SpectrumWifiPhy test RX filters"),
-    m_txChannelWidth (20),
-    m_rxChannelWidth (20)
+    : TestCase ("SpectrumWifiPhy test RX filters")
+    , m_txChannelWidth (20)
+    , m_rxChannelWidth (20)
 {
 }
 
 SpectrumWifiPhyFilterTest::SpectrumWifiPhyFilterTest (std::string name)
-  : TestCase (name)
+    : TestCase (name)
 {
 }
 
 void
 SpectrumWifiPhyFilterTest::SendPpdu (void)
 {
-  WifiTxVector txVector = WifiTxVector (HePhy::GetHeMcs0 (), 0, WIFI_PREAMBLE_HE_SU, 800, 1, 1, 0, m_txChannelWidth, false, false);
+  WifiTxVector txVector = WifiTxVector (HePhy::GetHeMcs0 (), 0, WIFI_PREAMBLE_HE_SU, 800, 1, 1, 0,
+                                        m_txChannelWidth, false, false);
   Ptr<Packet> pkt = Create<Packet> (1000);
   WifiMacHeader hdr;
   hdr.SetType (WIFI_MAC_QOSDATA);
@@ -402,7 +425,7 @@ SpectrumWifiPhyFilterTest::SendPpdu (void)
   hdr.SetAddr1 (Mac48Address ("00:00:00:00:00:01"));
   hdr.SetSequenceNumber (1);
   Ptr<WifiPsdu> psdu = Create<WifiPsdu> (pkt, hdr);
-  m_txPhy->Send (WifiConstPsduMap ({std::make_pair (SU_STA_ID, psdu)}), txVector);
+  m_txPhy->Send (WifiConstPsduMap ({ std::make_pair (SU_STA_ID, psdu) }), txVector);
 }
 
 SpectrumWifiPhyFilterTest::~SpectrumWifiPhyFilterTest ()
@@ -416,7 +439,8 @@ SpectrumWifiPhyFilterTest::RxCallback (Ptr<const Packet> p, RxPowerWattPerChanne
 {
   for (auto const& pair : rxPowersW)
     {
-      NS_LOG_INFO ("band: (" << pair.first.first << ";" << pair.first.second << ") -> powerW=" << pair.second << " (" << WToDbm (pair.second) << " dBm)");
+      NS_LOG_INFO ("band: (" << pair.first.first << ";" << pair.first.second << ") -> powerW="
+                             << pair.second << " (" << WToDbm (pair.second) << " dBm)");
     }
 
   size_t numBands = rxPowersW.size ();
@@ -426,7 +450,8 @@ SpectrumWifiPhyFilterTest::RxCallback (Ptr<const Packet> p, RxPowerWattPerChanne
   expectedNumBands += (m_rxChannelWidth / 160);
   expectedNumBands += m_ruBands.size ();
 
-  NS_TEST_ASSERT_MSG_EQ (numBands, expectedNumBands, "Total number of bands handled by the receiver is incorrect");
+  NS_TEST_ASSERT_MSG_EQ (numBands, expectedNumBands,
+                         "Total number of bands handled by the receiver is incorrect");
 
   uint16_t channelWidth = std::min (m_txChannelWidth, m_rxChannelWidth);
   WifiSpectrumBand band = m_rxPhy->GetBand (channelWidth, 0);
@@ -436,38 +461,43 @@ SpectrumWifiPhyFilterTest::RxCallback (Ptr<const Packet> p, RxPowerWattPerChanne
   int expectedTotalRxPower;
   if (m_txChannelWidth <= m_rxChannelWidth)
     {
-      //PHY sends at 16 dBm, and since there is no loss, this should be the total power at the receiver.
+      // PHY sends at 16 dBm, and since there is no loss, this should be the total power at the
+      // receiver.
       expectedTotalRxPower = 16;
     }
   else
     {
-      //Only a part of the transmitted power is received
-      expectedTotalRxPower = 16 - static_cast<int> (RatioToDb (m_txChannelWidth / m_rxChannelWidth));
+      // Only a part of the transmitted power is received
+      expectedTotalRxPower
+          = 16 - static_cast<int> (RatioToDb (m_txChannelWidth / m_rxChannelWidth));
     }
   NS_TEST_ASSERT_MSG_EQ (totalRxPower, expectedTotalRxPower, "Total received power is not correct");
 
   if ((m_txChannelWidth <= m_rxChannelWidth) && (channelWidth >= 20))
     {
-      band = m_rxPhy->GetBand (20, 0); //primary 20 MHz
+      band = m_rxPhy->GetBand (20, 0); // primary 20 MHz
       it = rxPowersW.find (band);
-      NS_LOG_INFO ("powerW in primary 20 MHz channel: " << it->second << " (" << WToDbm (it->second) << " dBm)");
+      NS_LOG_INFO ("powerW in primary 20 MHz channel: " << it->second << " (" << WToDbm (it->second)
+                                                        << " dBm)");
       int rxPowerPrimaryChannel20 = static_cast<int> (WToDbm (it->second) + 0.5);
       int expectedRxPowerPrimaryChannel20 = 16 - static_cast<int> (RatioToDb (channelWidth / 20));
-      NS_TEST_ASSERT_MSG_EQ (rxPowerPrimaryChannel20, expectedRxPowerPrimaryChannel20, "Received power in the primary 20 MHz band is not correct");
+      NS_TEST_ASSERT_MSG_EQ (rxPowerPrimaryChannel20, expectedRxPowerPrimaryChannel20,
+                             "Received power in the primary 20 MHz band is not correct");
     }
 }
 
 void
 SpectrumWifiPhyFilterTest::DoSetup (void)
 {
-  //WifiHelper::EnableLogComponents ();
-  //LogComponentEnable ("SpectrumWifiPhyBasicTest", LOG_LEVEL_ALL);
+  // WifiHelper::EnableLogComponents ();
+  // LogComponentEnable ("SpectrumWifiPhyBasicTest", LOG_LEVEL_ALL);
 
   Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
   Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
   lossModel->SetFrequency (5.180e9);
   spectrumChannel->AddPropagationLossModel (lossModel);
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   spectrumChannel->SetPropagationDelayModel (delayModel);
 
   Ptr<Node> txNode = CreateObject<Node> ();
@@ -502,7 +532,8 @@ SpectrumWifiPhyFilterTest::DoSetup (void)
   rxDev->SetPhy (m_rxPhy);
   rxNode->AggregateObject (sta1Mobility);
   rxNode->AddDevice (rxDev);
-  m_rxPhy->TraceConnectWithoutContext ("PhyRxBegin", MakeCallback (&SpectrumWifiPhyFilterTest::RxCallback, this));
+  m_rxPhy->TraceConnectWithoutContext ("PhyRxBegin",
+                                       MakeCallback (&SpectrumWifiPhyFilterTest::RxCallback, this));
 }
 
 void
@@ -534,11 +565,10 @@ SpectrumWifiPhyFilterTest::RunOne (void)
       txFrequency = 5250;
       break;
     }
-  auto txChannelNum = std::get<0> (*WifiPhyOperatingChannel::FindFirst (0, txFrequency, m_txChannelWidth,
-                                                                        WIFI_STANDARD_80211ax,
-                                                                        WIFI_PHY_BAND_5GHZ));
-  m_txPhy->SetOperatingChannel (WifiPhy::ChannelTuple {txChannelNum, m_txChannelWidth,
-                                                       (int)(WIFI_PHY_BAND_5GHZ), 0});
+  auto txChannelNum = std::get<0> (*WifiPhyOperatingChannel::FindFirst (
+      0, txFrequency, m_txChannelWidth, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ));
+  m_txPhy->SetOperatingChannel (
+      WifiPhy::ChannelTuple{ txChannelNum, m_txChannelWidth, (int)(WIFI_PHY_BAND_5GHZ), 0 });
 
   uint16_t rxFrequency;
   switch (m_rxChannelWidth)
@@ -557,11 +587,10 @@ SpectrumWifiPhyFilterTest::RunOne (void)
       rxFrequency = 5250;
       break;
     }
-  auto rxChannelNum = std::get<0> (*WifiPhyOperatingChannel::FindFirst (0, rxFrequency, m_rxChannelWidth,
-                                                                        WIFI_STANDARD_80211ax,
-                                                                        WIFI_PHY_BAND_5GHZ));
-  m_rxPhy->SetOperatingChannel (WifiPhy::ChannelTuple {rxChannelNum, m_rxChannelWidth,
-                                                       (int)(WIFI_PHY_BAND_5GHZ), 0});
+  auto rxChannelNum = std::get<0> (*WifiPhyOperatingChannel::FindFirst (
+      0, rxFrequency, m_rxChannelWidth, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ));
+  m_rxPhy->SetOperatingChannel (
+      WifiPhy::ChannelTuple{ rxChannelNum, m_rxChannelWidth, (int)(WIFI_PHY_BAND_5GHZ), 0 });
 
   m_ruBands.clear ();
   for (uint16_t bw = 160; bw >= 20; bw = bw / 2)
@@ -570,13 +599,14 @@ SpectrumWifiPhyFilterTest::RunOne (void)
         {
           for (unsigned int type = 0; type < 7; type++)
             {
-              HeRu::RuType ruType = static_cast <HeRu::RuType> (type);
+              HeRu::RuType ruType = static_cast<HeRu::RuType> (type);
               for (std::size_t index = 1; index <= HeRu::GetNRus (bw, ruType); index++)
                 {
                   HeRu::SubcarrierGroup group = HeRu::GetSubcarrierGroup (bw, ruType, index);
-                  HeRu::SubcarrierRange range = std::make_pair (group.front ().first, group.back ().second);
-                  WifiSpectrumBand band = m_rxPhy->ConvertHeRuSubcarriers (bw, m_rxPhy->GetGuardBandwidth (m_rxChannelWidth),
-                                                                           range, i);
+                  HeRu::SubcarrierRange range
+                      = std::make_pair (group.front ().first, group.back ().second);
+                  WifiSpectrumBand band = m_rxPhy->ConvertHeRuSubcarriers (
+                      bw, m_rxPhy->GetGuardBandwidth (m_rxChannelWidth), range, i);
                   m_ruBands.insert (band);
                 }
             }
@@ -671,7 +701,7 @@ public:
 };
 
 SpectrumWifiPhyTestSuite::SpectrumWifiPhyTestSuite ()
-  : TestSuite ("wifi-spectrum-wifi-phy", UNIT)
+    : TestSuite ("wifi-spectrum-wifi-phy", UNIT)
 {
   AddTestCase (new SpectrumWifiPhyBasicTest, TestCase::QUICK);
   AddTestCase (new SpectrumWifiPhyListenerTest, TestCase::QUICK);

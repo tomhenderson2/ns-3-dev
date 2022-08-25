@@ -21,29 +21,26 @@
 #ifndef UAN_MAC_RC_H
 #define UAN_MAC_RC_H
 
-#include "uan-mac.h"
+#include "ns3/event-id.h"
 #include "ns3/mac8-address.h"
-
 #include "ns3/nstime.h"
+#include "ns3/random-variable-stream.h"
 #include "ns3/trace-source-accessor.h"
 #include "ns3/traced-callback.h"
-#include "ns3/event-id.h"
-#include "ns3/random-variable-stream.h"
+#include "uan-mac.h"
 
 #include <list>
 #include <utility>
 #include <vector>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 class Address;
 class UanTxMode;
 class UanHeaderRcRts;
 class UanHeaderRcCts;
 class UanHeaderRcCtsGlobal;
 class UanPhy;
-
 
 /**
  * Stores reservation info for use in scheduling data channel
@@ -63,7 +60,8 @@ public:
    * \param maxPkts Maximum number of packets to assign to reservation
    *   from packet list (0 = no maximum).
    */
-  Reservation (std::list<std::pair <Ptr<Packet>, Mac8Address > > &list, uint8_t frameNo, uint32_t maxPkts = 0);
+  Reservation (std::list<std::pair<Ptr<Packet>, Mac8Address>>& list, uint8_t frameNo,
+               uint32_t maxPkts = 0);
   /** Destructor */
   ~Reservation ();
   /**
@@ -85,7 +83,7 @@ public:
    *
    * \return The list of packets.
    */
-  const std::list<std::pair <Ptr<Packet>, Mac8Address > > &GetPktList (void) const;
+  const std::list<std::pair<Ptr<Packet>, Mac8Address>>& GetPktList (void) const;
   /**
    * Get the frame number.
    *
@@ -131,7 +129,7 @@ public:
 
 private:
   /** Queued packets for each address. */
-  std::list<std::pair <Ptr<Packet>, Mac8Address > > m_pktList;
+  std::list<std::pair<Ptr<Packet>, Mac8Address>> m_pktList;
   /** Total length of queued packets. */
   uint32_t m_length;
   /** Frame number. */
@@ -143,8 +141,7 @@ private:
   /** Has this reservation been transmitted. */
   bool m_transmitted;
 
-};  // class Reservation
-
+}; // class Reservation
 
 /**
  * \ingroup uan
@@ -164,12 +161,13 @@ class UanMacRc : public UanMac
 {
 public:
   /** Packet types. */
-  enum {
-    TYPE_DATA,    //!< Data.
-    TYPE_GWPING,  //!< Gateway ping.
-    TYPE_RTS,     //!< RTS.
-    TYPE_CTS,     //!< CTS.
-    TYPE_ACK      //!< ACK.
+  enum
+  {
+    TYPE_DATA, //!< Data.
+    TYPE_GWPING, //!< Gateway ping.
+    TYPE_RTS, //!< RTS.
+    TYPE_CTS, //!< CTS.
+    TYPE_ACK //!< ACK.
   };
   /** Default constructor */
   UanMacRc ();
@@ -183,7 +181,7 @@ public:
   static TypeId GetTypeId (void);
 
   // Inherited methods
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address &dest);
+  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
   virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
   virtual void AttachPhy (Ptr<UanPhy> phy);
   virtual void Clear (void);
@@ -195,44 +193,44 @@ public:
    * \param [in] packet The Packet being received.
    * \param [in] proto The protocol number.
    */
-  typedef void (* QueueTracedCallback)
-    (Ptr<const Packet> packet, uint32_t proto);
+  typedef void (*QueueTracedCallback) (Ptr<const Packet> packet, uint32_t proto);
 
 private:
   /** MAC state. */
-  enum State {
-    UNASSOCIATED,  //!< Initial state.
-    GWPSENT,       //!< Associated with gateway.
-    IDLE,          //!< Finished scheduling packet sends.
-    RTSSENT,       //!< RTS just sent.
-    DATATX         //!< (Unused).
+  enum State
+  {
+    UNASSOCIATED, //!< Initial state.
+    GWPSENT, //!< Associated with gateway.
+    IDLE, //!< Finished scheduling packet sends.
+    RTSSENT, //!< RTS just sent.
+    DATATX //!< (Unused).
   };
 
-  State m_state;           //!< MAC state.
-  bool m_rtsBlocked;       //!< RTS blocked while processing ACK.
+  State m_state; //!< MAC state.
+  bool m_rtsBlocked; //!< RTS blocked while processing ACK.
 
-  EventId m_startAgain;    //!< (Unused).
-  double m_retryRate;      //!< Number of retry attempts per second (of RTS/GWPING.
-  Mac8Address m_assocAddr;  //!< Next hop address.
-  Ptr<UanPhy> m_phy;       //!< PHY layer attached to this MAC.
-  uint32_t m_numRates;     //!< Number of rates per Phy layer.
-  uint32_t m_currentRate;  //!< Rate number corresponding to data rate of current cycle.
-  uint32_t m_maxFrames;    //!< Maximum number of frames to include in a single RTS.
-  uint32_t m_queueLimit;   //!< Maximum packets to queue at MAC.
-  uint8_t m_frameNo;       //!< Current frame number.
-  Time m_sifs;             //!< Spacing between frames to account for timing error and processing delay.
-  Time m_learnedProp;      //!< Propagation delay to gateway.
+  EventId m_startAgain; //!< (Unused).
+  double m_retryRate; //!< Number of retry attempts per second (of RTS/GWPING.
+  Mac8Address m_assocAddr; //!< Next hop address.
+  Ptr<UanPhy> m_phy; //!< PHY layer attached to this MAC.
+  uint32_t m_numRates; //!< Number of rates per Phy layer.
+  uint32_t m_currentRate; //!< Rate number corresponding to data rate of current cycle.
+  uint32_t m_maxFrames; //!< Maximum number of frames to include in a single RTS.
+  uint32_t m_queueLimit; //!< Maximum packets to queue at MAC.
+  uint8_t m_frameNo; //!< Current frame number.
+  Time m_sifs; //!< Spacing between frames to account for timing error and processing delay.
+  Time m_learnedProp; //!< Propagation delay to gateway.
 
-  double m_minRetryRate;   //!< Smallest allowed RTS retry rate.
-  double m_retryStep;      //!< Retry rate increment.
+  double m_minRetryRate; //!< Smallest allowed RTS retry rate.
+  double m_retryStep; //!< Retry rate increment.
 
-  uint32_t m_ctsSizeN;     //!< Size of UanHeaderRcCts.
-  uint32_t m_ctsSizeG;     //!< Size of UanHeaderCommon and UanHeaderRcCtsGlobal.
+  uint32_t m_ctsSizeN; //!< Size of UanHeaderRcCts.
+  uint32_t m_ctsSizeG; //!< Size of UanHeaderCommon and UanHeaderRcCtsGlobal.
 
-  bool m_cleared;          //!< Flag when we've been cleared.
+  bool m_cleared; //!< Flag when we've been cleared.
 
   /** Pending packets. */
-  std::list<std::pair <Ptr<Packet>, Mac8Address > > m_pktQueue;
+  std::list<std::pair<Ptr<Packet>, Mac8Address>> m_pktQueue;
   /** List of scheduled reservations. */
   std::list<Reservation> m_resList;
 
@@ -240,11 +238,11 @@ private:
   Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> m_forwardUpCb;
 
   /** A packet was destined for and received at this MAC layer. */
-  TracedCallback<Ptr<const Packet>, UanTxMode > m_rxLogger;
+  TracedCallback<Ptr<const Packet>, UanTxMode> m_rxLogger;
   /** A packet arrived at the MAC for transmission. */
-  TracedCallback<Ptr<const Packet>, uint32_t > m_enqueueLogger;
+  TracedCallback<Ptr<const Packet>, uint32_t> m_enqueueLogger;
   /** A was passed down to the PHY from the MAC. */
-  TracedCallback<Ptr<const Packet>, uint32_t > m_dequeueLogger;
+  TracedCallback<Ptr<const Packet>, uint32_t> m_dequeueLogger;
 
   /** The RTS event. */
   EventId m_rtsEvent;
@@ -270,7 +268,7 @@ private:
    * \param res The Reservation.
    * \return A RTS header.
    */
-  UanHeaderRcRts CreateRtsHeader (const Reservation &res);
+  UanHeaderRcRts CreateRtsHeader (const Reservation& res);
   /**
    * Schedule Packet sends.
    *
@@ -278,7 +276,8 @@ private:
    * \param ctsg The CTS global header giving the transmit time stamp base.
    * \param ctsBytes Number of bytes total in CTS packet.
    */
-  void ScheduleData (const UanHeaderRcCts &ctsh, const UanHeaderRcCtsGlobal &ctsg, uint32_t ctsBytes);
+  void ScheduleData (const UanHeaderRcCts& ctsh, const UanHeaderRcCtsGlobal& ctsg,
+                     uint32_t ctsBytes);
   /**
    * Process a received ACK.
    *
@@ -314,7 +313,7 @@ private:
 protected:
   void DoDispose ();
 
-};  // class UanMacRc
+}; // class UanMacRc
 
 } // namespace ns3
 

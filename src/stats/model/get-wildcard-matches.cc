@@ -18,17 +18,18 @@
  * Author: Mitch Watrous (watrous@u.washington.edu)
  */
 
-#include <string>
-#include <vector>
 #include "get-wildcard-matches.h"
+
 #include "ns3/assert.h"
 
-namespace ns3 {
+#include <string>
+#include <vector>
 
+namespace ns3
+{
 std::string
-GetWildcardMatches (const std::string &configPath,
-                    const std::string &matchedPath,
-                    const std::string &wildcardSeparator)
+GetWildcardMatches (const std::string& configPath, const std::string& matchedPath,
+                    const std::string& wildcardSeparator)
 {
   // If the Config path is just "*", return the whole matched path.
   if (configPath == "*")
@@ -109,11 +110,11 @@ GetWildcardMatches (const std::string &configPath,
       matchStart = nonWildcardTokenPositions[i] + nonWildcardTokens[i].size ();
       if (i != nonWildcardTokenCount - 1)
         {
-          matchEnd   = nonWildcardTokenPositions[i + 1] - 1;
+          matchEnd = nonWildcardTokenPositions[i + 1] - 1;
         }
       else
         {
-          matchEnd   = matchedPath.length () - 1;
+          matchEnd = matchedPath.length () - 1;
         }
 
       // This algorithm gets confused by zero length non-wildcard
@@ -122,8 +123,7 @@ GetWildcardMatches (const std::string &configPath,
       if (matchStart <= matchEnd)
         {
           // Add the wildcard match.
-          wildcardMatches += matchedPath.substr (matchStart,
-                                                 matchEnd - matchStart + 1);
+          wildcardMatches += matchedPath.substr (matchStart, matchEnd - matchStart + 1);
 
           // See if all of the wildcard matches have been set.
           wildcardMatchesSet++;
@@ -145,4 +145,3 @@ GetWildcardMatches (const std::string &configPath,
 }
 
 } // namespace ns3
-

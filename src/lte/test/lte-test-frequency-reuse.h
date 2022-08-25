@@ -22,12 +22,12 @@
 #ifndef LTE_TEST_DOWNLINK_FR_H
 #define LTE_TEST_DOWNLINK_FR_H
 
-#include "ns3/test.h"
-#include "ns3/spectrum-value.h"
-#include <ns3/lte-rrc-sap.h>
-
-#include "ns3/spectrum-test.h"
 #include "ns3/lte-spectrum-value-helper.h"
+#include "ns3/spectrum-test.h"
+#include "ns3/spectrum-value.h"
+#include "ns3/test.h"
+
+#include <ns3/lte-rrc-sap.h>
 
 using namespace ns3;
 
@@ -63,8 +63,7 @@ public:
    * \param availableDlRb the available DL per RB
    * \param availableUlRb the available UL per RB
    */
-  LteFrTestCase (std::string name,
-                 uint32_t userNum,uint16_t dlBandwidth,uint16_t ulBandwidth,
+  LteFrTestCase (std::string name, uint32_t userNum, uint16_t dlBandwidth, uint16_t ulBandwidth,
                  std::vector<bool> availableDlRb, std::vector<bool> availableUlRb);
   virtual ~LteFrTestCase ();
 
@@ -93,7 +92,6 @@ protected:
   bool m_usedMutedUlRbg; ///< used muted UL RBG?
 };
 
-
 /**
  * \ingroup lte-test
  * \ingroup tests
@@ -119,11 +117,9 @@ public:
    * \param availableDlRb the available DL per RB
    * \param availableUlRb the avaialbel UL per RB
    */
-  LteHardFrTestCase (std::string name, uint32_t userNum,
-                     std::string schedulerType,
-                     uint16_t dlBandwidth, uint16_t ulBandwidth,
-                     uint8_t dlSubBandOffset, uint16_t dlSubBandwidth,
-                     uint8_t ulSubBandOffset, uint16_t ulSubBandwidth,
+  LteHardFrTestCase (std::string name, uint32_t userNum, std::string schedulerType,
+                     uint16_t dlBandwidth, uint16_t ulBandwidth, uint8_t dlSubBandOffset,
+                     uint16_t dlSubBandwidth, uint8_t ulSubBandOffset, uint16_t ulSubBandwidth,
                      std::vector<bool> availableDlRb, std::vector<bool> availableUlRb);
   virtual ~LteHardFrTestCase ();
 
@@ -166,12 +162,12 @@ public:
    * \param availableDlRb the available DL per RB
    * \param availableUlRb the avaialbel UL per RB
    */
-  LteStrictFrTestCase (std::string name, uint32_t userNum,
-                       std::string schedulerType,
-                       uint16_t dlBandwidth, uint16_t ulBandwidth,
-                       uint16_t dlCommonSubBandwidth, uint8_t dlEdgeSubBandOffset, uint16_t dlEdgeSubBandwidth,
-                       uint16_t ulCommonSubBandwidth, uint8_t ulEdgeSubBandOffset, uint16_t ulEdgeSubBandwidth,
-                       std::vector<bool> availableDlRb, std::vector<bool> availableUlRb);
+  LteStrictFrTestCase (std::string name, uint32_t userNum, std::string schedulerType,
+                       uint16_t dlBandwidth, uint16_t ulBandwidth, uint16_t dlCommonSubBandwidth,
+                       uint8_t dlEdgeSubBandOffset, uint16_t dlEdgeSubBandwidth,
+                       uint16_t ulCommonSubBandwidth, uint8_t ulEdgeSubBandOffset,
+                       uint16_t ulEdgeSubBandwidth, std::vector<bool> availableDlRb,
+                       std::vector<bool> availableUlRb);
   virtual ~LteStrictFrTestCase ();
 
 private:
@@ -278,7 +274,6 @@ protected:
   std::vector<bool> m_expectedUlRb; ///< expected UL per RB
   bool m_usedWrongUlRbg; ///< used wrong UL RBG?
   bool m_usedWrongUlPower; ///< used wrong UL power?
-
 };
 
 /**
@@ -323,7 +318,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -346,7 +340,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -369,7 +362,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -392,7 +384,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 #endif /* LTE_TEST_DOWNLINK_FR_H */

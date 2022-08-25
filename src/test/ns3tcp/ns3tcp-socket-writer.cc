@@ -17,13 +17,17 @@
  */
 
 #include "ns3tcp-socket-writer.h"
-#include "ns3/tcp-socket-factory.h"
+
 #include "ns3/packet.h"
+#include "ns3/tcp-socket-factory.h"
 
 namespace ns3
 {
-
-SocketWriter::SocketWriter () : m_node (0), m_socket (0), m_isSetup (false), m_isConnected (false)
+SocketWriter::SocketWriter ()
+    : m_node (0)
+    , m_socket (0)
+    , m_isSetup (false)
+    , m_isConnected (false)
 {
 }
 
@@ -38,10 +42,9 @@ TypeId
 SocketWriter::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketWriter")
-    .SetParent<Application> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<SocketWriter> ()
-    ;
+                          .SetParent<Application> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<SocketWriter> ();
   return tid;
 }
 
@@ -92,4 +95,4 @@ SocketWriter::Close ()
 {
   m_socket->Close ();
 }
-}
+} // namespace ns3

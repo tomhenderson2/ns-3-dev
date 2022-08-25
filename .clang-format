@@ -24,4 +24,4 @@ UseTab: Never
 # QualifierAlignment: Left # clang-format 14
 
 # Rules to be discussed
-BreakBeforeBraces: Allman # No indentation on braces
+# BreakBeforeBraces: Allman # No indentation on braces

@@ -21,14 +21,13 @@
 #ifndef RADVD_PREFIX_H
 #define RADVD_PREFIX_H
 
-#include <stdint.h>
-
 #include "ns3/ipv6-address.h"
 #include "ns3/simple-ref-count.h"
 
+#include <stdint.h>
+
 namespace ns3
 {
-
 /**
  * \ingroup radvd
  * \brief Router prefix for radvd application.
@@ -46,7 +45,9 @@ public:
    * \param autonomousFlag autonomous link flag
    * \param routerAddrFlag router address flag (for Mobile IPv6)
    */
-  RadvdPrefix (Ipv6Address network, uint8_t prefixLength, uint32_t preferredLifeTime = 604800, uint32_t validLifeTime = 2592000, bool onLinkFlag = true, bool autonomousFlag = true, bool routerAddrFlag = false);
+  RadvdPrefix (Ipv6Address network, uint8_t prefixLength, uint32_t preferredLifeTime = 604800,
+               uint32_t validLifeTime = 2592000, bool onLinkFlag = true, bool autonomousFlag = true,
+               bool routerAddrFlag = false);
 
   /**
    * \brief Destructor.
@@ -178,4 +179,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* RADVD_PREFIX_H */
-

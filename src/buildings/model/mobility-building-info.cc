@@ -19,16 +19,16 @@
  *
  */
 
-#include <ns3/simulator.h>
-#include <ns3/position-allocator.h>
+#include <ns3/assert.h>
 #include <ns3/building-list.h>
+#include <ns3/log.h>
 #include <ns3/mobility-building-info.h>
 #include <ns3/pointer.h>
-#include <ns3/log.h>
-#include <ns3/assert.h>
+#include <ns3/position-allocator.h>
+#include <ns3/simulator.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MobilityBuildingInfo");
 
 NS_OBJECT_ENSURE_REGISTERED (MobilityBuildingInfo);
@@ -37,9 +37,9 @@ TypeId
 MobilityBuildingInfo::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MobilityBuildingInfo")
-    .SetParent<Object> ()
-    .SetGroupName ("Buildings")
-    .AddConstructor<MobilityBuildingInfo> ();
+                          .SetParent<Object> ()
+                          .SetGroupName ("Buildings")
+                          .AddConstructor<MobilityBuildingInfo> ();
 
   return tid;
 }
@@ -52,7 +52,6 @@ MobilityBuildingInfo::DoInitialize ()
   MakeConsistent (mm);
 }
 
-
 MobilityBuildingInfo::MobilityBuildingInfo ()
 {
   NS_LOG_FUNCTION (this);
@@ -63,9 +62,8 @@ MobilityBuildingInfo::MobilityBuildingInfo ()
   m_cachedPosition = Vector (0, 0, 0);
 }
 
-
 MobilityBuildingInfo::MobilityBuildingInfo (Ptr<Building> building)
-  : m_myBuilding (building)
+    : m_myBuilding (building)
 {
   NS_LOG_FUNCTION (this);
   m_indoor = false;
@@ -90,7 +88,8 @@ MobilityBuildingInfo::IsIndoor (void)
 }
 
 void
-MobilityBuildingInfo::SetIndoor (Ptr<Building> building, uint8_t nfloor, uint8_t nroomx, uint8_t nroomy)
+MobilityBuildingInfo::SetIndoor (Ptr<Building> building, uint8_t nfloor, uint8_t nroomx,
+                                 uint8_t nroomy)
 {
   NS_LOG_FUNCTION (this);
   m_indoor = true;
@@ -99,16 +98,13 @@ MobilityBuildingInfo::SetIndoor (Ptr<Building> building, uint8_t nfloor, uint8_t
   m_roomX = nroomx;
   m_roomY = nroomy;
 
-
   NS_ASSERT (m_roomX > 0);
   NS_ASSERT (m_roomX <= building->GetNRoomsX ());
   NS_ASSERT (m_roomY > 0);
   NS_ASSERT (m_roomY <= building->GetNRoomsY ());
   NS_ASSERT (m_nFloor > 0);
   NS_ASSERT (m_nFloor <= building->GetNFloors ());
-
 }
-
 
 void
 MobilityBuildingInfo::SetIndoor (uint8_t nfloor, uint8_t nroomx, uint8_t nroomy)
@@ -126,9 +122,7 @@ MobilityBuildingInfo::SetIndoor (uint8_t nfloor, uint8_t nroomx, uint8_t nroomy)
   NS_ASSERT (m_roomY <= m_myBuilding->GetNRoomsY ());
   NS_ASSERT (m_nFloor > 0);
   NS_ASSERT (m_nFloor <= m_myBuilding->GetNFloors ());
-
 }
-
 
 void
 MobilityBuildingInfo::SetOutdoor (void)
@@ -158,7 +152,6 @@ MobilityBuildingInfo::GetRoomNumberY (void)
   return (m_roomY);
 }
 
-
 Ptr<Building>
 MobilityBuildingInfo::GetBuilding ()
 {
@@ -173,11 +166,14 @@ MobilityBuildingInfo::MakeConsistent (Ptr<MobilityModel> mm)
   Vector pos = mm->GetPosition ();
   for (BuildingList::Iterator bit = BuildingList::Begin (); bit != BuildingList::End (); ++bit)
     {
-      NS_LOG_LOGIC ("checking building " << (*bit)->GetId () << " with boundaries " << (*bit)->GetBoundaries ());
+      NS_LOG_LOGIC ("checking building " << (*bit)->GetId () << " with boundaries "
+                                         << (*bit)->GetBoundaries ());
       if ((*bit)->IsInside (pos))
         {
-          NS_LOG_LOGIC ("MobilityBuildingInfo " << this << " pos " << pos << " falls inside building " << (*bit)->GetId ());
-          NS_ABORT_MSG_UNLESS (found == false, " MobilityBuildingInfo already inside another building!");
+          NS_LOG_LOGIC ("MobilityBuildingInfo " << this << " pos " << pos
+                                                << " falls inside building " << (*bit)->GetId ());
+          NS_ABORT_MSG_UNLESS (found == false,
+                               " MobilityBuildingInfo already inside another building!");
           found = true;
           uint16_t floor = (*bit)->GetFloor (pos);
           uint16_t roomX = (*bit)->GetRoomX (pos);
@@ -187,13 +183,11 @@ MobilityBuildingInfo::MakeConsistent (Ptr<MobilityModel> mm)
     }
   if (!found)
     {
-      NS_LOG_LOGIC ("MobilityBuildingInfo " << this << " pos " << pos  << " is outdoor");
+      NS_LOG_LOGIC ("MobilityBuildingInfo " << this << " pos " << pos << " is outdoor");
       SetOutdoor ();
     }
 
   m_cachedPosition = pos;
-
 }
 
-
-} // namespace
+} // namespace ns3

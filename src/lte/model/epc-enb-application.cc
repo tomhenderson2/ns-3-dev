@@ -19,20 +19,18 @@
  *         Nicola Baldo <nbaldo@cttc.cat>
  */
 
-
 #include "epc-enb-application.h"
-#include "ns3/log.h"
-#include "ns3/mac48-address.h"
-#include "ns3/ipv4.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/uinteger.h"
 
 #include "epc-gtpu-header.h"
 #include "eps-bearer-tag.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/mac48-address.h"
+#include "ns3/uinteger.h"
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("EpcEnbApplication");
 
 EpcEnbApplication::EpsFlowId_t::EpsFlowId_t ()
@@ -40,39 +38,36 @@ EpcEnbApplication::EpsFlowId_t::EpsFlowId_t ()
 }
 
 EpcEnbApplication::EpsFlowId_t::EpsFlowId_t (const uint16_t a, const uint8_t b)
-  : m_rnti (a),
-    m_bid (b)
+    : m_rnti (a)
+    , m_bid (b)
 {
 }
 
 bool
-operator == (const EpcEnbApplication::EpsFlowId_t &a, const EpcEnbApplication::EpsFlowId_t &b)
+operator== (const EpcEnbApplication::EpsFlowId_t& a, const EpcEnbApplication::EpsFlowId_t& b)
 {
-  return ( (a.m_rnti == b.m_rnti) && (a.m_bid == b.m_bid) );
+  return ((a.m_rnti == b.m_rnti) && (a.m_bid == b.m_bid));
 }
 
 bool
-operator < (const EpcEnbApplication::EpsFlowId_t& a, const EpcEnbApplication::EpsFlowId_t& b)
+operator< (const EpcEnbApplication::EpsFlowId_t& a, const EpcEnbApplication::EpsFlowId_t& b)
 {
-  return ( (a.m_rnti < b.m_rnti) || ( (a.m_rnti == b.m_rnti) && (a.m_bid < b.m_bid) ) );
+  return ((a.m_rnti < b.m_rnti) || ((a.m_rnti == b.m_rnti) && (a.m_bid < b.m_bid)));
 }
-
 
 TypeId
 EpcEnbApplication::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::EpcEnbApplication")
-    .SetParent<Object> ()
-    .SetGroupName("Lte")
-    .AddTraceSource ("RxFromEnb",
-                     "Receive data packets from LTE Enb Net Device",
-                     MakeTraceSourceAccessor (&EpcEnbApplication::m_rxLteSocketPktTrace),
-                     "ns3::EpcEnbApplication::RxTracedCallback")
-    .AddTraceSource ("RxFromS1u",
-                     "Receive data packets from S1-U Net Device",
-                     MakeTraceSourceAccessor (&EpcEnbApplication::m_rxS1uSocketPktTrace),
-                     "ns3::EpcEnbApplication::RxTracedCallback")
-    ;
+  static TypeId tid
+      = TypeId ("ns3::EpcEnbApplication")
+            .SetParent<Object> ()
+            .SetGroupName ("Lte")
+            .AddTraceSource ("RxFromEnb", "Receive data packets from LTE Enb Net Device",
+                             MakeTraceSourceAccessor (&EpcEnbApplication::m_rxLteSocketPktTrace),
+                             "ns3::EpcEnbApplication::RxTracedCallback")
+            .AddTraceSource ("RxFromS1u", "Receive data packets from S1-U Net Device",
+                             MakeTraceSourceAccessor (&EpcEnbApplication::m_rxS1uSocketPktTrace),
+                             "ns3::EpcEnbApplication::RxTracedCallback");
   return tid;
 }
 
@@ -87,13 +82,15 @@ EpcEnbApplication::DoDispose (void)
   delete m_s1apSapEnb;
 }
 
-EpcEnbApplication::EpcEnbApplication (Ptr<Socket> lteSocket, Ptr<Socket> lteSocket6, uint16_t cellId)
-  : m_lteSocket (lteSocket),
-    m_lteSocket6 (lteSocket6),
-    m_gtpuUdpPort (2152), // fixed by the standard
-    m_s1SapUser (0),
-    m_s1apSapMme (0),
-    m_cellId (cellId)
+EpcEnbApplication::EpcEnbApplication (Ptr<Socket> lteSocket, Ptr<Socket> lteSocket6,
+                                      uint16_t cellId)
+    : m_lteSocket (lteSocket)
+    , m_lteSocket6 (lteSocket6)
+    , m_gtpuUdpPort (2152)
+    , // fixed by the standard
+    m_s1SapUser (0)
+    , m_s1apSapMme (0)
+    , m_cellId (cellId)
 {
   NS_LOG_FUNCTION (this << lteSocket << lteSocket6 << cellId);
 
@@ -103,9 +100,9 @@ EpcEnbApplication::EpcEnbApplication (Ptr<Socket> lteSocket, Ptr<Socket> lteSock
   m_s1apSapEnb = new MemberEpcS1apSapEnb<EpcEnbApplication> (this);
 }
 
-
 void
-EpcEnbApplication::AddS1Interface (Ptr<Socket> s1uSocket, Ipv4Address enbAddress, Ipv4Address sgwAddress)
+EpcEnbApplication::AddS1Interface (Ptr<Socket> s1uSocket, Ipv4Address enbAddress,
+                                   Ipv4Address sgwAddress)
 {
   NS_LOG_FUNCTION (this << s1uSocket << enbAddress << sgwAddress);
 
@@ -115,19 +112,16 @@ EpcEnbApplication::AddS1Interface (Ptr<Socket> s1uSocket, Ipv4Address enbAddress
   m_sgwS1uAddress = sgwAddress;
 }
 
-
 EpcEnbApplication::~EpcEnbApplication (void)
 {
   NS_LOG_FUNCTION (this);
 }
 
-
 void
-EpcEnbApplication::SetS1SapUser (EpcEnbS1SapUser * s)
+EpcEnbApplication::SetS1SapUser (EpcEnbS1SapUser* s)
 {
   m_s1SapUser = s;
 }
-
 
 EpcEnbS1SapProvider*
 EpcEnbApplication::GetS1SapProvider ()
@@ -136,11 +130,10 @@ EpcEnbApplication::GetS1SapProvider ()
 }
 
 void
-EpcEnbApplication::SetS1apSapMme (EpcS1apSapMme * s)
+EpcEnbApplication::SetS1apSapMme (EpcS1apSapMme* s)
 {
   m_s1apSapMme = s;
 }
-
 
 EpcS1apSapEnb*
 EpcEnbApplication::GetS1apSapEnb ()
@@ -169,9 +162,9 @@ EpcEnbApplication::DoPathSwitchRequest (EpcEnbS1SapProvider::PathSwitchRequestPa
 
   uint16_t gci = params.cellId;
   std::list<EpcS1apSapMme::ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList;
-  for (std::list<EpcEnbS1SapProvider::BearerToBeSwitched>::iterator bit = params.bearersToBeSwitched.begin ();
-       bit != params.bearersToBeSwitched.end ();
-       ++bit)
+  for (std::list<EpcEnbS1SapProvider::BearerToBeSwitched>::iterator bit
+       = params.bearersToBeSwitched.begin ();
+       bit != params.bearersToBeSwitched.end (); ++bit)
     {
       EpsFlowId_t flowId;
       flowId.m_rnti = params.rnti;
@@ -197,12 +190,11 @@ void
 EpcEnbApplication::DoUeContextRelease (uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << rnti);
-  std::map<uint16_t, std::map<uint8_t, uint32_t> >::iterator rntiIt = m_rbidTeidMap.find (rnti);
+  std::map<uint16_t, std::map<uint8_t, uint32_t>>::iterator rntiIt = m_rbidTeidMap.find (rnti);
   if (rntiIt != m_rbidTeidMap.end ())
     {
       for (std::map<uint8_t, uint32_t>::iterator bidIt = rntiIt->second.begin ();
-           bidIt != rntiIt->second.end ();
-           ++bidIt)
+           bidIt != rntiIt->second.end (); ++bidIt)
         {
           uint32_t teid = bidIt->second;
           m_teidRbidMap.erase (teid);
@@ -214,7 +206,9 @@ EpcEnbApplication::DoUeContextRelease (uint16_t rnti)
 }
 
 void
-EpcEnbApplication::DoInitialContextSetupRequest (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, std::list<EpcS1apSapEnb::ErabToBeSetupItem> erabToBeSetupList)
+EpcEnbApplication::DoInitialContextSetupRequest (
+    uint64_t mmeUeS1Id, uint16_t enbUeS1Id,
+    std::list<EpcS1apSapEnb::ErabToBeSetupItem> erabToBeSetupList)
 {
   NS_LOG_FUNCTION (this);
 
@@ -224,8 +218,7 @@ EpcEnbApplication::DoInitialContextSetupRequest (uint64_t mmeUeS1Id, uint16_t en
   uint16_t rnti = imsiIt->second;
 
   for (std::list<EpcS1apSapEnb::ErabToBeSetupItem>::iterator erabIt = erabToBeSetupList.begin ();
-       erabIt != erabToBeSetupList.end ();
-       ++erabIt)
+       erabIt != erabToBeSetupList.end (); ++erabIt)
     {
       // request the RRC to setup a radio bearer
       struct EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters params;
@@ -248,7 +241,9 @@ EpcEnbApplication::DoInitialContextSetupRequest (uint64_t mmeUeS1Id, uint16_t en
 }
 
 void
-EpcEnbApplication::DoPathSwitchRequestAcknowledge (uint64_t enbUeS1Id, uint64_t mmeUeS1Id, uint16_t gci, std::list<EpcS1apSapEnb::ErabSwitchedInUplinkItem> erabToBeSwitchedInUplinkList)
+EpcEnbApplication::DoPathSwitchRequestAcknowledge (
+    uint64_t enbUeS1Id, uint64_t mmeUeS1Id, uint16_t gci,
+    std::list<EpcS1apSapEnb::ErabSwitchedInUplinkItem> erabToBeSwitchedInUplinkList)
 {
   NS_LOG_FUNCTION (this);
 
@@ -265,7 +260,7 @@ void
 EpcEnbApplication::RecvFromLteSocket (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this);
-  if(m_lteSocket6)
+  if (m_lteSocket6)
     {
       NS_ASSERT (socket == m_lteSocket || socket == m_lteSocket6);
     }
@@ -280,8 +275,8 @@ EpcEnbApplication::RecvFromLteSocket (Ptr<Socket> socket)
   NS_ASSERT (found);
   uint16_t rnti = tag.GetRnti ();
   uint8_t bid = tag.GetBid ();
-  NS_LOG_LOGIC ("received packet with RNTI=" << (uint32_t) rnti << ", BID=" << (uint32_t)  bid);
-  std::map<uint16_t, std::map<uint8_t, uint32_t> >::iterator rntiIt = m_rbidTeidMap.find (rnti);
+  NS_LOG_LOGIC ("received packet with RNTI=" << (uint32_t)rnti << ", BID=" << (uint32_t)bid);
+  std::map<uint16_t, std::map<uint8_t, uint32_t>>::iterator rntiIt = m_rbidTeidMap.find (rnti);
   if (rntiIt == m_rbidTeidMap.end ())
     {
       NS_LOG_WARN ("UE context not found, discarding packet");
@@ -320,13 +315,13 @@ EpcEnbApplication::RecvFromS1uSocket (Ptr<Socket> socket)
 void
 EpcEnbApplication::SendToLteSocket (Ptr<Packet> packet, uint16_t rnti, uint8_t bid)
 {
-  NS_LOG_FUNCTION (this << packet << rnti << (uint16_t) bid << packet->GetSize ());
+  NS_LOG_FUNCTION (this << packet << rnti << (uint16_t)bid << packet->GetSize ());
   EpsBearerTag tag (rnti, bid);
   packet->AddPacketTag (tag);
   uint8_t ipType;
 
   packet->CopyData (&ipType, 1);
-  ipType = (ipType>>4) & 0x0f;
+  ipType = (ipType >> 4) & 0x0f;
 
   int sentBytes;
   if (ipType == 0x04)
@@ -345,11 +340,10 @@ EpcEnbApplication::SendToLteSocket (Ptr<Packet> packet, uint16_t rnti, uint8_t b
   NS_ASSERT (sentBytes > 0);
 }
 
-
 void
 EpcEnbApplication::SendToS1uSocket (Ptr<Packet> packet, uint32_t teid)
 {
-  NS_LOG_FUNCTION (this << packet << teid <<  packet->GetSize ());
+  NS_LOG_FUNCTION (this << packet << teid << packet->GetSize ());
   GtpuHeader gtpu;
   gtpu.SetTeid (teid);
   // From 3GPP TS 29.281 v10.0.0 Section 5.1
@@ -363,13 +357,14 @@ EpcEnbApplication::SendToS1uSocket (Ptr<Packet> packet, uint32_t teid)
 void
 EpcEnbApplication::DoReleaseIndication (uint64_t imsi, uint16_t rnti, uint8_t bearerId)
 {
-  NS_LOG_FUNCTION (this << bearerId );
+  NS_LOG_FUNCTION (this << bearerId);
   std::list<EpcS1apSapMme::ErabToBeReleasedIndication> erabToBeReleaseIndication;
   EpcS1apSapMme::ErabToBeReleasedIndication erab;
   erab.erabId = bearerId;
   erabToBeReleaseIndication.push_back (erab);
-  //From 3GPP TS 23401-950 Section 5.4.4.2, enB sends EPS bearer Identity in Bearer Release Indication message to MME
+  // From 3GPP TS 23401-950 Section 5.4.4.2, enB sends EPS bearer Identity in Bearer Release
+  // Indication message to MME
   m_s1apSapMme->ErabReleaseIndication (imsi, rnti, erabToBeReleaseIndication);
 }
 
-}  // namespace ns3
+} // namespace ns3

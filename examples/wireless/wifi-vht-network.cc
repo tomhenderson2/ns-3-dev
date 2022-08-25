@@ -18,31 +18,32 @@
  * Author: Sebastien Deronne <sebastien.deronne@gmail.com>
  */
 
+#include "ns3/boolean.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/uinteger.h"
-#include "ns3/boolean.h"
 #include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/udp-client-server-helper.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/on-off-helper.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
 #include "ns3/packet-sink.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/udp-client-server-helper.h"
+#include "ns3/uinteger.h"
 #include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 // This is a simple example in order to show how to configure an IEEE 802.11ac Wi-Fi network.
 //
-// It outputs the UDP or TCP goodput for every VHT MCS value, which depends on the MCS value (0 to 9, where 9 is
-// forbidden when the channel width is 20 MHz), the channel width (20, 40, 80 or 160 MHz) and the guard interval (long
-// or short). The PHY bitrate is constant over all the simulation run. The user can also specify the distance between
-// the access point and the station: the larger the distance the smaller the goodput.
+// It outputs the UDP or TCP goodput for every VHT MCS value, which depends on the MCS value (0 to
+// 9, where 9 is forbidden when the channel width is 20 MHz), the channel width (20, 40, 80 or 160
+// MHz) and the guard interval (long or short). The PHY bitrate is constant over all the simulation
+// run. The user can also specify the distance between the access point and the station: the larger
+// the distance the smaller the goodput.
 //
 // The simulation assumes a single station in an infrastructure network:
 //
@@ -51,43 +52,55 @@
 //    |     |
 //   n1     n2
 //
-//Packets in this simulation belong to BestEffort Access Class (AC_BE).
+// Packets in this simulation belong to BestEffort Access Class (AC_BE).
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("vht-wifi-network");
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool udp = true;
   bool useRts = false;
-  double simulationTime = 10; //seconds
-  double distance = 1.0; //meters
+  double simulationTime = 10; // seconds
+  double distance = 1.0; // meters
   int mcs = -1; // -1 indicates an unset value
   double minExpectedThroughput = 0;
   double maxExpectedThroughput = 0;
 
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("distance", "Distance in meters between the station and the access point", distance);
+  cmd.AddValue ("distance", "Distance in meters between the station and the access point",
+                distance);
   cmd.AddValue ("simulationTime", "Simulation time in seconds", simulationTime);
   cmd.AddValue ("udp", "UDP if set to 1, TCP otherwise", udp);
   cmd.AddValue ("useRts", "Enable/disable RTS/CTS", useRts);
   cmd.AddValue ("mcs", "if set, limit testing to a specific MCS (0-9)", mcs);
-  cmd.AddValue ("minExpectedThroughput", "if set, simulation fails if the lowest throughput is below this value", minExpectedThroughput);
-  cmd.AddValue ("maxExpectedThroughput", "if set, simulation fails if the highest throughput is above this value", maxExpectedThroughput);
-  cmd.Parse (argc,argv);
+  cmd.AddValue ("minExpectedThroughput",
+                "if set, simulation fails if the lowest throughput is below this value",
+                minExpectedThroughput);
+  cmd.AddValue ("maxExpectedThroughput",
+                "if set, simulation fails if the highest throughput is above this value",
+                maxExpectedThroughput);
+  cmd.Parse (argc, argv);
 
   if (useRts)
     {
       Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("0"));
     }
 
-  double prevThroughput [8];
+  double prevThroughput[8];
   for (uint32_t l = 0; l < 8; l++)
     {
       prevThroughput[l] = 0;
     }
-  std::cout << "MCS value" << "\t\t" << "Channel width" << "\t\t" << "short GI" << "\t\t" << "Throughput" << '\n';
+  std::cout << "MCS value"
+            << "\t\t"
+            << "Channel width"
+            << "\t\t"
+            << "short GI"
+            << "\t\t"
+            << "Throughput" << '\n';
   int minMcs = 0;
   int maxMcs = 9;
   if (mcs >= 0 && mcs <= 9)
@@ -99,7 +112,7 @@ int main (int argc, char *argv[])
     {
       uint8_t index = 0;
       double previous = 0;
-      for (int channelWidth = 20; channelWidth <= 160; )
+      for (int channelWidth = 20; channelWidth <= 160;)
         {
           if (mcs == 9 && channelWidth == 20)
             {
@@ -108,14 +121,14 @@ int main (int argc, char *argv[])
             }
           for (int sgi = 0; sgi < 2; sgi++)
             {
-              uint32_t payloadSize; //1500 byte IP packet
+              uint32_t payloadSize; // 1500 byte IP packet
               if (udp)
                 {
-                  payloadSize = 1472; //bytes
+                  payloadSize = 1472; // bytes
                 }
               else
                 {
-                  payloadSize = 1448; //bytes
+                  payloadSize = 1448; // bytes
                   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (payloadSize));
                 }
 
@@ -128,8 +141,8 @@ int main (int argc, char *argv[])
               YansWifiPhyHelper phy;
               phy.SetChannel (channel.Create ());
 
-              phy.Set ("ChannelSettings", StringValue ("{0, " + std::to_string (channelWidth)
-                                                       + ", BAND_5GHZ, 0}"));
+              phy.Set ("ChannelSettings",
+                       StringValue ("{0, " + std::to_string (channelWidth) + ", BAND_5GHZ, 0}"));
 
               WifiHelper wifi;
               wifi.SetStandard (WIFI_STANDARD_80211ac);
@@ -137,22 +150,21 @@ int main (int argc, char *argv[])
 
               std::ostringstream oss;
               oss << "VhtMcs" << mcs;
-              wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager","DataMode", StringValue (oss.str ()),
-                                            "ControlMode", StringValue (oss.str ()));
+              wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode",
+                                            StringValue (oss.str ()), "ControlMode",
+                                            StringValue (oss.str ()));
               // Set guard interval
               wifi.ConfigHtOptions ("ShortGuardIntervalSupported", BooleanValue (sgi));
 
               Ssid ssid = Ssid ("ns3-80211ac");
 
-              mac.SetType ("ns3::StaWifiMac",
-                           "Ssid", SsidValue (ssid));
+              mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
 
               NetDeviceContainer staDevice;
               staDevice = wifi.Install (phy, mac, wifiStaNode);
 
-              mac.SetType ("ns3::ApWifiMac",
-                           "EnableBeaconJitter", BooleanValue (false),
-                           "Ssid", SsidValue (ssid));
+              mac.SetType ("ns3::ApWifiMac", "EnableBeaconJitter", BooleanValue (false), "Ssid",
+                           SsidValue (ssid));
 
               NetDeviceContainer apDevice;
               apDevice = wifi.Install (phy, mac, wifiApNode);
@@ -187,7 +199,7 @@ int main (int argc, char *argv[])
               ApplicationContainer serverApp;
               if (udp)
                 {
-                  //UDP flow
+                  // UDP flow
                   uint16_t port = 9;
                   UdpServerHelper server (port);
                   serverApp = server.Install (wifiStaNode.Get (0));
@@ -196,7 +208,7 @@ int main (int argc, char *argv[])
 
                   UdpClientHelper client (staNodeInterface.GetAddress (0), port);
                   client.SetAttribute ("MaxPackets", UintegerValue (4294967295u));
-                  client.SetAttribute ("Interval", TimeValue (Time ("0.00002"))); //packets/s
+                  client.SetAttribute ("Interval", TimeValue (Time ("0.00002"))); // packets/s
                   client.SetAttribute ("PacketSize", UintegerValue (payloadSize));
                   ApplicationContainer clientApp = client.Install (wifiApNode.Get (0));
                   clientApp.Start (Seconds (1.0));
@@ -204,7 +216,7 @@ int main (int argc, char *argv[])
                 }
               else
                 {
-                  //TCP flow
+                  // TCP flow
                   uint16_t port = 50000;
                   Address localAddress (InetSocketAddress (Ipv4Address::GetAny (), port));
                   PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", localAddress);
@@ -213,11 +225,14 @@ int main (int argc, char *argv[])
                   serverApp.Stop (Seconds (simulationTime + 1));
 
                   OnOffHelper onoff ("ns3::TcpSocketFactory", Ipv4Address::GetAny ());
-                  onoff.SetAttribute ("OnTime",  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-                  onoff.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+                  onoff.SetAttribute ("OnTime",
+                                      StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+                  onoff.SetAttribute ("OffTime",
+                                      StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
                   onoff.SetAttribute ("PacketSize", UintegerValue (payloadSize));
-                  onoff.SetAttribute ("DataRate", DataRateValue (1000000000)); //bit/s
-                  AddressValue remoteAddress (InetSocketAddress (staNodeInterface.GetAddress (0), port));
+                  onoff.SetAttribute ("DataRate", DataRateValue (1000000000)); // bit/s
+                  AddressValue remoteAddress (
+                      InetSocketAddress (staNodeInterface.GetAddress (0), port));
                   onoff.SetAttribute ("Remote", remoteAddress);
                   ApplicationContainer clientApp = onoff.Install (wifiApNode.Get (0));
                   clientApp.Start (Seconds (1.0));
@@ -232,19 +247,21 @@ int main (int argc, char *argv[])
               uint64_t rxBytes = 0;
               if (udp)
                 {
-                  rxBytes = payloadSize * DynamicCast<UdpServer> (serverApp.Get (0))->GetReceived ();
+                  rxBytes
+                      = payloadSize * DynamicCast<UdpServer> (serverApp.Get (0))->GetReceived ();
                 }
               else
                 {
                   rxBytes = DynamicCast<PacketSink> (serverApp.Get (0))->GetTotalRx ();
                 }
-              double throughput = (rxBytes * 8) / (simulationTime * 1000000.0); //Mbit/s
+              double throughput = (rxBytes * 8) / (simulationTime * 1000000.0); // Mbit/s
 
               Simulator::Destroy ();
 
-              std::cout << mcs << "\t\t\t" << channelWidth << " MHz\t\t\t" << sgi << "\t\t\t" << throughput << " Mbit/s" << std::endl;
+              std::cout << mcs << "\t\t\t" << channelWidth << " MHz\t\t\t" << sgi << "\t\t\t"
+                        << throughput << " Mbit/s" << std::endl;
 
-              //test first element
+              // test first element
               if (mcs == 0 && channelWidth == 20 && sgi == 0)
                 {
                   if (throughput < minExpectedThroughput)
@@ -253,7 +270,7 @@ int main (int argc, char *argv[])
                       exit (1);
                     }
                 }
-              //test last element
+              // test last element
               if (mcs == 9 && channelWidth == 160 && sgi == 1)
                 {
                   if (maxExpectedThroughput > 0 && throughput > maxExpectedThroughput)
@@ -262,7 +279,7 @@ int main (int argc, char *argv[])
                       exit (1);
                     }
                 }
-              //test previous throughput is smaller (for the same mcs)
+              // test previous throughput is smaller (for the same mcs)
               if (throughput > previous)
                 {
                   previous = throughput;
@@ -272,10 +289,10 @@ int main (int argc, char *argv[])
                   NS_LOG_ERROR ("Obtained throughput " << throughput << " is not expected!");
                   exit (1);
                 }
-              //test previous throughput is smaller (for the same channel width and GI)
-              if (throughput > prevThroughput [index])
+              // test previous throughput is smaller (for the same channel width and GI)
+              if (throughput > prevThroughput[index])
                 {
-                  prevThroughput [index] = throughput;
+                  prevThroughput[index] = throughput;
                 }
               else
                 {

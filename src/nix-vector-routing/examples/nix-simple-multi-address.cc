@@ -19,14 +19,14 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/network-module.h"
 #include "ns3/nix-vector-helper.h"
+#include "ns3/point-to-point-module.h"
 
 /**
  * This program demonstrates a routing and
@@ -81,21 +81,21 @@
   Destination                   NixVector
   10.1.3.2                      011 (3 bits left)
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
-  10.1.3.2                      10.1.1.2                      10.1.1.1                        1
+  Destination                   Gateway                       Source OutputDevice 10.1.3.2 10.1.1.2
+ 10.1.1.1                        1
 
   Node: 1, Time: +4s, Local time: +4s, Nix Routing
   NixCache:
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
-  10.1.1.1                      10.1.1.1                      10.1.1.2                        1
+  Destination                   Gateway                       Source OutputDevice 10.1.1.1 10.1.1.1
+ 10.1.1.2                        1
   10.1.3.2                      10.1.2.2                      10.1.2.1                        2
 
   Node: 2, Time: +4s, Local time: +4s, Nix Routing
   NixCache:
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
-  10.1.1.1                      10.1.2.1                      10.1.2.2                        1
+  Destination                   Gateway                       Source OutputDevice 10.1.1.1 10.1.2.1
+ 10.1.2.2                        1
   10.1.3.2                      10.1.3.2                      10.1.3.1                        2
 
   Node: 3, Time: +4s, Local time: +4s, Nix Routing
@@ -103,8 +103,8 @@
   Destination                   NixVector
   10.1.1.1                      000 (3 bits left)
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
-  10.1.1.1                      10.1.3.1                      10.1.3.2                        1
+  Destination                   Gateway                       Source OutputDevice 10.1.1.1 10.1.3.1
+ 10.1.3.2                        1
 
   Node: 0, Time: +6s, Local time: +6s, Nix Routing
   NixCache:
@@ -135,7 +135,7 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("NixSimpleMultiAddressExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -207,14 +207,16 @@ main (int argc, char *argv[])
   clientApps.Stop (Seconds (10.0));
 
   // Trace routing paths for different source and destinations.
-  Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> ("nix-simple-multi-address.routes", std::ios::out);
+  Ptr<OutputStreamWrapper> routingStream
+      = Create<OutputStreamWrapper> ("nix-simple-multi-address.routes", std::ios::out);
   // Check the path from n0 to n1 (10.1.3.2).
-  nixRouting.PrintRoutingPathAt (Seconds (3), nodes12.Get (0), interfaces12.GetAddress (1, 1), routingStream);
+  nixRouting.PrintRoutingPathAt (Seconds (3), nodes12.Get (0), interfaces12.GetAddress (1, 1),
+                                 routingStream);
   // Trace routing tables.
   nixRouting.PrintRoutingTableAllAt (Seconds (4), routingStream);
   // Assign address5 addresses to n2 and n3.
   // n2 gets 10.2.3.1 and n3 gets 10.2.3.2 on the same interface.
-  Simulator::Schedule(Seconds (5), &Ipv4AddressHelper::Assign, &address5, devices34);
+  Simulator::Schedule (Seconds (5), &Ipv4AddressHelper::Assign, &address5, devices34);
 
   // Trace routing tables.
   // Notice that NixCache and Ipv4RouteCache becomes empty for each node.
@@ -223,7 +225,8 @@ main (int argc, char *argv[])
   nixRouting.PrintRoutingTableAllAt (Seconds (6), routingStream);
 
   // Check the path from n0 to n3 (10.2.3.2).
-  nixRouting.PrintRoutingPathAt (Seconds (7), nodes12.Get (0), Ipv4Address ("10.2.3.2"), routingStream);
+  nixRouting.PrintRoutingPathAt (Seconds (7), nodes12.Get (0), Ipv4Address ("10.2.3.2"),
+                                 routingStream);
 
   Simulator::Run ();
   Simulator::Destroy ();

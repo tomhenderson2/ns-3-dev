@@ -22,19 +22,19 @@
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-static-routing-helper.h"
-#include "ns3/node.h"
 #include "ns3/node-container.h"
+#include "ns3/node.h"
 #include "ns3/packet.h"
 #include "ns3/pointer.h"
-#include "ns3/simulator.h"
-#include "ns3/string.h"
-#include "ns3/test.h"
-#include "ns3/uinteger.h"
-#include "ns3/simple-net-device.h"
 #include "ns3/simple-channel.h"
 #include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 #include "ns3/udp-socket-factory.h"
+#include "ns3/uinteger.h"
 
 using namespace ns3;
 
@@ -77,7 +77,7 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 Ipv4StaticRoutingSlash32TestCase::Ipv4StaticRoutingSlash32TestCase ()
-  : TestCase ("Slash 32 static routing example")
+    : TestCase ("Slash 32 static routing example")
 {
 }
 
@@ -91,18 +91,18 @@ Ipv4StaticRoutingSlash32TestCase::ReceivePkt (Ptr<Socket> socket)
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "Received packet size is not equal to Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (),
+                         "Received packet size is not equal to Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
 Ipv4StaticRoutingSlash32TestCase::DoSendData (Ptr<Socket> socket, std::string to)
 {
   Address realTo = InetSocketAddress (Ipv4Address (to.c_str ()), 1234);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, "100");
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
 }
 
 void
@@ -163,12 +163,14 @@ Ipv4StaticRoutingSlash32TestCase::DoRun (void)
   int32_t ifIndexA = ipv4A->AddInterface (deviceA);
   int32_t ifIndexC = ipv4C->AddInterface (deviceC);
 
-  Ipv4InterfaceAddress ifInAddrA = Ipv4InterfaceAddress (Ipv4Address ("172.16.1.1"), Ipv4Mask ("/32"));
+  Ipv4InterfaceAddress ifInAddrA
+      = Ipv4InterfaceAddress (Ipv4Address ("172.16.1.1"), Ipv4Mask ("/32"));
   ipv4A->AddAddress (ifIndexA, ifInAddrA);
   ipv4A->SetMetric (ifIndexA, 1);
   ipv4A->SetUp (ifIndexA);
 
-  Ipv4InterfaceAddress ifInAddrC = Ipv4InterfaceAddress (Ipv4Address ("192.168.1.1"), Ipv4Mask ("/32"));
+  Ipv4InterfaceAddress ifInAddrC
+      = Ipv4InterfaceAddress (Ipv4Address ("192.168.1.1"), Ipv4Mask ("/32"));
   ipv4C->AddAddress (ifIndexC, ifInAddrC);
   ipv4C->SetMetric (ifIndexC, 1);
   ipv4C->SetUp (ifIndexC);
@@ -179,13 +181,15 @@ Ipv4StaticRoutingSlash32TestCase::DoRun (void)
   // The ifIndex for this outbound route is 1; the first p2p link added
   staticRoutingA->AddHostRouteTo (Ipv4Address ("192.168.1.1"), Ipv4Address ("10.1.1.2"), 1);
   Ptr<Ipv4StaticRouting> staticRoutingB = ipv4RoutingHelper.GetStaticRouting (ipv4B);
-  // The ifIndex we want on node B is 2; 0 corresponds to loopback, and 1 to the first point to point link
+  // The ifIndex we want on node B is 2; 0 corresponds to loopback, and 1 to the first point to
+  // point link
   staticRoutingB->AddHostRouteTo (Ipv4Address ("192.168.1.1"), Ipv4Address ("10.1.1.6"), 2);
 
   // Create the UDP sockets
   Ptr<SocketFactory> rxSocketFactory = nC->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("192.168.1.1"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("192.168.1.1"), 1234)), 0,
+                         "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&Ipv4StaticRoutingSlash32TestCase::ReceivePkt, this));
 
   Ptr<SocketFactory> txSocketFactory = nA->GetObject<UdpSocketFactory> ();
@@ -196,7 +200,8 @@ Ipv4StaticRoutingSlash32TestCase::DoRun (void)
 
   // Unicast test
   SendData (txSocket, "192.168.1.1");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 123, "Static routing with /32 did not deliver all packets.");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 123,
+                         "Static routing with /32 did not deliver all packets.");
 
   Simulator::Destroy ();
 }
@@ -214,9 +219,10 @@ public:
 };
 
 Ipv4StaticRoutingTestSuite::Ipv4StaticRoutingTestSuite ()
-  : TestSuite ("ipv4-static-routing", UNIT)
+    : TestSuite ("ipv4-static-routing", UNIT)
 {
   AddTestCase (new Ipv4StaticRoutingSlash32TestCase, TestCase::QUICK);
 }
 
-static Ipv4StaticRoutingTestSuite ipv4StaticRoutingTestSuite; //!< Static variable for test initialization
+static Ipv4StaticRoutingTestSuite
+    ipv4StaticRoutingTestSuite; //!< Static variable for test initialization

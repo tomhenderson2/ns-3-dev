@@ -21,11 +21,11 @@
 #ifndef BITDESERIALIZER_H_
 #define BITDESERIALIZER_H_
 
-#include <vector>
 #include <deque>
+#include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup packet
  *
@@ -82,7 +82,7 @@ private:
   void PrepareDeserialization ();
 
   std::deque<bool> m_blob; //!< Blob of bits ready to be deserialized.
-  std::vector<uint8_t> m_bytesBlob;  //!< Blob of bytes to be deserialized.
+  std::vector<uint8_t> m_bytesBlob; //!< Blob of bytes to be deserialized.
   bool m_deserializing; //!< True if the deserialization did start already.
 };
 

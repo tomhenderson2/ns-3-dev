@@ -17,19 +17,20 @@
  */
 #ifndef CHANNEL_MANAGER_H
 #define CHANNEL_MANAGER_H
-#include <map>
-#include <vector>
 #include "ns3/object.h"
 #include "ns3/wifi-mode.h"
 #include "ns3/wifi-phy-common.h"
 
-namespace ns3 {
+#include <map>
+#include <vector>
 
+namespace ns3
+{
 /**
  * \ingroup wave
  *
  * WAVE channels
- * channel number             |   172   |   174   |   176   |   178   |   180   |   182   |   184   |
+ * channel number             |   172   |   174   |   176   |   178   |   180   |   182   |   184 |
  * channel bandwidth          10MHz  10MHz  10MHz  10MHz 10MHz  10MHz  10MHz
  * channel name                      SCH1     SCH2     SCH3     CCH       SCH4     SCH5     SCH6
  * another name                     CH172   CH174   CH176   CH178   CH180  CH182   CH184
@@ -49,7 +50,7 @@ namespace ns3 {
 #define SCH1 172
 #define SCH2 174
 #define SCH3 176
-#define CCH  178
+#define CCH 178
 #define SCH4 180
 #define SCH5 182
 #define SCH6 184
@@ -79,10 +80,10 @@ public:
    */
   static std::vector<uint32_t> GetSchs (void);
   /**
-    * \return the channel number set of WAVE channels.
-    *
-    * The sequence is CCH, SCH1, SCH2, SCH3, SCH4, SCH5 and SCH6.
-    */
+   * \return the channel number set of WAVE channels.
+   *
+   * The sequence is CCH, SCH1, SCH2, SCH3, SCH4, SCH5 and SCH6.
+   */
   static std::vector<uint32_t> GetWaveChannels (void);
   /**
    * \return the number of WAVE channels.
@@ -137,7 +138,7 @@ protected:
 
 private:
   /// 1609.4-2010 Annex H
-  static const uint32_t  DEFAULT_OPERATING_CLASS = 17;
+  static const uint32_t DEFAULT_OPERATING_CLASS = 17;
 
   /// WaveChannel structure
   struct WaveChannel
@@ -154,17 +155,17 @@ private:
      * \param channel the channel number
      */
     WaveChannel (uint32_t channel)
-      : channelNumber (channel),
-        operatingClass (DEFAULT_OPERATING_CLASS),
-        adaptable (true),
-        dataRate (WifiMode ("OfdmRate6MbpsBW10MHz")),
-        preamble (WIFI_PREAMBLE_LONG),
-        txPowerLevel (4)
+        : channelNumber (channel)
+        , operatingClass (DEFAULT_OPERATING_CLASS)
+        , adaptable (true)
+        , dataRate (WifiMode ("OfdmRate6MbpsBW10MHz"))
+        , preamble (WIFI_PREAMBLE_LONG)
+        , txPowerLevel (4)
     {
     }
   };
-  std::map<uint32_t, WaveChannel *> m_channels; ///< list of channels
+  std::map<uint32_t, WaveChannel*> m_channels; ///< list of channels
 };
 
-}
+} // namespace ns3
 #endif /* CHANNEL_MANAGER_H */

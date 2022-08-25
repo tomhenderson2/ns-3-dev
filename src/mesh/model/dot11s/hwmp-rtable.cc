@@ -18,29 +18,29 @@
  * Author: Kirill Andreev <andreev@iitp.ru>
  */
 
-#include "ns3/object.h"
-#include "ns3/assert.h"
-#include "ns3/simulator.h"
-#include "ns3/test.h"
-#include "ns3/log.h"
-
 #include "hwmp-rtable.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/log.h"
+#include "ns3/object.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("HwmpRtable");
 
-namespace dot11s {
-
+namespace dot11s
+{
 NS_OBJECT_ENSURE_REGISTERED (HwmpRtable);
 
 TypeId
 HwmpRtable::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dot11s::HwmpRtable")
-    .SetParent<Object> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<HwmpRtable> ();
+                          .SetParent<Object> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<HwmpRtable> ();
   return tid;
 }
 HwmpRtable::HwmpRtable ()
@@ -56,10 +56,11 @@ HwmpRtable::DoDispose ()
   m_routes.clear ();
 }
 void
-HwmpRtable::AddReactivePath (Mac48Address destination, Mac48Address retransmitter, uint32_t interface,
-                             uint32_t metric, Time lifetime, uint32_t seqnum)
+HwmpRtable::AddReactivePath (Mac48Address destination, Mac48Address retransmitter,
+                             uint32_t interface, uint32_t metric, Time lifetime, uint32_t seqnum)
 {
-  NS_LOG_FUNCTION (this << destination << retransmitter << interface << metric << lifetime.GetSeconds () << seqnum);
+  NS_LOG_FUNCTION (this << destination << retransmitter << interface << metric
+                        << lifetime.GetSeconds () << seqnum);
   std::map<Mac48Address, ReactiveRoute>::iterator i = m_routes.find (destination);
   if (i == m_routes.end ())
     {
@@ -101,8 +102,8 @@ HwmpRtable::AddPrecursor (Mac48Address destination, uint32_t precursorInterface,
       bool should_add = true;
       for (unsigned int j = 0; j < i->second.precursors.size (); j++)
         {
-          //NB: Only one active route may exist, so do not check
-          //interface ID, just address
+          // NB: Only one active route may exist, so do not check
+          // interface ID, just address
           if (i->second.precursors[j].address == precursorAddress)
             {
               should_add = false;
@@ -172,8 +173,8 @@ HwmpRtable::LookupReactiveExpired (Mac48Address destination)
       return LookupResult ();
     }
   NS_LOG_DEBUG ("Returning reactive route to " << destination);
-  return LookupResult (i->second.retransmitter, i->second.interface, i->second.metric, i->second.seqnum,
-                       i->second.whenExpire - Simulator::Now ());
+  return LookupResult (i->second.retransmitter, i->second.interface, i->second.metric,
+                       i->second.seqnum, i->second.whenExpire - Simulator::Now ());
 }
 HwmpRtable::LookupResult
 HwmpRtable::LookupProactive ()
@@ -200,7 +201,8 @@ HwmpRtable::GetUnreachableDestinations (Mac48Address peerAddress)
   NS_LOG_FUNCTION (this << peerAddress);
   HwmpProtocol::FailedDestination dst;
   std::vector<HwmpProtocol::FailedDestination> retval;
-  for (std::map<Mac48Address, ReactiveRoute>::iterator i = m_routes.begin (); i != m_routes.end (); i++)
+  for (std::map<Mac48Address, ReactiveRoute>::iterator i = m_routes.begin (); i != m_routes.end ();
+       i++)
     {
       if (i->second.retransmitter == peerAddress)
         {
@@ -210,7 +212,7 @@ HwmpRtable::GetUnreachableDestinations (Mac48Address peerAddress)
           retval.push_back (dst);
         }
     }
-  //Lookup a path to root
+  // Lookup a path to root
   if (m_root.retransmitter == peerAddress)
     {
       dst.destination = m_root.root;
@@ -223,7 +225,7 @@ HwmpRtable::PrecursorList
 HwmpRtable::GetPrecursors (Mac48Address destination)
 {
   NS_LOG_FUNCTION (this << destination);
-  //We suppose that no duplicates here can be
+  // We suppose that no duplicates here can be
   PrecursorList retval;
   std::map<Mac48Address, ReactiveRoute>::iterator route = m_routes.find (destination);
   if (route != m_routes.end ())
@@ -240,20 +242,24 @@ HwmpRtable::GetPrecursors (Mac48Address destination)
   return retval;
 }
 bool
-HwmpRtable::LookupResult::operator== (const HwmpRtable::LookupResult & o) const
+HwmpRtable::LookupResult::operator== (const HwmpRtable::LookupResult& o) const
 {
-  return (retransmitter == o.retransmitter && ifIndex == o.ifIndex && metric == o.metric && seqnum
-          == o.seqnum);
+  return (retransmitter == o.retransmitter && ifIndex == o.ifIndex && metric == o.metric
+          && seqnum == o.seqnum);
 }
-HwmpRtable::LookupResult::LookupResult (Mac48Address r, uint32_t i, uint32_t m, uint32_t s, Time l) :
-  retransmitter (r), ifIndex (i), metric (m), seqnum (s), lifetime (l)
+HwmpRtable::LookupResult::LookupResult (Mac48Address r, uint32_t i, uint32_t m, uint32_t s, Time l)
+    : retransmitter (r)
+    , ifIndex (i)
+    , metric (m)
+    , seqnum (s)
+    , lifetime (l)
 {
 }
 bool
 HwmpRtable::LookupResult::IsValid () const
 {
-  return !(retransmitter == Mac48Address::GetBroadcast () && ifIndex == INTERFACE_ANY && metric == MAX_METRIC
-           && seqnum == 0);
+  return !(retransmitter == Mac48Address::GetBroadcast () && ifIndex == INTERFACE_ANY
+           && metric == MAX_METRIC && seqnum == 0);
 }
 } // namespace dot11s
 } // namespace ns3

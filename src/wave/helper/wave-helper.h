@@ -19,16 +19,17 @@
 #ifndef WAVE_HELPER_H
 #define WAVE_HELPER_H
 
-#include <string>
 #include "ns3/attribute.h"
-#include "ns3/object-factory.h"
-#include "ns3/node-container.h"
 #include "ns3/net-device-container.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 #include "ns3/trace-helper.h"
 #include "ns3/yans-wifi-helper.h"
 
-namespace ns3 {
+#include <string>
 
+namespace ns3
+{
 class WaveNetDevice;
 class Node;
 
@@ -58,9 +59,7 @@ private:
    * @param promiscuous If true capture all possible packets available at the device.
    * @param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix,
-                                   Ptr<NetDevice> nd,
-                                   bool promiscuous,
+  virtual void EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous,
                                    bool explicitFilename);
 
   /**
@@ -75,10 +74,8 @@ private:
    * \param nd Net device for which you want to enable tracing.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
-                                    std::string prefix,
-                                    Ptr<NetDevice> nd,
-                                    bool explicitFilename);
+  virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream, std::string prefix,
+                                    Ptr<NetDevice> nd, bool explicitFilename);
 };
 
 /**
@@ -108,7 +105,8 @@ private:
  * helper.helper.CreateMacForChannel (ChannelManager::GetWaveChannels ());
  * helper.CreatePhys (2);        // or other number which should be less than 7
  * helper.SetChannelScheduler ("ns3::AnotherScheduler");
- * helper.SetRemoteStationManager ("ns3::ConstantRateWifiManager");  // or other  rate control algorithms
+ * helper.SetRemoteStationManager ("ns3::ConstantRateWifiManager");  // or other  rate control
+ * algorithms
  */
 class WaveHelper
 {
@@ -127,9 +125,10 @@ public:
   static WaveHelper Default (void);
 
   /**
-   * \param channelNumbers the MAC entities will be created to support these channels for multiple channel operation.
+   * \param channelNumbers the MAC entities will be created to support these channels for multiple
+   * channel operation.
    */
-  void CreateMacForChannel (std::vector<uint32_t>  channelNumbers);
+  void CreateMacForChannel (std::vector<uint32_t> channelNumbers);
   /**
    * \param phys the number of PHY entity which will be created for multiple channel operation.
    */
@@ -157,15 +156,16 @@ public:
    * All the attributes specified in this method should exist
    * in the requested station manager.
    */
-  void SetRemoteStationManager (std::string type,
-                                std::string n0 = "", const AttributeValue &v0 = EmptyAttributeValue (),
-                                std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                                std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                                std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                                std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                                std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                                std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                                std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue ());
+  void
+  SetRemoteStationManager (std::string type, std::string n0 = "",
+                           const AttributeValue& v0 = EmptyAttributeValue (), std::string n1 = "",
+                           const AttributeValue& v1 = EmptyAttributeValue (), std::string n2 = "",
+                           const AttributeValue& v2 = EmptyAttributeValue (), std::string n3 = "",
+                           const AttributeValue& v3 = EmptyAttributeValue (), std::string n4 = "",
+                           const AttributeValue& v4 = EmptyAttributeValue (), std::string n5 = "",
+                           const AttributeValue& v5 = EmptyAttributeValue (), std::string n6 = "",
+                           const AttributeValue& v6 = EmptyAttributeValue (), std::string n7 = "",
+                           const AttributeValue& v7 = EmptyAttributeValue ());
   /**
    * \param type the type of ns3::ChannelScheduler to create.
    * \param n0 the name of the attribute to set
@@ -188,15 +188,15 @@ public:
    * All the attributes specified in this method should exist
    * in the requested channel scheduler.
    */
-  void SetChannelScheduler (std::string type,
-                            std::string n0 = "", const AttributeValue &v0 = EmptyAttributeValue (),
-                            std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                            std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                            std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                            std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                            std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                            std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                            std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue ());
+  void SetChannelScheduler (std::string type, std::string n0 = "",
+                            const AttributeValue& v0 = EmptyAttributeValue (), std::string n1 = "",
+                            const AttributeValue& v1 = EmptyAttributeValue (), std::string n2 = "",
+                            const AttributeValue& v2 = EmptyAttributeValue (), std::string n3 = "",
+                            const AttributeValue& v3 = EmptyAttributeValue (), std::string n4 = "",
+                            const AttributeValue& v4 = EmptyAttributeValue (), std::string n5 = "",
+                            const AttributeValue& v5 = EmptyAttributeValue (), std::string n6 = "",
+                            const AttributeValue& v6 = EmptyAttributeValue (), std::string n7 = "",
+                            const AttributeValue& v7 = EmptyAttributeValue ());
 
   /**
    * \param phy the PHY helper to create PHY objects
@@ -204,24 +204,24 @@ public:
    * \param c the set of nodes on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  virtual NetDeviceContainer Install (const WifiPhyHelper &phy,
-                                      const WifiMacHelper &mac, NodeContainer c) const;
+  virtual NetDeviceContainer Install (const WifiPhyHelper& phy, const WifiMacHelper& mac,
+                                      NodeContainer c) const;
   /**
    * \param phy the PHY helper to create PHY objects
    * \param mac the MAC helper to create MAC objects
    * \param node the node on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  virtual NetDeviceContainer Install (const WifiPhyHelper &phy,
-                                      const WifiMacHelper &mac,   Ptr<Node> node) const;
+  virtual NetDeviceContainer Install (const WifiPhyHelper& phy, const WifiMacHelper& mac,
+                                      Ptr<Node> node) const;
   /**
    * \param phy the PHY helper to create PHY objects
    * \param mac the MAC helper to create MAC objects
    * \param nodeName the name of node on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  virtual NetDeviceContainer Install (const WifiPhyHelper &phy,
-                                      const WifiMacHelper &mac, std::string nodeName) const;
+  virtual NetDeviceContainer Install (const WifiPhyHelper& phy, const WifiMacHelper& mac,
+                                      std::string nodeName) const;
 
   /**
    * Helper to enable all WaveNetDevice log components with one statement
@@ -229,19 +229,19 @@ public:
   static void EnableLogComponents (void);
 
   /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by the Phy and Mac aspects of the WAVE models.  Each device in
-  * container c has fixed stream numbers assigned to its random variables.
-  * The Wifi channel (e.g. propagation loss model) is excluded.
-  * Return the number of streams (possibly zero) that
-  * have been assigned. The Install() method should have previously been
-  * called by the user.
-  *
-  * \param c NetDeviceContainer of the set of net devices for which the
-  *          WaveNetDevice should be modified to use fixed streams
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this helper
-  */
+   * Assign a fixed random variable stream number to the random variables
+   * used by the Phy and Mac aspects of the WAVE models.  Each device in
+   * container c has fixed stream numbers assigned to its random variables.
+   * The Wifi channel (e.g. propagation loss model) is excluded.
+   * Return the number of streams (possibly zero) that
+   * have been assigned. The Install() method should have previously been
+   * called by the user.
+   *
+   * \param c NetDeviceContainer of the set of net devices for which the
+   *          WaveNetDevice should be modified to use fixed streams
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this helper
+   */
   int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
 
 protected:
@@ -250,5 +250,5 @@ protected:
   std::vector<uint32_t> m_macsForChannelNumber; ///< MACs for channel number
   uint32_t m_physNumber; ///< Phy number
 };
-}
+} // namespace ns3
 #endif /* WAVE_HELPER_H */

@@ -19,18 +19,16 @@
  *          Lluis Parcerisa <lparcerisa@cttc.cat>
  */
 
-
 #ifndef LTE_RRC_SAP_H
 #define LTE_RRC_SAP_H
 
-#include <stdint.h>
 #include <list>
-
 #include <ns3/ptr.h>
 #include <ns3/simulator.h>
+#include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class LteRlcSapUser;
 class LtePdcpSapUser;
 class LteRlcSapProvider;
@@ -119,7 +117,8 @@ public:
     /// the config action
     enum action
     {
-      SETUP, RESET
+      SETUP,
+      RESET
     } type; ///< action type
     uint16_t srsBandwidthConfig; ///< SRS bandwidth config
     uint8_t srsSubframeConfig; ///< SRS subframe config
@@ -131,7 +130,8 @@ public:
     /// the config action
     enum action
     {
-      SETUP, RESET
+      SETUP,
+      RESET
     } type; ///< action type
     uint16_t srsBandwidth; ///< SRS bandwidth
     uint16_t srsConfigIndex; ///< SRS config index
@@ -146,8 +146,8 @@ public:
   /// PdschConfigCommon structure
   struct PdschConfigCommon
   {
-    int8_t referenceSignalPower;  ///< INTEGER (-60..50),
-    int8_t pb;                    ///< INTEGER (0..3),
+    int8_t referenceSignalPower; ///< INTEGER (-60..50),
+    int8_t pb; ///< INTEGER (0..3),
   };
 
   /// PdschConfigDedicated structure
@@ -177,7 +177,8 @@ public:
    * \param pdschConfigDedicated PdschConfigDedicated
    * \returns double value
    */
-  static double ConvertPdschConfigDedicated2Double (PdschConfigDedicated pdschConfigDedicated)
+  static double
+  ConvertPdschConfigDedicated2Double (PdschConfigDedicated pdschConfigDedicated)
   {
     double pa = 0;
     switch (pdschConfigDedicated.pa)
@@ -223,7 +224,6 @@ public:
     PdschConfigDedicated pdschConfigDedicated; ///< PDSCH config dedicated
   };
 
-
   /// SrbToAddMod structure
   struct SrbToAddMod
   {
@@ -254,10 +254,12 @@ public:
     uint8_t raResponseWindowSize; ///< RA response window size
   };
 
-  ///TxFailParams structure
+  /// TxFailParams structure
   struct TxFailParam
   {
-    uint8_t connEstFailCount {0}; ///< Number of times that the UE detects T300 expiry on the same cell
+    uint8_t connEstFailCount{
+      0
+    }; ///< Number of times that the UE detects T300 expiry on the same cell
   };
 
   /// RachConfigCommon structure
@@ -363,8 +365,8 @@ public:
     /// Trigger enumeration
     enum
     {
-      EVENT,      ///< event report
-      PERIODICAL  ///< periodical report
+      EVENT, ///< event report
+      PERIODICAL ///< periodical report
     } triggerType; ///< trigger type
 
     /// Event enumeration
@@ -374,23 +376,29 @@ public:
       EVENT_A2, ///< Event A2: Serving becomes worse than absolute threshold.
       EVENT_A3, ///< Event A3: Neighbour becomes amount of offset better than PCell.
       EVENT_A4, ///< Event A4: Neighbour becomes better than absolute threshold.
-      EVENT_A5  ///< Event A5: PCell becomes worse than absolute `threshold1` AND Neighbour becomes better than another absolute `threshold2`.
+      EVENT_A5 ///< Event A5: PCell becomes worse than absolute `threshold1` AND Neighbour becomes
+               ///< better than another absolute `threshold2`.
 
     } eventId; ///< Choice of E-UTRA event triggered reporting criteria.
 
     ThresholdEutra threshold1; ///< Threshold for event A1, A2, A4, and A5.
     ThresholdEutra threshold2; ///< Threshold for event A5.
 
-    /// Indicates whether or not the UE shall initiate the measurement reporting procedure when the leaving condition is met for a cell in `cellsTriggeredList`, as specified in 5.5.4.1 of 3GPP TS 36.331.
+    /// Indicates whether or not the UE shall initiate the measurement reporting procedure when the
+    /// leaving condition is met for a cell in `cellsTriggeredList`, as specified in 5.5.4.1 of 3GPP
+    /// TS 36.331.
     bool reportOnLeave;
 
-    /// Offset value for Event A3. An integer between -30 and 30. The actual value is (value * 0.5) dB.
+    /// Offset value for Event A3. An integer between -30 and 30. The actual value is (value * 0.5)
+    /// dB.
     int8_t a3Offset;
 
-    /// Parameter used within the entry and leave condition of an event triggered reporting condition. The actual value is (value * 0.5) dB.
+    /// Parameter used within the entry and leave condition of an event triggered reporting
+    /// condition. The actual value is (value * 0.5) dB.
     uint8_t hysteresis;
 
-    /// Time during which specific criteria for the event needs to be met in order to trigger a measurement report.
+    /// Time during which specific criteria for the event needs to be met in order to trigger a
+    /// measurement report.
     uint16_t timeToTrigger;
 
     /// the report purpose
@@ -405,16 +413,19 @@ public:
     {
       RSRP, ///< Reference Signal Received Power
       RSRQ ///< Reference Signal Received Quality
-    } triggerQuantity; ///< The quantities used to evaluate the triggering condition for the event, see 3GPP TS 36.214.
+    } triggerQuantity; ///< The quantities used to evaluate the triggering condition for the event,
+                       ///< see 3GPP TS 36.214.
 
     /// Report type enumeration
     enum
     {
       SAME_AS_TRIGGER_QUANTITY,
       BOTH ///< Both the RSRP and RSRQ quantities are to be included in the measurement report.
-    } reportQuantity; ///< The quantities to be included in the measurement report, always assumed to be BOTH.
+    } reportQuantity; ///< The quantities to be included in the measurement report, always assumed
+                      ///< to be BOTH.
 
-    /// Maximum number of cells, excluding the serving cell, to be included in the measurement report.
+    /// Maximum number of cells, excluding the serving cell, to be included in the measurement
+    /// report.
     uint8_t maxReportCells;
 
     /// Report interval enumeration
@@ -474,12 +485,14 @@ public:
     /// the action type
     enum action
     {
-      SETUP, RESET
+      SETUP,
+      RESET
     } type; ///< action type
     /// the gap offest
     enum gap
     {
-      GP0, GP1
+      GP0,
+      GP1
     } gapOffsetChoice; ///< gap offset
     uint8_t gapOffsetValue; ///< gap offset value
   };
@@ -618,8 +631,10 @@ public:
     RadioResourceConfigDedicated sourceRadioResourceConfig; ///< source radio resource config
     uint16_t sourceUeIdentity; ///< source UE identity
     MasterInformationBlock sourceMasterInformationBlock; ///< source master information block
-    SystemInformationBlockType1 sourceSystemInformationBlockType1; ///< source system information block type 1
-    SystemInformationBlockType2 sourceSystemInformationBlockType2; ///< source system information block type 2
+    SystemInformationBlockType1
+        sourceSystemInformationBlockType1; ///< source system information block type 1
+    SystemInformationBlockType2
+        sourceSystemInformationBlockType2; ///< source system information block type 2
     uint32_t sourceDlCarrierFreq; ///< source DL carrier frequency
   };
 
@@ -667,7 +682,8 @@ public:
   };
 
   /// MeasResultServFreq structure
-  struct MeasResultServFreq {
+  struct MeasResultServFreq
+  {
     uint16_t servFreqId; ///< serving cell index
     bool haveMeasResultSCell; ///< have measResultSCell?
     MeasResultSCell measResultSCell; ///< SCell measurement results
@@ -707,7 +723,6 @@ public:
     uint8_t rrcTransactionIdentifier; ///< RRC transaction identifier
   };
 
-
   /// CellIdentification structure
   struct CellIdentification
   {
@@ -746,7 +761,7 @@ public:
     /// 4: Physical configuration, physical channels pdsch-ConfigCommon-r10
     PdschConfigCommon pdschConfigCommon;
     // 5: tdd-Config-r10
-    //Not Implemented
+    // Not Implemented
   };
 
   /// UlConfiguration structure
@@ -756,7 +771,7 @@ public:
     UlPowerControlCommonSCell ulPowerControlCommonSCell; ///< 3GPP TS 36.331 v.11.10 R11 pag.223
     SoundingRsUlConfigCommon soundingRsUlConfigCommon; ///< sounding RS UL config common
     PrachConfigSCell prachConfigSCell; ///< PRACH config SCell
-    //PushConfigCommon pushConfigCommon; //NOT IMPLEMENTED!
+    // PushConfigCommon pushConfigCommon; //NOT IMPLEMENTED!
   };
 
   /// AntennaInfoUl structure
@@ -786,7 +801,9 @@ public:
     bool haveNonUlConfiguration; ///< have non UL configuration?
     bool haveAntennaInfoDedicated; ///< have antenna info dedicated?
     AntennaInfoDedicated antennaInfo; ///< antenna info dedicated
-    bool crossCarrierSchedulingConfig; ///< currently implemented as boolean variable --> implementing crossCarrierScheduling is out of the scope of this GSoC proposal
+    bool crossCarrierSchedulingConfig; ///< currently implemented as boolean variable -->
+                                       ///< implementing crossCarrierScheduling is out of the scope
+                                       ///< of this GSoC proposal
     bool havePdschConfigDedicated; ///< have PDSCH config dedicated?
     PdschConfigDedicated pdschConfigDedicated; ///< PDSCH config dedicated
 
@@ -795,7 +812,7 @@ public:
     bool haveAntennaInfoUlDedicated; ///< have antenna info UL dedicated?
     AntennaInfoDedicated antennaInfoUl; ///< antenna info UL
     PuschConfigDedicatedSCell pushConfigDedicatedSCell; ///< PUSCH config dedicated SCell
-    UlPowerControlDedicatedSCell  ulPowerControlDedicatedSCell; ///< UL power control dedicated SCell
+    UlPowerControlDedicatedSCell ulPowerControlDedicatedSCell; ///< UL power control dedicated SCell
     bool haveSoundingRsUlConfigDedicated; ///< have sounding RS UL config dedicated?
     SoundingRsUlConfigDedicated soundingRsUlConfigDedicated; ///< sounding RS UL config dedicated
   };
@@ -820,9 +837,11 @@ public:
   {
     uint32_t sCellIndex; ///< SCell index
     CellIdentification cellIdentification; ///< cell identification
-    RadioResourceConfigCommonSCell radioResourceConfigCommonSCell; ///< radio resource config common SCell
+    RadioResourceConfigCommonSCell
+        radioResourceConfigCommonSCell; ///< radio resource config common SCell
     bool haveRadioResourceConfigDedicatedSCell; ///< have radio resource config dedicated SCell?
-    RadioResourceConfigDedicatedSCell radioResourceConfigDedicatedSCell; ///< radio resource config dedicated SCell
+    RadioResourceConfigDedicatedSCell
+        radioResourceConfigDedicatedSCell; ///< radio resource config dedicated SCell
   };
 
   /// NonCriticalExtensionConfiguration structure
@@ -843,16 +862,16 @@ public:
     bool haveRadioResourceConfigDedicated; ///< have radio resource config dedicated
     RadioResourceConfigDedicated radioResourceConfigDedicated; ///< radio resource config dedicated
     bool haveNonCriticalExtension; ///< have critical extension?
-    /// 3GPP TS 36.331 v.11.10 R11 Sec. 6.2.2 pag. 147 (also known as ETSI TS 136 331 v.11.10 Feb-2015)
+    /// 3GPP TS 36.331 v.11.10 R11 Sec. 6.2.2 pag. 147 (also known as ETSI TS 136 331 v.11.10
+    /// Feb-2015)
     NonCriticalExtensionConfiguration nonCriticalExtension;
- };
+  };
 
   /// RrcConnectionReconfigurationCompleted structure
   struct RrcConnectionReconfigurationCompleted
   {
     uint8_t rrcTransactionIdentifier; ///< RRC transaction identifier
   };
-
 
   /// RrcConnectionReestablishmentRequest structure
   struct RrcConnectionReestablishmentRequest
@@ -902,10 +921,7 @@ public:
   {
     MeasResults measResults; ///< measure results
   };
-
 };
-
-
 
 /**
  * \brief Part of the RRC protocol. This Service Access Point (SAP) is used by
@@ -951,7 +967,8 @@ public:
    *        (Section 5.3.5 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendRrcConnectionReconfigurationCompleted (RrcConnectionReconfigurationCompleted msg) = 0;
+  virtual void SendRrcConnectionReconfigurationCompleted (RrcConnectionReconfigurationCompleted msg)
+      = 0;
 
   /**
    * \brief Send an _RRCConnectionReestablishmentRequest_ message to the serving eNodeB
@@ -959,7 +976,8 @@ public:
    *        (Section 5.3.7 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendRrcConnectionReestablishmentRequest (RrcConnectionReestablishmentRequest msg) = 0;
+  virtual void SendRrcConnectionReestablishmentRequest (RrcConnectionReestablishmentRequest msg)
+      = 0;
 
   /**
    * \brief Send an _RRCConnectionReestablishmentComplete_ message to the serving eNodeB
@@ -967,7 +985,8 @@ public:
    *        (Section 5.3.7 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendRrcConnectionReestablishmentComplete (RrcConnectionReestablishmentComplete msg) = 0;
+  virtual void SendRrcConnectionReestablishmentComplete (RrcConnectionReestablishmentComplete msg)
+      = 0;
 
   /**
    * \brief Send a _MeasurementReport_ message to the serving eNodeB
@@ -986,10 +1005,8 @@ public:
    *
    * \param rnti the C-RNTI of the UE
    */
-   virtual void SendIdealUeContextRemoveRequest (uint16_t rnti) = 0;
-
+  virtual void SendIdealUeContextRemoveRequest (uint16_t rnti) = 0;
 };
-
 
 /**
  * \brief Part of the RRC protocol. This Service Access Point (SAP) is used to
@@ -1068,9 +1085,7 @@ public:
    * \param msg the message
    */
   virtual void RecvRrcConnectionReject (RrcConnectionReject msg) = 0;
-
 };
-
 
 /**
  * \brief Part of the RRC protocol. This Service Access Point (SAP) is used by
@@ -1125,7 +1140,8 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionReconfiguration (uint16_t rnti, RrcConnectionReconfiguration msg) = 0;
+  virtual void SendRrcConnectionReconfiguration (uint16_t rnti, RrcConnectionReconfiguration msg)
+      = 0;
 
   /**
    * \brief Send an _RRCConnectionReestablishment_ message to a UE
@@ -1134,7 +1150,8 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionReestablishment (uint16_t rnti, RrcConnectionReestablishment msg) = 0;
+  virtual void SendRrcConnectionReestablishment (uint16_t rnti, RrcConnectionReestablishment msg)
+      = 0;
 
   /**
    * \brief Send an _RRCConnectionReestablishmentReject_ message to a UE
@@ -1143,7 +1160,9 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionReestablishmentReject (uint16_t rnti, RrcConnectionReestablishmentReject msg) = 0;
+  virtual void SendRrcConnectionReestablishmentReject (uint16_t rnti,
+                                                       RrcConnectionReestablishmentReject msg)
+      = 0;
 
   /**
    * \brief Send an _RRCConnectionRelease_ message to a UE
@@ -1187,9 +1206,7 @@ public:
    * \returns RrcConnectionReconfiguration
    */
   virtual RrcConnectionReconfiguration DecodeHandoverCommand (Ptr<Packet> p) = 0;
-
 };
-
 
 /**
  * \brief Part of the RRC protocol. This Service Access Point (SAP) is used to
@@ -1221,8 +1238,7 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param msg the message
    */
-  virtual void RecvRrcConnectionRequest (uint16_t rnti,
-                                         RrcConnectionRequest msg) = 0;
+  virtual void RecvRrcConnectionRequest (uint16_t rnti, RrcConnectionRequest msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionSetupComplete_ message from a UE
@@ -1231,8 +1247,7 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param msg the message
    */
-  virtual void RecvRrcConnectionSetupCompleted (uint16_t rnti,
-                                                RrcConnectionSetupCompleted msg) = 0;
+  virtual void RecvRrcConnectionSetupCompleted (uint16_t rnti, RrcConnectionSetupCompleted msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionReconfigurationComplete_ message from a UE
@@ -1242,7 +1257,8 @@ public:
    * \param msg the message
    */
   virtual void RecvRrcConnectionReconfigurationCompleted (uint16_t rnti,
-                                                          RrcConnectionReconfigurationCompleted msg) = 0;
+                                                          RrcConnectionReconfigurationCompleted msg)
+      = 0;
 
   /**
    * \brief Receive an _RRCConnectionReestablishmentRequest_ message from a UE
@@ -1252,7 +1268,8 @@ public:
    * \param msg the message
    */
   virtual void RecvRrcConnectionReestablishmentRequest (uint16_t rnti,
-                                                        RrcConnectionReestablishmentRequest msg) = 0;
+                                                        RrcConnectionReestablishmentRequest msg)
+      = 0;
 
   /**
    * \brief Receive an _RRCConnectionReestablishmentComplete_ message from a UE
@@ -1262,7 +1279,8 @@ public:
    * \param msg the message
    */
   virtual void RecvRrcConnectionReestablishmentComplete (uint16_t rnti,
-                                                         RrcConnectionReestablishmentComplete msg) = 0;
+                                                         RrcConnectionReestablishmentComplete msg)
+      = 0;
 
   /**
    * \brief Receive a _MeasurementReport_ message from a UE
@@ -1283,18 +1301,11 @@ public:
    * \param rnti the C-RNTI of the UE
    */
   virtual void RecvIdealUeContextRemoveRequest (uint16_t rnti) = 0;
-
 };
-
-
-
-
-
 
 ////////////////////////////////////
 //   templates
 ////////////////////////////////////
-
 
 /**
  * Template for the implementation of the LteUeRrcSapUser as a member
@@ -1316,7 +1327,8 @@ public:
   virtual void Setup (SetupParameters params);
   virtual void SendRrcConnectionRequest (RrcConnectionRequest msg);
   virtual void SendRrcConnectionSetupCompleted (RrcConnectionSetupCompleted msg);
-  virtual void SendRrcConnectionReconfigurationCompleted (RrcConnectionReconfigurationCompleted msg);
+  virtual void
+  SendRrcConnectionReconfigurationCompleted (RrcConnectionReconfigurationCompleted msg);
   virtual void SendRrcConnectionReestablishmentRequest (RrcConnectionReestablishmentRequest msg);
   virtual void SendRrcConnectionReestablishmentComplete (RrcConnectionReestablishmentComplete msg);
   virtual void SendMeasurementReport (MeasurementReport msg);
@@ -1329,7 +1341,7 @@ private:
 
 template <class C>
 MemberLteUeRrcSapUser<C>::MemberLteUeRrcSapUser (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -1361,21 +1373,24 @@ MemberLteUeRrcSapUser<C>::SendRrcConnectionSetupCompleted (RrcConnectionSetupCom
 
 template <class C>
 void
-MemberLteUeRrcSapUser<C>::SendRrcConnectionReconfigurationCompleted (RrcConnectionReconfigurationCompleted msg)
+MemberLteUeRrcSapUser<C>::SendRrcConnectionReconfigurationCompleted (
+    RrcConnectionReconfigurationCompleted msg)
 {
   m_owner->DoSendRrcConnectionReconfigurationCompleted (msg);
 }
 
 template <class C>
 void
-MemberLteUeRrcSapUser<C>::SendRrcConnectionReestablishmentRequest (RrcConnectionReestablishmentRequest msg)
+MemberLteUeRrcSapUser<C>::SendRrcConnectionReestablishmentRequest (
+    RrcConnectionReestablishmentRequest msg)
 {
   m_owner->DoSendRrcConnectionReestablishmentRequest (msg);
 }
 
 template <class C>
 void
-MemberLteUeRrcSapUser<C>::SendRrcConnectionReestablishmentComplete (RrcConnectionReestablishmentComplete msg)
+MemberLteUeRrcSapUser<C>::SendRrcConnectionReestablishmentComplete (
+    RrcConnectionReestablishmentComplete msg)
 {
   m_owner->DoSendRrcConnectionReestablishmentComplete (msg);
 }
@@ -1427,7 +1442,7 @@ private:
 
 template <class C>
 MemberLteUeRrcSapProvider<C>::MemberLteUeRrcSapProvider (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -1473,7 +1488,8 @@ MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReestablishment (RrcConnectionRee
 
 template <class C>
 void
-MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReestablishmentReject (RrcConnectionReestablishmentReject msg)
+MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReestablishmentReject (
+    RrcConnectionReestablishmentReject msg)
 {
   Simulator::ScheduleNow (&C::DoRecvRrcConnectionReestablishmentReject, m_owner, msg);
 }
@@ -1491,7 +1507,6 @@ MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReject (RrcConnectionReject msg)
 {
   Simulator::ScheduleNow (&C::DoRecvRrcConnectionReject, m_owner, msg);
 }
-
 
 /**
  * Template for the implementation of the LteEnbRrcSapUser as a member
@@ -1517,7 +1532,8 @@ public:
   virtual void SendRrcConnectionSetup (uint16_t rnti, RrcConnectionSetup msg);
   virtual void SendRrcConnectionReconfiguration (uint16_t rnti, RrcConnectionReconfiguration msg);
   virtual void SendRrcConnectionReestablishment (uint16_t rnti, RrcConnectionReestablishment msg);
-  virtual void SendRrcConnectionReestablishmentReject (uint16_t rnti, RrcConnectionReestablishmentReject msg);
+  virtual void SendRrcConnectionReestablishmentReject (uint16_t rnti,
+                                                       RrcConnectionReestablishmentReject msg);
   virtual void SendRrcConnectionRelease (uint16_t rnti, RrcConnectionRelease msg);
   virtual void SendRrcConnectionReject (uint16_t rnti, RrcConnectionReject msg);
   virtual Ptr<Packet> EncodeHandoverPreparationInformation (HandoverPreparationInfo msg);
@@ -1532,7 +1548,7 @@ private:
 
 template <class C>
 MemberLteEnbRrcSapUser<C>::MemberLteEnbRrcSapUser (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -1571,21 +1587,24 @@ MemberLteEnbRrcSapUser<C>::SendRrcConnectionSetup (uint16_t rnti, RrcConnectionS
 
 template <class C>
 void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionReconfiguration (uint16_t rnti, RrcConnectionReconfiguration msg)
+MemberLteEnbRrcSapUser<C>::SendRrcConnectionReconfiguration (uint16_t rnti,
+                                                             RrcConnectionReconfiguration msg)
 {
   m_owner->DoSendRrcConnectionReconfiguration (rnti, msg);
 }
 
 template <class C>
 void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionReestablishment (uint16_t rnti, RrcConnectionReestablishment msg)
+MemberLteEnbRrcSapUser<C>::SendRrcConnectionReestablishment (uint16_t rnti,
+                                                             RrcConnectionReestablishment msg)
 {
   m_owner->DoSendRrcConnectionReestablishment (rnti, msg);
 }
 
 template <class C>
 void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionReestablishmentReject (uint16_t rnti, RrcConnectionReestablishmentReject msg)
+MemberLteEnbRrcSapUser<C>::SendRrcConnectionReestablishmentReject (
+    uint16_t rnti, RrcConnectionReestablishmentReject msg)
 {
   m_owner->DoSendRrcConnectionReestablishmentReject (rnti, msg);
 }
@@ -1617,7 +1636,6 @@ MemberLteEnbRrcSapUser<C>::DecodeHandoverPreparationInformation (Ptr<Packet> p)
 {
   return m_owner->DoDecodeHandoverPreparationInformation (p);
 }
-
 
 template <class C>
 Ptr<Packet>
@@ -1654,9 +1672,13 @@ public:
   virtual void CompleteSetupUe (uint16_t rnti, CompleteSetupUeParameters params);
   virtual void RecvRrcConnectionRequest (uint16_t rnti, RrcConnectionRequest msg);
   virtual void RecvRrcConnectionSetupCompleted (uint16_t rnti, RrcConnectionSetupCompleted msg);
-  virtual void RecvRrcConnectionReconfigurationCompleted (uint16_t rnti, RrcConnectionReconfigurationCompleted msg);
-  virtual void RecvRrcConnectionReestablishmentRequest (uint16_t rnti, RrcConnectionReestablishmentRequest msg);
-  virtual void RecvRrcConnectionReestablishmentComplete (uint16_t rnti, RrcConnectionReestablishmentComplete msg);
+  virtual void
+  RecvRrcConnectionReconfigurationCompleted (uint16_t rnti,
+                                             RrcConnectionReconfigurationCompleted msg);
+  virtual void RecvRrcConnectionReestablishmentRequest (uint16_t rnti,
+                                                        RrcConnectionReestablishmentRequest msg);
+  virtual void RecvRrcConnectionReestablishmentComplete (uint16_t rnti,
+                                                         RrcConnectionReestablishmentComplete msg);
   virtual void RecvMeasurementReport (uint16_t rnti, MeasurementReport msg);
   virtual void RecvIdealUeContextRemoveRequest (uint16_t rnti);
 
@@ -1667,7 +1689,7 @@ private:
 
 template <class C>
 MemberLteEnbRrcSapProvider<C>::MemberLteEnbRrcSapProvider (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -1692,28 +1714,32 @@ MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionRequest (uint16_t rnti, RrcConne
 
 template <class C>
 void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionSetupCompleted (uint16_t rnti, RrcConnectionSetupCompleted msg)
+MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionSetupCompleted (uint16_t rnti,
+                                                                RrcConnectionSetupCompleted msg)
 {
   Simulator::ScheduleNow (&C::DoRecvRrcConnectionSetupCompleted, m_owner, rnti, msg);
 }
 
 template <class C>
 void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReconfigurationCompleted (uint16_t rnti, RrcConnectionReconfigurationCompleted msg)
+MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReconfigurationCompleted (
+    uint16_t rnti, RrcConnectionReconfigurationCompleted msg)
 {
   Simulator::ScheduleNow (&C::DoRecvRrcConnectionReconfigurationCompleted, m_owner, rnti, msg);
 }
 
 template <class C>
 void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReestablishmentRequest (uint16_t rnti, RrcConnectionReestablishmentRequest msg)
+MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReestablishmentRequest (
+    uint16_t rnti, RrcConnectionReestablishmentRequest msg)
 {
   Simulator::ScheduleNow (&C::DoRecvRrcConnectionReestablishmentRequest, m_owner, rnti, msg);
 }
 
 template <class C>
 void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReestablishmentComplete (uint16_t rnti, RrcConnectionReestablishmentComplete msg)
+MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReestablishmentComplete (
+    uint16_t rnti, RrcConnectionReestablishmentComplete msg)
 {
   Simulator::ScheduleNow (&C::DoRecvRrcConnectionReestablishmentComplete, m_owner, rnti, msg);
 }
@@ -1726,29 +1752,12 @@ MemberLteEnbRrcSapProvider<C>::RecvMeasurementReport (uint16_t rnti, Measurement
 }
 
 template <class C>
-void MemberLteEnbRrcSapProvider<C>::RecvIdealUeContextRemoveRequest (uint16_t rnti)
+void
+MemberLteEnbRrcSapProvider<C>::RecvIdealUeContextRemoveRequest (uint16_t rnti)
 {
   Simulator::ScheduleNow (&C::DoRecvIdealUeContextRemoveRequest, m_owner, rnti);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 } // namespace ns3
 
-
 #endif // LTE_RRC_SAP_H
-
-
-
-

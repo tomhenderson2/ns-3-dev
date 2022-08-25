@@ -21,16 +21,17 @@
  */
 
 #include "building.h"
+
 #include "building-list.h"
 
-#include <ns3/enum.h>
-#include <ns3/uinteger.h>
-#include <ns3/log.h>
-#include <ns3/assert.h>
 #include <cmath>
+#include <ns3/assert.h>
+#include <ns3/enum.h>
+#include <ns3/log.h>
+#include <ns3/uinteger.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Building");
 
 NS_OBJECT_ENSURE_REGISTERED (Building);
@@ -38,83 +39,65 @@ NS_OBJECT_ENSURE_REGISTERED (Building);
 TypeId
 Building::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Building")
-    .SetParent<Object> ()
-    .AddConstructor<Building> ()
-    .SetGroupName ("Buildings")
-    .AddAttribute ("NRoomsX", "The number of rooms in the X axis.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&Building::GetNRoomsX, &Building::SetNRoomsX),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("NRoomsY", "The number of rooms in the Y axis.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&Building::GetNRoomsY, &Building::SetNRoomsY),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("NFloors", "The number of floors of this building.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&Building::GetNFloors, &Building::SetNFloors),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Id", "The id (unique integer) of this Building.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&Building::GetId),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Boundaries", "The boundaries of this Building as a value of type ns3::Box",
-                   BoxValue (Box ()),
-                   MakeBoxAccessor (&Building::GetBoundaries, &Building::SetBoundaries),
-                   MakeBoxChecker ())
-    .AddAttribute ("Type",
-                   "The type of building",
-                   EnumValue (Building::Residential),
-                   MakeEnumAccessor (&Building::GetBuildingType, &Building::SetBuildingType),
-                   MakeEnumChecker (Building::Residential, "Residential",
-                                    Building::Office, "Office",
-                                    Building::Commercial, "Commercial"))
-    .AddAttribute ("ExternalWallsType",
-                   "The type of material of which the external walls are made",
-                   EnumValue (Building::ConcreteWithWindows),
-                   MakeEnumAccessor (&Building::GetExtWallsType, &Building::SetExtWallsType),
-                   MakeEnumChecker (Building::Wood, "Wood",
-                                    Building::ConcreteWithWindows, "ConcreteWithWindows",
-                                    Building::ConcreteWithoutWindows, "ConcreteWithoutWindows",
-                                    Building::StoneBlocks, "StoneBlocks"))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Building")
+            .SetParent<Object> ()
+            .AddConstructor<Building> ()
+            .SetGroupName ("Buildings")
+            .AddAttribute ("NRoomsX", "The number of rooms in the X axis.", UintegerValue (1),
+                           MakeUintegerAccessor (&Building::GetNRoomsX, &Building::SetNRoomsX),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("NRoomsY", "The number of rooms in the Y axis.", UintegerValue (1),
+                           MakeUintegerAccessor (&Building::GetNRoomsY, &Building::SetNRoomsY),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("NFloors", "The number of floors of this building.", UintegerValue (1),
+                           MakeUintegerAccessor (&Building::GetNFloors, &Building::SetNFloors),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Id", "The id (unique integer) of this Building.", UintegerValue (0),
+                           MakeUintegerAccessor (&Building::GetId),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Boundaries",
+                           "The boundaries of this Building as a value of type ns3::Box",
+                           BoxValue (Box ()),
+                           MakeBoxAccessor (&Building::GetBoundaries, &Building::SetBoundaries),
+                           MakeBoxChecker ())
+            .AddAttribute (
+                "Type", "The type of building", EnumValue (Building::Residential),
+                MakeEnumAccessor (&Building::GetBuildingType, &Building::SetBuildingType),
+                MakeEnumChecker (Building::Residential, "Residential", Building::Office, "Office",
+                                 Building::Commercial, "Commercial"))
+            .AddAttribute (
+                "ExternalWallsType", "The type of material of which the external walls are made",
+                EnumValue (Building::ConcreteWithWindows),
+                MakeEnumAccessor (&Building::GetExtWallsType, &Building::SetExtWallsType),
+                MakeEnumChecker (Building::Wood, "Wood", Building::ConcreteWithWindows,
+                                 "ConcreteWithWindows", Building::ConcreteWithoutWindows,
+                                 "ConcreteWithoutWindows", Building::StoneBlocks, "StoneBlocks"));
   return tid;
 }
 
-Building::Building (double xMin,
-                    double xMax,
-                    double yMin,
-                    double yMax,
-                    double zMin,
-                    double zMax)
+Building::Building (double xMin, double xMax, double yMin, double yMax, double zMin, double zMax)
 {
-  NS_FATAL_ERROR (std::endl << "this function is not supported any more:" << std::endl
+  NS_FATAL_ERROR (std::endl
+                  << "this function is not supported any more:" << std::endl
                   << " Building::Building (double xMin, double xMax, double yMin, " << std::endl
-                  << "                     double yMax, double zMin, double zMax)\n" << std::endl
+                  << "                     double yMax, double zMin, double zMax)\n"
+                  << std::endl
                   << "so you can't do any more stuff like:" << std::endl
-                  << "Ptr<Building> b = CreateObject<Building> ("
-                  << xMin << ", "
-                  << xMax << ", "
-                  << yMin << ", "
-                  << yMax << ", "
-                  << zMin << ", "
-                  << zMax << ")\n" << std::endl
+                  << "Ptr<Building> b = CreateObject<Building> (" << xMin << ", " << xMax << ", "
+                  << yMin << ", " << yMax << ", " << zMin << ", " << zMax << ")\n"
+                  << std::endl
                   << "Please use instead something like this:" << std::endl
                   << " Ptr<Building> b = CreateObject<Building> ();" << std::endl
-                  << " b->SetBoundaries (Box ("
-                  << xMin << ", "
-                  << xMax << ", "
-                  << yMin << ", "
-                  << yMax << ", "
-                  << zMin << ", "
-                  << zMax << "));" << std::endl <<std::endl);
+                  << " b->SetBoundaries (Box (" << xMin << ", " << xMax << ", " << yMin << ", "
+                  << yMax << ", " << zMin << ", " << zMax << "));" << std::endl
+                  << std::endl);
 }
-
 
 Building::Building ()
 {
   NS_LOG_FUNCTION (this);
-  m_buildingId = BuildingList::Add(this);
+  m_buildingId = BuildingList::Add (this);
 }
 
 Building::~Building ()
@@ -220,14 +203,13 @@ Building::IsInside (Vector position) const
   return m_buildingBounds.IsInside (position);
 }
 
-
 uint16_t
 Building::GetRoomX (Vector position) const
 {
   NS_ASSERT (IsInside (position));
   uint16_t n;
 
-  if (position.x ==  m_buildingBounds.xMax)
+  if (position.x == m_buildingBounds.xMax)
     {
       n = m_roomsX;
     }
@@ -235,7 +217,7 @@ Building::GetRoomX (Vector position) const
     {
       double xLength = m_buildingBounds.xMax - m_buildingBounds.xMin;
       double x = position.x - m_buildingBounds.xMin;
-      n = floor (m_roomsX * x/xLength) + 1;
+      n = floor (m_roomsX * x / xLength) + 1;
       NS_LOG_LOGIC ("xLength=" << xLength << ", x=" << x << ", m_roomsX=" << m_roomsX);
     }
   NS_LOG_LOGIC ("RoomX: " << n);
@@ -248,7 +230,7 @@ Building::GetRoomY (Vector position) const
   NS_ASSERT (IsInside (position));
   uint16_t n;
 
-  if (position.y ==  m_buildingBounds.yMax)
+  if (position.y == m_buildingBounds.yMax)
     {
       n = m_roomsY;
     }
@@ -256,7 +238,7 @@ Building::GetRoomY (Vector position) const
     {
       double yLength = m_buildingBounds.yMax - m_buildingBounds.yMin;
       double y = position.y - m_buildingBounds.yMin;
-      n = floor (m_roomsY * y/yLength) + 1;
+      n = floor (m_roomsY * y / yLength) + 1;
       NS_LOG_LOGIC ("yLength=" << yLength << ", y=" << y << ", m_roomsY=" << m_roomsY);
     }
   NS_LOG_LOGIC ("RoomY: " << n);
@@ -269,7 +251,7 @@ Building::GetFloor (Vector position) const
   NS_ASSERT (IsInside (position));
   uint16_t n;
 
-  if (position.z ==  m_buildingBounds.zMax)
+  if (position.z == m_buildingBounds.zMax)
     {
       n = m_floors;
     }
@@ -277,7 +259,7 @@ Building::GetFloor (Vector position) const
     {
       double zLength = m_buildingBounds.zMax - m_buildingBounds.zMin;
       double z = position.z - m_buildingBounds.zMin;
-      n = floor (m_floors * z/zLength) + 1;
+      n = floor (m_floors * z / zLength) + 1;
       NS_LOG_LOGIC ("zLength=" << zLength << ", z=" << z << ", m_floors=" << m_floors);
     }
   NS_LOG_LOGIC ("floor: " << n);
@@ -285,10 +267,9 @@ Building::GetFloor (Vector position) const
 }
 
 bool
-Building::IsIntersect (const Vector &l1, const Vector &l2) const
+Building::IsIntersect (const Vector& l1, const Vector& l2) const
 {
   return m_buildingBounds.IsIntersect (l1, l2);
 }
-
 
 } // namespace ns3

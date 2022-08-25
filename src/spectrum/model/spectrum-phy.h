@@ -21,12 +21,11 @@
 #ifndef SPECTRUM_PHY_H
 #define SPECTRUM_PHY_H
 
-
-#include <ns3/object.h>
 #include <ns3/nstime.h>
+#include <ns3/object.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class PacketBurst;
 class SpectrumChannel;
 class MobilityModel;
@@ -43,16 +42,15 @@ struct SpectrumSignalParameters;
  * Abstract base class for Spectrum-aware PHY layers
  *
  */
-class SpectrumPhy  : public Object
+class SpectrumPhy : public Object
 {
-
 public:
   SpectrumPhy ();
   virtual ~SpectrumPhy ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  SpectrumPhy (SpectrumPhy const &) = delete;
-  SpectrumPhy &operator= (SpectrumPhy const &) = delete;
+  SpectrumPhy (SpectrumPhy const&) = delete;
+  SpectrumPhy& operator= (SpectrumPhy const&) = delete;
 
   /**
    * \brief Get the type ID.

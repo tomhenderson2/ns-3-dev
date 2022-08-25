@@ -18,37 +18,38 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include <ns3/spectrum-converter.h>
+#include <algorithm>
 #include <ns3/assert.h>
 #include <ns3/log.h>
-#include <algorithm>
+#include <ns3/spectrum-converter.h>
 
-
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SpectrumConverter");
 
 SpectrumConverter::SpectrumConverter ()
 {
 }
 
-SpectrumConverter::SpectrumConverter (Ptr<const SpectrumModel> fromSpectrumModel, Ptr<const SpectrumModel> toSpectrumModel)
+SpectrumConverter::SpectrumConverter (Ptr<const SpectrumModel> fromSpectrumModel,
+                                      Ptr<const SpectrumModel> toSpectrumModel)
 {
   NS_LOG_FUNCTION (this);
   m_fromSpectrumModel = fromSpectrumModel;
   m_toSpectrumModel = toSpectrumModel;
 
   size_t rowPtr = 0;
-  for (Bands::const_iterator toit = toSpectrumModel->Begin (); toit != toSpectrumModel->End (); ++toit)
+  for (Bands::const_iterator toit = toSpectrumModel->Begin (); toit != toSpectrumModel->End ();
+       ++toit)
     {
       size_t colInd = 0;
-      for (Bands::const_iterator fromit = fromSpectrumModel->Begin (); fromit != fromSpectrumModel->End (); ++fromit)
+      for (Bands::const_iterator fromit = fromSpectrumModel->Begin ();
+           fromit != fromSpectrumModel->End (); ++fromit)
         {
           double c = GetCoefficient (*fromit, *toit);
-          NS_LOG_LOGIC ("(" << fromit->fl << ","  << fromit->fh << ")"
-                            << " --> " <<
-                        "(" << toit->fl << "," << toit->fh << ")"
+          NS_LOG_LOGIC ("(" << fromit->fl << "," << fromit->fh << ")"
+                            << " --> "
+                            << "(" << toit->fl << "," << toit->fh << ")"
                             << " = " << c);
           if (c > 0)
             {
@@ -60,11 +61,10 @@ SpectrumConverter::SpectrumConverter (Ptr<const SpectrumModel> fromSpectrumModel
         }
       m_conversionRowPtr.push_back (rowPtr);
     }
-
 }
 
-
-double SpectrumConverter::GetCoefficient (const BandInfo& from, const BandInfo& to) const
+double
+SpectrumConverter::GetCoefficient (const BandInfo& from, const BandInfo& to) const
 {
   NS_LOG_FUNCTION (this);
   double coeff = std::min (from.fh, to.fh) - std::max (from.fl, to.fl);
@@ -73,12 +73,10 @@ double SpectrumConverter::GetCoefficient (const BandInfo& from, const BandInfo& 
   return coeff;
 }
 
-
-
 Ptr<SpectrumValue>
 SpectrumConverter::Convert (Ptr<const SpectrumValue> fvvf) const
 {
-  NS_ASSERT ( *(fvvf->GetSpectrumModel ()) == *m_fromSpectrumModel);
+  NS_ASSERT (*(fvvf->GetSpectrumModel ()) == *m_fromSpectrumModel);
 
   Ptr<SpectrumValue> tvvf = Create<SpectrumValue> (m_toSpectrumModel);
 
@@ -86,8 +84,7 @@ SpectrumConverter::Convert (Ptr<const SpectrumValue> fvvf) const
   size_t i = 0; // Index of conversion coefficient
 
   for (std::vector<size_t>::const_iterator convIt = m_conversionRowPtr.begin ();
-       convIt != m_conversionRowPtr.end ();
-       ++convIt)
+       convIt != m_conversionRowPtr.end (); ++convIt)
     {
       double sum = 0;
       while (i < *convIt)
@@ -101,9 +98,5 @@ SpectrumConverter::Convert (Ptr<const SpectrumValue> fvvf) const
 
   return tvvf;
 }
-
-
-
-
 
 } // namespace ns3

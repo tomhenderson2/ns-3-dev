@@ -19,13 +19,14 @@
 #ifndef IPV4_LIST_ROUTING_H
 #define IPV4_LIST_ROUTING_H
 
-#include <list>
 #include "ns3/ipv4-routing-protocol.h"
-#include "ns3/simulator.h"
 #include "ns3/nstime.h"
+#include "ns3/simulator.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 /**
  * \ingroup ipv4Routing
  *
@@ -79,9 +80,10 @@ public:
   virtual Ptr<Ipv4RoutingProtocol> GetRoutingProtocol (uint32_t index, int16_t& priority) const;
 
   // Below are from Ipv4RoutingProtocol
-  virtual Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr);
+  virtual Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header& header, Ptr<NetDevice> oif,
+                                      Socket::SocketErrno& sockerr);
 
-  virtual bool RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const NetDevice> idev,
+  virtual bool RouteInput (Ptr<const Packet> p, const Ipv4Header& header, Ptr<const NetDevice> idev,
                            UnicastForwardCallback ucb, MulticastForwardCallback mcb,
                            LocalDeliverCallback lcb, ErrorCallback ecb);
   virtual void NotifyInterfaceUp (uint32_t interface);
@@ -94,11 +96,12 @@ public:
 protected:
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
+
 private:
   /**
    * \brief Container identifying an IPv4 Routing Protocol entry in the list.
    */
-  typedef std::pair<int16_t, Ptr<Ipv4RoutingProtocol> > Ipv4RoutingProtocolEntry;
+  typedef std::pair<int16_t, Ptr<Ipv4RoutingProtocol>> Ipv4RoutingProtocolEntry;
   /**
    * \brief Container of the IPv4 Routing Protocols.
    */
@@ -113,8 +116,6 @@ private:
    */
   static bool Compare (const Ipv4RoutingProtocolEntry& a, const Ipv4RoutingProtocolEntry& b);
   Ptr<Ipv4> m_ipv4; //!< Ipv4 this protocol is associated with.
-
-
 };
 
 } // namespace ns3

@@ -19,20 +19,20 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-
 #include "ns3/lte-rlc-tm.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/simulator.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LteRlcTm");
 
 NS_OBJECT_ENSURE_REGISTERED (LteRlcTm);
 
 LteRlcTm::LteRlcTm ()
-  : m_maxTxBufferSize (0),
-    m_txBufferSize (0)
+    : m_maxTxBufferSize (0)
+    , m_txBufferSize (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -45,16 +45,15 @@ LteRlcTm::~LteRlcTm ()
 TypeId
 LteRlcTm::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteRlcTm")
-    .SetParent<LteRlc> ()
-    .SetGroupName("Lte")
-    .AddConstructor<LteRlcTm> ()
-    .AddAttribute ("MaxTxBufferSize",
-                   "Maximum Size of the Transmission Buffer (in Bytes)",
-                   UintegerValue (2 * 1024 * 1024),
-                   MakeUintegerAccessor (&LteRlcTm::m_maxTxBufferSize),
-                   MakeUintegerChecker<uint32_t> ())
-    ;
+  static TypeId tid
+      = TypeId ("ns3::LteRlcTm")
+            .SetParent<LteRlc> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<LteRlcTm> ()
+            .AddAttribute ("MaxTxBufferSize", "Maximum Size of the Transmission Buffer (in Bytes)",
+                           UintegerValue (2 * 1024 * 1024),
+                           MakeUintegerAccessor (&LteRlcTm::m_maxTxBufferSize),
+                           MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
@@ -68,7 +67,6 @@ LteRlcTm::DoDispose ()
   LteRlc::DoDispose ();
 }
 
-
 /**
  * RLC SAP
  */
@@ -76,14 +74,14 @@ LteRlcTm::DoDispose ()
 void
 LteRlcTm::DoTransmitPdcpPdu (Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << m_rnti << (uint32_t) m_lcid << p->GetSize ());
+  NS_LOG_FUNCTION (this << m_rnti << (uint32_t)m_lcid << p->GetSize ());
 
   if (m_txBufferSize + p->GetSize () <= m_maxTxBufferSize)
     {
       NS_LOG_LOGIC ("Tx Buffer: New packet added");
       m_txBuffer.push_back (TxPdu (p, Simulator::Now ()));
       m_txBufferSize += p->GetSize ();
-      NS_LOG_LOGIC ("NumOfBuffers = " << m_txBuffer.size() );
+      NS_LOG_LOGIC ("NumOfBuffers = " << m_txBuffer.size ());
       NS_LOG_LOGIC ("txBufferSize = " << m_txBufferSize);
     }
   else
@@ -100,7 +98,6 @@ LteRlcTm::DoTransmitPdcpPdu (Ptr<Packet> p)
   m_rbsTimer.Cancel ();
 }
 
-
 /**
  * MAC SAP
  */
@@ -108,15 +105,15 @@ LteRlcTm::DoTransmitPdcpPdu (Ptr<Packet> p)
 void
 LteRlcTm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams)
 {
-  NS_LOG_FUNCTION (this << m_rnti << (uint32_t) m_lcid << txOpParams.bytes  << (uint32_t) txOpParams.layer << (uint32_t) txOpParams.harqId);
+  NS_LOG_FUNCTION (this << m_rnti << (uint32_t)m_lcid << txOpParams.bytes
+                        << (uint32_t)txOpParams.layer << (uint32_t)txOpParams.harqId);
 
   // 5.1.1.1 Transmit operations
   // 5.1.1.1.1 General
   // When submitting a new TMD PDU to lower layer, the transmitting TM RLC entity shall:
   // - submit a RLC SDU without any modification to lower layer.
 
-
-  if ( m_txBuffer.size () == 0 )
+  if (m_txBuffer.size () == 0)
     {
       NS_LOG_LOGIC ("No data pending");
       return;
@@ -126,8 +123,8 @@ LteRlcTm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 
   if (txOpParams.bytes < packet->GetSize ())
     {
-      NS_LOG_WARN ("TX opportunity too small = " << txOpParams.bytes <<
-                   " (PDU size: " << packet->GetSize () << ")");
+      NS_LOG_WARN ("TX opportunity too small = " << txOpParams.bytes
+                                                 << " (PDU size: " << packet->GetSize () << ")");
       return;
     }
 
@@ -147,7 +144,7 @@ LteRlcTm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 
   m_macSapProvider->TransmitPdu (params);
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
       m_rbsTimer.Cancel ();
       m_rbsTimer = Simulator::Schedule (MilliSeconds (10), &LteRlcTm::ExpireRbsTimer, this);
@@ -163,7 +160,7 @@ LteRlcTm::DoNotifyHarqDeliveryFailure ()
 void
 LteRlcTm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 {
-  NS_LOG_FUNCTION (this << m_rnti << (uint32_t) m_lcid << rxPduParams.p->GetSize ());
+  NS_LOG_FUNCTION (this << m_rnti << (uint32_t)m_lcid << rxPduParams.p->GetSize ());
 
   m_rxPdu (m_rnti, m_lcid, rxPduParams.p->GetSize (), 0);
 
@@ -172,9 +169,8 @@ LteRlcTm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
   // When receiving a new TMD PDU from lower layer, the receiving TM RLC entity shall:
   // - deliver the TMD PDU without any modification to upper layer.
 
-   m_rlcSapUser->ReceivePdcpPdu (rxPduParams.p);
+  m_rlcSapUser->ReceivePdcpPdu (rxPduParams.p);
 }
-
 
 void
 LteRlcTm::DoReportBufferStatus (void)
@@ -182,7 +178,7 @@ LteRlcTm::DoReportBufferStatus (void)
   Time holDelay (0);
   uint32_t queueSize = 0;
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
       holDelay = Simulator::Now () - m_txBuffer.front ().m_waitingSince;
 
@@ -193,12 +189,12 @@ LteRlcTm::DoReportBufferStatus (void)
   r.rnti = m_rnti;
   r.lcid = m_lcid;
   r.txQueueSize = queueSize;
-  r.txQueueHolDelay = holDelay.GetMilliSeconds () ;
+  r.txQueueHolDelay = holDelay.GetMilliSeconds ();
   r.retxQueueSize = 0;
   r.retxQueueHolDelay = 0;
   r.statusPduSize = 0;
 
-  NS_LOG_LOGIC ("Send ReportBufferStatus = " << r.txQueueSize << ", " << r.txQueueHolDelay );
+  NS_LOG_LOGIC ("Send ReportBufferStatus = " << r.txQueueSize << ", " << r.txQueueHolDelay);
   m_macSapProvider->ReportBufferStatus (r);
 }
 
@@ -207,7 +203,7 @@ LteRlcTm::ExpireRbsTimer (void)
 {
   NS_LOG_LOGIC ("RBS Timer expires");
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
       DoReportBufferStatus ();
       m_rbsTimer = Simulator::Schedule (MilliSeconds (10), &LteRlcTm::ExpireRbsTimer, this);

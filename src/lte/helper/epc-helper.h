@@ -23,15 +23,15 @@
 #ifndef EPC_HELPER_H
 #define EPC_HELPER_H
 
-#include <ns3/object.h>
-#include <ns3/ipv4-address-helper.h>
-#include <ns3/ipv6-address-helper.h>
 #include <ns3/data-rate.h>
 #include <ns3/epc-tft.h>
 #include <ns3/eps-bearer.h>
+#include <ns3/ipv4-address-helper.h>
+#include <ns3/ipv6-address-helper.h>
+#include <ns3/object.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 class NetDevice;
 class VirtualNetDevice;
@@ -49,7 +49,6 @@ class EpcX2;
 class EpcHelper : public Object
 {
 public:
-
   /**
    * Constructor
    */
@@ -68,7 +67,6 @@ public:
   static TypeId GetTypeId (void);
   virtual void DoDispose ();
 
-
   /**
    * Add an eNB to the EPC
    *
@@ -77,7 +75,9 @@ public:
    * \param lteEnbNetDevice the LteEnbNetDevice of the eNB node
    * \param cellIds IDs of cells served by this eNB
    */
-  virtual void AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds) = 0;
+  virtual void AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice,
+                       std::vector<uint16_t> cellIds)
+      = 0;
 
   /**
    * Notify the EPC of the existence of a new UE which might attach at a later time
@@ -103,8 +103,9 @@ public:
    * \param sgwAddress SGW IPv4 address of the S1 interface
    * \param cellIds cellIds of the eNB
    */
-  virtual void AddS1Interface (Ptr<Node> enb, Ipv4Address enbAddress, Ipv4Address sgwAddress, std::vector<uint16_t> cellIds) = 0;
-
+  virtual void AddS1Interface (Ptr<Node> enb, Ipv4Address enbAddress, Ipv4Address sgwAddress,
+                               std::vector<uint16_t> cellIds)
+      = 0;
 
   /**
    * Activate an EPS bearer, setting up the corresponding S1-U tunnel.
@@ -118,8 +119,9 @@ public:
    * \param bearer struct describing the characteristics of the EPS bearer to be activated
    * \return bearer ID
    */
-  virtual uint8_t ActivateEpsBearer (Ptr<NetDevice> ueLteDevice, uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer) = 0;
-
+  virtual uint8_t ActivateEpsBearer (Ptr<NetDevice> ueLteDevice, uint64_t imsi, Ptr<EpcTft> tft,
+                                     EpsBearer bearer)
+      = 0;
 
   /**
    * Get the SGW node
@@ -127,7 +129,6 @@ public:
    * \return a pointer to the SGW
    */
   virtual Ptr<Node> GetSgwNode () const = 0;
-
 
   /**
    * Get the PGW node
@@ -156,7 +157,6 @@ public:
    */
   virtual Ipv6InterfaceContainer AssignUeIpv6Address (NetDeviceContainer ueDevices) = 0;
 
-
   /**
    *
    * \return the IPv4 address of the Default Gateway to be used by UEs to reach the internet
@@ -168,12 +168,7 @@ public:
    * \return the IPv6 address of the Default Gateway to be used by UEs to reach the internet
    */
   virtual Ipv6Address GetUeDefaultGatewayAddress6 () = 0;
-
-
 };
-
-
-
 
 } // namespace ns3
 

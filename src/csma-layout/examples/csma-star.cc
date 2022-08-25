@@ -15,13 +15,13 @@
  *
  */
 
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/csma-star-helper.h"
-#include "ns3/applications-module.h"
 #include "ns3/internet-module.h"
 #include "ns3/ipv6-address-generator.h"
+#include "ns3/network-module.h"
 
 // Network topology (default)
 //
@@ -46,9 +46,8 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("CsmaStar");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   //
   // Set up some default values for the simulation.
   //
@@ -62,8 +61,8 @@ main (int argc, char *argv[])
   //
   uint32_t nSpokes = 7;
   uint32_t useIpv6 = 0;
-  Ipv6Address ipv6AddressBase = Ipv6Address("2001::");
-  Ipv6Prefix ipv6AddressPrefix = Ipv6Prefix(64);
+  Ipv6Address ipv6AddressBase = Ipv6Address ("2001::");
+  Ipv6Prefix ipv6AddressPrefix = Ipv6Prefix (64);
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nSpokes", "Number of spoke nodes to place in the star", nSpokes);
@@ -123,7 +122,7 @@ main (int argc, char *argv[])
   //
   Ipv4AddressHelper address;
   Ipv6AddressHelper address6;
-  for(uint32_t i = 0; i < star.SpokeCount (); ++i)
+  for (uint32_t i = 0; i < star.SpokeCount (); ++i)
     {
       if (useIpv6 == 0)
         {
@@ -145,7 +144,7 @@ main (int argc, char *argv[])
 
           for (uint32_t j = 0; j < nFill; ++j)
             {
-              address6.Assign(fillDevices.Get (i * nFill + j));
+              address6.Assign (fillDevices.Get (i * nFill + j));
             }
         }
     }
@@ -215,11 +214,13 @@ main (int argc, char *argv[])
       AddressValue remoteAddress;
       if (useIpv6 == 0)
         {
-          remoteAddress = AddressValue(InetSocketAddress (star.GetHubIpv4Address (i / nFill), port));
+          remoteAddress
+              = AddressValue (InetSocketAddress (star.GetHubIpv4Address (i / nFill), port));
         }
       else
         {
-          remoteAddress = AddressValue(Inet6SocketAddress (star.GetHubIpv6Address (i / nFill), port));
+          remoteAddress
+              = AddressValue (Inet6SocketAddress (star.GetHubIpv6Address (i / nFill), port));
         }
       onOffHelper.SetAttribute ("Remote", remoteAddress);
       fillApps.Add (onOffHelper.Install (fillNodes.Get (i)));

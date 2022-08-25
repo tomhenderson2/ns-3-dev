@@ -20,10 +20,10 @@
 #ifndef TIMER_H
 #define TIMER_H
 
-#include "fatal-error.h"
-#include "nstime.h"
 #include "event-id.h"
+#include "fatal-error.h"
 #include "int-to-type.h"
+#include "nstime.h"
 
 /**
  * \file
@@ -31,8 +31,8 @@
  * ns3::Timer class declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup core
  * \defgroup timer Virtual Time Timer and Watchdog
@@ -106,9 +106,9 @@ public:
   /** The possible states of the Timer. */
   enum State
   {
-    RUNNING,    /**< Timer is currently running. */
-    EXPIRED,    /**< Timer has already expired. */
-    SUSPENDED,  /**< Timer is suspended. */
+    RUNNING, /**< Timer is currently running. */
+    EXPIRED, /**< Timer has already expired. */
+    SUSPENDED, /**< Timer is suspended. */
   };
   /**
    * Create a timer with a default event lifetime management policy:
@@ -143,7 +143,6 @@ public:
   template <typename MEM_PTR, typename OBJ_PTR>
   void SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr);
 
-
   /**
    * \tparam Ts \deduced Argument types
    * \param [in] args arguments
@@ -158,7 +157,7 @@ public:
    *
    * The next call to Schedule will schedule the timer with this delay.
    */
-  void SetDelay (const Time &delay);
+  void SetDelay (const Time& delay);
   /**
    * \returns The currently-configured delay for the next Schedule.
    */
@@ -235,7 +234,7 @@ private:
   /** Internal bit marking the suspended state. */
   enum InternalSuspended
   {
-    TIMER_SUSPENDED = (1 << 7)  /** Timer suspended. */
+    TIMER_SUSPENDED = (1 << 7) /** Timer suspended. */
   };
 
   /**
@@ -256,13 +255,12 @@ private:
    * The timer implementation, which contains the bound callback
    * function and arguments.
    */
-  TimerImpl *m_impl;
+  TimerImpl* m_impl;
   /** The amount of time left on the Timer while it is suspended. */
   Time m_delayLeft;
 };
 
 } // namespace ns3
-
 
 /********************************************************************
  *  Implementation of the templates declared above.
@@ -270,9 +268,8 @@ private:
 
 #include "timer-impl.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 template <typename FN>
 void
 Timer::SetFunction (FN fn)

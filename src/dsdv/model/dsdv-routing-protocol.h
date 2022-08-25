@@ -33,19 +33,20 @@
 #ifndef DSDV_ROUTING_PROTOCOL_H
 #define DSDV_ROUTING_PROTOCOL_H
 
-#include "dsdv-rtable.h"
 #include "dsdv-packet-queue.h"
 #include "dsdv-packet.h"
-#include "ns3/node.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/ipv4-routing-protocol.h"
+#include "dsdv-rtable.h"
 #include "ns3/ipv4-interface.h"
 #include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv4-routing-protocol.h"
+#include "ns3/node.h"
 #include "ns3/output-stream-wrapper.h"
+#include "ns3/random-variable-stream.h"
 
-namespace ns3 {
-namespace dsdv {
-
+namespace ns3
+{
+namespace dsdv
+{
 /**
  * \ingroup dsdv
  * \brief DSDV routing protocol.
@@ -62,13 +63,12 @@ public:
 
   /// c-tor
   RoutingProtocol ();
-  virtual
-  ~RoutingProtocol ();
-  virtual void
-  DoDispose ();
+  virtual ~RoutingProtocol ();
+  virtual void DoDispose ();
 
   // From Ipv4RoutingProtocol
-  Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr);
+  Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header& header, Ptr<NetDevice> oif,
+                              Socket::SocketErrno& sockerr);
   /**
    * Route input packet
    * \param p The packet
@@ -80,8 +80,9 @@ public:
    * \param ecb The error callback
    * \returns true if successful
    */
-  bool RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const NetDevice> idev, UnicastForwardCallback ucb,
-                   MulticastForwardCallback mcb, LocalDeliverCallback lcb, ErrorCallback ecb);
+  bool RouteInput (Ptr<const Packet> p, const Ipv4Header& header, Ptr<const NetDevice> idev,
+                   UnicastForwardCallback ucb, MulticastForwardCallback mcb,
+                   LocalDeliverCallback lcb, ErrorCallback ecb);
   virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
   virtual void NotifyInterfaceUp (uint32_t interface);
   virtual void NotifyInterfaceDown (uint32_t interface);
@@ -133,12 +134,13 @@ public:
 
 private:
   // Protocol parameters.
-  /// Holdtimes is the multiplicative factor of PeriodicUpdateInterval for which the node waits since the last update
-  /// before flushing a route from the routing table. If PeriodicUpdateInterval is 8s and Holdtimes is 3, the node
-  /// waits for 24s since the last update to flush this route from its routing table.
+  /// Holdtimes is the multiplicative factor of PeriodicUpdateInterval for which the node waits
+  /// since the last update before flushing a route from the routing table. If
+  /// PeriodicUpdateInterval is 8s and Holdtimes is 3, the node waits for 24s since the last update
+  /// to flush this route from its routing table.
   uint32_t Holdtimes;
-  /// PeriodicUpdateInterval specifies the periodic time interval between which the a node broadcasts
-  /// its entire routing table.
+  /// PeriodicUpdateInterval specifies the periodic time interval between which the a node
+  /// broadcasts its entire routing table.
   Time m_periodicUpdateInterval;
   /// SettlingTime specifies the time for which a node waits before propagating an update.
   /// It waits for this time interval in hope of receiving an update with a better metric.
@@ -161,7 +163,8 @@ private:
   uint32_t m_maxQueuedPacketsPerDst;
   /// The maximum period of time that a routing protocol is allowed to buffer a packet for.
   Time m_maxQueueTime;
-  /// A "drop front on full" queue used by the routing layer to buffer packets to which it does not have a route.
+  /// A "drop front on full" queue used by the routing layer to buffer packets to which it does not
+  /// have a route.
   PacketQueue m_queue;
   /// Flag that is used to enable or disable buffering
   bool EnableBuffering;
@@ -170,7 +173,8 @@ private:
   /// This is the wighted factor to determine the weighted settling time
   double m_weightedFactor;
   /// This is a flag to enable route aggregation. Route aggregation will aggregate all routes for
-  /// 'RouteAggregationTime' from the time an update is received by a node and sends them as a single update .
+  /// 'RouteAggregationTime' from the time an update is received by a node and sends them as a
+  /// single update .
   bool EnableRouteAggregation;
   /// Parameter that holds the route aggregation time interval
   Time m_routeAggregationTime;
@@ -181,8 +185,7 @@ private:
 
 private:
   /// Start protocol operation
-  void
-  Start ();
+  void Start ();
   /**
    * Queue packet until we find a route
    * \param p the packet to route
@@ -190,41 +193,36 @@ private:
    * \param ucb the UnicastForwardCallback function
    * \param ecb the ErrorCallback function
    */
-  void
-  DeferredRouteOutput (Ptr<const Packet> p, const Ipv4Header & header, UnicastForwardCallback ucb, ErrorCallback ecb);
+  void DeferredRouteOutput (Ptr<const Packet> p, const Ipv4Header& header,
+                            UnicastForwardCallback ucb, ErrorCallback ecb);
   /// Look for any queued packets to send them out
-  void
-  LookForQueuedPackets (void);
+  void LookForQueuedPackets (void);
   /**
    * Send packet from queue
    * \param dst - destination address to which we are sending the packet to
    * \param route - route identified for this packet
    */
-  void
-  SendPacketFromQueue (Ipv4Address dst, Ptr<Ipv4Route> route);
+  void SendPacketFromQueue (Ipv4Address dst, Ptr<Ipv4Route> route);
   /**
    * Find socket with local interface address iface
    * \param iface the interface
    * \returns the socket
    */
-  Ptr<Socket>
-  FindSocketWithInterfaceAddress (Ipv4InterfaceAddress iface) const;
+  Ptr<Socket> FindSocketWithInterfaceAddress (Ipv4InterfaceAddress iface) const;
 
   // Receive dsdv control packets
   /**
    * Receive and process dsdv control packet
    * \param socket the socket for receiving dsdv control packets
    */
-  void
-  RecvDsdv (Ptr<Socket> socket);
+  void RecvDsdv (Ptr<Socket> socket);
   /**
    * Send a packet
    * \param route the route
    * \param packet the packet
    * \param header the IPv4 header
    */
-  void
-  Send (Ptr<Ipv4Route> route, Ptr<const Packet> packet, const Ipv4Header & header);
+  void Send (Ptr<Ipv4Route> route, Ptr<const Packet> packet, const Ipv4Header& header);
 
   /**
    * Create loopback route for given header
@@ -233,32 +231,26 @@ private:
    * \param oif the device
    * \returns the route
    */
-  Ptr<Ipv4Route>
-  LoopbackRoute (const Ipv4Header & header, Ptr<NetDevice> oif) const;
+  Ptr<Ipv4Route> LoopbackRoute (const Ipv4Header& header, Ptr<NetDevice> oif) const;
   /**
    * Get settlingTime for a destination
    * \param dst - destination address
    * \return settlingTime for the destination if found
    */
-  Time
-  GetSettlingTime (Ipv4Address dst);
+  Time GetSettlingTime (Ipv4Address dst);
   /// Sends trigger update from a node
-  void
-  SendTriggeredUpdate ();
+  void SendTriggeredUpdate ();
   /// Broadcasts the entire routing table for every PeriodicUpdateInterval
-  void
-  SendPeriodicUpdate ();
+  void SendPeriodicUpdate ();
   /// Merge periodic updates
-  void
-  MergeTriggerPeriodicUpdates ();
+  void MergeTriggerPeriodicUpdates ();
   /**
    * Notify that packet is dropped for some reason
    * \param packet the dropped packet
    * \param header the IPv4 header
    * \param err the error number
    */
-  void
-  Drop (Ptr<const Packet> packet, const Ipv4Header & header, Socket::SocketErrno err);
+  void Drop (Ptr<const Packet> packet, const Ipv4Header& header, Socket::SocketErrno err);
   /// Timer to trigger periodic updates from a node
   Timer m_periodicUpdateTimer;
   /// Timer used by the trigger updates in case of Weighted Settling Time is used
@@ -268,7 +260,7 @@ private:
   Ptr<UniformRandomVariable> m_uniformRandomVariable;
 };
 
-}
-}
+} // namespace dsdv
+} // namespace ns3
 
 #endif /* DSDV_ROUTING_PROTOCOL_H */

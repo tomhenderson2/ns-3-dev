@@ -21,120 +21,131 @@
  *         Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/assert.h"
-#include "ns3/packet.h"
-#include "ns3/node.h"
-#include "ns3/boolean.h"
-#include "ns3/ipv6-routing-protocol.h"
-#include "ns3/ipv6-route.h"
-#include "ns3/pointer.h"
-#include "ns3/string.h"
-#include "ns3/integer.h"
-#include "ns3/uinteger.h"
-#include "ns3/double.h"
-
-#include "ipv6-l3-protocol.h"
-#include "ipv6-interface.h"
 #include "icmpv6-l4-protocol.h"
 
-namespace ns3 {
+#include "ipv6-interface.h"
+#include "ipv6-l3-protocol.h"
+#include "ns3/assert.h"
+#include "ns3/boolean.h"
+#include "ns3/double.h"
+#include "ns3/integer.h"
+#include "ns3/ipv6-route.h"
+#include "ns3/ipv6-routing-protocol.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Icmpv6L4Protocol");
 
 NS_OBJECT_ENSURE_REGISTERED (Icmpv6L4Protocol);
 
 const uint8_t Icmpv6L4Protocol::PROT_NUMBER = 58;
 
-//const uint8_t Icmpv6L4Protocol::MAX_INITIAL_RTR_ADVERT_INTERVAL = 16; // max initial RA initial interval.
-//const uint8_t Icmpv6L4Protocol::MAX_INITIAL_RTR_ADVERTISEMENTS = 3;   // max initial RA transmission.
-//const uint8_t Icmpv6L4Protocol::MAX_FINAL_RTR_ADVERTISEMENTS = 3;     // max final RA transmission.
-//const uint8_t Icmpv6L4Protocol::MIN_DELAY_BETWEEN_RAS = 3;            // min delay between RA.
-//const uint32_t Icmpv6L4Protocol::MAX_RA_DELAY_TIME = 500;             // millisecond - max delay between RA.
+// const uint8_t Icmpv6L4Protocol::MAX_INITIAL_RTR_ADVERT_INTERVAL = 16; // max initial RA initial
+// interval. const uint8_t Icmpv6L4Protocol::MAX_INITIAL_RTR_ADVERTISEMENTS = 3;   // max initial RA
+// transmission. const uint8_t Icmpv6L4Protocol::MAX_FINAL_RTR_ADVERTISEMENTS = 3;     // max final
+// RA transmission. const uint8_t Icmpv6L4Protocol::MIN_DELAY_BETWEEN_RAS = 3;            // min
+// delay between RA. const uint32_t Icmpv6L4Protocol::MAX_RA_DELAY_TIME = 500;             //
+// millisecond - max delay between RA.
 
-//const uint8_t Icmpv6L4Protocol::MAX_RTR_SOLICITATION_DELAY = 1;       // max RS delay.
-//const uint8_t Icmpv6L4Protocol::RTR_SOLICITATION_INTERVAL = 4;        // RS interval.
-//const uint8_t Icmpv6L4Protocol::MAX_RTR_SOLICITATIONS = 3;            // max RS transmission.
+// const uint8_t Icmpv6L4Protocol::MAX_RTR_SOLICITATION_DELAY = 1;       // max RS delay.
+// const uint8_t Icmpv6L4Protocol::RTR_SOLICITATION_INTERVAL = 4;        // RS interval.
+// const uint8_t Icmpv6L4Protocol::MAX_RTR_SOLICITATIONS = 3;            // max RS transmission.
 
-//const uint8_t Icmpv6L4Protocol::MAX_ANYCAST_DELAY_TIME = 1;           // max anycast delay.
-//const uint8_t Icmpv6L4Protocol::MAX_NEIGHBOR_ADVERTISEMENT = 3;       // max NA transmission.
+// const uint8_t Icmpv6L4Protocol::MAX_ANYCAST_DELAY_TIME = 1;           // max anycast delay.
+// const uint8_t Icmpv6L4Protocol::MAX_NEIGHBOR_ADVERTISEMENT = 3;       // max NA transmission.
 
-//const double Icmpv6L4Protocol::MIN_RANDOM_FACTOR = 0.5;               // min random factor.
-//const double Icmpv6L4Protocol::MAX_RANDOM_FACTOR = 1.5;               // max random factor.
+// const double Icmpv6L4Protocol::MIN_RANDOM_FACTOR = 0.5;               // min random factor.
+// const double Icmpv6L4Protocol::MAX_RANDOM_FACTOR = 1.5;               // max random factor.
 
-TypeId Icmpv6L4Protocol::GetTypeId ()
+TypeId
+Icmpv6L4Protocol::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::Icmpv6L4Protocol")
-    .SetParent<IpL4Protocol> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv6L4Protocol> ()
-    .AddAttribute ("DAD", "Always do DAD check.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&Icmpv6L4Protocol::m_alwaysDad),
-                   MakeBooleanChecker ())
-    .AddAttribute ("SolicitationJitter", "The jitter in ms a node is allowed to wait before sending any solicitation. Some jitter aims to prevent collisions. By default, the model will wait for a duration in ms defined by a uniform random-variable between 0 and SolicitationJitter",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=10.0]"),
-                   MakePointerAccessor (&Icmpv6L4Protocol::m_solicitationJitter),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("MaxMulticastSolicit", "Neighbor Discovery node constants: max multicast solicitations.",
-                   IntegerValue (3),
-                   MakeIntegerAccessor (&Icmpv6L4Protocol::m_maxMulticastSolicit),
-                   MakeIntegerChecker<uint8_t> ())
-    .AddAttribute ("MaxUnicastSolicit", "Neighbor Discovery node constants: max unicast solicitations.",
-                   IntegerValue (3),
-                   MakeIntegerAccessor (&Icmpv6L4Protocol::m_maxUnicastSolicit),
-                   MakeIntegerChecker<uint8_t> ())
-    .AddAttribute ("ReachableTime", "Neighbor Discovery node constants: reachable time.",
-                   TimeValue (Seconds (30)),
-                   MakeTimeAccessor (&Icmpv6L4Protocol::m_reachableTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("RetransmissionTime", "Neighbor Discovery node constants: retransmission timer.",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&Icmpv6L4Protocol::m_retransmissionTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("DelayFirstProbe", "Neighbor Discovery node constants: delay for the first probe.",
-                   TimeValue (Seconds (5)),
-                   MakeTimeAccessor (&Icmpv6L4Protocol::m_delayFirstProbe),
-                   MakeTimeChecker ())
-    .AddAttribute ("DadTimeout", "Duplicate Address Detection (DAD) timeout",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&Icmpv6L4Protocol::m_dadTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("RsRetransmissionJitter", "Multicast RS retransmission randomization quantity",
-                   StringValue ("ns3::UniformRandomVariable[Min=-0.1|Max=0.1]"),
-                   MakePointerAccessor (&Icmpv6L4Protocol::m_rsRetransmissionJitter),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("RsInitialRetransmissionTime", "Multicast RS initial retransmission time.",
-                   TimeValue (Seconds (4)),
-                   MakeTimeAccessor (&Icmpv6L4Protocol::m_rsInitialRetransmissionTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("RsMaxRetransmissionTime", "Multicast RS maximum retransmission time (0 means unbound).",
-                   TimeValue (Seconds (3600)),
-                   MakeTimeAccessor (&Icmpv6L4Protocol::m_rsMaxRetransmissionTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("RsMaxRetransmissionCount",
-                   "Multicast RS maximum retransmission count (0 means unbound). "
-                   "Note: RFC 7559 suggest a zero value (infinite). The default is 4 to avoid "
-                   "non-terminating simulations.",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&Icmpv6L4Protocol::m_rsMaxRetransmissionCount),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("RsMaxRetransmissionDuration", "Multicast RS maximum retransmission duration (0 means unbound).",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&Icmpv6L4Protocol::m_rsMaxRetransmissionDuration),
-                   MakeTimeChecker ())
-    ;
+  static TypeId tid
+      = TypeId ("ns3::Icmpv6L4Protocol")
+            .SetParent<IpL4Protocol> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<Icmpv6L4Protocol> ()
+            .AddAttribute ("DAD", "Always do DAD check.", BooleanValue (true),
+                           MakeBooleanAccessor (&Icmpv6L4Protocol::m_alwaysDad),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "SolicitationJitter",
+                "The jitter in ms a node is allowed to wait before sending any solicitation. Some "
+                "jitter aims to prevent collisions. By default, the model will wait for a duration "
+                "in ms defined by a uniform random-variable between 0 and SolicitationJitter",
+                StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=10.0]"),
+                MakePointerAccessor (&Icmpv6L4Protocol::m_solicitationJitter),
+                MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("MaxMulticastSolicit",
+                           "Neighbor Discovery node constants: max multicast solicitations.",
+                           IntegerValue (3),
+                           MakeIntegerAccessor (&Icmpv6L4Protocol::m_maxMulticastSolicit),
+                           MakeIntegerChecker<uint8_t> ())
+            .AddAttribute ("MaxUnicastSolicit",
+                           "Neighbor Discovery node constants: max unicast solicitations.",
+                           IntegerValue (3),
+                           MakeIntegerAccessor (&Icmpv6L4Protocol::m_maxUnicastSolicit),
+                           MakeIntegerChecker<uint8_t> ())
+            .AddAttribute ("ReachableTime", "Neighbor Discovery node constants: reachable time.",
+                           TimeValue (Seconds (30)),
+                           MakeTimeAccessor (&Icmpv6L4Protocol::m_reachableTime),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "RetransmissionTime", "Neighbor Discovery node constants: retransmission timer.",
+                TimeValue (Seconds (1)), MakeTimeAccessor (&Icmpv6L4Protocol::m_retransmissionTime),
+                MakeTimeChecker ())
+            .AddAttribute (
+                "DelayFirstProbe", "Neighbor Discovery node constants: delay for the first probe.",
+                TimeValue (Seconds (5)), MakeTimeAccessor (&Icmpv6L4Protocol::m_delayFirstProbe),
+                MakeTimeChecker ())
+            .AddAttribute ("DadTimeout", "Duplicate Address Detection (DAD) timeout",
+                           TimeValue (Seconds (1)),
+                           MakeTimeAccessor (&Icmpv6L4Protocol::m_dadTimeout), MakeTimeChecker ())
+            .AddAttribute ("RsRetransmissionJitter",
+                           "Multicast RS retransmission randomization quantity",
+                           StringValue ("ns3::UniformRandomVariable[Min=-0.1|Max=0.1]"),
+                           MakePointerAccessor (&Icmpv6L4Protocol::m_rsRetransmissionJitter),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("RsInitialRetransmissionTime",
+                           "Multicast RS initial retransmission time.", TimeValue (Seconds (4)),
+                           MakeTimeAccessor (&Icmpv6L4Protocol::m_rsInitialRetransmissionTime),
+                           MakeTimeChecker ())
+            .AddAttribute ("RsMaxRetransmissionTime",
+                           "Multicast RS maximum retransmission time (0 means unbound).",
+                           TimeValue (Seconds (3600)),
+                           MakeTimeAccessor (&Icmpv6L4Protocol::m_rsMaxRetransmissionTime),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "RsMaxRetransmissionCount",
+                "Multicast RS maximum retransmission count (0 means unbound). "
+                "Note: RFC 7559 suggest a zero value (infinite). The default is 4 to avoid "
+                "non-terminating simulations.",
+                UintegerValue (4),
+                MakeUintegerAccessor (&Icmpv6L4Protocol::m_rsMaxRetransmissionCount),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("RsMaxRetransmissionDuration",
+                           "Multicast RS maximum retransmission duration (0 means unbound).",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&Icmpv6L4Protocol::m_rsMaxRetransmissionDuration),
+                           MakeTimeChecker ());
   return tid;
 }
 
-TypeId Icmpv6L4Protocol::GetInstanceTypeId () const
+TypeId
+Icmpv6L4Protocol::GetInstanceTypeId () const
 {
   NS_LOG_FUNCTION (this);
   return Icmpv6L4Protocol::GetTypeId ();
 }
 
 Icmpv6L4Protocol::Icmpv6L4Protocol ()
-  : m_node (0)
+    : m_node (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -144,7 +155,8 @@ Icmpv6L4Protocol::~Icmpv6L4Protocol ()
   NS_LOG_FUNCTION (this);
 }
 
-void Icmpv6L4Protocol::DoDispose ()
+void
+Icmpv6L4Protocol::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
   for (CacheList::const_iterator it = m_cacheList.begin (); it != m_cacheList.end (); it++)
@@ -160,15 +172,17 @@ void Icmpv6L4Protocol::DoDispose ()
   IpL4Protocol::DoDispose ();
 }
 
-int64_t Icmpv6L4Protocol::AssignStreams (int64_t stream)
+int64_t
+Icmpv6L4Protocol::AssignStreams (int64_t stream)
 {
   NS_LOG_FUNCTION (this << stream);
   m_solicitationJitter->SetStream (stream);
-  m_rsRetransmissionJitter->SetStream (stream+1);
+  m_rsRetransmissionJitter->SetStream (stream + 1);
   return 2;
 }
 
-void Icmpv6L4Protocol::NotifyNewAggregate ()
+void
+Icmpv6L4Protocol::NotifyNewAggregate ()
 {
   NS_LOG_FUNCTION (this);
   if (!m_node)
@@ -188,43 +202,50 @@ void Icmpv6L4Protocol::NotifyNewAggregate ()
   IpL4Protocol::NotifyNewAggregate ();
 }
 
-void Icmpv6L4Protocol::SetNode (Ptr<Node> node)
+void
+Icmpv6L4Protocol::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
   m_node = node;
 }
 
-Ptr<Node> Icmpv6L4Protocol::GetNode ()
+Ptr<Node>
+Icmpv6L4Protocol::GetNode ()
 {
   NS_LOG_FUNCTION (this);
   return m_node;
 }
 
-uint16_t Icmpv6L4Protocol::GetStaticProtocolNumber ()
+uint16_t
+Icmpv6L4Protocol::GetStaticProtocolNumber ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   return PROT_NUMBER;
 }
 
-int Icmpv6L4Protocol::GetProtocolNumber () const
+int
+Icmpv6L4Protocol::GetProtocolNumber () const
 {
   NS_LOG_FUNCTION (this);
   return PROT_NUMBER;
 }
 
-int Icmpv6L4Protocol::GetVersion () const
+int
+Icmpv6L4Protocol::GetVersion () const
 {
   NS_LOG_FUNCTION (this);
   return 1;
 }
 
-bool Icmpv6L4Protocol::IsAlwaysDad () const
+bool
+Icmpv6L4Protocol::IsAlwaysDad () const
 {
   NS_LOG_FUNCTION (this);
   return m_alwaysDad;
 }
 
-void Icmpv6L4Protocol::DoDAD (Ipv6Address target, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::DoDAD (Ipv6Address target, Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << target << interface);
   Ipv6Address addr;
@@ -239,20 +260,27 @@ void Icmpv6L4Protocol::DoDAD (Ipv6Address target, Ptr<Ipv6Interface> interface)
 
   /** \todo disable multicast loopback to prevent NS probing to be received by the sender */
 
-  NdiscCache::Ipv6PayloadHeaderPair p = ForgeNS ("::",Ipv6Address::MakeSolicitedAddress (target), target, interface->GetDevice ()->GetAddress ());
+  NdiscCache::Ipv6PayloadHeaderPair p = ForgeNS ("::", Ipv6Address::MakeSolicitedAddress (target),
+                                                 target, interface->GetDevice ()->GetAddress ());
 
   /* update last packet UID */
   interface->SetNsDadUid (target, p.first->GetUid ());
-  Simulator::Schedule (Time (MilliSeconds (m_solicitationJitter->GetValue ())), &Ipv6Interface::Send, interface, p.first, p.second, Ipv6Address::MakeSolicitedAddress (target));
+  Simulator::Schedule (Time (MilliSeconds (m_solicitationJitter->GetValue ())),
+                       &Ipv6Interface::Send, interface, p.first, p.second,
+                       Ipv6Address::MakeSolicitedAddress (target));
 }
 
-enum IpL4Protocol::RxStatus Icmpv6L4Protocol::Receive (Ptr<Packet> packet, Ipv4Header const &header,  Ptr<Ipv4Interface> interface)
+enum IpL4Protocol::RxStatus
+Icmpv6L4Protocol::Receive (Ptr<Packet> packet, Ipv4Header const& header,
+                           Ptr<Ipv4Interface> interface)
 {
   NS_LOG_FUNCTION (this << packet << header);
   return IpL4Protocol::RX_ENDPOINT_UNREACH;
 }
 
-enum IpL4Protocol::RxStatus Icmpv6L4Protocol::Receive (Ptr<Packet> packet, Ipv6Header const &header, Ptr<Ipv6Interface> interface)
+enum IpL4Protocol::RxStatus
+Icmpv6L4Protocol::Receive (Ptr<Packet> packet, Ipv6Header const& header,
+                           Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << packet << header.GetSource () << header.GetDestination () << interface);
   Ptr<Packet> p = packet->Copy ();
@@ -260,7 +288,7 @@ enum IpL4Protocol::RxStatus Icmpv6L4Protocol::Receive (Ptr<Packet> packet, Ipv6H
 
   /* very ugly! try to find something better in the future */
   uint8_t type;
-  p->CopyData (&type, sizeof(type));
+  p->CopyData (&type, sizeof (type));
 
   switch (type)
     {
@@ -313,9 +341,9 @@ enum IpL4Protocol::RxStatus Icmpv6L4Protocol::Receive (Ptr<Packet> packet, Ipv6H
   return IpL4Protocol::RX_OK;
 }
 
-void Icmpv6L4Protocol::Forward (Ipv6Address source, Icmpv6Header icmp,
-                                uint32_t info, Ipv6Header ipHeader,
-                                const uint8_t payload[8])
+void
+Icmpv6L4Protocol::Forward (Ipv6Address source, Icmpv6Header icmp, uint32_t info,
+                           Ipv6Header ipHeader, const uint8_t payload[8])
 {
   NS_LOG_FUNCTION (this << source << icmp << info << ipHeader << payload);
 
@@ -330,13 +358,15 @@ void Icmpv6L4Protocol::Forward (Ipv6Address source, Icmpv6Header icmp,
       Ptr<IpL4Protocol> l4 = ipv6->GetProtocol (nextHeader);
       if (l4)
         {
-          l4->ReceiveIcmp (source, ipHeader.GetHopLimit (), icmp.GetType (), icmp.GetCode (),
-                           info, ipHeader.GetSource (), ipHeader.GetDestination (), payload);
+          l4->ReceiveIcmp (source, ipHeader.GetHopLimit (), icmp.GetType (), icmp.GetCode (), info,
+                           ipHeader.GetSource (), ipHeader.GetDestination (), payload);
         }
     }
 }
 
-void Icmpv6L4Protocol::HandleEchoRequest (Ptr<Packet> packet, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleEchoRequest (Ptr<Packet> packet, Ipv6Address const& src,
+                                     Ipv6Address const& dst, Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << packet << src << dst << interface);
   Icmpv6Echo request;
@@ -348,11 +378,14 @@ void Icmpv6L4Protocol::HandleEchoRequest (Ptr<Packet> packet, Ipv6Address const 
   Ptr<Packet> p = Create<Packet> (buf, packet->GetSize ());
 
   /* if we send message from ff02::* (link-local multicast), we use our link-local address */
-  SendEchoReply (dst.IsMulticast () ? interface->GetLinkLocalAddress ().GetAddress () : dst, src, request.GetId (), request.GetSeq (), p);
+  SendEchoReply (dst.IsMulticast () ? interface->GetLinkLocalAddress ().GetAddress () : dst, src,
+                 request.GetId (), request.GetSeq (), p);
   delete[] buf;
 }
 
-void Icmpv6L4Protocol::HandleRA (Ptr<Packet> packet, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleRA (Ptr<Packet> packet, Ipv6Address const& src, Ipv6Address const& dst,
+                            Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << packet << src << dst << interface);
 
@@ -376,7 +409,7 @@ void Icmpv6L4Protocol::HandleRA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
 
   p->RemoveHeader (raHeader);
 
-  if (raHeader.GetLifeTime())
+  if (raHeader.GetLifeTime ())
     {
       defaultRouter = src;
     }
@@ -384,14 +417,16 @@ void Icmpv6L4Protocol::HandleRA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
   while (next == true)
     {
       uint8_t type = 0;
-      p->CopyData (&type, sizeof(type));
+      p->CopyData (&type, sizeof (type));
 
       switch (type)
         {
         case Icmpv6Header::ICMPV6_OPT_PREFIX:
           p->RemoveHeader (prefixHdr);
-          ipv6->AddAutoconfiguredAddress (ipv6->GetInterfaceForDevice (interface->GetDevice ()), prefixHdr.GetPrefix (), prefixHdr.GetPrefixLength (),
-                                          prefixHdr.GetFlags (), prefixHdr.GetValidTime (), prefixHdr.GetPreferredTime (), defaultRouter);
+          ipv6->AddAutoconfiguredAddress (ipv6->GetInterfaceForDevice (interface->GetDevice ()),
+                                          prefixHdr.GetPrefix (), prefixHdr.GetPrefixLength (),
+                                          prefixHdr.GetFlags (), prefixHdr.GetValidTime (),
+                                          prefixHdr.GetPreferredTime (), defaultRouter);
           break;
         case Icmpv6Header::ICMPV6_OPT_MTU:
           /* take in account the first MTU option */
@@ -419,7 +454,9 @@ void Icmpv6L4Protocol::HandleRA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
     }
 }
 
-void Icmpv6L4Protocol::ReceiveLLA (Icmpv6OptionLinkLayerAddress lla, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::ReceiveLLA (Icmpv6OptionLinkLayerAddress lla, Ipv6Address const& src,
+                              Ipv6Address const& dst, Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << lla << src << dst << interface);
   Address hardwareAddress;
@@ -447,7 +484,8 @@ void Icmpv6L4Protocol::ReceiveLLA (Icmpv6OptionLinkLayerAddress lla, Ipv6Address
           waiting = entry->MarkReachable (lla.GetAddress ());
           entry->StartReachableTimer ();
           // send out waiting packet
-          for (std::list<NdiscCache::Ipv6PayloadHeaderPair>::const_iterator it = waiting.begin (); it != waiting.end (); it++)
+          for (std::list<NdiscCache::Ipv6PayloadHeaderPair>::const_iterator it = waiting.begin ();
+               it != waiting.end (); it++)
             {
               cache->GetInterface ()->Send (it->first, it->second, src);
             }
@@ -469,7 +507,9 @@ void Icmpv6L4Protocol::ReceiveLLA (Icmpv6OptionLinkLayerAddress lla, Ipv6Address
                   waiting = entry->MarkReachable (lla.GetAddress ());
                   if (entry->IsProbe ())
                     {
-                      for (std::list<NdiscCache::Ipv6PayloadHeaderPair>::const_iterator it = waiting.begin (); it != waiting.end (); it++)
+                      for (std::list<NdiscCache::Ipv6PayloadHeaderPair>::const_iterator it
+                           = waiting.begin ();
+                           it != waiting.end (); it++)
                         {
                           cache->GetInterface ()->Send (it->first, it->second, src);
                         }
@@ -484,7 +524,9 @@ void Icmpv6L4Protocol::ReceiveLLA (Icmpv6OptionLinkLayerAddress lla, Ipv6Address
     }
 }
 
-void Icmpv6L4Protocol::HandleRS (Ptr<Packet> packet, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleRS (Ptr<Packet> packet, Ipv6Address const& src, Ipv6Address const& dst,
+                            Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << packet << src << dst << interface);
   Ptr<Ipv6L3Protocol> ipv6 = m_node->GetObject<Ipv6L3Protocol> ();
@@ -500,7 +542,7 @@ void Icmpv6L4Protocol::HandleRS (Ptr<Packet> packet, Ipv6Address const &src, Ipv
       /* XXX search all options following the RS header */
       /* test if the next option is SourceLinkLayerAddress */
       uint8_t type;
-      packet->CopyData (&type, sizeof(type));
+      packet->CopyData (&type, sizeof (type));
 
       if (type != Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE)
         {
@@ -523,7 +565,9 @@ void Icmpv6L4Protocol::HandleRS (Ptr<Packet> packet, Ipv6Address const &src, Ipv
     }
 }
 
-void Icmpv6L4Protocol::HandleNS (Ptr<Packet> packet, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleNS (Ptr<Packet> packet, Ipv6Address const& src, Ipv6Address const& dst,
+                            Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << packet << src << dst << interface);
   Icmpv6NS nsHeader ("::");
@@ -577,16 +621,16 @@ void Icmpv6L4Protocol::HandleNS (Ptr<Packet> packet, Ipv6Address const &src, Ipv
 
       switch (type)
         {
-          case Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE:
-            if (!hasSllao)
-              {
-                packet->RemoveHeader (sllaoHdr);
-                hasSllao = true;
-              }
-            break;
-          default:
-            /* unknow option, quit */
-            next = false;
+        case Icmpv6Header::ICMPV6_OPT_LINK_LAYER_SOURCE:
+          if (!hasSllao)
+            {
+              packet->RemoveHeader (sllaoHdr);
+              hasSllao = true;
+            }
+          break;
+        default:
+          /* unknow option, quit */
+          next = false;
         }
       if (packet->GetSize () == 0)
         {
@@ -603,7 +647,8 @@ void Icmpv6L4Protocol::HandleNS (Ptr<Packet> packet, Ipv6Address const &src, Ipv
         {
           if (!hasSllao)
             {
-              NS_LOG_LOGIC ("Icmpv6L4Protocol::HandleNS: NS without SLLAO and we do not have a NCE, discarding.");
+              NS_LOG_LOGIC ("Icmpv6L4Protocol::HandleNS: NS without SLLAO and we do not have a "
+                            "NCE, discarding.");
               return;
             }
           entry = cache->Add (src);
@@ -639,18 +684,21 @@ void Icmpv6L4Protocol::HandleNS (Ptr<Packet> packet, Ipv6Address const &src, Ipv
     }
 
   Address hardwareAddress = interface->GetDevice ()->GetAddress ();
-  NdiscCache::Ipv6PayloadHeaderPair p = ForgeNA (target.IsLinkLocal () ? interface->GetLinkLocalAddress ().GetAddress () : ifaddr.GetAddress (),
-                                                 src.IsAny () ? dst : src, // DAD replies must go to the multicast group it was sent to.
-                                                 &hardwareAddress,
-                                                 flags );
+  NdiscCache::Ipv6PayloadHeaderPair p = ForgeNA (
+      target.IsLinkLocal () ? interface->GetLinkLocalAddress ().GetAddress ()
+                            : ifaddr.GetAddress (),
+      src.IsAny () ? dst : src, // DAD replies must go to the multicast group it was sent to.
+      &hardwareAddress, flags);
 
-  // We must bypass the IPv6 layer, as a NA must be sent regardless of the NCE status (and not change it beyond what we did already).
+  // We must bypass the IPv6 layer, as a NA must be sent regardless of the NCE status (and not
+  // change it beyond what we did already).
   Ptr<Packet> pkt = p.first;
   pkt->AddHeader (p.second);
   interface->GetDevice ()->Send (pkt, replyMacAddress, Ipv6L3Protocol::PROT_NUMBER);
 }
 
-NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeRS (Ipv6Address src, Ipv6Address dst, Address hardwareAddress)
+NdiscCache::Ipv6PayloadHeaderPair
+Icmpv6L4Protocol::ForgeRS (Ipv6Address src, Ipv6Address dst, Address hardwareAddress)
 {
   NS_LOG_FUNCTION (this << src << dst << hardwareAddress);
   Ptr<Packet> p = Create<Packet> ();
@@ -659,11 +707,12 @@ NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeRS (Ipv6Address src, Ip
 
   NS_LOG_LOGIC ("Forge RS (from " << src << " to " << dst << ")");
   // RFC 4861:
-  // The link-layer address of the sender MUST NOT be included if the Source Address is the unspecified address.
-  // Otherwise, it SHOULD be included on link layers that have addresses.
+  // The link-layer address of the sender MUST NOT be included if the Source Address is the
+  // unspecified address. Otherwise, it SHOULD be included on link layers that have addresses.
   if (!src.IsAny ())
     {
-      Icmpv6OptionLinkLayerAddress llOption (1, hardwareAddress);  /* we give our mac address in response */
+      Icmpv6OptionLinkLayerAddress llOption (
+          1, hardwareAddress); /* we give our mac address in response */
       p->AddHeader (llOption);
     }
 
@@ -679,7 +728,9 @@ NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeRS (Ipv6Address src, Ip
   return NdiscCache::Ipv6PayloadHeaderPair (p, ipHeader);
 }
 
-NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeEchoRequest (Ipv6Address src, Ipv6Address dst, uint16_t id, uint16_t seq, Ptr<Packet> data)
+NdiscCache::Ipv6PayloadHeaderPair
+Icmpv6L4Protocol::ForgeEchoRequest (Ipv6Address src, Ipv6Address dst, uint16_t id, uint16_t seq,
+                                    Ptr<Packet> data)
 {
   NS_LOG_FUNCTION (this << src << dst << id << seq << data);
   Ptr<Packet> p = data->Copy ();
@@ -689,7 +740,8 @@ NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeEchoRequest (Ipv6Addres
   req.SetId (id);
   req.SetSeq (seq);
 
-  req.CalculatePseudoHeaderChecksum (src, dst, p->GetSize () + req.GetSerializedSize (), PROT_NUMBER);
+  req.CalculatePseudoHeaderChecksum (src, dst, p->GetSize () + req.GetSerializedSize (),
+                                     PROT_NUMBER);
   p->AddHeader (req);
 
   ipHeader.SetSource (src);
@@ -701,7 +753,9 @@ NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeEchoRequest (Ipv6Addres
   return NdiscCache::Ipv6PayloadHeaderPair (p, ipHeader);
 }
 
-void Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const& src, Ipv6Address const& dst,
+                            Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << packet << src << dst << interface);
   Icmpv6NA naHeader;
@@ -739,7 +793,8 @@ void Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
 
       if (found)
         {
-          if (ifaddr.GetState () == Ipv6InterfaceAddress::TENTATIVE || ifaddr.GetState () == Ipv6InterfaceAddress::TENTATIVE_OPTIMISTIC)
+          if (ifaddr.GetState () == Ipv6InterfaceAddress::TENTATIVE
+              || ifaddr.GetState () == Ipv6InterfaceAddress::TENTATIVE_OPTIMISTIC)
             {
               interface->SetState (ifaddr.GetAddress (), Ipv6InterfaceAddress::INVALID);
             }
@@ -752,7 +807,7 @@ void Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
   /* XXX search all options following the NA header */
   /* Get LLA */
   uint8_t type;
-  packet->CopyData (&type, sizeof(type));
+  packet->CopyData (&type, sizeof (type));
 
   if (type != Icmpv6Header::ICMPV6_OPT_LINK_LAYER_TARGET)
     {
@@ -771,7 +826,8 @@ void Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
           waiting = entry->MarkReachable (lla.GetAddress ());
           entry->StartReachableTimer ();
           /* send out waiting packet */
-          for (std::list<NdiscCache::Ipv6PayloadHeaderPair>::const_iterator it = waiting.begin (); it != waiting.end (); it++)
+          for (std::list<NdiscCache::Ipv6PayloadHeaderPair>::const_iterator it = waiting.begin ();
+               it != waiting.end (); it++)
             {
               cache->GetInterface ()->Send (it->first, it->second, src);
             }
@@ -803,7 +859,8 @@ void Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
         }
       else
         {
-          if ((!naHeader.GetFlagO () && lla.GetAddress () == entry->GetMacAddress ()) || naHeader.GetFlagO ()) /* XXX lake "no target link-layer address option supplied" */
+          if ((!naHeader.GetFlagO () && lla.GetAddress () == entry->GetMacAddress ())
+              || naHeader.GetFlagO ()) /* XXX lake "no target link-layer address option supplied" */
             {
               entry->SetMacAddress (lla.GetAddress ());
 
@@ -814,7 +871,9 @@ void Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
                       if (entry->IsProbe ())
                         {
                           waiting = entry->MarkReachable (lla.GetAddress ());
-                          for (std::list<NdiscCache::Ipv6PayloadHeaderPair>::const_iterator it = waiting.begin (); it != waiting.end (); it++)
+                          for (std::list<NdiscCache::Ipv6PayloadHeaderPair>::const_iterator it
+                               = waiting.begin ();
+                               it != waiting.end (); it++)
                             {
                               cache->GetInterface ()->Send (it->first, it->second, src);
                             }
@@ -840,7 +899,9 @@ void Icmpv6L4Protocol::HandleNA (Ptr<Packet> packet, Ipv6Address const &src, Ipv
     }
 }
 
-void Icmpv6L4Protocol::HandleRedirection (Ptr<Packet> packet, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleRedirection (Ptr<Packet> packet, Ipv6Address const& src,
+                                     Ipv6Address const& dst, Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << packet << src << dst << interface);
   bool hasLla = false;
@@ -852,7 +913,7 @@ void Icmpv6L4Protocol::HandleRedirection (Ptr<Packet> packet, Ipv6Address const 
 
   /* little ugly try to find a better way */
   uint8_t type;
-  p->CopyData (&type, sizeof(type));
+  p->CopyData (&type, sizeof (type));
   if (type == Icmpv6Header::ICMPV6_OPT_LINK_LAYER_TARGET)
     {
       hasLla = true;
@@ -903,16 +964,22 @@ void Icmpv6L4Protocol::HandleRedirection (Ptr<Packet> packet, Ipv6Address const 
 
   if (redirTarget == redirDestination)
     {
-      ipv6->GetRoutingProtocol ()->NotifyAddRoute (redirDestination, Ipv6Prefix (128), Ipv6Address ("::"), ipv6->GetInterfaceForAddress (dst));
+      ipv6->GetRoutingProtocol ()->NotifyAddRoute (redirDestination, Ipv6Prefix (128),
+                                                   Ipv6Address ("::"),
+                                                   ipv6->GetInterfaceForAddress (dst));
     }
   else
     {
       uint32_t ifIndex = ipv6->GetInterfaceForAddress (dst);
-      ipv6->GetRoutingProtocol ()->NotifyAddRoute (redirDestination, Ipv6Prefix (128), redirTarget, ifIndex);
+      ipv6->GetRoutingProtocol ()->NotifyAddRoute (redirDestination, Ipv6Prefix (128), redirTarget,
+                                                   ifIndex);
     }
 }
 
-void Icmpv6L4Protocol::HandleDestinationUnreachable (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleDestinationUnreachable (Ptr<Packet> p, Ipv6Address const& src,
+                                                Ipv6Address const& dst,
+                                                Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << *p << src << dst << interface);
   Ptr<Packet> pkt = p->Copy ();
@@ -930,7 +997,9 @@ void Icmpv6L4Protocol::HandleDestinationUnreachable (Ptr<Packet> p, Ipv6Address 
     }
 }
 
-void Icmpv6L4Protocol::HandleTimeExceeded (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleTimeExceeded (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                                      Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << *p << src << dst << interface);
   Ptr<Packet> pkt = p->Copy ();
@@ -949,7 +1018,9 @@ void Icmpv6L4Protocol::HandleTimeExceeded (Ptr<Packet> p, Ipv6Address const &src
     }
 }
 
-void Icmpv6L4Protocol::HandlePacketTooBig (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandlePacketTooBig (Ptr<Packet> p, Ipv6Address const& src, Ipv6Address const& dst,
+                                      Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << *p << src << dst << interface);
   Ptr<Packet> pkt = p->Copy ();
@@ -971,7 +1042,9 @@ void Icmpv6L4Protocol::HandlePacketTooBig (Ptr<Packet> p, Ipv6Address const &src
     }
 }
 
-void Icmpv6L4Protocol::HandleParameterError (Ptr<Packet> p, Ipv6Address const &src, Ipv6Address const &dst, Ptr<Ipv6Interface> interface)
+void
+Icmpv6L4Protocol::HandleParameterError (Ptr<Packet> p, Ipv6Address const& src,
+                                        Ipv6Address const& dst, Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << *p << src << dst << interface);
   Ptr<Packet> pkt = p->Copy ();
@@ -989,7 +1062,8 @@ void Icmpv6L4Protocol::HandleParameterError (Ptr<Packet> p, Ipv6Address const &s
     }
 }
 
-void Icmpv6L4Protocol::SendMessage (Ptr<Packet> packet, Ipv6Address src, Ipv6Address dst, uint8_t ttl)
+void
+Icmpv6L4Protocol::SendMessage (Ptr<Packet> packet, Ipv6Address src, Ipv6Address dst, uint8_t ttl)
 {
   NS_LOG_FUNCTION (this << packet << src << dst << (uint32_t)ttl);
   Ptr<Ipv6L3Protocol> ipv6 = m_node->GetObject<Ipv6L3Protocol> ();
@@ -1001,13 +1075,17 @@ void Icmpv6L4Protocol::SendMessage (Ptr<Packet> packet, Ipv6Address src, Ipv6Add
   m_downTarget (packet, src, dst, PROT_NUMBER, 0);
 }
 
-void Icmpv6L4Protocol::DelayedSendMessage (Ptr<Packet> packet, Ipv6Address src, Ipv6Address dst, uint8_t ttl)
+void
+Icmpv6L4Protocol::DelayedSendMessage (Ptr<Packet> packet, Ipv6Address src, Ipv6Address dst,
+                                      uint8_t ttl)
 {
   NS_LOG_FUNCTION (this << packet << src << dst << (uint32_t)ttl);
   SendMessage (packet, src, dst, ttl);
 }
 
-void Icmpv6L4Protocol::SendMessage (Ptr<Packet> packet, Ipv6Address dst, Icmpv6Header& icmpv6Hdr, uint8_t ttl)
+void
+Icmpv6L4Protocol::SendMessage (Ptr<Packet> packet, Ipv6Address dst, Icmpv6Header& icmpv6Hdr,
+                               uint8_t ttl)
 {
   NS_LOG_FUNCTION (this << packet << dst << icmpv6Hdr << (uint32_t)ttl);
   Ptr<Ipv6L3Protocol> ipv6 = m_node->GetObject<Ipv6L3Protocol> ();
@@ -1016,7 +1094,7 @@ void Icmpv6L4Protocol::SendMessage (Ptr<Packet> packet, Ipv6Address dst, Icmpv6H
   SocketIpv6HopLimitTag tag;
   Socket::SocketErrno err;
   Ptr<Ipv6Route> route;
-  Ptr<NetDevice> oif (0); //specify non-zero if bound to a source address
+  Ptr<NetDevice> oif (0); // specify non-zero if bound to a source address
 
   header.SetDestination (dst);
   route = ipv6->GetRoutingProtocol ()->RouteOutput (packet, header, oif, err);
@@ -1028,7 +1106,8 @@ void Icmpv6L4Protocol::SendMessage (Ptr<Packet> packet, Ipv6Address dst, Icmpv6H
       packet->AddPacketTag (tag);
       Ipv6Address src = route->GetSource ();
 
-      icmpv6Hdr.CalculatePseudoHeaderChecksum (src, dst, packet->GetSize () + icmpv6Hdr.GetSerializedSize (), PROT_NUMBER);
+      icmpv6Hdr.CalculatePseudoHeaderChecksum (
+          src, dst, packet->GetSize () + icmpv6Hdr.GetSerializedSize (), PROT_NUMBER);
       packet->AddHeader (icmpv6Hdr);
       m_downTarget (packet, src, dst, PROT_NUMBER, route);
     }
@@ -1038,7 +1117,8 @@ void Icmpv6L4Protocol::SendMessage (Ptr<Packet> packet, Ipv6Address dst, Icmpv6H
     }
 }
 
-void Icmpv6L4Protocol::SendNA (Ipv6Address src, Ipv6Address dst, Address* hardwareAddress, uint8_t flags)
+void
+Icmpv6L4Protocol::SendNA (Ipv6Address src, Ipv6Address dst, Address* hardwareAddress, uint8_t flags)
 {
   NS_LOG_FUNCTION (this << src << dst << hardwareAddress << static_cast<uint32_t> (flags));
   Ptr<Packet> p = Create<Packet> ();
@@ -1068,7 +1148,9 @@ void Icmpv6L4Protocol::SendNA (Ipv6Address src, Ipv6Address dst, Address* hardwa
   SendMessage (p, src, dst, 255);
 }
 
-void Icmpv6L4Protocol::SendEchoReply (Ipv6Address src, Ipv6Address dst, uint16_t id, uint16_t seq, Ptr<Packet> data)
+void
+Icmpv6L4Protocol::SendEchoReply (Ipv6Address src, Ipv6Address dst, uint16_t id, uint16_t seq,
+                                 Ptr<Packet> data)
 {
   NS_LOG_FUNCTION (this << src << dst << id << seq << data);
   Ptr<Packet> p = data->Copy ();
@@ -1077,18 +1159,22 @@ void Icmpv6L4Protocol::SendEchoReply (Ipv6Address src, Ipv6Address dst, uint16_t
   reply.SetId (id);
   reply.SetSeq (seq);
 
-  reply.CalculatePseudoHeaderChecksum (src, dst, p->GetSize () + reply.GetSerializedSize (), PROT_NUMBER);
+  reply.CalculatePseudoHeaderChecksum (src, dst, p->GetSize () + reply.GetSerializedSize (),
+                                       PROT_NUMBER);
   p->AddHeader (reply);
   SendMessage (p, src, dst, 64);
 }
 
-void Icmpv6L4Protocol::SendNS (Ipv6Address src, Ipv6Address dst, Ipv6Address target, Address hardwareAddress)
+void
+Icmpv6L4Protocol::SendNS (Ipv6Address src, Ipv6Address dst, Ipv6Address target,
+                          Address hardwareAddress)
 {
   NS_LOG_FUNCTION (this << src << dst << target << hardwareAddress);
   Ptr<Packet> p = Create<Packet> ();
   /* Ipv6Header ipHeader; */
   Icmpv6NS ns (target);
-  Icmpv6OptionLinkLayerAddress llOption (1, hardwareAddress);  /* we give our mac address in response */
+  Icmpv6OptionLinkLayerAddress llOption (1,
+                                         hardwareAddress); /* we give our mac address in response */
 
   /* if the source is unspec, multicast the NA to all-nodes multicast */
   if (src == Ipv6Address::GetAny ())
@@ -1108,19 +1194,21 @@ void Icmpv6L4Protocol::SendNS (Ipv6Address src, Ipv6Address dst, Ipv6Address tar
   else
     {
       NS_LOG_LOGIC ("Destination is Multicast, using DelayedSendMessage");
-      Simulator::Schedule (Time (MilliSeconds (m_solicitationJitter->GetValue ())), &Icmpv6L4Protocol::DelayedSendMessage, this, p, src, dst, 255);
+      Simulator::Schedule (Time (MilliSeconds (m_solicitationJitter->GetValue ())),
+                           &Icmpv6L4Protocol::DelayedSendMessage, this, p, src, dst, 255);
     }
 }
 
-void Icmpv6L4Protocol::SendRS (Ipv6Address src, Ipv6Address dst, Address hardwareAddress)
+void
+Icmpv6L4Protocol::SendRS (Ipv6Address src, Ipv6Address dst, Address hardwareAddress)
 {
   NS_LOG_FUNCTION (this << src << dst << hardwareAddress);
   Ptr<Packet> p = Create<Packet> ();
   Icmpv6RS rs;
 
   // RFC 4861:
-  // The link-layer address of the sender MUST NOT be included if the Source Address is the unspecified address.
-  // Otherwise, it SHOULD be included on link layers that have addresses.
+  // The link-layer address of the sender MUST NOT be included if the Source Address is the
+  // unspecified address. Otherwise, it SHOULD be included on link layers that have addresses.
   if (!src.IsAny ())
     {
       Icmpv6OptionLinkLayerAddress llOption (1, hardwareAddress);
@@ -1159,22 +1247,26 @@ void Icmpv6L4Protocol::SendRS (Ipv6Address src, Ipv6Address dst, Address hardwar
         }
       m_rsPrevRetransmissionTimeout = rsTimeout;
       Simulator::Schedule (rsDelay, &Icmpv6L4Protocol::DelayedSendMessage, this, p, src, dst, 255);
-      m_handleRsTimeoutEvent = Simulator::Schedule (rsDelay+m_rsPrevRetransmissionTimeout, &Icmpv6L4Protocol::HandleRsTimeout, this, src, dst, hardwareAddress);
+      m_handleRsTimeoutEvent = Simulator::Schedule (rsDelay + m_rsPrevRetransmissionTimeout,
+                                                    &Icmpv6L4Protocol::HandleRsTimeout, this, src,
+                                                    dst, hardwareAddress);
     }
 }
 
-void Icmpv6L4Protocol::HandleRsTimeout (Ipv6Address src, Ipv6Address dst,  Address hardwareAddress)
+void
+Icmpv6L4Protocol::HandleRsTimeout (Ipv6Address src, Ipv6Address dst, Address hardwareAddress)
 {
   NS_LOG_FUNCTION (this << src << dst << hardwareAddress);
 
   if (m_rsMaxRetransmissionCount == 0)
     {
-      // Unbound number of retransmissions - just add one to signal that we're in retransmission mode.
+      // Unbound number of retransmissions - just add one to signal that we're in retransmission
+      // mode.
       m_rsRetransmissionCount = 1;
     }
   else
     {
-      m_rsRetransmissionCount ++;
+      m_rsRetransmissionCount++;
       if (m_rsRetransmissionCount > m_rsMaxRetransmissionCount)
         {
           NS_LOG_LOGIC ("Maximum number of multicast RS reached, giving up.");
@@ -1182,17 +1274,19 @@ void Icmpv6L4Protocol::HandleRsTimeout (Ipv6Address src, Ipv6Address dst,  Addre
         }
     }
 
-    if (m_rsMaxRetransmissionDuration != Time (0) &&
-        Simulator::Now () - m_rsInitialRetransmissionTime > m_rsMaxRetransmissionDuration)
-      {
-          NS_LOG_LOGIC ("Maximum RS retransmission time reached, giving up.");
-          return;
-      }
+  if (m_rsMaxRetransmissionDuration != Time (0)
+      && Simulator::Now () - m_rsInitialRetransmissionTime > m_rsMaxRetransmissionDuration)
+    {
+      NS_LOG_LOGIC ("Maximum RS retransmission time reached, giving up.");
+      return;
+    }
 
   SendRS (src, dst, hardwareAddress);
 }
 
-void Icmpv6L4Protocol::SendErrorDestinationUnreachable (Ptr<Packet> malformedPacket, Ipv6Address dst, uint8_t code)
+void
+Icmpv6L4Protocol::SendErrorDestinationUnreachable (Ptr<Packet> malformedPacket, Ipv6Address dst,
+                                                   uint8_t code)
 {
   NS_LOG_FUNCTION (this << malformedPacket << dst << (uint32_t)code);
   uint32_t malformedPacketSize = malformedPacket->GetSize ();
@@ -1215,7 +1309,8 @@ void Icmpv6L4Protocol::SendErrorDestinationUnreachable (Ptr<Packet> malformedPac
     }
 }
 
-void Icmpv6L4Protocol::SendErrorTooBig (Ptr<Packet> malformedPacket, Ipv6Address dst, uint32_t mtu)
+void
+Icmpv6L4Protocol::SendErrorTooBig (Ptr<Packet> malformedPacket, Ipv6Address dst, uint32_t mtu)
 {
   NS_LOG_FUNCTION (this << malformedPacket << dst << mtu);
   uint32_t malformedPacketSize = malformedPacket->GetSize ();
@@ -1239,7 +1334,8 @@ void Icmpv6L4Protocol::SendErrorTooBig (Ptr<Packet> malformedPacket, Ipv6Address
     }
 }
 
-void Icmpv6L4Protocol::SendErrorTimeExceeded (Ptr<Packet> malformedPacket, Ipv6Address dst, uint8_t code)
+void
+Icmpv6L4Protocol::SendErrorTimeExceeded (Ptr<Packet> malformedPacket, Ipv6Address dst, uint8_t code)
 {
   NS_LOG_FUNCTION (this << malformedPacket << dst << static_cast<uint32_t> (code));
   uint32_t malformedPacketSize = malformedPacket->GetSize ();
@@ -1262,7 +1358,9 @@ void Icmpv6L4Protocol::SendErrorTimeExceeded (Ptr<Packet> malformedPacket, Ipv6A
     }
 }
 
-void Icmpv6L4Protocol::SendErrorParameterError (Ptr<Packet> malformedPacket, Ipv6Address dst, uint8_t code, uint32_t ptr)
+void
+Icmpv6L4Protocol::SendErrorParameterError (Ptr<Packet> malformedPacket, Ipv6Address dst,
+                                           uint8_t code, uint32_t ptr)
 {
   NS_LOG_FUNCTION (this << malformedPacket << dst << static_cast<uint32_t> (code) << ptr);
   uint32_t malformedPacketSize = malformedPacket->GetSize ();
@@ -1273,7 +1371,7 @@ void Icmpv6L4Protocol::SendErrorParameterError (Ptr<Packet> malformedPacket, Ipv
   NS_LOG_LOGIC ("Send Parameter Error ( to " << dst << " code " << (uint32_t)code << " )");
 
   /* 48 = sizeof IPv6 header + sizeof ICMPv6 error header */
-  if (malformedPacketSize <= 1280 - 48 )
+  if (malformedPacketSize <= 1280 - 48)
     {
       header.SetPacket (malformedPacket);
       SendMessage (malformedPacket, dst, header, 255);
@@ -1286,15 +1384,20 @@ void Icmpv6L4Protocol::SendErrorParameterError (Ptr<Packet> malformedPacket, Ipv
     }
 }
 
-void Icmpv6L4Protocol::SendRedirection (Ptr<Packet> redirectedPacket, Ipv6Address src, Ipv6Address dst, Ipv6Address redirTarget, Ipv6Address redirDestination, Address redirHardwareTarget)
+void
+Icmpv6L4Protocol::SendRedirection (Ptr<Packet> redirectedPacket, Ipv6Address src, Ipv6Address dst,
+                                   Ipv6Address redirTarget, Ipv6Address redirDestination,
+                                   Address redirHardwareTarget)
 {
-  NS_LOG_FUNCTION (this << redirectedPacket << dst << redirTarget << redirDestination << redirHardwareTarget);
+  NS_LOG_FUNCTION (this << redirectedPacket << dst << redirTarget << redirDestination
+                        << redirHardwareTarget);
   uint32_t llaSize = 0;
   Ptr<Packet> p = Create<Packet> ();
   uint32_t redirectedPacketSize = redirectedPacket->GetSize ();
   Icmpv6OptionLinkLayerAddress llOption (0);
 
-  NS_LOG_LOGIC ("Send Redirection ( to " << dst << " target " << redirTarget << " destination " << redirDestination << " )");
+  NS_LOG_LOGIC ("Send Redirection ( to " << dst << " target " << redirTarget << " destination "
+                                         << redirDestination << " )");
 
   Icmpv6OptionRedirected redirectedOptionHeader;
 
@@ -1331,23 +1434,28 @@ void Icmpv6L4Protocol::SendRedirection (Ptr<Packet> redirectedPacket, Ipv6Addres
   Icmpv6Redirection redirectionHeader;
   redirectionHeader.SetTarget (redirTarget);
   redirectionHeader.SetDestination (redirDestination);
-  redirectionHeader.CalculatePseudoHeaderChecksum (src, dst, p->GetSize () + redirectionHeader.GetSerializedSize (), PROT_NUMBER);
+  redirectionHeader.CalculatePseudoHeaderChecksum (
+      src, dst, p->GetSize () + redirectionHeader.GetSerializedSize (), PROT_NUMBER);
   p->AddHeader (redirectionHeader);
 
   SendMessage (p, src, dst, 64);
 }
 
-NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeNA (Ipv6Address src, Ipv6Address dst, Address* hardwareAddress, uint8_t flags)
+NdiscCache::Ipv6PayloadHeaderPair
+Icmpv6L4Protocol::ForgeNA (Ipv6Address src, Ipv6Address dst, Address* hardwareAddress,
+                           uint8_t flags)
 {
   NS_LOG_FUNCTION (this << src << dst << hardwareAddress << (uint32_t)flags);
   Ptr<Packet> p = Create<Packet> ();
   Ipv6Header ipHeader;
   Icmpv6NA na;
-  Icmpv6OptionLinkLayerAddress llOption (0, *hardwareAddress);  /* we give our mac address in response */
+  Icmpv6OptionLinkLayerAddress llOption (
+      0, *hardwareAddress); /* we give our mac address in response */
 
   NS_LOG_LOGIC ("Send NA ( from " << src << " to " << dst << ")");
 
-  /* forge the entire NA packet from IPv6 header to ICMPv6 link-layer option, so that the packet does not pass by Icmpv6L4Protocol::Lookup again */
+  /* forge the entire NA packet from IPv6 header to ICMPv6 link-layer option, so that the packet
+   * does not pass by Icmpv6L4Protocol::Lookup again */
 
   p->AddHeader (llOption);
   na.SetIpv6Target (src);
@@ -1377,13 +1485,16 @@ NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeNA (Ipv6Address src, Ip
   return NdiscCache::Ipv6PayloadHeaderPair (p, ipHeader);
 }
 
-NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeNS (Ipv6Address src, Ipv6Address dst, Ipv6Address target, Address hardwareAddress)
+NdiscCache::Ipv6PayloadHeaderPair
+Icmpv6L4Protocol::ForgeNS (Ipv6Address src, Ipv6Address dst, Ipv6Address target,
+                           Address hardwareAddress)
 {
   NS_LOG_FUNCTION (this << src << dst << target << hardwareAddress);
   Ptr<Packet> p = Create<Packet> ();
   Ipv6Header ipHeader;
   Icmpv6NS ns (target);
-  Icmpv6OptionLinkLayerAddress llOption (1, hardwareAddress);  /* we give our mac address in response */
+  Icmpv6OptionLinkLayerAddress llOption (1,
+                                         hardwareAddress); /* we give our mac address in response */
 
   NS_LOG_LOGIC ("Send NS ( from " << src << " to " << dst << " target " << target << ")");
 
@@ -1400,7 +1511,8 @@ NdiscCache::Ipv6PayloadHeaderPair Icmpv6L4Protocol::ForgeNS (Ipv6Address src, Ip
   return NdiscCache::Ipv6PayloadHeaderPair (p, ipHeader);
 }
 
-Ptr<NdiscCache> Icmpv6L4Protocol::FindCache (Ptr<NetDevice> device)
+Ptr<NdiscCache>
+Icmpv6L4Protocol::FindCache (Ptr<NetDevice> device)
 {
   NS_LOG_FUNCTION (this << device);
 
@@ -1417,7 +1529,8 @@ Ptr<NdiscCache> Icmpv6L4Protocol::FindCache (Ptr<NetDevice> device)
   return 0;
 }
 
-Ptr<NdiscCache> Icmpv6L4Protocol::CreateCache (Ptr<NetDevice> device, Ptr<Ipv6Interface> interface)
+Ptr<NdiscCache>
+Icmpv6L4Protocol::CreateCache (Ptr<NetDevice> device, Ptr<Ipv6Interface> interface)
 {
   NS_LOG_FUNCTION (this << device << interface);
 
@@ -1429,7 +1542,9 @@ Ptr<NdiscCache> Icmpv6L4Protocol::CreateCache (Ptr<NetDevice> device, Ptr<Ipv6In
   return cache;
 }
 
-bool Icmpv6L4Protocol::Lookup (Ipv6Address dst, Ptr<NetDevice> device, Ptr<NdiscCache> cache, Address* hardwareDestination)
+bool
+Icmpv6L4Protocol::Lookup (Ipv6Address dst, Ptr<NetDevice> device, Ptr<NdiscCache> cache,
+                          Address* hardwareDestination)
 {
   NS_LOG_FUNCTION (this << dst << device << cache << hardwareDestination);
 
@@ -1460,7 +1575,10 @@ bool Icmpv6L4Protocol::Lookup (Ipv6Address dst, Ptr<NetDevice> device, Ptr<Ndisc
   return false;
 }
 
-bool Icmpv6L4Protocol::Lookup (Ptr<Packet> p, const Ipv6Header & ipHeader, Ipv6Address dst, Ptr<NetDevice> device, Ptr<NdiscCache> cache, Address* hardwareDestination)
+bool
+Icmpv6L4Protocol::Lookup (Ptr<Packet> p, const Ipv6Header& ipHeader, Ipv6Address dst,
+                          Ptr<NetDevice> device, Ptr<NdiscCache> cache,
+                          Address* hardwareDestination)
 {
   NS_LOG_FUNCTION (this << p << ipHeader << dst << device << cache << hardwareDestination);
 
@@ -1513,7 +1631,8 @@ bool Icmpv6L4Protocol::Lookup (Ptr<Packet> p, const Ipv6Header & ipHeader, Ipv6A
         {
           addr = cache->GetInterface ()->GetLinkLocalAddress ().GetAddress ();
         }
-      else if (cache->GetInterface ()->GetNAddresses () == 1) /* an interface have at least one address (link-local) */
+      else if (cache->GetInterface ()->GetNAddresses ()
+               == 1) /* an interface have at least one address (link-local) */
         {
           /* try to resolve global address without having global address so return! */
           cache->Remove (entry);
@@ -1525,7 +1644,8 @@ bool Icmpv6L4Protocol::Lookup (Ptr<Packet> p, const Ipv6Header & ipHeader, Ipv6A
           addr = cache->GetInterface ()->GetAddressMatchingDestination (dst).GetAddress ();
         }
 
-      SendNS (addr, Ipv6Address::MakeSolicitedAddress (dst), dst, cache->GetDevice ()->GetAddress ());
+      SendNS (addr, Ipv6Address::MakeSolicitedAddress (dst), dst,
+              cache->GetDevice ()->GetAddress ());
 
       /* start retransmit timer */
       entry->StartRetransmitTimer ();
@@ -1535,9 +1655,10 @@ bool Icmpv6L4Protocol::Lookup (Ptr<Packet> p, const Ipv6Header & ipHeader, Ipv6A
   return false;
 }
 
-void Icmpv6L4Protocol::FunctionDadTimeout (Ipv6Interface* interface, Ipv6Address addr)
+void
+Icmpv6L4Protocol::FunctionDadTimeout (Ipv6Interface* interface, Ipv6Address addr)
 {
-  NS_LOG_FUNCTION  (this << interface << addr);
+  NS_LOG_FUNCTION (this << interface << addr);
 
   Ipv6InterfaceAddress ifaddr;
   bool found = false;
@@ -1560,8 +1681,8 @@ void Icmpv6L4Protocol::FunctionDadTimeout (Ipv6Interface* interface, Ipv6Address
       NS_LOG_LOGIC ("Can not find the address in the interface.");
     }
 
-  /* for the moment, this function is always called, if we was victim of a DAD the address is INVALID
-   * and we do not set it to PREFERRED
+  /* for the moment, this function is always called, if we was victim of a DAD the address is
+   * INVALID and we do not set it to PREFERRED
    */
   if (found && ifaddr.GetState () != Ipv6InterfaceAddress::INVALID)
     {
@@ -1573,18 +1694,23 @@ void Icmpv6L4Protocol::FunctionDadTimeout (Ipv6Interface* interface, Ipv6Address
        */
       Ptr<Ipv6> ipv6 = m_node->GetObject<Ipv6> ();
 
-      if (!ipv6->IsForwarding (ipv6->GetInterfaceForDevice (interface->GetDevice ())) && addr.IsLinkLocal ())
+      if (!ipv6->IsForwarding (ipv6->GetInterfaceForDevice (interface->GetDevice ()))
+          && addr.IsLinkLocal ())
         {
           /* \todo Add random delays before sending RS
-           * because all nodes start at the same time, there will be many of RS around 1 second of simulation time
+           * because all nodes start at the same time, there will be many of RS around 1 second of
+           * simulation time
            */
           NS_LOG_LOGIC ("Scheduled a first Router Solicitation");
           m_rsRetransmissionCount = 0;
-          Simulator::Schedule (Seconds (0.0), &Icmpv6L4Protocol::SendRS, this, ifaddr.GetAddress (), Ipv6Address::GetAllRoutersMulticast (), interface->GetDevice ()->GetAddress ());
+          Simulator::Schedule (Seconds (0.0), &Icmpv6L4Protocol::SendRS, this, ifaddr.GetAddress (),
+                               Ipv6Address::GetAllRoutersMulticast (),
+                               interface->GetDevice ()->GetAddress ());
         }
       else
         {
-          NS_LOG_LOGIC ("Did not schedule a Router Solicitation because the interface is in forwarding mode");
+          NS_LOG_LOGIC (
+              "Did not schedule a Router Solicitation because the interface is in forwarding mode");
         }
     }
 }
@@ -1652,6 +1778,4 @@ Icmpv6L4Protocol::GetDadTimeout () const
   return m_dadTimeout;
 }
 
-
 } /* namespace ns3 */
-

@@ -15,10 +15,10 @@
  */
 
 #include "ns3/object.h"
-#include "ns3/uinteger.h"
-#include "ns3/traced-value.h"
-#include "ns3/trace-source-accessor.h"
 #include "ns3/simulator.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/traced-value.h"
+#include "ns3/uinteger.h"
 
 #include <iostream>
 
@@ -34,21 +34,22 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void)
+  static TypeId
+  GetTypeId (void)
   {
     static TypeId tid = TypeId ("MyObject")
-      .SetParent<Object> ()
-      .SetGroupName ("Tutorial")
-      .AddConstructor<MyObject> ()
-      .AddTraceSource ("MyInteger",
-                       "An integer value to trace.",
-                       MakeTraceSourceAccessor (&MyObject::m_myInt),
-                       "ns3::TracedValueCallback::Int32")
-    ;
+                            .SetParent<Object> ()
+                            .SetGroupName ("Tutorial")
+                            .AddConstructor<MyObject> ()
+                            .AddTraceSource ("MyInteger", "An integer value to trace.",
+                                             MakeTraceSourceAccessor (&MyObject::m_myInt),
+                                             "ns3::TracedValueCallback::Int32");
     return tid;
   }
 
-  MyObject () {}
+  MyObject ()
+  {
+  }
   TracedValue<int32_t> m_myInt; //!< The traced value.
 };
 
@@ -59,7 +60,7 @@ IntTrace (int32_t oldValue, int32_t newValue)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   Ptr<MyObject> myObject = CreateObject<MyObject> ();
   myObject->TraceConnectWithoutContext ("MyInteger", MakeCallback (&IntTrace));

@@ -17,6 +17,7 @@
  */
 
 #include "synchronizer.h"
+
 #include "log.h"
 
 /**
@@ -25,8 +26,8 @@
  * ns3::Synchronizer implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Synchronizer");
 
 NS_OBJECT_ENSURE_REGISTERED (Synchronizer);
@@ -34,16 +35,13 @@ NS_OBJECT_ENSURE_REGISTERED (Synchronizer);
 TypeId
 Synchronizer::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Synchronizer")
-    .SetParent<Object> ()
-    .SetGroupName ("Core")
-  ;
+  static TypeId tid = TypeId ("ns3::Synchronizer").SetParent<Object> ().SetGroupName ("Core");
   return tid;
 }
 
 Synchronizer::Synchronizer ()
-  : m_realtimeOriginNano (0),
-    m_simOriginNano (0)
+    : m_realtimeOriginNano (0)
+    , m_simOriginNano (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -102,8 +100,7 @@ bool
 Synchronizer::Synchronize (uint64_t tsCurrent, uint64_t tsDelay)
 {
   NS_LOG_FUNCTION (this << tsCurrent << tsDelay);
-  return DoSynchronize (TimeStepToNanosecond (tsCurrent),
-                        TimeStepToNanosecond (tsDelay));
+  return DoSynchronize (TimeStepToNanosecond (tsCurrent), TimeStepToNanosecond (tsDelay));
 }
 
 void
@@ -149,5 +146,3 @@ Synchronizer::NanosecondToTimeStep (uint64_t ns)
 }
 
 } // namespace ns3
-
-

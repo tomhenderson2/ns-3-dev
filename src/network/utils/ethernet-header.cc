@@ -18,30 +18,32 @@
  * Author: Emmanuelle Laprise <emmanuelle.laprise@bluekazoo.ca>
  */
 
+#include "ethernet-header.h"
+
+#include "address-utils.h"
+#include "ns3/assert.h"
+#include "ns3/header.h"
+#include "ns3/log.h"
+
 #include <iomanip>
 #include <iostream>
-#include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/header.h"
-#include "ethernet-header.h"
-#include "address-utils.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("EthernetHeader");
 
 NS_OBJECT_ENSURE_REGISTERED (EthernetHeader);
 
 EthernetHeader::EthernetHeader (bool hasPreamble)
-  : m_enPreambleSfd (hasPreamble),
-    m_lengthType (0)
+    : m_enPreambleSfd (hasPreamble)
+    , m_lengthType (0)
 {
   NS_LOG_FUNCTION (this << hasPreamble);
 }
 
 EthernetHeader::EthernetHeader ()
-  : m_enPreambleSfd (false),
-    m_lengthType (0)
+    : m_enPreambleSfd (false)
+    , m_lengthType (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -112,15 +114,13 @@ EthernetHeader::GetHeaderSize (void) const
   return GetSerializedSize ();
 }
 
-
 TypeId
 EthernetHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EthernetHeader")
-    .SetParent<Header> ()
-    .SetGroupName("Network")
-    .AddConstructor<EthernetHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<EthernetHeader> ();
   return tid;
 }
 TypeId
@@ -129,7 +129,7 @@ EthernetHeader::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 void
-EthernetHeader::Print (std::ostream &os) const
+EthernetHeader::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   // ethernet, right ?
@@ -138,8 +138,7 @@ EthernetHeader::Print (std::ostream &os) const
       os << "preamble/sfd=" << m_preambleSfd << ",";
     }
 
-  os << " length/type=0x" << std::hex << m_lengthType << std::dec
-     << ", source=" << m_source
+  os << " length/type=0x" << std::hex << m_lengthType << std::dec << ", source=" << m_source
      << ", destination=" << m_destination;
 }
 uint32_t
@@ -148,11 +147,11 @@ EthernetHeader::GetSerializedSize (void) const
   NS_LOG_FUNCTION (this);
   if (m_enPreambleSfd)
     {
-      return PREAMBLE_SIZE + LENGTH_SIZE + 2*MAC_ADDR_SIZE;
+      return PREAMBLE_SIZE + LENGTH_SIZE + 2 * MAC_ADDR_SIZE;
     }
   else
     {
-      return LENGTH_SIZE + 2*MAC_ADDR_SIZE;
+      return LENGTH_SIZE + 2 * MAC_ADDR_SIZE;
     }
 }
 

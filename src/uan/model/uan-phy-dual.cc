@@ -19,27 +19,27 @@
  *         Andrea Sacco <andrea.sacco85@gmail.com>
  */
 
-#include "uan-phy.h"
 #include "uan-phy-dual.h"
-#include "uan-phy-gen.h"
-#include "uan-tx-mode.h"
-#include "uan-net-device.h"
-#include "uan-channel.h"
+
 #include "ns3/double.h"
-#include "ns3/string.h"
 #include "ns3/log.h"
 #include "ns3/ptr.h"
-#include "ns3/traced-callback.h"
-#include "ns3/trace-source-accessor.h"
 #include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/traced-callback.h"
+#include "uan-channel.h"
 #include "uan-header-common.h"
 #include "uan-mac-rc.h"
+#include "uan-net-device.h"
+#include "uan-phy-gen.h"
+#include "uan-phy.h"
+#include "uan-tx-mode.h"
 
 #include <cmath>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("UanPhyDual");
 
 NS_OBJECT_ENSURE_REGISTERED (UanPhyDual);
@@ -47,34 +47,26 @@ NS_OBJECT_ENSURE_REGISTERED (UanPhyCalcSinrDual);
 
 UanPhyCalcSinrDual::UanPhyCalcSinrDual ()
 {
-
 }
 UanPhyCalcSinrDual::~UanPhyCalcSinrDual ()
 {
-
 }
 
 TypeId
 UanPhyCalcSinrDual::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UanPhyCalcSinrDual")
-    .SetParent<UanPhyCalcSinr> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanPhyCalcSinrDual> ()
-  ;
+                          .SetParent<UanPhyCalcSinr> ()
+                          .SetGroupName ("Uan")
+                          .AddConstructor<UanPhyCalcSinrDual> ();
   return tid;
 }
 
 double
-UanPhyCalcSinrDual::CalcSinrDb (Ptr<Packet> pkt,
-                                Time arrTime,
-                                double rxPowerDb,
-                                double ambNoiseDb,
-                                UanTxMode mode,
-                                UanPdp pdp,
-                                const UanTransducer::ArrivalList &arrivalList) const
+UanPhyCalcSinrDual::CalcSinrDb (Ptr<Packet> pkt, Time arrTime, double rxPowerDb, double ambNoiseDb,
+                                UanTxMode mode, UanPdp pdp,
+                                const UanTransducer::ArrivalList& arrivalList) const
 {
-
   if (mode.GetModType () != UanTxMode::OTHER)
     {
       NS_LOG_WARN ("Calculating SINR for unsupported modulation type");
@@ -85,7 +77,7 @@ UanPhyCalcSinrDual::CalcSinrDb (Ptr<Packet> pkt,
   for (; it != arrivalList.end (); it++)
     {
       // Only count interference if there is overlap in incoming frequency
-      if (std::abs ( (double) it->GetTxMode ().GetCenterFreqHz () - (double) mode.GetCenterFreqHz ())
+      if (std::abs ((double)it->GetTxMode ().GetCenterFreqHz () - (double)mode.GetCenterFreqHz ())
           < (double)(it->GetTxMode ().GetBandwidthHz () / 2 + mode.GetBandwidthHz () / 2) - 0.5)
         {
           UanHeaderCommon ch, ch2;
@@ -99,10 +91,16 @@ UanPhyCalcSinrDual::CalcSinrDb (Ptr<Packet> pkt,
             {
               if (ch.GetType () == UanMacRc::TYPE_DATA)
                 {
-                  NS_LOG_DEBUG ("Adding interferer from " << ch2.GetSrc () << " against " << ch.GetSrc () << ": PktRxMode: "
-                                                          << mode.GetName () << " Int mode: " << it->GetTxMode ().GetName () << " Separation: "
-                                                          << std::abs ( (double) it->GetTxMode ().GetCenterFreqHz () - (double) mode.GetCenterFreqHz ())
-                                                          << " Combined bandwidths: " << (double)(it->GetTxMode ().GetBandwidthHz () / 2 + mode.GetBandwidthHz () / 2) - 0.5);
+                  NS_LOG_DEBUG ("Adding interferer from "
+                                << ch2.GetSrc () << " against " << ch.GetSrc ()
+                                << ": PktRxMode: " << mode.GetName ()
+                                << " Int mode: " << it->GetTxMode ().GetName () << " Separation: "
+                                << std::abs ((double)it->GetTxMode ().GetCenterFreqHz ()
+                                             - (double)mode.GetCenterFreqHz ())
+                                << " Combined bandwidths: "
+                                << (double)(it->GetTxMode ().GetBandwidthHz () / 2
+                                            + mode.GetBandwidthHz () / 2)
+                                       - 0.5);
                 }
             }
           intKp += DbToKp (it->GetRxPowerDb ());
@@ -111,14 +109,16 @@ UanPhyCalcSinrDual::CalcSinrDb (Ptr<Packet> pkt,
 
   double totalIntDb = KpToDb (intKp + DbToKp (ambNoiseDb));
 
-  NS_LOG_DEBUG (Now ().As (Time::S) << " Calculating SINR:  RxPower = " << rxPowerDb << " dB.  Number of interferers = " << arrivalList.size () << "  Interference + noise power = " << totalIntDb << " dB.  SINR = " << rxPowerDb - totalIntDb << " dB.");
+  NS_LOG_DEBUG (Now ().As (Time::S) << " Calculating SINR:  RxPower = " << rxPowerDb
+                                    << " dB.  Number of interferers = " << arrivalList.size ()
+                                    << "  Interference + noise power = " << totalIntDb
+                                    << " dB.  SINR = " << rxPowerDb - totalIntDb << " dB.");
   return rxPowerDb - totalIntDb;
 }
 
 UanPhyDual::UanPhyDual ()
-  :  UanPhy ()
+    : UanPhy ()
 {
-
   m_phy1 = CreateObject<UanPhyGen> ();
   m_phy2 = CreateObject<UanPhyGen> ();
 
@@ -127,7 +127,6 @@ UanPhyDual::UanPhyDual ()
 
   m_phy1->SetReceiveErrorCallback (m_recErrCb);
   m_phy2->SetReceiveErrorCallback (m_recErrCb);
-
 }
 
 UanPhyDual::~UanPhyDual ()
@@ -158,74 +157,76 @@ UanPhyDual::DoDispose ()
 TypeId
 UanPhyDual::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UanPhyDual")
-    .SetParent<UanPhy> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanPhyDual> ()
-    .AddAttribute  ("CcaThresholdPhy1",
-                    "Aggregate energy of incoming signals to move to CCA Busy state dB of Phy1.",
-                    DoubleValue (10),
-                    MakeDoubleAccessor (&UanPhyDual::GetCcaThresholdPhy1, &UanPhyDual::SetCcaThresholdPhy1),
-                    MakeDoubleChecker<double> ())
-    .AddAttribute ("CcaThresholdPhy2",
-                   "Aggregate energy of incoming signals to move to CCA Busy state dB of Phy2.",
-                   DoubleValue (10),
-                   MakeDoubleAccessor (&UanPhyDual::GetCcaThresholdPhy2, &UanPhyDual::SetCcaThresholdPhy2),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxPowerPhy1",
-                   "Transmission output power in dB of Phy1.",
-                   DoubleValue (190),
-                   MakeDoubleAccessor (&UanPhyDual::GetTxPowerDbPhy1, &UanPhyDual::SetTxPowerDbPhy1),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxPowerPhy2",
-                   "Transmission output power in dB of Phy2.",
-                   DoubleValue (190),
-                   MakeDoubleAccessor (&UanPhyDual::GetTxPowerDbPhy2, &UanPhyDual::SetTxPowerDbPhy2),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("SupportedModesPhy1",
-                   "List of modes supported by Phy1.",
-                   UanModesListValue (UanPhyGen::GetDefaultModes ()),
-                   MakeUanModesListAccessor (&UanPhyDual::GetModesPhy1, &UanPhyDual::SetModesPhy1),
-                   MakeUanModesListChecker () )
-    .AddAttribute ("SupportedModesPhy2",
-                   "List of modes supported by Phy2.",
-                   UanModesListValue (UanPhyGen::GetDefaultModes ()),
-                   MakeUanModesListAccessor (&UanPhyDual::GetModesPhy2, &UanPhyDual::SetModesPhy2),
-                   MakeUanModesListChecker () )
-    .AddAttribute ("PerModelPhy1",
-                   "Functor to calculate PER based on SINR and TxMode for Phy1.",
-                   StringValue ("ns3::UanPhyPerGenDefault"),
-                   MakePointerAccessor (&UanPhyDual::GetPerModelPhy1, &UanPhyDual::SetPerModelPhy1),
-                   MakePointerChecker<UanPhyPer> ())
-    .AddAttribute ("PerModelPhy2",
-                   "Functor to calculate PER based on SINR and TxMode for Phy2.",
-                   StringValue ("ns3::UanPhyPerGenDefault"),
-                   MakePointerAccessor (&UanPhyDual::GetPerModelPhy2, &UanPhyDual::SetPerModelPhy2),
-                   MakePointerChecker<UanPhyPer> ())
-    .AddAttribute ("SinrModelPhy1",
-                   "Functor to calculate SINR based on pkt arrivals and modes for Phy1.",
-                   StringValue ("ns3::UanPhyCalcSinrDual"),
-                   MakePointerAccessor (&UanPhyDual::GetSinrModelPhy1, &UanPhyDual::SetSinrModelPhy1),
-                   MakePointerChecker<UanPhyCalcSinr> ())
-    .AddAttribute ("SinrModelPhy2",
-                   "Functor to calculate SINR based on pkt arrivals and modes for Phy2.",
-                   StringValue ("ns3::UanPhyCalcSinrDual"),
-                   MakePointerAccessor (&UanPhyDual::GetSinrModelPhy2, &UanPhyDual::SetSinrModelPhy2),
-                   MakePointerChecker<UanPhyCalcSinr> ())
-    .AddTraceSource ("RxOk",
-                     "A packet was received successfully.",
-                     MakeTraceSourceAccessor (&UanPhyDual::m_rxOkLogger),
-                     "ns3::UanPhy::TracedCallback")
-    .AddTraceSource ("RxError",
-                     "A packet was received unsuccessfully.",
-                     MakeTraceSourceAccessor (&UanPhyDual::m_rxErrLogger),
-                     "ns3::UanPhy::TracedCallback")
-    .AddTraceSource ("Tx",
-                     "Packet transmission beginning.",
-                     MakeTraceSourceAccessor (&UanPhyDual::m_txLogger),
-                     "ns3::UanPhy::TracedCallback")
+  static TypeId tid
+      = TypeId ("ns3::UanPhyDual")
+            .SetParent<UanPhy> ()
+            .SetGroupName ("Uan")
+            .AddConstructor<UanPhyDual> ()
+            .AddAttribute (
+                "CcaThresholdPhy1",
+                "Aggregate energy of incoming signals to move to CCA Busy state dB of Phy1.",
+                DoubleValue (10),
+                MakeDoubleAccessor (&UanPhyDual::GetCcaThresholdPhy1,
+                                    &UanPhyDual::SetCcaThresholdPhy1),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "CcaThresholdPhy2",
+                "Aggregate energy of incoming signals to move to CCA Busy state dB of Phy2.",
+                DoubleValue (10),
+                MakeDoubleAccessor (&UanPhyDual::GetCcaThresholdPhy2,
+                                    &UanPhyDual::SetCcaThresholdPhy2),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "TxPowerPhy1", "Transmission output power in dB of Phy1.", DoubleValue (190),
+                MakeDoubleAccessor (&UanPhyDual::GetTxPowerDbPhy1, &UanPhyDual::SetTxPowerDbPhy1),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "TxPowerPhy2", "Transmission output power in dB of Phy2.", DoubleValue (190),
+                MakeDoubleAccessor (&UanPhyDual::GetTxPowerDbPhy2, &UanPhyDual::SetTxPowerDbPhy2),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "SupportedModesPhy1", "List of modes supported by Phy1.",
+                UanModesListValue (UanPhyGen::GetDefaultModes ()),
+                MakeUanModesListAccessor (&UanPhyDual::GetModesPhy1, &UanPhyDual::SetModesPhy1),
+                MakeUanModesListChecker ())
+            .AddAttribute (
+                "SupportedModesPhy2", "List of modes supported by Phy2.",
+                UanModesListValue (UanPhyGen::GetDefaultModes ()),
+                MakeUanModesListAccessor (&UanPhyDual::GetModesPhy2, &UanPhyDual::SetModesPhy2),
+                MakeUanModesListChecker ())
+            .AddAttribute (
+                "PerModelPhy1", "Functor to calculate PER based on SINR and TxMode for Phy1.",
+                StringValue ("ns3::UanPhyPerGenDefault"),
+                MakePointerAccessor (&UanPhyDual::GetPerModelPhy1, &UanPhyDual::SetPerModelPhy1),
+                MakePointerChecker<UanPhyPer> ())
+            .AddAttribute (
+                "PerModelPhy2", "Functor to calculate PER based on SINR and TxMode for Phy2.",
+                StringValue ("ns3::UanPhyPerGenDefault"),
+                MakePointerAccessor (&UanPhyDual::GetPerModelPhy2, &UanPhyDual::SetPerModelPhy2),
+                MakePointerChecker<UanPhyPer> ())
+            .AddAttribute (
+                "SinrModelPhy1",
+                "Functor to calculate SINR based on pkt arrivals and modes for Phy1.",
+                StringValue ("ns3::UanPhyCalcSinrDual"),
+                MakePointerAccessor (&UanPhyDual::GetSinrModelPhy1, &UanPhyDual::SetSinrModelPhy1),
+                MakePointerChecker<UanPhyCalcSinr> ())
+            .AddAttribute (
+                "SinrModelPhy2",
+                "Functor to calculate SINR based on pkt arrivals and modes for Phy2.",
+                StringValue ("ns3::UanPhyCalcSinrDual"),
+                MakePointerAccessor (&UanPhyDual::GetSinrModelPhy2, &UanPhyDual::SetSinrModelPhy2),
+                MakePointerChecker<UanPhyCalcSinr> ())
+            .AddTraceSource ("RxOk", "A packet was received successfully.",
+                             MakeTraceSourceAccessor (&UanPhyDual::m_rxOkLogger),
+                             "ns3::UanPhy::TracedCallback")
+            .AddTraceSource ("RxError", "A packet was received unsuccessfully.",
+                             MakeTraceSourceAccessor (&UanPhyDual::m_rxErrLogger),
+                             "ns3::UanPhy::TracedCallback")
+            .AddTraceSource ("Tx", "Packet transmission beginning.",
+                             MakeTraceSourceAccessor (&UanPhyDual::m_txLogger),
+                             "ns3::UanPhy::TracedCallback")
 
-  ;
+      ;
 
   return tid;
 }
@@ -256,24 +257,25 @@ UanPhyDual::SendPacket (Ptr<Packet> pkt, uint32_t modeNum)
       NS_LOG_DEBUG (Now ().As (Time::S) << " Sending packet on Phy1 with mode number " << modeNum);
       m_txLogger (pkt, m_phy1->GetTxPowerDb (), m_phy1->GetMode (modeNum));
       m_phy1->SendPacket (pkt, modeNum);
-
     }
   else
     {
-      NS_LOG_DEBUG (Now ().As (Time::S) << " Sending packet on Phy2 with mode number " << modeNum - m_phy1->GetNModes ());
+      NS_LOG_DEBUG (Now ().As (Time::S) << " Sending packet on Phy2 with mode number "
+                                        << modeNum - m_phy1->GetNModes ());
       m_txLogger (pkt, m_phy2->GetTxPowerDb (), m_phy2->GetMode (modeNum - m_phy1->GetNModes ()));
       m_phy2->SendPacket (pkt, modeNum - m_phy1->GetNModes ());
     }
 }
 void
-UanPhyDual::RegisterListener (UanPhyListener *listener)
+UanPhyDual::RegisterListener (UanPhyListener* listener)
 {
   m_phy1->RegisterListener (listener);
   m_phy2->RegisterListener (listener);
 }
 
 void
-UanPhyDual::StartRxPacket (Ptr<Packet> pkt, [[maybe_unused]] double rxPowerDb, UanTxMode txMode, UanPdp pdp)
+UanPhyDual::StartRxPacket (Ptr<Packet> pkt, [[maybe_unused]] double rxPowerDb, UanTxMode txMode,
+                           UanPdp pdp)
 {
   // Not called.  StartRxPacket in m_phy1 and m_phy2 are called directly from Transducer.
 }
@@ -291,7 +293,6 @@ UanPhyDual::SetReceiveErrorCallback (RxErrCallback cb)
   m_phy1->SetReceiveErrorCallback (cb);
   m_phy2->SetReceiveErrorCallback (cb);
 }
-
 
 void
 UanPhyDual::SetTxPowerDb (double txpwr)
@@ -334,7 +335,6 @@ UanPhyDual::SetCcaThresholdPhy2 (double thresh)
 {
   m_phy2->SetCcaThresholdDb (thresh);
 }
-
 
 double
 UanPhyDual::GetTxPowerDb (void)
@@ -483,7 +483,8 @@ UanPhyDual::SetMac (Ptr<UanMac> mac)
   m_phy2->SetMac (mac);
 }
 void
-UanPhyDual::NotifyTransStartTx (Ptr<Packet> packet, [[maybe_unused]] double txPowerDb, UanTxMode txMode)
+UanPhyDual::NotifyTransStartTx (Ptr<Packet> packet, [[maybe_unused]] double txPowerDb,
+                                UanTxMode txMode)
 {
 }
 void
@@ -491,7 +492,6 @@ UanPhyDual::NotifyIntChange (void)
 {
   m_phy1->NotifyIntChange ();
   m_phy2->NotifyIntChange ();
-
 }
 void
 UanPhyDual::SetTransducer (Ptr<UanTransducer> trans)
@@ -526,7 +526,6 @@ UanPhyDual::GetMode (uint32_t n)
 UanModesList
 UanPhyDual::GetModesPhy1 (void) const
 {
-
   UanModesListValue modeValue;
   m_phy1->GetAttribute ("SupportedModes", modeValue);
   return modeValue.Get ();
@@ -626,7 +625,8 @@ UanPhyDual::RxErrFromSubPhy (Ptr<Packet> pkt, double sinr)
 Ptr<Packet>
 UanPhyDual::GetPacketRx (void) const
 {
-  NS_FATAL_ERROR ("GetPacketRx not valid for UanPhyDual.  Must specify GetPhy1PacketRx or GetPhy2PacketRx");
+  NS_FATAL_ERROR (
+      "GetPacketRx not valid for UanPhyDual.  Must specify GetPhy1PacketRx or GetPhy2PacketRx");
   return Create<Packet> ();
 }
 
@@ -637,4 +637,4 @@ UanPhyDual::AssignStreams (int64_t stream)
   return 0;
 }
 
-}
+} // namespace ns3

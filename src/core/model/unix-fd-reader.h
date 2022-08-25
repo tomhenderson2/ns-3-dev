@@ -21,11 +21,11 @@
 #ifndef UNIX_FD_READER_H
 #define UNIX_FD_READER_H
 
-#include <stdint.h>
-#include <thread>
-
 #include "callback.h"
 #include "event-id.h"
+
+#include <stdint.h>
+#include <thread>
 
 /**
  * \file
@@ -33,8 +33,8 @@
  * ns3::FdReader declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup system
  * \brief A class that asynchronously reads from a file descriptor.
@@ -60,7 +60,7 @@ public:
    * \param [in] readCallback A callback to invoke when new data is
    * available.
    */
-  void Start (int fd, Callback<void, uint8_t *, ssize_t> readCallback);
+  void Start (int fd, Callback<void, uint8_t*, ssize_t> readCallback);
 
   /**
    * Stop the read thread and reset internal state.  This does not
@@ -69,25 +69,30 @@ public:
   void Stop (void);
 
 protected:
-
   /**
    * \brief A structure representing data read.
    */
   struct Data
   {
     /** Default constructor, with null buffer and zero length. */
-    Data () : m_buf (0), m_len (0)
-    {}
+    Data ()
+        : m_buf (0)
+        , m_len (0)
+    {
+    }
     /**
      * Construct from a buffer of a given length.
      *
      * \param [in] buf The buffer.
      * \param [in] len The size of the buffer, in bytes.
      */
-    Data (uint8_t *buf, ssize_t len) : m_buf (buf), m_len (len)
-    {}
+    Data (uint8_t* buf, ssize_t len)
+        : m_buf (buf)
+        , m_len (len)
+    {
+    }
     /** The read data buffer. */
-    uint8_t *m_buf;
+    uint8_t* m_buf;
     /** The size of the read data buffer, in bytes. */
     ssize_t m_len;
   };
@@ -113,14 +118,13 @@ protected:
   int m_fd;
 
 private:
-
   /** The asynchronous function which performs the read. */
   void Run (void);
   /** Event handler scheduled for destroy time to halt the thread. */
   void DestroyEvent (void);
 
   /** The main thread callback function to invoke when we have data. */
-  Callback<void, uint8_t *, ssize_t> m_readCallback;
+  Callback<void, uint8_t*, ssize_t> m_readCallback;
 
   /** The thread doing the read, created and launched by Start(). */
   std::thread m_readThread;

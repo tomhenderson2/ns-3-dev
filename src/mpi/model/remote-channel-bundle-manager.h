@@ -32,11 +32,11 @@
 #include <ns3/ptr.h>
 #include <unordered_map>
 
-namespace ns3 {
-
+namespace ns3
+{
 class RemoteChannelBundle;
 
-  /**
+/**
  * \ingroup mpi
  *
  * \brief Singleton for managing the RemoteChannelBundles for each process.
@@ -45,7 +45,6 @@ class RemoteChannelBundle;
  */
 class RemoteChannelBundleManager
 {
-
 public:
   /**
    * Get the bundle corresponding to a remote rank.
@@ -87,7 +86,6 @@ public:
   static void Destroy (void);
 
 private:
-
   /**
    * Private ctor to prevent creation outside of singleton pattern.
    */
@@ -106,7 +104,7 @@ private:
    * Container for all remote channel bundles for this task.
    *
    */
-  typedef std::unordered_map<uint32_t, Ptr<RemoteChannelBundle> > RemoteChannelMap;
+  typedef std::unordered_map<uint32_t, Ptr<RemoteChannelBundle>> RemoteChannelMap;
   /** The remote channel bundles. */
   static RemoteChannelMap g_remoteChannelBundles;
 

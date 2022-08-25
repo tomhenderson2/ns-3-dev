@@ -21,15 +21,14 @@
 #ifndef IPV6_ROUTING_TABLE_ENTRY_H
 #define IPV6_ROUTING_TABLE_ENTRY_H
 
-#include <list>
-#include <vector>
-#include <ostream>
-
 #include "ns3/ipv6-address.h"
+
+#include <list>
+#include <ostream>
+#include <vector>
 
 namespace ns3
 {
-
 /**
  * \ingroup ipv6Routing
  *
@@ -47,7 +46,7 @@ public:
    * \brief Copy constructor.
    * \param route the route to copy
    */
-  Ipv6RoutingTableEntry (Ipv6RoutingTableEntry const & route);
+  Ipv6RoutingTableEntry (Ipv6RoutingTableEntry const& route);
 
   /**
    * \brief Copy constructor.
@@ -134,7 +133,9 @@ public:
    * \param prefixToUse prefix that should be used for source address for this destination
    * \return IPv6Route object
    */
-  static Ipv6RoutingTableEntry CreateHostRouteTo (Ipv6Address dest, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse=Ipv6Address ());
+  static Ipv6RoutingTableEntry CreateHostRouteTo (Ipv6Address dest, Ipv6Address nextHop,
+                                                  uint32_t interface,
+                                                  Ipv6Address prefixToUse = Ipv6Address ());
 
   /**
    * \brief Create a route to a host.
@@ -152,7 +153,8 @@ public:
    * \param interface interface index
    * \return IPv6Route object
    */
-  static Ipv6RoutingTableEntry CreateNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface);
+  static Ipv6RoutingTableEntry CreateNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix,
+                                                     Ipv6Address nextHop, uint32_t interface);
 
   /**
    * \brief Create a route to a network.
@@ -163,7 +165,9 @@ public:
    * \param prefixToUse prefix that should be used for source address for this destination
    * \return IPv6Route object
    */
-  static Ipv6RoutingTableEntry CreateNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse);
+  static Ipv6RoutingTableEntry CreateNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix,
+                                                     Ipv6Address nextHop, uint32_t interface,
+                                                     Ipv6Address prefixToUse);
 
   /**
    * \brief Create a route to a network.
@@ -172,7 +176,8 @@ public:
    * \param interface interface index
    * \return IPv6Route object
    */
-  static Ipv6RoutingTableEntry CreateNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface);
+  static Ipv6RoutingTableEntry CreateNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix,
+                                                     uint32_t interface);
 
   /**
    * \brief Create a default route.
@@ -190,7 +195,8 @@ private:
    * \param gateway the gateway
    * \param interface the interface index
    */
-  Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix prefix, Ipv6Address gateway, uint32_t interface);
+  Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix prefix, Ipv6Address gateway,
+                         uint32_t interface);
 
   /**
    * \brief Constructor.
@@ -199,7 +205,8 @@ private:
    * \param interface the interface index
    * \param prefixToUse prefix to use
    */
-  Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix prefix, uint32_t interface, Ipv6Address prefixToUse);
+  Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix prefix, uint32_t interface,
+                         Ipv6Address prefixToUse);
 
   /**
    * \brief Constructor.
@@ -209,7 +216,8 @@ private:
    * \param interface the interface index
    * \param prefixToUse prefix to use
    */
-  Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix prefix, Ipv6Address gateway, uint32_t interface, Ipv6Address prefixToUse);
+  Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix prefix, Ipv6Address gateway,
+                         uint32_t interface, Ipv6Address prefixToUse);
 
   /**
    * \brief Constructor.
@@ -258,7 +266,6 @@ private:
    * \brief Prefix to use.
    */
   Ipv6Address m_prefixToUse;
-
 };
 
 /**
@@ -287,7 +294,7 @@ public:
    * \brief Copy constructor.
    * \param route the route to copy
    */
-  Ipv6MulticastRoutingTableEntry (Ipv6MulticastRoutingTableEntry const & route);
+  Ipv6MulticastRoutingTableEntry (Ipv6MulticastRoutingTableEntry const& route);
 
   /**
    * \brief Copy constructor.
@@ -340,7 +347,9 @@ public:
    * \param outputInterfaces list of output interface number
    * \return a multicast route
    */
-  static Ipv6MulticastRoutingTableEntry CreateMulticastRoute (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface, std::vector<uint32_t> outputInterfaces);
+  static Ipv6MulticastRoutingTableEntry
+  CreateMulticastRoute (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface,
+                        std::vector<uint32_t> outputInterfaces);
 
 private:
   /**
@@ -350,7 +359,8 @@ private:
    * \param inputInterface interface number
    * \param outputInterfaces list of output interface number
    */
-  Ipv6MulticastRoutingTableEntry (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface, std::vector<uint32_t> outputInterfaces);
+  Ipv6MulticastRoutingTableEntry (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface,
+                                  std::vector<uint32_t> outputInterfaces);
 
   /**
    * \brief The IPv6 address of the source.
@@ -385,4 +395,3 @@ std::ostream& operator<< (std::ostream& os, Ipv6MulticastRoutingTableEntry const
 } /* namespace ns3 */
 
 #endif /* IPV6_ROUTING_TABLE_ENTRY_H */
-

@@ -22,16 +22,17 @@
 #ifndef WIMAX_CONNECTION_H
 #define WIMAX_CONNECTION_H
 
-#include <stdint.h>
-#include <ostream>
 #include "cid.h"
-#include "wimax-mac-header.h"
-#include "wimax-mac-queue.h"
 #include "ns3/object.h"
 #include "service-flow.h"
+#include "wimax-mac-header.h"
+#include "wimax-mac-queue.h"
 
-namespace ns3 {
+#include <ostream>
+#include <stdint.h>
 
+namespace ns3
+{
 class ServiceFlow;
 class Cid;
 
@@ -76,7 +77,7 @@ public:
    * \brief set the service flow associated to this connection
    * \param serviceFlow The service flow to be associated to this connection
    */
-  void SetServiceFlow (ServiceFlow *serviceFlow);
+  void SetServiceFlow (ServiceFlow* serviceFlow);
   /**
    * \return the service flow associated to this connection
    */
@@ -94,7 +95,7 @@ public:
    * \param hdr the header of the packet
    * \return true if successful
    */
-  bool Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType, const GenericMacHeader &hdr);
+  bool Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType, const GenericMacHeader& hdr);
   /**
    * \brief dequeue a packet from the queue of the connection
    * \param packetType the type of the packet to dequeue
@@ -116,9 +117,9 @@ public:
    */
   bool HasPackets (void) const;
   /**
-   * \return true if the connection has at least one packet of type packetType in its queue, false otherwise
-   * \param packetType type of packet to check in the queue
-   * \return true if packets available
+   * \return true if the connection has at least one packet of type packetType in its queue, false
+   * otherwise \param packetType type of packet to check in the queue \return true if packets
+   * available
    */
   bool HasPackets (MacHeaderType::HeaderType packetType) const;
 
@@ -129,7 +130,7 @@ public:
   std::string GetTypeStr (void) const;
 
   /// Definition of Fragments Queue data type
-  typedef std::list<Ptr<const Packet> > FragmentsQueue;
+  typedef std::list<Ptr<const Packet>> FragmentsQueue;
   /**
    * \brief get a queue of received fragments
    * \returns the fragments queue
@@ -151,7 +152,7 @@ private:
   Cid m_cid; ///< CID
   enum Cid::Type m_cidType; ///< CID type
   Ptr<WimaxMacQueue> m_queue; ///< queue
-  ServiceFlow *m_serviceFlow; ///< service flow
+  ServiceFlow* m_serviceFlow; ///< service flow
 
   // FragmentsQueue stores all received fragments
   FragmentsQueue m_fragmentsQueue; ///< fragments queue

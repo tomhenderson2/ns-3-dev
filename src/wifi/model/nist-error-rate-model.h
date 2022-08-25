@@ -24,8 +24,8 @@
 #include "error-rate-model.h"
 #include "wifi-mode.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wifi
  *
@@ -45,10 +45,10 @@ public:
 
   NistErrorRateModel ();
 
-
 private:
-  double DoGetChunkSuccessRate (WifiMode mode, const WifiTxVector& txVector, double snr, uint64_t nbits,
-                                uint8_t numRxAntennas, WifiPpduField field, uint16_t staId) const override;
+  double DoGetChunkSuccessRate (WifiMode mode, const WifiTxVector& txVector, double snr,
+                                uint64_t nbits, uint8_t numRxAntennas, WifiPpduField field,
+                                uint16_t staId) const override;
   /**
    * Return the bValue such that coding rate = bValue / (bValue + 1).
    *
@@ -120,9 +120,10 @@ private:
    *
    * \return BER of QAM for a given constellation size at the given SNR after applying FEC
    */
-  double GetFecQamBer (uint16_t constellationSize, double snr, uint64_t nbits, uint8_t bValue) const;
+  double GetFecQamBer (uint16_t constellationSize, double snr, uint64_t nbits,
+                       uint8_t bValue) const;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* NIST_ERROR_RATE_MODEL_H */

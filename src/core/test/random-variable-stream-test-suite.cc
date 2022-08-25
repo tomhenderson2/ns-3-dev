@@ -21,33 +21,32 @@
  *
  */
 
+#include "ns3/boolean.h"
+#include "ns3/double.h"
+#include "ns3/integer.h"
+#include "ns3/log.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 
+#include <cmath>
+#include <ctime>
+#include <fstream>
 #include <gsl/gsl_cdf.h>
 #include <gsl/gsl_histogram.h>
 #include <gsl/gsl_sf_zeta.h>
-#include <ctime>
-#include <fstream>
-#include <cmath>
-
-#include "ns3/boolean.h"
-#include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/integer.h"
-#include "ns3/test.h"
-#include "ns3/log.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/random-variable-stream.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("RandomVariableStreamGenerators");
 
-namespace ns3 {
-
-namespace test {
-
-namespace RandomVariable {
-
+namespace ns3
+{
+namespace test
+{
+namespace RandomVariable
+{
 /**
  * \file
  * \ingroup rng-tests
@@ -62,19 +61,20 @@ class TestCaseBase : public TestCase
 {
 public:
   /** Number of bins for sampling the distributions. */
-  static const uint32_t N_BINS {50};
+  static const uint32_t N_BINS{ 50 };
   /** Number of samples to draw when populating the distributions. */
-  static const uint32_t N_MEASUREMENTS {1000000};
+  static const uint32_t N_MEASUREMENTS{ 1000000 };
   /** Number of retry attempts to pass a chi-square test. */
-  static const uint32_t N_RUNS {5};
+  static const uint32_t N_RUNS{ 5 };
 
   /**
    * Constructor
    * \param [in] name The test case name.
    */
   TestCaseBase (std::string name)
-    : TestCase (name)
-  {}
+      : TestCase (name)
+  {
+  }
 
   /**
    * Configure a GSL histogram with uniform bins, with optional
@@ -88,8 +88,8 @@ public:
    * This vector has one more entry than the number of bins in the histogram.
    */
   std::vector<double>
-  UniformHistogramBins (gsl_histogram *h, double start, double end,
-                      bool underflow = true, bool overflow = true) const
+  UniformHistogramBins (gsl_histogram* h, double start, double end, bool underflow = true,
+                        bool overflow = true) const
   {
     NS_LOG_FUNCTION (this << h << start << end);
     std::size_t nBins = gsl_histogram_bins (h);
@@ -98,7 +98,7 @@ public:
 
     std::vector<double> range (nBins + 1);
 
-    for (auto & r : range)
+    for (auto& r : range)
       {
         r = d;
         d += increment;
@@ -160,8 +160,9 @@ public:
      * \param [in] anti Create antithetic streams if \c true.
      */
     RngGenerator (bool anti = false)
-      : m_anti (anti)
-    {}
+        : m_anti (anti)
+    {
+    }
 
     // Inherited
     Ptr<RandomVariableStream>
@@ -193,9 +194,8 @@ public:
    * \returns The chi square value.
    */
   double
-  ChiSquared (gsl_histogram * h,
-                const std::vector<double> & expected,
-                Ptr<RandomVariableStream> rng) const
+  ChiSquared (gsl_histogram* h, const std::vector<double>& expected,
+              Ptr<RandomVariableStream> rng) const
   {
     NS_LOG_FUNCTION (this << h << expected.size () << rng);
     NS_ASSERT_MSG (gsl_histogram_bins (h) == expected.size (),
@@ -268,8 +268,7 @@ public:
    * \returns The average chi square over the number of runs.
    */
   double
-  ChiSquaredsAverage (const RngGeneratorBase * generator,
-                        std::size_t nRuns) const
+  ChiSquaredsAverage (const RngGeneratorBase* generator, std::size_t nRuns) const
   {
     NS_LOG_FUNCTION (this << generator << nRuns);
 
@@ -308,7 +307,8 @@ public:
    * deterministic value of seed=3 and default run number=1 every time:
    *   NS_GLOBAL_VALUE="RngSeed=3" ./test.py -s random-variable-stream-generators
    * or equivalently (to see log output):
-   *   NS_LOG="RandomVariableStreamGenerators" NS_GLOBAL_VALUE="RngSeed=3" ./ns3 run "test-runner --suite=random-variable-stream-generators"
+   *   NS_LOG="RandomVariableStreamGenerators" NS_GLOBAL_VALUE="RngSeed=3" ./ns3 run "test-runner
+   * --suite=random-variable-stream-generators"
    *
    * Conversely, this command will cause this test suite to use a seed
    * based on time-of-day, and run number=0:
@@ -325,14 +325,13 @@ public:
             seed = static_cast<uint32_t> (time (0));
             m_seedSet = true;
             NS_LOG_DEBUG ("Special run number value of zero; seeding with time of day: " << seed);
-
           }
         else
           {
             seed = RngSeedManager::GetSeed ();
             m_seedSet = true;
-            NS_LOG_DEBUG ("Using the values seed: " <<
-                          seed << " and run: " << RngSeedManager::GetRun ());
+            NS_LOG_DEBUG ("Using the values seed: " << seed
+                                                    << " and run: " << RngSeedManager::GetRun ());
           }
         SeedManager::SetSeed (seed);
       }
@@ -344,7 +343,6 @@ private:
 
 }; // class TestCaseBase
 
-
 /**
  * \ingroup rng-tests
  * Test case for uniform distribution random variable stream generator.
@@ -352,7 +350,6 @@ private:
 class UniformTestCase : public TestCaseBase
 {
 public:
-
   // Constructor
   UniformTestCase ();
 
@@ -365,13 +362,14 @@ private:
 };
 
 UniformTestCase::UniformTestCase ()
-  : TestCaseBase ("Uniform Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Uniform Random Variable Stream Generator")
+{
+}
 
 double
 UniformTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
 
   // Note that this assumes that the range for u is [0,1], which is
   // the default range for this distribution.
@@ -392,7 +390,8 @@ UniformTestCase::DoRun (void)
 
   double confidence = 0.99;
   double maxStatistic = gsl_cdf_chisq_Pinv (confidence, (N_BINS - 1));
-  NS_LOG_DEBUG ("Chi square required at " << confidence << " confidence for " << N_BINS << " bins is " << maxStatistic);
+  NS_LOG_DEBUG ("Chi square required at " << confidence << " confidence for " << N_BINS
+                                          << " bins is " << maxStatistic);
 
   double result = maxStatistic;
   // If chi-squared test fails, re-try it up to N_RUNS times
@@ -431,8 +430,8 @@ UniformTestCase::DoRun (void)
     }
 
   // Boundary checking on GetInteger; should be [min,max]; from bug 1964
-  static const uint32_t UNIFORM_INTEGER_MIN {0};
-  static const uint32_t UNIFORM_INTEGER_MAX {4294967295U};
+  static const uint32_t UNIFORM_INTEGER_MIN{ 0 };
+  static const uint32_t UNIFORM_INTEGER_MAX{ 4294967295U };
   // [0,0] should return 0
   uint32_t intValue;
   intValue = x->GetInteger (UNIFORM_INTEGER_MIN, UNIFORM_INTEGER_MIN);
@@ -464,7 +463,6 @@ UniformTestCase::DoRun (void)
   intValue = x->GetInteger (UNIFORM_INTEGER_MIN, UNIFORM_INTEGER_MAX);
   uint32_t intValue2 = x->GetInteger (UNIFORM_INTEGER_MIN, UNIFORM_INTEGER_MAX);
   NS_TEST_ASSERT_MSG_GT (intValue + intValue2, 0, "Uniform RV GetInteger boundary testing");
-
 }
 
 /**
@@ -474,7 +472,6 @@ UniformTestCase::DoRun (void)
 class UniformAntitheticTestCase : public TestCaseBase
 {
 public:
-
   // Constructor
   UniformAntitheticTestCase ();
 
@@ -487,13 +484,14 @@ private:
 };
 
 UniformAntitheticTestCase::UniformAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Uniform Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Uniform Random Variable Stream Generator")
+{
+}
 
 double
 UniformAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
 
   // Note that this assumes that the range for u is [0,1], which is
   // the default range for this distribution.
@@ -540,8 +538,6 @@ UniformAntitheticTestCase::DoRun (void)
       NS_TEST_ASSERT_MSG_EQ ((value >= min), true, "Value less than minimum.");
       NS_TEST_ASSERT_MSG_LT (value, max, "Value greater than or equal to maximum.");
     }
-
-
 }
 /**
  * \ingroup rng-tests
@@ -558,12 +554,13 @@ private:
   virtual void DoRun (void);
 
   /** Tolerance for testing rng values against expectation. */
-  static constexpr double TOLERANCE {1e-8};
+  static constexpr double TOLERANCE{ 1e-8 };
 };
 
 ConstantTestCase::ConstantTestCase ()
-  : TestCaseBase ("Constant Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Constant Random Variable Stream Generator")
+{
+}
 
 void
 ConstantTestCase::DoRun (void)
@@ -586,7 +583,8 @@ ConstantTestCase::DoRun (void)
   constant = c->GetValue ();
   for (uint32_t i = 0; i < N_MEASUREMENTS; ++i)
     {
-      NS_TEST_ASSERT_MSG_EQ_TOL (c->GetValue (), constant, TOLERANCE, "Constant value changed in loop");
+      NS_TEST_ASSERT_MSG_EQ_TOL (c->GetValue (), constant, TOLERANCE,
+                                 "Constant value changed in loop");
     }
 }
 
@@ -605,12 +603,13 @@ private:
   virtual void DoRun (void);
 
   /** Tolerance for testing rng values against expectation. */
-  static constexpr double TOLERANCE {1e-8};
+  static constexpr double TOLERANCE{ 1e-8 };
 };
 
 SequentialTestCase::SequentialTestCase ()
-  : TestCaseBase ("Sequential Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Sequential Random Variable Stream Generator")
+{
+}
 
 void
 SequentialTestCase::DoRun (void)
@@ -644,7 +643,6 @@ SequentialTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ_TOL (value, 10, TOLERANCE, "Sequence value 5 wrong.");
   value = s->GetValue ();
   NS_TEST_ASSERT_MSG_EQ_TOL (value, 10, TOLERANCE, "Sequence value 6 wrong.");
-
 }
 
 /**
@@ -665,17 +663,18 @@ private:
   virtual void DoRun (void);
 
   /** Tolerance for testing rng values against expectation, in rms. */
-  static constexpr double TOLERANCE {5};
+  static constexpr double TOLERANCE{ 5 };
 };
 
 NormalTestCase::NormalTestCase ()
-  : TestCaseBase ("Normal Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Normal Random Variable Stream Generator")
+{
+}
 
 double
 NormalTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, -4., 4.);
 
   std::vector<double> expected (N_BINS);
@@ -723,7 +722,7 @@ NormalTestCase::DoRun (void)
   // The expected value for the mean of the values returned by a
   // normally distributed random variable is equal to mean.
   double expectedMean = mean;
-  double expectedRms  = mean / std::sqrt (variance * N_MEASUREMENTS);
+  double expectedRms = mean / std::sqrt (variance * N_MEASUREMENTS);
 
   // Test that values have approximately the right mean value.
   NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedRms * TOLERANCE, "Wrong mean value.");
@@ -747,17 +746,18 @@ private:
   virtual void DoRun (void);
 
   /** Tolerance for testing rng values against expectation, in rms. */
-  static constexpr double TOLERANCE {5};
+  static constexpr double TOLERANCE{ 5 };
 };
 
 NormalAntitheticTestCase::NormalAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Normal Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Normal Random Variable Stream Generator")
+{
+}
 
 double
 NormalAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, -4, 4);
 
   std::vector<double> expected (N_BINS);
@@ -807,7 +807,7 @@ NormalAntitheticTestCase::DoRun (void)
   // The expected value for the mean of the values returned by a
   // normally distributed random variable is equal to mean.
   double expectedMean = mean;
-  double expectedRms  = mean / std::sqrt (variance * N_MEASUREMENTS);
+  double expectedRms = mean / std::sqrt (variance * N_MEASUREMENTS);
 
   // Test that values have approximately the right mean value.
   NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedRms * TOLERANCE, "Wrong mean value.");
@@ -831,17 +831,18 @@ private:
   virtual void DoRun (void);
 
   /** Tolerance for testing rng values against expectation, in rms. */
-  static constexpr double TOLERANCE {5};
+  static constexpr double TOLERANCE{ 5 };
 };
 
 ExponentialTestCase::ExponentialTestCase ()
-  : TestCaseBase ("Exponential Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Exponential Random Variable Stream Generator")
+{
+}
 
 double
 ExponentialTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 0, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -884,7 +885,7 @@ ExponentialTestCase::DoRun (void)
   // Calculate the mean of these values.
   double valueMean = Average (x);
   double expectedMean = mean;
-  double expectedRms  = std::sqrt (mean / N_MEASUREMENTS);
+  double expectedRms = std::sqrt (mean / N_MEASUREMENTS);
 
   // Test that values have approximately the right mean value.
   NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedRms * TOLERANCE, "Wrong mean value.");
@@ -908,17 +909,18 @@ private:
   virtual void DoRun (void);
 
   /** Tolerance for testing rng values against expectation, in rms. */
-  static constexpr double TOLERANCE {5};
+  static constexpr double TOLERANCE{ 5 };
 };
 
 ExponentialAntitheticTestCase::ExponentialAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Exponential Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Exponential Random Variable Stream Generator")
+{
+}
 
 double
 ExponentialAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 0, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -964,7 +966,7 @@ ExponentialAntitheticTestCase::DoRun (void)
   // Calculate the mean of these values.
   double valueMean = Average (x);
   double expectedMean = mean;
-  double expectedRms  = std::sqrt (mean / N_MEASUREMENTS);
+  double expectedRms = std::sqrt (mean / N_MEASUREMENTS);
 
   // Test that values have approximately the right mean value.
   NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedRms * TOLERANCE, "Wrong mean value.");
@@ -991,17 +993,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 ParetoTestCase::ParetoTestCase ()
-  : TestCaseBase ("Pareto Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Pareto Random Variable Stream Generator")
+{
+}
 
 double
 ParetoTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 1, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1011,7 +1014,8 @@ ParetoTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 
   for (std::size_t i = 0; i < N_BINS; ++i)
     {
-      expected[i] = gsl_cdf_pareto_P (range[i + 1], shape, scale) - gsl_cdf_pareto_P (range[i], shape, scale);
+      expected[i] = gsl_cdf_pareto_P (range[i + 1], shape, scale)
+                    - gsl_cdf_pareto_P (range[i], shape, scale);
       expected[i] *= N_MEASUREMENTS;
     }
 
@@ -1055,7 +1059,8 @@ ParetoTestCase::DoRun (void)
   double expectedMean = (shape * scale) / (shape - 1.0);
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1079,17 +1084,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 ParetoAntitheticTestCase::ParetoAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Pareto Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Pareto Random Variable Stream Generator")
+{
+}
 
 double
 ParetoAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 1, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1099,7 +1105,8 @@ ParetoAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 
   for (std::size_t i = 0; i < N_BINS; ++i)
     {
-      expected[i] = gsl_cdf_pareto_P (range[i + 1], shape, scale) - gsl_cdf_pareto_P (range[i], shape, scale);
+      expected[i] = gsl_cdf_pareto_P (range[i + 1], shape, scale)
+                    - gsl_cdf_pareto_P (range[i], shape, scale);
       expected[i] *= N_MEASUREMENTS;
     }
 
@@ -1147,7 +1154,8 @@ ParetoAntitheticTestCase::DoRun (void)
   double expectedMean = (shape * scale) / (shape - 1.0);
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1171,17 +1179,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 WeibullTestCase::WeibullTestCase ()
-  : TestCaseBase ("Weibull Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Weibull Random Variable Stream Generator")
+{
+}
 
 double
 WeibullTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 1, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1252,7 +1261,8 @@ WeibullTestCase::DoRun (void)
   double expectedMean = scale;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1276,17 +1286,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 WeibullAntitheticTestCase::WeibullAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Weibull Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Weibull Random Variable Stream Generator")
+{
+}
 
 double
 WeibullAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 1, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1359,7 +1370,8 @@ WeibullAntitheticTestCase::DoRun (void)
   double expectedMean = scale;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1383,17 +1395,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {3e-2};
+  static constexpr double TOLERANCE{ 3e-2 };
 };
 
 LogNormalTestCase::LogNormalTestCase ()
-  : TestCaseBase ("Log-Normal Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Log-Normal Random Variable Stream Generator")
+{
+}
 
 double
 LogNormalTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 0, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1406,7 +1419,8 @@ LogNormalTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 
   for (std::size_t i = 0; i < N_BINS; ++i)
     {
-      expected[i] = gsl_cdf_lognormal_P (range[i + 1], mu, sigma) - gsl_cdf_lognormal_P (range[i], mu, sigma);
+      expected[i] = gsl_cdf_lognormal_P (range[i + 1], mu, sigma)
+                    - gsl_cdf_lognormal_P (range[i], mu, sigma);
       expected[i] *= N_MEASUREMENTS;
     }
 
@@ -1456,7 +1470,8 @@ LogNormalTestCase::DoRun (void)
    * implementation or that the mean of this distribution is more
    * sensitive to its parameters than the others are.
    */
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1480,17 +1495,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {3e-2};
+  static constexpr double TOLERANCE{ 3e-2 };
 };
 
 LogNormalAntitheticTestCase::LogNormalAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Log-Normal Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Log-Normal Random Variable Stream Generator")
+{
+}
 
 double
 LogNormalAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 0, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1503,7 +1519,8 @@ LogNormalAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) cons
 
   for (std::size_t i = 0; i < N_BINS; ++i)
     {
-      expected[i] = gsl_cdf_lognormal_P (range[i + 1], mu, sigma) - gsl_cdf_lognormal_P (range[i], mu, sigma);
+      expected[i] = gsl_cdf_lognormal_P (range[i + 1], mu, sigma)
+                    - gsl_cdf_lognormal_P (range[i], mu, sigma);
       expected[i] *= N_MEASUREMENTS;
     }
 
@@ -1555,7 +1572,8 @@ LogNormalAntitheticTestCase::DoRun (void)
    * implementation or that the mean of this distribution is more
    * sensitive to its parameters than the others are.
    */
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1579,17 +1597,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 GammaTestCase::GammaTestCase ()
-  : TestCaseBase ("Gamma Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Gamma Random Variable Stream Generator")
+{
+}
 
 double
 GammaTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 0, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1602,7 +1621,8 @@ GammaTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 
   for (std::size_t i = 0; i < N_BINS; ++i)
     {
-      expected[i] = gsl_cdf_gamma_P (range[i + 1], alpha, beta) - gsl_cdf_gamma_P (range[i], alpha, beta);
+      expected[i]
+          = gsl_cdf_gamma_P (range[i + 1], alpha, beta) - gsl_cdf_gamma_P (range[i], alpha, beta);
       expected[i] *= N_MEASUREMENTS;
     }
 
@@ -1642,7 +1662,8 @@ GammaTestCase::DoRun (void)
   double expectedMean = alpha * beta;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1666,17 +1687,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 GammaAntitheticTestCase::GammaAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Gamma Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Gamma Random Variable Stream Generator")
+{
+}
 
 double
 GammaAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 0, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1689,7 +1711,8 @@ GammaAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 
   for (std::size_t i = 0; i < N_BINS; ++i)
     {
-      expected[i] = gsl_cdf_gamma_P (range[i + 1], alpha, beta) - gsl_cdf_gamma_P (range[i], alpha, beta);
+      expected[i]
+          = gsl_cdf_gamma_P (range[i + 1], alpha, beta) - gsl_cdf_gamma_P (range[i], alpha, beta);
       expected[i] *= N_MEASUREMENTS;
     }
 
@@ -1733,7 +1756,8 @@ GammaAntitheticTestCase::DoRun (void)
   double expectedMean = alpha * beta;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1757,17 +1781,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 ErlangTestCase::ErlangTestCase ()
-  : TestCaseBase ("Erlang Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Erlang Random Variable Stream Generator")
+{
+}
 
 double
 ErlangTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 0, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1783,7 +1808,8 @@ ErlangTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
   // function can be used here.
   for (std::size_t i = 0; i < N_BINS; ++i)
     {
-      expected[i] = gsl_cdf_gamma_P (range[i + 1], k, lambda) - gsl_cdf_gamma_P (range[i], k, lambda);
+      expected[i]
+          = gsl_cdf_gamma_P (range[i + 1], k, lambda) - gsl_cdf_gamma_P (range[i], k, lambda);
       expected[i] *= N_MEASUREMENTS;
     }
 
@@ -1823,7 +1849,8 @@ ErlangTestCase::DoRun (void)
   double expectedMean = k * lambda;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1847,17 +1874,18 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 ErlangAntitheticTestCase::ErlangAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Erlang Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Erlang Random Variable Stream Generator")
+{
+}
 
 double
 ErlangAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   auto range = UniformHistogramBins (h, 0, 10, false);
 
   std::vector<double> expected (N_BINS);
@@ -1873,7 +1901,8 @@ ErlangAntitheticTestCase::ChiSquaredTest (Ptr<RandomVariableStream> rng) const
   // function can be used here.
   for (std::size_t i = 0; i < N_BINS; ++i)
     {
-      expected[i] = gsl_cdf_gamma_P (range[i + 1], k, lambda) - gsl_cdf_gamma_P (range[i], k, lambda);
+      expected[i]
+          = gsl_cdf_gamma_P (range[i + 1], k, lambda) - gsl_cdf_gamma_P (range[i], k, lambda);
       expected[i] *= N_MEASUREMENTS;
     }
 
@@ -1917,7 +1946,8 @@ ErlangAntitheticTestCase::DoRun (void)
   double expectedMean = k * lambda;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -1938,12 +1968,13 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 ZipfTestCase::ZipfTestCase ()
-  : TestCaseBase ("Zipf Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Zipf Random Variable Stream Generator")
+{
+}
 
 void
 ZipfTestCase::DoRun (void)
@@ -1993,7 +2024,8 @@ ZipfTestCase::DoRun (void)
   double expectedMean = 1.0;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -2014,12 +2046,13 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 ZipfAntitheticTestCase::ZipfAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Zipf Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Zipf Random Variable Stream Generator")
+{
+}
 
 void
 ZipfAntitheticTestCase::DoRun (void)
@@ -2072,7 +2105,8 @@ ZipfAntitheticTestCase::DoRun (void)
   double expectedMean = 1.0;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -2093,12 +2127,13 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 ZetaTestCase::ZetaTestCase ()
-  : TestCaseBase ("Zeta Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Zeta Random Variable Stream Generator")
+{
+}
 
 void
 ZetaTestCase::DoRun (void)
@@ -2127,12 +2162,12 @@ ZetaTestCase::DoRun (void)
   // There are no simple analytic forms for the Riemann zeta function,
   // which is why the gsl library is used in this test to calculate
   // the known mean of the values.
-  double expectedMean =
-    gsl_sf_zeta_int (static_cast<int> (alpha - 1)) /
-    gsl_sf_zeta_int (static_cast<int> (alpha)       );
+  double expectedMean
+      = gsl_sf_zeta_int (static_cast<int> (alpha - 1)) / gsl_sf_zeta_int (static_cast<int> (alpha));
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -2153,12 +2188,13 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 ZetaAntitheticTestCase::ZetaAntitheticTestCase ()
-  : TestCaseBase ("Antithetic Zeta Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Antithetic Zeta Random Variable Stream Generator")
+{
+}
 
 void
 ZetaAntitheticTestCase::DoRun (void)
@@ -2190,12 +2226,12 @@ ZetaAntitheticTestCase::DoRun (void)
   // There are no simple analytic forms for the Riemann zeta function,
   // which is why the gsl library is used in this test to calculate
   // the known mean of the values.
-  double expectedMean =
-    gsl_sf_zeta_int (static_cast<int> (alpha) - 1) /
-    gsl_sf_zeta_int (static_cast<int> (alpha)       );
+  double expectedMean
+      = gsl_sf_zeta_int (static_cast<int> (alpha) - 1) / gsl_sf_zeta_int (static_cast<int> (alpha));
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -2213,12 +2249,13 @@ private:
   virtual void DoRun (void);
 
   /** Tolerance for testing rng values against expectation. */
-  static constexpr double TOLERANCE {1e-8};
+  static constexpr double TOLERANCE{ 1e-8 };
 };
 
 DeterministicTestCase::DeterministicTestCase ()
-  : TestCaseBase ("Deterministic Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Deterministic Random Variable Stream Generator")
+{
+}
 
 void
 DeterministicTestCase::DoRun (void)
@@ -2232,7 +2269,7 @@ DeterministicTestCase::DoRun (void)
   //
   //    4, 4, 7, 7, 10, 10 .
   //
-  double array1 [] = { 4, 4, 7, 7, 10, 10};
+  double array1[] = { 4, 4, 7, 7, 10, 10 };
   std::size_t count1 = 6;
   s->SetValueArray (array1, count1);
 
@@ -2256,7 +2293,7 @@ DeterministicTestCase::DoRun (void)
   //
   //    1000, 2000, 7, 7 .
   //
-  double array2 [] = { 1000, 2000, 3000, 4000};
+  double array2[] = { 1000, 2000, 3000, 4000 };
   std::size_t count2 = 4;
   s->SetValueArray (array2, count2);
 
@@ -2290,12 +2327,13 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 EmpiricalTestCase::EmpiricalTestCase ()
-  : TestCaseBase ("Empirical Random Variable Stream Generator")
-{}
+    : TestCaseBase ("Empirical Random Variable Stream Generator")
+{
+}
 
 void
 EmpiricalTestCase::DoRun (void)
@@ -2306,16 +2344,16 @@ EmpiricalTestCase::DoRun (void)
   // Create the RNG with a uniform distribution between 0 and 10.
   Ptr<EmpiricalRandomVariable> x = CreateObject<EmpiricalRandomVariable> ();
   x->SetInterpolate (false);
-  x->CDF ( 0.0,  0.0);
-  x->CDF ( 5.0,  0.25);
-  x->CDF (10.0,  1.0);
+  x->CDF (0.0, 0.0);
+  x->CDF (5.0, 0.25);
+  x->CDF (10.0, 1.0);
 
   // Check that only the correct values are returned
   for (uint32_t i = 0; i < N_MEASUREMENTS; ++i)
     {
       double value = x->GetValue ();
-      NS_TEST_EXPECT_MSG_EQ ( (value == 5) || (value == 10), true,
-                              "Incorrect value returned, expected only 5 or 10.");
+      NS_TEST_EXPECT_MSG_EQ ((value == 5) || (value == 10), true,
+                             "Incorrect value returned, expected only 5 or 10.");
     }
 
   // Calculate the mean of the sampled values.
@@ -2332,8 +2370,8 @@ EmpiricalTestCase::DoRun (void)
   //
   // Test that values have approximately the right mean value.
   double expectedMean = 8.75;
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
-
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 
   // Calculate the mean of the interpolated values.
   x->SetInterpolate (true);
@@ -2354,14 +2392,15 @@ EmpiricalTestCase::DoRun (void)
   expectedMean = 6.25;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 
   // Bug 2082: Create the RNG with a uniform distribution between -1 and 1.
   Ptr<EmpiricalRandomVariable> y = CreateObject<EmpiricalRandomVariable> ();
   y->SetInterpolate (false);
-  y->CDF (-1.0,  0.0);
-  y->CDF (0.0,  0.5);
-  y->CDF (1.0,  1.0);
+  y->CDF (-1.0, 0.0);
+  y->CDF (0.0, 0.5);
+  y->CDF (1.0, 1.0);
   NS_TEST_ASSERT_MSG_LT (y->GetValue (), 2, "Empirical variable with negative domain");
 }
 
@@ -2383,12 +2422,13 @@ private:
    * Tolerance for testing rng values against expectation,
    * as a fraction of mean value.
    */
-  static constexpr double TOLERANCE {1e-2};
+  static constexpr double TOLERANCE{ 1e-2 };
 };
 
 EmpiricalAntitheticTestCase::EmpiricalAntitheticTestCase ()
-  : TestCaseBase ("EmpiricalAntithetic Random Variable Stream Generator")
-{}
+    : TestCaseBase ("EmpiricalAntithetic Random Variable Stream Generator")
+{
+}
 
 void
 EmpiricalAntitheticTestCase::DoRun (void)
@@ -2399,9 +2439,9 @@ EmpiricalAntitheticTestCase::DoRun (void)
   // Create the RNG with a uniform distribution between 0 and 10.
   Ptr<EmpiricalRandomVariable> x = CreateObject<EmpiricalRandomVariable> ();
   x->SetInterpolate (false);
-  x->CDF ( 0.0,  0.0);
-  x->CDF ( 5.0,  0.25);
-  x->CDF (10.0,  1.0);
+  x->CDF (0.0, 0.0);
+  x->CDF (5.0, 0.25);
+  x->CDF (10.0, 1.0);
 
   // Make this generate antithetic values.
   x->SetAttribute ("Antithetic", BooleanValue (true));
@@ -2410,8 +2450,8 @@ EmpiricalAntitheticTestCase::DoRun (void)
   for (uint32_t i = 0; i < N_MEASUREMENTS; ++i)
     {
       double value = x->GetValue ();
-      NS_TEST_EXPECT_MSG_EQ ( (value == 5) || (value == 10), true,
-                              "Incorrect value returned, expected only 5 or 10.");
+      NS_TEST_EXPECT_MSG_EQ ((value == 5) || (value == 10), true,
+                             "Incorrect value returned, expected only 5 or 10.");
     }
 
   // Calculate the mean of these values.
@@ -2419,7 +2459,8 @@ EmpiricalAntitheticTestCase::DoRun (void)
   // Expected
   //    E[value] = 5 * 25%  + 10 * 75%  = 8.75
   double expectedMean = 8.75;
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 
   // Check interpolated sampling
   x->SetInterpolate (true);
@@ -2433,7 +2474,8 @@ EmpiricalAntitheticTestCase::DoRun (void)
   expectedMean = 6.25;
 
   // Test that values have approximately the right mean value.
-  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE, "Wrong mean value.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (valueMean, expectedMean, expectedMean * TOLERANCE,
+                             "Wrong mean value.");
 }
 
 /**
@@ -2452,8 +2494,9 @@ private:
 };
 
 NormalCachingTestCase::NormalCachingTestCase ()
-  : TestCaseBase ("NormalRandomVariable caching of parameters")
-{}
+    : TestCaseBase ("NormalRandomVariable caching of parameters")
+{
+}
 
 void
 NormalCachingTestCase::DoRun (void)
@@ -2462,8 +2505,8 @@ NormalCachingTestCase::DoRun (void)
   SetTestSuiteSeed ();
 
   Ptr<NormalRandomVariable> n = CreateObject<NormalRandomVariable> ();
-  double v1 = n->GetValue (-10, 1, 10);  // Mean -10, variance 1, bounded to [-20,0]
-  double v2 = n->GetValue (10, 1, 10);   // Mean 10, variance 1, bounded to [0,20]
+  double v1 = n->GetValue (-10, 1, 10); // Mean -10, variance 1, bounded to [-20,0]
+  double v2 = n->GetValue (10, 1, 10); // Mean 10, variance 1, bounded to [0,20]
 
   NS_TEST_ASSERT_MSG_LT (v1, 0, "Incorrect value returned, expected < 0");
   NS_TEST_ASSERT_MSG_GT (v2, 0, "Incorrect value returned, expected > 0");
@@ -2482,7 +2525,7 @@ public:
 };
 
 RandomVariableSuite::RandomVariableSuite ()
-  : TestSuite ("random-variable-stream-generators", UNIT)
+    : TestSuite ("random-variable-stream-generators", UNIT)
 {
   AddTestCase (new UniformTestCase);
   AddTestCase (new UniformAntitheticTestCase);
@@ -2523,11 +2566,10 @@ RandomVariableSuite::RandomVariableSuite ()
   AddTestCase (new NormalCachingTestCase);
 }
 
-static RandomVariableSuite randomVariableSuite;  //!< Static variable for test initialization
+static RandomVariableSuite randomVariableSuite; //!< Static variable for test initialization
 
-}  // namespace RandomVariable
+} // namespace RandomVariable
 
-}  // namespace test
+} // namespace test
 
-}  // namespace ns3
-
+} // namespace ns3

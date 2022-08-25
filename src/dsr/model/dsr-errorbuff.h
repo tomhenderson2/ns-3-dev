@@ -32,12 +32,15 @@
 #ifndef DSR_ERRORBUFF_H
 #define DSR_ERRORBUFF_H
 
-#include <vector>
 #include "ns3/ipv4-routing-protocol.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
-namespace dsr {
+#include <vector>
+
+namespace ns3
+{
+namespace dsr
+{
 /**
  * \ingroup dsr
  * \brief DSR Error Buffer Entry
@@ -55,14 +58,15 @@ public:
    * \param exp expiration time
    * \param p protocol number
    */
-  DsrErrorBuffEntry (Ptr<const Packet> pa = 0, Ipv4Address d = Ipv4Address (), Ipv4Address s = Ipv4Address (),
-                     Ipv4Address n = Ipv4Address (), Time exp = Simulator::Now (), uint8_t p = 0)
-    : m_packet (pa),
-      m_dst (d),
-      m_source (s),
-      m_nextHop (n),
-      m_expire (exp + Simulator::Now ()),
-      m_protocol (p)
+  DsrErrorBuffEntry (Ptr<const Packet> pa = 0, Ipv4Address d = Ipv4Address (),
+                     Ipv4Address s = Ipv4Address (), Ipv4Address n = Ipv4Address (),
+                     Time exp = Simulator::Now (), uint8_t p = 0)
+      : m_packet (pa)
+      , m_dst (d)
+      , m_source (s)
+      , m_nextHop (n)
+      , m_expire (exp + Simulator::Now ())
+      , m_protocol (p)
   {
   }
   /**
@@ -70,9 +74,11 @@ public:
    * \param o another DsrErrorBuffEntry
    * \return true if equal
    */
-  bool operator== (DsrErrorBuffEntry const & o) const
+  bool
+  operator== (DsrErrorBuffEntry const& o) const
   {
-    return ((m_packet == o.m_packet) && (m_source == o.m_source) && (m_nextHop == o.m_nextHop) && (m_dst == o.m_dst) && (m_expire == o.m_expire));
+    return ((m_packet == o.m_packet) && (m_source == o.m_source) && (m_nextHop == o.m_nextHop)
+            && (m_dst == o.m_dst) && (m_expire == o.m_expire));
   }
 
   // Fields
@@ -80,7 +86,8 @@ public:
    * Get packet from entry
    * \returns the packet
    */
-  Ptr<const Packet> GetPacket () const
+  Ptr<const Packet>
+  GetPacket () const
   {
     return m_packet;
   }
@@ -88,7 +95,8 @@ public:
    * Set packet for entry
    * \param p the packet
    */
-  void SetPacket (Ptr<const Packet> p)
+  void
+  SetPacket (Ptr<const Packet> p)
   {
     m_packet = p;
   }
@@ -96,7 +104,8 @@ public:
    * Get destination address
    * \returns the destination IPv4 address
    */
-  Ipv4Address GetDestination () const
+  Ipv4Address
+  GetDestination () const
   {
     return m_dst;
   }
@@ -104,7 +113,8 @@ public:
    * Set destination address
    * \param d the destination IPv4 address
    */
-  void SetDestination (Ipv4Address d)
+  void
+  SetDestination (Ipv4Address d)
   {
     m_dst = d;
   }
@@ -112,7 +122,8 @@ public:
    * Get source address
    * \returns the source IPv4 address
    */
-  Ipv4Address GetSource () const
+  Ipv4Address
+  GetSource () const
   {
     return m_source;
   }
@@ -120,7 +131,8 @@ public:
    * Set source address
    * \param s the source IPv4 address
    */
-  void SetSource (Ipv4Address s)
+  void
+  SetSource (Ipv4Address s)
   {
     m_source = s;
   }
@@ -128,7 +140,8 @@ public:
    * Get next hop
    * \returns the next hop address
    */
-  Ipv4Address GetNextHop () const
+  Ipv4Address
+  GetNextHop () const
   {
     return m_nextHop;
   }
@@ -136,7 +149,8 @@ public:
    * Set next hop
    * \param n the next hop IPv4 address
    */
-  void SetNextHop (Ipv4Address n)
+  void
+  SetNextHop (Ipv4Address n)
   {
     m_nextHop = n;
   }
@@ -144,7 +158,8 @@ public:
    * Set expire time
    * \param exp the expire time
    */
-  void SetExpireTime (Time exp)
+  void
+  SetExpireTime (Time exp)
   {
     m_expire = exp + Simulator::Now ();
   }
@@ -152,7 +167,8 @@ public:
    * Get expire time
    * \returns the expire time
    */
-  Time GetExpireTime () const
+  Time
+  GetExpireTime () const
   {
     return m_expire - Simulator::Now ();
   }
@@ -160,7 +176,8 @@ public:
    * Set protocol number
    * \param p the protocol number
    */
-  void SetProtocol (uint8_t p)
+  void
+  SetProtocol (uint8_t p)
   {
     m_protocol = p;
   }
@@ -168,7 +185,8 @@ public:
    * Get protocol number
    * \returns the protocol number
    */
-  uint8_t GetProtocol () const
+  uint8_t
+  GetProtocol () const
   {
     return m_protocol;
   }
@@ -203,19 +221,20 @@ public:
   {
   }
   /**
-   * Push entry in queue, if there is no entry with the same packet and destination address in queue.
+   * Push entry in queue, if there is no entry with the same packet and destination address in
+   * queue.
    *
    * \param entry error buffer entry
    * \return true if entry added
    */
-  bool Enqueue (DsrErrorBuffEntry & entry);
+  bool Enqueue (DsrErrorBuffEntry& entry);
   /**
    * Return first found (the earliest) entry for given destination
    * \param [in] dst The destination to look for
    * \param [out] entry The entry
    * \return true if an entry is found
    */
-  bool Dequeue (Ipv4Address dst, DsrErrorBuffEntry & entry);
+  bool Dequeue (Ipv4Address dst, DsrErrorBuffEntry& entry);
   /**
    * Remove all packets with the error link
    * \param source The source
@@ -239,7 +258,8 @@ public:
    * Get maximum queue length
    * \returns the maximum queue length
    */
-  uint32_t GetMaxQueueLen () const
+  uint32_t
+  GetMaxQueueLen () const
   {
     return m_maxLen;
   }
@@ -247,7 +267,8 @@ public:
    * Set maximum queue length
    * \param len the maximum queue length
    */
-  void SetMaxQueueLen (uint32_t len)
+  void
+  SetMaxQueueLen (uint32_t len)
   {
     m_maxLen = len;
   }
@@ -255,7 +276,8 @@ public:
    * Get error buffer timeout
    * \returns the error buffer timeout
    */
-  Time GetErrorBufferTimeout () const
+  Time
+  GetErrorBufferTimeout () const
   {
     return m_errorBufferTimeout;
   }
@@ -263,7 +285,8 @@ public:
    * Set error buffer timeout
    * \param t the error buffer timeout
    */
-  void SetErrorBufferTimeout (Time t)
+  void
+  SetErrorBufferTimeout (Time t)
   {
     m_errorBufferTimeout = t;
   }
@@ -271,7 +294,8 @@ public:
    * Get error buffer entry
    * \returns the DSR error buffer
    */
-  std::vector<DsrErrorBuffEntry> & GetBuffer ()
+  std::vector<DsrErrorBuffEntry>&
+  GetBuffer ()
   {
     return m_errorBuffer;
   }

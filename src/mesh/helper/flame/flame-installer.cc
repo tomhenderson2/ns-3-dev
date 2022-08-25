@@ -19,6 +19,7 @@
  */
 
 #include "ns3/flame-installer.h"
+
 #include "ns3/flame-protocol.h"
 #include "ns3/mesh-wifi-interface-mac.h"
 
@@ -31,9 +32,9 @@ TypeId
 FlameStack::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::FlameStack")
-    .SetParent<MeshStack> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<FlameStack> ();
+                          .SetParent<MeshStack> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<FlameStack> ();
   return tid;
 }
 FlameStack::FlameStack ()

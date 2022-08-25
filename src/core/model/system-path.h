@@ -20,8 +20,8 @@
 #ifndef SYSTEM_PATH_H
 #define SYSTEM_PATH_H
 
-#include <string>
 #include <list>
+#include <string>
 
 /**
  * \file
@@ -29,8 +29,8 @@
  * ns3::SystemPath declarations.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup system
  * \defgroup systempath Host Filesystem
@@ -45,8 +45,8 @@ namespace ns3 {
  * \ingroup systempath
  * \brief Namespace for various file and directory path functions.
  */
-namespace SystemPath {
-
+namespace SystemPath
+{
 /**
  * \ingroup systempath
  * Get the file system path to the current executable.
@@ -149,8 +149,6 @@ bool Exists (const std::string path);
 
 } // namespace SystemPath
 
-
 } // namespace ns3
-
 
 #endif /* SYSTEM_PATH_H */

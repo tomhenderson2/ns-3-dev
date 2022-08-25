@@ -24,6 +24,7 @@
 #define DSSS_PHY_H
 
 #include "ns3/phy-entity.h"
+
 #include <vector>
 
 /**
@@ -32,8 +33,8 @@
  * Declaration of ns3::DsssPhy class.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief PHY entity for HR/DSSS (11b)
  * \ingroup wifi
@@ -55,12 +56,13 @@ public:
   virtual ~DsssPhy ();
 
   WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
-  const PpduFormats & GetPpduFormats (void) const override;
+  const PpduFormats& GetPpduFormats (void) const override;
   Time GetDuration (WifiPpduField field, const WifiTxVector& txVector) const override;
-  Time GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype,
-                           bool incFlag, uint32_t &totalAmpduSize, double &totalAmpduNumSymbols,
-                           uint16_t staId) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration) override;
+  Time GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band,
+                           MpduType mpdutype, bool incFlag, uint32_t& totalAmpduSize,
+                           double& totalAmpduNumSymbols, uint16_t staId) const override;
+  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector,
+                           Time ppduDuration) override;
   uint32_t GetMaxPsduSize (void) const override;
 
   /**
@@ -135,7 +137,8 @@ public:
    * for WifiMode operation.
    *
    * \param name the unique name of the DSSS or HR/DSSS mode
-   * \param modClass the modulation class, must be either WIFI_MOD_CLASS_DSSS or WIFI_MOD_CLASS_HR_DSSS
+   * \param modClass the modulation class, must be either WIFI_MOD_CLASS_DSSS or
+   * WIFI_MOD_CLASS_HR_DSSS
    *
    * \return the data bit rate of this signal in bps.
    */
@@ -151,7 +154,8 @@ public:
 
 private:
   PhyFieldRxStatus DoEndReceiveField (WifiPpduField field, Ptr<Event> event) override;
-  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW, Ptr<const WifiPpdu> ppdu) const override;
+  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW,
+                                                Ptr<const WifiPpdu> ppdu) const override;
   uint16_t GetRxChannelWidth (const WifiTxVector& txVector) const override;
   uint16_t GetMeasurementChannelWidth (const Ptr<const WifiPpdu> ppdu) const override;
 
@@ -189,16 +193,18 @@ private:
    * This method binds all the callbacks used by WifiMode.
    *
    * \param uniqueName the unique name of the WifiMode
-   * \param modClass the modulation class of the WifiMode, must be either WIFI_MOD_CLASS_DSSS or WIFI_MOD_CLASS_HR_DSSS
-   * \return the DSSS or HR/DSSS WifiMode
+   * \param modClass the modulation class of the WifiMode, must be either WIFI_MOD_CLASS_DSSS or
+   * WIFI_MOD_CLASS_HR_DSSS \return the DSSS or HR/DSSS WifiMode
    */
   static WifiMode CreateDsssMode (std::string uniqueName, WifiModulationClass modClass);
 
   static const PpduFormats m_dsssPpduFormats; //!< DSSS and HR/DSSS PPDU formats
 
-  static const ModulationLookupTable m_dsssModulationLookupTable; //!< lookup table to retrieve code rate and constellation size corresponding to a unique name of modulation
-}; //class DsssPhy
+  static const ModulationLookupTable
+      m_dsssModulationLookupTable; //!< lookup table to retrieve code rate and constellation size
+                                   //!< corresponding to a unique name of modulation
+}; // class DsssPhy
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* DSSS_PHY_H */

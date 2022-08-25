@@ -21,14 +21,15 @@
 #define ERROR_CHANNEL_H
 
 #include "ns3/channel.h"
-#include "ns3/simple-channel.h"
 #include "ns3/error-model.h"
 #include "ns3/mac48-address.h"
 #include "ns3/nstime.h"
+#include "ns3/simple-channel.h"
+
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 class SimpleNetDevice;
 class Packet;
 
@@ -81,12 +82,12 @@ public:
   void SetDuplicateMode (bool mode);
 
 private:
-  std::vector<Ptr<SimpleNetDevice> > m_devices; //!< devices connected by the channel
-  Time m_jumpingTime;       //!< Delay time in Jumping mode.
-  uint8_t m_jumpingState;   //!< Counter for even/odd packets in Jumping mode.
-  bool m_jumping;           //!< Flag for Jumping mode.
-  Time m_duplicateTime;     //!< Duplicate time in Duplicate mode.
-  bool m_duplicate;         //!< Flag for Duplicate mode.
+  std::vector<Ptr<SimpleNetDevice>> m_devices; //!< devices connected by the channel
+  Time m_jumpingTime; //!< Delay time in Jumping mode.
+  uint8_t m_jumpingState; //!< Counter for even/odd packets in Jumping mode.
+  bool m_jumping; //!< Flag for Jumping mode.
+  Time m_duplicateTime; //!< Duplicate time in Duplicate mode.
+  bool m_duplicate; //!< Flag for Duplicate mode.
   uint8_t m_duplicateState; //!< Counter for even/odd packets in Duplicate mode.
 };
 

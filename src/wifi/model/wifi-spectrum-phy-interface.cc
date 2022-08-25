@@ -18,25 +18,25 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
+#include "wifi-spectrum-phy-interface.h"
+
 #include "ns3/log.h"
-#include "ns3/spectrum-value.h"
 #include "ns3/mobility-model.h"
 #include "ns3/net-device.h"
-#include "wifi-spectrum-phy-interface.h"
+#include "ns3/spectrum-value.h"
 #include "spectrum-wifi-phy.h"
 
 NS_LOG_COMPONENT_DEFINE ("WifiSpectrumPhyInterface");
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (WifiSpectrumPhyInterface);
 
 TypeId
 WifiSpectrumPhyInterface::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiSpectrumPhyInterface")
-    .SetParent<SpectrumPhy> ()
-    .SetGroupName ("Wifi");
+  static TypeId tid
+      = TypeId ("ns3::WifiSpectrumPhyInterface").SetParent<SpectrumPhy> ().SetGroupName ("Wifi");
   return tid;
 }
 
@@ -54,7 +54,8 @@ WifiSpectrumPhyInterface::DoDispose (void)
   m_channel = 0;
 }
 
-void WifiSpectrumPhyInterface::SetSpectrumWifiPhy (const Ptr<SpectrumWifiPhy> spectrumWifiPhy)
+void
+WifiSpectrumPhyInterface::SetSpectrumWifiPhy (const Ptr<SpectrumWifiPhy> spectrumWifiPhy)
 {
   m_spectrumWifiPhy = spectrumWifiPhy;
 }
@@ -109,4 +110,4 @@ WifiSpectrumPhyInterface::StartRx (Ptr<SpectrumSignalParameters> params)
   m_spectrumWifiPhy->StartRx (params);
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -21,24 +21,25 @@
 #ifndef IPV4_L3_PROTOCOL_H
 #define IPV4_L3_PROTOCOL_H
 
-#include <list>
-#include <map>
-#include <vector>
-#include <stdint.h>
 #include "ns3/ipv4-address.h"
-#include "ns3/ptr.h"
-#include "ns3/net-device.h"
-#include "ns3/ipv4.h"
-#include "ns3/traced-callback.h"
 #include "ns3/ipv4-header.h"
 #include "ns3/ipv4-routing-protocol.h"
+#include "ns3/ipv4.h"
+#include "ns3/net-device.h"
 #include "ns3/nstime.h"
+#include "ns3/ptr.h"
 #include "ns3/simulator.h"
+#include "ns3/traced-callback.h"
+
+#include <list>
+#include <map>
+#include <stdint.h>
+#include <vector>
 
 class Ipv4L3ProtocolTestCase;
 
-namespace ns3 {
-
+namespace ns3
+{
 class Packet;
 class NetDevice;
 class Ipv4Interface;
@@ -87,12 +88,12 @@ public:
   static TypeId GetTypeId (void);
   static const uint16_t PROT_NUMBER; //!< Protocol number (0x0800)
 
-  Ipv4L3Protocol();
+  Ipv4L3Protocol ();
   virtual ~Ipv4L3Protocol ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Ipv4L3Protocol (const Ipv4L3Protocol &) = delete;
-  Ipv4L3Protocol & operator = (const Ipv4L3Protocol &) = delete;
+  Ipv4L3Protocol (const Ipv4L3Protocol&) = delete;
+  Ipv4L3Protocol& operator= (const Ipv4L3Protocol&) = delete;
 
   /**
    * \enum DropReason
@@ -100,13 +101,13 @@ public:
    */
   enum DropReason
   {
-    DROP_TTL_EXPIRED = 1,   /**< Packet TTL has expired */
-    DROP_NO_ROUTE,   /**< No route to host */
-    DROP_BAD_CHECKSUM,   /**< Bad checksum */
-    DROP_INTERFACE_DOWN,   /**< Interface is down so can not send packet */
-    DROP_ROUTE_ERROR,   /**< Route error */
+    DROP_TTL_EXPIRED = 1, /**< Packet TTL has expired */
+    DROP_NO_ROUTE, /**< No route to host */
+    DROP_BAD_CHECKSUM, /**< Bad checksum */
+    DROP_INTERFACE_DOWN, /**< Interface is down so can not send packet */
+    DROP_ROUTE_ERROR, /**< Route error */
     DROP_FRAGMENT_TIMEOUT, /**< Fragment timeout exceeded */
-    DROP_DUPLICATE  /**< Duplicate packet received */
+    DROP_DUPLICATE /**< Duplicate packet received */
   };
 
   /**
@@ -155,8 +156,8 @@ public:
    * \param to address of the destination
    * \param packetType type of the packet
    */
-  void Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address &from,
-                 const Address &to, NetDevice::PacketType packetType);
+  void Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address& from,
+                const Address& to, NetDevice::PacketType packetType);
 
   /**
    * \param packet packet to send
@@ -168,8 +169,8 @@ public:
    * Higher-level layers call this method to send a packet
    * down the stack to the MAC and PHY layers.
    */
-  void Send (Ptr<Packet> packet, Ipv4Address source,
-             Ipv4Address destination, uint8_t protocol, Ptr<Ipv4Route> route);
+  void Send (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination, uint8_t protocol,
+             Ptr<Ipv4Route> route);
   /**
    * \param packet packet to send
    * \param ipHeader IP Header
@@ -199,9 +200,8 @@ public:
   uint32_t GetNAddresses (uint32_t interface) const;
   bool RemoveAddress (uint32_t interfaceIndex, uint32_t addressIndex);
   bool RemoveAddress (uint32_t interface, Ipv4Address address);
-  Ipv4Address SelectSourceAddress (Ptr<const NetDevice> device,
-                                   Ipv4Address dst, Ipv4InterfaceAddress::InterfaceAddressScope_e scope);
-
+  Ipv4Address SelectSourceAddress (Ptr<const NetDevice> device, Ipv4Address dst,
+                                   Ipv4InterfaceAddress::InterfaceAddressScope_e scope);
 
   void SetMetric (uint32_t i, uint16_t metric);
   uint16_t GetMetric (uint32_t i) const;
@@ -233,8 +233,8 @@ public:
    * \param [in] packet the packet
    * \param [in] interface IP-level interface number
    */
-  typedef void (* SentTracedCallback)
-      (const Ipv4Header & header, Ptr<const Packet> packet, uint32_t interface);
+  typedef void (*SentTracedCallback) (const Ipv4Header& header, Ptr<const Packet> packet,
+                                      uint32_t interface);
 
   /**
    * TracedCallback signature for packet transmission or reception events.
@@ -245,8 +245,7 @@ public:
    * \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
    * and will be changed to \c Ptr<const Ipv4> in a future release.
    */
-  typedef void (* TxRxTracedCallback)
-      (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
+  typedef void (*TxRxTracedCallback) (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
 
   /**
    * TracedCallback signature for packet drop events.
@@ -259,19 +258,18 @@ public:
    * \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
    * and will be changed to \c Ptr<const Ipv4> in a future release.
    */
-  typedef void (* DropTracedCallback)
-      (const Ipv4Header & header, Ptr<const Packet> packet,
-          DropReason reason, Ptr<Ipv4> ipv4,
-          uint32_t interface);
+  typedef void (*DropTracedCallback) (const Ipv4Header& header, Ptr<const Packet> packet,
+                                      DropReason reason, Ptr<Ipv4> ipv4, uint32_t interface);
 
 protected:
-
   virtual void DoDispose (void);
   /**
-   * This function will notify other components connected to the node that a new stack member is now connected
-   * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
+   * This function will notify other components connected to the node that a new stack member is now
+   * connected This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect
+   * them together.
    */
   virtual void NotifyNewAggregate ();
+
 private:
   /**
    * \brief Ipv4L3ProtocolTestCase test case.
@@ -291,9 +289,7 @@ private:
    * \param destination destination IPv4 address
    * \param protocol L4 protocol
    */
-  void DecreaseIdentification (Ipv4Address source,
-                               Ipv4Address destination,
-                               uint8_t protocol);
+  void DecreaseIdentification (Ipv4Address source, Ipv4Address destination, uint8_t protocol);
 
   /**
    * \brief Construct an IPv4 header.
@@ -306,14 +302,8 @@ private:
    * \param mayFragment true if the packet can be fragmented
    * \return newly created IPv4 header
    */
-  Ipv4Header BuildHeader (
-      Ipv4Address source,
-      Ipv4Address destination,
-      uint8_t protocol,
-      uint16_t payloadSize,
-      uint8_t ttl,
-      uint8_t tos,
-      bool mayFragment);
+  Ipv4Header BuildHeader (Ipv4Address source, Ipv4Address destination, uint8_t protocol,
+                          uint16_t payloadSize, uint8_t ttl, uint8_t tos, bool mayFragment);
 
   /**
    * \brief Send packet with route.
@@ -321,10 +311,7 @@ private:
    * \param packet packet to send
    * \param ipHeader IPv4 header to add to the packet
    */
-  void
-  SendRealOut (Ptr<Ipv4Route> route,
-               Ptr<Packet> packet,
-               Ipv4Header const &ipHeader);
+  void SendRealOut (Ptr<Ipv4Route> route, Ptr<Packet> packet, Ipv4Header const& ipHeader);
 
   /**
    * \brief Forward a packet.
@@ -332,10 +319,7 @@ private:
    * \param p packet to forward
    * \param header IPv4 header to add to the packet
    */
-  void
-  IpForward (Ptr<Ipv4Route> rtentry,
-             Ptr<const Packet> p,
-             const Ipv4Header &header);
+  void IpForward (Ptr<Ipv4Route> rtentry, Ptr<const Packet> p, const Ipv4Header& header);
 
   /**
    * \brief Forward a multicast packet.
@@ -343,10 +327,8 @@ private:
    * \param p packet to forward
    * \param header IPv4 header to add to the packet
    */
-  void
-  IpMulticastForward (Ptr<Ipv4MulticastRoute> mrtentry,
-                      Ptr<const Packet> p,
-                      const Ipv4Header &header);
+  void IpMulticastForward (Ptr<Ipv4MulticastRoute> mrtentry, Ptr<const Packet> p,
+                           const Ipv4Header& header);
 
   /**
    * \brief Deliver a packet.
@@ -354,7 +336,7 @@ private:
    * \param ip IPv4 header
    * \param iif input interface packet was received
    */
-  void LocalDeliver (Ptr<const Packet> p, Ipv4Header const&ip, uint32_t iif);
+  void LocalDeliver (Ptr<const Packet> p, Ipv4Header const& ip, uint32_t iif);
 
   /**
    * \brief Fallback when no route is found.
@@ -362,7 +344,8 @@ private:
    * \param ipHeader IPv4 header
    * \param sockErrno error number
    */
-  void RouteInputError (Ptr<const Packet> p, const Ipv4Header & ipHeader, Socket::SocketErrno sockErrno);
+  void RouteInputError (Ptr<const Packet> p, const Ipv4Header& ipHeader,
+                        Socket::SocketErrno sockErrno);
 
   /**
    * \brief Add an IPv4 interface to the stack.
@@ -402,7 +385,8 @@ private:
    * \param outIfaceMtu the MTU of the interface
    * \param listFragments the list of fragments
    */
-  void DoFragmentation (Ptr<Packet> packet, const Ipv4Header& ipv4Header, uint32_t outIfaceMtu, std::list<Ipv4PayloadHeaderPair>& listFragments);
+  void DoFragmentation (Ptr<Packet> packet, const Ipv4Header& ipv4Header, uint32_t outIfaceMtu,
+                        std::list<Ipv4PayloadHeaderPair>& listFragments);
 
   /**
    * \brief Process a packet fragment
@@ -411,7 +395,7 @@ private:
    * \param iif Input Interface
    * \return true is the fragment completed the packet
    */
-  bool ProcessFragment (Ptr<Packet>& packet, Ipv4Header & ipHeader, uint32_t iif);
+  bool ProcessFragment (Ptr<Packet>& packet, Ipv4Header& ipHeader, uint32_t iif);
 
   /**
    * \brief Make a copy of the packet, add the header and invoke the TX trace callback
@@ -423,20 +407,21 @@ private:
    * Note: If the TracedCallback API ever is extended, we could consider
    * to check for connected functions before adding the header
    */
-  void CallTxTrace (const Ipv4Header & ipHeader, Ptr<Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
+  void CallTxTrace (const Ipv4Header& ipHeader, Ptr<Packet> packet, Ptr<Ipv4> ipv4,
+                    uint32_t interface);
 
   /**
    * \brief Container of the IPv4 Interfaces.
    */
-  typedef std::vector<Ptr<Ipv4Interface> > Ipv4InterfaceList;
+  typedef std::vector<Ptr<Ipv4Interface>> Ipv4InterfaceList;
   /**
    * \brief Container of NetDevices registered to IPv4 and their interface indexes.
    */
-  typedef std::map<Ptr<const NetDevice>, uint32_t > Ipv4InterfaceReverseContainer;
+  typedef std::map<Ptr<const NetDevice>, uint32_t> Ipv4InterfaceReverseContainer;
   /**
    * \brief Container of the IPv4 Raw Sockets.
    */
-  typedef std::list<Ptr<Ipv4RawSocketImpl> > SocketList;
+  typedef std::list<Ptr<Ipv4RawSocketImpl>> SocketList;
 
   /**
    * \brief Container of the IPv4 L4 keys: protocol number, interface index
@@ -446,31 +431,33 @@ private:
   /**
    * \brief Container of the IPv4 L4 instances.
    */
-  typedef std::map<L4ListKey_t, Ptr<IpL4Protocol> > L4List_t;
+  typedef std::map<L4ListKey_t, Ptr<IpL4Protocol>> L4List_t;
 
-  bool m_ipForward;      //!< Forwarding packets (i.e. router mode) state.
-  bool m_weakEsModel;    //!< Weak ES model state
-  L4List_t m_protocols;  //!< List of transport protocol.
+  bool m_ipForward; //!< Forwarding packets (i.e. router mode) state.
+  bool m_weakEsModel; //!< Weak ES model state
+  L4List_t m_protocols; //!< List of transport protocol.
   Ipv4InterfaceList m_interfaces; //!< List of IPv4 interfaces.
-  Ipv4InterfaceReverseContainer m_reverseInterfacesContainer; //!< Container of NetDevice / Interface index associations.
-  uint8_t m_defaultTtl;  //!< Default TTL
-  std::map<std::pair<uint64_t, uint8_t>, uint16_t> m_identification; //!< Identification (for each {src, dst, proto} tuple)
+  Ipv4InterfaceReverseContainer
+      m_reverseInterfacesContainer; //!< Container of NetDevice / Interface index associations.
+  uint8_t m_defaultTtl; //!< Default TTL
+  std::map<std::pair<uint64_t, uint8_t>, uint16_t>
+      m_identification; //!< Identification (for each {src, dst, proto} tuple)
   Ptr<Node> m_node; //!< Node attached to stack.
 
   /// Trace of sent packets
-  TracedCallback<const Ipv4Header &, Ptr<const Packet>, uint32_t> m_sendOutgoingTrace;
+  TracedCallback<const Ipv4Header&, Ptr<const Packet>, uint32_t> m_sendOutgoingTrace;
   /// Trace of unicast forwarded packets
-  TracedCallback<const Ipv4Header &, Ptr<const Packet>, uint32_t> m_unicastForwardTrace;
+  TracedCallback<const Ipv4Header&, Ptr<const Packet>, uint32_t> m_unicastForwardTrace;
   /// Trace of multicast forwarded packets
-  TracedCallback<const Ipv4Header &, Ptr<const Packet>, uint32_t> m_multicastForwardTrace;
+  TracedCallback<const Ipv4Header&, Ptr<const Packet>, uint32_t> m_multicastForwardTrace;
   /// Trace of locally delivered packets
-  TracedCallback<const Ipv4Header &, Ptr<const Packet>, uint32_t> m_localDeliverTrace;
+  TracedCallback<const Ipv4Header&, Ptr<const Packet>, uint32_t> m_localDeliverTrace;
 
   // The following two traces pass a packet with an IP header
   /// Trace of transmitted packets
   /// \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
   /// and will be changed to \c Ptr<const Ipv4> in a future release.
-  TracedCallback<Ptr<const Packet>, Ptr<Ipv4>,  uint32_t> m_txTrace;
+  TracedCallback<Ptr<const Packet>, Ptr<Ipv4>, uint32_t> m_txTrace;
   /// Trace of received packets
   /// \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
   /// and will be changed to \c Ptr<const Ipv4> in a future release.
@@ -479,7 +466,7 @@ private:
   /// Trace of dropped packets
   /// \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
   /// and will be changed to \c Ptr<const Ipv4> in a future release.
-  TracedCallback<const Ipv4Header &, Ptr<const Packet>, DropReason, Ptr<Ipv4>, uint32_t> m_dropTrace;
+  TracedCallback<const Ipv4Header&, Ptr<const Packet>, DropReason, Ptr<Ipv4>, uint32_t> m_dropTrace;
 
   Ptr<Ipv4RoutingProtocol> m_routingProtocol; //!< Routing protocol associated with the stack
 
@@ -489,9 +476,10 @@ private:
   typedef std::pair<uint64_t, uint32_t> FragmentKey_t;
 
   /// Container for fragment timeouts.
-  typedef std::list< std::tuple <Time, FragmentKey_t, Ipv4Header, uint32_t > > FragmentsTimeoutsList_t;
+  typedef std::list<std::tuple<Time, FragmentKey_t, Ipv4Header, uint32_t>> FragmentsTimeoutsList_t;
   /// Container Iterator for fragment timeouts..
-  typedef std::list< std::tuple <Time, FragmentKey_t, Ipv4Header, uint32_t > >::iterator FragmentsTimeoutsListI_t;
+  typedef std::list<std::tuple<Time, FragmentKey_t, Ipv4Header, uint32_t>>::iterator
+      FragmentsTimeoutsListI_t;
 
   /**
    * \brief Process the timeout for packet fragments
@@ -499,7 +487,7 @@ private:
    * \param ipHeader the IP header of the original packet
    * \param iif Input Interface
    */
-  void HandleFragmentsTimeout (FragmentKey_t key, Ipv4Header & ipHeader, uint32_t iif);
+  void HandleFragmentsTimeout (FragmentKey_t key, Ipv4Header& ipHeader, uint32_t iif);
 
   /**
    * \brief Set a new timeout "event" for a fragmented packet
@@ -515,9 +503,9 @@ private:
    */
   void HandleTimeout (void);
 
-  FragmentsTimeoutsList_t m_timeoutEventList;  //!< Timeout "events" container
+  FragmentsTimeoutsList_t m_timeoutEventList; //!< Timeout "events" container
 
-  EventId m_timeoutEvent;  //!< Event for the next scheduled timeout
+  EventId m_timeoutEvent; //!< Event for the next scheduled timeout
 
   /**
    * \brief A Set of Fragment belonging to the same packet (src, dst, identification and proto)
@@ -577,7 +565,7 @@ private:
     /**
      * \brief The current fragments.
      */
-    std::list<std::pair<Ptr<Packet>, uint16_t> > m_fragments;
+    std::list<std::pair<Ptr<Packet>, uint16_t>> m_fragments;
 
     /**
      * \brief Timeout iterator to "event" handler
@@ -586,14 +574,15 @@ private:
   };
 
   /// Container of fragments, stored as pairs(src+dst addr, src+dst port) / fragment
-  typedef std::map< FragmentKey_t, Ptr<Fragments> > MapFragments_t;
+  typedef std::map<FragmentKey_t, Ptr<Fragments>> MapFragments_t;
 
-  MapFragments_t       m_fragments; //!< Fragmented packets.
-  Time                 m_fragmentExpirationTimeout; //!< Expiration timeout
+  MapFragments_t m_fragments; //!< Fragmented packets.
+  Time m_fragmentExpirationTimeout; //!< Expiration timeout
 
   /// IETF RFC 6621, Section 6.2 de-duplication w/o IPSec
-  /// RFC 6621 recommended duplicate packet tuple: {IPV hash, IP protocol, IP source address, IP destination address}
-  typedef std::tuple <uint64_t, uint8_t, Ipv4Address, Ipv4Address> DupTuple_t;
+  /// RFC 6621 recommended duplicate packet tuple: {IPV hash, IP protocol, IP source address, IP
+  /// destination address}
+  typedef std::tuple<uint64_t, uint8_t, Ipv4Address, Ipv4Address> DupTuple_t;
   /// Maps packet duplicate tuple to expiration time
   typedef std::map<DupTuple_t, Time> DupMap_t;
 
@@ -603,17 +592,17 @@ private:
    * \param [in] header Packet \pname{p} header.
    * \return True if this packet is a duplicate
    */
-  bool UpdateDuplicate (Ptr<const Packet> p, const Ipv4Header &header);
+  bool UpdateDuplicate (Ptr<const Packet> p, const Ipv4Header& header);
   /**
    * Remove expired duplicates packet entry
    */
   void RemoveDuplicates (void);
 
-  bool                m_enableDpd;    //!< Enable multicast duplicate packet detection
-  DupMap_t            m_dups;         //!< map of packet duplicate tuples to expiry event
-  Time                m_expire;       //!< duplicate entry expiration delay
-  Time                m_purge;        //!< time between purging expired duplicate entries
-  EventId             m_cleanDpd;     //!< event to cleanup expired duplicate entries
+  bool m_enableDpd; //!< Enable multicast duplicate packet detection
+  DupMap_t m_dups; //!< map of packet duplicate tuples to expiry event
+  Time m_expire; //!< duplicate entry expiration delay
+  Time m_purge; //!< time between purging expired duplicate entries
+  EventId m_cleanDpd; //!< event to cleanup expired duplicate entries
 };
 
 } // Namespace ns3

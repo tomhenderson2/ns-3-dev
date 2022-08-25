@@ -19,19 +19,20 @@
  */
 
 #include "flame-protocol-mac.h"
-#include "flame-protocol.h"
+
 #include "flame-header.h"
-#include "ns3/wifi-mac-header.h"
+#include "flame-protocol.h"
 #include "ns3/log.h"
+#include "ns3/wifi-mac-header.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("FlameProtocolMac");
 
-namespace flame {
-
-FlameProtocolMac::FlameProtocolMac (Ptr<FlameProtocol> protocol) :
-  m_protocol (protocol)
+namespace flame
+{
+FlameProtocolMac::FlameProtocolMac (Ptr<FlameProtocol> protocol)
+    : m_protocol (protocol)
 {
 }
 FlameProtocolMac::~FlameProtocolMac ()
@@ -46,7 +47,7 @@ FlameProtocolMac::SetParent (Ptr<MeshWifiInterfaceMac> parent)
 }
 
 bool
-FlameProtocolMac::Receive (Ptr<Packet> packet, const WifiMacHeader & header)
+FlameProtocolMac::Receive (Ptr<Packet> packet, const WifiMacHeader& header)
 {
   if (!header.IsData ())
     {
@@ -72,8 +73,8 @@ FlameProtocolMac::Receive (Ptr<Packet> packet, const WifiMacHeader & header)
   return true;
 }
 bool
-FlameProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader & header, Mac48Address from,
-                                        Mac48Address to)
+FlameProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader& header,
+                                        Mac48Address from, Mac48Address to)
 {
   if (!header.IsData ())
     {
@@ -101,29 +102,44 @@ FlameProtocolMac::GetChannelId () const
 {
   return m_parent->GetFrequencyChannel ();
 }
-FlameProtocolMac::Statistics::Statistics () :
-  txUnicast (0), txBroadcast (0), txBytes (0), rxUnicast (0), rxBroadcast (0), rxBytes (0)
+FlameProtocolMac::Statistics::Statistics ()
+    : txUnicast (0)
+    , txBroadcast (0)
+    , txBytes (0)
+    , rxUnicast (0)
+    , rxBroadcast (0)
+    , rxBytes (0)
 {
 }
 void
-FlameProtocolMac::Statistics::Print (std::ostream &os) const
+FlameProtocolMac::Statistics::Print (std::ostream& os) const
 {
   os << "<Statistics "
-  "txUnicast=\"" << txUnicast << "\" "
-  "txBroadcast=\"" << txBroadcast << "\" "
-  "txBytes=\"" << txBytes << "\" "
-  "rxUnicast=\"" << rxUnicast << "\" "
-  "rxBroadcast=\"" << rxBroadcast << "\" "
-  "rxBytes=\"" << rxBytes << "\"/>" << std::endl;
+        "txUnicast=\""
+     << txUnicast
+     << "\" "
+        "txBroadcast=\""
+     << txBroadcast
+     << "\" "
+        "txBytes=\""
+     << txBytes
+     << "\" "
+        "rxUnicast=\""
+     << rxUnicast
+     << "\" "
+        "rxBroadcast=\""
+     << rxBroadcast
+     << "\" "
+        "rxBytes=\""
+     << rxBytes << "\"/>" << std::endl;
 }
 void
-FlameProtocolMac::Report (std::ostream & os) const
+FlameProtocolMac::Report (std::ostream& os) const
 {
-  os << "<FlameProtocolMac" << std::endl <<
-  "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
+  os << "<FlameProtocolMac" << std::endl
+     << "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</FlameProtocolMac>" << std::endl;
-
 }
 void
 FlameProtocolMac::ResetStats ()

@@ -18,28 +18,29 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "system-path.h"
-#include "fatal-error.h"
+
 #include "assert.h"
+#include "fatal-error.h"
 #include "log.h"
 #include "ns3/core-config.h"
 
 #include <algorithm>
-#include <cstdlib>  // getenv
 #include <cerrno>
-#include <cstring>  // strlen
+#include <cstdlib> // getenv
+#include <cstring> // strlen
 #include <tuple>
 
-#if defined (HAVE_DIRENT_H) && defined (HAVE_SYS_TYPES_H)
+#if defined(HAVE_DIRENT_H) && defined(HAVE_SYS_TYPES_H)
 /** Do we have an \c opendir function? */
 #define HAVE_OPENDIR
-#include <sys/types.h>
 #include <dirent.h>
+#include <sys/types.h>
 #endif
-#if defined (HAVE_SYS_STAT_H) && defined (HAVE_SYS_TYPES_H)
+#if defined(HAVE_SYS_STAT_H) && defined(HAVE_SYS_TYPES_H)
 /** Do we have a \c makedir function? */
 #define HAVE_MKDIR_H
-#include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #endif
 #include <sstream>
 #ifdef __APPLE__
@@ -47,8 +48,8 @@
 #endif /* __APPLE__ */
 
 #ifdef __FreeBSD__
-#include <sys/types.h>
 #include <sys/sysctl.h>
+#include <sys/types.h>
 #endif
 
 #ifdef __linux__
@@ -59,7 +60,7 @@
  * \def SYSTEM_PATH_SEP
  * System-specific path separator used between directory names.
  */
-#if defined (__win32__)
+#if defined(__win32__)
 #define SYSTEM_PATH_SEP "\\"
 #else
 #define SYSTEM_PATH_SEP "/"
@@ -71,38 +72,41 @@
  * ns3::SystemPath implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SystemPath");
 
 // unnamed namespace for internal linkage
-namespace {
+namespace
+{
 /**
  * \ingroup systempath
  * Get the list of files located in a file system directory with error.
  *
  * \param [in] path A path which identifies a directory
- * \return Tuple with a list of the filenames which are located in the input directory or error flag \c true if directory doesn't exist.
+ * \return Tuple with a list of the filenames which are located in the input directory or error flag
+ * \c true if directory doesn't exist.
  */
-std::tuple<std::list<std::string>, bool> ReadFilesNoThrow (std::string path)
+std::tuple<std::list<std::string>, bool>
+ReadFilesNoThrow (std::string path)
 {
   NS_LOG_FUNCTION (path);
   std::list<std::string> files;
 
 #if defined HAVE_OPENDIR
-  DIR *dp = opendir (path.c_str ());
+  DIR* dp = opendir (path.c_str ());
   if (dp == NULL)
     {
       return std::make_tuple (files, true);
     }
-  struct dirent *de = readdir (dp);
+  struct dirent* de = readdir (dp);
   while (de != 0)
     {
       files.push_back (de->d_name);
       de = readdir (dp);
     }
   closedir (dp);
-#elif defined (HAVE_FIND_FIRST_FILE)
+#elif defined(HAVE_FIND_FIRST_FILE)
   /** \todo untested */
   HANDLE hFind;
   WIN32_FIND_DATA fileData;
@@ -126,8 +130,8 @@ std::tuple<std::list<std::string>, bool> ReadFilesNoThrow (std::string path)
 
 } // unnamed namespace
 
-namespace SystemPath {
-
+namespace SystemPath
+{
 /**
  * \ingroup systempath
  * \brief Get the directory path for a file.
@@ -138,7 +142,8 @@ namespace SystemPath {
  * \param [in] path The full path to a file.
  * \returns The full path to the containing directory.
  */
-std::string Dirname (std::string path)
+std::string
+Dirname (std::string path)
 {
   NS_LOG_FUNCTION (path);
   std::list<std::string> elements = Split (path);
@@ -147,7 +152,8 @@ std::string Dirname (std::string path)
   return Join (elements.begin (), last);
 }
 
-std::string FindSelfDirectory (void)
+std::string
+FindSelfDirectory (void)
 {
   /**
    * This function returns the path to the running $PREFIX.
@@ -163,7 +169,7 @@ std::string FindSelfDirectory (void)
 #if defined(__linux__)
   {
     ssize_t size = 1024;
-    char *buffer = (char*)malloc (size);
+    char* buffer = (char*)malloc (size);
     memset (buffer, 0, size);
     int status;
     while (true)
@@ -185,46 +191,46 @@ std::string FindSelfDirectory (void)
     filename = buffer;
     free (buffer);
   }
-#elif defined (__win32__)
+#elif defined(__win32__)
   {
     /** \todo untested. it should work if code is compiled with
      *  LPTSTR = char *
      */
     DWORD size = 1024;
-    LPTSTR lpFilename = (LPTSTR) malloc (sizeof(TCHAR) * size);
+    LPTSTR lpFilename = (LPTSTR)malloc (sizeof (TCHAR) * size);
     DWORD status = GetModuleFilename (0, lpFilename, size);
     while (status == size)
       {
         size = size * 2;
         free (lpFilename);
-        lpFilename = (LPTSTR) malloc (sizeof(TCHAR) * size);
+        lpFilename = (LPTSTR)malloc (sizeof (TCHAR) * size);
         status = GetModuleFilename (0, lpFilename, size);
       }
     NS_ASSERT (status != 0);
     filename = lpFilename;
     free (lpFilename);
   }
-#elif defined (__APPLE__)
+#elif defined(__APPLE__)
   {
     uint32_t bufsize = 1024;
-    char *buffer = (char *) malloc (bufsize);
+    char* buffer = (char*)malloc (bufsize);
     NS_ASSERT (buffer != 0);
     int status = _NSGetExecutablePath (buffer, &bufsize);
     if (status == -1)
       {
         free (buffer);
-        buffer = (char *) malloc (bufsize);
+        buffer = (char*)malloc (bufsize);
         status = _NSGetExecutablePath (buffer, &bufsize);
       }
     NS_ASSERT (status == 0);
     filename = buffer;
     free (buffer);
   }
-#elif defined (__FreeBSD__)
+#elif defined(__FreeBSD__)
   {
-    int     mib[4];
-    std::size_t  bufSize = 1024;
-    char   *buf = (char *) malloc (bufSize);
+    int mib[4];
+    std::size_t bufSize = 1024;
+    char* buf = (char*)malloc (bufSize);
 
     mib[0] = CTL_KERN;
     mib[1] = KERN_PROC;
@@ -238,7 +244,8 @@ std::string FindSelfDirectory (void)
   return Dirname (filename);
 }
 
-std::string Append (std::string left, std::string right)
+std::string
+Append (std::string left, std::string right)
 {
   // removing trailing separators from 'left'
   NS_LOG_FUNCTION (left << right);
@@ -255,7 +262,8 @@ std::string Append (std::string left, std::string right)
   return retval;
 }
 
-std::list<std::string> Split (std::string path)
+std::list<std::string>
+Split (std::string path)
 {
   NS_LOG_FUNCTION (path);
   std::list<std::string> retval;
@@ -273,8 +281,8 @@ std::list<std::string> Split (std::string path)
   return retval;
 }
 
-std::string Join (std::list<std::string>::const_iterator begin,
-                  std::list<std::string>::const_iterator end)
+std::string
+Join (std::list<std::string>::const_iterator begin, std::list<std::string>::const_iterator end)
 {
   NS_LOG_FUNCTION (*begin << *end);
   std::string retval = "";
@@ -297,7 +305,8 @@ std::string Join (std::list<std::string>::const_iterator begin,
   return retval;
 }
 
-std::list<std::string> ReadFiles (std::string path)
+std::list<std::string>
+ReadFiles (std::string path)
 {
   NS_LOG_FUNCTION (path);
   bool err;
@@ -314,7 +323,7 @@ std::string
 MakeTemporaryDirectoryName (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  char *path = NULL;
+  char* path = NULL;
 
   path = std::getenv ("TMP");
   if (path == NULL || std::strlen (path) == 0)
@@ -322,7 +331,7 @@ MakeTemporaryDirectoryName (void)
       path = std::getenv ("TEMP");
       if (path == NULL || std::strlen (path) == 0)
         {
-          path = const_cast<char *> ("/tmp");
+          path = const_cast<char*> ("/tmp");
         }
     }
 
@@ -331,7 +340,7 @@ MakeTemporaryDirectoryName (void)
   // a hint as to which dir we created by including a time hint.
   //
   time_t now = time (NULL);
-  struct tm *tm_now = localtime (&now);
+  struct tm* tm_now = localtime (&now);
   //
   // But we also randomize the name in case there are multiple users doing
   // this at the same time
@@ -351,8 +360,8 @@ MakeTemporaryDirectoryName (void)
   // 29 seconds PM).
   //
   std::ostringstream oss;
-  oss << path << SYSTEM_PATH_SEP << "ns-3." << tm_now->tm_hour << "."
-      << tm_now->tm_min << "." << tm_now->tm_sec << "." << n;
+  oss << path << SYSTEM_PATH_SEP << "ns-3." << tm_now->tm_hour << "." << tm_now->tm_min << "."
+      << tm_now->tm_sec << "." << n;
 
   return oss.str ();
 }
@@ -374,7 +383,7 @@ MakeDirectories (std::string path)
           continue;
         }
       NS_LOG_LOGIC ("creating directory " << *i);
-      ++i;  // Now points to one past the directory we want to create
+      ++i; // Now points to one past the directory we want to create
       std::string tmp = Join (elements.begin (), i);
       bool makeDirErr = false;
 
@@ -432,8 +441,7 @@ Exists (const std::string path)
   NS_LOG_LOGIC ("file itself exists: " << file);
   return true;
 
-}  // Exists()
-
+} // Exists()
 
 } // namespace SystemPath
 

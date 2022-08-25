@@ -23,13 +23,13 @@
 #ifndef V4TRACEROUTE_HELPER_H
 #define V4TRACEROUTE_HELPER_H
 
-#include "ns3/node-container.h"
 #include "ns3/application-container.h"
+#include "ns3/node-container.h"
 #include "ns3/object-factory.h"
 #include "ns3/output-stream-wrapper.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup v4traceroute
  * \brief Create a IPv4 traceroute application and associate it to a node
@@ -84,14 +84,13 @@ public:
    * \param name   attribute's name
    * \param value  attribute's value
    */
-  void SetAttribute (std::string name, const AttributeValue &value);
+  void SetAttribute (std::string name, const AttributeValue& value);
   /**
    * \brief Print the resulting trace routes from given node.
    * \param node The origin node where the traceroute is initiated.
    * \param stream The outputstream used to print the resulting traced routes.
    */
   static void PrintTraceRouteAt (Ptr<Node> node, Ptr<OutputStreamWrapper> stream);
-
 
 private:
   /**

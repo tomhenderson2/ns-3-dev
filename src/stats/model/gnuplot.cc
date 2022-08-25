@@ -19,12 +19,14 @@
  * Enhancements: Timo Bingmann <timo.bingmann@student.kit.edu>
  */
 #include "gnuplot.h"
+
 #include "ns3/assert.h"
+
 #include <ostream>
 #include <stdexcept>
 
-namespace ns3 {
-
+namespace ns3
+{
 // --- GnuplotDataset::Data ------------------------------------------------ //
 
 /**
@@ -46,10 +48,10 @@ struct GnuplotDataset::Data
    * Initializes the reference counter to 1 and sets m_title and m_extra.
    * \param title Dataset title
    */
-  Data(const std::string& title);
+  Data (const std::string& title);
 
   /// Required.
-  virtual ~Data();
+  virtual ~Data ();
 
   /**
    * \brief Returns the plot type ("plot" or "splot").
@@ -71,10 +73,9 @@ struct GnuplotDataset::Data
    * \param dataFileDatasetIndex Dataset Index
    * \param dataFileName Dataset file name
    */
-  virtual void PrintExpression (std::ostream &os,
-                                bool generateOneOutputFile,
+  virtual void PrintExpression (std::ostream& os, bool generateOneOutputFile,
                                 unsigned int dataFileDatasetIndex,
-                                std::string &dataFileName) const = 0;
+                                std::string& dataFileName) const = 0;
 
   /**
    * Print the inline data file contents trailing the plot command. Empty for
@@ -83,7 +84,7 @@ struct GnuplotDataset::Data
    * \param os Output stream
    * \param generateOneOutputFile If true, generate only one output file.
    */
-  virtual void PrintDataFile (std::ostream &os, bool generateOneOutputFile) const = 0;
+  virtual void PrintDataFile (std::ostream& os, bool generateOneOutputFile) const = 0;
 
   /**
    * Checks to see if this GnuplotDataset is empty.
@@ -92,14 +93,14 @@ struct GnuplotDataset::Data
   virtual bool IsEmpty () const = 0;
 };
 
-GnuplotDataset::Data::Data(const std::string& title)
-  : m_references (1),
-    m_title (title),
-    m_extra (m_defaultExtra)
+GnuplotDataset::Data::Data (const std::string& title)
+    : m_references (1)
+    , m_title (title)
+    , m_extra (m_defaultExtra)
 {
 }
 
-GnuplotDataset::Data::~Data()
+GnuplotDataset::Data::~Data ()
 {
 }
 
@@ -108,23 +109,24 @@ GnuplotDataset::Data::~Data()
 std::string GnuplotDataset::m_defaultExtra = "";
 
 GnuplotDataset::GnuplotDataset (struct Data* data)
-  : m_data (data)
+    : m_data (data)
 {
 }
 
 GnuplotDataset::GnuplotDataset (const GnuplotDataset& original)
-  : m_data (original.m_data)
+    : m_data (original.m_data)
 {
   ++m_data->m_references;
 }
 
-GnuplotDataset::~GnuplotDataset()
+GnuplotDataset::~GnuplotDataset ()
 {
   if (--m_data->m_references == 0)
     delete m_data;
 }
 
-GnuplotDataset& GnuplotDataset::operator= (const GnuplotDataset& original)
+GnuplotDataset&
+GnuplotDataset::operator= (const GnuplotDataset& original)
 {
   if (this != &original)
     {
@@ -165,30 +167,28 @@ struct Gnuplot2dDataset::Data2d : public GnuplotDataset::Data
 {
   // *** Data Variables ***
 
-  enum Style  m_style; //!< The plotting style to use for this dataset.
+  enum Style m_style; //!< The plotting style to use for this dataset.
   enum ErrorBars m_errorBars; //!< Whether errorbars should be used for this dataset.
 
-  PointSet    m_pointset; //!< The set of points in this data set
+  PointSet m_pointset; //!< The set of points in this data set
 
   /**
    * Initializes with the values from m_defaultStyle and m_defaultErrorBars.
    * \param title Dataset title
    */
-  Data2d(const std::string& title);
+  Data2d (const std::string& title);
 
   virtual std::string GetCommand () const;
-  virtual void PrintExpression (std::ostream &os,
-                                bool generateOneOutputFile,
-                                unsigned int dataFileDatasetIndex,
-                                std::string &dataFileName) const;
-  virtual void PrintDataFile (std::ostream &os, bool generateOneOutputFile) const;
+  virtual void PrintExpression (std::ostream& os, bool generateOneOutputFile,
+                                unsigned int dataFileDatasetIndex, std::string& dataFileName) const;
+  virtual void PrintDataFile (std::ostream& os, bool generateOneOutputFile) const;
   virtual bool IsEmpty () const;
 };
 
-Gnuplot2dDataset::Data2d::Data2d(const std::string& title)
-  : Data (title),
-    m_style (m_defaultStyle),
-    m_errorBars (m_defaultErrorBars)
+Gnuplot2dDataset::Data2d::Data2d (const std::string& title)
+    : Data (title)
+    , m_style (m_defaultStyle)
+    , m_errorBars (m_defaultErrorBars)
 {
 }
 
@@ -199,10 +199,9 @@ Gnuplot2dDataset::Data2d::GetCommand () const
 }
 
 void
-Gnuplot2dDataset::Data2d::PrintExpression (std::ostream &os,
-                                           bool generateOneOutputFile,
+Gnuplot2dDataset::Data2d::PrintExpression (std::ostream& os, bool generateOneOutputFile,
                                            unsigned int dataFileDatasetIndex,
-                                           std::string &dataFileName) const
+                                           std::string& dataFileName) const
 {
   // Print the appropriate thing based on whether separate output and
   // date files are being generated.
@@ -218,7 +217,8 @@ Gnuplot2dDataset::Data2d::PrintExpression (std::ostream &os,
   if (m_title.size ())
     os << " title \"" << m_title << "\"";
 
-  switch (m_style) {
+  switch (m_style)
+    {
     case LINES:
       os << " with lines";
       break;
@@ -278,17 +278,18 @@ Gnuplot2dDataset::Data2d::PrintExpression (std::ostream &os,
 }
 
 void
-Gnuplot2dDataset::Data2d::PrintDataFile (std::ostream &os, bool generateOneOutputFile) const
+Gnuplot2dDataset::Data2d::PrintDataFile (std::ostream& os, bool generateOneOutputFile) const
 {
-  for (PointSet::const_iterator i = m_pointset.begin ();
-       i != m_pointset.end (); ++i)
+  for (PointSet::const_iterator i = m_pointset.begin (); i != m_pointset.end (); ++i)
     {
-      if (i->empty) {
+      if (i->empty)
+        {
           os << std::endl;
           continue;
         }
 
-      switch (m_errorBars) {
+      switch (m_errorBars)
+        {
         case NONE:
           os << i->x << " " << i->y << std::endl;
           break;
@@ -331,7 +332,7 @@ enum Gnuplot2dDataset::Style Gnuplot2dDataset::m_defaultStyle = LINES;
 enum Gnuplot2dDataset::ErrorBars Gnuplot2dDataset::m_defaultErrorBars = NONE;
 
 Gnuplot2dDataset::Gnuplot2dDataset (const std::string& title)
-  : GnuplotDataset ( new Data2d (title) )
+    : GnuplotDataset (new Data2d (title))
 {
 }
 
@@ -343,7 +344,7 @@ Gnuplot2dDataset::SetDefaultStyle (enum Style style)
 void
 Gnuplot2dDataset::SetStyle (enum Style style)
 {
-  reinterpret_cast<Data2d*>(m_data)->m_style = style;
+  reinterpret_cast<Data2d*> (m_data)->m_style = style;
 }
 
 void
@@ -354,13 +355,13 @@ Gnuplot2dDataset::SetDefaultErrorBars (enum ErrorBars errorBars)
 void
 Gnuplot2dDataset::SetErrorBars (enum ErrorBars errorBars)
 {
-  reinterpret_cast<Data2d*>(m_data)->m_errorBars = errorBars;
+  reinterpret_cast<Data2d*> (m_data)->m_errorBars = errorBars;
 }
 
 void
 Gnuplot2dDataset::Add (double x, double y)
 {
-  NS_ASSERT (reinterpret_cast<Data2d*>(m_data)->m_errorBars == NONE);
+  NS_ASSERT (reinterpret_cast<Data2d*> (m_data)->m_errorBars == NONE);
 
   struct Point data;
   data.empty = false;
@@ -368,14 +369,14 @@ Gnuplot2dDataset::Add (double x, double y)
   data.y = y;
   data.dx = 0.0;
   data.dy = 0.0;
-  reinterpret_cast<Data2d*>(m_data)->m_pointset.push_back (data);
+  reinterpret_cast<Data2d*> (m_data)->m_pointset.push_back (data);
 }
 
 void
 Gnuplot2dDataset::Add (double x, double y, double errorDelta)
 {
-  NS_ASSERT ( reinterpret_cast<Data2d*>(m_data)->m_errorBars == X ||
-              reinterpret_cast<Data2d*>(m_data)->m_errorBars == Y );
+  NS_ASSERT (reinterpret_cast<Data2d*> (m_data)->m_errorBars == X
+             || reinterpret_cast<Data2d*> (m_data)->m_errorBars == Y);
 
   struct Point data;
   data.empty = false;
@@ -383,13 +384,13 @@ Gnuplot2dDataset::Add (double x, double y, double errorDelta)
   data.y = y;
   data.dx = errorDelta;
   data.dy = errorDelta;
-  reinterpret_cast<Data2d*>(m_data)->m_pointset.push_back (data);
+  reinterpret_cast<Data2d*> (m_data)->m_pointset.push_back (data);
 }
 
 void
 Gnuplot2dDataset::Add (double x, double y, double xErrorDelta, double yErrorDelta)
 {
-  NS_ASSERT ( reinterpret_cast<Data2d*>(m_data)->m_errorBars == XY );
+  NS_ASSERT (reinterpret_cast<Data2d*> (m_data)->m_errorBars == XY);
 
   struct Point data;
   data.empty = false;
@@ -397,7 +398,7 @@ Gnuplot2dDataset::Add (double x, double y, double xErrorDelta, double yErrorDelt
   data.y = y;
   data.dx = xErrorDelta;
   data.dy = yErrorDelta;
-  reinterpret_cast<Data2d*>(m_data)->m_pointset.push_back (data);
+  reinterpret_cast<Data2d*> (m_data)->m_pointset.push_back (data);
 }
 
 void
@@ -405,7 +406,7 @@ Gnuplot2dDataset::AddEmptyLine ()
 {
   struct Point data;
   data.empty = true;
-  reinterpret_cast<Data2d*>(m_data)->m_pointset.push_back (data);
+  reinterpret_cast<Data2d*> (m_data)->m_pointset.push_back (data);
 }
 
 // --- Gnuplot2dFunction::Function2d --------------------------------------- //
@@ -427,20 +428,18 @@ struct Gnuplot2dFunction::Function2d : public GnuplotDataset::Data
    * \param title Title of the plot
    * \param function Function to plot
    */
-  Function2d(const std::string& title, const std::string& function);
+  Function2d (const std::string& title, const std::string& function);
 
   virtual std::string GetCommand () const;
-  virtual void PrintExpression (std::ostream &os,
-                                bool generateOneOutputFile,
-                                unsigned int dataFileDatasetIndex,
-                                std::string &dataFileName) const;
-  virtual void PrintDataFile (std::ostream &os, bool generateOneOutputFile) const;
+  virtual void PrintExpression (std::ostream& os, bool generateOneOutputFile,
+                                unsigned int dataFileDatasetIndex, std::string& dataFileName) const;
+  virtual void PrintDataFile (std::ostream& os, bool generateOneOutputFile) const;
   virtual bool IsEmpty () const;
 };
 
-Gnuplot2dFunction::Function2d::Function2d(const std::string& title, const std::string& function)
-  : Data (title),
-    m_function (function)
+Gnuplot2dFunction::Function2d::Function2d (const std::string& title, const std::string& function)
+    : Data (title)
+    , m_function (function)
 {
 }
 
@@ -451,10 +450,9 @@ Gnuplot2dFunction::Function2d::GetCommand () const
 }
 
 void
-Gnuplot2dFunction::Function2d::PrintExpression (std::ostream &os,
-                                                bool generateOneOutputFile,
+Gnuplot2dFunction::Function2d::PrintExpression (std::ostream& os, bool generateOneOutputFile,
                                                 unsigned int dataFileDatasetIndex,
-                                                std::string &dataFileName) const
+                                                std::string& dataFileName) const
 {
   os << m_function;
 
@@ -466,7 +464,7 @@ Gnuplot2dFunction::Function2d::PrintExpression (std::ostream &os,
 }
 
 void
-Gnuplot2dFunction::Function2d::PrintDataFile (std::ostream &os, bool generateOneOutputFile) const
+Gnuplot2dFunction::Function2d::PrintDataFile (std::ostream& os, bool generateOneOutputFile) const
 {
 }
 
@@ -479,14 +477,14 @@ Gnuplot2dFunction::Function2d::IsEmpty () const
 // --- Gnuplot2dFunction --------------------------------------------------- //
 
 Gnuplot2dFunction::Gnuplot2dFunction (const std::string& title, const std::string& function)
-  : GnuplotDataset ( new Function2d (title, function) )
+    : GnuplotDataset (new Function2d (title, function))
 {
 }
 
 void
 Gnuplot2dFunction::SetFunction (const std::string& function)
 {
-  reinterpret_cast<Function2d*>(m_data)->m_function = function;
+  reinterpret_cast<Function2d*> (m_data)->m_function = function;
 }
 
 // --- Gnuplot3dDataset::Data3d -------------------------------------------- //
@@ -500,28 +498,26 @@ struct Gnuplot3dDataset::Data3d : public GnuplotDataset::Data
 {
   // *** Data Variables ***
 
-  std::string   m_style; //!< The plotting style to use for this dataset.
+  std::string m_style; //!< The plotting style to use for this dataset.
 
-  PointSet      m_pointset; //!< The set of points in this data set
+  PointSet m_pointset; //!< The set of points in this data set
 
   /**
    * Initializes with value from m_defaultStyle.
    * \param title Dataset title
    */
-  Data3d(const std::string& title);
+  Data3d (const std::string& title);
 
   virtual std::string GetCommand () const;
-  virtual void PrintExpression (std::ostream &os,
-                                bool generateOneOutputFile,
-                                unsigned int dataFileDatasetIndex,
-                                std::string &dataFileName) const;
-  virtual void PrintDataFile (std::ostream &os, bool generateOneOutputFile) const;
+  virtual void PrintExpression (std::ostream& os, bool generateOneOutputFile,
+                                unsigned int dataFileDatasetIndex, std::string& dataFileName) const;
+  virtual void PrintDataFile (std::ostream& os, bool generateOneOutputFile) const;
   virtual bool IsEmpty () const;
 };
 
-Gnuplot3dDataset::Data3d::Data3d(const std::string& title)
-  : Data (title),
-    m_style (m_defaultStyle)
+Gnuplot3dDataset::Data3d::Data3d (const std::string& title)
+    : Data (title)
+    , m_style (m_defaultStyle)
 {
 }
 
@@ -532,10 +528,9 @@ Gnuplot3dDataset::Data3d::GetCommand () const
 }
 
 void
-Gnuplot3dDataset::Data3d::PrintExpression (std::ostream &os,
-                                           bool generateOneOutputFile,
+Gnuplot3dDataset::Data3d::PrintExpression (std::ostream& os, bool generateOneOutputFile,
                                            unsigned int dataFileDatasetIndex,
-                                           std::string &dataFileName) const
+                                           std::string& dataFileName) const
 {
   os << "\"-\" ";
 
@@ -550,12 +545,12 @@ Gnuplot3dDataset::Data3d::PrintExpression (std::ostream &os,
 }
 
 void
-Gnuplot3dDataset::Data3d::PrintDataFile (std::ostream &os, bool generateOneOutputFile) const
+Gnuplot3dDataset::Data3d::PrintDataFile (std::ostream& os, bool generateOneOutputFile) const
 {
-  for (PointSet::const_iterator i = m_pointset.begin ();
-       i != m_pointset.end (); ++i)
+  for (PointSet::const_iterator i = m_pointset.begin (); i != m_pointset.end (); ++i)
     {
-      if (i->empty) {
+      if (i->empty)
+        {
           os << std::endl;
           continue;
         }
@@ -576,7 +571,7 @@ Gnuplot3dDataset::Data3d::IsEmpty () const
 std::string Gnuplot3dDataset::m_defaultStyle = "";
 
 Gnuplot3dDataset::Gnuplot3dDataset (const std::string& title)
-  : GnuplotDataset ( new Data3d (title) )
+    : GnuplotDataset (new Data3d (title))
 {
 }
 
@@ -588,7 +583,7 @@ Gnuplot3dDataset::SetDefaultStyle (const std::string& style)
 void
 Gnuplot3dDataset::SetStyle (const std::string& style)
 {
-  reinterpret_cast<Data3d*>(m_data)->m_style = style;
+  reinterpret_cast<Data3d*> (m_data)->m_style = style;
 }
 
 void
@@ -599,7 +594,7 @@ Gnuplot3dDataset::Add (double x, double y, double z)
   data.x = x;
   data.y = y;
   data.z = z;
-  reinterpret_cast<Data3d*>(m_data)->m_pointset.push_back (data);
+  reinterpret_cast<Data3d*> (m_data)->m_pointset.push_back (data);
 }
 
 void
@@ -607,7 +602,7 @@ Gnuplot3dDataset::AddEmptyLine ()
 {
   struct Point data;
   data.empty = true;
-  reinterpret_cast<Data3d*>(m_data)->m_pointset.push_back (data);
+  reinterpret_cast<Data3d*> (m_data)->m_pointset.push_back (data);
 }
 
 // --- Gnuplot3dFunction::Function3d --------------------------------------- //
@@ -629,20 +624,18 @@ struct Gnuplot3dFunction::Function3d : public GnuplotDataset::Data
    * \param title Title of the plot
    * \param function Function to plot
    */
-  Function3d(const std::string& title, const std::string& function);
+  Function3d (const std::string& title, const std::string& function);
 
   virtual std::string GetCommand () const;
-  virtual void PrintExpression (std::ostream &os,
-                                bool generateOneOutputFile,
-                                unsigned int dataFileDatasetIndex,
-                                std::string &dataFileName) const;
-  virtual void PrintDataFile (std::ostream &os, bool generateOneOutputFile) const;
+  virtual void PrintExpression (std::ostream& os, bool generateOneOutputFile,
+                                unsigned int dataFileDatasetIndex, std::string& dataFileName) const;
+  virtual void PrintDataFile (std::ostream& os, bool generateOneOutputFile) const;
   virtual bool IsEmpty () const;
 };
 
-Gnuplot3dFunction::Function3d::Function3d(const std::string& title, const std::string& function)
-  : Data (title),
-    m_function (function)
+Gnuplot3dFunction::Function3d::Function3d (const std::string& title, const std::string& function)
+    : Data (title)
+    , m_function (function)
 {
 }
 
@@ -653,10 +646,9 @@ Gnuplot3dFunction::Function3d::GetCommand () const
 }
 
 void
-Gnuplot3dFunction::Function3d::PrintExpression (std::ostream &os,
-                                                bool generateOneOutputFile,
+Gnuplot3dFunction::Function3d::PrintExpression (std::ostream& os, bool generateOneOutputFile,
                                                 unsigned int dataFileDatasetIndex,
-                                                std::string &dataFileName) const
+                                                std::string& dataFileName) const
 {
   os << m_function;
 
@@ -668,7 +660,7 @@ Gnuplot3dFunction::Function3d::PrintExpression (std::ostream &os,
 }
 
 void
-Gnuplot3dFunction::Function3d::PrintDataFile (std::ostream &os, bool generateOneOutputFile) const
+Gnuplot3dFunction::Function3d::PrintDataFile (std::ostream& os, bool generateOneOutputFile) const
 {
 }
 
@@ -681,41 +673,46 @@ Gnuplot3dFunction::Function3d::IsEmpty () const
 // --- Gnuplot3dFunction --------------------------------------------------- //
 
 Gnuplot3dFunction::Gnuplot3dFunction (const std::string& title, const std::string& function)
-  : GnuplotDataset ( new Function3d (title, function) )
+    : GnuplotDataset (new Function3d (title, function))
 {
 }
 
 void
 Gnuplot3dFunction::SetFunction (const std::string& function)
 {
-  reinterpret_cast<Function3d*>(m_data)->m_function = function;
+  reinterpret_cast<Function3d*> (m_data)->m_function = function;
 }
 
 // ------------------------------------------------------------------------- //
 
 Gnuplot::Gnuplot (const std::string& outputFilename, const std::string& title)
-  : m_outputFilename (outputFilename),
-    m_terminal ( DetectTerminal (outputFilename) ),
-    m_title (title),
-    m_generateOneOutputFile (false),
-    m_dataFileDatasetIndex (0)
+    : m_outputFilename (outputFilename)
+    , m_terminal (DetectTerminal (outputFilename))
+    , m_title (title)
+    , m_generateOneOutputFile (false)
+    , m_dataFileDatasetIndex (0)
 {
 }
 
-void Gnuplot::SetOutputFilename (const std::string& outputFilename)
+void
+Gnuplot::SetOutputFilename (const std::string& outputFilename)
 {
   m_outputFilename = outputFilename;
 }
 
-std::string Gnuplot::DetectTerminal (const std::string& filename)
+std::string
+Gnuplot::DetectTerminal (const std::string& filename)
 {
   std::string::size_type dotpos = filename.rfind ('.');
-  if (dotpos == std::string::npos) return "";
+  if (dotpos == std::string::npos)
+    return "";
 
-  if (filename.substr (dotpos) == ".png") {
+  if (filename.substr (dotpos) == ".png")
+    {
       return "png";
     }
-  else if (filename.substr (dotpos) == ".pdf") {
+  else if (filename.substr (dotpos) == ".pdf")
+    {
       return "pdf";
     }
 
@@ -761,7 +758,7 @@ Gnuplot::AddDataset (const GnuplotDataset& dataset)
 }
 
 void
-Gnuplot::GenerateOutput (std::ostream &os)
+Gnuplot::GenerateOutput (std::ostream& os)
 {
   // If this version of this function is called, it is assumed that a
   // single output file is being generated.
@@ -772,9 +769,7 @@ Gnuplot::GenerateOutput (std::ostream &os)
 }
 
 void
-Gnuplot::GenerateOutput (std::ostream &osControl,
-                         std::ostream &osData,
-                         std::string dataFileName)
+Gnuplot::GenerateOutput (std::ostream& osControl, std::ostream& osData, std::string dataFileName)
 {
   if (m_terminal.size ())
     osControl << "set terminal " << m_terminal << std::endl;
@@ -802,8 +797,7 @@ Gnuplot::GenerateOutput (std::ostream &osControl,
 
   std::string command = m_datasets.begin ()->m_data->GetCommand ();
 
-  for (Datasets::const_iterator i = m_datasets.begin () + 1;
-       i != m_datasets.end (); ++i)
+  for (Datasets::const_iterator i = m_datasets.begin () + 1; i != m_datasets.end (); ++i)
     {
       NS_ASSERT_MSG (command == i->m_data->GetCommand (),
                      "Cannot mix 'plot' and 'splot' GnuplotDatasets.");
@@ -822,9 +816,7 @@ Gnuplot::GenerateOutput (std::ostream &osControl,
         {
           // Print the appropriate expression based on whether we are
           // generating separate output and date files.
-          i->m_data->PrintExpression (osControl,
-                                      m_generateOneOutputFile,
-                                      m_dataFileDatasetIndex,
+          i->m_data->PrintExpression (osControl, m_generateOneOutputFile, m_dataFileDatasetIndex,
                                       dataFileName);
 
           m_dataFileDatasetIndex++;
@@ -855,8 +847,8 @@ Gnuplot::SetDataFileDatasetIndex (unsigned int index)
 // ------------------------------------------------------------------------- //
 
 GnuplotCollection::GnuplotCollection (const std::string& outputFilename)
-  : m_outputFilename (outputFilename),
-    m_terminal ( Gnuplot::DetectTerminal (outputFilename) )
+    : m_outputFilename (outputFilename)
+    , m_terminal (Gnuplot::DetectTerminal (outputFilename))
 {
 }
 
@@ -876,13 +868,13 @@ Gnuplot&
 GnuplotCollection::GetPlot (unsigned int id)
 {
   if (id >= m_plots.size ())
-    throw(std::range_error ("Gnuplot id is out of range"));
+    throw (std::range_error ("Gnuplot id is out of range"));
   else
     return m_plots[id];
 }
 
 void
-GnuplotCollection::GenerateOutput (std::ostream &os)
+GnuplotCollection::GenerateOutput (std::ostream& os)
 {
   // If this version of this function is called, it is assumed that a
   // single output file is being generated.
@@ -900,8 +892,8 @@ GnuplotCollection::GenerateOutput (std::ostream &os)
 }
 
 void
-GnuplotCollection::GenerateOutput (std::ostream &osControl, std::ostream &osData,
-std::string dataFileName)
+GnuplotCollection::GenerateOutput (std::ostream& osControl, std::ostream& osData,
+                                   std::string dataFileName)
 {
   // If this version of this function is called, it is assumed that
   // separate output and date files are being generated.

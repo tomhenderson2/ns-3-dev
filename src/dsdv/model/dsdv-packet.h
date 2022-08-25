@@ -32,13 +32,16 @@
 #ifndef DSDV_PACKET_H
 #define DSDV_PACKET_H
 
-#include <iostream>
 #include "ns3/header.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/nstime.h"
 
-namespace ns3 {
-namespace dsdv {
+#include <iostream>
+
+namespace ns3
+{
+namespace dsdv
+{
 /**
  * \ingroup dsdv
  * \brief DSDV Update Packet Format
@@ -76,7 +79,7 @@ public:
   virtual uint32_t GetSerializedSize () const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Set destination address
@@ -132,17 +135,19 @@ public:
   {
     return m_dstSeqNo;
   }
+
 private:
   Ipv4Address m_dst; ///< Destination IP Address
   uint32_t m_hopCount; ///< Number of Hops
   uint32_t m_dstSeqNo; ///< Destination Sequence Number
 };
-static inline std::ostream & operator<< (std::ostream& os, const DsdvHeader & packet)
+static inline std::ostream&
+operator<< (std::ostream& os, const DsdvHeader& packet)
 {
   packet.Print (os);
   return os;
 }
-}
-}
+} // namespace dsdv
+} // namespace ns3
 
 #endif /* DSDV_PACKET_H */

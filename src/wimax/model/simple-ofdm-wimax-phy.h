@@ -22,18 +22,19 @@
 #ifndef SIMPLE_OFDM_WIMAX_PHY_H
 #define SIMPLE_OFDM_WIMAX_PHY_H
 
-#include <stdint.h>
-#include <list>
-#include "ns3/callback.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
-#include "ns3/random-variable-stream.h"
-#include "wimax-phy.h"
 #include "bvec.h"
+#include "ns3/callback.h"
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/random-variable-stream.h"
 #include "ns3/snr-to-block-error-rate-manager.h"
 #include "wimax-connection.h"
-namespace ns3 {
+#include "wimax-phy.h"
 
+#include <list>
+#include <stdint.h>
+namespace ns3
+{
 class WimaxChannel;
 class WimaxNetDevice;
 class NetDevice;
@@ -70,7 +71,7 @@ public:
    *
    * \param tracesPath trace path
    */
-  SimpleOfdmWimaxPhy (char * tracesPath);
+  SimpleOfdmWimaxPhy (char* tracesPath);
   ~SimpleOfdmWimaxPhy (void);
   /**
    * \brief if called with true it will enable the loss model
@@ -82,17 +83,17 @@ public:
    * \param tracesPath the path to the repository.
    *  see snr-to-block-error-rate-manager.h for more details.
    */
-  void SetSNRToBlockErrorRateTracesPath (char * tracesPath);
+  void SetSNRToBlockErrorRateTracesPath (char* tracesPath);
   /**
-    * Attach the physical layer to a channel.
-    * \param channel the channel to which the physical layer will be attached
-    */
+   * Attach the physical layer to a channel.
+   * \param channel the channel to which the physical layer will be attached
+   */
   void DoAttach (Ptr<WimaxChannel> channel);
   /**
    * \brief set the callback function to call when a burst is received
    * \param callback the receive callback function
    */
-  void SetReceiveCallback (Callback<void, Ptr<PacketBurst>, Ptr<WimaxConnection> > callback);
+  void SetReceiveCallback (Callback<void, Ptr<PacketBurst>, Ptr<WimaxConnection>> callback);
   /**
    * \brief Sends a burst on the channel
    * \param burst the burst to send
@@ -105,7 +106,7 @@ public:
    * \param params parameters
    * \see SendParams
    */
-  void Send (SendParams *params);
+  void Send (SendParams* params);
   /**
    * \brief returns the type this physical layer
    * \return always  WimaxPhy::simpleOfdmWimaxPhy;
@@ -122,12 +123,8 @@ public:
    * \param burst the burst to be sent
    */
 
-  void StartReceive (uint32_t burstSize,
-                     bool isFirstBlock,
-                     uint64_t frequency,
-                     WimaxPhy::ModulationType modulationType,
-                     uint8_t direction,
-                     double rxPower,
+  void StartReceive (uint32_t burstSize, bool isFirstBlock, uint64_t frequency,
+                     WimaxPhy::ModulationType modulationType, uint8_t direction, double rxPower,
                      Ptr<PacketBurst> burst);
 
   /**
@@ -200,14 +197,14 @@ public:
    */
   void NotifyRxDrop (Ptr<PacketBurst> burst);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 private:
@@ -249,7 +246,7 @@ private:
    * \param buffer the BVEC
    * \param modulationType the modulation type
    */
-  void CreateFecBlocks (const bvec &buffer, WimaxPhy::ModulationType modulationType);
+  void CreateFecBlocks (const bvec& buffer, WimaxPhy::ModulationType modulationType);
   /**
    * Recreate buffer
    * \returns BVEC
@@ -302,19 +299,15 @@ private:
    * \param drop the drop
    * \param burst the burst
    */
-  void EndReceiveFecBlock (uint32_t burstSize,
-                           WimaxPhy::ModulationType modulationType,
-                           uint8_t direction,
-                           uint8_t drop,
-                           Ptr<PacketBurst> burst);
+  void EndReceiveFecBlock (uint32_t burstSize, WimaxPhy::ModulationType modulationType,
+                           uint8_t direction, uint8_t drop, Ptr<PacketBurst> burst);
   /**
    * Start end dummy FEC block
    * \param isFirstBlock is the first block?
    * \param modulationType the modulation type
    * \param direction the direction
    */
-  void StartSendDummyFecBlock (bool isFirstBlock,
-                               WimaxPhy::ModulationType modulationType,
+  void StartSendDummyFecBlock (bool isFirstBlock, WimaxPhy::ModulationType modulationType,
                                uint8_t direction);
   /**
    * Get block transmission time
@@ -333,7 +326,8 @@ private:
    * \param bitsPerSymbol the number of bits per symbol
    * \param fecCode the FEC code
    */
-  void GetModulationFecParams (WimaxPhy::ModulationType modulationType, uint8_t &bitsPerSymbol, double &fecCode) const;
+  void GetModulationFecParams (WimaxPhy::ModulationType modulationType, uint8_t& bitsPerSymbol,
+                               double& fecCode) const;
   /**
    * Calculate data rate
    * \param modulationType the modulation type
@@ -436,13 +430,14 @@ private:
   uint16_t m_fecBlockSize; ///< in bits, size of FEC block transmitted after PHY operations
   uint32_t m_currentBurstSize; ///< current burst size
 
-  std::list<bvec> *m_receivedFecBlocks; ///< a list of received FEC blocks until they are combined to recreate the full burst buffer
+  std::list<bvec>* m_receivedFecBlocks; ///< a list of received FEC blocks until they are combined
+                                        ///< to recreate the full burst buffer
   uint32_t m_nrFecBlocksSent; ///< counting the number of FEC blocks sent (within a burst)
-  std::list<bvec> *m_fecBlocks; ///< the FEC blocks
+  std::list<bvec>* m_fecBlocks; ///< the FEC blocks
   Time m_blockTime; ///< block time
 
-  TracedCallback<Ptr<const PacketBurst> > m_traceRx; ///< trace receive callback
-  TracedCallback<Ptr<const PacketBurst> > m_traceTx; ///< trace transmit callback
+  TracedCallback<Ptr<const PacketBurst>> m_traceRx; ///< trace receive callback
+  TracedCallback<Ptr<const PacketBurst>> m_traceTx; ///< trace transmit callback
 
   // data rates for this Phy
   uint32_t m_dataRateBpsk12; ///< data rate
@@ -476,7 +471,7 @@ private:
    * \deprecated The non-const \c Ptr<PacketBurst> argument is deprecated
    * and will be changed to \c Ptrc<PacketBurst> in a future release.
    */
-  TracedCallback <Ptr<PacketBurst > >  m_phyTxBeginTrace;
+  TracedCallback<Ptr<PacketBurst>> m_phyTxBeginTrace;
 
   /**
    * The trace source fired when a packet ends the transmission process on
@@ -486,7 +481,7 @@ private:
    * \deprecated The non-const \c Ptr<PacketBurst> argument is deprecated
    * and will be changed to \c Ptrc<PacketBurst> in a future release.
    */
-  TracedCallback<Ptr<PacketBurst > > m_phyTxEndTrace;
+  TracedCallback<Ptr<PacketBurst>> m_phyTxEndTrace;
 
   /**
    * The trace source fired when the phy layer drops a packet as it tries
@@ -496,7 +491,7 @@ private:
    * \deprecated The non-const \c Ptr<PacketBurst> argument is deprecated
    * and will be changed to \c Ptrc<PacketBurst> in a future release.
    */
-  TracedCallback<Ptr<PacketBurst > > m_phyTxDropTrace;
+  TracedCallback<Ptr<PacketBurst>> m_phyTxDropTrace;
 
   /**
    * The trace source fired when a packet begins the reception process from
@@ -506,7 +501,7 @@ private:
    * \deprecated The non-const \c Ptr<PacketBurst> argument is deprecated
    * and will be changed to \c Ptrc<PacketBurst> in a future release.
    */
-  TracedCallback<Ptr<PacketBurst > > m_phyRxBeginTrace;
+  TracedCallback<Ptr<PacketBurst>> m_phyRxBeginTrace;
 
   /**
    * The trace source fired when a packet ends the reception process from
@@ -516,7 +511,7 @@ private:
    * \deprecated The non-const \c Ptr<PacketBurst> argument is deprecated
    * and will be changed to \c Ptrc<PacketBurst> in a future release.
    */
-  TracedCallback<Ptr<PacketBurst > > m_phyRxEndTrace;
+  TracedCallback<Ptr<PacketBurst>> m_phyRxEndTrace;
 
   /**
    * The trace source fired when the phy layer drops a packet it has received.
@@ -525,13 +520,12 @@ private:
    * \deprecated The non-const \c Ptr<PacketBurst> argument is deprecated
    * and will be changed to \c Ptrc<PacketBurst> in a future release.
    */
-  TracedCallback<Ptr<PacketBurst > > m_phyRxDropTrace;
+  TracedCallback<Ptr<PacketBurst>> m_phyRxDropTrace;
 
-  SNRToBlockErrorRateManager * m_snrToBlockErrorRateManager; ///< SNR to block error rate manager
+  SNRToBlockErrorRateManager* m_snrToBlockErrorRateManager; ///< SNR to block error rate manager
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_URNG; ///< URNG
-
 };
 
 } // namespace ns3

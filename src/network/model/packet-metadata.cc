@@ -17,18 +17,20 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include <utility>
-#include <list>
+#include "packet-metadata.h"
+
+#include "buffer.h"
+#include "header.h"
 #include "ns3/assert.h"
 #include "ns3/fatal-error.h"
 #include "ns3/log.h"
-#include "packet-metadata.h"
-#include "buffer.h"
-#include "header.h"
 #include "trailer.h"
 
-namespace ns3 {
+#include <list>
+#include <utility>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PacketMetadata");
 
 bool PacketMetadata::m_enable = false;
@@ -52,13 +54,12 @@ void
 PacketMetadata::Enable (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  NS_ASSERT_MSG (!m_metadataSkipped,
-                 "Error: attempting to enable the packet metadata "
-                 "subsystem too late in the simulation, which is not allowed.\n"
-                 "A common cause for this problem is to enable ASCII tracing "
-                 "after sending any packets.  One way to fix this problem is "
-                 "to call ns3::PacketMetadata::Enable () near the beginning of"
-                 " the program, before any packets are sent.");
+  NS_ASSERT_MSG (!m_metadataSkipped, "Error: attempting to enable the packet metadata "
+                                     "subsystem too late in the simulation, which is not allowed.\n"
+                                     "A common cause for this problem is to enable ASCII tracing "
+                                     "after sending any packets.  One way to fix this problem is "
+                                     "to call ns3::PacketMetadata::Enable () near the beginning of"
+                                     " the program, before any packets are sent.");
   m_enable = true;
 }
 
@@ -74,7 +75,7 @@ void
 PacketMetadata::ReserveCopy (uint32_t size)
 {
   NS_LOG_FUNCTION (this << size);
-  struct PacketMetadata::Data *newData = PacketMetadata::Create (m_used + size);
+  struct PacketMetadata::Data* newData = PacketMetadata::Create (m_used + size);
   memcpy (newData->m_data, m_data->m_data, m_used);
   newData->m_dirtyEnd = m_used;
   m_data->m_count--;
@@ -85,7 +86,7 @@ PacketMetadata::ReserveCopy (uint32_t size)
   m_data = newData;
   if (m_head != 0xffff)
     {
-      uint8_t *start;
+      uint8_t* start;
       NS_ASSERT (m_tail != 0xffff);
       // clear the next field of the tail
       start = &m_data->m_data[m_tail];
@@ -100,10 +101,8 @@ PacketMetadata::Reserve (uint32_t size)
 {
   NS_LOG_FUNCTION (this << size);
   NS_ASSERT (m_data != 0);
-  if (m_data->m_size >= m_used + size &&
-      (m_head == 0xffff ||
-       m_data->m_count == 1 ||
-       m_data->m_dirtyEnd == m_used))
+  if (m_data->m_size >= m_used + size
+      && (m_head == 0xffff || m_data->m_count == 1 || m_data->m_dirtyEnd == m_used))
     {
       /* enough room, not dirty. */
     }
@@ -184,10 +183,10 @@ PacketMetadata::GetUleb128Size (uint32_t value) const
   return 5;
 }
 uint32_t
-PacketMetadata::ReadUleb128 (const uint8_t **pBuffer) const
+PacketMetadata::ReadUleb128 (const uint8_t** pBuffer) const
 {
   NS_LOG_FUNCTION (this << &pBuffer);
-  const uint8_t *buffer = *pBuffer;
+  const uint8_t* buffer = *pBuffer;
   uint32_t result;
   uint8_t byte;
 
@@ -234,7 +233,7 @@ PacketMetadata::ReadUleb128 (const uint8_t **pBuffer) const
 }
 
 void
-PacketMetadata::Append16 (uint16_t value, uint8_t *buffer)
+PacketMetadata::Append16 (uint16_t value, uint8_t* buffer)
 {
   NS_LOG_FUNCTION (this << value << &buffer);
   buffer[0] = value & 0xff;
@@ -242,7 +241,7 @@ PacketMetadata::Append16 (uint16_t value, uint8_t *buffer)
   buffer[1] = value;
 }
 void
-PacketMetadata::Append32 (uint32_t value,  uint8_t *buffer)
+PacketMetadata::Append32 (uint32_t value, uint8_t* buffer)
 {
   NS_LOG_FUNCTION (this << value << &buffer);
   buffer[0] = value & 0xff;
@@ -252,7 +251,7 @@ PacketMetadata::Append32 (uint32_t value,  uint8_t *buffer)
 }
 
 void
-PacketMetadata::AppendValueExtra (uint32_t value, uint8_t *buffer)
+PacketMetadata::AppendValueExtra (uint32_t value, uint8_t* buffer)
 {
   NS_LOG_FUNCTION (this << value << &buffer);
   if (value < 0x200000)
@@ -298,7 +297,7 @@ PacketMetadata::AppendValueExtra (uint32_t value, uint8_t *buffer)
 }
 
 void
-PacketMetadata::AppendValue (uint32_t value, uint8_t *buffer)
+PacketMetadata::AppendValue (uint32_t value, uint8_t* buffer)
 {
   NS_LOG_FUNCTION (this << value << &buffer);
   if (value < 0x80)
@@ -331,7 +330,7 @@ PacketMetadata::UpdateTail (uint16_t written)
     {
       NS_ASSERT (m_tail != 0xffff);
       // overwrite the next field of the previous tail of the list.
-      uint8_t *previousTail = &m_data->m_data[m_tail];
+      uint8_t* previousTail = &m_data->m_data[m_tail];
       Append16 (m_used, previousTail);
       // update the tail of the list to the new node.
       m_tail = m_used;
@@ -342,7 +341,6 @@ PacketMetadata::UpdateTail (uint16_t written)
   m_used += written;
   m_data->m_dirtyEnd = m_used;
 }
-
 
 void
 PacketMetadata::UpdateHead (uint16_t written)
@@ -358,7 +356,7 @@ PacketMetadata::UpdateHead (uint16_t written)
     {
       NS_ASSERT (m_head != 0xffff);
       // overwrite the prev field of the previous head of the list.
-      uint8_t *previousHead = &m_data->m_data[m_head + 2];
+      uint8_t* previousHead = &m_data->m_data[m_head + 2];
       Append16 (m_used, previousHead);
       // update the head of list to the new node.
       m_head = m_used;
@@ -371,22 +369,21 @@ PacketMetadata::UpdateHead (uint16_t written)
 }
 
 uint16_t
-PacketMetadata::AddSmall (const struct PacketMetadata::SmallItem *item)
+PacketMetadata::AddSmall (const struct PacketMetadata::SmallItem* item)
 {
-  NS_LOG_FUNCTION (this << item->next << item->prev << item->typeUid << item->size << item->chunkUid);
+  NS_LOG_FUNCTION (this << item->next << item->prev << item->typeUid << item->size
+                        << item->chunkUid);
   NS_ASSERT (m_data != 0);
   NS_ASSERT (m_used != item->prev && m_used != item->next);
   uint32_t typeUidSize = GetUleb128Size (item->typeUid);
   uint32_t sizeSize = GetUleb128Size (item->size);
-  uint32_t n =  2 + 2 + typeUidSize + sizeSize + 2;
-  if (m_used + n > m_data->m_size ||
-      (m_head != 0xffff &&
-       m_data->m_count != 1 &&
-       m_used != m_data->m_dirtyEnd))
+  uint32_t n = 2 + 2 + typeUidSize + sizeSize + 2;
+  if (m_used + n > m_data->m_size
+      || (m_head != 0xffff && m_data->m_count != 1 && m_used != m_data->m_dirtyEnd))
     {
       ReserveCopy (n);
     }
-  uint8_t *buffer = &m_data->m_data[m_used];
+  uint8_t* buffer = &m_data->m_data[m_used];
   Append16 (item->next, buffer);
   buffer += 2;
   Append16 (item->prev, buffer);
@@ -400,15 +397,14 @@ PacketMetadata::AddSmall (const struct PacketMetadata::SmallItem *item)
 }
 
 uint16_t
-PacketMetadata::AddBig (uint32_t next, uint32_t prev,
-                        const PacketMetadata::SmallItem *item,
-                        const PacketMetadata::ExtraItem *extraItem)
+PacketMetadata::AddBig (uint32_t next, uint32_t prev, const PacketMetadata::SmallItem* item,
+                        const PacketMetadata::ExtraItem* extraItem)
 {
-  NS_LOG_FUNCTION (this << next << prev <<
-                   item->next << item->prev << item->typeUid << item->size << item->chunkUid <<
-                   extraItem->fragmentStart << extraItem->fragmentEnd << extraItem->packetUid);
+  NS_LOG_FUNCTION (this << next << prev << item->next << item->prev << item->typeUid << item->size
+                        << item->chunkUid << extraItem->fragmentStart << extraItem->fragmentEnd
+                        << extraItem->packetUid);
   NS_ASSERT (m_data != 0);
-  uint32_t typeUid = ((item->typeUid & 0x1) == 0x1) ? item->typeUid : item->typeUid+1;
+  uint32_t typeUid = ((item->typeUid & 0x1) == 0x1) ? item->typeUid : item->typeUid + 1;
   NS_ASSERT (m_used != prev && m_used != next);
 
   uint32_t typeUidSize = GetUleb128Size (typeUid);
@@ -417,15 +413,13 @@ PacketMetadata::AddBig (uint32_t next, uint32_t prev,
   uint32_t fragEndSize = GetUleb128Size (extraItem->fragmentEnd);
   uint32_t n = 2 + 2 + typeUidSize + sizeSize + 2 + fragStartSize + fragEndSize + 4;
 
-  if (m_used + n > m_data->m_size ||
-      (m_head != 0xffff &&
-       m_data->m_count != 1 &&
-       m_used != m_data->m_dirtyEnd))
+  if (m_used + n > m_data->m_size
+      || (m_head != 0xffff && m_data->m_count != 1 && m_used != m_data->m_dirtyEnd))
     {
       ReserveCopy (n);
     }
 
-  uint8_t *buffer = &m_data->m_data[m_used];
+  uint8_t* buffer = &m_data->m_data[m_used];
 
   Append16 (next, buffer);
   buffer += 2;
@@ -447,14 +441,12 @@ PacketMetadata::AddBig (uint32_t next, uint32_t prev,
 }
 
 void
-PacketMetadata::ReplaceTail (PacketMetadata::SmallItem *item,
-                             PacketMetadata::ExtraItem *extraItem,
+PacketMetadata::ReplaceTail (PacketMetadata::SmallItem* item, PacketMetadata::ExtraItem* extraItem,
                              uint32_t available)
 {
-  NS_LOG_FUNCTION (this <<
-                   item->next << item->prev << item->typeUid << item->size << item->chunkUid <<
-                   extraItem->fragmentStart << extraItem->fragmentEnd << extraItem->packetUid <<
-                   available);
+  NS_LOG_FUNCTION (this << item->next << item->prev << item->typeUid << item->size << item->chunkUid
+                        << extraItem->fragmentStart << extraItem->fragmentEnd
+                        << extraItem->packetUid << available);
 
   NS_ASSERT (m_data != 0);
   /* If the tail we want to replace is located at the end of the data array,
@@ -462,23 +454,21 @@ PacketMetadata::ReplaceTail (PacketMetadata::SmallItem *item,
    * we can try to use that extra space to avoid falling in the slow
    * path below.
    */
-  if (m_tail + available == m_used &&
-      m_used == m_data->m_dirtyEnd)
+  if (m_tail + available == m_used && m_used == m_data->m_dirtyEnd)
     {
       available = m_data->m_size - m_tail;
     }
 
-  uint32_t typeUid = ((item->typeUid & 0x1) == 0x1) ? item->typeUid : item->typeUid+1;
+  uint32_t typeUid = ((item->typeUid & 0x1) == 0x1) ? item->typeUid : item->typeUid + 1;
   uint32_t typeUidSize = GetUleb128Size (typeUid);
   uint32_t sizeSize = GetUleb128Size (item->size);
   uint32_t fragStartSize = GetUleb128Size (extraItem->fragmentStart);
   uint32_t fragEndSize = GetUleb128Size (extraItem->fragmentEnd);
   uint32_t n = 2 + 2 + typeUidSize + sizeSize + 2 + fragStartSize + fragEndSize + 4;
 
-  if (available >= n &&
-      m_data->m_count == 1)
+  if (available >= n && m_data->m_count == 1)
     {
-      uint8_t *buffer = &m_data->m_data[m_tail];
+      uint8_t* buffer = &m_data->m_data[m_tail];
       Append16 (item->next, buffer);
       buffer += 2;
       Append16 (item->prev, buffer);
@@ -494,7 +484,7 @@ PacketMetadata::ReplaceTail (PacketMetadata::SmallItem *item,
       AppendValue (extraItem->fragmentEnd, buffer);
       buffer += fragEndSize;
       Append32 (extraItem->packetUid, buffer);
-      m_used = std::max (m_used, (uint16_t)(buffer - &m_data->m_data[0]));
+      m_used = std::max (m_used, (uint16_t) (buffer - &m_data->m_data[0]));
       m_data->m_dirtyEnd = m_used;
       return;
     }
@@ -511,8 +501,7 @@ PacketMetadata::ReplaceTail (PacketMetadata::SmallItem *item,
       struct PacketMetadata::SmallItem tmpItem;
       PacketMetadata::ExtraItem tmpExtraItem;
       ReadItems (current, &tmpItem, &tmpExtraItem);
-      uint16_t written = h.AddBig (0xffff, h.m_tail,
-                                   &tmpItem, &tmpExtraItem);
+      uint16_t written = h.AddBig (0xffff, h.m_tail, &tmpItem, &tmpExtraItem);
       h.UpdateTail (written);
       current = tmpItem.next;
     }
@@ -523,17 +512,15 @@ PacketMetadata::ReplaceTail (PacketMetadata::SmallItem *item,
   *this = h;
 }
 
-
 uint32_t
-PacketMetadata::ReadItems (uint16_t current,
-                           struct PacketMetadata::SmallItem *item,
-                           struct PacketMetadata::ExtraItem *extraItem) const
+PacketMetadata::ReadItems (uint16_t current, struct PacketMetadata::SmallItem* item,
+                           struct PacketMetadata::ExtraItem* extraItem) const
 {
-  NS_LOG_FUNCTION (this << current << item->chunkUid << item->prev << item->next << item->size <<
-                        item->typeUid << extraItem->fragmentEnd << extraItem->fragmentStart <<
-                        extraItem->packetUid);
+  NS_LOG_FUNCTION (this << current << item->chunkUid << item->prev << item->next << item->size
+                        << item->typeUid << extraItem->fragmentEnd << extraItem->fragmentStart
+                        << extraItem->packetUid);
   NS_ASSERT (current <= m_data->m_size);
-  const uint8_t *buffer = &m_data->m_data[current];
+  const uint8_t* buffer = &m_data->m_data[current];
   item->next = buffer[0];
   item->next |= (buffer[1]) << 8;
   item->prev = buffer[2];
@@ -566,34 +553,34 @@ PacketMetadata::ReadItems (uint16_t current,
   return buffer - &m_data->m_data[current];
 }
 
-struct PacketMetadata::Data *
+struct PacketMetadata::Data*
 PacketMetadata::Create (uint32_t size)
 {
   NS_LOG_FUNCTION (size);
-  NS_LOG_LOGIC ("create size="<<size<<", max="<<m_maxSize);
+  NS_LOG_LOGIC ("create size=" << size << ", max=" << m_maxSize);
   if (size > m_maxSize)
     {
       m_maxSize = size;
     }
   while (!m_freeList.empty ())
     {
-      struct PacketMetadata::Data *data = m_freeList.back ();
+      struct PacketMetadata::Data* data = m_freeList.back ();
       m_freeList.pop_back ();
       if (data->m_size >= size)
         {
-          NS_LOG_LOGIC ("create found size="<<data->m_size);
+          NS_LOG_LOGIC ("create found size=" << data->m_size);
           data->m_count = 1;
           return data;
         }
-      NS_LOG_LOGIC ("create dealloc size="<<data->m_size);
+      NS_LOG_LOGIC ("create dealloc size=" << data->m_size);
       PacketMetadata::Deallocate (data);
     }
-  NS_LOG_LOGIC ("create alloc size="<<m_maxSize);
+  NS_LOG_LOGIC ("create alloc size=" << m_maxSize);
   return PacketMetadata::Allocate (m_maxSize);
 }
 
 void
-PacketMetadata::Recycle (struct PacketMetadata::Data *data)
+PacketMetadata::Recycle (struct PacketMetadata::Data* data)
 {
   NS_LOG_FUNCTION (data);
   if (!m_enable)
@@ -601,10 +588,9 @@ PacketMetadata::Recycle (struct PacketMetadata::Data *data)
       PacketMetadata::Deallocate (data);
       return;
     }
-  NS_LOG_LOGIC ("recycle size="<<data->m_size<<", list="<<m_freeList.size ());
+  NS_LOG_LOGIC ("recycle size=" << data->m_size << ", list=" << m_freeList.size ());
   NS_ASSERT (data->m_count == 0);
-  if (m_freeList.size () > 1000 ||
-      data->m_size < m_maxSize)
+  if (m_freeList.size () > 1000 || data->m_size < m_maxSize)
     {
       PacketMetadata::Deallocate (data);
     }
@@ -614,7 +600,7 @@ PacketMetadata::Recycle (struct PacketMetadata::Data *data)
     }
 }
 
-struct PacketMetadata::Data *
+struct PacketMetadata::Data*
 PacketMetadata::Allocate (uint32_t n)
 {
   NS_LOG_FUNCTION (n);
@@ -624,21 +610,20 @@ PacketMetadata::Allocate (uint32_t n)
       n = PACKET_METADATA_DATA_M_DATA_SIZE;
     }
   size += n - PACKET_METADATA_DATA_M_DATA_SIZE;
-  uint8_t *buf = new uint8_t [size];
-  struct PacketMetadata::Data *data = (struct PacketMetadata::Data *)buf;
+  uint8_t* buf = new uint8_t[size];
+  struct PacketMetadata::Data* data = (struct PacketMetadata::Data*)buf;
   data->m_size = n;
   data->m_count = 1;
   data->m_dirtyEnd = 0;
   return data;
 }
 void
-PacketMetadata::Deallocate (struct PacketMetadata::Data *data)
+PacketMetadata::Deallocate (struct PacketMetadata::Data* data)
 {
   NS_LOG_FUNCTION (data);
-  uint8_t *buf = (uint8_t *)data;
-  delete [] buf;
+  uint8_t* buf = (uint8_t*)data;
+  delete[] buf;
 }
-
 
 PacketMetadata
 PacketMetadata::CreateFragment (uint32_t start, uint32_t end) const
@@ -651,7 +636,7 @@ PacketMetadata::CreateFragment (uint32_t start, uint32_t end) const
 }
 
 void
-PacketMetadata::AddHeader (const Header &header, uint32_t size)
+PacketMetadata::AddHeader (const Header& header, uint32_t size)
 {
   NS_LOG_FUNCTION (this << &header << size);
   NS_ASSERT (IsStateOk ());
@@ -680,7 +665,7 @@ PacketMetadata::DoAddHeader (uint32_t uid, uint32_t size)
   UpdateHead (written);
 }
 void
-PacketMetadata::RemoveHeader (const Header &header, uint32_t size)
+PacketMetadata::RemoveHeader (const Header& header, uint32_t size)
 {
   uint32_t uid = header.GetInstanceTypeId ().GetUid () << 1;
   NS_LOG_FUNCTION (this << &header << size);
@@ -693,8 +678,7 @@ PacketMetadata::RemoveHeader (const Header &header, uint32_t size)
   struct PacketMetadata::SmallItem item;
   struct PacketMetadata::ExtraItem extraItem;
   uint32_t read = ReadItems (m_head, &item, &extraItem);
-  if ((item.typeUid & 0xfffffffe) != uid ||
-      item.size != size)
+  if ((item.typeUid & 0xfffffffe) != uid || item.size != size)
     {
       if (m_enableChecking)
         {
@@ -702,9 +686,7 @@ PacketMetadata::RemoveHeader (const Header &header, uint32_t size)
         }
       return;
     }
-  else if (item.typeUid != uid &&
-           (extraItem.fragmentStart != 0 ||
-            extraItem.fragmentEnd != size))
+  else if (item.typeUid != uid && (extraItem.fragmentStart != 0 || extraItem.fragmentEnd != size))
     {
       if (m_enableChecking)
         {
@@ -728,7 +710,7 @@ PacketMetadata::RemoveHeader (const Header &header, uint32_t size)
   NS_ASSERT (IsStateOk ());
 }
 void
-PacketMetadata::AddTrailer (const Trailer &trailer, uint32_t size)
+PacketMetadata::AddTrailer (const Trailer& trailer, uint32_t size)
 {
   uint32_t uid = trailer.GetInstanceTypeId ().GetUid () << 1;
   NS_LOG_FUNCTION (this << &trailer << size);
@@ -750,7 +732,7 @@ PacketMetadata::AddTrailer (const Trailer &trailer, uint32_t size)
   NS_ASSERT (IsStateOk ());
 }
 void
-PacketMetadata::RemoveTrailer (const Trailer &trailer, uint32_t size)
+PacketMetadata::RemoveTrailer (const Trailer& trailer, uint32_t size)
 {
   uint32_t uid = trailer.GetInstanceTypeId ().GetUid () << 1;
   NS_LOG_FUNCTION (this << &trailer << size);
@@ -763,8 +745,7 @@ PacketMetadata::RemoveTrailer (const Trailer &trailer, uint32_t size)
   struct PacketMetadata::SmallItem item;
   struct PacketMetadata::ExtraItem extraItem;
   uint32_t read = ReadItems (m_tail, &item, &extraItem);
-  if ((item.typeUid & 0xfffffffe) != uid ||
-      item.size != size)
+  if ((item.typeUid & 0xfffffffe) != uid || item.size != size)
     {
       if (m_enableChecking)
         {
@@ -772,9 +753,7 @@ PacketMetadata::RemoveTrailer (const Trailer &trailer, uint32_t size)
         }
       return;
     }
-  else if (item.typeUid != uid &&
-           (extraItem.fragmentStart != 0 ||
-            extraItem.fragmentEnd != size))
+  else if (item.typeUid != uid && (extraItem.fragmentStart != 0 || extraItem.fragmentEnd != size))
     {
       if (m_enableChecking)
         {
@@ -798,7 +777,7 @@ PacketMetadata::RemoveTrailer (const Trailer &trailer, uint32_t size)
   NS_ASSERT (IsStateOk ());
 }
 void
-PacketMetadata::AddAtEnd (PacketMetadata const&o)
+PacketMetadata::AddAtEnd (PacketMetadata const& o)
 {
   NS_LOG_FUNCTION (this << &o);
   NS_ASSERT (IsStateOk ());
@@ -833,11 +812,9 @@ PacketMetadata::AddAtEnd (PacketMetadata const&o)
   struct PacketMetadata::SmallItem item;
   PacketMetadata::ExtraItem extraItem;
   o.ReadItems (o.m_head, &item, &extraItem);
-  if (extraItem.packetUid == tailExtraItem.packetUid &&
-      item.typeUid == tailItem.typeUid &&
-      item.chunkUid == tailItem.chunkUid &&
-      item.size == tailItem.size &&
-      extraItem.fragmentStart == tailExtraItem.fragmentEnd)
+  if (extraItem.packetUid == tailExtraItem.packetUid && item.typeUid == tailItem.typeUid
+      && item.chunkUid == tailItem.chunkUid && item.size == tailItem.size
+      && extraItem.fragmentStart == tailExtraItem.fragmentEnd)
     {
       /* If the previous tail came from the same header as
        * the next item we want to append to our array, then,
@@ -924,21 +901,19 @@ PacketMetadata::RemoveAtStart (uint32_t start)
           PacketMetadata fragment (m_packetUid, 0);
           extraItem.fragmentStart += leftToRemove;
           leftToRemove = 0;
-          uint16_t written = fragment.AddBig (0xffff, fragment.m_tail,
-                                              &item, &extraItem);
+          uint16_t written = fragment.AddBig (0xffff, fragment.m_tail, &item, &extraItem);
           fragment.UpdateTail (written);
           while (current != 0xffff && current != m_tail)
             {
               current = item.next;
               ReadItems (current, &item, &extraItem);
-              written = fragment.AddBig (0xffff, fragment.m_tail,
-                                         &item, &extraItem);
+              written = fragment.AddBig (0xffff, fragment.m_tail, &item, &extraItem);
               fragment.UpdateTail (written);
             }
           *this = fragment;
         }
-      NS_ASSERT (item.size >= extraItem.fragmentEnd - extraItem.fragmentStart &&
-                 extraItem.fragmentStart <= extraItem.fragmentEnd);
+      NS_ASSERT (item.size >= extraItem.fragmentEnd - extraItem.fragmentStart
+                 && extraItem.fragmentStart <= extraItem.fragmentEnd);
       if (current == m_tail)
         {
           break;
@@ -989,21 +964,19 @@ PacketMetadata::RemoveAtEnd (uint32_t end)
           NS_ASSERT (extraItem.fragmentEnd > leftToRemove);
           extraItem.fragmentEnd -= leftToRemove;
           leftToRemove = 0;
-          uint16_t written = fragment.AddBig (fragment.m_head, 0xffff,
-                                              &item, &extraItem);
+          uint16_t written = fragment.AddBig (fragment.m_head, 0xffff, &item, &extraItem);
           fragment.UpdateHead (written);
           while (current != 0xffff && current != m_head)
             {
               current = item.prev;
               ReadItems (current, &item, &extraItem);
-              written = fragment.AddBig (fragment.m_head, 0xffff,
-                                         &item, &extraItem);
+              written = fragment.AddBig (fragment.m_head, 0xffff, &item, &extraItem);
               fragment.UpdateHead (written);
             }
           *this = fragment;
         }
-      NS_ASSERT (item.size >= extraItem.fragmentEnd - extraItem.fragmentStart &&
-                 extraItem.fragmentStart <= extraItem.fragmentEnd);
+      NS_ASSERT (item.size >= extraItem.fragmentEnd - extraItem.fragmentStart
+                 && extraItem.fragmentStart <= extraItem.fragmentEnd);
       if (current == m_head)
         {
           break;
@@ -1048,12 +1021,12 @@ PacketMetadata::BeginItem (Buffer buffer) const
   NS_LOG_FUNCTION (this << &buffer);
   return ItemIterator (this, buffer);
 }
-PacketMetadata::ItemIterator::ItemIterator (const PacketMetadata *metadata, Buffer buffer)
-  : m_metadata (metadata),
-    m_buffer (buffer),
-    m_current (metadata->m_head),
-    m_offset (0),
-    m_hasReadTail (false)
+PacketMetadata::ItemIterator::ItemIterator (const PacketMetadata* metadata, Buffer buffer)
+    : m_metadata (metadata)
+    , m_buffer (buffer)
+    , m_current (metadata->m_head)
+    , m_offset (0)
+    , m_hasReadTail (false)
 {
   NS_LOG_FUNCTION (this << metadata << &buffer);
 }
@@ -1192,10 +1165,12 @@ PacketMetadata::Serialize (uint8_t* buffer, uint32_t maxSize) const
   while (current != 0xffff)
     {
       ReadItems (current, &item, &extraItem);
-      NS_LOG_LOGIC ("bytesWritten=" << static_cast<uint32_t> (buffer - start) << ", typeUid="<<
-                    item.typeUid << ", size="<<item.size<<", chunkUid="<<item.chunkUid<<
-                    ", fragmentStart="<<extraItem.fragmentStart<<", fragmentEnd="<<
-                    extraItem.fragmentEnd<< ", packetUid="<<extraItem.packetUid);
+      NS_LOG_LOGIC ("bytesWritten=" << static_cast<uint32_t> (buffer - start)
+                                    << ", typeUid=" << item.typeUid << ", size=" << item.size
+                                    << ", chunkUid=" << item.chunkUid
+                                    << ", fragmentStart=" << extraItem.fragmentStart
+                                    << ", fragmentEnd=" << extraItem.fragmentEnd
+                                    << ", packetUid=" << extraItem.packetUid);
 
       uint32_t uid = (item.typeUid & 0xfffffffe) >> 1;
       if (uid != 0)
@@ -1209,8 +1184,8 @@ PacketMetadata::Serialize (uint8_t* buffer, uint32_t maxSize) const
             {
               return 0;
             }
-          buffer = AddToRaw (reinterpret_cast<const uint8_t *> (uidString.c_str ()),
-                             uidStringSize, start, buffer, maxSize);
+          buffer = AddToRaw (reinterpret_cast<const uint8_t*> (uidString.c_str ()), uidStringSize,
+                             start, buffer, maxSize);
           if (buffer == 0)
             {
               return 0;
@@ -1285,8 +1260,8 @@ PacketMetadata::Deserialize (const uint8_t* buffer, uint32_t size)
   buffer = ReadFromRawU64 (m_packetUid, start, buffer, size);
   desSize -= 8;
 
-  struct PacketMetadata::SmallItem item = {0};
-  struct PacketMetadata::ExtraItem extraItem = {0};
+  struct PacketMetadata::SmallItem item = { 0 };
+  struct PacketMetadata::ExtraItem extraItem = { 0 };
   while (desSize > 0)
     {
       uint32_t uidStringSize = 0;
@@ -1325,22 +1300,19 @@ PacketMetadata::Deserialize (const uint8_t* buffer, uint32_t size)
       desSize -= 4;
       buffer = ReadFromRawU64 (extraItem.packetUid, start, buffer, size);
       desSize -= 8;
-      NS_LOG_LOGIC ("size=" << size << ", typeUid="<<item.typeUid <<
-                    ", size="<<item.size<<", chunkUid="<<item.chunkUid<<
-                    ", fragmentStart="<<extraItem.fragmentStart<<", fragmentEnd="<<
-                    extraItem.fragmentEnd<< ", packetUid="<<extraItem.packetUid);
+      NS_LOG_LOGIC ("size=" << size << ", typeUid=" << item.typeUid << ", size=" << item.size
+                            << ", chunkUid=" << item.chunkUid << ", fragmentStart="
+                            << extraItem.fragmentStart << ", fragmentEnd=" << extraItem.fragmentEnd
+                            << ", packetUid=" << extraItem.packetUid);
       uint32_t tmp = AddBig (0xffff, m_tail, &item, &extraItem);
       UpdateTail (tmp);
     }
   NS_ASSERT (desSize == 0);
-  return (desSize !=0) ? 0 : 1;
+  return (desSize != 0) ? 0 : 1;
 }
 
 uint8_t*
-PacketMetadata::AddToRawU8 (const uint8_t& data,
-                            uint8_t* start,
-                            uint8_t* current,
-                            uint32_t maxSize)
+PacketMetadata::AddToRawU8 (const uint8_t& data, uint8_t* start, uint8_t* current, uint32_t maxSize)
 {
   NS_LOG_FUNCTION (static_cast<uint32_t> (data) << &start << &current << maxSize);
   // First check buffer overflow
@@ -1353,9 +1325,7 @@ PacketMetadata::AddToRawU8 (const uint8_t& data,
 }
 
 uint8_t*
-PacketMetadata::AddToRawU16 (const uint16_t& data,
-                             uint8_t* start,
-                             uint8_t* current,
+PacketMetadata::AddToRawU16 (const uint16_t& data, uint8_t* start, uint8_t* current,
                              uint32_t maxSize)
 {
   NS_LOG_FUNCTION (data << &start << &current << maxSize);
@@ -1369,9 +1339,7 @@ PacketMetadata::AddToRawU16 (const uint16_t& data,
 }
 
 uint8_t*
-PacketMetadata::AddToRawU32 (const uint32_t& data,
-                             uint8_t* start,
-                             uint8_t* current,
+PacketMetadata::AddToRawU32 (const uint32_t& data, uint8_t* start, uint8_t* current,
                              uint32_t maxSize)
 {
   NS_LOG_FUNCTION (data << &start << &current << maxSize);
@@ -1385,9 +1353,7 @@ PacketMetadata::AddToRawU32 (const uint32_t& data,
 }
 
 uint8_t*
-PacketMetadata::AddToRawU64 (const uint64_t& data,
-                             uint8_t* start,
-                             uint8_t* current,
+PacketMetadata::AddToRawU64 (const uint64_t& data, uint8_t* start, uint8_t* current,
                              uint32_t maxSize)
 {
   NS_LOG_FUNCTION (data << &start << &current << maxSize);
@@ -1401,10 +1367,7 @@ PacketMetadata::AddToRawU64 (const uint64_t& data,
 }
 
 uint8_t*
-PacketMetadata::AddToRaw (const uint8_t* data,
-                          uint32_t dataSize,
-                          uint8_t* start,
-                          uint8_t* current,
+PacketMetadata::AddToRaw (const uint8_t* data, uint32_t dataSize, uint8_t* start, uint8_t* current,
                           uint32_t maxSize)
 {
   NS_LOG_FUNCTION (&data << dataSize << &start << &current << maxSize);
@@ -1418,9 +1381,7 @@ PacketMetadata::AddToRaw (const uint8_t* data,
 }
 
 uint8_t*
-PacketMetadata::ReadFromRawU8 (uint8_t& data,
-                               const uint8_t* start,
-                               const uint8_t* current,
+PacketMetadata::ReadFromRawU8 (uint8_t& data, const uint8_t* start, const uint8_t* current,
                                uint32_t maxSize)
 {
   NS_LOG_FUNCTION (static_cast<uint32_t> (data) << &start << &current << maxSize);
@@ -1430,13 +1391,11 @@ PacketMetadata::ReadFromRawU8 (uint8_t& data,
       return 0;
     }
   memcpy (&data, current, sizeof (uint8_t));
-  return const_cast<uint8_t *> (current) + sizeof (uint8_t);
+  return const_cast<uint8_t*> (current) + sizeof (uint8_t);
 }
 
 uint8_t*
-PacketMetadata::ReadFromRawU16 (uint16_t& data,
-                                const uint8_t* start,
-                                const uint8_t* current,
+PacketMetadata::ReadFromRawU16 (uint16_t& data, const uint8_t* start, const uint8_t* current,
                                 uint32_t maxSize)
 {
   NS_LOG_FUNCTION (data << &start << &current << maxSize);
@@ -1446,13 +1405,11 @@ PacketMetadata::ReadFromRawU16 (uint16_t& data,
       return 0;
     }
   memcpy (&data, current, sizeof (uint16_t));
-  return const_cast<uint8_t *> (current) + sizeof (uint16_t);
+  return const_cast<uint8_t*> (current) + sizeof (uint16_t);
 }
 
 uint8_t*
-PacketMetadata::ReadFromRawU32 (uint32_t& data,
-                                const uint8_t* start,
-                                const uint8_t* current,
+PacketMetadata::ReadFromRawU32 (uint32_t& data, const uint8_t* start, const uint8_t* current,
                                 uint32_t maxSize)
 {
   NS_LOG_FUNCTION (data << &start << &current << maxSize);
@@ -1462,25 +1419,21 @@ PacketMetadata::ReadFromRawU32 (uint32_t& data,
       return 0;
     }
   memcpy (&data, current, sizeof (uint32_t));
-  return const_cast<uint8_t *> (current) + sizeof (uint32_t);
+  return const_cast<uint8_t*> (current) + sizeof (uint32_t);
 }
 
 uint8_t*
-PacketMetadata::ReadFromRawU64 (uint64_t& data,
-                                const uint8_t* start,
-                                const uint8_t* current,
+PacketMetadata::ReadFromRawU64 (uint64_t& data, const uint8_t* start, const uint8_t* current,
                                 uint32_t maxSize)
 {
   NS_LOG_FUNCTION (data << &start << &current << maxSize);
   // First check buffer underflow
-  if ((uint32_t)((current + sizeof (uint64_t) - start)) > maxSize)
+  if ((uint32_t) ((current + sizeof (uint64_t) - start)) > maxSize)
     {
       return 0;
     }
   memcpy (&data, current, sizeof (uint64_t));
-  return const_cast<uint8_t *> (current) + sizeof (uint64_t);
+  return const_cast<uint8_t*> (current) + sizeof (uint64_t);
 }
 
-
 } // namespace ns3
-

@@ -23,8 +23,8 @@
 
 #include "ns3/trailer.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * The length in octects of the IEEE 802.11 MAC FCS field
  */
@@ -47,12 +47,12 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_MAC_TRAILER_H */

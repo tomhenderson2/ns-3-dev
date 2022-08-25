@@ -16,30 +16,30 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <iomanip>
-
-#include "ns3/log.h"
 #include "ns3/abort.h"
-#include "ns3/test.h"
-#include "ns3/pcap-file.h"
 #include "ns3/config.h"
-#include "ns3/string.h"
-#include "ns3/uinteger.h"
 #include "ns3/data-rate.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/point-to-point-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/tcp-socket-factory.h"
-#include "ns3/node-container.h"
-#include "ns3/simulator.h"
 #include "ns3/error-model.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/log.h"
+#include "ns3/node-container.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/pcap-file.h"
+#include "ns3/point-to-point-helper.h"
 #include "ns3/pointer.h"
-#include "ns3tcp-socket-writer.h"
-#include "ns3/tcp-westwood.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
 #include "ns3/tcp-header.h"
+#include "ns3/tcp-socket-factory.h"
+#include "ns3/tcp-westwood.h"
+#include "ns3/test.h"
+#include "ns3/uinteger.h"
+#include "ns3tcp-socket-writer.h"
+
+#include <iomanip>
 
 using namespace ns3;
 
@@ -54,11 +54,12 @@ NS_LOG_COMPONENT_DEFINE ("Ns3TcpLossTest");
 // revised vectors are the correct ones.  In other words, don't simply
 // enable this to true to clear a failing test without looking at the
 // results closely.
-const bool WRITE_VECTORS = false;           //!< Set to true to write response vectors.
-const bool WRITE_PCAP = false;              //!< Set to true to write out pcap.
-const bool WRITE_LOGGING = false;           //!< Set to true to write logging.
-const uint32_t PCAP_LINK_TYPE = 1187373557; //!< Some large random number -- we use to verify data was written by this program.
-const uint32_t PCAP_SNAPLEN   = 64;         //!< Don't bother to save much data.
+const bool WRITE_VECTORS = false; //!< Set to true to write response vectors.
+const bool WRITE_PCAP = false; //!< Set to true to write out pcap.
+const bool WRITE_LOGGING = false; //!< Set to true to write logging.
+const uint32_t PCAP_LINK_TYPE = 1187373557; //!< Some large random number -- we use to verify data
+                                            //!< was written by this program.
+const uint32_t PCAP_SNAPLEN = 64; //!< Don't bother to save much data.
 
 /**
  * \ingroup system-tests-tcp
@@ -87,16 +88,16 @@ private:
   virtual void DoTeardown (void);
 
   Ptr<OutputStreamWrapper> m_osw; //!< The output stream.
-  std::string m_pcapFilename;     //!< The PCAP filename.
-  PcapFile m_pcapFile;            //!< The PCAP ffile.
-  uint32_t m_testCase;            //!< Testcase number.
-  uint32_t m_totalTxBytes;        //!< Total number of bytes to send.
-  uint32_t m_currentTxBytes;      //!< Current number of bytes sent.
-  bool m_writeVectors;            //!< True if response vectors have to be written (and not read).
-  bool m_writeResults;            //!< True if write PCAP files.
-  bool m_writeLogging;            //!< True if write logging.
-  bool m_needToClose;             //!< Check if the sending socket need to be closed.
-  std::string m_tcpModel;         //!< The TCP model name.
+  std::string m_pcapFilename; //!< The PCAP filename.
+  PcapFile m_pcapFile; //!< The PCAP ffile.
+  uint32_t m_testCase; //!< Testcase number.
+  uint32_t m_totalTxBytes; //!< Total number of bytes to send.
+  uint32_t m_currentTxBytes; //!< Current number of bytes sent.
+  bool m_writeVectors; //!< True if response vectors have to be written (and not read).
+  bool m_writeResults; //!< True if write PCAP files.
+  bool m_writeLogging; //!< True if write logging.
+  bool m_needToClose; //!< Check if the sending socket need to be closed.
+  std::string m_tcpModel; //!< The TCP model name.
 
   /**
    * Check that the transmitted packets are consitent with the trace.
@@ -130,32 +131,31 @@ private:
    * \param servPort The TCP port of the server (i.e., the destination port).
    */
   void StartFlow (Ptr<Socket> localSocket, Ipv4Address servAddress, uint16_t servPort);
-
 };
 
 Ns3TcpLossTestCase::Ns3TcpLossTestCase ()
-  : TestCase ("Check the operation of the TCP state machine for several cases"),
-    m_testCase (0),
-    m_totalTxBytes (200000),
-    m_currentTxBytes (0),
-    m_writeVectors (WRITE_VECTORS),
-    m_writeResults (WRITE_PCAP),
-    m_writeLogging (WRITE_LOGGING),
-    m_needToClose (true),
-    m_tcpModel ("ns3::TcpWestwood")
+    : TestCase ("Check the operation of the TCP state machine for several cases")
+    , m_testCase (0)
+    , m_totalTxBytes (200000)
+    , m_currentTxBytes (0)
+    , m_writeVectors (WRITE_VECTORS)
+    , m_writeResults (WRITE_PCAP)
+    , m_writeLogging (WRITE_LOGGING)
+    , m_needToClose (true)
+    , m_tcpModel ("ns3::TcpWestwood")
 {
 }
 
 Ns3TcpLossTestCase::Ns3TcpLossTestCase (std::string tcpModel, uint32_t testCase)
-  : TestCase ("Check the behaviour of TCP upon packet losses"),
-    m_testCase (testCase),
-    m_totalTxBytes (200000),
-    m_currentTxBytes (0),
-    m_writeVectors (WRITE_VECTORS),
-    m_writeResults (WRITE_PCAP),
-    m_writeLogging (WRITE_LOGGING),
-    m_needToClose (true),
-    m_tcpModel (tcpModel)
+    : TestCase ("Check the behaviour of TCP upon packet losses")
+    , m_testCase (testCase)
+    , m_totalTxBytes (200000)
+    , m_currentTxBytes (0)
+    , m_writeVectors (WRITE_VECTORS)
+    , m_writeResults (WRITE_PCAP)
+    , m_writeLogging (WRITE_LOGGING)
+    , m_needToClose (true)
+    , m_tcpModel (tcpModel)
 {
 }
 
@@ -167,7 +167,8 @@ Ns3TcpLossTestCase::DoSetup (void)
   // This test was written with initial window of 1 segment
   Config::SetDefault ("ns3::TcpSocket::InitialCwnd", UintegerValue (1));
   // This test was written with the TCP Classic Recovery algorithm
-  Config::SetDefault ("ns3::TcpL4Protocol::RecoveryType", TypeIdValue (TypeId (ns3::TcpClassicRecovery::GetTypeId ())));
+  Config::SetDefault ("ns3::TcpL4Protocol::RecoveryType",
+                      TypeIdValue (TypeId (ns3::TcpClassicRecovery::GetTypeId ())));
 
   //
   // We expect there to be a file called ns3tcp-state-response-vectors.pcap in
@@ -186,8 +187,7 @@ Ns3TcpLossTestCase::DoSetup (void)
     {
       m_pcapFile.Open (m_pcapFilename, std::ios::in | std::ios::binary);
       NS_ABORT_MSG_UNLESS (m_pcapFile.GetDataLinkType () == PCAP_LINK_TYPE,
-                           "Wrong response vectors in directory: opening " <<
-                           m_pcapFilename);
+                           "Wrong response vectors in directory: opening " << m_pcapFilename);
     }
 }
 
@@ -221,9 +221,7 @@ Ns3TcpLossTestCase::Ipv4L3Tx (std::string, Ptr<const Packet> packet, Ptr<Ipv4>, 
       Time tNow = Simulator::Now ();
       int64_t tMicroSeconds = tNow.GetMicroSeconds ();
 
-
-      m_pcapFile.Write (uint32_t (tMicroSeconds / 1000000),
-                        uint32_t (tMicroSeconds % 1000000),
+      m_pcapFile.Write (uint32_t (tMicroSeconds / 1000000), uint32_t (tMicroSeconds % 1000000),
                         received);
     }
   else
@@ -234,11 +232,12 @@ Ns3TcpLossTestCase::Ipv4L3Tx (std::string, Ptr<const Packet> packet, Ptr<Ipv4>, 
       //
       uint8_t expectedBuffer[PCAP_SNAPLEN];
       uint32_t tsSec, tsUsec, inclLen, origLen, readLen;
-      m_pcapFile.Read (expectedBuffer, sizeof(expectedBuffer), tsSec, tsUsec, inclLen, origLen, readLen);
+      m_pcapFile.Read (expectedBuffer, sizeof (expectedBuffer), tsSec, tsUsec, inclLen, origLen,
+                       readLen);
 
       NS_LOG_INFO ("read " << readLen << " bytes");
 
-      uint8_t *actual = new uint8_t[readLen];
+      uint8_t* actual = new uint8_t[readLen];
       received->CopyData (actual, readLen);
 
       int result = memcmp (actual, expectedBuffer, readLen);
@@ -251,14 +250,15 @@ Ns3TcpLossTestCase::Ipv4L3Tx (std::string, Ptr<const Packet> packet, Ptr<Ipv4>, 
 
       NS_LOG_DEBUG ("Expected " << expectedHeader << " received: " << receivedHeader);
 
-      delete [] actual;
+      delete[] actual;
 
       //
       // Avoid streams of errors -- only report the first.
       //
       if (IsStatusSuccess ())
         {
-          NS_TEST_EXPECT_MSG_EQ (result, 0, "Expected data comparison error: " << m_tcpModel << "-" << m_testCase);
+          NS_TEST_EXPECT_MSG_EQ (
+              result, 0, "Expected data comparison error: " << m_tcpModel << "-" << m_testCase);
         }
     }
 }
@@ -268,9 +268,8 @@ Ns3TcpLossTestCase::CwndTracer (uint32_t oldval, uint32_t newval)
 {
   if (m_writeLogging)
     {
-      *(m_osw->GetStream ()) << "Moving cwnd from " << oldval << " to " << newval
-                             << " at time " << Simulator::Now ().GetSeconds ()
-                             << " seconds" << std::endl;
+      *(m_osw->GetStream ()) << "Moving cwnd from " << oldval << " to " << newval << " at time "
+                             << Simulator::Now ().GetSeconds () << " seconds" << std::endl;
     }
 }
 
@@ -293,19 +292,17 @@ Ns3TcpLossTestCase::WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t)
         }
       if (m_writeLogging)
         {
-          std::clog << "Submitting " << toWrite
-                    << " bytes to TCP socket" << std::endl;
+          std::clog << "Submitting " << toWrite << " bytes to TCP socket" << std::endl;
         }
       int amountSent = localSocket->Send (0, toWrite, 0);
-      NS_ASSERT (amountSent > 0);  // Given GetTxAvailable() non-zero, amountSent should not be zero
+      NS_ASSERT (amountSent > 0); // Given GetTxAvailable() non-zero, amountSent should not be zero
       m_currentTxBytes += amountSent;
     }
   if (m_needToClose)
     {
       if (m_writeLogging)
         {
-          std::clog << "Close socket at "
-                    <<  Simulator::Now ().GetSeconds () << std::endl;
+          std::clog << "Close socket at " << Simulator::Now ().GetSeconds () << std::endl;
         }
       localSocket->Close ();
       m_needToClose = false;
@@ -313,22 +310,17 @@ Ns3TcpLossTestCase::WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t)
 }
 
 void
-Ns3TcpLossTestCase::StartFlow (Ptr<Socket> localSocket,
-                               Ipv4Address servAddress,
-                               uint16_t servPort)
+Ns3TcpLossTestCase::StartFlow (Ptr<Socket> localSocket, Ipv4Address servAddress, uint16_t servPort)
 {
   if (m_writeLogging)
     {
-      std::clog << "Starting flow at time "
-                <<  Simulator::Now ().GetSeconds () << std::endl;
+      std::clog << "Starting flow at time " << Simulator::Now ().GetSeconds () << std::endl;
     }
   localSocket->Connect (InetSocketAddress (servAddress, servPort)); // connect
 
   // tell the tcp implementation to call WriteUntilBufferFull again
   // if we blocked and new tx buffer space becomes available
-  localSocket->SetSendCallback (MakeCallback
-                                  (&Ns3TcpLossTestCase::WriteUntilBufferFull,
-                                  this));
+  localSocket->SetSendCallback (MakeCallback (&Ns3TcpLossTestCase::WriteUntilBufferFull, this));
   WriteUntilBufferFull (localSocket, localSocket->GetTxAvailable ());
 }
 
@@ -351,13 +343,11 @@ Ns3TcpLossTestCase::DoRun (void)
     {
       Config::SetDefault ("ns3::TcpL4Protocol::SocketType",
                           TypeIdValue (TcpWestwood::GetTypeId ()));
-      Config::SetDefault ("ns3::TcpWestwood::ProtocolType",
-                          EnumValue (TcpWestwood::WESTWOODPLUS));
+      Config::SetDefault ("ns3::TcpWestwood::ProtocolType", EnumValue (TcpWestwood::WESTWOODPLUS));
     }
   else
     {
-      Config::SetDefault ("ns3::TcpL4Protocol::SocketType",
-                          StringValue (tcpModel.str ()));
+      Config::SetDefault ("ns3::TcpL4Protocol::SocketType", StringValue (tcpModel.str ()));
     }
 
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (1000));
@@ -426,18 +416,14 @@ Ns3TcpLossTestCase::DoRun (void)
   // registering callbacks in function StarFlow().
   Ptr<Socket> localSocket = Socket::CreateSocket (s1r1.Get (0), TcpSocketFactory::GetTypeId ());
   localSocket->Bind ();
-  Simulator::ScheduleNow (&Ns3TcpLossTestCase::StartFlow,
-                          this,
-                          localSocket,
-                          ipInterfs.GetAddress (1),
-                          servPort);
+  Simulator::ScheduleNow (&Ns3TcpLossTestCase::StartFlow, this, localSocket,
+                          ipInterfs.GetAddress (1), servPort);
 
   Config::Connect ("/NodeList/0/$ns3::Ipv4L3Protocol/Tx",
                    MakeCallback (&Ns3TcpLossTestCase::Ipv4L3Tx, this));
 
-  Config::ConnectWithoutContext
-    ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
-    MakeCallback (&Ns3TcpLossTestCase::CwndTracer, this));
+  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+                                 MakeCallback (&Ns3TcpLossTestCase::CwndTracer, this));
 
   ////////////////////////////////////////////////////////
   // Set up loss model at node k1
@@ -518,11 +504,11 @@ public:
 };
 
 Ns3TcpLossTestSuite::Ns3TcpLossTestSuite ()
-  : TestSuite ("ns3-tcp-loss", SYSTEM)
+    : TestSuite ("ns3-tcp-loss", SYSTEM)
 {
   // We can't use NS_TEST_SOURCEDIR variable here because we use subdirectories
   SetDataDir ("src/test/ns3tcp/response-vectors");
-  Packet::EnablePrinting ();  // Enable packet metadata for all test cases
+  Packet::EnablePrinting (); // Enable packet metadata for all test cases
 
   AddTestCase (new Ns3TcpLossTestCase ("NewReno", 0), TestCase::QUICK);
   AddTestCase (new Ns3TcpLossTestCase ("NewReno", 1), TestCase::QUICK);
@@ -541,9 +527,7 @@ Ns3TcpLossTestSuite::Ns3TcpLossTestSuite ()
   AddTestCase (new Ns3TcpLossTestCase ("WestwoodPlus", 2), TestCase::QUICK);
   AddTestCase (new Ns3TcpLossTestCase ("WestwoodPlus", 3), TestCase::QUICK);
   AddTestCase (new Ns3TcpLossTestCase ("WestwoodPlus", 4), TestCase::QUICK);
-
 }
 
 /// Do not forget to allocate an instance of this TestSuite.
 static Ns3TcpLossTestSuite g_ns3TcpLossTestSuite;
-

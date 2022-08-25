@@ -23,8 +23,8 @@
 
 #include "ns3/buffer.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wifi
  *
@@ -132,7 +132,6 @@ public:
    */
   Buffer::Iterator Deserialize (Buffer::Iterator start);
 
-
 private:
   /**
    * Check if bit n is set to 1.
@@ -159,6 +158,6 @@ private:
   uint16_t m_capability; ///< capability
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* CAPABILITY_INFORMATION_H */

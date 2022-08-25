@@ -24,11 +24,12 @@
 #include "ns3/nstime.h"
 #include "wifi-mac-header.h"
 #include "wifi-mac-queue-item.h"
-#include <vector>
+
 #include <set>
+#include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 class Packet;
 
 /**
@@ -48,7 +49,7 @@ public:
    * \param p the payload of the MPDU.
    * \param header the Wifi MAC header of the MPDU.
    */
-  WifiPsdu (Ptr<const Packet> p, const WifiMacHeader & header);
+  WifiPsdu (Ptr<const Packet> p, const WifiMacHeader& header);
 
   /**
    * Create a PSDU storing an MPDU or S-MPDU. Typically used for QoS data
@@ -100,14 +101,14 @@ public:
    * \param i index in the list of MPDUs
    * \return the header of the i-th MPDU.
    */
-  const WifiMacHeader & GetHeader (std::size_t i) const;
+  const WifiMacHeader& GetHeader (std::size_t i) const;
 
   /**
    * \brief Get the header of the i-th MPDU
    * \param i index in the list of MPDUs
    * \return the header of the i-th MPDU.
    */
-  WifiMacHeader & GetHeader (std::size_t i);
+  WifiMacHeader& GetHeader (std::size_t i);
 
   /**
    * \brief Get the payload of the i-th MPDU
@@ -124,9 +125,8 @@ public:
   Time GetTimeStamp (std::size_t i) const;
 
   /**
-   * \brief Get a copy of the i-th A-MPDU subframe (includes subframe header, MPDU, and possibly padding)
-   * \param i the index in the list of A-MPDU subframes
-   * \return the i-th A-MPDU subframe.
+   * \brief Get a copy of the i-th A-MPDU subframe (includes subframe header, MPDU, and possibly
+   * padding) \param i the index in the list of A-MPDU subframes \return the i-th A-MPDU subframe.
    */
   Ptr<Packet> GetAmpduSubframe (std::size_t i) const;
 
@@ -248,12 +248,12 @@ public:
    * \brief Print the PSDU contents.
    * \param os output stream in which the data should be printed.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
 private:
-  bool m_isSingle;                                //!< true for an S-MPDU
-  std::vector<Ptr<WifiMacQueueItem>> m_mpduList;  //!< list of constituent MPDUs
-  uint32_t m_size;                                //!< the size of the PSDU in bytes
+  bool m_isSingle; //!< true for an S-MPDU
+  std::vector<Ptr<WifiMacQueueItem>> m_mpduList; //!< list of constituent MPDUs
+  uint32_t m_size; //!< the size of the PSDU in bytes
 };
 
 /**
@@ -263,9 +263,8 @@ private:
  * \param psdu the PSDU
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const WifiPsdu &psdu);
+std::ostream& operator<< (std::ostream& os, const WifiPsdu& psdu);
 
-
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_PSDU_H */

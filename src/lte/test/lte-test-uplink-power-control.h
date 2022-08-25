@@ -22,8 +22,8 @@
 #ifndef LTE_TEST_UPLINK_POWER_CONTROL_H
 #define LTE_TEST_UPLINK_POWER_CONTROL_H
 
-#include "ns3/spectrum-value.h"
 #include "ns3/spectrum-test.h"
+#include "ns3/spectrum-value.h"
 #include "ns3/test.h"
 
 using namespace ns3;
@@ -39,7 +39,6 @@ class LteUplinkPowerControlTestSuite : public TestSuite
 public:
   LteUplinkPowerControlTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -67,8 +66,8 @@ public:
    * \param expectedPucchTxPower the expected PUCCH transmit power
    * \param expectedSrsTxPower the expected SRS transmit power
    */
-  void TeleportUe (uint32_t x, uint32_t y,
-                   double expectedPuschTxPower, double expectedPucchTxPower, double expectedSrsTxPower);
+  void TeleportUe (uint32_t x, uint32_t y, double expectedPuschTxPower, double expectedPucchTxPower,
+                   double expectedSrsTxPower);
 
   /**
    * Set TPC configuration funcction
@@ -79,8 +78,8 @@ public:
    * \param expectedPucchTxPower the expected PUCCH transmit power
    * \param expectedSrsTxPower the expected SRS transmit power
    */
-  void SetTpcConfiguration (uint32_t tpc, uint32_t tpcNum,
-                            double expectedPuschTxPower, double expectedPucchTxPower, double expectedSrsTxPower);
+  void SetTpcConfiguration (uint32_t tpc, uint32_t tpcNum, double expectedPuschTxPower,
+                            double expectedPucchTxPower, double expectedSrsTxPower);
 
   /**
    * PUSCH transmit power trace funcction

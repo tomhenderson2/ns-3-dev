@@ -41,32 +41,31 @@
 // $ ./ns3 run "fd2fd-onoff --tcpMode=1"
 //
 
-#include <sys/socket.h>
-#include <errno.h>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/fd-net-device-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/fd-net-device-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+
+#include <errno.h>
+#include <sys/socket.h>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("FdNetDeviceSaturationExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   // Command-line arguments
   //
   bool tcpMode = false;
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("tcpMode", "1:true, 0:false, default mode UDP",tcpMode);
+  cmd.AddValue ("tcpMode", "1:true, 0:false, default mode UDP", tcpMode);
   cmd.Parse (argc, argv);
 
   std::string factory;
-  if (tcpMode==1)
+  if (tcpMode == 1)
     {
       factory = "ns3::TcpSocketFactory";
     }
@@ -79,7 +78,7 @@ main (int argc, char *argv[])
 
   uint16_t sinkPort = 8000;
   uint32_t packetSize = 10000; // bytes
-  std::string dataRate("10Mb/s");
+  std::string dataRate ("10Mb/s");
 
   NS_LOG_INFO ("Create Node");
   NodeContainer nodes;
@@ -105,7 +104,7 @@ main (int argc, char *argv[])
 
   NS_LOG_INFO ("Add Internet Stack");
   InternetStackHelper internetStackHelper;
-  internetStackHelper.SetIpv4StackInstall(true);
+  internetStackHelper.SetIpv4StackInstall (true);
   internetStackHelper.Install (nodes);
 
   NS_LOG_INFO ("Create IPv4 Interface");

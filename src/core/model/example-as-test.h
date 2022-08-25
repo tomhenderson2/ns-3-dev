@@ -32,9 +32,8 @@
  * Declaration of classes ns3::ExampleAsTestSuite and ns3::ExampleAsTestCase.
  */
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \ingroup testing
  * Execute an example program as a test, by comparing the output
@@ -66,9 +65,7 @@ public:
    *                  with the correct name.
    * \param [in] args Any additional arguments to the program.
    */
-  ExampleAsTestCase (const std::string name,
-                     const std::string program,
-                     const std::string dataDir,
+  ExampleAsTestCase (const std::string name, const std::string program, const std::string dataDir,
                      const std::string args = "");
 
   /** Destructor. */
@@ -97,11 +94,11 @@ public:
   virtual void DoRun (void);
 
 protected:
-  std::string m_program;  /**< The program to run. */
-  std::string m_dataDir;  /**< The source directory for the test. */
-  std::string m_args;     /**< Any additional arguments to the program. */
+  std::string m_program; /**< The program to run. */
+  std::string m_dataDir; /**< The source directory for the test. */
+  std::string m_args; /**< Any additional arguments to the program. */
 
-};  // class ExampleAsTestCase
+}; // class ExampleAsTestCase
 
 /**
  * \ingroup testing
@@ -137,9 +134,9 @@ protected:
  *
  * \code{.cpp}
  * #include "ns3/example-as-test.h"
- * static ns3::ExampleAsTestSuite g_modExampleOne ("mymodule-example-mod-example-one", "mod-example", NS_TEST_SOURCEDIR, "--arg-one");
- * static ns3::ExampleAsTestSuite g_modExampleTwo ("mymodule-example-mod-example-two", "mod-example", NS_TEST_SOURCEDIR, "--arg-two");
- * \endcode
+ * static ns3::ExampleAsTestSuite g_modExampleOne ("mymodule-example-mod-example-one",
+ * "mod-example", NS_TEST_SOURCEDIR, "--arg-one"); static ns3::ExampleAsTestSuite g_modExampleTwo
+ * ("mymodule-example-mod-example-two", "mod-example", NS_TEST_SOURCEDIR, "--arg-two"); \endcode
  *
  * The arguments to the constructor is the name of the test suite, the
  * example to run, the directory that contains the "good" reference file
@@ -201,14 +198,10 @@ public:
    * \param [in] duration Amount of time this test takes to execute
    *             (defaults to QUICK).
    */
-  ExampleAsTestSuite (const std::string name,
-                      const std::string program,
-                      const std::string dataDir,
-                      const std::string args = "",
-                      const TestDuration duration = QUICK);
-};  // class ExampleAsTestSuite
-
+  ExampleAsTestSuite (const std::string name, const std::string program, const std::string dataDir,
+                      const std::string args = "", const TestDuration duration = QUICK);
+}; // class ExampleAsTestSuite
 
 } // namespace ns3
 
-#endif  /* NS3_EXAMPLE_TEST_SUITE_H */
+#endif /* NS3_EXAMPLE_TEST_SUITE_H */

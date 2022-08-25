@@ -18,24 +18,27 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/log.h"
-#include "ns3/epc-gtpu-header.h"
 #include "ns3/epc-sgw-application.h"
 
-namespace ns3 {
+#include "ns3/epc-gtpu-header.h"
+#include "ns3/log.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("EpcSgwApplication");
 
 NS_OBJECT_ENSURE_REGISTERED (EpcSgwApplication);
 
 EpcSgwApplication::EpcSgwApplication (const Ptr<Socket> s1uSocket, Ipv4Address s5Addr,
                                       const Ptr<Socket> s5uSocket, const Ptr<Socket> s5cSocket)
-  : m_s5Addr (s5Addr),
-    m_s5uSocket (s5uSocket),
-    m_s5cSocket (s5cSocket),
-    m_s1uSocket (s1uSocket),
-    m_gtpuUdpPort (2152), // fixed by the standard
-    m_gtpcUdpPort (2123), // fixed by the standard
+    : m_s5Addr (s5Addr)
+    , m_s5uSocket (s5uSocket)
+    , m_s5cSocket (s5cSocket)
+    , m_s1uSocket (s1uSocket)
+    , m_gtpuUdpPort (2152)
+    , // fixed by the standard
+    m_gtpcUdpPort (2123)
+    , // fixed by the standard
     m_teidCount (0)
 {
   NS_LOG_FUNCTION (this << s1uSocket << s5Addr << s5uSocket << s5cSocket);
@@ -53,23 +56,20 @@ void
 EpcSgwApplication::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
-  m_s1uSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_s1uSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_s1uSocket = 0;
-  m_s5uSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_s5uSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_s5uSocket = 0;
-  m_s5cSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_s5cSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_s5cSocket = 0;
 }
 
 TypeId
 EpcSgwApplication::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::EpcSgwApplication")
-    .SetParent<Object> ()
-    .SetGroupName("Lte");
+  static TypeId tid = TypeId ("ns3::EpcSgwApplication").SetParent<Object> ().SetGroupName ("Lte");
   return tid;
 }
-
 
 void
 EpcSgwApplication::AddMme (Ipv4Address mmeS11Addr, Ptr<Socket> s11Socket)
@@ -96,7 +96,6 @@ EpcSgwApplication::AddEnb (uint16_t cellId, Ipv4Address enbAddr, Ipv4Address sgw
   enbInfo.sgwAddr = sgwAddr;
   m_enbInfoByCellId[cellId] = enbInfo;
 }
-
 
 void
 EpcSgwApplication::RecvFromS11Socket (Ptr<Socket> socket)
@@ -131,7 +130,6 @@ EpcSgwApplication::RecvFromS11Socket (Ptr<Socket> socket)
       break;
     }
 }
-
 
 void
 EpcSgwApplication::RecvFromS5uSocket (Ptr<Socket> socket)
@@ -219,7 +217,6 @@ EpcSgwApplication::SendToS5uSocket (Ptr<Packet> packet, Ipv4Address pgwAddr, uin
   m_s5uSocket->SendTo (packet, 0, InetSocketAddress (pgwAddr, m_gtpuUdpPort));
 }
 
-
 ///////////////////////////////////
 // Process messages from the MME
 ///////////////////////////////////
@@ -241,8 +238,7 @@ EpcSgwApplication::DoRecvCreateSessionRequest (Ptr<Packet> packet)
   NS_LOG_DEBUG ("eNB " << enbAddr);
 
   GtpcHeader::Fteid_t mmeS11Fteid = msg.GetSenderCpFteid ();
-  NS_ASSERT_MSG (mmeS11Fteid.interfaceType == GtpcHeader::S11_MME_GTPC,
-                 "wrong interface type");
+  NS_ASSERT_MSG (mmeS11Fteid.interfaceType == GtpcHeader::S11_MME_GTPC, "wrong interface type");
 
   GtpcCreateSessionRequestMessage msgOut;
   msgOut.SetImsi (imsi);
@@ -255,11 +251,11 @@ EpcSgwApplication::DoRecvCreateSessionRequest (Ptr<Packet> packet)
   sgwS5cFteid.addr = m_s5Addr;
   msgOut.SetSenderCpFteid (sgwS5cFteid); // S5 SGW GTP-C TEID
 
-  std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts =
-      msg.GetBearerContextsToBeCreated ();
+  std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts
+      = msg.GetBearerContextsToBeCreated ();
   NS_LOG_DEBUG ("BearerContextToBeCreated size = " << bearerContexts.size ());
   std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContextsOut;
-  for (auto &bearerContext : bearerContexts)
+  for (auto& bearerContext : bearerContexts)
     {
       // simple sanity check. If you ever need more than 4M teids
       // throughout your simulation, you'll need to implement a smarter teid
@@ -285,7 +281,7 @@ EpcSgwApplication::DoRecvCreateSessionRequest (Ptr<Packet> packet)
   msgOut.SetTeid (0);
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send CreateSessionRequest to PGW " << m_pgwAddr);
   m_s5cSocket->SendTo (packetOut, 0, InetSocketAddress (m_pgwAddr, m_gtpcUdpPort));
@@ -315,14 +311,13 @@ EpcSgwApplication::DoRecvModifyBearerRequest (Ptr<Packet> packet)
   std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContexts
       = msg.GetBearerContextsToBeModified ();
   NS_LOG_DEBUG ("BearerContextsToBeModified size = " << bearerContexts.size ());
-  for (auto &bearerContext : bearerContexts)
+  for (auto& bearerContext : bearerContexts)
     {
       NS_ASSERT_MSG (bearerContext.fteid.interfaceType == GtpcHeader::S1U_ENB_GTPU,
                      "Wrong FTEID in ModifyBearerRequest msg");
       uint32_t teid = bearerContext.fteid.teid;
       Ipv4Address enbAddr = bearerContext.fteid.addr;
-      NS_LOG_DEBUG ("bearerId " << (uint16_t)bearerContext.epsBearerId <<
-                    " TEID " << teid);
+      NS_LOG_DEBUG ("bearerId " << (uint16_t)bearerContext.epsBearerId << " TEID " << teid);
       std::map<uint32_t, Ipv4Address>::iterator addrit = m_enbByTeidMap.find (teid);
       NS_ASSERT_MSG (addrit != m_enbByTeidMap.end (), "unknown TEID " << teid);
       addrit->second = enbAddr;
@@ -338,7 +333,7 @@ EpcSgwApplication::DoRecvModifyBearerRequest (Ptr<Packet> packet)
   msgOut.SetTeid (imsi);
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send ModifyBearerRequest to PGW " << m_pgwAddr);
   m_s5cSocket->SendTo (packetOut, 0, InetSocketAddress (m_pgwAddr, m_gtpcUdpPort));
@@ -353,9 +348,9 @@ EpcSgwApplication::DoRecvDeleteBearerCommand (Ptr<Packet> packet)
   packet->RemoveHeader (msg);
 
   std::list<GtpcDeleteBearerCommandMessage::BearerContext> bearerContextsOut;
-  for (auto &bearerContext : msg.GetBearerContexts ())
+  for (auto& bearerContext : msg.GetBearerContexts ())
     {
-      NS_LOG_DEBUG ("ebid " << (uint16_t) bearerContext.m_epsBearerId);
+      NS_LOG_DEBUG ("ebid " << (uint16_t)bearerContext.m_epsBearerId);
       GtpcDeleteBearerCommandMessage::BearerContext bearerContextOut;
       bearerContextOut.m_epsBearerId = bearerContext.m_epsBearerId;
       bearerContextsOut.push_back (bearerContextOut);
@@ -366,7 +361,7 @@ EpcSgwApplication::DoRecvDeleteBearerCommand (Ptr<Packet> packet)
   msgOut.SetTeid (msg.GetTeid ());
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send DeleteBearerCommand to PGW " << m_pgwAddr);
   m_s5cSocket->SendTo (packetOut, 0, InetSocketAddress (m_pgwAddr, m_gtpcUdpPort));
@@ -384,12 +379,11 @@ EpcSgwApplication::DoRecvDeleteBearerResponse (Ptr<Packet> packet)
   msgOut.SetTeid (msg.GetTeid ());
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send DeleteBearerResponse to PGW " << m_pgwAddr);
   m_s5cSocket->SendTo (packetOut, 0, InetSocketAddress (m_pgwAddr, m_gtpcUdpPort));
 }
-
 
 ////////////////////////////////////////////
 // Process messages received from the PGW
@@ -404,8 +398,7 @@ EpcSgwApplication::DoRecvCreateSessionResponse (Ptr<Packet> packet)
   packet->RemoveHeader (msg);
 
   GtpcHeader::Fteid_t pgwS5cFteid = msg.GetSenderCpFteid ();
-  NS_ASSERT_MSG (pgwS5cFteid.interfaceType == GtpcHeader::S5_PGW_GTPC,
-                 "wrong interface type");
+  NS_ASSERT_MSG (pgwS5cFteid.interfaceType == GtpcHeader::S5_PGW_GTPC, "wrong interface type");
 
   GtpcCreateSessionResponseMessage msgOut;
   msgOut.SetCause (GtpcCreateSessionResponseMessage::REQUEST_ACCEPTED);
@@ -413,30 +406,30 @@ EpcSgwApplication::DoRecvCreateSessionResponse (Ptr<Packet> packet)
   uint32_t teid = msg.GetTeid ();
   GtpcHeader::Fteid_t mmeS11Fteid = m_mmeS11FteidBySgwS5cTeid[teid];
 
-  std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContexts =
-      msg.GetBearerContextsCreated ();
+  std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContexts
+      = msg.GetBearerContextsCreated ();
   NS_LOG_DEBUG ("BearerContextsCreated size = " << bearerContexts.size ());
   std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContextsOut;
-  for (auto &bearerContext : bearerContexts)
+  for (auto& bearerContext : bearerContexts)
     {
       GtpcCreateSessionResponseMessage::BearerContextCreated bearerContextOut;
       bearerContextOut.fteid.interfaceType = GtpcHeader::S5_SGW_GTPU;
       bearerContextOut.fteid.teid = bearerContext.fteid.teid;
       bearerContextOut.fteid.addr = m_s5Addr;
-      bearerContextOut.epsBearerId =  bearerContext.epsBearerId;
+      bearerContextOut.epsBearerId = bearerContext.epsBearerId;
       bearerContextOut.bearerLevelQos = bearerContext.bearerLevelQos;
       bearerContextOut.tft = bearerContext.tft;
       bearerContextsOut.push_back (bearerContext);
     }
-    msgOut.SetBearerContextsCreated (bearerContextsOut);
+  msgOut.SetBearerContextsCreated (bearerContextsOut);
 
-    msgOut.SetTeid (mmeS11Fteid.teid);
-    msgOut.ComputeMessageLength ();
+  msgOut.SetTeid (mmeS11Fteid.teid);
+  msgOut.ComputeMessageLength ();
 
-    Ptr<Packet> packetOut = Create <Packet> ();
-    packetOut->AddHeader (msgOut);
-    NS_LOG_DEBUG ("Send CreateSessionResponse to MME " << mmeS11Fteid.addr);
-    m_s11Socket->SendTo (packetOut, 0, InetSocketAddress (mmeS11Fteid.addr, m_gtpcUdpPort));
+  Ptr<Packet> packetOut = Create<Packet> ();
+  packetOut->AddHeader (msgOut);
+  NS_LOG_DEBUG ("Send CreateSessionResponse to MME " << mmeS11Fteid.addr);
+  m_s11Socket->SendTo (packetOut, 0, InetSocketAddress (mmeS11Fteid.addr, m_gtpcUdpPort));
 }
 
 void
@@ -452,7 +445,7 @@ EpcSgwApplication::DoRecvModifyBearerResponse (Ptr<Packet> packet)
   msgOut.SetTeid (msg.GetTeid ());
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send ModifyBearerResponse to MME " << m_mmeS11Addr);
   m_s11Socket->SendTo (packetOut, 0, InetSocketAddress (m_mmeS11Addr, m_gtpcUdpPort));
@@ -471,10 +464,10 @@ EpcSgwApplication::DoRecvDeleteBearerRequest (Ptr<Packet> packet)
   msgOut.SetTeid (msg.GetTeid ());
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send DeleteBearerRequest to MME " << m_mmeS11Addr);
   m_s11Socket->SendTo (packetOut, 0, InetSocketAddress (m_mmeS11Addr, m_gtpcUdpPort));
 }
 
-}  // namespace ns3
+} // namespace ns3

@@ -18,19 +18,20 @@
  * Author: He Wu <mdzz@u.washington.edu>
  */
 
-#include "ns3/basic-energy-source.h"
-#include "ns3/wifi-radio-energy-model.h"
 #include "ns3/basic-energy-source-helper.h"
-#include "ns3/wifi-radio-energy-model-helper.h"
-#include "ns3/energy-source-container.h"
+#include "ns3/basic-energy-source.h"
+#include "ns3/config.h"
 #include "ns3/device-energy-model-container.h"
+#include "ns3/double.h"
+#include "ns3/energy-source-container.h"
 #include "ns3/log.h"
 #include "ns3/node.h"
 #include "ns3/simulator.h"
-#include "ns3/double.h"
-#include "ns3/config.h"
 #include "ns3/string.h"
+#include "ns3/wifi-radio-energy-model-helper.h"
+#include "ns3/wifi-radio-energy-model.h"
 #include "ns3/yans-wifi-helper.h"
+
 #include <cmath>
 
 using namespace ns3;
@@ -64,17 +65,17 @@ private:
   bool StateSwitchTest (WifiPhyState state);
 
 private:
-  double m_timeS;     //!< Time in seconds
+  double m_timeS; //!< Time in seconds
   double m_tolerance; //!< Tolerance for power estimation
 
-  ObjectFactory m_energySource;       //!< Energy source factory
-  ObjectFactory m_deviceEnergyModel;  //!< Device energy model factory
+  ObjectFactory m_energySource; //!< Energy source factory
+  ObjectFactory m_deviceEnergyModel; //!< Device energy model factory
 };
 
 BasicEnergyUpdateTest::BasicEnergyUpdateTest ()
 {
   m_timeS = 15.5; // idle for 15 seconds before changing state
-  m_tolerance = 1.0e-5;  //
+  m_tolerance = 1.0e-5; //
 }
 
 BasicEnergyUpdateTest::~BasicEnergyUpdateTest ()
@@ -136,16 +137,14 @@ BasicEnergyUpdateTest::StateSwitchTest (WifiPhyState state)
   source->SetNode (node);
 
   // create device energy model
-  Ptr<WifiRadioEnergyModel> model =
-    m_deviceEnergyModel.Create<WifiRadioEnergyModel> ();
+  Ptr<WifiRadioEnergyModel> model = m_deviceEnergyModel.Create<WifiRadioEnergyModel> ();
   // set energy source pointer
   model->SetEnergySource (source);
   // add device energy model to model list in energy source
   source->AppendDeviceEnergyModel (model);
 
   // retrieve device energy model from energy source
-  DeviceEnergyModelContainer models =
-    source->FindDeviceEnergyModels ("ns3::WifiRadioEnergyModel");
+  DeviceEnergyModelContainer models = source->FindDeviceEnergyModels ("ns3::WifiRadioEnergyModel");
   // check list
   if ((models.GetN () == 0))
     {
@@ -153,8 +152,7 @@ BasicEnergyUpdateTest::StateSwitchTest (WifiPhyState state)
       return true;
     }
   // get pointer
-  Ptr<WifiRadioEnergyModel> devModel =
-    DynamicCast<WifiRadioEnergyModel> (models.Get (0));
+  Ptr<WifiRadioEnergyModel> devModel = DynamicCast<WifiRadioEnergyModel> (models.Get (0));
   // check pointer
   if (!devModel)
     {
@@ -168,12 +166,10 @@ BasicEnergyUpdateTest::StateSwitchTest (WifiPhyState state)
    */
 
   // schedule change of state
-  Simulator::Schedule (Seconds (m_timeS),
-                       &WifiRadioEnergyModel::ChangeState, devModel, state);
+  Simulator::Schedule (Seconds (m_timeS), &WifiRadioEnergyModel::ChangeState, devModel, state);
 
   // Calculate remaining energy at simulation stop time
-  Simulator::Schedule (Seconds (m_timeS * 2),
-                       &BasicEnergySource::UpdateEnergySource, source);
+  Simulator::Schedule (Seconds (m_timeS * 2), &BasicEnergySource::UpdateEnergySource, source);
 
   double timeDelta = 0.000000001; // 1 nanosecond
   // run simulation; stop just after last scheduled event
@@ -281,12 +277,11 @@ private:
   bool DepletionTestCase (double simTimeS, double updateIntervalS);
 
 private:
-  int m_numOfNodes;         //!< number of nodes in simulation
-  int m_callbackCount;      //!< counter for # of callbacks invoked
-  double m_simTimeS;        //!< maximum simulation time, in seconds
-  double m_timeStepS;       //!< simulation time step size, in seconds
+  int m_numOfNodes; //!< number of nodes in simulation
+  int m_callbackCount; //!< counter for # of callbacks invoked
+  double m_simTimeS; //!< maximum simulation time, in seconds
+  double m_timeStepS; //!< simulation time step size, in seconds
   double m_updateIntervalS; //!< update interval of each device model
-
 };
 
 BasicEnergyDepletionTest::BasicEnergyDepletionTest ()
@@ -334,8 +329,7 @@ BasicEnergyDepletionTest::DepletionHandler (void)
 }
 
 bool
-BasicEnergyDepletionTest::DepletionTestCase (double simTimeS,
-                                             double updateIntervalS)
+BasicEnergyDepletionTest::DepletionTestCase (double simTimeS, double updateIntervalS)
 {
   // create node
   NodeContainer c;
@@ -347,11 +341,9 @@ BasicEnergyDepletionTest::DepletionTestCase (double simTimeS,
   Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold",
                       StringValue ("2200"));
   // turn off RTS/CTS for frames below 2200 bytes
-  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold",
-                      StringValue ("2200"));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("2200"));
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   // install YansWifiPhy
   WifiHelper wifi;
@@ -372,8 +364,7 @@ BasicEnergyDepletionTest::DepletionTestCase (double simTimeS,
 
   // Add a MAC and disable rate control
   WifiMacHelper wifiMac;
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue (phyMode),
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (phyMode),
                                 "ControlMode", StringValue (phyMode));
   // Set it to ad-hoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
@@ -388,16 +379,15 @@ BasicEnergyDepletionTest::DepletionTestCase (double simTimeS,
   // set energy to 0 so that we deplete energy at the beginning of simulation
   basicSourceHelper.Set ("BasicEnergySourceInitialEnergyJ", DoubleValue (0.0));
   // set update interval
-  basicSourceHelper.Set ("PeriodicEnergyUpdateInterval",
-                         TimeValue (Seconds (updateIntervalS)));
+  basicSourceHelper.Set ("PeriodicEnergyUpdateInterval", TimeValue (Seconds (updateIntervalS)));
   // install source
   EnergySourceContainer sources = basicSourceHelper.Install (c);
 
   // device energy model helper
   WifiRadioEnergyModelHelper radioEnergyHelper;
   // set energy depletion callback
-  WifiRadioEnergyModel::WifiRadioEnergyDepletionCallback callback =
-    MakeCallback (&BasicEnergyDepletionTest::DepletionHandler, this);
+  WifiRadioEnergyModel::WifiRadioEnergyDepletionCallback callback
+      = MakeCallback (&BasicEnergyDepletionTest::DepletionHandler, this);
   radioEnergyHelper.SetDepletionCallback (callback);
   // install on node
   DeviceEnergyModelContainer deviceModels = radioEnergyHelper.Install (devices, sources);
@@ -425,7 +415,7 @@ BasicEnergyDepletionTest::DepletionTestCase (double simTimeS,
 // -------------------------------------------------------------------------- //
 
 int
-main (int argc, char **argv)
+main (int argc, char** argv)
 {
   BasicEnergyUpdateTest testEnergyUpdate;
   if (testEnergyUpdate.DoRun ())

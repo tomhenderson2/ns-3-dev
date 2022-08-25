@@ -37,31 +37,31 @@
  *
  */
 
-
-#include <fstream>
-#include <sstream>
-#include <map>
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-#include "ns3/node-list.h"
-#include "ns3/node.h"
-#include "ns3/constant-velocity-mobility-model.h"
 #include "ns2-mobility-helper.h"
 
-namespace ns3 {
+#include "ns3/constant-velocity-mobility-model.h"
+#include "ns3/log.h"
+#include "ns3/node-list.h"
+#include "ns3/node.h"
+#include "ns3/simulator.h"
 
+#include <fstream>
+#include <map>
+#include <sstream>
+
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Ns2MobilityHelper");
 
 // Constants definitions
-#define  NS2_AT       "at"
-#define  NS2_X_COORD  "X_"
-#define  NS2_Y_COORD  "Y_"
-#define  NS2_Z_COORD  "Z_"
-#define  NS2_SETDEST  "setdest"
-#define  NS2_SET      "set"
-#define  NS2_NODEID   "$node_("
-#define  NS2_NS_SCH   "$ns_"
-
+#define NS2_AT "at"
+#define NS2_X_COORD "X_"
+#define NS2_Y_COORD "Y_"
+#define NS2_Z_COORD "Z_"
+#define NS2_SETDEST "setdest"
+#define NS2_SET "set"
+#define NS2_NODEID "$node_("
+#define NS2_NS_SCH "$ns_"
 
 /**
  * Type to maintain line parsed and its values
@@ -69,11 +69,11 @@ NS_LOG_COMPONENT_DEFINE ("Ns2MobilityHelper");
 struct ParseResult
 {
   std::vector<std::string> tokens; //!< tokens from a line
-  std::vector<int> ivals;     //!< int values for each tokens
+  std::vector<int> ivals; //!< int values for each tokens
   std::vector<bool> has_ival; //!< points if a tokens has an int value
-  std::vector<double> dvals;  //!< double values for each tokens
+  std::vector<double> dvals; //!< double values for each tokens
   std::vector<bool> has_dval; //!< points if a tokens has a double value
-  std::vector<std::string> svals;  //!< string value for each token
+  std::vector<std::string> svals; //!< string value for each token
 };
 /**
  * Keeps last movement schedule. If new movement occurs during
@@ -84,21 +84,21 @@ struct ParseResult
  */
 struct DestinationPoint
 {
-  Vector m_startPosition;     //!< Start position of last movement
-  Vector m_speed;             //!< Speed of the last movement (needed to derive reached destination at next schedule = start + velocity * actuallyTravelled)
-  Vector m_finalPosition;     //!< Final destination to be reached before next schedule. Replaced with actually reached if needed.
-  EventId m_stopEvent;        //!< Event scheduling node's stop. May be canceled if needed.
-  double m_travelStartTime;   //!< Travel start time is needed to calculate actually traveled time
+  Vector m_startPosition; //!< Start position of last movement
+  Vector m_speed; //!< Speed of the last movement (needed to derive reached destination at next
+                  //!< schedule = start + velocity * actuallyTravelled)
+  Vector m_finalPosition; //!< Final destination to be reached before next schedule. Replaced with
+                          //!< actually reached if needed.
+  EventId m_stopEvent; //!< Event scheduling node's stop. May be canceled if needed.
+  double m_travelStartTime; //!< Travel start time is needed to calculate actually traveled time
   double m_targetArrivalTime; //!< When a station arrives to a destination
-  DestinationPoint () :
-    m_startPosition (Vector (0,0,0)),
-    m_speed (Vector (0,0,0)),
-    m_finalPosition (Vector (0,0,0)),
-    m_travelStartTime (0),
-    m_targetArrivalTime (0)
-  {};
+  DestinationPoint ()
+      : m_startPosition (Vector (0, 0, 0))
+      , m_speed (Vector (0, 0, 0))
+      , m_finalPosition (Vector (0, 0, 0))
+      , m_travelStartTime (0)
+      , m_targetArrivalTime (0){};
 };
-
 
 /**
  * Parses a line of ns2 mobility
@@ -127,7 +127,7 @@ static bool IsNumber (const std::string& s);
  * \param ret numeric value to return
  * \return true if string represents a numeric value
  */
-template<class T>
+template <class T>
 static bool IsVal (const std::string& str, T& ret);
 
 /**
@@ -198,8 +198,9 @@ static bool IsSchedMobilityPos (ParseResult pr);
  * \param speed movement speed
  * \returns A descriptor of the movement
  */
-static DestinationPoint SetMovement (Ptr<ConstantVelocityMobilityModel> model, Vector lastPos, double at,
-                                     double xFinalPosition, double yFinalPosition, double speed);
+static DestinationPoint SetMovement (Ptr<ConstantVelocityMobilityModel> model, Vector lastPos,
+                                     double at, double xFinalPosition, double yFinalPosition,
+                                     double speed);
 
 /**
  * Set initial position for a node
@@ -208,7 +209,8 @@ static DestinationPoint SetMovement (Ptr<ConstantVelocityMobilityModel> model, V
  * \param coordVal value of the coordinate
  * \return The vector of the position
  */
-static Vector SetInitialPosition (Ptr<ConstantVelocityMobilityModel> model, std::string coord, double coordVal);
+static Vector SetInitialPosition (Ptr<ConstantVelocityMobilityModel> model, std::string coord,
+                                  double coordVal);
 
 /**
  * Schedule a set of position for a node
@@ -218,18 +220,20 @@ static Vector SetInitialPosition (Ptr<ConstantVelocityMobilityModel> model, std:
  * \param coordVal value of the coordinate
  * \return The vector of the position at the given time
  */
-static Vector SetSchedPosition (Ptr<ConstantVelocityMobilityModel> model, double at, std::string coord, double coordVal);
-
+static Vector SetSchedPosition (Ptr<ConstantVelocityMobilityModel> model, double at,
+                                std::string coord, double coordVal);
 
 Ns2MobilityHelper::Ns2MobilityHelper (std::string filename)
-  : m_filename (filename)
+    : m_filename (filename)
 {
   std::ifstream file (m_filename.c_str (), std::ios::in);
-  if (!(file.is_open ())) NS_FATAL_ERROR("Could not open trace file " << m_filename.c_str() << " for reading, aborting here \n");
+  if (!(file.is_open ()))
+    NS_FATAL_ERROR ("Could not open trace file " << m_filename.c_str ()
+                                                 << " for reading, aborting here \n");
 }
 
 Ptr<ConstantVelocityMobilityModel>
-Ns2MobilityHelper::GetMobilityModel (std::string idString, const ObjectStore &store) const
+Ns2MobilityHelper::GetMobilityModel (std::string idString, const ObjectStore& store) const
 {
   std::istringstream iss;
   iss.str (idString);
@@ -249,11 +253,10 @@ Ns2MobilityHelper::GetMobilityModel (std::string idString, const ObjectStore &st
   return model;
 }
 
-
 void
-Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
+Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore& store) const
 {
-  std::map<int, DestinationPoint> last_pos;    // Stores previous movement scheduled for each node
+  std::map<int, DestinationPoint> last_pos; // Stores previous movement scheduled for each node
 
   //*****************************************************************
   // Parse the file the first time to get the initial node positions.
@@ -265,9 +268,9 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
   std::ifstream file (m_filename.c_str (), std::ios::in);
   if (file.is_open ())
     {
-      while (!file.eof () )
+      while (!file.eof ())
         {
-          int         iNodeId = 0;
+          int iNodeId = 0;
           std::string nodeId;
           std::string line;
 
@@ -289,7 +292,7 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
             }
 
           // Get the node Id
-          nodeId  = GetNodeIdString (pr);
+          nodeId = GetNodeIdString (pr);
           iNodeId = GetNodeIdInt (pr);
           if (iNodeId == -1)
             {
@@ -298,7 +301,7 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
             }
 
           // get mobility model of node
-          Ptr<ConstantVelocityMobilityModel> model = GetMobilityModel (nodeId,store);
+          Ptr<ConstantVelocityMobilityModel> model = GetMobilityModel (nodeId, store);
 
           // if model not exists, continue
           if (!model)
@@ -306,7 +309,6 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
               NS_LOG_ERROR ("Unknown node ID (corrupted file?): " << nodeId << "\n");
               continue;
             }
-
 
           /*
            * In this case a initial position is being seted
@@ -320,8 +322,9 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
               last_pos[iNodeId] = point;
 
               // Log new position
-              NS_LOG_DEBUG ("Positions after parse for node " << iNodeId << " " << nodeId <<
-                            " position = " << last_pos[iNodeId].m_finalPosition);
+              NS_LOG_DEBUG ("Positions after parse for node "
+                            << iNodeId << " " << nodeId
+                            << " position = " << last_pos[iNodeId].m_finalPosition);
             }
         }
       file.close ();
@@ -336,9 +339,9 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
   file.open (m_filename.c_str (), std::ios::in);
   if (file.is_open ())
     {
-      while (!file.eof () )
+      while (!file.eof ())
         {
-          int         iNodeId = 0;
+          int iNodeId = 0;
           std::string nodeId;
           std::string line;
 
@@ -355,12 +358,13 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
           // Check if the line corresponds with one of the three types of line
           if (pr.tokens.size () != 4 && pr.tokens.size () != 7 && pr.tokens.size () != 8)
             {
-              NS_LOG_ERROR ("Line has not correct number of parameters (corrupted file?): " << line << "\n");
+              NS_LOG_ERROR (
+                  "Line has not correct number of parameters (corrupted file?): " << line << "\n");
               continue;
             }
 
           // Get the node Id
-          nodeId  = GetNodeIdString (pr);
+          nodeId = GetNodeIdString (pr);
           iNodeId = GetNodeIdInt (pr);
           if (iNodeId == -1)
             {
@@ -369,7 +373,7 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
             }
 
           // get mobility model of node
-          Ptr<ConstantVelocityMobilityModel> model = GetMobilityModel (nodeId,store);
+          Ptr<ConstantVelocityMobilityModel> model = GetMobilityModel (nodeId, store);
 
           // if model not exists, continue
           if (!model)
@@ -377,7 +381,6 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
               NS_LOG_ERROR ("Unknown node ID (corrupted file?): " << nodeId << "\n");
               continue;
             }
-
 
           /*
            * In this case a initial position is being seted
@@ -393,7 +396,6 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
 
           else // NOW EVENTS TO BE SCHEDULED
             {
-
               // This is a scheduled event, so time at should be present
               double at;
 
@@ -405,13 +407,11 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
 
               at = pr.dvals[2]; // set time at
 
-              if ( at < 0 )
+              if (at < 0)
                 {
                   NS_LOG_WARN ("Time is less than cero: " << at);
                   continue;
                 }
-
-
 
               /*
                * In this case a new waypoint is added
@@ -421,24 +421,29 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
                 {
                   if (last_pos[iNodeId].m_targetArrivalTime > at)
                     {
-                      NS_LOG_LOGIC ("Did not reach a destination! stoptime = " << last_pos[iNodeId].m_targetArrivalTime << ", at = "<<  at);
+                      NS_LOG_LOGIC ("Did not reach a destination! stoptime = "
+                                    << last_pos[iNodeId].m_targetArrivalTime << ", at = " << at);
                       double actuallytraveled = at - last_pos[iNodeId].m_travelStartTime;
-                      Vector reached = Vector (
-                          last_pos[iNodeId].m_startPosition.x + last_pos[iNodeId].m_speed.x * actuallytraveled,
-                          last_pos[iNodeId].m_startPosition.y + last_pos[iNodeId].m_speed.y * actuallytraveled,
-                          0
-                          );
-                      NS_LOG_LOGIC ("Final point = " << last_pos[iNodeId].m_finalPosition << ", actually reached = " << reached);
+                      Vector reached = Vector (last_pos[iNodeId].m_startPosition.x
+                                                   + last_pos[iNodeId].m_speed.x * actuallytraveled,
+                                               last_pos[iNodeId].m_startPosition.y
+                                                   + last_pos[iNodeId].m_speed.y * actuallytraveled,
+                                               0);
+                      NS_LOG_LOGIC ("Final point = " << last_pos[iNodeId].m_finalPosition
+                                                     << ", actually reached = " << reached);
                       last_pos[iNodeId].m_stopEvent.Cancel ();
                       last_pos[iNodeId].m_finalPosition = reached;
                     }
-                  //                                     last position     time  X coord     Y coord      velocity
-                  last_pos[iNodeId] = SetMovement (model, last_pos[iNodeId].m_finalPosition, at, pr.dvals[5], pr.dvals[6], pr.dvals[7]);
+                  //                                     last position     time  X coord     Y coord
+                  //                                     velocity
+                  last_pos[iNodeId] = SetMovement (model, last_pos[iNodeId].m_finalPosition, at,
+                                                   pr.dvals[5], pr.dvals[6], pr.dvals[7]);
 
                   // Log new position
-                  NS_LOG_DEBUG ("Positions after parse for node " << iNodeId << " " << nodeId << " position =" << last_pos[iNodeId].m_finalPosition);
+                  NS_LOG_DEBUG ("Positions after parse for node "
+                                << iNodeId << " " << nodeId
+                                << " position =" << last_pos[iNodeId].m_finalPosition);
                 }
-
 
               /*
                * Scheduled set position
@@ -447,7 +452,8 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
               else if (IsSchedSetPos (pr))
                 {
                   //                                         time  coordinate   coord value
-                  last_pos[iNodeId].m_finalPosition = SetSchedPosition (model, at, pr.tokens[5], pr.dvals[6]);
+                  last_pos[iNodeId].m_finalPosition
+                      = SetSchedPosition (model, at, pr.tokens[5], pr.dvals[6]);
                   if (last_pos[iNodeId].m_targetArrivalTime > at)
                     {
                       last_pos[iNodeId].m_stopEvent.Cancel ();
@@ -455,8 +461,9 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
                   last_pos[iNodeId].m_targetArrivalTime = at;
                   last_pos[iNodeId].m_travelStartTime = at;
                   // Log new position
-                  NS_LOG_DEBUG ("Positions after parse for node " << iNodeId << " " << nodeId <<
-                                " position =" << last_pos[iNodeId].m_finalPosition);
+                  NS_LOG_DEBUG ("Positions after parse for node "
+                                << iNodeId << " " << nodeId
+                                << " position =" << last_pos[iNodeId].m_finalPosition);
                 }
               else
                 {
@@ -467,7 +474,6 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
       file.close ();
     }
 }
-
 
 ParseResult
 ParseNs2Line (const std::string& str)
@@ -520,17 +526,16 @@ ParseNs2Line (const std::string& str)
       ret.svals.push_back (x);
     }
 
-  size_t tokensLength   = ret.tokens.size ();                 // number of tokens in line
+  size_t tokensLength = ret.tokens.size (); // number of tokens in line
   size_t lasTokenLength = ret.tokens[tokensLength - 1].size (); // length of the last token
 
   // if it is a scheduled set _[XYZ] or a setdest I need to remove the last "
   // and re-calculate values
-  if ( (tokensLength == 7 || tokensLength == 8)
-       && (ret.tokens[tokensLength - 1][lasTokenLength - 1] == '"') )
+  if ((tokensLength == 7 || tokensLength == 8)
+      && (ret.tokens[tokensLength - 1][lasTokenLength - 1] == '"'))
     {
-
       // removes " from the last position
-      ret.tokens[tokensLength - 1] = ret.tokens[tokensLength - 1].substr (0,lasTokenLength - 1);
+      ret.tokens[tokensLength - 1] = ret.tokens[tokensLength - 1].substr (0, lasTokenLength - 1);
 
       std::string x;
       x = ret.tokens[tokensLength - 1];
@@ -548,10 +553,9 @@ ParseNs2Line (const std::string& str)
       ret.has_dval[tokensLength - 1] = IsVal<double> (x, d);
       ret.dvals[tokensLength - 1] = d;
       ret.svals[tokensLength - 1] = x;
-
     }
-  else if ( (tokensLength == 9 && ret.tokens[tokensLength - 1] == "\"")
-            || (tokensLength == 8 && ret.tokens[tokensLength - 1] == "\""))
+  else if ((tokensLength == 9 && ret.tokens[tokensLength - 1] == "\"")
+           || (tokensLength == 8 && ret.tokens[tokensLength - 1] == "\""))
     {
       // if the line has the " character in this way: $ns_ at 1 "$node_(0) setdest 2 2 1  "
       // or in this: $ns_ at 4 "$node_(0) set X_ 2  " we need to ignore this last token
@@ -562,14 +566,10 @@ ParseNs2Line (const std::string& str)
       ret.has_dval.erase (ret.has_dval.begin () + tokensLength - 1);
       ret.dvals.erase (ret.dvals.begin () + tokensLength - 1);
       ret.svals.erase (ret.svals.begin () + tokensLength - 1);
-
     }
-
-
 
   return ret;
 }
-
 
 std::string
 TrimNs2Line (const std::string& s)
@@ -578,7 +578,7 @@ TrimNs2Line (const std::string& s)
 
   while (ret.size () > 0 && isblank (ret[0]))
     {
-      ret.erase (0, 1);    // Removes blank spaces at the beginning of the line
+      ret.erase (0, 1); // Removes blank spaces at the beginning of the line
     }
 
   while (ret.size () > 0 && (isblank (ret[ret.size () - 1]) || (ret[ret.size () - 1] == ';')))
@@ -589,18 +589,17 @@ TrimNs2Line (const std::string& s)
   return ret;
 }
 
-
 bool
 IsNumber (const std::string& s)
 {
-  char *endp;
+  char* endp;
   [[maybe_unused]] double v = strtod (s.c_str (), &endp);
   return endp == s.c_str () + s.size ();
 }
 
-
-template<class T>
-bool IsVal (const std::string& str, T& ret)
+template <class T>
+bool
+IsVal (const std::string& str, T& ret)
 {
   if (str.size () == 0)
     {
@@ -619,17 +618,15 @@ bool IsVal (const std::string& str, T& ret)
     }
 }
 
-
 bool
 HasNodeIdNumber (std::string str)
 {
-
   // find brackets
   std::string::size_type startNodeId = str.find_first_of ("("); // index of left bracket
-  std::string::size_type endNodeId   = str.find_first_of (")"); // index of right bracket
+  std::string::size_type endNodeId = str.find_first_of (")"); // index of right bracket
 
   // Get de nodeId in a string and in a int value
-  std::string nodeId;     // node id
+  std::string nodeId; // node id
 
   // if no brackets, continue!
   if (startNodeId == std::string::npos || endNodeId == std::string::npos)
@@ -650,15 +647,14 @@ HasNodeIdNumber (std::string str)
     }
 }
 
-
 std::string
 GetNodeIdFromToken (std::string str)
 {
   if (HasNodeIdNumber (str))
     {
       // find brackets
-      std::string::size_type startNodeId = str.find_first_of ("(");     // index of left bracket
-      std::string::size_type endNodeId   = str.find_first_of (")");     // index of right bracket
+      std::string::size_type startNodeId = str.find_first_of ("("); // index of left bracket
+      std::string::size_type endNodeId = str.find_first_of (")"); // index of right bracket
 
       return str.substr (startNodeId + 1, endNodeId - (startNodeId + 1)); // set node id
     }
@@ -668,20 +664,19 @@ GetNodeIdFromToken (std::string str)
     }
 }
 
-
 int
 GetNodeIdInt (ParseResult pr)
 {
   int result = -1;
   switch (pr.tokens.size ())
     {
-    case 4:   // line like $node_(0) set X_ 11
+    case 4: // line like $node_(0) set X_ 11
       result = pr.ivals[0];
       break;
-    case 7:   // line like $ns_ at 4 "$node_(0) set X_ 28"
+    case 7: // line like $ns_ at 4 "$node_(0) set X_ 28"
       result = pr.ivals[3];
       break;
-    case 8:   // line like $ns_ at 1 "$node_(0) setdest 2 3 4"
+    case 8: // line like $ns_ at 1 "$node_(0) setdest 2 3 4"
       result = pr.ivals[3];
       break;
     default:
@@ -696,13 +691,13 @@ GetNodeIdString (ParseResult pr)
 {
   switch (pr.tokens.size ())
     {
-    case 4:   // line like $node_(0) set X_ 11
+    case 4: // line like $node_(0) set X_ 11
       return pr.svals[0];
       break;
-    case 7:   // line like $ns_ at 4 "$node_(0) set X_ 28"
+    case 7: // line like $ns_ at 4 "$node_(0) set X_ 28"
       return pr.svals[3];
       break;
-    case 8:   // line like $ns_ at 1 "$node_(0) setdest 2 3 4"
+    case 8: // line like $ns_ at 1 "$node_(0) setdest 2 3 4"
       return pr.svals[3];
       break;
     default:
@@ -710,11 +705,9 @@ GetNodeIdString (ParseResult pr)
     }
 }
 
-
 Vector
 SetOneInitialCoord (Vector position, std::string& coord, double value)
 {
-
   // set the position for the coord.
   if (coord == NS2_X_COORD)
     {
@@ -734,25 +727,27 @@ SetOneInitialCoord (Vector position, std::string& coord, double value)
   return position;
 }
 
-
 bool
 IsSetInitialPos (ParseResult pr)
 {
-  //        number of tokens         has $node_( ?                        has "set"           has doble for position?
-  return pr.tokens.size () == 4 && HasNodeIdNumber (pr.tokens[0]) && pr.tokens[1] == NS2_SET && pr.has_dval[3]
+  //        number of tokens         has $node_( ?                        has "set"           has
+  //        doble for position?
+  return pr.tokens.size () == 4 && HasNodeIdNumber (pr.tokens[0]) && pr.tokens[1] == NS2_SET
+         && pr.has_dval[3]
          // coord name is X_, Y_ or Z_ ?
-         && (pr.tokens[2] == NS2_X_COORD || pr.tokens[2] == NS2_Y_COORD || pr.tokens[2] == NS2_Z_COORD);
-
+         && (pr.tokens[2] == NS2_X_COORD || pr.tokens[2] == NS2_Y_COORD
+             || pr.tokens[2] == NS2_Z_COORD);
 }
-
 
 bool
 IsSchedSetPos (ParseResult pr)
 {
   //      correct number of tokens,    has $ns_                   and at
   return pr.tokens.size () == 7 && pr.tokens[0] == NS2_NS_SCH && pr.tokens[1] == NS2_AT
-         && pr.tokens[4] == NS2_SET && pr.has_dval[2] && pr.has_dval[3]   // has set and double value for time and nodeid
-         && ( pr.tokens[5] == NS2_X_COORD || pr.tokens[5] == NS2_Y_COORD || pr.tokens[5] == NS2_Z_COORD) // has X_, Y_ or Z_?
+         && pr.tokens[4] == NS2_SET && pr.has_dval[2]
+         && pr.has_dval[3] // has set and double value for time and nodeid
+         && (pr.tokens[5] == NS2_X_COORD || pr.tokens[5] == NS2_Y_COORD
+             || pr.tokens[5] == NS2_Z_COORD) // has X_, Y_ or Z_?
          && pr.has_dval[2]; // time is a number
 }
 
@@ -760,11 +755,11 @@ bool
 IsSchedMobilityPos (ParseResult pr)
 {
   //     number of tokens      and    has $ns_                and    has at
-  return pr.tokens.size () == 8 && pr.tokens[0] == NS2_NS_SCH && pr.tokens[1] == NS2_AT
+  return pr.tokens.size () == 8 && pr.tokens[0] == NS2_NS_SCH
+         && pr.tokens[1] == NS2_AT
          //    time             x coord          y coord          velocity are numbers?
          && pr.has_dval[2] && pr.has_dval[5] && pr.has_dval[6] && pr.has_dval[7]
          && pr.tokens[4] == NS2_SETDEST; // and has setdest
-
 }
 
 DestinationPoint
@@ -780,14 +775,16 @@ SetMovement (Ptr<ConstantVelocityMobilityModel> model, Vector last_pos, double a
   if (speed == 0)
     {
       // We have to maintain last position, and stop the movement
-      retval.m_stopEvent = Simulator::Schedule (Seconds (at), &ConstantVelocityMobilityModel::SetVelocity, model,
-                                                Vector (0, 0, 0));
+      retval.m_stopEvent = Simulator::Schedule (
+          Seconds (at), &ConstantVelocityMobilityModel::SetVelocity, model, Vector (0, 0, 0));
       return retval;
     }
   if (speed > 0)
     {
       // first calculate the time; time = distance / speed
-      double time = std::sqrt (std::pow (xFinalPosition - retval.m_finalPosition.x, 2) + std::pow (yFinalPosition - retval.m_finalPosition.y, 2)) / speed;
+      double time = std::sqrt (std::pow (xFinalPosition - retval.m_finalPosition.x, 2)
+                               + std::pow (yFinalPosition - retval.m_finalPosition.y, 2))
+                    / speed;
       NS_LOG_DEBUG ("at=" << at << " time=" << time);
       if (time == 0)
         {
@@ -804,15 +801,17 @@ SetMovement (Ptr<ConstantVelocityMobilityModel> model, Vector last_pos, double a
       NS_LOG_DEBUG ("Calculated Speed: X=" << xSpeed << " Y=" << ySpeed << " Z=" << zSpeed);
 
       // Set the Values
-      Simulator::Schedule (Seconds (at), &ConstantVelocityMobilityModel::SetVelocity, model, Vector (xSpeed, ySpeed, zSpeed));
-      retval.m_stopEvent = Simulator::Schedule (Seconds (at + time), &ConstantVelocityMobilityModel::SetVelocity, model, Vector (0, 0, 0));
+      Simulator::Schedule (Seconds (at), &ConstantVelocityMobilityModel::SetVelocity, model,
+                           Vector (xSpeed, ySpeed, zSpeed));
+      retval.m_stopEvent
+          = Simulator::Schedule (Seconds (at + time), &ConstantVelocityMobilityModel::SetVelocity,
+                                 model, Vector (0, 0, 0));
       retval.m_finalPosition.x += xSpeed * time;
       retval.m_finalPosition.y += ySpeed * time;
       retval.m_targetArrivalTime += time;
     }
   return retval;
 }
-
 
 Vector
 SetInitialPosition (Ptr<ConstantVelocityMobilityModel> model, std::string coord, double coordVal)
@@ -829,7 +828,8 @@ SetInitialPosition (Ptr<ConstantVelocityMobilityModel> model, std::string coord,
 
 // Schedule a set of position for a node
 Vector
-SetSchedPosition (Ptr<ConstantVelocityMobilityModel> model, double at, std::string coord, double coordVal)
+SetSchedPosition (Ptr<ConstantVelocityMobilityModel> model, double at, std::string coord,
+                  double coordVal)
 {
   // update position
   model->SetPosition (SetOneInitialCoord (model->GetPosition (), coord, coordVal));
@@ -840,7 +840,7 @@ SetSchedPosition (Ptr<ConstantVelocityMobilityModel> model, double at, std::stri
   position.z = model->GetPosition ().z;
 
   // Chedule next positions
-  Simulator::Schedule (Seconds (at), &ConstantVelocityMobilityModel::SetPosition, model,position);
+  Simulator::Schedule (Seconds (at), &ConstantVelocityMobilityModel::SetPosition, model, position);
 
   return position;
 }

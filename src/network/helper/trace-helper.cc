@@ -16,23 +16,23 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <stdint.h>
-#include <string>
-#include <fstream>
+#include "trace-helper.h"
 
 #include "ns3/abort.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
-#include "ns3/ptr.h"
-#include "ns3/node.h"
 #include "ns3/names.h"
 #include "ns3/net-device.h"
+#include "ns3/node.h"
 #include "ns3/pcap-file-wrapper.h"
+#include "ns3/ptr.h"
 
-#include "trace-helper.h"
+#include <fstream>
+#include <stdint.h>
+#include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TraceHelper");
 
 PcapHelper::PcapHelper ()
@@ -46,12 +46,8 @@ PcapHelper::~PcapHelper ()
 }
 
 Ptr<PcapFileWrapper>
-PcapHelper::CreateFile (
-  std::string filename,
-  std::ios::openmode filemode,
-  DataLinkType dataLinkType,
-  uint32_t    snapLen,
-  int32_t     tzCorrection)
+PcapHelper::CreateFile (std::string filename, std::ios::openmode filemode,
+                        DataLinkType dataLinkType, uint32_t snapLen, int32_t tzCorrection)
 {
   NS_LOG_FUNCTION (filename << filemode << dataLinkType << snapLen << tzCorrection);
 
@@ -122,7 +118,8 @@ PcapHelper::GetFilenameFromDevice (std::string prefix, Ptr<NetDevice> device, bo
 }
 
 std::string
-PcapHelper::GetFilenameFromInterfacePair (std::string prefix, Ptr<Object> object, uint32_t interface, bool useObjectNames)
+PcapHelper::GetFilenameFromInterfacePair (std::string prefix, Ptr<Object> object,
+                                          uint32_t interface, bool useObjectNames)
 {
   NS_LOG_FUNCTION (prefix << object << interface << useObjectNames);
   NS_ABORT_MSG_UNLESS (prefix.size (), "Empty prefix string");
@@ -171,7 +168,7 @@ PcapHelper::DefaultSink (Ptr<PcapFileWrapper> file, Ptr<const Packet> p)
 }
 
 void
-PcapHelper::SinkWithHeader (Ptr<PcapFileWrapper> file, const Header &header, Ptr<const Packet> p)
+PcapHelper::SinkWithHeader (Ptr<PcapFileWrapper> file, const Header& header, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (file << p);
   file->Write (Simulator::Now (), header, p);
@@ -209,7 +206,8 @@ AsciiTraceHelper::CreateFileStream (std::string filename, std::ios::openmode fil
 }
 
 std::string
-AsciiTraceHelper::GetFilenameFromDevice (std::string prefix, Ptr<NetDevice> device, bool useObjectNames)
+AsciiTraceHelper::GetFilenameFromDevice (std::string prefix, Ptr<NetDevice> device,
+                                         bool useObjectNames)
 {
   NS_LOG_FUNCTION (prefix << device << useObjectNames);
   NS_ABORT_MSG_UNLESS (prefix.size (), "Empty prefix string");
@@ -254,11 +252,8 @@ AsciiTraceHelper::GetFilenameFromDevice (std::string prefix, Ptr<NetDevice> devi
 }
 
 std::string
-AsciiTraceHelper::GetFilenameFromInterfacePair (
-  std::string prefix,
-  Ptr<Object> object,
-  uint32_t interface,
-  bool useObjectNames)
+AsciiTraceHelper::GetFilenameFromInterfacePair (std::string prefix, Ptr<Object> object,
+                                                uint32_t interface, bool useObjectNames)
 {
   NS_LOG_FUNCTION (prefix << object << interface << useObjectNames);
   NS_ABORT_MSG_UNLESS (prefix.size (), "Empty prefix string");
@@ -307,17 +302,20 @@ AsciiTraceHelper::GetFilenameFromInterfacePair (
 //   in the device (actually the Queue in the device).
 //
 void
-AsciiTraceHelper::DefaultEnqueueSinkWithoutContext (Ptr<OutputStreamWrapper> stream, Ptr<const Packet> p)
+AsciiTraceHelper::DefaultEnqueueSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                                    Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (stream << p);
   *stream->GetStream () << "+ " << Simulator::Now ().GetSeconds () << " " << *p << std::endl;
 }
 
 void
-AsciiTraceHelper::DefaultEnqueueSinkWithContext (Ptr<OutputStreamWrapper> stream, std::string context, Ptr<const Packet> p)
+AsciiTraceHelper::DefaultEnqueueSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                                 std::string context, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (stream << p);
-  *stream->GetStream () << "+ " << Simulator::Now ().GetSeconds () << " " << context << " " << *p << std::endl;
+  *stream->GetStream () << "+ " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 }
 
 //
@@ -333,17 +331,20 @@ AsciiTraceHelper::DefaultEnqueueSinkWithContext (Ptr<OutputStreamWrapper> stream
 //   in the device (actually the Queue in the device).
 //
 void
-AsciiTraceHelper::DefaultDropSinkWithoutContext (Ptr<OutputStreamWrapper> stream, Ptr<const Packet> p)
+AsciiTraceHelper::DefaultDropSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                                 Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (stream << p);
   *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << *p << std::endl;
 }
 
 void
-AsciiTraceHelper::DefaultDropSinkWithContext (Ptr<OutputStreamWrapper> stream, std::string context, Ptr<const Packet> p)
+AsciiTraceHelper::DefaultDropSinkWithContext (Ptr<OutputStreamWrapper> stream, std::string context,
+                                              Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (stream << p);
-  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << " " << *p << std::endl;
+  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 }
 
 //
@@ -360,17 +361,20 @@ AsciiTraceHelper::DefaultDropSinkWithContext (Ptr<OutputStreamWrapper> stream, s
 //   in the device (actually the Queue in the device).
 //
 void
-AsciiTraceHelper::DefaultDequeueSinkWithoutContext (Ptr<OutputStreamWrapper> stream, Ptr<const Packet> p)
+AsciiTraceHelper::DefaultDequeueSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                                    Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (stream << p);
   *stream->GetStream () << "- " << Simulator::Now ().GetSeconds () << " " << *p << std::endl;
 }
 
 void
-AsciiTraceHelper::DefaultDequeueSinkWithContext (Ptr<OutputStreamWrapper> stream, std::string context, Ptr<const Packet> p)
+AsciiTraceHelper::DefaultDequeueSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                                 std::string context, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (stream << p);
-  *stream->GetStream () << "- " << Simulator::Now ().GetSeconds () << " " << context << " " << *p << std::endl;
+  *stream->GetStream () << "- " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 }
 
 //
@@ -384,27 +388,32 @@ AsciiTraceHelper::DefaultDequeueSinkWithContext (Ptr<OutputStreamWrapper> stream
 //   This is typically implemented by hooking the "MacRx" trace hook in the
 //   device.
 void
-AsciiTraceHelper::DefaultReceiveSinkWithoutContext (Ptr<OutputStreamWrapper> stream, Ptr<const Packet> p)
+AsciiTraceHelper::DefaultReceiveSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                                    Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (stream << p);
   *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << *p << std::endl;
 }
 
 void
-AsciiTraceHelper::DefaultReceiveSinkWithContext (Ptr<OutputStreamWrapper> stream, std::string context, Ptr<const Packet> p)
+AsciiTraceHelper::DefaultReceiveSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                                 std::string context, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (stream << p);
-  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << " " << *p << std::endl;
+  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 }
 
 void
-PcapHelperForDevice::EnablePcap (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename)
+PcapHelperForDevice::EnablePcap (std::string prefix, Ptr<NetDevice> nd, bool promiscuous,
+                                 bool explicitFilename)
 {
   EnablePcapInternal (prefix, nd, promiscuous, explicitFilename);
 }
 
 void
-PcapHelperForDevice::EnablePcap (std::string prefix, std::string ndName, bool promiscuous, bool explicitFilename)
+PcapHelperForDevice::EnablePcap (std::string prefix, std::string ndName, bool promiscuous,
+                                 bool explicitFilename)
 {
   Ptr<NetDevice> nd = Names::Find<NetDevice> (ndName);
   EnablePcap (prefix, nd, promiscuous, explicitFilename);
@@ -442,7 +451,8 @@ PcapHelperForDevice::EnablePcapAll (std::string prefix, bool promiscuous)
 }
 
 void
-PcapHelperForDevice::EnablePcap (std::string prefix, uint32_t nodeid, uint32_t deviceid, bool promiscuous)
+PcapHelperForDevice::EnablePcap (std::string prefix, uint32_t nodeid, uint32_t deviceid,
+                                 bool promiscuous)
 {
   NodeContainer n = NodeContainer::GetGlobal ();
 
@@ -454,8 +464,8 @@ PcapHelperForDevice::EnablePcap (std::string prefix, uint32_t nodeid, uint32_t d
           continue;
         }
 
-      NS_ABORT_MSG_IF (deviceid >= node->GetNDevices (), "PcapHelperForDevice::EnablePcap(): Unknown deviceid = "
-                       << deviceid);
+      NS_ABORT_MSG_IF (deviceid >= node->GetNDevices (),
+                       "PcapHelperForDevice::EnablePcap(): Unknown deviceid = " << deviceid);
       Ptr<NetDevice> nd = node->GetDevice (deviceid);
       EnablePcap (prefix, nd, promiscuous);
       return;
@@ -466,7 +476,8 @@ PcapHelperForDevice::EnablePcap (std::string prefix, uint32_t nodeid, uint32_t d
 // Public API
 //
 void
-AsciiTraceHelperForDevice::EnableAscii (std::string prefix, Ptr<NetDevice> nd, bool explicitFilename)
+AsciiTraceHelperForDevice::EnableAscii (std::string prefix, Ptr<NetDevice> nd,
+                                        bool explicitFilename)
 {
   EnableAsciiInternal (Ptr<OutputStreamWrapper> (), prefix, nd, explicitFilename);
 }
@@ -484,7 +495,8 @@ AsciiTraceHelperForDevice::EnableAscii (Ptr<OutputStreamWrapper> stream, Ptr<Net
 // Public API
 //
 void
-AsciiTraceHelperForDevice::EnableAscii (std::string prefix, std::string ndName, bool explicitFilename)
+AsciiTraceHelperForDevice::EnableAscii (std::string prefix, std::string ndName,
+                                        bool explicitFilename)
 {
   EnableAsciiImpl (Ptr<OutputStreamWrapper> (), prefix, ndName, explicitFilename);
 }
@@ -502,11 +514,8 @@ AsciiTraceHelperForDevice::EnableAscii (Ptr<OutputStreamWrapper> stream, std::st
 // Private API
 //
 void
-AsciiTraceHelperForDevice::EnableAsciiImpl (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  std::string ndName,
-  bool explicitFilename)
+AsciiTraceHelperForDevice::EnableAsciiImpl (Ptr<OutputStreamWrapper> stream, std::string prefix,
+                                            std::string ndName, bool explicitFilename)
 {
   Ptr<NetDevice> nd = Names::Find<NetDevice> (ndName);
   EnableAsciiInternal (stream, prefix, nd, explicitFilename);
@@ -534,7 +543,8 @@ AsciiTraceHelperForDevice::EnableAscii (Ptr<OutputStreamWrapper> stream, NetDevi
 // Private API
 //
 void
-AsciiTraceHelperForDevice::EnableAsciiImpl (Ptr<OutputStreamWrapper> stream, std::string prefix, NetDeviceContainer d)
+AsciiTraceHelperForDevice::EnableAsciiImpl (Ptr<OutputStreamWrapper> stream, std::string prefix,
+                                            NetDeviceContainer d)
 {
   for (NetDeviceContainer::Iterator i = d.Begin (); i != d.End (); ++i)
     {
@@ -565,7 +575,8 @@ AsciiTraceHelperForDevice::EnableAscii (Ptr<OutputStreamWrapper> stream, NodeCon
 // Private API
 //
 void
-AsciiTraceHelperForDevice::EnableAsciiImpl (Ptr<OutputStreamWrapper> stream, std::string prefix, NodeContainer n)
+AsciiTraceHelperForDevice::EnableAsciiImpl (Ptr<OutputStreamWrapper> stream, std::string prefix,
+                                            NodeContainer n)
 {
   NetDeviceContainer devs;
   for (NodeContainer::Iterator i = n.Begin (); i != n.End (); ++i)
@@ -601,7 +612,8 @@ AsciiTraceHelperForDevice::EnableAsciiAll (Ptr<OutputStreamWrapper> stream)
 // Public API
 //
 void
-AsciiTraceHelperForDevice::EnableAscii (Ptr<OutputStreamWrapper> stream, uint32_t nodeid, uint32_t deviceid)
+AsciiTraceHelperForDevice::EnableAscii (Ptr<OutputStreamWrapper> stream, uint32_t nodeid,
+                                        uint32_t deviceid)
 {
   EnableAsciiImpl (stream, std::string (), nodeid, deviceid, false);
 }
@@ -610,11 +622,8 @@ AsciiTraceHelperForDevice::EnableAscii (Ptr<OutputStreamWrapper> stream, uint32_
 // Public API
 //
 void
-AsciiTraceHelperForDevice::EnableAscii (
-  std::string prefix,
-  uint32_t nodeid,
-  uint32_t deviceid,
-  bool explicitFilename)
+AsciiTraceHelperForDevice::EnableAscii (std::string prefix, uint32_t nodeid, uint32_t deviceid,
+                                        bool explicitFilename)
 {
   EnableAsciiImpl (Ptr<OutputStreamWrapper> (), prefix, nodeid, deviceid, explicitFilename);
 }
@@ -623,12 +632,9 @@ AsciiTraceHelperForDevice::EnableAscii (
 // Private API
 //
 void
-AsciiTraceHelperForDevice::EnableAsciiImpl (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  uint32_t nodeid,
-  uint32_t deviceid,
-  bool explicitFilename)
+AsciiTraceHelperForDevice::EnableAsciiImpl (Ptr<OutputStreamWrapper> stream, std::string prefix,
+                                            uint32_t nodeid, uint32_t deviceid,
+                                            bool explicitFilename)
 {
   NodeContainer n = NodeContainer::GetGlobal ();
 
@@ -651,4 +657,3 @@ AsciiTraceHelperForDevice::EnableAsciiImpl (
 }
 
 } // namespace ns3
-

@@ -20,19 +20,18 @@
 #ifndef TAP_FD_NET_DEVICE_HELPER_H
 #define TAP_FD_NET_DEVICE_HELPER_H
 
-#include <string>
-
+#include "emu-fd-net-device-helper.h"
 #include "ns3/attribute.h"
 #include "ns3/fd-net-device.h"
-#include "ns3/object-factory.h"
 #include "ns3/mac48-address.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 
-#include "emu-fd-net-device-helper.h"
+#include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup fd-net-device
  * \brief build a set of FdNetDevice objects attached to a virtual TAP network
@@ -93,7 +92,6 @@ public:
   void SetTapMacAddress (Mac48Address mac);
 
 protected:
-
   /**
    * This method creates an ns3::FdNetDevice attached to a virtual TAP network
    * interface
@@ -145,7 +143,6 @@ protected:
    * The TAP device MAC address.
    */
   Mac48Address m_tapMac;
-
 };
 
 } // namespace ns3

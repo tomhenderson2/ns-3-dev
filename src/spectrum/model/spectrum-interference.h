@@ -18,23 +18,17 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef SPECTRUM_INTERFERENCE_H
 #define SPECTRUM_INTERFERENCE_H
 
+#include <ns3/nstime.h>
 #include <ns3/object.h>
 #include <ns3/packet.h>
-#include <ns3/nstime.h>
 #include <ns3/spectrum-value.h>
 
-namespace ns3 {
-
-
-
-
+namespace ns3
+{
 class SpectrumErrorModel;
-
-
 
 /**
  * \ingroup spectrum
@@ -88,7 +82,6 @@ public:
    */
   bool EndRx ();
 
-
   /**
    * Notify that a new signal is being perceived in the medium. This
    * method is to be called for all incoming signal, regardless of
@@ -107,12 +100,10 @@ public:
    */
   void SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd);
 
-
 protected:
   void DoDispose ();
 
 private:
-
   /**
    * Evaluate a Chunk, depending on the Rx status and the last update time
    */
@@ -121,12 +112,12 @@ private:
    * Adds a signal perceived in the medium.
    * @param spd the power spectral density of the new signal
    */
-  void DoAddSignal  (Ptr<const SpectrumValue> spd);
+  void DoAddSignal (Ptr<const SpectrumValue> spd);
   /**
-    * Removes a signal perceived in the medium.
-    * @param spd the power spectral density of the new signal
-    */
-  void DoSubtractSignal  (Ptr<const SpectrumValue> spd);
+   * Removes a signal perceived in the medium.
+   * @param spd the power spectral density of the new signal
+   */
+  void DoSubtractSignal (Ptr<const SpectrumValue> spd);
 
   bool m_receiving; //!< True if in Rx status
 
@@ -143,20 +134,11 @@ private:
 
   Ptr<const SpectrumValue> m_noise; //!< Noise spectral power density
 
-  Time m_lastChangeTime;     //!< the time of the last change in m_TotalPower
+  Time m_lastChangeTime; //!< the time of the last change in m_TotalPower
 
   Ptr<SpectrumErrorModel> m_errorModel; //!< Error model
-
-
-
 };
 
-
-
 } // namespace ns3
-
-
-
-
 
 #endif /* SPECTRUM_INTERFERENCE_H */

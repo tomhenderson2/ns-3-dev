@@ -28,14 +28,14 @@
 // //
 // // - Tracing of queues and packet receptions to file "simple-routing-ping6.tr"
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv6-routing-table-entry.h"
 #include "ns3/ipv6-static-routing-helper.h"
 
-#include "ns3/ipv6-routing-table-entry.h"
+#include <fstream>
 
 using namespace ns3;
 
@@ -48,14 +48,14 @@ NS_LOG_COMPONENT_DEFINE ("SimpleRoutingPing6Example");
 class StackHelper
 {
 public:
-
   /**
    * \brief Add an address to a IPv6 node.
    * \param n node
    * \param interface interface index
    * \param address IPv6 address to add
    */
-  inline void AddAddress (Ptr<Node>& n, uint32_t interface, Ipv6Address address)
+  inline void
+  AddAddress (Ptr<Node>& n, uint32_t interface, Ipv6Address address)
   {
     Ptr<Ipv6> ipv6 = n->GetObject<Ipv6> ();
     ipv6->AddAddress (interface, address);
@@ -65,7 +65,8 @@ public:
    * \brief Print the routing table.
    * \param n the node
    */
-  inline void PrintRoutingTable (Ptr<Node>& n)
+  inline void
+  PrintRoutingTable (Ptr<Node>& n)
   {
     Ptr<Ipv6StaticRouting> routing = 0;
     Ipv6StaticRoutingHelper routingHelper;
@@ -76,22 +77,23 @@ public:
     routing = routingHelper.GetStaticRouting (ipv6);
 
     std::cout << "Routing table of " << n << " : " << std::endl;
-    std::cout << "Destination\t\t\t\t" << "Gateway\t\t\t\t\t" << "Interface\t" <<  "Prefix to use" << std::endl;
+    std::cout << "Destination\t\t\t\t"
+              << "Gateway\t\t\t\t\t"
+              << "Interface\t"
+              << "Prefix to use" << std::endl;
 
     nbRoutes = routing->GetNRoutes ();
     for (uint32_t i = 0; i < nbRoutes; i++)
       {
         route = routing->GetRoute (i);
-        std::cout << route.GetDest () << "\t"
-                  << route.GetGateway () << "\t"
-                  << route.GetInterface () << "\t"
-                  << route.GetPrefixToUse () << "\t"
-                  << std::endl;
+        std::cout << route.GetDest () << "\t" << route.GetGateway () << "\t"
+                  << route.GetInterface () << "\t" << route.GetPrefixToUse () << "\t" << std::endl;
       }
   }
 };
 
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
 #if 0
   LogComponentEnable ("Ipv6L3Protocol", LOG_LEVEL_ALL);
@@ -164,4 +166,3 @@ int main (int argc, char** argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

@@ -20,21 +20,22 @@
 #ifndef IPV4_ROUTING_TABLE_ENTRY_H
 #define IPV4_ROUTING_TABLE_ENTRY_H
 
-#include <list>
-#include <vector>
-#include <ostream>
-
 #include "ns3/ipv4-address.h"
 
-namespace ns3 {
+#include <list>
+#include <ostream>
+#include <vector>
 
+namespace ns3
+{
 /**
  * \ingroup ipv4Routing
  *
  * A record of an IPv4 routing table entry for Ipv4GlobalRouting and
  * Ipv4StaticRouting.  This is not a reference counted object.
  */
-class Ipv4RoutingTableEntry {
+class Ipv4RoutingTableEntry
+{
 public:
   /**
    * \brief This constructor does nothing
@@ -44,12 +45,12 @@ public:
    * \brief Copy Constructor
    * \param route The route to copy
    */
-  Ipv4RoutingTableEntry (Ipv4RoutingTableEntry const &route);
+  Ipv4RoutingTableEntry (Ipv4RoutingTableEntry const& route);
   /**
    * \brief Copy Constructor
    * \param route The route to copy
    */
-  Ipv4RoutingTableEntry (Ipv4RoutingTableEntry const *route);
+  Ipv4RoutingTableEntry (Ipv4RoutingTableEntry const* route);
   /**
    * \return True if this route is a host route (mask of all ones); false otherwise
    */
@@ -94,16 +95,14 @@ public:
    * \param nextHop Ipv4Address of the next hop
    * \param interface Outgoing interface
    */
-  static Ipv4RoutingTableEntry CreateHostRouteTo (Ipv4Address dest,
-                                                  Ipv4Address nextHop,
+  static Ipv4RoutingTableEntry CreateHostRouteTo (Ipv4Address dest, Ipv4Address nextHop,
                                                   uint32_t interface);
   /**
    * \return An Ipv4RoutingTableEntry object corresponding to the input parameters.
    * \param dest Ipv4Address of the destination
    * \param interface Outgoing interface
    */
-  static Ipv4RoutingTableEntry CreateHostRouteTo (Ipv4Address dest,
-                                                  uint32_t interface);
+  static Ipv4RoutingTableEntry CreateHostRouteTo (Ipv4Address dest, uint32_t interface);
   /**
    * \return An Ipv4RoutingTableEntry object corresponding to the input parameters.
    * \param network Ipv4Address of the destination network
@@ -111,18 +110,15 @@ public:
    * \param nextHop Ipv4Address of the next hop
    * \param interface Outgoing interface
    */
-  static Ipv4RoutingTableEntry CreateNetworkRouteTo (Ipv4Address network,
-                                                     Ipv4Mask networkMask,
-                                                     Ipv4Address nextHop,
-                                                     uint32_t interface);
+  static Ipv4RoutingTableEntry CreateNetworkRouteTo (Ipv4Address network, Ipv4Mask networkMask,
+                                                     Ipv4Address nextHop, uint32_t interface);
   /**
    * \return An Ipv4RoutingTableEntry object corresponding to the input parameters.
    * \param network Ipv4Address of the destination network
    * \param networkMask Ipv4Mask of the destination network mask
    * \param interface Outgoing interface
    */
-  static Ipv4RoutingTableEntry CreateNetworkRouteTo (Ipv4Address network,
-                                                     Ipv4Mask networkMask,
+  static Ipv4RoutingTableEntry CreateNetworkRouteTo (Ipv4Address network, Ipv4Mask networkMask,
                                                      uint32_t interface);
   /**
    * \return An Ipv4RoutingTableEntry object corresponding to the input
@@ -131,8 +127,7 @@ public:
    * \param nextHop Ipv4Address of the next hop
    * \param interface Outgoing interface
    */
-  static Ipv4RoutingTableEntry CreateDefaultRoute (Ipv4Address nextHop,
-                                                   uint32_t interface);
+  static Ipv4RoutingTableEntry CreateDefaultRoute (Ipv4Address nextHop, uint32_t interface);
 
 private:
   /**
@@ -142,9 +137,7 @@ private:
    * \param gateway the gateway
    * \param interface the interface index
    */
-  Ipv4RoutingTableEntry (Ipv4Address network,
-                         Ipv4Mask mask,
-                         Ipv4Address gateway,
+  Ipv4RoutingTableEntry (Ipv4Address network, Ipv4Mask mask, Ipv4Address gateway,
                          uint32_t interface);
   /**
    * \brief Constructor.
@@ -152,30 +145,25 @@ private:
    * \param mask network mask
    * \param interface the interface index
    */
-  Ipv4RoutingTableEntry (Ipv4Address dest,
-                         Ipv4Mask mask,
-                         uint32_t interface);
+  Ipv4RoutingTableEntry (Ipv4Address dest, Ipv4Mask mask, uint32_t interface);
   /**
    * \brief Constructor.
    * \param dest destination address
    * \param gateway the gateway
    * \param interface the interface index
    */
-  Ipv4RoutingTableEntry (Ipv4Address dest,
-                         Ipv4Address gateway,
-                         uint32_t interface);
+  Ipv4RoutingTableEntry (Ipv4Address dest, Ipv4Address gateway, uint32_t interface);
   /**
    * \brief Constructor.
    * \param dest destination address
    * \param interface the interface index
    */
-  Ipv4RoutingTableEntry (Ipv4Address dest,
-                         uint32_t interface);
+  Ipv4RoutingTableEntry (Ipv4Address dest, uint32_t interface);
 
-  Ipv4Address m_dest;         //!< destination address
+  Ipv4Address m_dest; //!< destination address
   Ipv4Mask m_destNetworkMask; //!< destination network mask
-  Ipv4Address m_gateway;      //!< gateway
-  uint32_t m_interface;       //!< output interface
+  Ipv4Address m_gateway; //!< gateway
+  uint32_t m_interface; //!< output interface
 };
 
 /**
@@ -201,7 +189,8 @@ bool operator== (const Ipv4RoutingTableEntry a, const Ipv4RoutingTableEntry b);
  *
  * \brief A record of an IPv4 multicast route for Ipv4GlobalRouting and Ipv4StaticRouting
  */
-class Ipv4MulticastRoutingTableEntry {
+class Ipv4MulticastRoutingTableEntry
+{
 public:
   /**
    * \brief This constructor does nothing
@@ -212,12 +201,12 @@ public:
    * \brief Copy Constructor
    * \param route The route to copy
    */
-  Ipv4MulticastRoutingTableEntry (Ipv4MulticastRoutingTableEntry const &route);
+  Ipv4MulticastRoutingTableEntry (Ipv4MulticastRoutingTableEntry const& route);
   /**
    * \brief Copy Constructor
    * \param route The route to copy
    */
-  Ipv4MulticastRoutingTableEntry (Ipv4MulticastRoutingTableEntry const *route);
+  Ipv4MulticastRoutingTableEntry (Ipv4MulticastRoutingTableEntry const* route);
   /**
    * \return The IPv4 address of the source of this route
    */
@@ -250,9 +239,9 @@ public:
    * \param inputInterface Input interface that multicast datagram must be received on
    * \param outputInterfaces vector of output interfaces to copy and forward the datagram to
    */
-  static Ipv4MulticastRoutingTableEntry CreateMulticastRoute (Ipv4Address origin,
-                                                              Ipv4Address group, uint32_t inputInterface,
-                                                              std::vector<uint32_t> outputInterfaces);
+  static Ipv4MulticastRoutingTableEntry
+  CreateMulticastRoute (Ipv4Address origin, Ipv4Address group, uint32_t inputInterface,
+                        std::vector<uint32_t> outputInterfaces);
 
 private:
   /**
@@ -262,13 +251,13 @@ private:
    * \param inputInterface input interface
    * \param outputInterfaces output interfaces
    */
-  Ipv4MulticastRoutingTableEntry (Ipv4Address origin, Ipv4Address group,
-                                  uint32_t inputInterface, std::vector<uint32_t> outputInterfaces);
+  Ipv4MulticastRoutingTableEntry (Ipv4Address origin, Ipv4Address group, uint32_t inputInterface,
+                                  std::vector<uint32_t> outputInterfaces);
 
-  Ipv4Address m_origin;   //!< source address
-  Ipv4Address m_group;    //!< destination address
-  uint32_t m_inputInterface;    //!< input interface
-  std::vector<uint32_t> m_outputInterfaces;   //!< output interfaces
+  Ipv4Address m_origin; //!< source address
+  Ipv4Address m_group; //!< destination address
+  uint32_t m_inputInterface; //!< input interface
+  std::vector<uint32_t> m_outputInterfaces; //!< output interfaces
 };
 
 /**

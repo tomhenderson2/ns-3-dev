@@ -20,10 +20,12 @@
  */
 
 #include "simple-ofdm-send-param.h"
-#include "simple-ofdm-wimax-phy.h"
-#include "simple-ofdm-wimax-channel.h"
 
-namespace ns3 {
+#include "simple-ofdm-wimax-channel.h"
+#include "simple-ofdm-wimax-phy.h"
+
+namespace ns3
+{
 simpleOfdmSendParam::simpleOfdmSendParam (void)
 {
   // m_fecBlock = 0;
@@ -33,17 +35,12 @@ simpleOfdmSendParam::simpleOfdmSendParam (void)
   m_modulationType = WimaxPhy::MODULATION_TYPE_QPSK_12;
   m_direction = 0;
   m_rxPowerDbm = 0;
-
 }
-simpleOfdmSendParam::simpleOfdmSendParam (const bvec &fecBlock,
-                                          uint32_t burstSize,
-                                          bool isFirstBlock,
-                                          uint64_t Frequency,
+simpleOfdmSendParam::simpleOfdmSendParam (const bvec& fecBlock, uint32_t burstSize,
+                                          bool isFirstBlock, uint64_t Frequency,
                                           WimaxPhy::ModulationType modulationType,
-                                          uint8_t direction,
-                                          double rxPowerDbm)
+                                          uint8_t direction, double rxPowerDbm)
 {
-
   m_fecBlock = fecBlock;
   m_burstSize = burstSize;
   m_isFirstBlock = isFirstBlock;
@@ -53,12 +50,9 @@ simpleOfdmSendParam::simpleOfdmSendParam (const bvec &fecBlock,
   m_rxPowerDbm = rxPowerDbm;
 }
 
-simpleOfdmSendParam::simpleOfdmSendParam (uint32_t burstSize,
-                                          bool isFirstBlock,
-                                          uint64_t Frequency,
+simpleOfdmSendParam::simpleOfdmSendParam (uint32_t burstSize, bool isFirstBlock, uint64_t Frequency,
                                           WimaxPhy::ModulationType modulationType,
-                                          uint8_t direction,
-                                          double rxPowerDbm,
+                                          uint8_t direction, double rxPowerDbm,
                                           Ptr<PacketBurst> burst)
 {
   m_burstSize = burstSize;
@@ -72,11 +66,10 @@ simpleOfdmSendParam::simpleOfdmSendParam (uint32_t burstSize,
 
 simpleOfdmSendParam::~simpleOfdmSendParam (void)
 {
-
 }
 
 void
-simpleOfdmSendParam::SetFecBlock (const bvec &fecBlock)
+simpleOfdmSendParam::SetFecBlock (const bvec& fecBlock)
 {
   m_fecBlock = fecBlock;
 }
@@ -153,4 +146,4 @@ simpleOfdmSendParam::GetBurst (void)
   return m_burst;
 }
 
-}
+} // namespace ns3

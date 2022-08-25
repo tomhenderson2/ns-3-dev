@@ -18,12 +18,14 @@
  *         Mohamed Amine Ismail <amine.ismail@sophia.inria.fr>
  */
 #include "ipcs-classifier-record.h"
-#include <stdint.h>
+
 #include "ns3/ipv4-address.h"
 #include "wimax-tlv.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("IpcsClassifierRecord");
 
 IpcsClassifierRecord::IpcsClassifierRecord (void)
@@ -49,7 +51,8 @@ IpcsClassifierRecord::~IpcsClassifierRecord (void)
 
 IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
 {
-  NS_ASSERT_MSG (tlv.GetType () == CsParamVectorTlvValue::Packet_Classification_Rule, "Invalid TLV");
+  NS_ASSERT_MSG (tlv.GetType () == CsParamVectorTlvValue::Packet_Classification_Rule,
+                 "Invalid TLV");
   ClassificationRuleVectorTlvValue* rules = ((ClassificationRuleVectorTlvValue*)(tlv.PeekValue ()));
   m_priority = 0;
   m_index = 0;
@@ -73,8 +76,9 @@ IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
           }
         case ClassificationRuleVectorTlvValue::Protocol:
           {
-            ProtocolTlvValue * list = (ProtocolTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<uint8_t>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+            ProtocolTlvValue* list = (ProtocolTlvValue*)(*iter)->PeekValue ();
+            for (std::vector<uint8_t>::const_iterator iter2 = list->Begin (); iter2 != list->End ();
+                 ++iter2)
               {
                 AddProtocol (*iter2);
               }
@@ -82,8 +86,9 @@ IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
           }
         case ClassificationRuleVectorTlvValue::IP_src:
           {
-            Ipv4AddressTlvValue * list = (Ipv4AddressTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<Ipv4AddressTlvValue::ipv4Addr>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+            Ipv4AddressTlvValue* list = (Ipv4AddressTlvValue*)(*iter)->PeekValue ();
+            for (std::vector<Ipv4AddressTlvValue::ipv4Addr>::const_iterator iter2 = list->Begin ();
+                 iter2 != list->End (); ++iter2)
               {
                 AddSrcAddr ((*iter2).Address, (*iter2).Mask);
               }
@@ -91,8 +96,9 @@ IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
           }
         case ClassificationRuleVectorTlvValue::IP_dst:
           {
-            Ipv4AddressTlvValue * list = (Ipv4AddressTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<Ipv4AddressTlvValue::ipv4Addr>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+            Ipv4AddressTlvValue* list = (Ipv4AddressTlvValue*)(*iter)->PeekValue ();
+            for (std::vector<Ipv4AddressTlvValue::ipv4Addr>::const_iterator iter2 = list->Begin ();
+                 iter2 != list->End (); ++iter2)
               {
                 AddDstAddr ((*iter2).Address, (*iter2).Mask);
               }
@@ -100,8 +106,9 @@ IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
           }
         case ClassificationRuleVectorTlvValue::Port_src:
           {
-            PortRangeTlvValue * list = (PortRangeTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<PortRangeTlvValue::PortRange>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+            PortRangeTlvValue* list = (PortRangeTlvValue*)(*iter)->PeekValue ();
+            for (std::vector<PortRangeTlvValue::PortRange>::const_iterator iter2 = list->Begin ();
+                 iter2 != list->End (); ++iter2)
               {
                 AddSrcPortRange ((*iter2).PortLow, (*iter2).PortHigh);
               }
@@ -109,8 +116,9 @@ IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
           }
         case ClassificationRuleVectorTlvValue::Port_dst:
           {
-            PortRangeTlvValue * list = (PortRangeTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<PortRangeTlvValue::PortRange>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+            PortRangeTlvValue* list = (PortRangeTlvValue*)(*iter)->PeekValue ();
+            for (std::vector<PortRangeTlvValue::PortRange>::const_iterator iter2 = list->Begin ();
+                 iter2 != list->End (); ++iter2)
               {
                 AddDstPortRange ((*iter2).PortLow, (*iter2).PortHigh);
               }
@@ -125,16 +133,11 @@ IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
     }
 }
 
-IpcsClassifierRecord::IpcsClassifierRecord (Ipv4Address SrcAddress,
-                                            Ipv4Mask SrcMask,
-                                            Ipv4Address DstAddress,
-                                            Ipv4Mask DstMask,
-                                            uint16_t SrcPortLow,
-                                            uint16_t SrcPortHigh,
-                                            uint16_t DstPortLow,
-                                            uint16_t DstPortHigh,
-                                            uint8_t protocol,
-                                            uint8_t priority)
+IpcsClassifierRecord::IpcsClassifierRecord (Ipv4Address SrcAddress, Ipv4Mask SrcMask,
+                                            Ipv4Address DstAddress, Ipv4Mask DstMask,
+                                            uint16_t SrcPortLow, uint16_t SrcPortHigh,
+                                            uint16_t DstPortLow, uint16_t DstPortHigh,
+                                            uint8_t protocol, uint8_t priority)
 {
   m_priority = priority;
   m_protocol.push_back (protocol);
@@ -172,7 +175,6 @@ IpcsClassifierRecord::AddSrcPortRange (uint16_t srcPortLow, uint16_t srcPortHigh
   tmp.PortLow = srcPortLow;
   tmp.PortHigh = srcPortHigh;
   m_srcPortRange.push_back (tmp);
-
 }
 void
 IpcsClassifierRecord::AddDstPortRange (uint16_t dstPortLow, uint16_t dstPortHigh)
@@ -222,9 +224,11 @@ IpcsClassifierRecord::GetPriority (void) const
 bool
 IpcsClassifierRecord::CheckMatchSrcAddr (Ipv4Address srcAddress) const
 {
-  for (std::vector<struct ipv4Addr>::const_iterator iter = m_srcAddr.begin (); iter != m_srcAddr.end (); ++iter)
+  for (std::vector<struct ipv4Addr>::const_iterator iter = m_srcAddr.begin ();
+       iter != m_srcAddr.end (); ++iter)
     {
-      NS_LOG_INFO ("src addr check match: pkt=" << srcAddress << " cls=" << (*iter).Address << "/" << (*iter).Mask);
+      NS_LOG_INFO ("src addr check match: pkt=" << srcAddress << " cls=" << (*iter).Address << "/"
+                                                << (*iter).Mask);
       if (srcAddress.CombineMask ((*iter).Mask) == (*iter).Address)
         {
           return true;
@@ -236,10 +240,11 @@ IpcsClassifierRecord::CheckMatchSrcAddr (Ipv4Address srcAddress) const
 bool
 IpcsClassifierRecord::CheckMatchDstAddr (Ipv4Address dstAddress) const
 {
-
-  for (std::vector<struct ipv4Addr>::const_iterator iter = m_dstAddr.begin (); iter != m_dstAddr.end (); ++iter)
+  for (std::vector<struct ipv4Addr>::const_iterator iter = m_dstAddr.begin ();
+       iter != m_dstAddr.end (); ++iter)
     {
-      NS_LOG_INFO ("dst addr check match: pkt=" << dstAddress << " cls=" << (*iter).Address << "/" << (*iter).Mask);
+      NS_LOG_INFO ("dst addr check match: pkt=" << dstAddress << " cls=" << (*iter).Address << "/"
+                                                << (*iter).Mask);
       if (dstAddress.CombineMask ((*iter).Mask) == (*iter).Address)
         {
           return true;
@@ -251,10 +256,11 @@ IpcsClassifierRecord::CheckMatchDstAddr (Ipv4Address dstAddress) const
 bool
 IpcsClassifierRecord::CheckMatchSrcPort (uint16_t port) const
 {
-  for (std::vector<struct PortRange>::const_iterator iter = m_srcPortRange.begin (); iter != m_srcPortRange.end (); ++iter)
+  for (std::vector<struct PortRange>::const_iterator iter = m_srcPortRange.begin ();
+       iter != m_srcPortRange.end (); ++iter)
     {
-      NS_LOG_INFO ("src port check match: pkt=" << port << " cls= [" << (*iter).PortLow << " TO " << (*iter).PortHigh
-                                                << "]");
+      NS_LOG_INFO ("src port check match: pkt=" << port << " cls= [" << (*iter).PortLow << " TO "
+                                                << (*iter).PortHigh << "]");
       if (port >= (*iter).PortLow && port <= (*iter).PortHigh)
         {
           return true;
@@ -266,10 +272,11 @@ IpcsClassifierRecord::CheckMatchSrcPort (uint16_t port) const
 bool
 IpcsClassifierRecord::CheckMatchDstPort (uint16_t port) const
 {
-  for (std::vector<struct PortRange>::const_iterator iter = m_dstPortRange.begin (); iter != m_dstPortRange.end (); ++iter)
+  for (std::vector<struct PortRange>::const_iterator iter = m_dstPortRange.begin ();
+       iter != m_dstPortRange.end (); ++iter)
     {
-      NS_LOG_INFO ("dst port check match: pkt=" << port << " cls= [" << (*iter).PortLow << " TO " << (*iter).PortHigh
-                                                << "]");
+      NS_LOG_INFO ("dst port check match: pkt=" << port << " cls= [" << (*iter).PortLow << " TO "
+                                                << (*iter).PortHigh << "]");
       if (port >= (*iter).PortLow && port <= (*iter).PortHigh)
         {
           return true;
@@ -281,9 +288,10 @@ IpcsClassifierRecord::CheckMatchDstPort (uint16_t port) const
 bool
 IpcsClassifierRecord::CheckMatchProtocol (uint8_t proto) const
 {
-  for (std::vector<uint8_t>::const_iterator iter = m_protocol.begin (); iter != m_protocol.end (); ++iter)
+  for (std::vector<uint8_t>::const_iterator iter = m_protocol.begin (); iter != m_protocol.end ();
+       ++iter)
     {
-      NS_LOG_INFO ("proto check match: pkt=" << (uint16_t) proto << " cls=" << (uint16_t) proto);
+      NS_LOG_INFO ("proto check match: pkt=" << (uint16_t)proto << " cls=" << (uint16_t)proto);
       if (proto == (*iter))
         {
           return true;
@@ -293,11 +301,8 @@ IpcsClassifierRecord::CheckMatchProtocol (uint8_t proto) const
   return false;
 }
 bool
-IpcsClassifierRecord::CheckMatch (Ipv4Address srcAddress,
-                                  Ipv4Address dstAddress,
-                                  uint16_t srcPort,
-                                  uint16_t dstPort,
-                                  uint8_t proto) const
+IpcsClassifierRecord::CheckMatch (Ipv4Address srcAddress, Ipv4Address dstAddress, uint16_t srcPort,
+                                  uint16_t dstPort, uint8_t proto) const
 {
   return (CheckMatchProtocol (proto) && CheckMatchDstPort (dstPort) && CheckMatchSrcPort (srcPort)
           && CheckMatchDstAddr (dstAddress) && CheckMatchSrcAddr (srcAddress));
@@ -307,45 +312,56 @@ Tlv
 IpcsClassifierRecord::ToTlv (void) const
 {
   Ipv4AddressTlvValue ipv4AddrValSrc;
-  for (std::vector<struct ipv4Addr>::const_iterator iter = m_srcAddr.begin (); iter != m_srcAddr.end (); ++iter)
+  for (std::vector<struct ipv4Addr>::const_iterator iter = m_srcAddr.begin ();
+       iter != m_srcAddr.end (); ++iter)
     {
       ipv4AddrValSrc.Add ((*iter).Address, (*iter).Mask);
     }
 
   Ipv4AddressTlvValue ipv4AddrValDst;
-  for (std::vector<struct ipv4Addr>::const_iterator iter = m_dstAddr.begin (); iter != m_dstAddr.end (); ++iter)
+  for (std::vector<struct ipv4Addr>::const_iterator iter = m_dstAddr.begin ();
+       iter != m_dstAddr.end (); ++iter)
     {
       ipv4AddrValDst.Add ((*iter).Address, (*iter).Mask);
     }
 
   ProtocolTlvValue protoVal;
-  for (std::vector<uint8_t>::const_iterator iter = m_protocol.begin (); iter != m_protocol.end (); ++iter)
+  for (std::vector<uint8_t>::const_iterator iter = m_protocol.begin (); iter != m_protocol.end ();
+       ++iter)
     {
       protoVal.Add ((*iter));
     }
 
   PortRangeTlvValue portValueSrc;
-  for (std::vector<struct PortRange>::const_iterator iter = m_srcPortRange.begin (); iter != m_srcPortRange.end (); ++iter)
+  for (std::vector<struct PortRange>::const_iterator iter = m_srcPortRange.begin ();
+       iter != m_srcPortRange.end (); ++iter)
     {
       portValueSrc.Add ((*iter).PortLow, (*iter).PortHigh);
     }
 
   PortRangeTlvValue portValueDst;
-  for (std::vector<struct PortRange>::const_iterator iter = m_dstPortRange.begin (); iter != m_dstPortRange.end (); ++iter)
+  for (std::vector<struct PortRange>::const_iterator iter = m_dstPortRange.begin ();
+       iter != m_dstPortRange.end (); ++iter)
     {
       portValueDst.Add ((*iter).PortLow, (*iter).PortHigh);
     }
 
   ClassificationRuleVectorTlvValue ClassVectVal;
   ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::Priority, 1, U8TlvValue (m_priority)));
-  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::Protocol, protoVal.GetSerializedSize (), protoVal));
-  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::IP_src, ipv4AddrValSrc.GetSerializedSize (), ipv4AddrValSrc));
-  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::IP_dst, ipv4AddrValDst.GetSerializedSize (), ipv4AddrValDst));
-  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::Port_src, portValueSrc.GetSerializedSize (), portValueSrc));
-  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::Port_dst, portValueDst.GetSerializedSize (), portValueDst));
+  ClassVectVal.Add (
+      Tlv (ClassificationRuleVectorTlvValue::Protocol, protoVal.GetSerializedSize (), protoVal));
+  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::IP_src,
+                         ipv4AddrValSrc.GetSerializedSize (), ipv4AddrValSrc));
+  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::IP_dst,
+                         ipv4AddrValDst.GetSerializedSize (), ipv4AddrValDst));
+  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::Port_src,
+                         portValueSrc.GetSerializedSize (), portValueSrc));
+  ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::Port_dst,
+                         portValueDst.GetSerializedSize (), portValueDst));
   ClassVectVal.Add (Tlv (ClassificationRuleVectorTlvValue::Index, 2, U16TlvValue (1)));
 
-  Tlv tmp_tlv (CsParamVectorTlvValue::Packet_Classification_Rule, ClassVectVal.GetSerializedSize (), ClassVectVal);
+  Tlv tmp_tlv (CsParamVectorTlvValue::Packet_Classification_Rule, ClassVectVal.GetSerializedSize (),
+               ClassVectVal);
 
   return tmp_tlv;
 }

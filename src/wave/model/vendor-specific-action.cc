@@ -16,15 +16,17 @@
  *
  * Author: Junling Bu <linlinjavaer@gmail.com>
  */
-#include <iomanip>
-#include <iostream>
-#include <cstring>
-#include "ns3/log.h"
-#include "ns3/assert.h"
 #include "vendor-specific-action.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/log.h"
 
+#include <cstring>
+#include <iomanip>
+#include <iostream>
+
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("VendorSpecificAction");
 
 /*********** OrganizationIdentifier *******/
@@ -32,14 +34,14 @@ NS_LOG_COMPONENT_DEFINE ("VendorSpecificAction");
 ATTRIBUTE_HELPER_CPP (OrganizationIdentifier);
 
 OrganizationIdentifier::OrganizationIdentifier (void)
-  : m_type (Unknown)
+    : m_type (Unknown)
 {
   NS_LOG_FUNCTION (this);
   m_type = Unknown;
   std::memset (m_oi, 0, 5);
 }
 
-OrganizationIdentifier::OrganizationIdentifier (const uint8_t *str, uint32_t length)
+OrganizationIdentifier::OrganizationIdentifier (const uint8_t* str, uint32_t length)
 {
   NS_LOG_FUNCTION (this << str << length);
   if (length == 3)
@@ -134,11 +136,11 @@ OrganizationIdentifier::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   // first try to parse OUI24 with 3 bytes
-  start.Read (m_oi,  3);
-  for (std::vector<OrganizationIdentifier>::iterator  i = OrganizationIdentifiers.begin (); i != OrganizationIdentifiers.end (); ++i)
+  start.Read (m_oi, 3);
+  for (std::vector<OrganizationIdentifier>::iterator i = OrganizationIdentifiers.begin ();
+       i != OrganizationIdentifiers.end (); ++i)
     {
-      if ((i->m_type == OUI24)
-          && (std::memcmp (i->m_oi, m_oi, 3) == 0 ))
+      if ((i->m_type == OUI24) && (std::memcmp (i->m_oi, m_oi, 3) == 0))
         {
           m_type = OUI24;
           return 3;
@@ -146,11 +148,11 @@ OrganizationIdentifier::Deserialize (Buffer::Iterator start)
     }
 
   // then try to parse OUI36 with 5 bytes
-  start.Read (m_oi + 3,  2);
-  for (std::vector<OrganizationIdentifier>::iterator  i = OrganizationIdentifiers.begin (); i != OrganizationIdentifiers.end (); ++i)
+  start.Read (m_oi + 3, 2);
+  for (std::vector<OrganizationIdentifier>::iterator i = OrganizationIdentifiers.begin ();
+       i != OrganizationIdentifiers.end (); ++i)
     {
-      if ((i->m_type == OUI36)
-          && (std::memcmp (i->m_oi, m_oi, 4) == 0 ))
+      if ((i->m_type == OUI36) && (std::memcmp (i->m_oi, m_oi, 4) == 0))
         {
           // OUI36 first check 4 bytes, then check half of the 5th byte
           if ((i->m_oi[4] & 0xf0) == (m_oi[4] & 0xf0))
@@ -173,7 +175,8 @@ OrganizationIdentifier::Deserialize (Buffer::Iterator start)
  * \param b right side object
  * \returns true if equal
  */
-bool operator == (const OrganizationIdentifier& a, const OrganizationIdentifier& b)
+bool
+operator== (const OrganizationIdentifier& a, const OrganizationIdentifier& b)
 {
   if (a.m_type != b.m_type)
     {
@@ -187,8 +190,7 @@ bool operator == (const OrganizationIdentifier& a, const OrganizationIdentifier&
 
   if (a.m_type == OrganizationIdentifier::OUI36)
     {
-      return (memcmp (a.m_oi, b.m_oi, 4) == 0)
-             && ((a.m_oi[4] & 0xf0) == (b.m_oi[4] & 0xf0));
+      return (memcmp (a.m_oi, b.m_oi, 4) == 0) && ((a.m_oi[4] & 0xf0) == (b.m_oi[4] & 0xf0));
     }
 
   return false;
@@ -200,7 +202,8 @@ bool operator == (const OrganizationIdentifier& a, const OrganizationIdentifier&
  * \param b right side object
  * \returns true if not equal
  */
-bool operator != (const OrganizationIdentifier& a, const OrganizationIdentifier& b)
+bool
+operator!= (const OrganizationIdentifier& a, const OrganizationIdentifier& b)
 {
   return !(a == b);
 }
@@ -211,7 +214,8 @@ bool operator != (const OrganizationIdentifier& a, const OrganizationIdentifier&
  * \param b right side object
  * \returns true if a < b
  */
-bool operator < (const OrganizationIdentifier& a, const OrganizationIdentifier& b)
+bool
+operator< (const OrganizationIdentifier& a, const OrganizationIdentifier& b)
 {
   return memcmp (a.m_oi, b.m_oi, std::min (a.m_type, b.m_type)) < 0;
 }
@@ -222,7 +226,8 @@ bool operator < (const OrganizationIdentifier& a, const OrganizationIdentifier& 
  * \param oi organization identifier
  * \returns output stream
  */
-std::ostream& operator << (std::ostream& os, const OrganizationIdentifier& oi)
+std::ostream&
+operator<< (std::ostream& os, const OrganizationIdentifier& oi)
 {
   for (int i = 0; i < oi.m_type; i++)
     {
@@ -238,7 +243,8 @@ std::ostream& operator << (std::ostream& os, const OrganizationIdentifier& oi)
  * \param oi organization identifier
  * \returns input stream
  */
-std::istream& operator >> (std::istream& is, const OrganizationIdentifier& oi)
+std::istream&
+operator>> (std::istream& is, const OrganizationIdentifier& oi)
 {
   return is;
 }
@@ -247,8 +253,8 @@ std::istream& operator >> (std::istream& is, const OrganizationIdentifier& oi)
 NS_OBJECT_ENSURE_REGISTERED (VendorSpecificActionHeader);
 
 VendorSpecificActionHeader::VendorSpecificActionHeader (void)
-  : m_oi (),
-    m_category (CATEGORY_OF_VSA)
+    : m_oi ()
+    , m_category (CATEGORY_OF_VSA)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -276,10 +282,9 @@ TypeId
 VendorSpecificActionHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::VendorSpecificActionHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wave")
-    .AddConstructor<VendorSpecificActionHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wave")
+                          .AddConstructor<VendorSpecificActionHeader> ();
 
   return tid;
 }
@@ -299,12 +304,11 @@ VendorSpecificActionHeader::GetInstanceTypeId (void) const
 }
 
 void
-VendorSpecificActionHeader::Print (std::ostream &os) const
+VendorSpecificActionHeader::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "VendorSpecificActionHeader[ "
-     << "category = 0x" << std::hex << (int)m_category
-     << "organization identifier = " << m_oi
+     << "category = 0x" << std::hex << (int)m_category << "organization identifier = " << m_oi
      << std::dec;
 }
 
@@ -312,7 +316,7 @@ uint32_t
 VendorSpecificActionHeader::GetSerializedSize (void) const
 {
   NS_LOG_FUNCTION (this);
-  return sizeof(m_category) + m_oi.GetSerializedSize ();
+  return sizeof (m_category) + m_oi.GetSerializedSize ();
 }
 
 void
@@ -360,14 +364,14 @@ VendorSpecificContentManager::RegisterVscCallback (OrganizationIdentifier oi, Vs
 }
 
 void
-VendorSpecificContentManager::DeregisterVscCallback (OrganizationIdentifier &oi)
+VendorSpecificContentManager::DeregisterVscCallback (OrganizationIdentifier& oi)
 {
   NS_LOG_FUNCTION (this << oi);
   m_callbacks.erase (oi);
 }
 
 bool
-VendorSpecificContentManager::IsVscCallbackRegistered (OrganizationIdentifier &oi)
+VendorSpecificContentManager::IsVscCallbackRegistered (OrganizationIdentifier& oi)
 {
   NS_LOG_FUNCTION (this << oi);
   if (m_callbacks.find (oi) == m_callbacks.end ())
@@ -378,11 +382,13 @@ VendorSpecificContentManager::IsVscCallbackRegistered (OrganizationIdentifier &o
   return true;
 }
 
-///VSC callback function
-static VscCallback null_callback = MakeNullCallback<bool, Ptr<WifiMac>, const OrganizationIdentifier &,Ptr<const Packet>,const Address &> ();
+/// VSC callback function
+static VscCallback null_callback
+    = MakeNullCallback<bool, Ptr<WifiMac>, const OrganizationIdentifier&, Ptr<const Packet>,
+                       const Address&> ();
 
 VscCallback
-VendorSpecificContentManager::FindVscCallback (OrganizationIdentifier &oi)
+VendorSpecificContentManager::FindVscCallback (OrganizationIdentifier& oi)
 {
   NS_LOG_FUNCTION (this << oi);
   VscCallbacksI i;

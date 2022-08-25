@@ -16,15 +16,15 @@
  * Author:  Craig Dowell (craigdo@ee.washington.edu)
  */
 
-#include <iostream>
+#include "ns3/log.h"
+#include "ns3/pcap-file.h"
+#include "ns3/test.h"
+
 #include <cstdio>
 #include <cstdlib>
-#include <sstream>
 #include <cstring>
-
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/pcap-file.h"
+#include <iostream>
+#include <sstream>
 
 using namespace ns3;
 
@@ -43,13 +43,14 @@ Swap (uint16_t val)
 static uint32_t
 Swap (uint32_t val)
 {
-  return ((val >> 24) & 0x000000ff) | ((val >> 8) & 0x0000ff00) | ((val << 8) & 0x00ff0000) | ((val << 24) & 0xff000000);
+  return ((val >> 24) & 0x000000ff) | ((val >> 8) & 0x0000ff00) | ((val << 8) & 0x00ff0000)
+         | ((val << 24) & 0xff000000);
 }
 
 static bool
 CheckFileExists (std::string filename)
 {
-  FILE * p = std::fopen (filename.c_str (), "rb");
+  FILE* p = std::fopen (filename.c_str (), "rb");
   if (p == 0)
     {
       return false;
@@ -59,11 +60,10 @@ CheckFileExists (std::string filename)
   return true;
 }
 
-
 static bool
 CheckFileLength (std::string filename, uint64_t sizeExpected)
 {
-  FILE * p = std::fopen (filename.c_str (), "rb");
+  FILE* p = std::fopen (filename.c_str (), "rb");
   if (p == 0)
     {
       return false;
@@ -99,7 +99,7 @@ private:
 };
 
 WriteModeCreateTestCase::WriteModeCreateTestCase ()
-  : TestCase ("Check to see that PcapFile::Open with mode std::ios::out works")
+    : TestCase ("Check to see that PcapFile::Open with mode std::ios::out works")
 {
 }
 
@@ -142,15 +142,16 @@ WriteModeCreateTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (CheckFileExists (m_testFilename), true,
                          "Open (" << m_testFilename << ", \"std::ios::out\") does not create file");
   NS_TEST_ASSERT_MSG_EQ (CheckFileLength (m_testFilename, 0), true,
-                         "Open (" << m_testFilename << ", \"std::ios::out\") does not result in an empty file");
+                         "Open (" << m_testFilename
+                                  << ", \"std::ios::out\") does not result in an empty file");
 
   //
   // Calling Init() on a file created with "std::ios::out" should result in a file just
   // long enough to contain the pcap file header.
   //
   f.Open (m_testFilename, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::out\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename << ", \"std::ios::out\") returns error");
 
   f.Init (1234, 5678, 7);
   NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Init (1234, 5678, 7) returns error");
@@ -165,8 +166,8 @@ WriteModeCreateTestCase::DoRun (void)
   // emptied.
   //
   f.Open (m_testFilename, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::out\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename << ", \"std::ios::out\") returns error");
 
   f.Close ();
 
@@ -177,8 +178,7 @@ WriteModeCreateTestCase::DoRun (void)
   // Initialize the file again.
   //
   f.Open (m_testFilename, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
-                         "Open (" << m_testFilename << ", \"w\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename << ", \"w\") returns error");
 
   f.Init (1234, 5678, 7);
   NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Init (1234, 5678, 7) returns error");
@@ -189,10 +189,10 @@ WriteModeCreateTestCase::DoRun (void)
   // data.
   //
   uint8_t buffer[128];
-  memset (buffer, 0, sizeof(buffer));
+  memset (buffer, 0, sizeof (buffer));
   f.Write (0, 0, buffer, 128);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Write (write-only-file " << m_testFilename <<
-                         ") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Write (write-only-file " << m_testFilename << ") returns error");
 }
 
 /**
@@ -217,7 +217,7 @@ private:
 };
 
 ReadModeCreateTestCase::ReadModeCreateTestCase ()
-  : TestCase ("Check to see that PcapFile::Open with mode std::ios::in works")
+    : TestCase ("Check to see that PcapFile::Open with mode std::ios::in works")
 {
 }
 
@@ -252,12 +252,14 @@ ReadModeCreateTestCase::DoRun (void)
   // Opening a non-existing file in read mode should result in an error.
   //
   f.Open (m_testFilename, std::ios::in);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), true, "Open (non-existing-filename " << m_testFilename <<
-                         ", \"std::ios::in\") does not return error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), true,
+                         "Open (non-existing-filename "
+                             << m_testFilename << ", \"std::ios::in\") does not return error");
   f.Close ();
   f.Clear ();
-  NS_TEST_ASSERT_MSG_EQ (CheckFileExists (m_testFilename), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::in\") unexpectedly created a file");
+  NS_TEST_ASSERT_MSG_EQ (CheckFileExists (m_testFilename), false,
+                         "Open (" << m_testFilename
+                                  << ", \"std::ios::in\") unexpectedly created a file");
 
   //
   // Okay, now create an uninitialized file using previously tested operations
@@ -270,8 +272,9 @@ ReadModeCreateTestCase::DoRun (void)
   // Opening this file should result in an error since it has no pcap file header.
   //
   f.Open (m_testFilename, std::ios::in);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), true, "Open (non-initialized-filename " << m_testFilename <<
-                         ", \"std::ios::in\") does not return error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), true,
+                         "Open (non-initialized-filename "
+                             << m_testFilename << ", \"std::ios::in\") does not return error");
   f.Close ();
   f.Clear ();
 
@@ -280,8 +283,8 @@ ReadModeCreateTestCase::DoRun (void)
   // Note that we open it in write mode to initialize it.
   //
   f.Open (m_testFilename, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::out\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename << ", \"std::ios::out\") returns error");
 
   f.Init (1234, 5678, 7);
   NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Init (1234, 5678, 7) returns error");
@@ -291,8 +294,9 @@ ReadModeCreateTestCase::DoRun (void)
   // Opening this file should now work since it has a pcap file header.
   //
   f.Open (m_testFilename, std::ios::in);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (initialized-filename " << m_testFilename <<
-                         ", \"std::ios::in\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (initialized-filename " << m_testFilename
+                                                       << ", \"std::ios::in\") returns error");
 
   //
   // Now we should not be able to write to it since it was opened in "r" mode
@@ -300,8 +304,8 @@ ReadModeCreateTestCase::DoRun (void)
   //
   uint8_t buffer[128];
   f.Write (0, 0, buffer, 128);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), true, "Write (read-only-file " << m_testFilename <<
-                         ") does not return error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), true,
+                         "Write (read-only-file " << m_testFilename << ") does not return error");
   f.Close ();
   f.Clear ();
 }
@@ -439,7 +443,7 @@ private:
 };
 
 FileHeaderTestCase::FileHeaderTestCase ()
-  : TestCase ("Check to see that PcapFileHeader is managed correctly")
+    : TestCase ("Check to see that PcapFileHeader is managed correctly")
 {
 }
 
@@ -474,22 +478,24 @@ FileHeaderTestCase::DoRun (void)
   // Create an uninitialized file using previously tested operations
   //
   f.Open (m_testFilename, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::out\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename << ", \"std::ios::out\") returns error");
 
   //
   // Initialize the pcap file header.
   //
   f.Init (1234, 5678, 7);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
-                         "Init (1234, 5678, 7) returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Init (1234, 5678, 7) returns error");
   f.Close ();
 
   //
   // Take a look and see what was done to the file
   //
-  FILE *p = std::fopen (m_testFilename.c_str (), "r+b");
-  NS_TEST_ASSERT_MSG_NE (p, 0, "fopen(" << m_testFilename << ") should have been able to open a correctly created pcap file");
+  FILE* p = std::fopen (m_testFilename.c_str (), "r+b");
+  NS_TEST_ASSERT_MSG_NE (
+      p, 0,
+      "fopen(" << m_testFilename
+               << ") should have been able to open a correctly created pcap file");
 
   uint32_t val32;
   uint16_t val16;
@@ -511,47 +517,55 @@ FileHeaderTestCase::DoRun (void)
   // So, determine the endian-ness of the running system, and if we're on
   // a big-endian machine, swap all of the results below before checking.
   //
-  union {
+  union
+  {
     uint32_t a;
-    uint8_t  b[4];
+    uint8_t b[4];
   } u;
 
   u.a = 1;
   bool bigEndian = u.b[3];
 
-  size_t result = std::fread (&val32, sizeof(val32), 1, p);
+  size_t result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() magic number");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 0xa1b2c3d4, "Magic number written incorrectly");
 
-  result = std::fread (&val16, sizeof(val16), 1, p);
+  result = std::fread (&val16, sizeof (val16), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() version major");
-  if (bigEndian) val16 = Swap (val16);
+  if (bigEndian)
+    val16 = Swap (val16);
   NS_TEST_ASSERT_MSG_EQ (val16, 2, "Version major written incorrectly");
 
-  result = std::fread (&val16, sizeof(val16), 1, p);
+  result = std::fread (&val16, sizeof (val16), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() version minor");
-  if (bigEndian) val16 = Swap (val16);
+  if (bigEndian)
+    val16 = Swap (val16);
   NS_TEST_ASSERT_MSG_EQ (val16, 4, "Version minor written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() time zone correction");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 7, "Version minor written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() sig figs");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 0, "Sig figs written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() snap length");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 5678, "Snap length written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() data link type");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 1234, "Data length type written incorrectly");
 
   std::fclose (p);
@@ -567,8 +581,9 @@ FileHeaderTestCase::DoRun (void)
   // don't have to do anything special here.
   //
   f.Open (m_testFilename, std::ios::in);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (existing-initialized-file " << m_testFilename <<
-                         ", \"std::ios::in\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (existing-initialized-file " << m_testFilename
+                                                            << ", \"std::ios::in\") returns error");
 
   NS_TEST_ASSERT_MSG_EQ (f.GetMagic (), 0xa1b2c3d4, "Read back magic number incorrectly");
   NS_TEST_ASSERT_MSG_EQ (f.GetVersionMajor (), 2, "Read back version major incorrectly");
@@ -583,8 +598,8 @@ FileHeaderTestCase::DoRun (void)
   // Re-open the file to erase its contents.
   //
   f.Open (m_testFilename, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::out\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename << ", \"std::ios::out\") returns error");
 
   //
   // Initialize the pcap file header, turning on swap mode manually to force
@@ -603,33 +618,36 @@ FileHeaderTestCase::DoRun (void)
   // appear byte-swapped.
   //
   p = std::fopen (m_testFilename.c_str (), "r+b");
-  NS_TEST_ASSERT_MSG_NE (p, 0, "fopen(" << m_testFilename << ") should have been able to open a correctly created pcap file");
+  NS_TEST_ASSERT_MSG_NE (
+      p, 0,
+      "fopen(" << m_testFilename
+               << ") should have been able to open a correctly created pcap file");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() magic number");
   NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (0xa1b2c3d4)), "Magic number written incorrectly");
 
-  result = std::fread (&val16, sizeof(val16), 1, p);
+  result = std::fread (&val16, sizeof (val16), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() version major");
   NS_TEST_ASSERT_MSG_EQ (val16, Swap (uint16_t (2)), "Version major written incorrectly");
 
-  result = std::fread (&val16, sizeof(val16), 1, p);
+  result = std::fread (&val16, sizeof (val16), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() version minor");
   NS_TEST_ASSERT_MSG_EQ (val16, Swap (uint16_t (4)), "Version minor written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() time zone correction");
   NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (7)), "Version minor written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() sig figs");
   NS_TEST_ASSERT_MSG_EQ (val32, 0, "Sig figs written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() snap length");
   NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (5678)), "Snap length written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() data link type");
   NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (1234)), "Data length type written incorrectly");
 
@@ -644,8 +662,9 @@ FileHeaderTestCase::DoRun (void)
   // since it breaks regression testing.
   //
   f.Open (m_testFilename, std::ios::in);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (existing-initialized-file " << m_testFilename <<
-                         ", \"std::ios::in\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (existing-initialized-file " << m_testFilename
+                                                            << ", \"std::ios::in\") returns error");
 
   NS_TEST_ASSERT_MSG_EQ (f.GetSwapMode (), true, "Byte-swapped file not correctly indicated");
 
@@ -683,7 +702,7 @@ private:
 };
 
 RecordHeaderTestCase::RecordHeaderTestCase ()
-  : TestCase ("Check to see that PcapRecordHeader is managed correctly")
+    : TestCase ("Check to see that PcapRecordHeader is managed correctly")
 {
 }
 
@@ -718,8 +737,8 @@ RecordHeaderTestCase::DoRun (void)
   // Create an uninitialized file using previously tested operations
   //
   f.Open (m_testFilename, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::out\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename << ", \"std::ios::out\") returns error");
 
   //
   // Initialize the pcap file header.
@@ -742,15 +761,17 @@ RecordHeaderTestCase::DoRun (void)
   // by the Init() call above.
   //
   f.Write (1234, 5678, bufferOut, 128);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Write (write-only-file " << m_testFilename << ") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Write (write-only-file " << m_testFilename << ") returns error");
   f.Close ();
 
   //
   // Let's peek into the file and see what actually went out for that
   // packet.
   //
-  FILE *p = std::fopen (m_testFilename.c_str (), "r+b");
-  NS_TEST_ASSERT_MSG_NE (p, 0, "fopen() should have been able to open a correctly created pcap file");
+  FILE* p = std::fopen (m_testFilename.c_str (), "r+b");
+  NS_TEST_ASSERT_MSG_NE (p, 0,
+                         "fopen() should have been able to open a correctly created pcap file");
 
   //
   // A pcap file header takes up 24 bytes, a pcap record header takes up 16 bytes
@@ -787,32 +808,37 @@ RecordHeaderTestCase::DoRun (void)
   // So, determine the endian-ness of the running system, and if we're on
   // a big-endian machine, swap all of the results below before checking.
   //
-  union {
+  union
+  {
     uint32_t a;
-    uint8_t  b[4];
+    uint8_t b[4];
   } u;
 
   u.a = 1;
   bool bigEndian = u.b[3];
 
-  size_t result = std::fread (&val32, sizeof(val32), 1, p);
+  size_t result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() seconds timestamp");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 1234, "Seconds timestamp written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() microseconds timestamp");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 5678, "Microseconds timestamp written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() included length");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 43, "Included length written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() actual length");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    val32 = Swap (val32);
   NS_TEST_ASSERT_MSG_EQ (val32, 128, "Actual length written incorrectly");
 
   //
@@ -837,18 +863,22 @@ RecordHeaderTestCase::DoRun (void)
   // correctly read in a packet.
   //
   f.Open (m_testFilename, std::ios::in);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::in\") of existing good file returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename
+                                  << ", \"std::ios::in\") of existing good file returns error");
 
   uint32_t tsSec, tsUsec, inclLen, origLen, readLen;
 
-  f.Read (bufferIn, sizeof(bufferIn), tsSec, tsUsec, inclLen, origLen, readLen);
+  f.Read (bufferIn, sizeof (bufferIn), tsSec, tsUsec, inclLen, origLen, readLen);
   NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Read() of known good packet returns error");
   NS_TEST_ASSERT_MSG_EQ (tsSec, 1234, "Incorrectly read seconds timestamp from known good packet");
-  NS_TEST_ASSERT_MSG_EQ (tsUsec, 5678, "Incorrectly read microseconds timestamp from known good packet");
+  NS_TEST_ASSERT_MSG_EQ (tsUsec, 5678,
+                         "Incorrectly read microseconds timestamp from known good packet");
   NS_TEST_ASSERT_MSG_EQ (inclLen, 43, "Incorrectly read included length from known good packet");
   NS_TEST_ASSERT_MSG_EQ (origLen, 128, "Incorrectly read original length from known good packet");
-  NS_TEST_ASSERT_MSG_EQ (readLen, 43, "Incorrectly constructed actual read length from known good packet given buffer size");
+  NS_TEST_ASSERT_MSG_EQ (
+      readLen, 43,
+      "Incorrectly constructed actual read length from known good packet given buffer size");
   f.Close ();
 
   //
@@ -856,7 +886,8 @@ RecordHeaderTestCase::DoRun (void)
   //
   for (uint32_t i = 0; i < 43; ++i)
     {
-      NS_TEST_ASSERT_MSG_EQ (bufferIn[i], bufferOut[i], "Incorrect packet data read from known good packet");
+      NS_TEST_ASSERT_MSG_EQ (bufferIn[i], bufferOut[i],
+                             "Incorrect packet data read from known good packet");
     }
 
   //
@@ -869,8 +900,8 @@ RecordHeaderTestCase::DoRun (void)
   // Open the file in write mode to clear the data.
   //
   f.Open (m_testFilename, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::out\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename << ", \"std::ios::out\") returns error");
 
   //
   // Initialize the pcap file header, forcing the object into swap mode.
@@ -884,7 +915,8 @@ RecordHeaderTestCase::DoRun (void)
   // by the Init() call above.
   //
   f.Write (1234, 5678, bufferOut, 128);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Write (write-only-file " << m_testFilename << ") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Write (write-only-file " << m_testFilename << ") returns error");
   f.Close ();
 
   //
@@ -892,7 +924,8 @@ RecordHeaderTestCase::DoRun (void)
   // packet.
   //
   p = std::fopen (m_testFilename.c_str (), "r+b");
-  NS_TEST_ASSERT_MSG_NE (p, 0, "fopen() should have been able to open a correctly created pcap file");
+  NS_TEST_ASSERT_MSG_NE (p, 0,
+                         "fopen() should have been able to open a correctly created pcap file");
 
   //
   // A pcap file header takes up 24 bytes, a pcap record header takes up 16 bytes
@@ -911,19 +944,22 @@ RecordHeaderTestCase::DoRun (void)
   result = std::fseek (p, 24, SEEK_SET);
   NS_TEST_ASSERT_MSG_EQ (result, 0, "Failed seeking past pcap header");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() seconds timestamp");
-  NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (1234)), "Swapped seconds timestamp written incorrectly");
+  NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (1234)),
+                         "Swapped seconds timestamp written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() microseconds timestamp");
-  NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (5678)), "Swapped microseconds timestamp written incorrectly");
+  NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (5678)),
+                         "Swapped microseconds timestamp written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() included length");
-  NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (43)), "Swapped included length written incorrectly");
+  NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (43)),
+                         "Swapped included length written incorrectly");
 
-  result = std::fread (&val32, sizeof(val32), 1, p);
+  result = std::fread (&val32, sizeof (val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() actual length");
   NS_TEST_ASSERT_MSG_EQ (val32, Swap (uint32_t (128)), "Swapped Actual length written incorrectly");
 
@@ -948,23 +984,28 @@ RecordHeaderTestCase::DoRun (void)
   // swapped back into correct form.
   //
   f.Open (m_testFilename, std::ios::in);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << m_testFilename <<
-                         ", \"std::ios::in\") of existing good file returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << m_testFilename
+                                  << ", \"std::ios::in\") of existing good file returns error");
 
-  f.Read (bufferIn, sizeof(bufferIn), tsSec, tsUsec, inclLen, origLen, readLen);
+  f.Read (bufferIn, sizeof (bufferIn), tsSec, tsUsec, inclLen, origLen, readLen);
   NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Read() of known good packet returns error");
   NS_TEST_ASSERT_MSG_EQ (tsSec, 1234, "Incorrectly read seconds timestamp from known good packet");
-  NS_TEST_ASSERT_MSG_EQ (tsUsec, 5678, "Incorrectly read microseconds timestamp from known good packet");
+  NS_TEST_ASSERT_MSG_EQ (tsUsec, 5678,
+                         "Incorrectly read microseconds timestamp from known good packet");
   NS_TEST_ASSERT_MSG_EQ (inclLen, 43, "Incorrectly read included length from known good packet");
   NS_TEST_ASSERT_MSG_EQ (origLen, 128, "Incorrectly read original length from known good packet");
-  NS_TEST_ASSERT_MSG_EQ (readLen, 43, "Incorrectly constructed actual read length from known good packet given buffer size");
+  NS_TEST_ASSERT_MSG_EQ (
+      readLen, 43,
+      "Incorrectly constructed actual read length from known good packet given buffer size");
 
   //
   // Did the data come back correctly (unchanged / unswapped)?
   //
   for (uint32_t i = 0; i < 43; ++i)
     {
-      NS_TEST_ASSERT_MSG_EQ (bufferIn[i], bufferOut[i], "Incorrect packet data read from known good packet");
+      NS_TEST_ASSERT_MSG_EQ (bufferIn[i], bufferOut[i],
+                             "Incorrect packet data read from known good packet");
     }
 
   f.Close ();
@@ -992,7 +1033,7 @@ private:
 };
 
 ReadFileTestCase::ReadFileTestCase ()
-  : TestCase ("Check to see that PcapFile can read out a known good pcap file")
+    : TestCase ("Check to see that PcapFile can read out a known good pcap file")
 {
 }
 
@@ -1016,29 +1057,52 @@ static const uint32_t N_PACKET_BYTES = 16;
 /**
  * PCAP Packet structure
  */
-typedef struct PACKET_ENTRY {
-  uint32_t tsSec;   //!< Time (seconds part)
-  uint32_t tsUsec;  //!< Time (micro seconds part)
+typedef struct PACKET_ENTRY
+{
+  uint32_t tsSec; //!< Time (seconds part)
+  uint32_t tsUsec; //!< Time (micro seconds part)
   uint32_t inclLen; //!< Length of the entry in the PCAP
   uint32_t origLen; //!< length of the original packet
-  uint16_t data[N_PACKET_BYTES];  //!< Packet data
+  uint16_t data[N_PACKET_BYTES]; //!< Packet data
 } PacketEntry;
 
-static const PacketEntry knownPackets[] = {
-  { 2, 3696,   46,   46, { 0x0001, 0x0800, 0x0604, 0x0001, 0x0000, 0x0000, 0x0003, 0x0a01,
-                           0x0201, 0xffff, 0xffff, 0xffff, 0x0a01, 0x0204, 0x0000, 0x0000}},
-  { 2, 3707,   46,   46, { 0x0001, 0x0800, 0x0604, 0x0002, 0x0000, 0x0000, 0x0006, 0x0a01,
-                           0x0204, 0x0000, 0x0000, 0x0003, 0x0a01, 0x0201, 0x0000, 0x0000}},
-  { 2, 3801, 1070, 1070, { 0x4500, 0x041c, 0x0000, 0x0000, 0x3f11, 0x0000, 0x0a01, 0x0101,
-                           0x0a01, 0x0204, 0xc001, 0x0009, 0x0408, 0x0000, 0x0000, 0x0000}},
-  { 2, 3811,   46,   46, { 0x0001, 0x0800, 0x0604, 0x0001, 0x0000, 0x0000, 0x0006, 0x0a01,
-                           0x0204, 0xffff, 0xffff, 0xffff, 0x0a01, 0x0201, 0x0000, 0x0000}},
-  { 2, 3822,   46,   46, { 0x0001, 0x0800, 0x0604, 0x0002, 0x0000, 0x0000, 0x0003, 0x0a01,
-                           0x0201, 0x0000, 0x0000, 0x0006, 0x0a01, 0x0204, 0x0000, 0x0000}},
-  { 2, 3915, 1070, 1070, { 0x4500, 0x041c, 0x0000, 0x0000, 0x4011, 0x0000, 0x0a01, 0x0204,
-                           0x0a01, 0x0101, 0x0009, 0xc001, 0x0408, 0x0000, 0x0000, 0x0000}}
-};
-
+static const PacketEntry knownPackets[]
+    = { { 2,
+          3696,
+          46,
+          46,
+          { 0x0001, 0x0800, 0x0604, 0x0001, 0x0000, 0x0000, 0x0003, 0x0a01, 0x0201, 0xffff, 0xffff,
+            0xffff, 0x0a01, 0x0204, 0x0000, 0x0000 } },
+        { 2,
+          3707,
+          46,
+          46,
+          { 0x0001, 0x0800, 0x0604, 0x0002, 0x0000, 0x0000, 0x0006, 0x0a01, 0x0204, 0x0000, 0x0000,
+            0x0003, 0x0a01, 0x0201, 0x0000, 0x0000 } },
+        { 2,
+          3801,
+          1070,
+          1070,
+          { 0x4500, 0x041c, 0x0000, 0x0000, 0x3f11, 0x0000, 0x0a01, 0x0101, 0x0a01, 0x0204, 0xc001,
+            0x0009, 0x0408, 0x0000, 0x0000, 0x0000 } },
+        { 2,
+          3811,
+          46,
+          46,
+          { 0x0001, 0x0800, 0x0604, 0x0001, 0x0000, 0x0000, 0x0006, 0x0a01, 0x0204, 0xffff, 0xffff,
+            0xffff, 0x0a01, 0x0201, 0x0000, 0x0000 } },
+        { 2,
+          3822,
+          46,
+          46,
+          { 0x0001, 0x0800, 0x0604, 0x0002, 0x0000, 0x0000, 0x0003, 0x0a01, 0x0201, 0x0000, 0x0000,
+            0x0006, 0x0a01, 0x0204, 0x0000, 0x0000 } },
+        { 2,
+          3915,
+          1070,
+          1070,
+          { 0x4500, 0x041c, 0x0000, 0x0000, 0x4011, 0x0000, 0x0a01, 0x0204, 0x0a01, 0x0101, 0x0009,
+            0xc001, 0x0408, 0x0000, 0x0000, 0x0000 } } };
 
 void
 ReadFileTestCase::DoRun (void)
@@ -1049,8 +1113,8 @@ ReadFileTestCase::DoRun (void)
   //
   std::string filename = CreateDataDirFilename ("known.pcap");
   f.Open (filename, std::ios::in);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << filename <<
-                         ", \"std::ios::in\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << filename << ", \"std::ios::in\") returns error");
 
   //
   // We are going to read out the file header and all of the packets to make
@@ -1065,15 +1129,21 @@ ReadFileTestCase::DoRun (void)
 
   for (uint32_t i = 0; i < N_KNOWN_PACKETS; ++i)
     {
-      PacketEntry const & p = knownPackets[i];
+      PacketEntry const& p = knownPackets[i];
 
-      f.Read (data, sizeof(data), tsSec, tsUsec, inclLen, origLen, readLen);
+      f.Read (data, sizeof (data), tsSec, tsUsec, inclLen, origLen, readLen);
       NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Read() of known good pcap file returns error");
-      NS_TEST_ASSERT_MSG_EQ (tsSec, p.tsSec, "Incorrectly read seconds timestap from known good pcap file");
-      NS_TEST_ASSERT_MSG_EQ (tsUsec, p.tsUsec, "Incorrectly read microseconds timestap from known good pcap file");
-      NS_TEST_ASSERT_MSG_EQ (inclLen, p.inclLen, "Incorrectly read included length from known good packet");
-      NS_TEST_ASSERT_MSG_EQ (origLen, p.origLen, "Incorrectly read original length from known good packet");
-      NS_TEST_ASSERT_MSG_EQ (readLen, N_PACKET_BYTES, "Incorrect actual read length from known good packet given buffer size");
+      NS_TEST_ASSERT_MSG_EQ (tsSec, p.tsSec,
+                             "Incorrectly read seconds timestap from known good pcap file");
+      NS_TEST_ASSERT_MSG_EQ (tsUsec, p.tsUsec,
+                             "Incorrectly read microseconds timestap from known good pcap file");
+      NS_TEST_ASSERT_MSG_EQ (inclLen, p.inclLen,
+                             "Incorrectly read included length from known good packet");
+      NS_TEST_ASSERT_MSG_EQ (origLen, p.origLen,
+                             "Incorrectly read original length from known good packet");
+      NS_TEST_ASSERT_MSG_EQ (
+          readLen, N_PACKET_BYTES,
+          "Incorrect actual read length from known good packet given buffer size");
     }
 
   //
@@ -1081,7 +1151,8 @@ ReadFileTestCase::DoRun (void)
   // Another packet read should return an error.
   //
   f.Read (data, 1, tsSec, tsUsec, inclLen, origLen, readLen);
-  NS_TEST_ASSERT_MSG_EQ (f.Eof (), true, "Read() of known good pcap file at EOF does not return error");
+  NS_TEST_ASSERT_MSG_EQ (f.Eof (), true,
+                         "Read() of known good pcap file at EOF does not return error");
 
   f.Close ();
 }
@@ -1102,7 +1173,7 @@ private:
 };
 
 DiffTestCase::DiffTestCase ()
-  : TestCase ("Check that PcapFile::Diff works as expected")
+    : TestCase ("Check that PcapFile::Diff works as expected")
 {
 }
 
@@ -1118,21 +1189,23 @@ DiffTestCase::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (diff, false, "PcapDiff(file, file) must always be false");
 
   //
-  // Create different PCAP file (with the same timestamps, but different packets) and check that it is indeed different
+  // Create different PCAP file (with the same timestamps, but different packets) and check that it
+  // is indeed different
   //
   std::string filename2 = CreateTempDirFilename ("different.pcap");
   PcapFile f;
 
   f.Open (filename2, std::ios::out);
-  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Open (" << filename2 << ", \"std::ios::out\") returns error");
+  NS_TEST_ASSERT_MSG_EQ (f.Fail (), false,
+                         "Open (" << filename2 << ", \"std::ios::out\") returns error");
   f.Init (1, N_PACKET_BYTES);
   NS_TEST_ASSERT_MSG_EQ (f.Fail (), false, "Init (1, " << N_PACKET_BYTES << ") returns error");
 
   for (uint32_t i = 0; i < N_KNOWN_PACKETS; ++i)
     {
-      PacketEntry const & p = knownPackets[i];
+      PacketEntry const& p = knownPackets[i];
 
-      f.Write (p.tsSec, p.tsUsec, (uint8_t const *)p.data, p.origLen);
+      f.Write (p.tsSec, p.tsUsec, (uint8_t const*)p.data, p.origLen);
       NS_TEST_EXPECT_MSG_EQ (f.Fail (), false, "Write must not fail");
     }
   f.Close ();
@@ -1140,7 +1213,7 @@ DiffTestCase::DoRun (void)
   packets = 0;
   diff = PcapFile::Diff (filename, filename2, sec, usec, packets);
   NS_TEST_EXPECT_MSG_EQ (diff, true, "PcapDiff(file, file2) must be true");
-  NS_TEST_EXPECT_MSG_EQ (sec,  2, "Files are different from 2.3696 seconds");
+  NS_TEST_EXPECT_MSG_EQ (sec, 2, "Files are different from 2.3696 seconds");
   NS_TEST_EXPECT_MSG_EQ (usec, 3696, "Files are different from 2.3696 seconds");
 }
 
@@ -1157,12 +1230,12 @@ public:
 };
 
 PcapFileTestSuite::PcapFileTestSuite ()
-  : TestSuite ("pcap-file", UNIT)
+    : TestSuite ("pcap-file", UNIT)
 {
   SetDataDir (NS_TEST_SOURCEDIR);
   AddTestCase (new WriteModeCreateTestCase, TestCase::QUICK);
   AddTestCase (new ReadModeCreateTestCase, TestCase::QUICK);
-  //AddTestCase (new AppendModeCreateTestCase, TestCase::QUICK);
+  // AddTestCase (new AppendModeCreateTestCase, TestCase::QUICK);
   AddTestCase (new FileHeaderTestCase, TestCase::QUICK);
   AddTestCase (new RecordHeaderTestCase, TestCase::QUICK);
   AddTestCase (new ReadFileTestCase, TestCase::QUICK);

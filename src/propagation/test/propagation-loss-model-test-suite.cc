@@ -16,14 +16,14 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/log.h"
 #include "ns3/abort.h"
-#include "ns3/test.h"
 #include "ns3/config.h"
-#include "ns3/double.h"
-#include "ns3/propagation-loss-model.h"
 #include "ns3/constant-position-mobility-model.h"
+#include "ns3/double.h"
+#include "ns3/log.h"
+#include "ns3/propagation-loss-model.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -34,12 +34,10 @@ NS_LOG_COMPONENT_DEFINE ("PropagationLossModelsTest");
 // See the chapter in the ns-3 testing and validation guide for more detail
 // ===========================================================================
 
-
 /**
  * \ingroup propagation
  * \defgroup propagation-test Propagation module tests
  */
-
 
 /**
  * \ingroup propagation-tests
@@ -56,10 +54,11 @@ private:
   virtual void DoRun (void);
 
   /// Test vector
-  typedef struct {
-    Vector m_position;  //!< Test node position
-    double m_pt;        //!< Tx power [dBm]
-    double m_pr;        //!< Rx power [W]
+  typedef struct
+  {
+    Vector m_position; //!< Test node position
+    double m_pt; //!< Tx power [dBm]
+    double m_pr; //!< Rx power [W]
     double m_tolerance; //!< Tolerance
   } TestVector;
 
@@ -68,7 +67,9 @@ private:
 };
 
 FriisPropagationLossModelTestCase::FriisPropagationLossModelTestCase ()
-  : TestCase ("Check to see that the ns-3 Friis propagation loss model provides correct received power"), m_testVectors ()
+    : TestCase (
+        "Check to see that the ns-3 Friis propagation loss model provides correct received power")
+    , m_testVectors ()
 {
 }
 
@@ -130,7 +131,7 @@ FriisPropagationLossModelTestCase::DoRun (void)
   // Now, check that the received power values are expected
 
   Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
-  a->SetPosition (Vector (0,0,0));
+  a->SetPosition (Vector (0, 0, 0));
   Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
 
   Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
@@ -139,8 +140,9 @@ FriisPropagationLossModelTestCase::DoRun (void)
       testVector = m_testVectors.Get (i);
       b->SetPosition (testVector.m_position);
       double resultdBm = lossModel->CalcRxPower (testVector.m_pt, a, b);
-      double resultW = std::pow (10.0, resultdBm/10.0)/1000;
-      NS_TEST_EXPECT_MSG_EQ_TOL (resultW, testVector.m_pr, testVector.m_tolerance, "Got unexpected rcv power");
+      double resultW = std::pow (10.0, resultdBm / 10.0) / 1000;
+      NS_TEST_EXPECT_MSG_EQ_TOL (resultW, testVector.m_pr, testVector.m_tolerance,
+                                 "Got unexpected rcv power");
     }
 }
 
@@ -161,10 +163,11 @@ private:
   virtual void DoRun (void);
 
   /// Test vector
-  typedef struct {
-    Vector m_position;  //!< Test node position
-    double m_pt;        //!< Tx power [dBm]
-    double m_pr;        //!< Rx power [W]
+  typedef struct
+  {
+    Vector m_position; //!< Test node position
+    double m_pt; //!< Tx power [dBm]
+    double m_pr; //!< Rx power [W]
     double m_tolerance; //!< Tolerance
   } TestVector;
 
@@ -173,8 +176,9 @@ private:
 };
 
 TwoRayGroundPropagationLossModelTestCase::TwoRayGroundPropagationLossModelTestCase ()
-  : TestCase ("Check to see that the ns-3 TwoRayGround propagation loss model provides correct received power"),
-    m_testVectors ()
+    : TestCase ("Check to see that the ns-3 TwoRayGround propagation loss model provides correct "
+                "received power")
+    , m_testVectors ()
 {
 }
 
@@ -187,7 +191,8 @@ TwoRayGroundPropagationLossModelTestCase::DoRun (void)
 {
   // the test vectors have been determined for a wavelength of 0.125 m
   // which corresponds to a frequency of 2398339664.0 Hz in the vacuum
-  Config::SetDefault ("ns3::TwoRayGroundPropagationLossModel::Frequency", DoubleValue (2398339664.0));
+  Config::SetDefault ("ns3::TwoRayGroundPropagationLossModel::Frequency",
+                      DoubleValue (2398339664.0));
   Config::SetDefault ("ns3::TwoRayGroundPropagationLossModel::SystemLoss", DoubleValue (1.0));
 
   // set antenna height to 1.5m above z coordinate
@@ -262,24 +267,24 @@ TwoRayGroundPropagationLossModelTestCase::DoRun (void)
   testVector.m_tolerance = 5e-16;
   m_testVectors.Add (testVector);
 
-
   // Now, check that the received power values are expected
 
   Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
-  a->SetPosition (Vector (0,0,0));
+  a->SetPosition (Vector (0, 0, 0));
   Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
 
-  Ptr<TwoRayGroundPropagationLossModel> lossModel = CreateObject<TwoRayGroundPropagationLossModel> ();
+  Ptr<TwoRayGroundPropagationLossModel> lossModel
+      = CreateObject<TwoRayGroundPropagationLossModel> ();
   for (uint32_t i = 0; i < m_testVectors.GetN (); ++i)
     {
       testVector = m_testVectors.Get (i);
       b->SetPosition (testVector.m_position);
       double resultdBm = lossModel->CalcRxPower (testVector.m_pt, a, b);
       double resultW = std::pow (10.0, resultdBm / 10.0) / 1000;
-      NS_TEST_EXPECT_MSG_EQ_TOL (resultW, testVector.m_pr, testVector.m_tolerance, "Got unexpected rcv power");
+      NS_TEST_EXPECT_MSG_EQ_TOL (resultW, testVector.m_pr, testVector.m_tolerance,
+                                 "Got unexpected rcv power");
     }
 }
-
 
 /**
  * \ingroup propagation-tests
@@ -296,10 +301,11 @@ private:
   virtual void DoRun (void);
 
   /// Test vector
-  typedef struct {
-    Vector m_position;  //!< Test node position
-    double m_pt;        //!< Tx power [dBm]
-    double m_pr;        //!< Rx power [W]
+  typedef struct
+  {
+    Vector m_position; //!< Test node position
+    double m_pt; //!< Tx power [dBm]
+    double m_pr; //!< Rx power [W]
     double m_tolerance; //!< Tolerance
   } TestVector;
 
@@ -308,7 +314,9 @@ private:
 };
 
 LogDistancePropagationLossModelTestCase::LogDistancePropagationLossModelTestCase ()
-  : TestCase ("Check to see that the ns-3 Log Distance propagation loss model provides correct received power"), m_testVectors ()
+    : TestCase ("Check to see that the ns-3 Log Distance propagation loss model provides correct "
+                "received power")
+    , m_testVectors ()
 {
 }
 
@@ -320,7 +328,8 @@ void
 LogDistancePropagationLossModelTestCase::DoRun (void)
 {
   // reference loss at 2.4 GHz is 40.045997
-  Config::SetDefault ("ns3::LogDistancePropagationLossModel::ReferenceLoss", DoubleValue (40.045997));
+  Config::SetDefault ("ns3::LogDistancePropagationLossModel::ReferenceLoss",
+                      DoubleValue (40.045997));
   Config::SetDefault ("ns3::LogDistancePropagationLossModel::Exponent", DoubleValue (3));
 
   // Select a reference transmit power
@@ -361,7 +370,7 @@ LogDistancePropagationLossModelTestCase::DoRun (void)
   m_testVectors.Add (testVector);
 
   Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
-  a->SetPosition (Vector (0,0,0));
+  a->SetPosition (Vector (0, 0, 0));
   Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
 
   Ptr<LogDistancePropagationLossModel> lossModel = CreateObject<LogDistancePropagationLossModel> ();
@@ -370,8 +379,9 @@ LogDistancePropagationLossModelTestCase::DoRun (void)
       testVector = m_testVectors.Get (i);
       b->SetPosition (testVector.m_position);
       double resultdBm = lossModel->CalcRxPower (testVector.m_pt, a, b);
-      double resultW = std::pow (10.0, resultdBm/10.0)/1000;
-      NS_TEST_EXPECT_MSG_EQ_TOL (resultW, testVector.m_pr, testVector.m_tolerance, "Got unexpected rcv power");
+      double resultW = std::pow (10.0, resultdBm / 10.0) / 1000;
+      NS_TEST_EXPECT_MSG_EQ_TOL (resultW, testVector.m_pr, testVector.m_tolerance,
+                                 "Got unexpected rcv power");
     }
 }
 
@@ -391,7 +401,7 @@ private:
 };
 
 MatrixPropagationLossModelTestCase::MatrixPropagationLossModelTestCase ()
-  : TestCase ("Test MatrixPropagationLossModel")
+    : TestCase ("Test MatrixPropagationLossModel")
 {
 }
 
@@ -444,7 +454,7 @@ private:
 };
 
 RangePropagationLossModelTestCase::RangePropagationLossModelTestCase ()
-  : TestCase ("Test RangePropagationLossModel")
+    : TestCase ("Test RangePropagationLossModel")
 {
 }
 
@@ -457,9 +467,9 @@ RangePropagationLossModelTestCase::DoRun (void)
 {
   Config::SetDefault ("ns3::RangePropagationLossModel::MaxRange", DoubleValue (127.2));
   Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
-  a->SetPosition (Vector (0,0,0));
+  a->SetPosition (Vector (0, 0, 0));
   Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
-  b->SetPosition (Vector (127.1,0,0));  // within range
+  b->SetPosition (Vector (127.1, 0, 0)); // within range
 
   Ptr<RangePropagationLossModel> lossModel = CreateObject<RangePropagationLossModel> ();
 
@@ -467,7 +477,7 @@ RangePropagationLossModelTestCase::DoRun (void)
   double tolerance = 1e-6;
   double resultdBm = lossModel->CalcRxPower (txPwrdBm, a, b);
   NS_TEST_EXPECT_MSG_EQ_TOL (resultdBm, txPwrdBm, tolerance, "Got unexpected rcv power");
-  b->SetPosition (Vector (127.25,0,0));  // beyond range
+  b->SetPosition (Vector (127.25, 0, 0)); // beyond range
   resultdBm = lossModel->CalcRxPower (txPwrdBm, a, b);
   NS_TEST_EXPECT_MSG_EQ_TOL (resultdBm, -1000.0, tolerance, "Got unexpected rcv power");
   Simulator::Destroy ();
@@ -492,7 +502,7 @@ public:
 };
 
 PropagationLossModelsTestSuite::PropagationLossModelsTestSuite ()
-  : TestSuite ("propagation-loss-model", UNIT)
+    : TestSuite ("propagation-loss-model", UNIT)
 {
   AddTestCase (new FriisPropagationLossModelTestCase, TestCase::QUICK);
   AddTestCase (new TwoRayGroundPropagationLossModelTestCase, TestCase::QUICK);

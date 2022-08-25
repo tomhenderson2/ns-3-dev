@@ -21,24 +21,25 @@
  */
 
 #include "mac-messages.h"
+
 #include "ns3/address-utils.h"
-#include "ns3/uinteger.h"
 #include "ns3/log.h"
+#include "ns3/uinteger.h"
 #include "wimax-tlv.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MACMESSAGES");
 
 NS_OBJECT_ENSURE_REGISTERED (ManagementMessageType);
 
 ManagementMessageType::ManagementMessageType (void)
-  : m_type (~0)
+    : m_type (~0)
 {
 }
 
 ManagementMessageType::ManagementMessageType (uint8_t type)
-  : m_type (type)
+    : m_type (type)
 {
 }
 
@@ -67,12 +68,10 @@ ManagementMessageType::GetName (void) const
 TypeId
 ManagementMessageType::GetTypeId (void)
 {
-  static TypeId tid =
-    TypeId ("ns3::ManagementMessageType")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<ManagementMessageType> ()
-    ;
+  static TypeId tid = TypeId ("ns3::ManagementMessageType")
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<ManagementMessageType> ();
   return tid;
 }
 
@@ -83,9 +82,9 @@ ManagementMessageType::GetInstanceTypeId (void) const
 }
 
 void
-ManagementMessageType::Print (std::ostream &os) const
+ManagementMessageType::Print (std::ostream& os) const
 {
-  os << " management message type = " << (uint32_t) m_type;
+  os << " management message type = " << (uint32_t)m_type;
 }
 
 uint32_t
@@ -114,10 +113,10 @@ ManagementMessageType::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (RngReq);
 
 RngReq::RngReq (void)
-  : m_reserved (0),
-    m_reqDlBurstProfile (0),
-    m_macAddress (Mac48Address ("00:00:00:00:00:00")),
-    m_rangingAnomalies (0)
+    : m_reserved (0)
+    , m_reqDlBurstProfile (0)
+    , m_macAddress (Mac48Address ("00:00:00:00:00:00"))
+    , m_rangingAnomalies (0)
 {
 }
 
@@ -171,10 +170,9 @@ TypeId
 RngReq::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RngReq")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<RngReq> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<RngReq> ();
   return tid;
 }
 
@@ -185,18 +183,19 @@ RngReq::GetInstanceTypeId (void) const
 }
 
 void
-RngReq::Print (std::ostream &os) const
+RngReq::Print (std::ostream& os) const
 {
-  os << " requested dl burst profile = " << (uint32_t) m_reqDlBurstProfile << ", mac address = " << m_macAddress
-     << ", ranging anomalies = " << (uint32_t) m_rangingAnomalies;
+  os << " requested dl burst profile = " << (uint32_t)m_reqDlBurstProfile
+     << ", mac address = " << m_macAddress
+     << ", ranging anomalies = " << (uint32_t)m_rangingAnomalies;
 }
 
 void
 RngReq::PrintDebug (void) const
 {
-  NS_LOG_DEBUG (" requested dl burst profile = " << (uint32_t) m_reqDlBurstProfile << ", mac address = "
-                                                 << m_macAddress << ", ranging anomalies = "
-                                                 << (uint32_t) m_rangingAnomalies);
+  NS_LOG_DEBUG (" requested dl burst profile = "
+                << (uint32_t)m_reqDlBurstProfile << ", mac address = " << m_macAddress
+                << ", ranging anomalies = " << (uint32_t)m_rangingAnomalies);
 }
 
 uint32_t
@@ -232,21 +231,21 @@ RngReq::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (RngRsp);
 
 RngRsp::RngRsp (void)
-  : m_reserved (0),
-    m_timingAdjust (0),
-    m_powerLevelAdjust (0),
-    m_offsetFreqAdjust (0),
-    m_rangStatus (0),
-    m_dlFreqOverride (0),
-    m_ulChnlIdOverride (0),
-    m_dlOperBurstProfile (0),
-    m_macAddress (Mac48Address ("00:00:00:00:00:00")),
-    m_basicCid (),
-    m_primaryCid (),
-    m_aasBdcastPermission (0),
-    m_frameNumber (0),
-    m_initRangOppNumber (0),
-    m_rangSubchnl (0)
+    : m_reserved (0)
+    , m_timingAdjust (0)
+    , m_powerLevelAdjust (0)
+    , m_offsetFreqAdjust (0)
+    , m_rangStatus (0)
+    , m_dlFreqOverride (0)
+    , m_ulChnlIdOverride (0)
+    , m_dlOperBurstProfile (0)
+    , m_macAddress (Mac48Address ("00:00:00:00:00:00"))
+    , m_basicCid ()
+    , m_primaryCid ()
+    , m_aasBdcastPermission (0)
+    , m_frameNumber (0)
+    , m_initRangOppNumber (0)
+    , m_rangSubchnl (0)
 {
 }
 
@@ -432,10 +431,9 @@ TypeId
 RngRsp::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RngRsp")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<RngRsp> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<RngRsp> ();
   return tid;
 }
 
@@ -446,16 +444,21 @@ RngRsp::GetInstanceTypeId (void) const
 }
 
 void
-RngRsp::Print (std::ostream &os) const
+RngRsp::Print (std::ostream& os) const
 {
-  os << " timing adjust = " << m_timingAdjust << ", power level adjust = " << (uint32_t) m_powerLevelAdjust
-     << ", offset freq adjust = " << m_offsetFreqAdjust << ", ranging status = " << (uint32_t) m_rangStatus
-     << ", dl freq override = " << m_dlFreqOverride << ", ul channel id override = " << (uint32_t) m_ulChnlIdOverride
-     << ", dl operational burst profile = " << (uint32_t) m_dlOperBurstProfile << ", mac address = " << m_macAddress
-     << ", basic cid = " << m_basicCid << ", primary management cid = " << m_primaryCid
-     << ", aas broadcast permission = " << (uint32_t) m_aasBdcastPermission << ", frame number = " << m_frameNumber
-     << ", initial ranging opportunity number = " << (uint32_t) m_initRangOppNumber << ", ranging subchannel = "
-     << (uint32_t) m_rangSubchnl;
+  os << " timing adjust = " << m_timingAdjust
+     << ", power level adjust = " << (uint32_t)m_powerLevelAdjust
+     << ", offset freq adjust = " << m_offsetFreqAdjust
+     << ", ranging status = " << (uint32_t)m_rangStatus
+     << ", dl freq override = " << m_dlFreqOverride
+     << ", ul channel id override = " << (uint32_t)m_ulChnlIdOverride
+     << ", dl operational burst profile = " << (uint32_t)m_dlOperBurstProfile
+     << ", mac address = " << m_macAddress << ", basic cid = " << m_basicCid
+     << ", primary management cid = " << m_primaryCid
+     << ", aas broadcast permission = " << (uint32_t)m_aasBdcastPermission
+     << ", frame number = " << m_frameNumber
+     << ", initial ranging opportunity number = " << (uint32_t)m_initRangOppNumber
+     << ", ranging subchannel = " << (uint32_t)m_rangSubchnl;
 }
 
 uint32_t
@@ -497,7 +500,8 @@ RngRsp::Deserialize (Buffer::Iterator start)
   m_dlFreqOverride = i.ReadU32 ();
   m_ulChnlIdOverride = i.ReadU8 ();
   m_dlOperBurstProfile = i.ReadU16 ();
-  ReadFrom (i, m_macAddress); // length (6) shall also be written in packet instead of hard coded, see ARP example
+  ReadFrom (i, m_macAddress); // length (6) shall also be written in packet instead of hard coded,
+                              // see ARP example
   m_basicCid = i.ReadU16 ();
   m_primaryCid = i.ReadU16 ();
   m_aasBdcastPermission = i.ReadU8 ();
@@ -513,10 +517,10 @@ RngRsp::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (DsaReq);
 
 DsaReq::DsaReq (void)
-  : m_transactionId (0),
-    m_sfid (0),
-    m_cid (),
-    m_serviceFlow (ServiceFlow::SF_DIRECTION_DOWN)
+    : m_transactionId (0)
+    , m_sfid (0)
+    , m_cid ()
+    , m_serviceFlow (ServiceFlow::SF_DIRECTION_DOWN)
 {
 }
 
@@ -566,7 +570,6 @@ DsaReq::GetCid (void) const
   return m_cid;
 }
 
-
 std::string
 DsaReq::GetName (void) const
 {
@@ -577,10 +580,9 @@ TypeId
 DsaReq::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DsaReq")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<DsaReq> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<DsaReq> ();
   return tid;
 }
 
@@ -591,9 +593,10 @@ DsaReq::GetInstanceTypeId (void) const
 }
 
 void
-DsaReq::Print (std::ostream &os) const
+DsaReq::Print (std::ostream& os) const
 {
-  os << " transaction id = " << (uint32_t) m_transactionId << ", m_sfid = " << m_sfid << ", cid = " << m_cid;
+  os << " transaction id = " << (uint32_t)m_transactionId << ", m_sfid = " << m_sfid
+     << ", cid = " << m_cid;
 }
 
 uint32_t
@@ -641,10 +644,10 @@ DsaReq::SetServiceFlow (ServiceFlow sf)
 NS_OBJECT_ENSURE_REGISTERED (DsaRsp);
 
 DsaRsp::DsaRsp (void)
-  : m_transactionId (0),
-    m_confirmationCode (0),
-    m_sfid (0),
-    m_cid ()
+    : m_transactionId (0)
+    , m_confirmationCode (0)
+    , m_sfid (0)
+    , m_cid ()
 {
 }
 
@@ -722,10 +725,9 @@ TypeId
 DsaRsp::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DsaRsp")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<DsaRsp> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<DsaRsp> ();
   return tid;
 }
 
@@ -736,10 +738,11 @@ DsaRsp::GetInstanceTypeId (void) const
 }
 
 void
-DsaRsp::Print (std::ostream &os) const
+DsaRsp::Print (std::ostream& os) const
 {
-  os << " transaction id = " << (uint32_t) m_transactionId << ", confirmation code = " << (uint32_t) m_confirmationCode
-     << ", m_sfid = " << m_sfid << ", cid = " << m_cid;
+  os << " transaction id = " << (uint32_t)m_transactionId
+     << ", confirmation code = " << (uint32_t)m_confirmationCode << ", m_sfid = " << m_sfid
+     << ", cid = " << m_cid;
 }
 
 uint32_t
@@ -747,7 +750,6 @@ DsaRsp::GetSerializedSize (void) const
 {
   return 2 + 1 + m_serviceFlow.ToTlv ().GetSerializedSize ();
 }
-
 
 void
 DsaRsp::Serialize (Buffer::Iterator start) const
@@ -777,8 +779,8 @@ DsaRsp::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (DsaAck);
 
 DsaAck::DsaAck (void)
-  : m_transactionId (0),
-    m_confirmationCode (0)
+    : m_transactionId (0)
+    , m_confirmationCode (0)
 {
 }
 
@@ -820,10 +822,9 @@ TypeId
 DsaAck::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DsaAck")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<DsaAck> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<DsaAck> ();
   return tid;
 }
 
@@ -834,9 +835,10 @@ DsaAck::GetInstanceTypeId (void) const
 }
 
 void
-DsaAck::Print (std::ostream &os) const
+DsaAck::Print (std::ostream& os) const
 {
-  os << " transaction id = " << (uint32_t) m_transactionId << ", confirmation code = " << (uint32_t) m_confirmationCode;
+  os << " transaction id = " << (uint32_t)m_transactionId
+     << ", confirmation code = " << (uint32_t)m_confirmationCode;
 }
 
 uint32_t

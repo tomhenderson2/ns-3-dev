@@ -23,9 +23,8 @@
 
 #include "ns3/tag.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \brief This class implements a tag that carries the status of a RLC SDU
  * for the fragmentation process
@@ -58,19 +57,21 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /// SduStatus_t typedef
-  typedef enum { FULL_SDU       = 1,
-                 FIRST_SEGMENT  = 2,
-                 MIDDLE_SEGMENT = 3,
-                 LAST_SEGMENT   = 4,
-                 ANY_SEGMENT    = 5 } SduStatus_t; ///< SduStatus_t enumeration
+  typedef enum
+  {
+    FULL_SDU = 1,
+    FIRST_SEGMENT = 2,
+    MIDDLE_SEGMENT = 3,
+    LAST_SEGMENT = 4,
+    ANY_SEGMENT = 5
+  } SduStatus_t; ///< SduStatus_t enumeration
 
 private:
   uint8_t m_sduStatus; ///< SDU status
 };
-
 
 }; // namespace ns3
 

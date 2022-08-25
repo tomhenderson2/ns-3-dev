@@ -18,11 +18,12 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/trickle-timer.h"
 #include "ns3/test.h"
-#include <vector>
-#include <numeric>
+#include "ns3/trickle-timer.h"
+
 #include <algorithm>
+#include <numeric>
+#include <vector>
 
 /**
  * \file
@@ -39,11 +40,10 @@
  * receives enough "consistent" events it will suppress its output.
  */
 
-namespace ns3 {
-
-namespace tests {
-
-
+namespace ns3
+{
+namespace tests
+{
 /**
  * \ingroup timer-tests
  *  TrickleTimer test
@@ -58,7 +58,7 @@ public:
    * Function to invoke when TrickleTimer expires.
    */
   void ExpireTimer (void);
-  std::vector<Time> m_expiredTimes;     //!< Time when TrickleTimer expired
+  std::vector<Time> m_expiredTimes; //!< Time when TrickleTimer expired
 
   /**
    * Function to signal that the transient is over
@@ -84,17 +84,18 @@ public:
    */
   void ConsistentEvent (Time interval, TrickleTimer* tricklePtr);
 
-  bool m_enableDataCollection;     //!< Collect data if true
+  bool m_enableDataCollection; //!< Collect data if true
 };
 
 TrickleTimerTestCase::TrickleTimerTestCase ()
-  : TestCase ("Check the Trickle Timer algorithm")
-{}
+    : TestCase ("Check the Trickle Timer algorithm")
+{
+}
 
 void
 TrickleTimerTestCase::ExpireTimer (void)
 {
-  if (m_enableDataCollection==false)
+  if (m_enableDataCollection == false)
     {
       return;
     }
@@ -120,10 +121,11 @@ TrickleTimerTestCase::TestSteadyState (Time unit)
   // We reset the timer to force the interval to the minimum
   trickle.Reset ();
 
-  NS_TEST_EXPECT_MSG_EQ (trickle.GetDoublings (), 4, "The doublings re-compute mechanism is not working.");
+  NS_TEST_EXPECT_MSG_EQ (trickle.GetDoublings (), 4,
+                         "The doublings re-compute mechanism is not working.");
 
   // The transient is over at (exp2(doublings +1) -1) * MinInterval (worst case).
-  Simulator::Schedule (unit*31, &TrickleTimerTestCase::TransientOver, this);
+  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::TransientOver, this);
 
   Simulator::Stop (unit * 50000);
 
@@ -133,11 +135,14 @@ TrickleTimerTestCase::TestSteadyState (Time unit)
   std::vector<Time> expirationFrequency;
 
   expirationFrequency.resize (m_expiredTimes.size ());
-  std::adjacent_difference (m_expiredTimes.begin (), m_expiredTimes.end (), expirationFrequency.begin ());
+  std::adjacent_difference (m_expiredTimes.begin (), m_expiredTimes.end (),
+                            expirationFrequency.begin ());
   expirationFrequency.erase (expirationFrequency.begin ());
 
-  int64x64_t min = (*std::min_element (expirationFrequency.begin (), expirationFrequency.end ()))/unit;
-  int64x64_t max = (*std::max_element (expirationFrequency.begin (), expirationFrequency.end ()))/unit;
+  int64x64_t min
+      = (*std::min_element (expirationFrequency.begin (), expirationFrequency.end ())) / unit;
+  int64x64_t max
+      = (*std::max_element (expirationFrequency.begin (), expirationFrequency.end ())) / unit;
 
   NS_TEST_EXPECT_MSG_GT_OR_EQ (min.GetDouble (), 8, "Timer did fire too fast ??");
   NS_TEST_EXPECT_MSG_LT_OR_EQ (max.GetDouble (), 24, "Timer did fire too slow ??");
@@ -155,11 +160,12 @@ TrickleTimerTestCase::TestRedundancy (Time unit)
   // We reset the timer to force the interval to the minimum
   trickle.Reset ();
 
-  NS_TEST_EXPECT_MSG_EQ (trickle.GetDoublings (), 4, "The doublings re-compute mechanism is not working.");
+  NS_TEST_EXPECT_MSG_EQ (trickle.GetDoublings (), 4,
+                         "The doublings re-compute mechanism is not working.");
 
   // The transient is over at (exp2(doublings +1) -1) * MinInterval (worst case).
-  Simulator::Schedule (unit*31, &TrickleTimerTestCase::TransientOver, this);
-  Simulator::Schedule (unit*31, &TrickleTimerTestCase::ConsistentEvent, this, unit*8, &trickle);
+  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::TransientOver, this);
+  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::ConsistentEvent, this, unit * 8, &trickle);
 
   Simulator::Stop (unit * 50000);
 
@@ -173,9 +179,9 @@ void
 TrickleTimerTestCase::ConsistentEvent (Time interval, TrickleTimer* tricklePtr)
 {
   tricklePtr->ConsistentEvent ();
-  Simulator::Schedule (interval, &TrickleTimerTestCase::ConsistentEvent, this, interval, tricklePtr);
+  Simulator::Schedule (interval, &TrickleTimerTestCase::ConsistentEvent, this, interval,
+                       tricklePtr);
 }
-
 
 void
 TrickleTimerTestCase::DoRun (void)
@@ -184,7 +190,6 @@ TrickleTimerTestCase::DoRun (void)
   TestSteadyState (Seconds (1));
   TestRedundancy (Seconds (1));
 }
-
 
 /**
  * \ingroup timer-tests
@@ -195,7 +200,7 @@ class TrickleTimerTestSuite : public TestSuite
 public:
   /** Constructor. */
   TrickleTimerTestSuite ()
-    : TestSuite ("trickle-timer")
+      : TestSuite ("trickle-timer")
   {
     AddTestCase (new TrickleTimerTestCase ());
   }
@@ -207,7 +212,6 @@ public:
  */
 static TrickleTimerTestSuite g_trickleTimerTestSuite;
 
+} // namespace tests
 
-}    // namespace tests
-
-}  // namespace ns3
+} // namespace ns3

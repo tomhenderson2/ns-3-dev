@@ -18,14 +18,15 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "object-base.h"
-#include "log.h"
-#include "trace-source-accessor.h"
-#include "attribute-construction-list.h"
-#include "string.h"
-#include "ns3/core-config.h"
 
-#include <cstdlib>  // getenv
-#include <cstring>  // strlen
+#include "attribute-construction-list.h"
+#include "log.h"
+#include "ns3/core-config.h"
+#include "string.h"
+#include "trace-source-accessor.h"
+
+#include <cstdlib> // getenv
+#include <cstring> // strlen
 #include <unordered_map>
 
 /**
@@ -34,15 +35,15 @@
  * ns3::ObjectBase class implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ObjectBase");
 
 NS_OBJECT_ENSURE_REGISTERED (ObjectBase);
 
-  /** Unnamed namespace */
-namespace {
-
+/** Unnamed namespace */
+namespace
+{
 /**
  * Get key, value pairs from the "NS_ATTRIBUTE_DEFAULT" environment variable.
  *
@@ -56,7 +57,7 @@ EnvDictionary (std::string key)
 
   if (dict.size () == 0)
     {
-      const char *envVar = getenv ("NS_ATTRIBUTE_DEFAULT");
+      const char* envVar = getenv ("NS_ATTRIBUTE_DEFAULT");
       if (envVar != 0 && std::strlen (envVar) > 0)
         {
           std::string env = envVar;
@@ -71,7 +72,7 @@ EnvDictionary (std::string key)
                 {
                   std::string name = tmp.substr (0, equal);
                   std::string envval = tmp.substr (equal + 1, tmp.size () - equal - 1);
-                  dict.insert ({name, envval});
+                  dict.insert ({ name, envval });
                 }
               cur = next + 1;
             }
@@ -79,12 +80,12 @@ EnvDictionary (std::string key)
       else
         {
           // insert an empty key, so we don't do this again
-          dict.insert ({"", ""});
+          dict.insert ({ "", "" });
         }
     }
 
   std::string value;
-  bool found {false};
+  bool found{ false };
 
   auto loc = dict.find (key);
   if (loc != dict.end ())
@@ -92,11 +93,10 @@ EnvDictionary (std::string key)
       value = loc->second;
       found = true;
     }
-  return {found, value};
+  return { found, value };
 }
 
 } // unnamed namespace
-
 
 /**
  * Ensure the TypeId for ObjectBase gets fully configured
@@ -142,35 +142,35 @@ ObjectBase::NotifyConstructionCompleted (void)
  * \param value The value found, or "nothing"
  */
 #ifdef NS3_LOG_ENABLE
-#define LOG_WHERE_VALUE(where, value)                                   \
-  do {                                                                  \
-    std::string valStr {"nothing"};                                     \
-    if (value)                                                          \
-      {                                                                 \
-        valStr = "\"" + value->SerializeToString (info.checker) + "\""; \
-      }                                                                 \
-    NS_LOG_DEBUG (where << " gave " << valStr);                         \
-  } while (false)
+#define LOG_WHERE_VALUE(where, value)                                     \
+  do                                                                      \
+    {                                                                     \
+      std::string valStr{ "nothing" };                                    \
+      if (value)                                                          \
+        {                                                                 \
+          valStr = "\"" + value->SerializeToString (info.checker) + "\""; \
+        }                                                                 \
+      NS_LOG_DEBUG (where << " gave " << valStr);                         \
+    }                                                                     \
+  while (false)
 #else
 #define LOG_WHERE_VALUE(where, value)
 #endif
 
 void
-ObjectBase::ConstructSelf (const AttributeConstructionList &attributes)
+ObjectBase::ConstructSelf (const AttributeConstructionList& attributes)
 {
   // loop over the inheritance tree back to the Object base class.
   NS_LOG_FUNCTION (this << &attributes);
   TypeId tid = GetInstanceTypeId ();
-  do    // Do this tid and all parents
+  do // Do this tid and all parents
     {
       // loop over all attributes in object type
-      NS_LOG_DEBUG ("construct tid=" << tid.GetName () <<
-                    ", params=" << tid.GetAttributeN ());
+      NS_LOG_DEBUG ("construct tid=" << tid.GetName () << ", params=" << tid.GetAttributeN ());
       for (uint32_t i = 0; i < tid.GetAttributeN (); i++)
         {
           struct TypeId::AttributeInformation info = tid.GetAttribute (i);
-          NS_LOG_DEBUG ("try to construct \"" << tid.GetName () << "::" <<
-                        info.name << "\"");
+          NS_LOG_DEBUG ("try to construct \"" << tid.GetName () << "::" << info.name << "\"");
 
           Ptr<const AttributeValue> value = attributes.Find (info.checker);
           std::string where = "argument";
@@ -194,7 +194,9 @@ ObjectBase::ConstructSelf (const AttributeConstructionList &attributes)
                   // This is an error because this attribute is not
                   // settable in its constructor but is present in
                   // the AttributeConstructionList.
-                  NS_FATAL_ERROR ("Attribute name=" << info.name << " tid=" << tid.GetName () << ": initial value cannot be set using attributes");
+                  NS_FATAL_ERROR ("Attribute name="
+                                  << info.name << " tid=" << tid.GetName ()
+                                  << ": initial value cannot be set using attributes");
                 }
             }
 
@@ -224,23 +226,21 @@ ObjectBase::ConstructSelf (const AttributeConstructionList &attributes)
               // Setting from initial value may fail, e.g. setting
               // ObjectVectorValue from ""
               // That's ok, so we still report success since construction is complete
-              NS_LOG_DEBUG ("construct \"" << tid.GetName () << "::" <<
-                            info.name << "\" from " << where);
+              NS_LOG_DEBUG ("construct \"" << tid.GetName () << "::" << info.name << "\" from "
+                                           << where);
             }
 
-        }  // for i attributes
+        } // for i attributes
       tid = tid.GetParent ();
     }
   while (tid != ObjectBase::GetTypeId ());
   NotifyConstructionCompleted ();
-
 }
 #undef LOG_WHERE_VALUE
 
 bool
-ObjectBase::DoSet (Ptr<const AttributeAccessor> accessor,
-                   Ptr<const AttributeChecker> checker,
-                   const AttributeValue &value)
+ObjectBase::DoSet (Ptr<const AttributeAccessor> accessor, Ptr<const AttributeChecker> checker,
+                   const AttributeValue& value)
 {
   NS_LOG_FUNCTION (this << accessor << checker << &value);
   Ptr<AttributeValue> v = checker->CreateValidValue (value);
@@ -253,27 +253,29 @@ ObjectBase::DoSet (Ptr<const AttributeAccessor> accessor,
 }
 
 void
-ObjectBase::SetAttribute (std::string name, const AttributeValue &value)
+ObjectBase::SetAttribute (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (this << name << &value);
   struct TypeId::AttributeInformation info;
   TypeId tid = GetInstanceTypeId ();
   if (!tid.LookupAttributeByName (name, &info))
     {
-      NS_FATAL_ERROR ("Attribute name=" << name << " does not exist for this object: tid=" << tid.GetName ());
+      NS_FATAL_ERROR (
+          "Attribute name=" << name << " does not exist for this object: tid=" << tid.GetName ());
     }
-  if (!(info.flags & TypeId::ATTR_SET)
-      || !info.accessor->HasSetter ())
+  if (!(info.flags & TypeId::ATTR_SET) || !info.accessor->HasSetter ())
     {
-      NS_FATAL_ERROR ("Attribute name=" << name << " is not settable for this object: tid=" << tid.GetName ());
+      NS_FATAL_ERROR (
+          "Attribute name=" << name << " is not settable for this object: tid=" << tid.GetName ());
     }
   if (!DoSet (info.accessor, info.checker, value))
     {
-      NS_FATAL_ERROR ("Attribute name=" << name << " could not be set for this object: tid=" << tid.GetName ());
+      NS_FATAL_ERROR (
+          "Attribute name=" << name << " could not be set for this object: tid=" << tid.GetName ());
     }
 }
 bool
-ObjectBase::SetAttributeFailSafe (std::string name, const AttributeValue &value)
+ObjectBase::SetAttributeFailSafe (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (this << name << &value);
   struct TypeId::AttributeInformation info;
@@ -282,8 +284,7 @@ ObjectBase::SetAttributeFailSafe (std::string name, const AttributeValue &value)
     {
       return false;
     }
-  if (!(info.flags & TypeId::ATTR_SET)
-      || !info.accessor->HasSetter ())
+  if (!(info.flags & TypeId::ATTR_SET) || !info.accessor->HasSetter ())
     {
       return false;
     }
@@ -291,42 +292,44 @@ ObjectBase::SetAttributeFailSafe (std::string name, const AttributeValue &value)
 }
 
 void
-ObjectBase::GetAttribute (std::string name, AttributeValue &value) const
+ObjectBase::GetAttribute (std::string name, AttributeValue& value) const
 {
   NS_LOG_FUNCTION (this << name << &value);
   struct TypeId::AttributeInformation info;
   TypeId tid = GetInstanceTypeId ();
   if (!tid.LookupAttributeByName (name, &info))
     {
-      NS_FATAL_ERROR ("Attribute name=" << name << " does not exist for this object: tid=" << tid.GetName ());
+      NS_FATAL_ERROR (
+          "Attribute name=" << name << " does not exist for this object: tid=" << tid.GetName ());
     }
-  if (!(info.flags & TypeId::ATTR_GET)
-      || !info.accessor->HasGetter ())
+  if (!(info.flags & TypeId::ATTR_GET) || !info.accessor->HasGetter ())
     {
-      NS_FATAL_ERROR ("Attribute name=" << name << " is not gettable for this object: tid=" << tid.GetName ());
+      NS_FATAL_ERROR (
+          "Attribute name=" << name << " is not gettable for this object: tid=" << tid.GetName ());
     }
   bool ok = info.accessor->Get (this, value);
   if (ok)
     {
       return;
     }
-  StringValue *str = dynamic_cast<StringValue *> (&value);
+  StringValue* str = dynamic_cast<StringValue*> (&value);
   if (str == 0)
     {
-      NS_FATAL_ERROR ("Attribute name=" << name << " tid=" << tid.GetName () << ": input value is not a string");
+      NS_FATAL_ERROR ("Attribute name=" << name << " tid=" << tid.GetName ()
+                                        << ": input value is not a string");
     }
   Ptr<AttributeValue> v = info.checker->Create ();
   ok = info.accessor->Get (this, *PeekPointer (v));
   if (!ok)
     {
-      NS_FATAL_ERROR ("Attribute name=" << name << " tid=" << tid.GetName () << ": could not get value");
+      NS_FATAL_ERROR ("Attribute name=" << name << " tid=" << tid.GetName ()
+                                        << ": could not get value");
     }
   str->Set (v->SerializeToString (info.checker));
 }
 
-
 bool
-ObjectBase::GetAttributeFailSafe (std::string name, AttributeValue &value) const
+ObjectBase::GetAttributeFailSafe (std::string name, AttributeValue& value) const
 {
   NS_LOG_FUNCTION (this << name << &value);
   struct TypeId::AttributeInformation info;
@@ -335,8 +338,7 @@ ObjectBase::GetAttributeFailSafe (std::string name, AttributeValue &value) const
     {
       return false;
     }
-  if (!(info.flags & TypeId::ATTR_GET)
-      || !info.accessor->HasGetter ())
+  if (!(info.flags & TypeId::ATTR_GET) || !info.accessor->HasGetter ())
     {
       return false;
     }
@@ -345,7 +347,7 @@ ObjectBase::GetAttributeFailSafe (std::string name, AttributeValue &value) const
     {
       return true;
     }
-  StringValue *str = dynamic_cast<StringValue *> (&value);
+  StringValue* str = dynamic_cast<StringValue*> (&value);
   if (str == 0)
     {
       return false;
@@ -361,7 +363,7 @@ ObjectBase::GetAttributeFailSafe (std::string name, AttributeValue &value) const
 }
 
 bool
-ObjectBase::TraceConnectWithoutContext (std::string name, const CallbackBase &cb)
+ObjectBase::TraceConnectWithoutContext (std::string name, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << name << &cb);
   TypeId tid = GetInstanceTypeId ();
@@ -374,7 +376,7 @@ ObjectBase::TraceConnectWithoutContext (std::string name, const CallbackBase &cb
   return ok;
 }
 bool
-ObjectBase::TraceConnect (std::string name, std::string context, const CallbackBase &cb)
+ObjectBase::TraceConnect (std::string name, std::string context, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << name << context << &cb);
   TypeId tid = GetInstanceTypeId ();
@@ -387,7 +389,7 @@ ObjectBase::TraceConnect (std::string name, std::string context, const CallbackB
   return ok;
 }
 bool
-ObjectBase::TraceDisconnectWithoutContext (std::string name, const CallbackBase &cb)
+ObjectBase::TraceDisconnectWithoutContext (std::string name, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << name << &cb);
   TypeId tid = GetInstanceTypeId ();
@@ -400,7 +402,7 @@ ObjectBase::TraceDisconnectWithoutContext (std::string name, const CallbackBase 
   return ok;
 }
 bool
-ObjectBase::TraceDisconnect (std::string name, std::string context, const CallbackBase &cb)
+ObjectBase::TraceDisconnect (std::string name, std::string context, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << name << context << &cb);
   TypeId tid = GetInstanceTypeId ();
@@ -412,7 +414,5 @@ ObjectBase::TraceDisconnect (std::string name, std::string context, const Callba
   bool ok = accessor->Disconnect (this, context, cb);
   return ok;
 }
-
-
 
 } // namespace ns3

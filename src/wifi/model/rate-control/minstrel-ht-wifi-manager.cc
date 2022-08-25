@@ -34,40 +34,42 @@
  * reference: http://lwn.net/Articles/376765/
  */
 
-#include <iomanip>
-#include "ns3/packet.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/random-variable-stream.h"
 #include "minstrel-ht-wifi-manager.h"
+
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
 #include "ns3/wifi-mac.h"
 #include "ns3/wifi-phy.h"
 
-#define Min(a,b) ((a < b) ? a : b)
-#define Max(a,b) ((a > b) ? a : b)
+#include <iomanip>
+
+#define Min(a, b) ((a < b) ? a : b)
+#define Max(a, b) ((a > b) ? a : b)
 
 NS_LOG_COMPONENT_DEFINE ("MinstrelHtWifiManager");
 
-namespace ns3 {
-
-///MinstrelHtWifiRemoteStation structure
+namespace ns3
+{
+/// MinstrelHtWifiRemoteStation structure
 struct MinstrelHtWifiRemoteStation : MinstrelWifiRemoteStation
 {
-  uint8_t m_sampleGroup;     //!< The group that the sample rate belongs to.
+  uint8_t m_sampleGroup; //!< The group that the sample rate belongs to.
 
-  uint32_t m_sampleWait;      //!< How many transmission attempts to wait until a new sample.
-  uint32_t m_sampleTries;     //!< Number of sample tries after waiting sampleWait.
-  uint32_t m_sampleCount;     //!< Max number of samples per update interval.
-  uint32_t m_numSamplesSlow;  //!< Number of times a slow rate was sampled.
+  uint32_t m_sampleWait; //!< How many transmission attempts to wait until a new sample.
+  uint32_t m_sampleTries; //!< Number of sample tries after waiting sampleWait.
+  uint32_t m_sampleCount; //!< Max number of samples per update interval.
+  uint32_t m_numSamplesSlow; //!< Number of times a slow rate was sampled.
 
-  uint32_t m_avgAmpduLen;      //!< Average number of MPDUs in an A-MPDU.
-  uint32_t m_ampduLen;         //!< Number of MPDUs in an A-MPDU.
+  uint32_t m_avgAmpduLen; //!< Average number of MPDUs in an A-MPDU.
+  uint32_t m_ampduLen; //!< Number of MPDUs in an A-MPDU.
   uint32_t m_ampduPacketCount; //!< Number of A-MPDUs transmitted.
 
-  McsGroupData m_groupsTable;  //!< Table of groups with stats.
-  bool m_isHt;                 //!< If the station is HT capable.
+  McsGroupData m_groupsTable; //!< Table of groups with stats.
+  bool m_isHt; //!< If the station is HT capable.
 
-  std::ofstream m_statsFile;   //!< File where statistics table is written.
+  std::ofstream m_statsFile; //!< File where statistics table is written.
 };
 
 NS_OBJECT_ENSURE_REGISTERED (MinstrelHtWifiManager);
@@ -75,62 +77,53 @@ NS_OBJECT_ENSURE_REGISTERED (MinstrelHtWifiManager);
 TypeId
 MinstrelHtWifiManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::MinstrelHtWifiManager")
-    .SetParent<WifiRemoteStationManager> ()
-    .AddConstructor<MinstrelHtWifiManager> ()
-    .SetGroupName ("Wifi")
-    .AddAttribute ("UpdateStatistics",
-                   "The interval between updating statistics table ",
-                   TimeValue (MilliSeconds (50)),
-                   MakeTimeAccessor (&MinstrelHtWifiManager::m_updateStats),
-                   MakeTimeChecker ())
-    .AddAttribute ("LegacyUpdateStatistics",
-                   "The interval between updating statistics table (for legacy Minstrel) ",
-                   TimeValue (MilliSeconds (100)),
-                   MakeTimeAccessor (&MinstrelHtWifiManager::m_legacyUpdateStats),
-                   MakeTimeChecker ())
-    .AddAttribute ("LookAroundRate",
-                   "The percentage to try other rates (for legacy Minstrel)",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&MinstrelHtWifiManager::m_lookAroundRate),
-                   MakeUintegerChecker<uint8_t>(0, 100))
-    .AddAttribute ("EWMA",
-                   "EWMA level",
-                   UintegerValue (75),
-                   MakeUintegerAccessor (&MinstrelHtWifiManager::m_ewmaLevel),
-                   MakeUintegerChecker<uint8_t>(0, 100))
-    .AddAttribute ("SampleColumn",
-                   "The number of columns used for sampling",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&MinstrelHtWifiManager::m_nSampleCol),
-                   MakeUintegerChecker <uint8_t> ())
-    .AddAttribute ("PacketLength",
-                   "The packet length used for calculating mode TxTime (bytes)",
-                   UintegerValue (1200),
-                   MakeUintegerAccessor (&MinstrelHtWifiManager::m_frameLength),
-                   MakeUintegerChecker <uint32_t> ())
-    .AddAttribute ("UseLatestAmendmentOnly",
-                   "Use only the latest amendment when it is supported by both peers",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&MinstrelHtWifiManager::m_useLatestAmendmentOnly),
-                   MakeBooleanChecker ())
-    .AddAttribute ("PrintStats",
-                   "Control the printing of the statistics table",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&MinstrelHtWifiManager::m_printStats),
-                   MakeBooleanChecker ())
-    .AddTraceSource ("Rate",
-                     "Traced value for rate changes (b/s)",
-                     MakeTraceSourceAccessor (&MinstrelHtWifiManager::m_currentRate),
-                     "ns3::TracedValueCallback::Uint64")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::MinstrelHtWifiManager")
+            .SetParent<WifiRemoteStationManager> ()
+            .AddConstructor<MinstrelHtWifiManager> ()
+            .SetGroupName ("Wifi")
+            .AddAttribute ("UpdateStatistics", "The interval between updating statistics table ",
+                           TimeValue (MilliSeconds (50)),
+                           MakeTimeAccessor (&MinstrelHtWifiManager::m_updateStats),
+                           MakeTimeChecker ())
+            .AddAttribute ("LegacyUpdateStatistics",
+                           "The interval between updating statistics table (for legacy Minstrel) ",
+                           TimeValue (MilliSeconds (100)),
+                           MakeTimeAccessor (&MinstrelHtWifiManager::m_legacyUpdateStats),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "LookAroundRate", "The percentage to try other rates (for legacy Minstrel)",
+                UintegerValue (10), MakeUintegerAccessor (&MinstrelHtWifiManager::m_lookAroundRate),
+                MakeUintegerChecker<uint8_t> (0, 100))
+            .AddAttribute ("EWMA", "EWMA level", UintegerValue (75),
+                           MakeUintegerAccessor (&MinstrelHtWifiManager::m_ewmaLevel),
+                           MakeUintegerChecker<uint8_t> (0, 100))
+            .AddAttribute ("SampleColumn", "The number of columns used for sampling",
+                           UintegerValue (10),
+                           MakeUintegerAccessor (&MinstrelHtWifiManager::m_nSampleCol),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "PacketLength", "The packet length used for calculating mode TxTime (bytes)",
+                UintegerValue (1200), MakeUintegerAccessor (&MinstrelHtWifiManager::m_frameLength),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("UseLatestAmendmentOnly",
+                           "Use only the latest amendment when it is supported by both peers",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&MinstrelHtWifiManager::m_useLatestAmendmentOnly),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "PrintStats", "Control the printing of the statistics table", BooleanValue (false),
+                MakeBooleanAccessor (&MinstrelHtWifiManager::m_printStats), MakeBooleanChecker ())
+            .AddTraceSource ("Rate", "Traced value for rate changes (b/s)",
+                             MakeTraceSourceAccessor (&MinstrelHtWifiManager::m_currentRate),
+                             "ns3::TracedValueCallback::Uint64");
   return tid;
 }
 
 MinstrelHtWifiManager::MinstrelHtWifiManager ()
-  : m_numGroups (0),
-    m_numRates (0),
-    m_currentRate (0)
+    : m_numGroups (0)
+    , m_numRates (0)
+    , m_currentRate (0)
 {
   NS_LOG_FUNCTION (this);
   m_uniformRandomVariable = CreateObject<UniformRandomVariable> ();
@@ -186,7 +179,8 @@ MinstrelHtWifiManager::DoInitialize ()
   /**
    * Here we initialize m_minstrelGroups with all the possible groups.
    * If a group is not supported by the device, then it is marked as not supported.
-   * Then, after all initializations are finished, we check actual support for each receiving station.
+   * Then, after all initializations are finished, we check actual support for each receiving
+   * station.
    */
 
   if (GetHtSupported ())
@@ -208,7 +202,8 @@ MinstrelHtWifiManager::DoInitialize ()
        *  Initialize the groups array.
        *  The HT groups come first, then the VHT ones, and finally the HE ones.
        *  Minstrel maintains different types of indexes:
-       *  - A global continuous index, which identifies all rates within all groups, in [0, m_numGroups * m_numRates]
+       *  - A global continuous index, which identifies all rates within all groups, in [0,
+       * m_numGroups * m_numRates]
        *  - A groupId, which indexes a group in the array, in [0, m_numGroups]
        *  - A rateId, which identifies a rate within a group, in [0, m_numRates]
        *  - A deviceIndex, which indexes a MCS in the PHY MCS array.
@@ -220,7 +215,7 @@ MinstrelHtWifiManager::DoInitialize ()
       // Initialize all HT groups
       for (uint16_t chWidth = 20; chWidth <= MAX_HT_WIDTH; chWidth *= 2)
         {
-          for (int gi = 800; gi >= 400; )
+          for (int gi = 800; gi >= 400;)
             {
               for (uint8_t streams = 1; streams <= MAX_HT_SUPPORTED_STREAMS; streams++)
                 {
@@ -233,9 +228,12 @@ MinstrelHtWifiManager::DoInitialize ()
                   m_minstrelGroups[groupId].isSupported = false;
 
                   // Check capabilities of the device
-                  if (!(!GetShortGuardIntervalSupported () && (gi == 400)) ///Is SGI supported by the transmitter?
-                      && (GetPhy ()->GetChannelWidth () >= chWidth) ///Is channel width supported by the transmitter?
-                      && (GetPhy ()->GetMaxSupportedTxSpatialStreams () >= streams)) ///Are streams supported by the transmitter?
+                  if (!(!GetShortGuardIntervalSupported ()
+                        && (gi == 400)) /// Is SGI supported by the transmitter?
+                      && (GetPhy ()->GetChannelWidth ()
+                          >= chWidth) /// Is channel width supported by the transmitter?
+                      && (GetPhy ()->GetMaxSupportedTxSpatialStreams ()
+                          >= streams)) /// Are streams supported by the transmitter?
                     {
                       m_minstrelGroups[groupId].isSupported = true;
 
@@ -244,11 +242,17 @@ MinstrelHtWifiManager::DoInitialize ()
                       for (uint8_t i = 0; i < MAX_HT_GROUP_RATES; i++)
                         {
                           uint16_t deviceIndex = i + (m_minstrelGroups[groupId].streams - 1) * 8;
-                          WifiMode mode =  htMcsList[deviceIndex];
-                          AddFirstMpduTxTime (groupId, mode, CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth, mode, FIRST_MPDU_IN_AGGREGATE));
-                          AddMpduTxTime (groupId, mode, CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth, mode, MIDDLE_MPDU_IN_AGGREGATE));
+                          WifiMode mode = htMcsList[deviceIndex];
+                          AddFirstMpduTxTime (groupId, mode,
+                                              CalculateMpduTxDuration (GetPhy (), streams, gi,
+                                                                       chWidth, mode,
+                                                                       FIRST_MPDU_IN_AGGREGATE));
+                          AddMpduTxTime (groupId, mode,
+                                         CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth,
+                                                                  mode, MIDDLE_MPDU_IN_AGGREGATE));
                         }
-                      NS_LOG_DEBUG ("Initialized group " << +groupId << ": (" << +streams << "," << gi << "," << chWidth << ")");
+                      NS_LOG_DEBUG ("Initialized group " << +groupId << ": (" << +streams << ","
+                                                         << gi << "," << chWidth << ")");
                     }
                 }
               gi /= 2;
@@ -260,7 +264,7 @@ MinstrelHtWifiManager::DoInitialize ()
           // Initialize all VHT groups
           for (uint16_t chWidth = 20; chWidth <= MAX_VHT_WIDTH; chWidth *= 2)
             {
-              for (int gi = 800; gi >= 400; )
+              for (int gi = 800; gi >= 400;)
                 {
                   for (uint8_t streams = 1; streams <= MAX_VHT_SUPPORTED_STREAMS; streams++)
                     {
@@ -273,9 +277,12 @@ MinstrelHtWifiManager::DoInitialize ()
                       m_minstrelGroups[groupId].isSupported = false;
 
                       // Check capabilities of the device
-                      if (!(!GetShortGuardIntervalSupported () && (gi == 400)) ///Is SGI supported by the transmitter?
-                          && (GetPhy ()->GetChannelWidth () >= chWidth) ///Is channel width supported by the transmitter?
-                          && (GetPhy ()->GetMaxSupportedTxSpatialStreams () >= streams)) ///Are streams supported by the transmitter?
+                      if (!(!GetShortGuardIntervalSupported ()
+                            && (gi == 400)) /// Is SGI supported by the transmitter?
+                          && (GetPhy ()->GetChannelWidth ()
+                              >= chWidth) /// Is channel width supported by the transmitter?
+                          && (GetPhy ()->GetMaxSupportedTxSpatialStreams ()
+                              >= streams)) /// Are streams supported by the transmitter?
                         {
                           m_minstrelGroups[groupId].isSupported = true;
 
@@ -287,11 +294,18 @@ MinstrelHtWifiManager::DoInitialize ()
                               // Check for invalid VHT MCSs and do not add time to array.
                               if (IsValidMcs (GetPhy (), streams, chWidth, mode))
                                 {
-                                  AddFirstMpduTxTime (groupId, mode, CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth, mode, FIRST_MPDU_IN_AGGREGATE));
-                                  AddMpduTxTime (groupId, mode, CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth, mode, MIDDLE_MPDU_IN_AGGREGATE));
+                                  AddFirstMpduTxTime (
+                                      groupId, mode,
+                                      CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth,
+                                                               mode, FIRST_MPDU_IN_AGGREGATE));
+                                  AddMpduTxTime (
+                                      groupId, mode,
+                                      CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth,
+                                                               mode, MIDDLE_MPDU_IN_AGGREGATE));
                                 }
                             }
-                          NS_LOG_DEBUG ("Initialized group " << +groupId << ": (" << +streams << "," << gi << "," << chWidth << ")");
+                          NS_LOG_DEBUG ("Initialized group " << +groupId << ": (" << +streams << ","
+                                                             << gi << "," << chWidth << ")");
                         }
                     }
                   gi /= 2;
@@ -304,7 +318,7 @@ MinstrelHtWifiManager::DoInitialize ()
           // Initialize all HE groups
           for (uint16_t chWidth = 20; chWidth <= MAX_HE_WIDTH; chWidth *= 2)
             {
-              for (int gi = 3200; gi >= 800; )
+              for (int gi = 3200; gi >= 800;)
                 {
                   for (uint8_t streams = 1; streams <= MAX_HE_SUPPORTED_STREAMS; streams++)
                     {
@@ -317,9 +331,11 @@ MinstrelHtWifiManager::DoInitialize ()
                       m_minstrelGroups[groupId].isSupported = false;
 
                       // Check capabilities of the device
-                      if ((GetGuardInterval () <= gi) ///Is GI supported by the transmitter?
-                          && (GetPhy ()->GetChannelWidth () >= chWidth) ///Is channel width supported by the transmitter?
-                          && (GetPhy ()->GetMaxSupportedTxSpatialStreams () >= streams)) ///Are streams supported by the transmitter?
+                      if ((GetGuardInterval () <= gi) /// Is GI supported by the transmitter?
+                          && (GetPhy ()->GetChannelWidth ()
+                              >= chWidth) /// Is channel width supported by the transmitter?
+                          && (GetPhy ()->GetMaxSupportedTxSpatialStreams ()
+                              >= streams)) /// Are streams supported by the transmitter?
                         {
                           m_minstrelGroups[groupId].isSupported = true;
 
@@ -331,11 +347,18 @@ MinstrelHtWifiManager::DoInitialize ()
                               // Check for invalid HE MCSs and do not add time to array.
                               if (IsValidMcs (GetPhy (), streams, chWidth, mode))
                                 {
-                                  AddFirstMpduTxTime (groupId, mode, CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth, mode, FIRST_MPDU_IN_AGGREGATE));
-                                  AddMpduTxTime (groupId, mode, CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth, mode, MIDDLE_MPDU_IN_AGGREGATE));
+                                  AddFirstMpduTxTime (
+                                      groupId, mode,
+                                      CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth,
+                                                               mode, FIRST_MPDU_IN_AGGREGATE));
+                                  AddMpduTxTime (
+                                      groupId, mode,
+                                      CalculateMpduTxDuration (GetPhy (), streams, gi, chWidth,
+                                                               mode, MIDDLE_MPDU_IN_AGGREGATE));
                                 }
                             }
-                          NS_LOG_DEBUG ("Initialized group " << +groupId << ": (" << +streams << "," << gi << "," << chWidth << ")");
+                          NS_LOG_DEBUG ("Initialized group " << +groupId << ": (" << +streams << ","
+                                                             << gi << "," << chWidth << ")");
                         }
                     }
                   gi /= 2;
@@ -346,7 +369,8 @@ MinstrelHtWifiManager::DoInitialize ()
 }
 
 bool
-MinstrelHtWifiManager::IsValidMcs (Ptr<WifiPhy> phy, uint8_t streams, uint16_t chWidth, WifiMode mode)
+MinstrelHtWifiManager::IsValidMcs (Ptr<WifiPhy> phy, uint8_t streams, uint16_t chWidth,
+                                   WifiMode mode)
 {
   NS_LOG_FUNCTION (this << phy << +streams << chWidth << mode);
   WifiTxVector txvector;
@@ -405,11 +429,11 @@ MinstrelHtWifiManager::AddMpduTxTime (uint8_t groupId, WifiMode mode, Time t)
   m_minstrelGroups[groupId].ratesTxTimeTable.insert (std::make_pair (mode, t));
 }
 
-WifiRemoteStation *
+WifiRemoteStation*
 MinstrelHtWifiManager::DoCreateStation (void) const
 {
   NS_LOG_FUNCTION (this);
-  MinstrelHtWifiRemoteStation *station = new MinstrelHtWifiRemoteStation ();
+  MinstrelHtWifiRemoteStation* station = new MinstrelHtWifiRemoteStation ();
 
   // Initialize variables common to both stations.
   station->m_nextStatsUpdate = Simulator::Now () + m_updateStats;
@@ -459,7 +483,7 @@ MinstrelHtWifiManager::DoCreateStation (void) const
 }
 
 void
-MinstrelHtWifiManager::CheckInit (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::CheckInit (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   // Note: we appear to be doing late initialization of the table
@@ -501,17 +525,18 @@ MinstrelHtWifiManager::CheckInit (MinstrelHtWifiRemoteStation *station)
 }
 
 void
-MinstrelHtWifiManager::DoReportRxOk (WifiRemoteStation *st, double rxSnr, WifiMode txMode)
+MinstrelHtWifiManager::DoReportRxOk (WifiRemoteStation* st, double rxSnr, WifiMode txMode)
 {
   NS_LOG_FUNCTION (this << st);
-  NS_LOG_DEBUG ("DoReportRxOk m_txrate=" << static_cast<MinstrelHtWifiRemoteStation*> (st)->m_txrate);
+  NS_LOG_DEBUG (
+      "DoReportRxOk m_txrate=" << static_cast<MinstrelHtWifiRemoteStation*> (st)->m_txrate);
 }
 
 void
-MinstrelHtWifiManager::DoReportRtsFailed (WifiRemoteStation *st)
+MinstrelHtWifiManager::DoReportRtsFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
   CheckInit (station);
   if (!station->m_initialized)
     {
@@ -522,16 +547,17 @@ MinstrelHtWifiManager::DoReportRtsFailed (WifiRemoteStation *st)
 }
 
 void
-MinstrelHtWifiManager::DoReportRtsOk (WifiRemoteStation *st, double ctsSnr, WifiMode ctsMode, double rtsSnr)
+MinstrelHtWifiManager::DoReportRtsOk (WifiRemoteStation* st, double ctsSnr, WifiMode ctsMode,
+                                      double rtsSnr)
 {
   NS_LOG_FUNCTION (this << st);
 }
 
 void
-MinstrelHtWifiManager::DoReportFinalRtsFailed (WifiRemoteStation *st)
+MinstrelHtWifiManager::DoReportFinalRtsFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
   NS_LOG_DEBUG ("Final RTS failed");
   CheckInit (station);
   if (!station->m_initialized)
@@ -542,10 +568,10 @@ MinstrelHtWifiManager::DoReportFinalRtsFailed (WifiRemoteStation *st)
 }
 
 void
-MinstrelHtWifiManager::DoReportDataFailed (WifiRemoteStation *st)
+MinstrelHtWifiManager::DoReportDataFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
 
   CheckInit (station);
   if (!station->m_initialized)
@@ -553,7 +579,8 @@ MinstrelHtWifiManager::DoReportDataFailed (WifiRemoteStation *st)
       return;
     }
 
-  NS_LOG_DEBUG ("DoReportDataFailed " << station << "\t rate " << station->m_txrate << "\tlongRetry \t" << station->m_longRetry);
+  NS_LOG_DEBUG ("DoReportDataFailed " << station << "\t rate " << station->m_txrate
+                                      << "\tlongRetry \t" << station->m_longRetry);
 
   if (!station->m_isHt)
     {
@@ -563,17 +590,19 @@ MinstrelHtWifiManager::DoReportDataFailed (WifiRemoteStation *st)
     {
       uint8_t rateId = GetRateId (station->m_txrate);
       uint8_t groupId = GetGroupId (station->m_txrate);
-      station->m_groupsTable[groupId].m_ratesTable[rateId].numRateAttempt++; // Increment the attempts counter for the rate used.
+      station->m_groupsTable[groupId]
+          .m_ratesTable[rateId]
+          .numRateAttempt++; // Increment the attempts counter for the rate used.
       UpdateRate (station);
     }
 }
 
 void
-MinstrelHtWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, WifiMode ackMode,
+MinstrelHtWifiManager::DoReportDataOk (WifiRemoteStation* st, double ackSnr, WifiMode ackMode,
                                        double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss)
 {
   NS_LOG_FUNCTION (this << st << ackSnr << ackMode << dataSnr << dataChannelWidth << +dataNss);
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
 
   CheckInit (station);
   if (!station->m_initialized)
@@ -581,7 +610,11 @@ MinstrelHtWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, Wif
       return;
     }
 
-  NS_LOG_DEBUG ("DoReportDataOk m_txrate = " << station->m_txrate << ", attempt = " << station->m_minstrelTable[station->m_txrate].numRateAttempt << ", success = " << station->m_minstrelTable[station->m_txrate].numRateSuccess << " (before update).");
+  NS_LOG_DEBUG ("DoReportDataOk m_txrate = "
+                << station->m_txrate
+                << ", attempt = " << station->m_minstrelTable[station->m_txrate].numRateAttempt
+                << ", success = " << station->m_minstrelTable[station->m_txrate].numRateSuccess
+                << " (before update).");
 
   if (!station->m_isHt)
     {
@@ -590,7 +623,11 @@ MinstrelHtWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, Wif
 
       m_legacyManager->UpdatePacketCounters (station);
 
-      NS_LOG_DEBUG ("DoReportDataOk m_txrate = " << station->m_txrate << ", attempt = " << station->m_minstrelTable[station->m_txrate].numRateAttempt << ", success = " << station->m_minstrelTable[station->m_txrate].numRateSuccess << " (after update).");
+      NS_LOG_DEBUG ("DoReportDataOk m_txrate = "
+                    << station->m_txrate
+                    << ", attempt = " << station->m_minstrelTable[station->m_txrate].numRateAttempt
+                    << ", success = " << station->m_minstrelTable[station->m_txrate].numRateSuccess
+                    << " (after update).");
 
       UpdateRetry (station);
       m_legacyManager->UpdateStats (station);
@@ -609,13 +646,17 @@ MinstrelHtWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, Wif
 
       UpdatePacketCounters (station, 1, 0);
 
-      NS_LOG_DEBUG ("DoReportDataOk m_txrate = " << station->m_txrate << ", attempt = " << station->m_minstrelTable[station->m_txrate].numRateAttempt << ", success = " << station->m_minstrelTable[station->m_txrate].numRateSuccess << " (after update).");
+      NS_LOG_DEBUG ("DoReportDataOk m_txrate = "
+                    << station->m_txrate
+                    << ", attempt = " << station->m_minstrelTable[station->m_txrate].numRateAttempt
+                    << ", success = " << station->m_minstrelTable[station->m_txrate].numRateSuccess
+                    << " (after update).");
 
       station->m_isSampling = false;
       station->m_sampleDeferred = false;
 
       UpdateRetry (station);
-      if (Simulator::Now () >=  station->m_nextStatsUpdate)
+      if (Simulator::Now () >= station->m_nextStatsUpdate)
         {
           UpdateStats (station);
         }
@@ -626,14 +667,14 @@ MinstrelHtWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, Wif
         }
     }
 
-  NS_LOG_DEBUG ("Next rate to use TxRate = " << station->m_txrate  );
+  NS_LOG_DEBUG ("Next rate to use TxRate = " << station->m_txrate);
 }
 
 void
-MinstrelHtWifiManager::DoReportFinalDataFailed (WifiRemoteStation *st)
+MinstrelHtWifiManager::DoReportFinalDataFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
 
   CheckInit (station);
   if (!station->m_initialized)
@@ -663,7 +704,7 @@ MinstrelHtWifiManager::DoReportFinalDataFailed (WifiRemoteStation *st)
       station->m_sampleDeferred = false;
 
       UpdateRetry (station);
-      if (Simulator::Now () >=  station->m_nextStatsUpdate)
+      if (Simulator::Now () >= station->m_nextStatsUpdate)
         {
           UpdateStats (station);
         }
@@ -677,11 +718,13 @@ MinstrelHtWifiManager::DoReportFinalDataFailed (WifiRemoteStation *st)
 }
 
 void
-MinstrelHtWifiManager::DoReportAmpduTxStatus (WifiRemoteStation *st, uint16_t nSuccessfulMpdus, uint16_t nFailedMpdus,
-                                              double rxSnr, double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss)
+MinstrelHtWifiManager::DoReportAmpduTxStatus (WifiRemoteStation* st, uint16_t nSuccessfulMpdus,
+                                              uint16_t nFailedMpdus, double rxSnr, double dataSnr,
+                                              uint16_t dataChannelWidth, uint8_t dataNss)
 {
-  NS_LOG_FUNCTION (this << st << nSuccessfulMpdus << nFailedMpdus << rxSnr << dataSnr << dataChannelWidth << +dataNss);
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  NS_LOG_FUNCTION (this << st << nSuccessfulMpdus << nFailedMpdus << rxSnr << dataSnr
+                        << dataChannelWidth << +dataNss);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
 
   CheckInit (station);
   if (!station->m_initialized)
@@ -691,8 +734,9 @@ MinstrelHtWifiManager::DoReportAmpduTxStatus (WifiRemoteStation *st, uint16_t nS
 
   NS_ASSERT_MSG (station->m_isHt, "A-MPDU Tx Status called but this is a non-HT STA.");
 
-  NS_LOG_DEBUG ("DoReportAmpduTxStatus. TxRate=" << station->m_txrate << " SuccMpdus=" <<
-                nSuccessfulMpdus << " FailedMpdus=" << nFailedMpdus);
+  NS_LOG_DEBUG ("DoReportAmpduTxStatus. TxRate=" << station->m_txrate
+                                                 << " SuccMpdus=" << nSuccessfulMpdus
+                                                 << " FailedMpdus=" << nFailedMpdus);
 
   station->m_ampduPacketCount++;
   station->m_ampduLen += nSuccessfulMpdus + nFailedMpdus;
@@ -702,7 +746,8 @@ MinstrelHtWifiManager::DoReportAmpduTxStatus (WifiRemoteStation *st, uint16_t nS
   uint8_t rateId = GetRateId (station->m_txrate);
   uint8_t groupId = GetGroupId (station->m_txrate);
   station->m_groupsTable[groupId].m_ratesTable[rateId].numRateSuccess += nSuccessfulMpdus;
-  station->m_groupsTable[groupId].m_ratesTable[rateId].numRateAttempt += nSuccessfulMpdus + nFailedMpdus;
+  station->m_groupsTable[groupId].m_ratesTable[rateId].numRateAttempt
+      += nSuccessfulMpdus + nFailedMpdus;
 
   if (nSuccessfulMpdus == 0 && station->m_longRetry < CountRetries (station))
     {
@@ -715,7 +760,7 @@ MinstrelHtWifiManager::DoReportAmpduTxStatus (WifiRemoteStation *st, uint16_t nS
       station->m_sampleDeferred = false;
 
       UpdateRetry (station);
-      if (Simulator::Now () >=  station->m_nextStatsUpdate)
+      if (Simulator::Now () >= station->m_nextStatsUpdate)
         {
           UpdateStats (station);
         }
@@ -729,7 +774,7 @@ MinstrelHtWifiManager::DoReportAmpduTxStatus (WifiRemoteStation *st, uint16_t nS
 }
 
 void
-MinstrelHtWifiManager::UpdateRate (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::UpdateRate (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 
@@ -775,31 +820,35 @@ MinstrelHtWifiManager::UpdateRate (MinstrelHtWifiRemoteStation *station)
   if (!station->m_isSampling)
     {
       /// Use best throughput rate.
-      if (station->m_longRetry <  station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTpRateId].retryCount)
+      if (station->m_longRetry
+          < station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTpRateId].retryCount)
         {
           NS_LOG_DEBUG ("Not Sampling; use the same rate again");
-          station->m_txrate = station->m_maxTpRate;  //!<  There are still a few retries.
+          station->m_txrate = station->m_maxTpRate; //!<  There are still a few retries.
         }
 
       /// Use second best throughput rate.
-      else if (station->m_longRetry < ( station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTpRateId].retryCount +
-                                        station->m_groupsTable[maxTp2GroupId].m_ratesTable[maxTp2RateId].retryCount))
+      else if (station->m_longRetry
+               < (station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTpRateId].retryCount
+                  + station->m_groupsTable[maxTp2GroupId].m_ratesTable[maxTp2RateId].retryCount))
         {
           NS_LOG_DEBUG ("Not Sampling; use the Max TP2");
           station->m_txrate = station->m_maxTpRate2;
         }
 
       /// Use best probability rate.
-      else if (station->m_longRetry <= ( station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTpRateId].retryCount +
-                                         station->m_groupsTable[maxTp2GroupId].m_ratesTable[maxTp2RateId].retryCount +
-                                         station->m_groupsTable[maxProbGroupId].m_ratesTable[maxProbRateId].retryCount))
+      else if (station->m_longRetry
+               <= (station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTpRateId].retryCount
+                   + station->m_groupsTable[maxTp2GroupId].m_ratesTable[maxTp2RateId].retryCount
+                   + station->m_groupsTable[maxProbGroupId].m_ratesTable[maxProbRateId].retryCount))
         {
           NS_LOG_DEBUG ("Not Sampling; use Max Prob");
           station->m_txrate = station->m_maxProbRate;
         }
       else
         {
-          NS_FATAL_ERROR ("Max retries reached and m_longRetry not cleared properly. longRetry= " << station->m_longRetry);
+          NS_FATAL_ERROR ("Max retries reached and m_longRetry not cleared properly. longRetry= "
+                          << station->m_longRetry);
         }
     }
 
@@ -808,29 +857,34 @@ MinstrelHtWifiManager::UpdateRate (MinstrelHtWifiRemoteStation *station)
     {
       /// Sample rate is used only once
       /// Use the best rate.
-      if (station->m_longRetry < 1 + station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTp2RateId].retryCount)
+      if (station->m_longRetry
+          < 1 + station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTp2RateId].retryCount)
         {
           NS_LOG_DEBUG ("Sampling use the MaxTP rate");
           station->m_txrate = station->m_maxTpRate2;
         }
 
       /// Use the best probability rate.
-      else if (station->m_longRetry <= 1 + station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTp2RateId].retryCount +
-               station->m_groupsTable[maxProbGroupId].m_ratesTable[maxProbRateId].retryCount)
+      else if (station->m_longRetry
+               <= 1 + station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTp2RateId].retryCount
+                      + station->m_groupsTable[maxProbGroupId]
+                            .m_ratesTable[maxProbRateId]
+                            .retryCount)
         {
           NS_LOG_DEBUG ("Sampling use the MaxProb rate");
           station->m_txrate = station->m_maxProbRate;
         }
       else
         {
-          NS_FATAL_ERROR ("Max retries reached and m_longRetry not cleared properly. longRetry= " << station->m_longRetry);
+          NS_FATAL_ERROR ("Max retries reached and m_longRetry not cleared properly. longRetry= "
+                          << station->m_longRetry);
         }
     }
   NS_LOG_DEBUG ("Next rate to use TxRate = " << station->m_txrate);
 }
 
 void
-MinstrelHtWifiManager::UpdateRetry (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::UpdateRetry (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   station->m_shortRetry = 0;
@@ -838,7 +892,8 @@ MinstrelHtWifiManager::UpdateRetry (MinstrelHtWifiRemoteStation *station)
 }
 
 void
-MinstrelHtWifiManager::UpdatePacketCounters (MinstrelHtWifiRemoteStation *station, uint16_t nSuccessfulMpdus, uint16_t nFailedMpdus)
+MinstrelHtWifiManager::UpdatePacketCounters (MinstrelHtWifiRemoteStation* station,
+                                             uint16_t nSuccessfulMpdus, uint16_t nFailedMpdus)
 {
   NS_LOG_FUNCTION (this << station << nSuccessfulMpdus << nFailedMpdus);
 
@@ -892,17 +947,17 @@ MinstrelHtWifiManager::UpdateRateAfterAllowedWidth (uint16_t txRate, uint16_t al
 
       switch (group.type)
         {
-          case WIFI_MINSTREL_GROUP_HT:
-            groupId = GetHtGroupId (group.streams, group.gi, width);
-            break;
-          case WIFI_MINSTREL_GROUP_VHT:
-            groupId = GetVhtGroupId (group.streams, group.gi, width);
-            break;
-          case WIFI_MINSTREL_GROUP_HE:
-            groupId = GetHeGroupId (group.streams, group.gi, width);
-            break;
-          default:
-            NS_ABORT_MSG ("Unknown group type: " << group.type);
+        case WIFI_MINSTREL_GROUP_HT:
+          groupId = GetHtGroupId (group.streams, group.gi, width);
+          break;
+        case WIFI_MINSTREL_GROUP_VHT:
+          groupId = GetVhtGroupId (group.streams, group.gi, width);
+          break;
+        case WIFI_MINSTREL_GROUP_HE:
+          groupId = GetHeGroupId (group.streams, group.gi, width);
+          break;
+        default:
+          NS_ABORT_MSG ("Unknown group type: " << group.type);
         }
 
       group = m_minstrelGroups[groupId];
@@ -920,10 +975,10 @@ MinstrelHtWifiManager::UpdateRateAfterAllowedWidth (uint16_t txRate, uint16_t al
 }
 
 WifiTxVector
-MinstrelHtWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowedWidth)
+MinstrelHtWifiManager::DoGetDataTxVector (WifiRemoteStation* st, uint16_t allowedWidth)
 {
   NS_LOG_FUNCTION (this << st << allowedWidth);
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
 
   if (!station->m_initialized)
     {
@@ -950,24 +1005,38 @@ MinstrelHtWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowe
       uint8_t groupId = GetGroupId (station->m_txrate);
       uint8_t mcsIndex = station->m_groupsTable[groupId].m_ratesTable[rateId].mcsIndex;
 
-      NS_LOG_DEBUG ("DoGetDataMode rateId= " << +rateId << " groupId= " << +groupId << " mode= " << GetMcsSupported (station, mcsIndex));
+      NS_LOG_DEBUG ("DoGetDataMode rateId= " << +rateId << " groupId= " << +groupId
+                                             << " mode= " << GetMcsSupported (station, mcsIndex));
 
       McsGroup group = m_minstrelGroups[groupId];
 
       // Check consistency of rate selected.
-      if (((group.type == WIFI_MINSTREL_GROUP_HE) && (group.gi < GetGuardInterval (station))) ||
-          (((group.type == WIFI_MINSTREL_GROUP_HT) || (group.type == WIFI_MINSTREL_GROUP_VHT)) && (group.gi == 400) && !GetShortGuardIntervalSupported (station)) ||
-          (group.chWidth > GetChannelWidth (station)) ||
-          (group.streams > GetNumberOfSupportedStreams (station)))
+      if (((group.type == WIFI_MINSTREL_GROUP_HE) && (group.gi < GetGuardInterval (station)))
+          || (((group.type == WIFI_MINSTREL_GROUP_HT) || (group.type == WIFI_MINSTREL_GROUP_VHT))
+              && (group.gi == 400) && !GetShortGuardIntervalSupported (station))
+          || (group.chWidth > GetChannelWidth (station))
+          || (group.streams > GetNumberOfSupportedStreams (station)))
         {
-          NS_FATAL_ERROR ("Inconsistent group selected. Group: (" << +group.streams <<
-                         "," << group.gi << "," << group.chWidth << ")" <<
-                         " Station capabilities: (" << GetNumberOfSupportedStreams (station) <<
-                         "," << ((group.type == WIFI_MINSTREL_GROUP_HE) ? GetGuardInterval (station) : (GetShortGuardIntervalSupported (station) ? 400 : 800)) <<
-                         "," << GetChannelWidth (station) << ")");
+          NS_FATAL_ERROR ("Inconsistent group selected. Group: ("
+                          << +group.streams << "," << group.gi << "," << group.chWidth << ")"
+                          << " Station capabilities: (" << GetNumberOfSupportedStreams (station)
+                          << ","
+                          << ((group.type == WIFI_MINSTREL_GROUP_HE)
+                                  ? GetGuardInterval (station)
+                                  : (GetShortGuardIntervalSupported (station) ? 400 : 800))
+                          << "," << GetChannelWidth (station) << ")");
         }
       WifiMode mode = GetMcsSupported (station, mcsIndex);
-      WifiTxVector txVector {mode, GetDefaultTxPowerLevel (), GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), group.gi, GetNumberOfAntennas (), group.streams, GetNess (station), GetChannelWidthForTransmission (mode, group.chWidth), GetAggregation (station) && !station->m_isSampling};
+      WifiTxVector txVector{ mode,
+                             GetDefaultTxPowerLevel (),
+                             GetPreambleForTransmission (mode.GetModulationClass (),
+                                                         GetShortPreambleEnabled ()),
+                             group.gi,
+                             GetNumberOfAntennas (),
+                             group.streams,
+                             GetNess (station),
+                             GetChannelWidthForTransmission (mode, group.chWidth),
+                             GetAggregation (station) && !station->m_isSampling };
       uint64_t dataRate = mode.GetDataRate (txVector);
       if (m_currentRate != dataRate && !station->m_isSampling)
         {
@@ -979,10 +1048,10 @@ MinstrelHtWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowe
 }
 
 WifiTxVector
-MinstrelHtWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
+MinstrelHtWifiManager::DoGetRtsTxVector (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
 
   if (!station->m_initialized)
     {
@@ -1035,7 +1104,7 @@ MinstrelHtWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
       if (!rateFound)
         {
           Ptr<WifiPhy> phy = GetPhy ();
-          for (const auto & mode : phy->GetModeList ())
+          for (const auto& mode : phy->GetModeList ())
             {
               uint64_t rate = mode.GetDataRate (20);
               if (rate <= lastDataRate)
@@ -1048,17 +1117,23 @@ MinstrelHtWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
 
       NS_ASSERT (rateFound);
 
-      return WifiTxVector (rtsRate, GetDefaultTxPowerLevel (), GetPreambleForTransmission (rtsRate.GetModulationClass (), GetShortPreambleEnabled ()),
-                           800, 1, 1, 0, GetChannelWidthForTransmission (rtsRate, GetPhy ()->GetChannelWidth (), GetChannelWidth (station)), GetAggregation (station));
+      return WifiTxVector (
+          rtsRate, GetDefaultTxPowerLevel (),
+          GetPreambleForTransmission (rtsRate.GetModulationClass (), GetShortPreambleEnabled ()),
+          800, 1, 1, 0,
+          GetChannelWidthForTransmission (rtsRate, GetPhy ()->GetChannelWidth (),
+                                          GetChannelWidth (station)),
+          GetAggregation (station));
     }
 }
 
 bool
-MinstrelHtWifiManager::DoNeedRetransmission (WifiRemoteStation *st, Ptr<const Packet> packet, bool normally)
+MinstrelHtWifiManager::DoNeedRetransmission (WifiRemoteStation* st, Ptr<const Packet> packet,
+                                             bool normally)
 {
   NS_LOG_FUNCTION (this << st << packet << normally);
 
-  MinstrelHtWifiRemoteStation *station = static_cast<MinstrelHtWifiRemoteStation*> (st);
+  MinstrelHtWifiRemoteStation* station = static_cast<MinstrelHtWifiRemoteStation*> (st);
 
   CheckInit (station);
   if (!station->m_initialized)
@@ -1079,18 +1154,20 @@ MinstrelHtWifiManager::DoNeedRetransmission (WifiRemoteStation *st, Ptr<const Pa
 
   if (station->m_longRetry >= maxRetries)
     {
-      NS_LOG_DEBUG ("No re-transmission allowed. Retries: " <<  station->m_longRetry << " Max retries: " << maxRetries);
+      NS_LOG_DEBUG ("No re-transmission allowed. Retries: " << station->m_longRetry
+                                                            << " Max retries: " << maxRetries);
       return false;
     }
   else
     {
-      NS_LOG_DEBUG ("Re-transmit. Retries: " <<  station->m_longRetry << " Max retries: " << maxRetries);
+      NS_LOG_DEBUG ("Re-transmit. Retries: " << station->m_longRetry
+                                             << " Max retries: " << maxRetries);
       return true;
     }
 }
 
 uint32_t
-MinstrelHtWifiManager::CountRetries (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::CountRetries (MinstrelHtWifiRemoteStation* station)
 {
   uint8_t maxProbRateId = GetRateId (station->m_maxProbRate);
   uint8_t maxProbGroupId = GetGroupId (station->m_maxProbRate);
@@ -1101,19 +1178,19 @@ MinstrelHtWifiManager::CountRetries (MinstrelHtWifiRemoteStation *station)
 
   if (!station->m_isSampling)
     {
-      return station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTpRateId].retryCount +
-             station->m_groupsTable[maxTp2GroupId].m_ratesTable[maxTp2RateId].retryCount +
-             station->m_groupsTable[maxProbGroupId].m_ratesTable[maxProbRateId].retryCount;
+      return station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTpRateId].retryCount
+             + station->m_groupsTable[maxTp2GroupId].m_ratesTable[maxTp2RateId].retryCount
+             + station->m_groupsTable[maxProbGroupId].m_ratesTable[maxProbRateId].retryCount;
     }
   else
     {
-      return 1 + station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTp2RateId].retryCount +
-             station->m_groupsTable[maxProbGroupId].m_ratesTable[maxProbRateId].retryCount;
+      return 1 + station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTp2RateId].retryCount
+             + station->m_groupsTable[maxProbGroupId].m_ratesTable[maxProbRateId].retryCount;
     }
 }
 
 uint16_t
-MinstrelHtWifiManager::GetNextSample (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::GetNextSample (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   uint8_t sampleGroup = station->m_sampleGroup;
@@ -1122,12 +1199,12 @@ MinstrelHtWifiManager::GetNextSample (MinstrelHtWifiRemoteStation *station)
   uint8_t sampleIndex = station->m_sampleTable[index][col];
   uint16_t rateIndex = GetIndex (sampleGroup, sampleIndex);
   NS_LOG_DEBUG ("Next Sample is " << rateIndex);
-  SetNextSample (station); //Calculate the next sample rate.
+  SetNextSample (station); // Calculate the next sample rate.
   return rateIndex;
 }
 
 void
-MinstrelHtWifiManager::SetNextSample (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::SetNextSample (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   do
@@ -1154,11 +1231,12 @@ MinstrelHtWifiManager::SetNextSample (MinstrelHtWifiRemoteStation *station)
       index = station->m_groupsTable[station->m_sampleGroup].m_index;
       col = station->m_groupsTable[sampleGroup].m_col;
     }
-  NS_LOG_DEBUG ("New sample set: group= " << +sampleGroup << " index= " << +station->m_sampleTable[index][col]);
+  NS_LOG_DEBUG ("New sample set: group= " << +sampleGroup
+                                          << " index= " << +station->m_sampleTable[index][col]);
 }
 
 uint16_t
-MinstrelHtWifiManager::FindRate (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::FindRate (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   NS_LOG_DEBUG ("FindRate packet=" << station->m_totalPacketsCount);
@@ -1171,18 +1249,19 @@ MinstrelHtWifiManager::FindRate (MinstrelHtWifiRemoteStation *station)
   // If we have waited enough, then sample.
   if (station->m_sampleWait == 0 && station->m_sampleTries != 0)
     {
-      //SAMPLING
+      // SAMPLING
       NS_LOG_DEBUG ("Obtaining a sampling rate");
       /// Now go through the table and find an index rate.
       uint16_t sampleIdx = GetNextSample (station);
       NS_LOG_DEBUG ("Sampling rate = " << sampleIdx);
 
-      //Evaluate if the sampling rate selected should be used.
+      // Evaluate if the sampling rate selected should be used.
       uint8_t sampleGroupId = GetGroupId (sampleIdx);
       uint8_t sampleRateId = GetRateId (sampleIdx);
 
       // If the rate selected is not supported, then don't sample.
-      if (station->m_groupsTable[sampleGroupId].m_supported && station->m_groupsTable[sampleGroupId].m_ratesTable[sampleRateId].supported)
+      if (station->m_groupsTable[sampleGroupId].m_supported
+          && station->m_groupsTable[sampleGroupId].m_ratesTable[sampleRateId].supported)
         {
           /**
            * Sampling might add some overhead to the frame.
@@ -1191,15 +1270,17 @@ MinstrelHtWifiManager::FindRate (MinstrelHtWifiRemoteStation *station)
            * Also do not sample if the probability is already higher than 95%
            * to avoid wasting airtime.
            */
-          MinstrelHtRateInfo sampleRateInfo = station->m_groupsTable[sampleGroupId].m_ratesTable[sampleRateId];
+          MinstrelHtRateInfo sampleRateInfo
+              = station->m_groupsTable[sampleGroupId].m_ratesTable[sampleRateId];
 
-          NS_LOG_DEBUG ("Use sample rate? MaxTpRate= " << station->m_maxTpRate << " CurrentRate= " << station->m_txrate <<
-                        " SampleRate= " << sampleIdx << " SampleProb= " << sampleRateInfo.ewmaProb);
+          NS_LOG_DEBUG ("Use sample rate? MaxTpRate= "
+                        << station->m_maxTpRate << " CurrentRate= " << station->m_txrate
+                        << " SampleRate= " << sampleIdx
+                        << " SampleProb= " << sampleRateInfo.ewmaProb);
 
           if (sampleIdx != station->m_maxTpRate && sampleIdx != station->m_maxTpRate2
               && sampleIdx != station->m_maxProbRate && sampleRateInfo.ewmaProb <= 95)
             {
-
               /**
                * Make sure that lower rates get sampled only occasionally,
                * if the link is working perfectly.
@@ -1215,13 +1296,18 @@ MinstrelHtWifiManager::FindRate (MinstrelHtWifiRemoteStation *station)
               uint8_t sampleStreams = m_minstrelGroups[sampleGroupId].streams;
 
               Time sampleDuration = sampleRateInfo.perfectTxTime;
-              Time maxTp2Duration = station->m_groupsTable[maxTp2GroupId].m_ratesTable[maxTp2RateId].perfectTxTime;
-              Time maxProbDuration = station->m_groupsTable[maxProbGroupId].m_ratesTable[maxProbRateId].perfectTxTime;
+              Time maxTp2Duration
+                  = station->m_groupsTable[maxTp2GroupId].m_ratesTable[maxTp2RateId].perfectTxTime;
+              Time maxProbDuration = station->m_groupsTable[maxProbGroupId]
+                                         .m_ratesTable[maxProbRateId]
+                                         .perfectTxTime;
 
-              NS_LOG_DEBUG ("Use sample rate? SampleDuration= " << sampleDuration << " maxTp2Duration= " << maxTp2Duration <<
-                            " maxProbDuration= " << maxProbDuration << " sampleStreams= " << +sampleStreams <<
-                            " maxTpStreams= " << +maxTpStreams);
-              if (sampleDuration < maxTp2Duration || (sampleStreams < maxTpStreams && sampleDuration < maxProbDuration))
+              NS_LOG_DEBUG ("Use sample rate? SampleDuration= "
+                            << sampleDuration << " maxTp2Duration= " << maxTp2Duration
+                            << " maxProbDuration= " << maxProbDuration << " sampleStreams= "
+                            << +sampleStreams << " maxTpStreams= " << +maxTpStreams);
+              if (sampleDuration < maxTp2Duration
+                  || (sampleStreams < maxTpStreams && sampleDuration < maxProbDuration))
                 {
                   /// Set flag that we are currently sampling.
                   station->m_isSampling = true;
@@ -1229,7 +1315,8 @@ MinstrelHtWifiManager::FindRate (MinstrelHtWifiRemoteStation *station)
                   /// set the rate that we're currently sampling
                   station->m_sampleRate = sampleIdx;
 
-                  NS_LOG_DEBUG ("FindRate " << "sampleRate=" << sampleIdx);
+                  NS_LOG_DEBUG ("FindRate "
+                                << "sampleRate=" << sampleIdx);
                   station->m_sampleTries--;
                   return sampleIdx;
                 }
@@ -1244,7 +1331,8 @@ MinstrelHtWifiManager::FindRate (MinstrelHtWifiRemoteStation *station)
                       /// set the rate that we're currently sampling
                       station->m_sampleRate = sampleIdx;
 
-                      NS_LOG_DEBUG ("FindRate " << "sampleRate=" << sampleIdx);
+                      NS_LOG_DEBUG ("FindRate "
+                                    << "sampleRate=" << sampleIdx);
                       station->m_sampleTries--;
                       return sampleIdx;
                     }
@@ -1259,11 +1347,12 @@ MinstrelHtWifiManager::FindRate (MinstrelHtWifiRemoteStation *station)
 
   ///	Continue using the best rate.
 
-  NS_LOG_DEBUG ("FindRate " << "maxTpRrate=" << station->m_maxTpRate);
+  NS_LOG_DEBUG ("FindRate "
+                << "maxTpRrate=" << station->m_maxTpRate);
   return station->m_maxTpRate;
 }
 void
-MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 
@@ -1277,7 +1366,8 @@ MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation *station)
   if (station->m_ampduPacketCount > 0)
     {
       uint32_t newLen = station->m_ampduLen / station->m_ampduPacketCount;
-      station->m_avgAmpduLen = ( newLen * (100 - m_ewmaLevel) + (station->m_avgAmpduLen * m_ewmaLevel) ) / 100;
+      station->m_avgAmpduLen
+          = (newLen * (100 - m_ewmaLevel) + (station->m_avgAmpduLen * m_ewmaLevel)) / 100;
       station->m_ampduLen = 0;
       station->m_ampduPacketCount = 0;
     }
@@ -1305,9 +1395,14 @@ MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation *station)
                 {
                   station->m_groupsTable[j].m_ratesTable[i].retryUpdated = false;
 
-                  NS_LOG_DEBUG (+i << " " << GetMcsSupported (station, station->m_groupsTable[j].m_ratesTable[i].mcsIndex) <<
-                                "\t attempt=" << station->m_groupsTable[j].m_ratesTable[i].numRateAttempt <<
-                                "\t success=" << station->m_groupsTable[j].m_ratesTable[i].numRateSuccess);
+                  NS_LOG_DEBUG (+i
+                                << " "
+                                << GetMcsSupported (
+                                       station, station->m_groupsTable[j].m_ratesTable[i].mcsIndex)
+                                << "\t attempt="
+                                << station->m_groupsTable[j].m_ratesTable[i].numRateAttempt
+                                << "\t success="
+                                << station->m_groupsTable[j].m_ratesTable[i].numRateSuccess);
 
                   /// If we've attempted something.
                   if (station->m_groupsTable[j].m_ratesTable[i].numRateAttempt > 0)
@@ -1317,7 +1412,8 @@ MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation *station)
                        * Calculate the probability of success.
                        * Assume probability scales from 0 to 100.
                        */
-                      tempProb = (100 * station->m_groupsTable[j].m_ratesTable[i].numRateSuccess) / station->m_groupsTable[j].m_ratesTable[i].numRateAttempt;
+                      tempProb = (100 * station->m_groupsTable[j].m_ratesTable[i].numRateSuccess)
+                                 / station->m_groupsTable[j].m_ratesTable[i].numRateAttempt;
 
                       /// Bookkeeping.
                       station->m_groupsTable[j].m_ratesTable[i].prob = tempProb;
@@ -1328,18 +1424,24 @@ MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation *station)
                         }
                       else
                         {
-                          station->m_groupsTable[j].m_ratesTable[i].ewmsdProb = CalculateEwmsd (station->m_groupsTable[j].m_ratesTable[i].ewmsdProb,
-                                                                                                tempProb, station->m_groupsTable[j].m_ratesTable[i].ewmaProb,
-                                                                                                m_ewmaLevel);
+                          station->m_groupsTable[j].m_ratesTable[i].ewmsdProb = CalculateEwmsd (
+                              station->m_groupsTable[j].m_ratesTable[i].ewmsdProb, tempProb,
+                              station->m_groupsTable[j].m_ratesTable[i].ewmaProb, m_ewmaLevel);
                           /// EWMA probability
-                          tempProb = (tempProb * (100 - m_ewmaLevel) + station->m_groupsTable[j].m_ratesTable[i].ewmaProb * m_ewmaLevel)  / 100;
+                          tempProb
+                              = (tempProb * (100 - m_ewmaLevel)
+                                 + station->m_groupsTable[j].m_ratesTable[i].ewmaProb * m_ewmaLevel)
+                                / 100;
                           station->m_groupsTable[j].m_ratesTable[i].ewmaProb = tempProb;
                         }
 
-                      station->m_groupsTable[j].m_ratesTable[i].throughput = CalculateThroughput (station, j, i, tempProb);
+                      station->m_groupsTable[j].m_ratesTable[i].throughput
+                          = CalculateThroughput (station, j, i, tempProb);
 
-                      station->m_groupsTable[j].m_ratesTable[i].successHist += station->m_groupsTable[j].m_ratesTable[i].numRateSuccess;
-                      station->m_groupsTable[j].m_ratesTable[i].attemptHist += station->m_groupsTable[j].m_ratesTable[i].numRateAttempt;
+                      station->m_groupsTable[j].m_ratesTable[i].successHist
+                          += station->m_groupsTable[j].m_ratesTable[i].numRateSuccess;
+                      station->m_groupsTable[j].m_ratesTable[i].attemptHist
+                          += station->m_groupsTable[j].m_ratesTable[i].numRateAttempt;
                     }
                   else
                     {
@@ -1347,8 +1449,10 @@ MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation *station)
                     }
 
                   /// Bookkeeping.
-                  station->m_groupsTable[j].m_ratesTable[i].prevNumRateSuccess = station->m_groupsTable[j].m_ratesTable[i].numRateSuccess;
-                  station->m_groupsTable[j].m_ratesTable[i].prevNumRateAttempt = station->m_groupsTable[j].m_ratesTable[i].numRateAttempt;
+                  station->m_groupsTable[j].m_ratesTable[i].prevNumRateSuccess
+                      = station->m_groupsTable[j].m_ratesTable[i].numRateSuccess;
+                  station->m_groupsTable[j].m_ratesTable[i].prevNumRateAttempt
+                      = station->m_groupsTable[j].m_ratesTable[i].numRateAttempt;
                   station->m_groupsTable[j].m_ratesTable[i].numRateSuccess = 0;
                   station->m_groupsTable[j].m_ratesTable[i].numRateAttempt = 0;
 
@@ -1357,21 +1461,21 @@ MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation *station)
                       SetBestStationThRates (station, GetIndex (j, i));
                       SetBestProbabilityRate (station, GetIndex (j, i));
                     }
-
                 }
             }
         }
     }
 
-  //Try to sample all available rates during each interval.
+  // Try to sample all available rates during each interval.
   station->m_sampleCount *= 8;
 
-  //Recalculate retries for the rates selected.
+  // Recalculate retries for the rates selected.
   CalculateRetransmits (station, station->m_maxTpRate);
   CalculateRetransmits (station, station->m_maxTpRate2);
   CalculateRetransmits (station, station->m_maxProbRate);
 
-  NS_LOG_DEBUG ("max tp=" << station->m_maxTpRate << "\nmax tp2=" <<  station->m_maxTpRate2 << "\nmax prob=" << station->m_maxProbRate);
+  NS_LOG_DEBUG ("max tp=" << station->m_maxTpRate << "\nmax tp2=" << station->m_maxTpRate2
+                          << "\nmax prob=" << station->m_maxProbRate);
   if (m_printStats)
     {
       PrintTable (station);
@@ -1379,13 +1483,14 @@ MinstrelHtWifiManager::UpdateStats (MinstrelHtWifiRemoteStation *station)
 }
 
 double
-MinstrelHtWifiManager::CalculateThroughput (MinstrelHtWifiRemoteStation *station, uint8_t groupId, uint8_t rateId, double ewmaProb)
+MinstrelHtWifiManager::CalculateThroughput (MinstrelHtWifiRemoteStation* station, uint8_t groupId,
+                                            uint8_t rateId, double ewmaProb)
 {
   /**
-  * Calculating throughput.
-  * Do not account throughput if probability of success is below 10%
-  * (as done in minstrel_ht linux implementation).
-  */
+   * Calculating throughput.
+   * Do not account throughput if probability of success is below 10%
+   * (as done in minstrel_ht linux implementation).
+   */
   if (ewmaProb < 10)
     {
       return 0;
@@ -1396,7 +1501,7 @@ MinstrelHtWifiManager::CalculateThroughput (MinstrelHtWifiRemoteStation *station
        * For the throughput calculation, limit the probability value to 90% to
        * account for collision related packet error rate fluctuation.
        */
-      Time txTime =  station->m_groupsTable[groupId].m_ratesTable[rateId].perfectTxTime;
+      Time txTime = station->m_groupsTable[groupId].m_ratesTable[rateId].perfectTxTime;
       if (ewmaProb > 90)
         {
           return 90 / txTime.GetSeconds ();
@@ -1409,9 +1514,9 @@ MinstrelHtWifiManager::CalculateThroughput (MinstrelHtWifiRemoteStation *station
 }
 
 void
-MinstrelHtWifiManager::SetBestProbabilityRate (MinstrelHtWifiRemoteStation *station, uint16_t index)
+MinstrelHtWifiManager::SetBestProbabilityRate (MinstrelHtWifiRemoteStation* station, uint16_t index)
 {
-  GroupInfo *group;
+  GroupInfo* group;
   MinstrelHtRateInfo rate;
   uint8_t tmpGroupId, tmpRateId;
   double tmpTh, tmpProb;
@@ -1429,7 +1534,7 @@ MinstrelHtWifiManager::SetBestProbabilityRate (MinstrelHtWifiRemoteStation *stat
   tmpGroupId = GetGroupId (station->m_maxProbRate);
   tmpRateId = GetRateId (station->m_maxProbRate);
   tmpProb = station->m_groupsTable[tmpGroupId].m_ratesTable[tmpRateId].ewmaProb;
-  tmpTh =  station->m_groupsTable[tmpGroupId].m_ratesTable[tmpRateId].throughput;
+  tmpTh = station->m_groupsTable[tmpGroupId].m_ratesTable[tmpRateId].throughput;
 
   if (rate.ewmaProb > 75)
     {
@@ -1470,7 +1575,7 @@ MinstrelHtWifiManager::SetBestProbabilityRate (MinstrelHtWifiRemoteStation *stat
  * MCS groups.
  */
 void
-MinstrelHtWifiManager::SetBestStationThRates (MinstrelHtWifiRemoteStation *station, uint16_t index)
+MinstrelHtWifiManager::SetBestStationThRates (MinstrelHtWifiRemoteStation* station, uint16_t index)
 {
   uint8_t groupId, rateId;
   double th, prob;
@@ -1504,9 +1609,9 @@ MinstrelHtWifiManager::SetBestStationThRates (MinstrelHtWifiRemoteStation *stati
       station->m_maxTpRate2 = index;
     }
 
-  //Find best rates per group
+  // Find best rates per group
 
-  GroupInfo *group = &station->m_groupsTable[groupId];
+  GroupInfo* group = &station->m_groupsTable[groupId];
   maxTpGroupId = GetGroupId (group->m_maxTpRate);
   maxTpRateId = GetRateId (group->m_maxTpRate);
   maxTpProb = group->m_ratesTable[maxTpRateId].ewmaProb;
@@ -1529,15 +1634,15 @@ MinstrelHtWifiManager::SetBestStationThRates (MinstrelHtWifiRemoteStation *stati
 }
 
 void
-MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 
   station->m_groupsTable = McsGroupData (m_numGroups);
 
   /**
-  * Initialize groups supported by the receiver.
-  */
+   * Initialize groups supported by the receiver.
+   */
   NS_LOG_DEBUG ("Supported groups by station:");
   bool noSupportedGroupFound = true;
   for (uint8_t groupId = 0; groupId < m_numGroups; groupId++)
@@ -1546,60 +1651,69 @@ MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation *station)
         {
           station->m_groupsTable[groupId].m_supported = false;
 
-          if ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HE) && !GetHeSupported (station))
+          if ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HE)
+              && !GetHeSupported (station))
             {
-              //It is a HE group but the receiver does not support HE: skip
+              // It is a HE group but the receiver does not support HE: skip
               continue;
             }
-          if ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_VHT) && !GetVhtSupported (station))
+          if ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_VHT)
+              && !GetVhtSupported (station))
             {
-              //It is a VHT group but the receiver does not support VHT: skip
+              // It is a VHT group but the receiver does not support VHT: skip
               continue;
             }
-          if ((m_minstrelGroups[groupId].type != WIFI_MINSTREL_GROUP_HE) && GetHeSupported (station) && m_useLatestAmendmentOnly)
+          if ((m_minstrelGroups[groupId].type != WIFI_MINSTREL_GROUP_HE) && GetHeSupported (station)
+              && m_useLatestAmendmentOnly)
             {
-              //It is not a HE group and the receiver supports HE: skip since UseLatestAmendmentOnly attribute is enabled
+              // It is not a HE group and the receiver supports HE: skip since
+              // UseLatestAmendmentOnly attribute is enabled
               continue;
             }
-          if (!GetHeSupported (station) && (m_minstrelGroups[groupId].type != WIFI_MINSTREL_GROUP_VHT) && GetVhtSupported (station) && m_useLatestAmendmentOnly)
+          if (!GetHeSupported (station)
+              && (m_minstrelGroups[groupId].type != WIFI_MINSTREL_GROUP_VHT)
+              && GetVhtSupported (station) && m_useLatestAmendmentOnly)
             {
-              //It is not a VHT group and the receiver supports VHT (but not HE): skip since UseLatestAmendmentOnly attribute is enabled
+              // It is not a VHT group and the receiver supports VHT (but not HE): skip since
+              // UseLatestAmendmentOnly attribute is enabled
               continue;
             }
-          if (((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HT) || (m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_VHT))
+          if (((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HT)
+               || (m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_VHT))
               && (m_minstrelGroups[groupId].gi == 400) && !GetShortGuardIntervalSupported (station))
             {
-              //It is a SGI group but the receiver does not support SGI: skip
+              // It is a SGI group but the receiver does not support SGI: skip
               continue;
             }
-          if ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HE) && (m_minstrelGroups[groupId].gi < GetGuardInterval (station)))
+          if ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HE)
+              && (m_minstrelGroups[groupId].gi < GetGuardInterval (station)))
             {
-              //The receiver does not support the GI: skip
+              // The receiver does not support the GI: skip
               continue;
             }
           if (GetChannelWidth (station) < m_minstrelGroups[groupId].chWidth)
             {
-              //The receiver does not support the channel width: skip
+              // The receiver does not support the channel width: skip
               continue;
             }
           if (GetNumberOfSupportedStreams (station) < m_minstrelGroups[groupId].streams)
             {
-              //The receiver does not support the number of spatial streams: skip
+              // The receiver does not support the number of spatial streams: skip
               continue;
             }
 
-          NS_LOG_DEBUG ("Group: " << +groupId
-                                 << " type: " << m_minstrelGroups[groupId].type
-                                 << " streams: " << +m_minstrelGroups[groupId].streams
-                                 << " GI: " << m_minstrelGroups[groupId].gi
-                                 << " width: " << m_minstrelGroups[groupId].chWidth);
+          NS_LOG_DEBUG ("Group: " << +groupId << " type: " << m_minstrelGroups[groupId].type
+                                  << " streams: " << +m_minstrelGroups[groupId].streams
+                                  << " GI: " << m_minstrelGroups[groupId].gi
+                                  << " width: " << m_minstrelGroups[groupId].chWidth);
 
           noSupportedGroupFound = false;
           station->m_groupsTable[groupId].m_supported = true;
           station->m_groupsTable[groupId].m_col = 0;
           station->m_groupsTable[groupId].m_index = 0;
 
-          station->m_groupsTable[groupId].m_ratesTable = MinstrelHtRate (m_numRates); ///Create the rate list for the group.
+          station->m_groupsTable[groupId].m_ratesTable
+              = MinstrelHtRate (m_numRates); /// Create the rate list for the group.
           for (uint8_t i = 0; i < m_numRates; i++)
             {
               station->m_groupsTable[groupId].m_ratesTable[i].supported = false;
@@ -1610,8 +1724,8 @@ MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation *station)
             {
               WifiMode mode = GetMcsSupported (station, i);
 
-              ///Use the McsValue as the index in the rate table.
-              ///This way, MCSs not supported are not initialized.
+              /// Use the McsValue as the index in the rate table.
+              /// This way, MCSs not supported are not initialized.
               uint8_t rateId = mode.GetMcsValue ();
               if (mode.GetModulationClass () == WIFI_MOD_CLASS_HT)
                 {
@@ -1619,20 +1733,30 @@ MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation *station)
                 }
 
               if (((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HE)
-                    && (mode.GetModulationClass () == WIFI_MOD_CLASS_HE)                                                   ///If it is a HE MCS only add to a HE group.
-                    && IsValidMcs (GetPhy (), m_minstrelGroups[groupId].streams, m_minstrelGroups[groupId].chWidth, mode)) ///Check validity of the HE MCS
+                   && (mode.GetModulationClass ()
+                       == WIFI_MOD_CLASS_HE) /// If it is a HE MCS only add to a HE group.
+                   && IsValidMcs (GetPhy (), m_minstrelGroups[groupId].streams,
+                                  m_minstrelGroups[groupId].chWidth,
+                                  mode)) /// Check validity of the HE MCS
                   || ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_VHT)
-                    && (mode.GetModulationClass () == WIFI_MOD_CLASS_VHT)                                                  ///If it is a VHT MCS only add to a VHT group.
-                    && IsValidMcs (GetPhy (), m_minstrelGroups[groupId].streams, m_minstrelGroups[groupId].chWidth, mode)) ///Check validity of the VHT MCS
+                      && (mode.GetModulationClass ()
+                          == WIFI_MOD_CLASS_VHT) /// If it is a VHT MCS only add to a VHT group.
+                      && IsValidMcs (GetPhy (), m_minstrelGroups[groupId].streams,
+                                     m_minstrelGroups[groupId].chWidth,
+                                     mode)) /// Check validity of the VHT MCS
                   || ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HT)
-                      && (mode.GetModulationClass () == WIFI_MOD_CLASS_HT)                                                 ///If it is a HT MCS only add to a HT group.
-                      && (mode.GetMcsValue () < (m_minstrelGroups[groupId].streams * 8))                                     ///Check if the HT MCS corresponds to groups number of streams.
+                      && (mode.GetModulationClass ()
+                          == WIFI_MOD_CLASS_HT) /// If it is a HT MCS only add to a HT group.
+                      && (mode.GetMcsValue ()
+                          < (m_minstrelGroups[groupId].streams
+                             * 8)) /// Check if the HT MCS corresponds to groups number of streams.
                       && (mode.GetMcsValue () >= ((m_minstrelGroups[groupId].streams - 1) * 8))))
                 {
                   NS_LOG_DEBUG ("Mode " << +i << ": " << mode);
 
                   station->m_groupsTable[groupId].m_ratesTable[rateId].supported = true;
-                  station->m_groupsTable[groupId].m_ratesTable[rateId].mcsIndex = i; ///Mapping between rateId and operationalMcsSet
+                  station->m_groupsTable[groupId].m_ratesTable[rateId].mcsIndex
+                      = i; /// Mapping between rateId and operationalMcsSet
                   station->m_groupsTable[groupId].m_ratesTable[rateId].numRateAttempt = 0;
                   station->m_groupsTable[groupId].m_ratesTable[rateId].numRateSuccess = 0;
                   station->m_groupsTable[groupId].m_ratesTable[rateId].prob = 0;
@@ -1643,7 +1767,8 @@ MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation *station)
                   station->m_groupsTable[groupId].m_ratesTable[rateId].successHist = 0;
                   station->m_groupsTable[groupId].m_ratesTable[rateId].attemptHist = 0;
                   station->m_groupsTable[groupId].m_ratesTable[rateId].throughput = 0;
-                  station->m_groupsTable[groupId].m_ratesTable[rateId].perfectTxTime = GetFirstMpduTxTime (groupId, GetMcsSupported (station, i));
+                  station->m_groupsTable[groupId].m_ratesTable[rateId].perfectTxTime
+                      = GetFirstMpduTxTime (groupId, GetMcsSupported (station, i));
                   station->m_groupsTable[groupId].m_ratesTable[rateId].retryCount = 0;
                   station->m_groupsTable[groupId].m_ratesTable[rateId].adjustedRetryCount = 0;
                   CalculateRetransmits (station, groupId, rateId);
@@ -1651,18 +1776,19 @@ MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation *station)
             }
         }
     }
-  ///make sure at least one group is supported, otherwise we end up with an infinite loop in SetNextSample
+  /// make sure at least one group is supported, otherwise we end up with an infinite loop in
+  /// SetNextSample
   if (noSupportedGroupFound)
     {
       NS_FATAL_ERROR ("No supported group has been found");
     }
-  SetNextSample (station);                  /// Select the initial sample index.
-  UpdateStats (station);                    /// Calculate the initial high throughput rates.
-  station->m_txrate = FindRate (station);   /// Select the rate to use.
+  SetNextSample (station); /// Select the initial sample index.
+  UpdateStats (station); /// Calculate the initial high throughput rates.
+  station->m_txrate = FindRate (station); /// Select the rate to use.
 }
 
 void
-MinstrelHtWifiManager::CalculateRetransmits (MinstrelHtWifiRemoteStation *station, uint16_t index)
+MinstrelHtWifiManager::CalculateRetransmits (MinstrelHtWifiRemoteStation* station, uint16_t index)
 {
   NS_LOG_FUNCTION (this << station << index);
   uint8_t groupId = GetGroupId (index);
@@ -1674,11 +1800,12 @@ MinstrelHtWifiManager::CalculateRetransmits (MinstrelHtWifiRemoteStation *statio
 }
 
 void
-MinstrelHtWifiManager::CalculateRetransmits (MinstrelHtWifiRemoteStation *station, uint8_t groupId, uint8_t rateId)
+MinstrelHtWifiManager::CalculateRetransmits (MinstrelHtWifiRemoteStation* station, uint8_t groupId,
+                                             uint8_t rateId)
 {
   NS_LOG_FUNCTION (this << station << +groupId << +rateId);
 
-  uint32_t cw = 15;                     // Is an approximation.
+  uint32_t cw = 15; // Is an approximation.
   uint32_t cwMax = 1023;
   Time cwTime, txTime, dataTxTime;
   Time slotTime = GetPhy ()->GetSlot ();
@@ -1693,8 +1820,16 @@ MinstrelHtWifiManager::CalculateRetransmits (MinstrelHtWifiRemoteStation *statio
       station->m_groupsTable[groupId].m_ratesTable[rateId].retryCount = 2;
       station->m_groupsTable[groupId].m_ratesTable[rateId].retryUpdated = true;
 
-      dataTxTime = GetFirstMpduTxTime (groupId, GetMcsSupported (station, station->m_groupsTable[groupId].m_ratesTable[rateId].mcsIndex)) +
-        GetMpduTxTime (groupId, GetMcsSupported (station, station->m_groupsTable[groupId].m_ratesTable[rateId].mcsIndex)) * (station->m_avgAmpduLen - 1);
+      dataTxTime
+          = GetFirstMpduTxTime (
+                groupId,
+                GetMcsSupported (station,
+                                 station->m_groupsTable[groupId].m_ratesTable[rateId].mcsIndex))
+            + GetMpduTxTime (
+                  groupId,
+                  GetMcsSupported (station,
+                                   station->m_groupsTable[groupId].m_ratesTable[rateId].mcsIndex))
+                  * (station->m_avgAmpduLen - 1);
 
       /* Contention time for first 2 tries */
       cwTime = (cw / 2) * slotTime;
@@ -1721,7 +1856,8 @@ MinstrelHtWifiManager::CalculateRetransmits (MinstrelHtWifiRemoteStation *statio
 }
 
 double
-MinstrelHtWifiManager::CalculateEwmsd (double oldEwmsd, double currentProb, double ewmaProb, double weight)
+MinstrelHtWifiManager::CalculateEwmsd (double oldEwmsd, double currentProb, double ewmaProb,
+                                       double weight)
 {
   double diff, incr, tmp;
 
@@ -1736,18 +1872,18 @@ MinstrelHtWifiManager::CalculateEwmsd (double oldEwmsd, double currentProb, doub
 }
 
 void
-MinstrelHtWifiManager::InitSampleTable (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::InitSampleTable (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   station->m_col = station->m_index = 0;
 
-  //for off-setting to make rates fall between 0 and nModes
+  // for off-setting to make rates fall between 0 and nModes
   uint8_t numSampleRates = m_numRates;
 
   uint16_t newIndex;
   for (uint8_t col = 0; col < m_nSampleCol; col++)
     {
-      for (uint8_t i = 0; i < numSampleRates; i++ )
+      for (uint8_t i = 0; i < numSampleRates; i++)
         {
           /**
            * The next two lines basically tries to generate a random number
@@ -1756,7 +1892,7 @@ MinstrelHtWifiManager::InitSampleTable (MinstrelHtWifiRemoteStation *station)
           int uv = m_uniformRandomVariable->GetInteger (0, numSampleRates);
           newIndex = (i + uv) % numSampleRates;
 
-          //this loop is used for filling in other uninitialized places
+          // this loop is used for filling in other uninitialized places
           while (station->m_sampleTable[newIndex][col] != 0)
             {
               newIndex = (newIndex + 1) % m_numRates;
@@ -1767,7 +1903,7 @@ MinstrelHtWifiManager::InitSampleTable (MinstrelHtWifiRemoteStation *station)
 }
 
 void
-MinstrelHtWifiManager::PrintTable (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::PrintTable (MinstrelHtWifiRemoteStation* station)
 {
   if (!station->m_statsFile.is_open ())
     {
@@ -1776,31 +1912,39 @@ MinstrelHtWifiManager::PrintTable (MinstrelHtWifiRemoteStation *station)
       station->m_statsFile.open (tmp.str ().c_str (), std::ios::out);
     }
 
-  station->m_statsFile << "               best   ____________rate__________    ________statistics________    ________last_______    ______sum-of________\n" <<
-    " mode guard #  rate  [name   idx airtime  max_tp]  [avg(tp) avg(prob) sd(prob)]  [prob.|retry|suc|att]  [#success | #attempts]\n";
+  station->m_statsFile
+      << "               best   ____________rate__________    ________statistics________    "
+         "________last_______    ______sum-of________\n"
+      << " mode guard #  rate  [name   idx airtime  max_tp]  [avg(tp) avg(prob) sd(prob)]  "
+         "[prob.|retry|suc|att]  [#success | #attempts]\n";
   for (uint8_t i = 0; i < m_numGroups; i++)
     {
       StatsDump (station, i, station->m_statsFile);
     }
 
-  station->m_statsFile << "\nTotal packet count::    ideal " << Max (0, station->m_totalPacketsCount - station->m_samplePacketsCount) <<
-    "              lookaround " << station->m_samplePacketsCount << "\n";
-  station->m_statsFile << "Average # of aggregated frames per A-MPDU: " << station->m_avgAmpduLen << "\n\n";
+  station->m_statsFile << "\nTotal packet count::    ideal "
+                       << Max (0, station->m_totalPacketsCount - station->m_samplePacketsCount)
+                       << "              lookaround " << station->m_samplePacketsCount << "\n";
+  station->m_statsFile << "Average # of aggregated frames per A-MPDU: " << station->m_avgAmpduLen
+                       << "\n\n";
 
   station->m_statsFile.flush ();
 }
 
 void
-MinstrelHtWifiManager::StatsDump (MinstrelHtWifiRemoteStation *station, uint8_t groupId, std::ofstream &of)
+MinstrelHtWifiManager::StatsDump (MinstrelHtWifiRemoteStation* station, uint8_t groupId,
+                                  std::ofstream& of)
 {
   uint8_t numRates = m_numRates;
   McsGroup group = m_minstrelGroups[groupId];
   Time txTime;
   for (uint8_t i = 0; i < numRates; i++)
     {
-      if (station->m_groupsTable[groupId].m_supported && station->m_groupsTable[groupId].m_ratesTable[i].supported)
+      if (station->m_groupsTable[groupId].m_supported
+          && station->m_groupsTable[groupId].m_ratesTable[i].supported)
         {
-          of << group.type << " " << group.chWidth << "   " << group.gi << "  " << +group.streams << "   ";
+          of << group.type << " " << group.chWidth << "   " << group.gi << "  " << +group.streams
+             << "   ";
 
           uint16_t maxTpRate = station->m_maxTpRate;
           uint16_t maxTpRate2 = station->m_maxTpRate2;
@@ -1838,25 +1982,30 @@ MinstrelHtWifiManager::StatsDump (MinstrelHtWifiRemoteStation *station, uint8_t 
             }
           else
             {
-              of << std::setw (7) << "   MCS" << +i << "/" << static_cast<int>(group.streams);
+              of << std::setw (7) << "   MCS" << +i << "/" << static_cast<int> (group.streams);
             }
 
           of << "  " << std::setw (3) << +idx << "  ";
 
           /* tx_time[rate(i)] in usec */
-          txTime = GetFirstMpduTxTime (groupId, GetMcsSupported (station, station->m_groupsTable[groupId].m_ratesTable[i].mcsIndex));
+          txTime = GetFirstMpduTxTime (
+              groupId,
+              GetMcsSupported (station, station->m_groupsTable[groupId].m_ratesTable[i].mcsIndex));
           of << std::setw (6) << txTime.GetMicroSeconds () << "  ";
 
-          of << std::setw (7) << CalculateThroughput (station, groupId, i, 100) / 100 << "   " <<
-            std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].throughput / 100 << "   " <<
-            std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].ewmaProb << "  " <<
-            std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].ewmsdProb << "  " <<
-            std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].prob << "  " <<
-            std::setw (2) << station->m_groupsTable[groupId].m_ratesTable[i].retryCount << "   " <<
-            std::setw (3) << station->m_groupsTable[groupId].m_ratesTable[i].prevNumRateSuccess << "  " <<
-            std::setw (3) << station->m_groupsTable[groupId].m_ratesTable[i].prevNumRateAttempt << "   " <<
-            std::setw (9) << station->m_groupsTable[groupId].m_ratesTable[i].successHist << "   " <<
-            std::setw (9) << station->m_groupsTable[groupId].m_ratesTable[i].attemptHist << "\n";
+          of << std::setw (7) << CalculateThroughput (station, groupId, i, 100) / 100 << "   "
+             << std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].throughput / 100
+             << "   " << std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].ewmaProb
+             << "  " << std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].ewmsdProb
+             << "  " << std::setw (7) << station->m_groupsTable[groupId].m_ratesTable[i].prob
+             << "  " << std::setw (2) << station->m_groupsTable[groupId].m_ratesTable[i].retryCount
+             << "   " << std::setw (3)
+             << station->m_groupsTable[groupId].m_ratesTable[i].prevNumRateSuccess << "  "
+             << std::setw (3) << station->m_groupsTable[groupId].m_ratesTable[i].prevNumRateAttempt
+             << "   " << std::setw (9)
+             << station->m_groupsTable[groupId].m_ratesTable[i].successHist << "   "
+             << std::setw (9) << station->m_groupsTable[groupId].m_ratesTable[i].attemptHist
+             << "\n";
         }
     }
 }
@@ -1891,7 +2040,8 @@ MinstrelHtWifiManager::GetHtGroupId (uint8_t txstreams, uint16_t gi, uint16_t ch
   NS_LOG_FUNCTION (this << +txstreams << gi << chWidth);
   uint8_t giIndex = (gi == 400) ? 1 : 0;
   uint8_t widthIndex = (chWidth == 40) ? 1 : 0;
-  return (MAX_HT_SUPPORTED_STREAMS * 2 * widthIndex) + (MAX_HT_SUPPORTED_STREAMS * giIndex) + txstreams - 1;
+  return (MAX_HT_SUPPORTED_STREAMS * 2 * widthIndex) + (MAX_HT_SUPPORTED_STREAMS * giIndex)
+         + txstreams - 1;
 }
 
 uint8_t
@@ -1912,12 +2062,13 @@ MinstrelHtWifiManager::GetVhtGroupId (uint8_t txstreams, uint16_t gi, uint16_t c
     {
       widthIndex = 1;
     }
-  else //20 MHz
+  else // 20 MHz
     {
       widthIndex = 0;
     }
-  uint8_t groupId = (MAX_HT_STREAM_GROUPS * MAX_HT_SUPPORTED_STREAMS); ///add all HT groups
-  groupId += (MAX_VHT_SUPPORTED_STREAMS * 2 * widthIndex) + (MAX_VHT_SUPPORTED_STREAMS * giIndex) + txstreams - 1;
+  uint8_t groupId = (MAX_HT_STREAM_GROUPS * MAX_HT_SUPPORTED_STREAMS); /// add all HT groups
+  groupId += (MAX_VHT_SUPPORTED_STREAMS * 2 * widthIndex) + (MAX_VHT_SUPPORTED_STREAMS * giIndex)
+             + txstreams - 1;
   return groupId;
 }
 
@@ -1934,7 +2085,7 @@ MinstrelHtWifiManager::GetHeGroupId (uint8_t txstreams, uint16_t gi, uint16_t ch
     {
       giIndex = 1;
     }
-  else //3200 ns
+  else // 3200 ns
     {
       giIndex = 0;
     }
@@ -1951,21 +2102,22 @@ MinstrelHtWifiManager::GetHeGroupId (uint8_t txstreams, uint16_t gi, uint16_t ch
     {
       widthIndex = 1;
     }
-  else //20 MHz
+  else // 20 MHz
     {
       widthIndex = 0;
     }
-  uint8_t groupId = (MAX_HT_STREAM_GROUPS * MAX_HT_SUPPORTED_STREAMS); ///add all HT groups
-  if (GetVhtSupported ()) ///This check is needed since we do not support VHT in 2.4 GHz band
+  uint8_t groupId = (MAX_HT_STREAM_GROUPS * MAX_HT_SUPPORTED_STREAMS); /// add all HT groups
+  if (GetVhtSupported ()) /// This check is needed since we do not support VHT in 2.4 GHz band
     {
-      groupId += MAX_VHT_STREAM_GROUPS * MAX_VHT_SUPPORTED_STREAMS; ///add all VHT groups
+      groupId += MAX_VHT_STREAM_GROUPS * MAX_VHT_SUPPORTED_STREAMS; /// add all VHT groups
     }
-  groupId += (MAX_HE_SUPPORTED_STREAMS * 3 * widthIndex) + (MAX_HE_SUPPORTED_STREAMS * giIndex) + txstreams - 1;
+  groupId += (MAX_HE_SUPPORTED_STREAMS * 3 * widthIndex) + (MAX_HE_SUPPORTED_STREAMS * giIndex)
+             + txstreams - 1;
   return groupId;
 }
 
 uint16_t
-MinstrelHtWifiManager::GetLowestIndex (MinstrelHtWifiRemoteStation *station)
+MinstrelHtWifiManager::GetLowestIndex (MinstrelHtWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 
@@ -1979,12 +2131,13 @@ MinstrelHtWifiManager::GetLowestIndex (MinstrelHtWifiRemoteStation *station)
     {
       rateId++;
     }
-  NS_ASSERT (station->m_groupsTable[groupId].m_supported && station->m_groupsTable[groupId].m_ratesTable[rateId].supported);
+  NS_ASSERT (station->m_groupsTable[groupId].m_supported
+             && station->m_groupsTable[groupId].m_ratesTable[rateId].supported);
   return GetIndex (groupId, rateId);
 }
 
 uint16_t
-MinstrelHtWifiManager::GetLowestIndex (MinstrelHtWifiRemoteStation *station, uint8_t groupId)
+MinstrelHtWifiManager::GetLowestIndex (MinstrelHtWifiRemoteStation* station, uint8_t groupId)
 {
   NS_LOG_FUNCTION (this << station << +groupId);
 
@@ -1993,7 +2146,8 @@ MinstrelHtWifiManager::GetLowestIndex (MinstrelHtWifiRemoteStation *station, uin
     {
       rateId++;
     }
-  NS_ASSERT (station->m_groupsTable[groupId].m_supported && station->m_groupsTable[groupId].m_ratesTable[rateId].supported);
+  NS_ASSERT (station->m_groupsTable[groupId].m_supported
+             && station->m_groupsTable[groupId].m_ratesTable[rateId].supported);
   return GetIndex (groupId, rateId);
 }
 
@@ -2001,7 +2155,7 @@ WifiModeList
 MinstrelHtWifiManager::GetHeDeviceMcsList () const
 {
   WifiModeList heMcsList;
-  for (const auto & mode : GetPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
+  for (const auto& mode : GetPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
     {
       heMcsList.push_back (mode);
     }
@@ -2012,7 +2166,7 @@ WifiModeList
 MinstrelHtWifiManager::GetVhtDeviceMcsList (void) const
 {
   WifiModeList vhtMcsList;
-  for (const auto & mode : GetPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
+  for (const auto& mode : GetPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
     {
       vhtMcsList.push_back (mode);
     }
@@ -2023,7 +2177,7 @@ WifiModeList
 MinstrelHtWifiManager::GetHtDeviceMcsList (void) const
 {
   WifiModeList htMcsList;
-  for (const auto & mode : GetPhy ()->GetMcsList (WIFI_MOD_CLASS_HT))
+  for (const auto& mode : GetPhy ()->GetMcsList (WIFI_MOD_CLASS_HT))
     {
       htMcsList.push_back (mode);
     }

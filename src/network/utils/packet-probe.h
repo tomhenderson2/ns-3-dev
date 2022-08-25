@@ -24,17 +24,17 @@
 #ifndef PACKET_PROBE_H
 #define PACKET_PROBE_H
 
-#include "ns3/object.h"
-#include "ns3/callback.h"
 #include "ns3/boolean.h"
+#include "ns3/callback.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
 #include "ns3/packet.h"
-#include "ns3/traced-value.h"
-#include "ns3/simulator.h"
 #include "ns3/probe.h"
+#include "ns3/simulator.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * This class is designed to probe an underlying ns3 TraceSource
  * exporting a packet.  This probe exports a trace source "Output"
@@ -99,7 +99,7 @@ private:
   void TraceSink (Ptr<const Packet> packet);
 
   /// Traced callback: packet received
-  TracedCallback<Ptr<const Packet> > m_output;
+  TracedCallback<Ptr<const Packet>> m_output;
   /// Traced callback: size of previous packet receive, size of actual packet received
   TracedCallback<uint32_t, uint32_t> m_outputBytes;
 
@@ -109,7 +109,6 @@ private:
   /// The size of the traced packet.
   uint32_t m_packetSizeOld;
 };
-
 
 } // namespace ns3
 

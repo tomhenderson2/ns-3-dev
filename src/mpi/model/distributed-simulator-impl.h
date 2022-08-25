@@ -26,15 +26,15 @@
 #ifndef NS3_DISTRIBUTED_SIMULATOR_IMPL_H
 #define NS3_DISTRIBUTED_SIMULATOR_IMPL_H
 
-#include "ns3/simulator-impl.h"
-#include "ns3/scheduler.h"
 #include "ns3/event-impl.h"
 #include "ns3/ptr.h"
+#include "ns3/scheduler.h"
+#include "ns3/simulator-impl.h"
 
 #include <list>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup mpi
  *
@@ -44,10 +44,10 @@ class LbtsMessage
 {
 public:
   LbtsMessage ()
-    : m_txCount (0),
-      m_rxCount (0),
-      m_myId (0),
-      m_isFinished (false)
+      : m_txCount (0)
+      , m_rxCount (0)
+      , m_myId (0)
+      , m_isFinished (false)
   {
   }
 
@@ -59,11 +59,11 @@ public:
    * \param t smallest time
    */
   LbtsMessage (uint32_t rxc, uint32_t txc, uint32_t id, bool isFinished, const Time& t)
-    : m_txCount (txc),
-      m_rxCount (rxc),
-      m_myId (id),
-      m_smallestTime (t),
-      m_isFinished (isFinished)
+      : m_txCount (txc)
+      , m_rxCount (rxc)
+      , m_myId (id)
+      , m_smallestTime (t)
+      , m_isFinished (isFinished)
   {
   }
 
@@ -91,11 +91,11 @@ public:
   bool IsFinished ();
 
 private:
-  uint32_t m_txCount;         /**< Count of transmitted messages. */
-  uint32_t m_rxCount;         /**< Count of received messages. */
-  uint32_t m_myId;            /**< System Id of the rank sending this LBTS. */
-  Time     m_smallestTime;    /**< Earliest next event timestamp. */
-  bool     m_isFinished;      /**< \c true when this rank has no more events. */
+  uint32_t m_txCount; /**< Count of transmitted messages. */
+  uint32_t m_rxCount; /**< Count of received messages. */
+  uint32_t m_myId; /**< System Id of the rank sending this LBTS. */
+  Time m_smallestTime; /**< Earliest next event timestamp. */
+  bool m_isFinished; /**< \c true when this rank has no more events. */
 };
 
 /**
@@ -122,17 +122,17 @@ public:
   virtual void Destroy ();
   virtual bool IsFinished (void) const;
   virtual void Stop (void);
-  virtual void Stop (Time const &delay);
-  virtual EventId Schedule (Time const &delay, EventImpl *event);
-  virtual void ScheduleWithContext (uint32_t context, Time const &delay, EventImpl *event);
-  virtual EventId ScheduleNow (EventImpl *event);
-  virtual EventId ScheduleDestroy (EventImpl *event);
-  virtual void Remove (const EventId &id);
-  virtual void Cancel (const EventId &id);
-  virtual bool IsExpired (const EventId &id) const;
+  virtual void Stop (Time const& delay);
+  virtual EventId Schedule (Time const& delay, EventImpl* event);
+  virtual void ScheduleWithContext (uint32_t context, Time const& delay, EventImpl* event);
+  virtual EventId ScheduleNow (EventImpl* event);
+  virtual EventId ScheduleDestroy (EventImpl* event);
+  virtual void Remove (const EventId& id);
+  virtual void Cancel (const EventId& id);
+  virtual bool IsExpired (const EventId& id) const;
   virtual void Run (void);
   virtual Time Now (void) const;
-  virtual Time GetDelayLeft (const EventId &id) const;
+  virtual Time GetDelayLeft (const EventId& id) const;
   virtual Time GetMaximumSimulationTime (void) const;
   virtual void SetScheduler (ObjectFactory schedulerFactory);
   virtual uint32_t GetSystemId (void) const;
@@ -225,11 +225,10 @@ private:
    * Allocated once we know how many systems there are.
    */
   LbtsMessage* m_pLBTS;
-  uint32_t     m_myId;        /**< MPI rank. */
-  uint32_t     m_systemCount; /**< MPI communicator size. */
-  Time         m_grantedTime; /**< End of current window. */
-  static Time  m_lookAhead;   /**< Current window size. */
-
+  uint32_t m_myId; /**< MPI rank. */
+  uint32_t m_systemCount; /**< MPI communicator size. */
+  Time m_grantedTime; /**< End of current window. */
+  static Time m_lookAhead; /**< Current window size. */
 };
 
 } // namespace ns3

@@ -1,8 +1,9 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
-#include "ns3/ptr.h"
-#include "ns3/packet.h"
 #include "ns3/header.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
 #include "ns3/simulator.h"
+
 #include <iostream>
 
 using namespace ns3;
@@ -14,7 +15,6 @@ using namespace ns3;
 class MyHeader : public Header
 {
 public:
-
   MyHeader ();
   virtual ~MyHeader ();
 
@@ -35,12 +35,13 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
   virtual uint32_t GetSerializedSize (void) const;
+
 private:
-  uint16_t m_data;  //!< Header data
+  uint16_t m_data; //!< Header data
 };
 
 MyHeader::MyHeader ()
@@ -55,10 +56,7 @@ MyHeader::~MyHeader ()
 TypeId
 MyHeader::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::MyHeader")
-    .SetParent<Header> ()
-    .AddConstructor<MyHeader> ()
-  ;
+  static TypeId tid = TypeId ("ns3::MyHeader").SetParent<Header> ().AddConstructor<MyHeader> ();
   return tid;
 }
 TypeId
@@ -68,11 +66,11 @@ MyHeader::GetInstanceTypeId (void) const
 }
 
 void
-MyHeader::Print (std::ostream &os) const
+MyHeader::Print (std::ostream& os) const
 {
   // This method is invoked by the packet printing
   // routines to print the content of my header.
-  //os << "data=" << m_data << std::endl;
+  // os << "data=" << m_data << std::endl;
   os << "data=" << m_data;
 }
 uint32_t
@@ -111,9 +109,8 @@ MyHeader::GetData (void) const
   return m_data;
 }
 
-
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   // Enable the packet printing through Packet::Print command.
   Packet::EnablePrinting ();

@@ -28,32 +28,34 @@
 #ifndef AODVPACKET_H
 #define AODVPACKET_H
 
-#include <iostream>
-#include "ns3/header.h"
 #include "ns3/enum.h"
+#include "ns3/header.h"
 #include "ns3/ipv4-address.h"
-#include <map>
 #include "ns3/nstime.h"
 
-namespace ns3 {
-namespace aodv {
+#include <iostream>
+#include <map>
 
+namespace ns3
+{
+namespace aodv
+{
 /**
-* \ingroup aodv
-* \brief MessageType enumeration
-*/
+ * \ingroup aodv
+ * \brief MessageType enumeration
+ */
 enum MessageType
 {
-  AODVTYPE_RREQ  = 1,   //!< AODVTYPE_RREQ
-  AODVTYPE_RREP  = 2,   //!< AODVTYPE_RREP
-  AODVTYPE_RERR  = 3,   //!< AODVTYPE_RERR
+  AODVTYPE_RREQ = 1, //!< AODVTYPE_RREQ
+  AODVTYPE_RREP = 2, //!< AODVTYPE_RREP
+  AODVTYPE_RERR = 3, //!< AODVTYPE_RERR
   AODVTYPE_RREP_ACK = 4 //!< AODVTYPE_RREP_ACK
 };
 
 /**
-* \ingroup aodv
-* \brief AODV types
-*/
+ * \ingroup aodv
+ * \brief AODV types
+ */
 class TypeHeader : public Header
 {
 public:
@@ -72,12 +74,13 @@ public:
   uint32_t GetSerializedSize () const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \returns the type
    */
-  MessageType Get () const
+  MessageType
+  Get () const
   {
     return m_type;
   }
@@ -85,7 +88,8 @@ public:
    * Check that type if valid
    * \returns true if the type is valid
    */
-  bool IsValid () const
+  bool
+  IsValid () const
   {
     return m_valid;
   }
@@ -94,18 +98,19 @@ public:
    * \param o header to compare
    * \return true if the headers are equal
    */
-  bool operator== (TypeHeader const & o) const;
+  bool operator== (TypeHeader const& o) const;
+
 private:
   MessageType m_type; ///< type of the message
   bool m_valid; ///< Indicates if the message is valid
 };
 
 /**
-  * \brief Stream output operator
-  * \param os output stream
-  * \return updated stream
-  */
-std::ostream & operator<< (std::ostream & os, TypeHeader const & h);
+ * \brief Stream output operator
+ * \param os output stream
+ * \return updated stream
+ */
+std::ostream& operator<< (std::ostream& os, TypeHeader const& h);
 
 /**
 * \ingroup aodv
@@ -143,10 +148,9 @@ public:
    * \param origin the origin IP address
    * \param originSeqNo the origin sequence number
    */
-   RreqHeader (uint8_t flags = 0, uint8_t reserved = 0, uint8_t hopCount = 0,
-              uint32_t requestID = 0, Ipv4Address dst = Ipv4Address (),
-              uint32_t dstSeqNo = 0, Ipv4Address origin = Ipv4Address (),
-              uint32_t originSeqNo = 0);
+  RreqHeader (uint8_t flags = 0, uint8_t reserved = 0, uint8_t hopCount = 0, uint32_t requestID = 0,
+              Ipv4Address dst = Ipv4Address (), uint32_t dstSeqNo = 0,
+              Ipv4Address origin = Ipv4Address (), uint32_t originSeqNo = 0);
 
   /**
    * \brief Get the type ID.
@@ -157,14 +161,15 @@ public:
   uint32_t GetSerializedSize () const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   // Fields
   /**
    * \brief Set the hop count
    * \param count the hop count
    */
-  void SetHopCount (uint8_t count)
+  void
+  SetHopCount (uint8_t count)
   {
     m_hopCount = count;
   }
@@ -172,7 +177,8 @@ public:
    * \brief Get the hop count
    * \return the hop count
    */
-  uint8_t GetHopCount () const
+  uint8_t
+  GetHopCount () const
   {
     return m_hopCount;
   }
@@ -180,7 +186,8 @@ public:
    * \brief Set the request ID
    * \param id the request ID
    */
-  void SetId (uint32_t id)
+  void
+  SetId (uint32_t id)
   {
     m_requestID = id;
   }
@@ -188,7 +195,8 @@ public:
    * \brief Get the request ID
    * \return the request ID
    */
-  uint32_t GetId () const
+  uint32_t
+  GetId () const
   {
     return m_requestID;
   }
@@ -196,7 +204,8 @@ public:
    * \brief Set the destination address
    * \param a the destination address
    */
-  void SetDst (Ipv4Address a)
+  void
+  SetDst (Ipv4Address a)
   {
     m_dst = a;
   }
@@ -204,7 +213,8 @@ public:
    * \brief Get the destination address
    * \return the destination address
    */
-  Ipv4Address GetDst () const
+  Ipv4Address
+  GetDst () const
   {
     return m_dst;
   }
@@ -212,7 +222,8 @@ public:
    * \brief Set the destination sequence number
    * \param s the destination sequence number
    */
-  void SetDstSeqno (uint32_t s)
+  void
+  SetDstSeqno (uint32_t s)
   {
     m_dstSeqNo = s;
   }
@@ -220,7 +231,8 @@ public:
    * \brief Get the destination sequence number
    * \return the destination sequence number
    */
-  uint32_t GetDstSeqno () const
+  uint32_t
+  GetDstSeqno () const
   {
     return m_dstSeqNo;
   }
@@ -228,7 +240,8 @@ public:
    * \brief Set the origin address
    * \param a the origin address
    */
-  void SetOrigin (Ipv4Address a)
+  void
+  SetOrigin (Ipv4Address a)
   {
     m_origin = a;
   }
@@ -236,7 +249,8 @@ public:
    * \brief Get the origin address
    * \return the origin address
    */
-  Ipv4Address GetOrigin () const
+  Ipv4Address
+  GetOrigin () const
   {
     return m_origin;
   }
@@ -244,7 +258,8 @@ public:
    * \brief Set the origin sequence number
    * \param s the origin sequence number
    */
-  void SetOriginSeqno (uint32_t s)
+  void
+  SetOriginSeqno (uint32_t s)
   {
     m_originSeqNo = s;
   }
@@ -252,7 +267,8 @@ public:
    * \brief Get the origin sequence number
    * \return the origin sequence number
    */
-  uint32_t GetOriginSeqno () const
+  uint32_t
+  GetOriginSeqno () const
   {
     return m_originSeqNo;
   }
@@ -294,24 +310,25 @@ public:
    * \param o RREQ header to compare
    * \return true if the RREQ headers are equal
    */
-  bool operator== (RreqHeader const & o) const;
+  bool operator== (RreqHeader const& o) const;
+
 private:
-  uint8_t        m_flags;          ///< |J|R|G|D|U| bit flags, see RFC
-  uint8_t        m_reserved;       ///< Not used (must be 0)
-  uint8_t        m_hopCount;       ///< Hop Count
-  uint32_t       m_requestID;      ///< RREQ ID
-  Ipv4Address    m_dst;            ///< Destination IP Address
-  uint32_t       m_dstSeqNo;       ///< Destination Sequence Number
-  Ipv4Address    m_origin;         ///< Originator IP Address
-  uint32_t       m_originSeqNo;    ///< Source Sequence Number
+  uint8_t m_flags; ///< |J|R|G|D|U| bit flags, see RFC
+  uint8_t m_reserved; ///< Not used (must be 0)
+  uint8_t m_hopCount; ///< Hop Count
+  uint32_t m_requestID; ///< RREQ ID
+  Ipv4Address m_dst; ///< Destination IP Address
+  uint32_t m_dstSeqNo; ///< Destination Sequence Number
+  Ipv4Address m_origin; ///< Originator IP Address
+  uint32_t m_originSeqNo; ///< Source Sequence Number
 };
 
 /**
-  * \brief Stream output operator
-  * \param os output stream
-  * \return updated stream
-  */
-std::ostream & operator<< (std::ostream & os, RreqHeader const &);
+ * \brief Stream output operator
+ * \param os output stream
+ * \return updated stream
+ */
+std::ostream& operator<< (std::ostream& os, RreqHeader const&);
 
 /**
 * \ingroup aodv
@@ -345,9 +362,9 @@ public:
    * \param origin the origin IP address
    * \param lifetime the lifetime
    */
-  RrepHeader (uint8_t prefixSize = 0, uint8_t hopCount = 0, Ipv4Address dst =
-                Ipv4Address (), uint32_t dstSeqNo = 0, Ipv4Address origin =
-                Ipv4Address (), Time lifetime = MilliSeconds (0));
+  RrepHeader (uint8_t prefixSize = 0, uint8_t hopCount = 0, Ipv4Address dst = Ipv4Address (),
+              uint32_t dstSeqNo = 0, Ipv4Address origin = Ipv4Address (),
+              Time lifetime = MilliSeconds (0));
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -357,14 +374,15 @@ public:
   uint32_t GetSerializedSize () const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   // Fields
   /**
    * \brief Set the hop count
    * \param count the hop count
    */
-  void SetHopCount (uint8_t count)
+  void
+  SetHopCount (uint8_t count)
   {
     m_hopCount = count;
   }
@@ -372,7 +390,8 @@ public:
    * \brief Get the hop count
    * \return the hop count
    */
-  uint8_t GetHopCount () const
+  uint8_t
+  GetHopCount () const
   {
     return m_hopCount;
   }
@@ -380,7 +399,8 @@ public:
    * \brief Set the destination address
    * \param a the destination address
    */
-  void SetDst (Ipv4Address a)
+  void
+  SetDst (Ipv4Address a)
   {
     m_dst = a;
   }
@@ -388,7 +408,8 @@ public:
    * \brief Get the destination address
    * \return the destination address
    */
-  Ipv4Address GetDst () const
+  Ipv4Address
+  GetDst () const
   {
     return m_dst;
   }
@@ -396,7 +417,8 @@ public:
    * \brief Set the destination sequence number
    * \param s the destination sequence number
    */
-  void SetDstSeqno (uint32_t s)
+  void
+  SetDstSeqno (uint32_t s)
   {
     m_dstSeqNo = s;
   }
@@ -404,7 +426,8 @@ public:
    * \brief Get the destination sequence number
    * \return the destination sequence number
    */
-  uint32_t GetDstSeqno () const
+  uint32_t
+  GetDstSeqno () const
   {
     return m_dstSeqNo;
   }
@@ -412,7 +435,8 @@ public:
    * \brief Set the origin address
    * \param a the origin address
    */
-  void SetOrigin (Ipv4Address a)
+  void
+  SetOrigin (Ipv4Address a)
   {
     m_origin = a;
   }
@@ -420,7 +444,8 @@ public:
    * \brief Get the origin address
    * \return the origin address
    */
-  Ipv4Address GetOrigin () const
+  Ipv4Address
+  GetOrigin () const
   {
     return m_origin;
   }
@@ -471,23 +496,24 @@ public:
    * \param o RREP header to compare
    * \return true if the RREP headers are equal
    */
-  bool operator== (RrepHeader const & o) const;
+  bool operator== (RrepHeader const& o) const;
+
 private:
-  uint8_t       m_flags;                  ///< A - acknowledgment required flag
-  uint8_t       m_prefixSize;         ///< Prefix Size
-  uint8_t             m_hopCount;         ///< Hop Count
-  Ipv4Address   m_dst;              ///< Destination IP Address
-  uint32_t      m_dstSeqNo;         ///< Destination Sequence Number
-  Ipv4Address     m_origin;           ///< Source IP Address
-  uint32_t      m_lifeTime;         ///< Lifetime (in milliseconds)
+  uint8_t m_flags; ///< A - acknowledgment required flag
+  uint8_t m_prefixSize; ///< Prefix Size
+  uint8_t m_hopCount; ///< Hop Count
+  Ipv4Address m_dst; ///< Destination IP Address
+  uint32_t m_dstSeqNo; ///< Destination Sequence Number
+  Ipv4Address m_origin; ///< Source IP Address
+  uint32_t m_lifeTime; ///< Lifetime (in milliseconds)
 };
 
 /**
-  * \brief Stream output operator
-  * \param os output stream
-  * \return updated stream
-  */
-std::ostream & operator<< (std::ostream & os, RrepHeader const &);
+ * \brief Stream output operator
+ * \param os output stream
+ * \return updated stream
+ */
+std::ostream& operator<< (std::ostream& os, RrepHeader const&);
 
 /**
 * \ingroup aodv
@@ -515,25 +541,25 @@ public:
   uint32_t GetSerializedSize () const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \brief Comparison operator
    * \param o RREP header to compare
    * \return true if the RREQ headers are equal
    */
-  bool operator== (RrepAckHeader const & o) const;
+  bool operator== (RrepAckHeader const& o) const;
+
 private:
-  uint8_t       m_reserved; ///< Not used (must be 0)
+  uint8_t m_reserved; ///< Not used (must be 0)
 };
 
 /**
-  * \brief Stream output operator
-  * \param os output stream
-  * \return updated stream
-  */
-std::ostream & operator<< (std::ostream & os, RrepAckHeader const &);
-
+ * \brief Stream output operator
+ * \param os output stream
+ * \return updated stream
+ */
+std::ostream& operator<< (std::ostream& os, RrepAckHeader const&);
 
 /**
 * \ingroup aodv
@@ -569,7 +595,7 @@ public:
   uint32_t GetSerializedSize () const;
   void Serialize (Buffer::Iterator i) const;
   uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   // No delete flag
   /**
@@ -591,17 +617,17 @@ public:
    */
   bool AddUnDestination (Ipv4Address dst, uint32_t seqNo);
   /**
-   * \brief Delete pair (address + sequence number) from REER header, if the number of unreachable destinations > 0
-   * \param un unreachable pair (address + sequence number)
-   * \return true on success
+   * \brief Delete pair (address + sequence number) from REER header, if the number of unreachable
+   * destinations > 0 \param un unreachable pair (address + sequence number) \return true on success
    */
-  bool RemoveUnDestination (std::pair<Ipv4Address, uint32_t> & un);
+  bool RemoveUnDestination (std::pair<Ipv4Address, uint32_t>& un);
   /// Clear header
   void Clear ();
   /**
    * \returns number of unreachable destinations in RERR message
    */
-  uint8_t GetDestCount () const
+  uint8_t
+  GetDestCount () const
   {
     return (uint8_t)m_unreachableDstSeqNo.size ();
   }
@@ -611,23 +637,24 @@ public:
    * \param o RERR header to compare
    * \return true if the RERR headers are equal
    */
-  bool operator== (RerrHeader const & o) const;
+  bool operator== (RerrHeader const& o) const;
+
 private:
-  uint8_t m_flag;            ///< No delete flag
-  uint8_t m_reserved;        ///< Not used (must be 0)
+  uint8_t m_flag; ///< No delete flag
+  uint8_t m_reserved; ///< Not used (must be 0)
 
   /// List of Unreachable destination: IP addresses and sequence numbers
   std::map<Ipv4Address, uint32_t> m_unreachableDstSeqNo;
 };
 
 /**
-  * \brief Stream output operator
-  * \param os output stream
-  * \return updated stream
-  */
-std::ostream & operator<< (std::ostream & os, RerrHeader const &);
+ * \brief Stream output operator
+ * \param os output stream
+ * \return updated stream
+ */
+std::ostream& operator<< (std::ostream& os, RerrHeader const&);
 
-}  // namespace aodv
-}  // namespace ns3
+} // namespace aodv
+} // namespace ns3
 
 #endif /* AODVPACKET_H */

@@ -18,14 +18,16 @@
 
 #include "attribute-default-iterator.h"
 #include "ns3/type-id.h"
+
 #include <gtk/gtk.h>
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 enum
 {
-  COL_TYPEID = 0, COL_LASTID
+  COL_TYPEID = 0,
+  COL_LASTID
 };
 
 /**
@@ -69,7 +71,8 @@ public:
    *
    * \param treestore the GtkTreeStore.
    */
-  void Build (GtkTreeStore *treestore);
+  void Build (GtkTreeStore* treestore);
+
 private:
   /**
    * \brief This method will add a ModelTypeid to the GtkTreeIterator
@@ -78,7 +81,8 @@ private:
    * \param defaultValue default value
    * \param index index of the attribute in the specified Typeid
    */
-  virtual void VisitAttribute (TypeId tid, std::string name, std::string defaultValue, uint32_t index);
+  virtual void VisitAttribute (TypeId tid, std::string name, std::string defaultValue,
+                               uint32_t index);
   /**
    * \brief Add a node for the new TypeId object
    * \param name TypeId name
@@ -92,14 +96,14 @@ private:
    * \brief Adds a treestore iterator to m_treestore model
    * \param node the node to be added
    */
-  void Add (ModelTypeid *node);
+  void Add (ModelTypeid* node);
   /**
    * Removes the last GtkTreeIterator from m_iters
    */
   void Remove (void);
   /// this is the TreeStore model corresponding to the view
-  GtkTreeStore *m_treestore;
+  GtkTreeStore* m_treestore;
   /// This contains a vector of iterators used to build the TreeStore
-  std::vector<GtkTreeIter *> m_iters;
+  std::vector<GtkTreeIter*> m_iters;
 };
-}
+} // namespace ns3

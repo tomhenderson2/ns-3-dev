@@ -18,15 +18,16 @@
  * Author: Jaume Nin <jnin@cttc.es>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/config-store.h"
-#include <ns3/buildings-propagation-loss-model.h>
-#include <ns3/buildings-helper.h>
-#include <ns3/radio-environment-map-helper.h>
+#include "ns3/core-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+
 #include <iomanip>
+#include <ns3/buildings-helper.h>
+#include <ns3/buildings-propagation-loss-model.h>
+#include <ns3/radio-environment-map-helper.h>
 #include <string>
 #include <vector>
 //#include "ns3/gtk-config-store.h"
@@ -35,7 +36,7 @@ using namespace ns3;
 using std::vector;
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -52,20 +53,20 @@ main (int argc, char *argv[])
   double roomLength = 500;
   uint32_t nRooms = 2;
   // Create one eNodeB per room + one 3 sector eNodeB (i.e. 3 eNodeB) + one regular eNodeB
-  uint32_t nEnb = nRooms*nRooms + 4;
+  uint32_t nEnb = nRooms * nRooms + 4;
   uint32_t nUe = 1;
 
-  Ptr < LteHelper > lteHelper = CreateObject<LteHelper> ();
-  //lteHelper->EnableLogComponents ();
+  Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
+  // lteHelper->EnableLogComponents ();
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisPropagationLossModel"));
 
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
   NodeContainer oneSectorNodes;
   NodeContainer threeSectorNodes;
-  vector < NodeContainer > ueNodes;
+  vector<NodeContainer> ueNodes;
 
-  oneSectorNodes.Create (nEnb-3);
+  oneSectorNodes.Create (nEnb - 3);
   threeSectorNodes.Create (3);
 
   enbNodes.Add (oneSectorNodes);
@@ -80,12 +81,11 @@ main (int argc, char *argv[])
 
   MobilityHelper mobility;
   vector<Vector> enbPosition;
-  Ptr < ListPositionAllocator > positionAlloc = CreateObject<ListPositionAllocator> ();
-  Ptr < Building > building;
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
+  Ptr<Building> building;
   building = Create<Building> ();
-  building->SetBoundaries (Box (0.0, nRooms * roomLength,
-                                0.0, nRooms * roomLength,
-                                0.0, roomHeight));
+  building->SetBoundaries (
+      Box (0.0, nRooms * roomLength, 0.0, nRooms * roomLength, 0.0, roomHeight));
   building->SetBuildingType (Building::Residential);
   building->SetExtWallsType (Building::ConcreteWithWindows);
   building->SetNFloors (1);
@@ -99,9 +99,7 @@ main (int argc, char *argv[])
     {
       for (uint32_t column = 0; column < nRooms; column++, plantedEnb++)
         {
-          Vector v (roomLength * (column + 0.5),
-                    roomLength * (row + 0.5),
-                    nodeHeight );
+          Vector v (roomLength * (column + 0.5), roomLength * (row + 0.5), nodeHeight);
           positionAlloc->Add (v);
           enbPosition.push_back (v);
           Ptr<MobilityModel> mmEnb = enbNodes.Get (plantedEnb)->GetObject<MobilityModel> ();
@@ -113,7 +111,7 @@ main (int argc, char *argv[])
   Vector v (500, 3000, nodeHeight);
   positionAlloc->Add (v);
   enbPosition.push_back (v);
-  mobility.Install (ueNodes.at(plantedEnb));
+  mobility.Install (ueNodes.at (plantedEnb));
   plantedEnb++;
 
   // Add the 3-sector site
@@ -122,9 +120,8 @@ main (int argc, char *argv[])
       Vector v (500, 2000, nodeHeight);
       positionAlloc->Add (v);
       enbPosition.push_back (v);
-      mobility.Install (ueNodes.at(plantedEnb));
+      mobility.Install (ueNodes.at (plantedEnb));
     }
-
 
   mobility.SetPositionAllocator (positionAlloc);
   mobility.Install (enbNodes);
@@ -133,25 +130,28 @@ main (int argc, char *argv[])
   for (uint32_t i = 0; i < nEnb; i++)
     {
       Ptr<UniformRandomVariable> posX = CreateObject<UniformRandomVariable> ();
-      posX->SetAttribute ("Min", DoubleValue (enbPosition.at(i).x - roomLength * 0));
-      posX->SetAttribute ("Max", DoubleValue (enbPosition.at(i).x + roomLength * 0));
+      posX->SetAttribute ("Min", DoubleValue (enbPosition.at (i).x - roomLength * 0));
+      posX->SetAttribute ("Max", DoubleValue (enbPosition.at (i).x + roomLength * 0));
       Ptr<UniformRandomVariable> posY = CreateObject<UniformRandomVariable> ();
-      posY->SetAttribute ("Min", DoubleValue (enbPosition.at(i).y - roomLength * 0));
-      posY->SetAttribute ("Max", DoubleValue (enbPosition.at(i).y + roomLength * 0));
+      posY->SetAttribute ("Min", DoubleValue (enbPosition.at (i).y - roomLength * 0));
+      posY->SetAttribute ("Max", DoubleValue (enbPosition.at (i).y + roomLength * 0));
       positionAlloc = CreateObject<ListPositionAllocator> ();
       for (uint32_t j = 0; j < nUe; j++)
         {
-          if ( i == nEnb - 3 )
+          if (i == nEnb - 3)
             {
-              positionAlloc->Add (Vector (enbPosition.at(i).x + 10, enbPosition.at(i).y, nodeHeight));
+              positionAlloc->Add (
+                  Vector (enbPosition.at (i).x + 10, enbPosition.at (i).y, nodeHeight));
             }
-          else if ( i == nEnb - 2 )
+          else if (i == nEnb - 2)
             {
-              positionAlloc->Add (Vector (enbPosition.at(i).x - std::sqrt (10), enbPosition.at(i).y + std::sqrt (10), nodeHeight));
+              positionAlloc->Add (Vector (enbPosition.at (i).x - std::sqrt (10),
+                                          enbPosition.at (i).y + std::sqrt (10), nodeHeight));
             }
-          else if ( i == nEnb - 1 )
+          else if (i == nEnb - 1)
             {
-              positionAlloc->Add (Vector (enbPosition.at(i).x - std::sqrt (10), enbPosition.at(i).y - std::sqrt (10), nodeHeight));
+              positionAlloc->Add (Vector (enbPosition.at (i).x - std::sqrt (10),
+                                          enbPosition.at (i).y - std::sqrt (10), nodeHeight));
             }
           else
             {
@@ -159,18 +159,17 @@ main (int argc, char *argv[])
             }
           mobility.SetPositionAllocator (positionAlloc);
         }
-      mobility.Install (ueNodes.at(i));
-      BuildingsHelper::Install (ueNodes.at(i));
+      mobility.Install (ueNodes.at (i));
+      BuildingsHelper::Install (ueNodes.at (i));
     }
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
-  vector < NetDeviceContainer > ueDevs;
+  vector<NetDeviceContainer> ueDevs;
 
   // power setting in dBm for small cells
   Config::SetDefault ("ns3::LteEnbPhy::TxPower", DoubleValue (20.0));
   enbDevs = lteHelper->InstallEnbDevice (oneSectorNodes);
-
 
   // power setting for three-sector macrocell
   Config::SetDefault ("ns3::LteEnbPhy::TxPower", DoubleValue (43.0));
@@ -180,23 +179,23 @@ main (int argc, char *argv[])
   lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (0));
   lteHelper->SetEnbAntennaModelAttribute ("HorizontalBeamwidth", DoubleValue (100));
   lteHelper->SetEnbAntennaModelAttribute ("MaxGain", DoubleValue (0.0));
-  enbDevs.Add ( lteHelper->InstallEnbDevice (threeSectorNodes.Get (0)));
+  enbDevs.Add (lteHelper->InstallEnbDevice (threeSectorNodes.Get (0)));
 
   lteHelper->SetEnbAntennaModelType ("ns3::CosineAntennaModel");
-  lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (360/3));
+  lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (360 / 3));
   lteHelper->SetEnbAntennaModelAttribute ("HorizontalBeamwidth", DoubleValue (100));
   lteHelper->SetEnbAntennaModelAttribute ("MaxGain", DoubleValue (0.0));
-  enbDevs.Add ( lteHelper->InstallEnbDevice (threeSectorNodes.Get (1)));
+  enbDevs.Add (lteHelper->InstallEnbDevice (threeSectorNodes.Get (1)));
 
   lteHelper->SetEnbAntennaModelType ("ns3::CosineAntennaModel");
-  lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (2*360/3));
+  lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (2 * 360 / 3));
   lteHelper->SetEnbAntennaModelAttribute ("HorizontalBeamwidth", DoubleValue (100));
   lteHelper->SetEnbAntennaModelAttribute ("MaxGain", DoubleValue (0.0));
-  enbDevs.Add ( lteHelper->InstallEnbDevice (threeSectorNodes.Get (2)));
+  enbDevs.Add (lteHelper->InstallEnbDevice (threeSectorNodes.Get (2)));
 
   for (uint32_t i = 0; i < nEnb; i++)
     {
-      NetDeviceContainer ueDev = lteHelper->InstallUeDevice (ueNodes.at(i));
+      NetDeviceContainer ueDev = lteHelper->InstallUeDevice (ueNodes.at (i));
       ueDevs.push_back (ueDev);
       lteHelper->Attach (ueDev, enbDevs.Get (i));
       enum EpsBearer::Qci q = EpsBearer::GBR_CONV_VOICE;
@@ -219,8 +218,8 @@ main (int argc, char *argv[])
 
   Simulator::Run ();
 
-//  GtkConfigStore config;
-//  config.ConfigureAttributes ();
+  //  GtkConfigStore config;
+  //  config.ConfigureAttributes ();
 
   lteHelper = 0;
   Simulator::Destroy ();

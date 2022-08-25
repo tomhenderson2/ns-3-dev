@@ -27,7 +27,6 @@
 
 namespace ns3
 {
-
 class Packet;
 class Socket;
 
@@ -193,4 +192,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* PING6_H */
-

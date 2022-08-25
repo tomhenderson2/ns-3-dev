@@ -23,16 +23,14 @@
 #ifndef IPV6_INTERFACE_CONTAINER_H
 #define IPV6_INTERFACE_CONTAINER_H
 
-#include <stdint.h>
-
-#include <vector>
-
-#include "ns3/ipv6.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/ipv6.h"
+
+#include <stdint.h>
+#include <vector>
 
 namespace ns3
 {
-
 /**
  * \ingroup ipv6
  *
@@ -41,11 +39,10 @@ namespace ns3
 class Ipv6InterfaceContainer
 {
 public:
-
   /**
    * \brief Container Const Iterator for pairs of Ipv6 smart pointer / Interface Index.
    */
-  typedef std::vector<std::pair<Ptr<Ipv6>, uint32_t> >::const_iterator Iterator;
+  typedef std::vector<std::pair<Ptr<Ipv6>, uint32_t>>::const_iterator Iterator;
 
   /**
    * \brief Constructor.
@@ -205,8 +202,8 @@ public:
 
   /**
    * \brief Set the default route for all the devices (except the router itself).
-   * Note that the route will be set to the link-local address of the node with the specified address.
-   * \param routerAddr the default router address
+   * Note that the route will be set to the link-local address of the node with the specified
+   * address. \param routerAddr the default router address
    */
   void SetDefaultRouteInAllNodes (Ipv6Address routerAddr);
 
@@ -219,9 +216,8 @@ public:
 
   /**
    * \brief Set the default route for the specified index.
-   * Note that the route will be set to the link-local address of the node with the specified address.
-   * \param i index
-   * \param routerAddr the default router address
+   * Note that the route will be set to the link-local address of the node with the specified
+   * address. \param i index \param routerAddr the default router address
    */
   void SetDefaultRoute (uint32_t i, Ipv6Address routerAddr);
 
@@ -229,7 +225,7 @@ private:
   /**
    * \brief Container for pairs of Ipv6 smart pointer / Interface Index.
    */
-  typedef std::vector<std::pair<Ptr<Ipv6>, uint32_t> > InterfaceVector;
+  typedef std::vector<std::pair<Ptr<Ipv6>, uint32_t>> InterfaceVector;
 
   /**
    * \brief List of IPv6 stack and interfaces index.
@@ -240,4 +236,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_INTERFACE_CONTAINER_H */
-

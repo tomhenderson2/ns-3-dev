@@ -15,20 +15,21 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Pavel Boyko <boyko@iitp.ru>, written after OlsrHelper by Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
+ * Authors: Pavel Boyko <boyko@iitp.ru>, written after OlsrHelper by Mathieu Lacage
+ * <mathieu.lacage@sophia.inria.fr>
  */
 #include "aodv-helper.h"
+
 #include "ns3/aodv-routing-protocol.h"
-#include "ns3/node-list.h"
-#include "ns3/names.h"
-#include "ns3/ptr.h"
 #include "ns3/ipv4-list-routing.h"
+#include "ns3/names.h"
+#include "ns3/node-list.h"
+#include "ns3/ptr.h"
 
 namespace ns3
 {
-
-AodvHelper::AodvHelper() :
-  Ipv4RoutingHelper ()
+AodvHelper::AodvHelper ()
+    : Ipv4RoutingHelper ()
 {
   m_agentFactory.SetTypeId ("ns3::aodv::RoutingProtocol");
 }
@@ -48,7 +49,7 @@ AodvHelper::Create (Ptr<Node> node) const
 }
 
 void
-AodvHelper::Set (std::string name, const AttributeValue &value)
+AodvHelper::Set (std::string name, const AttributeValue& value)
 {
   m_agentFactory.Set (name, value);
 }
@@ -93,4 +94,4 @@ AodvHelper::AssignStreams (NodeContainer c, int64_t stream)
   return (currentStream - stream);
 }
 
-}
+} // namespace ns3

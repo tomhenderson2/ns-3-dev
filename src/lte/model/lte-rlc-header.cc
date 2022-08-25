@@ -18,28 +18,28 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/log.h"
-
 #include "ns3/lte-rlc-header.h"
 
-namespace ns3 {
+#include "ns3/log.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LteRlcHeader");
 
 NS_OBJECT_ENSURE_REGISTERED (LteRlcHeader);
 
 LteRlcHeader::LteRlcHeader ()
-  : m_headerLength (0),
-    m_framingInfo (0xff),
-    m_sequenceNumber (0xfffa)
+    : m_headerLength (0)
+    , m_framingInfo (0xff)
+    , m_sequenceNumber (0xfffa)
 {
 }
 
 LteRlcHeader::~LteRlcHeader ()
 {
-    m_headerLength = 0;
-    m_framingInfo = 0xff;
-    m_sequenceNumber = 0xfffb;
+  m_headerLength = 0;
+  m_framingInfo = 0xff;
+  m_sequenceNumber = 0xfffb;
 }
 
 void
@@ -66,16 +66,15 @@ LteRlcHeader::GetSequenceNumber () const
   return m_sequenceNumber;
 }
 
-
 void
 LteRlcHeader::PushExtensionBit (uint8_t extensionBit)
 {
   m_extensionBits.push_back (extensionBit);
-  if (m_extensionBits.size() == 1)
+  if (m_extensionBits.size () == 1)
     {
       m_headerLength = 2; // Only fixed part
     }
-  else if (m_extensionBits.size() % 2)
+  else if (m_extensionBits.size () % 2)
     {
       m_headerLength += 1;
     }
@@ -90,7 +89,6 @@ LteRlcHeader::PushLengthIndicator (uint16_t lengthIndicator)
 {
   m_lengthIndicators.push_back (lengthIndicator);
 }
-
 
 uint8_t
 LteRlcHeader::PopExtensionBit (void)
@@ -110,15 +108,13 @@ LteRlcHeader::PopLengthIndicator (void)
   return lengthIndicator;
 }
 
-
 TypeId
 LteRlcHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRlcHeader")
-    .SetParent<Header> ()
-    .SetGroupName("Lte")
-    .AddConstructor<LteRlcHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<LteRlcHeader> ();
   return tid;
 }
 
@@ -128,14 +124,15 @@ LteRlcHeader::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 
-void LteRlcHeader::Print (std::ostream &os)  const
+void
+LteRlcHeader::Print (std::ostream& os) const
 {
-  std::list <uint8_t>::const_iterator it1 = m_extensionBits.begin ();
-  std::list <uint16_t>::const_iterator it2 = m_lengthIndicators.begin ();
+  std::list<uint8_t>::const_iterator it1 = m_extensionBits.begin ();
+  std::list<uint16_t>::const_iterator it2 = m_lengthIndicators.begin ();
 
   os << "Len=" << m_headerLength;
   os << " FI=" << (uint16_t)m_framingInfo;
-  os << " E=" << (uint16_t)(*it1);
+  os << " E=" << (uint16_t) (*it1);
   os << " SN=" << m_sequenceNumber;
 
   it1++;
@@ -143,9 +140,9 @@ void LteRlcHeader::Print (std::ostream &os)  const
     {
       os << " E=";
     }
-  while ( it1 != m_extensionBits.end () )
+  while (it1 != m_extensionBits.end ())
     {
-      os << (uint16_t)(*it1);
+      os << (uint16_t) (*it1);
       it1++;
     }
 
@@ -153,33 +150,33 @@ void LteRlcHeader::Print (std::ostream &os)  const
     {
       os << " LI=";
     }
-  while ( it2 != m_lengthIndicators.end () )
+  while (it2 != m_lengthIndicators.end ())
     {
-      os << (uint16_t)(*it2) << " ";
+      os << (uint16_t) (*it2) << " ";
       it2++;
     }
 }
 
-uint32_t LteRlcHeader::GetSerializedSize (void) const
+uint32_t
+LteRlcHeader::GetSerializedSize (void) const
 {
   return m_headerLength;
 }
 
-void LteRlcHeader::Serialize (Buffer::Iterator start) const
+void
+LteRlcHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
-  std::list <uint8_t>::const_iterator it1 = m_extensionBits.begin ();
-  std::list <uint16_t>::const_iterator it2 = m_lengthIndicators.begin ();
+  std::list<uint8_t>::const_iterator it1 = m_extensionBits.begin ();
+  std::list<uint16_t>::const_iterator it2 = m_lengthIndicators.begin ();
 
-  i.WriteU8 ( ((m_framingInfo << 3) & 0x18) |
-              (((*it1) << 2) & 0x04) |
-              ((m_sequenceNumber.GetValue () >> 8) & 0x0003) );
-  i.WriteU8 ( m_sequenceNumber.GetValue () & 0x00FF );
+  i.WriteU8 (((m_framingInfo << 3) & 0x18) | (((*it1) << 2) & 0x04)
+             | ((m_sequenceNumber.GetValue () >> 8) & 0x0003));
+  i.WriteU8 (m_sequenceNumber.GetValue () & 0x00FF);
   it1++;
 
-  while ( it1 != m_extensionBits.end () &&
-          it2 != m_lengthIndicators.end () )
+  while (it1 != m_extensionBits.end () && it2 != m_lengthIndicators.end ())
     {
       uint16_t oddLi, evenLi;
       uint8_t oddE, evenE;
@@ -190,28 +187,28 @@ void LteRlcHeader::Serialize (Buffer::Iterator start) const
       it1++;
       it2++;
 
-      if ( it1 != m_extensionBits.end () &&
-           it2 != m_lengthIndicators.end () )
+      if (it1 != m_extensionBits.end () && it2 != m_lengthIndicators.end ())
         {
           evenE = *it1;
           evenLi = *it2;
 
-          i.WriteU8 ( ((oddE << 7) & 0x80) | ((oddLi >> 4) & 0x007F) );
-          i.WriteU8 ( ((oddLi << 4) & 0x00F0) | ((evenE << 3) & 0x08) | ((evenLi >> 8) & 0x0007) );
-          i.WriteU8 ( evenLi & 0x00FF );
+          i.WriteU8 (((oddE << 7) & 0x80) | ((oddLi >> 4) & 0x007F));
+          i.WriteU8 (((oddLi << 4) & 0x00F0) | ((evenE << 3) & 0x08) | ((evenLi >> 8) & 0x0007));
+          i.WriteU8 (evenLi & 0x00FF);
 
           it1++;
           it2++;
         }
       else
         {
-          i.WriteU8 ( ((oddE << 7) & 0x80) | ((oddLi >> 4) & 0x007F) );
-          i.WriteU8 ( ((oddLi << 4) & 0x00F0) ); // Padding is implicit
+          i.WriteU8 (((oddE << 7) & 0x80) | ((oddLi >> 4) & 0x007F));
+          i.WriteU8 (((oddLi << 4) & 0x00F0)); // Padding is implicit
         }
     }
 }
 
-uint32_t LteRlcHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+LteRlcHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   uint8_t byte_1;

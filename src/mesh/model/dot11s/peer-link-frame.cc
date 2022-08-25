@@ -19,18 +19,23 @@
  */
 
 #include "peer-link-frame.h"
+
 #include "ie-dot11s-peer-management.h"
 #include "ns3/mesh-wifi-interface-mac.h"
-#include "ns3/test.h"
 #include "ns3/packet.h"
+#include "ns3/test.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 NS_OBJECT_ENSURE_REGISTERED (PeerLinkOpenStart);
 
-PeerLinkOpenStart::PeerLinkOpenStart () :
-  m_capability (0), m_rates (SupportedRates ()), m_meshId (),
-  m_config (IeConfiguration ())
+PeerLinkOpenStart::PeerLinkOpenStart ()
+    : m_capability (0)
+    , m_rates (SupportedRates ())
+    , m_meshId ()
+    , m_config (IeConfiguration ())
 {
 }
 void
@@ -57,10 +62,9 @@ TypeId
 PeerLinkOpenStart::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dot11s::PeerLinkOpenStart")
-    .SetParent<Header> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<PeerLinkOpenStart> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<PeerLinkOpenStart> ();
   return tid;
 }
 TypeId
@@ -69,7 +73,7 @@ PeerLinkOpenStart::GetInstanceTypeId () const
   return GetTypeId ();
 }
 void
-PeerLinkOpenStart::Print (std::ostream &os) const
+PeerLinkOpenStart::Print (std::ostream& os) const
 {
   os << "capability=" << m_capability << ", rates=" << m_rates;
   os << ", ";
@@ -80,8 +84,8 @@ PeerLinkOpenStart::Print (std::ostream &os) const
 uint32_t
 PeerLinkOpenStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
-  size += 2; //capability
+  uint32_t size = 0; // Peering protocol
+  size += 2; // capability
   size += m_rates.GetSerializedSize ();
   size += m_rates.extended.GetSerializedSize ();
   size += m_meshId.GetInformationFieldSize () + 2;
@@ -110,7 +114,8 @@ PeerLinkOpenStart::Deserialize (Buffer::Iterator start)
   uint8_t id = i.ReadU8 ();
   uint8_t length = i.ReadU8 ();
   m_meshId.DeserializeInformationField (i, length);
-  if ((m_meshId.ElementId () != (WifiInformationElementId) id) || (m_meshId.GetInformationFieldSize () != length))
+  if ((m_meshId.ElementId () != (WifiInformationElementId)id)
+      || (m_meshId.GetInformationFieldSize () != length))
     {
       NS_FATAL_ERROR ("Broken frame: Element ID does not match IE itself!");
     }
@@ -118,7 +123,8 @@ PeerLinkOpenStart::Deserialize (Buffer::Iterator start)
   id = i.ReadU8 ();
   length = i.ReadU8 ();
   m_config.DeserializeInformationField (i, length);
-  if ((m_config.ElementId () != (WifiInformationElementId) id) || (m_config.GetInformationFieldSize () != length))
+  if ((m_config.ElementId () != (WifiInformationElementId)id)
+      || (m_config.GetInformationFieldSize () != length))
     {
       NS_FATAL_ERROR ("Broken frame: Element ID does not match IE itself!");
     }
@@ -127,16 +133,15 @@ PeerLinkOpenStart::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 bool
-operator== (const PeerLinkOpenStart & a, const PeerLinkOpenStart & b)
+operator== (const PeerLinkOpenStart& a, const PeerLinkOpenStart& b)
 {
-  return ((a.m_capability == b.m_capability)
-          && (a.m_meshId.IsEqual (b.m_meshId)) && (a.m_config == b.m_config));
-
+  return ((a.m_capability == b.m_capability) && (a.m_meshId.IsEqual (b.m_meshId))
+          && (a.m_config == b.m_config));
 }
 NS_OBJECT_ENSURE_REGISTERED (PeerLinkCloseStart);
 
-PeerLinkCloseStart::PeerLinkCloseStart () :
-  m_meshId ()
+PeerLinkCloseStart::PeerLinkCloseStart ()
+    : m_meshId ()
 {
 }
 void
@@ -157,10 +162,9 @@ TypeId
 PeerLinkCloseStart::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dot11s::PeerLinkCloseStart")
-    .SetParent<Header> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<PeerLinkCloseStart> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<PeerLinkCloseStart> ();
   return tid;
 }
 TypeId
@@ -169,14 +173,14 @@ PeerLinkCloseStart::GetInstanceTypeId () const
   return GetTypeId ();
 }
 void
-PeerLinkCloseStart::Print (std::ostream &os) const
+PeerLinkCloseStart::Print (std::ostream& os) const
 {
   m_meshId.Print (os);
 }
 uint32_t
 PeerLinkCloseStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
+  uint32_t size = 0; // Peering protocol
   size += m_meshId.GetInformationFieldSize () + 2;
   return size;
 }
@@ -194,7 +198,8 @@ PeerLinkCloseStart::Deserialize (Buffer::Iterator start)
   uint8_t id = i.ReadU8 ();
   uint8_t length = i.ReadU8 ();
   m_meshId.DeserializeInformationField (i, length);
-  if ((m_meshId.ElementId () != (WifiInformationElementId) id) || (m_meshId.GetInformationFieldSize () != length))
+  if ((m_meshId.ElementId () != (WifiInformationElementId)id)
+      || (m_meshId.GetInformationFieldSize () != length))
     {
       NS_FATAL_ERROR ("Broken frame: Element ID does not match IE itself!");
     }
@@ -202,15 +207,17 @@ PeerLinkCloseStart::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 bool
-operator== (const PeerLinkCloseStart & a, const PeerLinkCloseStart & b)
+operator== (const PeerLinkCloseStart& a, const PeerLinkCloseStart& b)
 {
   return ((a.m_meshId.IsEqual (b.m_meshId)));
 }
 NS_OBJECT_ENSURE_REGISTERED (PeerLinkConfirmStart);
 
-PeerLinkConfirmStart::PeerLinkConfirmStart () :
-  m_capability (0), m_aid (0), m_rates (SupportedRates ()),
-  m_config (IeConfiguration ())
+PeerLinkConfirmStart::PeerLinkConfirmStart ()
+    : m_capability (0)
+    , m_aid (0)
+    , m_rates (SupportedRates ())
+    , m_config (IeConfiguration ())
 {
 }
 void
@@ -237,10 +244,9 @@ TypeId
 PeerLinkConfirmStart::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dot11s::PeerLinkConfirmStart")
-    .SetParent<Header> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<PeerLinkConfirmStart> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<PeerLinkConfirmStart> ();
   return tid;
 }
 TypeId
@@ -249,7 +255,7 @@ PeerLinkConfirmStart::GetInstanceTypeId () const
   return GetTypeId ();
 }
 void
-PeerLinkConfirmStart::Print (std::ostream &os) const
+PeerLinkConfirmStart::Print (std::ostream& os) const
 {
   os << "capability=" << m_capability << ", rates=" << m_rates;
   os << ", ";
@@ -258,9 +264,9 @@ PeerLinkConfirmStart::Print (std::ostream &os) const
 uint32_t
 PeerLinkConfirmStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
-  size += 2; //capability
-  size += 2; //AID of remote peer
+  uint32_t size = 0; // Peering protocol
+  size += 2; // capability
+  size += 2; // AID of remote peer
   size += m_rates.GetSerializedSize ();
   size += m_rates.extended.GetSerializedSize ();
   size += m_config.GetInformationFieldSize () + 2;
@@ -289,7 +295,8 @@ PeerLinkConfirmStart::Deserialize (Buffer::Iterator start)
   uint8_t id = i.ReadU8 ();
   uint8_t length = i.ReadU8 ();
   m_config.DeserializeInformationField (i, length);
-  if ((m_config.ElementId () != (WifiInformationElementId) id) || (m_config.GetInformationFieldSize () != length))
+  if ((m_config.ElementId () != (WifiInformationElementId)id)
+      || (m_config.GetInformationFieldSize () != length))
     {
       NS_FATAL_ERROR ("Broken frame: Element ID does not match IE itself!");
     }
@@ -297,11 +304,9 @@ PeerLinkConfirmStart::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 bool
-operator== (const PeerLinkConfirmStart & a, const PeerLinkConfirmStart & b)
+operator== (const PeerLinkConfirmStart& a, const PeerLinkConfirmStart& b)
 {
-  return ((a.m_capability == b.m_capability) && (a.m_aid == b.m_aid)
-          && (a.m_config == b.m_config));
+  return ((a.m_capability == b.m_capability) && (a.m_aid == b.m_aid) && (a.m_config == b.m_config));
 }
 } // namespace dot11s
 } // namespace ns3
-

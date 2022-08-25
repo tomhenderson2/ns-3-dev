@@ -18,7 +18,6 @@
  * Author: Leonard Tracy <lentracy@gmail.com>
  */
 
-
 /**
  * \file uan-cw-example.cc
  * \ingroup uan
@@ -43,11 +42,12 @@
  */
 
 #include "uan-cw-example.h"
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/stats-module.h"
+
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/stats-module.h"
 
 #include <fstream>
 
@@ -56,21 +56,21 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("UanCwExample");
 
 Experiment::Experiment ()
-  : m_numNodes (15),
-    m_dataRate (80),
-    m_depth (70),
-    m_boundary (500),
-    m_packetSize (32),
-    m_bytesTotal (0),
-    m_cwMin (10),
-    m_cwMax (400),
-    m_cwStep (10),
-    m_avgs (3),
-    m_slotTime (Seconds (0.2)),
-    m_simTime (Seconds (1000)),
-    m_gnudatfile ("uan-cw-example.gpl"),
-    m_asciitracefile ("uan-cw-example.asc"),
-    m_bhCfgFile ("uan-apps/dat/default.cfg")
+    : m_numNodes (15)
+    , m_dataRate (80)
+    , m_depth (70)
+    , m_boundary (500)
+    , m_packetSize (32)
+    , m_bytesTotal (0)
+    , m_cwMin (10)
+    , m_cwMax (400)
+    , m_cwStep (10)
+    , m_avgs (3)
+    , m_slotTime (Seconds (0.2))
+    , m_simTime (Seconds (1000))
+    , m_gnudatfile ("uan-cw-example.gpl")
+    , m_asciitracefile ("uan-cw-example.asc")
+    , m_bhCfgFile ("uan-apps/dat/default.cfg")
 {
 }
 
@@ -88,7 +88,7 @@ Experiment::IncrementCw (uint32_t cw)
   NS_ASSERT (m_throughputs.size () == m_avgs);
 
   double avgThroughput = 0.0;
-  for (uint32_t i=0; i<m_avgs; i++)
+  for (uint32_t i = 0; i < m_avgs; i++)
     {
       avgThroughput += m_throughputs[i];
     }
@@ -103,9 +103,8 @@ Experiment::IncrementCw (uint32_t cw)
   NS_LOG_DEBUG ("Average for cw=" << cw << " over " << m_avgs << " runs: " << avgThroughput);
 }
 void
-Experiment::UpdatePositions (NodeContainer &nodes)
+Experiment::UpdatePositions (NodeContainer& nodes)
 {
-
   NS_LOG_DEBUG (Now ().As (Time::S) << " Updating positions");
   NodeContainer::Iterator it = nodes.Begin ();
   Ptr<UniformRandomVariable> uv = CreateObject<UniformRandomVariable> ();
@@ -129,7 +128,7 @@ Experiment::ReceivePacket (Ptr<Socket> socket)
 }
 
 Gnuplot2dDataset
-Experiment::Run (UanHelper &uan)
+Experiment::Run (UanHelper& uan)
 {
   uan.SetMac ("ns3::UanMacCw", "CW", UintegerValue (m_cwMin), "SlotTime", TimeValue (m_slotTime));
   NodeContainer nc = NodeContainer ();
@@ -142,13 +141,15 @@ Experiment::Run (UanHelper &uan)
   socketHelper.Install (sink);
 
 #ifdef UAN_PROP_BH_INSTALLED
-  Ptr<UanPropModelBh> prop = CreateObjectWithAttributes<UanPropModelBh> ("ConfigFile", StringValue ("exbhconfig.cfg"));
+  Ptr<UanPropModelBh> prop
+      = CreateObjectWithAttributes<UanPropModelBh> ("ConfigFile", StringValue ("exbhconfig.cfg"));
 #else
   Ptr<UanPropModelIdeal> prop = CreateObjectWithAttributes<UanPropModelIdeal> ();
-#endif //UAN_PROP_BH_INSTALLED
-  Ptr<UanChannel> channel = CreateObjectWithAttributes<UanChannel> ("PropagationModel", PointerValue (prop));
+#endif // UAN_PROP_BH_INSTALLED
+  Ptr<UanChannel> channel
+      = CreateObjectWithAttributes<UanChannel> ("PropagationModel", PointerValue (prop));
 
-  //Create net device and nodes with UanHelper
+  // Create net device and nodes with UanHelper
   NetDeviceContainer devices = uan.Install (nc, channel);
   NetDeviceContainer sinkdev = uan.Install (sink, channel);
 
@@ -166,21 +167,19 @@ Experiment::Run (UanHelper &uan)
         double x = urv->GetValue (0, m_boundary);
         double y = urv->GetValue (0, m_boundary);
         double newr = std::sqrt ((x - m_boundary / 2.0) * (x - m_boundary / 2.0)
-                            + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
+                                 + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
         rsum += newr;
         minr = std::min (minr, newr);
         pos->Add (Vector (x, y, m_depth));
-
       }
-    NS_LOG_DEBUG ("Mean range from gateway: " << rsum / m_numNodes
-                                              << "    min. range " << minr);
+    NS_LOG_DEBUG ("Mean range from gateway: " << rsum / m_numNodes << "    min. range " << minr);
 
     mobility.SetPositionAllocator (pos);
     mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
     mobility.Install (sink);
 
-    NS_LOG_DEBUG ("Position of sink: "
-                  << sink.Get (0)->GetObject<MobilityModel> ()->GetPosition ());
+    NS_LOG_DEBUG (
+        "Position of sink: " << sink.Get (0)->GetObject<MobilityModel> ()->GetPosition ());
     mobility.Install (nc);
 
     PacketSocketAddress socket;
@@ -198,10 +197,8 @@ Experiment::Run (UanHelper &uan)
     apps.Start (Seconds (0.5));
     Time nextEvent = Seconds (0.5);
 
-
     for (uint32_t cw = m_cwMin; cw <= m_cwMax; cw += m_cwStep)
       {
-
         for (uint32_t an = 0; an < m_avgs; an++)
           {
             nextEvent += m_simTime;
@@ -228,8 +225,7 @@ Experiment::Run (UanHelper &uan)
     std::ofstream ascii (m_asciitracefile.c_str ());
     if (!ascii.is_open ())
       {
-        NS_FATAL_ERROR ("Could not open ascii trace file: "
-                        << m_asciitracefile);
+        NS_FATAL_ERROR ("Could not open ascii trace file: " << m_asciitracefile);
       }
     uan.EnableAsciiAll (ascii);
 
@@ -239,20 +235,20 @@ Experiment::Run (UanHelper &uan)
     pos = 0;
     channel = 0;
     prop = 0;
-    for (uint32_t i=0; i < nc.GetN (); i++)
+    for (uint32_t i = 0; i < nc.GetN (); i++)
       {
         nc.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sink.GetN (); i++)
+    for (uint32_t i = 0; i < sink.GetN (); i++)
       {
         sink.Get (i) = 0;
       }
 
-    for (uint32_t i=0; i < devices.GetN (); i++)
+    for (uint32_t i = 0; i < devices.GetN (); i++)
       {
         devices.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sinkdev.GetN (); i++)
+    for (uint32_t i = 0; i < sinkdev.GetN (); i++)
       {
         sinkdev.Get (i) = 0;
       }
@@ -263,9 +259,8 @@ Experiment::Run (UanHelper &uan)
 }
 
 int
-main (int argc, char **argv)
+main (int argc, char** argv)
 {
-
   Experiment exp;
   bool quiet = false;
 
@@ -302,16 +297,12 @@ main (int argc, char **argv)
 
   UanHelper uan;
   UanTxMode mode;
-  mode = UanTxModeFactory::CreateMode (UanTxMode::FSK, exp.m_dataRate,
-                                       exp.m_dataRate, 12000,
-                                       exp.m_dataRate, 2,
-                                       "Default mode");
+  mode = UanTxModeFactory::CreateMode (UanTxMode::FSK, exp.m_dataRate, exp.m_dataRate, 12000,
+                                       exp.m_dataRate, 2, "Default mode");
   UanModesList myModes;
   myModes.AppendMode (mode);
 
-  uan.SetPhy ("ns3::UanPhyGen",
-              "PerModel", PointerValue (per),
-              "SinrModel", PointerValue (sinr),
+  uan.SetPhy ("ns3::UanPhyGen", "PerModel", PointerValue (per), "SinrModel", PointerValue (sinr),
               "SupportedModes", UanModesListValue (myModes));
 
   Gnuplot gp;
@@ -329,6 +320,4 @@ main (int argc, char **argv)
 
   per = 0;
   sinr = 0;
-
 }
-

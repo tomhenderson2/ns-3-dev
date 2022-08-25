@@ -18,23 +18,25 @@
  * Author: Amine Ismail <amine.ismail@sophia.inria.fr>
  *                      <amine.ismail@udcast.com>
  */
-#include "ns3/log.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/nstime.h"
+#include "udp-client.h"
+
 #include "ns3/inet-socket-address.h"
 #include "ns3/inet6-socket-address.h"
-#include "ns3/socket.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/log.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
 #include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
-#include "ns3/packet.h"
+#include "ns3/socket.h"
 #include "ns3/uinteger.h"
-#include "udp-client.h"
 #include "seq-ts-header.h"
-#include <cstdlib>
+
 #include <cstdio>
+#include <cstdlib>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("UdpClient");
 
 NS_OBJECT_ENSURE_REGISTERED (UdpClient);
@@ -42,34 +44,29 @@ NS_OBJECT_ENSURE_REGISTERED (UdpClient);
 TypeId
 UdpClient::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UdpClient")
-    .SetParent<Application> ()
-    .SetGroupName("Applications")
-    .AddConstructor<UdpClient> ()
-    .AddAttribute ("MaxPackets",
-                   "The maximum number of packets the application will send",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&UdpClient::m_count),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Interval",
-                   "The time to wait between packets", TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&UdpClient::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("RemoteAddress",
-                   "The destination Address of the outbound packets",
-                   AddressValue (),
-                   MakeAddressAccessor (&UdpClient::m_peerAddress),
-                   MakeAddressChecker ())
-    .AddAttribute ("RemotePort", "The destination port of the outbound packets",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&UdpClient::m_peerPort),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("PacketSize",
-                   "Size of packets generated. The minimum packet size is 12 bytes which is the size of the header carrying the sequence number and the time stamp.",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&UdpClient::m_size),
-                   MakeUintegerChecker<uint32_t> (12,65507))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UdpClient")
+            .SetParent<Application> ()
+            .SetGroupName ("Applications")
+            .AddConstructor<UdpClient> ()
+            .AddAttribute ("MaxPackets", "The maximum number of packets the application will send",
+                           UintegerValue (100), MakeUintegerAccessor (&UdpClient::m_count),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Interval", "The time to wait between packets",
+                           TimeValue (Seconds (1.0)), MakeTimeAccessor (&UdpClient::m_interval),
+                           MakeTimeChecker ())
+            .AddAttribute ("RemoteAddress", "The destination Address of the outbound packets",
+                           AddressValue (), MakeAddressAccessor (&UdpClient::m_peerAddress),
+                           MakeAddressChecker ())
+            .AddAttribute ("RemotePort", "The destination port of the outbound packets",
+                           UintegerValue (100), MakeUintegerAccessor (&UdpClient::m_peerPort),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute (
+                "PacketSize",
+                "Size of packets generated. The minimum packet size is 12 bytes which is the size "
+                "of the header carrying the sequence number and the time stamp.",
+                UintegerValue (1024), MakeUintegerAccessor (&UdpClient::m_size),
+                MakeUintegerChecker<uint32_t> (12, 65507));
   return tid;
 }
 
@@ -118,21 +115,23 @@ UdpClient::StartApplication (void)
     {
       TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
       m_socket = Socket::CreateSocket (GetNode (), tid);
-      if (Ipv4Address::IsMatchingType(m_peerAddress) == true)
+      if (Ipv4Address::IsMatchingType (m_peerAddress) == true)
         {
           if (m_socket->Bind () == -1)
             {
               NS_FATAL_ERROR ("Failed to bind socket");
             }
-          m_socket->Connect (InetSocketAddress (Ipv4Address::ConvertFrom(m_peerAddress), m_peerPort));
+          m_socket->Connect (
+              InetSocketAddress (Ipv4Address::ConvertFrom (m_peerAddress), m_peerPort));
         }
-      else if (Ipv6Address::IsMatchingType(m_peerAddress) == true)
+      else if (Ipv6Address::IsMatchingType (m_peerAddress) == true)
         {
           if (m_socket->Bind6 () == -1)
             {
               NS_FATAL_ERROR ("Failed to bind socket");
             }
-          m_socket->Connect (Inet6SocketAddress (Ipv6Address::ConvertFrom(m_peerAddress), m_peerPort));
+          m_socket->Connect (
+              Inet6SocketAddress (Ipv6Address::ConvertFrom (m_peerAddress), m_peerPort));
         }
       else if (InetSocketAddress::IsMatchingType (m_peerAddress) == true)
         {
@@ -174,10 +173,10 @@ UdpClient::StartApplication (void)
     {
       peerAddressStringStream << Inet6SocketAddress::ConvertFrom (m_peerAddress).GetIpv6 ();
     }
-  m_peerAddressString = peerAddressStringStream.str();
+  m_peerAddressString = peerAddressStringStream.str ();
 #endif // NS3_LOG_ENABLE
 
-  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_socket->SetAllowBroadcast (true);
   m_sendEvent = Simulator::Schedule (Seconds (0.0), &UdpClient::Send, this);
 }
@@ -196,7 +195,7 @@ UdpClient::Send (void)
   NS_ASSERT (m_sendEvent.IsExpired ());
   SeqTsHeader seqTs;
   seqTs.SetSeq (m_sent);
-  Ptr<Packet> p = Create<Packet> (m_size-(8+4)); // 8+4 : the size of the seqTs header
+  Ptr<Packet> p = Create<Packet> (m_size - (8 + 4)); // 8+4 : the size of the seqTs header
   p->AddHeader (seqTs);
 
   if ((m_socket->Send (p)) >= 0)
@@ -204,17 +203,15 @@ UdpClient::Send (void)
       ++m_sent;
       m_totalTx += p->GetSize ();
 #ifdef NS3_LOG_ENABLE
-    NS_LOG_INFO ("TraceDelay TX " << m_size << " bytes to "
-                                    << m_peerAddressString << " Uid: "
-                                    << p->GetUid () << " Time: "
-                                    << (Simulator::Now ()).As (Time::S));
+      NS_LOG_INFO ("TraceDelay TX " << m_size << " bytes to " << m_peerAddressString
+                                    << " Uid: " << p->GetUid ()
+                                    << " Time: " << (Simulator::Now ()).As (Time::S));
 #endif // NS3_LOG_ENABLE
     }
 #ifdef NS3_LOG_ENABLE
   else
     {
-      NS_LOG_INFO ("Error while sending " << m_size << " bytes to "
-                                          << m_peerAddressString);
+      NS_LOG_INFO ("Error while sending " << m_size << " bytes to " << m_peerAddressString);
     }
 #endif // NS3_LOG_ENABLE
 
@@ -224,12 +221,10 @@ UdpClient::Send (void)
     }
 }
 
-
 uint64_t
 UdpClient::GetTotalTx () const
 {
   return m_totalTx;
 }
-
 
 } // Namespace ns3

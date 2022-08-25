@@ -21,12 +21,12 @@
 #ifndef V4PING_HELPER_H
 #define V4PING_HELPER_H
 
-#include "ns3/node-container.h"
 #include "ns3/application-container.h"
+#include "ns3/node-container.h"
 #include "ns3/object-factory.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup v4ping
  * \brief Create a IPv4 ping application and associate it to a node
@@ -81,7 +81,8 @@ public:
    * \param name   attribute's name
    * \param value  attribute's value
    */
-  void SetAttribute (std::string name, const AttributeValue &value);
+  void SetAttribute (std::string name, const AttributeValue& value);
+
 private:
   /**
    * \brief Do the actual application installation in the node

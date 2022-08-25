@@ -18,9 +18,9 @@
  * Author: Alexander Krotov <krotov@iitp.ru>
  */
 
+#include "ns3/simulator.h"
 #include "ns3/test.h"
 #include "ns3/wifi-mac-queue.h"
-#include "ns3/simulator.h"
 
 using namespace ns3;
 
@@ -45,8 +45,8 @@ public:
   void DoRun () override;
 };
 
-WifiMacQueueDropOldestTest::WifiMacQueueDropOldestTest()
-  : TestCase ("Test DROP_OLDEST setting")
+WifiMacQueueDropOldestTest::WifiMacQueueDropOldestTest ()
+    : TestCase ("Test DROP_OLDEST setting")
 {
 }
 
@@ -73,11 +73,11 @@ WifiMacQueueDropOldestTest::DoRun ()
 
   // Check that all elements are inserted successfully.
   auto it = wifiMacQueue->GetContainer ().begin ();
-  NS_TEST_EXPECT_MSG_EQ (wifiMacQueue->GetNPackets (), 5, "Queue has unexpected number of elements");
+  NS_TEST_EXPECT_MSG_EQ (wifiMacQueue->GetNPackets (), 5,
+                         "Queue has unexpected number of elements");
   for (uint32_t i = 5; i > 0; i--)
     {
-      NS_TEST_EXPECT_MSG_EQ ((*it)->GetPacket ()->GetUid (),
-                             packetUids.at (i - 1),
+      NS_TEST_EXPECT_MSG_EQ ((*it)->GetPacket ()->GetUid (), packetUids.at (i - 1),
                              "Stored packet is not the expected one");
       it++;
     }
@@ -95,11 +95,11 @@ WifiMacQueueDropOldestTest::DoRun ()
 
   // Check that front packet was replaced correctly.
   it = wifiMacQueue->GetContainer ().begin ();
-  NS_TEST_EXPECT_MSG_EQ (wifiMacQueue->GetNPackets (), 5, "Queue has unexpected number of elements");
+  NS_TEST_EXPECT_MSG_EQ (wifiMacQueue->GetNPackets (), 5,
+                         "Queue has unexpected number of elements");
   for (uint32_t i = 5; i > 0; i--)
     {
-      NS_TEST_EXPECT_MSG_EQ ((*it)->GetPacket ()->GetUid (),
-                             packetUids.at (i - 1),
+      NS_TEST_EXPECT_MSG_EQ ((*it)->GetPacket ()->GetUid (), packetUids.at (i - 1),
                              "Stored packet is not the expected one");
       it++;
     }
@@ -115,12 +115,12 @@ WifiMacQueueDropOldestTest::DoRun ()
  */
 class WifiMacQueueTestSuite : public TestSuite
 {
-  public:
-    WifiMacQueueTestSuite ();
+public:
+  WifiMacQueueTestSuite ();
 };
 
 WifiMacQueueTestSuite::WifiMacQueueTestSuite ()
-  : TestSuite ("wifi-mac-queue", UNIT)
+    : TestSuite ("wifi-mac-queue", UNIT)
 {
   AddTestCase (new WifiMacQueueDropOldestTest, TestCase::QUICK);
 }

@@ -26,8 +26,8 @@
 
 #include <list>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lte
  * \brief The packet header for the Radio Link Control (RLC) protocol packets
@@ -39,7 +39,6 @@ namespace ns3 {
 class LteRlcHeader : public Header
 {
 public:
-
   /**
    * \brief Constructor
    *
@@ -101,23 +100,25 @@ public:
   uint16_t PopLengthIndicator (void);
 
   /// ExtensionBit_t typedef
-  typedef enum {
-    DATA_FIELD_FOLLOWS  = 0,
+  typedef enum
+  {
+    DATA_FIELD_FOLLOWS = 0,
     E_LI_FIELDS_FOLLOWS = 1
   } ExtensionBit_t; ///< ExtensionBit_t enumeration
 
   /// FramingInfoFirstByte_t typedef
-  typedef enum {
-    FIRST_BYTE    = 0x00,
+  typedef enum
+  {
+    FIRST_BYTE = 0x00,
     NO_FIRST_BYTE = 0x02
   } FramingInfoFirstByte_t; ///< FramingInfoFirstByte_t enumeration
 
   /// FramingInfoLastByte_t tyedef
-  typedef enum {
-    LAST_BYTE    = 0x00,
+  typedef enum
+  {
+    LAST_BYTE = 0x00,
     NO_LAST_BYTE = 0x01
   } FramingInfoLastByte_t; ///< FramingInfoLastByte_t enumeration
-
 
   /**
    * \brief Get the type ID.
@@ -125,19 +126,18 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
 private:
   uint16_t m_headerLength; ///< header length
-  uint8_t  m_framingInfo;      ///<  2 bits
+  uint8_t m_framingInfo; ///<  2 bits
   SequenceNumber10 m_sequenceNumber; ///< sequence number
 
-  std::list <uint8_t> m_extensionBits; ///< Includes extensionBit of the fixed part
-  std::list <uint16_t> m_lengthIndicators; ///< length indicators
-
+  std::list<uint8_t> m_extensionBits; ///< Includes extensionBit of the fixed part
+  std::list<uint16_t> m_lengthIndicators; ///< length indicators
 };
 
 }; // namespace ns3

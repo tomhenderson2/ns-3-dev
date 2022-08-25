@@ -18,15 +18,14 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "simulator.h"
 #include "default-simulator-impl.h"
 
-#include "scheduler.h"
 #include "assert.h"
 #include "log.h"
+#include "scheduler.h"
+#include "simulator.h"
 
 #include <cmath>
-
 
 /**
  * \file
@@ -34,8 +33,8 @@
  * ns3::DefaultSimulatorImpl implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 // Note:  Logging in this file is largely avoided due to the
 // number of calls that are made to these functions and the possibility
 // of causing recursions leading to stack overflow
@@ -47,10 +46,9 @@ TypeId
 DefaultSimulatorImpl::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DefaultSimulatorImpl")
-    .SetParent<SimulatorImpl> ()
-    .SetGroupName ("Core")
-    .AddConstructor<DefaultSimulatorImpl> ()
-  ;
+                          .SetParent<SimulatorImpl> ()
+                          .SetGroupName ("Core")
+                          .AddConstructor<DefaultSimulatorImpl> ();
   return tid;
 }
 
@@ -132,8 +130,7 @@ DefaultSimulatorImpl::ProcessOneEvent (void)
 {
   Scheduler::Event next = m_events->RemoveNext ();
 
-  PreEventHook (EventId (next.impl, next.key.m_ts,
-                         next.key.m_context, next.key.m_uid));
+  PreEventHook (EventId (next.impl, next.key.m_ts, next.key.m_context, next.key.m_uid));
 
   NS_ASSERT (next.key.m_ts >= m_currentTs);
   m_unscheduledEvents--;
@@ -166,7 +163,7 @@ DefaultSimulatorImpl::ProcessEventsWithContext (void)
   // swap queues
   EventsWithContext eventsWithContext;
   {
-    std::unique_lock lock {m_eventsWithContextMutex};
+    std::unique_lock lock{ m_eventsWithContextMutex };
     m_eventsWithContext.swap (eventsWithContext);
     m_eventsWithContextEmpty = true;
   }
@@ -212,7 +209,7 @@ DefaultSimulatorImpl::Stop (void)
 }
 
 void
-DefaultSimulatorImpl::Stop (Time const &delay)
+DefaultSimulatorImpl::Stop (Time const& delay)
 {
   NS_LOG_FUNCTION (this << delay.GetTimeStep ());
   Simulator::Schedule (delay, &Simulator::Stop);
@@ -222,7 +219,7 @@ DefaultSimulatorImpl::Stop (Time const &delay)
 // Schedule an event for a _relative_ time in the future.
 //
 EventId
-DefaultSimulatorImpl::Schedule (Time const &delay, EventImpl *event)
+DefaultSimulatorImpl::Schedule (Time const& delay, EventImpl* event)
 {
   NS_LOG_FUNCTION (this << delay.GetTimeStep () << event);
   NS_ASSERT_MSG (m_mainThreadId == std::this_thread::get_id (),
@@ -233,7 +230,7 @@ DefaultSimulatorImpl::Schedule (Time const &delay, EventImpl *event)
 
   Scheduler::Event ev;
   ev.impl = event;
-  ev.key.m_ts = (uint64_t) tAbsolute.GetTimeStep ();
+  ev.key.m_ts = (uint64_t)tAbsolute.GetTimeStep ();
   ev.key.m_context = GetContext ();
   ev.key.m_uid = m_uid;
   m_uid++;
@@ -243,7 +240,7 @@ DefaultSimulatorImpl::Schedule (Time const &delay, EventImpl *event)
 }
 
 void
-DefaultSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay, EventImpl *event)
+DefaultSimulatorImpl::ScheduleWithContext (uint32_t context, Time const& delay, EventImpl* event)
 {
   NS_LOG_FUNCTION (this << context << delay.GetTimeStep () << event);
 
@@ -252,7 +249,7 @@ DefaultSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay, 
       Time tAbsolute = delay + TimeStep (m_currentTs);
       Scheduler::Event ev;
       ev.impl = event;
-      ev.key.m_ts = (uint64_t) tAbsolute.GetTimeStep ();
+      ev.key.m_ts = (uint64_t)tAbsolute.GetTimeStep ();
       ev.key.m_context = context;
       ev.key.m_uid = m_uid;
       m_uid++;
@@ -267,7 +264,7 @@ DefaultSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay, 
       ev.timestamp = delay.GetTimeStep ();
       ev.event = event;
       {
-        std::unique_lock lock {m_eventsWithContextMutex};
+        std::unique_lock lock{ m_eventsWithContextMutex };
         m_eventsWithContext.push_back (ev);
         m_eventsWithContextEmpty = false;
       }
@@ -275,7 +272,7 @@ DefaultSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay, 
 }
 
 EventId
-DefaultSimulatorImpl::ScheduleNow (EventImpl *event)
+DefaultSimulatorImpl::ScheduleNow (EventImpl* event)
 {
   NS_ASSERT_MSG (m_mainThreadId == std::this_thread::get_id (),
                  "Simulator::ScheduleNow Thread-unsafe invocation!");
@@ -284,7 +281,7 @@ DefaultSimulatorImpl::ScheduleNow (EventImpl *event)
 }
 
 EventId
-DefaultSimulatorImpl::ScheduleDestroy (EventImpl *event)
+DefaultSimulatorImpl::ScheduleDestroy (EventImpl* event)
 {
   NS_ASSERT_MSG (m_mainThreadId == std::this_thread::get_id (),
                  "Simulator::ScheduleDestroy Thread-unsafe invocation!");
@@ -303,7 +300,7 @@ DefaultSimulatorImpl::Now (void) const
 }
 
 Time
-DefaultSimulatorImpl::GetDelayLeft (const EventId &id) const
+DefaultSimulatorImpl::GetDelayLeft (const EventId& id) const
 {
   if (IsExpired (id))
     {
@@ -316,7 +313,7 @@ DefaultSimulatorImpl::GetDelayLeft (const EventId &id) const
 }
 
 void
-DefaultSimulatorImpl::Remove (const EventId &id)
+DefaultSimulatorImpl::Remove (const EventId& id)
 {
   if (id.GetUid () == EventId::UID::DESTROY)
     {
@@ -349,7 +346,7 @@ DefaultSimulatorImpl::Remove (const EventId &id)
 }
 
 void
-DefaultSimulatorImpl::Cancel (const EventId &id)
+DefaultSimulatorImpl::Cancel (const EventId& id)
 {
   if (!IsExpired (id))
     {
@@ -358,17 +355,17 @@ DefaultSimulatorImpl::Cancel (const EventId &id)
 }
 
 bool
-DefaultSimulatorImpl::IsExpired (const EventId &id) const
+DefaultSimulatorImpl::IsExpired (const EventId& id) const
 {
   if (id.GetUid () == EventId::UID::DESTROY)
     {
-      if (id.PeekEventImpl () == 0
-          || id.PeekEventImpl ()->IsCancelled ())
+      if (id.PeekEventImpl () == 0 || id.PeekEventImpl ()->IsCancelled ())
         {
           return true;
         }
       // destroy events.
-      for (DestroyEvents::const_iterator i = m_destroyEvents.begin (); i != m_destroyEvents.end (); i++)
+      for (DestroyEvents::const_iterator i = m_destroyEvents.begin (); i != m_destroyEvents.end ();
+           i++)
         {
           if (*i == id)
             {
@@ -377,8 +374,7 @@ DefaultSimulatorImpl::IsExpired (const EventId &id) const
         }
       return true;
     }
-  if (id.PeekEventImpl () == 0
-      || id.GetTs () < m_currentTs
+  if (id.PeekEventImpl () == 0 || id.GetTs () < m_currentTs
       || (id.GetTs () == m_currentTs && id.GetUid () <= m_currentUid)
       || id.PeekEventImpl ()->IsCancelled ())
     {

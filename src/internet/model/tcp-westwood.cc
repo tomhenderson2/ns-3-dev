@@ -32,6 +32,7 @@
  */
 
 #include "tcp-westwood.h"
+
 #include "ns3/log.h"
 #include "ns3/simulator.h"
 #include "rtt-estimator.h"
@@ -39,51 +40,53 @@
 
 NS_LOG_COMPONENT_DEFINE ("TcpWestwood");
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (TcpWestwood);
 
 TypeId
 TcpWestwood::GetTypeId (void)
 {
-  static TypeId tid = TypeId("ns3::TcpWestwood")
-    .SetParent<TcpNewReno>()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpWestwood>()
-    .AddAttribute("FilterType", "Use this to choose no filter or Tustin's approximation filter",
-                  EnumValue(TcpWestwood::TUSTIN), MakeEnumAccessor(&TcpWestwood::m_fType),
-                  MakeEnumChecker(TcpWestwood::NONE, "None", TcpWestwood::TUSTIN, "Tustin"))
-    .AddAttribute("ProtocolType", "Use this to let the code run as Westwood or WestwoodPlus",
-                  EnumValue(TcpWestwood::WESTWOOD),
-                  MakeEnumAccessor(&TcpWestwood::m_pType),
-                  MakeEnumChecker(TcpWestwood::WESTWOOD, "Westwood",TcpWestwood::WESTWOODPLUS, "WestwoodPlus"))
-    .AddTraceSource("EstimatedBW", "The estimated bandwidth",
-                    MakeTraceSourceAccessor(&TcpWestwood::m_currentBW),
-                    "ns3::TracedValueCallback::DataRate")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TcpWestwood")
+            .SetParent<TcpNewReno> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<TcpWestwood> ()
+            .AddAttribute (
+                "FilterType", "Use this to choose no filter or Tustin's approximation filter",
+                EnumValue (TcpWestwood::TUSTIN), MakeEnumAccessor (&TcpWestwood::m_fType),
+                MakeEnumChecker (TcpWestwood::NONE, "None", TcpWestwood::TUSTIN, "Tustin"))
+            .AddAttribute (
+                "ProtocolType", "Use this to let the code run as Westwood or WestwoodPlus",
+                EnumValue (TcpWestwood::WESTWOOD), MakeEnumAccessor (&TcpWestwood::m_pType),
+                MakeEnumChecker (TcpWestwood::WESTWOOD, "Westwood", TcpWestwood::WESTWOODPLUS,
+                                 "WestwoodPlus"))
+            .AddTraceSource ("EstimatedBW", "The estimated bandwidth",
+                             MakeTraceSourceAccessor (&TcpWestwood::m_currentBW),
+                             "ns3::TracedValueCallback::DataRate");
   return tid;
 }
 
-TcpWestwood::TcpWestwood (void) :
-  TcpNewReno (),
-  m_currentBW (0),
-  m_lastSampleBW (0),
-  m_lastBW (0),
-  m_ackedSegments (0),
-  m_IsCount (false),
-  m_lastAck (0)
+TcpWestwood::TcpWestwood (void)
+    : TcpNewReno ()
+    , m_currentBW (0)
+    , m_lastSampleBW (0)
+    , m_lastBW (0)
+    , m_ackedSegments (0)
+    , m_IsCount (false)
+    , m_lastAck (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
-TcpWestwood::TcpWestwood (const TcpWestwood& sock) :
-  TcpNewReno (sock),
-  m_currentBW (sock.m_currentBW),
-  m_lastSampleBW (sock.m_lastSampleBW),
-  m_lastBW (sock.m_lastBW),
-  m_pType (sock.m_pType),
-  m_fType (sock.m_fType),
-  m_IsCount (sock.m_IsCount)
+TcpWestwood::TcpWestwood (const TcpWestwood& sock)
+    : TcpNewReno (sock)
+    , m_currentBW (sock.m_currentBW)
+    , m_lastSampleBW (sock.m_lastSampleBW)
+    , m_lastBW (sock.m_lastBW)
+    , m_pType (sock.m_pType)
+    , m_fType (sock.m_fType)
+    , m_IsCount (sock.m_IsCount)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_LOGIC ("Invoked the copy constructor");
@@ -94,8 +97,7 @@ TcpWestwood::~TcpWestwood (void)
 }
 
 void
-TcpWestwood::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked,
-                        const Time& rtt)
+TcpWestwood::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked, const Time& rtt)
 {
   NS_LOG_FUNCTION (this << tcb << packetsAcked << rtt);
 
@@ -117,14 +119,13 @@ TcpWestwood::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked,
         {
           m_IsCount = true;
           m_bwEstimateEvent.Cancel ();
-          m_bwEstimateEvent = Simulator::Schedule (rtt, &TcpWestwood::EstimateBW,
-                                                   this, rtt, tcb);
+          m_bwEstimateEvent = Simulator::Schedule (rtt, &TcpWestwood::EstimateBW, this, rtt, tcb);
         }
     }
 }
 
 void
-TcpWestwood::EstimateBW (const Time &rtt, Ptr<TcpSocketState> tcb)
+TcpWestwood::EstimateBW (const Time& rtt, Ptr<TcpSocketState> tcb)
 {
   NS_LOG_FUNCTION (this);
 
@@ -135,9 +136,11 @@ TcpWestwood::EstimateBW (const Time &rtt, Ptr<TcpSocketState> tcb)
       Time currentAck = Simulator::Now ();
 
       NS_ABORT_MSG_IF (currentAck == m_lastAck,
-        "This violates a model assumption and would lead to divide-by-zero; please report to ns-3 maintainers if this occurs.");
+                       "This violates a model assumption and would lead to divide-by-zero; please "
+                       "report to ns-3 maintainers if this occurs.");
 
-      m_currentBW = DataRate (m_ackedSegments * tcb->m_segmentSize * 8.0 / (currentAck - m_lastAck).GetSeconds ());
+      m_currentBW = DataRate (m_ackedSegments * tcb->m_segmentSize * 8.0
+                              / (currentAck - m_lastAck).GetSeconds ());
       m_lastAck = currentAck;
     }
   else if (m_pType == TcpWestwood::WESTWOODPLUS)
@@ -166,14 +169,12 @@ TcpWestwood::EstimateBW (const Time &rtt, Ptr<TcpSocketState> tcb)
 }
 
 uint32_t
-TcpWestwood::GetSsThresh (Ptr<const TcpSocketState> tcb,
-                          [[maybe_unused]] uint32_t bytesInFlight)
+TcpWestwood::GetSsThresh (Ptr<const TcpSocketState> tcb, [[maybe_unused]] uint32_t bytesInFlight)
 {
   uint32_t ssThresh = static_cast<uint32_t> ((m_currentBW * tcb->m_minRtt) / 8.0);
 
-  NS_LOG_LOGIC ("CurrentBW: " << m_currentBW <<
-                " minRtt: " << tcb->m_minRtt <<
-                " ssThresh: " << ssThresh);
+  NS_LOG_LOGIC ("CurrentBW: " << m_currentBW << " minRtt: " << tcb->m_minRtt
+                              << " ssThresh: " << ssThresh);
 
   return std::max (2 * tcb->m_segmentSize, ssThresh);
 }

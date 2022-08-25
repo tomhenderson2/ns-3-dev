@@ -23,8 +23,8 @@
 
 #include "ns3/wifi-information-element.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief The VHT Operation Information Element
  * \ingroup wifi
@@ -65,19 +65,22 @@ public:
   /**
    * Set the Channel Center Frequency Segment 0 field in the VHT Operation information element.
    *
-   * \param channelCenterFrequencySegment0 the Channel Center Frequency Segment 0 field in the VHT Operation information element
+   * \param channelCenterFrequencySegment0 the Channel Center Frequency Segment 0 field in the VHT
+   * Operation information element
    */
   void SetChannelCenterFrequencySegment0 (uint8_t channelCenterFrequencySegment0);
   /**
    * Set the Channel Center Frequency Segment 1 field in the VHT Operation information element.
    *
-   * \param channelCenterFrequencySegment1 the Channel Center Frequency Segment 1 field in the VHT Operation information element
+   * \param channelCenterFrequencySegment1 the Channel Center Frequency Segment 1 field in the VHT
+   * Operation information element
    */
   void SetChannelCenterFrequencySegment1 (uint8_t channelCenterFrequencySegment1);
   /**
    * Set the Basic VHT-MCS and NSS field in the VHT Operation information element.
    *
-   * \param basicVhtMcsAndNssSet the Basic VHT-MCS and NSS field in the VHT Operation information element
+   * \param basicVhtMcsAndNssSet the Basic VHT-MCS and NSS field in the VHT Operation information
+   * element
    */
   void SetBasicVhtMcsAndNssSet (uint16_t basicVhtMcsAndNssSet);
   /**
@@ -114,14 +117,13 @@ public:
    */
   uint16_t GetBasicVhtMcsAndNssSet (void) const;
 
-
 private:
-  //VHT Operation Information
+  // VHT Operation Information
   uint8_t m_channelWidth; ///< channel width
   uint8_t m_channelCenterFrequencySegment0; ///< channel center frequency segment 0
   uint8_t m_channelCenterFrequencySegment1; ///< channel center frequency segment 1
 
-  //Basic VHT-MCS and NSS Set
+  // Basic VHT-MCS and NSS Set
   uint16_t m_basicVhtMcsAndNssSet; ///< basic VHT MCS NSS set
 
   /// This is used to decide whether this element should be added to the frame or not
@@ -136,8 +138,8 @@ private:
  *
  * \returns output stream
  */
-std::ostream &operator << (std::ostream &os, const VhtOperation &VhtOperation);
+std::ostream& operator<< (std::ostream& os, const VhtOperation& VhtOperation);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* VHT_OPERATION_H */

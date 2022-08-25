@@ -20,11 +20,12 @@
  *         Nicola Baldo (wrote building-container.cc based on node-container.cc)
  */
 #include "building-container.h"
+
 #include "ns3/building-list.h"
 #include "ns3/names.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 BuildingContainer::BuildingContainer ()
 {
 }

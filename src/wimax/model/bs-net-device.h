@@ -22,18 +22,18 @@
 #ifndef WIMAX_BS_NET_DEVICE_H
 #define WIMAX_BS_NET_DEVICE_H
 
-#include "wimax-net-device.h"
-#include "ns3/event-id.h"
-#include "wimax-connection.h"
-#include "ns3/nstime.h"
-#include "ns3/mac48-address.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/bs-service-flow-manager.h"
 #include "dl-mac-messages.h"
 #include "ipcs-classifier.h"
+#include "ns3/bs-service-flow-manager.h"
+#include "ns3/event-id.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/mac48-address.h"
+#include "ns3/nstime.h"
+#include "wimax-connection.h"
+#include "wimax-net-device.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 class Packet;
 class SSRecord;
@@ -89,9 +89,7 @@ public:
    * \param uplinkScheduler uplink scheduler
    * \param bsScheduler bs scheduler
    */
-  BaseStationNetDevice (Ptr<Node> node,
-                        Ptr<WimaxPhy> phy,
-                        Ptr<UplinkScheduler> uplinkScheduler,
+  BaseStationNetDevice (Ptr<Node> node, Ptr<WimaxPhy> phy, Ptr<UplinkScheduler> uplinkScheduler,
                         Ptr<BSScheduler> bsScheduler);
   ~BaseStationNetDevice (void);
   /**
@@ -262,7 +260,7 @@ public:
    * \param connection the connection to be used
    * \return true if successful
    */
-  bool Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType, Ptr<WimaxConnection> connection);
+  bool Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType, Ptr<WimaxConnection> connection);
   /**
    * \param cid connection ID
    * \returns a pointer to the connection
@@ -287,6 +285,7 @@ public:
    * \param sfm the service flow manager
    */
   void SetServiceFlowManager (Ptr<BsServiceFlowManager> sfm);
+
 private:
   virtual void DoDispose (void);
   /**
@@ -321,7 +320,8 @@ private:
    * \param protocolNumber protocol number
    * \returns true if successful
    */
-  bool DoSend (Ptr<Packet> packet, const Mac48Address& source, const Mac48Address& dest, uint16_t protocolNumber);
+  bool DoSend (Ptr<Packet> packet, const Mac48Address& source, const Mac48Address& dest,
+               uint16_t protocolNumber);
   /**
    * \brief Receive packet
    * \param packet to send
@@ -366,12 +366,12 @@ private:
    * \brief Send DL burst profiles
    * \param dcd burst profile
    */
-  void SetDlBurstProfiles (Dcd *dcd);
+  void SetDlBurstProfiles (Dcd* dcd);
   /**
    * \brief Send UL burst profiles
    * \param ucd burst profile
    */
-  void SetUlBurstProfiles (Ucd *ucd);
+  void SetUlBurstProfiles (Ucd* ucd);
 
   /**
    * \brief Mark uplink allocation start
@@ -443,7 +443,7 @@ private:
   uint8_t m_ulAllocationNumber; ///< to see UL burst number
   uint8_t m_rangingOppNumber; ///< current ranging TO number
 
-  CidFactory *m_cidFactory; ///< the CID factory
+  CidFactory* m_cidFactory; ///< the CID factory
 
   uint32_t m_allocationStartTime; ///< allocation start time
 
@@ -457,7 +457,8 @@ private:
   Time m_psDuration; ///< ps duration
   Time m_symbolDuration; ///< symbol duration
 
-  TracedCallback<Ptr<const Packet>, Mac48Address, Cid> m_traceBSRx; ///< the base station receive trace callback
+  TracedCallback<Ptr<const Packet>, Mac48Address, Cid>
+      m_traceBSRx; ///< the base station receive trace callback
 
   /**
    * The trace source fired when packets come into the "top" of the device
@@ -465,7 +466,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsTxTrace; ///< the base station transmit trace callback
+  TracedCallback<Ptr<const Packet>> m_bsTxTrace; ///< the base station transmit trace callback
 
   /**
    * The trace source fired when packets coming into the "top" of the device
@@ -473,7 +474,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsTxDropTrace; ///< base station transmit drop trace callback
+  TracedCallback<Ptr<const Packet>> m_bsTxDropTrace; ///< base station transmit drop trace callback
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -482,7 +483,8 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsPromiscRxTrace; ///< base station promiscious receive trace callback
+  TracedCallback<Ptr<const Packet>>
+      m_bsPromiscRxTrace; ///< base station promiscious receive trace callback
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -491,7 +493,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsRxTrace; ///< base station receive trace callback
+  TracedCallback<Ptr<const Packet>> m_bsRxTrace; ///< base station receive trace callback
 
   /**
    * The trace source fired when packets coming into the "top" of the device
@@ -499,7 +501,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsRxDropTrace; ///< base station receive drop trace callback
+  TracedCallback<Ptr<const Packet>> m_bsRxDropTrace; ///< base station receive drop trace callback
 };
 
 } // namespace ns3

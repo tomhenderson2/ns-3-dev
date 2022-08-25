@@ -19,13 +19,15 @@
  */
 
 #include "reduced-neighbor-report.h"
-#include "wifi-phy-operating-channel.h"
+
 #include "ns3/abort.h"
 #include "ns3/address-utils.h"
+#include "wifi-phy-operating-channel.h"
+
 #include <iterator>
 
-namespace ns3 {
-
+namespace ns3
+{
 ReducedNeighborReport::ReducedNeighborReport ()
 {
 }
@@ -73,13 +75,13 @@ ReducedNeighborReport::SetOperatingChannel (std::size_t nbrApInfoId,
     case WIFI_PHY_BAND_5GHZ:
       if (channel.GetWidth () == 20)
         {
-          if (channelNumber == 36 || channelNumber == 40
-              || channelNumber == 44 || channelNumber == 48)
+          if (channelNumber == 36 || channelNumber == 40 || channelNumber == 44
+              || channelNumber == 48)
             {
               operatingClass = 115;
             }
-          else if (channelNumber == 52 || channelNumber == 56
-                   || channelNumber == 60 || channelNumber == 64)
+          else if (channelNumber == 52 || channelNumber == 56 || channelNumber == 60
+                   || channelNumber == 64)
             {
               operatingClass = 118;
             }
@@ -112,8 +114,8 @@ ReducedNeighborReport::SetOperatingChannel (std::size_t nbrApInfoId,
             {
               operatingClass = 122;
             }
-          else if (channelNumber == 151 || channelNumber == 159
-                   || channelNumber == 167 || channelNumber == 175)
+          else if (channelNumber == 151 || channelNumber == 159 || channelNumber == 167
+                   || channelNumber == 175)
             {
               operatingClass = 126;
             }
@@ -159,8 +161,9 @@ ReducedNeighborReport::SetOperatingChannel (std::size_t nbrApInfoId,
     }
 
   NS_ABORT_MSG_IF (operatingClass == 0, "Operating class not found for channel number "
-                   << channelNumber << " width " << channel.GetWidth () << " MHz "
-                   << "band " << channel.GetPhyBand ());
+                                            << channelNumber << " width " << channel.GetWidth ()
+                                            << " MHz "
+                                            << "band " << channel.GetPhyBand ());
 
   // find the primary channel number
   uint16_t startingFreq = 0;
@@ -275,8 +278,7 @@ ReducedNeighborReport::GetOperatingChannel (std::size_t nbrApInfoId) const
 
   for (const auto& channel : WifiPhyOperatingChannel::m_frequencyChannels)
     {
-      if (std::get<2> (channel) == width
-          && std::get<3> (channel) == WIFI_PHY_OFDM_CHANNEL
+      if (std::get<2> (channel) == width && std::get<3> (channel) == WIFI_PHY_OFDM_CHANNEL
           && std::get<4> (channel) == band
           && primaryChannelCenterFrequency > std::get<1> (channel) - width / 2
           && primaryChannelCenterFrequency < std::get<1> (channel) + width / 2)
@@ -313,7 +315,8 @@ ReducedNeighborReport::AddTbttInformationField (std::size_t nbrApInfoId)
   m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.push_back (TbttInformation ());
 
   // set the TBTT Information Count field
-  m_nbrApInfoFields.at (nbrApInfoId).tbttInfoHdr.tbttInfoCount = m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size () - 1;
+  m_nbrApInfoFields.at (nbrApInfoId).tbttInfoHdr.tbttInfoCount
+      = m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size () - 1;
 }
 
 void
@@ -321,22 +324,16 @@ ReducedNeighborReport::WriteTbttInformationLength (std::size_t nbrApInfoId) cons
 {
   NS_ASSERT (nbrApInfoId < m_nbrApInfoFields.size ());
 
-  uint8_t length = 0;  // reserved value
+  uint8_t length = 0; // reserved value
 
   auto it = std::next (m_nbrApInfoFields.begin (), nbrApInfoId);
 
-  if (it->hasBssid
-      && !it->hasShortSsid
-      && !it->hasBssParams
-      && !it->has20MHzPsd
+  if (it->hasBssid && !it->hasShortSsid && !it->hasBssParams && !it->has20MHzPsd
       && !it->hasMldParams)
     {
       length = 7;
     }
-  else if (it->hasBssid
-           && it->hasShortSsid
-           && it->hasBssParams
-           && it->has20MHzPsd
+  else if (it->hasBssid && it->hasShortSsid && it->hasBssParams && it->has20MHzPsd
            && it->hasMldParams)
     {
       length = 16;
@@ -374,8 +371,8 @@ ReducedNeighborReport::ReadTbttInformationLength (std::size_t nbrApInfoId)
       it->hasMldParams = true;
       break;
     default:
-      NS_ABORT_MSG ("Unsupported TBTT Information Length value: "
-                    << it->tbttInfoHdr.tbttInfoLength);
+      NS_ABORT_MSG (
+          "Unsupported TBTT Information Length value: " << it->tbttInfoHdr.tbttInfoLength);
     }
 }
 
@@ -436,7 +433,8 @@ ReducedNeighborReport::GetShortSsid (std::size_t nbrApInfoId, std::size_t index)
 }
 
 void
-ReducedNeighborReport::SetBssParameters (std::size_t nbrApInfoId, std::size_t index, uint8_t bssParameters)
+ReducedNeighborReport::SetBssParameters (std::size_t nbrApInfoId, std::size_t index,
+                                         uint8_t bssParameters)
 {
   NS_ASSERT (nbrApInfoId < m_nbrApInfoFields.size ());
   NS_ASSERT (index < m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size ());
@@ -492,8 +490,8 @@ ReducedNeighborReport::GetPsd20MHz (std::size_t nbrApInfoId, std::size_t index) 
 }
 
 void
-ReducedNeighborReport::SetMldParameters (std::size_t nbrApInfoId, std::size_t index,
-                                         uint8_t mldId, uint8_t linkId, uint8_t changeCount)
+ReducedNeighborReport::SetMldParameters (std::size_t nbrApInfoId, std::size_t index, uint8_t mldId,
+                                         uint8_t linkId, uint8_t changeCount)
 {
   NS_ASSERT (nbrApInfoId < m_nbrApInfoFields.size ());
   NS_ASSERT (index < m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size ());
@@ -529,7 +527,8 @@ ReducedNeighborReport::GetLinkId (std::size_t nbrApInfoId, std::size_t index) co
   NS_ASSERT (HasMldParameters (nbrApInfoId));
   NS_ASSERT (index < m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size ());
 
-  return m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.at (index).mldParameters.linkId & 0x0f;
+  return m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.at (index).mldParameters.linkId
+         & 0x0f;
 }
 
 uint8_t
@@ -579,7 +578,7 @@ ReducedNeighborReport::GetInformationFieldSize () const
 void
 ReducedNeighborReport::SerializeInformationField (Buffer::Iterator start) const
 {
-  for (std::size_t id = 0; id < m_nbrApInfoFields.size (); ++ id)
+  for (std::size_t id = 0; id < m_nbrApInfoFields.size (); ++id)
     {
       WriteTbttInformationLength (id);
     }
@@ -681,11 +680,16 @@ ReducedNeighborReport::DeserializeInformationField (Buffer::Iterator start, uint
             }
           if (m_nbrApInfoFields.back ().hasMldParams)
             {
-              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.mldId = i.ReadU8 ();
+              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.mldId
+                  = i.ReadU8 ();
               uint16_t other = i.ReadLsbtohU16 ();
               count += 3;
-              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.linkId = other & 0x000f;
-              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.bssParamsChangeCount = (other >> 4) & 0x00ff;
+              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.linkId
+                  = other & 0x000f;
+              m_nbrApInfoFields.back ()
+                  .tbttInformationSet.back ()
+                  .mldParameters.bssParamsChangeCount
+                  = (other >> 4) & 0x00ff;
             }
         }
     }
@@ -693,4 +697,4 @@ ReducedNeighborReport::DeserializeInformationField (Buffer::Iterator start, uint
   return count;
 }
 
-} //namespace ns3
+} // namespace ns3

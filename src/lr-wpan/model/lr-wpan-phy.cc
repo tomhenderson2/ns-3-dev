@@ -20,115 +20,100 @@
  *  Sascha Alexander Jopen <jopen@cs.uni-bonn.de>
  */
 #include "lr-wpan-phy.h"
+
+#include "lr-wpan-error-model.h"
 #include "lr-wpan-lqi-tag.h"
+#include "lr-wpan-net-device.h"
 #include "lr-wpan-spectrum-signal-parameters.h"
 #include "lr-wpan-spectrum-value-helper.h"
-#include "lr-wpan-error-model.h"
-#include "lr-wpan-net-device.h"
-#include <ns3/log.h>
+
 #include <ns3/abort.h>
-#include <ns3/simulator.h>
-#include <ns3/spectrum-value.h>
 #include <ns3/antenna-model.h>
-#include <ns3/mobility-model.h>
-#include <ns3/spectrum-channel.h>
-#include <ns3/packet.h>
-#include <ns3/packet-burst.h>
-#include <ns3/net-device.h>
-#include <ns3/random-variable-stream.h>
 #include <ns3/double.h>
+#include <ns3/log.h>
+#include <ns3/mobility-model.h>
+#include <ns3/net-device.h>
+#include <ns3/packet-burst.h>
+#include <ns3/packet.h>
+#include <ns3/random-variable-stream.h>
+#include <ns3/simulator.h>
+#include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-value.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LrWpanPhy");
 
 NS_OBJECT_ENSURE_REGISTERED (LrWpanPhy);
 
 // Table 22 in section 6.4.1 of ieee802.15.4
 const uint32_t LrWpanPhy::aMaxPhyPacketSize = 127; // max PSDU in octets
-const uint32_t LrWpanPhy::aTurnaroundTime = 12;  // RX-to-TX or TX-to-RX in symbol periods
+const uint32_t LrWpanPhy::aTurnaroundTime = 12; // RX-to-TX or TX-to-RX in symbol periods
 
 // IEEE802.15.4-2006 Table 1 in section 6.1.1. and IEEE 802.15.4c-2009, IEEE 802.15.4d-2009
 // The index follows LrWpanPhyOption (kb/s and ksymbol/s)
-const LrWpanPhyDataAndSymbolRates
-LrWpanPhy::dataSymbolRates[IEEE_802_15_4_INVALID_PHY_OPTION] = {
-  { 20.0, 20.0},
-  { 40.0, 40.0},
-  { 20.0, 20.0},
-  { 250.0, 12.5},
-  { 250.0, 50.0},
-  { 250.0, 62.5},
-  { 100.0, 25.0},
-  { 250.0, 62.5},
-  { 250.0, 62.5}};
+const LrWpanPhyDataAndSymbolRates LrWpanPhy::dataSymbolRates[IEEE_802_15_4_INVALID_PHY_OPTION]
+    = { { 20.0, 20.0 },  { 40.0, 40.0 },  { 20.0, 20.0 },  { 250.0, 12.5 }, { 250.0, 50.0 },
+        { 250.0, 62.5 }, { 100.0, 25.0 }, { 250.0, 62.5 }, { 250.0, 62.5 } };
 // IEEE802.15.4-2006,IEEE 802.15.4c-2009, IEEE 802.15.4d-2009  Table 19 and Table 20 in section 6.3.
 // The PHR is 1 octet and it follows phySymbolsPerOctet in Table 23
 // The index follows LrWpanPhyOption
 const LrWpanPhyPpduHeaderSymbolNumber
-LrWpanPhy::ppduHeaderSymbolNumbers[IEEE_802_15_4_INVALID_PHY_OPTION] = {
-  { 32.0, 8.0, 8.0},
-  { 32.0, 8.0, 8.0},
-  { 32.0, 8.0, 8.0},
-  { 2.0, 1.0, 0.4},
-  { 6.0, 1.0, 1.6},
-  { 8.0, 2.0, 2.0},
-  { 8.0, 2.0, 2.0},
-  { 8.0, 2.0, 2.0},
-  { 8.0, 2.0, 2.0}};
+    LrWpanPhy::ppduHeaderSymbolNumbers[IEEE_802_15_4_INVALID_PHY_OPTION]
+    = { { 32.0, 8.0, 8.0 }, { 32.0, 8.0, 8.0 }, { 32.0, 8.0, 8.0 },
+        { 2.0, 1.0, 0.4 },  { 6.0, 1.0, 1.6 },  { 8.0, 2.0, 2.0 },
+        { 8.0, 2.0, 2.0 },  { 8.0, 2.0, 2.0 },  { 8.0, 2.0, 2.0 } };
 
 TypeId
 LrWpanPhy::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LrWpanPhy")
-    .SetParent<SpectrumPhy> ()
-    .SetGroupName ("LrWpan")
-    .AddConstructor<LrWpanPhy> ()
-    .AddTraceSource ("TrxStateValue",
-                     "The state of the transceiver",
-                     MakeTraceSourceAccessor (&LrWpanPhy::m_trxState),
-                     "ns3::TracedValueCallback::LrWpanPhyEnumeration")
-    .AddTraceSource ("TrxState",
-                     "The state of the transceiver",
-                     MakeTraceSourceAccessor (&LrWpanPhy::m_trxStateLogger),
-                     "ns3::LrWpanPhy::StateTracedCallback")
-    .AddTraceSource ("PhyTxBegin",
-                     "Trace source indicating a packet has "
-                     "begun transmitting over the channel medium",
-                     MakeTraceSourceAccessor (&LrWpanPhy::m_phyTxBeginTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyTxEnd",
-                     "Trace source indicating a packet has been "
-                     "completely transmitted over the channel.",
-                     MakeTraceSourceAccessor (&LrWpanPhy::m_phyTxEndTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyTxDrop",
-                     "Trace source indicating a packet has been "
-                     "dropped by the device during transmission",
-                     MakeTraceSourceAccessor (&LrWpanPhy::m_phyTxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyRxBegin",
-                     "Trace source indicating a packet has begun "
-                     "being received from the channel medium by the device",
-                     MakeTraceSourceAccessor (&LrWpanPhy::m_phyRxBeginTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyRxEnd",
-                     "Trace source indicating a packet has been "
-                     "completely received from the channel medium "
-                     "by the device",
-                     MakeTraceSourceAccessor (&LrWpanPhy::m_phyRxEndTrace),
-                     "ns3::Packet::SinrTracedCallback")
-    .AddTraceSource ("PhyRxDrop",
-                     "Trace source indicating a packet has been "
-                     "dropped by the device during reception",
-                     MakeTraceSourceAccessor (&LrWpanPhy::m_phyRxDropTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+                          .SetParent<SpectrumPhy> ()
+                          .SetGroupName ("LrWpan")
+                          .AddConstructor<LrWpanPhy> ()
+                          .AddTraceSource ("TrxStateValue", "The state of the transceiver",
+                                           MakeTraceSourceAccessor (&LrWpanPhy::m_trxState),
+                                           "ns3::TracedValueCallback::LrWpanPhyEnumeration")
+                          .AddTraceSource ("TrxState", "The state of the transceiver",
+                                           MakeTraceSourceAccessor (&LrWpanPhy::m_trxStateLogger),
+                                           "ns3::LrWpanPhy::StateTracedCallback")
+                          .AddTraceSource ("PhyTxBegin",
+                                           "Trace source indicating a packet has "
+                                           "begun transmitting over the channel medium",
+                                           MakeTraceSourceAccessor (&LrWpanPhy::m_phyTxBeginTrace),
+                                           "ns3::Packet::TracedCallback")
+                          .AddTraceSource ("PhyTxEnd",
+                                           "Trace source indicating a packet has been "
+                                           "completely transmitted over the channel.",
+                                           MakeTraceSourceAccessor (&LrWpanPhy::m_phyTxEndTrace),
+                                           "ns3::Packet::TracedCallback")
+                          .AddTraceSource ("PhyTxDrop",
+                                           "Trace source indicating a packet has been "
+                                           "dropped by the device during transmission",
+                                           MakeTraceSourceAccessor (&LrWpanPhy::m_phyTxDropTrace),
+                                           "ns3::Packet::TracedCallback")
+                          .AddTraceSource ("PhyRxBegin",
+                                           "Trace source indicating a packet has begun "
+                                           "being received from the channel medium by the device",
+                                           MakeTraceSourceAccessor (&LrWpanPhy::m_phyRxBeginTrace),
+                                           "ns3::Packet::TracedCallback")
+                          .AddTraceSource ("PhyRxEnd",
+                                           "Trace source indicating a packet has been "
+                                           "completely received from the channel medium "
+                                           "by the device",
+                                           MakeTraceSourceAccessor (&LrWpanPhy::m_phyRxEndTrace),
+                                           "ns3::Packet::SinrTracedCallback")
+                          .AddTraceSource ("PhyRxDrop",
+                                           "Trace source indicating a packet has been "
+                                           "dropped by the device during reception",
+                                           MakeTraceSourceAccessor (&LrWpanPhy::m_phyRxDropTrace),
+                                           "ns3::Packet::TracedCallback");
   return tid;
 }
 
 LrWpanPhy::LrWpanPhy (void)
-  : m_edRequest (),
-    m_setTRXState ()
+    : m_edRequest ()
+    , m_setTRXState ()
 {
   m_trxState = IEEE_802_15_4_PHY_TRX_OFF;
   m_trxStatePending = IEEE_802_15_4_PHY_IDLE;
@@ -143,12 +128,12 @@ LrWpanPhy::LrWpanPhy (void)
   m_random->SetAttribute ("Min", DoubleValue (0.0));
   m_random->SetAttribute ("Max", DoubleValue (1.0));
 
-
   ChangeTrxState (IEEE_802_15_4_PHY_TRX_OFF);
 }
 
 LrWpanPhy::~LrWpanPhy (void)
-{}
+{
+}
 
 void
 LrWpanPhy::DoDispose (void)
@@ -167,13 +152,16 @@ LrWpanPhy::DoDispose (void)
   m_noise = 0;
   m_signal = 0;
   m_errorModel = 0;
-  m_pdDataIndicationCallback = MakeNullCallback< void, uint32_t, Ptr<Packet>, uint8_t > ();
-  m_pdDataConfirmCallback = MakeNullCallback< void, LrWpanPhyEnumeration > ();
-  m_plmeCcaConfirmCallback = MakeNullCallback< void, LrWpanPhyEnumeration > ();
-  m_plmeEdConfirmCallback = MakeNullCallback< void, LrWpanPhyEnumeration,uint8_t > ();
-  m_plmeGetAttributeConfirmCallback = MakeNullCallback< void, LrWpanPhyEnumeration, LrWpanPibAttributeIdentifier, LrWpanPhyPibAttributes* > ();
-  m_plmeSetTRXStateConfirmCallback = MakeNullCallback< void, LrWpanPhyEnumeration > ();
-  m_plmeSetAttributeConfirmCallback = MakeNullCallback< void, LrWpanPhyEnumeration, LrWpanPibAttributeIdentifier > ();
+  m_pdDataIndicationCallback = MakeNullCallback<void, uint32_t, Ptr<Packet>, uint8_t> ();
+  m_pdDataConfirmCallback = MakeNullCallback<void, LrWpanPhyEnumeration> ();
+  m_plmeCcaConfirmCallback = MakeNullCallback<void, LrWpanPhyEnumeration> ();
+  m_plmeEdConfirmCallback = MakeNullCallback<void, LrWpanPhyEnumeration, uint8_t> ();
+  m_plmeGetAttributeConfirmCallback
+      = MakeNullCallback<void, LrWpanPhyEnumeration, LrWpanPibAttributeIdentifier,
+                         LrWpanPhyPibAttributes*> ();
+  m_plmeSetTRXStateConfirmCallback = MakeNullCallback<void, LrWpanPhyEnumeration> ();
+  m_plmeSetAttributeConfirmCallback
+      = MakeNullCallback<void, LrWpanPhyEnumeration, LrWpanPibAttributeIdentifier> ();
 
   SpectrumPhy::DoDispose ();
 }
@@ -185,14 +173,12 @@ LrWpanPhy::GetDevice (void) const
   return m_device;
 }
 
-
 Ptr<MobilityModel>
 LrWpanPhy::GetMobility (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_mobility;
 }
-
 
 void
 LrWpanPhy::SetDevice (Ptr<NetDevice> d)
@@ -201,14 +187,12 @@ LrWpanPhy::SetDevice (Ptr<NetDevice> d)
   m_device = d;
 }
 
-
 void
 LrWpanPhy::SetMobility (Ptr<MobilityModel> m)
 {
   NS_LOG_FUNCTION (this << m);
   m_mobility = m;
 }
-
 
 void
 LrWpanPhy::SetChannel (Ptr<SpectrumChannel> c)
@@ -217,14 +201,12 @@ LrWpanPhy::SetChannel (Ptr<SpectrumChannel> c)
   m_channel = c;
 }
 
-
 Ptr<SpectrumChannel>
 LrWpanPhy::GetChannel (void)
 {
   NS_LOG_FUNCTION (this);
   return m_channel;
 }
-
 
 Ptr<const SpectrumModel>
 LrWpanPhy::GetRxSpectrumModel (void) const
@@ -264,11 +246,15 @@ LrWpanPhy::StartRx (Ptr<SpectrumSignalParameters> spectrumRxParams)
     {
       // Update the average receive power during ED.
       Time now = Simulator::Now ();
-      m_edPower.averagePower += LrWpanSpectrumValueHelper::TotalAvgPower (m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel) * (now - m_edPower.lastUpdate).GetTimeStep () / m_edPower.measurementLength.GetTimeStep ();
+      m_edPower.averagePower += LrWpanSpectrumValueHelper::TotalAvgPower (
+                                    m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel)
+                                * (now - m_edPower.lastUpdate).GetTimeStep ()
+                                / m_edPower.measurementLength.GetTimeStep ();
       m_edPower.lastUpdate = now;
     }
 
-  Ptr<LrWpanSpectrumSignalParameters> lrWpanRxParams = DynamicCast<LrWpanSpectrumSignalParameters> (spectrumRxParams);
+  Ptr<LrWpanSpectrumSignalParameters> lrWpanRxParams
+      = DynamicCast<LrWpanSpectrumSignalParameters> (spectrumRxParams);
 
   if (!lrWpanRxParams)
     {
@@ -278,7 +264,8 @@ LrWpanPhy::StartRx (Ptr<SpectrumSignalParameters> spectrumRxParams)
       // Update peak power if CCA is in progress.
       if (!m_ccaRequest.IsExpired ())
         {
-          double power = LrWpanSpectrumValueHelper::TotalAvgPower (m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel);
+          double power = LrWpanSpectrumValueHelper::TotalAvgPower (
+              m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel);
           if (m_ccaPeakPower < power)
             {
               m_ccaPeakPower = power;
@@ -311,12 +298,20 @@ LrWpanPhy::StartRx (Ptr<SpectrumSignalParameters> spectrumRxParams)
 
       // Add any incoming packet to the current interference before checking the
       // SINR.
-      NS_LOG_DEBUG (this << " receiving packet with power: " << 10 * log10 (LrWpanSpectrumValueHelper::TotalAvgPower (lrWpanRxParams->psd, m_phyPIBAttributes.phyCurrentChannel)) + 30 << "dBm");
+      NS_LOG_DEBUG (this << " receiving packet with power: "
+                         << 10
+                                    * log10 (LrWpanSpectrumValueHelper::TotalAvgPower (
+                                        lrWpanRxParams->psd, m_phyPIBAttributes.phyCurrentChannel))
+                                + 30
+                         << "dBm");
       m_signal->AddSignal (lrWpanRxParams->psd);
       Ptr<SpectrumValue> interferenceAndNoise = m_signal->GetSignalPsd ();
       *interferenceAndNoise -= *lrWpanRxParams->psd;
       *interferenceAndNoise += *m_noise;
-      double sinr = LrWpanSpectrumValueHelper::TotalAvgPower (lrWpanRxParams->psd, m_phyPIBAttributes.phyCurrentChannel) / LrWpanSpectrumValueHelper::TotalAvgPower (interferenceAndNoise, m_phyPIBAttributes.phyCurrentChannel);
+      double sinr = LrWpanSpectrumValueHelper::TotalAvgPower (lrWpanRxParams->psd,
+                                                              m_phyPIBAttributes.phyCurrentChannel)
+                    / LrWpanSpectrumValueHelper::TotalAvgPower (
+                        interferenceAndNoise, m_phyPIBAttributes.phyCurrentChannel);
 
       // Std. 802.15.4-2006, appendix E, Figure E.2
       // At SNR < -5 the BER is less than 10e-1.
@@ -361,7 +356,8 @@ LrWpanPhy::StartRx (Ptr<SpectrumSignalParameters> spectrumRxParams)
   // Update peak power if CCA is in progress.
   if (!m_ccaRequest.IsExpired ())
     {
-      double power = LrWpanSpectrumValueHelper::TotalAvgPower (m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel);
+      double power = LrWpanSpectrumValueHelper::TotalAvgPower (
+          m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel);
       if (m_ccaPeakPower < power)
         {
           m_ccaPeakPower = power;
@@ -395,7 +391,10 @@ LrWpanPhy::CheckInterference (void)
           Ptr<SpectrumValue> interferenceAndNoise = m_signal->GetSignalPsd ();
           *interferenceAndNoise -= *currentRxParams->psd;
           *interferenceAndNoise += *m_noise;
-          double sinr = LrWpanSpectrumValueHelper::TotalAvgPower (currentRxParams->psd, m_phyPIBAttributes.phyCurrentChannel) / LrWpanSpectrumValueHelper::TotalAvgPower (interferenceAndNoise, m_phyPIBAttributes.phyCurrentChannel);
+          double sinr = LrWpanSpectrumValueHelper::TotalAvgPower (
+                            currentRxParams->psd, m_phyPIBAttributes.phyCurrentChannel)
+                        / LrWpanSpectrumValueHelper::TotalAvgPower (
+                            interferenceAndNoise, m_phyPIBAttributes.phyCurrentChannel);
           double per = 1.0 - m_errorModel->GetChunkSuccessRate (sinr, chunkSize);
 
           // The LQI is the total packet success rate scaled to 0-255.
@@ -431,7 +430,10 @@ LrWpanPhy::EndRx (Ptr<SpectrumSignalParameters> par)
     {
       // Update the average receive power during ED.
       Time now = Simulator::Now ();
-      m_edPower.averagePower += LrWpanSpectrumValueHelper::TotalAvgPower (m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel) * (now - m_edPower.lastUpdate).GetTimeStep () / m_edPower.measurementLength.GetTimeStep ();
+      m_edPower.averagePower += LrWpanSpectrumValueHelper::TotalAvgPower (
+                                    m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel)
+                                * (now - m_edPower.lastUpdate).GetTimeStep ()
+                                / m_edPower.measurementLength.GetTimeStep ();
       m_edPower.lastUpdate = now;
     }
 
@@ -446,7 +448,8 @@ LrWpanPhy::EndRx (Ptr<SpectrumSignalParameters> par)
 
   if (!params)
     {
-      NS_LOG_LOGIC ("Node: " << m_device->GetAddress () << " Removing interferent: " << *(par->psd));
+      NS_LOG_LOGIC ("Node: " << m_device->GetAddress ()
+                             << " Removing interferent: " << *(par->psd));
       return;
     }
 
@@ -520,7 +523,7 @@ LrWpanPhy::PdDataRequest (const uint32_t psduLength, Ptr<Packet> p)
     {
       if (m_trxState == IEEE_802_15_4_PHY_TX_ON)
         {
-          //send down
+          // send down
           NS_ASSERT (m_channel);
 
           // Remove a possible LQI tag from a previous transmission of the packet.
@@ -544,9 +547,8 @@ LrWpanPhy::PdDataRequest (const uint32_t psduLength, Ptr<Packet> p)
           ChangeTrxState (IEEE_802_15_4_PHY_BUSY_TX);
           return;
         }
-      else if ((m_trxState == IEEE_802_15_4_PHY_RX_ON)
-               || (m_trxState == IEEE_802_15_4_PHY_TRX_OFF)
-               || (m_trxState == IEEE_802_15_4_PHY_BUSY_TX) )
+      else if ((m_trxState == IEEE_802_15_4_PHY_RX_ON) || (m_trxState == IEEE_802_15_4_PHY_TRX_OFF)
+               || (m_trxState == IEEE_802_15_4_PHY_BUSY_TX))
         {
           if (!m_pdDataConfirmCallback.IsNull ())
             {
@@ -558,7 +560,8 @@ LrWpanPhy::PdDataRequest (const uint32_t psduLength, Ptr<Packet> p)
         }
       else
         {
-          NS_FATAL_ERROR ("This should be unreachable, or else state " << m_trxState << " should be added as a case");
+          NS_FATAL_ERROR ("This should be unreachable, or else state "
+                          << m_trxState << " should be added as a case");
         }
     }
   else
@@ -637,29 +640,29 @@ LrWpanPhy::PlmeGetAttributeRequest (LrWpanPibAttributeIdentifier id)
 
   switch (id)
     {
-      case phyCurrentChannel:
-      case phyChannelsSupported:
-      case phyTransmitPower:
-      case phyCCAMode:
-      case phyCurrentPage:
-      case phyMaxFrameDuration:
-      case phySHRDuration:
-      case phySymbolsPerOctet:
-        {
-          status = IEEE_802_15_4_PHY_SUCCESS;
-          break;
-        }
-      default:
-        {
-          status = IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE;
-          break;
-        }
+    case phyCurrentChannel:
+    case phyChannelsSupported:
+    case phyTransmitPower:
+    case phyCCAMode:
+    case phyCurrentPage:
+    case phyMaxFrameDuration:
+    case phySHRDuration:
+    case phySymbolsPerOctet:
+      {
+        status = IEEE_802_15_4_PHY_SUCCESS;
+        break;
+      }
+    default:
+      {
+        status = IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE;
+        break;
+      }
     }
   if (!m_plmeGetAttributeConfirmCallback.IsNull ())
     {
       LrWpanPhyPibAttributes retValue;
-      memcpy (&retValue, &m_phyPIBAttributes, sizeof(LrWpanPhyPibAttributes));
-      m_plmeGetAttributeConfirmCallback (status,id,&retValue);
+      memcpy (&retValue, &m_phyPIBAttributes, sizeof (LrWpanPhyPibAttributes));
+      m_plmeGetAttributeConfirmCallback (status, id, &retValue);
     }
 }
 
@@ -670,10 +673,8 @@ LrWpanPhy::PlmeSetTRXStateRequest (LrWpanPhyEnumeration state)
   NS_LOG_FUNCTION (this << state);
 
   // Check valid states (Table 14)
-  NS_ABORT_IF ( (state != IEEE_802_15_4_PHY_RX_ON)
-                && (state != IEEE_802_15_4_PHY_TRX_OFF)
-                && (state != IEEE_802_15_4_PHY_FORCE_TRX_OFF)
-                && (state != IEEE_802_15_4_PHY_TX_ON) );
+  NS_ABORT_IF ((state != IEEE_802_15_4_PHY_RX_ON) && (state != IEEE_802_15_4_PHY_TRX_OFF)
+               && (state != IEEE_802_15_4_PHY_FORCE_TRX_OFF) && (state != IEEE_802_15_4_PHY_TX_ON));
 
   NS_LOG_LOGIC ("Trying to set m_trxState from " << m_trxState << " to " << state);
   // this method always overrides previous state setting attempts
@@ -705,13 +706,12 @@ LrWpanPhy::PlmeSetTRXStateRequest (LrWpanPhyEnumeration state)
       return;
     }
 
-  if ( ((state == IEEE_802_15_4_PHY_RX_ON)
-        || (state == IEEE_802_15_4_PHY_TRX_OFF))
-       && (m_trxState == IEEE_802_15_4_PHY_BUSY_TX) )
+  if (((state == IEEE_802_15_4_PHY_RX_ON) || (state == IEEE_802_15_4_PHY_TRX_OFF))
+      && (m_trxState == IEEE_802_15_4_PHY_BUSY_TX))
     {
       NS_LOG_DEBUG ("Phy is busy; setting state pending to " << state);
       m_trxStatePending = state;
-      return;  // Send PlmeSetTRXStateConfirm later
+      return; // Send PlmeSetTRXStateConfirm later
     }
 
   // specification talks about being in RX_ON and having received
@@ -722,12 +722,12 @@ LrWpanPhy::PlmeSetTRXStateRequest (LrWpanPhyEnumeration state)
     {
       CancelEd (state);
 
-      if ((m_trxState == IEEE_802_15_4_PHY_BUSY_RX)
-          && (m_currentRxPacket.first) && (!m_currentRxPacket.second))
+      if ((m_trxState == IEEE_802_15_4_PHY_BUSY_RX) && (m_currentRxPacket.first)
+          && (!m_currentRxPacket.second))
         {
           NS_LOG_DEBUG ("Receiver has valid SFD; defer state change");
           m_trxStatePending = state;
-          return;  // Send PlmeSetTRXStateConfirm later
+          return; // Send PlmeSetTRXStateConfirm later
         }
       else if (m_trxState == IEEE_802_15_4_PHY_RX_ON || m_trxState == IEEE_802_15_4_PHY_TX_ON)
         {
@@ -749,8 +749,8 @@ LrWpanPhy::PlmeSetTRXStateRequest (LrWpanPhyEnumeration state)
         {
           if (m_currentRxPacket.first)
             {
-              //terminate reception if needed
-              //incomplete reception -- force packet discard
+              // terminate reception if needed
+              // incomplete reception -- force packet discard
               NS_LOG_DEBUG ("force TX_ON, terminate reception");
               m_currentRxPacket.second = true;
             }
@@ -770,7 +770,7 @@ LrWpanPhy::PlmeSetTRXStateRequest (LrWpanPhyEnumeration state)
           // Delay for turnaround time
           // TODO: Does it also take aTurnaroundTime to switch the transceiver state,
           //       even when the receiver is not busy? (6.9.2)
-          Time setTime = Seconds ( (double) aTurnaroundTime / GetDataOrSymbolRate (false));
+          Time setTime = Seconds ((double)aTurnaroundTime / GetDataOrSymbolRate (false));
           m_setTRXState = Simulator::Schedule (setTime, &LrWpanPhy::EndSetTRXState, this);
           return;
         }
@@ -805,8 +805,8 @@ LrWpanPhy::PlmeSetTRXStateRequest (LrWpanPhyEnumeration state)
         {
           NS_LOG_DEBUG ("force TRX_OFF, SUCCESS");
           if (m_currentRxPacket.first)
-            {   //terminate reception if needed
-                //incomplete reception -- force packet discard
+            { // terminate reception if needed
+              // incomplete reception -- force packet discard
               NS_LOG_DEBUG ("force TRX_OFF, terminate reception");
               m_currentRxPacket.second = true;
             }
@@ -835,7 +835,7 @@ LrWpanPhy::PlmeSetTRXStateRequest (LrWpanPhyEnumeration state)
           //       even when the transmitter is not busy? (6.9.1)
           m_trxStatePending = IEEE_802_15_4_PHY_RX_ON;
 
-          Time setTime = Seconds ( (double) aTurnaroundTime / GetDataOrSymbolRate (false));
+          Time setTime = Seconds ((double)aTurnaroundTime / GetDataOrSymbolRate (false));
           m_setTRXState = Simulator::Schedule (setTime, &LrWpanPhy::EndSetTRXState, this);
           return;
         }
@@ -859,7 +859,8 @@ LrWpanPhy::ChannelSupported (uint8_t channel)
   bool retValue = false;
 
   // Bits 0-26 (27 LSB)
-  if ((m_phyPIBAttributes.phyChannelsSupported[m_phyPIBAttributes.phyCurrentPage] & (1 << channel)) != 0)
+  if ((m_phyPIBAttributes.phyChannelsSupported[m_phyPIBAttributes.phyCurrentPage] & (1 << channel))
+      != 0)
     {
       return retValue = true;
     }
@@ -878,8 +879,7 @@ LrWpanPhy::PageSupported (uint8_t page)
   // TODO: Only O-QPSK 2.4GHz is supported in the LrWpanSpectrumModel
   //       we must limit the page until support for other modulation is added to the spectrum model.
   //
-  NS_ABORT_MSG_UNLESS (page == 0," Only Page 0 (2.4Ghz O-QPSK supported).");
-
+  NS_ABORT_MSG_UNLESS (page == 0, " Only Page 0 (2.4Ghz O-QPSK supported).");
 
   // IEEE 802.15.4-2006, Table 23 phyChannelsSupported   Bits 27-31  (5 MSB)
   uint8_t supportedPage = (m_phyPIBAttributes.phyChannelsSupported[page] >> 27) & (0x1F);
@@ -890,7 +890,6 @@ LrWpanPhy::PageSupported (uint8_t page)
     }
 
   return retValue;
-
 }
 
 void
@@ -903,274 +902,278 @@ LrWpanPhy::PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier id,
 
   switch (id)
     {
-      case phyCurrentPage:
-        {
-          if (!PageSupported (attribute->phyCurrentPage))
-            {
-              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-            }
-          else if (m_phyPIBAttributes.phyCurrentPage != attribute->phyCurrentPage)
-            {
+    case phyCurrentPage:
+      {
+        if (!PageSupported (attribute->phyCurrentPage))
+          {
+            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+          }
+        else if (m_phyPIBAttributes.phyCurrentPage != attribute->phyCurrentPage)
+          {
+            // Cancel a pending transceiver state change.
+            // Switch off the transceiver.
+            // TODO: Is switching off the transceiver the right choice?
+            m_trxState = IEEE_802_15_4_PHY_TRX_OFF;
+            if (m_trxStatePending != IEEE_802_15_4_PHY_IDLE)
+              {
+                m_trxStatePending = IEEE_802_15_4_PHY_IDLE;
+                m_setTRXState.Cancel ();
+                if (!m_plmeSetTRXStateConfirmCallback.IsNull ())
+                  {
+                    m_plmeSetTRXStateConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
+                  }
+              }
 
-              // Cancel a pending transceiver state change.
-              // Switch off the transceiver.
-              // TODO: Is switching off the transceiver the right choice?
-              m_trxState = IEEE_802_15_4_PHY_TRX_OFF;
-              if (m_trxStatePending != IEEE_802_15_4_PHY_IDLE)
-                {
-                  m_trxStatePending = IEEE_802_15_4_PHY_IDLE;
-                  m_setTRXState.Cancel ();
-                  if (!m_plmeSetTRXStateConfirmCallback.IsNull ())
-                    {
-                      m_plmeSetTRXStateConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
-                    }
-                }
+            // Any packet in transmission or reception will be corrupted.
+            if (m_currentRxPacket.first)
+              {
+                m_currentRxPacket.second = true;
+              }
+            if (PhyIsBusy ())
+              {
+                m_currentTxPacket.second = true;
+                m_pdDataRequest.Cancel ();
+                m_currentTxPacket.first = 0;
+                if (!m_pdDataConfirmCallback.IsNull ())
+                  {
+                    m_pdDataConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
+                  }
+              }
 
-              // Any packet in transmission or reception will be corrupted.
-              if (m_currentRxPacket.first)
-                {
-                  m_currentRxPacket.second = true;
-                }
-              if (PhyIsBusy ())
-                {
-                  m_currentTxPacket.second = true;
-                  m_pdDataRequest.Cancel ();
-                  m_currentTxPacket.first = 0;
-                  if (!m_pdDataConfirmCallback.IsNull ())
-                    {
-                      m_pdDataConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
-                    }
-                }
+            // Changing the Page can change they current PHY in use
+            // Set the correct PHY according to the Page
+            if (attribute->phyCurrentPage == 0)
+              {
+                if (m_phyPIBAttributes.phyCurrentChannel == 0)
+                  {
+                    // 868 MHz BPSK
+                    m_phyOption = IEEE_802_15_4_868MHZ_BPSK;
+                    NS_LOG_INFO ("Page 0, 868 MHz BPSK PHY SET");
+                  }
+                else if (m_phyPIBAttributes.phyCurrentChannel <= 10)
+                  {
+                    // 915 MHz BPSK
+                    m_phyOption = IEEE_802_15_4_915MHZ_BPSK;
+                    NS_LOG_INFO ("Page " << (uint32_t)attribute->phyCurrentPage
+                                         << ",915 MHz BPSK PHY SET");
+                  }
+                else if (m_phyPIBAttributes.phyCurrentChannel <= 26)
+                  {
+                    // 2.4 GHz MHz O-QPSK
+                    m_phyOption = IEEE_802_15_4_2_4GHZ_OQPSK;
+                    NS_LOG_INFO ("Page " << (uint32_t)attribute->phyCurrentPage
+                                         << ", 2.4 Ghz O-QPSK PHY SET");
+                  }
+              }
+            else if (attribute->phyCurrentPage == 1)
+              {
+                if (m_phyPIBAttributes.phyCurrentChannel == 0)
+                  {
+                    // 868 MHz ASK
+                    m_phyOption = IEEE_802_15_4_868MHZ_ASK;
+                    NS_LOG_INFO ("Page " << (uint32_t)attribute->phyCurrentPage
+                                         << ", 868 MHz ASK PHY SET");
+                  }
+                else if (m_phyPIBAttributes.phyCurrentChannel <= 10)
+                  {
+                    // 915 MHz ASK
+                    m_phyOption = IEEE_802_15_4_915MHZ_ASK;
+                    NS_LOG_INFO ("Page " << (uint32_t)attribute->phyCurrentPage
+                                         << ", 915 MHz ASK PHY SET");
+                  }
+                else
+                  {
+                    // No longer valid channel
+                    m_phyOption = IEEE_802_15_4_868MHZ_ASK;
+                    m_phyPIBAttributes.phyCurrentChannel = 0;
+                    NS_LOG_INFO ("Channel no longer valid in new page "
+                                 << (uint32_t)attribute->phyCurrentPage
+                                 << ", setting new default channel "
+                                 << (uint32_t)m_phyPIBAttributes.phyCurrentChannel);
+                    NS_LOG_INFO ("868 MHz ASK PHY SET");
+                  }
+              }
+            else if (attribute->phyCurrentPage == 2)
+              {
+                if (m_phyPIBAttributes.phyCurrentChannel == 0)
+                  {
+                    // 868 MHz O-QPSK
+                    m_phyOption = IEEE_802_15_4_868MHZ_OQPSK;
+                    NS_LOG_INFO ("Page " << (uint32_t)attribute->phyCurrentPage
+                                         << ", 868 MHz O-QPSK PHY SET");
+                  }
+                else if (m_phyPIBAttributes.phyCurrentChannel <= 10)
+                  {
+                    // 915 MHz O-QPSK
+                    m_phyOption = IEEE_802_15_4_915MHZ_OQPSK;
+                    NS_LOG_INFO ("Page " << (uint32_t)attribute->phyCurrentPage
+                                         << ", 915 MHz O-QPSK PHY SET");
+                  }
+                else
+                  {
+                    // No longer valid channel
+                    m_phyOption = IEEE_802_15_4_868MHZ_OQPSK;
+                    m_phyPIBAttributes.phyCurrentChannel = 0;
+                    NS_LOG_INFO ("Channel no longer valid in new page "
+                                 << (uint32_t)attribute->phyCurrentPage
+                                 << ", setting new default channel "
+                                 << (uint32_t)m_phyPIBAttributes.phyCurrentChannel);
+                    NS_LOG_INFO ("868 MHz O-QPSK PHY SET");
+                  }
+              }
+            else if (attribute->phyCurrentPage == 5)
+              {
+                if (m_phyPIBAttributes.phyCurrentChannel <= 3)
+                  {
+                    // 780 MHz O-QPSK
+                    m_phyOption = IEEE_802_15_4_780MHZ_OQPSK;
+                    NS_LOG_INFO ("Page " << (uint32_t)attribute->phyCurrentPage
+                                         << ", 915 MHz O-QPSK PHY SET");
+                  }
+                else
+                  {
+                    // No longer valid channel
+                    m_phyOption = IEEE_802_15_4_780MHZ_OQPSK;
+                    m_phyPIBAttributes.phyCurrentChannel = 0;
+                    NS_LOG_INFO ("Channel no longer valid in new page "
+                                 << (uint32_t)attribute->phyCurrentPage
+                                 << ", setting new default channel "
+                                 << (uint32_t)m_phyPIBAttributes.phyCurrentChannel);
+                    NS_LOG_INFO ("780 MHz O-QPSK PHY SET");
+                  }
+              }
+            else if (attribute->phyCurrentPage == 6)
+              {
+                if (m_phyPIBAttributes.phyCurrentChannel <= 9)
+                  {
+                    // 950 MHz BPSK
+                    m_phyOption = IEEE_802_15_4_950MHZ_BPSK;
+                    NS_LOG_INFO ("Page " << (uint32_t)attribute->phyCurrentPage
+                                         << ", 950 MHz BPSK PHY SET");
+                  }
+                else
+                  {
+                    m_phyOption = IEEE_802_15_4_950MHZ_BPSK;
+                    m_phyPIBAttributes.phyCurrentChannel = 0;
+                    NS_LOG_INFO ("Channel no longer valid in new page "
+                                 << (uint32_t)attribute->phyCurrentPage
+                                 << ", setting new default channel "
+                                 << (uint32_t)m_phyPIBAttributes.phyCurrentChannel);
+                    NS_LOG_INFO ("950 MHz BPSK PHY SET");
+                  }
+              }
 
-              // Changing the Page can change they current PHY in use
-              // Set the correct PHY according to the Page
-              if (attribute->phyCurrentPage == 0)
-                {
-                  if (m_phyPIBAttributes.phyCurrentChannel == 0)
-                    {
-                      // 868 MHz BPSK
-                      m_phyOption = IEEE_802_15_4_868MHZ_BPSK;
-                      NS_LOG_INFO ("Page 0, 868 MHz BPSK PHY SET");
-                    }
-                  else if (m_phyPIBAttributes.phyCurrentChannel <= 10)
-                    {
-                      // 915 MHz BPSK
-                      m_phyOption = IEEE_802_15_4_915MHZ_BPSK;
-                      NS_LOG_INFO ("Page " << (uint32_t) attribute->phyCurrentPage
-                                           << ",915 MHz BPSK PHY SET");
-                    }
-                  else if (m_phyPIBAttributes.phyCurrentChannel <= 26)
-                    {
-                      // 2.4 GHz MHz O-QPSK
-                      m_phyOption = IEEE_802_15_4_2_4GHZ_OQPSK;
-                      NS_LOG_INFO ("Page " << (uint32_t) attribute->phyCurrentPage
-                                           << ", 2.4 Ghz O-QPSK PHY SET");
-                    }
-                }
-              else if (attribute->phyCurrentPage == 1)
-                {
-                  if (m_phyPIBAttributes.phyCurrentChannel == 0)
-                    {
-                      // 868 MHz ASK
-                      m_phyOption = IEEE_802_15_4_868MHZ_ASK;
-                      NS_LOG_INFO ("Page " << (uint32_t) attribute->phyCurrentPage
-                                           << ", 868 MHz ASK PHY SET");
+            m_phyPIBAttributes.phyCurrentPage = attribute->phyCurrentPage;
 
-                    }
-                  else if (m_phyPIBAttributes.phyCurrentChannel <= 10)
-                    {
-                      // 915 MHz ASK
-                      m_phyOption = IEEE_802_15_4_915MHZ_ASK;
-                      NS_LOG_INFO ("Page " << (uint32_t) attribute->phyCurrentPage
-                                           << ", 915 MHz ASK PHY SET");
-                    }
-                  else
-                    {
-                      // No longer valid channel
-                      m_phyOption = IEEE_802_15_4_868MHZ_ASK;
-                      m_phyPIBAttributes.phyCurrentChannel = 0;
-                      NS_LOG_INFO ("Channel no longer valid in new page "
-                                   << (uint32_t) attribute->phyCurrentPage
-                                   << ", setting new default channel "
-                                   << (uint32_t) m_phyPIBAttributes.phyCurrentChannel);
-                      NS_LOG_INFO ("868 MHz ASK PHY SET");
-                    }
-                }
-              else if (attribute->phyCurrentPage == 2)
-                {
-                  if (m_phyPIBAttributes.phyCurrentChannel == 0)
-                    {
-                      // 868 MHz O-QPSK
-                      m_phyOption = IEEE_802_15_4_868MHZ_OQPSK;
-                      NS_LOG_INFO ("Page " << (uint32_t) attribute->phyCurrentPage
-                                           << ", 868 MHz O-QPSK PHY SET");
-                    }
-                  else if (m_phyPIBAttributes.phyCurrentChannel <= 10)
-                    {
-                      // 915 MHz O-QPSK
-                      m_phyOption = IEEE_802_15_4_915MHZ_OQPSK;
-                      NS_LOG_INFO ("Page " << (uint32_t) attribute->phyCurrentPage
-                                           << ", 915 MHz O-QPSK PHY SET");
-                    }
-                  else
-                    {
-                      // No longer valid channel
-                      m_phyOption = IEEE_802_15_4_868MHZ_OQPSK;
-                      m_phyPIBAttributes.phyCurrentChannel = 0;
-                      NS_LOG_INFO ("Channel no longer valid in new page "
-                                   << (uint32_t) attribute->phyCurrentPage
-                                   << ", setting new default channel "
-                                   << (uint32_t) m_phyPIBAttributes.phyCurrentChannel);
-                      NS_LOG_INFO ("868 MHz O-QPSK PHY SET");
-                    }
-                }
-              else if (attribute->phyCurrentPage == 5)
-                {
-                  if (m_phyPIBAttributes.phyCurrentChannel <= 3)
-                    {
-                      // 780 MHz O-QPSK
-                      m_phyOption = IEEE_802_15_4_780MHZ_OQPSK;
-                      NS_LOG_INFO ("Page " << (uint32_t) attribute->phyCurrentPage
-                                           << ", 915 MHz O-QPSK PHY SET");
-                    }
-                  else
-                    {
-                      // No longer valid channel
-                      m_phyOption = IEEE_802_15_4_780MHZ_OQPSK;
-                      m_phyPIBAttributes.phyCurrentChannel = 0;
-                      NS_LOG_INFO ("Channel no longer valid in new page "
-                                   << (uint32_t) attribute->phyCurrentPage
-                                   << ", setting new default channel "
-                                   << (uint32_t) m_phyPIBAttributes.phyCurrentChannel);
-                      NS_LOG_INFO ("780 MHz O-QPSK PHY SET");
-                    }
-                }
-              else if (attribute->phyCurrentPage == 6)
-                {
-                  if (m_phyPIBAttributes.phyCurrentChannel <= 9)
-                    {
-                      // 950 MHz BPSK
-                      m_phyOption = IEEE_802_15_4_950MHZ_BPSK;
-                      NS_LOG_INFO ("Page " << (uint32_t) attribute->phyCurrentPage
-                                           << ", 950 MHz BPSK PHY SET");
-                    }
-                  else
-                    {
-                      m_phyOption = IEEE_802_15_4_950MHZ_BPSK;
-                      m_phyPIBAttributes.phyCurrentChannel = 0;
-                      NS_LOG_INFO ("Channel no longer valid in new page "
-                                   << (uint32_t) attribute->phyCurrentPage
-                                   << ", setting new default channel "
-                                   << (uint32_t) m_phyPIBAttributes.phyCurrentChannel);
-                      NS_LOG_INFO ("950 MHz BPSK PHY SET");
-                    }
-                }
+            LrWpanSpectrumValueHelper psdHelper;
+            m_txPsd = psdHelper.CreateTxPowerSpectralDensity (
+                GetNominalTxPowerFromPib (m_phyPIBAttributes.phyTransmitPower),
+                m_phyPIBAttributes.phyCurrentChannel);
+            // if the page is changed we need to also update the Noise Power Spectral Density
+            m_noise
+                = psdHelper.CreateNoisePowerSpectralDensity (m_phyPIBAttributes.phyCurrentChannel);
+            m_signal = Create<LrWpanInterferenceHelper> (m_noise->GetSpectrumModel ());
+          }
+        break;
+      }
+    case phyCurrentChannel:
+      {
+        if (!ChannelSupported (attribute->phyCurrentChannel))
+          {
+            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+          }
+        if (m_phyPIBAttributes.phyCurrentChannel != attribute->phyCurrentChannel)
+          {
+            // Cancel a pending transceiver state change.
+            // Switch off the transceiver.
+            // TODO: Is switching off the transceiver the right choice?
+            m_trxState = IEEE_802_15_4_PHY_TRX_OFF;
+            if (m_trxStatePending != IEEE_802_15_4_PHY_IDLE)
+              {
+                m_trxStatePending = IEEE_802_15_4_PHY_IDLE;
+                m_setTRXState.Cancel ();
+                if (!m_plmeSetTRXStateConfirmCallback.IsNull ())
+                  {
+                    m_plmeSetTRXStateConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
+                  }
+              }
 
-              m_phyPIBAttributes.phyCurrentPage = attribute->phyCurrentPage;
+            // Any packet in transmission or reception will be corrupted.
+            if (m_currentRxPacket.first)
+              {
+                m_currentRxPacket.second = true;
+              }
+            if (PhyIsBusy ())
+              {
+                m_currentTxPacket.second = true;
+                m_pdDataRequest.Cancel ();
+                m_currentTxPacket.first = 0;
+                if (!m_pdDataConfirmCallback.IsNull ())
+                  {
+                    m_pdDataConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
+                  }
+              }
 
-              LrWpanSpectrumValueHelper psdHelper;
-              m_txPsd = psdHelper.CreateTxPowerSpectralDensity (GetNominalTxPowerFromPib (m_phyPIBAttributes.phyTransmitPower),
-                                                                m_phyPIBAttributes.phyCurrentChannel);
-              // if the page is changed we need to also update the Noise Power Spectral Density
-              m_noise = psdHelper.CreateNoisePowerSpectralDensity (m_phyPIBAttributes.phyCurrentChannel);
-              m_signal = Create<LrWpanInterferenceHelper> (m_noise->GetSpectrumModel ());
-            }
-          break;
-        }
-      case phyCurrentChannel:
-        {
-          if (!ChannelSupported (attribute->phyCurrentChannel))
-            {
-              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-            }
-          if (m_phyPIBAttributes.phyCurrentChannel != attribute->phyCurrentChannel)
-            {
-              // Cancel a pending transceiver state change.
-              // Switch off the transceiver.
-              // TODO: Is switching off the transceiver the right choice?
-              m_trxState = IEEE_802_15_4_PHY_TRX_OFF;
-              if (m_trxStatePending != IEEE_802_15_4_PHY_IDLE)
-                {
-                  m_trxStatePending = IEEE_802_15_4_PHY_IDLE;
-                  m_setTRXState.Cancel ();
-                  if (!m_plmeSetTRXStateConfirmCallback.IsNull ())
-                    {
-                      m_plmeSetTRXStateConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
-                    }
-                }
+            m_phyPIBAttributes.phyCurrentChannel = attribute->phyCurrentChannel;
 
-              // Any packet in transmission or reception will be corrupted.
-              if (m_currentRxPacket.first)
-                {
-                  m_currentRxPacket.second = true;
-                }
-              if (PhyIsBusy ())
-                {
-                  m_currentTxPacket.second = true;
-                  m_pdDataRequest.Cancel ();
-                  m_currentTxPacket.first = 0;
-                  if (!m_pdDataConfirmCallback.IsNull ())
-                    {
-                      m_pdDataConfirmCallback (IEEE_802_15_4_PHY_TRX_OFF);
-                    }
-                }
-
-              m_phyPIBAttributes.phyCurrentChannel = attribute->phyCurrentChannel;
-
-              LrWpanSpectrumValueHelper psdHelper;
-              m_txPsd = psdHelper.CreateTxPowerSpectralDensity (GetNominalTxPowerFromPib (m_phyPIBAttributes.phyTransmitPower),
-                                                                m_phyPIBAttributes.phyCurrentChannel);
-              // if the channel is changed we need to also update the Noise Power Spectral Density
-              m_noise = psdHelper.CreateNoisePowerSpectralDensity (m_phyPIBAttributes.phyCurrentChannel);
-              m_signal = Create<LrWpanInterferenceHelper> (m_noise->GetSpectrumModel ());
-            }
-          break;
-        }
-      case phyChannelsSupported:
-        { // only the first element is considered in the array
-          if ((attribute->phyChannelsSupported[0] & 0xf8000000) != 0)
-            {  //5 MSBs reserved
-              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-            }
-          else
-            {
-              m_phyPIBAttributes.phyChannelsSupported[0] = attribute->phyChannelsSupported[0];
-            }
-          break;
-        }
-      case phyTransmitPower:
-        {
-          if (attribute->phyTransmitPower & 0xC0)
-            {
-              NS_LOG_LOGIC ("LrWpanPhy::PlmeSetAttributeRequest error - can not change read-only attribute bits.");
-              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-            }
-          else
-            {
-              m_phyPIBAttributes.phyTransmitPower = attribute->phyTransmitPower;
-              LrWpanSpectrumValueHelper psdHelper;
-              m_txPsd = psdHelper.CreateTxPowerSpectralDensity (GetNominalTxPowerFromPib (m_phyPIBAttributes.phyTransmitPower),
-                                                                m_phyPIBAttributes.phyCurrentChannel);
-            }
-          break;
-        }
-      case phyCCAMode:
-        {
-          if ((attribute->phyCCAMode < 1) || (attribute->phyCCAMode > 3))
-            {
-              status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
-            }
-          else
-            {
-              m_phyPIBAttributes.phyCCAMode = attribute->phyCCAMode;
-            }
-          break;
-        }
-      default:
-        {
-          status = IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE;
-          break;
-        }
+            LrWpanSpectrumValueHelper psdHelper;
+            m_txPsd = psdHelper.CreateTxPowerSpectralDensity (
+                GetNominalTxPowerFromPib (m_phyPIBAttributes.phyTransmitPower),
+                m_phyPIBAttributes.phyCurrentChannel);
+            // if the channel is changed we need to also update the Noise Power Spectral Density
+            m_noise
+                = psdHelper.CreateNoisePowerSpectralDensity (m_phyPIBAttributes.phyCurrentChannel);
+            m_signal = Create<LrWpanInterferenceHelper> (m_noise->GetSpectrumModel ());
+          }
+        break;
+      }
+    case phyChannelsSupported:
+      { // only the first element is considered in the array
+        if ((attribute->phyChannelsSupported[0] & 0xf8000000) != 0)
+          { // 5 MSBs reserved
+            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+          }
+        else
+          {
+            m_phyPIBAttributes.phyChannelsSupported[0] = attribute->phyChannelsSupported[0];
+          }
+        break;
+      }
+    case phyTransmitPower:
+      {
+        if (attribute->phyTransmitPower & 0xC0)
+          {
+            NS_LOG_LOGIC ("LrWpanPhy::PlmeSetAttributeRequest error - can not change read-only "
+                          "attribute bits.");
+            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+          }
+        else
+          {
+            m_phyPIBAttributes.phyTransmitPower = attribute->phyTransmitPower;
+            LrWpanSpectrumValueHelper psdHelper;
+            m_txPsd = psdHelper.CreateTxPowerSpectralDensity (
+                GetNominalTxPowerFromPib (m_phyPIBAttributes.phyTransmitPower),
+                m_phyPIBAttributes.phyCurrentChannel);
+          }
+        break;
+      }
+    case phyCCAMode:
+      {
+        if ((attribute->phyCCAMode < 1) || (attribute->phyCCAMode > 3))
+          {
+            status = IEEE_802_15_4_PHY_INVALID_PARAMETER;
+          }
+        else
+          {
+            m_phyPIBAttributes.phyCCAMode = attribute->phyCCAMode;
+          }
+        break;
+      }
+    default:
+      {
+        status = IEEE_802_15_4_PHY_UNSUPPORTED_ATTRIBUTE;
+        break;
+      }
     }
 
   if (!m_plmeSetAttributeConfirmCallback.IsNull ())
@@ -1240,8 +1243,7 @@ bool
 LrWpanPhy::PhyIsBusy (void) const
 {
   NS_LOG_FUNCTION (this << m_trxState);
-  return ((m_trxState == IEEE_802_15_4_PHY_BUSY_TX)
-          || (m_trxState == IEEE_802_15_4_PHY_BUSY_RX)
+  return ((m_trxState == IEEE_802_15_4_PHY_BUSY_TX) || (m_trxState == IEEE_802_15_4_PHY_BUSY_RX)
           || (m_trxState == IEEE_802_15_4_PHY_BUSY));
 }
 
@@ -1266,7 +1268,10 @@ LrWpanPhy::EndEd (void)
 {
   NS_LOG_FUNCTION (this);
 
-  m_edPower.averagePower += LrWpanSpectrumValueHelper::TotalAvgPower (m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel) * (Simulator::Now () - m_edPower.lastUpdate).GetTimeStep () / m_edPower.measurementLength.GetTimeStep ();
+  m_edPower.averagePower += LrWpanSpectrumValueHelper::TotalAvgPower (
+                                m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel)
+                            * (Simulator::Now () - m_edPower.lastUpdate).GetTimeStep ()
+                            / m_edPower.measurementLength.GetTimeStep ();
 
   uint8_t energyLevel;
 
@@ -1274,7 +1279,7 @@ LrWpanPhy::EndEd (void)
   double ratio = m_edPower.averagePower / m_rxSensitivity;
   ratio = 10.0 * log10 (ratio);
   if (ratio <= 10.0)
-    {  // less than 10 dB
+    { // less than 10 dB
       energyLevel = 0;
     }
   else if (ratio >= 40.0)
@@ -1300,7 +1305,8 @@ LrWpanPhy::EndCca (void)
   LrWpanPhyEnumeration sensedChannelState = IEEE_802_15_4_PHY_UNSPECIFIED;
 
   // Update peak power.
-  double power = LrWpanSpectrumValueHelper::TotalAvgPower (m_signal->GetSignalPsd (), m_phyPIBAttributes.phyCurrentChannel);
+  double power = LrWpanSpectrumValueHelper::TotalAvgPower (m_signal->GetSignalPsd (),
+                                                           m_phyPIBAttributes.phyCurrentChannel);
   if (m_ccaPeakPower < power)
     {
       m_ccaPeakPower = power;
@@ -1311,7 +1317,7 @@ LrWpanPhy::EndCca (void)
       sensedChannelState = IEEE_802_15_4_PHY_BUSY;
     }
   else if (m_phyPIBAttributes.phyCCAMode == 1)
-    { //sec 6.9.9 ED detection
+    { // sec 6.9.9 ED detection
       // -- ED threshold at most 10 dB above receiver sensitivity.
       if (10 * log10 (m_ccaPeakPower / m_rxSensitivity) >= 10.0)
         {
@@ -1324,7 +1330,7 @@ LrWpanPhy::EndCca (void)
     }
   else if (m_phyPIBAttributes.phyCCAMode == 2)
     {
-      //sec 6.9.9 carrier sense only
+      // sec 6.9.9 carrier sense only
       if (m_trxState == IEEE_802_15_4_PHY_BUSY_RX)
         {
           // We currently do not model PPDU reception in detail. Instead we model
@@ -1340,7 +1346,7 @@ LrWpanPhy::EndCca (void)
         }
     }
   else if (m_phyPIBAttributes.phyCCAMode == 3)
-    { //sect 6.9.9 both
+    { // sect 6.9.9 both
       if ((10 * log10 (m_ccaPeakPower / m_rxSensitivity) >= 10.0)
           && m_trxState == IEEE_802_15_4_PHY_BUSY_RX)
         {
@@ -1372,7 +1378,8 @@ LrWpanPhy::EndSetTRXState (void)
 {
   NS_LOG_FUNCTION (this);
 
-  NS_ABORT_IF ( (m_trxStatePending != IEEE_802_15_4_PHY_RX_ON) && (m_trxStatePending != IEEE_802_15_4_PHY_TX_ON) );
+  NS_ABORT_IF ((m_trxStatePending != IEEE_802_15_4_PHY_RX_ON)
+               && (m_trxStatePending != IEEE_802_15_4_PHY_TX_ON));
   ChangeTrxState (m_trxStatePending);
   m_trxStatePending = IEEE_802_15_4_PHY_IDLE;
 
@@ -1387,7 +1394,8 @@ LrWpanPhy::EndTx (void)
 {
   NS_LOG_FUNCTION (this);
 
-  NS_ABORT_IF ( (m_trxState != IEEE_802_15_4_PHY_BUSY_TX) && (m_trxState != IEEE_802_15_4_PHY_TRX_OFF));
+  NS_ABORT_IF ((m_trxState != IEEE_802_15_4_PHY_BUSY_TX)
+               && (m_trxState != IEEE_802_15_4_PHY_TRX_OFF));
 
   if (m_currentTxPacket.second == false)
     {
@@ -1405,13 +1413,12 @@ LrWpanPhy::EndTx (void)
       if (!m_pdDataConfirmCallback.IsNull ())
         {
           // See if this is ever entered in another state
-          NS_ASSERT (m_trxState ==  IEEE_802_15_4_PHY_TRX_OFF);
+          NS_ASSERT (m_trxState == IEEE_802_15_4_PHY_TRX_OFF);
           m_pdDataConfirmCallback (m_trxState);
         }
     }
   m_currentTxPacket.first = 0;
   m_currentTxPacket.second = false;
-
 
   // We may be waiting to apply a pending state change.
   if (m_trxStatePending != IEEE_802_15_4_PHY_IDLE)
@@ -1474,11 +1481,11 @@ LrWpanPhy::GetDataOrSymbolRate (bool isData)
 
   if (isData)
     {
-      rate = dataSymbolRates [m_phyOption].bitRate;
+      rate = dataSymbolRates[m_phyOption].bitRate;
     }
   else
     {
-      rate = dataSymbolRates [m_phyOption].symbolRate;
+      rate = dataSymbolRates[m_phyOption].symbolRate;
     }
 
   return (rate * 1000.0);
@@ -1495,8 +1502,8 @@ LrWpanPhy::GetPpduHeaderTxTime (void)
   NS_ASSERT (m_phyOption < IEEE_802_15_4_INVALID_PHY_OPTION);
 
   totalPpduHdrSymbols = ppduHeaderSymbolNumbers[m_phyOption].shrPreamble
-    + ppduHeaderSymbolNumbers[m_phyOption].shrSfd
-    + ppduHeaderSymbolNumbers[m_phyOption].phr;
+                        + ppduHeaderSymbolNumbers[m_phyOption].shrSfd
+                        + ppduHeaderSymbolNumbers[m_phyOption].phr;
 
   return Seconds (totalPpduHdrSymbols / GetDataOrSymbolRate (isData));
 }
@@ -1509,8 +1516,9 @@ LrWpanPhy::SetPhyOption (LrWpanPhyOption phyOption)
   m_phyOption = IEEE_802_15_4_INVALID_PHY_OPTION;
 
   // TODO: Only O-QPSK 2.4GHz is supported in the LrWpanSpectrumModel
-  //       we must limit the page until support for other modulations is added to the spectrum model.
-  NS_ABORT_MSG_UNLESS (phyOption == IEEE_802_15_4_2_4GHZ_OQPSK," Only 2.4Ghz O-QPSK supported.");
+  //       we must limit the page until support for other modulations is added to the spectrum
+  //       model.
+  NS_ABORT_MSG_UNLESS (phyOption == IEEE_802_15_4_2_4GHZ_OQPSK, " Only 2.4Ghz O-QPSK supported.");
 
   // Set default Channel and Page
   // IEEE 802.15.4-2006 Table 2, section 6.1.1
@@ -1518,58 +1526,57 @@ LrWpanPhy::SetPhyOption (LrWpanPhyOption phyOption)
   // IEEE 802.15.4d-2009 Table 2, section 6.1.2.2
   switch (phyOption)
     {
-      case IEEE_802_15_4_868MHZ_BPSK:
-        // IEEE 802.15.4-2006 868 MHz BPSK (Page 0, Channel 0)
-        m_phyPIBAttributes.phyCurrentPage = 0;
-        m_phyPIBAttributes.phyCurrentChannel = 0;
-        break;
-      case IEEE_802_15_4_915MHZ_BPSK:
-        // IEEE 802.15.4-2006 915 MHz BPSK (Page 0, Channels 1 to 10)
-        m_phyPIBAttributes.phyCurrentPage = 0;
-        m_phyPIBAttributes.phyCurrentChannel = 1;
-        break;
-      case IEEE_802_15_4_950MHZ_BPSK:
-        // IEEE 802.15.4d-2009 950 MHz BPSK (Page 6, Channels 0 to 9)
-        m_phyPIBAttributes.phyCurrentPage = 6;
-        m_phyPIBAttributes.phyCurrentChannel = 0;
-        break;
-      case IEEE_802_15_4_868MHZ_ASK:
-        // IEEE 802.15.4-2006 868 MHz ASK (Page 1, Channel 0)
-        m_phyPIBAttributes.phyCurrentPage = 1;
-        m_phyPIBAttributes.phyCurrentChannel = 0;
-        break;
-      case IEEE_802_15_4_915MHZ_ASK:
-        // IEEE 802.15.4-2006 915 MHz ASK (Page 1, Channel 1 to 10)
-        m_phyPIBAttributes.phyCurrentPage = 1;
-        m_phyPIBAttributes.phyCurrentChannel = 1;
-        break;
-      case IEEE_802_15_4_780MHZ_OQPSK:
-        // IEEE 802.15.4c-2009 780 MHz O-QPSK (Page 5, Channel 0 to 3)
-        m_phyPIBAttributes.phyCurrentPage = 5;
-        m_phyPIBAttributes.phyCurrentChannel = 0;
-        break;
-      case IEEE_802_15_4_868MHZ_OQPSK:
-        // IEEE 802.15.4-2006 868 MHz O-QPSK (Page 2, Channel 0)
-        m_phyPIBAttributes.phyCurrentPage = 2;
-        m_phyPIBAttributes.phyCurrentChannel = 0;
-        break;
-      case IEEE_802_15_4_915MHZ_OQPSK:
-        // IEEE 802.15.4-2006 915 MHz O-QPSK (Page 2, Channels 1 to 10)
-        m_phyPIBAttributes.phyCurrentPage = 2;
-        m_phyPIBAttributes.phyCurrentChannel = 1;
-        break;
-      case IEEE_802_15_4_2_4GHZ_OQPSK:
-        // IEEE 802.15.4-2009 2.4 GHz O-QPSK (Page 0, Channels 11 to 26)
-        m_phyPIBAttributes.phyCurrentPage = 0;
-        m_phyPIBAttributes.phyCurrentChannel = 11;
-        break;
-      case IEEE_802_15_4_INVALID_PHY_OPTION:
-        // IEEE 802.15.4-2006 Use Non-Registered Page and channel
-        m_phyPIBAttributes.phyCurrentPage = 31;
-        m_phyPIBAttributes.phyCurrentChannel = 26;
-        break;
+    case IEEE_802_15_4_868MHZ_BPSK:
+      // IEEE 802.15.4-2006 868 MHz BPSK (Page 0, Channel 0)
+      m_phyPIBAttributes.phyCurrentPage = 0;
+      m_phyPIBAttributes.phyCurrentChannel = 0;
+      break;
+    case IEEE_802_15_4_915MHZ_BPSK:
+      // IEEE 802.15.4-2006 915 MHz BPSK (Page 0, Channels 1 to 10)
+      m_phyPIBAttributes.phyCurrentPage = 0;
+      m_phyPIBAttributes.phyCurrentChannel = 1;
+      break;
+    case IEEE_802_15_4_950MHZ_BPSK:
+      // IEEE 802.15.4d-2009 950 MHz BPSK (Page 6, Channels 0 to 9)
+      m_phyPIBAttributes.phyCurrentPage = 6;
+      m_phyPIBAttributes.phyCurrentChannel = 0;
+      break;
+    case IEEE_802_15_4_868MHZ_ASK:
+      // IEEE 802.15.4-2006 868 MHz ASK (Page 1, Channel 0)
+      m_phyPIBAttributes.phyCurrentPage = 1;
+      m_phyPIBAttributes.phyCurrentChannel = 0;
+      break;
+    case IEEE_802_15_4_915MHZ_ASK:
+      // IEEE 802.15.4-2006 915 MHz ASK (Page 1, Channel 1 to 10)
+      m_phyPIBAttributes.phyCurrentPage = 1;
+      m_phyPIBAttributes.phyCurrentChannel = 1;
+      break;
+    case IEEE_802_15_4_780MHZ_OQPSK:
+      // IEEE 802.15.4c-2009 780 MHz O-QPSK (Page 5, Channel 0 to 3)
+      m_phyPIBAttributes.phyCurrentPage = 5;
+      m_phyPIBAttributes.phyCurrentChannel = 0;
+      break;
+    case IEEE_802_15_4_868MHZ_OQPSK:
+      // IEEE 802.15.4-2006 868 MHz O-QPSK (Page 2, Channel 0)
+      m_phyPIBAttributes.phyCurrentPage = 2;
+      m_phyPIBAttributes.phyCurrentChannel = 0;
+      break;
+    case IEEE_802_15_4_915MHZ_OQPSK:
+      // IEEE 802.15.4-2006 915 MHz O-QPSK (Page 2, Channels 1 to 10)
+      m_phyPIBAttributes.phyCurrentPage = 2;
+      m_phyPIBAttributes.phyCurrentChannel = 1;
+      break;
+    case IEEE_802_15_4_2_4GHZ_OQPSK:
+      // IEEE 802.15.4-2009 2.4 GHz O-QPSK (Page 0, Channels 11 to 26)
+      m_phyPIBAttributes.phyCurrentPage = 0;
+      m_phyPIBAttributes.phyCurrentChannel = 11;
+      break;
+    case IEEE_802_15_4_INVALID_PHY_OPTION:
+      // IEEE 802.15.4-2006 Use Non-Registered Page and channel
+      m_phyPIBAttributes.phyCurrentPage = 31;
+      m_phyPIBAttributes.phyCurrentChannel = 26;
+      break;
     }
-
 
   NS_ASSERT (phyOption != IEEE_802_15_4_INVALID_PHY_OPTION);
 
@@ -1578,7 +1585,8 @@ LrWpanPhy::SetPhyOption (LrWpanPhyOption phyOption)
   // IEEE 802.15.4-2006, Table 23
   // 5 MSB = Page number, 27 LSB = Supported Channels (1= supported, 0 Not supported)
   // Currently only page 0, channels 11-26 supported.
-  m_phyPIBAttributes.phyChannelsSupported[0] = 0x7FFF800;   // Page 0 should support, Channels 0 to 26 (0x07FFFFFF)
+  m_phyPIBAttributes.phyChannelsSupported[0]
+      = 0x7FFF800; // Page 0 should support, Channels 0 to 26 (0x07FFFFFF)
 
   for (int i = 1; i <= 31; i++)
     {
@@ -1586,18 +1594,17 @@ LrWpanPhy::SetPhyOption (LrWpanPhyOption phyOption)
       m_phyPIBAttributes.phyChannelsSupported[i] = 0xF8000000;
     }
 
-
   m_edPower.averagePower = 0.0;
   m_edPower.lastUpdate = Seconds (0.0);
   m_edPower.measurementLength = Seconds (0.0);
-
 
   // TODO: What is the RX sensibility that should be set for other frequencies?
   // default -110 dBm in W for 2.4 GHz
   m_rxSensitivity = pow (10.0, -106.58 / 10.0) / 1000.0;
   LrWpanSpectrumValueHelper psdHelper;
-  m_txPsd = psdHelper.CreateTxPowerSpectralDensity (GetNominalTxPowerFromPib (m_phyPIBAttributes.phyTransmitPower),
-                                                    m_phyPIBAttributes.phyCurrentChannel);
+  m_txPsd = psdHelper.CreateTxPowerSpectralDensity (
+      GetNominalTxPowerFromPib (m_phyPIBAttributes.phyTransmitPower),
+      m_phyPIBAttributes.phyCurrentChannel);
   m_noise = psdHelper.CreateNoisePowerSpectralDensity (m_phyPIBAttributes.phyCurrentChannel);
   m_signal = Create<LrWpanInterferenceHelper> (m_noise->GetSpectrumModel ());
   m_rxLastUpdate = Seconds (0);
@@ -1606,7 +1613,6 @@ LrWpanPhy::SetPhyOption (LrWpanPhyOption phyOption)
   m_currentRxPacket = std::make_pair (none_params, true);
   m_currentTxPacket = std::make_pair (none_packet, true);
   m_errorModel = 0;
-
 }
 
 LrWpanPhyOption
@@ -1629,7 +1635,7 @@ void
 LrWpanPhy::SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd)
 {
   NS_LOG_FUNCTION (this << noisePsd);
-  NS_LOG_INFO ("\t computed noise_psd: " << *noisePsd );
+  NS_LOG_INFO ("\t computed noise_psd: " << *noisePsd);
   NS_ASSERT (noisePsd);
   m_noise = noisePsd;
 }
@@ -1672,7 +1678,7 @@ LrWpanPhy::GetPhySymbolsPerOctet (void) const
   NS_LOG_FUNCTION (this);
   NS_ASSERT (m_phyOption < IEEE_802_15_4_INVALID_PHY_OPTION);
 
-  return dataSymbolRates [m_phyOption].symbolRate / (dataSymbolRates [m_phyOption].bitRate / 8);
+  return dataSymbolRates[m_phyOption].symbolRate / (dataSymbolRates[m_phyOption].bitRate / 8);
 }
 
 int8_t
@@ -1696,7 +1702,6 @@ LrWpanPhy::GetNominalTxPowerFromPib (uint8_t phyTransmitPower)
     }
   return nominalTxPower;
 }
-
 
 int64_t
 LrWpanPhy::AssignStreams (int64_t stream)

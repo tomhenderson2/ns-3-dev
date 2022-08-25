@@ -18,21 +18,21 @@
  * Author: Mirko Banchi <mk.banchi@gmail.com>
  */
 
-#include "ns3/address-utils.h"
 #include "amsdu-subframe-header.h"
 
-namespace ns3 {
+#include "ns3/address-utils.h"
 
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (AmsduSubframeHeader);
 
 TypeId
 AmsduSubframeHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::AmsduSubframeHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<AmsduSubframeHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<AmsduSubframeHeader> ();
   return tid;
 }
 
@@ -43,7 +43,7 @@ AmsduSubframeHeader::GetInstanceTypeId (void) const
 }
 
 AmsduSubframeHeader::AmsduSubframeHeader ()
-  : m_length (0)
+    : m_length (0)
 {
 }
 
@@ -76,7 +76,7 @@ AmsduSubframeHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-AmsduSubframeHeader::Print (std::ostream &os) const
+AmsduSubframeHeader::Print (std::ostream& os) const
 {
   os << "DA = " << m_da << ", SA = " << m_sa << ", length = " << m_length;
 }
@@ -117,4 +117,4 @@ AmsduSubframeHeader::GetLength (void) const
   return m_length;
 }
 
-} //namespace ns3
+} // namespace ns3

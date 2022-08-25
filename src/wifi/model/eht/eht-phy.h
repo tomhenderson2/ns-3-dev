@@ -29,8 +29,8 @@
  * Declaration of ns3::EhtPhy class.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * This defines the BSS membership value for EHT PHY.
  */
@@ -61,7 +61,8 @@ public:
 
   const PpduFormats& GetPpduFormats (void) const override;
   Time GetDuration (WifiPpduField field, const WifiTxVector& txVector) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration) override;
+  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector,
+                           Time ppduDuration) override;
 
   /**
    * Initialize all EHT modes.
@@ -195,7 +196,8 @@ public:
    *
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval,
+                              uint8_t nss);
 
   /**
    * Return the PHY rate corresponding to
@@ -215,7 +217,8 @@ public:
    * \param staId the station ID for MU (unused if SU)
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRateFromTxVector (const WifiTxVector& txVector, uint16_t staId = SU_STA_ID);
+  static uint64_t GetDataRateFromTxVector (const WifiTxVector& txVector,
+                                           uint16_t staId = SU_STA_ID);
 
   /**
    * Return the data rate corresponding to
@@ -229,7 +232,8 @@ public:
    * \param nss the number of spatial streams
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval,
+                               uint8_t nss);
 
   /**
    * Calculate the rate in bps of the non-HT Reference Rate corresponding
@@ -245,7 +249,8 @@ protected:
   void BuildModeList (void) override;
   WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
   PhyFieldRxStatus DoEndReceiveField (WifiPpduField field, Ptr<Event> event) override;
-  PhyFieldRxStatus ProcessSig (Ptr<Event> event, PhyFieldRxStatus status, WifiPpduField field) override;
+  PhyFieldRxStatus ProcessSig (Ptr<Event> event, PhyFieldRxStatus status,
+                               WifiPpduField field) override;
   WifiPhyRxfailureReason GetFailureReason (WifiPpduField field) const override;
   /**
    * Create and return the EHT MCS corresponding to
@@ -273,8 +278,8 @@ protected:
   static uint64_t CalculateNonHtReferenceRate (WifiCodeRate codeRate, uint16_t constellationSize);
 
   static const PpduFormats m_ehtPpduFormats; //!< EHT PPDU formats
-}; //class EhtPhy
+}; // class EhtPhy
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* EHT_PHY_H */

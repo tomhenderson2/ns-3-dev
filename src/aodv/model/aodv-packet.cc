@@ -26,17 +26,19 @@
  *          Pavel Boyko <boyko@iitp.ru>
  */
 #include "aodv-packet.h"
+
 #include "ns3/address-utils.h"
 #include "ns3/packet.h"
 
-namespace ns3 {
-namespace aodv {
-
+namespace ns3
+{
+namespace aodv
+{
 NS_OBJECT_ENSURE_REGISTERED (TypeHeader);
 
 TypeHeader::TypeHeader (MessageType t)
-  : m_type (t),
-    m_valid (true)
+    : m_type (t)
+    , m_valid (true)
 {
 }
 
@@ -44,10 +46,9 @@ TypeId
 TypeHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::aodv::TypeHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Aodv")
-    .AddConstructor<TypeHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Aodv")
+                          .AddConstructor<TypeHeader> ();
   return tid;
 }
 
@@ -66,7 +67,7 @@ TypeHeader::GetSerializedSize () const
 void
 TypeHeader::Serialize (Buffer::Iterator i) const
 {
-  i.WriteU8 ((uint8_t) m_type);
+  i.WriteU8 ((uint8_t)m_type);
 }
 
 uint32_t
@@ -82,7 +83,7 @@ TypeHeader::Deserialize (Buffer::Iterator start)
     case AODVTYPE_RERR:
     case AODVTYPE_RREP_ACK:
       {
-        m_type = (MessageType) type;
+        m_type = (MessageType)type;
         break;
       }
     default:
@@ -94,7 +95,7 @@ TypeHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-TypeHeader::Print (std::ostream &os) const
+TypeHeader::Print (std::ostream& os) const
 {
   switch (m_type)
     {
@@ -124,13 +125,13 @@ TypeHeader::Print (std::ostream &os) const
 }
 
 bool
-TypeHeader::operator== (TypeHeader const & o) const
+TypeHeader::operator== (TypeHeader const& o) const
 {
   return (m_type == o.m_type && m_valid == o.m_valid);
 }
 
-std::ostream &
-operator<< (std::ostream & os, TypeHeader const & h)
+std::ostream&
+operator<< (std::ostream& os, TypeHeader const& h)
 {
   h.Print (os);
   return os;
@@ -139,16 +140,17 @@ operator<< (std::ostream & os, TypeHeader const & h)
 //-----------------------------------------------------------------------------
 // RREQ
 //-----------------------------------------------------------------------------
-RreqHeader::RreqHeader (uint8_t flags, uint8_t reserved, uint8_t hopCount, uint32_t requestID, Ipv4Address dst,
-                        uint32_t dstSeqNo, Ipv4Address origin, uint32_t originSeqNo)
-  : m_flags (flags),
-    m_reserved (reserved),
-    m_hopCount (hopCount),
-    m_requestID (requestID),
-    m_dst (dst),
-    m_dstSeqNo (dstSeqNo),
-    m_origin (origin),
-    m_originSeqNo (originSeqNo)
+RreqHeader::RreqHeader (uint8_t flags, uint8_t reserved, uint8_t hopCount, uint32_t requestID,
+                        Ipv4Address dst, uint32_t dstSeqNo, Ipv4Address origin,
+                        uint32_t originSeqNo)
+    : m_flags (flags)
+    , m_reserved (reserved)
+    , m_hopCount (hopCount)
+    , m_requestID (requestID)
+    , m_dst (dst)
+    , m_dstSeqNo (dstSeqNo)
+    , m_origin (origin)
+    , m_originSeqNo (originSeqNo)
 {
 }
 
@@ -158,10 +160,9 @@ TypeId
 RreqHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::aodv::RreqHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Aodv")
-    .AddConstructor<RreqHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Aodv")
+                          .AddConstructor<RreqHeader> ();
   return tid;
 }
 
@@ -209,18 +210,17 @@ RreqHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-RreqHeader::Print (std::ostream &os) const
+RreqHeader::Print (std::ostream& os) const
 {
-  os << "RREQ ID " << m_requestID << " destination: ipv4 " << m_dst
-     << " sequence number " << m_dstSeqNo << " source: ipv4 "
-     << m_origin << " sequence number " << m_originSeqNo
-     << " flags:" << " Gratuitous RREP " << (*this).GetGratuitousRrep ()
-     << " Destination only " << (*this).GetDestinationOnly ()
-     << " Unknown sequence number " << (*this).GetUnknownSeqno ();
+  os << "RREQ ID " << m_requestID << " destination: ipv4 " << m_dst << " sequence number "
+     << m_dstSeqNo << " source: ipv4 " << m_origin << " sequence number " << m_originSeqNo
+     << " flags:"
+     << " Gratuitous RREP " << (*this).GetGratuitousRrep () << " Destination only "
+     << (*this).GetDestinationOnly () << " Unknown sequence number " << (*this).GetUnknownSeqno ();
 }
 
-std::ostream &
-operator<< (std::ostream & os, RreqHeader const & h)
+std::ostream&
+operator<< (std::ostream& os, RreqHeader const& h)
 {
   h.Print (os);
   return os;
@@ -284,11 +284,10 @@ RreqHeader::GetUnknownSeqno () const
 }
 
 bool
-RreqHeader::operator== (RreqHeader const & o) const
+RreqHeader::operator== (RreqHeader const& o) const
 {
-  return (m_flags == o.m_flags && m_reserved == o.m_reserved
-          && m_hopCount == o.m_hopCount && m_requestID == o.m_requestID
-          && m_dst == o.m_dst && m_dstSeqNo == o.m_dstSeqNo
+  return (m_flags == o.m_flags && m_reserved == o.m_reserved && m_hopCount == o.m_hopCount
+          && m_requestID == o.m_requestID && m_dst == o.m_dst && m_dstSeqNo == o.m_dstSeqNo
           && m_origin == o.m_origin && m_originSeqNo == o.m_originSeqNo);
 }
 
@@ -296,14 +295,14 @@ RreqHeader::operator== (RreqHeader const & o) const
 // RREP
 //-----------------------------------------------------------------------------
 
-RrepHeader::RrepHeader (uint8_t prefixSize, uint8_t hopCount, Ipv4Address dst,
-                        uint32_t dstSeqNo, Ipv4Address origin, Time lifeTime)
-  : m_flags (0),
-    m_prefixSize (prefixSize),
-    m_hopCount (hopCount),
-    m_dst (dst),
-    m_dstSeqNo (dstSeqNo),
-    m_origin (origin)
+RrepHeader::RrepHeader (uint8_t prefixSize, uint8_t hopCount, Ipv4Address dst, uint32_t dstSeqNo,
+                        Ipv4Address origin, Time lifeTime)
+    : m_flags (0)
+    , m_prefixSize (prefixSize)
+    , m_hopCount (hopCount)
+    , m_dst (dst)
+    , m_dstSeqNo (dstSeqNo)
+    , m_origin (origin)
 {
   m_lifeTime = uint32_t (lifeTime.GetMilliSeconds ());
 }
@@ -314,10 +313,9 @@ TypeId
 RrepHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::aodv::RrepHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Aodv")
-    .AddConstructor<RrepHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Aodv")
+                          .AddConstructor<RrepHeader> ();
   return tid;
 }
 
@@ -364,7 +362,7 @@ RrepHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-RrepHeader::Print (std::ostream &os) const
+RrepHeader::Print (std::ostream& os) const
 {
   os << "destination: ipv4 " << m_dst << " sequence number " << m_dstSeqNo;
   if (m_prefixSize != 0)
@@ -420,11 +418,11 @@ RrepHeader::GetPrefixSize () const
 }
 
 bool
-RrepHeader::operator== (RrepHeader const & o) const
+RrepHeader::operator== (RrepHeader const& o) const
 {
-  return (m_flags == o.m_flags && m_prefixSize == o.m_prefixSize
-          && m_hopCount == o.m_hopCount && m_dst == o.m_dst && m_dstSeqNo == o.m_dstSeqNo
-          && m_origin == o.m_origin && m_lifeTime == o.m_lifeTime);
+  return (m_flags == o.m_flags && m_prefixSize == o.m_prefixSize && m_hopCount == o.m_hopCount
+          && m_dst == o.m_dst && m_dstSeqNo == o.m_dstSeqNo && m_origin == o.m_origin
+          && m_lifeTime == o.m_lifeTime);
 }
 
 void
@@ -439,8 +437,8 @@ RrepHeader::SetHello (Ipv4Address origin, uint32_t srcSeqNo, Time lifetime)
   m_lifeTime = lifetime.GetMilliSeconds ();
 }
 
-std::ostream &
-operator<< (std::ostream & os, RrepHeader const & h)
+std::ostream&
+operator<< (std::ostream& os, RrepHeader const& h)
 {
   h.Print (os);
   return os;
@@ -451,7 +449,7 @@ operator<< (std::ostream & os, RrepHeader const & h)
 //-----------------------------------------------------------------------------
 
 RrepAckHeader::RrepAckHeader ()
-  : m_reserved (0)
+    : m_reserved (0)
 {
 }
 
@@ -461,10 +459,9 @@ TypeId
 RrepAckHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::aodv::RrepAckHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Aodv")
-    .AddConstructor<RrepAckHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Aodv")
+                          .AddConstructor<RrepAckHeader> ();
   return tid;
 }
 
@@ -481,13 +478,13 @@ RrepAckHeader::GetSerializedSize () const
 }
 
 void
-RrepAckHeader::Serialize (Buffer::Iterator i ) const
+RrepAckHeader::Serialize (Buffer::Iterator i) const
 {
   i.WriteU8 (m_reserved);
 }
 
 uint32_t
-RrepAckHeader::Deserialize (Buffer::Iterator start )
+RrepAckHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   m_reserved = i.ReadU8 ();
@@ -497,18 +494,18 @@ RrepAckHeader::Deserialize (Buffer::Iterator start )
 }
 
 void
-RrepAckHeader::Print (std::ostream &os ) const
+RrepAckHeader::Print (std::ostream& os) const
 {
 }
 
 bool
-RrepAckHeader::operator== (RrepAckHeader const & o ) const
+RrepAckHeader::operator== (RrepAckHeader const& o) const
 {
   return m_reserved == o.m_reserved;
 }
 
-std::ostream &
-operator<< (std::ostream & os, RrepAckHeader const & h )
+std::ostream&
+operator<< (std::ostream& os, RrepAckHeader const& h)
 {
   h.Print (os);
   return os;
@@ -518,8 +515,8 @@ operator<< (std::ostream & os, RrepAckHeader const & h )
 // RERR
 //-----------------------------------------------------------------------------
 RerrHeader::RerrHeader ()
-  : m_flag (0),
-    m_reserved (0)
+    : m_flag (0)
+    , m_reserved (0)
 {
 }
 
@@ -529,10 +526,9 @@ TypeId
 RerrHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::aodv::RerrHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Aodv")
-    .AddConstructor<RerrHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Aodv")
+                          .AddConstructor<RerrHeader> ();
   return tid;
 }
 
@@ -549,7 +545,7 @@ RerrHeader::GetSerializedSize () const
 }
 
 void
-RerrHeader::Serialize (Buffer::Iterator i ) const
+RerrHeader::Serialize (Buffer::Iterator i) const
 {
   i.WriteU8 (m_flag);
   i.WriteU8 (m_reserved);
@@ -563,7 +559,7 @@ RerrHeader::Serialize (Buffer::Iterator i ) const
 }
 
 uint32_t
-RerrHeader::Deserialize (Buffer::Iterator start )
+RerrHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   m_flag = i.ReadU8 ();
@@ -585,7 +581,7 @@ RerrHeader::Deserialize (Buffer::Iterator start )
 }
 
 void
-RerrHeader::Print (std::ostream &os ) const
+RerrHeader::Print (std::ostream& os) const
 {
   os << "Unreachable destination (ipv4 address, seq. number):";
   std::map<Ipv4Address, uint32_t>::const_iterator j;
@@ -597,7 +593,7 @@ RerrHeader::Print (std::ostream &os ) const
 }
 
 void
-RerrHeader::SetNoDelete (bool f )
+RerrHeader::SetNoDelete (bool f)
 {
   if (f)
     {
@@ -616,7 +612,7 @@ RerrHeader::GetNoDelete () const
 }
 
 bool
-RerrHeader::AddUnDestination (Ipv4Address dst, uint32_t seqNo )
+RerrHeader::AddUnDestination (Ipv4Address dst, uint32_t seqNo)
 {
   if (m_unreachableDstSeqNo.find (dst) != m_unreachableDstSeqNo.end ())
     {
@@ -629,7 +625,7 @@ RerrHeader::AddUnDestination (Ipv4Address dst, uint32_t seqNo )
 }
 
 bool
-RerrHeader::RemoveUnDestination (std::pair<Ipv4Address, uint32_t> & un )
+RerrHeader::RemoveUnDestination (std::pair<Ipv4Address, uint32_t>& un)
 {
   if (m_unreachableDstSeqNo.empty ())
     {
@@ -650,7 +646,7 @@ RerrHeader::Clear ()
 }
 
 bool
-RerrHeader::operator== (RerrHeader const & o ) const
+RerrHeader::operator== (RerrHeader const& o) const
 {
   if (m_flag != o.m_flag || m_reserved != o.m_reserved || GetDestCount () != o.GetDestCount ())
     {
@@ -672,11 +668,11 @@ RerrHeader::operator== (RerrHeader const & o ) const
   return true;
 }
 
-std::ostream &
-operator<< (std::ostream & os, RerrHeader const & h )
+std::ostream&
+operator<< (std::ostream& os, RerrHeader const& h)
 {
   h.Print (os);
   return os;
 }
-}
-}
+} // namespace aodv
+} // namespace ns3

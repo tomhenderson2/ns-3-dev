@@ -21,12 +21,11 @@
 #ifndef RLC_TAG_H
 #define RLC_TAG_H
 
-#include "ns3/packet.h"
 #include "ns3/nstime.h"
+#include "ns3/packet.h"
 
-
-namespace ns3 {
-
+namespace ns3
+{
 class Tag;
 
 /**
@@ -40,8 +39,8 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId  GetTypeId (void);
-  virtual TypeId  GetInstanceTypeId (void) const;
+  static TypeId GetTypeId (void);
+  virtual TypeId GetInstanceTypeId (void) const;
 
   /**
    * Create an empty RLC tag
@@ -53,34 +52,36 @@ public:
    */
   RlcTag (Time senderTimestamp);
 
-  virtual void  Serialize (TagBuffer i) const;
-  virtual void  Deserialize (TagBuffer i);
-  virtual uint32_t  GetSerializedSize () const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Serialize (TagBuffer i) const;
+  virtual void Deserialize (TagBuffer i);
+  virtual uint32_t GetSerializedSize () const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get the instant when the RLC delivers the PDU to the MAC SAP provider
    * @return the sender timestamp
    */
-  Time  GetSenderTimestamp (void) const
+  Time
+  GetSenderTimestamp (void) const
   {
     return m_senderTimestamp;
   }
 
   /**
    * Set the sender timestamp
-   * @param senderTimestamp time stamp of the instant when the RLC delivers the PDU to the MAC SAP provider
+   * @param senderTimestamp time stamp of the instant when the RLC delivers the PDU to the MAC SAP
+   * provider
    */
-  void  SetSenderTimestamp (Time senderTimestamp)
+  void
+  SetSenderTimestamp (Time senderTimestamp)
   {
     this->m_senderTimestamp = senderTimestamp;
   }
 
 private:
   Time m_senderTimestamp; ///< sender timestamp
-
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* RLC_TAG_H */

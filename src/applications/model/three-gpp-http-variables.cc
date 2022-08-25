@@ -21,19 +21,16 @@
 
 #include "three-gpp-http-variables.h"
 
+#include <math.h>
+#include <ns3/double.h>
 #include <ns3/log.h>
 #include <ns3/uinteger.h>
-#include <ns3/double.h>
-#include <math.h>
-
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppHttpVariables");
 
-namespace ns3 {
-
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (ThreeGppHttpVariables);
-
 
 ThreeGppHttpVariables::ThreeGppHttpVariables ()
 {
@@ -49,138 +46,128 @@ ThreeGppHttpVariables::ThreeGppHttpVariables ()
   m_parsingTimeRng = CreateObject<ExponentialRandomVariable> ();
 }
 
-
 // static
 TypeId
 ThreeGppHttpVariables::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::ThreeGppHttpVariables")
-    .SetParent<Object> ()
-    .AddConstructor<ThreeGppHttpVariables> ()
+  static TypeId tid
+      = TypeId ("ns3::ThreeGppHttpVariables")
+            .SetParent<Object> ()
+            .AddConstructor<ThreeGppHttpVariables> ()
 
-    // REQUEST SIZE
-    .AddAttribute ("RequestSize",
-                   "The constant size of HTTP request packet (in bytes).",
-                   UintegerValue (328),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::SetRequestSize),
-                   MakeUintegerChecker<uint32_t> ())
+            // REQUEST SIZE
+            .AddAttribute ("RequestSize", "The constant size of HTTP request packet (in bytes).",
+                           UintegerValue (328),
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::SetRequestSize),
+                           MakeUintegerChecker<uint32_t> ())
 
-    // MAIN OBJECT GENERATION DELAY
-    .AddAttribute ("MainObjectGenerationDelay",
-                   "The constant time needed by HTTP server "
-                   "to generate a main object as a response.",
-                   TimeValue (MilliSeconds (0)),
-                   MakeTimeAccessor (&ThreeGppHttpVariables::SetMainObjectGenerationDelay),
-                   MakeTimeChecker ())
+            // MAIN OBJECT GENERATION DELAY
+            .AddAttribute ("MainObjectGenerationDelay",
+                           "The constant time needed by HTTP server "
+                           "to generate a main object as a response.",
+                           TimeValue (MilliSeconds (0)),
+                           MakeTimeAccessor (&ThreeGppHttpVariables::SetMainObjectGenerationDelay),
+                           MakeTimeChecker ())
 
-    // MAIN OBJECT SIZE
-    .AddAttribute ("MainObjectSizeMean",
-                   "The mean of main object sizes (in bytes).",
-                   UintegerValue (10710),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::SetMainObjectSizeMean),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MainObjectSizeStdDev",
-                   "The standard deviation of main object sizes (in bytes).",
-                   UintegerValue (25032),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::SetMainObjectSizeStdDev),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MainObjectSizeMin",
-                   "The minimum value of main object sizes (in bytes).",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::m_mainObjectSizeMin),
-                   MakeUintegerChecker<uint32_t> (22))
-    .AddAttribute ("MainObjectSizeMax",
-                   "The maximum value of main object sizes (in bytes).",
-                   UintegerValue (2000000), // 2 MB
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::m_mainObjectSizeMax),
-                   MakeUintegerChecker<uint32_t> ())
+            // MAIN OBJECT SIZE
+            .AddAttribute ("MainObjectSizeMean", "The mean of main object sizes (in bytes).",
+                           UintegerValue (10710),
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::SetMainObjectSizeMean),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MainObjectSizeStdDev",
+                           "The standard deviation of main object sizes (in bytes).",
+                           UintegerValue (25032),
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::SetMainObjectSizeStdDev),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MainObjectSizeMin",
+                           "The minimum value of main object sizes (in bytes).",
+                           UintegerValue (100),
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::m_mainObjectSizeMin),
+                           MakeUintegerChecker<uint32_t> (22))
+            .AddAttribute ("MainObjectSizeMax",
+                           "The maximum value of main object sizes (in bytes).",
+                           UintegerValue (2000000), // 2 MB
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::m_mainObjectSizeMax),
+                           MakeUintegerChecker<uint32_t> ())
 
-    // EMBEDDED OBJECT GENERATION DELAY
-    .AddAttribute ("EmbeddedObjectGenerationDelay",
-                   "The constant time needed by HTTP server "
-                   "to generate an embedded object as a response.",
-                   TimeValue (MilliSeconds (0)),
-                   MakeTimeAccessor (&ThreeGppHttpVariables::SetEmbeddedObjectGenerationDelay),
-                   MakeTimeChecker ())
+            // EMBEDDED OBJECT GENERATION DELAY
+            .AddAttribute (
+                "EmbeddedObjectGenerationDelay",
+                "The constant time needed by HTTP server "
+                "to generate an embedded object as a response.",
+                TimeValue (MilliSeconds (0)),
+                MakeTimeAccessor (&ThreeGppHttpVariables::SetEmbeddedObjectGenerationDelay),
+                MakeTimeChecker ())
 
-    // EMBEDDED OBJECT SIZE
-    .AddAttribute ("EmbeddedObjectSizeMean",
-                   "The mean of embedded object sizes (in bytes).",
-                   UintegerValue (7758),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::SetEmbeddedObjectSizeMean),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("EmbeddedObjectSizeStdDev",
-                   "The standard deviation of embedded object sizes (in bytes).",
-                   UintegerValue (126168),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::SetEmbeddedObjectSizeStdDev),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("EmbeddedObjectSizeMin",
-                   "The minimum value of embedded object sizes (in bytes).",
-                   UintegerValue (50),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::m_embeddedObjectSizeMin),
-                   MakeUintegerChecker<uint32_t> (22))
-    .AddAttribute ("EmbeddedObjectSizeMax",
-                   "The maximum value of embedded object sizes (in bytes).",
-                   UintegerValue (2000000), // 2 MB
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::m_embeddedObjectSizeMax),
-                   MakeUintegerChecker<uint32_t> ())
+            // EMBEDDED OBJECT SIZE
+            .AddAttribute ("EmbeddedObjectSizeMean",
+                           "The mean of embedded object sizes (in bytes).", UintegerValue (7758),
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::SetEmbeddedObjectSizeMean),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "EmbeddedObjectSizeStdDev",
+                "The standard deviation of embedded object sizes (in bytes).",
+                UintegerValue (126168),
+                MakeUintegerAccessor (&ThreeGppHttpVariables::SetEmbeddedObjectSizeStdDev),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("EmbeddedObjectSizeMin",
+                           "The minimum value of embedded object sizes (in bytes).",
+                           UintegerValue (50),
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::m_embeddedObjectSizeMin),
+                           MakeUintegerChecker<uint32_t> (22))
+            .AddAttribute ("EmbeddedObjectSizeMax",
+                           "The maximum value of embedded object sizes (in bytes).",
+                           UintegerValue (2000000), // 2 MB
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::m_embeddedObjectSizeMax),
+                           MakeUintegerChecker<uint32_t> ())
 
-    // NUMBER OF EMBEDDED OBJECTS PER PAGE
-    .AddAttribute ("NumOfEmbeddedObjectsMax",
-                   "The upper bound parameter of Pareto distribution for "
-                   "the number of embedded objects per web page. The actual "
-                   "maximum value is this value subtracted by the scale parameter.",
-                   UintegerValue (55),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::SetNumOfEmbeddedObjectsMax),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("NumOfEmbeddedObjectsShape",
-                   "The shape parameter of Pareto distribution for "
-                   "the number of embedded objects per web page.",
-                   DoubleValue (1.1),
-                   MakeDoubleAccessor (&ThreeGppHttpVariables::SetNumOfEmbeddedObjectsShape),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("NumOfEmbeddedObjectsScale",
-                   "The scale parameter of Pareto distribution for "
-                   "the number of embedded objects per web page.",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::SetNumOfEmbeddedObjectsScale),
-                   MakeUintegerChecker<uint32_t> ())
+            // NUMBER OF EMBEDDED OBJECTS PER PAGE
+            .AddAttribute (
+                "NumOfEmbeddedObjectsMax",
+                "The upper bound parameter of Pareto distribution for "
+                "the number of embedded objects per web page. The actual "
+                "maximum value is this value subtracted by the scale parameter.",
+                UintegerValue (55),
+                MakeUintegerAccessor (&ThreeGppHttpVariables::SetNumOfEmbeddedObjectsMax),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "NumOfEmbeddedObjectsShape",
+                "The shape parameter of Pareto distribution for "
+                "the number of embedded objects per web page.",
+                DoubleValue (1.1),
+                MakeDoubleAccessor (&ThreeGppHttpVariables::SetNumOfEmbeddedObjectsShape),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "NumOfEmbeddedObjectsScale",
+                "The scale parameter of Pareto distribution for "
+                "the number of embedded objects per web page.",
+                UintegerValue (2),
+                MakeUintegerAccessor (&ThreeGppHttpVariables::SetNumOfEmbeddedObjectsScale),
+                MakeUintegerChecker<uint32_t> ())
 
-    // READING TIME
-    .AddAttribute ("ReadingTimeMean",
-                   "The mean of reading time.",
-                   TimeValue (Seconds (30)),
-                   MakeTimeAccessor (&ThreeGppHttpVariables::SetReadingTimeMean),
-                   MakeTimeChecker ())
+            // READING TIME
+            .AddAttribute ("ReadingTimeMean", "The mean of reading time.", TimeValue (Seconds (30)),
+                           MakeTimeAccessor (&ThreeGppHttpVariables::SetReadingTimeMean),
+                           MakeTimeChecker ())
 
-    // PARSING TIME
-    .AddAttribute ("ParsingTimeMean",
-                   "The mean of parsing time.",
-                   TimeValue (MilliSeconds (130)),
-                   MakeTimeAccessor (&ThreeGppHttpVariables::SetParsingTimeMean),
-                   MakeTimeChecker ())
+            // PARSING TIME
+            .AddAttribute (
+                "ParsingTimeMean", "The mean of parsing time.", TimeValue (MilliSeconds (130)),
+                MakeTimeAccessor (&ThreeGppHttpVariables::SetParsingTimeMean), MakeTimeChecker ())
 
-    // MTU SIZE
-    .AddAttribute ("LowMtuSize",
-                   "The lower MTU size.",
-                   UintegerValue (536),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::m_lowMtu),
-                   MakeUintegerChecker<uint32_t> (0))
-    .AddAttribute ("HighMtuSize",
-                   "The higher MTU size.",
-                   UintegerValue (1460),
-                   MakeUintegerAccessor (&ThreeGppHttpVariables::m_highMtu),
-                   MakeUintegerChecker<uint32_t> (0))
-    .AddAttribute ("HighMtuProbability",
-                   "The probability that higher MTU size is used.",
-                   DoubleValue (0.76),
-                   MakeDoubleAccessor (&ThreeGppHttpVariables::m_highMtuProbability),
-                   MakeDoubleChecker<double> (0, 1))
-  ;
+            // MTU SIZE
+            .AddAttribute ("LowMtuSize", "The lower MTU size.", UintegerValue (536),
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::m_lowMtu),
+                           MakeUintegerChecker<uint32_t> (0))
+            .AddAttribute ("HighMtuSize", "The higher MTU size.", UintegerValue (1460),
+                           MakeUintegerAccessor (&ThreeGppHttpVariables::m_highMtu),
+                           MakeUintegerChecker<uint32_t> (0))
+            .AddAttribute ("HighMtuProbability", "The probability that higher MTU size is used.",
+                           DoubleValue (0.76),
+                           MakeDoubleAccessor (&ThreeGppHttpVariables::m_highMtuProbability),
+                           MakeDoubleChecker<double> (0, 1));
   return tid;
-
 }
-
 
 uint32_t
 ThreeGppHttpVariables::GetMtuSize ()
@@ -198,20 +185,17 @@ ThreeGppHttpVariables::GetMtuSize ()
     }
 }
 
-
 uint32_t
 ThreeGppHttpVariables::GetRequestSize ()
 {
   return m_requestSizeRng->GetInteger ();
 }
 
-
 Time
 ThreeGppHttpVariables::GetMainObjectGenerationDelay ()
 {
   return Seconds (m_mainObjectGenerationDelayRng->GetValue ());
 }
-
 
 uint32_t
 ThreeGppHttpVariables::GetMainObjectSize ()
@@ -239,13 +223,11 @@ ThreeGppHttpVariables::GetMainObjectSize ()
   return value;
 }
 
-
 Time
 ThreeGppHttpVariables::GetEmbeddedObjectGenerationDelay ()
 {
   return Seconds (m_embeddedObjectGenerationDelayRng->GetValue ());
 }
-
 
 uint32_t
 ThreeGppHttpVariables::GetEmbeddedObjectSize ()
@@ -273,13 +255,11 @@ ThreeGppHttpVariables::GetEmbeddedObjectSize ()
   return value;
 }
 
-
 uint32_t
 ThreeGppHttpVariables::GetNumOfEmbeddedObjects ()
 {
   // Validate parameters.
-  const uint32_t upperBound =
-    static_cast<uint32_t> (m_numOfEmbeddedObjectsRng->GetBound ());
+  const uint32_t upperBound = static_cast<uint32_t> (m_numOfEmbeddedObjectsRng->GetBound ());
   if (upperBound <= m_numOfEmbeddedObjectsScale)
     {
       NS_FATAL_ERROR ("`NumOfEmbeddedObjectsMax` attribute "
@@ -306,20 +286,17 @@ ThreeGppHttpVariables::GetNumOfEmbeddedObjects ()
   return (value - m_numOfEmbeddedObjectsScale);
 }
 
-
 Time
 ThreeGppHttpVariables::GetReadingTime ()
 {
   return Seconds (m_readingTimeRng->GetValue ());
 }
 
-
 Time
 ThreeGppHttpVariables::GetParsingTime ()
 {
   return Seconds (m_parsingTimeRng->GetValue ());
 }
-
 
 int64_t
 ThreeGppHttpVariables::AssignStreams (int64_t stream)
@@ -349,22 +326,18 @@ ThreeGppHttpVariables::DoInitialize (void)
 
 // SETTER METHODS /////////////////////////////////////////////////////////////
 
-
 void
 ThreeGppHttpVariables::SetRequestSize (uint32_t constant)
 {
   NS_LOG_FUNCTION (this << constant);
-  m_requestSizeRng->SetAttribute ("Constant",
-                                  DoubleValue (static_cast<double> (constant)));
+  m_requestSizeRng->SetAttribute ("Constant", DoubleValue (static_cast<double> (constant)));
 }
-
 
 void
 ThreeGppHttpVariables::SetMainObjectGenerationDelay (Time constant)
 {
   NS_LOG_FUNCTION (this << constant.As (Time::S));
-  m_mainObjectGenerationDelayRng->SetAttribute ("Constant",
-                                                DoubleValue (constant.GetSeconds ()));
+  m_mainObjectGenerationDelayRng->SetAttribute ("Constant", DoubleValue (constant.GetSeconds ()));
 }
 
 void
@@ -408,7 +381,6 @@ ThreeGppHttpVariables::SetMainObjectSizeMean (uint32_t mean)
     }
 }
 
-
 void
 ThreeGppHttpVariables::SetMainObjectSizeStdDev (uint32_t stdDev)
 {
@@ -421,7 +393,6 @@ ThreeGppHttpVariables::SetMainObjectSizeStdDev (uint32_t stdDev)
     }
 }
 
-
 void
 ThreeGppHttpVariables::SetEmbeddedObjectGenerationDelay (Time constant)
 {
@@ -429,7 +400,6 @@ ThreeGppHttpVariables::SetEmbeddedObjectGenerationDelay (Time constant)
   m_embeddedObjectGenerationDelayRng->SetAttribute ("Constant",
                                                     DoubleValue (constant.GetSeconds ()));
 }
-
 
 void
 ThreeGppHttpVariables::SetEmbeddedObjectSizeMean (uint32_t mean)
@@ -444,7 +414,6 @@ ThreeGppHttpVariables::SetEmbeddedObjectSizeMean (uint32_t mean)
     }
 }
 
-
 void
 ThreeGppHttpVariables::SetEmbeddedObjectSizeStdDev (uint32_t stdDev)
 {
@@ -457,25 +426,20 @@ ThreeGppHttpVariables::SetEmbeddedObjectSizeStdDev (uint32_t stdDev)
     }
 }
 
-
 void
 ThreeGppHttpVariables::SetNumOfEmbeddedObjectsMax (uint32_t max)
 {
   NS_LOG_FUNCTION (this << max);
-  m_numOfEmbeddedObjectsRng->SetAttribute ("Bound",
-                                           DoubleValue (static_cast<double> (max)));
+  m_numOfEmbeddedObjectsRng->SetAttribute ("Bound", DoubleValue (static_cast<double> (max)));
 }
-
 
 void
 ThreeGppHttpVariables::SetNumOfEmbeddedObjectsShape (double shape)
 {
   NS_LOG_FUNCTION (this << shape);
-  NS_ASSERT_MSG (std::fabs (shape - 1.0) > 0.000001,
-                 "Shape parameter must not equal to 1.0.");
+  NS_ASSERT_MSG (std::fabs (shape - 1.0) > 0.000001, "Shape parameter must not equal to 1.0.");
   m_numOfEmbeddedObjectsRng->SetAttribute ("Shape", DoubleValue (shape));
 }
-
 
 void
 ThreeGppHttpVariables::SetNumOfEmbeddedObjectsScale (uint32_t scale)
@@ -486,14 +450,12 @@ ThreeGppHttpVariables::SetNumOfEmbeddedObjectsScale (uint32_t scale)
   m_numOfEmbeddedObjectsRng->SetAttribute ("Scale", DoubleValue (scale));
 }
 
-
 void
 ThreeGppHttpVariables::SetReadingTimeMean (Time mean)
 {
   NS_LOG_FUNCTION (this << mean.As (Time::S));
   m_readingTimeRng->SetAttribute ("Mean", DoubleValue (mean.GetSeconds ()));
 }
-
 
 void
 ThreeGppHttpVariables::SetParsingTimeMean (Time mean)
@@ -502,5 +464,4 @@ ThreeGppHttpVariables::SetParsingTimeMean (Time mean)
   m_parsingTimeRng->SetAttribute ("Mean", DoubleValue (mean.GetSeconds ()));
 }
 
-
-} // end of `namespace ns3`
+} // namespace ns3

@@ -20,79 +20,75 @@
  */
 
 #include "tcp-dctcp.h"
-#include "ns3/log.h"
+
 #include "ns3/abort.h"
+#include "ns3/log.h"
 #include "ns3/tcp-socket-state.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpDctcp");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpDctcp);
 
-TypeId TcpDctcp::GetTypeId (void)
+TypeId
+TcpDctcp::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpDctcp")
-    .SetParent<TcpLinuxReno> ()
-    .AddConstructor<TcpDctcp> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("DctcpShiftG",
-                   "Parameter G for updating dctcp_alpha",
-                   DoubleValue (0.0625),
-                   MakeDoubleAccessor (&TcpDctcp::m_g),
-                   MakeDoubleChecker<double> (0, 1))
-    .AddAttribute ("DctcpAlphaOnInit",
-                   "Initial alpha value",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&TcpDctcp::InitializeDctcpAlpha),
-                   MakeDoubleChecker<double> (0, 1))
-    .AddAttribute ("UseEct0",
-                   "Use ECT(0) for ECN codepoint, if false use ECT(1)",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&TcpDctcp::m_useEct0),
-                   MakeBooleanChecker ())
-    .AddTraceSource ("CongestionEstimate",
-                     "Update sender-side congestion estimate state",
-                     MakeTraceSourceAccessor (&TcpDctcp::m_traceCongestionEstimate),
-                     "ns3::TcpDctcp::CongestionEstimateTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TcpDctcp")
+            .SetParent<TcpLinuxReno> ()
+            .AddConstructor<TcpDctcp> ()
+            .SetGroupName ("Internet")
+            .AddAttribute ("DctcpShiftG", "Parameter G for updating dctcp_alpha",
+                           DoubleValue (0.0625), MakeDoubleAccessor (&TcpDctcp::m_g),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("DctcpAlphaOnInit", "Initial alpha value", DoubleValue (1.0),
+                           MakeDoubleAccessor (&TcpDctcp::InitializeDctcpAlpha),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("UseEct0", "Use ECT(0) for ECN codepoint, if false use ECT(1)",
+                           BooleanValue (true), MakeBooleanAccessor (&TcpDctcp::m_useEct0),
+                           MakeBooleanChecker ())
+            .AddTraceSource ("CongestionEstimate", "Update sender-side congestion estimate state",
+                             MakeTraceSourceAccessor (&TcpDctcp::m_traceCongestionEstimate),
+                             "ns3::TcpDctcp::CongestionEstimateTracedCallback");
   return tid;
 }
 
-std::string TcpDctcp::GetName () const
+std::string
+TcpDctcp::GetName () const
 {
   return "TcpDctcp";
 }
 
 TcpDctcp::TcpDctcp ()
-  : TcpLinuxReno (),
-    m_ackedBytesEcn (0),
-    m_ackedBytesTotal (0),
-    m_priorRcvNxt (SequenceNumber32 (0)),
-    m_priorRcvNxtFlag (false),
-    m_nextSeq (SequenceNumber32 (0)),
-    m_nextSeqFlag (false),
-    m_ceState (false),
-    m_delayedAckReserved (false),
-    m_initialized (false)
+    : TcpLinuxReno ()
+    , m_ackedBytesEcn (0)
+    , m_ackedBytesTotal (0)
+    , m_priorRcvNxt (SequenceNumber32 (0))
+    , m_priorRcvNxtFlag (false)
+    , m_nextSeq (SequenceNumber32 (0))
+    , m_nextSeqFlag (false)
+    , m_ceState (false)
+    , m_delayedAckReserved (false)
+    , m_initialized (false)
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpDctcp::TcpDctcp (const TcpDctcp& sock)
-  : TcpLinuxReno (sock),
-    m_ackedBytesEcn (sock.m_ackedBytesEcn),
-    m_ackedBytesTotal (sock.m_ackedBytesTotal),
-    m_priorRcvNxt (sock.m_priorRcvNxt),
-    m_priorRcvNxtFlag (sock.m_priorRcvNxtFlag),
-    m_alpha (sock.m_alpha),
-    m_nextSeq (sock.m_nextSeq),
-    m_nextSeqFlag (sock.m_nextSeqFlag),
-    m_ceState (sock.m_ceState),
-    m_delayedAckReserved (sock.m_delayedAckReserved),
-    m_g (sock.m_g),
-    m_useEct0 (sock.m_useEct0),
-    m_initialized (sock.m_initialized)
+    : TcpLinuxReno (sock)
+    , m_ackedBytesEcn (sock.m_ackedBytesEcn)
+    , m_ackedBytesTotal (sock.m_ackedBytesTotal)
+    , m_priorRcvNxt (sock.m_priorRcvNxt)
+    , m_priorRcvNxtFlag (sock.m_priorRcvNxtFlag)
+    , m_alpha (sock.m_alpha)
+    , m_nextSeq (sock.m_nextSeq)
+    , m_nextSeqFlag (sock.m_nextSeqFlag)
+    , m_ceState (sock.m_ceState)
+    , m_delayedAckReserved (sock.m_delayedAckReserved)
+    , m_g (sock.m_g)
+    , m_useEct0 (sock.m_useEct0)
+    , m_initialized (sock.m_initialized)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -102,7 +98,8 @@ TcpDctcp::~TcpDctcp (void)
   NS_LOG_FUNCTION (this);
 }
 
-Ptr<TcpCongestionOps> TcpDctcp::Fork (void)
+Ptr<TcpCongestionOps>
+TcpDctcp::Fork (void)
 {
   NS_LOG_FUNCTION (this);
   return CopyObject<TcpDctcp> (this);
@@ -130,7 +127,7 @@ TcpDctcp::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
 }
 
 void
-TcpDctcp::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time &rtt)
+TcpDctcp::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked << rtt);
   m_ackedBytesTotal += segmentsAcked * tcb->m_segmentSize;
@@ -146,7 +143,7 @@ TcpDctcp::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time
   if (tcb->m_lastAckedSeq >= m_nextSeq)
     {
       double bytesEcn = 0.0; // Corresponds to variable M in RFC 8257
-      if (m_ackedBytesTotal >  0)
+      if (m_ackedBytesTotal > 0)
         {
           bytesEcn = static_cast<double> (m_ackedBytesEcn * 1.0 / m_ackedBytesTotal);
         }
@@ -226,15 +223,15 @@ TcpDctcp::CeState1to0 (Ptr<TcpSocketState> tcb)
   m_priorRcvNxt = tcb->m_rxBuffer->NextRxSequence ();
   m_ceState = false;
 
-  if (tcb->m_ecnState == TcpSocketState::ECN_CE_RCVD || tcb->m_ecnState == TcpSocketState::ECN_SENDING_ECE)
+  if (tcb->m_ecnState == TcpSocketState::ECN_CE_RCVD
+      || tcb->m_ecnState == TcpSocketState::ECN_SENDING_ECE)
     {
       tcb->m_ecnState = TcpSocketState::ECN_IDLE;
     }
 }
 
 void
-TcpDctcp::UpdateAckReserved (Ptr<TcpSocketState> tcb,
-                             const TcpSocketState::TcpCAEvent_t event)
+TcpDctcp::UpdateAckReserved (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event)
 {
   NS_LOG_FUNCTION (this << tcb << event);
   switch (event)
@@ -258,8 +255,7 @@ TcpDctcp::UpdateAckReserved (Ptr<TcpSocketState> tcb,
 }
 
 void
-TcpDctcp::CwndEvent (Ptr<TcpSocketState> tcb,
-                     const TcpSocketState::TcpCAEvent_t event)
+TcpDctcp::CwndEvent (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event)
 {
   NS_LOG_FUNCTION (this << tcb << event);
   switch (event)

@@ -20,10 +20,10 @@
 
 #include "capability-information.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 CapabilityInformation::CapabilityInformation ()
-  : m_capability (0)
+    : m_capability (0)
 {
 }
 
@@ -136,4 +136,4 @@ CapabilityInformation::Deserialize (Buffer::Iterator start)
   return start;
 }
 
-} //namespace ns3
+} // namespace ns3

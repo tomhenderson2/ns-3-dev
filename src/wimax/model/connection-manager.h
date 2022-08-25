@@ -23,13 +23,14 @@
 #ifndef CONNECTION_MANAGER_H
 #define CONNECTION_MANAGER_H
 
-#include <stdint.h>
 #include "cid.h"
-#include "wimax-connection.h"
 #include "ns3/mac48-address.h"
+#include "wimax-connection.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 class CidFactory;
 class SSRecord;
 class RngRsp;
@@ -38,7 +39,8 @@ class SubscriberStationNetDevice;
 
 /**
  * \ingroup wimax
- * The same connection manager class serves both for BS and SS though some functions are exclusive to only one of them.
+ * The same connection manager class serves both for BS and SS though some functions are exclusive
+ * to only one of them.
  */
 
 class ConnectionManager : public Object
@@ -56,13 +58,13 @@ public:
    * Set CID factory
    * \param cidFactory the CID factory
    */
-  void SetCidFactory (CidFactory *cidFactory);
+  void SetCidFactory (CidFactory* cidFactory);
   /**
    * \brief allocates the management connection for an ss record. This method is only used by BS
    * \param ssRecord the ss record to which the management connection will be allocated
    * \param rngrsp the ranging response message
    */
-  void AllocateManagementConnections (SSRecord *ssRecord, RngRsp *rngrsp);
+  void AllocateManagementConnections (SSRecord* ssRecord, RngRsp* rngrsp);
   /**
    * \brief create a connection of type type
    * \param type type of the connection to create
@@ -84,7 +86,7 @@ public:
    * \param type the type of connection to add
    * \return a vector of all connections matching the input type
    */
-  std::vector<Ptr<WimaxConnection> > GetConnections (Cid::Type type) const;
+  std::vector<Ptr<WimaxConnection>> GetConnections (Cid::Type type) const;
   /**
    * \brief get number of packets
    * \param type the type of connection to add
@@ -96,16 +98,16 @@ public:
    * \return true if one of the managed connection has at least one packet to send, false otherwise
    */
   bool HasPackets (void) const;
+
 private:
-  std::vector<Ptr<WimaxConnection> > m_basicConnections; ///< basic connections
-  std::vector<Ptr<WimaxConnection> > m_primaryConnections; ///< primary connections
-  std::vector<Ptr<WimaxConnection> > m_transportConnections; ///< transport connections
-  std::vector<Ptr<WimaxConnection> > m_multicastConnections; ///< multicast connections
+  std::vector<Ptr<WimaxConnection>> m_basicConnections; ///< basic connections
+  std::vector<Ptr<WimaxConnection>> m_primaryConnections; ///< primary connections
+  std::vector<Ptr<WimaxConnection>> m_transportConnections; ///< transport connections
+  std::vector<Ptr<WimaxConnection>> m_multicastConnections; ///< multicast connections
   // only for BS
-  CidFactory *m_cidFactory; ///< the factory
+  CidFactory* m_cidFactory; ///< the factory
 };
 
 } // namespace ns3
 
 #endif /* CONNECTION_MANAGER_H */
-

@@ -18,37 +18,36 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include <cmath>
-
 #include "mobility-model.h"
+
 #include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+#include <cmath>
 
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (MobilityModel);
 
 TypeId
 MobilityModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::MobilityModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Mobility")
-    .AddAttribute ("Position", "The current position of the mobility model.",
-                   TypeId::ATTR_SET | TypeId::ATTR_GET,
-                   VectorValue (Vector (0.0, 0.0, 0.0)),
-                   MakeVectorAccessor (&MobilityModel::SetPosition,
-                                       &MobilityModel::GetPosition),
-                   MakeVectorChecker ())
-    .AddAttribute ("Velocity", "The current velocity of the mobility model.",
-                   TypeId::ATTR_GET,
-                   VectorValue (Vector (0.0, 0.0, 0.0)), // ignored initial value.
-                   MakeVectorAccessor (&MobilityModel::GetVelocity),
-                   MakeVectorChecker ())
-    .AddTraceSource ("CourseChange",
-                     "The value of the position and/or velocity vector changed",
-                     MakeTraceSourceAccessor (&MobilityModel::m_courseChangeTrace),
-                     "ns3::MobilityModel::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::MobilityModel")
+            .SetParent<Object> ()
+            .SetGroupName ("Mobility")
+            .AddAttribute (
+                "Position", "The current position of the mobility model.",
+                TypeId::ATTR_SET | TypeId::ATTR_GET, VectorValue (Vector (0.0, 0.0, 0.0)),
+                MakeVectorAccessor (&MobilityModel::SetPosition, &MobilityModel::GetPosition),
+                MakeVectorChecker ())
+            .AddAttribute ("Velocity", "The current velocity of the mobility model.",
+                           TypeId::ATTR_GET,
+                           VectorValue (Vector (0.0, 0.0, 0.0)), // ignored initial value.
+                           MakeVectorAccessor (&MobilityModel::GetVelocity), MakeVectorChecker ())
+            .AddTraceSource ("CourseChange",
+                             "The value of the position and/or velocity vector changed",
+                             MakeTraceSourceAccessor (&MobilityModel::m_courseChangeTrace),
+                             "ns3::MobilityModel::TracedCallback");
   return tid;
 }
 
@@ -85,7 +84,7 @@ MobilityModel::GetVelocity (void) const
 }
 
 void
-MobilityModel::SetPosition (const Vector &position)
+MobilityModel::SetPosition (const Vector& position)
 {
   DoSetPosition (position);
 }
@@ -122,6 +121,5 @@ MobilityModel::DoAssignStreams (int64_t start)
 {
   return 0;
 }
-
 
 } // namespace ns3

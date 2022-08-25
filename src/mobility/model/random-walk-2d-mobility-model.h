@@ -20,17 +20,16 @@
 #ifndef RANDOM_WALK_2D_MOBILITY_MODEL_H
 #define RANDOM_WALK_2D_MOBILITY_MODEL_H
 
-#include "ns3/object.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
-#include "ns3/rectangle.h"
-#include "ns3/random-variable-stream.h"
-#include "mobility-model.h"
 #include "constant-velocity-helper.h"
+#include "mobility-model.h"
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rectangle.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  * \brief 2D random walk mobility model.
@@ -52,7 +51,8 @@ public:
    */
   static TypeId GetTypeId (void);
   /** An enum representing the different working modes of this module. */
-  enum Mode  {
+  enum Mode
+  {
     MODE_DISTANCE,
     MODE_TIME
   };
@@ -76,7 +76,7 @@ private:
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
   virtual int64_t DoAssignStreams (int64_t);
 
@@ -89,7 +89,6 @@ private:
   Ptr<RandomVariableStream> m_direction; //!< rv for picking direction
   Rectangle m_bounds; //!< Bounds of the area to cruise
 };
-
 
 } // namespace ns3
 

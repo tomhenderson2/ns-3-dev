@@ -18,14 +18,15 @@
  */
 
 #include "gtk-config-store.h"
-#include "raw-text-config.h"
+
 #include "display-functions.h"
 #include "ns3/log.h"
+#include "raw-text-config.h"
+
 #include <fstream>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("GtkconfigStore");
 
 GtkConfigStore::GtkConfigStore ()
@@ -35,11 +36,11 @@ GtkConfigStore::GtkConfigStore ()
 void
 GtkConfigStore::ConfigureDefaults (void)
 {
-  //this function should be called before running the script to enable the user
-  //to configure the default values for the objects he wants to use
-  GtkWidget *window;
-  GtkWidget *view;
-  GtkWidget *scroll;
+  // this function should be called before running the script to enable the user
+  // to configure the default values for the objects he wants to use
+  GtkWidget* window;
+  GtkWidget* view;
+  GtkWidget* scroll;
 
   gtk_init (0, 0);
   window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
@@ -47,7 +48,7 @@ GtkConfigStore::ConfigureDefaults (void)
   gtk_window_set_default_size (GTK_WINDOW (window), 600, 600);
 
   g_signal_connect (window, "delete_event", (GCallback)delete_event_callback, window);
-  GtkTreeStore *model = gtk_tree_store_new (COL_LAST, G_TYPE_POINTER);
+  GtkTreeStore* model = gtk_tree_store_new (COL_LAST, G_TYPE_POINTER);
   ModelTypeidCreator creator;
   creator.Build (model);
 
@@ -55,19 +56,20 @@ GtkConfigStore::ConfigureDefaults (void)
   scroll = gtk_scrolled_window_new (0, 0);
   gtk_container_add (GTK_CONTAINER (scroll), view);
 
-  GtkWidget *vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 5);
+  GtkWidget* vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 5);
   gtk_box_pack_start (GTK_BOX (vbox), scroll, TRUE, TRUE, 0);
-  gtk_box_pack_end (GTK_BOX (vbox), gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE, 0);
-  GtkWidget *hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 5);
+  gtk_box_pack_end (GTK_BOX (vbox), gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE,
+                    0);
+  GtkWidget* hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 5);
   gtk_box_pack_end (GTK_BOX (vbox), hbox, FALSE, FALSE, 0);
-  GtkWidget *save = gtk_button_new_with_label ("Save");
-  g_signal_connect (save, "clicked",  (GCallback) save_clicked_default, window);
+  GtkWidget* save = gtk_button_new_with_label ("Save");
+  g_signal_connect (save, "clicked", (GCallback)save_clicked_default, window);
   gtk_box_pack_end (GTK_BOX (hbox), save, FALSE, FALSE, 0);
-  GtkWidget *load = gtk_button_new_with_label ("Load");
-  g_signal_connect (load, "clicked",  (GCallback) load_clicked_default, window);
+  GtkWidget* load = gtk_button_new_with_label ("Load");
+  g_signal_connect (load, "clicked", (GCallback)load_clicked_default, window);
   gtk_box_pack_end (GTK_BOX (hbox), load, FALSE, FALSE, 0);
-  GtkWidget *exit = gtk_button_new_with_label ("Run Simulation");
-  g_signal_connect (exit, "clicked",  (GCallback) exit_clicked_callback, window);
+  GtkWidget* exit = gtk_button_new_with_label ("Run Simulation");
+  g_signal_connect (exit, "clicked", (GCallback)exit_clicked_callback, window);
   gtk_box_pack_end (GTK_BOX (hbox), exit, FALSE, FALSE, 0);
 
   gtk_container_add (GTK_CONTAINER (window), vbox);
@@ -76,9 +78,7 @@ GtkConfigStore::ConfigureDefaults (void)
 
   gtk_main ();
 
-  gtk_tree_model_foreach (GTK_TREE_MODEL (model),
-                          clean_model_callback_config_default,
-                          0);
+  gtk_tree_model_foreach (GTK_TREE_MODEL (model), clean_model_callback_config_default, 0);
 
   gtk_widget_destroy (window);
 }
@@ -86,9 +86,9 @@ GtkConfigStore::ConfigureDefaults (void)
 void
 GtkConfigStore::ConfigureAttributes (void)
 {
-  GtkWidget *window;
-  GtkWidget *view;
-  GtkWidget *scroll;
+  GtkWidget* window;
+  GtkWidget* view;
+  GtkWidget* scroll;
 
   gtk_init (0, 0);
 
@@ -98,8 +98,7 @@ GtkConfigStore::ConfigureAttributes (void)
 
   g_signal_connect (window, "delete_event", (GCallback)delete_event_callback, window);
 
-
-  GtkTreeStore *model = gtk_tree_store_new (COL_LAST, G_TYPE_POINTER);
+  GtkTreeStore* model = gtk_tree_store_new (COL_LAST, G_TYPE_POINTER);
   ModelCreator creator;
   creator.Build (model);
 
@@ -107,19 +106,20 @@ GtkConfigStore::ConfigureAttributes (void)
   scroll = gtk_scrolled_window_new (0, 0);
   gtk_container_add (GTK_CONTAINER (scroll), view);
 
-  GtkWidget *vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 5);
+  GtkWidget* vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 5);
   gtk_box_pack_start (GTK_BOX (vbox), scroll, TRUE, TRUE, 0);
-  gtk_box_pack_end (GTK_BOX (vbox), gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE, 0);
-  GtkWidget *hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 5);
+  gtk_box_pack_end (GTK_BOX (vbox), gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE,
+                    0);
+  GtkWidget* hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 5);
   gtk_box_pack_end (GTK_BOX (vbox), hbox, FALSE, FALSE, 0);
-  GtkWidget *save = gtk_button_new_with_label ("Save");
-  g_signal_connect (save, "clicked",  (GCallback) save_clicked_attribute, window);
+  GtkWidget* save = gtk_button_new_with_label ("Save");
+  g_signal_connect (save, "clicked", (GCallback)save_clicked_attribute, window);
   gtk_box_pack_end (GTK_BOX (hbox), save, FALSE, FALSE, 0);
-  GtkWidget *load = gtk_button_new_with_label ("Load");
-  g_signal_connect (load, "clicked",  (GCallback) load_clicked_attribute, window);
+  GtkWidget* load = gtk_button_new_with_label ("Load");
+  g_signal_connect (load, "clicked", (GCallback)load_clicked_attribute, window);
   gtk_box_pack_end (GTK_BOX (hbox), load, FALSE, FALSE, 0);
-  GtkWidget *exit = gtk_button_new_with_label ("Run Simulation");
-  g_signal_connect (exit, "clicked",  (GCallback) exit_clicked_callback, window);
+  GtkWidget* exit = gtk_button_new_with_label ("Run Simulation");
+  g_signal_connect (exit, "clicked", (GCallback)exit_clicked_callback, window);
   gtk_box_pack_end (GTK_BOX (hbox), exit, FALSE, FALSE, 0);
 
   gtk_container_add (GTK_CONTAINER (window), vbox);
@@ -128,9 +128,7 @@ GtkConfigStore::ConfigureAttributes (void)
 
   gtk_main ();
 
-  gtk_tree_model_foreach (GTK_TREE_MODEL (model),
-                          clean_model_callback,
-                          0);
+  gtk_tree_model_foreach (GTK_TREE_MODEL (model), clean_model_callback, 0);
 
   gtk_widget_destroy (window);
 }

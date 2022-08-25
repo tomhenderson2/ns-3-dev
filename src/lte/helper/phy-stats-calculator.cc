@@ -16,71 +16,72 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Author: Jaume Nin <jnin@cttc.es>
- *         Danilo Abrignani <danilo.abrignani@unibo.it> (Modification due to new Architecture - Carrier Aggregation - GSoC 2015)
+ *         Danilo Abrignani <danilo.abrignani@unibo.it> (Modification due to new Architecture -
+ * Carrier Aggregation - GSoC 2015)
  */
 
 #include "phy-stats-calculator.h"
+
 #include "ns3/string.h"
-#include <ns3/simulator.h>
+
 #include <ns3/log.h>
+#include <ns3/simulator.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PhyStatsCalculator");
 
 NS_OBJECT_ENSURE_REGISTERED (PhyStatsCalculator);
 
 PhyStatsCalculator::PhyStatsCalculator ()
-  :  m_RsrpSinrFirstWrite (true),
-     m_UeSinrFirstWrite (true),
-     m_InterferenceFirstWrite (true)
+    : m_RsrpSinrFirstWrite (true)
+    , m_UeSinrFirstWrite (true)
+    , m_InterferenceFirstWrite (true)
 {
   NS_LOG_FUNCTION (this);
-
 }
 
 PhyStatsCalculator::~PhyStatsCalculator ()
 {
   NS_LOG_FUNCTION (this);
-  if (m_interferenceOutFile.is_open())
+  if (m_interferenceOutFile.is_open ())
     {
-      m_interferenceOutFile.close();
+      m_interferenceOutFile.close ();
     }
 
-  if (m_rsrpOutFile.is_open())
+  if (m_rsrpOutFile.is_open ())
     {
-      m_rsrpOutFile.close();
+      m_rsrpOutFile.close ();
     }
 
-  if (m_ueSinrOutFile.is_open())
+  if (m_ueSinrOutFile.is_open ())
     {
-      m_ueSinrOutFile.close();
+      m_ueSinrOutFile.close ();
     }
 }
 
 TypeId
 PhyStatsCalculator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PhyStatsCalculator")
-    .SetParent<LteStatsCalculator> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<PhyStatsCalculator> ()
-    .AddAttribute ("DlRsrpSinrFilename",
-                   "Name of the file where the RSRP/SINR statistics will be saved.",
-                   StringValue ("DlRsrpSinrStats.txt"),
-                   MakeStringAccessor (&PhyStatsCalculator::SetCurrentCellRsrpSinrFilename),
-                   MakeStringChecker ())
-    .AddAttribute ("UlSinrFilename",
-                   "Name of the file where the UE SINR statistics will be saved.",
-                   StringValue ("UlSinrStats.txt"),
-                   MakeStringAccessor (&PhyStatsCalculator::SetUeSinrFilename),
-                   MakeStringChecker ())
-    .AddAttribute ("UlInterferenceFilename",
-                   "Name of the file where the interference statistics will be saved.",
-                   StringValue ("UlInterferenceStats.txt"),
-                   MakeStringAccessor (&PhyStatsCalculator::SetInterferenceFilename),
-                   MakeStringChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PhyStatsCalculator")
+            .SetParent<LteStatsCalculator> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<PhyStatsCalculator> ()
+            .AddAttribute ("DlRsrpSinrFilename",
+                           "Name of the file where the RSRP/SINR statistics will be saved.",
+                           StringValue ("DlRsrpSinrStats.txt"),
+                           MakeStringAccessor (&PhyStatsCalculator::SetCurrentCellRsrpSinrFilename),
+                           MakeStringChecker ())
+            .AddAttribute (
+                "UlSinrFilename", "Name of the file where the UE SINR statistics will be saved.",
+                StringValue ("UlSinrStats.txt"),
+                MakeStringAccessor (&PhyStatsCalculator::SetUeSinrFilename), MakeStringChecker ())
+            .AddAttribute ("UlInterferenceFilename",
+                           "Name of the file where the interference statistics will be saved.",
+                           StringValue ("UlInterferenceStats.txt"),
+                           MakeStringAccessor (&PhyStatsCalculator::SetInterferenceFilename),
+                           MakeStringChecker ());
   return tid;
 }
 
@@ -120,16 +121,14 @@ PhyStatsCalculator::GetInterferenceFilename (void)
   return m_interferenceFilename;
 }
 
-
-
 void
 PhyStatsCalculator::ReportCurrentCellRsrpSinr (uint16_t cellId, uint64_t imsi, uint16_t rnti,
                                                double rsrp, double sinr, uint8_t componentCarrierId)
 {
-  NS_LOG_FUNCTION (this << cellId <<  imsi << rnti  << rsrp << sinr);
+  NS_LOG_FUNCTION (this << cellId << imsi << rnti << rsrp << sinr);
   NS_LOG_INFO ("Write RSRP/SINR Phy Stats in " << GetCurrentCellRsrpSinrFilename ().c_str ());
 
-  if ( m_RsrpSinrFirstWrite == true )
+  if (m_RsrpSinrFirstWrite == true)
     {
       m_rsrpOutFile.open (GetCurrentCellRsrpSinrFilename ().c_str ());
       if (!m_rsrpOutFile.is_open ())
@@ -152,12 +151,13 @@ PhyStatsCalculator::ReportCurrentCellRsrpSinr (uint16_t cellId, uint64_t imsi, u
 }
 
 void
-PhyStatsCalculator::ReportUeSinr (uint16_t cellId, uint64_t imsi, uint16_t rnti,  double sinrLinear, uint8_t componentCarrierId)
+PhyStatsCalculator::ReportUeSinr (uint16_t cellId, uint64_t imsi, uint16_t rnti, double sinrLinear,
+                                  uint8_t componentCarrierId)
 {
-  NS_LOG_FUNCTION (this << cellId <<  imsi << rnti  << sinrLinear);
+  NS_LOG_FUNCTION (this << cellId << imsi << rnti << sinrLinear);
   NS_LOG_INFO ("Write SINR Linear Phy Stats in " << GetUeSinrFilename ().c_str ());
 
-  if ( m_UeSinrFirstWrite == true )
+  if (m_UeSinrFirstWrite == true)
     {
       m_ueSinrOutFile.open (GetUeSinrFilename ().c_str ());
       if (!m_ueSinrOutFile.is_open ())
@@ -180,10 +180,10 @@ PhyStatsCalculator::ReportUeSinr (uint16_t cellId, uint64_t imsi, uint16_t rnti,
 void
 PhyStatsCalculator::ReportInterference (uint16_t cellId, Ptr<SpectrumValue> interference)
 {
-  NS_LOG_FUNCTION (this << cellId <<  interference);
+  NS_LOG_FUNCTION (this << cellId << interference);
   NS_LOG_INFO ("Write Interference Phy Stats in " << GetInterferenceFilename ().c_str ());
 
-  if ( m_InterferenceFirstWrite == true )
+  if (m_InterferenceFirstWrite == true)
     {
       m_interferenceOutFile.open (GetInterferenceFilename ().c_str ());
       if (!m_interferenceOutFile.is_open ())
@@ -201,15 +201,15 @@ PhyStatsCalculator::ReportInterference (uint16_t cellId, Ptr<SpectrumValue> inte
   m_interferenceOutFile << *interference;
 }
 
-
 void
 PhyStatsCalculator::ReportCurrentCellRsrpSinrCallback (Ptr<PhyStatsCalculator> phyStats,
-                                                       std::string path, uint16_t cellId, uint16_t rnti,
-                                                       double rsrp, double sinr, uint8_t componentCarrierId)
+                                                       std::string path, uint16_t cellId,
+                                                       uint16_t rnti, double rsrp, double sinr,
+                                                       uint8_t componentCarrierId)
 {
   NS_LOG_FUNCTION (phyStats << path);
   uint64_t imsi = 0;
-  std::string pathUePhy  = path.substr (0, path.find ("/ComponentCarrierMapUe"));
+  std::string pathUePhy = path.substr (0, path.find ("/ComponentCarrierMapUe"));
   if (phyStats->ExistsImsiPath (pathUePhy) == true)
     {
       imsi = phyStats->GetImsiPath (pathUePhy);
@@ -225,14 +225,15 @@ PhyStatsCalculator::ReportCurrentCellRsrpSinrCallback (Ptr<PhyStatsCalculator> p
 
 void
 PhyStatsCalculator::ReportUeSinr (Ptr<PhyStatsCalculator> phyStats, std::string path,
-                                  uint16_t cellId, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId)
+                                  uint16_t cellId, uint16_t rnti, double sinrLinear,
+                                  uint8_t componentCarrierId)
 {
   NS_LOG_FUNCTION (phyStats << path);
 
   uint64_t imsi = 0;
   std::ostringstream pathAndRnti;
   pathAndRnti << path << "/" << rnti;
-  std::string pathEnbMac  = path.substr (0, path.find ("/ComponentCarrierMap"));
+  std::string pathEnbMac = path.substr (0, path.find ("/ComponentCarrierMap"));
   pathEnbMac += "/LteEnbMac/DlScheduling";
   if (phyStats->ExistsImsiPath (pathAndRnti.str ()) == true)
     {
@@ -254,6 +255,5 @@ PhyStatsCalculator::ReportInterference (Ptr<PhyStatsCalculator> phyStats, std::s
   NS_LOG_FUNCTION (phyStats << path);
   phyStats->ReportInterference (cellId, interference);
 }
-
 
 } // namespace ns3

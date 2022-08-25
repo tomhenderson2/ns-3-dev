@@ -29,31 +29,29 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 #include "dsdv-rtable.h"
-#include "ns3/simulator.h"
-#include <iomanip>
+
 #include "ns3/log.h"
+#include "ns3/simulator.h"
 
-namespace ns3 {
+#include <iomanip>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("DsdvRoutingTable");
 
-namespace dsdv {
-RoutingTableEntry::RoutingTableEntry (Ptr<NetDevice> dev,
-                                      Ipv4Address dst,
-                                      uint32_t seqNo,
-                                      Ipv4InterfaceAddress iface,
-                                      uint32_t hops,
-                                      Ipv4Address nextHop,
-                                      Time lifetime,
-                                      Time SettlingTime,
+namespace dsdv
+{
+RoutingTableEntry::RoutingTableEntry (Ptr<NetDevice> dev, Ipv4Address dst, uint32_t seqNo,
+                                      Ipv4InterfaceAddress iface, uint32_t hops,
+                                      Ipv4Address nextHop, Time lifetime, Time SettlingTime,
                                       bool areChanged)
-  : m_seqNo (seqNo),
-    m_hops (hops),
-    m_lifeTime (lifetime),
-    m_iface (iface),
-    m_flag (VALID),
-    m_settlingTime (SettlingTime),
-    m_entriesChanged (areChanged)
+    : m_seqNo (seqNo)
+    , m_hops (hops)
+    , m_lifeTime (lifetime)
+    , m_iface (iface)
+    , m_flag (VALID)
+    , m_settlingTime (SettlingTime)
+    , m_entriesChanged (areChanged)
 {
   m_ipv4Route = Create<Ipv4Route> ();
   m_ipv4Route->SetDestination (dst);
@@ -69,8 +67,7 @@ RoutingTable::RoutingTable ()
 }
 
 bool
-RoutingTable::LookupRoute (Ipv4Address id,
-                           RoutingTableEntry & rt)
+RoutingTable::LookupRoute (Ipv4Address id, RoutingTableEntry& rt)
 {
   if (m_ipv4AddressEntry.empty ())
     {
@@ -86,9 +83,7 @@ RoutingTable::LookupRoute (Ipv4Address id,
 }
 
 bool
-RoutingTable::LookupRoute (Ipv4Address id,
-                           RoutingTableEntry & rt,
-                           bool forRouteInput)
+RoutingTable::LookupRoute (Ipv4Address id, RoutingTableEntry& rt, bool forRouteInput)
 {
   if (m_ipv4AddressEntry.empty ())
     {
@@ -125,17 +120,18 @@ RoutingTable::RoutingTableSize ()
 }
 
 bool
-RoutingTable::AddRoute (RoutingTableEntry & rt)
+RoutingTable::AddRoute (RoutingTableEntry& rt)
 {
-  std::pair<std::map<Ipv4Address, RoutingTableEntry>::iterator, bool> result = m_ipv4AddressEntry.insert (std::make_pair (
-                                                                                                            rt.GetDestination (),rt));
+  std::pair<std::map<Ipv4Address, RoutingTableEntry>::iterator, bool> result
+      = m_ipv4AddressEntry.insert (std::make_pair (rt.GetDestination (), rt));
   return result.second;
 }
 
 bool
-RoutingTable::Update (RoutingTableEntry & rt)
+RoutingTable::Update (RoutingTableEntry& rt)
 {
-  std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.find (rt.GetDestination ());
+  std::map<Ipv4Address, RoutingTableEntry>::iterator i
+      = m_ipv4AddressEntry.find (rt.GetDestination ());
   if (i == m_ipv4AddressEntry.end ())
     {
       return false;
@@ -151,7 +147,8 @@ RoutingTable::DeleteAllRoutesFromInterface (Ipv4InterfaceAddress iface)
     {
       return;
     }
-  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin (); i != m_ipv4AddressEntry.end (); )
+  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end ();)
     {
       if (i->second.GetInterface () == iface)
         {
@@ -167,29 +164,29 @@ RoutingTable::DeleteAllRoutesFromInterface (Ipv4InterfaceAddress iface)
 }
 
 void
-RoutingTable::GetListOfAllRoutes (std::map<Ipv4Address, RoutingTableEntry> & allRoutes)
+RoutingTable::GetListOfAllRoutes (std::map<Ipv4Address, RoutingTableEntry>& allRoutes)
 {
-  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin (); i != m_ipv4AddressEntry.end (); ++i)
+  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end (); ++i)
     {
       if (i->second.GetDestination () != Ipv4Address ("127.0.0.1") && i->second.GetFlag () == VALID)
         {
-          allRoutes.insert (
-            std::make_pair (i->first,i->second));
+          allRoutes.insert (std::make_pair (i->first, i->second));
         }
     }
 }
 
 void
-RoutingTable::GetListOfDestinationWithNextHop (Ipv4Address nextHop,
-                                               std::map<Ipv4Address, RoutingTableEntry> & unreachable)
+RoutingTable::GetListOfDestinationWithNextHop (
+    Ipv4Address nextHop, std::map<Ipv4Address, RoutingTableEntry>& unreachable)
 {
   unreachable.clear ();
-  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator i = m_ipv4AddressEntry.begin (); i
-       != m_ipv4AddressEntry.end (); ++i)
+  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end (); ++i)
     {
       if (i->second.GetNextHop () == nextHop)
         {
-          unreachable.insert (std::make_pair (i->first,i->second));
+          unreachable.insert (std::make_pair (i->first, i->second));
         }
     }
 }
@@ -216,30 +213,33 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /*= T
   *os << std::setw (16) << iface.str ();
   *os << std::setw (16) << m_hops;
   *os << std::setw (16) << m_seqNo;
-  *os << std::setw(16) << ltime.str ();
+  *os << std::setw (16) << ltime.str ();
   *os << stime.str () << std::endl;
   // Restore the previous ostream state
   (*os).copyfmt (oldState);
 }
 
 void
-RoutingTable::Purge (std::map<Ipv4Address, RoutingTableEntry> & removedAddresses)
+RoutingTable::Purge (std::map<Ipv4Address, RoutingTableEntry>& removedAddresses)
 {
   if (m_ipv4AddressEntry.empty ())
     {
       return;
     }
-  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin (); i != m_ipv4AddressEntry.end (); )
+  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end ();)
     {
       std::map<Ipv4Address, RoutingTableEntry>::iterator itmp = i;
       if (i->second.GetLifeTime () > m_holddownTime && (i->second.GetHop () > 0))
         {
-          for (std::map<Ipv4Address, RoutingTableEntry>::iterator j = m_ipv4AddressEntry.begin (); j != m_ipv4AddressEntry.end (); )
+          for (std::map<Ipv4Address, RoutingTableEntry>::iterator j = m_ipv4AddressEntry.begin ();
+               j != m_ipv4AddressEntry.end ();)
             {
-              if ((j->second.GetNextHop () == i->second.GetDestination ()) && (i->second.GetHop () != j->second.GetHop ()))
+              if ((j->second.GetNextHop () == i->second.GetDestination ())
+                  && (i->second.GetHop () != j->second.GetHop ()))
                 {
                   std::map<Ipv4Address, RoutingTableEntry>::iterator jtmp = j;
-                  removedAddresses.insert (std::make_pair (j->first,j->second));
+                  removedAddresses.insert (std::make_pair (j->first, j->second));
                   ++j;
                   m_ipv4AddressEntry.erase (jtmp);
                 }
@@ -248,7 +248,7 @@ RoutingTable::Purge (std::map<Ipv4Address, RoutingTableEntry> & removedAddresses
                   ++j;
                 }
             }
-          removedAddresses.insert (std::make_pair (i->first,i->second));
+          removedAddresses.insert (std::make_pair (i->first, i->second));
           ++i;
           m_ipv4AddressEntry.erase (itmp);
         }
@@ -284,8 +284,8 @@ RoutingTable::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /*= Time::
   *os << std::setw (16) << "SeqNum";
   *os << std::setw (16) << "LifeTime";
   *os << "SettlingTime" << std::endl;
-  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator i = m_ipv4AddressEntry.begin (); i
-       != m_ipv4AddressEntry.end (); ++i)
+  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end (); ++i)
     {
       i->second.Print (stream, unit);
     }
@@ -295,10 +295,10 @@ RoutingTable::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /*= Time::
 }
 
 bool
-RoutingTable::AddIpv4Event (Ipv4Address address,
-                            EventId id)
+RoutingTable::AddIpv4Event (Ipv4Address address, EventId id)
 {
-  std::pair<std::map<Ipv4Address, EventId>::iterator, bool> result = m_ipv4Events.insert (std::make_pair (address,id));
+  std::pair<std::map<Ipv4Address, EventId>::iterator, bool> result
+      = m_ipv4Events.insert (std::make_pair (address, id));
   return result.second;
 }
 
@@ -371,7 +371,7 @@ RoutingTable::DeleteIpv4Event (Ipv4Address address)
 EventId
 RoutingTable::GetEventId (Ipv4Address address)
 {
-  std::map <Ipv4Address, EventId>::const_iterator i = m_ipv4Events.find (address);
+  std::map<Ipv4Address, EventId>::const_iterator i = m_ipv4Events.find (address);
   if (m_ipv4Events.empty () || i == m_ipv4Events.end ())
     {
       return EventId ();
@@ -381,5 +381,5 @@ RoutingTable::GetEventId (Ipv4Address address)
       return i->second;
     }
 }
-}
-}
+} // namespace dsdv
+} // namespace ns3

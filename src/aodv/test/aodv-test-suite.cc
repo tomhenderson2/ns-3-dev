@@ -17,16 +17,17 @@
  *
  * Authors: Pavel Boyko <boyko@iitp.ru>
  */
-#include "ns3/test.h"
 #include "ns3/aodv-neighbor.h"
 #include "ns3/aodv-packet.h"
 #include "ns3/aodv-rqueue.h"
 #include "ns3/aodv-rtable.h"
 #include "ns3/ipv4-route.h"
+#include "ns3/test.h"
 
-namespace ns3 {
-namespace aodv {
-
+namespace ns3
+{
+namespace aodv
+{
 /**
  * \ingroup aodv-test
  * \ingroup tests
@@ -35,8 +36,9 @@ namespace aodv {
  */
 struct NeighborTest : public TestCase
 {
-  NeighborTest () : TestCase ("Neighbor"),
-                    neighbor (0)
+  NeighborTest ()
+      : TestCase ("Neighbor")
+      , neighbor (0)
   {
   }
   virtual void DoRun ();
@@ -52,7 +54,7 @@ struct NeighborTest : public TestCase
   /// Check timeout function 3
   void CheckTimeout3 ();
   /// The Neighbors
-  Neighbors * neighbor;
+  Neighbors* neighbor;
 };
 
 void
@@ -71,18 +73,25 @@ NeighborTest::CheckTimeout1 ()
 void
 NeighborTest::CheckTimeout2 ()
 {
-  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.2.3.4")), false, "Neighbor doesn't exist");
-  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.1.1.1")), false, "Neighbor doesn't exist");
-  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("2.2.2.2")), false, "Neighbor doesn't exist");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.2.3.4")), false,
+                         "Neighbor doesn't exist");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.1.1.1")), false,
+                         "Neighbor doesn't exist");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("2.2.2.2")), false,
+                         "Neighbor doesn't exist");
   NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("3.3.3.3")), true, "Neighbor exists");
 }
 void
 NeighborTest::CheckTimeout3 ()
 {
-  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.2.3.4")), false, "Neighbor doesn't exist");
-  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.1.1.1")), false, "Neighbor doesn't exist");
-  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("2.2.2.2")), false, "Neighbor doesn't exist");
-  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("3.3.3.3")), false, "Neighbor doesn't exist");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.2.3.4")), false,
+                         "Neighbor doesn't exist");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.1.1.1")), false,
+                         "Neighbor doesn't exist");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("2.2.2.2")), false,
+                         "Neighbor doesn't exist");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("3.3.3.3")), false,
+                         "Neighbor doesn't exist");
 }
 
 void
@@ -93,11 +102,14 @@ NeighborTest::DoRun ()
   neighbor->SetCallback (MakeCallback (&NeighborTest::Handler, this));
   neighbor->Update (Ipv4Address ("1.2.3.4"), Seconds (1));
   NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.2.3.4")), true, "Neighbor exists");
-  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("4.3.2.1")), false, "Neighbor doesn't exist");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("4.3.2.1")), false,
+                         "Neighbor doesn't exist");
   neighbor->Update (Ipv4Address ("1.2.3.4"), Seconds (10));
   NS_TEST_EXPECT_MSG_EQ (neighbor->IsNeighbor (Ipv4Address ("1.2.3.4")), true, "Neighbor exists");
-  NS_TEST_EXPECT_MSG_EQ (neighbor->GetExpireTime (Ipv4Address ("1.2.3.4")), Seconds (10), "Known expire time");
-  NS_TEST_EXPECT_MSG_EQ (neighbor->GetExpireTime (Ipv4Address ("4.3.2.1")), Seconds (0), "Known expire time");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->GetExpireTime (Ipv4Address ("1.2.3.4")), Seconds (10),
+                         "Known expire time");
+  NS_TEST_EXPECT_MSG_EQ (neighbor->GetExpireTime (Ipv4Address ("4.3.2.1")), Seconds (0),
+                         "Known expire time");
   neighbor->Update (Ipv4Address ("1.1.1.1"), Seconds (5));
   neighbor->Update (Ipv4Address ("2.2.2.2"), Seconds (10));
   neighbor->Update (Ipv4Address ("3.3.3.3"), Seconds (20));
@@ -117,10 +129,12 @@ NeighborTest::DoRun ()
  */
 struct TypeHeaderTest : public TestCase
 {
-  TypeHeaderTest () : TestCase ("AODV TypeHeader")
+  TypeHeaderTest ()
+      : TestCase ("AODV TypeHeader")
   {
   }
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     TypeHeader h (AODVTYPE_RREQ);
     NS_TEST_EXPECT_MSG_EQ (h.IsValid (), true, "Default header is valid");
@@ -143,13 +157,16 @@ struct TypeHeaderTest : public TestCase
  */
 struct RreqHeaderTest : public TestCase
 {
-  RreqHeaderTest () : TestCase ("AODV RREQ")
+  RreqHeaderTest ()
+      : TestCase ("AODV RREQ")
   {
   }
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
-    RreqHeader h (/*flags*/ 0, /*reserved*/ 0, /*hopCount*/ 6, /*requestID*/ 1, /*dst*/ Ipv4Address ("1.2.3.4"),
-                            /*dstSeqNo*/ 40, /*origin*/ Ipv4Address ("4.3.2.1"), /*originSeqNo*/ 10);
+    RreqHeader h (/*flags*/ 0, /*reserved*/ 0, /*hopCount*/ 6, /*requestID*/ 1,
+                  /*dst*/ Ipv4Address ("1.2.3.4"),
+                  /*dstSeqNo*/ 40, /*origin*/ Ipv4Address ("4.3.2.1"), /*originSeqNo*/ 10);
     NS_TEST_EXPECT_MSG_EQ (h.GetGratuitousRrep (), false, "trivial");
     NS_TEST_EXPECT_MSG_EQ (h.GetDestinationOnly (), false, "trivial");
     NS_TEST_EXPECT_MSG_EQ (h.GetHopCount (), 6, "trivial");
@@ -184,7 +201,6 @@ struct RreqHeaderTest : public TestCase
     uint32_t bytes = p->RemoveHeader (h2);
     NS_TEST_EXPECT_MSG_EQ (bytes, 23, "RREP is 23 bytes long");
     NS_TEST_EXPECT_MSG_EQ (h, h2, "Round trip serialization works");
-
   }
 };
 
@@ -196,13 +212,16 @@ struct RreqHeaderTest : public TestCase
  */
 struct RrepHeaderTest : public TestCase
 {
-  RrepHeaderTest () : TestCase ("AODV RREP")
+  RrepHeaderTest ()
+      : TestCase ("AODV RREP")
   {
   }
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
-    RrepHeader h (/*prefixSize*/ 0, /*hopCount*/ 12, /*dst*/ Ipv4Address ("1.2.3.4"), /*dstSeqNo*/ 2,
-                                 /*origin*/ Ipv4Address ("4.3.2.1"), /*lifetime*/ Seconds (3));
+    RrepHeader h (/*prefixSize*/ 0, /*hopCount*/ 12, /*dst*/ Ipv4Address ("1.2.3.4"),
+                  /*dstSeqNo*/ 2,
+                  /*origin*/ Ipv4Address ("4.3.2.1"), /*lifetime*/ Seconds (3));
     NS_TEST_EXPECT_MSG_EQ (h.GetPrefixSize (), 0, "trivial");
     NS_TEST_EXPECT_MSG_EQ (h.GetHopCount (), 12, "trivial");
     NS_TEST_EXPECT_MSG_EQ (h.GetDst (), Ipv4Address ("1.2.3.4"), "trivial");
@@ -248,10 +267,12 @@ struct RrepHeaderTest : public TestCase
  */
 struct RrepAckHeaderTest : public TestCase
 {
-  RrepAckHeaderTest () : TestCase ("AODV RREP-ACK")
+  RrepAckHeaderTest ()
+      : TestCase ("AODV RREP-ACK")
   {
   }
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     RrepAckHeader h;
     Ptr<Packet> p = Create<Packet> ();
@@ -271,10 +292,12 @@ struct RrepAckHeaderTest : public TestCase
  */
 struct RerrHeaderTest : public TestCase
 {
-  RerrHeaderTest () : TestCase ("AODV RERR")
+  RerrHeaderTest ()
+      : TestCase ("AODV RERR")
   {
   }
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     RerrHeader h;
     h.SetNoDelete (true);
@@ -304,7 +327,8 @@ struct RerrHeaderTest : public TestCase
  */
 struct QueueEntryTest : public TestCase
 {
-  QueueEntryTest () : TestCase ("QueueEntry")
+  QueueEntryTest ()
+      : TestCase ("QueueEntry")
   {
   }
   /**
@@ -313,7 +337,8 @@ struct QueueEntryTest : public TestCase
    * \param packet the packet
    * \param header the IPv4 header
    */
-  void Unicast (Ptr<Ipv4Route> route, Ptr<const Packet> packet, const Ipv4Header & header)
+  void
+  Unicast (Ptr<Ipv4Route> route, Ptr<const Packet> packet, const Ipv4Header& header)
   {
   }
   /**
@@ -322,7 +347,8 @@ struct QueueEntryTest : public TestCase
    * \param h The header
    * \param e the socket error
    */
-  void Error (Ptr<const Packet> p, const Ipv4Header & h, Socket::SocketErrno e)
+  void
+  Error (Ptr<const Packet> p, const Ipv4Header& h, Socket::SocketErrno e)
   {
   }
   /**
@@ -331,7 +357,8 @@ struct QueueEntryTest : public TestCase
    * \param packet The packet
    * \param header The header
    */
-  void Unicast2 (Ptr<Ipv4Route> route, Ptr<const Packet> packet, const Ipv4Header & header)
+  void
+  Unicast2 (Ptr<Ipv4Route> route, Ptr<const Packet> packet, const Ipv4Header& header)
   {
   }
   /**
@@ -340,10 +367,12 @@ struct QueueEntryTest : public TestCase
    * \param h The header
    * \param e the socket error
    */
-  void Error2 (Ptr<const Packet> p, const Ipv4Header & h, Socket::SocketErrno e)
+  void
+  Error2 (Ptr<const Packet> p, const Ipv4Header& h, Socket::SocketErrno e)
   {
   }
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     Ptr<const Packet> packet = Create<Packet> ();
     Ipv4Header h;
@@ -352,8 +381,9 @@ struct QueueEntryTest : public TestCase
     Ipv4RoutingProtocol::UnicastForwardCallback ucb = MakeCallback (&QueueEntryTest::Unicast, this);
     Ipv4RoutingProtocol::ErrorCallback ecb = MakeCallback (&QueueEntryTest::Error, this);
     QueueEntry entry (packet, h, ucb, ecb, Seconds (1));
-    NS_TEST_EXPECT_MSG_EQ (h.GetDestination (),  entry.GetIpv4Header ().GetDestination (), "trivial");
-    NS_TEST_EXPECT_MSG_EQ (h.GetSource (),  entry.GetIpv4Header ().GetSource (), "trivial");
+    NS_TEST_EXPECT_MSG_EQ (h.GetDestination (), entry.GetIpv4Header ().GetDestination (),
+                           "trivial");
+    NS_TEST_EXPECT_MSG_EQ (h.GetSource (), entry.GetIpv4Header ().GetSource (), "trivial");
     NS_TEST_EXPECT_MSG_EQ (ucb.IsEqual (entry.GetUnicastForwardCallback ()), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (ecb.IsEqual (entry.GetErrorCallback ()), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (entry.GetExpireTime (), Seconds (1), "trivial");
@@ -363,8 +393,10 @@ struct QueueEntryTest : public TestCase
     Ipv4Header h2;
     h2.SetDestination (Ipv4Address ("1.1.1.1"));
     entry.SetIpv4Header (h2);
-    NS_TEST_EXPECT_MSG_EQ (entry.GetIpv4Header ().GetDestination (), Ipv4Address ("1.1.1.1"), "trivial");
-    Ipv4RoutingProtocol::UnicastForwardCallback ucb2 = MakeCallback (&QueueEntryTest::Unicast2, this);
+    NS_TEST_EXPECT_MSG_EQ (entry.GetIpv4Header ().GetDestination (), Ipv4Address ("1.1.1.1"),
+                           "trivial");
+    Ipv4RoutingProtocol::UnicastForwardCallback ucb2
+        = MakeCallback (&QueueEntryTest::Unicast2, this);
     Ipv4RoutingProtocol::ErrorCallback ecb2 = MakeCallback (&QueueEntryTest::Error2, this);
     entry.SetErrorCallback (ecb2);
     NS_TEST_EXPECT_MSG_EQ (ecb2.IsEqual (entry.GetErrorCallback ()), true, "trivial");
@@ -376,8 +408,9 @@ struct QueueEntryTest : public TestCase
 /// Unit test for RequestQueue
 struct AodvRqueueTest : public TestCase
 {
-  AodvRqueueTest () : TestCase ("Rqueue"),
-                      q (64, Seconds (30))
+  AodvRqueueTest ()
+      : TestCase ("Rqueue")
+      , q (64, Seconds (30))
   {
   }
   virtual void DoRun ();
@@ -387,7 +420,8 @@ struct AodvRqueueTest : public TestCase
    * \param packet the packet
    * \param header the IPv4 header
    */
-  void Unicast (Ptr<Ipv4Route> route, Ptr<const Packet> packet, const Ipv4Header & header)
+  void
+  Unicast (Ptr<Ipv4Route> route, Ptr<const Packet> packet, const Ipv4Header& header)
   {
   }
   /**
@@ -396,7 +430,8 @@ struct AodvRqueueTest : public TestCase
    * \param h The header
    * \param e the socket error
    */
-  void Error (Ptr<const Packet> p, const Ipv4Header & h, Socket::SocketErrno e)
+  void
+  Error (Ptr<const Packet> p, const Ipv4Header& h, Socket::SocketErrno e)
   {
   }
   /// Check size limit function
@@ -503,15 +538,19 @@ AodvRqueueTest::CheckTimeout ()
  */
 struct AodvRtableEntryTest : public TestCase
 {
-  AodvRtableEntryTest () : TestCase ("RtableEntry")
+  AodvRtableEntryTest ()
+      : TestCase ("RtableEntry")
   {
   }
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     Ptr<NetDevice> dev;
     Ipv4InterfaceAddress iface;
-    RoutingTableEntry rt (/*output device*/ dev, /*dst*/ Ipv4Address ("1.2.3.4"), /*validSeqNo*/ true, /*seqNo*/ 10,
-                                            /*interface*/ iface, /*hop*/ 5, /*next hop*/ Ipv4Address ("3.3.3.3"), /*lifetime*/ Seconds (10));
+    RoutingTableEntry rt (/*output device*/ dev, /*dst*/ Ipv4Address ("1.2.3.4"),
+                          /*validSeqNo*/ true, /*seqNo*/ 10,
+                          /*interface*/ iface, /*hop*/ 5, /*next hop*/ Ipv4Address ("3.3.3.3"),
+                          /*lifetime*/ Seconds (10));
     NS_TEST_EXPECT_MSG_EQ (rt.GetOutputDevice (), dev, "trivial");
     NS_TEST_EXPECT_MSG_EQ (rt.GetDestination (), Ipv4Address ("1.2.3.4"), "trivial");
     NS_TEST_EXPECT_MSG_EQ (rt.GetValidSeqNo (), true, "trivial");
@@ -589,10 +628,12 @@ struct AodvRtableEntryTest : public TestCase
  */
 struct AodvRtableTest : public TestCase
 {
-  AodvRtableTest () : TestCase ("Rtable")
+  AodvRtableTest ()
+      : TestCase ("Rtable")
   {
   }
-  virtual void DoRun ()
+  virtual void
+  DoRun ()
   {
     RoutingTable rtable (Seconds (2));
     NS_TEST_EXPECT_MSG_EQ (rtable.GetBadLinkLifetime (), Seconds (2), "trivial");
@@ -600,12 +641,16 @@ struct AodvRtableTest : public TestCase
     NS_TEST_EXPECT_MSG_EQ (rtable.GetBadLinkLifetime (), Seconds (1), "trivial");
     Ptr<NetDevice> dev;
     Ipv4InterfaceAddress iface;
-    RoutingTableEntry rt (/*output device*/ dev, /*dst*/ Ipv4Address ("1.2.3.4"), /*validSeqNo*/ true, /*seqNo*/ 10,
-                                            /*interface*/ iface, /*hop*/ 5, /*next hop*/ Ipv4Address ("1.1.1.1"), /*lifetime*/ Seconds (10));
+    RoutingTableEntry rt (/*output device*/ dev, /*dst*/ Ipv4Address ("1.2.3.4"),
+                          /*validSeqNo*/ true, /*seqNo*/ 10,
+                          /*interface*/ iface, /*hop*/ 5, /*next hop*/ Ipv4Address ("1.1.1.1"),
+                          /*lifetime*/ Seconds (10));
     NS_TEST_EXPECT_MSG_EQ (rtable.AddRoute (rt), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (rtable.AddRoute (rt), false, "trivial");
-    RoutingTableEntry rt2 (/*output device*/ dev, /*dst*/ Ipv4Address ("4.3.2.1"), /*validSeqNo*/ false, /*seqNo*/ 0,
-                                             /*interface*/ iface, /*hop*/ 15, /*next hop*/ Ipv4Address ("1.1.1.1"), /*lifetime*/ Seconds (1));
+    RoutingTableEntry rt2 (/*output device*/ dev, /*dst*/ Ipv4Address ("4.3.2.1"),
+                           /*validSeqNo*/ false, /*seqNo*/ 0,
+                           /*interface*/ iface, /*hop*/ 15, /*next hop*/ Ipv4Address ("1.1.1.1"),
+                           /*lifetime*/ Seconds (1));
     NS_TEST_EXPECT_MSG_EQ (rtable.AddRoute (rt2), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (rtable.LookupRoute (rt2.GetDestination (), rt), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (rt2.GetDestination (), rt.GetDestination (), "trivial");
@@ -615,15 +660,21 @@ struct AodvRtableTest : public TestCase
     RoutingTableEntry rt3;
     NS_TEST_EXPECT_MSG_EQ (rtable.LookupRoute (Ipv4Address ("10.0.0.1"), rt), false, "trivial");
     NS_TEST_EXPECT_MSG_EQ (rtable.Update (rt3), false, "trivial");
-    NS_TEST_EXPECT_MSG_EQ (rtable.SetEntryState (Ipv4Address ("10.0.0.1"), INVALID), false, "trivial");
-    NS_TEST_EXPECT_MSG_EQ (rtable.SetEntryState (Ipv4Address ("1.2.3.4"), IN_SEARCH), true, "trivial");
+    NS_TEST_EXPECT_MSG_EQ (rtable.SetEntryState (Ipv4Address ("10.0.0.1"), INVALID), false,
+                           "trivial");
+    NS_TEST_EXPECT_MSG_EQ (rtable.SetEntryState (Ipv4Address ("1.2.3.4"), IN_SEARCH), true,
+                           "trivial");
     NS_TEST_EXPECT_MSG_EQ (rtable.DeleteRoute (Ipv4Address ("5.5.5.5")), false, "trivial");
-    RoutingTableEntry rt4 (/*output device*/ dev, /*dst*/ Ipv4Address ("5.5.5.5"), /*validSeqNo*/ false, /*seqNo*/ 0,
-                                             /*interface*/ iface, /*hop*/ 15, /*next hop*/ Ipv4Address ("1.1.1.1"), /*lifetime*/ Seconds (-10));
+    RoutingTableEntry rt4 (/*output device*/ dev, /*dst*/ Ipv4Address ("5.5.5.5"),
+                           /*validSeqNo*/ false, /*seqNo*/ 0,
+                           /*interface*/ iface, /*hop*/ 15, /*next hop*/ Ipv4Address ("1.1.1.1"),
+                           /*lifetime*/ Seconds (-10));
     NS_TEST_EXPECT_MSG_EQ (rtable.AddRoute (rt4), true, "trivial");
-    NS_TEST_EXPECT_MSG_EQ (rtable.SetEntryState (Ipv4Address ("5.5.5.5"), INVALID), true, "trivial");
+    NS_TEST_EXPECT_MSG_EQ (rtable.SetEntryState (Ipv4Address ("5.5.5.5"), INVALID), true,
+                           "trivial");
     NS_TEST_EXPECT_MSG_EQ (rtable.LookupRoute (Ipv4Address ("5.5.5.5"), rt), false, "trivial");
-    NS_TEST_EXPECT_MSG_EQ (rtable.MarkLinkAsUnidirectional (Ipv4Address ("1.2.3.4"), Seconds (2)), true, "trivial");
+    NS_TEST_EXPECT_MSG_EQ (rtable.MarkLinkAsUnidirectional (Ipv4Address ("1.2.3.4"), Seconds (2)),
+                           true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (rtable.LookupRoute (Ipv4Address ("1.2.3.4"), rt), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (rt.IsUnidirectional (), true, "trivial");
     rt.SetLifeTime (Seconds (-5));
@@ -650,7 +701,8 @@ struct AodvRtableTest : public TestCase
 class AodvTestSuite : public TestSuite
 {
 public:
-  AodvTestSuite () : TestSuite ("routing-aodv", UNIT)
+  AodvTestSuite ()
+      : TestSuite ("routing-aodv", UNIT)
   {
     AddTestCase (new NeighborTest, TestCase::QUICK);
     AddTestCase (new TypeHeaderTest, TestCase::QUICK);
@@ -665,5 +717,5 @@ public:
   }
 } g_aodvTestSuite; ///< the test suite
 
-}  // namespace aodv
-}  // namespace ns3
+} // namespace aodv
+} // namespace ns3

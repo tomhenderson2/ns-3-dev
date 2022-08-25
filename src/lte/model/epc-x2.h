@@ -21,18 +21,16 @@
 #ifndef EPC_X2_H
 #define EPC_X2_H
 
-#include "ns3/socket.h"
 #include "ns3/callback.h"
-#include "ns3/ptr.h"
-#include "ns3/object.h"
-
 #include "ns3/epc-x2-sap.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
+#include "ns3/socket.h"
 
 #include <map>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * X2IfaceInfo
  */
@@ -46,7 +44,8 @@ public:
    * \param localCtrlPlaneSocket control plane socket
    * \param localUserPlaneSocket user plane socket
    */
-  X2IfaceInfo (Ipv4Address remoteIpAddr, Ptr<Socket> localCtrlPlaneSocket, Ptr<Socket> localUserPlaneSocket);
+  X2IfaceInfo (Ipv4Address remoteIpAddr, Ptr<Socket> localCtrlPlaneSocket,
+               Ptr<Socket> localUserPlaneSocket);
   virtual ~X2IfaceInfo (void);
 
   /**
@@ -54,14 +53,13 @@ public:
    * \param value value to assign
    * \returns X2IfaceInfo&
    */
-  X2IfaceInfo& operator= (const X2IfaceInfo &value);
+  X2IfaceInfo& operator= (const X2IfaceInfo& value);
 
 public:
-  Ipv4Address   m_remoteIpAddr; ///< remote IP address
-  Ptr<Socket>   m_localCtrlPlaneSocket; ///< local control plane socket
-  Ptr<Socket>   m_localUserPlaneSocket; ///< local user plane socket
+  Ipv4Address m_remoteIpAddr; ///< remote IP address
+  Ptr<Socket> m_localCtrlPlaneSocket; ///< local control plane socket
+  Ptr<Socket> m_localUserPlaneSocket; ///< local user plane socket
 };
-
 
 /**
  * X2CellInfo
@@ -83,13 +81,12 @@ public:
    * \param value value to assign
    * \returns X2CellInfo&
    */
-  X2CellInfo& operator= (const X2CellInfo &value);
+  X2CellInfo& operator= (const X2CellInfo& value);
 
 public:
   std::vector<uint16_t> m_localCellIds; ///< local cell IDs
   std::vector<uint16_t> m_remoteCellIds; ///< remote cell IDs
 };
-
 
 /**
  * \ingroup lte
@@ -119,17 +116,15 @@ public:
   static TypeId GetTypeId (void);
   virtual void DoDispose (void);
 
-
   /**
    * \param s the X2 SAP User to be used by this EPC X2 entity
    */
-  void SetEpcX2SapUser (EpcX2SapUser * s);
+  void SetEpcX2SapUser (EpcX2SapUser* s);
 
   /**
    * \return the X2 SAP Provider interface offered by this EPC X2 entity
    */
   EpcX2SapProvider* GetEpcX2SapProvider ();
-
 
   /**
    * Add an X2 interface to this EPC X2 entity
@@ -140,7 +135,6 @@ public:
    */
   void AddX2Interface (uint16_t enb1CellId, Ipv4Address enb1X2Address,
                        std::vector<uint16_t> enb2CellIds, Ipv4Address enb2X2Address);
-
 
   /**
    * Method to be assigned to the recv callback of the X2-C (X2 Control Plane) socket.
@@ -158,7 +152,6 @@ public:
    */
   void RecvFromX2uSocket (Ptr<Socket> socket);
 
-
 protected:
   // Interface provided by EpcX2SapProvider
   /**
@@ -175,7 +168,8 @@ protected:
    * Send handover preparation failure function
    * \param params the handover preparation failure parameters
    */
-  virtual void DoSendHandoverPreparationFailure (EpcX2SapProvider::HandoverPreparationFailureParams params);
+  virtual void
+  DoSendHandoverPreparationFailure (EpcX2SapProvider::HandoverPreparationFailureParams params);
   /**
    * Send SN status transfer function
    * \param params the SN status transfer parameters
@@ -206,20 +200,18 @@ protected:
   EpcX2SapUser* m_x2SapUser; ///< X2 SAP user
   EpcX2SapProvider* m_x2SapProvider; ///< X2 SAP provider
 
-
 private:
-
   /**
    * Map the targetCellId to the corresponding (sourceSocket, remoteIpAddr) to be used
    * to send the X2 message
    */
-  std::map < uint16_t, Ptr<X2IfaceInfo> > m_x2InterfaceSockets;
+  std::map<uint16_t, Ptr<X2IfaceInfo>> m_x2InterfaceSockets;
 
   /**
    * Map the localSocket (the one receiving the X2 message)
    * to the corresponding (sourceCellId, targetCellId) associated with the X2 interface
    */
-  std::map < Ptr<Socket>, Ptr<X2CellInfo> > m_x2InterfaceCellIds;
+  std::map<Ptr<Socket>, Ptr<X2CellInfo>> m_x2InterfaceCellIds;
 
   /**
    * UDP ports to be used for the X2-C interface
@@ -229,9 +221,8 @@ private:
    * UDP ports to be used for the X2-U interface
    */
   uint16_t m_x2uUdpPort;
-
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif // EPC_X2_H

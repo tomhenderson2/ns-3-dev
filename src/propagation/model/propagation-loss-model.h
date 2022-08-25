@@ -27,10 +27,11 @@
 
 #include "ns3/object.h"
 #include "ns3/random-variable-stream.h"
+
 #include <map>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \defgroup propagation Propagation Models
  */
@@ -65,8 +66,8 @@ public:
   virtual ~PropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  PropagationLossModel (const PropagationLossModel &) = delete;
-  PropagationLossModel & operator = (const PropagationLossModel &) = delete;
+  PropagationLossModel (const PropagationLossModel&) = delete;
+  PropagationLossModel& operator= (const PropagationLossModel&) = delete;
 
   /**
    * \brief Enables a chain of loss models to act on the signal
@@ -98,9 +99,7 @@ public:
    * \param b the mobility model of the destination
    * \returns the reception power after adding/multiplying propagation loss (in dBm)
    */
-  double CalcRxPower (double txPowerDbm,
-                      Ptr<MobilityModel> a,
-                      Ptr<MobilityModel> b) const;
+  double CalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
   /**
    * If this loss model uses objects of type RandomVariableStream,
@@ -136,8 +135,7 @@ private:
    * \param b the mobility model of the destination
    * \returns the reception power after adding/multiplying propagation loss (in dBm)
    */
-  virtual double DoCalcRxPower (double txPowerDbm,
-                                Ptr<MobilityModel> a,
+  virtual double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                                 Ptr<MobilityModel> b) const = 0;
 
   Ptr<PropagationLossModel> m_next; //!< Next propagation loss model in the list
@@ -161,12 +159,11 @@ public:
   virtual ~RandomPropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  RandomPropagationLossModel (const RandomPropagationLossModel &) = delete;
-  RandomPropagationLossModel & operator = (const RandomPropagationLossModel &) = delete;
+  RandomPropagationLossModel (const RandomPropagationLossModel&) = delete;
+  RandomPropagationLossModel& operator= (const RandomPropagationLossModel&) = delete;
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
   int64_t DoAssignStreams (int64_t stream) override;
 
@@ -261,8 +258,8 @@ public:
   FriisPropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FriisPropagationLossModel (const FriisPropagationLossModel &) = delete;
-  FriisPropagationLossModel & operator = (const FriisPropagationLossModel &) = delete;
+  FriisPropagationLossModel (const FriisPropagationLossModel&) = delete;
+  FriisPropagationLossModel& operator= (const FriisPropagationLossModel&) = delete;
 
   /**
    * \param frequency (Hz)
@@ -301,8 +298,7 @@ public:
   double GetSystemLoss (void) const;
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
   int64_t DoAssignStreams (int64_t stream) override;
 
@@ -320,10 +316,10 @@ private:
    */
   double DbmFromW (double w) const;
 
-  double m_lambda;        //!< the carrier wavelength
-  double m_frequency;     //!< the carrier frequency
-  double m_systemLoss;    //!< the system loss
-  double m_minLoss;       //!< the minimum loss
+  double m_lambda; //!< the carrier wavelength
+  double m_frequency; //!< the carrier frequency
+  double m_systemLoss; //!< the system loss
+  double m_minLoss; //!< the minimum loss
 };
 
 /**
@@ -365,8 +361,8 @@ public:
   TwoRayGroundPropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  TwoRayGroundPropagationLossModel (const TwoRayGroundPropagationLossModel &) = delete;
-  TwoRayGroundPropagationLossModel & operator = (const TwoRayGroundPropagationLossModel &) = delete;
+  TwoRayGroundPropagationLossModel (const TwoRayGroundPropagationLossModel&) = delete;
+  TwoRayGroundPropagationLossModel& operator= (const TwoRayGroundPropagationLossModel&) = delete;
 
   /**
    * \param frequency (Hz)
@@ -411,8 +407,7 @@ public:
   void SetHeightAboveZ (double heightAboveZ);
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
   int64_t DoAssignStreams (int64_t stream) override;
 
@@ -430,11 +425,11 @@ private:
    */
   double DbmFromW (double w) const;
 
-  double m_lambda;        //!< the carrier wavelength
-  double m_frequency;     //!< the carrier frequency
-  double m_systemLoss;    //!< the system loss
-  double m_minDistance;   //!< minimum distance for the model
-  double m_heightAboveZ;  //!< antenna height above the node's Z coordinate
+  double m_lambda; //!< the carrier wavelength
+  double m_frequency; //!< the carrier frequency
+  double m_systemLoss; //!< the system loss
+  double m_minDistance; //!< minimum distance for the model
+  double m_heightAboveZ; //!< antenna height above the node's Z coordinate
 };
 
 /**
@@ -468,8 +463,8 @@ public:
   LogDistancePropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  LogDistancePropagationLossModel (const LogDistancePropagationLossModel &) = delete;
-  LogDistancePropagationLossModel & operator = (const LogDistancePropagationLossModel &) = delete;
+  LogDistancePropagationLossModel (const LogDistancePropagationLossModel&) = delete;
+  LogDistancePropagationLossModel& operator= (const LogDistancePropagationLossModel&) = delete;
 
   /**
    * \param n the path loss exponent.
@@ -489,8 +484,7 @@ public:
   void SetReference (double referenceDistance, double referenceLoss);
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
 
   int64_t DoAssignStreams (int64_t stream) override;
@@ -522,7 +516,8 @@ private:
  * There are three valid distance fields: near, middle, far. Actually four: the
  * first from 0 to the reference distance is invalid and returns txPowerDbm.
  *
- * \f[ \underbrace{0 \cdots\cdots}_{=0} \underbrace{d_0 \cdots\cdots}_{n_0} \underbrace{d_1 \cdots\cdots}_{n_1} \underbrace{d_2 \cdots\cdots}_{n_2} \infty \f]
+ * \f[ \underbrace{0 \cdots\cdots}_{=0} \underbrace{d_0 \cdots\cdots}_{n_0} \underbrace{d_1
+\cdots\cdots}_{n_1} \underbrace{d_2 \cdots\cdots}_{n_2} \infty \f]
  *
  * Complete formula for the path loss in dB:
  *
@@ -530,9 +525,9 @@ private:
 \begin{cases}
 0 & d < d_0 \\
 L_0 + 10 \cdot n_0 \log_{10}(\frac{d}{d_0}) & d_0 \leq d < d_1 \\
-L_0 + 10 \cdot n_0 \log_{10}(\frac{d_1}{d_0}) + 10 \cdot n_1 \log_{10}(\frac{d}{d_1}) & d_1 \leq d < d_2 \\
-L_0 + 10 \cdot n_0 \log_{10}(\frac{d_1}{d_0}) + 10 \cdot n_1 \log_{10}(\frac{d_2}{d_1}) + 10 \cdot n_2 \log_{10}(\frac{d}{d_2})& d_2 \leq d
-\end{cases}\f]
+L_0 + 10 \cdot n_0 \log_{10}(\frac{d_1}{d_0}) + 10 \cdot n_1 \log_{10}(\frac{d}{d_1}) & d_1 \leq d <
+d_2 \\ L_0 + 10 \cdot n_0 \log_{10}(\frac{d_1}{d_0}) + 10 \cdot n_1 \log_{10}(\frac{d_2}{d_1}) + 10
+\cdot n_2 \log_{10}(\frac{d}{d_2})& d_2 \leq d \end{cases}\f]
  *
  * where:
  *  - \f$ L \f$ : resulting path loss (dB)
@@ -557,14 +552,14 @@ public:
   ThreeLogDistancePropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ThreeLogDistancePropagationLossModel (const ThreeLogDistancePropagationLossModel &) = delete;
-  ThreeLogDistancePropagationLossModel & operator = (const ThreeLogDistancePropagationLossModel &) = delete;
+  ThreeLogDistancePropagationLossModel (const ThreeLogDistancePropagationLossModel&) = delete;
+  ThreeLogDistancePropagationLossModel& operator= (const ThreeLogDistancePropagationLossModel&)
+      = delete;
 
   // Parameters are all accessible via attributes.
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
 
   int64_t DoAssignStreams (int64_t stream) override;
@@ -600,9 +595,10 @@ private:
  * It is implemented by either a ns3::GammaRandomVariable or a
  * ns3::ErlangRandomVariable random variable.
  *
- * The implementation of the model allows to specify different values of the m parameter (and hence different fading profiles)
- * for three different distance ranges:
- * \f[ \underbrace{0 \cdots\cdots}_{m_0} \underbrace{d_1 \cdots\cdots}_{m_1} \underbrace{d_2 \cdots\cdots}_{m_2} \infty \f]
+ * The implementation of the model allows to specify different values of the m parameter (and hence
+ * different fading profiles) for three different distance ranges: \f[ \underbrace{0
+ * \cdots\cdots}_{m_0} \underbrace{d_1 \cdots\cdots}_{m_1} \underbrace{d_2 \cdots\cdots}_{m_2}
+ * \infty \f]
  *
  * For m = 1 the Nakagami-m distribution equals the Rayleigh distribution. Thus
  * this model also implements Rayleigh distribution based fast fading.
@@ -619,14 +615,13 @@ public:
   NakagamiPropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  NakagamiPropagationLossModel (const NakagamiPropagationLossModel &) = delete;
-  NakagamiPropagationLossModel & operator = (const NakagamiPropagationLossModel &) = delete;
+  NakagamiPropagationLossModel (const NakagamiPropagationLossModel&) = delete;
+  NakagamiPropagationLossModel& operator= (const NakagamiPropagationLossModel&) = delete;
 
   // Parameters are all accessible via attributes.
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
 
   int64_t DoAssignStreams (int64_t stream) override;
@@ -634,12 +629,12 @@ private:
   double m_distance1; //!< Distance1
   double m_distance2; //!< Distance2
 
-  double m_m0;        //!< m for distances smaller than Distance1
-  double m_m1;        //!< m for distances smaller than Distance2
-  double m_m2;        //!< m for distances greater than Distance2
+  double m_m0; //!< m for distances smaller than Distance1
+  double m_m1; //!< m for distances smaller than Distance2
+  double m_m2; //!< m for distances greater than Distance2
 
-  Ptr<ErlangRandomVariable>  m_erlangRandomVariable; //!< Erlang random variable
-  Ptr<GammaRandomVariable> m_gammaRandomVariable;    //!< Gamma random variable
+  Ptr<ErlangRandomVariable> m_erlangRandomVariable; //!< Erlang random variable
+  Ptr<GammaRandomVariable> m_gammaRandomVariable; //!< Gamma random variable
 };
 
 /**
@@ -668,8 +663,8 @@ public:
   virtual ~FixedRssLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FixedRssLossModel (const FixedRssLossModel &) = delete;
-  FixedRssLossModel & operator = (const FixedRssLossModel &) = delete;
+  FixedRssLossModel (const FixedRssLossModel&) = delete;
+  FixedRssLossModel& operator= (const FixedRssLossModel&) = delete;
 
   /**
    * \param rss (dBm) the received signal strength
@@ -679,8 +674,7 @@ public:
   void SetRss (double rss);
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
 
   int64_t DoAssignStreams (int64_t stream) override;
@@ -691,9 +685,11 @@ private:
 /**
  * \ingroup propagation
  *
- * \brief The propagation loss is fixed for each pair of nodes and doesn't depend on their actual positions.
+ * \brief The propagation loss is fixed for each pair of nodes and doesn't depend on their actual
+ * positions.
  *
- * This is supposed to be used by synthetic tests. Note that by default propagation loss is assumed to be symmetric.
+ * This is supposed to be used by synthetic tests. Note that by default propagation loss is assumed
+ * to be symmetric.
  */
 class MatrixPropagationLossModel : public PropagationLossModel
 {
@@ -708,8 +704,8 @@ public:
   virtual ~MatrixPropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  MatrixPropagationLossModel (const MatrixPropagationLossModel &) = delete;
-  MatrixPropagationLossModel & operator = (const MatrixPropagationLossModel &) = delete;
+  MatrixPropagationLossModel (const MatrixPropagationLossModel&) = delete;
+  MatrixPropagationLossModel& operator= (const MatrixPropagationLossModel&) = delete;
 
   /**
    * \brief Set loss (in dB, positive) between pair of ns-3 objects
@@ -729,8 +725,7 @@ public:
   void SetDefaultLoss (double defaultLoss);
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
 
   int64_t DoAssignStreams (int64_t stream) override;
@@ -738,7 +733,7 @@ private:
   double m_default; //!< default loss
 
   /// Typedef: Mobility models pair
-  typedef std::pair< Ptr<MobilityModel>, Ptr<MobilityModel> > MobilityPair;
+  typedef std::pair<Ptr<MobilityModel>, Ptr<MobilityModel>> MobilityPair;
 
   std::map<MobilityPair, double> m_loss; //!< Propagation loss between pair of nodes
 };
@@ -746,13 +741,14 @@ private:
 /**
  * \ingroup propagation
  *
- * \brief The propagation loss depends only on the distance (range) between transmitter and receiver.
+ * \brief The propagation loss depends only on the distance (range) between transmitter and
+ * receiver.
  *
  * The single MaxRange attribute (units of meters) determines path loss.
  * Receivers at or within MaxRange meters receive the transmission at the
  * transmit power level. Receivers beyond MaxRange receive at power
  * -1000 dBm (effectively zero).
-*/
+ */
 class RangePropagationLossModel : public PropagationLossModel
 {
 public:
@@ -764,12 +760,11 @@ public:
   RangePropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  RangePropagationLossModel (const RangePropagationLossModel &) = delete;
-  RangePropagationLossModel & operator = (const RangePropagationLossModel &) = delete;
+  RangePropagationLossModel (const RangePropagationLossModel&) = delete;
+  RangePropagationLossModel& operator= (const RangePropagationLossModel&) = delete;
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
 
   int64_t DoAssignStreams (int64_t stream) override;

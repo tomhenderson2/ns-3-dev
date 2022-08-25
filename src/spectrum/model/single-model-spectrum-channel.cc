@@ -18,29 +18,27 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include <ns3/object.h>
-#include <ns3/simulator.h>
-#include <ns3/log.h>
-#include <ns3/packet.h>
-#include <ns3/packet-burst.h>
-#include <ns3/net-device.h>
-#include <ns3/node.h>
-#include <ns3/double.h>
-#include <ns3/mobility-model.h>
-#include <ns3/spectrum-phy.h>
-#include <ns3/spectrum-propagation-loss-model.h>
-#include <ns3/propagation-loss-model.h>
-#include <ns3/propagation-delay-model.h>
-#include <ns3/antenna-model.h>
-#include <ns3/angles.h>
-
-#include <algorithm>
-
 #include "single-model-spectrum-channel.h"
 
+#include <algorithm>
+#include <ns3/angles.h>
+#include <ns3/antenna-model.h>
+#include <ns3/double.h>
+#include <ns3/log.h>
+#include <ns3/mobility-model.h>
+#include <ns3/net-device.h>
+#include <ns3/node.h>
+#include <ns3/object.h>
+#include <ns3/packet-burst.h>
+#include <ns3/packet.h>
+#include <ns3/propagation-delay-model.h>
+#include <ns3/propagation-loss-model.h>
+#include <ns3/simulator.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-propagation-loss-model.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SingleModelSpectrumChannel");
 
 NS_OBJECT_ENSURE_REGISTERED (SingleModelSpectrumChannel);
@@ -64,13 +62,11 @@ SingleModelSpectrumChannel::GetTypeId (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
   static TypeId tid = TypeId ("ns3::SingleModelSpectrumChannel")
-    .SetParent<SpectrumChannel> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<SingleModelSpectrumChannel> ()
-  ;
+                          .SetParent<SpectrumChannel> ()
+                          .SetGroupName ("Spectrum")
+                          .AddConstructor<SingleModelSpectrumChannel> ();
   return tid;
 }
-
 
 void
 SingleModelSpectrumChannel::RemoveRx (Ptr<SpectrumPhy> phy)
@@ -90,7 +86,6 @@ SingleModelSpectrumChannel::AddRx (Ptr<SpectrumPhy> phy)
   m_phyList.push_back (phy);
 }
 
-
 void
 SingleModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
 {
@@ -98,10 +93,13 @@ SingleModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
   NS_ASSERT_MSG (txParams->psd, "NULL txPsd");
   NS_ASSERT_MSG (txParams->txPhy, "NULL txPhy");
 
-  Ptr<SpectrumSignalParameters> txParamsTrace = txParams->Copy (); // copy it since traced value cannot be const (because of potential underlying DynamicCasts)
+  Ptr<SpectrumSignalParameters> txParamsTrace
+      = txParams->Copy (); // copy it since traced value cannot be const (because of potential
+                           // underlying DynamicCasts)
   m_txSigParamsTrace (txParamsTrace);
 
-  // just a sanity check routine. We might want to remove it to save some computational load -- one "if" statement  ;-)
+  // just a sanity check routine. We might want to remove it to save some computational load -- one
+  // "if" statement  ;-)
   if (!m_spectrumModel)
     {
       // first pak, record SpectrumModel
@@ -113,14 +111,10 @@ SingleModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
       NS_ASSERT (*(txParams->psd->GetSpectrumModel ()) == *m_spectrumModel);
     }
 
-
-
-
   Ptr<MobilityModel> senderMobility = txParams->txPhy->GetMobility ();
 
   for (PhyList::const_iterator rxPhyIterator = m_phyList.begin ();
-       rxPhyIterator != m_phyList.end ();
-       ++rxPhyIterator)
+       rxPhyIterator != m_phyList.end (); ++rxPhyIterator)
     {
       Ptr<NetDevice> rxNetDevice = (*rxPhyIterator)->GetDevice ();
       Ptr<NetDevice> txNetDevice = txParams->txPhy->GetDevice ();
@@ -128,16 +122,17 @@ SingleModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
       if (rxNetDevice && txNetDevice)
         {
           // we assume that devices are attached to a node
-          if (rxNetDevice->GetNode()->GetId() == txNetDevice->GetNode()->GetId())
+          if (rxNetDevice->GetNode ()->GetId () == txNetDevice->GetNode ()->GetId ())
             {
-              NS_LOG_DEBUG ("Skipping the pathloss calculation among different antennas of the same node, not supported yet by any pathloss model in ns-3.");
+              NS_LOG_DEBUG ("Skipping the pathloss calculation among different antennas of the "
+                            "same node, not supported yet by any pathloss model in ns-3.");
               continue;
             }
         }
 
       if ((*rxPhyIterator) != txParams->txPhy)
         {
-          Time delay  = MicroSeconds (0);
+          Time delay = MicroSeconds (0);
 
           Ptr<MobilityModel> receiverMobility = (*rxPhyIterator)->GetMobility ();
           NS_LOG_LOGIC ("copying signal parameters " << txParams);
@@ -151,31 +146,36 @@ SingleModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
               double pathLossDb = 0;
               if (rxParams->txAntenna)
                 {
-                  Angles txAngles (receiverMobility->GetPosition (), senderMobility->GetPosition ());
+                  Angles txAngles (receiverMobility->GetPosition (),
+                                   senderMobility->GetPosition ());
                   txAntennaGain = rxParams->txAntenna->GetGainDb (txAngles);
                   NS_LOG_LOGIC ("txAntennaGain = " << txAntennaGain << " dB");
                   pathLossDb -= txAntennaGain;
                 }
-              Ptr<AntennaModel> rxAntenna = DynamicCast<AntennaModel>((*rxPhyIterator)->GetAntenna ());
+              Ptr<AntennaModel> rxAntenna
+                  = DynamicCast<AntennaModel> ((*rxPhyIterator)->GetAntenna ());
               if (rxAntenna)
                 {
-                  Angles rxAngles (senderMobility->GetPosition (), receiverMobility->GetPosition ());
+                  Angles rxAngles (senderMobility->GetPosition (),
+                                   receiverMobility->GetPosition ());
                   rxAntennaGain = rxAntenna->GetGainDb (rxAngles);
                   NS_LOG_LOGIC ("rxAntennaGain = " << rxAntennaGain << " dB");
                   pathLossDb -= rxAntennaGain;
                 }
               if (m_propagationLoss)
                 {
-                  propagationGainDb = m_propagationLoss->CalcRxPower (0, senderMobility, receiverMobility);
+                  propagationGainDb
+                      = m_propagationLoss->CalcRxPower (0, senderMobility, receiverMobility);
                   NS_LOG_LOGIC ("propagationGainDb = " << propagationGainDb << " dB");
                   pathLossDb -= propagationGainDb;
                 }
               NS_LOG_LOGIC ("total pathLoss = " << pathLossDb << " dB");
               // Gain trace
-              m_gainTrace (senderMobility, receiverMobility, txAntennaGain, rxAntennaGain, propagationGainDb, pathLossDb);
+              m_gainTrace (senderMobility, receiverMobility, txAntennaGain, rxAntennaGain,
+                           propagationGainDb, pathLossDb);
               // Pathloss trace
               m_pathLossTrace (txParams->txPhy, *rxPhyIterator, pathLossDb);
-              if ( pathLossDb > m_maxLossDb)
+              if (pathLossDb > m_maxLossDb)
                 {
                   // beyond range
                   continue;
@@ -189,30 +189,33 @@ SingleModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
                 }
             }
 
-
           if (rxNetDevice)
             {
               // the receiver has a NetDevice, so we expect that it is attached to a Node
-              uint32_t dstNode =  rxNetDevice->GetNode ()->GetId ();
-              Simulator::ScheduleWithContext (dstNode, delay, &SingleModelSpectrumChannel::StartRx, this, rxParams, *rxPhyIterator);
+              uint32_t dstNode = rxNetDevice->GetNode ()->GetId ();
+              Simulator::ScheduleWithContext (dstNode, delay, &SingleModelSpectrumChannel::StartRx,
+                                              this, rxParams, *rxPhyIterator);
             }
           else
             {
-              // the receiver is not attached to a NetDevice, so we cannot assume that it is attached to a node
-              Simulator::Schedule (delay, &SingleModelSpectrumChannel::StartRx, this,
-                                   rxParams, *rxPhyIterator);
+              // the receiver is not attached to a NetDevice, so we cannot assume that it is
+              // attached to a node
+              Simulator::Schedule (delay, &SingleModelSpectrumChannel::StartRx, this, rxParams,
+                                   *rxPhyIterator);
             }
         }
     }
 }
 
 void
-SingleModelSpectrumChannel::StartRx (Ptr<SpectrumSignalParameters> params, Ptr<SpectrumPhy> receiver)
+SingleModelSpectrumChannel::StartRx (Ptr<SpectrumSignalParameters> params,
+                                     Ptr<SpectrumPhy> receiver)
 {
   NS_LOG_FUNCTION (this << params);
   if (m_spectrumPropagationLoss)
     {
-      params->psd = m_spectrumPropagationLoss->CalcRxPowerSpectralDensity (params, params->txPhy->GetMobility (), receiver->GetMobility ());
+      params->psd = m_spectrumPropagationLoss->CalcRxPowerSpectralDensity (
+          params, params->txPhy->GetMobility (), receiver->GetMobility ());
     }
   receiver->StartRx (params);
 }
@@ -230,6 +233,5 @@ SingleModelSpectrumChannel::GetDevice (std::size_t i) const
   NS_LOG_FUNCTION (this << i);
   return m_phyList.at (i)->GetDevice ()->GetObject<NetDevice> ();
 }
-
 
 } // namespace ns3

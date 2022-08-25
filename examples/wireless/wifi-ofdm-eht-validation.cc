@@ -23,24 +23,26 @@
 // It outputs plots of the Frame Success Rate versus the Signal-to-noise ratio for
 // Nist, Yans and Table-based error rate models and for every HT MCS value.
 
-#include <fstream>
-#include <cmath>
-#include "ns3/gnuplot.h"
 #include "ns3/command-line.h"
-#include "ns3/yans-error-rate-model.h"
+#include "ns3/gnuplot.h"
 #include "ns3/nist-error-rate-model.h"
 #include "ns3/table-based-error-rate-model.h"
 #include "ns3/wifi-tx-vector.h"
+#include "ns3/yans-error-rate-model.h"
+
+#include <cmath>
+#include <fstream>
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-  uint32_t FrameSize = 1500; //bytes
+  uint32_t FrameSize = 1500; // bytes
   std::ofstream yansfile ("yans-frame-success-rate-be.plt");
   std::ofstream nistfile ("nist-frame-success-rate-be.plt");
   std::ofstream tablefile ("table-frame-success-rate-be.plt");
-  std::vector <std::string> modes;
+  std::vector<std::string> modes;
 
   modes.push_back ("EhtMcs0");
   modes.push_back ("EhtMcs1");
@@ -65,9 +67,9 @@ int main (int argc, char *argv[])
   Gnuplot nistplot = Gnuplot ("nist-frame-success-rate-be.eps");
   Gnuplot tableplot = Gnuplot ("table-frame-success-rate-be.eps");
 
-  Ptr <YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
-  Ptr <NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
-  Ptr <TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel> ();
+  Ptr<YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
+  Ptr<NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
+  Ptr<TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel> ();
   WifiTxVector txVector;
 
   for (uint32_t i = 0; i < modes.size (); i++)
@@ -80,26 +82,29 @@ int main (int argc, char *argv[])
 
       for (double snr = -5.0; snr <= 55.0; snr += 0.1)
         {
-          double ps = yans->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
+          double ps = yans->GetChunkSuccessRate (WifiMode (modes[i]), txVector,
+                                                 std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (ps < 0.0 || ps > 1.0)
             {
-              //error
+              // error
               exit (1);
             }
           yansdataset.Add (snr, ps);
 
-          ps = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0,snr / 10.0), FrameSize * 8);
+          ps = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector,
+                                          std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (ps < 0.0 || ps > 1.0)
             {
-              //error
+              // error
               exit (1);
             }
           nistdataset.Add (snr, ps);
 
-          ps = table->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
+          ps = table->GetChunkSuccessRate (WifiMode (modes[i]), txVector,
+                                           std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (ps < 0.0 || ps > 1.0)
             {
-              //error
+              // error
               exit (1);
             }
           tabledataset.Add (snr, ps);
@@ -114,10 +119,13 @@ int main (int argc, char *argv[])
   plotExtra << "set xrange [-5:55]\n\
 set yrange [0:1]\n";
   uint8_t lineNumber = 1;
-  const std::string colors[14] = {"green", "blue", "red", "black", "orange", "purple", "yellow", "pink", "grey", "magenta", "brown", "turquoise", "olive", "beige"};
+  const std::string colors[14]
+      = { "green", "blue", "red",     "black", "orange",    "purple", "yellow",
+          "pink",  "grey", "magenta", "brown", "turquoise", "olive",  "beige" };
   for (uint32_t i = 0; i < modes.size (); i++)
     {
-      plotExtra << "set style line " << +lineNumber++ << " linewidth 5 linecolor rgb \"" << colors[i] << "\" \n";
+      plotExtra << "set style line " << +lineNumber++ << " linewidth 5 linecolor rgb \""
+                << colors[i] << "\" \n";
     }
   plotExtra << "set style increment user";
 

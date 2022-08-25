@@ -21,14 +21,14 @@
 #ifndef LTE_RADIO_BEARER_INFO_H
 #define LTE_RADIO_BEARER_INFO_H
 
+#include <ns3/eps-bearer.h>
+#include <ns3/ipv4-address.h>
+#include <ns3/lte-rrc-sap.h>
 #include <ns3/object.h>
 #include <ns3/pointer.h>
-#include <ns3/eps-bearer.h>
-#include <ns3/lte-rrc-sap.h>
-#include <ns3/ipv4-address.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class LteRlc;
 class LtePdcp;
 
@@ -38,7 +38,6 @@ class LtePdcp;
  */
 class LteRadioBearerInfo : public Object
 {
-
 public:
   LteRadioBearerInfo (void);
   virtual ~LteRadioBearerInfo (void);
@@ -52,14 +51,12 @@ public:
   Ptr<LtePdcp> m_pdcp; ///< PDCP
 };
 
-
 /**
  * store information on active signaling radio bearer instance
  *
  */
 class LteSignalingRadioBearerInfo : public LteRadioBearerInfo
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -71,14 +68,12 @@ public:
   LteRrcSap::LogicalChannelConfig m_logicalChannelConfig; ///< logical channel config
 };
 
-
 /**
  * store information on active data radio bearer instance
  *
  */
 class LteDataRadioBearerInfo : public LteRadioBearerInfo
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -96,11 +91,6 @@ public:
   Ipv4Address m_transportLayerAddress; /**< IP Address of the SGW, see 36.423 9.2.1 */
 };
 
-
-
-
-
 } // namespace ns3
-
 
 #endif // LTE_RADIO_BEARER_INFO_H

@@ -18,14 +18,13 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/log.h>
-#include <cmath>
 #include "angles.h"
 
+#include <cmath>
+#include <ns3/log.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Angles");
 
 bool Angles::m_printDeg = false;
@@ -35,13 +34,11 @@ const double DEG_TO_RAD = M_PI / 180.0;
 /// Radians to Degrees conversion constant
 const double RAD_TO_DEG = 180.0 / M_PI;
 
-
 double
 DegreesToRadians (double degrees)
 {
   return degrees * DEG_TO_RAD;
 }
-
 
 double
 RadiansToDegrees (double radians)
@@ -49,9 +46,8 @@ RadiansToDegrees (double radians)
   return radians * RAD_TO_DEG;
 }
 
-
 std::vector<double>
-DegreesToRadians (const std::vector<double> &degrees)
+DegreesToRadians (const std::vector<double>& degrees)
 {
   std::vector<double> radians;
   radians.reserve (degrees.size ());
@@ -60,12 +56,10 @@ DegreesToRadians (const std::vector<double> &degrees)
       radians.push_back (DegreesToRadians (degrees[i]));
     }
   return radians;
-
 }
 
-
 std::vector<double>
-RadiansToDegrees (const std::vector<double> &radians)
+RadiansToDegrees (const std::vector<double>& radians)
 {
   std::vector<double> degrees;
   degrees.reserve (radians.size ());
@@ -75,7 +69,6 @@ RadiansToDegrees (const std::vector<double> &radians)
     }
   return degrees;
 }
-
 
 double
 WrapTo360 (double a)
@@ -89,7 +82,6 @@ WrapTo360 (double a)
   NS_ASSERT_MSG (0 <= a && a < 360, "Invalid wrap, a=" << a);
   return a;
 }
-
 
 double
 WrapTo180 (double a)
@@ -105,7 +97,6 @@ WrapTo180 (double a)
   return a;
 }
 
-
 double
 WrapTo2Pi (double a)
 {
@@ -118,7 +109,6 @@ WrapTo2Pi (double a)
   NS_ASSERT_MSG (0 <= a && a < 2 * M_PI, "Invalid wrap, a=" << a);
   return a;
 }
-
 
 double
 WrapToPi (double a)
@@ -133,7 +123,6 @@ WrapToPi (double a)
   NS_ASSERT_MSG (-M_PI <= a && a < M_PI, "Invalid wrap, a=" << a);
   return a;
 }
-
 
 std::ostream&
 operator<< (std::ostream& os, const Angles& a)
@@ -170,23 +159,21 @@ operator>> (std::istream& is, Angles& a)
   return is;
 }
 
-
 Angles::Angles ()
-  : Angles (NAN, NAN)
-{}
-
+    : Angles (NAN, NAN)
+{
+}
 
 Angles::Angles (double azimuth, double inclination)
-  : m_azimuth (azimuth),
-    m_inclination (inclination)
+    : m_azimuth (azimuth)
+    , m_inclination (inclination)
 {
   NormalizeAngles ();
 }
 
-
 Angles::Angles (Vector v)
-  : m_azimuth (std::atan2 (v.y, v.x)),
-    m_inclination (std::acos (v.z / v.GetLength ()))
+    : m_azimuth (std::atan2 (v.y, v.x))
+    , m_inclination (std::acos (v.z / v.GetLength ()))
 {
   // azimuth and inclination angles for zero-length vectors are not defined
   if (v.x == 0.0 && v.y == 0.0 && v.z == 0.0)
@@ -199,10 +186,9 @@ Angles::Angles (Vector v)
 }
 
 Angles::Angles (Vector v, Vector o)
-  : Angles (v - o)
-{}
-
-
+    : Angles (v - o)
+{
+}
 
 void
 Angles::SetAzimuth (double azimuth)
@@ -211,7 +197,6 @@ Angles::SetAzimuth (double azimuth)
   NormalizeAngles ();
 }
 
-
 void
 Angles::SetInclination (double inclination)
 {
@@ -219,20 +204,17 @@ Angles::SetInclination (double inclination)
   NormalizeAngles ();
 }
 
-
 double
 Angles::GetAzimuth (void) const
 {
   return m_azimuth;
 }
 
-
 double
 Angles::GetInclination (void) const
 {
   return m_inclination;
 }
-
 
 void
 Angles::NormalizeAngles (void)
@@ -248,7 +230,6 @@ Angles::NormalizeAngles (void)
   m_azimuth = WrapToPi (m_azimuth);
 }
 
-
 void
 Angles::CheckIfValid (void) const
 {
@@ -262,8 +243,6 @@ Angles::CheckIfValid (void) const
       // infinite or nan inclination or azimuth angle
       NS_LOG_WARN ("Undefined angle: " << *this);
     }
-
 }
 
-}
-
+} // namespace ns3

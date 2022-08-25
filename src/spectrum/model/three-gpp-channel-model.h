@@ -22,18 +22,19 @@
 #ifndef THREE_GPP_CHANNEL_H
 #define THREE_GPP_CHANNEL_H
 
-#include  <complex.h>
 #include "ns3/angles.h"
-#include <ns3/object.h>
-#include <ns3/nstime.h>
-#include <ns3/random-variable-stream.h>
+
+#include <complex.h>
 #include <ns3/boolean.h>
-#include <unordered_map>
 #include <ns3/channel-condition-model.h>
 #include <ns3/matrix-based-channel-model.h>
+#include <ns3/nstime.h>
+#include <ns3/object.h>
+#include <ns3/random-variable-stream.h>
+#include <unordered_map>
 
-namespace ns3 {
-
+namespace ns3
+{
 class MobilityModel;
 
 /**
@@ -94,7 +95,7 @@ public:
    * Sets the propagation scenario
    * \param scenario the propagation scenario
    */
-  void SetScenario (const std::string &scenario);
+  void SetScenario (const std::string& scenario);
 
   /**
    * Returns the propagation scenario
@@ -114,11 +115,9 @@ public:
    * \param bAntenna antenna of the b device
    * \return the channel matrix
    */
-  Ptr<const ChannelMatrix> GetChannel (Ptr<const MobilityModel> aMob,
-                                       Ptr<const MobilityModel> bMob,
+  Ptr<const ChannelMatrix> GetChannel (Ptr<const MobilityModel> aMob, Ptr<const MobilityModel> bMob,
                                        Ptr<const PhasedArrayModel> aAntenna,
                                        Ptr<const PhasedArrayModel> bAntenna) override;
-
 
   /**
    * Looks for the channel params associated to the aMob and bMob pair in
@@ -160,7 +159,7 @@ protected:
    * \param first Pointer to the first element among the elements to be shuffled
    * \param last Pointer to the last element among the elements to be shuffled
    */
-  void Shuffle (double * first, double * last) const;
+  void Shuffle (double* first, double* last) const;
 
   /**
    * Extends the struct ChannelParams by including information that is used
@@ -168,15 +167,21 @@ protected:
    */
   struct ThreeGppChannelParams : public MatrixBasedChannelModel::ChannelParams
   {
-    ChannelCondition:: LosConditionValue m_losCondition; //!< contains the information about the LOS state of the channel
-    ChannelCondition::O2iConditionValue m_o2iCondition; //!< contains the information about the O2I state of the channel
-    // TODO these are not currently used, they have to be correctly set when including the spatial consistent update procedure
+    ChannelCondition::LosConditionValue
+        m_losCondition; //!< contains the information about the LOS state of the channel
+    ChannelCondition::O2iConditionValue
+        m_o2iCondition; //!< contains the information about the O2I state of the channel
+    // TODO these are not currently used, they have to be correctly set when including the spatial
+    // consistent update procedure
     /*The following parameters are stored for spatial consistent updating. The notation is
     that of 3GPP technical reports, but it can apply also to other channel realizations*/
     MatrixBasedChannelModel::Double2DVector m_nonSelfBlocking; //!< store the blockages
     Vector m_preLocUT; //!< location of UT when generating the previous channel
     Vector m_locUT; //!< location of UT
-    MatrixBasedChannelModel::Double2DVector m_norRvAngles; //!< stores the normal variable for random angles angle[cluster][id] generated for equation (7.6-11)-(7.6-14), where id = 0(aoa),1(zoa),2(aod),3(zod)
+    MatrixBasedChannelModel::Double2DVector
+        m_norRvAngles; //!< stores the normal variable for random angles angle[cluster][id]
+                       //!< generated for equation (7.6-11)-(7.6-14), where id =
+                       //!< 0(aoa),1(zoa),2(aod),3(zod)
     double m_DS; //!< delay spread
     double m_K_factor; //!< K factor
     uint8_t m_reducedClusterNumber; //!< reduced cluster number;
@@ -185,7 +190,8 @@ protected:
     MatrixBasedChannelModel::Double2DVector m_rayZodRadian; //!< the vector containing ZOD angles
     MatrixBasedChannelModel::Double2DVector m_rayZoaRadian; //!< the vector containing ZOA angles
     MatrixBasedChannelModel::Double3DVector m_clusterPhase; //!< the initial random phases
-    MatrixBasedChannelModel::Double2DVector m_crossPolarizationPowerRatios;//!< cross polarization power ratios
+    MatrixBasedChannelModel::Double2DVector
+        m_crossPolarizationPowerRatios; //!< cross polarization power ratios
     Vector m_speed; //!< velocity
     double m_dis2D; //!< 2D distance between tx and rx
     double m_dis3D; //!< 3D distance between tx and rx
@@ -193,7 +199,6 @@ protected:
     DoubleVector m_attenuation_dB; //!< vector that stores the attenuation of the blockage
     uint8_t m_cluster1st; //!< index of the first strongest cluster
     uint8_t m_cluster2nd; //!< index of the second strongest cluster
-
   };
 
   /**
@@ -207,13 +212,17 @@ protected:
     double m_uLgDS = 0; //!< Mean value of 10-base logarithm of delay spread
     double m_sigLgDS = 0; //!< Standard deviation value of 10-base logarithm of delay spread
     double m_uLgASD = 0; //!< Mean value of 10-base logarithm of azimuth angle spread of departure
-    double m_sigLgASD = 0; //!< Standard deviation of 10-base logarithm of azimuth angle spread of departure
+    double m_sigLgASD
+        = 0; //!< Standard deviation of 10-base logarithm of azimuth angle spread of departure
     double m_uLgASA = 0; //!< Mean value of 10-base logarithm of azimuth angle spread of arrival
-    double m_sigLgASA = 0; //!< Standard deviation of 10-base logarithm of azimuth angle spread of arrival
+    double m_sigLgASA
+        = 0; //!< Standard deviation of 10-base logarithm of azimuth angle spread of arrival
     double m_uLgZSA = 0; //!< Mean value of 10-base logarithm of zenith angle spread of arrival
-    double m_sigLgZSA = 0; //!< Standard deviation of 10-base logarithm of zenith angle spread of arrival
+    double m_sigLgZSA
+        = 0; //!< Standard deviation of 10-base logarithm of zenith angle spread of arrival
     double m_uLgZSD = 0; //!< Mean value of 10-base logarithm of zenith angle spread of departure
-    double m_sigLgZSD = 0; //!< Standard deviation of 10-base logarithm of zenith angle spread of departure
+    double m_sigLgZSD
+        = 0; //!< Standard deviation of 10-base logarithm of zenith angle spread of departure
     double m_offsetZOD = 0; //!< Offset of zenith angle of departure
     double m_cDS = 0; //!< Cluster DS
     double m_cASD = 0; //!< Cluster ASD (Azimuth angle Spread of Departure)
@@ -225,7 +234,8 @@ protected:
     double m_uXpr = 0; //!< Mean of Cross-Polarization Ratio
     double m_sigXpr = 0; //!< Standard deviation of Cross-Polarization Ratio
     double m_perClusterShadowingStd = 0; //!< Per cluster shadowing standard deviation
-    double m_sqrtC[7][7]; //!< The square root matrix and follows the order of [SF, K, DS, ASD, ASA, ZSD, ZSA]
+    double m_sqrtC[7][7]; //!< The square root matrix and follows the order of [SF, K, DS, ASD, ASA,
+                          //!< ZSD, ZSA]
   };
 
   /**
@@ -236,7 +246,8 @@ protected:
    * \param distance2D the 2D distance between tx and rx
    * \return the parameters table
    */
-  virtual Ptr<const ParamsTable> GetThreeGppTable (Ptr<const ChannelCondition> channelCondition, double hBS, double hUT, double distance2D) const;
+  virtual Ptr<const ParamsTable> GetThreeGppTable (Ptr<const ChannelCondition> channelCondition,
+                                                   double hBS, double hUT, double distance2D) const;
 
   /**
    * Prepare 3gpp channel parameters among the nodes a and b.
@@ -257,12 +268,12 @@ protected:
    * \param table3gpp the 3gpp parameters from the table
    * \param aMob the a node mobility model
    * \param bMob the b node mobility model
-   * \return ThreeGppChannelParams structure with all the channel parameters generated according 38.901 steps from 4 to 10.
+   * \return ThreeGppChannelParams structure with all the channel parameters generated
+   * according 38.901 steps from 4 to 10.
    */
-  Ptr<ThreeGppChannelParams> GenerateChannelParameters (const Ptr<const ChannelCondition> channelCondition,
-                                                        const Ptr<const ParamsTable> table3gpp,
-                                                        const Ptr<const MobilityModel> aMob,
-                                                        const Ptr<const MobilityModel> bMob) const;
+  Ptr<ThreeGppChannelParams> GenerateChannelParameters (
+      const Ptr<const ChannelCondition> channelCondition, const Ptr<const ParamsTable> table3gpp,
+      const Ptr<const MobilityModel> aMob, const Ptr<const MobilityModel> bMob) const;
 
   /**
    * Compute the channel matrix between two nodes a and b, and their
@@ -277,12 +288,10 @@ protected:
    * \return the channel realization
    */
 
-  virtual Ptr<ChannelMatrix> GetNewChannel (Ptr<const ThreeGppChannelParams> channelParams,
-                                    Ptr<const ParamsTable> table3gpp,
-                                    const Ptr<const MobilityModel> sMob,
-                                    const Ptr<const MobilityModel> uMob,
-                                    Ptr<const PhasedArrayModel> sAntenna,
-                                    Ptr<const PhasedArrayModel> uAntenna) const;
+  virtual Ptr<ChannelMatrix>
+  GetNewChannel (Ptr<const ThreeGppChannelParams> channelParams, Ptr<const ParamsTable> table3gpp,
+                 const Ptr<const MobilityModel> sMob, const Ptr<const MobilityModel> uMob,
+                 Ptr<const PhasedArrayModel> sAntenna, Ptr<const PhasedArrayModel> uAntenna) const;
   /**
    * Applies the blockage model A described in 3GPP TR 38.901
    * \param channelParams the channel parameters structure
@@ -290,9 +299,9 @@ protected:
    * \param clusterZOA vector containing the zenith angle of arrival for each cluster
    * \return vector containing the power attenuation for each cluster
    */
-  DoubleVector CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel::ThreeGppChannelParams> channelParams,
-                                          const DoubleVector &clusterAOA,
-                                          const DoubleVector &clusterZOA) const;
+  DoubleVector
+  CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel::ThreeGppChannelParams> channelParams,
+                             const DoubleVector& clusterAOA, const DoubleVector& clusterZOA) const;
 
   /**
    * Check if the channel params has to be updated
@@ -304,28 +313,36 @@ protected:
                                  Ptr<const ChannelCondition> channelCondition) const;
 
   /**
-   * Check if the channel matrix has to be updated (it needs update when the channel params generation
-   * time is more recent than channel matrix generation time
-   * \param channelParams channel params structure
-   * \param channelMatrix channel matrix structure
-   * \return true if the channel matrix has to be updated, false otherwise
+   * Check if the channel matrix has to be updated (it needs update when the channel params
+   * generation time is more recent than channel matrix generation time \param channelParams channel
+   * params structure \param channelMatrix channel matrix structure \return true if the channel
+   * matrix has to be updated, false otherwise
    */
-  bool ChannelMatrixNeedsUpdate (Ptr<const ThreeGppChannelParams> channelParams, Ptr<const ChannelMatrix> channelMatrix);
+  bool ChannelMatrixNeedsUpdate (Ptr<const ThreeGppChannelParams> channelParams,
+                                 Ptr<const ChannelMatrix> channelMatrix);
 
-  std::unordered_map<uint64_t, Ptr<ChannelMatrix> > m_channelMatrixMap; //!< map containing the channel realizations per pair of PhasedAntennaArray instances, the key of this map is reciprocal uniquely identifies a pair of PhasedAntennaArrays
-  std::unordered_map<uint64_t, Ptr<ThreeGppChannelParams> > m_channelParamsMap; //!< map containing the common channel parameters per pair of nodes, the key of this map is reciprocal and uniquely identifies a pair of nodes
+  std::unordered_map<uint64_t, Ptr<ChannelMatrix>>
+      m_channelMatrixMap; //!< map containing the channel realizations per pair of
+                          //!< PhasedAntennaArray instances, the key of this map is reciprocal
+                          //!< uniquely identifies a pair of PhasedAntennaArrays
+  std::unordered_map<uint64_t, Ptr<ThreeGppChannelParams>>
+      m_channelParamsMap; //!< map containing the common channel parameters per pair of nodes, the
+                          //!< key of this map is reciprocal and uniquely identifies a pair of nodes
   Time m_updatePeriod; //!< the channel update period
   double m_frequency; //!< the operating frequency
   std::string m_scenario; //!< the 3GPP scenario
   Ptr<ChannelConditionModel> m_channelConditionModel; //!< the channel condition model
   Ptr<UniformRandomVariable> m_uniformRv; //!< uniform random variable
   Ptr<NormalRandomVariable> m_normalRv; //!< normal random variable
-  Ptr<UniformRandomVariable> m_uniformRvShuffle; //!< uniform random variable used to shuffle array in GetNewChannel
+  Ptr<UniformRandomVariable>
+      m_uniformRvShuffle; //!< uniform random variable used to shuffle array in GetNewChannel
 
   // Variable used to compute the additional Doppler contribution for the delayed
   // (reflected) paths, as described in 3GPP TR 37.885 v15.3.0, Sec. 6.2.3.
-  double m_vScatt; //!< value used to compute the additional Doppler contribution for the delayed paths
-  Ptr<UniformRandomVariable> m_uniformRvDoppler; //!< uniform random variable, used to compute the additional Doppler contribution
+  double
+      m_vScatt; //!< value used to compute the additional Doppler contribution for the delayed paths
+  Ptr<UniformRandomVariable> m_uniformRvDoppler; //!< uniform random variable, used to compute the
+                                                 //!< additional Doppler contribution
 
   // parameters for the blockage model
   bool m_blockage; //!< enables the blockage model A

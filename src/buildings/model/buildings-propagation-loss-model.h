@@ -26,13 +26,12 @@
 #include "ns3/nstime.h"
 #include "ns3/propagation-loss-model.h"
 #include "ns3/random-variable-stream.h"
+
 #include <ns3/building.h>
 #include <ns3/mobility-building-info.h>
 
-
-
-namespace ns3 {
-
+namespace ns3
+{
 class ShadowingLossModel;
 class JakesFadingLossModel;
 
@@ -56,7 +55,6 @@ class JakesFadingLossModel;
 
 class BuildingsPropagationLossModel : public PropagationLossModel
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -73,7 +71,8 @@ public:
   virtual double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
 
   // inherited from PropagationLossModel
-  virtual double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  virtual double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
+                                Ptr<MobilityModel> b) const;
 
 protected:
   /**
@@ -129,13 +128,15 @@ protected:
      * \returns the receiver mobility model
      */
     Ptr<MobilityModel> GetReceiver (void) const;
+
   protected:
     double m_shadowingValue; //!< Shadowing value
     Ptr<MobilityModel> m_receiver; //!< The receiver mobility model
   };
 
   /// Map of the shadowng loss
-  mutable std::map<Ptr<MobilityModel>,  std::map<Ptr<MobilityModel>, ShadowingLoss> > m_shadowingLossMap;
+  mutable std::map<Ptr<MobilityModel>, std::map<Ptr<MobilityModel>, ShadowingLoss>>
+      m_shadowingLossMap;
   /**
    * Calculate the Standard deviation of the normal distribution used to calculate the shadowing
    * \param a Room A data
@@ -146,7 +147,8 @@ protected:
 
   /// Standard deviation of the normal distribution used to calculate the shadowing due to ext walls
   double m_shadowingSigmaExtWalls;
-  /// Standard deviation of the normal distribution used to calculate the shadowing for outdoor nodes
+  /// Standard deviation of the normal distribution used to calculate the shadowing for outdoor
+  /// nodes
   double m_shadowingSigmaOutdoor;
   /// Standard deviation of the normal distribution used to calculate the shadowing for indoor nodes
   double m_shadowingSigmaIndoor;
@@ -155,6 +157,6 @@ protected:
   virtual int64_t DoAssignStreams (int64_t stream);
 };
 
-}
+} // namespace ns3
 
 #endif /* BUILDINGS_PROPAGATION_LOSS_MODEL_H_ */

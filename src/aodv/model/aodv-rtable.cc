@@ -27,33 +27,36 @@
  */
 
 #include "aodv-rtable.h"
+
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+
 #include <algorithm>
 #include <iomanip>
-#include "ns3/simulator.h"
-#include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("AodvRoutingTable");
 
-namespace aodv {
-
+namespace aodv
+{
 /*
  The Routing Table
  */
 
-RoutingTableEntry::RoutingTableEntry (Ptr<NetDevice> dev, Ipv4Address dst, bool vSeqNo, uint32_t seqNo,
-                                      Ipv4InterfaceAddress iface, uint16_t hops, Ipv4Address nextHop, Time lifetime)
-  : m_ackTimer (Timer::CANCEL_ON_DESTROY),
-    m_validSeqNo (vSeqNo),
-    m_seqNo (seqNo),
-    m_hops (hops),
-    m_lifeTime (lifetime + Simulator::Now ()),
-    m_iface (iface),
-    m_flag (VALID),
-    m_reqCount (0),
-    m_blackListState (false),
-    m_blackListTimeout (Simulator::Now ())
+RoutingTableEntry::RoutingTableEntry (Ptr<NetDevice> dev, Ipv4Address dst, bool vSeqNo,
+                                      uint32_t seqNo, Ipv4InterfaceAddress iface, uint16_t hops,
+                                      Ipv4Address nextHop, Time lifetime)
+    : m_ackTimer (Timer::CANCEL_ON_DESTROY)
+    , m_validSeqNo (vSeqNo)
+    , m_seqNo (seqNo)
+    , m_hops (hops)
+    , m_lifeTime (lifetime + Simulator::Now ())
+    , m_iface (iface)
+    , m_flag (VALID)
+    , m_reqCount (0)
+    , m_blackListState (false)
+    , m_blackListTimeout (Simulator::Now ())
 {
   m_ipv4Route = Create<Ipv4Route> ();
   m_ipv4Route->SetDestination (dst);
@@ -85,8 +88,8 @@ bool
 RoutingTableEntry::LookupPrecursor (Ipv4Address id)
 {
   NS_LOG_FUNCTION (this << id);
-  for (std::vector<Ipv4Address>::const_iterator i = m_precursorList.begin (); i
-       != m_precursorList.end (); ++i)
+  for (std::vector<Ipv4Address>::const_iterator i = m_precursorList.begin ();
+       i != m_precursorList.end (); ++i)
     {
       if (*i == id)
         {
@@ -102,8 +105,8 @@ bool
 RoutingTableEntry::DeletePrecursor (Ipv4Address id)
 {
   NS_LOG_FUNCTION (this << id);
-  std::vector<Ipv4Address>::iterator i = std::remove (m_precursorList.begin (),
-                                                      m_precursorList.end (), id);
+  std::vector<Ipv4Address>::iterator i
+      = std::remove (m_precursorList.begin (), m_precursorList.end (), id);
   if (i == m_precursorList.end ())
     {
       NS_LOG_LOGIC ("Precursor " << id << " not found");
@@ -131,19 +134,18 @@ RoutingTableEntry::IsPrecursorListEmpty () const
 }
 
 void
-RoutingTableEntry::GetPrecursors (std::vector<Ipv4Address> & prec) const
+RoutingTableEntry::GetPrecursors (std::vector<Ipv4Address>& prec) const
 {
   NS_LOG_FUNCTION (this);
   if (IsPrecursorListEmpty ())
     {
       return;
     }
-  for (std::vector<Ipv4Address>::const_iterator i = m_precursorList.begin (); i
-       != m_precursorList.end (); ++i)
+  for (std::vector<Ipv4Address>::const_iterator i = m_precursorList.begin ();
+       i != m_precursorList.end (); ++i)
     {
       bool result = true;
-      for (std::vector<Ipv4Address>::const_iterator j = prec.begin (); j
-           != prec.end (); ++j)
+      for (std::vector<Ipv4Address>::const_iterator j = prec.begin (); j != prec.end (); ++j)
         {
           if (*j == *i)
             {
@@ -185,9 +187,9 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /* = 
   gw << m_ipv4Route->GetGateway ();
   iface << m_iface.GetLocal ();
   expire << std::setprecision (2) << (m_lifeTime - Simulator::Now ()).As (unit);
-  *os << std::setw (16) << dest.str();
-  *os << std::setw (16) << gw.str();
-  *os << std::setw (16) << iface.str();
+  *os << std::setw (16) << dest.str ();
+  *os << std::setw (16) << gw.str ();
+  *os << std::setw (16) << iface.str ();
   *os << std::setw (16);
   switch (m_flag)
     {
@@ -208,7 +210,7 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /* = 
       }
     }
 
-  *os << std::setw (16) << expire.str();
+  *os << std::setw (16) << expire.str ();
   *os << m_hops << std::endl;
   // Restore the previous ostream state
   (*os).copyfmt (oldState);
@@ -219,12 +221,12 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /* = 
  */
 
 RoutingTable::RoutingTable (Time t)
-  : m_badLinkLifetime (t)
+    : m_badLinkLifetime (t)
 {
 }
 
 bool
-RoutingTable::LookupRoute (Ipv4Address id, RoutingTableEntry & rt)
+RoutingTable::LookupRoute (Ipv4Address id, RoutingTableEntry& rt)
 {
   NS_LOG_FUNCTION (this << id);
   Purge ();
@@ -233,8 +235,7 @@ RoutingTable::LookupRoute (Ipv4Address id, RoutingTableEntry & rt)
       NS_LOG_LOGIC ("Route to " << id << " not found; m_ipv4AddressEntry is empty");
       return false;
     }
-  std::map<Ipv4Address, RoutingTableEntry>::const_iterator i =
-    m_ipv4AddressEntry.find (id);
+  std::map<Ipv4Address, RoutingTableEntry>::const_iterator i = m_ipv4AddressEntry.find (id);
   if (i == m_ipv4AddressEntry.end ())
     {
       NS_LOG_LOGIC ("Route to " << id << " not found");
@@ -246,7 +247,7 @@ RoutingTable::LookupRoute (Ipv4Address id, RoutingTableEntry & rt)
 }
 
 bool
-RoutingTable::LookupValidRoute (Ipv4Address id, RoutingTableEntry & rt)
+RoutingTable::LookupValidRoute (Ipv4Address id, RoutingTableEntry& rt)
 {
   NS_LOG_FUNCTION (this << id);
   if (!LookupRoute (id, rt))
@@ -254,7 +255,8 @@ RoutingTable::LookupValidRoute (Ipv4Address id, RoutingTableEntry & rt)
       NS_LOG_LOGIC ("Route to " << id << " not found");
       return false;
     }
-  NS_LOG_LOGIC ("Route to " << id << " flag is " << ((rt.GetFlag () == VALID) ? "valid" : "not valid"));
+  NS_LOG_LOGIC ("Route to " << id << " flag is "
+                            << ((rt.GetFlag () == VALID) ? "valid" : "not valid"));
   return (rt.GetFlag () == VALID);
 }
 
@@ -273,7 +275,7 @@ RoutingTable::DeleteRoute (Ipv4Address dst)
 }
 
 bool
-RoutingTable::AddRoute (RoutingTableEntry & rt)
+RoutingTable::AddRoute (RoutingTableEntry& rt)
 {
   NS_LOG_FUNCTION (this);
   Purge ();
@@ -281,17 +283,17 @@ RoutingTable::AddRoute (RoutingTableEntry & rt)
     {
       rt.SetRreqCnt (0);
     }
-  std::pair<std::map<Ipv4Address, RoutingTableEntry>::iterator, bool> result =
-    m_ipv4AddressEntry.insert (std::make_pair (rt.GetDestination (), rt));
+  std::pair<std::map<Ipv4Address, RoutingTableEntry>::iterator, bool> result
+      = m_ipv4AddressEntry.insert (std::make_pair (rt.GetDestination (), rt));
   return result.second;
 }
 
 bool
-RoutingTable::Update (RoutingTableEntry & rt)
+RoutingTable::Update (RoutingTableEntry& rt)
 {
   NS_LOG_FUNCTION (this);
-  std::map<Ipv4Address, RoutingTableEntry>::iterator i =
-    m_ipv4AddressEntry.find (rt.GetDestination ());
+  std::map<Ipv4Address, RoutingTableEntry>::iterator i
+      = m_ipv4AddressEntry.find (rt.GetDestination ());
   if (i == m_ipv4AddressEntry.end ())
     {
       NS_LOG_LOGIC ("Route update to " << rt.GetDestination () << " fails; not found");
@@ -310,8 +312,7 @@ bool
 RoutingTable::SetEntryState (Ipv4Address id, RouteFlags state)
 {
   NS_LOG_FUNCTION (this);
-  std::map<Ipv4Address, RoutingTableEntry>::iterator i =
-    m_ipv4AddressEntry.find (id);
+  std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.find (id);
   if (i == m_ipv4AddressEntry.end ())
     {
       NS_LOG_LOGIC ("Route set entry state to " << id << " fails; not found");
@@ -324,13 +325,14 @@ RoutingTable::SetEntryState (Ipv4Address id, RouteFlags state)
 }
 
 void
-RoutingTable::GetListOfDestinationWithNextHop (Ipv4Address nextHop, std::map<Ipv4Address, uint32_t> & unreachable )
+RoutingTable::GetListOfDestinationWithNextHop (Ipv4Address nextHop,
+                                               std::map<Ipv4Address, uint32_t>& unreachable)
 {
   NS_LOG_FUNCTION (this);
   Purge ();
   unreachable.clear ();
-  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator i =
-         m_ipv4AddressEntry.begin (); i != m_ipv4AddressEntry.end (); ++i)
+  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end (); ++i)
     {
       if (i->second.GetNextHop () == nextHop)
         {
@@ -341,15 +343,15 @@ RoutingTable::GetListOfDestinationWithNextHop (Ipv4Address nextHop, std::map<Ipv
 }
 
 void
-RoutingTable::InvalidateRoutesWithDst (const std::map<Ipv4Address, uint32_t> & unreachable)
+RoutingTable::InvalidateRoutesWithDst (const std::map<Ipv4Address, uint32_t>& unreachable)
 {
   NS_LOG_FUNCTION (this);
   Purge ();
-  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i =
-         m_ipv4AddressEntry.begin (); i != m_ipv4AddressEntry.end (); ++i)
+  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end (); ++i)
     {
-      for (std::map<Ipv4Address, uint32_t>::const_iterator j =
-             unreachable.begin (); j != unreachable.end (); ++j)
+      for (std::map<Ipv4Address, uint32_t>::const_iterator j = unreachable.begin ();
+           j != unreachable.end (); ++j)
         {
           if ((i->first == j->first) && (i->second.GetFlag () == VALID))
             {
@@ -368,8 +370,8 @@ RoutingTable::DeleteAllRoutesFromInterface (Ipv4InterfaceAddress iface)
     {
       return;
     }
-  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i =
-         m_ipv4AddressEntry.begin (); i != m_ipv4AddressEntry.end (); )
+  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end ();)
     {
       if (i->second.GetInterface () == iface)
         {
@@ -392,8 +394,8 @@ RoutingTable::Purge ()
     {
       return;
     }
-  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i =
-         m_ipv4AddressEntry.begin (); i != m_ipv4AddressEntry.end (); )
+  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.begin ();
+       i != m_ipv4AddressEntry.end ();)
     {
       if (i->second.GetLifeTime () < Seconds (0))
         {
@@ -422,15 +424,14 @@ RoutingTable::Purge ()
 }
 
 void
-RoutingTable::Purge (std::map<Ipv4Address, RoutingTableEntry> &table) const
+RoutingTable::Purge (std::map<Ipv4Address, RoutingTableEntry>& table) const
 {
   NS_LOG_FUNCTION (this);
   if (table.empty ())
     {
       return;
     }
-  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i =
-         table.begin (); i != table.end (); )
+  for (std::map<Ipv4Address, RoutingTableEntry>::iterator i = table.begin (); i != table.end ();)
     {
       if (i->second.GetLifeTime () < Seconds (0))
         {
@@ -462,8 +463,7 @@ bool
 RoutingTable::MarkLinkAsUnidirectional (Ipv4Address neighbor, Time blacklistTimeout)
 {
   NS_LOG_FUNCTION (this << neighbor << blacklistTimeout.As (Time::S));
-  std::map<Ipv4Address, RoutingTableEntry>::iterator i =
-    m_ipv4AddressEntry.find (neighbor);
+  std::map<Ipv4Address, RoutingTableEntry>::iterator i = m_ipv4AddressEntry.find (neighbor);
   if (i == m_ipv4AddressEntry.end ())
     {
       NS_LOG_LOGIC ("Mark link unidirectional to  " << neighbor << " fails; not found");
@@ -494,13 +494,13 @@ RoutingTable::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /* = Time:
   *os << std::setw (16) << "Flag";
   *os << std::setw (16) << "Expire";
   *os << "Hops" << std::endl;
-  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator i =
-         table.begin (); i != table.end (); ++i)
+  for (std::map<Ipv4Address, RoutingTableEntry>::const_iterator i = table.begin ();
+       i != table.end (); ++i)
     {
       i->second.Print (stream, unit);
     }
   *stream->GetStream () << "\n";
 }
 
-}
-}
+} // namespace aodv
+} // namespace ns3

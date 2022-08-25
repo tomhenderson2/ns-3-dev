@@ -17,16 +17,17 @@
  */
 
 #include "attribute-iterator.h"
+
 #include "ns3/config.h"
 #include "ns3/log.h"
-#include "ns3/pointer.h"
 #include "ns3/object-ptr-container.h"
+#include "ns3/pointer.h"
 #include "ns3/string.h"
+
 #include <fstream>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("AttributeIterator");
 
 AttributeIterator::AttributeIterator ()
@@ -64,7 +65,6 @@ AttributeIterator::IsExamined (Ptr<const Object> object)
   return false;
 }
 
-
 std::string
 AttributeIterator::GetCurrentPath (std::string attr) const
 {
@@ -100,7 +100,8 @@ AttributeIterator::DoEndVisitObject (void)
 {
 }
 void
-AttributeIterator::DoStartVisitPointerAttribute (Ptr<Object> object, std::string name, Ptr<Object> item)
+AttributeIterator::DoStartVisitPointerAttribute (Ptr<Object> object, std::string name,
+                                                 Ptr<Object> item)
 {
 }
 void
@@ -108,7 +109,8 @@ AttributeIterator::DoEndVisitPointerAttribute (void)
 {
 }
 void
-AttributeIterator::DoStartVisitArrayAttribute (Ptr<Object> object, std::string name, const ObjectPtrContainerValue &vector)
+AttributeIterator::DoStartVisitArrayAttribute (Ptr<Object> object, std::string name,
+                                               const ObjectPtrContainerValue& vector)
 {
 }
 void
@@ -116,7 +118,8 @@ AttributeIterator::DoEndVisitArrayAttribute (void)
 {
 }
 void
-AttributeIterator::DoStartVisitArrayItem (const ObjectPtrContainerValue &vector, uint32_t index, Ptr<Object> item)
+AttributeIterator::DoStartVisitArrayItem (const ObjectPtrContainerValue& vector, uint32_t index,
+                                          Ptr<Object> item)
 {
 }
 void
@@ -145,7 +148,8 @@ AttributeIterator::EndVisitObject (void)
   DoEndVisitObject ();
 }
 void
-AttributeIterator::StartVisitPointerAttribute (Ptr<Object> object, std::string name, Ptr<Object> value)
+AttributeIterator::StartVisitPointerAttribute (Ptr<Object> object, std::string name,
+                                               Ptr<Object> value)
 {
   m_currentPath.push_back (name);
   m_currentPath.push_back ("$" + value->GetInstanceTypeId ().GetName ());
@@ -159,7 +163,8 @@ AttributeIterator::EndVisitPointerAttribute (void)
   DoEndVisitPointerAttribute ();
 }
 void
-AttributeIterator::StartVisitArrayAttribute (Ptr<Object> object, std::string name, const ObjectPtrContainerValue &vector)
+AttributeIterator::StartVisitArrayAttribute (Ptr<Object> object, std::string name,
+                                             const ObjectPtrContainerValue& vector)
 {
   m_currentPath.push_back (name);
   DoStartVisitArrayAttribute (object, name, vector);
@@ -172,7 +177,8 @@ AttributeIterator::EndVisitArrayAttribute (void)
 }
 
 void
-AttributeIterator::StartVisitArrayItem (const ObjectPtrContainerValue &vector, uint32_t index, Ptr<Object> item)
+AttributeIterator::StartVisitArrayItem (const ObjectPtrContainerValue& vector, uint32_t index,
+                                        Ptr<Object> item)
 {
   std::ostringstream oss;
   oss << index;
@@ -188,7 +194,6 @@ AttributeIterator::EndVisitArrayItem (void)
   DoEndVisitArrayItem ();
 }
 
-
 void
 AttributeIterator::DoIterate (Ptr<Object> object)
 {
@@ -202,8 +207,9 @@ AttributeIterator::DoIterate (Ptr<Object> object)
       NS_LOG_DEBUG ("store " << tid.GetName ());
       for (uint32_t i = 0; i < tid.GetAttributeN (); ++i)
         {
-          struct TypeId::AttributeInformation info = tid.GetAttribute(i);
-          const PointerChecker *ptrChecker = dynamic_cast<const PointerChecker *> (PeekPointer (info.checker));
+          struct TypeId::AttributeInformation info = tid.GetAttribute (i);
+          const PointerChecker* ptrChecker
+              = dynamic_cast<const PointerChecker*> (PeekPointer (info.checker));
           if (ptrChecker != 0)
             {
               NS_LOG_DEBUG ("pointer attribute " << info.name);
@@ -212,8 +218,7 @@ AttributeIterator::DoIterate (Ptr<Object> object)
               Ptr<Object> tmp = ptr.Get<Object> ();
               if (tmp)
                 {
-                  StartVisitPointerAttribute (object, info.name,
-                                              tmp);
+                  StartVisitPointerAttribute (object, info.name, tmp);
                   m_examined.push_back (object);
                   DoIterate (tmp);
                   m_examined.pop_back ();
@@ -222,7 +227,8 @@ AttributeIterator::DoIterate (Ptr<Object> object)
               continue;
             }
           // attempt to cast to an object container
-          const ObjectPtrContainerChecker *vectorChecker = dynamic_cast<const ObjectPtrContainerChecker *> (PeekPointer (info.checker));
+          const ObjectPtrContainerChecker* vectorChecker
+              = dynamic_cast<const ObjectPtrContainerChecker*> (PeekPointer (info.checker));
           if (vectorChecker != 0)
             {
               NS_LOG_DEBUG ("ObjectPtrContainer attribute " << info.name);
@@ -247,8 +253,8 @@ AttributeIterator::DoIterate (Ptr<Object> object)
               EndVisitArrayAttribute ();
               continue;
             }
-          if ((info.flags & TypeId::ATTR_GET) && info.accessor->HasGetter () &&
-              (info.flags & TypeId::ATTR_SET) && info.accessor->HasSetter ())
+          if ((info.flags & TypeId::ATTR_GET) && info.accessor->HasGetter ()
+              && (info.flags & TypeId::ATTR_SET) && info.accessor->HasSetter ())
             {
               VisitAttribute (object, info.name);
             }
@@ -273,7 +279,7 @@ AttributeIterator::DoIterate (Ptr<Object> object)
       iter = object->GetAggregateIterator ();
       while (iter.HasNext ())
         {
-          Ptr<Object> tmp = const_cast<Object *> (PeekPointer (iter.Next ()));
+          Ptr<Object> tmp = const_cast<Object*> (PeekPointer (iter.Next ()));
           StartVisitObject (tmp);
           m_examined.push_back (object);
           DoIterate (tmp);
@@ -282,6 +288,5 @@ AttributeIterator::DoIterate (Ptr<Object> object)
         }
     }
 }
-
 
 } // namespace ns3

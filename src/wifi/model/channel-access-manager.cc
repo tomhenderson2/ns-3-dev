@@ -18,19 +18,20 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
+#include "channel-access-manager.h"
+
+#include "frame-exchange-manager.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
-#include "channel-access-manager.h"
 #include "txop.h"
 #include "wifi-phy-listener.h"
 #include "wifi-phy.h"
-#include "frame-exchange-manager.h"
 
 #undef NS_LOG_APPEND_CONTEXT
 #define NS_LOG_APPEND_CONTEXT std::clog << "[link=" << +m_linkId << "] "
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ChannelAccessManager");
 
 /**
@@ -44,76 +45,85 @@ public:
    *
    * \param cam the ChannelAccessManager
    */
-  PhyListener (ns3::ChannelAccessManager *cam)
-    : m_cam (cam)
+  PhyListener (ns3::ChannelAccessManager* cam)
+      : m_cam (cam)
   {
   }
   virtual ~PhyListener ()
   {
   }
-  void NotifyRxStart (Time duration)
+  void
+  NotifyRxStart (Time duration)
   {
     m_cam->NotifyRxStartNow (duration);
   }
-  void NotifyRxEndOk (void)
+  void
+  NotifyRxEndOk (void)
   {
     m_cam->NotifyRxEndOkNow ();
   }
-  void NotifyRxEndError (void)
+  void
+  NotifyRxEndError (void)
   {
     m_cam->NotifyRxEndErrorNow ();
   }
-  void NotifyTxStart (Time duration, double txPowerDbm)
+  void
+  NotifyTxStart (Time duration, double txPowerDbm)
   {
     m_cam->NotifyTxStartNow (duration);
   }
-  void NotifyCcaBusyStart (Time duration, WifiChannelListType channelType,
-                           const std::vector<Time>& per20MhzDurations)
+  void
+  NotifyCcaBusyStart (Time duration, WifiChannelListType channelType,
+                      const std::vector<Time>& per20MhzDurations)
   {
     m_cam->NotifyCcaBusyStartNow (duration, channelType, per20MhzDurations);
   }
-  void NotifySwitchingStart (Time duration)
+  void
+  NotifySwitchingStart (Time duration)
   {
     m_cam->NotifySwitchingStartNow (duration);
   }
-  void NotifySleep (void)
+  void
+  NotifySleep (void)
   {
     m_cam->NotifySleepNow ();
   }
-  void NotifyOff (void)
+  void
+  NotifyOff (void)
   {
     m_cam->NotifyOffNow ();
   }
-  void NotifyWakeup (void)
+  void
+  NotifyWakeup (void)
   {
     m_cam->NotifyWakeupNow ();
   }
-  void NotifyOn (void)
+  void
+  NotifyOn (void)
   {
     m_cam->NotifyOnNow ();
   }
 
 private:
-  ns3::ChannelAccessManager *m_cam;  //!< ChannelAccessManager to forward events to
+  ns3::ChannelAccessManager* m_cam; //!< ChannelAccessManager to forward events to
 };
-
 
 /****************************************************************
  *      Implement the channel access manager of all Txop holders
  ****************************************************************/
 
 ChannelAccessManager::ChannelAccessManager ()
-  : m_lastAckTimeoutEnd (MicroSeconds (0)),
-    m_lastCtsTimeoutEnd (MicroSeconds (0)),
-    m_lastNavEnd (MicroSeconds (0)),
-    m_lastRx ({MicroSeconds (0), MicroSeconds (0)}),
-    m_lastRxReceivedOk (true),
-    m_lastTxEnd (MicroSeconds (0)),
-    m_lastSwitchingEnd (MicroSeconds (0)),
-    m_sleeping (false),
-    m_off (false),
-    m_phyListener (0),
-    m_linkId (0)
+    : m_lastAckTimeoutEnd (MicroSeconds (0))
+    , m_lastCtsTimeoutEnd (MicroSeconds (0))
+    , m_lastNavEnd (MicroSeconds (0))
+    , m_lastRx ({ MicroSeconds (0), MicroSeconds (0) })
+    , m_lastRxReceivedOk (true)
+    , m_lastTxEnd (MicroSeconds (0))
+    , m_lastSwitchingEnd (MicroSeconds (0))
+    , m_sleeping (false)
+    , m_off (false)
+    , m_phyListener (0)
+    , m_linkId (0)
 {
   NS_LOG_FUNCTION (this);
   InitLastBusyStructs ();
@@ -212,7 +222,7 @@ ChannelAccessManager::InitLastBusyStructs (void)
   m_lastPer20MHzBusyEnd.clear ();
   m_lastIdle.clear ();
   m_lastBusyEnd[WIFI_CHANLIST_PRIMARY] = now;
-  m_lastIdle[WIFI_CHANLIST_PRIMARY] = {now, now};
+  m_lastIdle[WIFI_CHANLIST_PRIMARY] = { now, now };
 
   if (!m_phy || !m_phy->GetOperatingChannel ().IsOfdm ())
     {
@@ -224,17 +234,17 @@ ChannelAccessManager::InitLastBusyStructs (void)
   if (width >= 40)
     {
       m_lastBusyEnd[WIFI_CHANLIST_SECONDARY] = now;
-      m_lastIdle[WIFI_CHANLIST_SECONDARY] = {now, now};
+      m_lastIdle[WIFI_CHANLIST_SECONDARY] = { now, now };
     }
   if (width >= 80)
     {
       m_lastBusyEnd[WIFI_CHANLIST_SECONDARY40] = now;
-      m_lastIdle[WIFI_CHANLIST_SECONDARY40] = {now, now};
+      m_lastIdle[WIFI_CHANLIST_SECONDARY40] = { now, now };
     }
   if (width >= 160)
     {
       m_lastBusyEnd[WIFI_CHANLIST_SECONDARY80] = now;
-      m_lastIdle[WIFI_CHANLIST_SECONDARY80] = {now, now};
+      m_lastIdle[WIFI_CHANLIST_SECONDARY80] = { now, now };
     }
   // TODO Add conditions for new channel widths as they get supported
 
@@ -249,12 +259,12 @@ ChannelAccessManager::IsBusy (void) const
 {
   NS_LOG_FUNCTION (this);
   Time now = Simulator::Now ();
-  return (m_lastRx.end > now)       // RX
-         || (m_lastTxEnd > now)     // TX
-         || (m_lastNavEnd > now)    // NAV busy
-  // an EDCA TXOP is obtained based solely on activity of the primary channel
-  // (Sec. 10.23.2.5 of IEEE 802.11-2020)
-         || (m_lastBusyEnd.at (WIFI_CHANLIST_PRIMARY) > now);  // CCA busy
+  return (m_lastRx.end > now) // RX
+         || (m_lastTxEnd > now) // TX
+         || (m_lastNavEnd > now) // NAV busy
+         // an EDCA TXOP is obtained based solely on activity of the primary channel
+         // (Sec. 10.23.2.5 of IEEE 802.11-2020)
+         || (m_lastBusyEnd.at (WIFI_CHANLIST_PRIMARY) > now); // CCA busy
 }
 
 bool
@@ -322,7 +332,7 @@ ChannelAccessManager::RequestAccess (Ptr<Txop> txop)
     {
       m_phy->NotifyChannelAccessRequested ();
     }
-  //Deny access if in sleep mode or off
+  // Deny access if in sleep mode or off
   if (m_sleeping || m_off)
     {
       return;
@@ -366,18 +376,20 @@ ChannelAccessManager::DoGrantDcfAccess (void)
            * This is the first Txop we find with an expired backoff and which
            * needs access to the medium. i.e., it has data to send.
            */
-          NS_LOG_DEBUG ("dcf " << k << " needs access. backoff expired. access granted. slots=" << txop->GetBackoffSlots (m_linkId));
-          i++; //go to the next item in the list.
+          NS_LOG_DEBUG ("dcf " << k << " needs access. backoff expired. access granted. slots="
+                               << txop->GetBackoffSlots (m_linkId));
+          i++; // go to the next item in the list.
           k++;
-          std::vector<Ptr<Txop> > internalCollisionTxops;
+          std::vector<Ptr<Txop>> internalCollisionTxops;
           for (Txops::iterator j = i; j != m_txops.end (); j++, k++)
             {
               Ptr<Txop> otherTxop = *j;
               if (otherTxop->GetAccessStatus (m_linkId) == Txop::REQUESTED
                   && GetBackoffEndFor (otherTxop) <= now)
                 {
-                  NS_LOG_DEBUG ("dcf " << k << " needs access. backoff expired. internal collision. slots=" <<
-                                otherTxop->GetBackoffSlots (m_linkId));
+                  NS_LOG_DEBUG ("dcf "
+                                << k << " needs access. backoff expired. internal collision. slots="
+                                << otherTxop->GetBackoffSlots (m_linkId));
                   /**
                    * all other Txops with a lower priority whose backoff
                    * has expired and which needed access to the medium
@@ -401,9 +413,11 @@ ChannelAccessManager::DoGrantDcfAccess (void)
           // the latter can transmit PPDUs of the appropriate width (see Section 10.23.2.5
           // of IEEE 802.11-2020).
           auto interval = (m_phy->GetPhyBand () == WIFI_PHY_BAND_2_4GHZ)
-                          ? GetSifs () + 2 * GetSlot () : m_phy->GetPifs ();
+                              ? GetSifs () + 2 * GetSlot ()
+                              : m_phy->GetPifs ();
           auto width = (m_phy->GetOperatingChannel ().IsOfdm () && m_phy->GetChannelWidth () > 20)
-                       ? GetLargestIdlePrimaryChannel (interval, now) : m_phy->GetChannelWidth ();
+                           ? GetLargestIdlePrimaryChannel (interval, now)
+                           : m_phy->GetChannelWidth ();
           if (m_feManager->StartTransmission (txop, width))
             {
               for (auto& collidingTxop : internalCollisionTxops)
@@ -437,7 +451,7 @@ Time
 ChannelAccessManager::GetAccessGrantStart (bool ignoreNav) const
 {
   NS_LOG_FUNCTION (this);
-  const Time& sifs = GetSifs();
+  const Time& sifs = GetSifs ();
   Time rxAccessStart = m_lastRx.end + sifs;
   if ((m_lastRx.end <= Simulator::Now ()) && !m_lastRxReceivedOk)
     {
@@ -454,30 +468,20 @@ ChannelAccessManager::GetAccessGrantStart (bool ignoreNav) const
   Time accessGrantedStart;
   if (ignoreNav)
     {
-      accessGrantedStart = std::max ({rxAccessStart,
-                                      busyAccessStart,
-                                      txAccessStart,
-                                      ackTimeoutAccessStart,
-                                      ctsTimeoutAccessStart,
-                                      switchingAccessStart}
-                                     );
+      accessGrantedStart
+          = std::max ({ rxAccessStart, busyAccessStart, txAccessStart, ackTimeoutAccessStart,
+                        ctsTimeoutAccessStart, switchingAccessStart });
     }
   else
     {
-      accessGrantedStart = std::max ({rxAccessStart,
-                                      busyAccessStart,
-                                      txAccessStart,
-                                      navAccessStart,
-                                      ackTimeoutAccessStart,
-                                      ctsTimeoutAccessStart,
-                                      switchingAccessStart}
-                                     );
+      accessGrantedStart
+          = std::max ({ rxAccessStart, busyAccessStart, txAccessStart, navAccessStart,
+                        ackTimeoutAccessStart, ctsTimeoutAccessStart, switchingAccessStart });
     }
-  NS_LOG_INFO ("access grant start=" << accessGrantedStart <<
-               ", rx access start=" << rxAccessStart <<
-               ", busy access start=" << busyAccessStart <<
-               ", tx access start=" << txAccessStart <<
-               ", nav access start=" << navAccessStart);
+  NS_LOG_INFO ("access grant start=" << accessGrantedStart << ", rx access start=" << rxAccessStart
+                                     << ", busy access start=" << busyAccessStart
+                                     << ", tx access start=" << txAccessStart
+                                     << ", nav access start=" << navAccessStart);
   return accessGrantedStart;
 }
 
@@ -485,8 +489,9 @@ Time
 ChannelAccessManager::GetBackoffStartFor (Ptr<Txop> txop)
 {
   NS_LOG_FUNCTION (this << txop);
-  Time mostRecentEvent = std::max ({txop->GetBackoffStart (m_linkId),
-                                    GetAccessGrantStart () + (txop->GetAifsn (m_linkId) * GetSlot ())});
+  Time mostRecentEvent
+      = std::max ({ txop->GetBackoffStart (m_linkId),
+                    GetAccessGrantStart () + (txop->GetAifsn (m_linkId) * GetSlot ()) });
   NS_LOG_DEBUG ("Backoff start: " << mostRecentEvent.As (Time::US));
 
   return mostRecentEvent;
@@ -598,7 +603,7 @@ ChannelAccessManager::GetLargestIdlePrimaryChannel (Time interval, Time end)
   // are listed in WifiChannelListType
   for (const auto& lastIdle : m_lastIdle)
     {
-      if (lastIdle.second.start <= end -interval && lastIdle.second.end >= end)
+      if (lastIdle.second.start <= end - interval && lastIdle.second.end >= end)
         {
           // channel idle, update width
           width = (width == 0) ? 20 : (2 * width);
@@ -619,7 +624,8 @@ ChannelAccessManager::DisableEdcaFor (Ptr<Txop> qosTxop, Time duration)
   UpdateBackoff ();
   Time resume = Simulator::Now () + duration;
   NS_LOG_DEBUG ("Backoff will resume at time " << resume << " with "
-                << qosTxop->GetBackoffSlots (m_linkId) << " remaining slot(s)");
+                                               << qosTxop->GetBackoffSlots (m_linkId)
+                                               << " remaining slot(s)");
   qosTxop->UpdateBackoffSlotsNow (0, resume, m_linkId);
   DoRestartAccessTimeoutIfNeeded ();
 }
@@ -663,8 +669,8 @@ ChannelAccessManager::NotifyTxStartNow (Time duration)
   Time now = Simulator::Now ();
   if (m_lastRx.end > now)
     {
-      //this may be caused only if PHY has started to receive a packet
-      //inside SIFS, so, we check that lastRxStart was maximum a SIFS ago
+      // this may be caused only if PHY has started to receive a packet
+      // inside SIFS, so, we check that lastRxStart was maximum a SIFS ago
       NS_ASSERT (now - m_lastRx.start <= GetSifs ());
       m_lastRx.end = now;
     }
@@ -678,8 +684,7 @@ ChannelAccessManager::NotifyTxStartNow (Time duration)
 }
 
 void
-ChannelAccessManager::NotifyCcaBusyStartNow (Time duration,
-                                             WifiChannelListType channelType,
+ChannelAccessManager::NotifyCcaBusyStartNow (Time duration, WifiChannelListType channelType,
                                              const std::vector<Time>& per20MhzDurations)
 {
   NS_LOG_FUNCTION (this << duration << channelType);
@@ -695,7 +700,7 @@ ChannelAccessManager::NotifyCcaBusyStartNow (Time duration,
     {
       if (per20MhzDurations[chIdx].IsStrictlyPositive ())
         {
-          m_lastPer20MHzBusyEnd[chIdx] =  now + per20MhzDurations[chIdx];
+          m_lastPer20MHzBusyEnd[chIdx] = now + per20MhzDurations[chIdx];
         }
     }
 }
@@ -718,7 +723,7 @@ ChannelAccessManager::NotifySwitchingStartNow (Time duration)
   // the new operating channel may have a different width than the previous one
   InitLastBusyStructs ();
 
-  //Cancel timeout
+  // Cancel timeout
   if (m_accessTimeout.IsRunning ())
     {
       m_accessTimeout.Cancel ();
@@ -727,7 +732,7 @@ ChannelAccessManager::NotifySwitchingStartNow (Time duration)
   // Notify the FEM, which will in turn notify the MAC
   m_feManager->NotifySwitchingStartNow (duration);
 
-  //Reset backoffs
+  // Reset backoffs
   for (auto txop : m_txops)
     {
       uint32_t remainingSlots = txop->GetBackoffSlots (m_linkId);
@@ -749,13 +754,13 @@ ChannelAccessManager::NotifySleepNow (void)
 {
   NS_LOG_FUNCTION (this);
   m_sleeping = true;
-  //Cancel timeout
+  // Cancel timeout
   if (m_accessTimeout.IsRunning ())
     {
       m_accessTimeout.Cancel ();
     }
 
-  //Reset backoffs
+  // Reset backoffs
   for (auto txop : m_txops)
     {
       txop->NotifySleep (m_linkId);
@@ -767,13 +772,13 @@ ChannelAccessManager::NotifyOffNow (void)
 {
   NS_LOG_FUNCTION (this);
   m_off = true;
-  //Cancel timeout
+  // Cancel timeout
   if (m_accessTimeout.IsRunning ())
     {
       m_accessTimeout.Cancel ();
     }
 
-  //Reset backoffs
+  // Reset backoffs
   for (auto txop : m_txops)
     {
       txop->NotifyOff ();
@@ -878,7 +883,7 @@ void
 ChannelAccessManager::UpdateLastIdlePeriod (void)
 {
   NS_LOG_FUNCTION (this);
-  Time idleStart = std::max ({m_lastTxEnd, m_lastRx.end, m_lastSwitchingEnd});
+  Time idleStart = std::max ({ m_lastTxEnd, m_lastRx.end, m_lastSwitchingEnd });
   Time now = Simulator::Now ();
 
   if (idleStart >= now)
@@ -893,12 +898,12 @@ ChannelAccessManager::UpdateLastIdlePeriod (void)
         {
           auto lastIdleIt = m_lastIdle.find (busyEnd.first);
           NS_ASSERT (lastIdleIt != m_lastIdle.end ());
-          lastIdleIt->second = {std::max (idleStart, busyEnd.second), now};
-          NS_LOG_DEBUG ("New idle period (" << lastIdleIt->second.start.As (Time::S)
-                        << ", " << lastIdleIt->second.end.As (Time::S)
-                        << ") on channel " << lastIdleIt->first);
+          lastIdleIt->second = { std::max (idleStart, busyEnd.second), now };
+          NS_LOG_DEBUG ("New idle period (" << lastIdleIt->second.start.As (Time::S) << ", "
+                                            << lastIdleIt->second.end.As (Time::S)
+                                            << ") on channel " << lastIdleIt->first);
         }
     }
 }
 
-} //namespace ns3
+} // namespace ns3

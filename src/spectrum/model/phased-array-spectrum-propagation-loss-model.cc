@@ -17,20 +17,21 @@
  *
  */
 
-
 #include "phased-array-spectrum-propagation-loss-model.h"
-#include <ns3/log.h>
-#include <ns3/phased-array-model.h>
+
 #include "ns3/spectrum-signal-parameters.h"
 
-namespace ns3 {
+#include <ns3/log.h>
+#include <ns3/phased-array-model.h>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PhasedArraySpectrumPropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (PhasedArraySpectrumPropagationLossModel);
 
 PhasedArraySpectrumPropagationLossModel::PhasedArraySpectrumPropagationLossModel ()
-  : m_next (0)
+    : m_next (0)
 {
 }
 
@@ -48,32 +49,32 @@ TypeId
 PhasedArraySpectrumPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PhasedArraySpectrumPropagationLossModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Spectrum")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Spectrum");
   return tid;
 }
 
-
-void PhasedArraySpectrumPropagationLossModel::SetNext (Ptr<PhasedArraySpectrumPropagationLossModel> next)
+void
+PhasedArraySpectrumPropagationLossModel::SetNext (Ptr<PhasedArraySpectrumPropagationLossModel> next)
 {
   m_next = next;
 }
 
 Ptr<SpectrumValue>
-PhasedArraySpectrumPropagationLossModel::CalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                                     Ptr<const MobilityModel> a,
-                                                                     Ptr<const MobilityModel> b,
-                                                                     Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                                                                     Ptr<const PhasedArrayModel> bPhasedArrayModel) const
+PhasedArraySpectrumPropagationLossModel::CalcRxPowerSpectralDensity (
+    Ptr<const SpectrumSignalParameters> params, Ptr<const MobilityModel> a,
+    Ptr<const MobilityModel> b, Ptr<const PhasedArrayModel> aPhasedArrayModel,
+    Ptr<const PhasedArrayModel> bPhasedArrayModel) const
 {
   // Here we assume that all the models in the chain of models are of type
   // PhasedArraySpectrumPropagationLossModel that provides the implementation of
   // this function, i.e. has phased array model of TX and RX as parameters
-  Ptr<SpectrumValue> rxPsd = DoCalcRxPowerSpectralDensity (params, a, b, aPhasedArrayModel, bPhasedArrayModel);
+  Ptr<SpectrumValue> rxPsd
+      = DoCalcRxPowerSpectralDensity (params, a, b, aPhasedArrayModel, bPhasedArrayModel);
   if (m_next)
     {
-      rxPsd = m_next->CalcRxPowerSpectralDensity (params, a, b, aPhasedArrayModel, bPhasedArrayModel);
+      rxPsd
+          = m_next->CalcRxPowerSpectralDensity (params, a, b, aPhasedArrayModel, bPhasedArrayModel);
     }
   return rxPsd;
 }

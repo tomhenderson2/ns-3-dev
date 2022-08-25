@@ -18,38 +18,33 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/object-factory.h>
-#include <ns3/log.h>
-#include <ns3/simulator.h>
-#include <ns3/double.h>
-#include <ns3/packet-burst.h>
-#include <ns3/antenna-model.h>
-
 #include "waveform-generator.h"
 
-namespace ns3 {
+#include <ns3/antenna-model.h>
+#include <ns3/double.h>
+#include <ns3/log.h>
+#include <ns3/object-factory.h>
+#include <ns3/packet-burst.h>
+#include <ns3/simulator.h>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WaveformGenerator");
 
 NS_OBJECT_ENSURE_REGISTERED (WaveformGenerator);
 
 WaveformGenerator::WaveformGenerator ()
-  : m_mobility (0),
-  m_netDevice (0),
-  m_channel (0),
-  m_txPowerSpectralDensity (0),
-  m_startTime (Seconds (0))
+    : m_mobility (0)
+    , m_netDevice (0)
+    , m_channel (0)
+    , m_txPowerSpectralDensity (0)
+    , m_startTime (Seconds (0))
 {
-
 }
-
 
 WaveformGenerator::~WaveformGenerator ()
 {
-
 }
-
 
 void
 WaveformGenerator::DoDispose (void)
@@ -67,35 +62,31 @@ WaveformGenerator::DoDispose (void)
 TypeId
 WaveformGenerator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WaveformGenerator")
-    .SetParent<SpectrumPhy> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<WaveformGenerator> ()
-    .AddAttribute ("Period",
-                   "the period (=1/frequency)",
-                   TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&WaveformGenerator::SetPeriod,
-                                     &WaveformGenerator::GetPeriod),
-                   MakeTimeChecker ())
-    .AddAttribute ("DutyCycle",
-                   "the duty cycle of the generator, i.e., the fraction of the period that is occupied by a signal",
-                   DoubleValue (0.5),
-                   MakeDoubleAccessor (&WaveformGenerator::SetDutyCycle,
-                                       &WaveformGenerator::GetDutyCycle),
-                   MakeDoubleChecker<double> ())
-    .AddTraceSource ("TxStart",
-                     "Trace fired when a new transmission is started",
-                     MakeTraceSourceAccessor (&WaveformGenerator::m_phyTxStartTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("TxEnd",
-                     "Trace fired when a previously started transmission is finished",
-                     MakeTraceSourceAccessor (&WaveformGenerator::m_phyTxEndTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WaveformGenerator")
+            .SetParent<SpectrumPhy> ()
+            .SetGroupName ("Spectrum")
+            .AddConstructor<WaveformGenerator> ()
+            .AddAttribute (
+                "Period", "the period (=1/frequency)", TimeValue (Seconds (1.0)),
+                MakeTimeAccessor (&WaveformGenerator::SetPeriod, &WaveformGenerator::GetPeriod),
+                MakeTimeChecker ())
+            .AddAttribute ("DutyCycle",
+                           "the duty cycle of the generator, i.e., the fraction of the period that "
+                           "is occupied by a signal",
+                           DoubleValue (0.5),
+                           MakeDoubleAccessor (&WaveformGenerator::SetDutyCycle,
+                                               &WaveformGenerator::GetDutyCycle),
+                           MakeDoubleChecker<double> ())
+            .AddTraceSource ("TxStart", "Trace fired when a new transmission is started",
+                             MakeTraceSourceAccessor (&WaveformGenerator::m_phyTxStartTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("TxEnd",
+                             "Trace fired when a previously started transmission is finished",
+                             MakeTraceSourceAccessor (&WaveformGenerator::m_phyTxEndTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
-
-
 
 Ptr<NetDevice>
 WaveformGenerator::GetDevice () const
@@ -103,13 +94,11 @@ WaveformGenerator::GetDevice () const
   return m_netDevice;
 }
 
-
 Ptr<MobilityModel>
 WaveformGenerator::GetMobility () const
 {
   return m_mobility;
 }
-
 
 Ptr<const SpectrumModel>
 WaveformGenerator::GetRxSpectrumModel () const
@@ -124,13 +113,11 @@ WaveformGenerator::SetDevice (Ptr<NetDevice> d)
   m_netDevice = d;
 }
 
-
 void
 WaveformGenerator::SetMobility (Ptr<MobilityModel> m)
 {
   m_mobility = m;
 }
-
 
 void
 WaveformGenerator::SetChannel (Ptr<SpectrumChannel> c)
@@ -138,8 +125,6 @@ WaveformGenerator::SetChannel (Ptr<SpectrumChannel> c)
   NS_LOG_FUNCTION_NOARGS ();
   m_channel = c;
 }
-
-
 
 void
 WaveformGenerator::StartRx (Ptr<SpectrumSignalParameters> params)
@@ -179,20 +164,17 @@ WaveformGenerator::GetPeriod () const
   return m_period;
 }
 
-
-
 void
 WaveformGenerator::SetDutyCycle (double dutyCycle)
 {
   m_dutyCycle = dutyCycle;
 }
 
-double WaveformGenerator::GetDutyCycle () const
+double
+WaveformGenerator::GetDutyCycle () const
 {
   return m_dutyCycle;
 }
-
-
 
 void
 WaveformGenerator::GenerateWaveform ()
@@ -213,7 +195,6 @@ WaveformGenerator::GenerateWaveform ()
   m_nextWave = Simulator::Schedule (m_period, &WaveformGenerator::GenerateWaveform, this);
 }
 
-
 void
 WaveformGenerator::Start ()
 {
@@ -226,7 +207,6 @@ WaveformGenerator::Start ()
     }
 }
 
-
 void
 WaveformGenerator::Stop ()
 {
@@ -234,7 +214,6 @@ WaveformGenerator::Stop ()
   if (m_nextWave.IsRunning ())
     {
       m_nextWave.Cancel ();
-
     }
 }
 } // namespace ns3

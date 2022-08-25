@@ -19,12 +19,12 @@
 #ifndef IPV4_QUEUE_DISC_ITEM_H
 #define IPV4_QUEUE_DISC_ITEM_H
 
+#include "ipv4-header.h"
 #include "ns3/packet.h"
 #include "ns3/queue-item.h"
-#include "ipv4-header.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup ipv4
  * \ingroup traffic-control
@@ -33,7 +33,8 @@ namespace ns3 {
  * Header and payload are kept separate to allow the queue disc to manipulate
  * the header, which is added to the packet when the packet is dequeued.
  */
-class Ipv4QueueDiscItem : public QueueDiscItem {
+class Ipv4QueueDiscItem : public QueueDiscItem
+{
 public:
   /**
    * \brief Create an IPv4 queue disc item containing an IPv4 packet.
@@ -42,14 +43,15 @@ public:
    * \param protocol the protocol number
    * \param header the IPv4 header
    */
-  Ipv4QueueDiscItem (Ptr<Packet> p, const Address & addr, uint16_t protocol, const Ipv4Header & header);
+  Ipv4QueueDiscItem (Ptr<Packet> p, const Address& addr, uint16_t protocol,
+                     const Ipv4Header& header);
 
   virtual ~Ipv4QueueDiscItem ();
 
   // Delete default constructor, copy constructor and assignment operator to avoid misuse
   Ipv4QueueDiscItem () = delete;
-  Ipv4QueueDiscItem (const Ipv4QueueDiscItem &) = delete;
-  Ipv4QueueDiscItem & operator = (const Ipv4QueueDiscItem &) = delete;
+  Ipv4QueueDiscItem (const Ipv4QueueDiscItem&) = delete;
+  Ipv4QueueDiscItem& operator= (const Ipv4QueueDiscItem&) = delete;
 
   /**
    * \return the correct packet size (header plus payload).
@@ -59,7 +61,7 @@ public:
   /**
    * \return the header stored in this item..
    */
-  const Ipv4Header & GetHeader (void) const;
+  const Ipv4Header& GetHeader (void) const;
 
   /**
    * \brief Add the header to the packet
@@ -70,7 +72,7 @@ public:
    * \brief Print the item contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /*
    * The values for the fields of the Ipv4 header are taken from m_header and
@@ -79,7 +81,7 @@ public:
    * to be called before the header is added to the packet (i.e., before the
    * packet is dequeued from the queue disc)
    */
-  virtual bool GetUint8Value (Uint8Values field, uint8_t &value) const;
+  virtual bool GetUint8Value (Uint8Values field, uint8_t& value) const;
 
   /**
    * \brief Marks the packet by setting ECN_CE bits if the packet has
@@ -101,8 +103,8 @@ public:
   virtual uint32_t Hash (uint32_t perturbation) const;
 
 private:
-  Ipv4Header m_header;  //!< The IPv4 header.
-  bool m_headerAdded;   //!< True if the header has already been added to the packet.
+  Ipv4Header m_header; //!< The IPv4 header.
+  bool m_headerAdded; //!< True if the header has already been added to the packet.
 };
 
 } // namespace ns3

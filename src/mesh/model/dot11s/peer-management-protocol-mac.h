@@ -23,11 +23,13 @@
 
 #include "ns3/mesh-wifi-interface-mac-plugin.h"
 
-namespace ns3 {
+namespace ns3
+{
 class MeshWifiInterfaceMac;
 class WifiMacQueueItem;
-enum WifiMacDropReason : uint8_t;  // opaque enum declaration
-namespace dot11s {
+enum WifiMacDropReason : uint8_t; // opaque enum declaration
+namespace dot11s
+{
 class PeerManagementProtocol;
 class IeConfiguration;
 class IePeerManagement;
@@ -65,7 +67,7 @@ public:
    * \param header the header
    * \returns true if received
    */
-  bool Receive (Ptr<Packet> packet, const WifiMacHeader & header);
+  bool Receive (Ptr<Packet> packet, const WifiMacHeader& header);
   /**
    * This method appears to test a few conditions.  If an action frame,
    * it returns true if SELF_PROTECTED.  It then checks if it is either
@@ -77,12 +79,13 @@ public:
    * \param to the MAC address of the receiver
    * \returns true if successful, false if to be dropped
    */
-  bool UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader & header, Mac48Address from, Mac48Address to);
+  bool UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader& header, Mac48Address from,
+                             Mac48Address to);
   /**
    * Add beacon timing and mesh ID information elements, and notify beacon sent
    * \param beacon the beacon
    */
-  void UpdateBeacon (MeshWifiBeacon & beacon) const;
+  void UpdateBeacon (MeshWifiBeacon& beacon) const;
   /**
    * Assign the streams
    * \param stream the stream to assign
@@ -96,7 +99,7 @@ public:
    * \brief Report statistics
    * \param os the output stream
    */
-  void Report (std::ostream &) const;
+  void Report (std::ostream&) const;
   /// Reset stats
   void ResetStats ();
   /**
@@ -114,9 +117,9 @@ private:
    * \param peer the object to assign
    * \returns the assigned value
    */
-  PeerManagementProtocolMac& operator= (const PeerManagementProtocolMac & peer);
+  PeerManagementProtocolMac& operator= (const PeerManagementProtocolMac& peer);
   /// type conversion operator
-  PeerManagementProtocolMac (const PeerManagementProtocolMac &);
+  PeerManagementProtocolMac (const PeerManagementProtocolMac&);
 
   /// allow PeerManagementProtocol class access friend access
   friend class PeerManagementProtocol;
@@ -167,7 +170,7 @@ private:
    * Transmit OK function
    * \param mpdu the MPDU
    */
-  void TxOk (Ptr <const WifiMacQueueItem> mpdu);
+  void TxOk (Ptr<const WifiMacQueueItem> mpdu);
   // BCA functionality
   /**
    * Set beacon shift function
@@ -187,13 +190,9 @@ private:
    * \param peerElement IePeerManagement
    * \param meshConfig IeConfiguration
    */
-  void SendPeerLinkManagementFrame (
-    Mac48Address peerAddress,
-    Mac48Address peerMpAddress,
-    uint16_t aid,
-    IePeerManagement peerElement,
-    IeConfiguration meshConfig
-    );
+  void SendPeerLinkManagementFrame (Mac48Address peerAddress, Mac48Address peerMpAddress,
+                                    uint16_t aid, IePeerManagement peerElement,
+                                    IeConfiguration meshConfig);
   /**
    * \brief debug only, used to print established links
    * \returns the MAC address
@@ -222,7 +221,7 @@ private:
      * Print function
      * \param os the output stream
      */
-    void Print (std::ostream & os) const;
+    void Print (std::ostream& os) const;
   };
 
 private:
@@ -237,4 +236,3 @@ private:
 } // namespace ns3
 
 #endif /* PEER_MANAGEMENT_PROTOCOL_MAC_H */
-

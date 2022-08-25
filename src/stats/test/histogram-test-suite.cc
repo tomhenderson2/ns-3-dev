@@ -28,20 +28,18 @@ using namespace ns3;
  *
  * \brief Histogram Test
  */
-class HistogramTestCase : public ns3::TestCase {
+class HistogramTestCase : public ns3::TestCase
+{
 private:
 public:
   HistogramTestCase ();
   virtual void DoRun (void);
-
-
 };
 
 HistogramTestCase::HistogramTestCase ()
-  : ns3::TestCase ("Histogram")
+    : ns3::TestCase ("Histogram")
 {
 }
-
 
 void
 HistogramTestCase::DoRun (void)
@@ -49,21 +47,21 @@ HistogramTestCase::DoRun (void)
   Histogram h0 (3.5);
   // Testing floating-point bin widths
   {
-    for (int i=1; i <= 10; i++)
+    for (int i = 1; i <= 10; i++)
       {
         h0.AddValue (3.4);
       }
 
-    for (int i=1; i <= 5; i++)
+    for (int i = 1; i <= 5; i++)
       {
         h0.AddValue (3.6);
       }
 
-    NS_TEST_EXPECT_MSG_EQ_TOL (h0.GetBinWidth (0),  3.5, 1e-6, "");
-    NS_TEST_EXPECT_MSG_EQ (h0.GetNBins (),  2, "");
-    NS_TEST_EXPECT_MSG_EQ_TOL (h0.GetBinStart (1),  3.5, 1e-6, "");
-    NS_TEST_EXPECT_MSG_EQ (h0.GetBinCount (0),  10, "");
-    NS_TEST_EXPECT_MSG_EQ (h0.GetBinCount (1),  5, "");
+    NS_TEST_EXPECT_MSG_EQ_TOL (h0.GetBinWidth (0), 3.5, 1e-6, "");
+    NS_TEST_EXPECT_MSG_EQ (h0.GetNBins (), 2, "");
+    NS_TEST_EXPECT_MSG_EQ_TOL (h0.GetBinStart (1), 3.5, 1e-6, "");
+    NS_TEST_EXPECT_MSG_EQ (h0.GetBinCount (0), 10, "");
+    NS_TEST_EXPECT_MSG_EQ (h0.GetBinCount (1), 5, "");
   }
 
   {
@@ -86,7 +84,7 @@ public:
 };
 
 HistogramTestSuite::HistogramTestSuite ()
-  : TestSuite ("histogram", UNIT)
+    : TestSuite ("histogram", UNIT)
 {
   AddTestCase (new HistogramTestCase, TestCase::QUICK);
 }

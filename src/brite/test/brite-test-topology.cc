@@ -15,19 +15,20 @@
  *
  */
 
-#include <string>
+#include "ns3/brite-module.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
+#include "ns3/network-module.h"
+#include "ns3/on-off-helper.h"
 #include "ns3/packet-sink-helper.h"
 #include "ns3/packet-sink.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/random-variable-stream.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/brite-module.h"
 #include "ns3/test.h"
-#include <iostream>
+
 #include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
@@ -47,11 +48,11 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 BriteTopologyStructureTestCase::BriteTopologyStructureTestCase ()
-  : TestCase ("Test that two brite topologies created with same seed value produce same graph (not an exact test)")
+    : TestCase ("Test that two brite topologies created with same seed value produce same graph "
+                "(not an exact test)")
 {
 }
 
@@ -59,9 +60,9 @@ BriteTopologyStructureTestCase::~BriteTopologyStructureTestCase ()
 {
 }
 
-void BriteTopologyStructureTestCase::DoRun (void)
+void
+BriteTopologyStructureTestCase::DoRun (void)
 {
-
   std::string confFile = "src/brite/test/test.conf";
 
   SeedManager::SetRun (1);
@@ -82,15 +83,18 @@ void BriteTopologyStructureTestCase::DoRun (void)
   int numAsA = bthA.GetNAs ();
   int numAsB = bthB.GetNAs ();
 
-  //numAs should be 2 for the conf file in /src/brite/test/test.conf
+  // numAs should be 2 for the conf file in /src/brite/test/test.conf
   NS_TEST_ASSERT_MSG_EQ (numAsA, 2, "Number of AS for this topology must be 2");
   NS_TEST_ASSERT_MSG_EQ (numAsA, numAsB, "Number of AS should be same for both test topologies");
-  NS_TEST_ASSERT_MSG_EQ (bthA.GetNNodesTopology (), bthB.GetNNodesTopology (), "Total number of nodes for each topology should be equal");
-  NS_TEST_ASSERT_MSG_EQ (bthA.GetNEdgesTopology (), bthB.GetNEdgesTopology (), "Total number of edges for each topology should be equal");
+  NS_TEST_ASSERT_MSG_EQ (bthA.GetNNodesTopology (), bthB.GetNNodesTopology (),
+                         "Total number of nodes for each topology should be equal");
+  NS_TEST_ASSERT_MSG_EQ (bthA.GetNEdgesTopology (), bthB.GetNEdgesTopology (),
+                         "Total number of edges for each topology should be equal");
 
   for (unsigned int i = 0; i < bthA.GetNAs (); ++i)
     {
-      NS_TEST_ASSERT_MSG_EQ (bthA.GetNLeafNodesForAs (i), bthB.GetNLeafNodesForAs (i), "Total number of leaf nodes different for AS " << i);
+      NS_TEST_ASSERT_MSG_EQ (bthA.GetNLeafNodesForAs (i), bthB.GetNLeafNodesForAs (i),
+                             "Total number of leaf nodes different for AS " << i);
     }
 }
 
@@ -109,11 +113,10 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 BriteTopologyFunctionTestCase::BriteTopologyFunctionTestCase ()
-  : TestCase ("Test that packets can be send across a BRITE topology using UDP")
+    : TestCase ("Test that packets can be send across a BRITE topology using UDP")
 {
 }
 
@@ -121,9 +124,9 @@ BriteTopologyFunctionTestCase::~BriteTopologyFunctionTestCase ()
 {
 }
 
-void BriteTopologyFunctionTestCase::DoRun (void)
+void
+BriteTopologyFunctionTestCase::DoRun (void)
 {
-
   std::string confFile = "src/brite/test/test.conf";
   BriteTopologyHelper bth (confFile);
 
@@ -142,14 +145,14 @@ void BriteTopologyFunctionTestCase::DoRun (void)
   source.Create (1);
   stack.Install (source);
 
-  //install source node on last leaf node of AS 0
+  // install source node on last leaf node of AS 0
   int numNodesInAsZero = bth.GetNNodesForAs (0);
   source.Add (bth.GetNodeForAs (0, numNodesInAsZero - 1));
 
   sink.Create (1);
   stack.Install (sink);
 
-  //install sink node on last leaf node on AS 1
+  // install sink node on last leaf node on AS 1
   int numNodesInAsOne = bth.GetNNodesForAs (1);
   sink.Add (bth.GetNodeForAs (1, numNodesInAsOne - 1));
 
@@ -196,10 +199,9 @@ void BriteTopologyFunctionTestCase::DoRun (void)
   Simulator::Run ();
 
   Ptr<PacketSink> sink1 = DynamicCast<PacketSink> (apps.Get (0));
-  //NS_TEST_ASSERT_MSG_EQ (sink1->GetTotalRx (), 6656, "Not all packets received from source");
+  // NS_TEST_ASSERT_MSG_EQ (sink1->GetTotalRx (), 6656, "Not all packets received from source");
 
   Simulator::Destroy ();
-
 }
 
 /**
@@ -210,12 +212,13 @@ void BriteTopologyFunctionTestCase::DoRun (void)
 class BriteTestSuite : public TestSuite
 {
 public:
-  BriteTestSuite () : TestSuite ("brite-testing", UNIT)
+  BriteTestSuite ()
+      : TestSuite ("brite-testing", UNIT)
   {
     AddTestCase (new BriteTopologyStructureTestCase, TestCase::QUICK);
     AddTestCase (new BriteTopologyFunctionTestCase, TestCase::QUICK);
   }
 };
 
- /// Static variable for test initialization
+/// Static variable for test initialization
 static BriteTestSuite g_briteTestSuite;

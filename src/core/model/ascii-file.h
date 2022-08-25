@@ -23,13 +23,12 @@
 #ifndef ASCII_FILE_H
 #define ASCII_FILE_H
 
-#include <string>
 #include <fstream>
 #include <stdint.h>
+#include <string>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \brief A class representing an ascii file.
  *
@@ -56,7 +55,7 @@ public:
    * \param filename String containing the name of the file.
    * \param mode the access mode for the file.
    */
-  void Open (std::string const &filename, std::ios::openmode mode);
+  void Open (std::string const& filename, std::ios::openmode mode);
 
   /**
    * Close the underlying file.
@@ -80,13 +79,11 @@ public:
    * \param  f2         Second ASCII file name
    * \param  lineNumber   [out] Line number of first different line.
    */
-  static bool Diff (std::string const & f1,
-                    std::string const & f2,
-                    uint64_t & lineNumber);
+  static bool Diff (std::string const& f1, std::string const& f2, uint64_t& lineNumber);
 
 private:
-  std::string    m_filename; //!< output file name
-  std::fstream   m_file;     //!< output file
+  std::string m_filename; //!< output file name
+  std::fstream m_file; //!< output file
 };
 
 } // namespace ns3

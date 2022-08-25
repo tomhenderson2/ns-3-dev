@@ -23,20 +23,21 @@
 #ifndef LINK_MANAGER_H
 #define LINK_MANAGER_H
 
-#include <stdint.h>
-#include "wimax-net-device.h"
-#include "ss-net-device.h"
-#include "ns3/event-id.h"
 #include "cid.h"
 #include "mac-messages.h"
+#include "ns3/event-id.h"
 #include "ns3/nstime.h"
+#include "ss-net-device.h"
+#include "wimax-net-device.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
- * \brief this class implements the link manager of subscriber station net device. An ss link manager is
- * responsible for link scanning and ranging
+ * \brief this class implements the link manager of subscriber station net device. An ss link
+ * manager is responsible for link scanning and ranging
  */
 class SSLinkManager : public Object
 {
@@ -104,8 +105,7 @@ public:
    * \param type the event type
    * \param deleteParameters the delete parameters
    */
-  void StartScanning (SubscriberStationNetDevice::EventType type,
-                      bool deleteParameters);
+  void StartScanning (SubscriberStationNetDevice::EventType type, bool deleteParameters);
   /**
    * Send ranging request
    * \param uiuc the UIUC
@@ -128,17 +128,17 @@ public:
    * \param deleteUlParameters the delete UL parameters
    * \param eventId the event ID
    */
-  void ScheduleScanningRestart (Time interval,
-                                SubscriberStationNetDevice::EventType eventType,
-                                bool deleteUlParameters, EventId &eventId);
+  void ScheduleScanningRestart (Time interval, SubscriberStationNetDevice::EventType eventType,
+                                bool deleteUlParameters, EventId& eventId);
+
 private:
   /// type conversion operator
-  SSLinkManager (const SSLinkManager &);
+  SSLinkManager (const SSLinkManager&);
   /**
    * assignment operator
    * \returns SS link manager
    */
-  SSLinkManager & operator= (const SSLinkManager &);
+  SSLinkManager& operator= (const SSLinkManager&);
 
   /**
    * End scanning
@@ -166,7 +166,7 @@ private:
    * Adjust ranging parameters
    * \param rngrsp the ranging response
    */
-  void AdjustRangingParameters (const RngRsp &rngrsp);
+  void AdjustRangingParameters (const RngRsp& rngrsp);
   /// Negotiate basic capabilities
   void NegotiateBasicCapabilities (void);
   /**
@@ -188,13 +188,15 @@ private:
   uint16_t m_eirXPIrMax; ///< initial ranging maximum equivalent isotropic received power at BS
   uint16_t m_pTxIrMax; ///< maximum transmit signal strength for initial ranging calculated by SS
 
-  uint8_t m_initRangOppNumber; ///< Initial Ranging opportunity (1–255) in which SS transmitted the RNG_REQ
+  uint8_t m_initRangOppNumber; ///< Initial Ranging opportunity (1–255) in which SS transmitted the
+                               ///< RNG_REQ
   uint8_t m_contentionRangingRetries; ///< contention ranging retries
   uint32_t m_rngReqFrameNumber; ///< frame number in which SS sent RNG_REQ message
   RngReq m_rngreq; ///< rng request
 
   uint8_t m_dlChnlNr; ///< indicates the channel/frequency currently the SS is scanning
-  uint64_t m_frequency; ///< frequency on which it is currently operating, i.e., where scanning was successful
+  uint64_t m_frequency; ///< frequency on which it is currently operating, i.e., where scanning was
+                        ///< successful
   bool m_rangingIntervalFound; ///< ranging interval found
 
   // stats members

@@ -17,10 +17,10 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "ns3/timer.h"
-#include "ns3/test.h"
-#include "ns3/simulator.h"
 #include "ns3/nstime.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/timer.h"
 
 /**
  * \file
@@ -33,23 +33,44 @@
  * \defgroup timer-tests Timer tests
  */
 
-namespace {
-
+namespace
+{
 /* *NS_CHECK_STYLE_OFF* */
 /// Function with one int parameter.
-void bari (int) {}
+void
+bari (int)
+{
+}
 /// Function with two int parameters.
-void bar2i (int, int) {}
+void
+bar2i (int, int)
+{
+}
 /// Function with three int parameters.
-void bar3i (int, int, int) {}
+void
+bar3i (int, int, int)
+{
+}
 /// Function with four int parameters.
-void bar4i (int, int, int, int) {}
+void
+bar4i (int, int, int, int)
+{
+}
 /// Function with five int parameters.
-void bar5i (int, int, int, int, int) {}
+void
+bar5i (int, int, int, int, int)
+{
+}
 /// Function with one const int reference parameter.
-void barcir (const int &) {}
+void
+barcir (const int&)
+{
+}
 /// Function with one int reference parameter.
-void barir (int &) {}
+void
+barir (int&)
+{
+}
 /* *NS_CHECK_STYLE_ON* */
 
 } // anonymous namespace
@@ -69,8 +90,9 @@ public:
 };
 
 TimerStateTestCase::TimerStateTestCase ()
-  : TestCase ("Check correct state transitions")
-{}
+    : TestCase ("Check correct state transitions")
+{
+}
 void
 TimerStateTestCase::DoRun (void)
 {
@@ -119,31 +141,62 @@ public:
 
   /* *NS_CHECK_STYLE_OFF* */
   /// Member function with one int parameter.
-  void bazi (int) {}
+  void
+  bazi (int)
+  {
+  }
   /// Member function with two int parameters.
-  void baz2i (int, int) {}
+  void
+  baz2i (int, int)
+  {
+  }
   /// Member function with three int parameters.
-  void baz3i (int, int, int) {}
+  void
+  baz3i (int, int, int)
+  {
+  }
   /// Member function with four int parameters.
-  void baz4i (int, int, int, int) {}
+  void
+  baz4i (int, int, int, int)
+  {
+  }
   /// Member function with five int parameters.
-  void baz5i (int, int, int, int, int) {}
+  void
+  baz5i (int, int, int, int, int)
+  {
+  }
   /// Member function with six int parameters.
-  void baz6i (int, int, int, int, int, int) {}
+  void
+  baz6i (int, int, int, int, int, int)
+  {
+  }
   /// Member function with one const int reference parameter.
-  void bazcir (const int&) {}
+  void
+  bazcir (const int&)
+  {
+  }
   /// Member function with one int reference parameter.
-  void bazir (int&) {}
+  void
+  bazir (int&)
+  {
+  }
   /// Member function with one int pointer parameter.
-  void bazip (int *) {}
+  void
+  bazip (int*)
+  {
+  }
   /// Member function with one const int pointer parameter.
-  void bazcip (const int *) {}
+  void
+  bazcip (const int*)
+  {
+  }
   /* *NS_CHECK_STYLE_ON* */
 };
 
 TimerTemplateTestCase::TimerTemplateTestCase ()
-  : TestCase ("Check that template magic is working")
-{}
+    : TestCase ("Check that template magic is working")
+{
+}
 
 void
 TimerTemplateTestCase::DoRun (void)
@@ -151,8 +204,8 @@ TimerTemplateTestCase::DoRun (void)
   Timer timer = Timer (Timer::CANCEL_ON_DESTROY);
 
   int a = 0;
-  int &b = a;
-  const int &c = a;
+  int& b = a;
+  const int& c = a;
 
   timer.SetFunction (&bari);
   timer.SetArguments (2);
@@ -226,7 +279,7 @@ class TimerTestSuite : public TestSuite
 {
 public:
   TimerTestSuite ()
-    : TestSuite ("timer", UNIT)
+      : TestSuite ("timer", UNIT)
   {
     AddTestCase (new TimerStateTestCase (), TestCase::QUICK);
     AddTestCase (new TimerTemplateTestCase (), TestCase::QUICK);

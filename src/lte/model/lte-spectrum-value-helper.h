@@ -21,13 +21,11 @@
 #ifndef LTE_SPECTRUM_VALUE_HELPER_H
 #define LTE_SPECTRUM_VALUE_HELPER_H
 
-
 #include <ns3/spectrum-value.h>
 #include <vector>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \ingroup lte
  *
@@ -111,7 +109,6 @@ public:
    */
   static Ptr<SpectrumModel> GetSpectrumModel (uint32_t earfcn, uint16_t bandwidth);
 
-
   /**
    * create a spectrum value representing the power spectral
    * density of a signal to be transmitted. See 3GPP TS 36.101 for
@@ -123,12 +120,12 @@ public:
    * \param powerTx the total power in dBm over the whole bandwidth
    * \param activeRbs the list of Active Resource Blocks (PRBs)
    *
-   * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density in W/Hz for each Resource Block
+   * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density
+   * in W/Hz for each Resource Block
    */
-  static Ptr<SpectrumValue> CreateTxPowerSpectralDensity (uint32_t earfcn,
-                                                          uint16_t bandwidth,
+  static Ptr<SpectrumValue> CreateTxPowerSpectralDensity (uint32_t earfcn, uint16_t bandwidth,
                                                           double powerTx,
-                                                          std::vector <int> activeRbs);
+                                                          std::vector<int> activeRbs);
 
   /**
    * create a spectrum value representing the power spectral
@@ -144,13 +141,13 @@ public:
    * otherwise powerTx is set for this RB
    * \param activeRbs the list of Active Resource Blocks (PRBs)
    *
-   * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density in W/Hz for each Resource Block
+   * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density
+   * in W/Hz for each Resource Block
    */
-  static Ptr<SpectrumValue> CreateTxPowerSpectralDensity (uint32_t earfcn,
-                                                          uint16_t bandwidth,
+  static Ptr<SpectrumValue> CreateTxPowerSpectralDensity (uint32_t earfcn, uint16_t bandwidth,
                                                           double powerTx,
                                                           std::map<int, double> powerTxMap,
-                                                          std::vector <int> activeRbs);
+                                                          std::vector<int> activeRbs);
 
   /**
    * create a spectrum value representing the uplink power spectral
@@ -164,12 +161,12 @@ public:
    * \param powerTx the total power in dBm over the whole bandwidth
    * \param activeRbs the list of Active Resource Blocks (PRBs)
    *
-   * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density in W/Hz for each Resource Block
+   * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density
+   * in W/Hz for each Resource Block
    */
-  static Ptr<SpectrumValue> CreateUlTxPowerSpectralDensity (uint16_t earfcn,
-                                                            uint16_t bandwidth,
+  static Ptr<SpectrumValue> CreateUlTxPowerSpectralDensity (uint16_t earfcn, uint16_t bandwidth,
                                                             double powerTx,
-                                                            std::vector <int> activeRbs);
+                                                            std::vector<int> activeRbs);
 
   /**
    * create a SpectrumValue that models the power spectral density of AWGN
@@ -180,9 +177,11 @@ public:
    * number of resource blocks
    * \param noiseFigure the noise figure in dB w.r.t. a reference temperature of 290K
    *
-   * \return a pointer to a newly allocated SpectrumValue representing the noise Power Spectral Density in W/Hz for each Resource Block
+   * \return a pointer to a newly allocated SpectrumValue representing the noise Power Spectral
+   * Density in W/Hz for each Resource Block
    */
-  static Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (uint32_t earfcn, uint16_t bandwidth, double noiseFigure);
+  static Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (uint32_t earfcn, uint16_t bandwidth,
+                                                             double noiseFigure);
 
   /**
    *  create a SpectrumValue that models the power spectral density of AWGN
@@ -190,15 +189,13 @@ public:
    * \param noiseFigure  the noise figure in dB  w.r.t. a reference temperature of 290K
    * \param spectrumModel the SpectrumModel instance to be used
    *
-   * \return a pointer to a newly allocated SpectrumValue representing the noise Power Spectral Density in W/Hz for each Resource Block
+   * \return a pointer to a newly allocated SpectrumValue representing the noise Power Spectral
+   * Density in W/Hz for each Resource Block
    */
-  static Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (double noiseFigure, Ptr<SpectrumModel> spectrumModel);
-
+  static Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (double noiseFigure,
+                                                             Ptr<SpectrumModel> spectrumModel);
 };
 
-
 } // namespace ns3
-
-
 
 #endif /*  LTE_SPECTRUM_VALUE_HELPER_H */

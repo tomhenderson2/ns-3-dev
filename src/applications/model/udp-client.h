@@ -25,11 +25,11 @@
 
 #include "ns3/application.h"
 #include "ns3/event-id.h"
-#include "ns3/ptr.h"
 #include "ns3/ipv4-address.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Socket;
 class Packet;
 
@@ -74,7 +74,6 @@ protected:
   virtual void DoDispose (void);
 
 private:
-
   virtual void StartApplication (void);
   virtual void StopApplication (void);
 

@@ -23,12 +23,12 @@
 #ifndef LR_WPAN_NET_DEVICE_H
 #define LR_WPAN_NET_DEVICE_H
 
+#include <ns3/lr-wpan-mac.h>
 #include <ns3/net-device.h>
 #include <ns3/traced-callback.h>
-#include <ns3/lr-wpan-mac.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class LrWpanPhy;
 class LrWpanCsmaCa;
 class SpectrumChannel;
@@ -65,9 +65,10 @@ public:
    *
    * See \RFC{4944} and \RFC{6282}.
    */
-  enum PseudoMacAddressMode_e {
-    RFC4944,  //!< YYYY:0000:XXXX (with U/L bit set to local)
-    RFC6282   //!< 0200:0000:XXXX
+  enum PseudoMacAddressMode_e
+  {
+    RFC4944, //!< YYYY:0000:XXXX (with U/L bit set to local)
+    RFC6282 //!< 0200:0000:XXXX
   };
 
   /**
@@ -146,7 +147,8 @@ public:
   virtual bool IsBridge (void) const;
   virtual bool IsPointToPoint (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;

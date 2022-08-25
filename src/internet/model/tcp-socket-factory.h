@@ -22,8 +22,8 @@
 
 #include "ns3/socket-factory.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Socket;
 
 /**
@@ -53,7 +53,6 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-
 };
 
 } // namespace ns3

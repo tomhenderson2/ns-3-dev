@@ -20,11 +20,11 @@
 
 #include "spectrum-error-model.h"
 
-#include <ns3/nstime.h>
 #include <ns3/log.h>
+#include <ns3/nstime.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ShannonSpectrumErrorModel");
 
 NS_OBJECT_ENSURE_REGISTERED (SpectrumErrorModel);
@@ -32,18 +32,16 @@ NS_OBJECT_ENSURE_REGISTERED (SpectrumErrorModel);
 TypeId
 SpectrumErrorModel::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::SpectrumErrorModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Spectrum")
-    // No AddConstructor because this is an abstract class.
-    ;
+  static TypeId tid
+      = TypeId ("ns3::SpectrumErrorModel").SetParent<Object> ().SetGroupName ("Spectrum")
+      // No AddConstructor because this is an abstract class.
+      ;
   return tid;
 }
 
 SpectrumErrorModel::~SpectrumErrorModel ()
 {
 }
-
 
 NS_OBJECT_ENSURE_REGISTERED (ShannonSpectrumErrorModel);
 
@@ -52,10 +50,9 @@ TypeId
 ShannonSpectrumErrorModel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::ShannonSpectrumErrorModel")
-    .SetParent<SpectrumErrorModel> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<ShannonSpectrumErrorModel> ()
-    ;
+                          .SetParent<SpectrumErrorModel> ()
+                          .SetGroupName ("Spectrum")
+                          .AddConstructor<ShannonSpectrumErrorModel> ();
   return tid;
 }
 
@@ -98,13 +95,11 @@ ShannonSpectrumErrorModel::EvaluateChunk (const SpectrumValue& sinr, Time durati
   NS_LOG_LOGIC ("DeliverableBytes = " << m_deliverableBytes);
 }
 
-
 bool
 ShannonSpectrumErrorModel::IsRxCorrect ()
 {
   NS_LOG_FUNCTION (this);
   return (m_deliverableBytes > m_bytes);
 }
-
 
 } // namespace ns3

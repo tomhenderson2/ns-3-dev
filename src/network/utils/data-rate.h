@@ -21,16 +21,17 @@
 #ifndef DATA_RATE_H
 #define DATA_RATE_H
 
-#include <string>
+#include "ns3/attribute-helper.h"
+#include "ns3/attribute.h"
+#include "ns3/deprecated.h"
+#include "ns3/nstime.h"
+
 #include <iostream>
 #include <stdint.h>
-#include "ns3/nstime.h"
-#include "ns3/attribute.h"
-#include "ns3/attribute-helper.h"
-#include "ns3/deprecated.h"
+#include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup network
  * \defgroup datarate Data Rate
@@ -123,28 +124,28 @@ public:
    *
    * \param rhs the DataRate to add to this DataRate
    */
-  DataRate operator + (DataRate rhs);
+  DataRate operator+ (DataRate rhs);
 
   /**
    * \return the DataRate representing the sum of this object with rhs
    *
    * \param rhs the DataRate to add to this DataRate
    */
-  DataRate& operator += (DataRate rhs);
+  DataRate& operator+= (DataRate rhs);
 
   /**
    * \return the DataRate representing the difference of this object with rhs
    *
    * \param rhs the DataRate to subtract from this DataRate
    */
-  DataRate operator - (DataRate rhs);
+  DataRate operator- (DataRate rhs);
 
   /**
    * \return the DataRate representing the difference of this object with rhs
    *
    * \param rhs the DataRate to subtract from this DataRate
    */
-  DataRate& operator -= (DataRate rhs);
+  DataRate& operator-= (DataRate rhs);
 
   /**
    * \brief Scales the DataRate
@@ -155,7 +156,7 @@ public:
    *
    * \param rhs the double to multiply to this datarate
    */
-  DataRate operator * (double rhs);
+  DataRate operator* (double rhs);
 
   /**
    * \brief Scales the DataRate
@@ -166,7 +167,7 @@ public:
    *
    * \param rhs the double to multipy to this datarate
    */
-  DataRate& operator *= (double rhs);
+  DataRate& operator*= (double rhs);
 
   /**
    * \brief Scales the DataRate
@@ -175,7 +176,7 @@ public:
    *
    * \param rhs the uint64_t to multipy to this datarate
    */
-  DataRate operator * (uint64_t rhs);
+  DataRate operator* (uint64_t rhs);
 
   /**
    * \brief Scales the DataRate
@@ -184,50 +185,49 @@ public:
    *
    * \param rhs the uint64_t to multipy to this datarate
    */
-  DataRate& operator *= (uint64_t rhs);
-
+  DataRate& operator*= (uint64_t rhs);
 
   /**
    * \return true if this rate is less than rhs
    *
    * \param rhs the datarate to compare to this datarate
    */
-  bool operator <  (const DataRate& rhs) const;
+  bool operator< (const DataRate& rhs) const;
 
   /**
    * \return true if this rate is less than or equal to rhs
    *
    * \param rhs the datarate to compare to this datarate
    */
-  bool operator <= (const DataRate& rhs) const;
+  bool operator<= (const DataRate& rhs) const;
 
   /**
    * \return true if this rate is greater than rhs
    *
    * \param rhs the datarate to compare to this datarate
    */
-  bool operator >  (const DataRate& rhs) const;
+  bool operator> (const DataRate& rhs) const;
 
   /**
    * \return true if this rate is greater than or equal to rhs
    *
    * \param rhs the datarate to compare to this datarate
    */
-  bool operator >= (const DataRate& rhs) const;
+  bool operator>= (const DataRate& rhs) const;
 
   /**
    * \return true if this rate is equal to rhs
    *
    * \param rhs the datarate to compare to this datarate
    */
-  bool operator == (const DataRate& rhs) const;
+  bool operator== (const DataRate& rhs) const;
 
   /**
    * \return true if this rate is not equal to rhs
    *
    * \param rhs the datarate to compare to this datarate
    */
-  bool operator != (const DataRate& rhs) const;
+  bool operator!= (const DataRate& rhs) const;
 
   /**
    * \brief Calculate transmission time
@@ -254,7 +254,6 @@ public:
   uint64_t GetBitRate () const;
 
 private:
-
   /**
    * \brief Parse a string representing a DataRate into an uint64_t
    *
@@ -269,10 +268,10 @@ private:
    * \param [in,out] v The location to put the value, in bits/sec.
    * \return true if parsing was successful.
    */
-  static bool DoParse (const std::string s, uint64_t *v);
+  static bool DoParse (const std::string s, uint64_t* v);
 
   // Uses DoParse
-  friend std::istream &operator >> (std::istream &is, DataRate &rate);
+  friend std::istream& operator>> (std::istream& is, DataRate& rate);
 
   uint64_t m_bps; //!< data rate [bps]
 };
@@ -284,7 +283,7 @@ private:
  * \param rate the data rate
  * \returns a reference to the stream
  */
-std::ostream &operator << (std::ostream &os, const DataRate &rate);
+std::ostream& operator<< (std::ostream& os, const DataRate& rate);
 
 /**
  * \brief Stream extraction operator.
@@ -293,10 +292,9 @@ std::ostream &operator << (std::ostream &os, const DataRate &rate);
  * \param rate the data rate
  * \returns a reference to the stream
  */
-std::istream &operator >> (std::istream &is, DataRate &rate);
+std::istream& operator>> (std::istream& is, DataRate& rate);
 
 ATTRIBUTE_HELPER_HEADER (DataRate);
-
 
 /**
  * \brief Multiply datarate by a time value
@@ -317,8 +315,8 @@ double operator* (const DataRate& lhs, const Time& rhs);
  */
 double operator* (const Time& lhs, const DataRate& rhs);
 
-namespace TracedValueCallback {
-
+namespace TracedValueCallback
+{
 /**
  * \ingroup network
  * TracedValue callback signature for DataRate
@@ -326,10 +324,9 @@ namespace TracedValueCallback {
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (* DataRate)(DataRate oldValue,
-                          DataRate newValue);
+typedef void (*DataRate) (DataRate oldValue, DataRate newValue);
 
-}  // namespace TracedValueCallback
+} // namespace TracedValueCallback
 
 } // namespace ns3
 

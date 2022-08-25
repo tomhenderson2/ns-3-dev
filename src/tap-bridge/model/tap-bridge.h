@@ -19,22 +19,23 @@
 #ifndef TAP_BRIDGE_H
 #define TAP_BRIDGE_H
 
-#include <cstring>
 #include "ns3/address.h"
+#include "ns3/callback.h"
+#include "ns3/data-rate.h"
+#include "ns3/event-id.h"
+#include "ns3/mac48-address.h"
 #include "ns3/net-device.h"
 #include "ns3/node.h"
-#include "ns3/callback.h"
-#include "ns3/packet.h"
-#include "ns3/traced-callback.h"
-#include "ns3/event-id.h"
 #include "ns3/nstime.h"
-#include "ns3/data-rate.h"
+#include "ns3/packet.h"
 #include "ns3/ptr.h"
-#include "ns3/mac48-address.h"
+#include "ns3/traced-callback.h"
 #include "ns3/unix-fd-reader.h"
 
-namespace ns3 {
+#include <cstring>
 
+namespace ns3
+{
 /**
  * \ingroup tap-bridge
  * Class to perform the actual reading from a socket
@@ -117,10 +118,11 @@ public:
    * Enumeration of the operating modes supported in the class.
    *
    */
-  enum Mode {
-    ILLEGAL,         /**< mode not set */
+  enum Mode
+  {
+    ILLEGAL, /**< mode not set */
     CONFIGURE_LOCAL, /**< ns-3 creates and configures tap device */
-    USE_LOCAL,       /**< ns-3 uses a pre-created tap, without configuring it */
+    USE_LOCAL, /**< ns-3 uses a pre-created tap, without configuring it */
     USE_BRIDGE, /**< ns-3 uses a pre-created tap, and bridges to a bridging net device */
   };
 
@@ -185,7 +187,7 @@ public:
    *
    * \returns The operating mode of this device.
    */
-  TapBridge::Mode  GetMode (void);
+  TapBridge::Mode GetMode (void);
 
   //
   // The following methods are inherited from NetDevice base class and are
@@ -207,7 +209,8 @@ public:
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -236,7 +239,7 @@ protected:
    * \returns true on success
    */
   bool ReceiveFromBridgedDevice (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol,
-                                 Address const &src, Address const &dst, PacketType packetType);
+                                 Address const& src, Address const& dst, PacketType packetType);
 
   /**
    * Receives a packet from a bridged Device
@@ -247,10 +250,9 @@ protected:
    * \returns true on success
    */
   bool DiscardFromBridgedDevice (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol,
-                                 Address const &src);
+                                 Address const& src);
 
 private:
-
   /**
    * Call out to a separate process running as suid root in order to get our
    * tap device created.  We do this to avoid having the entire simulation
@@ -274,7 +276,7 @@ private:
    * \param buf input buffer
    * \param len input buffer length
    */
-  void ReadCallback (uint8_t *buf, ssize_t len);
+  void ReadCallback (uint8_t* buf, ssize_t len);
 
   /**
    * Forward a packet received from the tap device to the bridged ns-3
@@ -284,7 +286,7 @@ private:
    *            received from the host.
    * \param len The length of the buffer.
    */
-  void ForwardToBridgedDevice (uint8_t *buf, ssize_t len);
+  void ForwardToBridgedDevice (uint8_t* buf, ssize_t len);
 
   /**
    * The host we are bridged to is in the evil real world.  Do some sanity
@@ -305,7 +307,7 @@ private:
    *               length interpretation (802.3 framing).
    * \returns the packet, or null if the packet has been filtered.
    */
-  Ptr<Packet> Filter (Ptr<Packet> packet, Address *src, Address *dst, uint16_t *type);
+  Ptr<Packet> Filter (Ptr<Packet> packet, Address* src, Address* dst, uint16_t* type);
 
   /**
    * Notifies that the link is up and ready.
@@ -334,7 +336,6 @@ private:
    * Pointer to the (ghost) Node to which we are connected.
    */
   Ptr<Node> m_node;
-
 
   /**
    * The ns-3 interface index of this TapBridge net device.
@@ -436,7 +437,7 @@ private:
   /**
    * A 64K buffer to hold packet data while it is being sent.
    */
-  uint8_t *m_packetBuffer;
+  uint8_t* m_packetBuffer;
 
   /**
    * a copy of the node id so the read thread doesn't have to GetNode() in

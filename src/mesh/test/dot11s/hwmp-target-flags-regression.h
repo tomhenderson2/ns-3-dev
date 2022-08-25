@@ -18,11 +18,11 @@
  * Authors: Kirill Andreev  <andreev@iitp.ru>
  */
 
-#include "ns3/test.h"
+#include "ns3/ipv4-interface-container.h"
 #include "ns3/node-container.h"
 #include "ns3/nstime.h"
-#include "ns3/ipv4-interface-container.h"
 #include "ns3/pcap-file.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -58,9 +58,9 @@ using namespace ns3;
  *             |............|............|............|
  * <-----------|----------->|            |            |             ARP request (10 asks who has 13)
  *             |............|............|............|
- *             |            |            |<-----------|-----------> PREQ (13 asks about 10) DO=0 RF=1
- *             |            |            |----------->|             PREP (intermediate reply - 12 knows about 10)
- *             |            |<-----------|----------->|             PREQ DO=1 RF=0
+ *             |            |            |<-----------|-----------> PREQ (13 asks about 10) DO=0
+ * RF=1 |            |            |----------->|             PREP (intermediate reply - 12 knows
+ * about 10) |            |<-----------|----------->|             PREQ DO=1 RF=0
  *             |............|............|............|
  *             |----------->|            |            |             PREP
  *             |            |----------->|            |             PREP
@@ -71,7 +71,7 @@ class HwmpDoRfRegressionTest : public TestCase
 {
 public:
   HwmpDoRfRegressionTest ();
-  virtual ~HwmpDoRfRegressionTest();
+  virtual ~HwmpDoRfRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function
@@ -79,7 +79,7 @@ public:
 
 private:
   /// \internal It is important to have pointers here
-  NodeContainer * m_nodes;
+  NodeContainer* m_nodes;
   /// Simulation time
   Time m_time;
   Ipv4InterfaceContainer m_interfaces; ///< interfaces
@@ -147,4 +147,3 @@ private:
    */
   void HandleReadClient (Ptr<Socket> socket);
 };
-

@@ -18,8 +18,8 @@
  * Author: Peter D. Barnes, Jr. <pdbarnes@llnl.gov>
  */
 
-#include "ns3/fatal-error.h"
 #include "ns3/assert.h"
+#include "ns3/fatal-error.h"
 #include "ns3/simulator.h"
 
 #include <iostream>
@@ -42,8 +42,7 @@ using namespace ns3;
 void
 FatalNoMsg (void)
 {
-  std::cerr << "\nEvent triggered fatal error without message, and continuing:"
-	    << std::endl;
+  std::cerr << "\nEvent triggered fatal error without message, and continuing:" << std::endl;
   NS_FATAL_ERROR_NO_MSG_CONT ();
 }
 
@@ -54,8 +53,7 @@ FatalNoMsg (void)
 void
 FatalCont (void)
 {
-  std::cerr << "\nEvent triggered fatal error, with custom message, and continuing:"
-	    << std::endl;
+  std::cerr << "\nEvent triggered fatal error, with custom message, and continuing:" << std::endl;
   NS_FATAL_ERROR_CONT ("fatal error, but continuing");
 }
 
@@ -66,19 +64,17 @@ FatalCont (void)
 void
 Fatal (void)
 {
-  std::cerr << "\nEvent triggered fatal error, with message, and terminating:"
-	    << std::endl;
+  std::cerr << "\nEvent triggered fatal error, with message, and terminating:" << std::endl;
   NS_FATAL_ERROR ("fatal error, terminating");
 }
 
 int
-main (int argc, char ** argv)
+main (int argc, char** argv)
 {
   // First schedule some events
   Simulator::Schedule (Seconds (1), FatalNoMsg);
   Simulator::Schedule (Seconds (2), FatalCont);
   Simulator::Schedule (Seconds (3), Fatal);
-
 
   // Show some errors outside of simulation time
   std::cerr << "\nFatal error with custom message, and continuing:" << std::endl;

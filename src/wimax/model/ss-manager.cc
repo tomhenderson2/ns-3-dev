@@ -20,22 +20,23 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-#include <stdint.h>
 #include "ss-manager.h"
+
 #include "ns3/log.h"
 #include "service-flow.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SSManager");
 
 NS_OBJECT_ENSURE_REGISTERED (SSManager);
 
-TypeId SSManager::GetTypeId (void)
+TypeId
+SSManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SSManager")
-    .SetParent<Object> ()
-    .SetGroupName("Wimax");
+  static TypeId tid = TypeId ("ns3::SSManager").SetParent<Object> ().SetGroupName ("Wimax");
   return tid;
 }
 
@@ -46,7 +47,8 @@ SSManager::SSManager (void)
 
 SSManager::~SSManager (void)
 {
-  for (std::vector<SSRecord*>::iterator iter = m_ssRecords->begin (); iter != m_ssRecords->end (); ++iter)
+  for (std::vector<SSRecord*>::iterator iter = m_ssRecords->begin (); iter != m_ssRecords->end ();
+       ++iter)
     {
       delete *iter;
     }
@@ -55,17 +57,18 @@ SSManager::~SSManager (void)
 }
 
 SSRecord*
-SSManager::CreateSSRecord (const Mac48Address &macAddress)
+SSManager::CreateSSRecord (const Mac48Address& macAddress)
 {
-  SSRecord *ssRecord = new SSRecord (macAddress);
+  SSRecord* ssRecord = new SSRecord (macAddress);
   m_ssRecords->push_back (ssRecord);
   return ssRecord;
 }
 
 SSRecord*
-SSManager::GetSSRecord (const Mac48Address &macAddress) const
+SSManager::GetSSRecord (const Mac48Address& macAddress) const
 {
-  for (std::vector<SSRecord*>::iterator iter = m_ssRecords->begin (); iter != m_ssRecords->end (); ++iter)
+  for (std::vector<SSRecord*>::iterator iter = m_ssRecords->begin (); iter != m_ssRecords->end ();
+       ++iter)
     {
       if ((*iter)->GetMacAddress () == macAddress)
         {
@@ -80,9 +83,10 @@ SSManager::GetSSRecord (const Mac48Address &macAddress) const
 SSRecord*
 SSManager::GetSSRecord (Cid cid) const
 {
-  for (std::vector<SSRecord*>::iterator iter1 = m_ssRecords->begin (); iter1 != m_ssRecords->end (); ++iter1)
+  for (std::vector<SSRecord*>::iterator iter1 = m_ssRecords->begin (); iter1 != m_ssRecords->end ();
+       ++iter1)
     {
-      SSRecord *ssRecord = *iter1;
+      SSRecord* ssRecord = *iter1;
       if (ssRecord->GetBasicCid () == cid || ssRecord->GetPrimaryCid () == cid)
         {
           return ssRecord;
@@ -111,9 +115,10 @@ SSManager::GetSSRecords (void) const
 }
 
 bool
-SSManager::IsInRecord (const Mac48Address &macAddress) const
+SSManager::IsInRecord (const Mac48Address& macAddress) const
 {
-  for (std::vector<SSRecord*>::iterator iter = m_ssRecords->begin (); iter != m_ssRecords->end (); ++iter)
+  for (std::vector<SSRecord*>::iterator iter = m_ssRecords->begin (); iter != m_ssRecords->end ();
+       ++iter)
     {
       if ((*iter)->GetMacAddress () == macAddress)
         {
@@ -124,18 +129,19 @@ SSManager::IsInRecord (const Mac48Address &macAddress) const
 }
 
 bool
-SSManager::IsRegistered (const Mac48Address &macAddress) const
+SSManager::IsRegistered (const Mac48Address& macAddress) const
 {
-  SSRecord *ssRecord = GetSSRecord (macAddress);
+  SSRecord* ssRecord = GetSSRecord (macAddress);
   return ssRecord != 0 && ssRecord->GetRangingStatus () == WimaxNetDevice::RANGING_STATUS_SUCCESS;
 }
 
 void
 SSManager::DeleteSSRecord (Cid cid)
 {
-  for (std::vector<SSRecord*>::iterator iter1 = m_ssRecords->begin (); iter1 != m_ssRecords->end (); ++iter1)
+  for (std::vector<SSRecord*>::iterator iter1 = m_ssRecords->begin (); iter1 != m_ssRecords->end ();
+       ++iter1)
     {
-      SSRecord *ssRecord = *iter1;
+      SSRecord* ssRecord = *iter1;
       if (ssRecord->GetBasicCid () == cid || ssRecord->GetPrimaryCid () == cid)
         {
           m_ssRecords->erase (iter1);
@@ -144,7 +150,8 @@ SSManager::DeleteSSRecord (Cid cid)
       else
         {
           std::vector<ServiceFlow*> sf = ssRecord->GetServiceFlows (ServiceFlow::SF_TYPE_ALL);
-          for (std::vector<ServiceFlow*>::const_iterator iter2 = sf.begin (); iter2 != sf.end (); ++iter2)
+          for (std::vector<ServiceFlow*>::const_iterator iter2 = sf.begin (); iter2 != sf.end ();
+               ++iter2)
             {
               if ((*iter2)->GetConnection ()->GetCid () == cid)
                 {
@@ -172,7 +179,8 @@ uint32_t
 SSManager::GetNRegisteredSSs (void) const
 {
   uint32_t nrSS = 0;
-  for (std::vector<SSRecord*>::iterator iter = m_ssRecords->begin (); iter != m_ssRecords->end (); ++iter)
+  for (std::vector<SSRecord*>::iterator iter = m_ssRecords->begin (); iter != m_ssRecords->end ();
+       ++iter)
     {
       if ((*iter)->GetRangingStatus () == WimaxNetDevice::RANGING_STATUS_SUCCESS)
         {
@@ -183,5 +191,3 @@ SSManager::GetNRegisteredSSs (void) const
 }
 
 } // namespace ns3
-
-

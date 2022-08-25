@@ -18,14 +18,15 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/log.h"
-#include "ns3/sequence-number.h"
-#include "ns3/packet.h"
 #include "mac-rx-middle.h"
+
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/sequence-number.h"
 #include "wifi-mac-queue-item.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MacRxMiddle");
 
 /**
@@ -38,16 +39,15 @@ private:
   /**
    * typedef for a list of fragments (i.e. incomplete Packet).
    */
-  typedef std::list<Ptr<const Packet> > Fragments;
+  typedef std::list<Ptr<const Packet>> Fragments;
   /**
    * typedef for a const iterator for Fragments
    */
-  typedef std::list<Ptr<const Packet> >::const_iterator FragmentsCI;
+  typedef std::list<Ptr<const Packet>>::const_iterator FragmentsCI;
 
   bool m_defragmenting; ///< flag to indicate whether we are defragmenting
   uint16_t m_lastSequenceControl; ///< last sequence control
   Fragments m_fragments; ///< fragments
-
 
 public:
   OriginatorRxStatus ()
@@ -66,7 +66,8 @@ public:
    * \return true if we are de-fragmenting packets,
    *         false otherwise
    */
-  bool IsDeFragmenting (void) const
+  bool
+  IsDeFragmenting (void) const
   {
     return m_defragmenting;
   }
@@ -76,7 +77,8 @@ public:
    *
    * \param packet the first fragmented packet
    */
-  void AccumulateFirstFragment (Ptr<const Packet> packet)
+  void
+  AccumulateFirstFragment (Ptr<const Packet> packet)
   {
     NS_ASSERT (!m_defragmenting);
     m_defragmenting = true;
@@ -92,7 +94,8 @@ public:
    *
    * \return the fully reconstructed packet
    */
-  Ptr<Packet> AccumulateLastFragment (Ptr<const Packet> packet)
+  Ptr<Packet>
+  AccumulateLastFragment (Ptr<const Packet> packet)
   {
     NS_ASSERT (m_defragmenting);
     m_fragments.push_back (packet);
@@ -111,7 +114,8 @@ public:
    *
    * \param packet the received fragment
    */
-  void AccumulateFragment (Ptr<const Packet> packet)
+  void
+  AccumulateFragment (Ptr<const Packet> packet)
   {
     NS_ASSERT (m_defragmenting);
     m_fragments.push_back (packet);
@@ -125,7 +129,8 @@ public:
    * \return true if the sequence control is in order,
    *         false otherwise
    */
-  bool IsNextFragment (uint16_t sequenceControl) const
+  bool
+  IsNextFragment (uint16_t sequenceControl) const
   {
     if ((sequenceControl >> 4) == (m_lastSequenceControl >> 4)
         && (sequenceControl & 0x0f) == ((m_lastSequenceControl & 0x0f) + 1))
@@ -142,7 +147,8 @@ public:
    *
    * \return the last sequence control
    */
-  uint16_t GetLastSequenceControl (void) const
+  uint16_t
+  GetLastSequenceControl (void) const
   {
     return m_lastSequenceControl;
   }
@@ -151,12 +157,12 @@ public:
    *
    * \param sequenceControl the last sequence control we received
    */
-  void SetSequenceControl (uint16_t sequenceControl)
+  void
+  SetSequenceControl (uint16_t sequenceControl)
   {
     m_lastSequenceControl = sequenceControl;
   }
 };
-
 
 MacRxMiddle::MacRxMiddle ()
 {
@@ -166,20 +172,16 @@ MacRxMiddle::MacRxMiddle ()
 MacRxMiddle::~MacRxMiddle ()
 {
   NS_LOG_FUNCTION_NOARGS ();
-  for (OriginatorsI i = m_originatorStatus.begin ();
-       i != m_originatorStatus.end (); i++)
+  for (OriginatorsI i = m_originatorStatus.begin (); i != m_originatorStatus.end (); i++)
     {
       delete (*i).second;
     }
-  m_originatorStatus.erase (m_originatorStatus.begin (),
-                            m_originatorStatus.end ());
-  for (QosOriginatorsI i = m_qosOriginatorStatus.begin ();
-       i != m_qosOriginatorStatus.end (); i++)
+  m_originatorStatus.erase (m_originatorStatus.begin (), m_originatorStatus.end ());
+  for (QosOriginatorsI i = m_qosOriginatorStatus.begin (); i != m_qosOriginatorStatus.end (); i++)
     {
       delete (*i).second;
     }
-  m_qosOriginatorStatus.erase (m_qosOriginatorStatus.begin (),
-                               m_qosOriginatorStatus.end ());
+  m_qosOriginatorStatus.erase (m_qosOriginatorStatus.begin (), m_qosOriginatorStatus.end ());
 }
 
 void
@@ -189,14 +191,13 @@ MacRxMiddle::SetForwardCallback (ForwardUpCallback callback)
   m_callback = callback;
 }
 
-OriginatorRxStatus *
-MacRxMiddle::Lookup (const WifiMacHeader *hdr)
+OriginatorRxStatus*
+MacRxMiddle::Lookup (const WifiMacHeader* hdr)
 {
   NS_LOG_FUNCTION (hdr);
-  OriginatorRxStatus *originator;
+  OriginatorRxStatus* originator;
   Mac48Address source = hdr->GetAddr2 ();
-  if (hdr->IsQosData ()
-      && !hdr->GetAddr2 ().IsGroup ())
+  if (hdr->IsQosData () && !hdr->GetAddr2 ().IsGroup ())
     {
       /* only for QoS data non-broadcast frames */
       originator = m_qosOriginatorStatus[std::make_pair (source, hdr->GetQosTid ())];
@@ -224,12 +225,10 @@ MacRxMiddle::Lookup (const WifiMacHeader *hdr)
 }
 
 bool
-MacRxMiddle::IsDuplicate (const WifiMacHeader* hdr,
-                          OriginatorRxStatus *originator) const
+MacRxMiddle::IsDuplicate (const WifiMacHeader* hdr, OriginatorRxStatus* originator) const
 {
   NS_LOG_FUNCTION (hdr << originator);
-  if (hdr->IsRetry ()
-      && originator->GetLastSequenceControl () == hdr->GetSequenceControl ())
+  if (hdr->IsRetry () && originator->GetLastSequenceControl () == hdr->GetSequenceControl ())
     {
       return true;
     }
@@ -237,8 +236,8 @@ MacRxMiddle::IsDuplicate (const WifiMacHeader* hdr,
 }
 
 Ptr<const Packet>
-MacRxMiddle::HandleFragments (Ptr<const Packet> packet, const WifiMacHeader *hdr,
-                              OriginatorRxStatus *originator)
+MacRxMiddle::HandleFragments (Ptr<const Packet> packet, const WifiMacHeader* hdr,
+                              OriginatorRxStatus* originator)
 {
   NS_LOG_FUNCTION (packet << hdr << originator);
   if (originator->IsDeFragmenting ())
@@ -247,9 +246,9 @@ MacRxMiddle::HandleFragments (Ptr<const Packet> packet, const WifiMacHeader *hdr
         {
           if (originator->IsNextFragment (hdr->GetSequenceControl ()))
             {
-              NS_LOG_DEBUG ("accumulate fragment seq=" << hdr->GetSequenceNumber () <<
-                            ", frag=" << +hdr->GetFragmentNumber () <<
-                            ", size=" << packet->GetSize ());
+              NS_LOG_DEBUG ("accumulate fragment seq=" << hdr->GetSequenceNumber ()
+                                                       << ", frag=" << +hdr->GetFragmentNumber ()
+                                                       << ", size=" << packet->GetSize ());
               originator->AccumulateFragment (packet);
               originator->SetSequenceControl (hdr->GetSequenceControl ());
             }
@@ -263,9 +262,9 @@ MacRxMiddle::HandleFragments (Ptr<const Packet> packet, const WifiMacHeader *hdr
         {
           if (originator->IsNextFragment (hdr->GetSequenceControl ()))
             {
-              NS_LOG_DEBUG ("accumulate last fragment seq=" << hdr->GetSequenceNumber () <<
-                            ", frag=" << +hdr->GetFragmentNumber () <<
-                            ", size=" << hdr->GetSize ());
+              NS_LOG_DEBUG ("accumulate last fragment seq="
+                            << hdr->GetSequenceNumber () << ", frag=" << +hdr->GetFragmentNumber ()
+                            << ", size=" << hdr->GetSize ());
               Ptr<Packet> p = originator->AccumulateLastFragment (packet);
               originator->SetSequenceControl (hdr->GetSequenceControl ());
               return p;
@@ -281,9 +280,9 @@ MacRxMiddle::HandleFragments (Ptr<const Packet> packet, const WifiMacHeader *hdr
     {
       if (hdr->IsMoreFragments ())
         {
-          NS_LOG_DEBUG ("accumulate first fragment seq=" << hdr->GetSequenceNumber () <<
-                        ", frag=" << +hdr->GetFragmentNumber () <<
-                        ", size=" << packet->GetSize ());
+          NS_LOG_DEBUG ("accumulate first fragment seq=" << hdr->GetSequenceNumber ()
+                                                         << ", frag=" << +hdr->GetFragmentNumber ()
+                                                         << ", size=" << packet->GetSize ());
           originator->AccumulateFirstFragment (packet);
           originator->SetSequenceControl (hdr->GetSequenceControl ());
           return 0;
@@ -302,7 +301,7 @@ MacRxMiddle::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
   const WifiMacHeader* hdr = &mpdu->GetHeader ();
   NS_ASSERT (hdr->IsData () || hdr->IsMgt ());
 
-  OriginatorRxStatus *originator = Lookup (hdr);
+  OriginatorRxStatus* originator = Lookup (hdr);
   /**
    * The check below is really unneeded because it can fail in a lot of
    * normal cases. Specifically, it is possible for sequence numbers to
@@ -312,17 +311,18 @@ MacRxMiddle::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
    * So, this check cannot be used to discard old duplicate frames. It is
    * thus here only for documentation purposes.
    */
-  if (!(SequenceNumber16 (originator->GetLastSequenceControl ()) < SequenceNumber16 (hdr->GetSequenceControl ())))
+  if (!(SequenceNumber16 (originator->GetLastSequenceControl ())
+        < SequenceNumber16 (hdr->GetSequenceControl ())))
     {
-      NS_LOG_DEBUG ("Sequence numbers have looped back. last recorded=" << originator->GetLastSequenceControl () <<
-                    " currently seen=" << hdr->GetSequenceControl ());
+      NS_LOG_DEBUG ("Sequence numbers have looped back. last recorded="
+                    << originator->GetLastSequenceControl ()
+                    << " currently seen=" << hdr->GetSequenceControl ());
     }
-  //filter duplicates.
+  // filter duplicates.
   if (IsDuplicate (hdr, originator))
     {
-      NS_LOG_DEBUG ("duplicate from=" << hdr->GetAddr2 () <<
-                    ", seq=" << hdr->GetSequenceNumber () <<
-                    ", frag=" << +hdr->GetFragmentNumber ());
+      NS_LOG_DEBUG ("duplicate from=" << hdr->GetAddr2 () << ", seq=" << hdr->GetSequenceNumber ()
+                                      << ", frag=" << +hdr->GetFragmentNumber ());
       return;
     }
   Ptr<const Packet> aggregate = HandleFragments (mpdu->GetPacket (), hdr, originator);
@@ -330,9 +330,8 @@ MacRxMiddle::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
     {
       return;
     }
-  NS_LOG_DEBUG ("forwarding data from=" << hdr->GetAddr2 () <<
-                ", seq=" << hdr->GetSequenceNumber () <<
-                ", frag=" << +hdr->GetFragmentNumber ());
+  NS_LOG_DEBUG ("forwarding data from=" << hdr->GetAddr2 () << ", seq=" << hdr->GetSequenceNumber ()
+                                        << ", frag=" << +hdr->GetFragmentNumber ());
   if (!hdr->GetAddr1 ().IsGroup ())
     {
       originator->SetSequenceControl (hdr->GetSequenceControl ());
@@ -351,4 +350,4 @@ MacRxMiddle::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
     }
 }
 
-} //namespace ns3
+} // namespace ns3

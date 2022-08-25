@@ -19,17 +19,18 @@
  */
 
 #include "wifi-tx-parameters.h"
+
+#include "mpdu-aggregator.h"
+#include "msdu-aggregator.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "wifi-acknowledgment.h"
 #include "wifi-mac-queue-item.h"
 #include "wifi-mac-trailer.h"
-#include "msdu-aggregator.h"
-#include "mpdu-aggregator.h"
 #include "wifi-protection.h"
-#include "wifi-acknowledgment.h"
-#include "ns3/packet.h"
-#include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WifiTxParameters");
 
 WifiTxParameters::WifiTxParameters ()
@@ -109,12 +110,11 @@ WifiTxParameters::AddMpdu (Ptr<const WifiMacQueueItem> mpdu)
       std::map<uint8_t, std::set<uint16_t>> seqNumbers;
       if (hdr.IsQosData ())
         {
-          seqNumbers[hdr.GetQosTid ()] = {hdr.GetSequenceNumber ()};
+          seqNumbers[hdr.GetQosTid ()] = { hdr.GetSequenceNumber () };
         }
 
       // Insert the info about the given frame
-      m_info.emplace (hdr.GetAddr1 (),
-                      PsduInfo {hdr, mpdu->GetPacketSize (), 0, seqNumbers});
+      m_info.emplace (hdr.GetAddr1 (), PsduInfo{ hdr, mpdu->GetPacketSize (), 0, seqNumbers });
       return;
     }
 
@@ -123,17 +123,16 @@ WifiTxParameters::AddMpdu (Ptr<const WifiMacQueueItem> mpdu)
                  "An MPDU can only be aggregated to an existing (A-)MPDU");
 
   // The (A-)MSDU being built is included in an A-MPDU subframe
-  infoIt->second.ampduSize = MpduAggregator::GetSizeIfAggregated (infoIt->second.header.GetSize ()
-                                                                  + infoIt->second.amsduSize
-                                                                  + WIFI_MAC_FCS_LENGTH,
-                                                                  infoIt->second.ampduSize);
+  infoIt->second.ampduSize = MpduAggregator::GetSizeIfAggregated (
+      infoIt->second.header.GetSize () + infoIt->second.amsduSize + WIFI_MAC_FCS_LENGTH,
+      infoIt->second.ampduSize);
   infoIt->second.header = hdr;
   infoIt->second.amsduSize = mpdu->GetPacketSize ();
 
   if (hdr.IsQosData ())
     {
       auto ret = infoIt->second.seqNumbers.emplace (hdr.GetQosTid (),
-                                                    std::set<uint16_t> {hdr.GetSequenceNumber ()});
+                                                    std::set<uint16_t>{ hdr.GetSequenceNumber () });
 
       if (!ret.second)
         {
@@ -162,10 +161,9 @@ WifiTxParameters::GetSizeIfAddMpdu (Ptr<const WifiMacQueueItem> mpdu) const
     }
 
   // aggregate the (A-)MSDU being built to the existing A-MPDU (if any)
-  uint32_t ampduSize = MpduAggregator::GetSizeIfAggregated (infoIt->second.header.GetSize ()
-                                                            + infoIt->second.amsduSize
-                                                            + WIFI_MAC_FCS_LENGTH,
-                                                            infoIt->second.ampduSize);
+  uint32_t ampduSize = MpduAggregator::GetSizeIfAggregated (
+      infoIt->second.header.GetSize () + infoIt->second.amsduSize + WIFI_MAC_FCS_LENGTH,
+      infoIt->second.ampduSize);
   // aggregate the new MPDU to the A-MPDU
   return MpduAggregator::GetSizeIfAggregated (mpdu->GetSize (), ampduSize);
 }
@@ -188,7 +186,8 @@ WifiTxParameters::GetSizeIfAggregateMsdu (Ptr<const WifiMacQueueItem> msdu) cons
 {
   NS_LOG_FUNCTION (this << *msdu);
 
-  NS_ASSERT_MSG (msdu->GetHeader ().IsQosData (), "Can only aggregate a QoS data frame to an A-MSDU");
+  NS_ASSERT_MSG (msdu->GetHeader ().IsQosData (),
+                 "Can only aggregate a QoS data frame to an A-MSDU");
 
   auto infoIt = m_info.find (msdu->GetHeader ().GetAddr1 ());
   NS_ASSERT_MSG (infoIt != m_info.end (),
@@ -200,7 +199,8 @@ WifiTxParameters::GetSizeIfAggregateMsdu (Ptr<const WifiMacQueueItem> msdu) cons
                  "The MPDU being built for this receiver must be a QoS data frame");
   NS_ASSERT_MSG (infoIt->second.header.GetQosTid () == msdu->GetHeader ().GetQosTid (),
                  "The MPDU being built must belong to the same TID as the MSDU to aggregate");
-  NS_ASSERT_MSG (infoIt->second.seqNumbers.find (msdu->GetHeader ().GetQosTid ()) != infoIt->second.seqNumbers.end (),
+  NS_ASSERT_MSG (infoIt->second.seqNumbers.find (msdu->GetHeader ().GetQosTid ())
+                     != infoIt->second.seqNumbers.end (),
                  "At least one MPDU with the same TID must have been added previously");
 
   // all checks passed
@@ -212,15 +212,17 @@ WifiTxParameters::GetSizeIfAggregateMsdu (Ptr<const WifiMacQueueItem> msdu) cons
       currAmsduSize = MsduAggregator::GetSizeIfAggregated (currAmsduSize, 0);
     }
 
-  uint32_t newAmsduSize = MsduAggregator::GetSizeIfAggregated (msdu->GetPacket ()->GetSize (), currAmsduSize);
+  uint32_t newAmsduSize
+      = MsduAggregator::GetSizeIfAggregated (msdu->GetPacket ()->GetSize (), currAmsduSize);
   uint32_t newMpduSize = infoIt->second.header.GetSize () + newAmsduSize + WIFI_MAC_FCS_LENGTH;
 
   if (infoIt->second.ampduSize > 0 || m_txVector.GetModulationClass () >= WIFI_MOD_CLASS_VHT)
     {
-      return {newAmsduSize, MpduAggregator::GetSizeIfAggregated (newMpduSize, infoIt->second.ampduSize)};
+      return { newAmsduSize,
+               MpduAggregator::GetSizeIfAggregated (newMpduSize, infoIt->second.ampduSize) };
     }
 
-  return {newAmsduSize, newMpduSize};
+  return { newAmsduSize, newMpduSize };
 }
 
 uint32_t
@@ -235,7 +237,8 @@ WifiTxParameters::GetSize (Mac48Address receiver) const
       return 0;
     }
 
-  uint32_t newMpduSize = infoIt->second.header.GetSize () + infoIt->second.amsduSize + WIFI_MAC_FCS_LENGTH;
+  uint32_t newMpduSize
+      = infoIt->second.header.GetSize () + infoIt->second.amsduSize + WIFI_MAC_FCS_LENGTH;
 
   if (infoIt->second.ampduSize > 0 || m_txVector.GetModulationClass () >= WIFI_MOD_CLASS_VHT)
     {
@@ -260,15 +263,16 @@ WifiTxParameters::Print (std::ostream& os) const
   os << ", PSDUs:";
   for (const auto& info : m_info)
     {
-      os << " [To=" << info.second.header.GetAddr1 () << ", A-MSDU size="
-         << info.second.amsduSize << ", A-MPDU size=" << info.second.ampduSize << "]";
+      os << " [To=" << info.second.header.GetAddr1 () << ", A-MSDU size=" << info.second.amsduSize
+         << ", A-MPDU size=" << info.second.ampduSize << "]";
     }
 }
 
-std::ostream & operator << (std::ostream &os, const WifiTxParameters* txParams)
+std::ostream&
+operator<< (std::ostream& os, const WifiTxParameters* txParams)
 {
   txParams->Print (os);
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

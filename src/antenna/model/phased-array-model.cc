@@ -1,32 +1,33 @@
 /* -*-  Mode: C++; c-file-style: "gnu"; indent-tabs-mode:nil; -*- */
 /*
-*   Copyright (c) 2020 University of Padova, Dep. of Information Engineering, SIGNET lab.
-*
-*   This program is free software; you can redistribute it and/or modify
-*   it under the terms of the GNU General Public License version 2 as
-*   published by the Free Software Foundation;
-*
-*   This program is distributed in the hope that it will be useful,
-*   but WITHOUT ANY WARRANTY; without even the implied warranty of
-*   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-*   GNU General Public License for more details.
-*
-*   You should have received a copy of the GNU General Public License
-*   along with this program; if not, write to the Free Software
-*   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-*/
+ *   Copyright (c) 2020 University of Padova, Dep. of Information Engineering, SIGNET lab.
+ *
+ *   This program is free software; you can redistribute it and/or modify
+ *   it under the terms of the GNU General Public License version 2 as
+ *   published by the Free Software Foundation;
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with this program; if not, write to the Free Software
+ *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ */
 
 #include "phased-array-model.h"
+
+#include <ns3/boolean.h>
+#include <ns3/double.h>
 #include <ns3/isotropic-antenna-model.h>
 #include <ns3/log.h>
-#include <ns3/double.h>
-#include <ns3/uinteger.h>
-#include <ns3/boolean.h>
 #include <ns3/pointer.h>
+#include <ns3/uinteger.h>
 
-namespace ns3 {
-
-uint32_t PhasedArrayModel::m_idCounter = 0 ;
+namespace ns3
+{
+uint32_t PhasedArrayModel::m_idCounter = 0;
 
 NS_LOG_COMPONENT_DEFINE ("PhasedArrayModel");
 
@@ -55,36 +56,33 @@ operator<< (std::ostream& os, const PhasedArrayModel::ComplexVector& cv)
 }
 
 PhasedArrayModel::PhasedArrayModel ()
-  : m_isBfVectorValid {false}
+    : m_isBfVectorValid{ false }
 {
   m_id = m_idCounter++;
 }
-
 
 PhasedArrayModel::~PhasedArrayModel ()
 {
   m_beamformingVector.clear ();
 }
 
-
 TypeId
 PhasedArrayModel::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::PhasedArrayModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Antenna")
-    .AddAttribute ("AntennaElement",
-                   "A pointer to the antenna element used by the phased array",
-                   PointerValue (CreateObject<IsotropicAntennaModel> ()),
-                   MakePointerAccessor (&PhasedArrayModel::m_antennaElement),
-                   MakePointerChecker<AntennaModel> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PhasedArrayModel")
+            .SetParent<Object> ()
+            .SetGroupName ("Antenna")
+            .AddAttribute ("AntennaElement",
+                           "A pointer to the antenna element used by the phased array",
+                           PointerValue (CreateObject<IsotropicAntennaModel> ()),
+                           MakePointerAccessor (&PhasedArrayModel::m_antennaElement),
+                           MakePointerChecker<AntennaModel> ());
   return tid;
 }
 
-
 void
-PhasedArrayModel::SetBeamformingVector (const ComplexVector &beamformingVector)
+PhasedArrayModel::SetBeamformingVector (const ComplexVector& beamformingVector)
 {
   NS_LOG_FUNCTION (this << beamformingVector);
   NS_ASSERT_MSG (beamformingVector.size () == GetNumberOfElements (),
@@ -93,18 +91,17 @@ PhasedArrayModel::SetBeamformingVector (const ComplexVector &beamformingVector)
   m_isBfVectorValid = true;
 }
 
-
 PhasedArrayModel::ComplexVector
 PhasedArrayModel::GetBeamformingVector () const
 {
   NS_LOG_FUNCTION (this);
-  NS_ASSERT_MSG (m_isBfVectorValid, "The beamforming vector should be Set before it's Get, and should refer to the current array configuration");
+  NS_ASSERT_MSG (m_isBfVectorValid, "The beamforming vector should be Set before it's Get, and "
+                                    "should refer to the current array configuration");
   return m_beamformingVector;
 }
 
-
 double
-PhasedArrayModel::ComputeNorm (const ComplexVector &vector)
+PhasedArrayModel::ComputeNorm (const ComplexVector& vector)
 {
   double norm = 0;
 
@@ -114,9 +111,7 @@ PhasedArrayModel::ComputeNorm (const ComplexVector &vector)
     }
 
   return std::sqrt (norm);
-
 }
-
 
 PhasedArrayModel::ComplexVector
 PhasedArrayModel::GetBeamformingVector (Angles a) const
@@ -134,8 +129,6 @@ PhasedArrayModel::GetBeamformingVector (Angles a) const
   return beamformingVector;
 }
 
-
-
 PhasedArrayModel::ComplexVector
 PhasedArrayModel::GetSteeringVector (Angles a) const
 {
@@ -144,14 +137,14 @@ PhasedArrayModel::GetSteeringVector (Angles a) const
   for (uint64_t i = 0; i < GetNumberOfElements (); i++)
     {
       Vector loc = GetElementLocation (i);
-      double phase = -2 * M_PI * (sin (a.GetInclination ()) * cos (a.GetAzimuth ()) * loc.x +
-                                  sin (a.GetInclination ()) * sin (a.GetAzimuth ()) * loc.y +
-                                  cos (a.GetInclination ()) * loc.z);
+      double phase = -2 * M_PI
+                     * (sin (a.GetInclination ()) * cos (a.GetAzimuth ()) * loc.x
+                        + sin (a.GetInclination ()) * sin (a.GetAzimuth ()) * loc.y
+                        + cos (a.GetInclination ()) * loc.z);
       steeringVector[i] = std::polar<double> (1.0, phase);
     }
   return steeringVector;
 }
-
 
 void
 PhasedArrayModel::SetAntennaElement (Ptr<AntennaModel> antennaElement)
@@ -159,7 +152,6 @@ PhasedArrayModel::SetAntennaElement (Ptr<AntennaModel> antennaElement)
   NS_LOG_FUNCTION (this);
   m_antennaElement = antennaElement;
 }
-
 
 Ptr<const AntennaModel>
 PhasedArrayModel::GetAntennaElement () const
@@ -175,4 +167,3 @@ PhasedArrayModel::GetId () const
 }
 
 } /* namespace ns3 */
-

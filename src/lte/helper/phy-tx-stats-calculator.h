@@ -26,12 +26,13 @@
 #include "ns3/lte-stats-calculator.h"
 #include "ns3/nstime.h"
 #include "ns3/uinteger.h"
-#include <string>
+
 #include <fstream>
 #include <ns3/lte-common.h>
+#include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lte
  *
@@ -105,6 +106,15 @@ public:
    */
   void UlPhyTransmission (PhyTransmissionStatParameters params);
 
+  /**
+   * trace sink
+   *
+   * \param phyTxStats
+   * \param path
+   * \param params
+   */
+  static void DlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats, std::string path,
+                                         PhyTransmissionStatParameters params);
 
   /**
    * trace sink
@@ -113,18 +123,8 @@ public:
    * \param path
    * \param params
    */
-  static void DlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats,
-                                  std::string path, PhyTransmissionStatParameters params);
-
-  /**
-   * trace sink
-   *
-   * \param phyTxStats
-   * \param path
-   * \param params
-   */
-  static void UlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats,
-                                  std::string path, PhyTransmissionStatParameters params);
+  static void UlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats, std::string path,
+                                         PhyTransmissionStatParameters params);
 
 private:
   /**

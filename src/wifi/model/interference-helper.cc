@@ -19,19 +19,21 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include <numeric>
-#include <algorithm>
-#include "ns3/simulator.h"
+#include "interference-helper.h"
+
+#include "error-rate-model.h"
 #include "ns3/log.h"
 #include "ns3/packet.h"
-#include "interference-helper.h"
+#include "ns3/simulator.h"
 #include "wifi-phy.h"
-#include "error-rate-model.h"
-#include "wifi-utils.h"
 #include "wifi-psdu.h"
+#include "wifi-utils.h"
 
-namespace ns3 {
+#include <algorithm>
+#include <numeric>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("InterferenceHelper");
 
 NS_OBJECT_ENSURE_REGISTERED (InterferenceHelper);
@@ -40,12 +42,13 @@ NS_OBJECT_ENSURE_REGISTERED (InterferenceHelper);
  *       PHY event class
  ****************************************************************/
 
-Event::Event (Ptr<const WifiPpdu> ppdu, const WifiTxVector& txVector, Time duration, RxPowerWattPerChannelBand&& rxPower)
-  : m_ppdu (ppdu),
-    m_txVector (txVector),
-    m_startTime (Simulator::Now ()),
-    m_endTime (m_startTime + duration),
-    m_rxPowerW (std::move (rxPower))
+Event::Event (Ptr<const WifiPpdu> ppdu, const WifiTxVector& txVector, Time duration,
+              RxPowerWattPerChannelBand&& rxPower)
+    : m_ppdu (ppdu)
+    , m_txVector (txVector)
+    , m_startTime (Simulator::Now ())
+    , m_endTime (m_startTime + duration)
+    , m_rxPowerW (std::move (rxPower))
 {
 }
 
@@ -83,11 +86,11 @@ double
 Event::GetRxPowerW (void) const
 {
   NS_ASSERT (m_rxPowerW.size () > 0);
-  //The total RX power corresponds to the maximum over all the bands
-  auto it = std::max_element (m_rxPowerW.begin (), m_rxPowerW.end (),
-    [] (const std::pair<WifiSpectrumBand, double>& p1, const std::pair<WifiSpectrumBand, double>& p2) {
-      return p1.second < p2.second;
-    });
+  // The total RX power corresponds to the maximum over all the bands
+  auto it = std::max_element (
+      m_rxPowerW.begin (), m_rxPowerW.end (),
+      [] (const std::pair<WifiSpectrumBand, double>& p1,
+          const std::pair<WifiSpectrumBand, double>& p2) { return p1.second < p2.second; });
   return it->second;
 }
 
@@ -115,8 +118,8 @@ void
 Event::UpdateRxPowerW (const RxPowerWattPerChannelBand& rxPower)
 {
   NS_ASSERT (rxPower.size () == m_rxPowerW.size ());
-  //Update power band per band
-  for (auto & currentRxPowerW : m_rxPowerW)
+  // Update power band per band
+  for (auto& currentRxPowerW : m_rxPowerW)
     {
       auto band = currentRxPowerW.first;
       auto it = rxPower.find (band);
@@ -127,11 +130,11 @@ Event::UpdateRxPowerW (const RxPowerWattPerChannelBand& rxPower)
     }
 }
 
-std::ostream & operator << (std::ostream &os, const Event &event)
+std::ostream&
+operator<< (std::ostream& os, const Event& event)
 {
   os << "start=" << event.GetStartTime () << ", end=" << event.GetEndTime ()
-     << ", TXVECTOR=" << event.GetTxVector ()
-     << ", power=" << event.GetRxPowerW () << "W"
+     << ", TXVECTOR=" << event.GetTxVector () << ", power=" << event.GetRxPowerW () << "W"
      << ", PPDU=" << event.GetPpdu ();
   return os;
 }
@@ -142,8 +145,8 @@ std::ostream & operator << (std::ostream &os, const Event &event)
  ****************************************************************/
 
 InterferenceHelper::NiChange::NiChange (double power, Ptr<Event> event)
-  : m_power (power),
-    m_event (event)
+    : m_power (power)
+    , m_event (event)
 {
 }
 
@@ -170,15 +173,14 @@ InterferenceHelper::NiChange::GetEvent (void) const
   return m_event;
 }
 
-
 /****************************************************************
  *       The actual InterferenceHelper
  ****************************************************************/
 
 InterferenceHelper::InterferenceHelper ()
-  : m_errorRateModel (0),
-    m_numRxAntennas (1),
-    m_rxing (false)
+    : m_errorRateModel (0)
+    , m_numRxAntennas (1)
+    , m_rxing (false)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -192,10 +194,9 @@ TypeId
 InterferenceHelper::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::InterferenceHelper")
-    .SetParent<ns3::Object> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<InterferenceHelper> ()
-  ;
+                          .SetParent<ns3::Object> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<InterferenceHelper> ();
   return tid;
 }
 
@@ -208,7 +209,8 @@ InterferenceHelper::DoDispose (void)
 }
 
 Ptr<Event>
-InterferenceHelper::Add (Ptr<const WifiPpdu> ppdu, const WifiTxVector& txVector, Time duration, RxPowerWattPerChannelBand& rxPowerW, bool isStartOfdmaRxing)
+InterferenceHelper::Add (Ptr<const WifiPpdu> ppdu, const WifiTxVector& txVector, Time duration,
+                         RxPowerWattPerChannelBand& rxPowerW, bool isStartOfdmaRxing)
 {
   Ptr<Event> event = Create<Event> (ppdu, txVector, duration, std::move (rxPowerW));
   AppendEvent (event, isStartOfdmaRxing);
@@ -223,21 +225,21 @@ InterferenceHelper::AddForeignSignal (Time duration, RxPowerWattPerChannelBand& 
   WifiMacHeader hdr;
   hdr.SetType (WIFI_MAC_QOSDATA);
   hdr.SetQosTid (0);
-  Ptr<WifiPpdu> fakePpdu = Create<WifiPpdu> (Create<WifiPsdu> (Create<Packet> (0), hdr),
-                                             WifiTxVector (), 0);
+  Ptr<WifiPpdu> fakePpdu
+      = Create<WifiPpdu> (Create<WifiPsdu> (Create<Packet> (0), hdr), WifiTxVector (), 0);
   Add (fakePpdu, WifiTxVector (), duration, rxPowerW);
 }
 
 void
-InterferenceHelper::RemoveBands(void)
+InterferenceHelper::RemoveBands (void)
 {
   NS_LOG_FUNCTION (this);
   for (auto it : m_niChangesPerBand)
     {
       it.second.clear ();
     }
-  m_niChangesPerBand.clear();
-  m_firstPowerPerBand.clear();
+  m_niChangesPerBand.clear ();
+  m_firstPowerPerBand.clear ();
 }
 
 void
@@ -246,11 +248,11 @@ InterferenceHelper::AddBand (WifiSpectrumBand band)
   NS_LOG_FUNCTION (this << band.first << band.second);
   NS_ASSERT (m_niChangesPerBand.find (band) == m_niChangesPerBand.end ());
   NiChanges niChanges;
-  auto result = m_niChangesPerBand.insert ({band, niChanges});
+  auto result = m_niChangesPerBand.insert ({ band, niChanges });
   NS_ASSERT (result.second);
   // Always have a zero power noise event in the list
   AddNiChangeEvent (Time (0), NiChange (0.0, 0), result.first);
-  m_firstPowerPerBand.insert ({band, 0.0});
+  m_firstPowerPerBand.insert ({ band, 0.0 });
 }
 
 void
@@ -319,12 +321,13 @@ InterferenceHelper::AppendEvent (Ptr<Event> event, bool isStartOfdmaRxing)
         }
       else if (isStartOfdmaRxing)
         {
-          //When the first UL-OFDMA payload is received, we need to set m_firstPowerPerBand
-          //so that it takes into account interferences that arrived between the start of the
-          //UL MU transmission and the start of UL-OFDMA payload.
+          // When the first UL-OFDMA payload is received, we need to set m_firstPowerPerBand
+          // so that it takes into account interferences that arrived between the start of the
+          // UL MU transmission and the start of UL-OFDMA payload.
           m_firstPowerPerBand.find (band)->second = previousPowerStart;
         }
-      auto first = AddNiChangeEvent (event->GetStartTime (), NiChange (previousPowerStart, event), niIt);
+      auto first
+          = AddNiChangeEvent (event->GetStartTime (), NiChange (previousPowerStart, event), niIt);
       auto last = AddNiChangeEvent (event->GetEndTime (), NiChange (previousPowerEnd, event), niIt);
       for (auto i = first; i != last; ++i)
         {
@@ -337,7 +340,7 @@ void
 InterferenceHelper::UpdateEvent (Ptr<Event> event, const RxPowerWattPerChannelBand& rxPower)
 {
   NS_LOG_FUNCTION (this << event);
-  //This is called for UL MU events, in order to scale power as long as UL MU PPDUs arrive
+  // This is called for UL MU events, in order to scale power as long as UL MU PPDUs arrive
   for (auto const& it : rxPower)
     {
       WifiSpectrumBand band = it.first;
@@ -350,28 +353,32 @@ InterferenceHelper::UpdateEvent (Ptr<Event> event, const RxPowerWattPerChannelBa
           i->second.AddPower (it.second);
         }
     }
-    event->UpdateRxPowerW (rxPower);
+  event->UpdateRxPowerW (rxPower);
 }
 
 double
-InterferenceHelper::CalculateSnr (double signal, double noiseInterference, uint16_t channelWidth, uint8_t nss) const
+InterferenceHelper::CalculateSnr (double signal, double noiseInterference, uint16_t channelWidth,
+                                  uint8_t nss) const
 {
   NS_LOG_FUNCTION (this << signal << noiseInterference << channelWidth << +nss);
-  //thermal noise at 290K in J/s = W
+  // thermal noise at 290K in J/s = W
   static const double BOLTZMANN = 1.3803e-23;
-  //Nt is the power of thermal noise in W
+  // Nt is the power of thermal noise in W
   double Nt = BOLTZMANN * 290 * channelWidth * 1e6;
-  //receiver noise Floor (W) which accounts for thermal noise and non-idealities of the receiver
+  // receiver noise Floor (W) which accounts for thermal noise and non-idealities of the receiver
   double noiseFloor = m_noiseFigure * Nt;
   double noise = noiseFloor + noiseInterference;
-  double snr = signal / noise; //linear scale
-  NS_LOG_DEBUG ("bandwidth(MHz)=" << channelWidth << ", signal(W)= " << signal << ", noise(W)=" << noiseFloor << ", interference(W)=" << noiseInterference << ", snr=" << RatioToDb(snr) << "dB");
+  double snr = signal / noise; // linear scale
+  NS_LOG_DEBUG ("bandwidth(MHz)=" << channelWidth << ", signal(W)= " << signal << ", noise(W)="
+                                  << noiseFloor << ", interference(W)=" << noiseInterference
+                                  << ", snr=" << RatioToDb (snr) << "dB");
   if (m_errorRateModel->IsAwgn ())
     {
       double gain = 1;
       if (m_numRxAntennas > nss)
         {
-          gain = static_cast<double> (m_numRxAntennas) / nss; //compute gain offered by diversity for AWGN
+          gain = static_cast<double> (m_numRxAntennas)
+                 / nss; // compute gain offered by diversity for AWGN
         }
       NS_LOG_DEBUG ("SNR improvement thanks to diversity: " << 10 * std::log10 (gain) << "dB");
       snr *= gain;
@@ -380,7 +387,8 @@ InterferenceHelper::CalculateSnr (double signal, double noiseInterference, uint1
 }
 
 double
-InterferenceHelper::CalculateNoiseInterferenceW (Ptr<Event> event, NiChangesPerBand *nis, WifiSpectrumBand band) const
+InterferenceHelper::CalculateNoiseInterferenceW (Ptr<Event> event, NiChangesPerBand* nis,
+                                                 WifiSpectrumBand band) const
 {
   NS_LOG_FUNCTION (this << band.first << band.second);
   auto firstPower_it = m_firstPowerPerBand.find (band);
@@ -395,7 +403,8 @@ InterferenceHelper::CalculateNoiseInterferenceW (Ptr<Event> event, NiChangesPerB
     }
   it = niIt->second.find (event->GetStartTime ());
   NS_ASSERT (it != niIt->second.end ());
-  for (; it != niIt->second.end () && it->second.GetEvent () != event; ++it);
+  for (; it != niIt->second.end () && it->second.GetEvent () != event; ++it)
+    ;
   NiChanges ni;
   ni.emplace (event->GetStartTime (), NiChange (0, event));
   while (++it != niIt->second.end () && it->second.GetEvent () != event)
@@ -403,13 +412,16 @@ InterferenceHelper::CalculateNoiseInterferenceW (Ptr<Event> event, NiChangesPerB
       ni.insert (*it);
     }
   ni.emplace (event->GetEndTime (), NiChange (0, event));
-  nis->insert ({band, ni});
-  NS_ASSERT_MSG (noiseInterferenceW >= 0, "CalculateNoiseInterferenceW returns negative value " << noiseInterferenceW);
+  nis->insert ({ band, ni });
+  NS_ASSERT_MSG (noiseInterferenceW >= 0,
+                 "CalculateNoiseInterferenceW returns negative value " << noiseInterferenceW);
   return noiseInterferenceW;
 }
 
 double
-InterferenceHelper::CalculateChunkSuccessRate (double snir, Time duration, WifiMode mode, const WifiTxVector& txVector, WifiPpduField field) const
+InterferenceHelper::CalculateChunkSuccessRate (double snir, Time duration, WifiMode mode,
+                                               const WifiTxVector& txVector,
+                                               WifiPpduField field) const
 {
   if (duration.IsZero ())
     {
@@ -417,12 +429,15 @@ InterferenceHelper::CalculateChunkSuccessRate (double snir, Time duration, WifiM
     }
   uint64_t rate = mode.GetDataRate (txVector.GetChannelWidth ());
   uint64_t nbits = static_cast<uint64_t> (rate * duration.GetSeconds ());
-  double csr = m_errorRateModel->GetChunkSuccessRate (mode, txVector, snir, nbits, m_numRxAntennas, field);
+  double csr
+      = m_errorRateModel->GetChunkSuccessRate (mode, txVector, snir, nbits, m_numRxAntennas, field);
   return csr;
 }
 
 double
-InterferenceHelper::CalculatePayloadChunkSuccessRate (double snir, Time duration, const WifiTxVector& txVector, uint16_t staId) const
+InterferenceHelper::CalculatePayloadChunkSuccessRate (double snir, Time duration,
+                                                      const WifiTxVector& txVector,
+                                                      uint16_t staId) const
 {
   if (duration.IsZero ())
     {
@@ -431,26 +446,31 @@ InterferenceHelper::CalculatePayloadChunkSuccessRate (double snir, Time duration
   WifiMode mode = txVector.GetMode (staId);
   uint64_t rate = mode.GetDataRate (txVector, staId);
   uint64_t nbits = static_cast<uint64_t> (rate * duration.GetSeconds ());
-  nbits /= txVector.GetNss (staId); //divide effective number of bits by NSS to achieve same chunk error rate as SISO for AWGN
-  double csr = m_errorRateModel->GetChunkSuccessRate (mode, txVector, snir, nbits, m_numRxAntennas, WIFI_PPDU_FIELD_DATA, staId);
+  nbits /= txVector.GetNss (staId); // divide effective number of bits by NSS to achieve same chunk
+                                    // error rate as SISO for AWGN
+  double csr = m_errorRateModel->GetChunkSuccessRate (mode, txVector, snir, nbits, m_numRxAntennas,
+                                                      WIFI_PPDU_FIELD_DATA, staId);
   return csr;
 }
 
 double
 InterferenceHelper::CalculatePayloadPer (Ptr<const Event> event, uint16_t channelWidth,
-                                         NiChangesPerBand *nis, WifiSpectrumBand band,
+                                         NiChangesPerBand* nis, WifiSpectrumBand band,
                                          uint16_t staId, std::pair<Time, Time> window) const
 {
-  NS_LOG_FUNCTION (this << channelWidth << band.first << band.second << staId << window.first << window.second);
+  NS_LOG_FUNCTION (this << channelWidth << band.first << band.second << staId << window.first
+                        << window.second);
   double psr = 1.0; /* Packet Success Rate */
   const auto& niIt = nis->find (band)->second;
   auto j = niIt.cbegin ();
   Time previous = j->first;
   WifiMode payloadMode = event->GetTxVector ().GetMode (staId);
   Time phyPayloadStart = j->first;
-  if (event->GetPpdu ()->GetType () != WIFI_PPDU_TYPE_UL_MU) //j->first corresponds to the start of the UL-OFDMA payload
+  if (event->GetPpdu ()->GetType ()
+      != WIFI_PPDU_TYPE_UL_MU) // j->first corresponds to the start of the UL-OFDMA payload
     {
-      phyPayloadStart = j->first + WifiPhy::CalculatePhyPreambleAndHeaderDuration (event->GetTxVector ());
+      phyPayloadStart
+          = j->first + WifiPhy::CalculatePhyPreambleAndHeaderDuration (event->GetTxVector ());
     }
   Time windowStart = phyPayloadStart + window.first;
   Time windowEnd = phyPayloadStart + window.second;
@@ -461,24 +481,31 @@ InterferenceHelper::CalculatePayloadPer (Ptr<const Event> event, uint16_t channe
       Time current = j->first;
       NS_LOG_DEBUG ("previous= " << previous << ", current=" << current);
       NS_ASSERT (current >= previous);
-      double snr = CalculateSnr (powerW, noiseInterferenceW, channelWidth, event->GetTxVector ().GetNss (staId));
-      //Case 1: Both previous and current point to the windowed payload
+      double snr = CalculateSnr (powerW, noiseInterferenceW, channelWidth,
+                                 event->GetTxVector ().GetNss (staId));
+      // Case 1: Both previous and current point to the windowed payload
       if (previous >= windowStart)
         {
-          psr *= CalculatePayloadChunkSuccessRate (snr, Min (windowEnd, current) - previous, event->GetTxVector (), staId);
-          NS_LOG_DEBUG ("Both previous and current point to the windowed payload: mode=" << payloadMode << ", psr=" << psr);
+          psr *= CalculatePayloadChunkSuccessRate (snr, Min (windowEnd, current) - previous,
+                                                   event->GetTxVector (), staId);
+          NS_LOG_DEBUG ("Both previous and current point to the windowed payload: mode="
+                        << payloadMode << ", psr=" << psr);
         }
-      //Case 2: previous is before windowed payload and current is in the windowed payload
+      // Case 2: previous is before windowed payload and current is in the windowed payload
       else if (current >= windowStart)
         {
-          psr *= CalculatePayloadChunkSuccessRate (snr, Min (windowEnd, current) - windowStart, event->GetTxVector (), staId);
-          NS_LOG_DEBUG ("previous is before windowed payload and current is in the windowed payload: mode=" << payloadMode << ", psr=" << psr);
+          psr *= CalculatePayloadChunkSuccessRate (snr, Min (windowEnd, current) - windowStart,
+                                                   event->GetTxVector (), staId);
+          NS_LOG_DEBUG (
+              "previous is before windowed payload and current is in the windowed payload: mode="
+              << payloadMode << ", psr=" << psr);
         }
       noiseInterferenceW = j->second.GetPower () - powerW;
       previous = j->first;
       if (previous > windowEnd)
         {
-          NS_LOG_DEBUG ("Stop: new previous=" << previous << " after time window end=" << windowEnd);
+          NS_LOG_DEBUG ("Stop: new previous=" << previous
+                                              << " after time window end=" << windowEnd);
           break;
         }
     }
@@ -487,9 +514,9 @@ InterferenceHelper::CalculatePayloadPer (Ptr<const Event> event, uint16_t channe
 }
 
 double
-InterferenceHelper::CalculatePhyHeaderSectionPsr (Ptr<const Event> event, NiChangesPerBand *nis,
-                                                  uint16_t channelWidth, WifiSpectrumBand band,
-                                                  PhyEntity::PhyHeaderSections phyHeaderSections) const
+InterferenceHelper::CalculatePhyHeaderSectionPsr (
+    Ptr<const Event> event, NiChangesPerBand* nis, uint16_t channelWidth, WifiSpectrumBand band,
+    PhyEntity::PhyHeaderSections phyHeaderSections) const
 {
   NS_LOG_FUNCTION (this << band.first << band.second);
   double psr = 1.0; /* Packet Success Rate */
@@ -498,7 +525,7 @@ InterferenceHelper::CalculatePhyHeaderSectionPsr (Ptr<const Event> event, NiChan
 
   NS_ASSERT (!phyHeaderSections.empty ());
   Time stopLastSection = Seconds (0);
-  for (const auto & section : phyHeaderSections)
+  for (const auto& section : phyHeaderSections)
     {
       stopLastSection = Max (stopLastSection, section.second.first.second);
     }
@@ -512,7 +539,7 @@ InterferenceHelper::CalculatePhyHeaderSectionPsr (Ptr<const Event> event, NiChan
       NS_LOG_DEBUG ("previous= " << previous << ", current=" << current);
       NS_ASSERT (current >= previous);
       double snr = CalculateSnr (powerW, noiseInterferenceW, channelWidth, 1);
-      for (const auto & section : phyHeaderSections)
+      for (const auto& section : phyHeaderSections)
         {
           Time start = section.second.first.first;
           Time stop = section.second.first.second;
@@ -522,9 +549,12 @@ InterferenceHelper::CalculatePhyHeaderSectionPsr (Ptr<const Event> event, NiChan
               Time duration = Min (stop, current) - Max (start, previous);
               if (duration.IsStrictlyPositive ())
                 {
-                  psr *= CalculateChunkSuccessRate (snr, duration, section.second.second, event->GetTxVector (), section.first);
-                  NS_LOG_DEBUG ("Current NI change in " << section.first << " [" << start << ", " << stop << "] for "
-                                << duration.As (Time::NS) << ": mode=" << section.second.second << ", psr=" << psr);
+                  psr *= CalculateChunkSuccessRate (snr, duration, section.second.second,
+                                                    event->GetTxVector (), section.first);
+                  NS_LOG_DEBUG ("Current NI change in "
+                                << section.first << " [" << start << ", " << stop << "] for "
+                                << duration.As (Time::NS) << ": mode=" << section.second.second
+                                << ", psr=" << psr);
                 }
             }
         }
@@ -532,7 +562,8 @@ InterferenceHelper::CalculatePhyHeaderSectionPsr (Ptr<const Event> event, NiChan
       previous = j->first;
       if (previous > stopLastSection)
         {
-          NS_LOG_DEBUG ("Stop: new previous=" << previous << " after stop of last section=" << stopLastSection);
+          NS_LOG_DEBUG ("Stop: new previous=" << previous
+                                              << " after stop of last section=" << stopLastSection);
           break;
         }
     }
@@ -540,7 +571,7 @@ InterferenceHelper::CalculatePhyHeaderSectionPsr (Ptr<const Event> event, NiChan
 }
 
 double
-InterferenceHelper::CalculatePhyHeaderPer (Ptr<const Event> event, NiChangesPerBand *nis,
+InterferenceHelper::CalculatePhyHeaderPer (Ptr<const Event> event, NiChangesPerBand* nis,
                                            uint16_t channelWidth, WifiSpectrumBand band,
                                            WifiPpduField header) const
 {
@@ -549,7 +580,8 @@ InterferenceHelper::CalculatePhyHeaderPer (Ptr<const Event> event, NiChangesPerB
   auto phyEntity = WifiPhy::GetStaticPhyEntity (event->GetTxVector ().GetModulationClass ());
 
   PhyEntity::PhyHeaderSections sections;
-  for (const auto & section : phyEntity->GetPhyHeaderSections (event->GetTxVector (), niIt.begin ()->first))
+  for (const auto& section :
+       phyEntity->GetPhyHeaderSections (event->GetTxVector (), niIt.begin ()->first))
     {
       if (section.first == header)
         {
@@ -566,15 +598,15 @@ InterferenceHelper::CalculatePhyHeaderPer (Ptr<const Event> event, NiChangesPerB
 }
 
 struct PhyEntity::SnrPer
-InterferenceHelper::CalculatePayloadSnrPer (Ptr<Event> event, uint16_t channelWidth, WifiSpectrumBand band,
-                                            uint16_t staId, std::pair<Time, Time> relativeMpduStartStop) const
+InterferenceHelper::CalculatePayloadSnrPer (Ptr<Event> event, uint16_t channelWidth,
+                                            WifiSpectrumBand band, uint16_t staId,
+                                            std::pair<Time, Time> relativeMpduStartStop) const
 {
-  NS_LOG_FUNCTION (this << channelWidth << band.first << band.second << staId << relativeMpduStartStop.first << relativeMpduStartStop.second);
+  NS_LOG_FUNCTION (this << channelWidth << band.first << band.second << staId
+                        << relativeMpduStartStop.first << relativeMpduStartStop.second);
   NiChangesPerBand ni;
   double noiseInterferenceW = CalculateNoiseInterferenceW (event, &ni, band);
-  double snr = CalculateSnr (event->GetRxPowerW (band),
-                             noiseInterferenceW,
-                             channelWidth,
+  double snr = CalculateSnr (event->GetRxPowerW (band), noiseInterferenceW, channelWidth,
                              event->GetTxVector ().GetNss (staId));
 
   /* calculate the SNIR at the start of the MPDU (located through windowing) and accumulate
@@ -586,28 +618,23 @@ InterferenceHelper::CalculatePayloadSnrPer (Ptr<Event> event, uint16_t channelWi
 }
 
 double
-InterferenceHelper::CalculateSnr (Ptr<Event> event, uint16_t channelWidth, uint8_t nss, WifiSpectrumBand band) const
+InterferenceHelper::CalculateSnr (Ptr<Event> event, uint16_t channelWidth, uint8_t nss,
+                                  WifiSpectrumBand band) const
 {
   NiChangesPerBand ni;
   double noiseInterferenceW = CalculateNoiseInterferenceW (event, &ni, band);
-  double snr = CalculateSnr (event->GetRxPowerW (band),
-                             noiseInterferenceW,
-                             channelWidth,
-                             nss);
+  double snr = CalculateSnr (event->GetRxPowerW (band), noiseInterferenceW, channelWidth, nss);
   return snr;
 }
 
 struct PhyEntity::SnrPer
-InterferenceHelper::CalculatePhyHeaderSnrPer (Ptr<Event> event, uint16_t channelWidth, WifiSpectrumBand band,
-                                              WifiPpduField header) const
+InterferenceHelper::CalculatePhyHeaderSnrPer (Ptr<Event> event, uint16_t channelWidth,
+                                              WifiSpectrumBand band, WifiPpduField header) const
 {
   NS_LOG_FUNCTION (this << band.first << band.second << header);
   NiChangesPerBand ni;
   double noiseInterferenceW = CalculateNoiseInterferenceW (event, &ni, band);
-  double snr = CalculateSnr (event->GetRxPowerW (band),
-                             noiseInterferenceW,
-                             channelWidth,
-                             1);
+  double snr = CalculateSnr (event->GetRxPowerW (band), noiseInterferenceW, channelWidth, 1);
 
   /* calculate the SNIR at the start of the PHY header and accumulate
    * all SNIR changes in the SNIR vector.
@@ -620,7 +647,7 @@ InterferenceHelper::CalculatePhyHeaderSnrPer (Ptr<Event> event, uint16_t channel
 void
 InterferenceHelper::EraseEvents (void)
 {
-  for (auto niIt = m_niChangesPerBand.begin(); niIt != m_niChangesPerBand.end(); ++niIt)
+  for (auto niIt = m_niChangesPerBand.begin (); niIt != m_niChangesPerBand.end (); ++niIt)
     {
       niIt->second.clear ();
       // Always have a zero power noise event in the list
@@ -664,8 +691,8 @@ InterferenceHelper::NotifyRxEnd (Time endTime)
 {
   NS_LOG_FUNCTION (this << endTime);
   m_rxing = false;
-  //Update m_firstPowerPerBand for frame capture
-  for (auto niIt = m_niChangesPerBand.begin(); niIt != m_niChangesPerBand.end(); ++niIt)
+  // Update m_firstPowerPerBand for frame capture
+  for (auto niIt = m_niChangesPerBand.begin (); niIt != m_niChangesPerBand.end (); ++niIt)
     {
       NS_ASSERT (niIt->second.size () > 1);
       auto it = GetPreviousPosition (endTime, niIt);
@@ -674,4 +701,4 @@ InterferenceHelper::NotifyRxEnd (Time endTime)
     }
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -21,8 +21,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class QueueDiscItem;
 
 /**
@@ -31,7 +31,8 @@ class QueueDiscItem;
  * PacketFilter is the abstract base class for filters used by queue discs
  * to classify packets.
  */
-class PacketFilter: public Object {
+class PacketFilter : public Object
+{
 public:
   /**
    * \brief Get the type ID.

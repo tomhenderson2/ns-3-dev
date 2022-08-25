@@ -18,9 +18,11 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include <iostream>
 #include "ns3/bit-serializer.h"
+
 #include "ns3/bit-deserializer.h"
+
+#include <iostream>
 
 using namespace ns3;
 
@@ -45,9 +47,9 @@ using namespace ns3;
 //
 // This example shows the basic operations.
 
-int main ()
+int
+main ()
 {
-
   BitSerializer testBitSerializer1;
 
   // add 7 bits - 0x55 (101 0101)
@@ -64,7 +66,7 @@ int main ()
   std::cout << "Result:    ";
   for (uint8_t i = 0; i < result.size (); i++)
     {
-      std::cout << std::hex << int(result[i]) << " ";
+      std::cout << std::hex << int (result[i]) << " ";
     }
   std::cout << std::endl;
   std::cout << "Expecting: ab c0" << std::endl;
@@ -95,7 +97,7 @@ int main ()
   std::cout << "Result:    ";
   for (uint8_t i = 0; i < result.size (); i++)
     {
-      std::cout << std::hex << int(result[i]) << " ";
+      std::cout << std::hex << int (result[i]) << " ";
     }
   std::cout << std::endl;
   std::cout << "Expecting: a bc" << std::endl;
@@ -118,10 +120,11 @@ int main ()
   uint16_t nibble1 = testBitDeserializer.GetBits (7);
   uint8_t nibble2 = testBitDeserializer.GetBits (3);
   uint8_t nibble3 = testBitDeserializer.GetBits (2);
-//  if you deserialize too many bits you'll get an assert.
-//  uint8_t errorNibble = testBitDeserializer.GetBits (6);
+  //  if you deserialize too many bits you'll get an assert.
+  //  uint8_t errorNibble = testBitDeserializer.GetBits (6);
 
-  std::cout << "Result:    " << std::hex << nibble1 << " " << +nibble2 << " " << +nibble3 << " " << std::endl;
+  std::cout << "Result:    " << std::hex << nibble1 << " " << +nibble2 << " " << +nibble3 << " "
+            << std::endl;
   std::cout << "Expecting: 55 7 0" << std::endl;
 
   return 0;

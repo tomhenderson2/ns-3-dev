@@ -21,35 +21,37 @@
 
 #include "vht-capabilities.h"
 
-namespace ns3 {
-
-VhtCapabilities::VhtCapabilities ()
-  : m_maxMpduLength (0),
-    m_supportedChannelWidthSet (0),
-    m_rxLdpc (0),
-    m_shortGuardIntervalFor80Mhz (0),
-    m_shortGuardIntervalFor160Mhz (0),
-    m_txStbc (0),
-    m_rxStbc (0),
-    m_suBeamformerCapable (0),
-    m_suBeamformeeCapable (0),
-    m_beamformeeStsCapable (0),
-    m_numberOfSoundingDimensions (0),
-    m_muBeamformerCapable (0),
-    m_muBeamformeeCapable (0),
-    m_vhtTxopPs (0),
-    m_htcVhtCapable (0),
-    m_maxAmpduLengthExponent (0),
-    m_vhtLinkAdaptationCapable (0),
-    m_rxAntennaPatternConsistency (0),
-    m_txAntennaPatternConsistency (0),
-    m_rxHighestSupportedLongGuardIntervalDataRate (0),
-    m_txHighestSupportedLongGuardIntervalDataRate (0),
-    m_vhtSupported (0)
+namespace ns3
 {
-  m_rxMcsMap.resize (8,0);
-  m_txMcsMap.resize (8,0);
-  for (uint8_t i = 0; i < 8; i++) //set to 3 by default, i.e. #spatial streams not supported. 0 means supported up to MCS 7, not what we want to imply at this stage.
+VhtCapabilities::VhtCapabilities ()
+    : m_maxMpduLength (0)
+    , m_supportedChannelWidthSet (0)
+    , m_rxLdpc (0)
+    , m_shortGuardIntervalFor80Mhz (0)
+    , m_shortGuardIntervalFor160Mhz (0)
+    , m_txStbc (0)
+    , m_rxStbc (0)
+    , m_suBeamformerCapable (0)
+    , m_suBeamformeeCapable (0)
+    , m_beamformeeStsCapable (0)
+    , m_numberOfSoundingDimensions (0)
+    , m_muBeamformerCapable (0)
+    , m_muBeamformeeCapable (0)
+    , m_vhtTxopPs (0)
+    , m_htcVhtCapable (0)
+    , m_maxAmpduLengthExponent (0)
+    , m_vhtLinkAdaptationCapable (0)
+    , m_rxAntennaPatternConsistency (0)
+    , m_txAntennaPatternConsistency (0)
+    , m_rxHighestSupportedLongGuardIntervalDataRate (0)
+    , m_txHighestSupportedLongGuardIntervalDataRate (0)
+    , m_vhtSupported (0)
+{
+  m_rxMcsMap.resize (8, 0);
+  m_txMcsMap.resize (8, 0);
+  for (uint8_t i = 0; i < 8;
+       i++) // set to 3 by default, i.e. #spatial streams not supported. 0 means supported up to MCS
+            // 7, not what we want to imply at this stage.
     {
       m_rxMcsMap[i] = 3;
       m_txMcsMap[i] = 3;
@@ -71,7 +73,7 @@ VhtCapabilities::SetVhtSupported (uint8_t vhtSupported)
 uint8_t
 VhtCapabilities::GetInformationFieldSize () const
 {
-  //we should not be here if VHT is not supported
+  // we should not be here if VHT is not supported
   NS_ASSERT (m_vhtSupported > 0);
   return 12;
 }
@@ -101,15 +103,14 @@ VhtCapabilities::SerializeInformationField (Buffer::Iterator start) const
 {
   if (m_vhtSupported == 1)
     {
-      //write the corresponding value for each bit
+      // write the corresponding value for each bit
       start.WriteHtolsbU32 (GetVhtCapabilitiesInfo ());
       start.WriteHtolsbU64 (GetSupportedMcsAndNssSet ());
     }
 }
 
 uint8_t
-VhtCapabilities::DeserializeInformationField (Buffer::Iterator start,
-                                              uint8_t length)
+VhtCapabilities::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
 {
   Buffer::Iterator i = start;
   uint32_t vhtinfo = i.ReadLsbtohU32 ();
@@ -197,7 +198,7 @@ VhtCapabilities::GetSupportedMcsAndNssSet () const
       n = i * 2;
       val |= (static_cast<uint64_t> (m_rxMcsMap[i]) & 0x03) << n;
     }
-  val |=  (static_cast<uint64_t> (m_rxHighestSupportedLongGuardIntervalDataRate) & 0x1fff) << 16;
+  val |= (static_cast<uint64_t> (m_rxHighestSupportedLongGuardIntervalDataRate) & 0x1fff) << 16;
   for (uint8_t i = 0; i < 8; i++)
     {
       n = (i * 2) + 32;
@@ -279,17 +280,17 @@ VhtCapabilities::SetMaxAmpduLength (uint32_t maxampdulength)
 void
 VhtCapabilities::SetRxMcsMap (uint8_t mcs, uint8_t nss)
 {
-  //MCS index should be at least 7 and should not exceed 9
+  // MCS index should be at least 7 and should not exceed 9
   NS_ASSERT (mcs >= 7 && mcs <= 9);
-  m_rxMcsMap[nss - 1] = mcs - 7; //1 = MCS 8; 2 = MCS 9
+  m_rxMcsMap[nss - 1] = mcs - 7; // 1 = MCS 8; 2 = MCS 9
 }
 
 void
 VhtCapabilities::SetTxMcsMap (uint8_t mcs, uint8_t nss)
 {
-  //MCS index should be at least 7 and should not exceed 9
+  // MCS index should be at least 7 and should not exceed 9
   NS_ASSERT (mcs >= 7 && mcs <= 9);
-  m_txMcsMap[nss - 1] = mcs - 7; //1 = MCS 8; 2 = MCS 9
+  m_txMcsMap[nss - 1] = mcs - 7; // 1 = MCS 8; 2 = MCS 9
 }
 
 bool
@@ -393,7 +394,7 @@ VhtCapabilities::GetMaxAmpduLength (void) const
 bool
 VhtCapabilities::IsSupportedMcs (uint8_t mcs, uint8_t nss) const
 {
-  //The MCS index starts at 0 and NSS starts at 1
+  // The MCS index starts at 0 and NSS starts at 1
   if (mcs <= 7 && m_rxMcsMap[nss - 1] < 3)
     {
       return true;
@@ -415,12 +416,13 @@ VhtCapabilities::GetRxHighestSupportedLgiDataRate () const
   return m_rxHighestSupportedLongGuardIntervalDataRate;
 }
 
-std::ostream &
-operator << (std::ostream &os, const VhtCapabilities &vhtCapabilities)
+std::ostream&
+operator<< (std::ostream& os, const VhtCapabilities& vhtCapabilities)
 {
-  os <<  vhtCapabilities.GetVhtCapabilitiesInfo () << "|" << vhtCapabilities.GetSupportedMcsAndNssSet ();
+  os << vhtCapabilities.GetVhtCapabilitiesInfo () << "|"
+     << vhtCapabilities.GetSupportedMcsAndNssSet ();
 
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

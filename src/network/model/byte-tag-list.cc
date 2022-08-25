@@ -18,17 +18,19 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "byte-tag-list.h"
+
 #include "ns3/log.h"
-#include <vector>
+
 #include <cstring>
 #include <limits>
+#include <vector>
 
 #define USE_FREE_LIST 1
 #define FREE_LIST_SIZE 1000
 #define OFFSET_MAX (std::numeric_limits<int32_t>::max ())
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ByteTagList");
 
 /**
@@ -38,10 +40,11 @@ NS_LOG_COMPONENT_DEFINE ("ByteTagList");
  *
  * This structure is only used by ByteTagList and should not be accessed directly.
  */
-struct ByteTagListData {
-  uint32_t size;   //!< size of the data
-  uint32_t count;  //!< use counter (for smart deallocation)
-  uint32_t dirty;  //!< number of bytes actually in use
+struct ByteTagListData
+{
+  uint32_t size; //!< size of the data
+  uint32_t count; //!< use counter (for smart deallocation)
+  uint32_t dirty; //!< number of bytes actually in use
   uint8_t data[4]; //!< data
 };
 
@@ -53,7 +56,7 @@ struct ByteTagListData {
  *
  * Internal use only.
  */
-static class ByteTagListDataFreeList : public std::vector<struct ByteTagListData *>
+static class ByteTagListDataFreeList : public std::vector<struct ByteTagListData*>
 {
 public:
   ~ByteTagListDataFreeList ();
@@ -63,17 +66,16 @@ static uint32_t g_maxSize = 0; //!< maximum data size (used for allocation)
 ByteTagListDataFreeList::~ByteTagListDataFreeList ()
 {
   NS_LOG_FUNCTION (this);
-  for (ByteTagListDataFreeList::iterator i = begin ();
-       i != end (); i++)
+  for (ByteTagListDataFreeList::iterator i = begin (); i != end (); i++)
     {
-      uint8_t *buffer = (uint8_t *)(*i);
-      delete [] buffer;
+      uint8_t* buffer = (uint8_t*)(*i);
+      delete[] buffer;
     }
 }
 #endif /* USE_FREE_LIST */
 
 ByteTagList::Iterator::Item::Item (TagBuffer buf_)
-  : buf (buf_)
+    : buf (buf_)
 {
   NS_LOG_FUNCTION (this << &buf_);
 }
@@ -88,7 +90,7 @@ struct ByteTagList::Iterator::Item
 ByteTagList::Iterator::Next (void)
 {
   NS_ASSERT (HasNext ());
-  struct Item item = Item (TagBuffer (m_current+16, m_end));
+  struct Item item = Item (TagBuffer (m_current + 16, m_end));
   item.tid.SetUid (m_nextTid);
   item.size = m_nextSize;
   item.start = std::max (m_nextStart, m_offsetStart);
@@ -119,12 +121,13 @@ ByteTagList::Iterator::PrepareForNext (void)
         }
     }
 }
-ByteTagList::Iterator::Iterator (uint8_t *start, uint8_t *end, int32_t offsetStart, int32_t offsetEnd, int32_t adjustment)
-  : m_current (start),
-    m_end (end),
-    m_offsetStart (offsetStart),
-    m_offsetEnd (offsetEnd),
-    m_adjustment (adjustment)
+ByteTagList::Iterator::Iterator (uint8_t* start, uint8_t* end, int32_t offsetStart,
+                                 int32_t offsetEnd, int32_t adjustment)
+    : m_current (start)
+    , m_end (end)
+    , m_offsetStart (offsetStart)
+    , m_offsetEnd (offsetEnd)
+    , m_adjustment (adjustment)
 {
   NS_LOG_FUNCTION (this << &start << &end << offsetStart << offsetEnd << adjustment);
   PrepareForNext ();
@@ -137,22 +140,21 @@ ByteTagList::Iterator::GetOffsetStart (void) const
   return m_offsetStart;
 }
 
-
 ByteTagList::ByteTagList ()
-  : m_minStart (INT32_MAX),
-    m_maxEnd (INT32_MIN),
-    m_adjustment (0),
-    m_used (0),
-    m_data (0)
+    : m_minStart (INT32_MAX)
+    , m_maxEnd (INT32_MIN)
+    , m_adjustment (0)
+    , m_used (0)
+    , m_data (0)
 {
   NS_LOG_FUNCTION (this);
 }
-ByteTagList::ByteTagList (const ByteTagList &o)
-  : m_minStart (o.m_minStart),
-    m_maxEnd (o.m_maxEnd),
-    m_adjustment (o.m_adjustment),
-    m_used (o.m_used),
-    m_data (o.m_data)
+ByteTagList::ByteTagList (const ByteTagList& o)
+    : m_minStart (o.m_minStart)
+    , m_maxEnd (o.m_maxEnd)
+    , m_adjustment (o.m_adjustment)
+    , m_used (o.m_used)
+    , m_data (o.m_data)
 {
   NS_LOG_FUNCTION (this << &o);
   if (m_data != 0)
@@ -160,8 +162,8 @@ ByteTagList::ByteTagList (const ByteTagList &o)
       m_data->count++;
     }
 }
-ByteTagList &
-ByteTagList::operator = (const ByteTagList &o)
+ByteTagList&
+ByteTagList::operator= (const ByteTagList& o)
 {
   if (this == &o)
     {
@@ -199,16 +201,14 @@ ByteTagList::Add (TypeId tid, uint32_t bufferSize, int32_t start, int32_t end)
       m_data = Allocate (spaceNeeded);
       m_used = 0;
     }
-  else if (m_data->size < spaceNeeded ||
-           (m_data->count != 1 && m_data->dirty != m_used))
+  else if (m_data->size < spaceNeeded || (m_data->count != 1 && m_data->dirty != m_used))
     {
-      struct ByteTagListData *newData = Allocate (spaceNeeded);
+      struct ByteTagListData* newData = Allocate (spaceNeeded);
       std::memcpy (&newData->data, &m_data->data, m_used);
       Deallocate (m_data);
       m_data = newData;
     }
-  TagBuffer tag = TagBuffer (&m_data->data[m_used],
-                             &m_data->data[spaceNeeded]);
+  TagBuffer tag = TagBuffer (&m_data->data[m_used], &m_data->data[spaceNeeded]);
   tag.WriteU32 (tid.GetUid ());
   tag.WriteU32 (bufferSize);
   tag.WriteU32 (start - m_adjustment);
@@ -227,7 +227,7 @@ ByteTagList::Add (TypeId tid, uint32_t bufferSize, int32_t start, int32_t end)
 }
 
 void
-ByteTagList::Add (const ByteTagList &o)
+ByteTagList::Add (const ByteTagList& o)
 {
   NS_LOG_FUNCTION (this << &o);
   ByteTagList::Iterator i = o.BeginAll ();
@@ -341,13 +341,13 @@ ByteTagList::AddAtStart (int32_t prependOffset)
 
 #ifdef USE_FREE_LIST
 
-struct ByteTagListData *
+struct ByteTagListData*
 ByteTagList::Allocate (uint32_t size)
 {
   NS_LOG_FUNCTION (this << size);
   while (!g_freeList.empty ())
     {
-      struct ByteTagListData *data = g_freeList.back ();
+      struct ByteTagListData* data = g_freeList.back ();
       g_freeList.pop_back ();
       NS_ASSERT (data != 0);
       if (data->size >= size)
@@ -356,11 +356,11 @@ ByteTagList::Allocate (uint32_t size)
           data->dirty = 0;
           return data;
         }
-      uint8_t *buffer = (uint8_t *)data;
-      delete [] buffer;
+      uint8_t* buffer = (uint8_t*)data;
+      delete[] buffer;
     }
-  uint8_t *buffer = new uint8_t [std::max (size, g_maxSize) + sizeof (struct ByteTagListData) - 4];
-  struct ByteTagListData *data = (struct ByteTagListData *)buffer;
+  uint8_t* buffer = new uint8_t[std::max (size, g_maxSize) + sizeof (struct ByteTagListData) - 4];
+  struct ByteTagListData* data = (struct ByteTagListData*)buffer;
   data->count = 1;
   data->size = size;
   data->dirty = 0;
@@ -368,7 +368,7 @@ ByteTagList::Allocate (uint32_t size)
 }
 
 void
-ByteTagList::Deallocate (struct ByteTagListData *data)
+ByteTagList::Deallocate (struct ByteTagListData* data)
 {
   NS_LOG_FUNCTION (this << data);
   if (data == 0)
@@ -379,11 +379,10 @@ ByteTagList::Deallocate (struct ByteTagListData *data)
   data->count--;
   if (data->count == 0)
     {
-      if (g_freeList.size () > FREE_LIST_SIZE ||
-          data->size < g_maxSize)
+      if (g_freeList.size () > FREE_LIST_SIZE || data->size < g_maxSize)
         {
-          uint8_t *buffer = (uint8_t *)data;
-          delete [] buffer;
+          uint8_t* buffer = (uint8_t*)data;
+          delete[] buffer;
         }
       else
         {
@@ -394,12 +393,12 @@ ByteTagList::Deallocate (struct ByteTagListData *data)
 
 #else /* USE_FREE_LIST */
 
-struct ByteTagListData *
+struct ByteTagListData*
 ByteTagList::Allocate (uint32_t size)
 {
   NS_LOG_FUNCTION (this << size);
-  uint8_t *buffer = new uint8_t [size + sizeof (struct ByteTagListData) - 4];
-  struct ByteTagListData *data = (struct ByteTagListData *)buffer;
+  uint8_t* buffer = new uint8_t[size + sizeof (struct ByteTagListData) - 4];
+  struct ByteTagListData* data = (struct ByteTagListData*)buffer;
   data->count = 1;
   data->size = size;
   data->dirty = 0;
@@ -407,7 +406,7 @@ ByteTagList::Allocate (uint32_t size)
 }
 
 void
-ByteTagList::Deallocate (struct ByteTagListData *data)
+ByteTagList::Deallocate (struct ByteTagListData* data)
 {
   NS_LOG_FUNCTION (this << data);
   if (data == 0)
@@ -417,8 +416,8 @@ ByteTagList::Deallocate (struct ByteTagListData *data)
   data->count--;
   if (data->count == 0)
     {
-      uint8_t *buffer = (uint8_t *)data;
-      delete [] buffer;
+      uint8_t* buffer = (uint8_t*)data;
+      delete[] buffer;
     }
 }
 
@@ -440,13 +439,13 @@ ByteTagList::GetSerializedSize (void) const
       ByteTagList::Iterator::Item item = i.Next ();
 
       // TypeId hash; ensure size is multiple of 4 bytes
-      uint32_t hashSize = (sizeof (TypeId::hash_t)+3) & (~3);
+      uint32_t hashSize = (sizeof (TypeId::hash_t) + 3) & (~3);
       size += hashSize;
 
       size += 3 * 4; // size, start, end
 
       // tag data; ensure size is multiple of 4 bytes
-      uint32_t tagWordSize = (item.size+3) & (~3);
+      uint32_t tagWordSize = (item.size + 3) & (~3);
       size += tagWordSize;
     }
 
@@ -482,7 +481,7 @@ ByteTagList::Serialize (uint32_t* buffer, uint32_t maxSize) const
       NS_LOG_INFO ("Serializing " << item.tid);
 
       // ensure size is multiple of 4 bytes for 4 byte boundaries
-      uint32_t hashSize = (sizeof (TypeId::hash_t)+3) & (~3);
+      uint32_t hashSize = (sizeof (TypeId::hash_t) + 3) & (~3);
       if (size + hashSize <= maxSize)
         {
           TypeId::hash_t tid = item.tid.GetHash ();
@@ -526,11 +525,11 @@ ByteTagList::Serialize (uint32_t* buffer, uint32_t maxSize) const
         }
 
       // ensure size is multiple of 4 bytes for 4 byte boundaries
-      uint32_t tagWordSize = (item.size+3) & (~3);
+      uint32_t tagWordSize = (item.size + 3) & (~3);
 
       if (size + tagWordSize <= maxSize)
         {
-          item.buf.Read (reinterpret_cast<uint8_t *> (p), item.size);
+          item.buf.Read (reinterpret_cast<uint8_t*> (p), item.size);
           size += tagWordSize;
           p += tagWordSize / 4;
         }
@@ -559,9 +558,9 @@ ByteTagList::Deserialize (const uint32_t* buffer, uint32_t size)
 
   NS_LOG_INFO ("Deserializing number of tags " << numberTagData);
 
-  for(uint32_t i = 0; i < numberTagData; ++i)
+  for (uint32_t i = 0; i < numberTagData; ++i)
     {
-      uint32_t hashSize = (sizeof (TypeId::hash_t)+3) & (~3);
+      uint32_t hashSize = (sizeof (TypeId::hash_t) + 3) & (~3);
       NS_ASSERT (sizeCheck >= hashSize);
       TypeId::hash_t hash;
       memcpy (&hash, p, sizeof (TypeId::hash_t));
@@ -584,10 +583,10 @@ ByteTagList::Deserialize (const uint32_t* buffer, uint32_t size)
 
       NS_ASSERT (sizeCheck >= bufferSize);
       TagBuffer buf = Add (tid, bufferSize, start, end);
-      buf.Write ( reinterpret_cast<const uint8_t *> (p), bufferSize);
+      buf.Write (reinterpret_cast<const uint8_t*> (p), bufferSize);
 
       // ensure 4 byte boundary
-      uint32_t tagSizeBytes = (bufferSize+3) & (~3);
+      uint32_t tagSizeBytes = (bufferSize + 3) & (~3);
       sizeCheck -= tagSizeBytes;
       p += tagSizeBytes / 4;
     }

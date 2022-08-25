@@ -20,22 +20,19 @@
 
 #include "uan-mac.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (UanMac);
 
 UanMac::UanMac ()
-  : m_txModeIndex (0)
+    : m_txModeIndex (0)
 {
-
 }
 
-TypeId UanMac::GetTypeId (void)
+TypeId
+UanMac::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UanMac")
-    .SetParent<Object> ()
-    .SetGroupName ("Uan")
-  ;
+  static TypeId tid = TypeId ("ns3::UanMac").SetParent<Object> ().SetGroupName ("Uan");
   return tid;
 }
 
@@ -60,7 +57,7 @@ UanMac::GetAddress (void)
 void
 UanMac::SetAddress (Mac8Address addr)
 {
-  m_address=addr;
+  m_address = addr;
 }
 
 Address

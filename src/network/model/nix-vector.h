@@ -21,12 +21,12 @@
 #ifndef NIX_VECTOR_H
 #define NIX_VECTOR_H
 
+#include "ns3/buffer.h"
 #include "ns3/ptr.h"
 #include "ns3/simple-ref-count.h"
-#include "ns3/buffer.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup packet
  *
@@ -73,14 +73,14 @@ public:
    * \param o the NixVector to copy to a new NixVector
    *          using a constructor
    */
-  NixVector (const NixVector &o);
+  NixVector (const NixVector& o);
   /**
    * \return a reference to the assignee
    *
    * \param o the NixVector to copy to a new NixVector using the
    *          equals operator
    */
-  NixVector &operator = (const NixVector &o);
+  NixVector& operator= (const NixVector& o);
   /**
    * \param newBits the neighbor-index to be added to the vector
    * \param numberOfBits the number of bits that newBits contains
@@ -173,7 +173,7 @@ private:
    *
    * \note: this could be greatly simplified by using std::format (but it's C++20).
    */
-  void DumpNixVector (std::ostream &os) const;
+  void DumpNixVector (std::ostream& os) const;
 
   /**
    * \brief Stream insertion operator.
@@ -182,7 +182,7 @@ private:
    * \param nix the Nixvector
    * \returns a reference to the stream
    */
-  friend std::ostream & operator << ( std::ostream &os, const NixVector &nix);
+  friend std::ostream& operator<< (std::ostream& os, const NixVector& nix);
 
   NixBits_t m_nixVector; //!< the actual nix-vector
   uint32_t m_used; //!< For tracking where we are in the nix-vector
@@ -201,7 +201,7 @@ private:
    * \param bitCount bit counter
    * \param os output stream
    */
-  void PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream &os) const;
+  void PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream& os) const;
 };
 } // namespace ns3
 

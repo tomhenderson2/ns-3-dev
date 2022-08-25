@@ -21,15 +21,15 @@
 
 #include "basic-energy-harvester.h"
 
-#include "ns3/log.h"
 #include "ns3/assert.h"
+#include "ns3/log.h"
 #include "ns3/pointer.h"
+#include "ns3/simulator.h"
 #include "ns3/string.h"
 #include "ns3/trace-source-accessor.h"
-#include "ns3/simulator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("BasicEnergyHarvester");
 
 NS_OBJECT_ENSURE_REGISTERED (BasicEnergyHarvester);
@@ -37,30 +37,34 @@ NS_OBJECT_ENSURE_REGISTERED (BasicEnergyHarvester);
 TypeId
 BasicEnergyHarvester::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::BasicEnergyHarvester")
-  .SetParent<EnergyHarvester> ()
-  .SetGroupName ("Energy")
-  .AddConstructor<BasicEnergyHarvester> ()
-  .AddAttribute ("PeriodicHarvestedPowerUpdateInterval",
-                 "Time between two consecutive periodic updates of the harvested power. By default, the value is updated every 1 s",
-                 TimeValue (Seconds (1.0)),
-                 MakeTimeAccessor (&BasicEnergyHarvester::SetHarvestedPowerUpdateInterval,
-                                   &BasicEnergyHarvester::GetHarvestedPowerUpdateInterval),
-                 MakeTimeChecker ())
-  .AddAttribute ("HarvestablePower",
-                 "The harvestable power [Watts] that the energy harvester is allowed to harvest. By default, the model will allow to harvest an amount of power defined by a uniformly distributed random variable in 0 and 2.0 Watts",
-                 StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=2.0]"),
-                 MakePointerAccessor (&BasicEnergyHarvester::m_harvestablePower),
-                 MakePointerChecker<RandomVariableStream> ())
-  .AddTraceSource ("HarvestedPower",
-                   "Harvested power by the BasicEnergyHarvester.",
-                   MakeTraceSourceAccessor (&BasicEnergyHarvester::m_harvestedPower),
-                   "ns3::TracedValueCallback::Double")
-  .AddTraceSource ("TotalEnergyHarvested",
-                   "Total energy harvested by the harvester.",
-                   MakeTraceSourceAccessor (&BasicEnergyHarvester::m_totalEnergyHarvestedJ),
-                   "ns3::TracedValueCallback::Double")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::BasicEnergyHarvester")
+            .SetParent<EnergyHarvester> ()
+            .SetGroupName ("Energy")
+            .AddConstructor<BasicEnergyHarvester> ()
+            .AddAttribute (
+                "PeriodicHarvestedPowerUpdateInterval",
+                "Time between two consecutive periodic updates of the harvested power. By default, "
+                "the value is updated every 1 s",
+                TimeValue (Seconds (1.0)),
+                MakeTimeAccessor (&BasicEnergyHarvester::SetHarvestedPowerUpdateInterval,
+                                  &BasicEnergyHarvester::GetHarvestedPowerUpdateInterval),
+                MakeTimeChecker ())
+            .AddAttribute (
+                "HarvestablePower",
+                "The harvestable power [Watts] that the energy harvester is allowed to harvest. By "
+                "default, the model will allow to harvest an amount of power defined by a "
+                "uniformly distributed random variable in 0 and 2.0 Watts",
+                StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=2.0]"),
+                MakePointerAccessor (&BasicEnergyHarvester::m_harvestablePower),
+                MakePointerChecker<RandomVariableStream> ())
+            .AddTraceSource ("HarvestedPower", "Harvested power by the BasicEnergyHarvester.",
+                             MakeTraceSourceAccessor (&BasicEnergyHarvester::m_harvestedPower),
+                             "ns3::TracedValueCallback::Double")
+            .AddTraceSource (
+                "TotalEnergyHarvested", "Total energy harvested by the harvester.",
+                MakeTraceSourceAccessor (&BasicEnergyHarvester::m_totalEnergyHarvestedJ),
+                "ns3::TracedValueCallback::Double");
   return tid;
 }
 
@@ -110,8 +114,8 @@ void
 BasicEnergyHarvester::UpdateHarvestedPower (void)
 {
   NS_LOG_FUNCTION (this);
-  NS_LOG_DEBUG (Simulator::Now ().As (Time::S)
-                << " BasicEnergyHarvester(" << GetNode ()->GetId () << "): Updating harvesting power.");
+  NS_LOG_DEBUG (Simulator::Now ().As (Time::S) << " BasicEnergyHarvester(" << GetNode ()->GetId ()
+                                               << "): Updating harvesting power.");
 
   Time duration = Simulator::Now () - m_lastHarvestingUpdateTime;
 
@@ -121,10 +125,10 @@ BasicEnergyHarvester::UpdateHarvestedPower (void)
 
   // do not update if simulation has finished
   if (Simulator::IsFinished ())
-  {
-    NS_LOG_DEBUG ("BasicEnergyHarvester: Simulation Finished.");
-    return;
-  }
+    {
+      NS_LOG_DEBUG ("BasicEnergyHarvester: Simulation Finished.");
+      return;
+    }
 
   m_energyHarvestingUpdateEvent.Cancel ();
 
@@ -141,9 +145,8 @@ BasicEnergyHarvester::UpdateHarvestedPower (void)
   // update last harvesting time stamp
   m_lastHarvestingUpdateTime = Simulator::Now ();
 
-  m_energyHarvestingUpdateEvent = Simulator::Schedule (m_harvestedPowerUpdateInterval,
-                                                       &BasicEnergyHarvester::UpdateHarvestedPower,
-                                                       this);
+  m_energyHarvestingUpdateEvent = Simulator::Schedule (
+      m_harvestedPowerUpdateInterval, &BasicEnergyHarvester::UpdateHarvestedPower, this);
 }
 
 void
@@ -153,7 +156,7 @@ BasicEnergyHarvester::DoInitialize (void)
 
   m_lastHarvestingUpdateTime = Simulator::Now ();
 
-  UpdateHarvestedPower ();  // start periodic harvesting update
+  UpdateHarvestedPower (); // start periodic harvesting update
 }
 
 void

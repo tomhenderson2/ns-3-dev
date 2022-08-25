@@ -31,8 +31,8 @@
  * Declaration of ns3::HtPpdu class.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 class WifiPsdu;
 
 /**
@@ -44,7 +44,6 @@ class WifiPsdu;
 class HtPpdu : public OfdmPpdu
 {
 public:
-
   /**
    * HT PHY header (HT-SIG1/2).
    * See section 19.3.9 in IEEE 802.11-2016.
@@ -62,7 +61,7 @@ public:
     static TypeId GetTypeId (void);
 
     TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream &os) const override;
+    void Print (std::ostream& os) const override;
     uint32_t GetSerializedSize (void) const override;
     void Serialize (Buffer::Iterator start) const override;
     uint32_t Deserialize (Buffer::Iterator start) override;
@@ -129,12 +128,12 @@ public:
     uint16_t GetHtLength (void) const;
 
   private:
-    uint8_t m_mcs;         ///< Modulation and Coding Scheme index
-    uint8_t m_cbw20_40;    ///< CBW 20/40
-    uint16_t m_htLength;   ///< HT length
+    uint8_t m_mcs; ///< Modulation and Coding Scheme index
+    uint8_t m_cbw20_40; ///< CBW 20/40
+    uint16_t m_htLength; ///< HT length
     uint8_t m_aggregation; ///< Aggregation
-    uint8_t m_sgi;         ///< Short Guard Interval
-  }; //HtSigHeader
+    uint8_t m_sgi; ///< Short Guard Interval
+  }; // HtSigHeader
 
   /**
    * Create an HT PPDU.
@@ -159,9 +158,9 @@ public:
 private:
   WifiTxVector DoGetTxVector (void) const override;
 
-  HtSigHeader m_htSig;  //!< the HT-SIG PHY header
-}; //class HtPpdu
+  HtSigHeader m_htSig; //!< the HT-SIG PHY header
+}; // class HtPpdu
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HT_PPDU_H */

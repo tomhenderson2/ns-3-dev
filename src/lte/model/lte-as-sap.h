@@ -18,16 +18,15 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef LTE_AS_SAP_H
 #define LTE_AS_SAP_H
 
-#include <stdint.h>
-#include <ns3/ptr.h>
 #include <ns3/packet.h>
+#include <ns3/ptr.h>
+#include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * This class implements the Access Stratum (AS) Service Access Point
  * (SAP), i.e., the interface between the EpcUeNas and the LteUeRrc.
@@ -82,15 +81,12 @@ public:
    */
   virtual void SendData (Ptr<Packet> packet, uint8_t bid) = 0;
 
-
   /**
    * \brief Tell the RRC entity to release the connection.
    *
    */
   virtual void Disconnect () = 0;
-
 };
-
 
 /**
  * This class implements the Access Stratum (AS) Service Access Point
@@ -117,7 +113,6 @@ public:
    */
   virtual void NotifyConnectionFailed () = 0;
 
-
   /**
    * Notify the NAS that RRC Connection was released
    *
@@ -130,11 +125,7 @@ public:
    * \param packet the packet
    */
   virtual void RecvData (Ptr<Packet> packet) = 0;
-
 };
-
-
-
 
 /**
  * Template for the implementation of the LteAsSapProvider as a member
@@ -167,7 +158,7 @@ private:
 
 template <class C>
 MemberLteAsSapProvider<C>::MemberLteAsSapProvider (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -218,7 +209,6 @@ MemberLteAsSapProvider<C>::Disconnect ()
   m_owner->DoDisconnect ();
 }
 
-
 /**
  * Template for the implementation of the LteAsSapUser as a member
  * of an owner class of type C to which all methods are forwarded
@@ -248,7 +238,7 @@ private:
 
 template <class C>
 MemberLteAsSapUser<C>::MemberLteAsSapUser (C* owner)
-  : m_owner (owner)
+    : m_owner (owner)
 {
 }
 
@@ -284,7 +274,6 @@ MemberLteAsSapUser<C>::NotifyConnectionReleased ()
 {
   m_owner->DoNotifyConnectionReleased ();
 }
-
 
 } // namespace ns3
 

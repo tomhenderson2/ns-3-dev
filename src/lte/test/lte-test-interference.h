@@ -24,9 +24,7 @@
 
 #include "ns3/test.h"
 
-
 using namespace ns3;
-
 
 /**
  * \ingroup lte-test
@@ -39,7 +37,6 @@ class LteInterferenceTestSuite : public TestSuite
 public:
   LteInterferenceTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -64,7 +61,8 @@ public:
    * \param dlMcs the DL MCS
    * \param ulMcs the UL MCS
    */
-  LteInterferenceTestCase (std::string name, double d1, double d2, double dlSinr, double ulSinr, double dlSe, double ulSe, uint16_t dlMcs, uint16_t ulMcs);
+  LteInterferenceTestCase (std::string name, double d1, double d2, double dlSinr, double ulSinr,
+                           double dlSe, double ulSe, uint16_t dlMcs, uint16_t ulMcs);
   virtual ~LteInterferenceTestCase ();
 
   /**
@@ -81,12 +79,11 @@ public:
    * \param mcs the MCS
    * \param sizeTb
    */
-  void UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti,
-                     uint8_t mcs, uint16_t sizeTb);
+  void UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti, uint8_t mcs,
+                     uint16_t sizeTb);
 
 private:
   virtual void DoRun (void);
-
 
   double m_d1; ///< distance between UE and ENB
   double m_d2; ///< distance between UE and other ENB

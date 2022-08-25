@@ -18,7 +18,6 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-
 // Network topology
 //
 //      n0                                      n1
@@ -38,18 +37,20 @@
 // Note that the Pcap packet dissection will not be very meaningful.
 // See the module's documentation for a discussion about this.
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/sixlowpan-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("ExampleSixlowpan");
 
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -71,7 +72,6 @@ int main (int argc, char** argv)
   Ptr<Node> r = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();
 
-
   NodeContainer net1 (n0, r);
   NodeContainer net2 (r, n1);
   NodeContainer all (n0, r, n1);
@@ -89,7 +89,7 @@ int main (int argc, char** argv)
   NetDeviceContainer d1 = csma.Install (net1);
 
   SixLowPanHelper sixlowpan;
-  sixlowpan.SetDeviceAttribute ("ForceEtherType", BooleanValue (true) );
+  sixlowpan.SetDeviceAttribute ("ForceEtherType", BooleanValue (true));
   NetDeviceContainer six1 = sixlowpan.Install (d1);
 
   NS_LOG_INFO ("Create networks and assign IPv6 Addresses.");
@@ -121,7 +121,6 @@ int main (int argc, char** argv)
   apps.Start (Seconds (5.0));
   apps.Stop (Seconds (15.0));
 
-
   AsciiTraceHelper ascii;
   csma.EnableAsciiAll (ascii.CreateFileStream ("example-sixlowpan.tr"));
   csma.EnablePcapAll (std::string ("example-sixlowpan"), true);
@@ -132,4 +131,3 @@ int main (int argc, char** argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

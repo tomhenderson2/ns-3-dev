@@ -23,19 +23,18 @@
  * Modifications made by: Cristiano Tapparello <cristiano.tapparello@rochester.edu>
  */
 
-
 #ifndef ENERGY_SOURCE_H
 #define ENERGY_SOURCE_H
 
+#include "device-energy-model-container.h" // #include "device-energy-model.h"
+#include "ns3/energy-harvester.h"
+#include "ns3/node.h"
 #include "ns3/object.h"
 #include "ns3/ptr.h"
 #include "ns3/type-id.h"
-#include "ns3/node.h"
-#include "device-energy-model-container.h"  // #include "device-energy-model.h"
-#include "ns3/energy-harvester.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \defgroup energy Energy Models
  */
@@ -189,7 +188,6 @@ public:
    */
   void ConnectEnergyHarvester (Ptr<EnergyHarvester> energyHarvesterPtr);
 
-
 private:
   /**
    * All child's implementation must call BreakDeviceEnergyModelRefCycle to
@@ -212,12 +210,11 @@ private:
   Ptr<Node> m_node;
 
   /**
-  * Vector of EnergyHarvester pointer connected to the same energy source.
-  * This vector is used by the CalculateTotalCurrent method to determine the
-  * total power provided by the energy harvesters connected to the energy source.
-  */
-  std::vector< Ptr<EnergyHarvester> > m_harvesters;
-
+   * Vector of EnergyHarvester pointer connected to the same energy source.
+   * This vector is used by the CalculateTotalCurrent method to determine the
+   * total power provided by the energy harvesters connected to the energy source.
+   */
+  std::vector<Ptr<EnergyHarvester>> m_harvesters;
 
 protected:
   /**
@@ -253,7 +250,6 @@ protected:
    * will be overridden in the child class. Hence we introduced this function.
    */
   void BreakDeviceEnergyModelRefCycle (void);
-
 };
 
 } // namespace ns3

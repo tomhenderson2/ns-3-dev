@@ -27,7 +27,6 @@ namespace ns3
 {
 namespace dot11s
 {
-
 /**
  * \ingroup dot11s
  *

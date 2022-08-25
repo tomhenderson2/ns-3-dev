@@ -25,8 +25,8 @@
 
 #include "ns3/queue-disc.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup traffic-control
  *
@@ -46,7 +46,8 @@ namespace ns3 {
  * three, operate in packet mode and each have a capacity not less
  * than limit. No packet filter can be provided.
  */
-class PfifoFastQueueDisc : public QueueDisc {
+class PfifoFastQueueDisc : public QueueDisc
+{
 public:
   /**
    * \brief Get the type ID.
@@ -60,10 +61,11 @@ public:
    */
   PfifoFastQueueDisc ();
 
-  virtual ~PfifoFastQueueDisc();
+  virtual ~PfifoFastQueueDisc ();
 
   // Reasons for dropping packets
-  static constexpr const char* LIMIT_EXCEEDED_DROP = "Queue disc limit exceeded";  //!< Packet dropped due to queue disc limit exceeded
+  static constexpr const char* LIMIT_EXCEEDED_DROP
+      = "Queue disc limit exceeded"; //!< Packet dropped due to queue disc limit exceeded
 
 private:
   /**

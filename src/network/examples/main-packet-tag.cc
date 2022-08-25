@@ -17,10 +17,11 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "ns3/tag.h"
 #include "ns3/packet.h"
-#include "ns3/uinteger.h"
 #include "ns3/simulator.h"
+#include "ns3/tag.h"
+#include "ns3/uinteger.h"
+
 #include <iostream>
 
 using namespace ns3;
@@ -41,7 +42,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   // these are our accessors to our tag structure
   /**
@@ -54,22 +55,20 @@ public:
    * \return the tag value.
    */
   uint8_t GetSimpleValue (void) const;
+
 private:
-  uint8_t m_simpleValue;  //!< tag value
+  uint8_t m_simpleValue; //!< tag value
 };
 
 TypeId
 MyTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MyTag")
-    .SetParent<Tag> ()
-    .AddConstructor<MyTag> ()
-    .AddAttribute ("SimpleValue",
-                   "A simple value",
-                   EmptyAttributeValue (),
-                   MakeUintegerAccessor (&MyTag::GetSimpleValue),
-                   MakeUintegerChecker<uint8_t> ())
-  ;
+                          .SetParent<Tag> ()
+                          .AddConstructor<MyTag> ()
+                          .AddAttribute ("SimpleValue", "A simple value", EmptyAttributeValue (),
+                                         MakeUintegerAccessor (&MyTag::GetSimpleValue),
+                                         MakeUintegerChecker<uint8_t> ());
   return tid;
 }
 TypeId
@@ -93,7 +92,7 @@ MyTag::Deserialize (TagBuffer i)
   m_simpleValue = i.ReadU8 ();
 }
 void
-MyTag::Print (std::ostream &os) const
+MyTag::Print (std::ostream& os) const
 {
   os << "v=" << (uint32_t)m_simpleValue;
 }
@@ -108,8 +107,8 @@ MyTag::GetSimpleValue (void) const
   return m_simpleValue;
 }
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   // create a tag.
   MyTag tag;

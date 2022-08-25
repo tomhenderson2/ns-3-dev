@@ -22,12 +22,12 @@
 #define CSMA_CHANNEL_H
 
 #include "ns3/channel.h"
-#include "ns3/ptr.h"
-#include "ns3/nstime.h"
 #include "ns3/data-rate.h"
+#include "ns3/nstime.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Packet;
 
 class CsmaNetDevice;
@@ -39,12 +39,13 @@ class CsmaNetDevice;
  * Stores the information related to each net device that is
  * connected to the channel.
  */
-class CsmaDeviceRec {
+class CsmaDeviceRec
+{
 public:
-  Ptr< CsmaNetDevice > devicePtr; //!< Pointer to the net device
-  bool                 active;    //!< Is net device enabled to TX/RX
+  Ptr<CsmaNetDevice> devicePtr; //!< Pointer to the net device
+  bool active; //!< Is net device enabled to TX/RX
 
-  CsmaDeviceRec();
+  CsmaDeviceRec ();
 
   /**
    * \brief Constructor
@@ -52,13 +53,13 @@ public:
    *
    * \param device the device to record
    */
-  CsmaDeviceRec(Ptr< CsmaNetDevice > device);
+  CsmaDeviceRec (Ptr<CsmaNetDevice> device);
 
   /**
    * Copy constructor
    * \param o the object to copy
    */
-  CsmaDeviceRec (CsmaDeviceRec const &o);
+  CsmaDeviceRec (CsmaDeviceRec const& o);
 
   /**
    * \return If the net device pointed to by the devicePtr is active
@@ -72,9 +73,9 @@ public:
  */
 enum WireState
 {
-  IDLE,            /**< Channel is IDLE, no packet is being transmitted */
-  TRANSMITTING,    /**< Channel is BUSY, a packet is being written by a net device */
-  PROPAGATING      /**< Channel is BUSY, packet is propagating to all attached net devices */
+  IDLE, /**< Channel is IDLE, no packet is being transmitted */
+  TRANSMITTING, /**< Channel is BUSY, a packet is being written by a net device */
+  PROPAGATING /**< Channel is BUSY, packet is propagating to all attached net devices */
 };
 
 /**
@@ -90,7 +91,6 @@ enum WireState
 class CsmaChannel : public Channel
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -107,8 +107,8 @@ public:
   virtual ~CsmaChannel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  CsmaChannel (const CsmaChannel &) = delete;
-  CsmaChannel &operator= (const CsmaChannel &) = delete;
+  CsmaChannel (const CsmaChannel&) = delete;
+  CsmaChannel& operator= (const CsmaChannel&) = delete;
 
   /**
    * \brief Attach a given netdevice to this channel
@@ -300,12 +300,12 @@ private:
   /**
    * The assigned data rate of the channel
    */
-  DataRate      m_bps;
+  DataRate m_bps;
 
   /**
    * The assigned speed-of-light delay of the channel
    */
-  Time          m_delay;
+  Time m_delay;
 
   /**
    * List of the net devices that have been or are currently connected
@@ -332,12 +332,12 @@ private:
    * channel. Or last source to have transmitted a packet on the
    * channel, if the channel is currently not busy.
    */
-  uint32_t                            m_currentSrc;
+  uint32_t m_currentSrc;
 
   /**
    * Current state of the channel
    */
-  WireState          m_state;
+  WireState m_state;
 };
 
 } // namespace ns3

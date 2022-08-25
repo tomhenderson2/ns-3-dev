@@ -17,15 +17,16 @@
  *
  */
 
-#include "ns3/log.h"
-#include "ns3/ipv4.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/node.h"
-#include "ns3/ipv4-static-routing.h"
 #include "ipv4-list-routing.h"
 
-namespace ns3 {
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv4-static-routing.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Ipv4ListRouting");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv4ListRouting);
@@ -34,16 +35,14 @@ TypeId
 Ipv4ListRouting::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv4ListRouting")
-    .SetParent<Ipv4RoutingProtocol> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv4ListRouting> ()
-  ;
+                          .SetParent<Ipv4RoutingProtocol> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv4ListRouting> ();
   return tid;
 }
 
-
 Ipv4ListRouting::Ipv4ListRouting ()
-  : m_ipv4 (0)
+    : m_ipv4 (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -74,13 +73,14 @@ Ipv4ListRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit 
 {
   NS_LOG_FUNCTION (this << stream);
   *stream->GetStream () << "Node: " << m_ipv4->GetObject<Node> ()->GetId ()
-                        << ", Time: " << Now().As (unit)
+                        << ", Time: " << Now ().As (unit)
                         << ", Local time: " << m_ipv4->GetObject<Node> ()->GetLocalTime ().As (unit)
                         << ", Ipv4ListRouting table" << std::endl;
   for (Ipv4RoutingProtocolList::const_iterator i = m_routingProtocols.begin ();
        i != m_routingProtocols.end (); i++)
     {
-      *stream->GetStream () << "  Priority: " << (*i).first << " Protocol: " << (*i).second->GetInstanceTypeId () << std::endl;
+      *stream->GetStream () << "  Priority: " << (*i).first
+                            << " Protocol: " << (*i).second->GetInstanceTypeId () << std::endl;
       (*i).second->PrintRoutingTable (stream, unit);
     }
 }
@@ -98,9 +98,9 @@ Ipv4ListRouting::DoInitialize (void)
   Ipv4RoutingProtocol::DoInitialize ();
 }
 
-
 Ptr<Ipv4Route>
-Ipv4ListRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, enum Socket::SocketErrno &sockerr)
+Ipv4ListRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header& header, Ptr<NetDevice> oif,
+                              enum Socket::SocketErrno& sockerr)
 {
   NS_LOG_FUNCTION (this << p << header.GetDestination () << header.GetSource () << oif << sockerr);
   Ptr<Ipv4Route> route;
@@ -108,7 +108,8 @@ Ipv4ListRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDe
   for (Ipv4RoutingProtocolList::const_iterator i = m_routingProtocols.begin ();
        i != m_routingProtocols.end (); i++)
     {
-      NS_LOG_LOGIC ("Checking protocol " << (*i).second->GetInstanceTypeId () << " with priority " << (*i).first);
+      NS_LOG_LOGIC ("Checking protocol " << (*i).second->GetInstanceTypeId () << " with priority "
+                                         << (*i).first);
       NS_LOG_LOGIC ("Requesting source address for destination " << header.GetDestination ());
       route = (*i).second->RouteOutput (p, header, oif, sockerr);
       if (route)
@@ -126,9 +127,10 @@ Ipv4ListRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDe
 
 // Patterned after Linux ip_route_input and ip_route_input_slow
 bool
-Ipv4ListRouting::RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const NetDevice> idev,
-                             UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                             LocalDeliverCallback lcb, ErrorCallback ecb)
+Ipv4ListRouting::RouteInput (Ptr<const Packet> p, const Ipv4Header& header,
+                             Ptr<const NetDevice> idev, UnicastForwardCallback ucb,
+                             MulticastForwardCallback mcb, LocalDeliverCallback lcb,
+                             ErrorCallback ecb)
 {
   NS_LOG_FUNCTION (this << p << header << idev << &ucb << &mcb << &lcb << &ecb);
   bool retVal = false;
@@ -142,7 +144,7 @@ Ipv4ListRouting::RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<
   retVal = m_ipv4->IsDestinationAddress (header.GetDestination (), iif);
   if (retVal == true)
     {
-      NS_LOG_LOGIC ("Address "<< header.GetDestination () << " is a match for local delivery");
+      NS_LOG_LOGIC ("Address " << header.GetDestination () << " is a match for local delivery");
       if (header.GetDestination ().IsMulticast ())
         {
           Ptr<Packet> packetCopy = p->Copy ();
@@ -169,16 +171,15 @@ Ipv4ListRouting::RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<
   LocalDeliverCallback downstreamLcb = lcb;
   if (retVal == true)
     {
-      downstreamLcb = MakeNullCallback<void, Ptr<const Packet>, const Ipv4Header &, uint32_t > ();
+      downstreamLcb = MakeNullCallback<void, Ptr<const Packet>, const Ipv4Header&, uint32_t> ();
     }
-  for (Ipv4RoutingProtocolList::const_iterator rprotoIter =
-         m_routingProtocols.begin ();
-       rprotoIter != m_routingProtocols.end ();
-       rprotoIter++)
+  for (Ipv4RoutingProtocolList::const_iterator rprotoIter = m_routingProtocols.begin ();
+       rprotoIter != m_routingProtocols.end (); rprotoIter++)
     {
       if ((*rprotoIter).second->RouteInput (p, header, idev, ucb, mcb, downstreamLcb, ecb))
         {
-          NS_LOG_LOGIC ("Route found to forward packet in protocol " << (*rprotoIter).second->GetInstanceTypeId ().GetName ());
+          NS_LOG_LOGIC ("Route found to forward packet in protocol "
+                        << (*rprotoIter).second->GetInstanceTypeId ().GetName ());
           return true;
         }
     }
@@ -190,10 +191,8 @@ void
 Ipv4ListRouting::NotifyInterfaceUp (uint32_t interface)
 {
   NS_LOG_FUNCTION (this << interface);
-  for (Ipv4RoutingProtocolList::const_iterator rprotoIter =
-         m_routingProtocols.begin ();
-       rprotoIter != m_routingProtocols.end ();
-       rprotoIter++)
+  for (Ipv4RoutingProtocolList::const_iterator rprotoIter = m_routingProtocols.begin ();
+       rprotoIter != m_routingProtocols.end (); rprotoIter++)
     {
       (*rprotoIter).second->NotifyInterfaceUp (interface);
     }
@@ -202,10 +201,8 @@ void
 Ipv4ListRouting::NotifyInterfaceDown (uint32_t interface)
 {
   NS_LOG_FUNCTION (this << interface);
-  for (Ipv4RoutingProtocolList::const_iterator rprotoIter =
-         m_routingProtocols.begin ();
-       rprotoIter != m_routingProtocols.end ();
-       rprotoIter++)
+  for (Ipv4RoutingProtocolList::const_iterator rprotoIter = m_routingProtocols.begin ();
+       rprotoIter != m_routingProtocols.end (); rprotoIter++)
     {
       (*rprotoIter).second->NotifyInterfaceDown (interface);
     }
@@ -214,10 +211,8 @@ void
 Ipv4ListRouting::NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address)
 {
   NS_LOG_FUNCTION (this << interface << address);
-  for (Ipv4RoutingProtocolList::const_iterator rprotoIter =
-         m_routingProtocols.begin ();
-       rprotoIter != m_routingProtocols.end ();
-       rprotoIter++)
+  for (Ipv4RoutingProtocolList::const_iterator rprotoIter = m_routingProtocols.begin ();
+       rprotoIter != m_routingProtocols.end (); rprotoIter++)
     {
       (*rprotoIter).second->NotifyAddAddress (interface, address);
     }
@@ -226,10 +221,8 @@ void
 Ipv4ListRouting::NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address)
 {
   NS_LOG_FUNCTION (this << interface << address);
-  for (Ipv4RoutingProtocolList::const_iterator rprotoIter =
-         m_routingProtocols.begin ();
-       rprotoIter != m_routingProtocols.end ();
-       rprotoIter++)
+  for (Ipv4RoutingProtocolList::const_iterator rprotoIter = m_routingProtocols.begin ();
+       rprotoIter != m_routingProtocols.end (); rprotoIter++)
     {
       (*rprotoIter).second->NotifyRemoveAddress (interface, address);
     }
@@ -239,10 +232,8 @@ Ipv4ListRouting::SetIpv4 (Ptr<Ipv4> ipv4)
 {
   NS_LOG_FUNCTION (this << ipv4);
   NS_ASSERT (!m_ipv4);
-  for (Ipv4RoutingProtocolList::const_iterator rprotoIter =
-         m_routingProtocols.begin ();
-       rprotoIter != m_routingProtocols.end ();
-       rprotoIter++)
+  for (Ipv4RoutingProtocolList::const_iterator rprotoIter = m_routingProtocols.begin ();
+       rprotoIter != m_routingProtocols.end (); rprotoIter++)
     {
       (*rprotoIter).second->SetIpv4 (ipv4);
     }
@@ -254,7 +245,7 @@ Ipv4ListRouting::AddRoutingProtocol (Ptr<Ipv4RoutingProtocol> routingProtocol, i
 {
   NS_LOG_FUNCTION (this << routingProtocol->GetInstanceTypeId () << priority);
   m_routingProtocols.push_back (std::make_pair (priority, routingProtocol));
-  m_routingProtocols.sort ( Compare );
+  m_routingProtocols.sort (Compare);
   if (m_ipv4)
     {
       routingProtocol->SetIpv4 (m_ipv4);
@@ -296,6 +287,4 @@ Ipv4ListRouting::Compare (const Ipv4RoutingProtocolEntry& a, const Ipv4RoutingPr
   return a.first > b.first;
 }
 
-
 } // namespace ns3
-

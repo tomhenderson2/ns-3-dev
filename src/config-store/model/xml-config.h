@@ -21,13 +21,14 @@
 #ifndef XML_CONFIG_STORE_H
 #define XML_CONFIG_STORE_H
 
-#include <string>
-#include <libxml/xmlwriter.h>
-#include <libxml/xmlreader.h>
 #include "file-config.h"
 
-namespace ns3 {
+#include <libxml/xmlreader.h>
+#include <libxml/xmlwriter.h>
+#include <string>
 
+namespace ns3
+{
 /**
  * \ingroup configstore
  * \brief A class to enable saving of configuration store in an XML file
@@ -43,6 +44,7 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   xmlTextWriterPtr m_writer; ///< XML writer
 };
@@ -61,6 +63,7 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   std::string m_filename; ///< the file name
 };

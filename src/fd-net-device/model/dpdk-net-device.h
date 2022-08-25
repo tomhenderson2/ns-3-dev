@@ -25,16 +25,15 @@
 
 #include "fd-net-device.h"
 
-#include <rte_ring.h>
-#include <rte_mempool.h>
 #include <rte_cycles.h>
+#include <rte_mempool.h>
+#include <rte_ring.h>
 
 struct rte_eth_dev_tx_buffer;
 struct rte_mbuf;
 
 namespace ns3
 {
-
 /**
  * \ingroup fd-net-device
  *
@@ -78,7 +77,7 @@ public:
    * \param argv Dpdk EAL args list.
    * \param dpdkDriver Dpdk Driver to bind NIC to.
    */
-  void InitDpdk (int argc, char **argv, std::string dpdkDriver);
+  void InitDpdk (int argc, char** argv, std::string dpdkDriver);
 
   /**
    * Set device name.
@@ -99,7 +98,7 @@ public:
    * \param arg a pointer to the DpdkNetDevice
    * \return zero on failure or exit.
    */
-  static int LaunchCore (void *arg);
+  static int LaunchCore (void* arg);
 
   /**
    * Transmit packets in burst from the tx_buffer to the nic.
@@ -137,7 +136,7 @@ protected:
    * \param length The data length.
    * \return The size of data written.
    */
-  ssize_t Write (uint8_t *buffer, size_t length);
+  ssize_t Write (uint8_t* buffer, size_t length);
 
   /**
    * The port number of the device to be used.
@@ -159,17 +158,17 @@ private:
   /**
    * Packet memory pool
    */
-  struct rte_mempool *m_mempool;
+  struct rte_mempool* m_mempool;
 
   /**
    * Buffer to handle burst transmission
    */
-  struct rte_eth_dev_tx_buffer *m_txBuffer;
+  struct rte_eth_dev_tx_buffer* m_txBuffer;
 
   /**
    * Buffer to handle burst reception
    */
-  struct rte_eth_dev_tx_buffer *m_rxBuffer;
+  struct rte_eth_dev_tx_buffer* m_rxBuffer;
 
   /**
    * Event for stale packet transmission
@@ -207,6 +206,6 @@ private:
   uint16_t m_nbTxDesc;
 };
 
-} //
+} // namespace ns3
 
 #endif /* DPDK_NET_DEVICE_H */

@@ -18,21 +18,22 @@
  * Author: Emmanuelle Laprise <emmanuelle.laprise@bluekazoo.ca>
  */
 
+#include "ethernet-trailer.h"
+
+#include "crc32.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/trailer.h"
-#include "ethernet-trailer.h"
-#include "crc32.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("EthernetTrailer");
 
 NS_OBJECT_ENSURE_REGISTERED (EthernetTrailer);
 
 EthernetTrailer::EthernetTrailer ()
-  : m_calcFcs (false),
-    m_fcs (0)
+    : m_calcFcs (false)
+    , m_fcs (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -49,7 +50,7 @@ EthernetTrailer::CheckFcs (Ptr<const Packet> p) const
 {
   NS_LOG_FUNCTION (this << p);
   int len = p->GetSize ();
-  uint8_t *buffer;
+  uint8_t* buffer;
   uint32_t crc;
 
   if (!m_calcFcs)
@@ -69,7 +70,7 @@ EthernetTrailer::CalcFcs (Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (this << p);
   int len = p->GetSize ();
-  uint8_t *buffer;
+  uint8_t* buffer;
 
   if (!m_calcFcs)
     {
@@ -107,10 +108,9 @@ TypeId
 EthernetTrailer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EthernetTrailer")
-    .SetParent<Trailer> ()
-    .SetGroupName("Network")
-    .AddConstructor<EthernetTrailer> ()
-  ;
+                          .SetParent<Trailer> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<EthernetTrailer> ();
   return tid;
 }
 TypeId
@@ -119,7 +119,7 @@ EthernetTrailer::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 void
-EthernetTrailer::Print (std::ostream &os) const
+EthernetTrailer::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "fcs=" << m_fcs;

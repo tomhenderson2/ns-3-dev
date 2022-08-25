@@ -17,34 +17,35 @@
  *
  * Authors: Kirill Andreev <andreev@iitp.ru>
  */
-#include "ns3/mesh-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/mobility-helper.h"
+#include "flame-regression.h"
+
+#include "ns3/abort.h"
 #include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/abort.h"
-#include "ns3/pcap-test.h"
+#include "ns3/mesh-helper.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
-#include <sstream>
+#include "ns3/pcap-test.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-helper.h"
 
-#include "flame-regression.h"
+#include <sstream>
 
 using namespace ns3;
 
 /// Unique PCAP file name prefix
-const char * const PREFIX = "flame-regression-test";
+const char* const PREFIX = "flame-regression-test";
 
-
-FlameRegressionTest::FlameRegressionTest () : TestCase ("FLAME regression test"),
-                                              m_nodes (0),
-                                              m_time (Seconds (10)),
-                                              m_sentPktsCounter (0)
+FlameRegressionTest::FlameRegressionTest ()
+    : TestCase ("FLAME regression test")
+    , m_nodes (0)
+    , m_time (Seconds (10))
+    , m_sentPktsCounter (0)
 {
 }
 
@@ -77,13 +78,10 @@ FlameRegressionTest::CreateNodes ()
   m_nodes = new NodeContainer;
   m_nodes->Create (3);
   MobilityHelper mobility;
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (120),
-                                 "DeltaY", DoubleValue (0),
-                                 "GridWidth", UintegerValue (3),
-                                 "LayoutType", StringValue ("RowFirst"));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (0.0), "MinY",
+                                 DoubleValue (0.0), "DeltaX", DoubleValue (120), "DeltaY",
+                                 DoubleValue (0), "GridWidth", UintegerValue (3), "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (*m_nodes);
 }
@@ -110,10 +108,12 @@ FlameRegressionTest::CreateDevices ()
   NetDeviceContainer meshDevices = mesh.Install (wifiPhy, *m_nodes);
   // Three devices, eight streams per device
   streamsUsed += mesh.AssignStreams (meshDevices, streamsUsed);
-  NS_TEST_ASSERT_MSG_EQ (streamsUsed, (meshDevices.GetN () * 8), "Stream assignment unexpected value");
+  NS_TEST_ASSERT_MSG_EQ (streamsUsed, (meshDevices.GetN () * 8),
+                         "Stream assignment unexpected value");
   // No further streams used in the default wifi channel configuration
   streamsUsed += wifiChannel.AssignStreams (chan, streamsUsed);
-  NS_TEST_ASSERT_MSG_EQ (streamsUsed, (meshDevices.GetN () * 8), "Stream assignment unexpected value");
+  NS_TEST_ASSERT_MSG_EQ (streamsUsed, (meshDevices.GetN () * 8),
+                         "Stream assignment unexpected value");
   // 3. setup TCP/IP
   InternetStackHelper internetStack;
   internetStack.Install (*m_nodes);
@@ -123,13 +123,13 @@ FlameRegressionTest::CreateDevices ()
   m_interfaces = address.Assign (meshDevices);
   // 4. write PCAP if needed
   wifiPhy.EnablePcapAll (CreateTempDirFilename (PREFIX));
-
 }
 void
 FlameRegressionTest::InstallApplications ()
 {
   // client socket
-  m_clientSocket = Socket::CreateSocket (m_nodes->Get (2), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_clientSocket
+      = Socket::CreateSocket (m_nodes->Get (2), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_clientSocket->Bind ();
   m_clientSocket->Connect (InetSocketAddress (m_interfaces.GetAddress (0), 9));
   m_clientSocket->SetRecvCallback (MakeCallback (&FlameRegressionTest::HandleReadClient, this));
@@ -137,7 +137,8 @@ FlameRegressionTest::InstallApplications ()
                                   &FlameRegressionTest::SendData, this, m_clientSocket);
 
   // server socket
-  m_serverSocket = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_serverSocket
+      = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_serverSocket->Bind (InetSocketAddress (Ipv4Address::GetAny (), 9));
   m_serverSocket->SetRecvCallback (MakeCallback (&FlameRegressionTest::HandleReadServer, this));
 }
@@ -157,7 +158,7 @@ FlameRegressionTest::SendData (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounter < 300))
     {
       socket->Send (Create<Packet> (20));
-      m_sentPktsCounter ++;
+      m_sentPktsCounter++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (1.1),
                                       &FlameRegressionTest::SendData, this, socket);
     }

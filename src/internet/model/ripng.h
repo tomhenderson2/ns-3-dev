@@ -21,18 +21,18 @@
 #ifndef RIPNG_H
 #define RIPNG_H
 
-#include <list>
-
-#include "ns3/ipv6-routing-protocol.h"
-#include "ns3/ipv6-interface.h"
 #include "ns3/inet6-socket-address.h"
+#include "ns3/ipv6-interface.h"
 #include "ns3/ipv6-l3-protocol.h"
+#include "ns3/ipv6-routing-protocol.h"
 #include "ns3/ipv6-routing-table-entry.h"
 #include "ns3/random-variable-stream.h"
 #include "ns3/ripng-header.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 /**
  * \ingroup ipv6Routing
  * \defgroup ripng RIPng
@@ -63,11 +63,11 @@ namespace ns3 {
 class RipNgRoutingTableEntry : public Ipv6RoutingTableEntry
 {
 public:
-
   /**
    * Route status
    */
-  enum Status_e {
+  enum Status_e
+  {
     RIPNG_VALID,
     RIPNG_INVALID,
   };
@@ -82,7 +82,8 @@ public:
    * \param interface interface index
    * \param prefixToUse prefix that should be used for source address for this destination
    */
-  RipNgRoutingTableEntry (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse);
+  RipNgRoutingTableEntry (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop,
+                          uint32_t interface, Ipv6Address prefixToUse);
 
   /**
    * \brief Constructor
@@ -164,8 +165,6 @@ private:
  */
 std::ostream& operator<< (std::ostream& os, RipNgRoutingTableEntry const& route);
 
-
-
 /**
  * \ingroup ripng
  *
@@ -185,9 +184,9 @@ public:
   static TypeId GetTypeId (void);
 
   // From Ipv6RoutingProtocol
-  Ptr<Ipv6Route> RouteOutput (Ptr<Packet> p, const Ipv6Header &header, Ptr<NetDevice> oif,
-                              Socket::SocketErrno &sockerr);
-  bool RouteInput (Ptr<const Packet> p, const Ipv6Header &header, Ptr<const NetDevice> idev,
+  Ptr<Ipv6Route> RouteOutput (Ptr<Packet> p, const Ipv6Header& header, Ptr<NetDevice> oif,
+                              Socket::SocketErrno& sockerr);
+  bool RouteInput (Ptr<const Packet> p, const Ipv6Header& header, Ptr<const NetDevice> idev,
                    UnicastForwardCallback ucb, MulticastForwardCallback mcb,
                    LocalDeliverCallback lcb, ErrorCallback ecb);
   virtual void NotifyInterfaceUp (uint32_t interface);
@@ -195,19 +194,22 @@ public:
   virtual void NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address);
   virtual void NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address);
   virtual void NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop,
-                               uint32_t interface, Ipv6Address prefixToUse = Ipv6Address::GetZero ());
+                               uint32_t interface,
+                               Ipv6Address prefixToUse = Ipv6Address::GetZero ());
   virtual void NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop,
-                                  uint32_t interface, Ipv6Address prefixToUse = Ipv6Address::GetZero ());
+                                  uint32_t interface,
+                                  Ipv6Address prefixToUse = Ipv6Address::GetZero ());
   virtual void SetIpv6 (Ptr<Ipv6> ipv6);
   virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
 
   /**
    * Split Horizon strategy type. See \RFC{2080}.
    */
-  enum SplitHorizonType_e {
-    NO_SPLIT_HORIZON,//!< No Split Horizon
-    SPLIT_HORIZON,   //!< Split Horizon
-    POISON_REVERSE,  //!< Poison Reverse Split Horizon
+  enum SplitHorizonType_e
+  {
+    NO_SPLIT_HORIZON, //!< No Split Horizon
+    SPLIT_HORIZON, //!< Split Horizon
+    POISON_REVERSE, //!< Poison Reverse Split Horizon
   };
 
   /**
@@ -270,14 +272,13 @@ protected:
 
 private:
   /// Container for the network routes - pair RipNgRoutingTableEntry *, EventId (update event)
-  typedef std::list<std::pair <RipNgRoutingTableEntry *, EventId> > Routes;
+  typedef std::list<std::pair<RipNgRoutingTableEntry*, EventId>> Routes;
 
   /// Const Iterator for container for the network routes
-  typedef std::list<std::pair <RipNgRoutingTableEntry *, EventId> >::const_iterator RoutesCI;
+  typedef std::list<std::pair<RipNgRoutingTableEntry*, EventId>>::const_iterator RoutesCI;
 
   /// Iterator for container for the network routes
-  typedef std::list<std::pair <RipNgRoutingTableEntry *, EventId> >::iterator RoutesI;
-
+  typedef std::list<std::pair<RipNgRoutingTableEntry*, EventId>>::iterator RoutesI;
 
   /**
    * \brief Receive RIPng packets.
@@ -295,7 +296,8 @@ private:
    * \param incomingInterface incoming interface
    * \param hopLimit packet's hop limit
    */
-  void HandleRequests (RipNgHeader hdr, Ipv6Address senderAddress, uint16_t senderPort, uint32_t incomingInterface, uint8_t hopLimit);
+  void HandleRequests (RipNgHeader hdr, Ipv6Address senderAddress, uint16_t senderPort,
+                       uint32_t incomingInterface, uint8_t hopLimit);
 
   /**
    * \brief Handle RIPng responses.
@@ -305,7 +307,8 @@ private:
    * \param incomingInterface incoming interface
    * \param hopLimit packet's hop limit
    */
-  void HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_t incomingInterface, uint8_t hopLimit);
+  void HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_t incomingInterface,
+                        uint8_t hopLimit);
 
   /**
    * \brief Lookup in the forwarding table for destination.
@@ -335,7 +338,8 @@ private:
    * \param interface interface index
    * \param prefixToUse prefix that should be used for source address for this destination
    */
-  void AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse);
+  void AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop,
+                          uint32_t interface, Ipv6Address prefixToUse);
 
   /**
    * \brief Add route to network.
@@ -370,13 +374,13 @@ private:
    * \brief Invalidate a route.
    * \param route the route to be removed
    */
-  void InvalidateRoute (RipNgRoutingTableEntry *route);
+  void InvalidateRoute (RipNgRoutingTableEntry* route);
 
   /**
    * \brief Delete a route.
    * \param route the route to be removed
    */
-  void DeleteRoute (RipNgRoutingTableEntry *route);
+  void DeleteRoute (RipNgRoutingTableEntry* route);
 
   Routes m_routes; //!<  the forwarding table for network.
   Ptr<Ipv6> m_ipv6; //!< IPv6 reference
@@ -390,13 +394,14 @@ private:
   // note: we can not trust the result of socket->GetBoundNetDevice ()->GetIfIndex ();
   // it is dependent on the interface initialization (i.e., if the loopback is already up).
   /// Socket list type
-  typedef std::map< Ptr<Socket>, uint32_t> SocketList;
+  typedef std::map<Ptr<Socket>, uint32_t> SocketList;
   /// Socket list type iterator
   typedef std::map<Ptr<Socket>, uint32_t>::iterator SocketListI;
   /// Socket list type const iterator
   typedef std::map<Ptr<Socket>, uint32_t>::const_iterator SocketListCI;
 
-  SocketList m_unicastSocketList; //!< list of sockets for unicast messages (socket, interface index)
+  SocketList
+      m_unicastSocketList; //!< list of sockets for unicast messages (socket, interface index)
   Ptr<Socket> m_multicastRecvSocket; //!< multicast receive socket
 
   EventId m_nextUnsolicitedUpdate; //!< Next Unsolicited Update event
@@ -415,4 +420,3 @@ private:
 
 } // namespace ns3
 #endif /* RIPNG_H */
-

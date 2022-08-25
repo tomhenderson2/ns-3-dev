@@ -21,11 +21,12 @@
  *          Biljana Bojovic <biljana.bojovic@cttc.es> (Carrier Aggregation)
  */
 
-#include "ns3/log.h"
 #include "ns3/lte-rrc-header.h"
 
-#include <stdio.h>
+#include "ns3/log.h"
+
 #include <sstream>
+#include <stdio.h>
 
 #define MAX_DRB 11 // According to section 6.4 3GPP TS 36.331
 #define MAX_EARFCN 262143
@@ -41,10 +42,9 @@
 
 #define MAX_SCELL_REPORT 5
 #define MAX_SCELL_CONF 5
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("RrcHeader");
-
 
 //////////////////// RrcAsn1Header class ///////////////////////////////
 RrcAsn1Header::RrcAsn1Header ()
@@ -54,10 +54,7 @@ RrcAsn1Header::RrcAsn1Header ()
 TypeId
 RrcAsn1Header::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RrcAsn1Header")
-    .SetParent<Header> ()
-    .SetGroupName("Lte")
-  ;
+  static TypeId tid = TypeId ("ns3::RrcAsn1Header").SetParent<Header> ().SetGroupName ("Lte");
   return tid;
 }
 
@@ -79,14 +76,26 @@ RrcAsn1Header::BandwidthToEnum (uint16_t bandwidth) const
   int n;
   switch (bandwidth)
     {
-      case 6: n = 0; break;
-      case 15: n = 1; break;
-      case 25: n = 2; break;
-      case 50: n = 3; break;
-      case 75: n = 4; break;
-      case 100: n = 5; break;
-      default:
-        NS_FATAL_ERROR ("Wrong bandwidth: " << bandwidth);
+    case 6:
+      n = 0;
+      break;
+    case 15:
+      n = 1;
+      break;
+    case 25:
+      n = 2;
+      break;
+    case 50:
+      n = 3;
+      break;
+    case 75:
+      n = 4;
+      break;
+    case 100:
+      n = 5;
+      break;
+    default:
+      NS_FATAL_ERROR ("Wrong bandwidth: " << bandwidth);
     }
   return n;
 }
@@ -97,14 +106,26 @@ RrcAsn1Header::EnumToBandwidth (int n) const
   uint16_t bw;
   switch (n)
     {
-      case 0: bw = 6; break;
-      case 1: bw = 15; break;
-      case 2: bw = 25; break;
-      case 3: bw = 50; break;
-      case 4: bw = 75; break;
-      case 5: bw = 100; break;
-      default:
-        NS_FATAL_ERROR ("Wrong enum value for bandwidth: " << n);
+    case 0:
+      bw = 6;
+      break;
+    case 1:
+      bw = 15;
+      break;
+    case 2:
+      bw = 25;
+      break;
+    case 3:
+      bw = 50;
+      break;
+    case 4:
+      bw = 75;
+      break;
+    case 5:
+      bw = 100;
+      break;
+    default:
+      NS_FATAL_ERROR ("Wrong enum value for bandwidth: " << n);
     }
   return bw;
 }
@@ -113,7 +134,7 @@ void
 RrcAsn1Header::SerializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> drbToAddModList) const
 {
   // Serialize DRB-ToAddModList sequence-of
-  SerializeSequenceOf (drbToAddModList.size (),MAX_DRB,1);
+  SerializeSequenceOf (drbToAddModList.size (), MAX_DRB, 1);
 
   // Serialize the elements in the sequence-of list
   std::list<LteRrcSap::DrbToAddMod>::iterator it = drbToAddModList.begin ();
@@ -122,75 +143,75 @@ RrcAsn1Header::SerializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> drbTo
       // Serialize DRB-ToAddMod sequence
       // 5 otional fields. Extension marker is present.
       std::bitset<5> drbToAddModListOptionalFieldsPresent = std::bitset<5> ();
-      drbToAddModListOptionalFieldsPresent.set (4,1); // eps-BearerIdentity present
-      drbToAddModListOptionalFieldsPresent.set (3,0); // pdcp-Config not present
-      drbToAddModListOptionalFieldsPresent.set (2,1); // rlc-Config present
-      drbToAddModListOptionalFieldsPresent.set (1,1); // logicalChannelIdentity present
-      drbToAddModListOptionalFieldsPresent.set (0,1); // logicalChannelConfig present
-      SerializeSequence (drbToAddModListOptionalFieldsPresent,true);
+      drbToAddModListOptionalFieldsPresent.set (4, 1); // eps-BearerIdentity present
+      drbToAddModListOptionalFieldsPresent.set (3, 0); // pdcp-Config not present
+      drbToAddModListOptionalFieldsPresent.set (2, 1); // rlc-Config present
+      drbToAddModListOptionalFieldsPresent.set (1, 1); // logicalChannelIdentity present
+      drbToAddModListOptionalFieldsPresent.set (0, 1); // logicalChannelConfig present
+      SerializeSequence (drbToAddModListOptionalFieldsPresent, true);
 
       // Serialize eps-BearerIdentity::=INTEGER (0..15)
-      SerializeInteger (it->epsBearerIdentity,0,15);
+      SerializeInteger (it->epsBearerIdentity, 0, 15);
 
       // Serialize drb-Identity ::= INTEGER (1..32)
-      SerializeInteger (it->drbIdentity,1,32);
+      SerializeInteger (it->drbIdentity, 1, 32);
 
       switch (it->rlcConfig.choice)
         {
         case LteRrcSap::RlcConfig::UM_BI_DIRECTIONAL:
           // Serialize rlc-Config choice
-          SerializeChoice (4,1,true);
+          SerializeChoice (4, 1, true);
 
           // Serialize UL-UM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (2,0);  // sn-FieldLength
+          SerializeSequence (std::bitset<0> (), false);
+          SerializeEnum (2, 0); // sn-FieldLength
 
           // Serialize DL-UM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (2,0);  // sn-FieldLength
-          SerializeEnum (32,0);  // t-Reordering
+          SerializeSequence (std::bitset<0> (), false);
+          SerializeEnum (2, 0); // sn-FieldLength
+          SerializeEnum (32, 0); // t-Reordering
           break;
 
         case LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_UL:
           // Serialize rlc-Config choice
-          SerializeChoice (4,2,true);
+          SerializeChoice (4, 2, true);
 
           // Serialize UL-UM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (2,0);  // sn-FieldLength
+          SerializeSequence (std::bitset<0> (), false);
+          SerializeEnum (2, 0); // sn-FieldLength
           break;
 
         case LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_DL:
           // Serialize rlc-Config choice
-          SerializeChoice (4,3,true);
+          SerializeChoice (4, 3, true);
 
           // Serialize DL-UM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (2,0);  // sn-FieldLength
-          SerializeEnum (32,0);  // t-Reordering
+          SerializeSequence (std::bitset<0> (), false);
+          SerializeEnum (2, 0); // sn-FieldLength
+          SerializeEnum (32, 0); // t-Reordering
           break;
 
         case LteRrcSap::RlcConfig::AM:
         default:
           // Serialize rlc-Config choice
-          SerializeChoice (4,0,true);
+          SerializeChoice (4, 0, true);
 
           // Serialize UL-AM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (64,0);  // t-PollRetransmit
-          SerializeEnum (8,0);   // pollPDU
-          SerializeEnum (16,0);  // pollByte
-          SerializeEnum (8,0);   // maxRetxThreshold
+          SerializeSequence (std::bitset<0> (), false);
+          SerializeEnum (64, 0); // t-PollRetransmit
+          SerializeEnum (8, 0); // pollPDU
+          SerializeEnum (16, 0); // pollByte
+          SerializeEnum (8, 0); // maxRetxThreshold
 
           // Serialize DL-AM-RLC
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeEnum (32,0);  // t-Reordering
-          SerializeEnum (64,0);  // t-StatusProhibit
+          SerializeSequence (std::bitset<0> (), false);
+          SerializeEnum (32, 0); // t-Reordering
+          SerializeEnum (64, 0); // t-StatusProhibit
           break;
         }
 
       // Serialize logicalChannelIdentity ::=INTEGER (3..10)
-      SerializeInteger (it->logicalChannelIdentity,3,10);
+      SerializeInteger (it->logicalChannelIdentity, 3, 10);
 
       // Serialize logicalChannelConfig
       SerializeLogicalChannelConfig (it->logicalChannelConfig);
@@ -201,7 +222,7 @@ void
 RrcAsn1Header::SerializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> srbToAddModList) const
 {
   // Serialize SRB-ToAddModList ::= SEQUENCE (SIZE (1..2)) OF SRB-ToAddMod
-  SerializeSequenceOf (srbToAddModList.size (),2,1);
+  SerializeSequenceOf (srbToAddModList.size (), 2, 1);
 
   // Serialize the elements in the sequence-of list
   std::list<LteRrcSap::SrbToAddMod>::iterator it = srbToAddModList.begin ();
@@ -210,16 +231,16 @@ RrcAsn1Header::SerializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> srbTo
       // Serialize SRB-ToAddMod sequence
       // 2 otional fields. Extension marker is present.
       std::bitset<2> srbToAddModListOptionalFieldsPresent = std::bitset<2> ();
-      srbToAddModListOptionalFieldsPresent.set (1,0); // rlc-Config not present
-      srbToAddModListOptionalFieldsPresent.set (0,1); // logicalChannelConfig present
-      SerializeSequence (srbToAddModListOptionalFieldsPresent,true);
+      srbToAddModListOptionalFieldsPresent.set (1, 0); // rlc-Config not present
+      srbToAddModListOptionalFieldsPresent.set (0, 1); // logicalChannelConfig present
+      SerializeSequence (srbToAddModListOptionalFieldsPresent, true);
 
       // Serialize srb-Identity ::= INTEGER (1..2)
-      SerializeInteger (it->srbIdentity,1,2);
+      SerializeInteger (it->srbIdentity, 1, 2);
 
       // Serialize logicalChannelConfig choice
       // 2 options, selected option 0 (var "explicitValue", of type LogicalChannelConfig)
-      SerializeChoice (2,0,false);
+      SerializeChoice (2, 0, false);
 
       // Serialize LogicalChannelConfig
       SerializeLogicalChannelConfig (it->logicalChannelConfig);
@@ -227,18 +248,19 @@ RrcAsn1Header::SerializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> srbTo
 }
 
 void
-RrcAsn1Header::SerializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig logicalChannelConfig) const
+RrcAsn1Header::SerializeLogicalChannelConfig (
+    LteRrcSap::LogicalChannelConfig logicalChannelConfig) const
 {
   // Serialize LogicalChannelConfig sequence
   // 1 optional field (ul-SpecificParameters), which is present. Extension marker present.
-  SerializeSequence (std::bitset<1> (1),true);
+  SerializeSequence (std::bitset<1> (1), true);
 
   // Serialize ul-SpecificParameters sequence
   // 1 optional field (logicalChannelGroup), which is present. No extension marker.
-  SerializeSequence (std::bitset<1> (1),false);
+  SerializeSequence (std::bitset<1> (1), false);
 
   // Serialize priority ::= INTEGER (1..16)
-  SerializeInteger (logicalChannelConfig.priority,1,16);
+  SerializeInteger (logicalChannelConfig.priority, 1, 16);
 
   // Serialize prioritisedBitRate
   int prioritizedBitRate;
@@ -266,9 +288,9 @@ RrcAsn1Header::SerializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig lo
       prioritizedBitRate = 6;
       break;
     default:
-      prioritizedBitRate = 7;          // Infinity
+      prioritizedBitRate = 7; // Infinity
     }
-  SerializeEnum (16,prioritizedBitRate);
+  SerializeEnum (16, prioritizedBitRate);
 
   // Serialize bucketSizeDuration
   int bucketSizeDuration;
@@ -295,38 +317,42 @@ RrcAsn1Header::SerializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig lo
     default:
       bucketSizeDuration = 5;
     }
-  SerializeEnum (8,bucketSizeDuration);
+  SerializeEnum (8, bucketSizeDuration);
 
   // Serialize logicalChannelGroup ::= INTEGER (0..3)
-  SerializeInteger (logicalChannelConfig.logicalChannelGroup,0,3);
+  SerializeInteger (logicalChannelConfig.logicalChannelGroup, 0, 3);
 }
 
 void
-RrcAsn1Header::SerializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedicated physicalConfigDedicated) const
+RrcAsn1Header::SerializePhysicalConfigDedicated (
+    LteRrcSap::PhysicalConfigDedicated physicalConfigDedicated) const
 {
   // Serialize PhysicalConfigDedicated Sequence
   std::bitset<10> optionalFieldsPhysicalConfigDedicated;
-  optionalFieldsPhysicalConfigDedicated.set (9,physicalConfigDedicated.havePdschConfigDedicated);  // pdsch-ConfigDedicated
-  optionalFieldsPhysicalConfigDedicated.set (8,0);  // pucch-ConfigDedicated not present
-  optionalFieldsPhysicalConfigDedicated.set (7,0);  // pusch-ConfigDedicated not present
-  optionalFieldsPhysicalConfigDedicated.set (6,0);  // uplinkPowerControlDedicated not present
-  optionalFieldsPhysicalConfigDedicated.set (5,0);  // tpc-PDCCH-ConfigPUCCH not present
-  optionalFieldsPhysicalConfigDedicated.set (4,0);  // tpc-PDCCH-ConfigPUSCH not present
-  optionalFieldsPhysicalConfigDedicated.set (3,0);  // cqi-ReportConfig not present
-  optionalFieldsPhysicalConfigDedicated.set (2,physicalConfigDedicated.haveSoundingRsUlConfigDedicated);  // soundingRS-UL-ConfigDedicated
-  optionalFieldsPhysicalConfigDedicated.set (1,physicalConfigDedicated.haveAntennaInfoDedicated);  // antennaInfo
-  optionalFieldsPhysicalConfigDedicated.set (0,0);  // schedulingRequestConfig not present
-  SerializeSequence (optionalFieldsPhysicalConfigDedicated,true);
+  optionalFieldsPhysicalConfigDedicated.set (
+      9, physicalConfigDedicated.havePdschConfigDedicated); // pdsch-ConfigDedicated
+  optionalFieldsPhysicalConfigDedicated.set (8, 0); // pucch-ConfigDedicated not present
+  optionalFieldsPhysicalConfigDedicated.set (7, 0); // pusch-ConfigDedicated not present
+  optionalFieldsPhysicalConfigDedicated.set (6, 0); // uplinkPowerControlDedicated not present
+  optionalFieldsPhysicalConfigDedicated.set (5, 0); // tpc-PDCCH-ConfigPUCCH not present
+  optionalFieldsPhysicalConfigDedicated.set (4, 0); // tpc-PDCCH-ConfigPUSCH not present
+  optionalFieldsPhysicalConfigDedicated.set (3, 0); // cqi-ReportConfig not present
+  optionalFieldsPhysicalConfigDedicated.set (
+      2, physicalConfigDedicated.haveSoundingRsUlConfigDedicated); // soundingRS-UL-ConfigDedicated
+  optionalFieldsPhysicalConfigDedicated.set (
+      1, physicalConfigDedicated.haveAntennaInfoDedicated); // antennaInfo
+  optionalFieldsPhysicalConfigDedicated.set (0, 0); // schedulingRequestConfig not present
+  SerializeSequence (optionalFieldsPhysicalConfigDedicated, true);
 
   if (physicalConfigDedicated.havePdschConfigDedicated)
     {
       // Serialize Pdsch-ConfigDedicated Sequence:
       // 0 optional / default fields, no extension marker.
-      SerializeSequence (std::bitset<0> (),false);
+      SerializeSequence (std::bitset<0> (), false);
 
       // Serialize  p-a
       // Assuming the value in the struct is the enum index
-      SerializeEnum (8,physicalConfigDedicated.pdschConfigDedicated.pa);
+      SerializeEnum (8, physicalConfigDedicated.pdschConfigDedicated.pa);
 
       // Serialize release
       SerializeNull ();
@@ -338,39 +364,40 @@ RrcAsn1Header::SerializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedica
       switch (physicalConfigDedicated.soundingRsUlConfigDedicated.type)
         {
         case LteRrcSap::SoundingRsUlConfigDedicated::RESET:
-          SerializeChoice (2,0,false);
+          SerializeChoice (2, 0, false);
           SerializeNull ();
           break;
 
         case LteRrcSap::SoundingRsUlConfigDedicated::SETUP:
         default:
           // 2 options, selected: 1 (setup)
-          SerializeChoice (2,1,false);
+          SerializeChoice (2, 1, false);
 
           // Serialize setup sequence
           // 0 optional / default fields, no extension marker.
-          SerializeSequence (std::bitset<0> (),false);
+          SerializeSequence (std::bitset<0> (), false);
 
           // Serialize srs-Bandwidth
-          SerializeEnum (4,physicalConfigDedicated.soundingRsUlConfigDedicated.srsBandwidth);
+          SerializeEnum (4, physicalConfigDedicated.soundingRsUlConfigDedicated.srsBandwidth);
 
           // Serialize  srs-HoppingBandwidth
-          SerializeEnum (4,0);
+          SerializeEnum (4, 0);
 
           // Serialize freqDomainPosition
-          SerializeInteger (0,0,23);
+          SerializeInteger (0, 0, 23);
 
           // Serialize duration
           SerializeBoolean (false);
 
           // Serialize srs-ConfigIndex
-          SerializeInteger (physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex,0,1023);
+          SerializeInteger (physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex, 0,
+                            1023);
 
           // Serialize transmissionComb
-          SerializeInteger (0,0,1);
+          SerializeInteger (0, 0, 1);
 
           // Serialize cyclicShift
-          SerializeEnum (8,0);
+          SerializeEnum (8, 0);
 
           break;
         }
@@ -380,18 +407,18 @@ RrcAsn1Header::SerializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedica
     {
       // Serialize antennaInfo choice
       // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
-      SerializeChoice (2,0,false);
+      SerializeChoice (2, 0, false);
 
       // Serialize AntennaInfoDedicated sequence
       // 1 optional parameter, not present. No extension marker.
-      SerializeSequence (std::bitset<1> (0),false);
+      SerializeSequence (std::bitset<1> (0), false);
 
       // Serialize transmissionMode
       // Assuming the value in the struct is the enum index
-      SerializeEnum (8,physicalConfigDedicated.antennaInfo.transmissionMode);
+      SerializeEnum (8, physicalConfigDedicated.antennaInfo.transmissionMode);
 
       // Serialize ue-TransmitAntennaSelection choice
-      SerializeChoice (2,0,false);
+      SerializeChoice (2, 0, false);
 
       // Serialize release
       SerializeNull ();
@@ -399,7 +426,8 @@ RrcAsn1Header::SerializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedica
 }
 
 void
-RrcAsn1Header::SerializeRadioResourceConfigDedicated (LteRrcSap::RadioResourceConfigDedicated radioResourceConfigDedicated) const
+RrcAsn1Header::SerializeRadioResourceConfigDedicated (
+    LteRrcSap::RadioResourceConfigDedicated radioResourceConfigDedicated) const
 {
   bool isSrbToAddModListPresent = !radioResourceConfigDedicated.srbToAddModList.empty ();
   bool isDrbToAddModListPresent = !radioResourceConfigDedicated.drbToAddModList.empty ();
@@ -407,13 +435,13 @@ RrcAsn1Header::SerializeRadioResourceConfigDedicated (LteRrcSap::RadioResourceCo
 
   // 6 optional fields. Extension marker is present.
   std::bitset<6> optionalFieldsPresent = std::bitset<6> ();
-  optionalFieldsPresent.set (5,isSrbToAddModListPresent);  // srb-ToAddModList present
-  optionalFieldsPresent.set (4,isDrbToAddModListPresent);  // drb-ToAddModList present
-  optionalFieldsPresent.set (3,isDrbToReleaseListPresent);  // drb-ToReleaseList present
-  optionalFieldsPresent.set (2,0);  // mac-MainConfig not present
-  optionalFieldsPresent.set (1,0);  // sps-Config not present
-  optionalFieldsPresent.set (0,(radioResourceConfigDedicated.havePhysicalConfigDedicated) ? 1 : 0);
-  SerializeSequence (optionalFieldsPresent,true);
+  optionalFieldsPresent.set (5, isSrbToAddModListPresent); // srb-ToAddModList present
+  optionalFieldsPresent.set (4, isDrbToAddModListPresent); // drb-ToAddModList present
+  optionalFieldsPresent.set (3, isDrbToReleaseListPresent); // drb-ToReleaseList present
+  optionalFieldsPresent.set (2, 0); // mac-MainConfig not present
+  optionalFieldsPresent.set (1, 0); // sps-Config not present
+  optionalFieldsPresent.set (0, (radioResourceConfigDedicated.havePhysicalConfigDedicated) ? 1 : 0);
+  SerializeSequence (optionalFieldsPresent, true);
 
   // Serialize srbToAddModList
   if (isSrbToAddModListPresent)
@@ -430,12 +458,12 @@ RrcAsn1Header::SerializeRadioResourceConfigDedicated (LteRrcSap::RadioResourceCo
   // Serialize drbToReleaseList
   if (isDrbToReleaseListPresent)
     {
-      SerializeSequenceOf (radioResourceConfigDedicated.drbToReleaseList.size (),MAX_DRB,1);
+      SerializeSequenceOf (radioResourceConfigDedicated.drbToReleaseList.size (), MAX_DRB, 1);
       std::list<uint8_t>::iterator it = radioResourceConfigDedicated.drbToReleaseList.begin ();
       for (; it != radioResourceConfigDedicated.drbToReleaseList.end (); it++)
         {
           // DRB-Identity ::= INTEGER (1..32)
-          SerializeInteger (*it,1,32);
+          SerializeInteger (*it, 1, 32);
         }
     }
 
@@ -446,80 +474,85 @@ RrcAsn1Header::SerializeRadioResourceConfigDedicated (LteRrcSap::RadioResourceCo
 }
 
 void
-RrcAsn1Header::SerializeSystemInformationBlockType1 (LteRrcSap::SystemInformationBlockType1 systemInformationBlockType1) const
+RrcAsn1Header::SerializeSystemInformationBlockType1 (
+    LteRrcSap::SystemInformationBlockType1 systemInformationBlockType1) const
 {
   // 3 optional fields, no extension marker.
   std::bitset<3> sysInfoBlk1Opts;
-  sysInfoBlk1Opts.set (2,0); // p-Max absent
-  sysInfoBlk1Opts.set (1,0); // tdd-Config absent
-  sysInfoBlk1Opts.set (0,0); // nonCriticalExtension absent
-  SerializeSequence (sysInfoBlk1Opts,false);
+  sysInfoBlk1Opts.set (2, 0); // p-Max absent
+  sysInfoBlk1Opts.set (1, 0); // tdd-Config absent
+  sysInfoBlk1Opts.set (0, 0); // nonCriticalExtension absent
+  SerializeSequence (sysInfoBlk1Opts, false);
 
   // Serialize cellAccessRelatedInfo
   // 1 optional field (csgIdentity) which is present, no extension marker.
-  SerializeSequence (std::bitset<1> (1),false);
+  SerializeSequence (std::bitset<1> (1), false);
 
   // Serialize plmn-IdentityList
-  SerializeSequenceOf (1,6,1);
+  SerializeSequenceOf (1, 6, 1);
 
   // PLMN-IdentityInfo
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
-  SerializePlmnIdentity (systemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity);
+  SerializePlmnIdentity (
+      systemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity);
 
   // Serialize trackingAreaCode
   SerializeBitstring (std::bitset<16> (0));
   // Serialize cellIdentity
-  SerializeBitstring (std::bitset<28> (systemInformationBlockType1.cellAccessRelatedInfo.cellIdentity));
+  SerializeBitstring (
+      std::bitset<28> (systemInformationBlockType1.cellAccessRelatedInfo.cellIdentity));
   // Serialize cellBarred
-  SerializeEnum (2,0);
+  SerializeEnum (2, 0);
   // Serialize intraFreqReselection
-  SerializeEnum (2,0);
+  SerializeEnum (2, 0);
   // Serialize csg-Indication
   SerializeBoolean (systemInformationBlockType1.cellAccessRelatedInfo.csgIndication);
   // Serialize csg-Identity
-  SerializeBitstring (std::bitset<27> (systemInformationBlockType1.cellAccessRelatedInfo.csgIdentity));
+  SerializeBitstring (
+      std::bitset<27> (systemInformationBlockType1.cellAccessRelatedInfo.csgIdentity));
 
   // Serialize cellSelectionInfo
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
   // Serialize q-RxLevMin
-  SerializeInteger (-50,-70,-22);
+  SerializeInteger (-50, -70, -22);
 
   // Serialize freqBandIndicator
-  SerializeInteger (1,1,64);
+  SerializeInteger (1, 1, 64);
 
   // Serialize schedulingInfoList
-  SerializeSequenceOf (1,MAX_SI_MESSAGE,1);
+  SerializeSequenceOf (1, MAX_SI_MESSAGE, 1);
   // SchedulingInfo
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
   // si-Periodicity
-  SerializeEnum (7,0);
+  SerializeEnum (7, 0);
   // sib-MappingInfo
-  SerializeSequenceOf (0,MAX_SIB - 1,0);
+  SerializeSequenceOf (0, MAX_SIB - 1, 0);
 
   // Serialize si-WindowLength
-  SerializeEnum (7,0);
+  SerializeEnum (7, 0);
 
   // Serialize systemInfoValueTag
-  SerializeInteger (0,0,31);
+  SerializeInteger (0, 0, 31);
 }
 
 void
-RrcAsn1Header::SerializeRadioResourceConfigCommon (LteRrcSap::RadioResourceConfigCommon radioResourceConfigCommon) const
+RrcAsn1Header::SerializeRadioResourceConfigCommon (
+    LteRrcSap::RadioResourceConfigCommon radioResourceConfigCommon) const
 {
   // 9 optional fields. Extension marker yes.
   std::bitset<9> rrCfgCmmOpts;
-  rrCfgCmmOpts.set (8,1); // rach-ConfigCommon is present
-  rrCfgCmmOpts.set (7,0); // pdsch-ConfigCommon not present
-  rrCfgCmmOpts.set (6,0); // phich-Config not present
-  rrCfgCmmOpts.set (5,0); // pucch-ConfigCommon  not present
-  rrCfgCmmOpts.set (4,0); // soundingRS-UL-ConfigCommon not present
-  rrCfgCmmOpts.set (3,0); // uplinkPowerControlCommon not present
-  rrCfgCmmOpts.set (2,0); // antennaInfoCommon not present
-  rrCfgCmmOpts.set (1,0); // p-Max not present
-  rrCfgCmmOpts.set (0,0); // tdd-Config not present
+  rrCfgCmmOpts.set (8, 1); // rach-ConfigCommon is present
+  rrCfgCmmOpts.set (7, 0); // pdsch-ConfigCommon not present
+  rrCfgCmmOpts.set (6, 0); // phich-Config not present
+  rrCfgCmmOpts.set (5, 0); // pucch-ConfigCommon  not present
+  rrCfgCmmOpts.set (4, 0); // soundingRS-UL-ConfigCommon not present
+  rrCfgCmmOpts.set (3, 0); // uplinkPowerControlCommon not present
+  rrCfgCmmOpts.set (2, 0); // antennaInfoCommon not present
+  rrCfgCmmOpts.set (1, 0); // p-Max not present
+  rrCfgCmmOpts.set (0, 0); // tdd-Config not present
 
-  SerializeSequence (rrCfgCmmOpts,true);
+  SerializeSequence (rrCfgCmmOpts, true);
 
   if (rrCfgCmmOpts[8])
     {
@@ -529,116 +562,118 @@ RrcAsn1Header::SerializeRadioResourceConfigCommon (LteRrcSap::RadioResourceConfi
 
   // Serialize PRACH-Config
   // 1 optional, 0 extension marker.
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
 
   // Serialize PRACH-Config rootSequenceIndex
-  SerializeInteger (0,0,1023);
+  SerializeInteger (0, 0, 1023);
 
   // Serialize PUSCH-ConfigCommon
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize pusch-ConfigBasic
-  SerializeSequence (std::bitset<0> (),false);
-  SerializeInteger (1,1,4);
-  SerializeEnum (2,0);
-  SerializeInteger (0,0,98);
+  SerializeSequence (std::bitset<0> (), false);
+  SerializeInteger (1, 1, 4);
+  SerializeEnum (2, 0);
+  SerializeInteger (0, 0, 98);
   SerializeBoolean (false);
 
   // Serialize UL-ReferenceSignalsPUSCH
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
   SerializeBoolean (false);
-  SerializeInteger (0,0,29);
+  SerializeInteger (0, 0, 29);
   SerializeBoolean (false);
-  SerializeInteger (4,0,7);
+  SerializeInteger (4, 0, 7);
 
   // Serialize UL-CyclicPrefixLength
-  SerializeEnum (2,0);
+  SerializeEnum (2, 0);
 }
 
 void
-RrcAsn1Header::SerializeRadioResourceConfigCommonSib (LteRrcSap::RadioResourceConfigCommonSib radioResourceConfigCommonSib) const
+RrcAsn1Header::SerializeRadioResourceConfigCommonSib (
+    LteRrcSap::RadioResourceConfigCommonSib radioResourceConfigCommonSib) const
 {
-  SerializeSequence (std::bitset<0> (0),true);
+  SerializeSequence (std::bitset<0> (0), true);
 
   // rach-ConfigCommon
   SerializeRachConfigCommon (radioResourceConfigCommonSib.rachConfigCommon);
 
   // bcch-Config
-  SerializeSequence (std::bitset<0> (0),false);
-  SerializeEnum (4,0); // modificationPeriodCoeff
+  SerializeSequence (std::bitset<0> (0), false);
+  SerializeEnum (4, 0); // modificationPeriodCoeff
   // pcch-Config
-  SerializeSequence (std::bitset<0> (0),false);
-  SerializeEnum (4,0); // defaultPagingCycle
-  SerializeEnum (8,0); // nB
+  SerializeSequence (std::bitset<0> (0), false);
+  SerializeEnum (4, 0); // defaultPagingCycle
+  SerializeEnum (8, 0); // nB
   // prach-Config
-  SerializeSequence (std::bitset<1> (0),false);
-  SerializeInteger (0,0,1023); // rootSequenceIndex
+  SerializeSequence (std::bitset<1> (0), false);
+  SerializeInteger (0, 0, 1023); // rootSequenceIndex
   // pdsch-ConfigCommon
-  SerializeSequence (std::bitset<0> (0),false);
-  SerializeInteger (0,-60,50); // referenceSignalPower
-  SerializeInteger (0,0,3); // p-b
+  SerializeSequence (std::bitset<0> (0), false);
+  SerializeInteger (0, -60, 50); // referenceSignalPower
+  SerializeInteger (0, 0, 3); // p-b
   // pusch-ConfigCommon
-  SerializeSequence (std::bitset<0> (0),false);
-  SerializeSequence (std::bitset<0> (0),false); // pusch-ConfigBasic
-  SerializeInteger (1,1,4); // n-SB
-  SerializeEnum (2,0); // hoppingMode
-  SerializeInteger (0,0,98); // pusch-HoppingOffset
+  SerializeSequence (std::bitset<0> (0), false);
+  SerializeSequence (std::bitset<0> (0), false); // pusch-ConfigBasic
+  SerializeInteger (1, 1, 4); // n-SB
+  SerializeEnum (2, 0); // hoppingMode
+  SerializeInteger (0, 0, 98); // pusch-HoppingOffset
   SerializeBoolean (false); // enable64QAM
-  SerializeSequence (std::bitset<0> (0),false); // UL-ReferenceSignalsPUSCH
+  SerializeSequence (std::bitset<0> (0), false); // UL-ReferenceSignalsPUSCH
   SerializeBoolean (false); // groupHoppingEnabled
-  SerializeInteger (0,0,29); // groupAssignmentPUSCH
+  SerializeInteger (0, 0, 29); // groupAssignmentPUSCH
   SerializeBoolean (false); // sequenceHoppingEnabled
-  SerializeInteger (0,0,7); // cyclicShift
+  SerializeInteger (0, 0, 7); // cyclicShift
   // pucch-ConfigCommon
-  SerializeSequence (std::bitset<0> (0),false);
-  SerializeEnum (3,0); // deltaPUCCH-Shift
-  SerializeInteger (0,0,98); // nRB-CQI
-  SerializeInteger (0,0,7); // nCS-AN
-  SerializeInteger (0,0,2047); // n1PUCCH-AN
+  SerializeSequence (std::bitset<0> (0), false);
+  SerializeEnum (3, 0); // deltaPUCCH-Shift
+  SerializeInteger (0, 0, 98); // nRB-CQI
+  SerializeInteger (0, 0, 7); // nCS-AN
+  SerializeInteger (0, 0, 2047); // n1PUCCH-AN
   // soundingRS-UL-ConfigCommon
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
   SerializeNull (); // release
   // uplinkPowerControlCommon
-  SerializeSequence (std::bitset<0> (0),false);
-  SerializeInteger (0,-126,24); // p0-NominalPUSCH
-  SerializeEnum (8,0); // alpha
-  SerializeInteger (-110,-127,-96); // p0-NominalPUCCH
-  SerializeSequence (std::bitset<0> (0),false); // deltaFList-PUCCH
-  SerializeEnum (3,0); // deltaF-PUCCH-Format1
-  SerializeEnum (3,0); // deltaF-PUCCH-Format1b
-  SerializeEnum (4,0); // deltaF-PUCCH-Format2
-  SerializeEnum (3,0); // deltaF-PUCCH-Format2a
-  SerializeEnum (3,0); // deltaF-PUCCH-Format2b
-  SerializeInteger (0,-1,6);
+  SerializeSequence (std::bitset<0> (0), false);
+  SerializeInteger (0, -126, 24); // p0-NominalPUSCH
+  SerializeEnum (8, 0); // alpha
+  SerializeInteger (-110, -127, -96); // p0-NominalPUCCH
+  SerializeSequence (std::bitset<0> (0), false); // deltaFList-PUCCH
+  SerializeEnum (3, 0); // deltaF-PUCCH-Format1
+  SerializeEnum (3, 0); // deltaF-PUCCH-Format1b
+  SerializeEnum (4, 0); // deltaF-PUCCH-Format2
+  SerializeEnum (3, 0); // deltaF-PUCCH-Format2a
+  SerializeEnum (3, 0); // deltaF-PUCCH-Format2b
+  SerializeInteger (0, -1, 6);
   // ul-CyclicPrefixLength
-  SerializeEnum (2,0);
+  SerializeEnum (2, 0);
 }
 
 void
-RrcAsn1Header::SerializeSystemInformationBlockType2 (LteRrcSap::SystemInformationBlockType2 systemInformationBlockType2) const
+RrcAsn1Header::SerializeSystemInformationBlockType2 (
+    LteRrcSap::SystemInformationBlockType2 systemInformationBlockType2) const
 {
-  SerializeSequence (std::bitset<2> (0),true);
+  SerializeSequence (std::bitset<2> (0), true);
 
   // RadioResourceConfigCommonSib
   SerializeRadioResourceConfigCommonSib (systemInformationBlockType2.radioResourceConfigCommon);
 
   // ue-TimersAndConstants
-  SerializeSequence (std::bitset<0> (0),true);
-  SerializeEnum (8,0); // t300
-  SerializeEnum (8,0); // t301
-  SerializeEnum (7,0); // t310
-  SerializeEnum (8,0); // n310
-  SerializeEnum (7,0); // t311
-  SerializeEnum (8,0); // n311
+  SerializeSequence (std::bitset<0> (0), true);
+  SerializeEnum (8, 0); // t300
+  SerializeEnum (8, 0); // t301
+  SerializeEnum (7, 0); // t310
+  SerializeEnum (8, 0); // n310
+  SerializeEnum (7, 0); // t311
+  SerializeEnum (8, 0); // n311
 
   // freqInfo
-  SerializeSequence (std::bitset<2> (3),false);
-  SerializeInteger ((int) systemInformationBlockType2.freqInfo.ulCarrierFreq, 0, MAX_EARFCN);
+  SerializeSequence (std::bitset<2> (3), false);
+  SerializeInteger ((int)systemInformationBlockType2.freqInfo.ulCarrierFreq, 0, MAX_EARFCN);
   SerializeEnum (6, BandwidthToEnum (systemInformationBlockType2.freqInfo.ulBandwidth));
 
-  SerializeInteger (29,1,32); // additionalSpectrumEmission
+  SerializeInteger (29, 1, 32); // additionalSpectrumEmission
   // timeAlignmentTimerCommon
-  SerializeEnum (8,0);
+  SerializeEnum (8, 0);
 }
 
 void
@@ -650,38 +685,39 @@ RrcAsn1Header::SerializeMeasResults (LteRrcSap::MeasResults measResults) const
       measResults.haveMeasResultNeighCells = false;
     }
 
-    std::bitset<4> measResultOptional;
-    measResultOptional.set (3,  measResults.haveMeasResultServFreqList);
-    measResultOptional.set (2, false); //LocationInfo-r10
-    measResultOptional.set (1, false); // MeasResultForECID-r9
-    measResultOptional.set (0, measResults.haveMeasResultNeighCells);
-    SerializeSequence (measResultOptional, true);
+  std::bitset<4> measResultOptional;
+  measResultOptional.set (3, measResults.haveMeasResultServFreqList);
+  measResultOptional.set (2, false); // LocationInfo-r10
+  measResultOptional.set (1, false); // MeasResultForECID-r9
+  measResultOptional.set (0, measResults.haveMeasResultNeighCells);
+  SerializeSequence (measResultOptional, true);
 
   // Serialize measId
-  SerializeInteger (measResults.measId,1,MAX_MEAS_ID);
+  SerializeInteger (measResults.measId, 1, MAX_MEAS_ID);
 
   // Serialize measResultPCell sequence
   SerializeSequence (std::bitset<0> (0), false);
 
   // Serialize rsrpResult
-  SerializeInteger (measResults.measResultPCell.rsrpResult,0,97);
+  SerializeInteger (measResults.measResultPCell.rsrpResult, 0, 97);
 
   // Serialize rsrqResult
-  SerializeInteger (measResults.measResultPCell.rsrqResult,0,34);
+  SerializeInteger (measResults.measResultPCell.rsrqResult, 0, 34);
 
   if (measResults.haveMeasResultNeighCells)
     {
       // Serialize Choice = 0 (MeasResultListEUTRA)
-      SerializeChoice (4,0,false);
+      SerializeChoice (4, 0, false);
 
       // Serialize measResultNeighCells
-      SerializeSequenceOf (measResults.measResultListEutra.size (),MAX_CELL_REPORT,1);
+      SerializeSequenceOf (measResults.measResultListEutra.size (), MAX_CELL_REPORT, 1);
 
       // serialize MeasResultEutra elements in the list
       std::list<LteRrcSap::MeasResultEutra>::iterator it;
-      for (it = measResults.measResultListEutra.begin (); it != measResults.measResultListEutra.end (); it++)
+      for (it = measResults.measResultListEutra.begin ();
+           it != measResults.measResultListEutra.end (); it++)
         {
-          SerializeSequence (std::bitset<1> (it->haveCgiInfo),false);
+          SerializeSequence (std::bitset<1> (it->haveCgiInfo), false);
 
           // Serialize PhysCellId
           SerializeInteger (it->physCellId, 0, 503);
@@ -689,10 +725,10 @@ RrcAsn1Header::SerializeMeasResults (LteRrcSap::MeasResults measResults) const
           // Serialize CgiInfo
           if (it->haveCgiInfo)
             {
-              SerializeSequence (std::bitset<1> (it->cgiInfo.plmnIdentityList.size ()),false);
+              SerializeSequence (std::bitset<1> (it->cgiInfo.plmnIdentityList.size ()), false);
 
               // Serialize cellGlobalId
-              SerializeSequence (std::bitset<0> (0),false);
+              SerializeSequence (std::bitset<0> (0), false);
               SerializePlmnIdentity (it->cgiInfo.plmnIdentity);
               SerializeBitstring (std::bitset<28> (it->cgiInfo.cellIdentity));
 
@@ -702,9 +738,10 @@ RrcAsn1Header::SerializeMeasResults (LteRrcSap::MeasResults measResults) const
               // Serialize plmn-IdentityList
               if (!it->cgiInfo.plmnIdentityList.empty ())
                 {
-                  SerializeSequenceOf (it->cgiInfo.plmnIdentityList.size (),5,1);
+                  SerializeSequenceOf (it->cgiInfo.plmnIdentityList.size (), 5, 1);
                   std::list<uint32_t>::iterator it2;
-                  for (it2 = it->cgiInfo.plmnIdentityList.begin (); it2 != it->cgiInfo.plmnIdentityList.end (); it2++)
+                  for (it2 = it->cgiInfo.plmnIdentityList.begin ();
+                       it2 != it->cgiInfo.plmnIdentityList.end (); it2++)
                     {
                       SerializePlmnIdentity (*it2);
                     }
@@ -715,16 +752,16 @@ RrcAsn1Header::SerializeMeasResults (LteRrcSap::MeasResults measResults) const
           std::bitset<2> measResultFieldsPresent;
           measResultFieldsPresent[1] = it->haveRsrpResult;
           measResultFieldsPresent[0] = it->haveRsrqResult;
-          SerializeSequence (measResultFieldsPresent,true);
+          SerializeSequence (measResultFieldsPresent, true);
 
           if (it->haveRsrpResult)
             {
-              SerializeInteger (it->rsrpResult,0,97);
+              SerializeInteger (it->rsrpResult, 0, 97);
             }
 
           if (it->haveRsrqResult)
             {
-              SerializeInteger (it->rsrqResult,0,34);
+              SerializeInteger (it->rsrqResult, 0, 34);
             }
         }
     }
@@ -735,7 +772,7 @@ RrcAsn1Header::SerializeMeasResults (LteRrcSap::MeasResults measResults) const
       // Serialize measResultServFreqList-r10
       SerializeSequenceOf (measResults.measResultServFreqList.size (), MAX_SCELL_REPORT, 1);
       // serialize MeasResultServFreqList-r10 elements in the list
-      for (const auto &it: measResults.measResultServFreqList)
+      for (const auto& it : measResults.measResultServFreqList)
         {
           // Serialize MeasResultServFreq-r10
           std::bitset<2> measResultServFreqPresent;
@@ -781,178 +818,178 @@ RrcAsn1Header::SerializePlmnIdentity (uint32_t plmnId) const
   // Serialize mnc
   int nDig = (plmnId > 99) ? 3 : 2;
 
-  SerializeSequenceOf (nDig,3,2);
+  SerializeSequenceOf (nDig, 3, 2);
   for (int i = nDig - 1; i >= 0; i--)
     {
-      int n = floor (plmnId / pow (10,i));
-      SerializeInteger (n,0,9);
-      plmnId -= n * pow (10,i);
+      int n = floor (plmnId / pow (10, i));
+      SerializeInteger (n, 0, 9);
+      plmnId -= n * pow (10, i);
     }
 
   // cellReservedForOperatorUse
-  SerializeEnum (2,0);
+  SerializeEnum (2, 0);
 }
 
 void
 RrcAsn1Header::SerializeRachConfigCommon (LteRrcSap::RachConfigCommon rachConfigCommon) const
 {
   // rach-ConfigCommon
-  SerializeSequence (std::bitset<0> (0),true);
+  SerializeSequence (std::bitset<0> (0), true);
 
   // preambleInfo
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
 
   // numberOfRA-Preambles
   switch (rachConfigCommon.preambleInfo.numberOfRaPreambles)
     {
     case 4:
-      SerializeEnum (16,0);
+      SerializeEnum (16, 0);
       break;
     case 8:
-      SerializeEnum (16,1);
+      SerializeEnum (16, 1);
       break;
     case 12:
-      SerializeEnum (16,2);
+      SerializeEnum (16, 2);
       break;
     case 16:
-      SerializeEnum (16,3);
+      SerializeEnum (16, 3);
       break;
     case 20:
-      SerializeEnum (16,4);
+      SerializeEnum (16, 4);
       break;
     case 24:
-      SerializeEnum (16,5);
+      SerializeEnum (16, 5);
       break;
     case 28:
-      SerializeEnum (16,6);
+      SerializeEnum (16, 6);
       break;
     case 32:
-      SerializeEnum (16,7);
+      SerializeEnum (16, 7);
       break;
     case 36:
-      SerializeEnum (16,8);
+      SerializeEnum (16, 8);
       break;
     case 40:
-      SerializeEnum (16,9);
+      SerializeEnum (16, 9);
       break;
     case 44:
-      SerializeEnum (16,10);
+      SerializeEnum (16, 10);
       break;
     case 48:
-      SerializeEnum (16,11);
+      SerializeEnum (16, 11);
       break;
     case 52:
-      SerializeEnum (16,12);
+      SerializeEnum (16, 12);
       break;
     case 56:
-      SerializeEnum (16,13);
+      SerializeEnum (16, 13);
       break;
     case 60:
-      SerializeEnum (16,14);
+      SerializeEnum (16, 14);
       break;
     case 64:
-      SerializeEnum (16,15);
+      SerializeEnum (16, 15);
       break;
     default:
       NS_FATAL_ERROR ("Wrong numberOfRA-Preambles value");
     }
 
-  SerializeSequence (std::bitset<0> (0),false); // powerRampingParameters
-  SerializeEnum (4,0); // powerRampingStep
-  SerializeEnum (16,0); // preambleInitialReceivedTargetPower
-  SerializeSequence (std::bitset<0> (0),false); // ra-SupervisionInfo
+  SerializeSequence (std::bitset<0> (0), false); // powerRampingParameters
+  SerializeEnum (4, 0); // powerRampingStep
+  SerializeEnum (16, 0); // preambleInitialReceivedTargetPower
+  SerializeSequence (std::bitset<0> (0), false); // ra-SupervisionInfo
 
   // preambleTransMax
   switch (rachConfigCommon.raSupervisionInfo.preambleTransMax)
     {
     case 3:
-      SerializeEnum (11,0);
+      SerializeEnum (11, 0);
       break;
     case 4:
-      SerializeEnum (11,1);
+      SerializeEnum (11, 1);
       break;
     case 5:
-      SerializeEnum (11,2);
+      SerializeEnum (11, 2);
       break;
     case 6:
-      SerializeEnum (11,3);
+      SerializeEnum (11, 3);
       break;
     case 7:
-      SerializeEnum (11,4);
+      SerializeEnum (11, 4);
       break;
     case 8:
-      SerializeEnum (11,5);
+      SerializeEnum (11, 5);
       break;
     case 10:
-      SerializeEnum (11,6);
+      SerializeEnum (11, 6);
       break;
     case 20:
-      SerializeEnum (11,7);
+      SerializeEnum (11, 7);
       break;
     case 50:
-      SerializeEnum (11,8);
+      SerializeEnum (11, 8);
       break;
     case 100:
-      SerializeEnum (11,9);
+      SerializeEnum (11, 9);
       break;
     case 200:
-      SerializeEnum (11,10);
+      SerializeEnum (11, 10);
       break;
     default:
-      SerializeEnum (11,0);
+      SerializeEnum (11, 0);
     }
 
   // ra-ResponseWindowSize
   switch (rachConfigCommon.raSupervisionInfo.raResponseWindowSize)
     {
     case 2:
-      SerializeEnum (8,0);
+      SerializeEnum (8, 0);
       break;
     case 3:
-      SerializeEnum (8,1);
+      SerializeEnum (8, 1);
       break;
     case 4:
-      SerializeEnum (8,2);
+      SerializeEnum (8, 2);
       break;
     case 5:
-      SerializeEnum (8,3);
+      SerializeEnum (8, 3);
       break;
     case 6:
-      SerializeEnum (8,4);
+      SerializeEnum (8, 4);
       break;
     case 7:
-      SerializeEnum (8,5);
+      SerializeEnum (8, 5);
       break;
     case 8:
-      SerializeEnum (8,6);
+      SerializeEnum (8, 6);
       break;
     case 10:
-      SerializeEnum (8,7);
+      SerializeEnum (8, 7);
       break;
     default:
-      SerializeEnum (8,0);
+      SerializeEnum (8, 0);
     }
 
-  SerializeEnum (8,0); // mac-ContentionResolutionTimer
-  SerializeInteger (1,1,8); // maxHARQ-Msg3Tx
+  SerializeEnum (8, 0); // mac-ContentionResolutionTimer
+  SerializeInteger (1, 1, 8); // maxHARQ-Msg3Tx
 
   // connEstFailCount
   switch (rachConfigCommon.txFailParam.connEstFailCount)
     {
     case 1:
-      SerializeEnum (8,1);
+      SerializeEnum (8, 1);
       break;
     case 2:
-      SerializeEnum (8,2);
+      SerializeEnum (8, 2);
       break;
     case 3:
-      SerializeEnum (8,3);
+      SerializeEnum (8, 3);
       break;
     case 4:
-      SerializeEnum (8,4);
+      SerializeEnum (8, 4);
       break;
     default:
-      SerializeEnum (8,1);
+      SerializeEnum (8, 1);
     }
 }
 
@@ -962,100 +999,100 @@ RrcAsn1Header::SerializeQoffsetRange (int8_t qOffsetRange) const
   switch (qOffsetRange)
     {
     case -24:
-      SerializeEnum (31,0);
+      SerializeEnum (31, 0);
       break;
     case -22:
-      SerializeEnum (31,1);
+      SerializeEnum (31, 1);
       break;
     case -20:
-      SerializeEnum (31,2);
+      SerializeEnum (31, 2);
       break;
     case -18:
-      SerializeEnum (31,3);
+      SerializeEnum (31, 3);
       break;
     case -16:
-      SerializeEnum (31,4);
+      SerializeEnum (31, 4);
       break;
     case -14:
-      SerializeEnum (31,5);
+      SerializeEnum (31, 5);
       break;
     case -12:
-      SerializeEnum (31,6);
+      SerializeEnum (31, 6);
       break;
     case -10:
-      SerializeEnum (31,7);
+      SerializeEnum (31, 7);
       break;
     case -8:
-      SerializeEnum (31,8);
+      SerializeEnum (31, 8);
       break;
     case -6:
-      SerializeEnum (31,9);
+      SerializeEnum (31, 9);
       break;
     case -5:
-      SerializeEnum (31,10);
+      SerializeEnum (31, 10);
       break;
     case -4:
-      SerializeEnum (31,11);
+      SerializeEnum (31, 11);
       break;
     case -3:
-      SerializeEnum (31,12);
+      SerializeEnum (31, 12);
       break;
     case -2:
-      SerializeEnum (31,13);
+      SerializeEnum (31, 13);
       break;
     case -1:
-      SerializeEnum (31,14);
+      SerializeEnum (31, 14);
       break;
     case 0:
-      SerializeEnum (31,15);
+      SerializeEnum (31, 15);
       break;
     case 1:
-      SerializeEnum (31,16);
+      SerializeEnum (31, 16);
       break;
     case 2:
-      SerializeEnum (31,17);
+      SerializeEnum (31, 17);
       break;
     case 3:
-      SerializeEnum (31,18);
+      SerializeEnum (31, 18);
       break;
     case 4:
-      SerializeEnum (31,19);
+      SerializeEnum (31, 19);
       break;
     case 5:
-      SerializeEnum (31,20);
+      SerializeEnum (31, 20);
       break;
     case 6:
-      SerializeEnum (31,21);
+      SerializeEnum (31, 21);
       break;
     case 8:
-      SerializeEnum (31,22);
+      SerializeEnum (31, 22);
       break;
     case 10:
-      SerializeEnum (31,23);
+      SerializeEnum (31, 23);
       break;
     case 12:
-      SerializeEnum (31,24);
+      SerializeEnum (31, 24);
       break;
     case 14:
-      SerializeEnum (31,25);
+      SerializeEnum (31, 25);
       break;
     case 16:
-      SerializeEnum (31,26);
+      SerializeEnum (31, 26);
       break;
     case 18:
-      SerializeEnum (31,27);
+      SerializeEnum (31, 27);
       break;
     case 20:
-      SerializeEnum (31,28);
+      SerializeEnum (31, 28);
       break;
     case 22:
-      SerializeEnum (31,29);
+      SerializeEnum (31, 29);
       break;
     case 24:
-      SerializeEnum (31,30);
+      SerializeEnum (31, 30);
       break;
     default:
-      SerializeEnum (31,15);
+      SerializeEnum (31, 15);
     }
 }
 
@@ -1065,12 +1102,12 @@ RrcAsn1Header::SerializeThresholdEutra (LteRrcSap::ThresholdEutra thresholdEutra
   switch (thresholdEutra.choice)
     {
     case LteRrcSap::ThresholdEutra::THRESHOLD_RSRP:
-      SerializeChoice (2,0,false);
+      SerializeChoice (2, 0, false);
       SerializeInteger (thresholdEutra.range, 0, 97);
       break;
     case LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ:
     default:
-      SerializeChoice (2,1,false);
+      SerializeChoice (2, 1, false);
       SerializeInteger (thresholdEutra.range, 0, 34);
     }
 }
@@ -1081,23 +1118,24 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
   // Serialize MeasConfig sequence
   // 11 optional fields, extension marker present
   std::bitset<11> measConfigOptional;
-  measConfigOptional.set (10, !measConfig.measObjectToRemoveList.empty () );
-  measConfigOptional.set (9, !measConfig.measObjectToAddModList.empty () );
-  measConfigOptional.set (8, !measConfig.reportConfigToRemoveList.empty () );
-  measConfigOptional.set (7, !measConfig.reportConfigToAddModList.empty () );
-  measConfigOptional.set (6, !measConfig.measIdToRemoveList.empty () );
-  measConfigOptional.set (5, !measConfig.measIdToAddModList.empty () );
-  measConfigOptional.set (4, measConfig.haveQuantityConfig );
-  measConfigOptional.set (3, measConfig.haveMeasGapConfig );
-  measConfigOptional.set (2, measConfig.haveSmeasure );
-  measConfigOptional.set (1, false ); // preRegistrationInfoHRPD
-  measConfigOptional.set (0, measConfig.haveSpeedStatePars );
-  SerializeSequence (measConfigOptional,true);
+  measConfigOptional.set (10, !measConfig.measObjectToRemoveList.empty ());
+  measConfigOptional.set (9, !measConfig.measObjectToAddModList.empty ());
+  measConfigOptional.set (8, !measConfig.reportConfigToRemoveList.empty ());
+  measConfigOptional.set (7, !measConfig.reportConfigToAddModList.empty ());
+  measConfigOptional.set (6, !measConfig.measIdToRemoveList.empty ());
+  measConfigOptional.set (5, !measConfig.measIdToAddModList.empty ());
+  measConfigOptional.set (4, measConfig.haveQuantityConfig);
+  measConfigOptional.set (3, measConfig.haveMeasGapConfig);
+  measConfigOptional.set (2, measConfig.haveSmeasure);
+  measConfigOptional.set (1, false); // preRegistrationInfoHRPD
+  measConfigOptional.set (0, measConfig.haveSpeedStatePars);
+  SerializeSequence (measConfigOptional, true);
 
   if (!measConfig.measObjectToRemoveList.empty ())
     {
-      SerializeSequenceOf (measConfig.measObjectToRemoveList.size (),MAX_OBJECT_ID,1);
-      for (std::list<uint8_t>::iterator it = measConfig.measObjectToRemoveList.begin (); it != measConfig.measObjectToRemoveList.end (); it++)
+      SerializeSequenceOf (measConfig.measObjectToRemoveList.size (), MAX_OBJECT_ID, 1);
+      for (std::list<uint8_t>::iterator it = measConfig.measObjectToRemoveList.begin ();
+           it != measConfig.measObjectToRemoveList.end (); it++)
         {
           SerializeInteger (*it, 1, MAX_OBJECT_ID);
         }
@@ -1105,8 +1143,10 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
 
   if (!measConfig.measObjectToAddModList.empty ())
     {
-      SerializeSequenceOf (measConfig.measObjectToAddModList.size (),MAX_OBJECT_ID,1);
-      for (std::list<LteRrcSap::MeasObjectToAddMod>::iterator it = measConfig.measObjectToAddModList.begin (); it != measConfig.measObjectToAddModList.end (); it++)
+      SerializeSequenceOf (measConfig.measObjectToAddModList.size (), MAX_OBJECT_ID, 1);
+      for (std::list<LteRrcSap::MeasObjectToAddMod>::iterator it
+           = measConfig.measObjectToAddModList.begin ();
+           it != measConfig.measObjectToAddModList.end (); it++)
         {
           SerializeSequence (std::bitset<0> (), false);
           SerializeInteger (it->measObjectId, 1, MAX_OBJECT_ID);
@@ -1114,11 +1154,11 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
 
           // Serialize measObjectEutra
           std::bitset<5> measObjOpts;
-          measObjOpts.set (4,!it->measObjectEutra.cellsToRemoveList.empty () );
-          measObjOpts.set (3,!it->measObjectEutra.cellsToAddModList.empty () );
-          measObjOpts.set (2,!it->measObjectEutra.blackCellsToRemoveList.empty () );
-          measObjOpts.set (1,!it->measObjectEutra.blackCellsToAddModList.empty () );
-          measObjOpts.set (0,it->measObjectEutra.haveCellForWhichToReportCGI);
+          measObjOpts.set (4, !it->measObjectEutra.cellsToRemoveList.empty ());
+          measObjOpts.set (3, !it->measObjectEutra.cellsToAddModList.empty ());
+          measObjOpts.set (2, !it->measObjectEutra.blackCellsToRemoveList.empty ());
+          measObjOpts.set (1, !it->measObjectEutra.blackCellsToAddModList.empty ());
+          measObjOpts.set (0, it->measObjectEutra.haveCellForWhichToReportCGI);
           SerializeSequence (measObjOpts, true);
 
           // Serialize carrierFreq
@@ -1133,8 +1173,10 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
 
           if (!it->measObjectEutra.cellsToRemoveList.empty ())
             {
-              SerializeSequenceOf (it->measObjectEutra.cellsToRemoveList.size (),MAX_CELL_MEAS,1);
-              for (std::list<uint8_t>::iterator it2 = it->measObjectEutra.cellsToRemoveList.begin (); it2 != it->measObjectEutra.cellsToRemoveList.end (); it2++)
+              SerializeSequenceOf (it->measObjectEutra.cellsToRemoveList.size (), MAX_CELL_MEAS, 1);
+              for (std::list<uint8_t>::iterator it2
+                   = it->measObjectEutra.cellsToRemoveList.begin ();
+                   it2 != it->measObjectEutra.cellsToRemoveList.end (); it2++)
                 {
                   SerializeInteger (*it2, 1, MAX_CELL_MEAS);
                 }
@@ -1143,7 +1185,9 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
           if (!it->measObjectEutra.cellsToAddModList.empty ())
             {
               SerializeSequenceOf (it->measObjectEutra.cellsToAddModList.size (), MAX_CELL_MEAS, 1);
-              for (std::list<LteRrcSap::CellsToAddMod>::iterator it2 = it->measObjectEutra.cellsToAddModList.begin (); it2 != it->measObjectEutra.cellsToAddModList.end (); it2++)
+              for (std::list<LteRrcSap::CellsToAddMod>::iterator it2
+                   = it->measObjectEutra.cellsToAddModList.begin ();
+                   it2 != it->measObjectEutra.cellsToAddModList.end (); it2++)
                 {
                   SerializeSequence (std::bitset<0> (), false);
 
@@ -1151,35 +1195,41 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
                   SerializeInteger (it2->cellIndex, 1, MAX_CELL_MEAS);
 
                   // Serialize PhysCellId
-                  SerializeInteger (it2->physCellId,0,503);
+                  SerializeInteger (it2->physCellId, 0, 503);
 
                   // Serialize cellIndividualOffset
                   SerializeQoffsetRange (it2->cellIndividualOffset);
                 }
             }
 
-          if (!it->measObjectEutra.blackCellsToRemoveList.empty () )
+          if (!it->measObjectEutra.blackCellsToRemoveList.empty ())
             {
-              SerializeSequenceOf (it->measObjectEutra.blackCellsToRemoveList.size (),MAX_CELL_MEAS,1);
-              for (std::list<uint8_t>::iterator it2 = it->measObjectEutra.blackCellsToRemoveList.begin (); it2 != it->measObjectEutra.blackCellsToRemoveList.end (); it2++)
+              SerializeSequenceOf (it->measObjectEutra.blackCellsToRemoveList.size (),
+                                   MAX_CELL_MEAS, 1);
+              for (std::list<uint8_t>::iterator it2
+                   = it->measObjectEutra.blackCellsToRemoveList.begin ();
+                   it2 != it->measObjectEutra.blackCellsToRemoveList.end (); it2++)
                 {
                   SerializeInteger (*it2, 1, MAX_CELL_MEAS);
                 }
             }
 
-          if (!it->measObjectEutra.blackCellsToAddModList.empty () )
+          if (!it->measObjectEutra.blackCellsToAddModList.empty ())
             {
-              SerializeSequenceOf (it->measObjectEutra.blackCellsToAddModList.size (), MAX_CELL_MEAS, 1);
-              for (std::list<LteRrcSap::BlackCellsToAddMod>::iterator it2 = it->measObjectEutra.blackCellsToAddModList.begin (); it2 != it->measObjectEutra.blackCellsToAddModList.end (); it2++)
+              SerializeSequenceOf (it->measObjectEutra.blackCellsToAddModList.size (),
+                                   MAX_CELL_MEAS, 1);
+              for (std::list<LteRrcSap::BlackCellsToAddMod>::iterator it2
+                   = it->measObjectEutra.blackCellsToAddModList.begin ();
+                   it2 != it->measObjectEutra.blackCellsToAddModList.end (); it2++)
                 {
-                  SerializeSequence (std::bitset<0> (),false);
+                  SerializeSequence (std::bitset<0> (), false);
                   SerializeInteger (it2->cellIndex, 1, MAX_CELL_MEAS);
 
                   // Serialize PhysCellIdRange
                   // range optional
                   std::bitset<1> rangePresent = std::bitset<1> (it2->physCellIdRange.haveRange);
-                  SerializeSequence (rangePresent,false);
-                  SerializeInteger (it2->physCellIdRange.start,0,503);
+                  SerializeSequence (rangePresent, false);
+                  SerializeInteger (it2->physCellIdRange.start, 0, 503);
                   if (it2->physCellIdRange.haveRange)
                     {
                       switch (it2->physCellIdRange.range)
@@ -1231,34 +1281,35 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
                         }
                     }
                 }
-
             }
 
           if (it->measObjectEutra.haveCellForWhichToReportCGI)
             {
-              SerializeInteger (it->measObjectEutra.cellForWhichToReportCGI,0,503);
+              SerializeInteger (it->measObjectEutra.cellForWhichToReportCGI, 0, 503);
             }
         }
     }
 
-
-  if (!measConfig.reportConfigToRemoveList.empty () )
+  if (!measConfig.reportConfigToRemoveList.empty ())
     {
-      SerializeSequenceOf (measConfig.reportConfigToRemoveList.size (),MAX_REPORT_CONFIG_ID,1);
-      for (std::list<uint8_t>::iterator it = measConfig.reportConfigToRemoveList.begin (); it != measConfig.reportConfigToRemoveList.end (); it++)
+      SerializeSequenceOf (measConfig.reportConfigToRemoveList.size (), MAX_REPORT_CONFIG_ID, 1);
+      for (std::list<uint8_t>::iterator it = measConfig.reportConfigToRemoveList.begin ();
+           it != measConfig.reportConfigToRemoveList.end (); it++)
         {
-          SerializeInteger (*it, 1,MAX_REPORT_CONFIG_ID);
+          SerializeInteger (*it, 1, MAX_REPORT_CONFIG_ID);
         }
     }
 
-  if (!measConfig.reportConfigToAddModList.empty () )
+  if (!measConfig.reportConfigToAddModList.empty ())
     {
-      SerializeSequenceOf (measConfig.reportConfigToAddModList.size (),MAX_REPORT_CONFIG_ID,1);
-      for (std::list<LteRrcSap::ReportConfigToAddMod>::iterator it = measConfig.reportConfigToAddModList.begin (); it != measConfig.reportConfigToAddModList.end (); it++)
+      SerializeSequenceOf (measConfig.reportConfigToAddModList.size (), MAX_REPORT_CONFIG_ID, 1);
+      for (std::list<LteRrcSap::ReportConfigToAddMod>::iterator it
+           = measConfig.reportConfigToAddModList.begin ();
+           it != measConfig.reportConfigToAddModList.end (); it++)
         {
           SerializeSequence (std::bitset<0> (), false);
-          SerializeInteger (it->reportConfigId,1,MAX_REPORT_CONFIG_ID);
-          SerializeChoice (2,0,false); // reportConfigEUTRA
+          SerializeInteger (it->reportConfigId, 1, MAX_REPORT_CONFIG_ID);
+          SerializeChoice (2, 0, false); // reportConfigEUTRA
 
           // Serialize ReportConfigEUTRA
           SerializeSequence (std::bitset<0> (), true);
@@ -1266,48 +1317,48 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
             {
             case LteRrcSap::ReportConfigEutra::PERIODICAL:
               SerializeChoice (2, 1, false);
-              SerializeSequence (std::bitset<0> (),false);
+              SerializeSequence (std::bitset<0> (), false);
               switch (it->reportConfigEutra.purpose)
                 {
                 case LteRrcSap::ReportConfigEutra::REPORT_CGI:
-                  SerializeEnum (2,1);
+                  SerializeEnum (2, 1);
                   break;
                 case LteRrcSap::ReportConfigEutra::REPORT_STRONGEST_CELLS:
                 default:
-                  SerializeEnum (2,0);
+                  SerializeEnum (2, 0);
                 }
               break;
             case LteRrcSap::ReportConfigEutra::EVENT:
             default:
               SerializeChoice (2, 0, false);
-              SerializeSequence (std::bitset<0> (),false);
+              SerializeSequence (std::bitset<0> (), false);
               switch (it->reportConfigEutra.eventId)
                 {
                 case LteRrcSap::ReportConfigEutra::EVENT_A1:
                   SerializeChoice (5, 0, true);
-                  SerializeSequence (std::bitset<0> (),false);
+                  SerializeSequence (std::bitset<0> (), false);
                   SerializeThresholdEutra (it->reportConfigEutra.threshold1);
                   break;
                 case LteRrcSap::ReportConfigEutra::EVENT_A2:
                   SerializeChoice (5, 1, true);
-                  SerializeSequence (std::bitset<0> (),false);
+                  SerializeSequence (std::bitset<0> (), false);
                   SerializeThresholdEutra (it->reportConfigEutra.threshold1);
                   break;
                 case LteRrcSap::ReportConfigEutra::EVENT_A3:
                   SerializeChoice (5, 2, true);
-                  SerializeSequence (std::bitset<0> (),false);
-                  SerializeInteger (it->reportConfigEutra.a3Offset,-30,30);
+                  SerializeSequence (std::bitset<0> (), false);
+                  SerializeInteger (it->reportConfigEutra.a3Offset, -30, 30);
                   SerializeBoolean (it->reportConfigEutra.reportOnLeave);
                   break;
                 case LteRrcSap::ReportConfigEutra::EVENT_A4:
                   SerializeChoice (5, 3, true);
-                  SerializeSequence (std::bitset<0> (),false);
+                  SerializeSequence (std::bitset<0> (), false);
                   SerializeThresholdEutra (it->reportConfigEutra.threshold1);
                   break;
                 case LteRrcSap::ReportConfigEutra::EVENT_A5:
                 default:
                   SerializeChoice (5, 4, true);
-                  SerializeSequence (std::bitset<0> (),false);
+                  SerializeSequence (std::bitset<0> (), false);
                   SerializeThresholdEutra (it->reportConfigEutra.threshold1);
                   SerializeThresholdEutra (it->reportConfigEutra.threshold2);
                 }
@@ -1378,7 +1429,8 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
             }
 
           // Serialize reportQuantity
-          if (it->reportConfigEutra.reportQuantity == LteRrcSap::ReportConfigEutra::SAME_AS_TRIGGER_QUANTITY)
+          if (it->reportConfigEutra.reportQuantity
+              == LteRrcSap::ReportConfigEutra::SAME_AS_TRIGGER_QUANTITY)
             {
               SerializeEnum (2, 0);
             }
@@ -1473,19 +1525,22 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
         }
     }
 
-  if (!measConfig.measIdToRemoveList.empty () )
+  if (!measConfig.measIdToRemoveList.empty ())
     {
       SerializeSequenceOf (measConfig.measIdToRemoveList.size (), MAX_MEAS_ID, 1);
-      for (std::list<uint8_t>::iterator it = measConfig.measIdToRemoveList.begin (); it != measConfig.measIdToRemoveList.end (); it++)
+      for (std::list<uint8_t>::iterator it = measConfig.measIdToRemoveList.begin ();
+           it != measConfig.measIdToRemoveList.end (); it++)
         {
           SerializeInteger (*it, 1, MAX_MEAS_ID);
         }
     }
 
-  if (!measConfig.measIdToAddModList.empty () )
+  if (!measConfig.measIdToAddModList.empty ())
     {
-      SerializeSequenceOf ( measConfig.measIdToAddModList.size (), MAX_MEAS_ID, 1);
-      for (std::list<LteRrcSap::MeasIdToAddMod>::iterator it = measConfig.measIdToAddModList.begin (); it != measConfig.measIdToAddModList.end (); it++)
+      SerializeSequenceOf (measConfig.measIdToAddModList.size (), MAX_MEAS_ID, 1);
+      for (std::list<LteRrcSap::MeasIdToAddMod>::iterator it
+           = measConfig.measIdToAddModList.begin ();
+           it != measConfig.measIdToAddModList.end (); it++)
         {
           SerializeInteger (it->measId, 1, MAX_MEAS_ID);
           SerializeInteger (it->measObjectId, 1, MAX_OBJECT_ID);
@@ -1493,12 +1548,12 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
         }
     }
 
-  if (measConfig.haveQuantityConfig )
+  if (measConfig.haveQuantityConfig)
     {
       // QuantityConfig sequence
       // 4 optional fields, only first (EUTRA) present. Extension marker yes.
       std::bitset<4> quantityConfigOpts (0);
-      quantityConfigOpts.set (3,1);
+      quantityConfigOpts.set (3, 1);
       SerializeSequence (quantityConfigOpts, true);
       SerializeSequence (std::bitset<0> (), false);
 
@@ -1605,7 +1660,7 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
         }
     }
 
-  if (measConfig.haveMeasGapConfig )
+  if (measConfig.haveMeasGapConfig)
     {
       switch (measConfig.measGapConfig.type)
         {
@@ -1616,7 +1671,7 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
         case LteRrcSap::MeasGapConfig::SETUP:
         default:
           SerializeChoice (2, 1, false);
-          SerializeSequence (std::bitset<0> (),false);
+          SerializeSequence (std::bitset<0> (), false);
           switch (measConfig.measGapConfig.gapOffsetChoice)
             {
             case LteRrcSap::MeasGapConfig::GP0:
@@ -1631,14 +1686,14 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
         }
     }
 
-  if (measConfig.haveSmeasure )
+  if (measConfig.haveSmeasure)
     {
       SerializeInteger (measConfig.sMeasure, 0, 97);
     }
 
   // ...Here preRegistrationInfoHRPD would be serialized
 
-  if (measConfig.haveSpeedStatePars )
+  if (measConfig.haveSpeedStatePars)
     {
       switch (measConfig.speedStatePars.type)
         {
@@ -1694,8 +1749,10 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
               break;
             }
 
-          SerializeInteger (measConfig.speedStatePars.mobilityStateParameters.nCellChangeMedium, 1, 16);
-          SerializeInteger (measConfig.speedStatePars.mobilityStateParameters.nCellChangeHigh, 1, 16);
+          SerializeInteger (measConfig.speedStatePars.mobilityStateParameters.nCellChangeMedium, 1,
+                            16);
+          SerializeInteger (measConfig.speedStatePars.mobilityStateParameters.nCellChangeHigh, 1,
+                            16);
 
           SerializeSequence (std::bitset<0> (), false);
           switch (measConfig.speedStatePars.timeToTriggerSf.sfMedium)
@@ -1732,289 +1789,289 @@ RrcAsn1Header::SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const
         }
     }
 }
-  void
-  RrcAsn1Header::SerializeNonCriticalExtensionConfiguration (LteRrcSap::NonCriticalExtensionConfiguration nonCriticalExtension) const
-  {
-    // 3 optional fields. Extension marker not present.
-    std::bitset<3> noncriticalExtension_v1020;
-    noncriticalExtension_v1020.set (2, !nonCriticalExtension.sCellToReleaseList.empty ()); // sCellToReleaseList-r10
-    noncriticalExtension_v1020.set (1, !nonCriticalExtension.sCellToAddModList.empty ()); // sCellToAddModList-r10
-    noncriticalExtension_v1020.set (0, 0); // No nonCriticalExtension RRCConnectionReconfiguration-v1130-IEs
-    SerializeSequence (noncriticalExtension_v1020,false);
+void
+RrcAsn1Header::SerializeNonCriticalExtensionConfiguration (
+    LteRrcSap::NonCriticalExtensionConfiguration nonCriticalExtension) const
+{
+  // 3 optional fields. Extension marker not present.
+  std::bitset<3> noncriticalExtension_v1020;
+  noncriticalExtension_v1020.set (
+      2, !nonCriticalExtension.sCellToReleaseList.empty ()); // sCellToReleaseList-r10
+  noncriticalExtension_v1020.set (
+      1, !nonCriticalExtension.sCellToAddModList.empty ()); // sCellToAddModList-r10
+  noncriticalExtension_v1020.set (
+      0, 0); // No nonCriticalExtension RRCConnectionReconfiguration-v1130-IEs
+  SerializeSequence (noncriticalExtension_v1020, false);
 
-    if (!nonCriticalExtension.sCellToReleaseList.empty ())
-      {
-        SerializeSequenceOf (nonCriticalExtension.sCellToReleaseList.size (), MAX_OBJECT_ID, 1);
-        for (uint8_t sCellIndex: nonCriticalExtension.sCellToReleaseList)
-          {
-            SerializeInteger (sCellIndex, 1, 7); // sCellIndex-r10
-          }
-      }
+  if (!nonCriticalExtension.sCellToReleaseList.empty ())
+    {
+      SerializeSequenceOf (nonCriticalExtension.sCellToReleaseList.size (), MAX_OBJECT_ID, 1);
+      for (uint8_t sCellIndex : nonCriticalExtension.sCellToReleaseList)
+        {
+          SerializeInteger (sCellIndex, 1, 7); // sCellIndex-r10
+        }
+    }
 
-    if (!nonCriticalExtension.sCellToAddModList.empty ())
-      {
-        SerializeSequenceOf (nonCriticalExtension.sCellToAddModList.size (), MAX_OBJECT_ID, 1);
-        for (auto &it: nonCriticalExtension.sCellToAddModList)
-          {
-            std::bitset<4> sCellToAddMod_r10;
-            sCellToAddMod_r10.set (3,1); // sCellIndex
-            sCellToAddMod_r10.set (2,1); // CellIdentification
-            sCellToAddMod_r10.set (1,1); // RadioResourceConfigCommonSCell
-            sCellToAddMod_r10.set (0, it.haveRadioResourceConfigDedicatedSCell); // No nonCriticalExtension RRC
-            SerializeSequence (sCellToAddMod_r10, false);
-            SerializeInteger (it.sCellIndex, 1, 7); // sCellIndex-r10
+  if (!nonCriticalExtension.sCellToAddModList.empty ())
+    {
+      SerializeSequenceOf (nonCriticalExtension.sCellToAddModList.size (), MAX_OBJECT_ID, 1);
+      for (auto& it : nonCriticalExtension.sCellToAddModList)
+        {
+          std::bitset<4> sCellToAddMod_r10;
+          sCellToAddMod_r10.set (3, 1); // sCellIndex
+          sCellToAddMod_r10.set (2, 1); // CellIdentification
+          sCellToAddMod_r10.set (1, 1); // RadioResourceConfigCommonSCell
+          sCellToAddMod_r10.set (
+              0, it.haveRadioResourceConfigDedicatedSCell); // No nonCriticalExtension RRC
+          SerializeSequence (sCellToAddMod_r10, false);
+          SerializeInteger (it.sCellIndex, 1, 7); // sCellIndex-r10
 
-            // Serialize CellIdentification
-            std::bitset<2> cellIdentification_r10;
-            cellIdentification_r10.set(1,1); // phyCellId-r10
-            cellIdentification_r10.set(0,1); // dl-CarrierFreq-r10
-            SerializeSequence (cellIdentification_r10, false);
+          // Serialize CellIdentification
+          std::bitset<2> cellIdentification_r10;
+          cellIdentification_r10.set (1, 1); // phyCellId-r10
+          cellIdentification_r10.set (0, 1); // dl-CarrierFreq-r10
+          SerializeSequence (cellIdentification_r10, false);
 
-            SerializeInteger (it.cellIdentification.physCellId, 1, 65536);
-            SerializeInteger (it.cellIdentification.dlCarrierFreq, 1, MAX_EARFCN);
+          SerializeInteger (it.cellIdentification.physCellId, 1, 65536);
+          SerializeInteger (it.cellIdentification.dlCarrierFreq, 1, MAX_EARFCN);
 
-            //Serialize RadioResourceConfigCommonSCell
-            SerializeRadioResourceConfigCommonSCell (it.radioResourceConfigCommonSCell);
+          // Serialize RadioResourceConfigCommonSCell
+          SerializeRadioResourceConfigCommonSCell (it.radioResourceConfigCommonSCell);
 
-            if (it.haveRadioResourceConfigDedicatedSCell)
-              {
-                //Serialize RadioResourceConfigDedicatedSCell
-                SerializeRadioResourceDedicatedSCell (it.radioResourceConfigDedicatedSCell);
-              }
+          if (it.haveRadioResourceConfigDedicatedSCell)
+            {
+              // Serialize RadioResourceConfigDedicatedSCell
+              SerializeRadioResourceDedicatedSCell (it.radioResourceConfigDedicatedSCell);
+            }
+        }
+    }
+}
+void
+RrcAsn1Header::SerializeRadioResourceConfigCommonSCell (
+    LteRrcSap::RadioResourceConfigCommonSCell rrccsc) const
+{
+  // 2 optional fields. Extension marker not present.
+  std::bitset<2> radioResourceConfigCommonSCell_r10;
+  radioResourceConfigCommonSCell_r10.set (1, rrccsc.haveNonUlConfiguration); // NonUlConfiguration
+  radioResourceConfigCommonSCell_r10.set (0, rrccsc.haveUlConfiguration); // UlConfiguration
+  SerializeSequence (radioResourceConfigCommonSCell_r10, false);
 
-          }
-      }
-  }
-  void
-  RrcAsn1Header::SerializeRadioResourceConfigCommonSCell (LteRrcSap::RadioResourceConfigCommonSCell rrccsc) const
-  {
-    // 2 optional fields. Extension marker not present.
-    std::bitset<2> radioResourceConfigCommonSCell_r10;
-    radioResourceConfigCommonSCell_r10.set (1,rrccsc.haveNonUlConfiguration); // NonUlConfiguration
-    radioResourceConfigCommonSCell_r10.set (0,rrccsc.haveUlConfiguration); // UlConfiguration
-    SerializeSequence (radioResourceConfigCommonSCell_r10,false);
+  if (rrccsc.haveNonUlConfiguration)
+    {
+      // 5 optional fields. Extension marker not present.
+      std::bitset<5> nonUlConfiguration_r10;
+      nonUlConfiguration_r10.set (4, 1); // Dl- bandwidth --> convert in enum
+      nonUlConfiguration_r10.set (3, 1); // AntennaInfoCommon-r10
+      nonUlConfiguration_r10.set (2, 0); // phich-Config-r10 Not Implemented
+      nonUlConfiguration_r10.set (1, 1); // pdschConfigCommon
+      nonUlConfiguration_r10.set (0, 0); // Tdd-Config-r10 Not Implemented
+      SerializeSequence (nonUlConfiguration_r10, false);
 
-    if (rrccsc.haveNonUlConfiguration)
-      {
-        // 5 optional fields. Extension marker not present.
-        std::bitset<5> nonUlConfiguration_r10;
-        nonUlConfiguration_r10.set (4,1); // Dl- bandwidth --> convert in enum
-        nonUlConfiguration_r10.set (3,1); // AntennaInfoCommon-r10
-        nonUlConfiguration_r10.set (2,0); // phich-Config-r10 Not Implemented
-        nonUlConfiguration_r10.set (1,1); // pdschConfigCommon
-        nonUlConfiguration_r10.set (0,0); // Tdd-Config-r10 Not Implemented
-        SerializeSequence (nonUlConfiguration_r10,false);
+      SerializeInteger (rrccsc.nonUlConfiguration.dlBandwidth, 6, 100);
 
-        SerializeInteger (rrccsc.nonUlConfiguration.dlBandwidth,6,100);
+      std::bitset<1> antennaInfoCommon_r10;
+      antennaInfoCommon_r10.set (0, 1);
+      SerializeSequence (antennaInfoCommon_r10, false);
+      SerializeInteger (rrccsc.nonUlConfiguration.antennaInfoCommon.antennaPortsCount, 0, 65536);
 
-        std::bitset<1> antennaInfoCommon_r10;
-        antennaInfoCommon_r10.set (0,1);
-        SerializeSequence (antennaInfoCommon_r10,false);
-        SerializeInteger (rrccsc.nonUlConfiguration.antennaInfoCommon.antennaPortsCount,0,65536);
+      std::bitset<2> pdschConfigCommon_r10;
+      pdschConfigCommon_r10.set (1, 1);
+      pdschConfigCommon_r10.set (0, 1);
+      SerializeSequence (pdschConfigCommon_r10, false);
 
-        std::bitset<2> pdschConfigCommon_r10;
-        pdschConfigCommon_r10.set (1,1);
-        pdschConfigCommon_r10.set (0,1);
-        SerializeSequence (pdschConfigCommon_r10,false);
+      SerializeInteger (rrccsc.nonUlConfiguration.pdschConfigCommon.referenceSignalPower, -60, 50);
+      SerializeInteger (rrccsc.nonUlConfiguration.pdschConfigCommon.pb, 0, 3);
+    }
+  if (rrccsc.haveUlConfiguration)
+    {
+      // Serialize Ul Configuration
+      // 7 optional fields. Extension marker present.
+      std::bitset<7> UlConfiguration_r10;
+      UlConfiguration_r10.set (6, 1); // ul-Configuration-r10
+      UlConfiguration_r10.set (5, 0); // p-Max-r10 Not Implemented
+      UlConfiguration_r10.set (4, 1); // uplinkPowerControlCommonSCell-r10
+      UlConfiguration_r10.set (3, 0); // soundingRS-UL-ConfigCommon-r10
+      UlConfiguration_r10.set (2, 0); // ul-CyclicPrefixLength-r10
+      UlConfiguration_r10.set (1, 1); // prach-ConfigSCell-r10
+      UlConfiguration_r10.set (0, 0); // pusch-ConfigCommon-r10 Not Implemented
+      SerializeSequence (UlConfiguration_r10, true);
 
-        SerializeInteger (rrccsc.nonUlConfiguration.pdschConfigCommon.referenceSignalPower,-60,50);
-        SerializeInteger (rrccsc.nonUlConfiguration.pdschConfigCommon.pb,0,3);
+      // Serialize ulFreqInfo
+      std::bitset<3> FreqInfo_r10;
+      FreqInfo_r10.set (2, 1); // ulCarrierFreq
+      FreqInfo_r10.set (1, 1); // UlBandwidth
+      FreqInfo_r10.set (0, 0); // additionalSpectrumEmissionSCell-r10 Not Implemented
+      SerializeSequence (FreqInfo_r10, false);
 
-      }
-    if (rrccsc.haveUlConfiguration)
-      {
-        //Serialize Ul Configuration
-        // 7 optional fields. Extension marker present.
-        std::bitset<7> UlConfiguration_r10;
-        UlConfiguration_r10.set (6,1); // ul-Configuration-r10
-        UlConfiguration_r10.set (5,0); // p-Max-r10 Not Implemented
-        UlConfiguration_r10.set (4,1); // uplinkPowerControlCommonSCell-r10
-        UlConfiguration_r10.set (3,0); // soundingRS-UL-ConfigCommon-r10
-        UlConfiguration_r10.set (2,0); // ul-CyclicPrefixLength-r10
-        UlConfiguration_r10.set (1,1); // prach-ConfigSCell-r10
-        UlConfiguration_r10.set (0,0); // pusch-ConfigCommon-r10 Not Implemented
-        SerializeSequence (UlConfiguration_r10,true);
+      SerializeInteger (rrccsc.ulConfiguration.ulFreqInfo.ulCarrierFreq, 0, MAX_EARFCN);
+      SerializeInteger (rrccsc.ulConfiguration.ulFreqInfo.ulBandwidth, 6, 100);
 
-        //Serialize ulFreqInfo
-         std::bitset<3> FreqInfo_r10;
-         FreqInfo_r10.set (2,1); // ulCarrierFreq
-         FreqInfo_r10.set (1,1); // UlBandwidth
-         FreqInfo_r10.set (0,0); // additionalSpectrumEmissionSCell-r10 Not Implemented
-         SerializeSequence (FreqInfo_r10,false);
+      // Serialize UlPowerControllCommonSCell
+      std::bitset<2> UlPowerControlCommonSCell_r10;
+      UlPowerControlCommonSCell_r10.set (1, 0); // p0-NominalPUSCH-r10 Not Implemented
+      UlPowerControlCommonSCell_r10.set (0, 1); // alpha
+      SerializeSequence (UlPowerControlCommonSCell_r10, false);
 
-         SerializeInteger (rrccsc.ulConfiguration.ulFreqInfo.ulCarrierFreq,0,MAX_EARFCN);
-         SerializeInteger (rrccsc.ulConfiguration.ulFreqInfo.ulBandwidth,6,100);
+      SerializeInteger (rrccsc.ulConfiguration.ulPowerControlCommonSCell.alpha, 0, 65536);
 
-         //Serialize UlPowerControllCommonSCell
-         std::bitset<2> UlPowerControlCommonSCell_r10;
-         UlPowerControlCommonSCell_r10.set (1,0); // p0-NominalPUSCH-r10 Not Implemented
-         UlPowerControlCommonSCell_r10.set (0,1); // alpha
-         SerializeSequence (UlPowerControlCommonSCell_r10,false);
+      // Serialize soundingRs-UlConfigCommon
+      // Not Implemented
 
-         SerializeInteger (rrccsc.ulConfiguration.ulPowerControlCommonSCell.alpha,0,65536);
+      // Serialize PrachConfigSCell
+      std::bitset<1> prachConfigSCell_r10;
+      prachConfigSCell_r10.set (0, 1);
+      SerializeSequence (prachConfigSCell_r10, false);
+      SerializeInteger (rrccsc.ulConfiguration.prachConfigSCell.index, 0, 256);
+    }
+}
+void
+RrcAsn1Header::SerializeRadioResourceDedicatedSCell (
+    LteRrcSap::RadioResourceConfigDedicatedSCell rrcdsc) const
+{
+  // Serialize RadioResourceConfigDedicatedSCell
+  std::bitset<1> RadioResourceConfigDedicatedSCell_r10;
+  RadioResourceConfigDedicatedSCell_r10.set (0, 1);
+  SerializeSequence (RadioResourceConfigDedicatedSCell_r10, false);
 
-         //Serialize soundingRs-UlConfigCommon
-         //Not Implemented
+  LteRrcSap::PhysicalConfigDedicatedSCell pcdsc = rrcdsc.physicalConfigDedicatedSCell;
+  SerializePhysicalConfigDedicatedSCell (pcdsc);
+}
 
-         //Serialize PrachConfigSCell
-         std::bitset<1> prachConfigSCell_r10;
-         prachConfigSCell_r10.set(0,1);
-         SerializeSequence(prachConfigSCell_r10,false);
-         SerializeInteger (rrccsc.ulConfiguration.prachConfigSCell.index,0,256);
-      }
+void
+RrcAsn1Header::SerializePhysicalConfigDedicatedSCell (
+    LteRrcSap::PhysicalConfigDedicatedSCell pcdsc) const
+{
+  std::bitset<2> pcdscOpt;
+  pcdscOpt.set (1, pcdsc.haveNonUlConfiguration);
+  pcdscOpt.set (0, pcdsc.haveUlConfiguration);
+  SerializeSequence (pcdscOpt, true);
 
+  if (pcdsc.haveNonUlConfiguration)
+    {
+      // Serialize NonUl configuration
+      std::bitset<4> nulOpt;
+      nulOpt.set (3, pcdsc.haveAntennaInfoDedicated);
+      nulOpt.set (2, 0); // crossCarrierSchedulingConfig-r10 Not Implemented
+      nulOpt.set (1, 0); // csi-RS-Config-r10 Not Implemented
+      nulOpt.set (0, pcdsc.havePdschConfigDedicated); // pdsch-ConfigDedicated-r10
+      SerializeSequence (nulOpt, false);
 
-  }
-  void
-  RrcAsn1Header::SerializeRadioResourceDedicatedSCell (LteRrcSap::RadioResourceConfigDedicatedSCell rrcdsc) const
-  {
-    //Serialize RadioResourceConfigDedicatedSCell
-    std::bitset<1> RadioResourceConfigDedicatedSCell_r10;
-    RadioResourceConfigDedicatedSCell_r10.set (0,1);
-    SerializeSequence (RadioResourceConfigDedicatedSCell_r10,false);
+      if (pcdsc.haveAntennaInfoDedicated)
+        {
+          // Serialize antennaInfo choice
+          // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
+          SerializeChoice (2, 0, false);
 
-    LteRrcSap::PhysicalConfigDedicatedSCell pcdsc = rrcdsc.physicalConfigDedicatedSCell;
-    SerializePhysicalConfigDedicatedSCell (pcdsc);
-  }
+          // Serialize AntennaInfoDedicated sequence
+          // 1 optional parameter, not present. No extension marker.
+          SerializeSequence (std::bitset<1> (0), false);
 
-  void
-  RrcAsn1Header::SerializePhysicalConfigDedicatedSCell (LteRrcSap::PhysicalConfigDedicatedSCell pcdsc) const
-  {
-    std::bitset<2> pcdscOpt;
-    pcdscOpt.set (1,pcdsc.haveNonUlConfiguration);
-    pcdscOpt.set (0,pcdsc.haveUlConfiguration);
-    SerializeSequence (pcdscOpt, true);
+          // Serialize transmissionMode
+          // Assuming the value in the struct is the enum index
+          SerializeEnum (8, pcdsc.antennaInfo.transmissionMode);
 
-    if (pcdsc.haveNonUlConfiguration)
-      {
-        //Serialize NonUl configuration
-        std::bitset<4> nulOpt;
-        nulOpt.set (3,pcdsc.haveAntennaInfoDedicated);
-        nulOpt.set (2,0);  // crossCarrierSchedulingConfig-r10 Not Implemented
-        nulOpt.set (1,0);  // csi-RS-Config-r10 Not Implemented
-        nulOpt.set (0, pcdsc.havePdschConfigDedicated); // pdsch-ConfigDedicated-r10
-        SerializeSequence (nulOpt,false);
+          // Serialize ue-TransmitAntennaSelection choice
+          SerializeChoice (2, 0, false);
 
-        if (pcdsc.haveAntennaInfoDedicated)
-          {
-            // Serialize antennaInfo choice
-            // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
-            SerializeChoice (2,0,false);
+          // Serialize release
+          SerializeNull ();
+        }
+      if (pcdsc.havePdschConfigDedicated)
+        {
+          // Serialize Pdsch-ConfigDedicated Sequence:
+          // 0 optional / default fields, no extension marker.
+          SerializeSequence (std::bitset<0> (), false);
 
-            // Serialize AntennaInfoDedicated sequence
-            // 1 optional parameter, not present. No extension marker.
-            SerializeSequence (std::bitset<1> (0),false);
+          // Serialize  p-a
+          // Assuming the value in the struct is the enum index
+          SerializeEnum (8, pcdsc.pdschConfigDedicated.pa);
 
-            // Serialize transmissionMode
-            // Assuming the value in the struct is the enum index
-            SerializeEnum (8,pcdsc.antennaInfo.transmissionMode);
+          // Serialize release
+          SerializeNull ();
+        }
+    }
+  if (pcdsc.haveUlConfiguration)
+    {
+      // Serialize Ul Configuration
+      std::bitset<7> ulOpt;
+      ulOpt.set (6, pcdsc.haveAntennaInfoUlDedicated); // antennaInfoUL-r10
+      ulOpt.set (5, 0); // pusch-ConfigDedicatedSCell-r10 not present
+      ulOpt.set (4, 0); // uplinkPowerControlDedicatedSCell-r10 not present
+      ulOpt.set (3, 0); // cqi-ReportConfigSCell-r10 not present
+      ulOpt.set (2, pcdsc.haveSoundingRsUlConfigDedicated); // soundingRS-UL-ConfigDedicated-r10
+      ulOpt.set (1, 0); // soundingRS-UL-ConfigDedicated-v1020 not present
+      ulOpt.set (0, 0); // soundingRS-UL-ConfigDedicatedAperiodic-r10 not present
+      SerializeSequence (ulOpt, false);
 
-            // Serialize ue-TransmitAntennaSelection choice
-            SerializeChoice (2,0,false);
+      if (pcdsc.haveAntennaInfoUlDedicated)
+        {
+          // Serialize antennaInfo choice
+          // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
+          SerializeChoice (2, 0, false);
 
-            // Serialize release
-            SerializeNull ();
-          }
-        if (pcdsc.havePdschConfigDedicated)
-          {
-            // Serialize Pdsch-ConfigDedicated Sequence:
-            // 0 optional / default fields, no extension marker.
-            SerializeSequence (std::bitset<0> (),false);
+          // Serialize AntennaInfoDedicated sequence
+          // 1 optional parameter, not present. No extension marker.
+          SerializeSequence (std::bitset<1> (0), false);
 
-            // Serialize  p-a
-            // Assuming the value in the struct is the enum index
-            SerializeEnum (8,pcdsc.pdschConfigDedicated.pa);
+          // Serialize transmissionMode
+          // Assuming the value in the struct is the enum index
+          SerializeEnum (8, pcdsc.antennaInfoUl.transmissionMode);
 
-            // Serialize release
-            SerializeNull ();
-          }
+          // Serialize ue-TransmitAntennaSelection choice
+          SerializeChoice (2, 0, false);
 
+          // Serialize release
+          SerializeNull ();
+        }
+      if (pcdsc.haveSoundingRsUlConfigDedicated)
+        {
+          // Serialize SoundingRS-UL-ConfigDedicated choice:
+          switch (pcdsc.soundingRsUlConfigDedicated.type)
+            {
+            case LteRrcSap::SoundingRsUlConfigDedicated::RESET:
+              SerializeChoice (2, 0, false);
+              SerializeNull ();
+              break;
 
-      }
-    if (pcdsc.haveUlConfiguration)
-      {
-        //Serialize Ul Configuration
-        std::bitset<7> ulOpt;
-        ulOpt.set (6, pcdsc.haveAntennaInfoUlDedicated);// antennaInfoUL-r10
-        ulOpt.set (5,0); // pusch-ConfigDedicatedSCell-r10 not present
-        ulOpt.set (4,0); // uplinkPowerControlDedicatedSCell-r10 not present
-        ulOpt.set (3,0); // cqi-ReportConfigSCell-r10 not present
-        ulOpt.set (2,pcdsc.haveSoundingRsUlConfigDedicated);// soundingRS-UL-ConfigDedicated-r10
-        ulOpt.set (1,0);  // soundingRS-UL-ConfigDedicated-v1020 not present
-        ulOpt.set (0,0); // soundingRS-UL-ConfigDedicatedAperiodic-r10 not present
-        SerializeSequence (ulOpt,false);
+            case LteRrcSap::SoundingRsUlConfigDedicated::SETUP:
+            default:
+              // 2 options, selected: 1 (setup)
+              SerializeChoice (2, 1, false);
 
-        if (pcdsc.haveAntennaInfoUlDedicated)
-          {
-            // Serialize antennaInfo choice
-            // 2 options. Selected: 0 ("explicitValue" of type "AntennaInfoDedicated")
-            SerializeChoice (2,0,false);
+              // Serialize setup sequence
+              // 0 optional / default fields, no extension marker.
+              SerializeSequence (std::bitset<0> (), false);
 
-            // Serialize AntennaInfoDedicated sequence
-            // 1 optional parameter, not present. No extension marker.
-            SerializeSequence (std::bitset<1> (0),false);
+              // Serialize srs-Bandwidth
+              SerializeEnum (4, pcdsc.soundingRsUlConfigDedicated.srsBandwidth);
 
-            // Serialize transmissionMode
-            // Assuming the value in the struct is the enum index
-            SerializeEnum (8,pcdsc.antennaInfoUl.transmissionMode);
+              // Serialize  srs-HoppingBandwidth
+              SerializeEnum (4, 0);
 
-            // Serialize ue-TransmitAntennaSelection choice
-            SerializeChoice (2,0,false);
+              // Serialize freqDomainPosition
+              SerializeInteger (0, 0, 23);
 
-            // Serialize release
-            SerializeNull ();
-          }
-        if (pcdsc.haveSoundingRsUlConfigDedicated)
-          {
-            // Serialize SoundingRS-UL-ConfigDedicated choice:
-            switch (pcdsc.soundingRsUlConfigDedicated.type)
-              {
-              case LteRrcSap::SoundingRsUlConfigDedicated::RESET:
-                SerializeChoice (2,0,false);
-                SerializeNull ();
-                break;
+              // Serialize duration
+              SerializeBoolean (false);
 
-              case LteRrcSap::SoundingRsUlConfigDedicated::SETUP:
-              default:
-                // 2 options, selected: 1 (setup)
-                SerializeChoice (2,1,false);
+              // Serialize srs-ConfigIndex
+              SerializeInteger (pcdsc.soundingRsUlConfigDedicated.srsConfigIndex, 0, 1023);
 
-                // Serialize setup sequence
-                // 0 optional / default fields, no extension marker.
-                SerializeSequence (std::bitset<0> (),false);
+              // Serialize transmissionComb
+              SerializeInteger (0, 0, 1);
 
-                // Serialize srs-Bandwidth
-                SerializeEnum (4,pcdsc.soundingRsUlConfigDedicated.srsBandwidth);
+              // Serialize cyclicShift
+              SerializeEnum (8, 0);
 
-                // Serialize  srs-HoppingBandwidth
-                SerializeEnum (4,0);
-
-                // Serialize freqDomainPosition
-                SerializeInteger (0,0,23);
-
-                // Serialize duration
-                SerializeBoolean (false);
-
-                // Serialize srs-ConfigIndex
-                SerializeInteger (pcdsc.soundingRsUlConfigDedicated.srsConfigIndex,0,1023);
-
-                // Serialize transmissionComb
-                SerializeInteger (0,0,1);
-
-                // Serialize cyclicShift
-                SerializeEnum (8,0);
-
-                break;
-              }
-
-          }
-
-
-      }
-  }
+              break;
+            }
+        }
+    }
+}
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeThresholdEutra (LteRrcSap::ThresholdEutra * thresholdEutra, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeThresholdEutra (LteRrcSap::ThresholdEutra* thresholdEutra,
+                                          Buffer::Iterator bIterator)
 {
   int thresholdEutraChoice, range;
   bIterator = DeserializeChoice (2, false, &thresholdEutraChoice, bIterator);
@@ -2037,7 +2094,7 @@ RrcAsn1Header::DeserializeThresholdEutra (LteRrcSap::ThresholdEutra * thresholdE
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeQoffsetRange (int8_t * qOffsetRange, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeQoffsetRange (int8_t* qOffsetRange, Buffer::Iterator bIterator)
 {
   int n;
   bIterator = DeserializeEnum (31, &n, bIterator);
@@ -2141,22 +2198,26 @@ RrcAsn1Header::DeserializeQoffsetRange (int8_t * qOffsetRange, Buffer::Iterator 
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeRadioResourceConfigDedicated (LteRrcSap::RadioResourceConfigDedicated *radioResourceConfigDedicated, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeRadioResourceConfigDedicated (
+    LteRrcSap::RadioResourceConfigDedicated* radioResourceConfigDedicated,
+    Buffer::Iterator bIterator)
 {
   // Deserialize RadioResourceConfigDedicated sequence
   std::bitset<6> optionalFieldsPresent = std::bitset<6> ();
-  bIterator = DeserializeSequence (&optionalFieldsPresent,true,bIterator);
+  bIterator = DeserializeSequence (&optionalFieldsPresent, true, bIterator);
 
   if (optionalFieldsPresent[5])
     {
       // Deserialize srb-ToAddModList
-      bIterator = DeserializeSrbToAddModList (&(radioResourceConfigDedicated->srbToAddModList),bIterator);
+      bIterator = DeserializeSrbToAddModList (&(radioResourceConfigDedicated->srbToAddModList),
+                                              bIterator);
     }
 
   if (optionalFieldsPresent[4])
     {
       // Deserialize drb-ToAddModList
-      bIterator = DeserializeDrbToAddModList (&(radioResourceConfigDedicated->drbToAddModList),bIterator);
+      bIterator = DeserializeDrbToAddModList (&(radioResourceConfigDedicated->drbToAddModList),
+                                              bIterator);
     }
 
   if (optionalFieldsPresent[3])
@@ -2164,10 +2225,10 @@ RrcAsn1Header::DeserializeRadioResourceConfigDedicated (LteRrcSap::RadioResource
       // Deserialize drb-ToReleaseList
       int n;
       int val;
-      bIterator = DeserializeSequenceOf (&n,MAX_DRB,1,bIterator);
+      bIterator = DeserializeSequenceOf (&n, MAX_DRB, 1, bIterator);
       for (int i = 0; i < n; i++)
         {
-          bIterator = DeserializeInteger (&val,1,32,bIterator);
+          bIterator = DeserializeInteger (&val, 1, 32, bIterator);
           radioResourceConfigDedicated->drbToReleaseList.push_back (val);
         }
     }
@@ -2188,17 +2249,19 @@ RrcAsn1Header::DeserializeRadioResourceConfigDedicated (LteRrcSap::RadioResource
   if (optionalFieldsPresent[0])
     {
       // Deserialize physicalConfigDedicated
-      bIterator = DeserializePhysicalConfigDedicated (&radioResourceConfigDedicated->physicalConfigDedicated,bIterator);
+      bIterator = DeserializePhysicalConfigDedicated (
+          &radioResourceConfigDedicated->physicalConfigDedicated, bIterator);
     }
 
   return bIterator;
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> *srbToAddModList, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod>* srbToAddModList,
+                                           Buffer::Iterator bIterator)
 {
   int numElems;
-  bIterator = DeserializeSequenceOf (&numElems,2,1,bIterator);
+  bIterator = DeserializeSequenceOf (&numElems, 2, 1, bIterator);
 
   srbToAddModList->clear ();
 
@@ -2209,11 +2272,11 @@ RrcAsn1Header::DeserializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> *sr
       // Deserialize SRB-ToAddMod sequence
       // 2 optional fields, extension marker present
       std::bitset<2> optionalFields;
-      bIterator = DeserializeSequence (&optionalFields,true,bIterator);
+      bIterator = DeserializeSequence (&optionalFields, true, bIterator);
 
       // Deserialize srbIdentity
       int n;
-      bIterator = DeserializeInteger (&n,1,2,bIterator);
+      bIterator = DeserializeInteger (&n, 1, 2, bIterator);
       srbToAddMod.srbIdentity = n;
 
       if (optionalFields[1])
@@ -2226,7 +2289,7 @@ RrcAsn1Header::DeserializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> *sr
         {
           // Deserialize logicalChannelConfig choice
           int sel;
-          bIterator = DeserializeChoice (2,false,&sel,bIterator);
+          bIterator = DeserializeChoice (2, false, &sel, bIterator);
 
           // Deserialize logicalChannelConfig defaultValue
           if (sel == 1)
@@ -2237,21 +2300,23 @@ RrcAsn1Header::DeserializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> *sr
           // Deserialize logicalChannelConfig explicitValue
           else if (sel == 0)
             {
-              bIterator = DeserializeLogicalChannelConfig (&srbToAddMod.logicalChannelConfig,bIterator);
+              bIterator
+                  = DeserializeLogicalChannelConfig (&srbToAddMod.logicalChannelConfig, bIterator);
             }
         }
-      srbToAddModList->insert (srbToAddModList->end (),srbToAddMod);
+      srbToAddModList->insert (srbToAddModList->end (), srbToAddMod);
     }
 
   return bIterator;
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> *drbToAddModList, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod>* drbToAddModList,
+                                           Buffer::Iterator bIterator)
 {
   int n;
   int val;
-  bIterator = DeserializeSequenceOf (&n,MAX_DRB,1,bIterator);
+  bIterator = DeserializeSequenceOf (&n, MAX_DRB, 1, bIterator);
 
   drbToAddModList->clear ();
 
@@ -2260,16 +2325,16 @@ RrcAsn1Header::DeserializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> *dr
       LteRrcSap::DrbToAddMod drbToAddMod;
 
       std::bitset<5> optionalFields;
-      bIterator = DeserializeSequence (&optionalFields,true,bIterator);
+      bIterator = DeserializeSequence (&optionalFields, true, bIterator);
 
       if (optionalFields[4])
         {
           // Deserialize epsBearerIdentity
-          bIterator = DeserializeInteger (&val,0,15,bIterator);
+          bIterator = DeserializeInteger (&val, 0, 15, bIterator);
           drbToAddMod.epsBearerIdentity = val;
         }
 
-      bIterator = DeserializeInteger (&val,1,32,bIterator);
+      bIterator = DeserializeInteger (&val, 1, 32, bIterator);
       drbToAddMod.drbIdentity = val;
 
       if (optionalFields[3])
@@ -2282,7 +2347,7 @@ RrcAsn1Header::DeserializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> *dr
         {
           // Deserialize RLC-Config
           int chosen;
-          bIterator = DeserializeChoice (4,true,&chosen,bIterator);
+          bIterator = DeserializeChoice (4, true, &chosen, bIterator);
 
           int sel;
           std::bitset<0> bitset0;
@@ -2292,88 +2357,89 @@ RrcAsn1Header::DeserializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> *dr
               drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::AM;
 
               // Deserialize UL-AM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (64,&sel, bIterator); // t-PollRetransmit
-              bIterator = DeserializeEnum (8,&sel, bIterator); // pollPDU
-              bIterator = DeserializeEnum (16,&sel, bIterator); // pollByte
-              bIterator = DeserializeEnum (8,&sel, bIterator); // maxRetxThreshold
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (64, &sel, bIterator); // t-PollRetransmit
+              bIterator = DeserializeEnum (8, &sel, bIterator); // pollPDU
+              bIterator = DeserializeEnum (16, &sel, bIterator); // pollByte
+              bIterator = DeserializeEnum (8, &sel, bIterator); // maxRetxThreshold
 
               // Deserialize DL-AM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
-              bIterator = DeserializeEnum (64,&sel, bIterator); // t-StatusProhibit
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (32, &sel, bIterator); // t-Reordering
+              bIterator = DeserializeEnum (64, &sel, bIterator); // t-StatusProhibit
               break;
 
             case 1:
               drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_BI_DIRECTIONAL;
 
               // Deserialize UL-UM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (2, &sel, bIterator); // sn-FieldLength
 
               // Deserialize DL-UM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
-              bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (2, &sel, bIterator); // sn-FieldLength
+              bIterator = DeserializeEnum (32, &sel, bIterator); // t-Reordering
               break;
 
             case 2:
               drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_UL;
 
               // Deserialize UL-UM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (2, &sel, bIterator); // sn-FieldLength
               break;
 
             case 3:
               drbToAddMod.rlcConfig.choice = LteRrcSap::RlcConfig::UM_UNI_DIRECTIONAL_DL;
 
               // Deserialize DL-UM-RLC
-              bIterator = DeserializeSequence (&bitset0,false, bIterator);
-              bIterator = DeserializeEnum (2,&sel, bIterator); // sn-FieldLength
-              bIterator = DeserializeEnum (32,&sel, bIterator); // t-Reordering
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (2, &sel, bIterator); // sn-FieldLength
+              bIterator = DeserializeEnum (32, &sel, bIterator); // t-Reordering
               break;
             }
-
         }
 
       if (optionalFields[1])
         {
-          bIterator = DeserializeInteger (&val,3,10,bIterator);
+          bIterator = DeserializeInteger (&val, 3, 10, bIterator);
           drbToAddMod.logicalChannelIdentity = val;
         }
 
       if (optionalFields[0])
         {
-          bIterator = DeserializeLogicalChannelConfig (&drbToAddMod.logicalChannelConfig,bIterator);
+          bIterator
+              = DeserializeLogicalChannelConfig (&drbToAddMod.logicalChannelConfig, bIterator);
         }
 
-      drbToAddModList->insert (drbToAddModList->end (),drbToAddMod);
+      drbToAddModList->insert (drbToAddModList->end (), drbToAddMod);
     }
   return bIterator;
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig *logicalChannelConfig, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeLogicalChannelConfig (
+    LteRrcSap::LogicalChannelConfig* logicalChannelConfig, Buffer::Iterator bIterator)
 {
   int n;
 
   // Deserialize LogicalChannelConfig sequence
   // 1 optional field, extension marker is present.
   std::bitset<1> bitset1;
-  bIterator = DeserializeSequence (&bitset1,true,bIterator);
+  bIterator = DeserializeSequence (&bitset1, true, bIterator);
 
   if (bitset1[0])
     {
       // Deserialize ul-SpecificParameters sequence
-      bIterator = DeserializeSequence (&bitset1,false,bIterator);
+      bIterator = DeserializeSequence (&bitset1, false, bIterator);
 
       // Deserialize priority
-      bIterator = DeserializeInteger (&n,1,16,bIterator);
+      bIterator = DeserializeInteger (&n, 1, 16, bIterator);
       logicalChannelConfig->priority = n;
 
       // Deserialize prioritisedBitRate
-      bIterator = DeserializeEnum (16,&n,bIterator);
+      bIterator = DeserializeEnum (16, &n, bIterator);
       uint16_t prioritizedBitRateKbps;
 
       switch (n)
@@ -2408,7 +2474,7 @@ RrcAsn1Header::DeserializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig 
       logicalChannelConfig->prioritizedBitRateKbps = prioritizedBitRateKbps;
 
       // Deserialize bucketSizeDuration
-      bIterator = DeserializeEnum (8,&n,bIterator);
+      bIterator = DeserializeEnum (8, &n, bIterator);
       uint16_t bucketSizeDurationMs;
       switch (n)
         {
@@ -2438,7 +2504,7 @@ RrcAsn1Header::DeserializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig 
       if (bitset1[0])
         {
           // Deserialize logicalChannelGroup
-          bIterator = DeserializeInteger (&n,0,3,bIterator);
+          bIterator = DeserializeInteger (&n, 0, 3, bIterator);
           logicalChannelConfig->logicalChannelGroup = n;
         }
     }
@@ -2446,26 +2512,26 @@ RrcAsn1Header::DeserializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig 
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedicated *physicalConfigDedicated, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializePhysicalConfigDedicated (
+    LteRrcSap::PhysicalConfigDedicated* physicalConfigDedicated, Buffer::Iterator bIterator)
 {
   std::bitset<10> optionalFieldPresent;
-  bIterator = DeserializeSequence (&optionalFieldPresent,true,bIterator);
+  bIterator = DeserializeSequence (&optionalFieldPresent, true, bIterator);
 
   physicalConfigDedicated->havePdschConfigDedicated = optionalFieldPresent[9];
   if (optionalFieldPresent[9])
     {
       // Deserialize pdsch-ConfigDedicated
       std::bitset<0> bitset0;
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
       int slct;
 
       // Deserialize p-a
-      bIterator = DeserializeEnum (8,&slct,bIterator);
+      bIterator = DeserializeEnum (8, &slct, bIterator);
       physicalConfigDedicated->pdschConfigDedicated.pa = slct;
 
       bIterator = DeserializeNull (bIterator);
-
     }
   if (optionalFieldPresent[8])
     {
@@ -2502,47 +2568,49 @@ RrcAsn1Header::DeserializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedi
     {
       // Deserialize soundingRS-UL-ConfigDedicated
       int sel;
-      bIterator = DeserializeChoice (2,false,&sel,bIterator);
+      bIterator = DeserializeChoice (2, false, &sel, bIterator);
 
       if (sel == 0)
         {
-          physicalConfigDedicated->soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::RESET;
+          physicalConfigDedicated->soundingRsUlConfigDedicated.type
+              = LteRrcSap::SoundingRsUlConfigDedicated::RESET;
 
           bIterator = DeserializeNull (bIterator);
         }
 
       else if (sel == 1)
         {
-          physicalConfigDedicated->soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
+          physicalConfigDedicated->soundingRsUlConfigDedicated.type
+              = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
 
           std::bitset<0> bitset0;
-          bIterator = DeserializeSequence (&bitset0,false,bIterator);
+          bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
           int slct;
 
           // Deserialize srs-Bandwidth
-          bIterator = DeserializeEnum (4,&slct,bIterator);
+          bIterator = DeserializeEnum (4, &slct, bIterator);
           physicalConfigDedicated->soundingRsUlConfigDedicated.srsBandwidth = slct;
 
           // Deserialize srs-HoppingBandwidth
-          bIterator = DeserializeEnum (4,&slct,bIterator);
+          bIterator = DeserializeEnum (4, &slct, bIterator);
 
           // Deserialize freqDomainPosition
-          bIterator = DeserializeInteger (&slct,0,23,bIterator);
+          bIterator = DeserializeInteger (&slct, 0, 23, bIterator);
 
           // Deserialize duration
           bool duration;
-          bIterator = DeserializeBoolean (&duration,bIterator);
+          bIterator = DeserializeBoolean (&duration, bIterator);
 
           // Deserialize srs-ConfigIndex
-          bIterator = DeserializeInteger (&slct,0,1023,bIterator);
+          bIterator = DeserializeInteger (&slct, 0, 1023, bIterator);
           physicalConfigDedicated->soundingRsUlConfigDedicated.srsConfigIndex = slct;
 
           // Deserialize transmissionComb
-          bIterator = DeserializeInteger (&slct,0,1,bIterator);
+          bIterator = DeserializeInteger (&slct, 0, 1, bIterator);
 
           // Deserialize cyclicShift
-          bIterator = DeserializeEnum (8,&slct,bIterator);
+          bIterator = DeserializeEnum (8, &slct, bIterator);
         }
     }
   physicalConfigDedicated->haveAntennaInfoDedicated = optionalFieldPresent[1];
@@ -2550,7 +2618,7 @@ RrcAsn1Header::DeserializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedi
     {
       // Deserialize antennaInfo
       int sel;
-      bIterator = DeserializeChoice (2,false,&sel,bIterator);
+      bIterator = DeserializeChoice (2, false, &sel, bIterator);
       if (sel == 1)
         {
           bIterator = DeserializeNull (bIterator);
@@ -2558,10 +2626,10 @@ RrcAsn1Header::DeserializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedi
       else if (sel == 0)
         {
           std::bitset<1> codebookSubsetRestrictionPresent;
-          bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent,false,bIterator);
+          bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent, false, bIterator);
 
           int txmode;
-          bIterator = DeserializeEnum (8,&txmode,bIterator);
+          bIterator = DeserializeEnum (8, &txmode, bIterator);
           physicalConfigDedicated->antennaInfo.transmissionMode = txmode;
 
           if (codebookSubsetRestrictionPresent[0])
@@ -2571,7 +2639,7 @@ RrcAsn1Header::DeserializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedi
             }
 
           int txantennaselchosen;
-          bIterator = DeserializeChoice (2,false,&txantennaselchosen,bIterator);
+          bIterator = DeserializeChoice (2, false, &txantennaselchosen, bIterator);
           if (txantennaselchosen == 0)
             {
               // Deserialize ue-TransmitAntennaSelection release
@@ -2593,375 +2661,390 @@ RrcAsn1Header::DeserializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedi
 }
 
 void
-RrcAsn1Header::Print (std::ostream &os) const
+RrcAsn1Header::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  NS_FATAL_ERROR ("RrcAsn1Header Print() function must also specify LteRrcSap::RadioResourceConfigDedicated as a second argument");
+  NS_FATAL_ERROR ("RrcAsn1Header Print() function must also specify "
+                  "LteRrcSap::RadioResourceConfigDedicated as a second argument");
 }
 
-  Buffer::Iterator
-  RrcAsn1Header::DeserializeNonCriticalExtensionConfig (LteRrcSap::NonCriticalExtensionConfiguration *nonCriticalExtension, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<2> nonCriticalExtension_v890;
-    bIterator = DeserializeSequence (&nonCriticalExtension_v890, false,bIterator);
+Buffer::Iterator
+RrcAsn1Header::DeserializeNonCriticalExtensionConfig (
+    LteRrcSap::NonCriticalExtensionConfiguration* nonCriticalExtension, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<2> nonCriticalExtension_v890;
+  bIterator = DeserializeSequence (&nonCriticalExtension_v890, false, bIterator);
 
-    if (nonCriticalExtension_v890[0])
-      {
-        // Continue to analyze future Release optional fields
-        std::bitset<3> nonCriticalExtension_v920;
-        bIterator = DeserializeSequence (&nonCriticalExtension_v920, false, bIterator);
-        if (nonCriticalExtension_v920[0])
-          {
-            // Continue to deserialize future Release optional fields
-            std::bitset<3> nonCriticalExtension_v1020;
-            bIterator = DeserializeSequence (&nonCriticalExtension_v1020, false, bIterator);
+  if (nonCriticalExtension_v890[0])
+    {
+      // Continue to analyze future Release optional fields
+      std::bitset<3> nonCriticalExtension_v920;
+      bIterator = DeserializeSequence (&nonCriticalExtension_v920, false, bIterator);
+      if (nonCriticalExtension_v920[0])
+        {
+          // Continue to deserialize future Release optional fields
+          std::bitset<3> nonCriticalExtension_v1020;
+          bIterator = DeserializeSequence (&nonCriticalExtension_v1020, false, bIterator);
 
-            if (nonCriticalExtension_v1020[2])
-              {
-                // sCellToReleaseList-r10
-                int numElems;
+          if (nonCriticalExtension_v1020[2])
+            {
+              // sCellToReleaseList-r10
+              int numElems;
 
-                bIterator = DeserializeSequenceOf (&numElems, MAX_OBJECT_ID, 1, bIterator);
-                nonCriticalExtension->sCellToReleaseList.clear ();
+              bIterator = DeserializeSequenceOf (&numElems, MAX_OBJECT_ID, 1, bIterator);
+              nonCriticalExtension->sCellToReleaseList.clear ();
 
-                for (int i = 0; i < numElems; i++)
-                  {
-                    // Deserialize SCellIndex-r10
-                    int sCellIndex;
-                    bIterator = DeserializeInteger (&sCellIndex, 1, 7, bIterator);
-                    nonCriticalExtension->sCellToReleaseList.push_back (sCellIndex);
-                  }
-              }
+              for (int i = 0; i < numElems; i++)
+                {
+                  // Deserialize SCellIndex-r10
+                  int sCellIndex;
+                  bIterator = DeserializeInteger (&sCellIndex, 1, 7, bIterator);
+                  nonCriticalExtension->sCellToReleaseList.push_back (sCellIndex);
+                }
+            }
 
-            if (nonCriticalExtension_v1020[1])
-              {
-                // sCellToAddModList-r10
+          if (nonCriticalExtension_v1020[1])
+            {
+              // sCellToAddModList-r10
 
-                int numElems;
-                bIterator = DeserializeSequenceOf (&numElems, MAX_OBJECT_ID, 1, bIterator);
-                nonCriticalExtension->sCellToAddModList.clear ();
-                // Deserialize SCellToAddMod
-                for (int i = 0; i < numElems; i++)
-                  {
-                    std::bitset<4> sCellToAddMod_r10;
-                    bIterator = DeserializeSequence (&sCellToAddMod_r10, false, bIterator);
+              int numElems;
+              bIterator = DeserializeSequenceOf (&numElems, MAX_OBJECT_ID, 1, bIterator);
+              nonCriticalExtension->sCellToAddModList.clear ();
+              // Deserialize SCellToAddMod
+              for (int i = 0; i < numElems; i++)
+                {
+                  std::bitset<4> sCellToAddMod_r10;
+                  bIterator = DeserializeSequence (&sCellToAddMod_r10, false, bIterator);
 
-                    LteRrcSap::SCellToAddMod sctam;
-                    // Deserialize sCellIndex
-                    NS_ASSERT (sCellToAddMod_r10[3]); // sCellIndex
-                    int n;
-                    bIterator = DeserializeInteger (&n, 1, 7, bIterator);
-                    sctam.sCellIndex = n;
-                    // Deserialize CellIdentification
-                    NS_ASSERT (sCellToAddMod_r10[2]); // CellIdentification
-                    bIterator = DeserializeCellIdentification (&sctam.cellIdentification, bIterator);
+                  LteRrcSap::SCellToAddMod sctam;
+                  // Deserialize sCellIndex
+                  NS_ASSERT (sCellToAddMod_r10[3]); // sCellIndex
+                  int n;
+                  bIterator = DeserializeInteger (&n, 1, 7, bIterator);
+                  sctam.sCellIndex = n;
+                  // Deserialize CellIdentification
+                  NS_ASSERT (sCellToAddMod_r10[2]); // CellIdentification
+                  bIterator = DeserializeCellIdentification (&sctam.cellIdentification, bIterator);
 
-                    // Deserialize RadioResourceConfigCommonSCell
-                    NS_ASSERT (sCellToAddMod_r10[1]);
-                    bIterator = DeserializeRadioResourceConfigCommonSCell (&sctam.radioResourceConfigCommonSCell, bIterator);
-                    if (sCellToAddMod_r10[0])
-                      {
-                        sctam.haveRadioResourceConfigDedicatedSCell = true;
-                        //Deserialize RadioResourceConfigDedicatedSCell
-                        bIterator = DeserializeRadioResourceConfigDedicatedSCell (&sctam.radioResourceConfigDedicatedSCell, bIterator);
-                      }
-                    else
-                      {
-                        sctam.haveRadioResourceConfigDedicatedSCell = false;
-                      }
+                  // Deserialize RadioResourceConfigCommonSCell
+                  NS_ASSERT (sCellToAddMod_r10[1]);
+                  bIterator = DeserializeRadioResourceConfigCommonSCell (
+                      &sctam.radioResourceConfigCommonSCell, bIterator);
+                  if (sCellToAddMod_r10[0])
+                    {
+                      sctam.haveRadioResourceConfigDedicatedSCell = true;
+                      // Deserialize RadioResourceConfigDedicatedSCell
+                      bIterator = DeserializeRadioResourceConfigDedicatedSCell (
+                          &sctam.radioResourceConfigDedicatedSCell, bIterator);
+                    }
+                  else
+                    {
+                      sctam.haveRadioResourceConfigDedicatedSCell = false;
+                    }
 
-                    nonCriticalExtension->sCellToAddModList.push_back (sctam);
-                  }
-              }
+                  nonCriticalExtension->sCellToAddModList.push_back (sctam);
+                }
+            }
 
-            NS_ASSERT (!nonCriticalExtension_v1020[0]); // No nonCriticalExtension RRCConnectionReconfiguration-v1130-IEs
-          }
-      }
+          NS_ASSERT (!nonCriticalExtension_v1020[0]); // No nonCriticalExtension
+                                                      // RRCConnectionReconfiguration-v1130-IEs
+        }
+    }
 
-    return bIterator;
-  }
+  return bIterator;
+}
 
-  Buffer::Iterator
-  RrcAsn1Header::DeserializeCellIdentification (LteRrcSap::CellIdentification *ci, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<2> cellIdentification_r10;
-    bIterator = DeserializeSequence (&cellIdentification_r10,false,bIterator);
-    NS_ASSERT(cellIdentification_r10[1]); // phyCellId-r10
-    int n1;
-    bIterator = DeserializeInteger (&n1,1,65536,bIterator);
-    ci->physCellId = n1;
-    int n2;
-    NS_ASSERT (cellIdentification_r10[0]); // dl-CarrierFreq-r10
-    bIterator = DeserializeInteger (&n2,1,MAX_EARFCN,bIterator);
-    ci->dlCarrierFreq = n2;
+Buffer::Iterator
+RrcAsn1Header::DeserializeCellIdentification (LteRrcSap::CellIdentification* ci,
+                                              Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<2> cellIdentification_r10;
+  bIterator = DeserializeSequence (&cellIdentification_r10, false, bIterator);
+  NS_ASSERT (cellIdentification_r10[1]); // phyCellId-r10
+  int n1;
+  bIterator = DeserializeInteger (&n1, 1, 65536, bIterator);
+  ci->physCellId = n1;
+  int n2;
+  NS_ASSERT (cellIdentification_r10[0]); // dl-CarrierFreq-r10
+  bIterator = DeserializeInteger (&n2, 1, MAX_EARFCN, bIterator);
+  ci->dlCarrierFreq = n2;
 
-    return bIterator;
-  }
+  return bIterator;
+}
 
-  Buffer::Iterator
-  RrcAsn1Header::DeserializeRadioResourceConfigCommonSCell (LteRrcSap::RadioResourceConfigCommonSCell *rrccsc, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<2> radioResourceConfigCommonSCell_r10;
-    bIterator = DeserializeSequence (&radioResourceConfigCommonSCell_r10,false,bIterator);
-    rrccsc->haveNonUlConfiguration = radioResourceConfigCommonSCell_r10[1];
-    rrccsc->haveUlConfiguration = radioResourceConfigCommonSCell_r10[0];
-    if (rrccsc->haveNonUlConfiguration)
-      {
-        std::bitset<5> nonUlConfiguration_r10;
-        bIterator = DeserializeSequence (&nonUlConfiguration_r10,false,bIterator);
-        int n;
-        bIterator = DeserializeInteger (&n,6,100,bIterator);
-        rrccsc->nonUlConfiguration.dlBandwidth = n;
+Buffer::Iterator
+RrcAsn1Header::DeserializeRadioResourceConfigCommonSCell (
+    LteRrcSap::RadioResourceConfigCommonSCell* rrccsc, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<2> radioResourceConfigCommonSCell_r10;
+  bIterator = DeserializeSequence (&radioResourceConfigCommonSCell_r10, false, bIterator);
+  rrccsc->haveNonUlConfiguration = radioResourceConfigCommonSCell_r10[1];
+  rrccsc->haveUlConfiguration = radioResourceConfigCommonSCell_r10[0];
+  if (rrccsc->haveNonUlConfiguration)
+    {
+      std::bitset<5> nonUlConfiguration_r10;
+      bIterator = DeserializeSequence (&nonUlConfiguration_r10, false, bIterator);
+      int n;
+      bIterator = DeserializeInteger (&n, 6, 100, bIterator);
+      rrccsc->nonUlConfiguration.dlBandwidth = n;
 
-        std::bitset<1> antennaInfoCommon_r10;
-        bIterator = DeserializeSequence (&antennaInfoCommon_r10,false,bIterator);
-        bIterator = DeserializeInteger (&n,0,65536,bIterator);
-        rrccsc->nonUlConfiguration.antennaInfoCommon.antennaPortsCount = n;
+      std::bitset<1> antennaInfoCommon_r10;
+      bIterator = DeserializeSequence (&antennaInfoCommon_r10, false, bIterator);
+      bIterator = DeserializeInteger (&n, 0, 65536, bIterator);
+      rrccsc->nonUlConfiguration.antennaInfoCommon.antennaPortsCount = n;
 
-        std::bitset<2> pdschConfigCommon_r10;
-        bIterator = DeserializeSequence (&pdschConfigCommon_r10,false,bIterator);
-        bIterator = DeserializeInteger (&n,-60,50,bIterator);
-        rrccsc->nonUlConfiguration.pdschConfigCommon.referenceSignalPower = n;
-        bIterator = DeserializeInteger (&n,0,3,bIterator);
-        rrccsc->nonUlConfiguration.pdschConfigCommon.pb = n;
-      }
-    if (rrccsc->haveUlConfiguration)
-      {
-        std::bitset<7> UlConfiguration_r10;
-        bIterator = DeserializeSequence (&UlConfiguration_r10,true,bIterator);
+      std::bitset<2> pdschConfigCommon_r10;
+      bIterator = DeserializeSequence (&pdschConfigCommon_r10, false, bIterator);
+      bIterator = DeserializeInteger (&n, -60, 50, bIterator);
+      rrccsc->nonUlConfiguration.pdschConfigCommon.referenceSignalPower = n;
+      bIterator = DeserializeInteger (&n, 0, 3, bIterator);
+      rrccsc->nonUlConfiguration.pdschConfigCommon.pb = n;
+    }
+  if (rrccsc->haveUlConfiguration)
+    {
+      std::bitset<7> UlConfiguration_r10;
+      bIterator = DeserializeSequence (&UlConfiguration_r10, true, bIterator);
 
-        std::bitset<3> FreqInfo_r10;
-        bIterator = DeserializeSequence (&FreqInfo_r10,false,bIterator);
-        int n;
-        bIterator = DeserializeInteger (&n,0,MAX_EARFCN,bIterator);
-        rrccsc->ulConfiguration.ulFreqInfo.ulCarrierFreq = n;
-        bIterator = DeserializeInteger (&n,6,100,bIterator);
-        rrccsc->ulConfiguration.ulFreqInfo.ulBandwidth = n;
+      std::bitset<3> FreqInfo_r10;
+      bIterator = DeserializeSequence (&FreqInfo_r10, false, bIterator);
+      int n;
+      bIterator = DeserializeInteger (&n, 0, MAX_EARFCN, bIterator);
+      rrccsc->ulConfiguration.ulFreqInfo.ulCarrierFreq = n;
+      bIterator = DeserializeInteger (&n, 6, 100, bIterator);
+      rrccsc->ulConfiguration.ulFreqInfo.ulBandwidth = n;
 
-        std::bitset<2> UlPowerControlCommonSCell_r10;
-        bIterator = DeserializeSequence (&UlPowerControlCommonSCell_r10,false,bIterator);
-        bIterator = DeserializeInteger (&n,0,65536,bIterator);
-        rrccsc->ulConfiguration.ulPowerControlCommonSCell.alpha = n;
+      std::bitset<2> UlPowerControlCommonSCell_r10;
+      bIterator = DeserializeSequence (&UlPowerControlCommonSCell_r10, false, bIterator);
+      bIterator = DeserializeInteger (&n, 0, 65536, bIterator);
+      rrccsc->ulConfiguration.ulPowerControlCommonSCell.alpha = n;
 
-        std::bitset<1> prachConfigSCell_r10;
-        bIterator = DeserializeSequence (&prachConfigSCell_r10,false,bIterator);
-        bIterator = DeserializeInteger (&n,0,256,bIterator);
-        rrccsc->ulConfiguration.prachConfigSCell.index = n;
-      }
+      std::bitset<1> prachConfigSCell_r10;
+      bIterator = DeserializeSequence (&prachConfigSCell_r10, false, bIterator);
+      bIterator = DeserializeInteger (&n, 0, 256, bIterator);
+      rrccsc->ulConfiguration.prachConfigSCell.index = n;
+    }
 
-    return bIterator;
-  }
+  return bIterator;
+}
 
-  Buffer::Iterator
-  RrcAsn1Header::DeserializeRadioResourceConfigDedicatedSCell (LteRrcSap::RadioResourceConfigDedicatedSCell *rrcdsc, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<1> RadioResourceConfigDedicatedSCell_r10;
-    bIterator = DeserializeSequence (&RadioResourceConfigDedicatedSCell_r10,false,bIterator);
-    bIterator = DeserializePhysicalConfigDedicatedSCell (&rrcdsc->physicalConfigDedicatedSCell, bIterator);
+Buffer::Iterator
+RrcAsn1Header::DeserializeRadioResourceConfigDedicatedSCell (
+    LteRrcSap::RadioResourceConfigDedicatedSCell* rrcdsc, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<1> RadioResourceConfigDedicatedSCell_r10;
+  bIterator = DeserializeSequence (&RadioResourceConfigDedicatedSCell_r10, false, bIterator);
+  bIterator
+      = DeserializePhysicalConfigDedicatedSCell (&rrcdsc->physicalConfigDedicatedSCell, bIterator);
 
-    return bIterator;
-  }
+  return bIterator;
+}
 
-  Buffer::Iterator
-  RrcAsn1Header::DeserializePhysicalConfigDedicatedSCell (LteRrcSap::PhysicalConfigDedicatedSCell *pcdsc, Buffer::Iterator bIterator)
-  {
-    NS_LOG_FUNCTION (this);
-    std::bitset<2> pcdscOpt;
-    bIterator = DeserializeSequence (&pcdscOpt,true,bIterator);
-    pcdsc->haveNonUlConfiguration = pcdscOpt[1];
-    pcdsc->haveUlConfiguration = pcdscOpt[0];
-    if (pcdsc->haveNonUlConfiguration)
-      {
-         std::bitset<4> nulOpt;
-         bIterator = DeserializeSequence (&nulOpt,false,bIterator);
-         pcdsc->haveAntennaInfoDedicated = nulOpt[3];
-         NS_ASSERT(!nulOpt[2]); // crossCarrierSchedulingConfig-r10 Not Implemented
-         NS_ASSERT(!nulOpt[1]); // csi-RS-Config-r10 Not Implemented
-         pcdsc->havePdschConfigDedicated = nulOpt[0];
+Buffer::Iterator
+RrcAsn1Header::DeserializePhysicalConfigDedicatedSCell (
+    LteRrcSap::PhysicalConfigDedicatedSCell* pcdsc, Buffer::Iterator bIterator)
+{
+  NS_LOG_FUNCTION (this);
+  std::bitset<2> pcdscOpt;
+  bIterator = DeserializeSequence (&pcdscOpt, true, bIterator);
+  pcdsc->haveNonUlConfiguration = pcdscOpt[1];
+  pcdsc->haveUlConfiguration = pcdscOpt[0];
+  if (pcdsc->haveNonUlConfiguration)
+    {
+      std::bitset<4> nulOpt;
+      bIterator = DeserializeSequence (&nulOpt, false, bIterator);
+      pcdsc->haveAntennaInfoDedicated = nulOpt[3];
+      NS_ASSERT (!nulOpt[2]); // crossCarrierSchedulingConfig-r10 Not Implemented
+      NS_ASSERT (!nulOpt[1]); // csi-RS-Config-r10 Not Implemented
+      pcdsc->havePdschConfigDedicated = nulOpt[0];
 
-         if (pcdsc->haveAntennaInfoDedicated)
-           {
-             // Deserialize antennaInfo
-             int sel;
-             bIterator = DeserializeChoice (2,false,&sel,bIterator);
-             if (sel == 1)
-               {
-                 bIterator = DeserializeNull (bIterator);
-               }
-             else if (sel == 0)
-               {
-                 std::bitset<1> codebookSubsetRestrictionPresent;
-                 bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent,false,bIterator);
+      if (pcdsc->haveAntennaInfoDedicated)
+        {
+          // Deserialize antennaInfo
+          int sel;
+          bIterator = DeserializeChoice (2, false, &sel, bIterator);
+          if (sel == 1)
+            {
+              bIterator = DeserializeNull (bIterator);
+            }
+          else if (sel == 0)
+            {
+              std::bitset<1> codebookSubsetRestrictionPresent;
+              bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent, false, bIterator);
 
-                 int txmode;
-                 bIterator = DeserializeEnum (8,&txmode,bIterator);
-                 pcdsc->antennaInfo.transmissionMode = txmode;
+              int txmode;
+              bIterator = DeserializeEnum (8, &txmode, bIterator);
+              pcdsc->antennaInfo.transmissionMode = txmode;
 
-                 if (codebookSubsetRestrictionPresent[0])
-                   {
-                     // Deserialize codebookSubsetRestriction
-                     NS_FATAL_ERROR ("Not implemented yet");
-                     // ...
-                   }
+              if (codebookSubsetRestrictionPresent[0])
+                {
+                  // Deserialize codebookSubsetRestriction
+                  NS_FATAL_ERROR ("Not implemented yet");
+                  // ...
+                }
 
-                 int txantennaselchosen;
-                 bIterator = DeserializeChoice (2,false,&txantennaselchosen,bIterator);
-                 if (txantennaselchosen == 0)
-                   {
-                     // Deserialize ue-TransmitAntennaSelection release
-                     bIterator = DeserializeNull (bIterator);
-                   }
-                 else if (txantennaselchosen == 1)
-                   {
-                     // Deserialize ue-TransmitAntennaSelection setup
-                     NS_FATAL_ERROR ("Not implemented yet");
-                     // ...
-                   }
-               }
-           }
-         if (pcdsc->havePdschConfigDedicated)
-           {
-             // Deserialize pdsch-ConfigDedicated
-             std::bitset<0> bitset0;
-             bIterator = DeserializeSequence (&bitset0,false,bIterator);
+              int txantennaselchosen;
+              bIterator = DeserializeChoice (2, false, &txantennaselchosen, bIterator);
+              if (txantennaselchosen == 0)
+                {
+                  // Deserialize ue-TransmitAntennaSelection release
+                  bIterator = DeserializeNull (bIterator);
+                }
+              else if (txantennaselchosen == 1)
+                {
+                  // Deserialize ue-TransmitAntennaSelection setup
+                  NS_FATAL_ERROR ("Not implemented yet");
+                  // ...
+                }
+            }
+        }
+      if (pcdsc->havePdschConfigDedicated)
+        {
+          // Deserialize pdsch-ConfigDedicated
+          std::bitset<0> bitset0;
+          bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
-             int slct;
+          int slct;
 
-             // Deserialize p-a
-             bIterator = DeserializeEnum (8,&slct,bIterator);
-             pcdsc->pdschConfigDedicated.pa = slct;
+          // Deserialize p-a
+          bIterator = DeserializeEnum (8, &slct, bIterator);
+          pcdsc->pdschConfigDedicated.pa = slct;
 
-             bIterator = DeserializeNull (bIterator);
-           }
+          bIterator = DeserializeNull (bIterator);
+        }
+    }
+  if (pcdsc->haveUlConfiguration)
+    {
+      std::bitset<7> ulOpt;
+      bIterator = DeserializeSequence (&ulOpt, false, bIterator);
+      pcdsc->haveAntennaInfoUlDedicated = ulOpt[6];
+      NS_ASSERT (!ulOpt[5]); // pusch-ConfigDedicatedSCell-r10 not present
+      NS_ASSERT (!ulOpt[4]); // uplinkPowerControlDedicatedSCell-r10 not present
+      NS_ASSERT (!ulOpt[3]); // cqi-ReportConfigSCell-r10 not present
+      pcdsc->haveSoundingRsUlConfigDedicated = ulOpt[2];
+      NS_ASSERT (!ulOpt[1]); // soundingRS-UL-ConfigDedicated-v1020 not present
+      NS_ASSERT (!ulOpt[0]); // soundingRS-UL-ConfigDedicatedAperiodic-r10 not present
 
-      }
-    if (pcdsc->haveUlConfiguration)
-      {
-         std::bitset<7> ulOpt;
-         bIterator = DeserializeSequence (&ulOpt,false,bIterator);
-         pcdsc->haveAntennaInfoUlDedicated = ulOpt[6];
-         NS_ASSERT(!ulOpt[5]); // pusch-ConfigDedicatedSCell-r10 not present
-         NS_ASSERT(!ulOpt[4]); // uplinkPowerControlDedicatedSCell-r10 not present
-         NS_ASSERT(!ulOpt[3]); // cqi-ReportConfigSCell-r10 not present
-         pcdsc->haveSoundingRsUlConfigDedicated = ulOpt[2];
-         NS_ASSERT(!ulOpt[1]); // soundingRS-UL-ConfigDedicated-v1020 not present
-         NS_ASSERT(!ulOpt[0]); // soundingRS-UL-ConfigDedicatedAperiodic-r10 not present
+      if (pcdsc->haveAntennaInfoUlDedicated)
+        {
+          // Deserialize antennaInfo
+          int sel;
+          bIterator = DeserializeChoice (2, false, &sel, bIterator);
+          if (sel == 1)
+            {
+              bIterator = DeserializeNull (bIterator);
+            }
+          else if (sel == 0)
+            {
+              std::bitset<1> codebookSubsetRestrictionPresent;
+              bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent, false, bIterator);
 
-         if (pcdsc->haveAntennaInfoUlDedicated)
-           {
-             // Deserialize antennaInfo
-             int sel;
-             bIterator = DeserializeChoice (2,false,&sel,bIterator);
-             if (sel == 1)
-               {
-                 bIterator = DeserializeNull (bIterator);
-               }
-             else if (sel == 0)
-               {
-                 std::bitset<1> codebookSubsetRestrictionPresent;
-                 bIterator = DeserializeSequence (&codebookSubsetRestrictionPresent,false,bIterator);
+              int txmode;
+              bIterator = DeserializeEnum (8, &txmode, bIterator);
+              pcdsc->antennaInfoUl.transmissionMode = txmode;
 
-                 int txmode;
-                 bIterator = DeserializeEnum (8,&txmode,bIterator);
-                 pcdsc->antennaInfoUl.transmissionMode = txmode;
+              if (codebookSubsetRestrictionPresent[0])
+                {
+                  // Deserialize codebookSubsetRestriction
+                  NS_FATAL_ERROR ("Not implemented yet");
+                  // ...
+                }
 
-                 if (codebookSubsetRestrictionPresent[0])
-                   {
-                     // Deserialize codebookSubsetRestriction
-                     NS_FATAL_ERROR ("Not implemented yet");
-                     // ...
-                   }
+              int txantennaselchosen;
+              bIterator = DeserializeChoice (2, false, &txantennaselchosen, bIterator);
+              if (txantennaselchosen == 0)
+                {
+                  // Deserialize ue-TransmitAntennaSelection release
+                  bIterator = DeserializeNull (bIterator);
+                }
+              else if (txantennaselchosen == 1)
+                {
+                  // Deserialize ue-TransmitAntennaSelection setup
+                  NS_FATAL_ERROR ("Not implemented yet");
+                  // ...
+                }
+            }
+        }
+      if (pcdsc->haveSoundingRsUlConfigDedicated)
+        {
+          // Deserialize soundingRS-UL-ConfigDedicated
+          int sel;
+          bIterator = DeserializeChoice (2, false, &sel, bIterator);
 
-                 int txantennaselchosen;
-                 bIterator = DeserializeChoice (2,false,&txantennaselchosen,bIterator);
-                 if (txantennaselchosen == 0)
-                   {
-                     // Deserialize ue-TransmitAntennaSelection release
-                     bIterator = DeserializeNull (bIterator);
-                   }
-                 else if (txantennaselchosen == 1)
-                   {
-                     // Deserialize ue-TransmitAntennaSelection setup
-                     NS_FATAL_ERROR ("Not implemented yet");
-                     // ...
-                   }
-               }
-           }
-         if (pcdsc->haveSoundingRsUlConfigDedicated)
-           {
-             // Deserialize soundingRS-UL-ConfigDedicated
-             int sel;
-             bIterator = DeserializeChoice (2,false,&sel,bIterator);
+          if (sel == 0)
+            {
+              pcdsc->soundingRsUlConfigDedicated.type
+                  = LteRrcSap::SoundingRsUlConfigDedicated::RESET;
 
-             if (sel == 0)
-               {
-                 pcdsc->soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::RESET;
+              bIterator = DeserializeNull (bIterator);
+            }
 
-                 bIterator = DeserializeNull (bIterator);
-               }
+          else if (sel == 1)
+            {
+              pcdsc->soundingRsUlConfigDedicated.type
+                  = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
 
-             else if (sel == 1)
-               {
-                 pcdsc->soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
+              std::bitset<0> bitset0;
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
-                 std::bitset<0> bitset0;
-                 bIterator = DeserializeSequence (&bitset0,false,bIterator);
+              int slct;
 
-                 int slct;
+              // Deserialize srs-Bandwidth
+              bIterator = DeserializeEnum (4, &slct, bIterator);
+              pcdsc->soundingRsUlConfigDedicated.srsBandwidth = slct;
 
-                 // Deserialize srs-Bandwidth
-                 bIterator = DeserializeEnum (4,&slct,bIterator);
-                 pcdsc->soundingRsUlConfigDedicated.srsBandwidth = slct;
+              // Deserialize srs-HoppingBandwidth
+              bIterator = DeserializeEnum (4, &slct, bIterator);
 
-                 // Deserialize srs-HoppingBandwidth
-                 bIterator = DeserializeEnum (4,&slct,bIterator);
+              // Deserialize freqDomainPosition
+              bIterator = DeserializeInteger (&slct, 0, 23, bIterator);
 
-                 // Deserialize freqDomainPosition
-                 bIterator = DeserializeInteger (&slct,0,23,bIterator);
+              // Deserialize duration
+              bool duration;
+              bIterator = DeserializeBoolean (&duration, bIterator);
 
-                 // Deserialize duration
-                 bool duration;
-                 bIterator = DeserializeBoolean (&duration,bIterator);
+              // Deserialize srs-ConfigIndex
+              bIterator = DeserializeInteger (&slct, 0, 1023, bIterator);
+              pcdsc->soundingRsUlConfigDedicated.srsConfigIndex = slct;
 
-                 // Deserialize srs-ConfigIndex
-                 bIterator = DeserializeInteger (&slct,0,1023,bIterator);
-                 pcdsc->soundingRsUlConfigDedicated.srsConfigIndex = slct;
+              // Deserialize transmissionComb
+              bIterator = DeserializeInteger (&slct, 0, 1, bIterator);
 
-                 // Deserialize transmissionComb
-                 bIterator = DeserializeInteger (&slct,0,1,bIterator);
+              // Deserialize cyclicShift
+              bIterator = DeserializeEnum (8, &slct, bIterator);
+            }
+        }
+    }
 
-                 // Deserialize cyclicShift
-                 bIterator = DeserializeEnum (8,&slct,bIterator);
-               }
-           }
-
-
-      }
-
-    return bIterator;
-  }
+  return bIterator;
+}
 void
-RrcAsn1Header::Print (std::ostream &os, LteRrcSap::RadioResourceConfigDedicated radioResourceConfigDedicated) const
+RrcAsn1Header::Print (std::ostream& os,
+                      LteRrcSap::RadioResourceConfigDedicated radioResourceConfigDedicated) const
 {
   os << "   srbToAddModList: " << std::endl;
-  std::list<LteRrcSap::SrbToAddMod>::iterator it = radioResourceConfigDedicated.srbToAddModList.begin ();
+  std::list<LteRrcSap::SrbToAddMod>::iterator it
+      = radioResourceConfigDedicated.srbToAddModList.begin ();
   for (; it != radioResourceConfigDedicated.srbToAddModList.end (); it++)
     {
       os << "      srbIdentity: " << (int)it->srbIdentity << std::endl;
       os << "      logicalChannelConfig: " << std::endl;
-      os << "         priority: " <<  (int)it->logicalChannelConfig.priority << std::endl;
-      os << "         prioritizedBitRateKbps: " <<  (int)it->logicalChannelConfig.prioritizedBitRateKbps << std::endl;
-      os << "         bucketSizeDurationMs: " <<  (int)it->logicalChannelConfig.bucketSizeDurationMs << std::endl;
-      os << "         logicalChannelGroup: " <<  (int)it->logicalChannelConfig.logicalChannelGroup << std::endl;
+      os << "         priority: " << (int)it->logicalChannelConfig.priority << std::endl;
+      os << "         prioritizedBitRateKbps: "
+         << (int)it->logicalChannelConfig.prioritizedBitRateKbps << std::endl;
+      os << "         bucketSizeDurationMs: " << (int)it->logicalChannelConfig.bucketSizeDurationMs
+         << std::endl;
+      os << "         logicalChannelGroup: " << (int)it->logicalChannelConfig.logicalChannelGroup
+         << std::endl;
     }
   os << std::endl;
 
   os << "   drbToAddModList: " << std::endl;
-  std::list<LteRrcSap::DrbToAddMod>::iterator it2 = radioResourceConfigDedicated.drbToAddModList.begin ();
+  std::list<LteRrcSap::DrbToAddMod>::iterator it2
+      = radioResourceConfigDedicated.drbToAddModList.begin ();
   for (; it2 != radioResourceConfigDedicated.drbToAddModList.end (); it2++)
     {
       os << "      epsBearerIdentity: " << (int)it2->epsBearerIdentity << std::endl;
@@ -2969,10 +3052,13 @@ RrcAsn1Header::Print (std::ostream &os, LteRrcSap::RadioResourceConfigDedicated 
       os << "      rlcConfig: " << it2->rlcConfig.choice << std::endl;
       os << "      logicalChannelIdentity: " << (int)it2->logicalChannelIdentity << std::endl;
       os << "      logicalChannelConfig: " << std::endl;
-      os << "         priority: " <<  (int)it2->logicalChannelConfig.priority << std::endl;
-      os << "         prioritizedBitRateKbps: " <<  (int)it2->logicalChannelConfig.prioritizedBitRateKbps << std::endl;
-      os << "         bucketSizeDurationMs: " <<  (int)it2->logicalChannelConfig.bucketSizeDurationMs << std::endl;
-      os << "         logicalChannelGroup: " <<  (int)it2->logicalChannelConfig.logicalChannelGroup << std::endl;
+      os << "         priority: " << (int)it2->logicalChannelConfig.priority << std::endl;
+      os << "         prioritizedBitRateKbps: "
+         << (int)it2->logicalChannelConfig.prioritizedBitRateKbps << std::endl;
+      os << "         bucketSizeDurationMs: " << (int)it2->logicalChannelConfig.bucketSizeDurationMs
+         << std::endl;
+      os << "         logicalChannelGroup: " << (int)it2->logicalChannelConfig.logicalChannelGroup
+         << std::endl;
     }
   os << std::endl;
 
@@ -2984,83 +3070,104 @@ RrcAsn1Header::Print (std::ostream &os, LteRrcSap::RadioResourceConfigDedicated 
     }
   os << std::endl;
 
-  os << "   havePhysicalConfigDedicated: " << radioResourceConfigDedicated.havePhysicalConfigDedicated << std::endl;
+  os << "   havePhysicalConfigDedicated: "
+     << radioResourceConfigDedicated.havePhysicalConfigDedicated << std::endl;
 
   if (radioResourceConfigDedicated.havePhysicalConfigDedicated)
     {
       os << "   physicalConfigDedicated: " << std::endl;
 
-      os << "      haveSoundingRsUlConfigDedicated: " << radioResourceConfigDedicated.physicalConfigDedicated.haveSoundingRsUlConfigDedicated << std::endl;
+      os << "      haveSoundingRsUlConfigDedicated: "
+         << radioResourceConfigDedicated.physicalConfigDedicated.haveSoundingRsUlConfigDedicated
+         << std::endl;
       if (radioResourceConfigDedicated.physicalConfigDedicated.haveSoundingRsUlConfigDedicated)
         {
           os << "      soundingRsUlConfigDedicated: " << std::endl;
-          os << "         type: " << radioResourceConfigDedicated.physicalConfigDedicated.soundingRsUlConfigDedicated.type << std::endl;
-          os << "         srsBandwidth: " << (int)radioResourceConfigDedicated.physicalConfigDedicated.soundingRsUlConfigDedicated.srsBandwidth << std::endl;
-          os << "         srsConfigIndex: " << (int)radioResourceConfigDedicated.physicalConfigDedicated.soundingRsUlConfigDedicated.srsConfigIndex << std::endl;
+          os << "         type: "
+             << radioResourceConfigDedicated.physicalConfigDedicated.soundingRsUlConfigDedicated
+                    .type
+             << std::endl;
+          os << "         srsBandwidth: "
+             << (int)radioResourceConfigDedicated.physicalConfigDedicated
+                    .soundingRsUlConfigDedicated.srsBandwidth
+             << std::endl;
+          os << "         srsConfigIndex: "
+             << (int)radioResourceConfigDedicated.physicalConfigDedicated
+                    .soundingRsUlConfigDedicated.srsConfigIndex
+             << std::endl;
         }
 
-      os << "      haveAntennaInfoDedicated: " << radioResourceConfigDedicated.physicalConfigDedicated.haveAntennaInfoDedicated << std::endl;
+      os << "      haveAntennaInfoDedicated: "
+         << radioResourceConfigDedicated.physicalConfigDedicated.haveAntennaInfoDedicated
+         << std::endl;
       if (radioResourceConfigDedicated.physicalConfigDedicated.haveAntennaInfoDedicated)
         {
-          os << "      antennaInfo Tx mode: " << (int)radioResourceConfigDedicated.physicalConfigDedicated.antennaInfo.transmissionMode << std::endl;
+          os << "      antennaInfo Tx mode: "
+             << (int)radioResourceConfigDedicated.physicalConfigDedicated.antennaInfo
+                    .transmissionMode
+             << std::endl;
         }
     }
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeSystemInformationBlockType1 (LteRrcSap::SystemInformationBlockType1 *systemInformationBlockType1, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeSystemInformationBlockType1 (
+    LteRrcSap::SystemInformationBlockType1* systemInformationBlockType1, Buffer::Iterator bIterator)
 {
   std::bitset<0> bitset0;
   int n;
 
   std::bitset<3> sysInfoBlkT1Opts;
-  bIterator = DeserializeSequence (&sysInfoBlkT1Opts,false,bIterator);
+  bIterator = DeserializeSequence (&sysInfoBlkT1Opts, false, bIterator);
 
   // Deserialize cellAccessRelatedInfo
   std::bitset<1> cellAccessRelatedInfoOpts;
-  bIterator = DeserializeSequence (&cellAccessRelatedInfoOpts,false,bIterator);
+  bIterator = DeserializeSequence (&cellAccessRelatedInfoOpts, false, bIterator);
 
   // Deserialize plmn-IdentityList
   int numPlmnIdentityInfoElements;
-  bIterator = DeserializeSequenceOf (&numPlmnIdentityInfoElements,6,1,bIterator);
+  bIterator = DeserializeSequenceOf (&numPlmnIdentityInfoElements, 6, 1, bIterator);
   for (int i = 0; i < numPlmnIdentityInfoElements; i++)
     {
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
       // plmn-Identity
-      bIterator = DeserializePlmnIdentity (&systemInformationBlockType1->cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity,bIterator);
+      bIterator = DeserializePlmnIdentity (
+          &systemInformationBlockType1->cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity,
+          bIterator);
     }
 
   // Deserialize trackingAreaCode
   std::bitset<16> trackingAreaCode;
-  bIterator = DeserializeBitstring (&trackingAreaCode,bIterator);
+  bIterator = DeserializeBitstring (&trackingAreaCode, bIterator);
 
   // Deserialize cellIdentity
   std::bitset<28> cellIdentity;
-  bIterator = DeserializeBitstring (&cellIdentity,bIterator);
+  bIterator = DeserializeBitstring (&cellIdentity, bIterator);
   systemInformationBlockType1->cellAccessRelatedInfo.cellIdentity = cellIdentity.to_ulong ();
 
   // Deserialize cellBarred
-  bIterator = DeserializeEnum (2,&n,bIterator);
+  bIterator = DeserializeEnum (2, &n, bIterator);
 
   // Deserialize intraFreqReselection
-  bIterator = DeserializeEnum (2,&n,bIterator);
+  bIterator = DeserializeEnum (2, &n, bIterator);
 
   // Deserialize csg-Indication
-  bIterator = DeserializeBoolean (&systemInformationBlockType1->cellAccessRelatedInfo.csgIndication,bIterator);
+  bIterator = DeserializeBoolean (&systemInformationBlockType1->cellAccessRelatedInfo.csgIndication,
+                                  bIterator);
 
   if (cellAccessRelatedInfoOpts[0])
     {
       // Deserialize csg-Identity
       std::bitset<27> csgIdentity;
-      bIterator = DeserializeBitstring (&csgIdentity,bIterator);
+      bIterator = DeserializeBitstring (&csgIdentity, bIterator);
       systemInformationBlockType1->cellAccessRelatedInfo.csgIdentity = csgIdentity.to_ulong ();
     }
 
   // Deserialize cellSelectionInfo
   std::bitset<1> qRxLevMinOffsetPresent;
-  bIterator = DeserializeSequence (&qRxLevMinOffsetPresent,false,bIterator);
-  bIterator = DeserializeInteger (&n,-70,-22,bIterator); //q-RxLevMin
+  bIterator = DeserializeSequence (&qRxLevMinOffsetPresent, false, bIterator);
+  bIterator = DeserializeInteger (&n, -70, -22, bIterator); // q-RxLevMin
   if (qRxLevMinOffsetPresent[0])
     {
       // Deserialize qRxLevMinOffset
@@ -3074,20 +3181,20 @@ RrcAsn1Header::DeserializeSystemInformationBlockType1 (LteRrcSap::SystemInformat
     }
 
   // freqBandIndicator
-  bIterator = DeserializeInteger (&n,1,64,bIterator);
+  bIterator = DeserializeInteger (&n, 1, 64, bIterator);
 
   // schedulingInfoList
   int numSchedulingInfo;
-  bIterator = DeserializeSequenceOf (&numSchedulingInfo,MAX_SI_MESSAGE,1,bIterator);
+  bIterator = DeserializeSequenceOf (&numSchedulingInfo, MAX_SI_MESSAGE, 1, bIterator);
   for (int i = 0; i < numSchedulingInfo; i++)
     {
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
-      bIterator = DeserializeEnum (7,&n,bIterator); // si-Periodicity
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
+      bIterator = DeserializeEnum (7, &n, bIterator); // si-Periodicity
       int numSibType;
-      bIterator = DeserializeSequenceOf (&numSibType,MAX_SIB - 1,0, bIterator); // sib-MappingInfo
+      bIterator = DeserializeSequenceOf (&numSibType, MAX_SIB - 1, 0, bIterator); // sib-MappingInfo
       for (int j = 0; j < numSibType; j++)
         {
-          bIterator = DeserializeEnum (16,&n,bIterator); // SIB-Type
+          bIterator = DeserializeEnum (16, &n, bIterator); // SIB-Type
         }
     }
 
@@ -3098,10 +3205,10 @@ RrcAsn1Header::DeserializeSystemInformationBlockType1 (LteRrcSap::SystemInformat
     }
 
   // si-WindowLength
-  bIterator = DeserializeEnum (7,&n,bIterator);
+  bIterator = DeserializeEnum (7, &n, bIterator);
 
   // systemInfoValueTag
-  bIterator = DeserializeInteger (&n,0,31,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 31, bIterator);
 
   if (sysInfoBlkT1Opts[0])
     {
@@ -3112,13 +3219,14 @@ RrcAsn1Header::DeserializeSystemInformationBlockType1 (LteRrcSap::SystemInformat
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeSystemInformationBlockType2 (LteRrcSap::SystemInformationBlockType2 *systemInformationBlockType2, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeSystemInformationBlockType2 (
+    LteRrcSap::SystemInformationBlockType2* systemInformationBlockType2, Buffer::Iterator bIterator)
 {
   std::bitset<0> bitset0;
   int n;
 
   std::bitset<2> sysInfoBlkT2Opts;
-  bIterator = DeserializeSequence (&sysInfoBlkT2Opts,true,bIterator);
+  bIterator = DeserializeSequence (&sysInfoBlkT2Opts, true, bIterator);
   if (sysInfoBlkT2Opts[1])
     {
       // Deserialize ac-BarringInfo
@@ -3126,20 +3234,21 @@ RrcAsn1Header::DeserializeSystemInformationBlockType2 (LteRrcSap::SystemInformat
     }
 
   // Deserialize radioResourceConfigCommon
-  bIterator = DeserializeRadioResourceConfigCommonSib (&systemInformationBlockType2->radioResourceConfigCommon, bIterator);
+  bIterator = DeserializeRadioResourceConfigCommonSib (
+      &systemInformationBlockType2->radioResourceConfigCommon, bIterator);
 
   // Deserialize ue-TimersAndConstants
-  bIterator = DeserializeSequence (&bitset0,true,bIterator);
-  bIterator = DeserializeEnum (8,&n,bIterator); // t300
-  bIterator = DeserializeEnum (8,&n,bIterator); // t301
-  bIterator = DeserializeEnum (7,&n,bIterator); // t310
-  bIterator = DeserializeEnum (8,&n,bIterator); // n310
-  bIterator = DeserializeEnum (7,&n,bIterator); // t311
-  bIterator = DeserializeEnum (8,&n,bIterator); // n311
+  bIterator = DeserializeSequence (&bitset0, true, bIterator);
+  bIterator = DeserializeEnum (8, &n, bIterator); // t300
+  bIterator = DeserializeEnum (8, &n, bIterator); // t301
+  bIterator = DeserializeEnum (7, &n, bIterator); // t310
+  bIterator = DeserializeEnum (8, &n, bIterator); // n310
+  bIterator = DeserializeEnum (7, &n, bIterator); // t311
+  bIterator = DeserializeEnum (8, &n, bIterator); // n311
 
   // Deserialize freqInfo
   std::bitset<2> freqInfoOpts;
-  bIterator = DeserializeSequence (&freqInfoOpts,false,bIterator);
+  bIterator = DeserializeSequence (&freqInfoOpts, false, bIterator);
   if (freqInfoOpts[1])
     {
       // Deserialize ul-CarrierFreq
@@ -3154,7 +3263,7 @@ RrcAsn1Header::DeserializeSystemInformationBlockType2 (LteRrcSap::SystemInformat
     }
 
   // additionalSpectrumEmission
-  bIterator = DeserializeInteger (&n,1,32,bIterator);
+  bIterator = DeserializeInteger (&n, 1, 32, bIterator);
 
   if (sysInfoBlkT2Opts[0])
     {
@@ -3163,33 +3272,34 @@ RrcAsn1Header::DeserializeSystemInformationBlockType2 (LteRrcSap::SystemInformat
     }
 
   // Deserialize timeAlignmentTimerCommon
-  bIterator = DeserializeEnum (8,&n,bIterator);
+  bIterator = DeserializeEnum (8, &n, bIterator);
 
   return bIterator;
 }
 
-
 Buffer::Iterator
-RrcAsn1Header::DeserializeRadioResourceConfigCommon (LteRrcSap::RadioResourceConfigCommon * radioResourceConfigCommon, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeRadioResourceConfigCommon (
+    LteRrcSap::RadioResourceConfigCommon* radioResourceConfigCommon, Buffer::Iterator bIterator)
 {
   std::bitset<0> bitset0;
   int n;
 
   std::bitset<9> rrCfgCommOptions;
-  bIterator = DeserializeSequence (&rrCfgCommOptions,true,bIterator);
+  bIterator = DeserializeSequence (&rrCfgCommOptions, true, bIterator);
 
   // rach-ConfigCommon
   if (rrCfgCommOptions[8])
     {
-      bIterator = DeserializeRachConfigCommon (&radioResourceConfigCommon->rachConfigCommon, bIterator);
+      bIterator
+          = DeserializeRachConfigCommon (&radioResourceConfigCommon->rachConfigCommon, bIterator);
     }
 
   // prach-Config
   std::bitset<1> prachConfigInfoPresent;
-  bIterator = DeserializeSequence (&prachConfigInfoPresent,false,bIterator);
+  bIterator = DeserializeSequence (&prachConfigInfoPresent, false, bIterator);
 
   // prach-Config -> rootSequenceIndex
-  bIterator = DeserializeInteger (&n,0,1023,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 1023, bIterator);
 
   // prach-Config -> prach-ConfigInfo
   if (prachConfigInfoPresent[0])
@@ -3204,39 +3314,39 @@ RrcAsn1Header::DeserializeRadioResourceConfigCommon (LteRrcSap::RadioResourceCon
     }
 
   // pusch-ConfigCommon
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic -> n-SB
-  bIterator = DeserializeInteger (&n,1,4,bIterator);
+  bIterator = DeserializeInteger (&n, 1, 4, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic -> hoppingMode
-  bIterator = DeserializeEnum (2,&n,bIterator);
+  bIterator = DeserializeEnum (2, &n, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic -> pusch-HoppingOffset
-  bIterator = DeserializeInteger (&n,0,98,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 98, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic -> enable64QAM
   bool enable64QAM;
-  bIterator = DeserializeBoolean (&enable64QAM,bIterator);
+  bIterator = DeserializeBoolean (&enable64QAM, bIterator);
 
   // ul-ReferenceSignalsPUSCH
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // groupHoppingEnabled
   bool dummyBool;
-  bIterator = DeserializeBoolean (&dummyBool,bIterator);
+  bIterator = DeserializeBoolean (&dummyBool, bIterator);
 
   // groupAssignmentPUSCH
-  bIterator = DeserializeInteger (&n,0,29,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 29, bIterator);
 
   // sequenceHoppingEnabled
-  bIterator = DeserializeBoolean (&dummyBool,bIterator);
+  bIterator = DeserializeBoolean (&dummyBool, bIterator);
 
   // cyclicShift
-  bIterator = DeserializeInteger (&n,0,7,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 7, bIterator);
 
   // phich-Config
   if (rrCfgCommOptions[6])
@@ -3281,25 +3391,26 @@ RrcAsn1Header::DeserializeRadioResourceConfigCommon (LteRrcSap::RadioResourceCon
     }
 
   // ul-CyclicPrefixLength
-  bIterator = DeserializeEnum (2,&n,bIterator);
+  bIterator = DeserializeEnum (2, &n, bIterator);
 
   return bIterator;
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon * rachConfigCommon, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon* rachConfigCommon,
+                                            Buffer::Iterator bIterator)
 {
   std::bitset<0> bitset0;
   int n;
 
-  bIterator = DeserializeSequence (&bitset0,true,bIterator);
+  bIterator = DeserializeSequence (&bitset0, true, bIterator);
 
   // preambleInfo
   std::bitset<1> preamblesGroupAConfigPresent;
-  bIterator = DeserializeSequence (&preamblesGroupAConfigPresent,false,bIterator);
+  bIterator = DeserializeSequence (&preamblesGroupAConfigPresent, false, bIterator);
 
   // numberOfRA-Preambles
-  bIterator = DeserializeEnum (16,&n,bIterator);
+  bIterator = DeserializeEnum (16, &n, bIterator);
   switch (n)
     {
     case 0:
@@ -3361,13 +3472,13 @@ RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon * rachCo
     }
 
   // powerRampingParameters
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeEnum (4,&n,bIterator); // powerRampingStep
-  bIterator = DeserializeEnum (16,&n,bIterator); // preambleInitialReceivedTargetPower
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeEnum (4, &n, bIterator); // powerRampingStep
+  bIterator = DeserializeEnum (16, &n, bIterator); // preambleInitialReceivedTargetPower
 
   // ra-SupervisionInfo
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeEnum (11,&n,bIterator); // preambleTransMax
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeEnum (11, &n, bIterator); // preambleTransMax
   switch (n)
     {
     case 0:
@@ -3408,7 +3519,7 @@ RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon * rachCo
     }
 
   // ra-ResponseWindowSize
-  bIterator = DeserializeEnum (8,&n,bIterator);
+  bIterator = DeserializeEnum (8, &n, bIterator);
   switch (n)
     {
     case 0:
@@ -3439,11 +3550,11 @@ RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon * rachCo
       rachConfigCommon->raSupervisionInfo.raResponseWindowSize = 0;
     }
 
-  bIterator = DeserializeEnum (8,&n,bIterator); // mac-ContentionResolutionTimer
-  bIterator = DeserializeInteger (&n,1,8,bIterator); //maxHARQ-Msg3Tx
+  bIterator = DeserializeEnum (8, &n, bIterator); // mac-ContentionResolutionTimer
+  bIterator = DeserializeInteger (&n, 1, 8, bIterator); // maxHARQ-Msg3Tx
 
   // connEstFailCount
-  bIterator = DeserializeEnum (8,&n,bIterator);
+  bIterator = DeserializeEnum (8, &n, bIterator);
   switch (n)
     {
     case 1:
@@ -3465,30 +3576,33 @@ RrcAsn1Header::DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon * rachCo
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeRadioResourceConfigCommonSib (LteRrcSap::RadioResourceConfigCommonSib * radioResourceConfigCommonSib, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeRadioResourceConfigCommonSib (
+    LteRrcSap::RadioResourceConfigCommonSib* radioResourceConfigCommonSib,
+    Buffer::Iterator bIterator)
 {
   std::bitset<0> bitset0;
   int n;
 
-  bIterator = DeserializeSequence (&bitset0,true,bIterator);
+  bIterator = DeserializeSequence (&bitset0, true, bIterator);
 
   // rach-ConfigCommon
-  bIterator = DeserializeRachConfigCommon (&radioResourceConfigCommonSib->rachConfigCommon, bIterator);
+  bIterator
+      = DeserializeRachConfigCommon (&radioResourceConfigCommonSib->rachConfigCommon, bIterator);
 
   // bcch-Config
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeEnum (4,&n,bIterator); // modificationPeriodCoeff
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeEnum (4, &n, bIterator); // modificationPeriodCoeff
 
   // pcch-Config
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeEnum (4,&n,bIterator); // defaultPagingCycle
-  bIterator = DeserializeEnum (8,&n,bIterator); // nB
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeEnum (4, &n, bIterator); // defaultPagingCycle
+  bIterator = DeserializeEnum (8, &n, bIterator); // nB
 
   // prach-Config
   std::bitset<1> prachConfigInfoPresent;
-  bIterator = DeserializeSequence (&prachConfigInfoPresent,false,bIterator);
+  bIterator = DeserializeSequence (&prachConfigInfoPresent, false, bIterator);
   // prach-Config -> rootSequenceIndex
-  bIterator = DeserializeInteger (&n,0,1023,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 1023, bIterator);
   // prach-Config -> prach-ConfigInfo
   if (prachConfigInfoPresent[0])
     {
@@ -3496,53 +3610,53 @@ RrcAsn1Header::DeserializeRadioResourceConfigCommonSib (LteRrcSap::RadioResource
     }
 
   // pdsch-ConfigCommon
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeInteger (&n,-60,50,bIterator); // referenceSignalPower
-  bIterator = DeserializeInteger (&n,0,3,bIterator); // p-b
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeInteger (&n, -60, 50, bIterator); // referenceSignalPower
+  bIterator = DeserializeInteger (&n, 0, 3, bIterator); // p-b
 
   // pusch-ConfigCommon
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic -> n-SB
-  bIterator = DeserializeInteger (&n,1,4,bIterator);
+  bIterator = DeserializeInteger (&n, 1, 4, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic -> hoppingMode
-  bIterator = DeserializeEnum (2,&n,bIterator);
+  bIterator = DeserializeEnum (2, &n, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic -> pusch-HoppingOffset
-  bIterator = DeserializeInteger (&n,0,98,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 98, bIterator);
 
   // pusch-ConfigCommon -> pusch-ConfigBasic -> enable64QAM
   bool dummyBoolean;
-  bIterator = DeserializeBoolean (&dummyBoolean,bIterator);
+  bIterator = DeserializeBoolean (&dummyBoolean, bIterator);
 
   // ul-ReferenceSignalsPUSCH
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // groupHoppingEnabled
-  bIterator = DeserializeBoolean (&dummyBoolean,bIterator);
+  bIterator = DeserializeBoolean (&dummyBoolean, bIterator);
 
   // groupAssignmentPUSCH
-  bIterator = DeserializeInteger (&n,0,29,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 29, bIterator);
 
   // sequenceHoppingEnabled
-  bIterator = DeserializeBoolean (&dummyBoolean,bIterator);
+  bIterator = DeserializeBoolean (&dummyBoolean, bIterator);
 
   // cyclicShift
-  bIterator = DeserializeInteger (&n,0,7,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 7, bIterator);
 
   // pucch-ConfigCommon
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaPUCCH-Shift
-  bIterator = DeserializeInteger (&n,0,98,bIterator); // nRB-CQI
-  bIterator = DeserializeInteger (&n,0,7,bIterator); // nCS-AN
-  bIterator = DeserializeInteger (&n,0,2047,bIterator); // n1PUCCH-AN
+  bIterator = DeserializeEnum (3, &n, bIterator); // deltaPUCCH-Shift
+  bIterator = DeserializeInteger (&n, 0, 98, bIterator); // nRB-CQI
+  bIterator = DeserializeInteger (&n, 0, 7, bIterator); // nCS-AN
+  bIterator = DeserializeInteger (&n, 0, 2047, bIterator); // n1PUCCH-AN
 
   // soundingRS-UL-ConfigCommon
   int choice;
-  bIterator = DeserializeChoice (2,false,&choice,bIterator);
+  bIterator = DeserializeChoice (2, false, &choice, bIterator);
   if (choice == 0)
     {
       bIterator = DeserializeNull (bIterator); // release
@@ -3554,40 +3668,41 @@ RrcAsn1Header::DeserializeRadioResourceConfigCommonSib (LteRrcSap::RadioResource
     }
 
   // uplinkPowerControlCommon
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeInteger (&n,-126,24,bIterator); // p0-NominalPUSCH
-  bIterator = DeserializeEnum (8,&n,bIterator); // alpha
-  bIterator = DeserializeInteger (&n,-127,-96,bIterator); // p0-NominalPUCCH
-  //deltaFList-PUCCH
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format1
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format1b
-  bIterator = DeserializeEnum (4,&n,bIterator); // deltaF-PUCCH-Format2
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format2a
-  bIterator = DeserializeEnum (3,&n,bIterator); // deltaF-PUCCH-Format2b
-  bIterator = DeserializeInteger (&n,-1,6,bIterator); // deltaPreambleMsg3
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeInteger (&n, -126, 24, bIterator); // p0-NominalPUSCH
+  bIterator = DeserializeEnum (8, &n, bIterator); // alpha
+  bIterator = DeserializeInteger (&n, -127, -96, bIterator); // p0-NominalPUCCH
+  // deltaFList-PUCCH
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeEnum (3, &n, bIterator); // deltaF-PUCCH-Format1
+  bIterator = DeserializeEnum (3, &n, bIterator); // deltaF-PUCCH-Format1b
+  bIterator = DeserializeEnum (4, &n, bIterator); // deltaF-PUCCH-Format2
+  bIterator = DeserializeEnum (3, &n, bIterator); // deltaF-PUCCH-Format2a
+  bIterator = DeserializeEnum (3, &n, bIterator); // deltaF-PUCCH-Format2b
+  bIterator = DeserializeInteger (&n, -1, 6, bIterator); // deltaPreambleMsg3
 
   // ul-CyclicPrefixLength
-  bIterator = DeserializeEnum (2,&n,bIterator);
+  bIterator = DeserializeEnum (2, &n, bIterator);
 
   return bIterator;
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeMeasResults (LteRrcSap::MeasResults *measResults, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeMeasResults (LteRrcSap::MeasResults* measResults,
+                                       Buffer::Iterator bIterator)
 {
   int n;
   std::bitset<0> b0;
   std::bitset<4> measResultOptionalPresent;
   //    bIterator = DeserializeSequence (&measResultNeighCellsPresent,true,bIterator);
-  bIterator = DeserializeSequence (&measResultOptionalPresent,true,bIterator);
+  bIterator = DeserializeSequence (&measResultOptionalPresent, true, bIterator);
 
   // Deserialize measId
   bIterator = DeserializeInteger (&n, 1, MAX_MEAS_ID, bIterator);
   measResults->measId = n;
 
   // Deserialize measResultServCell
-  bIterator = DeserializeSequence (&b0,false,bIterator);
+  bIterator = DeserializeSequence (&b0, false, bIterator);
 
   // Deserialize rsrpResult
   bIterator = DeserializeInteger (&n, 0, 97, bIterator);
@@ -3599,50 +3714,51 @@ RrcAsn1Header::DeserializeMeasResults (LteRrcSap::MeasResults *measResults, Buff
 
   measResults->haveMeasResultNeighCells = measResultOptionalPresent[0];
   measResults->haveMeasResultServFreqList = measResultOptionalPresent[3];
-  if ( measResults->haveMeasResultNeighCells)
+  if (measResults->haveMeasResultNeighCells)
     {
       int measResultNeighCellsChoice;
 
       // Deserialize measResultNeighCells
-      bIterator = DeserializeChoice (4,false,&measResultNeighCellsChoice,bIterator);
+      bIterator = DeserializeChoice (4, false, &measResultNeighCellsChoice, bIterator);
 
       if (measResultNeighCellsChoice == 0)
         {
           // Deserialize measResultListEUTRA
           int numElems;
-          bIterator = DeserializeSequenceOf (&numElems,MAX_CELL_REPORT,1,bIterator);
+          bIterator = DeserializeSequenceOf (&numElems, MAX_CELL_REPORT, 1, bIterator);
 
           for (int i = 0; i < numElems; i++)
             {
               LteRrcSap::MeasResultEutra measResultEutra;
 
               std::bitset<1> isCgiInfoPresent;
-              bIterator = DeserializeSequence (&isCgiInfoPresent,false,bIterator);
+              bIterator = DeserializeSequence (&isCgiInfoPresent, false, bIterator);
 
               // PhysCellId
-              bIterator = DeserializeInteger (&n,0,503,bIterator);
+              bIterator = DeserializeInteger (&n, 0, 503, bIterator);
               measResultEutra.physCellId = n;
 
               measResultEutra.haveCgiInfo = isCgiInfoPresent[0];
               if (isCgiInfoPresent[0])
                 {
                   std::bitset<1> havePlmnIdentityList;
-                  bIterator = DeserializeSequence (&havePlmnIdentityList,false,bIterator);
+                  bIterator = DeserializeSequence (&havePlmnIdentityList, false, bIterator);
 
                   // Deserialize cellGlobalId
-                  bIterator = DeserializeSequence (&b0,false,bIterator);
+                  bIterator = DeserializeSequence (&b0, false, bIterator);
 
                   // Deserialize plmn-Identity
-                  bIterator = DeserializePlmnIdentity (&measResultEutra.cgiInfo.plmnIdentity,bIterator);
+                  bIterator
+                      = DeserializePlmnIdentity (&measResultEutra.cgiInfo.plmnIdentity, bIterator);
 
                   // Deserialize CellIdentity
                   std::bitset<28> cellId;
-                  bIterator = DeserializeBitstring (&cellId,bIterator);
+                  bIterator = DeserializeBitstring (&cellId, bIterator);
                   measResultEutra.cgiInfo.cellIdentity = cellId.to_ulong ();
 
                   // Deserialize trackingAreaCode
                   std::bitset<16> trArCo;
-                  bIterator = DeserializeBitstring (&trArCo,bIterator);
+                  bIterator = DeserializeBitstring (&trArCo, bIterator);
                   measResultEutra.cgiInfo.trackingAreaCode = trArCo.to_ulong ();
 
                   // Deserialize plmn-IdentityList
@@ -3651,10 +3767,10 @@ RrcAsn1Header::DeserializeMeasResults (LteRrcSap::MeasResults *measResults, Buff
                       int numPlmnElems;
                       bIterator = DeserializeSequenceOf (&numPlmnElems, 5, 1, bIterator);
 
-                      for ( int j = 0; j < numPlmnElems; j++)
+                      for (int j = 0; j < numPlmnElems; j++)
                         {
                           uint32_t plmnId;
-                          bIterator = DeserializePlmnIdentity (&plmnId,bIterator);
+                          bIterator = DeserializePlmnIdentity (&plmnId, bIterator);
                           measResultEutra.cgiInfo.plmnIdentityList.push_back (plmnId);
                         }
                     }
@@ -3668,7 +3784,7 @@ RrcAsn1Header::DeserializeMeasResults (LteRrcSap::MeasResults *measResults, Buff
               if (measResultOpts[1])
                 {
                   // Deserialize rsrpResult
-                  bIterator = DeserializeInteger (&n,0,97,bIterator);
+                  bIterator = DeserializeInteger (&n, 0, 97, bIterator);
                   measResultEutra.rsrpResult = n;
                 }
 
@@ -3676,7 +3792,7 @@ RrcAsn1Header::DeserializeMeasResults (LteRrcSap::MeasResults *measResults, Buff
               if (measResultOpts[0])
                 {
                   // Deserialize rsrqResult
-                  bIterator = DeserializeInteger (&n,0,34,bIterator);
+                  bIterator = DeserializeInteger (&n, 0, 34, bIterator);
                   measResultEutra.rsrqResult = n;
                 }
 
@@ -3701,63 +3817,62 @@ RrcAsn1Header::DeserializeMeasResults (LteRrcSap::MeasResults *measResults, Buff
           // ...
         }
     }
-    if (measResults->haveMeasResultServFreqList)
-      {
+  if (measResults->haveMeasResultServFreqList)
+    {
+      int numElems;
+      bIterator = DeserializeSequenceOf (&numElems, MAX_SCELL_REPORT, 1, bIterator);
+      for (int i = 0; i < numElems; i++)
+        {
+          LteRrcSap::MeasResultServFreq measResultServFreq;
 
-        int numElems;
-        bIterator = DeserializeSequenceOf (&numElems, MAX_SCELL_REPORT, 1, bIterator);
-        for (int i = 0; i < numElems; i++)
-          {
-            LteRrcSap::MeasResultServFreq measResultServFreq;
+          // Deserialize MeasResultServFreq-r10
+          std::bitset<2> measResultScellPresent;
+          bIterator = DeserializeSequence (&measResultScellPresent, true, bIterator);
+          measResultServFreq.haveMeasResultSCell = measResultScellPresent[0];
+          measResultServFreq.haveMeasResultBestNeighCell = measResultScellPresent[1];
 
-            // Deserialize MeasResultServFreq-r10
-            std::bitset<2> measResultScellPresent;
-            bIterator = DeserializeSequence (&measResultScellPresent, true, bIterator);
-            measResultServFreq.haveMeasResultSCell = measResultScellPresent[0];
-            measResultServFreq.haveMeasResultBestNeighCell = measResultScellPresent[1];
+          // Deserialize servFreqId-r10
+          int servFreqId;
+          bIterator = DeserializeInteger (&servFreqId, 0, 7, bIterator);
+          measResultServFreq.servFreqId = servFreqId;
 
-            // Deserialize servFreqId-r10
-            int servFreqId;
-            bIterator = DeserializeInteger (&servFreqId, 0, 7, bIterator);
-            measResultServFreq.servFreqId = servFreqId;
+          if (measResultServFreq.haveMeasResultSCell)
+            {
+              // Deserialize rsrpResult
+              bIterator = DeserializeInteger (&n, 0, 97, bIterator);
+              measResultServFreq.measResultSCell.rsrpResult = n;
 
-            if (measResultServFreq.haveMeasResultSCell)
-              {
-                // Deserialize rsrpResult
-                bIterator = DeserializeInteger (&n, 0, 97, bIterator);
-                measResultServFreq.measResultSCell.rsrpResult = n;
+              // Deserialize rsrqResult
+              bIterator = DeserializeInteger (&n, 0, 34, bIterator);
+              measResultServFreq.measResultSCell.rsrqResult = n;
+            }
 
-                // Deserialize rsrqResult
-                bIterator = DeserializeInteger (&n, 0, 34, bIterator);
-                measResultServFreq.measResultSCell.rsrqResult = n;
-              }
+          if (measResultServFreq.haveMeasResultBestNeighCell)
+            {
+              // Deserialize physCellId-r10
+              bIterator = DeserializeInteger (&n, 0, 503, bIterator);
+              measResultServFreq.measResultBestNeighCell.physCellId = n;
 
-            if (measResultServFreq.haveMeasResultBestNeighCell)
-              {
-                // Deserialize physCellId-r10
-                bIterator = DeserializeInteger (&n, 0, 503, bIterator);
-                measResultServFreq.measResultBestNeighCell.physCellId = n;
+              // Deserialize rsrpResultNCell-r10
+              bIterator = DeserializeInteger (&n, 0, 97, bIterator);
+              measResultServFreq.measResultBestNeighCell.rsrpResult = n;
 
-                // Deserialize rsrpResultNCell-r10
-                bIterator = DeserializeInteger (&n, 0, 97, bIterator);
-                measResultServFreq.measResultBestNeighCell.rsrpResult = n;
-
-                // Deserialize rsrqResultNCell-r10
-                bIterator = DeserializeInteger (&n, 0, 34, bIterator);
-                measResultServFreq.measResultBestNeighCell.rsrqResult = n;
-              }
-            measResults->measResultServFreqList.push_back (measResultServFreq);
-          }
-      }
+              // Deserialize rsrqResultNCell-r10
+              bIterator = DeserializeInteger (&n, 0, 34, bIterator);
+              measResultServFreq.measResultBestNeighCell.rsrqResult = n;
+            }
+          measResults->measResultServFreqList.push_back (measResultServFreq);
+        }
+    }
   return bIterator;
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializePlmnIdentity (uint32_t *plmnId, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializePlmnIdentity (uint32_t* plmnId, Buffer::Iterator bIterator)
 {
   int n;
   std::bitset<1> isMccPresent;
-  bIterator = DeserializeSequence (&isMccPresent,false,bIterator);
+  bIterator = DeserializeSequence (&isMccPresent, false, bIterator);
 
   if (isMccPresent[0])
     {
@@ -3768,23 +3883,23 @@ RrcAsn1Header::DeserializePlmnIdentity (uint32_t *plmnId, Buffer::Iterator bIter
   // Deserialize mnc
   int mncDigits;
   int mnc = 0;
-  bIterator = DeserializeSequenceOf (&mncDigits,3,2,bIterator);
+  bIterator = DeserializeSequenceOf (&mncDigits, 3, 2, bIterator);
 
   for (int j = mncDigits - 1; j >= 0; j--)
     {
-      bIterator = DeserializeInteger (&n,0,9,bIterator);
-      mnc += n * pow (10,j);
+      bIterator = DeserializeInteger (&n, 0, 9, bIterator);
+      mnc += n * pow (10, j);
     }
 
   *plmnId = mnc;
 
   // cellReservedForOperatorUse
-  bIterator = DeserializeEnum (2,&n,bIterator);
+  bIterator = DeserializeEnum (2, &n, bIterator);
   return bIterator;
 }
 
 Buffer::Iterator
-RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer::Iterator bIterator)
+RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig* measConfig, Buffer::Iterator bIterator)
 {
   std::bitset<0> bitset0;
   std::bitset<2> bitset2;
@@ -3792,7 +3907,7 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
   int n;
 
   // measConfig
-  bIterator = DeserializeSequence (&bitset11,true,bIterator);
+  bIterator = DeserializeSequence (&bitset11, true, bIterator);
 
   if (bitset11[10])
     {
@@ -3857,7 +3972,8 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
               elem.measObjectEutra.allowedMeasBandwidth = EnumToBandwidth (n);
 
               // presenceAntennaPort1
-              bIterator = DeserializeBoolean (&elem.measObjectEutra.presenceAntennaPort1, bIterator);
+              bIterator
+                  = DeserializeBoolean (&elem.measObjectEutra.presenceAntennaPort1, bIterator);
 
               // neighCellConfig
               bIterator = DeserializeBitstring (&bitset2, bIterator);
@@ -3900,7 +4016,8 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
                       cellsToAddMod.physCellId = n;
 
                       // cellIndividualOffset
-                      bIterator = DeserializeQoffsetRange ( &cellsToAddMod.cellIndividualOffset, bIterator);
+                      bIterator = DeserializeQoffsetRange (&cellsToAddMod.cellIndividualOffset,
+                                                           bIterator);
 
                       elem.measObjectEutra.cellsToAddModList.push_back (cellsToAddMod);
                     }
@@ -3918,7 +4035,6 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
                       elem.measObjectEutra.blackCellsToRemoveList.push_back (n);
                     }
                 }
-
 
               if (measObjectEutraOpts[1])
                 {
@@ -4018,7 +4134,8 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
     {
       // reportConfigToRemoveList
       int reportConfigToRemoveListElems;
-      bIterator = DeserializeSequenceOf (&reportConfigToRemoveListElems, MAX_REPORT_CONFIG_ID, 1, bIterator);
+      bIterator = DeserializeSequenceOf (&reportConfigToRemoveListElems, MAX_REPORT_CONFIG_ID, 1,
+                                         bIterator);
 
       for (int i = 0; i < reportConfigToRemoveListElems; i++)
         {
@@ -4031,7 +4148,8 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
     {
       // reportConfigToAddModList
       int reportConfigToAddModListElems;
-      bIterator = DeserializeSequenceOf (&reportConfigToAddModListElems, MAX_REPORT_CONFIG_ID, 1, bIterator);
+      bIterator = DeserializeSequenceOf (&reportConfigToAddModListElems, MAX_REPORT_CONFIG_ID, 1,
+                                         bIterator);
 
       for (int i = 0; i < reportConfigToAddModListElems; i++)
         {
@@ -4069,13 +4187,15 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
                     case 0:
                       elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A1;
                       bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
+                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1,
+                                                             bIterator);
                       break;
 
                     case 1:
                       elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A2;
                       bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
+                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1,
+                                                             bIterator);
                       break;
 
                     case 2:
@@ -4083,21 +4203,25 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
                       bIterator = DeserializeSequence (&bitset0, false, bIterator);
                       bIterator = DeserializeInteger (&n, -30, 30, bIterator);
                       elem.reportConfigEutra.a3Offset = n;
-                      bIterator = DeserializeBoolean (&elem.reportConfigEutra.reportOnLeave, bIterator);
+                      bIterator
+                          = DeserializeBoolean (&elem.reportConfigEutra.reportOnLeave, bIterator);
                       break;
 
                     case 3:
                       elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A4;
                       bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
+                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1,
+                                                             bIterator);
                       break;
 
                     case 4:
                     default:
                       elem.reportConfigEutra.eventId = LteRrcSap::ReportConfigEutra::EVENT_A5;
                       bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1, bIterator);
-                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold2, bIterator);
+                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold1,
+                                                             bIterator);
+                      bIterator = DeserializeThresholdEutra (&elem.reportConfigEutra.threshold2,
+                                                             bIterator);
                     }
 
                   bIterator = DeserializeInteger (&n, 0, 30, bIterator);
@@ -4167,7 +4291,8 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
                   bIterator = DeserializeEnum (2, &n, bIterator);
                   if (n == 0)
                     {
-                      elem.reportConfigEutra.purpose = LteRrcSap::ReportConfigEutra::REPORT_STRONGEST_CELLS;
+                      elem.reportConfigEutra.purpose
+                          = LteRrcSap::ReportConfigEutra::REPORT_STRONGEST_CELLS;
                     }
                   else
                     {
@@ -4190,7 +4315,8 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
               bIterator = DeserializeEnum (2, &n, bIterator);
               if (n == 0)
                 {
-                  elem.reportConfigEutra.reportQuantity = LteRrcSap::ReportConfigEutra::SAME_AS_TRIGGER_QUANTITY;
+                  elem.reportConfigEutra.reportQuantity
+                      = LteRrcSap::ReportConfigEutra::SAME_AS_TRIGGER_QUANTITY;
                 }
               else
                 {
@@ -4343,7 +4469,7 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
       if (quantityConfigOpts[3])
         {
           // quantityConfigEUTRA
-          bIterator = DeserializeSequence (&bitset0,false,bIterator);
+          bIterator = DeserializeSequence (&bitset0, false, bIterator);
           bIterator = DeserializeEnum (16, &n, bIterator);
           switch (n)
             {
@@ -4601,7 +4727,8 @@ RrcAsn1Header::DeserializeMeasConfig (LteRrcSap::MeasConfig * measConfig, Buffer
 //////////////////// RrcConnectionRequest class ////////////////////////
 
 // Constructor
-RrcConnectionRequestHeader::RrcConnectionRequestHeader () : RrcUlCcchMessage ()
+RrcConnectionRequestHeader::RrcConnectionRequestHeader ()
+    : RrcUlCcchMessage ()
 {
   m_mmec = std::bitset<8> (0ul);
   m_mTmsi = std::bitset<32> (0ul);
@@ -4617,15 +4744,13 @@ RrcConnectionRequestHeader::~RrcConnectionRequestHeader ()
 TypeId
 RrcConnectionRequestHeader::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RrcConnectionRequestHeader")
-    .SetParent<Header> ()
-    .SetGroupName("Lte")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RrcConnectionRequestHeader").SetParent<Header> ().SetGroupName ("Lte");
   return tid;
 }
 
 void
-RrcConnectionRequestHeader::Print (std::ostream &os) const
+RrcConnectionRequestHeader::Print (std::ostream& os) const
 {
   os << "MMEC:" << m_mmec << std::endl;
   os << "MTMSI:" << m_mTmsi << std::endl;
@@ -4642,23 +4767,23 @@ RrcConnectionRequestHeader::PreSerialize () const
 
   // Serialize RRCConnectionRequest sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize criticalExtensions choice:
   // 2 options, selected: 0 (option: rrcConnectionRequest-r8)
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize RRCConnectionRequest-r8-IEs sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize InitialUE-Identity choice:
   // 2 options, selected: 0 (option: s-TMSI)
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize S-TMSI sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize mmec : MMEC ::= BIT STRING (SIZE (8))
   SerializeBitstring (m_mmec);
@@ -4667,7 +4792,7 @@ RrcConnectionRequestHeader::PreSerialize () const
   SerializeBitstring (m_mTmsi);
 
   // Serialize establishmentCause : EstablishmentCause ::= ENUMERATED
-  SerializeEnum (8,m_establishmentCause);
+  SerializeEnum (8, m_establishmentCause);
 
   // Serialize spare : BIT STRING (SIZE (1))
   SerializeBitstring (std::bitset<1> ());
@@ -4686,31 +4811,31 @@ RrcConnectionRequestHeader::Deserialize (Buffer::Iterator bIterator)
   bIterator = DeserializeUlCcchMessage (bIterator);
 
   // Deserialize RCConnectionRequest sequence
-  bIterator = DeserializeSequence (&optionalOrDefaultMask,false,bIterator);
+  bIterator = DeserializeSequence (&optionalOrDefaultMask, false, bIterator);
 
   // Deserialize criticalExtensions choice:
-  bIterator = DeserializeChoice (2,false,&selectedOption,bIterator);
+  bIterator = DeserializeChoice (2, false, &selectedOption, bIterator);
 
   // Deserialize RRCConnectionRequest-r8-IEs sequence
-  bIterator = DeserializeSequence (&optionalOrDefaultMask,false,bIterator);
+  bIterator = DeserializeSequence (&optionalOrDefaultMask, false, bIterator);
 
   // Deserialize InitialUE-Identity choice
-  bIterator = DeserializeChoice (2,false,&selectedOption,bIterator);
+  bIterator = DeserializeChoice (2, false, &selectedOption, bIterator);
 
   // Deserialize S-TMSI sequence
-  bIterator = DeserializeSequence (&optionalOrDefaultMask,false,bIterator);
+  bIterator = DeserializeSequence (&optionalOrDefaultMask, false, bIterator);
 
   // Deserialize mmec
-  bIterator = DeserializeBitstring (&m_mmec,bIterator);
+  bIterator = DeserializeBitstring (&m_mmec, bIterator);
 
   // Deserialize m-TMSI
-  bIterator = DeserializeBitstring (&m_mTmsi,bIterator);
+  bIterator = DeserializeBitstring (&m_mTmsi, bIterator);
 
   // Deserialize establishmentCause
-  bIterator = DeserializeEnum (8,&selectedOption,bIterator);
+  bIterator = DeserializeEnum (8, &selectedOption, bIterator);
 
   // Deserialize spare
-  bIterator = DeserializeBitstring (&dummy,bIterator);
+  bIterator = DeserializeBitstring (&dummy, bIterator);
 
   return GetSerializedSize ();
 }
@@ -4719,7 +4844,7 @@ void
 RrcConnectionRequestHeader::SetMessage (LteRrcSap::RrcConnectionRequest msg)
 {
   m_mTmsi = std::bitset<32> ((uint32_t)msg.ueIdentity);
-  m_mmec = std::bitset<8> ((uint32_t)(msg.ueIdentity >> 32));
+  m_mmec = std::bitset<8> ((uint32_t) (msg.ueIdentity >> 32));
   m_isDataSerialized = false;
 }
 
@@ -4727,7 +4852,7 @@ LteRrcSap::RrcConnectionRequest
 RrcConnectionRequestHeader::GetMessage () const
 {
   LteRrcSap::RrcConnectionRequest msg;
-  msg.ueIdentity = (((uint64_t) m_mmec.to_ulong ()) << 32) | (m_mTmsi.to_ulong ());
+  msg.ueIdentity = (((uint64_t)m_mmec.to_ulong ()) << 32) | (m_mTmsi.to_ulong ());
 
   return msg;
 }
@@ -4744,7 +4869,6 @@ RrcConnectionRequestHeader::GetMtmsi () const
   return m_mTmsi;
 }
 
-
 //////////////////// RrcConnectionSetup class ////////////////////////
 RrcConnectionSetupHeader::RrcConnectionSetupHeader ()
 {
@@ -4755,11 +4879,11 @@ RrcConnectionSetupHeader::~RrcConnectionSetupHeader ()
 }
 
 void
-RrcConnectionSetupHeader::Print (std::ostream &os) const
+RrcConnectionSetupHeader::Print (std::ostream& os) const
 {
   os << "rrcTransactionIdentifier: " << (int)m_rrcTransactionIdentifier << std::endl;
   os << "radioResourceConfigDedicated:" << std::endl;
-  RrcAsn1Header::Print (os,m_radioResourceConfigDedicated);
+  RrcAsn1Header::Print (os, m_radioResourceConfigDedicated);
 }
 
 void
@@ -4769,38 +4893,37 @@ RrcConnectionSetupHeader::PreSerialize () const
 
   SerializeDlCcchMessage (3);
 
-  SerializeInteger (15,0,15);
+  SerializeInteger (15, 0, 15);
 
   // Serialize RRCConnectionSetup sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize rrc-TransactionIdentifier ::=INTEGER (0..3)
-  SerializeInteger (m_rrcTransactionIdentifier,0,3);
+  SerializeInteger (m_rrcTransactionIdentifier, 0, 3);
 
   // Serialize criticalExtensions choice:
   // 2 options, selected: 0 (option: c1)
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize c1 choice:
   // 8 options, selected: 0 (option: rrcConnectionSetup-r8)
-  SerializeChoice (8,0,false);
+  SerializeChoice (8, 0, false);
 
   // Serialize rrcConnectionSetup-r8 sequence
   // 1 optional fields (not present). Extension marker not present.
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
 
   // Serialize RadioResourceConfigDedicated sequence
   SerializeRadioResourceConfigDedicated (m_radioResourceConfigDedicated);
 
   // Serialize nonCriticalExtension sequence
   // 2 optional fields, none present. No extension marker.
-  SerializeSequence (std::bitset<2> (0),false);
+  SerializeSequence (std::bitset<2> (0), false);
 
   // Finish serialization
   FinalizeSerialization ();
 }
-
 
 uint32_t
 RrcConnectionSetupHeader::Deserialize (Buffer::Iterator bIterator)
@@ -4813,28 +4936,28 @@ RrcConnectionSetupHeader::Deserialize (Buffer::Iterator bIterator)
 
   bIterator = DeserializeDlCcchMessage (bIterator);
 
-  bIterator = DeserializeInteger (&n,0,15,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 15, bIterator);
 
   // Deserialize RRCConnectionSetup sequence
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // Deserialize rrc-TransactionIdentifier ::=INTEGER (0..3)
-  bIterator = DeserializeInteger (&n,0,3,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 3, bIterator);
   m_rrcTransactionIdentifier = n;
 
   // Deserialize criticalExtensions choice
   int criticalExtensionChoice;
-  bIterator = DeserializeChoice (2,false,&criticalExtensionChoice,bIterator);
+  bIterator = DeserializeChoice (2, false, &criticalExtensionChoice, bIterator);
   if (criticalExtensionChoice == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (criticalExtensionChoice == 0)
     {
       // Deserialize c1
       int c1;
-      bIterator = DeserializeChoice (8,false,&c1,bIterator);
+      bIterator = DeserializeChoice (8, false, &c1, bIterator);
 
       if (c1 > 0)
         {
@@ -4845,16 +4968,17 @@ RrcConnectionSetupHeader::Deserialize (Buffer::Iterator bIterator)
         {
           // Deserialize rrcConnectionSetup-r8
           // 1 optional fields, no extension marker.
-          bIterator = DeserializeSequence (&bitset1,false,bIterator);
+          bIterator = DeserializeSequence (&bitset1, false, bIterator);
 
           // Deserialize radioResourceConfigDedicated
-          bIterator = DeserializeRadioResourceConfigDedicated (&m_radioResourceConfigDedicated,bIterator);
+          bIterator = DeserializeRadioResourceConfigDedicated (&m_radioResourceConfigDedicated,
+                                                               bIterator);
 
           if (bitset1[0])
             {
               // Deserialize nonCriticalExtension
               // 2 optional fields, no extension marker.
-              bIterator = DeserializeSequence (&bitset2,false,bIterator);
+              bIterator = DeserializeSequence (&bitset2, false, bIterator);
 
               // Deserialization of lateR8NonCriticalExtension and nonCriticalExtension
               // ...
@@ -4943,17 +5067,17 @@ RrcConnectionSetupCompleteHeader::PreSerialize () const
 
   // Serialize RRCConnectionSetupComplete sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize rrc-TransactionIdentifier
-  SerializeInteger (m_rrcTransactionIdentifier,0,3);
+  SerializeInteger (m_rrcTransactionIdentifier, 0, 3);
 
   // Serialize criticalExtensions choice
   // 2 options, selected 0 (c1)
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Choose spare3 NULL
-  SerializeChoice (4,1,false);
+  SerializeChoice (4, 1, false);
 
   // Serialize spare3 NULL
   SerializeNull ();
@@ -4969,24 +5093,24 @@ RrcConnectionSetupCompleteHeader::Deserialize (Buffer::Iterator bIterator)
 
   bIterator = DeserializeUlDcchMessage (bIterator);
 
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   int n;
-  bIterator = DeserializeInteger (&n,0,3,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 3, bIterator);
   m_rrcTransactionIdentifier = n;
 
-  bIterator = DeserializeChoice (2,false,&n,bIterator);
+  bIterator = DeserializeChoice (2, false, &n, bIterator);
 
   if (n == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (n == 0)
     {
       // Deserialize c1
       int c1Chosen;
-      bIterator = DeserializeChoice (4,false,&c1Chosen,bIterator);
+      bIterator = DeserializeChoice (4, false, &c1Chosen, bIterator);
 
       if (c1Chosen == 0)
         {
@@ -5003,9 +5127,9 @@ RrcConnectionSetupCompleteHeader::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcConnectionSetupCompleteHeader::Print (std::ostream &os) const
+RrcConnectionSetupCompleteHeader::Print (std::ostream& os) const
 {
-  os << "rrcTransactionIdentifier: " << (int) m_rrcTransactionIdentifier << std::endl;
+  os << "rrcTransactionIdentifier: " << (int)m_rrcTransactionIdentifier << std::endl;
 }
 
 void
@@ -5049,17 +5173,17 @@ RrcConnectionReconfigurationCompleteHeader::PreSerialize () const
 
   // Serialize RRCConnectionSetupComplete sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize rrc-TransactionIdentifier
-  SerializeInteger (m_rrcTransactionIdentifier,0,3);
+  SerializeInteger (m_rrcTransactionIdentifier, 0, 3);
 
   // Serialize criticalExtensions choice
   // 2 options, selected 1 (criticalExtensionsFuture)
-  SerializeChoice (2,1,false);
+  SerializeChoice (2, 1, false);
 
   // Choose criticalExtensionsFuture
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Finish serialization
   FinalizeSerialization ();
@@ -5072,17 +5196,17 @@ RrcConnectionReconfigurationCompleteHeader::Deserialize (Buffer::Iterator bItera
   int n;
 
   bIterator = DeserializeUlDcchMessage (bIterator);
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
-  bIterator = DeserializeInteger (&n,0,3,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 3, bIterator);
   m_rrcTransactionIdentifier = n;
 
-  bIterator = DeserializeChoice (2,false,&n,bIterator);
+  bIterator = DeserializeChoice (2, false, &n, bIterator);
 
   if (n == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (n == 0)
     {
@@ -5094,13 +5218,14 @@ RrcConnectionReconfigurationCompleteHeader::Deserialize (Buffer::Iterator bItera
 }
 
 void
-RrcConnectionReconfigurationCompleteHeader::Print (std::ostream &os) const
+RrcConnectionReconfigurationCompleteHeader::Print (std::ostream& os) const
 {
-  os << "rrcTransactionIdentifier: " << (int) m_rrcTransactionIdentifier << std::endl;
+  os << "rrcTransactionIdentifier: " << (int)m_rrcTransactionIdentifier << std::endl;
 }
 
 void
-RrcConnectionReconfigurationCompleteHeader::SetMessage (LteRrcSap::RrcConnectionReconfigurationCompleted msg)
+RrcConnectionReconfigurationCompleteHeader::SetMessage (
+    LteRrcSap::RrcConnectionReconfigurationCompleted msg)
 {
   m_rrcTransactionIdentifier = msg.rrcTransactionIdentifier;
   m_isDataSerialized = false;
@@ -5139,29 +5264,30 @@ RrcConnectionReconfigurationHeader::PreSerialize () const
 
   // Serialize RRCConnectionSetupComplete sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize rrc-TransactionIdentifier
-  SerializeInteger (m_rrcTransactionIdentifier,0,3);
+  SerializeInteger (m_rrcTransactionIdentifier, 0, 3);
 
   // Serialize criticalExtensions choice
   // 2 options, selected 0 (c1)
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize c1 choice
   // 8 options, selected 0 (rrcConnectionReconfiguration-r8)
-  SerializeChoice (8,0,false);
+  SerializeChoice (8, 0, false);
 
   // Serialize RRCConnectionReconfiguration-r8-IEs sequence:
   // 6 optional fields. Extension marker not present.
   std::bitset<6> options;
-  options.set (5,m_haveMeasConfig);
-  options.set (4,m_haveMobilityControlInfo);
-  options.set (3,0); // No dedicatedInfoNASList
-  options.set (2,m_haveRadioResourceConfigDedicated);
-  options.set (1,0); // No securityConfigHO
-  options.set (0,m_haveNonCriticalExtension); // Implemented nonCriticalExtension because compatibility with R10 - CA
-  SerializeSequence (options,false);
+  options.set (5, m_haveMeasConfig);
+  options.set (4, m_haveMobilityControlInfo);
+  options.set (3, 0); // No dedicatedInfoNASList
+  options.set (2, m_haveRadioResourceConfigDedicated);
+  options.set (1, 0); // No securityConfigHO
+  options.set (0, m_haveNonCriticalExtension); // Implemented nonCriticalExtension because
+                                               // compatibility with R10 - CA
+  SerializeSequence (options, false);
 
   if (m_haveMeasConfig)
     {
@@ -5174,25 +5300,25 @@ RrcConnectionReconfigurationHeader::PreSerialize () const
 
       // 4 optional fields, extension marker present.
       std::bitset<4> mobCtrlIntoOptional;
-      mobCtrlIntoOptional.set (3,m_mobilityControlInfo.haveCarrierFreq);
-      mobCtrlIntoOptional.set (2,m_mobilityControlInfo.haveCarrierBandwidth);
-      mobCtrlIntoOptional.set (1,0); // No additionalSpectrumEmission
-      mobCtrlIntoOptional.set (0,m_mobilityControlInfo.haveRachConfigDedicated);
-      SerializeSequence (mobCtrlIntoOptional,true);
+      mobCtrlIntoOptional.set (3, m_mobilityControlInfo.haveCarrierFreq);
+      mobCtrlIntoOptional.set (2, m_mobilityControlInfo.haveCarrierBandwidth);
+      mobCtrlIntoOptional.set (1, 0); // No additionalSpectrumEmission
+      mobCtrlIntoOptional.set (0, m_mobilityControlInfo.haveRachConfigDedicated);
+      SerializeSequence (mobCtrlIntoOptional, true);
 
       // Serialize targetPhysCellId
-      SerializeInteger (m_mobilityControlInfo.targetPhysCellId,0,503);
+      SerializeInteger (m_mobilityControlInfo.targetPhysCellId, 0, 503);
 
       if (m_mobilityControlInfo.haveCarrierFreq)
         {
-          SerializeSequence (std::bitset<1> (1),false);
-          SerializeInteger (m_mobilityControlInfo.carrierFreq.dlCarrierFreq,0,MAX_EARFCN);
-          SerializeInteger (m_mobilityControlInfo.carrierFreq.ulCarrierFreq,0,MAX_EARFCN);
+          SerializeSequence (std::bitset<1> (1), false);
+          SerializeInteger (m_mobilityControlInfo.carrierFreq.dlCarrierFreq, 0, MAX_EARFCN);
+          SerializeInteger (m_mobilityControlInfo.carrierFreq.ulCarrierFreq, 0, MAX_EARFCN);
         }
 
       if (m_mobilityControlInfo.haveCarrierBandwidth)
         {
-          SerializeSequence (std::bitset<1> (1),false);
+          SerializeSequence (std::bitset<1> (1), false);
 
           // Serialize dl-Bandwidth
           SerializeEnum (16, BandwidthToEnum (m_mobilityControlInfo.carrierBandwidth.dlBandwidth));
@@ -5202,7 +5328,7 @@ RrcConnectionReconfigurationHeader::PreSerialize () const
         }
 
       // Serialize t304
-      SerializeEnum (8,0);
+      SerializeEnum (8, 0);
 
       // Serialize newUE-Identitiy
       SerializeBitstring (std::bitset<16> (m_mobilityControlInfo.newUeIdentity));
@@ -5212,9 +5338,9 @@ RrcConnectionReconfigurationHeader::PreSerialize () const
 
       if (m_mobilityControlInfo.haveRachConfigDedicated)
         {
-          SerializeSequence (std::bitset<0> (),false);
-          SerializeInteger (m_mobilityControlInfo.rachConfigDedicated.raPreambleIndex,0,63);
-          SerializeInteger (m_mobilityControlInfo.rachConfigDedicated.raPrachMaskIndex,0,15);
+          SerializeSequence (std::bitset<0> (), false);
+          SerializeInteger (m_mobilityControlInfo.rachConfigDedicated.raPreambleIndex, 0, 63);
+          SerializeInteger (m_mobilityControlInfo.rachConfigDedicated.raPrachMaskIndex, 0, 15);
         }
     }
 
@@ -5222,28 +5348,33 @@ RrcConnectionReconfigurationHeader::PreSerialize () const
     {
       // Serialize RadioResourceConfigDedicated
       SerializeRadioResourceConfigDedicated (m_radioResourceConfigDedicated);
-      }
+    }
 
-    if (m_haveNonCriticalExtension)
-      {
-        // Serialize NonCriticalExtension RRCConnectionReconfiguration-v890-IEs sequence:
-        // 2 optional fields. Extension marker not present.
-        std::bitset<2> noncriticalExtension_v890;
-        noncriticalExtension_v890.set (1,0); // No lateNonCriticalExtension
-        noncriticalExtension_v890.set (0,m_haveNonCriticalExtension); // Implemented nonCriticalExtension because compatibility with R10 - CA
-        //Enable RRCCoonectionReconfiguration-v920-IEs
-        SerializeSequence (noncriticalExtension_v890,false);
+  if (m_haveNonCriticalExtension)
+    {
+      // Serialize NonCriticalExtension RRCConnectionReconfiguration-v890-IEs sequence:
+      // 2 optional fields. Extension marker not present.
+      std::bitset<2> noncriticalExtension_v890;
+      noncriticalExtension_v890.set (1, 0); // No lateNonCriticalExtension
+      noncriticalExtension_v890.set (
+          0, m_haveNonCriticalExtension); // Implemented nonCriticalExtension because compatibility
+                                          // with R10 - CA
+      // Enable RRCCoonectionReconfiguration-v920-IEs
+      SerializeSequence (noncriticalExtension_v890, false);
 
-        // Serialize NonCriticalExtension RRCConnectionReconfiguration-v920-IEs sequence:
-        // 3 optional fields. Extension marker not present.
-        std::bitset<3> noncriticalExtension_v920;
-        noncriticalExtension_v920.set (1,0); // No otherConfig-r9
-        noncriticalExtension_v920.set (1,0); // No fullConfig-r9
-        //Enable RRCCoonectionReconfiguration-v1020-IEs
-        noncriticalExtension_v920.set (0,m_haveNonCriticalExtension); // Implemented nonCriticalExtension because compatibility with R10 - CA
-        SerializeSequence (noncriticalExtension_v920,false);
+      // Serialize NonCriticalExtension RRCConnectionReconfiguration-v920-IEs sequence:
+      // 3 optional fields. Extension marker not present.
+      std::bitset<3> noncriticalExtension_v920;
+      noncriticalExtension_v920.set (1, 0); // No otherConfig-r9
+      noncriticalExtension_v920.set (1, 0); // No fullConfig-r9
+      // Enable RRCCoonectionReconfiguration-v1020-IEs
+      noncriticalExtension_v920.set (
+          0, m_haveNonCriticalExtension); // Implemented nonCriticalExtension because compatibility
+                                          // with R10 - CA
+      SerializeSequence (noncriticalExtension_v920, false);
 
-        SerializeNonCriticalExtensionConfiguration (m_nonCriticalExtension); //Serializing RRCConnectionReconfiguration-r8-IEs
+      SerializeNonCriticalExtensionConfiguration (
+          m_nonCriticalExtension); // Serializing RRCConnectionReconfiguration-r8-IEs
     }
 
   // Finish serialization
@@ -5258,26 +5389,26 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
   bIterator = DeserializeDlDcchMessage (bIterator);
 
   // RRCConnectionReconfiguration sequence
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // rrc-TransactionIdentifier
   int n;
-  bIterator = DeserializeInteger (&n,0,3,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 3, bIterator);
   m_rrcTransactionIdentifier = n;
 
   // criticalExtensions
   int sel;
-  bIterator = DeserializeChoice (2,false,&sel,bIterator);
+  bIterator = DeserializeChoice (2, false, &sel, bIterator);
   if (sel == 1)
     {
       // criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (sel == 0)
     {
       // c1
       int c1Chosen;
-      bIterator = DeserializeChoice (8,false,&c1Chosen,bIterator);
+      bIterator = DeserializeChoice (8, false, &c1Chosen, bIterator);
       if (c1Chosen > 0)
         {
           bIterator = DeserializeNull (bIterator);
@@ -5286,7 +5417,7 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
         {
           // rrcConnectionReconfiguration-r8
           std::bitset<6> rrcConnRecOpts;
-          bIterator = DeserializeSequence (&rrcConnRecOpts,false,bIterator);
+          bIterator = DeserializeSequence (&rrcConnRecOpts, false, bIterator);
 
           m_haveMeasConfig = rrcConnRecOpts[5];
           if (m_haveMeasConfig)
@@ -5299,10 +5430,10 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
             {
               // mobilityControlInfo
               std::bitset<4> mobCtrlOpts;
-              bIterator = DeserializeSequence (&mobCtrlOpts,true,bIterator);
+              bIterator = DeserializeSequence (&mobCtrlOpts, true, bIterator);
 
               // PhysCellId
-              bIterator = DeserializeInteger (&n,0,503,bIterator);
+              bIterator = DeserializeInteger (&n, 0, 503, bIterator);
               m_mobilityControlInfo.targetPhysCellId = n;
 
               // carrierFreq
@@ -5310,14 +5441,14 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
               if (m_mobilityControlInfo.haveCarrierFreq)
                 {
                   std::bitset<1> ulCarrierFreqPresent;
-                  bIterator = DeserializeSequence (&ulCarrierFreqPresent,false,bIterator);
+                  bIterator = DeserializeSequence (&ulCarrierFreqPresent, false, bIterator);
 
-                  bIterator = DeserializeInteger (&n,0,MAX_EARFCN,bIterator);
+                  bIterator = DeserializeInteger (&n, 0, MAX_EARFCN, bIterator);
                   m_mobilityControlInfo.carrierFreq.dlCarrierFreq = n;
 
                   if (ulCarrierFreqPresent[0])
                     {
-                      bIterator = DeserializeInteger (&n,0,MAX_EARFCN,bIterator);
+                      bIterator = DeserializeInteger (&n, 0, MAX_EARFCN, bIterator);
                       m_mobilityControlInfo.carrierFreq.ulCarrierFreq = n;
                     }
                 }
@@ -5327,14 +5458,14 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
               if (m_mobilityControlInfo.haveCarrierBandwidth)
                 {
                   std::bitset<1> ulBandwidthPresent;
-                  bIterator = DeserializeSequence (&ulBandwidthPresent,false,bIterator);
+                  bIterator = DeserializeSequence (&ulBandwidthPresent, false, bIterator);
 
-                  bIterator = DeserializeEnum (16,&n,bIterator);
+                  bIterator = DeserializeEnum (16, &n, bIterator);
                   m_mobilityControlInfo.carrierBandwidth.dlBandwidth = EnumToBandwidth (n);
 
                   if (ulBandwidthPresent[0])
                     {
-                      bIterator = DeserializeEnum (16,&n,bIterator);
+                      bIterator = DeserializeEnum (16, &n, bIterator);
                       m_mobilityControlInfo.carrierBandwidth.ulBandwidth = EnumToBandwidth (n);
                     }
                 }
@@ -5346,7 +5477,7 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
                 }
 
               // t304
-              bIterator = DeserializeEnum (8,&n,bIterator);
+              bIterator = DeserializeEnum (8, &n, bIterator);
 
               // newUE-Identity
               std::bitset<16> cRnti;
@@ -5354,15 +5485,16 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
               m_mobilityControlInfo.newUeIdentity = cRnti.to_ulong ();
 
               // radioResourceConfigCommon
-              bIterator = DeserializeRadioResourceConfigCommon (&m_mobilityControlInfo.radioResourceConfigCommon, bIterator);
+              bIterator = DeserializeRadioResourceConfigCommon (
+                  &m_mobilityControlInfo.radioResourceConfigCommon, bIterator);
 
               m_mobilityControlInfo.haveRachConfigDedicated = mobCtrlOpts[0];
               if (m_mobilityControlInfo.haveRachConfigDedicated)
                 {
                   bIterator = DeserializeSequence (&bitset0, false, bIterator);
-                  bIterator = DeserializeInteger (&n,0,63, bIterator);
+                  bIterator = DeserializeInteger (&n, 0, 63, bIterator);
                   m_mobilityControlInfo.rachConfigDedicated.raPreambleIndex = n;
-                  bIterator = DeserializeInteger (&n,0,15, bIterator);
+                  bIterator = DeserializeInteger (&n, 0, 15, bIterator);
                   m_mobilityControlInfo.rachConfigDedicated.raPrachMaskIndex = n;
                 }
             }
@@ -5377,7 +5509,8 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
           m_haveRadioResourceConfigDedicated = rrcConnRecOpts[2];
           if (m_haveRadioResourceConfigDedicated)
             {
-              bIterator = DeserializeRadioResourceConfigDedicated (&m_radioResourceConfigDedicated,bIterator);
+              bIterator = DeserializeRadioResourceConfigDedicated (&m_radioResourceConfigDedicated,
+                                                                   bIterator);
             }
 
           // securityConfigHO
@@ -5387,10 +5520,11 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
             }
 
           // nonCriticalExtension
-            m_haveNonCriticalExtension = rrcConnRecOpts[0];
-            if (m_haveNonCriticalExtension)
+          m_haveNonCriticalExtension = rrcConnRecOpts[0];
+          if (m_haveNonCriticalExtension)
             {
-                bIterator = DeserializeNonCriticalExtensionConfig (&m_nonCriticalExtension,bIterator);
+              bIterator
+                  = DeserializeNonCriticalExtensionConfig (&m_nonCriticalExtension, bIterator);
               // ...
             }
         }
@@ -5400,9 +5534,9 @@ RrcConnectionReconfigurationHeader::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
+RrcConnectionReconfigurationHeader::Print (std::ostream& os) const
 {
-  os << "rrcTransactionIdentifier: " << (int) m_rrcTransactionIdentifier << std::endl;
+  os << "rrcTransactionIdentifier: " << (int)m_rrcTransactionIdentifier << std::endl;
   os << "haveMeasConfig: " << m_haveMeasConfig << std::endl;
   if (m_haveMeasConfig)
     {
@@ -5413,7 +5547,7 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
           std::list<uint8_t>::iterator it = auxList.begin ();
           for (; it != auxList.end (); it++)
             {
-              os << (int) *it << ", ";
+              os << (int)*it << ", ";
             }
           os << std::endl;
         }
@@ -5424,7 +5558,7 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
           std::list<uint8_t>::iterator it = auxList.begin ();
           for (; it != auxList.end (); it++)
             {
-              os << (int) *it << ", ";
+              os << (int)*it << ", ";
             }
           os << std::endl;
         }
@@ -5435,7 +5569,7 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
           std::list<uint8_t>::iterator it = auxList.begin ();
           for (; it != auxList.end (); it++)
             {
-              os << (int) *it << ", ";
+              os << (int)*it << ", ";
             }
           os << std::endl;
         }
@@ -5449,11 +5583,13 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
             {
               os << "    measObjectId: " << (int)it->measObjectId << std::endl;
               os << "    carrierFreq: " << (int)it->measObjectEutra.carrierFreq << std::endl;
-              os << "    allowedMeasBandwidth: " <<  (int)it->measObjectEutra.allowedMeasBandwidth << std::endl;
-              os << "    presenceAntennaPort1: " <<  it->measObjectEutra.presenceAntennaPort1  << std::endl;
-              os << "    neighCellConfig: " << (int) it->measObjectEutra.neighCellConfig  << std::endl;
-              os << "    offsetFreq: " <<  (int)it->measObjectEutra.offsetFreq  << std::endl;
-
+              os << "    allowedMeasBandwidth: " << (int)it->measObjectEutra.allowedMeasBandwidth
+                 << std::endl;
+              os << "    presenceAntennaPort1: " << it->measObjectEutra.presenceAntennaPort1
+                 << std::endl;
+              os << "    neighCellConfig: " << (int)it->measObjectEutra.neighCellConfig
+                 << std::endl;
+              os << "    offsetFreq: " << (int)it->measObjectEutra.offsetFreq << std::endl;
 
               if (!it->measObjectEutra.cellsToRemoveList.empty ())
                 {
@@ -5462,7 +5598,7 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
                   std::list<uint8_t>::iterator it = auxList.begin ();
                   for (; it != auxList.end (); it++)
                     {
-                      os << (int) *it << ", ";
+                      os << (int)*it << ", ";
                     }
                   os << std::endl;
                 }
@@ -5474,7 +5610,7 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
                   std::list<uint8_t>::iterator it = auxList.begin ();
                   for (; it != auxList.end (); it++)
                     {
-                      os << (int) *it << ", ";
+                      os << (int)*it << ", ";
                     }
                   os << std::endl;
                 }
@@ -5482,13 +5618,15 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
               if (!it->measObjectEutra.cellsToAddModList.empty ())
                 {
                   os << "    cellsToAddModList: " << std::endl;
-                  std::list<LteRrcSap::CellsToAddMod> auxList = it->measObjectEutra.cellsToAddModList;
+                  std::list<LteRrcSap::CellsToAddMod> auxList
+                      = it->measObjectEutra.cellsToAddModList;
                   std::list<LteRrcSap::CellsToAddMod>::iterator it = auxList.begin ();
                   for (; it != auxList.end (); it++)
                     {
-                      os << "      cellIndex: " <<  (int)it->cellIndex << std::endl;
-                      os << "      physCellId: " <<  (int)it->physCellId  << std::endl;
-                      os << "      cellIndividualOffset: " <<  (int)it->cellIndividualOffset << std::endl;
+                      os << "      cellIndex: " << (int)it->cellIndex << std::endl;
+                      os << "      physCellId: " << (int)it->physCellId << std::endl;
+                      os << "      cellIndividualOffset: " << (int)it->cellIndividualOffset
+                         << std::endl;
                       os << "      ------ " << std::endl;
                     }
                 }
@@ -5496,64 +5634,86 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
               if (!it->measObjectEutra.blackCellsToAddModList.empty ())
                 {
                   os << "    blackCellsToAddModList: " << std::endl;
-                  std::list<LteRrcSap::BlackCellsToAddMod> auxList = it->measObjectEutra.blackCellsToAddModList;
+                  std::list<LteRrcSap::BlackCellsToAddMod> auxList
+                      = it->measObjectEutra.blackCellsToAddModList;
                   std::list<LteRrcSap::BlackCellsToAddMod>::iterator it = auxList.begin ();
                   for (; it != auxList.end (); it++)
                     {
-                      os << "      cellIndex: " <<  (int)it->cellIndex << std::endl;
-                      os << "      physCellIdRange.start: " <<  (int)it->physCellIdRange.start  << std::endl;
-                      os << "      physCellIdRange.haveRange: " <<  it->physCellIdRange.haveRange << std::endl;
-                      os << "      physCellIdRange.range: " <<  (int)it->physCellIdRange.range << std::endl;
+                      os << "      cellIndex: " << (int)it->cellIndex << std::endl;
+                      os << "      physCellIdRange.start: " << (int)it->physCellIdRange.start
+                         << std::endl;
+                      os << "      physCellIdRange.haveRange: " << it->physCellIdRange.haveRange
+                         << std::endl;
+                      os << "      physCellIdRange.range: " << (int)it->physCellIdRange.range
+                         << std::endl;
                       os << "      ------ " << std::endl;
                     }
                 }
 
-              os << "    haveCellForWhichToReportCGI: " <<  it->measObjectEutra.haveCellForWhichToReportCGI  << std::endl;
-              os << "    cellForWhichToReportCGI: " <<  (int)it->measObjectEutra.cellForWhichToReportCGI  << std::endl;
+              os << "    haveCellForWhichToReportCGI: "
+                 << it->measObjectEutra.haveCellForWhichToReportCGI << std::endl;
+              os << "    cellForWhichToReportCGI: "
+                 << (int)it->measObjectEutra.cellForWhichToReportCGI << std::endl;
               os << "    ------------- " << std::endl;
             }
-
         }
 
       if (!m_measConfig.reportConfigToAddModList.empty ())
         {
           os << "  reportConfigToAddModList: " << std::endl;
-          std::list<LteRrcSap::ReportConfigToAddMod> auxList = m_measConfig.reportConfigToAddModList;
+          std::list<LteRrcSap::ReportConfigToAddMod> auxList
+              = m_measConfig.reportConfigToAddModList;
           std::list<LteRrcSap::ReportConfigToAddMod>::iterator it = auxList.begin ();
           for (; it != auxList.end (); it++)
             {
               os << "    reportConfigId: " << (int)it->reportConfigId << std::endl;
-              os << "    reportConfigEutra.triggerType  " <<  (int)it->reportConfigEutra.triggerType << std::endl;
+              os << "    reportConfigEutra.triggerType  " << (int)it->reportConfigEutra.triggerType
+                 << std::endl;
               if (it->reportConfigEutra.triggerType == LteRrcSap::ReportConfigEutra::EVENT)
                 {
-                  os << "    reportConfigEutra.eventId  " <<  (int)it->reportConfigEutra.eventId << std::endl;
+                  os << "    reportConfigEutra.eventId  " << (int)it->reportConfigEutra.eventId
+                     << std::endl;
                   if (it->reportConfigEutra.eventId == LteRrcSap::ReportConfigEutra::EVENT_A3)
                     {
-                      os << "    reportConfigEutra.reportOnLeave  " <<  (int)it->reportConfigEutra.reportOnLeave << std::endl;
-                      os << "    reportConfigEutra.a3Offset  " <<  (int)it->reportConfigEutra.a3Offset << std::endl;
+                      os << "    reportConfigEutra.reportOnLeave  "
+                         << (int)it->reportConfigEutra.reportOnLeave << std::endl;
+                      os << "    reportConfigEutra.a3Offset  "
+                         << (int)it->reportConfigEutra.a3Offset << std::endl;
                     }
                   else
                     {
-                      os << "    reportConfigEutra.threshold1.choice  " <<  (int)it->reportConfigEutra.threshold1.choice << std::endl;
-                      os << "    reportConfigEutra.threshold1.range  " <<  (int)it->reportConfigEutra.threshold1.range << std::endl;
+                      os << "    reportConfigEutra.threshold1.choice  "
+                         << (int)it->reportConfigEutra.threshold1.choice << std::endl;
+                      os << "    reportConfigEutra.threshold1.range  "
+                         << (int)it->reportConfigEutra.threshold1.range << std::endl;
                       if (it->reportConfigEutra.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5)
                         {
-                          os << "    reportConfigEutra.threshold2.choice  " <<  (int)it->reportConfigEutra.threshold2.choice << std::endl;
-                          os << "    reportConfigEutra.threshold2.range  " <<  (int)it->reportConfigEutra.threshold2.range << std::endl;
+                          os << "    reportConfigEutra.threshold2.choice  "
+                             << (int)it->reportConfigEutra.threshold2.choice << std::endl;
+                          os << "    reportConfigEutra.threshold2.range  "
+                             << (int)it->reportConfigEutra.threshold2.range << std::endl;
                         }
                     }
-                  os << "    reportConfigEutra.hysteresis  " <<  (int)it->reportConfigEutra.hysteresis << std::endl;
-                  os << "    reportConfigEutra.timeToTrigger  " <<  (int)it->reportConfigEutra.timeToTrigger << std::endl;
+                  os << "    reportConfigEutra.hysteresis  "
+                     << (int)it->reportConfigEutra.hysteresis << std::endl;
+                  os << "    reportConfigEutra.timeToTrigger  "
+                     << (int)it->reportConfigEutra.timeToTrigger << std::endl;
                 }
               else
                 {
-                  os << "    reportConfigEutra.purpose  " <<  (int)it->reportConfigEutra.purpose << std::endl;
+                  os << "    reportConfigEutra.purpose  " << (int)it->reportConfigEutra.purpose
+                     << std::endl;
                 }
-              os << "    reportConfigEutra.triggerQuantity  " <<  (int)it->reportConfigEutra.triggerQuantity << std::endl;
-              os << "    reportConfigEutra.reportQuantity  " <<  (int)it->reportConfigEutra.reportQuantity << std::endl;
-              os << "    reportConfigEutra.maxReportCells  " <<  (int)it->reportConfigEutra.maxReportCells << std::endl;
-              os << "    reportConfigEutra.reportInterval  " <<  (int)it->reportConfigEutra.reportInterval << std::endl;
-              os << "    reportConfigEutra.reportAmount  " <<  (int)it->reportConfigEutra.reportAmount << std::endl;
+              os << "    reportConfigEutra.triggerQuantity  "
+                 << (int)it->reportConfigEutra.triggerQuantity << std::endl;
+              os << "    reportConfigEutra.reportQuantity  "
+                 << (int)it->reportConfigEutra.reportQuantity << std::endl;
+              os << "    reportConfigEutra.maxReportCells  "
+                 << (int)it->reportConfigEutra.maxReportCells << std::endl;
+              os << "    reportConfigEutra.reportInterval  "
+                 << (int)it->reportConfigEutra.reportInterval << std::endl;
+              os << "    reportConfigEutra.reportAmount  "
+                 << (int)it->reportConfigEutra.reportAmount << std::endl;
             }
         }
 
@@ -5574,34 +5734,45 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
       os << "  haveQuantityConfig: " << m_measConfig.haveQuantityConfig << std::endl;
       if (m_measConfig.haveQuantityConfig)
         {
-          os << "    filterCoefficientRSRP: " << (int)m_measConfig.quantityConfig.filterCoefficientRSRP << std::endl;
-          os << "    filterCoefficientRSRQ:" << (int)m_measConfig.quantityConfig.filterCoefficientRSRQ  << std::endl;
+          os << "    filterCoefficientRSRP: "
+             << (int)m_measConfig.quantityConfig.filterCoefficientRSRP << std::endl;
+          os << "    filterCoefficientRSRQ:"
+             << (int)m_measConfig.quantityConfig.filterCoefficientRSRQ << std::endl;
         }
 
       os << "  haveMeasGapConfig: " << m_measConfig.haveMeasGapConfig << std::endl;
       if (m_measConfig.haveMeasGapConfig)
         {
           os << "    measGapConfig.type: " << m_measConfig.measGapConfig.type << std::endl;
-          os << "    measGapConfig.gap (gap0/1,value): (" << m_measConfig.measGapConfig.gapOffsetChoice
-             << "," << (int) m_measConfig.measGapConfig.gapOffsetValue << ")" << std::endl;
+          os << "    measGapConfig.gap (gap0/1,value): ("
+             << m_measConfig.measGapConfig.gapOffsetChoice << ","
+             << (int)m_measConfig.measGapConfig.gapOffsetValue << ")" << std::endl;
         }
 
       os << "  haveSmeasure: " << m_measConfig.haveSmeasure << std::endl;
       if (m_measConfig.haveSmeasure)
         {
-          os << "    sMeasure: " << (int) m_measConfig.sMeasure  << std::endl;
+          os << "    sMeasure: " << (int)m_measConfig.sMeasure << std::endl;
         }
 
       os << "  haveSpeedStatePars: " << m_measConfig.haveSpeedStatePars << std::endl;
       if (m_measConfig.haveSpeedStatePars)
         {
           os << "    speedStatePars.type: " << m_measConfig.speedStatePars.type << std::endl;
-          os << "    speedStatePars.mobilityStateParameters.tEvaluation: " << (int)m_measConfig.speedStatePars.mobilityStateParameters.tEvaluation << std::endl;
-          os << "    speedStatePars.mobilityStateParameters.tHystNormal: " << (int)m_measConfig.speedStatePars.mobilityStateParameters.tHystNormal << std::endl;
-          os << "    speedStatePars.mobilityStateParameters.nCellChangeMedium: " << (int)m_measConfig.speedStatePars.mobilityStateParameters.nCellChangeMedium << std::endl;
-          os << "    speedStatePars.mobilityStateParameters.nCellChangeHigh: " << (int)m_measConfig.speedStatePars.mobilityStateParameters.nCellChangeHigh << std::endl;
-          os << "    speedStatePars.timeToTriggerSf.sfMedium: " << (int)m_measConfig.speedStatePars.timeToTriggerSf.sfMedium << std::endl;
-          os << "    speedStatePars.timeToTriggerSf.sfHigh: " << (int)m_measConfig.speedStatePars.timeToTriggerSf.sfHigh << std::endl;
+          os << "    speedStatePars.mobilityStateParameters.tEvaluation: "
+             << (int)m_measConfig.speedStatePars.mobilityStateParameters.tEvaluation << std::endl;
+          os << "    speedStatePars.mobilityStateParameters.tHystNormal: "
+             << (int)m_measConfig.speedStatePars.mobilityStateParameters.tHystNormal << std::endl;
+          os << "    speedStatePars.mobilityStateParameters.nCellChangeMedium: "
+             << (int)m_measConfig.speedStatePars.mobilityStateParameters.nCellChangeMedium
+             << std::endl;
+          os << "    speedStatePars.mobilityStateParameters.nCellChangeHigh: "
+             << (int)m_measConfig.speedStatePars.mobilityStateParameters.nCellChangeHigh
+             << std::endl;
+          os << "    speedStatePars.timeToTriggerSf.sfMedium: "
+             << (int)m_measConfig.speedStatePars.timeToTriggerSf.sfMedium << std::endl;
+          os << "    speedStatePars.timeToTriggerSf.sfHigh: "
+             << (int)m_measConfig.speedStatePars.timeToTriggerSf.sfHigh << std::endl;
         }
     }
 
@@ -5612,27 +5783,34 @@ RrcConnectionReconfigurationHeader::Print (std::ostream &os) const
       os << "haveCarrierFreq: " << m_mobilityControlInfo.haveCarrierFreq << std::endl;
       if (m_mobilityControlInfo.haveCarrierFreq)
         {
-          os << "  carrierFreq.dlCarrierFreq: " << (int) m_mobilityControlInfo.carrierFreq.dlCarrierFreq << std::endl;
-          os << "  carrierFreq.dlCarrierFreq: " << (int) m_mobilityControlInfo.carrierFreq.ulCarrierFreq << std::endl;
+          os << "  carrierFreq.dlCarrierFreq: "
+             << (int)m_mobilityControlInfo.carrierFreq.dlCarrierFreq << std::endl;
+          os << "  carrierFreq.dlCarrierFreq: "
+             << (int)m_mobilityControlInfo.carrierFreq.ulCarrierFreq << std::endl;
         }
       os << "haveCarrierBandwidth: " << m_mobilityControlInfo.haveCarrierBandwidth << std::endl;
       if (m_mobilityControlInfo.haveCarrierBandwidth)
         {
-          os << "  carrierBandwidth.dlBandwidth: " << (int) m_mobilityControlInfo.carrierBandwidth.dlBandwidth << std::endl;
-          os << "  carrierBandwidth.ulBandwidth: " << (int) m_mobilityControlInfo.carrierBandwidth.ulBandwidth << std::endl;
+          os << "  carrierBandwidth.dlBandwidth: "
+             << (int)m_mobilityControlInfo.carrierBandwidth.dlBandwidth << std::endl;
+          os << "  carrierBandwidth.ulBandwidth: "
+             << (int)m_mobilityControlInfo.carrierBandwidth.ulBandwidth << std::endl;
         }
-      os << "newUeIdentity: " << (int) m_mobilityControlInfo.newUeIdentity << std::endl;
-      os << "haveRachConfigDedicated: " << m_mobilityControlInfo.haveRachConfigDedicated << std::endl;
+      os << "newUeIdentity: " << (int)m_mobilityControlInfo.newUeIdentity << std::endl;
+      os << "haveRachConfigDedicated: " << m_mobilityControlInfo.haveRachConfigDedicated
+         << std::endl;
       if (m_mobilityControlInfo.haveRachConfigDedicated)
         {
-          os << "raPreambleIndex: " << (int) m_mobilityControlInfo.rachConfigDedicated.raPreambleIndex << std::endl;
-          os << "raPrachMaskIndex: "  << (int) m_mobilityControlInfo.rachConfigDedicated.raPrachMaskIndex << std::endl;
+          os << "raPreambleIndex: "
+             << (int)m_mobilityControlInfo.rachConfigDedicated.raPreambleIndex << std::endl;
+          os << "raPrachMaskIndex: "
+             << (int)m_mobilityControlInfo.rachConfigDedicated.raPrachMaskIndex << std::endl;
         }
     }
   os << "haveRadioResourceConfigDedicated: " << m_haveRadioResourceConfigDedicated << std::endl;
   if (m_haveRadioResourceConfigDedicated)
     {
-      RrcAsn1Header::Print (os,m_radioResourceConfigDedicated);
+      RrcAsn1Header::Print (os, m_radioResourceConfigDedicated);
     }
 }
 
@@ -5710,18 +5888,18 @@ LteRrcSap::RadioResourceConfigDedicated
 RrcConnectionReconfigurationHeader::GetRadioResourceConfigDedicated ()
 {
   return m_radioResourceConfigDedicated;
-  }
+}
 
-  bool
-  RrcConnectionReconfigurationHeader::GetHaveNonCriticalExtensionConfig ()
-  {
-    return m_haveNonCriticalExtension;
-  }
+bool
+RrcConnectionReconfigurationHeader::GetHaveNonCriticalExtensionConfig ()
+{
+  return m_haveNonCriticalExtension;
+}
 
-  LteRrcSap::NonCriticalExtensionConfiguration
-  RrcConnectionReconfigurationHeader::GetNonCriticalExtensionConfig ()
-  {
-    return m_nonCriticalExtension;
+LteRrcSap::NonCriticalExtensionConfiguration
+RrcConnectionReconfigurationHeader::GetNonCriticalExtensionConfig ()
+{
+  return m_nonCriticalExtension;
 }
 
 bool
@@ -5754,7 +5932,6 @@ RrcConnectionReconfigurationHeader::GetPhysicalConfigDedicated () const
   return m_radioResourceConfigDedicated.physicalConfigDedicated;
 }
 
-
 //////////////////// HandoverPreparationInfoHeader class ////////////////////////
 
 HandoverPreparationInfoHeader::HandoverPreparationInfoHeader ()
@@ -5768,30 +5945,30 @@ HandoverPreparationInfoHeader::PreSerialize () const
 
   // Serialize HandoverPreparationInformation sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize criticalExtensions choice
   // 2 options, selected 0 (c1)
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize c1 choice
   // 8 options, selected 0 (handoverPreparationInformation-r8)
-  SerializeChoice (8,0,false);
+  SerializeChoice (8, 0, false);
 
   // Serialize HandoverPreparationInformation-r8-IEs sequence
   // 4 optional fields, no extension marker.
   std::bitset<4> handoverPrepInfoOpts;
-  handoverPrepInfoOpts.set (3,1); // as-Config present
-  handoverPrepInfoOpts.set (2,0); // rrm-Config not present
-  handoverPrepInfoOpts.set (1,0); // as-Context not present
-  handoverPrepInfoOpts.set (0,0); // nonCriticalExtension not present
-  SerializeSequence (handoverPrepInfoOpts,false);
+  handoverPrepInfoOpts.set (3, 1); // as-Config present
+  handoverPrepInfoOpts.set (2, 0); // rrm-Config not present
+  handoverPrepInfoOpts.set (1, 0); // as-Context not present
+  handoverPrepInfoOpts.set (0, 0); // nonCriticalExtension not present
+  SerializeSequence (handoverPrepInfoOpts, false);
 
   // Serialize ue-RadioAccessCapabilityInfo
-  SerializeSequenceOf (0,MAX_RAT_CAPABILITIES,0);
+  SerializeSequenceOf (0, MAX_RAT_CAPABILITIES, 0);
 
   // Serialize as-Config
-  SerializeSequence (std::bitset<0> (),true);
+  SerializeSequence (std::bitset<0> (), true);
 
   // Serialize sourceMeasConfig
   SerializeMeasConfig (m_asConfig.sourceMeasConfig);
@@ -5800,22 +5977,24 @@ HandoverPreparationInfoHeader::PreSerialize () const
   SerializeRadioResourceConfigDedicated (m_asConfig.sourceRadioResourceConfig);
 
   // Serialize sourceSecurityAlgorithmConfig
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
   // cipheringAlgorithm
-  SerializeEnum (8,0);
+  SerializeEnum (8, 0);
   // integrityProtAlgorithm
-  SerializeEnum (8,0);
+  SerializeEnum (8, 0);
 
   // Serialize sourceUE-Identity
   SerializeBitstring (std::bitset<16> (m_asConfig.sourceUeIdentity));
 
   // Serialize sourceMasterInformationBlock
-  SerializeSequence (std::bitset<0> (),false);
-  SerializeEnum (6, BandwidthToEnum (m_asConfig.sourceMasterInformationBlock.dlBandwidth)); // dl-Bandwidth
-  SerializeSequence (std::bitset<0> (),false); // phich-Config sequence
-  SerializeEnum (2,0); // phich-Duration
-  SerializeEnum (4,0); // phich-Resource
-  SerializeBitstring (std::bitset<8> (m_asConfig.sourceMasterInformationBlock.systemFrameNumber)); // systemFrameNumber
+  SerializeSequence (std::bitset<0> (), false);
+  SerializeEnum (
+      6, BandwidthToEnum (m_asConfig.sourceMasterInformationBlock.dlBandwidth)); // dl-Bandwidth
+  SerializeSequence (std::bitset<0> (), false); // phich-Config sequence
+  SerializeEnum (2, 0); // phich-Duration
+  SerializeEnum (4, 0); // phich-Resource
+  SerializeBitstring (std::bitset<8> (
+      m_asConfig.sourceMasterInformationBlock.systemFrameNumber)); // systemFrameNumber
   SerializeBitstring (std::bitset<10> (321)); // spare
 
   // Serialize sourceSystemInformationBlockType1 sequence
@@ -5825,11 +6004,11 @@ HandoverPreparationInfoHeader::PreSerialize () const
   SerializeSystemInformationBlockType2 (m_asConfig.sourceSystemInformationBlockType2);
 
   // Serialize AntennaInfoCommon
-  SerializeSequence (std::bitset<0> (0),false);
-  SerializeEnum (4,0); // antennaPortsCount
+  SerializeSequence (std::bitset<0> (0), false);
+  SerializeEnum (4, 0); // antennaPortsCount
 
   // Serialize sourceDlCarrierFreq
-  SerializeInteger (m_asConfig.sourceDlCarrierFreq,0,MAX_EARFCN);
+  SerializeInteger (m_asConfig.sourceDlCarrierFreq, 0, MAX_EARFCN);
 
   // Finish serialization
   FinalizeSerialization ();
@@ -5843,22 +6022,22 @@ HandoverPreparationInfoHeader::Deserialize (Buffer::Iterator bIterator)
 
   // Deserialize HandoverPreparationInformation sequence
   // 0 optional fields, no extension marker
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // Deserialize criticalExtensions choice
   int criticalExtensionsChosen;
-  bIterator = DeserializeChoice (2,false,&criticalExtensionsChosen,bIterator);
+  bIterator = DeserializeChoice (2, false, &criticalExtensionsChosen, bIterator);
 
   if (criticalExtensionsChosen == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (criticalExtensionsChosen == 0)
     {
       // Deserialize c1 choice
       int c1Chosen;
-      bIterator = DeserializeChoice (8,false,&c1Chosen,bIterator);
+      bIterator = DeserializeChoice (8, false, &c1Chosen, bIterator);
       if (c1Chosen > 0)
         {
           bIterator = DeserializeNull (bIterator);
@@ -5867,10 +6046,10 @@ HandoverPreparationInfoHeader::Deserialize (Buffer::Iterator bIterator)
         {
           // Deserialize handoverPreparationInformation-r8
           std::bitset<4> handoverPrepInfoOpts;
-          bIterator = DeserializeSequence (&handoverPrepInfoOpts,false,bIterator);
+          bIterator = DeserializeSequence (&handoverPrepInfoOpts, false, bIterator);
 
           // Deserialize ue-RadioAccessCapabilityInfo
-          bIterator = DeserializeSequenceOf (&n,MAX_RAT_CAPABILITIES,0,bIterator);
+          bIterator = DeserializeSequenceOf (&n, MAX_RAT_CAPABILITIES, 0, bIterator);
           for (int i = 0; i < n; i++)
             {
               // Deserialize UE-CapabilityRAT-Container
@@ -5880,54 +6059,58 @@ HandoverPreparationInfoHeader::Deserialize (Buffer::Iterator bIterator)
           if (handoverPrepInfoOpts[3])
             {
               // Deserialize as-Config sequence
-              bIterator = DeserializeSequence (&bitset0,true,bIterator);
+              bIterator = DeserializeSequence (&bitset0, true, bIterator);
 
               // Deserialize sourceMeasConfig
               bIterator = DeserializeMeasConfig (&m_asConfig.sourceMeasConfig, bIterator);
 
               // Deserialize sourceRadioResourceConfig
-              bIterator = DeserializeRadioResourceConfigDedicated (&m_asConfig.sourceRadioResourceConfig,bIterator);
+              bIterator = DeserializeRadioResourceConfigDedicated (
+                  &m_asConfig.sourceRadioResourceConfig, bIterator);
 
               // Deserialize sourceSecurityAlgorithmConfig
-              bIterator = DeserializeSequence (&bitset0,false,bIterator);
-              bIterator = DeserializeEnum (8,&n,bIterator); // cipheringAlgorithm
-              bIterator = DeserializeEnum (8,&n,bIterator); // integrityProtAlgorithm
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (8, &n, bIterator); // cipheringAlgorithm
+              bIterator = DeserializeEnum (8, &n, bIterator); // integrityProtAlgorithm
 
               // Deserialize sourceUE-Identity
               std::bitset<16> cRnti;
-              bIterator = DeserializeBitstring (&cRnti,bIterator);
+              bIterator = DeserializeBitstring (&cRnti, bIterator);
               m_asConfig.sourceUeIdentity = cRnti.to_ulong ();
 
               // Deserialize sourceMasterInformationBlock
-              bIterator = DeserializeSequence (&bitset0,false,bIterator);
-              bIterator = DeserializeEnum (6,&n,bIterator); // dl-Bandwidth
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (6, &n, bIterator); // dl-Bandwidth
               m_asConfig.sourceMasterInformationBlock.dlBandwidth = EnumToBandwidth (n);
 
               // phich-Config
-              bIterator = DeserializeSequence (&bitset0,false,bIterator);
-              bIterator = DeserializeEnum (2,&n,bIterator); // phich-Duration
-              bIterator = DeserializeEnum (4,&n,bIterator); // phich-Resource
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (2, &n, bIterator); // phich-Duration
+              bIterator = DeserializeEnum (4, &n, bIterator); // phich-Resource
 
               // systemFrameNumber
               std::bitset<8> systemFrameNumber;
-              bIterator = DeserializeBitstring (&systemFrameNumber,bIterator);
-              m_asConfig.sourceMasterInformationBlock.systemFrameNumber = systemFrameNumber.to_ulong ();
+              bIterator = DeserializeBitstring (&systemFrameNumber, bIterator);
+              m_asConfig.sourceMasterInformationBlock.systemFrameNumber
+                  = systemFrameNumber.to_ulong ();
               // spare
               std::bitset<10> spare;
-              bIterator = DeserializeBitstring (&spare,bIterator);
+              bIterator = DeserializeBitstring (&spare, bIterator);
 
               // Deserialize sourceSystemInformationBlockType1
-              bIterator = DeserializeSystemInformationBlockType1 (&m_asConfig.sourceSystemInformationBlockType1,bIterator);
+              bIterator = DeserializeSystemInformationBlockType1 (
+                  &m_asConfig.sourceSystemInformationBlockType1, bIterator);
 
               // Deserialize sourceSystemInformationBlockType2
-              bIterator = DeserializeSystemInformationBlockType2 (&m_asConfig.sourceSystemInformationBlockType2,bIterator);
+              bIterator = DeserializeSystemInformationBlockType2 (
+                  &m_asConfig.sourceSystemInformationBlockType2, bIterator);
 
               // Deserialize antennaInfoCommon
-              bIterator = DeserializeSequence (&bitset0,false,bIterator);
-              bIterator = DeserializeEnum (4,&n,bIterator); // antennaPortsCount
+              bIterator = DeserializeSequence (&bitset0, false, bIterator);
+              bIterator = DeserializeEnum (4, &n, bIterator); // antennaPortsCount
 
               // Deserialize sourceDl-CarrierFreq
-              bIterator = DeserializeInteger (&n,0,MAX_EARFCN,bIterator);
+              bIterator = DeserializeInteger (&n, 0, MAX_EARFCN, bIterator);
               m_asConfig.sourceDlCarrierFreq = n;
             }
           if (handoverPrepInfoOpts[2])
@@ -5952,16 +6135,26 @@ HandoverPreparationInfoHeader::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-HandoverPreparationInfoHeader::Print (std::ostream &os) const
+HandoverPreparationInfoHeader::Print (std::ostream& os) const
 {
-  RrcAsn1Header::Print (os,m_asConfig.sourceRadioResourceConfig);
+  RrcAsn1Header::Print (os, m_asConfig.sourceRadioResourceConfig);
   os << "sourceUeIdentity: " << m_asConfig.sourceUeIdentity << std::endl;
   os << "dlBandwidth: " << (int)m_asConfig.sourceMasterInformationBlock.dlBandwidth << std::endl;
-  os << "systemFrameNumber: " << (int)m_asConfig.sourceMasterInformationBlock.systemFrameNumber << std::endl;
-  os << "plmnIdentityInfo.plmnIdentity: " << (int) m_asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity << std::endl;
-  os << "cellAccessRelatedInfo.cellIdentity " << (int)m_asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity << std::endl;
-  os << "cellAccessRelatedInfo.csgIndication: " << m_asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication << std::endl;
-  os << "cellAccessRelatedInfo.csgIdentity: " << (int)m_asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity << std::endl;
+  os << "systemFrameNumber: " << (int)m_asConfig.sourceMasterInformationBlock.systemFrameNumber
+     << std::endl;
+  os << "plmnIdentityInfo.plmnIdentity: "
+     << (int)m_asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo
+            .plmnIdentity
+     << std::endl;
+  os << "cellAccessRelatedInfo.cellIdentity "
+     << (int)m_asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity
+     << std::endl;
+  os << "cellAccessRelatedInfo.csgIndication: "
+     << m_asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication
+     << std::endl;
+  os << "cellAccessRelatedInfo.csgIdentity: "
+     << (int)m_asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity
+     << std::endl;
   os << "sourceDlCarrierFreq: " << m_asConfig.sourceDlCarrierFreq << std::endl;
 }
 
@@ -6006,22 +6199,22 @@ RrcConnectionReestablishmentRequestHeader::PreSerialize () const
 
   // Serialize RrcConnectionReestablishmentReques sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize criticalExtensions choice
   // chosen: rrcConnectionReestablishmentRequest-r8
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize RRCConnectionReestablishmentRequest-r8-IEs sequence
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize ue-Identity
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
   // Serialize c-RNTI
   SerializeBitstring (std::bitset<16> (m_ueIdentity.cRnti));
   // Serialize physCellId
-  SerializeInteger (m_ueIdentity.physCellId,0,503);
+  SerializeInteger (m_ueIdentity.physCellId, 0, 503);
   // Serialize shortMAC-I
   SerializeBitstring (std::bitset<16> (0));
 
@@ -6029,16 +6222,16 @@ RrcConnectionReestablishmentRequestHeader::PreSerialize () const
   switch (m_reestablishmentCause)
     {
     case LteRrcSap::RECONFIGURATION_FAILURE:
-      SerializeEnum (4,0);
+      SerializeEnum (4, 0);
       break;
     case LteRrcSap::HANDOVER_FAILURE:
-      SerializeEnum (4,1);
+      SerializeEnum (4, 1);
       break;
     case LteRrcSap::OTHER_FAILURE:
-      SerializeEnum (4,2);
+      SerializeEnum (4, 2);
       break;
     default:
-      SerializeEnum (4,3);
+      SerializeEnum (4, 3);
     }
 
   // Serialize spare
@@ -6058,40 +6251,40 @@ RrcConnectionReestablishmentRequestHeader::Deserialize (Buffer::Iterator bIterat
 
   // Deserialize RrcConnectionReestablishmentRequest sequence
   // 0 optional fields, no extension marker
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // Deserialize criticalExtensions choice
-  bIterator = DeserializeChoice (2,false,&n,bIterator);
-  if ( n == 1)
+  bIterator = DeserializeChoice (2, false, &n, bIterator);
+  if (n == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
-  else if ( n == 0)
+  else if (n == 0)
     {
       // Deserialize RRCConnectionReestablishmentRequest-r8-IEs
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
       // Deserialize ReestabUE-Identity sequence
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
       // Deserialize c-RNTI
       std::bitset<16> cRnti;
-      bIterator = DeserializeBitstring (&cRnti,bIterator);
+      bIterator = DeserializeBitstring (&cRnti, bIterator);
       m_ueIdentity.cRnti = cRnti.to_ulong ();
 
       // Deserialize physCellId
       int physCellId;
-      bIterator = DeserializeInteger (&physCellId,0,503,bIterator);
+      bIterator = DeserializeInteger (&physCellId, 0, 503, bIterator);
       m_ueIdentity.physCellId = physCellId;
 
       // Deserialize shortMAC-I
       std::bitset<16> shortMacI;
-      bIterator = DeserializeBitstring (&shortMacI,bIterator);
+      bIterator = DeserializeBitstring (&shortMacI, bIterator);
 
       // Deserialize ReestablishmentCause
       int reestCs;
-      bIterator = DeserializeEnum (4,&reestCs,bIterator);
+      bIterator = DeserializeEnum (4, &reestCs, bIterator);
       switch (reestCs)
         {
         case 0:
@@ -6109,14 +6302,14 @@ RrcConnectionReestablishmentRequestHeader::Deserialize (Buffer::Iterator bIterat
 
       // Deserialize spare
       std::bitset<2> spare;
-      bIterator = DeserializeBitstring (&spare,bIterator);
+      bIterator = DeserializeBitstring (&spare, bIterator);
     }
 
   return GetSerializedSize ();
 }
 
 void
-RrcConnectionReestablishmentRequestHeader::Print (std::ostream &os) const
+RrcConnectionReestablishmentRequestHeader::Print (std::ostream& os) const
 {
   os << "ueIdentity.cRnti: " << (int)m_ueIdentity.cRnti << std::endl;
   os << "ueIdentity.physCellId: " << (int)m_ueIdentity.physCellId << std::endl;
@@ -6124,7 +6317,8 @@ RrcConnectionReestablishmentRequestHeader::Print (std::ostream &os) const
 }
 
 void
-RrcConnectionReestablishmentRequestHeader::SetMessage (LteRrcSap::RrcConnectionReestablishmentRequest msg)
+RrcConnectionReestablishmentRequestHeader::SetMessage (
+    LteRrcSap::RrcConnectionReestablishmentRequest msg)
 {
   m_ueIdentity = msg.ueIdentity;
   m_reestablishmentCause = msg.reestablishmentCause;
@@ -6172,26 +6366,26 @@ RrcConnectionReestablishmentHeader::PreSerialize () const
 
   // Serialize RrcConnectionReestablishment sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize rrc-TransactionIdentifier
-  SerializeInteger (m_rrcTransactionIdentifier,0,3);
+  SerializeInteger (m_rrcTransactionIdentifier, 0, 3);
 
   // Serialize criticalExtensions choice
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize c1 choice
-  SerializeChoice (8,0,false);
+  SerializeChoice (8, 0, false);
 
   // Serialize RRCConnectionReestablishment-r8-IEs sequence
   // 1 optional field, no extension marker
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
 
   // Serialize radioResourceConfigDedicated
   SerializeRadioResourceConfigDedicated (m_radioResourceConfigDedicated);
 
   // Serialize nextHopChainingCount
-  SerializeInteger (0,0,7);
+  SerializeInteger (0, 0, 7);
 
   // Finish serialization
   FinalizeSerialization ();
@@ -6207,25 +6401,25 @@ RrcConnectionReestablishmentHeader::Deserialize (Buffer::Iterator bIterator)
 
   // Deserialize RrcConnectionReestablishment sequence
   // 0 optional fields, no extension marker
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // Deserialize rrc-TransactionIdentifier
-  bIterator = DeserializeInteger (&n,0,3,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 3, bIterator);
   m_rrcTransactionIdentifier = n;
 
   // Deserialize criticalExtensions choice
   int criticalExtensionsChoice;
-  bIterator = DeserializeChoice (2,false,&criticalExtensionsChoice,bIterator);
+  bIterator = DeserializeChoice (2, false, &criticalExtensionsChoice, bIterator);
   if (criticalExtensionsChoice == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (criticalExtensionsChoice == 0)
     {
       // Deserialize c1
       int c1;
-      bIterator = DeserializeChoice (8,false,&c1,bIterator);
+      bIterator = DeserializeChoice (8, false, &c1, bIterator);
       if (c1 > 0)
         {
           bIterator = DeserializeNull (bIterator);
@@ -6235,13 +6429,14 @@ RrcConnectionReestablishmentHeader::Deserialize (Buffer::Iterator bIterator)
           // Deserialize rrcConnectionReestablishment-r8
           // 1 optional field
           std::bitset<1> nonCriticalExtensionPresent;
-          bIterator = DeserializeSequence (&nonCriticalExtensionPresent,false,bIterator);
+          bIterator = DeserializeSequence (&nonCriticalExtensionPresent, false, bIterator);
 
           // Deserialize RadioResourceConfigDedicated
-          bIterator = DeserializeRadioResourceConfigDedicated (&m_radioResourceConfigDedicated,bIterator);
+          bIterator = DeserializeRadioResourceConfigDedicated (&m_radioResourceConfigDedicated,
+                                                               bIterator);
 
           // Deserialize nextHopChainingCount
-          bIterator = DeserializeInteger (&n,0,7,bIterator);
+          bIterator = DeserializeInteger (&n, 0, 7, bIterator);
         }
     }
 
@@ -6249,11 +6444,11 @@ RrcConnectionReestablishmentHeader::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcConnectionReestablishmentHeader::Print (std::ostream &os) const
+RrcConnectionReestablishmentHeader::Print (std::ostream& os) const
 {
   os << "rrcTransactionIdentifier: " << (int)m_rrcTransactionIdentifier << std::endl;
   os << "RadioResourceConfigDedicated: " << std::endl;
-  RrcAsn1Header::Print (os,m_radioResourceConfigDedicated);
+  RrcAsn1Header::Print (os, m_radioResourceConfigDedicated);
 }
 
 void
@@ -6301,17 +6496,17 @@ RrcConnectionReestablishmentCompleteHeader::PreSerialize () const
 
   // Serialize RrcConnectionReestablishmentComplete sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize rrc-TransactionIdentifier
-  SerializeInteger (m_rrcTransactionIdentifier,0,3);
+  SerializeInteger (m_rrcTransactionIdentifier, 0, 3);
 
   // Serialize criticalExtensions choice
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize rrcConnectionReestablishmentComplete-r8 sequence
   // 1 optional field (not present), no extension marker.
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
 
   // Finish serialization
   FinalizeSerialization ();
@@ -6327,25 +6522,25 @@ RrcConnectionReestablishmentCompleteHeader::Deserialize (Buffer::Iterator bItera
 
   // Deserialize RrcConnectionReestablishmentComplete sequence
   // 0 optional fields, no extension marker
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // Deserialize rrc-TransactionIdentifier
-  bIterator = DeserializeInteger (&n,0,3,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 3, bIterator);
   m_rrcTransactionIdentifier = n;
 
   // Deserialize criticalExtensions choice
   int criticalExtensionsChoice;
-  bIterator = DeserializeChoice (2,false,&criticalExtensionsChoice,bIterator);
+  bIterator = DeserializeChoice (2, false, &criticalExtensionsChoice, bIterator);
   if (criticalExtensionsChoice == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (criticalExtensionsChoice == 0)
     {
       // Deserialize rrcConnectionReestablishmentComplete-r8
       std::bitset<1> opts;
-      bIterator = DeserializeSequence (&opts,false,bIterator);
+      bIterator = DeserializeSequence (&opts, false, bIterator);
       if (opts[0])
         {
           // Deserialize RRCConnectionReestablishmentComplete-v920-IEs
@@ -6357,13 +6552,14 @@ RrcConnectionReestablishmentCompleteHeader::Deserialize (Buffer::Iterator bItera
 }
 
 void
-RrcConnectionReestablishmentCompleteHeader::Print (std::ostream &os) const
+RrcConnectionReestablishmentCompleteHeader::Print (std::ostream& os) const
 {
   os << "rrcTransactionIdentifier: " << (int)m_rrcTransactionIdentifier << std::endl;
 }
 
 void
-RrcConnectionReestablishmentCompleteHeader::SetMessage (LteRrcSap::RrcConnectionReestablishmentComplete msg)
+RrcConnectionReestablishmentCompleteHeader::SetMessage (
+    LteRrcSap::RrcConnectionReestablishmentComplete msg)
 {
   m_rrcTransactionIdentifier = msg.rrcTransactionIdentifier;
   m_isDataSerialized = false;
@@ -6403,14 +6599,14 @@ RrcConnectionReestablishmentRejectHeader::PreSerialize () const
 
   // Serialize RrcConnectionReestablishmentReject sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize criticalExtensions choice
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize RRCConnectionReestablishmentReject-r8-IEs sequence
   // 1 optional field (not present), no extension marker.
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
 
   // Finish serialization
   FinalizeSerialization ();
@@ -6425,21 +6621,21 @@ RrcConnectionReestablishmentRejectHeader::Deserialize (Buffer::Iterator bIterato
 
   // Deserialize RrcConnectionReestablishmentReject sequence
   // 0 optional fields, no extension marker
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // Deserialize criticalExtensions choice
   int criticalExtensionsChoice;
-  bIterator = DeserializeChoice (2,false,&criticalExtensionsChoice,bIterator);
+  bIterator = DeserializeChoice (2, false, &criticalExtensionsChoice, bIterator);
   if (criticalExtensionsChoice == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (criticalExtensionsChoice == 0)
     {
       // Deserialize rrcConnectionReestablishmentReject-r8
       std::bitset<1> opts;
-      bIterator = DeserializeSequence (&opts,false,bIterator);
+      bIterator = DeserializeSequence (&opts, false, bIterator);
       if (opts[0])
         {
           // Deserialize RRCConnectionReestablishmentReject-v8a0-IEs
@@ -6451,12 +6647,13 @@ RrcConnectionReestablishmentRejectHeader::Deserialize (Buffer::Iterator bIterato
 }
 
 void
-RrcConnectionReestablishmentRejectHeader::Print (std::ostream &os) const
+RrcConnectionReestablishmentRejectHeader::Print (std::ostream& os) const
 {
 }
 
 void
-RrcConnectionReestablishmentRejectHeader::SetMessage (LteRrcSap::RrcConnectionReestablishmentReject msg)
+RrcConnectionReestablishmentRejectHeader::SetMessage (
+    LteRrcSap::RrcConnectionReestablishmentReject msg)
 {
   m_rrcConnectionReestablishmentReject = msg;
   m_isDataSerialized = false;
@@ -6488,23 +6685,23 @@ RrcConnectionReleaseHeader::PreSerialize () const
 
   // Serialize RrcConnectionRelease sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize rrc-TransactionIdentifier
-  SerializeInteger (m_rrcConnectionRelease.rrcTransactionIdentifier,0,3);
+  SerializeInteger (m_rrcConnectionRelease.rrcTransactionIdentifier, 0, 3);
 
   // Serialize criticalExtensions choice
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize c1 choice
-  SerializeChoice (4,0,false);
+  SerializeChoice (4, 0, false);
 
   // Serialize RRCConnectionRelease-r8-IEs sequence
   // 3 optional field (not present), no extension marker.
-  SerializeSequence (std::bitset<3> (0),false);
+  SerializeSequence (std::bitset<3> (0), false);
 
   // Serialize ReleaseCause
-  SerializeEnum (4,1);
+  SerializeEnum (4, 1);
 
   // Finish serialization
   FinalizeSerialization ();
@@ -6520,34 +6717,34 @@ RrcConnectionReleaseHeader::Deserialize (Buffer::Iterator bIterator)
 
   // Deserialize RrcConnectionRelease sequence
   // 0 optional fields, no extension marker
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // Deserialize rrc-TransactionIdentifier
-  bIterator = DeserializeInteger (&n,0,3,bIterator);
+  bIterator = DeserializeInteger (&n, 0, 3, bIterator);
   m_rrcConnectionRelease.rrcTransactionIdentifier = n;
 
   // Deserialize criticalExtensions choice
   int criticalExtensionsChoice;
-  bIterator = DeserializeChoice (2,false,&criticalExtensionsChoice,bIterator);
+  bIterator = DeserializeChoice (2, false, &criticalExtensionsChoice, bIterator);
   if (criticalExtensionsChoice == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (criticalExtensionsChoice == 0)
     {
       // Deserialize c1
       int c1Choice;
-      bIterator = DeserializeChoice (4,false,&c1Choice,bIterator);
+      bIterator = DeserializeChoice (4, false, &c1Choice, bIterator);
 
       if (c1Choice == 0)
         {
           // Deserialize RRCConnectionRelease-r8-IEs
           std::bitset<3> opts;
-          bIterator = DeserializeSequence (&opts,false,bIterator);
+          bIterator = DeserializeSequence (&opts, false, bIterator);
 
           // Deserialize releaseCause
-          bIterator = DeserializeEnum (4,&n,bIterator);
+          bIterator = DeserializeEnum (4, &n, bIterator);
 
           if (opts[2])
             {
@@ -6576,7 +6773,7 @@ RrcConnectionReleaseHeader::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcConnectionReleaseHeader::Print (std::ostream &os) const
+RrcConnectionReleaseHeader::Print (std::ostream& os) const
 {
 }
 
@@ -6613,17 +6810,17 @@ RrcConnectionRejectHeader::PreSerialize () const
 
   // Serialize RrcConnectionReject sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize criticalExtensions choice
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize c1 choice
-  SerializeChoice (4,0,false);
+  SerializeChoice (4, 0, false);
 
   // Serialize rrcConnectionReject-r8 sequence
   // 1 optional field (not present), no extension marker.
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
 
   // Serialize waitTime
   SerializeInteger (m_rrcConnectionReject.waitTime, 1, 16);
@@ -6642,21 +6839,21 @@ RrcConnectionRejectHeader::Deserialize (Buffer::Iterator bIterator)
 
   // Deserialize RrcConnectionReject sequence
   // 0 optional fields, no extension marker
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   // Deserialize criticalExtensions choice
   int criticalExtensionsChoice;
-  bIterator = DeserializeChoice (2,false,&criticalExtensionsChoice,bIterator);
+  bIterator = DeserializeChoice (2, false, &criticalExtensionsChoice, bIterator);
   if (criticalExtensionsChoice == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (criticalExtensionsChoice == 0)
     {
       // Deserialize c1 choice
       int c1Choice;
-      bIterator = DeserializeChoice (4,false,&c1Choice,bIterator);
+      bIterator = DeserializeChoice (4, false, &c1Choice, bIterator);
 
       if (c1Choice > 0)
         {
@@ -6666,9 +6863,9 @@ RrcConnectionRejectHeader::Deserialize (Buffer::Iterator bIterator)
         {
           // Deserialize rrcConnectionReject-r8
           std::bitset<1> opts;
-          bIterator = DeserializeSequence (&opts,false,bIterator);
+          bIterator = DeserializeSequence (&opts, false, bIterator);
 
-          bIterator = DeserializeInteger (&n,1,16,bIterator);
+          bIterator = DeserializeInteger (&n, 1, 16, bIterator);
           m_rrcConnectionReject.waitTime = n;
 
           if (opts[0])
@@ -6683,7 +6880,7 @@ RrcConnectionRejectHeader::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcConnectionRejectHeader::Print (std::ostream &os) const
+RrcConnectionRejectHeader::Print (std::ostream& os) const
 {
   os << "wait time: " << (int)m_rrcConnectionReject.waitTime << std::endl;
 }
@@ -6721,19 +6918,19 @@ MeasurementReportHeader::PreSerialize () const
 
   // Serialize MeasurementReport sequence:
   // no default or optional fields. Extension marker not present.
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
 
   // Serialize criticalExtensions choice:
   // c1 chosen
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
 
   // Serialize c1 choice
   // measurementReport-r8 chosen
-  SerializeChoice (8,0,false);
+  SerializeChoice (8, 0, false);
 
   // Serialize MeasurementReport-r8-IEs sequence:
   // 1 optional fields, not present. Extension marker not present.
-  SerializeSequence (std::bitset<1> (0),false);
+  SerializeSequence (std::bitset<1> (0), false);
 
   // Serialize measResults
   SerializeMeasResults (m_measurementReport.measResults);
@@ -6747,23 +6944,23 @@ MeasurementReportHeader::Deserialize (Buffer::Iterator bIterator)
 {
   std::bitset<0> bitset0;
 
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
 
   bIterator = DeserializeUlDcchMessage (bIterator);
 
   int criticalExtensionsChoice;
-  bIterator = DeserializeChoice (2,false,&criticalExtensionsChoice,bIterator);
+  bIterator = DeserializeChoice (2, false, &criticalExtensionsChoice, bIterator);
 
   if (criticalExtensionsChoice == 1)
     {
       // Deserialize criticalExtensionsFuture
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
     }
   else if (criticalExtensionsChoice == 0)
     {
       // Deserialize c1
       int c1Choice;
-      bIterator = DeserializeChoice (8,false,&c1Choice,bIterator);
+      bIterator = DeserializeChoice (8, false, &c1Choice, bIterator);
 
       if (c1Choice > 0)
         {
@@ -6773,7 +6970,7 @@ MeasurementReportHeader::Deserialize (Buffer::Iterator bIterator)
         {
           // Deserialize measurementReport-r8
           std::bitset<1> isNonCriticalExtensionPresent;
-          bIterator = DeserializeSequence (&isNonCriticalExtensionPresent,false,bIterator);
+          bIterator = DeserializeSequence (&isNonCriticalExtensionPresent, false, bIterator);
 
           // Deserialize measResults
           bIterator = DeserializeMeasResults (&m_measurementReport.measResults, bIterator);
@@ -6783,7 +6980,6 @@ MeasurementReportHeader::Deserialize (Buffer::Iterator bIterator)
               // Deserialize nonCriticalExtension MeasurementReport-v8a0-IEs
               // ...
             }
-
         }
     }
 
@@ -6791,30 +6987,36 @@ MeasurementReportHeader::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-MeasurementReportHeader::Print (std::ostream &os) const
+MeasurementReportHeader::Print (std::ostream& os) const
 {
   os << "measId = " << (int)m_measurementReport.measResults.measId << std::endl;
-  os << "rsrpResult = " << (int)m_measurementReport.measResults.measResultPCell.rsrpResult << std::endl;
-  os << "rsrqResult = " << (int)m_measurementReport.measResults.measResultPCell.rsrqResult << std::endl;
-  os << "haveMeasResultNeighCells = " << (int)m_measurementReport.measResults.haveMeasResultNeighCells << std::endl;
+  os << "rsrpResult = " << (int)m_measurementReport.measResults.measResultPCell.rsrpResult
+     << std::endl;
+  os << "rsrqResult = " << (int)m_measurementReport.measResults.measResultPCell.rsrqResult
+     << std::endl;
+  os << "haveMeasResultNeighCells = "
+     << (int)m_measurementReport.measResults.haveMeasResultNeighCells << std::endl;
 
   if (m_measurementReport.measResults.haveMeasResultNeighCells)
     {
-      std::list<LteRrcSap::MeasResultEutra> measResultListEutra = m_measurementReport.measResults.measResultListEutra;
+      std::list<LteRrcSap::MeasResultEutra> measResultListEutra
+          = m_measurementReport.measResults.measResultListEutra;
       std::list<LteRrcSap::MeasResultEutra>::iterator it = measResultListEutra.begin ();
       for (; it != measResultListEutra.end (); it++)
         {
-          os << "   physCellId =" << (int) it->physCellId << std::endl;
+          os << "   physCellId =" << (int)it->physCellId << std::endl;
           os << "   haveCgiInfo =" << it->haveCgiInfo << std::endl;
           if (it->haveCgiInfo)
             {
-              os << "      plmnIdentity = " << (int) it->cgiInfo.plmnIdentity << std::endl;
-              os << "      cellIdentity = " << (int) it->cgiInfo.cellIdentity << std::endl;
-              os << "      trackingAreaCode = " << (int) it->cgiInfo.trackingAreaCode << std::endl;
-              os << "      havePlmnIdentityList = " << !it->cgiInfo.plmnIdentityList.empty () << std::endl;
+              os << "      plmnIdentity = " << (int)it->cgiInfo.plmnIdentity << std::endl;
+              os << "      cellIdentity = " << (int)it->cgiInfo.cellIdentity << std::endl;
+              os << "      trackingAreaCode = " << (int)it->cgiInfo.trackingAreaCode << std::endl;
+              os << "      havePlmnIdentityList = " << !it->cgiInfo.plmnIdentityList.empty ()
+                 << std::endl;
               if (!it->cgiInfo.plmnIdentityList.empty ())
                 {
-                  for (std::list<uint32_t>::iterator it2 = it->cgiInfo.plmnIdentityList.begin (); it2 != it->cgiInfo.plmnIdentityList.end (); it2++)
+                  for (std::list<uint32_t>::iterator it2 = it->cgiInfo.plmnIdentityList.begin ();
+                       it2 != it->cgiInfo.plmnIdentityList.end (); it2++)
                     {
                       os << "         plmnId : " << *it2 << std::endl;
                     }
@@ -6824,15 +7026,14 @@ MeasurementReportHeader::Print (std::ostream &os) const
           os << "   haveRsrpResult =" << it->haveRsrpResult << std::endl;
           if (it->haveRsrpResult)
             {
-              os << "   rsrpResult =" << (int) it->rsrpResult << std::endl;
+              os << "   rsrpResult =" << (int)it->rsrpResult << std::endl;
             }
 
           os << "   haveRsrqResult =" << it->haveRsrqResult << std::endl;
           if (it->haveRsrqResult)
             {
-              os << "   rsrqResult =" << (int) it->rsrqResult << std::endl;
+              os << "   rsrqResult =" << (int)it->rsrqResult << std::endl;
             }
-
         }
     }
 }
@@ -6853,7 +7054,8 @@ MeasurementReportHeader::GetMessage () const
 }
 
 ///////////////////  RrcUlDcchMessage //////////////////////////////////
-RrcUlDcchMessage::RrcUlDcchMessage () : RrcAsn1Header ()
+RrcUlDcchMessage::RrcUlDcchMessage ()
+    : RrcAsn1Header ()
 {
 }
 
@@ -6869,7 +7071,7 @@ RrcUlDcchMessage::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcUlDcchMessage::Print (std::ostream &os) const
+RrcUlDcchMessage::Print (std::ostream& os) const
 {
   std::cout << "UL DCCH MSG TYPE: " << m_messageType << std::endl;
 }
@@ -6886,18 +7088,18 @@ RrcUlDcchMessage::DeserializeUlDcchMessage (Buffer::Iterator bIterator)
   std::bitset<0> bitset0;
   int n;
 
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeChoice (2,false,&n,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeChoice (2, false, &n, bIterator);
   if (n == 1)
     {
       // Deserialize messageClassExtension
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
       m_messageType = -1;
     }
   else if (n == 0)
     {
       // Deserialize c1
-      bIterator = DeserializeChoice (16,false,&m_messageType,bIterator);
+      bIterator = DeserializeChoice (16, false, &m_messageType, bIterator);
     }
 
   return bIterator;
@@ -6906,15 +7108,16 @@ RrcUlDcchMessage::DeserializeUlDcchMessage (Buffer::Iterator bIterator)
 void
 RrcUlDcchMessage::SerializeUlDcchMessage (int messageType) const
 {
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
   // Choose c1
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
   // Choose message type
-  SerializeChoice (16,messageType,false);
+  SerializeChoice (16, messageType, false);
 }
 
 ///////////////////  RrcDlDcchMessage //////////////////////////////////
-RrcDlDcchMessage::RrcDlDcchMessage () : RrcAsn1Header ()
+RrcDlDcchMessage::RrcDlDcchMessage ()
+    : RrcAsn1Header ()
 {
 }
 
@@ -6930,7 +7133,7 @@ RrcDlDcchMessage::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcDlDcchMessage::Print (std::ostream &os) const
+RrcDlDcchMessage::Print (std::ostream& os) const
 {
   std::cout << "DL DCCH MSG TYPE: " << m_messageType << std::endl;
 }
@@ -6947,18 +7150,18 @@ RrcDlDcchMessage::DeserializeDlDcchMessage (Buffer::Iterator bIterator)
   std::bitset<0> bitset0;
   int n;
 
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeChoice (2,false,&n,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeChoice (2, false, &n, bIterator);
   if (n == 1)
     {
       // Deserialize messageClassExtension
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
       m_messageType = -1;
     }
   else if (n == 0)
     {
       // Deserialize c1
-      bIterator = DeserializeChoice (16,false,&m_messageType,bIterator);
+      bIterator = DeserializeChoice (16, false, &m_messageType, bIterator);
     }
 
   return bIterator;
@@ -6967,15 +7170,16 @@ RrcDlDcchMessage::DeserializeDlDcchMessage (Buffer::Iterator bIterator)
 void
 RrcDlDcchMessage::SerializeDlDcchMessage (int messageType) const
 {
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
   // Choose c1
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
   // Choose message type
-  SerializeChoice (16,messageType,false);
+  SerializeChoice (16, messageType, false);
 }
 
 ///////////////////  RrcUlCcchMessage //////////////////////////////////
-RrcUlCcchMessage::RrcUlCcchMessage () : RrcAsn1Header ()
+RrcUlCcchMessage::RrcUlCcchMessage ()
+    : RrcAsn1Header ()
 {
 }
 
@@ -6991,7 +7195,7 @@ RrcUlCcchMessage::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcUlCcchMessage::Print (std::ostream &os) const
+RrcUlCcchMessage::Print (std::ostream& os) const
 {
   std::cout << "UL CCCH MSG TYPE: " << m_messageType << std::endl;
 }
@@ -7008,18 +7212,18 @@ RrcUlCcchMessage::DeserializeUlCcchMessage (Buffer::Iterator bIterator)
   std::bitset<0> bitset0;
   int n;
 
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeChoice (2,false,&n,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeChoice (2, false, &n, bIterator);
   if (n == 1)
     {
       // Deserialize messageClassExtension
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
       m_messageType = -1;
     }
   else if (n == 0)
     {
       // Deserialize c1
-      bIterator = DeserializeChoice (2,false,&m_messageType,bIterator);
+      bIterator = DeserializeChoice (2, false, &m_messageType, bIterator);
     }
 
   return bIterator;
@@ -7028,15 +7232,16 @@ RrcUlCcchMessage::DeserializeUlCcchMessage (Buffer::Iterator bIterator)
 void
 RrcUlCcchMessage::SerializeUlCcchMessage (int messageType) const
 {
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
   // Choose c1
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
   // Choose message type
-  SerializeChoice (2,messageType,false);
+  SerializeChoice (2, messageType, false);
 }
 
 ///////////////////  RrcDlCcchMessage //////////////////////////////////
-RrcDlCcchMessage::RrcDlCcchMessage () : RrcAsn1Header ()
+RrcDlCcchMessage::RrcDlCcchMessage ()
+    : RrcAsn1Header ()
 {
 }
 
@@ -7052,7 +7257,7 @@ RrcDlCcchMessage::Deserialize (Buffer::Iterator bIterator)
 }
 
 void
-RrcDlCcchMessage::Print (std::ostream &os) const
+RrcDlCcchMessage::Print (std::ostream& os) const
 {
   std::cout << "DL CCCH MSG TYPE: " << m_messageType << std::endl;
 }
@@ -7069,18 +7274,18 @@ RrcDlCcchMessage::DeserializeDlCcchMessage (Buffer::Iterator bIterator)
   std::bitset<0> bitset0;
   int n;
 
-  bIterator = DeserializeSequence (&bitset0,false,bIterator);
-  bIterator = DeserializeChoice (2,false,&n,bIterator);
+  bIterator = DeserializeSequence (&bitset0, false, bIterator);
+  bIterator = DeserializeChoice (2, false, &n, bIterator);
   if (n == 1)
     {
       // Deserialize messageClassExtension
-      bIterator = DeserializeSequence (&bitset0,false,bIterator);
+      bIterator = DeserializeSequence (&bitset0, false, bIterator);
       m_messageType = -1;
     }
   else if (n == 0)
     {
       // Deserialize c1
-      bIterator = DeserializeChoice (4,false,&m_messageType,bIterator);
+      bIterator = DeserializeChoice (4, false, &m_messageType, bIterator);
     }
 
   return bIterator;
@@ -7089,12 +7294,11 @@ RrcDlCcchMessage::DeserializeDlCcchMessage (Buffer::Iterator bIterator)
 void
 RrcDlCcchMessage::SerializeDlCcchMessage (int messageType) const
 {
-  SerializeSequence (std::bitset<0> (),false);
+  SerializeSequence (std::bitset<0> (), false);
   // Choose c1
-  SerializeChoice (2,0,false);
+  SerializeChoice (2, 0, false);
   // Choose message type
-  SerializeChoice (4,messageType,false);
+  SerializeChoice (4, messageType, false);
 }
 
 } // namespace ns3
-

@@ -18,17 +18,17 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/packet.h"
-#include "ns3/constant-position-mobility-model.h"
-#include "ns3/simulator.h"
 #include "ns3/command-line.h"
+#include "ns3/constant-position-mobility-model.h"
 #include "ns3/flow-id-tag.h"
+#include "ns3/nist-error-rate-model.h"
+#include "ns3/packet.h"
+#include "ns3/propagation-delay-model.h"
+#include "ns3/propagation-loss-model.h"
+#include "ns3/simulator.h"
+#include "ns3/wifi-psdu.h"
 #include "ns3/yans-wifi-channel.h"
 #include "ns3/yans-wifi-phy.h"
-#include "ns3/propagation-loss-model.h"
-#include "ns3/propagation-delay-model.h"
-#include "ns3/nist-error-rate-model.h"
-#include "ns3/wifi-psdu.h"
 
 using namespace ns3;
 
@@ -70,8 +70,8 @@ private:
    * \param txVector the wifi transmit vector
    * \param statusPerMpdu reception status per MPDU
    */
-  void Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                WifiTxVector txVector, std::vector<bool> statusPerMpdu);
+  void Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, WifiTxVector txVector,
+                std::vector<bool> statusPerMpdu);
   Ptr<WifiPhy> m_tx; ///< transmit
   struct Input m_input; ///< input
   struct Output m_output; ///< output
@@ -90,8 +90,8 @@ PsrExperiment::Send (void)
 }
 
 void
-PsrExperiment::Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                        WifiTxVector txVector, std::vector<bool> statusPerMpdu)
+PsrExperiment::Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, WifiTxVector txVector,
+                        std::vector<bool> statusPerMpdu)
 {
   m_output.received++;
 }
@@ -100,11 +100,11 @@ PsrExperiment::PsrExperiment ()
 {
 }
 PsrExperiment::Input::Input ()
-  : distance (5.0),
-    txMode ("OfdmRate6Mbps"),
-    txPowerLevel (0),
-    packetSize (2304),
-    nPackets (400)
+    : distance (5.0)
+    , txMode ("OfdmRate6Mbps")
+    , txPowerLevel (0)
+    , packetSize (2304)
+    , nPackets (400)
 {
 }
 
@@ -182,6 +182,7 @@ public:
    * \returns the experiment output
    */
   struct CollisionExperiment::Output Run (struct CollisionExperiment::Input input);
+
 private:
   /// Send A function
   void SendA (void) const;
@@ -194,8 +195,8 @@ private:
    * \param txVector the wifi transmit vector
    * \param statusPerMpdu reception status per MPDU
    */
-  void Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                WifiTxVector txVector, std::vector<bool> statusPerMpdu);
+  void Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, WifiTxVector txVector,
+                std::vector<bool> statusPerMpdu);
   Ptr<WifiPhy> m_txA; ///< transmit A
   Ptr<WifiPhy> m_txB; ///< transmit B
   uint32_t m_flowIdA; ///< flow ID A
@@ -229,8 +230,8 @@ CollisionExperiment::SendB (void) const
 }
 
 void
-CollisionExperiment::Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                              WifiTxVector txVector, std::vector<bool> statusPerMpdu)
+CollisionExperiment::Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, WifiTxVector txVector,
+                              std::vector<bool> statusPerMpdu)
 {
   FlowIdTag tag;
   if ((*psdu->begin ())->GetPacket ()->FindFirstMatchingByteTag (tag))
@@ -250,16 +251,16 @@ CollisionExperiment::CollisionExperiment ()
 {
 }
 CollisionExperiment::Input::Input ()
-  : interval (MicroSeconds (0)),
-    xA (-5),
-    xB (5),
-    txModeA ("OfdmRate6Mbps"),
-    txModeB ("OfdmRate6Mbps"),
-    txPowerLevelA (0),
-    txPowerLevelB (0),
-    packetSizeA (2304),
-    packetSizeB (2304),
-    nPackets (400)
+    : interval (MicroSeconds (0))
+    , xA (-5)
+    , xB (5)
+    , txModeA ("OfdmRate6Mbps")
+    , txModeB ("OfdmRate6Mbps")
+    , txPowerLevelA (0)
+    , txPowerLevelB (0)
+    , packetSizeA (2304)
+    , packetSizeB (2304)
+    , nPackets (400)
 {
 }
 
@@ -321,8 +322,8 @@ CollisionExperiment::Run (struct CollisionExperiment::Input input)
   return m_output;
 }
 
-
-static void PrintPsr (int argc, char *argv[])
+static void
+PrintPsr (int argc, char* argv[])
 {
   PsrExperiment experiment;
   struct PsrExperiment::Input input;
@@ -332,7 +333,8 @@ static void PrintPsr (int argc, char *argv[])
   cmd.AddValue ("PacketSize", "The size of each packet sent", input.packetSize);
   cmd.AddValue ("TxMode", "The mode to use to send each packet", input.txMode);
   cmd.AddValue ("NPackets", "The number of packets to send", input.nPackets);
-  cmd.AddValue ("TxPowerLevel", "The power level index to use to send each packet", input.txPowerLevel);
+  cmd.AddValue ("TxPowerLevel", "The power level index to use to send each packet",
+                input.txPowerLevel);
   cmd.Parse (argc, argv);
 
   struct PsrExperiment::Output output;
@@ -344,18 +346,21 @@ static void PrintPsr (int argc, char *argv[])
   std::cout << psr << std::endl;
 }
 
-double CalcPsr (struct PsrExperiment::Output output, struct PsrExperiment::Input input)
+double
+CalcPsr (struct PsrExperiment::Output output, struct PsrExperiment::Input input)
 {
   double psr = output.received;
   psr /= input.nPackets;
   return psr;
 }
 
-static void PrintPsrVsDistance (int argc, char *argv[])
+static void
+PrintPsrVsDistance (int argc, char* argv[])
 {
   struct PsrExperiment::Input input;
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("TxPowerLevel", "The power level index to use to send each packet", input.txPowerLevel);
+  cmd.AddValue ("TxPowerLevel", "The power level index to use to send each packet",
+                input.txPowerLevel);
   cmd.AddValue ("TxMode", "The mode to use to send each packet", input.txMode);
   cmd.AddValue ("NPackets", "The number of packets to send", input.nPackets);
   cmd.AddValue ("PacketSize", "The size of each packet sent", input.packetSize);
@@ -403,12 +408,14 @@ static void PrintPsrVsDistance (int argc, char *argv[])
     }
 }
 
-static void PrintSizeVsRange (int argc, char *argv[])
+static void
+PrintSizeVsRange (int argc, char* argv[])
 {
   double targetPsr = 0.05;
   struct PsrExperiment::Input input;
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("TxPowerLevel", "The power level index to use to send each packet", input.txPowerLevel);
+  cmd.AddValue ("TxPowerLevel", "The power level index to use to send each packet",
+                input.txPowerLevel);
   cmd.AddValue ("TxMode", "The mode to use to send each packet", input.txMode);
   cmd.AddValue ("NPackets", "The number of packets to send", input.nPackets);
   cmd.AddValue ("TargetPsr", "The psr needed to assume that we are within range", targetPsr);
@@ -440,7 +447,8 @@ static void PrintSizeVsRange (int argc, char *argv[])
     }
 }
 
-static void PrintPsrVsCollisionInterval (int argc, char *argv[])
+static void
+PrintPsrVsCollisionInterval (int argc, char* argv[])
 {
   CollisionExperiment::Input input;
   input.nPackets = 100;
@@ -472,8 +480,8 @@ static void PrintPsrVsCollisionInterval (int argc, char *argv[])
     }
 }
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   if (argc <= 1)
     {
@@ -481,8 +489,7 @@ int main (int argc, char *argv[])
                 << "Psr "
                 << "SizeVsRange "
                 << "PsrVsDistance "
-                << "PsrVsCollisionInterval "
-                << std::endl;
+                << "PsrVsCollisionInterval " << std::endl;
       return 0;
     }
   std::string type = argv[1];

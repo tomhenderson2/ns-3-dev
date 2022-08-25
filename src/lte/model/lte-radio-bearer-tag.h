@@ -22,10 +22,9 @@
 
 #include "ns3/tag.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Tag;
-
 
 /**
  * Tag used to define the RNTI and LC id for each MAC packet trasmitted
@@ -51,15 +50,15 @@ public:
    * \param rnti the RNTI
    * \param lcId the LCID
    */
-  LteRadioBearerTag (uint16_t  rnti, uint8_t lcId);
+  LteRadioBearerTag (uint16_t rnti, uint8_t lcId);
 
   /**
-  * Create a LteRadioBearerTag with the given RNTI, LC id and layer
+   * Create a LteRadioBearerTag with the given RNTI, LC id and layer
    * \param rnti the RNTI
    * \param lcId the LCID
    * \param layer the layer
-  */
-  LteRadioBearerTag (uint16_t  rnti, uint8_t lcId, uint8_t layer);
+   */
+  LteRadioBearerTag (uint16_t rnti, uint8_t lcId, uint8_t layer);
 
   /**
    * Set the RNTI to the given value.
@@ -76,17 +75,16 @@ public:
   void SetLcid (uint8_t lcid);
 
   /**
-  * Set the layer id to the given value.
-  *
-  * @param layer the value of the layer to set
-  */
+   * Set the layer id to the given value.
+   *
+   * @param layer the value of the layer to set
+   */
   void SetLayer (uint8_t layer);
-
 
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
   virtual uint32_t GetSerializedSize () const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get RNTI function
@@ -111,10 +109,7 @@ private:
   uint16_t m_rnti; ///< RNTI
   uint8_t m_lcid; ///< LCID
   uint8_t m_layer; ///< layer
-
 };
-
-
 
 } // namespace ns3
 

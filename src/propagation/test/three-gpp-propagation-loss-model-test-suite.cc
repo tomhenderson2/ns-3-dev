@@ -17,19 +17,19 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/log.h"
 #include "ns3/abort.h"
-#include "ns3/test.h"
-#include "ns3/config.h"
-#include "ns3/double.h"
 #include "ns3/boolean.h"
 #include "ns3/channel-condition-model.h"
-#include "ns3/three-gpp-propagation-loss-model.h"
-#include "ns3/three-gpp-v2v-propagation-loss-model.h"
+#include "ns3/config.h"
 #include "ns3/constant-position-mobility-model.h"
 #include "ns3/constant-velocity-mobility-model.h"
+#include "ns3/double.h"
+#include "ns3/log.h"
 #include "ns3/mobility-helper.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/three-gpp-propagation-loss-model.h"
+#include "ns3/three-gpp-v2v-propagation-loss-model.h"
 
 using namespace ns3;
 
@@ -69,8 +69,8 @@ private:
     double m_distance; //!< 2D distance between UT and BS in meters
     bool m_isLos; //!< if true LOS, if false NLOS
     double m_frequency; //!< carrier frequency in Hz
-    double m_pt;  //!< transmitted power in dBm
-    double m_pr;  //!< received power in dBm
+    double m_pt; //!< transmitted power in dBm
+    double m_pr; //!< received power in dBm
   } TestVector;
 
   TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
@@ -78,9 +78,9 @@ private:
 };
 
 ThreeGppRmaPropagationLossModelTestCase::ThreeGppRmaPropagationLossModelTestCase ()
-  : TestCase ("Test for the ThreeGppRmaPropagationLossModel class"),
-  m_testVectors (),
-  m_tolerance (5e-2)
+    : TestCase ("Test for the ThreeGppRmaPropagationLossModel class")
+    , m_testVectors ()
+    , m_tolerance (5e-2)
 {
 }
 
@@ -188,7 +188,8 @@ ThreeGppRmaPropagationLossModelTestCase::DoRun (void)
       b->SetPosition (posUt);
 
       lossModel->SetAttribute ("Frequency", DoubleValue (testVector.m_frequency));
-      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr, m_tolerance, "Got unexpected rcv power");
+      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr,
+                                 m_tolerance, "Got unexpected rcv power");
     }
 
   Simulator::Destroy ();
@@ -237,9 +238,9 @@ private:
 };
 
 ThreeGppUmaPropagationLossModelTestCase::ThreeGppUmaPropagationLossModelTestCase ()
-  : TestCase ("Test for the ThreeGppUmaPropagationLossModel class"),
-  m_testVectors (),
-  m_tolerance (5e-2)
+    : TestCase ("Test for the ThreeGppUmaPropagationLossModel class")
+    , m_testVectors ()
+    , m_tolerance (5e-2)
 {
 }
 
@@ -347,7 +348,8 @@ ThreeGppUmaPropagationLossModelTestCase::DoRun (void)
       b->SetPosition (posUt);
 
       lossModel->SetAttribute ("Frequency", DoubleValue (testVector.m_frequency));
-      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr, m_tolerance, "Got unexpected rcv power");
+      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr,
+                                 m_tolerance, "Got unexpected rcv power");
     }
 
   Simulator::Destroy ();
@@ -396,9 +398,9 @@ private:
 };
 
 ThreeGppUmiPropagationLossModelTestCase::ThreeGppUmiPropagationLossModelTestCase ()
-  : TestCase ("Test for the ThreeGppUmiPropagationLossModel class"),
-  m_testVectors (),
-  m_tolerance (5e-2)
+    : TestCase ("Test for the ThreeGppUmiPropagationLossModel class")
+    , m_testVectors ()
+    , m_tolerance (5e-2)
 {
 }
 
@@ -476,7 +478,8 @@ ThreeGppUmiPropagationLossModelTestCase::DoRun (void)
   Ptr<ChannelConditionModel> nlosCondModel = CreateObject<NeverLosChannelConditionModel> ();
 
   // Create the propagation loss model
-  Ptr<ThreeGppUmiStreetCanyonPropagationLossModel> lossModel = CreateObject<ThreeGppUmiStreetCanyonPropagationLossModel> ();
+  Ptr<ThreeGppUmiStreetCanyonPropagationLossModel> lossModel
+      = CreateObject<ThreeGppUmiStreetCanyonPropagationLossModel> ();
   lossModel->SetAttribute ("ShadowingEnabled", BooleanValue (false)); // disable the shadow fading
 
   for (uint32_t i = 0; i < m_testVectors.GetN (); i++)
@@ -500,7 +503,8 @@ ThreeGppUmiPropagationLossModelTestCase::DoRun (void)
       b->SetPosition (posUt);
 
       lossModel->SetAttribute ("Frequency", DoubleValue (testVector.m_frequency));
-      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr, m_tolerance, "Got unexpected rcv power");
+      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr,
+                                 m_tolerance, "Got unexpected rcv power");
     }
 
   Simulator::Destroy ();
@@ -548,14 +552,16 @@ private:
   double m_tolerance; //!< tolerance
 };
 
-ThreeGppIndoorOfficePropagationLossModelTestCase::ThreeGppIndoorOfficePropagationLossModelTestCase ()
-  : TestCase ("Test for the ThreeGppIndoorOfficePropagationLossModel class"),
-  m_testVectors (),
-  m_tolerance (5e-2)
+ThreeGppIndoorOfficePropagationLossModelTestCase::
+    ThreeGppIndoorOfficePropagationLossModelTestCase ()
+    : TestCase ("Test for the ThreeGppIndoorOfficePropagationLossModel class")
+    , m_testVectors ()
+    , m_tolerance (5e-2)
 {
 }
 
-ThreeGppIndoorOfficePropagationLossModelTestCase::~ThreeGppIndoorOfficePropagationLossModelTestCase ()
+ThreeGppIndoorOfficePropagationLossModelTestCase::
+    ~ThreeGppIndoorOfficePropagationLossModelTestCase ()
 {
 }
 
@@ -635,7 +641,8 @@ ThreeGppIndoorOfficePropagationLossModelTestCase::DoRun (void)
   Ptr<ChannelConditionModel> nlosCondModel = CreateObject<NeverLosChannelConditionModel> ();
 
   // Create the propagation loss model
-  Ptr<ThreeGppIndoorOfficePropagationLossModel> lossModel = CreateObject<ThreeGppIndoorOfficePropagationLossModel> ();
+  Ptr<ThreeGppIndoorOfficePropagationLossModel> lossModel
+      = CreateObject<ThreeGppIndoorOfficePropagationLossModel> ();
   lossModel->SetAttribute ("ShadowingEnabled", BooleanValue (false)); // disable the shadow fading
 
   for (uint32_t i = 0; i < m_testVectors.GetN (); i++)
@@ -659,7 +666,8 @@ ThreeGppIndoorOfficePropagationLossModelTestCase::DoRun (void)
       b->SetPosition (posUt);
 
       lossModel->SetAttribute ("Frequency", DoubleValue (testVector.m_frequency));
-      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr, m_tolerance, "Got unexpected rcv power");
+      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr,
+                                 m_tolerance, "Got unexpected rcv power");
     }
 
   Simulator::Destroy ();
@@ -709,8 +717,8 @@ private:
     double m_distance; //!< 2D distance between UT and BS in meters
     bool m_isLos; //!< if true LOS/NLOSv, if false NLOS
     double m_frequency; //!< carrier frequency in Hz
-    double m_pt;  //!< transmitted power in dBm
-    double m_pr;  //!< received power in dBm
+    double m_pt; //!< transmitted power in dBm
+    double m_pr; //!< received power in dBm
   } TestVector;
 
   TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
@@ -718,9 +726,9 @@ private:
 };
 
 ThreeGppV2vUrbanPropagationLossModelTestCase::ThreeGppV2vUrbanPropagationLossModelTestCase ()
-  : TestCase ("Test for the ThreeGppV2vUrbanPropagationLossModel class."),
-  m_testVectors (),
-  m_tolerance (5e-2)
+    : TestCase ("Test for the ThreeGppV2vUrbanPropagationLossModel class.")
+    , m_testVectors ()
+    , m_tolerance (5e-2)
 {
 }
 
@@ -790,7 +798,8 @@ ThreeGppV2vUrbanPropagationLossModelTestCase::DoRun (void)
   Ptr<ChannelConditionModel> nlosCondModel = CreateObject<NeverLosChannelConditionModel> ();
 
   // Create the propagation loss model
-  Ptr<ThreeGppPropagationLossModel> lossModel = CreateObject<ThreeGppV2vUrbanPropagationLossModel> ();
+  Ptr<ThreeGppPropagationLossModel> lossModel
+      = CreateObject<ThreeGppV2vUrbanPropagationLossModel> ();
   lossModel->SetAttribute ("ShadowingEnabled", BooleanValue (false)); // disable the shadow fading
 
   for (uint32_t i = 0; i < m_testVectors.GetN (); i++)
@@ -814,7 +823,8 @@ ThreeGppV2vUrbanPropagationLossModelTestCase::DoRun (void)
       b->SetPosition (posUe2);
 
       lossModel->SetAttribute ("Frequency", DoubleValue (testVector.m_frequency));
-      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr, m_tolerance, "Got unexpected rcv power");
+      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr,
+                                 m_tolerance, "Got unexpected rcv power");
     }
 
   Simulator::Destroy ();
@@ -864,8 +874,8 @@ private:
     double m_distance; //!< 2D distance between UT and BS in meters
     bool m_isLos; //!< if true LOS/NLOSv, if false NLOS
     double m_frequency; //!< carrier frequency in Hz
-    double m_pt;  //!< transmitted power in dBm
-    double m_pr;  //!< received power in dBm
+    double m_pt; //!< transmitted power in dBm
+    double m_pr; //!< received power in dBm
   } TestVector;
 
   TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
@@ -873,9 +883,9 @@ private:
 };
 
 ThreeGppV2vHighwayPropagationLossModelTestCase::ThreeGppV2vHighwayPropagationLossModelTestCase ()
-  : TestCase ("Test for the ThreeGppV2vHighwayPropagationLossModel"),
-  m_testVectors (),
-  m_tolerance (5e-2)
+    : TestCase ("Test for the ThreeGppV2vHighwayPropagationLossModel")
+    , m_testVectors ()
+    , m_tolerance (5e-2)
 {
 }
 
@@ -945,7 +955,8 @@ ThreeGppV2vHighwayPropagationLossModelTestCase::DoRun (void)
   Ptr<ChannelConditionModel> nlosCondModel = CreateObject<NeverLosChannelConditionModel> ();
 
   // Create the propagation loss model
-  Ptr<ThreeGppPropagationLossModel> lossModel = CreateObject<ThreeGppV2vHighwayPropagationLossModel> ();
+  Ptr<ThreeGppPropagationLossModel> lossModel
+      = CreateObject<ThreeGppV2vHighwayPropagationLossModel> ();
   lossModel->SetAttribute ("ShadowingEnabled", BooleanValue (false)); // disable the shadow fading
 
   for (uint32_t i = 0; i < m_testVectors.GetN (); i++)
@@ -969,7 +980,8 @@ ThreeGppV2vHighwayPropagationLossModelTestCase::DoRun (void)
       b->SetPosition (posUe2);
 
       lossModel->SetAttribute ("Frequency", DoubleValue (testVector.m_frequency));
-      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr, m_tolerance, "Got unexpected rcv power");
+      NS_TEST_EXPECT_MSG_EQ_TOL (lossModel->CalcRxPower (testVector.m_pt, a, b), testVector.m_pr,
+                                 m_tolerance, "Got unexpected rcv power");
     }
 
   Simulator::Destroy ();
@@ -999,8 +1011,8 @@ private:
    * \param distance the intial distance between the BS and the UT
    * \param shadowingEnabled true if shadowging must be enabled
    */
-  void RunTest (uint16_t testNum, std::string propagationLossModelType, double hBs, double hUt, double distance, bool shadowingEnabled);
-
+  void RunTest (uint16_t testNum, std::string propagationLossModelType, double hBs, double hUt,
+                double distance, bool shadowingEnabled);
 
   /**
    * Compute the propagation loss
@@ -1025,17 +1037,20 @@ private:
     double m_hBs; //!< the BS height in meters
     double m_hUt; //!< the UT height in meters
     double m_distance; //!< the initial 2D distance in meters between BS and UT in meters
-    double m_shadowingStdLos; //!< the standard deviation of the shadowing component in the LOS case in dB
-    double m_shadowingStdNlos; //!< the standard deviation of the shadowing component in the NLOS case in dB
+    double m_shadowingStdLos; //!< the standard deviation of the shadowing component in the LOS case
+                              //!< in dB
+    double m_shadowingStdNlos; //!< the standard deviation of the shadowing component in the NLOS
+                               //!< case in dB
   } TestVector;
 
   TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
   Ptr<ThreeGppPropagationLossModel> m_lossModel; //!< the propagation loss model
-  std::map<uint16_t /* index of experiment */, std::vector<double> /* loss in dB for each run */> m_results; //!< used to store the test results
+  std::map<uint16_t /* index of experiment */, std::vector<double> /* loss in dB for each run */>
+      m_results; //!< used to store the test results
 };
 
 ThreeGppShadowingTestCase::ThreeGppShadowingTestCase ()
-  : TestCase ("Test to check if the shadow fading is correctly computed")
+    : TestCase ("Test to check if the shadow fading is correctly computed")
 {
 }
 
@@ -1044,7 +1059,8 @@ ThreeGppShadowingTestCase::~ThreeGppShadowingTestCase ()
 }
 
 void
-ThreeGppShadowingTestCase::EvaluateLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b, uint8_t testNum)
+ThreeGppShadowingTestCase::EvaluateLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b,
+                                         uint8_t testNum)
 {
   double loss = m_lossModel->CalcRxPower (0, a, b);
   m_results.at (testNum).push_back (loss);
@@ -1057,10 +1073,11 @@ ThreeGppShadowingTestCase::ChangeChannelCondition (Ptr<ChannelConditionModel> cc
 }
 
 void
-ThreeGppShadowingTestCase::RunTest (uint16_t testNum, std::string propagationLossModelType, double hBs, double hUt, double distance, bool shadowingEnabled)
+ThreeGppShadowingTestCase::RunTest (uint16_t testNum, std::string propagationLossModelType,
+                                    double hBs, double hUt, double distance, bool shadowingEnabled)
 {
   // Add a new entry for this test in the results map
-  m_results [testNum] = std::vector<double> ();
+  m_results[testNum] = std::vector<double> ();
 
   // Create the nodes for BS and UT
   NodeContainer nodes;
@@ -1080,23 +1097,27 @@ ThreeGppShadowingTestCase::RunTest (uint16_t testNum, std::string propagationLos
   ObjectFactory propagationLossModelFactory = ObjectFactory (propagationLossModelType);
   m_lossModel = propagationLossModelFactory.Create<ThreeGppPropagationLossModel> ();
   m_lossModel->SetAttribute ("Frequency", DoubleValue (3.5e9));
-  m_lossModel->SetAttribute ("ShadowingEnabled", BooleanValue (shadowingEnabled)); // enable the shadow fading
+  m_lossModel->SetAttribute ("ShadowingEnabled",
+                             BooleanValue (shadowingEnabled)); // enable the shadow fading
 
   // Set the channel condition to LOS
   Ptr<ChannelConditionModel> losCondModel = CreateObject<AlwaysLosChannelConditionModel> ();
   m_lossModel->SetChannelConditionModel (losCondModel);
   // Schedule a transition to NLOS
   Ptr<ChannelConditionModel> nlosCondModel = CreateObject<NeverLosChannelConditionModel> ();
-  Simulator::Schedule (Seconds (99.5), &ThreeGppShadowingTestCase::ChangeChannelCondition, this, nlosCondModel);
+  Simulator::Schedule (Seconds (99.5), &ThreeGppShadowingTestCase::ChangeChannelCondition, this,
+                       nlosCondModel);
 
   // Schedule multiple calls to EvaluateLoss. Use both EvaluateLoss (a,b) and
   // EvaluateLoss (b,a) to check if the reciprocity holds.
   for (int i = 0; i < 200; i++)
     {
       if (i % 2 == 0)
-        Simulator::Schedule (MilliSeconds (1000 * i), &ThreeGppShadowingTestCase::EvaluateLoss, this, a, b, testNum);
+        Simulator::Schedule (MilliSeconds (1000 * i), &ThreeGppShadowingTestCase::EvaluateLoss,
+                             this, a, b, testNum);
       else
-        Simulator::Schedule (MilliSeconds (1000 * i), &ThreeGppShadowingTestCase::EvaluateLoss, this, b, a, testNum);
+        Simulator::Schedule (MilliSeconds (1000 * i), &ThreeGppShadowingTestCase::EvaluateLoss,
+                             this, b, a, testNum);
     }
 
   Simulator::Run ();
@@ -1187,11 +1208,13 @@ ThreeGppShadowingTestCase::DoRun (void)
       // run the experiments.
       for (uint16_t sampleIndex = 0; sampleIndex < numSamples; sampleIndex++)
         {
-          RunTest (sampleIndex, tv.m_propagationLossModelType, tv.m_hBs, tv.m_hUt, tv.m_distance, true);
+          RunTest (sampleIndex, tv.m_propagationLossModelType, tv.m_hBs, tv.m_hUt, tv.m_distance,
+                   true);
         }
 
       // analyze the results
-      std::vector<double> mean_vector; // the vector containing the mean propagation loss for each position (sample mean)
+      std::vector<double> mean_vector; // the vector containing the mean propagation loss for each
+                                       // position (sample mean)
 
       uint16_t numPositions = m_results.at (0).size ();
       for (uint16_t k = 0; k < numPositions; k++)
@@ -1208,22 +1231,28 @@ ThreeGppShadowingTestCase::DoRun (void)
 
       // compute the true mean - just the pathloss, without the shadowing component
       RunTest (numSamples, tv.m_propagationLossModelType, tv.m_hBs, tv.m_hUt, tv.m_distance, false);
-      std::vector<double> true_mean = m_results.at (numSamples); // the result of the last test is the true mean
+      std::vector<double> true_mean
+          = m_results.at (numSamples); // the result of the last test is the true mean
 
       // perform the null hypothesis test for the LOS case
       // positions from (0, 50) to (99, 50) are LOS
       for (uint16_t i = 0; i < mean_vector.size () / 2; i++)
         {
-          double z = (mean_vector.at (i) - true_mean.at (i)) / (tv.m_shadowingStdLos / std::sqrt (mean_vector.size () / 2));
-          NS_TEST_EXPECT_MSG_EQ_TOL (z, 0.0, 1.96, "Null hypothesis test (LOS case) for the shadowing component rejected");
+          double z = (mean_vector.at (i) - true_mean.at (i))
+                     / (tv.m_shadowingStdLos / std::sqrt (mean_vector.size () / 2));
+          NS_TEST_EXPECT_MSG_EQ_TOL (
+              z, 0.0, 1.96, "Null hypothesis test (LOS case) for the shadowing component rejected");
         }
 
       // perform the null hypothesis test for the NLOS case
       // positions from (100, 50) to (199, 50) are NLOS
       for (uint16_t i = mean_vector.size () / 2; i < mean_vector.size (); i++)
         {
-          double z = (mean_vector.at (i) - true_mean.at (i)) / (tv.m_shadowingStdNlos / std::sqrt (mean_vector.size () / 2));
-          NS_TEST_EXPECT_MSG_EQ_TOL (z, 0.0, 1.96, "Null hypothesis test (NLOS case) for the shadowing component rejected");
+          double z = (mean_vector.at (i) - true_mean.at (i))
+                     / (tv.m_shadowingStdNlos / std::sqrt (mean_vector.size () / 2));
+          NS_TEST_EXPECT_MSG_EQ_TOL (
+              z, 0.0, 1.96,
+              "Null hypothesis test (NLOS case) for the shadowing component rejected");
         }
     }
 }
@@ -1249,7 +1278,7 @@ public:
 };
 
 ThreeGppPropagationLossModelsTestSuite::ThreeGppPropagationLossModelsTestSuite ()
-  : TestSuite ("three-gpp-propagation-loss-model", UNIT)
+    : TestSuite ("three-gpp-propagation-loss-model", UNIT)
 {
   AddTestCase (new ThreeGppRmaPropagationLossModelTestCase, TestCase::QUICK);
   AddTestCase (new ThreeGppUmaPropagationLossModelTestCase, TestCase::QUICK);

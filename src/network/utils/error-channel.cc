@@ -18,15 +18,16 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/simple-net-device.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/node.h"
-#include "ns3/log.h"
 #include "error-channel.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ErrorChannel");
 
 NS_OBJECT_ENSURE_REGISTERED (ErrorChannel);
@@ -35,10 +36,9 @@ TypeId
 ErrorChannel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ErrorChannel")
-    .SetParent<SimpleChannel> ()
-    .SetGroupName ("Network")
-    .AddConstructor<ErrorChannel> ()
-  ;
+                          .SetParent<SimpleChannel> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<ErrorChannel> ();
   return tid;
 }
 
@@ -79,12 +79,12 @@ ErrorChannel::SetDuplicateMode (bool mode)
 }
 
 void
-ErrorChannel::Send (Ptr<Packet> p, uint16_t protocol,
-                          Mac48Address to, Mac48Address from,
-                          Ptr<SimpleNetDevice> sender)
+ErrorChannel::Send (Ptr<Packet> p, uint16_t protocol, Mac48Address to, Mac48Address from,
+                    Ptr<SimpleNetDevice> sender)
 {
   NS_LOG_FUNCTION (p << protocol << to << from << sender);
-  for (std::vector<Ptr<SimpleNetDevice> >::const_iterator i = m_devices.begin (); i != m_devices.end (); ++i)
+  for (std::vector<Ptr<SimpleNetDevice>>::const_iterator i = m_devices.begin ();
+       i != m_devices.end (); ++i)
     {
       Ptr<SimpleNetDevice> tmp = *i;
       if (tmp == sender)
@@ -96,12 +96,14 @@ ErrorChannel::Send (Ptr<Packet> p, uint16_t protocol,
           if (m_jumpingState % 2)
             {
               Simulator::ScheduleWithContext (tmp->GetNode ()->GetId (), Seconds (0),
-                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol, to, from);
+                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol,
+                                              to, from);
             }
           else
             {
               Simulator::ScheduleWithContext (tmp->GetNode ()->GetId (), m_jumpingTime,
-                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol, to, from);
+                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol,
+                                              to, from);
             }
           m_jumpingState++;
         }
@@ -110,21 +112,25 @@ ErrorChannel::Send (Ptr<Packet> p, uint16_t protocol,
           if (m_duplicateState % 2)
             {
               Simulator::ScheduleWithContext (tmp->GetNode ()->GetId (), Seconds (0),
-                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol, to, from);
+                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol,
+                                              to, from);
             }
           else
             {
               Simulator::ScheduleWithContext (tmp->GetNode ()->GetId (), Seconds (0),
-                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol, to, from);
+                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol,
+                                              to, from);
               Simulator::ScheduleWithContext (tmp->GetNode ()->GetId (), m_duplicateTime,
-                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol, to, from);
+                                              &SimpleNetDevice::Receive, tmp, p->Copy (), protocol,
+                                              to, from);
             }
           m_duplicateState++;
         }
       else
         {
           Simulator::ScheduleWithContext (tmp->GetNode ()->GetId (), Seconds (0),
-                                          &SimpleNetDevice::Receive, tmp, p->Copy (), protocol, to, from);
+                                          &SimpleNetDevice::Receive, tmp, p->Copy (), protocol, to,
+                                          from);
         }
     }
 }
@@ -146,6 +152,5 @@ ErrorChannel::GetDevice (std::size_t i) const
 {
   return m_devices[i];
 }
-
 
 } // namespace ns3

@@ -25,7 +25,8 @@
 #include "ns3/header.h"
 #include "ns3/nstime.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup applications
  * \class SeqTsEchoHeader
@@ -83,7 +84,7 @@ public:
 
   // Inherited
   virtual TypeId GetInstanceTypeId (void) const override;
-  virtual void Print (std::ostream &os) const override;
+  virtual void Print (std::ostream& os) const override;
   virtual uint32_t GetSerializedSize (void) const override;
   virtual void Serialize (Buffer::Iterator start) const override;
   virtual uint32_t Deserialize (Buffer::Iterator start) override;

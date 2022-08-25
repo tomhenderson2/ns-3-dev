@@ -20,8 +20,8 @@
 #ifndef NS3_VECTOR_H
 #define NS3_VECTOR_H
 
-#include "attribute.h"
 #include "attribute-helper.h"
+#include "attribute.h"
 
 /**
  * \file
@@ -29,8 +29,8 @@
  * ns3::Vector, ns3::Vector2D and ns3::Vector3D declarations.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup core
  * \defgroup geometry Geometry primitives
@@ -56,9 +56,9 @@ public:
   /** Create vector (0.0, 0.0, 0.0) */
   Vector3D ();
 
-  double x;  //!< x coordinate of vector
-  double y;  //!< y coordinate of vector
-  double z;  //!< z coordinate of vector
+  double x; //!< x coordinate of vector
+  double y; //!< y coordinate of vector
+  double z; //!< z coordinate of vector
 
   /**
    * Compute the length (magnitude) of the vector.
@@ -78,7 +78,7 @@ public:
    * \param [in] b Another point
    * \returns The distance between \pname{a} and \pname{b}.
    */
-  friend double CalculateDistance (const Vector3D &a, const Vector3D &b);
+  friend double CalculateDistance (const Vector3D& a, const Vector3D& b);
 
   /**
    * \brief Calculate the squared Cartesian distance between two points.
@@ -86,7 +86,7 @@ public:
    * \param [in] b Another point
    * \returns The distance between \pname{a} and \pname{b}.
    */
-  friend double CalculateDistanceSquared (const Vector3D &a, const Vector3D &b);
+  friend double CalculateDistanceSquared (const Vector3D& a, const Vector3D& b);
 
   /**
    * Output streamer.
@@ -96,7 +96,7 @@ public:
    * \param [in] vector The vector to stream
    * \return The stream.
    */
-  friend std::ostream &operator << (std::ostream &os, const Vector3D &vector);
+  friend std::ostream& operator<< (std::ostream& os, const Vector3D& vector);
 
   /**
    * Input streamer.
@@ -107,7 +107,7 @@ public:
    * \param [in] vector The vector.
    * \returns The stream.
    */
-  friend std::istream &operator >> (std::istream &is, Vector3D &vector);
+  friend std::istream& operator>> (std::istream& is, Vector3D& vector);
 
   /**
    * Less than comparison operator
@@ -115,7 +115,7 @@ public:
    * \param [in] b rhs vector
    * \returns \c true if \pname{a} is less than \pname{b}
    */
-  friend bool operator < (const Vector3D &a, const Vector3D &b);
+  friend bool operator< (const Vector3D& a, const Vector3D& b);
 
   /**
    * Less than or equal to comparison operator
@@ -123,7 +123,7 @@ public:
    * \param [in] b rhs vector
    * \returns \c true if \pname{a} is less than or equal to \pname{b}.
    */
-  friend bool operator <= (const Vector3D &a, const Vector3D &b);
+  friend bool operator<= (const Vector3D& a, const Vector3D& b);
 
   /**
    * Greater than comparison operator
@@ -131,7 +131,7 @@ public:
    * \param [in] b rhs vector
    * \returns \c true if \pname{a} is greater than \pname{b}.
    */
-  friend bool operator > (const Vector3D &a, const Vector3D &b);
+  friend bool operator> (const Vector3D& a, const Vector3D& b);
 
   /**
    * Greater than or equal to comparison operator
@@ -139,7 +139,7 @@ public:
    * \param [in] b rhs vector
    * \returns \c true if \pname{a} is greater than or equal to \pname{b}.
    */
-  friend bool operator >= (const Vector3D &a, const Vector3D &b);
+  friend bool operator>= (const Vector3D& a, const Vector3D& b);
 
   /**
    * Equality operator.
@@ -147,7 +147,7 @@ public:
    * \param [in] b rhs vector.
    * \returns \c true if \pname{a} is equal to \pname{b}.
    */
-  friend bool operator == (const Vector3D &a, const Vector3D &b);
+  friend bool operator== (const Vector3D& a, const Vector3D& b);
 
   /**
    * Inequality operator.
@@ -155,7 +155,7 @@ public:
    * \param [in] b rhs vector.
    * \returns \c true if \pname{a} is not equal to \pname{b}.
    */
-  friend bool operator != (const Vector3D &a, const Vector3D &b);
+  friend bool operator!= (const Vector3D& a, const Vector3D& b);
 
   /**
    * Addition operator.
@@ -163,7 +163,7 @@ public:
    * \param [in] b rhs vector.
    * \returns The vector sum of \pname{a} and \pname{b}.
    */
-  friend Vector3D operator + (const Vector3D &a, const Vector3D &b);
+  friend Vector3D operator+ (const Vector3D& a, const Vector3D& b);
 
   /**
    * Subtraction operator.
@@ -171,7 +171,7 @@ public:
    * \param [in] b rhs vector.
    * \returns The vector difference of \pname{a} and \pname{b}.
    */
-  friend Vector3D operator - (const Vector3D &a, const Vector3D &b);
+  friend Vector3D operator- (const Vector3D& a, const Vector3D& b);
 };
 
 /**
@@ -191,8 +191,8 @@ public:
   Vector2D (double _x, double _y);
   /** Constructor: (0.0, 0.0) */
   Vector2D ();
-  double x;  //!< x coordinate of vector
-  double y;  //!< y coordinate of vector
+  double x; //!< x coordinate of vector
+  double y; //!< y coordinate of vector
 
   // works:  /** \copydoc ns3::Vector3D::GetLength() */
   /** \copydoc Vector3D::GetLength() */
@@ -207,7 +207,7 @@ public:
    * \param [in] b Another point
    * \returns The distance between \pname{a} and \pname{b}.
    */
-  friend double CalculateDistance (const Vector2D &a, const Vector2D &b);
+  friend double CalculateDistance (const Vector2D& a, const Vector2D& b);
 
   /**
    * \brief Calculate the squared Cartesian distance between two points.
@@ -215,7 +215,7 @@ public:
    * \param [in] b Another point
    * \returns The distance between \pname{a} and \pname{b}.
    */
-  friend double CalculateDistanceSquared (const Vector2D &a, const Vector2D &b);
+  friend double CalculateDistanceSquared (const Vector2D& a, const Vector2D& b);
 
   /**
    * Output streamer.
@@ -225,7 +225,7 @@ public:
    * \param [in] vector The vector to stream
    * \return The stream.
    */
-  friend std::ostream &operator << (std::ostream &os, const Vector2D &vector);
+  friend std::ostream& operator<< (std::ostream& os, const Vector2D& vector);
 
   /**
    * Input streamer.
@@ -236,7 +236,7 @@ public:
    * \param [in] vector The vector.
    * \returns The stream.
    */
-  friend std::istream &operator >> (std::istream &is, Vector2D &vector);
+  friend std::istream& operator>> (std::istream& is, Vector2D& vector);
 
   /**
    * Less than comparison operator
@@ -244,7 +244,7 @@ public:
    * \param [in] b rhs vector
    * \returns \c true if \pname{a} is less than \pname{b}
    */
-  friend bool operator < (const Vector2D &a, const Vector2D &b);
+  friend bool operator< (const Vector2D& a, const Vector2D& b);
 
   /**
    * Less than or equal to comparison operator
@@ -252,7 +252,7 @@ public:
    * \param [in] b rhs vector
    * \returns \c true if \pname{a} is less than or equal to \pname{b}.
    */
-  friend bool operator <= (const Vector2D &a, const Vector2D &b);
+  friend bool operator<= (const Vector2D& a, const Vector2D& b);
 
   /**
    * Greater than comparison operator
@@ -260,7 +260,7 @@ public:
    * \param [in] b rhs vector
    * \returns \c true if \pname{a} is greater than \pname{b}.
    */
-  friend bool operator > (const Vector2D &a, const Vector2D &b);
+  friend bool operator> (const Vector2D& a, const Vector2D& b);
 
   /**
    * Greater than or equal to comparison operator
@@ -268,7 +268,7 @@ public:
    * \param [in] b rhs vector
    * \returns \c true if \pname{a} is greater than or equal to \pname{b}.
    */
-  friend bool operator >= (const Vector2D &a, const Vector2D &b);
+  friend bool operator>= (const Vector2D& a, const Vector2D& b);
 
   /**
    * Equality operator.
@@ -276,7 +276,7 @@ public:
    * \param [in] b rhs vector.
    * \returns \c true if \pname{a} is equal to \pname{b}.
    */
-  friend bool operator == (const Vector2D &a, const Vector2D &b);
+  friend bool operator== (const Vector2D& a, const Vector2D& b);
 
   /**
    * Inequality operator.
@@ -284,7 +284,7 @@ public:
    * \param [in] b rhs vector.
    * \returns \c true if \pname{a} is not equal to \pname{b}.
    */
-  friend bool operator != (const Vector2D &a, const Vector2D &b);
+  friend bool operator!= (const Vector2D& a, const Vector2D& b);
 
   /**
    * Addition operator.
@@ -292,7 +292,7 @@ public:
    * \param [in] b rhs vector.
    * \returns The vector sum of \pname{a} and \pname{b}.
    */
-  friend Vector2D operator + (const Vector2D &a, const Vector2D &b);
+  friend Vector2D operator+ (const Vector2D& a, const Vector2D& b);
 
   /**
    * Subtraction operator.
@@ -300,19 +300,19 @@ public:
    * \param [in] b rhs vector.
    * \returns The vector difference of \pname{a} and \pname{b}.
    */
-  friend Vector2D operator - (const Vector2D &a, const Vector2D &b);
+  friend Vector2D operator- (const Vector2D& a, const Vector2D& b);
 };
 
-double CalculateDistance (const Vector3D &a, const Vector3D &b);
-double CalculateDistance (const Vector2D &a, const Vector2D &b);
-double CalculateDistanceSquared (const Vector3D &a, const Vector3D &b);
-double CalculateDistanceSquared (const Vector2D &a, const Vector2D &b);
-std::ostream &operator << (std::ostream &os, const Vector3D &vector);
-std::ostream &operator << (std::ostream &os, const Vector2D &vector);
-std::istream &operator >> (std::istream &is, Vector3D &vector);
-std::istream &operator >> (std::istream &is, Vector2D &vector);
-bool operator < (const Vector3D &a, const Vector3D &b);
-bool operator < (const Vector2D &a, const Vector2D &b);
+double CalculateDistance (const Vector3D& a, const Vector3D& b);
+double CalculateDistance (const Vector2D& a, const Vector2D& b);
+double CalculateDistanceSquared (const Vector3D& a, const Vector3D& b);
+double CalculateDistanceSquared (const Vector2D& a, const Vector2D& b);
+std::ostream& operator<< (std::ostream& os, const Vector3D& vector);
+std::ostream& operator<< (std::ostream& os, const Vector2D& vector);
+std::istream& operator>> (std::istream& is, Vector3D& vector);
+std::istream& operator>> (std::istream& is, Vector2D& vector);
+bool operator< (const Vector3D& a, const Vector3D& b);
+bool operator< (const Vector2D& a, const Vector2D& b);
 
 ATTRIBUTE_HELPER_HEADER (Vector3D);
 ATTRIBUTE_HELPER_HEADER (Vector2D);
@@ -334,7 +334,6 @@ typedef Vector3DValue VectorValue;
  * Vector alias typedef for compatibility with mobility models
  */
 typedef Vector3DChecker VectorChecker;
-
 
 // Document these by hand so they go in group attribute_Vector3D
 /**
@@ -359,7 +358,6 @@ ATTRIBUTE_ACCESSOR_DEFINE (Vector);
  * \see AttributeChecker
  */
 Ptr<const AttributeChecker> MakeVectorChecker (void);
-
 
 } // namespace ns3
 

@@ -23,6 +23,7 @@
 #define TOPOLOGY_READER_HELPER_H
 
 #include "ns3/topology-reader.h"
+
 #include <string>
 
 /**
@@ -31,8 +32,8 @@
  * ns3::TopologyHelper declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup topology
  *
@@ -62,12 +63,11 @@ public:
   Ptr<TopologyReader> GetTopologyReader ();
 
 private:
-  Ptr<TopologyReader> m_inputModel;  //!< Smart pointer to the actual topology model.
-  std::string m_fileName;  //!< Name of the input file.
-  std::string m_fileType;  //!< Type of the input file (e.g., "Inet", "Orbis", etc.).
+  Ptr<TopologyReader> m_inputModel; //!< Smart pointer to the actual topology model.
+  std::string m_fileName; //!< Name of the input file.
+  std::string m_fileType; //!< Type of the input file (e.g., "Inet", "Orbis", etc.).
 };
 
 } // namespace ns3
-
 
 #endif /* TOPOLOGY_READER_HELPER_H */

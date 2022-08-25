@@ -19,12 +19,12 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include <ns3/spectrum-value.h>
-#include <ns3/math.h>
 #include <ns3/log.h>
+#include <ns3/math.h>
+#include <ns3/spectrum-value.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SpectrumValue");
 
 SpectrumValue::SpectrumValue ()
@@ -32,10 +32,9 @@ SpectrumValue::SpectrumValue ()
 }
 
 SpectrumValue::SpectrumValue (Ptr<const SpectrumModel> sof)
-  : m_spectrumModel (sof),
-    m_values (sof->GetNumBands ())
+    : m_spectrumModel (sof)
+    , m_values (sof->GetNumBands ())
 {
-
 }
 
 double&
@@ -50,20 +49,17 @@ SpectrumValue::operator[] (size_t index) const
   return m_values.at (index);
 }
 
-
 SpectrumModelUid_t
 SpectrumValue::GetSpectrumModelUid () const
 {
   return m_spectrumModel->GetUid ();
 }
 
-
 Ptr<const SpectrumModel>
 SpectrumValue::GetSpectrumModel () const
 {
   return m_spectrumModel;
 }
-
 
 Values::const_iterator
 SpectrumValue::ConstValuesBegin () const
@@ -76,7 +72,6 @@ SpectrumValue::ConstValuesEnd () const
 {
   return m_values.end ();
 }
-
 
 Values::iterator
 SpectrumValue::ValuesBegin ()
@@ -102,7 +97,6 @@ SpectrumValue::ConstBandsEnd () const
   return m_spectrumModel->End ();
 }
 
-
 void
 SpectrumValue::Add (const SpectrumValue& x)
 {
@@ -120,7 +114,6 @@ SpectrumValue::Add (const SpectrumValue& x)
     }
 }
 
-
 void
 SpectrumValue::Add (double s)
 {
@@ -132,8 +125,6 @@ SpectrumValue::Add (double s)
       ++it1;
     }
 }
-
-
 
 void
 SpectrumValue::Subtract (const SpectrumValue& x)
@@ -152,14 +143,11 @@ SpectrumValue::Subtract (const SpectrumValue& x)
     }
 }
 
-
 void
 SpectrumValue::Subtract (double s)
 {
   Add (-s);
 }
-
-
 
 void
 SpectrumValue::Multiply (const SpectrumValue& x)
@@ -178,7 +166,6 @@ SpectrumValue::Multiply (const SpectrumValue& x)
     }
 }
 
-
 void
 SpectrumValue::Multiply (double s)
 {
@@ -190,9 +177,6 @@ SpectrumValue::Multiply (double s)
       ++it1;
     }
 }
-
-
-
 
 void
 SpectrumValue::Divide (const SpectrumValue& x)
@@ -211,7 +195,6 @@ SpectrumValue::Divide (const SpectrumValue& x)
     }
 }
 
-
 void
 SpectrumValue::Divide (double s)
 {
@@ -225,9 +208,6 @@ SpectrumValue::Divide (double s)
     }
 }
 
-
-
-
 void
 SpectrumValue::ChangeSign ()
 {
@@ -240,12 +220,11 @@ SpectrumValue::ChangeSign ()
     }
 }
 
-
 void
 SpectrumValue::ShiftLeft (int n)
 {
   int i = 0;
-  while (i < (int) m_values.size () - n)
+  while (i < (int)m_values.size () - n)
     {
       m_values.at (i) = m_values.at (i + n);
       i++;
@@ -256,7 +235,6 @@ SpectrumValue::ShiftLeft (int n)
       i++;
     }
 }
-
 
 void
 SpectrumValue::ShiftRight (int n)
@@ -274,8 +252,6 @@ SpectrumValue::ShiftRight (int n)
     }
 }
 
-
-
 void
 SpectrumValue::Pow (double exp)
 {
@@ -289,7 +265,6 @@ SpectrumValue::Pow (double exp)
     }
 }
 
-
 void
 SpectrumValue::Exp (double base)
 {
@@ -302,7 +277,6 @@ SpectrumValue::Exp (double base)
       ++it1;
     }
 }
-
 
 void
 SpectrumValue::Log10 ()
@@ -330,7 +304,6 @@ SpectrumValue::Log2 ()
     }
 }
 
-
 void
 SpectrumValue::Log ()
 {
@@ -357,7 +330,6 @@ Norm (const SpectrumValue& x)
   return std::sqrt (s);
 }
 
-
 double
 Sum (const SpectrumValue& x)
 {
@@ -370,8 +342,6 @@ Sum (const SpectrumValue& x)
     }
   return s;
 }
-
-
 
 double
 Prod (const SpectrumValue& x)
@@ -403,8 +373,6 @@ Integral (const SpectrumValue& arg)
   return i;
 }
 
-
-
 Ptr<SpectrumValue>
 SpectrumValue::Copy () const
 {
@@ -415,7 +383,6 @@ SpectrumValue::Copy () const
   //  return Copy<SpectrumValue> (*this)
 }
 
-
 /**
  * \brief Output stream operator
  * \param os output stream
@@ -423,7 +390,7 @@ SpectrumValue::Copy () const
  * \return an output stream
  */
 std::ostream&
-operator << (std::ostream& os, const SpectrumValue& pvf)
+operator<< (std::ostream& os, const SpectrumValue& pvf)
 {
   Values::const_iterator it1 = pvf.ConstValuesBegin ();
   while (it1 != pvf.ConstValuesEnd ())
@@ -435,8 +402,6 @@ operator << (std::ostream& os, const SpectrumValue& pvf)
   return os;
 }
 
-
-
 SpectrumValue
 operator+ (const SpectrumValue& lhs, const SpectrumValue& rhs)
 {
@@ -444,7 +409,6 @@ operator+ (const SpectrumValue& lhs, const SpectrumValue& rhs)
   res.Add (rhs);
   return res;
 }
-
 
 SpectrumValue
 operator+ (const SpectrumValue& lhs, double rhs)
@@ -454,7 +418,6 @@ operator+ (const SpectrumValue& lhs, double rhs)
   return res;
 }
 
-
 SpectrumValue
 operator+ (double lhs, const SpectrumValue& rhs)
 {
@@ -462,7 +425,6 @@ operator+ (double lhs, const SpectrumValue& rhs)
   res.Add (lhs);
   return res;
 }
-
 
 SpectrumValue
 operator- (const SpectrumValue& lhs, const SpectrumValue& rhs)
@@ -473,8 +435,6 @@ operator- (const SpectrumValue& lhs, const SpectrumValue& rhs)
   return res;
 }
 
-
-
 SpectrumValue
 operator- (const SpectrumValue& lhs, double rhs)
 {
@@ -482,7 +442,6 @@ operator- (const SpectrumValue& lhs, double rhs)
   res.Subtract (rhs);
   return res;
 }
-
 
 SpectrumValue
 operator- (double lhs, const SpectrumValue& rhs)
@@ -500,7 +459,6 @@ operator* (const SpectrumValue& lhs, const SpectrumValue& rhs)
   return res;
 }
 
-
 SpectrumValue
 operator* (const SpectrumValue& lhs, double rhs)
 {
@@ -508,7 +466,6 @@ operator* (const SpectrumValue& lhs, double rhs)
   res.Multiply (rhs);
   return res;
 }
-
 
 SpectrumValue
 operator* (double lhs, const SpectrumValue& rhs)
@@ -518,7 +475,6 @@ operator* (double lhs, const SpectrumValue& rhs)
   return res;
 }
 
-
 SpectrumValue
 operator/ (const SpectrumValue& lhs, const SpectrumValue& rhs)
 {
@@ -526,7 +482,6 @@ operator/ (const SpectrumValue& lhs, const SpectrumValue& rhs)
   res.Divide (rhs);
   return res;
 }
-
 
 SpectrumValue
 operator/ (const SpectrumValue& lhs, double rhs)
@@ -536,7 +491,6 @@ operator/ (const SpectrumValue& lhs, double rhs)
   return res;
 }
 
-
 SpectrumValue
 operator/ (double lhs, const SpectrumValue& rhs)
 {
@@ -544,7 +498,6 @@ operator/ (double lhs, const SpectrumValue& rhs)
   res.Divide (lhs);
   return res;
 }
-
 
 SpectrumValue
 operator+ (const SpectrumValue& rhs)
@@ -560,7 +513,6 @@ operator- (const SpectrumValue& rhs)
   return res;
 }
 
-
 SpectrumValue
 Pow (double lhs, const SpectrumValue& rhs)
 {
@@ -569,7 +521,6 @@ Pow (double lhs, const SpectrumValue& rhs)
   return res;
 }
 
-
 SpectrumValue
 Pow (const SpectrumValue& lhs, double rhs)
 {
@@ -577,7 +528,6 @@ Pow (const SpectrumValue& lhs, double rhs)
   res.Pow (rhs);
   return res;
 }
-
 
 SpectrumValue
 Log10 (const SpectrumValue& arg)
@@ -631,7 +581,6 @@ SpectrumValue::operator/= (const SpectrumValue& rhs)
   return *this;
 }
 
-
 SpectrumValue&
 SpectrumValue::operator+= (double rhs)
 {
@@ -660,7 +609,6 @@ SpectrumValue::operator/= (double rhs)
   return *this;
 }
 
-
 SpectrumValue&
 SpectrumValue::operator= (double rhs)
 {
@@ -673,8 +621,6 @@ SpectrumValue::operator= (double rhs)
     }
   return *this;
 }
-
-
 
 SpectrumValue
 SpectrumValue::operator<< (int n) const
@@ -698,11 +644,10 @@ SpectrumValue::GetValuesN () const
   return m_values.size ();
 }
 
-const double &
+const double&
 SpectrumValue::ValuesAt (uint32_t pos) const
 {
   return m_values.at (pos);
 }
 
 } // namespace ns3
-

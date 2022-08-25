@@ -20,19 +20,21 @@
  *  Tom Henderson <thomas.r.henderson@boeing.com>
  */
 #include "lr-wpan-helper.h"
+
+#include "ns3/names.h"
+
+#include <ns3/log.h>
 #include <ns3/lr-wpan-csmaca.h>
 #include <ns3/lr-wpan-error-model.h>
 #include <ns3/lr-wpan-net-device.h>
 #include <ns3/mobility-model.h>
-#include <ns3/single-model-spectrum-channel.h>
 #include <ns3/multi-model-spectrum-channel.h>
-#include <ns3/propagation-loss-model.h>
 #include <ns3/propagation-delay-model.h>
-#include <ns3/log.h>
-#include "ns3/names.h"
+#include <ns3/propagation-loss-model.h>
+#include <ns3/single-model-spectrum-channel.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LrWpanHelper");
 
 /**
@@ -42,12 +44,11 @@ NS_LOG_COMPONENT_DEFINE ("LrWpanHelper");
  * @param p the packet
  */
 static void
-AsciiLrWpanMacTransmitSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> p)
+AsciiLrWpanMacTransmitSinkWithContext (Ptr<OutputStreamWrapper> stream, std::string context,
+                                       Ptr<const Packet> p)
 {
-  *stream->GetStream () << "t " << Simulator::Now ().As (Time::S) << " " << context << " " << *p << std::endl;
+  *stream->GetStream () << "t " << Simulator::Now ().As (Time::S) << " " << context << " " << *p
+                        << std::endl;
 }
 
 /**
@@ -56,9 +57,7 @@ AsciiLrWpanMacTransmitSinkWithContext (
  * @param p the packet
  */
 static void
-AsciiLrWpanMacTransmitSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> p)
+AsciiLrWpanMacTransmitSinkWithoutContext (Ptr<OutputStreamWrapper> stream, Ptr<const Packet> p)
 {
   *stream->GetStream () << "t " << Simulator::Now ().As (Time::S) << " " << *p << std::endl;
 }
@@ -70,7 +69,8 @@ LrWpanHelper::LrWpanHelper (void)
   Ptr<LogDistancePropagationLossModel> lossModel = CreateObject<LogDistancePropagationLossModel> ();
   m_channel->AddPropagationLossModel (lossModel);
 
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   m_channel->SetPropagationDelayModel (delayModel);
 }
 
@@ -87,7 +87,8 @@ LrWpanHelper::LrWpanHelper (bool useMultiModelSpectrumChannel)
   Ptr<LogDistancePropagationLossModel> lossModel = CreateObject<LogDistancePropagationLossModel> ();
   m_channel->AddPropagationLossModel (lossModel);
 
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   m_channel->SetPropagationDelayModel (delayModel);
 }
 
@@ -191,7 +192,6 @@ LrWpanHelper::Install (NodeContainer c)
   return devices;
 }
 
-
 Ptr<SpectrumChannel>
 LrWpanHelper::GetChannel (void)
 {
@@ -210,7 +210,6 @@ LrWpanHelper::SetChannel (std::string channelName)
   Ptr<SpectrumChannel> channel = Names::Find<SpectrumChannel> (channelName);
   m_channel = channel;
 }
-
 
 int64_t
 LrWpanHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
@@ -255,7 +254,8 @@ LrWpanHelper::AssociateToPan (NetDeviceContainer c, uint16_t panId)
 }
 
 void
-LrWpanHelper::AssociateToBeaconPan (NetDeviceContainer c, uint16_t panId, Mac16Address coor, uint8_t bcnOrd, uint8_t sfrmOrd)
+LrWpanHelper::AssociateToBeaconPan (NetDeviceContainer c, uint16_t panId, Mac16Address coor,
+                                    uint8_t bcnOrd, uint8_t sfrmOrd)
 {
   NetDeviceContainer devices;
   uint16_t id = 1;
@@ -264,14 +264,14 @@ LrWpanHelper::AssociateToBeaconPan (NetDeviceContainer c, uint16_t panId, Mac16A
 
   if (bcnOrd > 14)
     {
-      NS_LOG_DEBUG("The Beacon Order must be an int between 0 and 14");
+      NS_LOG_DEBUG ("The Beacon Order must be an int between 0 and 14");
       return;
     }
 
-
   if ((sfrmOrd > 14) || (sfrmOrd > bcnOrd))
     {
-      NS_LOG_DEBUG("The Superframe Order must be an int between 0 and 14, and less or equal to Beacon Order");
+      NS_LOG_DEBUG ("The Superframe Order must be an int between 0 and 14, and less or equal to "
+                    "Beacon Order");
       return;
     }
 
@@ -294,16 +294,17 @@ LrWpanHelper::AssociateToBeaconPan (NetDeviceContainer c, uint16_t panId, Mac16A
               params.m_bcnOrd = bcnOrd;
               params.m_sfrmOrd = sfrmOrd;
 
-              Ptr<UniformRandomVariable> uniformRandomVariable = CreateObject<UniformRandomVariable> ();;
+              Ptr<UniformRandomVariable> uniformRandomVariable
+                  = CreateObject<UniformRandomVariable> ();
+              ;
               Time jitter = Time (MilliSeconds (uniformRandomVariable->GetInteger (0, 10)));
 
-              Simulator::Schedule (jitter, &LrWpanMac::MlmeStartRequest,
-                                              device->GetMac (), params);
+              Simulator::Schedule (jitter, &LrWpanMac::MlmeStartRequest, device->GetMac (), params);
             }
           else
             {
               device->GetMac ()->SetPanId (panId);
-              device->GetMac ()->SetAssociatedCoor(coor);
+              device->GetMac ()->SetAssociatedCoor (coor);
             }
           id++;
         }
@@ -323,7 +324,8 @@ PcapSniffLrWpan (Ptr<PcapFileWrapper> file, Ptr<const Packet> packet)
 }
 
 void
-LrWpanHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename)
+LrWpanHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous,
+                                  bool explicitFilename)
 {
   NS_LOG_FUNCTION (this << prefix << nd << promiscuous << explicitFilename);
   //
@@ -339,7 +341,8 @@ LrWpanHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool pr
   Ptr<LrWpanNetDevice> device = nd->GetObject<LrWpanNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("LrWpanHelper::EnablePcapInternal(): Device " << device << " not of type ns3::LrWpanNetDevice");
+      NS_LOG_INFO ("LrWpanHelper::EnablePcapInternal(): Device "
+                   << device << " not of type ns3::LrWpanNetDevice");
       return;
     }
 
@@ -355,26 +358,24 @@ LrWpanHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool pr
       filename = pcapHelper.GetFilenameFromDevice (prefix, device);
     }
 
-  Ptr<PcapFileWrapper> file = pcapHelper.CreateFile (filename, std::ios::out,
-                                                     PcapHelper::DLT_IEEE802_15_4);
+  Ptr<PcapFileWrapper> file
+      = pcapHelper.CreateFile (filename, std::ios::out, PcapHelper::DLT_IEEE802_15_4);
 
   if (promiscuous == true)
     {
-      device->GetMac ()->TraceConnectWithoutContext ("PromiscSniffer", MakeBoundCallback (&PcapSniffLrWpan, file));
-
+      device->GetMac ()->TraceConnectWithoutContext ("PromiscSniffer",
+                                                     MakeBoundCallback (&PcapSniffLrWpan, file));
     }
   else
     {
-      device->GetMac ()->TraceConnectWithoutContext ("Sniffer", MakeBoundCallback (&PcapSniffLrWpan, file));
+      device->GetMac ()->TraceConnectWithoutContext ("Sniffer",
+                                                     MakeBoundCallback (&PcapSniffLrWpan, file));
     }
 }
 
 void
-LrWpanHelper::EnableAsciiInternal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<NetDevice> nd,
-  bool explicitFilename)
+LrWpanHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream, std::string prefix,
+                                   Ptr<NetDevice> nd, bool explicitFilename)
 {
   uint32_t nodeid = nd->GetNode ()->GetId ();
   uint32_t deviceid = nd->GetIfIndex ();
@@ -383,7 +384,8 @@ LrWpanHelper::EnableAsciiInternal (
   Ptr<LrWpanNetDevice> device = nd->GetObject<LrWpanNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("LrWpanHelper::EnableAsciiInternal(): Device " << device << " not of type ns3::LrWpanNetDevice");
+      NS_LOG_INFO ("LrWpanHelper::EnableAsciiInternal(): Device "
+                   << device << " not of type ns3::LrWpanNetDevice");
       return;
     }
 
@@ -424,13 +426,18 @@ LrWpanHelper::EnableAsciiInternal (
       // The Mac and Phy objects have the trace sources for these
       //
 
-      asciiTraceHelper.HookDefaultReceiveSinkWithoutContext<LrWpanMac> (device->GetMac (), "MacRx", theStream);
+      asciiTraceHelper.HookDefaultReceiveSinkWithoutContext<LrWpanMac> (device->GetMac (), "MacRx",
+                                                                        theStream);
 
-      device->GetMac ()->TraceConnectWithoutContext ("MacTx", MakeBoundCallback (&AsciiLrWpanMacTransmitSinkWithoutContext, theStream));
+      device->GetMac ()->TraceConnectWithoutContext (
+          "MacTx", MakeBoundCallback (&AsciiLrWpanMacTransmitSinkWithoutContext, theStream));
 
-      asciiTraceHelper.HookDefaultEnqueueSinkWithoutContext<LrWpanMac> (device->GetMac (), "MacTxEnqueue", theStream);
-      asciiTraceHelper.HookDefaultDequeueSinkWithoutContext<LrWpanMac> (device->GetMac (), "MacTxDequeue", theStream);
-      asciiTraceHelper.HookDefaultDropSinkWithoutContext<LrWpanMac> (device->GetMac (), "MacTxDrop", theStream);
+      asciiTraceHelper.HookDefaultEnqueueSinkWithoutContext<LrWpanMac> (device->GetMac (),
+                                                                        "MacTxEnqueue", theStream);
+      asciiTraceHelper.HookDefaultDequeueSinkWithoutContext<LrWpanMac> (device->GetMac (),
+                                                                        "MacTxDequeue", theStream);
+      asciiTraceHelper.HookDefaultDropSinkWithoutContext<LrWpanMac> (device->GetMac (), "MacTxDrop",
+                                                                     theStream);
 
       return;
     }
@@ -448,28 +455,37 @@ LrWpanHelper::EnableAsciiInternal (
   // functions that are always there waiting for just such a case.
   //
 
-
   oss.str ("");
   oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::LrWpanNetDevice/Mac/MacRx";
-  device->GetMac ()->TraceConnect ("MacRx", oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultReceiveSinkWithContext, stream));
+  device->GetMac ()->TraceConnect (
+      "MacRx", oss.str (),
+      MakeBoundCallback (&AsciiTraceHelper::DefaultReceiveSinkWithContext, stream));
 
   oss.str ("");
   oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::LrWpanNetDevice/Mac/MacTx";
-  device->GetMac ()->TraceConnect ("MacTx", oss.str (), MakeBoundCallback (&AsciiLrWpanMacTransmitSinkWithContext, stream));
+  device->GetMac ()->TraceConnect (
+      "MacTx", oss.str (), MakeBoundCallback (&AsciiLrWpanMacTransmitSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::LrWpanNetDevice/Mac/MacTxEnqueue";
-  device->GetMac ()->TraceConnect ("MacTxEnqueue", oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::LrWpanNetDevice/Mac/MacTxEnqueue";
+  device->GetMac ()->TraceConnect (
+      "MacTxEnqueue", oss.str (),
+      MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::LrWpanNetDevice/Mac/MacTxDequeue";
-  device->GetMac ()->TraceConnect ("MacTxDequeue", oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::LrWpanNetDevice/Mac/MacTxDequeue";
+  device->GetMac ()->TraceConnect (
+      "MacTxDequeue", oss.str (),
+      MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::LrWpanNetDevice/Mac/MacTxDrop";
-  device->GetMac ()->TraceConnect ("MacTxDrop", oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
-
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::LrWpanNetDevice/Mac/MacTxDrop";
+  device->GetMac ()->TraceConnect (
+      "MacTxDrop", oss.str (),
+      MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
 }
 
 } // namespace ns3
-

@@ -19,34 +19,33 @@
  * Original author: Adrian Sai-wah Tam <adrian.sw.tam@gmail.com>
  */
 
+#include "tcp-tx-buffer.h"
+
+#include "ns3/abort.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/tcp-option-ts.h"
+
 #include <algorithm>
 #include <iostream>
 
-#include "ns3/packet.h"
-#include "ns3/log.h"
-#include "ns3/abort.h"
-#include "ns3/tcp-option-ts.h"
-
-#include "tcp-tx-buffer.h"
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpTxBuffer");
 NS_OBJECT_ENSURE_REGISTERED (TcpTxBuffer);
 
-Callback<void, TcpTxItem *> TcpTxBuffer::m_nullCb = MakeNullCallback<void, TcpTxItem*> ();
+Callback<void, TcpTxItem*> TcpTxBuffer::m_nullCb = MakeNullCallback<void, TcpTxItem*> ();
 TypeId
 TcpTxBuffer::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpTxBuffer")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpTxBuffer> ()
-    .AddTraceSource ("UnackSequence",
-                     "First unacknowledged sequence number (SND.UNA)",
-                     MakeTraceSourceAccessor (&TcpTxBuffer::m_firstByteSeq),
-                     "ns3::SequenceNumber32TracedValueCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TcpTxBuffer")
+            .SetParent<Object> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<TcpTxBuffer> ()
+            .AddTraceSource ("UnackSequence", "First unacknowledged sequence number (SND.UNA)",
+                             MakeTraceSourceAccessor (&TcpTxBuffer::m_firstByteSeq),
+                             "ns3::SequenceNumber32TracedValueCallback");
   return tid;
 }
 
@@ -58,7 +57,10 @@ TcpTxBuffer::GetTypeId (void)
  * initialized below is insignificant.
  */
 TcpTxBuffer::TcpTxBuffer (uint32_t n)
-  : m_maxBuffer (32768), m_size (0), m_sentSize (0), m_firstByteSeq (n)
+    : m_maxBuffer (32768)
+    , m_size (0)
+    , m_sentSize (0)
+    , m_firstByteSeq (n)
 {
   m_rWndCallback = MakeNullCallback<uint32_t> ();
 }
@@ -69,14 +71,14 @@ TcpTxBuffer::~TcpTxBuffer (void)
 
   for (it = m_sentList.begin (); it != m_sentList.end (); ++it)
     {
-      TcpTxItem *item = *it;
+      TcpTxItem* item = *it;
       m_sentSize -= item->m_packet->GetSize ();
       delete item;
     }
 
   for (it = m_appList.begin (); it != m_appList.end (); ++it)
     {
-      TcpTxItem *item = *it;
+      TcpTxItem* item = *it;
       m_size -= item->m_packet->GetSize ();
       delete item;
     }
@@ -181,18 +183,18 @@ TcpTxBuffer::Add (Ptr<Packet> p)
 {
   NS_LOG_FUNCTION (this << p);
   NS_LOG_LOGIC ("Try to append " << p->GetSize () << " bytes to window starting at "
-                                << m_firstByteSeq << ", availSize=" << Available ());
+                                 << m_firstByteSeq << ", availSize=" << Available ());
   if (p->GetSize () <= Available ())
     {
       if (p->GetSize () > 0)
         {
-          TcpTxItem *item = new TcpTxItem ();
+          TcpTxItem* item = new TcpTxItem ();
           item->m_packet = p->Copy ();
           m_appList.insert (m_appList.end (), item);
           m_size += p->GetSize ();
 
-          NS_LOG_LOGIC ("Updated size=" << m_size << ", lastSeq=" <<
-                        m_firstByteSeq + SequenceNumber32 (m_size));
+          NS_LOG_LOGIC ("Updated size=" << m_size << ", lastSeq="
+                                        << m_firstByteSeq + SequenceNumber32 (m_size));
         }
       return true;
     }
@@ -212,12 +214,12 @@ TcpTxBuffer::SizeFromSequence (const SequenceNumber32& seq) const
       return static_cast<uint32_t> (lastSeq - seq);
     }
 
-  NS_LOG_ERROR ("Requested a sequence beyond our space (" << seq << " > " << lastSeq <<
-                "). Returning 0 for convenience.");
+  NS_LOG_ERROR ("Requested a sequence beyond our space (" << seq << " > " << lastSeq
+                                                          << "). Returning 0 for convenience.");
   return 0;
 }
 
-TcpTxItem *
+TcpTxItem*
 TcpTxBuffer::CopyFromSequence (uint32_t numBytes, const SequenceNumber32& seq)
 {
   NS_LOG_FUNCTION (this << numBytes << seq);
@@ -234,7 +236,7 @@ TcpTxBuffer::CopyFromSequence (uint32_t numBytes, const SequenceNumber32& seq)
       return nullptr;
     }
 
-  TcpTxItem *outItem = nullptr;
+  TcpTxItem* outItem = nullptr;
 
   if (m_firstByteSeq + m_sentSize >= seq + s)
     {
@@ -271,8 +273,7 @@ TcpTxBuffer::CopyFromSequence (uint32_t numBytes, const SequenceNumber32& seq)
 
   outItem->m_lastSent = Simulator::Now ();
   NS_ASSERT_MSG (outItem->m_startSeq >= m_firstByteSeq,
-                 "Returning an item " << *outItem << " with SND.UNA as " <<
-                 m_firstByteSeq);
+                 "Returning an item " << *outItem << " with SND.UNA as " << m_firstByteSeq);
   ConsistencyCheck ();
   return outItem;
 }
@@ -284,11 +285,10 @@ TcpTxBuffer::GetNewSegment (uint32_t numBytes)
 
   SequenceNumber32 startOfAppList = m_firstByteSeq + m_sentSize;
 
-  NS_LOG_INFO ("AppList start at " << startOfAppList << ", sentSize = " <<
-               m_sentSize << " firstByte: " << m_firstByteSeq);
+  NS_LOG_INFO ("AppList start at " << startOfAppList << ", sentSize = " << m_sentSize
+                                   << " firstByte: " << m_firstByteSeq);
 
-  TcpTxItem *item = GetPacketFromList (m_appList, startOfAppList,
-                                       numBytes, startOfAppList);
+  TcpTxItem* item = GetPacketFromList (m_appList, startOfAppList, numBytes, startOfAppList);
   item->m_startSeq = startOfAppList;
 
   // Move item from AppList to SentList (should be the first, not too complex)
@@ -303,7 +303,7 @@ TcpTxBuffer::GetNewSegment (uint32_t numBytes)
 }
 
 TcpTxItem*
-TcpTxBuffer::GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32 &seq)
+TcpTxBuffer::GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32& seq)
 {
   NS_LOG_FUNCTION (this << numBytes << seq);
   NS_ASSERT (seq >= m_firstByteSeq);
@@ -316,7 +316,7 @@ TcpTxBuffer::GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32 &s
 
   // Avoid to merge different packet for this retransmission if flags are
   // different.
-  for (; it != m_sentList.end(); ++it)
+  for (; it != m_sentList.end (); ++it)
     {
       if ((*it)->m_startSeq == seq)
         {
@@ -324,28 +324,29 @@ TcpTxBuffer::GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32 &s
           next++;
           if (next != m_sentList.end ())
             {
-              // Next is not sacked and have the same value for m_lost ... there is the possibility to merge
-              if ((! (*next)->m_sacked) && ((*it)->m_lost == (*next)->m_lost))
+              // Next is not sacked and have the same value for m_lost ... there is the possibility
+              // to merge
+              if ((!(*next)->m_sacked) && ((*it)->m_lost == (*next)->m_lost))
                 {
-                  s = std::min(s, (*it)->m_packet->GetSize () + (*next)->m_packet->GetSize ());
+                  s = std::min (s, (*it)->m_packet->GetSize () + (*next)->m_packet->GetSize ());
                 }
               else
                 {
                   // Next is sacked... better to retransmit only the first segment
-                  s = std::min(s, (*it)->m_packet->GetSize ());
+                  s = std::min (s, (*it)->m_packet->GetSize ());
                 }
             }
           else
             {
-              s = std::min(s, (*it)->m_packet->GetSize ());
+              s = std::min (s, (*it)->m_packet->GetSize ());
             }
           break;
         }
     }
 
-  TcpTxItem *item = GetPacketFromList (m_sentList, m_firstByteSeq, s, seq, &listEdited);
+  TcpTxItem* item = GetPacketFromList (m_sentList, m_firstByteSeq, s, seq, &listEdited);
 
-  if (! item->m_retrans)
+  if (!item->m_retrans)
     {
       m_retrans += item->m_packet->GetSize ();
       item->m_retrans = true;
@@ -354,7 +355,7 @@ TcpTxBuffer::GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32 &s
   return item;
 }
 
-std::pair <TcpTxBuffer::PacketList::const_iterator, SequenceNumber32>
+std::pair<TcpTxBuffer::PacketList::const_iterator, SequenceNumber32>
 TcpTxBuffer::FindHighestSacked () const
 {
   NS_LOG_FUNCTION (this);
@@ -365,7 +366,7 @@ TcpTxBuffer::FindHighestSacked () const
 
   for (auto it = m_sentList.begin (); it != m_sentList.end (); ++it)
     {
-      const TcpTxItem *item = *it;
+      const TcpTxItem* item = *it;
       if (item->m_sacked)
         {
           ret = std::make_pair (it, beginOfCurrentPacket);
@@ -376,9 +377,8 @@ TcpTxBuffer::FindHighestSacked () const
   return ret;
 }
 
-
 void
-TcpTxBuffer::SplitItems (TcpTxItem *t1, TcpTxItem *t2, uint32_t size) const
+TcpTxBuffer::SplitItems (TcpTxItem* t1, TcpTxItem* t2, uint32_t size) const
 {
   NS_ASSERT (t1 != nullptr && t2 != nullptr);
   NS_LOG_FUNCTION (this << *t2 << size);
@@ -398,9 +398,9 @@ TcpTxBuffer::SplitItems (TcpTxItem *t1, TcpTxItem *t2, uint32_t size) const
 }
 
 TcpTxItem*
-TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listStartFrom,
-                                uint32_t numBytes, const SequenceNumber32 &seq,
-                                bool *listEdited) const
+TcpTxBuffer::GetPacketFromList (PacketList& list, const SequenceNumber32& listStartFrom,
+                                uint32_t numBytes, const SequenceNumber32& seq,
+                                bool* listEdited) const
 {
   NS_LOG_FUNCTION (this << numBytes << seq);
 
@@ -432,8 +432,8 @@ TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listSt
    */
 
   Ptr<Packet> currentPacket = nullptr;
-  TcpTxItem *currentItem = nullptr;
-  TcpTxItem *outItem = nullptr;
+  TcpTxItem* currentItem = nullptr;
+  TcpTxItem* outItem = nullptr;
   PacketList::iterator it = list.begin ();
   SequenceNumber32 beginOfCurrentPacket = listStartFrom;
 
@@ -442,8 +442,8 @@ TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listSt
       currentItem = *it;
       currentPacket = currentItem->m_packet;
       NS_ASSERT_MSG (list != m_sentList || currentItem->m_startSeq >= m_firstByteSeq,
-                     "start: " << m_firstByteSeq << " currentItem start: " <<
-                     currentItem->m_startSeq);
+                     "start: " << m_firstByteSeq
+                               << " currentItem start: " << currentItem->m_startSeq);
 
       // The objective of this snippet is to find (or to create) the packet
       // that begin with the sequence seq
@@ -455,19 +455,18 @@ TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listSt
             {
               // seq is the beginning of the current packet. Hurray!
               outItem = currentItem;
-              NS_LOG_INFO ("Current packet starts at seq " << seq <<
-                           " ends at " << seq + currentPacket->GetSize ());
+              NS_LOG_INFO ("Current packet starts at seq " << seq << " ends at "
+                                                           << seq + currentPacket->GetSize ());
             }
           else if (seq > beginOfCurrentPacket)
             {
               // seq is inside the current packet but seq is not the beginning,
               // it's somewhere in the middle. Just fragment the beginning and
               // start again.
-              NS_LOG_INFO ("we are at " << beginOfCurrentPacket <<
-                           " searching for " << seq <<
-                           " and now we recurse because packet ends at "
+              NS_LOG_INFO ("we are at " << beginOfCurrentPacket << " searching for " << seq
+                                        << " and now we recurse because packet ends at "
                                         << beginOfCurrentPacket + currentPacket->GetSize ());
-              TcpTxItem *firstPart = new TcpTxItem ();
+              TcpTxItem* firstPart = new TcpTxItem ();
               SplitItems (firstPart, currentItem, seq - beginOfCurrentPacket);
 
               // insert firstPart before currentItem
@@ -515,7 +514,7 @@ TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listSt
                   // current > outPacket in the list. Merge current with the
                   // previous, and recurse.
                   NS_ASSERT (it != list.begin ());
-                  TcpTxItem *previous = *(--it);
+                  TcpTxItem* previous = *(--it);
 
                   list.erase (it);
 
@@ -533,7 +532,7 @@ TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listSt
             {
               // the end is inside the current packet, but it isn't exactly
               // the packet end. Just fragment, fix the list, and return.
-              TcpTxItem *firstPart = new TcpTxItem ();
+              TcpTxItem* firstPart = new TcpTxItem ();
               SplitItems (firstPart, currentItem, numBytes);
 
               // insert firstPart before currentItem
@@ -562,7 +561,7 @@ TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listSt
 
           // The current packet does not contain the requested end. Merge current
           // with the packet that follows, and recurse
-          TcpTxItem *next = (*it); // Please remember we have incremented it
+          TcpTxItem* next = (*it); // Please remember we have incremented it
                                    // in the previous if
 
           MergeItems (currentItem, next);
@@ -584,7 +583,7 @@ TcpTxBuffer::GetPacketFromList (PacketList &list, const SequenceNumber32 &listSt
 }
 
 void
-TcpTxBuffer::MergeItems (TcpTxItem *t1, TcpTxItem *t2) const
+TcpTxBuffer::MergeItems (TcpTxItem* t1, TcpTxItem* t2) const
 {
   NS_ASSERT (t1 != nullptr && t2 != nullptr);
   NS_LOG_FUNCTION (this << *t1 << *t2);
@@ -592,8 +591,7 @@ TcpTxBuffer::MergeItems (TcpTxItem *t1, TcpTxItem *t2) const
 
   NS_ASSERT_MSG (t1->m_sacked == t2->m_sacked,
                  "Merging one sacked and another not sacked. Impossible");
-  NS_ASSERT_MSG (t1->m_lost == t2->m_lost,
-                 "Merging one lost and another not lost. Impossible");
+  NS_ASSERT_MSG (t1->m_lost == t2->m_lost, "Merging one lost and another not lost. Impossible");
 
   // If one is retrans and the other is not, cancel the retransmitted flag.
   // We are merging this segment for the retransmit, so the count will
@@ -602,14 +600,14 @@ TcpTxBuffer::MergeItems (TcpTxItem *t1, TcpTxItem *t2) const
     {
       if (t1->m_retrans)
         {
-          TcpTxBuffer *self = const_cast<TcpTxBuffer*> (this);
+          TcpTxBuffer* self = const_cast<TcpTxBuffer*> (this);
           self->m_retrans -= t1->m_packet->GetSize ();
           t1->m_retrans = false;
         }
       else
         {
           NS_ASSERT (t2->m_retrans);
-          TcpTxBuffer *self = const_cast<TcpTxBuffer*> (this);
+          TcpTxBuffer* self = const_cast<TcpTxBuffer*> (this);
           self->m_retrans -= t2->m_packet->GetSize ();
           t2->m_retrans = false;
         }
@@ -626,7 +624,7 @@ TcpTxBuffer::MergeItems (TcpTxItem *t1, TcpTxItem *t2) const
 }
 
 void
-TcpTxBuffer::RemoveFromCounts (TcpTxItem *item, uint32_t size)
+TcpTxBuffer::RemoveFromCounts (TcpTxItem* item, uint32_t size)
 {
   NS_LOG_FUNCTION (this << *item << size);
   if (item->m_sacked)
@@ -641,8 +639,7 @@ TcpTxBuffer::RemoveFromCounts (TcpTxItem *item, uint32_t size)
     }
   if (item->m_lost)
     {
-      NS_ASSERT_MSG (m_lostOut >= size, "Trying to remove " << size <<
-                     " bytes from " << m_lostOut);
+      NS_ASSERT_MSG (m_lostOut >= size, "Trying to remove " << size << " bytes from " << m_lostOut);
       m_lostOut -= size;
     }
 }
@@ -651,21 +648,21 @@ bool
 TcpTxBuffer::IsRetransmittedDataAcked (const SequenceNumber32& ack) const
 {
   NS_LOG_FUNCTION (this);
-  for (const auto &it : m_sentList)
-     {
-       TcpTxItem *item = it;
-       Ptr<Packet> p = item->m_packet;
-       if (item->m_startSeq + p->GetSize () == ack && !item->m_sacked && item->m_retrans)
-         {
-           return true;
-         }
-     }
+  for (const auto& it : m_sentList)
+    {
+      TcpTxItem* item = it;
+      Ptr<Packet> p = item->m_packet;
+      if (item->m_startSeq + p->GetSize () == ack && !item->m_sacked && item->m_retrans)
+        {
+          return true;
+        }
+    }
   return false;
 }
 
 void
 TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
-                          const Callback<void, TcpTxItem *> &beforeDelCb)
+                          const Callback<void, TcpTxItem*>& beforeDelCb)
 {
   NS_LOG_FUNCTION (this << seq);
 
@@ -675,11 +672,11 @@ TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
       NS_LOG_DEBUG ("Seq " << seq << " already discarded.");
       return;
     }
-  NS_LOG_DEBUG ("Remove up to " << seq << " lost: " << m_lostOut <<
-                " retrans: " << m_retrans << " sacked: " << m_sackedOut);
+  NS_LOG_DEBUG ("Remove up to " << seq << " lost: " << m_lostOut << " retrans: " << m_retrans
+                                << " sacked: " << m_sackedOut);
 
   // Scan the buffer and discard packets
-  uint32_t offset = seq - m_firstByteSeq.Get ();  // Number of bytes to remove
+  uint32_t offset = seq - m_firstByteSeq.Get (); // Number of bytes to remove
   uint32_t pktSize;
   PacketList::iterator i = m_sentList.begin ();
   while (m_size > 0 && offset > 0)
@@ -687,17 +684,18 @@ TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
       if (i == m_sentList.end ())
         {
           // Move data from app list to sent list, so we can delete the item
-          [[maybe_unused]] Ptr<Packet> p = CopyFromSequence (offset, m_firstByteSeq)->GetPacketCopy ();
+          [[maybe_unused]] Ptr<Packet> p
+              = CopyFromSequence (offset, m_firstByteSeq)->GetPacketCopy ();
           NS_ASSERT (p);
           i = m_sentList.begin ();
           NS_ASSERT (i != m_sentList.end ());
         }
-      TcpTxItem *item = *i;
+      TcpTxItem* item = *i;
       Ptr<Packet> p = item->m_packet;
       pktSize = p->GetSize ();
       NS_ASSERT_MSG (item->m_startSeq == m_firstByteSeq,
-                     "Item starts at " << item->m_startSeq <<
-                     " while SND.UNA is " << m_firstByteSeq << " from " << *this);
+                     "Item starts at " << item->m_startSeq << " while SND.UNA is " << m_firstByteSeq
+                                       << " from " << *this);
 
       if (offset >= pktSize)
         { // This packet is behind the seqnum. Remove this packet from the buffer
@@ -709,9 +707,8 @@ TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
           RemoveFromCounts (item, pktSize);
 
           i = m_sentList.erase (i);
-          NS_LOG_INFO ("Removed " << *item << " lost: " << m_lostOut <<
-                       " retrans: " << m_retrans << " sacked: " << m_sackedOut <<
-                       ". Remaining data " << m_size);
+          NS_LOG_INFO ("Removed " << *item << " lost: " << m_lostOut << " retrans: " << m_retrans
+                                  << " sacked: " << m_sackedOut << ". Remaining data " << m_size);
 
           if (!beforeDelCb.IsNull ())
             {
@@ -734,9 +731,9 @@ TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
 
           RemoveFromCounts (item, offset);
 
-          NS_LOG_INFO ("Fragmented one packet by size " << offset <<
-                       ", new size=" << pktSize << " resulting item is " <<
-                       *item << " status: " << *this);
+          NS_LOG_INFO ("Fragmented one packet by size " << offset << ", new size=" << pktSize
+                                                        << " resulting item is " << *item
+                                                        << " status: " << *this);
           break;
         }
     }
@@ -748,7 +745,7 @@ TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
 
   if (!m_sentList.empty ())
     {
-      TcpTxItem *head = m_sentList.front ();
+      TcpTxItem* head = m_sentList.front ();
       if (head->m_sacked)
         {
           NS_ASSERT (!head->m_lost);
@@ -762,9 +759,9 @@ TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
           MarkHeadAsLost ();
         }
 
-      NS_ASSERT_MSG (head->m_startSeq == seq,
-                     "While removing up to " << seq << " we get SND.UNA to " <<
-                     m_firstByteSeq << " this is the result: " << *this);
+      NS_ASSERT_MSG (head->m_startSeq == seq, "While removing up to "
+                                                  << seq << " we get SND.UNA to " << m_firstByteSeq
+                                                  << " this is the result: " << *this);
     }
 
   if (m_highestSack.second <= m_firstByteSeq)
@@ -772,8 +769,8 @@ TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
       m_highestSack = std::make_pair (m_sentList.end (), SequenceNumber32 (0));
     }
 
-  NS_LOG_DEBUG ("Discarded up to " << seq << " lost: " << m_lostOut <<
-                " retrans: " << m_retrans << " sacked: " << m_sackedOut);
+  NS_LOG_DEBUG ("Discarded up to " << seq << " lost: " << m_lostOut << " retrans: " << m_retrans
+                                   << " sacked: " << m_sackedOut);
   NS_LOG_LOGIC ("Buffer status after discarding data " << *this);
   NS_ASSERT (m_firstByteSeq >= seq);
   NS_ASSERT (m_sentSize >= m_sackedOut + m_lostOut);
@@ -781,8 +778,8 @@ TcpTxBuffer::DiscardUpTo (const SequenceNumber32& seq,
 }
 
 uint32_t
-TcpTxBuffer::Update (const TcpOptionSack::SackList &list,
-                     const Callback<void, TcpTxItem *> &sackedCb)
+TcpTxBuffer::Update (const TcpOptionSack::SackList& list,
+                     const Callback<void, TcpTxItem*>& sackedCb)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_INFO ("Updating scoreboard, got " << list.size () << " blocks to analyze");
@@ -815,9 +812,9 @@ TcpTxBuffer::Update (const TcpOptionSack::SackList &list,
               if ((*item_it)->m_sacked)
                 {
                   NS_ASSERT (!(*item_it)->m_lost);
-                  NS_LOG_INFO ("Received block " << *option_it <<
-                               ", checking sentList for block " << *(*item_it) <<
-                               ", found in the sackboard already sacked");
+                  NS_LOG_INFO ("Received block " << *option_it << ", checking sentList for block "
+                                                 << *(*item_it)
+                                                 << ", found in the sackboard already sacked");
                 }
               else
                 {
@@ -831,16 +828,16 @@ TcpTxBuffer::Update (const TcpOptionSack::SackList &list,
                   m_sackedOut += (*item_it)->m_packet->GetSize ();
                   bytesSacked += (*item_it)->m_packet->GetSize ();
 
-                  if (m_highestSack.first == m_sentList.end()
+                  if (m_highestSack.first == m_sentList.end ()
                       || m_highestSack.second <= beginOfCurrentPacket + pktSize)
                     {
                       m_highestSack = std::make_pair (item_it, beginOfCurrentPacket);
                     }
 
-                  NS_LOG_INFO ("Received block " << *option_it <<
-                               ", checking sentList for block " << *(*item_it) <<
-                               ", found in the sackboard, sacking, current highSack: " <<
-                               m_highestSack.second);
+                  NS_LOG_INFO ("Received block "
+                               << *option_it << ", checking sentList for block " << *(*item_it)
+                               << ", found in the sackboard, sacking, current highSack: "
+                               << m_highestSack.second);
 
                   if (!sackedCb.IsNull ())
                     {
@@ -851,9 +848,8 @@ TcpTxBuffer::Update (const TcpOptionSack::SackList &list,
           else if (beginOfCurrentPacket + pktSize > (*option_it).second)
             {
               // We already passed the received block end. Exit from the loop
-              NS_LOG_INFO ("Received block [" << *option_it <<
-                           ", checking sentList for block " << *(*item_it) <<
-                           "], not found, breaking loop");
+              NS_LOG_INFO ("Received block [" << *option_it << ", checking sentList for block "
+                                              << *(*item_it) << "], not found, breaking loop");
               break;
             }
 
@@ -864,14 +860,14 @@ TcpTxBuffer::Update (const TcpOptionSack::SackList &list,
 
   if (bytesSacked > 0)
     {
-      NS_ASSERT_MSG (m_highestSack.first != m_sentList.end(), "Buffer status: " << *this);
+      NS_ASSERT_MSG (m_highestSack.first != m_sentList.end (), "Buffer status: " << *this);
       UpdateLostCount ();
     }
 
   NS_ASSERT ((*(m_sentList.begin ()))->m_sacked == false);
   NS_ASSERT_MSG (m_sentSize >= m_sackedOut + m_lostOut, *this);
-  //NS_ASSERT (list.size () == 0 || modified);   // Assert for duplicated SACK or
-                                                 // impossiblity to map the option into the sent blocks
+  // NS_ASSERT (list.size () == 0 || modified);   // Assert for duplicated SACK or
+  // impossiblity to map the option into the sent blocks
   ConsistencyCheck ();
   return bytesSacked;
 }
@@ -884,18 +880,18 @@ TcpTxBuffer::UpdateLostCount ()
   SequenceNumber32 beginOfCurrentPacket = m_highestSack.second;
   if (m_highestSack.first == m_sentList.end ())
     {
-      NS_LOG_INFO ("Status before the update: " << *this <<
-                   ", will start from the latest sent item");
+      NS_LOG_INFO ("Status before the update: " << *this
+                                                << ", will start from the latest sent item");
     }
   else
     {
-      NS_LOG_INFO ("Status before the update: " << *this <<
-                   ", will start from item " << *(*m_highestSack.first));
+      NS_LOG_INFO ("Status before the update: " << *this << ", will start from item "
+                                                << *(*m_highestSack.first));
     }
 
-  for (auto it = m_highestSack.first; it != m_sentList.begin(); --it)
+  for (auto it = m_highestSack.first; it != m_sentList.begin (); --it)
     {
-      TcpTxItem *item = *it;
+      TcpTxItem* item = *it;
       if (item->m_sacked)
         {
           sacked++;
@@ -914,7 +910,7 @@ TcpTxBuffer::UpdateLostCount ()
 
   if (sacked >= m_dupAckThresh)
     {
-      TcpTxItem *item = *m_sentList.begin ();
+      TcpTxItem* item = *m_sentList.begin ();
       if (!item->m_lost)
         {
           item->m_lost = true;
@@ -926,7 +922,7 @@ TcpTxBuffer::UpdateLostCount ()
 }
 
 bool
-TcpTxBuffer::IsLost (const SequenceNumber32 &seq) const
+TcpTxBuffer::IsLost (const SequenceNumber32& seq) const
 {
   NS_LOG_FUNCTION (this << seq);
 
@@ -965,7 +961,7 @@ TcpTxBuffer::IsLost (const SequenceNumber32 &seq) const
 }
 
 bool
-TcpTxBuffer::NextSeg (SequenceNumber32 *seq, SequenceNumber32 *seqHigh, bool isRecovery) const
+TcpTxBuffer::NextSeg (SequenceNumber32* seq, SequenceNumber32* seqHigh, bool isRecovery) const
 {
   NS_LOG_FUNCTION (this << isRecovery);
   /* RFC 6675, NextSeg definition.
@@ -983,7 +979,7 @@ TcpTxBuffer::NextSeg (SequenceNumber32 *seq, SequenceNumber32 *seqHigh, bool isR
    *     (1.c) IsLost (S2) returns true.
    */
   PacketList::const_iterator it;
-  TcpTxItem *item;
+  TcpTxItem* item;
   SequenceNumber32 seqPerRule3;
   bool isSeqPerRule3Valid = false;
   SequenceNumber32 beginOfCurrentPkt = m_firstByteSeq;
@@ -997,7 +993,7 @@ TcpTxBuffer::NextSeg (SequenceNumber32 *seq, SequenceNumber32 *seqHigh, bool isR
         {
           if (item->m_lost)
             {
-              NS_LOG_INFO("IsLost, returning" << beginOfCurrentPkt);
+              NS_LOG_INFO ("IsLost, returning" << beginOfCurrentPkt);
               *seq = beginOfCurrentPkt;
               *seqHigh = *seq + m_segmentSize;
               return true;
@@ -1074,18 +1070,17 @@ uint32_t
 TcpTxBuffer::BytesInFlight () const
 {
   NS_ASSERT_MSG (m_sackedOut + m_lostOut <= m_sentSize,
-                 "Count of sacked " << m_sackedOut << " and lost " << m_lostOut <<
-                 " is out of sync with sent list size " << m_sentSize <<
-                 " " << *this);
+                 "Count of sacked " << m_sackedOut << " and lost " << m_lostOut
+                                    << " is out of sync with sent list size " << m_sentSize << " "
+                                    << *this);
   uint32_t leftOut = m_sackedOut + m_lostOut;
   uint32_t retrans = m_retrans;
 
-  NS_LOG_INFO ("Sent size: " << m_sentSize << " leftOut: " << leftOut <<
-               " retrans: " << retrans);
+  NS_LOG_INFO ("Sent size: " << m_sentSize << " leftOut: " << leftOut << " retrans: " << retrans);
   uint32_t in_flight = m_sentSize - leftOut + retrans;
 
-  //uint32_t rfc_in_flight = BytesInFlightRFC (3, segmentSize);
-  //NS_ASSERT_MSG(in_flight == rfc_in_flight,
+  // uint32_t rfc_in_flight = BytesInFlightRFC (3, segmentSize);
+  // NS_ASSERT_MSG(in_flight == rfc_in_flight,
   //              "Calculated: " << in_flight << " RFC: " << rfc_in_flight <<
   //              "Sent size: " << m_sentSize << " leftOut: " << leftOut <<
   //                             " retrans: " << retrans);
@@ -1096,7 +1091,7 @@ uint32_t
 TcpTxBuffer::BytesInFlightRFC () const
 {
   PacketList::const_iterator it;
-  TcpTxItem *item;
+  TcpTxItem* item;
   uint32_t size = 0; // "pipe" in RFC
   SequenceNumber32 beginOfCurrentPkt = m_firstByteSeq;
   uint32_t sackedOut = 0;
@@ -1110,7 +1105,7 @@ TcpTxBuffer::BytesInFlightRFC () const
   for (it = m_sentList.begin (); it != m_sentList.end (); ++it)
     {
       item = *it;
-      totalSize += item->m_packet->GetSize();
+      totalSize += item->m_packet->GetSize ();
       if (!item->m_sacked)
         {
           bool isLost = IsLostRFC (beginOfCurrentPkt, it);
@@ -1144,26 +1139,27 @@ TcpTxBuffer::BytesInFlightRFC () const
       beginOfCurrentPkt += item->m_packet->GetSize ();
     }
 
-  NS_ASSERT_MSG(lostOut == m_lostOut, "Lost counted: " << lostOut << " " <<
-                m_lostOut << "\n" << *this);
-  NS_ASSERT_MSG(retrans == m_retrans, "Retrans Counted: " << retrans << " " <<
-                m_retrans << "\n" << *this);
-  NS_ASSERT_MSG(sackedOut == m_sackedOut, "Sacked counted: " << sackedOut <<
-                " " << m_sackedOut << *this);
-  NS_ASSERT_MSG(totalSize == m_sentSize,
-                "Sent size counted: " << totalSize << " " << m_sentSize << *this);
+  NS_ASSERT_MSG (lostOut == m_lostOut, "Lost counted: " << lostOut << " " << m_lostOut << "\n"
+                                                        << *this);
+  NS_ASSERT_MSG (retrans == m_retrans, "Retrans Counted: " << retrans << " " << m_retrans << "\n"
+                                                           << *this);
+  NS_ASSERT_MSG (sackedOut == m_sackedOut,
+                 "Sacked counted: " << sackedOut << " " << m_sackedOut << *this);
+  NS_ASSERT_MSG (totalSize == m_sentSize,
+                 "Sent size counted: " << totalSize << " " << m_sentSize << *this);
 
   return size;
 }
 
 bool
-TcpTxBuffer::IsLostRFC (const SequenceNumber32 &seq, const PacketList::const_iterator &segment) const
+TcpTxBuffer::IsLostRFC (const SequenceNumber32& seq,
+                        const PacketList::const_iterator& segment) const
 {
   NS_LOG_FUNCTION (this << seq);
   uint32_t count = 0;
   uint32_t bytes = 0;
   PacketList::const_iterator it;
-  TcpTxItem *item;
+  TcpTxItem* item;
   Ptr<const Packet> current;
   SequenceNumber32 beginOfCurrentPacket = seq;
 
@@ -1184,11 +1180,10 @@ TcpTxBuffer::IsLostRFC (const SequenceNumber32 &seq, const PacketList::const_ite
 
       if (item->m_sacked)
         {
-          NS_LOG_INFO ("Segment " << *item <<
-                       " found to be SACKed while checking for " << seq);
+          NS_LOG_INFO ("Segment " << *item << " found to be SACKed while checking for " << seq);
           ++count;
           bytes += current->GetSize ();
-          if ((count >= m_dupAckThresh) || (bytes > (m_dupAckThresh-1) * m_segmentSize))
+          if ((count >= m_dupAckThresh) || (bytes > (m_dupAckThresh - 1) * m_segmentSize))
             {
               NS_LOG_INFO ("seq=" << seq << " is lost because of 3 sacked blocks ahead");
               return true;
@@ -1208,7 +1203,8 @@ TcpTxBuffer::IsLostRFC (const SequenceNumber32 &seq, const PacketList::const_ite
     }
   if (it == m_highestSack.first)
     {
-      NS_LOG_INFO ("seq=" << seq << " is not lost because there are no sacked segment ahead " << m_highestSack.second);
+      NS_LOG_INFO ("seq=" << seq << " is not lost because there are no sacked segment ahead "
+                          << m_highestSack.second);
     }
   return false;
 }
@@ -1238,7 +1234,7 @@ void
 TcpTxBuffer::ResetSentList ()
 {
   NS_LOG_FUNCTION (this);
-  TcpTxItem *item;
+  TcpTxItem* item;
 
   // Keep the head items; they will then marked as lost
   while (m_sentList.size () > 0)
@@ -1262,7 +1258,7 @@ TcpTxBuffer::ResetLastSegmentSent ()
   NS_LOG_FUNCTION (this);
   if (!m_sentList.empty ())
     {
-      TcpTxItem *item = m_sentList.back ();
+      TcpTxItem* item = m_sentList.back ();
 
       m_sentList.pop_back ();
       m_sentSize -= item->m_packet->GetSize ();
@@ -1373,9 +1369,9 @@ TcpTxBuffer::MarkHeadAsLost ()
           m_retrans -= m_sentList.front ()->m_packet->GetSize ();
         }
 
-      if (! m_sentList.front()->m_lost)
+      if (!m_sentList.front ()->m_lost)
         {
-          m_sentList.front()->m_lost = true;
+          m_sentList.front ()->m_lost = true;
           m_lostOut += m_sentList.front ()->m_packet->GetSize ();
         }
     }
@@ -1454,23 +1450,22 @@ TcpTxBuffer::ConsistencyCheck () const
         }
     }
 
-  NS_ASSERT_MSG (sacked == m_sackedOut, "Counted SACK: " << sacked <<
-                 " stored SACK: " << m_sackedOut);
-  NS_ASSERT_MSG (lost == m_lostOut, " Counted lost: " << lost <<
-                 " stored lost: " << m_lostOut);
-  NS_ASSERT_MSG (retrans == m_retrans, " Counted retrans: " << retrans <<
-                 " stored retrans: " << m_retrans);
+  NS_ASSERT_MSG (sacked == m_sackedOut,
+                 "Counted SACK: " << sacked << " stored SACK: " << m_sackedOut);
+  NS_ASSERT_MSG (lost == m_lostOut, " Counted lost: " << lost << " stored lost: " << m_lostOut);
+  NS_ASSERT_MSG (retrans == m_retrans,
+                 " Counted retrans: " << retrans << " stored retrans: " << m_retrans);
 }
 
-std::ostream &
-operator<< (std::ostream & os, TcpTxItem const & item)
+std::ostream&
+operator<< (std::ostream& os, TcpTxItem const& item)
 {
   item.Print (os);
   return os;
 }
 
-std::ostream &
-operator<< (std::ostream & os, TcpTxBuffer const & tcpTxBuf)
+std::ostream&
+operator<< (std::ostream& os, TcpTxBuffer const& tcpTxBuf)
 {
   TcpTxBuffer::PacketList::const_iterator it;
   std::stringstream ss;
@@ -1493,13 +1488,10 @@ operator<< (std::ostream & os, TcpTxBuffer const & tcpTxBuf)
       appSize += (*it)->GetPacket ()->GetSize ();
     }
 
-  os << "Sent list: " << ss.str () << ", size = " << tcpTxBuf.m_sentList.size () <<
-    " Total size: " << tcpTxBuf.m_size <<
-    " m_firstByteSeq = " << tcpTxBuf.m_firstByteSeq <<
-    " m_sentSize = " << tcpTxBuf.m_sentSize <<
-    " m_retransOut = " << tcpTxBuf.m_retrans <<
-    " m_lostOut = " << tcpTxBuf.m_lostOut <<
-    " m_sackedOut = " << tcpTxBuf.m_sackedOut;
+  os << "Sent list: " << ss.str () << ", size = " << tcpTxBuf.m_sentList.size ()
+     << " Total size: " << tcpTxBuf.m_size << " m_firstByteSeq = " << tcpTxBuf.m_firstByteSeq
+     << " m_sentSize = " << tcpTxBuf.m_sentSize << " m_retransOut = " << tcpTxBuf.m_retrans
+     << " m_lostOut = " << tcpTxBuf.m_lostOut << " m_sackedOut = " << tcpTxBuf.m_sackedOut;
 
   NS_ASSERT (sentSize == tcpTxBuf.m_sentSize);
   NS_ASSERT (tcpTxBuf.m_size - tcpTxBuf.m_sentSize == appSize);

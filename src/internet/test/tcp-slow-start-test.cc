@@ -16,12 +16,12 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  */
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/simple-channel.h"
-#include "ns3/node.h"
 #include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/simple-channel.h"
 #include "ns3/tcp-header.h"
+#include "ns3/test.h"
 #include "tcp-general-test.h"
 
 using namespace ns3;
@@ -43,8 +43,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpSlowStartTest");
  *
  * \see CWndTrace
  */
-class
-TcpSlowStartNormalTest : public TcpGeneralTest
+class TcpSlowStartNormalTest : public TcpGeneralTest
 {
 public:
   /**
@@ -56,48 +55,44 @@ public:
    * \param congControl Congestion control.
    * \param desc Test description.
    */
-  TcpSlowStartNormalTest (uint32_t segmentSize, uint32_t packetSize,
-                          uint32_t initSsTh, uint32_t packets, const TypeId& congControl,
-                          const std::string &desc);
+  TcpSlowStartNormalTest (uint32_t segmentSize, uint32_t packetSize, uint32_t initSsTh,
+                          uint32_t packets, const TypeId& congControl, const std::string& desc);
 
 protected:
   virtual void CWndTrace (uint32_t oldValue, uint32_t newValue);
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
   void QueueDrop (SocketWho who);
   void PhyDrop (SocketWho who);
 
   virtual void ConfigureEnvironment ();
   virtual void ConfigureProperties ();
 
-  uint32_t m_ackedBytes;        //!< ACKed bytes.
-  uint32_t m_sentBytes;         //!< Sent bytes.
-  uint32_t m_totalAckedBytes;   //!< Total ACKed bytes.
-  uint32_t m_allowedIncrease;   //!< Allowed increase.
+  uint32_t m_ackedBytes; //!< ACKed bytes.
+  uint32_t m_sentBytes; //!< Sent bytes.
+  uint32_t m_totalAckedBytes; //!< Total ACKed bytes.
+  uint32_t m_allowedIncrease; //!< Allowed increase.
 
-  bool   m_initial; //!< First cycle flag.
+  bool m_initial; //!< First cycle flag.
 
 private:
-  uint32_t m_segmentSize;   //!< Segment size.
-  uint32_t m_packetSize;    //!< Packet size.
-  uint32_t m_packets;       //!< Packet counter.
+  uint32_t m_segmentSize; //!< Segment size.
+  uint32_t m_packetSize; //!< Packet size.
+  uint32_t m_packets; //!< Packet counter.
 };
 
-TcpSlowStartNormalTest::TcpSlowStartNormalTest (uint32_t segmentSize,
-                                                uint32_t packetSize,
-                                                uint32_t initSsTh,
-                                                uint32_t packets,
-                                                const TypeId &typeId,
-                                                const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_ackedBytes (0),
-    m_sentBytes (0),
-    m_totalAckedBytes (0),
-    m_allowedIncrease (0),
-    m_initial (true),
-    m_segmentSize (segmentSize),
-    m_packetSize (packetSize),
-    m_packets (packets)
+TcpSlowStartNormalTest::TcpSlowStartNormalTest (uint32_t segmentSize, uint32_t packetSize,
+                                                uint32_t initSsTh, uint32_t packets,
+                                                const TypeId& typeId, const std::string& desc)
+    : TcpGeneralTest (desc)
+    , m_ackedBytes (0)
+    , m_sentBytes (0)
+    , m_totalAckedBytes (0)
+    , m_allowedIncrease (0)
+    , m_initial (true)
+    , m_segmentSize (segmentSize)
+    , m_packetSize (packetSize)
+    , m_packets (packets)
 {
   m_congControlTypeId = typeId;
 }
@@ -151,8 +146,7 @@ TcpSlowStartNormalTest::CWndTrace (uint32_t oldValue, uint32_t newValue)
   if (m_initial)
     {
       m_initial = false;
-      NS_LOG_INFO ("Ignored update to " << newValue <<
-                   " with a segsize of " << segSize);
+      NS_LOG_INFO ("Ignored update to " << newValue << " with a segsize of " << segSize);
       return;
     }
 
@@ -160,15 +154,15 @@ TcpSlowStartNormalTest::CWndTrace (uint32_t oldValue, uint32_t newValue)
   NS_TEST_ASSERT_MSG_EQ (increase, segSize, "Increase different than segsize");
   NS_TEST_ASSERT_MSG_LT_OR_EQ (newValue, GetInitialSsThresh (SENDER), "cWnd increased over ssth");
 
-  NS_LOG_INFO ("Incremented cWnd by " << segSize << " bytes in Slow Start " <<
-               "achieving a value of " << newValue);
+  NS_LOG_INFO ("Incremented cWnd by " << segSize << " bytes in Slow Start "
+                                      << "achieving a value of " << newValue);
 
   NS_TEST_ASSERT_MSG_GT_OR_EQ (m_allowedIncrease, 1, "Increase not allowed");
   m_allowedIncrease--;
 }
 
 void
-TcpSlowStartNormalTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpSlowStartNormalTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 
@@ -179,7 +173,7 @@ TcpSlowStartNormalTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socke
 }
 
 void
-TcpSlowStartNormalTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpSlowStartNormalTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 
@@ -216,8 +210,7 @@ TcpSlowStartNormalTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, Socke
  *
  * Slow start behavior should not change.
  */
-class
-TcpSlowStartAttackerTest : public TcpSlowStartNormalTest
+class TcpSlowStartAttackerTest : public TcpSlowStartNormalTest
 {
 public:
   /**
@@ -229,37 +222,29 @@ public:
    * \param congControl Congestion control.
    * \param desc Test description.
    */
-  TcpSlowStartAttackerTest (uint32_t segmentSize, uint32_t packetSize,
-                            uint32_t initSsTh, uint32_t packets, const TypeId& congControl,
-                            const std::string &desc);
+  TcpSlowStartAttackerTest (uint32_t segmentSize, uint32_t packetSize, uint32_t initSsTh,
+                            uint32_t packets, const TypeId& congControl, const std::string& desc);
 
 protected:
   virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
 };
 
-TcpSlowStartAttackerTest::TcpSlowStartAttackerTest (uint32_t segmentSize,
-                                                    uint32_t packetSize,
-                                                    uint32_t initSsTh,
-                                                    uint32_t packets,
-                                                    const TypeId &typeId,
-                                                    const std::string &msg)
-  : TcpSlowStartNormalTest (segmentSize, packetSize, initSsTh, packets, typeId, msg)
+TcpSlowStartAttackerTest::TcpSlowStartAttackerTest (uint32_t segmentSize, uint32_t packetSize,
+                                                    uint32_t initSsTh, uint32_t packets,
+                                                    const TypeId& typeId, const std::string& msg)
+    : TcpSlowStartNormalTest (segmentSize, packetSize, initSsTh, packets, typeId, msg)
 {
-
 }
 
 Ptr<TcpSocketMsgBase>
 TcpSlowStartAttackerTest::CreateReceiverSocket (Ptr<Node> node)
 {
   Ptr<TcpSocketSmallAcks> socket = DynamicCast<TcpSocketSmallAcks> (
-      CreateSocket (node,
-                    TcpSocketSmallAcks::GetTypeId (),
-                    m_congControlTypeId));
+      CreateSocket (node, TcpSocketSmallAcks::GetTypeId (), m_congControlTypeId));
   socket->SetBytesToAck (125);
 
   return socket;
 }
-
 
 /**
  * \ingroup internet-test
@@ -270,32 +255,34 @@ TcpSlowStartAttackerTest::CreateReceiverSocket (Ptr<Node> node)
 class TcpSlowStartTestSuite : public TestSuite
 {
 public:
-  TcpSlowStartTestSuite () : TestSuite ("tcp-slow-start-test", UNIT)
+  TcpSlowStartTestSuite ()
+      : TestSuite ("tcp-slow-start-test", UNIT)
   {
     // This test have less packets to transmit than SsTh
     std::list<TypeId> types = {
       TcpNewReno::GetTypeId (),
     };
 
-    for (const auto &t : types)
+    for (const auto& t : types)
       {
         std::string typeName = t.GetName ();
 
-        AddTestCase (new TcpSlowStartNormalTest (500, 500, 10000, 10, t,
-                                                 "slow start 500 byte, " + typeName),
-                     TestCase::QUICK);
+        AddTestCase (
+            new TcpSlowStartNormalTest (500, 500, 10000, 10, t, "slow start 500 byte, " + typeName),
+            TestCase::QUICK);
         AddTestCase (new TcpSlowStartNormalTest (1000, 1000, 10000, 9, t,
                                                  "slow start 1000 byte, " + typeName),
                      TestCase::QUICK);
         AddTestCase (new TcpSlowStartNormalTest (500, 250, 10000, 10, t,
                                                  "slow start small packets, " + typeName),
                      TestCase::QUICK);
-        AddTestCase (new TcpSlowStartAttackerTest (500, 500, 10000, 10, t,
-                                                   "slow start ack attacker, 500 byte, " + typeName),
+        AddTestCase (new TcpSlowStartAttackerTest (
+                         500, 500, 10000, 10, t, "slow start ack attacker, 500 byte, " + typeName),
                      TestCase::QUICK);
-        AddTestCase (new TcpSlowStartAttackerTest (1000, 1000, 10000, 9, t,
-                                                   "slow start ack attacker, 1000 byte, " + typeName),
-                     TestCase::QUICK);
+        AddTestCase (
+            new TcpSlowStartAttackerTest (1000, 1000, 10000, 9, t,
+                                          "slow start ack attacker, 1000 byte, " + typeName),
+            TestCase::QUICK);
       }
   }
 };

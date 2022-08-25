@@ -21,12 +21,12 @@
 #ifndef NS3_HISTOGRAM_H
 #define NS3_HISTOGRAM_H
 
-#include <vector>
-#include <stdint.h>
 #include <ostream>
+#include <stdint.h>
+#include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief Class used to store data and make an histogram of the data frequency.
  *
@@ -45,7 +45,6 @@ namespace ns3 {
 class Histogram
 {
 public:
-
   // --- basic methods ---
   /**
    * \brief Constructor
@@ -109,14 +108,12 @@ public:
    * \param indent number of spaces to use as base indentation level
    * \param elementName name of the element to serialize.
    */
-  void SerializeToXmlStream (std::ostream &os, uint16_t indent, std::string elementName) const;
-
+  void SerializeToXmlStream (std::ostream& os, uint16_t indent, std::string elementName) const;
 
 private:
   std::vector<uint32_t> m_histogram; //!< Histogram data
   double m_binWidth; //!< Bin width
 };
-
 
 } // namespace ns3
 

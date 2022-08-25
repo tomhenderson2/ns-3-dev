@@ -25,15 +25,15 @@
 #include <iostream>
 
 // include from ns-3
-#include "ns3/traced-value.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
 #include "energy-harvester.h"
-#include "ns3/random-variable-stream.h"
 #include "ns3/device-energy-model.h"
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup energy
  * BasicEnergyHarvester increases remaining energy stored in an associated
@@ -45,7 +45,7 @@ namespace ns3 {
  * energy as (time in seconds * power in Watt).
  *
  */
-class BasicEnergyHarvester: public EnergyHarvester
+class BasicEnergyHarvester : public EnergyHarvester
 {
 public:
   /**
@@ -118,16 +118,14 @@ private:
   void UpdateHarvestedPower (void);
 
 private:
-
   Ptr<RandomVariableStream> m_harvestablePower; //!< Random variable for the harvestable power
 
-  TracedValue<double> m_harvestedPower;         //!< current harvested power, in Watt
-  TracedValue<double> m_totalEnergyHarvestedJ;  //!< total harvested energy, in Joule
+  TracedValue<double> m_harvestedPower; //!< current harvested power, in Watt
+  TracedValue<double> m_totalEnergyHarvestedJ; //!< total harvested energy, in Joule
 
-  EventId m_energyHarvestingUpdateEvent;        //!< energy harvesting event
-  Time m_lastHarvestingUpdateTime;              //!< last harvesting time
-  Time m_harvestedPowerUpdateInterval;          //!< harvestable energy update interval
-
+  EventId m_energyHarvestingUpdateEvent; //!< energy harvesting event
+  Time m_lastHarvestingUpdateTime; //!< last harvesting time
+  Time m_harvestedPowerUpdateInterval; //!< harvestable energy update interval
 };
 
 } // namespace ns3

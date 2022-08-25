@@ -18,16 +18,15 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include <ns3/mobility-model.h>
-#include <ns3/friis-spectrum-propagation-loss.h>
 #include "spectrum-signal-parameters.h"
+
 #include <cmath> // for M_PI
+#include <ns3/friis-spectrum-propagation-loss.h>
+#include <ns3/mobility-model.h>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (FriisSpectrumPropagationLossModel);
-
 
 FriisSpectrumPropagationLossModel::FriisSpectrumPropagationLossModel ()
 {
@@ -37,23 +36,20 @@ FriisSpectrumPropagationLossModel::~FriisSpectrumPropagationLossModel ()
 {
 }
 
-
 TypeId
 FriisSpectrumPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FriisSpectrumPropagationLossModel")
-    .SetParent<SpectrumPropagationLossModel> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<FriisSpectrumPropagationLossModel> ()
-  ;
+                          .SetParent<SpectrumPropagationLossModel> ()
+                          .SetGroupName ("Spectrum")
+                          .AddConstructor<FriisSpectrumPropagationLossModel> ();
   return tid;
 }
 
-
 Ptr<SpectrumValue>
-FriisSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                                 Ptr<const MobilityModel> a,
-                                                                 Ptr<const MobilityModel> b) const
+FriisSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (
+    Ptr<const SpectrumSignalParameters> params, Ptr<const MobilityModel> a,
+    Ptr<const MobilityModel> b) const
 {
   Ptr<SpectrumValue> rxPsd = Copy<SpectrumValue> (params->psd);
   Values::iterator vit = rxPsd->ValuesBegin ();
@@ -73,7 +69,6 @@ FriisSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (Ptr<const Spect
     }
   return rxPsd;
 }
-
 
 double
 FriisSpectrumPropagationLossModel::CalculateLoss (double f, double d) const
@@ -96,14 +91,4 @@ FriisSpectrumPropagationLossModel::CalculateLoss (double f, double d) const
   return loss;
 }
 
-
-
-
-
-
-
-
-
-
-
-}  // namespace ns3
+} // namespace ns3

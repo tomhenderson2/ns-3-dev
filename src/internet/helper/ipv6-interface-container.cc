@@ -20,14 +20,14 @@
  *         Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/node-list.h"
-#include "ns3/names.h"
-
 #include "ipv6-interface-container.h"
+
 #include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/names.h"
+#include "ns3/node-list.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 Ipv6InterfaceContainer::Ipv6InterfaceContainer ()
 {
 }
@@ -44,37 +44,44 @@ Ipv6InterfaceContainer::End (void) const
   return m_interfaces.end ();
 }
 
-uint32_t Ipv6InterfaceContainer::GetN () const
+uint32_t
+Ipv6InterfaceContainer::GetN () const
 {
   return m_interfaces.size ();
 }
 
-uint32_t Ipv6InterfaceContainer::GetInterfaceIndex (uint32_t i) const
+uint32_t
+Ipv6InterfaceContainer::GetInterfaceIndex (uint32_t i) const
 {
   return m_interfaces[i].second;
 }
 
-Ipv6Address Ipv6InterfaceContainer::GetAddress (uint32_t i, uint32_t j) const
+Ipv6Address
+Ipv6InterfaceContainer::GetAddress (uint32_t i, uint32_t j) const
 {
   Ptr<Ipv6> ipv6 = m_interfaces[i].first;
   uint32_t interface = m_interfaces[i].second;
   return ipv6->GetAddress (interface, j).GetAddress ();
 }
 
-void Ipv6InterfaceContainer::Add (Ptr<Ipv6> ipv6, uint32_t interface)
+void
+Ipv6InterfaceContainer::Add (Ptr<Ipv6> ipv6, uint32_t interface)
 {
   m_interfaces.push_back (std::make_pair (ipv6, interface));
 }
 
-void Ipv6InterfaceContainer::Add (std::string ipv6Name, uint32_t interface)
+void
+Ipv6InterfaceContainer::Add (std::string ipv6Name, uint32_t interface)
 {
   Ptr<Ipv6> ipv6 = Names::Find<Ipv6> (ipv6Name);
   m_interfaces.push_back (std::make_pair (ipv6, interface));
 }
 
-void Ipv6InterfaceContainer::Add (const Ipv6InterfaceContainer& c)
+void
+Ipv6InterfaceContainer::Add (const Ipv6InterfaceContainer& c)
 {
-  for (InterfaceVector::const_iterator it = c.m_interfaces.begin (); it != c.m_interfaces.end (); it++)
+  for (InterfaceVector::const_iterator it = c.m_interfaces.begin (); it != c.m_interfaces.end ();
+       it++)
     {
       m_interfaces.push_back (*it);
     }
@@ -86,19 +93,22 @@ Ipv6InterfaceContainer::Get (uint32_t i) const
   return m_interfaces[i];
 }
 
-void Ipv6InterfaceContainer::SetForwarding (uint32_t i, bool router)
+void
+Ipv6InterfaceContainer::SetForwarding (uint32_t i, bool router)
 {
   Ptr<Ipv6> ipv6 = m_interfaces[i].first;
   ipv6->SetForwarding (m_interfaces[i].second, router);
 }
 
-void Ipv6InterfaceContainer::SetDefaultRouteInAllNodes (uint32_t router)
+void
+Ipv6InterfaceContainer::SetDefaultRouteInAllNodes (uint32_t router)
 {
   Ptr<Ipv6> ipv6 = m_interfaces[router].first;
   uint32_t other;
 
   Ipv6Address routerAddress = GetLinkLocalAddress (router);
-  NS_ASSERT_MSG (routerAddress != Ipv6Address::GetAny (), "No link-local address found on router, aborting");
+  NS_ASSERT_MSG (routerAddress != Ipv6Address::GetAny (),
+                 "No link-local address found on router, aborting");
 
   for (other = 0; other < m_interfaces.size (); other++)
     {
@@ -109,13 +119,16 @@ void Ipv6InterfaceContainer::SetDefaultRouteInAllNodes (uint32_t router)
 
           ipv6 = m_interfaces[other].first;
           routing = routingHelper.GetStaticRouting (ipv6);
-          NS_ASSERT_MSG (routing, "Default router setup failed because no Ipv6StaticRouting was found on the node.");
+          NS_ASSERT_MSG (
+              routing,
+              "Default router setup failed because no Ipv6StaticRouting was found on the node.");
           routing->SetDefaultRoute (routerAddress, m_interfaces[other].second);
         }
     }
 }
 
-void Ipv6InterfaceContainer::SetDefaultRouteInAllNodes (Ipv6Address routerAddress)
+void
+Ipv6InterfaceContainer::SetDefaultRouteInAllNodes (Ipv6Address routerAddress)
 {
   uint32_t routerIndex = 0;
   bool found = false;
@@ -148,32 +161,37 @@ void Ipv6InterfaceContainer::SetDefaultRouteInAllNodes (Ipv6Address routerAddres
 
           Ptr<Ipv6> ipv6 = m_interfaces[other].first;
           routing = routingHelper.GetStaticRouting (ipv6);
-          NS_ASSERT_MSG (routing, "Default router setup failed because no Ipv6StaticRouting was found on the node.");
+          NS_ASSERT_MSG (
+              routing,
+              "Default router setup failed because no Ipv6StaticRouting was found on the node.");
           routing->SetDefaultRoute (routerAddress, m_interfaces[other].second);
         }
     }
 }
 
-
-void Ipv6InterfaceContainer::SetDefaultRoute (uint32_t i, uint32_t router)
+void
+Ipv6InterfaceContainer::SetDefaultRoute (uint32_t i, uint32_t router)
 {
-  NS_ASSERT_MSG (i != router, "A node shouldn't set itself as the default router, isn't it? Aborting.");
+  NS_ASSERT_MSG (i != router,
+                 "A node shouldn't set itself as the default router, isn't it? Aborting.");
 
   Ptr<Ipv6> ipv6 = m_interfaces[i].first;
 
   Ipv6Address routerAddress = GetLinkLocalAddress (router);
-  NS_ASSERT_MSG (routerAddress != Ipv6Address::GetAny (), "No link-local address found on router, aborting");
+  NS_ASSERT_MSG (routerAddress != Ipv6Address::GetAny (),
+                 "No link-local address found on router, aborting");
 
   Ptr<Ipv6StaticRouting> routing = 0;
   Ipv6StaticRoutingHelper routingHelper;
 
   routing = routingHelper.GetStaticRouting (ipv6);
-  NS_ASSERT_MSG (routing, "Default router setup failed because no Ipv6StaticRouting was found on the node.");
+  NS_ASSERT_MSG (routing,
+                 "Default router setup failed because no Ipv6StaticRouting was found on the node.");
   routing->SetDefaultRoute (routerAddress, m_interfaces[i].second);
 }
 
-
-void Ipv6InterfaceContainer::SetDefaultRoute (uint32_t i, Ipv6Address routerAddr)
+void
+Ipv6InterfaceContainer::SetDefaultRoute (uint32_t i, Ipv6Address routerAddr)
 {
   uint32_t routerIndex = 0;
   bool found = false;
@@ -197,7 +215,8 @@ void Ipv6InterfaceContainer::SetDefaultRoute (uint32_t i, Ipv6Address routerAddr
     }
   NS_ASSERT_MSG (found != true, "No such address in the interfaces. Aborting.");
 
-  NS_ASSERT_MSG (i != routerIndex, "A node shouldn't set itself as the default router, isn't it? Aborting.");
+  NS_ASSERT_MSG (i != routerIndex,
+                 "A node shouldn't set itself as the default router, isn't it? Aborting.");
 
   Ptr<Ipv6> ipv6 = m_interfaces[i].first;
   Ipv6Address routerLinkLocalAddress = GetLinkLocalAddress (routerIndex);
@@ -205,12 +224,13 @@ void Ipv6InterfaceContainer::SetDefaultRoute (uint32_t i, Ipv6Address routerAddr
   Ipv6StaticRoutingHelper routingHelper;
 
   routing = routingHelper.GetStaticRouting (ipv6);
-  NS_ASSERT_MSG (routing, "Default router setup failed because no Ipv6StaticRouting was found on the node.");
+  NS_ASSERT_MSG (routing,
+                 "Default router setup failed because no Ipv6StaticRouting was found on the node.");
   routing->SetDefaultRoute (routerLinkLocalAddress, m_interfaces[i].second);
 }
 
-
-Ipv6Address Ipv6InterfaceContainer::GetLinkLocalAddress (uint32_t index)
+Ipv6Address
+Ipv6InterfaceContainer::GetLinkLocalAddress (uint32_t index)
 {
   Ptr<Ipv6> ipv6 = m_interfaces[index].first;
   for (uint32_t i = 0; i < ipv6->GetNAddresses (m_interfaces[index].second); i++)
@@ -225,7 +245,8 @@ Ipv6Address Ipv6InterfaceContainer::GetLinkLocalAddress (uint32_t index)
   return Ipv6Address::GetAny ();
 }
 
-Ipv6Address Ipv6InterfaceContainer::GetLinkLocalAddress (Ipv6Address address)
+Ipv6Address
+Ipv6InterfaceContainer::GetLinkLocalAddress (Ipv6Address address)
 {
   if (address.IsLinkLocal ())
     {
@@ -267,6 +288,4 @@ Ipv6Address Ipv6InterfaceContainer::GetLinkLocalAddress (Ipv6Address address)
   return Ipv6Address::GetAny ();
 }
 
-
 } /* namespace ns3 */
-

@@ -47,18 +47,19 @@
  *
  */
 
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <string>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
+#include "ns3/core-module.h"
 #include "ns3/energy-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/yans-wifi-helper.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/wifi-radio-energy-model-helper.h"
+#include "ns3/yans-wifi-helper.h"
+
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
 
 using namespace ns3;
 
@@ -70,10 +71,8 @@ PrintReceivedPacket (Address& from)
   InetSocketAddress iaddr = InetSocketAddress::ConvertFrom (from);
 
   std::ostringstream oss;
-  oss << "--\nReceived one packet! Socket: " << iaddr.GetIpv4 ()
-      << " port: " << iaddr.GetPort ()
-      << " at time = " << Simulator::Now ().GetSeconds ()
-      << "\n--";
+  oss << "--\nReceived one packet! Socket: " << iaddr.GetIpv4 () << " port: " << iaddr.GetPort ()
+      << " at time = " << Simulator::Now ().GetSeconds () << "\n--";
 
   return oss.str ();
 }
@@ -107,14 +106,14 @@ ReceivePacket (Ptr<Socket> socket)
  * Traffic generator.
  */
 static void
-GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize, Ptr<Node> n,
-                 uint32_t pktCount, Time pktInterval)
+GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize, Ptr<Node> n, uint32_t pktCount,
+                 Time pktInterval)
 {
   if (pktCount > 0)
     {
       socket->Send (Create<Packet> (pktSize));
-      Simulator::Schedule (pktInterval, &GenerateTraffic, socket, pktSize, n,
-                           pktCount - 1, pktInterval);
+      Simulator::Schedule (pktInterval, &GenerateTraffic, socket, pktSize, n, pktCount - 1,
+                           pktInterval);
     }
   else
     {
@@ -151,27 +150,25 @@ void
 TotalEnergyHarvested (double oldValue, double TotalEnergyHarvested)
 {
   NS_LOG_UNCOND (Simulator::Now ().GetSeconds ()
-                 << "s Total energy harvested by harvester = "
-                 << TotalEnergyHarvested << " J");
+                 << "s Total energy harvested by harvester = " << TotalEnergyHarvested << " J");
 }
 
-
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   std::string phyMode ("DsssRate1Mbps");
-  double Prss = -80;            // dBm
-  uint32_t PacketSize = 200;   // bytes
+  double Prss = -80; // dBm
+  uint32_t PacketSize = 200; // bytes
   bool verbose = false;
 
   // simulation parameters
-  uint32_t numPackets = 10000;  // number of packets to send
-  double interval = 1;          // seconds
-  double startTime = 0.0;       // seconds
-  double distanceToRx = 100.0;  // meters
+  uint32_t numPackets = 10000; // number of packets to send
+  double interval = 1; // seconds
+  double startTime = 0.0; // seconds
+  double distanceToRx = 100.0; // meters
 
   // Energy Harvester variables
-  double harvestingUpdateInterval = 1;  // seconds
+  double harvestingUpdateInterval = 1; // seconds
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("phyMode", "Wifi Phy mode", phyMode);
@@ -190,14 +187,12 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold",
                       StringValue ("2200"));
   // turn off RTS/CTS for frames below 2200 bytes
-  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold",
-                      StringValue ("2200"));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("2200"));
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   NodeContainer c;
-  c.Create (2);     // create 2 nodes
+  c.Create (2); // create 2 nodes
   NodeContainer networkNodes;
   networkNodes.Add (c.Get (0));
   networkNodes.Add (c.Get (1));
@@ -226,9 +221,8 @@ main (int argc, char *argv[])
   /** MAC layer **/
   // Add a MAC and disable rate control
   WifiMacHelper wifiMac;
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode",
-                                StringValue (phyMode), "ControlMode",
-                                StringValue (phyMode));
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (phyMode),
+                                "ControlMode", StringValue (phyMode));
   // Set it to ad-hoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
 
@@ -263,8 +257,10 @@ main (int argc, char *argv[])
   /* energy harvester */
   BasicEnergyHarvesterHelper basicHarvesterHelper;
   // configure energy harvester
-  basicHarvesterHelper.Set ("PeriodicHarvestedPowerUpdateInterval", TimeValue (Seconds (harvestingUpdateInterval)));
-  basicHarvesterHelper.Set ("HarvestablePower", StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=0.1]"));
+  basicHarvesterHelper.Set ("PeriodicHarvestedPowerUpdateInterval",
+                            TimeValue (Seconds (harvestingUpdateInterval)));
+  basicHarvesterHelper.Set ("HarvestablePower",
+                            StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=0.1]"));
   // install harvester on all energy sources
   EnergyHarvesterContainer harvesters = basicHarvesterHelper.Install (sources);
   /***************************************************************************/
@@ -279,12 +275,12 @@ main (int argc, char *argv[])
   Ipv4InterfaceContainer i = ipv4.Assign (devices);
 
   TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
-  Ptr<Socket> recvSink = Socket::CreateSocket (networkNodes.Get (1), tid);  // node 1, Destination
+  Ptr<Socket> recvSink = Socket::CreateSocket (networkNodes.Get (1), tid); // node 1, Destination
   InetSocketAddress local = InetSocketAddress (Ipv4Address::GetAny (), 80);
   recvSink->Bind (local);
   recvSink->SetRecvCallback (MakeCallback (&ReceivePacket));
 
-  Ptr<Socket> source = Socket::CreateSocket (networkNodes.Get (0), tid);    // node 0, Source
+  Ptr<Socket> source = Socket::CreateSocket (networkNodes.Get (0), tid); // node 0, Source
   InetSocketAddress remote = InetSocketAddress (Ipv4Address::GetBroadcast (), 80);
   source->SetAllowBroadcast (true);
   source->Connect (remote);
@@ -296,16 +292,18 @@ main (int argc, char *argv[])
   Ptr<BasicEnergySource> basicSourcePtr = DynamicCast<BasicEnergySource> (sources.Get (1));
   basicSourcePtr->TraceConnectWithoutContext ("RemainingEnergy", MakeCallback (&RemainingEnergy));
   // device energy model
-  Ptr<DeviceEnergyModel> basicRadioModelPtr =
-    basicSourcePtr->FindDeviceEnergyModels ("ns3::WifiRadioEnergyModel").Get (0);
+  Ptr<DeviceEnergyModel> basicRadioModelPtr
+      = basicSourcePtr->FindDeviceEnergyModels ("ns3::WifiRadioEnergyModel").Get (0);
   NS_ASSERT (basicRadioModelPtr);
-  basicRadioModelPtr->TraceConnectWithoutContext ("TotalEnergyConsumption", MakeCallback (&TotalEnergy));
+  basicRadioModelPtr->TraceConnectWithoutContext ("TotalEnergyConsumption",
+                                                  MakeCallback (&TotalEnergy));
   // energy harvester
-  Ptr<BasicEnergyHarvester> basicHarvesterPtr = DynamicCast<BasicEnergyHarvester> (harvesters.Get (1));
+  Ptr<BasicEnergyHarvester> basicHarvesterPtr
+      = DynamicCast<BasicEnergyHarvester> (harvesters.Get (1));
   basicHarvesterPtr->TraceConnectWithoutContext ("HarvestedPower", MakeCallback (&HarvestedPower));
-  basicHarvesterPtr->TraceConnectWithoutContext ("TotalEnergyHarvested", MakeCallback (&TotalEnergyHarvested));
+  basicHarvesterPtr->TraceConnectWithoutContext ("TotalEnergyHarvested",
+                                                 MakeCallback (&TotalEnergyHarvested));
   /***************************************************************************/
-
 
   /** simulation setup **/
   // start traffic
@@ -315,10 +313,12 @@ main (int argc, char *argv[])
   Simulator::Stop (Seconds (10.0));
   Simulator::Run ();
 
-  for (DeviceEnergyModelContainer::Iterator iter = deviceModels.Begin (); iter != deviceModels.End (); iter ++)
+  for (DeviceEnergyModelContainer::Iterator iter = deviceModels.Begin ();
+       iter != deviceModels.End (); iter++)
     {
       double energyConsumed = (*iter)->GetTotalEnergyConsumption ();
-      NS_LOG_UNCOND ("End of simulation (" << Simulator::Now ().GetSeconds ()
+      NS_LOG_UNCOND ("End of simulation ("
+                     << Simulator::Now ().GetSeconds ()
                      << "s) Total energy consumed by radio = " << energyConsumed << "J");
       NS_ASSERT (energyConsumed <= 1.0);
     }

@@ -18,11 +18,12 @@
  */
 #ifndef VSA_MANAGER_H
 #define VSA_MANAGER_H
-#include <vector>
 #include "wave-net-device.h"
 
-namespace ns3 {
+#include <vector>
 
+namespace ns3
+{
 /**
  * \ingroup wave
  *
@@ -79,17 +80,17 @@ struct VsaInfo
    * \param repeat the repeat value
    * \param interval the transmit interval
    */
-  VsaInfo (Mac48Address peer, OrganizationIdentifier identifier, uint8_t manageId, Ptr<Packet> vscPacket,
-           uint32_t channel, uint8_t repeat, enum VsaTransmitInterval interval)
-    : peer (peer),
-      oi (identifier),
-      managementId (manageId),
-      vsc (vscPacket),
-      channelNumber (channel),
-      repeatRate (repeat),
-      sendInterval (interval)
+  VsaInfo (Mac48Address peer, OrganizationIdentifier identifier, uint8_t manageId,
+           Ptr<Packet> vscPacket, uint32_t channel, uint8_t repeat,
+           enum VsaTransmitInterval interval)
+      : peer (peer)
+      , oi (identifier)
+      , managementId (manageId)
+      , vsc (vscPacket)
+      , channelNumber (channel)
+      , repeatRate (repeat)
+      , sendInterval (interval)
   {
-
   }
 };
 
@@ -101,20 +102,20 @@ struct VsaInfo
  *
  * The channel interval and channel number indicating how to transmit VSA frames.
  * However making the VSA transmitted strictly in required channel interval and channel number
- * is hard to achieve. For example, if current channel is assigned “Alternating Access” and higher layer wants
- * VSA transmitted only in CCHI (VSA_TRANSMIT_IN_CCHI), but when packet is dequeued from
+ * is hard to achieve. For example, if current channel is assigned “Alternating Access” and higher
+ * layer wants VSA transmitted only in CCHI (VSA_TRANSMIT_IN_CCHI), but when packet is dequeued from
  * the internal queue of MAC layer in SCHI and can contend for channel access, how to deal with
  * this case? Reinserting into the head of the queue and dequeuing the second packet is not a good
- * choice, because it will require queue traversal. Reinserting the packet into the tail of the queue is
- * worse, because it will make queue not in order. And both solutions may affect many MAC classes
- * of Wifi module. Current approach is to guarantee packets can be inserted into the  MAC
- * internal queue strictly in channel interval and channel number required by higher layers. This solution
- * will result in high probability that packets will be sent in channel interval as higher layer wants,
- * while some packet may be sent practically in other channel interval that not follows the requirement
- * of higher layer request due to queue delay of MAC layer.
- * Therefore, we suggest users assign alternating access for sending VSAs in CCH Interval (VSA_TRANSMIT_IN_CCHI)
- * or SCH Interval (VSA_TRANSMIT_IN_SCHI), and assign continuous access or extended access for
- * sending VSAs in both interval (VSA_TRANSMIT_IN_BOTHI) to avoid the above cases.
+ * choice, because it will require queue traversal. Reinserting the packet into the tail of the
+ * queue is worse, because it will make queue not in order. And both solutions may affect many MAC
+ * classes of Wifi module. Current approach is to guarantee packets can be inserted into the  MAC
+ * internal queue strictly in channel interval and channel number required by higher layers. This
+ * solution will result in high probability that packets will be sent in channel interval as higher
+ * layer wants, while some packet may be sent practically in other channel interval that not follows
+ * the requirement of higher layer request due to queue delay of MAC layer. Therefore, we suggest
+ * users assign alternating access for sending VSAs in CCH Interval (VSA_TRANSMIT_IN_CCHI) or SCH
+ * Interval (VSA_TRANSMIT_IN_SCHI), and assign continuous access or extended access for sending VSAs
+ * in both interval (VSA_TRANSMIT_IN_BOTHI) to avoid the above cases.
  */
 class VsaManager : public Object
 {
@@ -136,12 +137,13 @@ public:
    * Set wave vsa callback function
    * \param vsaCallback the callback
    */
-  void SetWaveVsaCallback (Callback<bool, Ptr<const Packet>,const Address &, uint32_t, uint32_t>  vsaCallback);
+  void SetWaveVsaCallback (
+      Callback<bool, Ptr<const Packet>, const Address&, uint32_t, uint32_t> vsaCallback);
 
   /**
    * \param vsaInfo the tx information for VSA transmissions
    */
-  void SendVsa (const VsaInfo &vsaInfo);
+  void SendVsa (const VsaInfo& vsaInfo);
   /**
    * cancel all VSA transmissions
    */
@@ -153,7 +155,8 @@ public:
   /**
    * \param oi cancel VSA transmission specified by organization identifier
    */
-  void RemoveByOrganizationIdentifier (const OrganizationIdentifier &oi);
+  void RemoveByOrganizationIdentifier (const OrganizationIdentifier& oi);
+
 private:
   void DoDispose (void);
   void DoInitialize (void);
@@ -165,7 +168,8 @@ private:
    * \param src the source address of received VSA frame
    * \return true if successful
    */
-  bool ReceiveVsc (Ptr<WifiMac> mac, const OrganizationIdentifier &oi, Ptr<const Packet> vsc, const Address &src);
+  bool ReceiveVsc (Ptr<WifiMac> mac, const OrganizationIdentifier& oi, Ptr<const Packet> vsc,
+                   const Address& src);
 
   /// A number of VSA frames will be transmitted repeatedly during the period of 5s.
   const static uint32_t VSA_REPEAT_PERIOD = 5;
@@ -187,7 +191,7 @@ private:
    *
    * Repeat to send VSA frames
    */
-  void DoRepeat (VsaWork *vsa);
+  void DoRepeat (VsaWork* vsa);
   /**
    * \param interval the specific channel interval for VSA transmission
    * \param channel the specific channel number for VSA transmission
@@ -195,12 +199,14 @@ private:
    * \param oi the Organization Identifier for VSA frame
    * \param peer the destination address
    */
-  void DoSendVsa (enum VsaTransmitInterval  interval, uint32_t channel, Ptr<Packet> vsc, OrganizationIdentifier oi, Mac48Address peer);
+  void DoSendVsa (enum VsaTransmitInterval interval, uint32_t channel, Ptr<Packet> vsc,
+                  OrganizationIdentifier oi, Mac48Address peer);
 
-  Callback<bool, Ptr<const Packet>,const Address &, uint32_t, uint32_t> m_vsaReceived; ///< VSA received callback
-  std::vector<VsaWork *> m_vsas; ///< VSAs
+  Callback<bool, Ptr<const Packet>, const Address&, uint32_t, uint32_t>
+      m_vsaReceived; ///< VSA received callback
+  std::vector<VsaWork*> m_vsas; ///< VSAs
   Ptr<WaveNetDevice> m_device; ///< the device
 };
 
-}
+} // namespace ns3
 #endif /* VSA_MANAGER_H */

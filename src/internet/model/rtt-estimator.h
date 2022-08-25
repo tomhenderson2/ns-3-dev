@@ -21,15 +21,14 @@
 // Georgia Tech Network Simulator - Round Trip Time Estimation Class
 // George F. Riley.  Georgia Tech, Spring 2002
 
-
 #ifndef RTT_ESTIMATOR_H
 #define RTT_ESTIMATOR_H
 
 #include "ns3/nstime.h"
 #include "ns3/object.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup tcp
  *
@@ -40,7 +39,8 @@ namespace ns3 {
  * the form of an estimate and a sample variation.  Subclasses can implement
  * different algorithms to provide values for the estimate and variation.
  */
-class RttEstimator : public Object {
+class RttEstimator : public Object
+{
 public:
   /**
    * \brief Get the type ID.
@@ -48,14 +48,14 @@ public:
    */
   static TypeId GetTypeId (void);
 
-  RttEstimator();
+  RttEstimator ();
   /**
    * \brief Copy constructor
    * \param r the object to copy
    */
   RttEstimator (const RttEstimator& r);
 
-  virtual ~RttEstimator();
+  virtual ~RttEstimator ();
 
   virtual TypeId GetInstanceTypeId (void) const;
 
@@ -63,7 +63,7 @@ public:
    * \brief Add a new measurement to the estimator. Pure virtual function.
    * \param t the new RTT measure.
    */
-  virtual void  Measurement (Time t) = 0;
+  virtual void Measurement (Time t) = 0;
 
   /**
    * \brief Copy object (including current internal state)
@@ -102,9 +102,9 @@ private:
   Time m_initialEstimatedRtt; //!< Initial RTT estimation
 
 protected:
-  Time         m_estimatedRtt;            //!< Current estimate
-  Time         m_estimatedVariation;   //!< Current estimate variation
-  uint32_t     m_nSamples;                //!< Number of samples
+  Time m_estimatedRtt; //!< Current estimate
+  Time m_estimatedVariation; //!< Current estimate variation
+  uint32_t m_nSamples; //!< Number of samples
 };
 
 /**
@@ -120,7 +120,8 @@ protected:
  * in RFC 6298.
  *
  */
-class RttMeanDeviation : public RttEstimator {
+class RttMeanDeviation : public RttEstimator
+{
 public:
   /**
    * \brief Get the type ID.
@@ -181,9 +182,8 @@ private:
    * \param m time measurement
    */
   void FloatingPointUpdate (Time m);
-  double       m_alpha;       //!< Filter gain for average
-  double       m_beta;        //!< Filter gain for variation
-
+  double m_alpha; //!< Filter gain for average
+  double m_beta; //!< Filter gain for variation
 };
 
 } // namespace ns3

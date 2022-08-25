@@ -26,9 +26,7 @@
 #include "ns3/simulator.h"
 #include "ns3/test.h"
 
-
 using namespace ns3;
-
 
 /**
  * \ingroup lte-test
@@ -54,7 +52,8 @@ public:
    * \param thrRefUl UL throughput reference
    * \param errorModelEnabled error model enabled?
    */
-  LenaFdMtFfMacSchedulerTestCase (uint16_t nUser, double dist, double thrRefDl, double thrRefUl,bool errorModelEnabled);
+  LenaFdMtFfMacSchedulerTestCase (uint16_t nUser, double dist, double thrRefDl, double thrRefUl,
+                                  bool errorModelEnabled);
   virtual ~LenaFdMtFfMacSchedulerTestCase ();
 
 private:
@@ -85,8 +84,5 @@ class LenaTestFdMtFfMacSchedulerSuite : public TestSuite
 public:
   LenaTestFdMtFfMacSchedulerSuite ();
 };
-
-
-
 
 #endif /* LENA_TEST_FDMT_FF_MAC_SCHEDULER_H */

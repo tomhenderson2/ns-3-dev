@@ -24,8 +24,8 @@
 #include "ns3/traced-value.h"
 #include "ns3/wifi-remote-station-manager.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 struct OnoeWifiRemoteStation;
 
 /**
@@ -54,35 +54,33 @@ public:
   OnoeWifiManager ();
   virtual ~OnoeWifiManager ();
 
-
 private:
   void DoInitialize (void) override;
-  WifiRemoteStation * DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation *station,
-                     double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation *station) override;
-  void DoReportDataFailed (WifiRemoteStation *station) override;
-  void DoReportRtsOk (WifiRemoteStation *station,
-                      double ctsSnr, WifiMode ctsMode, double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation *station, double ackSnr, WifiMode ackMode,
-                       double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation *station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation *station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation *station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation *station) override;
+  WifiRemoteStation* DoCreateStation (void) const override;
+  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed (WifiRemoteStation* station) override;
+  void DoReportDataFailed (WifiRemoteStation* station) override;
+  void DoReportRtsOk (WifiRemoteStation* station, double ctsSnr, WifiMode ctsMode,
+                      double rtsSnr) override;
+  void DoReportDataOk (WifiRemoteStation* station, double ackSnr, WifiMode ackMode, double dataSnr,
+                       uint16_t dataChannelWidth, uint8_t dataNss) override;
+  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
 
   /**
    * Update the number of retry (both short and long).
    *
    * \param station the ONOE wifi remote station
    */
-  void UpdateRetry (OnoeWifiRemoteStation *station);
+  void UpdateRetry (OnoeWifiRemoteStation* station);
   /**
    * Update the mode.
    *
    * \param station the ONOE wifi remote station
    */
-  void UpdateMode (OnoeWifiRemoteStation *station);
+  void UpdateMode (OnoeWifiRemoteStation* station);
 
   Time m_updatePeriod; ///< update period
   uint32_t m_addCreditThreshold; ///< add credit threshold
@@ -91,6 +89,6 @@ private:
   TracedValue<uint64_t> m_currentRate; //!< Trace rate changes
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* ONOE_WIFI_MANAGER_H */

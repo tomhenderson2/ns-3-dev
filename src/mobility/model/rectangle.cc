@@ -18,42 +18,42 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "rectangle.h"
-#include "ns3/vector.h"
+
 #include "ns3/assert.h"
 #include "ns3/fatal-error.h"
-#include <cmath>
+#include "ns3/vector.h"
+
 #include <algorithm>
+#include <cmath>
 #include <sstream>
 
-namespace ns3 {
-
-Rectangle::Rectangle (double _xMin, double _xMax,
-                      double _yMin, double _yMax)
-  : xMin (_xMin),
-    xMax (_xMax),
-    yMin (_yMin),
-    yMax (_yMax)
+namespace ns3
+{
+Rectangle::Rectangle (double _xMin, double _xMax, double _yMin, double _yMax)
+    : xMin (_xMin)
+    , xMax (_xMax)
+    , yMin (_yMin)
+    , yMax (_yMax)
 {
 }
 
 Rectangle::Rectangle ()
-  : xMin (0.0),
-    xMax (0.0),
-    yMin (0.0),
-    yMax (0.0)
+    : xMin (0.0)
+    , xMax (0.0)
+    , yMin (0.0)
+    , yMax (0.0)
 {
 }
 
 bool
-Rectangle::IsInside (const Vector &position) const
+Rectangle::IsInside (const Vector& position) const
 {
-  return
-    position.x <= this->xMax && position.x >= this->xMin &&
-    position.y <= this->yMax && position.y >= this->yMin;
+  return position.x <= this->xMax && position.x >= this->xMin && position.y <= this->yMax
+         && position.y >= this->yMin;
 }
 
 Rectangle::Side
-Rectangle::GetClosestSide (const Vector &position) const
+Rectangle::GetClosestSide (const Vector& position) const
 {
   if (IsInside (position))
     {
@@ -129,7 +129,8 @@ Rectangle::GetClosestSide (const Vector &position) const
             }
           else if (position.y < this->yMax)
             {
-              NS_FATAL_ERROR ("This region should have been reached if the IsInside check was true");
+              NS_FATAL_ERROR (
+                  "This region should have been reached if the IsInside check was true");
               return TOP; // silence compiler warning
             }
           else
@@ -174,7 +175,7 @@ Rectangle::GetClosestSide (const Vector &position) const
 }
 
 Vector
-Rectangle::CalculateIntersection (const Vector &current, const Vector &speed) const
+Rectangle::CalculateIntersection (const Vector& current, const Vector& speed) const
 {
   NS_ASSERT (IsInside (current));
   double xMaxY = current.y + (this->xMax - current.x) / speed.x * speed.y;
@@ -207,7 +208,6 @@ Rectangle::CalculateIntersection (const Vector &current, const Vector &speed) co
       // quiet compiler
       return Vector (0.0, 0.0, 0.0);
     }
-
 }
 
 ATTRIBUTE_HELPER_CPP (Rectangle);
@@ -219,8 +219,8 @@ ATTRIBUTE_HELPER_CPP (Rectangle);
  * \param rectangle the rectangle
  * \returns a reference to the stream
  */
-std::ostream &
-operator << (std::ostream &os, const Rectangle &rectangle)
+std::ostream&
+operator<< (std::ostream& os, const Rectangle& rectangle)
 {
   os << rectangle.xMin << "|" << rectangle.xMax << "|" << rectangle.yMin << "|" << rectangle.yMax;
   return os;
@@ -232,19 +232,16 @@ operator << (std::ostream &os, const Rectangle &rectangle)
  * \param rectangle the rectangle
  * \returns a reference to the stream
  */
-std::istream &
-operator >> (std::istream &is, Rectangle &rectangle)
+std::istream&
+operator>> (std::istream& is, Rectangle& rectangle)
 {
   char c1, c2, c3;
   is >> rectangle.xMin >> c1 >> rectangle.xMax >> c2 >> rectangle.yMin >> c3 >> rectangle.yMax;
-  if (c1 != '|' ||
-      c2 != '|' ||
-      c3 != '|')
+  if (c1 != '|' || c2 != '|' || c3 != '|')
     {
       is.setstate (std::ios_base::failbit);
     }
   return is;
 }
-
 
 } // namespace ns3

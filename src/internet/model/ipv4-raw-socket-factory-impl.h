@@ -23,8 +23,8 @@
 
 #include "ns3/ipv4-raw-socket-factory.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup socket
  * \ingroup ipv4
@@ -36,7 +36,6 @@ class Ipv4RawSocketFactoryImpl : public Ipv4RawSocketFactory
 public:
   virtual Ptr<Socket> CreateSocket (void);
 };
-
 
 } // namespace ns3
 

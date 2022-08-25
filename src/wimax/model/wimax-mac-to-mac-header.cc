@@ -19,20 +19,21 @@
  *
  */
 #include "wimax-mac-to-mac-header.h"
-#include "ns3/address-utils.h"
-#include "ns3/uinteger.h"
-#include "ns3/log.h"
-namespace ns3 {
 
+#include "ns3/address-utils.h"
+#include "ns3/log.h"
+#include "ns3/uinteger.h"
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (WimaxMacToMacHeader);
 
 WimaxMacToMacHeader::WimaxMacToMacHeader (void)
-  : m_len (0)
+    : m_len (0)
 {
 }
 
 WimaxMacToMacHeader::WimaxMacToMacHeader (uint32_t len)
-  : m_len (len)
+    : m_len (len)
 {
 }
 
@@ -40,17 +41,13 @@ WimaxMacToMacHeader::~WimaxMacToMacHeader (void)
 {
 }
 
-
-
 TypeId
 WimaxMacToMacHeader::GetTypeId (void)
 {
-  static TypeId tid =
-    TypeId ("ns3::WimaxMacToMacHeader")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<WimaxMacToMacHeader> ()
-    ;
+  static TypeId tid = TypeId ("ns3::WimaxMacToMacHeader")
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<WimaxMacToMacHeader> ();
   return tid;
 }
 
@@ -82,15 +79,15 @@ uint32_t
 WimaxMacToMacHeader::GetSerializedSize (void) const
 {
   uint8_t sizeOfLen = GetSizeOfLen ();
-  if (sizeOfLen==1)
+  if (sizeOfLen == 1)
     {
       return 20;
     }
   else
     {
-      return 20 + sizeOfLen -1;
+      return 20 + sizeOfLen - 1;
     }
-  //return 19+sizeOfLen;
+  // return 19+sizeOfLen;
 }
 
 void
@@ -112,7 +109,6 @@ WimaxMacToMacHeader::Serialize (Buffer::Iterator i) const
 
   uint8_t zero = 0;
 
-
   for (int j = 0; j < 12; j++)
     {
       i.WriteU8 (zero);
@@ -128,10 +124,10 @@ WimaxMacToMacHeader::Serialize (Buffer::Iterator i) const
     }
   else
     {
-      i.WriteU8 ((lenSize-1) | 0x80);
+      i.WriteU8 ((lenSize - 1) | 0x80);
       for (int j = 0; j < lenSize - 1; j++)
         {
-          i.WriteU8 ((uint8_t)(m_len >> ((lenSize - 1 - 1 - j) * 8)));
+          i.WriteU8 ((uint8_t) (m_len >> ((lenSize - 1 - 1 - j) * 8)));
         }
     }
 }
@@ -144,7 +140,7 @@ WimaxMacToMacHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-WimaxMacToMacHeader::Print (std::ostream &os) const
+WimaxMacToMacHeader::Print (std::ostream& os) const
 {
 }
-};
+}; // namespace ns3

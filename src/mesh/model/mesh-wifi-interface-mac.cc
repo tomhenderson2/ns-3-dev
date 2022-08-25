@@ -20,24 +20,25 @@
  */
 
 #include "ns3/mesh-wifi-interface-mac.h"
-#include "ns3/mesh-wifi-beacon.h"
-#include "ns3/log.h"
+
 #include "ns3/boolean.h"
+#include "ns3/channel-access-manager.h"
+#include "ns3/double.h"
+#include "ns3/log.h"
+#include "ns3/mac-tx-middle.h"
+#include "ns3/mesh-wifi-beacon.h"
+#include "ns3/pointer.h"
+#include "ns3/qos-txop.h"
 #include "ns3/random-variable-stream.h"
 #include "ns3/simulator.h"
-#include "ns3/yans-wifi-phy.h"
-#include "ns3/wifi-utils.h"
-#include "ns3/pointer.h"
-#include "ns3/double.h"
-#include "ns3/trace-source-accessor.h"
 #include "ns3/socket.h"
+#include "ns3/trace-source-accessor.h"
 #include "ns3/wifi-net-device.h"
-#include "ns3/channel-access-manager.h"
-#include "ns3/mac-tx-middle.h"
-#include "ns3/qos-txop.h"
+#include "ns3/wifi-utils.h"
+#include "ns3/yans-wifi-phy.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MeshWifiInterfaceMac");
 
 NS_OBJECT_ENSURE_REGISTERED (MeshWifiInterfaceMac);
@@ -45,37 +46,27 @@ NS_OBJECT_ENSURE_REGISTERED (MeshWifiInterfaceMac);
 TypeId
 MeshWifiInterfaceMac::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::MeshWifiInterfaceMac")
-    .SetParent<WifiMac> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<MeshWifiInterfaceMac> ()
-    .AddAttribute ( "BeaconInterval",
-                    "Beacon Interval",
-                    TimeValue (Seconds (0.5)),
+  static TypeId tid
+      = TypeId ("ns3::MeshWifiInterfaceMac")
+            .SetParent<WifiMac> ()
+            .SetGroupName ("Mesh")
+            .AddConstructor<MeshWifiInterfaceMac> ()
+            .AddAttribute ("BeaconInterval", "Beacon Interval", TimeValue (Seconds (0.5)),
 
-                    MakeTimeAccessor (
-                      &MeshWifiInterfaceMac::m_beaconInterval),
-                    MakeTimeChecker ()
-                    )
-    .AddAttribute ( "RandomStart",
-                    "Window when beacon generating starts (uniform random) in seconds",
-                    TimeValue (Seconds (0.5)),
-                    MakeTimeAccessor (
-                      &MeshWifiInterfaceMac::m_randomStart),
-                    MakeTimeChecker ()
-                    )
-    .AddAttribute ( "BeaconGeneration",
-                    "Enable/Disable Beaconing.",
-                    BooleanValue (true),
-                    MakeBooleanAccessor (
-                      &MeshWifiInterfaceMac::SetBeaconGeneration, &MeshWifiInterfaceMac::GetBeaconGeneration),
-                    MakeBooleanChecker ()
-                    )
-  ;
+                           MakeTimeAccessor (&MeshWifiInterfaceMac::m_beaconInterval),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "RandomStart", "Window when beacon generating starts (uniform random) in seconds",
+                TimeValue (Seconds (0.5)), MakeTimeAccessor (&MeshWifiInterfaceMac::m_randomStart),
+                MakeTimeChecker ())
+            .AddAttribute ("BeaconGeneration", "Enable/Disable Beaconing.", BooleanValue (true),
+                           MakeBooleanAccessor (&MeshWifiInterfaceMac::SetBeaconGeneration,
+                                                &MeshWifiInterfaceMac::GetBeaconGeneration),
+                           MakeBooleanChecker ());
   return tid;
 }
 MeshWifiInterfaceMac::MeshWifiInterfaceMac ()
-  : m_standard (WIFI_STANDARD_80211a)
+    : m_standard (WIFI_STANDARD_80211a)
 {
   NS_LOG_FUNCTION (this);
 
@@ -142,7 +133,8 @@ MeshWifiInterfaceMac::DoInitialize ()
       Time randomStart = Seconds (m_coefficient->GetValue ());
       // Now start sending beacons after some random delay (to avoid collisions)
       NS_ASSERT (!m_beaconSendEvent.IsRunning ());
-      m_beaconSendEvent = Simulator::Schedule (randomStart, &MeshWifiInterfaceMac::SendBeacon, this);
+      m_beaconSendEvent
+          = Simulator::Schedule (randomStart, &MeshWifiInterfaceMac::SendBeacon, this);
       m_tbtt = Simulator::Now () + randomStart;
     }
   else
@@ -203,7 +195,8 @@ MeshWifiInterfaceMac::SwitchFrequencyChannel (uint16_t new_id)
    *
    * Now we use dirty channel switch -- just change frequency
    */
-  GetWifiPhy ()->SetOperatingChannel (WifiPhy::ChannelTuple {new_id, 0, GetWifiPhy ()->GetPhyBand (), 0});
+  GetWifiPhy ()->SetOperatingChannel (
+      WifiPhy::ChannelTuple{ new_id, 0, GetWifiPhy ()->GetPhyBand (), 0 });
   // Don't know NAV on new channel
   GetLink (SINGLE_LINK_OP_ID).channelAccessManager->NotifyNavResetNow (Seconds (0));
 }
@@ -243,7 +236,7 @@ MeshWifiInterfaceMac::ForwardDown (Ptr<Packet> packet, Mac48Address from, Mac48A
     {
       // in adhoc mode, we assume that every destination
       // supports all the rates we support.
-      for (const auto & mode : GetWifiPhy ()->GetModeList ())
+      for (const auto& mode : GetWifiPhy ()->GetModeList ())
         {
           GetWifiRemoteStationManager ()->AddSupportedMode (hdr.GetAddr1 (), mode);
         }
@@ -271,7 +264,7 @@ MeshWifiInterfaceMac::ForwardDown (Ptr<Packet> packet, Mac48Address from, Mac48A
 void
 MeshWifiInterfaceMac::SendManagementFrame (Ptr<Packet> packet, const WifiMacHeader& hdr)
 {
-  //Filter management frames:
+  // Filter management frames:
   WifiMacHeader header = hdr;
   for (PluginList::const_iterator i = m_plugins.end () - 1; i != m_plugins.begin () - 1; i--)
     {
@@ -310,7 +303,7 @@ MeshWifiInterfaceMac::GetSupportedRates () const
   // set the set of supported rates and make sure that we indicate
   // the Basic Rate set in this set of supported rates.
   SupportedRates rates;
-  for (const auto & mode : GetWifiPhy ()->GetModeList ())
+  for (const auto& mode : GetWifiPhy ()->GetModeList ())
     {
       uint16_t gi = ConvertGuardIntervalToNanoSeconds (mode, GetWifiPhy ()->GetDevice ());
       rates.AddSupportedRate (mode.GetDataRate (GetWifiPhy ()->GetChannelWidth (), gi, 1));
@@ -383,14 +376,15 @@ MeshWifiInterfaceMac::ShiftTbtt (Time shift)
   m_tbtt += shift;
   // Shift scheduled event
   Simulator::Cancel (m_beaconSendEvent);
-  m_beaconSendEvent = Simulator::Schedule (GetTbtt () - Simulator::Now (), &MeshWifiInterfaceMac::SendBeacon,
-                                           this);
+  m_beaconSendEvent = Simulator::Schedule (GetTbtt () - Simulator::Now (),
+                                           &MeshWifiInterfaceMac::SendBeacon, this);
 }
 void
 MeshWifiInterfaceMac::ScheduleNextBeacon ()
 {
   m_tbtt += GetBeaconInterval ();
-  m_beaconSendEvent = Simulator::Schedule (GetBeaconInterval (), &MeshWifiInterfaceMac::SendBeacon, this);
+  m_beaconSendEvent
+      = Simulator::Schedule (GetBeaconInterval (), &MeshWifiInterfaceMac::SendBeacon, this);
 }
 void
 MeshWifiInterfaceMac::SendBeacon ()
@@ -408,7 +402,8 @@ MeshWifiInterfaceMac::SendBeacon ()
     {
       (*i)->UpdateBeacon (beacon);
     }
-  m_txop->Queue (beacon.CreatePacket (), beacon.CreateHeader (GetAddress (), GetMeshPointAddress ()));
+  m_txop->Queue (beacon.CreatePacket (),
+                 beacon.CreateHeader (GetAddress (), GetMeshPointAddress ()));
 
   ScheduleNextBeacon ();
 }
@@ -429,15 +424,16 @@ MeshWifiInterfaceMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
 
       packet->PeekHeader (beacon_hdr);
 
-      NS_LOG_DEBUG ("Beacon received from " << hdr->GetAddr2 () << " I am " << GetAddress () << " at "
-                                            << Simulator::Now ().GetMicroSeconds () << " microseconds");
+      NS_LOG_DEBUG ("Beacon received from " << hdr->GetAddr2 () << " I am " << GetAddress ()
+                                            << " at " << Simulator::Now ().GetMicroSeconds ()
+                                            << " microseconds");
 
       // update supported rates
       if (beacon_hdr.GetSsid ().IsEqual (GetSsid ()))
         {
           SupportedRates rates = beacon_hdr.GetSupportedRates ();
 
-          for (const auto & mode : GetWifiPhy ()->GetModeList ())
+          for (const auto& mode : GetWifiPhy ()->GetModeList ())
             {
               uint16_t gi = ConvertGuardIntervalToNanoSeconds (mode, GetWifiPhy ()->GetDevice ());
               uint64_t rate = mode.GetDataRate (GetWifiPhy ()->GetChannelWidth (), gi, 1);
@@ -494,7 +490,8 @@ MeshWifiInterfaceMac::GetLinkMetric (Mac48Address peerAddress)
   return metric;
 }
 void
-MeshWifiInterfaceMac::SetLinkMetricCallback (Callback<uint32_t, Mac48Address, Ptr<MeshWifiInterfaceMac> > cb)
+MeshWifiInterfaceMac::SetLinkMetricCallback (
+    Callback<uint32_t, Mac48Address, Ptr<MeshWifiInterfaceMac>> cb)
 {
   m_linkMetricCallback = cb;
 }
@@ -508,33 +505,47 @@ MeshWifiInterfaceMac::GetMeshPointAddress () const
 {
   return m_mpAddress;
 }
-//Statistics:
+// Statistics:
 MeshWifiInterfaceMac::Statistics::Statistics ()
-  : recvBeacons (0),
-    sentFrames (0),
-    sentBytes (0),
-    recvFrames (0),
-    recvBytes (0)
+    : recvBeacons (0)
+    , sentFrames (0)
+    , sentBytes (0)
+    , recvFrames (0)
+    , recvBytes (0)
 {
 }
 void
-MeshWifiInterfaceMac::Statistics::Print (std::ostream & os) const
+MeshWifiInterfaceMac::Statistics::Print (std::ostream& os) const
 {
   os << "<Statistics "
-    /// \todo txBeacons
-    "rxBeacons=\"" << recvBeacons << "\" "
-    "txFrames=\"" << sentFrames << "\" "
-    "txBytes=\"" << sentBytes << "\" "
-    "rxFrames=\"" << recvFrames << "\" "
-    "rxBytes=\"" << recvBytes << "\"/>" << std::endl;
+        /// \todo txBeacons
+        "rxBeacons=\""
+     << recvBeacons
+     << "\" "
+        "txFrames=\""
+     << sentFrames
+     << "\" "
+        "txBytes=\""
+     << sentBytes
+     << "\" "
+        "rxFrames=\""
+     << recvFrames
+     << "\" "
+        "rxBytes=\""
+     << recvBytes << "\"/>" << std::endl;
 }
 void
-MeshWifiInterfaceMac::Report (std::ostream & os) const
+MeshWifiInterfaceMac::Report (std::ostream& os) const
 {
   os << "<Interface "
-    "BeaconInterval=\"" << GetBeaconInterval ().GetSeconds () << "\" "
-    "Channel=\"" << GetFrequencyChannel () << "\" "
-    "Address = \"" << GetAddress () << "\">" << std::endl;
+        "BeaconInterval=\""
+     << GetBeaconInterval ().GetSeconds ()
+     << "\" "
+        "Channel=\""
+     << GetFrequencyChannel ()
+     << "\" "
+        "Address = \""
+     << GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</Interface>" << std::endl;
 }
@@ -568,4 +579,3 @@ MeshWifiInterfaceMac::ConfigureContentionWindow (uint32_t cwMin, uint32_t cwMax)
   m_txop->SetAifsn (1);
 }
 } // namespace ns3
-

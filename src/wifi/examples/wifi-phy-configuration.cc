@@ -23,24 +23,24 @@
 // WifiHelper.SetStandard () and the physical layer channel number,
 // center frequency, and channel width.
 
-#include "ns3/log.h"
+#include "ns3/boolean.h"
 #include "ns3/command-line.h"
 #include "ns3/config-store.h"
 #include "ns3/config.h"
-#include "ns3/boolean.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
+#include "ns3/log.h"
 #include "ns3/ssid.h"
-#include "ns3/yans-wifi-phy.h"
-#include "ns3/yans-wifi-helper.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
 #include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-helper.h"
+#include "ns3/yans-wifi-phy.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WifiPhyConfigurationExample");
 
 Ptr<YansWifiPhy>
-GetYansWifiPhyPtr (const NetDeviceContainer &nc)
+GetYansWifiPhyPtr (const NetDeviceContainer& nc)
 {
   Ptr<WifiNetDevice> wnd = nc.Get (0)->GetObject<WifiNetDevice> ();
   Ptr<WifiPhy> wp = wnd->GetPhy ();
@@ -57,7 +57,8 @@ PrintAttributesIfEnabled (bool enabled)
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   uint32_t testCase = 0;
   bool printAttributes = false;
@@ -83,18 +84,16 @@ int main (int argc, char *argv[])
   Ssid ssid;
   ssid = Ssid ("wifi-phy-configuration");
   WifiMacHelper macSta;
-  macSta.SetType ("ns3::StaWifiMac",
-                  "Ssid", SsidValue (ssid),
-                  "ActiveProbing", BooleanValue (false));
+  macSta.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid), "ActiveProbing",
+                  BooleanValue (false));
   WifiMacHelper macAp;
-  macAp.SetType ("ns3::ApWifiMac",
-                 "Ssid", SsidValue (ssid),
-                 "BeaconInterval", TimeValue (MicroSeconds (102400)),
-                 "BeaconGeneration", BooleanValue (true));
+  macAp.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid), "BeaconInterval",
+                 TimeValue (MicroSeconds (102400)), "BeaconGeneration", BooleanValue (true));
   NetDeviceContainer staDevice;
   NetDeviceContainer apDevice;
   Ptr<YansWifiPhy> phySta;
-  Config::SetDefault ("ns3::ConfigStore::Filename", StringValue ("output-attributes-" + std::to_string (testCase) + ".txt"));
+  Config::SetDefault ("ns3::ConfigStore::Filename",
+                      StringValue ("output-attributes-" + std::to_string (testCase) + ".txt"));
   Config::SetDefault ("ns3::ConfigStore::FileFormat", StringValue ("RawText"));
   Config::SetDefault ("ns3::ConfigStore::Mode", StringValue ("Save"));
 
@@ -108,8 +107,8 @@ int main (int argc, char *argv[])
       PrintAttributesIfEnabled (printAttributes);
       break;
 
-    // The following cases test the setting of WifiPhyStandard alone;
-    // i.e. without further channel number/width/frequency configuration
+      // The following cases test the setting of WifiPhyStandard alone;
+      // i.e. without further channel number/width/frequency configuration
 
     case 1:
       wifi.SetStandard (WIFI_STANDARD_80211a);
@@ -257,8 +256,12 @@ int main (int argc, char *argv[])
       apDevice = wifi.Install (phy, macAp, wifiApNode.Get (0));
       phySta = GetYansWifiPhyPtr (staDevice);
       // Post-install reconfiguration to channel number 40
-      Config::Set ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings", StringValue ("{40, 0, BAND_5GHZ, 0}"));
-      Config::Set ("/NodeList/1/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings", StringValue ("{40, 0, BAND_5GHZ, 0}"));
+      Config::Set (
+          "/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings",
+          StringValue ("{40, 0, BAND_5GHZ, 0}"));
+      Config::Set (
+          "/NodeList/1/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings",
+          StringValue ("{40, 0, BAND_5GHZ, 0}"));
       // We expect channel 40, width 20, frequency 5200
       NS_ASSERT (phySta->GetChannelNumber () == 40);
       NS_ASSERT (phySta->GetChannelWidth () == 20);
@@ -272,8 +275,12 @@ int main (int argc, char *argv[])
       apDevice = wifi.Install (phy, macAp, wifiApNode.Get (0));
       phySta = GetYansWifiPhyPtr (staDevice);
       // Post-install reconfiguration to a 40 MHz channel
-      Config::Set ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings", StringValue ("{46, 0, BAND_5GHZ, 0}"));
-      Config::Set ("/NodeList/1/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings", StringValue ("{46, 0, BAND_5GHZ, 0}"));
+      Config::Set (
+          "/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings",
+          StringValue ("{46, 0, BAND_5GHZ, 0}"));
+      Config::Set (
+          "/NodeList/1/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings",
+          StringValue ("{46, 0, BAND_5GHZ, 0}"));
       NS_ASSERT (phySta->GetChannelNumber () == 46);
       NS_ASSERT (phySta->GetChannelWidth () == 40);
       NS_ASSERT (phySta->GetFrequency () == 5230);
@@ -286,8 +293,12 @@ int main (int argc, char *argv[])
       apDevice = wifi.Install (phy, macAp, wifiApNode.Get (0));
       phySta = GetYansWifiPhyPtr (staDevice);
       // Post-install reconfiguration to a 40 MHz channel
-      Config::Set ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings", StringValue ("{46, 0, BAND_5GHZ, 0}"));
-      Config::Set ("/NodeList/1/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings", StringValue ("{46, 0, BAND_5GHZ, 0}"));
+      Config::Set (
+          "/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings",
+          StringValue ("{46, 0, BAND_5GHZ, 0}"));
+      Config::Set (
+          "/NodeList/1/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings",
+          StringValue ("{46, 0, BAND_5GHZ, 0}"));
       NS_ASSERT (phySta->GetChannelNumber () == 46);
       NS_ASSERT (phySta->GetChannelWidth () == 40);
       NS_ASSERT (phySta->GetFrequency () == 5230);
@@ -342,7 +353,7 @@ int main (int argc, char *argv[])
       exceptionThrown = false;
       try
         {
-          phySta->SetOperatingChannel (WifiPhy::ChannelTuple {99, 40, WIFI_PHY_BAND_5GHZ, 0});
+          phySta->SetOperatingChannel (WifiPhy::ChannelTuple{ 99, 40, WIFI_PHY_BAND_5GHZ, 0 });
         }
       catch (const std::runtime_error&)
         {

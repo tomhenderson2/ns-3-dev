@@ -38,7 +38,7 @@ public:
    * Run function
    * \param uan the UAN helper
    */
-  void Run (UanHelper &uan);
+  void Run (UanHelper& uan);
   /**
    * Receive packet function
    * \param socket the socket to receive from
@@ -48,7 +48,7 @@ public:
    * Update positions function
    * \param nodes the collection of nodes
    */
-  void UpdatePositions (NodeContainer &nodes);
+  void UpdatePositions (NodeContainer& nodes);
   /// Reset data function
   void ResetData ();
   /**

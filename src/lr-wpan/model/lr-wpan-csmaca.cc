@@ -22,17 +22,17 @@
  */
 
 #include "lr-wpan-csmaca.h"
+
+#include <algorithm>
+#include <ns3/log.h>
 #include <ns3/random-variable-stream.h>
 #include <ns3/simulator.h>
-#include <ns3/log.h>
-#include <algorithm>
 
 #undef NS_LOG_APPEND_CONTEXT
-#define NS_LOG_APPEND_CONTEXT                                   \
-  std::clog << "[address " << m_mac->GetShortAddress () << "] ";
+#define NS_LOG_APPEND_CONTEXT std::clog << "[address " << m_mac->GetShortAddress () << "] ";
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LrWpanCsmaCa");
 
 NS_OBJECT_ENSURE_REGISTERED (LrWpanCsmaCa);
@@ -41,10 +41,9 @@ TypeId
 LrWpanCsmaCa::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LrWpanCsmaCa")
-    .SetParent<Object> ()
-    .SetGroupName ("LrWpan")
-    .AddConstructor<LrWpanCsmaCa> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("LrWpan")
+                          .AddConstructor<LrWpanCsmaCa> ();
   return tid;
 }
 
@@ -75,8 +74,8 @@ LrWpanCsmaCa::~LrWpanCsmaCa ()
 void
 LrWpanCsmaCa::DoDispose ()
 {
-  m_lrWpanMacStateCallback = MakeNullCallback <void, LrWpanMacState> ();
-  m_lrWpanMacTransCostCallback = MakeNullCallback <void, uint32_t> ();
+  m_lrWpanMacStateCallback = MakeNullCallback<void, LrWpanMacState> ();
+  m_lrWpanMacTransCostCallback = MakeNullCallback<void, uint32_t> ();
 
   Cancel ();
   m_mac = 0;
@@ -126,7 +125,8 @@ void
 LrWpanCsmaCa::SetMacMinBE (uint8_t macMinBE)
 {
   NS_LOG_FUNCTION (this << macMinBE);
-  NS_ASSERT_MSG (macMinBE <= m_macMaxBE,"MacMinBE ("<<macMinBE<<") should be <= MacMaxBE ("<<m_macMaxBE<<")");
+  NS_ASSERT_MSG (macMinBE <= m_macMaxBE,
+                 "MacMinBE (" << macMinBE << ") should be <= MacMaxBE (" << m_macMaxBE << ")");
   m_macMinBE = macMinBE;
 }
 
@@ -141,7 +141,8 @@ void
 LrWpanCsmaCa::SetMacMaxBE (uint8_t macMaxBE)
 {
   NS_LOG_FUNCTION (this << macMaxBE);
-  NS_ASSERT_MSG (macMaxBE >= 3 && macMaxBE <= 8, "MacMaxBE ("<<macMaxBE<<") should be >= 3 and <= 8");
+  NS_ASSERT_MSG (macMaxBE >= 3 && macMaxBE <= 8,
+                 "MacMaxBE (" << macMaxBE << ") should be >= 3 and <= 8");
   m_macMaxBE = macMaxBE;
 }
 
@@ -181,7 +182,6 @@ LrWpanCsmaCa::GetUnitBackoffPeriod (void) const
   return m_aUnitBackoffPeriod;
 }
 
-
 Time
 LrWpanCsmaCa::GetTimeToNextSlot (void) const
 {
@@ -191,7 +191,7 @@ LrWpanCsmaCa::GetTimeToNextSlot (void) const
   // on the data packet being sent from the Coordinator/outgoing frame (Tx beacon time reference)
   // or other device/incoming frame (Rx beacon time reference ).
 
-  Time elapsedSuperframe;  // (i.e  The beacon + the elapsed CAP)
+  Time elapsedSuperframe; // (i.e  The beacon + the elapsed CAP)
   Time currentTime;
   double symbolsToBoundary;
   Time nextBoundary;
@@ -201,18 +201,18 @@ LrWpanCsmaCa::GetTimeToNextSlot (void) const
   [[maybe_unused]] Time elapsedCap;
   [[maybe_unused]] Time beaconTime;
 
-
   currentTime = Simulator::Now ();
-  symbolRate = (uint64_t) m_mac->GetPhy ()->GetDataOrSymbolRate (false); //symbols per second
+  symbolRate = (uint64_t)m_mac->GetPhy ()->GetDataOrSymbolRate (false); // symbols per second
 
   if (m_coorDest)
     {
       // Take the Incoming Frame Reference
       elapsedSuperframe = currentTime - m_mac->m_macBeaconRxTime;
 
-      beaconTime = Seconds ((double) m_mac->m_rxBeaconSymbols / symbolRate);
+      beaconTime = Seconds ((double)m_mac->m_rxBeaconSymbols / symbolRate);
       elapsedCap = elapsedSuperframe - beaconTime;
-      NS_LOG_DEBUG ("Elapsed incoming CAP symbols: " << (elapsedCap.GetSeconds () * symbolRate)  << " (" << elapsedCap.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Elapsed incoming CAP symbols: " << (elapsedCap.GetSeconds () * symbolRate)
+                                                     << " (" << elapsedCap.As (Time::S) << ")");
     }
   else
     {
@@ -222,7 +222,8 @@ LrWpanCsmaCa::GetTimeToNextSlot (void) const
 
   // get a close value to the the boundary in symbols
   elapsedSuperframeSymbols = elapsedSuperframe.GetSeconds () * symbolRate;
-  symbolsToBoundary = m_aUnitBackoffPeriod - std::fmod ((double) elapsedSuperframeSymbols,m_aUnitBackoffPeriod);
+  symbolsToBoundary
+      = m_aUnitBackoffPeriod - std::fmod ((double)elapsedSuperframeSymbols, m_aUnitBackoffPeriod);
 
   timeAtBoundary = Seconds ((double)(elapsedSuperframeSymbols + symbolsToBoundary) / symbolRate);
 
@@ -232,13 +233,12 @@ LrWpanCsmaCa::GetTimeToNextSlot (void) const
   NS_LOG_DEBUG ("Elapsed Superframe symbols: " << elapsedSuperframeSymbols << " ("
                                                << elapsedSuperframe.As (Time::S) << ")");
 
-  NS_LOG_DEBUG ("Next backoff period boundary in approx. " << nextBoundary.GetSeconds () * symbolRate << " symbols ("
-                                                           << nextBoundary.As (Time::S) << ")");
+  NS_LOG_DEBUG ("Next backoff period boundary in approx. "
+                << nextBoundary.GetSeconds () * symbolRate << " symbols ("
+                << nextBoundary.As (Time::S) << ")");
 
   return nextBoundary;
-
 }
-
 
 void
 LrWpanCsmaCa::Start ()
@@ -269,10 +269,11 @@ LrWpanCsmaCa::Start ()
       // m_coorDest to decide between incoming and outgoing superframes times
       m_coorDest = m_mac->isCoordDest ();
 
-      // Locate backoff period boundary. (i.e. a time delay to align with the next backoff period boundary)
+      // Locate backoff period boundary. (i.e. a time delay to align with the next backoff period
+      // boundary)
       Time backoffBoundary = GetTimeToNextSlot ();
-      m_randomBackoffEvent = Simulator::Schedule (backoffBoundary, &LrWpanCsmaCa::RandomBackoffDelay, this);
-
+      m_randomBackoffEvent
+          = Simulator::Schedule (backoffBoundary, &LrWpanCsmaCa::RandomBackoffDelay, this);
     }
   else
     {
@@ -289,19 +290,17 @@ LrWpanCsmaCa::Cancel ()
   m_canProceedEvent.Cancel ();
 }
 
-
-
 void
 LrWpanCsmaCa::RandomBackoffDelay ()
 {
   NS_LOG_FUNCTION (this);
 
-  uint64_t upperBound = (uint64_t) pow (2, m_BE) - 1;
+  uint64_t upperBound = (uint64_t)pow (2, m_BE) - 1;
   Time randomBackoff;
   uint64_t symbolRate;
   Time timeLeftInCap;
 
-  symbolRate = (uint64_t) m_mac->GetPhy ()->GetDataOrSymbolRate (false); //symbols per second
+  symbolRate = (uint64_t)m_mac->GetPhy ()->GetDataOrSymbolRate (false); // symbols per second
 
   // We should not recalculate the random backoffPeriods if we are in a slotted CSMA-CA and the
   // transmission was previously deferred (m_randomBackoffPeriods != 0)
@@ -310,12 +309,14 @@ LrWpanCsmaCa::RandomBackoffDelay ()
       m_randomBackoffPeriodsLeft = (uint64_t)m_random->GetValue (0, upperBound + 1);
     }
 
-  randomBackoff = Seconds ((double) (m_randomBackoffPeriodsLeft * GetUnitBackoffPeriod ()) / symbolRate);
+  randomBackoff
+      = Seconds ((double)(m_randomBackoffPeriodsLeft * GetUnitBackoffPeriod ()) / symbolRate);
 
   if (IsUnSlottedCsmaCa ())
     {
-      NS_LOG_DEBUG ("Unslotted CSMA-CA: requesting CCA after backoff of " << m_randomBackoffPeriodsLeft <<
-                    " periods (" << randomBackoff.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Unslotted CSMA-CA: requesting CCA after backoff of "
+                    << m_randomBackoffPeriodsLeft << " periods (" << randomBackoff.As (Time::S)
+                    << ")");
       m_requestCcaEvent = Simulator::Schedule (randomBackoff, &LrWpanCsmaCa::RequestCCA, this);
     }
   else
@@ -324,32 +325,31 @@ LrWpanCsmaCa::RandomBackoffDelay ()
       // the CAP of the next superframe after the transmission/reception of the beacon (and the IFS)
       timeLeftInCap = GetTimeLeftInCap ();
 
-      NS_LOG_DEBUG ("Slotted CSMA-CA: proceeding after random backoff of " << m_randomBackoffPeriodsLeft <<
-                    " periods ("  << (randomBackoff.GetSeconds () * symbolRate) << " symbols or " << randomBackoff.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Slotted CSMA-CA: proceeding after random backoff of "
+                    << m_randomBackoffPeriodsLeft << " periods ("
+                    << (randomBackoff.GetSeconds () * symbolRate) << " symbols or "
+                    << randomBackoff.As (Time::S) << ")");
 
-
-
-
-      NS_LOG_DEBUG ("Backoff periods left in CAP: " << ((timeLeftInCap.GetSeconds () *  symbolRate) / m_aUnitBackoffPeriod) << " ("
-                                                    << (timeLeftInCap.GetSeconds () *  symbolRate) << " symbols or "
-                                                    << timeLeftInCap.As (Time::S) << ")");
-
+      NS_LOG_DEBUG ("Backoff periods left in CAP: "
+                    << ((timeLeftInCap.GetSeconds () * symbolRate) / m_aUnitBackoffPeriod) << " ("
+                    << (timeLeftInCap.GetSeconds () * symbolRate) << " symbols or "
+                    << timeLeftInCap.As (Time::S) << ")");
 
       if (randomBackoff > timeLeftInCap)
         {
-          uint64_t usedBackoffs = (double)(timeLeftInCap.GetSeconds () *  symbolRate) / m_aUnitBackoffPeriod;
+          uint64_t usedBackoffs
+              = (double)(timeLeftInCap.GetSeconds () * symbolRate) / m_aUnitBackoffPeriod;
           m_randomBackoffPeriodsLeft -= usedBackoffs;
           NS_LOG_DEBUG ("No time in CAP to complete backoff delay, deferring to the next CAP");
-          m_endCapEvent = Simulator::Schedule (timeLeftInCap, &LrWpanCsmaCa::DeferCsmaTimeout, this);
+          m_endCapEvent
+              = Simulator::Schedule (timeLeftInCap, &LrWpanCsmaCa::DeferCsmaTimeout, this);
         }
       else
         {
           m_canProceedEvent = Simulator::Schedule (randomBackoff, &LrWpanCsmaCa::CanProceed, this);
         }
-
     }
 }
-
 
 Time
 LrWpanCsmaCa::GetTimeLeftInCap ()
@@ -361,30 +361,25 @@ LrWpanCsmaCa::GetTimeLeftInCap ()
   uint64_t symbolRate;
   Time rxBeaconTime;
 
-
   // At this point, the currentTime should be aligned on a backoff period boundary
-  currentTime  = Simulator::Now ();
-  symbolRate = (uint64_t) m_mac->GetPhy ()->GetDataOrSymbolRate (false); //symbols per second
-
+  currentTime = Simulator::Now ();
+  symbolRate = (uint64_t)m_mac->GetPhy ()->GetDataOrSymbolRate (false); // symbols per second
 
   if (m_coorDest)
     { // Take Incoming frame reference
       activeSlot = m_mac->m_incomingSuperframeDuration / 16;
       capSymbols = activeSlot * (m_mac->m_incomingFnlCapSlot + 1);
-      endCapTime = m_mac->m_macBeaconRxTime +
-        Seconds ((double) capSymbols / symbolRate);
+      endCapTime = m_mac->m_macBeaconRxTime + Seconds ((double)capSymbols / symbolRate);
     }
   else
     { // Take Outgoing frame reference
       activeSlot = m_mac->m_superframeDuration / 16;
       capSymbols = activeSlot * (m_mac->m_fnlCapSlot + 1);
-      endCapTime = m_mac->m_macBeaconTxTime +
-        Seconds ((double) capSymbols / symbolRate);
+      endCapTime = m_mac->m_macBeaconTxTime + Seconds ((double)capSymbols / symbolRate);
     }
 
   return (endCapTime - currentTime);
 }
-
 
 void
 LrWpanCsmaCa::CanProceed ()
@@ -399,9 +394,8 @@ LrWpanCsmaCa::CanProceed ()
 
   ccaSymbols = 0;
   m_randomBackoffPeriodsLeft = 0;
-  symbolRate = (uint64_t) m_mac->GetPhy ()->GetDataOrSymbolRate (false);
+  symbolRate = (uint64_t)m_mac->GetPhy ()->GetDataOrSymbolRate (false);
   timeLeftInCap = GetTimeLeftInCap ();
-
 
   // TODO: On the 950 Mhz Band (Japanese Band)
   //       only a single CCA check is performed;
@@ -418,21 +412,22 @@ LrWpanCsmaCa::CanProceed ()
   // The MAC sublayer shall proceed if the remaining CSMA-CA algorithm steps
   // can be completed before the end of the CAP.
   // See IEEE 802.15.4-2011 (Sections 5.1.1.1 and 5.1.1.4)
-  // Transaction = 2 CCA + frame transmission (SHR+PHR+PPDU) + turnaroudtime*2 (Rx->Tx & Tx->Rx) + IFS (LIFS or SIFS) and Ack time (if ack flag true)
+  // Transaction = 2 CCA + frame transmission (SHR+PHR+PPDU) + turnaroudtime*2 (Rx->Tx & Tx->Rx) +
+  // IFS (LIFS or SIFS) and Ack time (if ack flag true)
 
   transactionSymbols = ccaSymbols + m_mac->GetTxPacketSymbols ();
 
   if (m_mac->isTxAckReq ())
     {
-      NS_LOG_DEBUG ("ACK duration symbols: " <<  m_mac->GetMacAckWaitDuration ());
-      transactionSymbols +=  m_mac->GetMacAckWaitDuration ();
+      NS_LOG_DEBUG ("ACK duration symbols: " << m_mac->GetMacAckWaitDuration ());
+      transactionSymbols += m_mac->GetMacAckWaitDuration ();
     }
   else
     {
-      //time the PHY takes to switch from Rx to Tx and Tx to Rx
-      transactionSymbols += (m_mac->GetPhy ()->aTurnaroundTime *2);
+      // time the PHY takes to switch from Rx to Tx and Tx to Rx
+      transactionSymbols += (m_mac->GetPhy ()->aTurnaroundTime * 2);
     }
-  transactionSymbols +=  m_mac->GetIfsSize ();
+  transactionSymbols += m_mac->GetIfsSize ();
 
   // Report the transaction cost
   if (!m_lrWpanMacTransCostCallback.IsNull ())
@@ -440,26 +435,25 @@ LrWpanCsmaCa::CanProceed ()
       m_lrWpanMacTransCostCallback (transactionSymbols);
     }
 
-  transactionTime = Seconds ((double) transactionSymbols / symbolRate);
-  NS_LOG_DEBUG ("Total required transaction: " << transactionSymbols << " symbols (" << transactionTime.As (Time::S) << ")");
+  transactionTime = Seconds ((double)transactionSymbols / symbolRate);
+  NS_LOG_DEBUG ("Total required transaction: " << transactionSymbols << " symbols ("
+                                               << transactionTime.As (Time::S) << ")");
 
   if (transactionTime > timeLeftInCap)
     {
-      NS_LOG_DEBUG ("Transaction of " << transactionSymbols << " symbols " <<
-                    "cannot be completed in CAP, deferring transmission to the next CAP");
+      NS_LOG_DEBUG ("Transaction of "
+                    << transactionSymbols << " symbols "
+                    << "cannot be completed in CAP, deferring transmission to the next CAP");
 
-
-
-      NS_LOG_DEBUG ("Symbols left in CAP: " << (timeLeftInCap.GetSeconds () * symbolRate) <<
-                    " (" << timeLeftInCap.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Symbols left in CAP: " << (timeLeftInCap.GetSeconds () * symbolRate) << " ("
+                                            << timeLeftInCap.As (Time::S) << ")");
 
       m_endCapEvent = Simulator::Schedule (timeLeftInCap, &LrWpanCsmaCa::DeferCsmaTimeout, this);
     }
   else
     {
-      m_requestCcaEvent = Simulator::ScheduleNow (&LrWpanCsmaCa::RequestCCA,this);
+      m_requestCcaEvent = Simulator::ScheduleNow (&LrWpanCsmaCa::RequestCCA, this);
     }
-
 }
 
 void
@@ -505,7 +499,8 @@ LrWpanCsmaCa::PlmeCcaConfirm (LrWpanPhyEnumeration status)
               else
                 {
                   NS_LOG_LOGIC ("Perform CCA again, m_CW = " << m_CW);
-                  m_requestCcaEvent = Simulator::ScheduleNow (&LrWpanCsmaCa::RequestCCA, this); // Perform CCA again
+                  m_requestCcaEvent = Simulator::ScheduleNow (&LrWpanCsmaCa::RequestCCA,
+                                                              this); // Perform CCA again
                 }
             }
           else
@@ -540,12 +535,12 @@ LrWpanCsmaCa::PlmeCcaConfirm (LrWpanPhyEnumeration status)
           else
             {
               NS_LOG_DEBUG ("Perform another backoff; m_NB = " << static_cast<uint16_t> (m_NB));
-              m_randomBackoffEvent = Simulator::ScheduleNow (&LrWpanCsmaCa::RandomBackoffDelay, this); //Perform another backoff (step 2)
+              m_randomBackoffEvent = Simulator::ScheduleNow (
+                  &LrWpanCsmaCa::RandomBackoffDelay, this); // Perform another backoff (step 2)
             }
         }
     }
 }
-
 
 void
 LrWpanCsmaCa::SetLrWpanMacTransCostCallback (LrWpanMacTransCostCallback c)
@@ -553,7 +548,6 @@ LrWpanCsmaCa::SetLrWpanMacTransCostCallback (LrWpanMacTransCostCallback c)
   NS_LOG_FUNCTION (this);
   m_lrWpanMacTransCostCallback = c;
 }
-
 
 void
 LrWpanCsmaCa::SetLrWpanMacStateCallback (LrWpanMacStateCallback c)
@@ -567,7 +561,6 @@ LrWpanCsmaCa::SetBatteryLifeExtension (bool batteryLifeExtension)
 {
   m_macBattLifeExt = batteryLifeExtension;
 }
-
 
 int64_t
 LrWpanCsmaCa::AssignStreams (int64_t stream)
@@ -589,4 +582,4 @@ LrWpanCsmaCa::GetBatteryLifeExtension (void)
   return m_macBattLifeExt;
 }
 
-} //namespace ns3
+} // namespace ns3

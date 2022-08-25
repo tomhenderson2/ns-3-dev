@@ -23,7 +23,8 @@
 
 #include "frame-capture-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup wifi
  *
@@ -71,12 +72,10 @@ public:
    */
   bool CaptureNewFrame (Ptr<Event> currentEvent, Ptr<Event> newEvent) const override;
 
-
 private:
   double m_margin; ///< margin for determining if a new frame (dB)
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* SIMPLE_FRAME_CAPTURE_MODEL_H */
-

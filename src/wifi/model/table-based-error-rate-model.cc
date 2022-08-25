@@ -19,20 +19,22 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include <cmath>
-#include <algorithm>
-#include "ns3/log.h"
-#include "ns3/string.h"
-#include "ns3/pointer.h"
-#include "ns3/uinteger.h"
 #include "table-based-error-rate-model.h"
-#include "wifi-utils.h"
-#include "wifi-tx-vector.h"
+
 #include "ns3/dsss-error-rate-model.h"
+#include "ns3/log.h"
+#include "ns3/pointer.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "wifi-tx-vector.h"
+#include "wifi-utils.h"
 #include "yans-error-rate-model.h"
 
-namespace ns3 {
+#include <algorithm>
+#include <cmath>
 
+namespace ns3
+{
 static const double SNR_PRECISION = 2; //!< precision for SNR
 static const double TABLED_BASED_ERROR_MODEL_PRECISION = 1e-5; //!< precision for PER
 
@@ -43,21 +45,22 @@ NS_LOG_COMPONENT_DEFINE ("TableBasedErrorRateModel");
 TypeId
 TableBasedErrorRateModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TableBasedErrorRateModel")
-    .SetParent<ErrorRateModel> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<TableBasedErrorRateModel> ()
-    .AddAttribute ("FallbackErrorRateModel",
-                   "Ptr to the fallback error rate model to be used when no matching value is found in a table",
-                   PointerValue (CreateObject<YansErrorRateModel> ()),
-                   MakePointerAccessor (&TableBasedErrorRateModel::m_fallbackErrorModel),
-                   MakePointerChecker <ErrorRateModel> ())
-    .AddAttribute ("SizeThreshold",
-                   "Threshold in bytes over which the table for large size frames is used",
-                   UintegerValue (400),
-                   MakeUintegerAccessor (&TableBasedErrorRateModel::m_threshold),
-                   MakeUintegerChecker<uint64_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TableBasedErrorRateModel")
+            .SetParent<ErrorRateModel> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<TableBasedErrorRateModel> ()
+            .AddAttribute ("FallbackErrorRateModel",
+                           "Ptr to the fallback error rate model to be used when no matching value "
+                           "is found in a table",
+                           PointerValue (CreateObject<YansErrorRateModel> ()),
+                           MakePointerAccessor (&TableBasedErrorRateModel::m_fallbackErrorModel),
+                           MakePointerChecker<ErrorRateModel> ())
+            .AddAttribute ("SizeThreshold",
+                           "Threshold in bytes over which the table for large size frames is used",
+                           UintegerValue (400),
+                           MakeUintegerAccessor (&TableBasedErrorRateModel::m_threshold),
+                           MakeUintegerChecker<uint64_t> ());
   return tid;
 }
 
@@ -71,7 +74,6 @@ TableBasedErrorRateModel::~TableBasedErrorRateModel ()
   NS_LOG_FUNCTION (this);
   m_fallbackErrorModel = 0;
 }
-
 
 double
 TableBasedErrorRateModel::RoundSnr (double snr, double precision) const
@@ -91,7 +93,7 @@ TableBasedErrorRateModel::GetMcsForMode (WifiMode mode)
 
   if (modulationClass == WIFI_MOD_CLASS_OFDM || modulationClass == WIFI_MOD_CLASS_ERP_OFDM)
     {
-      if (constellationSize == 2)    // BPSK
+      if (constellationSize == 2) // BPSK
         {
           if (codeRate == WIFI_CODE_RATE_1_2)
             {
@@ -102,7 +104,7 @@ TableBasedErrorRateModel::GetMcsForMode (WifiMode mode)
               // No MCS uses BPSK and a Coding Rate of 3/4
             }
         }
-      else if (constellationSize == 4)    // QPSK
+      else if (constellationSize == 4) // QPSK
         {
           if (codeRate == WIFI_CODE_RATE_1_2)
             {
@@ -113,7 +115,7 @@ TableBasedErrorRateModel::GetMcsForMode (WifiMode mode)
               mcs = 2;
             }
         }
-      else if (constellationSize == 16)    // 16-QAM
+      else if (constellationSize == 16) // 16-QAM
         {
           if (codeRate == WIFI_CODE_RATE_1_2)
             {
@@ -124,7 +126,7 @@ TableBasedErrorRateModel::GetMcsForMode (WifiMode mode)
               mcs = 4;
             }
         }
-      else if (constellationSize == 64)    // 64-QAM
+      else if (constellationSize == 64) // 64-QAM
         {
           if (codeRate == WIFI_CODE_RATE_2_3)
             {
@@ -144,7 +146,9 @@ TableBasedErrorRateModel::GetMcsForMode (WifiMode mode)
 }
 
 double
-TableBasedErrorRateModel::DoGetChunkSuccessRate (WifiMode mode, const WifiTxVector& txVector, double snr, uint64_t nbits, uint8_t numRxAntennas, WifiPpduField field, uint16_t staId) const
+TableBasedErrorRateModel::DoGetChunkSuccessRate (WifiMode mode, const WifiTxVector& txVector,
+                                                 double snr, uint64_t nbits, uint8_t numRxAntennas,
+                                                 WifiPpduField field, uint16_t staId) const
 {
   NS_LOG_FUNCTION (this << mode << txVector << snr << nbits << +numRxAntennas << field << staId);
   uint64_t size = std::max<uint64_t> (1, (nbits / 8));
@@ -170,16 +174,18 @@ TableBasedErrorRateModel::DoGetChunkSuccessRate (WifiMode mode, const WifiTxVect
 
   if (mcs >= (ldpc ? ERROR_TABLE_LDPC_MAX_NUM_MCS : ERROR_TABLE_BCC_MAX_NUM_MCS))
     {
-      NS_LOG_WARN ("Table missing for MCS: " << +mcs << " in TableBasedErrorRateModel: use fallback error rate model");
+      NS_LOG_WARN ("Table missing for MCS: "
+                   << +mcs << " in TableBasedErrorRateModel: use fallback error rate model");
       return m_fallbackErrorModel->GetChunkSuccessRate (mode, txVector, snr, nbits, staId);
     }
 
-  auto errorTable = (ldpc ? AwgnErrorTableLdpc1458 : (size < m_threshold ? AwgnErrorTableBcc32 : AwgnErrorTableBcc1458));
+  auto errorTable = (ldpc ? AwgnErrorTableLdpc1458
+                          : (size < m_threshold ? AwgnErrorTableBcc32 : AwgnErrorTableBcc1458));
   const auto& itVector = errorTable[mcs];
   auto itTable = std::find_if (itVector.cbegin (), itVector.cend (),
-      [&roundedSnr](const std::pair<double, double>& element) {
-          return element.first == roundedSnr;
-      });
+                               [&roundedSnr] (const std::pair<double, double>& element) {
+                                 return element.first == roundedSnr;
+                               });
   double minSnr = itVector.cbegin ()->first;
   double maxSnr = (--itVector.cend ())->first;
   double per;
@@ -218,7 +224,9 @@ TableBasedErrorRateModel::DoGetChunkSuccessRate (WifiMode mode, const WifiTxVect
       per = itTable->second;
     }
 
-  uint16_t tableSize = (ldpc ? ERROR_TABLE_LDPC_FRAME_SIZE : (size < m_threshold ? ERROR_TABLE_BCC_SMALL_FRAME_SIZE : ERROR_TABLE_BCC_LARGE_FRAME_SIZE));
+  uint16_t tableSize = (ldpc ? ERROR_TABLE_LDPC_FRAME_SIZE
+                             : (size < m_threshold ? ERROR_TABLE_BCC_SMALL_FRAME_SIZE
+                                                   : ERROR_TABLE_BCC_LARGE_FRAME_SIZE));
   if (size != tableSize)
     {
       // From IEEE document 11-14/0803r1 (Packet Length for Box 0 Calibration)
@@ -233,4 +241,4 @@ TableBasedErrorRateModel::DoGetChunkSuccessRate (WifiMode mode, const WifiTxVect
   return 1.0 - per;
 }
 
-} //namespace ns3
+} // namespace ns3

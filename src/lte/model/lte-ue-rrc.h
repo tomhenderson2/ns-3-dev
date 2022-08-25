@@ -27,27 +27,26 @@
 #ifndef LTE_UE_RRC_H
 #define LTE_UE_RRC_H
 
-#include <ns3/object.h>
-#include <ns3/packet.h>
-#include <ns3/lte-ue-cmac-sap.h>
-#include <ns3/lte-pdcp-sap.h>
-#include <ns3/lte-as-sap.h>
-#include <ns3/lte-ue-cphy-sap.h>
-#include <ns3/lte-rrc-sap.h>
-#include <ns3/traced-callback.h>
 #include "ns3/component-carrier-ue.h"
-#include <ns3/lte-ue-ccm-rrc-sap.h>
-#include <vector>
 
 #include <map>
+#include <ns3/lte-as-sap.h>
+#include <ns3/lte-pdcp-sap.h>
+#include <ns3/lte-rrc-sap.h>
+#include <ns3/lte-ue-ccm-rrc-sap.h>
+#include <ns3/lte-ue-cmac-sap.h>
+#include <ns3/lte-ue-cphy-sap.h>
+#include <ns3/object.h>
+#include <ns3/packet.h>
+#include <ns3/traced-callback.h>
 #include <set>
+#include <vector>
 
 #define MIN_NO_CC 1
 #define MAX_NO_CC 5 // this is the maximum number of carrier components allowed by 3GPP up to R13
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \brief Artificial delay of UE measurements procedure.
  *
@@ -66,7 +65,6 @@ namespace ns3 {
  */
 static const Time UE_MEASUREMENT_REPORT_DELAY = MicroSeconds (1);
 
-
 class LteRlc;
 class LteMacSapProvider;
 class LteUeCmacSapUser;
@@ -80,7 +78,6 @@ class LteSignalingRadioBearerInfo;
  */
 class LteUeRrc : public Object
 {
-
   /// allow UeMemberLteUeCmacSapUser class friend access
   friend class UeMemberLteUeCmacSapUser;
   /// allow UeRrcMemberLteEnbCmacSapUser class friend access
@@ -97,7 +94,6 @@ class LteUeRrc : public Object
   friend class MemberLteUeCcmRrcSapUser<LteUeRrc>;
 
 public:
-
   /**
    * The states of the UE RRC entity
    *
@@ -120,24 +116,22 @@ public:
     NUM_STATES
   };
 
-
   /**
    * create an RRC instance for use within an ue
    *
    */
   LteUeRrc ();
 
-
   /**
    * Destructor
    */
   virtual ~LteUeRrc ();
 
-
   // inherited from Object
 private:
   virtual void DoInitialize (void);
   virtual void DoDispose (void);
+
 public:
   /**
    * \brief Get the type ID.
@@ -153,14 +147,14 @@ public:
    *
    * \param s the CPHY SAP Provider
    */
-  void SetLteUeCphySapProvider (LteUeCphySapProvider * s);
+  void SetLteUeCphySapProvider (LteUeCphySapProvider* s);
   /**
    * set the CPHY SAP this RRC should use to interact with the PHY
    *
    * \param s the CPHY SAP Provider
    * \param index the index
    */
-  void SetLteUeCphySapProvider (LteUeCphySapProvider * s, uint8_t index);
+  void SetLteUeCphySapProvider (LteUeCphySapProvider* s, uint8_t index);
 
   /**
    *
@@ -180,14 +174,14 @@ public:
    * \brief This function is overloaded to maintain backward compatibility
    * \param s the CMAC SAP Provider to be used by this RRC
    */
-  void SetLteUeCmacSapProvider (LteUeCmacSapProvider * s);
+  void SetLteUeCmacSapProvider (LteUeCmacSapProvider* s);
   /**
    * set the CMAC SAP this RRC should interact with
    * \brief This function is overloaded to maintain backward compatibility
    * \param s the CMAC SAP Provider to be used by this RRC
    * \param index the index
    */
-  void SetLteUeCmacSapProvider (LteUeCmacSapProvider * s, uint8_t index);
+  void SetLteUeCmacSapProvider (LteUeCmacSapProvider* s, uint8_t index);
 
   /**
    * \brief This function is overloaded to maintain backward compatibility
@@ -201,13 +195,12 @@ public:
    */
   LteUeCmacSapUser* GetLteUeCmacSapUser (uint8_t index);
 
-
   /**
    * set the RRC SAP this RRC should interact with
    *
    * \param s the RRC SAP User to be used by this RRC
    */
-  void SetLteUeRrcSapUser (LteUeRrcSapUser * s);
+  void SetLteUeRrcSapUser (LteUeRrcSapUser* s);
 
   /**
    *
@@ -244,7 +237,7 @@ public:
    *
    * \param s the Component Carrier Management SAP Provider to be used by this RRC
    */
-  void SetLteCcmRrcSapProvider (LteUeCcmRrcSapProvider * s);
+  void SetLteCcmRrcSapProvider (LteUeCcmRrcSapProvider* s);
 
   /**
    * Get the Component Carrier Management SAP offered by this RRC
@@ -342,8 +335,7 @@ public:
    * \param [in] imsi
    * \param [in] cellId
    */
-  typedef void (* CellSelectionTracedCallback)
-    (uint64_t imsi, uint16_t cellId);
+  typedef void (*CellSelectionTracedCallback) (uint64_t imsi, uint16_t cellId);
 
   /**
    * TracedCallback signature for imsi, cellId and rnti events.
@@ -352,8 +344,7 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (* ImsiCidRntiTracedCallback)
-    (uint64_t imsi, uint16_t cellId, uint16_t rnti);
+  typedef void (*ImsiCidRntiTracedCallback) (uint64_t imsi, uint16_t cellId, uint16_t rnti);
 
   /**
    * TracedCallback signature for MIBRecieved, Sib1Received and
@@ -364,8 +355,8 @@ public:
    * \param [in] rnti
    * \param [in] otherCid
    */
-  typedef void (* MibSibHandoverTracedCallback)
-    (uint64_t imsi, uint16_t cellId, uint16_t rnti, uint16_t otherCid);
+  typedef void (*MibSibHandoverTracedCallback) (uint64_t imsi, uint16_t cellId, uint16_t rnti,
+                                                uint16_t otherCid);
 
   /**
    * TracedCallback signature for state transition events.
@@ -376,18 +367,17 @@ public:
    * \param [in] oldState
    * \param [in] newState
    */
-  typedef void (* StateTracedCallback)
-    (uint64_t imsi, uint16_t cellId, uint16_t rnti,
-     State oldState, State newState);
+  typedef void (*StateTracedCallback) (uint64_t imsi, uint16_t cellId, uint16_t rnti,
+                                       State oldState, State newState);
 
   /**
-    * TracedCallback signature for secondary carrier configuration events.
-    *
-    * \param [in] Pointer to UE RRC
-    * \param [in] List of LteRrcSap::SCellToAddMod
-    */
-  typedef void (* SCarrierConfiguredTracedCallback)
-    (Ptr<LteUeRrc>, std::list<LteRrcSap::SCellToAddMod>);
+   * TracedCallback signature for secondary carrier configuration events.
+   *
+   * \param [in] Pointer to UE RRC
+   * \param [in] List of LteRrcSap::SCellToAddMod
+   */
+  typedef void (*SCarrierConfiguredTracedCallback) (Ptr<LteUeRrc>,
+                                                    std::list<LteRrcSap::SCellToAddMod>);
 
   /**
    * TracedCallback signature for in-sync and out-of-sync detection events.
@@ -399,8 +389,8 @@ public:
    * \param [in] type
    * \param [in] count
    */
-  typedef void (*PhySyncDetectionTracedCallback)
-      (uint64_t imsi, uint16_t rnti, uint16_t cellId, std::string type, uint16_t count);
+  typedef void (*PhySyncDetectionTracedCallback) (uint64_t imsi, uint16_t rnti, uint16_t cellId,
+                                                  std::string type, uint16_t count);
 
   /**
    * TracedCallback signature for imsi, cellId, rnti and counter for
@@ -411,13 +401,10 @@ public:
    * \param [in] rnti
    * \param [in] count
    */
-  typedef void (* ImsiCidRntiCountTracedCallback)
-  (uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t count);
-
+  typedef void (*ImsiCidRntiCountTracedCallback) (uint64_t imsi, uint16_t cellId, uint16_t rnti,
+                                                  uint8_t count);
 
 private:
-
-
   // PDCP SAP methods
   /**
    * Receive PDCP SDU function
@@ -477,8 +464,7 @@ private:
    * \param cellId the cell ID
    * \param msg LteRrcSap::MasterInformationBlock
    */
-  void DoRecvMasterInformationBlock (uint16_t cellId,
-                                     LteRrcSap::MasterInformationBlock msg);
+  void DoRecvMasterInformationBlock (uint16_t cellId, LteRrcSap::MasterInformationBlock msg);
   /**
    * Receive system information block type 1 function
    *
@@ -512,23 +498,24 @@ private:
    */
   void DoRecvRrcConnectionSetup (LteRrcSap::RrcConnectionSetup msg);
   /**
-   * Part of the RRC protocol. Implement the LteUeRrcSapProvider::RecvRrcConnectionReconfiguration interface.
-   * \param msg the LteRrcSap::RrcConnectionReconfiguration
+   * Part of the RRC protocol. Implement the LteUeRrcSapProvider::RecvRrcConnectionReconfiguration
+   * interface. \param msg the LteRrcSap::RrcConnectionReconfiguration
    */
   void DoRecvRrcConnectionReconfiguration (LteRrcSap::RrcConnectionReconfiguration msg);
   /**
-   * Part of the RRC protocol. Implement the LteUeRrcSapProvider::RecvRrcConnectionReestablishment interface.
-   * \param msg LteRrcSap::RrcConnectionReestablishment
+   * Part of the RRC protocol. Implement the LteUeRrcSapProvider::RecvRrcConnectionReestablishment
+   * interface. \param msg LteRrcSap::RrcConnectionReestablishment
    */
   void DoRecvRrcConnectionReestablishment (LteRrcSap::RrcConnectionReestablishment msg);
   /**
-   * Part of the RRC protocol. Implement the LteUeRrcSapProvider::RecvRrcConnectionReestablishmentReject interface.
-   * \param msg LteRrcSap::RrcConnectionReestablishmentReject
+   * Part of the RRC protocol. Implement the
+   * LteUeRrcSapProvider::RecvRrcConnectionReestablishmentReject interface. \param msg
+   * LteRrcSap::RrcConnectionReestablishmentReject
    */
   void DoRecvRrcConnectionReestablishmentReject (LteRrcSap::RrcConnectionReestablishmentReject msg);
   /**
-   * Part of the RRC protocol. Implement the LteUeRrcSapProvider::RecvRrcConnectionRelease interface.
-   * \param msg LteRrcSap::RrcConnectionRelease
+   * Part of the RRC protocol. Implement the LteUeRrcSapProvider::RecvRrcConnectionRelease
+   * interface. \param msg LteRrcSap::RrcConnectionRelease
    */
   void DoRecvRrcConnectionRelease (LteRrcSap::RrcConnectionRelease msg);
   /**
@@ -542,7 +529,6 @@ private:
    * \param noOfComponentCarriers the number of component carriers
    */
   void DoSetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
-
 
   // INTERNAL METHODS
 
@@ -652,8 +638,8 @@ private:
    *
    * \sa LteUeRrc::m_storedMeasValues
    */
-  void SaveUeMeasurements (uint16_t cellId, double rsrp, double rsrq,
-                           bool useLayer3Filtering, uint8_t componentCarrierId);
+  void SaveUeMeasurements (uint16_t cellId, double rsrp, double rsrq, bool useLayer3Filtering,
+                           uint8_t componentCarrierId);
 
   /**
    * \brief Evaluate the reporting criteria of a measurement identity and
@@ -723,7 +709,8 @@ private:
    * Apply radio resource config dedicated secondary carrier.
    * \param nonCec LteRrcSap::NonCriticalExtensionConfiguration
    */
-  void ApplyRadioResourceConfigDedicatedSecondaryCarrier (LteRrcSap::NonCriticalExtensionConfiguration nonCec);
+  void ApplyRadioResourceConfigDedicatedSecondaryCarrier (
+      LteRrcSap::NonCriticalExtensionConfiguration nonCec);
   /// Start connection function
   void StartConnection ();
   /**
@@ -805,7 +792,7 @@ private:
    * The `DataRadioBearerMap` attribute. List of UE RadioBearerInfo for Data
    * Radio Bearers by LCID.
    */
-  std::map <uint8_t, Ptr<LteDataRadioBearerInfo> > m_drbMap;
+  std::map<uint8_t, Ptr<LteDataRadioBearerInfo>> m_drbMap;
 
   /**
    * True if RLC SM is to be used, false if RLC UM/AM are to be used.
@@ -820,8 +807,8 @@ private:
   uint16_t m_dlBandwidth; /**< Downlink bandwidth in RBs. */
   uint16_t m_ulBandwidth; /**< Uplink bandwidth in RBs. */
 
-  uint32_t m_dlEarfcn;  /**< Downlink carrier frequency. */
-  uint32_t m_ulEarfcn;  /**< Uplink carrier frequency. */
+  uint32_t m_dlEarfcn; /**< Downlink carrier frequency. */
+  uint32_t m_ulEarfcn; /**< Uplink carrier frequency. */
   std::list<LteRrcSap::SCellToAddMod> m_sCellToAddModList; /**< Secondary carriers. */
 
   /**
@@ -902,7 +889,7 @@ private:
    * of secondary carriers received through RRC Connection Reconfiguration
    * message.
    */
-  TracedCallback<Ptr<LteUeRrc>, std::list<LteRrcSap::SCellToAddMod> > m_sCarrierConfiguredTrace;
+  TracedCallback<Ptr<LteUeRrc>, std::list<LteRrcSap::SCellToAddMod>> m_sCarrierConfiguredTrace;
   /**
    * The `Srb1Created` trace source. Fired when SRB1 is created, i.e.
    * the RLC and PDCP entities are created for logical channel = 1.
@@ -944,7 +931,6 @@ private:
 
   /// List of CSG ID which this UE entity has access to.
   uint32_t m_csgWhiteList;
-
 
   // INTERNAL DATA STRUCTURE RELATED TO UE MEASUREMENTS
 
@@ -1038,8 +1024,7 @@ private:
    *       function will also remove the related trigger from the
    *       #m_leavingTriggerQueue.
    */
-  void VarMeasReportListErase (uint8_t measId, ConcernedCells_t leavingCells,
-                               bool reportOnLeave);
+  void VarMeasReportListErase (uint8_t measId, ConcernedCells_t leavingCells, bool reportOnLeave);
 
   /**
    * \brief Remove the reporting entry of the given measurement identity from
@@ -1081,7 +1066,7 @@ private:
   /**
    * \brief Stored measure values per carrier.
    */
-  std::map<uint16_t, std::map <uint8_t, MeasValues> > m_storedMeasValuesPerCarrier;
+  std::map<uint16_t, std::map<uint8_t, MeasValues>> m_storedMeasValuesPerCarrier;
 
   /**
    * \brief Internal storage of the latest measurement results from all detected
@@ -1122,7 +1107,7 @@ private:
    * originates from. The enclosed event will run at the end of the
    * time-to-trigger and insert a *reporting entry* to #m_varMeasReportList.
    */
-  std::map<uint8_t, std::list<PendingTrigger_t> > m_enteringTriggerQueue;
+  std::map<uint8_t, std::list<PendingTrigger_t>> m_enteringTriggerQueue;
 
   /**
    * \brief List of triggers that were raised because leaving condition have
@@ -1134,7 +1119,7 @@ private:
    * time-to-trigger and remove the associated *reporting entry* from
    * #m_varMeasReportList.
    */
-  std::map<uint8_t, std::list<PendingTrigger_t> > m_leavingTriggerQueue;
+  std::map<uint8_t, std::list<PendingTrigger_t>> m_leavingTriggerQueue;
 
   /**
    * \brief Clear all the waiting triggers in #m_enteringTriggerQueue which are
@@ -1268,13 +1253,16 @@ private:
    */
   EventId m_radioLinkFailureDetected;
 
-  uint8_t m_noOfSyncIndications; ///< number of in-sync or out-of-sync indications coming from PHY layer
+  uint8_t
+      m_noOfSyncIndications; ///< number of in-sync or out-of-sync indications coming from PHY layer
 
-  bool m_leaveConnectedMode; ///< true if UE NAS ask UE RRC to leave connected mode, e.g., after RLF, i.e. T310 has expired
+  bool m_leaveConnectedMode; ///< true if UE NAS ask UE RRC to leave connected mode, e.g., after
+                             ///< RLF, i.e. T310 has expired
 
   uint16_t m_previousCellId; ///< the cell id of the previous cell UE was attached to
 
-  uint8_t m_connEstFailCountLimit; ///< the counter value for T300 timer expiration received from the eNB
+  uint8_t m_connEstFailCountLimit; ///< the counter value for T300 timer expiration received from
+                                   ///< the eNB
 
   uint8_t m_connEstFailCount; ///< the counter to count T300 timer expiration
   /**
@@ -1338,7 +1326,6 @@ public:
   uint16_t m_numberOfComponentCarriers;
 
 }; // end of class LteUeRrc
-
 
 } // namespace ns3
 

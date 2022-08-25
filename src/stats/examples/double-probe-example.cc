@@ -22,10 +22,10 @@
  * ns3::DoubleProbe.
  */
 
-#include <string>
-
 #include "ns3/core-module.h"
 #include "ns3/double-probe.h"
+
+#include <string>
 
 using namespace ns3;
 
@@ -44,6 +44,7 @@ public:
    */
   static TypeId GetTypeId (void);
   Emitter ();
+
 private:
   void DoInitialize (void);
 
@@ -52,9 +53,8 @@ private:
   /// Counts how many times this function is called.
   void Count (void);
 
-  TracedValue<double> m_counter;  //!< Sample counter, normally this would be integer type
+  TracedValue<double> m_counter; //!< Sample counter, normally this would be integer type
   Ptr<ExponentialRandomVariable> m_var; //!< Random number generator
-
 };
 
 NS_OBJECT_ENSURE_REGISTERED (Emitter);
@@ -63,14 +63,12 @@ TypeId
 Emitter::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Emitter")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<Emitter> ()
-    .AddTraceSource ("Counter",
-                     "sample counter",
-                     MakeTraceSourceAccessor (&Emitter::m_counter),
-                     "ns3::TracedValueCallback::Double")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<Emitter> ()
+                          .AddTraceSource ("Counter", "sample counter",
+                                           MakeTraceSourceAccessor (&Emitter::m_counter),
+                                           "ns3::TracedValueCallback::Double");
   return tid;
 }
 
@@ -121,7 +119,8 @@ NotifyViaProbe (std::string context, double oldVal, double newVal)
   NS_LOG_DEBUG ("context: " << context << " old " << oldVal << " new " << newVal);
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -134,7 +133,8 @@ int main (int argc, char *argv[])
   // The below shows typical functionality without a probe
   // (connect a sink function to a trace source)
   //
-  connected = emitter->TraceConnect ("Counter", "sample context", MakeCallback (&NotifyViaTraceSource));
+  connected
+      = emitter->TraceConnect ("Counter", "sample context", MakeCallback (&NotifyViaTraceSource));
   NS_ASSERT_MSG (connected, "Trace source not connected");
 
   //
@@ -176,7 +176,8 @@ int main (int argc, char *argv[])
   // The probe itself should generate output.  The context that we provide
   // to this probe (in this case, the probe name) will help to disambiguate
   // the source of the trace
-  connected = probe2->TraceConnect ("Output", "/Names/Probes/PathProbe/Output", MakeCallback (&NotifyViaProbe));
+  connected = probe2->TraceConnect ("Output", "/Names/Probes/PathProbe/Output",
+                                    MakeCallback (&NotifyViaProbe));
   NS_ASSERT_MSG (connected, "Trace source not connected to probe2 Output");
 
   //
@@ -191,7 +192,8 @@ int main (int argc, char *argv[])
   // The probe itself should generate output.  The context that we provide
   // to this probe (in this case, the probe name) will help to disambiguate
   // the source of the trace
-  connected = probe3->TraceConnect ("Output", "/Names/Probes/StaticallyAccessedProbe/Output", MakeCallback (&NotifyViaProbe));
+  connected = probe3->TraceConnect ("Output", "/Names/Probes/StaticallyAccessedProbe/Output",
+                                    MakeCallback (&NotifyViaProbe));
   NS_ASSERT_MSG (connected, "Trace source not connected to probe3 Output");
 
   // The Emitter object is not associated with an ns-3 node, so

@@ -18,11 +18,11 @@
  * Author: Joe Kopena (tjkopena@cs.drexel.edu)
  */
 
-#include "ns3/object.h"
-#include "ns3/log.h"
-
 #include "data-collector.h"
+
 #include "data-calculator.h"
+#include "ns3/log.h"
+#include "ns3/object.h"
 
 using namespace ns3;
 
@@ -30,12 +30,14 @@ NS_LOG_COMPONENT_DEFINE ("DataCollector");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataCollector::DataCollector() {
+DataCollector::DataCollector ()
+{
   NS_LOG_FUNCTION (this);
   // end DataCollector::DataCollector
 }
 
-DataCollector::~DataCollector() {
+DataCollector::~DataCollector ()
+{
   NS_LOG_FUNCTION (this);
   // end DataCollector::~DataCollector
 }
@@ -45,14 +47,15 @@ TypeId
 DataCollector::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DataCollector")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<DataCollector> ()
-    ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<DataCollector> ();
   return tid;
 }
 
-void DataCollector::DoDispose () {
+void
+DataCollector::DoDispose ()
+{
   NS_LOG_FUNCTION (this);
 
   m_calcList.clear ();
@@ -63,11 +66,8 @@ void DataCollector::DoDispose () {
 }
 
 void
-DataCollector::DescribeRun (std::string experiment,
-                            std::string strategy,
-                            std::string input,
-                            std::string runID,
-                            std::string description)
+DataCollector::DescribeRun (std::string experiment, std::string strategy, std::string input,
+                            std::string runID, std::string description)
 {
   NS_LOG_FUNCTION (this << experiment << strategy << input << runID << description);
 

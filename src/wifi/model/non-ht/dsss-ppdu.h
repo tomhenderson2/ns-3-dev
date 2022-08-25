@@ -23,8 +23,8 @@
 #ifndef DSSS_PPDU_H
 #define DSSS_PPDU_H
 
-#include "ns3/wifi-ppdu.h"
 #include "ns3/header.h"
+#include "ns3/wifi-ppdu.h"
 
 /**
  * \file
@@ -32,8 +32,8 @@
  * Declaration of ns3::DsssPpdu class.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 class WifiPsdu;
 
 /**
@@ -45,7 +45,6 @@ class WifiPsdu;
 class DsssPpdu : public WifiPpdu
 {
 public:
-
   /**
    * DSSS SIG PHY header.
    * See section 16.2.2 in IEEE 802.11-2016.
@@ -63,7 +62,7 @@ public:
     static TypeId GetTypeId (void);
 
     TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream &os) const override;
+    void Print (std::ostream& os) const override;
     uint32_t GetSerializedSize (void) const override;
     void Serialize (Buffer::Iterator start) const override;
     uint32_t Deserialize (Buffer::Iterator start) override;
@@ -94,9 +93,9 @@ public:
     uint16_t GetLength (void) const;
 
   private:
-    uint8_t m_rate;    ///< RATE field
+    uint8_t m_rate; ///< RATE field
     uint16_t m_length; ///< LENGTH field
-  }; //class DsssSigHeader
+  }; // class DsssSigHeader
 
   /**
    * Create a DSSS (HR/DSSS) PPDU.
@@ -107,8 +106,8 @@ public:
    * \param ppduDuration the transmission duration of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  DsssPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector,
-            uint16_t txCenterFreq, Time ppduDuration, uint64_t uid);
+  DsssPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t txCenterFreq,
+            Time ppduDuration, uint64_t uid);
   /**
    * Destructor for DsssPpdu.
    */
@@ -120,9 +119,9 @@ public:
 private:
   WifiTxVector DoGetTxVector (void) const override;
 
-  DsssSigHeader m_dsssSig;  //!< the DSSS SIG PHY header
-}; //class DsssPpdu
+  DsssSigHeader m_dsssSig; //!< the DSSS SIG PHY header
+}; // class DsssPpdu
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* DSSS_PPDU_H */

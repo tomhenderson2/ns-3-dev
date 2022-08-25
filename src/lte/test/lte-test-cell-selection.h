@@ -22,22 +22,20 @@
 #ifndef LTE_TEST_CELL_SELECTION_H
 #define LTE_TEST_CELL_SELECTION_H
 
-#include <ns3/test.h>
-#include <ns3/nstime.h>
-#include <ns3/node-container.h>
-#include <ns3/vector.h>
 #include <ns3/lte-ue-rrc.h>
+#include <ns3/node-container.h>
+#include <ns3/nstime.h>
+#include <ns3/test.h>
+#include <ns3/vector.h>
 #include <vector>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 class LteUeNetDevice;
 
 }
 
 using namespace ns3;
-
 
 /**
  * \brief Test suite for executing the cell selection test cases in without-EPC
@@ -50,9 +48,6 @@ class LteCellSelectionTestSuite : public TestSuite
 public:
   LteCellSelectionTestSuite ();
 };
-
-
-
 
 /**
  * \ingroup lte
@@ -68,19 +63,23 @@ public:
    */
   struct UeSetup_t
   {
-    Vector position; ///< The position, relative to the inter site distance, where the UE will be spawned in the simulation.
+    Vector position; ///< The position, relative to the inter site distance, where the UE will be
+                     ///< spawned in the simulation.
     bool isCsgMember; ///< Whether UE is allowed access to CSG cell.
     Time checkPoint; ///< The time in simulation when the UE is verified by the test script.
-    uint16_t expectedCellId1; ///< The cell ID that the UE is expected to attach to (0 means that the UE should not attach to any cell).
-    uint16_t expectedCellId2; ///< An alternative cell ID that the UE is expected to attach to (0 means that this no alternative cell is expected).
+    uint16_t expectedCellId1; ///< The cell ID that the UE is expected to attach to (0 means that
+                              ///< the UE should not attach to any cell).
+    uint16_t expectedCellId2; ///< An alternative cell ID that the UE is expected to attach to (0
+                              ///< means that this no alternative cell is expected).
     /**
      * \brief UE test setup function.
      * \param relPosX relative position to the inter site distance in X
      * \param relPosY relative position to the inter site distance in Y
      * \param isCsgMember if true, simulation is allowed access to CSG cell
      * \param checkPoint the time in the simulation when the UE is verified
-     * \param expectedCellId1 ///< The cell ID that the UE is expected to attach to (0 means that the UE should not attach to any cell).
-     * \param expectedCellId2 ///< An alternative cell ID that the UE is expected to attach to (0 means that this no alternative cell is expected).
+     * \param expectedCellId1 ///< The cell ID that the UE is expected to attach to (0 means that
+     * the UE should not attach to any cell). \param expectedCellId2 ///< An alternative cell ID
+     * that the UE is expected to attach to (0 means that this no alternative cell is expected).
      */
     UeSetup_t (double relPosX, double relPosY, bool isCsgMember, Time checkPoint,
                uint16_t expectedCellId1, uint16_t expectedCellId2);
@@ -98,8 +97,7 @@ public:
    * \param rngRun the number of run to be used by the random number generator
    */
   LteCellSelectionTestCase (std::string name, bool isEpcMode, bool isIdealRrc,
-                            double interSiteDistance,
-                            std::vector<UeSetup_t> ueSetupList,
+                            double interSiteDistance, std::vector<UeSetup_t> ueSetupList,
                             uint64_t rngRun);
 
   virtual ~LteCellSelectionTestCase ();
@@ -118,8 +116,7 @@ private:
    * \param expectedCellId1 the first cell ID
    * \param expectedCellId2 the second cell ID
    */
-  void CheckPoint (Ptr<LteUeNetDevice> ueDev, uint16_t expectedCellId1,
-                   uint16_t expectedCellId2);
+  void CheckPoint (Ptr<LteUeNetDevice> ueDev, uint16_t expectedCellId1, uint16_t expectedCellId2);
 
   /**
    * \brief State transition callback function
@@ -130,8 +127,7 @@ private:
    * \param oldState the old state
    * \param newState the new state
    */
-  void StateTransitionCallback (std::string context, uint64_t imsi,
-                                uint16_t cellId, uint16_t rnti,
+  void StateTransitionCallback (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
                                 LteUeRrc::State oldState, LteUeRrc::State newState);
   /**
    * \brief Initial cell selection end ok callback function
@@ -139,16 +135,14 @@ private:
    * \param imsi the IMSI
    * \param cellId the cell ID
    */
-  void InitialCellSelectionEndOkCallback (std::string context, uint64_t imsi,
-                                          uint16_t cellId);
+  void InitialCellSelectionEndOkCallback (std::string context, uint64_t imsi, uint16_t cellId);
   /**
    * \brief Initial cell selection end error callback function
    * \param context the context string
    * \param imsi the IMSI
    * \param cellId the cell ID
    */
-  void InitialCellSelectionEndErrorCallback (std::string context, uint64_t imsi,
-                                             uint16_t cellId);
+  void InitialCellSelectionEndErrorCallback (std::string context, uint64_t imsi, uint16_t cellId);
   /**
    * \brief Connection established callback function
    * \param context the context string
@@ -156,8 +150,8 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionEstablishedCallback (std::string context, uint64_t imsi,
-                                      uint16_t cellId, uint16_t rnti);
+  void ConnectionEstablishedCallback (std::string context, uint64_t imsi, uint16_t cellId,
+                                      uint16_t rnti);
 
   bool m_isEpcMode; ///< whether the LTE configuration in test is using EPC
   bool m_isIdealRrc; ///< whether the LTE is configured to use ideal RRC

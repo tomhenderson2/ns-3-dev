@@ -21,12 +21,11 @@
 #ifndef IPV4_PACKET_INFO_TAG_H
 #define IPV4_PACKET_INFO_TAG_H
 
-#include "ns3/tag.h"
 #include "ns3/ipv4-address.h"
+#include "ns3/tag.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 class Node;
 class Packet;
 
@@ -100,7 +99,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   // Linux IP_PKTINFO ip(7) implementation
@@ -112,8 +111,8 @@ private:
   //                                   address */
   // };
 
-  Ipv4Address m_addr;     //!< Header destination address
-  uint32_t m_ifindex;     //!< interface index
+  Ipv4Address m_addr; //!< Header destination address
+  uint32_t m_ifindex; //!< interface index
 
   // Used for IP_RECVTTL, though not implemented yet.
   uint8_t m_ttl; //!< Time to Live

@@ -23,14 +23,14 @@
 
 #include "ns3/dpdk-net-device.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("DpdkNetDeviceHelper");
 
 DpdkNetDeviceHelper::DpdkNetDeviceHelper ()
-  : m_lCoreList ("0,1"),
-    m_pmdLibrary ("librte_pmd_e1000.so"),
-    m_dpdkDriver ("uio_pci_generic")
+    : m_lCoreList ("0,1")
+    , m_pmdLibrary ("librte_pmd_e1000.so")
+    , m_dpdkDriver ("uio_pci_generic")
 {
   NS_LOG_FUNCTION (this);
   SetTypeId ("ns3::DpdkNetDevice");
@@ -63,7 +63,7 @@ DpdkNetDeviceHelper::InstallPriv (Ptr<Node> node) const
   dpdkDevice->SetDeviceName (m_deviceName);
 
   // Set EAL arguments
-  char **ealArgv = new char*[20];
+  char** ealArgv = new char*[20];
 
   // arg[0] is program name (optional)
   ealArgv[0] = new char[20];

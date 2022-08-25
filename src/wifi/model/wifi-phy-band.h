@@ -23,8 +23,8 @@
 
 #include <iostream>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wifi
  * Identifies the PHY band.
@@ -42,13 +42,14 @@ enum WifiPhyBand
 };
 
 /**
-* \brief Stream insertion operator.
-*
-* \param os the stream
-* \param band the band
-* \returns a reference to the stream
-*/
-inline std::ostream& operator<< (std::ostream& os, WifiPhyBand band)
+ * \brief Stream insertion operator.
+ *
+ * \param os the stream
+ * \param band the band
+ * \returns a reference to the stream
+ */
+inline std::ostream&
+operator<< (std::ostream& os, WifiPhyBand band)
 {
   switch (band)
     {
@@ -63,6 +64,6 @@ inline std::ostream& operator<< (std::ostream& os, WifiPhyBand band)
     }
 }
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_PHY_BAND_H */

@@ -18,34 +18,34 @@
  * Author: Alberto Gallegos Ramonet <ramonet@fc.ritsumei.ac.jp>
  */
 
-
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lr-wpan-module.h"
 #include "ns3/mobility-module.h"
-#include "ns3/spectrum-module.h"
 #include "ns3/propagation-module.h"
 #include "ns3/sixlowpan-module.h"
-#include "ns3/lr-wpan-module.h"
+#include "ns3/spectrum-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
-
-static void dataSentMacConfirm (McpsDataConfirmParams params)
+static void
+dataSentMacConfirm (McpsDataConfirmParams params)
 {
   // In the case of transmissions with the Ack flag activated, the transaction is only
   // successful if the Ack was received.
   if (params.m_status == LrWpanMcpsDataConfirmStatus::IEEE_802_15_4_SUCCESS)
     {
-      NS_LOG_UNCOND ("**********" << Simulator::Now ().As (Time::S) << " | Transmission successfully sent");
+      NS_LOG_UNCOND ("**********" << Simulator::Now ().As (Time::S)
+                                  << " | Transmission successfully sent");
     }
 }
 
-
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
-
   bool verbose = false;
 
   CommandLine cmd (__FILE__);
@@ -62,19 +62,15 @@ int main (int argc, char** argv)
       LogComponentEnable ("Ping6Application", LOG_LEVEL_INFO);
     }
 
-
   NodeContainer nodes;
   nodes.Create (2);
 
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (20),
-                                 "DeltaY", DoubleValue (20),
-                                 "GridWidth", UintegerValue (3),
-                                 "LayoutType", StringValue ("RowFirst"));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (0.0), "MinY",
+                                 DoubleValue (0.0), "DeltaX", DoubleValue (20), "DeltaY",
+                                 DoubleValue (20), "GridWidth", UintegerValue (3), "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (nodes);
 
@@ -90,7 +86,6 @@ int main (int argc, char** argv)
   dev1->GetMac ()->SetMcpsDataConfirmCallback (cb1);
   dev2->GetMac ()->SetMcpsDataConfirmCallback (cb1);
 
-
   // Fake PAN association, coordinator assignment, short address assignment and initialization
   // of beacon-enabled mode in 802.15.4-2011.
   // This is needed because the lr-wpan module does not provide (yet)
@@ -99,9 +94,9 @@ int main (int argc, char** argv)
   // AssociateToBeaconPan (devices, PAN ID, Coordinator Address, Beacon Order, Superframe Order)
 
   // Must be careful not setting the beacon order (BO) and the superframe order (SO) too far apart
-  // or the ping reply (ICMPV6 echo reply) can time out during the inactive period of the superframe.
-  // A full time table of the BO/SO time equivalence can be found at the end of this document.
-  // The current configuration is BO = 14, SO = 13 :
+  // or the ping reply (ICMPV6 echo reply) can time out during the inactive period of the
+  // superframe. A full time table of the BO/SO time equivalence can be found at the end of this
+  // document. The current configuration is BO = 14, SO = 13 :
 
   //           Contention Access Period (CAP)                           Inactive
   //              (125.82912 secs)                                     (125.82088)
@@ -110,8 +105,7 @@ int main (int argc, char** argv)
   //                            Beacon Interval = 251.65 secs
   //   |-----------------------------------------------------------------------------------------|
 
-  lrWpanHelper.AssociateToBeaconPan (lrwpanDevices, 0, Mac16Address ("00:01"), 14,13);
-
+  lrWpanHelper.AssociateToBeaconPan (lrwpanDevices, 0, Mac16Address ("00:01"), 14, 13);
 
   InternetStackHelper internetv6;
   internetv6.Install (nodes);
@@ -123,7 +117,6 @@ int main (int argc, char** argv)
   ipv6.SetBase (Ipv6Address ("2001:2::"), Ipv6Prefix (64));
   Ipv6InterfaceContainer deviceInterfaces;
   deviceInterfaces = ipv6.Assign (devices);
-
 
   // Send ping packets after the 2nd second of the simulation during the
   // first 8 seconds of the CAP in the incoming superframe
@@ -148,12 +141,10 @@ int main (int argc, char** argv)
   lrWpanHelper.EnableAsciiAll (ascii.CreateFileStream ("Ping-6LoW-lr-wpan-beacon.tr"));
   lrWpanHelper.EnablePcapAll (std::string ("Ping-6LoW-lr-wpan-beacon"), true);
 
-
   Simulator::Stop (Seconds (600));
 
   Simulator::Run ();
   Simulator::Destroy ();
-
 }
 
 // BO/SO values to time equivalence

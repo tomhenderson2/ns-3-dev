@@ -19,25 +19,26 @@
  */
 
 #include "aodv-regression.h"
-#include "bug-772.h"
 
-#include "ns3/simulator.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
+#include "bug-772.h"
+#include "ns3/abort.h"
+#include "ns3/aodv-helper.h"
 #include "ns3/boolean.h"
-#include "ns3/yans-wifi-helper.h"
+#include "ns3/config.h"
+#include "ns3/double.h"
+#include "ns3/icmpv4.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/abort.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
 #include "ns3/pcap-file.h"
-#include "ns3/aodv-helper.h"
-#include "ns3/config.h"
 #include "ns3/pcap-test.h"
 #include "ns3/rng-seed-manager.h"
-#include "ns3/icmpv4.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-helper.h"
+
 #include <sstream>
 
 using namespace ns3;
@@ -51,18 +52,20 @@ using namespace ns3;
 class AodvRegressionTestSuite : public TestSuite
 {
 public:
-  AodvRegressionTestSuite () : TestSuite ("routing-aodv-regression", SYSTEM)
+  AodvRegressionTestSuite ()
+      : TestSuite ("routing-aodv-regression", SYSTEM)
   {
     SetDataDir (NS_TEST_SOURCEDIR);
     // General RREQ-RREP-RRER test case
     AddTestCase (new ChainRegressionTest ("aodv-chain-regression-test"), TestCase::QUICK);
     // \bugid{606} test case, should crash if bug is not fixed
-    AddTestCase (new ChainRegressionTest ("bug-606-test", Seconds (10), 3, Seconds (1)), TestCase::QUICK);
+    AddTestCase (new ChainRegressionTest ("bug-606-test", Seconds (10), 3, Seconds (1)),
+                 TestCase::QUICK);
     // \bugid{772} UDP test case
-    AddTestCase (new Bug772ChainTest ("udp-chain-test", "ns3::UdpSocketFactory", Seconds (3), 10), TestCase::QUICK);
+    AddTestCase (new Bug772ChainTest ("udp-chain-test", "ns3::UdpSocketFactory", Seconds (3), 10),
+                 TestCase::QUICK);
   }
 } g_aodvRegressionTestSuite; ///< the test suite
-
 
 /**
  * \ingroup aodv-test
@@ -70,15 +73,16 @@ public:
  *
  * \brief Chain Regression Test
  */
-ChainRegressionTest::ChainRegressionTest (const char * const prefix, Time t, uint32_t size, Time arpAliveTimeout)
-  : TestCase ("AODV chain regression test"),
-    m_nodes (0),
-    m_prefix (prefix),
-    m_time (t),
-    m_size (size),
-    m_step (120),
-    m_arpAliveTimeout (arpAliveTimeout),
-    m_seq (0)
+ChainRegressionTest::ChainRegressionTest (const char* const prefix, Time t, uint32_t size,
+                                          Time arpAliveTimeout)
+    : TestCase ("AODV chain regression test")
+    , m_nodes (0)
+    , m_prefix (prefix)
+    , m_time (t)
+    , m_size (size)
+    , m_step (120)
+    , m_arpAliveTimeout (arpAliveTimeout)
+    , m_seq (0)
 {
 }
 
@@ -146,13 +150,10 @@ ChainRegressionTest::CreateNodes ()
   m_nodes = new NodeContainer;
   m_nodes->Create (m_size);
   MobilityHelper mobility;
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (m_step),
-                                 "DeltaY", DoubleValue (0),
-                                 "GridWidth", UintegerValue (m_size),
-                                 "LayoutType", StringValue ("RowFirst"));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (0.0), "MinY",
+                                 DoubleValue (0.0), "DeltaX", DoubleValue (m_step), "DeltaY",
+                                 DoubleValue (0), "GridWidth", UintegerValue (m_size), "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (*m_nodes);
 }
@@ -174,7 +175,9 @@ ChainRegressionTest::CreateDevices ()
   wifiPhy.SetErrorRateModel ("ns3::YansErrorRateModel");
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211a);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue ("OfdmRate6Mbps"), "RtsCtsThreshold", StringValue ("2200"));
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode",
+                                StringValue ("OfdmRate6Mbps"), "RtsCtsThreshold",
+                                StringValue ("2200"));
   NetDeviceContainer devices = wifi.Install (wifiPhy, wifiMac, *m_nodes);
 
   // Assign fixed stream numbers to wifi and channel random variables
@@ -195,14 +198,16 @@ ChainRegressionTest::CreateDevices ()
   NS_TEST_ASSERT_MSG_EQ (streamsUsed, (devices.GetN () * 5) + m_size, "Stream assignment mismatch");
   streamsUsed += aodv.AssignStreams (*m_nodes, streamsUsed);
   // AODV uses m_size more streams
-  NS_TEST_ASSERT_MSG_EQ (streamsUsed, ((devices.GetN () * 5) + (2 * m_size)), "Stream assignment mismatch");
+  NS_TEST_ASSERT_MSG_EQ (streamsUsed, ((devices.GetN () * 5) + (2 * m_size)),
+                         "Stream assignment mismatch");
 
   Ipv4AddressHelper address;
   address.SetBase ("10.1.1.0", "255.255.255.0");
   Ipv4InterfaceContainer interfaces = address.Assign (devices);
 
   // 3. Setup ping
-  m_socket = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::Ipv4RawSocketFactory"));
+  m_socket
+      = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::Ipv4RawSocketFactory"));
   m_socket->SetAttribute ("Protocol", UintegerValue (1)); // icmp
   InetSocketAddress src = InetSocketAddress (Ipv4Address::GetAny (), 0);
   m_socket->Bind (src);

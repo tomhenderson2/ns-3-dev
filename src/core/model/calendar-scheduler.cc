@@ -20,14 +20,16 @@
  */
 
 #include "calendar-scheduler.h"
-#include "event-impl.h"
-#include "type-id.h"
-#include "boolean.h"
-#include <utility>
-#include <string>
-#include <list>
+
 #include "assert.h"
+#include "boolean.h"
+#include "event-impl.h"
 #include "log.h"
+#include "type-id.h"
+
+#include <list>
+#include <string>
+#include <utility>
 
 /**
  * \file
@@ -35,8 +37,8 @@
  * ns3::CalendarScheduler class implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("CalendarScheduler");
 
 NS_OBJECT_ENSURE_REGISTERED (CalendarScheduler);
@@ -45,16 +47,13 @@ TypeId
 CalendarScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::CalendarScheduler")
-    .SetParent<Scheduler> ()
-    .SetGroupName ("Core")
-    .AddConstructor<CalendarScheduler> ()
-    .AddAttribute ("Reverse",
-                   "Store events in reverse chronological order",
-                   TypeId::ATTR_CONSTRUCT,
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&CalendarScheduler::SetReverse),
-                   MakeBooleanChecker ())
-  ;
+                          .SetParent<Scheduler> ()
+                          .SetGroupName ("Core")
+                          .AddConstructor<CalendarScheduler> ()
+                          .AddAttribute ("Reverse", "Store events in reverse chronological order",
+                                         TypeId::ATTR_CONSTRUCT, BooleanValue (false),
+                                         MakeBooleanAccessor (&CalendarScheduler::SetReverse),
+                                         MakeBooleanChecker ());
   return tid;
 }
 
@@ -67,7 +66,7 @@ CalendarScheduler::CalendarScheduler ()
 CalendarScheduler::~CalendarScheduler ()
 {
   NS_LOG_FUNCTION (this);
-  delete [] m_buckets;
+  delete[] m_buckets;
   m_buckets = 0;
 }
 void
@@ -78,42 +77,22 @@ CalendarScheduler::SetReverse (bool reverse)
 
   if (m_reverse)
     {
-      NextEvent = [] (Bucket & bucket) -> Scheduler::Event &
-        {
-          return bucket.back ();
-        };
-      Order = [](const EventKey & a, const EventKey & b) -> bool
-        {
-          return a > b;
-        };
-      Pop = [] (Bucket & bucket) -> void
-        {
-          bucket.pop_back ();
-        };
+      NextEvent = [] (Bucket& bucket) -> Scheduler::Event& { return bucket.back (); };
+      Order = [] (const EventKey& a, const EventKey& b) -> bool { return a > b; };
+      Pop = [] (Bucket& bucket) -> void { bucket.pop_back (); };
     }
   else
     {
-      NextEvent = [](Bucket & bucket) -> Scheduler::Event &
-        {
-          return bucket.front ();
-        };
-      Order = [](const EventKey & a, const EventKey & b) -> bool
-        {
-          return a < b;
-        };
-      Pop = [] (Bucket & bucket) -> void
-        {
-          bucket.pop_front ();
-        };
+      NextEvent = [] (Bucket& bucket) -> Scheduler::Event& { return bucket.front (); };
+      Order = [] (const EventKey& a, const EventKey& b) -> bool { return a < b; };
+      Pop = [] (Bucket& bucket) -> void { bucket.pop_front (); };
     }
 }
 void
-CalendarScheduler::Init (uint32_t nBuckets,
-                         uint64_t width,
-                         uint64_t startPrio)
+CalendarScheduler::Init (uint32_t nBuckets, uint64_t width, uint64_t startPrio)
 {
   NS_LOG_FUNCTION (this << nBuckets << width << startPrio);
-  m_buckets = new Bucket [nBuckets];
+  m_buckets = new Bucket[nBuckets];
   m_nBuckets = nBuckets;
   m_width = width;
   m_lastPrio = startPrio;
@@ -143,7 +122,7 @@ CalendarScheduler::Hash (uint64_t ts) const
 }
 
 void
-CalendarScheduler::DoInsert (const Event &ev)
+CalendarScheduler::DoInsert (const Event& ev)
 {
   NS_LOG_FUNCTION (this << ev.key.m_ts << ev.key.m_uid);
   // calculate bucket index.
@@ -154,7 +133,7 @@ CalendarScheduler::DoInsert (const Event &ev)
   Bucket::iterator end = m_buckets[bucket].end ();
   for (Bucket::iterator i = m_buckets[bucket].begin (); i != end; ++i)
     {
-      if (Order (ev.key, i->key) )
+      if (Order (ev.key, i->key))
         {
           m_buckets[bucket].insert (i, ev);
           return;
@@ -164,7 +143,7 @@ CalendarScheduler::DoInsert (const Event &ev)
 }
 
 void
-CalendarScheduler::Insert (const Event &ev)
+CalendarScheduler::Insert (const Event& ev)
 {
   NS_LOG_FUNCTION (this << &ev);
   DoInsert (ev);
@@ -266,16 +245,15 @@ CalendarScheduler::RemoveNext (void)
   NS_ASSERT (!IsEmpty ());
 
   Scheduler::Event ev = DoRemoveNext ();
-  NS_LOG_LOGIC ("remove ts=" << ev.key.m_ts <<
-                ", key=" << ev.key.m_uid <<
-                ", from bucket=" << m_lastBucket);
+  NS_LOG_LOGIC ("remove ts=" << ev.key.m_ts << ", key=" << ev.key.m_uid
+                             << ", from bucket=" << m_lastBucket);
   m_qSize--;
   ResizeDown ();
   return ev;
 }
 
 void
-CalendarScheduler::Remove (const Event &ev)
+CalendarScheduler::Remove (const Event& ev)
 {
   NS_LOG_FUNCTION (this << &ev);
   NS_ASSERT (!IsEmpty ());
@@ -303,8 +281,7 @@ CalendarScheduler::ResizeUp (void)
 {
   NS_LOG_FUNCTION (this);
 
-  if (m_qSize > m_nBuckets * 2
-      && m_nBuckets < 32768)
+  if (m_qSize > m_nBuckets * 2 && m_nBuckets < 32768)
     {
       Resize (m_nBuckets * 2);
     }
@@ -356,8 +333,7 @@ CalendarScheduler::CalculateNewWidth (void)
       samples.push_back (DoRemoveNext ());
     }
   // put them back
-  for (std::list<Scheduler::Event>::const_iterator i = samples.begin ();
-       i != samples.end (); ++i)
+  for (std::list<Scheduler::Event>::const_iterator i = samples.begin (); i != samples.end (); ++i)
     {
       DoInsert (*i);
     }
@@ -404,7 +380,7 @@ CalendarScheduler::DoResize (uint32_t newSize, uint64_t newWidth)
 {
   NS_LOG_FUNCTION (this << newSize << newWidth);
 
-  Bucket *oldBuckets = m_buckets;
+  Bucket* oldBuckets = m_buckets;
   uint32_t oldNBuckets = m_nBuckets;
   Init (newSize, newWidth, m_lastPrio);
 
@@ -416,7 +392,7 @@ CalendarScheduler::DoResize (uint32_t newSize, uint64_t newWidth)
           DoInsert (*j);
         }
     }
-  delete [] oldBuckets;
+  delete[] oldBuckets;
 }
 void
 CalendarScheduler::Resize (uint32_t newSize)

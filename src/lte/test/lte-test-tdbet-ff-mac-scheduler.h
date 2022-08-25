@@ -26,9 +26,7 @@
 #include "ns3/simulator.h"
 #include "ns3/test.h"
 
-
 using namespace ns3;
-
 
 /**
  * \ingroup lte-test
@@ -54,7 +52,8 @@ public:
    * \param thrRefUl UL reference throughput
    * \param errorModelEnabled indicates whether the error model is enabled
    */
-  LenaTdBetFfMacSchedulerTestCase1 (uint16_t nUser, double dist, double thrRefDl, double thrRefUl,bool errorModelEnabled);
+  LenaTdBetFfMacSchedulerTestCase1 (uint16_t nUser, double dist, double thrRefDl, double thrRefUl,
+                                    bool errorModelEnabled);
   virtual ~LenaTdBetFfMacSchedulerTestCase1 ();
 
 private:
@@ -73,7 +72,6 @@ private:
   bool m_errorModelEnabled; ///< indicates whether the error model is enabled
 };
 
-
 /**
  * \ingroup lte-test
  * \ingroup tests
@@ -91,7 +89,9 @@ public:
    * \param estThrTdBetUl UL reference throughput
    * \param errorModelEnabled indicates whether the error model is enabled
    */
-  LenaTdBetFfMacSchedulerTestCase2 (std::vector<double> dist, std::vector<uint32_t> achievableRateDl, std::vector<uint32_t> estThrTdBetUl, bool errorModelEnabled);
+  LenaTdBetFfMacSchedulerTestCase2 (std::vector<double> dist,
+                                    std::vector<uint32_t> achievableRateDl,
+                                    std::vector<uint32_t> estThrTdBetUl, bool errorModelEnabled);
   virtual ~LenaTdBetFfMacSchedulerTestCase2 ();
 
 private:
@@ -109,8 +109,6 @@ private:
   std::vector<uint32_t> m_estThrTdBetUl; ///< etimated TDBET UL throughput
   bool m_errorModelEnabled; ///< indicates whether the error model is enabled
 };
-
-
 
 /**
  * \ingroup lte-test

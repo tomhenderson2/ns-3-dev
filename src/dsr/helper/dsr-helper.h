@@ -32,16 +32,16 @@
 #ifndef DSR_HELPER_H
 #define DSR_HELPER_H
 
-#include "ns3/node-container.h"
-#include "ns3/object-factory.h"
 #include "ns3/dsr-routing.h"
-#include "ns3/node.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/tcp-l4-protocol.h"
 #include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/object-factory.h"
+#include "ns3/tcp-l4-protocol.h"
+#include "ns3/udp-l4-protocol.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup dsr
  *
@@ -60,14 +60,14 @@ public:
   ~DsrHelper ();
 
   // Delete assignment operator to avoid misuse
-  DsrHelper &operator= (const DsrHelper &) = delete;
+  DsrHelper& operator= (const DsrHelper&) = delete;
 
   /**
    * \brief Construct an DsrHelper from another previously initialized instance
    * (Copy Constructor).
    * \param o object to copy from
    */
-  DsrHelper (const DsrHelper &o);
+  DsrHelper (const DsrHelper& o);
   /**
    * \returns pointer to clone of this DsrHelper
    *
@@ -85,7 +85,8 @@ public:
    * \param name the node on which the routing protocol will run
    * \param value newly-created L4 protocol
    */
-  void Set (std::string name, const AttributeValue &value);
+  void Set (std::string name, const AttributeValue& value);
+
 private:
   ObjectFactory m_agentFactory; ///< DSR factory
 };

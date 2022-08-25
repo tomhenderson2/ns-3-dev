@@ -20,36 +20,36 @@
  *           Tom Henderson <tomhend@u.washington.edu>
  */
 
+#include "pfifo-fast-queue-disc.h"
+
 #include "ns3/log.h"
 #include "ns3/object-factory.h"
 #include "ns3/queue.h"
 #include "ns3/socket.h"
-#include "pfifo-fast-queue-disc.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PfifoFastQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (PfifoFastQueueDisc);
 
-TypeId PfifoFastQueueDisc::GetTypeId (void)
+TypeId
+PfifoFastQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PfifoFastQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<PfifoFastQueueDisc> ()
-    .AddAttribute ("MaxSize",
-                   "The maximum number of packets accepted by this queue disc.",
-                   QueueSizeValue (QueueSize ("1000p")),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PfifoFastQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<PfifoFastQueueDisc> ()
+            .AddAttribute ("MaxSize", "The maximum number of packets accepted by this queue disc.",
+                           QueueSizeValue (QueueSize ("1000p")),
+                           MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                           MakeQueueSizeChecker ());
   return tid;
 }
 
 PfifoFastQueueDisc::PfifoFastQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::MULTIPLE_QUEUES, QueueSizeUnit::PACKETS)
+    : QueueDisc (QueueDiscSizePolicy::MULTIPLE_QUEUES, QueueSizeUnit::PACKETS)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -59,7 +59,8 @@ PfifoFastQueueDisc::~PfifoFastQueueDisc ()
   NS_LOG_FUNCTION (this);
 }
 
-const uint32_t PfifoFastQueueDisc::prio2band[16] = {1, 2, 2, 2, 1, 2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1};
+const uint32_t PfifoFastQueueDisc::prio2band[16]
+    = { 1, 2, 2, 2, 1, 2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
 
 bool
 PfifoFastQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
@@ -109,7 +110,8 @@ PfifoFastQueueDisc::DoDequeue (void)
       if ((item = GetInternalQueue (i)->Dequeue ()))
         {
           NS_LOG_LOGIC ("Popped from band " << i << ": " << item);
-          NS_LOG_LOGIC ("Number packets band " << i << ": " << GetInternalQueue (i)->GetNPackets ());
+          NS_LOG_LOGIC ("Number packets band " << i << ": "
+                                               << GetInternalQueue (i)->GetNPackets ());
           return item;
         }
     }
@@ -130,7 +132,8 @@ PfifoFastQueueDisc::DoPeek (void)
       if ((item = GetInternalQueue (i)->Peek ()))
         {
           NS_LOG_LOGIC ("Peeked from band " << i << ": " << item);
-          NS_LOG_LOGIC ("Number packets band " << i << ": " << GetInternalQueue (i)->GetNPackets ());
+          NS_LOG_LOGIC ("Number packets band " << i << ": "
+                                               << GetInternalQueue (i)->GetNPackets ());
           return item;
         }
     }
@@ -172,9 +175,9 @@ PfifoFastQueueDisc::CheckConfig (void)
       return false;
     }
 
-  if (GetInternalQueue (0)-> GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS ||
-      GetInternalQueue (1)-> GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS ||
-      GetInternalQueue (2)-> GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS)
+  if (GetInternalQueue (0)->GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS
+      || GetInternalQueue (1)->GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS
+      || GetInternalQueue (2)->GetMaxSize ().GetUnit () != QueueSizeUnit::PACKETS)
     {
       NS_LOG_ERROR ("PfifoFastQueueDisc needs 3 internal queues operating in packet mode");
       return false;
@@ -184,7 +187,8 @@ PfifoFastQueueDisc::CheckConfig (void)
     {
       if (GetInternalQueue (i)->GetMaxSize () < GetMaxSize ())
         {
-          NS_LOG_ERROR ("The capacity of some internal queue(s) is less than the queue disc capacity");
+          NS_LOG_ERROR (
+              "The capacity of some internal queue(s) is less than the queue disc capacity");
           return false;
         }
     }

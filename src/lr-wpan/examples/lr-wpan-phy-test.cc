@@ -17,15 +17,15 @@
  *
  * Author: Gary Pei <guangyu.pei@boeing.com>
  */
-#include <ns3/log.h>
-#include <ns3/test.h>
 #include <ns3/command-line.h>
-#include <ns3/packet.h>
-#include <ns3/lr-wpan-phy.h>
+#include <ns3/constant-position-mobility-model.h>
+#include <ns3/log.h>
 #include <ns3/lr-wpan-mac.h>
+#include <ns3/lr-wpan-phy.h>
+#include <ns3/packet.h>
 #include <ns3/simulator.h>
 #include <ns3/single-model-spectrum-channel.h>
-#include <ns3/constant-position-mobility-model.h>
+#include <ns3/test.h>
 
 using namespace ns3;
 
@@ -36,8 +36,7 @@ using namespace ns3;
 void
 GetSetTRXStateConfirm (LrWpanPhyEnumeration status)
 {
-  NS_LOG_UNCOND ("At: " << Simulator::Now ()
-                        << " Received Set TRX Confirm: " << status);
+  NS_LOG_UNCOND ("At: " << Simulator::Now () << " Received Set TRX Confirm: " << status);
 }
 
 /**
@@ -47,13 +46,10 @@ GetSetTRXStateConfirm (LrWpanPhyEnumeration status)
  * \param lqi link quality indication
  */
 void
-ReceivePdDataIndication (uint32_t psduLength,
-                         Ptr<Packet> p,
-                         uint8_t lqi)
+ReceivePdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
 {
-  NS_LOG_UNCOND ("At: " << Simulator::Now ()
-                        << " Received frame size: " << psduLength << " LQI: " <<
-                 (uint16_t) lqi);
+  NS_LOG_UNCOND ("At: " << Simulator::Now () << " Received frame size: " << psduLength
+                        << " LQI: " << (uint16_t)lqi);
 }
 
 /**
@@ -69,8 +65,8 @@ SendOnePacket (Ptr<LrWpanPhy> sender, Ptr<LrWpanPhy> receiver)
   sender->PdDataRequest (p->GetSize (), p);
 }
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -89,11 +85,12 @@ int main (int argc, char *argv[])
   channel->AddRx (receiver);
 
   // CONFIGURE MOBILITY
-  Ptr<ConstantPositionMobilityModel> senderMobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> senderMobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   sender->SetMobility (senderMobility);
-  Ptr<ConstantPositionMobilityModel> receiverMobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> receiverMobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   receiver->SetMobility (receiverMobility);
-
 
   sender->SetPlmeSetTRXStateConfirmCallback (MakeCallback (&GetSetTRXStateConfirm));
   receiver->SetPlmeSetTRXStateConfirmCallback (MakeCallback (&GetSetTRXStateConfirm));

@@ -18,12 +18,12 @@
  */
 
 #include "tcp-highspeed.h"
-#include "tcp-socket-state.h"
 
 #include "ns3/log.h"
+#include "tcp-socket-state.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpHighSpeed");
 NS_OBJECT_ENSURE_REGISTERED (TcpHighSpeed);
 
@@ -31,23 +31,22 @@ TypeId
 TcpHighSpeed::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpHighSpeed")
-    .SetParent<TcpNewReno> ()
-    .AddConstructor<TcpHighSpeed> ()
-    .SetGroupName ("Internet")
-  ;
+                          .SetParent<TcpNewReno> ()
+                          .AddConstructor<TcpHighSpeed> ()
+                          .SetGroupName ("Internet");
   return tid;
 }
 
 TcpHighSpeed::TcpHighSpeed (void)
-  : TcpNewReno (),
-    m_ackCnt (0)
+    : TcpNewReno ()
+    , m_ackCnt (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpHighSpeed::TcpHighSpeed (const TcpHighSpeed& sock)
-  : TcpNewReno (sock),
-    m_ackCnt (sock.m_ackCnt)
+    : TcpNewReno (sock)
+    , m_ackCnt (sock.m_ackCnt)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -118,8 +117,8 @@ TcpHighSpeed::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAck
   if (segCwnd != oldCwnd)
     {
       tcb->m_cWnd = segCwnd * tcb->m_segmentSize;
-      NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd <<
-                   " ssthresh " << tcb->m_ssThresh);
+      NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd << " ssthresh "
+                                                    << tcb->m_ssThresh);
     }
 }
 
@@ -138,8 +137,7 @@ TcpHighSpeed::GetName () const
  * \return the slow start threshold value
  */
 uint32_t
-TcpHighSpeed::GetSsThresh (Ptr<const TcpSocketState> tcb,
-                           uint32_t bytesInFlight)
+TcpHighSpeed::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
 {
   NS_LOG_FUNCTION (this << tcb << bytesInFlight);
 
@@ -148,8 +146,7 @@ TcpHighSpeed::GetSsThresh (Ptr<const TcpSocketState> tcb,
   double b = 1.0 - TableLookupB (segCwnd);
   uint32_t ssThresh = static_cast<uint32_t> (std::max (2.0, segCwnd * b));
 
-  NS_LOG_DEBUG ("Calculated b(w) = " << b <<
-                " resulting (in segment) ssThresh=" << ssThresh);
+  NS_LOG_DEBUG ("Calculated b(w) = " << b << " resulting (in segment) ssThresh=" << ssThresh);
 
   return ssThresh * tcb->m_segmentSize;
 }

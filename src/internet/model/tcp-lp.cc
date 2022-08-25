@@ -26,8 +26,8 @@
 #include "ns3/log.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpLp");
 NS_OBJECT_ENSURE_REGISTERED (TcpLp);
 
@@ -35,35 +35,34 @@ TypeId
 TcpLp::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpLp")
-    .SetParent<TcpNewReno> ()
-    .AddConstructor<TcpLp> ()
-    .SetGroupName ("Internet")
-  ;
+                          .SetParent<TcpNewReno> ()
+                          .AddConstructor<TcpLp> ()
+                          .SetGroupName ("Internet");
   return tid;
 }
 
 TcpLp::TcpLp (void)
-  : TcpNewReno (),
-    m_flag (0),
-    m_sOwd (0),
-    m_owdMin (0xffffffff),
-    m_owdMax (0),
-    m_owdMaxRsv (0),
-    m_lastDrop (Time (0)),
-    m_inference (Time (0))
+    : TcpNewReno ()
+    , m_flag (0)
+    , m_sOwd (0)
+    , m_owdMin (0xffffffff)
+    , m_owdMax (0)
+    , m_owdMaxRsv (0)
+    , m_lastDrop (Time (0))
+    , m_inference (Time (0))
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpLp::TcpLp (const TcpLp& sock)
-  : TcpNewReno (sock),
-    m_flag (sock.m_flag),
-    m_sOwd (sock.m_sOwd),
-    m_owdMin (sock.m_owdMin),
-    m_owdMax (sock.m_owdMax),
-    m_owdMaxRsv (sock.m_owdMaxRsv),
-    m_lastDrop (sock.m_lastDrop),
-    m_inference (sock.m_inference)
+    : TcpNewReno (sock)
+    , m_flag (sock.m_flag)
+    , m_sOwd (sock.m_sOwd)
+    , m_owdMin (sock.m_owdMin)
+    , m_owdMax (sock.m_owdMax)
+    , m_owdMaxRsv (sock.m_owdMaxRsv)
+    , m_lastDrop (sock.m_lastDrop)
+    , m_inference (sock.m_inference)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -117,7 +116,7 @@ TcpLp::OwdCalculator (Ptr<TcpSocketState> tcb)
 void
 TcpLp::RttSample (Ptr<TcpSocketState> tcb)
 {
-  NS_LOG_FUNCTION (this << tcb );
+  NS_LOG_FUNCTION (this << tcb);
 
   uint32_t mowd = OwdCalculator (tcb);
 
@@ -156,17 +155,16 @@ TcpLp::RttSample (Ptr<TcpSocketState> tcb)
   if (m_sOwd != 0)
     {
       mowd -= m_sOwd >> 3;
-      m_sOwd += mowd;           /* owd = 7/8 owd + 1/8 new owd */
+      m_sOwd += mowd; /* owd = 7/8 owd + 1/8 new owd */
     }
   else
     {
-      m_sOwd = mowd << 3;       /* owd = 1/8 new owd */
+      m_sOwd = mowd << 3; /* owd = 1/8 new owd */
     }
 }
 
 void
-TcpLp::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                  const Time &rtt)
+TcpLp::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked << rtt);
 
@@ -193,8 +191,7 @@ TcpLp::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
     }
 
   /* Test if within threshold */
-  if (m_sOwd >> 3 <=
-      m_owdMin + 15 * (m_owdMax - m_owdMin) / 100)
+  if (m_sOwd >> 3 <= m_owdMin + 15 * (m_owdMax - m_owdMin) / 100)
     {
       m_flag |= LP_WITHIN_THR;
     }

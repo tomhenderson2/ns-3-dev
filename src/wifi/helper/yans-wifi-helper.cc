@@ -19,20 +19,21 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/names.h"
-#include "ns3/propagation-loss-model.h"
-#include "ns3/propagation-delay-model.h"
-#include "ns3/interference-helper.h"
-#include "ns3/error-rate-model.h"
-#include "ns3/frame-capture-model.h"
-#include "ns3/preamble-detection-model.h"
-#include "ns3/yans-wifi-phy.h"
-#include "ns3/wifi-net-device.h"
 #include "yans-wifi-helper.h"
 
-namespace ns3 {
+#include "ns3/error-rate-model.h"
+#include "ns3/frame-capture-model.h"
+#include "ns3/interference-helper.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/preamble-detection-model.h"
+#include "ns3/propagation-delay-model.h"
+#include "ns3/propagation-loss-model.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-phy.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("YansWifiHelper");
 
 YansWifiChannelHelper::YansWifiChannelHelper ()
@@ -49,15 +50,12 @@ YansWifiChannelHelper::Default (void)
 }
 
 void
-YansWifiChannelHelper::AddPropagationLoss (std::string type,
-                                           std::string n0, const AttributeValue &v0,
-                                           std::string n1, const AttributeValue &v1,
-                                           std::string n2, const AttributeValue &v2,
-                                           std::string n3, const AttributeValue &v3,
-                                           std::string n4, const AttributeValue &v4,
-                                           std::string n5, const AttributeValue &v5,
-                                           std::string n6, const AttributeValue &v6,
-                                           std::string n7, const AttributeValue &v7)
+YansWifiChannelHelper::AddPropagationLoss (
+    std::string type, std::string n0, const AttributeValue& v0, std::string n1,
+    const AttributeValue& v1, std::string n2, const AttributeValue& v2, std::string n3,
+    const AttributeValue& v3, std::string n4, const AttributeValue& v4, std::string n5,
+    const AttributeValue& v5, std::string n6, const AttributeValue& v6, std::string n7,
+    const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (type);
@@ -73,15 +71,12 @@ YansWifiChannelHelper::AddPropagationLoss (std::string type,
 }
 
 void
-YansWifiChannelHelper::SetPropagationDelay (std::string type,
-                                            std::string n0, const AttributeValue &v0,
-                                            std::string n1, const AttributeValue &v1,
-                                            std::string n2, const AttributeValue &v2,
-                                            std::string n3, const AttributeValue &v3,
-                                            std::string n4, const AttributeValue &v4,
-                                            std::string n5, const AttributeValue &v5,
-                                            std::string n6, const AttributeValue &v6,
-                                            std::string n7, const AttributeValue &v7)
+YansWifiChannelHelper::SetPropagationDelay (
+    std::string type, std::string n0, const AttributeValue& v0, std::string n1,
+    const AttributeValue& v1, std::string n2, const AttributeValue& v2, std::string n3,
+    const AttributeValue& v3, std::string n4, const AttributeValue& v4, std::string n5,
+    const AttributeValue& v5, std::string n6, const AttributeValue& v6, std::string n7,
+    const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (type);
@@ -101,7 +96,8 @@ YansWifiChannelHelper::Create (void) const
 {
   Ptr<YansWifiChannel> channel = CreateObject<YansWifiChannel> ();
   Ptr<PropagationLossModel> prev = 0;
-  for (std::vector<ObjectFactory>::const_iterator i = m_propagationLoss.begin (); i != m_propagationLoss.end (); ++i)
+  for (std::vector<ObjectFactory>::const_iterator i = m_propagationLoss.begin ();
+       i != m_propagationLoss.end (); ++i)
     {
       Ptr<PropagationLossModel> cur = (*i).Create<PropagationLossModel> ();
       if (prev)
@@ -126,7 +122,8 @@ YansWifiChannelHelper::AssignStreams (Ptr<YansWifiChannel> c, int64_t stream)
 }
 
 YansWifiPhyHelper::YansWifiPhyHelper ()
-  : WifiPhyHelper (1),    // YANS phy is not used for 11be devices
+    : WifiPhyHelper (1)
+    , // YANS phy is not used for 11be devices
     m_channel (0)
 {
   m_phy.at (0).SetTypeId ("ns3::YansWifiPhy");
@@ -167,7 +164,7 @@ YansWifiPhyHelper::Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const
     }
   phy->SetChannel (m_channel);
   phy->SetDevice (device);
-  return std::vector<Ptr<WifiPhy>> ({phy});
+  return std::vector<Ptr<WifiPhy>> ({ phy });
 }
 
-} //namespace ns3
+} // namespace ns3

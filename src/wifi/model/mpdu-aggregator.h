@@ -21,14 +21,15 @@
 #ifndef MPDU_AGGREGATOR_H
 #define MPDU_AGGREGATOR_H
 
-#include "ns3/object.h"
-#include "wifi-mode.h"
-#include "wifi-mac-queue-item.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "wifi-mac-queue-item.h"
+#include "wifi-mode.h"
+
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 class AmpduSubframeHeader;
 class WifiTxVector;
 class QosTxop;
@@ -46,8 +47,7 @@ public:
   /**
    * EDCA queues typedef
    */
-  typedef std::map<AcIndex, Ptr<QosTxop> > EdcaQueues;
-
+  typedef std::map<AcIndex, Ptr<QosTxop>> EdcaQueues;
 
   /**
    * \brief Get the type ID.
@@ -120,9 +120,8 @@ public:
    * \param availableTime the time available for the frame exchange
    * \return the resulting A-MPDU, if aggregation is possible.
    */
-  std::vector<Ptr<WifiMacQueueItem>> GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu,
-                                                   WifiTxParameters& txParams,
-                                                   Time availableTime) const;
+  std::vector<Ptr<WifiMacQueueItem>>
+  GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu, WifiTxParameters& txParams, Time availableTime) const;
 
   /**
    * Set the MAC layer to use.
@@ -155,9 +154,9 @@ protected:
   void DoDispose () override;
 
 private:
-  Ptr<WifiMac> m_mac;   //!< the MAC of this station
+  Ptr<WifiMac> m_mac; //!< the MAC of this station
 };
 
-}  //namespace ns3
+} // namespace ns3
 
 #endif /* MPDU_AGGREGATOR_H */

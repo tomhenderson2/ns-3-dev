@@ -21,18 +21,17 @@
 #ifndef IPV6_STATIC_ROUTING_H
 #define IPV6_STATIC_ROUTING_H
 
-#include <stdint.h>
-
-#include <list>
-
-#include "ns3/ptr.h"
 #include "ns3/ipv6-address.h"
-#include "ns3/ipv6.h"
 #include "ns3/ipv6-header.h"
 #include "ns3/ipv6-routing-protocol.h"
+#include "ns3/ipv6.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
 
+namespace ns3
+{
 class Packet;
 class NetDevice;
 class Ipv6Interface;
@@ -80,7 +79,8 @@ public:
    * \param prefixToUse prefix that should be used for source address for this destination
    * \param metric metric of route in case of multiple routes to same destination
    */
-  void AddHostRouteTo (Ipv6Address dest, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address ("::"), uint32_t metric = 0);
+  void AddHostRouteTo (Ipv6Address dest, Ipv6Address nextHop, uint32_t interface,
+                       Ipv6Address prefixToUse = Ipv6Address ("::"), uint32_t metric = 0);
 
   /**
    * \brief Add route to host.
@@ -98,7 +98,8 @@ public:
    * \param interface interface index
    * \param metric metric of route in case of multiple routes to same destination
    */
-  void AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, uint32_t metric = 0);
+  void AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop,
+                          uint32_t interface, uint32_t metric = 0);
 
   /**
    * \brief Add route to network.
@@ -109,7 +110,8 @@ public:
    * \param prefixToUse prefix that should be used for source address for this destination
    * \param metric metric of route in case of multiple routes to same destination
    */
-  void AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse, uint32_t metric = 0);
+  void AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop,
+                          uint32_t interface, Ipv6Address prefixToUse, uint32_t metric = 0);
 
   /**
    * \brief Add route to network.
@@ -118,7 +120,8 @@ public:
    * \param interface interface index
    * \param metric metric of route in case of multiple routes to same destination
    */
-  void AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface, uint32_t metric = 0);
+  void AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface,
+                          uint32_t metric = 0);
 
   /**
    * \brief Set the default route.
@@ -127,7 +130,8 @@ public:
    * \param prefixToUse prefix to use (i.e for multihoming)
    * \param metric metric of route in case of multiple routes to same destination
    */
-  void SetDefaultRoute (Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address ("::"), uint32_t metric = 0);
+  void SetDefaultRoute (Ipv6Address nextHop, uint32_t interface,
+                        Ipv6Address prefixToUse = Ipv6Address ("::"), uint32_t metric = 0);
 
   /**
    * \brief Get the number or entries in the routing table.
@@ -153,7 +157,8 @@ public:
   /**
    * \brief Get a metric for route from the static unicast routing table.
    * \param index The index (into the routing table) of the route to retrieve.
-   * \return If route is set, the metric is returned. If not, an infinity metric (0xffffffff) is returned
+   * \return If route is set, the metric is returned. If not, an infinity metric (0xffffffff) is
+   * returned
    */
   uint32_t GetMetric (uint32_t index) const;
 
@@ -170,7 +175,8 @@ public:
    * \param ifIndex interface index
    * \param prefixToUse IPv6 prefix to use with this route (multihoming)
    */
-  void RemoveRoute (Ipv6Address network, Ipv6Prefix prefix, uint32_t ifIndex, Ipv6Address prefixToUse);
+  void RemoveRoute (Ipv6Address network, Ipv6Prefix prefix, uint32_t ifIndex,
+                    Ipv6Address prefixToUse);
 
   /**
    * \brief Add a multicast route for a given multicast source and group.
@@ -180,7 +186,8 @@ public:
    * \param outputInterfaces the list of output interface indices over which the packet
    * should be sent (excluding the inputInterface).
    */
-  void AddMulticastRoute (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface, std::vector<uint32_t> outputInterfaces);
+  void AddMulticastRoute (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface,
+                          std::vector<uint32_t> outputInterfaces);
 
   /**
    * \brief Set the default multicast route.
@@ -224,18 +231,23 @@ public:
    */
   bool HasNetworkDest (Ipv6Address dest, uint32_t interfaceIndex);
 
-  virtual Ptr<Ipv6Route> RouteOutput (Ptr<Packet> p, const Ipv6Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr);
+  virtual Ptr<Ipv6Route> RouteOutput (Ptr<Packet> p, const Ipv6Header& header, Ptr<NetDevice> oif,
+                                      Socket::SocketErrno& sockerr);
 
-  virtual bool RouteInput  (Ptr<const Packet> p, const Ipv6Header &header, Ptr<const NetDevice> idev,
-                            UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                            LocalDeliverCallback lcb, ErrorCallback ecb);
+  virtual bool RouteInput (Ptr<const Packet> p, const Ipv6Header& header, Ptr<const NetDevice> idev,
+                           UnicastForwardCallback ucb, MulticastForwardCallback mcb,
+                           LocalDeliverCallback lcb, ErrorCallback ecb);
 
   virtual void NotifyInterfaceUp (uint32_t interface);
   virtual void NotifyInterfaceDown (uint32_t interface);
   virtual void NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address);
   virtual void NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address);
-  virtual void NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address::GetZero ());
-  virtual void NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address::GetZero ());
+  virtual void NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop,
+                               uint32_t interface,
+                               Ipv6Address prefixToUse = Ipv6Address::GetZero ());
+  virtual void NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop,
+                                  uint32_t interface,
+                                  Ipv6Address prefixToUse = Ipv6Address::GetZero ());
   virtual void SetIpv6 (Ptr<Ipv6> ipv6);
   virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
 
@@ -247,22 +259,22 @@ protected:
 
 private:
   /// Container for the network routes
-  typedef std::list<std::pair <Ipv6RoutingTableEntry *, uint32_t> > NetworkRoutes;
+  typedef std::list<std::pair<Ipv6RoutingTableEntry*, uint32_t>> NetworkRoutes;
 
   /// Const Iterator for container for the network routes
-  typedef std::list<std::pair <Ipv6RoutingTableEntry *, uint32_t> >::const_iterator NetworkRoutesCI;
+  typedef std::list<std::pair<Ipv6RoutingTableEntry*, uint32_t>>::const_iterator NetworkRoutesCI;
 
   /// Iterator for container for the network routes
-  typedef std::list<std::pair <Ipv6RoutingTableEntry *, uint32_t> >::iterator NetworkRoutesI;
+  typedef std::list<std::pair<Ipv6RoutingTableEntry*, uint32_t>>::iterator NetworkRoutesI;
 
   /// Container for the multicast routes
-  typedef std::list<Ipv6MulticastRoutingTableEntry *> MulticastRoutes;
+  typedef std::list<Ipv6MulticastRoutingTableEntry*> MulticastRoutes;
 
   /// Const Iterator for container for the multicast routes
-  typedef std::list<Ipv6MulticastRoutingTableEntry *>::const_iterator MulticastRoutesCI;
+  typedef std::list<Ipv6MulticastRoutingTableEntry*>::const_iterator MulticastRoutesCI;
 
   /// Iterator for container for the multicast routes
-  typedef std::list<Ipv6MulticastRoutingTableEntry *>::iterator MulticastRoutesI;
+  typedef std::list<Ipv6MulticastRoutingTableEntry*>::iterator MulticastRoutesI;
 
   /**
    * \brief Checks if a route is already present in the forwarding table.
@@ -270,7 +282,7 @@ private:
    * \param metric metric of route
    * \return true if the route/metric is already in the forwarding table
    */
-  bool LookupRoute (const Ipv6RoutingTableEntry &route, uint32_t metric);
+  bool LookupRoute (const Ipv6RoutingTableEntry& route, uint32_t metric);
 
   /**
    * \brief Lookup in the forwarding table for destination.
@@ -308,4 +320,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_STATIC_ROUTING_H */
-

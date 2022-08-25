@@ -22,26 +22,23 @@
 #ifndef THREE_GPP_HTTP_SERVER_H
 #define THREE_GPP_HTTP_SERVER_H
 
+#include <map>
+#include <ns3/address.h>
+#include <ns3/application.h>
+#include <ns3/event-id.h>
+#include <ns3/nstime.h>
 #include <ns3/ptr.h>
 #include <ns3/simple-ref-count.h>
-#include <ns3/nstime.h>
-#include <ns3/event-id.h>
 #include <ns3/three-gpp-http-header.h>
-#include <ns3/application.h>
-#include <ns3/address.h>
 #include <ns3/traced-callback.h>
-#include <map>
 #include <ostream>
 
-
-namespace ns3 {
-
-
+namespace ns3
+{
 class Socket;
 class Packet;
 class ThreeGppHttpVariables;
 class ThreeGppHttpServerTxBuffer;
-
 
 /**
  * \ingroup http
@@ -108,9 +105,9 @@ public:
   /// The possible states of the application.
   enum State_t
   {
-    NOT_STARTED = 0,  ///< Before StartApplication() is invoked.
-    STARTED,          ///< Passively listening and responding to requests.
-    STOPPED           ///< After StopApplication() is invoked.
+    NOT_STARTED = 0, ///< Before StartApplication() is invoked.
+    STARTED, ///< Passively listening and responding to requests.
+    STOPPED ///< After StopApplication() is invoked.
   };
 
   /**
@@ -137,7 +134,7 @@ public:
    * sources.
    * \param size Size of the generated object in bytes.
    */
-  typedef void (*ThreeGppHttpObjectCallback)(uint32_t size);
+  typedef void (*ThreeGppHttpObjectCallback) (uint32_t size);
 
   /**
    * Callback signature for `ConnectionEstablished` trace source.
@@ -145,8 +142,8 @@ public:
    *                   the trace originated.
    * \param socket Pointer to the socket where the connection is established.
    */
-  typedef void (*ConnectionEstablishedCallback)(Ptr<const ThreeGppHttpServer> httpServer,
-                                                Ptr<Socket>                   socket);
+  typedef void (*ConnectionEstablishedCallback) (Ptr<const ThreeGppHttpServer> httpServer,
+                                                 Ptr<Socket> socket);
 
 protected:
   // Inherited from Object base class
@@ -167,16 +164,14 @@ private:
    * \return Always true, to indicate to the other end that the connection
    *         request is accepted.
    */
-  bool ConnectionRequestCallback (Ptr<Socket>   socket,
-                                  const Address &address);
+  bool ConnectionRequestCallback (Ptr<Socket> socket, const Address& address);
   /**
    * Invoked when a new connection has been established.
    * \param socket Pointer to the socket that maintains the connection to the
    *               remote client. This socket will be saved to the Tx buffer.
    * \param address The address the connection is incoming from.
    */
-  void NewConnectionCreatedCallback (Ptr<Socket>    socket,
-                                     const Address  &address);
+  void NewConnectionCreatedCallback (Ptr<Socket> socket, const Address& address);
   /**
    * Invoked when a connection with a web client is terminated. The
    * corresponding socket will be removed from Tx buffer.
@@ -261,42 +256,41 @@ private:
   void SwitchToState (State_t state);
 
   /// The current state of the client application. Begins with NOT_STARTED.
-  State_t                  m_state;
+  State_t m_state;
   /// The listening socket, for receiving connection requests from clients.
-  Ptr<Socket>              m_initialSocket;
+  Ptr<Socket> m_initialSocket;
   /// Pointer to the transmission buffer.
-  Ptr<ThreeGppHttpServerTxBuffer>  m_txBuffer;
+  Ptr<ThreeGppHttpServerTxBuffer> m_txBuffer;
 
   // ATTRIBUTES
 
   /// The `Variables` attribute.
-  Ptr<ThreeGppHttpVariables>  m_httpVariables;
+  Ptr<ThreeGppHttpVariables> m_httpVariables;
   /// The `LocalAddress` attribute.
-  Address                     m_localAddress;
+  Address m_localAddress;
   /// The `LocalPort` attribute.
-  uint16_t                    m_localPort;
+  uint16_t m_localPort;
   /// The `Mtu` attribute.
-  uint32_t                    m_mtuSize;
+  uint32_t m_mtuSize;
 
   // TRACE SOURCES
 
   /// The `ConnectionEstablished` trace source.
-  TracedCallback<Ptr<const ThreeGppHttpServer>, Ptr<Socket> > m_connectionEstablishedTrace;
+  TracedCallback<Ptr<const ThreeGppHttpServer>, Ptr<Socket>> m_connectionEstablishedTrace;
   /// The `MainObject` trace source.
   TracedCallback<uint32_t> m_mainObjectTrace;
   /// The `EmbeddedObject` trace source.
   TracedCallback<uint32_t> m_embeddedObjectTrace;
   /// The `Tx` trace source.
-  TracedCallback<Ptr<const Packet> > m_txTrace;
+  TracedCallback<Ptr<const Packet>> m_txTrace;
   /// The `Rx` trace source.
-  TracedCallback<Ptr<const Packet>, const Address &> m_rxTrace;
+  TracedCallback<Ptr<const Packet>, const Address&> m_rxTrace;
   /// The `RxDelay` trace source.
-  TracedCallback<const Time &, const Address &> m_rxDelayTrace;
+  TracedCallback<const Time&, const Address&> m_rxDelayTrace;
   /// The `StateTransition` trace source.
-  TracedCallback<const std::string &, const std::string &> m_stateTransitionTrace;
+  TracedCallback<const std::string&, const std::string&> m_stateTransitionTrace;
 
 }; // end of `class ThreeGppHttpServer`
-
 
 /**
  * \internal
@@ -456,9 +450,8 @@ public:
    * \warning Must be called only when both IsSocketAvailable() and
    *          IsBufferEmpty() for the given socket are true.
    */
-  void WriteNewObject (Ptr<Socket>                    socket,
-                       ThreeGppHttpHeader::ContentType_t contentType,
-                       uint32_t                       objectSize);
+  void WriteNewObject (Ptr<Socket> socket, ThreeGppHttpHeader::ContentType_t contentType,
+                       uint32_t objectSize);
 
   /**
    * Informs about a pending transmission event associated with the socket, so
@@ -476,9 +469,7 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is true.
    */
-  void RecordNextServe (Ptr<Socket>   socket,
-                        const EventId &eventId,
-                        const Time    &clientTs);
+  void RecordNextServe (Ptr<Socket> socket, const EventId& eventId, const Time& clientTs);
 
   /**
    * Decrements a buffer size by a given amount.
@@ -557,8 +548,6 @@ private:
 
 }; // end of `class ThreeGppHttpServerTxBuffer`
 
-
-}  // end of `namespace ns3`
-
+} // namespace ns3
 
 #endif /* THREE_GPP_HTTP_SERVER_H */

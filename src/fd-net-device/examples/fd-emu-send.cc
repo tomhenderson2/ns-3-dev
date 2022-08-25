@@ -30,14 +30,14 @@
  */
 
 #include "ns3/abort.h"
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/network-module.h"
 #include "ns3/fd-net-device-module.h"
 #include "ns3/internet-apps-module.h"
-#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-list-routing-helper.h"
-#include "ns3/applications-module.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/network-module.h"
 #include "ns3/traffic-control-module.h"
 
 #include <chrono>
@@ -65,8 +65,8 @@ Send (Ptr<NetDevice> dev, int level, std::string emuMode)
   Ptr<Packet> packet = Create<Packet> (packetsSize);
   EthernetHeader header;
 
-  ssize_t len =  (size_t) packet->GetSize ();
-  uint8_t *buffer = (uint8_t*)malloc (len);
+  ssize_t len = (size_t)packet->GetSize ();
+  uint8_t* buffer = (uint8_t*)malloc (len);
   packet->CopyData (buffer, len);
 
   int sent = 0;
@@ -124,7 +124,8 @@ Send (Ptr<NetDevice> dev, int level, std::string emuMode)
           // print stats
           std::chrono::duration<double, std::milli> dur = (t2 - t1); // in ms
           double estimatedThr = ((sent - failed) * packetsSize * 8) / 1000000; // in Mbps
-          std::cout << sent << " packets sent in " << dur.count () << " ms, failed " << failed << " (" << estimatedThr << " Mbps estimated throughput)" << std::endl;
+          std::cout << sent << " packets sent in " << dur.count () << " ms, failed " << failed
+                    << " (" << estimatedThr << " Mbps estimated throughput)" << std::endl;
           sent = 0;
           failed = 0;
           t1 = std::chrono::high_resolution_clock::now ();
@@ -134,14 +135,14 @@ Send (Ptr<NetDevice> dev, int level, std::string emuMode)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   std::string deviceName ("eno1");
   int level = 0;
 
 #ifdef HAVE_PACKET_H
   std::string emuMode ("raw");
-#else        // HAVE_NETMAP_USER_H is true (otherwise this example is not compiled)
+#else // HAVE_NETMAP_USER_H is true (otherwise this example is not compiled)
   std::string emuMode ("netmap");
 #endif
 

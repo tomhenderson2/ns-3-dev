@@ -19,11 +19,12 @@
  */
 
 #include "icmpv4.h"
-#include "ns3/packet.h"
+
 #include "ns3/log.h"
+#include "ns3/packet.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Icmpv4Header");
 
 /********************************************************
@@ -36,16 +37,15 @@ TypeId
 Icmpv4Header::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Icmpv4Header")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv4Header> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv4Header> ();
   return tid;
 }
 Icmpv4Header::Icmpv4Header ()
-  : m_type (0),
-    m_code (0),
-    m_calcChecksum (false)
+    : m_type (0)
+    , m_code (0)
+    , m_calcChecksum (false)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -87,7 +87,6 @@ Icmpv4Header::Serialize (Buffer::Iterator start) const
       i.Next (2);
       i.WriteU16 (checksum);
     }
-
 }
 uint32_t
 Icmpv4Header::Deserialize (Buffer::Iterator start)
@@ -99,7 +98,7 @@ Icmpv4Header::Deserialize (Buffer::Iterator start)
   return 4;
 }
 void
-Icmpv4Header::Print (std::ostream &os) const
+Icmpv4Header::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "type=" << (uint32_t)m_type << ", code=" << (uint32_t)m_code;
@@ -163,7 +162,7 @@ Icmpv4Echo::SetData (Ptr<const Packet> data)
   //
   if (size != m_dataSize)
     {
-      delete [] m_data;
+      delete[] m_data;
       m_data = new uint8_t[size];
       m_dataSize = size;
     }
@@ -198,16 +197,15 @@ TypeId
 Icmpv4Echo::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Icmpv4Echo")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv4Echo> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv4Echo> ();
   return tid;
 }
 Icmpv4Echo::Icmpv4Echo ()
-  : m_identifier (0),
-    m_sequence (0),
-    m_dataSize (0)
+    : m_identifier (0)
+    , m_sequence (0)
+    , m_dataSize (0)
 {
   NS_LOG_FUNCTION (this);
   //
@@ -219,7 +217,7 @@ Icmpv4Echo::Icmpv4Echo ()
 Icmpv4Echo::~Icmpv4Echo ()
 {
   NS_LOG_FUNCTION (this);
-  delete [] m_data;
+  delete[] m_data;
   m_data = 0;
   m_dataSize = 0;
 }
@@ -248,27 +246,27 @@ Icmpv4Echo::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
 
-  uint32_t optionalPayloadSize = start.GetRemainingSize () -4;
+  uint32_t optionalPayloadSize = start.GetRemainingSize () - 4;
   NS_ASSERT (start.GetRemainingSize () >= 4);
 
   m_identifier = start.ReadNtohU16 ();
   m_sequence = start.ReadNtohU16 ();
   if (optionalPayloadSize != m_dataSize)
     {
-      delete [] m_data;
+      delete[] m_data;
       m_dataSize = optionalPayloadSize;
       m_data = new uint8_t[m_dataSize];
     }
   start.Read (m_data, m_dataSize);
-  return m_dataSize+4;
+  return m_dataSize + 4;
 }
 void
-Icmpv4Echo::Print (std::ostream &os) const
+Icmpv4Echo::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "identifier=" << m_identifier << ", sequence="  << m_sequence << ", data size=" << m_dataSize;
+  os << "identifier=" << m_identifier << ", sequence=" << m_sequence
+     << ", data size=" << m_dataSize;
 }
-
 
 /********************************************************
  *        Icmpv4DestinationUnreachable
@@ -280,10 +278,9 @@ TypeId
 Icmpv4DestinationUnreachable::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Icmpv4DestinationUnreachable")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv4DestinationUnreachable> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv4DestinationUnreachable> ();
   return tid;
 }
 Icmpv4DestinationUnreachable::Icmpv4DestinationUnreachable ()
@@ -335,7 +332,6 @@ Icmpv4DestinationUnreachable::GetHeader (void) const
   return m_header;
 }
 
-
 Icmpv4DestinationUnreachable::~Icmpv4DestinationUnreachable ()
 {
 }
@@ -379,14 +375,14 @@ Icmpv4DestinationUnreachable::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 void
-Icmpv4DestinationUnreachable::Print (std::ostream &os) const
+Icmpv4DestinationUnreachable::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   m_header.Print (os);
   os << " org data=";
   for (uint8_t i = 0; i < 8; i++)
     {
-      os << (uint32_t) m_data[i];
+      os << (uint32_t)m_data[i];
       if (i != 8)
         {
           os << " ";
@@ -404,10 +400,9 @@ TypeId
 Icmpv4TimeExceeded::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Icmpv4TimeExceeded")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Icmpv4TimeExceeded> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Icmpv4TimeExceeded> ();
   return tid;
 }
 Icmpv4TimeExceeded::Icmpv4TimeExceeded ()
@@ -420,7 +415,6 @@ Icmpv4TimeExceeded::Icmpv4TimeExceeded ()
       m_data[j] = 0;
     }
 }
-
 
 void
 Icmpv4TimeExceeded::SetData (Ptr<const Packet> data)
@@ -446,7 +440,6 @@ Icmpv4TimeExceeded::GetHeader (void) const
   NS_LOG_FUNCTION (this);
   return m_header;
 }
-
 
 Icmpv4TimeExceeded::~Icmpv4TimeExceeded ()
 {
@@ -490,14 +483,14 @@ Icmpv4TimeExceeded::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 void
-Icmpv4TimeExceeded::Print (std::ostream &os) const
+Icmpv4TimeExceeded::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   m_header.Print (os);
   os << " org data=";
   for (uint8_t i = 0; i < 8; i++)
     {
-      os << (uint32_t) m_data[i];
+      os << (uint32_t)m_data[i];
       if (i != 8)
         {
           os << " ";

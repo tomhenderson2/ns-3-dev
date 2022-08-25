@@ -46,7 +46,8 @@
  * \ingroup length
  * Unnamed namespace
  */
-namespace {
+namespace
+{
 /**
  * Helper function to scale an input value by a given ratio
  *
@@ -56,8 +57,9 @@ namespace {
  *
  * \return The result of value * R::num / R::den
  */
-template<class R>
-double ScaleValue (double value)
+template <class R>
+double
+ScaleValue (double value)
 {
   return (value * R::num) / static_cast<double> (R::den);
 }
@@ -69,7 +71,8 @@ double ScaleValue (double value)
  *
  * \return Equivalent value in meters
  */
-double FootToMeter (double value)
+double
+FootToMeter (double value)
 {
   return value * 0.3048;
 }
@@ -81,7 +84,8 @@ double FootToMeter (double value)
  *
  * \return Equivalent value in feet
  */
-double MeterToFoot (double value)
+double
+MeterToFoot (double value)
 {
   return value * 3.28084;
 }
@@ -97,10 +101,11 @@ double MeterToFoot (double value)
  *
  * \return Equivalent value in meters
  */
-template<class R>
-double USToMeter (double value)
+template <class R>
+double
+USToMeter (double value)
 {
-  return FootToMeter ( ScaleValue<R> (value) );
+  return FootToMeter (ScaleValue<R> (value));
 }
 
 /**
@@ -114,10 +119,11 @@ double USToMeter (double value)
  *
  * \return Equivalent value in a US customary unit
  */
-template<class R>
-double MeterToUS (double value)
+template <class R>
+double
+MeterToUS (double value)
 {
-  return ScaleValue<R> ( MeterToFoot (value) );
+  return ScaleValue<R> (MeterToFoot (value));
 }
 
 /**
@@ -129,7 +135,8 @@ double MeterToUS (double value)
  *
  * \return Result of converting value from \p fromUnit to \p toUnit
  */
-double Convert (double value, ns3::Length::Unit fromUnit, ns3::Length::Unit toUnit)
+double
+Convert (double value, ns3::Length::Unit fromUnit, ns3::Length::Unit toUnit)
 {
   using Unit = ns3::Length::Unit;
   using Key = std::pair<Unit, Unit>;
@@ -140,51 +147,49 @@ double Convert (double value, ns3::Length::Unit fromUnit, ns3::Length::Unit toUn
    */
   struct KeyHash
   {
-    std::size_t operator () (const Key& key) const noexcept
+    std::size_t
+    operator() (const Key& key) const noexcept
     {
-      static_assert (sizeof(Unit) < sizeof(std::size_t),
+      static_assert (sizeof (Unit) < sizeof (std::size_t),
                      "sizeof(Length::Unit) changed, it must be less than "
                      "sizeof(std::size_t)");
 
-      int shift = sizeof(Unit) * 8;
-      return static_cast<std::size_t> (key.first) << shift |
-             static_cast<std::size_t> (key.second);
+      int shift = sizeof (Unit) * 8;
+      return static_cast<std::size_t> (key.first) << shift | static_cast<std::size_t> (key.second);
     }
-
   };
 
   using ConversionTable = std::unordered_map<Key, Conversion, KeyHash>;
 
-  static ConversionTable CONVERSIONS {
-    { {Unit::Nanometer, Unit::Meter}, ScaleValue<std::nano> },
-    { {Unit::Meter, Unit::Nanometer}, ScaleValue<std::giga> },
-    { {Unit::Micrometer, Unit::Meter}, ScaleValue<std::micro> },
-    { {Unit::Meter, Unit::Micrometer}, ScaleValue<std::mega> },
-    { {Unit::Millimeter, Unit::Meter}, ScaleValue<std::milli> },
-    { {Unit::Meter, Unit::Millimeter}, ScaleValue<std::kilo> },
-    { {Unit::Centimeter, Unit::Meter}, ScaleValue<std::centi> },
-    { {Unit::Meter, Unit::Centimeter}, ScaleValue<std::hecto> },
-    { {Unit::Meter, Unit::Meter}, ScaleValue<std::ratio<1,1> > },
-    { {Unit::Kilometer, Unit::Meter}, ScaleValue<std::kilo> },
-    { {Unit::Meter, Unit::Kilometer}, ScaleValue<std::milli> },
-    { {Unit::NauticalMile, Unit::Meter}, ScaleValue<std::ratio<1852, 1> > },
-    { {Unit::Meter, Unit::NauticalMile}, ScaleValue<std::ratio<1, 1852> > },
-    { {Unit::Inch, Unit::Meter}, USToMeter<std::ratio<1, 12> > },
-    { {Unit::Meter, Unit::Inch}, MeterToUS<std::ratio<12, 1> > },
-    { {Unit::Foot, Unit::Meter}, FootToMeter },
-    { {Unit::Meter, Unit::Foot}, MeterToFoot },
-    { {Unit::Yard, Unit::Meter}, USToMeter<std::ratio<3, 1> > },
-    { {Unit::Meter, Unit::Yard}, MeterToUS<std::ratio<1, 3> > },
-    { {Unit::Mile, Unit::Meter}, USToMeter<std::ratio<5280, 1> > },
-    { {Unit::Meter, Unit::Mile}, MeterToUS<std::ratio<1, 5280> > }
+  static ConversionTable CONVERSIONS{
+    { { Unit::Nanometer, Unit::Meter }, ScaleValue<std::nano> },
+    { { Unit::Meter, Unit::Nanometer }, ScaleValue<std::giga> },
+    { { Unit::Micrometer, Unit::Meter }, ScaleValue<std::micro> },
+    { { Unit::Meter, Unit::Micrometer }, ScaleValue<std::mega> },
+    { { Unit::Millimeter, Unit::Meter }, ScaleValue<std::milli> },
+    { { Unit::Meter, Unit::Millimeter }, ScaleValue<std::kilo> },
+    { { Unit::Centimeter, Unit::Meter }, ScaleValue<std::centi> },
+    { { Unit::Meter, Unit::Centimeter }, ScaleValue<std::hecto> },
+    { { Unit::Meter, Unit::Meter }, ScaleValue<std::ratio<1, 1>> },
+    { { Unit::Kilometer, Unit::Meter }, ScaleValue<std::kilo> },
+    { { Unit::Meter, Unit::Kilometer }, ScaleValue<std::milli> },
+    { { Unit::NauticalMile, Unit::Meter }, ScaleValue<std::ratio<1852, 1>> },
+    { { Unit::Meter, Unit::NauticalMile }, ScaleValue<std::ratio<1, 1852>> },
+    { { Unit::Inch, Unit::Meter }, USToMeter<std::ratio<1, 12>> },
+    { { Unit::Meter, Unit::Inch }, MeterToUS<std::ratio<12, 1>> },
+    { { Unit::Foot, Unit::Meter }, FootToMeter },
+    { { Unit::Meter, Unit::Foot }, MeterToFoot },
+    { { Unit::Yard, Unit::Meter }, USToMeter<std::ratio<3, 1>> },
+    { { Unit::Meter, Unit::Yard }, MeterToUS<std::ratio<1, 3>> },
+    { { Unit::Mile, Unit::Meter }, USToMeter<std::ratio<5280, 1>> },
+    { { Unit::Meter, Unit::Mile }, MeterToUS<std::ratio<1, 5280>> }
   };
 
-  auto iter = CONVERSIONS.find ( Key {fromUnit, toUnit} );
+  auto iter = CONVERSIONS.find (Key{ fromUnit, toUnit });
 
   if (iter == CONVERSIONS.end ())
     {
-      NS_FATAL_ERROR ("No conversion defined for " << fromUnit
-                                                   << " -> " << toUnit);
+      NS_FATAL_ERROR ("No conversion defined for " << fromUnit << " -> " << toUnit);
     }
 
   return iter->second (value);
@@ -198,7 +203,8 @@ double Convert (double value, ns3::Length::Unit fromUnit, ns3::Length::Unit toUn
  *
  * \return Result of converting the quantity value to the requested units
  */
-double Convert (const ns3::Length::Quantity& from, ns3::Length::Unit toUnit)
+double
+Convert (const ns3::Length::Quantity& from, ns3::Length::Unit toUnit)
 {
   return Convert (from.Value (), from.Unit (), toUnit);
 }
@@ -219,16 +225,17 @@ public:
    *
    * \return Hash value for the Length::Unit
    */
-  std::size_t operator () (ns3::Length::Unit u) const noexcept
+  std::size_t
+  operator() (ns3::Length::Unit u) const noexcept
   {
     return static_cast<std::size_t> (u);
   }
 };
 
-}   // unnamed namespace
+} // unnamed namespace
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Length");
 
 // Implement the attribute helper
@@ -250,13 +257,13 @@ Length::TryParse (double value, const std::string& unitString)
 }
 
 Length::Length ()
-  :   m_value (0)
+    : m_value (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 Length::Length (const std::string& input)
-  :   m_value (0)
+    : m_value (0)
 {
   NS_LOG_FUNCTION (this << input);
 
@@ -266,7 +273,7 @@ Length::Length (const std::string& input)
 }
 
 Length::Length (double value, const std::string& unitString)
-  :   m_value (0)
+    : m_value (0)
 {
   NS_LOG_FUNCTION (this << value << unitString);
 
@@ -275,15 +282,17 @@ Length::Length (double value, const std::string& unitString)
   if (!unit.has_value ())
     {
       NS_FATAL_ERROR ("A Length object could not be constructed from the unit "
-                      "string '" << unitString << "', because the string is not associated "
-                      "with a Length::Unit entry");
+                      "string '"
+                      << unitString
+                      << "', because the string is not associated "
+                         "with a Length::Unit entry");
     }
 
   m_value = Convert (value, *unit, Length::Unit::Meter);
 }
 
 Length::Length (double value, Length::Unit unit)
-  :   m_value (0)
+    : m_value (0)
 {
   NS_LOG_FUNCTION (this << value << unit);
 
@@ -291,7 +300,7 @@ Length::Length (double value, Length::Unit unit)
 }
 
 Length::Length (Quantity quantity)
-  : Length (quantity.Value (), quantity.Unit ())
+    : Length (quantity.Value (), quantity.Unit ())
 {
   NS_LOG_FUNCTION (this << quantity);
 }
@@ -311,7 +320,7 @@ Length::IsEqual (const Length& other, double tolerance /*=DEFAULT_TOLERANCE*/) c
 {
   NS_LOG_FUNCTION (this << m_value << other.m_value << tolerance);
 
-  if ( m_value == other.m_value )
+  if (m_value == other.m_value)
     {
       return true;
     }
@@ -425,31 +434,31 @@ Length
 operator+ (const Length& left, const Length& right)
 {
   double value = left.GetDouble () + right.GetDouble ();
-  return Length ( value, Length::Unit::Meter );
+  return Length (value, Length::Unit::Meter);
 }
 
 Length
 operator- (const Length& left, const Length& right)
 {
   double value = left.GetDouble () - right.GetDouble ();
-  return Length ( value, Length::Unit::Meter );
+  return Length (value, Length::Unit::Meter);
 }
 
 Length
 operator* (const Length& left, double scalar)
 {
   double value = left.GetDouble () * scalar;
-  return Length ( value, Length::Unit::Meter );
+  return Length (value, Length::Unit::Meter);
 }
 
 Length
-operator* (double scalar, const Length & right)
+operator* (double scalar, const Length& right)
 {
   return right * scalar;
 }
 
 Length
-operator/ (const Length & left, double scalar)
+operator/ (const Length& left, double scalar)
 {
   if (scalar == 0)
     {
@@ -460,7 +469,7 @@ operator/ (const Length & left, double scalar)
 }
 
 double
-operator/ (const Length & numerator, const Length& denominator)
+operator/ (const Length& numerator, const Length& denominator)
 {
   if (denominator.GetDouble () == 0)
     {
@@ -480,7 +489,7 @@ Div (const Length& numerator, const Length& denominator, Length* remainder)
       NS_FATAL_ERROR ("numerator / denominator return NaN");
     }
 
-  if ( remainder )
+  if (remainder)
     {
       double rem = std::fmod (numerator.GetDouble (), denominator.GetDouble ());
       *remainder = Length (rem, Length::Unit::Meter);
@@ -507,18 +516,13 @@ ToSymbol (Length::Unit unit)
 {
   using StringTable = std::unordered_map<Length::Unit, std::string, EnumHash>;
 
-  static const StringTable STRINGS {
-    {Length::Unit::Nanometer, "nm"},
-    {Length::Unit::Micrometer, "um"},
-    {Length::Unit::Millimeter, "mm"},
-    {Length::Unit::Centimeter, "cm"},
-    {Length::Unit::Meter, "m"},
-    {Length::Unit::Kilometer, "km"},
-    {Length::Unit::NauticalMile, "nmi"},
-    {Length::Unit::Inch, "in"},
-    {Length::Unit::Foot, "ft"},
-    {Length::Unit::Yard, "yd"},
-    {Length::Unit::Mile, "mi"}
+  static const StringTable STRINGS{
+    { Length::Unit::Nanometer, "nm" },     { Length::Unit::Micrometer, "um" },
+    { Length::Unit::Millimeter, "mm" },    { Length::Unit::Centimeter, "cm" },
+    { Length::Unit::Meter, "m" },          { Length::Unit::Kilometer, "km" },
+    { Length::Unit::NauticalMile, "nmi" }, { Length::Unit::Inch, "in" },
+    { Length::Unit::Foot, "ft" },          { Length::Unit::Yard, "yd" },
+    { Length::Unit::Mile, "mi" }
   };
 
   auto iter = STRINGS.find (unit);
@@ -526,7 +530,7 @@ ToSymbol (Length::Unit unit)
   if (iter == STRINGS.end ())
     {
       NS_FATAL_ERROR ("A symbol could not be found for Length::Unit with value "
-                      << EnumHash ()(unit));
+                      << EnumHash () (unit));
     }
 
   return iter->second;
@@ -538,18 +542,18 @@ ToName (Length::Unit unit, bool plural /*=false*/)
   using Entry = std::tuple<std::string, std::string>;
   using StringTable = std::unordered_map<Length::Unit, Entry, EnumHash>;
 
-  static const StringTable STRINGS {
-    {Length::Unit::Nanometer,    Entry{"nanometer", "nanometers"}},
-    {Length::Unit::Micrometer,   Entry{"micrometer", "micrometer"}},
-    {Length::Unit::Millimeter,   Entry{"millimeter", "millimeters"}},
-    {Length::Unit::Centimeter,   Entry{"centimeter", "centimeters"}},
-    {Length::Unit::Meter,        Entry{"meter", "meters"}},
-    {Length::Unit::Kilometer,    Entry{"kilometer", "kilometers"}},
-    {Length::Unit::NauticalMile, Entry{"nautical mile", "nautical miles"}},
-    {Length::Unit::Inch,         Entry{"inch", "inches"}},
-    {Length::Unit::Foot,         Entry{"foot", "feet"}},
-    {Length::Unit::Yard,         Entry{"yard", "yards"}},
-    {Length::Unit::Mile,         Entry{"mile", "miles"}}
+  static const StringTable STRINGS{
+    { Length::Unit::Nanometer, Entry{ "nanometer", "nanometers" } },
+    { Length::Unit::Micrometer, Entry{ "micrometer", "micrometer" } },
+    { Length::Unit::Millimeter, Entry{ "millimeter", "millimeters" } },
+    { Length::Unit::Centimeter, Entry{ "centimeter", "centimeters" } },
+    { Length::Unit::Meter, Entry{ "meter", "meters" } },
+    { Length::Unit::Kilometer, Entry{ "kilometer", "kilometers" } },
+    { Length::Unit::NauticalMile, Entry{ "nautical mile", "nautical miles" } },
+    { Length::Unit::Inch, Entry{ "inch", "inches" } },
+    { Length::Unit::Foot, Entry{ "foot", "feet" } },
+    { Length::Unit::Yard, Entry{ "yard", "yards" } },
+    { Length::Unit::Mile, Entry{ "mile", "miles" } }
   };
 
   auto iter = STRINGS.find (unit);
@@ -557,7 +561,7 @@ ToName (Length::Unit unit, bool plural /*=false*/)
   if (iter == STRINGS.end ())
     {
       NS_FATAL_ERROR ("A symbol could not be found for Length::Unit with value "
-                      << EnumHash ()(unit));
+                      << EnumHash () (unit));
     }
 
   if (plural)
@@ -573,73 +577,70 @@ FromString (std::string unitString)
 {
   using UnitTable = std::unordered_map<std::string, Length::Unit>;
 
-  static const UnitTable UNITS {
-    { "nm", Length::Unit::Nanometer },
-    { "nanometer", Length::Unit::Nanometer },
-    { "nanometers", Length::Unit::Nanometer },
-    { "nanometre", Length::Unit::Nanometer },
-    { "nanometres", Length::Unit::Nanometer },
-    { "um", Length::Unit::Micrometer },
-    { "micrometer", Length::Unit::Micrometer },
-    { "micrometers", Length::Unit::Micrometer },
-    { "micrometre", Length::Unit::Micrometer },
-    { "micrometres", Length::Unit::Micrometer },
-    { "mm", Length::Unit::Millimeter },
-    { "millimeter", Length::Unit::Millimeter },
-    { "millimeters", Length::Unit::Millimeter },
-    { "millimetre", Length::Unit::Millimeter },
-    { "millimetres", Length::Unit::Millimeter },
-    { "cm", Length::Unit::Centimeter },
-    { "centimeter", Length::Unit::Centimeter },
-    { "centimeters", Length::Unit::Centimeter },
-    { "centimetre", Length::Unit::Centimeter },
-    { "centimetres", Length::Unit::Centimeter },
-    { "m", Length::Unit::Meter },
-    { "meter", Length::Unit::Meter },
-    { "metre", Length::Unit::Meter },
-    { "meters", Length::Unit::Meter },
-    { "metres", Length::Unit::Meter },
-    { "km", Length::Unit::Kilometer },
-    { "kilometer", Length::Unit::Kilometer },
-    { "kilometers", Length::Unit::Kilometer },
-    { "kilometre", Length::Unit::Kilometer },
-    { "kilometres", Length::Unit::Kilometer },
-    { "nmi", Length::Unit::NauticalMile },
-    { "nauticalmile", Length::Unit::NauticalMile },
-    { "nauticalmiles", Length::Unit::NauticalMile },
-    { "in", Length::Unit::Inch },
-    { "inch", Length::Unit::Inch },
-    { "inches", Length::Unit::Inch },
-    { "ft", Length::Unit::Foot },
-    { "foot", Length::Unit::Foot },
-    { "feet", Length::Unit::Foot },
-    { "yd", Length::Unit::Yard },
-    { "yard", Length::Unit::Yard },
-    { "yards", Length::Unit::Yard },
-    { "mi", Length::Unit::Mile },
-    { "mile", Length::Unit::Mile },
-    { "miles", Length::Unit::Mile }
+  static const UnitTable UNITS{ { "nm", Length::Unit::Nanometer },
+                                { "nanometer", Length::Unit::Nanometer },
+                                { "nanometers", Length::Unit::Nanometer },
+                                { "nanometre", Length::Unit::Nanometer },
+                                { "nanometres", Length::Unit::Nanometer },
+                                { "um", Length::Unit::Micrometer },
+                                { "micrometer", Length::Unit::Micrometer },
+                                { "micrometers", Length::Unit::Micrometer },
+                                { "micrometre", Length::Unit::Micrometer },
+                                { "micrometres", Length::Unit::Micrometer },
+                                { "mm", Length::Unit::Millimeter },
+                                { "millimeter", Length::Unit::Millimeter },
+                                { "millimeters", Length::Unit::Millimeter },
+                                { "millimetre", Length::Unit::Millimeter },
+                                { "millimetres", Length::Unit::Millimeter },
+                                { "cm", Length::Unit::Centimeter },
+                                { "centimeter", Length::Unit::Centimeter },
+                                { "centimeters", Length::Unit::Centimeter },
+                                { "centimetre", Length::Unit::Centimeter },
+                                { "centimetres", Length::Unit::Centimeter },
+                                { "m", Length::Unit::Meter },
+                                { "meter", Length::Unit::Meter },
+                                { "metre", Length::Unit::Meter },
+                                { "meters", Length::Unit::Meter },
+                                { "metres", Length::Unit::Meter },
+                                { "km", Length::Unit::Kilometer },
+                                { "kilometer", Length::Unit::Kilometer },
+                                { "kilometers", Length::Unit::Kilometer },
+                                { "kilometre", Length::Unit::Kilometer },
+                                { "kilometres", Length::Unit::Kilometer },
+                                { "nmi", Length::Unit::NauticalMile },
+                                { "nauticalmile", Length::Unit::NauticalMile },
+                                { "nauticalmiles", Length::Unit::NauticalMile },
+                                { "in", Length::Unit::Inch },
+                                { "inch", Length::Unit::Inch },
+                                { "inches", Length::Unit::Inch },
+                                { "ft", Length::Unit::Foot },
+                                { "foot", Length::Unit::Foot },
+                                { "feet", Length::Unit::Foot },
+                                { "yd", Length::Unit::Yard },
+                                { "yard", Length::Unit::Yard },
+                                { "yards", Length::Unit::Yard },
+                                { "mi", Length::Unit::Mile },
+                                { "mile", Length::Unit::Mile },
+                                { "miles", Length::Unit::Mile } };
+
+  // function to trim whitespace and convert to lowercase in one pass
+  static auto Normalize = [] (const std::string& str) {
+    std::string output;
+    output.reserve (str.size ());
+
+    for (unsigned char c : str)
+      {
+        // this strips all spaces not just beg/end but is fine for our purposes
+        if (std::isspace (c))
+          {
+            continue;
+          }
+
+        output.push_back (std::tolower (c));
+      }
+
+    return output;
   };
-
-  //function to trim whitespace and convert to lowercase in one pass
-  static auto Normalize = [] (const std::string& str)
-    {
-      std::string output;
-      output.reserve (str.size ());
-
-      for (unsigned char c : str)
-        {
-          //this strips all spaces not just beg/end but is fine for our purposes
-          if (std::isspace (c) )
-            {
-              continue;
-            }
-
-          output.push_back (std::tolower (c));
-        }
-
-      return output;
-    };
 
   unitString = Normalize (unitString);
 
@@ -696,36 +697,36 @@ operator<< (std::ostream& stream, Length::Unit unit)
 std::tuple<bool, double, std::string>
 ParseLengthString (const std::string& input)
 {
-    NS_LOG_FUNCTION (input);
+  NS_LOG_FUNCTION (input);
 
-    double value = 0;
-    std::size_t pos = 0;
-    std::string symbol;
+  double value = 0;
+  std::size_t pos = 0;
+  std::string symbol;
 
-    try
+  try
     {
-        value = std::stod(input, &pos);
+      value = std::stod (input, &pos);
     }
-    catch (const std::exception& e)
+  catch (const std::exception& e)
     {
-        NS_LOG_ERROR ("Caught exception while parsing double: " << e.what());
+      NS_LOG_ERROR ("Caught exception while parsing double: " << e.what ());
 
-        return std::make_tuple(false, 0, "");
-    }
-
-    //skip any whitespace between value and symbol
-    while (pos < input.size () && std::isspace(input[pos]))
-        ++pos;
-
-    if (pos < input.size ())
-    {
-        NS_LOG_LOGIC ("String has value and symbol, extracting symbol");
-
-        //input has a double followed by a string
-        symbol = input.substr(pos);
+      return std::make_tuple (false, 0, "");
     }
 
-    return std::make_tuple(true, value, symbol);
+  // skip any whitespace between value and symbol
+  while (pos < input.size () && std::isspace (input[pos]))
+    ++pos;
+
+  if (pos < input.size ())
+    {
+      NS_LOG_LOGIC ("String has value and symbol, extracting symbol");
+
+      // input has a double followed by a string
+      symbol = input.substr (pos);
+    }
+
+  return std::make_tuple (true, value, symbol);
 }
 
 std::istream&
@@ -736,25 +737,25 @@ operator>> (std::istream& stream, Length& l)
   std::string symbol;
   std::string temp;
 
-  //configure stream to skip whitespace in case it was disabled
+  // configure stream to skip whitespace in case it was disabled
   auto origFlags = stream.flags ();
   std::skipws (stream);
 
-  //Read the contents into a temporary string and parse it manually
+  // Read the contents into a temporary string and parse it manually
   stream >> temp;
 
-  std::tie(success, value, symbol) = ParseLengthString (temp);
+  std::tie (success, value, symbol) = ParseLengthString (temp);
 
   if (success && symbol.empty ())
-  {
+    {
       NS_LOG_LOGIC ("Temp string only contained value, extracting unit symbol from stream");
 
-      //temp only contained the double
-      //still need to read the symbol from the stream
+      // temp only contained the double
+      // still need to read the symbol from the stream
       stream >> symbol;
-  }
+    }
 
-  //special handling for nautical mile which is two words
+  // special handling for nautical mile which is two words
   if (symbol == "nautical")
     {
       stream >> temp;
@@ -768,7 +769,7 @@ operator>> (std::istream& stream, Length& l)
 
   Length (value, symbol).swap (l);
 
-  //restore original flags
+  // restore original flags
   stream.flags (origFlags);
 
   return stream;
@@ -842,4 +843,4 @@ Miles (double value)
 
 /**@}*/
 
-}   // namespace ns3
+} // namespace ns3

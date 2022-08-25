@@ -18,17 +18,19 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/config-store.h"
+#include "ns3/core-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+
 #include <ns3/buildings-helper.h>
 //#include "ns3/gtk-config-store.h"
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   Time simTime = MilliSeconds (1050);
   bool useCa = false;
@@ -39,10 +41,14 @@ int main (int argc, char *argv[])
   cmd.Parse (argc, argv);
 
   // to save a template default attribute file run it like this:
-  // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s --ns3::ConfigStore::Filename=input-defaults.txt --ns3::ConfigStore::Mode=Save --ns3::ConfigStore::FileFormat=RawText"
+  // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s
+  // --ns3::ConfigStore::Filename=input-defaults.txt --ns3::ConfigStore::Mode=Save
+  // --ns3::ConfigStore::FileFormat=RawText"
   //
   // to load a previously created default attribute file
-  // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s --ns3::ConfigStore::Filename=input-defaults.txt --ns3::ConfigStore::Mode=Load --ns3::ConfigStore::FileFormat=RawText"
+  // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s
+  // --ns3::ConfigStore::Filename=input-defaults.txt --ns3::ConfigStore::Mode=Load
+  // --ns3::ConfigStore::FileFormat=RawText"
 
   ConfigStore inputConfig;
   inputConfig.ConfigureDefaults ();
@@ -51,16 +57,17 @@ int main (int argc, char *argv[])
   cmd.Parse (argc, argv);
 
   if (useCa)
-   {
-     Config::SetDefault ("ns3::LteHelper::UseCa", BooleanValue (useCa));
-     Config::SetDefault ("ns3::LteHelper::NumberOfComponentCarriers", UintegerValue (2));
-     Config::SetDefault ("ns3::LteHelper::EnbComponentCarrierManager", StringValue ("ns3::RrComponentCarrierManager"));
-   }
+    {
+      Config::SetDefault ("ns3::LteHelper::UseCa", BooleanValue (useCa));
+      Config::SetDefault ("ns3::LteHelper::NumberOfComponentCarriers", UintegerValue (2));
+      Config::SetDefault ("ns3::LteHelper::EnbComponentCarrierManager",
+                          StringValue ("ns3::RrComponentCarrierManager"));
+    }
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
 
   // Uncomment to enable logging
-//  lteHelper->EnableLogComponents ();
+  //  lteHelper->EnableLogComponents ();
 
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
@@ -81,7 +88,7 @@ int main (int argc, char *argv[])
   NetDeviceContainer enbDevs;
   NetDeviceContainer ueDevs;
   // Default scheduler is PF, uncomment to use RR
-  //lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
+  // lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
 
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);

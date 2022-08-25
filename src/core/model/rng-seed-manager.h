@@ -28,8 +28,8 @@
  * ns3::RngSeedManager declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup randomvariable
  *
@@ -104,13 +104,11 @@ public:
    * \returns The next stream index.
    */
   static uint64_t GetNextStreamIndex (void);
-
 };
 
 /** Alias for compatibility. */
 typedef RngSeedManager SeedManager;
 
 } // namespace ns3
-
 
 #endif /* RNG_SEED_MANAGER_H */

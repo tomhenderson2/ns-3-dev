@@ -18,17 +18,18 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "block-ack-window.h"
+
+#include "ns3/log.h"
 #include "wifi-utils.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("BlockAckWindow");
 
 BlockAckWindow::BlockAckWindow ()
-  : m_winStart (0),
-    m_head (0)
+    : m_winStart (0)
+    , m_head (0)
 {
 }
 
@@ -100,4 +101,4 @@ BlockAckWindow::Advance (std::size_t count)
   m_winStart = (m_winStart + count) % SEQNO_SPACE_SIZE;
 }
 
-} //namespace ns3
+} // namespace ns3

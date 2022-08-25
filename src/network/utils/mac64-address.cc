@@ -18,16 +18,18 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "mac64-address.h"
+
 #include "ns3/address.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
+
+#include <cstring>
 #include <iomanip>
 #include <iostream>
-#include <cstring>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Mac64Address");
 
 ATTRIBUTE_HELPER_CPP (Mac64Address);
@@ -48,11 +50,16 @@ static char
 AsciiToLowCase (char c)
 {
   NS_LOG_FUNCTION (c);
-  if (c >= ASCII_a && c <= ASCII_z) {
+  if (c >= ASCII_a && c <= ASCII_z)
+    {
       return c;
-    } else if (c >= ASCII_A && c <= ASCII_Z) {
+    }
+  else if (c >= ASCII_A && c <= ASCII_Z)
+    {
       return c + (ASCII_a - ASCII_A);
-    } else {
+    }
+  else
+    {
       return c;
     }
 }
@@ -64,7 +71,7 @@ Mac64Address::Mac64Address ()
   NS_LOG_FUNCTION (this);
   std::memset (m_address, 0, 8);
 }
-Mac64Address::Mac64Address (const char *str)
+Mac64Address::Mac64Address (const char* str)
 {
   NS_LOG_FUNCTION (this << str);
   int i = 0;
@@ -109,7 +116,7 @@ Mac64Address::CopyTo (uint8_t buffer[8]) const
 }
 
 bool
-Mac64Address::IsMatchingType (const Address &address)
+Mac64Address::IsMatchingType (const Address& address)
 {
   NS_LOG_FUNCTION (&address);
   return address.CheckCompatible (GetType (), 8);
@@ -119,7 +126,7 @@ Mac64Address::operator Address () const
   return ConvertTo ();
 }
 Mac64Address
-Mac64Address::ConvertFrom (const Address &address)
+Mac64Address::ConvertFrom (const Address& address)
 {
   NS_LOG_FUNCTION (address);
   NS_ASSERT (address.CheckCompatible (GetType (), 8));
@@ -173,14 +180,15 @@ Mac64Address::GetType (void)
   return type;
 }
 
-std::ostream& operator<< (std::ostream& os, const Mac64Address & address)
+std::ostream&
+operator<< (std::ostream& os, const Mac64Address& address)
 {
   uint8_t ad[8];
   address.CopyTo (ad);
 
   os.setf (std::ios::hex, std::ios::basefield);
   os.fill ('0');
-  for (uint8_t i=0; i < 7; i++)
+  for (uint8_t i = 0; i < 7; i++)
     {
       os << std::setw (2) << (uint32_t)ad[i] << ":";
     }
@@ -191,7 +199,8 @@ std::ostream& operator<< (std::ostream& os, const Mac64Address & address)
   return os;
 }
 
-std::istream& operator>> (std::istream& is, Mac64Address & address)
+std::istream&
+operator>> (std::istream& is, Mac64Address& address)
 {
   std::string v;
   is >> v;
@@ -204,14 +213,14 @@ std::istream& operator>> (std::istream& is, Mac64Address & address)
       next = v.find (":", col);
       if (next == std::string::npos)
         {
-          tmp = v.substr (col, v.size ()-col);
-          address.m_address[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, v.size () - col);
+          address.m_address[i] = strtoul (tmp.c_str (), 0, 16);
           break;
         }
       else
         {
-          tmp = v.substr (col, next-col);
-          address.m_address[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, next - col);
+          address.m_address[i] = strtoul (tmp.c_str (), 0, 16);
           col = next + 1;
         }
     }

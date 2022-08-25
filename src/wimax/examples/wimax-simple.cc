@@ -42,23 +42,25 @@
 //       | SS1 |
 //       +-----+
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
-#include "ns3/wimax-module.h"
-#include "ns3/internet-module.h"
+#include "ns3/core-module.h"
 #include "ns3/global-route-manager.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipcs-classifier-record.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/service-flow.h"
+#include "ns3/wimax-module.h"
+
 #include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WimaxSimpleExample");
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool verbose = false;
 
@@ -97,11 +99,10 @@ int main (int argc, char *argv[])
 
   NetDeviceContainer ssDevs, bsDevs;
 
-  ssDevs = wimax.Install (ssNodes,
-                          WimaxHelper::DEVICE_TYPE_SUBSCRIBER_STATION,
-                          WimaxHelper::SIMPLE_PHY_TYPE_OFDM,
-                          scheduler);
-  bsDevs = wimax.Install (bsNodes, WimaxHelper::DEVICE_TYPE_BASE_STATION, WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
+  ssDevs = wimax.Install (ssNodes, WimaxHelper::DEVICE_TYPE_SUBSCRIBER_STATION,
+                          WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
+  bsDevs = wimax.Install (bsNodes, WimaxHelper::DEVICE_TYPE_BASE_STATION,
+                          WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
 
   wimax.EnableAscii ("bs-devices", bsDevs);
   wimax.EnableAscii ("ss-devices", ssDevs);
@@ -130,7 +131,7 @@ int main (int argc, char *argv[])
 
   if (verbose)
     {
-      wimax.EnableLogComponents ();  // Turn on all wimax logging
+      wimax.EnableLogComponents (); // Turn on all wimax logging
     }
   /*------------------------------*/
   UdpServerHelper udpServer;
@@ -159,33 +160,17 @@ int main (int argc, char *argv[])
   wimax.EnablePcap ("wimax-simple-ss1", ssNodes.Get (1)->GetId (), ss[1]->GetIfIndex ());
   wimax.EnablePcap ("wimax-simple-bs0", bsNodes.Get (0)->GetId (), bs->GetIfIndex ());
 
-  IpcsClassifierRecord DlClassifierUgs (Ipv4Address ("0.0.0.0"),
-                                        Ipv4Mask ("0.0.0.0"),
-                                        SSinterfaces.GetAddress (0),
-                                        Ipv4Mask ("255.255.255.255"),
-                                        0,
-                                        65000,
-                                        100,
-                                        100,
-                                        17,
-                                        1);
-  ServiceFlow DlServiceFlowUgs = wimax.CreateServiceFlow (ServiceFlow::SF_DIRECTION_DOWN,
-                                                          ServiceFlow::SF_TYPE_RTPS,
-                                                          DlClassifierUgs);
+  IpcsClassifierRecord DlClassifierUgs (Ipv4Address ("0.0.0.0"), Ipv4Mask ("0.0.0.0"),
+                                        SSinterfaces.GetAddress (0), Ipv4Mask ("255.255.255.255"),
+                                        0, 65000, 100, 100, 17, 1);
+  ServiceFlow DlServiceFlowUgs = wimax.CreateServiceFlow (
+      ServiceFlow::SF_DIRECTION_DOWN, ServiceFlow::SF_TYPE_RTPS, DlClassifierUgs);
 
-  IpcsClassifierRecord UlClassifierUgs (SSinterfaces.GetAddress (1),
-                                        Ipv4Mask ("255.255.255.255"),
-                                        Ipv4Address ("0.0.0.0"),
-                                        Ipv4Mask ("0.0.0.0"),
-                                        0,
-                                        65000,
-                                        100,
-                                        100,
-                                        17,
-                                        1);
-  ServiceFlow UlServiceFlowUgs = wimax.CreateServiceFlow (ServiceFlow::SF_DIRECTION_UP,
-                                                          ServiceFlow::SF_TYPE_RTPS,
-                                                          UlClassifierUgs);
+  IpcsClassifierRecord UlClassifierUgs (SSinterfaces.GetAddress (1), Ipv4Mask ("255.255.255.255"),
+                                        Ipv4Address ("0.0.0.0"), Ipv4Mask ("0.0.0.0"), 0, 65000,
+                                        100, 100, 17, 1);
+  ServiceFlow UlServiceFlowUgs = wimax.CreateServiceFlow (
+      ServiceFlow::SF_DIRECTION_UP, ServiceFlow::SF_TYPE_RTPS, UlClassifierUgs);
   ss[0]->AddServiceFlow (DlServiceFlowUgs);
   ss[1]->AddServiceFlow (UlServiceFlowUgs);
 

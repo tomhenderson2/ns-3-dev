@@ -32,50 +32,49 @@
 #ifndef DSR_ROUTING_H
 #define DSR_ROUTING_H
 
-#include <map>
-#include <list>
-#include <vector>
-#include <stdint.h>
-#include <cassert>
-#include <sys/types.h>
-
-#include "ns3/callback.h"
-#include "ns3/object.h"
-#include "ns3/node.h"
-#include "ns3/ptr.h"
-#include "ns3/buffer.h"
-#include "ns3/packet.h"
-#include "ns3/ipv4.h"
-#include "ns3/ip-l4-protocol.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/icmpv4-l4-protocol.h"
-#include "ns3/ipv4-interface.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/traced-callback.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/timer.h"
-#include "ns3/net-device.h"
-#include "ns3/output-stream-wrapper.h"
-#include "ns3/wifi-mac.h"
-#include "ns3/socket.h"
-#include "ns3/event-garbage-collector.h"
-#include "ns3/test.h"
-
+#include "dsr-errorbuff.h"
+#include "dsr-fs-header.h"
+#include "dsr-gratuitous-reply-table.h"
+#include "dsr-maintain-buff.h"
 #include "dsr-network-queue.h"
+#include "dsr-option-header.h"
+#include "dsr-passive-buff.h"
 #include "dsr-rcache.h"
 #include "dsr-rreq-table.h"
-#include "dsr-maintain-buff.h"
-#include "dsr-passive-buff.h"
-#include "dsr-option-header.h"
-#include "dsr-fs-header.h"
 #include "dsr-rsendbuff.h"
-#include "dsr-errorbuff.h"
-#include "dsr-gratuitous-reply-table.h"
+#include "ns3/buffer.h"
+#include "ns3/callback.h"
+#include "ns3/event-garbage-collector.h"
+#include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/ip-l4-protocol.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4-interface.h"
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv4.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
+#include "ns3/object.h"
+#include "ns3/output-stream-wrapper.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
+#include "ns3/timer.h"
+#include "ns3/traced-callback.h"
+#include "ns3/wifi-mac.h"
 
-namespace ns3 {
+#include <cassert>
+#include <list>
+#include <map>
+#include <stdint.h>
+#include <sys/types.h>
+#include <vector>
 
+namespace ns3
+{
 class Packet;
 class Node;
 class Ipv4;
@@ -85,8 +84,8 @@ class Ipv4Interface;
 class Ipv4L3Protocol;
 class Time;
 
-namespace dsr {
-
+namespace dsr
+{
 class DsrOptions;
 /**
  * \class DsrRouting
@@ -101,8 +100,8 @@ public:
    */
   static TypeId GetTypeId ();
   /**
-    * \brief Define the dsr protocol number.
-    */
+   * \brief Define the dsr protocol number.
+   */
   static const uint8_t PROT_NUMBER;
   /**
    * \brief Constructor.
@@ -138,9 +137,9 @@ public:
    */
   void SetRequestTable (Ptr<dsr::DsrRreqTable> r);
   /**
-    * \brief Get the request table.
-    * \return the request table
-    */
+   * \brief Get the request table.
+   * \return the request table
+   */
   Ptr<dsr::DsrRreqTable> GetRequestTable () const;
   /**
    * \brief Set the node.
@@ -148,9 +147,9 @@ public:
    */
   void SetPassiveBuffer (Ptr<dsr::DsrPassiveBuffer> r);
   /**
-    * \brief Get the passive buffer
-    * \return the passive buffer
-    */
+   * \brief Get the passive buffer
+   * \return the passive buffer
+   */
   Ptr<dsr::DsrPassiveBuffer> GetPassiveBuffer () const;
 
   /**
@@ -177,7 +176,7 @@ public:
    * \param rt entry with destination address id, if exists
    * \return true on success
    */
-  bool LookupRoute (Ipv4Address id, DsrRouteCacheEntry & rt);
+  bool LookupRoute (Ipv4Address id, DsrRouteCacheEntry& rt);
 
   /**
    * \brief dd route link to cache
@@ -196,12 +195,11 @@ public:
    * \param rt route cache entry
    * \return true on success
    */
-  bool AddRoute (DsrRouteCacheEntry & rt);
+  bool AddRoute (DsrRouteCacheEntry& rt);
 
   /**
-   * \brief Delete all the routes which includes the link from next hop address that has just been notified
-   * as unreachable.
-   * See also DsrRouteCache::DeleteAllRoutesIncludeLink
+   * \brief Delete all the routes which includes the link from next hop address that has just been
+   * notified as unreachable. See also DsrRouteCache::DeleteAllRoutesIncludeLink
    *
    * \param errorSrc The error source address
    * \param unreachNode The unreachable node
@@ -210,8 +208,8 @@ public:
   void DeleteAllRoutesIncludeLink (Ipv4Address errorSrc, Ipv4Address unreachNode, Ipv4Address node);
 
   /**
-   * \brief Update route cache entry if it has been recently used and successfully delivered the data packet.
-   * See also DsrRouteCache::UpdateRouteEntry
+   * \brief Update route cache entry if it has been recently used and successfully delivered the
+   * data packet. See also DsrRouteCache::UpdateRouteEntry
    *
    * \param dst destination address of the route
    * \return true in success
@@ -297,9 +295,7 @@ public:
    * \param destination address
    * \param protocol number
    */
-  void PacketNewRoute (Ptr<Packet> packet,
-                       Ipv4Address source,
-                       Ipv4Address destination,
+  void PacketNewRoute (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination,
                        uint8_t protocol);
   /**
    * \brief Set the route to use for data packets,
@@ -323,19 +319,18 @@ public:
    * \param salvage packet flag
    * \param protocol number
    */
-  void SendUnreachError (Ipv4Address unreachNode, Ipv4Address destination, Ipv4Address originalDst, uint8_t salvage, uint8_t protocol);  /**
-   * \brief This function is responsible for forwarding error packets along the route
-   * \param rerr unreachable header
-   * \param sourceRoute source routing header
-   * \param nextHop IP address of next hop
-   * \param protocol number
-   * \param route IP route
-   */
-  void ForwardErrPacket (DsrOptionRerrUnreachHeader &rerr,
-                         DsrOptionSRHeader &sourceRoute,
-                         Ipv4Address nextHop,
-                         uint8_t protocol,
-                         Ptr<Ipv4Route> route);
+  void SendUnreachError (Ipv4Address unreachNode, Ipv4Address destination, Ipv4Address originalDst,
+                         uint8_t salvage,
+                         uint8_t protocol); /**
+                                             * \brief This function is responsible for forwarding
+                                             * error packets along the route \param rerr unreachable
+                                             * header \param sourceRoute source routing header
+                                             * \param nextHop IP address of next hop
+                                             * \param protocol number
+                                             * \param route IP route
+                                             */
+  void ForwardErrPacket (DsrOptionRerrUnreachHeader& rerr, DsrOptionSRHeader& sourceRoute,
+                         Ipv4Address nextHop, uint8_t protocol, Ptr<Ipv4Route> route);
   /**
    * \brief This function is called by higher layer protocol when sending packets
    * \param packet to send
@@ -344,15 +339,15 @@ public:
    * \param protocol number
    * \param route IP route
    */
-  void Send (Ptr<Packet> packet, Ipv4Address source,
-             Ipv4Address destination, uint8_t protocol, Ptr<Ipv4Route> route);
+  void Send (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination, uint8_t protocol,
+             Ptr<Ipv4Route> route);
   /**
    * \brief This function is called to add ack request header for network acknowledgement
    * \param packet for ack req
    * \param nextHop IP address of the next hop
    * \return ack ID
    */
-  uint16_t AddAckReqHeader (Ptr<Packet> &packet, Ipv4Address nextHop);
+  uint16_t AddAckReqHeader (Ptr<Packet>& packet, Ipv4Address nextHop);
   /**
    * \brief This function is called by when really sending out the packet
    * \param packet to send
@@ -373,7 +368,8 @@ public:
    */
   void PriorityScheduler (uint32_t priority, bool continueWithFirst);
   /**
-   * \brief This function is called to increase the retransmission timer for data packet in the network queue
+   * \brief This function is called to increase the retransmission timer for data packet in the
+   * network queue
    */
   void IncreaseRetransTimer ();
   /**
@@ -381,16 +377,14 @@ public:
    * \param newEntry queue entry
    * \return true if success
    */
-  bool SendRealDown (DsrNetworkQueueEntry & newEntry);
+  bool SendRealDown (DsrNetworkQueueEntry& newEntry);
   /**
-   * \brief This function is responsible for sending out data packets when have route, if no route found, it will
-   * cache the packet and send out route requests
-   * \param sourceRoute source route
+   * \brief This function is responsible for sending out data packets when have route, if no route
+   * found, it will cache the packet and send out route requests \param sourceRoute source route
    * \param nextHop next hop IP address
    * \param protocol number
    */
-  void SendPacketFromBuffer (DsrOptionSRHeader const &sourceRoute,
-                             Ipv4Address nextHop,
+  void SendPacketFromBuffer (DsrOptionSRHeader const& sourceRoute, Ipv4Address nextHop,
                              uint8_t protocol);
   /**
    * \brief Find the same passive entry
@@ -403,14 +397,15 @@ public:
    * \param saveEntry
    * \return true if passive buffer entry
    */
-  bool PassiveEntryCheck (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination, uint8_t segsLeft,
-                          uint16_t fragmentOffset, uint16_t identification, bool saveEntry);
+  bool PassiveEntryCheck (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination,
+                          uint8_t segsLeft, uint16_t fragmentOffset, uint16_t identification,
+                          bool saveEntry);
 
   /**
-  * \brief Cancel all the packet timers
-  * \param mb maintain buffer entry
-  */
-  void CancelPacketAllTimer (DsrMaintainBuffEntry & mb);
+   * \brief Cancel all the packet timers
+   * \param mb maintain buffer entry
+   */
+  void CancelPacketAllTimer (DsrMaintainBuffEntry& mb);
   /**
    * \brief Cancel the passive timer
    * \param packet to process
@@ -419,7 +414,8 @@ public:
    * \param segsLeft segments left
    * \return
    */
-  bool CancelPassiveTimer (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination, uint8_t segsLeft);
+  bool CancelPassiveTimer (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination,
+                           uint8_t segsLeft);
   /**
    * \brief Call the cancel packet retransmission timer function
    * \param ackId acknowledge ID
@@ -427,26 +423,26 @@ public:
    * \param realSrc source IP address
    * \param realDst destination IP address
    */
-  void CallCancelPacketTimer (uint16_t ackId, Ipv4Header const& ipv4Header, Ipv4Address realSrc, Ipv4Address realDst);
+  void CallCancelPacketTimer (uint16_t ackId, Ipv4Header const& ipv4Header, Ipv4Address realSrc,
+                              Ipv4Address realDst);
   /**
    * \brief Cancel the network packet retransmission timer for a specific maintenance entry
    * \param mb maintian byffer entry
    */
-  void CancelNetworkPacketTimer (DsrMaintainBuffEntry & mb);
+  void CancelNetworkPacketTimer (DsrMaintainBuffEntry& mb);
   /**
    * \brief Cancel the passive packet retransmission timer for a specific maintenance entry
    * \param mb maintian byffer entry
    */
-  void CancelPassivePacketTimer (DsrMaintainBuffEntry & mb);
+  void CancelPassivePacketTimer (DsrMaintainBuffEntry& mb);
   /**
    * \brief Cancel the link packet retransmission timer for a specific maintenance entry
    * \param mb maintian byffer entry
    */
-  void CancelLinkPacketTimer (DsrMaintainBuffEntry & mb);
+  void CancelLinkPacketTimer (DsrMaintainBuffEntry& mb);
   /**
-   * \brief Cancel the packet retransmission timer for a all maintenance entries with nextHop address
-   * \param nextHop next hop IP address
-   * \param protocol number
+   * \brief Cancel the packet retransmission timer for a all maintenance entries with nextHop
+   * address \param nextHop next hop IP address \param protocol number
    */
   void CancelPacketTimerNextHop (Ipv4Address nextHop, uint8_t protocol);
   /**
@@ -456,51 +452,45 @@ public:
    * \param dst destination IP address
    * \param protocol number
    */
-  void SalvagePacket (Ptr<const Packet> packet, Ipv4Address source, Ipv4Address dst, uint8_t protocol);
+  void SalvagePacket (Ptr<const Packet> packet, Ipv4Address source, Ipv4Address dst,
+                      uint8_t protocol);
   /**
    * \brief Schedule the packet retransmission based on link-layer acknowledgment
    * \param mb maintenance buffer entry
    * \param protocol the protocol number
    */
-  void ScheduleLinkPacketRetry   (DsrMaintainBuffEntry & mb,
-                                  uint8_t protocol);
+  void ScheduleLinkPacketRetry (DsrMaintainBuffEntry& mb, uint8_t protocol);
   /**
    * \brief Schedule the packet retransmission based on passive acknowledgment
    * \param mb maintenance buffer entry
    * \param protocol the protocol number
    */
-  void SchedulePassivePacketRetry   (DsrMaintainBuffEntry & mb,
-                                     uint8_t protocol);
+  void SchedulePassivePacketRetry (DsrMaintainBuffEntry& mb, uint8_t protocol);
   /**
    * \brief Schedule the packet retransmission based on network layer acknowledgment
    * \param mb maintenance buffer entry
    * \param isFirst see if this is the first packet retry or not
    * \param protocol the protocol number
    */
-  void ScheduleNetworkPacketRetry   (DsrMaintainBuffEntry & mb,
-                                     bool isFirst,
-                                     uint8_t protocol);
+  void ScheduleNetworkPacketRetry (DsrMaintainBuffEntry& mb, bool isFirst, uint8_t protocol);
   /**
    * \brief This function deals with packet retransmission timer expire using link acknowledgment
    * \param mb maintenance buffer entry
    * \param protocol the protocol number
    */
-  void LinkScheduleTimerExpire  (DsrMaintainBuffEntry & mb,
-                                 uint8_t protocol);
+  void LinkScheduleTimerExpire (DsrMaintainBuffEntry& mb, uint8_t protocol);
   /**
    * \brief This function deals with packet retransmission timer expire using network acknowledgment
    * \param mb maintenance buffer entry
    * \param protocol the protocol number
    */
-  void NetworkScheduleTimerExpire  (DsrMaintainBuffEntry & mb,
-                                    uint8_t protocol);
+  void NetworkScheduleTimerExpire (DsrMaintainBuffEntry& mb, uint8_t protocol);
   /**
    * \brief This function deals with packet retransmission timer expire using passive acknowledgment
    * \param mb maintenance buffer entry
    * \param protocol the protocol number
    */
-  void PassiveScheduleTimerExpire  (DsrMaintainBuffEntry & mb,
-                                    uint8_t protocol);
+  void PassiveScheduleTimerExpire (DsrMaintainBuffEntry& mb, uint8_t protocol);
   /**
    * \brief Forward the packet using the route saved in the source route option header
    * \param packet The packet
@@ -512,36 +502,28 @@ public:
    * \param protocol protocol number
    * \param route route
    */
-  void ForwardPacket (Ptr<const Packet> packet,
-                      DsrOptionSRHeader &sourceRoute,
-                      Ipv4Header const& ipv4Header,
-                      Ipv4Address source,
-                      Ipv4Address destination,
-                      Ipv4Address targetAddress,
-                      uint8_t protocol,
-                      Ptr<Ipv4Route> route);
+  void ForwardPacket (Ptr<const Packet> packet, DsrOptionSRHeader& sourceRoute,
+                      Ipv4Header const& ipv4Header, Ipv4Address source, Ipv4Address destination,
+                      Ipv4Address targetAddress, uint8_t protocol, Ptr<Ipv4Route> route);
   /**
    * \brief Broadcast the route request packet in subnet
    * \param source source address
    * \param destination destination address
    * \param protocol protocol number
    */
-  void SendInitialRequest (Ipv4Address source,
-                           Ipv4Address destination,
-                           uint8_t protocol);
+  void SendInitialRequest (Ipv4Address source, Ipv4Address destination, uint8_t protocol);
   /**
    * \brief Send the error request packet
    * \param rerr the route error header
    * \param protocol the protocol number
    */
-  void SendErrorRequest (DsrOptionRerrUnreachHeader &rerr, uint8_t protocol);
+  void SendErrorRequest (DsrOptionRerrUnreachHeader& rerr, uint8_t protocol);
   /**
    * \brief Forward the route request if the node is not the destination
    * \param packet the original packet
    * \param source address
    */
-  void SendRequest (Ptr<Packet> packet,
-                    Ipv4Address source);
+  void SendRequest (Ptr<Packet> packet, Ipv4Address source);
   /**
    * \brief Schedule the intermediate route request
    * \param packet the original packet
@@ -554,10 +536,8 @@ public:
    * \param nodeList Route
    * \param protocol the protocol number
    */
-  void SendGratuitousReply (Ipv4Address replyTo,
-                            Ipv4Address replyFrom,
-                            std::vector<Ipv4Address> &nodeList,
-                            uint8_t protocol);
+  void SendGratuitousReply (Ipv4Address replyTo, Ipv4Address replyFrom,
+                            std::vector<Ipv4Address>& nodeList, uint8_t protocol);
   /**
    * Send the route reply back to the request originator with the cumulated route
    *
@@ -566,9 +546,7 @@ public:
    * \param nextHop IPv4 address of the next hop
    * \param route Route
    */
-  void SendReply (Ptr<Packet> packet,
-                  Ipv4Address source,
-                  Ipv4Address nextHop,
+  void SendReply (Ptr<Packet> packet, Ipv4Address source, Ipv4Address nextHop,
                   Ptr<Ipv4Route> route);
   /**
    * this is a generating the initial route reply from the destination address, a random delay time
@@ -579,9 +557,7 @@ public:
    * \param nextHop IPv4 address of the next hop
    * \param route Route
    */
-  void ScheduleInitialReply (Ptr<Packet> packet,
-                             Ipv4Address source,
-                             Ipv4Address nextHop,
+  void ScheduleInitialReply (Ptr<Packet> packet, Ipv4Address source, Ipv4Address nextHop,
                              Ptr<Ipv4Route> route);
   /**
    * Schedule the cached reply to a random start time to avoid possible route reply storm
@@ -592,11 +568,8 @@ public:
    * \param route Route
    * \param hops number of hops
    */
-  void ScheduleCachedReply (Ptr<Packet> packet,
-                            Ipv4Address source,
-                            Ipv4Address destination,
-                            Ptr<Ipv4Route> route,
-                            double hops);
+  void ScheduleCachedReply (Ptr<Packet> packet, Ipv4Address source, Ipv4Address destination,
+                            Ptr<Ipv4Route> route, double hops);
   /**
    * Send network layer acknowledgment back to the earlier hop to notify the receipt of data packet
    *
@@ -607,12 +580,8 @@ public:
    * \param protocol the protocol number
    * \param route Route
    */
-  void SendAck   (uint16_t ackId,
-                  Ipv4Address destination,
-                  Ipv4Address realSrc,
-                  Ipv4Address realDst,
-                  uint8_t protocol,
-                  Ptr<Ipv4Route> route);
+  void SendAck (uint16_t ackId, Ipv4Address destination, Ipv4Address realSrc, Ipv4Address realDst,
+                uint8_t protocol, Ptr<Ipv4Route> route);
   /**
    * \param p packet to forward up
    * \param header IPv4 Header information
@@ -622,8 +591,7 @@ public:
    * Called from lower-level layers to send the packet up
    * in the stack.
    */
-  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p,
-                                               Ipv4Header const &header,
+  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p, Ipv4Header const& header,
                                                Ptr<Ipv4Interface> incomingInterface);
 
   /**
@@ -635,8 +603,7 @@ public:
    * Called from lower-level layers to send the packet up
    * in the stack.  Not implemented (IPv6).
    */
-  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p,
-                                               Ipv6Header const &header,
+  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p, Ipv6Header const& header,
                                                Ptr<Ipv6Interface> incomingInterface);
 
   void SetDownTarget (IpL4Protocol::DownTargetCallback callback);
@@ -655,7 +622,8 @@ public:
    * \param isDropped if the packet must be dropped
    * \return the size processed
    */
-  uint8_t Process (Ptr<Packet>& packet, Ipv4Header const& ipv4Header, Ipv4Address dst, uint8_t *nextHeader, uint8_t protocol, bool& isDropped);
+  uint8_t Process (Ptr<Packet>& packet, Ipv4Header const& ipv4Header, Ipv4Address dst,
+                   uint8_t* nextHeader, uint8_t protocol, bool& isDropped);
   /**
    * \brief Insert a new Dsr Option.
    * \param option the option to insert
@@ -681,7 +649,8 @@ public:
    * \param requestId Unique request ID
    * \param protocol the protocol number
    */
-  void ScheduleRreqRetry (Ptr<Packet> packet, std::vector<Ipv4Address> address, bool nonProp, uint32_t requestId, uint8_t protocol);
+  void ScheduleRreqRetry (Ptr<Packet> packet, std::vector<Ipv4Address> address, bool nonProp,
+                          uint32_t requestId, uint8_t protocol);
   /**
    * Handle route discovery timer
    *
@@ -690,7 +659,8 @@ public:
    * \param requestId Unique request ID
    * \param protocol the protocol number
    */
-  void RouteRequestTimerExpire (Ptr<Packet> packet, std::vector<Ipv4Address> address, uint32_t requestId, uint8_t protocol);
+  void RouteRequestTimerExpire (Ptr<Packet> packet, std::vector<Ipv4Address> address,
+                                uint32_t requestId, uint8_t protocol);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -704,9 +674,11 @@ public:
 
 protected:
   /*
- *    * This function will notify other components connected to the node that a new stack member is now connected
- *       * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
- *          */
+   *    * This function will notify other components connected to the node that a new stack member
+   * is now connected
+   *       * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them
+   * together.
+   *          */
   virtual void NotifyNewAggregate ();
   /**
    * \brief Drop trace callback.
@@ -715,8 +687,8 @@ protected:
   /**
    * The trace for drop, receive and send data packets
    */
-  TracedCallback<Ptr<const Packet> > m_dropTrace; ///< packet drop trace callback
-  TracedCallback <const DsrOptionSRHeader &> m_txPacketTrace; ///< packet trace callback
+  TracedCallback<Ptr<const Packet>> m_dropTrace; ///< packet drop trace callback
+  TracedCallback<const DsrOptionSRHeader&> m_txPacketTrace; ///< packet trace callback
 
 private:
   void Start ();
@@ -736,172 +708,179 @@ private:
    * \param packetType The dsr packet type, 0 is for control packet, 1 for data packet
    * \return true if the packet was processed, false otherwise
    */
-  bool PromiscReceive (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol, const Address &from,
-                       const Address &to, NetDevice::PacketType packetType);
+  bool PromiscReceive (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol,
+                       const Address& from, const Address& to, NetDevice::PacketType packetType);
   /**
    * \brief Define the list to hold DSR options.
    */
-  typedef std::list<Ptr<DsrOptions> > DsrOptionList_t;
+  typedef std::list<Ptr<DsrOptions>> DsrOptionList_t;
   /**
    * \brief List of DSR Options supported.
    */
   DsrOptionList_t m_options;
 
-  Ptr<Ipv4L3Protocol> m_ipv4;                           ///< Ipv4l3Protocol
+  Ptr<Ipv4L3Protocol> m_ipv4; ///< Ipv4l3Protocol
 
-  Ptr<Ipv4Route> m_ipv4Route;                           ///< Ipv4 Route
+  Ptr<Ipv4Route> m_ipv4Route; ///< Ipv4 Route
 
-  Ptr<Ipv4> m_ip;                                       ///< The ip ptr
+  Ptr<Ipv4> m_ip; ///< The ip ptr
 
-  Ptr<Node> m_node;                                     ///< The node ptr
+  Ptr<Node> m_node; ///< The node ptr
 
-  Ipv4Address m_mainAddress;                            ///< Our own Ip address
+  Ipv4Address m_mainAddress; ///< Our own Ip address
 
-  uint8_t segsLeft;                                     ///< The segment left value from SR header
+  uint8_t segsLeft; ///< The segment left value from SR header
 
-  IpL4Protocol::DownTargetCallback m_downTarget;        ///< The callback for down layer
+  IpL4Protocol::DownTargetCallback m_downTarget; ///< The callback for down layer
 
-  uint32_t m_maxNetworkSize;                            ///< Maximum network queue size
+  uint32_t m_maxNetworkSize; ///< Maximum network queue size
 
-  Time m_maxNetworkDelay;                               ///< Maximum network delay
+  Time m_maxNetworkDelay; ///< Maximum network delay
 
-  uint32_t m_discoveryHopLimit;                         ///< Maximum hops to go for route request
+  uint32_t m_discoveryHopLimit; ///< Maximum hops to go for route request
 
-  uint8_t m_maxSalvageCount;                            ///< Maximum # times to salvage a packet
+  uint8_t m_maxSalvageCount; ///< Maximum # times to salvage a packet
 
-  Time  m_requestPeriod;                                ///< The base time interval between route requests
+  Time m_requestPeriod; ///< The base time interval between route requests
 
-  Time m_nonpropRequestTimeout;                         ///< The non-propagation request timeout
+  Time m_nonpropRequestTimeout; ///< The non-propagation request timeout
 
-  uint32_t m_sendRetries;                               ///< # of retries have been sent for network acknowledgment
+  uint32_t m_sendRetries; ///< # of retries have been sent for network acknowledgment
 
-  uint32_t m_passiveRetries;                            ///< # of retries have been sent for passive acknowledgment
+  uint32_t m_passiveRetries; ///< # of retries have been sent for passive acknowledgment
 
-  uint32_t m_linkRetries;                               ///< # of retries have been sent for link acknowledgment
+  uint32_t m_linkRetries; ///< # of retries have been sent for link acknowledgment
 
-  uint32_t m_rreqRetries;                               ///< Maximum number of retransmissions of RREQ with TTL = NetDiameter to discover a route
+  uint32_t m_rreqRetries; ///< Maximum number of retransmissions of RREQ with TTL = NetDiameter to
+                          ///< discover a route
 
-  uint32_t m_maxMaintRexmt;                             ///< Maximum number of retransmissions of data packets
+  uint32_t m_maxMaintRexmt; ///< Maximum number of retransmissions of data packets
 
-  Time m_nodeTraversalTime;                             ///< Time estimated for packet to travel between two nodes
+  Time m_nodeTraversalTime; ///< Time estimated for packet to travel between two nodes
 
-  uint32_t m_maxSendBuffLen;                            ///< The maximum number of packets that we allow a routing protocol to buffer.
+  uint32_t m_maxSendBuffLen; ///< The maximum number of packets that we allow a routing protocol to
+                             ///< buffer.
 
-  Time  m_sendBufferTimeout;                            ///< The maximum period of time that a routing protocol is allowed to buffer a packet for.
+  Time m_sendBufferTimeout; ///< The maximum period of time that a routing protocol is allowed to
+                            ///< buffer a packet for.
 
-  DsrSendBuffer m_sendBuffer;                           ///< The send buffer
+  DsrSendBuffer m_sendBuffer; ///< The send buffer
 
-  DsrErrorBuffer m_errorBuffer;                         ///< The error buffer to save the error messages
+  DsrErrorBuffer m_errorBuffer; ///< The error buffer to save the error messages
 
-  uint32_t  m_maxMaintainLen;                           ///< Max # of entries for maintenance buffer
+  uint32_t m_maxMaintainLen; ///< Max # of entries for maintenance buffer
 
-  Time     m_maxMaintainTime;                           ///< Time out for maintenance buffer
+  Time m_maxMaintainTime; ///< Time out for maintenance buffer
 
-  uint32_t m_maxCacheLen;                               ///< Max # of cache entries for route cache
+  uint32_t m_maxCacheLen; ///< Max # of cache entries for route cache
 
-  Time   m_maxCacheTime;                                ///< Max time for caching the route cache entry
+  Time m_maxCacheTime; ///< Max time for caching the route cache entry
 
-  Time  m_maxRreqTime;                                  ///< Max time for caching the route request entry
+  Time m_maxRreqTime; ///< Max time for caching the route request entry
 
-  uint32_t  m_maxEntriesEachDst;                        ///< Max number of route entries to save for each destination
+  uint32_t m_maxEntriesEachDst; ///< Max number of route entries to save for each destination
 
-  DsrMaintainBuffer m_maintainBuffer;                   ///< The declaration of maintain buffer
+  DsrMaintainBuffer m_maintainBuffer; ///< The declaration of maintain buffer
 
-  uint32_t m_requestId;                                 ///< The id assigned to each route request
+  uint32_t m_requestId; ///< The id assigned to each route request
 
-  uint16_t m_ackId;                                     ///< The ack id assigned to each acknowledge
+  uint16_t m_ackId; ///< The ack id assigned to each acknowledge
 
-  uint32_t m_requestTableSize;                          ///< The max size of the request table size
+  uint32_t m_requestTableSize; ///< The max size of the request table size
 
-  uint32_t m_requestTableIds;                           ///< The request table identifiers
+  uint32_t m_requestTableIds; ///< The request table identifiers
 
-  uint32_t m_maxRreqId;                                 ///< The max number of request ids for a single destination
+  uint32_t m_maxRreqId; ///< The max number of request ids for a single destination
 
-  Time  m_blacklistTimeout;                             ///< The black list time out
+  Time m_blacklistTimeout; ///< The black list time out
 
-  Ipv4Address m_broadcast;                              ///< The broadcast IP address
+  Ipv4Address m_broadcast; ///< The broadcast IP address
 
-  uint32_t m_broadcastJitter;                           ///< The max time to delay route request broadcast.
+  uint32_t m_broadcastJitter; ///< The max time to delay route request broadcast.
 
-  Time  m_passiveAckTimeout;                            ///< The timeout value for passive acknowledge
+  Time m_passiveAckTimeout; ///< The timeout value for passive acknowledge
 
-  uint32_t m_tryPassiveAcks;                            ///< Maximum number of packet transmission using passive acknowledgment
+  uint32_t m_tryPassiveAcks; ///< Maximum number of packet transmission using passive acknowledgment
 
-  Time  m_linkAckTimeout;                               ///< The timeout value for link acknowledge
+  Time m_linkAckTimeout; ///< The timeout value for link acknowledge
 
-  uint32_t m_tryLinkAcks;                               ///< Maximum number of packet transmission using link acknowledgment
+  uint32_t m_tryLinkAcks; ///< Maximum number of packet transmission using link acknowledgment
 
-  Timer m_sendBuffTimer;                                ///< The send buffer timer
+  Timer m_sendBuffTimer; ///< The send buffer timer
 
-  Time m_sendBuffInterval;                              ///< how often to check send buffer
+  Time m_sendBuffInterval; ///< how often to check send buffer
 
-  Time  m_gratReplyHoldoff;                             ///< The max gratuitous reply hold off time
+  Time m_gratReplyHoldoff; ///< The max gratuitous reply hold off time
 
-  Time m_maxRequestPeriod;                              ///< The max request period
+  Time m_maxRequestPeriod; ///< The max request period
 
-  uint32_t m_graReplyTableSize;                         ///< Set the gratuitous reply table size
+  uint32_t m_graReplyTableSize; ///< Set the gratuitous reply table size
 
-  std::string m_cacheType;                              ///< The type of route cache
+  std::string m_cacheType; ///< The type of route cache
 
-  std::string m_routeSortType;                          ///< The type of route sort methods
+  std::string m_routeSortType; ///< The type of route sort methods
 
-  uint32_t m_stabilityDecrFactor;                       ///< The initial decrease factor for link cache
+  uint32_t m_stabilityDecrFactor; ///< The initial decrease factor for link cache
 
-  uint32_t m_stabilityIncrFactor;                       ///< The initial increase factor for link cache
+  uint32_t m_stabilityIncrFactor; ///< The initial increase factor for link cache
 
-  Time m_initStability;                                 ///< The initial stability value for link cache
+  Time m_initStability; ///< The initial stability value for link cache
 
-  Time m_minLifeTime;                                   ///< The min life time
+  Time m_minLifeTime; ///< The min life time
 
-  Time m_useExtends;                                    ///< The use extension of the life time for link cache
+  Time m_useExtends; ///< The use extension of the life time for link cache
 
-  bool m_subRoute;                                      ///< Whether to save sub route or not
+  bool m_subRoute; ///< Whether to save sub route or not
 
-  Time m_retransIncr;                                   ///< the increase time for retransmission timer when face network congestion
+  Time m_retransIncr; ///< the increase time for retransmission timer when face network congestion
 
-  std::vector<Ipv4Address> m_finalRoute;                ///< The route cache
+  std::vector<Ipv4Address> m_finalRoute; ///< The route cache
 
-  std::map<Ipv4Address, Timer> m_addressReqTimer;       ///< Map IP address + RREQ timer.
+  std::map<Ipv4Address, Timer> m_addressReqTimer; ///< Map IP address + RREQ timer.
 
-  std::map<Ipv4Address, Timer> m_nonPropReqTimer;       ///< Map IP address + RREQ timer.
+  std::map<Ipv4Address, Timer> m_nonPropReqTimer; ///< Map IP address + RREQ timer.
 
-  std::map<NetworkKey, Timer>  m_addressForwardTimer;   ///< Map network key + forward timer.
+  std::map<NetworkKey, Timer> m_addressForwardTimer; ///< Map network key + forward timer.
 
-  std::map<NetworkKey, uint32_t> m_addressForwardCnt;   ///< Map network key + forward counts.
+  std::map<NetworkKey, uint32_t> m_addressForwardCnt; ///< Map network key + forward counts.
 
-  std::map<PassiveKey, uint32_t> m_passiveCnt;          ///< Map packet key + passive forward counts.
+  std::map<PassiveKey, uint32_t> m_passiveCnt; ///< Map packet key + passive forward counts.
 
-  std::map<PassiveKey, Timer> m_passiveAckTimer;        ///< The timer for passive acknowledgment
+  std::map<PassiveKey, Timer> m_passiveAckTimer; ///< The timer for passive acknowledgment
 
-  std::map<LinkKey, uint32_t> m_linkCnt;                ///< Map packet key + link forward counts.
+  std::map<LinkKey, uint32_t> m_linkCnt; ///< Map packet key + link forward counts.
 
-  std::map<LinkKey, Timer> m_linkAckTimer;              ///< The timer for link acknowledgment
+  std::map<LinkKey, Timer> m_linkAckTimer; ///< The timer for link acknowledgment
 
-  Ptr<dsr::DsrRouteCache> m_routeCache;                 ///< A "drop-front" queue used by the routing layer to cache routes found.
+  Ptr<dsr::DsrRouteCache>
+      m_routeCache; ///< A "drop-front" queue used by the routing layer to cache routes found.
 
-  Ptr<dsr::DsrRreqTable> m_rreqTable;                   ///< A "drop-front" queue used by the routing layer to cache route request sent.
+  Ptr<dsr::DsrRreqTable>
+      m_rreqTable; ///< A "drop-front" queue used by the routing layer to cache route request sent.
 
-  Ptr<dsr::DsrPassiveBuffer> m_passiveBuffer;           ///< A "drop-front" queue used by the routing layer to cache route request sent.
+  Ptr<dsr::DsrPassiveBuffer> m_passiveBuffer; ///< A "drop-front" queue used by the routing layer to
+                                              ///< cache route request sent.
 
-  uint32_t m_numPriorityQueues;                         ///< The number of priority queues used
+  uint32_t m_numPriorityQueues; ///< The number of priority queues used
 
-  bool m_linkAck;                                       ///< define if we use link acknowledgement or not
+  bool m_linkAck; ///< define if we use link acknowledgement or not
 
-  std::map<uint32_t, Ptr<dsr::DsrNetworkQueue> > m_priorityQueue;   ///< priority queues
+  std::map<uint32_t, Ptr<dsr::DsrNetworkQueue>> m_priorityQueue; ///< priority queues
 
-  DsrGraReply m_graReply;                               ///< The gratuitous route reply.
+  DsrGraReply m_graReply; ///< The gratuitous route reply.
 
-  DsrNetworkQueue m_networkQueue;                       ///< The network queue.
+  DsrNetworkQueue m_networkQueue; ///< The network queue.
 
-  std::vector<Ipv4Address> m_clearList;                 ///< The node that is clear to send packet to
+  std::vector<Ipv4Address> m_clearList; ///< The node that is clear to send packet to
 
-  std::vector<Ipv4Address> m_addresses;                 ///< The bind ipv4 addresses with next hop, src, destination address in sequence
+  std::vector<Ipv4Address>
+      m_addresses; ///< The bind ipv4 addresses with next hop, src, destination address in sequence
 
-  std::map <std::string, uint32_t> m_macToNodeIdMap;    ///< The map of mac address to node id
+  std::map<std::string, uint32_t> m_macToNodeIdMap; ///< The map of mac address to node id
 
-  Ptr<UniformRandomVariable> m_uniformRandomVariable;    ///< Provides uniform random variables.
+  Ptr<UniformRandomVariable> m_uniformRandomVariable; ///< Provides uniform random variables.
 };
-}  /* namespace dsr */
-}  /* namespace ns3 */
+} /* namespace dsr */
+} /* namespace ns3 */
 
 #endif /* DSR_ROUTING_H */

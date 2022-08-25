@@ -20,21 +20,22 @@
  *         Junling Bu <linlinjavaer@gmail.com>
  */
 
-#include "ns3/event-id.h"
-#include "ns3/pointer.h"
-#include "ns3/log.h"
-#include "ns3/string.h"
-#include "ns3/mac-rx-middle.h"
-#include "ns3/ht-capabilities.h"
-#include "ns3/vht-capabilities.h"
-#include "ns3/channel-access-manager.h"
-#include "wave-frame-exchange-manager.h"
 #include "ocb-wifi-mac.h"
-#include "vendor-specific-action.h"
+
 #include "higher-tx-tag.h"
+#include "ns3/channel-access-manager.h"
+#include "ns3/event-id.h"
+#include "ns3/ht-capabilities.h"
+#include "ns3/log.h"
+#include "ns3/mac-rx-middle.h"
+#include "ns3/pointer.h"
+#include "ns3/string.h"
+#include "ns3/vht-capabilities.h"
+#include "vendor-specific-action.h"
+#include "wave-frame-exchange-manager.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("OcbWifiMac");
 
 NS_OBJECT_ENSURE_REGISTERED (OcbWifiMac);
@@ -46,10 +47,9 @@ TypeId
 OcbWifiMac::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::OcbWifiMac")
-    .SetParent<WifiMac> ()
-    .SetGroupName ("Wave")
-    .AddConstructor<OcbWifiMac> ()
-  ;
+                          .SetParent<WifiMac> ()
+                          .SetGroupName ("Wave")
+                          .AddConstructor<OcbWifiMac> ();
   return tid;
 }
 
@@ -122,7 +122,6 @@ OcbWifiMac::GetSsid (void) const
   return WifiMac::GetSsid ();
 }
 
-
 void
 OcbWifiMac::SetBssid (Mac48Address bssid)
 {
@@ -168,16 +167,16 @@ OcbWifiMac::Enqueue (Ptr<Packet> packet, Mac48Address to)
   NS_LOG_FUNCTION (this << packet << to);
   if (GetWifiRemoteStationManager ()->IsBrandNew (to))
     {
-      //In ad hoc mode, we assume that every destination supports all
-      //the rates we support.
+      // In ad hoc mode, we assume that every destination supports all
+      // the rates we support.
       if (GetHtSupported () || GetVhtSupported ())
         {
           GetWifiRemoteStationManager ()->AddAllSupportedMcs (to);
-          GetWifiRemoteStationManager ()->AddStationHtCapabilities (to, GetHtCapabilities());
+          GetWifiRemoteStationManager ()->AddStationHtCapabilities (to, GetHtCapabilities ());
         }
       if (GetVhtSupported ())
         {
-          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (to, GetVhtCapabilities());
+          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (to, GetVhtCapabilities ());
         }
       GetWifiRemoteStationManager ()->AddAllSupportedModes (to);
       GetWifiRemoteStationManager ()->RecordDisassociated (to);
@@ -220,7 +219,8 @@ OcbWifiMac::Enqueue (Ptr<Packet> packet, Mac48Address to)
 
   if (GetHtSupported () || GetVhtSupported ())
     {
-      hdr.SetNoOrder (); // explicitly set to 0 for the time being since HT/VHT/HE control field is not yet implemented (set it to 1 when implemented)
+      hdr.SetNoOrder (); // explicitly set to 0 for the time being since HT/VHT/HE control field is
+                         // not yet implemented (set it to 1 when implemented)
     }
   hdr.SetAddr1 (to);
   hdr.SetAddr2 (GetAddress ());
@@ -260,16 +260,16 @@ OcbWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
 
   if (GetWifiRemoteStationManager ()->IsBrandNew (from))
     {
-      //In ad hoc mode, we assume that every destination supports all
-      //the rates we support.
+      // In ad hoc mode, we assume that every destination supports all
+      // the rates we support.
       if (GetHtSupported () || GetVhtSupported ())
         {
           GetWifiRemoteStationManager ()->AddAllSupportedMcs (from);
-          GetWifiRemoteStationManager ()->AddStationHtCapabilities (from, GetHtCapabilities());
+          GetWifiRemoteStationManager ()->AddStationHtCapabilities (from, GetHtCapabilities ());
         }
       if (GetVhtSupported ())
         {
-          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (from, GetVhtCapabilities());
+          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (from, GetVhtCapabilities ());
         }
       GetWifiRemoteStationManager ()->AddAllSupportedModes (from);
       GetWifiRemoteStationManager ()->RecordDisassociated (from);
@@ -318,7 +318,7 @@ OcbWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
               NS_LOG_DEBUG ("cannot find VscCallback for OrganizationIdentifier=" << oi);
               return;
             }
-          bool succeed = cb (this, oi,packet, from);
+          bool succeed = cb (this, oi, packet, from);
 
           if (!succeed)
             {
@@ -384,14 +384,14 @@ OcbWifiMac::ConfigureEdca (uint32_t cwmin, uint32_t cwmax, uint32_t aifsn, enum 
       break;
     }
 
-  GetLink (SINGLE_LINK_OP_ID).channelAccessManager-> Add (dcf);
+  GetLink (SINGLE_LINK_OP_ID).channelAccessManager->Add (dcf);
 }
 
 void
 OcbWifiMac::SetWifiPhy (Ptr<WifiPhy> phy)
 {
   NS_LOG_FUNCTION (this << phy);
-  WifiMac::SetWifiPhys ({phy});
+  WifiMac::SetWifiPhys ({ phy });
   NS_ABORT_MSG_IF (!phy->GetOperatingChannel ().IsSet (),
                    "PHY operating channel must have been set");
   auto& link = GetLink (SINGLE_LINK_OP_ID);
@@ -413,7 +413,7 @@ OcbWifiMac::ConfigureStandard (enum WifiStandard standard)
 
   if (GetNLinks () == 0)
     {
-      WifiMac::SetWifiPhys ({nullptr});  // for the purpose of adding a link
+      WifiMac::SetWifiPhys ({ nullptr }); // for the purpose of adding a link
     }
 
   auto& link = GetLink (SINGLE_LINK_OP_ID);
@@ -456,7 +456,6 @@ OcbWifiMac::ConfigureStandard (enum WifiStandard standard)
   link.feManager = feManager;
 }
 
-
 void
 OcbWifiMac::Suspend (void)
 {
@@ -477,7 +476,8 @@ void
 OcbWifiMac::MakeVirtualBusy (Time duration)
 {
   NS_LOG_FUNCTION (this << duration);
-  GetLink (SINGLE_LINK_OP_ID).channelAccessManager->NotifyCcaBusyStartNow (duration, WIFI_CHANLIST_PRIMARY, {});
+  GetLink (SINGLE_LINK_OP_ID)
+      .channelAccessManager->NotifyCcaBusyStartNow (duration, WIFI_CHANLIST_PRIMARY, {});
 }
 
 void
@@ -504,7 +504,8 @@ OcbWifiMac::EnableForWave (Ptr<WaveNetDevice> device)
 {
   NS_LOG_FUNCTION (this << device);
   // To extend current OcbWifiMac for WAVE 1609.4, we shall use WaveFrameExchangeManager
-  StaticCast<WaveFrameExchangeManager> (GetLink (SINGLE_LINK_OP_ID).feManager)->SetWaveNetDevice (device);
+  StaticCast<WaveFrameExchangeManager> (GetLink (SINGLE_LINK_OP_ID).feManager)
+      ->SetWaveNetDevice (device);
 }
 
 std::optional<uint8_t>

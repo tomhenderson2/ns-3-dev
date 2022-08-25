@@ -28,48 +28,46 @@
  */
 
 #include "tcp-scalable.h"
-#include "tcp-socket-state.h"
 
 #include "ns3/log.h"
+#include "tcp-socket-state.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpScalable");
 NS_OBJECT_ENSURE_REGISTERED (TcpScalable);
 
 TypeId
 TcpScalable::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpScalable")
-    .SetParent<TcpNewReno> ()
-    .AddConstructor<TcpScalable> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("AIFactor", "Additive Increase Factor",
-                   UintegerValue (50),
-                   MakeUintegerAccessor (&TcpScalable::m_aiFactor),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MDFactor", "Multiplicative Decrease Factor",
-                   DoubleValue (0.125),
-                   MakeDoubleAccessor (&TcpScalable::m_mdFactor),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TcpScalable")
+            .SetParent<TcpNewReno> ()
+            .AddConstructor<TcpScalable> ()
+            .SetGroupName ("Internet")
+            .AddAttribute ("AIFactor", "Additive Increase Factor", UintegerValue (50),
+                           MakeUintegerAccessor (&TcpScalable::m_aiFactor),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MDFactor", "Multiplicative Decrease Factor", DoubleValue (0.125),
+                           MakeDoubleAccessor (&TcpScalable::m_mdFactor),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
 TcpScalable::TcpScalable (void)
-  : TcpNewReno (),
-    m_ackCnt (0),
-    m_aiFactor (50),
-    m_mdFactor (0.125)
+    : TcpNewReno ()
+    , m_ackCnt (0)
+    , m_aiFactor (50)
+    , m_mdFactor (0.125)
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpScalable::TcpScalable (const TcpScalable& sock)
-  : TcpNewReno (sock),
-    m_ackCnt (sock.m_ackCnt),
-    m_aiFactor (sock.m_aiFactor),
-    m_mdFactor (sock.m_mdFactor)
+    : TcpNewReno (sock)
+    , m_ackCnt (sock.m_ackCnt)
+    , m_aiFactor (sock.m_aiFactor)
+    , m_mdFactor (sock.m_mdFactor)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -86,8 +84,7 @@ TcpScalable::Fork (void)
 }
 
 void
-TcpScalable::CongestionAvoidance (Ptr<TcpSocketState> tcb,
-                                  uint32_t segmentsAcked)
+TcpScalable::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked);
 
@@ -114,8 +111,8 @@ TcpScalable::CongestionAvoidance (Ptr<TcpSocketState> tcb,
   if (segCwnd != oldCwnd)
     {
       tcb->m_cWnd = segCwnd * tcb->m_segmentSize;
-      NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd <<
-                   " ssthresh " << tcb->m_ssThresh);
+      NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd << " ssthresh "
+                                                    << tcb->m_ssThresh);
     }
 }
 
@@ -126,8 +123,7 @@ TcpScalable::GetName () const
 }
 
 uint32_t
-TcpScalable::GetSsThresh (Ptr<const TcpSocketState> tcb,
-                          uint32_t bytesInFlight)
+TcpScalable::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
 {
   NS_LOG_FUNCTION (this << tcb << bytesInFlight);
 
@@ -136,8 +132,7 @@ TcpScalable::GetSsThresh (Ptr<const TcpSocketState> tcb,
   double b = 1.0 - m_mdFactor;
   uint32_t ssThresh = static_cast<uint32_t> (std::max (2.0, segCwnd * b));
 
-  NS_LOG_DEBUG ("Calculated b(w) = " << b <<
-                " resulting (in segment) ssThresh=" << ssThresh);
+  NS_LOG_DEBUG ("Calculated b(w) = " << b << " resulting (in segment) ssThresh=" << ssThresh);
 
   return ssThresh * tcb->m_segmentSize;
 }

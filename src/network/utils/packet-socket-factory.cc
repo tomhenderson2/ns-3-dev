@@ -18,12 +18,13 @@
  * Author: Emmanuelle Laprise <emmanuelle.laprise@bluekazoo.ca>
  */
 #include "packet-socket-factory.h"
-#include "ns3/node.h"
+
 #include "ns3/log.h"
+#include "ns3/node.h"
 #include "packet-socket.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PacketSocketFactory");
 
 NS_OBJECT_ENSURE_REGISTERED (PacketSocketFactory);
@@ -31,9 +32,8 @@ NS_OBJECT_ENSURE_REGISTERED (PacketSocketFactory);
 TypeId
 PacketSocketFactory::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PacketSocketFactory")
-    .SetParent<SocketFactory> ()
-    .SetGroupName("Network");
+  static TypeId tid
+      = TypeId ("ns3::PacketSocketFactory").SetParent<SocketFactory> ().SetGroupName ("Network");
   return tid;
 }
 
@@ -42,7 +42,8 @@ PacketSocketFactory::PacketSocketFactory ()
   NS_LOG_FUNCTION (this);
 }
 
-Ptr<Socket> PacketSocketFactory::CreateSocket (void)
+Ptr<Socket>
+PacketSocketFactory::CreateSocket (void)
 {
   NS_LOG_FUNCTION (this);
   Ptr<Node> node = GetObject<Node> ();

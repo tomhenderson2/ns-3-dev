@@ -20,8 +20,8 @@
 
 #include "ns3/lte-rlc-sap.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 LteRlcSapProvider::~LteRlcSapProvider ()
 {
 }

@@ -22,12 +22,13 @@
 #ifndef IPV4_INTERFACE_H
 #define IPV4_INTERFACE_H
 
-#include <list>
-#include "ns3/ptr.h"
 #include "ns3/object.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 class NetDevice;
 class Packet;
 class Node;
@@ -50,7 +51,7 @@ class TrafficControlLayer;
  * no IP addresses.  Before becoming usable, the user must
  * add an address of some type and invoke Setup on them.
  */
-class Ipv4Interface  : public Object
+class Ipv4Interface : public Object
 {
 public:
   /**
@@ -60,11 +61,11 @@ public:
   static TypeId GetTypeId (void);
 
   Ipv4Interface ();
-  virtual ~Ipv4Interface();
+  virtual ~Ipv4Interface ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Ipv4Interface (const Ipv4Interface &) = delete;
-  Ipv4Interface & operator = (const Ipv4Interface &) = delete;
+  Ipv4Interface (const Ipv4Interface&) = delete;
+  Ipv4Interface& operator= (const Ipv4Interface&) = delete;
 
   /**
    * \brief Set node associated with interface.
@@ -158,7 +159,7 @@ public:
    * This method will eventually call the private
    * SendTo method which must be implemented by subclasses.
    */
-  void Send (Ptr<Packet> p, const Ipv4Header & hdr, Ipv4Address dest);
+  void Send (Ptr<Packet> p, const Ipv4Header& hdr, Ipv4Address dest);
 
   /**
    * \param address The Ipv4InterfaceAddress to add to the interface
@@ -201,7 +202,6 @@ private:
    */
   void DoSetup (void);
 
-
   /**
    * \brief Container for the Ipv4InterfaceAddresses.
    */
@@ -217,11 +217,9 @@ private:
    */
   typedef std::list<Ipv4InterfaceAddress>::iterator Ipv4InterfaceAddressListI;
 
-
-
   bool m_ifup; //!< The state of this interface
-  bool m_forwarding;  //!< Forwarding state.
-  uint16_t m_metric;  //!< Interface metric
+  bool m_forwarding; //!< Forwarding state.
+  uint16_t m_metric; //!< Interface metric
   Ipv4InterfaceAddressList m_ifaddrs; //!< Address list
   Ptr<Node> m_node; //!< The associated node
   Ptr<NetDevice> m_device; //!< The associated NetDevice

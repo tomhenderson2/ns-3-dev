@@ -20,14 +20,15 @@
 #ifndef SIMPLE_CHANNEL_H
 #define SIMPLE_CHANNEL_H
 
+#include "mac48-address.h"
 #include "ns3/channel.h"
 #include "ns3/nstime.h"
-#include "mac48-address.h"
-#include <vector>
+
 #include <map>
+#include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 class SimpleNetDevice;
 class Packet;
 
@@ -99,8 +100,9 @@ public:
 
 private:
   Time m_delay; //!< The assigned speed-of-light delay of the channel
-  std::vector<Ptr<SimpleNetDevice> > m_devices; //!< devices connected by the channel
-  std::map<Ptr<SimpleNetDevice>, std::vector<Ptr<SimpleNetDevice> > > m_blackListedDevices; //!< devices blocked on a device
+  std::vector<Ptr<SimpleNetDevice>> m_devices; //!< devices connected by the channel
+  std::map<Ptr<SimpleNetDevice>, std::vector<Ptr<SimpleNetDevice>>>
+      m_blackListedDevices; //!< devices blocked on a device
 };
 
 } // namespace ns3

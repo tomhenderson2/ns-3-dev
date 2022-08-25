@@ -20,21 +20,21 @@
 #ifndef NET_DEVICE_QUEUE_INTERFACE_H
 #define NET_DEVICE_QUEUE_INTERFACE_H
 
-#include <vector>
-#include <functional>
 #include "ns3/callback.h"
-#include "ns3/object.h"
-#include "ns3/ptr.h"
 #include "ns3/log.h"
 #include "ns3/net-device.h"
 #include "ns3/object-factory.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+#include <functional>
+#include <vector>
 
+namespace ns3
+{
 class QueueLimits;
 class NetDeviceQueueInterface;
 class QueueItem;
-
 
 /**
  * \ingroup network
@@ -63,7 +63,7 @@ public:
   static TypeId GetTypeId (void);
 
   NetDeviceQueue ();
-  virtual ~NetDeviceQueue();
+  virtual ~NetDeviceQueue ();
 
   /**
    * Called by the device to start this device transmission queue.
@@ -105,7 +105,7 @@ public:
   void NotifyAggregatedObject (Ptr<NetDeviceQueueInterface> ndqi);
 
   /// Callback invoked by netdevices to wake upper layers
-  typedef Callback< void > WakeCallback;
+  typedef Callback<void> WakeCallback;
 
   /**
    * \brief Set the wake callback
@@ -204,15 +204,14 @@ public:
   void ConnectQueueTraces (Ptr<QueueType> queue);
 
 private:
-  bool m_stoppedByDevice;         //!< True if the queue has been stopped by the device
-  bool m_stoppedByQueueLimits;    //!< True if the queue has been stopped by a queue limits object
+  bool m_stoppedByDevice; //!< True if the queue has been stopped by the device
+  bool m_stoppedByQueueLimits; //!< True if the queue has been stopped by a queue limits object
   Ptr<QueueLimits> m_queueLimits; //!< Queue limits object
-  WakeCallback m_wakeCallback;    //!< Wake callback
-  Ptr<NetDevice> m_device;        //!< the netdevice aggregated to the NetDeviceQueueInterface
+  WakeCallback m_wakeCallback; //!< Wake callback
+  Ptr<NetDevice> m_device; //!< the netdevice aggregated to the NetDeviceQueueInterface
 
-  NS_LOG_TEMPLATE_DECLARE;        //!< redefinition of the log component
+  NS_LOG_TEMPLATE_DECLARE; //!< redefinition of the log component
 };
-
 
 /**
  * \ingroup netdevice
@@ -310,11 +309,10 @@ protected:
   virtual void NotifyNewAggregate (void);
 
 private:
-  ObjectFactory m_txQueues;   //!< Device transmission queues TypeId
-  std::vector< Ptr<NetDeviceQueue> > m_txQueuesVector;   //!< Device transmission queues
-  SelectQueueCallback m_selectQueueCallback;   //!< Select queue callback
+  ObjectFactory m_txQueues; //!< Device transmission queues TypeId
+  std::vector<Ptr<NetDeviceQueue>> m_txQueuesVector; //!< Device transmission queues
+  SelectQueueCallback m_selectQueueCallback; //!< Select queue callback
 };
-
 
 /**
  * Implementation of the templates declared above.
@@ -326,15 +324,15 @@ NetDeviceQueue::ConnectQueueTraces (Ptr<QueueType> queue)
 {
   NS_ASSERT (queue);
 
-  queue->TraceConnectWithoutContext ("Enqueue",
-                                     MakeCallback (&NetDeviceQueue::PacketEnqueued<QueueType>, this)
-                                     .Bind (PeekPointer (queue)));
-  queue->TraceConnectWithoutContext ("Dequeue",
-                                     MakeCallback (&NetDeviceQueue::PacketDequeued<QueueType>, this)
-                                     .Bind (PeekPointer (queue)));
-  queue->TraceConnectWithoutContext ("DropBeforeEnqueue",
-                                     MakeCallback (&NetDeviceQueue::PacketDiscarded<QueueType>, this)
-                                     .Bind (PeekPointer (queue)));
+  queue->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeCallback (&NetDeviceQueue::PacketEnqueued<QueueType>, this).Bind (PeekPointer (queue)));
+  queue->TraceConnectWithoutContext (
+      "Dequeue",
+      MakeCallback (&NetDeviceQueue::PacketDequeued<QueueType>, this).Bind (PeekPointer (queue)));
+  queue->TraceConnectWithoutContext (
+      "DropBeforeEnqueue",
+      MakeCallback (&NetDeviceQueue::PacketDiscarded<QueueType>, this).Bind (PeekPointer (queue)));
 }
 
 template <typename QueueType>
@@ -353,7 +351,7 @@ NetDeviceQueue::PacketEnqueued (QueueType* queue, Ptr<const typename QueueType::
   if (queue->WouldOverflow (1, m_device->GetMtu ()))
     {
       NS_LOG_DEBUG ("The device queue is being stopped (" << queue->GetCurrentSize ()
-                    << " inside)");
+                                                          << " inside)");
       Stop ();
     }
 }

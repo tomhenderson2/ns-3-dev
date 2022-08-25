@@ -20,36 +20,36 @@
 
 #include "ht-operation.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 HtOperation::HtOperation ()
-  : m_primaryChannel (0),
-    m_secondaryChannelOffset (0),
-    m_staChannelWidth (0),
-    m_rifsMode (0),
-    m_reservedInformationSubset1 (0),
-    m_htProtection (0),
-    m_nonGfHtStasPresent (1),
-    m_reservedInformationSubset2_1 (0),
-    m_obssNonHtStasPresent (0),
-    m_reservedInformationSubset2_2 (0),
-    m_reservedInformationSubset3_1 (0),
-    m_dualBeacon (0),
-    m_dualCtsProtection (0),
-    m_stbcBeacon (0),
-    m_lSigTxopProtectionFullSupport (0),
-    m_pcoActive (0),
-    m_pcoPhase (0),
-    m_reservedInformationSubset3_2 (0),
-    m_reservedMcsSet1 (0),
-    m_rxHighestSupportedDataRate (0),
-    m_reservedMcsSet2 (0),
-    m_txMcsSetDefined (0),
-    m_txRxMcsSetUnequal (0),
-    m_txMaxNSpatialStreams (0),
-    m_txUnequalModulation (0),
-    m_reservedMcsSet3 (0),
-    m_htSupported (0)
+    : m_primaryChannel (0)
+    , m_secondaryChannelOffset (0)
+    , m_staChannelWidth (0)
+    , m_rifsMode (0)
+    , m_reservedInformationSubset1 (0)
+    , m_htProtection (0)
+    , m_nonGfHtStasPresent (1)
+    , m_reservedInformationSubset2_1 (0)
+    , m_obssNonHtStasPresent (0)
+    , m_reservedInformationSubset2_2 (0)
+    , m_reservedInformationSubset3_1 (0)
+    , m_dualBeacon (0)
+    , m_dualCtsProtection (0)
+    , m_stbcBeacon (0)
+    , m_lSigTxopProtectionFullSupport (0)
+    , m_pcoActive (0)
+    , m_pcoPhase (0)
+    , m_reservedInformationSubset3_2 (0)
+    , m_reservedMcsSet1 (0)
+    , m_rxHighestSupportedDataRate (0)
+    , m_reservedMcsSet2 (0)
+    , m_txMcsSetDefined (0)
+    , m_txRxMcsSetUnequal (0)
+    , m_txMaxNSpatialStreams (0)
+    , m_txUnequalModulation (0)
+    , m_reservedMcsSet3 (0)
+    , m_htSupported (0)
 {
   for (uint8_t k = 0; k < MAX_SUPPORTED_MCS; k++)
     {
@@ -72,7 +72,7 @@ HtOperation::SetHtSupported (uint8_t htSupported)
 uint8_t
 HtOperation::GetInformationFieldSize () const
 {
-  //we should not be here if HT is not supported
+  // we should not be here if HT is not supported
   NS_ASSERT (m_htSupported > 0);
   return 22;
 }
@@ -182,7 +182,7 @@ HtOperation::SetTxRxMcsSetUnequal (uint8_t txRxMcsSetUnequal)
 void
 HtOperation::SetTxMaxNSpatialStreams (uint8_t maxTxSpatialStreams)
 {
-  m_txMaxNSpatialStreams = maxTxSpatialStreams - 1; //0 for 1 SS, 1 for 2 SSs, etc
+  m_txMaxNSpatialStreams = maxTxSpatialStreams - 1; // 0 for 1 SS, 1 for 2 SSs, etc
 }
 
 void
@@ -450,7 +450,7 @@ HtOperation::GetBasicMcsSet2 (void) const
 
   for (uint64_t i = 13; i > 0; i--)
     {
-      val = (val << 1) | ( m_rxMcsBitmask[i + 63] & 0x01);
+      val = (val << 1) | (m_rxMcsBitmask[i + 63] & 0x01);
     }
   return val;
 }
@@ -460,7 +460,7 @@ HtOperation::SerializeInformationField (Buffer::Iterator start) const
 {
   if (m_htSupported == 1)
     {
-      //write the corresponding value for each bit
+      // write the corresponding value for each bit
       start.WriteU8 (GetPrimaryChannel ());
       start.WriteU8 (GetInformationSubset1 ());
       start.WriteU16 (GetInformationSubset2 ());
@@ -471,8 +471,7 @@ HtOperation::SerializeInformationField (Buffer::Iterator start) const
 }
 
 uint8_t
-HtOperation::DeserializeInformationField (Buffer::Iterator start,
-                                          uint8_t length)
+HtOperation::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
 {
   Buffer::Iterator i = start;
   uint8_t primarychannel = i.ReadU8 ();
@@ -489,26 +488,20 @@ HtOperation::DeserializeInformationField (Buffer::Iterator start,
   return length;
 }
 
-std::ostream &
-operator << (std::ostream &os, const HtOperation &htOperation)
+std::ostream&
+operator<< (std::ostream& os, const HtOperation& htOperation)
 {
-  os << bool (htOperation.GetPrimaryChannel ())
-     << "|" << +htOperation.GetSecondaryChannelOffset ()
-     << "|" << bool (htOperation.GetStaChannelWidth ())
-     << "|" << bool (htOperation.GetRifsMode ())
-     << "|" << +htOperation.GetHtProtection ()
-     << "|" << bool (htOperation.GetNonGfHtStasPresent ())
-     << "|" << bool (htOperation.GetObssNonHtStasPresent ())
-     << "|" << bool (htOperation.GetDualBeacon ())
-     << "|" << bool (htOperation.GetDualCtsProtection ())
-     << "|" << bool (htOperation.GetStbcBeacon ())
-     << "|" << bool (htOperation.GetLSigTxopProtectionFullSupport ())
-     << "|" << bool (htOperation.GetPcoActive ())
-     << "|" << bool (htOperation.GetPhase ())
-     << "|" << htOperation.GetRxHighestSupportedDataRate ()
-     << "|" << bool (htOperation.GetTxMcsSetDefined ())
-     << "|" << bool (htOperation.GetTxRxMcsSetUnequal ())
-     << "|" << +htOperation.GetTxMaxNSpatialStreams ()
+  os << bool (htOperation.GetPrimaryChannel ()) << "|" << +htOperation.GetSecondaryChannelOffset ()
+     << "|" << bool (htOperation.GetStaChannelWidth ()) << "|" << bool (htOperation.GetRifsMode ())
+     << "|" << +htOperation.GetHtProtection () << "|" << bool (htOperation.GetNonGfHtStasPresent ())
+     << "|" << bool (htOperation.GetObssNonHtStasPresent ()) << "|"
+     << bool (htOperation.GetDualBeacon ()) << "|" << bool (htOperation.GetDualCtsProtection ())
+     << "|" << bool (htOperation.GetStbcBeacon ()) << "|"
+     << bool (htOperation.GetLSigTxopProtectionFullSupport ()) << "|"
+     << bool (htOperation.GetPcoActive ()) << "|" << bool (htOperation.GetPhase ()) << "|"
+     << htOperation.GetRxHighestSupportedDataRate () << "|"
+     << bool (htOperation.GetTxMcsSetDefined ()) << "|"
+     << bool (htOperation.GetTxRxMcsSetUnequal ()) << "|" << +htOperation.GetTxMaxNSpatialStreams ()
      << "|" << bool (htOperation.GetTxUnequalModulation ()) << "|";
   for (uint8_t i = 0; i < MAX_SUPPORTED_MCS; i++)
     {
@@ -517,4 +510,4 @@ operator << (std::ostream &os, const HtOperation &htOperation)
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

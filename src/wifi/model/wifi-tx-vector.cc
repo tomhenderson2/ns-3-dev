@@ -20,77 +20,69 @@
  */
 
 #include "wifi-tx-vector.h"
-#include "wifi-phy-common.h"
+
 #include "ns3/abort.h"
+#include "wifi-phy-common.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 WifiTxVector::WifiTxVector ()
-  : m_preamble (WIFI_PREAMBLE_LONG),
-    m_channelWidth (20),
-    m_guardInterval (800),
-    m_nTx (1),
-    m_nss (1),
-    m_ness (0),
-    m_aggregation (false),
-    m_stbc (false),
-    m_ldpc (false),
-    m_bssColor (0),
-    m_length (0),
-    m_modeInitialized (false)
+    : m_preamble (WIFI_PREAMBLE_LONG)
+    , m_channelWidth (20)
+    , m_guardInterval (800)
+    , m_nTx (1)
+    , m_nss (1)
+    , m_ness (0)
+    , m_aggregation (false)
+    , m_stbc (false)
+    , m_ldpc (false)
+    , m_bssColor (0)
+    , m_length (0)
+    , m_modeInitialized (false)
 {
 }
 
-WifiTxVector::WifiTxVector (WifiMode mode,
-                            uint8_t powerLevel,
-                            WifiPreamble preamble,
-                            uint16_t guardInterval,
-                            uint8_t nTx,
-                            uint8_t nss,
-                            uint8_t ness,
-                            uint16_t channelWidth,
-                            bool aggregation,
-                            bool stbc,
-                            bool ldpc,
-                            uint8_t bssColor,
-                            uint16_t length)
-  : m_mode (mode),
-    m_txPowerLevel (powerLevel),
-    m_preamble (preamble),
-    m_channelWidth (channelWidth),
-    m_guardInterval (guardInterval),
-    m_nTx (nTx),
-    m_nss (nss),
-    m_ness (ness),
-    m_aggregation (aggregation),
-    m_stbc (stbc),
-    m_ldpc (ldpc),
-    m_bssColor (bssColor),
-    m_length (length),
-    m_modeInitialized (true)
+WifiTxVector::WifiTxVector (WifiMode mode, uint8_t powerLevel, WifiPreamble preamble,
+                            uint16_t guardInterval, uint8_t nTx, uint8_t nss, uint8_t ness,
+                            uint16_t channelWidth, bool aggregation, bool stbc, bool ldpc,
+                            uint8_t bssColor, uint16_t length)
+    : m_mode (mode)
+    , m_txPowerLevel (powerLevel)
+    , m_preamble (preamble)
+    , m_channelWidth (channelWidth)
+    , m_guardInterval (guardInterval)
+    , m_nTx (nTx)
+    , m_nss (nss)
+    , m_ness (ness)
+    , m_aggregation (aggregation)
+    , m_stbc (stbc)
+    , m_ldpc (ldpc)
+    , m_bssColor (bssColor)
+    , m_length (length)
+    , m_modeInitialized (true)
 {
 }
 
 WifiTxVector::WifiTxVector (const WifiTxVector& txVector)
-  : m_mode (txVector.m_mode),
-    m_txPowerLevel (txVector.m_txPowerLevel),
-    m_preamble (txVector.m_preamble),
-    m_channelWidth (txVector.m_channelWidth),
-    m_guardInterval (txVector.m_guardInterval),
-    m_nTx (txVector.m_nTx),
-    m_nss (txVector.m_nss),
-    m_ness (txVector.m_ness),
-    m_aggregation (txVector.m_aggregation),
-    m_stbc (txVector.m_stbc),
-    m_ldpc (txVector.m_ldpc),
-    m_bssColor (txVector.m_bssColor),
-    m_length (txVector.m_length),
-    m_modeInitialized (txVector.m_modeInitialized)
+    : m_mode (txVector.m_mode)
+    , m_txPowerLevel (txVector.m_txPowerLevel)
+    , m_preamble (txVector.m_preamble)
+    , m_channelWidth (txVector.m_channelWidth)
+    , m_guardInterval (txVector.m_guardInterval)
+    , m_nTx (txVector.m_nTx)
+    , m_nss (txVector.m_nss)
+    , m_ness (txVector.m_ness)
+    , m_aggregation (txVector.m_aggregation)
+    , m_stbc (txVector.m_stbc)
+    , m_ldpc (txVector.m_ldpc)
+    , m_bssColor (txVector.m_bssColor)
+    , m_length (txVector.m_length)
+    , m_modeInitialized (txVector.m_modeInitialized)
 {
   m_muUserInfos.clear ();
-  if (!txVector.m_muUserInfos.empty ()) //avoids crashing for loop
+  if (!txVector.m_muUserInfos.empty ()) // avoids crashing for loop
     {
-      for (auto & info : txVector.m_muUserInfos)
+      for (auto& info : txVector.m_muUserInfos)
         {
           m_muUserInfos.insert (std::make_pair (info.first, info.second));
         }
@@ -186,7 +178,7 @@ WifiTxVector::GetNssMax (void) const
   uint8_t nss = 0;
   if (IsMu ())
     {
-      for (const auto & info : m_muUserInfos)
+      for (const auto& info : m_muUserInfos)
         {
           nss = (nss < info.second.nss) ? info.second.nss : nss;
         }
@@ -412,7 +404,8 @@ WifiTxVector::SetHeMuUserInfo (uint16_t staId, HeMuUserInfo userInfo)
 {
   NS_ABORT_MSG_IF (!IsMu (), "HE MU user info only available for MU");
   NS_ABORT_MSG_IF (staId > 2048, "STA-ID should be correctly set for MU");
-  NS_ABORT_MSG_IF (userInfo.mcs.GetModulationClass () < WIFI_MOD_CLASS_HE, "Only HE (or newer) modes authorized for MU");
+  NS_ABORT_MSG_IF (userInfo.mcs.GetModulationClass () < WIFI_MOD_CLASS_HE,
+                   "Only HE (or newer) modes authorized for MU");
   m_muUserInfos[staId] = userInfo;
   m_modeInitialized = true;
 }
@@ -434,50 +427,60 @@ WifiTxVector::GetHeMuUserInfoMap (void)
 std::pair<std::size_t, std::size_t>
 WifiTxVector::GetNumRusPerHeSigBContentChannel (void) const
 {
-  //MU-MIMO is not handled for now, i.e. one station per RU
+  // MU-MIMO is not handled for now, i.e. one station per RU
 
   if (m_channelWidth == 20)
     {
-      return std::make_pair (m_muUserInfos.size (), 0); //all RUs are in HE-SIG-B content channel 1
+      return std::make_pair (m_muUserInfos.size (), 0); // all RUs are in HE-SIG-B content channel 1
     }
 
   HeRu::SubcarrierGroup toneRangesContentChannel1, toneRangesContentChannel2;
   // See section 27.3.10.8.3 of IEEE 802.11ax draft 4.0 for tone ranges per HE-SIG-B content channel
   switch (m_channelWidth)
     {
-      case 40:
-        toneRangesContentChannel1.push_back (std::make_pair (-244, -3));
-        toneRangesContentChannel2.push_back (std::make_pair (3, 244));
-        break;
-      case 80:
-        toneRangesContentChannel1.push_back (std::make_pair (-500, -259));
-        toneRangesContentChannel2.push_back (std::make_pair (-258, -17));
-        toneRangesContentChannel1.push_back (std::make_pair (-16, -4)); //first part of center carrier (in HE-SIG-B content channel 1)
-        toneRangesContentChannel1.push_back (std::make_pair (4, 16)); //second part of center carrier (in HE-SIG-B content channel 1)
-        toneRangesContentChannel1.push_back (std::make_pair (17, 258));
-        toneRangesContentChannel2.push_back (std::make_pair (259, 500));
-        break;
-      case 160:
-        toneRangesContentChannel1.push_back (std::make_pair (-1012, -771));
-        toneRangesContentChannel2.push_back (std::make_pair (-770, -529));
-        toneRangesContentChannel1.push_back (std::make_pair (-528, -516)); //first part of center carrier of lower 80 MHz band (in HE-SIG-B content channel 1)
-        toneRangesContentChannel1.push_back (std::make_pair (-508, -496)); //second part of center carrier of lower 80 MHz band (in HE-SIG-B content channel 1)
-        toneRangesContentChannel1.push_back (std::make_pair (-495, -254));
-        toneRangesContentChannel2.push_back (std::make_pair (-253, -12));
-        toneRangesContentChannel1.push_back (std::make_pair (12, 253));
-        toneRangesContentChannel2.push_back (std::make_pair (254, 495));
-        toneRangesContentChannel2.push_back (std::make_pair (496, 508)); //first part of center carrier of upper 80 MHz band (in HE-SIG-B content channel 2)
-        toneRangesContentChannel2.push_back (std::make_pair (516, 528)); //second part of center carrier of upper 80 MHz band (in HE-SIG-B content channel 2)
-        toneRangesContentChannel1.push_back (std::make_pair (529, 770));
-        toneRangesContentChannel2.push_back (std::make_pair (771, 1012));
-        break;
-      default:
-        NS_ABORT_MSG ("Unknown channel width: " << m_channelWidth);
+    case 40:
+      toneRangesContentChannel1.push_back (std::make_pair (-244, -3));
+      toneRangesContentChannel2.push_back (std::make_pair (3, 244));
+      break;
+    case 80:
+      toneRangesContentChannel1.push_back (std::make_pair (-500, -259));
+      toneRangesContentChannel2.push_back (std::make_pair (-258, -17));
+      toneRangesContentChannel1.push_back (
+          std::make_pair (-16, -4)); // first part of center carrier (in HE-SIG-B content channel 1)
+      toneRangesContentChannel1.push_back (
+          std::make_pair (4, 16)); // second part of center carrier (in HE-SIG-B content channel 1)
+      toneRangesContentChannel1.push_back (std::make_pair (17, 258));
+      toneRangesContentChannel2.push_back (std::make_pair (259, 500));
+      break;
+    case 160:
+      toneRangesContentChannel1.push_back (std::make_pair (-1012, -771));
+      toneRangesContentChannel2.push_back (std::make_pair (-770, -529));
+      toneRangesContentChannel1.push_back (
+          std::make_pair (-528, -516)); // first part of center carrier of lower 80 MHz band (in
+                                        // HE-SIG-B content channel 1)
+      toneRangesContentChannel1.push_back (
+          std::make_pair (-508, -496)); // second part of center carrier of lower 80 MHz band (in
+                                        // HE-SIG-B content channel 1)
+      toneRangesContentChannel1.push_back (std::make_pair (-495, -254));
+      toneRangesContentChannel2.push_back (std::make_pair (-253, -12));
+      toneRangesContentChannel1.push_back (std::make_pair (12, 253));
+      toneRangesContentChannel2.push_back (std::make_pair (254, 495));
+      toneRangesContentChannel2.push_back (
+          std::make_pair (496, 508)); // first part of center carrier of upper 80 MHz band (in
+                                      // HE-SIG-B content channel 2)
+      toneRangesContentChannel2.push_back (
+          std::make_pair (516, 528)); // second part of center carrier of upper 80 MHz band (in
+                                      // HE-SIG-B content channel 2)
+      toneRangesContentChannel1.push_back (std::make_pair (529, 770));
+      toneRangesContentChannel2.push_back (std::make_pair (771, 1012));
+      break;
+    default:
+      NS_ABORT_MSG ("Unknown channel width: " << m_channelWidth);
     }
 
   std::size_t numRusContentChannel1 = 0;
   std::size_t numRusContentChannel2 = 0;
-  for (auto & userInfo : m_muUserInfos)
+  for (auto& userInfo : m_muUserInfos)
     {
       HeRu::RuSpec ru = userInfo.second.ru;
       if (!ru.IsPhyIndexSet ())
@@ -498,21 +501,18 @@ WifiTxVector::GetNumRusPerHeSigBContentChannel (void) const
   return std::make_pair (numRusContentChannel1, numRusContentChannel2);
 }
 
-std::ostream & operator << ( std::ostream &os, const WifiTxVector &v)
+std::ostream&
+operator<< (std::ostream& os, const WifiTxVector& v)
 {
   if (!v.IsValid ())
     {
       os << "TXVECTOR not valid";
       return os;
     }
-  os << "txpwrlvl: " << +v.GetTxPowerLevel ()
-     << " preamble: " << v.GetPreambleType ()
-     << " channel width: " << v.GetChannelWidth ()
-     << " GI: " << v.GetGuardInterval ()
-     << " NTx: " << +v.GetNTx ()
-     << " Ness: " << +v.GetNess ()
-     << " MPDU aggregation: " << v.IsAggregation ()
-     << " STBC: " << v.IsStbc ()
+  os << "txpwrlvl: " << +v.GetTxPowerLevel () << " preamble: " << v.GetPreambleType ()
+     << " channel width: " << v.GetChannelWidth () << " GI: " << v.GetGuardInterval ()
+     << " NTx: " << +v.GetNTx () << " Ness: " << +v.GetNess ()
+     << " MPDU aggregation: " << v.IsAggregation () << " STBC: " << v.IsStbc ()
      << " FEC coding: " << (v.IsLdpc () ? "LDPC" : "BCC");
   if (v.GetPreambleType () >= WIFI_PREAMBLE_HE_SU)
     {
@@ -526,18 +526,15 @@ std::ostream & operator << ( std::ostream &os, const WifiTxVector &v)
     {
       WifiTxVector::HeMuUserInfoMap userInfoMap = v.GetHeMuUserInfoMap ();
       os << " num User Infos: " << userInfoMap.size ();
-      for (auto & ui : userInfoMap)
+      for (auto& ui : userInfoMap)
         {
-          os << ", {STA-ID: " << ui.first
-             << ", " << ui.second.ru
-             << ", MCS: " << ui.second.mcs
+          os << ", {STA-ID: " << ui.first << ", " << ui.second.ru << ", MCS: " << ui.second.mcs
              << ", Nss: " << +ui.second.nss << "}";
         }
     }
   else
     {
-      os << " mode: " << v.GetMode ()
-         << " Nss: " << +v.GetNss ();
+      os << " mode: " << v.GetMode () << " Nss: " << +v.GetNss ();
     }
   return os;
 }
@@ -545,9 +542,7 @@ std::ostream & operator << ( std::ostream &os, const WifiTxVector &v)
 bool
 HeMuUserInfo::operator== (const HeMuUserInfo& other) const
 {
-  return ru == other.ru
-         && mcs.GetMcsValue () == other.mcs.GetMcsValue ()
-         && nss == other.nss;
+  return ru == other.ru && mcs.GetMcsValue () == other.mcs.GetMcsValue () && nss == other.nss;
 }
 
 bool
@@ -556,4 +551,4 @@ HeMuUserInfo::operator!= (const HeMuUserInfo& other) const
   return !(*this == other);
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -17,80 +17,74 @@
  *
  */
 #include "tcp-bic.h"
+
 #include "ns3/log.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpBic");
 NS_OBJECT_ENSURE_REGISTERED (TcpBic);
 
 TypeId
 TcpBic::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpBic")
-    .SetParent<TcpCongestionOps> ()
-    .AddConstructor<TcpBic> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("FastConvergence", "Turn on/off fast convergence.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&TcpBic::m_fastConvergence),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Beta", "Beta for multiplicative decrease",
-                   DoubleValue (0.8),
-                   MakeDoubleAccessor (&TcpBic::m_beta),
-                   MakeDoubleChecker <double> (0.0))
-    .AddAttribute ("MaxIncr", "Limit on increment allowed during binary search",
-                   UintegerValue (16),
-                   MakeUintegerAccessor (&TcpBic::m_maxIncr),
-                   MakeUintegerChecker <uint32_t> (1))
-    .AddAttribute ("LowWnd", "Threshold window size (in segments) for engaging BIC response",
-                   UintegerValue (14),
-                   MakeUintegerAccessor (&TcpBic::m_lowWnd),
-                   MakeUintegerChecker <uint32_t> ())
-    .AddAttribute ("SmoothPart", "Number of RTT needed to approach cWnd_max from "
-                   "cWnd_max-BinarySearchCoefficient. It can be viewed as the gradient "
-                   "of the slow start AIM phase: less this value is, "
-                   "more steep the increment will be.",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&TcpBic::m_smoothPart),
-                   MakeUintegerChecker <uint32_t> (1))
-    .AddAttribute ("BinarySearchCoefficient", "Inverse of the coefficient for the "
-                   "binary search. Default 4, as in Linux",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&TcpBic::m_b),
-                   MakeUintegerChecker <uint8_t> (2))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TcpBic")
+            .SetParent<TcpCongestionOps> ()
+            .AddConstructor<TcpBic> ()
+            .SetGroupName ("Internet")
+            .AddAttribute ("FastConvergence", "Turn on/off fast convergence.", BooleanValue (true),
+                           MakeBooleanAccessor (&TcpBic::m_fastConvergence), MakeBooleanChecker ())
+            .AddAttribute ("Beta", "Beta for multiplicative decrease", DoubleValue (0.8),
+                           MakeDoubleAccessor (&TcpBic::m_beta), MakeDoubleChecker<double> (0.0))
+            .AddAttribute ("MaxIncr", "Limit on increment allowed during binary search",
+                           UintegerValue (16), MakeUintegerAccessor (&TcpBic::m_maxIncr),
+                           MakeUintegerChecker<uint32_t> (1))
+            .AddAttribute ("LowWnd",
+                           "Threshold window size (in segments) for engaging BIC response",
+                           UintegerValue (14), MakeUintegerAccessor (&TcpBic::m_lowWnd),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("SmoothPart",
+                           "Number of RTT needed to approach cWnd_max from "
+                           "cWnd_max-BinarySearchCoefficient. It can be viewed as the gradient "
+                           "of the slow start AIM phase: less this value is, "
+                           "more steep the increment will be.",
+                           UintegerValue (5), MakeUintegerAccessor (&TcpBic::m_smoothPart),
+                           MakeUintegerChecker<uint32_t> (1))
+            .AddAttribute ("BinarySearchCoefficient",
+                           "Inverse of the coefficient for the "
+                           "binary search. Default 4, as in Linux",
+                           UintegerValue (4), MakeUintegerAccessor (&TcpBic::m_b),
+                           MakeUintegerChecker<uint8_t> (2));
   return tid;
 }
 
-
 TcpBic::TcpBic ()
-  : TcpCongestionOps (),
-    m_cWndCnt (0),
-    m_lastMaxCwnd (0),
-    m_lastCwnd (0),
-    m_epochStart (Time::Min ())
+    : TcpCongestionOps ()
+    , m_cWndCnt (0)
+    , m_lastMaxCwnd (0)
+    , m_lastCwnd (0)
+    , m_epochStart (Time::Min ())
 {
   NS_LOG_FUNCTION (this);
 }
 
-TcpBic::TcpBic (const TcpBic &sock)
-  : TcpCongestionOps (sock),
-    m_fastConvergence (sock.m_fastConvergence),
-    m_beta (sock.m_beta),
-    m_maxIncr (sock.m_maxIncr),
-    m_lowWnd (sock.m_lowWnd),
-    m_smoothPart (sock.m_smoothPart),
-    m_cWndCnt (sock.m_cWndCnt),
-    m_lastMaxCwnd (sock.m_lastMaxCwnd),
-    m_lastCwnd (sock.m_lastCwnd),
-    m_epochStart (sock.m_epochStart),
-    m_b (sock.m_b)
+TcpBic::TcpBic (const TcpBic& sock)
+    : TcpCongestionOps (sock)
+    , m_fastConvergence (sock.m_fastConvergence)
+    , m_beta (sock.m_beta)
+    , m_maxIncr (sock.m_maxIncr)
+    , m_lowWnd (sock.m_lowWnd)
+    , m_smoothPart (sock.m_smoothPart)
+    , m_cWndCnt (sock.m_cWndCnt)
+    , m_lastMaxCwnd (sock.m_lastMaxCwnd)
+    , m_lastCwnd (sock.m_lastCwnd)
+    , m_epochStart (sock.m_epochStart)
+    , m_b (sock.m_b)
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 TcpBic::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
@@ -102,8 +96,8 @@ TcpBic::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
       tcb->m_cWnd += tcb->m_segmentSize;
       segmentsAcked -= 1;
 
-      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd <<
-                   " ssthresh " << tcb->m_ssThresh);
+      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd << " ssthresh "
+                                                    << tcb->m_ssThresh);
     }
 
   if (tcb->m_cWnd >= tcb->m_ssThresh && segmentsAcked > 0)
@@ -125,7 +119,8 @@ TcpBic::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
       else
         {
           NS_LOG_INFO ("Not enough segments have been ACKed to increment cwnd."
-                       "Until now " << m_cWndCnt);
+                       "Until now "
+                       << m_cWndCnt);
         }
     }
 }
@@ -142,7 +137,7 @@ TcpBic::Update (Ptr<TcpSocketState> tcb)
 
   if (m_epochStart == Time::Min ())
     {
-      m_epochStart = Simulator::Now ();   /* record the beginning of an epoch */
+      m_epochStart = Simulator::Now (); /* record the beginning of an epoch */
     }
 
   if (segCwnd < m_lowWnd)
@@ -156,8 +151,8 @@ TcpBic::Update (Ptr<TcpSocketState> tcb)
     {
       double dist = (m_lastMaxCwnd - segCwnd) / m_b;
 
-      NS_LOG_INFO ("cWnd = " << segCwnd << " under lastMax, " <<
-                   m_lastMaxCwnd << " and dist=" << dist);
+      NS_LOG_INFO ("cWnd = " << segCwnd << " under lastMax, " << m_lastMaxCwnd
+                             << " and dist=" << dist);
       if (dist > m_maxIncr)
         {
           /* Linear increase */
@@ -172,8 +167,7 @@ TcpBic::Update (Ptr<TcpSocketState> tcb)
            */
           cnt = (segCwnd * m_smoothPart) / m_b;
 
-          NS_LOG_INFO ("Binary search increase (smoothPart=" << m_smoothPart <<
-                       "), cnt=" << cnt);
+          NS_LOG_INFO ("Binary search increase (smoothPart=" << m_smoothPart << "), cnt=" << cnt);
         }
       else
         {
@@ -185,8 +179,7 @@ TcpBic::Update (Ptr<TcpSocketState> tcb)
     }
   else
     {
-      NS_LOG_INFO ("cWnd = " << segCwnd << " above last max, " <<
-                   m_lastMaxCwnd);
+      NS_LOG_INFO ("cWnd = " << segCwnd << " above last max, " << m_lastMaxCwnd);
       if (segCwnd < m_lastMaxCwnd + m_b)
         {
           /* slow start AMD linear increase */
@@ -248,14 +241,13 @@ TcpBic::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
   /* Wmax and fast convergence */
   if (segCwnd < m_lastMaxCwnd && m_fastConvergence)
     {
-      NS_LOG_INFO ("Fast Convergence. Last max cwnd: " << m_lastMaxCwnd <<
-                   " updated to " << static_cast<uint32_t> (m_beta * segCwnd));
+      NS_LOG_INFO ("Fast Convergence. Last max cwnd: " << m_lastMaxCwnd << " updated to "
+                                                       << static_cast<uint32_t> (m_beta * segCwnd));
       m_lastMaxCwnd = static_cast<uint32_t> (m_beta * segCwnd);
     }
   else
     {
-      NS_LOG_INFO ("Last max cwnd: " << m_lastMaxCwnd << " updated to " <<
-                   segCwnd);
+      NS_LOG_INFO ("Last max cwnd: " << m_lastMaxCwnd << " updated to " << segCwnd);
       m_lastMaxCwnd = segCwnd;
     }
 

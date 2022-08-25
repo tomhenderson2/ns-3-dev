@@ -18,12 +18,13 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/names.h"
-#include "ns3/log.h"
 #include "application-container.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/names.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ApplicationContainer");
 
 ApplicationContainer::ApplicationContainer ()
@@ -40,7 +41,6 @@ ApplicationContainer::ApplicationContainer (std::string name)
   Ptr<Application> app = Names::Find<Application> (name);
   m_applications.push_back (app);
 }
-
 
 ApplicationContainer::Iterator
 ApplicationContainer::Begin (void) const
@@ -112,6 +112,5 @@ ApplicationContainer::Stop (Time stop)
       app->SetStopTime (stop);
     }
 }
-
 
 } // namespace ns3

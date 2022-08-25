@@ -35,14 +35,14 @@
 
 using namespace ns3;
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool verbose = false;
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("verbose", "turn on log components", verbose);
-  cmd.Parse(argc, argv);
+  cmd.Parse (argc, argv);
 
   if (verbose)
     {
@@ -54,7 +54,7 @@ int main (int argc, char *argv[])
   NodeContainer nodes;
   nodes.Create (2);
 
-  ns3::PacketMetadata::Enable();
+  ns3::PacketMetadata::Enable ();
 
   PacketSocketHelper packetSocket;
 
@@ -74,7 +74,6 @@ int main (int argc, char *argv[])
   rxDev->SetChannel (channel);
   txDev->SetNode (nodes.Get (0));
   rxDev->SetNode (nodes.Get (1));
-
 
   PacketSocketAddress socketAddr;
   socketAddr.SetSingleDevice (txDev->GetIfIndex ());

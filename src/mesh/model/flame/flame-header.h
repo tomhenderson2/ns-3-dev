@@ -24,20 +24,22 @@
 #include "ns3/header.h"
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
-namespace flame {
+namespace ns3
+{
+namespace flame
+{
 /**
  * \ingroup flame
  *
  * \brief Flame header
  *
- * Header format: | Reserved: 1 | cost: 1 | Sequence number: 2 | OrigDst: 6 | OrigSrc: 6 | Flame port : 2 |
+ * Header format: | Reserved: 1 | cost: 1 | Sequence number: 2 | OrigDst: 6 | OrigSrc: 6 | Flame
+ * port : 2 |
  */
 
 class FlameHeader : public Header
 {
 public:
-
   FlameHeader ();
   ~FlameHeader ();
 
@@ -48,7 +50,7 @@ public:
   static TypeId GetTypeId (void);
   // Inherited from Header class:
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -118,9 +120,9 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const FlameHeader & a, const FlameHeader & b);
+  friend bool operator== (const FlameHeader& a, const FlameHeader& b);
 };
-bool operator== (const FlameHeader & a, const FlameHeader & b);
+bool operator== (const FlameHeader& a, const FlameHeader& b);
 } // namespace flame
 } // namespace ns3
 #endif /* FLAME_HEADER_H */

@@ -19,12 +19,13 @@
  */
 
 #include "delay-jitter-estimation.h"
-#include "ns3/tag.h"
+
 #include "ns3/simulator.h"
 #include "ns3/string.h"
+#include "ns3/tag.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * Tag to perform Delay and Jitter estimations
  *
@@ -45,35 +46,35 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the Transmission time stored in the tag
    * \return the transmission time
    */
   Time GetTxTime (void) const;
+
 private:
   Time m_creationTime; //!< The time stored in the tag
 };
 
 DelayJitterEstimationTimestampTag::DelayJitterEstimationTimestampTag ()
-  : m_creationTime (Simulator::Now ())
+    : m_creationTime (Simulator::Now ())
 {
 }
 
 TypeId
 DelayJitterEstimationTimestampTag::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("anon::DelayJitterEstimationTimestampTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Network")
-    .AddConstructor<DelayJitterEstimationTimestampTag> ()
-    .AddAttribute ("CreationTime",
-                   "The time at which the timestamp was created",
-                   TimeValue (Time (0)),
-                   MakeTimeAccessor (&DelayJitterEstimationTimestampTag::m_creationTime),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("anon::DelayJitterEstimationTimestampTag")
+            .SetParent<Tag> ()
+            .SetGroupName ("Network")
+            .AddConstructor<DelayJitterEstimationTimestampTag> ()
+            .AddAttribute ("CreationTime", "The time at which the timestamp was created",
+                           TimeValue (Time (0)),
+                           MakeTimeAccessor (&DelayJitterEstimationTimestampTag::m_creationTime),
+                           MakeTimeChecker ());
   return tid;
 }
 TypeId
@@ -98,7 +99,7 @@ DelayJitterEstimationTimestampTag::Deserialize (TagBuffer i)
   m_creationTime = TimeStep (i.ReadU64 ());
 }
 void
-DelayJitterEstimationTimestampTag::Print (std::ostream &os) const
+DelayJitterEstimationTimestampTag::Print (std::ostream& os) const
 {
   os << "CreationTime=" << m_creationTime;
 }
@@ -109,8 +110,8 @@ DelayJitterEstimationTimestampTag::GetTxTime (void) const
 }
 
 DelayJitterEstimation::DelayJitterEstimation ()
-  : m_jitter (Time (0)),
-    m_transit (Time (0))
+    : m_jitter (Time (0))
+    , m_transit (Time (0))
 {
 }
 void
@@ -144,7 +145,7 @@ DelayJitterEstimation::RecordRx (Ptr<const Packet> packet)
   //  m_jitter += (Abs (delta) - m_jitter) / 16;
 
   // int variant
-  m_jitter += Abs (delta) - ( (m_jitter + TimeStep (8)) / 16 );
+  m_jitter += Abs (delta) - ((m_jitter + TimeStep (8)) / 16);
 }
 
 Time

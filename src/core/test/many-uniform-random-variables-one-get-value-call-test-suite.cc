@@ -18,12 +18,12 @@
  * Author: Mitch Watrous (watrous@u.washington.edu)
  */
 
-#include "ns3/test.h"
 #include "ns3/config.h"
 #include "ns3/double.h"
 #include "ns3/random-variable-stream.h"
-#include <vector>
+#include "ns3/test.h"
 
+#include <vector>
 
 /**
  * \file
@@ -33,11 +33,10 @@
  * Test for many uniform random variable streams.
  */
 
-namespace ns3 {
-
-namespace tests {
-
-
+namespace ns3
+{
+namespace tests
+{
 /**
  * \ingroup randomvariable-tests
  * Test case for many uniform distribution random variable stream generators
@@ -54,12 +53,16 @@ private:
   virtual void DoRun (void);
 };
 
-ManyUniformRandomVariablesOneGetValueCallTestCase::ManyUniformRandomVariablesOneGetValueCallTestCase ()
-  : TestCase ("Many Uniform Random Variables with One GetValue() Call")
-{}
+ManyUniformRandomVariablesOneGetValueCallTestCase::
+    ManyUniformRandomVariablesOneGetValueCallTestCase ()
+    : TestCase ("Many Uniform Random Variables with One GetValue() Call")
+{
+}
 
-ManyUniformRandomVariablesOneGetValueCallTestCase::~ManyUniformRandomVariablesOneGetValueCallTestCase ()
-{}
+ManyUniformRandomVariablesOneGetValueCallTestCase::
+    ~ManyUniformRandomVariablesOneGetValueCallTestCase ()
+{
+}
 
 void
 ManyUniformRandomVariablesOneGetValueCallTestCase::DoRun (void)
@@ -73,7 +76,7 @@ ManyUniformRandomVariablesOneGetValueCallTestCase::DoRun (void)
   // Get 1 value from many uniform random number generators.
   double value;
   const int count = 1000000;
-  std::vector< Ptr<UniformRandomVariable> > uniformStreamVector (count);
+  std::vector<Ptr<UniformRandomVariable>> uniformStreamVector (count);
   for (int i = 0; i < count; i++)
     {
       uniformStreamVector.push_back (CreateObject<UniformRandomVariable> ());
@@ -95,8 +98,9 @@ public:
   ManyUniformRandomVariablesOneGetValueCallTestSuite ();
 };
 
-ManyUniformRandomVariablesOneGetValueCallTestSuite::ManyUniformRandomVariablesOneGetValueCallTestSuite ()
-  : TestSuite ("many-uniform-random-variables-one-get-value-call", PERFORMANCE)
+ManyUniformRandomVariablesOneGetValueCallTestSuite::
+    ManyUniformRandomVariablesOneGetValueCallTestSuite ()
+    : TestSuite ("many-uniform-random-variables-one-get-value-call", PERFORMANCE)
 {
   AddTestCase (new ManyUniformRandomVariablesOneGetValueCallTestCase);
 }
@@ -105,9 +109,9 @@ ManyUniformRandomVariablesOneGetValueCallTestSuite::ManyUniformRandomVariablesOn
  * \ingroup randomvariable-tests
  * ManuUniformRandomVariablesOneGetValueCallTestSuite instance variable.
  */
-static ManyUniformRandomVariablesOneGetValueCallTestSuite g_manyUniformRandomVariablesOneGetValueCallTestSuite;
+static ManyUniformRandomVariablesOneGetValueCallTestSuite
+    g_manyUniformRandomVariablesOneGetValueCallTestSuite;
 
+} // namespace tests
 
-}    // namespace tests
-
-}  // namespace ns3
+} // namespace ns3

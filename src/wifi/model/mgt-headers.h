@@ -23,26 +23,26 @@
 #ifndef MGT_HEADERS_H
 #define MGT_HEADERS_H
 
-#include "ns3/mac48-address.h"
-#include "status-code.h"
 #include "capability-information.h"
-#include "supported-rates.h"
-#include "ssid.h"
-#include "ns3/dsss-parameter-set.h"
-#include "extended-capabilities.h"
-#include "ns3/ht-capabilities.h"
-#include "ns3/ht-operation.h"
-#include "ns3/vht-capabilities.h"
-#include "ns3/vht-operation.h"
-#include "ns3/erp-information.h"
 #include "edca-parameter-set.h"
+#include "extended-capabilities.h"
+#include "ns3/dsss-parameter-set.h"
+#include "ns3/eht-capabilities.h"
+#include "ns3/erp-information.h"
 #include "ns3/he-capabilities.h"
 #include "ns3/he-operation.h"
+#include "ns3/ht-capabilities.h"
+#include "ns3/ht-operation.h"
+#include "ns3/mac48-address.h"
 #include "ns3/mu-edca-parameter-set.h"
-#include "ns3/eht-capabilities.h"
+#include "ns3/vht-capabilities.h"
+#include "ns3/vht-operation.h"
+#include "ssid.h"
+#include "status-code.h"
+#include "supported-rates.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wifi
  * Implement the header for management frames of type association request.
@@ -202,24 +202,22 @@ public:
   static TypeId GetTypeId (void);
 
   TypeId GetInstanceTypeId (void) const override;
-  void Print (std::ostream &os) const override;
+  void Print (std::ostream& os) const override;
   uint32_t GetSerializedSize (void) const override;
   void Serialize (Buffer::Iterator start) const override;
   uint32_t Deserialize (Buffer::Iterator start) override;
 
-
 private:
-  Ssid m_ssid;                        //!< Service Set ID (SSID)
-  SupportedRates m_rates;             //!< List of supported rates
+  Ssid m_ssid; //!< Service Set ID (SSID)
+  SupportedRates m_rates; //!< List of supported rates
   CapabilityInformation m_capability; //!< Capability information
   ExtendedCapabilities m_extendedCapability; //!< Extended capabilities
-  HtCapabilities m_htCapability;      //!< HT capabilities
-  VhtCapabilities m_vhtCapability;    //!< VHT capabilities
-  HeCapabilities m_heCapability;      //!< HE capabilities
-  uint16_t m_listenInterval;          //!< listen interval
-  EhtCapabilities m_ehtCapability;    //!< EHT capabilities
+  HtCapabilities m_htCapability; //!< HT capabilities
+  VhtCapabilities m_vhtCapability; //!< VHT capabilities
+  HeCapabilities m_heCapability; //!< HE capabilities
+  uint16_t m_listenInterval; //!< listen interval
+  EhtCapabilities m_ehtCapability; //!< EHT capabilities
 };
-
 
 /**
  * \ingroup wifi
@@ -385,25 +383,23 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
-
 private:
-  Mac48Address m_currentApAddr;       //!< Address of the current access point
-  Ssid m_ssid;                        //!< Service Set ID (SSID)
-  SupportedRates m_rates;             //!< List of supported rates
+  Mac48Address m_currentApAddr; //!< Address of the current access point
+  Ssid m_ssid; //!< Service Set ID (SSID)
+  SupportedRates m_rates; //!< List of supported rates
   CapabilityInformation m_capability; //!< Capability information
   ExtendedCapabilities m_extendedCapability; //!< Extended capabilities
-  HtCapabilities m_htCapability;      //!< HT capabilities
-  VhtCapabilities m_vhtCapability;    //!< VHT capabilities
-  HeCapabilities m_heCapability;      //!< HE capabilities
-  uint16_t m_listenInterval;          //!< listen interval
-  EhtCapabilities m_ehtCapability;    //!< EHT capabilities
+  HtCapabilities m_htCapability; //!< HT capabilities
+  VhtCapabilities m_vhtCapability; //!< VHT capabilities
+  HeCapabilities m_heCapability; //!< HE capabilities
+  uint16_t m_listenInterval; //!< listen interval
+  EhtCapabilities m_ehtCapability; //!< EHT capabilities
 };
-
 
 /**
  * \ingroup wifi
@@ -649,18 +645,16 @@ public:
   /** \copydoc SetEhtCapabilities */
   void SetEhtCapabilities (EhtCapabilities&& ehtCapabilities);
 
-
   /**
    * Register this type.
    * \return The TypeId.
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-
 
 private:
   SupportedRates m_rates; //!< List of supported rates
@@ -679,7 +673,6 @@ private:
   MuEdcaParameterSet m_muEdcaParameterSet; //!< MU EDCA Parameter Set
   EhtCapabilities m_ehtCapability; //!< EHT capabilities
 };
-
 
 /**
  * \ingroup wifi
@@ -815,22 +808,20 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
-
 private:
-  Ssid m_ssid;                     //!< Service Set ID (SSID)
-  SupportedRates m_rates;          //!< List of supported rates
+  Ssid m_ssid; //!< Service Set ID (SSID)
+  SupportedRates m_rates; //!< List of supported rates
   ExtendedCapabilities m_extendedCapability; //!< extended capabilities
-  HtCapabilities m_htCapability;   //!< HT capabilities
+  HtCapabilities m_htCapability; //!< HT capabilities
   VhtCapabilities m_vhtCapability; //!< VHT capabilities
-  HeCapabilities m_heCapability;   //!< HE capabilities
+  HeCapabilities m_heCapability; //!< HE capabilities
   EhtCapabilities m_ehtCapability; //!< EHT capabilities
 };
-
 
 /**
  * \ingroup wifi
@@ -1109,32 +1100,30 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
-
 private:
-  uint64_t m_timestamp;                //!< Timestamp
-  Ssid m_ssid;                         //!< Service set ID (SSID)
-  uint64_t m_beaconInterval;           //!< Beacon interval
-  SupportedRates m_rates;              //!< List of supported rates
-  CapabilityInformation m_capability;  //!< Capability information
+  uint64_t m_timestamp; //!< Timestamp
+  Ssid m_ssid; //!< Service set ID (SSID)
+  uint64_t m_beaconInterval; //!< Beacon interval
+  SupportedRates m_rates; //!< List of supported rates
+  CapabilityInformation m_capability; //!< Capability information
   DsssParameterSet m_dsssParameterSet; //!< DSSS Parameter Set
   ExtendedCapabilities m_extendedCapability; //!< extended capabilities
-  HtCapabilities m_htCapability;       //!< HT capabilities
-  HtOperation m_htOperation;           //!< HT operation
-  VhtCapabilities m_vhtCapability;     //!< VHT capabilities
-  VhtOperation m_vhtOperation;         //!< VHT operation
-  HeCapabilities m_heCapability;       //!< HE capabilities
-  HeOperation m_heOperation;           //!< HE operation
-  ErpInformation m_erpInformation;     //!< ERP information
+  HtCapabilities m_htCapability; //!< HT capabilities
+  HtOperation m_htOperation; //!< HT operation
+  VhtCapabilities m_vhtCapability; //!< VHT capabilities
+  VhtOperation m_vhtOperation; //!< VHT operation
+  HeCapabilities m_heCapability; //!< HE capabilities
+  HeOperation m_heOperation; //!< HE operation
+  ErpInformation m_erpInformation; //!< ERP information
   EdcaParameterSet m_edcaParameterSet; //!< EDCA Parameter Set
   MuEdcaParameterSet m_muEdcaParameterSet; //!< MU EDCA Parameter Set
-  EhtCapabilities m_ehtCapability;     //!< EHT capabilities
+  EhtCapabilities m_ehtCapability; //!< EHT capabilities
 };
-
 
 /**
  * \ingroup wifi
@@ -1151,10 +1140,9 @@ public:
   static TypeId GetTypeId (void);
 };
 
-
 /****************************
-*     Action frames
-*****************************/
+ *     Action frames
+ *****************************/
 
 /**
  * \ingroup wifi
@@ -1174,49 +1162,51 @@ public:
    * Category values - see 802.11-2012 Table 8-38
    */
 
-  ///CategoryValue enumeration
-  enum CategoryValue //table 8-38 staring from IEEE 802.11, Part11, (Year 2012)
+  /// CategoryValue enumeration
+  enum CategoryValue // table 8-38 staring from IEEE 802.11, Part11, (Year 2012)
   {
     BLOCK_ACK = 3,
-    MESH = 13,                  //Category: Mesh
-    MULTIHOP = 14,              //not used so far
-    SELF_PROTECTED = 15,        //Category: Self Protected
-    //Since vendor specific action has no stationary Action value,the parse process is not here.
-    //Refer to vendor-specific-action in wave module.
+    MESH = 13, // Category: Mesh
+    MULTIHOP = 14, // not used so far
+    SELF_PROTECTED = 15, // Category: Self Protected
+    // Since vendor specific action has no stationary Action value,the parse process is not here.
+    // Refer to vendor-specific-action in wave module.
     VENDOR_SPECIFIC_ACTION = 127,
   };
 
-  ///SelfProtectedActionValue enumeration
-  enum SelfProtectedActionValue //Category: 15 (Self Protected)
+  /// SelfProtectedActionValue enumeration
+  enum SelfProtectedActionValue // Category: 15 (Self Protected)
   {
-    PEER_LINK_OPEN = 1,         //Mesh Peering Open
-    PEER_LINK_CONFIRM = 2,      //Mesh Peering Confirm
-    PEER_LINK_CLOSE = 3,        //Mesh Peering Close
-    GROUP_KEY_INFORM = 4,       //Mesh Group Key Inform
-    GROUP_KEY_ACK = 5,          //Mesh Group Key Acknowledge
+    PEER_LINK_OPEN = 1, // Mesh Peering Open
+    PEER_LINK_CONFIRM = 2, // Mesh Peering Confirm
+    PEER_LINK_CLOSE = 3, // Mesh Peering Close
+    GROUP_KEY_INFORM = 4, // Mesh Group Key Inform
+    GROUP_KEY_ACK = 5, // Mesh Group Key Acknowledge
   };
 
-  ///MultihopActionValue enumeration
+  /// MultihopActionValue enumeration
   enum MultihopActionValue
   {
-    PROXY_UPDATE = 0,                   //not used so far
-    PROXY_UPDATE_CONFIRMATION = 1,      //not used so far
+    PROXY_UPDATE = 0, // not used so far
+    PROXY_UPDATE_CONFIRMATION = 1, // not used so far
   };
 
-  ///MeshActionValue enumeration
+  /// MeshActionValue enumeration
   enum MeshActionValue
   {
-    LINK_METRIC_REPORT = 0,               //Action Value:0 in Category 13: Mesh
-    PATH_SELECTION = 1,                   //Action Value:1 in Category 13: Mesh
-    PORTAL_ANNOUNCEMENT = 2,              //Action Value:2 in Category 13: Mesh
-    CONGESTION_CONTROL_NOTIFICATION = 3,  //Action Value:3 in Category 13: Mesh
-    MDA_SETUP_REQUEST = 4,                //Action Value:4 in Category 13: Mesh MCCA-Setup-Request (not used so far)
-    MDA_SETUP_REPLY = 5,                  //Action Value:5 in Category 13: Mesh MCCA-Setup-Reply (not used so far)
-    MDAOP_ADVERTISMENT_REQUEST = 6,       //Action Value:6 in Category 13: Mesh MCCA-Advertisement-Request (not used so far)
-    MDAOP_ADVERTISMENTS = 7,              //Action Value:7 in Category 13: Mesh (not used so far)
-    MDAOP_SET_TEARDOWN = 8,               //Action Value:8 in Category 13: Mesh (not used so far)
-    TBTT_ADJUSTMENT_REQUEST = 9,          //Action Value:9 in Category 13: Mesh (not used so far)
-    TBTT_ADJUSTMENT_RESPONSE = 10,        //Action Value:10 in Category 13: Mesh (not used so far)
+    LINK_METRIC_REPORT = 0, // Action Value:0 in Category 13: Mesh
+    PATH_SELECTION = 1, // Action Value:1 in Category 13: Mesh
+    PORTAL_ANNOUNCEMENT = 2, // Action Value:2 in Category 13: Mesh
+    CONGESTION_CONTROL_NOTIFICATION = 3, // Action Value:3 in Category 13: Mesh
+    MDA_SETUP_REQUEST
+    = 4, // Action Value:4 in Category 13: Mesh MCCA-Setup-Request (not used so far)
+    MDA_SETUP_REPLY = 5, // Action Value:5 in Category 13: Mesh MCCA-Setup-Reply (not used so far)
+    MDAOP_ADVERTISMENT_REQUEST
+    = 6, // Action Value:6 in Category 13: Mesh MCCA-Advertisement-Request (not used so far)
+    MDAOP_ADVERTISMENTS = 7, // Action Value:7 in Category 13: Mesh (not used so far)
+    MDAOP_SET_TEARDOWN = 8, // Action Value:8 in Category 13: Mesh (not used so far)
+    TBTT_ADJUSTMENT_REQUEST = 9, // Action Value:9 in Category 13: Mesh (not used so far)
+    TBTT_ADJUSTMENT_RESPONSE = 10, // Action Value:10 in Category 13: Mesh (not used so far)
   };
 
   /**
@@ -1229,7 +1219,6 @@ public:
     BLOCK_ACK_ADDBA_RESPONSE = 1,
     BLOCK_ACK_DELBA = 2
   };
-
 
   /**
    * typedef for union of different ActionValues
@@ -1268,11 +1257,10 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId () const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize () const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-
 
 private:
   /**
@@ -1291,7 +1279,6 @@ private:
   uint8_t m_actionValue; //!< Action value
 };
 
-
 /**
  * \ingroup wifi
  * Implement the header for management frames of type Add Block Ack request.
@@ -1307,7 +1294,7 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -1414,15 +1401,14 @@ private:
    */
   void SetStartingSequenceControl (uint16_t seqControl);
 
-  uint8_t m_dialogToken;   //!< Not used for now
-  uint8_t m_amsduSupport;  //!< Flag if A-MSDU is supported
-  uint8_t m_policy;        //!< Block Ack policy
-  uint8_t m_tid;           //!< Traffic ID
-  uint16_t m_bufferSize;   //!< Buffer size
+  uint8_t m_dialogToken; //!< Not used for now
+  uint8_t m_amsduSupport; //!< Flag if A-MSDU is supported
+  uint8_t m_policy; //!< Block Ack policy
+  uint8_t m_tid; //!< Traffic ID
+  uint16_t m_bufferSize; //!< Buffer size
   uint16_t m_timeoutValue; //!< Timeout
-  uint16_t m_startingSeq;  //!< Starting sequence number
+  uint16_t m_startingSeq; //!< Starting sequence number
 };
-
 
 /**
  * \ingroup wifi
@@ -1439,7 +1425,7 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -1520,7 +1506,6 @@ public:
    */
   bool IsAmsduSupported (void) const;
 
-
 private:
   /**
    * Return the raw parameter set.
@@ -1535,15 +1520,14 @@ private:
    */
   void SetParameterSet (uint16_t params);
 
-  uint8_t m_dialogToken;   //!< Not used for now
-  StatusCode m_code;       //!< Status code
-  uint8_t m_amsduSupport;  //!< Flag if A-MSDU is supported
-  uint8_t m_policy;        //!< Block ACK policy
-  uint8_t m_tid;           //!< Traffic ID
-  uint16_t m_bufferSize;   //!< Buffer size
+  uint8_t m_dialogToken; //!< Not used for now
+  StatusCode m_code; //!< Status code
+  uint8_t m_amsduSupport; //!< Flag if A-MSDU is supported
+  uint8_t m_policy; //!< Block ACK policy
+  uint8_t m_tid; //!< Traffic ID
+  uint16_t m_bufferSize; //!< Buffer size
   uint16_t m_timeoutValue; //!< Timeout
 };
-
 
 /**
  * \ingroup wifi
@@ -1561,7 +1545,7 @@ public:
   static TypeId GetTypeId (void);
 
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -1594,7 +1578,6 @@ public:
    */
   void SetByRecipient (void);
 
-
 private:
   /**
    * Return the raw parameter set.
@@ -1614,6 +1597,6 @@ private:
   uint16_t m_reasonCode; //!< Not used for now. Always set to 1: "Unspecified reason"
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* MGT_HEADERS_H */

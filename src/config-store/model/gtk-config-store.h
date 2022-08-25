@@ -20,8 +20,8 @@
 #ifndef GTK_CONFIG_STORE_H
 #define GTK_CONFIG_STORE_H
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup configstore
  * \brief A class that provides a GTK-based front end to ns3::ConfigStore
@@ -41,7 +41,6 @@ public:
    */
   void ConfigureAttributes (void);
 };
-
 
 } // namespace ns3
 

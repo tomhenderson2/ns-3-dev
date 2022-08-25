@@ -26,8 +26,8 @@
 #include "ns3/tcp-linux-reno.h"
 #include "ns3/traced-callback.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup tcp
  *
@@ -80,16 +80,15 @@ public:
    * \param [in] bytesMarked Bytes marked in this observation window
    * \param [in] alpha New alpha (congestion estimate) value
    */
-  typedef void (* CongestionEstimateTracedCallback)(uint32_t bytesAcked, uint32_t bytesMarked, double alpha);
+  typedef void (*CongestionEstimateTracedCallback) (uint32_t bytesAcked, uint32_t bytesMarked,
+                                                    double alpha);
 
   // Documented in base class
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
   virtual Ptr<TcpCongestionOps> Fork ();
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time &rtt);
-  virtual void CwndEvent (Ptr<TcpSocketState> tcb,
-                          const TcpSocketState::TcpCAEvent_t event);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
+  virtual void CwndEvent (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
+
 private:
   /**
    * \brief Changes state of m_ceState to true
@@ -111,8 +110,7 @@ private:
    * \param tcb internal congestion state
    * \param event the congestion window event
    */
-  void UpdateAckReserved (Ptr<TcpSocketState> tcb,
-                          const TcpSocketState::TcpCAEvent_t event);
+  void UpdateAckReserved (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
 
   /**
    * \brief Resets the value of m_ackedBytesEcn, m_ackedBytesTotal and m_nextSeq
@@ -128,18 +126,19 @@ private:
    */
   void InitializeDctcpAlpha (double alpha);
 
-  uint32_t m_ackedBytesEcn;             //!< Number of acked bytes which are marked
-  uint32_t m_ackedBytesTotal;           //!< Total number of acked bytes
-  SequenceNumber32 m_priorRcvNxt;       //!< Sequence number of the first missing byte in data
-  bool m_priorRcvNxtFlag;               //!< Variable used in setting the value of m_priorRcvNxt for first time
-  double m_alpha;                       //!< Parameter used to estimate the amount of network congestion
-  SequenceNumber32 m_nextSeq;           //!< TCP sequence number threshold for beginning a new observation window
-  bool m_nextSeqFlag;                   //!< Variable used in setting the value of m_nextSeq for first time
-  bool m_ceState;                       //!< DCTCP Congestion Experienced state
-  bool m_delayedAckReserved;            //!< Delayed Ack state
-  double m_g;                           //!< Estimation gain
-  bool m_useEct0;                       //!< Use ECT(0) for ECN codepoint
-  bool m_initialized;                   //!< Whether DCTCP has been initialized
+  uint32_t m_ackedBytesEcn; //!< Number of acked bytes which are marked
+  uint32_t m_ackedBytesTotal; //!< Total number of acked bytes
+  SequenceNumber32 m_priorRcvNxt; //!< Sequence number of the first missing byte in data
+  bool m_priorRcvNxtFlag; //!< Variable used in setting the value of m_priorRcvNxt for first time
+  double m_alpha; //!< Parameter used to estimate the amount of network congestion
+  SequenceNumber32
+      m_nextSeq; //!< TCP sequence number threshold for beginning a new observation window
+  bool m_nextSeqFlag; //!< Variable used in setting the value of m_nextSeq for first time
+  bool m_ceState; //!< DCTCP Congestion Experienced state
+  bool m_delayedAckReserved; //!< Delayed Ack state
+  double m_g; //!< Estimation gain
+  bool m_useEct0; //!< Use ECT(0) for ECN codepoint
+  bool m_initialized; //!< Whether DCTCP has been initialized
   /**
    * \brief Callback pointer for congestion state update
    */
@@ -149,4 +148,3 @@ private:
 } // namespace ns3
 
 #endif /* TCP_DCTCP_H */
-

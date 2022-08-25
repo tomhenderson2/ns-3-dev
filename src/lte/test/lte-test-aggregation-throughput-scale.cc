@@ -22,8 +22,6 @@
 #include "lte-test-aggregation-throughput-scale.h"
 
 #include <algorithm>
-#include <numeric>
-
 #include <ns3/application-container.h>
 #include <ns3/friis-spectrum-propagation-loss.h>
 #include <ns3/internet-stack-helper.h>
@@ -43,25 +41,26 @@
 #include <ns3/point-to-point-helper.h>
 #include <ns3/simulator.h>
 #include <ns3/udp-client.h>
+#include <numeric>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LteAggregationThroughputScaleTest");
 
 LteAggregationThroughputScaleTestSuite::LteAggregationThroughputScaleTestSuite ()
-  : TestSuite ("lte-aggregation-throughput-scale", SYSTEM)
+    : TestSuite ("lte-aggregation-throughput-scale", SYSTEM)
 {
-  AddTestCase (new LteAggregationThroughputScaleTestCase ("Carrier aggregation throughput scale"), TestCase::QUICK);
+  AddTestCase (new LteAggregationThroughputScaleTestCase ("Carrier aggregation throughput scale"),
+               TestCase::QUICK);
 }
 
 static LteAggregationThroughputScaleTestSuite g_lteAggregationThroughputScaleTestSuite;
 
 LteAggregationThroughputScaleTestCase::LteAggregationThroughputScaleTestCase (std::string name)
-  : TestCase (name)
+    : TestCase (name)
 {
   NS_LOG_FUNCTION (this << GetName ());
 }
-
 
 LteAggregationThroughputScaleTestCase::~LteAggregationThroughputScaleTestCase ()
 {
@@ -80,9 +79,11 @@ LteAggregationThroughputScaleTestCase::GetThroughput (uint8_t numberOfComponentC
   Config::SetDefault ("ns3::LteUeNetDevice::DlEarfcn", UintegerValue (100));
 
   auto lteHelper = CreateObject<LteHelper> ();
-  lteHelper->SetAttribute ("PathlossModel", TypeIdValue (ns3::FriisSpectrumPropagationLossModel::GetTypeId ()));
+  lteHelper->SetAttribute ("PathlossModel",
+                           TypeIdValue (ns3::FriisSpectrumPropagationLossModel::GetTypeId ()));
   lteHelper->SetAttribute ("NumberOfComponentCarriers", UintegerValue (numberOfComponentCarriers));
-  lteHelper->SetAttribute ("EnbComponentCarrierManager", StringValue ("ns3::RrComponentCarrierManager"));
+  lteHelper->SetAttribute ("EnbComponentCarrierManager",
+                           StringValue ("ns3::RrComponentCarrierManager"));
 
   auto epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
@@ -113,7 +114,7 @@ LteAggregationThroughputScaleTestCase::GetThroughput (uint8_t numberOfComponentC
   Ipv4InterfaceContainer ueIpIface = epcHelper->AssignUeIpv4Address (ueDevs);
 
   // Attach to last CC as primary
-  std::map< uint8_t, Ptr<ComponentCarrierUe> > ueCcMap = ueDev->GetCcMap ();
+  std::map<uint8_t, Ptr<ComponentCarrierUe>> ueCcMap = ueDev->GetCcMap ();
   ueDev->SetDlEarfcn (ueCcMap.at (numberOfComponentCarriers - 1)->GetDlEarfcn ());
   lteHelper->Attach (ueDevs);
   m_expectedCellId = enbDev->GetCcMap ().at (numberOfComponentCarriers - 1)->GetCellId ();
@@ -156,11 +157,14 @@ LteAggregationThroughputScaleTestCase::DoRun ()
   for (uint8_t i = 1; i <= 4; i++)
     {
       throughputs.push_back (GetThroughput (i) / i);
-      NS_TEST_ASSERT_MSG_EQ (m_expectedCellId, m_actualCellId, "UE has attached to an unexpected cell");
+      NS_TEST_ASSERT_MSG_EQ (m_expectedCellId, m_actualCellId,
+                             "UE has attached to an unexpected cell");
     }
-  double average = std::accumulate(begin (throughputs), end (throughputs), 0.0) / throughputs.size ();
-  for (double throughput: throughputs)
+  double average
+      = std::accumulate (begin (throughputs), end (throughputs), 0.0) / throughputs.size ();
+  for (double throughput : throughputs)
     {
-      NS_TEST_ASSERT_MSG_EQ_TOL (throughput, average, average * 0.01, "Throughput does not scale with number of component carriers");
+      NS_TEST_ASSERT_MSG_EQ_TOL (throughput, average, average * 0.01,
+                                 "Throughput does not scale with number of component carriers");
     }
 }

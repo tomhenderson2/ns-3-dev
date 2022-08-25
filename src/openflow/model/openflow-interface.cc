@@ -18,14 +18,15 @@
 #ifdef NS3_OPENFLOW
 
 #include "openflow-interface.h"
+
 #include "openflow-switch-net-device.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("OpenFlowInterface");
 
-namespace ofi {
-
+namespace ofi
+{
 Stats::Stats (ofp_stats_types _type, size_t body_len)
 {
   type = _type;
@@ -36,16 +37,18 @@ Stats::Stats (ofp_stats_types _type, size_t body_len)
     case OFPST_DESC:
       break;
     case OFPST_FLOW:
-      min_body = max_body = sizeof(ofp_flow_stats_request);
+      min_body = max_body = sizeof (ofp_flow_stats_request);
       break;
     case OFPST_AGGREGATE:
-      min_body = max_body = sizeof(ofp_aggregate_stats_request);
+      min_body = max_body = sizeof (ofp_aggregate_stats_request);
       break;
     case OFPST_TABLE:
       break;
     case OFPST_PORT:
       min_body = 0;
-      max_body = std::numeric_limits<size_t>::max (); // Not sure about this one. This would guarantee that the body_len is always acceptable.
+      max_body
+          = std::numeric_limits<size_t>::max (); // Not sure about this one. This would guarantee
+                                                 // that the body_len is always acceptable.
       break;
     case OFPST_PORT_TABLE:
       break;
@@ -62,7 +65,7 @@ Stats::Stats (ofp_stats_types _type, size_t body_len)
 }
 
 int
-Stats::DoInit (const void *body, int body_len, void **state)
+Stats::DoInit (const void* body, int body_len, void** state)
 {
   switch (type)
     {
@@ -86,20 +89,20 @@ Stats::DoInit (const void *body, int body_len, void **state)
 }
 
 int
-Stats::DoDump (Ptr<OpenFlowSwitchNetDevice> swtch, void *state, ofpbuf *buffer)
+Stats::DoDump (Ptr<OpenFlowSwitchNetDevice> swtch, void* state, ofpbuf* buffer)
 {
   switch (type)
     {
     case OFPST_DESC:
       return DescStatsDump (state, buffer);
     case OFPST_FLOW:
-      return FlowStatsDump (swtch, (FlowStatsState *)state, buffer);
+      return FlowStatsDump (swtch, (FlowStatsState*)state, buffer);
     case OFPST_AGGREGATE:
-      return AggregateStatsDump (swtch, (ofp_aggregate_stats_request *)state, buffer);
+      return AggregateStatsDump (swtch, (ofp_aggregate_stats_request*)state, buffer);
     case OFPST_TABLE:
       return TableStatsDump (swtch, state, buffer);
     case OFPST_PORT:
-      return PortStatsDump (swtch, (PortStatsState *)state, buffer);
+      return PortStatsDump (swtch, (PortStatsState*)state, buffer);
     case OFPST_PORT_TABLE:
       return PortTableStatsDump (swtch, state, buffer);
     case OFPST_VENDOR:
@@ -110,23 +113,23 @@ Stats::DoDump (Ptr<OpenFlowSwitchNetDevice> swtch, void *state, ofpbuf *buffer)
 }
 
 void
-Stats::DoCleanup (void *state)
+Stats::DoCleanup (void* state)
 {
   switch (type)
     {
     case OFPST_DESC:
       break;
     case OFPST_FLOW:
-      free ((FlowStatsState *)state);
+      free ((FlowStatsState*)state);
       break;
     case OFPST_AGGREGATE:
-      free ((ofp_aggregate_stats_request *)state);
+      free ((ofp_aggregate_stats_request*)state);
       break;
     case OFPST_TABLE:
       break;
     case OFPST_PORT:
-      free (((PortStatsState *)state)->ports);
-      free ((PortStatsState *)state);
+      free (((PortStatsState*)state)->ports);
+      free ((PortStatsState*)state);
       break;
     case OFPST_PORT_TABLE:
       break;
@@ -136,10 +139,11 @@ Stats::DoCleanup (void *state)
 }
 
 int
-Stats::DescStatsDump (void *state, ofpbuf *buffer)
+Stats::DescStatsDump (void* state, ofpbuf* buffer)
 {
-  ofp_desc_stats *ods = (ofp_desc_stats*)ofpbuf_put_zeros (buffer, sizeof *ods);
-  strncpy (ods->mfr_desc, OpenFlowSwitchNetDevice::GetManufacturerDescription (), sizeof ods->mfr_desc);
+  ofp_desc_stats* ods = (ofp_desc_stats*)ofpbuf_put_zeros (buffer, sizeof *ods);
+  strncpy (ods->mfr_desc, OpenFlowSwitchNetDevice::GetManufacturerDescription (),
+           sizeof ods->mfr_desc);
   strncpy (ods->hw_desc, OpenFlowSwitchNetDevice::GetHardwareDescription (), sizeof ods->hw_desc);
   strncpy (ods->sw_desc, OpenFlowSwitchNetDevice::GetSoftwareDescription (), sizeof ods->sw_desc);
   strncpy (ods->serial_num, OpenFlowSwitchNetDevice::GetSerialNumber (), sizeof ods->serial_num);
@@ -149,10 +153,10 @@ Stats::DescStatsDump (void *state, ofpbuf *buffer)
 #define MAX_FLOW_STATS_BYTES 4096
 
 int
-Stats::FlowStatsInit (const void *body, int body_len, void **state)
+Stats::FlowStatsInit (const void* body, int body_len, void** state)
 {
-  const ofp_flow_stats_request *fsr = (ofp_flow_stats_request*)body;
-  FlowStatsState *s = (FlowStatsState*)xmalloc (sizeof *s);
+  const ofp_flow_stats_request* fsr = (ofp_flow_stats_request*)body;
+  FlowStatsState* s = (FlowStatsState*)xmalloc (sizeof *s);
 
   s->table_idx = fsr->table_id == 0xff ? 0 : fsr->table_id;
   memset (&s->position, 0, sizeof s->position);
@@ -162,40 +166,40 @@ Stats::FlowStatsInit (const void *body, int body_len, void **state)
 }
 
 int
-Stats_FlowDumpCallback (sw_flow *flow, void* state)
+Stats_FlowDumpCallback (sw_flow* flow, void* state)
 {
-  Stats::FlowStatsState *s = (Stats::FlowStatsState*)state;
+  Stats::FlowStatsState* s = (Stats::FlowStatsState*)state;
 
   // Fill Flow Stats
-  ofp_flow_stats *ofs;
+  ofp_flow_stats* ofs;
   int length = sizeof *ofs + flow->sf_acts->actions_len;
   ofs = (ofp_flow_stats*)ofpbuf_put_zeros (s->buffer, length);
-  ofs->length          = htons (length);
-  ofs->table_id        = s->table_idx;
+  ofs->length = htons (length);
+  ofs->table_id = s->table_idx;
   ofs->match.wildcards = htonl (flow->key.wildcards);
-  ofs->match.in_port   = flow->key.flow.in_port;
+  ofs->match.in_port = flow->key.flow.in_port;
   memcpy (ofs->match.dl_src, flow->key.flow.dl_src, ETH_ADDR_LEN);
   memcpy (ofs->match.dl_dst, flow->key.flow.dl_dst, ETH_ADDR_LEN);
-  ofs->match.dl_vlan   = flow->key.flow.dl_vlan;
-  ofs->match.dl_type   = flow->key.flow.dl_type;
-  ofs->match.nw_src    = flow->key.flow.nw_src;
-  ofs->match.nw_dst    = flow->key.flow.nw_dst;
-  ofs->match.nw_proto  = flow->key.flow.nw_proto;
-  ofs->match.tp_src    = flow->key.flow.tp_src;
-  ofs->match.tp_dst    = flow->key.flow.tp_dst;
-  ofs->duration        = htonl (s->now - flow->created);
-  ofs->priority        = htons (flow->priority);
-  ofs->idle_timeout    = htons (flow->idle_timeout);
-  ofs->hard_timeout    = htons (flow->hard_timeout);
-  ofs->packet_count    = htonll (flow->packet_count);
-  ofs->byte_count      = htonll (flow->byte_count);
+  ofs->match.dl_vlan = flow->key.flow.dl_vlan;
+  ofs->match.dl_type = flow->key.flow.dl_type;
+  ofs->match.nw_src = flow->key.flow.nw_src;
+  ofs->match.nw_dst = flow->key.flow.nw_dst;
+  ofs->match.nw_proto = flow->key.flow.nw_proto;
+  ofs->match.tp_src = flow->key.flow.tp_src;
+  ofs->match.tp_dst = flow->key.flow.tp_dst;
+  ofs->duration = htonl (s->now - flow->created);
+  ofs->priority = htons (flow->priority);
+  ofs->idle_timeout = htons (flow->idle_timeout);
+  ofs->hard_timeout = htons (flow->hard_timeout);
+  ofs->packet_count = htonll (flow->packet_count);
+  ofs->byte_count = htonll (flow->byte_count);
   memcpy (ofs->actions, flow->sf_acts->actions, flow->sf_acts->actions_len);
 
   return s->buffer->size >= MAX_FLOW_STATS_BYTES;
 }
 
 int
-Stats::FlowStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, FlowStatsState* s, ofpbuf *buffer)
+Stats::FlowStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, FlowStatsState* s, ofpbuf* buffer)
 {
   sw_flow_key match_key;
 
@@ -206,9 +210,10 @@ Stats::FlowStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, FlowStatsState* s, ofp
   while (s->table_idx < swtch->GetChain ()->n_tables
          && (s->rq.table_id == 0xff || s->rq.table_id == s->table_idx))
     {
-      sw_table *table = swtch->GetChain ()->tables[s->table_idx];
+      sw_table* table = swtch->GetChain ()->tables[s->table_idx];
 
-      if (table->iterate (table, &match_key, s->rq.out_port, &s->position, Stats::FlowDumpCallback, s))
+      if (table->iterate (table, &match_key, s->rq.out_port, &s->position, Stats::FlowDumpCallback,
+                          s))
         {
           break;
         }
@@ -220,17 +225,17 @@ Stats::FlowStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, FlowStatsState* s, ofp
 }
 
 int
-Stats::AggregateStatsInit (const void *body, int body_len, void **state)
+Stats::AggregateStatsInit (const void* body, int body_len, void** state)
 {
-  //ofp_aggregate_stats_request *s = (ofp_aggregate_stats_request*)body;
+  // ofp_aggregate_stats_request *s = (ofp_aggregate_stats_request*)body;
   *state = (ofp_aggregate_stats_request*)body;
   return 0;
 }
 
 int
-Stats_AggregateDumpCallback (sw_flow *flow, void *state)
+Stats_AggregateDumpCallback (sw_flow* flow, void* state)
 {
-  ofp_aggregate_stats_reply *s = (ofp_aggregate_stats_reply*)state;
+  ofp_aggregate_stats_reply* s = (ofp_aggregate_stats_reply*)state;
   s->packet_count += flow->packet_count;
   s->byte_count += flow->byte_count;
   s->flow_count++;
@@ -238,10 +243,12 @@ Stats_AggregateDumpCallback (sw_flow *flow, void *state)
 }
 
 int
-Stats::AggregateStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, ofp_aggregate_stats_request *s, ofpbuf *buffer)
+Stats::AggregateStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, ofp_aggregate_stats_request* s,
+                           ofpbuf* buffer)
 {
-  ofp_aggregate_stats_request *rq = s;
-  ofp_aggregate_stats_reply *rpy = (ofp_aggregate_stats_reply*)ofpbuf_put_zeros (buffer, sizeof *rpy);
+  ofp_aggregate_stats_request* rq = s;
+  ofp_aggregate_stats_reply* rpy
+      = (ofp_aggregate_stats_reply*)ofpbuf_put_zeros (buffer, sizeof *rpy);
   sw_flow_key match_key;
   flow_extract_match (&match_key, &rq->match);
   int table_idx = rq->table_id == 0xff ? 0 : rq->table_id;
@@ -252,8 +259,9 @@ Stats::AggregateStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, ofp_aggregate_sta
   while (table_idx < swtch->GetChain ()->n_tables
          && (rq->table_id == 0xff || rq->table_id == table_idx))
     {
-      sw_table *table = swtch->GetChain ()->tables[table_idx];
-      int error = table->iterate (table, &match_key, rq->out_port, &position, Stats::AggregateDumpCallback, rpy);
+      sw_table* table = swtch->GetChain ()->tables[table_idx];
+      int error = table->iterate (table, &match_key, rq->out_port, &position,
+                                  Stats::AggregateDumpCallback, rpy);
       if (error)
         {
           return error;
@@ -270,12 +278,12 @@ Stats::AggregateStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, ofp_aggregate_sta
 }
 
 int
-Stats::TableStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, void *state, ofpbuf *buffer)
+Stats::TableStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, void* state, ofpbuf* buffer)
 {
   sw_chain* ft = swtch->GetChain ();
   for (int i = 0; i < ft->n_tables; i++)
     {
-      ofp_table_stats *ots = (ofp_table_stats*)ofpbuf_put_zeros (buffer, sizeof *ots);
+      ofp_table_stats* ots = (ofp_table_stats*)ofpbuf_put_zeros (buffer, sizeof *ots);
       sw_table_stats stats;
       ft->tables[i]->stats (ft->tables[i], &stats);
       strncpy (ots->name, stats.name, sizeof ots->name);
@@ -291,9 +299,9 @@ Stats::TableStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, void *state, ofpbuf *
 
 // stats for the port table which is similar to stats for the flow tables
 int
-Stats::PortTableStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, void *state, ofpbuf *buffer)
+Stats::PortTableStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, void* state, ofpbuf* buffer)
 {
-  ofp_vport_table_stats *opts = (ofp_vport_table_stats*)ofpbuf_put_zeros (buffer, sizeof *opts);
+  ofp_vport_table_stats* opts = (ofp_vport_table_stats*)ofpbuf_put_zeros (buffer, sizeof *opts);
   opts->max_vports = htonl (swtch->GetVPortTable ().max_vports);
   opts->active_vports = htonl (swtch->GetVPortTable ().active_vports);
   opts->lookup_count = htonll (swtch->GetVPortTable ().lookup_count);
@@ -304,23 +312,23 @@ Stats::PortTableStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, void *state, ofpb
 }
 
 int
-Stats::PortStatsInit (const void *body, int body_len, void **state)
+Stats::PortStatsInit (const void* body, int body_len, void** state)
 {
-  PortStatsState *s = (PortStatsState*)xmalloc (sizeof *s);
+  PortStatsState* s = (PortStatsState*)xmalloc (sizeof *s);
 
   // the body contains a list of port numbers
   s->ports = (uint32_t*)xmalloc (body_len);
   memcpy (s->ports, body, body_len);
-  s->num_ports = body_len / sizeof(uint32_t);
+  s->num_ports = body_len / sizeof (uint32_t);
 
   *state = s;
   return 0;
 }
 
 int
-Stats::PortStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, PortStatsState *s, ofpbuf *buffer)
+Stats::PortStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, PortStatsState* s, ofpbuf* buffer)
 {
-  ofp_port_stats *ops;
+  ofp_port_stats* ops;
   uint32_t port;
 
   // port stats are different depending on whether port is physical or virtual
@@ -339,18 +347,18 @@ Stats::PortStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, PortStatsState *s, ofp
 
           ops = (ofp_port_stats*)ofpbuf_put_zeros (buffer, sizeof *ops);
           ops->port_no = htonl (swtch->GetSwitchPortIndex (p));
-          ops->rx_packets   = htonll (p.rx_packets);
-          ops->tx_packets   = htonll (p.tx_packets);
-          ops->rx_bytes     = htonll (p.rx_bytes);
-          ops->tx_bytes     = htonll (p.tx_bytes);
-          ops->rx_dropped   = htonll (-1);
-          ops->tx_dropped   = htonll (p.tx_dropped);
-          ops->rx_errors    = htonll (-1);
-          ops->tx_errors    = htonll (-1);
+          ops->rx_packets = htonll (p.rx_packets);
+          ops->tx_packets = htonll (p.tx_packets);
+          ops->rx_bytes = htonll (p.rx_bytes);
+          ops->tx_bytes = htonll (p.tx_bytes);
+          ops->rx_dropped = htonll (-1);
+          ops->tx_dropped = htonll (p.tx_dropped);
+          ops->rx_errors = htonll (-1);
+          ops->tx_errors = htonll (-1);
           ops->rx_frame_err = htonll (-1);
-          ops->rx_over_err  = htonll (-1);
-          ops->rx_crc_err   = htonll (-1);
-          ops->collisions   = htonll (-1);
+          ops->rx_over_err = htonll (-1);
+          ops->rx_crc_err = htonll (-1);
+          ops->collisions = htonll (-1);
           ops->mpls_ttl0_dropped = htonll (p.mpls_ttl0_dropped);
           ops++;
         }
@@ -358,7 +366,7 @@ Stats::PortStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, PortStatsState *s, ofp
         {
           // lookup the virtual port
           vport_table_t vt = swtch->GetVPortTable ();
-          vport_table_entry *vpe = vport_table_lookup (&vt, port);
+          vport_table_entry* vpe = vport_table_lookup (&vt, port);
           if (vpe == 0)
             {
               NS_LOG_ERROR ("vport entry not found!");
@@ -367,18 +375,18 @@ Stats::PortStatsDump (Ptr<OpenFlowSwitchNetDevice> swtch, PortStatsState *s, ofp
           // only tx_packets and tx_bytes are really relevant for virtual ports
           ops = (ofp_port_stats*)ofpbuf_put_zeros (buffer, sizeof *ops);
           ops->port_no = htonl (vpe->vport);
-          ops->rx_packets   = htonll (-1);
-          ops->tx_packets   = htonll (vpe->packet_count);
-          ops->rx_bytes     = htonll (-1);
-          ops->tx_bytes     = htonll (vpe->byte_count);
-          ops->rx_dropped   = htonll (-1);
-          ops->tx_dropped   = htonll (-1);
-          ops->rx_errors    = htonll (-1);
-          ops->tx_errors    = htonll (-1);
+          ops->rx_packets = htonll (-1);
+          ops->tx_packets = htonll (vpe->packet_count);
+          ops->rx_bytes = htonll (-1);
+          ops->tx_bytes = htonll (vpe->byte_count);
+          ops->rx_dropped = htonll (-1);
+          ops->tx_dropped = htonll (-1);
+          ops->rx_errors = htonll (-1);
+          ops->tx_errors = htonll (-1);
           ops->rx_frame_err = htonll (-1);
-          ops->rx_over_err  = htonll (-1);
-          ops->rx_crc_err   = htonll (-1);
-          ops->collisions   = htonll (-1);
+          ops->rx_over_err = htonll (-1);
+          ops->rx_crc_err = htonll (-1);
+          ops->collisions = htonll (-1);
           ops->mpls_ttl0_dropped = htonll (-1);
           ops++;
         }
@@ -410,7 +418,8 @@ Action::IsValidType (ofp_action_type type)
 }
 
 uint16_t
-Action::Validate (ofp_action_type type, size_t len, const sw_flow_key *key, const ofp_action_header *ah)
+Action::Validate (ofp_action_type type, size_t len, const sw_flow_key* key,
+                  const ofp_action_header* ah)
 {
   size_t size = 0;
 
@@ -418,12 +427,12 @@ Action::Validate (ofp_action_type type, size_t len, const sw_flow_key *key, cons
     {
     case OFPAT_OUTPUT:
       {
-        if (len != sizeof(ofp_action_output))
+        if (len != sizeof (ofp_action_output))
           {
             return OFPBAC_BAD_LEN;
           }
 
-        ofp_action_output *oa = (ofp_action_output *)ah;
+        ofp_action_output* oa = (ofp_action_output*)ah;
 
         // To prevent loops, make sure there's no action to send to the OFP_TABLE virtual port.
 
@@ -436,31 +445,31 @@ Action::Validate (ofp_action_type type, size_t len, const sw_flow_key *key, cons
         return ACT_VALIDATION_OK;
       }
     case OFPAT_SET_VLAN_VID:
-      size = sizeof(ofp_action_vlan_vid);
+      size = sizeof (ofp_action_vlan_vid);
       break;
     case OFPAT_SET_VLAN_PCP:
-      size = sizeof(ofp_action_vlan_pcp);
+      size = sizeof (ofp_action_vlan_pcp);
       break;
     case OFPAT_STRIP_VLAN:
-      size = sizeof(ofp_action_header);
+      size = sizeof (ofp_action_header);
       break;
     case OFPAT_SET_DL_SRC:
     case OFPAT_SET_DL_DST:
-      size = sizeof(ofp_action_dl_addr);
+      size = sizeof (ofp_action_dl_addr);
       break;
     case OFPAT_SET_NW_SRC:
     case OFPAT_SET_NW_DST:
-      size = sizeof(ofp_action_nw_addr);
+      size = sizeof (ofp_action_nw_addr);
       break;
     case OFPAT_SET_TP_SRC:
     case OFPAT_SET_TP_DST:
-      size = sizeof(ofp_action_tp_port);
+      size = sizeof (ofp_action_tp_port);
       break;
     case OFPAT_SET_MPLS_LABEL:
-      size = sizeof(ofp_action_mpls_label);
+      size = sizeof (ofp_action_mpls_label);
       break;
     case OFPAT_SET_MPLS_EXP:
-      size = sizeof(ofp_action_mpls_exp);
+      size = sizeof (ofp_action_mpls_exp);
       break;
     default:
       break;
@@ -474,7 +483,8 @@ Action::Validate (ofp_action_type type, size_t len, const sw_flow_key *key, cons
 }
 
 void
-Action::Execute (ofp_action_type type, ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah)
+Action::Execute (ofp_action_type type, ofpbuf* buffer, sw_flow_key* key,
+                 const ofp_action_header* ah)
 {
   switch (type)
     {
@@ -528,23 +538,23 @@ VPortAction::IsValidType (ofp_vport_action_type type)
 }
 
 uint16_t
-VPortAction::Validate (ofp_vport_action_type type, size_t len, const ofp_action_header *ah)
+VPortAction::Validate (ofp_vport_action_type type, size_t len, const ofp_action_header* ah)
 {
   size_t size = 0;
 
   switch (type)
     {
     case OFPPAT_POP_MPLS:
-      size = sizeof(ofp_vport_action_pop_mpls);
+      size = sizeof (ofp_vport_action_pop_mpls);
       break;
     case OFPPAT_PUSH_MPLS:
-      size = sizeof(ofp_vport_action_push_mpls);
+      size = sizeof (ofp_vport_action_push_mpls);
       break;
     case OFPPAT_SET_MPLS_LABEL:
-      size = sizeof(ofp_vport_action_set_mpls_label);
+      size = sizeof (ofp_vport_action_set_mpls_label);
       break;
     case OFPPAT_SET_MPLS_EXP:
-      size = sizeof(ofp_vport_action_set_mpls_exp);
+      size = sizeof (ofp_vport_action_set_mpls_exp);
       break;
     default:
       break;
@@ -558,31 +568,32 @@ VPortAction::Validate (ofp_vport_action_type type, size_t len, const ofp_action_
 }
 
 void
-VPortAction::Execute (ofp_vport_action_type type, ofpbuf *buffer, const sw_flow_key *key, const ofp_action_header *ah)
+VPortAction::Execute (ofp_vport_action_type type, ofpbuf* buffer, const sw_flow_key* key,
+                      const ofp_action_header* ah)
 {
   switch (type)
     {
     case OFPPAT_POP_MPLS:
       {
-        ofp_vport_action_pop_mpls *opapm = (ofp_vport_action_pop_mpls *)ah;
+        ofp_vport_action_pop_mpls* opapm = (ofp_vport_action_pop_mpls*)ah;
         pop_mpls_act (0, buffer, key, &opapm->apm);
         break;
       }
     case OFPPAT_PUSH_MPLS:
       {
-        ofp_vport_action_push_mpls *opapm = (ofp_vport_action_push_mpls *)ah;
+        ofp_vport_action_push_mpls* opapm = (ofp_vport_action_push_mpls*)ah;
         push_mpls_act (0, buffer, key, &opapm->apm);
         break;
       }
     case OFPPAT_SET_MPLS_LABEL:
       {
-        ofp_vport_action_set_mpls_label *oparml = (ofp_vport_action_set_mpls_label *)ah;
+        ofp_vport_action_set_mpls_label* oparml = (ofp_vport_action_set_mpls_label*)ah;
         set_mpls_label_act (buffer, key, oparml->label_out);
         break;
       }
     case OFPPAT_SET_MPLS_EXP:
       {
-        ofp_vport_action_set_mpls_exp *oparme = (ofp_vport_action_set_mpls_exp *)ah;
+        ofp_vport_action_set_mpls_exp* oparme = (ofp_vport_action_set_mpls_exp*)ah;
         set_mpls_exp_act (buffer, key, oparme->exp);
         break;
       }
@@ -612,10 +623,10 @@ EricssonAction::Validate (er_action_type type, size_t len)
   switch (type)
     {
     case ERXT_POP_MPLS:
-      size = sizeof(er_action_pop_mpls);
+      size = sizeof (er_action_pop_mpls);
       break;
     case ERXT_PUSH_MPLS:
-      size = sizeof(er_action_push_mpls);
+      size = sizeof (er_action_push_mpls);
       break;
     default:
       break;
@@ -629,19 +640,20 @@ EricssonAction::Validate (er_action_type type, size_t len)
 }
 
 void
-EricssonAction::Execute (er_action_type type, ofpbuf *buffer, const sw_flow_key *key, const er_action_header *ah)
+EricssonAction::Execute (er_action_type type, ofpbuf* buffer, const sw_flow_key* key,
+                         const er_action_header* ah)
 {
   switch (type)
     {
     case ERXT_POP_MPLS:
       {
-        er_action_pop_mpls *erapm = (er_action_pop_mpls *)ah;
+        er_action_pop_mpls* erapm = (er_action_pop_mpls*)ah;
         pop_mpls_act (0, buffer, key, &erapm->apm);
         break;
       }
     case ERXT_PUSH_MPLS:
       {
-        er_action_push_mpls *erapm = (er_action_push_mpls *)ah;
+        er_action_push_mpls* erapm = (er_action_push_mpls*)ah;
         push_mpls_act (0, buffer, key, &erapm->apm);
         break;
       }
@@ -655,10 +667,9 @@ TypeId
 Controller::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ofi::Controller")
-    .SetParent<Object> ()
-    .SetGroupName ("OpenFlow")
-    .AddConstructor<Controller> ()
-    ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("OpenFlow")
+                          .AddConstructor<Controller> ();
   return tid;
 }
 
@@ -681,7 +692,7 @@ Controller::AddSwitch (Ptr<OpenFlowSwitchNetDevice> swtch)
 }
 
 void
-Controller::SendToSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, void * msg, size_t length)
+Controller::SendToSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, void* msg, size_t length)
 {
   if (m_switches.find (swtch) == m_switches.end ())
     {
@@ -693,32 +704,35 @@ Controller::SendToSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, void * msg, size_t
 }
 
 ofp_flow_mod*
-Controller::BuildFlow (sw_flow_key key, uint32_t buffer_id, uint16_t command, void* acts, size_t actions_len, int idle_timeout, int hard_timeout)
+Controller::BuildFlow (sw_flow_key key, uint32_t buffer_id, uint16_t command, void* acts,
+                       size_t actions_len, int idle_timeout, int hard_timeout)
 {
-  ofp_flow_mod* ofm = (ofp_flow_mod*)malloc (sizeof(ofp_flow_mod) + actions_len);
+  ofp_flow_mod* ofm = (ofp_flow_mod*)malloc (sizeof (ofp_flow_mod) + actions_len);
   ofm->header.version = OFP_VERSION;
   ofm->header.type = OFPT_FLOW_MOD;
-  ofm->header.length = htons (sizeof(ofp_flow_mod) + actions_len);
+  ofm->header.length = htons (sizeof (ofp_flow_mod) + actions_len);
   ofm->command = htons (command);
   ofm->idle_timeout = htons (idle_timeout);
   ofm->hard_timeout = htons (hard_timeout);
   ofm->buffer_id = htonl (buffer_id);
   ofm->priority = OFP_DEFAULT_PRIORITY;
-  memcpy (ofm->actions,acts,actions_len);
+  memcpy (ofm->actions, acts, actions_len);
 
-  ofm->match.wildcards = key.wildcards;                                 // Wildcard fields
-  ofm->match.in_port = key.flow.in_port;                                // Input switch port
+  ofm->match.wildcards = key.wildcards; // Wildcard fields
+  ofm->match.in_port = key.flow.in_port; // Input switch port
   memcpy (ofm->match.dl_src, key.flow.dl_src, sizeof ofm->match.dl_src); // Ethernet source address.
-  memcpy (ofm->match.dl_dst, key.flow.dl_dst, sizeof ofm->match.dl_dst); // Ethernet destination address.
-  ofm->match.dl_vlan = key.flow.dl_vlan;                                // Input VLAN OFP_VLAN_NONE;
-  ofm->match.dl_type = key.flow.dl_type;                                // Ethernet frame type ETH_TYPE_IP;
-  ofm->match.nw_proto = key.flow.nw_proto;                              // IP Protocol
-  ofm->match.nw_src = key.flow.nw_src;                                  // IP source address
-  ofm->match.nw_dst = key.flow.nw_dst;                                  // IP destination address
-  ofm->match.tp_src = key.flow.tp_src;                                  // TCP/UDP source port
-  ofm->match.tp_dst = key.flow.tp_dst;                                  // TCP/UDP destination port
-  ofm->match.mpls_label1 = key.flow.mpls_label1;                        // Top of label stack htonl(MPLS_INVALID_LABEL);
-  ofm->match.mpls_label2 = key.flow.mpls_label1;                        // Second label (if available) htonl(MPLS_INVALID_LABEL);
+  memcpy (ofm->match.dl_dst, key.flow.dl_dst,
+          sizeof ofm->match.dl_dst); // Ethernet destination address.
+  ofm->match.dl_vlan = key.flow.dl_vlan; // Input VLAN OFP_VLAN_NONE;
+  ofm->match.dl_type = key.flow.dl_type; // Ethernet frame type ETH_TYPE_IP;
+  ofm->match.nw_proto = key.flow.nw_proto; // IP Protocol
+  ofm->match.nw_src = key.flow.nw_src; // IP source address
+  ofm->match.nw_dst = key.flow.nw_dst; // IP destination address
+  ofm->match.tp_src = key.flow.tp_src; // TCP/UDP source port
+  ofm->match.tp_dst = key.flow.tp_dst; // TCP/UDP destination port
+  ofm->match.mpls_label1 = key.flow.mpls_label1; // Top of label stack htonl(MPLS_INVALID_LABEL);
+  ofm->match.mpls_label2
+      = key.flow.mpls_label1; // Second label (if available) htonl(MPLS_INVALID_LABEL);
 
   return ofm;
 }
@@ -758,10 +772,9 @@ TypeId
 DropController::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ofi::DropController")
-    .SetParent<Controller> ()
-    .SetGroupName ("OpenFlow")
-    .AddConstructor<DropController> ()
-    ;
+                          .SetParent<Controller> ()
+                          .SetGroupName ("OpenFlow")
+                          .AddConstructor<DropController> ();
   return tid;
 }
 
@@ -774,12 +787,14 @@ DropController::ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* b
       return;
     }
 
-  // We have received any packet at this point, so we pull the header to figure out what type of packet we're handling.
+  // We have received any packet at this point, so we pull the header to figure out what type of
+  // packet we're handling.
   uint8_t type = GetPacketType (buffer);
 
-  if (type == OFPT_PACKET_IN) // The switch didn't understand the packet it received, so it forwarded it to the controller.
+  if (type == OFPT_PACKET_IN) // The switch didn't understand the packet it received, so it
+                              // forwarded it to the controller.
     {
-      ofp_packet_in * opi = (ofp_packet_in*)ofpbuf_try_pull (buffer, offsetof (ofp_packet_in, data));
+      ofp_packet_in* opi = (ofp_packet_in*)ofpbuf_try_pull (buffer, offsetof (ofp_packet_in, data));
       int port = ntohs (opi->in_port);
 
       // Create matching key.
@@ -787,23 +802,25 @@ DropController::ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* b
       key.wildcards = 0;
       flow_extract (buffer, port != -1 ? port : OFPP_NONE, &key.flow);
 
-      ofp_flow_mod* ofm = BuildFlow (key, opi->buffer_id, OFPFC_ADD, 0, 0, OFP_FLOW_PERMANENT, OFP_FLOW_PERMANENT);
+      ofp_flow_mod* ofm = BuildFlow (key, opi->buffer_id, OFPFC_ADD, 0, 0, OFP_FLOW_PERMANENT,
+                                     OFP_FLOW_PERMANENT);
       SendToSwitch (swtch, ofm, ofm->header.length);
     }
 }
 
-TypeId LearningController::GetTypeId (void)
+TypeId
+LearningController::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ofi::LearningController")
-    .SetParent <Controller> ()
-    .SetGroupName ("Openflow")
-    .AddConstructor<LearningController> ()
-    .AddAttribute ("ExpirationTime",
-                   "Time it takes for learned MAC state entry/created flow to expire.",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&LearningController::m_expirationTime),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ofi::LearningController")
+            .SetParent<Controller> ()
+            .SetGroupName ("Openflow")
+            .AddConstructor<LearningController> ()
+            .AddAttribute ("ExpirationTime",
+                           "Time it takes for learned MAC state entry/created flow to expire.",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&LearningController::m_expirationTime),
+                           MakeTimeChecker ());
   return tid;
 }
 
@@ -816,12 +833,14 @@ LearningController::ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbu
       return;
     }
 
-  // We have received any packet at this point, so we pull the header to figure out what type of packet we're handling.
+  // We have received any packet at this point, so we pull the header to figure out what type of
+  // packet we're handling.
   uint8_t type = GetPacketType (buffer);
 
-  if (type == OFPT_PACKET_IN) // The switch didn't understand the packet it received, so it forwarded it to the controller.
+  if (type == OFPT_PACKET_IN) // The switch didn't understand the packet it received, so it
+                              // forwarded it to the controller.
     {
-      ofp_packet_in * opi = (ofp_packet_in*)ofpbuf_try_pull (buffer, offsetof (ofp_packet_in, data));
+      ofp_packet_in* opi = (ofp_packet_in*)ofpbuf_try_pull (buffer, offsetof (ofp_packet_in, data));
       int port = ntohs (opi->in_port);
 
       // Create matching key.
@@ -844,7 +863,8 @@ LearningController::ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbu
             }
           else
             {
-              NS_LOG_INFO ("Setting to flood; don't know yet what port " << dst_addr << " is connected to");
+              NS_LOG_INFO ("Setting to flood; don't know yet what port " << dst_addr
+                                                                         << " is connected to");
             }
         }
       else
@@ -855,11 +875,14 @@ LearningController::ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbu
       // Create output-to-port action
       ofp_action_output x[1];
       x[0].type = htons (OFPAT_OUTPUT);
-      x[0].len = htons (sizeof(ofp_action_output));
+      x[0].len = htons (sizeof (ofp_action_output));
       x[0].port = out_port;
 
-      // Create a new flow that outputs matched packets to a learned port, OFPP_FLOOD if there's no learned port.
-      ofp_flow_mod* ofm = BuildFlow (key, opi->buffer_id, OFPFC_ADD, x, sizeof(x), OFP_FLOW_PERMANENT, m_expirationTime.IsZero () ? OFP_FLOW_PERMANENT : m_expirationTime.GetSeconds ());
+      // Create a new flow that outputs matched packets to a learned port, OFPP_FLOOD if there's no
+      // learned port.
+      ofp_flow_mod* ofm = BuildFlow (
+          key, opi->buffer_id, OFPFC_ADD, x, sizeof (x), OFP_FLOW_PERMANENT,
+          m_expirationTime.IsZero () ? OFP_FLOW_PERMANENT : m_expirationTime.GetSeconds ());
       SendToSwitch (swtch, ofm, ofm->header.length);
 
       // We can learn a specific port for the source address for future use.
@@ -870,27 +893,31 @@ LearningController::ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbu
         {
           LearnedState ls;
           ls.port = in_port;
-          m_learnState.insert (std::make_pair (src_addr,ls));
+          m_learnState.insert (std::make_pair (src_addr, ls));
           NS_LOG_INFO ("Learned that " << src_addr << " can be found over port " << in_port);
 
           // Learn src_addr goes to a certain port.
           ofp_action_output x2[1];
           x2[0].type = htons (OFPAT_OUTPUT);
-          x2[0].len = htons (sizeof(ofp_action_output));
+          x2[0].len = htons (sizeof (ofp_action_output));
           x2[0].port = in_port;
 
           // Switch MAC Addresses and ports to the flow we're modifying
           src_addr.CopyTo (key.flow.dl_dst);
           dst_addr.CopyTo (key.flow.dl_src);
           key.flow.in_port = out_port;
-          ofp_flow_mod* ofm2 = BuildFlow (key, -1, OFPFC_MODIFY, x2, sizeof(x2), OFP_FLOW_PERMANENT, m_expirationTime.IsZero () ? OFP_FLOW_PERMANENT : m_expirationTime.GetSeconds ());
+          ofp_flow_mod* ofm2 = BuildFlow (
+              key, -1, OFPFC_MODIFY, x2, sizeof (x2), OFP_FLOW_PERMANENT,
+              m_expirationTime.IsZero () ? OFP_FLOW_PERMANENT : m_expirationTime.GetSeconds ());
           SendToSwitch (swtch, ofm2, ofm2->header.length);
         }
     }
 }
 
 void
-ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf* buffer, sw_flow_key *key, const ofp_action_header *actions, size_t actions_len, int ignore_no_fwd)
+ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf* buffer,
+                sw_flow_key* key, const ofp_action_header* actions, size_t actions_len,
+                int ignore_no_fwd)
 {
   NS_LOG_FUNCTION_NOARGS ();
   /* Every output action needs a separate clone of 'buffer', but the common
@@ -898,9 +925,9 @@ ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf*
    * freeing the original buffer is wasteful.  So the following code is
    * slightly obscure just to avoid that. */
   int prev_port;
-  size_t max_len = 0;     // Initialize to make compiler happy
+  size_t max_len = 0; // Initialize to make compiler happy
   uint16_t in_port = key->flow.in_port; // ntohs(key->flow.in_port);
-  uint8_t *p = (uint8_t *)actions;
+  uint8_t* p = (uint8_t*)actions;
 
   prev_port = -1;
 
@@ -914,7 +941,7 @@ ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf*
    * in our sanity-checking. */
   while (actions_len > 0)
     {
-      ofp_action_header *ah = (ofp_action_header *)p;
+      ofp_action_header* ah = (ofp_action_header*)p;
       size_t len = htons (ah->len);
 
       if (prev_port != -1)
@@ -925,7 +952,7 @@ ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf*
 
       if (ah->type == htons (OFPAT_OUTPUT))
         {
-          ofp_action_output *oa = (ofp_action_output *)p;
+          ofp_action_output* oa = (ofp_action_output*)p;
 
           // port is now 32-bits
           prev_port = oa->port; // ntohl(oa->port);
@@ -935,7 +962,8 @@ ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf*
       else
         {
           uint16_t type = ntohs (ah->type);
-          if (Action::IsValidType ((ofp_action_type)type)) // Execute a built-in OpenFlow action against 'buffer'.
+          if (Action::IsValidType (
+                  (ofp_action_type)type)) // Execute a built-in OpenFlow action against 'buffer'.
             {
               Action::Execute ((ofp_action_type)type, buffer, key, ah);
             }
@@ -956,19 +984,19 @@ ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf*
 }
 
 uint16_t
-ValidateActions (const sw_flow_key *key, const ofp_action_header *actions, size_t actions_len)
+ValidateActions (const sw_flow_key* key, const ofp_action_header* actions, size_t actions_len)
 {
-  uint8_t *p = (uint8_t *)actions;
+  uint8_t* p = (uint8_t*)actions;
   int err;
 
-  while (actions_len >= sizeof(ofp_action_header))
+  while (actions_len >= sizeof (ofp_action_header))
     {
-      ofp_action_header *ah = (ofp_action_header *)p;
+      ofp_action_header* ah = (ofp_action_header*)p;
       size_t len = ntohs (ah->len);
       uint16_t type;
 
       /* Make there's enough remaining data for the specified length
-        * and that the action length is a multiple of 64 bits. */
+       * and that the action length is a multiple of 64 bits. */
       if ((actions_len < len) || (len % 8) != 0)
         {
           return OFPBAC_BAD_LEN;
@@ -1010,25 +1038,26 @@ ValidateActions (const sw_flow_key *key, const ofp_action_header *actions, size_
 }
 
 void
-ExecuteVPortActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf* buffer, sw_flow_key *key, const ofp_action_header *actions, size_t actions_len)
+ExecuteVPortActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf* buffer,
+                     sw_flow_key* key, const ofp_action_header* actions, size_t actions_len)
 {
   /* Every output action needs a separate clone of 'buffer', but the common
    * case is just a single output action, so that doing a clone and then
    * freeing the original buffer is wasteful.  So the following code is
    * slightly obscure just to avoid that. */
   int prev_port;
-  size_t max_len = 0;     // Initialize to make compiler happy
+  size_t max_len = 0; // Initialize to make compiler happy
   uint16_t in_port = ntohs (key->flow.in_port);
-  uint8_t *p = (uint8_t *)actions;
+  uint8_t* p = (uint8_t*)actions;
   uint16_t type;
-  ofp_action_output *oa;
+  ofp_action_output* oa;
 
   prev_port = -1;
   /* The action list was already validated, so we can be a bit looser
    * in our sanity-checking. */
   while (actions_len > 0)
     {
-      ofp_action_header *ah = (ofp_action_header *)p;
+      ofp_action_header* ah = (ofp_action_header*)p;
       size_t len = htons (ah->len);
       if (prev_port != -1)
         {
@@ -1038,7 +1067,7 @@ ExecuteVPortActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, of
 
       if (ah->type == htons (OFPAT_OUTPUT))
         {
-          oa = (ofp_action_output *)p;
+          oa = (ofp_action_output*)p;
           prev_port = ntohl (oa->port);
           max_len = ntohs (oa->max_len);
         }
@@ -1059,26 +1088,27 @@ ExecuteVPortActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, of
 }
 
 uint16_t
-ValidateVPortActions (const ofp_action_header *actions, size_t actions_len)
+ValidateVPortActions (const ofp_action_header* actions, size_t actions_len)
 {
-  uint8_t *p = (uint8_t *)actions;
+  uint8_t* p = (uint8_t*)actions;
   int err;
 
-  while (actions_len >= sizeof(ofp_action_header))
+  while (actions_len >= sizeof (ofp_action_header))
     {
-      ofp_action_header *ah = (ofp_action_header *)p;
+      ofp_action_header* ah = (ofp_action_header*)p;
       size_t len = ntohs (ah->len);
       uint16_t type;
 
       /* Make there's enough remaining data for the specified length
-        * and that the action length is a multiple of 64 bits. */
+       * and that the action length is a multiple of 64 bits. */
       if ((actions_len < len) || (len % 8) != 0)
         {
           return OFPBAC_BAD_LEN;
         }
 
       type = ntohs (ah->type);
-      if (VPortAction::IsValidType ((ofp_vport_action_type)type)) // Validate "built-in" OpenFlow port table actions.
+      if (VPortAction::IsValidType (
+              (ofp_vport_action_type)type)) // Validate "built-in" OpenFlow port table actions.
         {
           err = VPortAction::Validate ((ofp_vport_action_type)type, len, ah);
           if (err != ACT_VALIDATION_OK)
@@ -1105,9 +1135,9 @@ ValidateVPortActions (const ofp_action_header *actions, size_t actions_len)
 }
 
 void
-ExecuteVendor (ofpbuf *buffer, const sw_flow_key *key, const ofp_action_header *ah)
+ExecuteVendor (ofpbuf* buffer, const sw_flow_key* key, const ofp_action_header* ah)
 {
-  ofp_action_vendor_header *avh = (ofp_action_vendor_header *)ah;
+  ofp_action_vendor_header* avh = (ofp_action_vendor_header*)ah;
 
   switch (ntohl (avh->vendor))
     {
@@ -1116,7 +1146,7 @@ ExecuteVendor (ofpbuf *buffer, const sw_flow_key *key, const ofp_action_header *
       break;
     case ER_VENDOR_ID:
       {
-        const er_action_header *erah = (const er_action_header *)avh;
+        const er_action_header* erah = (const er_action_header*)avh;
         EricssonAction::Execute ((er_action_type)ntohs (erah->subtype), buffer, key, erah);
         break;
       }
@@ -1128,26 +1158,26 @@ ExecuteVendor (ofpbuf *buffer, const sw_flow_key *key, const ofp_action_header *
 }
 
 uint16_t
-ValidateVendor (const sw_flow_key *key, const ofp_action_header *ah, uint16_t len)
+ValidateVendor (const sw_flow_key* key, const ofp_action_header* ah, uint16_t len)
 {
-  ofp_action_vendor_header *avh;
+  ofp_action_vendor_header* avh;
   int ret = ACT_VALIDATION_OK;
 
-  if (len < sizeof(ofp_action_vendor_header))
+  if (len < sizeof (ofp_action_vendor_header))
     {
       return OFPBAC_BAD_LEN;
     }
 
-  avh = (ofp_action_vendor_header *)ah;
+  avh = (ofp_action_vendor_header*)ah;
 
   switch (ntohl (avh->vendor))
     {
-    case NX_VENDOR_ID:   // Validate Nicara OpenFlow actions.
-      ret = OFPBAC_BAD_VENDOR_TYPE;   // Nothing to validate yet.
+    case NX_VENDOR_ID: // Validate Nicara OpenFlow actions.
+      ret = OFPBAC_BAD_VENDOR_TYPE; // Nothing to validate yet.
       break;
-    case ER_VENDOR_ID:   // Validate Ericsson OpenFlow actions.
+    case ER_VENDOR_ID: // Validate Ericsson OpenFlow actions.
       {
-        const er_action_header *erah = (const er_action_header *)avh;
+        const er_action_header* erah = (const er_action_header*)avh;
         ret = EricssonAction::Validate ((er_action_type)ntohs (erah->subtype), len);
         break;
       }
@@ -1158,8 +1188,8 @@ ValidateVendor (const sw_flow_key *key, const ofp_action_header *ah, uint16_t le
   return ret;
 }
 
-}
+} // namespace ofi
 
-}
+} // namespace ns3
 
 #endif // NS3_OPENFLOW

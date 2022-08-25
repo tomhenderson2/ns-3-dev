@@ -20,20 +20,20 @@
 
 #include "he-operation.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 HeOperation::HeOperation ()
-  : m_bssColor (0),
-    m_defaultPEDuration (0),
-    m_twtRequired (0),
-    m_heDurationBasedRtsThreshold (0),
-    m_partialBssColor (0),
-    m_maxBssidIndicator (0),
-    m_txBssidIndicator (0),
-    m_bssColorDisabled (0),
-    m_dualBeacon (0),
-    m_basicHeMcsAndNssSet (0),
-    m_heSupported (0)
+    : m_bssColor (0)
+    , m_defaultPEDuration (0)
+    , m_twtRequired (0)
+    , m_heDurationBasedRtsThreshold (0)
+    , m_partialBssColor (0)
+    , m_maxBssidIndicator (0)
+    , m_txBssidIndicator (0)
+    , m_bssColorDisabled (0)
+    , m_dualBeacon (0)
+    , m_basicHeMcsAndNssSet (0)
+    , m_heSupported (0)
 {
 }
 
@@ -58,7 +58,7 @@ HeOperation::SetHeSupported (uint8_t heSupported)
 uint8_t
 HeOperation::GetInformationFieldSize () const
 {
-  //we should not be here if he is not supported
+  // we should not be here if he is not supported
   NS_ASSERT (m_heSupported > 0);
   return 7;
 }
@@ -97,16 +97,16 @@ void
 HeOperation::SetMaxHeMcsPerNss (uint8_t nss, uint8_t maxHeMcs)
 {
   NS_ASSERT ((maxHeMcs >= 7 && maxHeMcs <= 11) && (nss >= 1 && nss <= 8));
-  uint8_t val = 3; //3 means not supported
-  if (maxHeMcs > 9) //MCS 0 - 11
+  uint8_t val = 3; // 3 means not supported
+  if (maxHeMcs > 9) // MCS 0 - 11
     {
       val = 2;
     }
-  else if (maxHeMcs > 7) //MCS 0 - 9
+  else if (maxHeMcs > 7) // MCS 0 - 9
     {
       val = 1;
     }
-  else if (maxHeMcs == 7) //MCS 0 - 7
+  else if (maxHeMcs == 7) // MCS 0 - 7
     {
       val = 0;
     }
@@ -158,10 +158,10 @@ HeOperation::SerializeInformationField (Buffer::Iterator start) const
 {
   if (m_heSupported == 1)
     {
-      //write the corresponding value for each bit
+      // write the corresponding value for each bit
       start.WriteHtolsbU32 (GetHeOperationParameters ());
       start.WriteU16 (GetBasicHeMcsAndNssSet ());
-      //todo: VHT Operation Information (variable)
+      // todo: VHT Operation Information (variable)
     }
 }
 
@@ -172,16 +172,15 @@ HeOperation::DeserializeInformationField (Buffer::Iterator start, uint8_t length
   uint32_t heOperationParameters = i.ReadLsbtohU32 ();
   m_basicHeMcsAndNssSet = i.ReadU16 ();
   SetHeOperationParameters (heOperationParameters);
-  //todo: VHT Operation Information (variable)
+  // todo: VHT Operation Information (variable)
   return length;
 }
 
-std::ostream &
-operator << (std::ostream &os, const HeOperation &HeOperation)
+std::ostream&
+operator<< (std::ostream& os, const HeOperation& HeOperation)
 {
-  os << HeOperation.GetHeOperationParameters () << "|"
-     << HeOperation.GetBasicHeMcsAndNssSet ();
+  os << HeOperation.GetHeOperationParameters () << "|" << HeOperation.GetBasicHeMcsAndNssSet ();
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -19,11 +19,12 @@
  *          Stefano Avallone <stefano.avallone@unina.it>
  */
 
-#include "ns3/log.h"
 #include "queue-limits.h"
 
-namespace ns3 {
+#include "ns3/log.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("QueueLimits");
 
 NS_OBJECT_ENSURE_REGISTERED (QueueLimits);
@@ -31,10 +32,7 @@ NS_OBJECT_ENSURE_REGISTERED (QueueLimits);
 TypeId
 QueueLimits::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::QueueLimits")
-    .SetParent<Object> ()
-    .SetGroupName ("Network")
-  ;
+  static TypeId tid = TypeId ("ns3::QueueLimits").SetParent<Object> ().SetGroupName ("Network");
   return tid;
 }
 

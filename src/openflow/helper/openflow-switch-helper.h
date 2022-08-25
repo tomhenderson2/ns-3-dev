@@ -20,13 +20,14 @@
 #ifndef OPENFLOW_SWITCH_HELPER_H
 #define OPENFLOW_SWITCH_HELPER_H
 
-#include "ns3/openflow-interface.h"
 #include "ns3/net-device-container.h"
 #include "ns3/object-factory.h"
+#include "ns3/openflow-interface.h"
+
 #include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 class Node;
 class AttributeValue;
 class Controller;
@@ -49,8 +50,7 @@ public:
    * \param n1 the name of the attribute to set
    * \param v1 the value of the attribute to set
    */
-  void
-  SetDeviceAttribute (std::string n1, const AttributeValue &v1);
+  void SetDeviceAttribute (std::string n1, const AttributeValue& v1);
 
   /**
    * This method creates an ns3::OpenFlowSwitchNetDevice with the attributes
@@ -64,8 +64,8 @@ public:
    * \param controller The controller connection.
    * \returns A container holding the added net device.
    */
-  NetDeviceContainer
-  Install (Ptr<Node> node, NetDeviceContainer c, Ptr<ns3::ofi::Controller> controller);
+  NetDeviceContainer Install (Ptr<Node> node, NetDeviceContainer c,
+                              Ptr<ns3::ofi::Controller> controller);
 
   /**
    * This method creates an ns3::OpenFlowSwitchNetDevice with the attributes
@@ -77,8 +77,7 @@ public:
    * \param c Container of NetDevices to add as switch ports
    * \returns A container holding the added net device.
    */
-  NetDeviceContainer
-  Install (Ptr<Node> node, NetDeviceContainer c);
+  NetDeviceContainer Install (Ptr<Node> node, NetDeviceContainer c);
 
   /**
    * This method creates an ns3::OpenFlowSwitchNetDevice with the attributes
@@ -90,8 +89,7 @@ public:
    * \param c Container of NetDevices to add as switch ports
    * \returns A container holding the added net device.
    */
-  NetDeviceContainer
-  Install (std::string nodeName, NetDeviceContainer c);
+  NetDeviceContainer Install (std::string nodeName, NetDeviceContainer c);
 
 private:
   ObjectFactory m_deviceFactory; //!< Object factory

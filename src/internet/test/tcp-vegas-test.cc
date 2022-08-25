@@ -24,11 +24,11 @@
  * The University of Kansas Lawrence, KS USA.
  */
 
-#include "ns3/test.h"
 #include "ns3/log.h"
 #include "ns3/tcp-congestion-ops.h"
 #include "ns3/tcp-socket-base.h"
 #include "ns3/tcp-vegas.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -51,14 +51,9 @@ public:
    * \param lastAckedSeq Last ACKed sequence number.
    * \param name Test description.
    */
-  TcpVegasTest (uint32_t cWnd,
-                uint32_t segmentSize,
-                uint32_t ssThresh,
-                Time rtt,
-                uint32_t segmentsAcked,
-                SequenceNumber32 nextTxSeq,
-                SequenceNumber32 lastAckedSeq,
-                const std::string &name);
+  TcpVegasTest (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh, Time rtt,
+                uint32_t segmentsAcked, SequenceNumber32 nextTxSeq, SequenceNumber32 lastAckedSeq,
+                const std::string& name);
 
 private:
   virtual void DoRun (void);
@@ -73,33 +68,28 @@ private:
    */
   void GetSsThresh (Ptr<TcpVegas> cong);
 
-  uint32_t m_cWnd;        //!< Congestion window.
+  uint32_t m_cWnd; //!< Congestion window.
   uint32_t m_segmentSize; //!< Segment size.
-  uint32_t m_ssThresh;    //!< Slow Start Threshold.
-  Time m_rtt;             //!< RTT.
+  uint32_t m_ssThresh; //!< Slow Start Threshold.
+  Time m_rtt; //!< RTT.
   uint32_t m_segmentsAcked; //!< Number of segments ACKed.
   SequenceNumber32 m_nextTxSeq; //!< Next Tx sequence number.
-  SequenceNumber32 m_lastAckedSeq;  //!< Last ACKed sequence number.
+  SequenceNumber32 m_lastAckedSeq; //!< Last ACKed sequence number.
 
-  Ptr<TcpSocketState> m_state;  //!< TCP socket state.
+  Ptr<TcpSocketState> m_state; //!< TCP socket state.
 };
 
-TcpVegasTest::TcpVegasTest (uint32_t cWnd,
-                            uint32_t segmentSize,
-                            uint32_t ssThresh,
-                            Time rtt,
-                            uint32_t segmentsAcked,
-                            SequenceNumber32 nextTxSeq,
-                            SequenceNumber32 lastAckedSeq,
-                            const std::string &name)
-  : TestCase (name),
-    m_cWnd (cWnd),
-    m_segmentSize (segmentSize),
-    m_ssThresh (ssThresh),
-    m_rtt (rtt),
-    m_segmentsAcked (segmentsAcked),
-    m_nextTxSeq (nextTxSeq),
-    m_lastAckedSeq (lastAckedSeq)
+TcpVegasTest::TcpVegasTest (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh, Time rtt,
+                            uint32_t segmentsAcked, SequenceNumber32 nextTxSeq,
+                            SequenceNumber32 lastAckedSeq, const std::string& name)
+    : TestCase (name)
+    , m_cWnd (cWnd)
+    , m_segmentSize (segmentSize)
+    , m_ssThresh (ssThresh)
+    , m_rtt (rtt)
+    , m_segmentsAcked (segmentsAcked)
+    , m_nextTxSeq (nextTxSeq)
+    , m_lastAckedSeq (lastAckedSeq)
 {
 }
 
@@ -115,7 +105,7 @@ TcpVegasTest::DoRun ()
   m_state->m_lastAckedSeq = m_lastAckedSeq;
   m_state->m_minRtt = m_rtt;
 
-  Ptr<TcpVegas> cong = CreateObject <TcpVegas> ();
+  Ptr<TcpVegas> cong = CreateObject<TcpVegas> ();
 
   // Set baseRtt to 100 ms
   cong->PktsAcked (m_state, m_segmentsAcked, MilliSeconds (100));
@@ -134,8 +124,7 @@ TcpVegasTest::DoRun ()
   // Our calculation of cwnd
   IncreaseWindow (cong);
 
-  NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), m_cWnd,
-                         "CWnd has not updated correctly");
+  NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), m_cWnd, "CWnd has not updated correctly");
   NS_TEST_ASSERT_MSG_EQ (m_state->m_ssThresh.Get (), m_ssThresh,
                          "SsThresh has not updated correctly");
 }
@@ -148,7 +137,8 @@ TcpVegasTest::IncreaseWindow (Ptr<TcpVegas> cong)
 
   // Calculate expected throughput
   uint64_t expectedCwnd;
-  expectedCwnd = (uint64_t) segCwnd * (double) baseRtt.GetMilliSeconds () / (double) m_rtt.GetMilliSeconds ();
+  expectedCwnd
+      = (uint64_t)segCwnd * (double)baseRtt.GetMilliSeconds () / (double)m_rtt.GetMilliSeconds ();
 
   // Calculate the difference between actual and expected throughput
   uint32_t diff;
@@ -162,7 +152,7 @@ TcpVegasTest::IncreaseWindow (Ptr<TcpVegas> cong)
 
   if (diff > gamma.Get () && (m_cWnd < m_ssThresh))
     { // Change from slow-start to linear increase/decrease mode
-      segCwnd = std::min (segCwnd, (uint32_t) expectedCwnd + 1);
+      segCwnd = std::min (segCwnd, (uint32_t)expectedCwnd + 1);
       m_cWnd = segCwnd * m_segmentSize;
       GetSsThresh (cong);
     }
@@ -198,7 +188,6 @@ TcpVegasTest::GetSsThresh (Ptr<TcpVegas> cong)
   m_ssThresh = std::max (std::min (m_ssThresh, m_cWnd - m_segmentSize), 2 * m_segmentSize);
 }
 
-
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -208,21 +197,29 @@ TcpVegasTest::GetSsThresh (Ptr<TcpVegas> cong)
 class TcpVegasTestSuite : public TestSuite
 {
 public:
-  TcpVegasTestSuite () : TestSuite ("tcp-vegas-test", UNIT)
+  TcpVegasTestSuite ()
+      : TestSuite ("tcp-vegas-test", UNIT)
   {
-    AddTestCase (new TcpVegasTest (38 * 1446, 1446, 40 * 1446, MilliSeconds (106), 1, SequenceNumber32 (2893), SequenceNumber32 (5785),
-                                   "Vegas test on cWnd and ssThresh when in slow start and diff > gamma"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpVegasTest (5 * 536, 536, 10 * 536, MilliSeconds (118), 1, SequenceNumber32 (3216), SequenceNumber32 (3753),
-                                   "Vegas test on cWnd and ssThresh when in slow start and diff < gamma"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpVegasTest (60 * 346, 346, 40 * 346, MilliSeconds (206), 1, SequenceNumber32 (20761), SequenceNumber32 (21107),
+    AddTestCase (
+        new TcpVegasTest (38 * 1446, 1446, 40 * 1446, MilliSeconds (106), 1,
+                          SequenceNumber32 (2893), SequenceNumber32 (5785),
+                          "Vegas test on cWnd and ssThresh when in slow start and diff > gamma"),
+        TestCase::QUICK);
+    AddTestCase (
+        new TcpVegasTest (5 * 536, 536, 10 * 536, MilliSeconds (118), 1, SequenceNumber32 (3216),
+                          SequenceNumber32 (3753),
+                          "Vegas test on cWnd and ssThresh when in slow start and diff < gamma"),
+        TestCase::QUICK);
+    AddTestCase (new TcpVegasTest (60 * 346, 346, 40 * 346, MilliSeconds (206), 1,
+                                   SequenceNumber32 (20761), SequenceNumber32 (21107),
                                    "Vegas test on cWnd and ssThresh when diff > beta"),
                  TestCase::QUICK);
-    AddTestCase (new TcpVegasTest (15 * 1446, 1446, 10 * 1446, MilliSeconds (106), 1, SequenceNumber32 (21691), SequenceNumber32 (24583),
+    AddTestCase (new TcpVegasTest (15 * 1446, 1446, 10 * 1446, MilliSeconds (106), 1,
+                                   SequenceNumber32 (21691), SequenceNumber32 (24583),
                                    "Vegas test on cWnd and ssThresh when diff < alpha"),
                  TestCase::QUICK);
-    AddTestCase (new TcpVegasTest (20 * 746, 746, 10 * 746, MilliSeconds (109), 1, SequenceNumber32 (14921), SequenceNumber32 (15667),
+    AddTestCase (new TcpVegasTest (20 * 746, 746, 10 * 746, MilliSeconds (109), 1,
+                                   SequenceNumber32 (14921), SequenceNumber32 (15667),
                                    "Vegas test on cWnd and ssThresh when alpha <= diff <= beta"),
                  TestCase::QUICK);
   }

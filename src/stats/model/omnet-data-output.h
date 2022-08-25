@@ -21,13 +21,11 @@
 #ifndef OMNET_DATA_OUTPUT_H
 #define OMNET_DATA_OUTPUT_H
 
+#include "data-output-interface.h"
 #include "ns3/nstime.h"
 
-#include "data-output-interface.h"
-
-namespace ns3 {
-
-
+namespace ns3
+{
 //------------------------------------------------------------
 //--------------------------------------------
 /**
@@ -36,10 +34,11 @@ namespace ns3 {
  * \brief Outputs data in a format compatible with OMNeT library and framework
  *
  */
-class OmnetDataOutput : public DataOutputInterface {
+class OmnetDataOutput : public DataOutputInterface
+{
 public:
-  OmnetDataOutput();
-  virtual ~OmnetDataOutput();
+  OmnetDataOutput ();
+  virtual ~OmnetDataOutput ();
 
   /**
    * Register this type.
@@ -47,7 +46,7 @@ public:
    */
   static TypeId GetTypeId (void);
 
-  virtual void Output (DataCollector &dc);
+  virtual void Output (DataCollector& dc);
 
 protected:
   virtual void DoDispose ();
@@ -58,13 +57,14 @@ private:
    *
    * \brief Class to generate OMNeT output
    */
-  class OmnetOutputCallback : public DataOutputCallback {
-public:
+  class OmnetOutputCallback : public DataOutputCallback
+  {
+  public:
     /**
      * Constructor
      * \param scalar the output stream
      */
-    OmnetOutputCallback(std::ostream *scalar);
+    OmnetOutputCallback (std::ostream* scalar);
 
     /**
      * \brief Generates data statistics
@@ -72,9 +72,7 @@ public:
      * \param name the output name
      * \param statSum the stats to print
      */
-    void OutputStatistic (std::string context,
-                          std::string name,
-                          const StatisticalSummary *statSum);
+    void OutputStatistic (std::string context, std::string name, const StatisticalSummary* statSum);
 
     /**
      * \brief Generates a single data output
@@ -82,9 +80,7 @@ public:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context,
-                          std::string name,
-                          int val);
+    void OutputSingleton (std::string context, std::string name, int val);
 
     /**
      * \brief Generates a single data output
@@ -92,9 +88,7 @@ public:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context,
-                          std::string name,
-                          uint32_t val);
+    void OutputSingleton (std::string context, std::string name, uint32_t val);
 
     /**
      * \brief Generates a single data output
@@ -102,9 +96,7 @@ public:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context,
-                          std::string name,
-                          double val);
+    void OutputSingleton (std::string context, std::string name, double val);
 
     /**
      * \brief Generates a single data output
@@ -112,9 +104,7 @@ public:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context,
-                          std::string name,
-                          std::string val);
+    void OutputSingleton (std::string context, std::string name, std::string val);
 
     /**
      * \brief Generates a single data output
@@ -122,12 +112,10 @@ public:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context,
-                          std::string name,
-                          Time val);
+    void OutputSingleton (std::string context, std::string name, Time val);
 
-private:
-    std::ostream *m_scalar; //!< output stream
+  private:
+    std::ostream* m_scalar; //!< output stream
     // end class OmnetOutputCallback
   };
 
@@ -135,7 +123,6 @@ private:
 };
 
 // end namespace ns3
-};
-
+}; // namespace ns3
 
 #endif /* OMNET_DATA_OUTPUT_H */

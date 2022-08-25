@@ -24,10 +24,11 @@
 #define AP_WIFI_MAC_H
 
 #include "wifi-mac.h"
+
 #include <unordered_map>
 
-namespace ns3 {
-
+namespace ns3
+{
 class SupportedRates;
 class CapabilityInformation;
 class DsssParameterSet;
@@ -150,7 +151,7 @@ protected:
     /// Destructor (a virtual method is needed to make this struct polymorphic)
     virtual ~ApLinkEntity ();
 
-    EventId beaconEvent;                     //!< Event to generate one beacon
+    EventId beaconEvent; //!< Event to generate one beacon
   };
 
   /**
@@ -164,7 +165,7 @@ protected:
 private:
   std::unique_ptr<LinkEntity> CreateLinkEntity (void) const override;
 
-  void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)  override;
+  void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId) override;
   /**
    * The packet we sent was successfully received by the receiver
    * (i.e. we received an Ack from the receiver).  If the packet
@@ -332,22 +333,25 @@ private:
    */
   uint16_t GetNextAssociationId (void);
 
-  Ptr<Txop> m_beaconTxop;                    //!< Dedicated Txop for beacons
-  bool m_enableBeaconGeneration;             //!< Flag whether beacons are being generated
-  Time m_beaconInterval;                     //!< Beacon interval
-  Ptr<UniformRandomVariable> m_beaconJitter; //!< UniformRandomVariable used to randomize the time of the first beacon
-  bool m_enableBeaconJitter;                 //!< Flag whether the first beacon should be generated at random time
-  std::map<uint16_t, Mac48Address> m_staList; //!< Map of all stations currently associated to the AP with their association ID
-  uint16_t m_numNonErpStations;              //!< Number of non-ERP stations currently associated to the AP
-  uint16_t m_numNonHtStations;               //!< Number of non-HT stations currently associated to the AP
-  bool m_shortSlotTimeEnabled;               //!< Flag whether short slot time is enabled within the BSS
-  bool m_shortPreambleEnabled;               //!< Flag whether short preamble is enabled in the BSS
-  bool m_enableNonErpProtection;             //!< Flag whether protection mechanism is used or not when non-ERP STAs are present within the BSS
-  Time m_bsrLifetime;                        //!< Lifetime of Buffer Status Reports
+  Ptr<Txop> m_beaconTxop; //!< Dedicated Txop for beacons
+  bool m_enableBeaconGeneration; //!< Flag whether beacons are being generated
+  Time m_beaconInterval; //!< Beacon interval
+  Ptr<UniformRandomVariable>
+      m_beaconJitter; //!< UniformRandomVariable used to randomize the time of the first beacon
+  bool m_enableBeaconJitter; //!< Flag whether the first beacon should be generated at random time
+  std::map<uint16_t, Mac48Address>
+      m_staList; //!< Map of all stations currently associated to the AP with their association ID
+  uint16_t m_numNonErpStations; //!< Number of non-ERP stations currently associated to the AP
+  uint16_t m_numNonHtStations; //!< Number of non-HT stations currently associated to the AP
+  bool m_shortSlotTimeEnabled; //!< Flag whether short slot time is enabled within the BSS
+  bool m_shortPreambleEnabled; //!< Flag whether short preamble is enabled in the BSS
+  bool m_enableNonErpProtection; //!< Flag whether protection mechanism is used or not when non-ERP
+                                 //!< STAs are present within the BSS
+  Time m_bsrLifetime; //!< Lifetime of Buffer Status Reports
   /// store value and timestamp for each Buffer Status Report
   typedef struct
   {
-    uint8_t value;  //!< value of BSR
+    uint8_t value; //!< value of BSR
     Time timestamp; //!< timestamp of BSR
   } bsrType;
   /// Per (MAC address, TID) buffer status reports
@@ -359,12 +363,12 @@ private:
    * \param aid the AID of the station
    * \param address the MAC address of the station
    */
-  typedef void (* AssociationCallback)(uint16_t aid, Mac48Address address);
+  typedef void (*AssociationCallback) (uint16_t aid, Mac48Address address);
 
-  TracedCallback<uint16_t /* AID */, Mac48Address> m_assocLogger;   ///< association logger
+  TracedCallback<uint16_t /* AID */, Mac48Address> m_assocLogger; ///< association logger
   TracedCallback<uint16_t /* AID */, Mac48Address> m_deAssocLogger; ///< deassociation logger
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* AP_WIFI_MAC_H */

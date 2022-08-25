@@ -18,14 +18,15 @@
  * Author: Federico Maguolo <maguolof@dei.unipd.it>
  */
 
-#include "ns3/log.h"
 #include "cara-wifi-manager.h"
+
+#include "ns3/log.h"
 #include "ns3/wifi-tx-vector.h"
 
-#define Min(a,b) ((a < b) ? a : b)
+#define Min(a, b) ((a < b) ? a : b)
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("CaraWifiManager");
 
 /**
@@ -36,10 +37,10 @@ NS_LOG_COMPONENT_DEFINE ("CaraWifiManager");
  */
 struct CaraWifiRemoteStation : public WifiRemoteStation
 {
-  uint32_t m_timer;   ///< timer count
+  uint32_t m_timer; ///< timer count
   uint32_t m_success; ///< success count
-  uint32_t m_failed;  ///< failed count
-  uint8_t m_rate;     ///< rate in bps
+  uint32_t m_failed; ///< failed count
+  uint8_t m_rate; ///< rate in bps
 };
 
 NS_OBJECT_ENSURE_REGISTERED (CaraWifiManager);
@@ -47,41 +48,38 @@ NS_OBJECT_ENSURE_REGISTERED (CaraWifiManager);
 TypeId
 CaraWifiManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::CaraWifiManager")
-    .SetParent<WifiRemoteStationManager> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<CaraWifiManager> ()
-    .AddAttribute ("ProbeThreshold",
-                   "The number of consecutive transmissions failure to activate the RTS probe.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&CaraWifiManager::m_probeThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("FailureThreshold",
-                   "The number of consecutive transmissions failure to decrease the rate.",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&CaraWifiManager::m_failureThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("SuccessThreshold",
-                   "The minimum number of successful transmissions to try a new rate.",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&CaraWifiManager::m_successThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Timeout",
-                   "The 'timer' in the CARA algorithm",
-                   UintegerValue (15),
-                   MakeUintegerAccessor (&CaraWifiManager::m_timerTimeout),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddTraceSource ("Rate",
-                     "Traced value for rate changes (b/s)",
-                     MakeTraceSourceAccessor (&CaraWifiManager::m_currentRate),
-                     "ns3::TracedValueCallback::Uint64")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::CaraWifiManager")
+            .SetParent<WifiRemoteStationManager> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<CaraWifiManager> ()
+            .AddAttribute (
+                "ProbeThreshold",
+                "The number of consecutive transmissions failure to activate the RTS probe.",
+                UintegerValue (1), MakeUintegerAccessor (&CaraWifiManager::m_probeThreshold),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("FailureThreshold",
+                           "The number of consecutive transmissions failure to decrease the rate.",
+                           UintegerValue (2),
+                           MakeUintegerAccessor (&CaraWifiManager::m_failureThreshold),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("SuccessThreshold",
+                           "The minimum number of successful transmissions to try a new rate.",
+                           UintegerValue (10),
+                           MakeUintegerAccessor (&CaraWifiManager::m_successThreshold),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Timeout", "The 'timer' in the CARA algorithm", UintegerValue (15),
+                           MakeUintegerAccessor (&CaraWifiManager::m_timerTimeout),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddTraceSource ("Rate", "Traced value for rate changes (b/s)",
+                             MakeTraceSourceAccessor (&CaraWifiManager::m_currentRate),
+                             "ns3::TracedValueCallback::Uint64");
   return tid;
 }
 
 CaraWifiManager::CaraWifiManager ()
-  : WifiRemoteStationManager (),
-    m_currentRate (0)
+    : WifiRemoteStationManager ()
+    , m_currentRate (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -109,11 +107,11 @@ CaraWifiManager::DoInitialize ()
     }
 }
 
-WifiRemoteStation *
+WifiRemoteStation*
 CaraWifiManager::DoCreateStation (void) const
 {
   NS_LOG_FUNCTION (this);
-  CaraWifiRemoteStation *station = new CaraWifiRemoteStation ();
+  CaraWifiRemoteStation* station = new CaraWifiRemoteStation ();
   station->m_rate = 0;
   station->m_success = 0;
   station->m_failed = 0;
@@ -122,16 +120,16 @@ CaraWifiManager::DoCreateStation (void) const
 }
 
 void
-CaraWifiManager::DoReportRtsFailed (WifiRemoteStation *st)
+CaraWifiManager::DoReportRtsFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
 }
 
 void
-CaraWifiManager::DoReportDataFailed (WifiRemoteStation *st)
+CaraWifiManager::DoReportDataFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  CaraWifiRemoteStation *station = static_cast<CaraWifiRemoteStation*> (st);
+  CaraWifiRemoteStation* station = static_cast<CaraWifiRemoteStation*> (st);
   station->m_timer++;
   station->m_failed++;
   station->m_success = 0;
@@ -148,31 +146,30 @@ CaraWifiManager::DoReportDataFailed (WifiRemoteStation *st)
 }
 
 void
-CaraWifiManager::DoReportRxOk (WifiRemoteStation *st,
-                               double rxSnr, WifiMode txMode)
+CaraWifiManager::DoReportRxOk (WifiRemoteStation* st, double rxSnr, WifiMode txMode)
 {
   NS_LOG_FUNCTION (this << st << rxSnr << txMode);
 }
 
 void
-CaraWifiManager::DoReportRtsOk (WifiRemoteStation *st,
-                                double ctsSnr, WifiMode ctsMode, double rtsSnr)
+CaraWifiManager::DoReportRtsOk (WifiRemoteStation* st, double ctsSnr, WifiMode ctsMode,
+                                double rtsSnr)
 {
   NS_LOG_FUNCTION (this << st << ctsSnr << ctsMode << rtsSnr);
 }
 
 void
-CaraWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, WifiMode ackMode,
+CaraWifiManager::DoReportDataOk (WifiRemoteStation* st, double ackSnr, WifiMode ackMode,
                                  double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss)
 {
   NS_LOG_FUNCTION (this << st << ackSnr << ackMode << dataSnr << dataChannelWidth << +dataNss);
-  CaraWifiRemoteStation *station = static_cast<CaraWifiRemoteStation*> (st);
+  CaraWifiRemoteStation* station = static_cast<CaraWifiRemoteStation*> (st);
   station->m_timer++;
   station->m_success++;
   station->m_failed = 0;
-  NS_LOG_DEBUG ("self=" << station << " data ok success=" << station->m_success << ", timer=" << station->m_timer);
-  if ((station->m_success == m_successThreshold
-       || station->m_timer >= m_timerTimeout))
+  NS_LOG_DEBUG ("self=" << station << " data ok success=" << station->m_success
+                        << ", timer=" << station->m_timer);
+  if ((station->m_success == m_successThreshold || station->m_timer >= m_timerTimeout))
     {
       if (station->m_rate < GetNSupported (station) - 1)
         {
@@ -185,22 +182,22 @@ CaraWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, WifiMode 
 }
 
 void
-CaraWifiManager::DoReportFinalRtsFailed (WifiRemoteStation *st)
+CaraWifiManager::DoReportFinalRtsFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
 }
 
 void
-CaraWifiManager::DoReportFinalDataFailed (WifiRemoteStation *st)
+CaraWifiManager::DoReportFinalDataFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
 }
 
 WifiTxVector
-CaraWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowedWidth)
+CaraWifiManager::DoGetDataTxVector (WifiRemoteStation* st, uint16_t allowedWidth)
 {
   NS_LOG_FUNCTION (this << st << allowedWidth);
-  CaraWifiRemoteStation *station = static_cast<CaraWifiRemoteStation*> (st);
+  CaraWifiRemoteStation* station = static_cast<CaraWifiRemoteStation*> (st);
   uint16_t channelWidth = GetChannelWidth (station);
   if (channelWidth > 20 && channelWidth != 22)
     {
@@ -213,14 +210,17 @@ CaraWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowedWidth
       NS_LOG_DEBUG ("New datarate: " << rate);
       m_currentRate = rate;
     }
-  return WifiTxVector (mode, GetDefaultTxPowerLevel (), GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), 800, 1, 1, 0, channelWidth, GetAggregation (station));
+  return WifiTxVector (
+      mode, GetDefaultTxPowerLevel (),
+      GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), 800, 1,
+      1, 0, channelWidth, GetAggregation (station));
 }
 
 WifiTxVector
-CaraWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
+CaraWifiManager::DoGetRtsTxVector (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  CaraWifiRemoteStation *station = static_cast<CaraWifiRemoteStation*> (st);
+  CaraWifiRemoteStation* station = static_cast<CaraWifiRemoteStation*> (st);
   /// \todo we could/should implement the Arf algorithm for
   /// RTS only by picking a single rate within the BasicRateSet.
   uint16_t channelWidth = GetChannelWidth (station);
@@ -237,16 +237,18 @@ CaraWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
     {
       mode = GetNonErpSupported (station, 0);
     }
-  return WifiTxVector (mode, GetDefaultTxPowerLevel (), GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), 800, 1, 1, 0, channelWidth, GetAggregation (station));
+  return WifiTxVector (
+      mode, GetDefaultTxPowerLevel (),
+      GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), 800, 1,
+      1, 0, channelWidth, GetAggregation (station));
 }
 
 bool
-CaraWifiManager::DoNeedRts (WifiRemoteStation *st,
-                            uint32_t size, bool normally)
+CaraWifiManager::DoNeedRts (WifiRemoteStation* st, uint32_t size, bool normally)
 {
   NS_LOG_FUNCTION (this << st << size << normally);
-  CaraWifiRemoteStation *station = static_cast<CaraWifiRemoteStation*> (st);
+  CaraWifiRemoteStation* station = static_cast<CaraWifiRemoteStation*> (st);
   return normally || station->m_failed >= m_probeThreshold;
 }
 
-} //namespace ns3
+} // namespace ns3

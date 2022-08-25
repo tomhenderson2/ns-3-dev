@@ -25,9 +25,8 @@
 
 #include "ns3/propagation-loss-model.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \ingroup propagation
  *
@@ -41,9 +40,7 @@ namespace ns3 {
  */
 class ItuR1411LosPropagationLossModel : public PropagationLossModel
 {
-
 public:
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -54,8 +51,8 @@ public:
   virtual ~ItuR1411LosPropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ItuR1411LosPropagationLossModel (const ItuR1411LosPropagationLossModel &) = delete;
-  ItuR1411LosPropagationLossModel & operator = (const ItuR1411LosPropagationLossModel &) = delete;
+  ItuR1411LosPropagationLossModel (const ItuR1411LosPropagationLossModel&) = delete;
+  ItuR1411LosPropagationLossModel& operator= (const ItuR1411LosPropagationLossModel&) = delete;
 
   /**
    * Set the operating frequency
@@ -76,8 +73,7 @@ public:
   double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
 private:
-  double DoCalcRxPower (double txPowerDbm,
-                        Ptr<MobilityModel> a,
+  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a,
                         Ptr<MobilityModel> b) const override;
 
   int64_t DoAssignStreams (int64_t stream) override;
@@ -87,6 +83,4 @@ private:
 
 } // namespace ns3
 
-
 #endif // ITU_R_1411_LOS_PROPAGATION_LOSS_MODEL_H
-

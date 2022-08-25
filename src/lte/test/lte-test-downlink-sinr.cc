@@ -20,20 +20,19 @@
  *     Extend to Data and Ctrl frames
  */
 
-#include "ns3/simulator.h"
-
-#include "ns3/log.h"
-
-#include "ns3/spectrum-test.h"
-#include "ns3/boolean.h"
-#include "ns3/lte-phy-tag.h"
-#include "lte-test-ue-phy.h"
-#include "ns3/lte-spectrum-signal-parameters.h"
-
 #include "lte-test-downlink-sinr.h"
-#include <ns3/lte-control-messages.h>
+
+#include "lte-test-ue-phy.h"
+#include "ns3/boolean.h"
+#include "ns3/log.h"
 #include "ns3/lte-helper.h"
+#include "ns3/lte-phy-tag.h"
+#include "ns3/lte-spectrum-signal-parameters.h"
+#include "ns3/simulator.h"
+#include "ns3/spectrum-test.h"
+
 #include <ns3/lte-chunk-processor.h>
+#include <ns3/lte-control-messages.h>
 
 using namespace ns3;
 
@@ -48,7 +47,7 @@ NS_LOG_COMPONENT_DEFINE ("LteDownlinkSinrTest");
  */
 
 LteDownlinkSinrTestSuite::LteDownlinkSinrTestSuite ()
-  : TestSuite ("lte-downlink-sinr", SYSTEM)
+    : TestSuite ("lte-downlink-sinr", SYSTEM)
 {
   /**
    * Build Spectrum Model values for the TX signal
@@ -71,7 +70,8 @@ LteDownlinkSinrTestSuite::LteDownlinkSinrTestSuite ()
   sm = Create<SpectrumModel> (bands);
 
   /**
-   * TX signal #1: Power Spectral Density (W/Hz) of the signal of interest = [-46 -48] dBm and BW = [20 22] MHz
+   * TX signal #1: Power Spectral Density (W/Hz) of the signal of interest = [-46 -48] dBm and BW =
+   * [20 22] MHz
    */
   Ptr<SpectrumValue> rxPsd1 = Create<SpectrumValue> (sm);
   (*rxPsd1)[0] = 1.255943215755e-15;
@@ -81,11 +81,14 @@ LteDownlinkSinrTestSuite::LteDownlinkSinrTestSuite ()
   (*theoreticalSinr1)[0] = 3.72589167251055;
   (*theoreticalSinr1)[1] = 3.72255684126076;
 
-  AddTestCase (new LteDownlinkDataSinrTestCase (rxPsd1, theoreticalSinr1, "sdBm = [-46 -48]"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkCtrlSinrTestCase (rxPsd1, theoreticalSinr1, "sdBm = [-46 -48]"), TestCase::QUICK);
+  AddTestCase (new LteDownlinkDataSinrTestCase (rxPsd1, theoreticalSinr1, "sdBm = [-46 -48]"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkCtrlSinrTestCase (rxPsd1, theoreticalSinr1, "sdBm = [-46 -48]"),
+               TestCase::QUICK);
 
   /**
-   * TX signal #2: Power Spectral Density (W/Hz) of the signal of interest = [-63 -61] dBm and BW = [20 22] MHz
+   * TX signal #2: Power Spectral Density (W/Hz) of the signal of interest = [-63 -61] dBm and BW =
+   * [20 22] MHz
    */
   Ptr<SpectrumValue> rxPsd2 = Create<SpectrumValue> (sm);
   (*rxPsd2)[0] = 2.505936168136e-17;
@@ -95,24 +98,24 @@ LteDownlinkSinrTestSuite::LteDownlinkSinrTestSuite ()
   (*theoreticalSinr2)[0] = 0.0743413124381667;
   (*theoreticalSinr2)[1] = 0.1865697965291756;
 
-  AddTestCase (new LteDownlinkDataSinrTestCase (rxPsd2, theoreticalSinr2, "sdBm = [-63 -61]"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkCtrlSinrTestCase (rxPsd2, theoreticalSinr2, "sdBm = [-63 -61]"), TestCase::QUICK);
-
-
+  AddTestCase (new LteDownlinkDataSinrTestCase (rxPsd2, theoreticalSinr2, "sdBm = [-63 -61]"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkCtrlSinrTestCase (rxPsd2, theoreticalSinr2, "sdBm = [-63 -61]"),
+               TestCase::QUICK);
 }
 
 static LteDownlinkSinrTestSuite lteDownlinkSinrTestSuite;
-
 
 /**
  * TestCase Data
  */
 
-LteDownlinkDataSinrTestCase::LteDownlinkDataSinrTestCase (Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name)
-  : TestCase ("SINR calculation in downlink Data frame: " + name),
-    m_sv (sv),
-    m_sm (sv->GetSpectrumModel ()),
-    m_expectedSinr (sinr)
+LteDownlinkDataSinrTestCase::LteDownlinkDataSinrTestCase (Ptr<SpectrumValue> sv,
+                                                          Ptr<SpectrumValue> sinr, std::string name)
+    : TestCase ("SINR calculation in downlink Data frame: " + name)
+    , m_sv (sv)
+    , m_sm (sv->GetSpectrumModel ())
+    , m_expectedSinr (sinr)
 {
   NS_LOG_INFO ("Creating LenaDownlinkSinrTestCase");
 }
@@ -120,7 +123,6 @@ LteDownlinkDataSinrTestCase::LteDownlinkDataSinrTestCase (Ptr<SpectrumValue> sv,
 LteDownlinkDataSinrTestCase::~LteDownlinkDataSinrTestCase ()
 {
 }
-
 
 void
 LteDownlinkDataSinrTestCase::DoRun (void)
@@ -138,7 +140,8 @@ LteDownlinkDataSinrTestCase::DoRun (void)
 
   Ptr<LteChunkProcessor> chunkProcessor = Create<LteChunkProcessor> ();
   LteSpectrumValueCatcher actualSinrCatcher;
-  chunkProcessor->AddCallback (MakeCallback (&LteSpectrumValueCatcher::ReportValue, &actualSinrCatcher));
+  chunkProcessor->AddCallback (
+      MakeCallback (&LteSpectrumValueCatcher::ReportValue, &actualSinrCatcher));
   dlPhy->AddDataSinrChunkProcessor (chunkProcessor);
 
   /**
@@ -167,21 +170,20 @@ LteDownlinkDataSinrTestCase::DoRun (void)
   /**
    * Build packet burst
    */
-  for ( int pb = 0 ; pb < numOfPbs ; pb++ )
+  for (int pb = 0; pb < numOfPbs; pb++)
     {
       // Create packet burst
       packetBursts[pb] = CreateObject<PacketBurst> ();
       pbCellId[pb] = cellId * (pb + 1);
 
       // Create packets and add them to the burst
-      for ( int i = 0 ; i < numOfPkts ; i++ )
+      for (int i = 0; i < numOfPkts; i++)
         {
           pkt[pb][i] = Create<Packet> (1000);
 
-          packetBursts[pb]->AddPacket ( pkt[pb][i] );
+          packetBursts[pb]->AddPacket (pkt[pb][i]);
         }
     }
-
 
   Ptr<SpectrumValue> noisePsd = Create<SpectrumValue> (m_sm);
   Ptr<SpectrumValue> i1 = Create<SpectrumValue> (m_sm);
@@ -201,8 +203,8 @@ LteDownlinkDataSinrTestCase::DoRun (void)
   (*i3)[1] = 7.204059965732e-17;
   (*i4)[1] = 5.722388235428e-17;
 
-  Time ts  = Seconds (1);
-  Time ds  = Seconds (1);
+  Time ts = Seconds (1);
+  Time ds = Seconds (1);
   Time ti1 = Seconds (0);
   Time di1 = Seconds (3);
   Time ti2 = Seconds (0.7);
@@ -226,7 +228,6 @@ LteDownlinkDataSinrTestCase::DoRun (void)
   sp1->packetBurst = packetBursts[0];
   sp1->cellId = pbCellId[0];
   Simulator::Schedule (ts, &LteSpectrumPhy::StartRx, dlPhy, sp1);
-
 
   Ptr<LteSpectrumSignalParametersDataFrame> ip1 = Create<LteSpectrumSignalParametersDataFrame> ();
   ip1->psd = i1;
@@ -266,22 +267,22 @@ LteDownlinkDataSinrTestCase::DoRun (void)
   NS_LOG_INFO ("Data Frame - Theoretical SINR: " << *m_expectedSinr);
   NS_LOG_INFO ("Data Frame - Calculated SINR: " << *(actualSinrCatcher.GetValue ()));
 
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL(*(actualSinrCatcher.GetValue ()), *m_expectedSinr, 0.0000001, "Data Frame - Wrong SINR !");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL (*(actualSinrCatcher.GetValue ()), *m_expectedSinr,
+                                            0.0000001, "Data Frame - Wrong SINR !");
   dlPhy->Dispose ();
   Simulator::Destroy ();
 }
 
-
-
 /**
-* TestCase CTRL
-*/
+ * TestCase CTRL
+ */
 
-LteDownlinkCtrlSinrTestCase::LteDownlinkCtrlSinrTestCase (Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name)
-: TestCase ("SINR calculation in downlink Ctrl Frame: " + name),
-m_sv (sv),
-m_sm (sv->GetSpectrumModel ()),
-m_expectedSinr (sinr)
+LteDownlinkCtrlSinrTestCase::LteDownlinkCtrlSinrTestCase (Ptr<SpectrumValue> sv,
+                                                          Ptr<SpectrumValue> sinr, std::string name)
+    : TestCase ("SINR calculation in downlink Ctrl Frame: " + name)
+    , m_sv (sv)
+    , m_sm (sv->GetSpectrumModel ())
+    , m_expectedSinr (sinr)
 {
   NS_LOG_INFO ("Creating LenaDownlinkCtrlSinrTestCase");
 }
@@ -294,8 +295,8 @@ void
 LteDownlinkCtrlSinrTestCase::DoRun (void)
 {
   /**
-  * Instantiate a single receiving LteSpectrumPhy
-  */
+   * Instantiate a single receiving LteSpectrumPhy
+   */
   Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (false));
   Ptr<LteSpectrumPhy> dlPhy = CreateObject<LteSpectrumPhy> ();
   Ptr<LteSpectrumPhy> ulPhy = CreateObject<LteSpectrumPhy> ();
@@ -306,15 +307,16 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
 
   Ptr<LteChunkProcessor> chunkProcessor = Create<LteChunkProcessor> ();
   LteSpectrumValueCatcher actualSinrCatcher;
-  chunkProcessor->AddCallback (MakeCallback (&LteSpectrumValueCatcher::ReportValue, &actualSinrCatcher));
+  chunkProcessor->AddCallback (
+      MakeCallback (&LteSpectrumValueCatcher::ReportValue, &actualSinrCatcher));
   dlPhy->AddCtrlSinrChunkProcessor (chunkProcessor);
 
   /**
-  * Generate several calls to LteSpectrumPhy::StartRx corresponding to several signals. One will be the signal of interest, i.e., the
-  *  LteSpectrumSignalParametersDlCtrlFrame of the first signal will have the
-  *  same CellId of the receiving PHY; the others will have a different
-  *  CellId and hence will be the interfering signals
-  */
+   * Generate several calls to LteSpectrumPhy::StartRx corresponding to several signals. One will be
+   * the signal of interest, i.e., the LteSpectrumSignalParametersDlCtrlFrame of the first signal
+   * will have the same CellId of the receiving PHY; the others will have a different CellId and
+   * hence will be the interfering signals
+   */
 
   // Number of ctrl bursts (1 data + 4 interferences)
   const int numOfUes = 5;
@@ -323,28 +325,27 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   const int numOfCtrlMsgs = 10;
 
   // control messages in the list
-  std::list<Ptr<LteControlMessage> > ctrlMsgList[numOfUes];
+  std::list<Ptr<LteControlMessage>> ctrlMsgList[numOfUes];
 
   // signals cellId
   uint16_t pbCellId[numOfUes];
 
   /**
-  * Build ctrl msg lists
-  */
-  for ( int pb = 0 ; pb < numOfUes ; pb++ )
-  {
-    pbCellId[pb] = cellId * (pb + 1);
+   * Build ctrl msg lists
+   */
+  for (int pb = 0; pb < numOfUes; pb++)
+    {
+      pbCellId[pb] = cellId * (pb + 1);
 
-    // Create ctrl msg and add them to the list
-    for ( int i = 0 ; i < numOfCtrlMsgs ; i++ )
-      {
-        Ptr<DlDciLteControlMessage> msg = Create<DlDciLteControlMessage> ();
-        DlDciListElement_s dci;
-        msg->SetDci (dci);
-        ctrlMsgList[pb].push_back (msg);
-      }
-  }
-
+      // Create ctrl msg and add them to the list
+      for (int i = 0; i < numOfCtrlMsgs; i++)
+        {
+          Ptr<DlDciLteControlMessage> msg = Create<DlDciLteControlMessage> ();
+          DlDciListElement_s dci;
+          msg->SetDci (dci);
+          ctrlMsgList[pb].push_back (msg);
+        }
+    }
 
   Ptr<SpectrumValue> noisePsd = Create<SpectrumValue> (m_sm);
   Ptr<SpectrumValue> i1 = Create<SpectrumValue> (m_sm);
@@ -364,8 +365,8 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   (*i3)[1] = 7.204059965732e-17;
   (*i4)[1] = 5.722388235428e-17;
 
-  Time ts  = Seconds (1);
-  Time ds  = Seconds (1);
+  Time ts = Seconds (1);
+  Time ds = Seconds (1);
   Time ti1 = Seconds (0);
   Time di1 = Seconds (3);
   Time ti2 = Seconds (0.7);
@@ -378,11 +379,12 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   dlPhy->SetNoisePowerSpectralDensity (noisePsd);
 
   /**
-  * Schedule the reception of the data signal plus the interference signals
-  */
+   * Schedule the reception of the data signal plus the interference signals
+   */
 
   // eNB sends data to 2 UEs through 2 subcarriers
-  Ptr<LteSpectrumSignalParametersDlCtrlFrame> sp1 = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
+  Ptr<LteSpectrumSignalParametersDlCtrlFrame> sp1
+      = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
   sp1->psd = m_sv;
   sp1->txPhy = 0;
   sp1->duration = ds;
@@ -391,8 +393,8 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   sp1->pss = false;
   Simulator::Schedule (ts, &LteSpectrumPhy::StartRx, dlPhy, sp1);
 
-
-  Ptr<LteSpectrumSignalParametersDlCtrlFrame> ip1 = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
+  Ptr<LteSpectrumSignalParametersDlCtrlFrame> ip1
+      = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
   ip1->psd = i1;
   ip1->txPhy = 0;
   ip1->duration = di1;
@@ -401,7 +403,8 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   ip1->pss = false;
   Simulator::Schedule (ti1, &LteSpectrumPhy::StartRx, dlPhy, ip1);
 
-  Ptr<LteSpectrumSignalParametersDlCtrlFrame> ip2 = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
+  Ptr<LteSpectrumSignalParametersDlCtrlFrame> ip2
+      = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
   ip2->psd = i2;
   ip2->txPhy = 0;
   ip2->duration = di2;
@@ -410,7 +413,8 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   ip2->pss = false;
   Simulator::Schedule (ti2, &LteSpectrumPhy::StartRx, dlPhy, ip2);
 
-  Ptr<LteSpectrumSignalParametersDlCtrlFrame> ip3 = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
+  Ptr<LteSpectrumSignalParametersDlCtrlFrame> ip3
+      = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
   ip3->psd = i3;
   ip3->txPhy = 0;
   ip3->duration = di3;
@@ -419,7 +423,8 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   ip3->pss = false;
   Simulator::Schedule (ti3, &LteSpectrumPhy::StartRx, dlPhy, ip3);
 
-  Ptr<LteSpectrumSignalParametersDlCtrlFrame> ip4 = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
+  Ptr<LteSpectrumSignalParametersDlCtrlFrame> ip4
+      = Create<LteSpectrumSignalParametersDlCtrlFrame> ();
   ip4->psd = i4;
   ip4->txPhy = 0;
   ip4->duration = di4;
@@ -434,7 +439,8 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   NS_LOG_INFO ("Ctrl Frame - Theoretical SINR: " << *m_expectedSinr);
   NS_LOG_INFO ("Ctrl Frame - Calculated SINR: " << *(actualSinrCatcher.GetValue ()));
 
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL(*(actualSinrCatcher.GetValue ()), *m_expectedSinr, 0.0000001, "Data Frame - Wrong SINR !");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL (*(actualSinrCatcher.GetValue ()), *m_expectedSinr,
+                                            0.0000001, "Data Frame - Wrong SINR !");
   dlPhy->Dispose ();
   Simulator::Destroy ();
 }

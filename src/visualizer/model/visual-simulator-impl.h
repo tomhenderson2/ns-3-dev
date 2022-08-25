@@ -23,9 +23,8 @@
 
 #include "ns3/simulator-impl.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \defgroup  visualizer Visualizer
  *
@@ -56,17 +55,17 @@ public:
   virtual void Destroy ();
   virtual bool IsFinished (void) const;
   virtual void Stop (void);
-  virtual void Stop (Time const &delay);
-  virtual EventId Schedule (Time const &delay, EventImpl *event);
-  virtual void ScheduleWithContext (uint32_t context, Time const &delay, EventImpl *event);
-  virtual EventId ScheduleNow (EventImpl *event);
-  virtual EventId ScheduleDestroy (EventImpl *event);
-  virtual void Remove (const EventId &id);
-  virtual void Cancel (const EventId &id);
-  virtual bool IsExpired (const EventId &id) const;
+  virtual void Stop (Time const& delay);
+  virtual EventId Schedule (Time const& delay, EventImpl* event);
+  virtual void ScheduleWithContext (uint32_t context, Time const& delay, EventImpl* event);
+  virtual EventId ScheduleNow (EventImpl* event);
+  virtual EventId ScheduleDestroy (EventImpl* event);
+  virtual void Remove (const EventId& id);
+  virtual void Cancel (const EventId& id);
+  virtual bool IsExpired (const EventId& id) const;
   virtual void Run (void);
   virtual Time Now (void) const;
-  virtual Time GetDelayLeft (const EventId &id) const;
+  virtual Time GetDelayLeft (const EventId& id) const;
   virtual Time GetMaximumSimulationTime (void) const;
   virtual void SetScheduler (ObjectFactory schedulerFactory);
   virtual uint32_t GetSystemId (void) const;
@@ -88,7 +87,6 @@ private:
   Ptr<SimulatorImpl> GetSim ();
   Ptr<SimulatorImpl> m_simulator; ///< the simulator implementation
   ObjectFactory m_simulatorImplFactory; ///< simulator implementation factory
-
 };
 
 } // namespace ns3

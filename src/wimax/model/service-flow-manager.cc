@@ -19,38 +19,40 @@
  *          Mohamed Amine Ismail <amine.ismail@sophia.inria.fr>
  */
 
-#include <stdint.h>
-#include "ns3/node.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "service-flow.h"
 #include "service-flow-manager.h"
-#include "ns3/log.h"
-#include "wimax-net-device.h"
+
 #include "bs-net-device.h"
+#include "bs-uplink-scheduler.h"
+#include "connection-manager.h"
+#include "ns3/buffer.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-manager.h"
 #include "ss-net-device.h"
 #include "ss-record.h"
-#include "ns3/pointer.h"
-#include "ns3/enum.h"
-#include "wimax-connection.h"
-#include "ss-manager.h"
-#include "connection-manager.h"
-#include "bs-uplink-scheduler.h"
 #include "ss-scheduler.h"
-#include "ns3/buffer.h"
-#include "service-flow-record.h"
+#include "wimax-connection.h"
+#include "wimax-net-device.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ServiceFlowManager");
 
 NS_OBJECT_ENSURE_REGISTERED (ServiceFlowManager);
 
-TypeId ServiceFlowManager::GetTypeId (void)
+TypeId
+ServiceFlowManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ServiceFlowManager")
-    .SetParent<Object> ()
-    .SetGroupName("Wimax");
+  static TypeId tid
+      = TypeId ("ns3::ServiceFlowManager").SetParent<Object> ().SetGroupName ("Wimax");
   return tid;
 }
 
@@ -66,7 +68,8 @@ ServiceFlowManager::~ServiceFlowManager (void)
 void
 ServiceFlowManager::DoDispose (void)
 {
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
       delete (*iter);
     }
@@ -75,19 +78,17 @@ ServiceFlowManager::DoDispose (void)
 }
 
 void
-ServiceFlowManager::AddServiceFlow (ServiceFlow *serviceFlow)
+ServiceFlowManager::AddServiceFlow (ServiceFlow* serviceFlow)
 {
   m_serviceFlows->push_back (serviceFlow);
 }
 
-ServiceFlow* ServiceFlowManager::DoClassify (Ipv4Address srcAddress,
-                                             Ipv4Address dstAddress,
-                                             uint16_t srcPort,
-                                             uint16_t dstPort,
-                                             uint8_t proto,
-                                             ServiceFlow::Direction dir) const
+ServiceFlow*
+ServiceFlowManager::DoClassify (Ipv4Address srcAddress, Ipv4Address dstAddress, uint16_t srcPort,
+                                uint16_t dstPort, uint8_t proto, ServiceFlow::Direction dir) const
 {
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
       if ((*iter)->GetDirection () == dir)
         {
@@ -103,7 +104,8 @@ ServiceFlow* ServiceFlowManager::DoClassify (Ipv4Address srcAddress,
 ServiceFlow*
 ServiceFlowManager::GetServiceFlow (uint32_t sfid) const
 {
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
       if ((*iter)->GetSfid () == sfid)
         {
@@ -118,7 +120,8 @@ ServiceFlowManager::GetServiceFlow (uint32_t sfid) const
 ServiceFlow*
 ServiceFlowManager::GetServiceFlow (Cid cid) const
 {
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
       if ((*iter)->GetCid () == cid.GetIdentifier ())
         {
@@ -134,9 +137,11 @@ std::vector<ServiceFlow*>
 ServiceFlowManager::GetServiceFlows (enum ServiceFlow::SchedulingType schedulingType) const
 {
   std::vector<ServiceFlow*> tmpServiceFlows;
-  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin (); iter != m_serviceFlows->end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = m_serviceFlows->begin ();
+       iter != m_serviceFlows->end (); ++iter)
     {
-      if (((*iter)->GetSchedulingType () == schedulingType) || (schedulingType == ServiceFlow::SF_TYPE_ALL))
+      if (((*iter)->GetSchedulingType () == schedulingType)
+          || (schedulingType == ServiceFlow::SF_TYPE_ALL))
         {
           tmpServiceFlows.push_back ((*iter));
         }
@@ -159,7 +164,8 @@ ServiceFlowManager::AreServiceFlowsAllocated (std::vector<ServiceFlow*>* service
 bool
 ServiceFlowManager::AreServiceFlowsAllocated (std::vector<ServiceFlow*> serviceFlowVector)
 {
-  for (std::vector<ServiceFlow*>::const_iterator iter = serviceFlowVector.begin (); iter != serviceFlowVector.end (); ++iter)
+  for (std::vector<ServiceFlow*>::const_iterator iter = serviceFlowVector.begin ();
+       iter != serviceFlowVector.end (); ++iter)
     {
       if (!(*iter)->GetIsEnabled ())
         {

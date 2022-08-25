@@ -20,16 +20,17 @@
 #ifndef ARP_L3_PROTOCOL_H
 #define ARP_L3_PROTOCOL_H
 
-#include <list>
+#include "ns3/address.h"
 #include "ns3/ipv4-header.h"
 #include "ns3/net-device.h"
-#include "ns3/address.h"
 #include "ns3/ptr.h"
-#include "ns3/traced-callback.h"
 #include "ns3/random-variable-stream.h"
+#include "ns3/traced-callback.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 class ArpCache;
 class NetDevice;
 class Node;
@@ -64,8 +65,8 @@ public:
   virtual ~ArpL3Protocol ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ArpL3Protocol (const ArpL3Protocol &) = delete;
-  ArpL3Protocol & operator = (const ArpL3Protocol &) = delete;
+  ArpL3Protocol (const ArpL3Protocol&) = delete;
+  ArpL3Protocol& operator= (const ArpL3Protocol&) = delete;
 
   /**
    * \brief Set the node the ARP L3 protocol is associated with
@@ -96,8 +97,8 @@ public:
    * \param to the destination address
    * \param packetType type of packet (i.e., unicast, multicast, etc.)
    */
-  void Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address &from, const Address &to,
-                NetDevice::PacketType packetType);
+  void Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address& from,
+                const Address& to, NetDevice::PacketType packetType);
   /**
    * \brief Perform an ARP lookup
    * \param p the packet
@@ -108,10 +109,8 @@ public:
    * \param hardwareDestination filled with the destination MAC address (if the entry exists)
    * \return true if there is a matching ARP Entry
    */
-  bool Lookup (Ptr<Packet> p, const Ipv4Header & ipHeader, Ipv4Address destination,
-               Ptr<NetDevice> device,
-               Ptr<ArpCache> cache,
-               Address *hardwareDestination);
+  bool Lookup (Ptr<Packet> p, const Ipv4Header& ipHeader, Ipv4Address destination,
+               Ptr<NetDevice> device, Ptr<ArpCache> cache, Address* hardwareDestination);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -126,12 +125,14 @@ public:
 protected:
   virtual void DoDispose (void);
   /*
-   * This function will notify other components connected to the node that a new stack member is now connected
-   * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
+   * This function will notify other components connected to the node that a new stack member is now
+   * connected This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect
+   * them together.
    */
   virtual void NotifyNewAggregate ();
+
 private:
-  typedef std::list<Ptr<ArpCache> > CacheList; //!< container of the ARP caches
+  typedef std::list<Ptr<ArpCache>> CacheList; //!< container of the ARP caches
 
   /**
    * \brief Finds the cache associated with a NetDevice
@@ -145,7 +146,7 @@ private:
    * \param cache the ARP cache to use
    * \param to the destination IP
    */
-  void SendArpRequest (Ptr<const ArpCache>cache, Ipv4Address to);
+  void SendArpRequest (Ptr<const ArpCache> cache, Ipv4Address to);
   /**
    * \brief Send an ARP reply to an host
    * \param cache the ARP cache to use
@@ -157,13 +158,11 @@ private:
 
   CacheList m_cacheList; //!< ARP cache container
   Ptr<Node> m_node; //!< node the ARP L3 protocol is associated with
-  TracedCallback<Ptr<const Packet> > m_dropTrace; //!< trace for packets dropped by ARP
+  TracedCallback<Ptr<const Packet>> m_dropTrace; //!< trace for packets dropped by ARP
   Ptr<RandomVariableStream> m_requestJitter; //!< jitter to de-sync ARP requests
   Ptr<TrafficControlLayer> m_tc; //!< The associated TrafficControlLayer
-
 };
 
 } // namespace ns3
-
 
 #endif /* ARP_L3_PROTOCOL_H */

@@ -24,15 +24,15 @@
 #ifndef BOOL_PROBE_H
 #define BOOL_PROBE_H
 
-#include "ns3/probe.h"
-#include "ns3/object.h"
-#include "ns3/callback.h"
 #include "ns3/boolean.h"
-#include "ns3/traced-value.h"
+#include "ns3/callback.h"
+#include "ns3/object.h"
+#include "ns3/probe.h"
 #include "ns3/simulator.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup probes
  *

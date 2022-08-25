@@ -19,24 +19,26 @@
  */
 
 #include "uan-header-common.h"
+
 #include "ns3/mac8-address.h"
 
 static const uint16_t ARP_PROT_NUMBER = 0x0806;
 static const uint16_t IPV4_PROT_NUMBER = 0x0800;
 static const uint16_t IPV6_PROT_NUMBER = 0x86DD;
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (UanHeaderCommon);
 
 UanHeaderCommon::UanHeaderCommon ()
 {
 }
 
-UanHeaderCommon::UanHeaderCommon (const Mac8Address src, const Mac8Address dest, uint8_t type, uint8_t protocolNumber)
-  : Header (),
-  m_dest (dest),
-  m_src (src)
+UanHeaderCommon::UanHeaderCommon (const Mac8Address src, const Mac8Address dest, uint8_t type,
+                                  uint8_t protocolNumber)
+    : Header ()
+    , m_dest (dest)
+    , m_src (src)
 {
   SetProtocolNumber (protocolNumber);
   m_uanProtocolBits.m_type = type;
@@ -46,10 +48,9 @@ TypeId
 UanHeaderCommon::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UanHeaderCommon")
-    .SetParent<Header> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanHeaderCommon> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Uan")
+                          .AddConstructor<UanHeaderCommon> ();
   return tid;
 }
 
@@ -61,7 +62,6 @@ UanHeaderCommon::GetInstanceTypeId (void) const
 UanHeaderCommon::~UanHeaderCommon ()
 {
 }
-
 
 void
 UanHeaderCommon::SetDest (Mac8Address dest)
@@ -160,12 +160,10 @@ UanHeaderCommon::Deserialize (Buffer::Iterator start)
 }
 
 void
-UanHeaderCommon::Print (std::ostream &os) const
+UanHeaderCommon::Print (std::ostream& os) const
 {
-  os << "UAN src=" << m_src << " dest=" << m_dest << " type=" << (uint32_t) m_uanProtocolBits.m_type << "Protocol Number=" << (uint32_t) m_uanProtocolBits.m_protocolNumber;
+  os << "UAN src=" << m_src << " dest=" << m_dest << " type=" << (uint32_t)m_uanProtocolBits.m_type
+     << "Protocol Number=" << (uint32_t)m_uanProtocolBits.m_protocolNumber;
 }
-
-
-
 
 } // namespace ns3

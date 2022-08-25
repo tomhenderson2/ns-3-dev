@@ -23,8 +23,8 @@
 
 #include "ns3/buffer.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * Status code for association response.
  */
@@ -77,7 +77,6 @@ public:
    */
   Buffer::Iterator Deserialize (Buffer::Iterator start);
 
-
 private:
   uint16_t m_code; ///< status code
 };
@@ -90,8 +89,8 @@ private:
  *
  * \return std::ostream
  */
-std::ostream &operator << (std::ostream &os, const StatusCode &code);
+std::ostream& operator<< (std::ostream& os, const StatusCode& code);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* STATUS_CODE_H */

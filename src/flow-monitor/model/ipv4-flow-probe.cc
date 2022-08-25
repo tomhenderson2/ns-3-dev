@@ -19,17 +19,18 @@
 //
 
 #include "ns3/ipv4-flow-probe.h"
-#include "ns3/ipv4-flow-classifier.h"
-#include "ns3/node.h"
-#include "ns3/packet.h"
-#include "ns3/flow-monitor.h"
-#include "ns3/log.h"
-#include "ns3/pointer.h"
+
 #include "ns3/config.h"
 #include "ns3/flow-id-tag.h"
+#include "ns3/flow-monitor.h"
+#include "ns3/ipv4-flow-classifier.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Ipv4FlowProbe");
 
 //////////////////////////////////////
@@ -57,7 +58,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer buf) const;
   virtual void Deserialize (TagBuffer buf);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   Ipv4FlowProbeTag ();
   /**
    * \brief Consructor
@@ -67,7 +68,8 @@ public:
    * \param src packet source address
    * \param dst packet destination address
    */
-  Ipv4FlowProbeTag (uint32_t flowId, uint32_t packetId, uint32_t packetSize, Ipv4Address src, Ipv4Address dst);
+  Ipv4FlowProbeTag (uint32_t flowId, uint32_t packetId, uint32_t packetSize, Ipv4Address src,
+                    Ipv4Address dst);
   /**
    * \brief Set the flow identifier
    * \param flowId the flow identifier
@@ -109,22 +111,22 @@ public:
    * \returns True if the addresses are matching.
    */
   bool IsSrcDstValid (Ipv4Address src, Ipv4Address dst) const;
+
 private:
-  uint32_t m_flowId;      //!< flow identifier
-  uint32_t m_packetId;    //!< packet identifier
-  uint32_t m_packetSize;  //!< packet size
-  Ipv4Address m_src;      //!< IP source
-  Ipv4Address m_dst;      //!< IP destination
+  uint32_t m_flowId; //!< flow identifier
+  uint32_t m_packetId; //!< packet identifier
+  uint32_t m_packetSize; //!< packet size
+  Ipv4Address m_src; //!< IP source
+  Ipv4Address m_dst; //!< IP destination
 };
 
 TypeId
 Ipv4FlowProbeTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv4FlowProbeTag")
-    .SetParent<Tag> ()
-    .SetGroupName ("FlowMonitor")
-    .AddConstructor<Ipv4FlowProbeTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("FlowMonitor")
+                          .AddConstructor<Ipv4FlowProbeTag> ();
   return tid;
 }
 TypeId
@@ -164,19 +166,25 @@ Ipv4FlowProbeTag::Deserialize (TagBuffer buf)
   m_dst = Ipv4Address::Deserialize (tBuf);
 }
 void
-Ipv4FlowProbeTag::Print (std::ostream &os) const
+Ipv4FlowProbeTag::Print (std::ostream& os) const
 {
   os << "FlowId=" << m_flowId;
   os << " PacketId=" << m_packetId;
   os << " PacketSize=" << m_packetSize;
 }
 Ipv4FlowProbeTag::Ipv4FlowProbeTag ()
-  : Tag ()
+    : Tag ()
 {
 }
 
-Ipv4FlowProbeTag::Ipv4FlowProbeTag (uint32_t flowId, uint32_t packetId, uint32_t packetSize, Ipv4Address src, Ipv4Address dst)
-  : Tag (), m_flowId (flowId), m_packetId (packetId), m_packetSize (packetSize), m_src (src), m_dst (dst)
+Ipv4FlowProbeTag::Ipv4FlowProbeTag (uint32_t flowId, uint32_t packetId, uint32_t packetSize,
+                                    Ipv4Address src, Ipv4Address dst)
+    : Tag ()
+    , m_flowId (flowId)
+    , m_packetId (packetId)
+    , m_packetSize (packetSize)
+    , m_src (src)
+    , m_dst (dst)
 {
 }
 
@@ -220,46 +228,50 @@ Ipv4FlowProbeTag::IsSrcDstValid (Ipv4Address src, Ipv4Address dst) const
 // Ipv4FlowProbe class implementation //
 ////////////////////////////////////////
 
-Ipv4FlowProbe::Ipv4FlowProbe (Ptr<FlowMonitor> monitor,
-                              Ptr<Ipv4FlowClassifier> classifier,
+Ipv4FlowProbe::Ipv4FlowProbe (Ptr<FlowMonitor> monitor, Ptr<Ipv4FlowClassifier> classifier,
                               Ptr<Node> node)
-  : FlowProbe (monitor),
-    m_classifier (classifier)
+    : FlowProbe (monitor)
+    , m_classifier (classifier)
 {
   NS_LOG_FUNCTION (this << node->GetId ());
 
   m_ipv4 = node->GetObject<Ipv4L3Protocol> ();
 
-  if (!m_ipv4->TraceConnectWithoutContext ("SendOutgoing",
-                                           MakeCallback (&Ipv4FlowProbe::SendOutgoingLogger, Ptr<Ipv4FlowProbe> (this))))
+  if (!m_ipv4->TraceConnectWithoutContext (
+          "SendOutgoing",
+          MakeCallback (&Ipv4FlowProbe::SendOutgoingLogger, Ptr<Ipv4FlowProbe> (this))))
     {
       NS_FATAL_ERROR ("trace fail");
     }
-  if (!m_ipv4->TraceConnectWithoutContext ("UnicastForward",
-                                           MakeCallback (&Ipv4FlowProbe::ForwardLogger, Ptr<Ipv4FlowProbe> (this))))
+  if (!m_ipv4->TraceConnectWithoutContext (
+          "UnicastForward",
+          MakeCallback (&Ipv4FlowProbe::ForwardLogger, Ptr<Ipv4FlowProbe> (this))))
     {
       NS_FATAL_ERROR ("trace fail");
     }
-  if (!m_ipv4->TraceConnectWithoutContext ("LocalDeliver",
-                                           MakeCallback (&Ipv4FlowProbe::ForwardUpLogger, Ptr<Ipv4FlowProbe> (this))))
+  if (!m_ipv4->TraceConnectWithoutContext (
+          "LocalDeliver",
+          MakeCallback (&Ipv4FlowProbe::ForwardUpLogger, Ptr<Ipv4FlowProbe> (this))))
     {
       NS_FATAL_ERROR ("trace fail");
     }
 
-  if (!m_ipv4->TraceConnectWithoutContext ("Drop",
-                                           MakeCallback (&Ipv4FlowProbe::DropLogger, Ptr<Ipv4FlowProbe> (this))))
+  if (!m_ipv4->TraceConnectWithoutContext (
+          "Drop", MakeCallback (&Ipv4FlowProbe::DropLogger, Ptr<Ipv4FlowProbe> (this))))
     {
       NS_FATAL_ERROR ("trace fail");
     }
 
   std::ostringstream qd;
   qd << "/NodeList/" << node->GetId () << "/$ns3::TrafficControlLayer/RootQueueDiscList/*/Drop";
-  Config::ConnectWithoutContextFailSafe (qd.str (), MakeCallback (&Ipv4FlowProbe::QueueDiscDropLogger, Ptr<Ipv4FlowProbe> (this)));
+  Config::ConnectWithoutContextFailSafe (
+      qd.str (), MakeCallback (&Ipv4FlowProbe::QueueDiscDropLogger, Ptr<Ipv4FlowProbe> (this)));
 
   // code copied from point-to-point-helper.cc
   std::ostringstream oss;
   oss << "/NodeList/" << node->GetId () << "/DeviceList/*/TxQueue/Drop";
-  Config::ConnectWithoutContextFailSafe (oss.str (), MakeCallback (&Ipv4FlowProbe::QueueDropLogger, Ptr<Ipv4FlowProbe> (this)));
+  Config::ConnectWithoutContextFailSafe (
+      oss.str (), MakeCallback (&Ipv4FlowProbe::QueueDropLogger, Ptr<Ipv4FlowProbe> (this)));
 }
 
 Ipv4FlowProbe::~Ipv4FlowProbe ()
@@ -270,11 +282,10 @@ Ipv4FlowProbe::~Ipv4FlowProbe ()
 TypeId
 Ipv4FlowProbe::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Ipv4FlowProbe")
-    .SetParent<FlowProbe> ()
-    .SetGroupName ("FlowMonitor")
-    // No AddConstructor because this class has no default constructor.
-    ;
+  static TypeId tid
+      = TypeId ("ns3::Ipv4FlowProbe").SetParent<FlowProbe> ().SetGroupName ("FlowMonitor")
+      // No AddConstructor because this class has no default constructor.
+      ;
 
   return tid;
 }
@@ -288,12 +299,13 @@ Ipv4FlowProbe::DoDispose ()
 }
 
 void
-Ipv4FlowProbe::SendOutgoingLogger (const Ipv4Header &ipHeader, Ptr<const Packet> ipPayload, uint32_t interface)
+Ipv4FlowProbe::SendOutgoingLogger (const Ipv4Header& ipHeader, Ptr<const Packet> ipPayload,
+                                   uint32_t interface)
 {
   FlowId flowId;
   FlowPacketId packetId;
 
-  if (!m_ipv4->IsUnicast(ipHeader.GetDestination ()))
+  if (!m_ipv4->IsUnicast (ipHeader.GetDestination ()))
     {
       // we are not prepared to handle broadcast yet
       return;
@@ -309,19 +321,21 @@ Ipv4FlowProbe::SendOutgoingLogger (const Ipv4Header &ipHeader, Ptr<const Packet>
   if (m_classifier->Classify (ipHeader, ipPayload, &flowId, &packetId))
     {
       uint32_t size = (ipPayload->GetSize () + ipHeader.GetSerializedSize ());
-      NS_LOG_DEBUG ("ReportFirstTx ("<<this<<", "<<flowId<<", "<<packetId<<", "<<size<<"); "
-                                     << ipHeader << *ipPayload);
+      NS_LOG_DEBUG ("ReportFirstTx (" << this << ", " << flowId << ", " << packetId << ", " << size
+                                      << "); " << ipHeader << *ipPayload);
       m_flowMonitor->ReportFirstTx (this, flowId, packetId, size);
 
       // tag the packet with the flow id and packet id, so that the packet can be identified even
       // when Ipv4Header is not accessible at some non-IPv4 protocol layer
-      Ipv4FlowProbeTag fTag (flowId, packetId, size, ipHeader.GetSource (), ipHeader.GetDestination ());
+      Ipv4FlowProbeTag fTag (flowId, packetId, size, ipHeader.GetSource (),
+                             ipHeader.GetDestination ());
       ipPayload->AddByteTag (fTag);
     }
 }
 
 void
-Ipv4FlowProbe::ForwardLogger (const Ipv4Header &ipHeader, Ptr<const Packet> ipPayload, uint32_t interface)
+Ipv4FlowProbe::ForwardLogger (const Ipv4Header& ipHeader, Ptr<const Packet> ipPayload,
+                              uint32_t interface)
 {
   Ipv4FlowProbeTag fTag;
   bool found = ipPayload->FindFirstMatchingByteTag (fTag);
@@ -343,13 +357,15 @@ Ipv4FlowProbe::ForwardLogger (const Ipv4Header &ipHeader, Ptr<const Packet> ipPa
       FlowPacketId packetId = fTag.GetPacketId ();
 
       uint32_t size = (ipPayload->GetSize () + ipHeader.GetSerializedSize ());
-      NS_LOG_DEBUG ("ReportForwarding ("<<this<<", "<<flowId<<", "<<packetId<<", "<<size<<");");
+      NS_LOG_DEBUG ("ReportForwarding (" << this << ", " << flowId << ", " << packetId << ", "
+                                         << size << ");");
       m_flowMonitor->ReportForwarding (this, flowId, packetId, size);
     }
 }
 
 void
-Ipv4FlowProbe::ForwardUpLogger (const Ipv4Header &ipHeader, Ptr<const Packet> ipPayload, uint32_t interface)
+Ipv4FlowProbe::ForwardUpLogger (const Ipv4Header& ipHeader, Ptr<const Packet> ipPayload,
+                                uint32_t interface)
 {
   Ipv4FlowProbeTag fTag;
   bool found = ipPayload->FindFirstMatchingByteTag (fTag);
@@ -366,14 +382,14 @@ Ipv4FlowProbe::ForwardUpLogger (const Ipv4Header &ipHeader, Ptr<const Packet> ip
       FlowPacketId packetId = fTag.GetPacketId ();
 
       uint32_t size = (ipPayload->GetSize () + ipHeader.GetSerializedSize ());
-      NS_LOG_DEBUG ("ReportLastRx ("<<this<<", "<<flowId<<", "<<packetId<<", "<<size<<"); "
-                                     << ipHeader << *ipPayload);
+      NS_LOG_DEBUG ("ReportLastRx (" << this << ", " << flowId << ", " << packetId << ", " << size
+                                     << "); " << ipHeader << *ipPayload);
       m_flowMonitor->ReportLastRx (this, flowId, packetId, size);
     }
 }
 
 void
-Ipv4FlowProbe::DropLogger (const Ipv4Header &ipHeader, Ptr<const Packet> ipPayload,
+Ipv4FlowProbe::DropLogger (const Ipv4Header& ipHeader, Ptr<const Packet> ipPayload,
                            Ipv4L3Protocol::DropReason reason, Ptr<Ipv4> ipv4, uint32_t ifIndex)
 {
 #if 0
@@ -403,12 +419,11 @@ Ipv4FlowProbe::DropLogger (const Ipv4Header &ipHeader, Ptr<const Packet> ipPaylo
       FlowPacketId packetId = fTag.GetPacketId ();
 
       uint32_t size = (ipPayload->GetSize () + ipHeader.GetSerializedSize ());
-      NS_LOG_DEBUG ("Drop ("<<this<<", "<<flowId<<", "<<packetId<<", "<<size<<", " << reason
-                            << ", destIp=" << ipHeader.GetDestination () << "); "
-                            << "HDR: " << ipHeader << " PKT: " << *ipPayload);
+      NS_LOG_DEBUG ("Drop (" << this << ", " << flowId << ", " << packetId << ", " << size << ", "
+                             << reason << ", destIp=" << ipHeader.GetDestination () << "); "
+                             << "HDR: " << ipHeader << " PKT: " << *ipPayload);
 
       DropReason myReason;
-
 
       switch (reason)
         {
@@ -461,8 +476,8 @@ Ipv4FlowProbe::QueueDropLogger (Ptr<const Packet> ipPayload)
   FlowPacketId packetId = fTag.GetPacketId ();
   uint32_t size = fTag.GetPacketSize ();
 
-  NS_LOG_DEBUG ("Drop ("<<this<<", "<<flowId<<", "<<packetId<<", "<<size<<", " << DROP_QUEUE
-                        << "); ");
+  NS_LOG_DEBUG ("Drop (" << this << ", " << flowId << ", " << packetId << ", " << size << ", "
+                         << DROP_QUEUE << "); ");
 
   m_flowMonitor->ReportDrop (this, flowId, packetId, size, DROP_QUEUE);
 }
@@ -482,12 +497,10 @@ Ipv4FlowProbe::QueueDiscDropLogger (Ptr<const QueueDiscItem> item)
   FlowPacketId packetId = fTag.GetPacketId ();
   uint32_t size = fTag.GetPacketSize ();
 
-  NS_LOG_DEBUG ("Drop ("<<this<<", "<<flowId<<", "<<packetId<<", "<<size<<", " << DROP_QUEUE_DISC
-                        << "); ");
+  NS_LOG_DEBUG ("Drop (" << this << ", " << flowId << ", " << packetId << ", " << size << ", "
+                         << DROP_QUEUE_DISC << "); ");
 
   m_flowMonitor->ReportDrop (this, flowId, packetId, size, DROP_QUEUE_DISC);
 }
 
 } // namespace ns3
-
-

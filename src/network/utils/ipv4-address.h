@@ -21,14 +21,15 @@
 #ifndef IPV4_ADDRESS_H
 #define IPV4_ADDRESS_H
 
-#include <stdint.h>
-#include <ostream>
 #include "ns3/address.h"
 #include "ns3/attribute-helper.h"
 #include "ns3/deprecated.h"
 
-namespace ns3 {
+#include <ostream>
+#include <stdint.h>
 
+namespace ns3
+{
 class Ipv4Mask;
 
 /**
@@ -38,7 +39,8 @@ class Ipv4Mask;
  *
  * \see attribute_Ipv4Address
  */
-class Ipv4Address {
+class Ipv4Address
+{
 public:
   Ipv4Address ();
   /**
@@ -47,15 +49,15 @@ public:
    */
   explicit Ipv4Address (uint32_t address);
   /**
-    * \brief Constructs an Ipv4Address by parsing a the input C-string
-    *
-    * Input address is in format:
-    * \c hhh.xxx.xxx.lll
-    * where \c h is the high byte and \c l the
-    * low byte
-    * \param address C-string containing the address as described above
-    */
-  Ipv4Address (char const *address);
+   * \brief Constructs an Ipv4Address by parsing a the input C-string
+   *
+   * Input address is in format:
+   * \c hhh.xxx.xxx.lll
+   * where \c h is the high byte and \c l the
+   * low byte
+   * \param address C-string containing the address as described above
+   */
+  Ipv4Address (char const* address);
   /**
    * Get the host-order 32-bit IP address
    * \return the host-order 32-bit IP address
@@ -67,15 +69,15 @@ public:
    */
   void Set (uint32_t address);
   /**
-    * \brief Sets an Ipv4Address by parsing a the input C-string
-    *
-    * Input address is in format:
-    * \c hhh.xxx.xxx.lll
-    * where \c h is the high byte and \c l the
-    * low byte
-    * \param address C-string containing the address as described above
-    */
-  void Set (char const *address);
+   * \brief Sets an Ipv4Address by parsing a the input C-string
+   *
+   * Input address is in format:
+   * \c hhh.xxx.xxx.lll
+   * where \c h is the high byte and \c l the
+   * low byte
+   * \param address C-string containing the address as described above
+   */
+  void Set (char const* address);
   /**
    * Serialize this address to a 4-byte buffer
    *
@@ -96,31 +98,31 @@ public:
    * The print format is in the typical "192.168.1.1"
    * \param os The output stream to which this Ipv4Address is printed
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \return true if address is initialized (i.e., set to something), false otherwise
    */
   bool IsInitialized (void) const;
   /**
-    * \return true if address is 0.0.0.0; false otherwise
-    */
+   * \return true if address is 0.0.0.0; false otherwise
+   */
   bool IsAny (void) const;
   /**
-    * \return true if address is 127.0.0.1; false otherwise
-    */
+   * \return true if address is 127.0.0.1; false otherwise
+   */
   bool IsLocalhost (void) const;
   /**
-    * \return true if address is 255.255.255.255; false otherwise
-    */
+   * \return true if address is 255.255.255.255; false otherwise
+   */
   bool IsBroadcast (void) const;
   /**
-    * \return true only if address is in the range 224.0.0.0 - 239.255.255.255
-    */
+   * \return true only if address is in the range 224.0.0.0 - 239.255.255.255
+   */
   bool IsMulticast (void) const;
   /**
-    * \return true only if address is in local multicast address scope, 224.0.0.0/24
-    */
+   * \return true only if address is in local multicast address scope, 224.0.0.0/24
+   */
   bool IsLocalMulticast (void) const;
   /**
    * \brief Combine this address with a network mask
@@ -132,7 +134,7 @@ public:
    * \param mask a network mask
    * \returns the address combined with the mask
    */
-  Ipv4Address CombineMask (Ipv4Mask const &mask) const;
+  Ipv4Address CombineMask (Ipv4Mask const& mask) const;
   /**
    * \brief Generate subnet-directed broadcast address corresponding to mask
    *
@@ -144,7 +146,7 @@ public:
    * \param mask a network mask
    * \returns a broadcast address for the subnet.
    */
-  Ipv4Address GetSubnetDirectedBroadcast (Ipv4Mask const &mask) const;
+  Ipv4Address GetSubnetDirectedBroadcast (Ipv4Mask const& mask) const;
   /**
    * \brief Generate subnet-directed broadcast address corresponding to mask
    *
@@ -157,14 +159,14 @@ public:
    * \return true if the address, when combined with the input mask, has all
    * of its host bits set to one
    */
-  bool IsSubnetDirectedBroadcast (Ipv4Mask const &mask) const;
+  bool IsSubnetDirectedBroadcast (Ipv4Mask const& mask) const;
   /**
    * \param address an address to compare type with
    *
    * \return true if the type of the address stored internally
    * is compatible with the type of the input address, false otherwise.
    */
-  static bool IsMatchingType (const Address &address);
+  static bool IsMatchingType (const Address& address);
   /**
    * Convert an instance of this class to a polymorphic Address instance.
    *
@@ -179,7 +181,7 @@ public:
    * type of the input address is not compatible with an
    * Ipv4Address.
    */
-  static Ipv4Address ConvertFrom (const Address &address);
+  static Ipv4Address ConvertFrom (const Address& address);
   /**
    * \return the 0.0.0.0 address
    */
@@ -198,7 +200,6 @@ public:
   static Ipv4Address GetLoopback (void);
 
 private:
-
   /**
    * \brief Convert to an Address type
    * \return the Address corresponding to this object.
@@ -221,7 +222,7 @@ private:
    * \param b the first operand.
    * \returns true if the operands are equal.
    */
-  friend bool operator == (Ipv4Address const &a, Ipv4Address const &b);
+  friend bool operator== (Ipv4Address const& a, Ipv4Address const& b);
 
   /**
    * \brief Not equal to operator.
@@ -230,7 +231,7 @@ private:
    * \param b the first operand.
    * \returns true if the operands are not equal.
    */
-  friend bool operator != (Ipv4Address const &a, Ipv4Address const &b);
+  friend bool operator!= (Ipv4Address const& a, Ipv4Address const& b);
 
   /**
    * \brief Less than to operator.
@@ -239,7 +240,7 @@ private:
    * \param b the first operand.
    * \returns true if the first operand is less than the second.
    */
-  friend bool operator < (Ipv4Address const &a, Ipv4Address const &b);
+  friend bool operator< (Ipv4Address const& a, Ipv4Address const& b);
 };
 
 /**
@@ -253,7 +254,8 @@ private:
  *
  * \see attribute_Ipv4Mask
  */
-class Ipv4Mask {
+class Ipv4Mask
+{
 public:
   /**
    * Will initialize to a garbage value (0x66666666)
@@ -268,7 +270,7 @@ public:
   /**
    * \param mask String constant either in "255.255.255.0" or "/24" format
    */
-  Ipv4Mask (char const *mask);
+  Ipv4Mask (char const* mask);
   /**
    * \param a first address to compare
    * \param b second address to compare
@@ -297,7 +299,7 @@ public:
    * The print format is in the typical "255.255.255.0"
    * \param os The output stream to which this Ipv4Address is printed
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   /**
    * \return the prefix length of mask (the yy in x.x.x.x/yy notation)
    */
@@ -322,7 +324,7 @@ public:
    * \param b the first operand.
    * \returns true if the operands are equal.
    */
-  friend bool operator == (Ipv4Mask const &a, Ipv4Mask const &b);
+  friend bool operator== (Ipv4Mask const& a, Ipv4Mask const& b);
 
   /**
    * \brief Not equal to operator.
@@ -331,8 +333,7 @@ public:
    * \param b the first operand.
    * \returns true if the operands are not equal.
    */
-  friend bool operator != (Ipv4Mask const &a, Ipv4Mask const &b);
-
+  friend bool operator!= (Ipv4Mask const& a, Ipv4Mask const& b);
 
 private:
   uint32_t m_mask; //!< IP mask
@@ -364,7 +365,7 @@ std::ostream& operator<< (std::ostream& os, Ipv4Mask const& mask);
  * \param address the address
  * \returns a reference to the stream
  */
-std::istream & operator >> (std::istream &is, Ipv4Address &address);
+std::istream& operator>> (std::istream& is, Ipv4Address& address);
 /**
  * \brief Stream extraction operator.
  *
@@ -372,19 +373,22 @@ std::istream & operator >> (std::istream &is, Ipv4Address &address);
  * \param mask the mask
  * \returns a reference to the stream
  */
-std::istream & operator >> (std::istream &is, Ipv4Mask &mask);
+std::istream& operator>> (std::istream& is, Ipv4Mask& mask);
 
-inline bool operator == (const Ipv4Address &a, const Ipv4Address &b)
+inline bool
+operator== (const Ipv4Address& a, const Ipv4Address& b)
 {
   return (a.m_address == b.m_address);
 }
 
-inline bool operator != (const Ipv4Address &a, const Ipv4Address &b)
+inline bool
+operator!= (const Ipv4Address& a, const Ipv4Address& b)
 {
   return (a.m_address != b.m_address);
 }
 
-inline bool operator < (const Ipv4Address &a, const Ipv4Address &b)
+inline bool
+operator< (const Ipv4Address& a, const Ipv4Address& b)
 {
   return (a.m_address < b.m_address);
 }
@@ -394,7 +398,8 @@ inline bool operator < (const Ipv4Address &a, const Ipv4Address &b)
  *
  * \brief Class providing an hash for IPv4 addresses
  */
-class Ipv4AddressHash {
+class Ipv4AddressHash
+{
 public:
   /**
    * \brief Returns the hash of an IPv4 address.
@@ -404,19 +409,20 @@ public:
    * This method uses std::hash rather than class Hash
    * as speed is more important than cryptographic robustness.
    */
-  size_t operator() (Ipv4Address const &x) const;
+  size_t operator() (Ipv4Address const& x) const;
 };
 
-inline bool operator == (Ipv4Mask const &a, Ipv4Mask const &b)
+inline bool
+operator== (Ipv4Mask const& a, Ipv4Mask const& b)
 {
   return (a.m_mask == b.m_mask);
 }
 
-inline bool operator != (Ipv4Mask const &a, Ipv4Mask const &b)
+inline bool
+operator!= (Ipv4Mask const& a, Ipv4Mask const& b)
 {
   return (a.m_mask != b.m_mask);
 }
-
 
 } // namespace ns3
 

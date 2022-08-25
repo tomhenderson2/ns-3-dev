@@ -24,13 +24,14 @@
 
 #include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpOptionRfc793");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionEnd);
 
-TcpOptionEnd::TcpOptionEnd () : TcpOption ()
+TcpOptionEnd::TcpOptionEnd ()
+    : TcpOption ()
 {
 }
 
@@ -42,10 +43,9 @@ TypeId
 TcpOptionEnd::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionEnd")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionEnd> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionEnd> ();
   return tid;
 }
 
@@ -56,7 +56,7 @@ TcpOptionEnd::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionEnd::Print (std::ostream &os) const
+TcpOptionEnd::Print (std::ostream& os) const
 {
   os << "EOL";
 }
@@ -96,13 +96,12 @@ TcpOptionEnd::GetKind (void) const
   return TcpOption::END;
 }
 
-
 // Tcp Option NOP
 
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionNOP);
 
 TcpOptionNOP::TcpOptionNOP ()
-  : TcpOption ()
+    : TcpOption ()
 {
 }
 
@@ -114,10 +113,9 @@ TypeId
 TcpOptionNOP::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionNOP")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionNOP> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionNOP> ();
   return tid;
 }
 
@@ -128,7 +126,7 @@ TcpOptionNOP::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionNOP::Print (std::ostream &os) const
+TcpOptionNOP::Print (std::ostream& os) const
 {
   os << "NOP";
 }
@@ -172,8 +170,8 @@ TcpOptionNOP::GetKind (void) const
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionMSS);
 
 TcpOptionMSS::TcpOptionMSS ()
-  : TcpOption (),
-    m_mss (1460)
+    : TcpOption ()
+    , m_mss (1460)
 {
 }
 
@@ -185,10 +183,9 @@ TypeId
 TcpOptionMSS::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionMSS")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionMSS> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionMSS> ();
   return tid;
 }
 
@@ -199,7 +196,7 @@ TcpOptionMSS::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionMSS::Print (std::ostream &os) const
+TcpOptionMSS::Print (std::ostream& os) const
 {
   os << "MSS:" << m_mss;
 }

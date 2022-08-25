@@ -30,8 +30,8 @@
  * ns3::TypeNameGet() function declarations.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup attributeimpl
  *
@@ -43,7 +43,8 @@ namespace ns3 {
  * \returns The type name as a string.
  */
 template <typename T>
-std::string TypeNameGet (void)
+std::string
+TypeNameGet (void)
 {
   NS_FATAL_ERROR ("Type name not defined.");
   return "unknown";

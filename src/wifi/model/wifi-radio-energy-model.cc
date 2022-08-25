@@ -18,15 +18,16 @@
  * Author: Sidharth Nabar <snabar@uw.edu>, He Wu <mdzz@u.washington.edu>
  */
 
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-#include "ns3/pointer.h"
-#include "ns3/energy-source.h"
 #include "wifi-radio-energy-model.h"
+
+#include "ns3/energy-source.h"
+#include "ns3/log.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
 #include "wifi-tx-current-model.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WifiRadioEnergyModel");
 
 NS_OBJECT_ENSURE_REGISTERED (WifiRadioEnergyModel);
@@ -34,63 +35,58 @@ NS_OBJECT_ENSURE_REGISTERED (WifiRadioEnergyModel);
 TypeId
 WifiRadioEnergyModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiRadioEnergyModel")
-    .SetParent<DeviceEnergyModel> ()
-    .SetGroupName ("Energy")
-    .AddConstructor<WifiRadioEnergyModel> ()
-    .AddAttribute ("IdleCurrentA",
-                   "The default radio Idle current in Ampere.",
-                   DoubleValue (0.273),  // idle mode = 273mA
-                   MakeDoubleAccessor (&WifiRadioEnergyModel::SetIdleCurrentA,
-                                       &WifiRadioEnergyModel::GetIdleCurrentA),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("CcaBusyCurrentA",
-                   "The default radio CCA Busy State current in Ampere.",
-                   DoubleValue (0.273),  // default to be the same as idle mode
-                   MakeDoubleAccessor (&WifiRadioEnergyModel::SetCcaBusyCurrentA,
-                                       &WifiRadioEnergyModel::GetCcaBusyCurrentA),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxCurrentA",
-                   "The radio TX current in Ampere.",
-                   DoubleValue (0.380),    // transmit at 0dBm = 380mA
-                   MakeDoubleAccessor (&WifiRadioEnergyModel::SetTxCurrentA,
-                                       &WifiRadioEnergyModel::GetTxCurrentA),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RxCurrentA",
-                   "The radio RX current in Ampere.",
-                   DoubleValue (0.313),    // receive mode = 313mA
-                   MakeDoubleAccessor (&WifiRadioEnergyModel::SetRxCurrentA,
-                                       &WifiRadioEnergyModel::GetRxCurrentA),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("SwitchingCurrentA",
-                   "The default radio Channel Switch current in Ampere.",
-                   DoubleValue (0.273),  // default to be the same as idle mode
-                   MakeDoubleAccessor (&WifiRadioEnergyModel::SetSwitchingCurrentA,
-                                       &WifiRadioEnergyModel::GetSwitchingCurrentA),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("SleepCurrentA",
-                   "The radio Sleep current in Ampere.",
-                   DoubleValue (0.033),  // sleep mode = 33mA
-                   MakeDoubleAccessor (&WifiRadioEnergyModel::SetSleepCurrentA,
-                                       &WifiRadioEnergyModel::GetSleepCurrentA),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxCurrentModel", "A pointer to the attached TX current model.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiRadioEnergyModel::m_txCurrentModel),
-                   MakePointerChecker<WifiTxCurrentModel> ())
-    .AddTraceSource ("TotalEnergyConsumption",
-                     "Total energy consumption of the radio device.",
-                     MakeTraceSourceAccessor (&WifiRadioEnergyModel::m_totalEnergyConsumption),
-                     "ns3::TracedValueCallback::Double")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiRadioEnergyModel")
+            .SetParent<DeviceEnergyModel> ()
+            .SetGroupName ("Energy")
+            .AddConstructor<WifiRadioEnergyModel> ()
+            .AddAttribute ("IdleCurrentA", "The default radio Idle current in Ampere.",
+                           DoubleValue (0.273), // idle mode = 273mA
+                           MakeDoubleAccessor (&WifiRadioEnergyModel::SetIdleCurrentA,
+                                               &WifiRadioEnergyModel::GetIdleCurrentA),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("CcaBusyCurrentA", "The default radio CCA Busy State current in Ampere.",
+                           DoubleValue (0.273), // default to be the same as idle mode
+                           MakeDoubleAccessor (&WifiRadioEnergyModel::SetCcaBusyCurrentA,
+                                               &WifiRadioEnergyModel::GetCcaBusyCurrentA),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxCurrentA", "The radio TX current in Ampere.",
+                           DoubleValue (0.380), // transmit at 0dBm = 380mA
+                           MakeDoubleAccessor (&WifiRadioEnergyModel::SetTxCurrentA,
+                                               &WifiRadioEnergyModel::GetTxCurrentA),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("RxCurrentA", "The radio RX current in Ampere.",
+                           DoubleValue (0.313), // receive mode = 313mA
+                           MakeDoubleAccessor (&WifiRadioEnergyModel::SetRxCurrentA,
+                                               &WifiRadioEnergyModel::GetRxCurrentA),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("SwitchingCurrentA",
+                           "The default radio Channel Switch current in Ampere.",
+                           DoubleValue (0.273), // default to be the same as idle mode
+                           MakeDoubleAccessor (&WifiRadioEnergyModel::SetSwitchingCurrentA,
+                                               &WifiRadioEnergyModel::GetSwitchingCurrentA),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("SleepCurrentA", "The radio Sleep current in Ampere.",
+                           DoubleValue (0.033), // sleep mode = 33mA
+                           MakeDoubleAccessor (&WifiRadioEnergyModel::SetSleepCurrentA,
+                                               &WifiRadioEnergyModel::GetSleepCurrentA),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxCurrentModel", "A pointer to the attached TX current model.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiRadioEnergyModel::m_txCurrentModel),
+                           MakePointerChecker<WifiTxCurrentModel> ())
+            .AddTraceSource (
+                "TotalEnergyConsumption", "Total energy consumption of the radio device.",
+                MakeTraceSourceAccessor (&WifiRadioEnergyModel::m_totalEnergyConsumption),
+                "ns3::TracedValueCallback::Double");
   return tid;
 }
 
 WifiRadioEnergyModel::WifiRadioEnergyModel ()
-  : m_source (0),
-    m_currentState (WifiPhyState::IDLE),
-    m_lastUpdateTime (Seconds (0.0)),
-    m_nPendingChangeState (0)
+    : m_source (0)
+    , m_currentState (WifiPhyState::IDLE)
+    , m_lastUpdateTime (Seconds (0.0))
+    , m_nPendingChangeState (0)
 {
   NS_LOG_FUNCTION (this);
   m_energyDepletionCallback.Nullify ();
@@ -98,7 +94,8 @@ WifiRadioEnergyModel::WifiRadioEnergyModel ()
   m_listener = new WifiRadioEnergyModelPhyListener;
   m_listener->SetChangeStateCallback (MakeCallback (&DeviceEnergyModel::ChangeState, this));
   // set callback for updating the TX current
-  m_listener->SetUpdateTxCurrentCallback (MakeCallback (&WifiRadioEnergyModel::SetTxCurrentFromModel, this));
+  m_listener->SetUpdateTxCurrentCallback (
+      MakeCallback (&WifiRadioEnergyModel::SetTxCurrentFromModel, this));
 }
 
 WifiRadioEnergyModel::~WifiRadioEnergyModel ()
@@ -116,7 +113,8 @@ WifiRadioEnergyModel::SetEnergySource (const Ptr<EnergySource> source)
   m_source = source;
   m_switchToOffEvent.Cancel ();
   Time durationToOff = GetMaximumTimeInState (m_currentState);
-  m_switchToOffEvent = Simulator::Schedule (durationToOff, &WifiRadioEnergyModel::ChangeState, this, WifiPhyState::OFF);
+  m_switchToOffEvent = Simulator::Schedule (durationToOff, &WifiRadioEnergyModel::ChangeState, this,
+                                            WifiPhyState::OFF);
 }
 
 double
@@ -229,8 +227,7 @@ WifiRadioEnergyModel::GetCurrentState (void) const
 }
 
 void
-WifiRadioEnergyModel::SetEnergyDepletionCallback (
-  WifiRadioEnergyDepletionCallback callback)
+WifiRadioEnergyModel::SetEnergyDepletionCallback (WifiRadioEnergyDepletionCallback callback)
 {
   NS_LOG_FUNCTION (this);
   if (callback.IsNull ())
@@ -241,8 +238,7 @@ WifiRadioEnergyModel::SetEnergyDepletionCallback (
 }
 
 void
-WifiRadioEnergyModel::SetEnergyRechargedCallback (
-  WifiRadioEnergyRechargedCallback callback)
+WifiRadioEnergyModel::SetEnergyRechargedCallback (WifiRadioEnergyRechargedCallback callback)
 {
   NS_LOG_FUNCTION (this);
   if (callback.IsNull ())
@@ -289,7 +285,7 @@ WifiRadioEnergyModel::ChangeState (int newState)
 
   if (m_nPendingChangeState > 1 && newState == WifiPhyState::OFF)
     {
-      SetWifiRadioState ((WifiPhyState) newState);
+      SetWifiRadioState ((WifiPhyState)newState);
       m_nPendingChangeState--;
       return;
     }
@@ -298,7 +294,8 @@ WifiRadioEnergyModel::ChangeState (int newState)
     {
       m_switchToOffEvent.Cancel ();
       Time durationToOff = GetMaximumTimeInState (newState);
-      m_switchToOffEvent = Simulator::Schedule (durationToOff, &WifiRadioEnergyModel::ChangeState, this, WifiPhyState::OFF);
+      m_switchToOffEvent = Simulator::Schedule (durationToOff, &WifiRadioEnergyModel::ChangeState,
+                                                this, WifiPhyState::OFF);
     }
 
   Time duration = Simulator::Now () - m_lastUpdateTime;
@@ -322,17 +319,17 @@ WifiRadioEnergyModel::ChangeState (int newState)
   // invoked that might cause a change in the Wifi PHY state (e.g., the PHY is put into SLEEP mode).
   // This in turn causes a new call to this member function, with the consequence that the previous
   // instance is resumed after the termination of the new instance. In particular, the state set
-  // by the previous instance is erroneously the final state stored in m_currentState. The check below
-  // ensures that previous instances do not change m_currentState.
+  // by the previous instance is erroneously the final state stored in m_currentState. The check
+  // below ensures that previous instances do not change m_currentState.
 
   if (m_nPendingChangeState <= 1 && m_currentState != WifiPhyState::OFF)
     {
       // update current state & last update time stamp
-      SetWifiRadioState ((WifiPhyState) newState);
+      SetWifiRadioState ((WifiPhyState)newState);
 
       // some debug message
-      NS_LOG_DEBUG ("WifiRadioEnergyModel:Total energy consumption is " <<
-                    m_totalEnergyConsumption << "J");
+      NS_LOG_DEBUG ("WifiRadioEnergyModel:Total energy consumption is " << m_totalEnergyConsumption
+                                                                        << "J");
     }
 
   m_nPendingChangeState--;
@@ -371,11 +368,12 @@ WifiRadioEnergyModel::HandleEnergyChanged (void)
     {
       m_switchToOffEvent.Cancel ();
       Time durationToOff = GetMaximumTimeInState (m_currentState);
-      m_switchToOffEvent = Simulator::Schedule (durationToOff, &WifiRadioEnergyModel::ChangeState, this, WifiPhyState::OFF);
+      m_switchToOffEvent = Simulator::Schedule (durationToOff, &WifiRadioEnergyModel::ChangeState,
+                                                this, WifiPhyState::OFF);
     }
 }
 
-WifiRadioEnergyModelPhyListener *
+WifiRadioEnergyModelPhyListener*
 WifiRadioEnergyModel::GetPhyListener (void)
 {
   NS_LOG_FUNCTION (this);
@@ -453,8 +451,8 @@ WifiRadioEnergyModel::SetWifiRadioState (const WifiPhyState state)
       stateName = "OFF";
       break;
     }
-  NS_LOG_DEBUG ("WifiRadioEnergyModel:Switching to state: " << stateName <<
-                " at time = " << Simulator::Now ());
+  NS_LOG_DEBUG ("WifiRadioEnergyModel:Switching to state: " << stateName
+                                                            << " at time = " << Simulator::Now ());
 }
 
 // -------------------------------------------------------------------------- //
@@ -472,7 +470,8 @@ WifiRadioEnergyModelPhyListener::~WifiRadioEnergyModelPhyListener ()
 }
 
 void
-WifiRadioEnergyModelPhyListener::SetChangeStateCallback (DeviceEnergyModel::ChangeStateCallback callback)
+WifiRadioEnergyModelPhyListener::SetChangeStateCallback (
+    DeviceEnergyModel::ChangeStateCallback callback)
 {
   NS_LOG_FUNCTION (this << &callback);
   NS_ASSERT (!callback.IsNull ());
@@ -537,7 +536,8 @@ WifiRadioEnergyModelPhyListener::NotifyTxStart (Time duration, double txPowerDbm
   m_changeStateCallback (WifiPhyState::TX);
   // schedule changing state back to IDLE after TX duration
   m_switchToIdleEvent.Cancel ();
-  m_switchToIdleEvent = Simulator::Schedule (duration, &WifiRadioEnergyModelPhyListener::SwitchToIdle, this);
+  m_switchToIdleEvent
+      = Simulator::Schedule (duration, &WifiRadioEnergyModelPhyListener::SwitchToIdle, this);
 }
 
 void
@@ -552,7 +552,8 @@ WifiRadioEnergyModelPhyListener::NotifyCcaBusyStart (Time duration, WifiChannelL
   m_changeStateCallback (WifiPhyState::CCA_BUSY);
   // schedule changing state back to IDLE after CCA_BUSY duration
   m_switchToIdleEvent.Cancel ();
-  m_switchToIdleEvent = Simulator::Schedule (duration, &WifiRadioEnergyModelPhyListener::SwitchToIdle, this);
+  m_switchToIdleEvent
+      = Simulator::Schedule (duration, &WifiRadioEnergyModelPhyListener::SwitchToIdle, this);
 }
 
 void
@@ -566,7 +567,8 @@ WifiRadioEnergyModelPhyListener::NotifySwitchingStart (Time duration)
   m_changeStateCallback (WifiPhyState::SWITCHING);
   // schedule changing state back to IDLE after CCA_BUSY duration
   m_switchToIdleEvent.Cancel ();
-  m_switchToIdleEvent = Simulator::Schedule (duration, &WifiRadioEnergyModelPhyListener::SwitchToIdle, this);
+  m_switchToIdleEvent
+      = Simulator::Schedule (duration, &WifiRadioEnergyModelPhyListener::SwitchToIdle, this);
 }
 
 void

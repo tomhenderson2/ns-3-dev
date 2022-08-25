@@ -20,15 +20,16 @@
 #ifndef MAC48_ADDRESS_H
 #define MAC48_ADDRESS_H
 
-#include <stdint.h>
-#include <ostream>
-#include "ns3/attribute.h"
-#include "ns3/attribute-helper.h"
 #include "ipv4-address.h"
 #include "ipv6-address.h"
+#include "ns3/attribute-helper.h"
+#include "ns3/attribute.h"
 
-namespace ns3 {
+#include <ostream>
+#include <stdint.h>
 
+namespace ns3
+{
 class Address;
 
 /**
@@ -49,7 +50,7 @@ public:
    *
    * The format of the string is "xx:xx:xx:xx:xx:xx"
    */
-  Mac48Address (const char *str);
+  Mac48Address (const char* str);
 
   /**
    * \param buffer address in network order
@@ -78,12 +79,12 @@ public:
    * type of the input address is not compatible with an
    * Mac48Address.
    */
-  static Mac48Address ConvertFrom (const Address &address);
+  static Mac48Address ConvertFrom (const Address& address);
   /**
    * \param address address to test
    * \returns true if the address matches, false otherwise.
    */
-  static bool IsMatchingType (const Address &address);
+  static bool IsMatchingType (const Address& address);
   /**
    * Allocate a new Mac48Address.
    * \returns newly allocated mac48Address
@@ -149,7 +150,7 @@ public:
    *
    * \param [in] value Current value of the Mac48Address
    */
-  typedef void (* TracedCallback)(Mac48Address value);
+  typedef void (*TracedCallback) (Mac48Address value);
 
 private:
   /**
@@ -172,7 +173,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are equal
    */
-  friend bool operator == (const Mac48Address &a, const Mac48Address &b);
+  friend bool operator== (const Mac48Address& a, const Mac48Address& b);
 
   /**
    * \brief Not equal to operator.
@@ -181,7 +182,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are not equal
    */
-  friend bool operator != (const Mac48Address &a, const Mac48Address &b);
+  friend bool operator!= (const Mac48Address& a, const Mac48Address& b);
 
   /**
    * \brief Less than operator.
@@ -190,7 +191,7 @@ private:
    * \param b the first operand
    * \returns true if the operand a is less than operand b
    */
-  friend bool operator < (const Mac48Address &a, const Mac48Address &b);
+  friend bool operator< (const Mac48Address& a, const Mac48Address& b);
 
   /**
    * \brief Stream insertion operator.
@@ -199,7 +200,7 @@ private:
    * \param address the address
    * \returns a reference to the stream
    */
-  friend std::ostream& operator<< (std::ostream& os, const Mac48Address & address);
+  friend std::ostream& operator<< (std::ostream& os, const Mac48Address& address);
 
   /**
    * \brief Stream extraction operator.
@@ -208,7 +209,7 @@ private:
    * \param address the address
    * \returns a reference to the stream
    */
-  friend std::istream& operator>> (std::istream& is, Mac48Address & address);
+  friend std::istream& operator>> (std::istream& is, Mac48Address& address);
 
   static uint64_t m_allocationIndex; //!< Address allocation index
   uint8_t m_address[6]; //!< address value
@@ -216,21 +217,24 @@ private:
 
 ATTRIBUTE_HELPER_HEADER (Mac48Address);
 
-inline bool operator == (const Mac48Address &a, const Mac48Address &b)
+inline bool
+operator== (const Mac48Address& a, const Mac48Address& b)
 {
   return memcmp (a.m_address, b.m_address, 6) == 0;
 }
-inline bool operator != (const Mac48Address &a, const Mac48Address &b)
+inline bool
+operator!= (const Mac48Address& a, const Mac48Address& b)
 {
   return memcmp (a.m_address, b.m_address, 6) != 0;
 }
-inline bool operator < (const Mac48Address &a, const Mac48Address &b)
+inline bool
+operator< (const Mac48Address& a, const Mac48Address& b)
 {
   return memcmp (a.m_address, b.m_address, 6) < 0;
 }
 
-std::ostream& operator<< (std::ostream& os, const Mac48Address & address);
-std::istream& operator>> (std::istream& is, Mac48Address & address);
+std::ostream& operator<< (std::ostream& os, const Mac48Address& address);
+std::istream& operator>> (std::istream& is, Mac48Address& address);
 
 } // namespace ns3
 

@@ -21,13 +21,13 @@
 #ifndef DEVICE_ENERGY_MODEL_H
 #define DEVICE_ENERGY_MODEL_H
 
+#include "ns3/node.h"
 #include "ns3/object.h"
 #include "ns3/ptr.h"
 #include "ns3/type-id.h"
-#include "ns3/node.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class EnergySource;
 
 /**
@@ -109,7 +109,6 @@ public:
    */
   virtual void HandleEnergyChanged (void) = 0;
 
-
 private:
   /**
    * \returns 0.0 as the current value, in Ampere.
@@ -120,9 +119,8 @@ private:
    * overwritten.
    */
   virtual double DoGetCurrentA (void) const;
-
 };
 
-}
+} // namespace ns3
 
 #endif /* DEVICE_ENERGY_MODEL_H */

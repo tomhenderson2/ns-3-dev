@@ -16,24 +16,24 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/log.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/ipv6-address.h"
-#include "ns3/address-utils.h"
-#include "ns3/nstime.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/inet6-socket-address.h"
-#include "ns3/socket.h"
-#include "ns3/udp-socket.h"
-#include "ns3/simulator.h"
-#include "ns3/socket-factory.h"
-#include "ns3/packet.h"
-#include "ns3/uinteger.h"
-
 #include "udp-echo-server.h"
 
-namespace ns3 {
+#include "ns3/address-utils.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/inet6-socket-address.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv6-address.h"
+#include "ns3/log.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/udp-socket.h"
+#include "ns3/uinteger.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("UdpEchoServerApplication");
 
 NS_OBJECT_ENSURE_REGISTERED (UdpEchoServer);
@@ -41,21 +41,20 @@ NS_OBJECT_ENSURE_REGISTERED (UdpEchoServer);
 TypeId
 UdpEchoServer::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UdpEchoServer")
-    .SetParent<Application> ()
-    .SetGroupName("Applications")
-    .AddConstructor<UdpEchoServer> ()
-    .AddAttribute ("Port", "Port on which we listen for incoming packets.",
-                   UintegerValue (9),
-                   MakeUintegerAccessor (&UdpEchoServer::m_port),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddTraceSource ("Rx", "A packet has been received",
-                     MakeTraceSourceAccessor (&UdpEchoServer::m_rxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("RxWithAddresses", "A packet has been received",
-                     MakeTraceSourceAccessor (&UdpEchoServer::m_rxTraceWithAddresses),
-                     "ns3::Packet::TwoAddressTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UdpEchoServer")
+            .SetParent<Application> ()
+            .SetGroupName ("Applications")
+            .AddConstructor<UdpEchoServer> ()
+            .AddAttribute ("Port", "Port on which we listen for incoming packets.",
+                           UintegerValue (9), MakeUintegerAccessor (&UdpEchoServer::m_port),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddTraceSource ("Rx", "A packet has been received",
+                             MakeTraceSourceAccessor (&UdpEchoServer::m_rxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("RxWithAddresses", "A packet has been received",
+                             MakeTraceSourceAccessor (&UdpEchoServer::m_rxTraceWithAddresses),
+                             "ns3::Packet::TwoAddressTracedCallback");
   return tid;
 }
 
@@ -64,7 +63,7 @@ UdpEchoServer::UdpEchoServer ()
   NS_LOG_FUNCTION (this);
 }
 
-UdpEchoServer::~UdpEchoServer()
+UdpEchoServer::~UdpEchoServer ()
 {
   NS_LOG_FUNCTION (this);
   m_socket = 0;
@@ -143,12 +142,12 @@ UdpEchoServer::StopApplication ()
   if (m_socket)
     {
       m_socket->Close ();
-      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
     }
   if (m_socket6)
     {
       m_socket6->Close ();
-      m_socket6->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+      m_socket6->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
     }
 }
 
@@ -167,15 +166,17 @@ UdpEchoServer::HandleRead (Ptr<Socket> socket)
       m_rxTraceWithAddresses (packet, from, localAddress);
       if (InetSocketAddress::IsMatchingType (from))
         {
-          NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S) << " server received " << packet->GetSize () << " bytes from " <<
-                       InetSocketAddress::ConvertFrom (from).GetIpv4 () << " port " <<
-                       InetSocketAddress::ConvertFrom (from).GetPort ());
+          NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S) << " server received "
+                                  << packet->GetSize () << " bytes from "
+                                  << InetSocketAddress::ConvertFrom (from).GetIpv4 () << " port "
+                                  << InetSocketAddress::ConvertFrom (from).GetPort ());
         }
       else if (Inet6SocketAddress::IsMatchingType (from))
         {
-          NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S) << " server received " << packet->GetSize () << " bytes from " <<
-                       Inet6SocketAddress::ConvertFrom (from).GetIpv6 () << " port " <<
-                       Inet6SocketAddress::ConvertFrom (from).GetPort ());
+          NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S) << " server received "
+                                  << packet->GetSize () << " bytes from "
+                                  << Inet6SocketAddress::ConvertFrom (from).GetIpv6 () << " port "
+                                  << Inet6SocketAddress::ConvertFrom (from).GetPort ());
         }
 
       packet->RemoveAllPacketTags ();
@@ -186,15 +187,17 @@ UdpEchoServer::HandleRead (Ptr<Socket> socket)
 
       if (InetSocketAddress::IsMatchingType (from))
         {
-          NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S) << " server sent " << packet->GetSize () << " bytes to " <<
-                       InetSocketAddress::ConvertFrom (from).GetIpv4 () << " port " <<
-                       InetSocketAddress::ConvertFrom (from).GetPort ());
+          NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S) << " server sent "
+                                  << packet->GetSize () << " bytes to "
+                                  << InetSocketAddress::ConvertFrom (from).GetIpv4 () << " port "
+                                  << InetSocketAddress::ConvertFrom (from).GetPort ());
         }
       else if (Inet6SocketAddress::IsMatchingType (from))
         {
-          NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S) << " server sent " << packet->GetSize () << " bytes to " <<
-                       Inet6SocketAddress::ConvertFrom (from).GetIpv6 () << " port " <<
-                       Inet6SocketAddress::ConvertFrom (from).GetPort ());
+          NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S) << " server sent "
+                                  << packet->GetSize () << " bytes to "
+                                  << Inet6SocketAddress::ConvertFrom (from).GetIpv6 () << " port "
+                                  << Inet6SocketAddress::ConvertFrom (from).GetPort ());
         }
     }
 }

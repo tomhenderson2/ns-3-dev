@@ -20,12 +20,12 @@
 
 #include "wifi-information-element-vector.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (WifiInformationElementVector);
 
 WifiInformationElementVector::WifiInformationElementVector ()
-  : m_maxSize (1500)
+    : m_maxSize (1500)
 {
 }
 
@@ -42,9 +42,9 @@ TypeId
 WifiInformationElementVector::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::WifiInformationElementVector")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<WifiInformationElementVector> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<WifiInformationElementVector> ();
   return tid;
 }
 
@@ -97,8 +97,8 @@ WifiInformationElementVector::DeserializeSingleIe (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   uint8_t id = i.ReadU8 ();
-  //unused: uint8_t length = i.ReadU8 ();
-  //but need side effects of read:
+  // unused: uint8_t length = i.ReadU8 ();
+  // but need side effects of read:
   i.ReadU8 ();
   Ptr<WifiInformationElement> newElement;
   switch (id)
@@ -121,7 +121,7 @@ WifiInformationElementVector::DeserializeSingleIe (Buffer::Iterator start)
 }
 
 void
-WifiInformationElementVector::Print (std::ostream & os) const
+WifiInformationElementVector::Print (std::ostream& os) const
 {
   for (IE_VECTOR::const_iterator i = m_elements.begin (); i != m_elements.end (); i++)
     {
@@ -179,23 +179,23 @@ WifiInformationElementVector::GetSize () const
 }
 
 bool
-WifiInformationElementVector::operator== (const WifiInformationElementVector & a) const
+WifiInformationElementVector::operator== (const WifiInformationElementVector& a) const
 {
   if (m_elements.size () != a.m_elements.size ())
     {
       NS_ASSERT (false);
       return false;
     }
-  //In principle we could bypass some of the faffing about (and speed
-  //the comparison) by simply serialising each IE vector into a
-  //buffer and memcmp'ing the two.
+  // In principle we could bypass some of the faffing about (and speed
+  // the comparison) by simply serialising each IE vector into a
+  // buffer and memcmp'ing the two.
   //
-  //I'm leaving it like this, however, so that there is the option of
-  //having individual Information Elements implement slightly more
-  //flexible equality operators.
+  // I'm leaving it like this, however, so that there is the option of
+  // having individual Information Elements implement slightly more
+  // flexible equality operators.
   WifiInformationElementVector::IE_VECTOR::const_iterator j = a.m_elements.begin ();
-  for (WifiInformationElementVector::IE_VECTOR::const_iterator i = m_elements.begin (); i
-       != m_elements.end (); i++, j++)
+  for (WifiInformationElementVector::IE_VECTOR::const_iterator i = m_elements.begin ();
+       i != m_elements.end (); i++, j++)
     {
       if (!(*(*i) == *(*j)))
         {
@@ -206,4 +206,4 @@ WifiInformationElementVector::operator== (const WifiInformationElementVector & a
   return true;
 }
 
-} //namespace ns3
+} // namespace ns3

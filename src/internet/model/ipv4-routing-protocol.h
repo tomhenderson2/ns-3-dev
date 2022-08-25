@@ -18,18 +18,18 @@
 #ifndef IPV4_ROUTING_PROTOCOL_H
 #define IPV4_ROUTING_PROTOCOL_H
 
-#include "ns3/packet.h"
-#include "ns3/callback.h"
-#include "ns3/object.h"
-#include "ns3/socket.h"
 #include "ipv4-header.h"
-#include "ns3/ipv4-interface-address.h"
 #include "ipv4.h"
-#include "ns3/output-stream-wrapper.h"
+#include "ns3/callback.h"
+#include "ns3/ipv4-interface-address.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/output-stream-wrapper.h"
+#include "ns3/packet.h"
+#include "ns3/socket.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Ipv4MulticastRoute;
 class Ipv4Route;
 class NetDevice;
@@ -63,16 +63,18 @@ public:
   static TypeId GetTypeId (void);
 
   /// Callback for unicast packets to be forwarded
-  typedef Callback<void, Ptr<Ipv4Route>, Ptr<const Packet>, const Ipv4Header &> UnicastForwardCallback;
+  typedef Callback<void, Ptr<Ipv4Route>, Ptr<const Packet>, const Ipv4Header&>
+      UnicastForwardCallback;
 
   /// Callback for multicast packets to be forwarded
-  typedef Callback<void, Ptr<Ipv4MulticastRoute>, Ptr<const Packet>, const Ipv4Header &> MulticastForwardCallback;
+  typedef Callback<void, Ptr<Ipv4MulticastRoute>, Ptr<const Packet>, const Ipv4Header&>
+      MulticastForwardCallback;
 
   /// Callback for packets to be locally delivered
-  typedef Callback<void, Ptr<const Packet>, const Ipv4Header &, uint32_t > LocalDeliverCallback;
+  typedef Callback<void, Ptr<const Packet>, const Ipv4Header&, uint32_t> LocalDeliverCallback;
 
   /// Callback for routing errors (e.g., no route found)
-  typedef Callback<void, Ptr<const Packet>, const Ipv4Header &, Socket::SocketErrno > ErrorCallback;
+  typedef Callback<void, Ptr<const Packet>, const Ipv4Header&, Socket::SocketErrno> ErrorCallback;
 
   /**
    * \brief Query routing cache for an existing route, for an outbound packet
@@ -94,7 +96,9 @@ public:
    *
    * \returns a code that indicates what happened in the lookup
    */
-  virtual Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr) = 0;
+  virtual Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header& header, Ptr<NetDevice> oif,
+                                      Socket::SocketErrno& sockerr)
+      = 0;
 
   /**
    * \brief Route an input packet (to be forwarded or locally delivered)
@@ -117,9 +121,10 @@ public:
    * \returns true if the Ipv4RoutingProtocol takes responsibility for
    *          forwarding or delivering the packet, false otherwise
    */
-  virtual bool RouteInput  (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const NetDevice> idev,
-                            UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                            LocalDeliverCallback lcb, ErrorCallback ecb) = 0;
+  virtual bool RouteInput (Ptr<const Packet> p, const Ipv4Header& header, Ptr<const NetDevice> idev,
+                           UnicastForwardCallback ucb, MulticastForwardCallback mcb,
+                           LocalDeliverCallback lcb, ErrorCallback ecb)
+      = 0;
 
   /**
    * \param interface the index of the interface we are being notified about
@@ -169,8 +174,8 @@ public:
    * \param stream The ostream the Routing table is printed to
    * \param unit The time unit to be used in the report
    */
-  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const = 0;
-
+  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream,
+                                  Time::Unit unit = Time::S) const = 0;
 };
 
 } // namespace ns3

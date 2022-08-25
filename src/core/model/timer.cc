@@ -18,9 +18,10 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "timer.h"
-#include "simulator.h"
-#include "simulation-singleton.h"
+
 #include "log.h"
+#include "simulation-singleton.h"
+#include "simulator.h"
 
 /**
  * \file
@@ -28,24 +29,24 @@
  * ns3::Timer implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Timer");
 
 Timer::Timer ()
-  : m_flags (CHECK_ON_DESTROY),
-    m_delay (FemtoSeconds (0)),
-    m_event (),
-    m_impl (0)
+    : m_flags (CHECK_ON_DESTROY)
+    , m_delay (FemtoSeconds (0))
+    , m_event ()
+    , m_impl (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 Timer::Timer (enum DestroyPolicy destroyPolicy)
-  : m_flags (destroyPolicy),
-    m_delay (FemtoSeconds (0)),
-    m_event (),
-    m_impl (0)
+    : m_flags (destroyPolicy)
+    , m_delay (FemtoSeconds (0))
+    , m_event ()
+    , m_impl (0)
 {
   NS_LOG_FUNCTION (this << destroyPolicy);
 }
@@ -72,7 +73,7 @@ Timer::~Timer ()
 }
 
 void
-Timer::SetDelay (const Time &time)
+Timer::SetDelay (const Time& time)
 {
   NS_LOG_FUNCTION (this << time);
   m_delay = time;
@@ -199,6 +200,4 @@ Timer::Resume (void)
   m_flags &= ~TIMER_SUSPENDED;
 }
 
-
 } // namespace ns3
-

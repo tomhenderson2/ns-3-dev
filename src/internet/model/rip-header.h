@@ -21,15 +21,15 @@
 #ifndef RIP_HEADER_H
 #define RIP_HEADER_H
 
-#include <list>
 #include "ns3/header.h"
 #include "ns3/ipv4-address.h"
-#include "ns3/packet.h"
 #include "ns3/ipv4-header.h"
+#include "ns3/packet.h"
 
+#include <list>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup rip
  * \brief Rip v2 Routing Table Entry (RTE) - see \RFC{2453}.
@@ -132,7 +132,6 @@ public:
    */
   Ipv4Address GetNextHop (void) const;
 
-
 private:
   uint16_t m_tag; //!< Route tag.
   Ipv4Address m_prefix; //!< Advertised prefix.
@@ -148,7 +147,7 @@ private:
  * \param h the Routing Table Entry
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream & os, const RipRte & h);
+std::ostream& operator<< (std::ostream& os, const RipRte& h);
 
 /**
  * \ingroup rip
@@ -248,9 +247,8 @@ private:
  * \param h the Rip header
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream & os, const RipHeader & h);
+std::ostream& operator<< (std::ostream& os, const RipHeader& h);
 
-}
+} // namespace ns3
 
 #endif /* Rip_HEADER_H */
-

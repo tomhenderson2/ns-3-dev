@@ -18,22 +18,22 @@
  * Author: Sebastien Deronne <sebastien.deronne@gmail.com>
  */
 
+#include "ns3/boolean.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/uinteger.h"
-#include "ns3/boolean.h"
 #include "ns3/enum.h"
-#include "ns3/tuple.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/udp-client-server-helper.h"
-#include "ns3/packet-sink-helper.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/ssid.h"
+#include "ns3/tuple.h"
+#include "ns3/udp-client-server-helper.h"
+#include "ns3/uinteger.h"
 #include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 // This is an example to show how to configure an IEEE 802.11 Wi-Fi
 // network where the AP and the station use different 802.11 standards.
@@ -43,14 +43,16 @@
 // adaptation algorithms. It also allows to decide whether the station,
 // the AP or both has/have traffic to send.
 //
-// Example for an IEEE 802.11ac station sending traffic to an 802.11a AP using Ideal rate adaptation algorithm:
+// Example for an IEEE 802.11ac station sending traffic to an 802.11a AP using Ideal rate adaptation
+// algorithm:
 // ./ns3 run "wifi-backward-compatibility --apVersion=80211a --staVersion=80211ac --staRaa=Ideal"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("wifi-backward-compatibility");
 
-std::pair<WifiStandard, WifiPhyBand> ConvertStringToStandardAndBand (std::string version)
+std::pair<WifiStandard, WifiPhyBand>
+ConvertStringToStandardAndBand (std::string version)
 {
   WifiStandard standard = WIFI_STANDARD_80211a;
   WifiPhyBand band = WIFI_PHY_BAND_5GHZ;
@@ -99,13 +101,14 @@ std::pair<WifiStandard, WifiPhyBand> ConvertStringToStandardAndBand (std::string
       standard = WIFI_STANDARD_80211ax;
       band = WIFI_PHY_BAND_5GHZ;
     }
-  return {standard, band};
+  return { standard, band };
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-  uint32_t payloadSize = 1472; //bytes
-  double simulationTime = 10; //seconds
+  uint32_t payloadSize = 1472; // bytes
+  double simulationTime = 10; // seconds
   std::string apVersion = "80211a";
   std::string staVersion = "80211n_5GHZ";
   std::string apRaa = "Minstrel";
@@ -115,13 +118,19 @@ int main (int argc, char *argv[])
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("simulationTime", "Simulation time in seconds", simulationTime);
-  cmd.AddValue ("apVersion", "The standard version used by the AP: 80211a, 80211b, 80211g, 80211p, 80211n_2_4GHZ, 80211n_5GHZ, 80211ac, 80211ax_2_4GHZ or 80211ax_5GHZ", apVersion);
-  cmd.AddValue ("staVersion", "The standard version used by the station: 80211a, 80211b, 80211g, 80211_10MHZ, 80211_5MHZ, 80211n_2_4GHZ, 80211n_5GHZ, 80211ac, 80211ax_2_4GHZ or 80211ax_5GHZ", staVersion);
+  cmd.AddValue ("apVersion",
+                "The standard version used by the AP: 80211a, 80211b, 80211g, 80211p, "
+                "80211n_2_4GHZ, 80211n_5GHZ, 80211ac, 80211ax_2_4GHZ or 80211ax_5GHZ",
+                apVersion);
+  cmd.AddValue ("staVersion",
+                "The standard version used by the station: 80211a, 80211b, 80211g, 80211_10MHZ, "
+                "80211_5MHZ, 80211n_2_4GHZ, 80211n_5GHZ, 80211ac, 80211ax_2_4GHZ or 80211ax_5GHZ",
+                staVersion);
   cmd.AddValue ("apRaa", "Rate adaptation algorithm used by the AP", apRaa);
   cmd.AddValue ("staRaa", "Rate adaptation algorithm used by the station", staRaa);
   cmd.AddValue ("apHasTraffic", "Enable/disable traffic on the AP", apHasTraffic);
   cmd.AddValue ("staHasTraffic", "Enable/disable traffic on the station", staHasTraffic);
-  cmd.Parse (argc,argv);
+  cmd.Parse (argc, argv);
 
   NodeContainer wifiStaNode;
   wifiStaNode.Create (1);
@@ -141,13 +150,11 @@ int main (int argc, char *argv[])
   wifi.SetStandard (staStandard);
   wifi.SetRemoteStationManager ("ns3::" + staRaa + "WifiManager");
 
-  mac.SetType ("ns3::StaWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid));
+  mac.SetType ("ns3::StaWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid));
 
-  //Workaround needed as long as we do not fully support channel bonding
+  // Workaround needed as long as we do not fully support channel bonding
   uint16_t width = (staVersion == "80211ac" ? 20 : 0);
-  channelValue.Set (WifiPhy::ChannelTuple {0, width, staBand, 0});
+  channelValue.Set (WifiPhy::ChannelTuple{ 0, width, staBand, 0 });
   phy.Set ("ChannelSettings", channelValue);
 
   NetDeviceContainer staDevice;
@@ -157,13 +164,11 @@ int main (int argc, char *argv[])
   wifi.SetStandard (apStandard);
   wifi.SetRemoteStationManager ("ns3::" + apRaa + "WifiManager");
 
-  mac.SetType ("ns3::ApWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid));
+  mac.SetType ("ns3::ApWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid));
 
-  //Workaround needed as long as we do not fully support channel bonding
+  // Workaround needed as long as we do not fully support channel bonding
   width = (apVersion == "80211ac" ? 20 : 0);
-  channelValue.Set (WifiPhy::ChannelTuple {0, width, apBand, 0});
+  channelValue.Set (WifiPhy::ChannelTuple{ 0, width, apBand, 0 });
   phy.Set ("ChannelSettings", channelValue);
 
   NetDeviceContainer apDevice;
@@ -204,8 +209,8 @@ int main (int argc, char *argv[])
     {
       UdpClientHelper apClient (staNodeInterface.GetAddress (0), 5001);
       apClient.SetAttribute ("MaxPackets", UintegerValue (4294967295u));
-      apClient.SetAttribute ("Interval", TimeValue (Time ("0.00001"))); //packets/s
-      apClient.SetAttribute ("PacketSize", UintegerValue (payloadSize)); //bytes
+      apClient.SetAttribute ("Interval", TimeValue (Time ("0.00001"))); // packets/s
+      apClient.SetAttribute ("PacketSize", UintegerValue (payloadSize)); // bytes
       ApplicationContainer apClientApp = apClient.Install (wifiApNode.Get (0));
       apClientApp.Start (Seconds (1.0));
       apClientApp.Stop (Seconds (simulationTime + 1));
@@ -215,8 +220,8 @@ int main (int argc, char *argv[])
     {
       UdpClientHelper staClient (apNodeInterface.GetAddress (0), 9);
       staClient.SetAttribute ("MaxPackets", UintegerValue (4294967295u));
-      staClient.SetAttribute ("Interval", TimeValue (Time ("0.00001"))); //packets/s
-      staClient.SetAttribute ("PacketSize", UintegerValue (payloadSize)); //bytes
+      staClient.SetAttribute ("Interval", TimeValue (Time ("0.00001"))); // packets/s
+      staClient.SetAttribute ("PacketSize", UintegerValue (payloadSize)); // bytes
       ApplicationContainer staClientApp = staClient.Install (wifiStaNode.Get (0));
       staClientApp.Start (Seconds (1.0));
       staClientApp.Stop (Seconds (simulationTime + 1));
@@ -233,22 +238,22 @@ int main (int argc, char *argv[])
   if (apHasTraffic)
     {
       rxBytes = payloadSize * DynamicCast<UdpServer> (staServerApp.Get (0))->GetReceived ();
-      throughput = (rxBytes * 8) / (simulationTime * 1000000.0); //Mbit/s
+      throughput = (rxBytes * 8) / (simulationTime * 1000000.0); // Mbit/s
       std::cout << "AP Throughput: " << throughput << " Mbit/s" << std::endl;
       if (throughput == 0)
-      {
-        error = true;
-      }
+        {
+          error = true;
+        }
     }
   if (staHasTraffic)
     {
       rxBytes = payloadSize * DynamicCast<UdpServer> (apServerApp.Get (0))->GetReceived ();
-      throughput = (rxBytes * 8) / (simulationTime * 1000000.0); //Mbit/s
+      throughput = (rxBytes * 8) / (simulationTime * 1000000.0); // Mbit/s
       std::cout << "STA Throughput: " << throughput << " Mbit/s" << std::endl;
       if (throughput == 0)
-      {
-        error = true;
-      }
+        {
+          error = true;
+        }
     }
 
   Simulator::Destroy ();

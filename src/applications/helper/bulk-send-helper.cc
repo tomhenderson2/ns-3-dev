@@ -21,13 +21,14 @@
  */
 
 #include "bulk-send-helper.h"
+
 #include "ns3/inet-socket-address.h"
+#include "ns3/names.h"
 #include "ns3/packet-socket-address.h"
 #include "ns3/string.h"
-#include "ns3/names.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 BulkSendHelper::BulkSendHelper (std::string protocol, Address address)
 {
   m_factory.SetTypeId ("ns3::BulkSendApplication");
@@ -36,7 +37,7 @@ BulkSendHelper::BulkSendHelper (std::string protocol, Address address)
 }
 
 void
-BulkSendHelper::SetAttribute (std::string name, const AttributeValue &value)
+BulkSendHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }

@@ -21,13 +21,11 @@
 #ifndef ANTENNA_MODEL_H
 #define ANTENNA_MODEL_H
 
-
-#include <ns3/object.h>
 #include <ns3/angles.h>
+#include <ns3/object.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \defgroup antenna Antenna module
  * \brief This module contains several antenna
@@ -55,8 +53,6 @@ namespace ns3 {
 class AntennaModel : public Object
 {
 public:
-
-
   AntennaModel ();
   virtual ~AntennaModel ();
 
@@ -65,7 +61,6 @@ public:
    * \return The object TypeId.
    */
   static TypeId GetTypeId ();
-
 
   /**
    * this method is expected to be re-implemented by each antenna model
@@ -79,10 +74,7 @@ public:
    * the antenna is expected to be included in the gain value.
    */
   virtual double GetGainDb (Angles a) = 0;
-
 };
-
-
 
 } // namespace ns3
 

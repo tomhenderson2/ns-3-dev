@@ -18,28 +18,27 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-
 #include "command-line.h"
-#include "des-metrics.h"
-#include "log.h"
+
 #include "config.h"
+#include "des-metrics.h"
 #include "global-value.h"
+#include "log.h"
+#include "string.h"
 #include "system-path.h"
 #include "type-id.h"
-#include "string.h"
 
-#if defined (ENABLE_BUILD_VERSION)
+#if defined(ENABLE_BUILD_VERSION)
 #include "version.h"
 #endif
 
-#include <algorithm>  // transform
-#include <cctype>     // tolower
-#include <cstdlib>    // exit, getenv
-#include <cstring>    // strlen
-#include <iomanip>    // setw, boolalpha
+#include <algorithm> // transform
+#include <cctype> // tolower
+#include <cstdlib> // exit, getenv
+#include <cstring> // strlen
+#include <iomanip> // setw, boolalpha
 #include <set>
 #include <sstream>
-
 
 /**
  * \file
@@ -48,7 +47,8 @@
  */
 
 /** CommandLine anonymous namespace. */
-namespace {
+namespace
+{
 /**
  * HTML-encode a string, for PrintDoxygenUsage().
  * Usage and help strings, which are intended for text-only display,
@@ -58,75 +58,83 @@ namespace {
  * \returns The HTML-encoded version.
  */
 std::string
-Encode (const std::string & source)
+Encode (const std::string& source)
 {
   std::string buffer;
   buffer.reserve (1.1 * source.size ());
 
-  for(size_t pos = 0; pos != source.size (); ++pos)
+  for (size_t pos = 0; pos != source.size (); ++pos)
     {
       /* *NS_CHECK_STYLE_OFF* */
       switch (source[pos])
         {
-        case '&':  buffer.append ("&amp;");          break;
-        case '\"': buffer.append ("&quot;");         break;
-        case '\'': buffer.append ("&apos;");         break;
+        case '&':
+          buffer.append ("&amp;");
+          break;
+        case '\"':
+          buffer.append ("&quot;");
+          break;
+        case '\'':
+          buffer.append ("&apos;");
+          break;
           // case '>':  buffer.append ("&gt;");           break;
 
-        case '<':  {
-          // Special case:
-          // "...blah <file..." is not allowed
-          // "...foo<bar..."  is allowed
-          if (buffer.back () == ' ')
-            {
-              buffer.append ("&lt;");
-            }
-          else
-            {
-              buffer.append ("<");
-            }
+        case '<':
+          {
+            // Special case:
+            // "...blah <file..." is not allowed
+            // "...foo<bar..."  is allowed
+            if (buffer.back () == ' ')
+              {
+                buffer.append ("&lt;");
+              }
+            else
+              {
+                buffer.append ("<");
+              }
 
+            break;
+          }
+
+        default:
+          buffer.append (&source[pos], 1);
           break;
-        }
-
-        default:   buffer.append (&source[pos], 1);  break;
         }
       /* *NS_CHECK_STYLE_ON* */
     }
   return buffer;
 }
 
-}  // anonymous namespace
+} // anonymous namespace
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("CommandLine");
 
 CommandLine::CommandLine ()
-  : m_NNonOptions (0),
-    m_nonOptionCount (0),
-    m_usage (),
-    m_shortName ()
+    : m_NNonOptions (0)
+    , m_nonOptionCount (0)
+    , m_usage ()
+    , m_shortName ()
 {
   NS_LOG_FUNCTION (this);
 }
 CommandLine::CommandLine (const std::string filename)
-  : m_NNonOptions (0),
-    m_nonOptionCount (0),
-    m_usage ()
+    : m_NNonOptions (0)
+    , m_nonOptionCount (0)
+    , m_usage ()
 {
   NS_LOG_FUNCTION (this << filename);
   std::string basename = SystemPath::Split (filename).back ();
   m_shortName = basename.substr (0, basename.rfind (".cc"));
 }
 
-CommandLine::CommandLine (const CommandLine &cmd)
+CommandLine::CommandLine (const CommandLine& cmd)
 {
   Copy (cmd);
 }
-CommandLine &
-CommandLine::operator = (const CommandLine &cmd)
+CommandLine&
+CommandLine::operator= (const CommandLine& cmd)
 {
   Clear ();
   Copy (cmd);
@@ -138,7 +146,7 @@ CommandLine::~CommandLine ()
   Clear ();
 }
 void
-CommandLine::Copy (const CommandLine &cmd)
+CommandLine::Copy (const CommandLine& cmd)
 {
   NS_LOG_FUNCTION (&cmd);
 
@@ -147,8 +155,8 @@ CommandLine::Copy (const CommandLine &cmd)
 
   m_NNonOptions = cmd.m_NNonOptions;
   m_nonOptionCount = 0;
-  m_usage       = cmd.m_usage;
-  m_shortName   = cmd.m_shortName;
+  m_usage = cmd.m_usage;
+  m_shortName = cmd.m_shortName;
 }
 void
 CommandLine::Clear (void)
@@ -166,8 +174,8 @@ CommandLine::Clear (void)
   m_options.clear ();
   m_nonOptions.clear ();
   m_NNonOptions = 0;
-  m_usage       = "";
-  m_shortName   = "";
+  m_usage = "";
+  m_shortName = "";
 }
 
 void
@@ -198,9 +206,9 @@ CommandLine::Parse (std::vector<std::string> args)
 
   if (args.size () > 0)
     {
-      args.erase (args.begin ());  // discard the program name
+      args.erase (args.begin ()); // discard the program name
 
-      for (const auto & param : args)
+      for (const auto& param : args)
         {
           if (HandleOption (param))
             {
@@ -213,20 +221,17 @@ CommandLine::Parse (std::vector<std::string> args)
 
           // is this possible?
           NS_ASSERT_MSG (false,
-                         "unexpected error parsing command line parameter: '"
-                         << param << "'");
-
+                         "unexpected error parsing command line parameter: '" << param << "'");
         }
     }
 
 #ifdef ENABLE_DES_METRICS
   DesMetrics::Get ()->Initialize (args);
 #endif
-
 }
 
 bool
-CommandLine::HandleOption (const std::string & param) const
+CommandLine::HandleOption (const std::string& param) const
 {
   // remove leading "--" or "-"
   std::string arg = param;
@@ -267,7 +272,7 @@ CommandLine::HandleOption (const std::string & param) const
 }
 
 bool
-CommandLine::HandleNonOption (const std::string &value)
+CommandLine::HandleNonOption (const std::string& value)
 {
   NS_LOG_FUNCTION (this << value);
 
@@ -276,7 +281,7 @@ CommandLine::HandleNonOption (const std::string &value)
       // Add an unspecified non-option as a string
       NS_LOG_LOGIC ("adding StringItem, NOCount:" << m_nonOptionCount
                                                   << ", NOSize:" << m_nonOptions.size ());
-      StringItem * item = new StringItem;
+      StringItem* item = new StringItem;
       item->m_name = "extra-non-option-argument";
       item->m_help = "Extra non-option argument encountered.";
       item->m_value = value;
@@ -286,8 +291,7 @@ CommandLine::HandleNonOption (const std::string &value)
   auto i = m_nonOptions[m_nonOptionCount];
   if (!i->Parse (value))
     {
-      std::cerr << "Invalid non-option argument value "
-                << value << " for " << i->m_name
+      std::cerr << "Invalid non-option argument value " << value << " for " << i->m_name
                 << std::endl;
       PrintHelp (std::cerr);
       std::exit (1);
@@ -296,10 +300,8 @@ CommandLine::HandleNonOption (const std::string &value)
   return true;
 }
 
-
-
 void
-CommandLine::Parse (int argc, char *argv[])
+CommandLine::Parse (int argc, char* argv[])
 {
   NS_LOG_FUNCTION (this << argc);
   std::vector<std::string> args (argv, argv + argc);
@@ -307,18 +309,14 @@ CommandLine::Parse (int argc, char *argv[])
 }
 
 void
-CommandLine::PrintHelp (std::ostream &os) const
+CommandLine::PrintHelp (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this);
 
   // Hack to show just the declared non-options
-  Items nonOptions (m_nonOptions.begin (),
-                    m_nonOptions.begin () + m_NNonOptions);
-  os << m_shortName
-     << (m_options.size ()  ? " [Program Options]" : "")
-     << (nonOptions.size () ? " [Program Arguments]" : "")
-     << " [General Arguments]"
-     << std::endl;
+  Items nonOptions (m_nonOptions.begin (), m_nonOptions.begin () + m_NNonOptions);
+  os << m_shortName << (m_options.size () ? " [Program Options]" : "")
+     << (nonOptions.size () ? " [Program Arguments]" : "") << " [General Arguments]" << std::endl;
 
   if (m_usage.length ())
     {
@@ -335,7 +333,7 @@ CommandLine::PrintHelp (std::ostream &os) const
     {
       width = std::max (width, it->m_name.size ());
     }
-  width += 3;  // room for ":  " between option and help
+  width += 3; // room for ":  " between option and help
 
   if (!m_options.empty ())
     {
@@ -343,12 +341,10 @@ CommandLine::PrintHelp (std::ostream &os) const
       os << "Program Options:" << std::endl;
       for (auto i : m_options)
         {
-          os << "    --"
-             << std::left << std::setw (width) << ( i->m_name + ":")
-             << std::right
+          os << "    --" << std::left << std::setw (width) << (i->m_name + ":") << std::right
              << i->m_help;
 
-          if ( i->HasDefault ())
+          if (i->HasDefault ())
             {
               os << " [" << i->GetDefault () << "]";
             }
@@ -358,17 +354,15 @@ CommandLine::PrintHelp (std::ostream &os) const
 
   if (!nonOptions.empty ())
     {
-      width += 2;  // account for "--" added above
+      width += 2; // account for "--" added above
       os << std::endl;
       os << "Program Arguments:" << std::endl;
       for (auto i : nonOptions)
         {
-          os << "    "
-             << std::left << std::setw (width) << ( i->m_name + ":")
-             << std::right
+          os << "    " << std::left << std::setw (width) << (i->m_name + ":") << std::right
              << i->m_help;
 
-          if ( i->HasDefault ())
+          if (i->HasDefault ())
             {
               os << " [" << i->GetDefault () << "]";
             }
@@ -377,32 +371,31 @@ CommandLine::PrintHelp (std::ostream &os) const
     }
 
   os << std::endl;
-  os
-    << "General Arguments:\n"
-    << "    --PrintGlobals:              Print the list of globals.\n"
-    << "    --PrintGroups:               Print the list of groups.\n"
-    << "    --PrintGroup=[group]:        Print all TypeIds of group.\n"
-    << "    --PrintTypeIds:              Print all TypeIds.\n"
-    << "    --PrintAttributes=[typeid]:  Print all attributes of typeid.\n"
-    << "    --PrintVersion:              Print the ns-3 version.\n"
-    << "    --PrintHelp:                 Print this help message.\n"
-    << std::endl;
+  os << "General Arguments:\n"
+     << "    --PrintGlobals:              Print the list of globals.\n"
+     << "    --PrintGroups:               Print the list of groups.\n"
+     << "    --PrintGroup=[group]:        Print all TypeIds of group.\n"
+     << "    --PrintTypeIds:              Print all TypeIds.\n"
+     << "    --PrintAttributes=[typeid]:  Print all attributes of typeid.\n"
+     << "    --PrintVersion:              Print the ns-3 version.\n"
+     << "    --PrintHelp:                 Print this help message.\n"
+     << std::endl;
 }
 
-#include <unistd.h>  // getcwd
+#include <unistd.h> // getcwd
 std::string
 CommandLine::GetVersion () const
 {
-#if defined (ENABLE_BUILD_VERSION)
+#if defined(ENABLE_BUILD_VERSION)
   return Version::LongVersion ();
 #else
-  return std::string{"Build version support is not enabled, reconfigure with "
-         "--enable-build-version flag"};
+  return std::string{ "Build version support is not enabled, reconfigure with "
+                      "--enable-build-version flag" };
 #endif
 }
 
 void
-CommandLine::PrintVersion (std::ostream & os) const
+CommandLine::PrintVersion (std::ostream& os) const
 {
   os << GetVersion () << std::endl;
 }
@@ -412,7 +405,7 @@ CommandLine::PrintDoxygenUsage (void) const
 {
   NS_LOG_FUNCTION (this);
 
-  const char * envVar = std::getenv ("NS_COMMANDLINE_INTROSPECTION");
+  const char* envVar = std::getenv ("NS_COMMANDLINE_INTROSPECTION");
   if (envVar == 0 || std::strlen (envVar) == 0)
     {
       return;
@@ -425,8 +418,7 @@ CommandLine::PrintDoxygenUsage (void) const
     }
 
   // Hack to show just the declared non-options
-  Items nonOptions (m_nonOptions.begin (),
-                    m_nonOptions.begin () + m_NNonOptions);
+  Items nonOptions (m_nonOptions.begin (), m_nonOptions.begin () + m_NNonOptions);
 
   std::string outf = SystemPath::Append (std::string (envVar), m_shortName + ".command-line");
 
@@ -436,25 +428,22 @@ CommandLine::PrintDoxygenUsage (void) const
 
   os << "/**\n \\file " << m_shortName << ".cc\n"
      << "<h3>Usage</h3>\n"
-     << "<code>$ ./ns3 run \"" << m_shortName
-     << (m_options.size ()  ? " [Program Options]" : "")
-     << (nonOptions.size () ? " [Program Arguments]" : "")
-     << "\"</code>\n";
+     << "<code>$ ./ns3 run \"" << m_shortName << (m_options.size () ? " [Program Options]" : "")
+     << (nonOptions.size () ? " [Program Arguments]" : "") << "\"</code>\n";
 
   if (m_usage.length ())
     {
       os << Encode (m_usage) << "\n";
     }
 
-  auto listOptions = [&os](Items items, std::string pre)
-  {
+  auto listOptions = [&os] (Items items, std::string pre) {
     os << "<dl>\n";
     for (const auto i : items)
       {
         os << "  <dt>" << pre << i->m_name << " </dt>\n"
            << "    <dd>" << Encode (i->m_help);
 
-        if ( i->HasDefault ())
+        if (i->HasDefault ())
           {
             os << " [" << Encode (i->GetDefault ()) << "]";
           }
@@ -485,7 +474,7 @@ CommandLine::PrintDoxygenUsage (void) const
 }
 
 void
-CommandLine::PrintGlobals (std::ostream &os) const
+CommandLine::PrintGlobals (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -494,7 +483,7 @@ CommandLine::PrintGlobals (std::ostream &os) const
   // Sort output
   std::vector<std::string> globals;
 
-  for (auto i = GlobalValue::Begin(); i != GlobalValue::End(); ++i)
+  for (auto i = GlobalValue::Begin (); i != GlobalValue::End (); ++i)
     {
       std::stringstream ss;
       ss << "    --" << (*i)->GetName () << "=[";
@@ -506,14 +495,15 @@ CommandLine::PrintGlobals (std::ostream &os) const
       globals.push_back (ss.str ());
     }
   std::sort (globals.begin (), globals.end ());
-  for (const auto & s : globals)
+  for (const auto& s : globals)
     {
       os << s;
     }
 }
 
 void
-CommandLine::PrintAttributeList (std::ostream &os, const TypeId tid, std::stringstream & header) const
+CommandLine::PrintAttributeList (std::ostream& os, const TypeId tid,
+                                 std::stringstream& header) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -521,7 +511,7 @@ CommandLine::PrintAttributeList (std::ostream &os, const TypeId tid, std::string
     {
       return;
     }
-  os << header.str() << "\n";
+  os << header.str () << "\n";
   // To sort output
   std::vector<std::string> attributes;
 
@@ -535,14 +525,14 @@ CommandLine::PrintAttributeList (std::ostream &os, const TypeId tid, std::string
       attributes.push_back (ss.str ());
     }
   std::sort (attributes.begin (), attributes.end ());
-  for (const auto & s : attributes)
+  for (const auto& s : attributes)
     {
       os << s;
     }
 }
 
 void
-CommandLine::PrintAttributes (std::ostream &os, const std::string &type) const
+CommandLine::PrintAttributes (std::ostream& os, const std::string& type) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -555,9 +545,9 @@ CommandLine::PrintAttributes (std::ostream &os, const std::string &type) const
   std::stringstream header;
   header << "Attributes for TypeId " << tid.GetName ();
   PrintAttributeList (os, tid, header);
-  header.str("");
+  header.str ("");
 
-  //Parent Attributes
+  // Parent Attributes
   if (tid.GetParent () != tid)
     {
       TypeId tmp = tid.GetParent ();
@@ -565,15 +555,14 @@ CommandLine::PrintAttributes (std::ostream &os, const std::string &type) const
         {
           header << "Attributes defined in parent class " << tmp.GetName ();
           PrintAttributeList (os, tmp, header);
-          header.str("");
+          header.str ("");
           tmp = tmp.GetParent ();
         }
     }
 }
 
-
 void
-CommandLine::PrintGroup (std::ostream &os, const std::string &group) const
+CommandLine::PrintGroup (std::ostream& os, const std::string& group) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -593,14 +582,14 @@ CommandLine::PrintGroup (std::ostream &os, const std::string &group) const
       groupTypes.push_back (ss.str ());
     }
   std::sort (groupTypes.begin (), groupTypes.end ());
-  for (const auto & s : groupTypes)
+  for (const auto& s : groupTypes)
     {
       os << s;
     }
 }
 
 void
-CommandLine::PrintTypeIds (std::ostream &os) const
+CommandLine::PrintTypeIds (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this);
   os << "Registered TypeIds:" << std::endl;
@@ -616,14 +605,14 @@ CommandLine::PrintTypeIds (std::ostream &os) const
       types.push_back (ss.str ());
     }
   std::sort (types.begin (), types.end ());
-  for (const auto & s : types)
+  for (const auto& s : types)
     {
       os << s;
     }
 }
 
 void
-CommandLine::PrintGroups (std::ostream &os) const
+CommandLine::PrintGroups (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -636,14 +625,14 @@ CommandLine::PrintGroups (std::ostream &os) const
 
   os << "Registered TypeId groups:" << std::endl;
   // Sets are already sorted
-  for (const auto & s : groups)
+  for (const auto& s : groups)
     {
       os << "    " << s << std::endl;
     }
 }
 
 void
-CommandLine::HandleArgument (const std::string &name, const std::string &value) const
+CommandLine::HandleArgument (const std::string& name, const std::string& value) const
 {
   NS_LOG_FUNCTION (this << name << value);
 
@@ -658,7 +647,7 @@ CommandLine::HandleArgument (const std::string &name, const std::string &value) 
     }
   if (name == "PrintVersion" || name == "version")
     {
-      //Print the version, then exit the program
+      // Print the version, then exit the program
       PrintVersion (std::cout);
       std::exit (0);
     }
@@ -700,8 +689,7 @@ CommandLine::HandleArgument (const std::string &name, const std::string &value) 
             {
               if (!i->Parse (value))
                 {
-                  std::cerr << "Invalid argument value: "
-                            << name << "=" << value << std::endl;
+                  std::cerr << "Invalid argument value: " << name << "=" << value << std::endl;
                   PrintHelp (std::cerr);
                   std::exit (1);
                 }
@@ -716,8 +704,7 @@ CommandLine::HandleArgument (const std::string &name, const std::string &value) 
   if (!Config::SetGlobalFailSafe (name, StringValue (value))
       && !Config::SetDefaultFailSafe (name, StringValue (value)))
     {
-      std::cerr << "Invalid command-line arguments: --"
-                << name << "=" << value << std::endl;
+      std::cerr << "Invalid command-line arguments: --" << name << "=" << value << std::endl;
       PrintHelp (std::cerr);
       std::exit (1);
     }
@@ -744,14 +731,13 @@ CommandLine::CallbackItem::Parse (const std::string value)
 }
 
 void
-CommandLine::AddValue (const std::string &name,
-                       const std::string &help,
+CommandLine::AddValue (const std::string& name, const std::string& help,
                        ns3::Callback<bool, std::string> callback,
                        std::string defaultValue /* = "" */)
 
 {
   NS_LOG_FUNCTION (this << &name << &help << &callback);
-  CallbackItem *item = new CallbackItem ();
+  CallbackItem* item = new CallbackItem ();
   item->m_name = name;
   item->m_help = help;
   item->m_callback = callback;
@@ -760,8 +746,7 @@ CommandLine::AddValue (const std::string &name,
 }
 
 void
-CommandLine::AddValue (const std::string &name,
-                       const std::string &attributePath)
+CommandLine::AddValue (const std::string& name, const std::string& attributePath)
 {
   NS_LOG_FUNCTION (this << name << attributePath);
   // Attribute name is last token
@@ -783,12 +768,10 @@ CommandLine::AddValue (const std::string &name,
     }
 
   std::stringstream ss;
-  ss << info.help
-     << " (" << attributePath << ") ["
+  ss << info.help << " (" << attributePath << ") ["
      << info.initialValue->SerializeToString (info.checker) << "]";
 
-  AddValue (name, ss.str (),
-            MakeBoundCallback (CommandLine::HandleAttribute, attributePath));
+  AddValue (name, ss.str (), MakeBoundCallback (CommandLine::HandleAttribute, attributePath));
 }
 
 std::string
@@ -798,7 +781,7 @@ CommandLine::GetExtraNonOption (std::size_t i) const
 
   if (m_nonOptions.size () >= i + m_NNonOptions)
     {
-      auto ip = dynamic_cast<StringItem *> (m_nonOptions[i + m_NNonOptions]);
+      auto ip = dynamic_cast<StringItem*> (m_nonOptions[i + m_NNonOptions]);
       if (ip != NULL)
         {
           value = ip->m_value;
@@ -820,11 +803,9 @@ CommandLine::GetNExtraNonOptions (void) const
     }
 }
 
-
 /* static */
 bool
-CommandLine::HandleAttribute (const std::string name,
-                              const std::string value)
+CommandLine::HandleAttribute (const std::string name, const std::string value)
 {
   bool success = true;
   if (!Config::SetGlobalFailSafe (name, StringValue (value))
@@ -834,7 +815,6 @@ CommandLine::HandleAttribute (const std::string name,
     }
   return success;
 }
-
 
 bool
 CommandLine::Item::HasDefault () const
@@ -863,7 +843,7 @@ CommandLine::StringItem::GetDefault (void) const
 
 template <>
 std::string
-CommandLineHelper::GetDefault<bool> (const bool & val)
+CommandLineHelper::GetDefault<bool> (const bool& val)
 {
   std::ostringstream oss;
   oss << std::boolalpha << val;
@@ -872,22 +852,22 @@ CommandLineHelper::GetDefault<bool> (const bool & val)
 
 template <>
 bool
-CommandLineHelper::UserItemParse<bool> (const std::string value, bool & val)
+CommandLineHelper::UserItemParse<bool> (const std::string value, bool& val)
 {
   std::string src = value;
   std::transform (src.begin (), src.end (), src.begin (),
-                  [](char c) {return static_cast<char> (std::tolower (c)); });
+                  [] (char c) { return static_cast<char> (std::tolower (c)); });
   if (src.length () == 0)
     {
       val = !val;
       return true;
     }
-  else if ( (src == "true") || (src == "t") )
+  else if ((src == "true") || (src == "t"))
     {
       val = true;
       return true;
     }
-  else if ( (src == "false") || (src == "f") )
+  else if ((src == "false") || (src == "f"))
     {
       val = false;
       return true;
@@ -903,7 +883,7 @@ CommandLineHelper::UserItemParse<bool> (const std::string value, bool & val)
 
 template <>
 std::string
-CommandLineHelper::GetDefault<Time> (const Time & val)
+CommandLineHelper::GetDefault<Time> (const Time& val)
 {
   std::ostringstream oss;
   oss << val.As ();
@@ -912,7 +892,7 @@ CommandLineHelper::GetDefault<Time> (const Time & val)
 
 template <>
 bool
-CommandLineHelper::UserItemParse<uint8_t> (const std::string value, uint8_t & val)
+CommandLineHelper::UserItemParse<uint8_t> (const std::string value, uint8_t& val)
 {
   uint8_t oldVal = val;
   long newVal;
@@ -921,13 +901,13 @@ CommandLineHelper::UserItemParse<uint8_t> (const std::string value, uint8_t & va
     {
       newVal = std::stoi (value);
     }
-  catch (std::invalid_argument & ia)
+  catch (std::invalid_argument& ia)
     {
       NS_LOG_WARN ("invalid argument: " << ia.what ());
       val = oldVal;
       return false;
     }
-  catch (std::out_of_range & oor)
+  catch (std::out_of_range& oor)
     {
       NS_LOG_WARN ("out of range: " << oor.what ());
       val = oldVal;
@@ -941,9 +921,8 @@ CommandLineHelper::UserItemParse<uint8_t> (const std::string value, uint8_t & va
   return true;
 }
 
-
-std::ostream &
-operator << (std::ostream & os, const CommandLine & cmd)
+std::ostream&
+operator<< (std::ostream& os, const CommandLine& cmd)
 {
   cmd.PrintHelp (os);
   return os;

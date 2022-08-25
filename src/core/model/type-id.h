@@ -20,15 +20,16 @@
 #ifndef TYPE_ID_H
 #define TYPE_ID_H
 
-#include "attribute.h"
 #include "attribute-accessor-helper.h"
-#include "trace-source-accessor.h"
 #include "attribute-helper.h"
+#include "attribute.h"
 #include "callback.h"
 #include "deprecated.h"
 #include "hash.h"
-#include <string>
+#include "trace-source-accessor.h"
+
 #include <stdint.h>
+#include <string>
 
 /**
  * \file
@@ -36,8 +37,8 @@
  * ns3::TypeId declaration; inline and template implementations.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 class ObjectBase;
 
 /**
@@ -64,14 +65,15 @@ public:
     ATTR_GET = 1 << 0, /**< The attribute can be read */
     ATTR_SET = 1 << 1, /**< The attribute can be written */
     ATTR_CONSTRUCT = 1 << 2, /**< The attribute can be written at construction-time */
-    ATTR_SGC = ATTR_GET | ATTR_SET | ATTR_CONSTRUCT, /**< The attribute can be read, and written at any time */
+    ATTR_SGC = ATTR_GET | ATTR_SET
+               | ATTR_CONSTRUCT, /**< The attribute can be read, and written at any time */
   };
   /** The level of support or deprecation for attributes or trace sources. */
   enum SupportLevel
   {
-    SUPPORTED,   /**< Attribute or trace source is currently used. */
-    DEPRECATED,  /**< Attribute or trace source is deprecated; user is warned. */
-    OBSOLETE     /**< Attribute or trace source is not used anymore; simulation fails. */
+    SUPPORTED, /**< Attribute or trace source is currently used. */
+    DEPRECATED, /**< Attribute or trace source is deprecated; user is warned. */
+    OBSOLETE /**< Attribute or trace source is not used anymore; simulation fails. */
   };
   /** Attribute implementation. */
   struct AttributeInformation
@@ -133,7 +135,7 @@ public:
    *              result of this function should be stored.
    * \returns \c true if the requested name was found.
    */
-  static bool LookupByNameFailSafe (std::string name, TypeId *tid);
+  static bool LookupByNameFailSafe (std::string name, TypeId* tid);
   /**
    * Get a TypeId by hash.
    *
@@ -152,7 +154,7 @@ public:
    *              result of this function should be stored.
    * \returns \c true if the requested hash was found.
    */
-  static bool LookupByHashFailSafe (hash_t hash, TypeId *tid);
+  static bool LookupByHashFailSafe (hash_t hash, TypeId* tid);
 
   /**
    * Get the number of registered TypeIds.
@@ -176,7 +178,7 @@ public:
    * No two instances can share the same name. The name is expected to be
    * the full c++ typename of associated c++ object.
    */
-  explicit TypeId (const std::string &name);
+  explicit TypeId (const std::string& name);
 
   /**
    * Get the parent of this TypeId.
@@ -272,7 +274,7 @@ public:
    * \returns A callback which can be used to instantiate an object
    *          of this type.
    */
-  Callback<ObjectBase *> GetConstructor (void) const;
+  Callback<ObjectBase*> GetConstructor (void) const;
 
   /**
    * Check if this TypeId should not be listed in documentation.
@@ -280,7 +282,6 @@ public:
    * \returns \c true if this TypeId should be hidden from the user.
    */
   bool MustHideFromDocumentation (void) const;
-
 
   /**
    * Get the number of Trace sources.
@@ -378,13 +379,9 @@ public:
    *             See test file type-id-test-suite.cc for examples.
    * \returns This TypeId instance
    */
-  TypeId AddAttribute (std::string name,
-                       std::string help,
-                       const AttributeValue &initialValue,
-                       Ptr<const AttributeAccessor> accessor,
-                       Ptr<const AttributeChecker> checker,
-                       SupportLevel supportLevel = SUPPORTED,
-                       const std::string &supportMsg = "");
+  TypeId AddAttribute (std::string name, std::string help, const AttributeValue& initialValue,
+                       Ptr<const AttributeAccessor> accessor, Ptr<const AttributeChecker> checker,
+                       SupportLevel supportLevel = SUPPORTED, const std::string& supportMsg = "");
 
   /**
    * Set the initial value of an Attribute.
@@ -393,8 +390,7 @@ public:
    * \param [in] initialValue The new initial value to use for this attribute.
    * \returns \c true if the call was successfully.
    */
-  bool SetAttributeInitialValue (std::size_t i,
-                                 Ptr<const AttributeValue> initialValue);
+  bool SetAttributeInitialValue (std::size_t i, Ptr<const AttributeValue> initialValue);
 
   /**
    * Record in this TypeId the fact that a new attribute exists.
@@ -418,14 +414,10 @@ public:
    *             or that the functionality is no longer supported.
    * \returns This TypeId instance
    */
-  TypeId AddAttribute (std::string name,
-                       std::string help,
-                       uint32_t flags,
-                       const AttributeValue &initialValue,
-                       Ptr<const AttributeAccessor> accessor,
-                       Ptr<const AttributeChecker> checker,
-                       SupportLevel supportLevel = SUPPORTED,
-                       const std::string &supportMsg = "");
+  TypeId AddAttribute (std::string name, std::string help, uint32_t flags,
+                       const AttributeValue& initialValue, Ptr<const AttributeAccessor> accessor,
+                       Ptr<const AttributeChecker> checker, SupportLevel supportLevel = SUPPORTED,
+                       const std::string& supportMsg = "");
 
   /**
    * Record a new TraceSource.
@@ -449,12 +441,9 @@ public:
    *             See test file type-id-test-suite.cc for examples.
    * \returns This TypeId instance.
    */
-  TypeId AddTraceSource (std::string name,
-                         std::string help,
-                         Ptr<const TraceSourceAccessor> accessor,
-                         std::string callback,
-                         SupportLevel supportLevel = SUPPORTED,
-                         const std::string &supportMsg = "");
+  TypeId AddTraceSource (std::string name, std::string help,
+                         Ptr<const TraceSourceAccessor> accessor, std::string callback,
+                         SupportLevel supportLevel = SUPPORTED, const std::string& supportMsg = "");
 
   /**
    * Hide this TypeId from documentation.
@@ -471,7 +460,7 @@ public:
    *              will be stored.
    * \returns \c true if the requested attribute could be found.
    */
-  bool LookupAttributeByName (std::string name, struct AttributeInformation *info) const;
+  bool LookupAttributeByName (std::string name, struct AttributeInformation* info) const;
   /**
    * Find a TraceSource by name.
    *
@@ -494,7 +483,8 @@ public:
    *  and disconnect trace sinks with the requested trace source on
    *  an object instance.
    */
-  Ptr<const TraceSourceAccessor> LookupTraceSourceByName (std::string name, struct TraceSourceInformation *info) const;
+  Ptr<const TraceSourceAccessor>
+  LookupTraceSourceByName (std::string name, struct TraceSourceInformation* info) const;
 
   /**
    * Get the internal id of this TypeId.
@@ -525,13 +515,13 @@ public:
    * Copy constructor.
    * \param [in] o The other TypeId.
    */
-  inline TypeId (const TypeId &o);
+  inline TypeId (const TypeId& o);
   /**
    * Assignment.
    * \param [in] o The other TypeId.
    * \returns The copied TypeId.
    */
-  inline TypeId &operator = (const TypeId &o);
+  inline TypeId& operator= (const TypeId& o);
   /** Destructor. */
   inline ~TypeId ();
 
@@ -541,9 +531,9 @@ private:
    * Standard comparison operators.
    * @{
    */
-  friend inline bool operator == (TypeId a, TypeId b);
-  friend inline bool operator != (TypeId a, TypeId b);
-  friend  bool operator <  (TypeId a, TypeId b);
+  friend inline bool operator== (TypeId a, TypeId b);
+  friend inline bool operator!= (TypeId a, TypeId b);
+  friend bool operator< (TypeId a, TypeId b);
   /**@}*/
 
   /**
@@ -556,7 +546,7 @@ private:
    *
    * \param [in] callback Callback which constructs an instance of this TypeId.
    */
-  void DoAddConstructor (Callback<ObjectBase *> callback);
+  void DoAddConstructor (Callback<ObjectBase*> callback);
 
   /** The TypeId value. */
   uint16_t m_tid;
@@ -570,7 +560,7 @@ private:
  * \param [in] tid The TypeId.
  * \returns The output stream.
  */
-std::ostream & operator << (std::ostream &os, TypeId tid);
+std::ostream& operator<< (std::ostream& os, TypeId tid);
 /**
  * \relates TypeId
  * Input Streamer.
@@ -578,49 +568,54 @@ std::ostream & operator << (std::ostream &os, TypeId tid);
  * \param [out] tid The TypeId to set from the stream.
  * \returns The input stream.
  */
-std::istream & operator >> (std::istream &is, TypeId &tid);
+std::istream& operator>> (std::istream& is, TypeId& tid);
 
 /**
-  * Comparison operator.
-  * \param [in] a One value.
-  * \param [in] b The other value.
-  * \returns The result of the comparison.
-  * @{
-  */
-inline bool operator == (TypeId a, TypeId b);
-inline bool operator != (TypeId a, TypeId b);
-bool operator <  (TypeId a, TypeId b);
+ * Comparison operator.
+ * \param [in] a One value.
+ * \param [in] b The other value.
+ * \returns The result of the comparison.
+ * @{
+ */
+inline bool operator== (TypeId a, TypeId b);
+inline bool operator!= (TypeId a, TypeId b);
+bool operator< (TypeId a, TypeId b);
 /** @} */
 
 ATTRIBUTE_HELPER_HEADER (TypeId);
 
 } // namespace ns3
 
-namespace ns3 {
-
+namespace ns3
+{
 TypeId::TypeId ()
-  : m_tid (0)
-{}
-TypeId::TypeId (const TypeId &o)
-  : m_tid (o.m_tid)
-{}
-TypeId &TypeId::operator = (const TypeId &o)
+    : m_tid (0)
+{
+}
+TypeId::TypeId (const TypeId& o)
+    : m_tid (o.m_tid)
+{
+}
+TypeId&
+TypeId::operator= (const TypeId& o)
 {
   m_tid = o.m_tid;
   return *this;
 }
 TypeId::~TypeId ()
-{}
-inline bool operator == (TypeId a, TypeId b)
+{
+}
+inline bool
+operator== (TypeId a, TypeId b)
 {
   return a.m_tid == b.m_tid;
 }
 
-inline bool operator != (TypeId a, TypeId b)
+inline bool
+operator!= (TypeId a, TypeId b)
 {
   return a.m_tid != b.m_tid;
 }
-
 
 /*************************************************************************
  *   The TypeId implementation which depends on templates
@@ -639,13 +634,14 @@ TypeId::AddConstructor (void)
 {
   struct Maker
   {
-    static ObjectBase * Create ()
+    static ObjectBase*
+    Create ()
     {
-      ObjectBase * base = new T ();
+      ObjectBase* base = new T ();
       return base;
     }
   };
-  Callback<ObjectBase *> cb = MakeCallback (&Maker::Create);
+  Callback<ObjectBase*> cb = MakeCallback (&Maker::Create);
   DoAddConstructor (cb);
   return *this;
 }

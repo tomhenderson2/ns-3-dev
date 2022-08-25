@@ -18,13 +18,13 @@
  */
 
 #include "ns3/core-config.h"
-#if !defined(INT64X64_CAIRO_H) && defined (INT64X64_USE_CAIRO) && !defined(PYTHON_SCAN)
+#if !defined(INT64X64_CAIRO_H) && defined(INT64X64_USE_CAIRO) && !defined(PYTHON_SCAN)
 /** Using the ns3::int64x64_t based on Cairo 128-bit integers. */
 #define INT64X64_CAIRO_H
 
-#include <cmath>  // pow
-
 #include "cairo-wideint-private.h"
+
+#include <cmath> // pow
 
 /**
  * \file
@@ -32,8 +32,8 @@
  * Declaration of the ns3::int64x64_t type using the Cairo implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \internal
  * The implementation documented here uses cairo 128-bit integers.
@@ -41,9 +41,9 @@ namespace ns3 {
 class int64x64_t
 {
   /// High bit of fractional part
-  static const uint64_t    HPCAIRO_MASK_HI_BIT = (((uint64_t)1) << 63);
+  static const uint64_t HPCAIRO_MASK_HI_BIT = (((uint64_t)1) << 63);
   /// Mask for fraction part
-  static const uint64_t    HP_MASK_LO = 0xffffffffffffffffULL;
+  static const uint64_t HP_MASK_LO = 0xffffffffffffffffULL;
   /**
    * Floating point value of HP_MASK_LO + 1
    * We really want:
@@ -56,7 +56,7 @@ class int64x64_t
    * when most of the implementation is inline.  Instead, we resort to
    * this define.
    */
-#define HP_MAX_64    (std::pow (2.0L, 64))
+#define HP_MAX_64 (std::pow (2.0L, 64))
 
 public:
   /**
@@ -68,9 +68,9 @@ public:
    */
   enum impl_type
   {
-    int128_impl,  //!< Native int128_t implementation.
-    cairo_impl,   //!< cairo wideint implementation
-    ld_impl,      //!< long double implementation
+    int128_impl, //!< Native int128_t implementation.
+    cairo_impl, //!< cairo wideint implementation
+    ld_impl, //!< long double implementation
   };
 
   /// Type tag for this implementation.
@@ -113,7 +113,7 @@ public:
     //   TestSuite int64x64
     const long double round = 0.5;
     flo = flo * HP_MAX_64 + round;
-    cairo_int64_t  hi = (cairo_int64_t)fhi;
+    cairo_int64_t hi = (cairo_int64_t)fhi;
     const cairo_uint64_t lo = (cairo_uint64_t)flo;
     if (flo >= HP_MAX_64)
       {
@@ -183,16 +183,18 @@ public:
    *
    * \param [in] o Value to copy.
    */
-  inline int64x64_t (const int64x64_t & o)
-    : _v (o._v)
-  {}
+  inline int64x64_t (const int64x64_t& o)
+      : _v (o._v)
+  {
+  }
   /**
    * Assignment.
    *
    * \param [in] o Value to assign to this int64x64_t.
    * \returns a copy of \pname{o}
    */
-  inline int64x64_t & operator = (const int64x64_t & o)
+  inline int64x64_t&
+  operator= (const int64x64_t& o)
   {
     _v = o._v;
     return *this;
@@ -209,7 +211,8 @@ public:
    *
    * \return This value in floating form.
    */
-  inline double GetDouble (void) const
+  inline double
+  GetDouble (void) const
   {
     const bool negative = _cairo_int128_negative (_v);
     const cairo_int128_t value = negative ? _cairo_int128_negate (_v) : _v;
@@ -225,7 +228,8 @@ public:
    *
    * \return The integer portion of this value.
    */
-  inline int64_t GetHigh (void) const
+  inline int64_t
+  GetHigh (void) const
   {
     return (int64_t)_v.hi;
   }
@@ -234,7 +238,8 @@ public:
    *
    * \return The fractional portion, unscaled, as an integer.
    */
-  inline uint64_t GetLow (void) const
+  inline uint64_t
+  GetLow (void) const
   {
     return _v.lo;
   }
@@ -244,12 +249,13 @@ public:
    * Truncation is always toward zero,
    * \return The value truncated toward zero.
    */
-  int64_t GetInt (void) const
+  int64_t
+  GetInt (void) const
   {
     const bool negative = _cairo_int128_negative (_v);
     const cairo_int128_t value = negative ? _cairo_int128_negate (_v) : _v;
     int64_t retval = value.hi;
-    retval = negative ? - retval : retval;
+    retval = negative ? -retval : retval;
     return retval;
   }
 
@@ -259,14 +265,15 @@ public:
    * regardless of the current (floating) rounding mode.
    * \return The value rounded to the nearest int.
    */
-  int64_t Round (void) const
+  int64_t
+  Round (void) const
   {
     const bool negative = _cairo_int128_negative (_v);
     cairo_uint128_t value = negative ? _cairo_int128_negate (_v) : _v;
-    cairo_uint128_t half {1ULL << 63, 0};  // lo, hi
+    cairo_uint128_t half{ 1ULL << 63, 0 }; // lo, hi
     value = _cairo_uint128_add (value, half);
     int64_t retval = value.hi;
-    retval = negative ? - retval : retval;
+    retval = negative ? -retval : retval;
     return retval;
   }
 
@@ -278,7 +285,7 @@ public:
    *
    * \see Invert
    */
-  void MulByInvert (const int64x64_t & o);
+  void MulByInvert (const int64x64_t& o);
 
   /**
    * Compute the inverse of an integer value.
@@ -296,7 +303,6 @@ public:
   static int64x64_t Invert (const uint64_t v);
 
 private:
-
   /**
    * \name Arithmetic Operators
    * Arithmetic operators for int64x64_t.
@@ -309,30 +315,46 @@ private:
    *  \return The result of the operator.
    */
   // *NS_CHECK_STYLE_OFF*
-  friend inline bool operator == (const int64x64_t & lhs, const int64x64_t & rhs) { return _cairo_int128_eq (lhs._v, rhs._v); };
-  friend inline bool operator <  (const int64x64_t & lhs, const int64x64_t & rhs) { return _cairo_int128_lt (lhs._v, rhs._v); };
-  friend inline bool operator >  (const int64x64_t & lhs, const int64x64_t & rhs) { return _cairo_int128_gt (lhs._v, rhs._v); };
+  friend inline bool
+  operator== (const int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    return _cairo_int128_eq (lhs._v, rhs._v);
+  };
+  friend inline bool
+  operator< (const int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    return _cairo_int128_lt (lhs._v, rhs._v);
+  };
+  friend inline bool
+  operator> (const int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    return _cairo_int128_gt (lhs._v, rhs._v);
+  };
 
-  friend inline int64x64_t & operator += (int64x64_t & lhs, const int64x64_t & rhs)
-    {
-      lhs._v = _cairo_int128_add ( lhs._v, rhs._v );
-      return lhs;
-    };
-  friend inline int64x64_t & operator -= (int64x64_t & lhs, const int64x64_t & rhs)
-    {
-      lhs._v = _cairo_int128_sub ( lhs._v, rhs._v );
-      return lhs;
-    };
-  friend inline int64x64_t & operator *= (int64x64_t & lhs, const int64x64_t & rhs)
-    {
-      lhs.Mul (rhs);
-      return lhs;
-    };
-  friend inline int64x64_t & operator /= (int64x64_t & lhs, const int64x64_t & rhs)
-    {
-      lhs.Div (rhs);
-      return lhs;
-    };
+  friend inline int64x64_t&
+  operator+= (int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    lhs._v = _cairo_int128_add (lhs._v, rhs._v);
+    return lhs;
+  };
+  friend inline int64x64_t&
+  operator-= (int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    lhs._v = _cairo_int128_sub (lhs._v, rhs._v);
+    return lhs;
+  };
+  friend inline int64x64_t&
+  operator*= (int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    lhs.Mul (rhs);
+    return lhs;
+  };
+  friend inline int64x64_t&
+  operator/= (int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    lhs.Div (rhs);
+    return lhs;
+  };
   // *NS_CHECK_STYLE_ON*
   /** @} */
 
@@ -346,17 +368,23 @@ private:
    *  \param [in] lhs Left hand argument
    *  \return The result of the operator.
    */
-  friend inline int64x64_t   operator +  (const int64x64_t & lhs) { return lhs; };
-  friend inline int64x64_t   operator -  (const int64x64_t & lhs)
-    {
-      int64x64_t tmp = lhs;
-      tmp._v = _cairo_int128_negate (tmp._v);
-      return tmp;
-    };
-  friend inline int64x64_t   operator !  (const int64x64_t & lhs)
-    {
-      return (lhs == int64x64_t ()) ? int64x64_t (1, 0) : int64x64_t ();
-    };
+  friend inline int64x64_t
+  operator+ (const int64x64_t& lhs)
+  {
+    return lhs;
+  };
+  friend inline int64x64_t
+  operator- (const int64x64_t& lhs)
+  {
+    int64x64_t tmp = lhs;
+    tmp._v = _cairo_int128_negate (tmp._v);
+    return tmp;
+  };
+  friend inline int64x64_t
+  operator! (const int64x64_t& lhs)
+  {
+    return (lhs == int64x64_t ()) ? int64x64_t (1, 0) : int64x64_t ();
+  };
   /** @} */
 
   /**
@@ -364,13 +392,13 @@ private:
    *
    * \param [in] o The other factor.
    */
-  void Mul (const int64x64_t & o);
+  void Mul (const int64x64_t& o);
   /**
    * Implement `/=`.
    *
    * \param [in] o The divisor.
    */
-  void Div (const int64x64_t & o);
+  void Div (const int64x64_t& o);
   /**
    * Unsigned multiplication of Q64.64 values.
    *
@@ -415,10 +443,9 @@ private:
    */
   static cairo_uint128_t UmulByInvert (const cairo_uint128_t a, const cairo_uint128_t b);
 
-  cairo_int128_t _v;  //!< The Q64.64 value.
+  cairo_int128_t _v; //!< The Q64.64 value.
 
-};  // class int64x64_t
-
+}; // class int64x64_t
 
 } // namespace ns3
 

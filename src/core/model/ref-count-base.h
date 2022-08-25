@@ -32,8 +32,8 @@
  * \deprecated See \ref ns3::SimpleRefCount
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief A deprecated way to get reference-counting powers
  *

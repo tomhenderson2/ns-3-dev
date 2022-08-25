@@ -20,17 +20,16 @@
  */
 
 #include "lte-enb-component-carrier-manager.h"
+
 #include <ns3/log.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LteEnbComponentCarrierManager");
 NS_OBJECT_ENSURE_REGISTERED (LteEnbComponentCarrierManager);
 
-
 LteEnbComponentCarrierManager::LteEnbComponentCarrierManager ()
 {
-
 }
 
 LteEnbComponentCarrierManager::~LteEnbComponentCarrierManager ()
@@ -40,10 +39,8 @@ LteEnbComponentCarrierManager::~LteEnbComponentCarrierManager ()
 TypeId
 LteEnbComponentCarrierManager::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::LteEnbComponentCarrierManager")
-    .SetParent<Object> ()
-    .SetGroupName("Lte")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteEnbComponentCarrierManager").SetParent<Object> ().SetGroupName ("Lte");
   return tid;
 }
 
@@ -81,14 +78,17 @@ LteEnbComponentCarrierManager::GetLteCcmMacSapUser ()
 }
 
 bool
-LteEnbComponentCarrierManager::SetMacSapProvider (uint8_t componentCarrierId, LteMacSapProvider* sap)
+LteEnbComponentCarrierManager::SetMacSapProvider (uint8_t componentCarrierId,
+                                                  LteMacSapProvider* sap)
 {
   NS_LOG_FUNCTION (this);
   bool res = false;
-  std::map <uint8_t, LteMacSapProvider*>::iterator it = m_macSapProvidersMap.find (componentCarrierId);
-  if ((uint16_t) componentCarrierId > m_noOfComponentCarriers)
+  std::map<uint8_t, LteMacSapProvider*>::iterator it
+      = m_macSapProvidersMap.find (componentCarrierId);
+  if ((uint16_t)componentCarrierId > m_noOfComponentCarriers)
     {
-      NS_FATAL_ERROR ("Inconsistent componentCarrierId or you didn't call SetNumberOfComponentCarriers before calling this method");
+      NS_FATAL_ERROR ("Inconsistent componentCarrierId or you didn't call "
+                      "SetNumberOfComponentCarriers before calling this method");
     }
   if (it != m_macSapProvidersMap.end ())
     {
@@ -96,37 +96,40 @@ LteEnbComponentCarrierManager::SetMacSapProvider (uint8_t componentCarrierId, Lt
     }
   else
     {
-      m_macSapProvidersMap.insert (std::pair<uint8_t, LteMacSapProvider*>(componentCarrierId, sap));
+      m_macSapProvidersMap.insert (
+          std::pair<uint8_t, LteMacSapProvider*> (componentCarrierId, sap));
       res = true;
     }
   return res;
-
 }
 
 bool
-LteEnbComponentCarrierManager::SetCcmMacSapProviders (uint8_t componentCarrierId, LteCcmMacSapProvider* sap)
+LteEnbComponentCarrierManager::SetCcmMacSapProviders (uint8_t componentCarrierId,
+                                                      LteCcmMacSapProvider* sap)
 {
   NS_LOG_FUNCTION (this);
   bool res = false;
-  std::map< uint8_t,LteCcmMacSapProvider*>::iterator it =  m_ccmMacSapProviderMap.find (componentCarrierId);
+  std::map<uint8_t, LteCcmMacSapProvider*>::iterator it
+      = m_ccmMacSapProviderMap.find (componentCarrierId);
 
   if (it == m_ccmMacSapProviderMap.end ())
     {
-      m_ccmMacSapProviderMap.insert (std::pair <uint8_t,LteCcmMacSapProvider*> (componentCarrierId, sap));
+      m_ccmMacSapProviderMap.insert (
+          std::pair<uint8_t, LteCcmMacSapProvider*> (componentCarrierId, sap));
     }
 
   res = true;
   return res;
-
 }
 
 void
 LteEnbComponentCarrierManager::SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers)
 {
   NS_LOG_FUNCTION (this);
-  NS_ABORT_MSG_IF (noOfComponentCarriers < MIN_NO_CC || noOfComponentCarriers > MAX_NO_CC, "Number of component carriers should be greater than 0 and less than 6");
+  NS_ABORT_MSG_IF (noOfComponentCarriers < MIN_NO_CC || noOfComponentCarriers > MAX_NO_CC,
+                   "Number of component carriers should be greater than 0 and less than 6");
   m_noOfComponentCarriers = noOfComponentCarriers;
-  //Set the number of component carriers in eNB RRC
+  // Set the number of component carriers in eNB RRC
   m_ccmRrcSapUser->SetNumberOfComponentCarriers (noOfComponentCarriers);
 }
 

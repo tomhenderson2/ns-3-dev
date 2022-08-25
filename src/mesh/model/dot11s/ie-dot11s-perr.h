@@ -21,12 +21,14 @@
 #ifndef PERR_INFORMATION_ELEMENT_H
 #define PERR_INFORMATION_ELEMENT_H
 
+#include "ns3/hwmp-protocol.h"
 #include "ns3/mac48-address.h"
 #include "ns3/mesh-information-element-vector.h"
-#include "ns3/hwmp-protocol.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  * \brief See 7.3.2.98 of 802.11s draft 2.07
@@ -40,7 +42,7 @@ public:
    * Get number of destination function
    * \returns the number of destinations
    */
-  uint8_t   GetNumOfDest () const;
+  uint8_t GetNumOfDest () const;
   /**
    * Add address unit function
    * \param unit the address of the failed destination
@@ -80,10 +82,10 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IePerr & a, const IePerr & b);
+  friend bool operator== (const IePerr& a, const IePerr& b);
 };
-bool operator== (const IePerr & a, const IePerr & b);
-std::ostream &operator << (std::ostream &os, const IePerr &perr);
+bool operator== (const IePerr& a, const IePerr& b);
+std::ostream& operator<< (std::ostream& os, const IePerr& perr);
 } // namespace dot11s
 } // namespace ns3
 #endif

@@ -23,10 +23,11 @@
 
 #include "ns3/object.h"
 #include "ns3/string.h"
+
 #include <map>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup lte
  *
@@ -123,7 +124,6 @@ public:
   uint16_t GetCellIdPath (std::string path);
 
 protected:
-
   /**
    * Retrieves IMSI from Enb RLC path in the attribute system
    * @param path Path in the attribute system to get

@@ -18,18 +18,19 @@
  * Authors: Hajime Tazaki <tazaki@sfc.wide.ad.jp>
  */
 
-
-#include <stdint.h>
-#include "ns3/ipv6-address.h"
 #include "ipv6-packet-info-tag.h"
 
-namespace ns3 {
+#include "ns3/ipv6-address.h"
 
+#include <stdint.h>
+
+namespace ns3
+{
 Ipv6PacketInfoTag::Ipv6PacketInfoTag ()
-  : m_addr (Ipv6Address ()),
-    m_ifindex (0),
-    m_hoplimit (0),
-    m_tclass (0)
+    : m_addr (Ipv6Address ())
+    , m_ifindex (0)
+    , m_hoplimit (0)
+    , m_tclass (0)
 {
 }
 
@@ -81,15 +82,13 @@ Ipv6PacketInfoTag::GetTrafficClass (void) const
   return m_tclass;
 }
 
-
 TypeId
 Ipv6PacketInfoTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv6PacketInfoTag")
-    .SetParent<Tag> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6PacketInfoTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv6PacketInfoTag> ();
   return tid;
 }
 TypeId
@@ -101,10 +100,7 @@ Ipv6PacketInfoTag::GetInstanceTypeId (void) const
 uint32_t
 Ipv6PacketInfoTag::GetSerializedSize (void) const
 {
-  return 16
-         + sizeof (uint8_t)
-         + sizeof (uint8_t)
-         + sizeof (uint8_t);
+  return 16 + sizeof (uint8_t) + sizeof (uint8_t) + sizeof (uint8_t);
 }
 void
 Ipv6PacketInfoTag::Serialize (TagBuffer i) const
@@ -127,13 +123,12 @@ Ipv6PacketInfoTag::Deserialize (TagBuffer i)
   m_tclass = i.ReadU8 ();
 }
 void
-Ipv6PacketInfoTag::Print (std::ostream &os) const
+Ipv6PacketInfoTag::Print (std::ostream& os) const
 {
   os << "Ipv6 PKTINFO [DestAddr: " << m_addr;
-  os << ", RecvIf:" << (uint32_t) m_ifindex;
-  os << ", TTL:" << (uint32_t) m_hoplimit;
-  os << ", TClass:" << (uint32_t) m_tclass;
+  os << ", RecvIf:" << (uint32_t)m_ifindex;
+  os << ", TTL:" << (uint32_t)m_hoplimit;
+  os << ", TClass:" << (uint32_t)m_tclass;
   os << "] ";
 }
 } // namespace ns3
-

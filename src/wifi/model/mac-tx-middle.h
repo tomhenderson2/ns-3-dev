@@ -23,11 +23,12 @@
 #ifndef MAC_TX_MIDDLE_H
 #define MAC_TX_MIDDLE_H
 
-#include <map>
 #include "ns3/simple-ref-count.h"
 
-namespace ns3 {
+#include <map>
 
+namespace ns3
+{
 class WifiMacHeader;
 class Mac48Address;
 
@@ -48,15 +49,15 @@ public:
    * \param hdr Wi-Fi header
    * \return the next sequence number
    */
-  uint16_t GetNextSequenceNumberFor (const WifiMacHeader *hdr);
+  uint16_t GetNextSequenceNumberFor (const WifiMacHeader* hdr);
   /**
-   * Return the next sequence number for the Traffic ID and destination, but do not pick it (i.e. the current sequence number remains unchanged).
-   * This functions is used for A-MPDU aggregation.
+   * Return the next sequence number for the Traffic ID and destination, but do not pick it (i.e.
+   * the current sequence number remains unchanged). This functions is used for A-MPDU aggregation.
    *
    * \param hdr Wi-Fi header
    * \return the next sequence number
    */
-  uint16_t PeekNextSequenceNumberFor (const WifiMacHeader *hdr);
+  uint16_t PeekNextSequenceNumberFor (const WifiMacHeader* hdr);
   /**
    * Return the next sequence number for the Traffic ID and destination.
    *
@@ -71,13 +72,13 @@ public:
    *
    * \param hdr the given MAC header
    */
-  void SetSequenceNumberFor (const WifiMacHeader *hdr);
+  void SetSequenceNumberFor (const WifiMacHeader* hdr);
 
 private:
-  std::map <Mac48Address,uint16_t*> m_qosSequences; ///< QOS sequences
+  std::map<Mac48Address, uint16_t*> m_qosSequences; ///< QOS sequences
   uint16_t m_sequence; ///< current sequence number
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* MAC_TX_MIDDLE_H */

@@ -27,15 +27,16 @@
 #include "ns3/object.h"
 #include "ns3/packet-filter.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup ipv6
  * \ingroup traffic-control
  *
  * Ipv6PacketFilter is the abstract base class for filters defined for IPv6 packets.
  */
-class Ipv6PacketFilter: public PacketFilter {
+class Ipv6PacketFilter : public PacketFilter
+{
 public:
   /**
    * \brief Get the type ID.

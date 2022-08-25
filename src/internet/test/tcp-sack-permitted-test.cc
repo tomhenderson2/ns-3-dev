@@ -17,11 +17,11 @@
  *
  */
 
-#include "tcp-general-test.h"
-#include "ns3/node.h"
 #include "ns3/log.h"
-#include "ns3/tcp-option-sack-permitted.h"
+#include "ns3/node.h"
 #include "ns3/tcp-header.h"
+#include "ns3/tcp-option-sack-permitted.h"
+#include "tcp-general-test.h"
 
 using namespace ns3;
 
@@ -51,17 +51,18 @@ public:
    * \param conf Test configuration.
    * */
   SackPermittedTestCase (SackPermittedTestCase::Configuration conf);
+
 protected:
   virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
 
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
 
   Configuration m_configuration; //!< The configuration
 };
 
 SackPermittedTestCase::SackPermittedTestCase (SackPermittedTestCase::Configuration conf)
-  : TcpGeneralTest ("Testing the TCP Sack Permitted option")
+    : TcpGeneralTest ("Testing the TCP Sack Permitted option")
 {
   m_configuration = conf;
 }
@@ -121,9 +122,8 @@ SackPermittedTestCase::CreateSenderSocket (Ptr<Node> node)
 }
 
 void
-SackPermittedTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+SackPermittedTestCase::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
-
   if (!(h.GetFlags () & TcpHeader::SYN))
     {
       NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), false,
@@ -205,14 +205,16 @@ class TcpSackPermittedTestSuite : public TestSuite
 public:
   /** \brief Constructor */
   TcpSackPermittedTestSuite ()
-    : TestSuite ("tcp-sack-permitted", UNIT)
+      : TestSuite ("tcp-sack-permitted", UNIT)
   {
     AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::DISABLED), TestCase::QUICK);
-    AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED_RECEIVER), TestCase::QUICK);
-    AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED_SENDER), TestCase::QUICK);
+    AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED_RECEIVER),
+                 TestCase::QUICK);
+    AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED_SENDER),
+                 TestCase::QUICK);
     AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED), TestCase::QUICK);
   }
-
 };
 
-static TcpSackPermittedTestSuite g_tcpSackPermittedTestSuite; //!< Static variable for test initialization
+static TcpSackPermittedTestSuite
+    g_tcpSackPermittedTestSuite; //!< Static variable for test initialization

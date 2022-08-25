@@ -19,12 +19,12 @@
  *
  */
 
-#include "ns3/test.h"
 #include "ns3/log.h"
-#include "ns3/tcp-congestion-ops.h"
-#include "ns3/tcp-socket-base.h"
-#include "ns3/tcp-ledbat.h"
 #include "ns3/string.h"
+#include "ns3/tcp-congestion-ops.h"
+#include "ns3/tcp-ledbat.h"
+#include "ns3/tcp-socket-base.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -53,7 +53,7 @@ public:
    */
   TcpLedbatToNewReno (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh,
                       uint32_t segmentsAcked, SequenceNumber32 highTxMark,
-                      SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name);
+                      SequenceNumber32 lastAckedSeq, Time rtt, const std::string& name);
 
 private:
   virtual void DoRun (void);
@@ -73,15 +73,16 @@ private:
 
 TcpLedbatToNewReno::TcpLedbatToNewReno (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh,
                                         uint32_t segmentsAcked, SequenceNumber32 highTxMark,
-                                        SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name)
-  : TestCase (name),
-    m_cWnd (cWnd),
-    m_segmentSize (segmentSize),
-    m_segmentsAcked (segmentsAcked),
-    m_ssThresh (ssThresh),
-    m_rtt (rtt),
-    m_highTxMark (highTxMark),
-    m_lastAckedSeq (lastAckedSeq)
+                                        SequenceNumber32 lastAckedSeq, Time rtt,
+                                        const std::string& name)
+    : TestCase (name)
+    , m_cWnd (cWnd)
+    , m_segmentSize (segmentSize)
+    , m_segmentsAcked (segmentsAcked)
+    , m_ssThresh (ssThresh)
+    , m_rtt (rtt)
+    , m_highTxMark (highTxMark)
+    , m_lastAckedSeq (lastAckedSeq)
 {
 }
 
@@ -96,24 +97,24 @@ TcpLedbatToNewReno::DoRun ()
 void
 TcpLedbatToNewReno::ExecuteTest ()
 {
-  m_state = CreateObject <TcpSocketState> ();
+  m_state = CreateObject<TcpSocketState> ();
   m_state->m_cWnd = m_cWnd;
   m_state->m_ssThresh = m_ssThresh;
   m_state->m_segmentSize = m_segmentSize;
   m_state->m_highTxMark = m_highTxMark;
   m_state->m_lastAckedSeq = m_lastAckedSeq;
 
-  Ptr<TcpSocketState> state = CreateObject <TcpSocketState> ();
+  Ptr<TcpSocketState> state = CreateObject<TcpSocketState> ();
   state->m_cWnd = m_cWnd;
   state->m_ssThresh = m_ssThresh;
   state->m_segmentSize = m_segmentSize;
   state->m_highTxMark = m_highTxMark;
   state->m_lastAckedSeq = m_lastAckedSeq;
 
-  Ptr<TcpLedbat> cong = CreateObject <TcpLedbat> ();
+  Ptr<TcpLedbat> cong = CreateObject<TcpLedbat> ();
   cong->IncreaseWindow (m_state, m_segmentsAcked);
 
-  Ptr<TcpNewReno> NewRenoCong = CreateObject <TcpNewReno> ();
+  Ptr<TcpNewReno> NewRenoCong = CreateObject<TcpNewReno> ();
   NewRenoCong->IncreaseWindow (state, m_segmentsAcked);
 
   NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), state->m_cWnd.Get (),
@@ -142,7 +143,7 @@ public:
    */
   TcpLedbatIncrementTest (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh,
                           uint32_t segmentsAcked, SequenceNumber32 highTxMark,
-                          SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name);
+                          SequenceNumber32 lastAckedSeq, Time rtt, const std::string& name);
 
 private:
   virtual void DoRun (void);
@@ -160,17 +161,19 @@ private:
   Ptr<TcpSocketState> m_state; //!< state
 };
 
-TcpLedbatIncrementTest::TcpLedbatIncrementTest (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh,
-                                                uint32_t segmentsAcked, SequenceNumber32 highTxMark,
-                                                SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name)
-  : TestCase (name),
-    m_cWnd (cWnd),
-    m_segmentSize (segmentSize),
-    m_segmentsAcked (segmentsAcked),
-    m_ssThresh (ssThresh),
-    m_rtt (rtt),
-    m_highTxMark (highTxMark),
-    m_lastAckedSeq (lastAckedSeq)
+TcpLedbatIncrementTest::TcpLedbatIncrementTest (uint32_t cWnd, uint32_t segmentSize,
+                                                uint32_t ssThresh, uint32_t segmentsAcked,
+                                                SequenceNumber32 highTxMark,
+                                                SequenceNumber32 lastAckedSeq, Time rtt,
+                                                const std::string& name)
+    : TestCase (name)
+    , m_cWnd (cWnd)
+    , m_segmentSize (segmentSize)
+    , m_segmentsAcked (segmentsAcked)
+    , m_ssThresh (ssThresh)
+    , m_rtt (rtt)
+    , m_highTxMark (highTxMark)
+    , m_lastAckedSeq (lastAckedSeq)
 {
 }
 
@@ -185,14 +188,14 @@ TcpLedbatIncrementTest::DoRun ()
 void
 TcpLedbatIncrementTest::ExecuteTest (void)
 {
-  m_state = CreateObject <TcpSocketState> ();
+  m_state = CreateObject<TcpSocketState> ();
   m_state->m_cWnd = m_cWnd;
   m_state->m_ssThresh = m_ssThresh;
   m_state->m_segmentSize = m_segmentSize;
   m_state->m_highTxMark = m_highTxMark;
   m_state->m_lastAckedSeq = m_lastAckedSeq;
 
-  Ptr<TcpLedbat> cong = CreateObject <TcpLedbat> ();
+  Ptr<TcpLedbat> cong = CreateObject<TcpLedbat> ();
   cong->SetAttribute ("SSParam", StringValue ("no"));
   cong->SetAttribute ("NoiseFilterLen", UintegerValue (1));
 
@@ -208,8 +211,7 @@ TcpLedbatIncrementTest::ExecuteTest (void)
 
   m_cWnd = m_cWnd + ((0.98 * m_segmentsAcked * m_segmentSize * m_segmentSize) / m_cWnd);
 
-  NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), m_cWnd,
-                         "cWnd has not updated correctly");
+  NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), m_cWnd, "cWnd has not updated correctly");
 }
 
 /**
@@ -235,7 +237,7 @@ public:
    */
   TcpLedbatDecrementTest (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh,
                           uint32_t segmentsAcked, SequenceNumber32 highTxMark,
-                          SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name);
+                          SequenceNumber32 lastAckedSeq, Time rtt, const std::string& name);
 
 private:
   virtual void DoRun (void);
@@ -253,17 +255,19 @@ private:
   Ptr<TcpSocketState> m_state; //!< state
 };
 
-TcpLedbatDecrementTest::TcpLedbatDecrementTest (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh,
-                                                uint32_t segmentsAcked, SequenceNumber32 highTxMark,
-                                                SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name)
-  : TestCase (name),
-    m_cWnd (cWnd),
-    m_segmentSize (segmentSize),
-    m_segmentsAcked (segmentsAcked),
-    m_ssThresh (ssThresh),
-    m_rtt (rtt),
-    m_highTxMark (highTxMark),
-    m_lastAckedSeq (lastAckedSeq)
+TcpLedbatDecrementTest::TcpLedbatDecrementTest (uint32_t cWnd, uint32_t segmentSize,
+                                                uint32_t ssThresh, uint32_t segmentsAcked,
+                                                SequenceNumber32 highTxMark,
+                                                SequenceNumber32 lastAckedSeq, Time rtt,
+                                                const std::string& name)
+    : TestCase (name)
+    , m_cWnd (cWnd)
+    , m_segmentSize (segmentSize)
+    , m_segmentsAcked (segmentsAcked)
+    , m_ssThresh (ssThresh)
+    , m_rtt (rtt)
+    , m_highTxMark (highTxMark)
+    , m_lastAckedSeq (lastAckedSeq)
 {
 }
 
@@ -279,14 +283,14 @@ void
 TcpLedbatDecrementTest::ExecuteTest ()
 {
   UintegerValue minCwnd;
-  m_state = CreateObject <TcpSocketState> ();
+  m_state = CreateObject<TcpSocketState> ();
   m_state->m_cWnd = m_cWnd;
   m_state->m_ssThresh = m_ssThresh;
   m_state->m_segmentSize = m_segmentSize;
   m_state->m_highTxMark = m_highTxMark;
   m_state->m_lastAckedSeq = m_lastAckedSeq;
 
-  Ptr<TcpLedbat> cong = CreateObject <TcpLedbat> ();
+  Ptr<TcpLedbat> cong = CreateObject<TcpLedbat> ();
   cong->SetAttribute ("SSParam", StringValue ("no"));
   cong->SetAttribute ("NoiseFilterLen", UintegerValue (1));
   cong->GetAttribute ("MinCwnd", minCwnd);
@@ -304,8 +308,7 @@ TcpLedbatDecrementTest::ExecuteTest ()
   m_cWnd = m_cWnd - ((0.98 * m_segmentsAcked * m_segmentSize * m_segmentSize) / m_cWnd);
   m_cWnd = std::max (m_cWnd, static_cast<uint32_t> (m_segmentSize * minCwnd.Get ()));
 
-  NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), m_cWnd,
-                         "cWnd has not updated correctly");
+  NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), m_cWnd, "cWnd has not updated correctly");
 }
 
 /**
@@ -317,12 +320,25 @@ TcpLedbatDecrementTest::ExecuteTest ()
 class TcpLedbatTestSuite : public TestSuite
 {
 public:
-  TcpLedbatTestSuite () : TestSuite ("tcp-ledbat-test", UNIT)
+  TcpLedbatTestSuite ()
+      : TestSuite ("tcp-ledbat-test", UNIT)
   {
-    AddTestCase (new TcpLedbatToNewReno (2 * 1446, 1446, 4 * 1446, 2, SequenceNumber32 (4753), SequenceNumber32 (3216), MilliSeconds (100), "LEDBAT falls to New Reno for slowstart"), TestCase::QUICK);
-    AddTestCase (new TcpLedbatToNewReno (4 * 1446, 1446, 2 * 1446, 2, SequenceNumber32 (4753), SequenceNumber32 (3216), MilliSeconds (100), "LEDBAT falls to New Reno if timestamps are not found"), TestCase::QUICK);
-    AddTestCase (new TcpLedbatIncrementTest (2 * 1446, 1446, 4 * 1446, 2, SequenceNumber32 (4753), SequenceNumber32 (3216), MilliSeconds (100), "LEDBAT increment test"), TestCase::QUICK);
-    AddTestCase (new TcpLedbatDecrementTest (2 * 1446, 1446, 4 * 1446, 2, SequenceNumber32 (4753), SequenceNumber32 (3216), MilliSeconds (100), "LEDBAT decrement test"), TestCase::QUICK);
+    AddTestCase (new TcpLedbatToNewReno (2 * 1446, 1446, 4 * 1446, 2, SequenceNumber32 (4753),
+                                         SequenceNumber32 (3216), MilliSeconds (100),
+                                         "LEDBAT falls to New Reno for slowstart"),
+                 TestCase::QUICK);
+    AddTestCase (new TcpLedbatToNewReno (4 * 1446, 1446, 2 * 1446, 2, SequenceNumber32 (4753),
+                                         SequenceNumber32 (3216), MilliSeconds (100),
+                                         "LEDBAT falls to New Reno if timestamps are not found"),
+                 TestCase::QUICK);
+    AddTestCase (new TcpLedbatIncrementTest (2 * 1446, 1446, 4 * 1446, 2, SequenceNumber32 (4753),
+                                             SequenceNumber32 (3216), MilliSeconds (100),
+                                             "LEDBAT increment test"),
+                 TestCase::QUICK);
+    AddTestCase (new TcpLedbatDecrementTest (2 * 1446, 1446, 4 * 1446, 2, SequenceNumber32 (4753),
+                                             SequenceNumber32 (3216), MilliSeconds (100),
+                                             "LEDBAT decrement test"),
+                 TestCase::QUICK);
   }
 };
 

@@ -21,15 +21,14 @@
 #ifndef IPV6_RAW_SOCKET_IMPL_H
 #define IPV6_RAW_SOCKET_IMPL_H
 
-#include <list>
-
-#include "ns3/socket.h"
 #include "ns3/ipv6-address.h"
 #include "ns3/ipv6-header.h"
+#include "ns3/socket.h"
+
+#include <list>
 
 namespace ns3
 {
-
 class NetDevice;
 class Node;
 
@@ -109,7 +108,8 @@ public:
   virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress);
   virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags);
   virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress);
-  virtual void Ipv6JoinGroup (Ipv6Address address, Socket::Ipv6MulticastFilterMode filterMode, std::vector<Ipv6Address> sourceAddresses);
+  virtual void Ipv6JoinGroup (Ipv6Address address, Socket::Ipv6MulticastFilterMode filterMode,
+                              std::vector<Ipv6Address> sourceAddresses);
 
   /**
    * \brief Set protocol field.
@@ -132,39 +132,38 @@ public:
   /**
    * \brief Clean the ICMPv6 filter structure
    */
-  void Icmpv6FilterSetPassAll();
+  void Icmpv6FilterSetPassAll ();
 
   /**
    * \brief Set the filter to block all the ICMPv6 types
    */
-  void Icmpv6FilterSetBlockAll();
+  void Icmpv6FilterSetBlockAll ();
 
   /**
    * \brief Set the filter to pass one ICMPv6 type
    * \param type the ICMPv6 type to pass
    */
-  void Icmpv6FilterSetPass(uint8_t type);
+  void Icmpv6FilterSetPass (uint8_t type);
 
   /**
    * \brief Set the filter to block one ICMPv6 type
    * \param type the ICMPv6 type to block
    */
-  void Icmpv6FilterSetBlock(uint8_t type);
+  void Icmpv6FilterSetBlock (uint8_t type);
 
   /**
    * \brief Ask the filter about the status of one ICMPv6 type
    * \param type the ICMPv6 type
    * \return true if the ICMP type is passing through
    */
-  bool Icmpv6FilterWillPass(uint8_t type);
+  bool Icmpv6FilterWillPass (uint8_t type);
 
   /**
    * \brief Ask the filter about the status of one ICMPv6 type
    * \param type the ICMPv6 type
    * \return true if the ICMP type is being blocked
    */
-  bool Icmpv6FilterWillBlock(uint8_t type);
-
+  bool Icmpv6FilterWillBlock (uint8_t type);
 
 private:
   /**
@@ -172,9 +171,9 @@ private:
    */
   typedef struct
   {
-    Ptr<Packet> packet;   /**< Packet data */
-    Ipv6Address fromIp;   /**< Source address */
-    uint16_t fromProtocol;   /**< Protocol used */
+    Ptr<Packet> packet; /**< Packet data */
+    Ipv6Address fromIp; /**< Source address */
+    uint16_t fromProtocol; /**< Protocol used */
   } Data;
 
   /**
@@ -239,4 +238,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_RAW_SOCKET_IMPL_H */
-

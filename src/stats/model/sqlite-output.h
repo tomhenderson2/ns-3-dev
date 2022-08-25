@@ -20,12 +20,13 @@
 #define SQLITE_OUTPUT_H
 
 #include "ns3/simple-ref-count.h"
+
+#include <mutex>
 #include <sqlite3.h>
 #include <string>
-#include <mutex>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup stats
  *
@@ -42,14 +43,14 @@ namespace ns3 {
  *
  * The database is opened in the constructor, and closed in the deconstructor.
  */
-class SQLiteOutput : public SimpleRefCount <SQLiteOutput>
+class SQLiteOutput : public SimpleRefCount<SQLiteOutput>
 {
 public:
   /**
    * \brief SQLiteOutput constructor
    * \param name database name
    */
-  SQLiteOutput (const std::string &name);
+  SQLiteOutput (const std::string& name);
 
   /**
    * Destructor
@@ -70,28 +71,28 @@ public:
    * \param cmd Command
    * \return true in case of success
    */
-  bool SpinExec (const std::string &cmd) const;
+  bool SpinExec (const std::string& cmd) const;
 
   /**
    * \brief Execute a command until the return value is OK or an ERROR
    * \param stmt SQLite statement
    * \return true in case of success
    */
-  bool SpinExec (sqlite3_stmt *stmt) const;
+  bool SpinExec (sqlite3_stmt* stmt) const;
 
   /**
    * \brief Execute a command, waiting on a mutex
    * \param cmd Command to be executed
    * \return true in case of success
    */
-  bool WaitExec (const std::string &cmd) const;
+  bool WaitExec (const std::string& cmd) const;
 
   /**
    * \brief Execute a command, waiting on a mutex
    * \param stmt Sqlite3 statement to be executed
    * \return true in case of success
    */
-  bool WaitExec (sqlite3_stmt *stmt) const;
+  bool WaitExec (sqlite3_stmt* stmt) const;
 
   /**
    * \brief Prepare a statement, waiting on a mutex
@@ -99,7 +100,7 @@ public:
    * \param cmd Command to prepare inside the statement
    * \return true in case of success
    */
-  bool WaitPrepare (sqlite3_stmt **stmt, const std::string &cmd) const;
+  bool WaitPrepare (sqlite3_stmt** stmt, const std::string& cmd) const;
 
   /**
    * \brief Prepare a statement
@@ -107,7 +108,7 @@ public:
    * \param cmd Command to prepare inside the statement
    * \return true in case of success
    */
-  bool SpinPrepare (sqlite3_stmt **stmt, const std::string &cmd) const;
+  bool SpinPrepare (sqlite3_stmt** stmt, const std::string& cmd) const;
 
   /**
    * \brief Bind a value to a sqlite statement
@@ -116,8 +117,8 @@ public:
    * \param value Value to bind
    * \return true on success, false otherwise
    */
-  template<typename T>
-  bool Bind (sqlite3_stmt *stmt, int pos, const T &value) const;
+  template <typename T>
+  bool Bind (sqlite3_stmt* stmt, int pos, const T& value) const;
 
   /**
    * \brief Retrieve a value from an executed statement
@@ -125,8 +126,8 @@ public:
    * \param pos Column position
    * \return the value from the executed statement
    */
-  template<typename T>
-  T RetrieveColumn (sqlite3_stmt *stmt, int pos) const;
+  template <typename T>
+  T RetrieveColumn (sqlite3_stmt* stmt, int pos) const;
 
   /**
    * \brief Execute a step operation on a statement until the result is ok or an error
@@ -137,7 +138,7 @@ public:
    * \return Sqlite error core
    */
 
-  static int SpinStep (sqlite3_stmt *stmt);
+  static int SpinStep (sqlite3_stmt* stmt);
   /**
    * \brief Finalize a statement until the result is ok or an error
    *
@@ -146,7 +147,7 @@ public:
    * \param stmt Statement
    * \return Sqlite error code
    */
-  static int SpinFinalize (sqlite3_stmt *stmt);
+  static int SpinFinalize (sqlite3_stmt* stmt);
 
   /**
    * \brief Reset a statement until the result is ok or an error
@@ -155,7 +156,7 @@ public:
    * \param stmt Statement
    * \return the return code of reset
    */
-  static int SpinReset (sqlite3_stmt *stmt);
+  static int SpinReset (sqlite3_stmt* stmt);
 
 protected:
   /**
@@ -164,7 +165,7 @@ protected:
    * \param cmd Command
    * \return Sqlite error code
    */
-  int WaitExec (sqlite3 *db, const std::string &cmd) const;
+  int WaitExec (sqlite3* db, const std::string& cmd) const;
 
   /**
    * \brief Execute a statement, waiting on a mutex
@@ -172,7 +173,7 @@ protected:
    * \param stmt Statement
    * \return Sqlite error code
    */
-  int WaitExec (sqlite3 *db, sqlite3_stmt *stmt) const;
+  int WaitExec (sqlite3* db, sqlite3_stmt* stmt) const;
 
   /**
    * \brief Prepare a statement, waiting on a mutex
@@ -181,7 +182,7 @@ protected:
    * \param cmd Command to prepare
    * \return Sqlite error code
    */
-  int WaitPrepare (sqlite3 *db, sqlite3_stmt **stmt, const std::string &cmd) const;
+  int WaitPrepare (sqlite3* db, sqlite3_stmt** stmt, const std::string& cmd) const;
 
   /**
    * \brief Execute a command ignoring concurrency problems, retrying instead
@@ -189,7 +190,7 @@ protected:
    * \param cmd Command
    * \return Sqlite error code
    */
-  static int SpinExec (sqlite3 *db, const std::string &cmd);
+  static int SpinExec (sqlite3* db, const std::string& cmd);
 
   /**
    * \brief Execute a Prepared Statement Object ignoring concurrency problems, retrying instead
@@ -197,7 +198,7 @@ protected:
    * \param stmt Prepared Statement Object
    * \return Sqlite error code
    */
-  static int SpinExec (sqlite3 *db, sqlite3_stmt *stmt);
+  static int SpinExec (sqlite3* db, sqlite3_stmt* stmt);
 
   /**
    * \brief Preparing a command ignoring concurrency problems, retrying instead
@@ -206,14 +207,14 @@ protected:
    * \param cmd Command to prepare
    * \return Sqlite error code
    */
-  static int SpinPrepare (sqlite3 *db, sqlite3_stmt **stmt, const std::string &cmd);
+  static int SpinPrepare (sqlite3* db, sqlite3_stmt** stmt, const std::string& cmd);
 
   /**
    * \brief Fail, printing an error message from sqlite
    * \param db Database
    * \param cmd Command
    */
-  [[ noreturn ]] static void Error (sqlite3 *db, const std::string &cmd);
+  [[noreturn]] static void Error (sqlite3* db, const std::string& cmd);
 
   /**
    * \brief Check any error in the db
@@ -223,15 +224,12 @@ protected:
    * \param hardExit if true, will exit the program
    * \return true in case of error, false otherwise
    */
-  static bool CheckError (sqlite3 *db, int rc, const std::string &cmd,
-                          bool hardExit);
+  static bool CheckError (sqlite3* db, int rc, const std::string& cmd, bool hardExit);
 
 private:
-  std::string m_dBname;        //!< Database name
-  mutable std::mutex m_mutex;  //!< Mutex
-  sqlite3 *m_db {
-    nullptr
-  };                           //!< Database pointer
+  std::string m_dBname; //!< Database name
+  mutable std::mutex m_mutex; //!< Mutex
+  sqlite3* m_db{ nullptr }; //!< Database pointer
 };
 
 } // namespace ns3

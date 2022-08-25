@@ -20,15 +20,17 @@
  *          Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
+#include "socket.h"
+
+#include "node.h"
 #include "ns3/log.h"
 #include "ns3/packet.h"
-#include "node.h"
-#include "socket.h"
 #include "socket-factory.h"
+
 #include <limits>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Socket");
 
 NS_OBJECT_ENSURE_REGISTERED (Socket);
@@ -36,20 +38,18 @@ NS_OBJECT_ENSURE_REGISTERED (Socket);
 TypeId
 Socket::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Socket")
-    .SetParent<Object> ()
-    .SetGroupName("Network");
+  static TypeId tid = TypeId ("ns3::Socket").SetParent<Object> ().SetGroupName ("Network");
   return tid;
 }
 
 Socket::Socket (void)
-  : m_manualIpTtl (false),
-    m_ipRecvTos (false),
-    m_ipRecvTtl (false),
-    m_manualIpv6Tclass (false),
-    m_manualIpv6HopLimit (false),
-    m_ipv6RecvTclass (false),
-    m_ipv6RecvHopLimit (false)
+    : m_manualIpTtl (false)
+    , m_ipRecvTos (false)
+    , m_ipRecvTtl (false)
+    , m_manualIpv6Tclass (false)
+    , m_manualIpv6HopLimit (false)
+    , m_ipv6RecvTclass (false)
+    , m_ipv6RecvHopLimit (false)
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_boundnetdevice = 0;
@@ -81,9 +81,8 @@ Socket::CreateSocket (Ptr<Node> node, TypeId tid)
 }
 
 void
-Socket::SetConnectCallback (
-  Callback<void, Ptr<Socket> > connectionSucceeded,
-  Callback<void, Ptr<Socket> > connectionFailed)
+Socket::SetConnectCallback (Callback<void, Ptr<Socket>> connectionSucceeded,
+                            Callback<void, Ptr<Socket>> connectionFailed)
 {
   NS_LOG_FUNCTION (this << &connectionSucceeded << &connectionFailed);
   m_connectionSucceeded = connectionSucceeded;
@@ -91,9 +90,8 @@ Socket::SetConnectCallback (
 }
 
 void
-Socket::SetCloseCallbacks (
-  Callback<void, Ptr<Socket> > normalClose,
-  Callback<void, Ptr<Socket> > errorClose)
+Socket::SetCloseCallbacks (Callback<void, Ptr<Socket>> normalClose,
+                           Callback<void, Ptr<Socket>> errorClose)
 {
   NS_LOG_FUNCTION (this << &normalClose << &errorClose);
   m_normalClose = normalClose;
@@ -101,9 +99,8 @@ Socket::SetCloseCallbacks (
 }
 
 void
-Socket::SetAcceptCallback (
-  Callback<bool, Ptr<Socket>, const Address &> connectionRequest,
-  Callback<void, Ptr<Socket>, const Address&> newConnectionCreated)
+Socket::SetAcceptCallback (Callback<bool, Ptr<Socket>, const Address&> connectionRequest,
+                           Callback<void, Ptr<Socket>, const Address&> newConnectionCreated)
 {
   NS_LOG_FUNCTION (this << &connectionRequest << &newConnectionCreated);
   m_connectionRequest = connectionRequest;
@@ -125,7 +122,7 @@ Socket::SetSendCallback (Callback<void, Ptr<Socket>, uint32_t> sendCb)
 }
 
 void
-Socket::SetRecvCallback (Callback<void, Ptr<Socket> > receivedData)
+Socket::SetRecvCallback (Callback<void, Ptr<Socket>> receivedData)
 {
   NS_LOG_FUNCTION (this << &receivedData);
   m_receivedData = receivedData;
@@ -155,12 +152,11 @@ Socket::Send (const uint8_t* buf, uint32_t size, uint32_t flags)
 }
 
 int
-Socket::SendTo (const uint8_t* buf, uint32_t size, uint32_t flags,
-                const Address &toAddress)
+Socket::SendTo (const uint8_t* buf, uint32_t size, uint32_t flags, const Address& toAddress)
 {
   NS_LOG_FUNCTION (this << &buf << size << flags << &toAddress);
   Ptr<Packet> p;
-  if(buf)
+  if (buf)
     {
       p = Create<Packet> (buf, size);
     }
@@ -192,15 +188,14 @@ Socket::Recv (uint8_t* buf, uint32_t size, uint32_t flags)
 }
 
 Ptr<Packet>
-Socket::RecvFrom (Address &fromAddress)
+Socket::RecvFrom (Address& fromAddress)
 {
   NS_LOG_FUNCTION (this << &fromAddress);
   return RecvFrom (std::numeric_limits<uint32_t>::max (), 0, fromAddress);
 }
 
 int
-Socket::RecvFrom (uint8_t* buf, uint32_t size, uint32_t flags,
-                  Address &fromAddress)
+Socket::RecvFrom (uint8_t* buf, uint32_t size, uint32_t flags, Address& fromAddress)
 {
   NS_LOG_FUNCTION (this << &buf << size << flags << &fromAddress);
   Ptr<Packet> p = RecvFrom (size, flags, fromAddress);
@@ -211,7 +206,6 @@ Socket::RecvFrom (uint8_t* buf, uint32_t size, uint32_t flags,
   p->CopyData (buf, p->GetSize ());
   return p->GetSize ();
 }
-
 
 void
 Socket::NotifyConnectionSucceeded (void)
@@ -254,7 +248,7 @@ Socket::NotifyErrorClose (void)
 }
 
 bool
-Socket::NotifyConnectionRequest (const Address &from)
+Socket::NotifyConnectionRequest (const Address& from)
 {
   NS_LOG_FUNCTION (this << &from);
   if (!m_connectionRequest.IsNull ())
@@ -272,7 +266,7 @@ Socket::NotifyConnectionRequest (const Address &from)
 }
 
 void
-Socket::NotifyNewConnectionCreated (Ptr<Socket> socket, const Address &from)
+Socket::NotifyNewConnectionCreated (Ptr<Socket> socket, const Address& from)
 {
   NS_LOG_FUNCTION (this << socket << from);
   if (!m_newConnectionCreated.IsNull ())
@@ -315,15 +309,15 @@ void
 Socket::DoDispose (void)
 {
   NS_LOG_FUNCTION (this);
-  m_connectionSucceeded = MakeNullCallback<void,Ptr<Socket> > ();
-  m_connectionFailed = MakeNullCallback<void,Ptr<Socket> > ();
-  m_normalClose = MakeNullCallback<void,Ptr<Socket> > ();
-  m_errorClose = MakeNullCallback<void,Ptr<Socket> > ();
-  m_connectionRequest = MakeNullCallback<bool,Ptr<Socket>, const Address &> ();
-  m_newConnectionCreated = MakeNullCallback<void,Ptr<Socket>, const Address &> ();
-  m_dataSent = MakeNullCallback<void,Ptr<Socket>, uint32_t> ();
-  m_sendCb = MakeNullCallback<void,Ptr<Socket>, uint32_t> ();
-  m_receivedData = MakeNullCallback<void,Ptr<Socket> > ();
+  m_connectionSucceeded = MakeNullCallback<void, Ptr<Socket>> ();
+  m_connectionFailed = MakeNullCallback<void, Ptr<Socket>> ();
+  m_normalClose = MakeNullCallback<void, Ptr<Socket>> ();
+  m_errorClose = MakeNullCallback<void, Ptr<Socket>> ();
+  m_connectionRequest = MakeNullCallback<bool, Ptr<Socket>, const Address&> ();
+  m_newConnectionCreated = MakeNullCallback<void, Ptr<Socket>, const Address&> ();
+  m_dataSent = MakeNullCallback<void, Ptr<Socket>, uint32_t> ();
+  m_sendCb = MakeNullCallback<void, Ptr<Socket>, uint32_t> ();
+  m_receivedData = MakeNullCallback<void, Ptr<Socket>> ();
 }
 
 void
@@ -361,7 +355,8 @@ Socket::SetRecvPktInfo (bool flag)
   m_recvPktInfo = flag;
 }
 
-bool Socket::IsRecvPktInfo () const
+bool
+Socket::IsRecvPktInfo () const
 {
   NS_LOG_FUNCTION (this);
   return m_recvPktInfo;
@@ -473,10 +468,10 @@ Socket::SetIpv6Tclass (int tclass)
   Address address;
   GetSockName (address);
 
-  //If -1 or invalid values, use default
+  // If -1 or invalid values, use default
   if (tclass == -1 || tclass < -1 || tclass > 0xff)
     {
-      //Print a warning
+      // Print a warning
       if (tclass < -1 || tclass > 0xff)
         {
           NS_LOG_WARN ("Invalid IPV6_TCLASS value. Using default.");
@@ -560,18 +555,20 @@ Socket::IsIpv6RecvHopLimit (void) const
 }
 
 void
-Socket::Ipv6JoinGroup (Ipv6Address address, Ipv6MulticastFilterMode filterMode, std::vector<Ipv6Address> sourceAddresses)
+Socket::Ipv6JoinGroup (Ipv6Address address, Ipv6MulticastFilterMode filterMode,
+                       std::vector<Ipv6Address> sourceAddresses)
 {
-  NS_LOG_FUNCTION (this<<address<<&filterMode<<&sourceAddresses);
-  NS_ASSERT_MSG (false,"Ipv6JoinGroup not implemented on this socket");
+  NS_LOG_FUNCTION (this << address << &filterMode << &sourceAddresses);
+  NS_ASSERT_MSG (false, "Ipv6JoinGroup not implemented on this socket");
 }
 
 void
 Socket::Ipv6JoinGroup (Ipv6Address address)
 {
-  NS_LOG_FUNCTION (this<<address);
+  NS_LOG_FUNCTION (this << address);
 
-  // Join Group. Note that joining a group with no sources means joining without source restrictions.
+  // Join Group. Note that joining a group with no sources means joining without source
+  // restrictions.
   std::vector<Ipv6Address> sourceAddresses;
   Ipv6JoinGroup (address, EXCLUDE, sourceAddresses);
 }
@@ -580,7 +577,7 @@ void
 Socket::Ipv6LeaveGroup (void)
 {
   NS_LOG_FUNCTION (this);
-  if(m_ipv6MulticastGroupAddress.IsAny () )
+  if (m_ipv6MulticastGroupAddress.IsAny ())
     {
       NS_LOG_INFO (" The socket was not bound to any group.");
       return;
@@ -620,10 +617,9 @@ TypeId
 SocketIpTtlTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketIpTtlTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Network")
-    .AddConstructor<SocketIpTtlTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<SocketIpTtlTag> ();
   return tid;
 }
 TypeId
@@ -651,10 +647,10 @@ SocketIpTtlTag::Deserialize (TagBuffer i)
   m_ttl = i.ReadU8 ();
 }
 void
-SocketIpTtlTag::Print (std::ostream &os) const
+SocketIpTtlTag::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "Ttl=" << (uint32_t) m_ttl;
+  os << "Ttl=" << (uint32_t)m_ttl;
 }
 
 SocketIpv6HopLimitTag::SocketIpv6HopLimitTag ()
@@ -679,10 +675,9 @@ TypeId
 SocketIpv6HopLimitTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketIpv6HopLimitTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Network")
-    .AddConstructor<SocketIpv6HopLimitTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<SocketIpv6HopLimitTag> ();
   return tid;
 }
 TypeId
@@ -707,9 +702,9 @@ SocketIpv6HopLimitTag::Deserialize (TagBuffer i)
   m_hopLimit = i.ReadU8 ();
 }
 void
-SocketIpv6HopLimitTag::Print (std::ostream &os) const
+SocketIpv6HopLimitTag::Print (std::ostream& os) const
 {
-  os << "HopLimit=" << (uint32_t) m_hopLimit;
+  os << "HopLimit=" << (uint32_t)m_hopLimit;
 }
 
 SocketSetDontFragmentTag::SocketSetDontFragmentTag ()
@@ -741,9 +736,9 @@ TypeId
 SocketSetDontFragmentTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketSetDontFragmentTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Network")
-    .AddConstructor<SocketSetDontFragmentTag> ();
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<SocketSetDontFragmentTag> ();
   return tid;
 }
 TypeId
@@ -770,12 +765,11 @@ SocketSetDontFragmentTag::Deserialize (TagBuffer i)
   m_dontFragment = (i.ReadU8 () == 1);
 }
 void
-SocketSetDontFragmentTag::Print (std::ostream &os) const
+SocketSetDontFragmentTag::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << (m_dontFragment ? "true" : "false");
 }
-
 
 SocketIpTosTag::SocketIpTosTag ()
 {
@@ -797,10 +791,9 @@ TypeId
 SocketIpTosTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketIpTosTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Network")
-    .AddConstructor<SocketIpTosTag> ()
-    ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<SocketIpTosTag> ();
   return tid;
 }
 
@@ -825,14 +818,13 @@ SocketIpTosTag::Serialize (TagBuffer i) const
 void
 SocketIpTosTag::Deserialize (TagBuffer i)
 {
-  m_ipTos = i.ReadU8();
+  m_ipTos = i.ReadU8 ();
 }
 void
-SocketIpTosTag::Print (std::ostream &os) const
+SocketIpTosTag::Print (std::ostream& os) const
 {
   os << "IP_TOS = " << m_ipTos;
 }
-
 
 SocketPriorityTag::SocketPriorityTag ()
 {
@@ -854,10 +846,9 @@ TypeId
 SocketPriorityTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketPriorityTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Network")
-    .AddConstructor<SocketPriorityTag> ()
-    ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<SocketPriorityTag> ();
   return tid;
 }
 
@@ -882,15 +873,14 @@ SocketPriorityTag::Serialize (TagBuffer i) const
 void
 SocketPriorityTag::Deserialize (TagBuffer i)
 {
-  m_priority = i.ReadU8();
+  m_priority = i.ReadU8 ();
 }
 
 void
-SocketPriorityTag::Print (std::ostream &os) const
+SocketPriorityTag::Print (std::ostream& os) const
 {
   os << "SO_PRIORITY = " << m_priority;
 }
-
 
 SocketIpv6TclassTag::SocketIpv6TclassTag ()
 {
@@ -912,10 +902,9 @@ TypeId
 SocketIpv6TclassTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketIpv6TclassTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Network")
-    .AddConstructor<SocketIpv6TclassTag> ()
-    ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<SocketIpv6TclassTag> ();
   return tid;
 }
 
@@ -940,10 +929,10 @@ SocketIpv6TclassTag::Serialize (TagBuffer i) const
 void
 SocketIpv6TclassTag::Deserialize (TagBuffer i)
 {
-  m_ipv6Tclass = i.ReadU8();
+  m_ipv6Tclass = i.ReadU8 ();
 }
 void
-SocketIpv6TclassTag::Print (std::ostream &os) const
+SocketIpv6TclassTag::Print (std::ostream& os) const
 {
   os << "IPV6_TCLASS = " << m_ipv6Tclass;
 }

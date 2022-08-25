@@ -17,45 +17,43 @@
  */
 
 #include "tap-fd-net-device-helper.h"
-#include "encode-decode.h"
 
+#include "encode-decode.h"
 #include "ns3/abort.h"
 #include "ns3/config.h"
 #include "ns3/fd-net-device.h"
+#include "ns3/internet-module.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
 #include "ns3/object-factory.h"
 #include "ns3/packet.h"
 #include "ns3/simulator.h"
 #include "ns3/trace-helper.h"
-#include "ns3/internet-module.h"
 
 #include <arpa/inet.h>
 #include <errno.h>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 #include <limits>
+#include <linux/if_tun.h>
 #include <memory>
 #include <net/ethernet.h>
 #include <net/if.h>
 #include <netinet/in.h>
 #include <netpacket/packet.h>
-#include <linux/if_tun.h>
-
 #include <stdlib.h>
 #include <string.h>
-#include <sys/wait.h>
-#include <sys/stat.h>
-#include <sys/socket.h>
-#include <sys/un.h>
+#include <string>
 #include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/un.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 
-#include <string>
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TapFdNetDeviceHelper");
 
 #define TAP_MAGIC 95549
@@ -152,7 +150,10 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
   // socket for that purpose.
   //
   int sock = socket (PF_UNIX, SOCK_DGRAM, 0);
-  NS_ABORT_MSG_IF (sock == -1, "TapFdNetDeviceHelper::CreateFileDescriptor(): Unix socket creation error, errno = " << strerror (errno));
+  NS_ABORT_MSG_IF (
+      sock == -1,
+      "TapFdNetDeviceHelper::CreateFileDescriptor(): Unix socket creation error, errno = "
+          << strerror (errno));
 
   //
   // Bind to that socket and let the kernel allocate an endpoint
@@ -161,7 +162,9 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
   memset (&un, 0, sizeof (un));
   un.sun_family = AF_UNIX;
   int status = bind (sock, (struct sockaddr*)&un, sizeof (sa_family_t));
-  NS_ABORT_MSG_IF (status == -1, "TapFdNetDeviceHelper::CreateFileDescriptor(): Could not bind(): errno = " << strerror (errno));
+  NS_ABORT_MSG_IF (status == -1,
+                   "TapFdNetDeviceHelper::CreateFileDescriptor(): Could not bind(): errno = "
+                       << strerror (errno));
   NS_LOG_INFO ("Created Unix socket");
   NS_LOG_INFO ("sun_family = " << un.sun_family);
   NS_LOG_INFO ("sun_path = " << un.sun_path);
@@ -174,12 +177,14 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
   //
   socklen_t len = sizeof (un);
   status = getsockname (sock, (struct sockaddr*)&un, &len);
-  NS_ABORT_MSG_IF (status == -1, "TapFdNetDeviceHelper::CreateFileDescriptor(): Could not getsockname(): errno = " << strerror (errno));
+  NS_ABORT_MSG_IF (status == -1,
+                   "TapFdNetDeviceHelper::CreateFileDescriptor(): Could not getsockname(): errno = "
+                       << strerror (errno));
 
   //
   // Now encode that socket name (family and path) as a string of hex digits
   //
-  std::string path = BufferToString ((uint8_t *)&un, len);
+  std::string path = BufferToString ((uint8_t*)&un, len);
   NS_LOG_INFO ("Encoded Unix socket as \"" << path << "\"");
 
   //
@@ -239,7 +244,7 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
         }
 
       std::ostringstream ossNetmask4;
-      if (m_tapMask4 != Ipv4Mask::GetZero () )
+      if (m_tapMask4 != Ipv4Mask::GetZero ())
         {
           ossNetmask4 << "-n" << m_tapMask4;
         }
@@ -263,25 +268,25 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
       // Execute the socket creation process image.
       //
       status = ::execlp (TAP_DEV_CREATOR,
-                         TAP_DEV_CREATOR,                       // argv[0] (filename)
-                         ossDeviceName.str ().c_str (),     // argv[1] (-d<device name>)
-                         ossMac.str ().c_str (),            // argv[2] (-m<MAC address>
-                         ossIp4.str ().c_str (),            // argv[3] (-i<IP v4 address>)
-                         ossIp6.str ().c_str (),            // argv[4] (-I<IP v6 address>)
-                         ossNetmask4.str ().c_str (),       // argv[5] (-n<IP v4 net mask>)
-                         ossPrefix6.str ().c_str (),        // argv[6] (-P<IP v6 prefix>)
-                         ossMode.str ().c_str (),           // argv[7] (-t <tap>)
-                         ossPI.str ().c_str (),             // argv[8] (-h <pi>)
-                         ossPath.str ().c_str (),           // argv[9] (-p<path>)
-                         (char *)NULL);
+                         TAP_DEV_CREATOR, // argv[0] (filename)
+                         ossDeviceName.str ().c_str (), // argv[1] (-d<device name>)
+                         ossMac.str ().c_str (), // argv[2] (-m<MAC address>
+                         ossIp4.str ().c_str (), // argv[3] (-i<IP v4 address>)
+                         ossIp6.str ().c_str (), // argv[4] (-I<IP v6 address>)
+                         ossNetmask4.str ().c_str (), // argv[5] (-n<IP v4 net mask>)
+                         ossPrefix6.str ().c_str (), // argv[6] (-P<IP v6 prefix>)
+                         ossMode.str ().c_str (), // argv[7] (-t <tap>)
+                         ossPI.str ().c_str (), // argv[8] (-h <pi>)
+                         ossPath.str ().c_str (), // argv[9] (-p<path>)
+                         (char*)NULL);
 
       //
-      // If the execlp successfully completes, it never returns.  If it returns it failed or the OS is
-      // broken.  In either case, we bail.
+      // If the execlp successfully completes, it never returns.  If it returns it failed or the OS
+      // is broken.  In either case, we bail.
       //
-      NS_FATAL_ERROR ("TapFdNetDeviceHelper::CreateFileDescriptor(): Back from execlp(), status = " <<
-                      status << ", errno = " << ::strerror (errno));
-      }
+      NS_FATAL_ERROR ("TapFdNetDeviceHelper::CreateFileDescriptor(): Back from execlp(), status = "
+                      << status << ", errno = " << ::strerror (errno));
+    }
   else
     {
       NS_LOG_DEBUG ("Parent process");
@@ -291,7 +296,9 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
       //
       int st;
       pid_t waited = waitpid (pid, &st, 0);
-      NS_ABORT_MSG_IF (waited == -1, "TapFdNetDeviceHelper::CreateFileDescriptor(): waitpid() fails, errno = " << strerror (errno));
+      NS_ABORT_MSG_IF (waited == -1,
+                       "TapFdNetDeviceHelper::CreateFileDescriptor(): waitpid() fails, errno = "
+                           << strerror (errno));
       NS_ASSERT_MSG (pid == waited, "TapFdNetDeviceHelper::CreateFileDescriptor(): pid mismatch");
 
       //
@@ -302,12 +309,14 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
       if (WIFEXITED (st))
         {
           int exitStatus = WEXITSTATUS (st);
-          NS_ABORT_MSG_IF (exitStatus != 0,
-                           "TapFdNetDeviceHelper::CreateFileDescriptor(): socket creator exited normally with status " << exitStatus);
+          NS_ABORT_MSG_IF (exitStatus != 0, "TapFdNetDeviceHelper::CreateFileDescriptor(): socket "
+                                            "creator exited normally with status "
+                                                << exitStatus);
         }
       else
         {
-          NS_FATAL_ERROR ("TapFdNetDeviceHelper::CreateFileDescriptor(): socket creator exited abnormally");
+          NS_FATAL_ERROR (
+              "TapFdNetDeviceHelper::CreateFileDescriptor(): socket creator exited abnormally");
         }
 
       //
@@ -326,7 +335,7 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
       struct iovec iov;
       uint32_t magic;
       iov.iov_base = &magic;
-      iov.iov_len = sizeof(magic);
+      iov.iov_len = sizeof (magic);
 
       //
       // The CMSG macros you'll see below are used to create and access control
@@ -339,7 +348,7 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
       // an "ancillary element" but the msghdr uses the control message termimology
       // so we call it "control."
       //
-      size_t msg_size = sizeof(int);
+      size_t msg_size = sizeof (int);
       char control[CMSG_SPACE (msg_size)];
 
       //
@@ -366,18 +375,19 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
       // creator process.  Lots of pain to get four bytes.
       //
       ssize_t bytesRead = recvmsg (sock, &msg, 0);
-      NS_ABORT_MSG_IF (bytesRead != sizeof(int), "TapFdNetDeviceHelper::CreateFileDescriptor(): Wrong byte count from socket creator");
+      NS_ABORT_MSG_IF (
+          bytesRead != sizeof (int),
+          "TapFdNetDeviceHelper::CreateFileDescriptor(): Wrong byte count from socket creator");
 
       //
       // There may be a number of message headers/ancillary data arrays coming in.
       // Let's look for the one with a type SCM_RIGHTS which indicates it's the
       // one we're interested in.
       //
-      struct cmsghdr *cmsg;
+      struct cmsghdr* cmsg;
       for (cmsg = CMSG_FIRSTHDR (&msg); cmsg != NULL; cmsg = CMSG_NXTHDR (&msg, cmsg))
         {
-          if (cmsg->cmsg_level == SOL_SOCKET
-              && cmsg->cmsg_type == SCM_RIGHTS)
+          if (cmsg->cmsg_level == SOL_SOCKET && cmsg->cmsg_type == SCM_RIGHTS)
             {
               //
               // This is the type of message we want.  Check to see if the magic
@@ -387,7 +397,7 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
               if (magic == TAP_MAGIC)
                 {
                   NS_LOG_INFO ("Got SCM_RIGHTS with correct magic " << magic);
-                  int *rawSocket = (int*)CMSG_DATA (cmsg);
+                  int* rawSocket = (int*)CMSG_DATA (cmsg);
                   NS_LOG_INFO ("Got the socket from the socket creator = " << *rawSocket);
                   return *rawSocket;
                 }
@@ -404,5 +414,3 @@ TapFdNetDeviceHelper::CreateFileDescriptor (void) const
 }
 
 } // namespace ns3
-
-

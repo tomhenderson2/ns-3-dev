@@ -19,11 +19,12 @@
  *
  */
 
-#include "ns3/test.h"
-#include "ns3/queue-disc.h"
 #include "ns3/drop-tail-queue.h"
 #include "ns3/packet.h"
+#include "ns3/queue-disc.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
+
 #include <map>
 
 using namespace ns3;
@@ -43,14 +44,14 @@ public:
    * \param p the packet
    * \param addr the address
    */
-  qdTestItem (Ptr<Packet> p, const Address & addr);
+  qdTestItem (Ptr<Packet> p, const Address& addr);
   virtual ~qdTestItem ();
   virtual void AddHeader (void);
   virtual bool Mark (void);
 };
 
-qdTestItem::qdTestItem (Ptr<Packet> p, const Address & addr)
-  : QueueDiscItem (p, addr, 0)
+qdTestItem::qdTestItem (Ptr<Packet> p, const Address& addr)
+    : QueueDiscItem (p, addr, 0)
 {
 }
 
@@ -68,7 +69,6 @@ qdTestItem::Mark (void)
 {
   return false;
 }
-
 
 /**
  * \ingroup traffic-control-test
@@ -90,12 +90,12 @@ public:
   virtual void InitializeParams (void);
 
   // Reasons for dropping packets
-  static constexpr const char* BEFORE_ENQUEUE = "Before enqueue";  //!< Drop before enqueue
-  static constexpr const char* AFTER_DEQUEUE = "After dequeue";  //!< Drop after dequeue
+  static constexpr const char* BEFORE_ENQUEUE = "Before enqueue"; //!< Drop before enqueue
+  static constexpr const char* AFTER_DEQUEUE = "After dequeue"; //!< Drop after dequeue
 };
 
 TestChildQueueDisc::TestChildQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
+    : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
 {
 }
 
@@ -132,7 +132,7 @@ TestChildQueueDisc::DoDequeue (void)
 bool
 TestChildQueueDisc::CheckConfig (void)
 {
-  AddInternalQueue (CreateObject<DropTailQueue<QueueDiscItem> > ());
+  AddInternalQueue (CreateObject<DropTailQueue<QueueDiscItem>> ());
   return true;
 }
 
@@ -140,7 +140,6 @@ void
 TestChildQueueDisc::InitializeParams (void)
 {
 }
-
 
 /**
  * \ingroup traffic-control-test
@@ -163,7 +162,7 @@ public:
 };
 
 TestParentQueueDisc::TestParentQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC)
+    : QueueDisc (QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC)
 {
 }
 
@@ -196,7 +195,6 @@ void
 TestParentQueueDisc::InitializeParams (void)
 {
 }
-
 
 /**
  * \ingroup traffic-control-test
@@ -243,23 +241,23 @@ private:
    */
   void PacketDad (Ptr<const QueueDiscItem> item, const char* reason);
 
-  uint32_t m_nPackets;     //!< Number of queued packets
-  uint32_t m_nBytes;       //!< Number of queued bytes
-  uint32_t m_nDbePackets;  //!< Number of packets dropped before enqueue
-  uint32_t m_nDbeBytes;    //!< Number of packets dropped before enqueue
-  uint32_t m_nDadPackets;  //!< Number of packets dropped after dequeue
-  uint32_t m_nDadBytes;    //!< Number of packets dropped after dequeue
+  uint32_t m_nPackets; //!< Number of queued packets
+  uint32_t m_nBytes; //!< Number of queued bytes
+  uint32_t m_nDbePackets; //!< Number of packets dropped before enqueue
+  uint32_t m_nDbeBytes; //!< Number of packets dropped before enqueue
+  uint32_t m_nDadPackets; //!< Number of packets dropped after dequeue
+  uint32_t m_nDadBytes; //!< Number of packets dropped after dequeue
 
-  friend class QueueDiscTracesTestCase;   //!< Needs to access private members
+  friend class QueueDiscTracesTestCase; //!< Needs to access private members
 };
 
 TestCounter::TestCounter ()
-  : m_nPackets (0),
-    m_nBytes (0),
-    m_nDbePackets (0),
-    m_nDbeBytes (0),
-    m_nDadPackets (0),
-    m_nDadBytes (0)
+    : m_nPackets (0)
+    , m_nBytes (0)
+    , m_nDbePackets (0)
+    , m_nDbeBytes (0)
+    , m_nDadPackets (0)
+    , m_nDadBytes (0)
 {
 }
 
@@ -288,7 +286,6 @@ TestCounter::PacketDbe (Ptr<const QueueDiscItem> item, const char* reason)
   m_nDbeBytes += item->GetSize ();
 }
 
-
 void
 TestCounter::PacketDad (Ptr<const QueueDiscItem> item, const char* reason)
 {
@@ -301,10 +298,10 @@ TestCounter::ConnectTraces (Ptr<QueueDisc> qd)
 {
   qd->TraceConnectWithoutContext ("Enqueue", MakeCallback (&TestCounter::PacketEnqueued, this));
   qd->TraceConnectWithoutContext ("Dequeue", MakeCallback (&TestCounter::PacketDequeued, this));
-  qd->TraceConnectWithoutContext ("DropBeforeEnqueue", MakeCallback (&TestCounter::PacketDbe, this));
+  qd->TraceConnectWithoutContext ("DropBeforeEnqueue",
+                                  MakeCallback (&TestCounter::PacketDbe, this));
   qd->TraceConnectWithoutContext ("DropAfterDequeue", MakeCallback (&TestCounter::PacketDad, this));
 }
-
 
 /**
  * \ingroup traffic-control-test
@@ -351,11 +348,11 @@ public:
   void CheckDroppedAfterDequeue (Ptr<QueueDisc> qd, uint32_t nDadPackets, uint32_t nDadBytes);
 
 private:
-  std::map<Ptr<QueueDisc>,TestCounter> m_counter;  //!< counters for the queue discs
+  std::map<Ptr<QueueDisc>, TestCounter> m_counter; //!< counters for the queue discs
 };
 
 QueueDiscTracesTestCase::QueueDiscTracesTestCase ()
-  : TestCase ("Sanity check on the queue disc traces and statistics")
+    : TestCase ("Sanity check on the queue disc traces and statistics")
 {
 }
 
@@ -374,35 +371,45 @@ QueueDiscTracesTestCase::CheckQueued (Ptr<QueueDisc> qd, uint32_t nPackets, uint
 }
 
 void
-QueueDiscTracesTestCase::CheckDroppedBeforeEnqueue (Ptr<QueueDisc> qd, uint32_t nDbePackets, uint32_t nDbeBytes)
+QueueDiscTracesTestCase::CheckDroppedBeforeEnqueue (Ptr<QueueDisc> qd, uint32_t nDbePackets,
+                                                    uint32_t nDbeBytes)
 {
   QueueDisc::Stats stats = qd->GetStats ();
 
-  NS_TEST_ASSERT_MSG_EQ (stats.nTotalDroppedPacketsBeforeEnqueue, nDbePackets,
-                         "Verify that the number of packets dropped before enqueue is computed correctly");
-  NS_TEST_ASSERT_MSG_EQ (m_counter[qd].m_nDbePackets, nDbePackets,
-                         "Verify that the number of packets dropped before enqueue is computed correctly");
+  NS_TEST_ASSERT_MSG_EQ (
+      stats.nTotalDroppedPacketsBeforeEnqueue, nDbePackets,
+      "Verify that the number of packets dropped before enqueue is computed correctly");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_counter[qd].m_nDbePackets, nDbePackets,
+      "Verify that the number of packets dropped before enqueue is computed correctly");
 
-  NS_TEST_ASSERT_MSG_EQ (stats.nTotalDroppedBytesBeforeEnqueue, nDbeBytes,
-                         "Verify that the number of bytes dropped before enqueue is computed correctly");
-  NS_TEST_ASSERT_MSG_EQ (m_counter[qd].m_nDbeBytes, nDbeBytes,
-                         "Verify that the number of bytes dropped before enqueue is computed correctly");
+  NS_TEST_ASSERT_MSG_EQ (
+      stats.nTotalDroppedBytesBeforeEnqueue, nDbeBytes,
+      "Verify that the number of bytes dropped before enqueue is computed correctly");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_counter[qd].m_nDbeBytes, nDbeBytes,
+      "Verify that the number of bytes dropped before enqueue is computed correctly");
 }
 
 void
-QueueDiscTracesTestCase::CheckDroppedAfterDequeue (Ptr<QueueDisc> qd, uint32_t nDadPackets, uint32_t nDadBytes)
+QueueDiscTracesTestCase::CheckDroppedAfterDequeue (Ptr<QueueDisc> qd, uint32_t nDadPackets,
+                                                   uint32_t nDadBytes)
 {
   QueueDisc::Stats stats = qd->GetStats ();
 
-  NS_TEST_ASSERT_MSG_EQ (stats.nTotalDroppedPacketsAfterDequeue, nDadPackets,
-                         "Verify that the number of packets dropped after dequeue is computed correctly");
-  NS_TEST_ASSERT_MSG_EQ (m_counter[qd].m_nDadPackets, nDadPackets,
-                         "Verify that the number of packets dropped after dequeue is computed correctly");
+  NS_TEST_ASSERT_MSG_EQ (
+      stats.nTotalDroppedPacketsAfterDequeue, nDadPackets,
+      "Verify that the number of packets dropped after dequeue is computed correctly");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_counter[qd].m_nDadPackets, nDadPackets,
+      "Verify that the number of packets dropped after dequeue is computed correctly");
 
-  NS_TEST_ASSERT_MSG_EQ (stats.nTotalDroppedBytesAfterDequeue, nDadBytes,
-                         "Verify that the number of bytes dropped after dequeue is computed correctly");
-  NS_TEST_ASSERT_MSG_EQ (m_counter[qd].m_nDadBytes, nDadBytes,
-                         "Verify that the number of bytes dropped after dequeue is computed correctly");
+  NS_TEST_ASSERT_MSG_EQ (
+      stats.nTotalDroppedBytesAfterDequeue, nDadBytes,
+      "Verify that the number of bytes dropped after dequeue is computed correctly");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_counter[qd].m_nDadBytes, nDadBytes,
+      "Verify that the number of bytes dropped after dequeue is computed correctly");
 }
 
 void
@@ -430,20 +437,20 @@ QueueDiscTracesTestCase::DoRun (void)
   // Enqueue 4 packets. They must all be enqueued
   for (uint16_t i = 1; i <= 4; i++)
     {
-      root->Enqueue (Create<qdTestItem> (Create<Packet>(pktSizeUnit * i), dest));
+      root->Enqueue (Create<qdTestItem> (Create<Packet> (pktSizeUnit * i), dest));
 
-      CheckQueued (root, i, pktSizeUnit * i * (i+1) / 2);
+      CheckQueued (root, i, pktSizeUnit * i * (i + 1) / 2);
       CheckDroppedBeforeEnqueue (root, 0, 0);
       CheckDroppedAfterDequeue (root, 0, 0);
 
-      CheckQueued (child, i, pktSizeUnit * i * (i+1) / 2);
+      CheckQueued (child, i, pktSizeUnit * i * (i + 1) / 2);
       CheckDroppedBeforeEnqueue (child, 0, 0);
       CheckDroppedAfterDequeue (child, 0, 0);
     }
 
   // The fifth packet is dropped before enqueue by the child queue disc.
   // The packet drop is notified to the root queue disc.
-  root->Enqueue (Create<qdTestItem> (Create<Packet>(pktSizeUnit * 5), dest));
+  root->Enqueue (Create<qdTestItem> (Create<Packet> (pktSizeUnit * 5), dest));
 
   CheckQueued (root, 4, pktSizeUnit * 10);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);
@@ -465,7 +472,8 @@ QueueDiscTracesTestCase::DoRun (void)
   item = root->Peek ();
 
   NS_TEST_ASSERT_MSG_NE (item, nullptr, "A packet must have been returned");
-  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit * 3, "The peeked packet has not the expected size");
+  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit * 3,
+                         "The peeked packet has not the expected size");
 
   CheckQueued (root, 2, pktSizeUnit * 7);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);
@@ -479,7 +487,8 @@ QueueDiscTracesTestCase::DoRun (void)
   item = root->Peek ();
 
   NS_TEST_ASSERT_MSG_NE (item, nullptr, "A packet must have been returned");
-  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit * 3, "The peeked packet has not the expected size");
+  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit * 3,
+                         "The peeked packet has not the expected size");
 
   CheckQueued (root, 2, pktSizeUnit * 7);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);
@@ -493,7 +502,8 @@ QueueDiscTracesTestCase::DoRun (void)
   item = root->Dequeue ();
 
   NS_TEST_ASSERT_MSG_NE (item, nullptr, "A packet must have been returned");
-  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit * 3, "The dequeued packet has not the expected size");
+  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit * 3,
+                         "The dequeued packet has not the expected size");
 
   CheckQueued (root, 1, pktSizeUnit * 4);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);
@@ -507,7 +517,8 @@ QueueDiscTracesTestCase::DoRun (void)
   item = root->Dequeue ();
 
   NS_TEST_ASSERT_MSG_NE (item, nullptr, "A packet must have been returned");
-  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit * 4, "The dequeued packet has not the expected size");
+  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit * 4,
+                         "The dequeued packet has not the expected size");
 
   CheckQueued (root, 0, 0);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);
@@ -531,7 +542,7 @@ QueueDiscTracesTestCase::DoRun (void)
   CheckDroppedAfterDequeue (child, 2, pktSizeUnit * 3);
 
   // Enqueue one packet.
-  root->Enqueue (Create<qdTestItem> (Create<Packet>(pktSizeUnit), dest));
+  root->Enqueue (Create<qdTestItem> (Create<Packet> (pktSizeUnit), dest));
 
   CheckQueued (root, 1, pktSizeUnit);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);
@@ -545,7 +556,8 @@ QueueDiscTracesTestCase::DoRun (void)
   item = root->Dequeue ();
 
   NS_TEST_ASSERT_MSG_NE (item, nullptr, "A packet must have been returned");
-  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit, "The dequeued packet has not the expected size");
+  NS_TEST_ASSERT_MSG_EQ (item->GetSize (), pktSizeUnit,
+                         "The dequeued packet has not the expected size");
 
   CheckQueued (root, 0, 0);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);
@@ -558,7 +570,6 @@ QueueDiscTracesTestCase::DoRun (void)
   Simulator::Destroy ();
 }
 
-
 /**
  * \ingroup traffic-control-test
  * \ingroup tests
@@ -569,7 +580,7 @@ static class QueueDiscTracesTestSuite : public TestSuite
 {
 public:
   QueueDiscTracesTestSuite ()
-    : TestSuite ("queue-disc-traces", UNIT)
+      : TestSuite ("queue-disc-traces", UNIT)
   {
     AddTestCase (new QueueDiscTracesTestCase (), TestCase::QUICK);
   }

@@ -21,8 +21,8 @@
 
 #include "wimax-tlv.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Tlv");
 
 // NS_OBJECT_ENSURE_REGISTERED ("Tlv");
@@ -31,25 +31,24 @@ NS_LOG_COMPONENT_DEFINE ("Tlv");
 TypeId
 Tlv::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Tlv")
-    .SetParent<Header> ()
-    .SetGroupName ("Wimax")
-    .AddConstructor<Tlv> ()
-    ;
+  static TypeId tid
+      = TypeId ("ns3::Tlv").SetParent<Header> ().SetGroupName ("Wimax").AddConstructor<Tlv> ();
   return tid;
 }
 
-TypeId Tlv::GetInstanceTypeId (void) const
+TypeId
+Tlv::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void Tlv::Print (std::ostream &os) const
+void
+Tlv::Print (std::ostream& os) const
 {
-  os << "TLV type = " << (uint32_t) m_type << " TLV Length = " << (uint64_t) m_length;
+  os << "TLV type = " << (uint32_t)m_type << " TLV Length = " << (uint64_t)m_length;
 }
 
-Tlv::Tlv (uint8_t type, uint64_t length, const TlvValue & value)
+Tlv::Tlv (uint8_t type, uint64_t length, const TlvValue& value)
 {
   m_type = type;
   m_length = length;
@@ -72,21 +71,21 @@ Tlv::~Tlv ()
     }
 }
 
-TlvValue *
+TlvValue*
 Tlv::CopyValue (void) const
 {
   return m_value->Copy ();
 }
 
-Tlv::Tlv (const Tlv & tlv)
+Tlv::Tlv (const Tlv& tlv)
 {
   m_type = tlv.GetType ();
   m_length = tlv.GetLength ();
   m_value = tlv.CopyValue ();
 }
 
-Tlv &
-Tlv::operator = (Tlv const& o)
+Tlv&
+Tlv::operator= (Tlv const& o)
 {
   if (m_value != 0)
     {
@@ -134,10 +133,10 @@ Tlv::Serialize (Buffer::Iterator i) const
     }
   else
     {
-      i.WriteU8 ((lenSize-1) | WIMAX_TLV_EXTENDED_LENGTH_MASK);
+      i.WriteU8 ((lenSize - 1) | WIMAX_TLV_EXTENDED_LENGTH_MASK);
       for (int j = 0; j < lenSize - 1; j++)
         {
-          i.WriteU8 ((uint8_t)(m_length >> ((lenSize - 1 - 1 - j) * 8)));
+          i.WriteU8 ((uint8_t) (m_length >> ((lenSize - 1 - 1 - j) * 8)));
         }
     }
   m_value->Serialize (i);
@@ -226,7 +225,7 @@ Tlv::PeekValue (void)
   return m_value;
 }
 
-Tlv *
+Tlv*
 Tlv::Copy (void) const
 {
   return new Tlv (m_type, m_length, *m_value);
@@ -239,7 +238,8 @@ VectorTlvValue::VectorTlvValue ()
 
 VectorTlvValue::~VectorTlvValue ()
 {
-  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end (); ++iter)
+  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end ();
+       ++iter)
     {
       delete (*iter);
     }
@@ -251,7 +251,8 @@ uint32_t
 VectorTlvValue::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end (); ++iter)
+  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end ();
+       ++iter)
     {
       size += (*iter)->GetSerializedSize ();
     }
@@ -261,7 +262,8 @@ VectorTlvValue::GetSerializedSize (void) const
 void
 VectorTlvValue::Serialize (Buffer::Iterator i) const
 {
-  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end (); ++iter)
+  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end ();
+       ++iter)
     {
       (*iter)->Serialize (i);
       i.Next ((*iter)->GetSerializedSize ());
@@ -281,7 +283,7 @@ VectorTlvValue::End () const
 }
 
 void
-VectorTlvValue::Add (const Tlv & val)
+VectorTlvValue::Add (const Tlv& val)
 {
   m_tlvList->push_back (val.Copy ());
 }
@@ -289,13 +291,12 @@ VectorTlvValue::Add (const Tlv & val)
 // ==============================================================================
 SfVectorTlvValue::SfVectorTlvValue ()
 {
-
 }
 
-SfVectorTlvValue *
+SfVectorTlvValue*
 SfVectorTlvValue::Copy (void) const
 {
-  SfVectorTlvValue * tmp = new SfVectorTlvValue ();
+  SfVectorTlvValue* tmp = new SfVectorTlvValue ();
   for (std::vector<Tlv*>::const_iterator iter = Begin (); iter != End (); ++iter)
     {
       tmp->Add (Tlv ((*iter)->GetType (), (*iter)->GetLength (), *(*iter)->PeekValue ()));
@@ -539,10 +540,10 @@ U8TlvValue::GetValue (void) const
   return m_value;
 }
 
-U8TlvValue *
+U8TlvValue*
 U8TlvValue::Copy (void) const
 {
-  U8TlvValue * tmp = new U8TlvValue (m_value);
+  U8TlvValue* tmp = new U8TlvValue (m_value);
   return tmp;
 }
 // ==============================================================================
@@ -589,10 +590,10 @@ U16TlvValue::GetValue (void) const
   return m_value;
 }
 
-U16TlvValue *
+U16TlvValue*
 U16TlvValue::Copy (void) const
 {
-  U16TlvValue * tmp = new U16TlvValue (m_value);
+  U16TlvValue* tmp = new U16TlvValue (m_value);
   return tmp;
 }
 // ==============================================================================
@@ -610,7 +611,8 @@ U32TlvValue::~U32TlvValue (void)
 {
 }
 
-uint32_t U32TlvValue::GetSerializedSize (void) const
+uint32_t
+U32TlvValue::GetSerializedSize (void) const
 {
   return 4;
 }
@@ -637,10 +639,10 @@ U32TlvValue::GetValue (void) const
   return m_value;
 }
 
-U32TlvValue *
+U32TlvValue*
 U32TlvValue::Copy (void) const
 {
-  U32TlvValue * tmp = new U32TlvValue (m_value);
+  U32TlvValue* tmp = new U32TlvValue (m_value);
   return tmp;
 }
 // ==============================================================================
@@ -695,13 +697,12 @@ CsParamVectorTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLength)
 
 CsParamVectorTlvValue::CsParamVectorTlvValue ()
 {
-
 }
 
-CsParamVectorTlvValue *
+CsParamVectorTlvValue*
 CsParamVectorTlvValue::Copy (void) const
 {
-  CsParamVectorTlvValue * tmp = new CsParamVectorTlvValue ();
+  CsParamVectorTlvValue* tmp = new CsParamVectorTlvValue ();
   for (std::vector<Tlv*>::const_iterator iter = Begin (); iter != End (); ++iter)
     {
       tmp->Add (Tlv ((*iter)->GetType (), (*iter)->GetLength (), *(*iter)->PeekValue ()));
@@ -712,13 +713,12 @@ CsParamVectorTlvValue::Copy (void) const
 
 ClassificationRuleVectorTlvValue::ClassificationRuleVectorTlvValue ()
 {
-
 }
 
-ClassificationRuleVectorTlvValue *
+ClassificationRuleVectorTlvValue*
 ClassificationRuleVectorTlvValue::Copy (void) const
 {
-  ClassificationRuleVectorTlvValue * tmp = new ClassificationRuleVectorTlvValue ();
+  ClassificationRuleVectorTlvValue* tmp = new ClassificationRuleVectorTlvValue ();
   for (std::vector<Tlv*>::const_iterator iter = Begin (); iter != End (); ++iter)
     {
       tmp->Add (Tlv ((*iter)->GetType (), (*iter)->GetLength (), *(*iter)->PeekValue ()));
@@ -870,7 +870,7 @@ TosTlvValue::GetMask (void) const
   return m_mask;
 }
 
-TosTlvValue *
+TosTlvValue*
 TosTlvValue::Copy (void) const
 {
   return new TosTlvValue (m_low, m_high, m_mask);
@@ -895,7 +895,8 @@ PortRangeTlvValue::GetSerializedSize (void) const
 void
 PortRangeTlvValue::Serialize (Buffer::Iterator i) const
 {
-  for (std::vector<struct PortRange>::const_iterator iter = m_portRange->begin (); iter != m_portRange->end (); ++iter)
+  for (std::vector<struct PortRange>::const_iterator iter = m_portRange->begin ();
+       iter != m_portRange->end (); ++iter)
     {
       i.WriteHtonU16 ((*iter).PortLow);
       i.WriteHtonU16 ((*iter).PortHigh);
@@ -934,11 +935,12 @@ PortRangeTlvValue::End (void) const
   return m_portRange->end ();
 }
 
-PortRangeTlvValue *
+PortRangeTlvValue*
 PortRangeTlvValue::Copy (void) const
 {
-  PortRangeTlvValue * tmp = new PortRangeTlvValue ();
-  for (std::vector<struct PortRange>::const_iterator iter = m_portRange->begin (); iter != m_portRange->end (); ++iter)
+  PortRangeTlvValue* tmp = new PortRangeTlvValue ();
+  for (std::vector<struct PortRange>::const_iterator iter = m_portRange->begin ();
+       iter != m_portRange->end (); ++iter)
     {
       tmp->Add ((*iter).PortLow, (*iter).PortHigh);
     }
@@ -970,7 +972,8 @@ ProtocolTlvValue::GetSerializedSize (void) const
 void
 ProtocolTlvValue::Serialize (Buffer::Iterator i) const
 {
-  for (std::vector<uint8_t>::const_iterator iter = m_protocol->begin (); iter != m_protocol->end (); ++iter)
+  for (std::vector<uint8_t>::const_iterator iter = m_protocol->begin (); iter != m_protocol->end ();
+       ++iter)
     {
       i.WriteU8 ((*iter));
     }
@@ -1010,7 +1013,8 @@ ProtocolTlvValue*
 ProtocolTlvValue::Copy (void) const
 {
   ProtocolTlvValue* tmp = new ProtocolTlvValue ();
-  for (std::vector<uint8_t>::const_iterator iter = m_protocol->begin (); iter != m_protocol->end (); ++iter)
+  for (std::vector<uint8_t>::const_iterator iter = m_protocol->begin (); iter != m_protocol->end ();
+       ++iter)
     {
       tmp->Add ((*iter));
     }
@@ -1043,7 +1047,8 @@ Ipv4AddressTlvValue::GetSerializedSize (void) const
 void
 Ipv4AddressTlvValue::Serialize (Buffer::Iterator i) const
 {
-  for (std::vector<struct ipv4Addr>::const_iterator iter = m_ipv4Addr->begin (); iter != m_ipv4Addr->end (); ++iter)
+  for (std::vector<struct ipv4Addr>::const_iterator iter = m_ipv4Addr->begin ();
+       iter != m_ipv4Addr->end (); ++iter)
     {
       i.WriteHtonU32 ((*iter).Address.Get ());
       i.WriteHtonU32 ((*iter).Mask.Get ());
@@ -1085,15 +1090,16 @@ Ipv4AddressTlvValue::End () const
   return m_ipv4Addr->end ();
 }
 
-Ipv4AddressTlvValue *
+Ipv4AddressTlvValue*
 Ipv4AddressTlvValue::Copy (void) const
 {
-  Ipv4AddressTlvValue * tmp = new Ipv4AddressTlvValue ();
-  for (std::vector<struct ipv4Addr>::const_iterator iter = m_ipv4Addr->begin (); iter != m_ipv4Addr->end (); ++iter)
+  Ipv4AddressTlvValue* tmp = new Ipv4AddressTlvValue ();
+  for (std::vector<struct ipv4Addr>::const_iterator iter = m_ipv4Addr->begin ();
+       iter != m_ipv4Addr->end (); ++iter)
     {
       tmp->Add ((*iter).Address, (*iter).Mask);
     }
   return tmp;
 }
 
-}
+} // namespace ns3

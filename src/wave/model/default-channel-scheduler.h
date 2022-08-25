@@ -19,7 +19,8 @@
 #define DEFAULT_CHANNEL_SCHEDULER_H
 
 #include "wave-net-device.h"
-namespace ns3 {
+namespace ns3
+{
 class WaveNetDevice;
 
 /**
@@ -66,6 +67,7 @@ public:
    * \param cchi if true, switch to next channel
    */
   void NotifyGuardSlotStart (Time duration, bool cchi);
+
 private:
   virtual void DoInitialize (void);
   virtual void DoDispose (void);
@@ -136,5 +138,5 @@ private:
   Ptr<ChannelCoordinationListener> m_coordinationListener; ///< coordination listener
 };
 
-}
+} // namespace ns3
 #endif /* DEFAULT_CHANNEL_SCHEDULER_H */

@@ -23,14 +23,15 @@
  */
 
 #include "ns3/time-probe.h"
-#include "ns3/object.h"
+
+#include "ns3/config.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
-#include "ns3/config.h"
+#include "ns3/object.h"
 #include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TimeProbe");
 
 NS_OBJECT_ENSURE_REGISTERED (TimeProbe);
@@ -38,15 +39,14 @@ NS_OBJECT_ENSURE_REGISTERED (TimeProbe);
 TypeId
 TimeProbe::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::TimeProbe")
-    .SetParent<Probe> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<TimeProbe> ()
-    .AddTraceSource ("Output",
-                     "The double valued (units of seconds) probe output",
-                     MakeTraceSourceAccessor (&TimeProbe::m_output),
-                     "ns3::TracedValueCallback::Double")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TimeProbe")
+            .SetParent<Probe> ()
+            .SetGroupName ("Stats")
+            .AddConstructor<TimeProbe> ()
+            .AddTraceSource ("Output", "The double valued (units of seconds) probe output",
+                             MakeTraceSourceAccessor (&TimeProbe::m_output),
+                             "ns3::TracedValueCallback::Double");
   return tid;
 }
 
@@ -88,7 +88,8 @@ TimeProbe::ConnectByObject (std::string traceSource, Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (this << traceSource << obj);
   NS_LOG_DEBUG ("Name of trace source (if any) in names database: " << Names::FindPath (obj));
-  bool connected = obj->TraceConnectWithoutContext (traceSource, MakeCallback (&ns3::TimeProbe::TraceSink, this));
+  bool connected = obj->TraceConnectWithoutContext (
+      traceSource, MakeCallback (&ns3::TimeProbe::TraceSink, this));
   return connected;
 }
 

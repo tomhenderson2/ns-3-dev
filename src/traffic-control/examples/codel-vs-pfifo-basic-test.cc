@@ -21,7 +21,8 @@
  */
 
 /*
- * This is a basic example that compares CoDel and PfifoFast queues using a simple, single-flow topology:
+ * This is a basic example that compares CoDel and PfifoFast queues using a simple, single-flow
+ * topology:
  *
  * source -------------------------- router ------------------------ sink
  *          100 Mb/s, 0.1 ms       pfifofast       5 Mb/s, 5ms
@@ -33,29 +34,29 @@
  * congestion window values are also traced.
  */
 
-#include <iostream>
-#include <fstream>
-#include <string>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/error-model.h"
-#include "ns3/tcp-header.h"
-#include "ns3/udp-header.h"
+#include "ns3/core-module.h"
 #include "ns3/enum.h"
+#include "ns3/error-model.h"
 #include "ns3/event-id.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+#include "ns3/tcp-header.h"
 #include "ns3/traffic-control-module.h"
+#include "ns3/udp-header.h"
+
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("CoDelPfifoFastBasicTest");
 
 static void
-CwndTracer (Ptr<OutputStreamWrapper>stream, uint32_t oldval, uint32_t newval)
+CwndTracer (Ptr<OutputStreamWrapper> stream, uint32_t oldval, uint32_t newval)
 {
   *stream->GetStream () << oldval << " " << newval << std::endl;
 }
@@ -72,23 +73,26 @@ TraceCwnd (std::string cwndTrFileName)
   else
     {
       Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream (cwndTrFileName.c_str ());
-      Config::ConnectWithoutContext ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",MakeBoundCallback (&CwndTracer, stream));
+      Config::ConnectWithoutContext (
+          "/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+          MakeBoundCallback (&CwndTracer, stream));
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string bottleneckBandwidth = "5Mbps";
   std::string bottleneckDelay = "5ms";
   std::string accessBandwidth = "100Mbps";
   std::string accessDelay = "0.1ms";
 
-  std::string queueDiscType = "PfifoFast";       //PfifoFast or CoDel
-  uint32_t queueDiscSize = 1000;  //in packets
-  uint32_t queueSize = 10;        //in packets
-  uint32_t pktSize = 1458;        //in bytes. 1458 to prevent fragments
+  std::string queueDiscType = "PfifoFast"; // PfifoFast or CoDel
+  uint32_t queueDiscSize = 1000; // in packets
+  uint32_t queueSize = 10; // in packets
+  uint32_t pktSize = 1458; // in bytes. 1458 to prevent fragments
   float startTime = 0.1f;
-  float simDuration = 60;         //in seconds
+  float simDuration = 60; // in seconds
 
   bool isPcapEnabled = true;
   std::string pcapFileName = "pcapFilePfifoFast.pcap";
@@ -159,11 +163,12 @@ int main (int argc, char *argv[])
   // Bottleneck link traffic control configuration
   TrafficControlHelper tchPfifo;
   tchPfifo.SetRootQueueDisc ("ns3::PfifoFastQueueDisc", "MaxSize",
-                             StringValue (std::to_string(queueDiscSize) + "p"));
+                             StringValue (std::to_string (queueDiscSize) + "p"));
 
   TrafficControlHelper tchCoDel;
   tchCoDel.SetRootQueueDisc ("ns3::CoDelQueueDisc");
-  Config::SetDefault ("ns3::CoDelQueueDisc::MaxSize", StringValue (std::to_string(queueDiscSize) + "p"));
+  Config::SetDefault ("ns3::CoDelQueueDisc::MaxSize",
+                      StringValue (std::to_string (queueDiscSize) + "p"));
 
   Ipv4AddressHelper address;
   address.SetBase ("10.0.0.0", "255.255.255.0");
@@ -192,7 +197,8 @@ int main (int argc, char *argv[])
     }
   else
     {
-      NS_ABORT_MSG ("Invalid queue disc type: Use --queueDiscType=PfifoFast or --queueDiscType=CoDel");
+      NS_ABORT_MSG (
+          "Invalid queue disc type: Use --queueDiscType=PfifoFast or --queueDiscType=CoDel");
     }
   interfaces = address.Assign (devicesBottleneckLink);
 
@@ -226,7 +232,7 @@ int main (int argc, char *argv[])
 
   if (isPcapEnabled)
     {
-      accessLink.EnablePcap (pcapFileName,source,true);
+      accessLink.EnablePcap (pcapFileName, source, true);
     }
 
   Simulator::Stop (Seconds (stopTime));

@@ -18,10 +18,10 @@
  * Author: Joe Kopena (tjkopena@cs.drexel.edu)
  */
 
+#include "data-calculator.h"
+
 #include "ns3/log.h"
 #include "ns3/simulator.h"
-
-#include "data-calculator.h"
 
 using namespace ns3;
 
@@ -32,13 +32,13 @@ const double ns3::NaN = zero / zero;
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataCalculator::DataCalculator() :
-  m_enabled (true)
+DataCalculator::DataCalculator ()
+    : m_enabled (true)
 {
   NS_LOG_FUNCTION (this);
 }
 
-DataCalculator::~DataCalculator()
+DataCalculator::~DataCalculator ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -47,11 +47,9 @@ DataCalculator::~DataCalculator()
 TypeId
 DataCalculator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::DataCalculator")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    // No AddConstructor because this is an abstract class.
-    ;
+  static TypeId tid = TypeId ("ns3::DataCalculator").SetParent<Object> ().SetGroupName ("Stats")
+      // No AddConstructor because this is an abstract class.
+      ;
   return tid;
 }
 
@@ -138,8 +136,7 @@ DataCalculator::Start (const Time& startTime)
 {
   NS_LOG_FUNCTION (this << startTime);
 
-  m_startEvent = Simulator::Schedule (startTime,
-                                      &DataCalculator::Enable, this);
+  m_startEvent = Simulator::Schedule (startTime, &DataCalculator::Enable, this);
 
   // end DataCalculator::Start
 }
@@ -149,7 +146,6 @@ DataCalculator::Stop (const Time& stopTime)
 {
   NS_LOG_FUNCTION (this << stopTime);
 
-  m_stopEvent = Simulator::Schedule (stopTime,
-                                     &DataCalculator::Disable, this);
+  m_stopEvent = Simulator::Schedule (stopTime, &DataCalculator::Disable, this);
   // end DataCalculator::Stop
 }

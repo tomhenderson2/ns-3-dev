@@ -23,11 +23,11 @@
 
 #include "ns3/application.h"
 #include "ns3/event-id.h"
-#include "ns3/ptr.h"
 #include "ns3/packet-socket-address.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Socket;
 class Packet;
 
@@ -66,7 +66,6 @@ protected:
   virtual void DoDispose (void);
 
 private:
-
   virtual void StartApplication (void);
   virtual void StopApplication (void);
 
@@ -76,15 +75,15 @@ private:
    */
   void HandleRead (Ptr<Socket> socket);
 
-  uint32_t m_pktRx;    //!< The number of received packets
-  uint32_t m_bytesRx;  //!< Total bytes received
+  uint32_t m_pktRx; //!< The number of received packets
+  uint32_t m_bytesRx; //!< Total bytes received
 
   Ptr<Socket> m_socket; //!< Socket
   PacketSocketAddress m_localAddress; //!< Local address
   bool m_localAddressSet; //!< Sanity check
 
   /// Traced Callback: received packets, source address.
-  TracedCallback<Ptr<const Packet>, const Address &> m_rxTrace;
+  TracedCallback<Ptr<const Packet>, const Address&> m_rxTrace;
 };
 
 } // namespace ns3

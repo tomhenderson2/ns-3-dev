@@ -26,31 +26,32 @@
 // The default traffic rate is to send 1250 bytes/second for 10 kb/s
 // The data rate can be toggled by command line argument
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/csma-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("CsmaRawIpSocketExample");
 
-static void SinkRx (Ptr<const Packet> p, const Address &ad)
+static void
+SinkRx (Ptr<const Packet> p, const Address& ad)
 {
   // Enable the below line to see the packet contents printed out at the
   // receive sink
-  //std::cout << Simulator::Now().As (Time::S) << " " << *p << std::endl;
+  // std::cout << Simulator::Now().As (Time::S) << " " << *p << std::endl;
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
 #if 0
   LogComponentEnable ("CsmaPacketSocketExample", LOG_LEVEL_INFO);
@@ -89,7 +90,7 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::Ipv4RawSocketImpl::Protocol", StringValue ("2"));
   InetSocketAddress dst = InetSocketAddress (addresses.GetAddress (3));
   OnOffHelper onoff = OnOffHelper ("ns3::Ipv4RawSocketFactory", dst);
-  onoff.SetConstantRate (DataRate (dataRate*1000));
+  onoff.SetConstantRate (DataRate (dataRate * 1000));
   onoff.SetAttribute ("PacketSize", UintegerValue (1250));
 
   ApplicationContainer apps = onoff.Install (c.Get (0));
@@ -110,7 +111,6 @@ main (int argc, char *argv[])
                                  MakeCallback (&SinkRx));
 
   Packet::EnablePrinting ();
-
 
   NS_LOG_INFO ("Run Simulation.");
   Simulator::Run ();

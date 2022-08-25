@@ -18,14 +18,16 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "packet.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
-#include <string>
+
 #include <cstdarg>
+#include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Packet");
 
 uint32_t Packet::m_globalUid = 0;
@@ -46,7 +48,7 @@ ByteTagIterator::Item::GetEnd (void) const
   return m_end;
 }
 void
-ByteTagIterator::Item::GetTag (Tag &tag) const
+ByteTagIterator::Item::GetTag (Tag& tag) const
 {
   if (tag.GetInstanceTypeId () != GetTypeId ())
     {
@@ -55,10 +57,10 @@ ByteTagIterator::Item::GetTag (Tag &tag) const
   tag.Deserialize (m_buffer);
 }
 ByteTagIterator::Item::Item (TypeId tid, uint32_t start, uint32_t end, TagBuffer buffer)
-  : m_tid (tid),
-    m_start (start),
-    m_end (end),
-    m_buffer (buffer)
+    : m_tid (tid)
+    , m_start (start)
+    , m_end (end)
+    , m_buffer (buffer)
 {
 }
 bool
@@ -70,19 +72,16 @@ ByteTagIterator::Item
 ByteTagIterator::Next (void)
 {
   ByteTagList::Iterator::Item i = m_current.Next ();
-  return ByteTagIterator::Item (i.tid,
-                                i.start-m_current.GetOffsetStart (),
-                                i.end-m_current.GetOffsetStart (),
-                                i.buf);
+  return ByteTagIterator::Item (i.tid, i.start - m_current.GetOffsetStart (),
+                                i.end - m_current.GetOffsetStart (), i.buf);
 }
 ByteTagIterator::ByteTagIterator (ByteTagList::Iterator i)
-  : m_current (i)
+    : m_current (i)
 {
 }
 
-
-PacketTagIterator::PacketTagIterator (const struct PacketTagList::TagData *head)
-  : m_current (head)
+PacketTagIterator::PacketTagIterator (const struct PacketTagList::TagData* head)
+    : m_current (head)
 {
 }
 bool
@@ -94,13 +93,13 @@ PacketTagIterator::Item
 PacketTagIterator::Next (void)
 {
   NS_ASSERT (HasNext ());
-  const struct PacketTagList::TagData *prev = m_current;
+  const struct PacketTagList::TagData* prev = m_current;
   m_current = m_current->next;
   return PacketTagIterator::Item (prev);
 }
 
-PacketTagIterator::Item::Item (const struct PacketTagList::TagData *data)
-  : m_data (data)
+PacketTagIterator::Item::Item (const struct PacketTagList::TagData* data)
+    : m_data (data)
 {
 }
 TypeId
@@ -109,13 +108,11 @@ PacketTagIterator::Item::GetTypeId (void) const
   return m_data->tid;
 }
 void
-PacketTagIterator::Item::GetTag (Tag &tag) const
+PacketTagIterator::Item::GetTag (Tag& tag) const
 {
   NS_ASSERT (tag.GetInstanceTypeId () == m_data->tid);
-  tag.Deserialize (TagBuffer ((uint8_t*)m_data->data,
-                              (uint8_t*)m_data->data + m_data->size));
+  tag.Deserialize (TagBuffer ((uint8_t*)m_data->data, (uint8_t*)m_data->data + m_data->size));
 }
-
 
 Ptr<Packet>
 Packet::Copy (void) const
@@ -127,33 +124,33 @@ Packet::Copy (void) const
 }
 
 Packet::Packet ()
-  : m_buffer (),
-    m_byteTagList (),
-    m_packetTagList (),
+    : m_buffer ()
+    , m_byteTagList ()
+    , m_packetTagList ()
+    ,
     /* The upper 32 bits of the packet id in
      * metadata is for the system id. For non-
      * distributed simulations, this is simply
      * zero.  The lower 32 bits are for the
      * global UID
      */
-    m_metadata (static_cast<uint64_t> (Simulator::GetSystemId ()) << 32 | m_globalUid, 0),
-    m_nixVector (0)
+    m_metadata (static_cast<uint64_t> (Simulator::GetSystemId ()) << 32 | m_globalUid, 0)
+    , m_nixVector (0)
 {
   m_globalUid++;
 }
 
-Packet::Packet (const Packet &o)
-  : m_buffer (o.m_buffer),
-    m_byteTagList (o.m_byteTagList),
-    m_packetTagList (o.m_packetTagList),
-    m_metadata (o.m_metadata)
+Packet::Packet (const Packet& o)
+    : m_buffer (o.m_buffer)
+    , m_byteTagList (o.m_byteTagList)
+    , m_packetTagList (o.m_packetTagList)
+    , m_metadata (o.m_metadata)
 {
-  o.m_nixVector ? m_nixVector = o.m_nixVector->Copy ()
-    : m_nixVector = 0;
+  o.m_nixVector ? m_nixVector = o.m_nixVector->Copy () : m_nixVector = 0;
 }
 
-Packet &
-Packet::operator = (const Packet &o)
+Packet&
+Packet::operator= (const Packet& o)
 {
   if (this == &o)
     {
@@ -163,49 +160,50 @@ Packet::operator = (const Packet &o)
   m_byteTagList = o.m_byteTagList;
   m_packetTagList = o.m_packetTagList;
   m_metadata = o.m_metadata;
-  o.m_nixVector ? m_nixVector = o.m_nixVector->Copy ()
-    : m_nixVector = 0;
+  o.m_nixVector ? m_nixVector = o.m_nixVector->Copy () : m_nixVector = 0;
   return *this;
 }
 
 Packet::Packet (uint32_t size)
-  : m_buffer (size),
-    m_byteTagList (),
-    m_packetTagList (),
+    : m_buffer (size)
+    , m_byteTagList ()
+    , m_packetTagList ()
+    ,
     /* The upper 32 bits of the packet id in
      * metadata is for the system id. For non-
      * distributed simulations, this is simply
      * zero.  The lower 32 bits are for the
      * global UID
      */
-    m_metadata (static_cast<uint64_t> (Simulator::GetSystemId ()) << 32 | m_globalUid, size),
-    m_nixVector (0)
+    m_metadata (static_cast<uint64_t> (Simulator::GetSystemId ()) << 32 | m_globalUid, size)
+    , m_nixVector (0)
 {
   m_globalUid++;
 }
-Packet::Packet (uint8_t const *buffer, uint32_t size, bool magic)
-  : m_buffer (0, false),
-    m_byteTagList (),
-    m_packetTagList (),
-    m_metadata (0,0),
-    m_nixVector (0)
+Packet::Packet (uint8_t const* buffer, uint32_t size, bool magic)
+    : m_buffer (0, false)
+    , m_byteTagList ()
+    , m_packetTagList ()
+    , m_metadata (0, 0)
+    , m_nixVector (0)
 {
   NS_ASSERT (magic);
   Deserialize (buffer, size);
 }
 
-Packet::Packet (uint8_t const*buffer, uint32_t size)
-  : m_buffer (),
-    m_byteTagList (),
-    m_packetTagList (),
+Packet::Packet (uint8_t const* buffer, uint32_t size)
+    : m_buffer ()
+    , m_byteTagList ()
+    , m_packetTagList ()
+    ,
     /* The upper 32 bits of the packet id in
      * metadata is for the system id. For non-
      * distributed simulations, this is simply
      * zero.  The lower 32 bits are for the
      * global UID
      */
-    m_metadata (static_cast<uint64_t> (Simulator::GetSystemId ()) << 32 | m_globalUid, size),
-    m_nixVector (0)
+    m_metadata (static_cast<uint64_t> (Simulator::GetSystemId ()) << 32 | m_globalUid, size)
+    , m_nixVector (0)
 {
   m_globalUid++;
   m_buffer.AddAtStart (size);
@@ -213,13 +211,13 @@ Packet::Packet (uint8_t const*buffer, uint32_t size)
   i.Write (buffer, size);
 }
 
-Packet::Packet (const Buffer &buffer,  const ByteTagList &byteTagList,
-                const PacketTagList &packetTagList, const PacketMetadata &metadata)
-  : m_buffer (buffer),
-    m_byteTagList (byteTagList),
-    m_packetTagList (packetTagList),
-    m_metadata (metadata),
-    m_nixVector (0)
+Packet::Packet (const Buffer& buffer, const ByteTagList& byteTagList,
+                const PacketTagList& packetTagList, const PacketMetadata& metadata)
+    : m_buffer (buffer)
+    , m_byteTagList (byteTagList)
+    , m_packetTagList (packetTagList)
+    , m_metadata (metadata)
+    , m_nixVector (0)
 {
 }
 
@@ -235,7 +233,8 @@ Packet::CreateFragment (uint32_t start, uint32_t length) const
   PacketMetadata metadata = m_metadata.CreateFragment (start, end);
   // again, call the constructor directly rather than
   // through Create because it is private.
-  Ptr<Packet> ret = Ptr<Packet> (new Packet (buffer, byteTagList, m_packetTagList, metadata), false);
+  Ptr<Packet> ret
+      = Ptr<Packet> (new Packet (buffer, byteTagList, m_packetTagList, metadata), false);
   ret->SetNixVector (GetNixVector ());
   return ret;
 }
@@ -253,7 +252,7 @@ Packet::GetNixVector (void) const
 }
 
 void
-Packet::AddHeader (const Header &header)
+Packet::AddHeader (const Header& header)
 {
   uint32_t size = header.GetSerializedSize ();
   NS_LOG_FUNCTION (this << header.GetInstanceTypeId ().GetName () << size);
@@ -264,7 +263,7 @@ Packet::AddHeader (const Header &header)
   m_metadata.AddHeader (header, size);
 }
 uint32_t
-Packet::RemoveHeader (Header &header, uint32_t size)
+Packet::RemoveHeader (Header& header, uint32_t size)
 {
   Buffer::Iterator end;
   end = m_buffer.Begin ();
@@ -277,7 +276,7 @@ Packet::RemoveHeader (Header &header, uint32_t size)
   return deserialized;
 }
 uint32_t
-Packet::RemoveHeader (Header &header)
+Packet::RemoveHeader (Header& header)
 {
   uint32_t deserialized = header.Deserialize (m_buffer.Begin ());
   NS_LOG_FUNCTION (this << header.GetInstanceTypeId ().GetName () << deserialized);
@@ -287,14 +286,14 @@ Packet::RemoveHeader (Header &header)
   return deserialized;
 }
 uint32_t
-Packet::PeekHeader (Header &header) const
+Packet::PeekHeader (Header& header) const
 {
   uint32_t deserialized = header.Deserialize (m_buffer.Begin ());
   NS_LOG_FUNCTION (this << header.GetInstanceTypeId ().GetName () << deserialized);
   return deserialized;
 }
 uint32_t
-Packet::PeekHeader (Header &header, uint32_t size) const
+Packet::PeekHeader (Header& header, uint32_t size) const
 {
   Buffer::Iterator end;
   end = m_buffer.Begin ();
@@ -304,7 +303,7 @@ Packet::PeekHeader (Header &header, uint32_t size) const
   return deserialized;
 }
 void
-Packet::AddTrailer (const Trailer &trailer)
+Packet::AddTrailer (const Trailer& trailer)
 {
   uint32_t size = trailer.GetSerializedSize ();
   NS_LOG_FUNCTION (this << trailer.GetInstanceTypeId ().GetName () << size);
@@ -315,7 +314,7 @@ Packet::AddTrailer (const Trailer &trailer)
   m_metadata.AddTrailer (trailer, size);
 }
 uint32_t
-Packet::RemoveTrailer (Trailer &trailer)
+Packet::RemoveTrailer (Trailer& trailer)
 {
   uint32_t deserialized = trailer.Deserialize (m_buffer.End ());
   NS_LOG_FUNCTION (this << trailer.GetInstanceTypeId ().GetName () << deserialized);
@@ -324,7 +323,7 @@ Packet::RemoveTrailer (Trailer &trailer)
   return deserialized;
 }
 uint32_t
-Packet::PeekTrailer (Trailer &trailer)
+Packet::PeekTrailer (Trailer& trailer)
 {
   uint32_t deserialized = trailer.Deserialize (m_buffer.End ());
   NS_LOG_FUNCTION (this << trailer.GetInstanceTypeId ().GetName () << deserialized);
@@ -375,13 +374,13 @@ Packet::RemoveAllByteTags (void)
 }
 
 uint32_t
-Packet::CopyData (uint8_t *buffer, uint32_t size) const
+Packet::CopyData (uint8_t* buffer, uint32_t size) const
 {
   return m_buffer.CopyData (buffer, size);
 }
 
 void
-Packet::CopyData (std::ostream *os, uint32_t size) const
+Packet::CopyData (std::ostream* os, uint32_t size) const
 {
   return m_buffer.CopyData (os, size);
 }
@@ -393,14 +392,15 @@ Packet::GetUid (void) const
 }
 
 void
-Packet::PrintByteTags (std::ostream &os) const
+Packet::PrintByteTags (std::ostream& os) const
 {
   ByteTagIterator i = GetByteTagIterator ();
   while (i.HasNext ())
     {
       ByteTagIterator::Item item = i.Next ();
-      os << item.GetTypeId ().GetName () << " [" << item.GetStart () << "-" << item.GetEnd () << "]";
-      Callback<ObjectBase *> constructor = item.GetTypeId ().GetConstructor ();
+      os << item.GetTypeId ().GetName () << " [" << item.GetStart () << "-" << item.GetEnd ()
+         << "]";
+      Callback<ObjectBase*> constructor = item.GetTypeId ().GetConstructor ();
       if (constructor.IsNull ())
         {
           if (i.HasNext ())
@@ -409,7 +409,7 @@ Packet::PrintByteTags (std::ostream &os) const
             }
           continue;
         }
-      Tag *tag = dynamic_cast<Tag *> (constructor ());
+      Tag* tag = dynamic_cast<Tag*> (constructor ());
       NS_ASSERT (tag != 0);
       os << " ";
       item.GetTag (*tag);
@@ -423,15 +423,15 @@ Packet::PrintByteTags (std::ostream &os) const
 }
 
 std::string
-Packet::ToString() const
+Packet::ToString () const
 {
   std::ostringstream oss;
   Print (oss);
-  return oss.str();
+  return oss.str ();
 }
 
 void
-Packet::Print (std::ostream &os) const
+Packet::Print (std::ostream& os) const
 {
   PacketMetadata::ItemIterator i = m_metadata.BeginItem (m_buffer);
   while (i.HasNext ())
@@ -439,7 +439,8 @@ Packet::Print (std::ostream &os) const
       PacketMetadata::Item item = i.Next ();
       if (item.isFragment)
         {
-          switch (item.type) {
+          switch (item.type)
+            {
             case PacketMetadata::Item::PAYLOAD:
               os << "Payload";
               break;
@@ -448,12 +449,13 @@ Packet::Print (std::ostream &os) const
               os << item.tid.GetName ();
               break;
             }
-          os << " Fragment [" << item.currentTrimedFromStart<<":"
+          os << " Fragment [" << item.currentTrimedFromStart << ":"
              << (item.currentTrimedFromStart + item.currentSize) << "]";
         }
       else
         {
-          switch (item.type) {
+          switch (item.type)
+            {
             case PacketMetadata::Item::PAYLOAD:
               os << "Payload (size=" << item.currentSize << ")";
               break;
@@ -462,11 +464,11 @@ Packet::Print (std::ostream &os) const
               os << item.tid.GetName () << " (";
               {
                 NS_ASSERT (item.tid.HasConstructor ());
-                Callback<ObjectBase *> constructor = item.tid.GetConstructor ();
+                Callback<ObjectBase*> constructor = item.tid.GetConstructor ();
                 NS_ASSERT (!constructor.IsNull ());
-                ObjectBase *instance = constructor ();
+                ObjectBase* instance = constructor ();
                 NS_ASSERT (instance != 0);
-                Chunk *chunk = dynamic_cast<Chunk *> (instance);
+                Chunk* chunk = dynamic_cast<Chunk*> (instance);
                 NS_ASSERT (chunk != 0);
                 if (item.type == PacketMetadata::Item::HEADER)
                   {
@@ -582,7 +584,8 @@ Packet::EnableChecking (void)
   PacketMetadata::EnableChecking ();
 }
 
-uint32_t Packet::GetSerializedSize (void) const
+uint32_t
+Packet::GetSerializedSize (void) const
 {
   uint32_t size = 0;
 
@@ -637,7 +640,7 @@ uint32_t Packet::GetSerializedSize (void) const
 uint32_t
 Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
 {
-  uint32_t* p = reinterpret_cast<uint32_t *> (buffer);
+  uint32_t* p = reinterpret_cast<uint32_t*> (buffer);
   uint32_t size = 0;
 
   // if nix-vector exists, serialize it
@@ -653,13 +656,12 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
           size += nixSize;
 
           // serialize the nix-vector
-          uint32_t serialized =
-            m_nixVector->Serialize (p, nixSize);
+          uint32_t serialized = m_nixVector->Serialize (p, nixSize);
           if (serialized)
             {
               // increment p by nixSize bytes
               // ensuring 4-byte boundary
-              p += ((nixSize+3) & (~3)) / 4;
+              p += ((nixSize + 3) & (~3)) / 4;
             }
           else
             {
@@ -703,7 +705,7 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
         {
           // increment p by byteTagSize bytes
           // ensuring 4-byte boundary
-          p += ((byteTagSize+3) & (~3)) / 4;
+          p += ((byteTagSize + 3) & (~3)) / 4;
         }
       else
         {
@@ -731,7 +733,7 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
         {
           // increment p by packetTagSize bytes
           // ensuring 4-byte boundary
-          p += ((packetTagSize+3) & (~3)) / 4;
+          p += ((packetTagSize + 3) & (~3)) / 4;
         }
       else
         {
@@ -754,12 +756,12 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
       size += metaSize;
 
       // serialize the metadata
-      uint32_t serialized = m_metadata.Serialize (reinterpret_cast<uint8_t *> (p), metaSize);
+      uint32_t serialized = m_metadata.Serialize (reinterpret_cast<uint8_t*> (p), metaSize);
       if (serialized)
         {
           // increment p by metaSize bytes
           // ensuring 4-byte boundary
-          p += ((metaSize+3) & (~3)) / 4;
+          p += ((metaSize + 3) & (~3)) / 4;
         }
       else
         {
@@ -781,7 +783,7 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
       *p++ = bufSize + 4;
 
       // serialize the buffer
-      uint32_t serialized = m_buffer.Serialize (reinterpret_cast<uint8_t *> (p), bufSize);
+      uint32_t serialized = m_buffer.Serialize (reinterpret_cast<uint8_t*> (p), bufSize);
       if (!serialized)
         {
           return 0;
@@ -801,7 +803,7 @@ Packet::Deserialize (const uint8_t* buffer, uint32_t size)
 {
   NS_LOG_FUNCTION (this);
 
-  const uint32_t* p = reinterpret_cast<const uint32_t *> (buffer);
+  const uint32_t* p = reinterpret_cast<const uint32_t*> (buffer);
 
   // read nix-vector
   NS_ASSERT (!m_nixVector);
@@ -835,8 +837,7 @@ Packet::Deserialize (const uint8_t* buffer, uint32_t size)
   // will be overrun, assert
   NS_ASSERT (size >= byteTagSize);
 
-  uint32_t byteTagDeserialized =
-    m_byteTagList.Deserialize (p, byteTagSize);
+  uint32_t byteTagDeserialized = m_byteTagList.Deserialize (p, byteTagSize);
   if (!byteTagDeserialized)
     {
       // byte tags not deserialized completely
@@ -854,8 +855,7 @@ Packet::Deserialize (const uint8_t* buffer, uint32_t size)
   // will be overrun, assert
   NS_ASSERT (size >= packetTagSize);
 
-  uint32_t packetTagDeserialized =
-    m_packetTagList.Deserialize (p, packetTagSize);
+  uint32_t packetTagDeserialized = m_packetTagList.Deserialize (p, packetTagSize);
   if (!packetTagDeserialized)
     {
       // packet tags not deserialized completely
@@ -873,8 +873,8 @@ Packet::Deserialize (const uint8_t* buffer, uint32_t size)
   // will be overrun, assert
   NS_ASSERT (size >= metaSize);
 
-  uint32_t metadataDeserialized =
-    m_metadata.Deserialize (reinterpret_cast<const uint8_t *> (p), metaSize);
+  uint32_t metadataDeserialized
+      = m_metadata.Deserialize (reinterpret_cast<const uint8_t*> (p), metaSize);
   if (!metadataDeserialized)
     {
       // meta-data not deserialized
@@ -893,8 +893,8 @@ Packet::Deserialize (const uint8_t* buffer, uint32_t size)
   // will be overrun, assert
   NS_ASSERT (size >= bufSize);
 
-  uint32_t bufferDeserialized =
-    m_buffer.Deserialize (reinterpret_cast<const uint8_t *> (p), bufSize);
+  uint32_t bufferDeserialized
+      = m_buffer.Deserialize (reinterpret_cast<const uint8_t*> (p), bufSize);
   if (!bufferDeserialized)
     {
       // buffer not deserialized
@@ -909,24 +909,21 @@ Packet::Deserialize (const uint8_t* buffer, uint32_t size)
 }
 
 void
-Packet::AddByteTag (const Tag &tag) const
+Packet::AddByteTag (const Tag& tag) const
 {
   NS_LOG_FUNCTION (this << tag.GetInstanceTypeId ().GetName () << tag.GetSerializedSize ());
-  ByteTagList *list = const_cast<ByteTagList *> (&m_byteTagList);
-  TagBuffer buffer = list->Add (tag.GetInstanceTypeId (), tag.GetSerializedSize (),
-                                0,
-                                GetSize ());
+  ByteTagList* list = const_cast<ByteTagList*> (&m_byteTagList);
+  TagBuffer buffer = list->Add (tag.GetInstanceTypeId (), tag.GetSerializedSize (), 0, GetSize ());
   tag.Serialize (buffer);
 }
 void
-Packet::AddByteTag (const Tag &tag, uint32_t start, uint32_t end) const
+Packet::AddByteTag (const Tag& tag, uint32_t start, uint32_t end) const
 {
   NS_LOG_FUNCTION (this << tag.GetInstanceTypeId ().GetName () << tag.GetSerializedSize ());
   NS_ABORT_MSG_IF (end < start, "Invalid byte range");
-  ByteTagList *list = const_cast<ByteTagList *> (&m_byteTagList);
+  ByteTagList* list = const_cast<ByteTagList*> (&m_byteTagList);
   TagBuffer buffer = list->Add (tag.GetInstanceTypeId (), tag.GetSerializedSize (),
-                                static_cast<int32_t> (start),
-                                static_cast<int32_t> (end));
+                                static_cast<int32_t> (start), static_cast<int32_t> (end));
   tag.Serialize (buffer);
 }
 ByteTagIterator
@@ -936,7 +933,7 @@ Packet::GetByteTagIterator (void) const
 }
 
 bool
-Packet::FindFirstMatchingByteTag (Tag &tag) const
+Packet::FindFirstMatchingByteTag (Tag& tag) const
 {
   TypeId tid = tag.GetInstanceTypeId ();
   ByteTagIterator i = GetByteTagIterator ();
@@ -953,21 +950,21 @@ Packet::FindFirstMatchingByteTag (Tag &tag) const
 }
 
 void
-Packet::AddPacketTag (const Tag &tag) const
+Packet::AddPacketTag (const Tag& tag) const
 {
   NS_LOG_FUNCTION (this << tag.GetInstanceTypeId ().GetName () << tag.GetSerializedSize ());
   m_packetTagList.Add (tag);
 }
 
 bool
-Packet::RemovePacketTag (Tag &tag)
+Packet::RemovePacketTag (Tag& tag)
 {
   NS_LOG_FUNCTION (this << tag.GetInstanceTypeId ().GetName () << tag.GetSerializedSize ());
   bool found = m_packetTagList.Remove (tag);
   return found;
 }
 bool
-Packet::ReplacePacketTag (Tag &tag)
+Packet::ReplacePacketTag (Tag& tag)
 {
   NS_LOG_FUNCTION (this << tag.GetInstanceTypeId ().GetName () << tag.GetSerializedSize ());
   bool found = m_packetTagList.Replace (tag);
@@ -975,7 +972,7 @@ Packet::ReplacePacketTag (Tag &tag)
 }
 
 bool
-Packet::PeekPacketTag (Tag &tag) const
+Packet::PeekPacketTag (Tag& tag) const
 {
   bool found = m_packetTagList.Peek (tag);
   return found;
@@ -988,17 +985,17 @@ Packet::RemoveAllPacketTags (void)
 }
 
 void
-Packet::PrintPacketTags (std::ostream &os) const
+Packet::PrintPacketTags (std::ostream& os) const
 {
   PacketTagIterator i = GetPacketTagIterator ();
   while (i.HasNext ())
     {
       PacketTagIterator::Item item = i.Next ();
       NS_ASSERT (item.GetTypeId ().HasConstructor ());
-      Callback<ObjectBase *> constructor = item.GetTypeId ().GetConstructor ();
+      Callback<ObjectBase*> constructor = item.GetTypeId ().GetConstructor ();
       NS_ASSERT (!constructor.IsNull ());
-      ObjectBase *instance = constructor ();
-      Tag *tag = dynamic_cast<Tag *> (instance);
+      ObjectBase* instance = constructor ();
+      Tag* tag = dynamic_cast<Tag*> (instance);
       NS_ASSERT (tag != 0);
       item.GetTag (*tag);
       tag->Print (os);
@@ -1016,7 +1013,8 @@ Packet::GetPacketTagIterator (void) const
   return PacketTagIterator (m_packetTagList.Head ());
 }
 
-std::ostream& operator<< (std::ostream& os, const Packet &packet)
+std::ostream&
+operator<< (std::ostream& os, const Packet& packet)
 {
   packet.Print (os);
   return os;

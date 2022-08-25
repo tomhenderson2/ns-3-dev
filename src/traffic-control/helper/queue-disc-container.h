@@ -21,12 +21,13 @@
 #ifndef QUEUE_DISC_CONTAINER_H
 #define QUEUE_DISC_CONTAINER_H
 
-#include <stdint.h>
-#include <vector>
 #include "ns3/queue-disc.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <vector>
 
+namespace ns3
+{
 /**
  * \ingroup traffic-control
  *
@@ -45,7 +46,7 @@ class QueueDiscContainer
 {
 public:
   /// QueueDisc container const iterator
-  typedef std::vector<Ptr<QueueDisc> >::const_iterator ConstIterator;
+  typedef std::vector<Ptr<QueueDisc>>::const_iterator ConstIterator;
 
   /**
    * Create an empty QueueDiscContainer.
@@ -163,7 +164,7 @@ public:
   void Add (Ptr<QueueDisc> qDisc);
 
 private:
-  std::vector<Ptr<QueueDisc> > m_queueDiscs; //!< QueueDiscs smart pointers
+  std::vector<Ptr<QueueDisc>> m_queueDiscs; //!< QueueDiscs smart pointers
 };
 
 } // namespace ns3

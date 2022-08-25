@@ -20,17 +20,18 @@
  *         Mohit P. Tahiliani <tahiliani@nitk.edu.in>
  */
 
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv6-routing-table-entry.h"
+#include "ns3/ipv6-static-routing-helper.h"
 #include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
-#include "ns3/applications-module.h"
-#include <fstream>
-#include "ns3/ipv6-static-routing-helper.h"
-#include "ns3/ipv6-routing-table-entry.h"
-#include "ns3/internet-module.h"
 #include "ns3/tcp-header.h"
 #include "ns3/traffic-control-module.h"
-#include  <string>
+
+#include <fstream>
+#include <string>
 
 // Dumbbell topology with 7 senders and 1 receiver
 // is used for this example. On successful completion,
@@ -43,13 +44,14 @@ using namespace ns3;
 std::string dir = "MixTraffic/";
 
 void
-CheckQueueSize (Ptr<QueueDisc> queue,std::string queue_disc_type)
+CheckQueueSize (Ptr<QueueDisc> queue, std::string queue_disc_type)
 {
   double qSize = queue->GetCurrentSize ().GetValue ();
   // check queue size every 1/10 of a second
   Simulator::Schedule (Seconds (0.1), &CheckQueueSize, queue, queue_disc_type);
 
-  std::ofstream fPlotQueue (dir + queue_disc_type + "/queueTraces/queue.plotme", std::ios::out | std::ios::app);
+  std::ofstream fPlotQueue (dir + queue_disc_type + "/queueTraces/queue.plotme",
+                            std::ios::out | std::ios::app);
   fPlotQueue << Simulator::Now ().GetSeconds () << " " << qSize << std::endl;
   fPlotQueue.close ();
 }
@@ -66,12 +68,16 @@ TraceCwnd (std::string queue_disc_type)
   for (uint8_t i = 0; i < 5; i++)
     {
       AsciiTraceHelper asciiTraceHelper;
-      Ptr<OutputStreamWrapper> stream = asciiTraceHelper.CreateFileStream (dir + queue_disc_type + "/cwndTraces/S1-" + std::to_string (i + 1) + ".plotme");
-      Config::ConnectWithoutContext ("/NodeList/" + std::to_string (i) + "/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeBoundCallback (&CwndTrace,stream));
+      Ptr<OutputStreamWrapper> stream = asciiTraceHelper.CreateFileStream (
+          dir + queue_disc_type + "/cwndTraces/S1-" + std::to_string (i + 1) + ".plotme");
+      Config::ConnectWithoutContext ("/NodeList/" + std::to_string (i)
+                                         + "/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+                                     MakeBoundCallback (&CwndTrace, stream));
     }
 }
 
-void experiment (std::string queue_disc_type)
+void
+experiment (std::string queue_disc_type)
 {
   // Set the simulation stop time in seconds
   double stopTime = 101;
@@ -123,11 +129,11 @@ void experiment (std::string queue_disc_type)
 
   // Configure the senders and sinks net devices
   // and the channels between the senders/sinks and the gateways
-  NetDeviceContainer devices [5];
+  NetDeviceContainer devices[5];
   for (uint8_t i = 0; i < 5; i++)
     {
-      devices [i] = accessLink.Install (tcpSender.Get (i), gateway.Get (0));
-      tchPfifo.Install (devices [i]);
+      devices[i] = accessLink.Install (tcpSender.Get (i), gateway.Get (0));
+      tchPfifo.Install (devices[i]);
     }
 
   NetDeviceContainer devices_sink;
@@ -146,24 +152,24 @@ void experiment (std::string queue_disc_type)
   Ipv4AddressHelper address;
   address.SetBase ("10.0.0.0", "255.255.255.0");
 
-  Ipv4InterfaceContainer interfaces [5];
+  Ipv4InterfaceContainer interfaces[5];
   Ipv4InterfaceContainer interfaces_sink;
   Ipv4InterfaceContainer interfaces_gateway;
-  Ipv4InterfaceContainer udpinterfaces [2];
+  Ipv4InterfaceContainer udpinterfaces[2];
 
-  NetDeviceContainer udpdevices [2];
+  NetDeviceContainer udpdevices[2];
 
   for (uint8_t i = 0; i < 5; i++)
     {
       address.NewNetwork ();
-      interfaces [i] = address.Assign (devices [i]);
+      interfaces[i] = address.Assign (devices[i]);
     }
 
   for (uint8_t i = 0; i < 2; i++)
     {
-      udpdevices [i] = accessLink.Install (udpSender.Get (i), gateway.Get (0));
+      udpdevices[i] = accessLink.Install (udpSender.Get (i), gateway.Get (0));
       address.NewNetwork ();
-      udpinterfaces [i] = address.Assign (udpdevices [i]);
+      udpinterfaces[i] = address.Assign (udpdevices[i]);
     }
 
   address.NewNetwork ();
@@ -227,7 +233,7 @@ void experiment (std::string queue_disc_type)
   sinkApp1.Stop (Seconds (stopTime));
 
   Ptr<QueueDisc> queue = queueDiscs.Get (0);
-  Simulator::ScheduleNow (&CheckQueueSize, queue,queue_disc_type);
+  Simulator::ScheduleNow (&CheckQueueSize, queue, queue_disc_type);
 
   std::string dirToSave = "mkdir -p " + dir + queue_disc_type;
   if (system ((dirToSave + "/cwndTraces/").c_str ()) == -1
@@ -236,14 +242,15 @@ void experiment (std::string queue_disc_type)
       exit (1);
     }
 
-  Simulator::Schedule (Seconds (0.1), &TraceCwnd,queue_disc_type);
+  Simulator::Schedule (Seconds (0.1), &TraceCwnd, queue_disc_type);
 
   Simulator::Stop (Seconds (stopTime));
   Simulator::Run ();
   Simulator::Destroy ();
 }
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   std::cout << "Simulation with COBALT QueueDisc: Start\n" << std::flush;
   experiment ("CobaltQueueDisc");

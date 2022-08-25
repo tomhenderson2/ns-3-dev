@@ -18,7 +18,9 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "object-factory.h"
+
 #include "log.h"
+
 #include <sstream>
 
 /**
@@ -27,8 +29,8 @@
  * ns3::ObjectFactory class implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ObjectFactory");
 
 ObjectFactory::ObjectFactory ()
@@ -49,7 +51,7 @@ ObjectFactory::SetTypeId (std::string tid)
   m_tid = TypeId::LookupByName (tid);
 }
 void
-ObjectFactory::SetTypeId (const char *tid)
+ObjectFactory::SetTypeId (const char* tid)
 {
   NS_LOG_FUNCTION (this << tid);
   m_tid = TypeId::LookupByName (tid);
@@ -64,7 +66,7 @@ ObjectFactory::IsTypeIdSet (void) const
   return false;
 }
 void
-ObjectFactory::DoSet (const std::string &name, const AttributeValue &value)
+ObjectFactory::DoSet (const std::string& name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (this << name << &value);
   if (name == "")
@@ -98,9 +100,9 @@ Ptr<Object>
 ObjectFactory::Create (void) const
 {
   NS_LOG_FUNCTION (this);
-  Callback<ObjectBase *> cb = m_tid.GetConstructor ();
-  ObjectBase *base = cb ();
-  Object *derived = dynamic_cast<Object *> (base);
+  Callback<ObjectBase*> cb = m_tid.GetConstructor ();
+  ObjectBase* base = cb ();
+  Object* derived = dynamic_cast<Object*> (base);
   NS_ASSERT (derived != 0);
   derived->SetTypeId (m_tid);
   derived->Construct (m_parameters);
@@ -108,11 +110,13 @@ ObjectFactory::Create (void) const
   return object;
 }
 
-std::ostream & operator << (std::ostream &os, const ObjectFactory &factory)
+std::ostream&
+operator<< (std::ostream& os, const ObjectFactory& factory)
 {
   os << factory.m_tid.GetName () << "[";
   bool first = true;
-  for (AttributeConstructionList::CIterator i = factory.m_parameters.Begin (); i != factory.m_parameters.End (); ++i)
+  for (AttributeConstructionList::CIterator i = factory.m_parameters.Begin ();
+       i != factory.m_parameters.End (); ++i)
     {
       os << i->name << "=" << i->value->SerializeToString (i->checker);
       if (first)
@@ -123,7 +127,8 @@ std::ostream & operator << (std::ostream &os, const ObjectFactory &factory)
   os << "]";
   return os;
 }
-std::istream & operator >> (std::istream &is, ObjectFactory &factory)
+std::istream&
+operator>> (std::istream& is, ObjectFactory& factory)
 {
   std::string v;
   is >> v;
@@ -142,7 +147,7 @@ std::istream & operator >> (std::istream &is, ObjectFactory &factory)
   NS_ASSERT (lbracket != std::string::npos);
   NS_ASSERT (rbracket != std::string::npos);
   std::string tid = v.substr (0, lbracket);
-  std::string parameters = v.substr (lbracket + 1,rbracket - (lbracket + 1));
+  std::string parameters = v.substr (lbracket + 1, rbracket - (lbracket + 1));
   factory.SetTypeId (tid);
   std::string::size_type cur;
   cur = 0;
@@ -194,7 +199,6 @@ std::istream & operator >> (std::istream &is, ObjectFactory &factory)
   NS_ABORT_MSG_IF (is.bad (), "Failure to parse " << parameters);
   return is;
 }
-
 
 ATTRIBUTE_HELPER_CPP (ObjectFactory);
 

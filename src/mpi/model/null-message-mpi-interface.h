@@ -27,16 +27,15 @@
 #ifndef NS3_NULLMESSAGE_MPI_INTERFACE_H
 #define NS3_NULLMESSAGE_MPI_INTERFACE_H
 
+#include "mpi.h"
 #include "parallel-communication-interface.h"
 
-#include <ns3/nstime.h>
-#include <ns3/buffer.h>
-
-#include "mpi.h"
 #include <list>
+#include <ns3/buffer.h>
+#include <ns3/nstime.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class NullMessageSimulatorImpl;
 class NullMessageSentBuffer;
 class RemoteChannelBundle;
@@ -68,11 +67,10 @@ public:
   virtual void Enable (int* pargc, char*** pargv);
   virtual void Enable (MPI_Comm communicator);
   virtual void Disable ();
-  virtual void SendPacket (Ptr<Packet> p, const Time &rxTime, uint32_t node, uint32_t dev);
-  virtual MPI_Comm GetCommunicator();
+  virtual void SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
+  virtual MPI_Comm GetCommunicator ();
 
 private:
-
   /**
    * The null message implementation is a collaboration of several
    * classes.  Methods that should be invoked only by the
@@ -145,19 +143,19 @@ private:
   static uint32_t g_numNeighbors;
 
   /** Has this interface been enabled. */
-  static bool     g_enabled;
+  static bool g_enabled;
 
   /**
    * Has MPI Init been called by this interface.
    * Alternatively user supplies a communicator.
    */
-  static bool     g_mpiInitCalled;
+  static bool g_mpiInitCalled;
 
   /** Pending non-blocking receives. */
   static MPI_Request* g_requests;
 
   /** Data buffers for non-blocking receives. */
-  static char**   g_pRxBuffers;
+  static char** g_pRxBuffers;
 
   /** List of pending non-blocking sends. */
   static std::list<NullMessageSentBuffer> g_pendingTx;

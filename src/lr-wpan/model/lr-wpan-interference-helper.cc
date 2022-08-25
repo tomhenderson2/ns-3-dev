@@ -19,17 +19,18 @@
  *  Sascha Alexander Jopen <jopen@cs.uni-bonn.de>
  */
 #include "lr-wpan-interference-helper.h"
-#include <ns3/spectrum-value.h>
-#include <ns3/spectrum-model.h>
+
 #include <ns3/log.h>
+#include <ns3/spectrum-model.h>
+#include <ns3/spectrum-value.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LrWpanInterferenceHelper");
 
 LrWpanInterferenceHelper::LrWpanInterferenceHelper (Ptr<const SpectrumModel> spectrumModel)
-  : m_spectrumModel (spectrumModel),
-    m_dirty (false)
+    : m_spectrumModel (spectrumModel)
+    , m_dirty (false)
 {
   m_signal = Create<SpectrumValue> (m_spectrumModel);
 }
@@ -94,7 +95,7 @@ LrWpanInterferenceHelper::GetSignalPsd (void) const
   if (m_dirty)
     {
       // Sum up the current interference PSD.
-      std::set<Ptr<const SpectrumValue> >::const_iterator it;
+      std::set<Ptr<const SpectrumValue>>::const_iterator it;
       m_signal = Create<SpectrumValue> (m_spectrumModel);
       for (it = m_signals.begin (); it != m_signals.end (); ++it)
         {
@@ -106,4 +107,4 @@ LrWpanInterferenceHelper::GetSignalPsd (void) const
   return m_signal->Copy ();
 }
 
-}
+} // namespace ns3

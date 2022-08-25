@@ -23,8 +23,8 @@
 
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wifi
  * \brief Block ack window
@@ -120,11 +120,11 @@ public:
   void Advance (std::size_t count);
 
 private:
-  uint16_t m_winStart;         ///< window start (sequence number)
-  std::vector<bool> m_window;  ///< window
-  std::size_t m_head;          ///< index of winStart in the vector
+  uint16_t m_winStart; ///< window start (sequence number)
+  std::vector<bool> m_window; ///< window
+  std::size_t m_head; ///< index of winStart in the vector
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* BLOCK_ACK_WINDOW_H */

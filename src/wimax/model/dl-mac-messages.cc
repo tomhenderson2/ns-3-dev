@@ -20,17 +20,18 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-
-#include <stdint.h>
 #include "dl-mac-messages.h"
+
 #include "ns3/address-utils.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 DcdChannelEncodings::DcdChannelEncodings (void)
-  : m_bsEirp (0),
-    m_eirXPIrMax (0),
-    m_frequency (0)
+    : m_bsEirp (0)
+    , m_eirXPIrMax (0)
+    , m_frequency (0)
 {
 }
 
@@ -103,12 +104,12 @@ DcdChannelEncodings::Read (Buffer::Iterator start)
 // ----------------------------------------------------------------------------------------------------------
 
 OfdmDcdChannelEncodings::OfdmDcdChannelEncodings (void)
-  : m_channelNr (0),
-    m_ttg (0),
-    m_rtg (0),
-    m_baseStationId (Mac48Address ("00:00:00:00:00:00")),
-    m_frameDurationCode (0),
-    m_frameNumber (0)
+    : m_channelNr (0)
+    , m_ttg (0)
+    , m_rtg (0)
+    , m_baseStationId (Mac48Address ("00:00:00:00:00:00"))
+    , m_frameDurationCode (0)
+    , m_frameNumber (0)
 {
 }
 
@@ -214,7 +215,8 @@ OfdmDcdChannelEncodings::DoRead (Buffer::Iterator start)
   m_channelNr = i.ReadU8 ();
   m_ttg = i.ReadU8 ();
   m_rtg = i.ReadU8 ();
-  ReadFrom (i, m_baseStationId); // length (6) shall also be written in packet instead of hard coded, see ARP example
+  ReadFrom (i, m_baseStationId); // length (6) shall also be written in packet instead of hard
+                                 // coded, see ARP example
   m_frameDurationCode = i.ReadU8 ();
   m_frameNumber = i.ReadU32 ();
   return i;
@@ -223,10 +225,10 @@ OfdmDcdChannelEncodings::DoRead (Buffer::Iterator start)
 // ----------------------------------------------------------------------------------------------------------
 
 OfdmDlBurstProfile::OfdmDlBurstProfile (void)
-  : m_type (0),
-    m_length (0),
-    m_diuc (0),
-    m_fecCodeType (0)
+    : m_type (0)
+    , m_length (0)
+    , m_diuc (0)
+    , m_fecCodeType (0)
 {
 }
 
@@ -315,9 +317,9 @@ OfdmDlBurstProfile::Read (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (Dcd);
 
 Dcd::Dcd (void)
-  : m_reserved (0),
-    m_configurationChangeCount (0),
-    m_nrDlBurstProfiles (0)
+    : m_reserved (0)
+    , m_configurationChangeCount (0)
+    , m_nrDlBurstProfiles (0)
 {
 }
 
@@ -382,11 +384,8 @@ Dcd::GetName (void) const
 TypeId
 Dcd::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Dcd")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<Dcd> ()
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Dcd").SetParent<Header> ().SetGroupName ("Wimax").AddConstructor<Dcd> ();
   return tid;
 }
 
@@ -397,10 +396,9 @@ Dcd::GetInstanceTypeId (void) const
 }
 
 void
-Dcd::Print (std::ostream &os) const
+Dcd::Print (std::ostream& os) const
 {
-  os << " configuration change count = "
-     << (uint32_t) m_configurationChangeCount
+  os << " configuration change count = " << (uint32_t)m_configurationChangeCount
      << ", number of dl burst profiles = " << m_dlBurstProfiles.size ();
 }
 
@@ -409,8 +407,8 @@ Dcd::GetSerializedSize (void) const
 {
   uint32_t dlBurstProfilesSize = 0;
 
-  for (std::vector<OfdmDlBurstProfile>::const_iterator iter =
-         m_dlBurstProfiles.begin (); iter != m_dlBurstProfiles.end (); ++iter)
+  for (std::vector<OfdmDlBurstProfile>::const_iterator iter = m_dlBurstProfiles.begin ();
+       iter != m_dlBurstProfiles.end (); ++iter)
     {
       OfdmDlBurstProfile burstProfile = *iter;
       dlBurstProfilesSize += burstProfile.GetSize ();
@@ -427,8 +425,8 @@ Dcd::Serialize (Buffer::Iterator start) const
   i.WriteU8 (m_configurationChangeCount);
   i = m_channelEncodings.Write (i);
 
-  for (std::vector<OfdmDlBurstProfile>::const_iterator iter =
-         m_dlBurstProfiles.begin (); iter != m_dlBurstProfiles.end (); ++iter)
+  for (std::vector<OfdmDlBurstProfile>::const_iterator iter = m_dlBurstProfiles.begin ();
+       iter != m_dlBurstProfiles.end (); ++iter)
     {
       OfdmDlBurstProfile burstProfile = *iter;
       i = burstProfile.Write (i);
@@ -456,10 +454,10 @@ Dcd::Deserialize (Buffer::Iterator start)
 // ----------------------------------------------------------------------------------------------------------
 
 OfdmDlMapIe::OfdmDlMapIe (void)
-  : m_cid (),
-    m_diuc (0),
-    m_preamblePresent (0),
-    m_startTime (0)
+    : m_cid ()
+    , m_diuc (0)
+    , m_preamblePresent (0)
+    , m_startTime (0)
 {
 }
 
@@ -548,8 +546,8 @@ OfdmDlMapIe::Read (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (DlMap);
 
 DlMap::DlMap (void)
-  : m_dcdCount (0),
-    m_baseStationId (Mac48Address ("00:00:00:00:00:00"))
+    : m_dcdCount (0)
+    , m_baseStationId (Mac48Address ("00:00:00:00:00:00"))
 {
 }
 
@@ -602,11 +600,8 @@ DlMap::GetName (void) const
 TypeId
 DlMap::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::DlMap")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<DlMap> ()
-  ;
+  static TypeId tid
+      = TypeId ("ns3::DlMap").SetParent<Header> ().SetGroupName ("Wimax").AddConstructor<DlMap> ();
   return tid;
 }
 
@@ -617,11 +612,10 @@ DlMap::GetInstanceTypeId (void) const
 }
 
 void
-DlMap::Print (std::ostream &os) const
+DlMap::Print (std::ostream& os) const
 {
-  os << " dcd count = " << (uint32_t) m_dcdCount << ", base station id = "
-     << m_baseStationId << ", number of dl-map elements = "
-     << m_dlMapElements.size ();
+  os << " dcd count = " << (uint32_t)m_dcdCount << ", base station id = " << m_baseStationId
+     << ", number of dl-map elements = " << m_dlMapElements.size ();
 }
 
 uint32_t
@@ -629,8 +623,8 @@ DlMap::GetSerializedSize (void) const
 {
   uint32_t dlMapElementsSize = 0;
 
-  for (std::list<OfdmDlMapIe>::const_iterator iter = m_dlMapElements.begin (); iter
-       != m_dlMapElements.end (); ++iter)
+  for (std::list<OfdmDlMapIe>::const_iterator iter = m_dlMapElements.begin ();
+       iter != m_dlMapElements.end (); ++iter)
     {
       OfdmDlMapIe dlMapIe = *iter;
       dlMapElementsSize += dlMapIe.GetSize ();
@@ -646,8 +640,8 @@ DlMap::Serialize (Buffer::Iterator start) const
   i.WriteU8 (m_dcdCount);
   WriteTo (i, m_baseStationId);
 
-  for (std::list<OfdmDlMapIe>::const_iterator iter = m_dlMapElements.begin (); iter
-       != m_dlMapElements.end (); ++iter)
+  for (std::list<OfdmDlMapIe>::const_iterator iter = m_dlMapElements.begin ();
+       iter != m_dlMapElements.end (); ++iter)
     {
       OfdmDlMapIe dlMapIe = *iter;
       i = dlMapIe.Write (i);
@@ -659,7 +653,8 @@ DlMap::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   m_dcdCount = i.ReadU8 ();
-  ReadFrom (i, m_baseStationId); // length (6) shall also be written in packet instead of hard coded, see ARP example
+  ReadFrom (i, m_baseStationId); // length (6) shall also be written in packet instead of hard
+                                 // coded, see ARP example
 
   m_dlMapElements.clear (); // only for printing, otherwise it shows wrong number of elements
 
@@ -679,4 +674,3 @@ DlMap::Deserialize (Buffer::Iterator start)
 }
 
 } // namespace ns3
-

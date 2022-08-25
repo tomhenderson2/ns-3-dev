@@ -20,20 +20,22 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-
-#include <stdint.h>
 #include "cid-factory.h"
+
 #include "ns3/uinteger.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 CidFactory::CidFactory (void)
-  : m_m (0x5500),
+    : m_m (0x5500)
+    ,
     // this is an arbitrary default
-    m_basicIdentifier (1),
-    m_primaryIdentifier (m_m + 1),
-    m_transportOrSecondaryIdentifier (2 * m_m + 1),
-    m_multicastPollingIdentifier (0xff00)
+    m_basicIdentifier (1)
+    , m_primaryIdentifier (m_m + 1)
+    , m_transportOrSecondaryIdentifier (2 * m_m + 1)
+    , m_multicastPollingIdentifier (0xff00)
 {
 }
 
@@ -68,7 +70,6 @@ CidFactory::AllocateMulticast (void)
   m_multicastPollingIdentifier++;
   return Cid (m_multicastPollingIdentifier);
 }
-
 
 Cid
 CidFactory::Allocate (enum Cid::Type type)
@@ -114,14 +115,12 @@ CidFactory::IsBasic (Cid cid) const
   return id >= 1 && id <= m_m;
 }
 
-
 void
 CidFactory::FreeCid (Cid cid)
 {
   /// \todo We need to update the cid bitmap properly here.
-  NS_FATAL_ERROR ("TODO: Update the cid bitmap properly here-- please implement and contribute a patch");
+  NS_FATAL_ERROR (
+      "TODO: Update the cid bitmap properly here-- please implement and contribute a patch");
 }
 
 } // namespace ns3
-
-

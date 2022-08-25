@@ -22,13 +22,14 @@
 // George F. Riley, Georgia Tech, Fall 2006
 
 #include "application.h"
+
 #include "ns3/log.h"
 #include "ns3/node.h"
 #include "ns3/nstime.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Application");
 
 NS_OBJECT_ENSURE_REGISTERED (Application);
@@ -38,29 +39,27 @@ NS_OBJECT_ENSURE_REGISTERED (Application);
 TypeId
 Application::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Application")
-    .SetParent<Object> ()
-    .SetGroupName("Network")
-    .AddAttribute ("StartTime", "Time at which the application will start",
-                   TimeValue (Seconds (0.0)),
-                   MakeTimeAccessor (&Application::m_startTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("StopTime", "Time at which the application will stop",
-                   TimeValue (TimeStep (0)),
-                   MakeTimeAccessor (&Application::m_stopTime),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Application")
+            .SetParent<Object> ()
+            .SetGroupName ("Network")
+            .AddAttribute ("StartTime", "Time at which the application will start",
+                           TimeValue (Seconds (0.0)), MakeTimeAccessor (&Application::m_startTime),
+                           MakeTimeChecker ())
+            .AddAttribute ("StopTime", "Time at which the application will stop",
+                           TimeValue (TimeStep (0)), MakeTimeAccessor (&Application::m_stopTime),
+                           MakeTimeChecker ());
   return tid;
 }
 
 // \brief Application Constructor
-Application::Application()
+Application::Application ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 // \brief Application Destructor
-Application::~Application()
+Application::~Application ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -77,7 +76,6 @@ Application::SetStopTime (Time stop)
   NS_LOG_FUNCTION (this << stop);
   m_stopTime = stop;
 }
-
 
 void
 Application::DoDispose (void)
@@ -101,7 +99,8 @@ Application::DoInitialize (void)
   Object::DoInitialize ();
 }
 
-Ptr<Node> Application::GetNode () const
+Ptr<Node>
+Application::GetNode () const
 {
   NS_LOG_FUNCTION (this);
   return m_node;
@@ -116,16 +115,16 @@ Application::SetNode (Ptr<Node> node)
 
 // Protected methods
 // StartApp and StopApp will likely be overridden by application subclasses
-void Application::StartApplication ()
+void
+Application::StartApplication ()
 { // Provide null functionality in case subclass is not interested
   NS_LOG_FUNCTION (this);
 }
 
-void Application::StopApplication ()
+void
+Application::StopApplication ()
 { // Provide null functionality in case subclass is not interested
   NS_LOG_FUNCTION (this);
 }
 
 } // namespace ns3
-
-

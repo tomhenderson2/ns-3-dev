@@ -21,8 +21,8 @@
 #ifndef TRICKLE_TIMER_H
 #define TRICKLE_TIMER_H
 
-#include "nstime.h"
 #include "event-id.h"
+#include "nstime.h"
 #include "random-variable-stream.h"
 
 /**
@@ -31,8 +31,8 @@
  * ns3::TrickleTimer timer class declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 class TimerImpl;
 
 /**
@@ -208,7 +208,6 @@ public:
   template <typename MEM_PTR, typename OBJ_PTR>
   void SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr);
 
-
   /**
    * Set the arguments to be used when invoking the expire function.
    */
@@ -231,7 +230,7 @@ private:
    * The timer implementation, which contains the bound callback
    * function and arguments.
    */
-  TimerImpl *m_impl;
+  TimerImpl* m_impl;
 
   /** The future event scheduled to expire the timer. */
   EventId m_timerExpiration;
@@ -239,20 +238,18 @@ private:
   /** The future event scheduled to expire the interval. */
   EventId m_intervalExpiration;
 
-
-  Time m_minInterval;    //!< Minimum interval
-  Time m_maxInterval;    //!< Maximum interval
+  Time m_minInterval; //!< Minimum interval
+  Time m_maxInterval; //!< Maximum interval
   uint16_t m_redundancy; //!< Redundancy constant.
 
-  uint64_t m_ticks;       //!< Interval span (i.e., exp2(doublings)).
+  uint64_t m_ticks; //!< Interval span (i.e., exp2(doublings)).
   Time m_currentInterval; //!< Current interval.
-  uint16_t m_counter;     //!< Event counter.
+  uint16_t m_counter; //!< Event counter.
 
   Ptr<UniformRandomVariable> m_uniRand; //!< Object to generate uniform random numbers
 };
 
 } // namespace ns3
-
 
 /********************************************************************
  *  Implementation of the templates declared above.
@@ -260,9 +257,8 @@ private:
 
 #include "timer-impl.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 template <typename FN>
 void
 TrickleTimer::SetFunction (FN fn)
@@ -284,13 +280,13 @@ TrickleTimer::SetArguments (Ts&&... args)
 {
   if (m_impl == 0)
     {
-      NS_FATAL_ERROR ("You cannot set the arguments of a TrickleTimer before setting its function.");
+      NS_FATAL_ERROR (
+          "You cannot set the arguments of a TrickleTimer before setting its function.");
       return;
     }
-  m_impl->SetArgs (std::forward<Ts>(args)...);
+  m_impl->SetArgs (std::forward<Ts> (args)...);
 }
 
 } // namespace ns3
-
 
 #endif /* TRICKLE_TIMER_H */

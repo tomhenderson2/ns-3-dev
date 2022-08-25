@@ -28,14 +28,13 @@
 #ifndef LTE_ANR_H
 #define LTE_ANR_H
 
-#include <ns3/object.h>
-#include <ns3/lte-rrc-sap.h>
-#include <ns3/lte-anr-sap.h>
 #include <map>
+#include <ns3/lte-anr-sap.h>
+#include <ns3/lte-rrc-sap.h>
+#include <ns3/object.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 class LteAnrSapProvider;
 class LteAnrSapUser;
 class LteNeighbourRelation;
@@ -144,7 +143,6 @@ protected:
   virtual void DoDispose ();
 
 private:
-
   // ANR SAP PROVIDER IMPLEMENTATION
 
   /**
@@ -235,8 +233,6 @@ private:
 
 }; // end of class LteAnr
 
-
 } // end of namespace ns3
-
 
 #endif /* LTE_ANR_H */

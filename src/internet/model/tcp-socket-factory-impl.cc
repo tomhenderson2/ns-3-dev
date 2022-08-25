@@ -18,14 +18,15 @@
  * Author: Raj Bhattacharjea <raj.b@gatech.edu>
  */
 #include "tcp-socket-factory-impl.h"
-#include "tcp-l4-protocol.h"
-#include "ns3/socket.h"
+
 #include "ns3/assert.h"
+#include "ns3/socket.h"
+#include "tcp-l4-protocol.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 TcpSocketFactoryImpl::TcpSocketFactoryImpl ()
-  : m_tcp (0)
+    : m_tcp (0)
 {
 }
 TcpSocketFactoryImpl::~TcpSocketFactoryImpl ()

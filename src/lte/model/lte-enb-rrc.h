@@ -28,43 +28,39 @@
 #ifndef LTE_ENB_RRC_H
 #define LTE_ENB_RRC_H
 
+#include <map>
+#include <ns3/component-carrier-enb.h>
+#include <ns3/epc-enb-s1-sap.h>
+#include <ns3/epc-x2-sap.h>
+#include <ns3/event-id.h>
+#include <ns3/ff-mac-csched-sap.h>
+#include <ns3/ff-mac-sched-sap.h>
+#include <ns3/lte-anr-sap.h>
+#include <ns3/lte-ccm-rrc-sap.h>
+#include <ns3/lte-enb-cmac-sap.h>
+#include <ns3/lte-enb-cphy-sap.h>
+#include <ns3/lte-ffr-rrc-sap.h>
+#include <ns3/lte-handover-management-sap.h>
+#include <ns3/lte-mac-sap.h>
+#include <ns3/lte-pdcp-sap.h>
+#include <ns3/lte-rlc.h>
+#include <ns3/lte-rrc-sap.h>
 #include <ns3/nstime.h>
 #include <ns3/object.h>
 #include <ns3/traced-callback.h>
-#include <ns3/event-id.h>
-
-#include <ns3/lte-enb-cmac-sap.h>
-#include <ns3/lte-mac-sap.h>
-#include <ns3/ff-mac-sched-sap.h>
-#include <ns3/ff-mac-csched-sap.h>
-#include <ns3/lte-pdcp-sap.h>
-#include <ns3/epc-x2-sap.h>
-#include <ns3/epc-enb-s1-sap.h>
-#include <ns3/lte-handover-management-sap.h>
-#include <ns3/lte-ccm-rrc-sap.h>
-#include <ns3/lte-enb-cphy-sap.h>
-#include <ns3/lte-rrc-sap.h>
-#include <ns3/lte-anr-sap.h>
-#include <ns3/lte-ffr-rrc-sap.h>
-#include <ns3/lte-rlc.h>
-
-#include <map>
 #include <set>
-#include <ns3/component-carrier-enb.h>
 #include <vector>
 
 #define MIN_NO_CC 1
 #define MAX_NO_CC 5 // this is the maximum number of carrier components allowed by 3GPP up to R13
 
-namespace ns3 {
-
+namespace ns3
+{
 class LteRadioBearerInfo;
 class LteSignalingRadioBearerInfo;
 class LteDataRadioBearerInfo;
 class LteEnbRrc;
 class Packet;
-
-
 
 /**
  * \ingroup lte
@@ -77,8 +73,6 @@ class UeManager : public Object
   friend class LtePdcpSpecificLtePdcpSapUser<UeManager>;
 
 public:
-
-
   /**
    * The state of the UeManager at the eNB RRC
    *
@@ -117,6 +111,7 @@ public:
 protected:
   virtual void DoInitialize ();
   virtual void DoDispose ();
+
 public:
   /**
    * \brief Get the type ID.
@@ -156,7 +151,8 @@ public:
    * \param transportLayerAddress  IP Address of the SGW, see 36.423 9.2.1
    *
    */
-  void SetupDataRadioBearer (EpsBearer bearer, uint8_t bearerId, uint32_t gtpTeid, Ipv4Address transportLayerAddress);
+  void SetupDataRadioBearer (EpsBearer bearer, uint8_t bearerId, uint32_t gtpTeid,
+                             Ipv4Address transportLayerAddress);
 
   /**
    * Start all configured data radio bearers. It is safe to call this
@@ -217,7 +213,8 @@ public:
    * \note mobility control info is not expected to be filled in
    * (shall be filled in by the caller).
    */
-  LteRrcSap::RrcConnectionReconfiguration GetRrcConnectionReconfigurationForHandover (uint8_t componentCarrierId);
+  LteRrcSap::RrcConnectionReconfiguration
+  GetRrcConnectionReconfigurationForHandover (uint8_t componentCarrierId);
 
   /**
    * Send a data packet over the appropriate Data Radio Bearer.
@@ -266,7 +263,6 @@ public:
    */
   void RecvUeContextRelease (EpcX2SapUser::UeContextReleaseParams params);
 
-
   // METHODS FORWARDED FROM ENB RRC SAP ///////////////////////////////////////
 
   /**
@@ -288,7 +284,8 @@ public:
    * Implement the LteEnbRrcSapProvider::RecvRrcConnectionReconfigurationCompleted interface.
    * \param msg RRC connection reconfiguration completed message
    */
-  void RecvRrcConnectionReconfigurationCompleted (LteRrcSap::RrcConnectionReconfigurationCompleted msg);
+  void
+  RecvRrcConnectionReconfigurationCompleted (LteRrcSap::RrcConnectionReconfigurationCompleted msg);
   /**
    * Implement the LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentRequest interface.
    * \param msg the RRC connection reestablishment request message
@@ -298,7 +295,8 @@ public:
    * Implement the LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentComplete interface.
    * \param msg the RRC connection reestablsihment complete message
    */
-  void RecvRrcConnectionReestablishmentComplete (LteRrcSap::RrcConnectionReestablishmentComplete msg);
+  void
+  RecvRrcConnectionReestablishmentComplete (LteRrcSap::RrcConnectionReestablishmentComplete msg);
   /**
    * Implement the LteEnbRrcSapProvider::RecvMeasurementReport interface.
    * \param msg the measrurement report
@@ -310,7 +308,6 @@ public:
    * \param rnti the C-RNTI identifying the user
    */
   void RecvIdealUeContextRemoveRequest (uint16_t rnti);
-
 
   // METHODS FORWARDED FROM ENB CMAC SAP //////////////////////////////////////
 
@@ -389,12 +386,11 @@ public:
    * \param [in] oldState
    * \param [in] newState
    */
-  typedef void (*StateTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-    const State oldState, const State newState);
+  typedef void (*StateTracedCallback) (const uint64_t imsi, const uint16_t cellId,
+                                       const uint16_t rnti, const State oldState,
+                                       const State newState);
 
 private:
-
   /**
    * Add a new LteDataRadioBearerInfo structure to the UeManager
    *
@@ -511,7 +507,7 @@ private:
    * The `DataRadioBearerMap` attribute. List of UE DataRadioBearerInfo by
    * DRBID.
    */
-  std::map <uint8_t, Ptr<LteDataRadioBearerInfo> > m_drbMap;
+  std::map<uint8_t, Ptr<LteDataRadioBearerInfo>> m_drbMap;
 
   /**
    * The `Srb0` attribute. SignalingRadioBearerInfo for SRB0.
@@ -609,7 +605,6 @@ private:
   /// Pending start data radio bearers
   bool m_pendingStartDataRadioBearers;
 
-
   /**
    * Packet buffer for when UE is doing the handover.
    * The packets are stored with the bid (bearer ID).
@@ -619,11 +614,9 @@ private:
    * Target eNB buffers data until it receives RRC Connection Reconfiguration
    * Complete from the UE.
    */
-  std::list<std::pair<uint8_t, Ptr<Packet> > > m_packetBuffer;
+  std::list<std::pair<uint8_t, Ptr<Packet>>> m_packetBuffer;
 
 }; // end of `class UeManager`
-
-
 
 /**
  * \ingroup lte
@@ -632,7 +625,6 @@ private:
  */
 class LteEnbRrc : public Object
 {
-
   /// allow EnbRrcMemberLteEnbCmacSapUser class friend access
   friend class EnbRrcMemberLteEnbCmacSapUser;
   /// allow MemberLteHandoverManagementSapUser<LteEnbRrc> class friend access
@@ -664,10 +656,10 @@ public:
    */
   virtual ~LteEnbRrc ();
 
-
   // inherited from Object
 protected:
   virtual void DoDispose (void);
+
 public:
   /**
    * \brief Get the type ID.
@@ -687,13 +679,12 @@ public:
    */
   EpcX2SapUser* GetEpcX2SapUser ();
 
-
   /**
    * set the CMAC SAP this RRC should interact with
    *
    * \param s the CMAC SAP Provider to be used by this RRC
    */
-  void SetLteEnbCmacSapProvider (LteEnbCmacSapProvider * s);
+  void SetLteEnbCmacSapProvider (LteEnbCmacSapProvider* s);
 
   /**
    * set the CMAC SAP this RRC should interact with
@@ -701,7 +692,7 @@ public:
    * \param s the CMAC SAP Provider to be used by this RRC
    * \param pos the position
    */
-  void SetLteEnbCmacSapProvider (LteEnbCmacSapProvider * s, uint8_t pos);
+  void SetLteEnbCmacSapProvider (LteEnbCmacSapProvider* s, uint8_t pos);
 
   /**
    * Get the CMAC SAP offered by this RRC
@@ -721,7 +712,7 @@ public:
    *
    * \param s the Handover Management SAP Provider to be used by this RRC
    */
-  void SetLteHandoverManagementSapProvider (LteHandoverManagementSapProvider * s);
+  void SetLteHandoverManagementSapProvider (LteHandoverManagementSapProvider* s);
 
   /**
    * Get the Handover Management SAP offered by this RRC
@@ -730,13 +721,12 @@ public:
    */
   LteHandoverManagementSapUser* GetLteHandoverManagementSapUser ();
 
-
   /**
    * set the Component Carrier Management SAP this RRC should interact with
    *
    * \param s the Component Carrier Management SAP Provider to be used by this RRC
    */
-  void SetLteCcmRrcSapProvider (LteCcmRrcSapProvider * s);
+  void SetLteCcmRrcSapProvider (LteCcmRrcSapProvider* s);
 
   /**
    * Get the Component Carrier Management SAP offered by this RRC
@@ -745,13 +735,12 @@ public:
    */
   LteCcmRrcSapUser* GetLteCcmRrcSapUser ();
 
-
   /**
    * set the ANR SAP this RRC should interact with
    *
    * \param s the ANR SAP Provider to be used by this RRC
    */
-  void SetLteAnrSapProvider (LteAnrSapProvider * s);
+  void SetLteAnrSapProvider (LteAnrSapProvider* s);
 
   /**
    * Get the ANR SAP offered by this RRC
@@ -760,21 +749,19 @@ public:
    */
   LteAnrSapUser* GetLteAnrSapUser ();
 
-
-
   /**
    * set the FFR SAP this RRC should interact with
    *
    * \param s the FFR SAP Provider to be used by this RRC
    */
-  void SetLteFfrRrcSapProvider (LteFfrRrcSapProvider * s);
+  void SetLteFfrRrcSapProvider (LteFfrRrcSapProvider* s);
   /**
    * set the FFR SAP this RRC should interact with
    *
    * \param s the FFR SAP Provider to be used by this RRC
    * \param index the index
    */
-  void SetLteFfrRrcSapProvider (LteFfrRrcSapProvider * s, uint8_t index);
+  void SetLteFfrRrcSapProvider (LteFfrRrcSapProvider* s, uint8_t index);
 
   /**
    * Get the FFR SAP offered by this RRC
@@ -795,7 +782,7 @@ public:
    *
    * \param s the RRC SAP User to be used by this RRC
    */
-  void SetLteEnbRrcSapUser (LteEnbRrcSapUser * s);
+  void SetLteEnbRrcSapUser (LteEnbRrcSapUser* s);
 
   /**
    *
@@ -813,13 +800,12 @@ public:
    */
   void SetLteMacSapProvider (LteMacSapProvider* s);
 
-
   /**
    * Set the S1 SAP Provider
    *
    * \param s the S1 SAP Provider
    */
-  void SetS1SapProvider (EpcEnbS1SapProvider * s);
+  void SetS1SapProvider (EpcEnbS1SapProvider* s);
 
   /**
    *
@@ -827,13 +813,12 @@ public:
    */
   EpcEnbS1SapUser* GetS1SapUser ();
 
-
   /**
    * set the CPHY SAP this RRC should use to interact with the PHY
    *
    * \param s the CPHY SAP Provider
    */
-  void SetLteEnbCphySapProvider (LteEnbCphySapProvider * s);
+  void SetLteEnbCphySapProvider (LteEnbCphySapProvider* s);
 
   /**
    * set the CPHY SAP this RRC should use to interact with the PHY
@@ -841,7 +826,7 @@ public:
    * \param s the CPHY SAP Provider
    * \param pos the position
    */
-  void SetLteEnbCphySapProvider (LteEnbCphySapProvider * s, uint8_t pos);
+  void SetLteEnbCphySapProvider (LteEnbCphySapProvider* s, uint8_t pos);
 
   /**
    *
@@ -912,7 +897,7 @@ public:
    *
    * \param ccPhyConf the component carrier configuration
    */
-  void ConfigureCell (std::map<uint8_t, Ptr<ComponentCarrierBaseStation> > ccPhyConf);
+  void ConfigureCell (std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccPhyConf);
 
   /**
    * \brief Configure carriers.
@@ -975,7 +960,7 @@ public:
    *
    * \param cb
    */
-  void SetForwardUpCallback (Callback <void, Ptr<Packet> > cb);
+  void SetForwardUpCallback (Callback<void, Ptr<Packet>> cb);
 
   /**
    * Method triggered when a UE is expected to request for connection but does
@@ -1031,10 +1016,9 @@ public:
   void SendHandoverRequest (uint16_t rnti, uint16_t cellId);
 
   /**
-   *  \brief This function acts as an interface to trigger Release indication messages towards eNB and EPC
-   *  \param imsi the IMSI
-   *  \param rnti the RNTI
-   *  \param bearerId Bearer Identity which is to be de-activated
+   *  \brief This function acts as an interface to trigger Release indication messages towards eNB
+   * and EPC \param imsi the IMSI \param rnti the RNTI \param bearerId Bearer Identity which is to
+   * be de-activated
    */
   void DoSendReleaseDataRadioBearer (uint64_t imsi, uint16_t rnti, uint8_t bearerId);
 
@@ -1042,10 +1026,13 @@ public:
    * Identifies how EPS Bearer parameters are mapped to different RLC types
    *
    */
-  enum LteEpsBearerToRlcMapping_t {RLC_SM_ALWAYS = 1,
-                                   RLC_UM_ALWAYS = 2,
-                                   RLC_AM_ALWAYS = 3,
-                                   PER_BASED = 4};
+  enum LteEpsBearerToRlcMapping_t
+  {
+    RLC_SM_ALWAYS = 1,
+    RLC_UM_ALWAYS = 2,
+    RLC_AM_ALWAYS = 3,
+    PER_BASED = 4
+  };
 
   /**
    * TracedCallback signature for new Ue Context events.
@@ -1053,8 +1040,7 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (*NewUeContextTracedCallback)
-    (const uint16_t cellId, const uint16_t rnti);
+  typedef void (*NewUeContextTracedCallback) (const uint16_t cellId, const uint16_t rnti);
 
   /**
    * TracedCallback signature for connection and handover end events.
@@ -1063,8 +1049,8 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (*ConnectionHandoverTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti);
+  typedef void (*ConnectionHandoverTracedCallback) (const uint64_t imsi, const uint16_t cellId,
+                                                    const uint16_t rnti);
 
   /**
    * TracedCallback signature for handover start events.
@@ -1074,9 +1060,8 @@ public:
    * \param [in] rnti
    * \param [in] targetCid
    */
-  typedef void (*HandoverStartTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-     const uint16_t targetCid);
+  typedef void (*HandoverStartTracedCallback) (const uint64_t imsi, const uint16_t cellId,
+                                               const uint16_t rnti, const uint16_t targetCid);
 
   /**
    * TracedCallback signature for receive measurement report events.
@@ -1088,9 +1073,9 @@ public:
    * \todo The \c LteRrcSap::MeasurementReport argument should be
    * changed to a const reference since the argument is large.
    */
-  typedef void (*ReceiveReportTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-     const LteRrcSap::MeasurementReport report);
+  typedef void (*ReceiveReportTracedCallback) (const uint64_t imsi, const uint16_t cellId,
+                                               const uint16_t rnti,
+                                               const LteRrcSap::MeasurementReport report);
 
   /**
    * TracedCallback signature for timer expiry events
@@ -1100,66 +1085,79 @@ public:
    * \param [in] cellId
    * \param [in] cause
    */
-  typedef void (*TimerExpiryTracedCallback)
-      (const uint64_t imsi, const uint16_t rnti, const uint16_t cellId,
-       const std::string cause);
-
+  typedef void (*TimerExpiryTracedCallback) (const uint64_t imsi, const uint16_t rnti,
+                                             const uint16_t cellId, const std::string cause);
 
 private:
-
-
   // RRC SAP methods
 
   /**
-   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::CompleteSetupUe interface to UeManager::CompleteSetupUe
-   * \param rnti the RNTI
-   * \param params the LteEnbRrcSapProvider::CompleteSetupUeParameters
+   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::CompleteSetupUe interface to
+   * UeManager::CompleteSetupUe \param rnti the RNTI \param params the
+   * LteEnbRrcSapProvider::CompleteSetupUeParameters
    */
   void DoCompleteSetupUe (uint16_t rnti, LteEnbRrcSapProvider::CompleteSetupUeParameters params);
   /**
-   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvRrcConnectionRequest interface to UeManager::RecvRrcConnectionRequest
+   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvRrcConnectionRequest interface
+   * to UeManager::RecvRrcConnectionRequest
    *
    * \param rnti the RNTI
    * \param msg the LteRrcSap::RrcConnectionRequest
    */
   void DoRecvRrcConnectionRequest (uint16_t rnti, LteRrcSap::RrcConnectionRequest msg);
   /**
-   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvRrcConnectionSetupCompleted interface to UeManager::RecvRrcConnectionSetupCompleted
+   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvRrcConnectionSetupCompleted
+   * interface to UeManager::RecvRrcConnectionSetupCompleted
    *
    * \param rnti the RNTI
    * \param msg the LteRrcSap::RrcConnectionSetupCompleted
    */
-  void DoRecvRrcConnectionSetupCompleted (uint16_t rnti, LteRrcSap::RrcConnectionSetupCompleted msg);
+  void DoRecvRrcConnectionSetupCompleted (uint16_t rnti,
+                                          LteRrcSap::RrcConnectionSetupCompleted msg);
   /**
-   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvRrcConnectionReconfigurationCompleted interface to UeManager::RecvRrcConnectionReconfigurationCompleted
+   * Part of the RRC protocol. Forwarding
+   * LteEnbRrcSapProvider::RecvRrcConnectionReconfigurationCompleted interface to
+   * UeManager::RecvRrcConnectionReconfigurationCompleted
    *
    * \param rnti the RNTI
    * \param msg the LteRrcSap::RrcConnectionReconfigurationCompleted
    */
-  void DoRecvRrcConnectionReconfigurationCompleted (uint16_t rnti, LteRrcSap::RrcConnectionReconfigurationCompleted msg);
+  void DoRecvRrcConnectionReconfigurationCompleted (
+      uint16_t rnti, LteRrcSap::RrcConnectionReconfigurationCompleted msg);
   /**
-   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentRequest interface to UeManager::RecvRrcConnectionReestablishmentRequest
+   * Part of the RRC protocol. Forwarding
+   * LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentRequest interface to
+   * UeManager::RecvRrcConnectionReestablishmentRequest
    *
    * \param rnti the RNTI
    * \param msg the LteRrcSap::RrcConnectionReestablishmentRequest
    */
-  void DoRecvRrcConnectionReestablishmentRequest (uint16_t rnti, LteRrcSap::RrcConnectionReestablishmentRequest msg);
+  void
+  DoRecvRrcConnectionReestablishmentRequest (uint16_t rnti,
+                                             LteRrcSap::RrcConnectionReestablishmentRequest msg);
   /**
-   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentComplete interface to UeManager::RecvRrcConnectionReestablishmentComplete
+   * Part of the RRC protocol. Forwarding
+   * LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentComplete interface to
+   * UeManager::RecvRrcConnectionReestablishmentComplete
    *
    * \param rnti the RNTI
    * \param msg the LteRrcSap::RrcConnectionReestablishmentComplete
    */
-  void DoRecvRrcConnectionReestablishmentComplete (uint16_t rnti, LteRrcSap::RrcConnectionReestablishmentComplete msg);
+  void
+  DoRecvRrcConnectionReestablishmentComplete (uint16_t rnti,
+                                              LteRrcSap::RrcConnectionReestablishmentComplete msg);
   /**
-   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvMeasurementReport interface to UeManager::RecvMeasurementReport
+   * Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvMeasurementReport interface to
+   * UeManager::RecvMeasurementReport
    *
    * \param rnti the RNTI
    * \param msg the LteRrcSap::MeasurementReport
    */
   void DoRecvMeasurementReport (uint16_t rnti, LteRrcSap::MeasurementReport msg);
   /**
-   * \brief Part of the RRC protocol. Forwarding LteEnbRrcSapProvider::RecvIdealUeContextRemoveRequest interface to UeManager::RecvIdealUeContextRemoveRequest.
+   * \brief Part of the RRC protocol. Forwarding
+   * LteEnbRrcSapProvider::RecvIdealUeContextRemoveRequest interface to
+   * UeManager::RecvIdealUeContextRemoveRequest.
    *
    * Remove the UE context at eNodeB and also remove the bearers established
    * at SGW/PGW node. Bearer info at MME is not deleted since they are added at
@@ -1183,13 +1181,15 @@ private:
    *
    * \param params EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters
    */
-  void DoDataRadioBearerSetupRequest (EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters params);
+  void
+  DoDataRadioBearerSetupRequest (EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters params);
   /**
    * Path switch request acknowledge function
    *
    * \param params EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters
    */
-  void DoPathSwitchRequestAcknowledge (EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters params);
+  void
+  DoPathSwitchRequestAcknowledge (EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters params);
 
   // X2 SAP methods
 
@@ -1274,7 +1274,8 @@ private:
    * \param reportConfig LteRrcSap::ReportConfigEutra
    * \returns measure ID
    */
-  std::vector<uint8_t> DoAddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig);
+  std::vector<uint8_t>
+  DoAddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig);
   /**
    * Add UE measure report config for component carrier function
    *
@@ -1287,7 +1288,6 @@ private:
    * \param numberOfComponentCarriers the number of component carriers
    */
   void DoSetNumberOfComponentCarriers (uint16_t numberOfComponentCarriers);
-
 
   /**
    * Trigger handover function
@@ -1350,7 +1350,6 @@ private:
    */
   void RemoveUe (uint16_t rnti);
 
-
   /**
    *
    * \param bearer the specification of an EPS bearer
@@ -1373,10 +1372,7 @@ private:
    */
   bool IsRandomAccessCompleted (uint16_t rnti);
 
-
-
 public:
-
   /**
    * Add a neighbour with an X2 interface
    *
@@ -1418,7 +1414,6 @@ public:
   void SetCsgId (uint32_t csgId, bool csgIndication);
 
 private:
-
   /**
    * Allocate a new SRS configuration index for a new UE.
    *
@@ -1439,8 +1434,6 @@ private:
    */
   void RemoveSrsConfigurationIndex (uint16_t srcCi);
 
-
-
   /**
    *
    * \param bearer the characteristics of the bearer
@@ -1460,14 +1453,13 @@ private:
    */
   uint8_t GetLogicalChannelPriority (EpsBearer bearer);
 
-
   /**
    * method used to periodically send System Information
    *
    */
   void SendSystemInformation ();
 
-  Callback <void, Ptr<Packet> > m_forwardUpCallback;  ///< forward up callback function
+  Callback<void, Ptr<Packet>> m_forwardUpCallback; ///< forward up callback function
 
   /// Interface to receive messages from neighbour eNodeB over the X2 interface.
   EpcX2SapUser* m_x2SapUser;
@@ -1536,7 +1528,7 @@ private:
   /**
    * The `UeMap` attribute. List of UeManager by C-RNTI.
    */
-  std::map<uint16_t, Ptr<UeManager> > m_ueMap;
+  std::map<uint16_t, Ptr<UeManager>> m_ueMap;
 
   /**
    * List of measurement configuration which are active in every UE attached to
@@ -1678,7 +1670,8 @@ private:
    * The `RecvMeasurementReport` trace source. Fired when measurement report is
    * received. Exporting IMSI, cell ID, and RNTI.
    */
-  TracedCallback<uint64_t, uint16_t, uint16_t, LteRrcSap::MeasurementReport> m_recvMeasurementReportTrace;
+  TracedCallback<uint64_t, uint16_t, uint16_t, LteRrcSap::MeasurementReport>
+      m_recvMeasurementReportTrace;
   /**
    * The `NotifyConnectionRelease` trace source. Fired when an UE leaves the eNB.
    * Exporting IMSI, cell ID, RNTI.
@@ -1696,10 +1689,10 @@ private:
 
   bool m_carriersConfigured; ///< are carriers configured
 
-  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> m_componentCarrierPhyConf; ///< component carrier phy configuration
+  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>>
+      m_componentCarrierPhyConf; ///< component carrier phy configuration
 
 }; // end of `class LteEnbRrc`
-
 
 } // namespace ns3
 

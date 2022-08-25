@@ -19,12 +19,11 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/config-store.h"
+#include "ns3/core-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/radio-bearer-stats-calculator.h"
 
 #include <iomanip>
@@ -37,7 +36,8 @@ using namespace ns3;
  * a disc around them (same number on both). The number of UEs , the radius of
  * that disc and the distance between the eNodeBs can be configured.
  */
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   double enbDist = 100.0;
   double radius = 50.0;
@@ -64,10 +64,10 @@ int main (int argc, char *argv[])
   GlobalValue::GetValueByName ("RngRun", runValue);
 
   std::ostringstream tag;
-  tag  << "_enbDist" << std::setw (3) << std::setfill ('0') << std::fixed << std::setprecision (0) << enbDist
-       << "_radius"  << std::setw (3) << std::setfill ('0') << std::fixed << std::setprecision (0) << radius
-       << "_numUes"  << std::setw (3) << std::setfill ('0')  << numUes
-       << "_rngRun"  << std::setw (3) << std::setfill ('0')  << runValue.Get () ;
+  tag << "_enbDist" << std::setw (3) << std::setfill ('0') << std::fixed << std::setprecision (0)
+      << enbDist << "_radius" << std::setw (3) << std::setfill ('0') << std::fixed
+      << std::setprecision (0) << radius << "_numUes" << std::setw (3) << std::setfill ('0')
+      << numUes << "_rngRun" << std::setw (3) << std::setfill ('0') << runValue.Get ();
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
 
@@ -91,23 +91,17 @@ int main (int argc, char *argv[])
 
   // Position of UEs attached to eNB 1
   MobilityHelper ue1mobility;
-  ue1mobility.SetPositionAllocator ("ns3::UniformDiscPositionAllocator",
-                                    "X", DoubleValue (0.0),
-                                    "Y", DoubleValue (0.0),
-                                    "rho", DoubleValue (radius));
+  ue1mobility.SetPositionAllocator ("ns3::UniformDiscPositionAllocator", "X", DoubleValue (0.0),
+                                    "Y", DoubleValue (0.0), "rho", DoubleValue (radius));
   ue1mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   ue1mobility.Install (ueNodes1);
 
   // Position of UEs attached to eNB 2
   MobilityHelper ue2mobility;
-  ue2mobility.SetPositionAllocator ("ns3::UniformDiscPositionAllocator",
-                                    "X", DoubleValue (enbDist),
-                                    "Y", DoubleValue (0.0),
-                                    "rho", DoubleValue (radius));
+  ue2mobility.SetPositionAllocator ("ns3::UniformDiscPositionAllocator", "X", DoubleValue (enbDist),
+                                    "Y", DoubleValue (0.0), "rho", DoubleValue (radius));
   ue2mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   ue2mobility.Install (ueNodes2);
-
-
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;

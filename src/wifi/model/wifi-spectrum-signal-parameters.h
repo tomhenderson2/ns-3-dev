@@ -24,8 +24,8 @@
 
 #include "ns3/spectrum-signal-parameters.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class WifiPpdu;
 
 /**
@@ -35,7 +35,6 @@ class WifiPpdu;
  */
 struct WifiSpectrumSignalParameters : public SpectrumSignalParameters
 {
-
   Ptr<SpectrumSignalParameters> Copy () const override;
 
   /**
@@ -50,10 +49,10 @@ struct WifiSpectrumSignalParameters : public SpectrumSignalParameters
    */
   WifiSpectrumSignalParameters (const WifiSpectrumSignalParameters& p);
 
-  Ptr<const WifiPpdu> ppdu;            ///< The PPDU being transmitted
-  uint16_t txCenterFreq;               ///< the center frequency of the transmitted signal in MHz
+  Ptr<const WifiPpdu> ppdu; ///< The PPDU being transmitted
+  uint16_t txCenterFreq; ///< the center frequency of the transmitted signal in MHz
 };
 
-}  // namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_SPECTRUM_SIGNAL_PARAMETERS_H */

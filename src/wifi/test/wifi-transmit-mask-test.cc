@@ -18,13 +18,14 @@
  * Author: Rediet <getachew.redieteab@orange.com>
  */
 
-#include <cmath>
-#include "ns3/test.h"
-#include "ns3/log.h"
 #include "ns3/fatal-error.h"
+#include "ns3/log.h"
+#include "ns3/test.h"
+#include "ns3/wifi-phy-band.h"
 #include "ns3/wifi-spectrum-value-helper.h"
 #include "ns3/wifi-standards.h"
-#include "ns3/wifi-phy-band.h"
+
+#include <cmath>
 
 using namespace ns3;
 
@@ -64,14 +65,15 @@ public:
    * \param tol tolerance (in dB)
    */
   WifiOfdmMaskSlopesTestCase (const char* str, WifiStandard standard, WifiPhyBand band, uint8_t bw,
-                              IndexPowerVect maskRefsLeft, IndexPowerVect maskRefsRight, double tol);
+                              IndexPowerVect maskRefsLeft, IndexPowerVect maskRefsRight,
+                              double tol);
   virtual ~WifiOfdmMaskSlopesTestCase ();
 
 protected:
   Ptr<SpectrumValue> m_actualSpectrum; ///< actual spectrum value
-  IndexPowerVect m_expectedLeftPsd;    ///< expected power values for left guard bandwidth
-  IndexPowerVect m_expectedRightPsd;   ///< expected power values for right guard bandwidth
-  double m_tolerance;                  ///< tolerance (in dB)
+  IndexPowerVect m_expectedLeftPsd; ///< expected power values for left guard bandwidth
+  IndexPowerVect m_expectedRightPsd; ///< expected power values for right guard bandwidth
+  double m_tolerance; ///< tolerance (in dB)
 
 private:
   void DoRun (void) override;
@@ -79,22 +81,25 @@ private:
    * Interpolate PSD values for indexes between provided start and stop and append to provided
    * vector.
    *
-   * \param vect vector of sub-band index and relative power value pairs to which interpolated values
-                 should be appended
+   * \param vect vector of sub-band index and relative power value pairs to which interpolated
+   values should be appended
    * \param start pair of sub-band index and relative power value (dBr) for interval start
    * \param stop pair of sub-band index and relative power value (dBr) for interval stop
    * \param tol tolerance (in dB)
   */
-  static void InterpolateAndAppendValues (IndexPowerVect &vect, IndexPowerPair start, IndexPowerPair stop,
-                                          double tol);
+  static void InterpolateAndAppendValues (IndexPowerVect& vect, IndexPowerPair start,
+                                          IndexPowerPair stop, double tol);
 };
 
-WifiOfdmMaskSlopesTestCase::WifiOfdmMaskSlopesTestCase (const char* str, WifiStandard standard, WifiPhyBand band, uint8_t bw,
-                                                        IndexPowerVect maskRefsLeft, IndexPowerVect maskRefsRight, double tol)
-  :   TestCase (std::string ("SpectrumValue ") + str)
+WifiOfdmMaskSlopesTestCase::WifiOfdmMaskSlopesTestCase (const char* str, WifiStandard standard,
+                                                        WifiPhyBand band, uint8_t bw,
+                                                        IndexPowerVect maskRefsLeft,
+                                                        IndexPowerVect maskRefsRight, double tol)
+    : TestCase (std::string ("SpectrumValue ") + str)
 {
   NS_LOG_FUNCTION (this << str << standard << band << +bw << tol);
-  NS_ASSERT (maskRefsLeft.size () % 2 == 0 && maskRefsRight.size () % 2 == 0); //start/stop pairs expected
+  NS_ASSERT (maskRefsLeft.size () % 2 == 0
+             && maskRefsRight.size () % 2 == 0); // start/stop pairs expected
   uint16_t freq = 5170 + (bw / 2); // so as to have 5180/5190/5210/5250 for 20/40/80/160
   double refTxPowerW = 1; // have to work in dBr when comparing though
   m_tolerance = tol; // in dB
@@ -105,7 +110,8 @@ WifiOfdmMaskSlopesTestCase::WifiOfdmMaskSlopesTestCase (const char* str, WifiSta
     case WIFI_STANDARD_80211p:
       NS_ASSERT ((bw == 5) || (bw == 10));
       freq = 5860;
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
+      m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (
+          freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
       break;
 
     // 11g and 11a
@@ -114,24 +120,27 @@ WifiOfdmMaskSlopesTestCase::WifiOfdmMaskSlopesTestCase (const char* str, WifiSta
     // no break on purpose
     case WIFI_STANDARD_80211a:
       NS_ASSERT (bw == 20);
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
+      m_actualSpectrum = WifiSpectrumValueHelper::CreateOfdmTxPowerSpectralDensity (
+          freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
       break;
 
     // 11n
     case WIFI_STANDARD_80211n:
       if (band == WIFI_PHY_BAND_2_4GHZ)
         {
-          freq = 2402 + (bw / 2); //so as to have 2412/2422 for 20/40
+          freq = 2402 + (bw / 2); // so as to have 2412/2422 for 20/40
           outerBandMaximumRejection = -45;
         }
       NS_ASSERT (bw == 20 || bw == 40);
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
+      m_actualSpectrum = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (
+          freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
       break;
 
     // 11ac
     case WIFI_STANDARD_80211ac:
       NS_ASSERT (bw == 20 || bw == 40 || bw == 80 || bw == 160);
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
+      m_actualSpectrum = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (
+          freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
       break;
 
     // 11ax
@@ -139,11 +148,12 @@ WifiOfdmMaskSlopesTestCase::WifiOfdmMaskSlopesTestCase (const char* str, WifiSta
       if (band == WIFI_PHY_BAND_2_4GHZ)
         {
           NS_ASSERT (bw != 160); // not enough space in 2.4 GHz bands
-          freq = 2402 + (bw / 2); //so as to have 2412/2422 for 20/40
+          freq = 2402 + (bw / 2); // so as to have 2412/2422 for 20/40
           outerBandMaximumRejection = -45;
         }
       NS_ASSERT (bw == 20 || bw == 40 || bw == 80 || bw == 160);
-      m_actualSpectrum = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
+      m_actualSpectrum = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (
+          freq, bw, refTxPowerW, bw, -20.0, -28.0, outerBandMaximumRejection);
       break;
 
     // other
@@ -157,15 +167,16 @@ WifiOfdmMaskSlopesTestCase::WifiOfdmMaskSlopesTestCase (const char* str, WifiSta
     {
       InterpolateAndAppendValues (m_expectedLeftPsd, maskRefsLeft[i], maskRefsLeft[i + 1], tol);
     }
-  NS_ASSERT (m_expectedLeftPsd.size () == (m_expectedLeftPsd.back ().first - m_expectedLeftPsd.front ().first + 1));
+  NS_ASSERT (m_expectedLeftPsd.size ()
+             == (m_expectedLeftPsd.back ().first - m_expectedLeftPsd.front ().first + 1));
 
   NS_LOG_INFO ("Build expected right PSD");
   for (uint32_t i = 0; i < maskRefsRight.size (); i = i + 2)
     {
       InterpolateAndAppendValues (m_expectedRightPsd, maskRefsRight[i], maskRefsRight[i + 1], tol);
     }
-  NS_ASSERT (m_expectedRightPsd.size () == (m_expectedRightPsd.back ().first - m_expectedRightPsd.front ().first + 1));
-
+  NS_ASSERT (m_expectedRightPsd.size ()
+             == (m_expectedRightPsd.back ().first - m_expectedRightPsd.front ().first + 1));
 }
 
 WifiOfdmMaskSlopesTestCase::~WifiOfdmMaskSlopesTestCase ()
@@ -173,13 +184,13 @@ WifiOfdmMaskSlopesTestCase::~WifiOfdmMaskSlopesTestCase ()
 }
 
 void
-WifiOfdmMaskSlopesTestCase::InterpolateAndAppendValues (IndexPowerVect &vect, IndexPowerPair start, IndexPowerPair stop,
-                                                        double tol)
+WifiOfdmMaskSlopesTestCase::InterpolateAndAppendValues (IndexPowerVect& vect, IndexPowerPair start,
+                                                        IndexPowerPair stop, double tol)
 {
   NS_LOG_FUNCTION (start.first << start.second << stop.first << stop.second);
   NS_ASSERT (start.first <= stop.first);
 
-  if (start.first == stop.first) //only one point, no need to interpolate
+  if (start.first == stop.first) // only one point, no need to interpolate
     {
       NS_ASSERT (start.second == stop.second);
       vect.push_back (start);
@@ -202,32 +213,37 @@ void
 WifiOfdmMaskSlopesTestCase::DoRun (void)
 {
   NS_LOG_FUNCTION (this);
-  double currentPowerDbr = 0.0; //have to work in dBr so as to compare with expected slopes
+  double currentPowerDbr = 0.0; // have to work in dBr so as to compare with expected slopes
   double maxPowerW = (*m_actualSpectrum)[0];
-  for (Values::const_iterator vit = m_actualSpectrum->ConstValuesBegin (); vit != m_actualSpectrum->ConstValuesEnd (); vit++)
+  for (Values::const_iterator vit = m_actualSpectrum->ConstValuesBegin ();
+       vit != m_actualSpectrum->ConstValuesEnd (); vit++)
     {
       maxPowerW = std::max (maxPowerW, *vit);
     }
 
   NS_LOG_INFO ("Compare expected left PSD");
-  for (IndexPowerVect::const_iterator it = m_expectedLeftPsd.begin (); it != m_expectedLeftPsd.end (); it++)
+  for (IndexPowerVect::const_iterator it = m_expectedLeftPsd.begin ();
+       it != m_expectedLeftPsd.end (); it++)
     {
       currentPowerDbr = 10.0 * std::log10 ((*m_actualSpectrum)[it->first] / maxPowerW);
-      NS_LOG_LOGIC ("For " << it->first << ", expected: " << it->second << " vs obtained: " << currentPowerDbr);
+      NS_LOG_LOGIC ("For " << it->first << ", expected: " << it->second
+                           << " vs obtained: " << currentPowerDbr);
       NS_TEST_EXPECT_MSG_EQ_TOL (currentPowerDbr, it->second, m_tolerance,
-                                 "Spectrum value mismatch for left guard band (" << it->first << ")");
+                                 "Spectrum value mismatch for left guard band (" << it->first
+                                                                                 << ")");
     }
   NS_LOG_INFO ("Compare expected right PSD");
-  for (IndexPowerVect::const_iterator it = m_expectedRightPsd.begin (); it != m_expectedRightPsd.end (); it++)
+  for (IndexPowerVect::const_iterator it = m_expectedRightPsd.begin ();
+       it != m_expectedRightPsd.end (); it++)
     {
       currentPowerDbr = 10.0 * std::log10 ((*m_actualSpectrum)[it->first] / maxPowerW);
-      NS_LOG_LOGIC ("For " << it->first << ", expected: " << it->second << " vs obtained: " << currentPowerDbr);
+      NS_LOG_LOGIC ("For " << it->first << ", expected: " << it->second
+                           << " vs obtained: " << currentPowerDbr);
       NS_TEST_EXPECT_MSG_EQ_TOL (currentPowerDbr, it->second, m_tolerance,
-                                 "Spectrum value mismatch for right guard band (" << it->first << ")");
+                                 "Spectrum value mismatch for right guard band (" << it->first
+                                                                                  << ")");
     }
 }
-
-
 
 /**
  * \ingroup wifi-test
@@ -244,11 +260,11 @@ public:
 static WifiTransmitMaskTestSuite g_WifiTransmitMaskTestSuite;
 
 WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
-  : TestSuite ("wifi-transmit-mask", UNIT)
+    : TestSuite ("wifi-transmit-mask", UNIT)
 {
-//  LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
-//  LogComponentEnable ("WifiTransmitMaskTest", logLevel);
-//  LogComponentEnable ("WifiSpectrumValueHelper", logLevel);
+  //  LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
+  //  LogComponentEnable ("WifiTransmitMaskTest", logLevel);
+  //  LogComponentEnable ("WifiSpectrumValueHelper", logLevel);
 
   NS_LOG_INFO ("Creating WifiTransmitMaskTestSuite");
 
@@ -299,10 +315,10 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (160, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (161, -28.375)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (192, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11p 10MHz", WIFI_STANDARD_80211p, WIFI_PHY_BAND_5GHZ,
-                                               10, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11p 10MHz", WIFI_STANDARD_80211p,
+                                               WIFI_PHY_BAND_5GHZ, 10, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
-
 
   // ============================================================================================
   // 11a
@@ -325,8 +341,8 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (160, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (161, -28.375)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (192, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11a", WIFI_STANDARD_80211a, WIFI_PHY_BAND_5GHZ,
-                                               20, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11a", WIFI_STANDARD_80211a, WIFI_PHY_BAND_5GHZ, 20,
+                                               maskSlopesLeft, maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11g
@@ -335,7 +351,6 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   AddTestCase (new WifiOfdmMaskSlopesTestCase ("11g", WIFI_STANDARD_80211g, WIFI_PHY_BAND_2_4GHZ,
                                                20, maskSlopesLeft, maskSlopesRight, tol),
                TestCase::QUICK);
-
 
   // ============================================================================================
   // 11n 20MHz @ 2.4GHz
@@ -358,8 +373,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (160, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (161, -28.531)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (192, -45.000)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11n_2.4GHz 20MHz", WIFI_STANDARD_80211n, WIFI_PHY_BAND_2_4GHZ,
-                                               20, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11n_2.4GHz 20MHz", WIFI_STANDARD_80211n,
+                                               WIFI_PHY_BAND_2_4GHZ, 20, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11n 20MHz @ 5GHz
@@ -382,8 +398,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (160, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (161, -28.375)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (192, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11n_5GHz 20MHz", WIFI_STANDARD_80211n, WIFI_PHY_BAND_5GHZ,
-                                               20, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11n_5GHz 20MHz", WIFI_STANDARD_80211n,
+                                               WIFI_PHY_BAND_5GHZ, 20, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11n 40MHz @ 2.4GHz
@@ -406,8 +423,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (320, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (321, -28.266)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (384, -45.000)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11n_2.4GHz 40MHz", WIFI_STANDARD_80211n, WIFI_PHY_BAND_2_4GHZ,
-                                               40, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11n_2.4GHz 40MHz", WIFI_STANDARD_80211n,
+                                               WIFI_PHY_BAND_2_4GHZ, 40, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11n 20MHz @ 5GHz
@@ -430,10 +448,10 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (320, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (321, -28.188)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (384, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11n_5GHz 40MHz", WIFI_STANDARD_80211n, WIFI_PHY_BAND_5GHZ,
-                                               40, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11n_5GHz 40MHz", WIFI_STANDARD_80211n,
+                                               WIFI_PHY_BAND_5GHZ, 40, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
-
 
   // ============================================================================================
   // 11ac 20MHz
@@ -456,8 +474,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (160, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (161, -28.375)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (192, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ac 20MHz", WIFI_STANDARD_80211ac, WIFI_PHY_BAND_5GHZ,
-                                               20, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ac 20MHz", WIFI_STANDARD_80211ac,
+                                               WIFI_PHY_BAND_5GHZ, 20, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ac 20MHz
@@ -480,8 +499,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (320, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (321, -28.188)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (384, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ac 40MHz", WIFI_STANDARD_80211ac, WIFI_PHY_BAND_5GHZ,
-                                               40, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ac 40MHz", WIFI_STANDARD_80211ac,
+                                               WIFI_PHY_BAND_5GHZ, 40, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ac 80MHz
@@ -504,8 +524,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (640, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (641, -28.094)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (768, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ac 80MHz", WIFI_STANDARD_80211ac, WIFI_PHY_BAND_5GHZ,
-                                               80, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ac 80MHz", WIFI_STANDARD_80211ac,
+                                               WIFI_PHY_BAND_5GHZ, 80, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ac 20MHz
@@ -528,10 +549,10 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (1280, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (1281, -28.047)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (1536, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ac 160MHz", WIFI_STANDARD_80211ac, WIFI_PHY_BAND_5GHZ,
-                                               160, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ac 160MHz", WIFI_STANDARD_80211ac,
+                                               WIFI_PHY_BAND_5GHZ, 160, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
-
 
   // ============================================================================================
   // 11ax 20MHz @ 2.4GHz
@@ -554,8 +575,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (640, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (641, -28.133)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (768, -45.000)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_2.4GHz 20MHz", WIFI_STANDARD_80211ax, WIFI_PHY_BAND_2_4GHZ,
-                                               20, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_2.4GHz 20MHz", WIFI_STANDARD_80211ax,
+                                               WIFI_PHY_BAND_2_4GHZ, 20, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ax 20MHz @ 5GHz
@@ -578,8 +600,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (640, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (641, -28.094)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (768, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_5GHz 20MHz", WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ,
-                                               20, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_5GHz 20MHz", WIFI_STANDARD_80211ax,
+                                               WIFI_PHY_BAND_5GHZ, 20, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ax 40MHz @ 2.4GHz
@@ -602,8 +625,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (1280, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (1281, -28.066)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (1536, -45.000)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_2.4GHz 40MHz", WIFI_STANDARD_80211ax, WIFI_PHY_BAND_2_4GHZ,
-                                               40, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_2.4GHz 40MHz", WIFI_STANDARD_80211ax,
+                                               WIFI_PHY_BAND_2_4GHZ, 40, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ax 40MHz @ 5GHz
@@ -626,8 +650,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (1280, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (1281, -28.047)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (1536, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_5GHz 40MHz", WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ,
-                                               40, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_5GHz 40MHz", WIFI_STANDARD_80211ax,
+                                               WIFI_PHY_BAND_5GHZ, 40, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ax 80MHz @ 2.4GHz
@@ -650,8 +675,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (2560, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (2561, -28.033)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (3072, -45.000)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_2.4GHz 80MHz", WIFI_STANDARD_80211ax, WIFI_PHY_BAND_2_4GHZ,
-                                               80, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_2.4GHz 80MHz", WIFI_STANDARD_80211ax,
+                                               WIFI_PHY_BAND_2_4GHZ, 80, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ax 80MHz @ 5GHz
@@ -674,8 +700,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (2560, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (2561, -28.023)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (3072, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_5GHz 80MHz", WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ,
-                                               80, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_5GHz 80MHz", WIFI_STANDARD_80211ax,
+                                               WIFI_PHY_BAND_5GHZ, 80, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   // 11ax 160MHz @ 2.4GHz -> not enough space so skip
@@ -700,8 +727,9 @@ WifiTransmitMaskTestSuite::WifiTransmitMaskTestSuite ()
   maskSlopesRight.push_back (std::make_pair (5120, -28.000)); // Middle band right (stop)
   maskSlopesRight.push_back (std::make_pair (5121, -28.012)); // Outer band right (start)
   maskSlopesRight.push_back (std::make_pair (6144, -40.0)); // Outer band right (stop)
-  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_5GHz 160MHz", WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ,
-                                               160, maskSlopesLeft, maskSlopesRight, tol),
+  AddTestCase (new WifiOfdmMaskSlopesTestCase ("11ax_5GHz 160MHz", WIFI_STANDARD_80211ax,
+                                               WIFI_PHY_BAND_5GHZ, 160, maskSlopesLeft,
+                                               maskSlopesRight, tol),
                TestCase::QUICK);
 
   maskSlopesLeft.clear ();

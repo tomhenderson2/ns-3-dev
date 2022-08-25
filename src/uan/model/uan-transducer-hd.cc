@@ -19,26 +19,27 @@
  */
 
 #include "uan-transducer-hd.h"
-#include "ns3/simulator.h"
-#include "ns3/uan-prop-model.h"
-#include "uan-phy.h"
-#include "uan-channel.h"
+
+#include "ns3/double.h"
 #include "ns3/log.h"
 #include "ns3/pointer.h"
-#include "ns3/double.h"
+#include "ns3/simulator.h"
+#include "ns3/uan-prop-model.h"
+#include "uan-channel.h"
+#include "uan-phy.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("UanTransducerHd");
 
 NS_OBJECT_ENSURE_REGISTERED (UanTransducerHd);
 
 UanTransducerHd::UanTransducerHd ()
-  : UanTransducer (),
-    m_state (RX),
-    m_endTxTime (Seconds (0)),
-    m_cleared (false),
-    m_rxGainDb (0)
+    : UanTransducer ()
+    , m_state (RX)
+    , m_endTxTime (Seconds (0))
+    , m_cleared (false)
+    , m_rxGainDb (0)
 {
 }
 
@@ -88,16 +89,14 @@ UanTransducerHd::DoDispose ()
 TypeId
 UanTransducerHd::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::UanTransducerHd")
-    .SetParent<UanTransducer> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanTransducerHd> ()
-    .AddAttribute ("RxGainDb",
-                   "Gain in Db added to incoming signal at receiver.",
-                   DoubleValue (0),
-                   MakeDoubleAccessor (&UanTransducerHd::m_rxGainDb),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UanTransducerHd")
+            .SetParent<UanTransducer> ()
+            .SetGroupName ("Uan")
+            .AddConstructor<UanTransducerHd> ()
+            .AddAttribute ("RxGainDb", "Gain in Db added to incoming signal at receiver.",
+                           DoubleValue (0), MakeDoubleAccessor (&UanTransducerHd::m_rxGainDb),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -106,7 +105,6 @@ UanTransducerHd::GetState () const
 {
   return m_state;
 }
-
 
 bool
 UanTransducerHd::IsRx (void) const
@@ -118,10 +116,9 @@ bool
 UanTransducerHd::IsTx (void) const
 {
   return m_state == TX;
-
 }
 
-const UanTransducer::ArrivalList &
+const UanTransducer::ArrivalList&
 UanTransducerHd::GetArrivalList (void) const
 {
   return m_arrivalList;
@@ -149,20 +146,13 @@ UanTransducerHd::ApplyRxGainDb (double rxPowerDb, UanTxMode mode)
 }
 
 void
-UanTransducerHd::Receive (Ptr<Packet> packet,
-                          double rxPowerDb,
-                          UanTxMode txMode,
-                          UanPdp pdp)
+UanTransducerHd::Receive (Ptr<Packet> packet, double rxPowerDb, UanTxMode txMode, UanPdp pdp)
 {
   NS_LOG_FUNCTION (this << packet << rxPowerDb << txMode << pdp);
-  //Apply receiver gain in dB
+  // Apply receiver gain in dB
   rxPowerDb = ApplyRxGainDb (rxPowerDb, txMode);
 
-  UanPacketArrival arrival (packet,
-                            rxPowerDb,
-                            txMode,
-                            pdp,
-                            Simulator::Now ());
+  UanPacketArrival arrival (packet, rxPowerDb, txMode, pdp, Simulator::Now ());
 
   m_arrivalList.push_back (arrival);
   Time txDelay = Seconds (packet->GetSize () * 8.0 / txMode.GetDataRateBps ());
@@ -181,28 +171,23 @@ UanTransducerHd::Receive (Ptr<Packet> packet,
 }
 
 void
-UanTransducerHd::Transmit (Ptr<UanPhy> src,
-                           Ptr<Packet> packet,
-                           double txPowerDb,
-                           UanTxMode txMode)
+UanTransducerHd::Transmit (Ptr<UanPhy> src, Ptr<Packet> packet, double txPowerDb, UanTxMode txMode)
 {
   if (m_state == TX)
     {
       m_endTxEvent.Cancel ();
-      src->NotifyTxDrop(packet);           // traced source netanim
+      src->NotifyTxDrop (packet); // traced source netanim
     }
   else
     {
       m_state = TX;
-      src->NotifyTxBegin(packet);             // traced source netanim
+      src->NotifyTxBegin (packet); // traced source netanim
     }
-
 
   Time delay = Seconds (packet->GetSize () * 8.0 / txMode.GetDataRateBps ());
   NS_LOG_DEBUG ("Transducer transmitting:  TX delay = "
-                << delay << " seconds for packet size "
-                << packet->GetSize () << " bytes and rate = "
-                << txMode.GetDataRateBps () << " bps");
+                << delay << " seconds for packet size " << packet->GetSize ()
+                << " bytes and rate = " << txMode.GetDataRateBps () << " bps");
   UanPhyList::const_iterator it = m_phyList.begin ();
   for (; it != m_phyList.end (); it++)
     {
@@ -213,12 +198,11 @@ UanTransducerHd::Transmit (Ptr<UanPhy> src,
     }
   m_channel->TxPacket (Ptr<UanTransducer> (this), packet, txPowerDb, txMode);
 
-
   delay = std::max (delay, m_endTxTime - Simulator::Now ());
 
   m_endTxEvent = Simulator::Schedule (delay, &UanTransducerHd::EndTx, this);
   m_endTxTime = Simulator::Now () + delay;
-  Simulator::Schedule(delay, &UanPhy::NotifyTxEnd, src, packet);    // traced source netanim
+  Simulator::Schedule (delay, &UanPhy::NotifyTxEnd, src, packet); // traced source netanim
 }
 
 void
@@ -233,7 +217,6 @@ UanTransducerHd::SetChannel (Ptr<UanChannel> chan)
 {
   NS_LOG_DEBUG ("Transducer setting channel");
   m_channel = chan;
-
 }
 Ptr<UanChannel>
 UanTransducerHd::GetChannel (void) const
@@ -246,7 +229,7 @@ UanTransducerHd::AddPhy (Ptr<UanPhy> phy)
   m_phyList.push_back (phy);
 }
 
-const UanTransducer::UanPhyList &
+const UanTransducer::UanPhyList&
 UanTransducerHd::GetPhyList (void) const
 {
   return m_phyList;
@@ -255,7 +238,6 @@ UanTransducerHd::GetPhyList (void) const
 void
 UanTransducerHd::RemoveArrival (UanPacketArrival arrival)
 {
-
   // Remove entry from arrival list
   ArrivalList::iterator it = m_arrivalList.begin ();
   for (; it != m_arrivalList.end (); it++)
@@ -271,7 +253,6 @@ UanTransducerHd::RemoveArrival (UanPacketArrival arrival)
     {
       (*ait)->NotifyIntChange ();
     }
-
 }
 
 } // namespace ns3

@@ -20,68 +20,68 @@
 
 #include "extended-capabilities.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 ExtendedCapabilities::ExtendedCapabilities ()
-  : m_20_40_bssCoexistenceManagementSupport (0),
-    m_extendedChannelSwitching (0),
-    m_psmpCapability (0),
-    m_spsmpSupport (0),
-    m_event (0),
-    m_diagnostics (0),
-    m_multicastDiagnostics (0),
-    m_locationTracking (0),
-    m_fms (0),
-    m_proxyArpService (0),
-    m_collocatedInterferenceReporting (0),
-    m_civicLocation (0),
-    m_geospatialLocation (0),
-    m_tfs (0),
-    m_wnmSleepMode (0),
-    m_timBroadcast (0),
-    m_bssTransition (0),
-    m_qosTrafficCapability (0),
-    m_acStationCount (0),
-    m_multipleBssid (0),
-    m_timingMeasurement (0),
-    m_channelUsage (0),
-    m_ssidList (0),
-    m_dms (0),
-    m_utcTsfOffset (0),
-    m_tpuBufferStaSupport (0),
-    m_tdlsPeerPsmSupport (0),
-    m_tdlsChannelSwitching (0),
-    m_interworking (0),
-    m_qosMap (0),
-    m_ebr (0),
-    m_sspnInterface (0),
-    m_msgcfCapability (0),
-    m_tdlsSupport (0),
-    m_tdlsProhibited (0),
-    m_tdlsChannelSwitchingProhibited (0),
-    m_rejectUnadmittedFrame (0),
-    m_serviceIntervalGranularity (0),
-    m_identifierLocation (0),
-    m_uapsdCoexistence (0),
-    m_wnmNotification (0),
-    m_qabCapability (0),
-    m_utf8Ssid (0),
-    m_qmfActivated (0),
-    m_qmfReconfigurationActivated (0),
-    m_robustAvStreaming (0),
-    m_advancedGcr (0),
-    m_meshGcr (0),
-    m_scs (0),
-    m_qloadReport (0),
-    m_alternateEdca (0),
-    m_unprotectedTxopNegotiation (0),
-    m_protectedTxopNegotiation (0),
-    m_protectedQloadReport (0),
-    m_tdlsWiderBandwidth (0),
-    m_operatingModeNotification (0),
-    m_maxNumberOfMsdusInAmsdu (0),
-    m_htSupported (0),
-    m_vhtSupported (0)
+    : m_20_40_bssCoexistenceManagementSupport (0)
+    , m_extendedChannelSwitching (0)
+    , m_psmpCapability (0)
+    , m_spsmpSupport (0)
+    , m_event (0)
+    , m_diagnostics (0)
+    , m_multicastDiagnostics (0)
+    , m_locationTracking (0)
+    , m_fms (0)
+    , m_proxyArpService (0)
+    , m_collocatedInterferenceReporting (0)
+    , m_civicLocation (0)
+    , m_geospatialLocation (0)
+    , m_tfs (0)
+    , m_wnmSleepMode (0)
+    , m_timBroadcast (0)
+    , m_bssTransition (0)
+    , m_qosTrafficCapability (0)
+    , m_acStationCount (0)
+    , m_multipleBssid (0)
+    , m_timingMeasurement (0)
+    , m_channelUsage (0)
+    , m_ssidList (0)
+    , m_dms (0)
+    , m_utcTsfOffset (0)
+    , m_tpuBufferStaSupport (0)
+    , m_tdlsPeerPsmSupport (0)
+    , m_tdlsChannelSwitching (0)
+    , m_interworking (0)
+    , m_qosMap (0)
+    , m_ebr (0)
+    , m_sspnInterface (0)
+    , m_msgcfCapability (0)
+    , m_tdlsSupport (0)
+    , m_tdlsProhibited (0)
+    , m_tdlsChannelSwitchingProhibited (0)
+    , m_rejectUnadmittedFrame (0)
+    , m_serviceIntervalGranularity (0)
+    , m_identifierLocation (0)
+    , m_uapsdCoexistence (0)
+    , m_wnmNotification (0)
+    , m_qabCapability (0)
+    , m_utf8Ssid (0)
+    , m_qmfActivated (0)
+    , m_qmfReconfigurationActivated (0)
+    , m_robustAvStreaming (0)
+    , m_advancedGcr (0)
+    , m_meshGcr (0)
+    , m_scs (0)
+    , m_qloadReport (0)
+    , m_alternateEdca (0)
+    , m_unprotectedTxopNegotiation (0)
+    , m_protectedTxopNegotiation (0)
+    , m_protectedQloadReport (0)
+    , m_tdlsWiderBandwidth (0)
+    , m_operatingModeNotification (0)
+    , m_maxNumberOfMsdusInAmsdu (0)
+    , m_htSupported (0)
+    , m_vhtSupported (0)
 {
 }
 
@@ -106,7 +106,7 @@ ExtendedCapabilities::SetVhtSupported (uint8_t vhtSupported)
 uint8_t
 ExtendedCapabilities::GetInformationFieldSize () const
 {
-  //we should not be here if it is not supported
+  // we should not be here if it is not supported
   NS_ASSERT (m_htSupported > 0 || m_vhtSupported > 0);
   if (!m_vhtSupported)
     {
@@ -350,12 +350,12 @@ ExtendedCapabilities::SerializeInformationField (Buffer::Iterator start) const
 {
   if (m_htSupported > 0 && m_vhtSupported == 0)
     {
-      //write the corresponding value for each bit
+      // write the corresponding value for each bit
       start.WriteU8 (GetExtendedCapabilitiesByte1 () & 0x7f);
     }
   else if (m_vhtSupported > 0)
     {
-      //write the corresponding value for each bit
+      // write the corresponding value for each bit
       start.WriteU8 (GetExtendedCapabilitiesByte1 ());
       start.WriteU8 (GetExtendedCapabilitiesByte2 ());
       start.WriteU8 (GetExtendedCapabilitiesByte3 ());
@@ -393,11 +393,11 @@ ExtendedCapabilities::DeserializeInformationField (Buffer::Iterator start, uint8
   return length;
 }
 
-std::ostream &
-operator << (std::ostream &os, const ExtendedCapabilities &extendedCapabilities)
+std::ostream&
+operator<< (std::ostream& os, const ExtendedCapabilities& extendedCapabilities)
 {
   os << +extendedCapabilities.GetExtendedCapabilitiesByte1 ();
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -19,10 +19,11 @@
  */
 
 #include "net-device-container.h"
+
 #include "ns3/names.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NetDeviceContainer::NetDeviceContainer ()
 {
 }
@@ -35,12 +36,11 @@ NetDeviceContainer::NetDeviceContainer (std::string devName)
   Ptr<NetDevice> dev = Names::Find<NetDevice> (devName);
   m_devices.push_back (dev);
 }
-NetDeviceContainer::NetDeviceContainer (const NetDeviceContainer &a, const NetDeviceContainer &b)
+NetDeviceContainer::NetDeviceContainer (const NetDeviceContainer& a, const NetDeviceContainer& b)
 {
   *this = a;
   Add (b);
 }
-
 
 NetDeviceContainer::Iterator
 NetDeviceContainer::Begin (void) const

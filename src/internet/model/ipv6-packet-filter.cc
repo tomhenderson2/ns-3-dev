@@ -21,16 +21,17 @@
  *           Pasquale Imputato <p.imputato@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/enum.h"
-#include "ns3/uinteger.h"
-#include "ns3/tcp-header.h"
-#include "ns3/udp-header.h"
-#include "ipv6-queue-disc-item.h"
 #include "ipv6-packet-filter.h"
 
-namespace ns3 {
+#include "ipv6-queue-disc-item.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/tcp-header.h"
+#include "ns3/udp-header.h"
+#include "ns3/uinteger.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Ipv6PacketFilter");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6PacketFilter);
@@ -38,10 +39,8 @@ NS_OBJECT_ENSURE_REGISTERED (Ipv6PacketFilter);
 TypeId
 Ipv6PacketFilter::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Ipv6PacketFilter")
-    .SetParent<PacketFilter> ()
-    .SetGroupName ("Internet")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Ipv6PacketFilter").SetParent<PacketFilter> ().SetGroupName ("Internet");
   return tid;
 }
 
@@ -50,7 +49,7 @@ Ipv6PacketFilter::Ipv6PacketFilter ()
   NS_LOG_FUNCTION (this);
 }
 
-Ipv6PacketFilter::~Ipv6PacketFilter()
+Ipv6PacketFilter::~Ipv6PacketFilter ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -63,6 +62,5 @@ Ipv6PacketFilter::CheckProtocol (Ptr<QueueDiscItem> item) const
 }
 
 // ------------------------------------------------------------------------- //
-
 
 } // namespace ns3

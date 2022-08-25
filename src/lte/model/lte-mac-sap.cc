@@ -18,13 +18,10 @@
  * Author: Nicola Baldo  <nbaldo@cttc.es>
  */
 
-
 #include "ns3/lte-mac-sap.h"
 
-
-namespace ns3 {
-
-
+namespace ns3
+{
 LteMacSapProvider::~LteMacSapProvider ()
 {
 }
@@ -32,8 +29,5 @@ LteMacSapProvider::~LteMacSapProvider ()
 LteMacSapUser::~LteMacSapUser ()
 {
 }
-
-
-
 
 } // namespace ns3

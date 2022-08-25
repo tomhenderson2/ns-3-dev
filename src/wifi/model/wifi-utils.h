@@ -21,12 +21,13 @@
 #ifndef WIFI_UTILS_H
 #define WIFI_UTILS_H
 
-#include <list>
-#include "ns3/ptr.h"
 #include "block-ack-type.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 class WifiMacHeader;
 class Packet;
 
@@ -125,7 +126,7 @@ void AddWifiMacTrailer (Ptr<Packet> packet);
  * \param isAmpdu whether packet is part of an A-MPDU
  * \return the total packet size
  */
-uint32_t GetSize (Ptr<const Packet> packet, const WifiMacHeader *hdr, bool isAmpdu);
+uint32_t GetSize (Ptr<const Packet> packet, const WifiMacHeader* hdr, bool isAmpdu);
 
 /// Size of the space of sequence numbers
 static constexpr uint16_t SEQNO_SPACE_SIZE = 4096;

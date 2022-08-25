@@ -18,18 +18,18 @@
 // Author: Pedro Fortuna  <pedro.fortuna@inescporto.pt> <pedro.fortuna@gmail.com>
 //
 
+#include "histogram.h"
+
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+
 #include <cmath>
 
-#include "histogram.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-
-#define DEFAULT_BIN_WIDTH       1
+#define DEFAULT_BIN_WIDTH 1
 // #define RESERVED_BINS_INC	10
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("Histogram");
 
 // uint32_t
@@ -47,7 +47,7 @@ Histogram::GetNBins () const
 double
 Histogram::GetBinStart (uint32_t index)
 {
-  return index*m_binWidth;
+  return index * m_binWidth;
 }
 
 double
@@ -65,7 +65,7 @@ Histogram::GetBinWidth (uint32_t index) const
 void
 Histogram::SetDefaultBinWidth (double binWidth)
 {
-  NS_ASSERT (m_histogram.size () == 0); //we can only change the bin width if no values were added
+  NS_ASSERT (m_histogram.size () == 0); // we can only change the bin width if no values were added
   m_binWidth = binWidth;
 }
 
@@ -79,9 +79,9 @@ Histogram::GetBinCount (uint32_t index)
 void
 Histogram::AddValue (double value)
 {
-  uint32_t index = (uint32_t)std::floor (value/m_binWidth);
+  uint32_t index = (uint32_t)std::floor (value / m_binWidth);
 
-  //check if we need to resize the vector
+  // check if we need to resize the vector
   NS_LOG_DEBUG ("AddValue: index=" << index << ", m_histogram.size()=" << m_histogram.size ());
 
   if (index >= m_histogram.size ())
@@ -102,9 +102,9 @@ Histogram::Histogram ()
 }
 
 void
-Histogram::SerializeToXmlStream (std::ostream &os, uint16_t indent, std::string elementName) const
+Histogram::SerializeToXmlStream (std::ostream& os, uint16_t indent, std::string elementName) const
 {
-  os << std::string ( indent, ' ' ) << "<" << elementName // << " binWidth=\"" << m_binWidth << "\""
+  os << std::string (indent, ' ') << "<" << elementName // << " binWidth=\"" << m_binWidth << "\""
      << " nBins=\"" << m_histogram.size () << "\""
      << " >\n";
   indent += 2;
@@ -114,17 +114,17 @@ Histogram::SerializeToXmlStream (std::ostream &os, uint16_t indent, std::string 
     {
       if (m_histogram[index])
         {
-          os << std::string ( indent, ' ' );
+          os << std::string (indent, ' ');
           os << "<bin"
              << " index=\"" << (index) << "\""
-             << " start=\"" << (index*m_binWidth) << "\""
+             << " start=\"" << (index * m_binWidth) << "\""
              << " width=\"" << m_binWidth << "\""
              << " count=\"" << m_histogram[index] << "\""
              << " />\n";
         }
     }
 #else
-  os << std::string ( indent+2, ' ' );
+  os << std::string (indent + 2, ' ');
   for (uint32_t index = 0; index < m_histogram.size (); index++)
     {
       if (index > 0)
@@ -136,12 +136,7 @@ Histogram::SerializeToXmlStream (std::ostream &os, uint16_t indent, std::string 
   os << "\n";
 #endif
   indent -= 2;
-  os << std::string ( indent, ' ' ) << "</" << elementName << ">\n";
+  os << std::string (indent, ' ') << "</" << elementName << ">\n";
 }
 
-
-
-
 } // namespace ns3
-
-

@@ -18,22 +18,22 @@
 #ifndef BRITE_TOPOLOGY_HELPER_H
 #define BRITE_TOPOLOGY_HELPER_H
 
-#include <string>
-#include <vector>
-
 #include "ns3/channel.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv6-address-helper.h"
 #include "ns3/node-container.h"
 #include "ns3/node-list.h"
 #include "ns3/point-to-point-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv6-address-helper.h"
 #include "ns3/random-variable-stream.h"
 
-//located in BRITE source directory
+#include <string>
+#include <vector>
+
+// located in BRITE source directory
 #include "Brite.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class PointToPointHelper;
 
 /**
@@ -72,9 +72,7 @@ public:
    * \param seedFile a BRITE seed file
    * \param newseedFile a BRITE seed file with newly generated values
    */
-  BriteTopologyHelper (std::string confFile,
-                       std::string seedFile,
-                       std::string newseedFile);
+  BriteTopologyHelper (std::string confFile, std::string seedFile, std::string newseedFile);
 
   /**
    * Construct a BriteTopologyHelper using NS3 to generate seed values
@@ -154,7 +152,8 @@ public:
   uint32_t GetNAs (void) const;
 
   /**
-   * Returns the system number for the MPI instance that this AS is assigned to.  Will always return 0 if MPI not used
+   * Returns the system number for the MPI instance that this AS is assigned to.  Will always return
+   * 0 if MPI not used
    *
    * \returns The system number that the specified AS number belongs to
    *
@@ -208,13 +207,13 @@ private:
    */
   struct BriteNodeInfo
   {
-    int nodeId;           //!< Node ID
-    double xCoordinate;   //!< X coordinate
-    double yCoordinate;   //!< Y coordinate
-    int inDegree;         //!< Ingress (IN) degree
-    int outDegree;        //!< Egress (OUT) degree
-    int asId;             //!< AS ID
-    std::string type;     //!< Node type
+    int nodeId; //!< Node ID
+    double xCoordinate; //!< X coordinate
+    double yCoordinate; //!< Y coordinate
+    int inDegree; //!< Ingress (IN) degree
+    int outDegree; //!< Egress (OUT) degree
+    int asId; //!< AS ID
+    std::string type; //!< Node type
   };
 
   /**
@@ -226,15 +225,15 @@ private:
    */
   struct BriteEdgeInfo
   {
-    int edgeId;         //!< Edge ID
-    int srcId;          //!< Src node ID
-    int destId;         //!< Dst node ID
-    double length;      //!< Length
-    double delay;       //!< Delay
-    double bandwidth;   //!< Bandwidth
-    int asFrom;         //!< Originating AS
-    int asTo;           //!< Destination AS
-    std::string type;   //!< Edge type
+    int edgeId; //!< Edge ID
+    int srcId; //!< Src node ID
+    int destId; //!< Dst node ID
+    double length; //!< Length
+    double delay; //!< Delay
+    double bandwidth; //!< Bandwidth
+    int asFrom; //!< Originating AS
+    int asTo; //!< Destination AS
+    std::string type; //!< Edge type
   };
 
   /// stores all of the nodes used in the BRITE generated topology

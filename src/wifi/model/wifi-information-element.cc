@@ -20,14 +20,14 @@
 
 #include "wifi-information-element.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 WifiInformationElement::~WifiInformationElement ()
 {
 }
 
 void
-WifiInformationElement::Print (std::ostream &os) const
+WifiInformationElement::Print (std::ostream& os) const
 {
 }
 
@@ -67,8 +67,8 @@ WifiInformationElement::Deserialize (Buffer::Iterator i)
 {
   Buffer::Iterator start = i;
   i = DeserializeIfPresent (i);
-  //This IE was not optional, so confirm that we did actually
-  //deserialise something.
+  // This IE was not optional, so confirm that we did actually
+  // deserialise something.
   NS_ASSERT (i.GetDistanceFrom (start) != 0);
   return i;
 }
@@ -83,9 +83,9 @@ WifiInformationElement::DeserializeIfPresent (Buffer::Iterator i)
   Buffer::Iterator start = i;
   uint8_t elementId = i.ReadU8 ();
 
-  //If the element here isn't the one we're after then we immediately
-  //return the iterator we were passed indicating that we haven't
-  //taken anything from the buffer.
+  // If the element here isn't the one we're after then we immediately
+  // return the iterator we were passed indicating that we haven't
+  // taken anything from the buffer.
   if (elementId != ElementId ())
     {
       return start;
@@ -93,28 +93,28 @@ WifiInformationElement::DeserializeIfPresent (Buffer::Iterator i)
 
   uint8_t length = i.ReadU8 ();
   if (ElementId () == IE_EXTENSION)
-  {
-    uint8_t elementIdExt = i.ReadU8 ();
-    //If the element here isn't the one we're after then we immediately
-    //return the iterator we were passed indicating that we haven't
-    //taken anything from the buffer.
-    if (elementIdExt != ElementIdExt ())
-      {
-        return start;
-      }
-    DeserializeInformationField (i, length - 1);
-    i.Next (length - 1);
-  }
+    {
+      uint8_t elementIdExt = i.ReadU8 ();
+      // If the element here isn't the one we're after then we immediately
+      // return the iterator we were passed indicating that we haven't
+      // taken anything from the buffer.
+      if (elementIdExt != ElementIdExt ())
+        {
+          return start;
+        }
+      DeserializeInformationField (i, length - 1);
+      i.Next (length - 1);
+    }
   else
-  {
-    DeserializeInformationField (i, length);
-    i.Next (length);
-  }
+    {
+      DeserializeInformationField (i, length);
+      i.Next (length);
+    }
   return i;
 }
 
 bool
-WifiInformationElement::operator== (WifiInformationElement const & a) const
+WifiInformationElement::operator== (WifiInformationElement const& a) const
 {
   if (ElementId () != a.ElementId ())
     {
@@ -143,4 +143,4 @@ WifiInformationElement::operator== (WifiInformationElement const & a) const
   return (memcmp (myIe.PeekData (), hisIe.PeekData (), ieSize) == 0);
 }
 
-} //namespace ns3
+} // namespace ns3

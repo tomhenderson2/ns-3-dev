@@ -18,36 +18,36 @@
  * Author: Jahanzeb Farooq <jahanzeb.farooq@sophia.inria.fr>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/node.h"
-#include "ns3/log.h"
 #include "ss-scheduler.h"
-#include "ss-net-device.h"
-#include "wimax-phy.h"
-#include "wimax-mac-queue.h"
-#include "wimax-connection.h"
+
 #include "connection-manager.h"
-#include "service-flow.h"
-#include "service-flow-record.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/simulator.h"
 #include "service-flow-manager.h"
+#include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-net-device.h"
+#include "wimax-connection.h"
+#include "wimax-mac-queue.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SSScheduler");
 
 NS_OBJECT_ENSURE_REGISTERED (SSScheduler);
 
-TypeId SSScheduler::GetTypeId (void)
+TypeId
+SSScheduler::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SSScheduler")
-    .SetParent<Object> ()
-    .SetGroupName("Wimax");
+  static TypeId tid = TypeId ("ns3::SSScheduler").SetParent<Object> ().SetGroupName ("Wimax");
   return tid;
 }
 
 SSScheduler::SSScheduler (Ptr<SubscriberStationNetDevice> ss)
-  : m_ss (ss),
-    m_pollMe (false)
+    : m_ss (ss)
+    , m_pollMe (false)
 {
 }
 
@@ -74,10 +74,8 @@ SSScheduler::GetPollMe (void) const
 }
 
 Ptr<PacketBurst>
-SSScheduler::Schedule (uint16_t availableSymbols,
-                       WimaxPhy::ModulationType modulationType,
-                       MacHeaderType::HeaderType packetType,
-                       Ptr<WimaxConnection> &connection)
+SSScheduler::Schedule (uint16_t availableSymbols, WimaxPhy::ModulationType modulationType,
+                       MacHeaderType::HeaderType packetType, Ptr<WimaxConnection>& connection)
 {
   Time timeStamp;
   Ptr<PacketBurst> burst = Create<PacketBurst> ();
@@ -99,25 +97,23 @@ SSScheduler::Schedule (uint16_t availableSymbols,
     {
       NS_LOG_INFO ("FRAG_DEBUG: SS Scheduler" << std::endl);
 
-      uint32_t availableByte = m_ss->GetPhy ()->
-        GetNrBytes (availableSymbols, modulationType);
+      uint32_t availableByte = m_ss->GetPhy ()->GetNrBytes (availableSymbols, modulationType);
 
       uint32_t requiredByte = connection->GetQueue ()->GetFirstPacketRequiredByte (packetType);
 
-      NS_LOG_INFO ("\t availableByte = " << availableByte <<
-                   ", requiredByte = " << requiredByte);
+      NS_LOG_INFO ("\t availableByte = " << availableByte << ", requiredByte = " << requiredByte);
 
       if (availableByte >= requiredByte)
         {
           // The SS could sent a packet without a other fragmentation
           NS_LOG_INFO ("\t availableByte >= requiredByte"
-                       "\n\t Send packet without other fragmentation" << std::endl);
+                       "\n\t Send packet without other fragmentation"
+                       << std::endl);
 
           packet = connection->Dequeue (packetType);
           burst->AddPacket (packet);
 
-          nrSymbolsRequired = m_ss->GetPhy ()->
-            GetNrSymbols (packet->GetSize (), modulationType);
+          nrSymbolsRequired = m_ss->GetPhy ()->GetNrSymbols (packet->GetSize (), modulationType);
           availableSymbols -= nrSymbolsRequired;
         }
       else
@@ -133,8 +129,8 @@ SSScheduler::Schedule (uint16_t availableSymbols,
                   NS_LOG_INFO ("\t Add fragmentSubhdrSize = 2");
                   headerSize += 2;
                 }
-              NS_LOG_INFO ("\t availableByte = " << availableByte <<
-                           " headerSize = " << headerSize);
+              NS_LOG_INFO ("\t availableByte = " << availableByte
+                                                 << " headerSize = " << headerSize);
 
               if (availableByte > headerSize)
                 {
@@ -142,8 +138,8 @@ SSScheduler::Schedule (uint16_t availableSymbols,
                   packet = connection->Dequeue (packetType, availableByte);
                   burst->AddPacket (packet);
 
-                  nrSymbolsRequired = m_ss->GetPhy ()->
-                    GetNrSymbols (packet->GetSize (), modulationType);
+                  nrSymbolsRequired
+                      = m_ss->GetPhy ()->GetNrSymbols (packet->GetSize (), modulationType);
                   availableSymbols -= nrSymbolsRequired;
                 }
               else
@@ -155,7 +151,8 @@ SSScheduler::Schedule (uint16_t availableSymbols,
           else
             {
               NS_LOG_INFO ("\t no Transport Connection "
-                           "\n\t Fragmentation IS NOT possible, " << std::endl);
+                           "\n\t Fragmentation IS NOT possible, "
+                           << std::endl);
               break;
             }
         }
@@ -192,29 +189,30 @@ SSScheduler::SelectConnection (void)
     {
       // making sure that this grant was actually intended for this UGS
 
-      if ((*iter)->HasPackets () && (currentTime
-                                     + m_ss->GetPhy ()->GetFrameDuration () > MilliSeconds (
-                                       (*iter)->GetUnsolicitedGrantInterval ())))
+      if ((*iter)->HasPackets ()
+          && (currentTime + m_ss->GetPhy ()->GetFrameDuration ()
+              > MilliSeconds ((*iter)->GetUnsolicitedGrantInterval ())))
         {
-          NS_LOG_INFO ("Return UGS SF: CID = " << (*iter)->GetCid () << "SFID = "
-                                               << (*iter)->GetSfid ());
+          NS_LOG_INFO ("Return UGS SF: CID = " << (*iter)->GetCid ()
+                                               << "SFID = " << (*iter)->GetSfid ());
           return (*iter)->GetConnection ();
         }
     }
 
-  /* In the following cases (rtPS, nrtPS and BE flows) connection is seletected only for data packets, for bandwidth
-   request packets connection will itself be passed to Schedule () and hence this function will never be called. */
+  /* In the following cases (rtPS, nrtPS and BE flows) connection is seletected only for data
+   packets, for bandwidth
+   request packets connection will itself be passed to Schedule () and hence this function will
+   never be called. */
 
   serviceFlows = m_ss->GetServiceFlowManager ()->GetServiceFlows (ServiceFlow::SF_TYPE_RTPS);
   for (iter = serviceFlows.begin (); iter != serviceFlows.end (); ++iter)
     {
       if ((*iter)->HasPackets (MacHeaderType::HEADER_TYPE_GENERIC)
           && (currentTime + m_ss->GetPhy ()->GetFrameDuration ()
-              > MilliSeconds (
-                (*iter)->GetUnsolicitedPollingInterval ())))
+              > MilliSeconds ((*iter)->GetUnsolicitedPollingInterval ())))
         {
-          NS_LOG_INFO ("Return RTPS SF: CID = " << (*iter)->GetCid () << "SFID = "
-                                                << (*iter)->GetSfid ());
+          NS_LOG_INFO ("Return RTPS SF: CID = " << (*iter)->GetCid ()
+                                                << "SFID = " << (*iter)->GetSfid ());
           return (*iter)->GetConnection ();
         }
     }
@@ -224,8 +222,8 @@ SSScheduler::SelectConnection (void)
     {
       if ((*iter)->HasPackets (MacHeaderType::HEADER_TYPE_GENERIC))
         {
-          NS_LOG_INFO ("Return NRTPS SF: CID = " << (*iter)->GetCid () << "SFID = "
-                                                 << (*iter)->GetSfid ());
+          NS_LOG_INFO ("Return NRTPS SF: CID = " << (*iter)->GetCid ()
+                                                 << "SFID = " << (*iter)->GetSfid ());
           return (*iter)->GetConnection ();
         }
     }
@@ -235,8 +233,8 @@ SSScheduler::SelectConnection (void)
     {
       if ((*iter)->HasPackets (MacHeaderType::HEADER_TYPE_GENERIC))
         {
-          NS_LOG_INFO ("Return BE SF: CID = " << (*iter)->GetCid () << "SFID = "
-                                              << (*iter)->GetSfid ());
+          NS_LOG_INFO ("Return BE SF: CID = " << (*iter)->GetCid ()
+                                              << "SFID = " << (*iter)->GetSfid ());
           return (*iter)->GetConnection ();
         }
     }

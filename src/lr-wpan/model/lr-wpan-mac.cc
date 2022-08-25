@@ -24,128 +24,122 @@
  *  Alberto Gallegos Ramonet <ramonet@fc.ritsumei.ac.jp>
  */
 #include "lr-wpan-mac.h"
+
 #include "lr-wpan-csmaca.h"
 #include "lr-wpan-mac-header.h"
 #include "lr-wpan-mac-pl-headers.h"
 #include "lr-wpan-mac-trailer.h"
-#include <ns3/simulator.h>
+
+#include <ns3/double.h>
 #include <ns3/log.h>
-#include <ns3/uinteger.h>
 #include <ns3/node.h>
 #include <ns3/packet.h>
 #include <ns3/random-variable-stream.h>
-#include <ns3/double.h>
-
-
+#include <ns3/simulator.h>
+#include <ns3/uinteger.h>
 
 #undef NS_LOG_APPEND_CONTEXT
-#define NS_LOG_APPEND_CONTEXT                                   \
-  std::clog << "[address " << m_shortAddress << "] ";
+#define NS_LOG_APPEND_CONTEXT std::clog << "[address " << m_shortAddress << "] ";
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LrWpanMac");
 NS_OBJECT_ENSURE_REGISTERED (LrWpanMac);
-
 
 TypeId
 LrWpanMac::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LrWpanMac")
-    .SetParent<Object> ()
-    .SetGroupName ("LrWpan")
-    .AddConstructor<LrWpanMac> ()
-    .AddAttribute ("PanId", "16-bit identifier of the associated PAN",
-                   UintegerValue (),
-                   MakeUintegerAccessor (&LrWpanMac::m_macPanId),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddTraceSource ("MacTxEnqueue",
-                     "Trace source indicating a packet has been "
-                     "enqueued in the transaction queue",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macTxEnqueueTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacTxDequeue",
-                     "Trace source indicating a packet has was "
-                     "dequeued from the transaction queue",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macTxDequeueTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacTx",
-                     "Trace source indicating a packet has "
-                     "arrived for transmission by this device",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macTxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacTxOk",
-                     "Trace source indicating a packet has been "
-                     "successfully sent",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macTxOkTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacTxDrop",
-                     "Trace source indicating a packet has been "
-                     "dropped during transmission",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macTxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacPromiscRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a promiscuous trace,",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macPromiscRxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a non-promiscuous trace,",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macRxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacRxDrop",
-                     "Trace source indicating a packet was received, "
-                     "but dropped before being forwarded up the stack",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macRxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("Sniffer",
-                     "Trace source simulating a non-promiscuous "
-                     "packet sniffer attached to the device",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_snifferTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PromiscSniffer",
-                     "Trace source simulating a promiscuous "
-                     "packet sniffer attached to the device",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_promiscSnifferTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacStateValue",
-                     "The state of LrWpan Mac",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_lrWpanMacState),
-                     "ns3::TracedValueCallback::LrWpanMacState")
-    .AddTraceSource ("MacIncSuperframeStatus",
-                     "The period status of the incoming superframe",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_incSuperframeStatus),
-                     "ns3::TracedValueCallback::SuperframeState")
-    .AddTraceSource ("MacOutSuperframeStatus",
-                     "The period status of the outgoing superframe",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_outSuperframeStatus),
-                     "ns3::TracedValueCallback::SuperframeState")
-    .AddTraceSource ("MacState",
-                     "The state of LrWpan Mac",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macStateLogger),
-                     "ns3::LrWpanMac::StateTracedCallback")
-    .AddTraceSource ("MacSentPkt",
-                     "Trace source reporting some information about "
-                     "the sent packet",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_sentPktTrace),
-                     "ns3::LrWpanMac::SentTracedCallback")
-    .AddTraceSource ("IfsEnd",
-                     "Trace source reporting the end of an "
-                     "Interframe space (IFS) ",
-                     MakeTraceSourceAccessor (&LrWpanMac::m_macIfsEndTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LrWpanMac")
+            .SetParent<Object> ()
+            .SetGroupName ("LrWpan")
+            .AddConstructor<LrWpanMac> ()
+            .AddAttribute ("PanId", "16-bit identifier of the associated PAN", UintegerValue (),
+                           MakeUintegerAccessor (&LrWpanMac::m_macPanId),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddTraceSource ("MacTxEnqueue",
+                             "Trace source indicating a packet has been "
+                             "enqueued in the transaction queue",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macTxEnqueueTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacTxDequeue",
+                             "Trace source indicating a packet has was "
+                             "dequeued from the transaction queue",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macTxDequeueTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacTx",
+                             "Trace source indicating a packet has "
+                             "arrived for transmission by this device",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macTxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacTxOk",
+                             "Trace source indicating a packet has been "
+                             "successfully sent",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macTxOkTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacTxDrop",
+                             "Trace source indicating a packet has been "
+                             "dropped during transmission",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macTxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacPromiscRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a promiscuous trace,",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macPromiscRxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a non-promiscuous trace,",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macRxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacRxDrop",
+                             "Trace source indicating a packet was received, "
+                             "but dropped before being forwarded up the stack",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macRxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("Sniffer",
+                             "Trace source simulating a non-promiscuous "
+                             "packet sniffer attached to the device",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_snifferTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PromiscSniffer",
+                             "Trace source simulating a promiscuous "
+                             "packet sniffer attached to the device",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_promiscSnifferTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacStateValue", "The state of LrWpan Mac",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_lrWpanMacState),
+                             "ns3::TracedValueCallback::LrWpanMacState")
+            .AddTraceSource ("MacIncSuperframeStatus",
+                             "The period status of the incoming superframe",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_incSuperframeStatus),
+                             "ns3::TracedValueCallback::SuperframeState")
+            .AddTraceSource ("MacOutSuperframeStatus",
+                             "The period status of the outgoing superframe",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_outSuperframeStatus),
+                             "ns3::TracedValueCallback::SuperframeState")
+            .AddTraceSource ("MacState", "The state of LrWpan Mac",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macStateLogger),
+                             "ns3::LrWpanMac::StateTracedCallback")
+            .AddTraceSource ("MacSentPkt",
+                             "Trace source reporting some information about "
+                             "the sent packet",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_sentPktTrace),
+                             "ns3::LrWpanMac::SentTracedCallback")
+            .AddTraceSource ("IfsEnd",
+                             "Trace source reporting the end of an "
+                             "Interframe space (IFS) ",
+                             MakeTraceSourceAccessor (&LrWpanMac::m_macIfsEndTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
 LrWpanMac::LrWpanMac ()
 {
-
   // First set the state to a known value, call ChangeMacState to fire trace source.
   m_lrWpanMacState = MAC_IDLE;
 
@@ -173,7 +167,7 @@ LrWpanMac::LrWpanMac ()
 
   m_macBeaconOrder = 15;
   m_macSuperframeOrder = 15;
-  m_macTransactionPersistenceTime = 500; //0x01F5
+  m_macTransactionPersistenceTime = 500; // 0x01F5
   m_macAutoRequest = true;
 
   m_incomingBeaconOrder = 15;
@@ -185,7 +179,6 @@ LrWpanMac::LrWpanMac ()
   m_channelScanIndex = 0;
   m_maxEnergyLevel = 0;
 
-
   Ptr<UniformRandomVariable> uniformVar = CreateObject<UniformRandomVariable> ();
   uniformVar->SetAttribute ("Min", DoubleValue (0.0));
   uniformVar->SetAttribute ("Max", DoubleValue (255.0));
@@ -195,7 +188,8 @@ LrWpanMac::LrWpanMac ()
 }
 
 LrWpanMac::~LrWpanMac ()
-{}
+{
+}
 
 void
 LrWpanMac::DoInitialize ()
@@ -228,8 +222,8 @@ LrWpanMac::DoDispose ()
     }
   m_txQueue.clear ();
   m_phy = 0;
-  m_mcpsDataIndicationCallback = MakeNullCallback< void, McpsDataIndicationParams, Ptr<Packet> > ();
-  m_mcpsDataConfirmCallback = MakeNullCallback< void, McpsDataConfirmParams > ();
+  m_mcpsDataIndicationCallback = MakeNullCallback<void, McpsDataIndicationParams, Ptr<Packet>> ();
+  m_mcpsDataConfirmCallback = MakeNullCallback<void, McpsDataConfirmParams> ();
 
   m_beaconEvent.Cancel ();
 
@@ -264,17 +258,16 @@ LrWpanMac::SetRxOnWhenIdle (bool rxOnWhenIdle)
 void
 LrWpanMac::SetShortAddress (Mac16Address address)
 {
-  //NS_LOG_FUNCTION (this << address);
+  // NS_LOG_FUNCTION (this << address);
   m_shortAddress = address;
 }
 
 void
 LrWpanMac::SetExtendedAddress (Mac64Address address)
 {
-  //NS_LOG_FUNCTION (this << address);
+  // NS_LOG_FUNCTION (this << address);
   m_selfExt = address;
 }
-
 
 Mac16Address
 LrWpanMac::GetShortAddress () const
@@ -297,9 +290,10 @@ LrWpanMac::McpsDataRequest (McpsDataRequestParams params, Ptr<Packet> p)
   McpsDataConfirmParams confirmParams;
   confirmParams.m_msduHandle = params.m_msduHandle;
 
-  // TODO: We need a drop trace for the case that the packet is too large or the request parameters are maleformed.
-  //       The current tx drop trace is not suitable, because packets dropped using this trace carry the mac header
-  //       and footer, while packets being dropped here do not have them.
+  // TODO: We need a drop trace for the case that the packet is too large or the request parameters
+  // are maleformed.
+  //       The current tx drop trace is not suitable, because packets dropped using this trace carry
+  //       the mac header and footer, while packets being dropped here do not have them.
 
   LrWpanMacHeader macHdr (LrWpanMacHeader::LRWPAN_MAC_DATA, m_macDsn.GetValue ());
   m_macDsn++;
@@ -318,10 +312,9 @@ LrWpanMac::McpsDataRequest (McpsDataRequestParams params, Ptr<Packet> p)
       return;
     }
 
-  if ((params.m_srcAddrMode == NO_PANID_ADDR)
-      && (params.m_dstAddrMode == NO_PANID_ADDR))
+  if ((params.m_srcAddrMode == NO_PANID_ADDR) && (params.m_dstAddrMode == NO_PANID_ADDR))
     {
-      NS_LOG_ERROR (this << " Can not send packet with no Address field" );
+      NS_LOG_ERROR (this << " Can not send packet with no Address field");
       confirmParams.m_status = IEEE_802_15_4_INVALID_ADDRESS;
       if (!m_mcpsDataConfirmCallback.IsNull ())
         {
@@ -331,59 +324,61 @@ LrWpanMac::McpsDataRequest (McpsDataRequestParams params, Ptr<Packet> p)
     }
   switch (params.m_srcAddrMode)
     {
-      case NO_PANID_ADDR:
-        macHdr.SetSrcAddrMode (params.m_srcAddrMode);
-        macHdr.SetNoPanIdComp ();
-        break;
-      case ADDR_MODE_RESERVED:
-        NS_ABORT_MSG ("Can not set source address type to ADDR_MODE_RESERVED. Aborting.");
-        break;
-      case SHORT_ADDR:
-        macHdr.SetSrcAddrMode (params.m_srcAddrMode);
-        macHdr.SetSrcAddrFields (GetPanId (), GetShortAddress ());
-        break;
-      case EXT_ADDR:
-        macHdr.SetSrcAddrMode (params.m_srcAddrMode);
-        macHdr.SetSrcAddrFields (GetPanId (), GetExtendedAddress ());
-        break;
-      default:
-        NS_LOG_ERROR (this << " Can not send packet with incorrect Source Address mode = " << params.m_srcAddrMode);
-        confirmParams.m_status = IEEE_802_15_4_INVALID_ADDRESS;
-        if (!m_mcpsDataConfirmCallback.IsNull ())
-          {
-            m_mcpsDataConfirmCallback (confirmParams);
-          }
-        return;
+    case NO_PANID_ADDR:
+      macHdr.SetSrcAddrMode (params.m_srcAddrMode);
+      macHdr.SetNoPanIdComp ();
+      break;
+    case ADDR_MODE_RESERVED:
+      NS_ABORT_MSG ("Can not set source address type to ADDR_MODE_RESERVED. Aborting.");
+      break;
+    case SHORT_ADDR:
+      macHdr.SetSrcAddrMode (params.m_srcAddrMode);
+      macHdr.SetSrcAddrFields (GetPanId (), GetShortAddress ());
+      break;
+    case EXT_ADDR:
+      macHdr.SetSrcAddrMode (params.m_srcAddrMode);
+      macHdr.SetSrcAddrFields (GetPanId (), GetExtendedAddress ());
+      break;
+    default:
+      NS_LOG_ERROR (this << " Can not send packet with incorrect Source Address mode = "
+                         << params.m_srcAddrMode);
+      confirmParams.m_status = IEEE_802_15_4_INVALID_ADDRESS;
+      if (!m_mcpsDataConfirmCallback.IsNull ())
+        {
+          m_mcpsDataConfirmCallback (confirmParams);
+        }
+      return;
     }
   switch (params.m_dstAddrMode)
     {
-      case NO_PANID_ADDR:
-        macHdr.SetDstAddrMode (params.m_dstAddrMode);
-        macHdr.SetNoPanIdComp ();
-        break;
-      case ADDR_MODE_RESERVED:
-        NS_ABORT_MSG ("Can not set destination address type to ADDR_MODE_RESERVED. Aborting.");
-        break;
-      case SHORT_ADDR:
-        macHdr.SetDstAddrMode (params.m_dstAddrMode);
-        macHdr.SetDstAddrFields (params.m_dstPanId, params.m_dstAddr);
-        break;
-      case EXT_ADDR:
-        macHdr.SetDstAddrMode (params.m_dstAddrMode);
-        macHdr.SetDstAddrFields (params.m_dstPanId, params.m_dstExtAddr);
-        break;
-      default:
-        NS_LOG_ERROR (this << " Can not send packet with incorrect Destination Address mode = " << params.m_dstAddrMode);
-        confirmParams.m_status = IEEE_802_15_4_INVALID_ADDRESS;
-        if (!m_mcpsDataConfirmCallback.IsNull ())
-          {
-            m_mcpsDataConfirmCallback (confirmParams);
-          }
-        return;
+    case NO_PANID_ADDR:
+      macHdr.SetDstAddrMode (params.m_dstAddrMode);
+      macHdr.SetNoPanIdComp ();
+      break;
+    case ADDR_MODE_RESERVED:
+      NS_ABORT_MSG ("Can not set destination address type to ADDR_MODE_RESERVED. Aborting.");
+      break;
+    case SHORT_ADDR:
+      macHdr.SetDstAddrMode (params.m_dstAddrMode);
+      macHdr.SetDstAddrFields (params.m_dstPanId, params.m_dstAddr);
+      break;
+    case EXT_ADDR:
+      macHdr.SetDstAddrMode (params.m_dstAddrMode);
+      macHdr.SetDstAddrFields (params.m_dstPanId, params.m_dstExtAddr);
+      break;
+    default:
+      NS_LOG_ERROR (this << " Can not send packet with incorrect Destination Address mode = "
+                         << params.m_dstAddrMode);
+      confirmParams.m_status = IEEE_802_15_4_INVALID_ADDRESS;
+      if (!m_mcpsDataConfirmCallback.IsNull ())
+        {
+          m_mcpsDataConfirmCallback (confirmParams);
+        }
+      return;
     }
 
   macHdr.SetSecDisable ();
-  //extract the first 3 bits in TxOptions
+  // extract the first 3 bits in TxOptions
   int b0 = params.m_txOptions & TX_OPTION_ACK;
   int b1 = params.m_txOptions & TX_OPTION_GTS;
   int b2 = params.m_txOptions & TX_OPTION_INDIRECT;
@@ -397,7 +392,9 @@ LrWpanMac::McpsDataRequest (McpsDataRequestParams params, Ptr<Packet> p)
           Mac16Address shortAddr = macHdr.GetShortDstAddr ();
           if (shortAddr.IsBroadcast () || shortAddr.IsMulticast ())
             {
-              NS_LOG_LOGIC ("LrWpanMac::McpsDataRequest: requested an ACK on broadcast or multicast destination (" << shortAddr << ") - forcefully removing it.");
+              NS_LOG_LOGIC ("LrWpanMac::McpsDataRequest: requested an ACK on broadcast or "
+                            "multicast destination ("
+                            << shortAddr << ") - forcefully removing it.");
               macHdr.SetNoAckReq ();
               params.m_txOptions &= ~uint8_t (TX_OPTION_ACK);
             }
@@ -417,10 +414,9 @@ LrWpanMac::McpsDataRequest (McpsDataRequestParams params, Ptr<Packet> p)
       macHdr.SetNoAckReq ();
     }
 
-
   if (b1 == TX_OPTION_GTS)
     {
-      //TODO:GTS Transmission
+      // TODO:GTS Transmission
     }
   else if (b2 == TX_OPTION_INDIRECT)
     {
@@ -431,8 +427,7 @@ LrWpanMac::McpsDataRequest (McpsDataRequestParams params, Ptr<Packet> p)
       // A DEVICE must be tracking beacons (MLME-SYNC.request is running) before attempting
       // request data from the coordinator.
 
-
-      //TODO: Check if the current device is coordinator or PAN coordinator
+      // TODO: Check if the current device is coordinator or PAN coordinator
       p->AddHeader (macHdr);
 
       LrWpanMacTrailer macTrailer;
@@ -482,15 +477,13 @@ LrWpanMac::McpsDataRequest (McpsDataRequestParams params, Ptr<Packet> p)
 
       m_macTxEnqueueTrace (p);
 
-      TxQueueElement *txQElement = new TxQueueElement;
+      TxQueueElement* txQElement = new TxQueueElement;
       txQElement->txQMsduHandle = params.m_msduHandle;
       txQElement->txQPkt = p;
       m_txQueue.push_back (txQElement);
       CheckQueue ();
     }
-
 }
-
 
 void
 LrWpanMac::MlmeStartRequest (MlmeStartRequestParams params)
@@ -502,7 +495,7 @@ LrWpanMac::MlmeStartRequest (MlmeStartRequestParams params)
 
   if (GetShortAddress () == Mac16Address ("ff:ff"))
     {
-      NS_LOG_ERROR (this << " Invalid MAC short address" );
+      NS_LOG_ERROR (this << " Invalid MAC short address");
       confirmParams.m_status = MLMESTART_NO_SHORT_ADDRESS;
       if (!m_mlmeStartConfirmCallback.IsNull ())
         {
@@ -518,7 +511,7 @@ LrWpanMac::MlmeStartRequest (MlmeStartRequestParams params)
         {
           m_mlmeStartConfirmCallback (confirmParams);
         }
-      NS_LOG_ERROR (this << "Incorrect superframe order or beacon order." );
+      NS_LOG_ERROR (this << "Incorrect superframe order or beacon order.");
       return;
     }
 
@@ -528,8 +521,7 @@ LrWpanMac::MlmeStartRequest (MlmeStartRequestParams params)
 
   LrWpanPhyPibAttributes pibAttr;
   pibAttr.phyCurrentPage = m_startParams.m_logChPage;
-  m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentPage,&pibAttr);
-
+  m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentPage, &pibAttr);
 }
 
 void
@@ -566,11 +558,10 @@ LrWpanMac::MlmeScanRequest (MlmeScanRequestParams params)
   m_macPanIdScan = m_macPanId;
   m_macPanId = 0xFFFF;
 
-
   m_panDescriptorList.clear ();
   m_energyDetectList.clear ();
 
-  //TODO: stop beacon transmission
+  // TODO: stop beacon transmission
 
   // Cancel any ongoing CSMA/CA operations and set to unslotted mode for scan
   m_csmaCa->Cancel ();
@@ -581,7 +572,6 @@ LrWpanMac::MlmeScanRequest (MlmeScanRequestParams params)
   m_trackingEvent.Cancel ();
   m_csmaCa->SetUnSlottedCsmaCa ();
 
-
   m_channelScanIndex = 0;
 
   // Mark primitive as pending and save the scan params while the new page and/or channel is set.
@@ -590,8 +580,7 @@ LrWpanMac::MlmeScanRequest (MlmeScanRequestParams params)
 
   LrWpanPhyPibAttributes pibAttr;
   pibAttr.phyCurrentPage = params.m_chPage;
-  m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentPage,&pibAttr);
-
+  m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentPage, &pibAttr);
 }
 
 void
@@ -600,13 +589,13 @@ LrWpanMac::MlmeSyncRequest (MlmeSyncRequestParams params)
   NS_LOG_FUNCTION (this);
   NS_ASSERT (params.m_logCh <= 26 && m_macPanId != 0xffff);
 
-  uint64_t symbolRate = (uint64_t) m_phy->GetDataOrSymbolRate (false); //symbols per second
-  //change phy current logical channel
+  uint64_t symbolRate = (uint64_t)m_phy->GetDataOrSymbolRate (false); // symbols per second
+  // change phy current logical channel
   LrWpanPhyPibAttributes pibAttr;
   pibAttr.phyCurrentChannel = params.m_logCh;
-  m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel,&pibAttr);
+  m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel, &pibAttr);
 
-  //Enable Phy receiver
+  // Enable Phy receiver
   m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_RX_ON);
 
   uint64_t searchSymbols;
@@ -620,19 +609,18 @@ LrWpanMac::MlmeSyncRequest (MlmeSyncRequestParams params)
   if (params.m_trackBcn)
     {
       m_numLostBeacons = 0;
-      //search for a beacon for a time = incomingSuperframe symbols + 960 symbols
-      searchSymbols = ((uint64_t) 1 << m_incomingBeaconOrder) + 1 * aBaseSuperframeDuration;
-      searchBeaconTime = Seconds ((double) searchSymbols / symbolRate);
+      // search for a beacon for a time = incomingSuperframe symbols + 960 symbols
+      searchSymbols = ((uint64_t)1 << m_incomingBeaconOrder) + 1 * aBaseSuperframeDuration;
+      searchBeaconTime = Seconds ((double)searchSymbols / symbolRate);
       m_beaconTrackingOn = true;
-      m_trackingEvent = Simulator::Schedule (searchBeaconTime, &LrWpanMac::BeaconSearchTimeout, this);
+      m_trackingEvent
+          = Simulator::Schedule (searchBeaconTime, &LrWpanMac::BeaconSearchTimeout, this);
     }
   else
     {
       m_beaconTrackingOn = false;
     }
-
 }
-
 
 void
 LrWpanMac::MlmePollRequest (MlmePollRequestParams params)
@@ -644,9 +632,8 @@ LrWpanMac::MlmePollRequest (MlmePollRequestParams params)
 
   CommandPayloadHeader macPayload (CommandPayloadHeader::DATA_REQ);
 
-  Ptr<Packet> beaconPacket = Create <Packet> ();
+  Ptr<Packet> beaconPacket = Create<Packet> ();
 }
-
 
 void
 LrWpanMac::SendOneBeacon ()
@@ -657,17 +644,17 @@ LrWpanMac::SendOneBeacon ()
   LrWpanMacHeader macHdr (LrWpanMacHeader::LRWPAN_MAC_BEACON, m_macBsn.GetValue ());
   m_macBsn++;
   BeaconPayloadHeader macPayload;
-  Ptr<Packet> beaconPacket = Create <Packet> ();
+  Ptr<Packet> beaconPacket = Create<Packet> ();
   LrWpanMacTrailer macTrailer;
 
   macHdr.SetDstAddrMode (LrWpanMacHeader::SHORTADDR);
-  macHdr.SetDstAddrFields (GetPanId (),Mac16Address ("ff:ff"));
+  macHdr.SetDstAddrFields (GetPanId (), Mac16Address ("ff:ff"));
 
-  //see IEEE 802.15.4-2011 Section 5.1.2.4
+  // see IEEE 802.15.4-2011 Section 5.1.2.4
   if (GetShortAddress () == Mac16Address ("ff:fe"))
     {
       macHdr.SetSrcAddrMode (LrWpanMacHeader::EXTADDR);
-      macHdr.SetSrcAddrFields (GetPanId (),GetExtendedAddress ());
+      macHdr.SetSrcAddrFields (GetPanId (), GetExtendedAddress ());
     }
   else
     {
@@ -694,18 +681,18 @@ LrWpanMac::SendOneBeacon ()
 
   beaconPacket->AddTrailer (macTrailer);
 
-  //Set the Beacon packet to be transmitted
+  // Set the Beacon packet to be transmitted
   m_txPkt = beaconPacket;
 
   if (m_csmaCa->IsSlottedCsmaCa ())
     {
       m_outSuperframeStatus = BEACON;
-      NS_LOG_DEBUG ("Outgoing superframe Active Portion (Beacon + CAP + CFP): " << m_superframeDuration << " symbols");
+      NS_LOG_DEBUG ("Outgoing superframe Active Portion (Beacon + CAP + CFP): "
+                    << m_superframeDuration << " symbols");
     }
 
   ChangeMacState (MAC_SENDING);
   m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_TX_ON);
-
 }
 
 void
@@ -716,14 +703,15 @@ LrWpanMac::SendBeaconRequestCommand ()
   LrWpanMacHeader macHdr (LrWpanMacHeader::LRWPAN_MAC_COMMAND, m_macDsn.GetValue ());
   m_macDsn++;
   LrWpanMacTrailer macTrailer;
-  Ptr<Packet> commandPacket = Create <Packet> ();
+  Ptr<Packet> commandPacket = Create<Packet> ();
 
   // Beacon Request Command Mac header values See IEEE 802.15.4-2011 (Section 5.3.7)
   macHdr.SetNoPanIdComp ();
   macHdr.SetDstAddrMode (LrWpanMacHeader::SHORTADDR);
   macHdr.SetSrcAddrMode (LrWpanMacHeader::NOADDR);
 
-  macHdr.SetDstAddrFields (0xFFFF, Mac16Address ("FF:FF")); // Not associated PAN, broadcast dst address
+  macHdr.SetDstAddrFields (0xFFFF,
+                           Mac16Address ("FF:FF")); // Not associated PAN, broadcast dst address
 
   macHdr.SetSecDisable ();
   macHdr.SetNoAckReq ();
@@ -734,7 +722,6 @@ LrWpanMac::SendBeaconRequestCommand ()
   commandPacket->AddHeader (macPayload);
   commandPacket->AddHeader (macHdr);
 
-
   // Calculate FCS if the global attribute ChecksumEnable is set.
   if (Node::ChecksumEnabled ())
     {
@@ -744,11 +731,10 @@ LrWpanMac::SendBeaconRequestCommand ()
 
   commandPacket->AddTrailer (macTrailer);
 
-  TxQueueElement *txQElement = new TxQueueElement;
+  TxQueueElement* txQElement = new TxQueueElement;
   txQElement->txQPkt = commandPacket;
   m_txQueue.push_back (txQElement);
   CheckQueue ();
-
 }
 
 void
@@ -758,7 +744,7 @@ LrWpanMac::EndStartRequest ()
   // The primitive is no longer pending (Channel & Page have been set)
   m_pendPrimitive = MLME_NONE;
 
-  if (m_startParams.m_coorRealgn)  //Coordinator Realignment
+  if (m_startParams.m_coorRealgn) // Coordinator Realignment
     {
       // TODO: Send realignment request command frame in CSMA/CA
       return;
@@ -782,7 +768,6 @@ LrWpanMac::EndStartRequest ()
           m_fnlCapSlot = 15;
           m_beaconInterval = 0;
 
-
           m_csmaCa->Cancel ();
           m_capEvent.Cancel ();
           m_cfpEvent.Cancel ();
@@ -802,7 +787,6 @@ LrWpanMac::EndStartRequest ()
             }
 
           m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_RX_ON);
-
         }
       else
         {
@@ -811,16 +795,19 @@ LrWpanMac::EndStartRequest ()
 
           m_csmaCa->SetSlottedCsmaCa ();
 
-          //TODO: Calculate the real Final CAP slot (requires GTS implementation)
+          // TODO: Calculate the real Final CAP slot (requires GTS implementation)
           // FinalCapSlot = Superframe duration slots - CFP slots.
           // In the current implementation the value of the final cap slot is equal to
           // the total number of possible slots in the superframe (15).
           m_fnlCapSlot = 15;
 
-          m_beaconInterval = (static_cast<uint32_t> (1 << m_macBeaconOrder)) * aBaseSuperframeDuration;
-          m_superframeDuration = (static_cast<uint32_t> (1 << m_macSuperframeOrder)) * aBaseSuperframeDuration;
+          m_beaconInterval
+              = (static_cast<uint32_t> (1 << m_macBeaconOrder)) * aBaseSuperframeDuration;
+          m_superframeDuration
+              = (static_cast<uint32_t> (1 << m_macSuperframeOrder)) * aBaseSuperframeDuration;
 
-          //TODO: change the beacon sending according to the startTime parameter (if not PAN coordinator)
+          // TODO: change the beacon sending according to the startTime parameter (if not PAN
+          // coordinator)
 
           m_beaconEvent = Simulator::ScheduleNow (&LrWpanMac::SendOneBeacon, this);
         }
@@ -846,13 +833,12 @@ LrWpanMac::EndChannelScan ()
       m_channelScanIndex++;
     }
 
-
   if (channelFound)
     {
       // Switch to the next channel in the list and restart scan
       LrWpanPhyPibAttributes pibAttr;
       pibAttr.phyCurrentChannel = m_channelScanIndex;
-      m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel,&pibAttr);
+      m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel, &pibAttr);
     }
   else
     {
@@ -871,7 +857,6 @@ LrWpanMac::EndChannelScan ()
       confirmParams.m_scanType = m_scanParams.m_scanType;
       confirmParams.m_energyDetList = {};
       confirmParams.m_panDescList = m_panDescriptorList;
-
 
       if (!m_mlmeScanConfirmCallback.IsNull ())
         {
@@ -907,10 +892,10 @@ LrWpanMac::EndChannelEnergyScan ()
 
   if (channelFound)
     {
-      //switch to the next channel in the list and restart scan
+      // switch to the next channel in the list and restart scan
       LrWpanPhyPibAttributes pibAttr;
       pibAttr.phyCurrentChannel = m_channelScanIndex;
-      m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel,&pibAttr);
+      m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel, &pibAttr);
     }
   else
     {
@@ -935,7 +920,6 @@ LrWpanMac::EndChannelEnergyScan ()
       m_pendPrimitive = MLME_NONE;
       m_channelScanIndex = 0;
       m_scanParams = {};
-
     }
 }
 
@@ -947,44 +931,45 @@ LrWpanMac::StartCAP (SuperframeType superframeType)
   Time endCapTime;
   uint64_t symbolRate;
 
-  symbolRate = (uint64_t) m_phy->GetDataOrSymbolRate (false); //symbols per second
+  symbolRate = (uint64_t)m_phy->GetDataOrSymbolRate (false); // symbols per second
 
   if (superframeType == OUTGOING)
     {
       m_outSuperframeStatus = CAP;
       activeSlot = m_superframeDuration / 16;
       capDuration = activeSlot * (m_fnlCapSlot + 1);
-      endCapTime = Seconds ((double) capDuration  / symbolRate);
+      endCapTime = Seconds ((double)capDuration / symbolRate);
       // Obtain the end of the CAP by adjust the time it took to send the beacon
       endCapTime -= (Simulator::Now () - m_macBeaconTxTime);
 
-      NS_LOG_DEBUG ("Outgoing superframe CAP duration " << (endCapTime.GetSeconds () * symbolRate) << " symbols (" << endCapTime.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Outgoing superframe CAP duration " << (endCapTime.GetSeconds () * symbolRate)
+                                                        << " symbols (" << endCapTime.As (Time::S)
+                                                        << ")");
       NS_LOG_DEBUG ("Active Slots duration " << activeSlot << " symbols");
 
-      m_capEvent =  Simulator::Schedule (endCapTime,
-                                         &LrWpanMac::StartCFP, this, SuperframeType::OUTGOING);
-
+      m_capEvent
+          = Simulator::Schedule (endCapTime, &LrWpanMac::StartCFP, this, SuperframeType::OUTGOING);
     }
   else
     {
       m_incSuperframeStatus = CAP;
       activeSlot = m_incomingSuperframeDuration / 16;
       capDuration = activeSlot * (m_incomingFnlCapSlot + 1);
-      endCapTime = Seconds ((double) capDuration / symbolRate);
+      endCapTime = Seconds ((double)capDuration / symbolRate);
       // Obtain the end of the CAP by adjust the time it took to receive the beacon
       endCapTime -= (Simulator::Now () - m_macBeaconRxTime);
 
-      NS_LOG_DEBUG ("Incoming superframe CAP duration " << (endCapTime.GetSeconds () * symbolRate) << " symbols (" << endCapTime.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Incoming superframe CAP duration " << (endCapTime.GetSeconds () * symbolRate)
+                                                        << " symbols (" << endCapTime.As (Time::S)
+                                                        << ")");
       NS_LOG_DEBUG ("Active Slots duration " << activeSlot << " symbols");
 
-      m_capEvent =  Simulator::Schedule (endCapTime,
-                                         &LrWpanMac::StartCFP, this, SuperframeType::INCOMING);
+      m_capEvent
+          = Simulator::Schedule (endCapTime, &LrWpanMac::StartCFP, this, SuperframeType::INCOMING);
     }
 
   CheckQueue ();
-
 }
-
 
 void
 LrWpanMac::StartCFP (SuperframeType superframeType)
@@ -994,43 +979,43 @@ LrWpanMac::StartCFP (SuperframeType superframeType)
   Time endCfpTime;
   uint64_t symbolRate;
 
-  symbolRate = (uint64_t) m_phy->GetDataOrSymbolRate (false); //symbols per second
+  symbolRate = (uint64_t)m_phy->GetDataOrSymbolRate (false); // symbols per second
 
   if (superframeType == INCOMING)
     {
       activeSlot = m_incomingSuperframeDuration / 16;
       cfpDuration = activeSlot * (15 - m_incomingFnlCapSlot);
-      endCfpTime = Seconds ((double) cfpDuration / symbolRate);
+      endCfpTime = Seconds ((double)cfpDuration / symbolRate);
       if (cfpDuration > 0)
         {
           m_incSuperframeStatus = CFP;
         }
 
-      NS_LOG_DEBUG ("Incoming superframe CFP duration " << cfpDuration << " symbols (" << endCfpTime.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Incoming superframe CFP duration " << cfpDuration << " symbols ("
+                                                        << endCfpTime.As (Time::S) << ")");
 
-      m_incCfpEvent =  Simulator::Schedule (endCfpTime,
-                                            &LrWpanMac::StartInactivePeriod, this, SuperframeType::INCOMING);
+      m_incCfpEvent = Simulator::Schedule (endCfpTime, &LrWpanMac::StartInactivePeriod, this,
+                                           SuperframeType::INCOMING);
     }
   else
     {
       activeSlot = m_superframeDuration / 16;
       cfpDuration = activeSlot * (15 - m_fnlCapSlot);
-      endCfpTime = Seconds ((double) cfpDuration / symbolRate);
+      endCfpTime = Seconds ((double)cfpDuration / symbolRate);
 
       if (cfpDuration > 0)
         {
           m_outSuperframeStatus = CFP;
         }
 
-      NS_LOG_DEBUG ("Outgoing superframe CFP duration " << cfpDuration << " symbols (" << endCfpTime.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Outgoing superframe CFP duration " << cfpDuration << " symbols ("
+                                                        << endCfpTime.As (Time::S) << ")");
 
-      m_cfpEvent =  Simulator::Schedule (endCfpTime,
-                                         &LrWpanMac::StartInactivePeriod, this, SuperframeType::OUTGOING);
-
+      m_cfpEvent = Simulator::Schedule (endCfpTime, &LrWpanMac::StartInactivePeriod, this,
+                                        SuperframeType::OUTGOING);
     }
-  //TODO: Start transmit or receive  GTS here.
+  // TODO: Start transmit or receive  GTS here.
 }
-
 
 void
 LrWpanMac::StartInactivePeriod (SuperframeType superframeType)
@@ -1039,33 +1024,35 @@ LrWpanMac::StartInactivePeriod (SuperframeType superframeType)
   Time endInactiveTime;
   uint64_t symbolRate;
 
-  symbolRate = (uint64_t) m_phy->GetDataOrSymbolRate (false); //symbols per second
+  symbolRate = (uint64_t)m_phy->GetDataOrSymbolRate (false); // symbols per second
 
   if (superframeType == INCOMING)
     {
       inactiveDuration = m_incomingBeaconInterval - m_incomingSuperframeDuration;
-      endInactiveTime = Seconds ((double) inactiveDuration / symbolRate);
+      endInactiveTime = Seconds ((double)inactiveDuration / symbolRate);
 
       if (inactiveDuration > 0)
         {
           m_incSuperframeStatus = INACTIVE;
         }
 
-      NS_LOG_DEBUG ("Incoming superframe Inactive Portion duration " << inactiveDuration << " symbols (" << endInactiveTime.As (Time::S) << ")");
+      NS_LOG_DEBUG ("Incoming superframe Inactive Portion duration "
+                    << inactiveDuration << " symbols (" << endInactiveTime.As (Time::S) << ")");
       m_beaconEvent = Simulator::Schedule (endInactiveTime, &LrWpanMac::AwaitBeacon, this);
     }
   else
     {
       inactiveDuration = m_beaconInterval - m_superframeDuration;
-      endInactiveTime = Seconds ((double) inactiveDuration / symbolRate);
+      endInactiveTime = Seconds ((double)inactiveDuration / symbolRate);
 
       if (inactiveDuration > 0)
         {
           m_outSuperframeStatus = INACTIVE;
         }
 
-      NS_LOG_DEBUG ("Outgoing superframe Inactive Portion duration " << inactiveDuration << " symbols (" << endInactiveTime.As (Time::S) << ")");
-      m_beaconEvent =  Simulator::Schedule (endInactiveTime, &LrWpanMac::SendOneBeacon, this);
+      NS_LOG_DEBUG ("Outgoing superframe Inactive Portion duration "
+                    << inactiveDuration << " symbols (" << endInactiveTime.As (Time::S) << ")");
+      m_beaconEvent = Simulator::Schedule (endInactiveTime, &LrWpanMac::SendOneBeacon, this);
     }
 }
 
@@ -1074,23 +1061,22 @@ LrWpanMac::AwaitBeacon (void)
 {
   m_incSuperframeStatus = BEACON;
 
-  //TODO: If the device waits more than the expected time to receive the beacon (wait = 46 symbols for default beacon size)
-  //      it should continue with the start of the incoming CAP even if it did not receive the beacon.
-  //      At the moment, the start of the incoming CAP is only triggered if the beacon is received.
-  //      See MLME-SyncLoss for details.
-
-
+  // TODO: If the device waits more than the expected time to receive the beacon (wait = 46 symbols
+  // for default beacon size)
+  //      it should continue with the start of the incoming CAP even if it did not receive the
+  //      beacon. At the moment, the start of the incoming CAP is only triggered if the beacon is
+  //      received. See MLME-SyncLoss for details.
 }
 
 void
 LrWpanMac::BeaconSearchTimeout (void)
 {
-  uint64_t symbolRate = (uint64_t) m_phy->GetDataOrSymbolRate (false); //symbols per second
+  uint64_t symbolRate = (uint64_t)m_phy->GetDataOrSymbolRate (false); // symbols per second
 
   if (m_numLostBeacons > aMaxLostBeacons)
     {
       MlmeSyncLossIndicationParams syncLossParams;
-      //syncLossParams.m_logCh =
+      // syncLossParams.m_logCh =
       syncLossParams.m_lossReason = MLMESYNCLOSS_BEACON_LOST;
       syncLossParams.m_panId = m_macPanId;
       m_mlmeSyncLossIndicationCallback (syncLossParams);
@@ -1102,16 +1088,15 @@ LrWpanMac::BeaconSearchTimeout (void)
     {
       m_numLostBeacons++;
 
-      //Search for one more beacon
+      // Search for one more beacon
       uint64_t searchSymbols;
       Time searchBeaconTime;
-      searchSymbols = ((uint64_t) 1 << m_incomingBeaconOrder) + 1 * aBaseSuperframeDuration;
-      searchBeaconTime = Seconds ((double) searchSymbols / symbolRate);
-      m_trackingEvent = Simulator::Schedule (searchBeaconTime, &LrWpanMac::BeaconSearchTimeout, this);
-
+      searchSymbols = ((uint64_t)1 << m_incomingBeaconOrder) + 1 * aBaseSuperframeDuration;
+      searchBeaconTime = Seconds ((double)searchSymbols / symbolRate);
+      m_trackingEvent
+          = Simulator::Schedule (searchBeaconTime, &LrWpanMac::BeaconSearchTimeout, this);
     }
 }
-
 
 void
 LrWpanMac::CheckQueue ()
@@ -1120,20 +1105,22 @@ LrWpanMac::CheckQueue ()
   // Pull a packet from the queue and start sending if we are not already sending.
   if (m_lrWpanMacState == MAC_IDLE && !m_txQueue.empty () && !m_setMacState.IsRunning ())
     {
-      //TODO: this should check if the node is a coordinator and using the outcoming superframe not just the PAN coordinator
-      if (m_csmaCa->IsUnSlottedCsmaCa () || (m_outSuperframeStatus == CAP && m_panCoor) || m_incSuperframeStatus == CAP)
+      // TODO: this should check if the node is a coordinator and using the outcoming superframe not
+      // just the PAN coordinator
+      if (m_csmaCa->IsUnSlottedCsmaCa () || (m_outSuperframeStatus == CAP && m_panCoor)
+          || m_incSuperframeStatus == CAP)
         {
           // check MAC is not in a IFS
           if (!m_ifsEvent.IsRunning ())
             {
-              TxQueueElement *txQElement = m_txQueue.front ();
+              TxQueueElement* txQElement = m_txQueue.front ();
               m_txPkt = txQElement->txQPkt;
-              m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_CSMA);
+              m_setMacState
+                  = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_CSMA);
             }
         }
     }
 }
-
 
 SuperframeField
 LrWpanMac::GetSuperframeField ()
@@ -1153,7 +1140,7 @@ LrWpanMac::GetSuperframeField ()
     {
       sfrmSpec.SetPanCoor (true);
     }
-  //TODO: It is possible to do association using Beacons,
+  // TODO: It is possible to do association using Beacons,
   //      however, the current implementation only support manual association.
   //      The association permit should be set here.
 
@@ -1178,7 +1165,6 @@ LrWpanMac::GetPendingAddrFields ()
   // TODO: Logic to populate the Pending Address Fields from local information here
   return pndAddrFields;
 }
-
 
 void
 LrWpanMac::SetCsmaCa (Ptr<LrWpanCsmaCa> csmaCa)
@@ -1261,23 +1247,22 @@ LrWpanMac::SetMlmePollConfirmCallback (MlmePollConfirmCallback c)
 void
 LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
 {
-  NS_ASSERT (m_lrWpanMacState == MAC_IDLE || m_lrWpanMacState == MAC_ACK_PENDING || m_lrWpanMacState == MAC_CSMA);
+  NS_ASSERT (m_lrWpanMacState == MAC_IDLE || m_lrWpanMacState == MAC_ACK_PENDING
+             || m_lrWpanMacState == MAC_CSMA);
   NS_LOG_FUNCTION (this << psduLength << p << (uint16_t)lqi);
 
   bool acceptFrame;
 
   // from sec 7.5.6.2 Reception and rejection, Std802.15.4-2006
   // level 1 filtering, test FCS field and reject if frame fails
-  // level 2 filtering if promiscuous mode pass frame to higher layer otherwise perform level 3 filtering
-  // level 3 filtering accept frame
-  // if Frame type and version is not reserved, and
-  // if there is a dstPanId then dstPanId=m_macPanId or broadcastPanId, and
-  // if there is a shortDstAddr then shortDstAddr =shortMacAddr or broadcastAddr, and
-  // if beacon frame then srcPanId = m_macPanId
-  // if only srcAddr field in Data or Command frame,accept frame if srcPanId=m_macPanId
+  // level 2 filtering if promiscuous mode pass frame to higher layer otherwise perform level 3
+  // filtering level 3 filtering accept frame if Frame type and version is not reserved, and if
+  // there is a dstPanId then dstPanId=m_macPanId or broadcastPanId, and if there is a shortDstAddr
+  // then shortDstAddr =shortMacAddr or broadcastAddr, and if beacon frame then srcPanId =
+  // m_macPanId if only srcAddr field in Data or Command frame,accept frame if srcPanId=m_macPanId
 
   Ptr<Packet> originalPkt = p->Copy (); // because we will strip headers
-  uint64_t symbolRate = (uint64_t) m_phy->GetDataOrSymbolRate (false); //symbols per second
+  uint64_t symbolRate = (uint64_t)m_phy->GetDataOrSymbolRate (false); // symbols per second
   m_promiscSnifferTrace (originalPkt);
 
   m_macPromiscRxTrace (originalPkt);
@@ -1307,32 +1292,32 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
       params.m_srcAddrMode = receivedMacHdr.GetSrcAddrMode ();
       switch (params.m_srcAddrMode)
         {
-          case SHORT_ADDR:
-            params.m_srcAddr = receivedMacHdr.GetShortSrcAddr ();
-            break;
-          case EXT_ADDR:
-            params.m_srcExtAddr = receivedMacHdr.GetExtSrcAddr ();
-            break;
-          default:
-            break;
+        case SHORT_ADDR:
+          params.m_srcAddr = receivedMacHdr.GetShortSrcAddr ();
+          break;
+        case EXT_ADDR:
+          params.m_srcExtAddr = receivedMacHdr.GetExtSrcAddr ();
+          break;
+        default:
+          break;
         }
       params.m_dstPanId = receivedMacHdr.GetDstPanId ();
       params.m_dstAddrMode = receivedMacHdr.GetDstAddrMode ();
       switch (params.m_dstAddrMode)
         {
-          case SHORT_ADDR:
-            params.m_dstAddr = receivedMacHdr.GetShortDstAddr ();
-            break;
-          case EXT_ADDR:
-            params.m_dstExtAddr = receivedMacHdr.GetExtDstAddr ();
-            break;
-          default:
-            break;
+        case SHORT_ADDR:
+          params.m_dstAddr = receivedMacHdr.GetShortDstAddr ();
+          break;
+        case EXT_ADDR:
+          params.m_dstExtAddr = receivedMacHdr.GetExtDstAddr ();
+          break;
+        default:
+          break;
         }
 
       if (m_macPromiscuousMode)
         {
-          //level 2 filtering
+          // level 2 filtering
           if (receivedMacHdr.GetDstAddrMode () == SHORT_ADDR)
             {
               NS_LOG_DEBUG ("Packet from " << params.m_srcAddr);
@@ -1344,8 +1329,8 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
               NS_LOG_DEBUG ("Packet to " << params.m_dstExtAddr);
             }
 
-          //TODO: Fix here, this should trigger different Indication Callbacks
-          //depending the type of frame received (data,command, beacon)
+          // TODO: Fix here, this should trigger different Indication Callbacks
+          // depending the type of frame received (data,command, beacon)
           if (!m_mcpsDataIndicationCallback.IsNull ())
             {
               NS_LOG_DEBUG ("promiscuous mode, forwarding up");
@@ -1358,7 +1343,7 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
         }
       else
         {
-          //level 3 frame filtering
+          // level 3 frame filtering
           acceptFrame = (receivedMacHdr.GetType () != LrWpanMacHeader::LRWPAN_MAC_RESERVED);
 
           if (acceptFrame)
@@ -1366,35 +1351,35 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
               acceptFrame = (receivedMacHdr.GetFrameVer () <= 1);
             }
 
-          if (acceptFrame
-              && (receivedMacHdr.GetDstAddrMode () > 1))
+          if (acceptFrame && (receivedMacHdr.GetDstAddrMode () > 1))
             {
               // Accept frame if:
 
               // 1) Have the same macPanId
               // 2) Or is Message to all PANs
               // 3) Or Is a beacon and the macPanId is not present (bootstrap)
-              acceptFrame = (receivedMacHdr.GetDstPanId () == m_macPanId || receivedMacHdr.GetDstPanId () == 0xffff)
-                || (m_macPanId == 0xffff && receivedMacHdr.IsBeacon ());
+              acceptFrame = (receivedMacHdr.GetDstPanId () == m_macPanId
+                             || receivedMacHdr.GetDstPanId () == 0xffff)
+                            || (m_macPanId == 0xffff && receivedMacHdr.IsBeacon ());
             }
 
-          if (acceptFrame
-              && (receivedMacHdr.GetShortDstAddr () == Mac16Address ("FF:FF")))
+          if (acceptFrame && (receivedMacHdr.GetShortDstAddr () == Mac16Address ("FF:FF")))
             {
-              // A broadcast message (e.g. beacons) should not be received by the device who issues it.
+              // A broadcast message (e.g. beacons) should not be received by the device who issues
+              // it.
               acceptFrame = (receivedMacHdr.GetShortSrcAddr () != GetShortAddress ());
               // TODO: shouldn't this be filtered by the PHY?
             }
 
-          if (acceptFrame
-              && (receivedMacHdr.GetDstAddrMode () == SHORT_ADDR))
+          if (acceptFrame && (receivedMacHdr.GetDstAddrMode () == SHORT_ADDR))
             {
               if (receivedMacHdr.GetShortDstAddr () == m_shortAddress)
                 {
                   // unicast, for me
                   acceptFrame = true;
                 }
-              else if (receivedMacHdr.GetShortDstAddr ().IsBroadcast () || receivedMacHdr.GetShortDstAddr ().IsMulticast ())
+              else if (receivedMacHdr.GetShortDstAddr ().IsBroadcast ()
+                       || receivedMacHdr.GetShortDstAddr ().IsMulticast ())
                 {
                   // broadcast or multicast
                   if (receivedMacHdr.IsAckReq ())
@@ -1413,12 +1398,10 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                 }
             }
 
-          if (acceptFrame
-              && (receivedMacHdr.GetDstAddrMode () == EXT_ADDR))
+          if (acceptFrame && (receivedMacHdr.GetDstAddrMode () == EXT_ADDR))
             {
               acceptFrame = (receivedMacHdr.GetExtDstAddr () == m_selfExt);
             }
-
 
           // When PASSIVE or ACTIVE scan is running, reject any frames other than BEACON frames
           if (acceptFrame && (!receivedMacHdr.IsBeacon () && m_scanEvent.IsRunning ()))
@@ -1437,19 +1420,25 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                   || (receivedMacHdr.GetType () == LrWpanMacHeader::LRWPAN_MAC_COMMAND))
               && (receivedMacHdr.GetSrcAddrMode () > 1))
             {
-              acceptFrame = receivedMacHdr.GetSrcPanId () == m_macPanId; // TODO: need to check if PAN coord
+              acceptFrame
+                  = receivedMacHdr.GetSrcPanId () == m_macPanId; // TODO: need to check if PAN coord
             }
 
           if (acceptFrame)
             {
               m_macRxTrace (originalPkt);
               // \todo: What should we do if we receive a frame while waiting for an ACK?
-              //        Especially if this frame has the ACK request bit set, should we reply with an ACK, possibly missing the pending ACK?
+              //        Especially if this frame has the ACK request bit set, should we reply with
+              //        an ACK, possibly missing the pending ACK?
 
-              // If the received frame is a frame with the ACK request bit set, we immediately send back an ACK.
-              // If we are currently waiting for a pending ACK, we assume the ACK was lost and trigger a retransmission after sending the ACK.
-              if ((receivedMacHdr.IsData () || receivedMacHdr.IsCommand ()) && receivedMacHdr.IsAckReq ()
-                  && !(receivedMacHdr.GetDstAddrMode () == SHORT_ADDR && (receivedMacHdr.GetShortDstAddr ().IsBroadcast () || receivedMacHdr.GetShortDstAddr ().IsMulticast ())))
+              // If the received frame is a frame with the ACK request bit set, we immediately send
+              // back an ACK. If we are currently waiting for a pending ACK, we assume the ACK was
+              // lost and trigger a retransmission after sending the ACK.
+              if ((receivedMacHdr.IsData () || receivedMacHdr.IsCommand ())
+                  && receivedMacHdr.IsAckReq ()
+                  && !(receivedMacHdr.GetDstAddrMode () == SHORT_ADDR
+                       && (receivedMacHdr.GetShortDstAddr ().IsBroadcast ()
+                           || receivedMacHdr.GetShortDstAddr ().IsMulticast ())))
                 {
                   // If this is a data or mac command frame, which is not a broadcast or multicast,
                   // with ack req set, generate and send an ack frame.
@@ -1463,7 +1452,8 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                     }
                   else if (m_lrWpanMacState == MAC_CSMA)
                     {
-                      // \todo: If we receive a packet while doing CSMA/CA, should  we drop the packet because of channel busy,
+                      // \todo: If we receive a packet while doing CSMA/CA, should  we drop the
+                      // packet because of channel busy,
                       //        or should we restart CSMA/CA for the packet after sending the ACK?
                       // Currently we simply restart CSMA/CA after sending the ACK.
                       m_csmaCa->Cancel ();
@@ -1472,9 +1462,9 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                   m_setMacState.Cancel ();
                   ChangeMacState (MAC_IDLE);
 
-                  m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SendAck, this, receivedMacHdr.GetSeqNum ());
+                  m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SendAck, this,
+                                                          receivedMacHdr.GetSeqNum ());
                 }
-
 
               if (receivedMacHdr.GetDstAddrMode () == SHORT_ADDR)
                 {
@@ -1487,20 +1477,21 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                   NS_LOG_DEBUG ("Packet to " << params.m_dstExtAddr);
                 }
 
-
               if (receivedMacHdr.IsBeacon ())
                 {
-
-
                   // The received beacon size in symbols
-                  // Beacon = 5 bytes Sync Header (SHR) +  1 byte PHY header (PHR) + PSDU (default 17 bytes)
-                  m_rxBeaconSymbols = m_phy->GetPhySHRDuration () + 1 * m_phy->GetPhySymbolsPerOctet () +
-                    (originalPkt->GetSize () * m_phy->GetPhySymbolsPerOctet ());
+                  // Beacon = 5 bytes Sync Header (SHR) +  1 byte PHY header (PHR) + PSDU (default
+                  // 17 bytes)
+                  m_rxBeaconSymbols = m_phy->GetPhySHRDuration ()
+                                      + 1 * m_phy->GetPhySymbolsPerOctet ()
+                                      + (originalPkt->GetSize () * m_phy->GetPhySymbolsPerOctet ());
 
                   // The start of Rx beacon time and start of the Incoming superframe Active Period
-                  m_macBeaconRxTime = Simulator::Now () - Seconds (double(m_rxBeaconSymbols) / symbolRate);
+                  m_macBeaconRxTime
+                      = Simulator::Now () - Seconds (double (m_rxBeaconSymbols) / symbolRate);
 
-                  NS_LOG_DEBUG ("Beacon Received; forwarding up (m_macBeaconRxTime: " << m_macBeaconRxTime.As (Time::S) << ")");
+                  NS_LOG_DEBUG ("Beacon Received; forwarding up (m_macBeaconRxTime: "
+                                << m_macBeaconRxTime.As (Time::S) << ")");
 
                   BeaconPayloadHeader receivedMacPayload;
                   p->RemoveHeader (receivedMacPayload);
@@ -1528,7 +1519,7 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                   panDescriptor.m_timeStamp = m_macBeaconRxTime;
 
                   // Process beacon when device belongs to a PAN (associated device)
-                  if (!m_scanEvent.IsRunning () && m_macPanId == receivedMacHdr.GetDstPanId () )
+                  if (!m_scanEvent.IsRunning () && m_macPanId == receivedMacHdr.GetDstPanId ())
                     {
                       SuperframeField incomingSuperframe;
                       incomingSuperframe = receivedMacPayload.GetSuperframeSpecField ();
@@ -1537,8 +1528,12 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                       m_incomingSuperframeOrder = incomingSuperframe.GetFrameOrder ();
                       m_incomingFnlCapSlot = incomingSuperframe.GetFinalCapSlot ();
 
-                      m_incomingBeaconInterval = (static_cast<uint32_t> (1 << m_incomingBeaconOrder)) * aBaseSuperframeDuration;
-                      m_incomingSuperframeDuration = aBaseSuperframeDuration * (static_cast<uint32_t> (1 << m_incomingSuperframeOrder));
+                      m_incomingBeaconInterval
+                          = (static_cast<uint32_t> (1 << m_incomingBeaconOrder))
+                            * aBaseSuperframeDuration;
+                      m_incomingSuperframeDuration
+                          = aBaseSuperframeDuration
+                            * (static_cast<uint32_t> (1 << m_incomingSuperframeOrder));
 
                       if (incomingSuperframe.IsBattLifeExt ())
                         {
@@ -1549,17 +1544,20 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                           m_csmaCa->SetBatteryLifeExtension (false);
                         }
 
-                      if (m_incomingBeaconOrder  < 15  && !m_csmaCa->IsSlottedCsmaCa ())
+                      if (m_incomingBeaconOrder < 15 && !m_csmaCa->IsSlottedCsmaCa ())
                         {
                           m_csmaCa->SetSlottedCsmaCa ();
                         }
 
-                      //TODO: get Incoming frame GTS Fields here
+                      // TODO: get Incoming frame GTS Fields here
 
-                      //Begin CAP on the current device using info from the Incoming superframe
-                      NS_LOG_DEBUG ("Incoming superframe Active Portion (Beacon + CAP + CFP): " << m_incomingSuperframeDuration << " symbols");
-                      m_incCapEvent =  Simulator::ScheduleNow (&LrWpanMac::StartCAP, this,SuperframeType::INCOMING);
-                      m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_IDLE);
+                      // Begin CAP on the current device using info from the Incoming superframe
+                      NS_LOG_DEBUG ("Incoming superframe Active Portion (Beacon + CAP + CFP): "
+                                    << m_incomingSuperframeDuration << " symbols");
+                      m_incCapEvent = Simulator::ScheduleNow (&LrWpanMac::StartCAP, this,
+                                                              SuperframeType::INCOMING);
+                      m_setMacState
+                          = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_IDLE);
                     }
                   else if (!m_scanEvent.IsRunning () && m_macPanId == 0xFFFF)
                     {
@@ -1578,7 +1576,7 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                               beaconParams.m_panDescriptor = panDescriptor;
                               beaconParams.m_sduLength = p->GetSize ();
                               beaconParams.m_sdu = p;
-                              m_mlmeBeaconNotifyIndicationCallback (beaconParams,originalPkt);
+                              m_mlmeBeaconNotifyIndicationCallback (beaconParams, originalPkt);
                             }
                         }
 
@@ -1587,19 +1585,23 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                           // Channel scanning is taking place, save only unique PAN descriptors
                           bool descriptorExists = false;
 
-                          for (const auto &descriptor : m_panDescriptorList)
+                          for (const auto& descriptor : m_panDescriptorList)
                             {
                               if (descriptor.m_coorAddrMode == SHORT_ADDR)
                                 {
-                                  // Found a coordinator in PAN descriptor list with the same registered short address
-                                  descriptorExists = (descriptor.m_coorShortAddr  == panDescriptor.m_coorShortAddr
-                                                      && descriptor.m_coorPanId == panDescriptor.m_coorPanId);
+                                  // Found a coordinator in PAN descriptor list with the same
+                                  // registered short address
+                                  descriptorExists
+                                      = (descriptor.m_coorShortAddr == panDescriptor.m_coorShortAddr
+                                         && descriptor.m_coorPanId == panDescriptor.m_coorPanId);
                                 }
                               else
                                 {
-                                  // Found a coordinator in PAN descriptor list with the same registered extended address
-                                  descriptorExists = (descriptor.m_coorExtAddr  == panDescriptor.m_coorExtAddr
-                                                      && descriptor.m_coorPanId == panDescriptor.m_coorPanId);
+                                  // Found a coordinator in PAN descriptor list with the same
+                                  // registered extended address
+                                  descriptorExists
+                                      = (descriptor.m_coorExtAddr == panDescriptor.m_coorExtAddr
+                                         && descriptor.m_coorPanId == panDescriptor.m_coorPanId);
                                 }
 
                               if (descriptorExists)
@@ -1623,23 +1625,26 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
 
                           if (m_beaconTrackingOn)
                             {
-                              //if tracking option is on keep tracking the next beacon
+                              // if tracking option is on keep tracking the next beacon
                               uint64_t searchSymbols;
                               Time searchBeaconTime;
 
-                              searchSymbols = (static_cast<uint64_t> (1 << m_incomingBeaconOrder)) + 1 * aBaseSuperframeDuration;
-                              searchBeaconTime = Seconds (static_cast<double> (searchSymbols / symbolRate));
-                              m_trackingEvent = Simulator::Schedule (searchBeaconTime, &LrWpanMac::BeaconSearchTimeout, this);
+                              searchSymbols = (static_cast<uint64_t> (1 << m_incomingBeaconOrder))
+                                              + 1 * aBaseSuperframeDuration;
+                              searchBeaconTime
+                                  = Seconds (static_cast<double> (searchSymbols / symbolRate));
+                              m_trackingEvent = Simulator::Schedule (
+                                  searchBeaconTime, &LrWpanMac::BeaconSearchTimeout, this);
                             }
 
                           PendingAddrFields pndAddrFields;
                           pndAddrFields = receivedMacPayload.GetPndAddrFields ();
 
-                          //TODO: Ignore pending data, and donot send data command request if the address is in the GTS list.
+                          // TODO: Ignore pending data, and donot send data command request if the
+                          // address is in the GTS list.
                           //      If the address is not in the GTS list, then  check if the address
                           //      is in the short address pending list or in the extended address
                           //      pending list and send a data command request.
-
                         }
                     }
                   else
@@ -1652,13 +1657,14 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                           MlmeBeaconNotifyIndicationParams beaconParams;
                           beaconParams.m_bsn = receivedMacHdr.GetSeqNum ();
                           beaconParams.m_panDescriptor = panDescriptor;
-                          m_mlmeBeaconNotifyIndicationCallback (beaconParams,originalPkt);
+                          m_mlmeBeaconNotifyIndicationCallback (beaconParams, originalPkt);
                         }
                     }
                 }
               else if (receivedMacHdr.IsCommand ())
                 {
-                  // Handle the reception of frame commands that do not require ACK (i.e. Beacon Request Command)
+                  // Handle the reception of frame commands that do not require ACK (i.e. Beacon
+                  // Request Command)
                   CommandPayloadHeader receivedMacPayload;
                   p->PeekHeader (receivedMacPayload);
                   if (receivedMacPayload.GetCommandFrameType () == CommandPayloadHeader::BEACON_REQ)
@@ -1680,10 +1686,11 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                   NS_LOG_DEBUG ("Data Packet is for me; forwarding up");
                   m_mcpsDataIndicationCallback (params, p);
                 }
-              else if (receivedMacHdr.IsAcknowledgment () && m_txPkt && m_lrWpanMacState == MAC_ACK_PENDING)
+              else if (receivedMacHdr.IsAcknowledgment () && m_txPkt
+                       && m_lrWpanMacState == MAC_ACK_PENDING)
                 {
                   LrWpanMacHeader macHdr;
-                  Time ifsWaitTime = Seconds ((double) GetIfsSize () / symbolRate);
+                  Time ifsWaitTime = Seconds ((double)GetIfsSize () / symbolRate);
                   m_txPkt->PeekHeader (macHdr);
                   if (receivedMacHdr.GetSeqNum () == macHdr.GetSeqNum ())
                     {
@@ -1693,7 +1700,7 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                       m_ackWaitTimeout.Cancel ();
                       if (!m_mcpsDataConfirmCallback.IsNull ())
                         {
-                          TxQueueElement *txQElement = m_txQueue.front ();
+                          TxQueueElement* txQElement = m_txQueue.front ();
                           McpsDataConfirmParams confirmParams;
                           confirmParams.m_msduHandle = txQElement->txQMsduHandle;
                           confirmParams.m_status = IEEE_802_15_4_SUCCESS;
@@ -1701,23 +1708,29 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
                         }
                       RemoveFirstTxQElement ();
                       m_setMacState.Cancel ();
-                      m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_IDLE);
-                      // Ack was succesfully received, wait for the Interframe Space (IFS) and then proceed
-                      m_ifsEvent = Simulator::Schedule (ifsWaitTime, &LrWpanMac::IfsWaitTimeout, this, ifsWaitTime);
+                      m_setMacState
+                          = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_IDLE);
+                      // Ack was succesfully received, wait for the Interframe Space (IFS) and then
+                      // proceed
+                      m_ifsEvent = Simulator::Schedule (ifsWaitTime, &LrWpanMac::IfsWaitTimeout,
+                                                        this, ifsWaitTime);
                     }
                   else
                     {
-                      // If it is an ACK with an unexpected sequence number, mark the current transmission as failed and start a retransmit. (cf 7.5.6.4.3)
+                      // If it is an ACK with an unexpected sequence number, mark the current
+                      // transmission as failed and start a retransmit. (cf 7.5.6.4.3)
                       m_ackWaitTimeout.Cancel ();
                       if (!PrepareRetransmission ())
                         {
                           m_setMacState.Cancel ();
-                          m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_IDLE);
+                          m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState,
+                                                                  this, MAC_IDLE);
                         }
                       else
                         {
                           m_setMacState.Cancel ();
-                          m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_CSMA);
+                          m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState,
+                                                                  this, MAC_CSMA);
                         }
                     }
                 }
@@ -1729,8 +1742,6 @@ LrWpanMac::PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi)
         }
     }
 }
-
-
 
 void
 LrWpanMac::SendAck (uint8_t seqno)
@@ -1759,13 +1770,12 @@ LrWpanMac::SendAck (uint8_t seqno)
   // Switch transceiver to TX mode. Proceed sending the Ack on confirm.
   ChangeMacState (MAC_SENDING);
   m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_TX_ON);
-
 }
 
 void
 LrWpanMac::RemoveFirstTxQElement ()
 {
-  TxQueueElement *txQElement = m_txQueue.front ();
+  TxQueueElement* txQElement = m_txQueue.front ();
   Ptr<const Packet> p = txQElement->txQPkt;
   m_numCsmacaRetry += m_csmaCa->GetNB () + 1;
 
@@ -1807,17 +1817,19 @@ LrWpanMac::AckWaitTimeout (void)
 void
 LrWpanMac::IfsWaitTimeout (Time ifsTime)
 {
-  uint64_t symbolRate = (uint64_t) m_phy->GetDataOrSymbolRate (false);
-  Time lifsTime = Seconds ((double) m_macLIFSPeriod / symbolRate);
-  Time sifsTime = Seconds ((double) m_macSIFSPeriod / symbolRate);
+  uint64_t symbolRate = (uint64_t)m_phy->GetDataOrSymbolRate (false);
+  Time lifsTime = Seconds ((double)m_macLIFSPeriod / symbolRate);
+  Time sifsTime = Seconds ((double)m_macSIFSPeriod / symbolRate);
 
   if (ifsTime == lifsTime)
     {
-      NS_LOG_DEBUG ("LIFS of " << m_macLIFSPeriod << " symbols (" << ifsTime.As (Time::S) << ") completed ");
+      NS_LOG_DEBUG ("LIFS of " << m_macLIFSPeriod << " symbols (" << ifsTime.As (Time::S)
+                               << ") completed ");
     }
   else if (ifsTime == sifsTime)
     {
-      NS_LOG_DEBUG ("SIFS of " << m_macSIFSPeriod << " symbols (" << ifsTime.As (Time::S) << ") completed ");
+      NS_LOG_DEBUG ("SIFS of " << m_macSIFSPeriod << " symbols (" << ifsTime.As (Time::S)
+                               << ") completed ");
     }
   else
     {
@@ -1828,7 +1840,6 @@ LrWpanMac::IfsWaitTimeout (Time ifsTime)
   CheckQueue ();
 }
 
-
 bool
 LrWpanMac::PrepareRetransmission (void)
 {
@@ -1838,7 +1849,7 @@ LrWpanMac::PrepareRetransmission (void)
     {
       // Maximum number of retransmissions has been reached.
       // remove the copy of the packet that was just sent
-      TxQueueElement *txQElement = m_txQueue.front ();
+      TxQueueElement* txQElement = m_txQueue.front ();
       m_macTxDropTrace (txQElement->txQPkt);
       if (!m_mcpsDataConfirmCallback.IsNull ())
         {
@@ -1862,13 +1873,14 @@ LrWpanMac::PrepareRetransmission (void)
 void
 LrWpanMac::EnqueueInd (Ptr<Packet> p)
 {
-  std::unique_ptr <IndTxQueueElement> indTxQElement =  std::make_unique <IndTxQueueElement>();
+  std::unique_ptr<IndTxQueueElement> indTxQElement = std::make_unique<IndTxQueueElement> ();
   LrWpanMacHeader peekedMacHdr;
   p->PeekHeader (peekedMacHdr);
 
   PurgeInd ();
 
-  NS_ASSERT (peekedMacHdr.GetDstAddrMode () == SHORT_ADDR || peekedMacHdr.GetDstAddrMode () == EXT_ADDR);
+  NS_ASSERT (peekedMacHdr.GetDstAddrMode () == SHORT_ADDR
+             || peekedMacHdr.GetDstAddrMode () == EXT_ADDR);
 
   if (peekedMacHdr.GetDstAddrMode () == SHORT_ADDR)
     {
@@ -1885,13 +1897,14 @@ LrWpanMac::EnqueueInd (Ptr<Packet> p)
   uint32_t unit = 0; // The persistence time in symbols
   if (m_macBeaconOrder == 15)
     {
-      //Non-beacon enabled mode
+      // Non-beacon enabled mode
       unit = aBaseSuperframeDuration * m_macTransactionPersistenceTime;
     }
   else
     {
-      //Beacon-enabled mode
-      unit = ((static_cast<uint32_t> (1) << m_macBeaconOrder) * aBaseSuperframeDuration) * m_macTransactionPersistenceTime;
+      // Beacon-enabled mode
+      unit = ((static_cast<uint32_t> (1) << m_macBeaconOrder) * aBaseSuperframeDuration)
+             * m_macTransactionPersistenceTime;
     }
 
   double symbolRate = m_phy->GetDataOrSymbolRate (false);
@@ -1901,11 +1914,11 @@ LrWpanMac::EnqueueInd (Ptr<Packet> p)
   indTxQElement->expireTime = expireTime;
   indTxQElement->txQPkt = p;
 
-  m_indTxQueue.push_back (std::move(indTxQElement));
+  m_indTxQueue.push_back (std::move (indTxQElement));
 }
 
 bool
-LrWpanMac::DequeueInd (Mac64Address dst, IndTxQueueElement * entry)
+LrWpanMac::DequeueInd (Mac64Address dst, IndTxQueueElement* entry)
 {
   PurgeInd ();
 
@@ -1923,7 +1936,7 @@ LrWpanMac::DequeueInd (Mac64Address dst, IndTxQueueElement * entry)
 void
 LrWpanMac::PurgeInd ()
 {
-  for (uint32_t i = 0; i < m_indTxQueue.size (); )
+  for (uint32_t i = 0; i < m_indTxQueue.size ();)
     {
       if (Simulator::Now () > m_indTxQueue[i]->expireTime)
         {
@@ -1942,14 +1955,15 @@ LrWpanMac::PurgeInd ()
                   commStatusParams.m_srcExtAddr = peekedMacHdr.GetExtSrcAddr ();
                   commStatusParams.m_dstAddrMode = LrWpanMacHeader::EXTADDR;
                   commStatusParams.m_dstExtAddr = peekedMacHdr.GetExtDstAddr ();
-                  commStatusParams.m_status = LrWpanMlmeCommStatus::MLMECOMMSTATUS_TRANSACTION_EXPIRED;
+                  commStatusParams.m_status
+                      = LrWpanMlmeCommStatus::MLMECOMMSTATUS_TRANSACTION_EXPIRED;
                   m_mlmeCommStatusIndicationCallback (commStatusParams);
                 }
             }
-          else if (peekedMacHdr.IsData())
+          else if (peekedMacHdr.IsData ())
             {
               // IEEE 802.15.4-2006 (Section 7.1.1.1.3)
-              if (! m_mcpsDataConfirmCallback.IsNull ())
+              if (!m_mcpsDataConfirmCallback.IsNull ())
                 {
                   McpsDataConfirmParams confParams;
                   confParams.m_status = IEEE_802_15_4_TRANSACTION_EXPIRED;
@@ -1967,20 +1981,19 @@ LrWpanMac::PurgeInd ()
 }
 
 void
-LrWpanMac::PrintPendTxQ (std::ostream &os) const
+LrWpanMac::PrintPendTxQ (std::ostream& os) const
 {
   LrWpanMacHeader peekedMacHdr;
 
-  os << "Pending Transaction List ["
-     << GetShortAddress ()
-     << " | " << GetExtendedAddress () << "] | CurrentTime: "
-     << Simulator::Now ().As (Time::S) << "\n"
+  os << "Pending Transaction List [" << GetShortAddress () << " | " << GetExtendedAddress ()
+     << "] | CurrentTime: " << Simulator::Now ().As (Time::S) << "\n"
      << "       Destination        | Sequence Number |   Frame type    | Expire time\n";
 
   for (uint32_t i = 0; i < m_indTxQueue.size (); i++)
     {
       m_indTxQueue[i]->txQPkt->PeekHeader (peekedMacHdr);
-      os << m_indTxQueue[i]->dstExtAddress << "           " << static_cast <uint32_t> (m_indTxQueue[i]->seqNum) << "          ";
+      os << m_indTxQueue[i]->dstExtAddress << "           "
+         << static_cast<uint32_t> (m_indTxQueue[i]->seqNum) << "          ";
 
       if (peekedMacHdr.IsCommand ())
         {
@@ -2042,7 +2055,7 @@ LrWpanMac::PdDataConfirm (LrWpanPhyEnumeration status)
   Time ifsWaitTime;
   uint64_t symbolRate;
 
-  symbolRate = (uint64_t) m_phy->GetDataOrSymbolRate (false); //symbols per second
+  symbolRate = (uint64_t)m_phy->GetDataOrSymbolRate (false); // symbols per second
 
   m_txPkt->PeekHeader (macHdr);
 
@@ -2058,19 +2071,23 @@ LrWpanMac::PdDataConfirm (LrWpanPhyEnumeration status)
               if (m_csmaCa->IsSlottedCsmaCa ())
                 {
                   // The Tx Beacon in symbols
-                  // Beacon = 5 bytes Sync Header (SHR) +  1 byte PHY header (PHR) + PSDU (default 17 bytes)
-                  uint64_t beaconSymbols = m_phy->GetPhySHRDuration () + 1 * m_phy->GetPhySymbolsPerOctet () +
-                    (m_txPkt->GetSize () * m_phy->GetPhySymbolsPerOctet ());
+                  // Beacon = 5 bytes Sync Header (SHR) +  1 byte PHY header (PHR) + PSDU (default
+                  // 17 bytes)
+                  uint64_t beaconSymbols
+                      = m_phy->GetPhySHRDuration () + 1 * m_phy->GetPhySymbolsPerOctet ()
+                        + (m_txPkt->GetSize () * m_phy->GetPhySymbolsPerOctet ());
 
                   // The beacon Tx time and start of the Outgoing superframe Active Period
-                  m_macBeaconTxTime = Simulator::Now () - Seconds (double(beaconSymbols) / symbolRate);
-
+                  m_macBeaconTxTime
+                      = Simulator::Now () - Seconds (double (beaconSymbols) / symbolRate);
 
                   m_txPkt = 0;
-                  m_capEvent = Simulator::ScheduleNow (&LrWpanMac::StartCAP, this, SuperframeType::OUTGOING);
-                  NS_LOG_DEBUG ("Beacon Sent (m_macBeaconTxTime: " << m_macBeaconTxTime.As (Time::S) << ")");
+                  m_capEvent = Simulator::ScheduleNow (&LrWpanMac::StartCAP, this,
+                                                       SuperframeType::OUTGOING);
+                  NS_LOG_DEBUG ("Beacon Sent (m_macBeaconTxTime: " << m_macBeaconTxTime.As (Time::S)
+                                                                   << ")");
 
-                  MlmeStartConfirmParams  mlmeConfirmParams;
+                  MlmeStartConfirmParams mlmeConfirmParams;
                   mlmeConfirmParams.m_status = MLMESTART_SUCCESS;
                   if (!m_mlmeStartConfirmCallback.IsNull ())
                     {
@@ -2080,15 +2097,17 @@ LrWpanMac::PdDataConfirm (LrWpanPhyEnumeration status)
 
               m_txPkt = 0;
             }
-          else if (macHdr.IsAckReq ()) // We have sent a regular data packet, check if we have to wait  for an ACK.
+          else if (macHdr.IsAckReq ()) // We have sent a regular data packet, check if we have to
+                                       // wait  for an ACK.
             {
               // wait for the ack or the next retransmission timeout
               // start retransmission timer
-              Time waitTime = Seconds ((double) GetMacAckWaitDuration () / symbolRate);
+              Time waitTime = Seconds ((double)GetMacAckWaitDuration () / symbolRate);
               NS_ASSERT (m_ackWaitTimeout.IsExpired ());
               m_ackWaitTimeout = Simulator::Schedule (waitTime, &LrWpanMac::AckWaitTimeout, this);
               m_setMacState.Cancel ();
-              m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_ACK_PENDING);
+              m_setMacState
+                  = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_ACK_PENDING);
               return;
             }
           else if (macHdr.IsCommand ())
@@ -2105,12 +2124,12 @@ LrWpanMac::PdDataConfirm (LrWpanPhyEnumeration status)
                 {
                   McpsDataConfirmParams confirmParams;
                   NS_ASSERT_MSG (m_txQueue.size () > 0, "TxQsize = 0");
-                  TxQueueElement *txQElement = m_txQueue.front ();
+                  TxQueueElement* txQElement = m_txQueue.front ();
                   confirmParams.m_msduHandle = txQElement->txQMsduHandle;
                   confirmParams.m_status = IEEE_802_15_4_SUCCESS;
                   m_mcpsDataConfirmCallback (confirmParams);
                 }
-              ifsWaitTime = Seconds ((double) GetIfsSize () / symbolRate);
+              ifsWaitTime = Seconds ((double)GetIfsSize () / symbolRate);
               RemoveFirstTxQElement ();
             }
         }
@@ -2122,11 +2141,10 @@ LrWpanMac::PdDataConfirm (LrWpanPhyEnumeration status)
     }
   else if (status == IEEE_802_15_4_PHY_UNSPECIFIED)
     {
-
       if (!macHdr.IsAcknowledgment ())
         {
           NS_ASSERT_MSG (m_txQueue.size () > 0, "TxQsize = 0");
-          TxQueueElement *txQElement = m_txQueue.front ();
+          TxQueueElement* txQElement = m_txQueue.front ();
           m_macTxDropTrace (txQElement->txQPkt);
           if (!m_mcpsDataConfirmCallback.IsNull ())
             {
@@ -2149,7 +2167,6 @@ LrWpanMac::PdDataConfirm (LrWpanPhyEnumeration status)
       NS_FATAL_ERROR ("Transmission attempt failed with PHY status " << status);
     }
 
-
   if (!ifsWaitTime.IsZero ())
     {
       m_ifsEvent = Simulator::Schedule (ifsWaitTime, &LrWpanMac::IfsWaitTimeout, this, ifsWaitTime);
@@ -2157,8 +2174,6 @@ LrWpanMac::PdDataConfirm (LrWpanPhyEnumeration status)
 
   m_setMacState.Cancel ();
   m_setMacState = Simulator::ScheduleNow (&LrWpanMac::SetLrWpanMacState, this, MAC_IDLE);
-
-
 }
 
 void
@@ -2179,15 +2194,15 @@ LrWpanMac::PlmeEdConfirm (LrWpanPhyEnumeration status, uint8_t energyLevel)
       m_maxEnergyLevel = energyLevel;
     }
 
-  if (Simulator::GetDelayLeft (m_scanEnergyEvent) > Seconds (8.0 / m_phy->GetDataOrSymbolRate (false)))
+  if (Simulator::GetDelayLeft (m_scanEnergyEvent)
+      > Seconds (8.0 / m_phy->GetDataOrSymbolRate (false)))
     {
       m_phy->PlmeEdRequest ();
     }
 }
 
 void
-LrWpanMac::PlmeGetAttributeConfirm (LrWpanPhyEnumeration status,
-                                    LrWpanPibAttributeIdentifier id,
+LrWpanMac::PlmeGetAttributeConfirm (LrWpanPhyEnumeration status, LrWpanPibAttributeIdentifier id,
                                     LrWpanPhyPibAttributes* attribute)
 {
   NS_LOG_FUNCTION (this << status << id << attribute);
@@ -2198,7 +2213,8 @@ LrWpanMac::PlmeSetTRXStateConfirm (LrWpanPhyEnumeration status)
 {
   NS_LOG_FUNCTION (this << status);
 
-  if (m_lrWpanMacState == MAC_SENDING && (status == IEEE_802_15_4_PHY_TX_ON || status == IEEE_802_15_4_PHY_SUCCESS))
+  if (m_lrWpanMacState == MAC_SENDING
+      && (status == IEEE_802_15_4_PHY_TX_ON || status == IEEE_802_15_4_PHY_SUCCESS))
     {
       NS_ASSERT (m_txPkt);
 
@@ -2208,14 +2224,16 @@ LrWpanMac::PlmeSetTRXStateConfirm (LrWpanPhyEnumeration status)
       m_macTxTrace (m_txPkt);
       m_phy->PdDataRequest (m_txPkt->GetSize (), m_txPkt);
     }
-  else if (m_lrWpanMacState == MAC_CSMA && (status == IEEE_802_15_4_PHY_RX_ON || status == IEEE_802_15_4_PHY_SUCCESS))
+  else if (m_lrWpanMacState == MAC_CSMA
+           && (status == IEEE_802_15_4_PHY_RX_ON || status == IEEE_802_15_4_PHY_SUCCESS))
     {
       // Start the CSMA algorithm as soon as the receiver is enabled.
       m_csmaCa->Start ();
     }
   else if (m_lrWpanMacState == MAC_IDLE)
     {
-      NS_ASSERT (status == IEEE_802_15_4_PHY_RX_ON || status == IEEE_802_15_4_PHY_SUCCESS || status == IEEE_802_15_4_PHY_TRX_OFF);
+      NS_ASSERT (status == IEEE_802_15_4_PHY_RX_ON || status == IEEE_802_15_4_PHY_SUCCESS
+                 || status == IEEE_802_15_4_PHY_TRX_OFF);
 
       if (status == IEEE_802_15_4_PHY_RX_ON && m_scanEnergyEvent.IsRunning ())
         {
@@ -2227,7 +2245,6 @@ LrWpanMac::PlmeSetTRXStateConfirm (LrWpanPhyEnumeration status)
           // Check if there is not messages to transmit when going idle
           CheckQueue ();
         }
-
     }
   else if (m_lrWpanMacState == MAC_ACK_PENDING)
     {
@@ -2243,11 +2260,10 @@ LrWpanMac::PlmeSetTRXStateConfirm (LrWpanPhyEnumeration status)
 }
 
 void
-LrWpanMac::PlmeSetAttributeConfirm (LrWpanPhyEnumeration status,
-                                    LrWpanPibAttributeIdentifier id)
+LrWpanMac::PlmeSetAttributeConfirm (LrWpanPhyEnumeration status, LrWpanPibAttributeIdentifier id)
 {
   NS_LOG_FUNCTION (this << status << id);
-  if (id == LrWpanPibAttributeIdentifier::phyCurrentPage && m_pendPrimitive == MLME_SCAN_REQ )
+  if (id == LrWpanPibAttributeIdentifier::phyCurrentPage && m_pendPrimitive == MLME_SCAN_REQ)
     {
       if (status == LrWpanPhyEnumeration::IEEE_802_15_4_PHY_SUCCESS)
         {
@@ -2267,7 +2283,8 @@ LrWpanMac::PlmeSetAttributeConfirm (LrWpanPhyEnumeration status,
             {
               LrWpanPhyPibAttributes pibAttr;
               pibAttr.phyCurrentChannel = m_channelScanIndex;
-              m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel,&pibAttr);
+              m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel,
+                                              &pibAttr);
             }
         }
       else
@@ -2283,34 +2300,38 @@ LrWpanMac::PlmeSetAttributeConfirm (LrWpanPhyEnumeration status,
           NS_LOG_ERROR (this << "Channel Scan: Invalid channel page");
         }
     }
-  else if (id == LrWpanPibAttributeIdentifier::phyCurrentChannel && m_pendPrimitive == MLME_SCAN_REQ)
+  else if (id == LrWpanPibAttributeIdentifier::phyCurrentChannel
+           && m_pendPrimitive == MLME_SCAN_REQ)
     {
       if (status == LrWpanPhyEnumeration::IEEE_802_15_4_PHY_SUCCESS)
         {
           uint64_t symbolRate = static_cast<uint64_t> (m_phy->GetDataOrSymbolRate (false));
-          uint64_t scanDuration = aBaseSuperframeDuration * ((static_cast<uint32_t> (1 << m_scanParams.m_scanDuration)) + 1);
+          uint64_t scanDuration
+              = aBaseSuperframeDuration
+                * ((static_cast<uint32_t> (1 << m_scanParams.m_scanDuration)) + 1);
           Time nextScanTime = Seconds (static_cast<double> (scanDuration / symbolRate));
 
           switch (m_scanParams.m_scanType)
             {
-              case MLMESCAN_ED:
-                m_maxEnergyLevel = 0;
-                m_scanEnergyEvent = Simulator::Schedule (nextScanTime, &LrWpanMac::EndChannelEnergyScan, this);
-                // set phy to RX_ON and kick start  the first PLME-ED.request
-                m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_RX_ON);
-                break;
-              case MLMESCAN_ACTIVE:
-                m_scanEvent = Simulator::Schedule (nextScanTime, &LrWpanMac::EndChannelScan, this);
-                SendBeaconRequestCommand ();
-                break;
-              case MLMESCAN_PASSIVE:
-                m_scanEvent = Simulator::Schedule (nextScanTime, &LrWpanMac::EndChannelScan, this);
-                // turn back the phy to RX_ON after setting Page/channel
-                m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_RX_ON);
-                break;
-              case MLMESCAN_ORPHAN:
-                // TODO: add orphan scan support
-                break;
+            case MLMESCAN_ED:
+              m_maxEnergyLevel = 0;
+              m_scanEnergyEvent
+                  = Simulator::Schedule (nextScanTime, &LrWpanMac::EndChannelEnergyScan, this);
+              // set phy to RX_ON and kick start  the first PLME-ED.request
+              m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_RX_ON);
+              break;
+            case MLMESCAN_ACTIVE:
+              m_scanEvent = Simulator::Schedule (nextScanTime, &LrWpanMac::EndChannelScan, this);
+              SendBeaconRequestCommand ();
+              break;
+            case MLMESCAN_PASSIVE:
+              m_scanEvent = Simulator::Schedule (nextScanTime, &LrWpanMac::EndChannelScan, this);
+              // turn back the phy to RX_ON after setting Page/channel
+              m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_RX_ON);
+              break;
+            case MLMESCAN_ORPHAN:
+              // TODO: add orphan scan support
+              break;
             }
         }
       else
@@ -2323,7 +2344,8 @@ LrWpanMac::PlmeSetAttributeConfirm (LrWpanPhyEnumeration status,
               confirmParams.m_status = MLMESCAN_INVALID_PARAMETER;
               m_mlmeScanConfirmCallback (confirmParams);
             }
-          NS_LOG_ERROR ("Channel " << m_channelScanIndex << " could not be set in the current page");
+          NS_LOG_ERROR ("Channel " << m_channelScanIndex
+                                   << " could not be set in the current page");
         }
     }
   else if (id == LrWpanPibAttributeIdentifier::phyCurrentPage && m_pendPrimitive == MLME_START_REQ)
@@ -2332,7 +2354,8 @@ LrWpanMac::PlmeSetAttributeConfirm (LrWpanPhyEnumeration status,
         {
           LrWpanPhyPibAttributes pibAttr;
           pibAttr.phyCurrentChannel = m_startParams.m_logCh;
-          m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel,&pibAttr);
+          m_phy->PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier::phyCurrentChannel,
+                                          &pibAttr);
         }
       else
         {
@@ -2345,7 +2368,8 @@ LrWpanMac::PlmeSetAttributeConfirm (LrWpanPhyEnumeration status,
           NS_LOG_ERROR ("Invalid page parameter in MLME-start");
         }
     }
-  else if (id == LrWpanPibAttributeIdentifier::phyCurrentChannel && m_pendPrimitive == MLME_START_REQ)
+  else if (id == LrWpanPibAttributeIdentifier::phyCurrentChannel
+           && m_pendPrimitive == MLME_START_REQ)
     {
       if (status == LrWpanPhyEnumeration::IEEE_802_15_4_PHY_SUCCESS)
         {
@@ -2383,8 +2407,6 @@ LrWpanMac::SetLrWpanMacState (LrWpanMacState macState)
         {
           m_phy->PlmeSetTRXStateRequest (IEEE_802_15_4_PHY_TRX_OFF);
         }
-
-
     }
   else if (macState == MAC_ACK_PENDING)
     {
@@ -2409,7 +2431,7 @@ LrWpanMac::SetLrWpanMacState (LrWpanMacState macState)
       NS_ASSERT (m_txPkt);
 
       // cannot find a clear channel, drop the current packet.
-      NS_LOG_DEBUG ( this << " cannot find clear channel");
+      NS_LOG_DEBUG (this << " cannot find clear channel");
       confirmParams.m_msduHandle = m_txQueue.front ()->txQMsduHandle;
       confirmParams.m_status = IEEE_802_15_4_CHANNEL_ACCESS_FAILURE;
       m_macTxDropTrace (m_txPkt);
@@ -2472,9 +2494,7 @@ LrWpanMac::SetPanId (uint16_t panId)
 void
 LrWpanMac::ChangeMacState (LrWpanMacState newState)
 {
-  NS_LOG_LOGIC (this << " change lrwpan mac state from "
-                     << m_lrWpanMacState << " to "
-                     << newState);
+  NS_LOG_LOGIC (this << " change lrwpan mac state from " << m_lrWpanMacState << " to " << newState);
   m_macStateLogger (m_lrWpanMacState, newState);
   m_lrWpanMacState = newState;
 }
@@ -2520,9 +2540,7 @@ LrWpanMac::isCoordDest (void)
     {
       std::cout << "ERROR: Packet not for the coordinator!\n";
       return false;
-
     }
-
 }
 
 uint32_t
@@ -2552,14 +2570,13 @@ LrWpanMac::SetAssociatedCoor (Mac64Address mac)
   m_macCoordExtendedAddress = mac;
 }
 
-
 uint64_t
 LrWpanMac::GetTxPacketSymbols (void)
 {
   NS_ASSERT (m_txPkt);
   // Sync Header (SHR) +  8 bits PHY header (PHR) + PSDU
-  return (m_phy->GetPhySHRDuration () + 1 * m_phy->GetPhySymbolsPerOctet () +
-          (m_txPkt->GetSize () * m_phy->GetPhySymbolsPerOctet ()));
+  return (m_phy->GetPhySHRDuration () + 1 * m_phy->GetPhySymbolsPerOctet ()
+          + (m_txPkt->GetSize () * m_phy->GetPhySymbolsPerOctet ()));
 }
 
 bool
@@ -2573,4 +2590,3 @@ LrWpanMac::isTxAckReq (void)
 }
 
 } // namespace ns3
-

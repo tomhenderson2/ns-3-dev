@@ -17,12 +17,11 @@
  *
  * Author:  Tom Henderson <thomas.r.henderson@boeing.com>
  */
+#include <cmath>
 #include <ns3/log.h>
-#include <ns3/test.h>
 #include <ns3/lr-wpan-spectrum-value-helper.h>
 #include <ns3/spectrum-value.h>
-
-#include <cmath>
+#include <ns3/test.h>
 
 using namespace ns3;
 
@@ -43,7 +42,7 @@ private:
 };
 
 LrWpanSpectrumValueHelperTestCase::LrWpanSpectrumValueHelperTestCase ()
-  : TestCase ("Test the 802.15.4 SpectrumValue helper class")
+    : TestCase ("Test the 802.15.4 SpectrumValue helper class")
 {
 }
 
@@ -65,7 +64,8 @@ LrWpanSpectrumValueHelperTestCase::DoRun (void)
           value = helper.CreateTxPowerSpectralDensity (pwrdBm, chan);
           pwrWatts = pow (10.0, pwrdBm / 10.0) / 1000;
           // Test that average power calculation is within +/- 25% of expected
-          NS_TEST_ASSERT_MSG_EQ_TOL (helper.TotalAvgPower (value, chan), pwrWatts, pwrWatts / 4.0, "Not equal for channel " << chan << " pwrdBm " << pwrdBm);
+          NS_TEST_ASSERT_MSG_EQ_TOL (helper.TotalAvgPower (value, chan), pwrWatts, pwrWatts / 4.0,
+                                     "Not equal for channel " << chan << " pwrdBm " << pwrdBm);
         }
     }
 }
@@ -83,9 +83,10 @@ public:
 };
 
 LrWpanSpectrumValueHelperTestSuite::LrWpanSpectrumValueHelperTestSuite ()
-  : TestSuite ("lr-wpan-spectrum-value-helper", UNIT)
+    : TestSuite ("lr-wpan-spectrum-value-helper", UNIT)
 {
   AddTestCase (new LrWpanSpectrumValueHelperTestCase, TestCase::QUICK);
 }
 
-static LrWpanSpectrumValueHelperTestSuite g_lrWpanSpectrumValueHelperTestSuite; //!< Static variable for test initialization
+static LrWpanSpectrumValueHelperTestSuite
+    g_lrWpanSpectrumValueHelperTestSuite; //!< Static variable for test initialization

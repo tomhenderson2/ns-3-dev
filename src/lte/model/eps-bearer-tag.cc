@@ -19,31 +19,29 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #include "eps-bearer-tag.h"
+
 #include "ns3/tag.h"
 #include "ns3/uinteger.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (EpsBearerTag);
 
 TypeId
 EpsBearerTag::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::EpsBearerTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Lte")
-    .AddConstructor<EpsBearerTag> ()
-    .AddAttribute ("rnti", "The rnti that indicates the UE which packet belongs",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&EpsBearerTag::GetRnti),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("bid", "The EPS bearer id within the UE to which the packet belongs",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&EpsBearerTag::GetBid),
-                   MakeUintegerChecker<uint8_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::EpsBearerTag")
+            .SetParent<Tag> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<EpsBearerTag> ()
+            .AddAttribute ("rnti", "The rnti that indicates the UE which packet belongs",
+                           UintegerValue (0), MakeUintegerAccessor (&EpsBearerTag::GetRnti),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("bid", "The EPS bearer id within the UE to which the packet belongs",
+                           UintegerValue (0), MakeUintegerAccessor (&EpsBearerTag::GetBid),
+                           MakeUintegerChecker<uint8_t> ());
   return tid;
 }
 
@@ -54,13 +52,13 @@ EpsBearerTag::GetInstanceTypeId (void) const
 }
 
 EpsBearerTag::EpsBearerTag ()
-  : m_rnti (0),
-    m_bid (0)
+    : m_rnti (0)
+    , m_bid (0)
 {
 }
 EpsBearerTag::EpsBearerTag (uint16_t rnti, uint8_t bid)
-  : m_rnti (rnti),
-    m_bid (bid)
+    : m_rnti (rnti)
+    , m_bid (bid)
 {
 }
 
@@ -92,8 +90,8 @@ EpsBearerTag::Serialize (TagBuffer i) const
 void
 EpsBearerTag::Deserialize (TagBuffer i)
 {
-  m_rnti = (uint16_t) i.ReadU16 ();
-  m_bid = (uint8_t) i.ReadU8 ();
+  m_rnti = (uint16_t)i.ReadU16 ();
+  m_bid = (uint8_t)i.ReadU8 ();
 }
 
 uint16_t
@@ -109,9 +107,9 @@ EpsBearerTag::GetBid () const
 }
 
 void
-EpsBearerTag::Print (std::ostream &os) const
+EpsBearerTag::Print (std::ostream& os) const
 {
-  os << "rnti=" << m_rnti << ", bid=" << (uint16_t) m_bid;
+  os << "rnti=" << m_rnti << ", bid=" << (uint16_t)m_bid;
 }
 
 } // namespace ns3

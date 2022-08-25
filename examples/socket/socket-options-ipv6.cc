@@ -23,18 +23,20 @@
 //
 // - UDP flows from n0 to n1
 
-#include <fstream>
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
 #include "ns3/csma-module.h"
-#include "ns3/applications-module.h"
 #include "ns3/internet-module.h"
 #include "ns3/network-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("SocketOptionsIpv6");
 
-void ReceivePacket (Ptr<Socket> socket)
+void
+ReceivePacket (Ptr<Socket> socket)
 {
   NS_LOG_INFO ("Received one packet!");
   Ptr<Packet> packet = socket->Recv ();
@@ -50,14 +52,13 @@ void ReceivePacket (Ptr<Socket> socket)
     }
 }
 
-static void SendPacket (Ptr<Socket> socket, uint32_t pktSize,
-                        uint32_t pktCount, Time pktInterval )
+static void
+SendPacket (Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount, Time pktInterval)
 {
   if (pktCount > 0)
     {
       socket->Send (Create<Packet> (pktSize));
-      Simulator::Schedule (pktInterval, &SendPacket,
-                           socket, pktSize,pktCount - 1, pktInterval);
+      Simulator::Schedule (pktInterval, &SendPacket, socket, pktSize, pktCount - 1, pktInterval);
     }
   else
     {
@@ -66,17 +67,17 @@ static void SendPacket (Ptr<Socket> socket, uint32_t pktSize,
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-//
-// Allow the user to override any of the defaults and the above Bind() at
-// run-time, via command-line arguments
-//
+  //
+  // Allow the user to override any of the defaults and the above Bind() at
+  // run-time, via command-line arguments
+  //
   uint32_t packetSize = 1024;
   uint32_t packetCount = 10;
   double packetInterval = 1.0;
 
-  //Socket options for IPv6, currently TCLASS, HOPLIMIT, RECVTCLASS, and RECVHOPLIMIT
+  // Socket options for IPv6, currently TCLASS, HOPLIMIT, RECVTCLASS, and RECVHOPLIMIT
   uint32_t ipv6Tclass = 0;
   bool ipv6RecvTclass = true;
   uint32_t ipv6Hoplimit = 0;
@@ -108,15 +109,14 @@ main (int argc, char *argv[])
   csma.SetDeviceAttribute ("Mtu", UintegerValue (1400));
   NetDeviceContainer d = csma.Install (n);
 
-
   NS_LOG_INFO ("Assign IP Addresses.");
   Ipv6AddressHelper ipv6;
   ipv6.SetBase ("2001:0000:f00d:cafe::", Ipv6Prefix (64));
   Ipv6InterfaceContainer i6 = ipv6.Assign (d);
-  serverAddress = Address(i6.GetAddress (1,1));
+  serverAddress = Address (i6.GetAddress (1, 1));
 
   NS_LOG_INFO ("Create sockets.");
-  //Receiver socket on n1
+  // Receiver socket on n1
   TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
   Ptr<Socket> recvSink = Socket::CreateSocket (n.Get (1), tid);
   Inet6SocketAddress local = Inet6SocketAddress (Ipv6Address::GetAny (), 4477);
@@ -125,10 +125,11 @@ main (int argc, char *argv[])
   recvSink->Bind (local);
   recvSink->SetRecvCallback (MakeCallback (&ReceivePacket));
 
-  //Sender socket on n0
+  // Sender socket on n0
   Ptr<Socket> source = Socket::CreateSocket (n.Get (0), tid);
-  Inet6SocketAddress remote = Inet6SocketAddress (i6.GetAddress (1,1), 4477);
-  //Set socket options, it is also possible to set the options after the socket has been created/connected.
+  Inet6SocketAddress remote = Inet6SocketAddress (i6.GetAddress (1, 1), 4477);
+  // Set socket options, it is also possible to set the options after the socket has been
+  // created/connected.
   if (ipv6Tclass != 0)
     {
       source->SetIpv6Tclass (ipv6Tclass);
@@ -144,11 +145,10 @@ main (int argc, char *argv[])
   csma.EnableAsciiAll (ascii.CreateFileStream ("socket-options-ipv6.tr"));
   csma.EnablePcapAll ("socket-options-ipv6", false);
 
-  //Schedule SendPacket
+  // Schedule SendPacket
   Time interPacketInterval = Seconds (packetInterval);
-  Simulator::ScheduleWithContext (source->GetNode ()->GetId (),
-                                  Seconds (1.0), &SendPacket,
-                                  source, packetSize, packetCount, interPacketInterval);
+  Simulator::ScheduleWithContext (source->GetNode ()->GetId (), Seconds (1.0), &SendPacket, source,
+                                  packetSize, packetCount, interPacketInterval);
 
   NS_LOG_INFO ("Run Simulation.");
   Simulator::Run ();

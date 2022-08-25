@@ -24,11 +24,12 @@
 #define DEVICE_ENERGY_MODEL_CONTAINER_H
 
 #include "ns3/device-energy-model.h"
-#include <vector>
+
 #include <stdint.h>
+#include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup energy
  * \brief Holds a vector of ns3::DeviceEnergyModel pointers.
@@ -44,7 +45,7 @@ class DeviceEnergyModelContainer
 {
 public:
   /// Const iterator of DeviceEnergyModel container
-  typedef std::vector< Ptr<DeviceEnergyModel> >::const_iterator Iterator;
+  typedef std::vector<Ptr<DeviceEnergyModel>>::const_iterator Iterator;
 
 public:
   /**
@@ -80,8 +81,8 @@ public:
    * will be calling DeviceEnergyModelContainer constructor with Ptr<DeviceEnergyModel>
    * first.
    */
-  DeviceEnergyModelContainer (const DeviceEnergyModelContainer &a,
-                              const DeviceEnergyModelContainer &b);
+  DeviceEnergyModelContainer (const DeviceEnergyModelContainer& a,
+                              const DeviceEnergyModelContainer& b);
 
   /**
    * \brief Get an iterator which refers to the first DeviceEnergyModel pointer
@@ -169,8 +170,7 @@ public:
   void Clear (void);
 
 private:
-  std::vector< Ptr<DeviceEnergyModel> > m_models; //!< Container of Energy models
-
+  std::vector<Ptr<DeviceEnergyModel>> m_models; //!< Container of Energy models
 };
 
 } // namespace ns3

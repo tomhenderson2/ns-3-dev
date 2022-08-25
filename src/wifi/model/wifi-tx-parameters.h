@@ -21,15 +21,16 @@
 #ifndef WIFI_TX_PARAMETERS_H
 #define WIFI_TX_PARAMETERS_H
 
-#include "wifi-tx-vector.h"
-#include "wifi-mac-header.h"
 #include "ns3/nstime.h"
+#include "wifi-mac-header.h"
+#include "wifi-tx-vector.h"
+
 #include <map>
-#include <set>
 #include <memory>
+#include <set>
 
-namespace ns3 {
-
+namespace ns3
+{
 class WifiMacQueueItem;
 struct WifiProtection;
 struct WifiAcknowledgment;
@@ -59,10 +60,10 @@ public:
    */
   WifiTxParameters& operator= (const WifiTxParameters& txParams);
 
-  WifiTxVector m_txVector;                               //!< TXVECTOR of the frame being prepared
-  std::unique_ptr<WifiProtection> m_protection;          //!< protection method
-  std::unique_ptr<WifiAcknowledgment> m_acknowledgment;  //!< acknowledgment method
-  Time m_txDuration {Time::Min ()};                      //!< TX duration of the frame
+  WifiTxVector m_txVector; //!< TXVECTOR of the frame being prepared
+  std::unique_ptr<WifiProtection> m_protection; //!< protection method
+  std::unique_ptr<WifiAcknowledgment> m_acknowledgment; //!< acknowledgment method
+  Time m_txDuration{ Time::Min () }; //!< TX duration of the frame
 
   /**
    * Reset the TX parameters.
@@ -112,15 +113,15 @@ public:
 
   /// information about the frame being prepared for a specific receiver
   struct PsduInfo
-    {
-      WifiMacHeader header;                             //!< MAC header of the last MPDU added
-      uint32_t amsduSize;                               //!< the size in bytes of the MSDU or A-MSDU
-                                                        //!< included in the last MPDU added
-      uint32_t ampduSize;                               //!< the size in bytes of the A-MPDU if multiple
-                                                        //!< MPDUs have been added, and zero otherwise
-      std::map<uint8_t, std::set<uint16_t>> seqNumbers; //!< set of the sequence numbers of the MPDUs added
-                                                        //!< for each TID
-    };
+  {
+    WifiMacHeader header; //!< MAC header of the last MPDU added
+    uint32_t amsduSize; //!< the size in bytes of the MSDU or A-MSDU
+                        //!< included in the last MPDU added
+    uint32_t ampduSize; //!< the size in bytes of the A-MPDU if multiple
+                        //!< MPDUs have been added, and zero otherwise
+    std::map<uint8_t, std::set<uint16_t>> seqNumbers; //!< set of the sequence numbers of the MPDUs
+                                                      //!< added for each TID
+  };
 
   /**
    * Get a pointer to the information about the PSDU addressed to the given
@@ -145,11 +146,11 @@ public:
    * \brief Print the object contents.
    * \param os output stream in which the data should be printed.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
 private:
-  PsduInfoMap m_info;                  //!< information about the frame being prepared. Handles
-                                       //!< multi-TID A-MPDUs, MU PPDUs, etc.
+  PsduInfoMap m_info; //!< information about the frame being prepared. Handles
+                      //!< multi-TID A-MPDUs, MU PPDUs, etc.
 };
 
 /**
@@ -161,6 +162,6 @@ private:
  */
 std::ostream& operator<< (std::ostream& os, const WifiTxParameters* txParams);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_TX_PARAMETERS_H */

@@ -25,15 +25,16 @@
 #ifndef DHCP_HELPER_H
 #define DHCP_HELPER_H
 
-#include <stdint.h>
 #include "ns3/application-container.h"
-#include "ns3/net-device-container.h"
-#include "ns3/object-factory.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/ipv4-interface-container.h"
+#include "ns3/net-device-container.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup dhcp
  *
@@ -50,14 +51,14 @@ public:
    * \param name Name of the attribute
    * \param value Value to be set
    */
-  void SetClientAttribute (std::string name, const AttributeValue &value);
+  void SetClientAttribute (std::string name, const AttributeValue& value);
 
   /**
    * \brief Set DHCP server attributes
    * \param name Name of the attribute
    * \param value Value to be set
    */
-  void SetServerAttribute (std::string name, const AttributeValue &value);
+  void SetServerAttribute (std::string name, const AttributeValue& value);
 
   /**
    * \brief Install DHCP client of a nodes / NetDevice
@@ -99,7 +100,8 @@ public:
    * \param mask The network mask
    * \return the Ipv4 interface container
    */
-  Ipv4InterfaceContainer InstallFixedAddress (Ptr<NetDevice> netDevice, Ipv4Address addr, Ipv4Mask mask);
+  Ipv4InterfaceContainer InstallFixedAddress (Ptr<NetDevice> netDevice, Ipv4Address addr,
+                                              Ipv4Mask mask);
 
 private:
   /**
@@ -108,10 +110,10 @@ private:
    * \return The pointer to the installed DHCP client
    */
   Ptr<Application> InstallDhcpClientPriv (Ptr<NetDevice> netDevice) const;
-  ObjectFactory m_clientFactory;                 //!< DHCP client factory
-  ObjectFactory m_serverFactory;                 //!< DHCP server factory
-  std::list<Ipv4Address> m_fixedAddresses;       //!< list of fixed addresses already allocated.
-  std::list< std::pair <Ipv4Address, Ipv4Address> > m_addressPools; //!< list of address pools.
+  ObjectFactory m_clientFactory; //!< DHCP client factory
+  ObjectFactory m_serverFactory; //!< DHCP server factory
+  std::list<Ipv4Address> m_fixedAddresses; //!< list of fixed addresses already allocated.
+  std::list<std::pair<Ipv4Address, Ipv4Address>> m_addressPools; //!< list of address pools.
 };
 
 } // namespace ns3

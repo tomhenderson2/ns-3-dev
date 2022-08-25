@@ -23,34 +23,35 @@
 #ifndef LTE_SPECTRUM_PHY_H
 #define LTE_SPECTRUM_PHY_H
 
+#include "ns3/random-variable-stream.h"
+
+#include <map>
+#include <ns3/data-rate.h>
 #include <ns3/event-id.h>
-#include <ns3/spectrum-value.h>
+#include <ns3/ff-mac-common.h>
+#include <ns3/generic-phy.h>
+#include <ns3/lte-common.h>
+#include <ns3/lte-harq-phy.h>
+#include <ns3/lte-interference.h>
 #include <ns3/mobility-model.h>
-#include <ns3/packet.h>
-#include <ns3/nstime.h>
 #include <ns3/net-device.h>
-#include <ns3/spectrum-phy.h>
+#include <ns3/nstime.h>
+#include <ns3/packet-burst.h>
+#include <ns3/packet.h>
 #include <ns3/spectrum-channel.h>
 #include <ns3/spectrum-interference.h>
-#include <ns3/data-rate.h>
-#include <ns3/generic-phy.h>
-#include <ns3/packet-burst.h>
-#include <ns3/lte-interference.h>
-#include "ns3/random-variable-stream.h"
-#include <map>
-#include <ns3/ff-mac-common.h>
-#include <ns3/lte-harq-phy.h>
-#include <ns3/lte-common.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-value.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 /// TbId_t structure
 struct TbId_t
 {
   uint16_t m_rnti; ///< RNTI
   uint8_t m_layer; ///< layer
 
-  public:
+public:
   TbId_t ();
   /**
    * Constructor
@@ -60,10 +61,9 @@ struct TbId_t
    */
   TbId_t (const uint16_t a, const uint8_t b);
 
-  friend bool operator == (const TbId_t &a, const TbId_t &b);
-  friend bool operator < (const TbId_t &a, const TbId_t &b);
+  friend bool operator== (const TbId_t& a, const TbId_t& b);
+  friend bool operator< (const TbId_t& a, const TbId_t& b);
 };
-
 
 /// tbInfo_t structure
 struct tbInfo_t
@@ -82,7 +82,6 @@ struct tbInfo_t
 
 typedef std::map<TbId_t, tbInfo_t> expectedTbs_t; ///< expectedTbs_t typedef
 
-
 class LteNetDevice;
 class AntennaModel;
 class LteControlMessage;
@@ -91,55 +90,51 @@ struct LteSpectrumSignalParametersDlCtrlFrame;
 struct LteSpectrumSignalParametersUlSrsFrame;
 
 /**
-* This method is used by the LteSpectrumPhy to notify the PHY that a
-* previously started RX attempt has terminated without success
-*/
-typedef Callback< void > LtePhyRxDataEndErrorCallback;
+ * This method is used by the LteSpectrumPhy to notify the PHY that a
+ * previously started RX attempt has terminated without success
+ */
+typedef Callback<void> LtePhyRxDataEndErrorCallback;
 /**
-* This method is used by the LteSpectrumPhy to notify the PHY that a
-* previously started RX attempt has been successfully completed.
-*
-* @param packet the received Packet
-*/
-typedef Callback< void, Ptr<Packet> > LtePhyRxDataEndOkCallback;
-
-
-/**
-* This method is used by the LteSpectrumPhy to notify the PHY that a
-* previously started RX of a control frame attempt has been
-* successfully completed.
-*
-* @param packet the received Packet
-*/
-typedef Callback< void, std::list<Ptr<LteControlMessage> > > LtePhyRxCtrlEndOkCallback;
+ * This method is used by the LteSpectrumPhy to notify the PHY that a
+ * previously started RX attempt has been successfully completed.
+ *
+ * @param packet the received Packet
+ */
+typedef Callback<void, Ptr<Packet>> LtePhyRxDataEndOkCallback;
 
 /**
-* This method is used by the LteSpectrumPhy to notify the PHY that a
-* previously started RX of a control frame attempt has terminated
-* without success.
-*/
-typedef Callback< void > LtePhyRxCtrlEndErrorCallback;
+ * This method is used by the LteSpectrumPhy to notify the PHY that a
+ * previously started RX of a control frame attempt has been
+ * successfully completed.
+ *
+ * @param packet the received Packet
+ */
+typedef Callback<void, std::list<Ptr<LteControlMessage>>> LtePhyRxCtrlEndOkCallback;
 
 /**
-* This method is used by the LteSpectrumPhy to notify the UE PHY that a
-* PSS has been received
-*/
-typedef Callback< void, uint16_t, Ptr<SpectrumValue> > LtePhyRxPssCallback;
-
-
-/**
-* This method is used by the LteSpectrumPhy to notify the PHY about
-* the status of a certain DL HARQ process
-*/
-typedef Callback< void, DlInfoListElement_s > LtePhyDlHarqFeedbackCallback;
+ * This method is used by the LteSpectrumPhy to notify the PHY that a
+ * previously started RX of a control frame attempt has terminated
+ * without success.
+ */
+typedef Callback<void> LtePhyRxCtrlEndErrorCallback;
 
 /**
-* This method is used by the LteSpectrumPhy to notify the PHY about
-* the status of a certain UL HARQ process
-*/
-typedef Callback< void, UlInfoListElement_s > LtePhyUlHarqFeedbackCallback;
+ * This method is used by the LteSpectrumPhy to notify the UE PHY that a
+ * PSS has been received
+ */
+typedef Callback<void, uint16_t, Ptr<SpectrumValue>> LtePhyRxPssCallback;
 
+/**
+ * This method is used by the LteSpectrumPhy to notify the PHY about
+ * the status of a certain DL HARQ process
+ */
+typedef Callback<void, DlInfoListElement_s> LtePhyDlHarqFeedbackCallback;
 
+/**
+ * This method is used by the LteSpectrumPhy to notify the PHY about
+ * the status of a certain UL HARQ process
+ */
+typedef Callback<void, UlInfoListElement_s> LtePhyUlHarqFeedbackCallback;
 
 /**
  * \ingroup lte
@@ -152,7 +147,6 @@ typedef Callback< void, UlInfoListElement_s > LtePhyUlHarqFeedbackCallback;
  */
 class LteSpectrumPhy : public SpectrumPhy
 {
-
 public:
   LteSpectrumPhy ();
   virtual ~LteSpectrumPhy ();
@@ -162,7 +156,13 @@ public:
    */
   enum State
   {
-    IDLE, TX_DL_CTRL, TX_DATA, TX_UL_SRS, RX_DL_CTRL, RX_DATA, RX_UL_SRS
+    IDLE,
+    TX_DL_CTRL,
+    TX_DATA,
+    TX_UL_SRS,
+    RX_DL_CTRL,
+    RX_DATA,
+    RX_UL_SRS
   };
 
   /**
@@ -231,37 +231,37 @@ public:
   void SetAntenna (Ptr<AntennaModel> a);
 
   /**
-  * Start a transmission of data frame in DL and UL
-  *
-  *
-  * @param pb the burst of packets to be transmitted in PDSCH/PUSCH
-  * @param ctrlMsgList the list of LteControlMessage to send
-  * @param duration the duration of the data frame
-  *
-  * @return true if an error occurred and the transmission was not
-  * started, false otherwise.
-  */
-  bool StartTxDataFrame (Ptr<PacketBurst> pb, std::list<Ptr<LteControlMessage> > ctrlMsgList, Time duration);
+   * Start a transmission of data frame in DL and UL
+   *
+   *
+   * @param pb the burst of packets to be transmitted in PDSCH/PUSCH
+   * @param ctrlMsgList the list of LteControlMessage to send
+   * @param duration the duration of the data frame
+   *
+   * @return true if an error occurred and the transmission was not
+   * started, false otherwise.
+   */
+  bool StartTxDataFrame (Ptr<PacketBurst> pb, std::list<Ptr<LteControlMessage>> ctrlMsgList,
+                         Time duration);
 
   /**
-  * Start a transmission of control frame in DL
-  *
-  *
-  * @param ctrlMsgList the burst of control messages to be transmitted
-  * @param pss the flag for transmitting the primary synchronization signal
-  *
-  * @return true if an error occurred and the transmission was not
-  * started, false otherwise.
-  */
-  bool StartTxDlCtrlFrame (std::list<Ptr<LteControlMessage> > ctrlMsgList, bool pss);
-
+   * Start a transmission of control frame in DL
+   *
+   *
+   * @param ctrlMsgList the burst of control messages to be transmitted
+   * @param pss the flag for transmitting the primary synchronization signal
+   *
+   * @return true if an error occurred and the transmission was not
+   * started, false otherwise.
+   */
+  bool StartTxDlCtrlFrame (std::list<Ptr<LteControlMessage>> ctrlMsgList, bool pss);
 
   /**
-  * Start a transmission of control frame in UL
-  *
-  * @return true if an error occurred and the transmission was not
-  * started, false otherwise.
-  */
+   * Start a transmission of control frame in UL
+   *
+   * @return true if an error occurred and the transmission was not
+   * started, false otherwise.
+   */
   bool StartTxUlSrsFrame ();
 
   /**
@@ -281,43 +281,43 @@ public:
   void SetLtePhyRxDataEndOkCallback (LtePhyRxDataEndOkCallback c);
 
   /**
-  * set the callback for the successful end of a RX ctrl frame, as part
-  * of the interconnections between the LteSpectrumPhy and the PHY
-  *
-  * @param c the callback
-  */
+   * set the callback for the successful end of a RX ctrl frame, as part
+   * of the interconnections between the LteSpectrumPhy and the PHY
+   *
+   * @param c the callback
+   */
   void SetLtePhyRxCtrlEndOkCallback (LtePhyRxCtrlEndOkCallback c);
 
   /**
-  * set the callback for the erroneous end of a RX ctrl frame, as part
-  * of the interconnections between the LteSpectrumPhy and the PHY
-  *
-  * @param c the callback
-  */
+   * set the callback for the erroneous end of a RX ctrl frame, as part
+   * of the interconnections between the LteSpectrumPhy and the PHY
+   *
+   * @param c the callback
+   */
   void SetLtePhyRxCtrlEndErrorCallback (LtePhyRxCtrlEndErrorCallback c);
 
   /**
-  * set the callback for the reception of the PSS as part
-  * of the interconnections between the LteSpectrumPhy and the UE PHY
-  *
-  * @param c the callback
-  */
+   * set the callback for the reception of the PSS as part
+   * of the interconnections between the LteSpectrumPhy and the UE PHY
+   *
+   * @param c the callback
+   */
   void SetLtePhyRxPssCallback (LtePhyRxPssCallback c);
 
   /**
-  * set the callback for the DL HARQ feedback as part of the
-  * interconnections between the LteSpectrumPhy and the PHY
-  *
-  * @param c the callback
-  */
+   * set the callback for the DL HARQ feedback as part of the
+   * interconnections between the LteSpectrumPhy and the PHY
+   *
+   * @param c the callback
+   */
   void SetLtePhyDlHarqFeedbackCallback (LtePhyDlHarqFeedbackCallback c);
 
   /**
-  * set the callback for the UL HARQ feedback as part of the
-  * interconnections between the LteSpectrumPhy and the PHY
-  *
-  * @param c the callback
-  */
+   * set the callback for the UL HARQ feedback as part of the
+   * interconnections between the LteSpectrumPhy and the PHY
+   *
+   * @param c the callback
+   */
   void SetLtePhyUlHarqFeedbackCallback (LtePhyUlHarqFeedbackCallback c);
 
   /**
@@ -340,66 +340,66 @@ public:
   void SetComponentCarrierId (uint8_t componentCarrierId);
 
   /**
-  *
-  *
-  * \param p the new LteChunkProcessor to be added to the RS power
-  *          processing chain
-  */
+   *
+   *
+   * \param p the new LteChunkProcessor to be added to the RS power
+   *          processing chain
+   */
   void AddRsPowerChunkProcessor (Ptr<LteChunkProcessor> p);
 
   /**
-  *
-  *
-  * \param p the new LteChunkProcessor to be added to the Data Channel power
-  *          processing chain
-  */
+   *
+   *
+   * \param p the new LteChunkProcessor to be added to the Data Channel power
+   *          processing chain
+   */
   void AddDataPowerChunkProcessor (Ptr<LteChunkProcessor> p);
 
   /**
-  *
-  *
-  * \param p the new LteChunkProcessor to be added to the data processing chain
-  */
+   *
+   *
+   * \param p the new LteChunkProcessor to be added to the data processing chain
+   */
   void AddDataSinrChunkProcessor (Ptr<LteChunkProcessor> p);
 
   /**
-  *  LteChunkProcessor devoted to evaluate interference + noise power
-  *  in control symbols of the subframe
-  *
-  * \param p the new LteChunkProcessor to be added to the data processing chain
-  */
+   *  LteChunkProcessor devoted to evaluate interference + noise power
+   *  in control symbols of the subframe
+   *
+   * \param p the new LteChunkProcessor to be added to the data processing chain
+   */
   void AddInterferenceCtrlChunkProcessor (Ptr<LteChunkProcessor> p);
 
   /**
-  *  LteChunkProcessor devoted to evaluate interference + noise power
-  *  in data symbols of the subframe
-  *
-  * \param p the new LteChunkProcessor to be added to the data processing chain
-  */
+   *  LteChunkProcessor devoted to evaluate interference + noise power
+   *  in data symbols of the subframe
+   *
+   * \param p the new LteChunkProcessor to be added to the data processing chain
+   */
   void AddInterferenceDataChunkProcessor (Ptr<LteChunkProcessor> p);
 
-
   /**
-  *
-  *
-  * \param p the new LteChunkProcessor to be added to the ctrl processing chain
-  */
+   *
+   *
+   * \param p the new LteChunkProcessor to be added to the ctrl processing chain
+   */
   void AddCtrlSinrChunkProcessor (Ptr<LteChunkProcessor> p);
 
   /**
-  *
-  *
-  * \param rnti the RNTI of the source of the TB
-  * \param ndi new data indicator flag
-  * \param size the size of the TB
-  * \param mcs the MCS of the TB
-  * \param map the map of RB(s) used
-  * \param layer the layer (in case of MIMO tx)
-  * \param harqId the id of the HARQ process (valid only for DL)
-  * \param rv the redundancy version
-  * \param downlink true when the TB is for DL
-  */
-  void AddExpectedTb (uint16_t  rnti, uint8_t ndi, uint16_t size, uint8_t mcs, std::vector<int> map, uint8_t layer, uint8_t harqId, uint8_t rv, bool downlink);
+   *
+   *
+   * \param rnti the RNTI of the source of the TB
+   * \param ndi new data indicator flag
+   * \param size the size of the TB
+   * \param mcs the MCS of the TB
+   * \param map the map of RB(s) used
+   * \param layer the layer (in case of MIMO tx)
+   * \param harqId the id of the HARQ process (valid only for DL)
+   * \param rv the redundancy version
+   * \param downlink true when the TB is for DL
+   */
+  void AddExpectedTb (uint16_t rnti, uint8_t ndi, uint16_t size, uint8_t mcs, std::vector<int> map,
+                      uint8_t layer, uint8_t harqId, uint8_t rv, bool downlink);
   /**
    * \brief Remove expected transport block.
    *
@@ -411,22 +411,21 @@ public:
    *
    * \param rnti The RNTI of the UE
    */
-  void RemoveExpectedTb (uint16_t  rnti);
+  void RemoveExpectedTb (uint16_t rnti);
 
   /**
-  *
-  *
-  * \param sinr vector of sinr perceived per each RB
-  */
+   *
+   *
+   * \param sinr vector of sinr perceived per each RB
+   */
   void UpdateSinrPerceived (const SpectrumValue& sinr);
 
   /**
-  *
-  *
-  * \param txMode UE transmission mode (SISO, MIMO tx diversity, ...)
-  */
+   *
+   *
+   * \param txMode UE transmission mode (SISO, MIMO tx diversity, ...)
+   */
   void SetTransmissionMode (uint8_t txMode);
-
 
   /**
    *
@@ -437,22 +436,22 @@ public:
   /// allow LteUePhy class friend access
   friend class LteUePhy;
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 private:
   /**
-  * \brief Change state function
-  *
-  * \param newState the new state to set
-  */
+   * \brief Change state function
+   *
+   * \param newState the new state to set
+   */
   void ChangeState (State newState);
   /// End transmit data function
   void EndTxData ();
@@ -468,13 +467,12 @@ private:
   void EndRxUlSrs ();
 
   /**
-  * \brief Set transmit mode gain function
-  *
-  * \param txMode the transmit mode
-  * \param gain the gain to set
-  */
+   * \brief Set transmit mode gain function
+   *
+   * \param txMode the transmit mode
+   * \param gain the gain to set
+   */
   void SetTxModeGain (uint8_t txMode, double gain);
-
 
   Ptr<MobilityModel> m_mobility; ///< the modility model
   Ptr<AntennaModel> m_antenna; ///< the antenna model
@@ -485,28 +483,34 @@ private:
   Ptr<const SpectrumModel> m_rxSpectrumModel; ///< the spectrum model
   Ptr<SpectrumValue> m_txPsd; ///< the transmit PSD
   Ptr<PacketBurst> m_txPacketBurst; ///< the transmit packet burst
-  std::list<Ptr<PacketBurst> > m_rxPacketBurstList; ///< the receive burst list
+  std::list<Ptr<PacketBurst>> m_rxPacketBurstList; ///< the receive burst list
 
-  std::list<Ptr<LteControlMessage> > m_txControlMessageList; ///< the transmit control message list
-  std::list<Ptr<LteControlMessage> > m_rxControlMessageList; ///< the receive control message list
-
+  std::list<Ptr<LteControlMessage>> m_txControlMessageList; ///< the transmit control message list
+  std::list<Ptr<LteControlMessage>> m_rxControlMessageList; ///< the receive control message list
 
   State m_state; ///< the state
   Time m_firstRxStart; ///< the first receive start
   Time m_firstRxDuration; ///< the first receive duration
 
-  TracedCallback<Ptr<const PacketBurst> > m_phyTxStartTrace; ///< the phy transmit start trace callback
-  TracedCallback<Ptr<const PacketBurst> > m_phyTxEndTrace; ///< the phy transmit end trace callback
-  TracedCallback<Ptr<const PacketBurst> > m_phyRxStartTrace; ///< the phy receive start trace callback
-  TracedCallback<Ptr<const Packet> >      m_phyRxEndOkTrace; ///< the phy receive end ok trace callback
-  TracedCallback<Ptr<const Packet> >      m_phyRxEndErrorTrace; ///< the phy receive end error trace callback
+  TracedCallback<Ptr<const PacketBurst>>
+      m_phyTxStartTrace; ///< the phy transmit start trace callback
+  TracedCallback<Ptr<const PacketBurst>> m_phyTxEndTrace; ///< the phy transmit end trace callback
+  TracedCallback<Ptr<const PacketBurst>>
+      m_phyRxStartTrace; ///< the phy receive start trace callback
+  TracedCallback<Ptr<const Packet>> m_phyRxEndOkTrace; ///< the phy receive end ok trace callback
+  TracedCallback<Ptr<const Packet>>
+      m_phyRxEndErrorTrace; ///< the phy receive end error trace callback
 
-  LtePhyRxDataEndErrorCallback   m_ltePhyRxDataEndErrorCallback; ///< the LTE phy receive data end error callback
-  LtePhyRxDataEndOkCallback      m_ltePhyRxDataEndOkCallback; ///< the LTE phy receive data end ok callback
+  LtePhyRxDataEndErrorCallback
+      m_ltePhyRxDataEndErrorCallback; ///< the LTE phy receive data end error callback
+  LtePhyRxDataEndOkCallback
+      m_ltePhyRxDataEndOkCallback; ///< the LTE phy receive data end ok callback
 
-  LtePhyRxCtrlEndOkCallback     m_ltePhyRxCtrlEndOkCallback; ///< the LTE phy receive control end ok callback
-  LtePhyRxCtrlEndErrorCallback  m_ltePhyRxCtrlEndErrorCallback; ///< the LTE phy receive control end error callback
-  LtePhyRxPssCallback  m_ltePhyRxPssCallback; ///< the LTE phy receive PSS callback
+  LtePhyRxCtrlEndOkCallback
+      m_ltePhyRxCtrlEndOkCallback; ///< the LTE phy receive control end ok callback
+  LtePhyRxCtrlEndErrorCallback
+      m_ltePhyRxCtrlEndErrorCallback; ///< the LTE phy receive control end error callback
+  LtePhyRxPssCallback m_ltePhyRxPssCallback; ///< the LTE phy receive PSS callback
 
   Ptr<LteInterference> m_interferenceData; ///< the data interference
   Ptr<LteInterference> m_interferenceCtrl; ///< the control interference
@@ -520,23 +524,24 @@ private:
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_random;
   bool m_dataErrorModelEnabled; ///< when true (default) the phy error model is enabled
-  bool m_ctrlErrorModelEnabled; ///< when true (default) the phy error model is enabled for DL ctrl frame
+  bool m_ctrlErrorModelEnabled; ///< when true (default) the phy error model is enabled for DL ctrl
+                                ///< frame
 
   uint8_t m_transmissionMode; ///< for UEs: store the transmission mode
   uint8_t m_layersNum; ///< layers num
-  std::vector <double> m_txModeGain; ///< duplicate value of LteUePhy
+  std::vector<double> m_txModeGain; ///< duplicate value of LteUePhy
 
   Ptr<LteHarqPhy> m_harqPhyModule; ///< the HARQ phy module
-  LtePhyDlHarqFeedbackCallback m_ltePhyDlHarqFeedbackCallback; ///< the LTE phy DL HARQ feedback callback
-  LtePhyUlHarqFeedbackCallback m_ltePhyUlHarqFeedbackCallback; ///< the LTE phy UL HARQ feedback callback
-
+  LtePhyDlHarqFeedbackCallback
+      m_ltePhyDlHarqFeedbackCallback; ///< the LTE phy DL HARQ feedback callback
+  LtePhyUlHarqFeedbackCallback
+      m_ltePhyUlHarqFeedbackCallback; ///< the LTE phy UL HARQ feedback callback
 
   /**
    * Trace information regarding PHY stats from DL Rx perspective
    * PhyReceptionStatParameters (see lte-common.h)
    */
   TracedCallback<PhyReceptionStatParameters> m_dlPhyReception;
-
 
   /**
    * Trace information regarding PHY stats from UL Rx perspective
@@ -548,15 +553,8 @@ private:
   EventId m_endRxDataEvent; ///< end receive data event
   EventId m_endRxDlCtrlEvent; ///< end receive DL control event
   EventId m_endRxUlSrsEvent; ///< end receive UL SRS event
-
-
 };
 
-
-
-
-
-
-}
+} // namespace ns3
 
 #endif /* LTE_SPECTRUM_PHY_H */

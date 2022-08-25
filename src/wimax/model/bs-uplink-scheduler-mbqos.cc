@@ -16,21 +16,22 @@
  */
 
 #include "bs-uplink-scheduler-mbqos.h"
-#include "bs-net-device.h"
-#include "ns3/simulator.h"
-#include "cid.h"
-#include "burst-profile-manager.h"
-#include "ss-manager.h"
-#include "ns3/log.h"
-#include "ns3/uinteger.h"
-#include "service-flow.h"
-#include "service-flow-record.h"
-#include "bs-link-manager.h"
+
 #include "bandwidth-manager.h"
+#include "bs-link-manager.h"
+#include "bs-net-device.h"
+#include "burst-profile-manager.h"
+#include "cid.h"
 #include "connection-manager.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/uinteger.h"
+#include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-manager.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("UplinkSchedulerMBQoS");
 
 NS_OBJECT_ENSURE_REGISTERED (UplinkSchedulerMBQoS);
@@ -40,9 +41,8 @@ UplinkSchedulerMBQoS::UplinkSchedulerMBQoS ()
 }
 
 UplinkSchedulerMBQoS::UplinkSchedulerMBQoS (Time time)
-  : m_windowInterval (time)
+    : m_windowInterval (time)
 {
-
 }
 
 UplinkSchedulerMBQoS::~UplinkSchedulerMBQoS (void)
@@ -56,15 +56,14 @@ UplinkSchedulerMBQoS::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UplinkSchedulerMBQoS")
 
-    .SetParent<UplinkScheduler> ()
+                          .SetParent<UplinkScheduler> ()
 
-    .SetGroupName("Wimax")
+                          .SetGroupName ("Wimax")
 
-    .AddAttribute ("WindowInterval",
-                   "The time to wait to reset window",
-                   TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&UplinkSchedulerMBQoS::m_windowInterval),
-                   MakeTimeChecker ());
+                          .AddAttribute ("WindowInterval", "The time to wait to reset window",
+                                         TimeValue (Seconds (1.0)),
+                                         MakeTimeAccessor (&UplinkSchedulerMBQoS::m_windowInterval),
+                                         MakeTimeChecker ());
   return tid;
 }
 
@@ -81,10 +80,8 @@ UplinkSchedulerMBQoS::GetUplinkAllocations (void) const
 }
 
 void
-UplinkSchedulerMBQoS::GetChannelDescriptorsToUpdate (bool &updateDcd,
-                                                     bool &updateUcd,
-                                                     bool &sendDcd,
-                                                     bool &sendUcd)
+UplinkSchedulerMBQoS::GetChannelDescriptorsToUpdate (bool& updateDcd, bool& updateUcd,
+                                                     bool& sendDcd, bool& sendUcd)
 {
   /* DCD and UCD shall actually be updated when channel or burst profile definitions
    change. burst profiles are updated based on number of SSs, network conditions and etc.
@@ -146,10 +143,9 @@ UplinkSchedulerMBQoS::CalculateAllocationStartTime (void)
 }
 
 void
-UplinkSchedulerMBQoS::AddUplinkAllocation (OfdmUlMapIe &ulMapIe,
-                                           const uint32_t &allocationSize,
-                                           uint32_t &symbolsToAllocation,
-                                           uint32_t &availableSymbols)
+UplinkSchedulerMBQoS::AddUplinkAllocation (OfdmUlMapIe& ulMapIe, const uint32_t& allocationSize,
+                                           uint32_t& symbolsToAllocation,
+                                           uint32_t& availableSymbols)
 {
   ulMapIe.SetDuration (allocationSize);
   ulMapIe.SetStartTime (symbolsToAllocation);
@@ -161,7 +157,6 @@ UplinkSchedulerMBQoS::AddUplinkAllocation (OfdmUlMapIe &ulMapIe,
 void
 UplinkSchedulerMBQoS::UplinkSchedWindowTimer (void)
 {
-
   NS_LOG (LOG_DEBUG, "Window Reset at " << (Simulator::Now ()).As (Time::S));
 
   uint32_t min_bw = 0;
@@ -172,22 +167,24 @@ UplinkSchedulerMBQoS::UplinkSchedWindowTimer (void)
       return;
     }
 
-  std::vector<SSRecord*> *ssRecords = GetBs ()->GetSSManager ()->GetSSRecords ();
+  std::vector<SSRecord*>* ssRecords = GetBs ()->GetSSManager ()->GetSSRecords ();
 
   // For each SS
-  for (std::vector<SSRecord*>::iterator iter = ssRecords->begin (); iter != ssRecords->end (); ++iter)
+  for (std::vector<SSRecord*>::iterator iter = ssRecords->begin (); iter != ssRecords->end ();
+       ++iter)
     {
-      SSRecord *ssRecord = *iter;
+      SSRecord* ssRecord = *iter;
       std::vector<ServiceFlow*> serviceFlows = ssRecord->GetServiceFlows (ServiceFlow::SF_TYPE_ALL);
 
       // For each flow
-      for (std::vector<ServiceFlow*>::iterator iter2 = serviceFlows.begin (); iter2 != serviceFlows.end (); ++iter2)
+      for (std::vector<ServiceFlow*>::iterator iter2 = serviceFlows.begin ();
+           iter2 != serviceFlows.end (); ++iter2)
         {
-          ServiceFlow *serviceFlow = *iter2;
-          if ((serviceFlow->GetSchedulingType () == ServiceFlow::SF_TYPE_RTPS) || (serviceFlow->GetSchedulingType ()
-                                                                                   == ServiceFlow::SF_TYPE_NRTPS))
+          ServiceFlow* serviceFlow = *iter2;
+          if ((serviceFlow->GetSchedulingType () == ServiceFlow::SF_TYPE_RTPS)
+              || (serviceFlow->GetSchedulingType () == ServiceFlow::SF_TYPE_NRTPS))
             {
-              min_bw = (int) ceil (serviceFlow->GetMinReservedTrafficRate ());
+              min_bw = (int)ceil (serviceFlow->GetMinReservedTrafficRate ());
 
               // This way we can compensate flows which did not get min_bw in the previous window
               if ((serviceFlow->GetRecord ()->GetBacklogged () > 0)
@@ -195,11 +192,13 @@ UplinkSchedulerMBQoS::UplinkSchedWindowTimer (void)
                 {
                   serviceFlow->GetRecord ()->UpdateBwSinceLastExpiry (-min_bw);
 
-                  // if backlogged < granted_bw then we don't need to provide granted_bw + min_bw in next window, but backlogged + min_bw
+                  // if backlogged < granted_bw then we don't need to provide granted_bw + min_bw in
+                  // next window, but backlogged + min_bw
                   if (serviceFlow->GetRecord ()->GetBacklogged ()
                       < (serviceFlow->GetRecord ()->GetBwSinceLastExpiry ()))
                     {
-                      serviceFlow->GetRecord ()->SetBwSinceLastExpiry (-serviceFlow->GetRecord ()->GetBacklogged ());
+                      serviceFlow->GetRecord ()->SetBwSinceLastExpiry (
+                          -serviceFlow->GetRecord ()->GetBacklogged ());
                     }
                 }
               else
@@ -228,10 +227,11 @@ UplinkSchedulerMBQoS::Schedule (void)
 
   AllocateInitialRangingInterval (symbolsToAllocation, availableSymbols);
 
-  std::vector<SSRecord*> *ssRecords = GetBs ()->GetSSManager ()->GetSSRecords ();
-  for (std::vector<SSRecord*>::iterator iter = ssRecords->begin (); iter != ssRecords->end (); ++iter)
+  std::vector<SSRecord*>* ssRecords = GetBs ()->GetSSManager ()->GetSSRecords ();
+  for (std::vector<SSRecord*>::iterator iter = ssRecords->begin (); iter != ssRecords->end ();
+       ++iter)
     {
-      SSRecord *ssRecord = *iter;
+      SSRecord* ssRecord = *iter;
 
       if (ssRecord->GetIsBroadcastSS ())
         {
@@ -241,7 +241,8 @@ UplinkSchedulerMBQoS::Schedule (void)
       OfdmUlMapIe ulMapIe;
       ulMapIe.SetCid (cid);
 
-      if (ssRecord->GetPollForRanging () && ssRecord->GetRangingStatus () == WimaxNetDevice::RANGING_STATUS_CONTINUE)
+      if (ssRecord->GetPollForRanging ()
+          && ssRecord->GetRangingStatus () == WimaxNetDevice::RANGING_STATUS_CONTINUE)
         {
           // SS's ranging is not yet complete
           // allocating invited initial ranging interval
@@ -263,23 +264,24 @@ UplinkSchedulerMBQoS::Schedule (void)
           WimaxPhy::ModulationType modulationType = ssRecord->GetModulationType ();
 
           // need to update because modulation/FEC to UIUC mapping may vary over time
-          ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (modulationType,
-                                                                                 WimaxNetDevice::DIRECTION_UPLINK));
+          ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (
+              modulationType, WimaxNetDevice::DIRECTION_UPLINK));
 
           // establish service flows for SS
           if (ssRecord->GetRangingStatus () == WimaxNetDevice::RANGING_STATUS_SUCCESS
               && !ssRecord->GetAreServiceFlowsAllocated ())
             {
-
-              // allocating grant (with arbitrary size) to allow SS to send DSA messages DSA-REQ and DSA-ACK
-              // only one DSA allocation per frame
+              // allocating grant (with arbitrary size) to allow SS to send DSA messages DSA-REQ and
+              // DSA-ACK only one DSA allocation per frame
               if (!allocationForDsa)
                 {
-                  allocationSize = GetBs ()->GetPhy ()->GetNrSymbols (sizeof(DsaReq), modulationType);
+                  allocationSize
+                      = GetBs ()->GetPhy ()->GetNrSymbols (sizeof (DsaReq), modulationType);
 
                   if (availableSymbols >= allocationSize)
                     {
-                      AddUplinkAllocation (ulMapIe, allocationSize, symbolsToAllocation, availableSymbols);
+                      AddUplinkAllocation (ulMapIe, allocationSize, symbolsToAllocation,
+                                           availableSymbols);
                       allocationForDsa = true;
                     }
                   else
@@ -293,36 +295,40 @@ UplinkSchedulerMBQoS::Schedule (void)
               // all service flows associated to SS are established now
 
               /* Implementation of uplink scheduler
-               * [1] Freitag, J.; da Fonseca, N.L.S., "Uplink Scheduling with Quality of Service in IEEE 802.16 Networks,"
-               * Global Telecommunications Conference, 2007. GLOBECOM '07. IEEE , vol., no., pp.2503-2508, 26-30 Nov. 2007
-               * URL: http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4411386&isnumber=4410910 */
+               * [1] Freitag, J.; da Fonseca, N.L.S., "Uplink Scheduling with Quality of Service in
+               * IEEE 802.16 Networks," Global Telecommunications Conference, 2007. GLOBECOM '07.
+               * IEEE , vol., no., pp.2503-2508, 26-30 Nov. 2007 URL:
+               * http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4411386&isnumber=4410910 */
 
               // Step 1
               if (availableSymbols)
                 {
-                  /*allocating grants for data transmission for UGS flows (Data Grant Burst Type IEs, 6.3.7.4.3.3)
-                   (grant has been referred by different names e.g. transmission opportunity, slot,         uplink allocation, etc)*/
+                  /*allocating grants for data transmission for UGS flows (Data Grant Burst Type
+                   IEs, 6.3.7.4.3.3) (grant has been referred by different names e.g. transmission
+                   opportunity, slot,         uplink allocation, etc)*/
                   if (ssRecord->GetHasServiceFlowUgs ())
                     {
-                      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " offering be unicast polling");
+                      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)
+                                          << " offering be unicast polling");
                       // Recover period interval information for UGS flow
                       Time frame_duration = GetBs ()->GetPhy ()->GetFrameDuration ();
-                      Time
-                        timestamp =
-                        (*(ssRecord->GetServiceFlows (ServiceFlow::SF_TYPE_UGS).begin ()))->GetRecord ()->GetLastGrantTime ()
-                        + MilliSeconds ((*(ssRecord->GetServiceFlows (ServiceFlow::SF_TYPE_UGS).begin ()))->GetUnsolicitedGrantInterval ());
+                      Time timestamp
+                          = (*(ssRecord->GetServiceFlows (ServiceFlow::SF_TYPE_UGS).begin ()))
+                                ->GetRecord ()
+                                ->GetLastGrantTime ()
+                            + MilliSeconds (
+                                (*(ssRecord->GetServiceFlows (ServiceFlow::SF_TYPE_UGS).begin ()))
+                                    ->GetUnsolicitedGrantInterval ());
 
                       int64_t frame = ((timestamp - Simulator::Now ()) / frame_duration).GetHigh ();
 
                       if (frame <= 1)
                         {
                           // UGS Grants
-                          // It is not necessary to enqueue UGS grants once it is periodically served
-                          ServiceUnsolicitedGrants (ssRecord,
-                                                    ServiceFlow::SF_TYPE_UGS,
-                                                    ulMapIe,
-                                                    modulationType,
-                                                    symbolsToAllocation,
+                          // It is not necessary to enqueue UGS grants once it is periodically
+                          // served
+                          ServiceUnsolicitedGrants (ssRecord, ServiceFlow::SF_TYPE_UGS, ulMapIe,
+                                                    modulationType, symbolsToAllocation,
                                                     availableSymbols);
                         }
                     }
@@ -330,31 +336,38 @@ UplinkSchedulerMBQoS::Schedule (void)
                   // enqueue allocate unicast polls for rtPS flows if bandwidth is available
                   if (ssRecord->GetHasServiceFlowRtps ())
                     {
-                      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " offering rtps unicast polling");
-                      Ptr<UlJob> jobRTPSPoll = CreateUlJob (ssRecord, ServiceFlow::SF_TYPE_RTPS, UNICAST_POLLING);
+                      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)
+                                          << " offering rtps unicast polling");
+                      Ptr<UlJob> jobRTPSPoll
+                          = CreateUlJob (ssRecord, ServiceFlow::SF_TYPE_RTPS, UNICAST_POLLING);
                       EnqueueJob (UlJob::HIGH, jobRTPSPoll);
                     }
 
                   if (ssRecord->GetHasServiceFlowNrtps ())
                     {
-                      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " offering nrtps unicast polling");
+                      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)
+                                          << " offering nrtps unicast polling");
                       // allocate unicast polls for nrtPS flows if bandwidth is available
-                      Ptr<UlJob> jobNRTPSPoll = CreateUlJob (ssRecord, ServiceFlow::SF_TYPE_NRTPS, UNICAST_POLLING);
+                      Ptr<UlJob> jobNRTPSPoll
+                          = CreateUlJob (ssRecord, ServiceFlow::SF_TYPE_NRTPS, UNICAST_POLLING);
                       EnqueueJob (UlJob::HIGH, jobNRTPSPoll);
                     }
 
                   if (ssRecord->GetHasServiceFlowBe ())
                     {
-                      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " offering be unicast polling");
+                      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)
+                                          << " offering be unicast polling");
                       // finally allocate unicast polls for BE flows if bandwidth is available
-                      Ptr<UlJob> jobBEPoll = CreateUlJob (ssRecord, ServiceFlow::SF_TYPE_BE, UNICAST_POLLING);
+                      Ptr<UlJob> jobBEPoll
+                          = CreateUlJob (ssRecord, ServiceFlow::SF_TYPE_BE, UNICAST_POLLING);
                       EnqueueJob (UlJob::HIGH, jobBEPoll);
                     }
                 }
             }
         }
     }
-  NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)<< " high queue has " << m_uplinkJobs_high.size ()<< " jobs - after sched");
+  NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " high queue has "
+                      << m_uplinkJobs_high.size () << " jobs - after sched");
 
   uint32_t availableSymbolsAux = availableSymbols;
   uint32_t symbolsUsed = 0;
@@ -369,75 +382,63 @@ UplinkSchedulerMBQoS::Schedule (void)
   CheckMinimumBandwidth (availableSymbolsAux);
 
   // Scheduling high priority queue
-  NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)<< " high queue has " << m_uplinkJobs_high.size ()<< " jobs");
+  NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " high queue has "
+                      << m_uplinkJobs_high.size () << " jobs");
   while ((availableSymbols) && (!m_uplinkJobs_high.empty ()))
     {
-
       Ptr<UlJob> job = m_uplinkJobs_high.front ();
       OfdmUlMapIe ulMapIe;
-      SSRecord * ssRecord = job->GetSsRecord ();
+      SSRecord* ssRecord = job->GetSsRecord ();
       enum ServiceFlow::SchedulingType schedulingType = job->GetSchedulingType ();
 
       Cid cid = ssRecord->GetBasicCid ();
       ulMapIe.SetCid (cid);
       WimaxPhy::ModulationType modulationType = ssRecord->GetModulationType ();
       // need to update because modulation/FEC to UIUC mapping may vary over time
-      ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (modulationType,
-                                                                             WimaxNetDevice::DIRECTION_UPLINK));
+      ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (
+          modulationType, WimaxNetDevice::DIRECTION_UPLINK));
 
       ReqType reqType = job->GetType ();
 
       if (reqType == UNICAST_POLLING)
         {
-          ServiceUnsolicitedGrants (ssRecord,
-                                    schedulingType,
-                                    ulMapIe,
-                                    modulationType,
-                                    symbolsToAllocation,
-                                    availableSymbols);
+          ServiceUnsolicitedGrants (ssRecord, schedulingType, ulMapIe, modulationType,
+                                    symbolsToAllocation, availableSymbols);
         }
       else if (reqType == DATA)
         {
-          ServiceFlow *serviceFlow = job->GetServiceFlow ();
+          ServiceFlow* serviceFlow = job->GetServiceFlow ();
           uint32_t allocSizeBytes = job->GetSize ();
-          ServiceBandwidthRequestsBytes (serviceFlow,
-                                         schedulingType,
-                                         ulMapIe,
-                                         modulationType,
-                                         symbolsToAllocation,
-                                         availableSymbols,
-                                         allocSizeBytes);
+          ServiceBandwidthRequestsBytes (serviceFlow, schedulingType, ulMapIe, modulationType,
+                                         symbolsToAllocation, availableSymbols, allocSizeBytes);
         }
       m_uplinkJobs_high.pop_front ();
     }
 
-  NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)<< " interqueue has " << m_uplinkJobs_inter.size ()<< " jobs");
+  NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " interqueue has "
+                      << m_uplinkJobs_inter.size () << " jobs");
   /* Scheduling intermediate priority queue */
   while ((availableSymbols) && (!m_uplinkJobs_inter.empty ()))
     {
-      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)<< " Scheduling interqueue");
+      NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " Scheduling interqueue");
       Ptr<UlJob> job = m_uplinkJobs_inter.front ();
       OfdmUlMapIe ulMapIe;
-      SSRecord * ssRecord = job->GetSsRecord ();
+      SSRecord* ssRecord = job->GetSsRecord ();
       enum ServiceFlow::SchedulingType schedulingType = job->GetSchedulingType ();
 
       Cid cid = ssRecord->GetBasicCid ();
       ulMapIe.SetCid (cid);
       WimaxPhy::ModulationType modulationType = ssRecord->GetModulationType ();
       // need to update because modulation/FEC to UIUC mapping may vary over time
-      ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (modulationType,
-                                                                             WimaxNetDevice::DIRECTION_UPLINK));
+      ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (
+          modulationType, WimaxNetDevice::DIRECTION_UPLINK));
 
       ReqType reqType = job->GetType ();
 
       if (reqType == DATA)
         {
-          ServiceBandwidthRequests (ssRecord,
-                                    schedulingType,
-                                    ulMapIe,
-                                    modulationType,
-                                    symbolsToAllocation,
-                                    availableSymbols);
+          ServiceBandwidthRequests (ssRecord, schedulingType, ulMapIe, modulationType,
+                                    symbolsToAllocation, availableSymbols);
         }
       else
         {
@@ -449,29 +450,24 @@ UplinkSchedulerMBQoS::Schedule (void)
   /* Scheduling low priority queue */
   while ((availableSymbols) && (!m_uplinkJobs_low.empty ()))
     {
-
       Ptr<UlJob> job = m_uplinkJobs_low.front ();
       OfdmUlMapIe ulMapIe;
-      SSRecord * ssRecord = job->GetSsRecord ();
+      SSRecord* ssRecord = job->GetSsRecord ();
       enum ServiceFlow::SchedulingType schedulingType = job->GetSchedulingType ();
 
       Cid cid = ssRecord->GetBasicCid ();
       ulMapIe.SetCid (cid);
       WimaxPhy::ModulationType modulationType = ssRecord->GetModulationType ();
       // need to update because modulation/FEC to UIUC mapping may vary over time
-      ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (modulationType,
-                                                                             WimaxNetDevice::DIRECTION_UPLINK));
+      ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (
+          modulationType, WimaxNetDevice::DIRECTION_UPLINK));
 
       ReqType reqType = job->GetType ();
 
       if (reqType == DATA)
         {
-          ServiceBandwidthRequests (ssRecord,
-                                    schedulingType,
-                                    ulMapIe,
-                                    modulationType,
-                                    symbolsToAllocation,
-                                    availableSymbols);
+          ServiceBandwidthRequests (ssRecord, schedulingType, ulMapIe, modulationType,
+                                    symbolsToAllocation, availableSymbols);
         }
       else
         {
@@ -491,15 +487,16 @@ UplinkSchedulerMBQoS::Schedule (void)
   GetBs ()->GetBandwidthManager ()->SetSubframeRatio ();
 }
 
-bool UplinkSchedulerMBQoS::ServiceBandwidthRequestsBytes (ServiceFlow *serviceFlow,
-                                                          enum ServiceFlow::SchedulingType schedulingType, OfdmUlMapIe &ulMapIe,
-                                                          const WimaxPhy::ModulationType modulationType,
-                                                          uint32_t &symbolsToAllocation, uint32_t &availableSymbols, uint32_t allocationSizeBytes)
+bool
+UplinkSchedulerMBQoS::ServiceBandwidthRequestsBytes (
+    ServiceFlow* serviceFlow, enum ServiceFlow::SchedulingType schedulingType, OfdmUlMapIe& ulMapIe,
+    const WimaxPhy::ModulationType modulationType, uint32_t& symbolsToAllocation,
+    uint32_t& availableSymbols, uint32_t allocationSizeBytes)
 {
   uint32_t allocSizeBytes = allocationSizeBytes;
   uint32_t allocSizeSymbols = 0;
 
-  ServiceFlowRecord *record = serviceFlow->GetRecord ();
+  ServiceFlowRecord* record = serviceFlow->GetRecord ();
 
   uint32_t requiredBandwidth = record->GetRequestedBandwidth ();
 
@@ -514,16 +511,13 @@ bool UplinkSchedulerMBQoS::ServiceBandwidthRequestsBytes (ServiceFlow *serviceFl
 
       if (availableSymbols >= allocSizeSymbols)
         {
-          NS_LOG_DEBUG (
-            "At " << Simulator::Now ().As (Time::S)<<" BS uplink scheduler, "
-                  << serviceFlow->GetSchedulingTypeStr ()
-                  << " allocation, size: " << allocSizeSymbols << " symbols"
-                  << ", CID: "
-                  << serviceFlow->GetConnection ()->GetCid ()
-                  << ", SFID: " << serviceFlow->GetSfid ()
-                  << ", bw requested: " << record->GetRequestedBandwidth ()
-                  << ", bw granted: " << allocSizeBytes
-                  << std::endl);
+          NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " BS uplink scheduler, "
+                              << serviceFlow->GetSchedulingTypeStr ()
+                              << " allocation, size: " << allocSizeSymbols << " symbols"
+                              << ", CID: " << serviceFlow->GetConnection ()->GetCid ()
+                              << ", SFID: " << serviceFlow->GetSfid ()
+                              << ", bw requested: " << record->GetRequestedBandwidth ()
+                              << ", bw granted: " << allocSizeBytes << std::endl);
 
           record->UpdateGrantedBandwidthTemp (allocSizeBytes);
           record->UpdateGrantedBandwidth (allocSizeBytes);
@@ -531,10 +525,9 @@ bool UplinkSchedulerMBQoS::ServiceBandwidthRequestsBytes (ServiceFlow *serviceFl
 
           record->UpdateBwSinceLastExpiry (allocSizeBytes);
 
-
-          AddUplinkAllocation (ulMapIe, allocSizeSymbols, symbolsToAllocation,
-                               availableSymbols);
-        } else
+          AddUplinkAllocation (ulMapIe, allocSizeSymbols, symbolsToAllocation, availableSymbols);
+        }
+      else
         {
           return false;
         }
@@ -543,10 +536,10 @@ bool UplinkSchedulerMBQoS::ServiceBandwidthRequestsBytes (ServiceFlow *serviceFl
 }
 
 uint32_t
-UplinkSchedulerMBQoS::CountSymbolsQueue (std::list<Ptr<UlJob> > jobs)
+UplinkSchedulerMBQoS::CountSymbolsQueue (std::list<Ptr<UlJob>> jobs)
 {
   uint32_t symbols = 0;
-  for (std::list<Ptr<UlJob> >::iterator iter = jobs.begin (); iter != jobs.end (); ++iter)
+  for (std::list<Ptr<UlJob>>::iterator iter = jobs.begin (); iter != jobs.end (); ++iter)
     {
       Ptr<UlJob> job = *iter;
 
@@ -557,9 +550,10 @@ UplinkSchedulerMBQoS::CountSymbolsQueue (std::list<Ptr<UlJob> > jobs)
 }
 
 Ptr<UlJob>
-UplinkSchedulerMBQoS::CreateUlJob (SSRecord *ssRecord, enum ServiceFlow::SchedulingType schedType, ReqType reqType)
+UplinkSchedulerMBQoS::CreateUlJob (SSRecord* ssRecord, enum ServiceFlow::SchedulingType schedType,
+                                   ReqType reqType)
 {
-  Ptr<UlJob> job = CreateObject <UlJob> ();
+  Ptr<UlJob> job = CreateObject<UlJob> ();
   job->SetSsRecord (ssRecord);
   job->SetSchedulingType (schedType);
   job->SetServiceFlow (*(ssRecord->GetServiceFlows (schedType).begin ()));
@@ -570,8 +564,8 @@ UplinkSchedulerMBQoS::CreateUlJob (SSRecord *ssRecord, enum ServiceFlow::Schedul
 uint32_t
 UplinkSchedulerMBQoS::CountSymbolsJobs (Ptr<UlJob> job)
 {
-  SSRecord *ssRecord = job->GetSsRecord ();
-  ServiceFlow *serviceFlow = job->GetServiceFlow ();
+  SSRecord* ssRecord = job->GetSsRecord ();
+  ServiceFlow* serviceFlow = job->GetServiceFlow ();
   uint32_t allocationSize = 0;
 
   if (job->GetType () == UNICAST_POLLING)
@@ -589,8 +583,9 @@ UplinkSchedulerMBQoS::CountSymbolsJobs (Ptr<UlJob> job)
     {
       // if data
       uint16_t sduSize = serviceFlow->GetSduSize ();
-      ServiceFlowRecord *record = serviceFlow->GetRecord ();
-      uint32_t requiredBandwidth = record->GetRequestedBandwidth () - record->GetGrantedBandwidth ();
+      ServiceFlowRecord* record = serviceFlow->GetRecord ();
+      uint32_t requiredBandwidth
+          = record->GetRequestedBandwidth () - record->GetGrantedBandwidth ();
       if (requiredBandwidth > 0)
         {
           WimaxPhy::ModulationType modulationType = ssRecord->GetModulationType ();
@@ -601,7 +596,8 @@ UplinkSchedulerMBQoS::CountSymbolsJobs (Ptr<UlJob> job)
             }
           else
             {
-              allocationSize = GetBs ()->GetPhy ()->GetNrSymbols (requiredBandwidth, modulationType);
+              allocationSize
+                  = GetBs ()->GetPhy ()->GetNrSymbols (requiredBandwidth, modulationType);
             }
         }
     }
@@ -646,12 +642,12 @@ UplinkSchedulerMBQoS::DequeueJob (UlJob::JobPriority priority)
 }
 
 void
-UplinkSchedulerMBQoS::CheckDeadline (uint32_t &availableSymbols)
+UplinkSchedulerMBQoS::CheckDeadline (uint32_t& availableSymbols)
 {
   // for each request in the imermediate queue
   if (m_uplinkJobs_inter.size () > 0)
     {
-      std::list<Ptr<UlJob> >::iterator iter = m_uplinkJobs_inter.begin ();
+      std::list<Ptr<UlJob>>::iterator iter = m_uplinkJobs_inter.begin ();
 
       while (iter != m_uplinkJobs_inter.end () && availableSymbols)
         {
@@ -667,38 +663,40 @@ UplinkSchedulerMBQoS::CheckDeadline (uint32_t &availableSymbols)
 
               NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S) << " reserved traffic rate: "
                                   << job->GetServiceFlow ()->GetMinReservedTrafficRate ()
-                                  <<" deadline: "<<job->GetDeadline ().As (Time::S) << " frame start: "<<GetBs ()->m_frameStartTime.As (Time::S)
-                                  <<" frame duration: "<< frame_duration );
+                                  << " deadline: " << job->GetDeadline ().As (Time::S)
+                                  << " frame start: " << GetBs ()->m_frameStartTime.As (Time::S)
+                                  << " frame duration: " << frame_duration);
 
               // should be schedule in this frame to max latency
               if (frame >= 3)
                 {
-
                   if (availableSymbols)
                     {
-                      uint32_t availableBytes =  GetBs ()->GetPhy ()->GetNrBytes (availableSymbols,job->GetSsRecord ()->GetModulationType ());
+                      uint32_t availableBytes = GetBs ()->GetPhy ()->GetNrBytes (
+                          availableSymbols, job->GetSsRecord ()->GetModulationType ());
                       uint32_t allocationSize = job->GetSize ();
                       if (allocationSize > availableBytes)
                         {
                           allocationSize = availableBytes;
                         }
 
-
                       if (allocationSize == 0)
                         {
                           continue;
                         }
 
-                      uint32_t symbolsToAllocate = GetBs ()->GetPhy ()->GetNrSymbols (allocationSize, job->GetSsRecord ()->GetModulationType ());
+                      uint32_t symbolsToAllocate = GetBs ()->GetPhy ()->GetNrSymbols (
+                          allocationSize, job->GetSsRecord ()->GetModulationType ());
                       if (symbolsToAllocate > availableSymbols)
                         {
                           symbolsToAllocate = availableSymbols;
-                          allocationSize = GetBs ()->GetPhy ()->GetNrBytes (symbolsToAllocate,job->GetSsRecord ()->GetModulationType ());
+                          allocationSize = GetBs ()->GetPhy ()->GetNrBytes (
+                              symbolsToAllocate, job->GetSsRecord ()->GetModulationType ());
                         }
 
                       job->SetSize (job->GetSize () - allocationSize);
 
-                      Ptr<UlJob> newJob =  CreateObject<UlJob> ();
+                      Ptr<UlJob> newJob = CreateObject<UlJob> ();
                       // Record data in job
                       newJob->SetSsRecord (job->GetSsRecord ());
                       newJob->SetServiceFlow (job->GetServiceFlow ());
@@ -717,7 +715,6 @@ UplinkSchedulerMBQoS::CheckDeadline (uint32_t &availableSymbols)
                         {
                           m_uplinkJobs_inter.remove (job);
                         }
-
                     }
                 }
               else
@@ -734,36 +731,42 @@ UplinkSchedulerMBQoS::CheckDeadline (uint32_t &availableSymbols)
 }
 
 void
-UplinkSchedulerMBQoS::CheckMinimumBandwidth (uint32_t &availableSymbols)
+UplinkSchedulerMBQoS::CheckMinimumBandwidth (uint32_t& availableSymbols)
 {
-  std::list<Ptr<PriorityUlJob> > priorityUlJobs;
+  std::list<Ptr<PriorityUlJob>> priorityUlJobs;
 
   // For each connection of type rtPS or nrtPS
-  std::vector<SSRecord*> *ssRecords = GetBs ()->GetSSManager ()->GetSSRecords ();
-  for (std::vector<SSRecord*>::iterator iter = ssRecords->begin (); iter != ssRecords->end (); ++iter)
+  std::vector<SSRecord*>* ssRecords = GetBs ()->GetSSManager ()->GetSSRecords ();
+  for (std::vector<SSRecord*>::iterator iter = ssRecords->begin (); iter != ssRecords->end ();
+       ++iter)
     {
-      SSRecord *ssRecord = *iter;
+      SSRecord* ssRecord = *iter;
       std::vector<ServiceFlow*> serviceFlows = ssRecord->GetServiceFlows (ServiceFlow::SF_TYPE_ALL);
-      for (std::vector<ServiceFlow*>::iterator iter2 = serviceFlows.begin (); iter2 != serviceFlows.end (); ++iter2)
+      for (std::vector<ServiceFlow*>::iterator iter2 = serviceFlows.begin ();
+           iter2 != serviceFlows.end (); ++iter2)
         {
-          ServiceFlow *serviceFlow = *iter2;
-          if (serviceFlow->GetSchedulingType () == ServiceFlow::SF_TYPE_RTPS || serviceFlow->GetSchedulingType ()
-              == ServiceFlow::SF_TYPE_NRTPS)
+          ServiceFlow* serviceFlow = *iter2;
+          if (serviceFlow->GetSchedulingType () == ServiceFlow::SF_TYPE_RTPS
+              || serviceFlow->GetSchedulingType () == ServiceFlow::SF_TYPE_NRTPS)
             {
-              serviceFlow->GetRecord ()->SetBackloggedTemp (serviceFlow->GetRecord ()->GetBacklogged ());
-              serviceFlow->GetRecord ()->SetGrantedBandwidthTemp (serviceFlow->GetRecord ()->GetBwSinceLastExpiry ());
+              serviceFlow->GetRecord ()->SetBackloggedTemp (
+                  serviceFlow->GetRecord ()->GetBacklogged ());
+              serviceFlow->GetRecord ()->SetGrantedBandwidthTemp (
+                  serviceFlow->GetRecord ()->GetBwSinceLastExpiry ());
             }
         }
     }
 
   // for each request in the imermediate queue
-  for (std::list<Ptr<UlJob> >::const_iterator iter = m_uplinkJobs_inter.begin (); iter != m_uplinkJobs_inter.end (); ++iter)
+  for (std::list<Ptr<UlJob>>::const_iterator iter = m_uplinkJobs_inter.begin ();
+       iter != m_uplinkJobs_inter.end (); ++iter)
     {
       Ptr<UlJob> job = *iter;
       // SSRecord ssRecord = job->GetSsRecord();
-      ServiceFlow *serviceFlow = job->GetServiceFlow ();
-      if ((job->GetSchedulingType () == ServiceFlow::SF_TYPE_RTPS || job->GetSchedulingType ()
-           == ServiceFlow::SF_TYPE_NRTPS) && (serviceFlow->GetRecord ()->GetBacklogged () > 0))
+      ServiceFlow* serviceFlow = job->GetServiceFlow ();
+      if ((job->GetSchedulingType () == ServiceFlow::SF_TYPE_RTPS
+           || job->GetSchedulingType () == ServiceFlow::SF_TYPE_NRTPS)
+          && (serviceFlow->GetRecord ()->GetBacklogged () > 0))
         {
           uint32_t minReservedTrafficRate = serviceFlow->GetMinReservedTrafficRate ();
           uint32_t grantedBandwidth = serviceFlow->GetRecord ()->GetBwSinceLastExpiry ();
@@ -778,7 +781,7 @@ UplinkSchedulerMBQoS::CheckMinimumBandwidth (uint32_t &availableSymbols)
           else
             {
               uint32_t allocationSize = serviceFlow->GetRecord ()->GetRequestedBandwidth ()
-                - serviceFlow->GetRecord ()->GetGrantedBandwidth ();
+                                        - serviceFlow->GetRecord ()->GetGrantedBandwidth ();
               uint32_t sduSize = serviceFlow->GetSduSize ();
 
               if (allocationSize > 0)
@@ -790,12 +793,13 @@ UplinkSchedulerMBQoS::CheckMinimumBandwidth (uint32_t &availableSymbols)
                     }
                 }
               int priority = serviceFlow->GetRecord ()->GetBackloggedTemp ()
-                - (serviceFlow->GetRecord ()->GetGrantedBandwidthTemp () - minReservedTrafficRate);
+                             - (serviceFlow->GetRecord ()->GetGrantedBandwidthTemp ()
+                                - minReservedTrafficRate);
               priorityUlJob->SetPriority (priority);
-              serviceFlow->GetRecord ()->SetGrantedBandwidthTemp (serviceFlow->GetRecord ()->GetGrantedBandwidthTemp ()
-                                                                  + allocationSize);
-              serviceFlow->GetRecord ()->SetBackloggedTemp (serviceFlow->GetRecord ()->GetBackloggedTemp ()
-                                                            - allocationSize);
+              serviceFlow->GetRecord ()->SetGrantedBandwidthTemp (
+                  serviceFlow->GetRecord ()->GetGrantedBandwidthTemp () + allocationSize);
+              serviceFlow->GetRecord ()->SetBackloggedTemp (
+                  serviceFlow->GetRecord ()->GetBackloggedTemp () - allocationSize);
             }
 
           priorityUlJobs.push_back (priorityUlJob);
@@ -804,7 +808,8 @@ UplinkSchedulerMBQoS::CheckMinimumBandwidth (uint32_t &availableSymbols)
 
   priorityUlJobs.sort (SortProcessPtr ());
 
-  for (std::list<Ptr<PriorityUlJob> >::const_iterator iter = priorityUlJobs.begin (); iter != priorityUlJobs.end (); ++iter)
+  for (std::list<Ptr<PriorityUlJob>>::const_iterator iter = priorityUlJobs.begin ();
+       iter != priorityUlJobs.end (); ++iter)
     {
       Ptr<PriorityUlJob> priorityUlJob = *iter;
       Ptr<UlJob> job_priority = priorityUlJob->GetUlJob ();
@@ -820,26 +825,29 @@ UplinkSchedulerMBQoS::CheckMinimumBandwidth (uint32_t &availableSymbols)
 }
 
 void
-UplinkSchedulerMBQoS::ServiceUnsolicitedGrants (const SSRecord *ssRecord,
+UplinkSchedulerMBQoS::ServiceUnsolicitedGrants (const SSRecord* ssRecord,
                                                 enum ServiceFlow::SchedulingType schedulingType,
-                                                OfdmUlMapIe &ulMapIe,
+                                                OfdmUlMapIe& ulMapIe,
                                                 const WimaxPhy::ModulationType modulationType,
-                                                uint32_t &symbolsToAllocation,
-                                                uint32_t &availableSymbols)
+                                                uint32_t& symbolsToAllocation,
+                                                uint32_t& availableSymbols)
 {
   uint32_t allocationSize = 0; // size in symbols
   uint8_t uiuc = ulMapIe.GetUiuc (); // SS's burst profile
   std::vector<ServiceFlow*> serviceFlows = ssRecord->GetServiceFlows (schedulingType);
 
-  for (std::vector<ServiceFlow*>::iterator iter = serviceFlows.begin (); iter != serviceFlows.end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = serviceFlows.begin ();
+       iter != serviceFlows.end (); ++iter)
     {
-      ServiceFlow *serviceFlow = *iter;
+      ServiceFlow* serviceFlow = *iter;
 
-      /* in case of rtPS, nrtPS and BE, allocating unicast polls for bandwidth requests (Request IEs, 6.3.7.4.3.1).
-       in case of UGS, allocating grants for data transmission (Data Grant Burst Type IEs, 6.3.7.4.3.3) (grant has
-       been referred in this code by different names e.g. transmission opportunity, slot, allocation, etc) */
+      /* in case of rtPS, nrtPS and BE, allocating unicast polls for bandwidth requests (Request
+       IEs, 6.3.7.4.3.1). in case of UGS, allocating grants for data transmission (Data Grant Burst
+       Type IEs, 6.3.7.4.3.3) (grant has been referred in this code by different names e.g.
+       transmission opportunity, slot, allocation, etc) */
 
-      allocationSize = GetBs ()->GetBandwidthManager ()->CalculateAllocationSize (ssRecord, serviceFlow);
+      allocationSize
+          = GetBs ()->GetBandwidthManager ()->CalculateAllocationSize (ssRecord, serviceFlow);
 
       if (availableSymbols < allocationSize)
         {
@@ -851,7 +859,8 @@ UplinkSchedulerMBQoS::ServiceUnsolicitedGrants (const SSRecord *ssRecord,
           ulMapIe.SetStartTime (symbolsToAllocation);
           if (serviceFlow->GetSchedulingType () != ServiceFlow::SF_TYPE_UGS)
             {
-              // special burst profile with most robust modulation type is used for unicast polls (Request IEs)
+              // special burst profile with most robust modulation type is used for unicast polls
+              // (Request IEs)
               ulMapIe.SetUiuc (OfdmUlBurstProfile::UIUC_REQ_REGION_FULL);
             }
         }
@@ -862,15 +871,19 @@ UplinkSchedulerMBQoS::ServiceUnsolicitedGrants (const SSRecord *ssRecord,
 
       if (serviceFlow->GetSchedulingType () == ServiceFlow::SF_TYPE_UGS)
         {
-          NS_LOG_DEBUG ("BS uplink scheduler, UGS allocation, size: " << allocationSize << " symbols");
+          NS_LOG_DEBUG ("BS uplink scheduler, UGS allocation, size: " << allocationSize
+                                                                      << " symbols");
         }
       else
         {
-          NS_LOG_DEBUG ("BS uplink scheduler, " << serviceFlow->GetSchedulingTypeStr () << " unicast poll, size: "
-                                                << allocationSize << " symbols" << ", modulation: BPSK 1/2");
+          NS_LOG_DEBUG ("BS uplink scheduler, " << serviceFlow->GetSchedulingTypeStr ()
+                                                << " unicast poll, size: " << allocationSize
+                                                << " symbols"
+                                                << ", modulation: BPSK 1/2");
         }
 
-      NS_LOG_DEBUG (", CID: " << serviceFlow->GetConnection ()->GetCid () << ", SFID: " << serviceFlow->GetSfid ());
+      NS_LOG_DEBUG (", CID: " << serviceFlow->GetConnection ()->GetCid ()
+                              << ", SFID: " << serviceFlow->GetSfid ());
 
       serviceFlow->GetRecord ()->SetLastGrantTime (Simulator::Now ());
       AddUplinkAllocation (ulMapIe, allocationSize, symbolsToAllocation, availableSymbols);
@@ -879,23 +892,20 @@ UplinkSchedulerMBQoS::ServiceUnsolicitedGrants (const SSRecord *ssRecord,
 }
 
 void
-UplinkSchedulerMBQoS::ServiceBandwidthRequests (const SSRecord *ssRecord,
+UplinkSchedulerMBQoS::ServiceBandwidthRequests (const SSRecord* ssRecord,
                                                 enum ServiceFlow::SchedulingType schedulingType,
-                                                OfdmUlMapIe &ulMapIe,
+                                                OfdmUlMapIe& ulMapIe,
                                                 const WimaxPhy::ModulationType modulationType,
-                                                uint32_t &symbolsToAllocation,
-                                                uint32_t &availableSymbols)
+                                                uint32_t& symbolsToAllocation,
+                                                uint32_t& availableSymbols)
 {
   std::vector<ServiceFlow*> serviceFlows = ssRecord->GetServiceFlows (schedulingType);
 
-  for (std::vector<ServiceFlow*>::iterator iter = serviceFlows.begin (); iter != serviceFlows.end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = serviceFlows.begin ();
+       iter != serviceFlows.end (); ++iter)
     {
-      if (!ServiceBandwidthRequests (*iter,
-                                     schedulingType,
-                                     ulMapIe,
-                                     modulationType,
-                                     symbolsToAllocation,
-                                     availableSymbols))
+      if (!ServiceBandwidthRequests (*iter, schedulingType, ulMapIe, modulationType,
+                                     symbolsToAllocation, availableSymbols))
         {
           break;
         }
@@ -903,18 +913,18 @@ UplinkSchedulerMBQoS::ServiceBandwidthRequests (const SSRecord *ssRecord,
 }
 
 bool
-UplinkSchedulerMBQoS::ServiceBandwidthRequests (ServiceFlow *serviceFlow,
+UplinkSchedulerMBQoS::ServiceBandwidthRequests (ServiceFlow* serviceFlow,
                                                 enum ServiceFlow::SchedulingType schedulingType,
-                                                OfdmUlMapIe &ulMapIe,
+                                                OfdmUlMapIe& ulMapIe,
                                                 const WimaxPhy::ModulationType modulationType,
-                                                uint32_t &symbolsToAllocation,
-                                                uint32_t &availableSymbols)
+                                                uint32_t& symbolsToAllocation,
+                                                uint32_t& availableSymbols)
 {
   uint32_t allocSizeBytes = 0;
   uint32_t allocSizeSymbols = 0;
   uint16_t sduSize = 0;
 
-  ServiceFlowRecord *record = serviceFlow->GetRecord ();
+  ServiceFlowRecord* record = serviceFlow->GetRecord ();
   sduSize = serviceFlow->GetSduSize ();
 
   uint32_t requiredBandwidth = record->GetRequestedBandwidth () - record->GetGrantedBandwidth ();
@@ -925,7 +935,6 @@ UplinkSchedulerMBQoS::ServiceBandwidthRequests (ServiceFlow *serviceFlow,
           // if SDU size is mentioned, allocate grant of that size
           allocSizeBytes = sduSize;
           allocSizeSymbols = GetBs ()->GetPhy ()->GetNrSymbols (sduSize, modulationType);
-
         }
       else
         {
@@ -935,10 +944,13 @@ UplinkSchedulerMBQoS::ServiceBandwidthRequests (ServiceFlow *serviceFlow,
 
       if (availableSymbols >= allocSizeSymbols)
         {
-          NS_LOG_DEBUG ("BS uplink scheduler, " << serviceFlow->GetSchedulingTypeStr () << " allocation, size: "
-                                                << allocSizeSymbols << " symbols" << ", CID: " << serviceFlow->GetConnection ()->GetCid () << ", SFID: "
-                                                << serviceFlow->GetSfid () << ", bw requested: " << record->GetRequestedBandwidth () << ", bw granted: "
-                                                << record->GetGrantedBandwidth ());
+          NS_LOG_DEBUG ("BS uplink scheduler, "
+                        << serviceFlow->GetSchedulingTypeStr ()
+                        << " allocation, size: " << allocSizeSymbols << " symbols"
+                        << ", CID: " << serviceFlow->GetConnection ()->GetCid ()
+                        << ", SFID: " << serviceFlow->GetSfid ()
+                        << ", bw requested: " << record->GetRequestedBandwidth ()
+                        << ", bw granted: " << record->GetGrantedBandwidth ());
 
           record->UpdateGrantedBandwidth (allocSizeBytes);
 
@@ -965,15 +977,19 @@ UplinkSchedulerMBQoS::ServiceBandwidthRequests (ServiceFlow *serviceFlow,
 }
 
 void
-UplinkSchedulerMBQoS::AllocateInitialRangingInterval (uint32_t &symbolsToAllocation, uint32_t &availableSymbols)
+UplinkSchedulerMBQoS::AllocateInitialRangingInterval (uint32_t& symbolsToAllocation,
+                                                      uint32_t& availableSymbols)
 {
-  Time ssUlStartTime = Seconds (CalculateAllocationStartTime () * GetBs ()->GetPsDuration ().GetSeconds ());
+  Time ssUlStartTime
+      = Seconds (CalculateAllocationStartTime () * GetBs ()->GetPsDuration ().GetSeconds ());
   SetNrIrOppsAllocated (GetBs ()->GetLinkManager ()->CalculateRangingOppsToAllocate ());
   uint32_t allocationSize = GetNrIrOppsAllocated () * GetBs ()->GetRangReqOppSize ();
   Time timeSinceLastIrInterval = Simulator::Now () - GetTimeStampIrInterval ();
 
-  // adding one frame because may be the time has not elapsed now but will elapse before the next frame is sent
-  if (timeSinceLastIrInterval + GetBs ()->GetPhy ()->GetFrameDuration () > GetBs ()->GetInitialRangingInterval ()
+  // adding one frame because may be the time has not elapsed now but will elapse before the next
+  // frame is sent
+  if (timeSinceLastIrInterval + GetBs ()->GetPhy ()->GetFrameDuration ()
+          > GetBs ()->GetInitialRangingInterval ()
       && availableSymbols >= allocationSize)
     {
       SetIsIrIntrvlAllocated (true);
@@ -982,15 +998,18 @@ UplinkSchedulerMBQoS::AllocateInitialRangingInterval (uint32_t &symbolsToAllocat
       ulMapIeIr.SetStartTime (symbolsToAllocation);
       ulMapIeIr.SetUiuc (OfdmUlBurstProfile::UIUC_INITIAL_RANGING);
 
-      NS_LOG_DEBUG ("BS uplink scheduler, initial ranging allocation, size: " << allocationSize << " symbols"
-                                                                              << ", modulation: BPSK 1/2" );
+      NS_LOG_DEBUG ("BS uplink scheduler, initial ranging allocation, size: "
+                    << allocationSize << " symbols"
+                    << ", modulation: BPSK 1/2");
 
       // marking start and end of each TO, only for debugging
       for (uint8_t i = 0; i < GetNrIrOppsAllocated (); i++)
         {
-          GetBs ()->MarkRangingOppStart (ssUlStartTime + Seconds (symbolsToAllocation
-                                                                  * GetBs ()->GetSymbolDuration ().GetSeconds ()) + Seconds (i * GetBs ()->GetRangReqOppSize ()
-                                                                                                                             * GetBs ()->GetSymbolDuration ().GetSeconds ()));
+          GetBs ()->MarkRangingOppStart (
+              ssUlStartTime
+              + Seconds (symbolsToAllocation * GetBs ()->GetSymbolDuration ().GetSeconds ())
+              + Seconds (i * GetBs ()->GetRangReqOppSize ()
+                         * GetBs ()->GetSymbolDuration ().GetSeconds ()));
         }
 
       AddUplinkAllocation (ulMapIeIr, allocationSize, symbolsToAllocation, availableSymbols);
@@ -999,13 +1018,14 @@ UplinkSchedulerMBQoS::AllocateInitialRangingInterval (uint32_t &symbolsToAllocat
 }
 
 void
-UplinkSchedulerMBQoS::SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *serviceFlow)
+UplinkSchedulerMBQoS::SetupServiceFlow (SSRecord* ssRecord, ServiceFlow* serviceFlow)
 {
   uint8_t delayNrFrames = 1;
   uint32_t bitsPerSecond = serviceFlow->GetMinReservedTrafficRate ();
   WimaxPhy::ModulationType modulation;
-  uint32_t bytesPerFrame =
-    (uint32_t ((double)(bitsPerSecond) * GetBs ()->GetPhy ()->GetFrameDuration ().GetSeconds ())) / 8;
+  uint32_t bytesPerFrame
+      = (uint32_t ((double)(bitsPerSecond)*GetBs ()->GetPhy ()->GetFrameDuration ().GetSeconds ()))
+        / 8;
   uint32_t frameDurationMSec = GetBs ()->GetPhy ()->GetFrameDuration ().GetMilliSeconds ();
 
   switch (serviceFlow->GetSchedulingType ())
@@ -1027,7 +1047,7 @@ UplinkSchedulerMBQoS::SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *service
 
         if (toleratedJitter > frameDurationMSec)
           {
-            delayNrFrames = (uint8_t)(toleratedJitter / frameDurationMSec);
+            delayNrFrames = (uint8_t) (toleratedJitter / frameDurationMSec);
           }
 
         uint16_t interval = delayNrFrames * frameDurationMSec;
@@ -1056,18 +1076,19 @@ UplinkSchedulerMBQoS::SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *service
     }
 }
 
-uint32_t UplinkSchedulerMBQoS::GetPendingSize (ServiceFlow* serviceFlow)
+uint32_t
+UplinkSchedulerMBQoS::GetPendingSize (ServiceFlow* serviceFlow)
 {
   uint32_t size = 0;
-  std::list<Ptr <PriorityUlJob> > priorityUlJobs;
+  std::list<Ptr<PriorityUlJob>> priorityUlJobs;
 
   // for each request in the imermediate queue
-  for (std::list<Ptr<UlJob> >::const_iterator iter = m_uplinkJobs_inter.begin (); iter
-       != m_uplinkJobs_inter.end (); ++iter)
+  for (std::list<Ptr<UlJob>>::const_iterator iter = m_uplinkJobs_inter.begin ();
+       iter != m_uplinkJobs_inter.end (); ++iter)
     {
       Ptr<UlJob> job = *iter;
 
-      ServiceFlow *serviceFlowJob = job->GetServiceFlow ();
+      ServiceFlow* serviceFlowJob = job->GetServiceFlow ();
 
       if (serviceFlowJob == serviceFlow)
         {
@@ -1078,13 +1099,14 @@ uint32_t UplinkSchedulerMBQoS::GetPendingSize (ServiceFlow* serviceFlow)
 }
 
 void
-UplinkSchedulerMBQoS::ProcessBandwidthRequest (const BandwidthRequestHeader &bwRequestHdr)
+UplinkSchedulerMBQoS::ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr)
 {
   // Enqueue requests for uplink scheduler.
-  Ptr<UlJob> job = CreateObject <UlJob> ();
-  Ptr<WimaxConnection> connection = GetBs ()->GetConnectionManager ()->GetConnection (bwRequestHdr.GetCid ());
-  SSRecord *ssRecord = GetBs ()->GetSSManager ()->GetSSRecord (connection->GetCid ());
-  ServiceFlow *serviceFlow = connection->GetServiceFlow ();
+  Ptr<UlJob> job = CreateObject<UlJob> ();
+  Ptr<WimaxConnection> connection
+      = GetBs ()->GetConnectionManager ()->GetConnection (bwRequestHdr.GetCid ());
+  SSRecord* ssRecord = GetBs ()->GetSSManager ()->GetSSRecord (connection->GetCid ());
+  ServiceFlow* serviceFlow = connection->GetServiceFlow ();
 
   uint32_t size = bwRequestHdr.GetBr ();
   uint32_t pendingSize = GetPendingSize (serviceFlow);
@@ -1103,13 +1125,16 @@ UplinkSchedulerMBQoS::ProcessBandwidthRequest (const BandwidthRequestHeader &bwR
       return;
     }
 
-
   Time deadline = DetermineDeadline (serviceFlow);
   Time currentTime = Simulator::Now ();
   Time period = deadline; // So that deadline is properly updated..
 
-  NS_LOG_DEBUG ("At "<<Simulator::Now ().As (Time::S)<<" at BS uplink scheduler, processing bandwidth request from." <<
-                ssRecord->GetMacAddress () << " and sf " << serviceFlow->GetSchedulingType () <<" with deadline in " << deadline.As (Time::S) << " and size " << size << " aggreg size " << bwRequestHdr.GetBr ());
+  NS_LOG_DEBUG ("At " << Simulator::Now ().As (Time::S)
+                      << " at BS uplink scheduler, processing bandwidth request from."
+                      << ssRecord->GetMacAddress () << " and sf "
+                      << serviceFlow->GetSchedulingType () << " with deadline in "
+                      << deadline.As (Time::S) << " and size " << size << " aggreg size "
+                      << bwRequestHdr.GetBr ());
 
   // Record data in job
   job->SetSsRecord (ssRecord);
@@ -1143,7 +1168,7 @@ UplinkSchedulerMBQoS::ProcessBandwidthRequest (const BandwidthRequestHeader &bwR
  * Calculate Deadline of requests according to QoS parameter
  * */
 Time
-UplinkSchedulerMBQoS::DetermineDeadline (ServiceFlow *serviceFlow)
+UplinkSchedulerMBQoS::DetermineDeadline (ServiceFlow* serviceFlow)
 {
   uint32_t latency = serviceFlow->GetMaximumLatency ();
   Time lastGrantTime = serviceFlow->GetRecord ()->GetLastGrantTime ();
@@ -1152,7 +1177,7 @@ UplinkSchedulerMBQoS::DetermineDeadline (ServiceFlow *serviceFlow)
 }
 
 void
-UplinkSchedulerMBQoS::OnSetRequestedBandwidth (ServiceFlowRecord *sfr)
+UplinkSchedulerMBQoS::OnSetRequestedBandwidth (ServiceFlowRecord* sfr)
 {
   // virtual function on UplinkScheduler
   // this is not necessary on this implementation

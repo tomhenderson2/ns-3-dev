@@ -21,70 +21,70 @@
 
 #include "ht-capabilities.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 HtCapabilities::HtCapabilities ()
-  : m_ldpc (0),
-    m_supportedChannelWidth (0),
-    m_smPowerSave (0),
-    m_greenField (0),
-    m_shortGuardInterval20 (0),
-    m_shortGuardInterval40 (0),
-    m_txStbc (0),
-    m_rxStbc (0),
-    m_htDelayedBlockAck (0),
-    m_maxAmsduLength (0),
-    m_dssMode40 (0),
-    m_psmpSupport (0),
-    m_fortyMhzIntolerant (0),
-    m_lsigProtectionSupport (0),
-    m_maxAmpduLengthExponent (0),
-    m_minMpduStartSpace (0),
-    m_ampduReserved (0),
-    m_reservedMcsSet1 (0),
-    m_rxHighestSupportedDataRate (0),
-    m_reservedMcsSet2 (0),
-    m_txMcsSetDefined (0),
-    m_txRxMcsSetUnequal (0),
-    m_txMaxNSpatialStreams (0),
-    m_txUnequalModulation (0),
-    m_reservedMcsSet3 (0),
-    m_pco (0),
-    m_pcoTransitionTime (0),
-    m_reservedExtendedCapabilities (0),
-    m_mcsFeedback (0),
-    m_htcSupport (0),
-    m_reverseDirectionResponder (0),
-    m_reservedExtendedCapabilities2 (0),
-    m_implicitRxBfCapable (0),
-    m_rxStaggeredSoundingCapable (0),
-    m_txStaggeredSoundingCapable (0),
-    m_rxNdpCapable (0),
-    m_txNdpCapable (0),
-    m_implicitTxBfCapable (0),
-    m_calibration (0),
-    m_explicitCsiTxBfCapable (0),
-    m_explicitNoncompressedSteeringCapable (0),
-    m_explicitCompressedSteeringCapable (0),
-    m_explicitTxBfCsiFeedback (0),
-    m_explicitNoncompressedBfFeedbackCapable (0),
-    m_explicitCompressedBfFeedbackCapable (0),
-    m_minimalGrouping (0),
-    m_csiNBfAntennasSupported (0),
-    m_noncompressedSteeringNBfAntennasSupported (0),
-    m_compressedSteeringNBfAntennasSupported (0),
-    m_csiMaxNRowsBfSupported (0),
-    m_channelEstimationCapability (0),
-    m_reservedTxBf (0),
-    m_antennaSelectionCapability (0),
-    m_explicitCsiFeedbackBasedTxASelCapable (0),
-    m_antennaIndicesFeedbackBasedTxASelCapable (0),
-    m_explicitCsiFeedbackCapable (0),
-    m_antennaIndicesFeedbackCapable (0),
-    m_rxASelCapable (0),
-    m_txSoundingPpdusCapable (0),
-    m_reservedASel (0),
-    m_htSupported (0)
+    : m_ldpc (0)
+    , m_supportedChannelWidth (0)
+    , m_smPowerSave (0)
+    , m_greenField (0)
+    , m_shortGuardInterval20 (0)
+    , m_shortGuardInterval40 (0)
+    , m_txStbc (0)
+    , m_rxStbc (0)
+    , m_htDelayedBlockAck (0)
+    , m_maxAmsduLength (0)
+    , m_dssMode40 (0)
+    , m_psmpSupport (0)
+    , m_fortyMhzIntolerant (0)
+    , m_lsigProtectionSupport (0)
+    , m_maxAmpduLengthExponent (0)
+    , m_minMpduStartSpace (0)
+    , m_ampduReserved (0)
+    , m_reservedMcsSet1 (0)
+    , m_rxHighestSupportedDataRate (0)
+    , m_reservedMcsSet2 (0)
+    , m_txMcsSetDefined (0)
+    , m_txRxMcsSetUnequal (0)
+    , m_txMaxNSpatialStreams (0)
+    , m_txUnequalModulation (0)
+    , m_reservedMcsSet3 (0)
+    , m_pco (0)
+    , m_pcoTransitionTime (0)
+    , m_reservedExtendedCapabilities (0)
+    , m_mcsFeedback (0)
+    , m_htcSupport (0)
+    , m_reverseDirectionResponder (0)
+    , m_reservedExtendedCapabilities2 (0)
+    , m_implicitRxBfCapable (0)
+    , m_rxStaggeredSoundingCapable (0)
+    , m_txStaggeredSoundingCapable (0)
+    , m_rxNdpCapable (0)
+    , m_txNdpCapable (0)
+    , m_implicitTxBfCapable (0)
+    , m_calibration (0)
+    , m_explicitCsiTxBfCapable (0)
+    , m_explicitNoncompressedSteeringCapable (0)
+    , m_explicitCompressedSteeringCapable (0)
+    , m_explicitTxBfCsiFeedback (0)
+    , m_explicitNoncompressedBfFeedbackCapable (0)
+    , m_explicitCompressedBfFeedbackCapable (0)
+    , m_minimalGrouping (0)
+    , m_csiNBfAntennasSupported (0)
+    , m_noncompressedSteeringNBfAntennasSupported (0)
+    , m_compressedSteeringNBfAntennasSupported (0)
+    , m_csiMaxNRowsBfSupported (0)
+    , m_channelEstimationCapability (0)
+    , m_reservedTxBf (0)
+    , m_antennaSelectionCapability (0)
+    , m_explicitCsiFeedbackBasedTxASelCapable (0)
+    , m_antennaIndicesFeedbackBasedTxASelCapable (0)
+    , m_explicitCsiFeedbackCapable (0)
+    , m_antennaIndicesFeedbackCapable (0)
+    , m_rxASelCapable (0)
+    , m_txSoundingPpdusCapable (0)
+    , m_reservedASel (0)
+    , m_htSupported (0)
 {
   for (uint8_t i = 0; i < MAX_SUPPORTED_MCS; i++)
     {
@@ -183,7 +183,7 @@ HtCapabilities::SetTxRxMcsSetUnequal (uint8_t txRxMcsSetUnequal)
 void
 HtCapabilities::SetTxMaxNSpatialStreams (uint8_t maxTxSpatialStreams)
 {
-  m_txMaxNSpatialStreams = maxTxSpatialStreams - 1; //0 for 1 SS, 1 for 2 SSs, etc
+  m_txMaxNSpatialStreams = maxTxSpatialStreams - 1; // 0 for 1 SS, 1 for 2 SSs, etc
 }
 
 void
@@ -255,7 +255,7 @@ HtCapabilities::GetRxHighestSupportedAntennas (void) const
 uint8_t
 HtCapabilities::GetInformationFieldSize () const
 {
-  //we should not be here if HT is not supported
+  // we should not be here if HT is not supported
   NS_ASSERT (m_htSupported > 0);
   return 26;
 }
@@ -332,7 +332,7 @@ uint8_t
 HtCapabilities::GetAmpduParameters (void) const
 {
   uint8_t val = 0;
-  val |=  m_maxAmpduLengthExponent & 0x03;
+  val |= m_maxAmpduLengthExponent & 0x03;
   val |= (m_minMpduStartSpace & 0x1b) << 2;
   val |= (m_ampduReserved & 0xe0) << 5;
   return val;
@@ -389,7 +389,7 @@ HtCapabilities::GetSupportedMcsSet2 (void) const
 
   for (uint64_t i = 13; i > 0; i--)
     {
-      val = (val << 1) | ( m_rxMcsBitmask[i + 63] & 0x01);
+      val = (val << 1) | (m_rxMcsBitmask[i + 63] & 0x01);
     }
   return val;
 }
@@ -505,7 +505,7 @@ HtCapabilities::SerializeInformationField (Buffer::Iterator start) const
 {
   if (m_htSupported == 1)
     {
-      //write the corresponding value for each bit
+      // write the corresponding value for each bit
       start.WriteHtolsbU16 (GetHtCapabilitiesInfo ());
       start.WriteU8 (GetAmpduParameters ());
       start.WriteHtolsbU64 (GetSupportedMcsSet1 ());
@@ -517,8 +517,7 @@ HtCapabilities::SerializeInformationField (Buffer::Iterator start) const
 }
 
 uint8_t
-HtCapabilities::DeserializeInformationField (Buffer::Iterator start,
-                                             uint8_t length)
+HtCapabilities::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
 {
   Buffer::Iterator i = start;
   uint16_t htinfo = i.ReadLsbtohU16 ();
@@ -537,11 +536,10 @@ HtCapabilities::DeserializeInformationField (Buffer::Iterator start,
   return length;
 }
 
-std::ostream &
-operator << (std::ostream &os, const HtCapabilities &htcapabilities)
+std::ostream&
+operator<< (std::ostream& os, const HtCapabilities& htcapabilities)
 {
-  os << bool (htcapabilities.GetLdpc ())
-     << "|" << bool (htcapabilities.GetSupportedChannelWidth ())
+  os << bool (htcapabilities.GetLdpc ()) << "|" << bool (htcapabilities.GetSupportedChannelWidth ())
      << "|" << bool (htcapabilities.GetShortGuardInterval20 ()) << "|";
   for (uint8_t i = 0; i < MAX_SUPPORTED_MCS; i++)
     {
@@ -550,4 +548,4 @@ operator << (std::ostream &os, const HtCapabilities &htcapabilities)
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

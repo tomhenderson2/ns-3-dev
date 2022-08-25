@@ -24,8 +24,8 @@
 #include "energy-model-helper.h"
 #include "ns3/node.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup energy
  * \brief Creates a RvBatteryModel object.
@@ -37,16 +37,15 @@ public:
   RvBatteryModelHelper ();
   ~RvBatteryModelHelper ();
 
-  void Set (std::string name, const AttributeValue &v);
+  void Set (std::string name, const AttributeValue& v);
 
 private:
   virtual Ptr<EnergySource> DoInstall (Ptr<Node> node) const;
 
 private:
   ObjectFactory m_rvBatteryModel; //!< RV Battery factory
-
 };
 
 } // namespace ns3
 
-#endif  /* RV_BATTERY_MODEL_HELPER_H */
+#endif /* RV_BATTERY_MODEL_HELPER_H */

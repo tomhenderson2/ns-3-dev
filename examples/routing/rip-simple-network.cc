@@ -50,26 +50,28 @@
 //    the Echo Reply is unable to reach the sender.
 // Examining the .pcap files with Wireshark can confirm this effect.
 
-
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
-#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-routing-table-entry.h"
+#include "ns3/ipv4-static-routing-helper.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("RipSimpleRouting");
 
-void TearDownLink (Ptr<Node> nodeA, Ptr<Node> nodeB, uint32_t interfaceA, uint32_t interfaceB)
+void
+TearDownLink (Ptr<Node> nodeA, Ptr<Node> nodeB, uint32_t interfaceA, uint32_t interfaceB)
 {
   nodeA->GetObject<Ipv4> ()->SetDown (interfaceA);
   nodeB->GetObject<Ipv4> ()->SetDown (interfaceB);
 }
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
   bool printRoutingTables = false;
@@ -78,9 +80,12 @@ int main (int argc, char **argv)
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("verbose", "turn on log components", verbose);
-  cmd.AddValue ("printRoutingTables", "Print routing tables at 30, 60 and 90 seconds", printRoutingTables);
+  cmd.AddValue ("printRoutingTables", "Print routing tables at 30, 60 and 90 seconds",
+                printRoutingTables);
   cmd.AddValue ("showPings", "Show Ping6 reception", showPings);
-  cmd.AddValue ("splitHorizonStrategy", "Split Horizon strategy to use (NoSplitHorizon, SplitHorizon, PoisonReverse)", SplitHorizon);
+  cmd.AddValue ("splitHorizonStrategy",
+                "Split Horizon strategy to use (NoSplitHorizon, SplitHorizon, PoisonReverse)",
+                SplitHorizon);
   cmd.Parse (argc, argv);
 
   if (verbose)
@@ -131,7 +136,6 @@ int main (int argc, char **argv)
   NodeContainer routers (a, b, c, d);
   NodeContainer nodes (src, dst);
 
-
   NS_LOG_INFO ("Create channels.");
   CsmaHelper csma;
   csma.SetChannelAttribute ("DataRate", DataRateValue (5000000));
@@ -158,8 +162,8 @@ int main (int argc, char **argv)
 
   Ipv4ListRoutingHelper listRH;
   listRH.Add (ripRouting, 0);
-//  Ipv4StaticRoutingHelper staticRh;
-//  listRH.Add (staticRh, 5);
+  //  Ipv4StaticRoutingHelper staticRh;
+  //  listRH.Add (staticRh, 5);
 
   InternetStackHelper internet;
   internet.SetIpv6StackInstall (false);
@@ -200,10 +204,12 @@ int main (int argc, char **argv)
   Ipv4InterfaceContainer iic7 = ipv4.Assign (ndc7);
 
   Ptr<Ipv4StaticRouting> staticRouting;
-  staticRouting = Ipv4RoutingHelper::GetRouting <Ipv4StaticRouting> (src->GetObject<Ipv4> ()->GetRoutingProtocol ());
-  staticRouting->SetDefaultRoute ("10.0.0.2", 1 );
-  staticRouting = Ipv4RoutingHelper::GetRouting <Ipv4StaticRouting> (dst->GetObject<Ipv4> ()->GetRoutingProtocol ());
-  staticRouting->SetDefaultRoute ("10.0.6.1", 1 );
+  staticRouting = Ipv4RoutingHelper::GetRouting<Ipv4StaticRouting> (
+      src->GetObject<Ipv4> ()->GetRoutingProtocol ());
+  staticRouting->SetDefaultRoute ("10.0.0.2", 1);
+  staticRouting = Ipv4RoutingHelper::GetRouting<Ipv4StaticRouting> (
+      dst->GetObject<Ipv4> ()->GetRoutingProtocol ());
+  staticRouting->SetDefaultRoute ("10.0.6.1", 1);
 
   if (printRoutingTables)
     {
@@ -255,4 +261,3 @@ int main (int argc, char **argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

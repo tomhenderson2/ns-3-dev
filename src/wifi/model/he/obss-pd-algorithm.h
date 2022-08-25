@@ -21,12 +21,12 @@
 #ifndef OBSS_PD_ALGORITHM_H
 #define OBSS_PD_ALGORITHM_H
 
+#include "he-configuration.h"
 #include "ns3/object.h"
 #include "ns3/traced-callback.h"
-#include "he-configuration.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 struct HeSigAParameters;
 
 class WifiNetDevice;
@@ -80,7 +80,8 @@ public:
    * \param [in] txPowerMaxDbmSiso The SISO TX power restricted level (dBm)
    * \param [in] txPowerMaxDbmMimo The MIMO TX power restricted level (dBm)
    */
-  typedef void (* ResetTracedCallback)(uint8_t bssColor, double rssiDbm, bool powerRestricted, double txPowerMaxDbmSiso, double txPowerMaxDbmMimo);
+  typedef void (*ResetTracedCallback) (uint8_t bssColor, double rssiDbm, bool powerRestricted,
+                                       double txPowerMaxDbmSiso, double txPowerMaxDbmMimo);
 
   /**
    * \param level the current OBSS PD level in dBm
@@ -91,14 +92,13 @@ public:
    */
   double GetObssPdLevel (void) const;
 
-
 protected:
   void DoDispose (void) override;
 
   Ptr<WifiNetDevice> m_device; ///< Pointer to the WifiNetDevice
 
 private:
-  double m_obssPdLevel;    ///< Current OBSS PD level (dBm)
+  double m_obssPdLevel; ///< Current OBSS PD level (dBm)
   double m_obssPdLevelMin; ///< Minimum OBSS PD level (dBm)
   double m_obssPdLevelMax; ///< Maximum OBSS PD level (dBm)
   double m_txPowerRefSiso; ///< SISO reference TX power level (dBm)
@@ -107,9 +107,9 @@ private:
   /**
    * TracedCallback signature for PHY reset events.
    */
-  TracedCallback<uint8_t, double, bool, double, double>  m_resetEvent;
+  TracedCallback<uint8_t, double, bool, double, double> m_resetEvent;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* OBSS_PD_ALGORITHM_H */

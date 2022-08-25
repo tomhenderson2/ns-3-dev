@@ -20,20 +20,19 @@
  *          Gustavo J. A. M. Carneiro <gjc@inescporto.pt>
  */
 
-
 #ifndef OLSR_REPOSITORIES_H
 #define OLSR_REPOSITORIES_H
-
-#include <set>
-#include <vector>
 
 #include "ns3/ipv4-address.h"
 #include "ns3/nstime.h"
 
-namespace ns3 {
-namespace olsr {
+#include <set>
+#include <vector>
 
-
+namespace ns3
+{
+namespace olsr
+{
 /// \ingroup olsr
 /// An Interface Association Tuple.
 struct IfaceAssocTuple
@@ -47,17 +46,15 @@ struct IfaceAssocTuple
 };
 
 static inline bool
-operator == (const IfaceAssocTuple &a, const IfaceAssocTuple &b)
+operator== (const IfaceAssocTuple& a, const IfaceAssocTuple& b)
 {
-  return (a.ifaceAddr == b.ifaceAddr
-          && a.mainAddr == b.mainAddr);
+  return (a.ifaceAddr == b.ifaceAddr && a.mainAddr == b.mainAddr);
 }
 
 static inline std::ostream&
-operator << (std::ostream &os, const IfaceAssocTuple &tuple)
+operator<< (std::ostream& os, const IfaceAssocTuple& tuple)
 {
-  os << "IfaceAssocTuple(ifaceAddr=" << tuple.ifaceAddr
-     << ", mainAddr=" << tuple.mainAddr
+  os << "IfaceAssocTuple(ifaceAddr=" << tuple.ifaceAddr << ", mainAddr=" << tuple.mainAddr
      << ", time=" << tuple.time << ")";
   return os;
 }
@@ -79,21 +76,17 @@ struct LinkTuple
 };
 
 static inline bool
-operator == (const LinkTuple &a, const LinkTuple &b)
+operator== (const LinkTuple& a, const LinkTuple& b)
 {
-  return (a.localIfaceAddr == b.localIfaceAddr
-          && a.neighborIfaceAddr == b.neighborIfaceAddr);
+  return (a.localIfaceAddr == b.localIfaceAddr && a.neighborIfaceAddr == b.neighborIfaceAddr);
 }
 
 static inline std::ostream&
-operator << (std::ostream &os, const LinkTuple &tuple)
+operator<< (std::ostream& os, const LinkTuple& tuple)
 {
   os << "LinkTuple(localIfaceAddr=" << tuple.localIfaceAddr
-     << ", neighborIfaceAddr=" << tuple.neighborIfaceAddr
-     << ", symTime=" << tuple.symTime
-     << ", asymTime=" << tuple.asymTime
-     << ", expTime=" << tuple.time
-     << ")";
+     << ", neighborIfaceAddr=" << tuple.neighborIfaceAddr << ", symTime=" << tuple.symTime
+     << ", asymTime=" << tuple.asymTime << ", expTime=" << tuple.time << ")";
   return os;
 }
 
@@ -109,24 +102,24 @@ struct NeighborTuple
     STATUS_NOT_SYM = 0, // "not symmetric"
     STATUS_SYM = 1, // "symmetric"
   } status; //!< Status of the link.
-  /// A value between 0 and 7 specifying the node's willingness to carry traffic on behalf of other nodes.
+  /// A value between 0 and 7 specifying the node's willingness to carry traffic on behalf of other
+  /// nodes.
   uint8_t willingness;
 };
 
 static inline bool
-operator == (const NeighborTuple &a, const NeighborTuple &b)
+operator== (const NeighborTuple& a, const NeighborTuple& b)
 {
-  return (a.neighborMainAddr == b.neighborMainAddr
-          && a.status == b.status
+  return (a.neighborMainAddr == b.neighborMainAddr && a.status == b.status
           && a.willingness == b.willingness);
 }
 
 static inline std::ostream&
-operator << (std::ostream &os, const NeighborTuple &tuple)
+operator<< (std::ostream& os, const NeighborTuple& tuple)
 {
   os << "NeighborTuple(neighborMainAddr=" << tuple.neighborMainAddr
      << ", status=" << (tuple.status == NeighborTuple::STATUS_SYM ? "SYM" : "NOT_SYM")
-     << ", willingness=" << (int) tuple.willingness << ")";
+     << ", willingness=" << (int)tuple.willingness << ")";
   return os;
 }
 
@@ -143,20 +136,18 @@ struct TwoHopNeighborTuple
 };
 
 static inline std::ostream&
-operator << (std::ostream &os, const TwoHopNeighborTuple &tuple)
+operator<< (std::ostream& os, const TwoHopNeighborTuple& tuple)
 {
   os << "TwoHopNeighborTuple(neighborMainAddr=" << tuple.neighborMainAddr
      << ", twoHopNeighborAddr=" << tuple.twoHopNeighborAddr
-     << ", expirationTime=" << tuple.expirationTime
-     << ")";
+     << ", expirationTime=" << tuple.expirationTime << ")";
   return os;
 }
 
 static inline bool
-operator == (const TwoHopNeighborTuple &a, const TwoHopNeighborTuple &b)
+operator== (const TwoHopNeighborTuple& a, const TwoHopNeighborTuple& b)
 {
-  return (a.neighborMainAddr == b.neighborMainAddr
-          && a.twoHopNeighborAddr == b.twoHopNeighborAddr);
+  return (a.neighborMainAddr == b.neighborMainAddr && a.twoHopNeighborAddr == b.twoHopNeighborAddr);
 }
 
 /// \ingroup olsr
@@ -170,14 +161,13 @@ struct MprSelectorTuple
 };
 
 static inline bool
-operator == (const MprSelectorTuple &a, const MprSelectorTuple &b)
+operator== (const MprSelectorTuple& a, const MprSelectorTuple& b)
 {
   return (a.mainAddr == b.mainAddr);
 }
 
-
 // The type "list of interface addresses"
-//typedef std::vector<nsaddr_t> addr_list_t;
+// typedef std::vector<nsaddr_t> addr_list_t;
 
 /// \ingroup olsr
 /// A Duplicate Tuple
@@ -196,10 +186,9 @@ struct DuplicateTuple
 };
 
 static inline bool
-operator == (const DuplicateTuple &a, const DuplicateTuple &b)
+operator== (const DuplicateTuple& a, const DuplicateTuple& b)
 {
-  return (a.address == b.address
-          && a.sequenceNumber == b.sequenceNumber);
+  return (a.address == b.address && a.sequenceNumber == b.sequenceNumber);
 }
 
 /// \ingroup olsr
@@ -217,21 +206,18 @@ struct TopologyTuple
 };
 
 static inline bool
-operator == (const TopologyTuple &a, const TopologyTuple &b)
+operator== (const TopologyTuple& a, const TopologyTuple& b)
 {
-  return (a.destAddr == b.destAddr
-          && a.lastAddr == b.lastAddr
+  return (a.destAddr == b.destAddr && a.lastAddr == b.lastAddr
           && a.sequenceNumber == b.sequenceNumber);
 }
 
 static inline std::ostream&
-operator << (std::ostream &os, const TopologyTuple &tuple)
+operator<< (std::ostream& os, const TopologyTuple& tuple)
 {
-  os << "TopologyTuple(destAddr=" << tuple.destAddr
-     << ", lastAddr=" << tuple.lastAddr
-     << ", sequenceNumber=" << (int) tuple.sequenceNumber
-     << ", expirationTime=" << tuple.expirationTime
-     << ")";
+  os << "TopologyTuple(destAddr=" << tuple.destAddr << ", lastAddr=" << tuple.lastAddr
+     << ", sequenceNumber=" << (int)tuple.sequenceNumber
+     << ", expirationTime=" << tuple.expirationTime << ")";
   return os;
 }
 
@@ -240,22 +226,19 @@ operator << (std::ostream &os, const TopologyTuple &tuple)
 struct Association
 {
   Ipv4Address networkAddr; //!< IPv4 Network address.
-  Ipv4Mask netmask;        //!< IPv4 Network mask.
+  Ipv4Mask netmask; //!< IPv4 Network mask.
 };
 
 static inline bool
-operator == (const Association &a, const Association &b)
+operator== (const Association& a, const Association& b)
 {
-  return (a.networkAddr == b.networkAddr
-          && a.netmask == b.netmask);
+  return (a.networkAddr == b.networkAddr && a.netmask == b.netmask);
 }
 
 static inline std::ostream&
-operator << (std::ostream &os, const Association &tuple)
+operator<< (std::ostream& os, const Association& tuple)
 {
-  os << "Association(networkAddr=" << tuple.networkAddr
-     << ", netmask=" << tuple.netmask
-     << ")";
+  os << "Association(networkAddr=" << tuple.networkAddr << ", netmask=" << tuple.netmask << ")";
   return os;
 }
 
@@ -274,38 +257,33 @@ struct AssociationTuple
 };
 
 static inline bool
-operator == (const AssociationTuple &a, const AssociationTuple &b)
+operator== (const AssociationTuple& a, const AssociationTuple& b)
 {
-  return (a.gatewayAddr == b.gatewayAddr
-          && a.networkAddr == b.networkAddr
+  return (a.gatewayAddr == b.gatewayAddr && a.networkAddr == b.networkAddr
           && a.netmask == b.netmask);
 }
 
 static inline std::ostream&
-operator << (std::ostream &os, const AssociationTuple &tuple)
+operator<< (std::ostream& os, const AssociationTuple& tuple)
 {
   os << "AssociationTuple(gatewayAddr=" << tuple.gatewayAddr
-     << ", networkAddr=" << tuple.networkAddr
-     << ", netmask=" << tuple.netmask
-     << ", expirationTime=" << tuple.expirationTime
-     << ")";
+     << ", networkAddr=" << tuple.networkAddr << ", netmask=" << tuple.netmask
+     << ", expirationTime=" << tuple.expirationTime << ")";
   return os;
 }
 
+typedef std::set<Ipv4Address> MprSet; //!< MPR Set type.
+typedef std::vector<MprSelectorTuple> MprSelectorSet; //!< MPR Selector Set type.
+typedef std::vector<LinkTuple> LinkSet; //!< Link Set type.
+typedef std::vector<NeighborTuple> NeighborSet; //!< Neighbor Set type.
+typedef std::vector<TwoHopNeighborTuple> TwoHopNeighborSet; //!< 2-hop Neighbor Set type.
+typedef std::vector<TopologyTuple> TopologySet; //!< Topology Set type.
+typedef std::vector<DuplicateTuple> DuplicateSet; //!< Duplicate Set type.
+typedef std::vector<IfaceAssocTuple> IfaceAssocSet; //!< Interface Association Set type.
+typedef std::vector<AssociationTuple> AssociationSet; //!< Association Set type.
+typedef std::vector<Association> Associations; //!< Association Set type.
 
-typedef std::set<Ipv4Address>                   MprSet; //!< MPR Set type.
-typedef std::vector<MprSelectorTuple>           MprSelectorSet; //!< MPR Selector Set type.
-typedef std::vector<LinkTuple>                  LinkSet; //!< Link Set type.
-typedef std::vector<NeighborTuple>              NeighborSet; //!< Neighbor Set type.
-typedef std::vector<TwoHopNeighborTuple>        TwoHopNeighborSet; //!< 2-hop Neighbor Set type.
-typedef std::vector<TopologyTuple>              TopologySet; //!< Topology Set type.
-typedef std::vector<DuplicateTuple>             DuplicateSet; //!< Duplicate Set type.
-typedef std::vector<IfaceAssocTuple>            IfaceAssocSet; //!< Interface Association Set type.
-typedef std::vector<AssociationTuple>           AssociationSet; //!< Association Set type.
-typedef std::vector<Association>                Associations; //!< Association Set type.
-
-
-}
-}  // namespace ns3, olsr
+} // namespace olsr
+} // namespace ns3
 
 #endif /* OLSR_REPOSITORIES_H */

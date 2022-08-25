@@ -21,22 +21,24 @@
 // It outputs plots of the Frame Success Rate versus the Signal-to-noise ratio
 // for the DSSS error rate models and for every DSSS mode.
 
-#include <fstream>
-#include <cmath>
-#include "ns3/gnuplot.h"
 #include "ns3/command-line.h"
-#include "ns3/yans-error-rate-model.h"
+#include "ns3/gnuplot.h"
 #include "ns3/nist-error-rate-model.h"
 #include "ns3/table-based-error-rate-model.h"
 #include "ns3/wifi-tx-vector.h"
+#include "ns3/yans-error-rate-model.h"
+
+#include <cmath>
+#include <fstream>
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-  uint32_t FrameSize = 1500; //bytes
+  uint32_t FrameSize = 1500; // bytes
   std::ofstream file ("frame-success-rate-dsss.plt");
-  std::vector <std::string> modes;
+  std::vector<std::string> modes;
 
   modes.push_back ("DsssRate1Mbps");
   modes.push_back ("DsssRate2Mbps");
@@ -49,9 +51,9 @@ int main (int argc, char *argv[])
 
   Gnuplot plot = Gnuplot ("frame-success-rate-dsss.eps");
 
-  Ptr <YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
-  Ptr <NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
-  Ptr <TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel> ();
+  Ptr<YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
+  Ptr<NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
+  Ptr<TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel> ();
   WifiTxVector txVector;
 
   for (uint32_t i = 0; i < modes.size (); i++)
@@ -62,28 +64,31 @@ int main (int argc, char *argv[])
 
       for (double snr = -10.0; snr <= 20.0; snr += 0.1)
         {
-          double psYans = yans->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
+          double psYans = yans->GetChunkSuccessRate (WifiMode (modes[i]), txVector,
+                                                     std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (psYans < 0.0 || psYans > 1.0)
             {
-              //error
+              // error
               exit (1);
             }
-          double psNist = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
+          double psNist = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector,
+                                                     std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (psNist < 0.0 || psNist > 1.0)
             {
-              std::cout<<psNist<<std::endl;
-              //error
+              std::cout << psNist << std::endl;
+              // error
               exit (1);
             }
           if (psNist != psYans)
             {
               exit (1);
             }
-          double psTable = table->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
+          double psTable = table->GetChunkSuccessRate (WifiMode (modes[i]), txVector,
+                                                       std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (psTable < 0.0 || psTable > 1.0)
             {
               std::cout << psTable << std::endl;
-              //error
+              // error
               exit (1);
             }
           if (psTable != psYans)
@@ -98,7 +103,7 @@ int main (int argc, char *argv[])
 
   plot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
   plot.SetLegend ("SNR(dB)", "Frame Success Rate");
-  plot.SetExtra  ("set xrange [-10:20]\n\
+  plot.SetExtra ("set xrange [-10:20]\n\
 set yrange [0:1.2]\n\
 set style line 1 linewidth 5\n\
 set style line 2 linewidth 5\n\
@@ -108,7 +113,7 @@ set style line 5 linewidth 5\n\
 set style line 6 linewidth 5\n\
 set style line 7 linewidth 5\n\
 set style line 8 linewidth 5\n\
-set style increment user"                                                                                                                                                                                                                                                                                                                                   );
+set style increment user");
   plot.GenerateOutput (file);
   file.close ();
 }

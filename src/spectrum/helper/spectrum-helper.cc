@@ -18,19 +18,18 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 #include "spectrum-helper.h"
-#include <ns3/simulator.h>
+
 #include <ns3/config.h>
+#include <ns3/half-duplex-ideal-phy.h>
+#include <ns3/multi-model-spectrum-channel.h>
 #include <ns3/names.h>
+#include <ns3/simulator.h>
+#include <ns3/single-model-spectrum-channel.h>
 #include <ns3/spectrum-channel.h>
 #include <ns3/spectrum-phy.h>
-#include <ns3/single-model-spectrum-channel.h>
-#include <ns3/multi-model-spectrum-channel.h>
-#include <ns3/half-duplex-ideal-phy.h>
 
-
-namespace ns3 {
-
-
+namespace ns3
+{
 SpectrumChannelHelper
 SpectrumChannelHelper::Default (void)
 {
@@ -42,15 +41,14 @@ SpectrumChannelHelper::Default (void)
 }
 
 void
-SpectrumChannelHelper::SetChannel (std::string type,
-                                   std::string n0, const AttributeValue &v0,
-                                   std::string n1, const AttributeValue &v1,
-                                   std::string n2, const AttributeValue &v2,
-                                   std::string n3, const AttributeValue &v3,
-                                   std::string n4, const AttributeValue &v4,
-                                   std::string n5, const AttributeValue &v5,
-                                   std::string n6, const AttributeValue &v6,
-                                   std::string n7, const AttributeValue &v7)
+SpectrumChannelHelper::SetChannel (std::string type, std::string n0, const AttributeValue& v0,
+                                   std::string n1, const AttributeValue& v1, std::string n2,
+                                   const AttributeValue& v2, std::string n3,
+                                   const AttributeValue& v3, std::string n4,
+                                   const AttributeValue& v4, std::string n5,
+                                   const AttributeValue& v5, std::string n6,
+                                   const AttributeValue& v6, std::string n7,
+                                   const AttributeValue& v7)
 {
   ObjectFactory factory;
   m_channel.SetTypeId (type);
@@ -65,15 +63,12 @@ SpectrumChannelHelper::SetChannel (std::string type,
 }
 
 void
-SpectrumChannelHelper::AddPropagationLoss (std::string type,
-                                           std::string n0, const AttributeValue &v0,
-                                           std::string n1, const AttributeValue &v1,
-                                           std::string n2, const AttributeValue &v2,
-                                           std::string n3, const AttributeValue &v3,
-                                           std::string n4, const AttributeValue &v4,
-                                           std::string n5, const AttributeValue &v5,
-                                           std::string n6, const AttributeValue &v6,
-                                           std::string n7, const AttributeValue &v7)
+SpectrumChannelHelper::AddPropagationLoss (
+    std::string type, std::string n0, const AttributeValue& v0, std::string n1,
+    const AttributeValue& v1, std::string n2, const AttributeValue& v2, std::string n3,
+    const AttributeValue& v3, std::string n4, const AttributeValue& v4, std::string n5,
+    const AttributeValue& v5, std::string n6, const AttributeValue& v6, std::string n7,
+    const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (type);
@@ -89,7 +84,6 @@ SpectrumChannelHelper::AddPropagationLoss (std::string type,
   AddPropagationLoss (m);
 }
 
-
 void
 SpectrumChannelHelper::AddPropagationLoss (Ptr<PropagationLossModel> m)
 {
@@ -98,15 +92,12 @@ SpectrumChannelHelper::AddPropagationLoss (Ptr<PropagationLossModel> m)
 }
 
 void
-SpectrumChannelHelper::AddSpectrumPropagationLoss (std::string type,
-                                                   std::string n0, const AttributeValue &v0,
-                                                   std::string n1, const AttributeValue &v1,
-                                                   std::string n2, const AttributeValue &v2,
-                                                   std::string n3, const AttributeValue &v3,
-                                                   std::string n4, const AttributeValue &v4,
-                                                   std::string n5, const AttributeValue &v5,
-                                                   std::string n6, const AttributeValue &v6,
-                                                   std::string n7, const AttributeValue &v7)
+SpectrumChannelHelper::AddSpectrumPropagationLoss (
+    std::string type, std::string n0, const AttributeValue& v0, std::string n1,
+    const AttributeValue& v1, std::string n2, const AttributeValue& v2, std::string n3,
+    const AttributeValue& v3, std::string n4, const AttributeValue& v4, std::string n5,
+    const AttributeValue& v5, std::string n6, const AttributeValue& v6, std::string n7,
+    const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (type);
@@ -130,15 +121,12 @@ SpectrumChannelHelper::AddSpectrumPropagationLoss (Ptr<SpectrumPropagationLossMo
 }
 
 void
-SpectrumChannelHelper::SetPropagationDelay (std::string type,
-                                            std::string n0, const AttributeValue &v0,
-                                            std::string n1, const AttributeValue &v1,
-                                            std::string n2, const AttributeValue &v2,
-                                            std::string n3, const AttributeValue &v3,
-                                            std::string n4, const AttributeValue &v4,
-                                            std::string n5, const AttributeValue &v5,
-                                            std::string n6, const AttributeValue &v6,
-                                            std::string n7, const AttributeValue &v7)
+SpectrumChannelHelper::SetPropagationDelay (
+    std::string type, std::string n0, const AttributeValue& v0, std::string n1,
+    const AttributeValue& v1, std::string n2, const AttributeValue& v2, std::string n3,
+    const AttributeValue& v3, std::string n4, const AttributeValue& v4, std::string n5,
+    const AttributeValue& v5, std::string n6, const AttributeValue& v6, std::string n7,
+    const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (type);
@@ -164,17 +152,13 @@ SpectrumChannelHelper::Create (void) const
   return channel;
 }
 
-
 void
-SpectrumPhyHelper::SetPhy (std::string type,
-                           std::string n0, const AttributeValue &v0,
-                           std::string n1, const AttributeValue &v1,
-                           std::string n2, const AttributeValue &v2,
-                           std::string n3, const AttributeValue &v3,
-                           std::string n4, const AttributeValue &v4,
-                           std::string n5, const AttributeValue &v5,
-                           std::string n6, const AttributeValue &v6,
-                           std::string n7, const AttributeValue &v7)
+SpectrumPhyHelper::SetPhy (std::string type, std::string n0, const AttributeValue& v0,
+                           std::string n1, const AttributeValue& v1, std::string n2,
+                           const AttributeValue& v2, std::string n3, const AttributeValue& v3,
+                           std::string n4, const AttributeValue& v4, std::string n5,
+                           const AttributeValue& v5, std::string n6, const AttributeValue& v6,
+                           std::string n7, const AttributeValue& v7)
 {
   m_phy.SetTypeId (type);
   m_phy.Set (n0, v0);
@@ -186,8 +170,6 @@ SpectrumPhyHelper::SetPhy (std::string type,
   m_phy.Set (n6, v6);
   m_phy.Set (n7, v7);
 }
-
-
 
 void
 SpectrumPhyHelper::SetChannel (Ptr<SpectrumChannel> channel)
@@ -203,11 +185,10 @@ SpectrumPhyHelper::SetChannel (std::string channelName)
 }
 
 void
-SpectrumPhyHelper::SetPhyAttribute (std::string name, const AttributeValue &v)
+SpectrumPhyHelper::SetPhyAttribute (std::string name, const AttributeValue& v)
 {
   m_phy.Set (name, v);
 }
-
 
 Ptr<SpectrumPhy>
 SpectrumPhyHelper::Create (Ptr<Node> node, Ptr<NetDevice> device) const
@@ -219,6 +200,5 @@ SpectrumPhyHelper::Create (Ptr<Node> node, Ptr<NetDevice> device) const
   phy->SetDevice (device);
   return phy;
 }
-
 
 } // namespace ns3

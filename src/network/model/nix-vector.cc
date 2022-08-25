@@ -18,22 +18,22 @@
  * Authors: Josh Pelkey <jpelkey@gatech.edu>
  */
 
-#include "ns3/log.h"
-#include "ns3/fatal-error.h"
-
 #include "nix-vector.h"
 
-namespace ns3 {
+#include "ns3/fatal-error.h"
+#include "ns3/log.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("NixVector");
 
-typedef std::vector<uint32_t> NixBits_t;  //!< typedef for the nixVector
+typedef std::vector<uint32_t> NixBits_t; //!< typedef for the nixVector
 
 NixVector::NixVector ()
-  : m_nixVector (0),
-    m_used (0),
-    m_totalBitSize (0),
-    m_epoch (0)
+    : m_nixVector (0)
+    , m_used (0)
+    , m_totalBitSize (0)
+    , m_epoch (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -43,16 +43,16 @@ NixVector::~NixVector ()
   NS_LOG_FUNCTION (this);
 }
 
-NixVector::NixVector (const NixVector &o)
-  : m_nixVector (o.m_nixVector),
-    m_used (o.m_used),
-    m_totalBitSize (o.m_totalBitSize),
-    m_epoch (o.m_epoch)
+NixVector::NixVector (const NixVector& o)
+    : m_nixVector (o.m_nixVector)
+    , m_used (o.m_used)
+    , m_totalBitSize (o.m_totalBitSize)
+    , m_epoch (o.m_epoch)
 {
 }
 
-NixVector &
-NixVector::operator = (const NixVector &o)
+NixVector&
+NixVector::operator= (const NixVector& o)
 {
   if (this == &o)
     {
@@ -76,7 +76,8 @@ NixVector::Copy (void) const
 }
 
 /* For printing the nix vector */
-std::ostream & operator << (std::ostream &os, const NixVector &nix)
+std::ostream&
+operator<< (std::ostream& os, const NixVector& nix)
 {
   nix.DumpNixVector (os);
   os << " (" << nix.GetRemainingBits () << " bits left)";
@@ -155,8 +156,9 @@ NixVector::ExtractNeighborIndex (uint32_t numberOfBits)
 
   if (numberOfBits > totalRemainingBits)
     {
-      NS_FATAL_ERROR ("You've tried to extract too many bits of the Nix-vector, " << this << ". NumberBits: "
-                      << numberOfBits << " Remaining: " << totalRemainingBits);
+      NS_FATAL_ERROR ("You've tried to extract too many bits of the Nix-vector, "
+                      << this << ". NumberBits: " << numberOfBits
+                      << " Remaining: " << totalRemainingBits);
     }
 
   if (numberOfBits <= 0)
@@ -168,18 +170,18 @@ NixVector::ExtractNeighborIndex (uint32_t numberOfBits)
   // vector we need to extract which depends
   // on the number of used bits and the total
   // number of bits
-  vectorIndex = ((totalRemainingBits-1) / 32);
+  vectorIndex = ((totalRemainingBits - 1) / 32);
 
   // Next, determine if this extraction will
   // span multiple vector entries
   if (vectorIndex > 0) // we could span more than one
     {
-      if ((numberOfBits-1) > ((totalRemainingBits-1) % 32)) // we do span more than one
+      if ((numberOfBits - 1) > ((totalRemainingBits - 1) % 32)) // we do span more than one
         {
           extractedBits = m_nixVector.at (vectorIndex) << (32 - (totalRemainingBits % 32));
           extractedBits = extractedBits >> ((32 - (totalRemainingBits % 32))
                                             - (numberOfBits - (totalRemainingBits % 32)));
-          extractedBits |= (m_nixVector.at (vectorIndex-1)
+          extractedBits |= (m_nixVector.at (vectorIndex - 1)
                             >> (32 - (numberOfBits - (totalRemainingBits % 32))));
           m_used += numberOfBits;
           return extractedBits;
@@ -203,8 +205,8 @@ NixVector::GetSerializedSize (void) const
       return sizeof (m_totalBitSize);
     }
 
-  return sizeof (m_used) + sizeof (m_totalBitSize) + (sizeof (uint32_t) * m_nixVector.size ()) +
-         sizeof (m_epoch);
+  return sizeof (m_used) + sizeof (m_totalBitSize) + (sizeof (uint32_t) * m_nixVector.size ())
+         + sizeof (m_epoch);
 }
 
 uint32_t
@@ -284,7 +286,7 @@ NixVector::Deserialize (const uint32_t* buffer, uint32_t size)
 }
 
 void
-NixVector::DumpNixVector (std::ostream &os) const
+NixVector::DumpNixVector (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
 
@@ -297,7 +299,7 @@ NixVector::DumpNixVector (std::ostream &os) const
   std::vector<uint32_t>::const_reverse_iterator rIter;
   bool first = true;
 
-  for (rIter = m_nixVector.rbegin (); rIter != m_nixVector.rend (); )
+  for (rIter = m_nixVector.rbegin (); rIter != m_nixVector.rend ();)
     {
       if (m_totalBitSize % 32 != 0 && first)
         {
@@ -349,10 +351,10 @@ NixVector::BitCount (uint32_t numberOfNeighbors) const
 }
 
 void
-NixVector::PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream &os) const
+NixVector::PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << decimalNum << bitCount << &os);
-  if(decimalNum == 0)
+  if (decimalNum == 0)
     {
       for (; bitCount > 0; bitCount--)
         {
@@ -360,7 +362,7 @@ NixVector::PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream
         }
       return;
     }
-  if(decimalNum == 1)
+  if (decimalNum == 1)
     {
       for (; bitCount > 1; bitCount--)
         {
@@ -370,7 +372,7 @@ NixVector::PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream
     }
   else
     {
-      PrintDec2BinNix (decimalNum / 2,bitCount-1, os);
+      PrintDec2BinNix (decimalNum / 2, bitCount - 1, os);
       os << decimalNum % 2;
     }
 }

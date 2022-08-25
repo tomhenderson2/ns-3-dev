@@ -19,12 +19,15 @@
  */
 
 #include "ie-dot11s-metric-report.h"
+
 #include "ns3/assert.h"
 
-namespace ns3 {
-namespace dot11s {
-IeLinkMetricReport::IeLinkMetricReport () :
-  m_metric (0)
+namespace ns3
+{
+namespace dot11s
+{
+IeLinkMetricReport::IeLinkMetricReport ()
+    : m_metric (0)
 {
 }
 IeLinkMetricReport::IeLinkMetricReport (uint32_t metric)
@@ -69,22 +72,22 @@ IeLinkMetricReport::Print (std::ostream& os) const
   os << "Metric=" << m_metric;
 }
 bool
-operator== (const IeLinkMetricReport & a, const IeLinkMetricReport & b)
+operator== (const IeLinkMetricReport& a, const IeLinkMetricReport& b)
 {
   return (a.m_metric == b.m_metric);
 }
 bool
-operator< (const IeLinkMetricReport & a, const IeLinkMetricReport & b)
+operator< (const IeLinkMetricReport& a, const IeLinkMetricReport& b)
 {
   return (a.m_metric < b.m_metric);
 }
 bool
-operator> (const IeLinkMetricReport & a, const IeLinkMetricReport & b)
+operator> (const IeLinkMetricReport& a, const IeLinkMetricReport& b)
 {
   return (a.m_metric > b.m_metric);
 }
-std::ostream &
-operator << (std::ostream &os, const IeLinkMetricReport &a)
+std::ostream&
+operator<< (std::ostream& os, const IeLinkMetricReport& a)
 {
   a.Print (os);
   return os;

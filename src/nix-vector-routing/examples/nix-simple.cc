@@ -19,16 +19,16 @@
  *              Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-list-routing-helper.h"
-#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/ipv4-static-routing-helper.h"
 #include "ns3/ipv6-list-routing-helper.h"
+#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/network-module.h"
 #include "ns3/nix-vector-helper.h"
+#include "ns3/point-to-point-module.h"
 
 /**
  * This program demonstrates two types of
@@ -105,8 +105,8 @@
   Destination                   NixVector
   10.1.3.2                      101 (3 bits left)
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
-  10.1.3.2                      10.1.4.2                      10.1.4.1                        1
+  Destination                   Gateway                       Source OutputDevice 10.1.3.2 10.1.4.2
+ 10.1.4.1                        1
 
   Node: 1, Time: +8s, Local time: +8s, Nix Routing
   NixCache:
@@ -115,8 +115,8 @@
   Node: 2, Time: +8s, Local time: +8s, Nix Routing
   NixCache:
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
-  10.1.3.2                      10.1.3.2                      10.1.3.1                        1
+  Destination                   Gateway                       Source OutputDevice 10.1.3.2 10.1.3.2
+ 10.1.3.1                        1
   10.1.4.1                      10.1.4.1                      10.1.4.2                        2
 
   Node: 3, Time: +8s, Local time: +8s, Nix Routing
@@ -124,9 +124,8 @@
   Destination                   NixVector
   10.1.4.1                      010 (3 bits left)
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
-  10.1.4.1                      10.1.3.1                      10.1.3.2                        0
-   \endverbatim
+  Destination                   Gateway                       Source OutputDevice 10.1.4.1 10.1.3.1
+ 10.1.3.2                        0 \endverbatim
  *
  * Expected IPv6 Routing Path output for above
  * cases (in the output stream):
@@ -154,7 +153,7 @@
   Destination                   NixVector
   2001:3::200:ff:fe00:6         101 (3 bits left)
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
+  Destination                   Gateway                       Source OutputDevice
   2001:3::200:ff:fe00:6         fe80::200:ff:fe00:8           2001:4::200:ff:fe00:7           1
 
   Node: 1, Time: +8s, Local time: +8s, Nix Routing
@@ -164,7 +163,7 @@
   Node: 2, Time: +8s, Local time: +8s, Nix Routing
   NixCache:
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
+  Destination                   Gateway                       Source OutputDevice
   2001:3::200:ff:fe00:6         fe80::200:ff:fe00:6           fe80::200:ff:fe00:5             1
   2001:4::200:ff:fe00:7         fe80::200:ff:fe00:7           fe80::200:ff:fe00:8             2
 
@@ -173,7 +172,7 @@
   Destination                   NixVector
   2001:4::200:ff:fe00:7         010 (3 bits left)
   IpRouteCache:
-  Destination                   Gateway                       Source                        OutputDevice
+  Destination                   Gateway                       Source OutputDevice
   2001:4::200:ff:fe00:7         fe80::200:ff:fe00:5           2001:3::200:ff:fe00:6           0
   \endverbatim
  */
@@ -183,7 +182,7 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("NixSimpleExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   bool useIpv6 = false;
 
@@ -238,11 +237,16 @@ main (int argc, char *argv[])
       udpServerAddress = interfaces23.GetAddress (1);
 
       // Trace routing paths for different source and destinations.
-      Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> ("nix-simple-ipv4.routes", std::ios::out);
-      nixRouting.PrintRoutingPathAt (Seconds (3), nodes.Get (0), interfaces23.GetAddress (1), routingStream);
-      nixRouting.PrintRoutingPathAt (Seconds (5), nodes.Get (1), interfaces23.GetAddress (1), routingStream);
-      nixRouting.PrintRoutingPathAt (Seconds (6), nodes.Get (2), interfaces01.GetAddress (0), routingStream);
-      nixRouting.PrintRoutingPathAt (Seconds (7), nodes.Get (1), interfaces01.GetAddress (1), routingStream);
+      Ptr<OutputStreamWrapper> routingStream
+          = Create<OutputStreamWrapper> ("nix-simple-ipv4.routes", std::ios::out);
+      nixRouting.PrintRoutingPathAt (Seconds (3), nodes.Get (0), interfaces23.GetAddress (1),
+                                     routingStream);
+      nixRouting.PrintRoutingPathAt (Seconds (5), nodes.Get (1), interfaces23.GetAddress (1),
+                                     routingStream);
+      nixRouting.PrintRoutingPathAt (Seconds (6), nodes.Get (2), interfaces01.GetAddress (0),
+                                     routingStream);
+      nixRouting.PrintRoutingPathAt (Seconds (7), nodes.Get (1), interfaces01.GetAddress (1),
+                                     routingStream);
       // Trace routing tables
       nixRouting.PrintRoutingTableAllAt (Seconds (8), routingStream);
     }
@@ -272,11 +276,16 @@ main (int argc, char *argv[])
       udpServerAddress = interfaces23.GetAddress (1, 1);
 
       // Trace routing paths for different source and destinations.
-      Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> ("nix-simple-ipv6.routes", std::ios::out);
-      nixRouting.PrintRoutingPathAt (Seconds (3), nodes.Get (0), interfaces23.GetAddress (1, 1), routingStream);
-      nixRouting.PrintRoutingPathAt (Seconds (5), nodes.Get (1), interfaces23.GetAddress (1, 1), routingStream);
-      nixRouting.PrintRoutingPathAt (Seconds (6), nodes.Get (2), interfaces01.GetAddress (0, 1), routingStream);
-      nixRouting.PrintRoutingPathAt (Seconds (7), nodes.Get (1), interfaces01.GetAddress (1, 1), routingStream);
+      Ptr<OutputStreamWrapper> routingStream
+          = Create<OutputStreamWrapper> ("nix-simple-ipv6.routes", std::ios::out);
+      nixRouting.PrintRoutingPathAt (Seconds (3), nodes.Get (0), interfaces23.GetAddress (1, 1),
+                                     routingStream);
+      nixRouting.PrintRoutingPathAt (Seconds (5), nodes.Get (1), interfaces23.GetAddress (1, 1),
+                                     routingStream);
+      nixRouting.PrintRoutingPathAt (Seconds (6), nodes.Get (2), interfaces01.GetAddress (0, 1),
+                                     routingStream);
+      nixRouting.PrintRoutingPathAt (Seconds (7), nodes.Get (1), interfaces01.GetAddress (1, 1),
+                                     routingStream);
       // Trace routing tables
       nixRouting.PrintRoutingTableAllAt (Seconds (8), routingStream);
     }

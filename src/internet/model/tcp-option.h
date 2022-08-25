@@ -21,13 +21,14 @@
 #ifndef TCP_OPTION_H
 #define TCP_OPTION_H
 
-#include <stdint.h>
-#include "ns3/object.h"
 #include "ns3/buffer.h"
 #include "ns3/object-factory.h"
+#include "ns3/object.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup tcp
  *
@@ -54,21 +55,21 @@ public:
   {
     // Remember to extend IsKindKnown() with new value, when adding values here
     //
-    END = 0,                    //!< END
-    NOP = 1,                    //!< NOP
-    MSS = 2,                    //!< MSS
-    WINSCALE = 3,               //!< WINSCALE
-    SACKPERMITTED = 4,          //!< SACKPERMITTED
-    SACK = 5,                   //!< SACK
-    TS = 8,                     //!< TS
-    UNKNOWN = 255               //!< not a standardized value; for unknown recv'd options
+    END = 0, //!< END
+    NOP = 1, //!< NOP
+    MSS = 2, //!< MSS
+    WINSCALE = 3, //!< WINSCALE
+    SACKPERMITTED = 4, //!< SACKPERMITTED
+    SACK = 5, //!< SACK
+    TS = 8, //!< TS
+    UNKNOWN = 255 //!< not a standardized value; for unknown recv'd options
   };
 
   /**
    * \brief Print the Option contents
    * \param os the output stream
    */
-  virtual void Print (std::ostream &os) const = 0;
+  virtual void Print (std::ostream& os) const = 0;
   /**
    * \brief Serialize the Option to a buffer iterator
    * \param start the buffer iterator
@@ -132,7 +133,7 @@ public:
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
@@ -143,7 +144,6 @@ private:
   uint8_t m_kind; //!< The unknown option kind
   uint32_t m_size; //!< The unknown option size
   uint8_t m_content[40]; //!< The option data
-
 };
 
 } // namespace ns3

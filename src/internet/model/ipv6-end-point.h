@@ -21,17 +21,16 @@
 #ifndef IPV6_END_POINT_H
 #define IPV6_END_POINT_H
 
-#include <stdint.h>
-
-#include "ns3/ipv6-address.h"
 #include "ns3/callback.h"
+#include "ns3/ipv6-address.h"
 #include "ns3/ipv6-header.h"
-#include "ns3/net-device.h"
 #include "ns3/ipv6-interface.h"
+#include "ns3/net-device.h"
+
+#include <stdint.h>
 
 namespace ns3
 {
-
 class Header;
 class Packet;
 
@@ -137,7 +136,8 @@ public:
    * \brief Set the reception callback.
    * \param callback callback function
    */
-  void SetRxCallback (Callback<void, Ptr<Packet>, Ipv6Header, uint16_t, Ptr<Ipv6Interface> > callback);
+  void
+  SetRxCallback (Callback<void, Ptr<Packet>, Ipv6Header, uint16_t, Ptr<Ipv6Interface>> callback);
 
   /**
    * \brief Set the ICMP callback.
@@ -162,7 +162,8 @@ public:
    * \param port source port
    * \param incomingInterface incoming interface
    */
-  void ForwardUp (Ptr<Packet> p, Ipv6Header header, uint16_t port, Ptr<Ipv6Interface> incomingInterface);
+  void ForwardUp (Ptr<Packet> p, Ipv6Header header, uint16_t port,
+                  Ptr<Ipv6Interface> incomingInterface);
 
   /**
    * \brief Forward the ICMP packet to the upper level.
@@ -176,8 +177,7 @@ public:
    * \param code ICMPv6 code
    * \param info ICMPv6 info
    */
-  void ForwardIcmp (Ipv6Address src, uint8_t ttl, uint8_t type,
-                    uint8_t code, uint32_t info);
+  void ForwardIcmp (Ipv6Address src, uint8_t ttl, uint8_t type, uint8_t code, uint32_t info);
 
   /**
    * \brief Enable or Disable the endpoint Rx capability.
@@ -220,7 +220,7 @@ private:
   /**
    * \brief The RX callback.
    */
-  Callback<void, Ptr<Packet>, Ipv6Header, uint16_t, Ptr<Ipv6Interface> > m_rxCallback;
+  Callback<void, Ptr<Packet>, Ipv6Header, uint16_t, Ptr<Ipv6Interface>> m_rxCallback;
 
   /**
    * \brief The ICMPv6 callback.
@@ -241,4 +241,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_END_POINT_H */
-

@@ -23,8 +23,10 @@
 
 #include "ns3/mesh-wifi-interface-mac.h"
 
-namespace ns3 {
-namespace flame {
+namespace ns3
+{
+namespace flame
+{
 class FlameProtocol;
 /**
  * \ingroup flame
@@ -54,7 +56,7 @@ public:
    * \param header the header
    * \returns true if successful
    */
-  bool Receive (Ptr<Packet> packet, const WifiMacHeader & header);
+  bool Receive (Ptr<Packet> packet, const WifiMacHeader& header);
   /**
    * Process an outgoing frame.  Remove the FlameTag and increment stats
    * counters.
@@ -64,18 +66,23 @@ public:
    * \param to the MAC address of the receiver
    * \returns true if successful
    */
-  bool UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader & header, Mac48Address from, Mac48Address to);
+  bool UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader& header, Mac48Address from,
+                             Mac48Address to);
   /**
    * Update beacon is empty, because FLAME does not know anything about beacons
    * \param beacon the beacon
    */
-  void UpdateBeacon (MeshWifiBeacon & beacon) const {};
+  void UpdateBeacon (MeshWifiBeacon& beacon) const {};
   /**
    * AssignStreams is empty, because this model doesn't use random variables
    * \param stream
    * \returns 0 (no streams used)
    */
-  int64_t AssignStreams (int64_t stream) { return 0; }
+  int64_t
+  AssignStreams (int64_t stream)
+  {
+    return 0;
+  }
 
   /**
    * Get channel ID function
@@ -86,12 +93,11 @@ public:
    * Report statistics
    * \param os the output stream
    */
-  void Report (std::ostream & os) const;
+  void Report (std::ostream& os) const;
   /// Reset statistics function
   void ResetStats ();
 
 private:
-
   // MeshPointDevice parameters:
   Ptr<FlameProtocol> m_protocol; ///< protocol
   Ptr<MeshWifiInterfaceMac> m_parent; ///< parent
@@ -109,12 +115,11 @@ private:
      * Print function
      * \param os the output stream
      */
-    void Print (std::ostream & os) const;
+    void Print (std::ostream& os) const;
     /// constructor
     Statistics ();
   };
   Statistics m_stats; ///< statistics
-
 };
 } // namespace flame
 } // namespace ns3

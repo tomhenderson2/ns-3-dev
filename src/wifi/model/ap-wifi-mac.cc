@@ -20,29 +20,30 @@
  *          Mirko Banchi <mk.banchi@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/packet.h"
-#include "ns3/simulator.h"
-#include "ns3/pointer.h"
-#include "ns3/string.h"
-#include "ns3/random-variable-stream.h"
 #include "ap-wifi-mac.h"
+
+#include "amsdu-subframe-header.h"
 #include "channel-access-manager.h"
 #include "frame-exchange-manager.h"
-#include "mac-tx-middle.h"
 #include "mac-rx-middle.h"
+#include "mac-tx-middle.h"
 #include "mgt-headers.h"
 #include "msdu-aggregator.h"
-#include "amsdu-subframe-header.h"
-#include "wifi-phy.h"
-#include "wifi-net-device.h"
-#include "wifi-mac-queue.h"
-#include "ns3/ht-configuration.h"
 #include "ns3/he-configuration.h"
+#include "ns3/ht-configuration.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
 #include "qos-txop.h"
+#include "wifi-mac-queue.h"
+#include "wifi-net-device.h"
+#include "wifi-phy.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ApWifiMac");
 
 NS_OBJECT_ENSURE_REGISTERED (ApWifiMac);
@@ -50,66 +51,63 @@ NS_OBJECT_ENSURE_REGISTERED (ApWifiMac);
 TypeId
 ApWifiMac::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ApWifiMac")
-    .SetParent<WifiMac> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<ApWifiMac> ()
-    .AddAttribute ("BeaconInterval",
-                   "Delay between two beacons",
-                   TimeValue (MicroSeconds (102400)),
-                   MakeTimeAccessor (&ApWifiMac::GetBeaconInterval,
-                                     &ApWifiMac::SetBeaconInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("BeaconJitter",
-                   "A uniform random variable to cause the initial beacon starting time (after simulation time 0) "
-                   "to be distributed between 0 and the BeaconInterval.",
-                   StringValue ("ns3::UniformRandomVariable"),
-                   MakePointerAccessor (&ApWifiMac::m_beaconJitter),
-                   MakePointerChecker<UniformRandomVariable> ())
-    .AddAttribute ("EnableBeaconJitter",
-                   "If beacons are enabled, whether to jitter the initial send event.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&ApWifiMac::m_enableBeaconJitter),
-                   MakeBooleanChecker ())
-    .AddAttribute ("BeaconGeneration",
-                   "Whether or not beacons are generated.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&ApWifiMac::SetBeaconGeneration),
-                   MakeBooleanChecker ())
-    .AddAttribute ("EnableNonErpProtection", "Whether or not protection mechanism should be used when non-ERP STAs are present within the BSS."
-                   "This parameter is only used when ERP is supported by the AP.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&ApWifiMac::m_enableNonErpProtection),
-                   MakeBooleanChecker ())
-    .AddAttribute ("BsrLifetime",
-                   "Lifetime of Buffer Status Reports received from stations.",
-                   TimeValue (MilliSeconds (20)),
-                   MakeTimeAccessor (&ApWifiMac::m_bsrLifetime),
-                   MakeTimeChecker ())
-    .AddTraceSource ("AssociatedSta",
-                     "A station associated with this access point.",
-                     MakeTraceSourceAccessor (&ApWifiMac::m_assocLogger),
-                     "ns3::ApWifiMac::AssociationCallback")
-    .AddTraceSource ("DeAssociatedSta",
-                     "A station lost association with this access point.",
-                     MakeTraceSourceAccessor (&ApWifiMac::m_deAssocLogger),
-                     "ns3::ApWifiMac::AssociationCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ApWifiMac")
+            .SetParent<WifiMac> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<ApWifiMac> ()
+            .AddAttribute (
+                "BeaconInterval", "Delay between two beacons", TimeValue (MicroSeconds (102400)),
+                MakeTimeAccessor (&ApWifiMac::GetBeaconInterval, &ApWifiMac::SetBeaconInterval),
+                MakeTimeChecker ())
+            .AddAttribute ("BeaconJitter",
+                           "A uniform random variable to cause the initial beacon starting time "
+                           "(after simulation time 0) "
+                           "to be distributed between 0 and the BeaconInterval.",
+                           StringValue ("ns3::UniformRandomVariable"),
+                           MakePointerAccessor (&ApWifiMac::m_beaconJitter),
+                           MakePointerChecker<UniformRandomVariable> ())
+            .AddAttribute ("EnableBeaconJitter",
+                           "If beacons are enabled, whether to jitter the initial send event.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&ApWifiMac::m_enableBeaconJitter),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "BeaconGeneration", "Whether or not beacons are generated.", BooleanValue (true),
+                MakeBooleanAccessor (&ApWifiMac::SetBeaconGeneration), MakeBooleanChecker ())
+            .AddAttribute ("EnableNonErpProtection",
+                           "Whether or not protection mechanism should be used when non-ERP STAs "
+                           "are present within the BSS."
+                           "This parameter is only used when ERP is supported by the AP.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&ApWifiMac::m_enableNonErpProtection),
+                           MakeBooleanChecker ())
+            .AddAttribute ("BsrLifetime",
+                           "Lifetime of Buffer Status Reports received from stations.",
+                           TimeValue (MilliSeconds (20)),
+                           MakeTimeAccessor (&ApWifiMac::m_bsrLifetime), MakeTimeChecker ())
+            .AddTraceSource ("AssociatedSta", "A station associated with this access point.",
+                             MakeTraceSourceAccessor (&ApWifiMac::m_assocLogger),
+                             "ns3::ApWifiMac::AssociationCallback")
+            .AddTraceSource ("DeAssociatedSta",
+                             "A station lost association with this access point.",
+                             MakeTraceSourceAccessor (&ApWifiMac::m_deAssocLogger),
+                             "ns3::ApWifiMac::AssociationCallback");
   return tid;
 }
 
 ApWifiMac::ApWifiMac ()
-  : m_enableBeaconGeneration (false),
-    m_numNonErpStations (0),
-    m_numNonHtStations (0),
-    m_shortSlotTimeEnabled (false),
-    m_shortPreambleEnabled (false)
+    : m_enableBeaconGeneration (false)
+    , m_numNonErpStations (0)
+    , m_numNonHtStations (0)
+    , m_shortSlotTimeEnabled (false)
+    , m_shortPreambleEnabled (false)
 {
   NS_LOG_FUNCTION (this);
   m_beaconTxop = CreateObject<Txop> (CreateObject<WifiMacQueue> (AC_BEACON));
   m_beaconTxop->SetTxMiddle (m_txMiddle);
 
-  //Let the lower layers know that we are acting as an AP.
+  // Let the lower layers know that we are acting as an AP.
   SetTypeOfStation (AP);
 }
 
@@ -151,8 +149,8 @@ void
 ApWifiMac::SetAddress (Mac48Address address)
 {
   NS_LOG_FUNCTION (this << address);
-  //As an AP, our MAC address is also the BSSID. Hence we are
-  //overriding this function and setting both in our parent class.
+  // As an AP, our MAC address is also the BSSID. Hence we are
+  // overriding this function and setting both in our parent class.
   WifiMac::SetAddress (address);
   WifiMac::SetBssid (address);
 }
@@ -194,8 +192,8 @@ ApWifiMac::SetBeaconGeneration (bool enable)
         }
       else if (!m_enableBeaconGeneration)
         {
-          GetLink (linkId).beaconEvent = Simulator::ScheduleNow (&ApWifiMac::SendOneBeacon,
-                                                                 this, linkId);
+          GetLink (linkId).beaconEvent
+              = Simulator::ScheduleNow (&ApWifiMac::SendOneBeacon, this, linkId);
         }
     }
   m_enableBeaconGeneration = enable;
@@ -214,9 +212,9 @@ ApWifiMac::SetLinkUpCallback (Callback<void> linkUp)
   NS_LOG_FUNCTION (this << &linkUp);
   WifiMac::SetLinkUpCallback (linkUp);
 
-  //The approach taken here is that, from the point of view of an AP,
-  //the link is always up, so we immediately invoke the callback if
-  //one is set
+  // The approach taken here is that, from the point of view of an AP,
+  // the link is always up, so we immediately invoke the callback if
+  // one is set
   linkUp ();
 }
 
@@ -226,11 +224,13 @@ ApWifiMac::SetBeaconInterval (Time interval)
   NS_LOG_FUNCTION (this << interval);
   if ((interval.GetMicroSeconds () % 1024) != 0)
     {
-      NS_FATAL_ERROR ("beacon interval should be multiple of 1024us (802.11 time unit), see IEEE Std. 802.11-2012");
+      NS_FATAL_ERROR ("beacon interval should be multiple of 1024us (802.11 time unit), see IEEE "
+                      "Std. 802.11-2012");
     }
   if (interval.GetMicroSeconds () > (1024 * 65535))
     {
-      NS_FATAL_ERROR ("beacon interval should be smaller then or equal to 65535 * 1024us (802.11 time unit)");
+      NS_FATAL_ERROR (
+          "beacon interval should be smaller then or equal to 65535 * 1024us (802.11 time unit)");
     }
   m_beaconInterval = interval;
 }
@@ -247,7 +247,8 @@ void
 ApWifiMac::UpdateShortSlotTimeEnabled (void)
 {
   NS_LOG_FUNCTION (this);
-  if (GetErpSupported (SINGLE_LINK_OP_ID) && GetShortSlotTimeSupported () && (m_numNonErpStations == 0))
+  if (GetErpSupported (SINGLE_LINK_OP_ID) && GetShortSlotTimeSupported ()
+      && (m_numNonErpStations == 0))
     {
       for (const auto& sta : m_staList)
         {
@@ -273,8 +274,8 @@ ApWifiMac::UpdateShortPreambleEnabled (void)
     {
       for (const auto& sta : m_staList)
         {
-          if (!GetWifiRemoteStationManager ()->GetErpOfdmSupported (sta.second) ||
-              !GetWifiRemoteStationManager ()->GetShortPreambleSupported (sta.second))
+          if (!GetWifiRemoteStationManager ()->GetErpOfdmSupported (sta.second)
+              || !GetWifiRemoteStationManager ()->GetShortPreambleSupported (sta.second))
             {
               m_shortPreambleEnabled = false;
               return;
@@ -289,22 +290,21 @@ ApWifiMac::UpdateShortPreambleEnabled (void)
 }
 
 void
-ApWifiMac::ForwardDown (Ptr<Packet> packet, Mac48Address from,
-                        Mac48Address to)
+ApWifiMac::ForwardDown (Ptr<Packet> packet, Mac48Address from, Mac48Address to)
 {
   NS_LOG_FUNCTION (this << packet << from << to);
-  //If we are not a QoS AP then we definitely want to use AC_BE to
-  //transmit the packet. A TID of zero will map to AC_BE (through \c
-  //QosUtilsMapTidToAc()), so we use that as our default here.
+  // If we are not a QoS AP then we definitely want to use AC_BE to
+  // transmit the packet. A TID of zero will map to AC_BE (through \c
+  // QosUtilsMapTidToAc()), so we use that as our default here.
   uint8_t tid = 0;
 
-  //If we are a QoS AP then we attempt to get a TID for this packet
+  // If we are a QoS AP then we attempt to get a TID for this packet
   if (GetQosSupported ())
     {
       tid = QosUtilsGetTidForPacket (packet);
-      //Any value greater than 7 is invalid and likely indicates that
-      //the packet had no QoS tag, so we revert to zero, which'll
-      //mean that AC_BE is used.
+      // Any value greater than 7 is invalid and likely indicates that
+      // the packet had no QoS tag, so we revert to zero, which'll
+      // mean that AC_BE is used.
       if (tid > 7)
         {
           tid = 0;
@@ -315,26 +315,25 @@ ApWifiMac::ForwardDown (Ptr<Packet> packet, Mac48Address from,
 }
 
 void
-ApWifiMac::ForwardDown (Ptr<Packet> packet, Mac48Address from,
-                        Mac48Address to, uint8_t tid)
+ApWifiMac::ForwardDown (Ptr<Packet> packet, Mac48Address from, Mac48Address to, uint8_t tid)
 {
   NS_LOG_FUNCTION (this << packet << from << to << +tid);
   WifiMacHeader hdr;
 
-  //For now, an AP that supports QoS does not support non-QoS
-  //associations, and vice versa. In future the AP model should
-  //support simultaneously associated QoS and non-QoS STAs, at which
-  //point there will need to be per-association QoS state maintained
-  //by the association state machine, and consulted here.
+  // For now, an AP that supports QoS does not support non-QoS
+  // associations, and vice versa. In future the AP model should
+  // support simultaneously associated QoS and non-QoS STAs, at which
+  // point there will need to be per-association QoS state maintained
+  // by the association state machine, and consulted here.
   if (GetQosSupported ())
     {
       hdr.SetType (WIFI_MAC_QOSDATA);
       hdr.SetQosAckPolicy (WifiMacHeader::NORMAL_ACK);
       hdr.SetQosNoEosp ();
       hdr.SetQosNoAmsdu ();
-      //Transmission of multiple frames in the same Polled TXOP is not supported for now
+      // Transmission of multiple frames in the same Polled TXOP is not supported for now
       hdr.SetQosTxopLimit (0);
-      //Fill in the QoS control field in the MAC header
+      // Fill in the QoS control field in the MAC header
       hdr.SetQosTid (tid);
     }
   else
@@ -344,7 +343,8 @@ ApWifiMac::ForwardDown (Ptr<Packet> packet, Mac48Address from,
 
   if (GetQosSupported ())
     {
-      hdr.SetNoOrder (); // explicitly set to 0 for the time being since HT control field is not yet implemented (set it to 1 when implemented)
+      hdr.SetNoOrder (); // explicitly set to 0 for the time being since HT control field is not yet
+                         // implemented (set it to 1 when implemented)
     }
   hdr.SetAddr1 (to);
   hdr.SetAddr2 (GetAddress ());
@@ -354,7 +354,7 @@ ApWifiMac::ForwardDown (Ptr<Packet> packet, Mac48Address from,
 
   if (GetQosSupported ())
     {
-      //Sanity check that the TID is valid
+      // Sanity check that the TID is valid
       NS_ASSERT (tid < 8);
       GetQosTxop (tid)->Queue (packet, hdr);
     }
@@ -388,9 +388,9 @@ void
 ApWifiMac::Enqueue (Ptr<Packet> packet, Mac48Address to)
 {
   NS_LOG_FUNCTION (this << packet << to);
-  //We're sending this packet with a from address that is our own. We
-  //get that address from the lower MAC and make use of the
-  //from-spoofing Enqueue() method to avoid duplicated code.
+  // We're sending this packet with a from address that is our own. We
+  // get that address from the lower MAC and make use of the
+  // from-spoofing Enqueue() method to avoid duplicated code.
   Enqueue (packet, to, GetAddress ());
 }
 
@@ -406,23 +406,24 @@ ApWifiMac::GetSupportedRates (void) const
 {
   NS_LOG_FUNCTION (this);
   SupportedRates rates;
-  //Send the set of supported rates and make sure that we indicate
-  //the Basic Rate set in this set of supported rates.
-  for (const auto & mode : GetWifiPhy ()->GetModeList ())
+  // Send the set of supported rates and make sure that we indicate
+  // the Basic Rate set in this set of supported rates.
+  for (const auto& mode : GetWifiPhy ()->GetModeList ())
     {
       uint64_t modeDataRate = mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ());
       NS_LOG_DEBUG ("Adding supported rate of " << modeDataRate);
       rates.AddSupportedRate (modeDataRate);
-      //Add rates that are part of the BSSBasicRateSet (manufacturer dependent!)
-      //here we choose to add the mandatory rates to the BSSBasicRateSet,
-      //except for 802.11b where we assume that only the non HR-DSSS rates are part of the BSSBasicRateSet
+      // Add rates that are part of the BSSBasicRateSet (manufacturer dependent!)
+      // here we choose to add the mandatory rates to the BSSBasicRateSet,
+      // except for 802.11b where we assume that only the non HR-DSSS rates are part of the
+      // BSSBasicRateSet
       if (mode.IsMandatory () && (mode.GetModulationClass () != WIFI_MOD_CLASS_HR_DSSS))
         {
           NS_LOG_DEBUG ("Adding basic mode " << mode.GetUniqueName ());
           GetWifiRemoteStationManager ()->AddBasicMode (mode);
         }
     }
-  //set the basic rates
+  // set the basic rates
   for (uint8_t j = 0; j < GetWifiRemoteStationManager ()->GetNBasicModes (); j++)
     {
       WifiMode mode = GetWifiRemoteStationManager ()->GetBasicMode (j);
@@ -430,13 +431,14 @@ ApWifiMac::GetSupportedRates (void) const
       NS_LOG_DEBUG ("Setting basic rate " << mode.GetUniqueName ());
       rates.SetBasicRate (modeDataRate);
     }
-  //If it is a HT AP, then add the BSSMembershipSelectorSet
-  //The standard says that the BSSMembershipSelectorSet
-  //must have its MSB set to 1 (must be treated as a Basic Rate)
-  //Also the standard mentioned that at least 1 element should be included in the SupportedRates the rest can be in the ExtendedSupportedRates
+  // If it is a HT AP, then add the BSSMembershipSelectorSet
+  // The standard says that the BSSMembershipSelectorSet
+  // must have its MSB set to 1 (must be treated as a Basic Rate)
+  // Also the standard mentioned that at least 1 element should be included in the SupportedRates
+  // the rest can be in the ExtendedSupportedRates
   if (GetHtSupported ())
     {
-      for (const auto & selector : GetWifiPhy ()->GetBssMembershipSelectorList ())
+      for (const auto& selector : GetWifiPhy ()->GetBssMembershipSelectorList ())
         {
           rates.AddBssMembershipSelectorRate (selector);
         }
@@ -616,12 +618,14 @@ ApWifiMac::GetHtOperation (void) const
         {
           operation.SetHtProtection (MIXED_MODE_PROTECTION);
         }
-      uint64_t maxSupportedRate = 0; //in bit/s
-      for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HT))
+      uint64_t maxSupportedRate = 0; // in bit/s
+      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HT))
         {
           uint8_t nss = (mcs.GetMcsValue () / 8) + 1;
           NS_ASSERT (nss > 0 && nss < 5);
-          uint64_t dataRate = mcs.GetDataRate (GetWifiPhy ()->GetChannelWidth (), GetHtConfiguration ()->GetShortGuardIntervalSupported () ? 400 : 800, nss);
+          uint64_t dataRate = mcs.GetDataRate (
+              GetWifiPhy ()->GetChannelWidth (),
+              GetHtConfiguration ()->GetShortGuardIntervalSupported () ? 400 : 800, nss);
           if (dataRate > maxSupportedRate)
             {
               maxSupportedRate = dataRate;
@@ -635,15 +639,22 @@ ApWifiMac::GetHtOperation (void) const
         {
           if (GetWifiRemoteStationManager ()->GetHtSupported (sta.second))
             {
-              uint64_t maxSupportedRateByHtSta = 0; //in bit/s
+              uint64_t maxSupportedRateByHtSta = 0; // in bit/s
               auto itMcs = mcsList.begin ();
-              for (uint8_t j = 0; j < (std::min (nMcs, GetWifiRemoteStationManager ()->GetNMcsSupported (sta.second))); j++)
+              for (uint8_t j = 0;
+                   j < (std::min (nMcs,
+                                  GetWifiRemoteStationManager ()->GetNMcsSupported (sta.second)));
+                   j++)
                 {
                   WifiMode mcs = *itMcs++;
                   uint8_t nss = (mcs.GetMcsValue () / 8) + 1;
                   NS_ASSERT (nss > 0 && nss < 5);
-                  uint64_t dataRate = mcs.GetDataRate (GetWifiRemoteStationManager ()->GetChannelWidthSupported (sta.second),
-                                                       GetWifiRemoteStationManager ()->GetShortGuardIntervalSupported (sta.second) ? 400 : 800, nss);
+                  uint64_t dataRate = mcs.GetDataRate (
+                      GetWifiRemoteStationManager ()->GetChannelWidthSupported (sta.second),
+                      GetWifiRemoteStationManager ()->GetShortGuardIntervalSupported (sta.second)
+                          ? 400
+                          : 800,
+                      nss);
                   if (dataRate > maxSupportedRateByHtSta)
                     {
                       maxSupportedRateByHtSta = dataRate;
@@ -657,16 +668,19 @@ ApWifiMac::GetHtOperation (void) const
                 {
                   nMcs = GetWifiRemoteStationManager ()->GetNMcsSupported (sta.second);
                 }
-              if (GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second) < maxSpatialStream)
+              if (GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second)
+                  < maxSpatialStream)
                 {
-                  maxSpatialStream = GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second);
+                  maxSpatialStream
+                      = GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second);
                 }
             }
         }
-      operation.SetRxHighestSupportedDataRate (static_cast<uint16_t> (maxSupportedRate / 1e6)); //in Mbit/s
+      operation.SetRxHighestSupportedDataRate (
+          static_cast<uint16_t> (maxSupportedRate / 1e6)); // in Mbit/s
       operation.SetTxMcsSetDefined (nMcs > 0);
       operation.SetTxMaxNSpatialStreams (maxSpatialStream);
-      //To be filled in once supported
+      // To be filled in once supported
       operation.SetObssNonHtStasPresent (0);
       operation.SetDualBeacon (0);
       operation.SetDualCtsProtection (0);
@@ -698,28 +712,33 @@ ApWifiMac::GetVhtOperation (void) const
       // For 160 MHz BSS bandwidth and the Channel Width subfield equal to 1,
       // indicates the channel center frequency index of the 80 MHz channel
       // segment that contains the primary channel.
-      operation.SetChannelCenterFrequencySegment0 ((bssBandwidth == 160) ?
-                                                   GetWifiPhy ()->GetOperatingChannel ().GetPrimaryChannelNumber (80, WIFI_STANDARD_80211ac) :
-                                                   GetWifiPhy ()->GetChannelNumber ());
+      operation.SetChannelCenterFrequencySegment0 (
+          (bssBandwidth == 160) ? GetWifiPhy ()->GetOperatingChannel ().GetPrimaryChannelNumber (
+              80, WIFI_STANDARD_80211ac)
+                                : GetWifiPhy ()->GetChannelNumber ());
       // For a 20, 40, or 80 MHz BSS bandwidth, this subfield is set to 0.
       // For a 160 MHz BSS bandwidth and the Channel Width subfield equal to 1,
       // indicates the channel center frequency index of the 160 MHz channel on
       // which the VHT BSS operates.
-      operation.SetChannelCenterFrequencySegment1 ((bssBandwidth == 160) ? GetWifiPhy ()->GetChannelNumber () : 0);
+      operation.SetChannelCenterFrequencySegment1 (
+          (bssBandwidth == 160) ? GetWifiPhy ()->GetChannelNumber () : 0);
       uint8_t maxSpatialStream = GetWifiPhy ()->GetMaxSupportedRxSpatialStreams ();
       for (const auto& sta : m_staList)
         {
           if (GetWifiRemoteStationManager ()->GetVhtSupported (sta.second))
             {
-              if (GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second) < maxSpatialStream)
+              if (GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second)
+                  < maxSpatialStream)
                 {
-                  maxSpatialStream = GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second);
+                  maxSpatialStream
+                      = GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second);
                 }
             }
         }
       for (uint8_t nss = 1; nss <= maxSpatialStream; nss++)
         {
-          uint8_t maxMcs = 9; //TBD: hardcode to 9 for now since we assume all MCS values are supported
+          uint8_t maxMcs
+              = 9; // TBD: hardcode to 9 for now since we assume all MCS values are supported
           operation.SetMaxVhtMcsPerNss (nss, maxMcs);
         }
     }
@@ -739,15 +758,18 @@ ApWifiMac::GetHeOperation (void) const
         {
           if (GetWifiRemoteStationManager ()->GetHeSupported (sta.second))
             {
-              if (GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second) < maxSpatialStream)
+              if (GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second)
+                  < maxSpatialStream)
                 {
-                  maxSpatialStream = GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second);
+                  maxSpatialStream
+                      = GetWifiRemoteStationManager ()->GetNumberOfSupportedStreams (sta.second);
                 }
             }
         }
       for (uint8_t nss = 1; nss <= maxSpatialStream; nss++)
         {
-          operation.SetMaxHeMcsPerNss (nss, 11); //TBD: hardcode to 11 for now since we assume all MCS values are supported
+          operation.SetMaxHeMcsPerNss (
+              nss, 11); // TBD: hardcode to 11 for now since we assume all MCS values are supported
         }
       operation.SetBssColor (GetHeConfiguration ()->GetBssColor ());
     }
@@ -866,7 +888,8 @@ ApWifiMac::SendAssocResp (Mac48Address to, bool success, bool isReassoc)
           m_staList.insert (std::make_pair (aid, to));
           m_assocLogger (aid, to);
           GetWifiRemoteStationManager ()->SetAssociationId (to, aid);
-          if (GetWifiRemoteStationManager ()->GetDsssSupported (to) && !GetWifiRemoteStationManager ()->GetErpOfdmSupported (to))
+          if (GetWifiRemoteStationManager ()->GetDsssSupported (to)
+              && !GetWifiRemoteStationManager ()->GetErpOfdmSupported (to))
             {
               m_numNonErpStations++;
             }
@@ -992,23 +1015,24 @@ ApWifiMac::SendOneBeacon (uint8_t linkId)
     }
   packet->AddHeader (beacon);
 
-  //The beacon has it's own special queue, so we load it in there
+  // The beacon has it's own special queue, so we load it in there
   m_beaconTxop->Queue (packet, hdr);
-  GetLink(linkId).beaconEvent = Simulator::Schedule (GetBeaconInterval (), &ApWifiMac::SendOneBeacon, this, linkId);
+  GetLink (linkId).beaconEvent
+      = Simulator::Schedule (GetBeaconInterval (), &ApWifiMac::SendOneBeacon, this, linkId);
 
-  //If a STA that does not support Short Slot Time associates,
-  //the AP shall use long slot time beginning at the first Beacon
-  //subsequent to the association of the long slot time STA.
+  // If a STA that does not support Short Slot Time associates,
+  // the AP shall use long slot time beginning at the first Beacon
+  // subsequent to the association of the long slot time STA.
   if (GetErpSupported (linkId))
     {
       if (m_shortSlotTimeEnabled)
         {
-          //Enable short slot time
+          // Enable short slot time
           GetWifiPhy (linkId)->SetSlot (MicroSeconds (9));
         }
       else
         {
-          //Disable short slot time
+          // Disable short slot time
           GetWifiPhy (linkId)->SetSlot (MicroSeconds (20));
         }
     }
@@ -1051,9 +1075,7 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
   if (hdr->IsData ())
     {
       Mac48Address bssid = hdr->GetAddr1 ();
-      if (!hdr->IsFromDs ()
-          && hdr->IsToDs ()
-          && bssid == GetAddress ()
+      if (!hdr->IsFromDs () && hdr->IsToDs () && bssid == GetAddress ()
           && GetWifiRemoteStationManager ()->IsAssociated (from))
         {
           Mac48Address to = hdr->GetAddr3 ();
@@ -1064,7 +1086,8 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 {
                   if (hdr->IsQosAmsdu ())
                     {
-                      NS_LOG_DEBUG ("Received A-MSDU from=" << from << ", size=" << packet->GetSize ());
+                      NS_LOG_DEBUG ("Received A-MSDU from=" << from
+                                                            << ", size=" << packet->GetSize ());
                       DeaggregateAmsduAndForward (mpdu);
                       packet = 0;
                     }
@@ -1078,15 +1101,14 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                   ForwardUp (packet, from, bssid);
                 }
             }
-          else if (to.IsGroup ()
-                   || GetWifiRemoteStationManager ()->IsAssociated (to))
+          else if (to.IsGroup () || GetWifiRemoteStationManager ()->IsAssociated (to))
             {
               NS_LOG_DEBUG ("forwarding frame from=" << from << ", to=" << to);
               Ptr<Packet> copy = packet->Copy ();
 
-              //If the frame we are forwarding is of type QoS Data,
-              //then we need to preserve the UP in the QoS control
-              //header...
+              // If the frame we are forwarding is of type QoS Data,
+              // then we need to preserve the UP in the QoS control
+              // header...
               if (hdr->IsQosData ())
                 {
                   ForwardDown (copy, from, to, hdr->GetQosTid ());
@@ -1102,32 +1124,30 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
               ForwardUp (packet, from, to);
             }
         }
-      else if (hdr->IsFromDs ()
-               && hdr->IsToDs ())
+      else if (hdr->IsFromDs () && hdr->IsToDs ())
         {
-          //this is an AP-to-AP frame
-          //we ignore for now.
+          // this is an AP-to-AP frame
+          // we ignore for now.
           NotifyRxDrop (packet);
         }
       else
         {
-          //we can ignore these frames since
-          //they are not targeted at the AP
+          // we can ignore these frames since
+          // they are not targeted at the AP
           NotifyRxDrop (packet);
         }
       return;
     }
   else if (hdr->IsMgt ())
     {
-      if (hdr->IsProbeReq ()
-          && (hdr->GetAddr1 ().IsGroup () || hdr->GetAddr1 () == GetAddress ()))
+      if (hdr->IsProbeReq () && (hdr->GetAddr1 ().IsGroup () || hdr->GetAddr1 () == GetAddress ()))
         {
           // In the case where the Address 1 field contains a group address, the
           // Address 3 field also is validated to verify that the group addressed
           // frame originated from a STA in the BSS of which the receiving STA is
           // a member (Section 9.3.3.1 of 802.11-2020)
-          if (hdr->GetAddr1 ().IsGroup ()
-              && !hdr->GetAddr3 ().IsBroadcast () && hdr->GetAddr3 () != GetAddress ())
+          if (hdr->GetAddr1 ().IsGroup () && !hdr->GetAddr3 ().IsBroadcast ()
+              && hdr->GetAddr3 () != GetAddress ())
             {
               // not addressed to us
               return;
@@ -1147,12 +1167,13 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
           if (hdr->IsAssocReq ())
             {
               NS_LOG_DEBUG ("Association request received from " << from);
-              //first, verify that the the station's supported
-              //rate set is compatible with our Basic Rate set
+              // first, verify that the the station's supported
+              // rate set is compatible with our Basic Rate set
               MgtAssocRequestHeader assocReq;
               packet->PeekHeader (assocReq);
               const CapabilityInformation& capabilities = assocReq.GetCapabilities ();
-              GetWifiRemoteStationManager ()->AddSupportedPhyPreamble (from, capabilities.IsShortPreamble ());
+              GetWifiRemoteStationManager ()->AddSupportedPhyPreamble (
+                  from, capabilities.IsShortPreamble ());
               const SupportedRates& rates = assocReq.GetSupportedRates ();
               bool problem = false;
               if (rates.GetNRates () == 0)
@@ -1161,7 +1182,7 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 }
               if (GetHtSupported ())
                 {
-                  //check whether the HT STA supports all MCSs in Basic MCS Set
+                  // check whether the HT STA supports all MCSs in Basic MCS Set
                   const HtCapabilities& htCapabilities = assocReq.GetHtCapabilities ();
                   if (htCapabilities.IsSupportedMcs (0))
                     {
@@ -1178,7 +1199,7 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 }
               if (GetVhtSupported ())
                 {
-                  //check whether the VHT STA supports all MCSs in Basic MCS Set
+                  // check whether the VHT STA supports all MCSs in Basic MCS Set
                   const VhtCapabilities& vhtCapabilities = assocReq.GetVhtCapabilities ();
                   if (vhtCapabilities.GetVhtCapabilitiesInfo () != 0)
                     {
@@ -1195,7 +1216,7 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 }
               if (GetHeSupported ())
                 {
-                  //check whether the HE STA supports all MCSs in Basic MCS Set
+                  // check whether the HE STA supports all MCSs in Basic MCS Set
                   const HeCapabilities& heCapabilities = assocReq.GetHeCapabilities ();
                   if (heCapabilities.GetSupportedMcsAndNss () != 0)
                     {
@@ -1212,27 +1233,31 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 }
               if (GetEhtSupported ())
                 {
-                  //check whether the EHT STA supports all MCSs in Basic MCS Set
+                  // check whether the EHT STA supports all MCSs in Basic MCS Set
                   // const EhtCapabilities& ehtCapabilities = assocReq.GetEhtCapabilities ();
-                  //TODO: to be completed
+                  // TODO: to be completed
                 }
               if (problem)
                 {
-                  NS_LOG_DEBUG ("One of the Basic Rate set mode is not supported by the station: send association response with an error status");
+                  NS_LOG_DEBUG ("One of the Basic Rate set mode is not supported by the station: "
+                                "send association response with an error status");
                   SendAssocResp (hdr->GetAddr2 (), false, false);
                 }
               else
                 {
                   NS_LOG_DEBUG ("The Basic Rate set modes are supported by the station");
-                  //record all its supported modes in its associated WifiRemoteStation
-                  for (const auto & mode : GetWifiPhy ()->GetModeList ())
+                  // record all its supported modes in its associated WifiRemoteStation
+                  for (const auto& mode : GetWifiPhy ()->GetModeList ())
                     {
-                      if (rates.IsSupportedRate (mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ())))
+                      if (rates.IsSupportedRate (
+                              mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ())))
                         {
                           GetWifiRemoteStationManager ()->AddSupportedMode (from, mode);
                         }
                     }
-                  if (GetErpSupported (SINGLE_LINK_OP_ID) && GetWifiRemoteStationManager ()->GetErpOfdmSupported (from) && capabilities.IsShortSlotTime ())
+                  if (GetErpSupported (SINGLE_LINK_OP_ID)
+                      && GetWifiRemoteStationManager ()->GetErpOfdmSupported (from)
+                      && capabilities.IsShortSlotTime ())
                     {
                       GetWifiRemoteStationManager ()->AddSupportedErpSlotTime (from, true);
                     }
@@ -1241,43 +1266,52 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                       const HtCapabilities& htCapabilities = assocReq.GetHtCapabilities ();
                       if (htCapabilities.IsSupportedMcs (0))
                         {
-                          GetWifiRemoteStationManager ()->AddStationHtCapabilities (from, htCapabilities);
+                          GetWifiRemoteStationManager ()->AddStationHtCapabilities (from,
+                                                                                    htCapabilities);
                         }
                     }
                   if (GetVhtSupported ())
                     {
                       const VhtCapabilities& vhtCapabilities = assocReq.GetVhtCapabilities ();
-                      //we will always fill in RxHighestSupportedLgiDataRate field at TX, so this can be used to check whether it supports VHT
+                      // we will always fill in RxHighestSupportedLgiDataRate field at TX, so this
+                      // can be used to check whether it supports VHT
                       if (vhtCapabilities.GetRxHighestSupportedLgiDataRate () > 0)
                         {
-                          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (from, vhtCapabilities);
-                          for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
+                          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (
+                              from, vhtCapabilities);
+                          for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
                             {
                               if (vhtCapabilities.IsSupportedTxMcs (mcs.GetMcsValue ()))
                                 {
-                                  GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (), mcs);
-                                  //here should add a control to add basic MCS when it is implemented
+                                  GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (),
+                                                                                   mcs);
+                                  // here should add a control to add basic MCS when it is
+                                  // implemented
                                 }
                             }
                         }
                     }
                   if (GetHtSupported ())
                     {
-                      // const ExtendedCapabilities& extendedCapabilities = assocReq.GetExtendedCapabilities ();
-                      //TODO: to be completed
+                      // const ExtendedCapabilities& extendedCapabilities =
+                      // assocReq.GetExtendedCapabilities ();
+                      // TODO: to be completed
                     }
                   if (GetHeSupported ())
                     {
                       const HeCapabilities& heCapabilities = assocReq.GetHeCapabilities ();
                       if (heCapabilities.GetSupportedMcsAndNss () != 0)
                         {
-                          GetWifiRemoteStationManager ()->AddStationHeCapabilities (from, heCapabilities);
-                          for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
+                          GetWifiRemoteStationManager ()->AddStationHeCapabilities (from,
+                                                                                    heCapabilities);
+                          for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
                             {
                               if (heCapabilities.IsSupportedTxMcs (mcs.GetMcsValue ()))
                                 {
-                                  GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (), mcs);
-                                  //here should add a control to add basic MCS when it is implemented
+                                  GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (),
+                                                                                   mcs);
+                                  // here should add a control to add basic MCS when it is
+                                  // implemented
                                 }
                             }
                         }
@@ -1285,13 +1319,15 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                   if (GetEhtSupported ())
                     {
                       const EhtCapabilities& ehtCapabilities = assocReq.GetEhtCapabilities ();
-                      //TODO: once we support non constant rate managers, we should add checks here whether EHT is supported by the peer
-                      GetWifiRemoteStationManager ()->AddStationEhtCapabilities (from, ehtCapabilities);
-                      for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_EHT))
+                      // TODO: once we support non constant rate managers, we should add checks here
+                      // whether EHT is supported by the peer
+                      GetWifiRemoteStationManager ()->AddStationEhtCapabilities (from,
+                                                                                 ehtCapabilities);
+                      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_EHT))
                         {
-                          //TODO: Add check whether MCS is supported from the capabilities
+                          // TODO: Add check whether MCS is supported from the capabilities
                           GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (), mcs);
-                          //here should add a control to add basic MCS when it is implemented
+                          // here should add a control to add basic MCS when it is implemented
                         }
                     }
                   GetWifiRemoteStationManager ()->RecordWaitAssocTxOk (from);
@@ -1303,12 +1339,13 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
           else if (hdr->IsReassocReq ())
             {
               NS_LOG_DEBUG ("Reassociation request received from " << from);
-              //first, verify that the the station's supported
-              //rate set is compatible with our Basic Rate set
+              // first, verify that the the station's supported
+              // rate set is compatible with our Basic Rate set
               MgtReassocRequestHeader reassocReq;
               packet->PeekHeader (reassocReq);
               const CapabilityInformation& capabilities = reassocReq.GetCapabilities ();
-              GetWifiRemoteStationManager ()->AddSupportedPhyPreamble (from, capabilities.IsShortPreamble ());
+              GetWifiRemoteStationManager ()->AddSupportedPhyPreamble (
+                  from, capabilities.IsShortPreamble ());
               const SupportedRates& rates = reassocReq.GetSupportedRates ();
               bool problem = false;
               if (rates.GetNRates () == 0)
@@ -1317,7 +1354,7 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 }
               if (GetHtSupported ())
                 {
-                  //check whether the HT STA supports all MCSs in Basic MCS Set
+                  // check whether the HT STA supports all MCSs in Basic MCS Set
                   const HtCapabilities& htCapabilities = reassocReq.GetHtCapabilities ();
                   if (htCapabilities.IsSupportedMcs (0))
                     {
@@ -1334,7 +1371,7 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 }
               if (GetVhtSupported ())
                 {
-                  //check whether the VHT STA supports all MCSs in Basic MCS Set
+                  // check whether the VHT STA supports all MCSs in Basic MCS Set
                   const VhtCapabilities& vhtCapabilities = reassocReq.GetVhtCapabilities ();
                   if (vhtCapabilities.GetVhtCapabilitiesInfo () != 0)
                     {
@@ -1351,7 +1388,7 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 }
               if (GetHeSupported ())
                 {
-                  //check whether the HE STA supports all MCSs in Basic MCS Set
+                  // check whether the HE STA supports all MCSs in Basic MCS Set
                   const HeCapabilities& heCapabilities = reassocReq.GetHeCapabilities ();
                   if (heCapabilities.GetSupportedMcsAndNss () != 0)
                     {
@@ -1368,27 +1405,31 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                 }
               if (GetEhtSupported ())
                 {
-                  //check whether the EHT STA supports all MCSs in Basic MCS Set
+                  // check whether the EHT STA supports all MCSs in Basic MCS Set
                   // const EhtCapabilities& ehtCapabilities = reassocReq.GetEhtCapabilities ();
-                  //TODO: to be completed
+                  // TODO: to be completed
                 }
               if (problem)
                 {
-                  NS_LOG_DEBUG ("One of the Basic Rate set mode is not supported by the station: send reassociation response with an error status");
+                  NS_LOG_DEBUG ("One of the Basic Rate set mode is not supported by the station: "
+                                "send reassociation response with an error status");
                   SendAssocResp (hdr->GetAddr2 (), false, true);
                 }
               else
                 {
                   NS_LOG_DEBUG ("The Basic Rate set modes are supported by the station");
-                  //update all its supported modes in its associated WifiRemoteStation
-                  for (const auto & mode : GetWifiPhy ()->GetModeList ())
+                  // update all its supported modes in its associated WifiRemoteStation
+                  for (const auto& mode : GetWifiPhy ()->GetModeList ())
                     {
-                      if (rates.IsSupportedRate (mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ())))
+                      if (rates.IsSupportedRate (
+                              mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ())))
                         {
                           GetWifiRemoteStationManager ()->AddSupportedMode (from, mode);
                         }
                     }
-                  if (GetErpSupported (SINGLE_LINK_OP_ID) && GetWifiRemoteStationManager ()->GetErpOfdmSupported (from) && capabilities.IsShortSlotTime ())
+                  if (GetErpSupported (SINGLE_LINK_OP_ID)
+                      && GetWifiRemoteStationManager ()->GetErpOfdmSupported (from)
+                      && capabilities.IsShortSlotTime ())
                     {
                       GetWifiRemoteStationManager ()->AddSupportedErpSlotTime (from, true);
                     }
@@ -1397,43 +1438,52 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                       const HtCapabilities& htCapabilities = reassocReq.GetHtCapabilities ();
                       if (htCapabilities.IsSupportedMcs (0))
                         {
-                          GetWifiRemoteStationManager ()->AddStationHtCapabilities (from, htCapabilities);
+                          GetWifiRemoteStationManager ()->AddStationHtCapabilities (from,
+                                                                                    htCapabilities);
                         }
                     }
                   if (GetVhtSupported ())
                     {
                       const VhtCapabilities& vhtCapabilities = reassocReq.GetVhtCapabilities ();
-                      //we will always fill in RxHighestSupportedLgiDataRate field at TX, so this can be used to check whether it supports VHT
+                      // we will always fill in RxHighestSupportedLgiDataRate field at TX, so this
+                      // can be used to check whether it supports VHT
                       if (vhtCapabilities.GetRxHighestSupportedLgiDataRate () > 0)
                         {
-                          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (from, vhtCapabilities);
-                          for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
+                          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (
+                              from, vhtCapabilities);
+                          for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
                             {
                               if (vhtCapabilities.IsSupportedTxMcs (mcs.GetMcsValue ()))
                                 {
-                                  GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (), mcs);
-                                  //here should add a control to add basic MCS when it is implemented
+                                  GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (),
+                                                                                   mcs);
+                                  // here should add a control to add basic MCS when it is
+                                  // implemented
                                 }
                             }
                         }
                     }
                   if (GetHtSupported ())
                     {
-                      // const ExtendedCapabilities& extendedCapabilities = reassocReq.GetExtendedCapabilities ();
-                      //TODO: to be completed
+                      // const ExtendedCapabilities& extendedCapabilities =
+                      // reassocReq.GetExtendedCapabilities ();
+                      // TODO: to be completed
                     }
                   if (GetHeSupported ())
                     {
                       const HeCapabilities& heCapabilities = reassocReq.GetHeCapabilities ();
                       if (heCapabilities.GetSupportedMcsAndNss () != 0)
                         {
-                          GetWifiRemoteStationManager ()->AddStationHeCapabilities (from, heCapabilities);
-                          for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
+                          GetWifiRemoteStationManager ()->AddStationHeCapabilities (from,
+                                                                                    heCapabilities);
+                          for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
                             {
                               if (heCapabilities.IsSupportedTxMcs (mcs.GetMcsValue ()))
                                 {
-                                  GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (), mcs);
-                                  //here should add a control to add basic MCS when it is implemented
+                                  GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (),
+                                                                                   mcs);
+                                  // here should add a control to add basic MCS when it is
+                                  // implemented
                                 }
                             }
                         }
@@ -1441,13 +1491,15 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                   if (GetEhtSupported ())
                     {
                       const EhtCapabilities& ehtCapabilities = reassocReq.GetEhtCapabilities ();
-                      //TODO: once we support non constant rate managers, we should add checks here whether HE is supported by the peer
-                      GetWifiRemoteStationManager ()->AddStationEhtCapabilities (from, ehtCapabilities);
-                      for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
+                      // TODO: once we support non constant rate managers, we should add checks here
+                      // whether HE is supported by the peer
+                      GetWifiRemoteStationManager ()->AddStationEhtCapabilities (from,
+                                                                                 ehtCapabilities);
+                      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
                         {
-                          //TODO: Add check whether MCS is supported from the capabilities
+                          // TODO: Add check whether MCS is supported from the capabilities
                           GetWifiRemoteStationManager ()->AddSupportedMcs (hdr->GetAddr2 (), mcs);
-                          //here should add a control to add basic MCS when it is implemented
+                          // here should add a control to add basic MCS when it is implemented
                         }
                     }
                   GetWifiRemoteStationManager ()->RecordWaitAssocTxOk (from);
@@ -1466,7 +1518,8 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
                     {
                       m_staList.erase (it);
                       m_deAssocLogger (it->first, it->second);
-                      if (GetWifiRemoteStationManager ()->GetDsssSupported (from) && !GetWifiRemoteStationManager ()->GetErpOfdmSupported (from))
+                      if (GetWifiRemoteStationManager ()->GetDsssSupported (from)
+                          && !GetWifiRemoteStationManager ()->GetErpOfdmSupported (from))
                         {
                           m_numNonErpStations--;
                         }
@@ -1484,9 +1537,9 @@ ApWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
         }
     }
 
-  //Invoke the receive handler of our parent class to deal with any
-  //other frames. Specifically, this will handle Block Ack-related
-  //Management Action frames.
+  // Invoke the receive handler of our parent class to deal with any
+  // other frames. Specifically, this will handle Block Ack-related
+  // Management Action frames.
   WifiMac::Receive (Create<WifiMacQueueItem> (packet, *hdr), linkId);
 }
 
@@ -1498,8 +1551,7 @@ ApWifiMac::DeaggregateAmsduAndForward (Ptr<WifiMacQueueItem> mpdu)
     {
       if (i.second.GetDestinationAddr () == GetAddress ())
         {
-          ForwardUp (i.first, i.second.GetSourceAddr (),
-                     i.second.GetDestinationAddr ());
+          ForwardUp (i.first, i.second.GetSourceAddr (), i.second.GetDestinationAddr ());
         }
       else
         {
@@ -1522,19 +1574,20 @@ ApWifiMac::DoInitialize (void)
       GetLink (linkId).beaconEvent.Cancel ();
       if (m_enableBeaconGeneration)
         {
-          uint64_t jitterUs = (m_enableBeaconJitter
-                              ? static_cast <uint64_t> (m_beaconJitter->GetValue (0, 1) * (GetBeaconInterval ().GetMicroSeconds ()))
-                              : 0);
-          NS_LOG_DEBUG ("Scheduling initial beacon for access point " << GetAddress ()
-                        << " at time " << jitterUs << "us");
-          GetLink (linkId).beaconEvent = Simulator::Schedule (MicroSeconds (jitterUs),
-                                                              &ApWifiMac::SendOneBeacon,
-                                                              this, linkId);
+          uint64_t jitterUs
+              = (m_enableBeaconJitter ? static_cast<uint64_t> (
+                     m_beaconJitter->GetValue (0, 1) * (GetBeaconInterval ().GetMicroSeconds ()))
+                                      : 0);
+          NS_LOG_DEBUG ("Scheduling initial beacon for access point "
+                        << GetAddress () << " at time " << jitterUs << "us");
+          GetLink (linkId).beaconEvent = Simulator::Schedule (
+              MicroSeconds (jitterUs), &ApWifiMac::SendOneBeacon, this, linkId);
         }
     }
 
   NS_ABORT_IF (!TraceConnectWithoutContext ("AckedMpdu", MakeCallback (&ApWifiMac::TxOk, this)));
-  NS_ABORT_IF (!TraceConnectWithoutContext ("DroppedMpdu", MakeCallback (&ApWifiMac::TxFailed, this)));
+  NS_ABORT_IF (
+      !TraceConnectWithoutContext ("DroppedMpdu", MakeCallback (&ApWifiMac::TxFailed, this)));
   WifiMac::DoInitialize ();
   UpdateShortSlotTimeEnabled ();
   UpdateShortPreambleEnabled ();
@@ -1551,7 +1604,7 @@ ApWifiMac::GetUseNonErpProtection (void) const
 uint16_t
 ApWifiMac::GetNextAssociationId (void)
 {
-  //Return the first free AID value between 1 and 2007
+  // Return the first free AID value between 1 and 2007
   for (uint16_t nextAid = 1; nextAid <= 2007; nextAid++)
     {
       if (m_staList.find (nextAid) == m_staList.end ())
@@ -1579,8 +1632,7 @@ uint8_t
 ApWifiMac::GetBufferStatus (uint8_t tid, Mac48Address address) const
 {
   auto it = m_bufferStatus.find (WifiAddressTidPair (address, tid));
-  if (it == m_bufferStatus.end ()
-      || it->second.timestamp + m_bsrLifetime < Simulator::Now ())
+  if (it == m_bufferStatus.end () || it->second.timestamp + m_bsrLifetime < Simulator::Now ())
     {
       return 255;
     }
@@ -1597,7 +1649,7 @@ ApWifiMac::SetBufferStatus (uint8_t tid, Mac48Address address, uint8_t size)
     }
   else
     {
-      m_bufferStatus[WifiAddressTidPair (address, tid)] = {size, Simulator::Now ()};
+      m_bufferStatus[WifiAddressTidPair (address, tid)] = { size, Simulator::Now () };
     }
 }
 
@@ -1624,4 +1676,4 @@ ApWifiMac::GetMaxBufferStatus (Mac48Address address) const
   return 255;
 }
 
-} //namespace ns3
+} // namespace ns3

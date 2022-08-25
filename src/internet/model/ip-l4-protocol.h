@@ -24,13 +24,13 @@
 #ifndef IP_L4_PROTOCOL_H
 #define IP_L4_PROTOCOL_H
 
-#include "ns3/object.h"
-#include "ns3/callback.h"
 #include "ipv4-header.h"
 #include "ipv6-header.h"
+#include "ns3/callback.h"
+#include "ns3/object.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class Packet;
 class Ipv4Address;
 class Ipv4Interface;
@@ -53,7 +53,8 @@ public:
   /**
    * \brief Rx status codes.
    */
-  enum RxStatus {
+  enum RxStatus
+  {
     RX_OK,
     RX_CSUM_FAILED,
     RX_ENDPOINT_CLOSED,
@@ -81,9 +82,9 @@ public:
    * \param incomingInterface the Ipv4Interface on which the packet arrived
    * \returns Rx status code
    */
-  virtual enum RxStatus Receive (Ptr<Packet> p,
-                                 Ipv4Header const &header,
-                                 Ptr<Ipv4Interface> incomingInterface) = 0;
+  virtual enum RxStatus Receive (Ptr<Packet> p, Ipv4Header const& header,
+                                 Ptr<Ipv4Interface> incomingInterface)
+      = 0;
 
   /**
    * \brief Called from lower-level layers to send the packet up in the stack.
@@ -92,9 +93,9 @@ public:
    * \param incomingInterface the Ipv6Interface on which the packet arrived
    * \returns Rx status code
    */
-  virtual enum RxStatus Receive (Ptr<Packet> p,
-                                 Ipv6Header const &header,
-                                 Ptr<Ipv6Interface> incomingInterface) = 0;
+  virtual enum RxStatus Receive (Ptr<Packet> p, Ipv6Header const& header,
+                                 Ptr<Ipv6Interface> incomingInterface)
+      = 0;
 
   /**
    * \brief Called from lower-level layers to send the ICMP packet up in the stack.
@@ -111,11 +112,9 @@ public:
    * \param payload the first 8 bytes of the packet payload
    *        which triggered the icmp message.
    */
-  virtual void ReceiveIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
-                            uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo,
-                            Ipv4Address payloadSource, Ipv4Address payloadDestination,
-                            const uint8_t payload[8]);
-
+  virtual void ReceiveIcmp (Ipv4Address icmpSource, uint8_t icmpTtl, uint8_t icmpType,
+                            uint8_t icmpCode, uint32_t icmpInfo, Ipv4Address payloadSource,
+                            Ipv4Address payloadDestination, const uint8_t payload[8]);
 
   /**
    * \brief Called from lower-level layers to send the ICMPv6 packet up in the stack.
@@ -132,19 +131,20 @@ public:
    * \param payload the first 8 bytes of the packet payload
    *        which triggered the icmp message.
    */
-  virtual void ReceiveIcmp (Ipv6Address icmpSource, uint8_t icmpTtl,
-                            uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo,
-                            Ipv6Address payloadSource, Ipv6Address payloadDestination,
-                            const uint8_t payload[8]);
+  virtual void ReceiveIcmp (Ipv6Address icmpSource, uint8_t icmpTtl, uint8_t icmpType,
+                            uint8_t icmpCode, uint32_t icmpInfo, Ipv6Address payloadSource,
+                            Ipv6Address payloadDestination, const uint8_t payload[8]);
 
   /**
    * \brief callback to send packets over IPv4
    */
-  typedef Callback<void,Ptr<Packet>, Ipv4Address, Ipv4Address, uint8_t, Ptr<Ipv4Route> > DownTargetCallback;
+  typedef Callback<void, Ptr<Packet>, Ipv4Address, Ipv4Address, uint8_t, Ptr<Ipv4Route>>
+      DownTargetCallback;
   /**
    * \brief callback to send packets over IPv6
    */
-  typedef Callback<void,Ptr<Packet>, Ipv6Address, Ipv6Address, uint8_t, Ptr<Ipv6Route> > DownTargetCallback6;
+  typedef Callback<void, Ptr<Packet>, Ipv6Address, Ipv6Address, uint8_t, Ptr<Ipv6Route>>
+      DownTargetCallback6;
 
   /**
    * This method allows a caller to set the current down target callback

@@ -32,24 +32,24 @@
 //
 // - Tracing of queues and packet receptions to file "simple-rerouting.tr"
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/network-module.h"
-#include "ns3/applications-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("SimpleAlternateRoutingExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   // Users may find it convenient to turn on explicit debugging
   // for selected modules; the below lines suggest how to do this
@@ -57,7 +57,6 @@ main (int argc, char *argv[])
   LogComponentEnable ("GlobalRoutingHelper", LOG_LOGIC);
   LogComponentEnable ("GlobalRouter", LOG_LOGIC);
 #endif
-
 
   Config::SetDefault ("ns3::OnOffApplication::PacketSize", UintegerValue (210));
   Config::SetDefault ("ns3::OnOffApplication::DataRate", StringValue ("300b/s"));
@@ -73,8 +72,7 @@ main (int argc, char *argv[])
   // rather than recompiling
   // e.g. ns3 --run "simple-alternate-routing --AlternateCost=5"
   uint16_t sampleMetric = 1;
-  cmd.AddValue ("AlternateCost",
-                "This metric is used in the example script between n3 and n1 ",
+  cmd.AddValue ("AlternateCost", "This metric is used in the example script between n3 and n1 ",
                 sampleMetric);
 
   // Allow the user to override any of the defaults and the above
@@ -135,7 +133,7 @@ main (int argc, char *argv[])
 
   // Create the OnOff application to send UDP datagrams
   NS_LOG_INFO ("Create Application.");
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9; // Discard port (RFC 863)
 
   // Create a flow from n3 to n1, starting at time 1.1 seconds
   OnOffHelper onoff ("ns3::UdpSocketFactory",

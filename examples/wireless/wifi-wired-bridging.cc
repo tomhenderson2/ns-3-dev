@@ -41,25 +41,26 @@
 //               | AP Node |              | AP Node |
 //               +---------+              +---------+
 
+#include "ns3/bridge-helper.h"
 #include "ns3/command-line.h"
+#include "ns3/csma-helper.h"
 #include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/rectangle.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/csma-helper.h"
-#include "ns3/bridge-helper.h"
 #include "ns3/packet-socket-address.h"
+#include "ns3/rectangle.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   uint32_t nWifis = 2;
   uint32_t nStas = 2;
@@ -117,37 +118,32 @@ int main (int argc, char *argv[])
       wifiPhy.SetChannel (wifiChannel.Create ());
 
       sta.Create (nStas);
-      mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                     "MinX", DoubleValue (wifiX),
-                                     "MinY", DoubleValue (0.0),
-                                     "DeltaX", DoubleValue (5.0),
-                                     "DeltaY", DoubleValue (5.0),
-                                     "GridWidth", UintegerValue (1),
+      mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (wifiX),
+                                     "MinY", DoubleValue (0.0), "DeltaX", DoubleValue (5.0),
+                                     "DeltaY", DoubleValue (5.0), "GridWidth", UintegerValue (1),
                                      "LayoutType", StringValue ("RowFirst"));
 
       // setup the AP.
       mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
       mobility.Install (backboneNodes.Get (i));
-      wifiMac.SetType ("ns3::ApWifiMac",
-                       "Ssid", SsidValue (ssid));
+      wifiMac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
       apDev = wifi.Install (wifiPhy, wifiMac, backboneNodes.Get (i));
 
       NetDeviceContainer bridgeDev;
-      bridgeDev = bridge.Install (backboneNodes.Get (i), NetDeviceContainer (apDev, backboneDevices.Get (i)));
+      bridgeDev = bridge.Install (backboneNodes.Get (i),
+                                  NetDeviceContainer (apDev, backboneDevices.Get (i)));
 
       // assign AP IP address to bridge, not wifi
       apInterface = ip.Assign (bridgeDev);
 
       // setup the STAs
       stack.Install (sta);
-      mobility.SetMobilityModel ("ns3::RandomWalk2dMobilityModel",
-                                 "Mode", StringValue ("Time"),
-                                 "Time", StringValue ("2s"),
-                                 "Speed", StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
-                                 "Bounds", RectangleValue (Rectangle (wifiX, wifiX + 5.0,0.0, (nStas + 1) * 5.0)));
+      mobility.SetMobilityModel (
+          "ns3::RandomWalk2dMobilityModel", "Mode", StringValue ("Time"), "Time",
+          StringValue ("2s"), "Speed", StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
+          "Bounds", RectangleValue (Rectangle (wifiX, wifiX + 5.0, 0.0, (nStas + 1) * 5.0)));
       mobility.Install (sta);
-      wifiMac.SetType ("ns3::StaWifiMac",
-                       "Ssid", SsidValue (ssid));
+      wifiMac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
       staDev = wifi.Install (wifiPhy, wifiMac, sta);
       staInterface = ip.Assign (staDev);
 

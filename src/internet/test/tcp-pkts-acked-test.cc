@@ -17,10 +17,10 @@
  *
  */
 
-#include "tcp-general-test.h"
-#include "ns3/node.h"
 #include "ns3/log.h"
+#include "ns3/node.h"
 #include "ns3/tcp-header.h"
+#include "tcp-general-test.h"
 
 using namespace ns3;
 
@@ -51,7 +51,7 @@ public:
    * \brief Constructor.
    * \param desc Test description.
    */
-  TcpPktsAckedOpenTest (const std::string &desc);
+  TcpPktsAckedOpenTest (const std::string& desc);
 
   /**
    * \brief Called when an ACK is received.
@@ -61,14 +61,14 @@ public:
 
 protected:
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
 
   virtual void ConfigureEnvironment ();
 
   void FinalChecks ();
 
 private:
-  uint32_t m_segmentsAcked;    //!< Contains the number of times PktsAcked is called
+  uint32_t m_segmentsAcked; //!< Contains the number of times PktsAcked is called
   uint32_t m_segmentsReceived; //!< Contains the ack number received
 
   Ptr<DummyCongControl> m_congCtl; //!< Dummy congestion control.
@@ -98,13 +98,14 @@ public:
    * \brief Set the callback to be used when an ACK is received.
    * \param test The callback.
    */
-  void SetCallback (Callback<void, uint32_t> test)
+  void
+  SetCallback (Callback<void, uint32_t> test)
   {
     m_test = test;
   }
 
-  void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                  const Time& rtt)
+  void
+  PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt)
   {
     m_test (segmentsAcked);
   }
@@ -117,17 +118,16 @@ TypeId
 DummyCongControl::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DummyCongControl")
-    .SetParent<TcpNewReno> ()
-    .AddConstructor<DummyCongControl> ()
-    .SetGroupName ("Internet")
-  ;
+                          .SetParent<TcpNewReno> ()
+                          .AddConstructor<DummyCongControl> ()
+                          .SetGroupName ("Internet");
   return tid;
 }
 
-TcpPktsAckedOpenTest::TcpPktsAckedOpenTest (const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_segmentsAcked (0),
-    m_segmentsReceived (0)
+TcpPktsAckedOpenTest::TcpPktsAckedOpenTest (const std::string& desc)
+    : TcpGeneralTest (desc)
+    , m_segmentsAcked (0)
+    , m_segmentsReceived (0)
 {
 }
 
@@ -157,7 +157,7 @@ TcpPktsAckedOpenTest::PktsAckedCalled (uint32_t segmentsAcked)
 }
 
 void
-TcpPktsAckedOpenTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpPktsAckedOpenTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER && (!(h.GetFlags () & TcpHeader::SYN)))
     {
@@ -172,8 +172,6 @@ TcpPktsAckedOpenTest::FinalChecks ()
                          "Not all acked segments have been passed to PktsAcked method");
 }
 
-
-
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -183,13 +181,12 @@ TcpPktsAckedOpenTest::FinalChecks ()
 class TcpPktsAckedTestSuite : public TestSuite
 {
 public:
-  TcpPktsAckedTestSuite () : TestSuite ("tcp-pkts-acked-test", UNIT)
+  TcpPktsAckedTestSuite ()
+      : TestSuite ("tcp-pkts-acked-test", UNIT)
   {
-    AddTestCase (new TcpPktsAckedOpenTest ("PktsAcked check while in OPEN state"),
-                 TestCase::QUICK);
+    AddTestCase (new TcpPktsAckedOpenTest ("PktsAcked check while in OPEN state"), TestCase::QUICK);
     // Add DISORDER, RECOVERY and LOSS state check
   }
 };
 
 static TcpPktsAckedTestSuite g_TcpPktsAckedTestSuite; //!< Static variable for test initialization
-

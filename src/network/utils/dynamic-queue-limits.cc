@@ -23,19 +23,20 @@
  * Author: Tom Herbert <therbert@google.com>
  */
 
+#include "dynamic-queue-limits.h"
+
 #include "ns3/log.h"
-#include "ns3/uinteger.h"
 #include "ns3/simulator.h"
 #include "ns3/string.h"
-#include "dynamic-queue-limits.h"
+#include "ns3/uinteger.h"
 
 // Set some static maximums
 static const uint32_t UINTMAX = std::numeric_limits<uint32_t>::max ();
 static const uint32_t DQL_MAX_OBJECT = UINTMAX / 16;
 static const uint32_t DQL_MAX_LIMIT = (UINTMAX / 2) - DQL_MAX_OBJECT;
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("DynamicQueueLimits");
 
 NS_OBJECT_ENSURE_REGISTERED (DynamicQueueLimits);
@@ -43,31 +44,24 @@ NS_OBJECT_ENSURE_REGISTERED (DynamicQueueLimits);
 TypeId
 DynamicQueueLimits::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::DynamicQueueLimits")
-    .SetParent<Object> ()
-    .SetParent<QueueLimits> ()
-    .SetGroupName ("Network")
-    .AddConstructor<DynamicQueueLimits> ()
-    .AddAttribute ("HoldTime",
-                   "The DQL algorithm hold time",
-                   StringValue ("1s"),
-                   MakeTimeAccessor (&DynamicQueueLimits::m_slackHoldTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxLimit",
-                   "Maximum limit",
-                   UintegerValue (DQL_MAX_LIMIT),
-                   MakeUintegerAccessor (&DynamicQueueLimits::m_maxLimit),
-                   MakeUintegerChecker<uint32_t> (0, DQL_MAX_LIMIT))
-    .AddAttribute ("MinLimit",
-                   "Minimum limit",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&DynamicQueueLimits::m_minLimit),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddTraceSource ("Limit",
-                     "Limit value calculated by DQL",
-                     MakeTraceSourceAccessor (&DynamicQueueLimits::m_limit),
-                     "ns3::TracedValueCallback::Uint32")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::DynamicQueueLimits")
+            .SetParent<Object> ()
+            .SetParent<QueueLimits> ()
+            .SetGroupName ("Network")
+            .AddConstructor<DynamicQueueLimits> ()
+            .AddAttribute ("HoldTime", "The DQL algorithm hold time", StringValue ("1s"),
+                           MakeTimeAccessor (&DynamicQueueLimits::m_slackHoldTime),
+                           MakeTimeChecker ())
+            .AddAttribute ("MaxLimit", "Maximum limit", UintegerValue (DQL_MAX_LIMIT),
+                           MakeUintegerAccessor (&DynamicQueueLimits::m_maxLimit),
+                           MakeUintegerChecker<uint32_t> (0, DQL_MAX_LIMIT))
+            .AddAttribute ("MinLimit", "Minimum limit", UintegerValue (0),
+                           MakeUintegerAccessor (&DynamicQueueLimits::m_minLimit),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddTraceSource ("Limit", "Limit value calculated by DQL",
+                             MakeTraceSourceAccessor (&DynamicQueueLimits::m_limit),
+                             "ns3::TracedValueCallback::Uint32");
   return tid;
 }
 
@@ -116,26 +110,26 @@ DynamicQueueLimits::Completed (uint32_t count)
   ovlimit = Posdiff (numQueued - m_numCompleted, limit);
   inprogress = numQueued - completed;
   prevInprogress = m_prevNumQueued - m_numCompleted;
-  allPrevCompleted = ((int32_t)(completed - m_prevNumQueued)) >= 0;
+  allPrevCompleted = ((int32_t) (completed - m_prevNumQueued)) >= 0;
 
   if ((ovlimit && !inprogress) || (m_prevOvlimit && allPrevCompleted))
     {
       NS_LOG_DEBUG ("Queue starved, increase limit");
-     /*
-      * Queue considered starved if:
-      *   - The queue was over-limit in the last interval,
-      *     and there is no more data in the queue.
-      *  OR
-      *   - The queue was over-limit in the previous interval and
-      *     when enqueuing it was possible that all queued data
-      *     had been consumed.  This covers the case when queue
-      *     may have becomes starved between completion processing
-      *     running and next time enqueue was scheduled.
-      *
-      *     When queue is starved increase the limit by the amount
-      *     of bytes both sent and completed in the last interval,
-      *     plus any previous over-limit.
-      */
+      /*
+       * Queue considered starved if:
+       *   - The queue was over-limit in the last interval,
+       *     and there is no more data in the queue.
+       *  OR
+       *   - The queue was over-limit in the previous interval and
+       *     when enqueuing it was possible that all queued data
+       *     had been consumed.  This covers the case when queue
+       *     may have becomes starved between completion processing
+       *     running and next time enqueue was scheduled.
+       *
+       *     When queue is starved increase the limit by the amount
+       *     of bytes both sent and completed in the last interval,
+       *     plus any previous over-limit.
+       */
       limit += Posdiff (completed, m_prevNumQueued) + m_prevOvlimit;
       m_slackStartTime = Simulator::Now ();
       m_lowestSlack = UINTMAX;
@@ -143,30 +137,30 @@ DynamicQueueLimits::Completed (uint32_t count)
   else if (inprogress && prevInprogress && !allPrevCompleted)
     {
       NS_LOG_DEBUG ("Queue not starved, check decrease limit");
-     /*
-      * Queue was not starved, check if the limit can be decreased.
-      * A decrease is only considered if the queue has been busy in
-      * the whole interval (the check above).
-      *
-      * If there is slack, the amount of execess data queued above
-      * the the amount needed to prevent starvation, the queue limit
-      * can be decreased.  To avoid hysteresis we consider the
-      * minimum amount of slack found over several iterations of the
-      * completion routine.
-      */
+      /*
+       * Queue was not starved, check if the limit can be decreased.
+       * A decrease is only considered if the queue has been busy in
+       * the whole interval (the check above).
+       *
+       * If there is slack, the amount of execess data queued above
+       * the the amount needed to prevent starvation, the queue limit
+       * can be decreased.  To avoid hysteresis we consider the
+       * minimum amount of slack found over several iterations of the
+       * completion routine.
+       */
       uint32_t slack, slackLastObjs;
 
-     /*
-      * Slack is the maximum of
-      *   - The queue limit plus previous over-limit minus twice
-      *     the number of objects completed.  Note that two times
-      *     number of completed bytes is a basis for an upper bound
-      *     of the limit.
-      *   - Portion of objects in the last queuing operation that
-      *     was not part of non-zero previous over-limit.  That is
-      *     "round down" by non-overlimit portion of the last
-      *     queueing operation.
-      */
+      /*
+       * Slack is the maximum of
+       *   - The queue limit plus previous over-limit minus twice
+       *     the number of objects completed.  Note that two times
+       *     number of completed bytes is a basis for an upper bound
+       *     of the limit.
+       *   - Portion of objects in the last queuing operation that
+       *     was not part of non-zero previous over-limit.  That is
+       *     "round down" by non-overlimit portion of the last
+       *     queueing operation.
+       */
       slack = Posdiff (limit + m_prevOvlimit, 2 * (completed - m_numCompleted));
       slackLastObjs = m_prevOvlimit ? Posdiff (m_prevLastObjCnt, m_prevOvlimit) : 0;
 

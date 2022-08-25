@@ -19,23 +19,22 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #include "lte-phy-tag.h"
+
 #include "ns3/tag.h"
 #include "ns3/uinteger.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (LtePhyTag);
 
 TypeId
 LtePhyTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LtePhyTag")
-    .SetParent<Tag> ()
-    .SetGroupName("Lte")
-    .AddConstructor<LtePhyTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<LtePhyTag> ();
   return tid;
 }
 
@@ -50,7 +49,7 @@ LtePhyTag::LtePhyTag ()
 }
 
 LtePhyTag::LtePhyTag (uint16_t cellId)
-  : m_cellId (cellId)
+    : m_cellId (cellId)
 {
 }
 
@@ -77,7 +76,7 @@ LtePhyTag::Deserialize (TagBuffer i)
 }
 
 void
-LtePhyTag::Print (std::ostream &os) const
+LtePhyTag::Print (std::ostream& os) const
 {
   os << m_cellId;
 }

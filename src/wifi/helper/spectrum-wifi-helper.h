@@ -23,8 +23,8 @@
 
 #include "wifi-helper.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class SpectrumChannel;
 
 /**
@@ -86,6 +86,6 @@ private:
   std::vector<Ptr<SpectrumChannel>> m_channels; ///< the channels
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* SPECTRUM_WIFI_HELPER_H */

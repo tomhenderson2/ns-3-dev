@@ -18,10 +18,11 @@
  * Author: Mitch Watrous (watrous@u.washington.edu)
  */
 
-#include "ns3/test.h"
 #include "ns3/config.h"
 #include "ns3/double.h"
 #include "ns3/random-variable-stream.h"
+#include "ns3/test.h"
+
 #include <vector>
 
 /**
@@ -32,11 +33,10 @@
  * Test for one uniform random variable stream.
  */
 
-namespace ns3 {
-
-namespace tests {
-
-
+namespace ns3
+{
+namespace tests
+{
 /**
  * \ingroup randomvariable-tests
  * Test case for one uniform distribution random variable stream generator
@@ -53,12 +53,16 @@ private:
   virtual void DoRun (void);
 };
 
-OneUniformRandomVariableManyGetValueCallsTestCase::OneUniformRandomVariableManyGetValueCallsTestCase ()
-  : TestCase ("One Uniform Random Variable with Many GetValue() Calls")
-{}
+OneUniformRandomVariableManyGetValueCallsTestCase::
+    OneUniformRandomVariableManyGetValueCallsTestCase ()
+    : TestCase ("One Uniform Random Variable with Many GetValue() Calls")
+{
+}
 
-OneUniformRandomVariableManyGetValueCallsTestCase::~OneUniformRandomVariableManyGetValueCallsTestCase ()
-{}
+OneUniformRandomVariableManyGetValueCallsTestCase::
+    ~OneUniformRandomVariableManyGetValueCallsTestCase ()
+{
+}
 
 void
 OneUniformRandomVariableManyGetValueCallsTestCase::DoRun (void)
@@ -94,8 +98,9 @@ public:
   OneUniformRandomVariableManyGetValueCallsTestSuite ();
 };
 
-OneUniformRandomVariableManyGetValueCallsTestSuite::OneUniformRandomVariableManyGetValueCallsTestSuite ()
-  : TestSuite ("one-uniform-random-variable-many-get-value-calls", PERFORMANCE)
+OneUniformRandomVariableManyGetValueCallsTestSuite::
+    OneUniformRandomVariableManyGetValueCallsTestSuite ()
+    : TestSuite ("one-uniform-random-variable-many-get-value-calls", PERFORMANCE)
 {
   AddTestCase (new OneUniformRandomVariableManyGetValueCallsTestCase);
 }
@@ -104,9 +109,9 @@ OneUniformRandomVariableManyGetValueCallsTestSuite::OneUniformRandomVariableMany
  * \ingroup randomvariable-tests
  * OneUniformRandomVariableManyGetValueCallsTestSuite instance variable.
  */
-static OneUniformRandomVariableManyGetValueCallsTestSuite g_oneUniformRandomVariableManyGetValueCallsTestSuite;
+static OneUniformRandomVariableManyGetValueCallsTestSuite
+    g_oneUniformRandomVariableManyGetValueCallsTestSuite;
 
+} // namespace tests
 
-}    // namespace tests
-
-}  // namespace ns3
+} // namespace ns3

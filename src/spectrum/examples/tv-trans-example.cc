@@ -19,12 +19,12 @@
  */
 
 #include <iostream>
-#include <stdlib.h>
 #include <ns3/core-module.h>
 #include <ns3/mobility-module.h>
-#include <ns3/spectrum-helper.h>
 #include <ns3/spectrum-analyzer-helper.h>
+#include <ns3/spectrum-helper.h>
 #include <ns3/tv-spectrum-transmitter-helper.h>
+#include <stdlib.h>
 
 using namespace ns3;
 
@@ -39,7 +39,8 @@ using namespace ns3;
  * TV transmitters. The file "spectrum-analyzer-tv-sim-2-0.tr" contains its
  * output post simulation (and can be plotted with Gnuplot or MATLAB).
  */
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -54,9 +55,11 @@ int main (int argc, char** argv)
   allNodes.Add (spectrumAnalyzerNodes);
   MobilityHelper mobility;
   Ptr<ListPositionAllocator> nodePositionList = CreateObject<ListPositionAllocator> ();
-  nodePositionList->Add (Vector (128000.0, 0.0, 0.0)); // TV Transmitter 1; 128 km away from spectrum analyzer
-  nodePositionList->Add (Vector (0.0, 24000.0, 0.0)); // TV Transmitter 2; 24 km away from spectrum analyzer
-  nodePositionList->Add (Vector (0.0, 0.0, 0.0));  // Spectrum Analyzer
+  nodePositionList->Add (
+      Vector (128000.0, 0.0, 0.0)); // TV Transmitter 1; 128 km away from spectrum analyzer
+  nodePositionList->Add (
+      Vector (0.0, 24000.0, 0.0)); // TV Transmitter 2; 24 km away from spectrum analyzer
+  nodePositionList->Add (Vector (0.0, 0.0, 0.0)); // Spectrum Analyzer
   mobility.SetPositionAllocator (nodePositionList);
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (allNodes);
@@ -76,7 +79,8 @@ int main (int argc, char** argv)
   tvTransHelper.SetAttribute ("ChannelBandwidth", DoubleValue (6e6));
   tvTransHelper.SetAttribute ("StartingTime", TimeValue (Seconds (0)));
   tvTransHelper.SetAttribute ("TransmitDuration", TimeValue (Seconds (0.2)));
-  // 22.22 dBm/Hz from 1000 kW ERP transmit power, flat 6 MHz PSD spectrum assumed for this approximation
+  // 22.22 dBm/Hz from 1000 kW ERP transmit power, flat 6 MHz PSD spectrum assumed for this
+  // approximation
   tvTransHelper.SetAttribute ("BasePsd", DoubleValue (22.22));
   tvTransHelper.SetAttribute ("TvType", EnumValue (TvSpectrumTransmitter::TVTYPE_8VSB));
   tvTransHelper.SetAttribute ("Antenna", StringValue ("ns3::IsotropicAntennaModel"));
@@ -94,9 +98,11 @@ int main (int argc, char** argv)
   SpectrumAnalyzerHelper spectrumAnalyzerHelper;
   spectrumAnalyzerHelper.SetChannel (channel);
   spectrumAnalyzerHelper.SetRxSpectrumModel (spectrumAnalyzerFreqModel);
-  spectrumAnalyzerHelper.SetPhyAttribute ("NoisePowerSpectralDensity", DoubleValue (1e-15)); // -120 dBm/Hz
+  spectrumAnalyzerHelper.SetPhyAttribute ("NoisePowerSpectralDensity",
+                                          DoubleValue (1e-15)); // -120 dBm/Hz
   spectrumAnalyzerHelper.EnableAsciiAll ("spectrum-analyzer-tv-sim");
-  NetDeviceContainer spectrumAnalyzerDevices = spectrumAnalyzerHelper.Install (spectrumAnalyzerNodes);
+  NetDeviceContainer spectrumAnalyzerDevices
+      = spectrumAnalyzerHelper.Install (spectrumAnalyzerNodes);
 
   Simulator::Stop (Seconds (0.4));
 

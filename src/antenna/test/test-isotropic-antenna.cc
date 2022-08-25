@@ -18,13 +18,13 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
+#include <cmath>
+#include <iostream>
+#include <ns3/isotropic-antenna-model.h>
 #include <ns3/log.h>
 #include <ns3/test.h>
-#include <ns3/isotropic-antenna-model.h>
-#include <cmath>
-#include <string>
-#include <iostream>
 #include <sstream>
+#include <string>
 
 using namespace ns3;
 
@@ -49,26 +49,25 @@ public:
    */
   IsotropicAntennaModelTestCase (Angles a, double expectedGainDb);
 
-
 private:
   virtual void DoRun (void);
 
   Angles m_a; //!< Antenna angle
-  double m_expectedGain;  //!< Expected gain
+  double m_expectedGain; //!< Expected gain
 };
 
-std::string IsotropicAntennaModelTestCase::BuildNameString (Angles a)
+std::string
+IsotropicAntennaModelTestCase::BuildNameString (Angles a)
 {
   std::ostringstream oss;
-  oss <<  "theta=" << a.GetInclination () << " , phi=" << a.GetAzimuth ();
+  oss << "theta=" << a.GetInclination () << " , phi=" << a.GetAzimuth ();
   return oss.str ();
 }
 
-
 IsotropicAntennaModelTestCase::IsotropicAntennaModelTestCase (Angles a, double expectedGainDb)
-  : TestCase (BuildNameString (a)),
-    m_a (a),
-    m_expectedGain (expectedGainDb)
+    : TestCase (BuildNameString (a))
+    , m_a (a)
+    , m_expectedGain (expectedGainDb)
 {
 }
 
@@ -77,11 +76,9 @@ IsotropicAntennaModelTestCase::DoRun ()
 {
   Ptr<IsotropicAntennaModel> a = CreateObject<IsotropicAntennaModel> ();
   double actualGain = a->GetGainDb (m_a);
-  NS_TEST_EXPECT_MSG_EQ_TOL (actualGain, m_expectedGain, 0.01, "wrong value of the radiation pattern");
+  NS_TEST_EXPECT_MSG_EQ_TOL (actualGain, m_expectedGain, 0.01,
+                             "wrong value of the radiation pattern");
 }
-
-
-
 
 /**
  * \ingroup antenna-tests
@@ -95,18 +92,17 @@ public:
 };
 
 IsotropicAntennaModelTestSuite::IsotropicAntennaModelTestSuite ()
-  : TestSuite ("isotropic-antenna-model", UNIT)
+    : TestSuite ("isotropic-antenna-model", UNIT)
 {
-  AddTestCase (new IsotropicAntennaModelTestCase (Angles (0, 0),           0.0), TestCase::QUICK);
-  AddTestCase (new IsotropicAntennaModelTestCase (Angles (0, M_PI),        0.0), TestCase::QUICK);
-  AddTestCase (new IsotropicAntennaModelTestCase (Angles (0, M_PI_2),      0.0), TestCase::QUICK);
-  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI, 0),        0.0), TestCase::QUICK);
-  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI, M_PI),     0.0), TestCase::QUICK);
-  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI, M_PI_2),   0.0), TestCase::QUICK);
-  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI_2, 0),      0.0), TestCase::QUICK);
-  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI_2, M_PI),   0.0), TestCase::QUICK);
+  AddTestCase (new IsotropicAntennaModelTestCase (Angles (0, 0), 0.0), TestCase::QUICK);
+  AddTestCase (new IsotropicAntennaModelTestCase (Angles (0, M_PI), 0.0), TestCase::QUICK);
+  AddTestCase (new IsotropicAntennaModelTestCase (Angles (0, M_PI_2), 0.0), TestCase::QUICK);
+  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI, 0), 0.0), TestCase::QUICK);
+  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI, M_PI), 0.0), TestCase::QUICK);
+  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI, M_PI_2), 0.0), TestCase::QUICK);
+  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI_2, 0), 0.0), TestCase::QUICK);
+  AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI_2, M_PI), 0.0), TestCase::QUICK);
   AddTestCase (new IsotropicAntennaModelTestCase (Angles (M_PI_2, M_PI_2), 0.0), TestCase::QUICK);
-
 };
 
 /// Static variable for test initialization

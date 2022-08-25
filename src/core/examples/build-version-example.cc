@@ -21,8 +21,8 @@
 #include "ns3/command-line.h"
 #include "ns3/version.h"
 
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 #include <string>
 
 /**
@@ -33,9 +33,9 @@
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-
   CommandLine cmd (__FILE__);
   cmd.Usage ("Version class example program.\n"
              "\n"
@@ -45,7 +45,7 @@ int main (int argc, char *argv[])
   std::cout << std::endl;
   std::cout << cmd.GetName () << ":" << std::endl;
 
-  //Print the source version used to build this example
+  // Print the source version used to build this example
   std::cout << "Program Version (according to CommandLine): ";
   cmd.PrintVersion (std::cout);
   std::cout << std::endl;

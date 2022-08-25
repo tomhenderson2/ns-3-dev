@@ -25,14 +25,15 @@
 
 #include "ns3/aodv-module.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/internet-module.h"
 #include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
-#include "ns3/wifi-module.h"
 #include "ns3/v4traceroute-helper.h"
-#include <iostream>
+#include "ns3/wifi-module.h"
+
 #include <cmath>
+#include <iostream>
 
 using namespace ns3;
 
@@ -60,15 +61,15 @@ public:
    * \param argc is the command line argument count
    * \param argv is the command line arguments
    * \return true on successful configuration
-  */
-  bool Configure (int argc, char **argv);
+   */
+  bool Configure (int argc, char** argv);
   /// Run simulation
   void Run ();
   /**
    * Report results
    * \param os the output stream
    */
-  void Report (std::ostream & os);
+  void Report (std::ostream& os);
 
 private:
   // parameters
@@ -101,7 +102,8 @@ private:
   void InstallApplications ();
 };
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   TracerouteExample test;
   if (!test.Configure (argc, argv))
@@ -116,16 +118,16 @@ int main (int argc, char **argv)
 
 //-----------------------------------------------------------------------------
 TracerouteExample::TracerouteExample ()
-  : size (10),
-    step (50),
-    totalTime (100),
-    pcap (false),
-    printRoutes (false)
+    : size (10)
+    , step (50)
+    , totalTime (100)
+    , pcap (false)
+    , printRoutes (false)
 {
 }
 
 bool
-TracerouteExample::Configure (int argc, char **argv)
+TracerouteExample::Configure (int argc, char** argv)
 {
   // Enable AODV logs by default. Comment this if too noisy
   // LogComponentEnable("AodvRoutingProtocol", LOG_LEVEL_ALL);
@@ -162,7 +164,7 @@ TracerouteExample::Run ()
 }
 
 void
-TracerouteExample::Report (std::ostream &)
+TracerouteExample::Report (std::ostream&)
 {
 }
 
@@ -180,13 +182,10 @@ TracerouteExample::CreateNodes ()
     }
   // Create static grid
   MobilityHelper mobility;
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (step),
-                                 "DeltaY", DoubleValue (0),
-                                 "GridWidth", UintegerValue (size),
-                                 "LayoutType", StringValue ("RowFirst"));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (0.0), "MinY",
+                                 DoubleValue (0.0), "DeltaX", DoubleValue (step), "DeltaY",
+                                 DoubleValue (0), "GridWidth", UintegerValue (size), "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (nodes);
 }
@@ -200,7 +199,9 @@ TracerouteExample::CreateDevices ()
   YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default ();
   wifiPhy.SetChannel (wifiChannel.Create ());
   WifiHelper wifi;
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue ("OfdmRate6Mbps"), "RtsCtsThreshold", UintegerValue (0));
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode",
+                                StringValue ("OfdmRate6Mbps"), "RtsCtsThreshold",
+                                UintegerValue (0));
   devices = wifi.Install (wifiPhy, wifiMac, nodes);
 
   if (pcap)
@@ -223,26 +224,24 @@ TracerouteExample::InstallInternetStack ()
 
   if (printRoutes)
     {
-      Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> ("aodv.routes", std::ios::out);
+      Ptr<OutputStreamWrapper> routingStream
+          = Create<OutputStreamWrapper> ("aodv.routes", std::ios::out);
       aodv.PrintRoutingTableAllAt (Seconds (8), routingStream);
-
     }
 }
 
 void
 TracerouteExample::InstallApplications ()
 {
-  V4TraceRouteHelper traceroute (Ipv4Address ("10.0.0.10")); //size - 1
+  V4TraceRouteHelper traceroute (Ipv4Address ("10.0.0.10")); // size - 1
   traceroute.SetAttribute ("Verbose", BooleanValue (true));
   ApplicationContainer p = traceroute.Install (nodes.Get (0));
 
   // Used when we wish to dump the traceroute results into a file
 
-  //Ptr<OutputStreamWrapper> printstrm = Create<OutputStreamWrapper> ("mytrace", std::ios::out);
-  //traceroute.PrintTraceRouteAt(nodes.Get(0),printstrm);
+  // Ptr<OutputStreamWrapper> printstrm = Create<OutputStreamWrapper> ("mytrace", std::ios::out);
+  // traceroute.PrintTraceRouteAt(nodes.Get(0),printstrm);
 
   p.Start (Seconds (0));
   p.Stop (Seconds (totalTime) - Seconds (0.001));
-
 }
-

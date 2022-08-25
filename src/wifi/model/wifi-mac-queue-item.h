@@ -24,15 +24,16 @@
 #ifndef WIFI_MAC_QUEUE_ITEM_H
 #define WIFI_MAC_QUEUE_ITEM_H
 
+#include "amsdu-subframe-header.h"
 #include "ns3/nstime.h"
 #include "ns3/packet.h"
-#include "wifi-mac-header.h"
-#include "amsdu-subframe-header.h"
 #include "qos-utils.h"
+#include "wifi-mac-header.h"
+
 #include <list>
 
-namespace ns3 {
-
+namespace ns3
+{
 class QosBlockedDestinations;
 
 /**
@@ -49,7 +50,7 @@ public:
    * \param p the const packet included in the created item.
    * \param header the Wifi MAC header included in the created item.
    */
-  WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader & header);
+  WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader& header);
 
   /**
    * \brief Create a Wifi MAC queue item containing a packet and a Wifi MAC header.
@@ -57,7 +58,7 @@ public:
    * \param header the Wifi MAC header included in the created item.
    * \param tstamp the timestamp associated with the created item.
    */
-  WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader & header, Time tstamp);
+  WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader& header, Time tstamp);
 
   virtual ~WifiMacQueueItem ();
 
@@ -80,13 +81,13 @@ public:
    * \brief Get the header stored in this item
    * \return the header stored in this item.
    */
-  const WifiMacHeader & GetHeader (void) const;
+  const WifiMacHeader& GetHeader (void) const;
 
   /**
    * \brief Get the header stored in this item
    * \return the header stored in this item.
    */
-  WifiMacHeader & GetHeader (void);
+  WifiMacHeader& GetHeader (void);
 
   /**
    * \brief Return the destination address present in the header
@@ -132,9 +133,10 @@ public:
   void Aggregate (Ptr<const WifiMacQueueItem> msdu);
 
   /// DeaggregatedMsdus typedef
-  typedef std::list<std::pair<Ptr<const Packet>, AmsduSubframeHeader> > DeaggregatedMsdus;
+  typedef std::list<std::pair<Ptr<const Packet>, AmsduSubframeHeader>> DeaggregatedMsdus;
   /// DeaggregatedMsdusCI typedef
-  typedef std::list<std::pair<Ptr<const Packet>, AmsduSubframeHeader> >::const_iterator DeaggregatedMsdusCI;
+  typedef std::list<std::pair<Ptr<const Packet>, AmsduSubframeHeader>>::const_iterator
+      DeaggregatedMsdusCI;
 
   /**
    * \brief Get a constant iterator pointing to the first MSDU in the list of aggregated MSDUs.
@@ -193,7 +195,7 @@ public:
    * \brief Print the item contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   /**
@@ -204,15 +206,15 @@ private:
    */
   void DoAggregate (Ptr<const WifiMacQueueItem> msdu);
 
-  friend class WifiMacQueue;  // to set queue AC and iterator information
+  friend class WifiMacQueue; // to set queue AC and iterator information
 
-  Ptr<const Packet> m_packet;                   //!< The packet (MSDU or A-MSDU) contained in this queue item
-  WifiMacHeader m_header;                       //!< Wifi MAC header associated with the packet
-  Time m_tstamp;                                //!< timestamp when the packet arrived at the queue
-  DeaggregatedMsdus m_msduList;                 //!< The list of aggregated MSDUs included in this MPDU
-  ConstIterator m_queueIt;                      //!< Queue iterator pointing to this MPDU, if queued
-  AcIndex m_queueAc;                            //!< AC associated with the queue this MPDU is stored into
-  bool m_inFlight;                              //!< whether the MPDU is in flight
+  Ptr<const Packet> m_packet; //!< The packet (MSDU or A-MSDU) contained in this queue item
+  WifiMacHeader m_header; //!< Wifi MAC header associated with the packet
+  Time m_tstamp; //!< timestamp when the packet arrived at the queue
+  DeaggregatedMsdus m_msduList; //!< The list of aggregated MSDUs included in this MPDU
+  ConstIterator m_queueIt; //!< Queue iterator pointing to this MPDU, if queued
+  AcIndex m_queueAc; //!< AC associated with the queue this MPDU is stored into
+  bool m_inFlight; //!< whether the MPDU is in flight
 };
 
 /**
@@ -222,8 +224,8 @@ private:
  * \param item the WifiMacQueueItem
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const WifiMacQueueItem &item);
+std::ostream& operator<< (std::ostream& os, const WifiMacQueueItem& item);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_MAC_QUEUE_ITEM_H */

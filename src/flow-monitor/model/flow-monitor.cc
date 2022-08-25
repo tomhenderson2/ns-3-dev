@@ -19,16 +19,18 @@
 //
 
 #include "flow-monitor.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
+
 #include "ns3/double.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+
 #include <fstream>
 #include <sstream>
 
 #define PERIODIC_CHECK_INTERVAL (Seconds (1))
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("FlowMonitor");
 
 NS_OBJECT_ENSURE_REGISTERED (FlowMonitor);
@@ -36,40 +38,39 @@ NS_OBJECT_ENSURE_REGISTERED (FlowMonitor);
 TypeId
 FlowMonitor::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FlowMonitor")
-    .SetParent<Object> ()
-    .SetGroupName ("FlowMonitor")
-    .AddConstructor<FlowMonitor> ()
-    .AddAttribute ("MaxPerHopDelay", ("The maximum per-hop delay that should be considered.  "
-                                      "Packets still not received after this delay are to be considered lost."),
-                   TimeValue (Seconds (10.0)),
-                   MakeTimeAccessor (&FlowMonitor::m_maxPerHopDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("StartTime", ("The time when the monitoring starts."),
-                   TimeValue (Seconds (0.0)),
-                   MakeTimeAccessor (&FlowMonitor::Start),
-                   MakeTimeChecker ())
-    .AddAttribute ("DelayBinWidth", ("The width used in the delay histogram."),
-                   DoubleValue (0.001),
-                   MakeDoubleAccessor (&FlowMonitor::m_delayBinWidth),
-                   MakeDoubleChecker <double> ())
-    .AddAttribute ("JitterBinWidth", ("The width used in the jitter histogram."),
-                   DoubleValue (0.001),
-                   MakeDoubleAccessor (&FlowMonitor::m_jitterBinWidth),
-                   MakeDoubleChecker <double> ())
-    .AddAttribute ("PacketSizeBinWidth", ("The width used in the packetSize histogram."),
-                   DoubleValue (20),
-                   MakeDoubleAccessor (&FlowMonitor::m_packetSizeBinWidth),
-                   MakeDoubleChecker <double> ())
-    .AddAttribute ("FlowInterruptionsBinWidth", ("The width used in the flowInterruptions histogram."),
-                   DoubleValue (0.250),
-                   MakeDoubleAccessor (&FlowMonitor::m_flowInterruptionsBinWidth),
-                   MakeDoubleChecker <double> ())
-    .AddAttribute ("FlowInterruptionsMinTime", ("The minimum inter-arrival time that is considered a flow interruption."),
-                   TimeValue (Seconds (0.5)),
-                   MakeTimeAccessor (&FlowMonitor::m_flowInterruptionsMinTime),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::FlowMonitor")
+            .SetParent<Object> ()
+            .SetGroupName ("FlowMonitor")
+            .AddConstructor<FlowMonitor> ()
+            .AddAttribute (
+                "MaxPerHopDelay",
+                ("The maximum per-hop delay that should be considered.  "
+                 "Packets still not received after this delay are to be considered lost."),
+                TimeValue (Seconds (10.0)), MakeTimeAccessor (&FlowMonitor::m_maxPerHopDelay),
+                MakeTimeChecker ())
+            .AddAttribute ("StartTime", ("The time when the monitoring starts."),
+                           TimeValue (Seconds (0.0)), MakeTimeAccessor (&FlowMonitor::Start),
+                           MakeTimeChecker ())
+            .AddAttribute ("DelayBinWidth", ("The width used in the delay histogram."),
+                           DoubleValue (0.001), MakeDoubleAccessor (&FlowMonitor::m_delayBinWidth),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("JitterBinWidth", ("The width used in the jitter histogram."),
+                           DoubleValue (0.001), MakeDoubleAccessor (&FlowMonitor::m_jitterBinWidth),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("PacketSizeBinWidth", ("The width used in the packetSize histogram."),
+                           DoubleValue (20),
+                           MakeDoubleAccessor (&FlowMonitor::m_packetSizeBinWidth),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "FlowInterruptionsBinWidth", ("The width used in the flowInterruptions histogram."),
+                DoubleValue (0.250), MakeDoubleAccessor (&FlowMonitor::m_flowInterruptionsBinWidth),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "FlowInterruptionsMinTime",
+                ("The minimum inter-arrival time that is considered a flow interruption."),
+                TimeValue (Seconds (0.5)),
+                MakeTimeAccessor (&FlowMonitor::m_flowInterruptionsMinTime), MakeTimeChecker ());
   return tid;
 }
 
@@ -80,7 +81,7 @@ FlowMonitor::GetInstanceTypeId (void) const
 }
 
 FlowMonitor::FlowMonitor ()
-  : m_enabled (false)
+    : m_enabled (false)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -91,9 +92,8 @@ FlowMonitor::DoDispose (void)
   NS_LOG_FUNCTION (this);
   Simulator::Cancel (m_startEvent);
   Simulator::Cancel (m_stopEvent);
-  for (std::list<Ptr<FlowClassifier> >::iterator iter = m_classifiers.begin ();
-      iter != m_classifiers.end ();
-      iter ++)
+  for (std::list<Ptr<FlowClassifier>>::iterator iter = m_classifiers.begin ();
+       iter != m_classifiers.end (); iter++)
     {
       *iter = 0;
     }
@@ -113,7 +113,7 @@ FlowMonitor::GetStatsForFlow (FlowId flowId)
   iter = m_flowStats.find (flowId);
   if (iter == m_flowStats.end ())
     {
-      FlowMonitor::FlowStats &ref = m_flowStats[flowId];
+      FlowMonitor::FlowStats& ref = m_flowStats[flowId];
       ref.delaySum = Seconds (0);
       ref.jitterSum = Seconds (0);
       ref.lastDelay = Seconds (0);
@@ -135,9 +135,9 @@ FlowMonitor::GetStatsForFlow (FlowId flowId)
     }
 }
 
-
 void
-FlowMonitor::ReportFirstTx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetId, uint32_t packetSize)
+FlowMonitor::ReportFirstTx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetId,
+                            uint32_t packetSize)
 {
   NS_LOG_FUNCTION (this << probe << flowId << packetId << packetSize);
   if (!m_enabled)
@@ -146,16 +146,16 @@ FlowMonitor::ReportFirstTx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t pack
       return;
     }
   Time now = Simulator::Now ();
-  TrackedPacket &tracked = m_trackedPackets[std::make_pair (flowId, packetId)];
+  TrackedPacket& tracked = m_trackedPackets[std::make_pair (flowId, packetId)];
   tracked.firstSeenTime = now;
   tracked.lastSeenTime = tracked.firstSeenTime;
   tracked.timesForwarded = 0;
-  NS_LOG_DEBUG ("ReportFirstTx: adding tracked packet (flowId=" << flowId << ", packetId=" << packetId
-                                                                << ").");
+  NS_LOG_DEBUG ("ReportFirstTx: adding tracked packet (flowId=" << flowId << ", packetId="
+                                                                << packetId << ").");
 
   probe->AddPacketStats (flowId, packetSize, Seconds (0));
 
-  FlowStats &stats = GetStatsForFlow (flowId);
+  FlowStats& stats = GetStatsForFlow (flowId);
   stats.txBytes += packetSize;
   stats.txPackets++;
   if (stats.txPackets == 1)
@@ -165,9 +165,9 @@ FlowMonitor::ReportFirstTx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t pack
   stats.timeLastTxPacket = now;
 }
 
-
 void
-FlowMonitor::ReportForwarding (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetId, uint32_t packetSize)
+FlowMonitor::ReportForwarding (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetId,
+                               uint32_t packetSize)
 {
   NS_LOG_FUNCTION (this << probe << flowId << packetId << packetSize);
   if (!m_enabled)
@@ -179,8 +179,8 @@ FlowMonitor::ReportForwarding (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t p
   TrackedPacketMap::iterator tracked = m_trackedPackets.find (key);
   if (tracked == m_trackedPackets.end ())
     {
-      NS_LOG_WARN ("Received packet forward report (flowId=" << flowId << ", packetId=" << packetId
-                                                             << ") but not known to be transmitted.");
+      NS_LOG_WARN ("Received packet forward report (flowId="
+                   << flowId << ", packetId=" << packetId << ") but not known to be transmitted.");
       return;
     }
 
@@ -191,9 +191,9 @@ FlowMonitor::ReportForwarding (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t p
   probe->AddPacketStats (flowId, packetSize, delay);
 }
 
-
 void
-FlowMonitor::ReportLastRx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetId, uint32_t packetSize)
+FlowMonitor::ReportLastRx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetId,
+                           uint32_t packetSize)
 {
   NS_LOG_FUNCTION (this << probe << flowId << packetId << packetSize);
   if (!m_enabled)
@@ -204,8 +204,8 @@ FlowMonitor::ReportLastRx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packe
   TrackedPacketMap::iterator tracked = m_trackedPackets.find (std::make_pair (flowId, packetId));
   if (tracked == m_trackedPackets.end ())
     {
-      NS_LOG_WARN ("Received packet last-tx report (flowId=" << flowId << ", packetId=" << packetId
-                                                             << ") but not known to be transmitted.");
+      NS_LOG_WARN ("Received packet last-tx report (flowId="
+                   << flowId << ", packetId=" << packetId << ") but not known to be transmitted.");
       return;
     }
 
@@ -213,10 +213,10 @@ FlowMonitor::ReportLastRx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packe
   Time delay = (now - tracked->second.firstSeenTime);
   probe->AddPacketStats (flowId, packetSize, delay);
 
-  FlowStats &stats = GetStatsForFlow (flowId);
+  FlowStats& stats = GetStatsForFlow (flowId);
   stats.delaySum += delay;
   stats.delayHistogram.AddValue (delay.GetSeconds ());
-  if (stats.rxPackets > 0 )
+  if (stats.rxPackets > 0)
     {
       Time jitter = stats.lastDelay - delay;
       if (jitter > Seconds (0))
@@ -233,7 +233,7 @@ FlowMonitor::ReportLastRx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packe
   stats.lastDelay = delay;
 
   stats.rxBytes += packetSize;
-  stats.packetSizeHistogram.AddValue ((double) packetSize);
+  stats.packetSizeHistogram.AddValue ((double)packetSize);
   stats.rxPackets++;
   if (stats.rxPackets == 1)
     {
@@ -251,15 +251,15 @@ FlowMonitor::ReportLastRx (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packe
   stats.timeLastRxPacket = now;
   stats.timesForwarded += tracked->second.timesForwarded;
 
-  NS_LOG_DEBUG ("ReportLastTx: removing tracked packet (flowId="
-                << flowId << ", packetId=" << packetId << ").");
+  NS_LOG_DEBUG ("ReportLastTx: removing tracked packet (flowId=" << flowId << ", packetId="
+                                                                 << packetId << ").");
 
   m_trackedPackets.erase (tracked); // we don't need to track this packet anymore
 }
 
 void
-FlowMonitor::ReportDrop (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetId, uint32_t packetSize,
-                         uint32_t reasonCode)
+FlowMonitor::ReportDrop (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetId,
+                         uint32_t packetSize, uint32_t reasonCode)
 {
   NS_LOG_FUNCTION (this << probe << flowId << packetId << packetSize << reasonCode);
   if (!m_enabled)
@@ -270,7 +270,7 @@ FlowMonitor::ReportDrop (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetI
 
   probe->AddPacketDropStats (flowId, packetSize, reasonCode);
 
-  FlowStats &stats = GetStatsForFlow (flowId);
+  FlowStats& stats = GetStatsForFlow (flowId);
   stats.lostPackets++;
   if (stats.packetsDropped.size () < reasonCode + 1)
     {
@@ -279,15 +279,16 @@ FlowMonitor::ReportDrop (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetI
     }
   ++stats.packetsDropped[reasonCode];
   stats.bytesDropped[reasonCode] += packetSize;
-  NS_LOG_DEBUG ("++stats.packetsDropped[" << reasonCode<< "]; // becomes: " << stats.packetsDropped[reasonCode]);
+  NS_LOG_DEBUG ("++stats.packetsDropped[" << reasonCode
+                                          << "]; // becomes: " << stats.packetsDropped[reasonCode]);
 
   TrackedPacketMap::iterator tracked = m_trackedPackets.find (std::make_pair (flowId, packetId));
   if (tracked != m_trackedPackets.end ())
     {
       // we don't need to track this packet anymore
       // FIXME: this will not necessarily be true with broadcast/multicast
-      NS_LOG_DEBUG ("ReportDrop: removing tracked packet (flowId="
-                    << flowId << ", packetId=" << packetId << ").");
+      NS_LOG_DEBUG ("ReportDrop: removing tracked packet (flowId=" << flowId << ", packetId="
+                                                                   << packetId << ").");
       m_trackedPackets.erase (tracked);
     }
 }
@@ -298,7 +299,6 @@ FlowMonitor::GetFlowStats () const
   return m_flowStats;
 }
 
-
 void
 FlowMonitor::CheckForLostPackets (Time maxDelay)
 {
@@ -306,7 +306,7 @@ FlowMonitor::CheckForLostPackets (Time maxDelay)
   Time now = Simulator::Now ();
 
   for (TrackedPacketMap::iterator iter = m_trackedPackets.begin ();
-       iter != m_trackedPackets.end (); )
+       iter != m_trackedPackets.end ();)
     {
       if (now - iter->second.lastSeenTime >= maxDelay)
         {
@@ -351,16 +351,14 @@ FlowMonitor::AddProbe (Ptr<FlowProbe> probe)
   m_flowProbes.push_back (probe);
 }
 
-
 const FlowMonitor::FlowProbeContainer&
 FlowMonitor::GetAllProbes () const
 {
   return m_flowProbes;
 }
 
-
 void
-FlowMonitor::Start (const Time &time)
+FlowMonitor::Start (const Time& time)
 {
   NS_LOG_FUNCTION (this << time.As (Time::S));
   if (m_enabled)
@@ -374,14 +372,13 @@ FlowMonitor::Start (const Time &time)
 }
 
 void
-FlowMonitor::Stop (const Time &time)
+FlowMonitor::Stop (const Time& time)
 {
   NS_LOG_FUNCTION (this << time.As (Time::S));
   Simulator::Cancel (m_stopEvent);
   NS_LOG_DEBUG ("Scheduling stop at " << time.As (Time::S));
   m_stopEvent = Simulator::Schedule (time, &FlowMonitor::StopRightNow, this);
 }
-
 
 void
 FlowMonitor::StartRightNow ()
@@ -394,7 +391,6 @@ FlowMonitor::StartRightNow ()
     }
   m_enabled = true;
 }
-
 
 void
 FlowMonitor::StopRightNow ()
@@ -416,91 +412,81 @@ FlowMonitor::AddFlowClassifier (Ptr<FlowClassifier> classifier)
 }
 
 void
-FlowMonitor::SerializeToXmlStream (std::ostream &os, uint16_t indent, bool enableHistograms, bool enableProbes)
+FlowMonitor::SerializeToXmlStream (std::ostream& os, uint16_t indent, bool enableHistograms,
+                                   bool enableProbes)
 {
   NS_LOG_FUNCTION (this << indent << enableHistograms << enableProbes);
   CheckForLostPackets ();
 
-  os << std::string ( indent, ' ' ) << "<FlowMonitor>\n";
+  os << std::string (indent, ' ') << "<FlowMonitor>\n";
   indent += 2;
-  os << std::string ( indent, ' ' ) << "<FlowStats>\n";
+  os << std::string (indent, ' ') << "<FlowStats>\n";
   indent += 2;
-  for (FlowStatsContainerCI flowI = m_flowStats.begin ();
-       flowI != m_flowStats.end (); flowI++)
+  for (FlowStatsContainerCI flowI = m_flowStats.begin (); flowI != m_flowStats.end (); flowI++)
     {
-      os << std::string ( indent, ' ' );
-#define ATTRIB(name) << " " # name "=\"" << flowI->second.name << "\""
+      os << std::string (indent, ' ');
+#define ATTRIB(name) << " " #name "=\"" << flowI->second.name << "\""
 #define ATTRIB_TIME(name) << " " #name "=\"" << flowI->second.name.As (Time::NS) << "\""
-      os << "<Flow flowId=\"" << flowI->first << "\""
-      ATTRIB_TIME (timeFirstTxPacket)
-      ATTRIB_TIME (timeFirstRxPacket)
-      ATTRIB_TIME (timeLastTxPacket)
-      ATTRIB_TIME (timeLastRxPacket)
-      ATTRIB_TIME (delaySum)
-      ATTRIB_TIME (jitterSum)
-      ATTRIB_TIME (lastDelay)
-      ATTRIB (txBytes)
-      ATTRIB (rxBytes)
-      ATTRIB (txPackets)
-      ATTRIB (rxPackets)
-      ATTRIB (lostPackets)
-      ATTRIB (timesForwarded)
-      << ">\n";
+      os << "<Flow flowId=\"" << flowI->first
+         << "\"" ATTRIB_TIME (timeFirstTxPacket) ATTRIB_TIME (timeFirstRxPacket)
+                ATTRIB_TIME (timeLastTxPacket) ATTRIB_TIME (timeLastRxPacket) ATTRIB_TIME (delaySum)
+                    ATTRIB_TIME (jitterSum) ATTRIB_TIME (lastDelay) ATTRIB (txBytes)
+                        ATTRIB (rxBytes) ATTRIB (txPackets) ATTRIB (rxPackets) ATTRIB (lostPackets)
+                            ATTRIB (timesForwarded)
+         << ">\n";
 #undef ATTRIB_TIME
 #undef ATTRIB
 
       indent += 2;
       for (uint32_t reasonCode = 0; reasonCode < flowI->second.packetsDropped.size (); reasonCode++)
         {
-          os << std::string ( indent, ' ' );
+          os << std::string (indent, ' ');
           os << "<packetsDropped reasonCode=\"" << reasonCode << "\""
-          << " number=\"" << flowI->second.packetsDropped[reasonCode]
-          << "\" />\n";
+             << " number=\"" << flowI->second.packetsDropped[reasonCode] << "\" />\n";
         }
       for (uint32_t reasonCode = 0; reasonCode < flowI->second.bytesDropped.size (); reasonCode++)
         {
-          os << std::string ( indent, ' ' );
+          os << std::string (indent, ' ');
           os << "<bytesDropped reasonCode=\"" << reasonCode << "\""
-          << " bytes=\"" << flowI->second.bytesDropped[reasonCode]
-          << "\" />\n";
+             << " bytes=\"" << flowI->second.bytesDropped[reasonCode] << "\" />\n";
         }
       if (enableHistograms)
         {
           flowI->second.delayHistogram.SerializeToXmlStream (os, indent, "delayHistogram");
           flowI->second.jitterHistogram.SerializeToXmlStream (os, indent, "jitterHistogram");
-          flowI->second.packetSizeHistogram.SerializeToXmlStream (os, indent, "packetSizeHistogram");
-          flowI->second.flowInterruptionsHistogram.SerializeToXmlStream (os, indent, "flowInterruptionsHistogram");
+          flowI->second.packetSizeHistogram.SerializeToXmlStream (os, indent,
+                                                                  "packetSizeHistogram");
+          flowI->second.flowInterruptionsHistogram.SerializeToXmlStream (
+              os, indent, "flowInterruptionsHistogram");
         }
       indent -= 2;
 
-      os << std::string ( indent, ' ' ) << "</Flow>\n";
+      os << std::string (indent, ' ') << "</Flow>\n";
     }
   indent -= 2;
-  os << std::string ( indent, ' ' ) << "</FlowStats>\n";
+  os << std::string (indent, ' ') << "</FlowStats>\n";
 
-  for (std::list<Ptr<FlowClassifier> >::iterator iter = m_classifiers.begin ();
-      iter != m_classifiers.end ();
-      iter ++)
+  for (std::list<Ptr<FlowClassifier>>::iterator iter = m_classifiers.begin ();
+       iter != m_classifiers.end (); iter++)
     {
       (*iter)->SerializeToXmlStream (os, indent);
     }
 
   if (enableProbes)
     {
-      os << std::string ( indent, ' ' ) << "<FlowProbes>\n";
+      os << std::string (indent, ' ') << "<FlowProbes>\n";
       indent += 2;
       for (uint32_t i = 0; i < m_flowProbes.size (); i++)
         {
           m_flowProbes[i]->SerializeToXmlStream (os, indent, i);
         }
       indent -= 2;
-      os << std::string ( indent, ' ' ) << "</FlowProbes>\n";
+      os << std::string (indent, ' ') << "</FlowProbes>\n";
     }
 
   indent -= 2;
-  os << std::string ( indent, ' ' ) << "</FlowMonitor>\n";
+  os << std::string (indent, ' ') << "</FlowMonitor>\n";
 }
-
 
 std::string
 FlowMonitor::SerializeToXmlString (uint16_t indent, bool enableHistograms, bool enableProbes)
@@ -511,17 +497,14 @@ FlowMonitor::SerializeToXmlString (uint16_t indent, bool enableHistograms, bool 
   return os.str ();
 }
 
-
 void
 FlowMonitor::SerializeToXmlFile (std::string fileName, bool enableHistograms, bool enableProbes)
 {
   NS_LOG_FUNCTION (this << fileName << enableHistograms << enableProbes);
-  std::ofstream os (fileName.c_str (), std::ios::out|std::ios::binary);
+  std::ofstream os (fileName.c_str (), std::ios::out | std::ios::binary);
   os << "<?xml version=\"1.0\" ?>\n";
   SerializeToXmlStream (os, 0, enableHistograms, enableProbes);
   os.close ();
 }
 
-
 } // namespace ns3
-

@@ -18,17 +18,17 @@
  * Author: Peter D. Barnes, Jr. <pdbarnes@llnl.gov>
  */
 
-#include <iostream>
-#include <iomanip>
-#include <ctime>
-
-#include "ns3/integer.h"
 #include "ns3/double.h"
+#include "ns3/integer.h"
+#include "ns3/log.h"
 #include "ns3/object.h"
+#include "ns3/test.h"
 #include "ns3/traced-value.h"
 #include "ns3/type-id.h"
-#include "ns3/test.h"
-#include "ns3/log.h"
+
+#include <ctime>
+#include <iomanip>
+#include <iostream>
 
 using namespace ns3;
 
@@ -66,11 +66,13 @@ private:
 };
 
 UniqueTypeIdTestCase::UniqueTypeIdTestCase ()
-  : TestCase ("Check uniqueness of all TypeIds")
-{}
+    : TestCase ("Check uniqueness of all TypeIds")
+{
+}
 
 UniqueTypeIdTestCase::~UniqueTypeIdTestCase ()
-{}
+{
+}
 
 void
 UniqueTypeIdTestCase::DoRun (void)
@@ -79,7 +81,7 @@ UniqueTypeIdTestCase::DoRun (void)
   std::cout << suite << GetName () << std::endl;
 
   // Use same custom hasher as TypeId
-  ns3::Hasher hasher = ns3::Hasher ( Create<Hash::Function::Murmur3> () );
+  ns3::Hasher hasher = ns3::Hasher (Create<Hash::Function::Murmur3> ());
 
   uint32_t nids = TypeId::GetRegisteredN ();
 
@@ -99,32 +101,23 @@ UniqueTypeIdTestCase::DoRun (void)
         {
           std::cout << "       ";
         }
-      std::cout << "  0x"     << std::setfill ('0') << std::hex << std::setw (8)
-           << tid.GetHash () << std::dec << std::setfill (' ')
-           << "    "     << tid.GetName ()
-           << std::endl;
+      std::cout << "  0x" << std::setfill ('0') << std::hex << std::setw (8) << tid.GetHash ()
+                << std::dec << std::setfill (' ') << "    " << tid.GetName () << std::endl;
 
-      NS_TEST_ASSERT_MSG_EQ (tid.GetUid (),
-                             TypeId::LookupByName (tid.GetName ()).GetUid (),
-                             "LookupByName returned different TypeId for "
-                             << tid.GetName ());
+      NS_TEST_ASSERT_MSG_EQ (tid.GetUid (), TypeId::LookupByName (tid.GetName ()).GetUid (),
+                             "LookupByName returned different TypeId for " << tid.GetName ());
 
       // Mask off HashChainFlag in this test, since tid might have been chained
       NS_TEST_ASSERT_MSG_EQ ((tid.GetHash () & (~HashChainFlag)),
                              (hasher.clear ().GetHash32 (tid.GetName ()) & (~HashChainFlag)),
-                             "TypeId .hash and Hash32 (.name) unequal for "
-                             << tid.GetName ());
+                             "TypeId .hash and Hash32 (.name) unequal for " << tid.GetName ());
 
-      NS_TEST_ASSERT_MSG_EQ (tid.GetUid (),
-                             TypeId::LookupByHash (tid.GetHash ()).GetUid (),
-                             "LookupByHash returned different TypeId for "
-                             << tid.GetName ());
-
+      NS_TEST_ASSERT_MSG_EQ (tid.GetUid (), TypeId::LookupByHash (tid.GetHash ()).GetUid (),
+                             "LookupByHash returned different TypeId for " << tid.GetName ());
     }
 
   std::cout << suite << "<-- end TypeId list -->" << std::endl;
 }
-
 
 /**
  * \ingroup typeid-tests
@@ -146,11 +139,13 @@ private:
 };
 
 CollisionTestCase::CollisionTestCase ()
-  : TestCase ("Check behavior when type names collide")
-{}
+    : TestCase ("Check behavior when type names collide")
+{
+}
 
 CollisionTestCase::~CollisionTestCase ()
-{}
+{
+}
 
 void
 CollisionTestCase::DoRun (void)
@@ -163,49 +158,44 @@ CollisionTestCase::DoRun (void)
   std::string t1Name = "daemon";
   std::string t2Name = "unerring";
   std::cout << suite << "creating colliding types "
-       << "'" << t1Name << "', '" << t2Name << "'"
-       << " in alphabetical order:"
-       << std::endl;
+            << "'" << t1Name << "', '" << t2Name << "'"
+            << " in alphabetical order:" << std::endl;
   TypeId t1 (t1Name);
   TypeId t2 (t2Name);
 
   // Check that they are alphabetical: t1 name < t2 name
-  NS_TEST_ASSERT_MSG_EQ ( (t1.GetHash () & HashChainFlag), 0,
-                          "First and lesser TypeId has HashChainFlag set");
+  NS_TEST_ASSERT_MSG_EQ ((t1.GetHash () & HashChainFlag), 0,
+                         "First and lesser TypeId has HashChainFlag set");
   std::cout << suite << "collision: first,lesser  not chained: OK" << std::endl;
 
-  NS_TEST_ASSERT_MSG_NE ( (t2.GetHash () & HashChainFlag), 0,
-                          "Second and greater TypeId does not have HashChainFlag set");
+  NS_TEST_ASSERT_MSG_NE ((t2.GetHash () & HashChainFlag), 0,
+                         "Second and greater TypeId does not have HashChainFlag set");
   std::cout << suite << "collision: second,greater    chained: OK" << std::endl;
-
 
   // Register colliding types in reverse alphabetical order
   // Murmur3 collision from /usr/share/dict/web2
   std::string t3Name = "trigonon";
   std::string t4Name = "seriation";
   std::cout << suite << "creating colliding types "
-       << "'" << t3Name << "', '" << t4Name << "'"
-       << " in reverse alphabetical order:"
-       << std::endl;
+            << "'" << t3Name << "', '" << t4Name << "'"
+            << " in reverse alphabetical order:" << std::endl;
   TypeId t3 (t3Name.c_str ());
   TypeId t4 (t4Name.c_str ());
 
   // Check that they are alphabetical: t3 name > t4 name
-  NS_TEST_ASSERT_MSG_NE ( (t3.GetHash () & HashChainFlag), 0,
-                          "First and greater TypeId does not have HashChainFlag set");
+  NS_TEST_ASSERT_MSG_NE ((t3.GetHash () & HashChainFlag), 0,
+                         "First and greater TypeId does not have HashChainFlag set");
   std::cout << suite << "collision: first,greater     chained: OK" << std::endl;
 
-  NS_TEST_ASSERT_MSG_EQ ( (t4.GetHash () & HashChainFlag), 0,
-                          "Second and lesser TypeId has HashChainFlag set");
+  NS_TEST_ASSERT_MSG_EQ ((t4.GetHash () & HashChainFlag), 0,
+                         "Second and lesser TypeId has HashChainFlag set");
   std::cout << suite << "collision: second,lesser not chained: OK" << std::endl;
 
   /** TODO Extra credit:  register three types whose hashes collide
    *
    *  None found in /usr/share/dict/web2
    */
-
 }
-
 
 /**
  * \ingroup typeid-tests
@@ -221,73 +211,59 @@ private:
 
   // TracedValue<int> m_obsTrace;  // this is obsolete, no trivial forwarding
   // TracedValue<double> m_oldTrace;  // this has become m_trace
-  TracedValue<double> m_trace;  //!< A TracedValue to test deprecation.
+  TracedValue<double> m_trace; //!< A TracedValue to test deprecation.
 
 public:
   DeprecatedAttribute ()
-    : m_attr (0)
+      : m_attr (0)
   {
   }
   virtual ~DeprecatedAttribute ()
-  {}
+  {
+  }
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void)
+  static TypeId
+  GetTypeId (void)
   {
-    static TypeId tid = TypeId ("DeprecatedAttribute")
-      .SetParent<Object> ()
+    static TypeId tid
+        = TypeId ("DeprecatedAttribute")
+              .SetParent<Object> ()
 
-      // The new attribute
-      .AddAttribute ("attribute",
-                     "the Attribute",
-                     IntegerValue (1),
-                     MakeIntegerAccessor (&DeprecatedAttribute::m_attr),
-                     MakeIntegerChecker<int> ())
-      // The old deprecated attribute
-      .AddAttribute ("oldAttribute",
-                     "the old attribute",
-                     IntegerValue (1),
-                     MakeIntegerAccessor (&DeprecatedAttribute::m_attr),
-                     MakeIntegerChecker<int> (),
-                     TypeId::DEPRECATED,
-                     "use 'attribute' instead")
-      // Obsolete attribute, as an example
-      .AddAttribute ("obsoleteAttribute",
-                     "the obsolete attribute",
-                     EmptyAttributeValue (),
-                     MakeEmptyAttributeAccessor (),
-                     MakeEmptyAttributeChecker (),
-                     TypeId::OBSOLETE,
-                     "refactor to use 'attribute'")
+              // The new attribute
+              .AddAttribute ("attribute", "the Attribute", IntegerValue (1),
+                             MakeIntegerAccessor (&DeprecatedAttribute::m_attr),
+                             MakeIntegerChecker<int> ())
+              // The old deprecated attribute
+              .AddAttribute ("oldAttribute", "the old attribute", IntegerValue (1),
+                             MakeIntegerAccessor (&DeprecatedAttribute::m_attr),
+                             MakeIntegerChecker<int> (), TypeId::DEPRECATED,
+                             "use 'attribute' instead")
+              // Obsolete attribute, as an example
+              .AddAttribute ("obsoleteAttribute", "the obsolete attribute", EmptyAttributeValue (),
+                             MakeEmptyAttributeAccessor (), MakeEmptyAttributeChecker (),
+                             TypeId::OBSOLETE, "refactor to use 'attribute'")
 
-      // The new trace source
-      .AddTraceSource ("trace",
-                       "the TraceSource",
-                       MakeTraceSourceAccessor (&DeprecatedAttribute::m_trace),
-                       "ns3::TracedValueCallback::Double")
-      // The old trace source
-      .AddTraceSource ("oldTrace",
-                       "the old trace source",
-                       MakeTraceSourceAccessor (&DeprecatedAttribute::m_trace),
-                       "ns3::TracedValueCallback::Double",
-                       TypeId::DEPRECATED,
-                       "use 'trace' instead")
-      // Obsolete trace source, as an example
-      .AddTraceSource ("obsoleteTraceSource",
-                       "the obsolete trace source",
-                       MakeEmptyTraceSourceAccessor (),
-                       "ns3::TracedValueCallback::Void",
-                       TypeId::OBSOLETE,
-                       "refactor to use 'trace'");
+              // The new trace source
+              .AddTraceSource ("trace", "the TraceSource",
+                               MakeTraceSourceAccessor (&DeprecatedAttribute::m_trace),
+                               "ns3::TracedValueCallback::Double")
+              // The old trace source
+              .AddTraceSource ("oldTrace", "the old trace source",
+                               MakeTraceSourceAccessor (&DeprecatedAttribute::m_trace),
+                               "ns3::TracedValueCallback::Double", TypeId::DEPRECATED,
+                               "use 'trace' instead")
+              // Obsolete trace source, as an example
+              .AddTraceSource ("obsoleteTraceSource", "the obsolete trace source",
+                               MakeEmptyTraceSourceAccessor (), "ns3::TracedValueCallback::Void",
+                               TypeId::OBSOLETE, "refactor to use 'trace'");
 
     return tid;
   }
-
 };
-
 
 /**
  * \ingroup typeid-tests
@@ -302,15 +278,16 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 DeprecatedAttributeTestCase::DeprecatedAttributeTestCase ()
-  : TestCase ("Check deprecated Attributes and TraceSources")
-{}
+    : TestCase ("Check deprecated Attributes and TraceSources")
+{
+}
 
 DeprecatedAttributeTestCase::~DeprecatedAttributeTestCase ()
-{}
+{
+}
 
 void
 DeprecatedAttributeTestCase::DoRun (void)
@@ -326,31 +303,25 @@ DeprecatedAttributeTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (tid.LookupAttributeByName ("attribute", &ainfo), true,
                          "lookup new attribute");
   std::cerr << suite << "lookup new attribute:"
-       << (ainfo.supportLevel == TypeId::SUPPORTED ? "supported" : "error")
-       << std::endl;
+            << (ainfo.supportLevel == TypeId::SUPPORTED ? "supported" : "error") << std::endl;
 
   NS_TEST_ASSERT_MSG_EQ (tid.LookupAttributeByName ("oldAttribute", &ainfo), true,
                          "lookup old attribute");
   std::cerr << suite << "lookup old attribute:"
-       << (ainfo.supportLevel == TypeId::DEPRECATED ? "deprecated" : "error")
-       << std::endl;
-
+            << (ainfo.supportLevel == TypeId::DEPRECATED ? "deprecated" : "error") << std::endl;
 
   struct TypeId::TraceSourceInformation tinfo;
   Ptr<const TraceSourceAccessor> acc;
   acc = tid.LookupTraceSourceByName ("trace", &tinfo);
   NS_TEST_ASSERT_MSG_NE (acc, nullptr, "lookup new trace source");
   std::cerr << suite << "lookup new trace source:"
-            << (tinfo.supportLevel == TypeId::SUPPORTED ? "supported" : "error")
-            << std::endl;
+            << (tinfo.supportLevel == TypeId::SUPPORTED ? "supported" : "error") << std::endl;
 
   acc = tid.LookupTraceSourceByName ("oldTrace", &tinfo);
   NS_TEST_ASSERT_MSG_NE (acc, nullptr, "lookup old trace source");
   std::cerr << suite << "lookup old trace source:"
-            << (tinfo.supportLevel == TypeId::DEPRECATED ? "deprecated" : "error")
-            << std::endl;
+            << (tinfo.supportLevel == TypeId::DEPRECATED ? "deprecated" : "error") << std::endl;
 }
-
 
 /**
  * \ingroup typeid-tests
@@ -380,11 +351,13 @@ private:
 };
 
 LookupTimeTestCase::LookupTimeTestCase ()
-  : TestCase ("Measure average lookup time")
-{}
+    : TestCase ("Measure average lookup time")
+{
+}
 
 LookupTimeTestCase::~LookupTimeTestCase ()
-{}
+{
+}
 
 void
 LookupTimeTestCase::DoRun (void)
@@ -417,7 +390,6 @@ LookupTimeTestCase::DoRun (void)
     }
   stop = clock ();
   Report ("hash", stop - start);
-
 }
 
 void
@@ -425,28 +397,21 @@ LookupTimeTestCase::DoSetup (void)
 {
   uint32_t nids = TypeId::GetRegisteredN ();
 
-  std::cout << suite << "Lookup time: reps: " << REPETITIONS
-       << ", num TypeId's: " << nids
-       << std::endl;
-
+  std::cout << suite << "Lookup time: reps: " << REPETITIONS << ", num TypeId's: " << nids
+            << std::endl;
 }
 
 void
-LookupTimeTestCase::Report (const std::string how,
-                            const uint32_t    delta) const
+LookupTimeTestCase::Report (const std::string how, const uint32_t delta) const
 {
   double nids = TypeId::GetRegisteredN ();
   double reps = nids * REPETITIONS;
 
-  double per = 1E6 * double(delta) / (reps * double(CLOCKS_PER_SEC));
+  double per = 1E6 * double (delta) / (reps * double (CLOCKS_PER_SEC));
 
   std::cout << suite << "Lookup time: by " << how << ": "
-       << "ticks: " << delta
-       << "\tper: "   << per
-       << " microsec/lookup"
-       << std::endl;
+            << "ticks: " << delta << "\tper: " << per << " microsec/lookup" << std::endl;
 }
-
 
 /**
  * \ingroup typeid-tests
@@ -460,7 +425,7 @@ public:
 };
 
 TypeIdTestSuite::TypeIdTestSuite ()
-  : TestSuite ("type-id", UNIT)
+    : TestSuite ("type-id", UNIT)
 {
   // Turn on logging, so we see the result of collisions
   LogComponentEnable ("TypeId", ns3::LogLevel (LOG_ERROR | LOG_PREFIX_FUNC));
@@ -477,7 +442,6 @@ TypeIdTestSuite::TypeIdTestSuite ()
 /// Static variable for test initialization.
 static TypeIdTestSuite g_TypeIdTestSuite;
 
-
 /**
  * \ingroup typeid-tests
  *
@@ -490,7 +454,7 @@ public:
 };
 
 TypeIdPerformanceSuite::TypeIdPerformanceSuite ()
-  : TestSuite ("type-id-perf", PERFORMANCE)
+    : TestSuite ("type-id-perf", PERFORMANCE)
 {
   AddTestCase (new LookupTimeTestCase, QUICK);
 }

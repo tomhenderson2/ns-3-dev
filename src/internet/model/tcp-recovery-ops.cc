@@ -21,12 +21,12 @@
  *
  */
 #include "tcp-recovery-ops.h"
-#include "tcp-socket-state.h"
 
 #include "ns3/log.h"
+#include "tcp-socket-state.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpRecoveryOps");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpRecoveryOps);
@@ -34,19 +34,18 @@ NS_OBJECT_ENSURE_REGISTERED (TcpRecoveryOps);
 TypeId
 TcpRecoveryOps::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpRecoveryOps")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-  ;
+  static TypeId tid = TypeId ("ns3::TcpRecoveryOps").SetParent<Object> ().SetGroupName ("Internet");
   return tid;
 }
 
-TcpRecoveryOps::TcpRecoveryOps () : Object ()
+TcpRecoveryOps::TcpRecoveryOps ()
+    : Object ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-TcpRecoveryOps::TcpRecoveryOps (const TcpRecoveryOps &other) : Object (other)
+TcpRecoveryOps::TcpRecoveryOps (const TcpRecoveryOps& other)
+    : Object (other)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -70,20 +69,20 @@ TypeId
 TcpClassicRecovery::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpClassicRecovery")
-    .SetParent<TcpRecoveryOps> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpClassicRecovery> ()
-  ;
+                          .SetParent<TcpRecoveryOps> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpClassicRecovery> ();
   return tid;
 }
 
-TcpClassicRecovery::TcpClassicRecovery (void) : TcpRecoveryOps ()
+TcpClassicRecovery::TcpClassicRecovery (void)
+    : TcpRecoveryOps ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpClassicRecovery::TcpClassicRecovery (const TcpClassicRecovery& sock)
-  : TcpRecoveryOps (sock)
+    : TcpRecoveryOps (sock)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -135,4 +134,3 @@ TcpClassicRecovery::Fork ()
 }
 
 } // namespace ns3
-

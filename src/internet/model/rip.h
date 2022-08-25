@@ -21,18 +21,18 @@
 #ifndef RIP_H
 #define RIP_H
 
-#include <list>
-
-#include "ns3/ipv4-routing-protocol.h"
-#include "ns3/ipv4-interface.h"
 #include "ns3/inet-socket-address.h"
+#include "ns3/ipv4-interface.h"
 #include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv4-routing-protocol.h"
 #include "ns3/ipv4-routing-table-entry.h"
 #include "ns3/random-variable-stream.h"
 #include "ns3/rip-header.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 /**
  * \ingroup ipv4Routing
  * \defgroup rip RIP
@@ -63,11 +63,11 @@ namespace ns3 {
 class RipRoutingTableEntry : public Ipv4RoutingTableEntry
 {
 public:
-
   /**
    * Route status
    */
-  enum Status_e {
+  enum Status_e
+  {
     RIP_VALID,
     RIP_INVALID,
   };
@@ -81,7 +81,8 @@ public:
    * \param nextHop next hop address to route the packet
    * \param interface interface index
    */
-  RipRoutingTableEntry (Ipv4Address network, Ipv4Mask networkPrefix, Ipv4Address nextHop, uint32_t interface);
+  RipRoutingTableEntry (Ipv4Address network, Ipv4Mask networkPrefix, Ipv4Address nextHop,
+                        uint32_t interface);
 
   /**
    * \brief Constructor
@@ -163,8 +164,6 @@ private:
  */
 std::ostream& operator<< (std::ostream& os, RipRoutingTableEntry const& route);
 
-
-
 /**
  * \ingroup rip
  *
@@ -184,9 +183,9 @@ public:
   static TypeId GetTypeId (void);
 
   // From Ipv4RoutingProtocol
-  Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif,
-                              Socket::SocketErrno &sockerr);
-  bool RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const NetDevice> idev,
+  Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header& header, Ptr<NetDevice> oif,
+                              Socket::SocketErrno& sockerr);
+  bool RouteInput (Ptr<const Packet> p, const Ipv4Header& header, Ptr<const NetDevice> idev,
                    UnicastForwardCallback ucb, MulticastForwardCallback mcb,
                    LocalDeliverCallback lcb, ErrorCallback ecb);
   virtual void NotifyInterfaceUp (uint32_t interface);
@@ -199,10 +198,11 @@ public:
   /**
    * Split Horizon strategy type. See \RFC{2453}.
    */
-  enum SplitHorizonType_e {
-    NO_SPLIT_HORIZON,//!< No Split Horizon
-    SPLIT_HORIZON,   //!< Split Horizon
-    POISON_REVERSE,  //!< Poison Reverse Split Horizon
+  enum SplitHorizonType_e
+  {
+    NO_SPLIT_HORIZON, //!< No Split Horizon
+    SPLIT_HORIZON, //!< Split Horizon
+    POISON_REVERSE, //!< Poison Reverse Split Horizon
   };
 
   /**
@@ -265,14 +265,13 @@ protected:
 
 private:
   /// Container for the network routes - pair RipRoutingTableEntry *, EventId (update event)
-  typedef std::list<std::pair <RipRoutingTableEntry *, EventId> > Routes;
+  typedef std::list<std::pair<RipRoutingTableEntry*, EventId>> Routes;
 
   /// Const Iterator for container for the network routes
-  typedef std::list<std::pair <RipRoutingTableEntry *, EventId> >::const_iterator RoutesCI;
+  typedef std::list<std::pair<RipRoutingTableEntry*, EventId>>::const_iterator RoutesCI;
 
   /// Iterator for container for the network routes
-  typedef std::list<std::pair <RipRoutingTableEntry *, EventId> >::iterator RoutesI;
-
+  typedef std::list<std::pair<RipRoutingTableEntry*, EventId>>::iterator RoutesI;
 
   /**
    * \brief Receive RIP packets.
@@ -290,7 +289,8 @@ private:
    * \param incomingInterface incoming interface
    * \param hopLimit packet's hop limit
    */
-  void HandleRequests (RipHeader hdr, Ipv4Address senderAddress, uint16_t senderPort, uint32_t incomingInterface, uint8_t hopLimit);
+  void HandleRequests (RipHeader hdr, Ipv4Address senderAddress, uint16_t senderPort,
+                       uint32_t incomingInterface, uint8_t hopLimit);
 
   /**
    * \brief Handle RIP responses.
@@ -300,7 +300,8 @@ private:
    * \param incomingInterface incoming interface
    * \param hopLimit packet's hop limit
    */
-  void HandleResponses (RipHeader hdr, Ipv4Address senderAddress, uint32_t incomingInterface, uint8_t hopLimit);
+  void HandleResponses (RipHeader hdr, Ipv4Address senderAddress, uint32_t incomingInterface,
+                        uint8_t hopLimit);
 
   /**
    * \brief Lookup in the forwarding table for destination.
@@ -329,7 +330,8 @@ private:
    * \param nextHop next hop address to route the packet.
    * \param interface interface index
    */
-  void AddNetworkRouteTo (Ipv4Address network, Ipv4Mask networkPrefix, Ipv4Address nextHop, uint32_t interface);
+  void AddNetworkRouteTo (Ipv4Address network, Ipv4Mask networkPrefix, Ipv4Address nextHop,
+                          uint32_t interface);
 
   /**
    * \brief Add route to network.
@@ -364,13 +366,13 @@ private:
    * \brief Invalidate a route.
    * \param route the route to be removed
    */
-  void InvalidateRoute (RipRoutingTableEntry *route);
+  void InvalidateRoute (RipRoutingTableEntry* route);
 
   /**
    * \brief Delete a route.
    * \param route the route to be removed
    */
-  void DeleteRoute (RipRoutingTableEntry *route);
+  void DeleteRoute (RipRoutingTableEntry* route);
 
   Routes m_routes; //!<  the forwarding table for network.
   Ptr<Ipv4> m_ipv4; //!< IPv4 reference
@@ -384,13 +386,14 @@ private:
   // note: we can not trust the result of socket->GetBoundNetDevice ()->GetIfIndex ();
   // it is dependent on the interface initialization (i.e., if the loopback is already up).
   /// Socket list type
-  typedef std::map< Ptr<Socket>, uint32_t> SocketList;
+  typedef std::map<Ptr<Socket>, uint32_t> SocketList;
   /// Socket list type iterator
   typedef std::map<Ptr<Socket>, uint32_t>::iterator SocketListI;
   /// Socket list type const iterator
   typedef std::map<Ptr<Socket>, uint32_t>::const_iterator SocketListCI;
 
-  SocketList m_unicastSocketList; //!< list of sockets for unicast messages (socket, interface index)
+  SocketList
+      m_unicastSocketList; //!< list of sockets for unicast messages (socket, interface index)
   Ptr<Socket> m_multicastRecvSocket; //!< multicast receive socket
 
   EventId m_nextUnsolicitedUpdate; //!< Next Unsolicited Update event
@@ -409,4 +412,3 @@ private:
 
 } // namespace ns3
 #endif /* RIP_H */
-

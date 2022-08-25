@@ -18,21 +18,19 @@
  * Author: Jared Dulmage <jared.dulmage@caliola.com>
  */
 
-#include <ns3/test.h>
-#include <ns3/log.h>
-#include <ns3/pair.h>
-#include <ns3/double.h>
-#include <ns3/integer.h>
-#include <ns3/string.h>
-#include <ns3/ptr.h>
-#include <ns3/object.h>
-#include <ns3/type-id.h>
-
 #include <algorithm>
 #include <iterator>
+#include <ns3/double.h>
+#include <ns3/integer.h>
+#include <ns3/log.h>
+#include <ns3/object.h>
+#include <ns3/pair.h>
+#include <ns3/ptr.h>
+#include <ns3/string.h>
+#include <ns3/test.h>
+#include <ns3/type-id.h>
 #include <sstream>
 #include <utility>
-
 
 using namespace ns3;
 
@@ -64,43 +62,43 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static
-  TypeId GetTypeId ();
+  static TypeId GetTypeId ();
 
-  friend std::ostream &operator <<(std::ostream &os, const PairObject &obj);
+  friend std::ostream& operator<< (std::ostream& os, const PairObject& obj);
 
 private:
-  std::pair <std::string, std::string> m_stringPair;  //!< A string pair.
-  std::pair <double, int> m_doubleIntPair;             //!< A pair of double, int.
+  std::pair<std::string, std::string> m_stringPair; //!< A string pair.
+  std::pair<double, int> m_doubleIntPair; //!< A pair of double, int.
 };
 
 PairObject::PairObject ()
 {
-
 }
 
 PairObject::~PairObject ()
 {
-
 }
 
 TypeId
 PairObject::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::PairObject")
-    .SetParent<Object> ()
-    .SetGroupName("Test")
-    .AddConstructor<PairObject> ()
-    .AddAttribute ("StringPair", "Pair: string, string",
-                   PairValue <StringValue, StringValue> (),
-                   MakePairAccessor <StringValue, StringValue> (&PairObject::m_stringPair),
-                   MakePairChecker<StringValue, StringValue> (MakeStringChecker (), MakeStringChecker ()))
-    .AddAttribute ("DoubleIntPair", "Pair: double int",
-                   // the container value container differs from the underlying object
-                   PairValue <DoubleValue, IntegerValue> (),
-                   MakePairAccessor <DoubleValue, IntegerValue> (&PairObject::m_doubleIntPair),
-                   MakePairChecker<DoubleValue, IntegerValue> (MakeDoubleChecker<double> (), MakeIntegerChecker<int> ()))
-    ;
+  static TypeId tid
+      = TypeId ("ns3::PairObject")
+            .SetParent<Object> ()
+            .SetGroupName ("Test")
+            .AddConstructor<PairObject> ()
+            .AddAttribute ("StringPair", "Pair: string, string",
+                           PairValue<StringValue, StringValue> (),
+                           MakePairAccessor<StringValue, StringValue> (&PairObject::m_stringPair),
+                           MakePairChecker<StringValue, StringValue> (MakeStringChecker (),
+                                                                      MakeStringChecker ()))
+            .AddAttribute (
+                "DoubleIntPair", "Pair: double int",
+                // the container value container differs from the underlying object
+                PairValue<DoubleValue, IntegerValue> (),
+                MakePairAccessor<DoubleValue, IntegerValue> (&PairObject::m_doubleIntPair),
+                MakePairChecker<DoubleValue, IntegerValue> (MakeDoubleChecker<double> (),
+                                                            MakeIntegerChecker<int> ()));
   return tid;
 }
 
@@ -111,8 +109,8 @@ PairObject::GetTypeId ()
  * \param [in] obj The PairObject.
  * \returns The reference to the output stream.
  */
-std::ostream &
-operator << (std::ostream &os, const PairObject &obj)
+std::ostream&
+operator<< (std::ostream& os, const PairObject& obj)
 {
   os << "StringPair = { " << obj.m_stringPair << " } ";
   os << "DoubleIntPair = { " << obj.m_doubleIntPair << " }";
@@ -128,23 +126,24 @@ class PairValueTestCase : public TestCase
 {
 public:
   PairValueTestCase ();
-  virtual ~PairValueTestCase () {}
+  virtual ~PairValueTestCase ()
+  {
+  }
 
 private:
   virtual void DoRun ();
 };
 
 PairValueTestCase::PairValueTestCase ()
-  : TestCase ("test instantiation, initialization, access")
+    : TestCase ("test instantiation, initialization, access")
 {
-
 }
 
 void
 PairValueTestCase::DoRun ()
 {
- {
-    std::pair<const int, double> ref = {1, 2.4};
+  {
+    std::pair<const int, double> ref = { 1, 2.4 };
 
     PairValue<IntegerValue, DoubleValue> ac (ref);
 
@@ -153,14 +152,13 @@ PairValueTestCase::DoRun ()
   }
 
   {
-    std::pair<const std::string, double> ref = {"hello", 3.14};
+    std::pair<const std::string, double> ref = { "hello", 3.14 };
 
     PairValue<StringValue, DoubleValue> ac;
     ac.Set (ref);
     std::pair<const std::string, double> rv = ac.Get ();
     NS_TEST_ASSERT_MSG_EQ (rv, ref, "Attribute value does not equal original");
   }
-
 }
 
 /**
@@ -177,15 +175,18 @@ public:
 };
 
 PairValueSettingsTestCase::PairValueSettingsTestCase ()
-  : TestCase ("test setting through attribute interface")
-{}
+    : TestCase ("test setting through attribute interface")
+{
+}
 
 void
 PairValueSettingsTestCase::DoRun ()
 {
-  auto p = CreateObject <PairObject> ();
-  p->SetAttribute ("StringPair", PairValue<StringValue, StringValue> (std::make_pair ("hello", "world")));
-  p->SetAttribute ("DoubleIntPair", PairValue<DoubleValue, IntegerValue> (std::make_pair (3.14, 31)));
+  auto p = CreateObject<PairObject> ();
+  p->SetAttribute ("StringPair",
+                   PairValue<StringValue, StringValue> (std::make_pair ("hello", "world")));
+  p->SetAttribute ("DoubleIntPair",
+                   PairValue<DoubleValue, IntegerValue> (std::make_pair (3.14, 31)));
 
   std::ostringstream oss;
   oss << *p;
@@ -203,12 +204,12 @@ PairValueSettingsTestCase::DoRun ()
  */
 class PairValueTestSuite : public TestSuite
 {
-  public:
-    PairValueTestSuite ();
+public:
+  PairValueTestSuite ();
 };
 
 PairValueTestSuite::PairValueTestSuite ()
-  : TestSuite ("pair-value-test-suite", UNIT)
+    : TestSuite ("pair-value-test-suite", UNIT)
 {
   AddTestCase (new PairValueTestCase (), TestCase::QUICK);
   AddTestCase (new PairValueSettingsTestCase (), TestCase::QUICK);

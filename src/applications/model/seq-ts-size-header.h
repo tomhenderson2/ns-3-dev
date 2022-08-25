@@ -23,7 +23,8 @@
 
 #include <ns3/seq-ts-header.h>
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup applications
  * \brief Header with a sequence, a timestamp, and a "size" attribute
@@ -62,13 +63,13 @@ public:
 
   // Inherited
   virtual TypeId GetInstanceTypeId (void) const override;
-  virtual void Print (std::ostream &os) const override;
+  virtual void Print (std::ostream& os) const override;
   virtual uint32_t GetSerializedSize (void) const override;
   virtual void Serialize (Buffer::Iterator start) const override;
   virtual uint32_t Deserialize (Buffer::Iterator start) override;
 
 private:
-  uint64_t m_size {0}; //!< The 'size' information that the header is carrying
+  uint64_t m_size{ 0 }; //!< The 'size' information that the header is carrying
 };
 
 } // namespace ns3

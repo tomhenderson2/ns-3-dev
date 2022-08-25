@@ -17,57 +17,56 @@
  *
  * Author: Phillip Sitbon <phillip@sitbon.net>
  */
-#include <limits>
-#include "ns3/abort.h"
-#include "ns3/simulator.h"
-#include "ns3/uinteger.h"
-#include "ns3/log.h"
-#include "ns3/boolean.h"
 #include "waypoint-mobility-model.h"
+
+#include "ns3/abort.h"
+#include "ns3/boolean.h"
 #include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
 #include "ns3/test.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
+#include <limits>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WaypointMobilityModel");
 
 NS_OBJECT_ENSURE_REGISTERED (WaypointMobilityModel);
 
-
 TypeId
 WaypointMobilityModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WaypointMobilityModel")
-    .SetParent<MobilityModel> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<WaypointMobilityModel> ()
-    .AddAttribute ("NextWaypoint", "The next waypoint used to determine position.",
-                   TypeId::ATTR_GET,
-                   WaypointValue (),
-                   MakeWaypointAccessor (&WaypointMobilityModel::GetNextWaypoint),
-                   MakeWaypointChecker ())
-    .AddAttribute ("WaypointsLeft", "The number of waypoints remaining.",
-                   TypeId::ATTR_GET,
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WaypointMobilityModel::WaypointsLeft),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("LazyNotify", "Only call NotifyCourseChange when position is calculated.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&WaypointMobilityModel::m_lazyNotify),
-                   MakeBooleanChecker ())
-    .AddAttribute ("InitialPositionIsWaypoint", "Calling SetPosition with no waypoints creates a waypoint.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&WaypointMobilityModel::m_initialPositionIsWaypoint),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WaypointMobilityModel")
+            .SetParent<MobilityModel> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<WaypointMobilityModel> ()
+            .AddAttribute ("NextWaypoint", "The next waypoint used to determine position.",
+                           TypeId::ATTR_GET, WaypointValue (),
+                           MakeWaypointAccessor (&WaypointMobilityModel::GetNextWaypoint),
+                           MakeWaypointChecker ())
+            .AddAttribute ("WaypointsLeft", "The number of waypoints remaining.", TypeId::ATTR_GET,
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WaypointMobilityModel::WaypointsLeft),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "LazyNotify", "Only call NotifyCourseChange when position is calculated.",
+                BooleanValue (false), MakeBooleanAccessor (&WaypointMobilityModel::m_lazyNotify),
+                MakeBooleanChecker ())
+            .AddAttribute (
+                "InitialPositionIsWaypoint",
+                "Calling SetPosition with no waypoints creates a waypoint.", BooleanValue (false),
+                MakeBooleanAccessor (&WaypointMobilityModel::m_initialPositionIsWaypoint),
+                MakeBooleanChecker ());
   return tid;
 }
 
-
 WaypointMobilityModel::WaypointMobilityModel ()
-  : m_first (true),
-    m_lazyNotify (false),
-    m_initialPositionIsWaypoint (false)
+    : m_first (true)
+    , m_lazyNotify (false)
+    , m_initialPositionIsWaypoint (false)
 {
 }
 WaypointMobilityModel::~WaypointMobilityModel ()
@@ -79,21 +78,21 @@ WaypointMobilityModel::DoDispose (void)
   MobilityModel::DoDispose ();
 }
 void
-WaypointMobilityModel::AddWaypoint (const Waypoint &waypoint)
+WaypointMobilityModel::AddWaypoint (const Waypoint& waypoint)
 {
-  if ( m_first )
+  if (m_first)
     {
       m_first = false;
       m_current = m_next = waypoint;
     }
   else
     {
-      NS_ABORT_MSG_IF ( !m_waypoints.empty () && (m_waypoints.back ().time >= waypoint.time),
-                        "Waypoints must be added in ascending time order");
+      NS_ABORT_MSG_IF (!m_waypoints.empty () && (m_waypoints.back ().time >= waypoint.time),
+                       "Waypoints must be added in ascending time order");
       m_waypoints.push_back (waypoint);
     }
 
-  if ( !m_lazyNotify )
+  if (!m_lazyNotify)
     {
       Simulator::Schedule (waypoint.time - Simulator::Now (), &WaypointMobilityModel::Update, this);
     }
@@ -116,25 +115,26 @@ WaypointMobilityModel::Update (void) const
   const Time now = Simulator::Now ();
   bool newWaypoint = false;
 
-  if ( now < m_current.time )
+  if (now < m_current.time)
     {
       return;
     }
 
-  while ( now >= m_next.time  )
+  while (now >= m_next.time)
     {
-      if ( m_waypoints.empty () )
+      if (m_waypoints.empty ())
         {
-          if ( m_current.time <= m_next.time )
+          if (m_current.time <= m_next.time)
             {
               /*
                 Set m_next.time = -1 to make sure this doesn't happen more than once.
-                The comparison here still needs to be '<=' in the case of mobility with one waypoint.
+                The comparison here still needs to be '<=' in the case of mobility with one
+                waypoint.
               */
               m_next.time = Seconds (-1.0);
               m_current.position = m_next.position;
               m_current.time = now;
-              m_velocity = Vector (0,0,0);
+              m_velocity = Vector (0, 0, 0);
               NotifyCourseChange ();
             }
           else
@@ -157,7 +157,7 @@ WaypointMobilityModel::Update (void) const
       m_velocity.z = (m_next.position.z - m_current.position.z) / t_span;
     }
 
-  if ( now > m_current.time ) // Won't ever be less, but may be equal
+  if (now > m_current.time) // Won't ever be less, but may be equal
     {
       const double t_diff = (now - m_current.time).GetSeconds ();
       m_current.position.x += m_velocity.x * t_diff;
@@ -166,7 +166,7 @@ WaypointMobilityModel::Update (void) const
       m_current.time = now;
     }
 
-  if ( newWaypoint )
+  if (newWaypoint)
     {
       NotifyCourseChange ();
     }
@@ -178,11 +178,11 @@ WaypointMobilityModel::DoGetPosition (void) const
   return m_current.position;
 }
 void
-WaypointMobilityModel::DoSetPosition (const Vector &position)
+WaypointMobilityModel::DoSetPosition (const Vector& position)
 {
   const Time now = Simulator::Now ();
 
-  if ( m_first && m_initialPositionIsWaypoint )
+  if (m_first && m_initialPositionIsWaypoint)
     {
       AddWaypoint (Waypoint (now, position));
       return;
@@ -191,9 +191,9 @@ WaypointMobilityModel::DoSetPosition (const Vector &position)
   Update ();
   m_current.time = std::max (now, m_next.time);
   m_current.position = position;
-  m_velocity = Vector (0,0,0);
+  m_velocity = Vector (0, 0, 0);
 
-  if ( !m_first && (now >= m_current.time) )
+  if (!m_first && (now >= m_current.time))
     {
       // This is only a course change if the node is actually moving
       NotifyCourseChange ();
@@ -203,7 +203,7 @@ void
 WaypointMobilityModel::EndMobility (void)
 {
   m_waypoints.clear ();
-  m_current.time = Time(std::numeric_limits<uint64_t>::infinity());
+  m_current.time = Time (std::numeric_limits<uint64_t>::infinity ());
   m_next.time = m_current.time;
   m_first = true;
 }
@@ -214,4 +214,3 @@ WaypointMobilityModel::DoGetVelocity (void) const
 }
 
 } // namespace ns3
-

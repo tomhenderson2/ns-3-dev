@@ -19,24 +19,23 @@
  *  Sascha Alexander Jopen <jopen@cs.uni-bonn.de>
  */
 #include "lr-wpan-lqi-tag.h"
+
 #include <ns3/integer.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (LrWpanLqiTag);
 
 TypeId
 LrWpanLqiTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LrWpanLqiTag")
-    .SetParent<Tag> ()
-    .SetGroupName ("LrWpan")
-    .AddConstructor<LrWpanLqiTag> ()
-    .AddAttribute ("Lqi", "The lqi of the last packet received",
-                   IntegerValue (0),
-                   MakeIntegerAccessor (&LrWpanLqiTag::Get),
-                   MakeIntegerChecker<uint8_t> ())
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("LrWpan")
+                          .AddConstructor<LrWpanLqiTag> ()
+                          .AddAttribute ("Lqi", "The lqi of the last packet received",
+                                         IntegerValue (0), MakeIntegerAccessor (&LrWpanLqiTag::Get),
+                                         MakeIntegerChecker<uint8_t> ());
   return tid;
 }
 
@@ -47,12 +46,12 @@ LrWpanLqiTag::GetInstanceTypeId (void) const
 }
 
 LrWpanLqiTag::LrWpanLqiTag (void)
-  : m_lqi (0)
+    : m_lqi (0)
 {
 }
 
 LrWpanLqiTag::LrWpanLqiTag (uint8_t lqi)
-  : m_lqi (lqi)
+    : m_lqi (lqi)
 {
 }
 
@@ -75,7 +74,7 @@ LrWpanLqiTag::Deserialize (TagBuffer i)
 }
 
 void
-LrWpanLqiTag::Print (std::ostream &os) const
+LrWpanLqiTag::Print (std::ostream& os) const
 {
   os << "Lqi = " << m_lqi;
 }
@@ -92,4 +91,4 @@ LrWpanLqiTag::Get (void) const
   return m_lqi;
 }
 
-}
+} // namespace ns3

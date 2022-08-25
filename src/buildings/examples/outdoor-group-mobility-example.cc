@@ -1,7 +1,7 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2020 Institute for the Wireless Internet of Things, Northeastern University, Boston, MA
- * Copyright (c) 2021, University of Washington: refactor for hierarchical model
+ * Copyright (c) 2020 Institute for the Wireless Internet of Things, Northeastern University,
+ * Boston, MA Copyright (c) 2021, University of Washington: refactor for hierarchical model
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -60,11 +60,12 @@
  * documentation on ns-3 random variables).
  */
 
-#include <iostream>
-#include "ns3/core-module.h"
-#include <ns3/mobility-module.h>
-#include "ns3/network-module.h"
 #include "ns3/buildings-module.h"
+#include "ns3/core-module.h"
+#include "ns3/network-module.h"
+
+#include <iostream>
+#include <ns3/mobility-module.h>
 
 using namespace ns3;
 
@@ -75,12 +76,14 @@ std::ofstream g_timeSeries;
 void
 PrintPosition (Ptr<Node> node)
 {
-  if (!node) return;
+  if (!node)
+    return;
   Ptr<MobilityModel> model = node->GetObject<MobilityModel> ();
-  if (!model) return;
+  if (!model)
+    return;
   NS_LOG_LOGIC ("Node: " << node->GetId () << " Position: " << model->GetPosition ());
-  g_timeSeries << Simulator::Now ().GetSeconds () << " " << node->GetId () << " " << model->GetPosition () << std::endl;
-
+  g_timeSeries << Simulator::Now ().GetSeconds () << " " << node->GetId () << " "
+               << model->GetPosition () << std::endl;
 }
 
 void
@@ -98,15 +101,13 @@ PrintGnuplottableBuildingListToFile (std::string filename)
     {
       ++index;
       Box box = (*it)->GetBoundaries ();
-      outFile << "set object " << index
-              << " rect from " << box.xMin  << "," << box.yMin
-              << " to "   << box.xMax  << "," << box.yMax
-              << std::endl;
+      outFile << "set object " << index << " rect from " << box.xMin << "," << box.yMin << " to "
+              << box.xMax << "," << box.yMax << std::endl;
     }
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   Time simTime = Seconds (800);
   uint32_t numPrints = 800;
@@ -139,7 +140,7 @@ main (int argc, char *argv[])
   // additional small buildings centered at (20,25) and (80,25) that
   // create obstacles for the nodes to avoid.
 
-  std::vector<Ptr<Building> > buildingVector;
+  std::vector<Ptr<Building>> buildingVector;
   Ptr<Building> building = CreateObject<Building> ();
   building->SetBoundaries (Box (45, 55, 5, 15, 0, 10));
   buildingVector.push_back (building);
@@ -166,7 +167,8 @@ main (int argc, char *argv[])
       // The reference (parent) mobility model starts at coordinate (10, 10, 0)
       // and performs a buildings-aware random walk.
       //
-      Ptr<RandomWalk2dOutdoorMobilityModel> outdoorMm = CreateObject<RandomWalk2dOutdoorMobilityModel> ();
+      Ptr<RandomWalk2dOutdoorMobilityModel> outdoorMm
+          = CreateObject<RandomWalk2dOutdoorMobilityModel> ();
       outdoorMm->SetAttribute ("Bounds", RectangleValue (Rectangle (0, 100, 0, 50)));
       // The tolerance value is used to prevent the child mobility models from
       // crossing building walls.  The child mobility models are defined as
@@ -220,9 +222,9 @@ main (int argc, char *argv[])
       // for construction by an object factory, but in this case, since we
       // are using the WaypointMobilityModel, which requires us to add
       // waypoints directly on the object, we will just pass in the pointer.
-      group.SetReferenceMobilityModel ("ns3::RandomWalk2dOutdoorMobilityModel",
-        "Bounds", RectangleValue (Rectangle (0, 100, 0, 50)),
-        "Tolerance", DoubleValue (2));
+      group.SetReferenceMobilityModel ("ns3::RandomWalk2dOutdoorMobilityModel", "Bounds",
+                                       RectangleValue (Rectangle (0, 100, 0, 50)), "Tolerance",
+                                       DoubleValue (2));
       Ptr<ListPositionAllocator> listPosition = CreateObject<ListPositionAllocator> ();
       listPosition->Add (Vector (10, 10, 0));
       group.SetReferencePositionAllocator (listPosition);
@@ -243,14 +245,16 @@ main (int argc, char *argv[])
     }
 
   AsciiTraceHelper ascii;
-  MobilityHelper::EnableAsciiAll (ascii.CreateFileStream ("outdoor-group-mobility-course-change.mob"));
+  MobilityHelper::EnableAsciiAll (
+      ascii.CreateFileStream ("outdoor-group-mobility-course-change.mob"));
 
   // Use a logging PrintPosition() to record time-series position
   for (unsigned int i = 0; i < numPrints; i++)
     {
       for (auto nodeIt = n.Begin (); nodeIt != n.End (); ++nodeIt)
         {
-          Simulator::Schedule (NanoSeconds (i * simTime.GetNanoSeconds () / numPrints), &PrintPosition, (*nodeIt));
+          Simulator::Schedule (NanoSeconds (i * simTime.GetNanoSeconds () / numPrints),
+                               &PrintPosition, (*nodeIt));
         }
     }
 

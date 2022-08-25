@@ -23,14 +23,15 @@
 #ifndef UDP_SERVER_H
 #define UDP_SERVER_H
 
+#include "ns3/address.h"
 #include "ns3/application.h"
 #include "ns3/event-id.h"
 #include "ns3/ptr.h"
-#include "ns3/address.h"
 #include "ns3/traced-callback.h"
 #include "packet-loss-counter.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup applications
  * \defgroup udpclientserver UdpClientServer
@@ -80,11 +81,11 @@ public:
    *  be a multiple of 8
    */
   void SetPacketWindowSize (uint16_t size);
+
 protected:
   virtual void DoDispose (void);
 
 private:
-
   virtual void StartApplication (void);
   virtual void StopApplication (void);
 
@@ -104,11 +105,10 @@ private:
   PacketLossCounter m_lossCounter; //!< Lost packet counter
 
   /// Callbacks for tracing the packet Rx events
-  TracedCallback<Ptr<const Packet> > m_rxTrace;
+  TracedCallback<Ptr<const Packet>> m_rxTrace;
 
   /// Callbacks for tracing the packet Rx events, includes source and destination addresses
-  TracedCallback<Ptr<const Packet>, const Address &, const Address &> m_rxTraceWithAddresses;
-
+  TracedCallback<Ptr<const Packet>, const Address&, const Address&> m_rxTraceWithAddresses;
 };
 
 } // namespace ns3

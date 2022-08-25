@@ -18,13 +18,12 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/core-module.h>
-#include <ns3/network-module.h>
-#include <ns3/mobility-module.h>
-#include <ns3/lte-module.h>
-#include <ns3/internet-module.h>
 #include <ns3/applications-module.h>
+#include <ns3/core-module.h>
+#include <ns3/internet-module.h>
+#include <ns3/lte-module.h>
+#include <ns3/mobility-module.h>
+#include <ns3/network-module.h>
 #include <ns3/point-to-point-module.h>
 
 using namespace ns3;
@@ -44,7 +43,6 @@ struct HandoverEvent
   uint32_t sourceEnbDeviceIndex; ///< source ENB device index
   uint32_t targetEnbDeviceIndex; ///< target ENB device index
 };
-
 
 /**
  * \ingroup lte-test
@@ -67,7 +65,10 @@ public:
    * \param admitHo
    * \param useIdealRrc true if the ideal RRC should be used
    */
-  LteX2HandoverTestCase (uint32_t nUes, uint32_t nDedicatedBearers, std::list<HandoverEvent> handoverEventList, std::string handoverEventListName, std::string schedulerType, bool admitHo, bool useIdealRrc);
+  LteX2HandoverTestCase (uint32_t nUes, uint32_t nDedicatedBearers,
+                         std::list<HandoverEvent> handoverEventList,
+                         std::string handoverEventListName, std::string schedulerType, bool admitHo,
+                         bool useIdealRrc);
 
 private:
   /**
@@ -80,7 +81,9 @@ private:
    * \param useIdealRrc true if the ideal RRC should be used
    * \returns the name string
    */
-  static std::string BuildNameString (uint32_t nUes, uint32_t nDedicatedBearers, std::string handoverEventListName, std::string schedulerType, bool admitHo, bool useIdealRrc);
+  static std::string BuildNameString (uint32_t nUes, uint32_t nDedicatedBearers,
+                                      std::string handoverEventListName, std::string schedulerType,
+                                      bool admitHo, bool useIdealRrc);
   virtual void DoRun (void);
   /**
    * Check connected function
@@ -109,16 +112,16 @@ private:
   bool m_epc; ///< whether to use EPC
   std::string m_schedulerType; ///< scheduler type
   bool m_admitHo; ///< whether to admit the handover request
-  bool     m_useIdealRrc; ///< whether to use the ideal RRC
+  bool m_useIdealRrc; ///< whether to use the ideal RRC
   Ptr<LteHelper> m_lteHelper; ///< LTE helper
   Ptr<PointToPointEpcHelper> m_epcHelper; ///< EPC helper
 
-/**
- * \ingroup lte-test
- * \ingroup tests
- *
- * \brief BearerData structure
- */
+  /**
+   * \ingroup lte-test
+   * \ingroup tests
+   *
+   * \brief BearerData structure
+   */
   struct BearerData
   {
     uint32_t bid; ///< BID
@@ -128,27 +131,27 @@ private:
     uint32_t ulOldTotalRx; ///< UL old total receive
   };
 
-/**
- * \ingroup lte-test
- * \ingroup tests
- *
- * \brief UeData structure
- */
+  /**
+   * \ingroup lte-test
+   * \ingroup tests
+   *
+   * \brief UeData structure
+   */
   struct UeData
   {
     uint32_t id; ///< ID
     std::list<BearerData> bearerDataList; ///< bearer ID list
   };
 
-/**
- * \brief Save stats after handover function
- * \param ueIndex the index of the UE
- */
+  /**
+   * \brief Save stats after handover function
+   * \param ueIndex the index of the UE
+   */
   void SaveStatsAfterHandover (uint32_t ueIndex);
-/**
- * \brief Check stats a while after handover function
- * \param ueIndex the index of the UE
- */
+  /**
+   * \brief Check stats a while after handover function
+   * \param ueIndex the index of the UE
+   */
   void CheckStatsAWhileAfterHandover (uint32_t ueIndex);
 
   std::vector<UeData> m_ueDataVector; ///< UE data vector
@@ -157,18 +160,16 @@ private:
   const Time m_statsDuration; ///< stats duration
   const Time m_udpClientInterval; ///< UDP client interval
   const uint32_t m_udpClientPktSize; ///< UDP client packet size
-
 };
 
-
-std::string LteX2HandoverTestCase::BuildNameString (uint32_t nUes, uint32_t nDedicatedBearers, std::string handoverEventListName, std::string schedulerType, bool admitHo, bool useIdealRrc)
+std::string
+LteX2HandoverTestCase::BuildNameString (uint32_t nUes, uint32_t nDedicatedBearers,
+                                        std::string handoverEventListName,
+                                        std::string schedulerType, bool admitHo, bool useIdealRrc)
 {
   std::ostringstream oss;
-  oss << " nUes=" << nUes
-      << " nDedicatedBearers=" << nDedicatedBearers
-      << " " << schedulerType
-      << " admitHo=" << admitHo
-      << " hoList: " << handoverEventListName;
+  oss << " nUes=" << nUes << " nDedicatedBearers=" << nDedicatedBearers << " " << schedulerType
+      << " admitHo=" << admitHo << " hoList: " << handoverEventListName;
   if (useIdealRrc)
     {
       oss << ", ideal RRC";
@@ -180,44 +181,52 @@ std::string LteX2HandoverTestCase::BuildNameString (uint32_t nUes, uint32_t nDed
   return oss.str ();
 }
 
-LteX2HandoverTestCase::LteX2HandoverTestCase (uint32_t nUes, uint32_t nDedicatedBearers, std::list<HandoverEvent> handoverEventList, std::string handoverEventListName, std::string schedulerType, bool admitHo, bool useIdealRrc)
-  : TestCase (BuildNameString (nUes, nDedicatedBearers, handoverEventListName, schedulerType, admitHo, useIdealRrc)),
-    m_nUes (nUes),
-    m_nDedicatedBearers (nDedicatedBearers),
-    m_handoverEventList (handoverEventList),
-    m_handoverEventListName (handoverEventListName),
-    m_epc (true),
-    m_schedulerType (schedulerType),
-    m_admitHo (admitHo),
-    m_useIdealRrc (useIdealRrc),
-    m_maxHoDuration (Seconds (0.1)),
-    m_statsDuration (Seconds (0.1)),
-    m_udpClientInterval (Seconds (0.01)),
-    m_udpClientPktSize (100)
+LteX2HandoverTestCase::LteX2HandoverTestCase (uint32_t nUes, uint32_t nDedicatedBearers,
+                                              std::list<HandoverEvent> handoverEventList,
+                                              std::string handoverEventListName,
+                                              std::string schedulerType, bool admitHo,
+                                              bool useIdealRrc)
+    : TestCase (BuildNameString (nUes, nDedicatedBearers, handoverEventListName, schedulerType,
+                                 admitHo, useIdealRrc))
+    , m_nUes (nUes)
+    , m_nDedicatedBearers (nDedicatedBearers)
+    , m_handoverEventList (handoverEventList)
+    , m_handoverEventListName (handoverEventListName)
+    , m_epc (true)
+    , m_schedulerType (schedulerType)
+    , m_admitHo (admitHo)
+    , m_useIdealRrc (useIdealRrc)
+    , m_maxHoDuration (Seconds (0.1))
+    , m_statsDuration (Seconds (0.1))
+    , m_udpClientInterval (Seconds (0.01))
+    , m_udpClientPktSize (100)
 
-{}
+{
+}
 
 void
 LteX2HandoverTestCase::DoRun ()
 {
-  NS_LOG_FUNCTION (this << BuildNameString (m_nUes, m_nDedicatedBearers, m_handoverEventListName, m_schedulerType, m_admitHo, m_useIdealRrc));
+  NS_LOG_FUNCTION (this << BuildNameString (m_nUes, m_nDedicatedBearers, m_handoverEventListName,
+                                            m_schedulerType, m_admitHo, m_useIdealRrc));
 
   Config::Reset ();
-  Config::SetDefault ("ns3::UdpClient::Interval",  TimeValue (m_udpClientInterval));
+  Config::SetDefault ("ns3::UdpClient::Interval", TimeValue (m_udpClientInterval));
   Config::SetDefault ("ns3::UdpClient::MaxPackets", UintegerValue (1000000));
   Config::SetDefault ("ns3::UdpClient::PacketSize", UintegerValue (m_udpClientPktSize));
 
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
 
   int64_t stream = 1;
 
   m_lteHelper = CreateObject<LteHelper> ();
-  m_lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
+  m_lteHelper->SetAttribute ("PathlossModel",
+                             StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   m_lteHelper->SetSchedulerType (m_schedulerType);
-  m_lteHelper->SetHandoverAlgorithmType ("ns3::NoOpHandoverAlgorithm"); // disable automatic handover
+  m_lteHelper->SetHandoverAlgorithmType (
+      "ns3::NoOpHandoverAlgorithm"); // disable automatic handover
   m_lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (m_useIdealRrc));
-
 
   NodeContainer enbNodes;
   enbNodes.Create (2);
@@ -232,7 +241,7 @@ LteX2HandoverTestCase::DoRun ()
 
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
   positionAlloc->Add (Vector (-3000, 0, 0)); // enb0
-  positionAlloc->Add (Vector ( 3000, 0, 0)); // enb1
+  positionAlloc->Add (Vector (3000, 0, 0)); // enb1
   for (uint16_t i = 0; i < m_nUes; i++)
     {
       positionAlloc->Add (Vector (-3000, 100, 0));
@@ -246,9 +255,7 @@ LteX2HandoverTestCase::DoRun ()
   NetDeviceContainer enbDevices;
   enbDevices = m_lteHelper->InstallEnbDevice (enbNodes);
   stream += m_lteHelper->AssignStreams (enbDevices, stream);
-  for (NetDeviceContainer::Iterator it = enbDevices.Begin ();
-       it != enbDevices.End ();
-       ++it)
+  for (NetDeviceContainer::Iterator it = enbDevices.Begin (); it != enbDevices.End (); ++it)
     {
       Ptr<LteEnbRrc> enbRrc = (*it)->GetObject<LteEnbNetDevice> ()->GetRrc ();
       enbRrc->SetAttribute ("AdmitHandoverRequest", BooleanValue (m_admitHo));
@@ -285,8 +292,10 @@ LteX2HandoverTestCase::DoRun ()
       remoteHostAddr = internetIpIfaces.GetAddress (1);
 
       Ipv4StaticRoutingHelper ipv4RoutingHelper;
-      Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
-      remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
+      Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+      remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"),
+                                                  1);
 
       // Install the IP stack on the UEs
       internet.Install (ueNodes);
@@ -302,7 +311,6 @@ LteX2HandoverTestCase::DoRun ()
       // always true: bool epcDl = true;
       // always true: bool epcUl = true;
       // the rest of this block is copied from lena-dual-stripe
-
 
       // Install and start applications on UEs and remote host
       uint16_t dlPort = 10000;
@@ -320,7 +328,8 @@ LteX2HandoverTestCase::DoRun ()
         {
           Ptr<Node> ue = ueNodes.Get (u);
           // Set the default gateway for the UE
-          Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
+          Ptr<Ipv4StaticRouting> ueStaticRouting
+              = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
           ueStaticRouting->SetDefaultRoute (m_epcHelper->GetUeDefaultGatewayAddress (), 1);
 
           UeData ueData;
@@ -338,19 +347,18 @@ LteX2HandoverTestCase::DoRun ()
               {
                 UdpClientHelper dlClientHelper (ueIpIfaces.GetAddress (u), dlPort);
                 clientApps.Add (dlClientHelper.Install (remoteHost));
-                PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
-                                                     InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+                PacketSinkHelper dlPacketSinkHelper (
+                    "ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
                 ApplicationContainer sinkContainer = dlPacketSinkHelper.Install (ue);
                 bearerData.dlSink = sinkContainer.Get (0)->GetObject<PacketSink> ();
                 serverApps.Add (sinkContainer);
-
               }
               // always true: if (epcUl)
               {
                 UdpClientHelper ulClientHelper (remoteHostAddr, ulPort);
                 clientApps.Add (ulClientHelper.Install (ue));
-                PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
-                                                     InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+                PacketSinkHelper ulPacketSinkHelper (
+                    "ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
                 ApplicationContainer sinkContainer = ulPacketSinkHelper.Install (remoteHost);
                 bearerData.ulSink = sinkContainer.Get (0)->GetObject<PacketSink> ();
                 serverApps.Add (sinkContainer);
@@ -387,7 +395,6 @@ LteX2HandoverTestCase::DoRun ()
 
           m_ueDataVector.push_back (ueData);
         }
-
     }
   else // (epc == false)
     {
@@ -404,7 +411,6 @@ LteX2HandoverTestCase::DoRun ()
         }
     }
 
-
   m_lteHelper->AddX2Interface (enbNodes);
 
   // check initial RRC connection
@@ -412,54 +418,47 @@ LteX2HandoverTestCase::DoRun ()
   for (NetDeviceContainer::Iterator it = ueDevices.Begin (); it != ueDevices.End (); ++it)
     {
       Simulator::Schedule (maxRrcConnectionEstablishmentDuration,
-                           &LteX2HandoverTestCase::CheckConnected,
-                           this, *it, enbDevices.Get (0));
+                           &LteX2HandoverTestCase::CheckConnected, this, *it, enbDevices.Get (0));
     }
 
   // schedule handover events and corresponding checks
 
   Time stopTime = Seconds (0);
   for (std::list<HandoverEvent>::iterator hoEventIt = m_handoverEventList.begin ();
-       hoEventIt != m_handoverEventList.end ();
-       ++hoEventIt)
+       hoEventIt != m_handoverEventList.end (); ++hoEventIt)
     {
       // Teleport the UE between both eNBs just before the handover starts
       Simulator::Schedule (hoEventIt->startTime - MilliSeconds (10),
-                           &LteX2HandoverTestCase::TeleportUeToMiddle,
-                           this,
+                           &LteX2HandoverTestCase::TeleportUeToMiddle, this,
                            ueNodes.Get (hoEventIt->ueDeviceIndex));
 
-      Simulator::Schedule (hoEventIt->startTime,
-                           &LteX2HandoverTestCase::CheckConnected,
-                           this,
+      Simulator::Schedule (hoEventIt->startTime, &LteX2HandoverTestCase::CheckConnected, this,
                            ueDevices.Get (hoEventIt->ueDeviceIndex),
                            enbDevices.Get (hoEventIt->sourceEnbDeviceIndex));
 
-      m_lteHelper->HandoverRequest (hoEventIt->startTime,
-                                    ueDevices.Get (hoEventIt->ueDeviceIndex),
+      m_lteHelper->HandoverRequest (hoEventIt->startTime, ueDevices.Get (hoEventIt->ueDeviceIndex),
                                     enbDevices.Get (hoEventIt->sourceEnbDeviceIndex),
                                     enbDevices.Get (hoEventIt->targetEnbDeviceIndex));
 
       // Once the handover is finished, teleport the UE near the target eNB
       Simulator::Schedule (hoEventIt->startTime + MilliSeconds (40),
-                           &LteX2HandoverTestCase::TeleportUeNearTargetEnb,
-                           this,
+                           &LteX2HandoverTestCase::TeleportUeNearTargetEnb, this,
                            ueNodes.Get (hoEventIt->ueDeviceIndex),
                            enbNodes.Get (m_admitHo ? hoEventIt->targetEnbDeviceIndex
-                                         : hoEventIt->sourceEnbDeviceIndex));
+                                                   : hoEventIt->sourceEnbDeviceIndex));
 
       Time hoEndTime = hoEventIt->startTime + m_maxHoDuration;
-      Simulator::Schedule (hoEndTime,
-                           &LteX2HandoverTestCase::CheckConnected,
-                           this,
+      Simulator::Schedule (hoEndTime, &LteX2HandoverTestCase::CheckConnected, this,
                            ueDevices.Get (hoEventIt->ueDeviceIndex),
-                           enbDevices.Get (m_admitHo ? hoEventIt->targetEnbDeviceIndex : hoEventIt->sourceEnbDeviceIndex));
-      Simulator::Schedule (hoEndTime, &LteX2HandoverTestCase::SaveStatsAfterHandover,
-                           this, hoEventIt->ueDeviceIndex);
+                           enbDevices.Get (m_admitHo ? hoEventIt->targetEnbDeviceIndex
+                                                     : hoEventIt->sourceEnbDeviceIndex));
+      Simulator::Schedule (hoEndTime, &LteX2HandoverTestCase::SaveStatsAfterHandover, this,
+                           hoEventIt->ueDeviceIndex);
 
       Time checkStatsAfterHoTime = hoEndTime + m_statsDuration;
-      Simulator::Schedule (checkStatsAfterHoTime, &LteX2HandoverTestCase::CheckStatsAWhileAfterHandover,
-                           this, hoEventIt->ueDeviceIndex);
+      Simulator::Schedule (checkStatsAfterHoTime,
+                           &LteX2HandoverTestCase::CheckStatsAWhileAfterHandover, this,
+                           hoEventIt->ueDeviceIndex);
       if (stopTime <= checkStatsAfterHoTime)
         {
           stopTime = checkStatsAfterHoTime + MilliSeconds (1);
@@ -469,13 +468,11 @@ LteX2HandoverTestCase::DoRun ()
   // m_lteHelper->EnableRlcTraces ();
   // m_lteHelper->EnablePdcpTraces();
 
-
   Simulator::Stop (stopTime);
 
   Simulator::Run ();
 
   Simulator::Destroy ();
-
 }
 
 void
@@ -484,7 +481,6 @@ LteX2HandoverTestCase::CheckConnected (Ptr<NetDevice> ueDevice, Ptr<NetDevice> e
   Ptr<LteUeNetDevice> ueLteDevice = ueDevice->GetObject<LteUeNetDevice> ();
   Ptr<LteUeRrc> ueRrc = ueLteDevice->GetRrc ();
   NS_TEST_ASSERT_MSG_EQ (ueRrc->GetState (), LteUeRrc::CONNECTED_NORMALLY, "Wrong LteUeRrc state!");
-
 
   Ptr<LteEnbNetDevice> enbLteDevice = enbDevice->GetObject<LteEnbNetDevice> ();
   Ptr<LteEnbRrc> enbRrc = enbLteDevice->GetRrc ();
@@ -518,25 +514,36 @@ LteX2HandoverTestCase::CheckConnected (Ptr<NetDevice> ueDevice, Ptr<NetDevice> e
 
   ObjectMapValue enbDataRadioBearerMapValue;
   ueManager->GetAttribute ("DataRadioBearerMap", enbDataRadioBearerMapValue);
-  NS_TEST_ASSERT_MSG_EQ (enbDataRadioBearerMapValue.GetN (), m_nDedicatedBearers + 1, "wrong num bearers at eNB");
+  NS_TEST_ASSERT_MSG_EQ (enbDataRadioBearerMapValue.GetN (), m_nDedicatedBearers + 1,
+                         "wrong num bearers at eNB");
 
   ObjectMapValue ueDataRadioBearerMapValue;
   ueRrc->GetAttribute ("DataRadioBearerMap", ueDataRadioBearerMapValue);
-  NS_TEST_ASSERT_MSG_EQ (ueDataRadioBearerMapValue.GetN (), m_nDedicatedBearers + 1, "wrong num bearers at UE");
+  NS_TEST_ASSERT_MSG_EQ (ueDataRadioBearerMapValue.GetN (), m_nDedicatedBearers + 1,
+                         "wrong num bearers at UE");
 
   ObjectMapValue::Iterator enbBearerIt = enbDataRadioBearerMapValue.Begin ();
   ObjectMapValue::Iterator ueBearerIt = ueDataRadioBearerMapValue.Begin ();
   while (enbBearerIt != enbDataRadioBearerMapValue.End ()
          && ueBearerIt != ueDataRadioBearerMapValue.End ())
     {
-      Ptr<LteDataRadioBearerInfo> enbDrbInfo = enbBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
-      Ptr<LteDataRadioBearerInfo> ueDrbInfo = ueBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
-      //NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_epsBearer, ueDrbInfo->m_epsBearer, "epsBearer differs");
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_epsBearerIdentity, (uint32_t) ueDrbInfo->m_epsBearerIdentity, "epsBearerIdentity differs");
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_drbIdentity, (uint32_t) ueDrbInfo->m_drbIdentity, "drbIdentity differs");
-      //NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_rlcConfig, ueDrbInfo->m_rlcConfig, "rlcConfig differs");
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_logicalChannelIdentity, (uint32_t) ueDrbInfo->m_logicalChannelIdentity, "logicalChannelIdentity differs");
-      //NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_logicalChannelConfig, ueDrbInfo->m_logicalChannelConfig, "logicalChannelConfig differs");
+      Ptr<LteDataRadioBearerInfo> enbDrbInfo
+          = enbBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
+      Ptr<LteDataRadioBearerInfo> ueDrbInfo
+          = ueBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
+      // NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_epsBearer, ueDrbInfo->m_epsBearer, "epsBearer
+      // differs");
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_epsBearerIdentity,
+                             (uint32_t)ueDrbInfo->m_epsBearerIdentity, "epsBearerIdentity differs");
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_drbIdentity,
+                             (uint32_t)ueDrbInfo->m_drbIdentity, "drbIdentity differs");
+      // NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_rlcConfig, ueDrbInfo->m_rlcConfig, "rlcConfig
+      // differs");
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_logicalChannelIdentity,
+                             (uint32_t)ueDrbInfo->m_logicalChannelIdentity,
+                             "logicalChannelIdentity differs");
+      // NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_logicalChannelConfig,
+      // ueDrbInfo->m_logicalChannelConfig, "logicalChannelConfig differs");
 
       ++enbBearerIt;
       ++ueBearerIt;
@@ -566,8 +573,7 @@ void
 LteX2HandoverTestCase::SaveStatsAfterHandover (uint32_t ueIndex)
 {
   for (std::list<BearerData>::iterator it = m_ueDataVector.at (ueIndex).bearerDataList.begin ();
-       it != m_ueDataVector.at (ueIndex).bearerDataList.end ();
-       ++it)
+       it != m_ueDataVector.at (ueIndex).bearerDataList.end (); ++it)
     {
       it->dlOldTotalRx = it->dlSink->GetTotalRx ();
       it->ulOldTotalRx = it->ulSink->GetTotalRx ();
@@ -579,19 +585,20 @@ LteX2HandoverTestCase::CheckStatsAWhileAfterHandover (uint32_t ueIndex)
 {
   uint32_t b = 1;
   for (std::list<BearerData>::iterator it = m_ueDataVector.at (ueIndex).bearerDataList.begin ();
-       it != m_ueDataVector.at (ueIndex).bearerDataList.end ();
-       ++it)
+       it != m_ueDataVector.at (ueIndex).bearerDataList.end (); ++it)
     {
       uint32_t dlRx = it->dlSink->GetTotalRx () - it->dlOldTotalRx;
       uint32_t ulRx = it->ulSink->GetTotalRx () - it->ulOldTotalRx;
-      uint32_t expectedBytes = m_udpClientPktSize * (m_statsDuration / m_udpClientInterval).GetDouble ();
+      uint32_t expectedBytes
+          = m_udpClientPktSize * (m_statsDuration / m_udpClientInterval).GetDouble ();
 
-      NS_TEST_ASSERT_MSG_EQ (dlRx, expectedBytes, "too few RX bytes in DL, ue=" << ueIndex << ", b=" << b);
-      NS_TEST_ASSERT_MSG_EQ (ulRx, expectedBytes, "too few RX bytes in UL, ue=" << ueIndex << ", b=" << b);
+      NS_TEST_ASSERT_MSG_EQ (dlRx, expectedBytes,
+                             "too few RX bytes in DL, ue=" << ueIndex << ", b=" << b);
+      NS_TEST_ASSERT_MSG_EQ (ulRx, expectedBytes,
+                             "too few RX bytes in UL, ue=" << ueIndex << ", b=" << b);
       ++b;
     }
 }
-
 
 /**
  * \ingroup lte-test
@@ -614,9 +621,8 @@ public:
   LteX2HandoverTestSuite ();
 };
 
-
 LteX2HandoverTestSuite::LteX2HandoverTestSuite ()
-  : TestSuite ("lte-x2-handover", SYSTEM)
+    : TestSuite ("lte-x2-handover", SYSTEM)
 {
   // in the following:
   // fwd means handover from enb 0 to enb 1
@@ -694,52 +700,133 @@ LteX2HandoverTestSuite::LteX2HandoverTestSuite ()
   std::vector<std::string> schedulers;
   schedulers.push_back ("ns3::RrFfMacScheduler");
   schedulers.push_back ("ns3::PfFfMacScheduler");
-  for (std::vector<std::string>::iterator schedIt = schedulers.begin (); schedIt != schedulers.end (); ++schedIt)
+  for (std::vector<std::string>::iterator schedIt = schedulers.begin ();
+       schedIt != schedulers.end (); ++schedIt)
     {
       for (int32_t useIdealRrc = 1; useIdealRrc >= 0; --useIdealRrc)
         {
-          //                                     nUes, nDBearers, helist, name, sched, admitHo, idealRrc
-          AddTestCase (new LteX2HandoverTestCase (  1,    0,    hel0, hel0name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    0,    hel0, hel0name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    5,    hel0, hel0name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    5,    hel0, hel0name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    0,    hel1, hel1name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    1,    hel1, hel1name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    2,    hel1, hel1name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    0,    hel1, hel1name, *schedIt, false, useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    1,    hel1, hel1name, *schedIt, false, useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    2,    hel1, hel1name, *schedIt, false, useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    0,    hel1, hel1name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    1,    hel1, hel1name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    2,    hel1, hel1name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    0,    hel1, hel1name, *schedIt, false, useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    1,    hel1, hel1name, *schedIt, false, useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    2,    hel1, hel1name, *schedIt, false, useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    0,    hel2, hel2name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    1,    hel2, hel2name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    2,    hel2, hel2name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    0,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    1,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  1,    2,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    0,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    1,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    2,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::QUICK);
-          AddTestCase (new LteX2HandoverTestCase (  2,    0,    hel4, hel4name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    1,    hel4, hel4name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    2,    hel4, hel4name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    0,    hel5, hel5name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    1,    hel5, hel5name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  2,    2,    hel5, hel5name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    0,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    1,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    2,    hel3, hel3name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    0,    hel4, hel4name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    1,    hel4, hel4name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    2,    hel4, hel4name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    0,    hel5, hel5name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    1,    hel5, hel5name, *schedIt, true,  useIdealRrc), TestCase::EXTENSIVE);
-          AddTestCase (new LteX2HandoverTestCase (  3,    2,    hel5, hel5name, *schedIt, true,  useIdealRrc), TestCase::QUICK);
-
+          //                                     nUes, nDBearers, helist, name, sched, admitHo,
+          //                                     idealRrc
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 0, hel0, hel0name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 0, hel0, hel0name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 5, hel0, hel0name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 5, hel0, hel0name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 0, hel1, hel1name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 1, hel1, hel1name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 2, hel1, hel1name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 0, hel1, hel1name, *schedIt, false, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 1, hel1, hel1name, *schedIt, false, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 2, hel1, hel1name, *schedIt, false, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 0, hel1, hel1name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 1, hel1, hel1name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 2, hel1, hel1name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 0, hel1, hel1name, *schedIt, false, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 1, hel1, hel1name, *schedIt, false, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 2, hel1, hel1name, *schedIt, false, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 0, hel2, hel2name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 1, hel2, hel2name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 2, hel2, hel2name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 0, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 1, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (1, 2, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 0, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 1, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 2, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::QUICK);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 0, hel4, hel4name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 1, hel4, hel4name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 2, hel4, hel4name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 0, hel5, hel5name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 1, hel5, hel5name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (2, 2, hel5, hel5name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 0, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 1, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 2, hel3, hel3name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 0, hel4, hel4name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 1, hel4, hel4name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 2, hel4, hel4name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 0, hel5, hel5name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 1, hel5, hel5name, *schedIt, true, useIdealRrc),
+              TestCase::EXTENSIVE);
+          AddTestCase (
+              new LteX2HandoverTestCase (3, 2, hel5, hel5name, *schedIt, true, useIdealRrc),
+              TestCase::QUICK);
         }
     }
 }

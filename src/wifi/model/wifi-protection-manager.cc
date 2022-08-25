@@ -18,13 +18,13 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "wifi-protection-manager.h"
+
+#include "ns3/log.h"
 #include "wifi-mac.h"
 
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("WifiProtectionManager");
 
 NS_OBJECT_ENSURE_REGISTERED (WifiProtectionManager);
@@ -32,15 +32,13 @@ NS_OBJECT_ENSURE_REGISTERED (WifiProtectionManager);
 TypeId
 WifiProtectionManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiProtectionManager")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiProtectionManager").SetParent<Object> ().SetGroupName ("Wifi");
   return tid;
 }
 
 WifiProtectionManager::WifiProtectionManager ()
-  : m_linkId (0)
+    : m_linkId (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -72,4 +70,4 @@ WifiProtectionManager::SetLinkId (uint8_t linkId)
   m_linkId = linkId;
 }
 
-} //namespace ns3
+} // namespace ns3

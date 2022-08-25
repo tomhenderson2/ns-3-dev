@@ -18,14 +18,14 @@
  * Author: Leonard Tracy <lentracy@gmail.com>
  */
 
-
 #include "uan-header-rc.h"
+
 #include "ns3/mac8-address.h"
 
 #include <set>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (UanHeaderRcData);
 NS_OBJECT_ENSURE_REGISTERED (UanHeaderRcRts);
 NS_OBJECT_ENSURE_REGISTERED (UanHeaderRcCtsGlobal);
@@ -33,18 +33,17 @@ NS_OBJECT_ENSURE_REGISTERED (UanHeaderRcCts);
 NS_OBJECT_ENSURE_REGISTERED (UanHeaderRcAck);
 
 UanHeaderRcData::UanHeaderRcData ()
-  : Header (),
-    m_frameNo (0),
-    m_propDelay (Seconds (0))
+    : Header ()
+    , m_frameNo (0)
+    , m_propDelay (Seconds (0))
 {
 }
 
 UanHeaderRcData::UanHeaderRcData (uint8_t frameNo, Time propDelay)
-  : Header (),
-    m_frameNo (frameNo),
-    m_propDelay (propDelay)
+    : Header ()
+    , m_frameNo (frameNo)
+    , m_propDelay (propDelay)
 {
-
 }
 
 UanHeaderRcData::~UanHeaderRcData ()
@@ -55,10 +54,9 @@ TypeId
 UanHeaderRcData::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::UanHeaderRcData")
-    .SetParent<Header> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanHeaderRcData> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Uan")
+                          .AddConstructor<UanHeaderRcData> ();
   return tid;
 }
 
@@ -96,7 +94,7 @@ void
 UanHeaderRcData::Serialize (Buffer::Iterator start) const
 {
   start.WriteU8 (m_frameNo);
-  start.WriteU16 ( (uint16_t) m_propDelay.RoundTo (Time::MS).GetMilliSeconds ());
+  start.WriteU16 ((uint16_t)m_propDelay.RoundTo (Time::MS).GetMilliSeconds ());
 }
 uint32_t
 UanHeaderRcData::Deserialize (Buffer::Iterator start)
@@ -104,19 +102,19 @@ UanHeaderRcData::Deserialize (Buffer::Iterator start)
   Buffer::Iterator rbuf = start;
 
   m_frameNo = start.ReadU8 ();
-  m_propDelay = Seconds ( ((double) start.ReadU16 ()) / 1000.0 );
+  m_propDelay = Seconds (((double)start.ReadU16 ()) / 1000.0);
 
   return rbuf.GetDistanceFrom (start);
 }
 
 void
-UanHeaderRcData::Print (std::ostream &os, Time::Unit unit) const
+UanHeaderRcData::Print (std::ostream& os, Time::Unit unit) const
 {
-  os << "Frame No=" << (uint32_t) m_frameNo << " Prop Delay=" << m_propDelay.As (unit);
+  os << "Frame No=" << (uint32_t)m_frameNo << " Prop Delay=" << m_propDelay.As (unit);
 }
 
 void
-UanHeaderRcData::Print (std::ostream &os) const
+UanHeaderRcData::Print (std::ostream& os) const
 {
   Print (os, Time::S);
 }
@@ -127,44 +125,39 @@ UanHeaderRcData::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 
-
 UanHeaderRcRts::UanHeaderRcRts ()
-  : Header (),
-    m_frameNo (0),
-    m_noFrames (0),
-    m_length (0),
-    m_timeStamp (Seconds (0)),
-    m_retryNo (0)
+    : Header ()
+    , m_frameNo (0)
+    , m_noFrames (0)
+    , m_length (0)
+    , m_timeStamp (Seconds (0))
+    , m_retryNo (0)
 {
-
 }
 
-UanHeaderRcRts::UanHeaderRcRts (uint8_t frameNo, uint8_t retryNo, uint8_t noFrames, uint16_t length, Time timeStamp)
-  : Header (),
-    m_frameNo (frameNo),
-    m_noFrames (noFrames),
-    m_length (length),
-    m_timeStamp (timeStamp),
-    m_retryNo (retryNo)
+UanHeaderRcRts::UanHeaderRcRts (uint8_t frameNo, uint8_t retryNo, uint8_t noFrames, uint16_t length,
+                                Time timeStamp)
+    : Header ()
+    , m_frameNo (frameNo)
+    , m_noFrames (noFrames)
+    , m_length (length)
+    , m_timeStamp (timeStamp)
+    , m_retryNo (retryNo)
 {
-
 }
 
 UanHeaderRcRts::~UanHeaderRcRts ()
 {
-
 }
 
 TypeId
 UanHeaderRcRts::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::UanHeaderRcRts")
-    .SetParent<Header> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanHeaderRcRts> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Uan")
+                          .AddConstructor<UanHeaderRcRts> ();
   return tid;
-
 }
 
 void
@@ -249,21 +242,23 @@ UanHeaderRcRts::Deserialize (Buffer::Iterator start)
   m_retryNo = rbuf.ReadU8 ();
   m_noFrames = rbuf.ReadU8 ();
   m_length = rbuf.ReadU16 ();
-  m_timeStamp = Seconds ( ((double) rbuf.ReadU32 ()) / 1000.0 );
+  m_timeStamp = Seconds (((double)rbuf.ReadU32 ()) / 1000.0);
   // m_timeStamp = Seconds ( rbuf.ReadU16 ()/1000 );
   return rbuf.GetDistanceFrom (start);
 }
 
 void
-UanHeaderRcRts::Print (std::ostream &os, Time::Unit unit) const
+UanHeaderRcRts::Print (std::ostream& os, Time::Unit unit) const
 {
-  os << "Frame #=" << (uint32_t) m_frameNo << " Retry #=" << (uint32_t) m_retryNo << " Num Frames=" << (uint32_t) m_noFrames << "Length=" << m_length << " Time Stamp=" << m_timeStamp.As (unit);
+  os << "Frame #=" << (uint32_t)m_frameNo << " Retry #=" << (uint32_t)m_retryNo
+     << " Num Frames=" << (uint32_t)m_noFrames << "Length=" << m_length
+     << " Time Stamp=" << m_timeStamp.As (unit);
 }
 
 void
-UanHeaderRcRts::Print (std::ostream &os) const
+UanHeaderRcRts::Print (std::ostream& os) const
 {
-  Print(os, Time::S);
+  Print (os, Time::S);
 }
 
 TypeId
@@ -272,44 +267,35 @@ UanHeaderRcRts::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 
-
-
-
 UanHeaderRcCtsGlobal::UanHeaderRcCtsGlobal ()
-  : Header (),
-    m_retryRate (0),
-    m_rateNum (0)
+    : Header ()
+    , m_retryRate (0)
+    , m_rateNum (0)
 {
-
 }
 
 UanHeaderRcCtsGlobal::UanHeaderRcCtsGlobal (Time wt, Time ts, uint16_t rate, uint16_t retryRate)
-  : Header (),
-    m_timeStampTx (ts),
-    m_winTime (wt),
-    m_retryRate (retryRate),
-    m_rateNum (rate)
+    : Header ()
+    , m_timeStampTx (ts)
+    , m_winTime (wt)
+    , m_retryRate (retryRate)
+    , m_rateNum (rate)
 {
-
 }
 
 UanHeaderRcCtsGlobal::~UanHeaderRcCtsGlobal ()
 {
-
 }
 
 TypeId
 UanHeaderRcCtsGlobal::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::UanHeaderRcCtsGlobal")
-    .SetParent<Header> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanHeaderRcCtsGlobal> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Uan")
+                          .AddConstructor<UanHeaderRcCtsGlobal> ();
   return tid;
-
 }
-
 
 void
 UanHeaderRcCtsGlobal::SetRateNum (uint16_t rate)
@@ -369,8 +355,8 @@ UanHeaderRcCtsGlobal::Serialize (Buffer::Iterator start) const
 {
   start.WriteU16 (m_rateNum);
   start.WriteU16 (m_retryRate);
-  start.WriteU32 ( (uint32_t) (m_timeStampTx.RoundTo (Time::MS).GetMilliSeconds ()));
-  start.WriteU32 ( (uint32_t) (m_winTime.RoundTo (Time::MS).GetMilliSeconds ()));
+  start.WriteU32 ((uint32_t) (m_timeStampTx.RoundTo (Time::MS).GetMilliSeconds ()));
+  start.WriteU32 ((uint32_t) (m_winTime.RoundTo (Time::MS).GetMilliSeconds ()));
 }
 
 uint32_t
@@ -379,22 +365,23 @@ UanHeaderRcCtsGlobal::Deserialize (Buffer::Iterator start)
   Buffer::Iterator rbuf = start;
   m_rateNum = rbuf.ReadU16 ();
   m_retryRate = rbuf.ReadU16 ();
-  m_timeStampTx = Seconds ( ( (double) rbuf.ReadU32 ()) / 1000.0 );
-  m_winTime = Seconds ( ( (double) rbuf.ReadU32 ()) / 1000.0 );
+  m_timeStampTx = Seconds (((double)rbuf.ReadU32 ()) / 1000.0);
+  m_winTime = Seconds (((double)rbuf.ReadU32 ()) / 1000.0);
   return rbuf.GetDistanceFrom (start);
-
 }
 
 void
-UanHeaderRcCtsGlobal::Print (std::ostream &os, Time::Unit unit) const
+UanHeaderRcCtsGlobal::Print (std::ostream& os, Time::Unit unit) const
 {
-  os << "CTS Global (Rate #=" << m_rateNum << ", Retry Rate=" << m_retryRate << ", TX Time=" << m_timeStampTx.As (Time::S) << ", Win Time=" << m_winTime.As (Time::S) << ")";
+  os << "CTS Global (Rate #=" << m_rateNum << ", Retry Rate=" << m_retryRate
+     << ", TX Time=" << m_timeStampTx.As (Time::S) << ", Win Time=" << m_winTime.As (Time::S)
+     << ")";
 }
 
 void
-UanHeaderRcCtsGlobal::Print (std::ostream &os) const
+UanHeaderRcCtsGlobal::Print (std::ostream& os) const
 {
-  Print(os, Time::S);
+  Print (os, Time::S);
 }
 
 TypeId
@@ -404,42 +391,38 @@ UanHeaderRcCtsGlobal::GetInstanceTypeId (void) const
 }
 
 UanHeaderRcCts::UanHeaderRcCts ()
-  : Header (),
-    m_frameNo (0),
-    m_timeStampRts (Seconds (0)),
-    m_retryNo (0),
-    m_delay (Seconds (0)),
-    m_address (Mac8Address::GetBroadcast ())
+    : Header ()
+    , m_frameNo (0)
+    , m_timeStampRts (Seconds (0))
+    , m_retryNo (0)
+    , m_delay (Seconds (0))
+    , m_address (Mac8Address::GetBroadcast ())
 {
-
 }
 
-UanHeaderRcCts::UanHeaderRcCts (uint8_t frameNo, uint8_t retryNo, Time ts, Time delay, Mac8Address addr)
-  : Header (),
-    m_frameNo (frameNo),
-    m_timeStampRts (ts),
-    m_retryNo (retryNo),
-    m_delay (delay),
-    m_address (addr)
+UanHeaderRcCts::UanHeaderRcCts (uint8_t frameNo, uint8_t retryNo, Time ts, Time delay,
+                                Mac8Address addr)
+    : Header ()
+    , m_frameNo (frameNo)
+    , m_timeStampRts (ts)
+    , m_retryNo (retryNo)
+    , m_delay (delay)
+    , m_address (addr)
 {
-
 }
 
 UanHeaderRcCts::~UanHeaderRcCts ()
 {
-
 }
 
 TypeId
 UanHeaderRcCts::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::UanHeaderRcCts")
-    .SetParent<Header> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanHeaderRcCts> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Uan")
+                          .AddConstructor<UanHeaderRcCts> ();
   return tid;
-
 }
 
 void
@@ -453,7 +436,6 @@ UanHeaderRcCts::SetRtsTimeStamp (Time timeStamp)
 {
   m_timeStampRts = timeStamp;
 }
-
 
 void
 UanHeaderRcCts::SetDelayToTx (Time delay)
@@ -508,7 +490,6 @@ UanHeaderRcCts::GetSerializedSize (void) const
   return 1 + 1 + 1 + 4 + 4;
 }
 
-
 void
 UanHeaderRcCts::Serialize (Buffer::Iterator start) const
 {
@@ -528,20 +509,22 @@ UanHeaderRcCts::Deserialize (Buffer::Iterator start)
   m_address = Mac8Address (rbuf.ReadU8 ());
   m_frameNo = rbuf.ReadU8 ();
   m_retryNo = rbuf.ReadU8 ();
-  m_timeStampRts = Seconds ( ( (double) rbuf.ReadU32 ()) / 1000.0 );
-  m_delay = Seconds ( ( (double) rbuf.ReadU32 ()) / 1000.0 );
+  m_timeStampRts = Seconds (((double)rbuf.ReadU32 ()) / 1000.0);
+  m_delay = Seconds (((double)rbuf.ReadU32 ()) / 1000.0);
 
   return rbuf.GetDistanceFrom (start);
 }
 
 void
-UanHeaderRcCts::Print (std::ostream &os, Time::Unit unit) const
+UanHeaderRcCts::Print (std::ostream& os, Time::Unit unit) const
 {
-  os << "CTS (Addr=" << m_address << " Frame #=" << (uint32_t) m_frameNo << " Retry #=" << (uint32_t) m_retryNo << " RTS Rx Timestamp=" << m_timeStampRts.As (unit) << " Delay until TX=" << m_delay.As (unit) << ")";
+  os << "CTS (Addr=" << m_address << " Frame #=" << (uint32_t)m_frameNo
+     << " Retry #=" << (uint32_t)m_retryNo << " RTS Rx Timestamp=" << m_timeStampRts.As (unit)
+     << " Delay until TX=" << m_delay.As (unit) << ")";
 }
 
 void
-UanHeaderRcCts::Print (std::ostream &os) const
+UanHeaderRcCts::Print (std::ostream& os) const
 {
   Print (os, Time::S);
 }
@@ -553,7 +536,7 @@ UanHeaderRcCts::GetInstanceTypeId (void) const
 }
 
 UanHeaderRcAck::UanHeaderRcAck ()
-  : m_frameNo (0)
+    : m_frameNo (0)
 {
 }
 
@@ -566,10 +549,9 @@ TypeId
 UanHeaderRcAck::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::UanHeaderRcAck")
-    .SetParent<Header> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanHeaderRcAck> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Uan")
+                          .AddConstructor<UanHeaderRcAck> ();
   return tid;
 }
 
@@ -585,7 +567,7 @@ UanHeaderRcAck::AddNackedFrame (uint8_t frame)
   m_nackedFrames.insert (frame);
 }
 
-const std::set<uint8_t> &
+const std::set<uint8_t>&
 UanHeaderRcAck::GetNackedFrames (void) const
 {
   return m_nackedFrames;
@@ -636,17 +618,18 @@ UanHeaderRcAck::Deserialize (Buffer::Iterator start)
 }
 
 void
-UanHeaderRcAck::Print (std::ostream &os) const
+UanHeaderRcAck::Print (std::ostream& os) const
 {
-  os << "# Frames=" << (uint32_t) m_frameNo << " # nacked=" << (uint32_t) GetNoNacks () << " Nacked: ";
+  os << "# Frames=" << (uint32_t)m_frameNo << " # nacked=" << (uint32_t)GetNoNacks ()
+     << " Nacked: ";
   if (GetNoNacks () > 0)
     {
       std::set<uint8_t>::iterator it = m_nackedFrames.begin ();
-      os << (uint32_t) *it;
+      os << (uint32_t)*it;
       it++;
       for (; it != m_nackedFrames.end (); it++)
         {
-          os << ", " << (uint32_t) *it;
+          os << ", " << (uint32_t)*it;
         }
     }
 }

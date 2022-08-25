@@ -17,25 +17,23 @@
  *
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
-#include "ns3/propagation-delay-model.h"
-#include "ns3/spectrum-propagation-loss-model.h"
-#include "ns3/mobility-model.h"
-#include "ns3/log.h"
-#include "ns3/config.h"
-#include "ns3/simulator.h"
-#include "ns3/names.h"
-#include "ns3/antenna-model.h"
-#include "ns3/spectrum-channel.h"
-#include "ns3/half-duplex-ideal-phy.h"
-#include "ns3/mac48-address.h"
-#include "ns3/aloha-noack-net-device.h"
 #include "adhoc-aloha-noack-ideal-phy-helper.h"
 
+#include "ns3/aloha-noack-net-device.h"
+#include "ns3/antenna-model.h"
+#include "ns3/config.h"
+#include "ns3/half-duplex-ideal-phy.h"
+#include "ns3/log.h"
+#include "ns3/mac48-address.h"
+#include "ns3/mobility-model.h"
+#include "ns3/names.h"
+#include "ns3/propagation-delay-model.h"
+#include "ns3/simulator.h"
+#include "ns3/spectrum-channel.h"
+#include "ns3/spectrum-propagation-loss-model.h"
 
-
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("AdhocAlohaNoackIdealPhyHelper");
 
 AdhocAlohaNoackIdealPhyHelper::AdhocAlohaNoackIdealPhyHelper ()
@@ -78,28 +76,24 @@ AdhocAlohaNoackIdealPhyHelper::SetNoisePowerSpectralDensity (Ptr<SpectrumValue> 
 }
 
 void
-AdhocAlohaNoackIdealPhyHelper::SetPhyAttribute (std::string name, const AttributeValue &v)
+AdhocAlohaNoackIdealPhyHelper::SetPhyAttribute (std::string name, const AttributeValue& v)
 {
   m_phy.Set (name, v);
 }
 
-
 void
-AdhocAlohaNoackIdealPhyHelper::SetDeviceAttribute (std::string name, const AttributeValue &v)
+AdhocAlohaNoackIdealPhyHelper::SetDeviceAttribute (std::string name, const AttributeValue& v)
 {
   m_device.Set (name, v);
 }
 
 void
-AdhocAlohaNoackIdealPhyHelper::SetAntenna (std::string type,
-                                           std::string n0, const AttributeValue &v0,
-                                           std::string n1, const AttributeValue &v1,
-                                           std::string n2, const AttributeValue &v2,
-                                           std::string n3, const AttributeValue &v3,
-                                           std::string n4, const AttributeValue &v4,
-                                           std::string n5, const AttributeValue &v5,
-                                           std::string n6, const AttributeValue &v6,
-                                           std::string n7, const AttributeValue &v7)
+AdhocAlohaNoackIdealPhyHelper::SetAntenna (
+    std::string type, std::string n0, const AttributeValue& v0, std::string n1,
+    const AttributeValue& v1, std::string n2, const AttributeValue& v2, std::string n3,
+    const AttributeValue& v3, std::string n4, const AttributeValue& v4, std::string n5,
+    const AttributeValue& v5, std::string n6, const AttributeValue& v6, std::string n7,
+    const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (type);
@@ -124,7 +118,7 @@ AdhocAlohaNoackIdealPhyHelper::Install (NodeContainer c) const
 
       Ptr<AlohaNoackNetDevice> dev = (m_device.Create ())->GetObject<AlohaNoackNetDevice> ();
       dev->SetAddress (Mac48Address::Allocate ());
-      Ptr<Queue<Packet> > q = (m_queue.Create ())->GetObject<Queue<Packet> > ();
+      Ptr<Queue<Packet>> q = (m_queue.Create ())->GetObject<Queue<Packet>> ();
       dev->SetQueue (q);
 
       // note that we could have used a SpectrumPhyHelper here, but
@@ -132,7 +126,7 @@ AdhocAlohaNoackIdealPhyHelper::Install (NodeContainer c) const
       // in this helper here, we avoid asking the user to pass us a
       // SpectrumPhyHelper, so to spare him some typing.
 
-      Ptr<HalfDuplexIdealPhy>  phy = (m_phy.Create ())->GetObject<HalfDuplexIdealPhy> ();
+      Ptr<HalfDuplexIdealPhy> phy = (m_phy.Create ())->GetObject<HalfDuplexIdealPhy> ();
       NS_ASSERT (phy);
 
       dev->SetPhy (phy);
@@ -143,10 +137,14 @@ AdhocAlohaNoackIdealPhyHelper::Install (NodeContainer c) const
       NS_ASSERT (dev);
       phy->SetDevice (dev);
 
-      NS_ASSERT_MSG (m_txPsd, "you forgot to call AdhocAlohaNoackIdealPhyHelper::SetTxPowerSpectralDensity ()");
+      NS_ASSERT_MSG (
+          m_txPsd,
+          "you forgot to call AdhocAlohaNoackIdealPhyHelper::SetTxPowerSpectralDensity ()");
       phy->SetTxPowerSpectralDensity (m_txPsd);
 
-      NS_ASSERT_MSG (m_noisePsd, "you forgot to call AdhocAlohaNoackIdealPhyHelper::SetNoisePowerSpectralDensity ()");
+      NS_ASSERT_MSG (
+          m_noisePsd,
+          "you forgot to call AdhocAlohaNoackIdealPhyHelper::SetNoisePowerSpectralDensity ()");
       phy->SetNoisePowerSpectralDensity (m_noisePsd);
 
       NS_ASSERT_MSG (m_channel, "you forgot to call AdhocAlohaNoackIdealPhyHelper::SetChannel ()");
@@ -154,9 +152,12 @@ AdhocAlohaNoackIdealPhyHelper::Install (NodeContainer c) const
       dev->SetChannel (m_channel);
       m_channel->AddRx (phy);
 
-      phy->SetGenericPhyTxEndCallback   (MakeCallback (&AlohaNoackNetDevice::NotifyTransmissionEnd, dev));
-      phy->SetGenericPhyRxStartCallback (MakeCallback (&AlohaNoackNetDevice::NotifyReceptionStart, dev));
-      phy->SetGenericPhyRxEndOkCallback (MakeCallback (&AlohaNoackNetDevice::NotifyReceptionEndOk, dev));
+      phy->SetGenericPhyTxEndCallback (
+          MakeCallback (&AlohaNoackNetDevice::NotifyTransmissionEnd, dev));
+      phy->SetGenericPhyRxStartCallback (
+          MakeCallback (&AlohaNoackNetDevice::NotifyReceptionStart, dev));
+      phy->SetGenericPhyRxEndOkCallback (
+          MakeCallback (&AlohaNoackNetDevice::NotifyReceptionEndOk, dev));
       dev->SetGenericPhyTxStartCallback (MakeCallback (&HalfDuplexIdealPhy::StartTx, phy));
 
       Ptr<AntennaModel> antenna = (m_antenna.Create ())->GetObject<AntennaModel> ();
@@ -181,6 +182,5 @@ AdhocAlohaNoackIdealPhyHelper::Install (std::string nodeName) const
   Ptr<Node> node = Names::Find<Node> (nodeName);
   return Install (node);
 }
-
 
 } // namespace ns3

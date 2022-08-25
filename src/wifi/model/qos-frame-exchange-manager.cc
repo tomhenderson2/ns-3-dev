@@ -18,18 +18,19 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/abort.h"
 #include "qos-frame-exchange-manager.h"
+
+#include "ap-wifi-mac.h"
+#include "ns3/abort.h"
+#include "ns3/log.h"
 #include "wifi-mac-queue.h"
 #include "wifi-mac-trailer.h"
-#include "ap-wifi-mac.h"
 
 #undef NS_LOG_APPEND_CONTEXT
 #define NS_LOG_APPEND_CONTEXT std::clog << "[link=" << +m_linkId << "][mac=" << m_self << "] "
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("QosFrameExchangeManager");
 
 NS_OBJECT_ENSURE_REGISTERED (QosFrameExchangeManager);
@@ -37,28 +38,28 @@ NS_OBJECT_ENSURE_REGISTERED (QosFrameExchangeManager);
 TypeId
 QosFrameExchangeManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::QosFrameExchangeManager")
-    .SetParent<FrameExchangeManager> ()
-    .AddConstructor<QosFrameExchangeManager> ()
-    .SetGroupName ("Wifi")
-    .AddAttribute ("PifsRecovery",
-                   "Perform a PIFS recovery as a response to transmission failure "
-                   "within a TXOP",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&QosFrameExchangeManager::m_pifsRecovery),
-                   MakeBooleanChecker ())
-    .AddAttribute ("SetQueueSize",
-                   "Whether to set the Queue Size subfield of the QoS Control field "
-                   "of QoS data frames sent by non-AP stations",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&QosFrameExchangeManager::m_setQosQueueSize),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::QosFrameExchangeManager")
+            .SetParent<FrameExchangeManager> ()
+            .AddConstructor<QosFrameExchangeManager> ()
+            .SetGroupName ("Wifi")
+            .AddAttribute ("PifsRecovery",
+                           "Perform a PIFS recovery as a response to transmission failure "
+                           "within a TXOP",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&QosFrameExchangeManager::m_pifsRecovery),
+                           MakeBooleanChecker ())
+            .AddAttribute ("SetQueueSize",
+                           "Whether to set the Queue Size subfield of the QoS Control field "
+                           "of QoS data frames sent by non-AP stations",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&QosFrameExchangeManager::m_setQosQueueSize),
+                           MakeBooleanChecker ());
   return tid;
 }
 
 QosFrameExchangeManager::QosFrameExchangeManager ()
-  : m_initialFrame (false)
+    : m_initialFrame (false)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -95,7 +96,8 @@ QosFrameExchangeManager::SendCfEndIfNeeded (void)
   cfEnd.SetAddr1 (Mac48Address::GetBroadcast ());
   cfEnd.SetAddr2 (m_self);
 
-  WifiTxVector cfEndTxVector = m_mac->GetWifiRemoteStationManager ()->GetRtsTxVector (cfEnd.GetAddr1 ());
+  WifiTxVector cfEndTxVector
+      = m_mac->GetWifiRemoteStationManager ()->GetRtsTxVector (cfEnd.GetAddr1 ());
 
   Time txDuration = m_phy->CalculateTxDuration (cfEnd.GetSize () + WIFI_MAC_FCS_LENGTH,
                                                 cfEndTxVector, m_phy->GetPhyBand ());
@@ -260,7 +262,8 @@ QosFrameExchangeManager::StartTransmission (Ptr<QosTxop> edca, Time txopDuration
 }
 
 bool
-QosFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTime, bool initialFrame)
+QosFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTime,
+                                             bool initialFrame)
 {
   NS_LOG_FUNCTION (this << edca << availableTime << initialFrame);
 
@@ -276,7 +279,8 @@ QosFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTi
     }
 
   WifiTxParameters txParams;
-  txParams.m_txVector = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (mpdu->GetHeader (), m_allowedWidth);
+  txParams.m_txVector
+      = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (mpdu->GetHeader (), m_allowedWidth);
 
   Ptr<WifiMacQueueItem> item = edca->GetNextMpdu (mpdu, txParams, availableTime, initialFrame);
 
@@ -314,7 +318,7 @@ QosFrameExchangeManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu, WifiTxPar
   NS_LOG_FUNCTION (this << *mpdu << &txParams << availableTime);
 
   // check if adding the given MPDU requires a different protection method
-  Time protectionTime = Time::Min ();  // uninitialized
+  Time protectionTime = Time::Min (); // uninitialized
   if (txParams.m_protection)
     {
       protectionTime = txParams.m_protection->protectionTime;
@@ -338,7 +342,7 @@ QosFrameExchangeManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu, WifiTxPar
   NS_LOG_DEBUG ("protection time=" << protectionTime);
 
   // check if adding the given MPDU requires a different acknowledgment method
-  Time acknowledgmentTime = Time::Min ();  // uninitialized
+  Time acknowledgmentTime = Time::Min (); // uninitialized
   if (txParams.m_acknowledgment)
     {
       acknowledgmentTime = txParams.m_acknowledgment->acknowledgmentTime;
@@ -399,8 +403,8 @@ QosFrameExchangeManager::IsWithinLimitsIfAddMpdu (Ptr<const WifiMacQueueItem> mp
 
   // A QoS station only has to check that the MPDU transmission time does not
   // exceed the given limit
-  return IsWithinSizeAndTimeLimits (mpdu->GetSize (), mpdu->GetHeader ().GetAddr1 (),
-                                    txParams, ppduDurationLimit);
+  return IsWithinSizeAndTimeLimits (mpdu->GetSize (), mpdu->GetHeader ().GetAddr1 (), txParams,
+                                    ppduDurationLimit);
 }
 
 bool
@@ -431,7 +435,8 @@ QosFrameExchangeManager::IsWithinSizeAndTimeLimits (uint32_t ppduPayloadSize, Ma
   if ((ppduDurationLimit.IsStrictlyPositive () && txTime > ppduDurationLimit)
       || (maxPpduDuration.IsStrictlyPositive () && txTime > maxPpduDuration))
     {
-      NS_LOG_DEBUG ("the frame does not meet the constraint on max PPDU duration or PPDU duration limit");
+      NS_LOG_DEBUG (
+          "the frame does not meet the constraint on max PPDU duration or PPDU duration limit");
       return false;
     }
 
@@ -456,19 +461,22 @@ QosFrameExchangeManager::GetFrameDurationId (const WifiMacHeader& header, uint32
       return FrameExchangeManager::GetFrameDurationId (header, size, txParams, fragmentedPacket);
     }
 
-  NS_ASSERT (txParams.m_acknowledgment && txParams.m_acknowledgment->acknowledgmentTime != Time::Min ());
+  NS_ASSERT (txParams.m_acknowledgment
+             && txParams.m_acknowledgment->acknowledgmentTime != Time::Min ());
 
   // under multiple protection settings, if the TXOP limit is not null, Duration/ID
   // is set to cover the remaining TXOP time (Sec. 9.2.5.2 of 802.11-2016).
   // The TXOP holder may exceed the TXOP limit in some situations (Sec. 10.22.2.8
   // of 802.11-2016)
-  return std::max (m_edca->GetRemainingTxop (m_linkId)
-                   - m_phy->CalculateTxDuration (size, txParams.m_txVector, m_phy->GetPhyBand ()),
-                   txParams.m_acknowledgment->acknowledgmentTime);
+  return std::max (
+      m_edca->GetRemainingTxop (m_linkId)
+          - m_phy->CalculateTxDuration (size, txParams.m_txVector, m_phy->GetPhyBand ()),
+      txParams.m_acknowledgment->acknowledgmentTime);
 }
 
 Time
-QosFrameExchangeManager::GetRtsDurationId (const WifiTxVector& rtsTxVector, Time txDuration, Time response) const
+QosFrameExchangeManager::GetRtsDurationId (const WifiTxVector& rtsTxVector, Time txDuration,
+                                           Time response) const
 {
   NS_LOG_FUNCTION (this << rtsTxVector << txDuration << response);
 
@@ -487,14 +495,15 @@ QosFrameExchangeManager::GetRtsDurationId (const WifiTxVector& rtsTxVector, Time
   // is set to cover the remaining TXOP time (Sec. 9.2.5.2 of 802.11-2016).
   // The TXOP holder may exceed the TXOP limit in some situations (Sec. 10.22.2.8
   // of 802.11-2016)
-  return std::max (m_edca->GetRemainingTxop (m_linkId)
-                   - m_phy->CalculateTxDuration (GetRtsSize (), rtsTxVector, m_phy->GetPhyBand ()),
-                   Seconds (0));
+  return std::max (
+      m_edca->GetRemainingTxop (m_linkId)
+          - m_phy->CalculateTxDuration (GetRtsSize (), rtsTxVector, m_phy->GetPhyBand ()),
+      Seconds (0));
 }
 
 Time
-QosFrameExchangeManager::GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector,
-                                                  Time txDuration, Time response) const
+QosFrameExchangeManager::GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector, Time txDuration,
+                                                 Time response) const
 {
   NS_LOG_FUNCTION (this << ctsTxVector << txDuration << response);
 
@@ -513,9 +522,10 @@ QosFrameExchangeManager::GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector
   // is set to cover the remaining TXOP time (Sec. 9.2.5.2 of 802.11-2016).
   // The TXOP holder may exceed the TXOP limit in some situations (Sec. 10.22.2.8
   // of 802.11-2016)
-  return std::max (m_edca->GetRemainingTxop (m_linkId)
-                   - m_phy->CalculateTxDuration (GetCtsSize (), ctsTxVector, m_phy->GetPhyBand ()),
-                   Seconds (0));
+  return std::max (
+      m_edca->GetRemainingTxop (m_linkId)
+          - m_phy->CalculateTxDuration (GetCtsSize (), ctsTxVector, m_phy->GetPhyBand ()),
+      Seconds (0));
 }
 
 void
@@ -551,7 +561,8 @@ QosFrameExchangeManager::TransmissionSucceeded (void)
       && m_edca->GetRemainingTxop (m_linkId) > m_phy->GetSifs ())
     {
       NS_LOG_DEBUG ("Schedule another transmission in a SIFS");
-      bool (QosFrameExchangeManager::*fp) (Ptr<QosTxop>, Time) = &QosFrameExchangeManager::StartTransmission;
+      bool (QosFrameExchangeManager::*fp) (Ptr<QosTxop>, Time)
+          = &QosFrameExchangeManager::StartTransmission;
 
       // we are continuing a TXOP, hence the txopDuration parameter is unused
       Simulator::Schedule (m_phy->GetSifs (), fp, this, m_edca, Seconds (0));
@@ -598,7 +609,8 @@ QosFrameExchangeManager::TransmissionFailed (void)
           // the medium is idle in a PIFS
           NS_LOG_DEBUG ("TX of a non-initial frame of a TXOP failed: perform PIFS recovery");
           NS_ASSERT (!m_pifsRecoveryEvent.IsRunning ());
-          m_pifsRecoveryEvent = Simulator::Schedule (m_phy->GetPifs (), &QosFrameExchangeManager::PifsRecovery, this);
+          m_pifsRecoveryEvent = Simulator::Schedule (m_phy->GetPifs (),
+                                                     &QosFrameExchangeManager::PifsRecovery, this);
         }
       else
         {
@@ -631,8 +643,10 @@ QosFrameExchangeManager::PreProcessFrame (Ptr<const WifiPsdu> psdu, const WifiTx
           if (hdr.IsQosData () && hdr.IsQosEosp ())
             {
               NS_LOG_DEBUG ("Station " << hdr.GetAddr2 () << " reported a buffer status of "
-                                      << +hdr.GetQosQueueSize () << " for tid=" << +hdr.GetQosTid ());
-              StaticCast<ApWifiMac> (m_mac)->SetBufferStatus (hdr.GetQosTid (), hdr.GetAddr2 (), hdr.GetQosQueueSize ());
+                                       << +hdr.GetQosQueueSize ()
+                                       << " for tid=" << +hdr.GetQosTid ());
+              StaticCast<ApWifiMac> (m_mac)->SetBufferStatus (hdr.GetQosTid (), hdr.GetAddr2 (),
+                                                              hdr.GetQosQueueSize ());
             }
         }
     }
@@ -662,8 +676,7 @@ QosFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo r
                                       const WifiTxVector& txVector, bool inAmpdu)
 {
   // The received MPDU is either broadcast or addressed to this station
-  NS_ASSERT (mpdu->GetHeader ().GetAddr1 ().IsGroup ()
-             || mpdu->GetHeader ().GetAddr1 () == m_self);
+  NS_ASSERT (mpdu->GetHeader ().GetAddr1 ().IsGroup () || mpdu->GetHeader ().GetAddr1 () == m_self);
 
   double rxSnr = rxSignalInfo.snr;
   const WifiMacHeader& hdr = mpdu->GetHeader ();
@@ -687,8 +700,8 @@ QosFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo r
       if (hdr.GetAddr2 () == m_txopHolder || m_navEnd <= Simulator::Now ())
         {
           NS_LOG_DEBUG ("Received RTS from=" << hdr.GetAddr2 () << ", schedule CTS");
-          Simulator::Schedule (m_phy->GetSifs (), &QosFrameExchangeManager::SendCtsAfterRts,
-                                this, hdr, txVector.GetMode (), rxSnr);
+          Simulator::Schedule (m_phy->GetSifs (), &QosFrameExchangeManager::SendCtsAfterRts, this,
+                               hdr, txVector.GetMode (), rxSnr);
         }
       else
         {
@@ -701,9 +714,10 @@ QosFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo r
     {
       if (hdr.GetAddr1 () == m_self && hdr.GetQosAckPolicy () == WifiMacHeader::NORMAL_ACK)
         {
-          NS_LOG_DEBUG ("Received " << hdr.GetTypeString () << " from=" << hdr.GetAddr2 () << ", schedule ACK");
-          Simulator::Schedule (m_phy->GetSifs (), &QosFrameExchangeManager::SendNormalAck,
-                               this, hdr, txVector, rxSnr);
+          NS_LOG_DEBUG ("Received " << hdr.GetTypeString () << " from=" << hdr.GetAddr2 ()
+                                    << ", schedule ACK");
+          Simulator::Schedule (m_phy->GetSifs (), &QosFrameExchangeManager::SendNormalAck, this,
+                               hdr, txVector, rxSnr);
         }
 
       // Forward up the frame if it is not a QoS Null frame
@@ -719,4 +733,4 @@ QosFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo r
   return FrameExchangeManager::ReceiveMpdu (mpdu, rxSignalInfo, txVector, inAmpdu);
 }
 
-} //namespace ns3
+} // namespace ns3

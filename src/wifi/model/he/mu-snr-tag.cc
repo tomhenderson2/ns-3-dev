@@ -20,18 +20,17 @@
 
 #include "mu-snr-tag.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (MuSnrTag);
 
 TypeId
 MuSnrTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MuSnrTag")
-    .SetParent<Tag> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MuSnrTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MuSnrTag> ();
   return tid;
 }
 
@@ -96,12 +95,12 @@ MuSnrTag::Deserialize (TagBuffer i)
     {
       uint16_t staId = i.ReadU16 ();
       double snr = i.ReadDouble ();
-      m_snrMap.insert ({staId, snr});
+      m_snrMap.insert ({ staId, snr });
     }
 }
 
 void
-MuSnrTag::Print (std::ostream &os) const
+MuSnrTag::Print (std::ostream& os) const
 {
   for (const auto& staIdSnrPair : m_snrMap)
     {
@@ -110,4 +109,4 @@ MuSnrTag::Print (std::ostream &os) const
   os << std::endl;
 }
 
-}
+} // namespace ns3

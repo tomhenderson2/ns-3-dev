@@ -18,18 +18,18 @@
  * Author: Guangyu Pei <guangyu.pei@boeing.com>
  */
 
-#include "ns3/gnuplot.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
 #include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/mobility-model.h"
+#include "ns3/gnuplot.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/mobility-model.h"
+#include "ns3/string.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
@@ -57,8 +57,9 @@ public:
    * \param wifiChannel //!< The YansWifiChannelHelper class.
    * \return the number of received packets.
    */
-  uint32_t Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
-                const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel);
+  uint32_t Run (const WifiHelper& wifi, const YansWifiPhyHelper& wifiPhy,
+                const WifiMacHelper& wifiMac, const YansWifiChannelHelper& wifiChannel);
+
 private:
   /**
    * Receive a packet.
@@ -90,11 +91,10 @@ private:
    * \param pktCount The number of packets to send.
    * \param pktInterval The time between packets.
    */
-  void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
-                        uint32_t pktCount, Time pktInterval );
+  void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount, Time pktInterval);
 
-  uint32_t m_pktsTotal;       //!< Total number of received packets
-  Gnuplot2dDataset m_output;  //!< Output dataset.
+  uint32_t m_pktsTotal; //!< Total number of received packets
+  Gnuplot2dDataset m_output; //!< Output dataset.
 };
 
 Experiment::Experiment ()
@@ -102,7 +102,7 @@ Experiment::Experiment ()
 }
 
 Experiment::Experiment (std::string name)
-  : m_output (name)
+    : m_output (name)
 {
   m_output.SetStyle (Gnuplot2dDataset::LINES);
 }
@@ -143,14 +143,14 @@ Experiment::SetupPacketReceive (Ptr<Node> node)
 }
 
 void
-Experiment::GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
-                             uint32_t pktCount, Time pktInterval )
+Experiment::GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount,
+                             Time pktInterval)
 {
   if (pktCount > 0)
     {
       socket->Send (Create<Packet> (pktSize));
-      Simulator::Schedule (pktInterval, &Experiment::GenerateTraffic, this,
-                           socket, pktSize,pktCount - 1, pktInterval);
+      Simulator::Schedule (pktInterval, &Experiment::GenerateTraffic, this, socket, pktSize,
+                           pktCount - 1, pktInterval);
     }
   else
     {
@@ -159,8 +159,8 @@ Experiment::GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
 }
 
 uint32_t
-Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
-                 const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel)
+Experiment::Run (const WifiHelper& wifi, const YansWifiPhyHelper& wifiPhy,
+                 const WifiMacHelper& wifiMac, const YansWifiChannelHelper& wifiChannel)
 {
   m_pktsTotal = 0;
 
@@ -199,8 +199,8 @@ Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
   uint32_t packetSize = 1014;
   uint32_t maxPacketCount = 200;
   Time interPacketInterval = Seconds (1.);
-  Simulator::Schedule (Seconds (1.0), &Experiment::GenerateTraffic,
-                       this, source, packetSize, maxPacketCount,interPacketInterval);
+  Simulator::Schedule (Seconds (1.0), &Experiment::GenerateTraffic, this, source, packetSize,
+                       maxPacketCount, interPacketInterval);
   Simulator::Run ();
 
   Simulator::Destroy ();
@@ -208,10 +208,11 @@ Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
   return m_pktsTotal;
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::ofstream outfile ("clear-channel.plt");
-  std::vector <std::string> modes;
+  std::vector<std::string> modes;
 
   modes.push_back ("DsssRate1Mbps");
   modes.push_back ("DsssRate2Mbps");
@@ -238,23 +239,22 @@ int main (int argc, char *argv[])
           WifiMacHelper wifiMac;
           Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
                               StringValue (modes[i]));
-          wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                        "DataMode",StringValue (modes[i]),
-                                        "ControlMode",StringValue (modes[i]));
+          wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode",
+                                        StringValue (modes[i]), "ControlMode",
+                                        StringValue (modes[i]));
           wifiMac.SetType ("ns3::AdhocWifiMac");
 
           YansWifiPhyHelper wifiPhy;
           YansWifiChannelHelper wifiChannel;
           wifiChannel.SetPropagationDelay ("ns3::ConstantSpeedPropagationDelayModel");
-          wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel","Rss",DoubleValue (rss));
-
+          wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel", "Rss", DoubleValue (rss));
 
           NS_LOG_DEBUG (modes[i]);
           experiment = Experiment (modes[i]);
-          wifiPhy.Set ("TxPowerStart", DoubleValue (15.0) );
-          wifiPhy.Set ("TxPowerEnd", DoubleValue (15.0) );
-          wifiPhy.Set ("RxGain", DoubleValue (0) );
-          wifiPhy.Set ("RxNoiseFigure", DoubleValue (7) );
+          wifiPhy.Set ("TxPowerStart", DoubleValue (15.0));
+          wifiPhy.Set ("TxPowerEnd", DoubleValue (15.0));
+          wifiPhy.Set ("RxGain", DoubleValue (0));
+          wifiPhy.Set ("RxNoiseFigure", DoubleValue (7));
           uint32_t pktsRecvd = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
           dataset.Add (rss, pktsRecvd);
         }
@@ -263,7 +263,7 @@ int main (int argc, char *argv[])
     }
   gnuplot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
   gnuplot.SetLegend ("RSS(dBm)", "Number of packets received");
-  gnuplot.SetExtra  ("set xrange [-102:-83]");
+  gnuplot.SetExtra ("set xrange [-102:-83]");
   gnuplot.GenerateOutput (outfile);
   outfile.close ();
 

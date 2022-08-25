@@ -22,14 +22,15 @@
 #ifndef SIMPLE_OFDM_SEND_PARAM_H
 #define SIMPLE_OFDM_SEND_PARAM_H
 
-#include <list>
-#include "wimax-channel.h"
 #include "bvec.h"
-#include "wimax-phy.h"
 #include "ns3/propagation-loss-model.h"
+#include "wimax-channel.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  * simpleOfdmSendParam class
@@ -49,10 +50,9 @@ public:
    * \param direction the direction
    * \param rxPowerDbm receive power
    */
-  simpleOfdmSendParam (const bvec &fecBlock, uint32_t burstSize,
-                       bool isFirstBlock, uint64_t Frequency,
-                       WimaxPhy::ModulationType modulationType, uint8_t direction,
-                       double rxPowerDbm);
+  simpleOfdmSendParam (const bvec& fecBlock, uint32_t burstSize, bool isFirstBlock,
+                       uint64_t Frequency, WimaxPhy::ModulationType modulationType,
+                       uint8_t direction, double rxPowerDbm);
   /**
    * Constructor
    *
@@ -64,8 +64,7 @@ public:
    * \param rxPowerDbm receive power
    * \param burst packet burst object
    */
-  simpleOfdmSendParam (uint32_t burstSize,
-                       bool isFirstBlock, uint64_t Frequency,
+  simpleOfdmSendParam (uint32_t burstSize, bool isFirstBlock, uint64_t Frequency,
                        WimaxPhy::ModulationType modulationType, uint8_t direction,
                        double rxPowerDbm, Ptr<PacketBurst> burst);
   ~simpleOfdmSendParam (void);
@@ -73,14 +72,15 @@ public:
    * \brief sent the fec block to send
    * \param fecBlock the fec block to send
    */
-  void SetFecBlock (const bvec &fecBlock);
+  void SetFecBlock (const bvec& fecBlock);
   /**
    * \brief set the burst size
    * \param burstSize the burst size in bytes
    */
   void SetBurstSize (uint32_t burstSize);
   /**
-   * \param isFirstBlock Set to true if this fec block is the first one in the burst, set to false otherwise
+   * \param isFirstBlock Set to true if this fec block is the first one in the burst, set to false
+   * otherwise
    */
   void SetIsFirstBlock (bool isFirstBlock);
   /**
@@ -141,7 +141,6 @@ private:
   uint8_t m_direction; ///< direction
   double m_rxPowerDbm; ///< receive power dbM
   Ptr<PacketBurst> m_burst; ///< burst
-
 };
 } // namespace ns3
 

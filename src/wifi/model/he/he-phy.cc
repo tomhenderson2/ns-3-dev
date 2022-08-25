@@ -16,28 +16,31 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Rediet <getachew.redieteab@orange.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com> (for logic ported from wifi-phy and spectrum-wifi-phy)
+ *          Sébastien Deronne <sebastien.deronne@gmail.com> (for logic ported from wifi-phy and
+ * spectrum-wifi-phy)
  */
 
 #include "he-phy.h"
-#include "he-ppdu.h"
-#include "ns3/wifi-psdu.h"
-#include "ns3/wifi-phy.h"
-#include "ns3/vht-configuration.h"
+
 #include "he-configuration.h"
-#include "obss-pd-algorithm.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/sta-wifi-mac.h"
+#include "he-ppdu.h"
 #include "ns3/ap-wifi-mac.h"
-#include "ns3/wifi-utils.h"
-#include "ns3/interference-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
 #include "ns3/assert.h"
+#include "ns3/interference-helper.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/sta-wifi-mac.h"
+#include "ns3/vht-configuration.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/wifi-phy.h"
+#include "ns3/wifi-psdu.h"
+#include "ns3/wifi-utils.h"
+#include "obss-pd-algorithm.h"
+
 #include <algorithm>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("HePhy");
 
 /*******************************************************
@@ -45,36 +48,42 @@ NS_LOG_COMPONENT_DEFINE ("HePhy");
  *******************************************************/
 
 /* *NS_CHECK_STYLE_OFF* */
-const PhyEntity::PpduFormats HePhy::m_hePpduFormats { //Ignoring PE (Packet Extension)
-  { WIFI_PREAMBLE_HE_SU,    { WIFI_PPDU_FIELD_PREAMBLE,      //L-STF + L-LTF
-                              WIFI_PPDU_FIELD_NON_HT_HEADER, //L-SIG + RL-SIG
-                              WIFI_PPDU_FIELD_SIG_A,         //HE-SIG-A
-                              WIFI_PPDU_FIELD_TRAINING,      //HE-STF + HE-LTFs
-                              WIFI_PPDU_FIELD_DATA } },
-  { WIFI_PREAMBLE_HE_MU,    { WIFI_PPDU_FIELD_PREAMBLE,      //L-STF + L-LTF
-                              WIFI_PPDU_FIELD_NON_HT_HEADER, //L-SIG + RL-SIG
-                              WIFI_PPDU_FIELD_SIG_A,         //HE-SIG-A
-                              WIFI_PPDU_FIELD_SIG_B,         //HE-SIG-B
-                              WIFI_PPDU_FIELD_TRAINING,      //HE-STF + HE-LTFs
-                              WIFI_PPDU_FIELD_DATA } },
-  { WIFI_PREAMBLE_HE_TB,    { WIFI_PPDU_FIELD_PREAMBLE,      //L-STF + L-LTF
-                              WIFI_PPDU_FIELD_NON_HT_HEADER, //L-SIG + RL-SIG
-                              WIFI_PPDU_FIELD_SIG_A,         //HE-SIG-A
-                              WIFI_PPDU_FIELD_TRAINING,      //HE-STF + HE-LTFs
-                              WIFI_PPDU_FIELD_DATA } },
-  { WIFI_PREAMBLE_HE_ER_SU, { WIFI_PPDU_FIELD_PREAMBLE,      //L-STF + L-LTF
-                              WIFI_PPDU_FIELD_NON_HT_HEADER, //L-SIG + RL-SIG
-                              WIFI_PPDU_FIELD_SIG_A,         //HE-SIG-A
-                              WIFI_PPDU_FIELD_TRAINING,      //HE-STF + HE-LTFs
-                              WIFI_PPDU_FIELD_DATA } }
+const PhyEntity::PpduFormats HePhy::m_hePpduFormats{
+  // Ignoring PE (Packet Extension)
+  { WIFI_PREAMBLE_HE_SU,
+    { WIFI_PPDU_FIELD_PREAMBLE, // L-STF + L-LTF
+      WIFI_PPDU_FIELD_NON_HT_HEADER, // L-SIG + RL-SIG
+      WIFI_PPDU_FIELD_SIG_A, // HE-SIG-A
+      WIFI_PPDU_FIELD_TRAINING, // HE-STF + HE-LTFs
+      WIFI_PPDU_FIELD_DATA } },
+  { WIFI_PREAMBLE_HE_MU,
+    { WIFI_PPDU_FIELD_PREAMBLE, // L-STF + L-LTF
+      WIFI_PPDU_FIELD_NON_HT_HEADER, // L-SIG + RL-SIG
+      WIFI_PPDU_FIELD_SIG_A, // HE-SIG-A
+      WIFI_PPDU_FIELD_SIG_B, // HE-SIG-B
+      WIFI_PPDU_FIELD_TRAINING, // HE-STF + HE-LTFs
+      WIFI_PPDU_FIELD_DATA } },
+  { WIFI_PREAMBLE_HE_TB,
+    { WIFI_PPDU_FIELD_PREAMBLE, // L-STF + L-LTF
+      WIFI_PPDU_FIELD_NON_HT_HEADER, // L-SIG + RL-SIG
+      WIFI_PPDU_FIELD_SIG_A, // HE-SIG-A
+      WIFI_PPDU_FIELD_TRAINING, // HE-STF + HE-LTFs
+      WIFI_PPDU_FIELD_DATA } },
+  { WIFI_PREAMBLE_HE_ER_SU,
+    { WIFI_PPDU_FIELD_PREAMBLE, // L-STF + L-LTF
+      WIFI_PPDU_FIELD_NON_HT_HEADER, // L-SIG + RL-SIG
+      WIFI_PPDU_FIELD_SIG_A, // HE-SIG-A
+      WIFI_PPDU_FIELD_TRAINING, // HE-STF + HE-LTFs
+      WIFI_PPDU_FIELD_DATA } }
 };
 /* *NS_CHECK_STYLE_ON* */
 
 HePhy::HePhy (bool buildModeList /* = true */)
-  : VhtPhy (false), //don't add VHT modes to list
-    m_trigVectorExpirationTime (Seconds (0)),
-    m_rxHeTbPpdus (0),
-    m_lastPer20MHzDurations ()
+    : VhtPhy (false)
+    , // don't add VHT modes to list
+    m_trigVectorExpirationTime (Seconds (0))
+    , m_rxHeTbPpdus (0)
+    , m_lastPer20MHzDurations ()
 {
   NS_LOG_FUNCTION (this << buildModeList);
   m_bssMembershipSelector = HE_PHY;
@@ -111,27 +120,28 @@ HePhy::GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const
 {
   switch (field)
     {
-      case WIFI_PPDU_FIELD_TRAINING: //consider SIG-A (SIG-B) mode for training for the time being for SU/ER-SU/TB (MU) (useful for InterferenceHelper)
-        if (txVector.IsDlMu ())
-          {
-            NS_ASSERT (txVector.GetModulationClass () >= WIFI_MOD_CLASS_HE);
-            //Training comes after SIG-B
-            return GetSigBMode (txVector);
-          }
-        else
-          {
-            //Training comes after SIG-A
-            return GetSigAMode ();
-          }
-      default:
-        return VhtPhy::GetSigMode (field, txVector);
+    case WIFI_PPDU_FIELD_TRAINING: // consider SIG-A (SIG-B) mode for training for the time being
+                                   // for SU/ER-SU/TB (MU) (useful for InterferenceHelper)
+      if (txVector.IsDlMu ())
+        {
+          NS_ASSERT (txVector.GetModulationClass () >= WIFI_MOD_CLASS_HE);
+          // Training comes after SIG-B
+          return GetSigBMode (txVector);
+        }
+      else
+        {
+          // Training comes after SIG-A
+          return GetSigAMode ();
+        }
+    default:
+      return VhtPhy::GetSigMode (field, txVector);
     }
 }
 
 WifiMode
 HePhy::GetSigAMode (void) const
 {
-  return GetVhtMcs0 (); //same number of data tones as VHT for 20 MHz (i.e. 52)
+  return GetVhtMcs0 (); // same number of data tones as VHT for 20 MHz (i.e. 52)
 }
 
 WifiMode
@@ -144,46 +154,45 @@ HePhy::GetSigBMode (const WifiTxVector& txVector) const
    * tones, and 312.5 kHz spacing while ensuring that MCS will be decoded
    * by all stations.
    */
-  uint8_t smallestMcs = 5; //maximum MCS for HE-SIG-B
-  for (auto & info : txVector.GetHeMuUserInfoMap ())
+  uint8_t smallestMcs = 5; // maximum MCS for HE-SIG-B
+  for (auto& info : txVector.GetHeMuUserInfoMap ())
     {
       smallestMcs = std::min (smallestMcs, info.second.mcs.GetMcsValue ());
     }
   switch (smallestMcs)
     {
-      case 0:
-        return GetVhtMcs0 ();
-      case 1:
-        return GetVhtMcs1 ();
-      case 2:
-        return GetVhtMcs2 ();
-      case 3:
-        return GetVhtMcs3 ();
-      case 4:
-        return GetVhtMcs4 ();
-      case 5:
-      default:
-        return GetVhtMcs5 ();
+    case 0:
+      return GetVhtMcs0 ();
+    case 1:
+      return GetVhtMcs1 ();
+    case 2:
+      return GetVhtMcs2 ();
+    case 3:
+      return GetVhtMcs3 ();
+    case 4:
+      return GetVhtMcs4 ();
+    case 5:
+    default:
+      return GetVhtMcs5 ();
     }
 }
 
-const PhyEntity::PpduFormats &
+const PhyEntity::PpduFormats&
 HePhy::GetPpduFormats (void) const
 {
   return m_hePpduFormats;
 }
 
-Time
-HePhy::GetLSigDuration (WifiPreamble /* preamble */) const
+Time HePhy::GetLSigDuration (WifiPreamble /* preamble */) const
 {
-  return MicroSeconds (8); //L-SIG + RL-SIG
+  return MicroSeconds (8); // L-SIG + RL-SIG
 }
 
 Time
-HePhy::GetTrainingDuration (const WifiTxVector& txVector,
-                            uint8_t nDataLtf, uint8_t nExtensionLtf /* = 0 */) const
+HePhy::GetTrainingDuration (const WifiTxVector& txVector, uint8_t nDataLtf,
+                            uint8_t nExtensionLtf /* = 0 */) const
 {
-  Time ltfDuration = MicroSeconds (8); //TODO extract from TxVector when available
+  Time ltfDuration = MicroSeconds (8); // TODO extract from TxVector when available
   Time stfDuration;
   if (txVector.IsUlMu ())
     {
@@ -196,19 +205,21 @@ HePhy::GetTrainingDuration (const WifiTxVector& txVector,
     }
   NS_ABORT_MSG_IF (nDataLtf > 8, "Unsupported number of LTFs " << +nDataLtf << " for HE");
   NS_ABORT_MSG_IF (nExtensionLtf > 0, "No extension LTFs expected for HE");
-  return stfDuration + ltfDuration * nDataLtf; //HE-STF + HE-LTFs
+  return stfDuration + ltfDuration * nDataLtf; // HE-STF + HE-LTFs
 }
 
 Time
 HePhy::GetSigADuration (WifiPreamble preamble) const
 {
-  return (preamble == WIFI_PREAMBLE_HE_ER_SU) ? MicroSeconds (16) : MicroSeconds (8); //HE-SIG-A (first and second symbol)
+  return (preamble == WIFI_PREAMBLE_HE_ER_SU)
+             ? MicroSeconds (16)
+             : MicroSeconds (8); // HE-SIG-A (first and second symbol)
 }
 
 Time
 HePhy::GetSigBDuration (const WifiTxVector& txVector) const
 {
-  if (txVector.IsDlMu ()) //See section 27.3.10.8 of IEEE 802.11ax draft 4.0.
+  if (txVector.IsDlMu ()) // See section 27.3.10.8 of IEEE 802.11ax draft 4.0.
     {
       NS_ASSERT (txVector.GetModulationClass () >= WIFI_MOD_CLASS_HE);
       /*
@@ -220,11 +231,12 @@ HePhy::GetSigBDuration (const WifiTxVector& txVector) const
       std::size_t commonFieldSize = 4 /* CRC */ + 6 /* tail */;
       if (bw <= 40)
         {
-          commonFieldSize += 8; //only one allocation subfield
+          commonFieldSize += 8; // only one allocation subfield
         }
       else
         {
-          commonFieldSize += 8 * (bw / 40) /* one allocation field per 40 MHz */ + 1 /* center RU */;
+          commonFieldSize
+              += 8 * (bw / 40) /* one allocation field per 40 MHz */ + 1 /* center RU */;
         }
 
       /*
@@ -236,10 +248,16 @@ HePhy::GetSigBDuration (const WifiTxVector& txVector) const
        * (the latter being for odd number of stations per content channel).
        * Padding will be handled further down in the code.
        */
-      std::pair<std::size_t, std::size_t> numStaPerContentChannel = txVector.GetNumRusPerHeSigBContentChannel ();
-      std::size_t maxNumStaPerContentChannel = std::max (numStaPerContentChannel.first, numStaPerContentChannel.second);
-      std::size_t maxNumUserBlockFields = maxNumStaPerContentChannel / 2; //handle last user block with single user, if any, further down
-      std::size_t userSpecificFieldSize = maxNumUserBlockFields * (2 * 21 /* user fields (2 users) */ + 4 /* tail */ + 6 /* CRC */);
+      std::pair<std::size_t, std::size_t> numStaPerContentChannel
+          = txVector.GetNumRusPerHeSigBContentChannel ();
+      std::size_t maxNumStaPerContentChannel
+          = std::max (numStaPerContentChannel.first, numStaPerContentChannel.second);
+      std::size_t maxNumUserBlockFields
+          = maxNumStaPerContentChannel
+            / 2; // handle last user block with single user, if any, further down
+      std::size_t userSpecificFieldSize
+          = maxNumUserBlockFields
+            * (2 * 21 /* user fields (2 users) */ + 4 /* tail */ + 6 /* CRC */);
       if (maxNumStaPerContentChannel % 2 != 0)
         {
           userSpecificFieldSize += 21 /* last user field */ + 4 /* CRC */ + 6 /* tail */;
@@ -251,7 +269,8 @@ HePhy::GetSigBDuration (const WifiTxVector& txVector) const
        * Nss = 1 and GI = 800 ns for HE-SIG-B.
        */
       Time symbolDuration = MicroSeconds (4);
-      double numDataBitsPerSymbol = GetSigBMode (txVector).GetDataRate (20, 800, 1) * symbolDuration.GetNanoSeconds () / 1e9;
+      double numDataBitsPerSymbol = GetSigBMode (txVector).GetDataRate (20, 800, 1)
+                                    * symbolDuration.GetNanoSeconds () / 1e9;
       double numSymbols = ceil ((commonFieldSize + userSpecificFieldSize) / numDataBitsPerSymbol);
 
       return FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
@@ -264,13 +283,15 @@ HePhy::GetSigBDuration (const WifiTxVector& txVector) const
 }
 
 Time
-HePhy::GetValidPpduDuration (Time ppduDuration, const WifiTxVector& txVector,
-                             WifiPhyBand band)
+HePhy::GetValidPpduDuration (Time ppduDuration, const WifiTxVector& txVector, WifiPhyBand band)
 {
   Time tSymbol = NanoSeconds (12800 + txVector.GetGuardInterval ());
   Time preambleDuration = WifiPhy::CalculatePhyPreambleAndHeaderDuration (txVector);
   uint8_t sigExtension = (band == WIFI_PHY_BAND_2_4GHZ ? 6 : 0);
-  uint32_t nSymbols = floor (static_cast<double> ((ppduDuration - preambleDuration).GetNanoSeconds () - (sigExtension * 1000)) / tSymbol.GetNanoSeconds ());
+  uint32_t nSymbols
+      = floor (static_cast<double> ((ppduDuration - preambleDuration).GetNanoSeconds ()
+                                    - (sigExtension * 1000))
+               / tSymbol.GetNanoSeconds ());
   return preambleDuration + (nSymbols * tSymbol) + MicroSeconds (sigExtension);
 }
 
@@ -282,19 +303,26 @@ HePhy::ConvertHeTbPpduDurationToLSigLength (Time ppduDuration, const WifiTxVecto
   // update ppduDuration so that it is a valid PPDU duration
   ppduDuration = GetValidPpduDuration (ppduDuration, txVector, band);
   uint8_t sigExtension = (band == WIFI_PHY_BAND_2_4GHZ ? 6 : 0);
-  uint8_t m = 2; //HE TB PPDU so m is set to 2
-  uint16_t length = ((ceil ((static_cast<double> (ppduDuration.GetNanoSeconds () - (20 * 1000) - (sigExtension * 1000)) / 1000) / 4.0) * 3) - 3 - m);
-  return {length, ppduDuration};
+  uint8_t m = 2; // HE TB PPDU so m is set to 2
+  uint16_t length = ((ceil ((static_cast<double> (ppduDuration.GetNanoSeconds () - (20 * 1000)
+                                                  - (sigExtension * 1000))
+                             / 1000)
+                            / 4.0)
+                      * 3)
+                     - 3 - m);
+  return { length, ppduDuration };
 }
 
 Time
-HePhy::ConvertLSigLengthToHeTbPpduDuration (uint16_t length, const WifiTxVector& txVector, WifiPhyBand band)
+HePhy::ConvertLSigLengthToHeTbPpduDuration (uint16_t length, const WifiTxVector& txVector,
+                                            WifiPhyBand band)
 {
   NS_ABORT_IF (!txVector.IsUlMu () || (txVector.GetModulationClass () < WIFI_MOD_CLASS_HE));
   uint8_t sigExtension = (band == WIFI_PHY_BAND_2_4GHZ ? 6 : 0);
-  uint8_t m = 2; //HE TB PPDU so m is set to 2
-  //Equation 27-11 of IEEE P802.11ax/D4.0
-  Time calculatedDuration = MicroSeconds (((ceil (static_cast<double> (length + 3 + m) / 3)) * 4) + 20 + sigExtension);
+  uint8_t m = 2; // HE TB PPDU so m is set to 2
+  // Equation 27-11 of IEEE P802.11ax/D4.0
+  Time calculatedDuration
+      = MicroSeconds (((ceil (static_cast<double> (length + 3 + m) / 3)) * 4) + 20 + sigExtension);
   return GetValidPpduDuration (calculatedDuration, txVector, band);
 }
 
@@ -303,15 +331,15 @@ HePhy::CalculateNonOfdmaDurationForHeTb (const WifiTxVector& txVector) const
 {
   NS_ABORT_IF (!txVector.IsUlMu () || (txVector.GetModulationClass () < WIFI_MOD_CLASS_HE));
   Time duration = GetDuration (WIFI_PPDU_FIELD_PREAMBLE, txVector)
-    + GetDuration (WIFI_PPDU_FIELD_NON_HT_HEADER, txVector)
-    + GetDuration (WIFI_PPDU_FIELD_SIG_A, txVector);
+                  + GetDuration (WIFI_PPDU_FIELD_NON_HT_HEADER, txVector)
+                  + GetDuration (WIFI_PPDU_FIELD_SIG_A, txVector);
   return duration;
 }
 
 uint8_t
 HePhy::GetNumberBccEncoders (const WifiTxVector& /* txVector */) const
 {
-  return 1; //only 1 BCC encoder for HE since higher rates are obtained using LDPC
+  return 1; // only 1 BCC encoder for HE since higher rates are obtained using LDPC
 }
 
 Time
@@ -331,7 +359,7 @@ HePhy::SetTrigVector (const WifiTxVector& trigVector, Time validity)
 }
 
 Ptr<WifiPpdu>
-HePhy::BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration)
+HePhy::BuildPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector, Time ppduDuration)
 {
   NS_LOG_FUNCTION (this << psdus << txVector << ppduDuration);
   HePpdu::TxPsdFlag flag;
@@ -345,9 +373,9 @@ HePhy::BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, 
       flag = HePpdu::PSD_NON_HE_TB;
     }
   return Create<HePpdu> (psdus, txVector,
-                         m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (txVector.GetChannelWidth ()),
-                         ppduDuration, m_wifiPhy->GetPhyBand (),
-                         ObtainNextUid (txVector), flag,
+                         m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (
+                             txVector.GetChannelWidth ()),
+                         ppduDuration, m_wifiPhy->GetPhyBand (), ObtainNextUid (txVector), flag,
                          m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (20));
 }
 
@@ -363,31 +391,40 @@ HePhy::StartReceivePreamble (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand
   if (txVector.IsUlMu () && psdFlag == HePpdu::PSD_HE_TB_OFDMA_PORTION)
     {
       NS_ASSERT (txVector.GetModulationClass () >= WIFI_MOD_CLASS_HE);
-      if (m_currentHeTbPpduUid == ppdu->GetUid ()
-          && GetCurrentEvent ())
+      if (m_currentHeTbPpduUid == ppdu->GetUid () && GetCurrentEvent ())
         {
-          //AP or STA has already received non-OFDMA part, switch to OFDMA part, and schedule reception of payload (will be canceled for STAs by StartPayload)
+          // AP or STA has already received non-OFDMA part, switch to OFDMA part, and schedule
+          // reception of payload (will be canceled for STAs by StartPayload)
           bool ofdmaStarted = !m_beginOfdmaPayloadRxEvents.empty ();
-          NS_LOG_INFO ("Switch to OFDMA part (already started? " << (ofdmaStarted ? "Y" : "N") << ") " <<
-                       "and schedule OFDMA payload reception in " << GetDuration (WIFI_PPDU_FIELD_TRAINING, txVector).As (Time::NS));
-          Ptr<Event> event = CreateInterferenceEvent (ppdu, txVector, rxDuration, rxPowersW, !ofdmaStarted);
+          NS_LOG_INFO ("Switch to OFDMA part (already started? "
+                       << (ofdmaStarted ? "Y" : "N") << ") "
+                       << "and schedule OFDMA payload reception in "
+                       << GetDuration (WIFI_PPDU_FIELD_TRAINING, txVector).As (Time::NS));
+          Ptr<Event> event
+              = CreateInterferenceEvent (ppdu, txVector, rxDuration, rxPowersW, !ofdmaStarted);
           uint16_t staId = GetStaId (ppdu);
-          NS_ASSERT (m_beginOfdmaPayloadRxEvents.find (staId) == m_beginOfdmaPayloadRxEvents.end ());
-          m_beginOfdmaPayloadRxEvents[staId] = Simulator::Schedule (GetDuration (WIFI_PPDU_FIELD_TRAINING, txVector),
-                                                                    &HePhy::StartReceiveOfdmaPayload, this, event);
+          NS_ASSERT (m_beginOfdmaPayloadRxEvents.find (staId)
+                     == m_beginOfdmaPayloadRxEvents.end ());
+          m_beginOfdmaPayloadRxEvents[staId]
+              = Simulator::Schedule (GetDuration (WIFI_PPDU_FIELD_TRAINING, txVector),
+                                     &HePhy::StartReceiveOfdmaPayload, this, event);
         }
       else
         {
-          //PHY receives the OFDMA payload while having dropped the preamble
-          NS_LOG_INFO ("Consider OFDMA part of the HE TB PPDU as interference since device dropped the preamble");
+          // PHY receives the OFDMA payload while having dropped the preamble
+          NS_LOG_INFO ("Consider OFDMA part of the HE TB PPDU as interference since device dropped "
+                       "the preamble");
           CreateInterferenceEvent (ppdu, txVector, rxDuration, rxPowersW);
-          //the OFDMA part of the HE TB PPDUs will be noise _after_ the completion of the current event
+          // the OFDMA part of the HE TB PPDUs will be noise _after_ the completion of the current
+          // event
           ErasePreambleEvent (ppdu, rxDuration);
         }
     }
   else
     {
-      PhyEntity::StartReceivePreamble (ppdu, rxPowersW, ppdu->GetTxDuration ()); // The actual duration of the PPDU should be used
+      PhyEntity::StartReceivePreamble (
+          ppdu, rxPowersW,
+          ppdu->GetTxDuration ()); // The actual duration of the PPDU should be used
     }
 }
 
@@ -395,7 +432,7 @@ void
 HePhy::CancelAllEvents (void)
 {
   NS_LOG_FUNCTION (this);
-  for (auto & beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
+  for (auto& beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
     {
       beginOfdmaPayloadRxEvent.second.Cancel ();
     }
@@ -409,7 +446,7 @@ HePhy::DoAbortCurrentReception (WifiPhyRxfailureReason reason)
   NS_LOG_FUNCTION (this << reason);
   if (reason != OBSS_PD_CCA_RESET)
     {
-      for (auto & endMpduEvent : m_endOfMpduEvents)
+      for (auto& endMpduEvent : m_endOfMpduEvents)
         {
           endMpduEvent.Cancel ();
         }
@@ -429,7 +466,7 @@ HePhy::DoResetReceive (Ptr<Event> event)
     {
       NS_ASSERT (event->GetEndTime () == Simulator::Now ());
     }
-  for (auto & beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
+  for (auto& beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
     {
       beginOfdmaPayloadRxEvent.second.Cancel ();
     }
@@ -440,19 +477,23 @@ Ptr<Event>
 HePhy::DoGetEvent (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand& rxPowersW)
 {
   Ptr<Event> event;
-  //We store all incoming preamble events, and a decision is made at the end of the preamble detection window.
-  //If a preamble is received after the preamble detection window, it is stored anyway because this is needed for HE TB PPDUs in
-  //order to properly update the received power in InterferenceHelper. The map is cleaned anyway at the end of the current reception.
+  // We store all incoming preamble events, and a decision is made at the end of the preamble
+  // detection window. If a preamble is received after the preamble detection window, it is stored
+  // anyway because this is needed for HE TB PPDUs in order to properly update the received power in
+  // InterferenceHelper. The map is cleaned anyway at the end of the current reception.
   if (ppdu->GetType () == WIFI_PPDU_TYPE_UL_MU)
     {
       auto uidPreamblePair = std::make_pair (ppdu->GetUid (), ppdu->GetPreamble ());
       const WifiTxVector& txVector = ppdu->GetTxVector ();
-      Time rxDuration = CalculateNonOfdmaDurationForHeTb (txVector); //the OFDMA part of the transmission will be added later on
-      const auto & currentPreambleEvents = GetCurrentPreambleEvents ();
+      Time rxDuration = CalculateNonOfdmaDurationForHeTb (
+          txVector); // the OFDMA part of the transmission will be added later on
+      const auto& currentPreambleEvents = GetCurrentPreambleEvents ();
       auto it = currentPreambleEvents.find (uidPreamblePair);
       if (it != currentPreambleEvents.end ())
         {
-          NS_LOG_DEBUG ("Received another HE TB PPDU for UID " << ppdu->GetUid () << " from STA-ID " << ppdu->GetStaId () << " and BSS color " << +txVector.GetBssColor ());
+          NS_LOG_DEBUG ("Received another HE TB PPDU for UID "
+                        << ppdu->GetUid () << " from STA-ID " << ppdu->GetStaId ()
+                        << " and BSS color " << +txVector.GetBssColor ());
           event = it->second;
 
           auto heConfiguration = m_wifiPhy->GetDevice ()->GetHeConfiguration ();
@@ -479,7 +520,7 @@ HePhy::DoGetEvent (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand& rxPowers
             }
           else
             {
-              //Update received power of the event associated to that UL MU transmission
+              // Update received power of the event associated to that UL MU transmission
               UpdateInterferenceEvent (event, rxPowersW);
             }
 
@@ -492,7 +533,9 @@ HePhy::DoGetEvent (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand& rxPowers
         }
       else
         {
-          NS_LOG_DEBUG ("Received a new HE TB PPDU for UID " << ppdu->GetUid () << " from STA-ID " << ppdu->GetStaId () << " and BSS color " << +txVector.GetBssColor ());
+          NS_LOG_DEBUG ("Received a new HE TB PPDU for UID "
+                        << ppdu->GetUid () << " from STA-ID " << ppdu->GetStaId ()
+                        << " and BSS color " << +txVector.GetBssColor ());
           event = CreateInterferenceEvent (ppdu, txVector, rxDuration, rxPowersW);
           AddPreambleEvent (event);
         }
@@ -556,12 +599,12 @@ HePhy::ProcessSig (Ptr<Event> event, PhyFieldRxStatus status, WifiPpduField fiel
   NS_ASSERT (event->GetTxVector ().GetPreambleType () >= WIFI_PREAMBLE_HE_SU);
   switch (field)
     {
-      case WIFI_PPDU_FIELD_SIG_A:
-        return ProcessSigA (event, status);
-      case WIFI_PPDU_FIELD_SIG_B:
-        return ProcessSigB (event, status);
-      default:
-        NS_ASSERT_MSG (false, "Invalid PPDU field");
+    case WIFI_PPDU_FIELD_SIG_A:
+      return ProcessSigA (event, status);
+    case WIFI_PPDU_FIELD_SIG_B:
+      return ProcessSigB (event, status);
+    default:
+      NS_ASSERT_MSG (false, "Invalid PPDU field");
     }
   return status;
 }
@@ -570,21 +613,24 @@ PhyEntity::PhyFieldRxStatus
 HePhy::ProcessSigA (Ptr<Event> event, PhyFieldRxStatus status)
 {
   NS_LOG_FUNCTION (this << *event << status);
-  //Notify end of SIG-A (in all cases)
+  // Notify end of SIG-A (in all cases)
   WifiTxVector txVector = event->GetTxVector ();
   HeSigAParameters params;
   params.rssiW = GetRxPowerWForPpdu (event);
   params.bssColor = txVector.GetBssColor ();
-  NotifyEndOfHeSigA (params); //if OBSS_PD CCA_RESET, set power restriction first and wait till field is processed before switching to IDLE
+  NotifyEndOfHeSigA (params); // if OBSS_PD CCA_RESET, set power restriction first and wait till
+                              // field is processed before switching to IDLE
 
   if (status.isSuccess)
     {
-      //Check if PPDU is filtered based on the BSS color
+      // Check if PPDU is filtered based on the BSS color
       uint8_t myBssColor = GetBssColor ();
       uint8_t rxBssColor = txVector.GetBssColor ();
       if (myBssColor != 0 && rxBssColor != 0 && myBssColor != rxBssColor)
         {
-          NS_LOG_DEBUG ("The BSS color of this PPDU (" << +rxBssColor << ") does not match the device's (" << +myBssColor << "). The PPDU is filtered.");
+          NS_LOG_DEBUG ("The BSS color of this PPDU ("
+                        << +rxBssColor << ") does not match the device's (" << +myBssColor
+                        << "). The PPDU is filtered.");
           return PhyFieldRxStatus (false, FILTERED, DROP);
         }
 
@@ -618,26 +664,32 @@ HePhy::ProcessSigA (Ptr<Event> event, PhyFieldRxStatus status)
             }
           if (m_trigVector.GetLength () != txVector.GetLength ())
             {
-              NS_LOG_DEBUG ("Received UL Length (" << txVector.GetLength () <<
-                            ") different than in TRIGVECTOR (" << m_trigVector.GetLength ()
-                            << ")");
+              NS_LOG_DEBUG ("Received UL Length (" << txVector.GetLength ()
+                                                   << ") different than in TRIGVECTOR ("
+                                                   << m_trigVector.GetLength () << ")");
               return PhyFieldRxStatus (false, FILTERED, DROP);
             }
           uint16_t staId = ppdu->GetStaId ();
-          if (m_trigVector.GetHeMuUserInfoMap ().find (staId) == m_trigVector.GetHeMuUserInfoMap ().end ()
+          if (m_trigVector.GetHeMuUserInfoMap ().find (staId)
+                  == m_trigVector.GetHeMuUserInfoMap ().end ()
               || m_trigVector.GetHeMuUserInfo (staId) != txVector.GetHeMuUserInfo (staId))
             {
-              NS_LOG_DEBUG ("User Info map of TB PPDU being received differs from that of TRIGVECTOR");
+              NS_LOG_DEBUG (
+                  "User Info map of TB PPDU being received differs from that of TRIGVECTOR");
               return PhyFieldRxStatus (false, FILTERED, DROP);
             }
 
-          m_currentHeTbPpduUid = ppdu->GetUid (); //to be able to correctly schedule start of OFDMA payload
+          m_currentHeTbPpduUid
+              = ppdu->GetUid (); // to be able to correctly schedule start of OFDMA payload
         }
 
-      if (ppdu->GetType () != WIFI_PPDU_TYPE_DL_MU && !GetAddressedPsduInPpdu (ppdu)) //Final decision on STA-ID correspondence of DL MU is delayed to end of SIG-B
+      if (ppdu->GetType () != WIFI_PPDU_TYPE_DL_MU
+          && !GetAddressedPsduInPpdu (
+              ppdu)) // Final decision on STA-ID correspondence of DL MU is delayed to end of SIG-B
         {
           NS_ASSERT (ppdu->GetType () == WIFI_PPDU_TYPE_UL_MU);
-          NS_LOG_DEBUG ("No PSDU addressed to that PHY in the received MU PPDU. The PPDU is filtered.");
+          NS_LOG_DEBUG (
+              "No PSDU addressed to that PHY in the received MU PPDU. The PPDU is filtered.");
           return PhyFieldRxStatus (false, FILTERED, DROP);
         }
     }
@@ -672,10 +724,12 @@ HePhy::ProcessSigB (Ptr<Event> event, PhyFieldRxStatus status)
   NS_ASSERT (IsDlMu (event->GetTxVector ().GetPreambleType ()));
   if (status.isSuccess)
     {
-      //Check if PPDU is filtered only if the SIG-B content is supported (not explicitly stated but assumed based on behavior for SIG-A)
+      // Check if PPDU is filtered only if the SIG-B content is supported (not explicitly stated but
+      // assumed based on behavior for SIG-A)
       if (!GetAddressedPsduInPpdu (event->GetPpdu ()))
         {
-          NS_LOG_DEBUG ("No PSDU addressed to that PHY in the received MU PPDU. The PPDU is filtered.");
+          NS_LOG_DEBUG (
+              "No PSDU addressed to that PHY in the received MU PPDU. The PPDU is filtered.");
           return PhyFieldRxStatus (false, FILTERED, DROP);
         }
     }
@@ -696,7 +750,7 @@ HePhy::IsConfigSupported (Ptr<const WifiPpdu> ppdu) const
         {
           if (info.first == staId)
             {
-              nss = info.second.nss; //no need to look at other PSDUs
+              nss = info.second.nss; // no need to look at other PSDUs
               break;
             }
         }
@@ -709,7 +763,8 @@ HePhy::IsConfigSupported (Ptr<const WifiPpdu> ppdu) const
     }
   if (!IsModeSupported (txMode))
     {
-      NS_LOG_DEBUG ("Drop packet because it was sent using an unsupported mode (" << txVector.GetMode () << ")");
+      NS_LOG_DEBUG ("Drop packet because it was sent using an unsupported mode ("
+                    << txVector.GetMode () << ")");
       return false;
     }
   return true;
@@ -723,20 +778,18 @@ HePhy::DoStartReceivePayload (Ptr<Event> event)
   Ptr<const WifiPpdu> ppdu = event->GetPpdu ();
   if (!txVector.IsUlMu ())
     {
-
       return PhyEntity::DoStartReceivePayload (event);
     }
 
   NS_ASSERT (txVector.GetModulationClass () >= WIFI_MOD_CLASS_HE);
   // TX duration is determined by the Length field of TXVECTOR
-  Time payloadDuration = ConvertLSigLengthToHeTbPpduDuration (txVector.GetLength (),
-                                                              txVector,
+  Time payloadDuration = ConvertLSigLengthToHeTbPpduDuration (txVector.GetLength (), txVector,
                                                               m_wifiPhy->GetPhyBand ())
-                          - CalculatePhyPreambleAndHeaderDuration (txVector);
+                         - CalculatePhyPreambleAndHeaderDuration (txVector);
   // This method is called when we start receiving the first OFDMA payload. To
   // compute the time to the reception end of the last TB PPDU, we need to add the
   // offset of the last TB PPDU to the payload duration (same for all TB PPDUs)
-  Time maxOffset {0};
+  Time maxOffset{ 0 };
   for (const auto& beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
     {
       maxOffset = Max (maxOffset, Simulator::GetDelayLeft (beginOfdmaPayloadRxEvent.second));
@@ -748,11 +801,12 @@ HePhy::DoStartReceivePayload (Ptr<Event> event)
     {
       NS_LOG_DEBUG ("Ignore HE TB PPDU payload received by STA but keep state in Rx");
       NotifyPayloadBegin (txVector, timeToEndRx);
-      m_endRxPayloadEvents.push_back (Simulator::Schedule (timeToEndRx,
-                                                            &PhyEntity::ResetReceive, this, event));
-      //Cancel all scheduled events for OFDMA payload reception
-      NS_ASSERT (!m_beginOfdmaPayloadRxEvents.empty () && m_beginOfdmaPayloadRxEvents.begin ()->second.IsRunning ());
-      for (auto & beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
+      m_endRxPayloadEvents.push_back (
+          Simulator::Schedule (timeToEndRx, &PhyEntity::ResetReceive, this, event));
+      // Cancel all scheduled events for OFDMA payload reception
+      NS_ASSERT (!m_beginOfdmaPayloadRxEvents.empty ()
+                 && m_beginOfdmaPayloadRxEvents.begin ()->second.IsRunning ());
+      for (auto& beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
         {
           beginOfdmaPayloadRxEvent.second.Cancel ();
         }
@@ -762,12 +816,13 @@ HePhy::DoStartReceivePayload (Ptr<Event> event)
     {
       NS_LOG_DEBUG ("Receiving PSDU in HE TB PPDU");
       uint16_t staId = GetStaId (ppdu);
-      m_signalNoiseMap.insert ({std::make_pair (ppdu->GetUid (), staId), SignalNoiseDbm ()});
-      m_statusPerMpduMap.insert ({std::make_pair (ppdu->GetUid (), staId), std::vector<bool> ()});
-      //for HE TB PPDUs, ScheduleEndOfMpdus and EndReceive are scheduled by StartReceiveOfdmaPayload
+      m_signalNoiseMap.insert ({ std::make_pair (ppdu->GetUid (), staId), SignalNoiseDbm () });
+      m_statusPerMpduMap.insert ({ std::make_pair (ppdu->GetUid (), staId), std::vector<bool> () });
+      // for HE TB PPDUs, ScheduleEndOfMpdus and EndReceive are scheduled by
+      // StartReceiveOfdmaPayload
       NS_ASSERT (isAp);
       NS_ASSERT (!m_beginOfdmaPayloadRxEvents.empty ());
-      for (auto & beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
+      for (auto& beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
         {
           NS_ASSERT (beginOfdmaPayloadRxEvent.second.IsRunning ());
         }
@@ -810,7 +865,7 @@ HePhy::DoEndReceivePayload (Ptr<const WifiPpdu> ppdu)
   NS_LOG_FUNCTION (this << ppdu);
   if (ppdu->GetType () == WIFI_PPDU_TYPE_UL_MU)
     {
-      for (auto it = m_endRxPayloadEvents.begin (); it != m_endRxPayloadEvents.end (); )
+      for (auto it = m_endRxPayloadEvents.begin (); it != m_endRxPayloadEvents.end ();)
         {
           if (it->IsExpired ())
             {
@@ -823,9 +878,10 @@ HePhy::DoEndReceivePayload (Ptr<const WifiPpdu> ppdu)
         }
       if (m_endRxPayloadEvents.empty ())
         {
-          //We've got the last PPDU of the UL-OFDMA transmission.
-          //Indicate a successfull reception is terminated if at least one HE TB PPDU
-          //has been successfully received, otherwise indicate a unsuccessfull reception is terminated.
+          // We've got the last PPDU of the UL-OFDMA transmission.
+          // Indicate a successfull reception is terminated if at least one HE TB PPDU
+          // has been successfully received, otherwise indicate a unsuccessfull reception is
+          // terminated.
           if (m_rxHeTbPpdus > 0)
             {
               m_state->SwitchFromRxEndOk ();
@@ -834,7 +890,7 @@ HePhy::DoEndReceivePayload (Ptr<const WifiPpdu> ppdu)
             {
               m_state->SwitchFromRxEndError ();
             }
-          NotifyInterferenceRxEndAndClear (true); //reset WifiPhy
+          NotifyInterferenceRxEndAndClear (true); // reset WifiPhy
           m_rxHeTbPpdus = 0;
         }
     }
@@ -850,35 +906,39 @@ HePhy::StartReceiveOfdmaPayload (Ptr<Event> event)
 {
   Ptr<const WifiPpdu> ppdu = event->GetPpdu ();
   const RxPowerWattPerChannelBand& rxPowersW = event->GetRxPowerWPerBand ();
-  //The total RX power corresponds to the maximum over all the bands.
-  //Only perform this computation if the result needs to be logged.
+  // The total RX power corresponds to the maximum over all the bands.
+  // Only perform this computation if the result needs to be logged.
   auto it = rxPowersW.end ();
   if (g_log.IsEnabled (ns3::LOG_FUNCTION))
     {
-      it = std::max_element (rxPowersW.begin (), rxPowersW.end (),
-                             [] (const std::pair<WifiSpectrumBand, double> &p1, const std::pair<WifiSpectrumBand, double> &p2) {
-                               return p1.second < p2.second;
-                             });
-
+      it = std::max_element (
+          rxPowersW.begin (), rxPowersW.end (),
+          [] (const std::pair<WifiSpectrumBand, double>& p1,
+              const std::pair<WifiSpectrumBand, double>& p2) { return p1.second < p2.second; });
     }
   NS_LOG_FUNCTION (this << *event << it->second);
   NS_ASSERT (GetCurrentEvent ());
   NS_ASSERT (m_rxHeTbPpdus == 0);
   auto itEvent = m_beginOfdmaPayloadRxEvents.find (GetStaId (ppdu));
   /**
-   * m_beginOfdmaPayloadRxEvents should still be running only for APs, since canceled in StartReceivePayload for STAs.
-   * This is because SpectrumWifiPhy does not have access to the device type and thus blindly schedules things, letting
-   * the parent WifiPhy class take into account device type.
+   * m_beginOfdmaPayloadRxEvents should still be running only for APs, since canceled in
+   * StartReceivePayload for STAs. This is because SpectrumWifiPhy does not have access to the
+   * device type and thus blindly schedules things, letting the parent WifiPhy class take into
+   * account device type.
    */
   NS_ASSERT (itEvent != m_beginOfdmaPayloadRxEvents.end () && itEvent->second.IsExpired ());
   m_beginOfdmaPayloadRxEvents.erase (itEvent);
 
-  Time payloadDuration = ppdu->GetTxDuration () - CalculatePhyPreambleAndHeaderDuration (ppdu->GetTxVector ());
+  Time payloadDuration
+      = ppdu->GetTxDuration () - CalculatePhyPreambleAndHeaderDuration (ppdu->GetTxVector ());
   Ptr<const WifiPsdu> psdu = GetAddressedPsduInPpdu (ppdu);
   ScheduleEndOfMpdus (event);
-  m_endRxPayloadEvents.push_back (Simulator::Schedule (payloadDuration, &PhyEntity::EndReceivePayload, this, event));
-  m_signalNoiseMap.insert ({std::make_pair (ppdu->GetUid (), ppdu->GetStaId ()), SignalNoiseDbm ()});
-  m_statusPerMpduMap.insert ({std::make_pair (ppdu->GetUid (), ppdu->GetStaId ()), std::vector<bool> ()});
+  m_endRxPayloadEvents.push_back (
+      Simulator::Schedule (payloadDuration, &PhyEntity::EndReceivePayload, this, event));
+  m_signalNoiseMap.insert (
+      { std::make_pair (ppdu->GetUid (), ppdu->GetStaId ()), SignalNoiseDbm () });
+  m_statusPerMpduMap.insert (
+      { std::make_pair (ppdu->GetUid (), ppdu->GetStaId ()), std::vector<bool> () });
   // Notify the MAC about the start of a new HE TB PPDU, so that it can reschedule the timeout
   NotifyPayloadBegin (ppdu->GetTxVector (), payloadDuration);
 }
@@ -905,12 +965,13 @@ HePhy::GetRuBandForTx (const WifiTxVector& txVector, uint16_t staId) const
   HeRu::RuSpec ru = txVector.GetRu (staId);
   uint16_t channelWidth = txVector.GetChannelWidth ();
   NS_ASSERT (channelWidth <= m_wifiPhy->GetChannelWidth ());
-  HeRu::SubcarrierGroup group = HeRu::GetSubcarrierGroup (channelWidth, ru.GetRuType (), ru.GetPhyIndex ());
+  HeRu::SubcarrierGroup group
+      = HeRu::GetSubcarrierGroup (channelWidth, ru.GetRuType (), ru.GetPhyIndex ());
   HeRu::SubcarrierRange range = std::make_pair (group.front ().first, group.back ().second);
   // for a TX spectrum, the guard bandwidth is a function of the transmission channel width
   // and the spectrum width equals the transmission channel width (hence bandIndex equals 0)
-  band = m_wifiPhy->ConvertHeRuSubcarriers (channelWidth, GetGuardBandwidth (channelWidth),
-                                            range, 0);
+  band = m_wifiPhy->ConvertHeRuSubcarriers (channelWidth, GetGuardBandwidth (channelWidth), range,
+                                            0);
   return band;
 }
 
@@ -922,12 +983,14 @@ HePhy::GetRuBandForRx (const WifiTxVector& txVector, uint16_t staId) const
   HeRu::RuSpec ru = txVector.GetRu (staId);
   uint16_t channelWidth = txVector.GetChannelWidth ();
   NS_ASSERT (channelWidth <= m_wifiPhy->GetChannelWidth ());
-  HeRu::SubcarrierGroup group = HeRu::GetSubcarrierGroup (channelWidth, ru.GetRuType (), ru.GetPhyIndex ());
+  HeRu::SubcarrierGroup group
+      = HeRu::GetSubcarrierGroup (channelWidth, ru.GetRuType (), ru.GetPhyIndex ());
   HeRu::SubcarrierRange range = std::make_pair (group.front ().first, group.back ().second);
   // for an RX spectrum, the guard bandwidth is a function of the operating channel width
   // and the spectrum width equals the operating channel width
-  band = m_wifiPhy->ConvertHeRuSubcarriers (channelWidth, GetGuardBandwidth (m_wifiPhy->GetChannelWidth ()),
-                                            range, m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (channelWidth));
+  band = m_wifiPhy->ConvertHeRuSubcarriers (
+      channelWidth, GetGuardBandwidth (m_wifiPhy->GetChannelWidth ()), range,
+      m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (channelWidth));
   return band;
 }
 
@@ -942,13 +1005,18 @@ HePhy::GetNonOfdmaBand (const WifiTxVector& txVector, uint16_t staId) const
   uint16_t nonOfdmaWidth = GetNonOfdmaWidth (ru);
 
   // Find the RU that encompasses the non-OFDMA part of the HE TB PPDU for the STA-ID
-  HeRu::RuSpec nonOfdmaRu = HeRu::FindOverlappingRu (channelWidth, ru, HeRu::GetRuType (nonOfdmaWidth));
-  nonOfdmaRu.SetPhyIndex (channelWidth, m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (20));
+  HeRu::RuSpec nonOfdmaRu
+      = HeRu::FindOverlappingRu (channelWidth, ru, HeRu::GetRuType (nonOfdmaWidth));
+  nonOfdmaRu.SetPhyIndex (channelWidth,
+                          m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (20));
 
-  HeRu::SubcarrierGroup groupPreamble = HeRu::GetSubcarrierGroup (channelWidth, nonOfdmaRu.GetRuType (), nonOfdmaRu.GetPhyIndex ());
-  HeRu::SubcarrierRange range = std::make_pair (groupPreamble.front ().first, groupPreamble.back ().second);
-  return m_wifiPhy->ConvertHeRuSubcarriers (channelWidth, GetGuardBandwidth (m_wifiPhy->GetChannelWidth ()), range,
-                                            m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (channelWidth));
+  HeRu::SubcarrierGroup groupPreamble
+      = HeRu::GetSubcarrierGroup (channelWidth, nonOfdmaRu.GetRuType (), nonOfdmaRu.GetPhyIndex ());
+  HeRu::SubcarrierRange range
+      = std::make_pair (groupPreamble.front ().first, groupPreamble.back ().second);
+  return m_wifiPhy->ConvertHeRuSubcarriers (
+      channelWidth, GetGuardBandwidth (m_wifiPhy->GetChannelWidth ()), range,
+      m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (channelWidth));
 }
 
 uint16_t
@@ -974,11 +1042,11 @@ HePhy::GetMeasurementChannelWidth (const Ptr<const WifiPpdu> ppdu) const
 {
   uint16_t channelWidth = OfdmPhy::GetMeasurementChannelWidth (ppdu);
   /**
-   * The PHY shall not issue a PHY-RXSTART.indication primitive in response to a PPDU that does not overlap
-   * the primary channel unless the PHY at an AP receives the HE TB PPDU solicited by the AP. For the HE
-   * TB PPDU solicited by the AP, the PHY shall issue a PHY-RXSTART.indication primitive for a PPDU
-   * received in the primary or at the secondary 20 MHz channel, the secondary 40 MHz channel, or the secondary
-   * 80 MHz channel.
+   * The PHY shall not issue a PHY-RXSTART.indication primitive in response to a PPDU that does not
+   * overlap the primary channel unless the PHY at an AP receives the HE TB PPDU solicited by the
+   * AP. For the HE TB PPDU solicited by the AP, the PHY shall issue a PHY-RXSTART.indication
+   * primitive for a PPDU received in the primary or at the secondary 20 MHz channel, the secondary
+   * 40 MHz channel, or the secondary 80 MHz channel.
    */
   if (channelWidth >= 40 && ppdu->GetUid () != m_previouslyTxPpduUid)
     {
@@ -1024,8 +1092,10 @@ HePhy::SwitchMaybeToCcaBusy (const Ptr<const WifiPpdu> ppdu)
   const auto per20MHzDurations = GetPer20MHzDurations (ppdu);
   if (ccaIndication.has_value ())
     {
-      NS_LOG_DEBUG ("CCA busy for " << ccaIndication.value ().second << " during " << ccaIndication.value ().first.As (Time::S));
-      NotifyCcaBusy (ccaIndication.value ().first, ccaIndication.value ().second, per20MHzDurations);
+      NS_LOG_DEBUG ("CCA busy for " << ccaIndication.value ().second << " during "
+                                    << ccaIndication.value ().first.As (Time::S));
+      NotifyCcaBusy (ccaIndication.value ().first, ccaIndication.value ().second,
+                     per20MHzDurations);
       return;
     }
   if (ppdu)
@@ -1036,7 +1106,8 @@ HePhy::SwitchMaybeToCcaBusy (const Ptr<const WifiPpdu> ppdu)
   if (per20MHzDurations != m_lastPer20MHzDurations)
     {
       /*
-       * 8.3.5.12.3: For Clause 27 PHYs, this primitive is generated when (...) the per20bitmap parameter changes.
+       * 8.3.5.12.3: For Clause 27 PHYs, this primitive is generated when (...) the per20bitmap
+       * parameter changes.
        */
       NS_LOG_DEBUG ("per-20MHz CCA durations changed");
       NotifyCcaBusy (Seconds (0), WIFI_CHANLIST_PRIMARY, per20MHzDurations);
@@ -1044,7 +1115,8 @@ HePhy::SwitchMaybeToCcaBusy (const Ptr<const WifiPpdu> ppdu)
 }
 
 void
-HePhy::NotifyCcaBusy (const Ptr<const WifiPpdu> ppdu, Time duration, WifiChannelListType channelType)
+HePhy::NotifyCcaBusy (const Ptr<const WifiPpdu> ppdu, Time duration,
+                      WifiChannelListType channelType)
 {
   NS_LOG_FUNCTION (this << duration << channelType);
   NS_LOG_DEBUG ("CCA busy for " << channelType << " during " << duration.As (Time::S));
@@ -1053,7 +1125,8 @@ HePhy::NotifyCcaBusy (const Ptr<const WifiPpdu> ppdu, Time duration, WifiChannel
 }
 
 void
-HePhy::NotifyCcaBusy (Time duration, WifiChannelListType channelType, const std::vector<Time>& per20MHzDurations)
+HePhy::NotifyCcaBusy (Time duration, WifiChannelListType channelType,
+                      const std::vector<Time>& per20MHzDurations)
 {
   NS_LOG_FUNCTION (this << duration << channelType);
   m_state->SwitchMaybeToCcaBusy (duration, channelType, per20MHzDurations);
@@ -1067,74 +1140,88 @@ HePhy::GetPer20MHzDurations (const Ptr<const WifiPpdu> ppdu)
 
   /**
    * 27.3.20.6.5 Per 20 MHz CCA sensitivity:
-   * If the operating channel width is greater than 20 MHz and the PHY issues a PHY-CCA.indication primitive,
-   * the PHY shall set the per20bitmap to indicate the busy/idle status of each 20 MHz subchannel.
+   * If the operating channel width is greater than 20 MHz and the PHY issues a PHY-CCA.indication
+   * primitive, the PHY shall set the per20bitmap to indicate the busy/idle status of each 20 MHz
+   * subchannel.
    */
   if (m_wifiPhy->GetChannelWidth () < 40)
     {
       return {};
     }
 
-  std::vector<Time> per20MhzDurations {};
-  const auto indices = m_wifiPhy->GetOperatingChannel ().GetAll20MHzChannelIndicesInPrimary (m_wifiPhy->GetChannelWidth ());
+  std::vector<Time> per20MhzDurations{};
+  const auto indices = m_wifiPhy->GetOperatingChannel ().GetAll20MHzChannelIndicesInPrimary (
+      m_wifiPhy->GetChannelWidth ());
   for (auto index : indices)
     {
       auto band = m_wifiPhy->GetBand (20, index);
       /**
-       * A signal is present on the 20 MHz subchannel at or above a threshold of –62 dBm at the receiver's antenna(s).
-       * The PHY shall indicate that the 20 MHz subchannel is busy a period aCCATime after the signal starts and shall
-       * continue to indicate the 20 MHz subchannel is busy while the threshold continues to be exceeded.
+       * A signal is present on the 20 MHz subchannel at or above a threshold of –62 dBm at the
+       * receiver's antenna(s). The PHY shall indicate that the 20 MHz subchannel is busy a period
+       * aCCATime after the signal starts and shall continue to indicate the 20 MHz subchannel is
+       * busy while the threshold continues to be exceeded.
        */
       double ccaThresholdDbm = -62;
       Time delayUntilCcaEnd = GetDelayUntilCcaEnd (ccaThresholdDbm, band);
 
       if (ppdu)
         {
-          const uint16_t subchannelMinFreq = m_wifiPhy->GetFrequency () - (m_wifiPhy->GetChannelWidth () / 2) + (index * 20);
+          const uint16_t subchannelMinFreq
+              = m_wifiPhy->GetFrequency () - (m_wifiPhy->GetChannelWidth () / 2) + (index * 20);
           const uint16_t subchannelMaxFreq = subchannelMinFreq + 20;
           const uint16_t ppduBw = ppdu->GetTxVector ().GetChannelWidth ();
 
-          if (ppduBw <= m_wifiPhy->GetChannelWidth () && ppdu->DoesOverlapChannel (subchannelMinFreq, subchannelMaxFreq))
+          if (ppduBw <= m_wifiPhy->GetChannelWidth ()
+              && ppdu->DoesOverlapChannel (subchannelMinFreq, subchannelMaxFreq))
             {
-              std::optional<double> obssPdLevel {std::nullopt};
+              std::optional<double> obssPdLevel{ std::nullopt };
               if (m_obssPdAlgorithm)
                 {
                   obssPdLevel = m_obssPdAlgorithm->GetObssPdLevel ();
                 }
               switch (ppduBw)
                 {
-                  case 20:
-                  case 22:
-                    /**
-                     * A 20 MHz non-HT, HT_MF, HT_GF, VHT, or HE PPDU at or above max(–72 dBm, OBSS_ PDlevel) at the receiver's antenna(s) is present
-                     * on the 20 MHz subchannel. The PHY shall indicate that the 20 MHz subchannel is busy with > 90% probability within a period aCCAMidTime.
-                     */
-                    ccaThresholdDbm = obssPdLevel.has_value () ? std::max (-72.0, obssPdLevel.value ()) : -72.0;
-                    band = m_wifiPhy->GetBand (20, index);
-                    break;
-                  case 40:
-                    /**
-                     * The 20 MHz subchannel is in a channel on which a 40 MHz non-HT duplicate, HT_MF, HT_GF, VHT or HE PPDU at or above
-                     * max(–72 dBm, OBSS_PDlevel + 3 dB) at the receiver's antenna(s) is present. The PHY shall indicate that the 20 MHz
-                     * subchannel is busy with > 90% probability within a period aCCAMidTime.
-                     */
-                    ccaThresholdDbm = obssPdLevel.has_value () ? std::max (-72.0, obssPdLevel.value () + 3) : -72.0;
-                    band = m_wifiPhy->GetBand (40, std::floor (index / 2));
-                    break;
-                  case 80:
-                    /**
-                     * The 20 MHz subchannel is in a channel on which an 80 MHz non-HT duplicate, VHT or HE PPDU at or above
-                     * max(–69 dBm, OBSS_PDlevel + 6 dB) at the receiver's antenna(s) is present. The PHY shall indicate that
-                     * the 20 MHz subchannel is busy with > 90% probability within a period aCCAMidTime.
-                     */
-                    ccaThresholdDbm = obssPdLevel.has_value () ? std::max (-69.0, obssPdLevel.value () + 6) : -69.0;
-                    band = m_wifiPhy->GetBand (80, std::floor (index / 4));
-                    break;
-                  case 160:
-                    //Not defined in the standard: keep -62 dBm
-                    break;
-                  default:
-                    NS_ASSERT_MSG (false, "Invalid channel width: " << ppduBw);
+                case 20:
+                case 22:
+                  /**
+                   * A 20 MHz non-HT, HT_MF, HT_GF, VHT, or HE PPDU at or above max(–72 dBm, OBSS_
+                   * PDlevel) at the receiver's antenna(s) is present on the 20 MHz subchannel. The
+                   * PHY shall indicate that the 20 MHz subchannel is busy with > 90% probability
+                   * within a period aCCAMidTime.
+                   */
+                  ccaThresholdDbm
+                      = obssPdLevel.has_value () ? std::max (-72.0, obssPdLevel.value ()) : -72.0;
+                  band = m_wifiPhy->GetBand (20, index);
+                  break;
+                case 40:
+                  /**
+                   * The 20 MHz subchannel is in a channel on which a 40 MHz non-HT duplicate,
+                   * HT_MF, HT_GF, VHT or HE PPDU at or above max(–72 dBm, OBSS_PDlevel + 3 dB) at
+                   * the receiver's antenna(s) is present. The PHY shall indicate that the 20 MHz
+                   * subchannel is busy with > 90% probability within a period aCCAMidTime.
+                   */
+                  ccaThresholdDbm = obssPdLevel.has_value ()
+                                        ? std::max (-72.0, obssPdLevel.value () + 3)
+                                        : -72.0;
+                  band = m_wifiPhy->GetBand (40, std::floor (index / 2));
+                  break;
+                case 80:
+                  /**
+                   * The 20 MHz subchannel is in a channel on which an 80 MHz non-HT duplicate, VHT
+                   * or HE PPDU at or above max(–69 dBm, OBSS_PDlevel + 6 dB) at the receiver's
+                   * antenna(s) is present. The PHY shall indicate that the 20 MHz subchannel is
+                   * busy with > 90% probability within a period aCCAMidTime.
+                   */
+                  ccaThresholdDbm = obssPdLevel.has_value ()
+                                        ? std::max (-69.0, obssPdLevel.value () + 6)
+                                        : -69.0;
+                  band = m_wifiPhy->GetBand (80, std::floor (index / 4));
+                  break;
+                case 160:
+                  // Not defined in the standard: keep -62 dBm
+                  break;
+                default:
+                  NS_ASSERT_MSG (false, "Invalid channel width: " << ppduBw);
                 }
             }
           Time ppduCcaDuration = GetDelayUntilCcaEnd (ccaThresholdDbm, band);
@@ -1154,7 +1241,8 @@ HePhy::ObtainNextUid (const WifiTxVector& txVector)
   if (txVector.IsUlMu ())
     {
       NS_ASSERT (txVector.GetModulationClass () >= WIFI_MOD_CLASS_HE);
-      //Use UID of PPDU containing trigger frame to identify resulting HE TB PPDUs, since the latter should immediately follow the former
+      // Use UID of PPDU containing trigger frame to identify resulting HE TB PPDUs, since the
+      // latter should immediately follow the former
       uid = m_wifiPhy->GetPreviouslyRxPpduUid ();
       NS_ASSERT (uid != UINT64_MAX);
     }
@@ -1162,7 +1250,7 @@ HePhy::ObtainNextUid (const WifiTxVector& txVector)
     {
       uid = m_globalPpduUid++;
     }
-  m_previouslyTxPpduUid = uid; //to be able to identify solicited HE TB PPDUs
+  m_previouslyTxPpduUid = uid; // to be able to identify solicited HE TB PPDUs
   return uid;
 }
 
@@ -1180,21 +1268,24 @@ HePhy::GetTxPowerSpectralDensity (double txPowerW, Ptr<const WifiPpdu> ppdu) con
   if (flag == HePpdu::PSD_HE_TB_OFDMA_PORTION)
     {
       WifiSpectrumBand band = GetRuBandForTx (txVector, GetStaId (hePpdu));
-      v = WifiSpectrumValueHelper::CreateHeMuOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth), band);
+      v = WifiSpectrumValueHelper::CreateHeMuOfdmTxPowerSpectralDensity (
+          centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth), band);
     }
   else
     {
       if (flag == HePpdu::PSD_HE_TB_NON_OFDMA_PORTION)
         {
-          //non-OFDMA portion is sent only on the 20 MHz channels covering the RU
+          // non-OFDMA portion is sent only on the 20 MHz channels covering the RU
           uint16_t staId = GetStaId (hePpdu);
           centerFrequency = GetCenterFrequencyForNonOfdmaPart (txVector, staId);
           uint16_t ruWidth = HeRu::GetBandwidth (txVector.GetRu (staId).GetRuType ());
           channelWidth = ruWidth < 20 ? 20 : ruWidth;
         }
-      const auto & txMaskRejectionParams = GetTxMaskRejectionParams ();
-      v = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth),
-                                                                       std::get<0> (txMaskRejectionParams), std::get<1> (txMaskRejectionParams), std::get<2> (txMaskRejectionParams));
+      const auto& txMaskRejectionParams = GetTxMaskRejectionParams ();
+      v = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (
+          centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth),
+          std::get<0> (txMaskRejectionParams), std::get<1> (txMaskRejectionParams),
+          std::get<2> (txMaskRejectionParams));
     }
   return v;
 }
@@ -1211,12 +1302,15 @@ HePhy::GetCenterFrequencyForNonOfdmaPart (const WifiTxVector& txVector, uint16_t
   uint16_t nonOfdmaWidth = GetNonOfdmaWidth (ru);
   if (nonOfdmaWidth != currentWidth)
     {
-      //Obtain the index of the non-OFDMA portion
-      HeRu::RuSpec nonOfdmaRu = HeRu::FindOverlappingRu (currentWidth, ru, HeRu::GetRuType (nonOfdmaWidth));
-      nonOfdmaRu.SetPhyIndex (currentWidth, m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (20));
+      // Obtain the index of the non-OFDMA portion
+      HeRu::RuSpec nonOfdmaRu
+          = HeRu::FindOverlappingRu (currentWidth, ru, HeRu::GetRuType (nonOfdmaWidth));
+      nonOfdmaRu.SetPhyIndex (currentWidth,
+                              m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (20));
 
       uint16_t startingFrequency = centerFrequency - (currentWidth / 2);
-      centerFrequency = startingFrequency + nonOfdmaWidth * (nonOfdmaRu.GetPhyIndex () - 1) + nonOfdmaWidth / 2;
+      centerFrequency
+          = startingFrequency + nonOfdmaWidth * (nonOfdmaRu.GetPhyIndex () - 1) + nonOfdmaWidth / 2;
     }
   return centerFrequency;
 }
@@ -1227,16 +1321,17 @@ HePhy::StartTx (Ptr<const WifiPpdu> ppdu)
   NS_LOG_FUNCTION (this << ppdu);
   if (ppdu->GetType () == WIFI_PPDU_TYPE_UL_MU)
     {
-      //non-OFDMA part
+      // non-OFDMA part
       Time nonOfdmaDuration = CalculateNonOfdmaDurationForHeTb (ppdu->GetTxVector ());
       Transmit (nonOfdmaDuration, ppdu, "non-OFDMA transmission");
 
-      //OFDMA part
-      auto hePpdu = DynamicCast<HePpdu> (ppdu->Copy ()); //since flag will be modified
+      // OFDMA part
+      auto hePpdu = DynamicCast<HePpdu> (ppdu->Copy ()); // since flag will be modified
       NS_ASSERT (hePpdu);
       hePpdu->SetTxPsdFlag (HePpdu::PSD_HE_TB_OFDMA_PORTION);
       Time ofdmaDuration = ppdu->GetTxDuration () - nonOfdmaDuration;
-      Simulator::Schedule (nonOfdmaDuration, &PhyEntity::Transmit, this, ofdmaDuration, hePpdu, "OFDMA transmission");
+      Simulator::Schedule (nonOfdmaDuration, &PhyEntity::Transmit, this, ofdmaDuration, hePpdu,
+                           "OFDMA transmission");
     }
   else
     {
@@ -1245,7 +1340,8 @@ HePhy::StartTx (Ptr<const WifiPpdu> ppdu)
 }
 
 Time
-HePhy::CalculateTxDuration (WifiConstPsduMap psduMap, const WifiTxVector& txVector, WifiPhyBand band) const
+HePhy::CalculateTxDuration (WifiConstPsduMap psduMap, const WifiTxVector& txVector,
+                            WifiPhyBand band) const
 {
   if (txVector.IsUlMu ())
     {
@@ -1254,13 +1350,15 @@ HePhy::CalculateTxDuration (WifiConstPsduMap psduMap, const WifiTxVector& txVect
     }
 
   Time maxDuration = Seconds (0);
-  for (auto & staIdPsdu : psduMap)
+  for (auto& staIdPsdu : psduMap)
     {
       if (txVector.IsDlMu ())
         {
           NS_ASSERT (txVector.GetModulationClass () >= WIFI_MOD_CLASS_HE);
           WifiTxVector::HeMuUserInfoMap userInfoMap = txVector.GetHeMuUserInfoMap ();
-          NS_ABORT_MSG_IF (userInfoMap.find (staIdPsdu.first) == userInfoMap.end (), "STA-ID in psduMap (" << staIdPsdu.first << ") should be referenced in txVector");
+          NS_ABORT_MSG_IF (userInfoMap.find (staIdPsdu.first) == userInfoMap.end (),
+                           "STA-ID in psduMap (" << staIdPsdu.first
+                                                 << ") should be referenced in txVector");
         }
       Time current = WifiPhy::CalculateTxDuration (staIdPsdu.second->GetSize (), txVector, band,
                                                    staIdPsdu.first);
@@ -1286,37 +1384,36 @@ WifiMode
 HePhy::GetHeMcs (uint8_t index)
 {
 #define CASE(x) \
-case x: \
-  return GetHeMcs ## x (); \
+  case x:       \
+    return GetHeMcs##x ();
 
   switch (index)
     {
-      CASE ( 0)
-      CASE ( 1)
-      CASE ( 2)
-      CASE ( 3)
-      CASE ( 4)
-      CASE ( 5)
-      CASE ( 6)
-      CASE ( 7)
-      CASE ( 8)
-      CASE ( 9)
+      CASE (0)
+      CASE (1)
+      CASE (2)
+      CASE (3)
+      CASE (4)
+      CASE (5)
+      CASE (6)
+      CASE (7)
+      CASE (8)
+      CASE (9)
       CASE (10)
       CASE (11)
-      default:
-        NS_ABORT_MSG ("Inexistent index (" << +index << ") requested for HE");
-        return WifiMode ();
+    default:
+      NS_ABORT_MSG ("Inexistent index (" << +index << ") requested for HE");
+      return WifiMode ();
     }
 #undef CASE
 }
 
-#define GET_HE_MCS(x) \
-WifiMode \
-HePhy::GetHeMcs ## x (void) \
-{ \
-  static WifiMode mcs = CreateHeMcs (x); \
-  return mcs; \
-}; \
+#define GET_HE_MCS(x)                      \
+  WifiMode HePhy::GetHeMcs##x (void)       \
+  {                                        \
+    static WifiMode mcs = CreateHeMcs (x); \
+    return mcs;                            \
+  };
 
 GET_HE_MCS (0)
 GET_HE_MCS (1)
@@ -1336,16 +1433,11 @@ WifiMode
 HePhy::CreateHeMcs (uint8_t index)
 {
   NS_ASSERT_MSG (index <= 11, "HeMcs index must be <= 11!");
-  return WifiModeFactory::CreateWifiMcs ("HeMcs" + std::to_string (index),
-                                         index,
-                                         WIFI_MOD_CLASS_HE,
-                                         false,
-                                         MakeBoundCallback (&GetCodeRate, index),
-                                         MakeBoundCallback (&GetConstellationSize, index),
-                                         MakeCallback (&GetPhyRateFromTxVector),
-                                         MakeCallback (&GetDataRateFromTxVector),
-                                         MakeBoundCallback (&GetNonHtReferenceRate, index),
-                                         MakeCallback (&IsAllowed));
+  return WifiModeFactory::CreateWifiMcs (
+      "HeMcs" + std::to_string (index), index, WIFI_MOD_CLASS_HE, false,
+      MakeBoundCallback (&GetCodeRate, index), MakeBoundCallback (&GetConstellationSize, index),
+      MakeCallback (&GetPhyRateFromTxVector), MakeCallback (&GetDataRateFromTxVector),
+      MakeBoundCallback (&GetNonHtReferenceRate, index), MakeCallback (&IsAllowed));
 }
 
 WifiCodeRate
@@ -1353,12 +1445,12 @@ HePhy::GetCodeRate (uint8_t mcsValue)
 {
   switch (mcsValue)
     {
-      case 10:
-        return WIFI_CODE_RATE_3_4;
-      case 11:
-        return WIFI_CODE_RATE_5_6;
-      default:
-        return VhtPhy::GetCodeRate (mcsValue);
+    case 10:
+      return WIFI_CODE_RATE_3_4;
+    case 11:
+      return WIFI_CODE_RATE_5_6;
+    default:
+      return VhtPhy::GetCodeRate (mcsValue);
     }
 }
 
@@ -1367,11 +1459,11 @@ HePhy::GetConstellationSize (uint8_t mcsValue)
 {
   switch (mcsValue)
     {
-      case 10:
-      case 11:
-        return 1024;
-      default:
-        return VhtPhy::GetConstellationSize (mcsValue);
+    case 10:
+    case 11:
+      return 1024;
+    default:
+      return VhtPhy::GetConstellationSize (mcsValue);
     }
 }
 
@@ -1391,10 +1483,8 @@ HePhy::GetPhyRateFromTxVector (const WifiTxVector& txVector, uint16_t staId /* =
     {
       bw = HeRu::GetBandwidth (txVector.GetRu (staId).GetRuType ());
     }
-  return HePhy::GetPhyRate (txVector.GetMode (staId).GetMcsValue (),
-                            bw,
-                            txVector.GetGuardInterval (),
-                            txVector.GetNss (staId));
+  return HePhy::GetPhyRate (txVector.GetMode (staId).GetMcsValue (), bw,
+                            txVector.GetGuardInterval (), txVector.GetNss (staId));
 }
 
 uint64_t
@@ -1405,10 +1495,8 @@ HePhy::GetDataRateFromTxVector (const WifiTxVector& txVector, uint16_t staId /* 
     {
       bw = HeRu::GetBandwidth (txVector.GetRu (staId).GetRuType ());
     }
-  return HePhy::GetDataRate (txVector.GetMode (staId).GetMcsValue (),
-                             bw,
-                             txVector.GetGuardInterval (),
-                             txVector.GetNss (staId));
+  return HePhy::GetDataRate (txVector.GetMode (staId).GetMcsValue (), bw,
+                             txVector.GetGuardInterval (), txVector.GetNss (staId));
 }
 
 uint64_t
@@ -1427,21 +1515,21 @@ HePhy::GetUsableSubcarriers (uint16_t channelWidth)
 {
   switch (channelWidth)
     {
-      case 2: //26-tone RU
-        return 24;
-      case 4: //52-tone RU
-        return 48;
-      case 8: //106-tone RU
-        return 102;
-      case 20:
-      default:
-        return 234;
-      case 40:
-        return 468;
-      case 80:
-        return 980;
-      case 160:
-        return 1960;
+    case 2: // 26-tone RU
+      return 24;
+    case 4: // 52-tone RU
+      return 48;
+    case 8: // 106-tone RU
+      return 102;
+    case 20:
+    default:
+      return 234;
+    case 40:
+      return 468;
+    case 80:
+      return 980;
+    case 160:
+      return 1960;
     }
 }
 
@@ -1465,18 +1553,19 @@ HePhy::CalculateNonHtReferenceRate (WifiCodeRate codeRate, uint16_t constellatio
   uint64_t dataRate;
   switch (constellationSize)
     {
-      case 1024:
-        if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
-          {
-            dataRate = 54000000;
-          }
-        else
-          {
-            NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-          }
-        break;
-      default:
-        dataRate = VhtPhy::CalculateNonHtReferenceRate (codeRate, constellationSize);
+    case 1024:
+      if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
+        {
+          dataRate = 54000000;
+        }
+      else
+        {
+          NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding "
+                          "rate and modulation");
+        }
+      break;
+    default:
+      dataRate = VhtPhy::CalculateNonHtReferenceRate (codeRate, constellationSize);
     }
   return dataRate;
 }
@@ -1498,7 +1587,7 @@ HePhy::GetWifiConstPsduMap (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVect
       staId = txVector.GetHeMuUserInfoMap ().begin ()->first;
     }
 
-  return WifiConstPsduMap ({std::make_pair (staId, psdu)});
+  return WifiConstPsduMap ({ std::make_pair (staId, psdu) });
 }
 
 uint32_t
@@ -1507,10 +1596,10 @@ HePhy::GetMaxPsduSize (void) const
   return 6500631;
 }
 
-} //namespace ns3
+} // namespace ns3
 
-namespace {
-
+namespace
+{
 /**
  * Constructor class for HE modes
  */
@@ -1524,4 +1613,4 @@ public:
   }
 } g_constructor_he; ///< the constructor for HE modes
 
-}
+} // namespace

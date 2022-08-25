@@ -23,8 +23,8 @@
 
 #include "ns3/spectrum-phy.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class SpectrumWifiPhy;
 
 /**
@@ -62,7 +62,6 @@ public:
   Ptr<Object> GetAntenna () const override;
   void StartRx (Ptr<SpectrumSignalParameters> params) override;
 
-
 private:
   void DoDispose (void) override;
 
@@ -73,4 +72,4 @@ private:
 
 } // namespace ns3
 
-#endif  /* WIFI_SPECTRUM_PHY_INTERFACE_H */
+#endif /* WIFI_SPECTRUM_PHY_INTERFACE_H */

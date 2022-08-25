@@ -23,8 +23,8 @@
 
 #include "ns3/wifi-information-element.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \brief The DSSS Parameter Set
  * \ingroup wifi
@@ -61,7 +61,6 @@ public:
    */
   void SetCurrentChannel (uint8_t currentChannel);
 
-
 private:
   uint8_t m_currentChannel; ///< current channel number
 
@@ -69,6 +68,6 @@ private:
   bool m_dsssSupported;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* DSSS_PARAMETER_SET_H */

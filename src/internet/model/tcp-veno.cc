@@ -25,12 +25,12 @@
  */
 
 #include "tcp-veno.h"
-#include "tcp-socket-state.h"
 
 #include "ns3/log.h"
+#include "tcp-socket-state.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TcpVeno");
 NS_OBJECT_ENSURE_REGISTERED (TcpVeno);
 
@@ -38,41 +38,39 @@ TypeId
 TcpVeno::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpVeno")
-    .SetParent<TcpNewReno> ()
-    .AddConstructor<TcpVeno> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("Beta", "Threshold for congestion detection",
-                   UintegerValue (3),
-                   MakeUintegerAccessor (&TcpVeno::m_beta),
-                   MakeUintegerChecker<uint32_t> ())
-  ;
+                          .SetParent<TcpNewReno> ()
+                          .AddConstructor<TcpVeno> ()
+                          .SetGroupName ("Internet")
+                          .AddAttribute ("Beta", "Threshold for congestion detection",
+                                         UintegerValue (3), MakeUintegerAccessor (&TcpVeno::m_beta),
+                                         MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
 TcpVeno::TcpVeno (void)
-  : TcpNewReno (),
-    m_baseRtt (Time::Max ()),
-    m_minRtt (Time::Max ()),
-    m_cntRtt (0),
-    m_doingVenoNow (true),
-    m_diff (0),
-    m_inc (true),
-    m_ackCnt (0),
-    m_beta (6)
+    : TcpNewReno ()
+    , m_baseRtt (Time::Max ())
+    , m_minRtt (Time::Max ())
+    , m_cntRtt (0)
+    , m_doingVenoNow (true)
+    , m_diff (0)
+    , m_inc (true)
+    , m_ackCnt (0)
+    , m_beta (6)
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpVeno::TcpVeno (const TcpVeno& sock)
-  : TcpNewReno (sock),
-    m_baseRtt (sock.m_baseRtt),
-    m_minRtt (sock.m_minRtt),
-    m_cntRtt (sock.m_cntRtt),
-    m_doingVenoNow (true),
-    m_diff (0),
-    m_inc (true),
-    m_ackCnt (sock.m_ackCnt),
-    m_beta (sock.m_beta)
+    : TcpNewReno (sock)
+    , m_baseRtt (sock.m_baseRtt)
+    , m_minRtt (sock.m_minRtt)
+    , m_cntRtt (sock.m_cntRtt)
+    , m_doingVenoNow (true)
+    , m_diff (0)
+    , m_inc (true)
+    , m_ackCnt (sock.m_ackCnt)
+    , m_beta (sock.m_beta)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -89,8 +87,7 @@ TcpVeno::Fork (void)
 }
 
 void
-TcpVeno::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                    const Time& rtt)
+TcpVeno::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked << rtt);
 
@@ -101,7 +98,6 @@ TcpVeno::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
 
   m_minRtt = std::min (m_minRtt, rtt);
   NS_LOG_DEBUG ("Updated m_minRtt= " << m_minRtt);
-
 
   m_baseRtt = std::min (m_baseRtt, rtt);
   NS_LOG_DEBUG ("Updated m_baseRtt= " << m_baseRtt);
@@ -129,8 +125,7 @@ TcpVeno::DisableVeno ()
 }
 
 void
-TcpVeno::CongestionStateSet (Ptr<TcpSocketState> tcb,
-                             const TcpSocketState::TcpCongState_t newState)
+TcpVeno::CongestionStateSet (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCongState_t newState)
 {
   NS_LOG_FUNCTION (this << tcb << newState);
   if (newState == TcpSocketState::CA_OPEN)
@@ -181,7 +176,7 @@ TcpVeno::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
 
   // We do the Veno calculations only if we got enough RTT samples
   if (m_cntRtt <= 2)
-    {    // We do not have enough RTT samples, so we should behave like NewReno
+    { // We do not have enough RTT samples, so we should behave like NewReno
       NS_LOG_LOGIC ("We do not have enough RTT samples to perform Veno "
                     "calculations, we behave like NewReno.");
       TcpNewReno::IncreaseWindow (tcb, segmentsAcked);
@@ -239,8 +234,7 @@ TcpVeno::GetName () const
 }
 
 uint32_t
-TcpVeno::GetSsThresh (Ptr<const TcpSocketState> tcb,
-                      uint32_t bytesInFlight)
+TcpVeno::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
 {
   NS_LOG_FUNCTION (this << tcb << bytesInFlight);
 
@@ -250,9 +244,8 @@ TcpVeno::GetSsThresh (Ptr<const TcpSocketState> tcb,
       // we cut cwnd by 1/5
       NS_LOG_LOGIC ("Random loss is most likely to have occurred, "
                     "cwnd is reduced by 1/5");
-      static double tmp = 4.0/5.0;
-      return std::max (static_cast<uint32_t> (bytesInFlight * tmp),
-                       2 * tcb->m_segmentSize);
+      static double tmp = 4.0 / 5.0;
+      return std::max (static_cast<uint32_t> (bytesInFlight * tmp), 2 * tcb->m_segmentSize);
     }
   else
     {

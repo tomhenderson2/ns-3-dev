@@ -18,10 +18,9 @@
  * Author: Gustavo J. A. M. Carneiro  <gjc@inescporto.pt>
  */
 
-#include "ns3/test.h"
 #include "ns3/olsr-header.h"
 #include "ns3/packet.h"
-
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -39,7 +38,7 @@ public:
 };
 
 OlsrEmfTestCase::OlsrEmfTestCase ()
-  : TestCase ("Check Emf olsr time conversion")
+    : TestCase ("Check Emf olsr time conversion")
 {
 }
 void
@@ -49,11 +48,9 @@ OlsrEmfTestCase::DoRun (void)
     {
       uint8_t emf = olsr::SecondsToEmf (time);
       double seconds = olsr::EmfToSeconds (emf);
-      NS_TEST_ASSERT_MSG_EQ ((seconds < 0 || std::fabs (seconds - time) > 0.1), false,
-                             "100");
+      NS_TEST_ASSERT_MSG_EQ ((seconds < 0 || std::fabs (seconds - time) > 0.1), false, "100");
     }
 }
-
 
 /**
  * \ingroup olsr-test
@@ -69,7 +66,7 @@ public:
 };
 
 OlsrMidTestCase::OlsrMidTestCase ()
-  : TestCase ("Check Mid olsr messages")
+    : TestCase ("Check Mid olsr messages")
 {
 }
 void
@@ -80,13 +77,13 @@ OlsrMidTestCase::DoRun (void)
   {
     olsr::PacketHeader hdr;
     olsr::MessageHeader msg1;
-    olsr::MessageHeader::Mid &mid1 = msg1.GetMid ();
+    olsr::MessageHeader::Mid& mid1 = msg1.GetMid ();
     olsr::MessageHeader msg2;
-    olsr::MessageHeader::Mid &mid2 = msg2.GetMid ();
+    olsr::MessageHeader::Mid& mid2 = msg2.GetMid ();
 
     // MID message #1
     {
-      std::vector<Ipv4Address> &addresses = mid1.interfaceAddresses;
+      std::vector<Ipv4Address>& addresses = mid1.interfaceAddresses;
       addresses.clear ();
       addresses.push_back (Ipv4Address ("1.2.3.4"));
       addresses.push_back (Ipv4Address ("1.2.3.5"));
@@ -99,7 +96,7 @@ OlsrMidTestCase::DoRun (void)
 
     // MID message #2
     {
-      std::vector<Ipv4Address> &addresses = mid2.interfaceAddresses;
+      std::vector<Ipv4Address>& addresses = mid2.interfaceAddresses;
       addresses.clear ();
       addresses.push_back (Ipv4Address ("2.2.3.4"));
       addresses.push_back (Ipv4Address ("2.2.3.5"));
@@ -112,9 +109,9 @@ OlsrMidTestCase::DoRun (void)
     msg2.SetMessageSequenceNumber (7);
 
     // Build an OLSR packet header
-    hdr.SetPacketLength (hdr.GetSerializedSize () + msg1.GetSerializedSize () + msg2.GetSerializedSize ());
+    hdr.SetPacketLength (hdr.GetSerializedSize () + msg1.GetSerializedSize ()
+                         + msg2.GetSerializedSize ());
     hdr.SetPacketSequenceNumber (123);
-
 
     // Now add all the headers in the correct order
     packet.AddHeader (msg2);
@@ -132,13 +129,13 @@ OlsrMidTestCase::DoRun (void)
 
       packet.RemoveHeader (msg1);
 
-      NS_TEST_ASSERT_MSG_EQ (msg1.GetTimeToLive (),  255, "201");
+      NS_TEST_ASSERT_MSG_EQ (msg1.GetTimeToLive (), 255, "201");
       NS_TEST_ASSERT_MSG_EQ (msg1.GetOriginatorAddress (), Ipv4Address ("11.22.33.44"), "202");
       NS_TEST_ASSERT_MSG_EQ (msg1.GetVTime (), Seconds (9), "203");
       NS_TEST_ASSERT_MSG_EQ (msg1.GetMessageType (), olsr::MessageHeader::MID_MESSAGE, "204");
       NS_TEST_ASSERT_MSG_EQ (msg1.GetMessageSequenceNumber (), 7, "205");
 
-      olsr::MessageHeader::Mid &mid1 = msg1.GetMid ();
+      olsr::MessageHeader::Mid& mid1 = msg1.GetMid ();
       NS_TEST_ASSERT_MSG_EQ (mid1.interfaceAddresses.size (), 2, "206");
       NS_TEST_ASSERT_MSG_EQ (*mid1.interfaceAddresses.begin (), Ipv4Address ("1.2.3.4"), "207");
 
@@ -151,7 +148,7 @@ OlsrMidTestCase::DoRun (void)
 
       packet.RemoveHeader (msg2);
 
-      NS_TEST_ASSERT_MSG_EQ (msg2.GetTimeToLive (),  254, "209");
+      NS_TEST_ASSERT_MSG_EQ (msg2.GetTimeToLive (), 254, "209");
       NS_TEST_ASSERT_MSG_EQ (msg2.GetOriginatorAddress (), Ipv4Address ("12.22.33.44"), "210");
       NS_TEST_ASSERT_MSG_EQ (msg2.GetVTime (), Seconds (10), "211");
       NS_TEST_ASSERT_MSG_EQ (msg2.GetMessageType (), olsr::MessageHeader::MID_MESSAGE, "212");
@@ -167,7 +164,6 @@ OlsrMidTestCase::DoRun (void)
   }
 }
 
-
 /**
  * \ingroup olsr-test
  * \ingroup tests
@@ -182,7 +178,7 @@ public:
 };
 
 OlsrHelloTestCase::OlsrHelloTestCase ()
-  : TestCase ("Check Hello olsr messages")
+    : TestCase ("Check Hello olsr messages")
 {
 }
 void
@@ -190,7 +186,7 @@ OlsrHelloTestCase::DoRun (void)
 {
   Packet packet;
   olsr::MessageHeader msgIn;
-  olsr::MessageHeader::Hello &helloIn = msgIn.GetHello ();
+  olsr::MessageHeader::Hello& helloIn = msgIn.GetHello ();
 
   helloIn.SetHTime (Seconds (7));
   helloIn.willingness = 66;
@@ -213,7 +209,7 @@ OlsrHelloTestCase::DoRun (void)
 
   olsr::MessageHeader msgOut;
   packet.RemoveHeader (msgOut);
-  olsr::MessageHeader::Hello &helloOut = msgOut.GetHello ();
+  olsr::MessageHeader::Hello& helloOut = msgOut.GetHello ();
 
   NS_TEST_ASSERT_MSG_EQ (helloOut.GetHTime (), Seconds (7), "300");
   NS_TEST_ASSERT_MSG_EQ (helloOut.willingness, 66, "301");
@@ -232,7 +228,6 @@ OlsrHelloTestCase::DoRun (void)
                          Ipv4Address ("2.2.3.5"), "308");
 
   NS_TEST_ASSERT_MSG_EQ (packet.GetSize (), 0, "All bytes in packet were not read");
-
 }
 
 /**
@@ -249,7 +244,7 @@ public:
 };
 
 OlsrTcTestCase::OlsrTcTestCase ()
-  : TestCase ("Check Tc olsr messages")
+    : TestCase ("Check Tc olsr messages")
 {
 }
 void
@@ -257,7 +252,7 @@ OlsrTcTestCase::DoRun (void)
 {
   Packet packet;
   olsr::MessageHeader msgIn;
-  olsr::MessageHeader::Tc &tcIn = msgIn.GetTc ();
+  olsr::MessageHeader::Tc& tcIn = msgIn.GetTc ();
 
   tcIn.ansn = 0x1234;
   tcIn.neighborAddresses.push_back (Ipv4Address ("1.2.3.4"));
@@ -266,18 +261,15 @@ OlsrTcTestCase::DoRun (void)
 
   olsr::MessageHeader msgOut;
   packet.RemoveHeader (msgOut);
-  olsr::MessageHeader::Tc &tcOut = msgOut.GetTc ();
+  olsr::MessageHeader::Tc& tcOut = msgOut.GetTc ();
 
   NS_TEST_ASSERT_MSG_EQ (tcOut.ansn, 0x1234, "400");
   NS_TEST_ASSERT_MSG_EQ (tcOut.neighborAddresses.size (), 2, "401");
 
-  NS_TEST_ASSERT_MSG_EQ (tcOut.neighborAddresses[0],
-                         Ipv4Address ("1.2.3.4"), "402");
-  NS_TEST_ASSERT_MSG_EQ (tcOut.neighborAddresses[1],
-                         Ipv4Address ("1.2.3.5"), "403");
+  NS_TEST_ASSERT_MSG_EQ (tcOut.neighborAddresses[0], Ipv4Address ("1.2.3.4"), "402");
+  NS_TEST_ASSERT_MSG_EQ (tcOut.neighborAddresses[1], Ipv4Address ("1.2.3.5"), "403");
 
   NS_TEST_ASSERT_MSG_EQ (packet.GetSize (), 0, "404");
-
 }
 
 /**
@@ -294,7 +286,7 @@ public:
 };
 
 OlsrHnaTestCase::OlsrHnaTestCase ()
-  : TestCase ("Check Hna olsr messages")
+    : TestCase ("Check Hna olsr messages")
 {
 }
 
@@ -303,34 +295,28 @@ OlsrHnaTestCase::DoRun (void)
 {
   Packet packet;
   olsr::MessageHeader msgIn;
-  olsr::MessageHeader::Hna &hnaIn = msgIn.GetHna ();
+  olsr::MessageHeader::Hna& hnaIn = msgIn.GetHna ();
 
-  hnaIn.associations.push_back ((olsr::MessageHeader::Hna::Association)
-                                { Ipv4Address ("1.2.3.4"), Ipv4Mask ("255.255.255.0")});
-  hnaIn.associations.push_back ((olsr::MessageHeader::Hna::Association)
-                                { Ipv4Address ("1.2.3.5"), Ipv4Mask ("255.255.0.0")});
+  hnaIn.associations.push_back ((olsr::MessageHeader::Hna::Association){
+      Ipv4Address ("1.2.3.4"), Ipv4Mask ("255.255.255.0") });
+  hnaIn.associations.push_back (
+      (olsr::MessageHeader::Hna::Association){ Ipv4Address ("1.2.3.5"), Ipv4Mask ("255.255.0.0") });
   packet.AddHeader (msgIn);
 
   olsr::MessageHeader msgOut;
   packet.RemoveHeader (msgOut);
-  olsr::MessageHeader::Hna &hnaOut = msgOut.GetHna ();
+  olsr::MessageHeader::Hna& hnaOut = msgOut.GetHna ();
 
   NS_TEST_ASSERT_MSG_EQ (hnaOut.associations.size (), 2, "500");
 
-  NS_TEST_ASSERT_MSG_EQ (hnaOut.associations[0].address,
-                         Ipv4Address ("1.2.3.4"), "501");
-  NS_TEST_ASSERT_MSG_EQ (hnaOut.associations[0].mask,
-                         Ipv4Mask ("255.255.255.0"), "502");
+  NS_TEST_ASSERT_MSG_EQ (hnaOut.associations[0].address, Ipv4Address ("1.2.3.4"), "501");
+  NS_TEST_ASSERT_MSG_EQ (hnaOut.associations[0].mask, Ipv4Mask ("255.255.255.0"), "502");
 
-  NS_TEST_ASSERT_MSG_EQ (hnaOut.associations[1].address,
-                         Ipv4Address ("1.2.3.5"), "503");
-  NS_TEST_ASSERT_MSG_EQ (hnaOut.associations[1].mask,
-                         Ipv4Mask ("255.255.0.0"), "504");
+  NS_TEST_ASSERT_MSG_EQ (hnaOut.associations[1].address, Ipv4Address ("1.2.3.5"), "503");
+  NS_TEST_ASSERT_MSG_EQ (hnaOut.associations[1].mask, Ipv4Mask ("255.255.0.0"), "504");
 
   NS_TEST_ASSERT_MSG_EQ (packet.GetSize (), 0, "All bytes in packet were not read");
-
 }
-
 
 /**
  * \ingroup olsr-test
@@ -345,7 +331,7 @@ public:
 };
 
 OlsrTestSuite::OlsrTestSuite ()
-  : TestSuite ("routing-olsr-header", UNIT)
+    : TestSuite ("routing-olsr-header", UNIT)
 {
   AddTestCase (new OlsrHnaTestCase (), TestCase::QUICK);
   AddTestCase (new OlsrTcTestCase (), TestCase::QUICK);
@@ -355,5 +341,3 @@ OlsrTestSuite::OlsrTestSuite ()
 }
 
 static OlsrTestSuite g_olsrTestSuite; //!< Static variable for test initialization
-
-

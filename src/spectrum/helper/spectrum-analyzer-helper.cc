@@ -17,26 +17,24 @@
  *
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
-#include "ns3/propagation-delay-model.h"
-#include "ns3/spectrum-propagation-loss-model.h"
-#include "ns3/mobility-model.h"
-#include "ns3/log.h"
-#include "ns3/config.h"
-#include "ns3/simulator.h"
-#include "ns3/names.h"
-#include "ns3/antenna-model.h"
-#include "ns3/spectrum-channel.h"
-#include "ns3/spectrum-analyzer.h"
-#include "ns3/non-communicating-net-device.h"
-#include "ns3/output-stream-wrapper.h"
-#include "ns3/trace-helper.h"
 #include "spectrum-analyzer-helper.h"
 
+#include "ns3/antenna-model.h"
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
+#include "ns3/names.h"
+#include "ns3/non-communicating-net-device.h"
+#include "ns3/output-stream-wrapper.h"
+#include "ns3/propagation-delay-model.h"
+#include "ns3/simulator.h"
+#include "ns3/spectrum-analyzer.h"
+#include "ns3/spectrum-channel.h"
+#include "ns3/spectrum-propagation-loss-model.h"
+#include "ns3/trace-helper.h"
 
-
-
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("SpectrumAnalyzerHelper");
 
 /**
@@ -58,9 +56,7 @@ WriteAveragePowerSpectralDensityReport (Ptr<OutputStreamWrapper> streamWrapper,
       while (fi != avgPowerSpectralDensity->ConstBandsEnd ())
         {
           NS_ASSERT (vi != avgPowerSpectralDensity->ConstValuesEnd ());
-          *ostream << Now ().GetSeconds () << " "
-                   << fi->fc << " "
-                   << *vi << std::endl;
+          *ostream << Now ().GetSeconds () << " " << fi->fc << " " << *vi << std::endl;
           ++fi;
           ++vi;
         }
@@ -68,8 +64,6 @@ WriteAveragePowerSpectralDensityReport (Ptr<OutputStreamWrapper> streamWrapper,
       *ostream << std::endl;
     }
 }
-
-
 
 SpectrumAnalyzerHelper::SpectrumAnalyzerHelper ()
 {
@@ -99,32 +93,29 @@ SpectrumAnalyzerHelper::SetChannel (std::string channelName)
   m_channel = channel;
 }
 
-
 void
-SpectrumAnalyzerHelper::SetPhyAttribute (std::string name, const AttributeValue &v)
+SpectrumAnalyzerHelper::SetPhyAttribute (std::string name, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this);
   m_phy.Set (name, v);
 }
 
-
 void
-SpectrumAnalyzerHelper::SetDeviceAttribute (std::string name, const AttributeValue &v)
+SpectrumAnalyzerHelper::SetDeviceAttribute (std::string name, const AttributeValue& v)
 {
   NS_LOG_FUNCTION (this);
   m_device.Set (name, v);
 }
 
 void
-SpectrumAnalyzerHelper::SetAntenna (std::string type,
-                                    std::string n0, const AttributeValue &v0,
-                                    std::string n1, const AttributeValue &v1,
-                                    std::string n2, const AttributeValue &v2,
-                                    std::string n3, const AttributeValue &v3,
-                                    std::string n4, const AttributeValue &v4,
-                                    std::string n5, const AttributeValue &v5,
-                                    std::string n6, const AttributeValue &v6,
-                                    std::string n7, const AttributeValue &v7)
+SpectrumAnalyzerHelper::SetAntenna (std::string type, std::string n0, const AttributeValue& v0,
+                                    std::string n1, const AttributeValue& v1, std::string n2,
+                                    const AttributeValue& v2, std::string n3,
+                                    const AttributeValue& v3, std::string n4,
+                                    const AttributeValue& v4, std::string n5,
+                                    const AttributeValue& v5, std::string n6,
+                                    const AttributeValue& v6, std::string n7,
+                                    const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (type);
@@ -138,7 +129,6 @@ SpectrumAnalyzerHelper::SetAntenna (std::string type,
   factory.Set (n7, v7);
   m_antenna = factory;
 }
-
 
 void
 SpectrumAnalyzerHelper::SetRxSpectrumModel (Ptr<SpectrumModel> m)
@@ -154,8 +144,6 @@ SpectrumAnalyzerHelper::EnableAsciiAll (std::string prefix)
   m_prefix = prefix;
 }
 
-
-
 NetDeviceContainer
 SpectrumAnalyzerHelper::Install (NodeContainer c) const
 {
@@ -165,9 +153,10 @@ SpectrumAnalyzerHelper::Install (NodeContainer c) const
     {
       Ptr<Node> node = *i;
 
-      Ptr<NonCommunicatingNetDevice> dev = m_device.Create ()->GetObject<NonCommunicatingNetDevice> ();
+      Ptr<NonCommunicatingNetDevice> dev
+          = m_device.Create ()->GetObject<NonCommunicatingNetDevice> ();
 
-      Ptr<SpectrumAnalyzer>  phy = m_phy.Create ()->GetObject<SpectrumAnalyzer> ();
+      Ptr<SpectrumAnalyzer> phy = m_phy.Create ()->GetObject<SpectrumAnalyzer> ();
       NS_ASSERT (phy);
 
       dev->SetPhy (phy);
@@ -178,7 +167,8 @@ SpectrumAnalyzerHelper::Install (NodeContainer c) const
       NS_ASSERT (dev);
       phy->SetDevice (dev);
 
-      NS_ASSERT_MSG (m_rxSpectrumModel, "you forgot to call SpectrumAnalyzerHelper::SetRxSpectrumModel ()");
+      NS_ASSERT_MSG (m_rxSpectrumModel,
+                     "you forgot to call SpectrumAnalyzerHelper::SetRxSpectrumModel ()");
       phy->SetRxSpectrumModel (m_rxSpectrumModel);
 
       NS_ASSERT_MSG (m_channel, "you forgot to call SpectrumAnalyzerHelper::SetChannel ()");
@@ -201,16 +191,18 @@ SpectrumAnalyzerHelper::Install (NodeContainer c) const
           filename = asciiTraceHelper.GetFilenameFromDevice (m_prefix, dev);
           Ptr<OutputStreamWrapper> stream = asciiTraceHelper.CreateFileStream (filename);
 
-          // note that we don't use AsciiTraceHelper to connect the trace sink, since we use a custom trace sink
+          // note that we don't use AsciiTraceHelper to connect the trace sink, since we use a
+          // custom trace sink
 
           // the following is inspired from YansWifiPhyHelper::EnableAsciiInternal
           std::ostringstream oss;
           oss.str ("");
-          oss << "/NodeList/" << node->GetId () << "/DeviceList/" << devId << "/$ns3::NonCommunicatingNetDevice/Phy/AveragePowerSpectralDensityReport";
-          Config::ConnectWithoutContext (oss.str (), MakeBoundCallback (&WriteAveragePowerSpectralDensityReport, stream));
+          oss << "/NodeList/" << node->GetId () << "/DeviceList/" << devId
+              << "/$ns3::NonCommunicatingNetDevice/Phy/AveragePowerSpectralDensityReport";
+          Config::ConnectWithoutContext (
+              oss.str (), MakeBoundCallback (&WriteAveragePowerSpectralDensityReport, stream));
 
           phy->Start ();
-
         }
     }
   return devices;
@@ -230,6 +222,5 @@ SpectrumAnalyzerHelper::Install (std::string nodeName) const
   Ptr<Node> node = Names::Find<Node> (nodeName);
   return Install (node);
 }
-
 
 } // namespace ns3

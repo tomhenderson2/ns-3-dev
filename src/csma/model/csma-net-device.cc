@@ -18,23 +18,24 @@
  * Author: Emmanuelle Laprise <emmanuelle.laprise@bluekazoo.ca>
  */
 
-#include "ns3/log.h"
-#include "ns3/queue.h"
-#include "ns3/simulator.h"
+#include "csma-net-device.h"
+
+#include "csma-channel.h"
+#include "ns3/boolean.h"
+#include "ns3/enum.h"
+#include "ns3/error-model.h"
 #include "ns3/ethernet-header.h"
 #include "ns3/ethernet-trailer.h"
 #include "ns3/llc-snap-header.h"
-#include "ns3/error-model.h"
-#include "ns3/enum.h"
-#include "ns3/boolean.h"
-#include "ns3/uinteger.h"
+#include "ns3/log.h"
 #include "ns3/pointer.h"
+#include "ns3/queue.h"
+#include "ns3/simulator.h"
 #include "ns3/trace-source-accessor.h"
-#include "csma-net-device.h"
-#include "csma-channel.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("CsmaNetDevice");
 
 NS_OBJECT_ENSURE_REGISTERED (CsmaNetDevice);
@@ -42,80 +43,70 @@ NS_OBJECT_ENSURE_REGISTERED (CsmaNetDevice);
 TypeId
 CsmaNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::CsmaNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Csma")
-    .AddConstructor<CsmaNetDevice> ()
-    .AddAttribute ("Address",
-                   "The MAC address of this device.",
-                   Mac48AddressValue (Mac48Address ("ff:ff:ff:ff:ff:ff")),
-                   MakeMac48AddressAccessor (&CsmaNetDevice::m_address),
-                   MakeMac48AddressChecker ())
-    .AddAttribute ("Mtu", "The MAC-level Maximum Transmission Unit",
-                   UintegerValue (DEFAULT_MTU),
-                   MakeUintegerAccessor (&CsmaNetDevice::SetMtu,
-                                         &CsmaNetDevice::GetMtu),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("EncapsulationMode",
-                   "The link-layer encapsulation type to use.",
-                   EnumValue (DIX),
-                   MakeEnumAccessor (&CsmaNetDevice::SetEncapsulationMode),
-                   MakeEnumChecker (DIX, "Dix",
-                                    LLC, "Llc"))
-    .AddAttribute ("SendEnable",
-                   "Enable or disable the transmitter section of the device.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&CsmaNetDevice::m_sendEnable),
-                   MakeBooleanChecker ())
-    .AddAttribute ("ReceiveEnable",
-                   "Enable or disable the receiver section of the device.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&CsmaNetDevice::m_receiveEnable),
-                   MakeBooleanChecker ())
-    .AddAttribute ("ReceiveErrorModel",
-                   "The receiver error model used to simulate packet loss",
-                   PointerValue (),
-                   MakePointerAccessor (&CsmaNetDevice::m_receiveErrorModel),
-                   MakePointerChecker<ErrorModel> ())
+  static TypeId tid
+      = TypeId ("ns3::CsmaNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("Csma")
+            .AddConstructor<CsmaNetDevice> ()
+            .AddAttribute ("Address", "The MAC address of this device.",
+                           Mac48AddressValue (Mac48Address ("ff:ff:ff:ff:ff:ff")),
+                           MakeMac48AddressAccessor (&CsmaNetDevice::m_address),
+                           MakeMac48AddressChecker ())
+            .AddAttribute ("Mtu", "The MAC-level Maximum Transmission Unit",
+                           UintegerValue (DEFAULT_MTU),
+                           MakeUintegerAccessor (&CsmaNetDevice::SetMtu, &CsmaNetDevice::GetMtu),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("EncapsulationMode", "The link-layer encapsulation type to use.",
+                           EnumValue (DIX), MakeEnumAccessor (&CsmaNetDevice::SetEncapsulationMode),
+                           MakeEnumChecker (DIX, "Dix", LLC, "Llc"))
+            .AddAttribute ("SendEnable", "Enable or disable the transmitter section of the device.",
+                           BooleanValue (true), MakeBooleanAccessor (&CsmaNetDevice::m_sendEnable),
+                           MakeBooleanChecker ())
+            .AddAttribute ("ReceiveEnable", "Enable or disable the receiver section of the device.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&CsmaNetDevice::m_receiveEnable),
+                           MakeBooleanChecker ())
+            .AddAttribute ("ReceiveErrorModel",
+                           "The receiver error model used to simulate packet loss", PointerValue (),
+                           MakePointerAccessor (&CsmaNetDevice::m_receiveErrorModel),
+                           MakePointerChecker<ErrorModel> ())
 
-    //
-    // Transmit queueing discipline for the device which includes its own set
-    // of trace hooks.
-    //
-    .AddAttribute ("TxQueue",
-                   "A queue to use as the transmit queue in the device.",
-                   PointerValue (),
-                   MakePointerAccessor (&CsmaNetDevice::m_queue),
-                   MakePointerChecker<Queue<Packet> > ())
+            //
+            // Transmit queueing discipline for the device which includes its own set
+            // of trace hooks.
+            //
+            .AddAttribute ("TxQueue", "A queue to use as the transmit queue in the device.",
+                           PointerValue (), MakePointerAccessor (&CsmaNetDevice::m_queue),
+                           MakePointerChecker<Queue<Packet>> ())
 
-    //
-    // Trace sources at the "top" of the net device, where packets transition
-    // to/from higher layers.
-    //
-    .AddTraceSource ("MacTx",
-                     "Trace source indicating a packet has "
-                     "arrived for transmission by this device",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_macTxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacTxDrop",
-                     "Trace source indicating a packet has been "
-                     "dropped by the device before transmission",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_macTxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacPromiscRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a promiscuous trace,",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_macPromiscRxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a non-promiscuous trace,",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_macRxTrace),
-                     "ns3::Packet::TracedCallback")
+            //
+            // Trace sources at the "top" of the net device, where packets transition
+            // to/from higher layers.
+            //
+            .AddTraceSource ("MacTx",
+                             "Trace source indicating a packet has "
+                             "arrived for transmission by this device",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_macTxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacTxDrop",
+                             "Trace source indicating a packet has been "
+                             "dropped by the device before transmission",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_macTxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacPromiscRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a promiscuous trace,",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_macPromiscRxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a non-promiscuous trace,",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_macRxTrace),
+                             "ns3::Packet::TracedCallback")
 #if 0
     // Not currently implemented in this device
     .AddTraceSource ("MacRxDrop",
@@ -124,30 +115,30 @@ CsmaNetDevice::GetTypeId (void)
                      MakeTraceSourceAccessor (&CsmaNetDevice::m_macRxDropTrace),
                      "ns3::Packet::TracedCallback")
 #endif
-    .AddTraceSource ("MacTxBackoff",
-                     "Trace source indicating a packet has been "
-                     "delayed by the CSMA backoff process",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_macTxBackoffTrace),
-                     "ns3::Packet::TracedCallback")
-    //
-    // Trace sources at the "bottom" of the net device, where packets transition
-    // to/from the channel.
-    //
-    .AddTraceSource ("PhyTxBegin",
-                     "Trace source indicating a packet has "
-                     "begun transmitting over the channel",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_phyTxBeginTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyTxEnd",
-                     "Trace source indicating a packet has been "
-                     "completely transmitted over the channel",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_phyTxEndTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyTxDrop",
-                     "Trace source indicating a packet has been "
-                     "dropped by the device during transmission",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_phyTxDropTrace),
-                     "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacTxBackoff",
+                             "Trace source indicating a packet has been "
+                             "delayed by the CSMA backoff process",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_macTxBackoffTrace),
+                             "ns3::Packet::TracedCallback")
+            //
+            // Trace sources at the "bottom" of the net device, where packets transition
+            // to/from the channel.
+            //
+            .AddTraceSource ("PhyTxBegin",
+                             "Trace source indicating a packet has "
+                             "begun transmitting over the channel",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_phyTxBeginTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PhyTxEnd",
+                             "Trace source indicating a packet has been "
+                             "completely transmitted over the channel",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_phyTxEndTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PhyTxDrop",
+                             "Trace source indicating a packet has been "
+                             "dropped by the device during transmission",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_phyTxDropTrace),
+                             "ns3::Packet::TracedCallback")
 #if 0
     // Not currently implemented in this device
     .AddTraceSource ("PhyRxBegin",
@@ -156,35 +147,34 @@ CsmaNetDevice::GetTypeId (void)
                      MakeTraceSourceAccessor (&CsmaNetDevice::m_phyRxBeginTrace),
                      "ns3::Packet::TracedCallback")
 #endif
-    .AddTraceSource ("PhyRxEnd",
-                     "Trace source indicating a packet has been "
-                     "completely received by the device",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_phyRxEndTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyRxDrop",
-                     "Trace source indicating a packet has been "
-                     "dropped by the device during reception",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_phyRxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    //
-    // Trace sources designed to simulate a packet sniffer facility (tcpdump).
-    //
-    .AddTraceSource ("Sniffer",
-                     "Trace source simulating a non-promiscuous "
-                     "packet sniffer attached to the device",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_snifferTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PromiscSniffer",
-                     "Trace source simulating a promiscuous "
-                     "packet sniffer attached to the device",
-                     MakeTraceSourceAccessor (&CsmaNetDevice::m_promiscSnifferTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+            .AddTraceSource ("PhyRxEnd",
+                             "Trace source indicating a packet has been "
+                             "completely received by the device",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_phyRxEndTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PhyRxDrop",
+                             "Trace source indicating a packet has been "
+                             "dropped by the device during reception",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_phyRxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            //
+            // Trace sources designed to simulate a packet sniffer facility (tcpdump).
+            //
+            .AddTraceSource ("Sniffer",
+                             "Trace source simulating a non-promiscuous "
+                             "packet sniffer attached to the device",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_snifferTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PromiscSniffer",
+                             "Trace source simulating a promiscuous "
+                             "packet sniffer attached to the device",
+                             MakeTraceSourceAccessor (&CsmaNetDevice::m_promiscSnifferTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
 CsmaNetDevice::CsmaNetDevice ()
-  : m_linkUp (false)
+    : m_linkUp (false)
 {
   NS_LOG_FUNCTION (this);
   m_txMachineState = READY;
@@ -205,7 +195,7 @@ CsmaNetDevice::CsmaNetDevice ()
   m_encapMode = DIX;
 }
 
-CsmaNetDevice::~CsmaNetDevice()
+CsmaNetDevice::~CsmaNetDevice ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_queue = 0;
@@ -258,7 +248,6 @@ CsmaNetDevice::GetMtu (void) const
   return m_mtu;
 }
 
-
 void
 CsmaNetDevice::SetSendEnable (bool sendEnable)
 {
@@ -295,7 +284,8 @@ CsmaNetDevice::SetInterframeGap (Time t)
 }
 
 void
-CsmaNetDevice::SetBackoffParams (Time slotTime, uint32_t minSlots, uint32_t maxSlots, uint32_t ceiling, uint32_t maxRetries)
+CsmaNetDevice::SetBackoffParams (Time slotTime, uint32_t minSlots, uint32_t maxSlots,
+                                 uint32_t ceiling, uint32_t maxRetries)
 {
   NS_LOG_FUNCTION (slotTime << minSlots << maxSlots << ceiling << maxRetries);
   m_backoff.m_slotTime = slotTime;
@@ -306,7 +296,8 @@ CsmaNetDevice::SetBackoffParams (Time slotTime, uint32_t minSlots, uint32_t maxS
 }
 
 void
-CsmaNetDevice::AddHeader (Ptr<Packet> p,   Mac48Address source,  Mac48Address dest,  uint16_t protocolNumber)
+CsmaNetDevice::AddHeader (Ptr<Packet> p, Mac48Address source, Mac48Address dest,
+                          uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (p << source << dest << protocolNumber);
 
@@ -545,7 +536,8 @@ CsmaNetDevice::TransmitAbort (void)
   m_phyTxDropTrace (m_currentPkt);
   m_currentPkt = 0;
 
-  NS_ASSERT_MSG (m_txMachineState == BACKOFF, "Must be in BACKOFF state to abort.  Tx state is: " << m_txMachineState);
+  NS_ASSERT_MSG (m_txMachineState == BACKOFF,
+                 "Must be in BACKOFF state to abort.  Tx state is: " << m_txMachineState);
 
   //
   // We're done with that one, so reset the backoff algorithm and ready the
@@ -566,7 +558,8 @@ CsmaNetDevice::TransmitAbort (void)
   else
     {
       Ptr<Packet> packet = m_queue->Dequeue ();
-      NS_ASSERT_MSG (packet, "CsmaNetDevice::TransmitAbort(): IsEmpty false but no Packet on queue?");
+      NS_ASSERT_MSG (packet,
+                     "CsmaNetDevice::TransmitAbort(): IsEmpty false but no Packet on queue?");
       m_currentPkt = packet;
       m_snifferTrace (m_currentPkt);
       m_promiscSnifferTrace (m_currentPkt);
@@ -585,7 +578,8 @@ CsmaNetDevice::TransmitCompleteEvent (void)
   // schedule an event that will be executed when it's time to re-enable
   // the transmitter after the interframe gap.
   //
-  NS_ASSERT_MSG (m_txMachineState == BUSY, "CsmaNetDevice::transmitCompleteEvent(): Must be BUSY if transmitting");
+  NS_ASSERT_MSG (m_txMachineState == BUSY,
+                 "CsmaNetDevice::transmitCompleteEvent(): Must be BUSY if transmitting");
   NS_ASSERT (m_channel->GetState () == TRANSMITTING);
   m_txMachineState = GAP;
 
@@ -616,7 +610,8 @@ CsmaNetDevice::TransmitReadyEvent (void)
   // gap has passed.  If there are pending transmissions, we use this opportunity
   // to start the next transmit.
   //
-  NS_ASSERT_MSG (m_txMachineState == GAP, "CsmaNetDevice::TransmitReadyEvent(): Must be in interframe gap");
+  NS_ASSERT_MSG (m_txMachineState == GAP,
+                 "CsmaNetDevice::TransmitReadyEvent(): Must be in interframe gap");
   m_txMachineState = READY;
 
   //
@@ -635,7 +630,8 @@ CsmaNetDevice::TransmitReadyEvent (void)
   else
     {
       Ptr<Packet> packet = m_queue->Dequeue ();
-      NS_ASSERT_MSG (packet, "CsmaNetDevice::TransmitReadyEvent(): IsEmpty false but no Packet on queue?");
+      NS_ASSERT_MSG (packet,
+                     "CsmaNetDevice::TransmitReadyEvent(): IsEmpty false but no Packet on queue?");
       m_currentPkt = packet;
       m_snifferTrace (m_currentPkt);
       m_promiscSnifferTrace (m_currentPkt);
@@ -660,7 +656,7 @@ CsmaNetDevice::Attach (Ptr<CsmaChannel> ch)
   //
   // We use the Ethernet interframe gap of 96 bit times.
   //
-  m_tInterframeGap = m_bps.CalculateBytesTxTime (96/8);
+  m_tInterframeGap = m_bps.CalculateBytesTxTime (96 / 8);
 
   //
   // This device is up whenever a channel is attached to it.
@@ -670,7 +666,7 @@ CsmaNetDevice::Attach (Ptr<CsmaChannel> ch)
 }
 
 void
-CsmaNetDevice::SetQueue (Ptr<Queue<Packet> > q)
+CsmaNetDevice::SetQueue (Ptr<Queue<Packet>> q)
 {
   NS_LOG_FUNCTION (q);
   m_queue = q;
@@ -713,7 +709,7 @@ CsmaNetDevice::Receive (Ptr<Packet> packet, Ptr<CsmaNetDevice> senderDevice)
       return;
     }
 
-  if (m_receiveErrorModel && m_receiveErrorModel->IsCorrupt (packet) )
+  if (m_receiveErrorModel && m_receiveErrorModel->IsCorrupt (packet))
     {
       NS_LOG_LOGIC ("Dropping pkt due to error model ");
       m_phyRxDropTrace (packet);
@@ -804,7 +800,8 @@ CsmaNetDevice::Receive (Ptr<Packet> packet, Ptr<CsmaNetDevice> senderDevice)
   if (!m_promiscRxCallback.IsNull ())
     {
       m_macPromiscRxTrace (originalPacket);
-      m_promiscRxCallback (this, packet, protocol, header.GetSource (), header.GetDestination (), packetType);
+      m_promiscRxCallback (this, packet, protocol, header.GetSource (), header.GetDestination (),
+                           packetType);
     }
 
   //
@@ -820,7 +817,7 @@ CsmaNetDevice::Receive (Ptr<Packet> packet, Ptr<CsmaNetDevice> senderDevice)
     }
 }
 
-Ptr<Queue<Packet> >
+Ptr<Queue<Packet>>
 CsmaNetDevice::GetQueue (void) const
 {
   NS_LOG_FUNCTION_NOARGS ();
@@ -937,14 +934,15 @@ CsmaNetDevice::IsBridge (void) const
 }
 
 bool
-CsmaNetDevice::Send (Ptr<Packet> packet,const Address& dest, uint16_t protocolNumber)
+CsmaNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (packet << dest << protocolNumber);
   return SendFrom (packet, m_address, dest, protocolNumber);
 }
 
 bool
-CsmaNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& dest, uint16_t protocolNumber)
+CsmaNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& dest,
+                         uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (packet << src << dest << protocolNumber);
   NS_LOG_LOGIC ("packet =" << packet);
@@ -987,7 +985,8 @@ CsmaNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& 
       if (m_queue->IsEmpty () == false)
         {
           Ptr<Packet> packet = m_queue->Dequeue ();
-          NS_ASSERT_MSG (packet, "CsmaNetDevice::SendFrom(): IsEmpty false but no Packet on queue?");
+          NS_ASSERT_MSG (packet,
+                         "CsmaNetDevice::SendFrom(): IsEmpty false but no Packet on queue?");
           m_currentPkt = packet;
           m_promiscSnifferTrace (m_currentPkt);
           m_snifferTrace (m_currentPkt);
@@ -1026,7 +1025,8 @@ CsmaNetDevice::SetReceiveCallback (NetDevice::ReceiveCallback cb)
   m_rxCallback = cb;
 }
 
-Address CsmaNetDevice::GetMulticast (Ipv6Address addr) const
+Address
+CsmaNetDevice::GetMulticast (Ipv6Address addr) const
 {
   Mac48Address ad = Mac48Address::GetMulticast (addr);
 

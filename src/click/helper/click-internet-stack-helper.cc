@@ -22,42 +22,46 @@
 
 #ifdef NS3_CLICK
 
-#include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/object.h"
-#include "ns3/names.h"
-#include "ns3/ipv4.h"
-#include "ns3/packet-socket-factory.h"
-#include "ns3/config.h"
-#include "ns3/simulator.h"
-#include "ns3/string.h"
-#include "ns3/net-device.h"
-#include "ns3/callback.h"
-#include "ns3/node.h"
-#include "ns3/core-config.h"
+#include "click-internet-stack-helper.h"
+
 #include "ns3/arp-l3-protocol.h"
+#include "ns3/assert.h"
+#include "ns3/callback.h"
+#include "ns3/config.h"
+#include "ns3/core-config.h"
 #include "ns3/ipv4-click-routing.h"
 #include "ns3/ipv4-l3-click-protocol.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
+#include "ns3/object.h"
+#include "ns3/packet-socket-factory.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
 #include "ns3/trace-helper.h"
-#include "click-internet-stack-helper.h"
+
 #include <limits>
 #include <map>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ClickInternetStackHelper");
 
 #define INTERFACE_CONTEXT
 
 typedef std::pair<Ptr<Ipv4>, uint32_t> InterfacePairIpv4;
-typedef std::map<InterfacePairIpv4, Ptr<PcapFileWrapper> > InterfaceFileMapIpv4;
-typedef std::map<InterfacePairIpv4, Ptr<OutputStreamWrapper> > InterfaceStreamMapIpv4;
+typedef std::map<InterfacePairIpv4, Ptr<PcapFileWrapper>> InterfaceFileMapIpv4;
+typedef std::map<InterfacePairIpv4, Ptr<OutputStreamWrapper>> InterfaceStreamMapIpv4;
 
-static InterfaceFileMapIpv4 g_interfaceFileMapIpv4; /**< A mapping of Ipv4/interface pairs to pcap files */
-static InterfaceStreamMapIpv4 g_interfaceStreamMapIpv4; /**< A mapping of Ipv4/interface pairs to ascii streams */
+static InterfaceFileMapIpv4
+    g_interfaceFileMapIpv4; /**< A mapping of Ipv4/interface pairs to pcap files */
+static InterfaceStreamMapIpv4
+    g_interfaceStreamMapIpv4; /**< A mapping of Ipv4/interface pairs to ascii streams */
 
 ClickInternetStackHelper::ClickInternetStackHelper ()
-  : m_ipv4Enabled (true)
+    : m_ipv4Enabled (true)
 {
   Initialize ();
 }
@@ -73,14 +77,14 @@ ClickInternetStackHelper::~ClickInternetStackHelper ()
 {
 }
 
-ClickInternetStackHelper::ClickInternetStackHelper (const ClickInternetStackHelper &o)
+ClickInternetStackHelper::ClickInternetStackHelper (const ClickInternetStackHelper& o)
 {
   m_ipv4Enabled = o.m_ipv4Enabled;
   m_tcpFactory = o.m_tcpFactory;
 }
 
-ClickInternetStackHelper &
-ClickInternetStackHelper::operator = (const ClickInternetStackHelper &o)
+ClickInternetStackHelper&
+ClickInternetStackHelper::operator= (const ClickInternetStackHelper& o)
 {
   if (this == &o)
     {
@@ -103,10 +107,10 @@ ClickInternetStackHelper::SetTcp (const std::string tid)
 }
 
 void
-ClickInternetStackHelper::SetTcp (std::string tid, std::string n0, const AttributeValue &v0)
+ClickInternetStackHelper::SetTcp (std::string tid, std::string n0, const AttributeValue& v0)
 {
   m_tcpFactory.SetTypeId (tid);
-  m_tcpFactory.Set (n0,v0);
+  m_tcpFactory.Set (n0, v0);
 }
 
 void
@@ -129,7 +133,7 @@ ClickInternetStackHelper::SetDefines (NodeContainer c, std::map<std::string, std
 {
   for (NodeContainer::Iterator i = c.Begin (); i != c.End (); ++i)
     {
-	  SetDefines (*i, defines);
+      SetDefines (*i, defines);
     }
 }
 
@@ -170,11 +174,12 @@ ClickInternetStackHelper::InstallAll (void) const
 }
 
 void
-ClickInternetStackHelper::CreateAndAggregateObjectFromTypeId (Ptr<Node> node, const std::string typeId)
+ClickInternetStackHelper::CreateAndAggregateObjectFromTypeId (Ptr<Node> node,
+                                                              const std::string typeId)
 {
   ObjectFactory factory;
   factory.SetTypeId (typeId);
-  Ptr<Object> protocol = factory.Create <Object> ();
+  Ptr<Object> protocol = factory.Create<Object> ();
   node->AggregateObject (protocol);
 }
 
@@ -200,7 +205,7 @@ ClickInternetStackHelper::Install (Ptr<Node> node) const
       // Set routing
       Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
       Ptr<Ipv4ClickRouting> ipv4Routing = CreateObject<Ipv4ClickRouting> ();
-      std::map< Ptr<Node>, std::string >::const_iterator it;
+      std::map<Ptr<Node>, std::string>::const_iterator it;
       it = m_nodeToClickFileMap.find (node);
 
       if (it != m_nodeToClickFileMap.end ())
@@ -208,7 +213,7 @@ ClickInternetStackHelper::Install (Ptr<Node> node) const
           ipv4Routing->SetClickFile (it->second);
         }
 
-      std::map<Ptr<Node>, std::map<std::string, std::string> >::const_iterator definesIt;
+      std::map<Ptr<Node>, std::map<std::string, std::string>>::const_iterator definesIt;
       definesIt = m_nodeToDefinesMap.find (node);
       if (definesIt != m_nodeToDefinesMap.end ())
         {
@@ -257,9 +262,8 @@ Ipv4L3ProtocolRxTxSink (Ptr<const Packet> p, Ptr<Ipv4> ipv4, uint32_t interface)
 bool
 ClickInternetStackHelper::PcapHooked (Ptr<Ipv4> ipv4)
 {
-  for (  InterfaceFileMapIpv4::const_iterator i = g_interfaceFileMapIpv4.begin ();
-         i != g_interfaceFileMapIpv4.end ();
-         ++i)
+  for (InterfaceFileMapIpv4::const_iterator i = g_interfaceFileMapIpv4.begin ();
+       i != g_interfaceFileMapIpv4.end (); ++i)
     {
       if ((*i).first.first == ipv4)
         {
@@ -270,7 +274,8 @@ ClickInternetStackHelper::PcapHooked (Ptr<Ipv4> ipv4)
 }
 
 void
-ClickInternetStackHelper::EnablePcapIpv4Internal (std::string prefix, Ptr<Ipv4> ipv4, uint32_t interface, bool explicitFilename)
+ClickInternetStackHelper::EnablePcapIpv4Internal (std::string prefix, Ptr<Ipv4> ipv4,
+                                                  uint32_t interface, bool explicitFilename)
 {
   NS_LOG_FUNCTION (prefix << ipv4 << interface);
 
@@ -310,28 +315,26 @@ ClickInternetStackHelper::EnablePcapIpv4Internal (std::string prefix, Ptr<Ipv4> 
       //
       Ptr<Ipv4L3Protocol> ipv4L3Protocol = ipv4->GetObject<Ipv4L3Protocol> ();
       NS_ASSERT_MSG (ipv4L3Protocol, "ClickInternetStackHelper::EnablePcapIpv4Internal(): "
-                     "m_ipv4Enabled and ipv4L3Protocol inconsistent");
+                                     "m_ipv4Enabled and ipv4L3Protocol inconsistent");
 
-      bool result = ipv4L3Protocol->TraceConnectWithoutContext ("Tx", MakeCallback (&Ipv4L3ProtocolRxTxSink));
+      bool result = ipv4L3Protocol->TraceConnectWithoutContext (
+          "Tx", MakeCallback (&Ipv4L3ProtocolRxTxSink));
       NS_ASSERT_MSG (result == true, "ClickInternetStackHelper::EnablePcapIpv4Internal():  "
-                     "Unable to connect ipv4L3Protocol \"Tx\"");
+                                     "Unable to connect ipv4L3Protocol \"Tx\"");
 
-      result = ipv4L3Protocol->TraceConnectWithoutContext ("Rx", MakeCallback (&Ipv4L3ProtocolRxTxSink));
+      result = ipv4L3Protocol->TraceConnectWithoutContext ("Rx",
+                                                           MakeCallback (&Ipv4L3ProtocolRxTxSink));
       NS_ASSERT_MSG (result == true, "ClickInternetStackHelper::EnablePcapIpv4Internal():  "
-                     "Unable to connect ipv4L3Protocol \"Rx\"");
+                                     "Unable to connect ipv4L3Protocol \"Rx\"");
     }
 
   g_interfaceFileMapIpv4[std::make_pair (ipv4, interface)] = file;
 }
 
 static void
-Ipv4L3ProtocolDropSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ipv4Header const &header,
-  Ptr<const Packet> packet,
-  Ipv4L3Protocol::DropReason reason,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface)
+Ipv4L3ProtocolDropSinkWithoutContext (Ptr<OutputStreamWrapper> stream, Ipv4Header const& header,
+                                      Ptr<const Packet> packet, Ipv4L3Protocol::DropReason reason,
+                                      Ptr<Ipv4> ipv4, uint32_t interface)
 {
   //
   // Since trace sources are independent of interface, if we hook a source
@@ -352,14 +355,10 @@ Ipv4L3ProtocolDropSinkWithoutContext (
 }
 
 static void
-Ipv4L3ProtocolDropSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ipv4Header const &header,
-  Ptr<const Packet> packet,
-  Ipv4L3Protocol::DropReason reason,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface)
+Ipv4L3ProtocolDropSinkWithContext (Ptr<OutputStreamWrapper> stream, std::string context,
+                                   Ipv4Header const& header, Ptr<const Packet> packet,
+                                   Ipv4L3Protocol::DropReason reason, Ptr<Ipv4> ipv4,
+                                   uint32_t interface)
 {
   //
   // Since trace sources are independent of interface, if we hook a source
@@ -377,19 +376,19 @@ Ipv4L3ProtocolDropSinkWithContext (
   Ptr<Packet> p = packet->Copy ();
   p->AddHeader (header);
 #ifdef INTERFACE_CONTEXT
-  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << "(" << interface << ") "
-                        << *p << std::endl;
+  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << "("
+                        << interface << ") " << *p << std::endl;
 #else
-  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << " "  << *p << std::endl;
+  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 #endif
 }
 
 bool
 ClickInternetStackHelper::AsciiHooked (Ptr<Ipv4> ipv4)
 {
-  for (  InterfaceStreamMapIpv4::const_iterator i = g_interfaceStreamMapIpv4.begin ();
-         i != g_interfaceStreamMapIpv4.end ();
-         ++i)
+  for (InterfaceStreamMapIpv4::const_iterator i = g_interfaceStreamMapIpv4.begin ();
+       i != g_interfaceStreamMapIpv4.end (); ++i)
     {
       if ((*i).first.first == ipv4)
         {
@@ -400,12 +399,9 @@ ClickInternetStackHelper::AsciiHooked (Ptr<Ipv4> ipv4)
 }
 
 void
-ClickInternetStackHelper::EnableAsciiIpv4Internal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface,
-  bool explicitFilename)
+ClickInternetStackHelper::EnableAsciiIpv4Internal (Ptr<OutputStreamWrapper> stream,
+                                                   std::string prefix, Ptr<Ipv4> ipv4,
+                                                   uint32_t interface, bool explicitFilename)
 {
   if (!m_ipv4Enabled)
     {
@@ -462,7 +458,8 @@ ClickInternetStackHelper::EnableAsciiIpv4Internal (
           // our Ptr<Ipv4> since they must both be aggregated to the same node.
           //
           Ptr<ArpL3Protocol> arpL3Protocol = ipv4->GetObject<ArpL3Protocol> ();
-          asciiTraceHelper.HookDefaultDropSinkWithoutContext<ArpL3Protocol> (arpL3Protocol, "Drop", theStream);
+          asciiTraceHelper.HookDefaultDropSinkWithoutContext<ArpL3Protocol> (arpL3Protocol, "Drop",
+                                                                             theStream);
 
           //
           // The drop sink for the Ipv4L3Protocol uses a different signature than
@@ -471,11 +468,10 @@ ClickInternetStackHelper::EnableAsciiIpv4Internal (
           // be aggregated to the same node.
           //
           Ptr<Ipv4L3Protocol> ipv4L3Protocol = ipv4->GetObject<Ipv4L3Protocol> ();
-          bool result = ipv4L3Protocol->TraceConnectWithoutContext ("Drop",
-                                                                    MakeBoundCallback (&Ipv4L3ProtocolDropSinkWithoutContext,
-                                                                                       theStream));
+          bool result = ipv4L3Protocol->TraceConnectWithoutContext (
+              "Drop", MakeBoundCallback (&Ipv4L3ProtocolDropSinkWithoutContext, theStream));
           NS_ASSERT_MSG (result == true, "ClickInternetStackHelper::EanableAsciiIpv4Internal():  "
-                         "Unable to connect ipv4L3Protocol \"Drop\"");
+                                         "Unable to connect ipv4L3Protocol \"Drop\"");
         }
 
       g_interfaceStreamMapIpv4[std::make_pair (ipv4, interface)] = theStream;
@@ -506,7 +502,8 @@ ClickInternetStackHelper::EnableAsciiIpv4Internal (
       // functions that are always there waiting for just such a case.
       //
       oss << "/NodeList/" << node->GetId () << "/$ns3::ArpL3Protocol/Drop";
-      Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
+      Config::Connect (oss.str (),
+                       MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
 
       //
       // This has all kinds of parameters coming with, so we have to cook up our

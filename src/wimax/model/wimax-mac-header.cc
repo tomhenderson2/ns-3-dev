@@ -21,19 +21,20 @@
  */
 
 #include "wimax-mac-header.h"
+
 #include "crc8.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (MacHeaderType);
 
 MacHeaderType::MacHeaderType (void)
-  : m_type (0)
+    : m_type (0)
 {
 }
 
 MacHeaderType::MacHeaderType (uint8_t type)
-  : m_type (type)
+    : m_type (type)
 {
 }
 
@@ -63,33 +64,37 @@ TypeId
 MacHeaderType::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MacHeaderType")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<MacHeaderType> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<MacHeaderType> ();
   return tid;
 }
 
-TypeId MacHeaderType::GetInstanceTypeId (void) const
+TypeId
+MacHeaderType::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void MacHeaderType::Print (std::ostream &os) const
+void
+MacHeaderType::Print (std::ostream& os) const
 {
-  os << " header type = " << (uint32_t) m_type;
+  os << " header type = " << (uint32_t)m_type;
 }
 
-uint32_t MacHeaderType::GetSerializedSize (void) const
+uint32_t
+MacHeaderType::GetSerializedSize (void) const
 {
   return 0;
 }
 
-void MacHeaderType::Serialize (Buffer::Iterator start) const
+void
+MacHeaderType::Serialize (Buffer::Iterator start) const
 {
 }
 
-uint32_t MacHeaderType::Deserialize (Buffer::Iterator start)
+uint32_t
+MacHeaderType::Deserialize (Buffer::Iterator start)
 {
   return 0;
 }
@@ -99,13 +104,13 @@ uint32_t MacHeaderType::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (GenericMacHeader);
 
 GenericMacHeader::GenericMacHeader (void)
-  : m_ht (0),
-    m_ec (0),
-    m_type (0),
-    m_ci (0),
-    m_eks (0),
-    m_len (0),
-    m_cid (Cid ())
+    : m_ht (0)
+    , m_ec (0)
+    , m_type (0)
+    , m_ci (0)
+    , m_eks (0)
+    , m_len (0)
+    , m_cid (Cid ())
 {
   m_esf = 0;
   m_hcs = 0;
@@ -117,121 +122,142 @@ GenericMacHeader::~GenericMacHeader (void)
 {
 }
 
-void GenericMacHeader::SetHt (uint8_t ht)
+void
+GenericMacHeader::SetHt (uint8_t ht)
 {
   m_ht = ht;
 }
 
-void GenericMacHeader::SetEc (uint8_t ec)
+void
+GenericMacHeader::SetEc (uint8_t ec)
 {
   m_ec = ec;
 }
 
-void GenericMacHeader::SetType (uint8_t type)
+void
+GenericMacHeader::SetType (uint8_t type)
 {
   m_type = type;
 }
 
-void GenericMacHeader::SetCi (uint8_t ci)
+void
+GenericMacHeader::SetCi (uint8_t ci)
 {
   m_ci = ci;
 }
 
-void GenericMacHeader::SetEks (uint8_t eks)
+void
+GenericMacHeader::SetEks (uint8_t eks)
 {
   m_eks = eks;
 }
 
-void GenericMacHeader::SetLen (uint16_t len)
+void
+GenericMacHeader::SetLen (uint16_t len)
 {
   m_len = len;
 }
 
-void GenericMacHeader::SetCid (Cid cid)
+void
+GenericMacHeader::SetCid (Cid cid)
 {
   m_cid = cid;
 }
 
-void GenericMacHeader::SetHcs (uint8_t hcs)
+void
+GenericMacHeader::SetHcs (uint8_t hcs)
 {
   m_hcs = hcs;
 }
 
-uint8_t GenericMacHeader::GetHt (void) const
+uint8_t
+GenericMacHeader::GetHt (void) const
 {
   return m_ht;
 }
 
-uint8_t GenericMacHeader::GetEc (void) const
+uint8_t
+GenericMacHeader::GetEc (void) const
 {
   return m_ec;
 }
 
-uint8_t GenericMacHeader::GetType (void) const
+uint8_t
+GenericMacHeader::GetType (void) const
 {
   return m_type;
 }
 
-uint8_t GenericMacHeader::GetCi (void) const
+uint8_t
+GenericMacHeader::GetCi (void) const
 {
   return m_ci;
 }
 
-uint8_t GenericMacHeader::GetEks (void) const
+uint8_t
+GenericMacHeader::GetEks (void) const
 {
   return m_eks;
 }
 
-uint16_t GenericMacHeader::GetLen (void) const
+uint16_t
+GenericMacHeader::GetLen (void) const
 {
   return m_len;
 }
 
-Cid GenericMacHeader::GetCid (void) const
+Cid
+GenericMacHeader::GetCid (void) const
 {
   return m_cid;
 }
 
-uint8_t GenericMacHeader::GetHcs (void) const
+uint8_t
+GenericMacHeader::GetHcs (void) const
 {
   return m_hcs;
 }
 
-std::string GenericMacHeader::GetName (void) const
+std::string
+GenericMacHeader::GetName (void) const
 {
   return "Generic Mac Header";
 }
 
-TypeId GenericMacHeader::GetTypeId (void)
+TypeId
+GenericMacHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GenericMacHeader")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<GenericMacHeader> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<GenericMacHeader> ();
   return tid;
 }
 
-TypeId GenericMacHeader::GetInstanceTypeId (void) const
+TypeId
+GenericMacHeader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void GenericMacHeader::Print (std::ostream &os) const
+void
+GenericMacHeader::Print (std::ostream& os) const
 {
-  os << " ec (encryption control) = " << (uint32_t) m_ec << ", type = " << (uint32_t) m_type
-     << ", ci (crc indicator) = " << (uint32_t) m_ci << ", eks (encryption key sequence) = " << (uint32_t) m_eks
-     << ", len (length) = " << m_len << ", cid = " << m_cid << ", hcs (header check sequence) = " << (uint32_t) m_hcs;
+  os << " ec (encryption control) = " << (uint32_t)m_ec << ", type = " << (uint32_t)m_type
+     << ", ci (crc indicator) = " << (uint32_t)m_ci
+     << ", eks (encryption key sequence) = " << (uint32_t)m_eks << ", len (length) = " << m_len
+     << ", cid = " << m_cid << ", hcs (header check sequence) = " << (uint32_t)m_hcs;
 }
 
-uint32_t GenericMacHeader::GetSerializedSize (void) const
+uint32_t
+GenericMacHeader::GetSerializedSize (void) const
 {
   return 6;
 }
 
-void GenericMacHeader::Serialize (Buffer::Iterator start) const
+void
+GenericMacHeader::Serialize (Buffer::Iterator start) const
 {
-
   /*
    * AI:Serialize function according to the
    * IEEE 8002.16e.
@@ -246,23 +272,22 @@ void GenericMacHeader::Serialize (Buffer::Iterator start) const
   memset (headerBuffer, 0, 6);
 
   headerBuffer[0] = ((m_ht << 7) & 0x80) | ((m_ec << 6) & 0x40) | (m_type & 0x3F);
-  headerBuffer[1] = ((m_esf << 7) & 0x80) | ((m_ci << 6) & 0x40) | ((m_eks << 4) & 0x30) | ((m_rsv1 << 3) & 0x08)
-    | (((uint8_t)(m_len >> 8)) & 0x07);
-  headerBuffer[2] = (uint8_t)(m_len);
-  headerBuffer[3] = (uint8_t)(m_cid.GetIdentifier () >> 8);
-  headerBuffer[4] = (uint8_t)(m_cid.GetIdentifier ());
+  headerBuffer[1] = ((m_esf << 7) & 0x80) | ((m_ci << 6) & 0x40) | ((m_eks << 4) & 0x30)
+                    | ((m_rsv1 << 3) & 0x08) | (((uint8_t) (m_len >> 8)) & 0x07);
+  headerBuffer[2] = (uint8_t) (m_len);
+  headerBuffer[3] = (uint8_t) (m_cid.GetIdentifier () >> 8);
+  headerBuffer[4] = (uint8_t) (m_cid.GetIdentifier ());
   uint8_t crc = CRC8Calculate (headerBuffer, 5);
   headerBuffer[5] = crc;
   for (int j = 0; j < 6; j++)
     {
       i.WriteU8 (headerBuffer[j]);
     }
-
 }
 
-uint32_t GenericMacHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+GenericMacHeader::Deserialize (Buffer::Iterator start)
 {
-
   /*
    * AI:Deserialize function according to the
    * IEEE 8002.16e.
@@ -297,7 +322,8 @@ uint32_t GenericMacHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-bool GenericMacHeader::check_hcs (void) const
+bool
+GenericMacHeader::check_hcs (void) const
 {
   return (m_hcs == c_hcs);
 }
@@ -307,12 +333,12 @@ bool GenericMacHeader::check_hcs (void) const
 NS_OBJECT_ENSURE_REGISTERED (BandwidthRequestHeader);
 
 BandwidthRequestHeader::BandwidthRequestHeader (void)
-  : m_ht (1),
-    m_ec (0),
-    m_type (0),
-    m_br (0),
-    m_cid (Cid ()),
-    m_hcs (0)
+    : m_ht (1)
+    , m_ec (0)
+    , m_type (0)
+    , m_br (0)
+    , m_cid (Cid ())
+    , m_hcs (0)
 {
 }
 
@@ -320,95 +346,111 @@ BandwidthRequestHeader::~BandwidthRequestHeader (void)
 {
 }
 
-void BandwidthRequestHeader::SetHt (uint8_t ht)
+void
+BandwidthRequestHeader::SetHt (uint8_t ht)
 {
   m_ht = ht;
 }
 
-void BandwidthRequestHeader::SetEc (uint8_t ec)
+void
+BandwidthRequestHeader::SetEc (uint8_t ec)
 {
   m_ec = ec;
 }
 
-void BandwidthRequestHeader::SetType (uint8_t type)
+void
+BandwidthRequestHeader::SetType (uint8_t type)
 {
   m_type = type;
 }
 
-void BandwidthRequestHeader::SetBr (uint32_t br)
+void
+BandwidthRequestHeader::SetBr (uint32_t br)
 {
   m_br = br;
 }
 
-void BandwidthRequestHeader::SetCid (Cid cid)
+void
+BandwidthRequestHeader::SetCid (Cid cid)
 {
   m_cid = cid;
 }
 
-void BandwidthRequestHeader::SetHcs (uint8_t hcs)
+void
+BandwidthRequestHeader::SetHcs (uint8_t hcs)
 {
   m_hcs = hcs;
 }
 
-uint8_t BandwidthRequestHeader::GetHt (void) const
+uint8_t
+BandwidthRequestHeader::GetHt (void) const
 {
   return m_ht;
 }
 
-uint8_t BandwidthRequestHeader::GetEc (void) const
+uint8_t
+BandwidthRequestHeader::GetEc (void) const
 {
   return m_ec;
 }
 
-uint8_t BandwidthRequestHeader::GetType (void) const
+uint8_t
+BandwidthRequestHeader::GetType (void) const
 {
   return m_type;
 }
 
-uint32_t BandwidthRequestHeader::GetBr (void) const
+uint32_t
+BandwidthRequestHeader::GetBr (void) const
 {
   return m_br;
 }
 
-Cid BandwidthRequestHeader::GetCid (void) const
+Cid
+BandwidthRequestHeader::GetCid (void) const
 {
   return m_cid;
 }
 
-uint8_t BandwidthRequestHeader::GetHcs (void) const
+uint8_t
+BandwidthRequestHeader::GetHcs (void) const
 {
   return m_hcs;
 }
 
-std::string BandwidthRequestHeader::GetName (void) const
+std::string
+BandwidthRequestHeader::GetName (void) const
 {
   return "Bandwidth Request Header";
 }
 
-TypeId BandwidthRequestHeader::GetTypeId (void)
+TypeId
+BandwidthRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BandwidthRequestHeader")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<BandwidthRequestHeader> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<BandwidthRequestHeader> ();
   return tid;
 }
 
-TypeId BandwidthRequestHeader::GetInstanceTypeId (void) const
+TypeId
+BandwidthRequestHeader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void BandwidthRequestHeader::Print (std::ostream &os) const
+void
+BandwidthRequestHeader::Print (std::ostream& os) const
 {
-  os << " ec (encryption control) = " << (uint32_t) m_ec << ", type = " << (uint32_t) m_type
+  os << " ec (encryption control) = " << (uint32_t)m_ec << ", type = " << (uint32_t)m_type
      << ", br (bandwidth request) = " << m_br << ", cid = ";
   m_cid.GetIdentifier ();
-  os << ", hcs (header check sequence) = " << (uint32_t) m_hcs;
+  os << ", hcs (header check sequence) = " << (uint32_t)m_hcs;
 }
 
-uint32_t BandwidthRequestHeader::GetSerializedSize (void) const
+uint32_t
+BandwidthRequestHeader::GetSerializedSize (void) const
 {
   /*
    * The size of the BandwidthRequest mac header is always 6 bytes
@@ -416,9 +458,9 @@ uint32_t BandwidthRequestHeader::GetSerializedSize (void) const
   return 6;
 }
 
-void BandwidthRequestHeader::Serialize (Buffer::Iterator start) const
+void
+BandwidthRequestHeader::Serialize (Buffer::Iterator start) const
 {
-
   /*
    * AI:Serialize function according to the
    * IEEE 8002.16e.
@@ -429,14 +471,14 @@ void BandwidthRequestHeader::Serialize (Buffer::Iterator start) const
 
   Buffer::Iterator i = start;
   uint8_t headerBuffer[6];
-  uint8_t br_msb1 = (((uint32_t) m_br) >> 16) & 0x00000007;
-  uint8_t br_msb2 = (((uint32_t) m_br) >> 8) & 0x000000FF;
+  uint8_t br_msb1 = (((uint32_t)m_br) >> 16) & 0x00000007;
+  uint8_t br_msb2 = (((uint32_t)m_br) >> 8) & 0x000000FF;
   uint8_t br_lsb = m_br & 0x000000FF;
   headerBuffer[0] = ((m_ht << 7) & 0x80) | ((m_ec << 6) & 0x40) | ((m_type << 3) & 0x38) | br_msb1;
   headerBuffer[1] = br_msb2;
   headerBuffer[2] = br_lsb;
-  headerBuffer[3] = (uint8_t)((m_cid.GetIdentifier () >> 8) & 0x00FF);
-  headerBuffer[4] = (uint8_t)(m_cid.GetIdentifier () & 0x00FF);
+  headerBuffer[3] = (uint8_t) ((m_cid.GetIdentifier () >> 8) & 0x00FF);
+  headerBuffer[4] = (uint8_t) (m_cid.GetIdentifier () & 0x00FF);
   headerBuffer[5] = CRC8Calculate (headerBuffer, 5);
 
   for (int j = 0; j < 6; j++)
@@ -445,9 +487,9 @@ void BandwidthRequestHeader::Serialize (Buffer::Iterator start) const
     }
 }
 
-uint32_t BandwidthRequestHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+BandwidthRequestHeader::Deserialize (Buffer::Iterator start)
 {
-
   /*
    * AI:Deserialize function according to the
    * IEEE 8002.16e.
@@ -470,7 +512,7 @@ uint32_t BandwidthRequestHeader::Deserialize (Buffer::Iterator start)
   uint32_t br_msb1 = headerBuffer[0] & 0x00000007;
   uint32_t br_msb2 = headerBuffer[1] & 0x000000FF;
   uint32_t br_lsb = headerBuffer[2] & 0x000000FF;
-  m_br = ((uint32_t) br_msb1 << 14) | ((uint32_t) br_msb2 << 8) | br_lsb;
+  m_br = ((uint32_t)br_msb1 << 14) | ((uint32_t)br_msb2 << 8) | br_lsb;
   uint16_t cidmsb = headerBuffer[3];
   uint16_t cidlsb = headerBuffer[4];
   uint16_t cid = ((cidmsb << 8) & 0xFF00) | (cidlsb & 0x00FF);
@@ -479,10 +521,10 @@ uint32_t BandwidthRequestHeader::Deserialize (Buffer::Iterator start)
   c_hcs = CRC8Calculate (headerBuffer, 5);
 
   return i.GetDistanceFrom (start);
-
 }
 
-bool BandwidthRequestHeader::check_hcs (void) const
+bool
+BandwidthRequestHeader::check_hcs (void) const
 {
   return (m_hcs == c_hcs);
 }
@@ -492,9 +534,9 @@ bool BandwidthRequestHeader::check_hcs (void) const
 NS_OBJECT_ENSURE_REGISTERED (GrantManagementSubheader);
 
 GrantManagementSubheader::GrantManagementSubheader (void)
-  : m_si (0),
-    m_pm (0),
-    m_pbr (0)
+    : m_si (0)
+    , m_pm (0)
+    , m_pbr (0)
 {
 }
 
@@ -502,68 +544,79 @@ GrantManagementSubheader::~GrantManagementSubheader (void)
 {
 }
 
-void GrantManagementSubheader::SetSi (uint8_t si)
+void
+GrantManagementSubheader::SetSi (uint8_t si)
 {
   m_si = si;
 }
 
-void GrantManagementSubheader::SetPm (uint8_t pm)
+void
+GrantManagementSubheader::SetPm (uint8_t pm)
 {
   m_pm = pm;
 }
 
-void GrantManagementSubheader::SetPbr (uint16_t pbr)
+void
+GrantManagementSubheader::SetPbr (uint16_t pbr)
 {
   m_pbr = pbr;
 }
 
-uint8_t GrantManagementSubheader::GetSi (void) const
+uint8_t
+GrantManagementSubheader::GetSi (void) const
 {
   return m_si;
 }
 
-uint8_t GrantManagementSubheader::GetPm (void) const
+uint8_t
+GrantManagementSubheader::GetPm (void) const
 {
   return m_pm;
 }
 
-uint16_t GrantManagementSubheader::GetPbr (void) const
+uint16_t
+GrantManagementSubheader::GetPbr (void) const
 {
   return m_pbr;
 }
 
-std::string GrantManagementSubheader::GetName (void) const
+std::string
+GrantManagementSubheader::GetName (void) const
 {
   return "Grant Management Subheader";
 }
 
-TypeId GrantManagementSubheader::GetTypeId (void)
+TypeId
+GrantManagementSubheader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GrantManagementSubheader")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<GrantManagementSubheader> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<GrantManagementSubheader> ();
   return tid;
 }
 
-TypeId GrantManagementSubheader::GetInstanceTypeId (void) const
+TypeId
+GrantManagementSubheader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void GrantManagementSubheader::Print (std::ostream &os) const
+void
+GrantManagementSubheader::Print (std::ostream& os) const
 {
-  os << " si (slip indicator) = " << (uint32_t) m_si << ", pm (poll me) = " << (uint32_t) m_pm
+  os << " si (slip indicator) = " << (uint32_t)m_si << ", pm (poll me) = " << (uint32_t)m_pm
      << ", pbr (piggyback request) = " << m_pbr;
 }
 
-uint32_t GrantManagementSubheader::GetSerializedSize (void) const
+uint32_t
+GrantManagementSubheader::GetSerializedSize (void) const
 {
   return 1 + 1 + 2;
 }
 
-void GrantManagementSubheader::Serialize (Buffer::Iterator start) const
+void
+GrantManagementSubheader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
   i.WriteU8 (m_si);
@@ -571,7 +624,8 @@ void GrantManagementSubheader::Serialize (Buffer::Iterator start) const
   i.WriteU16 (m_pbr);
 }
 
-uint32_t GrantManagementSubheader::Deserialize (Buffer::Iterator start)
+uint32_t
+GrantManagementSubheader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   m_si = i.ReadU8 ();
@@ -586,8 +640,8 @@ uint32_t GrantManagementSubheader::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (FragmentationSubheader);
 
 FragmentationSubheader::FragmentationSubheader (void)
-  : m_fc (0),
-    m_fsn (0)
+    : m_fc (0)
+    , m_fsn (0)
 {
 }
 
@@ -619,7 +673,6 @@ FragmentationSubheader::GetFsn (void) const
   return m_fsn;
 }
 
-
 std::string
 FragmentationSubheader::GetName (void) const
 {
@@ -630,10 +683,9 @@ TypeId
 FragmentationSubheader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FragmentationSubheader")
-    .SetParent<Header> ()
-    .SetGroupName("Wimax")
-    .AddConstructor<FragmentationSubheader> ()
-    ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<FragmentationSubheader> ();
   return tid;
 }
 
@@ -644,10 +696,10 @@ FragmentationSubheader::GetInstanceTypeId (void) const
 }
 
 void
-FragmentationSubheader::Print (std::ostream &os) const
+FragmentationSubheader::Print (std::ostream& os) const
 {
-  os << " fc (fragment control) = " << (uint32_t) m_fc << ", fsn (fragmentation sequence number) = "
-     << (uint32_t) m_fsn << "\n";
+  os << " fc (fragment control) = " << (uint32_t)m_fc
+     << ", fsn (fragmentation sequence number) = " << (uint32_t)m_fsn << "\n";
 }
 
 uint32_t

@@ -19,13 +19,14 @@
 #ifndef ATTRIBUTE_ITERATOR_H
 #define ATTRIBUTE_ITERATOR_H
 
-#include "ns3/ptr.h"
-#include "ns3/object.h"
 #include "ns3/object-ptr-container.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
+
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup configstore
  *
@@ -42,12 +43,14 @@ public:
    * Start the process of iterating all objects from the root namespace object
    */
   void Iterate (void);
+
 protected:
   /**
    * Get the current attribute path
    * \returns the current path string
    */
   std::string GetCurrentPath (void) const;
+
 private:
   /**
    * This method visits and performs a config-store action (such as saving
@@ -76,7 +79,8 @@ private:
    * \param name the attribute name provided
    * \param [in] value Ptr to the ns3::Object pointed to by the attribute
    */
-  virtual void DoStartVisitPointerAttribute (Ptr<Object> object, std::string name, Ptr<Object> value);
+  virtual void DoStartVisitPointerAttribute (Ptr<Object> object, std::string name,
+                                             Ptr<Object> value);
   /**
    * End the visit to the attribute of type ns3::PointerValue.
    */
@@ -91,7 +95,8 @@ private:
    * \param name the attribute name provided
    * \param [in] vector the ObjectPtrContainerValue corresponding to the named attribute
    */
-  virtual void DoStartVisitArrayAttribute (Ptr<Object> object, std::string name, const ObjectPtrContainerValue &vector);
+  virtual void DoStartVisitArrayAttribute (Ptr<Object> object, std::string name,
+                                           const ObjectPtrContainerValue& vector);
   /**
    * End the visit to the attribute of type ns3::ObjectVectorValue.
    */
@@ -102,7 +107,8 @@ private:
    * \param index the index into the array
    * \param [in] item the array item to visit
    */
-  virtual void DoStartVisitArrayItem (const ObjectPtrContainerValue &vector, uint32_t index, Ptr<Object> item);
+  virtual void DoStartVisitArrayItem (const ObjectPtrContainerValue& vector, uint32_t index,
+                                      Ptr<Object> item);
   /**
    * End the visit to the array item
    */
@@ -164,7 +170,8 @@ private:
    * \param name the attribute name provided
    * \param [in] vector the ObjectPtrContainerValue corresponding to the named attribute
    */
-  void StartVisitArrayAttribute (Ptr<Object> object, std::string name, const ObjectPtrContainerValue &vector);
+  void StartVisitArrayAttribute (Ptr<Object> object, std::string name,
+                                 const ObjectPtrContainerValue& vector);
   /**
    * End the visit to the attribute of type ns3::ObjectVectorValue.
    */
@@ -175,14 +182,14 @@ private:
    * \param index the index into the array
    * \param [in] item the array item to visit
    */
-  void StartVisitArrayItem (const ObjectPtrContainerValue &vector, uint32_t index, Ptr<Object> item);
+  void StartVisitArrayItem (const ObjectPtrContainerValue& vector, uint32_t index,
+                            Ptr<Object> item);
   /**
    * End the visit to the array item
    */
   void EndVisitArrayItem (void);
 
-
-  std::vector<Ptr<Object> > m_examined; ///< list of attributes examined
+  std::vector<Ptr<Object>> m_examined; ///< list of attributes examined
   std::vector<std::string> m_currentPath; ///< current attribute path
 };
 

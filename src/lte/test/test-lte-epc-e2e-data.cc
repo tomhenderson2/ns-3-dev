@@ -18,36 +18,31 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/lte-helper.h"
-#include "ns3/point-to-point-epc-helper.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/udp-client-server-helper.h"
-#include "ns3/udp-echo-helper.h"
-#include "ns3/point-to-point-helper.h"
+#include "ns3/abort.h"
+#include "ns3/boolean.h"
+#include "ns3/double.h"
+#include "ns3/inet-socket-address.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/inet-socket-address.h"
+#include "ns3/log.h"
+#include "ns3/lte-helper.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/packet-sink-helper.h"
 #include "ns3/packet-sink.h"
+#include "ns3/point-to-point-epc-helper.h"
+#include "ns3/point-to-point-helper.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/udp-client-server-helper.h"
+#include "ns3/udp-echo-helper.h"
+#include "ns3/uinteger.h"
+
 #include <ns3/ipv4-static-routing-helper.h>
 #include <ns3/ipv4-static-routing.h>
-#include "ns3/boolean.h"
-#include "ns3/uinteger.h"
-#include "ns3/double.h"
-#include "ns3/abort.h"
-#include "ns3/mobility-helper.h"
-
-
-
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LteEpcE2eData");
-
 
 /**
  * \ingroup lte-test
@@ -77,10 +72,10 @@ struct BearerTestData
   Ptr<Application> ulClientApp; ///< the UL client app
 };
 
-  BearerTestData::BearerTestData (uint32_t n, uint32_t s, double i)
-  : numPkts (n),
-    pktSize (s),
-    interPacketInterval (Seconds (i))
+BearerTestData::BearerTestData (uint32_t n, uint32_t s, double i)
+    : numPkts (n)
+    , pktSize (s)
+    , interPacketInterval (Seconds (i))
 {
 }
 
@@ -95,7 +90,6 @@ struct EnbTestData
 {
   std::vector<UeTestData> ues; ///< the list of UEs
 };
-
 
 /**
  * \ingroup lte-test
@@ -122,10 +116,9 @@ private:
   std::vector<EnbTestData> m_enbTestData; ///< the ENB test data
 };
 
-
 LteEpcE2eDataTestCase::LteEpcE2eDataTestCase (std::string name, std::vector<EnbTestData> v)
-  : TestCase (name),
-    m_enbTestData (v)
+    : TestCase (name)
+    , m_enbTestData (v)
 {
   NS_LOG_FUNCTION (this << name);
 }
@@ -143,15 +136,16 @@ LteEpcE2eDataTestCase::DoRun ()
   Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (false));
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (true));
 
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlPdcpOutputFilename", StringValue (CreateTempDirFilename ("DlPdcpStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlPdcpOutputFilename", StringValue (CreateTempDirFilename ("UlPdcpStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlPdcpOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlPdcpStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlPdcpOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlPdcpStats.txt")));
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
 
-  lteHelper->SetAttribute("PathlossModel",
-                          StringValue("ns3::FriisPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisPropagationLossModel"));
 
   // allow jumbo frames on the S1-U link
   epcHelper->SetAttribute ("S1uLinkMtu", UintegerValue (30000));
@@ -178,23 +172,21 @@ LteEpcE2eDataTestCase::DoRun ()
 
   // setup default gateway for the remote hosts
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
 
   // hardcoded UE addresses for now
-  remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.255.255.0"), 1);
-
+  remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.255.255.0"),
+                                              1);
 
   NodeContainer enbs;
   enbs.Create (m_enbTestData.size ());
   MobilityHelper enbMobility;
   enbMobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  enbMobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (10000.0),
-                                 "DeltaY", DoubleValue (10000.0),
-                                 "GridWidth", UintegerValue (3),
-                                 "LayoutType", StringValue ("RowFirst"));
+  enbMobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (0.0), "MinY",
+                                    DoubleValue (0.0), "DeltaX", DoubleValue (10000.0), "DeltaY",
+                                    DoubleValue (10000.0), "GridWidth", UintegerValue (3),
+                                    "LayoutType", StringValue ("RowFirst"));
   enbMobility.Install (enbs);
   NetDeviceContainer enbLteDevs = lteHelper->InstallEnbDevice (enbs);
   NetDeviceContainer::Iterator enbLteDevIt = enbLteDevs.Begin ();
@@ -202,21 +194,17 @@ LteEpcE2eDataTestCase::DoRun ()
   uint16_t ulPort = 1000;
 
   for (std::vector<EnbTestData>::iterator enbit = m_enbTestData.begin ();
-       enbit < m_enbTestData.end ();
-       ++enbit, ++enbLteDevIt)
+       enbit < m_enbTestData.end (); ++enbit, ++enbLteDevIt)
     {
-      NS_ABORT_IF (enbLteDevIt ==  enbLteDevs.End ());
-
-
+      NS_ABORT_IF (enbLteDevIt == enbLteDevs.End ());
 
       NodeContainer ues;
       ues.Create (enbit->ues.size ());
       Vector enbPosition = (*enbLteDevIt)->GetNode ()->GetObject<MobilityModel> ()->GetPosition ();
       MobilityHelper ueMobility;
-      ueMobility.SetPositionAllocator ("ns3::UniformDiscPositionAllocator",
-                                        "X", DoubleValue (enbPosition.x),
-                                        "Y", DoubleValue (enbPosition.y),
-                                        "rho", DoubleValue (100.0));
+      ueMobility.SetPositionAllocator ("ns3::UniformDiscPositionAllocator", "X",
+                                       DoubleValue (enbPosition.x), "Y",
+                                       DoubleValue (enbPosition.y), "rho", DoubleValue (100.0));
       ueMobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
       ueMobility.Install (ues);
       NetDeviceContainer ueLteDevs = lteHelper->InstallUeDevice (ues);
@@ -228,18 +216,17 @@ LteEpcE2eDataTestCase::DoRun ()
       // assign IP address to UEs, and install applications
       for (uint32_t u = 0; u < ues.GetN (); ++u)
         {
-
           Ptr<Node> ue = ues.Get (u);
           Ptr<NetDevice> ueLteDevice = ueLteDevs.Get (u);
-          Ipv4InterfaceContainer ueIpIface = epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueLteDevice));
+          Ipv4InterfaceContainer ueIpIface
+              = epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueLteDevice));
           // set the default gateway for the UE
-          Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
+          Ptr<Ipv4StaticRouting> ueStaticRouting
+              = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
           ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
-
 
           // we can now attach the UE, which will also activate the default EPS bearer
           lteHelper->Attach (ueLteDevice, *enbLteDevIt);
-
 
           uint16_t dlPort = 2000;
           for (uint32_t b = 0; b < enbit->ues.at (u).bearers.size (); ++b)
@@ -248,7 +235,8 @@ LteEpcE2eDataTestCase::DoRun ()
 
               { // Downlink
                 ++dlPort;
-                PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+                PacketSinkHelper packetSinkHelper (
+                    "ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
                 ApplicationContainer apps = packetSinkHelper.Install (ue);
                 apps.Start (Seconds (0.04));
                 bearerTestData.dlServerApp = apps.Get (0)->GetObject<PacketSink> ();
@@ -264,7 +252,8 @@ LteEpcE2eDataTestCase::DoRun ()
 
               { // Uplink
                 ++ulPort;
-                PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+                PacketSinkHelper packetSinkHelper (
+                    "ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
                 ApplicationContainer apps = packetSinkHelper.Install (remoteHost);
                 apps.Start (Seconds (0.8));
                 bearerTestData.ulServerApp = apps.Get (0)->GetObject<PacketSink> ();
@@ -294,14 +283,12 @@ LteEpcE2eDataTestCase::DoRun ()
               lteHelper->ActivateDedicatedEpsBearer (ueLteDevice, epsBearer, tft);
             }
         }
-
     }
 
   Config::Set ("/NodeList/*/DeviceList/*/LteEnbRrc/UeMap/*/RadioBearerMap/*/LteRlc/MaxTxBufferSize",
                UintegerValue (2 * 1024 * 1024));
   Config::Set ("/NodeList/*/DeviceList/*/LteUeRrc/RadioBearerMap/*/LteRlc/MaxTxBufferSize",
                UintegerValue (2 * 1024 * 1024));
-
 
   double statsStartTime = 0.040; // need to allow for RRC connection establishment + SRS
   double statsDuration = 2.0;
@@ -311,28 +298,27 @@ LteEpcE2eDataTestCase::DoRun ()
   lteHelper->GetPdcpStats ()->SetAttribute ("StartTime", TimeValue (Seconds (statsStartTime)));
   lteHelper->GetPdcpStats ()->SetAttribute ("EpochDuration", TimeValue (Seconds (statsDuration)));
 
-
   Simulator::Stop (Seconds (statsStartTime + statsDuration - 0.0001));
   Simulator::Run ();
 
   uint64_t imsiCounter = 0;
 
   for (std::vector<EnbTestData>::iterator enbit = m_enbTestData.begin ();
-       enbit < m_enbTestData.end ();
-       ++enbit)
+       enbit < m_enbTestData.end (); ++enbit)
     {
-      for (std::vector<UeTestData>::iterator ueit = enbit->ues.begin ();
-           ueit < enbit->ues.end ();
+      for (std::vector<UeTestData>::iterator ueit = enbit->ues.begin (); ueit < enbit->ues.end ();
            ++ueit)
         {
           uint64_t imsi = ++imsiCounter;
           for (uint32_t b = 0; b < ueit->bearers.size (); ++b)
             {
               // LCID 0, 1, 2 are for SRBs
-              // LCID 3 is (at the moment) the Default EPS bearer, and is unused in this test program
-              uint8_t lcid = b+4;
+              // LCID 3 is (at the moment) the Default EPS bearer, and is unused in this test
+              // program
+              uint8_t lcid = b + 4;
               uint32_t expectedPkts = ueit->bearers.at (b).numPkts;
-              uint32_t expectedBytes = (ueit->bearers.at (b).numPkts) * (ueit->bearers.at (b).pktSize);
+              uint32_t expectedBytes
+                  = (ueit->bearers.at (b).numPkts) * (ueit->bearers.at (b).pktSize);
               uint32_t txPktsPdcpDl = lteHelper->GetPdcpStats ()->GetDlTxPackets (imsi, lcid);
               uint32_t rxPktsPdcpDl = lteHelper->GetPdcpStats ()->GetDlRxPackets (imsi, lcid);
               uint32_t txPktsPdcpUl = lteHelper->GetPdcpStats ()->GetUlTxPackets (imsi, lcid);
@@ -340,26 +326,23 @@ LteEpcE2eDataTestCase::DoRun ()
               uint32_t rxBytesDl = ueit->bearers.at (b).dlServerApp->GetTotalRx ();
               uint32_t rxBytesUl = ueit->bearers.at (b).ulServerApp->GetTotalRx ();
 
+              NS_TEST_ASSERT_MSG_EQ (txPktsPdcpDl, expectedPkts,
+                                     "wrong TX PDCP packets in downlink for IMSI="
+                                         << imsi << " LCID=" << (uint16_t)lcid);
 
-              NS_TEST_ASSERT_MSG_EQ (txPktsPdcpDl,
-                                     expectedPkts,
-                                     "wrong TX PDCP packets in downlink for IMSI=" << imsi << " LCID=" << (uint16_t) lcid);
+              NS_TEST_ASSERT_MSG_EQ (rxPktsPdcpDl, expectedPkts,
+                                     "wrong RX PDCP packets in downlink for IMSI="
+                                         << imsi << " LCID=" << (uint16_t)lcid);
+              NS_TEST_ASSERT_MSG_EQ (txPktsPdcpUl, expectedPkts,
+                                     "wrong TX PDCP packets in uplink for IMSI=" << imsi << " LCID="
+                                                                                 << (uint16_t)lcid);
+              NS_TEST_ASSERT_MSG_EQ (rxPktsPdcpUl, expectedPkts,
+                                     "wrong RX PDCP packets in uplink for IMSI=" << imsi << " LCID="
+                                                                                 << (uint16_t)lcid);
 
-              NS_TEST_ASSERT_MSG_EQ (rxPktsPdcpDl,
-                                     expectedPkts,
-                                     "wrong RX PDCP packets in downlink for IMSI=" << imsi << " LCID=" << (uint16_t) lcid);
-              NS_TEST_ASSERT_MSG_EQ (txPktsPdcpUl,
-                                     expectedPkts,
-                                     "wrong TX PDCP packets in uplink for IMSI=" << imsi << " LCID=" << (uint16_t) lcid);
-              NS_TEST_ASSERT_MSG_EQ (rxPktsPdcpUl,
-                                     expectedPkts,
-                                     "wrong RX PDCP packets in uplink for IMSI=" << imsi << " LCID=" << (uint16_t) lcid);
-
-              NS_TEST_ASSERT_MSG_EQ (rxBytesDl,
-                                     expectedBytes,
+              NS_TEST_ASSERT_MSG_EQ (rxBytesDl, expectedBytes,
                                      "wrong total received bytes in downlink");
-              NS_TEST_ASSERT_MSG_EQ (rxBytesUl,
-                                     expectedBytes,
+              NS_TEST_ASSERT_MSG_EQ (rxBytesUl, expectedBytes,
                                      "wrong total received bytes in uplink");
             }
         }
@@ -367,10 +350,6 @@ LteEpcE2eDataTestCase::DoRun ()
 
   Simulator::Destroy ();
 }
-
-
-
-
 
 /**
  * \ingroup tests lte-test
@@ -385,7 +364,7 @@ public:
 } g_lteEpcE2eDataTestSuite; ///< the test suite
 
 LteEpcE2eDataTestSuite::LteEpcE2eDataTestSuite ()
-  : TestSuite ("lte-epc-e2e-data", SYSTEM)
+    : TestSuite ("lte-epc-e2e-data", SYSTEM)
 {
   std::vector<EnbTestData> v1;
   EnbTestData e1;
@@ -440,8 +419,8 @@ LteEpcE2eDataTestSuite::LteEpcE2eDataTestSuite ()
   e5.ues.push_back (u5);
   std::vector<EnbTestData> v5;
   v5.push_back (e5);
-  AddTestCase (new LteEpcE2eDataTestCase ("1 eNB, 1UE with 1000 byte packets", v5), TestCase::EXTENSIVE);
-
+  AddTestCase (new LteEpcE2eDataTestCase ("1 eNB, 1UE with 1000 byte packets", v5),
+               TestCase::EXTENSIVE);
 
   EnbTestData e6;
   UeTestData u6;
@@ -450,7 +429,8 @@ LteEpcE2eDataTestSuite::LteEpcE2eDataTestSuite ()
   e6.ues.push_back (u6);
   std::vector<EnbTestData> v6;
   v6.push_back (e6);
-  AddTestCase (new LteEpcE2eDataTestCase ("1 eNB, 1UE with 1400 byte packets", v6), TestCase::EXTENSIVE);
+  AddTestCase (new LteEpcE2eDataTestCase ("1 eNB, 1UE with 1400 byte packets", v6),
+               TestCase::EXTENSIVE);
 
   EnbTestData e7;
   UeTestData u7;
@@ -470,8 +450,8 @@ LteEpcE2eDataTestSuite::LteEpcE2eDataTestSuite ()
   e8.ues.push_back (u8);
   std::vector<EnbTestData> v8;
   v8.push_back (e8);
-  AddTestCase (new LteEpcE2eDataTestCase ("1 eNB, 1UE with fragmentation", v8), TestCase::EXTENSIVE);
-
+  AddTestCase (new LteEpcE2eDataTestCase ("1 eNB, 1UE with fragmentation", v8),
+               TestCase::EXTENSIVE);
 
   EnbTestData e9;
   UeTestData u9;
@@ -481,6 +461,4 @@ LteEpcE2eDataTestSuite::LteEpcE2eDataTestSuite ()
   std::vector<EnbTestData> v9;
   v9.push_back (e9);
   AddTestCase (new LteEpcE2eDataTestCase ("1 eNB, 1UE with aggregation", v9), TestCase::EXTENSIVE);
-
-
 }

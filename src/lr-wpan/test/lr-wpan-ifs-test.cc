@@ -19,24 +19,23 @@
  *  Alberto Gallegos Ramonet <ramonet@fc.ritsumei.ac.jp>
  */
 
-#include <ns3/log.h>
-#include <ns3/core-module.h>
-#include <ns3/lr-wpan-module.h>
-#include <ns3/propagation-loss-model.h>
-#include <ns3/propagation-delay-model.h>
-#include <ns3/simulator.h>
-#include <ns3/single-model-spectrum-channel.h>
-#include <ns3/constant-position-mobility-model.h>
-#include <ns3/packet.h>
 #include "ns3/rng-seed-manager.h"
 
-#include <iostream>
 #include <iomanip>
+#include <iostream>
+#include <ns3/constant-position-mobility-model.h>
+#include <ns3/core-module.h>
+#include <ns3/log.h>
+#include <ns3/lr-wpan-module.h>
+#include <ns3/packet.h>
+#include <ns3/propagation-delay-model.h>
+#include <ns3/propagation-loss-model.h>
+#include <ns3/simulator.h>
+#include <ns3/single-model-spectrum-channel.h>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("lr-wpan-ifs-test");
-
 
 /**
  * \ingroup lr-wpan-test
@@ -57,8 +56,7 @@ private:
    * \param dev originating NetDevice
    * \param params the MCPS params
    */
-  static void DataConfirm (LrWpanDataIfsTestCase *testcase,
-                           Ptr<LrWpanNetDevice> dev,
+  static void DataConfirm (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
                            McpsDataConfirmParams params);
 
   /**
@@ -67,8 +65,7 @@ private:
    * \param dev originating NetDevice
    * \param p packet
    */
-  static void DataReceivedDev0 (LrWpanDataIfsTestCase *testcase,
-                                Ptr<LrWpanNetDevice> dev,
+  static void DataReceivedDev0 (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
                                 Ptr<const Packet> p);
 
   /**
@@ -77,8 +74,7 @@ private:
    * \param dev originating NetDevice
    * \param p packet
    */
-  static void PhyDataRxStart (LrWpanDataIfsTestCase *testcase,
-                              Ptr<LrWpanNetDevice> dev,
+  static void PhyDataRxStart (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
                               Ptr<const Packet> p);
 
   /**
@@ -87,8 +83,7 @@ private:
    * \param dev originating NetDevice
    * \param p packet
    */
-  static void DataReceivedDev1 (LrWpanDataIfsTestCase *testcase,
-                                Ptr<LrWpanNetDevice> dev,
+  static void DataReceivedDev1 (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
                                 Ptr<const Packet>);
 
   /**
@@ -97,38 +92,35 @@ private:
    * \param dev originating NetDevice
    * \param IfsTime the IFS time
    */
-  static void IfsEnd (LrWpanDataIfsTestCase *testcase,
-                      Ptr<LrWpanNetDevice> dev,
-                      Time IfsTime);
-
-
+  static void IfsEnd (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev, Time IfsTime);
 
   virtual void DoRun (void);
   Time m_lastTxTime; //!< The time of the last transmitted packet
   Time m_ackRxTime; //!< The time of the received acknowledgment.
   Time m_endIfs; //!< The time where the Interframe Space ended.
   Time m_phyStartRx; //!< The time the phy start receiving a packet.
-
-
 };
 
-
 LrWpanDataIfsTestCase::LrWpanDataIfsTestCase ()
-  : TestCase ("Lrwpan: IFS tests")
-{}
+    : TestCase ("Lrwpan: IFS tests")
+{
+}
 
 LrWpanDataIfsTestCase::~LrWpanDataIfsTestCase ()
-{}
+{
+}
 
 void
-LrWpanDataIfsTestCase::DataConfirm (LrWpanDataIfsTestCase *testcase, Ptr<LrWpanNetDevice> dev, McpsDataConfirmParams params)
+LrWpanDataIfsTestCase::DataConfirm (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
+                                    McpsDataConfirmParams params)
 {
   // get the end time of transmission
   testcase->m_lastTxTime = Simulator::Now ();
 }
 
 void
-LrWpanDataIfsTestCase::DataReceivedDev0 (LrWpanDataIfsTestCase *testcase, Ptr<LrWpanNetDevice> dev, Ptr<const Packet> p)
+LrWpanDataIfsTestCase::DataReceivedDev0 (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
+                                         Ptr<const Packet> p)
 {
   // Callback for Data received in the Dev0
   Ptr<Packet> RxPacket = p->Copy ();
@@ -144,18 +136,19 @@ LrWpanDataIfsTestCase::DataReceivedDev0 (LrWpanDataIfsTestCase *testcase, Ptr<Lr
     {
       std::cout << Simulator::Now ().GetSeconds () << " | Dev0 (Node 0) received Broadcast. \n";
     }
-
 }
 
 void
-LrWpanDataIfsTestCase::PhyDataRxStart (LrWpanDataIfsTestCase *testcase, Ptr<LrWpanNetDevice> dev, Ptr<const Packet>)
+LrWpanDataIfsTestCase::PhyDataRxStart (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
+                                       Ptr<const Packet>)
 {
-  //get the start time the phy in dev 0 ( Node 0) start receiving a frame
+  // get the start time the phy in dev 0 ( Node 0) start receiving a frame
   testcase->m_phyStartRx = Simulator::Now ();
 }
 
 void
-LrWpanDataIfsTestCase::DataReceivedDev1 (LrWpanDataIfsTestCase *testcase, Ptr<LrWpanNetDevice> dev, Ptr<const Packet> p)
+LrWpanDataIfsTestCase::DataReceivedDev1 (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
+                                         Ptr<const Packet> p)
 {
   // Callback for Data received in the Dev1
   Ptr<Packet> RxPacket = p->Copy ();
@@ -168,7 +161,7 @@ LrWpanDataIfsTestCase::DataReceivedDev1 (LrWpanDataIfsTestCase *testcase, Ptr<Lr
 
       // Bcst received, respond with another bcst
 
-      Ptr<Packet> p0 = Create<Packet> (50);      // 50 bytes of dummy data
+      Ptr<Packet> p0 = Create<Packet> (50); // 50 bytes of dummy data
       McpsDataRequestParams params1;
       params1.m_dstPanId = 0;
       params1.m_srcAddrMode = SHORT_ADDR;
@@ -176,20 +169,17 @@ LrWpanDataIfsTestCase::DataReceivedDev1 (LrWpanDataIfsTestCase *testcase, Ptr<Lr
       params1.m_dstAddr = Mac16Address ("ff:ff");
       params1.m_msduHandle = 0;
 
-      Simulator::ScheduleNow (&LrWpanMac::McpsDataRequest,
-                              dev->GetMac (), params1,p0);
+      Simulator::ScheduleNow (&LrWpanMac::McpsDataRequest, dev->GetMac (), params1, p0);
     }
-
 }
 
-
 void
-LrWpanDataIfsTestCase::IfsEnd (LrWpanDataIfsTestCase *testcase, Ptr<LrWpanNetDevice> dev, Time IfsTime)
+LrWpanDataIfsTestCase::IfsEnd (LrWpanDataIfsTestCase* testcase, Ptr<LrWpanNetDevice> dev,
+                               Time IfsTime)
 {
   // take the time of the end of the IFS
   testcase->m_endIfs = Simulator::Now ();
 }
-
 
 void
 LrWpanDataIfsTestCase::DoRun ()
@@ -209,8 +199,8 @@ LrWpanDataIfsTestCase::DoRun ()
   LogComponentEnable ("LrWpanCsmaCa", LOG_LEVEL_DEBUG);
 
   // Create 2 nodes, and a NetDevice for each one
-  Ptr<Node> n0 = CreateObject <Node> ();
-  Ptr<Node> n1 = CreateObject <Node> ();
+  Ptr<Node> n0 = CreateObject<Node> ();
+  Ptr<Node> n1 = CreateObject<Node> ();
 
   Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice> ();
   Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice> ();
@@ -221,7 +211,8 @@ LrWpanDataIfsTestCase::DoRun ()
   // Each device must be attached to the same channel
   Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
   Ptr<LogDistancePropagationLossModel> propModel = CreateObject<LogDistancePropagationLossModel> ();
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   channel->AddPropagationLossModel (propModel);
   channel->SetPropagationDelayModel (delayModel);
 
@@ -233,17 +224,23 @@ LrWpanDataIfsTestCase::DoRun ()
   n1->AddDevice (dev1);
 
   // Connect to trace files in the MAC layer
-  dev0->GetMac ()->TraceConnectWithoutContext ("IfsEnd", MakeBoundCallback (&LrWpanDataIfsTestCase::IfsEnd, this, dev0));
-  dev0->GetMac ()->TraceConnectWithoutContext ("MacRx", MakeBoundCallback (&LrWpanDataIfsTestCase::DataReceivedDev0, this, dev0));
-  dev0->GetPhy ()->TraceConnectWithoutContext ("PhyRxBegin", MakeBoundCallback (&LrWpanDataIfsTestCase::PhyDataRxStart, this, dev0));
-  dev1->GetMac ()->TraceConnectWithoutContext ("MacRx", MakeBoundCallback (&LrWpanDataIfsTestCase::DataReceivedDev1, this, dev1));
+  dev0->GetMac ()->TraceConnectWithoutContext (
+      "IfsEnd", MakeBoundCallback (&LrWpanDataIfsTestCase::IfsEnd, this, dev0));
+  dev0->GetMac ()->TraceConnectWithoutContext (
+      "MacRx", MakeBoundCallback (&LrWpanDataIfsTestCase::DataReceivedDev0, this, dev0));
+  dev0->GetPhy ()->TraceConnectWithoutContext (
+      "PhyRxBegin", MakeBoundCallback (&LrWpanDataIfsTestCase::PhyDataRxStart, this, dev0));
+  dev1->GetMac ()->TraceConnectWithoutContext (
+      "MacRx", MakeBoundCallback (&LrWpanDataIfsTestCase::DataReceivedDev1, this, dev1));
 
-  Ptr<ConstantPositionMobilityModel> sender0Mobility = CreateObject<ConstantPositionMobilityModel> ();
-  sender0Mobility->SetPosition (Vector (0,0,0));
+  Ptr<ConstantPositionMobilityModel> sender0Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
+  sender0Mobility->SetPosition (Vector (0, 0, 0));
   dev0->GetPhy ()->SetMobility (sender0Mobility);
-  Ptr<ConstantPositionMobilityModel> sender1Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender1Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   // Configure position 10 m distance
-  sender1Mobility->SetPosition (Vector (0,10,0));
+  sender1Mobility->SetPosition (Vector (0, 10, 0));
   dev1->GetPhy ()->SetMobility (sender1Mobility);
 
   McpsDataConfirmCallback cb0;
@@ -267,10 +264,8 @@ LrWpanDataIfsTestCase::DoRun ()
 
   ////////////////////////  SIFS ///////////////////////////
 
-  Simulator::ScheduleWithContext (1, Seconds (0.0),
-                                  &LrWpanMac::McpsDataRequest,
-                                  dev0->GetMac (), params, p0);
-
+  Simulator::ScheduleWithContext (1, Seconds (0.0), &LrWpanMac::McpsDataRequest, dev0->GetMac (),
+                                  params, p0);
 
   Simulator::Run ();
 
@@ -278,17 +273,16 @@ LrWpanDataIfsTestCase::DoRun ()
   // MPDU (15 bytes) < 18 bytes therefore IFS = SIFS
   // SIFS = 12 symbols (192 Microseconds on a 2.4Ghz O-QPSK PHY)
   ifsSize = m_endIfs - m_lastTxTime;
-  NS_TEST_EXPECT_MSG_EQ (ifsSize, Time (MicroSeconds (192)), "Wrong Short InterFrame Space (SIFS) Size after dataframe Tx");
+  NS_TEST_EXPECT_MSG_EQ (ifsSize, Time (MicroSeconds (192)),
+                         "Wrong Short InterFrame Space (SIFS) Size after dataframe Tx");
   std::cout << "----------------------------------\n";
 
   ////////////////////////  LIFS ///////////////////////////
 
   p0 = Create<Packet> (6);
 
-  Simulator::ScheduleWithContext (1, Seconds (0.0),
-                                  &LrWpanMac::McpsDataRequest,
-                                  dev0->GetMac (), params, p0);
-
+  Simulator::ScheduleWithContext (1, Seconds (0.0), &LrWpanMac::McpsDataRequest, dev0->GetMac (),
+                                  params, p0);
 
   Simulator::Run ();
 
@@ -296,7 +290,8 @@ LrWpanDataIfsTestCase::DoRun ()
   // MPDU (19 bytes) > 18 bytes therefore IFS = LIFS
   // LIFS = 40 symbols (640 Microseconds on a 2.4Ghz O-QPSK PHY)
   ifsSize = m_endIfs - m_lastTxTime;
-  NS_TEST_EXPECT_MSG_EQ (ifsSize, Time (MicroSeconds (640)), "Wrong Long InterFrame Space (LIFS) Size after dataframe Tx");
+  NS_TEST_EXPECT_MSG_EQ (ifsSize, Time (MicroSeconds (640)),
+                         "Wrong Long InterFrame Space (LIFS) Size after dataframe Tx");
   std::cout << "----------------------------------\n";
 
   //////////////////////// SIFS after ACK //////////////////
@@ -304,9 +299,8 @@ LrWpanDataIfsTestCase::DoRun ()
   params.m_txOptions = TX_OPTION_ACK;
   p0 = Create<Packet> (2);
 
-  Simulator::ScheduleWithContext (1, Seconds (0.0),
-                                  &LrWpanMac::McpsDataRequest,
-                                  dev0->GetMac (), params, p0);
+  Simulator::ScheduleWithContext (1, Seconds (0.0), &LrWpanMac::McpsDataRequest, dev0->GetMac (),
+                                  params, p0);
 
   Simulator::Run ();
 
@@ -314,7 +308,8 @@ LrWpanDataIfsTestCase::DoRun ()
   // MPDU (15 bytes) < 18 bytes therefore IFS = SIFS
   // SIFS = 12 symbols (192 Microseconds on a 2.4Ghz O-QPSK PHY)
   ifsSize = m_endIfs - m_ackRxTime;
-  NS_TEST_EXPECT_MSG_EQ (ifsSize, Time (MicroSeconds (192)), "Wrong Short InterFrame Space (SIFS) Size after ACK Rx");
+  NS_TEST_EXPECT_MSG_EQ (ifsSize, Time (MicroSeconds (192)),
+                         "Wrong Short InterFrame Space (SIFS) Size after ACK Rx");
   std::cout << "----------------------------------\n";
 
   ////////////////////////  LIFS after ACK //////////////////
@@ -322,10 +317,8 @@ LrWpanDataIfsTestCase::DoRun ()
   params.m_txOptions = TX_OPTION_ACK;
   p0 = Create<Packet> (6);
 
-  Simulator::ScheduleWithContext (1, Seconds (0.0),
-                                  &LrWpanMac::McpsDataRequest,
-                                  dev0->GetMac (), params, p0);
-
+  Simulator::ScheduleWithContext (1, Seconds (0.0), &LrWpanMac::McpsDataRequest, dev0->GetMac (),
+                                  params, p0);
 
   Simulator::Run ();
 
@@ -333,7 +326,8 @@ LrWpanDataIfsTestCase::DoRun ()
   // MPDU (19 bytes) > 18 bytes therefore IFS = LIFS
   // LIFS = 40 symbols (640 Microseconds on a 2.4Ghz O-QPSK PHY)
   ifsSize = m_endIfs - m_ackRxTime;
-  NS_TEST_EXPECT_MSG_EQ (ifsSize, Time (MicroSeconds (640)), "Wrong Long InterFrame Space (LIFS) Size after ACK Rx");
+  NS_TEST_EXPECT_MSG_EQ (ifsSize, Time (MicroSeconds (640)),
+                         "Wrong Long InterFrame Space (LIFS) Size after ACK Rx");
   std::cout << "----------------------------------\n";
 
   /////////////////////// BCST frame with immediate BCST response //////////////////
@@ -349,27 +343,25 @@ LrWpanDataIfsTestCase::DoRun ()
   dev0->GetCsmaCa ()->SetMacMinBE (0);
   dev1->GetCsmaCa ()->SetMacMinBE (0);
 
-  p0 = Create<Packet> (50);  // 50 bytes of dummy data
+  p0 = Create<Packet> (50); // 50 bytes of dummy data
   params.m_dstPanId = 0;
   params.m_srcAddrMode = SHORT_ADDR;
   params.m_dstAddrMode = SHORT_ADDR;
   params.m_dstAddr = Mac16Address ("ff:ff");
   params.m_msduHandle = 0;
 
-  Simulator::ScheduleWithContext (1, Seconds (0.0),
-                                  &LrWpanMac::McpsDataRequest,
-                                  dev0->GetMac (), params, p0);
+  Simulator::ScheduleWithContext (1, Seconds (0.0), &LrWpanMac::McpsDataRequest, dev0->GetMac (),
+                                  params, p0);
 
   Simulator::Run ();
 
-  NS_TEST_ASSERT_MSG_GT (m_endIfs, m_phyStartRx, "Error, IFS end time should be greater than PHY start Rx time");
+  NS_TEST_ASSERT_MSG_GT (m_endIfs, m_phyStartRx,
+                         "Error, IFS end time should be greater than PHY start Rx time");
 
   //////////////////////////////////////////////////////////////////////////////////
 
   Simulator::Destroy ();
-
 }
-
 
 /**
  * \ingroup lr-wpan-test
@@ -385,13 +377,9 @@ public:
 };
 
 LrWpanIfsTestSuite::LrWpanIfsTestSuite ()
-  : TestSuite ("lr-wpan-ifs-test", UNIT)
+    : TestSuite ("lr-wpan-ifs-test", UNIT)
 {
   AddTestCase (new LrWpanDataIfsTestCase, TestCase::QUICK);
 }
 
 static LrWpanIfsTestSuite lrWpanIfsTestSuite; //!< Static variable for test initialization
-
-
-
-

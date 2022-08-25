@@ -17,11 +17,11 @@
  *
  */
 
-#include "ns3/test.h"
 #include "ns3/log.h"
 #include "ns3/tcp-congestion-ops.h"
-#include "ns3/tcp-socket-base.h"
 #include "ns3/tcp-hybla.h"
+#include "ns3/tcp-socket-base.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -44,9 +44,8 @@ public:
    * \param rtt Round trip time.
    * \param name Test description.
    */
-  TcpHyblaIncrementTest (uint32_t cWnd, uint32_t ssThresh,
-                         uint32_t segmentSize, const Time& rtt,
-                         const std::string &name);
+  TcpHyblaIncrementTest (uint32_t cWnd, uint32_t ssThresh, uint32_t segmentSize, const Time& rtt,
+                         const std::string& name);
 
 private:
   virtual void DoRun (void);
@@ -58,23 +57,23 @@ private:
    */
   void RhoUpdated (double oldVal, double newVal);
 
-  uint32_t m_cWnd;        //!< Congestion window.
-  uint32_t m_ssThresh;    //!< Slow Start Threshold.
+  uint32_t m_cWnd; //!< Congestion window.
+  uint32_t m_ssThresh; //!< Slow Start Threshold.
   uint32_t m_segmentSize; //!< Segment size.
-  Time m_rtt;             //!< Round trip time.
-  double m_rho;           //!< TCP Hybla rho parameter.
-  Ptr<TcpSocketState> m_state;  //!< TCP socket state.
+  Time m_rtt; //!< Round trip time.
+  double m_rho; //!< TCP Hybla rho parameter.
+  Ptr<TcpSocketState> m_state; //!< TCP socket state.
 };
 
 TcpHyblaIncrementTest::TcpHyblaIncrementTest (uint32_t cWnd, uint32_t ssThresh,
-                                              uint32_t segmentSize, const Time &rtt,
-                                              const std::string &name)
-  : TestCase (name),
-  m_cWnd (cWnd),
-  m_ssThresh (ssThresh),
-  m_segmentSize (segmentSize),
-  m_rtt (rtt),
-  m_rho (0)
+                                              uint32_t segmentSize, const Time& rtt,
+                                              const std::string& name)
+    : TestCase (name)
+    , m_cWnd (cWnd)
+    , m_ssThresh (ssThresh)
+    , m_segmentSize (segmentSize)
+    , m_rtt (rtt)
+    , m_rho (0)
 {
 }
 
@@ -94,10 +93,9 @@ TcpHyblaIncrementTest::DoRun ()
   m_state->m_segmentSize = m_segmentSize;
   m_state->m_minRtt = m_rtt;
 
-  Ptr<TcpHybla> cong = CreateObject <TcpHybla> ();
+  Ptr<TcpHybla> cong = CreateObject<TcpHybla> ();
 
-  cong->TraceConnectWithoutContext ("Rho",
-                                    MakeCallback (&TcpHyblaIncrementTest::RhoUpdated, this));
+  cong->TraceConnectWithoutContext ("Rho", MakeCallback (&TcpHyblaIncrementTest::RhoUpdated, this));
 
   // Each received ACK weight is "coeffA". To see an increase of 1 MSS, we need
   // to ACK at least segCwnd/coeffA ACK.
@@ -108,10 +106,9 @@ TcpHyblaIncrementTest::DoRun ()
 
   double calcRho = std::max (m_rtt.GetSeconds () / rRtt.Get ().GetSeconds (), 1.0);
 
-  NS_TEST_ASSERT_MSG_NE (m_rho, 0.0,
-                         "Rho never updated by implementation");
+  NS_TEST_ASSERT_MSG_NE (m_rho, 0.0, "Rho never updated by implementation");
   NS_TEST_ASSERT_MSG_EQ_TOL (calcRho, m_rho, 0.01,
-                         "Different rho values between implementation and test");
+                             "Different rho values between implementation and test");
 
   cong->IncreaseWindow (m_state, 1);
 
@@ -129,7 +126,7 @@ TcpHyblaIncrementTest::DoRun ()
     {
       // We expect an increment of rho^2 / cWnd
       uint32_t segCwnd = m_cWnd / m_segmentSize;
-      double inc = std::pow (m_rho, 2) / ((double) segCwnd);
+      double inc = std::pow (m_rho, 2) / ((double)segCwnd);
       uint32_t cWndExpected = m_cWnd + (inc * m_segmentSize);
 
       if (inc >= 1.0)
@@ -139,10 +136,7 @@ TcpHyblaIncrementTest::DoRun ()
                                        "Congestion window different than expected");
         }
     }
-
 }
-
-
 
 /**
  * \ingroup internet-test
@@ -153,14 +147,18 @@ TcpHyblaIncrementTest::DoRun ()
 class TcpHyblaTestSuite : public TestSuite
 {
 public:
-  TcpHyblaTestSuite () : TestSuite ("tcp-hybla-test", UNIT)
+  TcpHyblaTestSuite ()
+      : TestSuite ("tcp-hybla-test", UNIT)
   {
-    AddTestCase (new TcpHyblaIncrementTest (1000, 0xFFFFFFFF, 500, MilliSeconds (55), "Rho=1.1, slow start"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpHyblaIncrementTest (1000, 0xFFFFFFFF, 500, MilliSeconds (100), "Rho=2, slow start"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpHyblaIncrementTest (1000, 0xFFFFFFFF, 500, MilliSeconds (750), "Rho=30, slow start"),
-                 TestCase::QUICK);
+    AddTestCase (
+        new TcpHyblaIncrementTest (1000, 0xFFFFFFFF, 500, MilliSeconds (55), "Rho=1.1, slow start"),
+        TestCase::QUICK);
+    AddTestCase (
+        new TcpHyblaIncrementTest (1000, 0xFFFFFFFF, 500, MilliSeconds (100), "Rho=2, slow start"),
+        TestCase::QUICK);
+    AddTestCase (
+        new TcpHyblaIncrementTest (1000, 0xFFFFFFFF, 500, MilliSeconds (750), "Rho=30, slow start"),
+        TestCase::QUICK);
     AddTestCase (new TcpHyblaIncrementTest (1000, 500, 500, Seconds (0.55), "Rho=1.1, cong avoid"),
                  TestCase::QUICK);
     AddTestCase (new TcpHyblaIncrementTest (1000, 500, 500, Seconds (0.1), "Rho=2, cong avoid"),

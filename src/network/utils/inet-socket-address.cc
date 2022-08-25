@@ -19,45 +19,46 @@
  */
 
 #include "inet-socket-address.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("InetSocketAddress");
 
 InetSocketAddress::InetSocketAddress (Ipv4Address ipv4, uint16_t port)
-  : m_ipv4 (ipv4),
-    m_port (port),
-    m_tos (0)
+    : m_ipv4 (ipv4)
+    , m_port (port)
+    , m_tos (0)
 {
   NS_LOG_FUNCTION (this << ipv4 << port);
 }
 InetSocketAddress::InetSocketAddress (Ipv4Address ipv4)
-  : m_ipv4 (ipv4),
-    m_port (0),
-    m_tos (0)
+    : m_ipv4 (ipv4)
+    , m_port (0)
+    , m_tos (0)
 {
   NS_LOG_FUNCTION (this << ipv4);
 }
-InetSocketAddress::InetSocketAddress (const char *ipv4, uint16_t port)
-  : m_ipv4 (Ipv4Address (ipv4)),
-    m_port (port),
-    m_tos (0)
+InetSocketAddress::InetSocketAddress (const char* ipv4, uint16_t port)
+    : m_ipv4 (Ipv4Address (ipv4))
+    , m_port (port)
+    , m_tos (0)
 {
   NS_LOG_FUNCTION (this << ipv4 << port);
 }
-InetSocketAddress::InetSocketAddress (const char * ipv4)
-  : m_ipv4 (Ipv4Address (ipv4)),
-    m_port (0),
-    m_tos (0)
+InetSocketAddress::InetSocketAddress (const char* ipv4)
+    : m_ipv4 (Ipv4Address (ipv4))
+    , m_port (0)
+    , m_tos (0)
 {
   NS_LOG_FUNCTION (this << ipv4);
 }
 InetSocketAddress::InetSocketAddress (uint16_t port)
-  : m_ipv4 (Ipv4Address::GetAny ()),
-    m_port (port),
-    m_tos (0)
+    : m_ipv4 (Ipv4Address::GetAny ())
+    , m_port (port)
+    , m_tos (0)
 {
   NS_LOG_FUNCTION (this << port);
 }
@@ -100,7 +101,7 @@ InetSocketAddress::SetTos (uint8_t tos)
 }
 
 bool
-InetSocketAddress::IsMatchingType (const Address &address)
+InetSocketAddress::IsMatchingType (const Address& address)
 {
   NS_LOG_FUNCTION (&address);
   return address.CheckCompatible (GetType (), 7);
@@ -123,7 +124,7 @@ InetSocketAddress::ConvertTo (void) const
   return Address (GetType (), buf, 7);
 }
 InetSocketAddress
-InetSocketAddress::ConvertFrom (const Address &address)
+InetSocketAddress::ConvertFrom (const Address& address)
 {
   NS_LOG_FUNCTION (&address);
   NS_ASSERT (address.CheckCompatible (GetType (), 7));

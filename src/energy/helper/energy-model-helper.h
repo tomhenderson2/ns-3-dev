@@ -21,19 +21,19 @@
 #ifndef ENERGY_MODEL_HELPER_H
 #define ENERGY_MODEL_HELPER_H
 
-#include "ns3/attribute.h"
-#include "ns3/object-factory.h"
-#include "ns3/node-container.h"
-#include "ns3/ptr.h"
-#include "ns3/net-device.h"
-#include "ns3/net-device-container.h"
-#include "ns3/energy-source.h"
-#include "ns3/device-energy-model.h"
-#include "ns3/device-energy-model-container.h"
 #include "energy-source-container.h"
+#include "ns3/attribute.h"
+#include "ns3/device-energy-model-container.h"
+#include "ns3/device-energy-model.h"
+#include "ns3/energy-source.h"
+#include "ns3/net-device-container.h"
+#include "ns3/net-device.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup energy
  * \brief Creates EnergySource objects.
@@ -53,7 +53,7 @@ public:
    *
    * Sets one of the attributes of underlying EnergySource.
    */
-  virtual void Set (std::string name, const AttributeValue &v) = 0;
+  virtual void Set (std::string name, const AttributeValue& v) = 0;
 
   /**
    * \param node Pointer to the node where EnergySource will be installed.
@@ -86,7 +86,6 @@ public:
    */
   EnergySourceContainer InstallAll (void) const;
 
-
 private:
   /**
    * \param node Pointer to node where the energy source is to be installed.
@@ -98,9 +97,7 @@ private:
    * implemented in the EnergySourceHelper base class.
    */
   virtual Ptr<EnergySource> DoInstall (Ptr<Node> node) const = 0;
-
 };
-
 
 /**
  * \ingroup energy
@@ -124,7 +121,7 @@ public:
    *
    * Sets one of the attributes of underlying DeviceEnergyModel.
    */
-  virtual void Set (std::string name, const AttributeValue &v) = 0;
+  virtual void Set (std::string name, const AttributeValue& v) = 0;
 
   /**
    * \param device Pointer to the NetDevice to install DeviceEnergyModel.
@@ -134,8 +131,7 @@ public:
    * Installs an DeviceEnergyModel with a specified EnergySource onto a
    * xNetDevice.
    */
-  DeviceEnergyModelContainer Install (Ptr<NetDevice> device,
-                                      Ptr<EnergySource> source) const;
+  DeviceEnergyModelContainer Install (Ptr<NetDevice> device, Ptr<EnergySource> source) const;
 
   /**
    * \param deviceContainer List of NetDevices to be install DeviceEnergyModel
@@ -150,7 +146,6 @@ public:
   DeviceEnergyModelContainer Install (NetDeviceContainer deviceContainer,
                                       EnergySourceContainer sourceContainer) const;
 
-
 private:
   /**
    * \param device The net device corresponding to DeviceEnergyModel object.
@@ -164,9 +159,8 @@ private:
    */
   virtual Ptr<DeviceEnergyModel> DoInstall (Ptr<NetDevice> device,
                                             Ptr<EnergySource> source) const = 0;
-
 };
 
 } // namespace ns3
 
-#endif  /* ENERGY_MODEL_HELPER_H */
+#endif /* ENERGY_MODEL_HELPER_H */

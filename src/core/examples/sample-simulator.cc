@@ -18,12 +18,13 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include <iostream>
-#include "ns3/simulator.h"
-#include "ns3/nstime.h"
 #include "ns3/command-line.h"
 #include "ns3/double.h"
+#include "ns3/nstime.h"
 #include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
+
+#include <iostream>
 
 /**
  * \file
@@ -34,8 +35,8 @@
 
 using namespace ns3;
 
-namespace {
-
+namespace
+{
 /** Simple model object to illustrate event handling. */
 class MyModel
 {
@@ -55,15 +56,13 @@ private:
 void
 MyModel::Start (void)
 {
-  Simulator::Schedule (Seconds (10.0),
-                       &MyModel::HandleEvent,
-                       this, Simulator::Now ().GetSeconds ());
+  Simulator::Schedule (Seconds (10.0), &MyModel::HandleEvent, this,
+                       Simulator::Now ().GetSeconds ());
 }
 void
 MyModel::HandleEvent (double value)
 {
-  std::cout << "Member method received event at "
-            << Simulator::Now ().GetSeconds ()
+  std::cout << "Member method received event at " << Simulator::Now ().GetSeconds ()
             << "s started at " << value << "s" << std::endl;
 }
 
@@ -73,10 +72,10 @@ MyModel::HandleEvent (double value)
  * \param [in] model The MyModel object to start.
  */
 static void
-ExampleFunction (MyModel *model)
+ExampleFunction (MyModel* model)
 {
-  std::cout << "ExampleFunction received event at "
-            << Simulator::Now ().GetSeconds () << "s" << std::endl;
+  std::cout << "ExampleFunction received event at " << Simulator::Now ().GetSeconds () << "s"
+            << std::endl;
   model->Start ();
 }
 
@@ -86,8 +85,8 @@ ExampleFunction (MyModel *model)
 static void
 RandomFunction (void)
 {
-  std::cout << "RandomFunction received event at "
-            << Simulator::Now ().GetSeconds () << "s" << std::endl;
+  std::cout << "RandomFunction received event at " << Simulator::Now ().GetSeconds () << "s"
+            << std::endl;
 }
 
 /** Simple function event handler; the corresponding event is cancelled. */
@@ -97,10 +96,10 @@ CancelledEvent (void)
   std::cout << "I should never be called... " << std::endl;
 }
 
-}  // unnamed namespace
+} // unnamed namespace
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -117,13 +116,10 @@ int main (int argc, char *argv[])
   EventId id = Simulator::Schedule (Seconds (30.0), &CancelledEvent);
   Simulator::Cancel (id);
 
-  Simulator::Schedule (Seconds (25.0),
-    [] ()
-    {
-      std::cout << "Code within a lambda expression at time "
-                << Simulator::Now ().As (Time::S)
-                << std::endl;
-    });
+  Simulator::Schedule (Seconds (25.0), [] () {
+    std::cout << "Code within a lambda expression at time " << Simulator::Now ().As (Time::S)
+              << std::endl;
+  });
 
   Simulator::Run ();
 

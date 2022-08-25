@@ -23,11 +23,11 @@
  */
 #ifndef WIFI_802_11P_HELPER_H
 #define WIFI_802_11P_HELPER_H
-#include "ns3/wifi-helper.h"
 #include "ns3/deprecated.h"
+#include "ns3/wifi-helper.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup wave
  * \brief helps to create wifi 802.11p objects of
@@ -66,7 +66,8 @@ public:
    * \param c the set of nodes on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  virtual NetDeviceContainer Install (const WifiPhyHelper &phy, const WifiMacHelper &macHelper,NodeContainer c) const;
+  virtual NetDeviceContainer Install (const WifiPhyHelper& phy, const WifiMacHelper& macHelper,
+                                      NodeContainer c) const;
 
   /**
    * Helper to enable all WifiNetDevice log components with one statement
@@ -74,6 +75,6 @@ public:
   static void EnableLogComponents (void);
 };
 
-}
+} // namespace ns3
 
 #endif /* WIFI_802_11P_HELPER_H */

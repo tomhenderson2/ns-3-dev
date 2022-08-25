@@ -30,8 +30,8 @@
  * Declaration of ns3::VhtPhy class.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * This defines the BSS membership value for VHT PHY.
  */
@@ -61,16 +61,15 @@ public:
   virtual ~VhtPhy ();
 
   WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
-  const PpduFormats & GetPpduFormats (void) const override;
+  const PpduFormats& GetPpduFormats (void) const override;
   Time GetDuration (WifiPpduField field, const WifiTxVector& txVector) const override;
   Time GetLSigDuration (WifiPreamble preamble) const override;
-  Time GetTrainingDuration (const WifiTxVector& txVector,
-                            uint8_t nDataLtf,
+  Time GetTrainingDuration (const WifiTxVector& txVector, uint8_t nDataLtf,
                             uint8_t nExtensionLtf = 0) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap & psdus,
-                           const WifiTxVector& txVector,
+  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector,
                            Time ppduDuration) override;
-  double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu, WifiChannelListType channelType) const override;
+  double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu,
+                          WifiChannelListType channelType) const override;
 
   /**
    * \return the WifiMode used for the SIG-A field
@@ -200,7 +199,8 @@ public:
    *
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval,
+                              uint8_t nss);
   /**
    * Return the PHY rate corresponding to
    * the supplied TXVECTOR.
@@ -235,7 +235,8 @@ public:
    * \param nss the number of spatial streams
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval,
+                               uint8_t nss);
   /**
    * Calculate the rate in bps of the non-HT Reference Rate corresponding
    * to the supplied VHT MCS index. This function calls CalculateNonHtReferenceRate
@@ -299,11 +300,12 @@ protected:
    * provide an updated status of the reception.
    *
    * \param event the event holding incoming PPDU's information
-   * \param status the status of the reception of the correctly received SIG-A or SIG-B after the configuration support check
-   * \param field the current PPDU field to identify whether it is SIG-A or SIG-B
-   * \return the updated status of the reception of the SIG-A or SIG-B
+   * \param status the status of the reception of the correctly received SIG-A or SIG-B after the
+   * configuration support check \param field the current PPDU field to identify whether it is SIG-A
+   * or SIG-B \return the updated status of the reception of the SIG-A or SIG-B
    */
-  virtual PhyFieldRxStatus ProcessSig (Ptr<Event> event, PhyFieldRxStatus status, WifiPpduField field);
+  virtual PhyFieldRxStatus ProcessSig (Ptr<Event> event, PhyFieldRxStatus status,
+                                       WifiPpduField field);
 
   /**
    * Return the rate (in bps) of the non-HT Reference Rate
@@ -341,13 +343,15 @@ private:
   /**
    * Typedef for storing exceptions in the number of BCC encoders for VHT MCSs
    */
-  typedef std::map< std::tuple<uint16_t /* channelWidth in MHz */,
-                               uint8_t /* Nss */,
-                               uint8_t /* MCS index */>, uint8_t /* Nes */ > NesExceptionMap;
-  static const NesExceptionMap m_exceptionsMap; //!< exception map for number of BCC encoders (extracted from VHT-MCS tables)
-  static const PpduFormats m_vhtPpduFormats;    //!< VHT PPDU formats
-}; //class VhtPhy
+  typedef std::map<
+      std::tuple<uint16_t /* channelWidth in MHz */, uint8_t /* Nss */, uint8_t /* MCS index */>,
+      uint8_t /* Nes */>
+      NesExceptionMap;
+  static const NesExceptionMap
+      m_exceptionsMap; //!< exception map for number of BCC encoders (extracted from VHT-MCS tables)
+  static const PpduFormats m_vhtPpduFormats; //!< VHT PPDU formats
+}; // class VhtPhy
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* VHT_PHY_H */

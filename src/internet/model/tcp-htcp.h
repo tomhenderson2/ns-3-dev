@@ -29,8 +29,8 @@
 
 #include "tcp-congestion-ops.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 class TcpSocketState;
 
 /**
@@ -66,15 +66,12 @@ public:
   virtual ~TcpHtcp (void);
   virtual std::string GetName () const;
   virtual Ptr<TcpCongestionOps> Fork ();
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time &rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
 protected:
-  virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb,
-                                    uint32_t segmentsAcked);
+  virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 
 private:
   /**
@@ -88,20 +85,19 @@ private:
   void UpdateBeta (void);
 
   // h-tcp variables
-  double m_alpha;                    //!< AIMD additive increase parameter
-  double m_beta;                     //!< AIMD multiplicative decrease factor
-  double m_defaultBackoff;           //!< default value when throughput ratio less than default
-  double m_throughputRatio;          //!< ratio of two consequence throughput
-  Time m_delta;                      //!< Time in second that has elapsed since the
-                                     //last congestion event experienced by a flow
-  Time m_deltaL;                     //!< Threshold for switching between standard and new increase function
-  Time m_lastCon;                    //!< Time of the last congestion for the flow
-  Time m_minRtt;                     //!< Minimum RTT in each congestion period
-  Time m_maxRtt;                     //!< Maximum RTT in each congestion period
-  uint32_t m_throughput;             //!< Current throughput since last congestion
-  uint32_t m_lastThroughput;         //!< Throughput in last congestion period
-  uint32_t m_dataSent;               //!< Current amount of data sent since last congestion
-
+  double m_alpha; //!< AIMD additive increase parameter
+  double m_beta; //!< AIMD multiplicative decrease factor
+  double m_defaultBackoff; //!< default value when throughput ratio less than default
+  double m_throughputRatio; //!< ratio of two consequence throughput
+  Time m_delta; //!< Time in second that has elapsed since the
+                // last congestion event experienced by a flow
+  Time m_deltaL; //!< Threshold for switching between standard and new increase function
+  Time m_lastCon; //!< Time of the last congestion for the flow
+  Time m_minRtt; //!< Minimum RTT in each congestion period
+  Time m_maxRtt; //!< Maximum RTT in each congestion period
+  uint32_t m_throughput; //!< Current throughput since last congestion
+  uint32_t m_lastThroughput; //!< Throughput in last congestion period
+  uint32_t m_dataSent; //!< Current amount of data sent since last congestion
 };
 
 } // namespace ns3

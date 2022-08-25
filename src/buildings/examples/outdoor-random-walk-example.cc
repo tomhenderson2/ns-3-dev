@@ -21,8 +21,8 @@
  */
 
 #include "ns3/buildings-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/core-module.h"
+#include "ns3/mobility-module.h"
 #include "ns3/network-module.h"
 
 using namespace ns3;
@@ -44,13 +44,10 @@ PrintGnuplottableBuildingListToFile (std::string filename)
     {
       ++index;
       Box box = (*it)->GetBoundaries ();
-      outFile << "set object " << index
-              << " rect from " << box.xMin  << "," << box.yMin
-              << " to "   << box.xMax  << "," << box.yMax
-              << std::endl;
+      outFile << "set object " << index << " rect from " << box.xMin << "," << box.yMin << " to "
+              << box.xMax << "," << box.yMax << std::endl;
     }
 }
-
 
 /**
  * This is an example on how to use the RandomWalk2dOutdoorMobilityModel class.
@@ -58,14 +55,14 @@ PrintGnuplottableBuildingListToFile (std::string filename)
  * positions visited by the random walk.
  */
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   LogComponentEnable ("RandomWalk2dOutdoor", LOG_LEVEL_LOGIC);
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
 
   // create a grid of buildings
-  double buildingSizeX = 100;       // m
+  double buildingSizeX = 100; // m
   double buildingSizeY = 50; // m
   double streetWidth = 25; // m
   double buildingHeight = 10; // m
@@ -74,12 +71,12 @@ main (int argc, char *argv[])
   double maxAxisX = (buildingSizeX + streetWidth) * numBuildingsX;
   double maxAxisY = (buildingSizeY + streetWidth) * numBuildingsY;
 
-  std::vector<Ptr<Building> > buildingVector;
+  std::vector<Ptr<Building>> buildingVector;
   for (uint32_t buildingIdX = 0; buildingIdX < numBuildingsX; ++buildingIdX)
     {
       for (uint32_t buildingIdY = 0; buildingIdY < numBuildingsY; ++buildingIdY)
         {
-          Ptr < Building > building;
+          Ptr<Building> building;
           building = CreateObject<Building> ();
 
           building->SetBoundaries (Box (buildingIdX * (buildingSizeX + streetWidth),
@@ -103,15 +100,15 @@ main (int argc, char *argv[])
 
   // set the RandomWalk2dOutdoorMobilityModel mobility model
   MobilityHelper mobility;
-  mobility.SetMobilityModel ("ns3::RandomWalk2dOutdoorMobilityModel",
-                             "Bounds", RectangleValue (
-                               Rectangle (-streetWidth, maxAxisX, -streetWidth, maxAxisY)));
+  mobility.SetMobilityModel (
+      "ns3::RandomWalk2dOutdoorMobilityModel", "Bounds",
+      RectangleValue (Rectangle (-streetWidth, maxAxisX, -streetWidth, maxAxisY)));
   // create an OutdoorPositionAllocator and set its boundaries to match those of the mobility model
   Ptr<OutdoorPositionAllocator> position = CreateObject<OutdoorPositionAllocator> ();
-  Ptr<UniformRandomVariable> xPos = CreateObject<UniformRandomVariable>();
+  Ptr<UniformRandomVariable> xPos = CreateObject<UniformRandomVariable> ();
   xPos->SetAttribute ("Min", DoubleValue (-streetWidth));
   xPos->SetAttribute ("Max", DoubleValue (maxAxisX));
-  Ptr<UniformRandomVariable> yPos = CreateObject<UniformRandomVariable>();
+  Ptr<UniformRandomVariable> yPos = CreateObject<UniformRandomVariable> ();
   yPos->SetAttribute ("Min", DoubleValue (-streetWidth));
   yPos->SetAttribute ("Max", DoubleValue (maxAxisY));
   position->SetAttribute ("X", PointerValue (xPos));

@@ -16,26 +16,26 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#include "creator-utils.h"
+
 #include <arpa/inet.h>
-#include <unistd.h>
-#include <stdint.h>
-#include <iostream>
-#include <iomanip>
-#include <sstream>
 #include <cstring>
-#include <stdlib.h>
 #include <errno.h>
 #include <fcntl.h>
-#include <sys/ioctl.h>
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <sys/un.h>
-#include <net/if.h>
+#include <iomanip>
+#include <iostream>
 #include <linux/if_tun.h>
+#include <net/if.h>
 #include <net/route.h>
 #include <netinet/in.h>
-
-#include "creator-utils.h"
+#include <sstream>
+#include <stdint.h>
+#include <stdlib.h>
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <sys/un.h>
+#include <unistd.h>
 
 #define TAP_MAGIC 95549
 
@@ -56,10 +56,11 @@ using namespace ns3;
 /**
  * Struct holding IPv6 address data
  */
-struct in6_ifreq {
-  struct in6_addr ifr6_addr;      //!< IPv6 address
-  uint32_t        ifr6_prefixlen; //!< IPv6 prefix length
-  int32_t         ifr6_ifindex;   //!< interface index
+struct in6_ifreq
+{
+  struct in6_addr ifr6_addr; //!< IPv6 address
+  uint32_t ifr6_prefixlen; //!< IPv6 prefix length
+  int32_t ifr6_ifindex; //!< interface index
 };
 
 char
@@ -80,7 +81,7 @@ AsciiToLowCase (char c)
 }
 
 void
-AsciiToMac48 (const char *str, uint8_t addr[6])
+AsciiToMac48 (const char* str, uint8_t addr[6])
 {
   int i = 0;
   while (*str != 0 && i < 6)
@@ -111,67 +112,64 @@ AsciiToMac48 (const char *str, uint8_t addr[6])
 }
 
 void
-SetIpv4 (const char *deviceName, const char *ip, const char *netmask)
+SetIpv4 (const char* deviceName, const char* ip, const char* netmask)
 {
   struct ifreq ifr;
-  struct sockaddr_in *sin;
+  struct sockaddr_in* sin;
 
-  int sock = socket(AF_INET, SOCK_DGRAM, 0);
+  int sock = socket (AF_INET, SOCK_DGRAM, 0);
 
   //
   // Set the IP address of the new interface/device.
   //
-  memset(&ifr,  0, sizeof(struct ifreq));
-  strncpy(ifr.ifr_name, deviceName, IFNAMSIZ - 1);
+  memset (&ifr, 0, sizeof (struct ifreq));
+  strncpy (ifr.ifr_name, deviceName, IFNAMSIZ - 1);
 
-  sin = (struct sockaddr_in*) &ifr.ifr_addr;
-  inet_pton(AF_INET, ip, &sin->sin_addr);
+  sin = (struct sockaddr_in*)&ifr.ifr_addr;
+  inet_pton (AF_INET, ip, &sin->sin_addr);
   ifr.ifr_addr.sa_family = AF_INET;
 
-  ABORT_IF (ioctl (sock, SIOCSIFADDR, &ifr) == -1,
-          "Could not set IP address", true);
+  ABORT_IF (ioctl (sock, SIOCSIFADDR, &ifr) == -1, "Could not set IP address", true);
 
   LOG ("Set device IP address to " << ip);
 
   //
   // Set the net mask of the new interface/device
   //
-  memset(&ifr,  0, sizeof(struct ifreq));
-  strncpy(ifr.ifr_name, deviceName, IFNAMSIZ - 1);
+  memset (&ifr, 0, sizeof (struct ifreq));
+  strncpy (ifr.ifr_name, deviceName, IFNAMSIZ - 1);
 
-  sin = (struct sockaddr_in*) &ifr.ifr_netmask;
-  inet_pton(AF_INET, netmask, &sin->sin_addr);
+  sin = (struct sockaddr_in*)&ifr.ifr_netmask;
+  inet_pton (AF_INET, netmask, &sin->sin_addr);
   ifr.ifr_addr.sa_family = AF_INET;
 
-  ABORT_IF (ioctl (sock, SIOCSIFNETMASK, &ifr) == -1,
-          "Could not set net mask", true);
+  ABORT_IF (ioctl (sock, SIOCSIFNETMASK, &ifr) == -1, "Could not set net mask", true);
 
   LOG ("Set device Net Mask to " << netmask);
-  close(sock);
+  close (sock);
 }
 
 void
-SetIpv6 (const char* deviceName, const char *ip, int netprefix)
+SetIpv6 (const char* deviceName, const char* ip, int netprefix)
 {
   struct ifreq ifr;
   struct sockaddr_in6 sin;
   struct in6_ifreq ifr6;
 
-  int sock = socket(AF_INET6, SOCK_DGRAM, 0);
-  memset(&ifr,  0, sizeof(struct ifreq));
-  strncpy(ifr.ifr_name, deviceName, IFNAMSIZ - 1);
+  int sock = socket (AF_INET6, SOCK_DGRAM, 0);
+  memset (&ifr, 0, sizeof (struct ifreq));
+  strncpy (ifr.ifr_name, deviceName, IFNAMSIZ - 1);
 
-  ABORT_IF (ioctl (sock, SIOGIFINDEX, &ifr) == -1,
-          "Could not get interface index", true);
+  ABORT_IF (ioctl (sock, SIOGIFINDEX, &ifr) == -1, "Could not get interface index", true);
 
   LOG ("Set device IP v6 address to " << ip);
 
-  memset(&sin, 0, sizeof(struct sockaddr_in6));
+  memset (&sin, 0, sizeof (struct sockaddr_in6));
   sin.sin6_family = AF_INET6;
-  inet_pton(AF_INET6, ip, (void *) &sin.sin6_addr);
+  inet_pton (AF_INET6, ip, (void*)&sin.sin6_addr);
 
-  memset(&ifr6, 0, sizeof(in6_ifreq));
-  memcpy((char *) &ifr6.ifr6_addr, (char *) &sin.sin6_addr, sizeof(struct in6_addr));
+  memset (&ifr6, 0, sizeof (in6_ifreq));
+  memcpy ((char*)&ifr6.ifr6_addr, (char*)&sin.sin6_addr, sizeof (struct in6_addr));
 
   ifr6.ifr6_ifindex = ifr.ifr_ifindex;
   ifr6.ifr6_prefixlen = netprefix;
@@ -179,19 +177,17 @@ SetIpv6 (const char* deviceName, const char *ip, int netprefix)
   //
   // Set the IP address of the new interface/device.
   //
-  ABORT_IF (ioctl (sock, SIOCSIFADDR, &ifr6) == -1,
-          "Could not set IP v6 address", true);
+  ABORT_IF (ioctl (sock, SIOCSIFADDR, &ifr6) == -1, "Could not set IP v6 address", true);
 
   LOG ("Set device IP v6 address to " << ip);
   close (sock);
-
 }
 
 void
 SetMacAddress (int fd, const char* mac)
 {
   struct ifreq ifr;
-  memset(&ifr,  0, sizeof(struct ifreq));
+  memset (&ifr, 0, sizeof (struct ifreq));
 
   ifr.ifr_hwaddr.sa_family = 1; // this is ARPHRD_ETHER from if_arp.h
   AsciiToMac48 (mac, (uint8_t*)ifr.ifr_hwaddr.sa_data);
@@ -200,31 +196,28 @@ SetMacAddress (int fd, const char* mac)
 }
 
 void
-SetUp (char *deviceName)
+SetUp (char* deviceName)
 {
   struct ifreq ifr;
 
-  int sock = socket(AF_INET, SOCK_DGRAM, 0);
+  int sock = socket (AF_INET, SOCK_DGRAM, 0);
 
-  memset(&ifr,  0, sizeof(struct ifreq));
-  strncpy(ifr.ifr_name, deviceName, IFNAMSIZ - 1);
+  memset (&ifr, 0, sizeof (struct ifreq));
+  strncpy (ifr.ifr_name, deviceName, IFNAMSIZ - 1);
 
-  ABORT_IF (ioctl (sock, SIOCGIFFLAGS, &ifr) == -1,
-          "Could not get flags for interface", true);
+  ABORT_IF (ioctl (sock, SIOCGIFFLAGS, &ifr) == -1, "Could not get flags for interface", true);
   ifr.ifr_flags |= IFF_UP | IFF_RUNNING;
 
-  ABORT_IF (ioctl (sock, SIOCSIFFLAGS, &ifr) == -1,
-          "Could not bring interface up", true);
+  ABORT_IF (ioctl (sock, SIOCSIFFLAGS, &ifr) == -1, "Could not bring interface up", true);
 
   LOG ("Device is up");
   close (sock);
 }
 
 int
-CreateTap (char *deviceName, const char *mac, const int ifftap, const int iffpi,
-        const char *ip4, const char *netmask, const char *ip6, const int netprefix)
+CreateTap (char* deviceName, const char* mac, const int ifftap, const int iffpi, const char* ip4,
+           const char* netmask, const char* ip6, const int netprefix)
 {
-
   //
   // Creation and management of Tap devices is done via the tun device
   //
@@ -236,12 +229,12 @@ CreateTap (char *deviceName, const char *mac, const int ifftap, const int iffpi,
   //
   struct ifreq ifr;
 
-  memset(&ifr,  0, sizeof(struct ifreq));
+  memset (&ifr, 0, sizeof (struct ifreq));
 
   ifr.ifr_flags = (ifftap ? IFF_TAP : IFF_TUN);
   if (!iffpi)
     {
-       ifr.ifr_flags |= IFF_NO_PI;
+      ifr.ifr_flags |= IFF_NO_PI;
     }
 
   //
@@ -249,12 +242,10 @@ CreateTap (char *deviceName, const char *mac, const int ifftap, const int iffpi,
   //
   if (*deviceName)
     {
-       strncpy(ifr.ifr_name, deviceName, IFNAMSIZ - 1);
+      strncpy (ifr.ifr_name, deviceName, IFNAMSIZ - 1);
     }
 
-
-  ABORT_IF (ioctl (fd, TUNSETIFF, (void *) &ifr) == -1,
-          "Could not allocate tap device", true);
+  ABORT_IF (ioctl (fd, TUNSETIFF, (void*)&ifr) == -1, "Could not allocate tap device", true);
 
   LOG ("Allocated TAP device " << deviceName);
 
@@ -263,7 +254,7 @@ CreateTap (char *deviceName, const char *mac, const int ifftap, const int iffpi,
   //
   if (ifftap)
     {
-      SetMacAddress(fd, mac);
+      SetMacAddress (fd, mac);
     }
 
   //
@@ -271,33 +262,32 @@ CreateTap (char *deviceName, const char *mac, const int ifftap, const int iffpi,
   //
   if (ip4)
     {
-      SetIpv4(deviceName, ip4, netmask);
+      SetIpv4 (deviceName, ip4, netmask);
     }
 
   if (ip6)
     {
-      SetIpv6(deviceName, ip6, netprefix);
+      SetIpv6 (deviceName, ip6, netprefix);
     }
 
   //
   // Bring the interface up.
   //
-  SetUp(deviceName);
+  SetUp (deviceName);
 
   return fd;
 }
 
-
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   int c;
-  char *dev = NULL;
-  char *ip4 = NULL;
-  char *ip6 = NULL;
-  char *mac = NULL;
-  char *netmask = NULL;
-  char *path = NULL;
+  char* dev = NULL;
+  char* ip4 = NULL;
+  char* ip6 = NULL;
+  char* mac = NULL;
+  char* netmask = NULL;
+  char* path = NULL;
   int tap = false;
   int pi = false;
   int prefix = -1;
@@ -307,31 +297,31 @@ main (int argc, char *argv[])
       switch (c)
         {
         case 'd':
-          dev = optarg;           // name of the new tap device
+          dev = optarg; // name of the new tap device
           break;
         case 'i':
-          ip4 = optarg;            // ip v4 address of the new device
+          ip4 = optarg; // ip v4 address of the new device
           break;
         case 'I':
-          ip6 = optarg;            // ip v6 address of the new device
+          ip6 = optarg; // ip v6 address of the new device
           break;
         case 'm':
-          mac = optarg;           // mac address of the new device
+          mac = optarg; // mac address of the new device
           break;
         case 'n':
-          netmask = optarg;       // ip v4 net mask for the new device
+          netmask = optarg; // ip v4 net mask for the new device
           break;
         case 'P':
-          prefix = atoi(optarg);         // ip v6 prefix for the new device
+          prefix = atoi (optarg); // ip v6 prefix for the new device
           break;
         case 't':
-          tap = true;             // mode for the device (TAP or TUN)
+          tap = true; // mode for the device (TAP or TUN)
           break;
         case 'h':
-          pi = true;              // set the IFF_NO_PI flag
+          pi = true; // set the IFF_NO_PI flag
           break;
         case 'p':
-          path = optarg;          // path back to the tap bridge
+          path = optarg; // path back to the tap bridge
           break;
         case 'v':
           gVerbose = true;

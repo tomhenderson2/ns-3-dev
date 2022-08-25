@@ -26,48 +26,46 @@
  */
 
 #include "lte-anr.h"
+
 #include <ns3/log.h>
 #include <ns3/uinteger.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LteAnr");
 
 NS_OBJECT_ENSURE_REGISTERED (LteAnr);
 
-
 LteAnr::LteAnr (uint16_t servingCellId)
-  : m_anrSapUser (0),
-    m_threshold (0),
-    m_measId (0),
-    m_servingCellId (servingCellId)
+    : m_anrSapUser (0)
+    , m_threshold (0)
+    , m_measId (0)
+    , m_servingCellId (servingCellId)
 {
   NS_LOG_FUNCTION (this << servingCellId);
   m_anrSapProvider = new MemberLteAnrSapProvider<LteAnr> (this);
 }
-
 
 LteAnr::~LteAnr ()
 {
   NS_LOG_FUNCTION (this << m_servingCellId);
 }
 
-
 TypeId
 LteAnr::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::LteAnr")
-    .SetParent<Object> ()
-    .SetGroupName("Lte")
-    .AddAttribute ("Threshold",
-                   "Minimum RSRQ range value required for detecting a neighbour cell",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteAnr::m_threshold),
-                   MakeUintegerChecker<uint8_t> (0, 34)) // RSRQ range is [0..34] as per Section 9.1.7 of 3GPP TS 36.133
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteAnr")
+            .SetParent<Object> ()
+            .SetGroupName ("Lte")
+            .AddAttribute (
+                "Threshold", "Minimum RSRQ range value required for detecting a neighbour cell",
+                UintegerValue (0), MakeUintegerAccessor (&LteAnr::m_threshold),
+                MakeUintegerChecker<uint8_t> (
+                    0, 34)) // RSRQ range is [0..34] as per Section 9.1.7 of 3GPP TS 36.133
+      ;
   return tid;
 }
-
 
 void
 LteAnr::AddNeighbourRelation (uint16_t cellId)
@@ -92,7 +90,6 @@ LteAnr::AddNeighbourRelation (uint16_t cellId)
   m_neighbourRelationTable[cellId] = neighbourRelation;
 }
 
-
 void
 LteAnr::RemoveNeighbourRelation (uint16_t cellId)
 {
@@ -107,14 +104,12 @@ LteAnr::RemoveNeighbourRelation (uint16_t cellId)
   m_neighbourRelationTable.erase (it);
 }
 
-
 void
 LteAnr::SetLteAnrSapUser (LteAnrSapUser* s)
 {
   NS_LOG_FUNCTION (this << s);
   m_anrSapUser = s;
 }
-
 
 LteAnrSapProvider*
 LteAnr::GetLteAnrSapProvider ()
@@ -123,13 +118,12 @@ LteAnr::GetLteAnrSapProvider ()
   return m_anrSapProvider;
 }
 
-
 void
 LteAnr::DoInitialize ()
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_LOGIC (this << " requesting Event A4 measurements"
-                     << " (threshold=" << (uint16_t) m_threshold << ")");
+                     << " (threshold=" << (uint16_t)m_threshold << ")");
   LteRrcSap::ReportConfigEutra reportConfig;
   reportConfig.eventId = LteRrcSap::ReportConfigEutra::EVENT_A4;
   reportConfig.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
@@ -139,7 +133,6 @@ LteAnr::DoInitialize ()
   m_measId = m_anrSapUser->AddUeMeasReportConfigForAnr (reportConfig);
 }
 
-
 void
 LteAnr::DoDispose ()
 {
@@ -148,32 +141,31 @@ LteAnr::DoDispose ()
   m_neighbourRelationTable.clear ();
 }
 
-
 void
 LteAnr::DoReportUeMeas (LteRrcSap::MeasResults measResults)
 {
   uint8_t measId = measResults.measId;
-  NS_LOG_FUNCTION (this << m_servingCellId << (uint16_t) measId);
+  NS_LOG_FUNCTION (this << m_servingCellId << (uint16_t)measId);
 
   if (measId != m_measId)
     {
-      NS_LOG_WARN (this << " Skipping unexpected measurement identity " << (uint16_t) measId);
+      NS_LOG_WARN (this << " Skipping unexpected measurement identity " << (uint16_t)measId);
     }
   else
     {
-      if (measResults.haveMeasResultNeighCells
-          && !(measResults.measResultListEutra.empty ()))
+      if (measResults.haveMeasResultNeighCells && !(measResults.measResultListEutra.empty ()))
         {
-          for (std::list <LteRrcSap::MeasResultEutra>::iterator it = measResults.measResultListEutra.begin ();
-               it != measResults.measResultListEutra.end ();
-               ++it)
+          for (std::list<LteRrcSap::MeasResultEutra>::iterator it
+               = measResults.measResultListEutra.begin ();
+               it != measResults.measResultListEutra.end (); ++it)
             {
               // Keep new RSRQ value reported for the neighbour cell
               NS_ASSERT_MSG (it->haveRsrqResult == true,
                              "RSRQ measure missing for cellId " << it->physCellId);
 
               // Update Neighbour Relation Table
-              NeighbourRelationTable_t::iterator itNrt = m_neighbourRelationTable.find (it->physCellId);
+              NeighbourRelationTable_t::iterator itNrt
+                  = m_neighbourRelationTable.find (it->physCellId);
               if (itNrt != m_neighbourRelationTable.end ())
                 {
                   // Update neighbour relation entry
@@ -182,8 +174,8 @@ LteAnr::DoReportUeMeas (LteRrcSap::MeasResults measResults)
                   if (itNrt->second.noX2 == false)
                     {
                       NS_LOG_LOGIC (this << " enabling handover"
-                                         << " from cell " << m_servingCellId
-                                         << " to cell " << it->physCellId);
+                                         << " from cell " << m_servingCellId << " to cell "
+                                         << it->physCellId);
                       itNrt->second.noHo = false;
                     }
                   itNrt->second.detectedAsNeighbour = true;
@@ -204,17 +196,18 @@ LteAnr::DoReportUeMeas (LteRrcSap::MeasResults measResults)
 
             } // end of for (it = measResults.measResultListEutra.begin ())
 
-        } // end of if (measResults.haveMeasResultNeighCells && !(measResults.measResultListEutra.empty ()))
+        } // end of if (measResults.haveMeasResultNeighCells &&
+          // !(measResults.measResultListEutra.empty ()))
       else
         {
-          NS_LOG_WARN (this << " Event A4 received without measurement results from neighbouring cells");
+          NS_LOG_WARN (
+              this << " Event A4 received without measurement results from neighbouring cells");
           /// \todo Remove neighbours in the NRT.
         }
 
     } // end of else of if (measId != m_measId)
 
 } // end of DoReportUeMeas
-
 
 void
 LteAnr::DoAddNeighbourRelation (uint16_t cellId)
@@ -223,14 +216,12 @@ LteAnr::DoAddNeighbourRelation (uint16_t cellId)
   AddNeighbourRelation (cellId);
 }
 
-
 bool
 LteAnr::DoGetNoRemove (uint16_t cellId) const
 {
   NS_LOG_FUNCTION (this << m_servingCellId << cellId);
   return Find (cellId)->noRemove;
 }
-
 
 bool
 LteAnr::DoGetNoHo (uint16_t cellId) const
@@ -239,7 +230,6 @@ LteAnr::DoGetNoHo (uint16_t cellId) const
   return Find (cellId)->noHo;
 }
 
-
 bool
 LteAnr::DoGetNoX2 (uint16_t cellId) const
 {
@@ -247,8 +237,7 @@ LteAnr::DoGetNoX2 (uint16_t cellId) const
   return Find (cellId)->noX2;
 }
 
-
-const LteAnr::NeighbourRelation_t *
+const LteAnr::NeighbourRelation_t*
 LteAnr::Find (uint16_t cellId) const
 {
   NeighbourRelationTable_t::const_iterator it = m_neighbourRelationTable.find (cellId);
@@ -259,6 +248,4 @@ LteAnr::Find (uint16_t cellId) const
   return &(it->second);
 }
 
-
 } // end of namespace ns3
-

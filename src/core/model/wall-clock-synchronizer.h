@@ -30,8 +30,8 @@
  * ns3::WallClockSynchronizer declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * @ingroup realtime
  * @brief Class used for synchronizing the simulation events to a real-time

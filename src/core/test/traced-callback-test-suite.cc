@@ -42,7 +42,8 @@ class BasicTracedCallbackTestCase : public TestCase
 public:
   BasicTracedCallbackTestCase ();
   virtual ~BasicTracedCallbackTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoRun (void);
@@ -65,8 +66,9 @@ private:
 };
 
 BasicTracedCallbackTestCase::BasicTracedCallbackTestCase ()
-  : TestCase ("Check basic TracedCallback operation")
-{}
+    : TestCase ("Check basic TracedCallback operation")
+{
+}
 
 void
 BasicTracedCallbackTestCase::CbOne ([[maybe_unused]] uint8_t a, [[maybe_unused]] double b)
@@ -146,9 +148,10 @@ public:
 };
 
 TracedCallbackTestSuite::TracedCallbackTestSuite ()
-  : TestSuite ("traced-callback", UNIT)
+    : TestSuite ("traced-callback", UNIT)
 {
   AddTestCase (new BasicTracedCallbackTestCase, TestCase::QUICK);
 }
 
-static TracedCallbackTestSuite g_tracedCallbackTestSuite; //!< Static variable for test initialization
+static TracedCallbackTestSuite
+    g_tracedCallbackTestSuite; //!< Static variable for test initialization

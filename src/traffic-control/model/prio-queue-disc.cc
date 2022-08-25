@@ -18,58 +18,63 @@
  * Authors:  Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/pointer.h"
-#include "ns3/object-factory.h"
-#include "ns3/socket.h"
 #include "prio-queue-disc.h"
+
+#include "ns3/log.h"
+#include "ns3/object-factory.h"
+#include "ns3/pointer.h"
+#include "ns3/socket.h"
+
 #include <algorithm>
 #include <iterator>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PrioQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (PrioQueueDisc);
 
 ATTRIBUTE_HELPER_CPP (Priomap);
 
-std::ostream &
-operator << (std::ostream &os, const Priomap &priomap)
+std::ostream&
+operator<< (std::ostream& os, const Priomap& priomap)
 {
-  std::copy (priomap.begin (), priomap.end ()-1, std::ostream_iterator<uint16_t>(os, " "));
+  std::copy (priomap.begin (), priomap.end () - 1, std::ostream_iterator<uint16_t> (os, " "));
   os << priomap.back ();
   return os;
 }
 
-std::istream &operator >> (std::istream &is, Priomap &priomap)
+std::istream&
+operator>> (std::istream& is, Priomap& priomap)
 {
   for (int i = 0; i < 16; i++)
     {
       if (!(is >> priomap[i]))
         {
-          NS_FATAL_ERROR ("Incomplete priomap specification (" << i << " values provided, 16 required)");
+          NS_FATAL_ERROR ("Incomplete priomap specification (" << i
+                                                               << " values provided, 16 required)");
         }
     }
   return is;
 }
 
-TypeId PrioQueueDisc::GetTypeId (void)
+TypeId
+PrioQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PrioQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<PrioQueueDisc> ()
-    .AddAttribute ("Priomap", "The priority to band mapping.",
-                   PriomapValue (Priomap{{1, 2, 2, 2, 1, 2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1}}),
-                   MakePriomapAccessor (&PrioQueueDisc::m_prio2band),
-                   MakePriomapChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PrioQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<PrioQueueDisc> ()
+            .AddAttribute (
+                "Priomap", "The priority to band mapping.",
+                PriomapValue (Priomap{ { 1, 2, 2, 2, 1, 2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 } }),
+                MakePriomapAccessor (&PrioQueueDisc::m_prio2band), MakePriomapChecker ());
   return tid;
 }
 
 PrioQueueDisc::PrioQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::NO_LIMITS)
+    : QueueDisc (QueueDiscSizePolicy::NO_LIMITS)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -122,7 +127,7 @@ PrioQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
     {
       NS_LOG_DEBUG ("Packet filters returned " << ret);
 
-      if (ret >= 0 && static_cast<uint32_t>(ret) < GetNQueueDiscClasses ())
+      if (ret >= 0 && static_cast<uint32_t> (ret) < GetNQueueDiscClasses ())
         {
           band = ret;
         }
@@ -134,7 +139,8 @@ PrioQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
   // If Queue::Enqueue fails, QueueDisc::Drop is called by the child queue disc
   // because QueueDisc::AddQueueDiscClass sets the drop callback
 
-  NS_LOG_LOGIC ("Number packets band " << band << ": " << GetQueueDiscClass (band)->GetQueueDisc ()->GetNPackets ());
+  NS_LOG_LOGIC ("Number packets band "
+                << band << ": " << GetQueueDiscClass (band)->GetQueueDisc ()->GetNPackets ());
 
   return retval;
 }
@@ -151,7 +157,8 @@ PrioQueueDisc::DoDequeue (void)
       if ((item = GetQueueDiscClass (i)->GetQueueDisc ()->Dequeue ()))
         {
           NS_LOG_LOGIC ("Popped from band " << i << ": " << item);
-          NS_LOG_LOGIC ("Number packets band " << i << ": " << GetQueueDiscClass (i)->GetQueueDisc ()->GetNPackets ());
+          NS_LOG_LOGIC ("Number packets band "
+                        << i << ": " << GetQueueDiscClass (i)->GetQueueDisc ()->GetNPackets ());
           return item;
         }
     }
@@ -172,7 +179,8 @@ PrioQueueDisc::DoPeek (void)
       if ((item = GetQueueDiscClass (i)->GetQueueDisc ()->Peek ()))
         {
           NS_LOG_LOGIC ("Peeked from band " << i << ": " << item);
-          NS_LOG_LOGIC ("Number packets band " << i << ": " << GetQueueDiscClass (i)->GetQueueDisc ()->GetNPackets ());
+          NS_LOG_LOGIC ("Number packets band "
+                        << i << ": " << GetQueueDiscClass (i)->GetQueueDisc ()->GetNPackets ());
           return item;
         }
     }

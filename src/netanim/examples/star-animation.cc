@@ -15,13 +15,13 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/netanim-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/netanim-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-layout-module.h"
+#include "ns3/point-to-point-module.h"
 
 // Network topology (default)
 //
@@ -34,15 +34,13 @@
 //        n8 n7 n6              .
 //
 
-
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("StarAnimation");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   //
   // Set up some default values for the simulation.
   //
@@ -57,13 +55,13 @@ main (int argc, char *argv[])
   uint32_t nSpokes = 8;
   std::string animFile = "star-animation.xml";
   uint8_t useIpv6 = 0;
-  Ipv6Address ipv6AddressBase = Ipv6Address("2001::");
-  Ipv6Prefix ipv6AddressPrefix = Ipv6Prefix(64);
+  Ipv6Address ipv6AddressBase = Ipv6Address ("2001::");
+  Ipv6Prefix ipv6AddressPrefix = Ipv6Prefix (64);
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nSpokes", "Number of spoke nodes to place in the star", nSpokes);
-  cmd.AddValue ("animFile",  "File Name for Animation Output", animFile);
-  cmd.AddValue ("useIpv6",   "use Ipv6", useIpv6);
+  cmd.AddValue ("animFile", "File Name for Animation Output", animFile);
+  cmd.AddValue ("useIpv6", "use Ipv6", useIpv6);
 
   cmd.Parse (argc, argv);
 
@@ -120,11 +118,11 @@ main (int argc, char *argv[])
       AddressValue remoteAddress;
       if (useIpv6 == 0)
         {
-          remoteAddress = AddressValue(InetSocketAddress (star.GetHubIpv4Address (i), port));
+          remoteAddress = AddressValue (InetSocketAddress (star.GetHubIpv4Address (i), port));
         }
       else
         {
-          remoteAddress = AddressValue(Inet6SocketAddress (star.GetHubIpv6Address (i), port));
+          remoteAddress = AddressValue (Inet6SocketAddress (star.GetHubIpv6Address (i), port));
         }
       onOffHelper.SetAttribute ("Remote", remoteAddress);
       spokeApps.Add (onOffHelper.Install (star.GetSpokeNode (i)));

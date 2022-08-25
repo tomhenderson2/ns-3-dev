@@ -18,8 +18,9 @@
 #ifndef BRIDGE_CHANNEL_H
 #define BRIDGE_CHANNEL_H
 
-#include "ns3/net-device.h"
 #include "ns3/channel.h"
+#include "ns3/net-device.h"
+
 #include <vector>
 
 /**
@@ -28,8 +29,8 @@
  * ns3::BridgeChannel declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup bridge
  *
@@ -51,8 +52,8 @@ public:
   virtual ~BridgeChannel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BridgeChannel (const BridgeChannel &) = delete;
-  BridgeChannel & operator = (const BridgeChannel &) = delete;
+  BridgeChannel (const BridgeChannel&) = delete;
+  BridgeChannel& operator= (const BridgeChannel&) = delete;
 
   /**
    * Adds a channel to the bridged pool
@@ -65,7 +66,7 @@ public:
   virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
 
 private:
-  std::vector< Ptr<Channel> > m_bridgedChannels; //!< pool of bridged channels
+  std::vector<Ptr<Channel>> m_bridgedChannels; //!< pool of bridged channels
 };
 
 } // namespace ns3

@@ -18,22 +18,24 @@
  * Authors:  Tom Henderson (tomhend@u.washington.edu)
  */
 
-#include "ns3/log.h"
-#include "ns3/assert.h"
-#include "ns3/abort.h"
-#include "ns3/channel.h"
-#include "ns3/net-device.h"
-#include "ns3/node.h"
-#include "ns3/node-list.h"
-#include "ns3/ipv4.h"
-#include "ns3/bridge-net-device.h"
-#include "ipv4-global-routing.h"
 #include "global-router-interface.h"
+
+#include "ipv4-global-routing.h"
 #include "loopback-net-device.h"
+#include "ns3/abort.h"
+#include "ns3/assert.h"
+#include "ns3/bridge-net-device.h"
+#include "ns3/channel.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/net-device.h"
+#include "ns3/node-list.h"
+#include "ns3/node.h"
+
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("GlobalRouter");
 
 // ---------------------------------------------------------------------------
@@ -43,25 +45,20 @@ NS_LOG_COMPONENT_DEFINE ("GlobalRouter");
 // ---------------------------------------------------------------------------
 
 GlobalRoutingLinkRecord::GlobalRoutingLinkRecord ()
-  :
-    m_linkId ("0.0.0.0"),
-    m_linkData ("0.0.0.0"),
-    m_linkType (Unknown),
-    m_metric (0)
+    : m_linkId ("0.0.0.0")
+    , m_linkData ("0.0.0.0")
+    , m_linkType (Unknown)
+    , m_metric (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
-GlobalRoutingLinkRecord::GlobalRoutingLinkRecord (
-  LinkType    linkType,
-  Ipv4Address linkId,
-  Ipv4Address linkData,
-  uint16_t    metric)
-  :
-    m_linkId (linkId),
-    m_linkData (linkData),
-    m_linkType (linkType),
-    m_metric (metric)
+GlobalRoutingLinkRecord::GlobalRoutingLinkRecord (LinkType linkType, Ipv4Address linkId,
+                                                  Ipv4Address linkData, uint16_t metric)
+    : m_linkId (linkId)
+    , m_linkData (linkData)
+    , m_linkType (linkType)
+    , m_metric (metric)
 {
   NS_LOG_FUNCTION (this << linkType << linkId << linkData << metric);
 }
@@ -107,8 +104,7 @@ GlobalRoutingLinkRecord::GetLinkType (void) const
 }
 
 void
-GlobalRoutingLinkRecord::SetLinkType (
-  GlobalRoutingLinkRecord::LinkType linkType)
+GlobalRoutingLinkRecord::SetLinkType (GlobalRoutingLinkRecord::LinkType linkType)
 {
   NS_LOG_FUNCTION (this << linkType);
   m_linkType = linkType;
@@ -134,47 +130,43 @@ GlobalRoutingLinkRecord::SetMetric (uint16_t metric)
 //
 // ---------------------------------------------------------------------------
 
-GlobalRoutingLSA::GlobalRoutingLSA()
-  :
-    m_lsType (GlobalRoutingLSA::Unknown),
-    m_linkStateId ("0.0.0.0"),
-    m_advertisingRtr ("0.0.0.0"),
-    m_linkRecords (),
-    m_networkLSANetworkMask ("0.0.0.0"),
-    m_attachedRouters (),
-    m_status (GlobalRoutingLSA::LSA_SPF_NOT_EXPLORED),
-    m_node_id (0)
+GlobalRoutingLSA::GlobalRoutingLSA ()
+    : m_lsType (GlobalRoutingLSA::Unknown)
+    , m_linkStateId ("0.0.0.0")
+    , m_advertisingRtr ("0.0.0.0")
+    , m_linkRecords ()
+    , m_networkLSANetworkMask ("0.0.0.0")
+    , m_attachedRouters ()
+    , m_status (GlobalRoutingLSA::LSA_SPF_NOT_EXPLORED)
+    , m_node_id (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
-GlobalRoutingLSA::GlobalRoutingLSA (
-  GlobalRoutingLSA::SPFStatus status,
-  Ipv4Address linkStateId,
-  Ipv4Address advertisingRtr)
-  :
-    m_lsType (GlobalRoutingLSA::Unknown),
-    m_linkStateId (linkStateId),
-    m_advertisingRtr (advertisingRtr),
-    m_linkRecords (),
-    m_networkLSANetworkMask ("0.0.0.0"),
-    m_attachedRouters (),
-    m_status (status),
-    m_node_id (0)
+GlobalRoutingLSA::GlobalRoutingLSA (GlobalRoutingLSA::SPFStatus status, Ipv4Address linkStateId,
+                                    Ipv4Address advertisingRtr)
+    : m_lsType (GlobalRoutingLSA::Unknown)
+    , m_linkStateId (linkStateId)
+    , m_advertisingRtr (advertisingRtr)
+    , m_linkRecords ()
+    , m_networkLSANetworkMask ("0.0.0.0")
+    , m_attachedRouters ()
+    , m_status (status)
+    , m_node_id (0)
 {
   NS_LOG_FUNCTION (this << status << linkStateId << advertisingRtr);
 }
 
 GlobalRoutingLSA::GlobalRoutingLSA (GlobalRoutingLSA& lsa)
-  : m_lsType (lsa.m_lsType), m_linkStateId (lsa.m_linkStateId),
-    m_advertisingRtr (lsa.m_advertisingRtr),
-    m_networkLSANetworkMask (lsa.m_networkLSANetworkMask),
-    m_status (lsa.m_status),
-    m_node_id (lsa.m_node_id)
+    : m_lsType (lsa.m_lsType)
+    , m_linkStateId (lsa.m_linkStateId)
+    , m_advertisingRtr (lsa.m_advertisingRtr)
+    , m_networkLSANetworkMask (lsa.m_networkLSANetworkMask)
+    , m_status (lsa.m_status)
+    , m_node_id (lsa.m_node_id)
 {
   NS_LOG_FUNCTION (this << &lsa);
-  NS_ASSERT_MSG (IsEmpty (),
-                 "GlobalRoutingLSA::GlobalRoutingLSA (): Non-empty LSA in constructor");
+  NS_ASSERT_MSG (IsEmpty (), "GlobalRoutingLSA::GlobalRoutingLSA (): Non-empty LSA in constructor");
   CopyLinkRecords (lsa);
 }
 
@@ -185,8 +177,7 @@ GlobalRoutingLSA::operator= (const GlobalRoutingLSA& lsa)
   m_lsType = lsa.m_lsType;
   m_linkStateId = lsa.m_linkStateId;
   m_advertisingRtr = lsa.m_advertisingRtr;
-  m_networkLSANetworkMask = lsa.m_networkLSANetworkMask,
-  m_status = lsa.m_status;
+  m_networkLSANetworkMask = lsa.m_networkLSANetworkMask, m_status = lsa.m_status;
   m_node_id = lsa.m_node_id;
 
   ClearLinkRecords ();
@@ -199,11 +190,10 @@ GlobalRoutingLSA::CopyLinkRecords (const GlobalRoutingLSA& lsa)
 {
   NS_LOG_FUNCTION (this << &lsa);
   for (ListOfLinkRecords_t::const_iterator i = lsa.m_linkRecords.begin ();
-       i != lsa.m_linkRecords.end ();
-       i++)
+       i != lsa.m_linkRecords.end (); i++)
     {
-      GlobalRoutingLinkRecord *pSrc = *i;
-      GlobalRoutingLinkRecord *pDst = new GlobalRoutingLinkRecord;
+      GlobalRoutingLinkRecord* pSrc = *i;
+      GlobalRoutingLinkRecord* pDst = new GlobalRoutingLinkRecord;
 
       pDst->SetLinkType (pSrc->GetLinkType ());
       pDst->SetLinkId (pSrc->GetLinkId ());
@@ -217,7 +207,7 @@ GlobalRoutingLSA::CopyLinkRecords (const GlobalRoutingLSA& lsa)
   m_attachedRouters = lsa.m_attachedRouters;
 }
 
-GlobalRoutingLSA::~GlobalRoutingLSA()
+GlobalRoutingLSA::~GlobalRoutingLSA ()
 {
   NS_LOG_FUNCTION (this);
   ClearLinkRecords ();
@@ -227,13 +217,11 @@ void
 GlobalRoutingLSA::ClearLinkRecords (void)
 {
   NS_LOG_FUNCTION (this);
-  for ( ListOfLinkRecords_t::iterator i = m_linkRecords.begin ();
-        i != m_linkRecords.end ();
-        i++)
+  for (ListOfLinkRecords_t::iterator i = m_linkRecords.begin (); i != m_linkRecords.end (); i++)
     {
       NS_LOG_LOGIC ("Free link record");
 
-      GlobalRoutingLinkRecord *p = *i;
+      GlobalRoutingLinkRecord* p = *i;
       delete p;
       p = 0;
 
@@ -258,14 +246,13 @@ GlobalRoutingLSA::GetNLinkRecords (void) const
   return m_linkRecords.size ();
 }
 
-GlobalRoutingLinkRecord *
+GlobalRoutingLinkRecord*
 GlobalRoutingLSA::GetLinkRecord (uint32_t n) const
 {
   NS_LOG_FUNCTION (this << n);
   uint32_t j = 0;
-  for ( ListOfLinkRecords_t::const_iterator i = m_linkRecords.begin ();
-        i != m_linkRecords.end ();
-        i++, j++)
+  for (ListOfLinkRecords_t::const_iterator i = m_linkRecords.begin (); i != m_linkRecords.end ();
+       i++, j++)
     {
       if (j == n)
         {
@@ -366,9 +353,8 @@ GlobalRoutingLSA::GetAttachedRouter (uint32_t n) const
 {
   NS_LOG_FUNCTION (this << n);
   uint32_t j = 0;
-  for ( ListOfAttachedRouters_t::const_iterator i = m_attachedRouters.begin ();
-        i != m_attachedRouters.end ();
-        i++, j++)
+  for (ListOfAttachedRouters_t::const_iterator i = m_attachedRouters.begin ();
+       i != m_attachedRouters.end (); i++, j++)
     {
       if (j == n)
         {
@@ -401,7 +387,7 @@ GlobalRoutingLSA::SetNode (Ptr<Node> node)
 }
 
 void
-GlobalRoutingLSA::Print (std::ostream &os) const
+GlobalRoutingLSA::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << std::endl;
@@ -430,11 +416,10 @@ GlobalRoutingLSA::Print (std::ostream &os) const
 
   if (m_lsType == GlobalRoutingLSA::RouterLSA)
     {
-      for ( ListOfLinkRecords_t::const_iterator i = m_linkRecords.begin ();
-            i != m_linkRecords.end ();
-            i++)
+      for (ListOfLinkRecords_t::const_iterator i = m_linkRecords.begin ();
+           i != m_linkRecords.end (); i++)
         {
-          GlobalRoutingLinkRecord *p = *i;
+          GlobalRoutingLinkRecord* p = *i;
 
           os << "---------- RouterLSA Link Record ----------" << std::endl;
           os << "m_linkType = " << p->m_linkType;
@@ -455,8 +440,10 @@ GlobalRoutingLSA::Print (std::ostream &os) const
           else if (p->m_linkType == GlobalRoutingLinkRecord::StubNetwork)
             {
               os << " (GlobalRoutingLinkRecord::StubNetwork)" << std::endl;
-              os << "m_linkId = " << p->m_linkId << " (Network number of attached network)" << std::endl;
-              os << "m_linkData = " << p->m_linkData << " (Network mask of attached network)" << std::endl;
+              os << "m_linkId = " << p->m_linkId << " (Network number of attached network)"
+                 << std::endl;
+              os << "m_linkData = " << p->m_linkData << " (Network mask of attached network)"
+                 << std::endl;
               os << "m_metric = " << p->m_metric << std::endl;
             }
           else
@@ -473,7 +460,8 @@ GlobalRoutingLSA::Print (std::ostream &os) const
     {
       os << "---------- NetworkLSA Link Record ----------" << std::endl;
       os << "m_networkLSANetworkMask = " << m_networkLSANetworkMask << std::endl;
-      for ( ListOfAttachedRouters_t::const_iterator i = m_attachedRouters.begin (); i != m_attachedRouters.end (); i++)
+      for (ListOfAttachedRouters_t::const_iterator i = m_attachedRouters.begin ();
+           i != m_attachedRouters.end (); i++)
         {
           Ipv4Address p = *i;
           os << "attachedRouter = " << p << std::endl;
@@ -493,7 +481,8 @@ GlobalRoutingLSA::Print (std::ostream &os) const
   os << "========== End Global Routing LSA ==========" << std::endl;
 }
 
-std::ostream& operator<< (std::ostream& os, GlobalRoutingLSA& lsa)
+std::ostream&
+operator<< (std::ostream& os, GlobalRoutingLSA& lsa)
 {
   lsa.Print (os);
   return os;
@@ -510,14 +499,12 @@ NS_OBJECT_ENSURE_REGISTERED (GlobalRouter);
 TypeId
 GlobalRouter::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::GlobalRouter")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet");
+  static TypeId tid = TypeId ("ns3::GlobalRouter").SetParent<Object> ().SetGroupName ("Internet");
   return tid;
 }
 
 GlobalRouter::GlobalRouter ()
-  : m_LSAs ()
+    : m_LSAs ()
 {
   NS_LOG_FUNCTION (this);
   m_routerId.Set (GlobalRouteManager::AllocateRouterId ());
@@ -547,8 +534,7 @@ GlobalRouter::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
   m_routingProtocol = 0;
-  for (InjectedRoutesI k = m_injectedRoutes.begin ();
-       k != m_injectedRoutes.end ();
+  for (InjectedRoutesI k = m_injectedRoutes.begin (); k != m_injectedRoutes.end ();
        k = m_injectedRoutes.erase (k))
     {
       delete (*k);
@@ -560,13 +546,11 @@ void
 GlobalRouter::ClearLSAs ()
 {
   NS_LOG_FUNCTION (this);
-  for ( ListOfLSAs_t::iterator i = m_LSAs.begin ();
-        i != m_LSAs.end ();
-        i++)
+  for (ListOfLSAs_t::iterator i = m_LSAs.begin (); i != m_LSAs.end (); i++)
     {
       NS_LOG_LOGIC ("Free LSA");
 
-      GlobalRoutingLSA *p = *i;
+      GlobalRoutingLSA* p = *i;
       delete p;
       p = 0;
 
@@ -594,8 +578,9 @@ GlobalRouter::DiscoverLSAs ()
 {
   NS_LOG_FUNCTION (this);
   Ptr<Node> node = GetObject<Node> ();
-  NS_ABORT_MSG_UNLESS (node, "GlobalRouter::DiscoverLSAs (): GetObject for <Node> interface failed");
-  NS_LOG_LOGIC ("For node " << node->GetId () );
+  NS_ABORT_MSG_UNLESS (node,
+                       "GlobalRouter::DiscoverLSAs (): GetObject for <Node> interface failed");
+  NS_LOG_LOGIC ("For node " << node->GetId ());
 
   ClearLSAs ();
 
@@ -612,12 +597,13 @@ GlobalRouter::DiscoverLSAs ()
   // interfaces lives.  If we're a router, we had better have an Ipv4 interface.
   //
   Ptr<Ipv4> ipv4Local = node->GetObject<Ipv4> ();
-  NS_ABORT_MSG_UNLESS (ipv4Local, "GlobalRouter::DiscoverLSAs (): GetObject for <Ipv4> interface failed");
+  NS_ABORT_MSG_UNLESS (ipv4Local,
+                       "GlobalRouter::DiscoverLSAs (): GetObject for <Ipv4> interface failed");
 
   //
   // Every router node originates a Router-LSA
   //
-  GlobalRoutingLSA *pLSA = new GlobalRoutingLSA;
+  GlobalRoutingLSA* pLSA = new GlobalRoutingLSA;
   pLSA->SetLSType (GlobalRoutingLSA::RouterLSA);
   pLSA->SetLinkStateId (m_routerId);
   pLSA->SetAdvertisingRouter (m_routerId);
@@ -640,7 +626,7 @@ GlobalRouter::DiscoverLSAs ()
     {
       Ptr<NetDevice> ndLocal = node->GetDevice (i);
 
-      if (DynamicCast <LoopbackNetDevice> (ndLocal))
+      if (DynamicCast<LoopbackNetDevice> (ndLocal))
         {
           continue;
         }
@@ -655,7 +641,9 @@ GlobalRouter::DiscoverLSAs ()
           // Initialize to value out of bounds to silence compiler
           uint32_t interfaceBridge = ipv4Local->GetNInterfaces () + 1;
           bool rc = FindInterfaceForDevice (node, ndLocal, interfaceBridge);
-          NS_ABORT_MSG_IF (rc, "GlobalRouter::DiscoverLSAs(): Bridge ports must not have an IPv4 interface index");
+          NS_ABORT_MSG_IF (
+              rc,
+              "GlobalRouter::DiscoverLSAs(): Bridge ports must not have an IPv4 interface index");
         }
 
       //
@@ -665,10 +653,10 @@ GlobalRouter::DiscoverLSAs ()
       // IP addresses in routing.
       //
       bool isForwarding = false;
-      for (uint32_t j = 0; j < ipv4Local->GetNInterfaces (); ++j )
+      for (uint32_t j = 0; j < ipv4Local->GetNInterfaces (); ++j)
         {
-          if (ipv4Local->GetNetDevice (j) == ndLocal && ipv4Local->IsUp (j) &&
-              ipv4Local->IsForwarding (j))
+          if (ipv4Local->GetNetDevice (j) == ndLocal && ipv4Local->IsUp (j)
+              && ipv4Local->IsForwarding (j))
             {
               isForwarding = true;
               break;
@@ -677,7 +665,9 @@ GlobalRouter::DiscoverLSAs ()
 
       if (!isForwarding)
         {
-          NS_LOG_LOGIC ("Net device " << ndLocal << "has no IP interface or is not enabled for forwarding, skipping");
+          NS_LOG_LOGIC ("Net device "
+                        << ndLocal
+                        << "has no IP interface or is not enabled for forwarding, skipping");
           continue;
         }
 
@@ -691,12 +681,12 @@ GlobalRouter::DiscoverLSAs ()
       // that case, there may be zero, one, or two link records added.
       //
 
-      if (ndLocal->IsBroadcast () && !ndLocal->IsPointToPoint () )
+      if (ndLocal->IsBroadcast () && !ndLocal->IsPointToPoint ())
         {
           NS_LOG_LOGIC ("Broadcast link");
           ProcessBroadcastLink (ndLocal, pLSA, c);
         }
-      else if (ndLocal->IsPointToPoint () )
+      else if (ndLocal->IsPointToPoint ())
         {
           NS_LOG_LOGIC ("Point=to-point link");
           ProcessPointToPointLink (ndLocal, pLSA);
@@ -727,11 +717,9 @@ GlobalRouter::DiscoverLSAs ()
   // Build injected route LSAs as external routes
   // RFC 2328, section 12.4.4
   //
-  for (InjectedRoutesCI i = m_injectedRoutes.begin ();
-       i != m_injectedRoutes.end ();
-       i++)
+  for (InjectedRoutesCI i = m_injectedRoutes.begin (); i != m_injectedRoutes.end (); i++)
     {
-      GlobalRoutingLSA *pLSA = new GlobalRoutingLSA;
+      GlobalRoutingLSA* pLSA = new GlobalRoutingLSA;
       pLSA->SetLSType (GlobalRoutingLSA::ASExternalLSAs);
       pLSA->SetLinkStateId ((*i)->GetDestNetwork ());
       pLSA->SetAdvertisingRouter (m_routerId);
@@ -743,7 +731,8 @@ GlobalRouter::DiscoverLSAs ()
 }
 
 void
-GlobalRouter::ProcessBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA *pLSA, NetDeviceContainer &c)
+GlobalRouter::ProcessBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA* pLSA,
+                                    NetDeviceContainer& c)
 {
   NS_LOG_FUNCTION (this << nd << pLSA << &c);
 
@@ -758,11 +747,12 @@ GlobalRouter::ProcessBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA *pLSA, N
 }
 
 void
-GlobalRouter::ProcessSingleBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA *pLSA, NetDeviceContainer &c)
+GlobalRouter::ProcessSingleBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA* pLSA,
+                                          NetDeviceContainer& c)
 {
   NS_LOG_FUNCTION (this << nd << pLSA << &c);
 
-  GlobalRoutingLinkRecord *plr = new GlobalRoutingLinkRecord;
+  GlobalRoutingLinkRecord* plr = new GlobalRoutingLinkRecord;
   NS_ABORT_MSG_IF (plr == 0, "GlobalRouter::ProcessSingleBroadcastLink(): Can't alloc link record");
 
   //
@@ -775,12 +765,16 @@ GlobalRouter::ProcessSingleBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA *p
   Ptr<Node> node = nd->GetNode ();
 
   Ptr<Ipv4> ipv4Local = node->GetObject<Ipv4> ();
-  NS_ABORT_MSG_UNLESS (ipv4Local, "GlobalRouter::ProcessSingleBroadcastLink (): GetObject for <Ipv4> interface failed");
+  NS_ABORT_MSG_UNLESS (
+      ipv4Local,
+      "GlobalRouter::ProcessSingleBroadcastLink (): GetObject for <Ipv4> interface failed");
 
   // Initialize to value out of bounds to silence compiler
   uint32_t interfaceLocal = ipv4Local->GetNInterfaces () + 1;
   bool rc = FindInterfaceForDevice (node, nd, interfaceLocal);
-  NS_ABORT_MSG_IF (rc == false, "GlobalRouter::ProcessSingleBroadcastLink(): No interface index associated with device");
+  NS_ABORT_MSG_IF (
+      rc == false,
+      "GlobalRouter::ProcessSingleBroadcastLink(): No interface index associated with device");
 
   if (ipv4Local->GetNAddresses (interfaceLocal) > 1)
     {
@@ -849,10 +843,11 @@ GlobalRouter::ProcessSingleBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA *p
         {
           Ipv4Address networkHere = addrLocal.CombineMask (maskLocal);
           Ipv4Address networkThere = desigRtr.CombineMask (maskLocal);
-          NS_ABORT_MSG_UNLESS (networkHere == networkThere,
-                               "GlobalRouter::ProcessSingleBroadcastLink(): Network number confusion (" <<
-                               addrLocal << "/" << maskLocal.GetPrefixLength () << ", " <<
-                               desigRtr << "/" << maskLocal.GetPrefixLength () << ")");
+          NS_ABORT_MSG_UNLESS (
+              networkHere == networkThere,
+              "GlobalRouter::ProcessSingleBroadcastLink(): Network number confusion ("
+                  << addrLocal << "/" << maskLocal.GetPrefixLength () << ", " << desigRtr << "/"
+                  << maskLocal.GetPrefixLength () << ")");
         }
       if (desigRtr == addrLocal)
         {
@@ -872,10 +867,12 @@ GlobalRouter::ProcessSingleBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA *p
 }
 
 void
-GlobalRouter::ProcessBridgedBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA *pLSA, NetDeviceContainer &c)
+GlobalRouter::ProcessBridgedBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA* pLSA,
+                                           NetDeviceContainer& c)
 {
   NS_LOG_FUNCTION (this << nd << pLSA << &c);
-  NS_ASSERT_MSG (nd->IsBridge (), "GlobalRouter::ProcessBridgedBroadcastLink(): Called with non-bridge net device");
+  NS_ASSERT_MSG (nd->IsBridge (),
+                 "GlobalRouter::ProcessBridgedBroadcastLink(): Called with non-bridge net device");
 
 #if 0
   //
@@ -1037,7 +1034,7 @@ GlobalRouter::ProcessBridgedBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA *
 }
 
 void
-GlobalRouter::ProcessPointToPointLink (Ptr<NetDevice> ndLocal, GlobalRoutingLSA *pLSA)
+GlobalRouter::ProcessPointToPointLink (Ptr<NetDevice> ndLocal, GlobalRoutingLSA* pLSA)
 {
   NS_LOG_FUNCTION (this << ndLocal << pLSA);
 
@@ -1051,11 +1048,14 @@ GlobalRouter::ProcessPointToPointLink (Ptr<NetDevice> ndLocal, GlobalRoutingLSA 
   Ptr<Node> nodeLocal = ndLocal->GetNode ();
 
   Ptr<Ipv4> ipv4Local = nodeLocal->GetObject<Ipv4> ();
-  NS_ABORT_MSG_UNLESS (ipv4Local, "GlobalRouter::ProcessPointToPointLink (): GetObject for <Ipv4> interface failed");
+  NS_ABORT_MSG_UNLESS (
+      ipv4Local, "GlobalRouter::ProcessPointToPointLink (): GetObject for <Ipv4> interface failed");
 
   uint32_t interfaceLocal = ipv4Local->GetNInterfaces () + 1;
   bool rc = FindInterfaceForDevice (nodeLocal, ndLocal, interfaceLocal);
-  NS_ABORT_MSG_IF (rc == false, "GlobalRouter::ProcessPointToPointLink (): No interface index associated with device");
+  NS_ABORT_MSG_IF (
+      rc == false,
+      "GlobalRouter::ProcessPointToPointLink (): No interface index associated with device");
 
   if (ipv4Local->GetNAddresses (interfaceLocal) > 1)
     {
@@ -1086,8 +1086,8 @@ GlobalRouter::ProcessPointToPointLink (Ptr<NetDevice> ndLocal, GlobalRoutingLSA 
   //
   Ptr<Node> nodeRemote = ndRemote->GetNode ();
   Ptr<Ipv4> ipv4Remote = nodeRemote->GetObject<Ipv4> ();
-  NS_ABORT_MSG_UNLESS (ipv4Remote,
-                       "GlobalRouter::ProcessPointToPointLink(): GetObject for remote <Ipv4> failed");
+  NS_ABORT_MSG_UNLESS (
+      ipv4Remote, "GlobalRouter::ProcessPointToPointLink(): GetObject for remote <Ipv4> failed");
 
   //
   // Further note the requirement that nodes on either side of a point-to-point
@@ -1112,7 +1112,9 @@ GlobalRouter::ProcessPointToPointLink (Ptr<NetDevice> ndLocal, GlobalRoutingLSA 
   //
   uint32_t interfaceRemote = ipv4Remote->GetNInterfaces () + 1;
   rc = FindInterfaceForDevice (nodeRemote, ndRemote, interfaceRemote);
-  NS_ABORT_MSG_IF (rc == false, "GlobalRouter::ProcessPointToPointLinks(): No interface index associated with remote device");
+  NS_ABORT_MSG_IF (
+      rc == false,
+      "GlobalRouter::ProcessPointToPointLinks(): No interface index associated with remote device");
 
   //
   // Now that we have the Ipv4 interface, we can get the (remote) address and
@@ -1131,13 +1133,14 @@ GlobalRouter::ProcessPointToPointLink (Ptr<NetDevice> ndLocal, GlobalRoutingLSA 
   // link records; the first is a point-to-point record describing the link and
   // the second is a stub network record with the network number.
   //
-  GlobalRoutingLinkRecord *plr;
+  GlobalRoutingLinkRecord* plr;
   if (ipv4Remote->IsUp (interfaceRemote))
     {
       NS_LOG_LOGIC ("Remote side interface " << interfaceRemote << " is up-- add a type 1 link");
 
-      plr  = new GlobalRoutingLinkRecord;
-      NS_ABORT_MSG_IF (plr == 0, "GlobalRouter::ProcessPointToPointLink(): Can't alloc link record");
+      plr = new GlobalRoutingLinkRecord;
+      NS_ABORT_MSG_IF (plr == 0,
+                       "GlobalRouter::ProcessPointToPointLink(): Can't alloc link record");
       plr->SetLinkType (GlobalRoutingLinkRecord::PointToPoint);
       plr->SetLinkId (rtrIdRemote);
       plr->SetLinkData (addrLocal);
@@ -1151,7 +1154,7 @@ GlobalRouter::ProcessPointToPointLink (Ptr<NetDevice> ndLocal, GlobalRoutingLSA 
   NS_ABORT_MSG_IF (plr == 0, "GlobalRouter::ProcessPointToPointLink(): Can't alloc link record");
   plr->SetLinkType (GlobalRoutingLinkRecord::StubNetwork);
   plr->SetLinkId (addrRemote);
-  plr->SetLinkData (Ipv4Address (maskRemote.Get ()));  // Frown
+  plr->SetLinkData (Ipv4Address (maskRemote.Get ())); // Frown
   plr->SetMetric (metricLocal);
   pLSA->AddLinkRecord (plr);
   plr = 0;
@@ -1175,11 +1178,15 @@ GlobalRouter::BuildNetworkLSAs (NetDeviceContainer c)
       Ptr<Node> node = ndLocal->GetNode ();
 
       Ptr<Ipv4> ipv4Local = node->GetObject<Ipv4> ();
-      NS_ABORT_MSG_UNLESS (ipv4Local, "GlobalRouter::ProcessPointToPointLink (): GetObject for <Ipv4> interface failed");
+      NS_ABORT_MSG_UNLESS (
+          ipv4Local,
+          "GlobalRouter::ProcessPointToPointLink (): GetObject for <Ipv4> interface failed");
 
       uint32_t interfaceLocal = ipv4Local->GetNInterfaces () + 1;
       bool rc = FindInterfaceForDevice (node, ndLocal, interfaceLocal);
-      NS_ABORT_MSG_IF (rc == false, "GlobalRouter::BuildNetworkLSAs (): No interface index associated with device");
+      NS_ABORT_MSG_IF (
+          rc == false,
+          "GlobalRouter::BuildNetworkLSAs (): No interface index associated with device");
 
       if (ipv4Local->GetNAddresses (interfaceLocal) > 1)
         {
@@ -1188,7 +1195,7 @@ GlobalRouter::BuildNetworkLSAs (NetDeviceContainer c)
       Ipv4Address addrLocal = ipv4Local->GetAddress (interfaceLocal, 0).GetLocal ();
       Ipv4Mask maskLocal = ipv4Local->GetAddress (interfaceLocal, 0).GetMask ();
 
-      GlobalRoutingLSA *pLSA = new GlobalRoutingLSA;
+      GlobalRoutingLSA* pLSA = new GlobalRoutingLSA;
       NS_ABORT_MSG_IF (pLSA == 0, "GlobalRouter::BuildNetworkLSAs(): Can't alloc link record");
 
       pLSA->SetLSType (GlobalRoutingLSA::NetworkLSA);
@@ -1228,7 +1235,8 @@ GlobalRouter::BuildNetworkLSAs (NetDeviceContainer c)
           Ptr<GlobalRouter> rtr = tempNode->GetObject<GlobalRouter> ();
           if (!rtr)
             {
-              NS_LOG_LOGIC ("Node " << tempNode->GetId () << " does not have GlobalRouter interface--skipping");
+              NS_LOG_LOGIC ("Node " << tempNode->GetId ()
+                                    << " does not have GlobalRouter interface--skipping");
               continue;
             }
 
@@ -1249,7 +1257,8 @@ GlobalRouter::BuildNetworkLSAs (NetDeviceContainer c)
                 {
                   if (tempIpv4->GetNAddresses (tempInterface) > 1)
                     {
-                      NS_LOG_WARN ("Warning, interface has multiple IP addresses; using only the primary one");
+                      NS_LOG_WARN ("Warning, interface has multiple IP addresses; using only the "
+                                   "primary one");
                     }
                   Ipv4Address tempAddr = tempIpv4->GetAddress (tempInterface, 0).GetLocal ();
                   NS_LOG_LOGIC ("Adding " << tempAddr << " to Network LSA");
@@ -1258,7 +1267,8 @@ GlobalRouter::BuildNetworkLSAs (NetDeviceContainer c)
             }
           else
             {
-              NS_LOG_LOGIC ("Node " << tempNode->GetId () << " device " << tempNd << " does not have IPv4 interface; skipping");
+              NS_LOG_LOGIC ("Node " << tempNode->GetId () << " device " << tempNd
+                                    << " does not have IPv4 interface; skipping");
             }
         }
       m_LSAs.push_back (pLSA);
@@ -1281,7 +1291,8 @@ GlobalRouter::FindAllNonBridgedDevicesOnLink (Ptr<Channel> ch) const
       Ptr<BridgeNetDevice> bnd = NetDeviceIsBridged (nd);
       if (bnd && BridgeHasAlreadyBeenVisited (bnd) == false)
         {
-          NS_LOG_LOGIC ("Device is bridged by BridgeNetDevice " << bnd << " with " << bnd->GetNBridgePorts () << " ports");
+          NS_LOG_LOGIC ("Device is bridged by BridgeNetDevice "
+                        << bnd << " with " << bnd->GetNBridgePorts () << " ports");
           MarkBridgeAsVisited (bnd);
           // Find all channels bridged together, and recursively call
           // on all other channels
@@ -1322,8 +1333,8 @@ GlobalRouter::FindDesignatedRouterForLink (Ptr<NetDevice> ndLocal) const
   uint32_t nDevices = ch->GetNDevices ();
   NS_ASSERT (nDevices);
 
-  NS_LOG_LOGIC ("Looking for designated router off of net device " << ndLocal << " on node " <<
-                ndLocal->GetNode ()->GetId ());
+  NS_LOG_LOGIC ("Looking for designated router off of net device "
+                << ndLocal << " on node " << ndLocal->GetNode ()->GetId ());
 
   Ipv4Address desigRtr ("255.255.255.255");
 
@@ -1387,7 +1398,8 @@ GlobalRouter::FindDesignatedRouterForLink (Ptr<NetDevice> ndLocal) const
                     }
                   if (ipv4->GetNAddresses (interfaceOther) > 1)
                     {
-                      NS_LOG_WARN ("Warning, interface has multiple IP addresses; using only the primary one");
+                      NS_LOG_WARN ("Warning, interface has multiple IP addresses; using only the "
+                                   "primary one");
                     }
                   Ipv4Address addrOther = ipv4->GetAddress (interfaceOther, 0).GetLocal ();
                   desigRtr = addrOther < desigRtr ? addrOther : desigRtr;
@@ -1401,12 +1413,12 @@ GlobalRouter::FindDesignatedRouterForLink (Ptr<NetDevice> ndLocal) const
           // to us, go ahead and process it. If we have already processed it,
           // move to the next
           //
-          if(BridgeHasAlreadyBeenVisited(bnd))
+          if (BridgeHasAlreadyBeenVisited (bnd))
             {
               NS_ABORT_MSG ("ERROR: L2 forwarding loop detected!");
             }
 
-          MarkBridgeAsVisited(bnd);
+          MarkBridgeAsVisited (bnd);
 
           NS_LOG_LOGIC ("Looking through bridge ports of bridge net device " << bnd);
           for (uint32_t j = 0; j < bnd->GetNBridgePorts (); ++j)
@@ -1451,7 +1463,8 @@ GlobalRouter::FindDesignatedRouterForLink (Ptr<NetDevice> ndLocal) const
                   NS_LOG_LOGIC ("Found router on net device " << ndOther);
                   if (ipv4->GetNAddresses (interfaceOther) > 1)
                     {
-                      NS_LOG_WARN ("Warning, interface has multiple IP addresses; using only the primary one");
+                      NS_LOG_WARN ("Warning, interface has multiple IP addresses; using only the "
+                                   "primary one");
                     }
                   Ipv4Address addrOther = ipv4->GetAddress (interfaceOther, 0).GetLocal ();
                   desigRtr = addrOther < desigRtr ? addrOther : desigRtr;
@@ -1483,7 +1496,8 @@ GlobalRouter::AnotherRouterOnLink (Ptr<NetDevice> nd) const
   uint32_t nDevices = ch->GetNDevices ();
   NS_ASSERT (nDevices);
 
-  NS_LOG_LOGIC ("Looking for routers off of net device " << nd << " on node " << nd->GetNode ()->GetId ());
+  NS_LOG_LOGIC ("Looking for routers off of net device " << nd << " on node "
+                                                         << nd->GetNode ()->GetId ());
 
   //
   // Look through all of the devices on the channel to which the net device
@@ -1523,12 +1537,12 @@ GlobalRouter::AnotherRouterOnLink (Ptr<NetDevice> nd) const
           // to us, go ahead and process it. If we have already processed it,
           // move to the next
           //
-          if(BridgeHasAlreadyBeenVisited(bnd))
+          if (BridgeHasAlreadyBeenVisited (bnd))
             {
               NS_ABORT_MSG ("ERROR: L2 forwarding loop detected!");
             }
 
-          MarkBridgeAsVisited(bnd);
+          MarkBridgeAsVisited (bnd);
 
           NS_LOG_LOGIC ("Looking through bridge ports of bridge net device " << bnd);
           for (uint32_t j = 0; j < bnd->GetNBridgePorts (); ++j)
@@ -1582,15 +1596,15 @@ GlobalRouter::GetNumLSAs (void) const
 // Get the nth link state advertisement from this router.
 //
 bool
-GlobalRouter::GetLSA (uint32_t n, GlobalRoutingLSA &lsa) const
+GlobalRouter::GetLSA (uint32_t n, GlobalRoutingLSA& lsa) const
 {
   NS_LOG_FUNCTION (this << n << &lsa);
   NS_ASSERT_MSG (lsa.IsEmpty (), "GlobalRouter::GetLSA (): Must pass empty LSA");
-//
-// All of the work was done in GetNumLSAs.  All we have to do here is to
-// walk the list of link state advertisements created there and return the
-// one the client is interested in.
-//
+  //
+  // All of the work was done in GetNumLSAs.  All we have to do here is to
+  // walk the list of link state advertisements created there and return the
+  // one the client is interested in.
+  //
   ListOfLSAs_t::const_iterator i = m_LSAs.begin ();
   uint32_t j = 0;
 
@@ -1598,7 +1612,7 @@ GlobalRouter::GetLSA (uint32_t n, GlobalRoutingLSA &lsa) const
     {
       if (j == n)
         {
-          GlobalRoutingLSA *p = *i;
+          GlobalRoutingLSA* p = *i;
           lsa = *p;
           return true;
         }
@@ -1611,28 +1625,24 @@ void
 GlobalRouter::InjectRoute (Ipv4Address network, Ipv4Mask networkMask)
 {
   NS_LOG_FUNCTION (this << network << networkMask);
-  Ipv4RoutingTableEntry *route = new Ipv4RoutingTableEntry ();
-//
-// Interface number does not matter here, using 1.
-//
-  *route = Ipv4RoutingTableEntry::CreateNetworkRouteTo (network,
-                                                        networkMask,
-                                                        1);
+  Ipv4RoutingTableEntry* route = new Ipv4RoutingTableEntry ();
+  //
+  // Interface number does not matter here, using 1.
+  //
+  *route = Ipv4RoutingTableEntry::CreateNetworkRouteTo (network, networkMask, 1);
   m_injectedRoutes.push_back (route);
 }
 
-Ipv4RoutingTableEntry *
+Ipv4RoutingTableEntry*
 GlobalRouter::GetInjectedRoute (uint32_t index)
 {
   NS_LOG_FUNCTION (this << index);
   if (index < m_injectedRoutes.size ())
     {
       uint32_t tmp = 0;
-      for (InjectedRoutesCI i = m_injectedRoutes.begin ();
-           i != m_injectedRoutes.end ();
-           i++)
+      for (InjectedRoutesCI i = m_injectedRoutes.begin (); i != m_injectedRoutes.end (); i++)
         {
-          if (tmp  == index)
+          if (tmp == index)
             {
               return *i;
             }
@@ -1659,7 +1669,7 @@ GlobalRouter::RemoveInjectedRoute (uint32_t index)
   uint32_t tmp = 0;
   for (InjectedRoutesI i = m_injectedRoutes.begin (); i != m_injectedRoutes.end (); i++)
     {
-      if (tmp  == index)
+      if (tmp == index)
         {
           NS_LOG_LOGIC ("Removing route " << index << "; size = " << m_injectedRoutes.size ());
           delete *i;
@@ -1687,7 +1697,6 @@ GlobalRouter::WithdrawRoute (Ipv4Address network, Ipv4Mask networkMask)
   return false;
 }
 
-
 //
 // Link through the given channel and find the net device that's on the
 // other end.  This only makes sense with a point-to-point channel.
@@ -1696,17 +1705,18 @@ Ptr<NetDevice>
 GlobalRouter::GetAdjacent (Ptr<NetDevice> nd, Ptr<Channel> ch) const
 {
   NS_LOG_FUNCTION (this << nd << ch);
-  NS_ASSERT_MSG (ch->GetNDevices () == 2, "GlobalRouter::GetAdjacent (): Channel with other than two devices");
-//
-// This is a point to point channel with two endpoints.  Get both of them.
-//
+  NS_ASSERT_MSG (ch->GetNDevices () == 2,
+                 "GlobalRouter::GetAdjacent (): Channel with other than two devices");
+  //
+  // This is a point to point channel with two endpoints.  Get both of them.
+  //
   Ptr<NetDevice> nd1 = ch->GetDevice (0);
   Ptr<NetDevice> nd2 = ch->GetDevice (1);
-//
-// One of the endpoints is going to be "us" -- that is the net device attached
-// to the node on which we're running -- i.e., "nd".  The other endpoint (the
-// one to which we are connected via the channel) is the adjacent router.
-//
+  //
+  // One of the endpoints is going to be "us" -- that is the net device attached
+  // to the node on which we're running -- i.e., "nd".  The other endpoint (the
+  // one to which we are connected via the channel) is the adjacent router.
+  //
   if (nd1 == nd)
     {
       return nd2;
@@ -1717,8 +1727,7 @@ GlobalRouter::GetAdjacent (Ptr<NetDevice> nd, Ptr<Channel> ch) const
     }
   else
     {
-      NS_ASSERT_MSG (false,
-                     "GlobalRouter::GetAdjacent (): Wrong or confused channel?");
+      NS_ASSERT_MSG (false, "GlobalRouter::GetAdjacent (): Wrong or confused channel?");
       return 0;
     }
 }
@@ -1731,10 +1740,10 @@ GlobalRouter::GetAdjacent (Ptr<NetDevice> nd, Ptr<Channel> ch) const
 // is bridged, there will not be an interface associated directly with the device.
 //
 bool
-GlobalRouter::FindInterfaceForDevice (Ptr<Node> node, Ptr<NetDevice> nd, uint32_t &index) const
+GlobalRouter::FindInterfaceForDevice (Ptr<Node> node, Ptr<NetDevice> nd, uint32_t& index) const
 {
   NS_LOG_FUNCTION (this << node << nd << &index);
-  NS_LOG_LOGIC ("For node " << node->GetId () << " for net device " << nd );
+  NS_LOG_LOGIC ("For node " << node->GetId () << " for net device " << nd);
 
   Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
   if (!ipv4)
@@ -1743,7 +1752,7 @@ GlobalRouter::FindInterfaceForDevice (Ptr<Node> node, Ptr<NetDevice> nd, uint32_
       return false;
     }
 
-  for (uint32_t i = 0; i < ipv4->GetNInterfaces (); ++i )
+  for (uint32_t i = 0; i < ipv4->GetNInterfaces (); ++i)
     {
       if (ipv4->GetNetDevice (i) == nd)
         {
@@ -1783,7 +1792,8 @@ GlobalRouter::NetDeviceIsBridged (Ptr<NetDevice> nd) const
         {
           NS_LOG_LOGIC ("device " << i << " is a bridge net device");
           Ptr<BridgeNetDevice> bnd = ndTest->GetObject<BridgeNetDevice> ();
-          NS_ABORT_MSG_UNLESS (bnd, "GlobalRouter::DiscoverLSAs (): GetObject for <BridgeNetDevice> failed");
+          NS_ABORT_MSG_UNLESS (
+              bnd, "GlobalRouter::DiscoverLSAs (): GetObject for <BridgeNetDevice> failed");
 
           for (uint32_t j = 0; j < bnd->GetNBridgePorts (); ++j)
             {
@@ -1806,7 +1816,7 @@ GlobalRouter::NetDeviceIsBridged (Ptr<NetDevice> nd) const
 void
 GlobalRouter::ClearBridgesVisited (void) const
 {
-  m_bridgesVisited.clear();
+  m_bridgesVisited.clear ();
 }
 
 //
@@ -1815,7 +1825,7 @@ GlobalRouter::ClearBridgesVisited (void) const
 bool
 GlobalRouter::BridgeHasAlreadyBeenVisited (Ptr<BridgeNetDevice> bridgeNetDevice) const
 {
-  std::vector<Ptr<BridgeNetDevice> >::iterator iter;
+  std::vector<Ptr<BridgeNetDevice>>::iterator iter;
   for (iter = m_bridgesVisited.begin (); iter != m_bridgesVisited.end (); ++iter)
     {
       if (bridgeNetDevice == *iter)
@@ -1836,6 +1846,5 @@ GlobalRouter::MarkBridgeAsVisited (Ptr<BridgeNetDevice> bridgeNetDevice) const
   NS_LOG_FUNCTION (this << bridgeNetDevice);
   m_bridgesVisited.push_back (bridgeNetDevice);
 }
-
 
 } // namespace ns3

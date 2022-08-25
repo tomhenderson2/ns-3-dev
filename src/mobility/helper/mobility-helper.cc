@@ -18,26 +18,28 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "ns3/mobility-helper.h"
-#include "ns3/mobility-model.h"
-#include "ns3/position-allocator.h"
+
+#include "ns3/config.h"
 #include "ns3/hierarchical-mobility-model.h"
 #include "ns3/log.h"
-#include "ns3/pointer.h"
-#include "ns3/config.h"
-#include "ns3/simulator.h"
+#include "ns3/mobility-model.h"
 #include "ns3/names.h"
+#include "ns3/pointer.h"
+#include "ns3/position-allocator.h"
+#include "ns3/simulator.h"
 #include "ns3/string.h"
+
 #include <iostream>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MobilityHelper");
 
 MobilityHelper::MobilityHelper ()
 {
-  m_position = CreateObjectWithAttributes<RandomRectanglePositionAllocator>
-      ("X", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"),
-      "Y", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
+  m_position = CreateObjectWithAttributes<RandomRectanglePositionAllocator> (
+      "X", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"), "Y",
+      StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
   m_mobility.SetTypeId ("ns3::ConstantPositionMobilityModel");
 }
 MobilityHelper::~MobilityHelper ()
@@ -50,16 +52,12 @@ MobilityHelper::SetPositionAllocator (Ptr<PositionAllocator> allocator)
 }
 
 void
-MobilityHelper::SetPositionAllocator (std::string type,
-                                      std::string n1, const AttributeValue &v1,
-                                      std::string n2, const AttributeValue &v2,
-                                      std::string n3, const AttributeValue &v3,
-                                      std::string n4, const AttributeValue &v4,
-                                      std::string n5, const AttributeValue &v5,
-                                      std::string n6, const AttributeValue &v6,
-                                      std::string n7, const AttributeValue &v7,
-                                      std::string n8, const AttributeValue &v8,
-                                      std::string n9, const AttributeValue &v9)
+MobilityHelper::SetPositionAllocator (
+    std::string type, std::string n1, const AttributeValue& v1, std::string n2,
+    const AttributeValue& v2, std::string n3, const AttributeValue& v3, std::string n4,
+    const AttributeValue& v4, std::string n5, const AttributeValue& v5, std::string n6,
+    const AttributeValue& v6, std::string n7, const AttributeValue& v7, std::string n8,
+    const AttributeValue& v8, std::string n9, const AttributeValue& v9)
 {
   ObjectFactory pos;
   pos.SetTypeId (type);
@@ -76,16 +74,12 @@ MobilityHelper::SetPositionAllocator (std::string type,
 }
 
 void
-MobilityHelper::SetMobilityModel (std::string type,
-                                  std::string n1, const AttributeValue &v1,
-                                  std::string n2, const AttributeValue &v2,
-                                  std::string n3, const AttributeValue &v3,
-                                  std::string n4, const AttributeValue &v4,
-                                  std::string n5, const AttributeValue &v5,
-                                  std::string n6, const AttributeValue &v6,
-                                  std::string n7, const AttributeValue &v7,
-                                  std::string n8, const AttributeValue &v8,
-                                  std::string n9, const AttributeValue &v9)
+MobilityHelper::SetMobilityModel (
+    std::string type, std::string n1, const AttributeValue& v1, std::string n2,
+    const AttributeValue& v2, std::string n3, const AttributeValue& v3, std::string n4,
+    const AttributeValue& v4, std::string n5, const AttributeValue& v5, std::string n6,
+    const AttributeValue& v6, std::string n7, const AttributeValue& v7, std::string n8,
+    const AttributeValue& v8, std::string n9, const AttributeValue& v9)
 {
   m_mobility.SetTypeId (type);
   m_mobility.Set (n1, v1);
@@ -119,7 +113,6 @@ MobilityHelper::PopReferenceMobilityModel (void)
   m_mobilityStack.pop_back ();
 }
 
-
 std::string
 MobilityHelper::GetMobilityModelType (void) const
 {
@@ -136,23 +129,22 @@ MobilityHelper::Install (Ptr<Node> node) const
       model = m_mobility.Create ()->GetObject<MobilityModel> ();
       if (!model)
         {
-          NS_FATAL_ERROR ("The requested mobility model is not a mobility model: \""<<
-                          m_mobility.GetTypeId ().GetName ()<<"\"");
+          NS_FATAL_ERROR ("The requested mobility model is not a mobility model: \""
+                          << m_mobility.GetTypeId ().GetName () << "\"");
         }
       if (m_mobilityStack.empty ())
         {
-          NS_LOG_DEBUG ("node="<<object<<", mob="<<model);
+          NS_LOG_DEBUG ("node=" << object << ", mob=" << model);
           object->AggregateObject (model);
         }
       else
         {
           // we need to setup a hierarchical mobility model
           Ptr<MobilityModel> parent = m_mobilityStack.back ();
-          Ptr<MobilityModel> hierarchical =
-            CreateObjectWithAttributes<HierarchicalMobilityModel> ("Child", PointerValue (model),
-                                                                   "Parent", PointerValue (parent));
+          Ptr<MobilityModel> hierarchical = CreateObjectWithAttributes<HierarchicalMobilityModel> (
+              "Child", PointerValue (model), "Parent", PointerValue (parent));
           object->AggregateObject (hierarchical);
-          NS_LOG_DEBUG ("node="<<object<<", mob="<<hierarchical);
+          NS_LOG_DEBUG ("node=" << object << ", mob=" << hierarchical);
         }
     }
   Vector position = m_position->GetNext ();
@@ -211,8 +203,7 @@ MobilityHelper::CourseChanged (Ptr<OutputStreamWrapper> stream, Ptr<const Mobili
   std::ostream* os = stream->GetStream ();
   Vector pos = mobility->GetPosition ();
   Vector vel = mobility->GetVelocity ();
-  *os << "now=" << Simulator::Now ()
-      << " node=" << mobility->GetObject<Node> ()->GetId ();
+  *os << "now=" << Simulator::Now () << " node=" << mobility->GetObject<Node> ()->GetId ();
   pos.x = DoRound (pos.x);
   pos.y = DoRound (pos.y);
   pos.z = DoRound (pos.z);
@@ -222,10 +213,9 @@ MobilityHelper::CourseChanged (Ptr<OutputStreamWrapper> stream, Ptr<const Mobili
   std::streamsize saved_precision = os->precision ();
   std::ios::fmtflags saved_flags = os->flags ();
   os->precision (3);
-  os->setf (std::ios::fixed,std::ios::floatfield);
-  *os << " pos=" << pos.x << ":" << pos.y << ":" << pos.z
-      << " vel=" << vel.x << ":" << vel.y << ":" << vel.z
-      << std::endl;
+  os->setf (std::ios::fixed, std::ios::floatfield);
+  *os << " pos=" << pos.x << ":" << pos.y << ":" << pos.z << " vel=" << vel.x << ":" << vel.y << ":"
+      << vel.z << std::endl;
   os->flags (saved_flags);
   os->precision (saved_precision);
 }
@@ -235,8 +225,8 @@ MobilityHelper::EnableAscii (Ptr<OutputStreamWrapper> stream, uint32_t nodeid)
 {
   std::ostringstream oss;
   oss << "/NodeList/" << nodeid << "/$ns3::MobilityModel/CourseChange";
-  Config::ConnectWithoutContextFailSafe (oss.str (),
-                                         MakeBoundCallback (&MobilityHelper::CourseChanged, stream));
+  Config::ConnectWithoutContextFailSafe (
+      oss.str (), MakeBoundCallback (&MobilityHelper::CourseChanged, stream));
 }
 void
 MobilityHelper::EnableAscii (Ptr<OutputStreamWrapper> stream, NodeContainer n)
@@ -281,7 +271,7 @@ MobilityHelper::GetDistanceSquaredBetween (Ptr<Node> n1, Ptr<Node> n2)
   Ptr<MobilityModel> txPosition = n2->GetObject<MobilityModel> ();
   NS_ASSERT (txPosition);
 
-  double dist = rxPosition -> GetDistanceFrom (txPosition);
+  double dist = rxPosition->GetDistanceFrom (txPosition);
   distSq = dist * dist;
 
   return distSq;

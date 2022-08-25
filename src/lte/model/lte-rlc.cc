@@ -18,18 +18,17 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
+#include "ns3/lte-rlc.h"
 
 #include "ns3/log.h"
-#include "ns3/simulator.h"
-
-#include "ns3/lte-rlc.h"
 #include "ns3/lte-rlc-tag.h"
+#include "ns3/simulator.h"
 // #include "lte-mac-sap.h"
 #include "ns3/lte-rlc-sap.h"
 // #include "ff-mac-sched-sap.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("LteRlc");
 
 /// LteRlcSpecificLteMacSapUser class
@@ -54,11 +53,13 @@ private:
 };
 
 LteRlcSpecificLteMacSapUser::LteRlcSpecificLteMacSapUser (LteRlc* rlc)
-  : m_rlc (rlc)
-{}
+    : m_rlc (rlc)
+{
+}
 
 LteRlcSpecificLteMacSapUser::LteRlcSpecificLteMacSapUser ()
-{}
+{
+}
 
 void
 LteRlcSpecificLteMacSapUser::NotifyTxOpportunity (TxOpportunityParameters params)
@@ -78,16 +79,15 @@ LteRlcSpecificLteMacSapUser::ReceivePdu (LteMacSapUser::ReceivePduParameters par
   m_rlc->DoReceivePdu (params);
 }
 
-
 ///////////////////////////////////////
 
 NS_OBJECT_ENSURE_REGISTERED (LteRlc);
 
 LteRlc::LteRlc ()
-  : m_rlcSapUser (0),
-    m_macSapProvider (0),
-    m_rnti (0),
-    m_lcid (0)
+    : m_rlcSapUser (0)
+    , m_macSapProvider (0)
+    , m_rnti (0)
+    , m_lcid (0)
 {
   NS_LOG_FUNCTION (this);
   m_rlcSapProvider = new LteRlcSpecificLteRlcSapProvider<LteRlc> (this);
@@ -99,25 +99,23 @@ LteRlc::~LteRlc ()
   NS_LOG_FUNCTION (this);
 }
 
-TypeId LteRlc::GetTypeId (void)
+TypeId
+LteRlc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteRlc")
-    .SetParent<Object> ()
-    .SetGroupName ("Lte")
-    .AddTraceSource ("TxPDU",
-                     "PDU transmission notified to the MAC.",
-                     MakeTraceSourceAccessor (&LteRlc::m_txPdu),
-                     "ns3::LteRlc::NotifyTxTracedCallback")
-    .AddTraceSource ("RxPDU",
-                     "PDU received.",
-                     MakeTraceSourceAccessor (&LteRlc::m_rxPdu),
-                     "ns3::LteRlc::ReceiveTracedCallback")
-    .AddTraceSource ("TxDrop",
-                     "Trace source indicating a packet "
-                     "has been dropped before transmission",
-                     MakeTraceSourceAccessor (&LteRlc::m_txDropTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteRlc")
+            .SetParent<Object> ()
+            .SetGroupName ("Lte")
+            .AddTraceSource ("TxPDU", "PDU transmission notified to the MAC.",
+                             MakeTraceSourceAccessor (&LteRlc::m_txPdu),
+                             "ns3::LteRlc::NotifyTxTracedCallback")
+            .AddTraceSource ("RxPDU", "PDU received.", MakeTraceSourceAccessor (&LteRlc::m_rxPdu),
+                             "ns3::LteRlc::ReceiveTracedCallback")
+            .AddTraceSource ("TxDrop",
+                             "Trace source indicating a packet "
+                             "has been dropped before transmission",
+                             MakeTraceSourceAccessor (&LteRlc::m_txDropTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
@@ -132,19 +130,19 @@ LteRlc::DoDispose ()
 void
 LteRlc::SetRnti (uint16_t rnti)
 {
-  NS_LOG_FUNCTION (this << (uint32_t) rnti);
+  NS_LOG_FUNCTION (this << (uint32_t)rnti);
   m_rnti = rnti;
 }
 
 void
 LteRlc::SetLcId (uint8_t lcId)
 {
-  NS_LOG_FUNCTION (this << (uint32_t) lcId);
+  NS_LOG_FUNCTION (this << (uint32_t)lcId);
   m_lcid = lcId;
 }
 
 void
-LteRlc::SetLteRlcSapUser (LteRlcSapUser * s)
+LteRlc::SetLteRlcSapUser (LteRlcSapUser* s)
 {
   NS_LOG_FUNCTION (this << s);
   m_rlcSapUser = s;
@@ -158,7 +156,7 @@ LteRlc::GetLteRlcSapProvider ()
 }
 
 void
-LteRlc::SetLteMacSapProvider (LteMacSapProvider * s)
+LteRlc::SetLteMacSapProvider (LteMacSapProvider* s)
 {
   NS_LOG_FUNCTION (this << s);
   m_macSapProvider = s;
@@ -170,8 +168,6 @@ LteRlc::GetLteMacSapUser ()
   NS_LOG_FUNCTION (this);
   return m_macSapUser;
 }
-
-
 
 ////////////////////////////////////////
 
@@ -191,10 +187,9 @@ TypeId
 LteRlcSm::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRlcSm")
-    .SetParent<LteRlc> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LteRlcSm> ()
-  ;
+                          .SetParent<LteRlc> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<LteRlcSm> ();
   return tid;
 }
 
@@ -228,11 +223,9 @@ LteRlcSm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
   bool ret = rxPduParams.p->FindFirstMatchingByteTag (rlcTag);
   NS_ASSERT_MSG (ret, "RlcTag is missing");
   delay = Simulator::Now () - rlcTag.GetSenderTimestamp ();
-  NS_LOG_LOGIC (" RNTI=" << m_rnti
-                         << " LCID=" << (uint32_t) m_lcid
-                         << " size=" << rxPduParams.p->GetSize ()
-                         << " delay=" << delay.As (Time::NS));
-  m_rxPdu (m_rnti, m_lcid, rxPduParams.p->GetSize (), delay.GetNanoSeconds () );
+  NS_LOG_LOGIC (" RNTI=" << m_rnti << " LCID=" << (uint32_t)m_lcid << " size="
+                         << rxPduParams.p->GetSize () << " delay=" << delay.As (Time::NS));
+  m_rxPdu (m_rnti, m_lcid, rxPduParams.p->GetSize (), delay.GetNanoSeconds ());
 }
 
 void
@@ -257,9 +250,7 @@ LteRlcSm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
   params.componentCarrierId = txOpParams.componentCarrierId;
 
   // RLC Performance evaluation
-  NS_LOG_LOGIC (" RNTI=" << m_rnti
-                         << " LCID=" << (uint32_t) m_lcid
-                         << " size=" << txOpParams.bytes);
+  NS_LOG_LOGIC (" RNTI=" << m_rnti << " LCID=" << (uint32_t)m_lcid << " size=" << txOpParams.bytes);
   m_txPdu (m_rnti, m_lcid, txOpParams.bytes);
 
   m_macSapProvider->TransmitPdu (params);
@@ -287,9 +278,6 @@ LteRlcSm::ReportBufferStatus ()
   m_macSapProvider->ReportBufferStatus (p);
 }
 
-
-
-
 //////////////////////////////////////////
 
 // LteRlcTm::~LteRlcTm ()
@@ -307,6 +295,5 @@ LteRlcSm::ReportBufferStatus ()
 // LteRlcAm::~LteRlcAm ()
 // {
 // }
-
 
 } // namespace ns3

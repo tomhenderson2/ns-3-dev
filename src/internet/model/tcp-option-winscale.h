@@ -24,8 +24,8 @@
 
 #include "ns3/tcp-option.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup tcp
  *
@@ -60,7 +60,7 @@ public:
   TcpOptionWinScale ();
   virtual ~TcpOptionWinScale ();
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 

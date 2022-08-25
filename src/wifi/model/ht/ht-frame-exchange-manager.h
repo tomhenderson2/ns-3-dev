@@ -21,17 +21,17 @@
 #ifndef HT_FRAME_EXCHANGE_MANAGER_H
 #define HT_FRAME_EXCHANGE_MANAGER_H
 
-#include "ns3/qos-frame-exchange-manager.h"
 #include "ns3/mpdu-aggregator.h"
 #include "ns3/msdu-aggregator.h"
+#include "ns3/qos-frame-exchange-manager.h"
 #include "ns3/wifi-psdu.h"
 
 class AmpduAggregationTest;
 class TwoLevelAggregationTest;
 class HeAggregationTest;
 
-namespace ns3 {
-
+namespace ns3
+{
 class MgtAddBaResponseHeader;
 class RecipientBlockAckAgreement;
 
@@ -87,8 +87,7 @@ public:
    * \param ppduDurationLimit the constraint on the PPDU transmission time
    * \return true if the size and time constraints are met, false otherwise
    */
-  bool IsWithinLimitsIfAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                const WifiTxParameters& txParams,
+  bool IsWithinLimitsIfAddMpdu (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams,
                                 Time ppduDurationLimit) const override;
 
   /**
@@ -152,8 +151,8 @@ public:
    * allocate buffers to collect all correctly received packets belonging
    * to the category for which block ack was negotiated.
    */
-  void CreateBlockAckAgreement (const MgtAddBaResponseHeader *respHdr,
-                                Mac48Address originator, uint16_t startingSeq);
+  void CreateBlockAckAgreement (const MgtAddBaResponseHeader* respHdr, Mac48Address originator,
+                                uint16_t startingSeq);
   /**
    * Destroy a Block Ack agreement.
    *
@@ -168,8 +167,7 @@ public:
    * \param reqHdr a pointer to the received ADDBA Request header.
    * \param originator the MAC address of the originator.
    */
-  void SendAddBaResponse (const MgtAddBaRequestHeader *reqHdr,
-                          Mac48Address originator);
+  void SendAddBaResponse (const MgtAddBaRequestHeader* reqHdr, Mac48Address originator);
   /**
    * Get the maximum supported buffer size for a Block Ack agreement. This value
    * is typically included in ADDBA Response frames.
@@ -214,7 +212,8 @@ protected:
   void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rxSignalInfo,
                     const WifiTxVector& txVector, bool inAmpdu) override;
   void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSignalInfo& rxSignalInfo,
-                        const WifiTxVector& txVector, const std::vector<bool>& perMpduStatus) override;
+                        const WifiTxVector& txVector,
+                        const std::vector<bool>& perMpduStatus) override;
   void NotifyReceivedNormalAck (Ptr<WifiMacQueueItem> mpdu) override;
   void NotifyPacketDiscarded (Ptr<const WifiMacQueueItem> mpdu) override;
   void RetransmitMpduAfterMissedAck (Ptr<WifiMacQueueItem> mpdu) const override;
@@ -230,7 +229,8 @@ protected:
    * \param txVector the TXVECTOR to use to send the MPDU
    * \return a PSDU containing the given MPDU
    */
-  virtual Ptr<WifiPsdu> GetWifiPsdu (Ptr<WifiMacQueueItem> mpdu, const WifiTxVector& txVector) const;
+  virtual Ptr<WifiPsdu> GetWifiPsdu (Ptr<WifiMacQueueItem> mpdu,
+                                     const WifiTxVector& txVector) const;
 
   /**
    * Get the Block Ack Manager handling the given TID.
@@ -314,8 +314,8 @@ protected:
    *                     limit can be exceeded
    * \return true if frame is transmitted, false otherwise
    */
-  virtual bool SendDataFrame (Ptr<const WifiMacQueueItem> peekedItem,
-                              Time availableTime, bool initialFrame);
+  virtual bool SendDataFrame (Ptr<const WifiMacQueueItem> peekedItem, Time availableTime,
+                              bool initialFrame);
 
   /**
    * A Block Ack agreement needs to be established with the given recipient for the
@@ -377,8 +377,8 @@ protected:
   typedef std::pair<Mac48Address, uint8_t> AgreementKey;
 
   std::map<AgreementKey, RecipientBlockAckAgreement> m_agreements; //!< agreements
-  Ptr<MsduAggregator> m_msduAggregator;                            //!< A-MSDU aggregator
-  Ptr<MpduAggregator> m_mpduAggregator;                            //!< A-MPDU aggregator
+  Ptr<MsduAggregator> m_msduAggregator; //!< A-MSDU aggregator
+  Ptr<MpduAggregator> m_mpduAggregator; //!< A-MPDU aggregator
 
 private:
   /**
@@ -387,10 +387,10 @@ private:
    */
   void SendPsdu (void);
 
-  Ptr<WifiPsdu> m_psdu;                               //!< the A-MPDU being transmitted
-  WifiTxParameters m_txParams;                        //!< the TX parameters for the current frame
+  Ptr<WifiPsdu> m_psdu; //!< the A-MPDU being transmitted
+  WifiTxParameters m_txParams; //!< the TX parameters for the current frame
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HT_FRAME_EXCHANGE_MANAGER_H */

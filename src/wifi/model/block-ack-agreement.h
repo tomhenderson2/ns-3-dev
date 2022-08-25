@@ -21,11 +21,12 @@
 #ifndef BLOCK_ACK_AGREEMENT_H
 #define BLOCK_ACK_AGREEMENT_H
 
-#include "ns3/mac48-address.h"
-#include "ns3/event-id.h"
 #include "block-ack-type.h"
+#include "ns3/event-id.h"
+#include "ns3/mac48-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \brief Maintains information for a block ack agreement.
  * \ingroup wifi
@@ -172,20 +173,19 @@ public:
    */
   static std::size_t GetDistance (uint16_t seqNumber, uint16_t startingSeqNumber);
 
-
 protected:
-  Mac48Address m_peer;       //!< Peer address
-  uint8_t m_amsduSupported;  //!< Flag whether MSDU aggregation is supported
-  uint8_t m_blockAckPolicy;  //!< Type of block ack: immediate or delayed
-  uint8_t m_tid;             //!< Traffic ID
-  uint16_t m_bufferSize;     //!< Buffer size
-  uint16_t m_timeout;        //!< Timeout
-  uint16_t m_startingSeq;    //!< Starting sequence control
-  uint16_t m_winEnd;         //!< Ending sequence number
-  uint8_t m_htSupported;     //!< Flag whether HT is supported
+  Mac48Address m_peer; //!< Peer address
+  uint8_t m_amsduSupported; //!< Flag whether MSDU aggregation is supported
+  uint8_t m_blockAckPolicy; //!< Type of block ack: immediate or delayed
+  uint8_t m_tid; //!< Traffic ID
+  uint16_t m_bufferSize; //!< Buffer size
+  uint16_t m_timeout; //!< Timeout
+  uint16_t m_startingSeq; //!< Starting sequence control
+  uint16_t m_winEnd; //!< Ending sequence number
+  uint8_t m_htSupported; //!< Flag whether HT is supported
   EventId m_inactivityEvent; //!< inactivity event
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* BLOCK_ACK_AGREEMENT_H */

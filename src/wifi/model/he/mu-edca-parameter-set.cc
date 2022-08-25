@@ -19,14 +19,15 @@
  */
 
 #include "mu-edca-parameter-set.h"
-#include <cmath>
+
 #include <algorithm>
+#include <cmath>
 
-namespace ns3 {
-
+namespace ns3
+{
 MuEdcaParameterSet::MuEdcaParameterSet ()
-  : m_qosInfo (0),
-    m_records {{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}}}
+    : m_qosInfo (0)
+    , m_records{ { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }
 {
 }
 
@@ -45,7 +46,7 @@ MuEdcaParameterSet::ElementIdExt () const
 bool
 MuEdcaParameterSet::IsPresent (void) const
 {
-  auto timerNotNull = [](const ParameterRecord &r) { return r.muEdcaTimer != 0; };
+  auto timerNotNull = [] (const ParameterRecord& r) { return r.muEdcaTimer != 0; };
 
   bool isPresent = std::all_of (m_records.begin (), m_records.end (), timerNotNull);
   if (isPresent)
@@ -204,4 +205,4 @@ MuEdcaParameterSet::DeserializeInformationField (Buffer::Iterator start, uint8_t
   return 13;
 }
 
-} //namespace ns3
+} // namespace ns3

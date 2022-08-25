@@ -24,12 +24,12 @@
 #ifndef LR_WPAN_CSMACA_H
 #define LR_WPAN_CSMACA_H
 
-#include <ns3/object.h>
 #include <ns3/event-id.h>
 #include <ns3/lr-wpan-mac.h>
+#include <ns3/object.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class UniformRandomVariable;
 
 /**
@@ -42,9 +42,9 @@ typedef Callback<void, LrWpanMacState> LrWpanMacStateCallback;
  * \ingroup lr-wpan
  *
  * This method informs the transaction cost in a slotted CSMA-CA data transmission.
- * i.e. Reports number of symbols (time) it would take slotted CSMA-CA to process the current transaction.
- * 1 Transaction = 2 CCA + frame transmission (PPDU) + turnaroudtime or Ack time (optional) + IFS
- * See IEEE 802.15.4-2011 (Sections 5.1.1.1 and 5.1.1.4)
+ * i.e. Reports number of symbols (time) it would take slotted CSMA-CA to process the current
+ * transaction. 1 Transaction = 2 CCA + frame transmission (PPDU) + turnaroudtime or Ack time
+ * (optional) + IFS See IEEE 802.15.4-2011 (Sections 5.1.1.1 and 5.1.1.4)
  */
 typedef Callback<void, uint32_t> LrWpanMacTransCostCallback;
 /**
@@ -55,7 +55,6 @@ typedef Callback<void, uint32_t> LrWpanMacTransCostCallback;
  */
 class LrWpanCsmaCa : public Object
 {
-
 public:
   /**
    * Get the type ID.
@@ -70,8 +69,8 @@ public:
   virtual ~LrWpanCsmaCa (void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  LrWpanCsmaCa (const LrWpanCsmaCa &) = delete;
-  LrWpanCsmaCa &operator= (const LrWpanCsmaCa &) = delete;
+  LrWpanCsmaCa (const LrWpanCsmaCa&) = delete;
+  LrWpanCsmaCa& operator= (const LrWpanCsmaCa&) = delete;
 
   /**
    * Set the MAC to which this CSMA/CA implementation is attached to.
@@ -216,8 +215,8 @@ public:
   void PlmeCcaConfirm (LrWpanPhyEnumeration status);
   /**
    * Set the callback function to report a transaction cost in slotted CSMA-CA. The callback is
-   * triggered in CanProceed() after calculating the transaction cost (2 CCA checks,transmission cost, turnAroundTime, ifs)
-   * in the boundary of an Active Period.
+   * triggered in CanProceed() after calculating the transaction cost (2 CCA checks,transmission
+   * cost, turnAroundTime, ifs) in the boundary of an Active Period.
    *
    * \param trans the transaction cost callback
    */
@@ -299,7 +298,7 @@ private:
   /**
    * Minimum backoff exponent. 0 - macMaxBE, default 3
    */
-  uint8_t m_macMinBE;                   //
+  uint8_t m_macMinBE; //
   /**
    * Maximum backoff exponent. 3 - 8, default 5
    */
@@ -348,10 +347,9 @@ private:
    * according to the target.
    */
   bool m_coorDest;
-
 };
 
-}
+} // namespace ns3
 
 // namespace ns-3
 

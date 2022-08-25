@@ -21,37 +21,34 @@
  *         Budiarto Herman <budiarto.herman@magister.fi>
  */
 
-#include <ns3/simulator.h>
-#include <ns3/log.h>
+#include "lte-test-ue-measurements.h"
+
+#include <ns3/boolean.h>
 #include <ns3/callback.h>
 #include <ns3/config.h>
-#include <ns3/string.h>
 #include <ns3/double.h>
 #include <ns3/enum.h>
-#include <ns3/boolean.h>
-
-#include <ns3/mobility-helper.h>
-#include <ns3/lte-helper.h>
-#include <ns3/point-to-point-epc-helper.h>
-#include <ns3/internet-stack-helper.h>
-#include <ns3/point-to-point-helper.h>
-#include <ns3/ipv4-address-helper.h>
-#include <ns3/ipv4-static-routing-helper.h>
-
-#include <ns3/node-container.h>
-#include <ns3/net-device-container.h>
-#include <ns3/ipv4-interface-container.h>
-
 #include <ns3/ff-mac-scheduler.h>
+#include <ns3/internet-stack-helper.h>
+#include <ns3/ipv4-address-helper.h>
+#include <ns3/ipv4-interface-container.h>
+#include <ns3/ipv4-static-routing-helper.h>
+#include <ns3/log.h>
+#include <ns3/lte-common.h>
 #include <ns3/lte-enb-net-device.h>
 #include <ns3/lte-enb-phy.h>
 #include <ns3/lte-enb-rrc.h>
+#include <ns3/lte-helper.h>
 #include <ns3/lte-ue-net-device.h>
 #include <ns3/lte-ue-phy.h>
 #include <ns3/lte-ue-rrc.h>
-
-#include "lte-test-ue-measurements.h"
-#include <ns3/lte-common.h>
+#include <ns3/mobility-helper.h>
+#include <ns3/net-device-container.h>
+#include <ns3/node-container.h>
+#include <ns3/point-to-point-epc-helper.h>
+#include <ns3/point-to-point-helper.h>
+#include <ns3/simulator.h>
+#include <ns3/string.h>
 
 using namespace ns3;
 
@@ -60,76 +57,106 @@ NS_LOG_COMPONENT_DEFINE ("LteUeMeasurementsTest");
 // ===== LTE-UE-MEASUREMENTS TEST SUITE ==================================== //
 
 void
-ReportUeMeasurementsCallback (LteUeMeasurementsTestCase *testcase,
-                              std::string path, uint16_t rnti, uint16_t cellId,
-                              double rsrp, double rsrq, bool servingCell, uint8_t componentCarrierId)
+ReportUeMeasurementsCallback (LteUeMeasurementsTestCase* testcase, std::string path, uint16_t rnti,
+                              uint16_t cellId, double rsrp, double rsrq, bool servingCell,
+                              uint8_t componentCarrierId)
 {
   testcase->ReportUeMeasurements (rnti, cellId, rsrp, rsrq, servingCell);
 }
 
 void
-RecvMeasurementReportCallback (LteUeMeasurementsTestCase *testcase,
-                               std::string path, uint64_t imsi, uint16_t cellId,
-                               uint16_t rnti, LteRrcSap::MeasurementReport meas)
+RecvMeasurementReportCallback (LteUeMeasurementsTestCase* testcase, std::string path, uint64_t imsi,
+                               uint16_t cellId, uint16_t rnti, LteRrcSap::MeasurementReport meas)
 {
   testcase->RecvMeasurementReport (imsi, cellId, rnti, meas);
 }
-
 
 /*
  * Test Suite
  */
 
 LteUeMeasurementsTestSuite::LteUeMeasurementsTestSuite ()
-  : TestSuite ("lte-ue-measurements", SYSTEM)
+    : TestSuite ("lte-ue-measurements", SYSTEM)
 {
-
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=10, d2=10000",  10.000000, 10000.000000, -53.739702, -113.739702, -3.010305, -63.010305), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=20, d2=10000",  20.000000, 10000.000000, -59.760302, -113.739702, -3.010319, -56.989719), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=50, d2=10000",  50.000000, 10000.000000, -67.719102, -113.739702, -3.010421, -49.031021), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=100, d2=10000",  100.000000, 10000.000000, -73.739702, -113.739702, -3.010783, -43.010783), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=200, d2=10000",  200.000000, 10000.000000, -79.760302, -113.739702, -3.012232, -36.991632), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=100, d2=10000",  100.000000, 10000.000000, -73.739702, -113.739702, -3.010783, -43.010783), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=200, d2=10000",  200.000000, 10000.000000, -79.760302, -113.739702, -3.012232, -36.991632), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=500, d2=10000",  500.000000, 10000.000000, -87.719102, -113.739702, -3.022359, -29.042959), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=1000, d2=10000",  1000.000000, 10000.000000, -93.739702, -113.739702, -3.058336, -23.058336), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=2000, d2=10000",  2000.000000, 10000.000000, -99.760302, -113.739702, -3.199337, -17.178738), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=5000, d2=10000",  5000.000000, 10000.000000, -107.719102, -113.739702, -4.075793, -10.096393), TestCase::QUICK);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=10000, d2=10000",  10000.000000, 10000.000000, -113.739702, -113.739702, -6.257687, -6.257687), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=20000, d2=10000",  20000.000000, 10000.000000, -119.760302, -113.739702, -10.373365, -4.352765), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=50000, d2=10000",  50000.000000, 10000.000000, -127.719102, -113.739702, -17.605046, -3.625645), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=100000, d2=10000",  100000.000000, 10000.000000, -133.739702, -113.739702, -23.511071, -3.511071), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=200000, d2=10000",  200000.000000, 10000.000000, -139.760302, -113.739702, -29.502549, -3.481949), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=500000, d2=10000",  500000.000000, 10000.000000, -147.719102, -113.739702, -37.453160, -3.473760), TestCase::EXTENSIVE);
-  AddTestCase (new LteUeMeasurementsTestCase ("d1=1000000, d2=10000",  1000000.000000, 10000.000000, -153.739702, -113.739702, -43.472589, -3.472589), TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=10, d2=10000", 10.000000, 10000.000000,
+                                              -53.739702, -113.739702, -3.010305, -63.010305),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=20, d2=10000", 20.000000, 10000.000000,
+                                              -59.760302, -113.739702, -3.010319, -56.989719),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=50, d2=10000", 50.000000, 10000.000000,
+                                              -67.719102, -113.739702, -3.010421, -49.031021),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=100, d2=10000", 100.000000, 10000.000000,
+                                              -73.739702, -113.739702, -3.010783, -43.010783),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=200, d2=10000", 200.000000, 10000.000000,
+                                              -79.760302, -113.739702, -3.012232, -36.991632),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=100, d2=10000", 100.000000, 10000.000000,
+                                              -73.739702, -113.739702, -3.010783, -43.010783),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=200, d2=10000", 200.000000, 10000.000000,
+                                              -79.760302, -113.739702, -3.012232, -36.991632),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=500, d2=10000", 500.000000, 10000.000000,
+                                              -87.719102, -113.739702, -3.022359, -29.042959),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=1000, d2=10000", 1000.000000, 10000.000000,
+                                              -93.739702, -113.739702, -3.058336, -23.058336),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=2000, d2=10000", 2000.000000, 10000.000000,
+                                              -99.760302, -113.739702, -3.199337, -17.178738),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=5000, d2=10000", 5000.000000, 10000.000000,
+                                              -107.719102, -113.739702, -4.075793, -10.096393),
+               TestCase::QUICK);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=10000, d2=10000", 10000.000000, 10000.000000,
+                                              -113.739702, -113.739702, -6.257687, -6.257687),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=20000, d2=10000", 20000.000000, 10000.000000,
+                                              -119.760302, -113.739702, -10.373365, -4.352765),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=50000, d2=10000", 50000.000000, 10000.000000,
+                                              -127.719102, -113.739702, -17.605046, -3.625645),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=100000, d2=10000", 100000.000000, 10000.000000,
+                                              -133.739702, -113.739702, -23.511071, -3.511071),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=200000, d2=10000", 200000.000000, 10000.000000,
+                                              -139.760302, -113.739702, -29.502549, -3.481949),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=500000, d2=10000", 500000.000000, 10000.000000,
+                                              -147.719102, -113.739702, -37.453160, -3.473760),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LteUeMeasurementsTestCase ("d1=1000000, d2=10000", 1000000.000000, 10000.000000,
+                                              -153.739702, -113.739702, -43.472589, -3.472589),
+               TestCase::EXTENSIVE);
 }
 
 static LteUeMeasurementsTestSuite lteUeMeasurementsTestSuite;
-
 
 /*
  * Test Case
  */
 
-LteUeMeasurementsTestCase::LteUeMeasurementsTestCase (std::string name,
-                                                      double d1, double d2,
-                                                      double rsrpDbmUe1,
-                                                      double rsrpDbmUe2,
-                                                      double rsrqDbUe1,
-                                                      double rsrqDbUe2)
-  : TestCase (name),
-    m_d1 (d1),
-    m_d2 (d2),
-    m_rsrpDbmUeServingCell (rsrpDbmUe1),
-    m_rsrpDbmUeNeighborCell (rsrpDbmUe2),
-    m_rsrqDbUeServingCell (rsrqDbUe1),
-    m_rsrqDbUeNeighborCell (rsrqDbUe2)
+LteUeMeasurementsTestCase::LteUeMeasurementsTestCase (std::string name, double d1, double d2,
+                                                      double rsrpDbmUe1, double rsrpDbmUe2,
+                                                      double rsrqDbUe1, double rsrqDbUe2)
+    : TestCase (name)
+    , m_d1 (d1)
+    , m_d2 (d2)
+    , m_rsrpDbmUeServingCell (rsrpDbmUe1)
+    , m_rsrpDbmUeNeighborCell (rsrpDbmUe2)
+    , m_rsrqDbUeServingCell (rsrqDbUe1)
+    , m_rsrqDbUeNeighborCell (rsrqDbUe2)
 {
   NS_LOG_INFO ("Test UE Measurements d1 = " << d1 << " m. and d2 = " << d2 << " m.");
 }
 
 LteUeMeasurementsTestCase::~LteUeMeasurementsTestCase ()
-{}
+{
+}
 
 void
 LteUeMeasurementsTestCase::DoRun (void)
@@ -144,7 +171,7 @@ LteUeMeasurementsTestCase::DoRun (void)
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (false));
 
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
 
   // LogComponentEnable ("LteUeMeasurementsTest", LOG_LEVEL_ALL);
@@ -167,10 +194,10 @@ LteUeMeasurementsTestCase::DoRun (void)
   //  eNB1----------UE2
   //
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));   // eNB1
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // eNB1
   positionAlloc->Add (Vector (m_d2, m_d1, 0.0)); // eNB2
-  positionAlloc->Add (Vector (0.0, m_d1, 0.0));  // UE1
-  positionAlloc->Add (Vector (m_d2, 0.0, 0.0));  // UE2
+  positionAlloc->Add (Vector (0.0, m_d1, 0.0)); // UE1
+  positionAlloc->Add (Vector (m_d2, 0.0, 0.0)); // UE2
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator (positionAlloc);
@@ -196,7 +223,6 @@ LteUeMeasurementsTestCase::DoRun (void)
   lteHelper->ActivateDataRadioBearer (ueDevs1, bearer);
   lteHelper->ActivateDataRadioBearer (ueDevs2, bearer);
 
-
   Config::Connect ("/NodeList/2/DeviceList/0/ComponentCarrierMapUe/0/LteUePhy/ReportUeMeasurements",
                    MakeBoundCallback (&ReportUeMeasurementsCallback, this));
   Config::Connect ("/NodeList/0/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
@@ -212,26 +238,29 @@ LteUeMeasurementsTestCase::DoRun (void)
   Simulator::Run ();
 
   Simulator::Destroy ();
-
 }
 
 void
-LteUeMeasurementsTestCase::ReportUeMeasurements (uint16_t rnti, uint16_t cellId,
-                                                 double rsrp, double rsrq,
-                                                 bool servingCell)
+LteUeMeasurementsTestCase::ReportUeMeasurements (uint16_t rnti, uint16_t cellId, double rsrp,
+                                                 double rsrq, bool servingCell)
 {
-  // need to allow for RRC connection establishment + CQI feedback reception + UE measurements filtering (200 ms)
+  // need to allow for RRC connection establishment + CQI feedback reception + UE measurements
+  // filtering (200 ms)
   if (Simulator::Now () > MilliSeconds (400))
     {
       if (servingCell)
         {
-          NS_LOG_DEBUG ("UE serving cellId " << cellId << " Rxed RSRP " << rsrp << " thr " << m_rsrpDbmUeServingCell << " RSRQ " << rsrq << " thr " << m_rsrqDbUeServingCell);
+          NS_LOG_DEBUG ("UE serving cellId " << cellId << " Rxed RSRP " << rsrp << " thr "
+                                             << m_rsrpDbmUeServingCell << " RSRQ " << rsrq
+                                             << " thr " << m_rsrqDbUeServingCell);
           NS_TEST_ASSERT_MSG_EQ_TOL (m_rsrpDbmUeServingCell, rsrp, 0.2, "Wrong RSRP UE 1");
           NS_TEST_ASSERT_MSG_EQ_TOL (m_rsrqDbUeServingCell, rsrq, 0.2, "Wrong RSRQ UE 1");
         }
       else
         {
-          NS_LOG_DEBUG ("UE neighbor cellId " << cellId << " Rxed RSRP " << rsrp << " thr " << m_rsrpDbmUeNeighborCell << " RSRQ " << rsrq << " thr " << m_rsrqDbUeNeighborCell);
+          NS_LOG_DEBUG ("UE neighbor cellId " << cellId << " Rxed RSRP " << rsrp << " thr "
+                                              << m_rsrpDbmUeNeighborCell << " RSRQ " << rsrq
+                                              << " thr " << m_rsrqDbUeNeighborCell);
           NS_TEST_ASSERT_MSG_EQ_TOL (m_rsrpDbmUeNeighborCell, rsrp, 0.2, "Wrong RSRP UE 2");
           NS_TEST_ASSERT_MSG_EQ_TOL (m_rsrqDbUeNeighborCell, rsrq, 0.2, "Wrong RSRQ UE ");
         }
@@ -242,16 +271,19 @@ void
 LteUeMeasurementsTestCase::RecvMeasurementReport (uint64_t imsi, uint16_t cellId, uint16_t rnti,
                                                   LteRrcSap::MeasurementReport meas)
 {
-  // need to allow for RRC connection establishment + CQI feedback reception + UE measurements filtering (200 ms)
+  // need to allow for RRC connection establishment + CQI feedback reception + UE measurements
+  // filtering (200 ms)
   if (Simulator::Now () > MilliSeconds (400))
     {
       if (cellId == imsi)
         {
-          NS_LOG_DEBUG (this << "Serving Cell: received IMSI " << imsi << " CellId " << cellId << " RNTI " << rnti
-                             << " thr " << (uint16_t) EutranMeasurementMapping::Dbm2RsrpRange (m_rsrpDbmUeServingCell)
-                             << " RSRP " << (uint16_t) meas.measResults.measResultPCell.rsrpResult
-                             << " RSRQ " << (uint16_t)meas.measResults.measResultPCell.rsrqResult
-                             << " thr " << (uint16_t) EutranMeasurementMapping::Db2RsrqRange (m_rsrqDbUeServingCell));
+          NS_LOG_DEBUG (
+              this << "Serving Cell: received IMSI " << imsi << " CellId " << cellId << " RNTI "
+                   << rnti << " thr "
+                   << (uint16_t)EutranMeasurementMapping::Dbm2RsrpRange (m_rsrpDbmUeServingCell)
+                   << " RSRP " << (uint16_t)meas.measResults.measResultPCell.rsrpResult << " RSRQ "
+                   << (uint16_t)meas.measResults.measResultPCell.rsrqResult << " thr "
+                   << (uint16_t)EutranMeasurementMapping::Db2RsrqRange (m_rsrqDbUeServingCell));
           NS_TEST_ASSERT_MSG_EQ (meas.measResults.measResultPCell.rsrpResult,
                                  EutranMeasurementMapping::Dbm2RsrpRange (m_rsrpDbmUeServingCell),
                                  "Wrong RSRP ");
@@ -261,11 +293,13 @@ LteUeMeasurementsTestCase::RecvMeasurementReport (uint64_t imsi, uint16_t cellId
         }
       else
         {
-          NS_LOG_DEBUG (this << "Neighbor cell: received IMSI " << imsi << " CellId " << cellId << " RNTI " << rnti
-                             << " thr " << (uint16_t) EutranMeasurementMapping::Dbm2RsrpRange (m_rsrpDbmUeNeighborCell)
-                             << " RSRP " << (uint16_t) meas.measResults.measResultPCell.rsrpResult
-                             << " RSRQ " << (uint16_t)meas.measResults.measResultPCell.rsrqResult
-                             << " thr " << (uint16_t) EutranMeasurementMapping::Db2RsrqRange (m_rsrqDbUeNeighborCell));
+          NS_LOG_DEBUG (
+              this << "Neighbor cell: received IMSI " << imsi << " CellId " << cellId << " RNTI "
+                   << rnti << " thr "
+                   << (uint16_t)EutranMeasurementMapping::Dbm2RsrpRange (m_rsrpDbmUeNeighborCell)
+                   << " RSRP " << (uint16_t)meas.measResults.measResultPCell.rsrpResult << " RSRQ "
+                   << (uint16_t)meas.measResults.measResultPCell.rsrqResult << " thr "
+                   << (uint16_t)EutranMeasurementMapping::Db2RsrqRange (m_rsrqDbUeNeighborCell));
           NS_TEST_ASSERT_MSG_EQ (meas.measResults.measResultPCell.rsrpResult,
                                  EutranMeasurementMapping::Dbm2RsrpRange (m_rsrpDbmUeNeighborCell),
                                  "Wrong RSRP ");
@@ -275,7 +309,6 @@ LteUeMeasurementsTestCase::RecvMeasurementReport (uint64_t imsi, uint16_t cellId
         }
     }
 }
-
 
 // ===== LTE-UE-MEASUREMENTS-PIECEWISE-1 TEST SUITE ======================== //
 
@@ -301,13 +334,12 @@ operator<< (std::vector<uint8_t>& v, const uint8_t& range)
   return v;
 }
 
-
 /*
  * Test Suite
  */
 
 LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
-  : TestSuite ("lte-ue-measurements-piecewise-1", SYSTEM)
+    : TestSuite ("lte-ue-measurements-piecewise-1", SYSTEM)
 {
   std::vector<Time> expectedTime;
   std::vector<uint8_t> expectedRsrp;
@@ -323,37 +355,36 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   config.triggerQuantity = LteRrcSap::ReportConfigEutra::RSRP;
   config.reportInterval = LteRrcSap::ReportConfigEutra::MS120;
   expectedTime.clear ();
-  expectedTime << 200 << 320 << 440 << 560 << 680 << 800 << 920 << 1040 << 1160 << 1280
-               << 1400 << 1520 << 1640 << 1760 << 1880 << 2000 << 2120;
+  expectedTime << 200 << 320 << 440 << 560 << 680 << 800 << 920 << 1040 << 1160 << 1280 << 1400
+               << 1520 << 1640 << 1760 << 1880 << 2000 << 2120;
   expectedRsrp.clear ();
-  expectedRsrp << 67 << 67 << 57 << 57 << 66 << 47 << 47 << 66 << 66 << 57
-               << 51 << 51 << 47 << 47 << 51 << 57 << 57;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with very low threshold",
-                                                        config, expectedTime, expectedRsrp),
+  expectedRsrp << 67 << 67 << 57 << 57 << 66 << 47 << 47 << 66 << 66 << 57 << 51 << 51 << 47 << 47
+               << 51 << 57 << 57;
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A1 with very low threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With normal threshold
   config.threshold1.range = 54;
   expectedTime.clear ();
-  expectedTime << 200 << 320 << 440 << 560 << 680 << 1000 << 1120 << 1240 << 1360 << 2000
-               << 2120;
+  expectedTime << 200 << 320 << 440 << 560 << 680 << 1000 << 1120 << 1240 << 1360 << 2000 << 2120;
   expectedRsrp.clear ();
-  expectedRsrp << 67 << 67 << 57 << 57 << 66 << 66 << 66 << 57 << 57 << 57
-               << 57;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with normal threshold",
-                                                        config, expectedTime, expectedRsrp),
+  expectedRsrp << 67 << 67 << 57 << 57 << 66 << 66 << 66 << 57 << 57 << 57 << 57;
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A1 with normal threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With short time-to-trigger
   config.timeToTrigger = 64;
   expectedTime.clear ();
-  expectedTime << 264 << 384 << 504 << 624 << 744 << 1064 << 1184 << 1304 << 1424 << 2064
-               << 2184;
+  expectedTime << 264 << 384 << 504 << 624 << 744 << 1064 << 1184 << 1304 << 1424 << 2064 << 2184;
   expectedRsrp.clear ();
-  expectedRsrp << 67 << 67 << 57 << 66 << 66 << 66 << 66 << 57 << 51 << 57
-               << 57;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with short time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  expectedRsrp << 67 << 67 << 57 << 66 << 66 << 66 << 66 << 57 << 51 << 57 << 57;
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A1 with short time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::QUICK);
 
   // With long time-to-trigger
@@ -362,8 +393,9 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   expectedTime << 328 << 448 << 568 << 688 << 808 << 1128 << 1248 << 1368 << 1488 << 2128;
   expectedRsrp.clear ();
   expectedRsrp << 67 << 57 << 57 << 66 << 47 << 66 << 57 << 57 << 51 << 57;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with long time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A1 with long time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With super time-to-trigger
@@ -372,30 +404,31 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   expectedTime << 456 << 576 << 696 << 816 << 936 << 1056 << 1176 << 1296 << 1416 << 1536;
   expectedRsrp.clear ();
   expectedRsrp << 57 << 57 << 66 << 47 << 47 << 66 << 66 << 57 << 51 << 51;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with super time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A1 with super time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With hysteresis
   config.hysteresis = 8;
   config.timeToTrigger = 0;
   expectedTime.clear ();
-  expectedTime << 200 << 320 << 440 << 560 << 680 << 1000 << 1120 << 1240 << 1360 << 1480
-               << 2200;
+  expectedTime << 200 << 320 << 440 << 560 << 680 << 1000 << 1120 << 1240 << 1360 << 1480 << 2200;
   expectedRsrp.clear ();
-  expectedRsrp << 67 << 67 << 57 << 57 << 66 << 66 << 66 << 57 << 57 << 51
-               << 67;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with hysteresis",
-                                                        config, expectedTime, expectedRsrp),
-               TestCase::QUICK);
+  expectedRsrp << 67 << 67 << 57 << 57 << 66 << 66 << 66 << 57 << 57 << 51 << 67;
+  AddTestCase (
+      new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with hysteresis",
+                                               config, expectedTime, expectedRsrp),
+      TestCase::QUICK);
 
   // With very high threshold
   config.threshold1.range = 97;
   config.hysteresis = 0;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A1 with very high threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A1 with very high threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // === Event A2 (serving cell becomes worse than threshold) ===
@@ -405,8 +438,9 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   config.threshold1.range = 0;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with very low threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A2 with very low threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With normal threshold
@@ -415,8 +449,9 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   expectedTime << 800 << 920 << 1400 << 1520 << 1640 << 1760 << 1880;
   expectedRsrp.clear ();
   expectedRsrp << 47 << 47 << 51 << 51 << 47 << 47 << 51;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with normal threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A2 with normal threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::QUICK);
 
   // With short time-to-trigger
@@ -425,8 +460,9 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   expectedTime << 864 << 984 << 1464 << 1584 << 1704 << 1824 << 1944;
   expectedRsrp.clear ();
   expectedRsrp << 47 << 47 << 51 << 51 << 47 << 51 << 51;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with short time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A2 with short time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With long time-to-trigger
@@ -435,8 +471,9 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   expectedTime << 928 << 1048 << 1528 << 1648 << 1768 << 1888 << 2008;
   expectedRsrp.clear ();
   expectedRsrp << 47 << 66 << 51 << 47 << 47 << 51 << 57;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with long time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A2 with long time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With super time-to-trigger
@@ -445,8 +482,9 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   expectedTime << 1656 << 1776 << 1896 << 2016 << 2136;
   expectedRsrp.clear ();
   expectedRsrp << 47 << 47 << 51 << 57 << 57;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with super time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A2 with super time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::QUICK);
 
   // With hysteresis
@@ -456,21 +494,23 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
   expectedTime << 800 << 920 << 1600 << 1720 << 1840 << 1960 << 2080;
   expectedRsrp.clear ();
   expectedRsrp << 47 << 47 << 47 << 47 << 51 << 51 << 57;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with hysteresis",
-                                                        config, expectedTime, expectedRsrp),
-               TestCase::EXTENSIVE);
+  AddTestCase (
+      new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with hysteresis",
+                                               config, expectedTime, expectedRsrp),
+      TestCase::EXTENSIVE);
 
   // With very high threshold
   config.threshold1.range = 97;
   config.hysteresis = 0;
   expectedTime.clear ();
-  expectedTime << 200 << 320 << 440 << 560 << 680 << 800 << 920 << 1040 << 1160 << 1280
-               << 1400 << 1520 << 1640 << 1760 << 1880 << 2000 << 2120;
+  expectedTime << 200 << 320 << 440 << 560 << 680 << 800 << 920 << 1040 << 1160 << 1280 << 1400
+               << 1520 << 1640 << 1760 << 1880 << 2000 << 2120;
   expectedRsrp.clear ();
-  expectedRsrp << 67 << 67 << 57 << 57 << 66 << 47 << 47 << 66 << 66 << 57
-               << 51 << 51 << 47 << 47 << 51 << 57 << 57;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A2 with very high threshold",
-                                                        config, expectedTime, expectedRsrp),
+  expectedRsrp << 67 << 67 << 57 << 57 << 66 << 47 << 47 << 66 << 66 << 57 << 51 << 51 << 47 << 47
+               << 51 << 57 << 57;
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 (
+                   "Piecewise test case 1 - Event A2 with very high threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
   /*
@@ -487,42 +527,42 @@ LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1 ()
 
   config.eventId = LteRrcSap::ReportConfigEutra::EVENT_A3;
   config.a3Offset = 0;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A3",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A3", config,
+                                                        expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
   // === Event A4 (neighbour becomes better than threshold) ===
 
   config.eventId = LteRrcSap::ReportConfigEutra::EVENT_A4;
   config.threshold1.range = 54;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A4",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A4", config,
+                                                        expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
-  // === Event A5 (PCell becomes worse than absolute threshold1 AND neighbour becomes better than another absolute threshold2) ===
+  // === Event A5 (PCell becomes worse than absolute threshold1 AND neighbour becomes better than
+  // another absolute threshold2) ===
 
   config.eventId = LteRrcSap::ReportConfigEutra::EVENT_A5;
   config.threshold2.range = 58;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A5",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase1 ("Piecewise test case 1 - Event A5", config,
+                                                        expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
 } // end of LteUeMeasurementsPiecewiseTestSuite1::LteUeMeasurementsPiecewiseTestSuite1
 
 static LteUeMeasurementsPiecewiseTestSuite1 lteUeMeasurementsPiecewiseTestSuite1;
 
-
 /*
  * Test Case
  */
 
 LteUeMeasurementsPiecewiseTestCase1::LteUeMeasurementsPiecewiseTestCase1 (
-  std::string name, LteRrcSap::ReportConfigEutra config,
-  std::vector<Time> expectedTime, std::vector<uint8_t> expectedRsrp)
-  : TestCase (name),
-    m_config (config),
-    m_expectedTime (expectedTime),
-    m_expectedRsrp (expectedRsrp)
+    std::string name, LteRrcSap::ReportConfigEutra config, std::vector<Time> expectedTime,
+    std::vector<uint8_t> expectedRsrp)
+    : TestCase (name)
+    , m_config (config)
+    , m_expectedTime (expectedTime)
+    , m_expectedRsrp (expectedRsrp)
 {
   // input sanity check
   uint16_t size = m_expectedTime.size ();
@@ -549,11 +589,10 @@ LteUeMeasurementsPiecewiseTestCase1::DoRun ()
   NS_LOG_INFO (this << " " << GetName ());
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  lteHelper->SetAttribute ("PathlossModel",
-                           StringValue ("ns3::FriisSpectrumPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (true));
 
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
 
   // Create Nodes: eNodeB and UE
@@ -584,15 +623,13 @@ LteUeMeasurementsPiecewiseTestCase1::DoRun ()
   m_ueMobility = ueNodes.Get (0)->GetObject<MobilityModel> ();
 
   // Disable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (0));
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
   NetDeviceContainer ueDevs;
   lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
-  lteHelper->SetSchedulerAttribute ("UlCqiFilter",
-                                    EnumValue (FfMacScheduler::PUSCH_UL_CQI));
+  lteHelper->SetSchedulerAttribute ("UlCqiFilter", EnumValue (FfMacScheduler::PUSCH_UL_CQI));
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
@@ -609,9 +646,9 @@ LteUeMeasurementsPiecewiseTestCase1::DoRun ()
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
 
   // Connect to trace sources
-  Config::Connect ("/NodeList/0/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
-                   MakeCallback (&LteUeMeasurementsPiecewiseTestCase1::RecvMeasurementReportCallback,
-                                 this));
+  Config::Connect (
+      "/NodeList/0/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
+      MakeCallback (&LteUeMeasurementsPiecewiseTestCase1::RecvMeasurementReportCallback, this));
 
   /*
    * Schedule "teleports"
@@ -622,26 +659,26 @@ LteUeMeasurementsPiecewiseTestCase1::DoRun ()
    *      Far |                        ----    ----
    *  VeryFar |      --    ----            ----
    */
-  Simulator::Schedule (MilliSeconds (301),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryFar, this);
-  Simulator::Schedule (MilliSeconds (401),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryNear, this);
-  Simulator::Schedule (MilliSeconds (601),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryFar, this);
-  Simulator::Schedule (MilliSeconds (801),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryNear, this);
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportNear, this);
-  Simulator::Schedule (MilliSeconds (1201),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportFar, this);
-  Simulator::Schedule (MilliSeconds (1401),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryFar, this);
-  Simulator::Schedule (MilliSeconds (1601),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportFar, this);
-  Simulator::Schedule (MilliSeconds (1801),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportNear, this);
-  Simulator::Schedule (MilliSeconds (2001),
-                       &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryNear, this);
+  Simulator::Schedule (MilliSeconds (301), &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (401), &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryNear,
+                       this);
+  Simulator::Schedule (MilliSeconds (601), &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (801), &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryNear,
+                       this);
+  Simulator::Schedule (MilliSeconds (1001), &LteUeMeasurementsPiecewiseTestCase1::TeleportNear,
+                       this);
+  Simulator::Schedule (MilliSeconds (1201), &LteUeMeasurementsPiecewiseTestCase1::TeleportFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (1401), &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (1601), &LteUeMeasurementsPiecewiseTestCase1::TeleportFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (1801), &LteUeMeasurementsPiecewiseTestCase1::TeleportNear,
+                       this);
+  Simulator::Schedule (MilliSeconds (2001), &LteUeMeasurementsPiecewiseTestCase1::TeleportVeryNear,
+                       this);
 
   // Run simulation
   Simulator::Stop (Seconds (2.201));
@@ -663,8 +700,8 @@ LteUeMeasurementsPiecewiseTestCase1::DoTeardown ()
 
 void
 LteUeMeasurementsPiecewiseTestCase1::RecvMeasurementReportCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
-  LteRrcSap::MeasurementReport report)
+    std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
+    LteRrcSap::MeasurementReport report)
 {
   NS_LOG_FUNCTION (this << context);
   NS_ASSERT (rnti == 1);
@@ -674,19 +711,21 @@ LteUeMeasurementsPiecewiseTestCase1::RecvMeasurementReportCallback (
     {
       // verifying the report completeness
       LteRrcSap::MeasResults measResults = report.measResults;
-      NS_LOG_DEBUG (this << " rsrp=" << (uint16_t) measResults.measResultPCell.rsrpResult
-                         << " (" << EutranMeasurementMapping::RsrpRange2Dbm (measResults.measResultPCell.rsrpResult) << " dBm)"
-                         << " rsrq=" << (uint16_t) measResults.measResultPCell.rsrqResult
-                         << " (" << EutranMeasurementMapping::RsrqRange2Db (measResults.measResultPCell.rsrqResult) << " dB)");
+      NS_LOG_DEBUG (
+          this << " rsrp=" << (uint16_t)measResults.measResultPCell.rsrpResult << " ("
+               << EutranMeasurementMapping::RsrpRange2Dbm (measResults.measResultPCell.rsrpResult)
+               << " dBm)"
+               << " rsrq=" << (uint16_t)measResults.measResultPCell.rsrqResult << " ("
+               << EutranMeasurementMapping::RsrqRange2Db (measResults.measResultPCell.rsrqResult)
+               << " dB)");
       NS_TEST_ASSERT_MSG_EQ (measResults.haveMeasResultNeighCells, false,
                              "Report should not have neighboring cells information");
-      NS_TEST_ASSERT_MSG_EQ (measResults.measResultListEutra.size (), 0,
-                             "Unexpected report size");
+      NS_TEST_ASSERT_MSG_EQ (measResults.measResultListEutra.size (), 0, "Unexpected report size");
 
       bool hasEnded = m_itExpectedTime == m_expectedTime.end ();
       NS_TEST_ASSERT_MSG_EQ (hasEnded, false,
                              "Reporting should not have occurred at "
-                             << Simulator::Now ().As (Time::S));
+                                 << Simulator::Now ().As (Time::S));
       if (!hasEnded)
         {
           hasEnded = m_itExpectedRsrp == m_expectedRsrp.end ();
@@ -739,7 +778,6 @@ LteUeMeasurementsPiecewiseTestCase1::TeleportVeryFar ()
   m_ueMobility->SetPosition (Vector (1000.0, 0.0, 0.0));
 }
 
-
 // ===== LTE-UE-MEASUREMENTS-PIECEWISE-2 TEST SUITE ======================== //
 
 /*
@@ -747,7 +785,7 @@ LteUeMeasurementsPiecewiseTestCase1::TeleportVeryFar ()
  */
 
 LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
-  : TestSuite ("lte-ue-measurements-piecewise-2", SYSTEM)
+    : TestSuite ("lte-ue-measurements-piecewise-2", SYSTEM)
 {
   std::vector<Time> expectedTime;
   std::vector<uint8_t> expectedRsrp;
@@ -771,8 +809,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 200 << 440 << 680 << 920 << 1160 << 1400 << 1640 << 1880 << 2120;
   expectedRsrp.clear ();
   expectedRsrp << 73 << 63 << 72 << 52 << 72 << 56 << 52 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A1 with very low threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A1 with very low threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With normal threshold
@@ -781,8 +820,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 200 << 440 << 680 << 1000 << 1240 << 2000;
   expectedRsrp.clear ();
   expectedRsrp << 73 << 63 << 72 << 72 << 59 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A1 with normal threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A1 with normal threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With hysteresis
@@ -791,17 +831,19 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 200 << 440 << 680 << 1000 << 1240 << 1480 << 2200;
   expectedRsrp.clear ();
   expectedRsrp << 73 << 63 << 72 << 72 << 59 << 56 << 72;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A1 with hysteresis",
-                                                        config, expectedTime, expectedRsrp),
-               TestCase::EXTENSIVE);
+  AddTestCase (
+      new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A1 with hysteresis",
+                                               config, expectedTime, expectedRsrp),
+      TestCase::EXTENSIVE);
 
   // With very high threshold
   config.threshold1.range = 97;
   config.hysteresis = 0;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A1 with very high threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A1 with very high threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // === Event A2 (serving cell becomes worse than threshold) ===
@@ -811,8 +853,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   config.threshold1.range = 0;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A2 with very low threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A2 with very low threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With normal threshold
@@ -821,8 +864,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 800 << 1400 << 1640 << 1880;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 52 << 56;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A2 with normal threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A2 with normal threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With hysteresis
@@ -831,9 +875,10 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 800 << 1600 << 1840 << 2080;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 52 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A2 with hysteresis",
-                                                        config, expectedTime, expectedRsrp),
-               TestCase::EXTENSIVE);
+  AddTestCase (
+      new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A2 with hysteresis",
+                                               config, expectedTime, expectedRsrp),
+      TestCase::EXTENSIVE);
 
   // With very high threshold
   config.threshold1.range = 97;
@@ -842,8 +887,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 200 << 440 << 680 << 920 << 1160 << 1400 << 1640 << 1880 << 2120;
   expectedRsrp.clear ();
   expectedRsrp << 73 << 63 << 72 << 52 << 72 << 56 << 52 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A2 with very high threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A2 with very high threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // === Event A3 (neighbour becomes offset better than PCell) ===
@@ -856,8 +902,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 800 << 1600;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 52;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A3 with positive offset",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A3 with positive offset", config, expectedTime,
+                   expectedRsrp),
                TestCase::QUICK);
 
   // With zero offset
@@ -866,9 +913,10 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 800 << 1400 << 1640 << 1880;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 52 << 56;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A3 with zero offset",
-                                                        config, expectedTime, expectedRsrp),
-               TestCase::EXTENSIVE);
+  AddTestCase (
+      new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A3 with zero offset",
+                                               config, expectedTime, expectedRsrp),
+      TestCase::EXTENSIVE);
 
   // With short time-to-trigger
   config.timeToTrigger = 160;
@@ -876,8 +924,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 960 << 1560 << 1800 << 2040;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A3 with short time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A3 with short time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With super time-to-trigger
@@ -886,8 +935,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 1720 << 1960 << 2200;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 72;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A3 with super time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A3 with super time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::QUICK);
 
   // With hysteresis and reportOnLeave
@@ -898,9 +948,10 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 800 << 1000 << 1600 << 1840 << 2080 << 2200;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 72 << 52 << 56 << 59 << 72;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A3 with hysteresis",
-                                                        config, expectedTime, expectedRsrp),
-               TestCase::QUICK);
+  AddTestCase (
+      new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A3 with hysteresis",
+                                               config, expectedTime, expectedRsrp),
+      TestCase::QUICK);
 
   // With negative offset
   config.a3Offset = -7;
@@ -910,8 +961,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 400 << 800 << 1200 << 1440 << 1680 << 1920 << 2160;
   expectedRsrp.clear ();
   expectedRsrp << 63 << 52 << 59 << 56 << 52 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A3 with negative offset",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A3 with negative offset", config, expectedTime,
+                   expectedRsrp),
                TestCase::EXTENSIVE);
 
   // === Event A4 (neighbour becomes better than threshold) ===
@@ -924,8 +976,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 200 << 440 << 680 << 920 << 1160 << 1400 << 1640 << 1880 << 2120;
   expectedRsrp.clear ();
   expectedRsrp << 73 << 63 << 72 << 52 << 72 << 56 << 52 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A4 with very low threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A4 with very low threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::QUICK);
 
   // With normal threshold
@@ -934,8 +987,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 400 << 800 << 1400 << 1640 << 1880;
   expectedRsrp.clear ();
   expectedRsrp << 63 << 52 << 56 << 52 << 56;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A4 with normal threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A4 with normal threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With short time-to-trigger
@@ -944,8 +998,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 560 << 960 << 1560 << 1800 << 2040;
   expectedRsrp.clear ();
   expectedRsrp << 63 << 52 << 56 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A4 with short time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A4 with short time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::QUICK);
 
   // With super time-to-trigger
@@ -954,8 +1009,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 1720 << 1960 << 2200;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 72;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A4 with super time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A4 with super time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With hysteresis
@@ -965,20 +1021,23 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 400 << 800 << 1600 << 1840 << 2080;
   expectedRsrp.clear ();
   expectedRsrp << 63 << 52 << 52 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A4 with hysteresis",
-                                                        config, expectedTime, expectedRsrp),
-               TestCase::QUICK);
+  AddTestCase (
+      new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A4 with hysteresis",
+                                               config, expectedTime, expectedRsrp),
+      TestCase::QUICK);
 
   // With very high threshold
   config.threshold1.range = 97;
   config.hysteresis = 0;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A4 with very high threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A4 with very high threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
-  // === Event A5 (PCell becomes worse than absolute threshold1 AND neighbour becomes better than another absolute threshold2) ===
+  // === Event A5 (PCell becomes worse than absolute threshold1 AND neighbour becomes better than
+  // another absolute threshold2) ===
 
   // With low-low threshold
   config.eventId = LteRrcSap::ReportConfigEutra::EVENT_A5;
@@ -986,20 +1045,23 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   config.threshold2.range = 0;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with low-low threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with low-low threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With low-normal threshold
   config.threshold2.range = 58;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with low-normal threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with low-normal threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With low-high threshold
   config.threshold2.range = 97;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with low-high threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with low-high threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With normal-low threshold
@@ -1009,8 +1071,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 800 << 1400 << 1640 << 1880;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 52 << 56;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with normal-low threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with normal-low threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With normal-normal threshold
@@ -1019,8 +1082,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 800 << 1400 << 1640 << 1880;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 52 << 56;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with normal-normal threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with normal-normal threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With short time-to-trigger
@@ -1029,8 +1093,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 960 << 1560 << 1800 << 2040;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with short time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with short time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With super time-to-trigger
@@ -1039,8 +1104,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 1720 << 1960 << 2200;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 56 << 72;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with super time-to-trigger",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with super time-to-trigger", config,
+                   expectedTime, expectedRsrp),
                TestCase::QUICK);
 
   // With hysteresis
@@ -1050,17 +1116,19 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 800 << 1600 << 1840 << 2080;
   expectedRsrp.clear ();
   expectedRsrp << 52 << 52 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with hysteresis",
-                                                        config, expectedTime, expectedRsrp),
-               TestCase::QUICK);
+  AddTestCase (
+      new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with hysteresis",
+                                               config, expectedTime, expectedRsrp),
+      TestCase::QUICK);
 
   // With normal-high threshold
   config.threshold2.range = 97;
   config.hysteresis = 0;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with normal-high threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with normal-high threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With high-low threshold
@@ -1070,8 +1138,9 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 200 << 440 << 680 << 920 << 1160 << 1400 << 1640 << 1880 << 2120;
   expectedRsrp.clear ();
   expectedRsrp << 73 << 63 << 72 << 52 << 72 << 56 << 52 << 56 << 59;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with high-low threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with high-low threshold", config, expectedTime,
+                   expectedRsrp),
                TestCase::EXTENSIVE);
 
   // With high-normal threshold
@@ -1080,34 +1149,35 @@ LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2 ()
   expectedTime << 400 << 800 << 1400 << 1640 << 1880;
   expectedRsrp.clear ();
   expectedRsrp << 63 << 52 << 56 << 52 << 56;
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with high-normal threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with high-normal threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::TAKES_FOREVER);
 
   // With high-high threshold
   config.threshold2.range = 97;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 ("Piecewise test case 2 - Event A5 with high-high threshold",
-                                                        config, expectedTime, expectedRsrp),
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase2 (
+                   "Piecewise test case 2 - Event A5 with high-high threshold", config,
+                   expectedTime, expectedRsrp),
                TestCase::EXTENSIVE);
 
 } // end of LteUeMeasurementsPiecewiseTestSuite2::LteUeMeasurementsPiecewiseTestSuite2
 
 static LteUeMeasurementsPiecewiseTestSuite2 lteUeMeasurementsPiecewiseTestSuite2;
 
-
 /*
  * Test Case
  */
 
 LteUeMeasurementsPiecewiseTestCase2::LteUeMeasurementsPiecewiseTestCase2 (
-  std::string name, LteRrcSap::ReportConfigEutra config,
-  std::vector<Time> expectedTime, std::vector<uint8_t> expectedRsrp)
-  : TestCase (name),
-    m_config (config),
-    m_expectedTime (expectedTime),
-    m_expectedRsrp (expectedRsrp)
+    std::string name, LteRrcSap::ReportConfigEutra config, std::vector<Time> expectedTime,
+    std::vector<uint8_t> expectedRsrp)
+    : TestCase (name)
+    , m_config (config)
+    , m_expectedTime (expectedTime)
+    , m_expectedRsrp (expectedRsrp)
 {
   // input sanity check
   uint16_t size = m_expectedTime.size ();
@@ -1134,11 +1204,10 @@ LteUeMeasurementsPiecewiseTestCase2::DoRun ()
   NS_LOG_INFO (this << " " << GetName ());
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  lteHelper->SetAttribute ("PathlossModel",
-                           StringValue ("ns3::FriisSpectrumPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (true));
 
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
 
   // Create Nodes: eNodeB and UE
@@ -1170,15 +1239,13 @@ LteUeMeasurementsPiecewiseTestCase2::DoRun ()
   m_ueMobility = ueNodes.Get (0)->GetObject<MobilityModel> ();
 
   // Disable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (0));
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
   NetDeviceContainer ueDevs;
   lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
-  lteHelper->SetSchedulerAttribute ("UlCqiFilter",
-                                    EnumValue (FfMacScheduler::PUSCH_UL_CQI));
+  lteHelper->SetSchedulerAttribute ("UlCqiFilter", EnumValue (FfMacScheduler::PUSCH_UL_CQI));
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
@@ -1199,9 +1266,9 @@ LteUeMeasurementsPiecewiseTestCase2::DoRun ()
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
 
   // Connect to trace sources in serving eNodeB
-  Config::Connect ("/NodeList/0/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
-                   MakeCallback (&LteUeMeasurementsPiecewiseTestCase2::RecvMeasurementReportCallback,
-                                 this));
+  Config::Connect (
+      "/NodeList/0/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
+      MakeCallback (&LteUeMeasurementsPiecewiseTestCase2::RecvMeasurementReportCallback, this));
 
   /*
    * Schedule "teleports"
@@ -1212,26 +1279,26 @@ LteUeMeasurementsPiecewiseTestCase2::DoRun ()
    *      Far |                        ----    ----
    *  VeryFar |      --    ----            ----
    */
-  Simulator::Schedule (MilliSeconds (301),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryFar, this);
-  Simulator::Schedule (MilliSeconds (401),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryNear, this);
-  Simulator::Schedule (MilliSeconds (601),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryFar, this);
-  Simulator::Schedule (MilliSeconds (801),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryNear, this);
-  Simulator::Schedule (MilliSeconds (1001),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportNear, this);
-  Simulator::Schedule (MilliSeconds (1201),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportFar, this);
-  Simulator::Schedule (MilliSeconds (1401),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryFar, this);
-  Simulator::Schedule (MilliSeconds (1601),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportFar, this);
-  Simulator::Schedule (MilliSeconds (1801),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportNear, this);
-  Simulator::Schedule (MilliSeconds (2001),
-                       &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryNear, this);
+  Simulator::Schedule (MilliSeconds (301), &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (401), &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryNear,
+                       this);
+  Simulator::Schedule (MilliSeconds (601), &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (801), &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryNear,
+                       this);
+  Simulator::Schedule (MilliSeconds (1001), &LteUeMeasurementsPiecewiseTestCase2::TeleportNear,
+                       this);
+  Simulator::Schedule (MilliSeconds (1201), &LteUeMeasurementsPiecewiseTestCase2::TeleportFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (1401), &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (1601), &LteUeMeasurementsPiecewiseTestCase2::TeleportFar,
+                       this);
+  Simulator::Schedule (MilliSeconds (1801), &LteUeMeasurementsPiecewiseTestCase2::TeleportNear,
+                       this);
+  Simulator::Schedule (MilliSeconds (2001), &LteUeMeasurementsPiecewiseTestCase2::TeleportVeryNear,
+                       this);
 
   // Run simulation
   Simulator::Stop (Seconds (2.201));
@@ -1253,8 +1320,8 @@ LteUeMeasurementsPiecewiseTestCase2::DoTeardown ()
 
 void
 LteUeMeasurementsPiecewiseTestCase2::RecvMeasurementReportCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
-  LteRrcSap::MeasurementReport report)
+    std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
+    LteRrcSap::MeasurementReport report)
 {
   NS_LOG_FUNCTION (this << context);
   NS_ASSERT (rnti == 1);
@@ -1264,11 +1331,14 @@ LteUeMeasurementsPiecewiseTestCase2::RecvMeasurementReportCallback (
     {
       // verifying the report completeness
       LteRrcSap::MeasResults measResults = report.measResults;
-      NS_LOG_DEBUG (this << " Serving cellId=" << cellId
-                         << " rsrp=" << (uint16_t) measResults.measResultPCell.rsrpResult
-                         << " (" << EutranMeasurementMapping::RsrpRange2Dbm (measResults.measResultPCell.rsrpResult) << " dBm)"
-                         << " rsrq=" << (uint16_t) measResults.measResultPCell.rsrqResult
-                         << " (" << EutranMeasurementMapping::RsrqRange2Db (measResults.measResultPCell.rsrqResult) << " dB)");
+      NS_LOG_DEBUG (
+          this << " Serving cellId=" << cellId
+               << " rsrp=" << (uint16_t)measResults.measResultPCell.rsrpResult << " ("
+               << EutranMeasurementMapping::RsrpRange2Dbm (measResults.measResultPCell.rsrpResult)
+               << " dBm)"
+               << " rsrq=" << (uint16_t)measResults.measResultPCell.rsrqResult << " ("
+               << EutranMeasurementMapping::RsrqRange2Db (measResults.measResultPCell.rsrqResult)
+               << " dB)");
 
       // verifying reported best cells
       if (measResults.measResultListEutra.size () == 0)
@@ -1280,7 +1350,8 @@ LteUeMeasurementsPiecewiseTestCase2::RecvMeasurementReportCallback (
         {
           NS_TEST_ASSERT_MSG_EQ (measResults.haveMeasResultNeighCells, true,
                                  "Unexpected report content");
-          std::list<LteRrcSap::MeasResultEutra>::iterator it = measResults.measResultListEutra.begin ();
+          std::list<LteRrcSap::MeasResultEutra>::iterator it
+              = measResults.measResultListEutra.begin ();
           NS_ASSERT (it != measResults.measResultListEutra.end ());
           NS_ASSERT (it->physCellId == 2);
           NS_TEST_ASSERT_MSG_EQ (it->haveCgiInfo, false,
@@ -1290,10 +1361,10 @@ LteUeMeasurementsPiecewiseTestCase2::RecvMeasurementReportCallback (
           NS_TEST_ASSERT_MSG_EQ (it->haveRsrqResult, true,
                                  "Report does not contain measured RSRQ result");
           NS_LOG_DEBUG (this << " Neighbour cellId=" << it->physCellId
-                             << " rsrp=" << (uint16_t) it->rsrpResult
-                             << " (" << EutranMeasurementMapping::RsrpRange2Dbm (it->rsrpResult) << " dBm)"
-                             << " rsrq=" << (uint16_t) it->rsrqResult
-                             << " (" << EutranMeasurementMapping::RsrqRange2Db (it->rsrqResult) << " dB)");
+                             << " rsrp=" << (uint16_t)it->rsrpResult << " ("
+                             << EutranMeasurementMapping::RsrpRange2Dbm (it->rsrpResult) << " dBm)"
+                             << " rsrq=" << (uint16_t)it->rsrqResult << " ("
+                             << EutranMeasurementMapping::RsrqRange2Db (it->rsrqResult) << " dB)");
 
         } // end of else of if (measResults.measResultListEutra.size () == 0)
 
@@ -1301,7 +1372,7 @@ LteUeMeasurementsPiecewiseTestCase2::RecvMeasurementReportCallback (
       bool hasEnded = m_itExpectedTime == m_expectedTime.end ();
       NS_TEST_ASSERT_MSG_EQ (hasEnded, false,
                              "Reporting should not have occurred at "
-                             << Simulator::Now ().As (Time::S));
+                                 << Simulator::Now ().As (Time::S));
       if (!hasEnded)
         {
           hasEnded = m_itExpectedRsrp == m_expectedRsrp.end ();
@@ -1355,7 +1426,6 @@ LteUeMeasurementsPiecewiseTestCase2::TeleportVeryFar ()
   m_ueMobility->SetPosition (Vector (550.0, 0.0, 0.0));
 }
 
-
 // ===== LTE-UE-MEASUREMENTS-PIECEWISE-3 TEST SUITE ======================== //
 
 /*
@@ -1363,22 +1433,22 @@ LteUeMeasurementsPiecewiseTestCase2::TeleportVeryFar ()
  */
 
 LteUeMeasurementsPiecewiseTestSuite3::LteUeMeasurementsPiecewiseTestSuite3 ()
-  : TestSuite ("lte-ue-measurements-piecewise-3", SYSTEM)
+    : TestSuite ("lte-ue-measurements-piecewise-3", SYSTEM)
 {
   std::vector<Time> expectedTime;
 
   // === Event A4 (neighbor becomes better than threshold) ===
 
-  //The threshold value was chosen to achieve the following:
-  //1. Neighbor 1 (eNB2) RSRP would be above the chosen threshold, hence,
-  //the UE will include it in its reports to its eNB (eNB1) from the beginning
-  //of the simulation.
-  //2. When neighbor 2 (eNB3) is placed at a very far position, its RSRP would
-  //be less than the chosen threshold, hence, UE will not include it in its
-  //initial report(s) to its eNB.
-  //3. When neighbor 2 (eNB3) is placed at a near position, its RSRP would
-  //always be above the chosen threshold, hence, the UE will include it in its
-  //reports to its eNB (eNB1).
+  // The threshold value was chosen to achieve the following:
+  // 1. Neighbor 1 (eNB2) RSRP would be above the chosen threshold, hence,
+  // the UE will include it in its reports to its eNB (eNB1) from the beginning
+  // of the simulation.
+  // 2. When neighbor 2 (eNB3) is placed at a very far position, its RSRP would
+  // be less than the chosen threshold, hence, UE will not include it in its
+  // initial report(s) to its eNB.
+  // 3. When neighbor 2 (eNB3) is placed at a near position, its RSRP would
+  // always be above the chosen threshold, hence, the UE will include it in its
+  // reports to its eNB (eNB1).
   LteRrcSap::ReportConfigEutra config;
   config.triggerType = LteRrcSap::ReportConfigEutra::EVENT;
   config.eventId = LteRrcSap::ReportConfigEutra::EVENT_A4;
@@ -1389,23 +1459,22 @@ LteUeMeasurementsPiecewiseTestSuite3::LteUeMeasurementsPiecewiseTestSuite3 ()
   expectedTime.clear ();
   expectedTime << 200 << 440 << 680 << 920 << 1160 << 1400 << 1640 << 1880 << 2120;
 
-  AddTestCase (new LteUeMeasurementsPiecewiseTestCase3 ("Piecewise test case 3 - Event A4",
-                                                        config, expectedTime),TestCase::QUICK);
+  AddTestCase (new LteUeMeasurementsPiecewiseTestCase3 ("Piecewise test case 3 - Event A4", config,
+                                                        expectedTime),
+               TestCase::QUICK);
 } // end of LteUeMeasurementsPiecewiseTestSuite3::LteUeMeasurementsPiecewiseTestSuite3
 
 static LteUeMeasurementsPiecewiseTestSuite3 lteUeMeasurementsPiecewiseTestSuite3;
-
 
 /*
  * Test Case
  */
 
 LteUeMeasurementsPiecewiseTestCase3::LteUeMeasurementsPiecewiseTestCase3 (
-  std::string name, LteRrcSap::ReportConfigEutra config,
-  std::vector<Time> expectedTime)
-  : TestCase (name),
-    m_config (config),
-    m_expectedTime (expectedTime)
+    std::string name, LteRrcSap::ReportConfigEutra config, std::vector<Time> expectedTime)
+    : TestCase (name)
+    , m_config (config)
+    , m_expectedTime (expectedTime)
 {
   m_expectedMeasId = std::numeric_limits<uint8_t>::max ();
 
@@ -1425,11 +1494,10 @@ LteUeMeasurementsPiecewiseTestCase3::DoRun ()
   NS_LOG_INFO (this << " " << GetName ());
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  lteHelper->SetAttribute ("PathlossModel",
-                           StringValue ("ns3::FriisSpectrumPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (true));
 
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
 
   // Create Nodes: eNodeB and UE
@@ -1464,15 +1532,13 @@ LteUeMeasurementsPiecewiseTestCase3::DoRun ()
   m_enbMobility = enbNodes.Get (2)->GetObject<MobilityModel> ();
 
   // Disable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (0));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (0));
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
   NetDeviceContainer ueDevs;
   lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
-  lteHelper->SetSchedulerAttribute ("UlCqiFilter",
-                                    EnumValue (FfMacScheduler::PUSCH_UL_CQI));
+  lteHelper->SetSchedulerAttribute ("UlCqiFilter", EnumValue (FfMacScheduler::PUSCH_UL_CQI));
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
@@ -1495,9 +1561,9 @@ LteUeMeasurementsPiecewiseTestCase3::DoRun ()
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
 
   // Connect to trace sources in serving eNodeB
-  Config::Connect ("/NodeList/0/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
-                   MakeCallback (&LteUeMeasurementsPiecewiseTestCase3::RecvMeasurementReportCallback,
-                                 this));
+  Config::Connect (
+      "/NodeList/0/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
+      MakeCallback (&LteUeMeasurementsPiecewiseTestCase3::RecvMeasurementReportCallback, this));
   /*
    * Schedule "teleport" for the 2nd neighbour
    *
@@ -1505,8 +1571,8 @@ LteUeMeasurementsPiecewiseTestCase3::DoRun ()
    * reporting after detecting the 1st neighbour, which ideally should be at
    * 200 ms.
    */
-  Simulator::Schedule (MilliSeconds (301),
-                       &LteUeMeasurementsPiecewiseTestCase3::TeleportEnbNear, this);
+  Simulator::Schedule (MilliSeconds (301), &LteUeMeasurementsPiecewiseTestCase3::TeleportEnbNear,
+                       this);
 
   // Run simulation
   Simulator::Stop (Seconds (2.201));
@@ -1521,13 +1587,14 @@ LteUeMeasurementsPiecewiseTestCase3::DoTeardown ()
   NS_LOG_FUNCTION (this);
   bool hasEnded = m_itExpectedTime == m_expectedTime.end ();
   NS_TEST_ASSERT_MSG_EQ (hasEnded, true,
-                         "Reporting should have occurred at " << m_itExpectedTime->GetSeconds () << "s");
+                         "Reporting should have occurred at " << m_itExpectedTime->GetSeconds ()
+                                                              << "s");
 }
 
 void
 LteUeMeasurementsPiecewiseTestCase3::RecvMeasurementReportCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
-  LteRrcSap::MeasurementReport report)
+    std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
+    LteRrcSap::MeasurementReport report)
 {
   NS_LOG_FUNCTION (this << context);
   NS_ASSERT (rnti == 1);
@@ -1537,11 +1604,14 @@ LteUeMeasurementsPiecewiseTestCase3::RecvMeasurementReportCallback (
     {
       // verifying the report completeness
       LteRrcSap::MeasResults measResults = report.measResults;
-      NS_LOG_DEBUG (this << " Serving cellId=" << cellId
-                         << " rsrp=" << (uint16_t) measResults.measResultPCell.rsrpResult
-                         << " (" << EutranMeasurementMapping::RsrpRange2Dbm (measResults.measResultPCell.rsrpResult) << " dBm)"
-                         << " rsrq=" << (uint16_t) measResults.measResultPCell.rsrqResult
-                         << " (" << EutranMeasurementMapping::RsrqRange2Db (measResults.measResultPCell.rsrqResult) << " dB)");
+      NS_LOG_DEBUG (
+          this << " Serving cellId=" << cellId
+               << " rsrp=" << (uint16_t)measResults.measResultPCell.rsrpResult << " ("
+               << EutranMeasurementMapping::RsrpRange2Dbm (measResults.measResultPCell.rsrpResult)
+               << " dBm)"
+               << " rsrq=" << (uint16_t)measResults.measResultPCell.rsrqResult << " ("
+               << EutranMeasurementMapping::RsrqRange2Db (measResults.measResultPCell.rsrqResult)
+               << " dB)");
 
       // verifying reported best cells
       if (measResults.measResultListEutra.size () == 0)
@@ -1553,9 +1623,10 @@ LteUeMeasurementsPiecewiseTestCase3::RecvMeasurementReportCallback (
         {
           NS_TEST_ASSERT_MSG_EQ (measResults.haveMeasResultNeighCells, true,
                                  "Unexpected report content");
-          std::list<LteRrcSap::MeasResultEutra>::iterator it = measResults.measResultListEutra.begin ();
+          std::list<LteRrcSap::MeasResultEutra>::iterator it
+              = measResults.measResultListEutra.begin ();
           NS_ASSERT (it != measResults.measResultListEutra.end ());
-          for (const auto &it:measResults.measResultListEutra)
+          for (const auto& it : measResults.measResultListEutra)
             {
               NS_ASSERT (it.physCellId == 2 || it.physCellId == 3);
               NS_TEST_ASSERT_MSG_EQ (it.haveCgiInfo, false,
@@ -1564,11 +1635,12 @@ LteUeMeasurementsPiecewiseTestCase3::RecvMeasurementReportCallback (
                                      "Report does not contain measured RSRP result");
               NS_TEST_ASSERT_MSG_EQ (it.haveRsrqResult, true,
                                      "Report does not contain measured RSRQ result");
-              NS_LOG_DEBUG (this << " Neighbour cellId=" << it.physCellId
-                            << " rsrp=" << (uint16_t) it.rsrpResult
-                            << " (" << EutranMeasurementMapping::RsrpRange2Dbm (it.rsrpResult) << " dBm)"
-                            << " rsrq=" << (uint16_t) it.rsrqResult
-                            << " (" << EutranMeasurementMapping::RsrqRange2Db (it.rsrqResult) << " dB)");
+              NS_LOG_DEBUG (
+                  this << " Neighbour cellId=" << it.physCellId
+                       << " rsrp=" << (uint16_t)it.rsrpResult << " ("
+                       << EutranMeasurementMapping::RsrpRange2Dbm (it.rsrpResult) << " dBm)"
+                       << " rsrq=" << (uint16_t)it.rsrqResult << " ("
+                       << EutranMeasurementMapping::RsrqRange2Db (it.rsrqResult) << " dB)");
             }
 
         } // end of else of if (measResults.measResultListEutra.size () == 0)
@@ -1577,14 +1649,13 @@ LteUeMeasurementsPiecewiseTestCase3::RecvMeasurementReportCallback (
       bool hasEnded = m_itExpectedTime == m_expectedTime.end ();
       NS_TEST_ASSERT_MSG_EQ (hasEnded, false,
                              "Reporting should not have occurred at "
-                             << Simulator::Now ().GetSeconds () << "s");
+                                 << Simulator::Now ().GetSeconds () << "s");
       if (!hasEnded)
         {
           // using milliseconds to avoid floating-point comparison
           uint64_t timeNowMs = Simulator::Now ().GetMilliSeconds ();
           uint64_t timeExpectedMs = m_itExpectedTime->GetMilliSeconds ();
           m_itExpectedTime++;
-
 
           NS_TEST_ASSERT_MSG_EQ (timeNowMs, timeExpectedMs,
                                  "Reporting should not have occurred at this time");
@@ -1602,7 +1673,6 @@ LteUeMeasurementsPiecewiseTestCase3::TeleportEnbNear ()
   m_enbMobility->SetPosition (Vector (700.0, 0.0, 0.0));
 }
 
-
 // ===== LTE-UE-MEASUREMENTS-HANDOVER TEST SUITE =========================== //
 
 /*
@@ -1610,7 +1680,7 @@ LteUeMeasurementsPiecewiseTestCase3::TeleportEnbNear ()
  */
 
 LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
-  : TestSuite ("lte-ue-measurements-handover", SYSTEM)
+    : TestSuite ("lte-ue-measurements-handover", SYSTEM)
 {
   std::list<LteRrcSap::ReportConfigEutra> sourceConfigList;
   std::list<LteRrcSap::ReportConfigEutra> targetConfigList;
@@ -1644,10 +1714,9 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedTime << 200 << 680 << 1200 << 1440 << 1680 << 1920;
   expectedRsrp.clear ();
   expectedRsrp << 55 << 55 << 53 << 53 << 53 << 53;
-  AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - decreasing report interval",
-                                                      sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+  AddTestCase (new LteUeMeasurementsHandoverTestCase (
+                   "Handover test case - decreasing report interval", sourceConfigList,
+                   targetConfigList, expectedTime, expectedRsrp, Seconds (2)),
                TestCase::TAKES_FOREVER);
 
   // increasing report interval
@@ -1657,10 +1726,9 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedTime << 200 << 320 << 440 << 560 << 680 << 800 << 920 << 1200 << 1840;
   expectedRsrp.clear ();
   expectedRsrp << 55 << 55 << 55 << 55 << 55 << 55 << 55 << 53 << 53;
-  AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - increasing report interval",
-                                                      sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+  AddTestCase (new LteUeMeasurementsHandoverTestCase (
+                   "Handover test case - increasing report interval", sourceConfigList,
+                   targetConfigList, expectedTime, expectedRsrp, Seconds (2)),
                TestCase::QUICK);
 
   // === Event difference ===
@@ -1683,8 +1751,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 55 << 55 << 55 << 55 << 53 << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A1 to Event A2",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::EXTENSIVE);
 
   // Event A2 to Event A1
@@ -1694,8 +1761,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp.clear ();
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A2 to Event A1",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::TAKES_FOREVER);
 
   // Event A3 to Event A4
@@ -1707,8 +1773,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 53 << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A3 to Event A4",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::TAKES_FOREVER);
 
   // Event A4 to Event A3
@@ -1720,8 +1785,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 53 << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A4 to Event A3",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::QUICK);
 
   // Event A2 to Event A3
@@ -1733,8 +1797,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 53 << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A2 to Event A3",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::EXTENSIVE);
 
   // Event A3 to Event A2
@@ -1746,8 +1809,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 53 << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A3 to Event A2",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::TAKES_FOREVER);
 
   // Event A4 to Event A5
@@ -1759,8 +1821,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 53 << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A4 to Event A5",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::TAKES_FOREVER);
 
   // Event A5 to Event A4
@@ -1772,8 +1833,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 53 << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A5 to Event A4",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::EXTENSIVE);
 
   // === Threshold/offset difference ===
@@ -1788,10 +1848,9 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedTime << 200 << 440 << 680 << 920;
   expectedRsrp.clear ();
   expectedRsrp << 55 << 55 << 55 << 55;
-  AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A1 threshold difference",
-                                                      sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+  AddTestCase (new LteUeMeasurementsHandoverTestCase (
+                   "Handover test case - Event A1 threshold difference", sourceConfigList,
+                   targetConfigList, expectedTime, expectedRsrp, Seconds (2)),
                TestCase::EXTENSIVE);
 
   // Event A2
@@ -1801,10 +1860,9 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedTime << 1200 << 1440 << 1680 << 1920;
   expectedRsrp.clear ();
   expectedRsrp << 53 << 53 << 53 << 53;
-  AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A2 threshold difference",
-                                                      sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+  AddTestCase (new LteUeMeasurementsHandoverTestCase (
+                   "Handover test case - Event A2 threshold difference", sourceConfigList,
+                   targetConfigList, expectedTime, expectedRsrp, Seconds (2)),
                TestCase::QUICK);
 
   // Event A3
@@ -1816,10 +1874,9 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedTime << 200 << 440 << 680 << 920;
   expectedRsrp.clear ();
   expectedRsrp << 55 << 55 << 55 << 55;
-  AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A3 offset difference",
-                                                      sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+  AddTestCase (new LteUeMeasurementsHandoverTestCase (
+                   "Handover test case - Event A3 offset difference", sourceConfigList,
+                   targetConfigList, expectedTime, expectedRsrp, Seconds (2)),
                TestCase::QUICK);
 
   // Event A4
@@ -1829,10 +1886,9 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedTime << 200 << 440 << 680 << 920;
   expectedRsrp.clear ();
   expectedRsrp << 55 << 55 << 55 << 55;
-  AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A4 threshold difference",
-                                                      sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+  AddTestCase (new LteUeMeasurementsHandoverTestCase (
+                   "Handover test case - Event A4 threshold difference", sourceConfigList,
+                   targetConfigList, expectedTime, expectedRsrp, Seconds (2)),
                TestCase::EXTENSIVE);
 
   // Event A5
@@ -1842,10 +1898,9 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   targetConfigList.front ().threshold2.range = 56;
   expectedTime.clear ();
   expectedRsrp.clear ();
-  AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - Event A5 threshold difference",
-                                                      sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+  AddTestCase (new LteUeMeasurementsHandoverTestCase (
+                   "Handover test case - Event A5 threshold difference", sourceConfigList,
+                   targetConfigList, expectedTime, expectedRsrp, Seconds (2)),
                TestCase::EXTENSIVE);
 
   // === Time-to-trigger (TTT) difference ===
@@ -1868,8 +1923,7 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - decreasing TTT (short)",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (2)),
+                                                      expectedTime, expectedRsrp, Seconds (2)),
                TestCase::QUICK);
 
   // decreasing time-to-trigger (longer duration)
@@ -1881,31 +1935,27 @@ LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite ()
   expectedRsrp << 55 << 55 << 55 << 55 << 53 << 53 << 53 << 53 << 53 << 53;
   AddTestCase (new LteUeMeasurementsHandoverTestCase ("Handover test case - decreasing TTT (long)",
                                                       sourceConfigList, targetConfigList,
-                                                      expectedTime, expectedRsrp,
-                                                      Seconds (4.2)),
+                                                      expectedTime, expectedRsrp, Seconds (4.2)),
                TestCase::EXTENSIVE);
 
 } // end of LteUeMeasurementsHandoverTestSuite::LteUeMeasurementsHandoverTestSuite
 
 static LteUeMeasurementsHandoverTestSuite lteUeMeasurementsHandoverTestSuite;
 
-
 /*
  * Test Case
  */
 
 LteUeMeasurementsHandoverTestCase::LteUeMeasurementsHandoverTestCase (
-  std::string name,
-  std::list<LteRrcSap::ReportConfigEutra> sourceConfigList,
-  std::list<LteRrcSap::ReportConfigEutra> targetConfigList,
-  std::vector<Time> expectedTime, std::vector<uint8_t> expectedRsrp,
-  Time duration)
-  : TestCase (name),
-    m_sourceConfigList (sourceConfigList),
-    m_targetConfigList (targetConfigList),
-    m_expectedTime (expectedTime),
-    m_expectedRsrp (expectedRsrp),
-    m_duration (duration)
+    std::string name, std::list<LteRrcSap::ReportConfigEutra> sourceConfigList,
+    std::list<LteRrcSap::ReportConfigEutra> targetConfigList, std::vector<Time> expectedTime,
+    std::vector<uint8_t> expectedRsrp, Time duration)
+    : TestCase (name)
+    , m_sourceConfigList (sourceConfigList)
+    , m_targetConfigList (targetConfigList)
+    , m_expectedTime (expectedTime)
+    , m_expectedRsrp (expectedRsrp)
+    , m_duration (duration)
 {
   // input sanity check
   uint16_t size = m_expectedTime.size ();
@@ -1934,13 +1984,11 @@ LteUeMeasurementsHandoverTestCase::DoRun ()
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
-  lteHelper->SetAttribute ("PathlossModel",
-                           StringValue ("ns3::FriisSpectrumPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (true));
 
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
-
 
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
@@ -1989,16 +2037,15 @@ LteUeMeasurementsHandoverTestCase::DoRun ()
 
   // Routing of the Internet Host (towards the LTE network)
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
   // Enable layer-3 filtering
-  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient",
-                      UintegerValue (4));
+  Config::SetDefault ("ns3::LteEnbRrc::RsrpFilterCoefficient", UintegerValue (4));
 
   // Disable control channel error model
-  Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled",
-                      BooleanValue (false));
+  Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (false));
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
@@ -2012,15 +2059,15 @@ LteUeMeasurementsHandoverTestCase::DoRun ()
   Ptr<LteEnbRrc> enbRrc1 = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetRrc ();
   Ptr<LteEnbRrc> enbRrc2 = enbDevs.Get (1)->GetObject<LteEnbNetDevice> ()->GetRrc ();
 
-  for (itReportConfig = m_sourceConfigList.begin ();
-       itReportConfig != m_sourceConfigList.end (); itReportConfig++)
+  for (itReportConfig = m_sourceConfigList.begin (); itReportConfig != m_sourceConfigList.end ();
+       itReportConfig++)
     {
       measId = enbRrc1->AddUeMeasReportConfig (*itReportConfig).at (0);
       m_expectedSourceCellMeasId.insert (measId);
     }
 
-  for (itReportConfig = m_targetConfigList.begin ();
-       itReportConfig != m_targetConfigList.end (); itReportConfig++)
+  for (itReportConfig = m_targetConfigList.begin (); itReportConfig != m_targetConfigList.end ();
+       itReportConfig++)
     {
       measId = enbRrc2->AddUeMeasReportConfig (*itReportConfig).at (0);
       m_expectedTargetCellMeasId.insert (measId);
@@ -2036,7 +2083,8 @@ LteUeMeasurementsHandoverTestCase::DoRun ()
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
@@ -2047,18 +2095,18 @@ LteUeMeasurementsHandoverTestCase::DoRun ()
   lteHelper->AddX2Interface (enbNodes);
 
   // Connect to trace sources in source eNodeB
-  Config::Connect ("/NodeList/3/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
-                   MakeCallback (&LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback,
-                                 this));
+  Config::Connect (
+      "/NodeList/3/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
+      MakeCallback (&LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback, this));
 
   // Connect to trace sources in target eNodeB
-  Config::Connect ("/NodeList/4/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
-                   MakeCallback (&LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback,
-                                 this));
+  Config::Connect (
+      "/NodeList/4/DeviceList/0/LteEnbRrc/RecvMeasurementReport",
+      MakeCallback (&LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback, this));
 
   // Schedule handover
-  lteHelper->HandoverRequest (MilliSeconds (m_duration.GetMilliSeconds () / 2),
-                              ueDevs.Get (0), enbDevs.Get (0), enbDevs.Get (1));
+  lteHelper->HandoverRequest (MilliSeconds (m_duration.GetMilliSeconds () / 2), ueDevs.Get (0),
+                              enbDevs.Get (0), enbDevs.Get (1));
 
   // Run simulation
   Simulator::Stop (m_duration);
@@ -2080,11 +2128,11 @@ LteUeMeasurementsHandoverTestCase::DoTeardown ()
 
 void
 LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
-  LteRrcSap::MeasurementReport report)
+    std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
+    LteRrcSap::MeasurementReport report)
 {
   uint8_t measId = report.measResults.measId;
-  NS_LOG_FUNCTION (this << context << (uint16_t) measId);
+  NS_LOG_FUNCTION (this << context << (uint16_t)measId);
 
   bool isCorrectMeasId;
   if (cellId == 1)
@@ -2106,11 +2154,14 @@ LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback (
     {
       // verifying the report completeness
       LteRrcSap::MeasResults measResults = report.measResults;
-      NS_LOG_DEBUG (this << " Serving cellId=" << cellId
-                         << " rsrp=" << (uint16_t) measResults.measResultPCell.rsrpResult
-                         << " (" << EutranMeasurementMapping::RsrpRange2Dbm (measResults.measResultPCell.rsrpResult) << " dBm)"
-                         << " rsrq=" << (uint16_t) measResults.measResultPCell.rsrqResult
-                         << " (" << EutranMeasurementMapping::RsrqRange2Db (measResults.measResultPCell.rsrqResult) << " dB)");
+      NS_LOG_DEBUG (
+          this << " Serving cellId=" << cellId
+               << " rsrp=" << (uint16_t)measResults.measResultPCell.rsrpResult << " ("
+               << EutranMeasurementMapping::RsrpRange2Dbm (measResults.measResultPCell.rsrpResult)
+               << " dBm)"
+               << " rsrq=" << (uint16_t)measResults.measResultPCell.rsrqResult << " ("
+               << EutranMeasurementMapping::RsrqRange2Db (measResults.measResultPCell.rsrqResult)
+               << " dB)");
 
       // verifying reported best cells
       if (measResults.measResultListEutra.size () == 0)
@@ -2122,7 +2173,8 @@ LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback (
         {
           NS_TEST_ASSERT_MSG_EQ (measResults.haveMeasResultNeighCells, true,
                                  "Unexpected report content");
-          std::list<LteRrcSap::MeasResultEutra>::iterator it = measResults.measResultListEutra.begin ();
+          std::list<LteRrcSap::MeasResultEutra>::iterator it
+              = measResults.measResultListEutra.begin ();
           NS_ASSERT (it != measResults.measResultListEutra.end ());
           NS_ASSERT (it->physCellId != cellId);
           NS_ASSERT (it->physCellId <= 2);
@@ -2133,10 +2185,10 @@ LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback (
           NS_TEST_ASSERT_MSG_EQ (it->haveRsrqResult, true,
                                  "Report does not contain measured RSRQ result");
           NS_LOG_DEBUG (this << " Neighbour cellId=" << it->physCellId
-                             << " rsrp=" << (uint16_t) it->rsrpResult
-                             << " (" << EutranMeasurementMapping::RsrpRange2Dbm (it->rsrpResult) << " dBm)"
-                             << " rsrq=" << (uint16_t) it->rsrqResult
-                             << " (" << EutranMeasurementMapping::RsrqRange2Db (it->rsrqResult) << " dB)");
+                             << " rsrp=" << (uint16_t)it->rsrpResult << " ("
+                             << EutranMeasurementMapping::RsrpRange2Dbm (it->rsrpResult) << " dBm)"
+                             << " rsrq=" << (uint16_t)it->rsrqResult << " ("
+                             << EutranMeasurementMapping::RsrqRange2Db (it->rsrqResult) << " dB)");
 
         } // end of else of if (measResults.measResultListEutra.size () == 0)
 
@@ -2144,7 +2196,7 @@ LteUeMeasurementsHandoverTestCase::RecvMeasurementReportCallback (
       bool hasEnded = m_itExpectedTime == m_expectedTime.end ();
       NS_TEST_ASSERT_MSG_EQ (hasEnded, false,
                              "Reporting should not have occurred at "
-                             << Simulator::Now ().As (Time::S));
+                                 << Simulator::Now ().As (Time::S));
       if (!hasEnded)
         {
           hasEnded = m_itExpectedRsrp == m_expectedRsrp.end ();

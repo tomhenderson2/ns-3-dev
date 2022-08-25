@@ -17,25 +17,23 @@
  */
 
 #include "channel-scheduler.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("ChannelScheduler");
 
 NS_OBJECT_ENSURE_REGISTERED (ChannelScheduler);
 
-  /**
-   * \brief Get the type ID.
-   * \return the object TypeId
-   */
+/**
+ * \brief Get the type ID.
+ * \return the object TypeId
+ */
 TypeId
 ChannelScheduler::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ChannelScheduler")
-    .SetParent<Object> ()
-    .SetGroupName ("Wave")
-  ;
+  static TypeId tid = TypeId ("ns3::ChannelScheduler").SetParent<Object> ().SetGroupName ("Wave");
   return tid;
 }
 
@@ -82,7 +80,8 @@ ChannelScheduler::IsSchAccessAssigned (void) const
   NS_LOG_FUNCTION (this);
   return (GetAssignedAccessType (SCH1) != NoAccess) || (GetAssignedAccessType (SCH2) != NoAccess)
          || (GetAssignedAccessType (SCH3) != NoAccess) || (GetAssignedAccessType (SCH4) != NoAccess)
-         || (GetAssignedAccessType (SCH5) != NoAccess) || (GetAssignedAccessType (SCH6) != NoAccess);
+         || (GetAssignedAccessType (SCH5) != NoAccess)
+         || (GetAssignedAccessType (SCH6) != NoAccess);
 }
 
 bool
@@ -110,7 +109,7 @@ ChannelScheduler::IsDefaultCchAccessAssigned (void) const
   return (GetAssignedAccessType (CCH) == DefaultCchAccess);
 }
 bool
-ChannelScheduler::StartSch (const SchInfo & schInfo)
+ChannelScheduler::StartSch (const SchInfo& schInfo)
 {
   NS_LOG_FUNCTION (this << &schInfo);
   uint32_t cn = schInfo.channelNumber;
@@ -154,7 +153,8 @@ ChannelScheduler::StopSch (uint32_t channelNumber)
     }
   if (!IsChannelAccessAssigned (channelNumber))
     {
-      NS_LOG_DEBUG ("the channel access for channel " << channelNumber << " has already been released.");
+      NS_LOG_DEBUG ("the channel access for channel " << channelNumber
+                                                      << " has already been released.");
       return true;
     }
   return ReleaseAccess (channelNumber);

@@ -26,8 +26,8 @@
 #include <ns3/buildings-propagation-loss-model.h>
 #include <ns3/propagation-environment.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 class OkumuraHataPropagationLossModel;
 class ItuR1411LosPropagationLossModel;
 class ItuR1411NlosOverRooftopPropagationLossModel;
@@ -37,7 +37,9 @@ class Kun2600MhzPropagationLossModel;
 /**
  * \ingroup propagation
  *
- *  \brief The HybridBuildingsPropagationModel is a compound of different models able to evaluate the pathloss from 200 to 2600 MHz, in different environments and with buildings (i.e., indoor and outdoor communications).
+ *  \brief The HybridBuildingsPropagationModel is a compound of different models able to evaluate
+ * the pathloss from 200 to 2600 MHz, in different environments and with buildings (i.e., indoor and
+ * outdoor communications).
  *
  *  This model includes Hata model, COST231, ITU-R P.1411 (short range
  *  communications), ITU-R P.1238 (indoor communications), which are combined in order
@@ -55,7 +57,6 @@ class Kun2600MhzPropagationLossModel;
 
 class HybridBuildingsPropagationLossModel : public BuildingsPropagationLossModel
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -64,7 +65,6 @@ public:
   static TypeId GetTypeId (void);
   HybridBuildingsPropagationLossModel ();
   ~HybridBuildingsPropagationLossModel ();
-
 
   /**
    * set the environment type
@@ -103,7 +103,6 @@ public:
    * \returns the propagation loss (in dBm)
    */
   virtual double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
-
 
 private:
   /**
@@ -145,11 +144,10 @@ private:
   Ptr<Kun2600MhzPropagationLossModel> m_kun2600Mhz;
 
   double m_itu1411NlosThreshold; ///< in meters (switch Los -> NLoS)
-  double m_rooftopHeight;        ///< Roof Height (in meters)
-  double m_frequency;            ///< Operation frequency
-
+  double m_rooftopHeight; ///< Roof Height (in meters)
+  double m_frequency; ///< Operation frequency
 };
 
-}
+} // namespace ns3
 
 #endif /* HYBRID_BUILDINGS_PROPAGATION_LOSS_MODEL_H_ */

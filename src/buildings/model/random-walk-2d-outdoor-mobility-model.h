@@ -23,18 +23,17 @@
 #ifndef RANDOM_WALK_2D_OUTDOOR_MOBILITY_MODEL_H
 #define RANDOM_WALK_2D_OUTDOOR_MOBILITY_MODEL_H
 
-#include "ns3/object.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
-#include "ns3/rectangle.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/mobility-model.h"
-#include "ns3/constant-velocity-helper.h"
 #include "ns3/building.h"
+#include "ns3/constant-velocity-helper.h"
+#include "ns3/event-id.h"
+#include "ns3/mobility-model.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rectangle.h"
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \ingroup mobility
  * \brief 2D random walk mobility model which avoids buildings.
@@ -92,28 +91,29 @@ private:
    */
   void DoInitializePrivate (void);
   /**
-   * Check if there is a building between two positions (or if the nextPosition is inside a building).
-   * The code is taken from MmWave3gppBuildingsPropagationLossModel from the NYU/UNIPD ns-3 mmWave module
-   * \param currentPosition The current position of the node
-   * \param nextPosition The position to check
-   * \return a pair with a boolean (true if the line between the two position does not intersect building),
-   * and a pointer which is 0 if the boolean is true, or it points to the building which is intersected
+   * Check if there is a building between two positions (or if the nextPosition is inside a
+   * building). The code is taken from MmWave3gppBuildingsPropagationLossModel from the NYU/UNIPD
+   * ns-3 mmWave module \param currentPosition The current position of the node \param nextPosition
+   * The position to check \return a pair with a boolean (true if the line between the two position
+   * does not intersect building), and a pointer which is 0 if the boolean is true, or it points to
+   * the building which is intersected
    */
-  std::pair<bool, Ptr<Building> > IsLineClearOfBuildings (Vector currentPosition, Vector nextPosition ) const;
+  std::pair<bool, Ptr<Building>> IsLineClearOfBuildings (Vector currentPosition,
+                                                         Vector nextPosition) const;
   /**
-   * Compute the intersecting point of the box represented by boundaries and the line between current and next
-   * Notice that we only consider a 2d plane
-   * \param current The current position
+   * Compute the intersecting point of the box represented by boundaries and the line between
+   * current and next Notice that we only consider a 2d plane \param current The current position
    * \param next The next position
    * \param boundaries The boundaries of the building we will intersect
    * \return a vector with the position of the intersection
    */
-  Vector CalculateIntersectionFromOutside (const Vector &current, const Vector &next, const Box boundaries) const;
+  Vector CalculateIntersectionFromOutside (const Vector& current, const Vector& next,
+                                           const Box boundaries) const;
 
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
   virtual int64_t DoAssignStreams (int64_t);
 
@@ -129,7 +129,6 @@ private:
   uint32_t m_maxIter; //!< Maximum number of tries to find the next position
   Vector m_prevPosition; //!< Store the previous position in case a step back is needed
 };
-
 
 } // namespace ns3
 

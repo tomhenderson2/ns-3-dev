@@ -18,34 +18,36 @@
  * Authors: Kirill Andreev  <andreev@iitp.ru>
  */
 
-#include "ns3/mesh-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-interface-container.h"
-#include "ns3/ipv4-address-helper.h"
+#include "hwmp-proactive-regression.h"
+
 #include "ns3/abort.h"
+#include "ns3/double.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-interface-container.h"
+#include "ns3/mesh-helper.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
 #include "ns3/pcap-test.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-helper.h"
+
 #include <sstream>
-#include "hwmp-proactive-regression.h"
 
 using namespace ns3;
 
 /// Unique PCAP file name prefix
-const char * const PREFIX = "hwmp-proactive-regression-test";
+const char* const PREFIX = "hwmp-proactive-regression-test";
 
-
-HwmpProactiveRegressionTest::HwmpProactiveRegressionTest () : TestCase ("HWMP proactive regression test"),
-                                                              m_nodes (0),
-                                                              m_time (Seconds (5)),
-                                                              m_sentPktsCounter (0)
+HwmpProactiveRegressionTest::HwmpProactiveRegressionTest ()
+    : TestCase ("HWMP proactive regression test")
+    , m_nodes (0)
+    , m_time (Seconds (5))
+    , m_sentPktsCounter (0)
 {
 }
 
@@ -76,13 +78,10 @@ HwmpProactiveRegressionTest::CreateNodes ()
   m_nodes = new NodeContainer;
   m_nodes->Create (5);
   MobilityHelper mobility;
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (100),
-                                 "DeltaY", DoubleValue (0),
-                                 "GridWidth", UintegerValue (5),
-                                 "LayoutType", StringValue ("RowFirst"));
+  mobility.SetPositionAllocator ("ns3::GridPositionAllocator", "MinX", DoubleValue (0.0), "MinY",
+                                 DoubleValue (0.0), "DeltaX", DoubleValue (100), "DeltaY",
+                                 DoubleValue (0), "GridWidth", UintegerValue (5), "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (*m_nodes);
 }
@@ -90,17 +89,21 @@ void
 HwmpProactiveRegressionTest::InstallApplications ()
 {
   // client socket
-  m_clientSocket = Socket::CreateSocket (m_nodes->Get (4), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_clientSocket
+      = Socket::CreateSocket (m_nodes->Get (4), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_clientSocket->Bind ();
   m_clientSocket->Connect (InetSocketAddress (m_interfaces.GetAddress (0), 9));
-  m_clientSocket->SetRecvCallback (MakeCallback (&HwmpProactiveRegressionTest::HandleReadClient, this));
+  m_clientSocket->SetRecvCallback (
+      MakeCallback (&HwmpProactiveRegressionTest::HandleReadClient, this));
   Simulator::ScheduleWithContext (m_clientSocket->GetNode ()->GetId (), Seconds (2.5),
                                   &HwmpProactiveRegressionTest::SendData, this, m_clientSocket);
 
   // server socket
-  m_serverSocket = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_serverSocket
+      = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_serverSocket->Bind (InetSocketAddress (Ipv4Address::GetAny (), 9));
-  m_serverSocket->SetRecvCallback (MakeCallback (&HwmpProactiveRegressionTest::HandleReadServer, this));
+  m_serverSocket->SetRecvCallback (
+      MakeCallback (&HwmpProactiveRegressionTest::HandleReadServer, this));
 }
 void
 HwmpProactiveRegressionTest::CreateDevices ()
@@ -120,7 +123,8 @@ HwmpProactiveRegressionTest::CreateDevices ()
   MeshHelper mesh = MeshHelper::Default ();
   // The middle node will have address 00:00:00:00:00:03,
   // so we set this to the root as per the comment in the header file.
-  mesh.SetStackInstaller ("ns3::Dot11sStack", "Root", Mac48AddressValue (Mac48Address ("00:00:00:00:00:03")));
+  mesh.SetStackInstaller ("ns3::Dot11sStack", "Root",
+                          Mac48AddressValue (Mac48Address ("00:00:00:00:00:03")));
   mesh.SetMacType ("RandomStart", TimeValue (Seconds (0.1)));
   mesh.SetNumberOfInterfaces (1);
   NetDeviceContainer meshDevices = mesh.Install (wifiPhy, *m_nodes);
@@ -157,7 +161,7 @@ HwmpProactiveRegressionTest::SendData (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounter < 300))
     {
       socket->Send (Create<Packet> (100));
-      m_sentPktsCounter ++;
+      m_sentPktsCounter++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0.5),
                                       &HwmpProactiveRegressionTest::SendData, this, socket);
     }

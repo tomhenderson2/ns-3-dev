@@ -19,17 +19,18 @@
  *         Pavel Boyko <boyko@iitp.ru>
  */
 
-#include "ns3/packet.h"
+#include "ns3/mesh-point-device.h"
+
 #include "ns3/log.h"
+#include "ns3/mesh-wifi-interface-mac.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
 #include "ns3/simulator.h"
 #include "ns3/string.h"
-#include "ns3/pointer.h"
-#include "ns3/mesh-point-device.h"
 #include "ns3/wifi-net-device.h"
-#include "ns3/mesh-wifi-interface-mac.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("MeshPointDevice");
 
 NS_OBJECT_ENSURE_REGISTERED (MeshPointDevice);
@@ -37,32 +38,31 @@ NS_OBJECT_ENSURE_REGISTERED (MeshPointDevice);
 TypeId
 MeshPointDevice::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::MeshPointDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<MeshPointDevice> ()
-    .AddAttribute ("Mtu", "The MAC-level Maximum Transmission Unit",
-                   UintegerValue (0xffff),
-                   MakeUintegerAccessor (&MeshPointDevice::SetMtu,
-                                         &MeshPointDevice::GetMtu),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ( "RoutingProtocol",
-                    "The mesh routing protocol used by this mesh point.",
-                    PointerValue (),
-                    MakePointerAccessor (
-                      &MeshPointDevice::GetRoutingProtocol, &MeshPointDevice::SetRoutingProtocol),
-                    MakePointerChecker<
-                      MeshL2RoutingProtocol> ())
-    .AddAttribute ("ForwardingDelay",
-                   "A random variable to account for processing time (microseconds) to forward a frame.",
-                   StringValue ("ns3::UniformRandomVariable[Min=300.0|Max=400.0]"),
-                   MakePointerAccessor (&MeshPointDevice::m_forwardingRandomVariable),
-                   MakePointerChecker<RandomVariableStream> ());
+  static TypeId tid
+      = TypeId ("ns3::MeshPointDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("Mesh")
+            .AddConstructor<MeshPointDevice> ()
+            .AddAttribute (
+                "Mtu", "The MAC-level Maximum Transmission Unit", UintegerValue (0xffff),
+                MakeUintegerAccessor (&MeshPointDevice::SetMtu, &MeshPointDevice::GetMtu),
+                MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("RoutingProtocol", "The mesh routing protocol used by this mesh point.",
+                           PointerValue (),
+                           MakePointerAccessor (&MeshPointDevice::GetRoutingProtocol,
+                                                &MeshPointDevice::SetRoutingProtocol),
+                           MakePointerChecker<MeshL2RoutingProtocol> ())
+            .AddAttribute ("ForwardingDelay",
+                           "A random variable to account for processing time (microseconds) to "
+                           "forward a frame.",
+                           StringValue ("ns3::UniformRandomVariable[Min=300.0|Max=400.0]"),
+                           MakePointerAccessor (&MeshPointDevice::m_forwardingRandomVariable),
+                           MakePointerChecker<RandomVariableStream> ());
   return tid;
 }
 
-MeshPointDevice::MeshPointDevice () :
-  m_ifIndex (0)
+MeshPointDevice::MeshPointDevice ()
+    : m_ifIndex (0)
 {
   NS_LOG_FUNCTION (this);
   m_channel = CreateObject<BridgeChannel> ();
@@ -80,7 +80,8 @@ void
 MeshPointDevice::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
-  for (std::vector<Ptr<NetDevice> >::iterator iter = m_ifaces.begin (); iter != m_ifaces.end (); iter++)
+  for (std::vector<Ptr<NetDevice>>::iterator iter = m_ifaces.begin (); iter != m_ifaces.end ();
+       iter++)
     {
       *iter = 0;
     }
@@ -89,7 +90,6 @@ MeshPointDevice::DoDispose ()
   m_channel = 0;
   m_routingProtocol = 0;
   NetDevice::DoDispose ();
-
 }
 
 //-----------------------------------------------------------------------------
@@ -97,8 +97,9 @@ MeshPointDevice::DoDispose ()
 //-----------------------------------------------------------------------------
 
 void
-MeshPointDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort, Ptr<const Packet> packet, uint16_t protocol,
-                                    Address const &src, Address const &dst, PacketType packetType)
+MeshPointDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort, Ptr<const Packet> packet,
+                                    uint16_t protocol, Address const& src, Address const& dst,
+                                    PacketType packetType)
 {
   NS_LOG_FUNCTION (this << incomingPort << packet);
   NS_LOG_DEBUG ("UID is " << packet->GetUid ());
@@ -113,22 +114,25 @@ MeshPointDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort, Ptr<const Packe
   if (dst48.IsGroup ())
     {
       Ptr<Packet> packet_copy = packet->Copy ();
-      if (m_routingProtocol->RemoveRoutingStuff (incomingPort->GetIfIndex (), src48, dst48, packet_copy, realProtocol))
+      if (m_routingProtocol->RemoveRoutingStuff (incomingPort->GetIfIndex (), src48, dst48,
+                                                 packet_copy, realProtocol))
         {
           m_rxCallback (this, packet_copy, realProtocol, src);
           m_rxStats.broadcastData++;
           m_rxStats.broadcastDataBytes += packet->GetSize ();
           Time forwardingDelay = GetForwardingDelay ();
-          NS_LOG_DEBUG ("Forwarding broadcast from " << src48 << " to " << dst48
-            << " with delay " << forwardingDelay.As (Time::US));
-          Simulator::Schedule (forwardingDelay, &MeshPointDevice::Forward, this, incomingPort, packet, protocol, src48, dst48);
+          NS_LOG_DEBUG ("Forwarding broadcast from " << src48 << " to " << dst48 << " with delay "
+                                                     << forwardingDelay.As (Time::US));
+          Simulator::Schedule (forwardingDelay, &MeshPointDevice::Forward, this, incomingPort,
+                               packet, protocol, src48, dst48);
         }
       return;
     }
   if (dst48 == m_address)
     {
       Ptr<Packet> packet_copy = packet->Copy ();
-      if (m_routingProtocol->RemoveRoutingStuff (incomingPort->GetIfIndex (), src48, dst48, packet_copy, realProtocol))
+      if (m_routingProtocol->RemoveRoutingStuff (incomingPort->GetIfIndex (), src48, dst48,
+                                                 packet_copy, realProtocol))
         {
           m_rxCallback (this, packet_copy, realProtocol, src);
           m_rxStats.unicastData++;
@@ -139,9 +143,10 @@ MeshPointDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort, Ptr<const Packe
   else
     {
       Time forwardingDelay = GetForwardingDelay ();
-      Simulator::Schedule (forwardingDelay, &MeshPointDevice::Forward, this, incomingPort, packet->Copy (), protocol, src48, dst48);
-      NS_LOG_DEBUG ("Forwarding unicast from " << src48 << " to " << dst48
-        << " with delay " << forwardingDelay.As (Time::US));
+      Simulator::Schedule (forwardingDelay, &MeshPointDevice::Forward, this, incomingPort,
+                           packet->Copy (), protocol, src48, dst48);
+      NS_LOG_DEBUG ("Forwarding unicast from " << src48 << " to " << dst48 << " with delay "
+                                               << forwardingDelay.As (Time::US));
     }
 }
 
@@ -152,11 +157,12 @@ MeshPointDevice::Forward (Ptr<NetDevice> inport, Ptr<const Packet> packet, uint1
   NS_LOG_FUNCTION (this << inport << packet << protocol << src << dst);
   // pass through routing protocol
   NS_LOG_DEBUG ("Forwarding from " << src << " to " << dst << " at " << m_address);
-  bool result = m_routingProtocol->RequestRoute (inport->GetIfIndex (), src, dst, packet, protocol, MakeCallback (
-                                     &MeshPointDevice::DoSend, this));
+  bool result = m_routingProtocol->RequestRoute (inport->GetIfIndex (), src, dst, packet, protocol,
+                                                 MakeCallback (&MeshPointDevice::DoSend, this));
   if (result == false)
     {
-      NS_LOG_DEBUG ("Request to forward packet " << packet << " to destination " << dst << " failed; dropping packet");
+      NS_LOG_DEBUG ("Request to forward packet " << packet << " to destination " << dst
+                                                 << " failed; dropping packet");
     }
 }
 
@@ -274,8 +280,8 @@ MeshPointDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protoco
 {
   NS_LOG_FUNCTION (this);
   const Mac48Address dst48 = Mac48Address::ConvertFrom (dest);
-  return m_routingProtocol->RequestRoute (m_ifIndex, m_address, dst48, packet, protocolNumber, MakeCallback (
-                                            &MeshPointDevice::DoSend, this));
+  return m_routingProtocol->RequestRoute (m_ifIndex, m_address, dst48, packet, protocolNumber,
+                                          MakeCallback (&MeshPointDevice::DoSend, this));
 }
 
 bool
@@ -285,8 +291,8 @@ MeshPointDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address
   NS_LOG_FUNCTION (this);
   const Mac48Address src48 = Mac48Address::ConvertFrom (src);
   const Mac48Address dst48 = Mac48Address::ConvertFrom (dest);
-  return m_routingProtocol->RequestRoute (m_ifIndex, src48, dst48, packet, protocolNumber, MakeCallback (
-                                            &MeshPointDevice::DoSend, this));
+  return m_routingProtocol->RequestRoute (m_ifIndex, src48, dst48, packet, protocolNumber,
+                                          MakeCallback (&MeshPointDevice::DoSend, this));
 }
 
 Ptr<Node>
@@ -352,7 +358,7 @@ Ptr<NetDevice>
 MeshPointDevice::GetInterface (uint32_t n) const
 {
   NS_LOG_FUNCTION (this << n);
-  for (std::vector<Ptr<NetDevice> >::const_iterator i = m_ifaces.begin (); i != m_ifaces.end (); i++)
+  for (std::vector<Ptr<NetDevice>>::const_iterator i = m_ifaces.begin (); i != m_ifaces.end (); i++)
     {
       if ((*i)->GetIfIndex () == n)
         {
@@ -362,7 +368,7 @@ MeshPointDevice::GetInterface (uint32_t n) const
   NS_FATAL_ERROR ("Mesh point interface is not found by index");
   return 0;
 }
-std::vector<Ptr<NetDevice> >
+std::vector<Ptr<NetDevice>>
 MeshPointDevice::GetInterfaces () const
 {
   return m_ifaces;
@@ -375,11 +381,13 @@ MeshPointDevice::AddInterface (Ptr<NetDevice> iface)
   NS_ASSERT (iface != this);
   if (!Mac48Address::IsMatchingType (iface->GetAddress ()))
     {
-      NS_FATAL_ERROR ("Device does not support eui 48 addresses: cannot be used as a mesh point interface.");
+      NS_FATAL_ERROR (
+          "Device does not support eui 48 addresses: cannot be used as a mesh point interface.");
     }
   if (!iface->SupportsSendFrom ())
     {
-      NS_FATAL_ERROR ("Device does not support SendFrom: cannot be used as a mesh point interface.");
+      NS_FATAL_ERROR (
+          "Device does not support SendFrom: cannot be used as a mesh point interface.");
     }
 
   // Mesh point has MAC address of it's first interface
@@ -395,13 +403,14 @@ MeshPointDevice::AddInterface (Ptr<NetDevice> iface)
   Ptr<MeshWifiInterfaceMac> ifaceMac = wifiNetDev->GetMac ()->GetObject<MeshWifiInterfaceMac> ();
   if (!ifaceMac)
     {
-      NS_FATAL_ERROR (
-        "WiFi device doesn't have correct MAC installed: cannot be used as a mesh point interface.");
+      NS_FATAL_ERROR ("WiFi device doesn't have correct MAC installed: cannot be used as a mesh "
+                      "point interface.");
     }
   ifaceMac->SetMeshPointAddress (m_address);
 
   // Receive frames from this interface
-  m_node->RegisterProtocolHandler (MakeCallback (&MeshPointDevice::ReceiveFromDevice, this), 0, iface, /*promiscuous = */
+  m_node->RegisterProtocolHandler (MakeCallback (&MeshPointDevice::ReceiveFromDevice, this), 0,
+                                   iface, /*promiscuous = */
                                    true);
   m_ifaces.push_back (iface);
   m_channel->AddChannel (iface->GetChannel ());
@@ -439,7 +448,7 @@ MeshPointDevice::DoSend (bool success, Ptr<Packet> packet, Mac48Address src, Mac
     }
 
   // Count statistics
-  Statistics * stats = ((src == m_address) ? &m_txStats : &m_fwdStats);
+  Statistics* stats = ((src == m_address) ? &m_txStats : &m_fwdStats);
 
   if (dst.IsBroadcast ())
     {
@@ -459,36 +468,39 @@ MeshPointDevice::DoSend (bool success, Ptr<Packet> packet, Mac48Address src, Mac
     }
   else
     {
-      for (std::vector<Ptr<NetDevice> >::iterator i = m_ifaces.begin (); i != m_ifaces.end (); i++)
+      for (std::vector<Ptr<NetDevice>>::iterator i = m_ifaces.begin (); i != m_ifaces.end (); i++)
         {
           (*i)->SendFrom (packet->Copy (), src, dst, protocol);
         }
     }
 }
-MeshPointDevice::Statistics::Statistics () :
-  unicastData (0), unicastDataBytes (0), broadcastData (0), broadcastDataBytes (0)
+MeshPointDevice::Statistics::Statistics ()
+    : unicastData (0)
+    , unicastDataBytes (0)
+    , broadcastData (0)
+    , broadcastDataBytes (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-MeshPointDevice::Report (std::ostream & os) const
+MeshPointDevice::Report (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this);
-  os << "<Statistics" << std::endl <<
-  "txUnicastData=\"" << m_txStats.unicastData << "\"" << std::endl <<
-  "txUnicastDataBytes=\"" << m_txStats.unicastDataBytes << "\"" << std::endl <<
-  "txBroadcastData=\"" << m_txStats.broadcastData << "\"" << std::endl <<
-  "txBroadcastDataBytes=\"" << m_txStats.broadcastDataBytes << "\"" << std::endl <<
-  "rxUnicastData=\"" << m_rxStats.unicastData << "\"" << std::endl <<
-  "rxUnicastDataBytes=\"" << m_rxStats.unicastDataBytes << "\"" << std::endl <<
-  "rxBroadcastData=\"" << m_rxStats.broadcastData << "\"" << std::endl <<
-  "rxBroadcastDataBytes=\"" << m_rxStats.broadcastDataBytes << "\"" << std::endl <<
-  "fwdUnicastData=\"" << m_fwdStats.unicastData << "\"" << std::endl <<
-  "fwdUnicastDataBytes=\"" << m_fwdStats.unicastDataBytes << "\"" << std::endl <<
-  "fwdBroadcastData=\"" << m_fwdStats.broadcastData << "\"" << std::endl <<
-  "fwdBroadcastDataBytes=\"" << m_fwdStats.broadcastDataBytes << "\"" << std::endl <<
-  "/>" << std::endl;
+  os << "<Statistics" << std::endl
+     << "txUnicastData=\"" << m_txStats.unicastData << "\"" << std::endl
+     << "txUnicastDataBytes=\"" << m_txStats.unicastDataBytes << "\"" << std::endl
+     << "txBroadcastData=\"" << m_txStats.broadcastData << "\"" << std::endl
+     << "txBroadcastDataBytes=\"" << m_txStats.broadcastDataBytes << "\"" << std::endl
+     << "rxUnicastData=\"" << m_rxStats.unicastData << "\"" << std::endl
+     << "rxUnicastDataBytes=\"" << m_rxStats.unicastDataBytes << "\"" << std::endl
+     << "rxBroadcastData=\"" << m_rxStats.broadcastData << "\"" << std::endl
+     << "rxBroadcastDataBytes=\"" << m_rxStats.broadcastDataBytes << "\"" << std::endl
+     << "fwdUnicastData=\"" << m_fwdStats.unicastData << "\"" << std::endl
+     << "fwdUnicastDataBytes=\"" << m_fwdStats.unicastDataBytes << "\"" << std::endl
+     << "fwdBroadcastData=\"" << m_fwdStats.broadcastData << "\"" << std::endl
+     << "fwdBroadcastDataBytes=\"" << m_fwdStats.broadcastDataBytes << "\"" << std::endl
+     << "/>" << std::endl;
 }
 
 void
@@ -511,7 +523,7 @@ MeshPointDevice::AssignStreams (int64_t stream)
 Time
 MeshPointDevice::GetForwardingDelay () const
 {
-    return MicroSeconds (m_forwardingRandomVariable->GetInteger ());
+  return MicroSeconds (m_forwardingRandomVariable->GetInteger ());
 }
 
 } // namespace ns3

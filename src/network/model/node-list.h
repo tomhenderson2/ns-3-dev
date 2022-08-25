@@ -21,14 +21,14 @@
 #ifndef NODE_LIST_H
 #define NODE_LIST_H
 
-#include <vector>
 #include "ns3/ptr.h"
 
-namespace ns3 {
+#include <vector>
 
+namespace ns3
+{
 class Node;
 class CallbackBase;
-
 
 /**
  * \ingroup network
@@ -41,7 +41,7 @@ class NodeList
 {
 public:
   /// Node container iterator
-  typedef std::vector< Ptr<Node> >::const_iterator Iterator;
+  typedef std::vector<Ptr<Node>>::const_iterator Iterator;
 
   /**
    * \param node node to add
@@ -73,6 +73,5 @@ public:
 };
 
 } // namespace ns3
-
 
 #endif /* NODE_LIST_H */

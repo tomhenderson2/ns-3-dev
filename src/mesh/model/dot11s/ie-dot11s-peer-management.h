@@ -24,9 +24,10 @@
 
 #include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
-namespace dot11s {
-
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  * \brief Codes used by 802.11s Peer Management Protocol
@@ -41,10 +42,9 @@ enum PmpReasonCode
   REASON11S_MESH_CONFIRM_TIMEOUT = 57,
   REASON11S_MESH_INVALID_GTK = 58,
   REASON11S_MESH_INCONSISTENT_PARAMETERS = 59,
-  REASON11S_MESH_INVALID_SECURITY_CAPABILITY =60,
+  REASON11S_MESH_INVALID_SECURITY_CAPABILITY = 60,
   REASON11S_RESERVED = 67,
 };
-
 
 /// according to IEEE 802.11 - 2012
 class IePeerManagement : public WifiInformationElement
@@ -139,10 +139,10 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IePeerManagement & a, const IePeerManagement & b);
+  friend bool operator== (const IePeerManagement& a, const IePeerManagement& b);
 };
-bool operator== (const IePeerManagement & a, const IePeerManagement & b);
-std::ostream &operator << (std::ostream &os, const IePeerManagement &peerMan);
+bool operator== (const IePeerManagement& a, const IePeerManagement& b);
+std::ostream& operator<< (std::ostream& os, const IePeerManagement& peerMan);
 } // namespace dot11s
 } // namespace ns3
 

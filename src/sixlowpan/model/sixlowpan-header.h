@@ -25,8 +25,8 @@
 #include "ns3/header.h"
 #include "ns3/ipv6-address.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
 * \ingroup sixlowpan
 * \brief   Dispatch header helper. This class only purpose is to interpret
@@ -121,7 +121,6 @@ public:
    * \return The NhcDispatch type.
    */
   static NhcDispatch_e GetNhcDispatchType (uint8_t dispatch);
-
 };
 
 /**
@@ -341,19 +340,19 @@ public:
   void SetTrafficClass (uint8_t trafficClass);
 
 private:
-  uint8_t m_hopLimit;           //!< Hop Limit.
-  uint8_t m_srcPrefix[8];       //!< Source prefix.
-  uint8_t m_srcInterface[8];    //!< Source interface.
-  uint8_t m_dstPrefix[8];       //!< Destination prefix.
-  uint8_t m_dstInterface[8];    //!< Destination interface.
-  uint8_t m_trafficClass;       //!< Traffic Class.
-  uint32_t m_flowLabel;         //!< Flow Label.
-  uint8_t m_nextHeader;         //!< Next header.
+  uint8_t m_hopLimit; //!< Hop Limit.
+  uint8_t m_srcPrefix[8]; //!< Source prefix.
+  uint8_t m_srcInterface[8]; //!< Source interface.
+  uint8_t m_dstPrefix[8]; //!< Destination prefix.
+  uint8_t m_dstInterface[8]; //!< Destination interface.
+  uint8_t m_trafficClass; //!< Traffic Class.
+  uint32_t m_flowLabel; //!< Flow Label.
+  uint8_t m_nextHeader; //!< Next header.
   LowPanHc1Addr_e m_srcCompression; //!< Source compression type.
   LowPanHc1Addr_e m_dstCompression; //!< Destination compression type.
-  bool m_tcflCompression;       //!< Is TC and FL compressed.
+  bool m_tcflCompression; //!< Is TC and FL compressed.
   LowPanHc1NextHeader_e m_nextHeaderCompression; //!< Next header compression.
-  bool m_hc2HeaderPresent;      //!< Is next header HC2 compressed.
+  bool m_hc2HeaderPresent; //!< Is next header HC2 compressed.
 };
 
 /**
@@ -363,7 +362,7 @@ private:
  * \param [in] header The HC1 Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanHc1 const &header);
+std::ostream& operator<< (std::ostream& os, SixLowPanHc1 const& header);
 
 /**
  * \ingroup sixlowpan
@@ -433,8 +432,7 @@ public:
 
 private:
   uint16_t m_datagramSize; //!< Datagram size.
-  uint16_t m_datagramTag;  //!< Datagram tag.
-
+  uint16_t m_datagramTag; //!< Datagram tag.
 };
 
 /**
@@ -444,7 +442,7 @@ private:
  * \param [in] header The Frag1 Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanFrag1 const & header);
+std::ostream& operator<< (std::ostream& os, SixLowPanFrag1 const& header);
 
 /**
  * \ingroup sixlowpan
@@ -525,10 +523,9 @@ public:
   uint8_t GetDatagramOffset (void) const;
 
 private:
-  uint16_t m_datagramSize;  //!< Datagram size.
-  uint16_t m_datagramTag;   //!< Datagram tag.
+  uint16_t m_datagramSize; //!< Datagram size.
+  uint16_t m_datagramTag; //!< Datagram tag.
   uint8_t m_datagramOffset; //!< Datagram offset.
-
 };
 
 /**
@@ -538,7 +535,7 @@ private:
  * \param [in] header The FragN Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanFragN const &header);
+std::ostream& operator<< (std::ostream& os, SixLowPanFragN const& header);
 
 /**
  * \ingroup sixlowpan
@@ -581,7 +578,6 @@ public:
    * \return Size of the packet.
    */
   virtual uint32_t Deserialize (Buffer::Iterator start);
-
 };
 
 /**
@@ -591,7 +587,7 @@ public:
  * \param [in] header The Frag1 Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanIpv6 const & header);
+std::ostream& operator<< (std::ostream& os, SixLowPanIpv6 const& header);
 
 /**
 * \ingroup sixlowpan
@@ -830,7 +826,7 @@ public:
    */
   const uint8_t* GetDstInlinePart (void) const;
 
-   /**
+  /**
    * \brief Set the SrcContextId.
    * \param [in] srcContextId Valid values are [0:15].
    */
@@ -915,16 +911,15 @@ public:
   uint8_t GetHopLimit (void) const;
 
 private:
-  uint16_t m_baseFormat;       //!< Dispatch + encoding fields.
-  uint8_t m_srcdstContextId;   //!< Src and Dst Context ID.
-  uint8_t m_ecn : 2;           //!< ECN bits.
-  uint8_t m_dscp : 6;          //!< DSCP bits.
-  uint32_t m_flowLabel : 20;   //!< Flow Label bits.
-  uint8_t m_nextHeader;        //!< Next header.
-  uint8_t m_hopLimit;          //!< Hop Limit.
+  uint16_t m_baseFormat; //!< Dispatch + encoding fields.
+  uint8_t m_srcdstContextId; //!< Src and Dst Context ID.
+  uint8_t m_ecn : 2; //!< ECN bits.
+  uint8_t m_dscp : 6; //!< DSCP bits.
+  uint32_t m_flowLabel : 20; //!< Flow Label bits.
+  uint8_t m_nextHeader; //!< Next header.
+  uint8_t m_hopLimit; //!< Hop Limit.
   uint8_t m_srcInlinePart[16]; //!< source address inline part.
   uint8_t m_dstInlinePart[16]; //!< destination address inline part.
-
 };
 
 /**
@@ -934,7 +929,7 @@ private:
  * \param [in] header The IPHC Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanIphc const &header);
+std::ostream& operator<< (std::ostream& os, SixLowPanIphc const& header);
 
 /**
 * \ingroup sixlowpan
@@ -1066,9 +1061,9 @@ public:
 
 private:
   uint8_t m_nhcExtensionHeader; //!< NHC extension header type.
-  uint8_t m_nhcNextHeader;      //!< Next header.
-  uint8_t m_nhcBlobLength;      //!< Length of the NHC compressed header.
-  uint8_t m_nhcBlob[256];       //!< NHC compressed header.
+  uint8_t m_nhcNextHeader; //!< Next header.
+  uint8_t m_nhcBlobLength; //!< Length of the NHC compressed header.
+  uint8_t m_nhcBlob[256]; //!< NHC compressed header.
 };
 
 /**
@@ -1078,8 +1073,7 @@ private:
  * \param [in] header The NHC Extension Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanNhcExtension const &header);
-
+std::ostream& operator<< (std::ostream& os, SixLowPanNhcExtension const& header);
 
 /**
 * \ingroup sixlowpan
@@ -1213,9 +1207,9 @@ public:
 
 private:
   uint8_t m_baseFormat; //!< Dispatch + encoding fields.
-  uint16_t m_checksum;  //!< Checksum.
-  uint16_t m_srcPort;   //!< Source port.
-  uint16_t m_dstPort;   //!< Destination port.
+  uint16_t m_checksum; //!< Checksum.
+  uint16_t m_srcPort; //!< Source port.
+  uint16_t m_dstPort; //!< Destination port.
 };
 
 /**
@@ -1225,7 +1219,7 @@ private:
  * \param [in] header The UDP NHC Extension Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanUdpNhcExtension const &header);
+std::ostream& operator<< (std::ostream& os, SixLowPanUdpNhcExtension const& header);
 
 /**
  * \ingroup sixlowpan
@@ -1282,7 +1276,7 @@ public:
   uint8_t GetSequenceNumber (void) const;
 
 private:
-  uint8_t m_seqNumber;          //!< Sequence number.
+  uint8_t m_seqNumber; //!< Sequence number.
 };
 
 /**
@@ -1292,7 +1286,7 @@ private:
  * \param [in] header The BC0 Extension Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanBc0 const &header);
+std::ostream& operator<< (std::ostream& os, SixLowPanBc0 const& header);
 
 /**
  * \ingroup sixlowpan
@@ -1374,10 +1368,10 @@ public:
 
 private:
   uint8_t m_hopsLeft; //!< Hops left.
-  bool m_v;           //!< True if Originator address is 16 bit
-  bool m_f;           //!< True if Destination address is 16 bit
-  Address m_src;      //!< Originator (source) address.
-  Address m_dst;      //!< Destination (final) address.
+  bool m_v; //!< True if Originator address is 16 bit
+  bool m_f; //!< True if Destination address is 16 bit
+  Address m_src; //!< Originator (source) address.
+  Address m_dst; //!< Destination (final) address.
 };
 
 /**
@@ -1387,8 +1381,8 @@ private:
  * \param [in] header The Mesh Extension Header.
  * \returns The reference to the output stream.
  */
-std::ostream & operator<< (std::ostream & os, SixLowPanMesh const &header);
+std::ostream& operator<< (std::ostream& os, SixLowPanMesh const& header);
 
-}
+} // namespace ns3
 
 #endif /* SIXLOWPANHEADER_H_ */

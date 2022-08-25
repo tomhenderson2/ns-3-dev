@@ -21,12 +21,12 @@
  */
 
 #include "v4traceroute-helper.h"
-#include "ns3/v4traceroute.h"
+
 #include "ns3/names.h"
+#include "ns3/v4traceroute.h"
 
-
-namespace ns3 {
-
+namespace ns3
+{
 V4TraceRouteHelper::V4TraceRouteHelper (Ipv4Address remote)
 {
   m_factory.SetTypeId ("ns3::V4TraceRoute");
@@ -34,7 +34,7 @@ V4TraceRouteHelper::V4TraceRouteHelper (Ipv4Address remote)
 }
 
 void
-V4TraceRouteHelper::SetAttribute (std::string name, const AttributeValue &value)
+V4TraceRouteHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -80,7 +80,7 @@ V4TraceRouteHelper::PrintTraceRouteAt (Ptr<Node> node, Ptr<OutputStreamWrapper> 
 
   for (uint32_t i = 0; i < node->GetNApplications (); ++i)
     {
-      trace = node->GetApplication (i)->GetObject <V4TraceRoute> ();
+      trace = node->GetApplication (i)->GetObject<V4TraceRoute> ();
       if (trace)
         {
           *stream->GetStream () << "Tracing Route from Node " << node->GetId () << "\n";

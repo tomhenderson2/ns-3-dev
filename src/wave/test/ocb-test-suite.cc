@@ -18,27 +18,28 @@
  * Author: Junling Bu <linlinjavaer@gmail.com>
  */
 
-#include <iostream>
-#include "ns3/test.h"
-#include "ns3/rng-seed-manager.h"
 #include "ns3/config.h"
 #include "ns3/data-rate.h"
-#include "ns3/vector.h"
-#include "ns3/string.h"
-#include "ns3/packet-socket-address.h"
-#include "ns3/mobility-model.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/sta-wifi-mac.h"
-#include "ns3/qos-txop.h"
-#include "ns3/position-allocator.h"
-#include "ns3/packet-socket-helper.h"
 #include "ns3/mobility-helper.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/packet-socket-server.h"
-#include "ns3/packet-socket-client.h"
+#include "ns3/mobility-model.h"
 #include "ns3/ocb-wifi-mac.h"
-#include "ns3/wifi-80211p-helper.h"
+#include "ns3/packet-socket-address.h"
+#include "ns3/packet-socket-client.h"
+#include "ns3/packet-socket-helper.h"
+#include "ns3/packet-socket-server.h"
+#include "ns3/position-allocator.h"
+#include "ns3/qos-txop.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/sta-wifi-mac.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
+#include "ns3/vector.h"
 #include "ns3/wave-mac-helper.h"
+#include "ns3/wifi-80211p-helper.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-helper.h"
+
+#include <iostream>
 
 using namespace ns3;
 // helper function to assign streams to random variables, to control
@@ -85,6 +86,7 @@ class OcbWifiMacTestCase : public TestCase
 public:
   OcbWifiMacTestCase (void);
   virtual ~OcbWifiMacTestCase (void);
+
 private:
   virtual void DoRun (void);
 
@@ -102,7 +104,8 @@ private:
    * \param mode the mode
    * \param preamble the preamble
    */
-  void PhyRxOkTrace (std::string context, Ptr<const Packet> packet, double snr, WifiMode mode, enum WifiPreamble preamble);
+  void PhyRxOkTrace (std::string context, Ptr<const Packet> packet, double snr, WifiMode mode,
+                     enum WifiPreamble preamble);
   /**
    * Phy transmit trace function
    * \param context the context
@@ -111,7 +114,8 @@ private:
    * \param preamble the preamble
    * \param txPower the transmit power
    */
-  void PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble, uint8_t txPower);
+  void PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode,
+                   WifiPreamble preamble, uint8_t txPower);
   /**
    * Get current position function
    * \param i the current position index
@@ -166,7 +170,7 @@ private:
 };
 
 OcbWifiMacTestCase::OcbWifiMacTestCase (void)
-  : TestCase ("Association time: Ap+Sta mode vs Adhoc mode vs Ocb mode")
+    : TestCase ("Association time: Ap+Sta mode vs Adhoc mode vs Ocb mode")
 {
 }
 
@@ -182,7 +186,7 @@ OcbWifiMacTestCase::AdvancePosition (Ptr<Node> node)
   Ptr<MobilityModel> mobility = node->GetObject<MobilityModel> ();
   Vector pos = mobility->GetPosition ();
   pos.x -= 0.5;
-  if (pos.x < 1.0 )
+  if (pos.x < 1.0)
     {
       pos.x = 1.0;
       return;
@@ -205,36 +209,36 @@ OcbWifiMacTestCase::GetCurrentPosition (uint32_t i)
 }
 
 void
-OcbWifiMacTestCase::MacAssoc (std::string context,Mac48Address bssid)
+OcbWifiMacTestCase::MacAssoc (std::string context, Mac48Address bssid)
 {
   if (macassoc_time == Time (0))
     {
       macassoc_time = Now ();
       macassoc_pos = GetCurrentPosition (1);
       std::cout << "MacAssoc time = " << macassoc_time.As (Time::NS)
-                << " position = " << macassoc_pos
-                << std::endl;
+                << " position = " << macassoc_pos << std::endl;
     }
 }
 
 // We want to get the time that sta receives the first beacon frame from AP
 // it means that in this time this sta has ability to receive frame
 void
-OcbWifiMacTestCase::PhyRxOkTrace (std::string context, Ptr<const Packet> packet, double snr, WifiMode mode, enum WifiPreamble preamble)
+OcbWifiMacTestCase::PhyRxOkTrace (std::string context, Ptr<const Packet> packet, double snr,
+                                  WifiMode mode, enum WifiPreamble preamble)
 {
   if (phyrx_time == Time (0))
     {
       phyrx_time = Now ();
       phyrx_pos = GetCurrentPosition (1);
-      std::cout << "PhyRxOk time = " << phyrx_time.As (Time::NS)
-                << " position = " << phyrx_pos
+      std::cout << "PhyRxOk time = " << phyrx_time.As (Time::NS) << " position = " << phyrx_pos
                 << std::endl;
     }
 }
 
 // We want to get the time that STA sends the first data packet successfully
 void
-OcbWifiMacTestCase::PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble, uint8_t txPower)
+OcbWifiMacTestCase::PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode,
+                                WifiPreamble preamble, uint8_t txPower)
 {
   WifiMacHeader h;
   packet->PeekHeader (h);
@@ -242,8 +246,7 @@ OcbWifiMacTestCase::PhyTxTrace (std::string context, Ptr<const Packet> packet, W
     {
       phytx_time = Now ();
       phytx_pos = GetCurrentPosition (1);
-      std::cout << "PhyTx data time = " << phytx_time.As (Time::NS)
-                << " position = " << phytx_pos
+      std::cout << "PhyTx data time = " << phytx_time.As (Time::NS) << " position = " << phytx_pos
                 << std::endl;
     }
 }
@@ -259,13 +262,13 @@ OcbWifiMacTestCase::ConfigureApStaMode (Ptr<Node> static_node, Ptr<Node> mobile_
   WifiMacHelper wifiStaMac;
   wifiStaMac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
   WifiMacHelper wifiApMac;
-  wifiApMac.SetType ("ns3::ApWifiMac","Ssid", SsidValue (ssid));
+  wifiApMac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
 
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211p);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate6MbpsBW10MHz"),
-                                "ControlMode",StringValue ("OfdmRate6MbpsBW10MHz"));
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode",
+                                StringValue ("OfdmRate6MbpsBW10MHz"), "ControlMode",
+                                StringValue ("OfdmRate6MbpsBW10MHz"));
   wifi.Install (wifiPhy, wifiStaMac, mobile_node);
   wifi.Install (wifiPhy, wifiApMac, static_node);
 }
@@ -282,9 +285,9 @@ OcbWifiMacTestCase::ConfigureAdhocMode (Ptr<Node> static_node, Ptr<Node> mobile_
 
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211p);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate6MbpsBW10MHz"),
-                                "ControlMode",StringValue ("OfdmRate6MbpsBW10MHz"));
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode",
+                                StringValue ("OfdmRate6MbpsBW10MHz"), "ControlMode",
+                                StringValue ("OfdmRate6MbpsBW10MHz"));
   wifi.Install (wifiPhy, wifiMac, mobile_node);
   wifi.Install (wifiPhy, wifiMac, static_node);
 }
@@ -299,9 +302,9 @@ OcbWifiMacTestCase::ConfigureOcbMode (Ptr<Node> static_node, Ptr<Node> mobile_no
   NqosWaveMacHelper wifi80211pMac = NqosWaveMacHelper::Default ();
 
   Wifi80211pHelper wifi80211p = Wifi80211pHelper::Default ();
-  wifi80211p.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                      "DataMode", StringValue ("OfdmRate6MbpsBW10MHz"),
-                                      "ControlMode",StringValue ("OfdmRate6MbpsBW10MHz"));
+  wifi80211p.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode",
+                                      StringValue ("OfdmRate6MbpsBW10MHz"), "ControlMode",
+                                      StringValue ("OfdmRate6MbpsBW10MHz"));
   wifi80211p.Install (wifiPhy, wifi80211pMac, mobile_node);
   wifi80211p.Install (wifiPhy, wifi80211pMac, static_node);
 }
@@ -356,13 +359,16 @@ OcbWifiMacTestCase::PostDeviceConfiguration (Ptr<Node> static_node, Ptr<Node> mo
   phytx_time = macassoc_time = phyrx_time = Time ();
   phytx_pos = macassoc_pos = phyrx_pos = Vector ();
 
-  if ( DynamicCast<StaWifiMac> (mobile_device->GetMac () ) )
+  if (DynamicCast<StaWifiMac> (mobile_device->GetMac ()))
     {
       // This trace is available only in a StaWifiMac
-      Config::Connect ("/NodeList/1/DeviceList/*/Mac/Assoc", MakeCallback (&OcbWifiMacTestCase::MacAssoc, this));
+      Config::Connect ("/NodeList/1/DeviceList/*/Mac/Assoc",
+                       MakeCallback (&OcbWifiMacTestCase::MacAssoc, this));
     }
-  Config::Connect ("/NodeList/1/DeviceList/*/Phy/State/RxOk", MakeCallback (&OcbWifiMacTestCase::PhyRxOkTrace, this));
-  Config::Connect ("/NodeList/1/DeviceList/*/Phy/State/Tx", MakeCallback (&OcbWifiMacTestCase::PhyTxTrace, this));
+  Config::Connect ("/NodeList/1/DeviceList/*/Phy/State/RxOk",
+                   MakeCallback (&OcbWifiMacTestCase::PhyRxOkTrace, this));
+  Config::Connect ("/NodeList/1/DeviceList/*/Phy/State/Tx",
+                   MakeCallback (&OcbWifiMacTestCase::PhyTxTrace, this));
 }
 
 /**
@@ -392,15 +398,18 @@ OcbWifiMacTestCase::DoRun ()
   Simulator::Stop (Seconds (71.0));
   Simulator::Run ();
   Simulator::Destroy ();
-  NS_TEST_ASSERT_MSG_LT (phyrx_time, macassoc_time, "In Sta mode with AP, you cannot associate until receive beacon or AssocResponse frame" );
-  NS_TEST_ASSERT_MSG_LT (macassoc_time, phytx_time, "In Sta mode with AP,  you cannot send data packet until associate" );
-  //Are these position tests redundant with time check tests?
-  //NS_TEST_ASSERT_MSG_GT ((phyrx_pos.x - macassoc_pos.x), 0.0, "");
-  //actually macassoc_pos.x - phytx_pos.x is greater than 0
-  //however associate switch to send is so fast with less than 100ms
-  //and in our mobility model that every 0.1s update position,
-  //so turn out to be that macassoc_pos.x - phytx_pos.x is equal to 0
-  //NS_TEST_ASSERT_MSG_GT ((macassoc_pos.x - phytx_pos.x), 0.0, "");
+  NS_TEST_ASSERT_MSG_LT (
+      phyrx_time, macassoc_time,
+      "In Sta mode with AP, you cannot associate until receive beacon or AssocResponse frame");
+  NS_TEST_ASSERT_MSG_LT (macassoc_time, phytx_time,
+                         "In Sta mode with AP,  you cannot send data packet until associate");
+  // Are these position tests redundant with time check tests?
+  // NS_TEST_ASSERT_MSG_GT ((phyrx_pos.x - macassoc_pos.x), 0.0, "");
+  // actually macassoc_pos.x - phytx_pos.x is greater than 0
+  // however associate switch to send is so fast with less than 100ms
+  // and in our mobility model that every 0.1s update position,
+  // so turn out to be that macassoc_pos.x - phytx_pos.x is equal to 0
+  // NS_TEST_ASSERT_MSG_GT ((macassoc_pos.x - phytx_pos.x), 0.0, "");
 
   std::cout << "test time point for Adhoc mode" << std::endl;
   PreRandomConfiguration ();
@@ -416,11 +425,12 @@ OcbWifiMacTestCase::DoRun ()
   // below test assert will fail, because AdhocWifiMac has not implement state machine.
   // if someone takes a look at the output in adhoc mode and in Ocb mode
   // he will find these two outputs are almost same.
-  //NS_TEST_ASSERT_MSG_LT (phyrx_time, macassoc_time, "In Adhoc mode, you cannot associate until receive beacon or AssocResponse frame" );
-  //NS_TEST_ASSERT_MSG_LT (macassoc_time, phytx_time, "In Adhoc mode,  you cannot send data packet until associate" );
-  //NS_TEST_ASSERT_MSG_GT ((phyrx_pos.x - macassoc_pos.x), 0.0, "");
+  // NS_TEST_ASSERT_MSG_LT (phyrx_time, macassoc_time, "In Adhoc mode, you cannot associate until
+  // receive beacon or AssocResponse frame" ); NS_TEST_ASSERT_MSG_LT (macassoc_time, phytx_time, "In
+  // Adhoc mode,  you cannot send data packet until associate" ); NS_TEST_ASSERT_MSG_GT ((phyrx_pos.x
+  // - macassoc_pos.x), 0.0, "");
   // below test assert result refer to Ap-Sta mode
-  //NS_TEST_ASSERT_MSG_GT ((macassoc_pos.x - phytx_pos.x), 0.0, "");
+  // NS_TEST_ASSERT_MSG_GT ((macassoc_pos.x - phytx_pos.x), 0.0, "");
 
   std::cout << "test time point for Ocb mode" << std::endl;
   PreRandomConfiguration ();
@@ -433,8 +443,11 @@ OcbWifiMacTestCase::DoRun ()
   Simulator::Stop (Seconds (71.0));
   Simulator::Run ();
   Simulator::Destroy ();
-  NS_TEST_ASSERT_MSG_EQ (macassoc_time.GetNanoSeconds(), 0, "In Ocb mode, there is no associate state machine" );
-  NS_TEST_ASSERT_MSG_LT (phytx_time, phyrx_time, "before mobile node receives frames from far static node, it can send data packet directly" );
+  NS_TEST_ASSERT_MSG_EQ (macassoc_time.GetNanoSeconds (), 0,
+                         "In Ocb mode, there is no associate state machine");
+  NS_TEST_ASSERT_MSG_LT (
+      phytx_time, phyrx_time,
+      "before mobile node receives frames from far static node, it can send data packet directly");
   NS_TEST_ASSERT_MSG_EQ (macassoc_pos.x, 0.0, "");
   NS_TEST_ASSERT_MSG_GT ((phytx_pos.x - phyrx_pos.x), 0.0, "");
 }
@@ -461,7 +474,7 @@ public:
 };
 
 OcbTestSuite::OcbTestSuite ()
-  : TestSuite ("wave-80211p-ocb", UNIT)
+    : TestSuite ("wave-80211p-ocb", UNIT)
 {
   // TestDuration for TestCase can be QUICK, EXTENSIVE or TAKES_FOREVER
   AddTestCase (new OcbWifiMacTestCase, TestCase::QUICK);
@@ -469,4 +482,3 @@ OcbTestSuite::OcbTestSuite ()
 
 // Do not forget to allocate an instance of this TestSuite
 static OcbTestSuite ocbTestSuite; ///< the test suite
-

@@ -23,23 +23,23 @@
 
 using namespace ns3;
 
-namespace {
-
+namespace
+{
 /**
  * This function creates a 2-Dimensional plot.
  */
-void Create2dPlot ()
+void
+Create2dPlot ()
 {
   std::string fileNameWithoutExtension = "gnuplot-aggregator";
-  std::string plotTitle                = "Gnuplot Aggregator Plot";
-  std::string plotXAxisHeading         = "Time (seconds)";
-  std::string plotYAxisHeading         = "Double Values";
-  std::string plotDatasetLabel         = "Data Values";
-  std::string datasetContext           = "Dataset/Context/String";
+  std::string plotTitle = "Gnuplot Aggregator Plot";
+  std::string plotXAxisHeading = "Time (seconds)";
+  std::string plotYAxisHeading = "Double Values";
+  std::string plotDatasetLabel = "Data Values";
+  std::string datasetContext = "Dataset/Context/String";
 
   // Create an aggregator.
-  Ptr<GnuplotAggregator> aggregator =
-    CreateObject<GnuplotAggregator> (fileNameWithoutExtension);
+  Ptr<GnuplotAggregator> aggregator = CreateObject<GnuplotAggregator> (fileNameWithoutExtension);
 
   // Set the aggregator's properties.
   aggregator->SetTerminal ("png");
@@ -73,11 +73,10 @@ void Create2dPlot ()
   aggregator->Disable ();
 }
 
+} // unnamed namespace
 
-}  // unnamed namespace
-
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   Create2dPlot ();
 

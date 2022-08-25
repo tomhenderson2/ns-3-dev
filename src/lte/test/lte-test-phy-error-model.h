@@ -21,13 +21,11 @@
 #ifndef LENA_TEST_PHY_ERROR_MODEL_H
 #define LENA_TEST_PHY_ERROR_MODEL_H
 
+#include <ns3/nstime.h>
 #include <ns3/simulator.h>
 #include <ns3/test.h>
-#include <ns3/nstime.h>
-
 
 using namespace ns3;
-
 
 /**
  * \ingroup lte-test
@@ -52,9 +50,8 @@ public:
    * \param statsStartTime the start time for collecting statistics
    * \param rngRun rng run
    */
-  LenaDataPhyErrorModelTestCase (uint16_t nUser, uint16_t dist,
-                                 double blerRef, uint16_t toleranceRxPackets,
-                                 Time statsStartTime, uint32_t rngRun);
+  LenaDataPhyErrorModelTestCase (uint16_t nUser, uint16_t dist, double blerRef,
+                                 uint16_t toleranceRxPackets, Time statsStartTime, uint32_t rngRun);
   virtual ~LenaDataPhyErrorModelTestCase ();
 
 private:
@@ -71,12 +68,10 @@ private:
   double m_dist; ///< the distance between nodes
   double m_blerRef; ///< the expected BLER
   uint16_t m_toleranceRxPackets; ///< receive packet tolerance loss
-  Time m_statsStartTime; ///< Extra time in the beginning of simulation to allow RRC connection establishment + SRS
+  Time m_statsStartTime; ///< Extra time in the beginning of simulation to allow RRC connection
+                         ///< establishment + SRS
   uint32_t m_rngRun; ///< the rng run
-
 };
-
-
 
 /**
  * \ingroup lte-test
@@ -97,9 +92,9 @@ public:
    * \param statsStartTime the start time for collecting statistics
    * \param rngRun rng number
    */
-  LenaDlCtrlPhyErrorModelTestCase (uint16_t nEnb, uint16_t dist,
-                                   double blerRef, uint16_t toleranceRxPackets,
-                                   Time statsStartTime, uint32_t rngRun);
+  LenaDlCtrlPhyErrorModelTestCase (uint16_t nEnb, uint16_t dist, double blerRef,
+                                   uint16_t toleranceRxPackets, Time statsStartTime,
+                                   uint32_t rngRun);
   virtual ~LenaDlCtrlPhyErrorModelTestCase ();
 
 private:
@@ -116,12 +111,10 @@ private:
   double m_dist; ///< the distance between nodes
   double m_blerRef; ///< the expected BLER
   uint16_t m_toleranceRxPackets; ///< receive packet tolerance loss
-  Time m_statsStartTime; ///< Extra time in the beginning of simulation to allow RRC connection establishment + SRS
+  Time m_statsStartTime; ///< Extra time in the beginning of simulation to allow RRC connection
+                         ///< establishment + SRS
   uint32_t m_rngRun; ///< the rng run number
-
 };
-
-
 
 /**
  * \ingroup lte-test

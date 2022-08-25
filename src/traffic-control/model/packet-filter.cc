@@ -16,13 +16,14 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/log.h"
-#include "ns3/integer.h"
-#include "queue-disc.h"
 #include "packet-filter.h"
 
-namespace ns3 {
+#include "ns3/integer.h"
+#include "ns3/log.h"
+#include "queue-disc.h"
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PacketFilter");
 
 NS_OBJECT_ENSURE_REGISTERED (PacketFilter);
@@ -30,10 +31,8 @@ NS_OBJECT_ENSURE_REGISTERED (PacketFilter);
 TypeId
 PacketFilter::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PacketFilter")
-    .SetParent<Object> ()
-    .SetGroupName ("TrafficControl")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PacketFilter").SetParent<Object> ().SetGroupName ("TrafficControl");
   return tid;
 }
 
@@ -42,7 +41,7 @@ PacketFilter::PacketFilter ()
   NS_LOG_FUNCTION (this);
 }
 
-PacketFilter::~PacketFilter()
+PacketFilter::~PacketFilter ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -53,10 +52,10 @@ PacketFilter::Classify (Ptr<QueueDiscItem> item) const
   NS_LOG_FUNCTION (this << item);
 
   if (!CheckProtocol (item))
-  {
-    NS_LOG_LOGIC ("Unable to classify packets of this protocol");
-    return PF_NO_MATCH;
-  }
+    {
+      NS_LOG_LOGIC ("Unable to classify packets of this protocol");
+      return PF_NO_MATCH;
+    }
 
   return DoClassify (item);
 }

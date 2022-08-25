@@ -35,12 +35,11 @@
 #include "ns3/unix-fd-reader.h"
 
 #include <mutex>
-#include <utility>
 #include <queue>
+#include <utility>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 /**
  * \defgroup fd-net-device File Descriptor Network Device
  * This section documents the API of the ns-3 fd-net-device module.
@@ -95,14 +94,14 @@ public:
    */
   enum EncapsulationMode
   {
-    DIX,         /**< DIX II / Ethernet II packet */
-    LLC,         /**< 802.2 LLC/SNAP Packet*/
-    DIXPI,       /**< When using TAP devices, if flag
-                      IFF_NO_PI is not set on the device,
-                      IP packets will have an extra header:
-                      Flags [2 bytes]
-                      Proto [2 bytes]
-                      Raw protocol(IP, IPv6, etc) frame. */
+    DIX, /**< DIX II / Ethernet II packet */
+    LLC, /**< 802.2 LLC/SNAP Packet*/
+    DIXPI, /**< When using TAP devices, if flag
+                IFF_NO_PI is not set on the device,
+                IP packets will have an extra header:
+                Flags [2 bytes]
+                Proto [2 bytes]
+                Raw protocol(IP, IPv6, etc) frame. */
   };
 
   /**
@@ -116,7 +115,7 @@ public:
   virtual ~FdNetDevice ();
 
   // Delete assignment operator to avoid misuse
-  FdNetDevice (FdNetDevice const &) = delete;
+  FdNetDevice (FdNetDevice const&) = delete;
 
   /**
    * Set the link layer encapsulation mode of this device.
@@ -170,7 +169,8 @@ public:
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -196,7 +196,7 @@ public:
    * \param length The data length.
    * \return The size of data written.
    */
-  virtual ssize_t Write (uint8_t *buffer, size_t length);
+  virtual ssize_t Write (uint8_t* buffer, size_t length);
 
 protected:
   /**
@@ -230,7 +230,7 @@ protected:
    * \param buf a buffer containing the received frame
    * \param len the length of the frame
    */
-  void ReceiveCallback (uint8_t *buf, ssize_t len);
+  void ReceiveCallback (uint8_t* buf, ssize_t len);
 
   /**
    * Mutex to increase pending read counter.
@@ -240,7 +240,7 @@ protected:
   /**
    * Number of packets that were received and scheduled for read but not yet read.
    */
-  std::queue< std::pair<uint8_t *, ssize_t> > m_pendingQueue;
+  std::queue<std::pair<uint8_t*, ssize_t>> m_pendingQueue;
 
 private:
   /**
@@ -299,7 +299,8 @@ private:
   uint32_t m_nodeId;
 
   /**
-   * The ns-3 interface index (in the sense of net device index) that has been assigned to this network device.
+   * The ns-3 interface index (in the sense of net device index) that has been assigned to this
+   * network device.
    */
   uint32_t m_ifIndex;
 
@@ -391,7 +392,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxTrace;
 
   /**
    * The trace source fired when packets coming into the "top" of the device
@@ -399,7 +400,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxDropTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -408,7 +409,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macPromiscRxTrace;
+  TracedCallback<Ptr<const Packet>> m_macPromiscRxTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -417,7 +418,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macRxTrace;
+  TracedCallback<Ptr<const Packet>> m_macRxTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -426,7 +427,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_macRxDropTrace;
 
   /**
    * The trace source fired when the phy layer drops a packet as it tries
@@ -436,14 +437,14 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxDropTrace;
 
   /**
    * The trace source fired when the phy layer drops a packet it has received.
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_phyRxDropTrace;
 
   /**
    * A trace source that emulates a non-promiscuous protocol sniffer connected
@@ -463,7 +464,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_snifferTrace;
+  TracedCallback<Ptr<const Packet>> m_snifferTrace;
 
   /**
    * A trace source that emulates a promiscuous mode protocol sniffer connected
@@ -483,11 +484,9 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_promiscSnifferTrace;
-
+  TracedCallback<Ptr<const Packet>> m_promiscSnifferTrace;
 };
 
 } // namespace ns3
 
 #endif /* FD_NET_DEVICE_H */
-

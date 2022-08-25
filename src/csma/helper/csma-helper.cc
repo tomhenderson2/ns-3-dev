@@ -18,25 +18,25 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/abort.h"
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-#include "ns3/object-factory.h"
-#include "ns3/queue.h"
-#include "ns3/net-device-queue-interface.h"
-#include "ns3/csma-net-device.h"
-#include "ns3/csma-channel.h"
-#include "ns3/config.h"
-#include "ns3/packet.h"
-#include "ns3/names.h"
-
-#include "ns3/trace-helper.h"
 #include "csma-helper.h"
+
+#include "ns3/abort.h"
+#include "ns3/config.h"
+#include "ns3/csma-channel.h"
+#include "ns3/csma-net-device.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/object-factory.h"
+#include "ns3/packet.h"
+#include "ns3/queue.h"
+#include "ns3/simulator.h"
+#include "ns3/trace-helper.h"
 
 #include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("CsmaHelper");
 
 CsmaHelper::CsmaHelper ()
@@ -48,11 +48,9 @@ CsmaHelper::CsmaHelper ()
 }
 
 void
-CsmaHelper::SetQueue (std::string type,
-                      std::string n1, const AttributeValue &v1,
-                      std::string n2, const AttributeValue &v2,
-                      std::string n3, const AttributeValue &v3,
-                      std::string n4, const AttributeValue &v4)
+CsmaHelper::SetQueue (std::string type, std::string n1, const AttributeValue& v1, std::string n2,
+                      const AttributeValue& v2, std::string n3, const AttributeValue& v3,
+                      std::string n4, const AttributeValue& v4)
 {
   QueueBase::AppendItemTypeIfNotPresent (type, "Packet");
 
@@ -64,13 +62,13 @@ CsmaHelper::SetQueue (std::string type,
 }
 
 void
-CsmaHelper::SetDeviceAttribute (std::string n1, const AttributeValue &v1)
+CsmaHelper::SetDeviceAttribute (std::string n1, const AttributeValue& v1)
 {
   m_deviceFactory.Set (n1, v1);
 }
 
 void
-CsmaHelper::SetChannelAttribute (std::string n1, const AttributeValue &v1)
+CsmaHelper::SetChannelAttribute (std::string n1, const AttributeValue& v1)
 {
   m_channelFactory.Set (n1, v1);
 }
@@ -82,7 +80,8 @@ CsmaHelper::DisableFlowControl (void)
 }
 
 void
-CsmaHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename)
+CsmaHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous,
+                                bool explicitFilename)
 {
   //
   // All of the Pcap enable functions vector through here including the ones
@@ -92,7 +91,8 @@ CsmaHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool prom
   Ptr<CsmaNetDevice> device = nd->GetObject<CsmaNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("CsmaHelper::EnablePcapInternal(): Device " << device << " not of type ns3::CsmaNetDevice");
+      NS_LOG_INFO ("CsmaHelper::EnablePcapInternal(): Device "
+                   << device << " not of type ns3::CsmaNetDevice");
       return;
     }
 
@@ -108,8 +108,8 @@ CsmaHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool prom
       filename = pcapHelper.GetFilenameFromDevice (prefix, device);
     }
 
-  Ptr<PcapFileWrapper> file = pcapHelper.CreateFile (filename, std::ios::out,
-                                                     PcapHelper::DLT_EN10MB);
+  Ptr<PcapFileWrapper> file
+      = pcapHelper.CreateFile (filename, std::ios::out, PcapHelper::DLT_EN10MB);
   if (promiscuous)
     {
       pcapHelper.HookDefaultSink<CsmaNetDevice> (device, "PromiscSniffer", file);
@@ -121,11 +121,8 @@ CsmaHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool prom
 }
 
 void
-CsmaHelper::EnableAsciiInternal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<NetDevice> nd,
-  bool explicitFilename)
+CsmaHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream, std::string prefix,
+                                 Ptr<NetDevice> nd, bool explicitFilename)
 {
   //
   // All of the ascii enable functions vector through here including the ones
@@ -135,7 +132,8 @@ CsmaHelper::EnableAsciiInternal (
   Ptr<CsmaNetDevice> device = nd->GetObject<CsmaNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("CsmaHelper::EnableAsciiInternal(): Device " << device << " not of type ns3::CsmaNetDevice");
+      NS_LOG_INFO ("CsmaHelper::EnableAsciiInternal(): Device "
+                   << device << " not of type ns3::CsmaNetDevice");
       return;
     }
 
@@ -175,16 +173,19 @@ CsmaHelper::EnableAsciiInternal (
       //
       // The MacRx trace source provides our "r" event.
       //
-      asciiTraceHelper.HookDefaultReceiveSinkWithoutContext<CsmaNetDevice> (device, "MacRx", theStream);
+      asciiTraceHelper.HookDefaultReceiveSinkWithoutContext<CsmaNetDevice> (device, "MacRx",
+                                                                            theStream);
 
       //
       // The "+", '-', and 'd' events are driven by trace sources actually in the
       // transmit queue.
       //
-      Ptr<Queue<Packet> > queue = device->GetQueue ();
-      asciiTraceHelper.HookDefaultEnqueueSinkWithoutContext<Queue<Packet> > (queue, "Enqueue", theStream);
-      asciiTraceHelper.HookDefaultDropSinkWithoutContext<Queue<Packet> > (queue, "Drop", theStream);
-      asciiTraceHelper.HookDefaultDequeueSinkWithoutContext<Queue<Packet> > (queue, "Dequeue", theStream);
+      Ptr<Queue<Packet>> queue = device->GetQueue ();
+      asciiTraceHelper.HookDefaultEnqueueSinkWithoutContext<Queue<Packet>> (queue, "Enqueue",
+                                                                            theStream);
+      asciiTraceHelper.HookDefaultDropSinkWithoutContext<Queue<Packet>> (queue, "Drop", theStream);
+      asciiTraceHelper.HookDefaultDequeueSinkWithoutContext<Queue<Packet>> (queue, "Dequeue",
+                                                                            theStream);
 
       return;
     }
@@ -205,20 +206,28 @@ CsmaHelper::EnableAsciiInternal (
   uint32_t deviceid = nd->GetIfIndex ();
   std::ostringstream oss;
 
-  oss << "/NodeList/" << nd->GetNode ()->GetId () << "/DeviceList/" << deviceid << "/$ns3::CsmaNetDevice/MacRx";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultReceiveSinkWithContext, stream));
+  oss << "/NodeList/" << nd->GetNode ()->GetId () << "/DeviceList/" << deviceid
+      << "/$ns3::CsmaNetDevice/MacRx";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultReceiveSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::CsmaNetDevice/TxQueue/Enqueue";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::CsmaNetDevice/TxQueue/Enqueue";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::CsmaNetDevice/TxQueue/Dequeue";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::CsmaNetDevice/TxQueue/Dequeue";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::CsmaNetDevice/TxQueue/Drop";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::CsmaNetDevice/TxQueue/Drop";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
 }
 
 NetDeviceContainer
@@ -264,7 +273,7 @@ CsmaHelper::Install (std::string nodeName, std::string channelName) const
 }
 
 NetDeviceContainer
-CsmaHelper::Install (const NodeContainer &c) const
+CsmaHelper::Install (const NodeContainer& c) const
 {
   Ptr<CsmaChannel> channel = m_channelFactory.Create ()->GetObject<CsmaChannel> ();
 
@@ -272,7 +281,7 @@ CsmaHelper::Install (const NodeContainer &c) const
 }
 
 NetDeviceContainer
-CsmaHelper::Install (const NodeContainer &c, Ptr<CsmaChannel> channel) const
+CsmaHelper::Install (const NodeContainer& c, Ptr<CsmaChannel> channel) const
 {
   NetDeviceContainer devs;
 
@@ -285,7 +294,7 @@ CsmaHelper::Install (const NodeContainer &c, Ptr<CsmaChannel> channel) const
 }
 
 NetDeviceContainer
-CsmaHelper::Install (const NodeContainer &c, std::string channelName) const
+CsmaHelper::Install (const NodeContainer& c, std::string channelName) const
 {
   Ptr<CsmaChannel> channel = Names::Find<CsmaChannel> (channelName);
   return Install (c, channel);
@@ -314,7 +323,7 @@ CsmaHelper::InstallPriv (Ptr<Node> node, Ptr<CsmaChannel> channel) const
   Ptr<CsmaNetDevice> device = m_deviceFactory.Create<CsmaNetDevice> ();
   device->SetAddress (Mac48Address::Allocate ());
   node->AddDevice (device);
-  Ptr<Queue<Packet> > queue = m_queueFactory.Create<Queue<Packet> > ();
+  Ptr<Queue<Packet>> queue = m_queueFactory.Create<Queue<Packet>> ();
   device->SetQueue (queue);
   device->Attach (channel);
   if (m_enableFlowControl)

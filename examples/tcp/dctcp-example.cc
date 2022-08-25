@@ -91,15 +91,15 @@
 // utilization and low queueing delay and fairness across competing flows
 // sharing the same path.
 
-#include <iostream>
-#include <iomanip>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/traffic-control-module.h"
+
+#include <iomanip>
+#include <iostream>
 
 using namespace ns3;
 
@@ -118,7 +118,8 @@ std::vector<uint64_t> rxS3R1Bytes;
 void
 PrintProgress (Time interval)
 {
-  std::cout << "Progress to " << std::fixed << std::setprecision (1) << Simulator::Now ().GetSeconds () << " seconds simulation time" << std::endl;
+  std::cout << "Progress to " << std::fixed << std::setprecision (1)
+            << Simulator::Now ().GetSeconds () << " seconds simulation time" << std::endl;
   Simulator::Schedule (interval, &PrintProgress, interval);
 }
 
@@ -162,15 +163,21 @@ PrintThroughput (Time measurementWindow)
 {
   for (std::size_t i = 0; i < 10; i++)
     {
-      rxS1R1Throughput << measurementWindow.GetSeconds () << "s " << i << " " << (rxS1R1Bytes[i] * 8) / (measurementWindow.GetSeconds ()) / 1e6 << std::endl;
+      rxS1R1Throughput << measurementWindow.GetSeconds () << "s " << i << " "
+                       << (rxS1R1Bytes[i] * 8) / (measurementWindow.GetSeconds ()) / 1e6
+                       << std::endl;
     }
   for (std::size_t i = 0; i < 20; i++)
     {
-      rxS2R2Throughput << Simulator::Now ().GetSeconds () << "s " << i << " " << (rxS2R2Bytes[i] * 8) / (measurementWindow.GetSeconds ()) / 1e6 << std::endl;
+      rxS2R2Throughput << Simulator::Now ().GetSeconds () << "s " << i << " "
+                       << (rxS2R2Bytes[i] * 8) / (measurementWindow.GetSeconds ()) / 1e6
+                       << std::endl;
     }
   for (std::size_t i = 0; i < 10; i++)
     {
-      rxS3R1Throughput << Simulator::Now ().GetSeconds () << "s " << i << " " << (rxS3R1Bytes[i] * 8) / (measurementWindow.GetSeconds ()) / 1e6 << std::endl;
+      rxS3R1Throughput << Simulator::Now ().GetSeconds () << "s " << i << " "
+                       << (rxS3R1Bytes[i] * 8) / (measurementWindow.GetSeconds ()) / 1e6
+                       << std::endl;
     }
 }
 
@@ -189,9 +196,9 @@ PrintFairness (Time measurementWindow)
     }
   average = ((sum / 10) * 8 / measurementWindow.GetSeconds ()) / 1e6;
   fairness = static_cast<double> (sum * sum) / (10 * sumSquares);
-  fairnessIndex << "Average throughput for S1-R1 flows: "
-                << std::fixed << std::setprecision (2) << average << " Mbps; fairness: "
-                << std::fixed << std::setprecision (3) << fairness << std::endl;
+  fairnessIndex << "Average throughput for S1-R1 flows: " << std::fixed << std::setprecision (2)
+                << average << " Mbps; fairness: " << std::fixed << std::setprecision (3) << fairness
+                << std::endl;
   average = 0;
   sumSquares = 0;
   sum = 0;
@@ -203,9 +210,9 @@ PrintFairness (Time measurementWindow)
     }
   average = ((sum / 20) * 8 / measurementWindow.GetSeconds ()) / 1e6;
   fairness = static_cast<double> (sum * sum) / (20 * sumSquares);
-  fairnessIndex << "Average throughput for S2-R2 flows: "
-                << std::fixed << std::setprecision (2) << average << " Mbps; fairness: "
-                << std::fixed << std::setprecision (3) << fairness << std::endl;
+  fairnessIndex << "Average throughput for S2-R2 flows: " << std::fixed << std::setprecision (2)
+                << average << " Mbps; fairness: " << std::fixed << std::setprecision (3) << fairness
+                << std::endl;
   average = 0;
   sumSquares = 0;
   sum = 0;
@@ -217,9 +224,9 @@ PrintFairness (Time measurementWindow)
     }
   average = ((sum / 10) * 8 / measurementWindow.GetSeconds ()) / 1e6;
   fairness = static_cast<double> (sum * sum) / (10 * sumSquares);
-  fairnessIndex << "Average throughput for S3-R1 flows: "
-                << std::fixed << std::setprecision (2) << average << " Mbps; fairness: "
-                << std::fixed << std::setprecision (3) << fairness << std::endl;
+  fairnessIndex << "Average throughput for S3-R1 flows: " << std::fixed << std::setprecision (2)
+                << average << " Mbps; fairness: " << std::fixed << std::setprecision (3) << fairness
+                << std::endl;
   sum = 0;
   for (std::size_t i = 0; i < 10; i++)
     {
@@ -229,7 +236,8 @@ PrintFairness (Time measurementWindow)
     {
       sum += rxS2R2Bytes[i];
     }
-  fairnessIndex << "Aggregate user-level throughput for flows through T1: " << static_cast<double> (sum * 8) / 1e9 << " Gbps" << std::endl;
+  fairnessIndex << "Aggregate user-level throughput for flows through T1: "
+                << static_cast<double> (sum * 8) / 1e9 << " Gbps" << std::endl;
   sum = 0;
   for (std::size_t i = 0; i < 10; i++)
     {
@@ -239,7 +247,8 @@ PrintFairness (Time measurementWindow)
     {
       sum += rxS1R1Bytes[i];
     }
-  fairnessIndex << "Aggregate user-level throughput for flows to R1: " << static_cast<double> (sum * 8) / 1e9 << " Gbps" << std::endl;
+  fairnessIndex << "Aggregate user-level throughput for flows to R1: "
+                << static_cast<double> (sum * 8) / 1e9 << " Gbps" << std::endl;
 }
 
 void
@@ -249,7 +258,8 @@ CheckT1QueueSize (Ptr<QueueDisc> queue)
   uint32_t qSize = queue->GetNPackets ();
   Time backlog = Seconds (static_cast<double> (qSize * 1500 * 8) / 1e10); // 10 Gb/s
   // report size in units of packets and ms
-  t1QueueLength << std::fixed << std::setprecision (2) << Simulator::Now ().GetSeconds () << " " << qSize << " " << backlog.GetMicroSeconds () << std::endl;
+  t1QueueLength << std::fixed << std::setprecision (2) << Simulator::Now ().GetSeconds () << " "
+                << qSize << " " << backlog.GetMicroSeconds () << std::endl;
   // check queue size every 1/100 of a second
   Simulator::Schedule (MilliSeconds (10), &CheckT1QueueSize, queue);
 }
@@ -260,12 +270,14 @@ CheckT2QueueSize (Ptr<QueueDisc> queue)
   uint32_t qSize = queue->GetNPackets ();
   Time backlog = Seconds (static_cast<double> (qSize * 1500 * 8) / 1e9); // 1 Gb/s
   // report size in units of packets and ms
-  t2QueueLength << std::fixed << std::setprecision (2) << Simulator::Now ().GetSeconds () << " " << qSize << " " << backlog.GetMicroSeconds () << std::endl;
+  t2QueueLength << std::fixed << std::setprecision (2) << Simulator::Now ().GetSeconds () << " "
+                << qSize << " " << backlog.GetMicroSeconds () << std::endl;
   // check queue size every 1/100 of a second
   Simulator::Schedule (MilliSeconds (10), &CheckT2QueueSize, queue);
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string outputFilePath = ".";
   std::string tcpTypeId = "TcpDctcp";
@@ -277,7 +289,8 @@ int main (int argc, char *argv[])
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("tcpTypeId", "ns-3 TCP TypeId", tcpTypeId);
-  cmd.AddValue ("flowStartupWindow", "startup time window (TCP staggered starts)", flowStartupWindow);
+  cmd.AddValue ("flowStartupWindow", "startup time window (TCP staggered starts)",
+                flowStartupWindow);
   cmd.AddValue ("convergenceTime", "convergence time", convergenceTime);
   cmd.AddValue ("measurementWindow", "measurement window", measurementWindow);
   cmd.AddValue ("enableSwitchEcn", "enable ECN at switches", enableSwitchEcn);
@@ -331,7 +344,6 @@ int main (int argc, char *argv[])
   pointToPointT.SetDeviceAttribute ("DataRate", StringValue ("10Gbps"));
   pointToPointT.SetChannelAttribute ("Delay", StringValue ("10us"));
 
-
   // Create a total of 62 links.
   std::vector<NetDeviceContainer> S1T1;
   S1T1.reserve (10);
@@ -371,21 +383,17 @@ int main (int argc, char *argv[])
   TrafficControlHelper tchRed10;
   // MinTh = 50, MaxTh = 150 recommended in ACM SIGCOMM 2010 DCTCP Paper
   // This yields a target (MinTh) queue depth of 60us at 10 Gb/s
-  tchRed10.SetRootQueueDisc ("ns3::RedQueueDisc",
-                             "LinkBandwidth", StringValue ("10Gbps"),
-                             "LinkDelay", StringValue ("10us"),
-                             "MinTh", DoubleValue (50),
-                             "MaxTh", DoubleValue (150));
+  tchRed10.SetRootQueueDisc ("ns3::RedQueueDisc", "LinkBandwidth", StringValue ("10Gbps"),
+                             "LinkDelay", StringValue ("10us"), "MinTh", DoubleValue (50), "MaxTh",
+                             DoubleValue (150));
   QueueDiscContainer queueDiscs1 = tchRed10.Install (T1T2);
 
   TrafficControlHelper tchRed1;
   // MinTh = 20, MaxTh = 60 recommended in ACM SIGCOMM 2010 DCTCP Paper
   // This yields a target queue depth of 250us at 1 Gb/s
-  tchRed1.SetRootQueueDisc ("ns3::RedQueueDisc",
-                            "LinkBandwidth", StringValue ("1Gbps"),
-                            "LinkDelay", StringValue ("10us"),
-                            "MinTh", DoubleValue (20),
-                            "MaxTh", DoubleValue (60));
+  tchRed1.SetRootQueueDisc ("ns3::RedQueueDisc", "LinkBandwidth", StringValue ("1Gbps"),
+                            "LinkDelay", StringValue ("10us"), "MinTh", DoubleValue (20), "MaxTh",
+                            DoubleValue (60));
   QueueDiscContainer queueDiscs2 = tchRed1.Install (R1T2.Get (1));
   for (std::size_t i = 0; i < 10; i++)
     {
@@ -445,7 +453,7 @@ int main (int argc, char *argv[])
   Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
 
   // Each sender in S2 sends to a receiver in R2
-  std::vector<Ptr<PacketSink> > r2Sinks;
+  std::vector<Ptr<PacketSink>> r2Sinks;
   r2Sinks.reserve (20);
   for (std::size_t i = 0; i < 20; i++)
     {
@@ -459,8 +467,10 @@ int main (int argc, char *argv[])
       sinkApp.Stop (stopTime);
 
       OnOffHelper clientHelper1 ("ns3::TcpSocketFactory", Address ());
-      clientHelper1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper1.SetAttribute ("OnTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper1.SetAttribute ("OffTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
       clientHelper1.SetAttribute ("DataRate", DataRateValue (DataRate ("1Gbps")));
       clientHelper1.SetAttribute ("PacketSize", UintegerValue (1000));
 
@@ -468,13 +478,13 @@ int main (int argc, char *argv[])
       AddressValue remoteAddress (InetSocketAddress (ipR2T2[i].GetAddress (0), port));
       clientHelper1.SetAttribute ("Remote", remoteAddress);
       clientApps1.Add (clientHelper1.Install (S2.Get (i)));
-      clientApps1.Start (i * flowStartupWindow / 20  + clientStartTime + MilliSeconds (i * 5));
+      clientApps1.Start (i * flowStartupWindow / 20 + clientStartTime + MilliSeconds (i * 5));
       clientApps1.Stop (stopTime);
     }
 
   // Each sender in S1 and S3 sends to R1
-  std::vector<Ptr<PacketSink> > s1r1Sinks;
-  std::vector<Ptr<PacketSink> > s3r1Sinks;
+  std::vector<Ptr<PacketSink>> s1r1Sinks;
+  std::vector<Ptr<PacketSink>> s3r1Sinks;
   s1r1Sinks.reserve (10);
   s3r1Sinks.reserve (10);
   for (std::size_t i = 0; i < 20; i++)
@@ -496,8 +506,10 @@ int main (int argc, char *argv[])
       sinkApp.Stop (stopTime);
 
       OnOffHelper clientHelper1 ("ns3::TcpSocketFactory", Address ());
-      clientHelper1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper1.SetAttribute ("OnTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper1.SetAttribute ("OffTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
       clientHelper1.SetAttribute ("DataRate", DataRateValue (DataRate ("1Gbps")));
       clientHelper1.SetAttribute ("PacketSize", UintegerValue (1000));
 
@@ -512,7 +524,8 @@ int main (int argc, char *argv[])
       else
         {
           clientApps1.Add (clientHelper1.Install (S3.Get (i - 10)));
-          clientApps1.Start ((i - 10) * flowStartupWindow / 10 + clientStartTime + MilliSeconds (i * 5));
+          clientApps1.Start ((i - 10) * flowStartupWindow / 10 + clientStartTime
+                             + MilliSeconds (i * 5));
         }
 
       clientApps1.Stop (stopTime);
@@ -542,8 +555,10 @@ int main (int argc, char *argv[])
       s3r1Sinks[i]->TraceConnectWithoutContext ("Rx", MakeBoundCallback (&TraceS3R1Sink, i));
     }
   Simulator::Schedule (flowStartupWindow + convergenceTime, &InitializeCounters);
-  Simulator::Schedule (flowStartupWindow + convergenceTime + measurementWindow, &PrintThroughput, measurementWindow);
-  Simulator::Schedule (flowStartupWindow + convergenceTime + measurementWindow, &PrintFairness, measurementWindow);
+  Simulator::Schedule (flowStartupWindow + convergenceTime + measurementWindow, &PrintThroughput,
+                       measurementWindow);
+  Simulator::Schedule (flowStartupWindow + convergenceTime + measurementWindow, &PrintFairness,
+                       measurementWindow);
   Simulator::Schedule (progressInterval, &PrintProgress, progressInterval);
   Simulator::Schedule (flowStartupWindow + convergenceTime, &CheckT1QueueSize, queueDiscs1.Get (0));
   Simulator::Schedule (flowStartupWindow + convergenceTime, &CheckT2QueueSize, queueDiscs2.Get (0));

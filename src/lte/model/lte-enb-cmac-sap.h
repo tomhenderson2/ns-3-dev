@@ -22,21 +22,21 @@
 #ifndef LTE_ENB_CMAC_SAP_H
 #define LTE_ENB_CMAC_SAP_H
 
-#include <ns3/packet.h>
-#include <ns3/ff-mac-common.h>
 #include <ns3/eps-bearer.h>
+#include <ns3/ff-mac-common.h>
 #include <ns3/lte-common.h>
+#include <ns3/packet.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 class LteMacSapUser;
 
 /**
  * Service Access Point (SAP) offered by the eNB MAC to the eNB RRC
  * See Femto Forum MAC Scheduler Interface Specification v 1.11, Figure 1
  *
- * This is the MAC SAP Provider, i.e., the part of the SAP that contains the MAC methods called by the RRC
+ * This is the MAC SAP Provider, i.e., the part of the SAP that contains the MAC methods called by
+ * the RRC
  */
 class LteEnbCmacSapProvider
 {
@@ -48,8 +48,7 @@ public:
    * @param ulBandwidth
    * @param dlBandwidth
    */
-  virtual void ConfigureMac (uint16_t ulBandwidth,
-                             uint16_t dlBandwidth) = 0;
+  virtual void ConfigureMac (uint16_t ulBandwidth, uint16_t dlBandwidth) = 0;
 
   /**
    * Add UE function
@@ -71,15 +70,15 @@ public:
    */
   struct LcInfo
   {
-    uint16_t rnti;   /**< C-RNTI identifying the UE */
-    uint8_t  lcId;    /**< logical channel identifier */
-    uint8_t  lcGroup; /**< logical channel group */
-    uint8_t  qci;     /**< QoS Class Identifier */
-    bool     isGbr;   /**< true if the bearer is GBR, false if the bearer is NON-GBR */
-    uint64_t mbrUl;   /**< maximum bitrate in uplink */
-    uint64_t mbrDl;   /**< maximum bitrate in downlink */
-    uint64_t gbrUl;   /**< guaranteed bitrate in uplink */
-    uint64_t gbrDl;   /**< guaranteed bitrate in downlink */
+    uint16_t rnti; /**< C-RNTI identifying the UE */
+    uint8_t lcId; /**< logical channel identifier */
+    uint8_t lcGroup; /**< logical channel group */
+    uint8_t qci; /**< QoS Class Identifier */
+    bool isGbr; /**< true if the bearer is GBR, false if the bearer is NON-GBR */
+    uint64_t mbrUl; /**< maximum bitrate in uplink */
+    uint64_t mbrDl; /**< maximum bitrate in downlink */
+    uint64_t gbrUl; /**< guaranteed bitrate in uplink */
+    uint64_t gbrDl; /**< guaranteed bitrate in downlink */
   };
 
   /**
@@ -90,14 +89,12 @@ public:
    */
   virtual void AddLc (LcInfo lcinfo, LteMacSapUser* msu) = 0;
 
-
   /**
    * Reconfigure an existing logical channel
    *
    * \param lcinfo
    */
   virtual void ReconfigureLc (LcInfo lcinfo) = 0;
-
 
   /**
    * release an existing logical channel
@@ -115,11 +112,11 @@ public:
     /**
      * UE id within this cell
      */
-    uint16_t  m_rnti;
+    uint16_t m_rnti;
     /**
      * Transmission mode [1..7] (i.e., SISO, MIMO, etc.)
      */
-    uint8_t   m_transmissionMode;
+    uint8_t m_transmissionMode;
   };
 
   /**
@@ -128,7 +125,6 @@ public:
    * \param params
    */
   virtual void UeUpdateConfigurationReq (UeConfig params) = 0;
-
 
   /**
    * struct defining the RACH configuration of the MAC
@@ -167,16 +163,14 @@ public:
    * \return  the newly allocated random access preamble
    */
   virtual AllocateNcRaPreambleReturnValue AllocateNcRaPreamble (uint16_t rnti) = 0;
-
 };
-
-
 
 /**
  * Service Access Point (SAP) offered by the MAC to the RRC
  * See Femto Forum MAC Scheduler Interface Specification v 1.11, Figure 1
  *
- * This is the MAC SAP User, i.e., the part of the SAP that contains the RRC methods called by the MAC
+ * This is the MAC SAP User, i.e., the part of the SAP that contains the RRC methods called by the
+ * MAC
  */
 class LteEnbCmacSapUser
 {
@@ -207,11 +201,11 @@ public:
     /**
      * UE id within this cell
      */
-    uint16_t  m_rnti;
+    uint16_t m_rnti;
     /**
      * Transmission mode [1..7] (i.e., SISO, MIMO, etc.)
      */
-    uint8_t   m_transmissionMode;
+    uint8_t m_transmissionMode;
   };
 
   /**
@@ -236,13 +230,6 @@ public:
   virtual bool IsRandomAccessCompleted (uint16_t rnti) = 0;
 };
 
-
-
-
-
-
-
 } // namespace ns3
-
 
 #endif // MAC_SAP_H

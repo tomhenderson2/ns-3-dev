@@ -22,11 +22,11 @@
 #define GNUPLOT_H
 
 #include <string>
-#include <vector>
 #include <utility>
+#include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup gnuplot
  *
@@ -38,7 +38,6 @@ namespace ns3 {
 class GnuplotDataset
 {
 public:
-
   /**
    * Reference-counting copy constructor.
    * \param original Original GnuPlotDataset
@@ -48,7 +47,7 @@ public:
   /**
    * Reference-counting destructor.
    */
-  ~GnuplotDataset();
+  ~GnuplotDataset ();
 
   /**
    * Reference-counting assignment operator.
@@ -80,7 +79,6 @@ public:
   void SetExtra (const std::string& extra);
 
 protected:
-
   /// Friend because it accesses m_data and it's virtual functions directly in
   /// GenerateOutput().
   friend class Gnuplot;
@@ -104,7 +102,7 @@ protected:
   /**
    * Reference counted data object.
    */
-  struct Data*  m_data;
+  struct Data* m_data;
 };
 
 /**
@@ -120,7 +118,8 @@ public:
   /**
    * The plotting style to use for this dataset.
    */
-  enum Style {
+  enum Style
+  {
     LINES,
     POINTS,
     LINES_POINTS,
@@ -134,7 +133,8 @@ public:
   /**
    * Whether errorbars should be used for this dataset.
    */
-  enum ErrorBars {
+  enum ErrorBars
+  {
     NONE,
     X,
     Y,
@@ -210,11 +210,11 @@ public:
   void AddEmptyLine ();
 
 private:
-
   /**
    * A point in a 2D plot
    */
-  struct Point {
+  struct Point
+  {
     bool empty; //!< the point is empty
     double x; //!< X coordinate
     double y; //!< Y coordinate
@@ -226,7 +226,7 @@ private:
   typedef std::vector<struct Point> PointSet;
 
   static enum Style m_defaultStyle; //!< default plot style
-  static enum ErrorBars m_defaultErrorBars;  //!< default error bars type
+  static enum ErrorBars m_defaultErrorBars; //!< default error bars type
 
   /// Forward declaration of the internal data class.
   struct Data2d;
@@ -258,7 +258,6 @@ public:
   void SetFunction (const std::string& function);
 
 private:
-
   /// Forward declaration of the internal data class.
   struct Function2d;
 };
@@ -307,11 +306,11 @@ public:
   void AddEmptyLine ();
 
 private:
-
   /**
    * A point in a 3D plot
    */
-  struct Point {
+  struct Point
+  {
     bool empty; //!< the point is empty
     double x; //!< X coordinate
     double y; //!< Y coordinate
@@ -354,7 +353,6 @@ public:
   void SetFunction (const std::string& function);
 
 private:
-
   /// Forward declaration of the internal data class.
   struct Function3d;
 };
@@ -377,7 +375,7 @@ public:
    *        Gnuplot::GenerateOutput to the gnuplot program.
    * \param title title line of the plot page
    */
-  Gnuplot (const std::string& outputFilename="", const std::string& title = "");
+  Gnuplot (const std::string& outputFilename = "", const std::string& title = "");
 
   /**
    * \param outputFilename the name of the file where the rendering of the
@@ -434,7 +432,7 @@ public:
    * \brief Writes gnuplot commands and data values to a single
    * output stream.
    */
-  void GenerateOutput (std::ostream &os);
+  void GenerateOutput (std::ostream& os);
 
   /**
    * \param osControl the output stream on which the relevant gnuplot
@@ -448,9 +446,7 @@ public:
    * \brief Writes gnuplot commands and data values to two
    * different outputs streams.
    */
-  void GenerateOutput (std::ostream &osControl,
-                       std::ostream &osData,
-                       std::string dataFileName);
+  void GenerateOutput (std::ostream& osControl, std::ostream& osData, std::string dataFileName);
 
   /**
    * \param index the index for the data stream in the data file.
@@ -516,7 +512,7 @@ public:
    * \param os the output stream on which the relevant gnuplot commands should
    * be generated.
    */
-  void GenerateOutput (std::ostream &os);
+  void GenerateOutput (std::ostream& os);
 
   /**
    * \param osControl the output stream on which the relevant gnuplot
@@ -527,9 +523,7 @@ public:
    * \param dataFileName the name for the data file that will be
    * written.
    */
-  void GenerateOutput (std::ostream &osControl,
-                       std::ostream &osData,
-                       std::string dataFileName);
+  void GenerateOutput (std::ostream& osControl, std::ostream& osData, std::string dataFileName);
 
 private:
   /// Type of the Gnuplot collection
@@ -538,7 +532,7 @@ private:
   std::string m_outputFilename; //!< Output file name
   std::string m_terminal; //!< Gnuplot "terminal" to use
 
-  Plots       m_plots; //!< Plots in the collection
+  Plots m_plots; //!< Plots in the collection
 };
 
 } // namespace ns3

@@ -21,19 +21,21 @@
  */
 
 #include "ns3/group-mobility-helper.h"
-#include "ns3/mobility-model.h"
-#include "ns3/position-allocator.h"
+
+#include "ns3/config.h"
 #include "ns3/hierarchical-mobility-model.h"
 #include "ns3/log.h"
-#include "ns3/pointer.h"
-#include "ns3/config.h"
-#include "ns3/simulator.h"
+#include "ns3/mobility-model.h"
 #include "ns3/names.h"
+#include "ns3/pointer.h"
+#include "ns3/position-allocator.h"
+#include "ns3/simulator.h"
 #include "ns3/string.h"
+
 #include <iostream>
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("GroupMobilityHelper");
 
 GroupMobilityHelper::GroupMobilityHelper ()
@@ -51,16 +53,12 @@ GroupMobilityHelper::SetReferencePositionAllocator (Ptr<PositionAllocator> alloc
 }
 
 void
-GroupMobilityHelper::SetReferencePositionAllocator (std::string type,
-                                      std::string n1, const AttributeValue &v1,
-                                      std::string n2, const AttributeValue &v2,
-                                      std::string n3, const AttributeValue &v3,
-                                      std::string n4, const AttributeValue &v4,
-                                      std::string n5, const AttributeValue &v5,
-                                      std::string n6, const AttributeValue &v6,
-                                      std::string n7, const AttributeValue &v7,
-                                      std::string n8, const AttributeValue &v8,
-                                      std::string n9, const AttributeValue &v9)
+GroupMobilityHelper::SetReferencePositionAllocator (
+    std::string type, std::string n1, const AttributeValue& v1, std::string n2,
+    const AttributeValue& v2, std::string n3, const AttributeValue& v3, std::string n4,
+    const AttributeValue& v4, std::string n5, const AttributeValue& v5, std::string n6,
+    const AttributeValue& v6, std::string n7, const AttributeValue& v7, std::string n8,
+    const AttributeValue& v8, std::string n9, const AttributeValue& v9)
 {
   ObjectFactory pos;
   pos.SetTypeId (type);
@@ -84,16 +82,12 @@ GroupMobilityHelper::SetMemberPositionAllocator (Ptr<PositionAllocator> allocato
 }
 
 void
-GroupMobilityHelper::SetMemberPositionAllocator (std::string type,
-                                      std::string n1, const AttributeValue &v1,
-                                      std::string n2, const AttributeValue &v2,
-                                      std::string n3, const AttributeValue &v3,
-                                      std::string n4, const AttributeValue &v4,
-                                      std::string n5, const AttributeValue &v5,
-                                      std::string n6, const AttributeValue &v6,
-                                      std::string n7, const AttributeValue &v7,
-                                      std::string n8, const AttributeValue &v8,
-                                      std::string n9, const AttributeValue &v9)
+GroupMobilityHelper::SetMemberPositionAllocator (
+    std::string type, std::string n1, const AttributeValue& v1, std::string n2,
+    const AttributeValue& v2, std::string n3, const AttributeValue& v3, std::string n4,
+    const AttributeValue& v4, std::string n5, const AttributeValue& v5, std::string n6,
+    const AttributeValue& v6, std::string n7, const AttributeValue& v7, std::string n8,
+    const AttributeValue& v8, std::string n9, const AttributeValue& v9)
 {
   ObjectFactory pos;
   pos.SetTypeId (type);
@@ -117,16 +111,12 @@ GroupMobilityHelper::SetReferenceMobilityModel (Ptr<MobilityModel> mobility)
 }
 
 void
-GroupMobilityHelper::SetReferenceMobilityModel (std::string type,
-                                  std::string n1, const AttributeValue &v1,
-                                  std::string n2, const AttributeValue &v2,
-                                  std::string n3, const AttributeValue &v3,
-                                  std::string n4, const AttributeValue &v4,
-                                  std::string n5, const AttributeValue &v5,
-                                  std::string n6, const AttributeValue &v6,
-                                  std::string n7, const AttributeValue &v7,
-                                  std::string n8, const AttributeValue &v8,
-                                  std::string n9, const AttributeValue &v9)
+GroupMobilityHelper::SetReferenceMobilityModel (
+    std::string type, std::string n1, const AttributeValue& v1, std::string n2,
+    const AttributeValue& v2, std::string n3, const AttributeValue& v3, std::string n4,
+    const AttributeValue& v4, std::string n5, const AttributeValue& v5, std::string n6,
+    const AttributeValue& v6, std::string n7, const AttributeValue& v7, std::string n8,
+    const AttributeValue& v8, std::string n9, const AttributeValue& v9)
 {
   NS_LOG_FUNCTION (this << type);
   ObjectFactory mob;
@@ -145,16 +135,12 @@ GroupMobilityHelper::SetReferenceMobilityModel (std::string type,
 }
 
 void
-GroupMobilityHelper::SetMemberMobilityModel (std::string type,
-                                  std::string n1, const AttributeValue &v1,
-                                  std::string n2, const AttributeValue &v2,
-                                  std::string n3, const AttributeValue &v3,
-                                  std::string n4, const AttributeValue &v4,
-                                  std::string n5, const AttributeValue &v5,
-                                  std::string n6, const AttributeValue &v6,
-                                  std::string n7, const AttributeValue &v7,
-                                  std::string n8, const AttributeValue &v8,
-                                  std::string n9, const AttributeValue &v9)
+GroupMobilityHelper::SetMemberMobilityModel (
+    std::string type, std::string n1, const AttributeValue& v1, std::string n2,
+    const AttributeValue& v2, std::string n3, const AttributeValue& v3, std::string n4,
+    const AttributeValue& v4, std::string n5, const AttributeValue& v5, std::string n6,
+    const AttributeValue& v6, std::string n7, const AttributeValue& v7, std::string n8,
+    const AttributeValue& v8, std::string n9, const AttributeValue& v9)
 {
   NS_LOG_FUNCTION (this << type);
   m_memberMobilityFactory.SetTypeId (type);
@@ -191,7 +177,7 @@ GroupMobilityHelper::Install (Ptr<Node> node)
       child->SetPosition (position);
     }
   hierarchical->SetChild (child);
-  NS_LOG_DEBUG ("node="<<node<<", mob="<<hierarchical);
+  NS_LOG_DEBUG ("node=" << node << ", mob=" << hierarchical);
   node->AggregateObject (hierarchical);
 }
 

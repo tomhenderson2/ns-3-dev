@@ -18,21 +18,22 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/node.h"
-#include "ns3/node-list.h"
-#include "ns3/ipv6-list-routing.h"
-#include "ns3/ripng.h"
 #include "ripng-helper.h"
 
-namespace ns3 {
+#include "ns3/ipv6-list-routing.h"
+#include "ns3/node-list.h"
+#include "ns3/node.h"
+#include "ns3/ripng.h"
 
+namespace ns3
+{
 RipNgHelper::RipNgHelper ()
 {
   m_factory.SetTypeId ("ns3::RipNg");
 }
 
-RipNgHelper::RipNgHelper (const RipNgHelper &o)
-  : m_factory (o.m_factory)
+RipNgHelper::RipNgHelper (const RipNgHelper& o)
+    : m_factory (o.m_factory)
 {
   m_interfaceExclusions = o.m_interfaceExclusions;
   m_interfaceMetrics = o.m_interfaceMetrics;
@@ -55,16 +56,17 @@ RipNgHelper::Create (Ptr<Node> node) const
 {
   Ptr<RipNg> ripng = m_factory.Create<RipNg> ();
 
-  std::map<Ptr<Node>, std::set<uint32_t> >::const_iterator it = m_interfaceExclusions.find (node);
+  std::map<Ptr<Node>, std::set<uint32_t>>::const_iterator it = m_interfaceExclusions.find (node);
 
-  if(it != m_interfaceExclusions.end ())
+  if (it != m_interfaceExclusions.end ())
     {
       ripng->SetInterfaceExclusions (it->second);
     }
 
-  std::map< Ptr<Node>, std::map<uint32_t, uint8_t> >::const_iterator iter = m_interfaceMetrics.find (node);
+  std::map<Ptr<Node>, std::map<uint32_t, uint8_t>>::const_iterator iter
+      = m_interfaceMetrics.find (node);
 
-  if(iter != m_interfaceMetrics.end ())
+  if (iter != m_interfaceMetrics.end ())
     {
       std::map<uint32_t, uint8_t>::const_iterator subiter;
       for (subiter = iter->second.begin (); subiter != iter->second.end (); subiter++)
@@ -78,11 +80,10 @@ RipNgHelper::Create (Ptr<Node> node) const
 }
 
 void
-RipNgHelper::Set (std::string name, const AttributeValue &value)
+RipNgHelper::Set (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
-
 
 int64_t
 RipNgHelper::AssignStreams (NodeContainer c, int64_t stream)
@@ -124,7 +125,8 @@ RipNgHelper::AssignStreams (NodeContainer c, int64_t stream)
   return (currentStream - stream);
 }
 
-void RipNgHelper::SetDefaultRouter (Ptr<Node> node, Ipv6Address nextHop, uint32_t interface)
+void
+RipNgHelper::SetDefaultRouter (Ptr<Node> node, Ipv6Address nextHop, uint32_t interface)
 {
   Ptr<Ipv6> ipv6 = node->GetObject<Ipv6> ();
   NS_ASSERT_MSG (ipv6, "Ipv6 not installed on node");
@@ -158,7 +160,7 @@ void RipNgHelper::SetDefaultRouter (Ptr<Node> node, Ipv6Address nextHop, uint32_
 void
 RipNgHelper::ExcludeInterface (Ptr<Node> node, uint32_t interface)
 {
-  std::map< Ptr<Node>, std::set<uint32_t> >::iterator it = m_interfaceExclusions.find (node);
+  std::map<Ptr<Node>, std::set<uint32_t>>::iterator it = m_interfaceExclusions.find (node);
 
   if (it == m_interfaceExclusions.end ())
     {
@@ -173,10 +175,10 @@ RipNgHelper::ExcludeInterface (Ptr<Node> node, uint32_t interface)
     }
 }
 
-void RipNgHelper::SetInterfaceMetric (Ptr<Node> node, uint32_t interface, uint8_t metric)
+void
+RipNgHelper::SetInterfaceMetric (Ptr<Node> node, uint32_t interface, uint8_t metric)
 {
   m_interfaceMetrics[node][interface] = metric;
 }
 
-}
-
+} // namespace ns3

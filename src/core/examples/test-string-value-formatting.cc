@@ -35,8 +35,8 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("TestStringValueFormatting");
 
-namespace {
-
+namespace
+{
 /**
  * \ingroup string-value-formatting
  *
@@ -70,19 +70,21 @@ NS_OBJECT_ENSURE_REGISTERED (FormattingTestObject);
 TypeId
 FormattingTestObject::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FormattingTestObject")
-    .SetParent<Object> ()
-    .AddConstructor<FormattingTestObject> ()
-    .AddAttribute ("OnTime", "A RandomVariableStream used to pick the duration of the 'On' state.",
-                   StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
-                   MakePointerAccessor (&FormattingTestObject::m_testVariable),
-                   MakePointerChecker <RandomVariableStream>())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::FormattingTestObject")
+            .SetParent<Object> ()
+            .AddConstructor<FormattingTestObject> ()
+            .AddAttribute ("OnTime",
+                           "A RandomVariableStream used to pick the duration of the 'On' state.",
+                           StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
+                           MakePointerAccessor (&FormattingTestObject::m_testVariable),
+                           MakePointerChecker<RandomVariableStream> ());
   return tid;
 }
 
 FormattingTestObject::FormattingTestObject ()
-{}
+{
+}
 
 Ptr<RandomVariableStream>
 FormattingTestObject::GetTestVariable (void) const
@@ -105,7 +107,7 @@ public:
    * \param name the attribute
    * \param value the attribute value
    */
-  void SetAttribute (std::string name, const AttributeValue &value);
+  void SetAttribute (std::string name, const AttributeValue& value);
   /**
    * Create an Object as configured by SetAttribute
    * \returns the newly created Object
@@ -122,7 +124,7 @@ FormattingTestObjectHelper::FormattingTestObjectHelper ()
 }
 
 void
-FormattingTestObjectHelper::SetAttribute (std::string name, const AttributeValue &value)
+FormattingTestObjectHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -133,11 +135,10 @@ FormattingTestObjectHelper::CreateFromFactory (void)
   return m_factory.Create ();
 }
 
-}  // unnamed namespace
-
+} // unnamed namespace
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   // CreateObject parsing
   Ptr<FormattingTestObject> obj = CreateObject<FormattingTestObject> ();
@@ -158,34 +159,37 @@ main (int argc, char *argv[])
   uniformStream->GetAttribute ("Max", val);
   NS_ASSERT_MSG (val.Get () == 100, "Maximum not set to 100");
 
-
   // The following malformed values should result in an error exit
   // if uncommented
 
   // Attribute doesn't exist
-  //obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[A=0.]"));
+  // obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[A=0.]"));
   // Missing right bracket
-  //obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0."));
+  // obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0."));
   // Comma delimiter fails
-  //obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.,Max=1.]"));
+  // obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.,Max=1.]"));
   // Incomplete specification
-  //obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=]"));
+  // obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=]"));
   // Incomplete specification
-  //obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max]"));
+  // obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max]"));
 
   // ObjectFactory parsing
   FormattingTestObjectHelper formattingHelper;
-  formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=30.|Max=60.0]"));
+  formattingHelper.SetAttribute ("OnTime",
+                                 StringValue ("ns3::UniformRandomVariable[Min=30.|Max=60.0]"));
   // Attribute doesn't exist
-  //formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[A=0.]"));
+  // formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[A=0.]"));
   // Missing right bracket
-  //formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=30."));
+  // formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=30."));
   // Comma delimiter fails
-  //formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=30.,Max=60.]"));
+  // formattingHelper.SetAttribute ("OnTime", StringValue
+  // ("ns3::UniformRandomVariable[Min=30.,Max=60.]"));
   // Incomplete specification
-  //formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=30.|Max=]"));
+  // formattingHelper.SetAttribute ("OnTime", StringValue
+  // ("ns3::UniformRandomVariable[Min=30.|Max=]"));
   // Incomplete specification
-  //formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=30.|Max]"));
+  // formattingHelper.SetAttribute ("OnTime", StringValue
+  // ("ns3::UniformRandomVariable[Min=30.|Max]"));
 
   // verify that creation occurs correctly
   Ptr<Object> outputObj = formattingHelper.CreateFromFactory ();

@@ -20,8 +20,8 @@
 
 #include "wifi-mac-trailer.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_OBJECT_ENSURE_REGISTERED (WifiMacTrailer);
 
 WifiMacTrailer::WifiMacTrailer ()
@@ -36,10 +36,9 @@ TypeId
 WifiMacTrailer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WifiMacTrailer")
-    .SetParent<Trailer> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<WifiMacTrailer> ()
-  ;
+                          .SetParent<Trailer> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<WifiMacTrailer> ();
   return tid;
 }
 
@@ -50,7 +49,7 @@ WifiMacTrailer::GetInstanceTypeId (void) const
 }
 
 void
-WifiMacTrailer::Print (std::ostream &os) const
+WifiMacTrailer::Print (std::ostream& os) const
 {
 }
 
@@ -73,4 +72,4 @@ WifiMacTrailer::Deserialize (Buffer::Iterator start)
   return WIFI_MAC_FCS_LENGTH;
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -20,7 +20,6 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-
 /*
  *This file does not contain all MAC messages, the rest of MAC messages have
  *This been categorized as DL and UL messages and are placed in
@@ -30,11 +29,12 @@
 #ifndef MANAGEMENT_MESSAGE_TYPE_H
 #define MANAGEMENT_MESSAGE_TYPE_H
 
-#include <stdint.h>
 #include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  * Mac Management messages
@@ -86,10 +86,11 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_type; ///< type
 };
@@ -98,25 +99,25 @@ private:
 
 #endif /* MANAGEMENT_MESSAGE_TYPE_H */
 
-
 // ---------------------------------------------------------------------
 
 #ifndef RNG_RSP_H
 #define RNG_RSP_H
 
-#include <stdint.h>
+#include "cid.h"
 #include "ns3/header.h"
 #include "ns3/mac48-address.h"
 #include "service-flow.h"
-#include "cid.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  * This class implements the ranging response message described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 6.3.2.3.6 Ranging response (RNG-RSP) message, page 50
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 6.3.2.3.6 Ranging response (RNG-RSP) message, page 50
  */
 class RngRsp : public Header
 {
@@ -130,17 +131,17 @@ public:
    */
   void SetTimingAdjust (uint32_t timingAdjust);
   /**
-   *  \brief set the relative change in transmission power level that the SS should make in order that
-   * transmissions arrive at the BS at the desired power. When subchannelization is employed, the
-   * subscriber shall interpret the power offset adjustment as a required change to the transmitted power
-   * density.
-   * \param powerLevelAdjust the relative change in transmission power level
+   *  \brief set the relative change in transmission power level that the SS should make in order
+   * that transmissions arrive at the BS at the desired power. When subchannelization is employed,
+   * the subscriber shall interpret the power offset adjustment as a required change to the
+   * transmitted power density. \param powerLevelAdjust the relative change in transmission power
+   * level
    */
   void SetPowerLevelAdjust (uint8_t powerLevelAdjust);
   /**
-   * \brief set the relative change in transmission frequency that the SS should take in order to better match
-   * the BS. This is fine-frequency adjustment within a channel, not reassignment to a different channel
-   * \param offsetFreqAdjust
+   * \brief set the relative change in transmission frequency that the SS should take in order to
+   * better match the BS. This is fine-frequency adjustment within a channel, not reassignment to a
+   * different channel \param offsetFreqAdjust
    */
   void SetOffsetFreqAdjust (uint32_t offsetFreqAdjust);
   /**
@@ -149,8 +150,8 @@ public:
    */
   void SetRangStatus (uint8_t rangStatus);
   /**
-   * \brief set the Center frequency, in kHz, of new downlink channel where the SS should redo initial ranging.
-   * \param dlFreqOverride the Center frequency in kHz
+   * \brief set the Center frequency, in kHz, of new downlink channel where the SS should redo
+   * initial ranging. \param dlFreqOverride the Center frequency in kHz
    */
   void SetDlFreqOverride (uint32_t dlFreqOverride);
   /**
@@ -201,20 +202,21 @@ public:
    */
   void SetRangSubchnl (uint8_t rangSubchnl);
   /**
-   * \return Tx timing offset adjustment (signed 32-bit). The time required to advance SS transmission so frames
-   *  arrive at the expected time instance at the BS.
+   * \return Tx timing offset adjustment (signed 32-bit). The time required to advance SS
+   * transmission so frames arrive at the expected time instance at the BS.
    */
   uint32_t GetTimingAdjust (void) const;
   /**
    *  \return the relative change in transmission power level that the SS should take in order that
    * transmissions arrive at the BS at the desired power. When subchannelization is employed, the
-   * subscriber shall interpret the power offset adjustment as a required change to the transmitted power
-   * density.
+   * subscriber shall interpret the power offset adjustment as a required change to the transmitted
+   * power density.
    */
   uint8_t GetPowerLevelAdjust (void) const;
   /**
-   * \return the relative change in transmission frequency that the SS should take in order to better match
-   * the BS. This is fine-frequency adjustment within a channel, not reassignment to a different channel.
+   * \return the relative change in transmission frequency that the SS should take in order to
+   * better match the BS. This is fine-frequency adjustment within a channel, not reassignment to a
+   * different channel.
    */
   uint32_t GetOffsetFreqAdjust (void) const;
   /**
@@ -222,7 +224,8 @@ public:
    */
   uint8_t GetRangStatus (void) const;
   /**
-   * \return Center frequency, in kHz, of new downlink channel where the SS should redo initial ranging.
+   * \return Center frequency, in kHz, of new downlink channel where the SS should redo initial
+   * ranging.
    */
   uint32_t GetDlFreqOverride (void) const;
   /**
@@ -230,7 +233,8 @@ public:
    */
   uint8_t GetUlChnlIdOverride (void) const;
   /**
-   * \return DlOperBurstProfile: This parameter is sent in response to the RNG-REQ Requested Downlink Burst Profile parameter
+   * \return DlOperBurstProfile: This parameter is sent in response to the RNG-REQ Requested
+   * Downlink Burst Profile parameter
    */
   uint16_t GetDlOperBurstProfile (void) const;
   /**
@@ -272,32 +276,34 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
 
   // TLV Encoded Information
 
   /**
-   * Tx timing offset adjustment (signed 32-bit). The time required to advance SS transmission so frames
-   * arrive at the expected time instance at the BS.
+   * Tx timing offset adjustment (signed 32-bit). The time required to advance SS transmission so
+   * frames arrive at the expected time instance at the BS.
    */
   uint32_t m_timingAdjust;
 
   /**
    * Specifies the relative change in transmission power level that the SS is to make in order that
    * transmissions arrive at the BS at the desired power. When subchannelization is employed, the
-   * subscriber shall interpret the power offset adjustment as a required change to the transmitted power
-   * density.
+   * subscriber shall interpret the power offset adjustment as a required change to the transmitted
+   * power density.
    */
   uint8_t m_powerLevelAdjust;
 
   /**
-   * Specifies the relative change in transmission frequency that the SS is to make in order to better match
-   * the BS. This is fine-frequency adjustment within a channel, not reassignment to a different channel.
+   * Specifies the relative change in transmission frequency that the SS is to make in order to
+   * better match the BS. This is fine-frequency adjustment within a channel, not reassignment to a
+   * different channel.
    */
   uint32_t m_offsetFreqAdjust;
 
@@ -310,15 +316,16 @@ private:
   uint32_t m_dlFreqOverride;
 
   /**
-   * Licensed bands: The identifier of the uplink channel with which the SS is to redo initial ranging (not
-   * used with PHYs without channelized uplinks).
+   * Licensed bands: The identifier of the uplink channel with which the SS is to redo initial
+   * ranging (not used with PHYs without channelized uplinks).
    */
   uint8_t m_ulChnlIdOverride;
 
   /**
    * This parameter is sent in response to the RNG-REQ Requested Downlink Burst Profile parameter.
    * Byte 0: Specifies the least robust DIUC that may be used by the BS for transmissions to the SS.
-   * Byte 1: Configuration Change Count value of DCD defining the burst profile associated with DIUC.
+   * Byte 1: Configuration Change Count value of DCD defining the burst profile associated with
+   * DIUC.
    */
   uint16_t m_dlOperBurstProfile;
 
@@ -334,14 +341,14 @@ private:
   uint32_t m_frameNumber;
 
   /**
-   * Initial Ranging opportunity (1–255) in which the associated RNG_REQ message was detected by the BS.
-   * Usage is mutually exclusive with SS MAC Address
+   * Initial Ranging opportunity (1–255) in which the associated RNG_REQ message was detected by the
+   * BS. Usage is mutually exclusive with SS MAC Address
    */
   uint8_t m_initRangOppNumber;
 
   /**
-   * Used to indicate the OFDM subchannel reference that was used to transmit the initial ranging message
-   * (OFDM with subchannelization).
+   * Used to indicate the OFDM subchannel reference that was used to transmit the initial ranging
+   * message (OFDM with subchannelization).
    */
   uint8_t m_rangSubchnl;
 };
@@ -355,20 +362,22 @@ private:
 #ifndef DSA_REQ_H
 #define DSA_REQ_H
 
-#include <stdint.h>
-#include "ns3/header.h"
-#include "ns3/buffer.h"
 #include "cid.h"
+#include "ns3/buffer.h"
+#include "ns3/header.h"
 #include "service-flow.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 class serviceFlow;
 
 /**
  * \ingroup wimax
  * This class implements the DSA-REQ message described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 6.3.2.3.10 DSA-REQ message, page 62
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 6.3.2.3.10 DSA-REQ message, page 62
  */
 class DsaReq : public Header
 {
@@ -427,7 +436,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -449,18 +458,19 @@ private:
 #ifndef DSA_RSP_H
 #define DSA_RSP_H
 
-#include <stdint.h>
-#include "ns3/header.h"
-#include "ns3/buffer.h"
 #include "cid.h"
+#include "ns3/buffer.h"
+#include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  * This class implements the DSA-RSP message described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 6.3.2.3.11 DSA-RSP message, page 63
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 6.3.2.3.11 DSA-RSP message, page 63
  *
  * \verbatim
  *   0             7             15            23
@@ -534,10 +544,11 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint16_t m_transactionId; ///< transaction ID
   uint8_t m_confirmationCode; ///< confirmation code
@@ -545,7 +556,6 @@ private:
   ServiceFlow m_serviceFlow; ///< service flow
   uint32_t m_sfid; ///< SFID
   Cid m_cid; ///< CID
-
 };
 
 } // namespace ns3
@@ -557,21 +567,21 @@ private:
 #ifndef DSA_ACK_H
 #define DSA_ACK_H
 
-#include <stdint.h>
-#include "ns3/header.h"
 #include "ns3/buffer.h"
+#include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  * This class implements the DSA-ACK message described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 6.3.2.3.12 DSA-ACK message, page 64
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 6.3.2.3.12 DSA-ACK message, page 64
  */
 class DsaAck : public Header
 {
-
 public:
   DsaAck (void);
   ~DsaAck (void);
@@ -609,10 +619,11 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint16_t m_transactionId; ///< transaction ID
   uint8_t m_confirmationCode; ///< confirmation code
@@ -627,17 +638,19 @@ private:
 #ifndef RNG_REQ_H
 #define RNG_REQ_H
 
-#include <stdint.h>
 #include "ns3/header.h"
 #include "ns3/mac48-address.h"
 #include "service-flow.h"
 
-namespace ns3 {
+#include <stdint.h>
 
+namespace ns3
+{
 /**
  * \ingroup wimax
  * This class implements the ranging request message described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems"
  */
 class RngReq : public Header
 {
@@ -688,12 +701,13 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   /// Print debug function
   void PrintDebug (void) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
 
@@ -706,4 +720,3 @@ private:
 } // namespace ns3
 
 #endif /* RNG_REQ_H */
-

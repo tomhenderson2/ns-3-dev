@@ -18,12 +18,12 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/config-store.h"
+#include "ns3/core-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+
 #include <ns3/buildings-helper.h>
 //#include "ns3/gtk-config-store.h"
 
@@ -58,19 +58,23 @@ ChangePosition (Ptr<Node> node)
       pos.x = 5.0;
     }
   SetPosition (node, pos);
-
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
 
   // to save a template default attribute file run it like this:
-  // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s --ns3::ConfigStore::Filename=input-defaults.txt --ns3::ConfigStore::Mode=Save --ns3::ConfigStore::FileFormat=RawText"
+  // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s
+  // --ns3::ConfigStore::Filename=input-defaults.txt --ns3::ConfigStore::Mode=Save
+  // --ns3::ConfigStore::FileFormat=RawText"
   //
   // to load a previously created default attribute file
-  // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s --ns3::ConfigStore::Filename=input-defaults.txt --ns3::ConfigStore::Mode=Load --ns3::ConfigStore::FileFormat=RawText"
+  // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s
+  // --ns3::ConfigStore::Filename=input-defaults.txt --ns3::ConfigStore::Mode=Load
+  // --ns3::ConfigStore::FileFormat=RawText"
 
   ConfigStore inputConfig;
   inputConfig.ConfigureDefaults ();
@@ -81,7 +85,7 @@ int main (int argc, char *argv[])
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   // Uncomment to enable logging
-  //lteHelper->EnableLogComponents ();
+  // lteHelper->EnableLogComponents ();
 
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
@@ -101,14 +105,14 @@ int main (int argc, char *argv[])
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
   NetDeviceContainer ueDevs;
-//   lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
+  //   lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
   lteHelper->SetSchedulerType ("ns3::PfFfMacScheduler");
   lteHelper->SetSchedulerAttribute ("CqiTimerThreshold", UintegerValue (3));
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
-  lteHelper->EnableRlcTraces();
-  lteHelper->EnableMacTraces();
+  lteHelper->EnableRlcTraces ();
+  lteHelper->EnableMacTraces ();
 
   // Attach a UE to a eNB
   lteHelper->Attach (ueDevs, enbDevs.Get (0));
@@ -121,13 +125,12 @@ int main (int argc, char *argv[])
   EpsBearer bearer (q);
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
 
-
   Simulator::Stop (Seconds (0.030));
 
   Simulator::Run ();
 
-  //GtkConfigStore config;
-  //config.ConfigureAttributes ();
+  // GtkConfigStore config;
+  // config.ConfigureAttributes ();
 
   Simulator::Destroy ();
   return 0;

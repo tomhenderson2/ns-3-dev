@@ -26,13 +26,13 @@
  * ns3::EventGarbageCollector implementation.
  */
 
-namespace ns3 {
-
-
+namespace ns3
+{
 EventGarbageCollector::EventGarbageCollector ()
-  : m_nextCleanupSize (CHUNK_INIT_SIZE),
-    m_events ()
-{}
+    : m_nextCleanupSize (CHUNK_INIT_SIZE)
+    , m_events ()
+{
+}
 
 void
 EventGarbageCollector::Track (EventId event)
@@ -47,8 +47,7 @@ EventGarbageCollector::Track (EventId event)
 void
 EventGarbageCollector::Grow ()
 {
-  m_nextCleanupSize += (m_nextCleanupSize < CHUNK_MAX_SIZE ?
-                        m_nextCleanupSize : CHUNK_MAX_SIZE);
+  m_nextCleanupSize += (m_nextCleanupSize < CHUNK_MAX_SIZE ? m_nextCleanupSize : CHUNK_MAX_SIZE);
 }
 
 void
@@ -89,7 +88,6 @@ EventGarbageCollector::Cleanup ()
     }
 }
 
-
 EventGarbageCollector::~EventGarbageCollector ()
 {
   for (auto event : m_events)
@@ -99,5 +97,3 @@ EventGarbageCollector::~EventGarbageCollector ()
 }
 
 } // namespace ns3
-
-

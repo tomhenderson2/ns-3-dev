@@ -19,12 +19,13 @@
  * Author: Valerio Sartini (valesar@gmail.com)
  */
 
-#include "ns3/object.h"
 #include "ns3/topology-reader-helper.h"
+
 #include "ns3/inet-topology-reader.h"
+#include "ns3/log.h"
+#include "ns3/object.h"
 #include "ns3/orbis-topology-reader.h"
 #include "ns3/rocketfuel-topology-reader.h"
-#include "ns3/log.h"
 
 /**
  * \file
@@ -32,8 +33,8 @@
  * ns3::TopologyHelper implementation.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("TopologyReaderHelper");
 
 TopologyReaderHelper::TopologyReaderHelper ()
@@ -52,7 +53,6 @@ TopologyReaderHelper::SetFileType (const std::string fileType)
 {
   m_fileType = fileType;
 }
-
 
 Ptr<TopologyReader>
 TopologyReaderHelper::GetTopologyReader ()
@@ -86,7 +86,5 @@ TopologyReaderHelper::GetTopologyReader ()
     }
   return m_inputModel;
 }
-
-
 
 } // namespace ns3

@@ -18,13 +18,15 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include <iostream>
 #include "bit-deserializer.h"
-#include "ns3/log.h"
+
 #include "ns3/abort.h"
+#include "ns3/log.h"
 
-namespace ns3 {
+#include <iostream>
 
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("BitDeserializer");
 
 BitDeserializer::BitDeserializer ()
@@ -33,14 +35,16 @@ BitDeserializer::BitDeserializer ()
   m_deserializing = false;
 }
 
-void BitDeserializer::PushBytes (std::vector<uint8_t> bytes)
+void
+BitDeserializer::PushBytes (std::vector<uint8_t> bytes)
 {
   NS_LOG_FUNCTION (this << bytes);
   NS_ABORT_MSG_IF (m_deserializing, "Can't add bytes after deserialization started");
   m_bytesBlob.insert (m_bytesBlob.end (), bytes.begin (), bytes.end ());
 }
 
-void BitDeserializer::PushBytes (uint8_t* bytes, uint32_t size)
+void
+BitDeserializer::PushBytes (uint8_t* bytes, uint32_t size)
 {
   NS_LOG_FUNCTION (this << bytes << size);
   NS_ABORT_MSG_IF (m_deserializing, "Can't add bytes after deserialization started");
@@ -50,14 +54,16 @@ void BitDeserializer::PushBytes (uint8_t* bytes, uint32_t size)
     }
 }
 
-void BitDeserializer::PushByte (uint8_t byte)
+void
+BitDeserializer::PushByte (uint8_t byte)
 {
   NS_LOG_FUNCTION (this << +byte);
   NS_ABORT_MSG_IF (m_deserializing, "Can't add bytes after deserialization started");
   m_bytesBlob.push_back (byte);
 }
 
-uint64_t BitDeserializer::GetBits (uint8_t size)
+uint64_t
+BitDeserializer::GetBits (uint8_t size)
 {
   NS_LOG_FUNCTION (this << +size);
   uint8_t result = 0;
@@ -75,7 +81,8 @@ uint64_t BitDeserializer::GetBits (uint8_t size)
   return result;
 }
 
-void BitDeserializer::PrepareDeserialization ()
+void
+BitDeserializer::PrepareDeserialization ()
 {
   NS_LOG_FUNCTION (this);
   if (m_deserializing == false)

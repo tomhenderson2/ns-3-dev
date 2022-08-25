@@ -23,8 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 /**
  * \ingroup energy
  *
@@ -94,7 +94,6 @@ public:
   virtual ~LinearWifiTxCurrentModel ();
 
   double CalcTxCurrent (double txPowerDbm) const;
-
 
 private:
   double m_eta; ///< ETA

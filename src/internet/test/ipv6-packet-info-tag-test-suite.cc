@@ -22,36 +22,36 @@
 // Unit tests
 //-----------------------------------------------------------------------------
 
-#include "ns3/test.h"
-#include "ns3/ipv6-address.h"
-#include "ns3/ipv6-packet-info-tag.h"
-#include "ns3/log.h"
 #include "ns3/abort.h"
 #include "ns3/attribute.h"
-#include "ns3/simple-net-device.h"
+#include "ns3/boolean.h"
+#include "ns3/icmpv6-l4-protocol.h"
+#include "ns3/inet6-socket-address.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv6-address.h"
+#include "ns3/ipv6-interface.h"
+#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/ipv6-list-routing.h"
+#include "ns3/ipv6-packet-info-tag.h"
+#include "ns3/ipv6-raw-socket-factory.h"
+#include "ns3/ipv6-static-routing.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
 #include "ns3/object-factory.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
+#include "ns3/test.h"
+#include "ns3/traffic-control-layer.h"
 #include "ns3/udp-socket-factory.h"
 #include "ns3/udp-socket.h"
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/ipv6-raw-socket-factory.h"
-#include "ns3/ipv6-interface.h"
-#include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/ipv6-static-routing.h"
-#include "ns3/ipv6-list-routing.h"
-#include "ns3/inet6-socket-address.h"
-#include "ns3/simulator.h"
 #include "ns3/uinteger.h"
-#include "ns3/boolean.h"
-#include "ns3/node.h"
-#include "ns3/traffic-control-layer.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/simple-net-device-helper.h"
 
 using namespace ns3;
 
-//static void
-//AddInternetStack (Ptr<Node> node)
+// static void
+// AddInternetStack (Ptr<Node> node)
 //{
 //  Ptr<Ipv6L3Protocol> ipv6 = CreateObject<Ipv6L3Protocol> ();
 //  Ptr<Icmpv6L4Protocol> icmpv6 = CreateObject<Icmpv6L4Protocol> ();
@@ -85,6 +85,7 @@ class Ipv6PacketInfoTagTest : public TestCase
 {
 public:
   Ipv6PacketInfoTagTest ();
+
 private:
   virtual void DoRun (void);
   /**
@@ -101,7 +102,7 @@ private:
 };
 
 Ipv6PacketInfoTagTest::Ipv6PacketInfoTagTest ()
-  : TestCase ("Ipv6PacketInfoTagTest")
+    : TestCase ("Ipv6PacketInfoTagTest")
 {
 }
 
@@ -127,8 +128,7 @@ Ipv6PacketInfoTagTest::DoSendData (Ptr<Socket> socket, std::string to)
   Address realTo = Inet6SocketAddress (Ipv6Address (to.c_str ()), 200);
   if (DynamicCast<UdpSocket> (socket))
     {
-      NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                             123, "100");
+      NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
     }
   // Should only Ipv6RawSock
   else
@@ -159,8 +159,8 @@ Ipv6PacketInfoTagTest::DoRun (void)
   icmpv6->SetAttribute ("DAD", BooleanValue (false));
 
   uint32_t index = ipv6->AddInterface (device);
-  Ipv6InterfaceAddress ifaceAddr1 = Ipv6InterfaceAddress (Ipv6Address ("2000:1000:0:2000::1"),
-                                                          Ipv6Prefix (64));
+  Ipv6InterfaceAddress ifaceAddr1
+      = Ipv6InterfaceAddress (Ipv6Address ("2000:1000:0:2000::1"), Ipv6Prefix (64));
   ipv6->AddAddress (index, ifaceAddr1);
   ipv6->SetMetric (index, 1);
   ipv6->SetUp (index);
@@ -173,8 +173,8 @@ Ipv6PacketInfoTagTest::DoRun (void)
   icmpv6->SetAttribute ("DAD", BooleanValue (false));
 
   index = ipv6->AddInterface (device2);
-  Ipv6InterfaceAddress ifaceAddr2 = Ipv6InterfaceAddress (Ipv6Address ("2000:1000:0:2000::2"),
-                                                          Ipv6Prefix (64));
+  Ipv6InterfaceAddress ifaceAddr2
+      = Ipv6InterfaceAddress (Ipv6Address ("2000:1000:0:2000::2"), Ipv6Prefix (64));
   ipv6->AddAddress (index, ifaceAddr2);
   ipv6->SetMetric (index, 1);
   ipv6->SetUp (index);
@@ -182,7 +182,7 @@ Ipv6PacketInfoTagTest::DoRun (void)
   // ipv6 w rawsocket
   Ptr<SocketFactory> factory = node0->GetObject<SocketFactory> (Ipv6RawSocketFactory::GetTypeId ());
   Ptr<Socket> socket = factory->CreateSocket ();
-  Inet6SocketAddress local =  Inet6SocketAddress (Ipv6Address::GetAny (), 0);
+  Inet6SocketAddress local = Inet6SocketAddress (Ipv6Address::GetAny (), 0);
   socket->SetAttribute ("Protocol", UintegerValue (Ipv6Header::IPV6_ICMPV6));
   socket->Bind (local);
   socket->SetRecvPktInfo (true);
@@ -193,20 +193,20 @@ Ipv6PacketInfoTagTest::DoRun (void)
                                   &Ipv6PacketInfoTagTest::DoSendData, this, socket, "::1");
   Simulator::Run ();
 
-  Ptr<SocketFactory> factory2 = node1->GetObject<SocketFactory> (Ipv6RawSocketFactory::GetTypeId ());
+  Ptr<SocketFactory> factory2
+      = node1->GetObject<SocketFactory> (Ipv6RawSocketFactory::GetTypeId ());
   Ptr<Socket> socket2 = factory2->CreateSocket ();
   std::stringstream dst;
   dst << ifaceAddr1.GetAddress ();
   Simulator::ScheduleWithContext (socket2->GetNode ()->GetId (), Seconds (0),
-                                  &Ipv6PacketInfoTagTest::DoSendData, this, socket,
-                                  dst.str ());
+                                  &Ipv6PacketInfoTagTest::DoSendData, this, socket, dst.str ());
   Simulator::Run ();
 
 #ifdef UDP6_SUPPORTED
   // IPv6 test
   factory = node0->GetObject<SocketFactory> (UdpSocketFactory::GetTypeId ());
   socket = factory->CreateSocket ();
-  local =  Inet6SocketAddress (Ipv6Address::GetAny (), 200);
+  local = Inet6SocketAddress (Ipv6Address::GetAny (), 200);
   socket->Bind (local);
   socket->SetRecvPktInfo (true);
   socket->SetRecvCallback (MakeCallback (&Ipv6PacketInfoTagTest::RxCb, this));
@@ -222,7 +222,7 @@ Ipv6PacketInfoTagTest::DoRun (void)
                                   &Ipv6PacketInfoTagTest::DoSendData, this, socket, "10.1.1.1");
   Simulator::Run ();
 
-#endif  // UDP6_SUPPORTED
+#endif // UDP6_SUPPORTED
 
   Simulator::Destroy ();
   // IPv6 test
@@ -238,11 +238,12 @@ class Ipv6PacketInfoTagTestSuite : public TestSuite
 {
 public:
   Ipv6PacketInfoTagTestSuite ();
+
 private:
 };
 
 Ipv6PacketInfoTagTestSuite::Ipv6PacketInfoTagTestSuite ()
-  : TestSuite ("ipv6-packet-info-tag", UNIT)
+    : TestSuite ("ipv6-packet-info-tag", UNIT)
 {
   AddTestCase (new Ipv6PacketInfoTagTest (), TestCase::QUICK);
 }

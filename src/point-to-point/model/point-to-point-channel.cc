@@ -17,14 +17,15 @@
  */
 
 #include "point-to-point-channel.h"
-#include "point-to-point-net-device.h"
-#include "ns3/trace-source-accessor.h"
+
+#include "ns3/log.h"
 #include "ns3/packet.h"
 #include "ns3/simulator.h"
-#include "ns3/log.h"
+#include "ns3/trace-source-accessor.h"
+#include "point-to-point-net-device.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 NS_LOG_COMPONENT_DEFINE ("PointToPointChannel");
 
 NS_OBJECT_ENSURE_REGISTERED (PointToPointChannel);
@@ -32,32 +33,30 @@ NS_OBJECT_ENSURE_REGISTERED (PointToPointChannel);
 TypeId
 PointToPointChannel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PointToPointChannel")
-    .SetParent<Channel> ()
-    .SetGroupName ("PointToPoint")
-    .AddConstructor<PointToPointChannel> ()
-    .AddAttribute ("Delay", "Propagation delay through the channel",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&PointToPointChannel::m_delay),
-                   MakeTimeChecker ())
-    .AddTraceSource ("TxRxPointToPoint",
-                     "Trace source indicating transmission of packet "
-                     "from the PointToPointChannel, used by the Animation "
-                     "interface.",
-                     MakeTraceSourceAccessor (&PointToPointChannel::m_txrxPointToPoint),
-                     "ns3::PointToPointChannel::TxRxAnimationCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PointToPointChannel")
+            .SetParent<Channel> ()
+            .SetGroupName ("PointToPoint")
+            .AddConstructor<PointToPointChannel> ()
+            .AddAttribute ("Delay", "Propagation delay through the channel",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&PointToPointChannel::m_delay), MakeTimeChecker ())
+            .AddTraceSource ("TxRxPointToPoint",
+                             "Trace source indicating transmission of packet "
+                             "from the PointToPointChannel, used by the Animation "
+                             "interface.",
+                             MakeTraceSourceAccessor (&PointToPointChannel::m_txrxPointToPoint),
+                             "ns3::PointToPointChannel::TxRxAnimationCallback");
   return tid;
 }
 
 //
 // By default, you get a channel that
 // has an "infitely" fast transmission speed and zero delay.
-PointToPointChannel::PointToPointChannel()
-  :
-    Channel (),
-    m_delay (Seconds (0.)),
-    m_nDevices (0)
+PointToPointChannel::PointToPointChannel ()
+    : Channel ()
+    , m_delay (Seconds (0.))
+    , m_nDevices (0)
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -70,10 +69,10 @@ PointToPointChannel::Attach (Ptr<PointToPointNetDevice> device)
   NS_ASSERT (device);
 
   m_link[m_nDevices++].m_src = device;
-//
-// If we have both devices connected to the channel, then finish introducing
-// the two halves and set the links to IDLE.
-//
+  //
+  // If we have both devices connected to the channel, then finish introducing
+  // the two halves and set the links to IDLE.
+  //
   if (m_nDevices == N_DEVICES)
     {
       m_link[0].m_dst = m_link[1].m_src;
@@ -84,10 +83,8 @@ PointToPointChannel::Attach (Ptr<PointToPointNetDevice> device)
 }
 
 bool
-PointToPointChannel::TransmitStart (
-  Ptr<const Packet> p,
-  Ptr<PointToPointNetDevice> src,
-  Time txTime)
+PointToPointChannel::TransmitStart (Ptr<const Packet> p, Ptr<PointToPointNetDevice> src,
+                                    Time txTime)
 {
   NS_LOG_FUNCTION (this << p << src);
   NS_LOG_LOGIC ("UID is " << p->GetUid () << ")");
@@ -97,9 +94,8 @@ PointToPointChannel::TransmitStart (
 
   uint32_t wire = src == m_link[0].m_src ? 0 : 1;
 
-  Simulator::ScheduleWithContext (m_link[wire].m_dst->GetNode ()->GetId (),
-                                  txTime + m_delay, &PointToPointNetDevice::Receive,
-                                  m_link[wire].m_dst, p->Copy ());
+  Simulator::ScheduleWithContext (m_link[wire].m_dst->GetNode ()->GetId (), txTime + m_delay,
+                                  &PointToPointNetDevice::Receive, m_link[wire].m_dst, p->Copy ());
 
   // Call the tx anim callback on the net device
   m_txrxPointToPoint (p, src, m_link[wire].m_dst, txTime, txTime + m_delay);
