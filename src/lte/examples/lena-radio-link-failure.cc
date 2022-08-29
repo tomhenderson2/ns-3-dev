@@ -531,9 +531,9 @@ main (int argc, char *argv[])
   Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/LteUeRrc/RandomAccessError",
                                  MakeCallback (&NotifyRandomAccessErrorUe));
   Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionTimeout",
-                                   MakeCallback (&NotifyConnectionTimeoutUe));
+                                 MakeCallback (&NotifyConnectionTimeoutUe));
   Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/$ns3::LteUeNetDevice/ComponentCarrierMapUe/*/LteUeMac/RaResponseTimeout",
-                                   MakeCallback (&NotifyRaResponseTimeoutUe));
+                                 MakeCallback (&NotifyRaResponseTimeoutUe));
 
   //Trace sink for the packet sink of UE
   std::ostringstream oss;

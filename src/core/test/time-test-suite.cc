@@ -99,7 +99,7 @@ private:
    * \param msg Error message to print if test fails
    */
   template<typename T>
-  void TestDivision(Time t, Time expected, T val, const std::string& msg);
+  void TestDivision (Time t, Time expected, T val, const std::string& msg);
 
   /**
    * Test dividing a Time instance by various integer types
@@ -210,21 +210,21 @@ TimeSimpleTestCase::DoTeardown (void)
 template<typename T>
 void
 TimeSimpleTestCase::TestMultiplication (Time t, Time expected, T val,
-                                       const std::string& msg)
+                                        const std::string& msg)
 
 {
   using TestEntry = std::tuple<Time, std::string>;
   std::array<TestEntry, 2> TESTS{
-      std::make_tuple (t * val, "Test Time * value: "),
-      std::make_tuple (val * t, "Test Time * value: ")
+    std::make_tuple (t * val, "Test Time * value: "),
+    std::make_tuple (val * t, "Test Time * value: ")
   };
 
   for (auto test: TESTS )
-  {
-    std::string errMsg = std::get<1> (test) + msg;
+    {
+      std::string errMsg = std::get<1> (test) + msg;
 
-    NS_TEST_ASSERT_MSG_EQ (std::get<0> (test), expected, errMsg);
-  }
+      NS_TEST_ASSERT_MSG_EQ (std::get<0> (test), expected, errMsg);
+    }
 }
 
 void
@@ -238,22 +238,22 @@ TimeSimpleTestCase::TestMultiplicationByIntegerTypes ()
 
   TestMultiplication (t, expected, static_cast<char> (scale), "Multiplication by char");
   TestMultiplication (t, expected, static_cast<unsigned char> (scale),
-                     "Multiplication by unsigned char");
+                      "Multiplication by unsigned char");
   TestMultiplication (t, expected, static_cast<short> (scale), "Multiplication by short");
   TestMultiplication (t, expected, static_cast<unsigned short> (scale),
-                     "Multiplication by unsigned short");
+                      "Multiplication by unsigned short");
   TestMultiplication (t, expected, static_cast<int> (scale), "Multiplication by int");
   TestMultiplication (t, expected, static_cast<unsigned int> (scale),
-                     "Multiplication by unsigned int");
+                      "Multiplication by unsigned int");
   TestMultiplication (t, expected, static_cast<long> (scale), "Multiplication by long");
   TestMultiplication (t, expected, static_cast<unsigned long> (scale),
-                     "Multiplication by unsigned long");
+                      "Multiplication by unsigned long");
   TestMultiplication (t, expected, static_cast<long long> (scale),
-                     "Multiplication by long long");
+                      "Multiplication by long long");
   TestMultiplication (t, expected, static_cast<unsigned long long> (scale),
-                     "Multiplication by unsigned long long");
+                      "Multiplication by unsigned long long");
   TestMultiplication (t, expected, static_cast<std::size_t> (scale),
-                     "Multiplication by size_t");
+                      "Multiplication by size_t");
 
   int64x64_t scale64 = 100;
   TestMultiplication (t, expected, scale64, "Multiplication by int64x64_t");
@@ -270,7 +270,7 @@ TimeSimpleTestCase::TestMultiplicationByDecimalTypes ()
 
   TestMultiplication (t, expected, scale, "Multiplication by float");
   TestMultiplication (t, expected, static_cast<double> (scale),
-                     "Multiplication by double");
+                      "Multiplication by double");
 }
 
 template<typename T>
@@ -283,7 +283,7 @@ TimeSimpleTestCase::TestDivision (Time t, Time expected, T val, const std::strin
 }
 
 void
-TimeSimpleTestCase::TestDivisionByIntegerTypes()
+TimeSimpleTestCase::TestDivisionByIntegerTypes ()
 {
   int sec = 2000;
   int scale = 100;
@@ -293,22 +293,22 @@ TimeSimpleTestCase::TestDivisionByIntegerTypes()
 
   TestDivision (t, expected, static_cast<char> (scale), "Division by char");
   TestDivision (t, expected, static_cast<unsigned char> (scale),
-                     "Division by unsigned char");
+                "Division by unsigned char");
   TestDivision (t, expected, static_cast<short> (scale), "Division by short");
   TestDivision (t, expected, static_cast<unsigned short> (scale),
-                     "Division by unsigned short");
+                "Division by unsigned short");
   TestDivision (t, expected, static_cast<int> (scale), "Division by int");
   TestDivision (t, expected, static_cast<unsigned int> (scale),
-                     "Division by unsigned int");
+                "Division by unsigned int");
   TestDivision (t, expected, static_cast<long> (scale), "Division by long");
   TestDivision (t, expected, static_cast<unsigned long> (scale),
-                     "Division by unsigned long");
+                "Division by unsigned long");
   TestDivision (t, expected, static_cast<long long> (scale),
-                     "Division by long long");
+                "Division by long long");
   TestDivision (t, expected, static_cast<unsigned long long> (scale),
-                     "Division by unsigned long long");
+                "Division by unsigned long long");
   TestDivision (t, expected, static_cast<std::size_t> (scale),
-                     "Division by size_t");
+                "Division by size_t");
 
   int64x64_t scale64 = 100;
   TestDivision (t, expected, scale64, "Division by int64x64_t");
@@ -325,7 +325,7 @@ TimeSimpleTestCase::TestDivisionByDecimalTypes ()
 
   TestDivision (t, expected, scale, "Division by float");
   TestDivision (t, expected, static_cast<double> (scale),
-                     "Division by double");
+                "Division by double");
 }
 
 

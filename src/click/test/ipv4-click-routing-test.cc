@@ -65,8 +65,7 @@ public:
 
 ClickIfidFromNameTest::ClickIfidFromNameTest ()
   : TestCase ("Test SIMCLICK_IFID_FROM_NAME")
-{
-}
+{}
 
 void
 ClickIfidFromNameTest::DoRun ()
@@ -108,8 +107,7 @@ public:
 
 ClickIpMacAddressFromNameTest::ClickIpMacAddressFromNameTest ()
   : TestCase ("Test SIMCLICK_IPADDR_FROM_NAME")
-{
-}
+{}
 
 void
 ClickIpMacAddressFromNameTest::DoRun ()
@@ -159,8 +157,7 @@ public:
 
 ClickTrivialTest::ClickTrivialTest ()
   : TestCase ("Test SIMCLICK_GET_NODE_NAME and SIMCLICK_IF_READY")
-{
-}
+{}
 
 void
 ClickTrivialTest::DoRun ()

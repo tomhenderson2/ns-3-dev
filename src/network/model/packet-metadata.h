@@ -85,7 +85,8 @@ public:
   struct Item
   {
     /// Type of data in the packet
-    enum ItemType {
+    enum ItemType
+    {
       PAYLOAD,  //!< Payload
       HEADER,   //!< Header
       TRAILER   //!< Trailer
@@ -127,7 +128,7 @@ public:
    */
   class ItemIterator
   {
-public:
+  public:
     /**
      * \brief Constructor
      * \param metadata a pointer to the metadata
@@ -144,7 +145,8 @@ public:
      * \returns the next metadata item
      */
     Item Next (void);
-private:
+
+  private:
     const PacketMetadata *m_metadata; //!< pointer to the metadata
     Buffer m_buffer; //!< buffer the metadata refers to
     uint16_t m_current; //!< current position
@@ -414,7 +416,8 @@ private:
   /**
    * Data structure
    */
-  struct Data {
+  struct Data
+  {
     /** number of references to this struct Data instance. */
     uint32_t m_count;
     /** size (in bytes) of m_data buffer below */
@@ -434,7 +437,8 @@ private:
   /**
    * \brief SmallItem structure
    */
-  struct SmallItem {
+  struct SmallItem
+  {
     /** offset (in bytes) from start of m_data buffer
        to next element in linked list. value is 0xffff
        if next element does not exist.
@@ -478,7 +482,8 @@ private:
   /**
    * \brief ExtraItem structure
    */
-  struct ExtraItem {
+  struct ExtraItem
+  {
     /** offset (in bytes) from start of original header to
        the start of the fragment still present.
        stored as a variable-size 32 bit integer.
@@ -649,13 +654,13 @@ private:
    * \param size the storage size to create
    * \returns a pointer to the created buffer storage
    */
-  static struct PacketMetadata::Data *Create (uint32_t size);
+  static struct PacketMetadata::Data * Create (uint32_t size);
   /**
    * \brief Allocate a buffer data storage
    * \param n the storage size to create
    * \returns a pointer to the allocated buffer storage
    */
-  static struct PacketMetadata::Data *Allocate (uint32_t n);
+  static struct PacketMetadata::Data * Allocate (uint32_t n);
   /**
    * \brief Deallocate the buffer memory
    * \param data the buffer data storage
@@ -713,7 +718,7 @@ PacketMetadata::PacketMetadata (PacketMetadata const &o)
     m_packetUid (o.m_packetUid)
 {
   NS_ASSERT (m_data != 0);
-  NS_ASSERT (m_data->m_count < std::numeric_limits<uint32_t>::max());
+  NS_ASSERT (m_data->m_count < std::numeric_limits<uint32_t>::max ());
   m_data->m_count++;
 }
 PacketMetadata &

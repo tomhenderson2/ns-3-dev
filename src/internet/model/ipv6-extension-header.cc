@@ -49,12 +49,10 @@ Ipv6ExtensionHeader::Ipv6ExtensionHeader ()
   : m_length (0),
     m_nextHeader (0),
     m_data (0)
-{
-}
+{}
 
 Ipv6ExtensionHeader::~Ipv6ExtensionHeader ()
-{
-}
+{}
 
 void Ipv6ExtensionHeader::SetNextHeader (uint8_t nextHeader)
 {
@@ -129,12 +127,10 @@ uint32_t Ipv6ExtensionHeader::Deserialize (Buffer::Iterator start)
 OptionField::OptionField (uint32_t optionsOffset)
   : m_optionData (0),
     m_optionsOffset (optionsOffset)
-{
-}
+{}
 
 OptionField::~OptionField ()
-{
-}
+{}
 
 uint32_t OptionField::GetSerializedSize () const
 {
@@ -148,11 +144,14 @@ void OptionField::Serialize (Buffer::Iterator start) const
   NS_LOG_LOGIC ("fill with " << fill << " bytes padding");
   switch (fill)
     {
-    case 0: return;
-    case 1: Ipv6OptionPad1Header ().Serialize (start);
-      return;
-    default: Ipv6OptionPadnHeader (fill).Serialize (start);
-      return;
+      case 0:
+        return;
+      case 1:
+        Ipv6OptionPad1Header ().Serialize (start);
+        return;
+      default:
+        Ipv6OptionPadnHeader (fill).Serialize (start);
+        return;
     }
 }
 
@@ -175,11 +174,14 @@ void OptionField::AddOption (Ipv6OptionHeader const& option)
   NS_LOG_LOGIC ("need " << pad << " bytes padding");
   switch (pad)
     {
-    case 0: break; //no padding needed
-    case 1: AddOption (Ipv6OptionPad1Header ());
-      break;
-    default: AddOption (Ipv6OptionPadnHeader (pad));
-      break;
+      case 0:
+        break;     //no padding needed
+      case 1:
+        AddOption (Ipv6OptionPad1Header ());
+        break;
+      default:
+        AddOption (Ipv6OptionPadnHeader (pad));
+        break;
     }
 
   m_optionData.AddAtEnd (option.GetSerializedSize ());
@@ -223,12 +225,10 @@ TypeId Ipv6ExtensionHopByHopHeader::GetInstanceTypeId () const
 
 Ipv6ExtensionHopByHopHeader::Ipv6ExtensionHopByHopHeader ()
   : OptionField (2)
-{
-}
+{}
 
 Ipv6ExtensionHopByHopHeader::~Ipv6ExtensionHopByHopHeader ()
-{
-}
+{}
 
 void Ipv6ExtensionHopByHopHeader::Print (std::ostream &os) const
 {
@@ -279,12 +279,10 @@ TypeId Ipv6ExtensionDestinationHeader::GetInstanceTypeId () const
 
 Ipv6ExtensionDestinationHeader::Ipv6ExtensionDestinationHeader ()
   : OptionField (2)
-{
-}
+{}
 
 Ipv6ExtensionDestinationHeader::~Ipv6ExtensionDestinationHeader ()
-{
-}
+{}
 
 void Ipv6ExtensionDestinationHeader::Print (std::ostream &os) const
 {
@@ -341,8 +339,7 @@ Ipv6ExtensionFragmentHeader::Ipv6ExtensionFragmentHeader ()
 }
 
 Ipv6ExtensionFragmentHeader::~Ipv6ExtensionFragmentHeader ()
-{
-}
+{}
 
 void Ipv6ExtensionFragmentHeader::SetOffset (uint16_t offset)
 {
@@ -431,12 +428,10 @@ TypeId Ipv6ExtensionRoutingHeader::GetInstanceTypeId () const
 Ipv6ExtensionRoutingHeader::Ipv6ExtensionRoutingHeader ()
   : m_typeRouting (0),
     m_segmentsLeft (0)
-{
-}
+{}
 
 Ipv6ExtensionRoutingHeader::~Ipv6ExtensionRoutingHeader ()
-{
-}
+{}
 
 void Ipv6ExtensionRoutingHeader::SetTypeRouting (uint8_t typeRouting)
 {
@@ -510,12 +505,10 @@ TypeId Ipv6ExtensionLooseRoutingHeader::GetInstanceTypeId () const
 
 Ipv6ExtensionLooseRoutingHeader::Ipv6ExtensionLooseRoutingHeader ()
   : m_routersAddress (0)
-{
-}
+{}
 
 Ipv6ExtensionLooseRoutingHeader::~Ipv6ExtensionLooseRoutingHeader ()
-{
-}
+{}
 
 void Ipv6ExtensionLooseRoutingHeader::SetNumberAddress (uint8_t n)
 {
@@ -569,7 +562,7 @@ void Ipv6ExtensionLooseRoutingHeader::Serialize (Buffer::Iterator start) const
   uint8_t addressNum = m_routersAddress.size ();
 
   i.WriteU8 (GetNextHeader ());
-  i.WriteU8 (addressNum*2);
+  i.WriteU8 (addressNum * 2);
   i.WriteU8 (GetTypeRouting ());
   i.WriteU8 (GetSegmentsLeft ());
   i.WriteU32 (0);
@@ -621,12 +614,10 @@ TypeId Ipv6ExtensionESPHeader::GetInstanceTypeId () const
 }
 
 Ipv6ExtensionESPHeader::Ipv6ExtensionESPHeader ()
-{
-}
+{}
 
 Ipv6ExtensionESPHeader::~Ipv6ExtensionESPHeader ()
-{
-}
+{}
 
 void Ipv6ExtensionESPHeader::Print (std::ostream &os) const
 {
@@ -668,12 +659,10 @@ TypeId Ipv6ExtensionAHHeader::GetInstanceTypeId () const
 }
 
 Ipv6ExtensionAHHeader::Ipv6ExtensionAHHeader ()
-{
-}
+{}
 
 Ipv6ExtensionAHHeader::~Ipv6ExtensionAHHeader ()
-{
-}
+{}
 
 void Ipv6ExtensionAHHeader::Print (std::ostream &os) const
 {

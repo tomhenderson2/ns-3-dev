@@ -70,12 +70,10 @@ private:
 
 BulkSendBasicTestCase::BulkSendBasicTestCase ()
   : TestCase ("Check a basic 300KB transfer")
-{
-}
+{}
 
 BulkSendBasicTestCase::~BulkSendBasicTestCase ()
-{
-}
+{}
 
 void
 BulkSendBasicTestCase::SendTx (Ptr<const Packet> p)
@@ -115,7 +113,7 @@ BulkSendBasicTestCase::DoRun (void)
   sourceApp.Start (Seconds (0.0));
   sourceApp.Stop (Seconds (10.0));
   PacketSinkHelper sinkHelper ("ns3::TcpSocketFactory",
-                         InetSocketAddress (Ipv4Address::GetAny (), port));
+                               InetSocketAddress (Ipv4Address::GetAny (), port));
   ApplicationContainer sinkApp = sinkHelper.Install (nodes.Get (1));
   sinkApp.Start (Seconds (0.0));
   sinkApp.Stop (Seconds (10.0));
@@ -175,12 +173,10 @@ private:
 
 BulkSendSeqTsSizeTestCase::BulkSendSeqTsSizeTestCase ()
   : TestCase ("Check a 300KB transfer with SeqTsSize header enabled")
-{
-}
+{}
 
 BulkSendSeqTsSizeTestCase::~BulkSendSeqTsSizeTestCase ()
-{
-}
+{}
 
 void
 BulkSendSeqTsSizeTestCase::SendTx (Ptr<const Packet> p, const Address &from, const Address & to, const SeqTsSizeHeader &header)
@@ -231,7 +227,7 @@ BulkSendSeqTsSizeTestCase::DoRun (void)
   sourceApp.Start (Seconds (0.0));
   sourceApp.Stop (Seconds (10.0));
   PacketSinkHelper sinkHelper ("ns3::TcpSocketFactory",
-                         InetSocketAddress (Ipv4Address::GetAny (), port));
+                               InetSocketAddress (Ipv4Address::GetAny (), port));
   sinkHelper.SetAttribute ("EnableSeqTsSizeHeader", BooleanValue (true));
   ApplicationContainer sinkApp = sinkHelper.Install (nodes.Get (1));
   sinkApp.Start (Seconds (0.0));

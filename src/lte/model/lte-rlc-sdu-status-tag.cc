@@ -25,8 +25,7 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (LteRlcSduStatusTag);
 
 LteRlcSduStatusTag::LteRlcSduStatusTag ()
-{
-}
+{}
 
 void
 LteRlcSduStatusTag::SetStatus (uint8_t status)
@@ -45,7 +44,7 @@ LteRlcSduStatusTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRlcSduStatusTag")
     .SetParent<Tag> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteRlcSduStatusTag> ()
   ;
   return tid;
@@ -77,4 +76,4 @@ LteRlcSduStatusTag::Print (std::ostream &os) const
   os << "SDU Status=" << (uint32_t) m_sduStatus;
 }
 
-}; // namespace ns3
+}  // namespace ns3

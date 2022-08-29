@@ -26,13 +26,11 @@ namespace ns3 {
 
 
 LteAnrSapProvider::~LteAnrSapProvider ()
-{
-}
+{}
 
 
 LteAnrSapUser::~LteAnrSapUser ()
-{
-}
+{}
 
 
 } // end of namespace ns3

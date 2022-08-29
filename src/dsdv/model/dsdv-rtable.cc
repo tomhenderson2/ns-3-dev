@@ -62,11 +62,9 @@ RoutingTableEntry::RoutingTableEntry (Ptr<NetDevice> dev,
   m_ipv4Route->SetOutputDevice (dev);
 }
 RoutingTableEntry::~RoutingTableEntry ()
-{
-}
+{}
 RoutingTable::RoutingTable ()
-{
-}
+{}
 
 bool
 RoutingTable::LookupRoute (Ipv4Address id,
@@ -216,7 +214,7 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /*= T
   *os << std::setw (16) << iface.str ();
   *os << std::setw (16) << m_hops;
   *os << std::setw (16) << m_seqNo;
-  *os << std::setw(16) << ltime.str ();
+  *os << std::setw (16) << ltime.str ();
   *os << stime.str () << std::endl;
   // Restore the previous ostream state
   (*os).copyfmt (oldState);

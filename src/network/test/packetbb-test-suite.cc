@@ -108,10 +108,10 @@ PbbTestCase::TestDeserialize (void)
   uint32_t numbytes = newPacket->Deserialize (m_refBuffer.Begin ());
 
   NS_TEST_ASSERT_MSG_EQ (numbytes, m_refBuffer.GetSize (),
-                                      "deserialization failed, did not use all bytes");
+                         "deserialization failed, did not use all bytes");
 
   NS_TEST_ASSERT_MSG_EQ (*newPacket, *m_refPacket,
-                                      "deserialization failed, objects do not match");
+                         "deserialization failed, objects do not match");
 }
 
 /**

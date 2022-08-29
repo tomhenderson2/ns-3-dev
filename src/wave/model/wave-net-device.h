@@ -73,9 +73,7 @@ struct TxInfo
     : channelNumber (CCH),
       priority (7),
       txPowerLevel (8)
-  {
-
-  }
+  {}
   /**
    * Initializer
    * \param channel the channel
@@ -90,9 +88,7 @@ struct TxInfo
       dataRate (rate),
       preamble (preamble),
       txPowerLevel (powerLevel)
-  {
-
-  }
+  {}
 };
 
 /**
@@ -123,7 +119,7 @@ struct TxProfile
       txPowerLevel (4),
       preamble (WIFI_PREAMBLE_LONG)
   {
-      dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
+    dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
   }
   /**
    * Initializer
@@ -136,8 +132,8 @@ struct TxProfile
       adaptable (adapt),
       txPowerLevel (powerLevel)
   {
-      dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
-      preamble = WIFI_PREAMBLE_LONG;
+    dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
+    preamble = WIFI_PREAMBLE_LONG;
   }
 };
 
@@ -194,7 +190,7 @@ public:
   /**
    * \return all inserted PHY entities.
    */
-  const std::vector<Ptr<WifiPhy>>& GetPhys (void) const;
+  const std::vector<Ptr<WifiPhy> >& GetPhys (void) const;
 
   /**
    * \param channelScheduler the channel scheduler for multiple channel operation

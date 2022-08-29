@@ -42,8 +42,7 @@ GridBuildingAllocator::GridBuildingAllocator ()
 }
 
 GridBuildingAllocator::~GridBuildingAllocator ()
-{
-}
+{}
 
 TypeId
 GridBuildingAllocator::GetTypeId (void)

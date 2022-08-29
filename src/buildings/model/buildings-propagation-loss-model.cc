@@ -38,8 +38,7 @@ NS_LOG_COMPONENT_DEFINE ("BuildingsPropagationLossModel");
 NS_OBJECT_ENSURE_REGISTERED (BuildingsPropagationLossModel);
 
 BuildingsPropagationLossModel::ShadowingLoss::ShadowingLoss ()
-{
-}
+{}
 
 BuildingsPropagationLossModel::ShadowingLoss::ShadowingLoss (double shadowingValue, Ptr<MobilityModel> receiver)
   : m_shadowingValue (shadowingValue), m_receiver (receiver)
@@ -140,7 +139,7 @@ BuildingsPropagationLossModel::InternalWallsLoss (Ptr<MobilityBuildingInfo> a, P
   // approximate the number of internal walls with the Manhattan distance in "rooms" units
   double dx = std::abs (a->GetRoomNumberX () - b->GetRoomNumberX ());
   double dy = std::abs (a->GetRoomNumberY () - b->GetRoomNumberY ());
-  return m_lossInternalWall * (dx+dy);
+  return m_lossInternalWall * (dx + dy);
 }
 
 
@@ -149,9 +148,9 @@ double
 BuildingsPropagationLossModel::GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b)
 const
 {
-    Ptr<MobilityBuildingInfo> a1 = a->GetObject <MobilityBuildingInfo> ();
-    Ptr<MobilityBuildingInfo> b1 = b->GetObject <MobilityBuildingInfo> ();
-    NS_ASSERT_MSG (a1 && b1, "BuildingsPropagationLossModel only works with MobilityBuildingInfo");
+  Ptr<MobilityBuildingInfo> a1 = a->GetObject <MobilityBuildingInfo> ();
+  Ptr<MobilityBuildingInfo> b1 = b->GetObject <MobilityBuildingInfo> ();
+  NS_ASSERT_MSG (a1 && b1, "BuildingsPropagationLossModel only works with MobilityBuildingInfo");
 
   std::map<Ptr<MobilityModel>,  std::map<Ptr<MobilityModel>, ShadowingLoss> >::iterator ait = m_shadowingLossMap.find (a);
   if (ait != m_shadowingLossMap.end ())
@@ -166,7 +165,7 @@ const
           double sigma = EvaluateSigma (a1, b1);
           // side effect: will create new entry
           // sigma is standard deviation, not variance
-          double shadowingValue = m_randVariable->GetValue (0.0, (sigma*sigma));
+          double shadowingValue = m_randVariable->GetValue (0.0, (sigma * sigma));
           ait->second[b] = ShadowingLoss (shadowingValue, b);
           return (ait->second[b].GetLoss ());
         }
@@ -176,7 +175,7 @@ const
       double sigma = EvaluateSigma (a1, b1);
       // side effect: will create new entries in both maps
       // sigma is standard deviation, not variance
-      double shadowingValue = m_randVariable->GetValue (0.0, (sigma*sigma));
+      double shadowingValue = m_randVariable->GetValue (0.0, (sigma * sigma));
       m_shadowingLossMap[a][b] = ShadowingLoss (shadowingValue, b);
       return (m_shadowingLossMap[a][b].GetLoss ());
     }

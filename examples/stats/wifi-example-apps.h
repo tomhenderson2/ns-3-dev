@@ -36,15 +36,16 @@ using namespace ns3;
 /**
  * Sender application.
  */
-class Sender : public Application {
+class Sender : public Application
+{
 public:
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
   static TypeId GetTypeId (void);
-  Sender();
-  virtual ~Sender();
+  Sender ();
+  virtual ~Sender ();
 
 protected:
   virtual void DoDispose (void);
@@ -79,15 +80,16 @@ private:
 /**
  * Receiver application.
  */
-class Receiver : public Application {
+class Receiver : public Application
+{
 public:
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
   static TypeId GetTypeId (void);
-  Receiver();
-  virtual ~Receiver();
+  Receiver ();
+  virtual ~Receiver ();
 
   /**
    * Set the counter calculator for received packets.
@@ -131,7 +133,8 @@ private:
  * a header. Here we show how to avoid the extra overhead in
  * a simulation.
  */
-class TimestampTag : public Tag {
+class TimestampTag : public Tag
+{
 public:
   /**
    * \brief Get the type ID.

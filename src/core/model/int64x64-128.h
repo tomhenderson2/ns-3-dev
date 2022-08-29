@@ -270,7 +270,7 @@ public:
     const bool negative = _v < 0;
     const uint128_t value = negative ? -_v : _v;
     int64_t retval = value >> 64;
-    retval = negative ? - retval : retval;
+    retval = negative ? -retval : retval;
     return retval;
   }
 
@@ -287,7 +287,7 @@ public:
     const int64x64_t half (0, 1LL << 63);
     value += half;
     int64_t retval = value.GetHigh ();
-    retval = negative ? - retval : retval;
+    retval = negative ? -retval : retval;
     return retval;
   }
 
@@ -367,9 +367,18 @@ private:
    *  \param [in] lhs Left hand argument
    *  \return The result of the operator.
    */
-  friend inline int64x64_t   operator +  (const int64x64_t & lhs) { return lhs; };
-  friend inline int64x64_t   operator -  (const int64x64_t & lhs) { return int64x64_t (-lhs._v); };
-  friend inline int64x64_t   operator !  (const int64x64_t & lhs) { return int64x64_t (!lhs._v); };
+  friend inline int64x64_t   operator +  (const int64x64_t & lhs)
+  {
+    return lhs;
+  }
+  friend inline int64x64_t   operator -  (const int64x64_t & lhs)
+  {
+    return int64x64_t (-lhs._v);
+  }
+  friend inline int64x64_t   operator !  (const int64x64_t & lhs)
+  {
+    return int64x64_t (!lhs._v);
+  }
   /**@}*/
 
   /**

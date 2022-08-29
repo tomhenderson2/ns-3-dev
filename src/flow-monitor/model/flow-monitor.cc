@@ -92,8 +92,8 @@ FlowMonitor::DoDispose (void)
   Simulator::Cancel (m_startEvent);
   Simulator::Cancel (m_stopEvent);
   for (std::list<Ptr<FlowClassifier> >::iterator iter = m_classifiers.begin ();
-      iter != m_classifiers.end ();
-      iter ++)
+       iter != m_classifiers.end ();
+       iter++)
     {
       *iter = 0;
     }
@@ -279,7 +279,7 @@ FlowMonitor::ReportDrop (Ptr<FlowProbe> probe, uint32_t flowId, uint32_t packetI
     }
   ++stats.packetsDropped[reasonCode];
   stats.bytesDropped[reasonCode] += packetSize;
-  NS_LOG_DEBUG ("++stats.packetsDropped[" << reasonCode<< "]; // becomes: " << stats.packetsDropped[reasonCode]);
+  NS_LOG_DEBUG ("++stats.packetsDropped[" << reasonCode << "]; // becomes: " << stats.packetsDropped[reasonCode]);
 
   TrackedPacketMap::iterator tracked = m_trackedPackets.find (std::make_pair (flowId, packetId));
   if (tracked != m_trackedPackets.end ())
@@ -432,20 +432,20 @@ FlowMonitor::SerializeToXmlStream (std::ostream &os, uint16_t indent, bool enabl
 #define ATTRIB(name) << " " # name "=\"" << flowI->second.name << "\""
 #define ATTRIB_TIME(name) << " " #name "=\"" << flowI->second.name.As (Time::NS) << "\""
       os << "<Flow flowId=\"" << flowI->first << "\""
-      ATTRIB_TIME (timeFirstTxPacket)
-      ATTRIB_TIME (timeFirstRxPacket)
-      ATTRIB_TIME (timeLastTxPacket)
-      ATTRIB_TIME (timeLastRxPacket)
-      ATTRIB_TIME (delaySum)
-      ATTRIB_TIME (jitterSum)
-      ATTRIB_TIME (lastDelay)
-      ATTRIB (txBytes)
-      ATTRIB (rxBytes)
-      ATTRIB (txPackets)
-      ATTRIB (rxPackets)
-      ATTRIB (lostPackets)
-      ATTRIB (timesForwarded)
-      << ">\n";
+        ATTRIB_TIME (timeFirstTxPacket)
+        ATTRIB_TIME (timeFirstRxPacket)
+        ATTRIB_TIME (timeLastTxPacket)
+        ATTRIB_TIME (timeLastRxPacket)
+        ATTRIB_TIME (delaySum)
+        ATTRIB_TIME (jitterSum)
+        ATTRIB_TIME (lastDelay)
+        ATTRIB (txBytes)
+        ATTRIB (rxBytes)
+        ATTRIB (txPackets)
+        ATTRIB (rxPackets)
+        ATTRIB (lostPackets)
+        ATTRIB (timesForwarded)
+         << ">\n";
 #undef ATTRIB_TIME
 #undef ATTRIB
 
@@ -454,15 +454,15 @@ FlowMonitor::SerializeToXmlStream (std::ostream &os, uint16_t indent, bool enabl
         {
           os << std::string ( indent, ' ' );
           os << "<packetsDropped reasonCode=\"" << reasonCode << "\""
-          << " number=\"" << flowI->second.packetsDropped[reasonCode]
-          << "\" />\n";
+             << " number=\"" << flowI->second.packetsDropped[reasonCode]
+             << "\" />\n";
         }
       for (uint32_t reasonCode = 0; reasonCode < flowI->second.bytesDropped.size (); reasonCode++)
         {
           os << std::string ( indent, ' ' );
           os << "<bytesDropped reasonCode=\"" << reasonCode << "\""
-          << " bytes=\"" << flowI->second.bytesDropped[reasonCode]
-          << "\" />\n";
+             << " bytes=\"" << flowI->second.bytesDropped[reasonCode]
+             << "\" />\n";
         }
       if (enableHistograms)
         {
@@ -479,8 +479,8 @@ FlowMonitor::SerializeToXmlStream (std::ostream &os, uint16_t indent, bool enabl
   os << std::string ( indent, ' ' ) << "</FlowStats>\n";
 
   for (std::list<Ptr<FlowClassifier> >::iterator iter = m_classifiers.begin ();
-      iter != m_classifiers.end ();
-      iter ++)
+       iter != m_classifiers.end ();
+       iter++)
     {
       (*iter)->SerializeToXmlStream (os, indent);
     }
@@ -516,7 +516,7 @@ void
 FlowMonitor::SerializeToXmlFile (std::string fileName, bool enableHistograms, bool enableProbes)
 {
   NS_LOG_FUNCTION (this << fileName << enableHistograms << enableProbes);
-  std::ofstream os (fileName.c_str (), std::ios::out|std::ios::binary);
+  std::ofstream os (fileName.c_str (), std::ios::out | std::ios::binary);
   os << "<?xml version=\"1.0\" ?>\n";
   SerializeToXmlStream (os, 0, enableHistograms, enableProbes);
   os.close ();

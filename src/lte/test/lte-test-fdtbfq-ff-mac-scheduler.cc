@@ -251,12 +251,10 @@ LenaFdTbfqFfMacSchedulerTestCase1::LenaFdTbfqFfMacSchedulerTestCase1 (uint16_t n
     m_thrRefDl (thrRefDl),
     m_thrRefUl (thrRefUl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaFdTbfqFfMacSchedulerTestCase1::~LenaFdTbfqFfMacSchedulerTestCase1 ()
-{
-}
+{}
 
 void
 LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
@@ -314,7 +312,7 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
   //Config::SetDefault ("ns3::LteEnbRrc::EpsBearerToRlcMapping", EnumValue (LteHelper::RLC_UM_ALWAYS));
 
 //   LogComponentDisableAll (LOG_LEVEL_ALL);
-  //LogComponentEnable ("LenaTestFdTbfqFfMacScheduler", LOG_LEVEL_ALL);
+//LogComponentEnable ("LenaTestFdTbfqFfMacScheduler", LOG_LEVEL_ALL);
 
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
 
@@ -488,7 +486,7 @@ std::string
 LenaFdTbfqFfMacSchedulerTestCase2::BuildNameString (uint16_t nUser, std::vector<double> dist)
 {
   std::ostringstream oss;
-  oss << "distances (m) = [ " ;
+  oss << "distances (m) = [ ";
   for (std::vector<double>::iterator it = dist.begin (); it != dist.end (); ++it)
     {
       oss << *it << " ";
@@ -506,12 +504,10 @@ LenaFdTbfqFfMacSchedulerTestCase2::LenaFdTbfqFfMacSchedulerTestCase2 (std::vecto
     m_interval (interval),
     m_estThrFdTbfqDl (estThrFdTbfqDl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaFdTbfqFfMacSchedulerTestCase2::~LenaFdTbfqFfMacSchedulerTestCase2 ()
-{
-}
+{}
 
 void
 LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
@@ -560,7 +556,7 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
 
 
 //   LogComponentDisableAll (LOG_LEVEL_ALL);
-  //LogComponentEnable ("LenaTestFdTbfqFfMacScheduler", LOG_LEVEL_ALL);
+//LogComponentEnable ("LenaTestFdTbfqFfMacScheduler", LOG_LEVEL_ALL);
 
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
 
@@ -668,7 +664,7 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
 
       clientApps.Add (dlClient.Install (remoteHost));
       clientApps.Add (ulClient.Install (ueNodes.Get (u)));
-   }
+    }
 
   serverApps.Start (Seconds (0.001));
   clientApps.Start (Seconds (0.001));

@@ -55,6 +55,7 @@ public:
    * \param newAddress The leased address.
    */
   void LeaseObtained (std::string context, const Ipv4Address& newAddress);
+
 private:
   virtual void DoRun (void);
   Ipv4Address m_leasedAddress[3]; //!< Address given to the nodes
@@ -62,19 +63,17 @@ private:
 
 DhcpTestCase::DhcpTestCase ()
   : TestCase ("Dhcp test case ")
-{
-}
+{}
 
 DhcpTestCase::~DhcpTestCase ()
-{
-}
+{}
 
 void
 DhcpTestCase::LeaseObtained (std::string context, const Ipv4Address& newAddress)
 {
   uint8_t numericalContext = std::stoi (context, nullptr, 10);
 
-  if (numericalContext >=0 && numericalContext <=2)
+  if (numericalContext >= 0 && numericalContext <= 2)
     {
       m_leasedAddress[numericalContext] = newAddress;
     }
@@ -121,9 +120,9 @@ DhcpTestCase::DoRun (void)
   dhcpClientApps.Stop (Seconds (20.0));
 
 
-  dhcpClientApps.Get(0)->TraceConnect ("NewLease", "0", MakeCallback(&DhcpTestCase::LeaseObtained, this));
-  dhcpClientApps.Get(1)->TraceConnect ("NewLease", "1", MakeCallback(&DhcpTestCase::LeaseObtained, this));
-  dhcpClientApps.Get(2)->TraceConnect ("NewLease", "2", MakeCallback(&DhcpTestCase::LeaseObtained, this));
+  dhcpClientApps.Get (0)->TraceConnect ("NewLease", "0", MakeCallback (&DhcpTestCase::LeaseObtained, this));
+  dhcpClientApps.Get (1)->TraceConnect ("NewLease", "1", MakeCallback (&DhcpTestCase::LeaseObtained, this));
+  dhcpClientApps.Get (2)->TraceConnect ("NewLease", "2", MakeCallback (&DhcpTestCase::LeaseObtained, this));
 
   Simulator::Stop (Seconds (21.0));
 

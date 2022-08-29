@@ -382,7 +382,8 @@ FqCoDelQueueDisc::DoDequeue (void)
         {
           NS_LOG_DEBUG ("Dequeued packet " << item->GetPacket ());
         }
-    } while (!item);
+    }
+  while (!item);
 
   flow->IncreaseDeficit (item->GetSize () * -1);
 
@@ -435,7 +436,7 @@ FqCoDelQueueDisc::CheckConfig (void)
 
   if (m_useL4s)
     {
-      NS_ABORT_MSG_IF (m_ceThreshold == Time::Max(), "CE threshold not set");
+      NS_ABORT_MSG_IF (m_ceThreshold == Time::Max (), "CE threshold not set");
       if (m_useEcn == false)
         {
           NS_LOG_WARN ("Enabling ECN as L4S mode is enabled");
@@ -488,7 +489,8 @@ FqCoDelQueueDisc::FqCoDelDrop (void)
       item = qd->GetInternalQueue (0)->Dequeue ();
       DropAfterDequeue (item, OVERLIMIT_DROP);
       len += item->GetSize ();
-    } while (++count < m_dropBatchSize && len < threshold);
+    }
+  while (++count < m_dropBatchSize && len < threshold);
 
   return index;
 }

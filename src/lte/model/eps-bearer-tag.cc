@@ -33,7 +33,7 @@ EpsBearerTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpsBearerTag")
     .SetParent<Tag> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpsBearerTag> ()
     .AddAttribute ("rnti", "The rnti that indicates the UE which packet belongs",
                    UintegerValue (0),
@@ -56,13 +56,11 @@ EpsBearerTag::GetInstanceTypeId (void) const
 EpsBearerTag::EpsBearerTag ()
   : m_rnti (0),
     m_bid (0)
-{
-}
+{}
 EpsBearerTag::EpsBearerTag (uint16_t rnti, uint8_t bid)
   : m_rnti (rnti),
     m_bid (bid)
-{
-}
+{}
 
 void
 EpsBearerTag::SetRnti (uint16_t rnti)

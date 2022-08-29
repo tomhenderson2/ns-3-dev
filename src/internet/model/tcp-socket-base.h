@@ -71,6 +71,7 @@ public:
    * \param h the object to copy
    */
   RttHistory (const RttHistory& h); // Copy constructor
+
 public:
   SequenceNumber32  seq;  //!< First sequence number in packet sent
   uint32_t        count;  //!< Number of bytes sent
@@ -315,7 +316,10 @@ public:
    * \brief Get the retransmission threshold (dup ack threshold for a fast retransmit)
    * \return the threshold
    */
-  uint32_t GetRetxThresh (void) const { return m_retxThresh; }
+  uint32_t GetRetxThresh (void) const
+  {
+    return m_retxThresh;
+  }
 
   /**
    * \brief Callback pointer for pacing rate trace chaining
@@ -342,9 +346,9 @@ public:
    */
   TracedCallback<TcpSocketState::TcpCongState_t, TcpSocketState::TcpCongState_t> m_congStateTrace;
 
-   /**
-   * \brief Callback pointer for ECN state trace chaining
-   */
+  /**
+  * \brief Callback pointer for ECN state trace chaining
+  */
   TracedCallback<TcpSocketState::EcnState_t, TcpSocketState::EcnState_t> m_ecnStateTrace;
 
   /**
@@ -403,13 +407,13 @@ public:
   void UpdateCongState (TcpSocketState::TcpCongState_t oldValue,
                         TcpSocketState::TcpCongState_t newValue);
 
-   /**
-   * \brief Callback function to hook to EcnState state
-   * \param oldValue old ecn state value
-   * \param newValue new ecn state value
-   */
+  /**
+  * \brief Callback function to hook to EcnState state
+  * \param oldValue old ecn state value
+  * \param newValue new ecn state value
+  */
   void UpdateEcnState (TcpSocketState::EcnState_t oldValue,
-                        TcpSocketState::EcnState_t newValue);
+                       TcpSocketState::EcnState_t newValue);
 
   /**
    * \brief Callback function to hook to TcpSocketState high tx mark
@@ -460,9 +464,9 @@ public:
    * \return TOS with ECT(0) codepoint set
    */
   inline uint8_t MarkEcnEct0 (uint8_t tos) const
-    {
-      return ((tos & 0xfc) | 0x02);
-    }
+  {
+    return ((tos & 0xfc) | 0x02);
+  }
 
   /**
    * \brief Mark ECT(1) codepoint
@@ -471,9 +475,9 @@ public:
    * \return TOS with ECT(1) codepoint set
    */
   inline uint8_t MarkEcnEct1 (uint8_t tos) const
-    {
-      return ((tos & 0xfc) | 0x01);
-    }
+  {
+    return ((tos & 0xfc) | 0x01);
+  }
 
   /**
    * \brief Mark CE codepoint
@@ -482,9 +486,9 @@ public:
    * \return TOS with CE codepoint set
    */
   inline uint8_t MarkEcnCe (uint8_t tos) const
-    {
-      return ((tos & 0xfc) | 0x03);
-    }
+  {
+    return ((tos & 0xfc) | 0x03);
+  }
 
   /**
    * \brief Clears ECN bits from TOS
@@ -493,9 +497,9 @@ public:
    * \return TOS without ECN bits
    */
   inline uint8_t ClearEcnBits (uint8_t tos) const
-    {
-      return tos & 0xfc;
-    }
+  {
+    return tos & 0xfc;
+  }
 
   /**
    * \brief Checks if TOS has no ECN codepoints
@@ -504,9 +508,9 @@ public:
    * \return true if TOS does not have any ECN codepoints set; otherwise false
    */
   inline bool CheckNoEcn (uint8_t tos) const
-    {
-      return ((tos & 0x03) == 0x00);
-    }
+  {
+    return ((tos & 0x03) == 0x00);
+  }
 
   /**
    * \brief Checks for ECT(0) codepoint
@@ -515,9 +519,9 @@ public:
    * \return true if TOS has ECT(0) codepoint set; otherwise false
    */
   inline bool CheckEcnEct0 (uint8_t tos) const
-    {
-      return ((tos & 0x03) == 0x02);
-    }
+  {
+    return ((tos & 0x03) == 0x02);
+  }
 
   /**
    * \brief Checks for ECT(1) codepoint
@@ -526,9 +530,9 @@ public:
    * \return true if TOS has ECT(1) codepoint set; otherwise false
    */
   inline bool CheckEcnEct1 (uint8_t tos) const
-    {
-      return ((tos & 0x03) == 0x01);
-    }
+  {
+    return ((tos & 0x03) == 0x01);
+  }
 
   /**
    * \brief Checks for CE codepoint
@@ -537,9 +541,9 @@ public:
    * \return true if TOS has CE codepoint set; otherwise false
    */
   inline bool CheckEcnCe (uint8_t tos) const
-    {
-      return ((tos & 0x03) == 0x03);
-    }
+  {
+    return ((tos & 0x03) == 0x03);
+  }
 
   /**
    * \brief mark ECN code point
@@ -549,9 +553,9 @@ public:
    * \return TOS with specified ECN code point
    */
   inline uint8_t MarkEcnCodePoint (const uint8_t tos, const TcpSocketState::EcnCodePoint_t codePoint) const
-    {
-      return ((tos & 0xfc) | codePoint);
-    }
+  {
+    return ((tos & 0xfc) | codePoint);
+  }
 
   /**
    * \brief Set ECN mode of use on the socket
@@ -1156,7 +1160,7 @@ protected:
    * \param option SACK option from the header
    * \returns the number of bytes sacked by this option
    */
-  uint32_t ProcessOptionSack(const Ptr<const TcpOption> option);
+  uint32_t ProcessOptionSack (const Ptr<const TcpOption> option);
 
   /**
    * \brief Add the SACK PERMITTED option to the header
@@ -1367,7 +1371,7 @@ typedef void (* TcpCongStatesTracedValueCallback)(const TcpSocketState::TcpCongS
  * \param [in] newValue new value of the traced variable
  */
 typedef void (* EcnStatesTracedValueCallback)(const TcpSocketState::EcnState_t oldValue,
-                                                  const TcpSocketState::EcnState_t newValue);
+                                              const TcpSocketState::EcnState_t newValue);
 
 } // namespace ns3
 

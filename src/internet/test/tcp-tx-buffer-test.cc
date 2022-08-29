@@ -62,8 +62,7 @@ private:
 
 TcpTxBufferTestCase::TcpTxBufferTestCase ()
   : TestCase ("TcpTxBuffer Test")
-{
-}
+{}
 
 void
 TcpTxBufferTestCase::DoRun ()
@@ -99,7 +98,7 @@ TcpTxBufferTestCase::DoRun ()
    *     should stop to merge items when they have different values for m_lost.
    */
   Simulator::Schedule (Seconds (0.0),
-                         &TcpTxBufferTestCase::TestMergeItemsWhenGetTransmittedSegment, this);
+                       &TcpTxBufferTestCase::TestMergeItemsWhenGetTransmittedSegment, this);
 
   Simulator::Run ();
   Simulator::Destroy ();
@@ -117,38 +116,48 @@ TcpTxBufferTestCase::TestIsLost ()
   txBuf->SetSegmentSize (1000);
   txBuf->SetDupAckThresh (3);
 
-  txBuf->Add(Create<Packet> (10000));
+  txBuf->Add (Create<Packet> (10000));
 
-  for (uint8_t i = 0; i <10 ; ++i)
-    txBuf->CopyFromSequence (1000, SequenceNumber32((i*1000)+1));
+  for (uint8_t i = 0; i < 10; ++i)
+    {
+      txBuf->CopyFromSequence (1000, SequenceNumber32 ((i * 1000) + 1));
+    }
 
-  for (uint8_t i = 0; i < 10 ; ++i)
-    NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost(SequenceNumber32((i*1000)+1)), false,
-                           "Lost is true, but it's not");
+  for (uint8_t i = 0; i < 10; ++i)
+    {
+      NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost (SequenceNumber32 ((i * 1000) + 1)), false,
+                             "Lost is true, but it's not");
+    }
 
   sack->AddSackBlock (TcpOptionSack::SackBlock (SequenceNumber32 (1001), SequenceNumber32 (2001)));
-  txBuf->Update(sack->GetSackList());
+  txBuf->Update (sack->GetSackList ());
 
-  for (uint8_t i = 0; i < 10 ; ++i)
-    NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost(SequenceNumber32((i*1000)+1)), false,
-                           "Lost is true, but it's not");
+  for (uint8_t i = 0; i < 10; ++i)
+    {
+      NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost (SequenceNumber32 ((i * 1000) + 1)), false,
+                             "Lost is true, but it's not");
+    }
 
   sack->AddSackBlock (TcpOptionSack::SackBlock (SequenceNumber32 (2001), SequenceNumber32 (3001)));
-  txBuf->Update(sack->GetSackList());
+  txBuf->Update (sack->GetSackList ());
 
-  for (uint8_t i = 0; i < 10 ; ++i)
-    NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost(SequenceNumber32((i*1000)+1)), false,
-                           "Lost is true, but it's not");
+  for (uint8_t i = 0; i < 10; ++i)
+    {
+      NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost (SequenceNumber32 ((i * 1000) + 1)), false,
+                             "Lost is true, but it's not");
+    }
 
   sack->AddSackBlock (TcpOptionSack::SackBlock (SequenceNumber32 (3001), SequenceNumber32 (4001)));
-  txBuf->Update(sack->GetSackList());
+  txBuf->Update (sack->GetSackList ());
 
-  NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost(SequenceNumber32(1)), true,
+  NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost (SequenceNumber32 (1)), true,
                          "Lost is true, but it's not");
 
-  for (uint8_t i = 1; i < 10 ; ++i)
-    NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost(SequenceNumber32((i*1000)+1)), false,
-                           "Lost is true, but it's not");
+  for (uint8_t i = 1; i < 10; ++i)
+    {
+      NS_TEST_ASSERT_MSG_EQ (txBuf->IsLost (SequenceNumber32 ((i * 1000) + 1)), false,
+                             "Lost is true, but it's not");
+    }
 
 
 }
@@ -163,7 +172,7 @@ TcpTxBufferTestCase::GetRWnd (void) const
 void
 TcpTxBufferTestCase::TestNextSeg ()
 {
-  Ptr<TcpTxBuffer> txBuf = CreateObject<TcpTxBuffer> ();;
+  Ptr<TcpTxBuffer> txBuf = CreateObject<TcpTxBuffer> ();
   txBuf->SetRWndCallback (MakeCallback (&TcpTxBufferTestCase::GetRWnd, this));
   SequenceNumber32 head (1);
   SequenceNumber32 ret;
@@ -190,7 +199,7 @@ TcpTxBufferTestCase::TestNextSeg ()
                          "Different NextSeq than expected at the beginning");
 
   // Simulate sending 100 packets, 150 bytes long each, from seq 1
-  for (uint32_t i=0; i<100; ++i)
+  for (uint32_t i = 0; i < 100; ++i)
     {
       NS_TEST_ASSERT_MSG_EQ (txBuf->NextSeg (&ret, &retHigh, false), true,
                              "No NextSeq with data while \"transmitting\"");
@@ -202,7 +211,7 @@ TcpTxBufferTestCase::TestNextSeg ()
   // Ok, now simulate we lost the first segment [1;151], and that we have
   // limited transmit. NextSeg should return (up to dupThresh-1) new pieces of data
   SequenceNumber32 lastRet = ret; // This is like m_highTx
-  for (uint32_t i=1; i<dupThresh; ++i) // iterate dupThresh-1 times (limited transmit)
+  for (uint32_t i = 1; i < dupThresh; ++i) // iterate dupThresh-1 times (limited transmit)
     {
       SequenceNumber32 begin = head + (segmentSize * i);
       SequenceNumber32 end = begin + segmentSize;
@@ -232,10 +241,10 @@ TcpTxBufferTestCase::TestNextSeg ()
   sack->ClearSackList ();
 
   // Fast Retransmission was ok; now check some additional dupacks.
-  for (uint32_t i=1; i<=4; ++i)
+  for (uint32_t i = 1; i <= 4; ++i)
     {
-      sack->AddSackBlock (TcpOptionSack::SackBlock (head + (segmentSize * (dupThresh+i)),
-                                                    head + (segmentSize * (dupThresh+i)) + segmentSize));
+      sack->AddSackBlock (TcpOptionSack::SackBlock (head + (segmentSize * (dupThresh + i)),
+                                                    head + (segmentSize * (dupThresh + i)) + segmentSize));
       txBuf->Update (sack->GetSackList ());
       NS_TEST_ASSERT_MSG_EQ (txBuf->NextSeg (&ret, &retHigh, false), true,
                              "No NextSeq with SACK block after recv dupacks in FR");
@@ -267,8 +276,8 @@ TcpTxBufferTestCase::TestNextSeg ()
   txBuf->CopyFromSequence (segmentSize, ret);
 
   // Now, check for one more dupack...
-  sack->AddSackBlock (TcpOptionSack::SackBlock (head + (segmentSize * (dupThresh+6)),
-                                                head + (segmentSize * (dupThresh+6)) + segmentSize));
+  sack->AddSackBlock (TcpOptionSack::SackBlock (head + (segmentSize * (dupThresh + 6)),
+                                                head + (segmentSize * (dupThresh + 6)) + segmentSize));
   txBuf->Update (sack->GetSackList ());
   NS_TEST_ASSERT_MSG_EQ (txBuf->NextSeg (&ret, &retHigh, false), true,
                          "No NextSeq with SACK block after recv dupacks after partial ack");
@@ -282,7 +291,7 @@ TcpTxBufferTestCase::TestNextSeg ()
   txBuf->DiscardUpTo (head);
 
   // And continue normally until the end
-  for (uint32_t i=0; i<93; ++i)
+  for (uint32_t i = 0; i < 93; ++i)
     {
       NS_TEST_ASSERT_MSG_EQ (txBuf->NextSeg (&ret, &retHigh, false), true,
                              "No NextSeq with data while \"transmitting\"");
@@ -291,7 +300,7 @@ TcpTxBufferTestCase::TestNextSeg ()
       txBuf->CopyFromSequence (segmentSize, ret);
     }
 
-  txBuf->DiscardUpTo (ret+segmentSize);
+  txBuf->DiscardUpTo (ret + segmentSize);
   NS_TEST_ASSERT_MSG_EQ (txBuf->Size (), 0,
                          "Data inside the buffer");
 }
@@ -375,25 +384,23 @@ TcpTxBufferTestCase::TestMergeItemsWhenGetTransmittedSegment ()
   txBuf.SetHeadSequence (head);
   txBuf.SetSegmentSize (2000);
 
-  txBuf.Add(Create<Packet> (2000));
-  txBuf.CopyFromSequence (1000, SequenceNumber32(1));
-  txBuf.CopyFromSequence (1000, SequenceNumber32(1001));
-  txBuf.MarkHeadAsLost();
+  txBuf.Add (Create<Packet> (2000));
+  txBuf.CopyFromSequence (1000, SequenceNumber32 (1));
+  txBuf.CopyFromSequence (1000, SequenceNumber32 (1001));
+  txBuf.MarkHeadAsLost ();
 
   // GetTransmittedSegment() will be called and handle the case that two items
   // have different m_lost value.
-  txBuf.CopyFromSequence (2000, SequenceNumber32(1));
+  txBuf.CopyFromSequence (2000, SequenceNumber32 (1));
 }
 
 void
 TcpTxBufferTestCase::TestTransmittedBlock ()
-{
-}
+{}
 
 void
 TcpTxBufferTestCase::DoTeardown ()
-{
-}
+{}
 
 /**
  * \ingroup internet-test

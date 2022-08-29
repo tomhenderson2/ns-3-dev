@@ -57,12 +57,10 @@ MpduAggregator::GetTypeId (void)
 }
 
 MpduAggregator::MpduAggregator ()
-{
-}
+{}
 
 MpduAggregator::~MpduAggregator ()
-{
-}
+{}
 
 void
 MpduAggregator::DoDispose ()
@@ -191,13 +189,13 @@ MpduAggregator::GetAmpduSubframeHeader (uint16_t mpduSize, bool isSingle)
   return hdr;
 }
 
-std::vector<Ptr<WifiMacQueueItem>>
+std::vector<Ptr<WifiMacQueueItem> >
 MpduAggregator::GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu, WifiTxParameters& txParams,
                               Time availableTime) const
 {
   NS_LOG_FUNCTION (this << *mpdu << &txParams << availableTime);
 
-  std::vector<Ptr<WifiMacQueueItem>> mpduList;
+  std::vector<Ptr<WifiMacQueueItem> > mpduList;
 
   Mac48Address recipient = mpdu->GetHeader ().GetAddr1 ();
   NS_ASSERT (mpdu->GetHeader ().IsQosData () && !recipient.IsBroadcast ());
@@ -217,8 +215,8 @@ MpduAggregator::GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu, WifiTxParameters& txPa
         {
           // if we are here, nextMpdu can be aggregated to the A-MPDU.
           NS_LOG_DEBUG ("Adding packet with sequence number " << nextMpdu->GetHeader ().GetSequenceNumber ()
-                        << " to A-MPDU, packet size = " << nextMpdu->GetSize ()
-                        << ", A-MPDU size = " << txParams.GetSize (recipient));
+                                                              << " to A-MPDU, packet size = " << nextMpdu->GetSize ()
+                                                              << ", A-MPDU size = " << txParams.GetSize (recipient));
 
           mpduList.push_back (nextMpdu);
 

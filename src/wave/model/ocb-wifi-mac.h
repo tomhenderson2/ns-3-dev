@@ -183,8 +183,10 @@ public:
 
   // Inherited from base class
   virtual void ConfigureStandard (enum WifiStandard standard);
+
 protected:
   virtual void DoDispose (void);
+
 private:
   virtual void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
   virtual std::optional<uint8_t> GetLinkIdByAddress (const Mac48Address& address) const;

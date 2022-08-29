@@ -154,6 +154,7 @@ public:
    * point by the number of bytes read, return.
    */
   void Read (uint8_t *buffer, uint32_t size);
+
 private:
 
   uint8_t *m_current; //!< current TagBuffer position

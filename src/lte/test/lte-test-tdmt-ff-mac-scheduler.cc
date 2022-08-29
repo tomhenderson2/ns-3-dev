@@ -170,12 +170,10 @@ LenaTdMtFfMacSchedulerTestCase::LenaTdMtFfMacSchedulerTestCase (uint16_t nUser, 
     m_thrRefDl (thrRefDl),
     m_thrRefUl (thrRefUl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaTdMtFfMacSchedulerTestCase::~LenaTdMtFfMacSchedulerTestCase ()
-{
-}
+{}
 
 
 void
@@ -297,10 +295,12 @@ LenaTdMtFfMacSchedulerTestCase::DoRun (void)
         }
       else if (throughput != 0 && found == 1)
         {
-           NS_TEST_ASSERT_MSG_EQ_TOL (0, m_thrRefDl, m_thrRefDl * tolerance, " Unfair Throughput!");
+          NS_TEST_ASSERT_MSG_EQ_TOL (0, m_thrRefDl, m_thrRefDl * tolerance, " Unfair Throughput!");
         }
       else
-        NS_TEST_ASSERT_MSG_EQ_TOL (throughput, 0, 0, " Unfair Throughput!");
+        {
+          NS_TEST_ASSERT_MSG_EQ_TOL (throughput, 0, 0, " Unfair Throughput!");
+        }
     }
 
   /**

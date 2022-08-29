@@ -515,8 +515,7 @@ MeshWifiInterfaceMac::Statistics::Statistics ()
     sentBytes (0),
     recvFrames (0),
     recvBytes (0)
-{
-}
+{}
 void
 MeshWifiInterfaceMac::Statistics::Print (std::ostream & os) const
 {

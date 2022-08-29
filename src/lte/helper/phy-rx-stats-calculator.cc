@@ -42,14 +42,14 @@ PhyRxStatsCalculator::PhyRxStatsCalculator ()
 PhyRxStatsCalculator::~PhyRxStatsCalculator ()
 {
   NS_LOG_FUNCTION (this);
-  if (m_dlRxOutFile.is_open())
+  if (m_dlRxOutFile.is_open ())
     {
-      m_dlRxOutFile.close();
+      m_dlRxOutFile.close ();
     }
 
-  if (m_ulRxOutFile.is_open())
+  if (m_ulRxOutFile.is_open ())
     {
-      m_ulRxOutFile.close();
+      m_ulRxOutFile.close ();
     }
 }
 

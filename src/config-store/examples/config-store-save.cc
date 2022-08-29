@@ -19,16 +19,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void) {
+  static TypeId GetTypeId (void)
+  {
     static TypeId tid = TypeId ("ns3::ConfigExample")
       .SetParent<Object> ()
       .AddAttribute ("TestInt16", "help text",
                      IntegerValue (-2),
                      MakeIntegerAccessor (&ConfigExample::m_int16),
                      MakeIntegerChecker<int16_t> ())
-      ;
-      return tid;
-    }
+    ;
+    return tid;
+  }
   int16_t m_int16; ///< value to configure
 };
 
@@ -49,25 +50,25 @@ int main (int argc, char *argv[])
              "attributes to write out using --load <filename> where <filename> is a\n"
              "previously saved config-store file to load.\n"
              "Observe load behavior by setting environment variable NS_LOG=RawTextConfig."
-            );
+             );
   cmd.AddValue ("load", "Relative path to config-store input file", loadfile);
   cmd.Parse (argc, argv);
 
   if (!loadfile.empty ())
     {
       Config::SetDefault ("ns3::ConfigStore::Filename", StringValue (loadfile));
-      if (loadfile.substr(loadfile.size() - 4) == ".xml")
+      if (loadfile.substr (loadfile.size () - 4) == ".xml")
         {
           Config::SetDefault ("ns3::ConfigStore::FileFormat", StringValue ("Xml"));
         }
       else
         {
-                Config::SetDefault ("ns3::ConfigStore::FileFormat", StringValue ("RawText"));
+          Config::SetDefault ("ns3::ConfigStore::FileFormat", StringValue ("RawText"));
         }
       Config::SetDefault ("ns3::ConfigStore::Mode", StringValue ("Load"));
       ConfigStore loadConfig;
-      loadConfig.ConfigureDefaults();
-      loadConfig.ConfigureAttributes();
+      loadConfig.ConfigureDefaults ();
+      loadConfig.ConfigureAttributes ();
     }
 
   Config::SetDefault ("ns3::ConfigExample::TestInt16", IntegerValue (-5));

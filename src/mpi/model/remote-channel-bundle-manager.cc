@@ -68,7 +68,7 @@ RemoteChannelBundleManager::Add (uint32_t systemId)
 std::size_t
 RemoteChannelBundleManager::Size (void)
 {
-  return g_remoteChannelBundles.size();
+  return g_remoteChannelBundles.size ();
 }
 
 void
@@ -111,7 +111,7 @@ RemoteChannelBundleManager::Destroy (void)
 {
   NS_ASSERT (g_initialized);
 
-  g_remoteChannelBundles.clear();
+  g_remoteChannelBundles.clear ();
   g_initialized = false;
 }
 

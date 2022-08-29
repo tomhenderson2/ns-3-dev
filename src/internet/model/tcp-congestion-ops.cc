@@ -36,16 +36,13 @@ TcpCongestionOps::GetTypeId (void)
 }
 
 TcpCongestionOps::TcpCongestionOps () : Object ()
-{
-}
+{}
 
 TcpCongestionOps::TcpCongestionOps (const TcpCongestionOps &other) : Object (other)
-{
-}
+{}
 
 TcpCongestionOps::~TcpCongestionOps ()
-{
-}
+{}
 
 void
 TcpCongestionOps::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
@@ -115,8 +112,7 @@ TcpNewReno::TcpNewReno (const TcpNewReno& sock)
 }
 
 TcpNewReno::~TcpNewReno (void)
-{
-}
+{}
 
 /**
  * \brief Tcp NewReno slow start algorithm

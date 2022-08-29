@@ -38,7 +38,8 @@ NS_LOG_COMPONENT_DEFINE ("SimpleNetDevice");
 /**
  * \brief SimpleNetDevice tag to store source, destination and protocol of each packet.
  */
-class SimpleTag : public Tag {
+class SimpleTag : public Tag
+{
 public:
   /**
    * \brief Get the type ID.
@@ -100,7 +101,7 @@ SimpleTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SimpleTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SimpleTag> ()
   ;
   return tid;
@@ -114,7 +115,7 @@ SimpleTag::GetInstanceTypeId (void) const
 uint32_t
 SimpleTag::GetSerializedSize (void) const
 {
-  return 8+8+2;
+  return 8 + 8 + 2;
 }
 void
 SimpleTag::Serialize (TagBuffer i) const
@@ -188,7 +189,7 @@ SimpleNetDevice::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SimpleNetDevice")
     .SetParent<NetDevice> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SimpleNetDevice> ()
     .AddAttribute ("ReceiveErrorModel",
                    "The receiver error model used to simulate packet loss",
@@ -356,8 +357,8 @@ SimpleNetDevice::IsLinkUp (void) const
 void
 SimpleNetDevice::AddLinkChangeCallback (Callback<void> callback)
 {
- NS_LOG_FUNCTION (this << &callback);
- m_linkChangeCallbacks.ConnectWithoutContext (callback);
+  NS_LOG_FUNCTION (this << &callback);
+  m_linkChangeCallbacks.ConnectWithoutContext (callback);
 }
 bool
 SimpleNetDevice::IsBroadcast (void) const

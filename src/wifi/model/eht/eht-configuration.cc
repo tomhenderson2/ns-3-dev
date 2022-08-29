@@ -44,8 +44,8 @@ EhtConfiguration::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("Wifi")
     .AddConstructor<EhtConfiguration> ()
-    ;
-    return tid;
+  ;
+  return tid;
 }
 
 } //namespace ns3

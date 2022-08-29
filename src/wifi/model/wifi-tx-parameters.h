@@ -112,15 +112,15 @@ public:
 
   /// information about the frame being prepared for a specific receiver
   struct PsduInfo
-    {
-      WifiMacHeader header;                             //!< MAC header of the last MPDU added
-      uint32_t amsduSize;                               //!< the size in bytes of the MSDU or A-MSDU
+  {
+    WifiMacHeader header;                               //!< MAC header of the last MPDU added
+    uint32_t amsduSize;                                 //!< the size in bytes of the MSDU or A-MSDU
                                                         //!< included in the last MPDU added
-      uint32_t ampduSize;                               //!< the size in bytes of the A-MPDU if multiple
+    uint32_t ampduSize;                                 //!< the size in bytes of the A-MPDU if multiple
                                                         //!< MPDUs have been added, and zero otherwise
-      std::map<uint8_t, std::set<uint16_t>> seqNumbers; //!< set of the sequence numbers of the MPDUs added
+    std::map<uint8_t, std::set<uint16_t> > seqNumbers;  //!< set of the sequence numbers of the MPDUs added
                                                         //!< for each TID
-    };
+  };
 
   /**
    * Get a pointer to the information about the PSDU addressed to the given

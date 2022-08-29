@@ -42,7 +42,8 @@ class Ipv4EndPoint;
  * sits between ns3's layer four and the socket layer
  */
 
-class Ipv4EndPointDemux {
+class Ipv4EndPointDemux
+{
 public:
   /**
    * \brief Container of the IPv4 endpoints.
@@ -111,23 +112,23 @@ public:
    * \param sport source port to test
    * \return IPv4EndPoint (0 if not found)
    */
-  Ipv4EndPoint *SimpleLookup (Ipv4Address daddr,
-                              uint16_t dport,
-                              Ipv4Address saddr,
-                              uint16_t sport);
+  Ipv4EndPoint * SimpleLookup (Ipv4Address daddr,
+                               uint16_t dport,
+                               Ipv4Address saddr,
+                               uint16_t sport);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
    * \return an empty Ipv4EndPoint instance
    */
-  Ipv4EndPoint *Allocate (void);
+  Ipv4EndPoint * Allocate (void);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
    * \param address IPv4 address
    * \return an Ipv4EndPoint instance
    */
-  Ipv4EndPoint *Allocate (Ipv4Address address);
+  Ipv4EndPoint * Allocate (Ipv4Address address);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
@@ -135,7 +136,7 @@ public:
    * \param port local port
    * \return an Ipv4EndPoint instance
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
@@ -144,7 +145,7 @@ public:
    * \param port local port
    * \return an Ipv4EndPoint instance
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
@@ -155,9 +156,9 @@ public:
    * \param peerPort peer port
    * \return an Ipv4EndPoint instance
    */
-  Ipv4EndPoint *Allocate (Ptr<NetDevice> boundNetDevice,
-                          Ipv4Address localAddress, uint16_t localPort,
-                          Ipv4Address peerAddress, uint16_t peerPort);
+  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice,
+                           Ipv4Address localAddress, uint16_t localPort,
+                           Ipv4Address peerAddress, uint16_t peerPort);
 
   /**
    * \brief Remove a end point.

@@ -71,8 +71,7 @@ public:
    * \param [in] preambleTxCounter
    * \param [in] maxPreambleTxLimit
    */
-  typedef void (* RaResponseTimeoutTracedCallback)
-    (uint64_t imsi, bool contention, uint8_t preambleTxCounter, uint8_t maxPreambleTxLimit);
+  typedef void (* RaResponseTimeoutTracedCallback)(uint64_t imsi, bool contention, uint8_t preambleTxCounter, uint8_t maxPreambleTxLimit);
 
   /**
   * \brief Get the LTE MAC SAP provider
@@ -116,69 +115,69 @@ public:
   */
   void DoSubframeIndication (uint32_t frameNo, uint32_t subframeNo);
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 private:
   // forwarded from MAC SAP
- /**
-  * Transmit PDU function
-  *
-  * \param params LteMacSapProvider::TransmitPduParameters
-  */
+  /**
+   * Transmit PDU function
+   *
+   * \param params LteMacSapProvider::TransmitPduParameters
+   */
   void DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params);
- /**
-  * Report buffers status function
-  *
-  * \param params LteMacSapProvider::ReportBufferStatusParameters
-  */
+  /**
+   * Report buffers status function
+   *
+   * \param params LteMacSapProvider::ReportBufferStatusParameters
+   */
   void DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameters params);
 
   // forwarded from UE CMAC SAP
- /**
-  * Configure RACH function
-  *
-  * \param rc LteUeCmacSapProvider::RachConfig
-  */
+  /**
+   * Configure RACH function
+   *
+   * \param rc LteUeCmacSapProvider::RachConfig
+   */
   void DoConfigureRach (LteUeCmacSapProvider::RachConfig rc);
- /**
-  * Start contention based random access procedure function
-  */
+  /**
+   * Start contention based random access procedure function
+   */
   void DoStartContentionBasedRandomAccessProcedure ();
- /**
-  * Set RNTI
-  *
-  * \param rnti the RNTI
-  */
+  /**
+   * Set RNTI
+   *
+   * \param rnti the RNTI
+   */
   void DoSetRnti (uint16_t rnti);
- /**
-  * Start non contention based random access procedure function
-  *
-  * \param rnti the RNTI
-  * \param rapId the RAPID
-  * \param prachMask the PRACH mask
-  */
+  /**
+   * Start non contention based random access procedure function
+   *
+   * \param rnti the RNTI
+   * \param rapId the RAPID
+   * \param prachMask the PRACH mask
+   */
   void DoStartNonContentionBasedRandomAccessProcedure (uint16_t rnti, uint8_t rapId, uint8_t prachMask);
- /**
-  * Add LC function
-  *
-  * \param lcId the LCID
-  * \param lcConfig the logical channel config
-  * \param msu the MSU
-  */
+  /**
+   * Add LC function
+   *
+   * \param lcId the LCID
+   * \param lcConfig the logical channel config
+   * \param msu the MSU
+   */
   void DoAddLc (uint8_t lcId, LteUeCmacSapProvider::LogicalChannelConfig lcConfig, LteMacSapUser* msu);
- /**
-  * Remove LC function
-  *
-  * \param lcId the LCID
-  */
+  /**
+   * Remove LC function
+   *
+   * \param lcId the LCID
+   */
   void DoRemoveLc (uint8_t lcId);
   /**
    * \brief Reset function
@@ -197,41 +196,41 @@ private:
   void DoSetImsi (uint64_t imsi);
 
   // forwarded from PHY SAP
- /**
-  * Receive Phy PDU function
-  *
-  * \param p the packet
-  */
+  /**
+   * Receive Phy PDU function
+   *
+   * \param p the packet
+   */
   void DoReceivePhyPdu (Ptr<Packet> p);
- /**
-  * Receive LTE control message function
-  *
-  * \param msg the LTE control message
-  */
+  /**
+   * Receive LTE control message function
+   *
+   * \param msg the LTE control message
+   */
   void DoReceiveLteControlMessage (Ptr<LteControlMessage> msg);
 
   // internal methods
   /// Randomly select and send RA preamble function
   void RandomlySelectAndSendRaPreamble ();
- /**
-  * Send RA preamble function
-  *
-  * \param contention if true randomly select and send the RA preamble
-  */
+  /**
+   * Send RA preamble function
+   *
+   * \param contention if true randomly select and send the RA preamble
+   */
   void SendRaPreamble (bool contention);
   /// Start waiting for RA response function
   void StartWaitingForRaResponse ();
- /**
-  * Receive the RA response function
-  *
-  * \param raResponse RA response received
-  */
+  /**
+   * Receive the RA response function
+   *
+   * \param raResponse RA response received
+   */
   void RecvRaResponse (BuildRarListElement_s raResponse);
- /**
-  * RA response timeout function
-  *
-  * \param contention if true randomly select and send the RA preamble
-  */
+  /**
+   * RA response timeout function
+   *
+   * \param contention if true randomly select and send the RA preamble
+   */
   void RaResponseTimeout (bool contention);
   /// Send report buffer status
   void SendReportBufferStatus (void);

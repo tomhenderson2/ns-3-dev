@@ -225,7 +225,7 @@ int main (int argc, char *argv[])
                   phy.SetChannel (spectrumChannel);
 
                   mac.SetType ("ns3::StaWifiMac",
-                              "Ssid", SsidValue (ssid));
+                               "Ssid", SsidValue (ssid));
                   phy.Set ("ChannelSettings", StringValue (channelStr));
                   staDevices = wifi.Install (phy, mac, wifiStaNodes);
 
@@ -237,8 +237,8 @@ int main (int argc, char *argv[])
                                                  "AccessReqInterval", TimeValue (accessReqInterval));
                     }
                   mac.SetType ("ns3::ApWifiMac",
-                              "EnableBeaconJitter", BooleanValue (false),
-                              "Ssid", SsidValue (ssid));
+                               "EnableBeaconJitter", BooleanValue (false),
+                               "Ssid", SsidValue (ssid));
                   apDevice = wifi.Install (phy, mac, wifiApNode);
                 }
               else
@@ -249,13 +249,13 @@ int main (int argc, char *argv[])
                   phy.SetChannel (channel.Create ());
 
                   mac.SetType ("ns3::StaWifiMac",
-                              "Ssid", SsidValue (ssid));
+                               "Ssid", SsidValue (ssid));
                   phy.Set ("ChannelSettings", StringValue (channelStr));
                   staDevices = wifi.Install (phy, mac, wifiStaNodes);
 
                   mac.SetType ("ns3::ApWifiMac",
-                              "EnableBeaconJitter", BooleanValue (false),
-                              "Ssid", SsidValue (ssid));
+                               "EnableBeaconJitter", BooleanValue (false),
+                               "Ssid", SsidValue (ssid));
                   apDevice = wifi.Install (phy, mac, wifiApNode);
                 }
 

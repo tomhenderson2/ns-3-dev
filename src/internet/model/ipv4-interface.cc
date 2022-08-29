@@ -51,7 +51,6 @@ Ipv4Interface::GetTypeId (void)
                                         &Ipv4Interface::GetArpCache),
                    MakePointerChecker<ArpCache> ())
   ;
-  ;
   return tid;
 }
 
@@ -320,7 +319,7 @@ Ipv4Interface::GetAddress (uint32_t index) const
   if (index < m_ifaddrs.size ())
     {
       uint32_t tmp = 0;
-      for (Ipv4InterfaceAddressListCI i = m_ifaddrs.begin (); i!= m_ifaddrs.end (); i++)
+      for (Ipv4InterfaceAddressListCI i = m_ifaddrs.begin (); i != m_ifaddrs.end (); i++)
         {
           if (tmp  == index)
             {
@@ -364,26 +363,26 @@ Ipv4Interface::RemoveAddress (uint32_t index)
 }
 
 Ipv4InterfaceAddress
-Ipv4Interface::RemoveAddress(Ipv4Address address)
+Ipv4Interface::RemoveAddress (Ipv4Address address)
 {
-  NS_LOG_FUNCTION(this << address);
+  NS_LOG_FUNCTION (this << address);
 
-  if (address == address.GetLoopback())
+  if (address == address.GetLoopback ())
     {
       NS_LOG_WARN ("Cannot remove loopback address.");
-      return Ipv4InterfaceAddress();
+      return Ipv4InterfaceAddress ();
     }
 
-  for(Ipv4InterfaceAddressListI it = m_ifaddrs.begin(); it != m_ifaddrs.end(); it++)
+  for (Ipv4InterfaceAddressListI it = m_ifaddrs.begin (); it != m_ifaddrs.end (); it++)
     {
-      if((*it).GetLocal() == address)
+      if ((*it).GetLocal () == address)
         {
           Ipv4InterfaceAddress ifAddr = *it;
-          m_ifaddrs.erase(it);
+          m_ifaddrs.erase (it);
           return ifAddr;
         }
     }
-  return Ipv4InterfaceAddress();
+  return Ipv4InterfaceAddress ();
 }
 
 } // namespace ns3

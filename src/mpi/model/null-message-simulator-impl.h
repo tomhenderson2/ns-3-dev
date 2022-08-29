@@ -179,7 +179,7 @@ private:
    * for the specified bundle at regular intervals.   Will canceled
    * and rescheduled when packets are sent.
    */
-  void NullMessageEventHandler(RemoteChannelBundle* bundle);
+  void NullMessageEventHandler (RemoteChannelBundle* bundle);
 
   /** Container type for the events to run at Simulator::Destroy(). */
   typedef std::list<EventId> DestroyEvents;

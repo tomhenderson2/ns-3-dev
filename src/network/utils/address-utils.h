@@ -122,8 +122,8 @@ namespace addressUtils {
  * \brief Address family-independent test for a multicast address
  */
 bool IsMulticast (const Address &ad);
-};
+}
 
-};
+}
 
 #endif /* ADDRESS_UTILS_H */

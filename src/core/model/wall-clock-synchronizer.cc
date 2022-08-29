@@ -78,7 +78,7 @@ WallClockSynchronizer::WallClockSynchronizer ()
 // If the underlying OS does not support posix clocks, we'll just assume a
 // one millisecond quantum and deal with this as best we can
 
-  m_jiffy = std::chrono::system_clock::period::num*std::nano::den/std::chrono::system_clock::period::den;
+  m_jiffy = std::chrono::system_clock::period::num * std::nano::den / std::chrono::system_clock::period::den;
   NS_LOG_INFO ("Jiffy is " << m_jiffy << " ns");
 }
 
@@ -339,9 +339,9 @@ WallClockSynchronizer::SleepWait (uint64_t ns)
 
   std::unique_lock<std::mutex> lock (m_mutex);
   bool finishedWaiting = m_conditionVariable.wait_for (
-                            lock,
-                            std::chrono::nanoseconds (ns),    // Timeout
-                            [this](){ return m_condition; }); // Wait condition
+    lock,
+    std::chrono::nanoseconds (ns),                            // Timeout
+    [this](){ return m_condition; });                         // Wait condition
 
   return finishedWaiting;
 }
@@ -381,8 +381,8 @@ uint64_t
 WallClockSynchronizer::GetRealtime (void)
 {
   NS_LOG_FUNCTION (this);
-  auto now = std::chrono::system_clock::now().time_since_epoch();
-  return std::chrono::duration_cast<std::chrono::nanoseconds>(now).count();
+  auto now = std::chrono::system_clock::now ().time_since_epoch ();
+  return std::chrono::duration_cast<std::chrono::nanoseconds> (now).count ();
 }
 
 uint64_t

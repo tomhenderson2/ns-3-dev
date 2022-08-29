@@ -494,7 +494,7 @@ QosFrameExchangeManager::GetRtsDurationId (const WifiTxVector& rtsTxVector, Time
 
 Time
 QosFrameExchangeManager::GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector,
-                                                  Time txDuration, Time response) const
+                                                 Time txDuration, Time response) const
 {
   NS_LOG_FUNCTION (this << ctsTxVector << txDuration << response);
 
@@ -631,7 +631,7 @@ QosFrameExchangeManager::PreProcessFrame (Ptr<const WifiPsdu> psdu, const WifiTx
           if (hdr.IsQosData () && hdr.IsQosEosp ())
             {
               NS_LOG_DEBUG ("Station " << hdr.GetAddr2 () << " reported a buffer status of "
-                                      << +hdr.GetQosQueueSize () << " for tid=" << +hdr.GetQosTid ());
+                                       << +hdr.GetQosQueueSize () << " for tid=" << +hdr.GetQosTid ());
               StaticCast<ApWifiMac> (m_mac)->SetBufferStatus (hdr.GetQosTid (), hdr.GetAddr2 (), hdr.GetQosQueueSize ());
             }
         }
@@ -688,7 +688,7 @@ QosFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo r
         {
           NS_LOG_DEBUG ("Received RTS from=" << hdr.GetAddr2 () << ", schedule CTS");
           Simulator::Schedule (m_phy->GetSifs (), &QosFrameExchangeManager::SendCtsAfterRts,
-                                this, hdr, txVector.GetMode (), rxSnr);
+                               this, hdr, txVector.GetMode (), rxSnr);
         }
       else
         {

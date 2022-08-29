@@ -48,7 +48,8 @@ public:
     return tid;
   }
 
-  MyObject () {}
+  MyObject ()
+  {}
   TracedValue<int32_t> m_myInt; //!< The traced value.
 };
 

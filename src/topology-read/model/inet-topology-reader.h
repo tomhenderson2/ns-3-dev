@@ -83,7 +83,7 @@ public:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* INET_TOPOLOGY_READER_H */

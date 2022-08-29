@@ -70,8 +70,7 @@ TcpLpToNewReno::TcpLpToNewReno (uint32_t cWnd, uint32_t segmentSize,
     m_ssThresh (ssThresh),
     m_segmentsAcked (segmentsAcked),
     m_rtt (rtt)
-{
-}
+{}
 
 void
 TcpLpToNewReno::DoRun ()
@@ -140,8 +139,7 @@ TcpLpInferenceTest1::TcpLpInferenceTest1 (uint32_t cWnd, uint32_t segmentSize,
     m_segmentSize (segmentSize),
     m_segmentsAcked (segmentsAcked),
     m_rtt (rtt)
-{
-}
+{}
 
 void
 TcpLpInferenceTest1::DoRun ()
@@ -204,8 +202,7 @@ TcpLpInferenceTest2::TcpLpInferenceTest2 (uint32_t cWnd, uint32_t segmentSize,ui
     m_segmentSize (segmentSize),
     m_segmentsAcked (segmentsAcked),
     m_rtt (rtt)
-{
-}
+{}
 
 void
 TcpLpInferenceTest2::DoRun ()

@@ -41,7 +41,7 @@ TypeId SSLinkManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SSLinkManager")
     .SetParent<Object> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 
@@ -65,9 +65,7 @@ SSLinkManager::SSLinkManager (Ptr<SubscriberStationNetDevice> ss)
     m_nrRangingTransOpps (0),
     m_isBackoffSet (false),
     m_rangingAnomalies (0)
-{
-
-}
+{}
 
 SSLinkManager::~SSLinkManager (void)
 {

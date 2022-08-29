@@ -42,6 +42,7 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   /// Config store output stream
   std::ofstream *m_os;
@@ -62,6 +63,7 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   /**
    * Parse (potentially multi-) line configs into type, name, and values.

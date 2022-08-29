@@ -40,7 +40,7 @@ NS_LOG_COMPONENT_DEFINE ("ObjectBase");
 
 NS_OBJECT_ENSURE_REGISTERED (ObjectBase);
 
-  /** Unnamed namespace */
+/** Unnamed namespace */
 namespace {
 
 /**
@@ -144,13 +144,13 @@ ObjectBase::NotifyConstructionCompleted (void)
 #ifdef NS3_LOG_ENABLE
 #define LOG_WHERE_VALUE(where, value)                                   \
   do {                                                                  \
-    std::string valStr {"nothing"};                                     \
-    if (value)                                                          \
-      {                                                                 \
-        valStr = "\"" + value->SerializeToString (info.checker) + "\""; \
-      }                                                                 \
-    NS_LOG_DEBUG (where << " gave " << valStr);                         \
-  } while (false)
+      std::string valStr {"nothing"};                                     \
+      if (value)                                                          \
+        {                                                                 \
+          valStr = "\"" + value->SerializeToString (info.checker) + "\""; \
+        }                                                                 \
+      NS_LOG_DEBUG (where << " gave " << valStr);                         \
+    } while (false)
 #else
 #define LOG_WHERE_VALUE(where, value)
 #endif

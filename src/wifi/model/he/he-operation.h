@@ -95,7 +95,6 @@ public:
    */
   uint8_t GetBssColor (void) const;
 
-
 private:
   //HE Operation Parameters fields
   uint8_t m_bssColor;                     //!< BSS color

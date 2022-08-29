@@ -36,7 +36,8 @@ using namespace ns3;
  *
  * Buffer unit tests.
  */
-class BufferTest : public TestCase {
+class BufferTest : public TestCase
+{
 private:
   /**
    * Checks the buffer content
@@ -45,6 +46,7 @@ private:
    * \param array The array of bytes that should be in the buffer
    */
   void EnsureWrittenBytes (Buffer b, uint32_t n, uint8_t array[]);
+
 public:
   virtual void DoRun (void);
   BufferTest ();
@@ -52,8 +54,8 @@ public:
 
 
 BufferTest::BufferTest ()
-  : TestCase ("Buffer") {
-}
+  : TestCase ("Buffer")
+{}
 
 void
 BufferTest::EnsureWrittenBytes (Buffer b, uint32_t n, uint8_t array[])
@@ -188,14 +190,14 @@ BufferTest::DoRun (void)
   {
     Buffer a = o;
 #if defined(__clang__)
-  #if __has_warning("-Wself-assign-overloaded")
+  #if __has_warning ("-Wself-assign-overloaded")
     #pragma clang diagnostic push
     #pragma clang diagnostic ignored "-Wself-assign-overloaded"
   #endif
 #endif
     a = a;
 #if defined(__clang__)
-  #if __has_warning("-Wself-assign-overloaded")
+  #if __has_warning ("-Wself-assign-overloaded")
     #pragma clang diagnostic pop
   #endif
 #endif
@@ -304,7 +306,9 @@ BufferTest::DoRun (void)
     {
       Buffer::Iterator iter = inputBuffer.Begin ();
       for (uint32_t i = 0; i < actualSize; i++)
-        iter.WriteU8 (static_cast<uint8_t> (bytesRng->GetValue ()));
+        {
+          iter.WriteU8 (static_cast<uint8_t> (bytesRng->GetValue ()));
+        }
     }
 
     outputBuffer.AddAtEnd (chunkSize);
@@ -354,16 +358,16 @@ BufferTest::DoRun (void)
   i = buffer.Begin ();
   i.Write ((const uint8_t*)ct.c_str (), ct.size ());
   uint32_t sizeBuffer = buffer.GetSize ();
-  NS_TEST_ASSERT_MSG_EQ (sizeBuffer, ct.size(), "Buffer bad size");
+  NS_TEST_ASSERT_MSG_EQ (sizeBuffer, ct.size (), "Buffer bad size");
   uint8_t const* evilBuffer = buffer.PeekData ();
-  NS_TEST_ASSERT_MSG_NE( evilBuffer, 0, "Buffer PeekData failed");
+  NS_TEST_ASSERT_MSG_NE ( evilBuffer, 0, "Buffer PeekData failed");
   uint8_t *cBuf = (uint8_t*) malloc ( sizeBuffer );
   uint32_t copyLen = buffer.CopyData (cBuf, sizeBuffer);
   NS_TEST_ASSERT_MSG_EQ (copyLen, sizeBuffer, "CopyData return bad size");
-  for (uint8_t i=0; i < sizeBuffer ; i++ )
+  for (uint8_t i = 0; i < sizeBuffer; i++ )
     {
       NS_TEST_ASSERT_MSG_EQ ( cBuf [i], *(((const uint8_t*)ct.c_str ()) + i), "Bad buffer copied data");
-      NS_TEST_ASSERT_MSG_EQ ( evilBuffer [i], cBuf [i] , "Bad buffer peeked");
+      NS_TEST_ASSERT_MSG_EQ ( evilBuffer [i], cBuf [i], "Bad buffer peeked");
     }
   free (cBuf);
 

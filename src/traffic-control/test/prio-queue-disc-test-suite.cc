@@ -64,8 +64,7 @@ PrioQueueDiscTestItem::PrioQueueDiscTestItem (Ptr<Packet> p, const Address & add
 
 void
 PrioQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 PrioQueueDiscTestItem::Mark (void)
@@ -108,12 +107,10 @@ private:
 PrioQueueDiscTestFilter::PrioQueueDiscTestFilter (bool cls)
   : m_cls (cls),
     m_ret (0)
-{
-}
+{}
 
 PrioQueueDiscTestFilter::~PrioQueueDiscTestFilter ()
-{
-}
+{}
 
 void
 PrioQueueDiscTestFilter::SetReturnValue (int32_t ret)
@@ -149,8 +146,7 @@ public:
 
 PrioQueueDiscTestCase::PrioQueueDiscTestCase ()
   : TestCase ("Sanity check on the prio queue disc implementation")
-{
-}
+{}
 
 void
 PrioQueueDiscTestCase::DoRun (void)
@@ -221,7 +217,7 @@ PrioQueueDiscTestCase::DoRun (void)
       NS_TEST_ASSERT_MSG_EQ (qdisc->GetQueueDiscClass (i)->GetQueueDisc ()->GetNPackets (),
                              1, "There should be one packet in the child queue disc " << i);
 
-      item = Create<PrioQueueDiscTestItem> (Create<Packet> (100), dest, i+4);
+      item = Create<PrioQueueDiscTestItem> (Create<Packet> (100), dest, i + 4);
       qdisc->Enqueue (item);
       // packet is assigned band i
       uids[i].push (item->GetPacket ()->GetUid ());
@@ -262,20 +258,20 @@ PrioQueueDiscTestCase::DoRun (void)
   // create packets with priority 1 (which is neglected by the prio queue disc)
   for (uint16_t i = 0; i < 4; i++)
     {
-      pf2->SetReturnValue (4+i);
+      pf2->SetReturnValue (4 + i);
       NS_TEST_ASSERT_MSG_EQ (qdisc->GetBandForPriority (0), 0, "The band for priority 0 must be band 0");
-      NS_TEST_ASSERT_MSG_EQ (qdisc->GetQueueDiscClass (0)->GetQueueDisc ()->GetNPackets (), i+3u,
-                             "There should be " << i+3 << " packets in the child queue disc "
-                             << qdisc->GetBandForPriority (0));
+      NS_TEST_ASSERT_MSG_EQ (qdisc->GetQueueDiscClass (0)->GetQueueDisc ()->GetNPackets (), i + 3u,
+                             "There should be " << i + 3 << " packets in the child queue disc "
+                                                << qdisc->GetBandForPriority (0));
 
       item = Create<PrioQueueDiscTestItem> (Create<Packet> (100), dest, 1);
       qdisc->Enqueue (item);
       // packet is assigned band 0
       uids[0].push (item->GetPacket ()->GetUid ());
 
-      NS_TEST_ASSERT_MSG_EQ (qdisc->GetQueueDiscClass (0)->GetQueueDisc ()->GetNPackets (), i+4u,
-                             "There should be " << i+4 << " packets in the child queue disc "
-                             << qdisc->GetBandForPriority (0));
+      NS_TEST_ASSERT_MSG_EQ (qdisc->GetQueueDiscClass (0)->GetQueueDisc ()->GetNPackets (), i + 4u,
+                             "There should be " << i + 4 << " packets in the child queue disc "
+                                                << qdisc->GetBandForPriority (0));
     }
 
   /*

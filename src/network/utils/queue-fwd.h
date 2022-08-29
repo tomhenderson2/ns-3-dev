@@ -32,7 +32,7 @@ namespace ns3 {
 
 // Forward declaration of template class Queue specifying
 // the default value for the template template parameter Container
-template <typename Item, typename Container = std::list<Ptr<Item>>>
+template <typename Item, typename Container = std::list<Ptr<Item> > >
 class Queue;
 
 } // namespace ns3

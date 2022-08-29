@@ -158,7 +158,7 @@ PointToPointNetDevice::GetTypeId (void)
     // non-promiscuous traces in a point-to-point link.
     //
     .AddTraceSource ("Sniffer",
-                    "Trace source simulating a non-promiscuous packet sniffer "
+                     "Trace source simulating a non-promiscuous packet sniffer "
                      "attached to the device",
                      MakeTraceSourceAccessor (&PointToPointNetDevice::m_snifferTrace),
                      "ns3::Packet::TracedCallback")
@@ -648,12 +648,15 @@ PointToPointNetDevice::GetMtu (void) const
 uint16_t
 PointToPointNetDevice::PppToEther (uint16_t proto)
 {
-  NS_LOG_FUNCTION_NOARGS();
-  switch(proto)
+  NS_LOG_FUNCTION_NOARGS ();
+  switch (proto)
     {
-    case 0x0021: return 0x0800;   //IPv4
-    case 0x0057: return 0x86DD;   //IPv6
-    default: NS_ASSERT_MSG (false, "PPP Protocol number not defined!");
+      case 0x0021:
+        return 0x0800;            //IPv4
+      case 0x0057:
+        return 0x86DD;            //IPv6
+      default:
+        NS_ASSERT_MSG (false, "PPP Protocol number not defined!");
     }
   return 0;
 }
@@ -661,12 +664,15 @@ PointToPointNetDevice::PppToEther (uint16_t proto)
 uint16_t
 PointToPointNetDevice::EtherToPpp (uint16_t proto)
 {
-  NS_LOG_FUNCTION_NOARGS();
-  switch(proto)
+  NS_LOG_FUNCTION_NOARGS ();
+  switch (proto)
     {
-    case 0x0800: return 0x0021;   //IPv4
-    case 0x86DD: return 0x0057;   //IPv6
-    default: NS_ASSERT_MSG (false, "PPP Protocol number not defined!");
+      case 0x0800:
+        return 0x0021;            //IPv4
+      case 0x86DD:
+        return 0x0057;            //IPv6
+      default:
+        NS_ASSERT_MSG (false, "PPP Protocol number not defined!");
     }
   return 0;
 }

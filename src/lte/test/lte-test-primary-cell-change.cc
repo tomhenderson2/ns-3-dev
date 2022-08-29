@@ -151,7 +151,7 @@ LtePrimaryCellChangeTestCase::DoRun ()
   internet.Install (ueNode);
   epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueDev));
 
-  std::map<uint8_t, Ptr<ComponentCarrierUe>> ueCcMap = ueDev->GetCcMap ();
+  std::map<uint8_t, Ptr<ComponentCarrierUe> > ueCcMap = ueDev->GetCcMap ();
   ueDev->SetDlEarfcn (ueCcMap.at (m_sourceComponentCarrier)->GetDlEarfcn ());
 
   // Attach UE to specified component carrier

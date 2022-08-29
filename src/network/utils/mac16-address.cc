@@ -48,11 +48,16 @@ ATTRIBUTE_HELPER_CPP (Mac16Address);
 static char
 AsciiToLowCase (char c)
 {
-  if (c >= ASCII_a && c <= ASCII_z) {
+  if (c >= ASCII_a && c <= ASCII_z)
+    {
       return c;
-    } else if (c >= ASCII_A && c <= ASCII_Z) {
+    }
+  else if (c >= ASCII_A && c <= ASCII_Z)
+    {
       return c + (ASCII_a - ASCII_A);
-    } else {
+    }
+  else
+    {
       return c;
     }
 }
@@ -186,7 +191,7 @@ Mac16Address::GetMulticast (Ipv6Address address)
   NS_LOG_FUNCTION (address);
 
   uint8_t ipv6AddrBuf[16];
-  address.GetBytes(ipv6AddrBuf);
+  address.GetBytes (ipv6AddrBuf);
 
   uint8_t addrBuf[2];
 
@@ -254,14 +259,14 @@ std::istream& operator>> (std::istream& is, Mac16Address & address)
       next = v.find (":", col);
       if (next == std::string::npos)
         {
-          tmp = v.substr (col, v.size ()-col);
-          address.m_address[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, v.size () - col);
+          address.m_address[i] = strtoul (tmp.c_str (), 0, 16);
           break;
         }
       else
         {
-          tmp = v.substr (col, next-col);
-          address.m_address[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, next - col);
+          address.m_address[i] = strtoul (tmp.c_str (), 0, 16);
           col = next + 1;
         }
     }

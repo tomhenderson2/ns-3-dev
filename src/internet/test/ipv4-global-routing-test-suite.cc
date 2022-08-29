@@ -129,14 +129,14 @@ public:
   virtual void DoSetup (void);
   virtual void DoRun (void);
   LinkTest ();
+
 private:
   NodeContainer m_nodes; //!< Nodes used in the test.
 };
 
 LinkTest::LinkTest ()
   : TestCase ("Global routing on point-to-point link")
-{
-}
+{}
 
 void
 LinkTest::DoSetup ()
@@ -213,14 +213,14 @@ public:
   virtual void DoSetup (void);
   virtual void DoRun (void);
   LanTest ();
+
 private:
   NodeContainer m_nodes; //!< Nodes used in the test.
 };
 
 LanTest::LanTest ()
   : TestCase ("Global routing on broadcast link")
-{
-}
+{}
 
 void
 LanTest::DoSetup ()
@@ -294,14 +294,14 @@ public:
   virtual void DoSetup (void);
   virtual void DoRun (void);
   TwoLinkTest ();
+
 private:
   NodeContainer m_nodes; //!< Nodes used in the test.
 };
 
 TwoLinkTest::TwoLinkTest ()
   : TestCase ("Global routing across two hops (point-to-point links)")
-{
-}
+{}
 
 void
 TwoLinkTest::DoSetup ()
@@ -413,14 +413,14 @@ public:
   virtual void DoSetup (void);
   virtual void DoRun (void);
   TwoLanTest ();
+
 private:
   NodeContainer m_nodes; //!< Nodes used in the test.
 };
 
 TwoLanTest::TwoLanTest ()
   : TestCase ("Global routing across two hops (broadcast links)")
-{
-}
+{}
 
 void
 TwoLanTest::DoSetup ()
@@ -513,14 +513,14 @@ public:
   virtual void DoSetup (void);
   virtual void DoRun (void);
   BridgeTest ();
+
 private:
   NodeContainer m_nodes; //!< Nodes used in the test.
 };
 
 BridgeTest::BridgeTest ()
   : TestCase ("Global routing across bridging topology (bug 2102)")
-{
-}
+{}
 
 void
 BridgeTest::DoSetup ()
@@ -685,14 +685,14 @@ public:
   virtual void DoSetup (void);
   virtual void DoRun (void);
   TwoBridgeTest ();
+
 private:
   NodeContainer m_nodes; //!< Nodes used in the test.
 };
 
 TwoBridgeTest::TwoBridgeTest ()
   : TestCase ("Global routing across two bridges")
-{
-}
+{}
 
 void
 TwoBridgeTest::DoSetup ()
@@ -1126,12 +1126,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 Ipv4GlobalRoutingSlash32TestCase::Ipv4GlobalRoutingSlash32TestCase ()
   : TestCase ("Slash 32 global routing example")
-{
-}
+{}
 
 Ipv4GlobalRoutingSlash32TestCase::~Ipv4GlobalRoutingSlash32TestCase ()
-{
-}
+{}
 
 void
 Ipv4GlobalRoutingSlash32TestCase::ReceivePkt (Ptr<Socket> socket)
@@ -1258,15 +1256,15 @@ public:
 
 Ipv4GlobalRoutingTestSuite::Ipv4GlobalRoutingTestSuite ()
   : TestSuite ("ipv4-global-routing", UNIT)
-  {
-    AddTestCase (new LinkTest, TestCase::QUICK);
-    AddTestCase (new LanTest, TestCase::QUICK);
-    AddTestCase (new TwoLinkTest, TestCase::QUICK);
-    AddTestCase (new TwoLanTest, TestCase::QUICK);
-    AddTestCase (new BridgeTest, TestCase::QUICK);
-    AddTestCase (new TwoBridgeTest, TestCase::QUICK);
-    AddTestCase (new Ipv4DynamicGlobalRoutingTestCase, TestCase::QUICK);
-    AddTestCase (new Ipv4GlobalRoutingSlash32TestCase, TestCase::QUICK);
-  }
+{
+  AddTestCase (new LinkTest, TestCase::QUICK);
+  AddTestCase (new LanTest, TestCase::QUICK);
+  AddTestCase (new TwoLinkTest, TestCase::QUICK);
+  AddTestCase (new TwoLanTest, TestCase::QUICK);
+  AddTestCase (new BridgeTest, TestCase::QUICK);
+  AddTestCase (new TwoBridgeTest, TestCase::QUICK);
+  AddTestCase (new Ipv4DynamicGlobalRoutingTestCase, TestCase::QUICK);
+  AddTestCase (new Ipv4GlobalRoutingSlash32TestCase, TestCase::QUICK);
+}
 
 static Ipv4GlobalRoutingTestSuite g_globalRoutingTestSuite; //!< Static variable for test initialization

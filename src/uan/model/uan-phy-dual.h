@@ -236,7 +236,6 @@ public:
   /** \copydoc UanPhy::GetPacketRx */
   Ptr<Packet> GetPhy2PacketRx (void) const;
 
-
 private:
   /** First Phy layer. */
   Ptr<UanPhy> m_phy1;

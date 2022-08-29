@@ -466,13 +466,11 @@ private:
 
 template <class C>
 MemberCschedSapProvider<C>::MemberCschedSapProvider ()
-{
-}
+{}
 
 template <class C>
 MemberCschedSapProvider<C>::MemberCschedSapProvider (C* scheduler) : m_scheduler (scheduler)
-{
-}
+{}
 
 template <class C>
 void

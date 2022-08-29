@@ -620,7 +620,7 @@ HePhy::ProcessSigA (Ptr<Event> event, PhyFieldRxStatus status)
             {
               NS_LOG_DEBUG ("Received UL Length (" << txVector.GetLength () <<
                             ") different than in TRIGVECTOR (" << m_trigVector.GetLength ()
-                            << ")");
+                                                   << ")");
               return PhyFieldRxStatus (false, FILTERED, DROP);
             }
           uint16_t staId = ppdu->GetStaId ();
@@ -732,7 +732,7 @@ HePhy::DoStartReceivePayload (Ptr<Event> event)
   Time payloadDuration = ConvertLSigLengthToHeTbPpduDuration (txVector.GetLength (),
                                                               txVector,
                                                               m_wifiPhy->GetPhyBand ())
-                          - CalculatePhyPreambleAndHeaderDuration (txVector);
+    - CalculatePhyPreambleAndHeaderDuration (txVector);
   // This method is called when we start receiving the first OFDMA payload. To
   // compute the time to the reception end of the last TB PPDU, we need to add the
   // offset of the last TB PPDU to the payload duration (same for all TB PPDUs)
@@ -749,7 +749,7 @@ HePhy::DoStartReceivePayload (Ptr<Event> event)
       NS_LOG_DEBUG ("Ignore HE TB PPDU payload received by STA but keep state in Rx");
       NotifyPayloadBegin (txVector, timeToEndRx);
       m_endRxPayloadEvents.push_back (Simulator::Schedule (timeToEndRx,
-                                                            &PhyEntity::ResetReceive, this, event));
+                                                           &PhyEntity::ResetReceive, this, event));
       //Cancel all scheduled events for OFDMA payload reception
       NS_ASSERT (!m_beginOfdmaPayloadRxEvents.empty () && m_beginOfdmaPayloadRxEvents.begin ()->second.IsRunning ());
       for (auto & beginOfdmaPayloadRxEvent : m_beginOfdmaPayloadRxEvents)
@@ -857,8 +857,8 @@ HePhy::StartReceiveOfdmaPayload (Ptr<Event> event)
     {
       it = std::max_element (rxPowersW.begin (), rxPowersW.end (),
                              [] (const std::pair<WifiSpectrumBand, double> &p1, const std::pair<WifiSpectrumBand, double> &p2) {
-                               return p1.second < p2.second;
-                             });
+        return p1.second < p2.second;
+      });
 
     }
   NS_LOG_FUNCTION (this << *event << it->second);
@@ -1286,8 +1286,8 @@ WifiMode
 HePhy::GetHeMcs (uint8_t index)
 {
 #define CASE(x) \
-case x: \
-  return GetHeMcs ## x (); \
+  case x: \
+    return GetHeMcs ## x (); \
 
   switch (index)
     {
@@ -1311,12 +1311,12 @@ case x: \
 }
 
 #define GET_HE_MCS(x) \
-WifiMode \
-HePhy::GetHeMcs ## x (void) \
-{ \
-  static WifiMode mcs = CreateHeMcs (x); \
-  return mcs; \
-}; \
+  WifiMode \
+  HePhy::GetHeMcs ## x (void) \
+  { \
+    static WifiMode mcs = CreateHeMcs (x); \
+    return mcs; \
+  }; \
 
 GET_HE_MCS (0)
 GET_HE_MCS (1)

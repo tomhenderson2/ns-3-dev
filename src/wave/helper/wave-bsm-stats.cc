@@ -48,7 +48,7 @@ WaveBsmStats::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("Stats")
     .AddConstructor<WaveBsmStats> ()
-    ;
+  ;
   return tid;
 }
 

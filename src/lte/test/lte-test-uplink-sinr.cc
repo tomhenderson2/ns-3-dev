@@ -127,8 +127,7 @@ LteUplinkDataSinrTestCase::LteUplinkDataSinrTestCase (Ptr<SpectrumValue> sv1, Pt
 }
 
 LteUplinkDataSinrTestCase::~LteUplinkDataSinrTestCase ()
-{
-}
+{}
 
 
 void
@@ -180,27 +179,27 @@ LteUplinkDataSinrTestCase::DoRun (void)
    * Build packet burst (Data and interference)
    */
   int pb = 0;
-  for ( int dataPb = 0 ; dataPb < numOfDataPbs ; dataPb++, pb++ )
+  for ( int dataPb = 0; dataPb < numOfDataPbs; dataPb++, pb++ )
     {
       // Create packet burst
       packetBursts[pb] = CreateObject<PacketBurst> ();
       pbCellId[pb] = cellId;
       // Create packets and add them to the burst
-      for ( int i = 0 ; i < numOfPkts ; i++ )
+      for ( int i = 0; i < numOfPkts; i++ )
         {
           pkt[pb][i] = Create<Packet> (1000);
 
           packetBursts[pb]->AddPacket ( pkt[pb][i] );
         }
     }
-  for ( int intfPb = 0 ; intfPb < numOfIntfPbs ; intfPb++, pb++ )
+  for ( int intfPb = 0; intfPb < numOfIntfPbs; intfPb++, pb++ )
     {
       // Create packet burst
       packetBursts[pb] = CreateObject<PacketBurst> ();
       pbCellId[pb] = cellId * (pb + 1);
 
       // Create packets and add them to the burst
-      for ( int i = 0 ; i < numOfPkts ; i++ )
+      for ( int i = 0; i < numOfPkts; i++ )
         {
           pkt[pb][i] = Create<Packet> (1000);
 
@@ -324,8 +323,7 @@ LteUplinkSrsSinrTestCase::LteUplinkSrsSinrTestCase (Ptr<SpectrumValue> sv1, Ptr<
 }
 
 LteUplinkSrsSinrTestCase::~LteUplinkSrsSinrTestCase ()
-{
-}
+{}
 
 void
 LteUplinkSrsSinrTestCase::ReportSinr (const SpectrumValue& sinr)
@@ -375,12 +373,12 @@ LteUplinkSrsSinrTestCase::DoRun (void)
   * Build packet burst (Data and interference)
   */
   int pb = 0;
-  for ( int dataPb = 0 ; dataPb < numOfDataSignals ; dataPb++, pb++ )
+  for ( int dataPb = 0; dataPb < numOfDataSignals; dataPb++, pb++ )
     {
       pbCellId[pb] = cellId;
 
     }
-  for ( int intfPb = 0 ; intfPb < numOfIntfSignals ; intfPb++, pb++ )
+  for ( int intfPb = 0; intfPb < numOfIntfSignals; intfPb++, pb++ )
     {
 
       pbCellId[pb] = cellId * (pb + 1);

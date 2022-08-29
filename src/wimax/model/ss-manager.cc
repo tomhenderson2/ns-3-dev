@@ -35,7 +35,7 @@ TypeId SSManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SSManager")
     .SetParent<Object> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 

@@ -136,7 +136,8 @@ Ipv4AddressHelper::Assign (const NetDeviceContainer &c)
 {
   NS_LOG_FUNCTION_NOARGS ();
   Ipv4InterfaceContainer retval;
-  for (uint32_t i = 0; i < c.GetN (); ++i) {
+  for (uint32_t i = 0; i < c.GetN (); ++i)
+    {
       Ptr<NetDevice> device = c.Get (i);
 
       Ptr<Node> node = device->GetNode ();

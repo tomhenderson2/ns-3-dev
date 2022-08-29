@@ -43,7 +43,7 @@ void
 FatalNoMsg (void)
 {
   std::cerr << "\nEvent triggered fatal error without message, and continuing:"
-	    << std::endl;
+            << std::endl;
   NS_FATAL_ERROR_NO_MSG_CONT ();
 }
 
@@ -55,7 +55,7 @@ void
 FatalCont (void)
 {
   std::cerr << "\nEvent triggered fatal error, with custom message, and continuing:"
-	    << std::endl;
+            << std::endl;
   NS_FATAL_ERROR_CONT ("fatal error, but continuing");
 }
 
@@ -67,7 +67,7 @@ void
 Fatal (void)
 {
   std::cerr << "\nEvent triggered fatal error, with message, and terminating:"
-	    << std::endl;
+            << std::endl;
   NS_FATAL_ERROR ("fatal error, terminating");
 }
 

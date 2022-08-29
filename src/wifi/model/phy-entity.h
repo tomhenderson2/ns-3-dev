@@ -142,14 +142,16 @@ public:
     /**
      * Default constructor.
      */
-    SnrPer () {};
+    SnrPer ()
+    {}
     /**
      * Constructor for SnrPer.
      *
      * \param s the SNR in linear scale
      * \param p the PER
      */
-    SnrPer (double s, double p) : snr (s), per (p) {};
+    SnrPer (double s, double p) : snr (s), per (p)
+    {}
   };
 
   /**
@@ -361,7 +363,7 @@ public:
    * \param rxDuration the duration of the PPDU
    */
   virtual void StartReceivePreamble (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand& rxPowersW,
-		                     Time rxDuration);
+                                     Time rxDuration);
   /**
    * Start receiving a given field.
    *
@@ -867,7 +869,7 @@ protected:
    */
   std::tuple<double, double, double> GetTxMaskRejectionParams (void) const;
 
-  using CcaIndication = std::optional<std::pair<Time, WifiChannelListType>>; //!< CCA end time and its corresponding channel list type (can be std::nullopt if IDLE)
+  using CcaIndication = std::optional<std::pair<Time, WifiChannelListType> >; //!< CCA end time and its corresponding channel list type (can be std::nullopt if IDLE)
 
   /**
    * Get CCA end time and its corresponding channel list type when a new signal has been received by the PHY.

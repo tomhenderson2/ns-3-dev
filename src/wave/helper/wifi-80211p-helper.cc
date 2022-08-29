@@ -30,12 +30,10 @@
 namespace ns3 {
 
 Wifi80211pHelper::Wifi80211pHelper ()
-{
-}
+{}
 
 Wifi80211pHelper::~Wifi80211pHelper ()
-{
-}
+{}
 
 Wifi80211pHelper
 Wifi80211pHelper::Default (void)

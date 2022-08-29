@@ -82,8 +82,7 @@ public:
 
 Ipv6RipngTest::Ipv6RipngTest ()
   : TestCase ("RIPng")
-{
-}
+{}
 
 void Ipv6RipngTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -305,8 +304,7 @@ public:
 
 Ipv6RipngCountToInfinityTest::Ipv6RipngCountToInfinityTest ()
   : TestCase ("RIPng counting to infinity")
-{
-}
+{}
 
 void Ipv6RipngCountToInfinityTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -543,7 +541,7 @@ void Ipv6RipngSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
 
       // validate the RTEs before processing
       for (std::list<RipNgRte>::iterator iter = rtes.begin ();
-          iter != rtes.end (); iter++)
+           iter != rtes.end (); iter++)
         {
           if (iter->GetPrefix () == "2001:1::")
             {

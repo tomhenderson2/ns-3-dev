@@ -39,10 +39,11 @@ namespace ns3 {
  * as it done here, and dividing to get the average, which is not as
  * easily worked around.
 */
-class TimeMinMaxAvgTotalCalculator : public DataCalculator {
+class TimeMinMaxAvgTotalCalculator : public DataCalculator
+{
 public:
-  TimeMinMaxAvgTotalCalculator();
-  virtual ~TimeMinMaxAvgTotalCalculator();
+  TimeMinMaxAvgTotalCalculator ();
+  virtual ~TimeMinMaxAvgTotalCalculator ();
 
   /**
    * Register this type.
@@ -74,7 +75,7 @@ protected:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* TIME_DATA_CALCULATORS_H */

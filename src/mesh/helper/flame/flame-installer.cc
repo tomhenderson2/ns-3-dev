@@ -37,15 +37,12 @@ FlameStack::GetTypeId ()
   return tid;
 }
 FlameStack::FlameStack ()
-{
-}
+{}
 FlameStack::~FlameStack ()
-{
-}
+{}
 void
 FlameStack::DoDispose ()
-{
-}
+{}
 bool
 FlameStack::InstallStack (Ptr<MeshPointDevice> mp)
 {

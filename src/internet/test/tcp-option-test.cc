@@ -104,8 +104,7 @@ TcpOptionWSTestCase::TestDeserialize ()
 
 void
 TcpOptionWSTestCase::DoTeardown ()
-{
-}
+{}
 
 
 /**
@@ -198,8 +197,7 @@ TcpOptionTSTestCase::TestDeserialize ()
 
 void
 TcpOptionTSTestCase::DoTeardown ()
-{
-}
+{}
 
 /**
  * \ingroup internet-test

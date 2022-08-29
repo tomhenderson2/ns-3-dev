@@ -60,7 +60,7 @@ public:
    * Peek the IeMeshId as a string value
    * \returns the mesh ID as a string
    */
-  char *PeekString (void) const;
+  char * PeekString (void) const;
 
   // Inherited from WifiInformationElement
   virtual WifiInformationElementId ElementId () const;

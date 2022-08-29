@@ -151,7 +151,6 @@ public:
    */
   uint16_t GetStartingSequenceControl (void) const;
 
-
 private:
   /**
    * Set the starting sequence control with the given
@@ -458,7 +457,6 @@ public:
    */
   void ResetBitmap (std::size_t index = 0);
 
-
 private:
   /**
    * Return the Block Ack control.
@@ -539,15 +537,15 @@ private:
    * Block Ack Bitmap subfields).
    */
   struct BaInfoInstance
-    {
-      uint16_t m_aidTidInfo;          //!< Reserved for Basic and Compressed
+  {
+    uint16_t m_aidTidInfo;            //!< Reserved for Basic and Compressed
                                       //!< Per TID Info subfield for Multi-TID
                                       //!< AID TID Info subfield for Multi-STA
-      uint16_t m_startingSeq;         //!< Block Ack Starting Sequence Control subfield
-      std::vector<uint8_t> m_bitmap;  //!< block ack bitmap
-      Mac48Address m_ra;              //!< RA subfield (address of an unassociated station)
+    uint16_t m_startingSeq;           //!< Block Ack Starting Sequence Control subfield
+    std::vector<uint8_t> m_bitmap;    //!< block ack bitmap
+    Mac48Address m_ra;                //!< RA subfield (address of an unassociated station)
                                       //!< for Multi-STA; reserved for other variants
-    };
+  };
 
   std::vector<BaInfoInstance> m_baInfo;    //!< BA Information field
 };
@@ -831,7 +829,7 @@ public:
    * \return the BlockAckRequest header object including the BAR Control
    *         subfield and the BAR Information subfield
    */
-   const CtrlBAckRequestHeader& GetMuBarTriggerDepUserInfo (void) const;
+  const CtrlBAckRequestHeader& GetMuBarTriggerDepUserInfo (void) const;
 
 private:
   uint16_t m_aid12;   //!< Association ID of the addressed station

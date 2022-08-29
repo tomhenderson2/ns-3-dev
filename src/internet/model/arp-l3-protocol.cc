@@ -179,7 +179,7 @@ ArpL3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t pro
 
   Ptr<Packet> packet = p->Copy ();
 
-  NS_LOG_LOGIC ("ARP: received packet of size "<< packet->GetSize ());
+  NS_LOG_LOGIC ("ARP: received packet of size " << packet->GetSize ());
 
   Ptr<ArpCache> cache = FindCache (device);
 
@@ -221,15 +221,15 @@ ArpL3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t pro
           cache->GetInterface ()->GetAddress (i).GetLocal ())
         {
           found = true;
-          NS_LOG_LOGIC ("node="<<m_node->GetId () <<", got request from " <<
+          NS_LOG_LOGIC ("node=" << m_node->GetId () << ", got request from " <<
                         arp.GetSourceIpv4Address () << " -- send reply");
           SendArpReply (cache, arp.GetDestinationIpv4Address (), arp.GetSourceIpv4Address (),
                         arp.GetSourceHardwareAddress ());
           break;
         }
-      else if (arp.IsReply () &&
-               arp.GetDestinationIpv4Address () == cache->GetInterface ()->GetAddress (i).GetLocal () &&
-               arp.GetDestinationHardwareAddress () == device->GetAddress ())
+      else if (arp.IsReply ()
+               && arp.GetDestinationIpv4Address () == cache->GetInterface ()->GetAddress (i).GetLocal ()
+               && arp.GetDestinationHardwareAddress () == device->GetAddress ())
         {
           found = true;
           Ipv4Address from = arp.GetSourceIpv4Address ();
@@ -238,9 +238,9 @@ ArpL3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t pro
             {
               if (entry->IsWaitReply ())
                 {
-                  NS_LOG_LOGIC ("node="<< m_node->GetId () <<
+                  NS_LOG_LOGIC ("node=" << m_node->GetId () <<
                                 ", got reply from " << arp.GetSourceIpv4Address ()
-                                       << " for waiting entry -- flush");
+                                        << " for waiting entry -- flush");
                   Address from_mac = arp.GetSourceHardwareAddress ();
                   entry->MarkAlive (from_mac);
                   ArpCache::Ipv4PayloadHeaderPair pending = entry->DequeuePending ();
@@ -255,7 +255,7 @@ ArpL3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t pro
                 {
                   // ignore this reply which might well be an attempt
                   // at poisening my arp cache.
-                  NS_LOG_LOGIC ("node="<<m_node->GetId ()<<", got reply from " <<
+                  NS_LOG_LOGIC ("node=" << m_node->GetId () << ", got reply from " <<
                                 arp.GetSourceIpv4Address () <<
                                 " for non-waiting entry -- drop");
                   m_dropTrace (packet);
@@ -263,7 +263,7 @@ ArpL3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t pro
             }
           else
             {
-              NS_LOG_LOGIC ("node="<<m_node->GetId ()<<", got reply for unknown entry -- drop");
+              NS_LOG_LOGIC ("node=" << m_node->GetId () << ", got reply for unknown entry -- drop");
               m_dropTrace (packet);
             }
           break;
@@ -271,7 +271,7 @@ ArpL3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t pro
     }
   if (found == false)
     {
-      NS_LOG_LOGIC ("node="<<m_node->GetId ()<<", got request from " <<
+      NS_LOG_LOGIC ("node=" << m_node->GetId () << ", got request from " <<
                     arp.GetSourceIpv4Address () << " for unknown address " <<
                     arp.GetDestinationIpv4Address () << " -- drop");
     }
@@ -291,14 +291,14 @@ ArpL3Protocol::Lookup (Ptr<Packet> packet, const Ipv4Header & ipHeader, Ipv4Addr
         {
           if (entry->IsDead ())
             {
-              NS_LOG_LOGIC ("node="<<m_node->GetId ()<<
+              NS_LOG_LOGIC ("node=" << m_node->GetId () <<
                             ", dead entry for " << destination << " expired -- send arp request");
               entry->MarkWaitReply (ArpCache::Ipv4PayloadHeaderPair (packet, ipHeader));
               Simulator::Schedule (Time (MilliSeconds (m_requestJitter->GetValue ())), &ArpL3Protocol::SendArpRequest, this, cache, destination);
             }
           else if (entry->IsAlive ())
             {
-              NS_LOG_LOGIC ("node="<<m_node->GetId ()<<
+              NS_LOG_LOGIC ("node=" << m_node->GetId () <<
                             ", alive entry for " << destination << " expired -- send arp request");
               entry->MarkWaitReply (ArpCache::Ipv4PayloadHeaderPair (packet, ipHeader));
               Simulator::Schedule (Time (MilliSeconds (m_requestJitter->GetValue ())), &ArpL3Protocol::SendArpRequest, this, cache, destination);
@@ -312,7 +312,7 @@ ArpL3Protocol::Lookup (Ptr<Packet> packet, const Ipv4Header & ipHeader, Ipv4Addr
         {
           if (entry->IsDead ())
             {
-              NS_LOG_LOGIC ("node="<<m_node->GetId ()<<
+              NS_LOG_LOGIC ("node=" << m_node->GetId () <<
                             ", dead entry for " << destination << " valid -- drop");
               // add the Ipv4 header for tracing purposes
               packet->AddHeader (ipHeader);
@@ -320,14 +320,14 @@ ArpL3Protocol::Lookup (Ptr<Packet> packet, const Ipv4Header & ipHeader, Ipv4Addr
             }
           else if (entry->IsAlive ())
             {
-              NS_LOG_LOGIC ("node="<<m_node->GetId ()<<
+              NS_LOG_LOGIC ("node=" << m_node->GetId () <<
                             ", alive entry for " << destination << " valid -- send");
               *hardwareDestination = entry->GetMacAddress ();
               return true;
             }
           else if (entry->IsWaitReply ())
             {
-              NS_LOG_LOGIC ("node="<<m_node->GetId ()<<
+              NS_LOG_LOGIC ("node=" << m_node->GetId () <<
                             ", wait reply for " << destination << " valid -- drop previous");
               if (!entry->UpdateWaitReply (ArpCache::Ipv4PayloadHeaderPair (packet, ipHeader)))
                 {
@@ -336,9 +336,9 @@ ArpL3Protocol::Lookup (Ptr<Packet> packet, const Ipv4Header & ipHeader, Ipv4Addr
                   m_dropTrace (packet);
                 }
             }
-          else if (entry-> IsPermanent ())
+          else if (entry->IsPermanent ())
             {
-              NS_LOG_LOGIC ("node="<<m_node->GetId ()<<
+              NS_LOG_LOGIC ("node=" << m_node->GetId () <<
                             ", permanent for " << destination << "valid -- send");
               *hardwareDestination = entry->GetMacAddress ();
               return true;
@@ -352,7 +352,7 @@ ArpL3Protocol::Lookup (Ptr<Packet> packet, const Ipv4Header & ipHeader, Ipv4Addr
   else
     {
       // This is our first attempt to transmit data to this destination.
-      NS_LOG_LOGIC ("node="<<m_node->GetId ()<<
+      NS_LOG_LOGIC ("node=" << m_node->GetId () <<
                     ", no entry for " << destination << " -- send arp request");
       entry = cache->Add (destination);
       entry->MarkWaitReply (ArpCache::Ipv4PayloadHeaderPair (packet, ipHeader));
@@ -372,7 +372,7 @@ ArpL3Protocol::SendArpRequest (Ptr<const ArpCache> cache, Ipv4Address to)
   NS_ASSERT (device);
   Ptr<Packet> packet = Create<Packet> ();
   Ipv4Address source = ipv4->SelectSourceAddress (device,  to, Ipv4InterfaceAddress::GLOBAL);
-  NS_LOG_LOGIC ("ARP: sending request from node "<<m_node->GetId ()<<
+  NS_LOG_LOGIC ("ARP: sending request from node " << m_node->GetId () <<
                 " || src: " << device->GetAddress () << " / " << source <<
                 " || dst: " << device->GetBroadcast () << " / " << to);
   arp.SetRequest (device->GetAddress (), source, device->GetBroadcast (), to);
@@ -385,7 +385,7 @@ ArpL3Protocol::SendArpReply (Ptr<const ArpCache> cache, Ipv4Address myIp, Ipv4Ad
 {
   NS_LOG_FUNCTION (this << cache << myIp << toIp << toMac);
   ArpHeader arp;
-  NS_LOG_LOGIC ("ARP: sending reply from node "<<m_node->GetId ()<<
+  NS_LOG_LOGIC ("ARP: sending reply from node " << m_node->GetId () <<
                 "|| src: " << cache->GetDevice ()->GetAddress () <<
                 " / " << myIp <<
                 " || dst: " << toMac << " / " << toIp);

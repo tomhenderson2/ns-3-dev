@@ -55,12 +55,10 @@ TypeId DsrPassiveBuffer::GetTypeId ()
 }
 
 DsrPassiveBuffer::DsrPassiveBuffer ()
-{
-}
+{}
 
 DsrPassiveBuffer::~DsrPassiveBuffer ()
-{
-}
+{}
 
 uint32_t
 DsrPassiveBuffer::GetSize ()

@@ -346,15 +346,15 @@ public:
   /**
    * typedef for a callback to invoke when an MPDU is successfully ack'ed.
    */
-  typedef Callback <void, Ptr<const WifiMacQueueItem>> TxOk;
+  typedef Callback <void, Ptr<const WifiMacQueueItem> > TxOk;
   /**
    * typedef for a callback to invoke when an MPDU is negatively ack'ed.
    */
-  typedef Callback <void, Ptr<const WifiMacQueueItem>> TxFailed;
+  typedef Callback <void, Ptr<const WifiMacQueueItem> > TxFailed;
   /**
    * typedef for a callback to invoke when an MPDU is dropped.
    */
-  typedef Callback <void, Ptr<const WifiMacQueueItem>> DroppedOldMpdu;
+  typedef Callback <void, Ptr<const WifiMacQueueItem> > DroppedOldMpdu;
 
   /**
    * \param callback the callback to invoke when a
@@ -428,15 +428,15 @@ private:
   /**
    * typedef for a list of WifiMacQueueItem.
    */
-  typedef std::list<Ptr<WifiMacQueueItem>> PacketQueue;
+  typedef std::list<Ptr<WifiMacQueueItem> > PacketQueue;
   /**
    * typedef for an iterator for PacketQueue.
    */
-  typedef std::list<Ptr<WifiMacQueueItem>>::iterator PacketQueueI;
+  typedef std::list<Ptr<WifiMacQueueItem> >::iterator PacketQueueI;
   /**
    * typedef for a const iterator for PacketQueue.
    */
-  typedef std::list<Ptr<WifiMacQueueItem>>::const_iterator PacketQueueCI;
+  typedef std::list<Ptr<WifiMacQueueItem> >::const_iterator PacketQueueCI;
   /**
    * typedef for a map between MAC address and block ack agreement.
    */
@@ -468,7 +468,7 @@ private:
    * \return an iterator pointing to the next MPDU in the queue of in flight MPDUs
    */
   PacketQueueI HandleInFlightMpdu (PacketQueueI mpduIt, MpduStatus status,
-                                    const AgreementsI& it, const Time& now);
+                                   const AgreementsI& it, const Time& now);
 
   /**
    * This data structure contains, for each block ack agreement (recipient, TID), a set of packets

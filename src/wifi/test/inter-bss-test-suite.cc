@@ -223,8 +223,7 @@ TestInterBssConstantObssPdAlgo::TestInterBssConstantObssPdAlgo ()
     m_bssColor1 (1),
     m_bssColor2 (2),
     m_bssColor3 (3)
-{
-}
+{}
 
 TestInterBssConstantObssPdAlgo::~TestInterBssConstantObssPdAlgo ()
 {

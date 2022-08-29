@@ -248,7 +248,7 @@ Icmpv4Echo::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
 
-  uint32_t optionalPayloadSize = start.GetRemainingSize () -4;
+  uint32_t optionalPayloadSize = start.GetRemainingSize () - 4;
   NS_ASSERT (start.GetRemainingSize () >= 4);
 
   m_identifier = start.ReadNtohU16 ();
@@ -260,7 +260,7 @@ Icmpv4Echo::Deserialize (Buffer::Iterator start)
       m_data = new uint8_t[m_dataSize];
     }
   start.Read (m_data, m_dataSize);
-  return m_dataSize+4;
+  return m_dataSize + 4;
 }
 void
 Icmpv4Echo::Print (std::ostream &os) const
@@ -337,8 +337,7 @@ Icmpv4DestinationUnreachable::GetHeader (void) const
 
 
 Icmpv4DestinationUnreachable::~Icmpv4DestinationUnreachable ()
-{
-}
+{}
 TypeId
 Icmpv4DestinationUnreachable::GetInstanceTypeId (void) const
 {

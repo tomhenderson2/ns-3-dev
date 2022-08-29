@@ -27,9 +27,7 @@ CsParameters::CsParameters ()
   m_classifierDscAction = CsParameters::ADD;
 }
 CsParameters::~CsParameters ()
-{
-
-}
+{}
 
 CsParameters::CsParameters (Tlv tlv)
 {
@@ -42,18 +40,18 @@ CsParameters::CsParameters (Tlv tlv)
     {
       switch ((*iter)->GetType ())
         {
-        case CsParamVectorTlvValue::Classifier_DSC_Action:
-          {
-            m_classifierDscAction
-              = (enum CsParameters::Action)((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case CsParamVectorTlvValue::Packet_Classification_Rule:
-          {
-            m_packetClassifierRule
-              = IpcsClassifierRecord (*(*iter));
-            break;
-          }
+          case CsParamVectorTlvValue::Classifier_DSC_Action:
+            {
+              m_classifierDscAction
+                = (enum CsParameters::Action)((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case CsParamVectorTlvValue::Packet_Classification_Rule:
+            {
+              m_packetClassifierRule
+                = IpcsClassifierRecord (*(*iter));
+              break;
+            }
         }
     }
 }

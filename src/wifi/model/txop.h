@@ -520,7 +520,7 @@ private:
    */
   virtual std::unique_ptr<LinkEntity> CreateLinkEntity (void) const;
 
-  std::vector<std::unique_ptr<LinkEntity>> m_links; //!< vector of LinkEntity objects
+  std::vector<std::unique_ptr<LinkEntity> > m_links; //!< vector of LinkEntity objects
 };
 
 } //namespace ns3

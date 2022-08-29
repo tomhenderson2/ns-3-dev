@@ -107,7 +107,7 @@ main (int argc, char *argv[])
               Vector v (roomLength * (column + 0.5), roomLength * (row + 0.5), nodeHeight);
               positionAlloc->Add (v);
               enbPosition.push_back (v);
-              mobility.Install (ueNodes.at(plantedEnb));
+              mobility.Install (ueNodes.at (plantedEnb));
             }
         }
       mobility.SetPositionAllocator (positionAlloc);
@@ -118,19 +118,19 @@ main (int argc, char *argv[])
       for (uint32_t i = 0; i < nEnb; i++)
         {
           Ptr<UniformRandomVariable> posX = CreateObject<UniformRandomVariable> ();
-          posX->SetAttribute ("Min", DoubleValue (enbPosition.at(i).x - roomLength * 0.5));
-          posX->SetAttribute ("Max", DoubleValue (enbPosition.at(i).x + roomLength * 0.5));
+          posX->SetAttribute ("Min", DoubleValue (enbPosition.at (i).x - roomLength * 0.5));
+          posX->SetAttribute ("Max", DoubleValue (enbPosition.at (i).x + roomLength * 0.5));
           Ptr<UniformRandomVariable> posY = CreateObject<UniformRandomVariable> ();
-          posY->SetAttribute ("Min", DoubleValue (enbPosition.at(i).y - roomLength * 0.5));
-          posY->SetAttribute ("Max", DoubleValue (enbPosition.at(i).y + roomLength * 0.5));
+          posY->SetAttribute ("Min", DoubleValue (enbPosition.at (i).y - roomLength * 0.5));
+          posY->SetAttribute ("Max", DoubleValue (enbPosition.at (i).y + roomLength * 0.5));
           positionAlloc = CreateObject<ListPositionAllocator> ();
           for (uint32_t j = 0; j < nUe; j++)
             {
               positionAlloc->Add (Vector (posX->GetValue (), posY->GetValue (), nodeHeight));
               mobility.SetPositionAllocator (positionAlloc);
             }
-          mobility.Install (ueNodes.at(i));
-          BuildingsHelper::Install (ueNodes.at(i));
+          mobility.Install (ueNodes.at (i));
+          BuildingsHelper::Install (ueNodes.at (i));
         }
 
     }
@@ -139,7 +139,7 @@ main (int argc, char *argv[])
       building = CreateObject<Building> ();
       building->SetBoundaries (Box (0.0, nRooms * roomLength,
                                     0.0, nRooms * roomLength,
-                                    0.0, nFloors* roomHeight));
+                                    0.0, nFloors * roomHeight));
       building->SetBuildingType (Building::Residential);
       building->SetExtWallsType (Building::ConcreteWithWindows);
       building->SetNFloors (nFloors);
@@ -164,11 +164,11 @@ main (int argc, char *argv[])
                   mmEnb->SetPosition (v);
 
                   // Positioning UEs attached to eNB
-                  mobility.Install (ueNodes.at(plantedEnb));
-                  BuildingsHelper::Install (ueNodes.at(plantedEnb));
+                  mobility.Install (ueNodes.at (plantedEnb));
+                  BuildingsHelper::Install (ueNodes.at (plantedEnb));
                   for (uint32_t ue = 0; ue < nUe; ue++)
                     {
-                      Ptr<MobilityModel> mmUe = ueNodes.at(plantedEnb).Get (ue)->GetObject<MobilityModel> ();
+                      Ptr<MobilityModel> mmUe = ueNodes.at (plantedEnb).Get (ue)->GetObject<MobilityModel> ();
                       Vector vUe (v.x, v.y, v.z);
                       mmUe->SetPosition (vUe);
                     }
@@ -184,7 +184,7 @@ main (int argc, char *argv[])
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   for (uint32_t i = 0; i < nEnb; i++)
     {
-      NetDeviceContainer ueDev = lteHelper->InstallUeDevice (ueNodes.at(i));
+      NetDeviceContainer ueDev = lteHelper->InstallUeDevice (ueNodes.at (i));
       ueDevs.push_back (ueDev);
       lteHelper->Attach (ueDev, enbDevs.Get (i));
       enum EpsBearer::Qci q = EpsBearer::GBR_CONV_VOICE;

@@ -46,8 +46,7 @@ UplinkScheduler::UplinkScheduler (void)
     m_isInvIrIntrvlAllocated (false),
     m_dcdTimeStamp (Simulator::Now ()),
     m_ucdTimeStamp (Simulator::Now ())
-{
-}
+{}
 
 UplinkScheduler::UplinkScheduler (Ptr<BaseStationNetDevice> bs)
   : m_bs (bs),
@@ -57,8 +56,7 @@ UplinkScheduler::UplinkScheduler (Ptr<BaseStationNetDevice> bs)
     m_isInvIrIntrvlAllocated (false),
     m_dcdTimeStamp (Simulator::Now ()),
     m_ucdTimeStamp (Simulator::Now ())
-{
-}
+{}
 
 UplinkScheduler::~UplinkScheduler (void)
 {
@@ -67,16 +65,14 @@ UplinkScheduler::~UplinkScheduler (void)
 }
 void
 UplinkScheduler::InitOnce ()
-{
-
-}
+{}
 
 TypeId
 UplinkScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UplinkScheduler")
     .SetParent<Object> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
   ;
   return tid;
 }

@@ -52,7 +52,7 @@ SpectrumInterference::GetTypeId ()
     .SetParent<Object> ()
     .SetGroupName ("Spectrum")
     .AddConstructor<SpectrumInterference> ()
-    ;
+  ;
   return tid;
 }
 

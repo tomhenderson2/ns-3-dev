@@ -36,8 +36,7 @@ NS_LOG_COMPONENT_DEFINE ("Athstats");
 
 AthstatsHelper::AthstatsHelper ()
   : m_interval (Seconds (1.0))
-{
-}
+{}
 
 void
 AthstatsHelper::EnableAthstats (std::string filename,  uint32_t nodeid, uint32_t deviceid)
@@ -118,14 +117,14 @@ AthstatsWifiTraceSink::GetTypeId (void)
 
 AthstatsWifiTraceSink::AthstatsWifiTraceSink ()
   :   m_txCount (0),
-    m_rxCount (0),
-    m_shortRetryCount (0),
-    m_longRetryCount (0),
-    m_exceededRetryCount (0),
-    m_phyRxOkCount (0),
-    m_phyRxErrorCount (0),
-    m_phyTxCount (0),
-    m_writer (0)
+      m_rxCount (0),
+      m_shortRetryCount (0),
+      m_longRetryCount (0),
+      m_exceededRetryCount (0),
+      m_phyRxOkCount (0),
+      m_phyRxErrorCount (0),
+      m_phyTxCount (0),
+      m_writer (0)
 {
   Simulator::ScheduleNow (&AthstatsWifiTraceSink::WriteStats, this);
 }

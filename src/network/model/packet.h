@@ -60,7 +60,7 @@ public:
    */
   class Item
   {
-public:
+  public:
     /**
      * \returns the ns3::TypeId associated to this tag.
      */
@@ -86,7 +86,8 @@ public:
      * by the user does not match the type of the underlying tag.
      */
     void GetTag (Tag &tag) const;
-private:
+
+  private:
     /// Friend class
     friend class ByteTagIterator;
     /**
@@ -111,6 +112,7 @@ private:
    * \returns the next item found and prepare for the next one.
    */
   Item Next (void);
+
 private:
   /// Friend class
   friend class Packet;
@@ -136,7 +138,7 @@ public:
    */
   class Item
   {
-public:
+  public:
     /**
      * \returns the ns3::TypeId associated to this tag.
      */
@@ -150,7 +152,8 @@ public:
      * by the user does not match the type of the underlying tag.
      */
     void GetTag (Tag &tag) const;
-private:
+
+  private:
     /// Friend class
     friend class PacketTagIterator;
     /**
@@ -168,6 +171,7 @@ private:
    * \returns the next item found and prepare for the next one.
    */
   Item Next (void);
+
 private:
   /// Friend class
   friend class Packet;
@@ -723,18 +727,16 @@ public:
    * \param [in] packet The packet.
    * \param [in] address The address.
    */
-  typedef void (* AddressTracedCallback)
-    (Ptr<const Packet> packet, const Address &address);
+  typedef void (* AddressTracedCallback)(Ptr<const Packet> packet, const Address &address);
 
-   /**
-    * TracedCallback signature for packet and source/destination addresses.
-    *
-    * \param [in] packet The packet.
-    * \param [in] srcAddress The source address.
-    * \param [in] destAddress The destination address.
-    */
-  typedef void (* TwoAddressTracedCallback)
-    (const Ptr<const Packet> packet, const Address &srcAddress, const Address &destAddress);
+  /**
+   * TracedCallback signature for packet and source/destination addresses.
+   *
+   * \param [in] packet The packet.
+   * \param [in] srcAddress The source address.
+   * \param [in] destAddress The destination address.
+   */
+  typedef void (* TwoAddressTracedCallback)(const Ptr<const Packet> packet, const Address &srcAddress, const Address &destAddress);
 
   /**
    * TracedCallback signature for packet and Mac48Address.
@@ -742,8 +744,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] mac The Mac48Address.
    */
-  typedef void (* Mac48AddressTracedCallback)
-    (Ptr<const Packet> packet, Mac48Address mac);
+  typedef void (* Mac48AddressTracedCallback)(Ptr<const Packet> packet, Mac48Address mac);
 
   /**
    * TracedCallback signature for changes in packet size.
@@ -751,8 +752,7 @@ public:
    * \param [in] oldSize The previous packet's size.
    * \param [in] newSize The actual packet's size.
    */
-  typedef void (* SizeTracedCallback)
-    (uint32_t oldSize, uint32_t newSize);
+  typedef void (* SizeTracedCallback)(uint32_t oldSize, uint32_t newSize);
 
   /**
    * TracedCallback signature for packet and SINR.
@@ -760,9 +760,7 @@ public:
    * \param [in] packet The packet.
    * \param [in] sinr The received SINR.
    */
-  typedef void (* SinrTracedCallback)
-    (Ptr<const Packet> packet, double sinr);
-
+  typedef void (* SinrTracedCallback)(Ptr<const Packet> packet, double sinr);
 
 private:
   /**

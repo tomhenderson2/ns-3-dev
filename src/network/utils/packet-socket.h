@@ -185,7 +185,8 @@ private:
   /**
    * \brief States of the socket
    */
-  enum State {
+  enum State
+  {
     STATE_OPEN,
     STATE_BOUND,     // open and bound
     STATE_CONNECTED, // open, bound and connected
@@ -237,7 +238,7 @@ public:
    * Set the destination address of the corresponding packet
    * @param a the destination address of the corresponding packet
    */
-  void SetDestAddress(Address a);
+  void SetDestAddress (Address a);
   /**
    * Get the destination address of the corresponding packet
    * @return the destination address of the corresponding packet

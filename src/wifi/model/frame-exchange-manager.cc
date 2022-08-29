@@ -181,7 +181,7 @@ FrameExchangeManager::ResetPhy (void)
     {
       m_phy->TraceDisconnectWithoutContext ("PhyRxPayloadBegin",
                                             MakeCallback (&FrameExchangeManager::RxStartIndication, this));
-      m_phy->SetReceiveOkCallback (MakeNullCallback<void, Ptr<WifiPsdu>, RxSignalInfo, WifiTxVector, std::vector<bool>> ());
+      m_phy->SetReceiveOkCallback (MakeNullCallback<void, Ptr<WifiPsdu>, RxSignalInfo, WifiTxVector, std::vector<bool> > ());
       m_phy = nullptr;
     }
 }
@@ -251,7 +251,7 @@ void
 FrameExchangeManager::RxStartIndication (WifiTxVector txVector, Time psduDuration)
 {
   NS_LOG_FUNCTION (this << "PSDU reception started for " << psduDuration.As (Time::US)
-                   << " (txVector: " << txVector << ")");
+                        << " (txVector: " << txVector << ")");
 
   NS_ASSERT_MSG (!m_txTimer.IsRunning () || !m_navResetEvent.IsRunning (),
                  "The TX timer and the NAV reset event cannot be both running");
@@ -386,17 +386,17 @@ FrameExchangeManager::SendMpduWithProtection (Ptr<WifiMacQueueItem> mpdu, WifiTx
 
   switch (m_txParams.m_protection->method)
     {
-    case WifiProtection::RTS_CTS:
-      SendRts (m_txParams);
-      break;
-    case WifiProtection::CTS_TO_SELF:
-      SendCtsToSelf (m_txParams);
-      break;
-    case WifiProtection::NONE:
-      SendMpdu ();
-      break;
-    default:
-      NS_ABORT_MSG ("Unknown protection type");
+      case WifiProtection::RTS_CTS:
+        SendRts (m_txParams);
+        break;
+      case WifiProtection::CTS_TO_SELF:
+        SendCtsToSelf (m_txParams);
+        break;
+      case WifiProtection::NONE:
+        SendMpdu ();
+        break;
+      default:
+        NS_ABORT_MSG ("Unknown protection type");
     }
 }
 
@@ -433,9 +433,9 @@ FrameExchangeManager::SendMpdu (void)
       WifiNormalAck* normalAcknowledgment = static_cast<WifiNormalAck*> (m_txParams.m_acknowledgment.get ());
 
       Time timeout = txDuration
-                    + m_phy->GetSifs ()
-                    + m_phy->GetSlot ()
-                    + m_phy->CalculatePhyPreambleAndHeaderDuration (normalAcknowledgment->ackTxVector);
+        + m_phy->GetSifs ()
+        + m_phy->GetSlot ()
+        + m_phy->CalculatePhyPreambleAndHeaderDuration (normalAcknowledgment->ackTxVector);
       NS_ASSERT (!m_txTimer.IsRunning ());
       m_txTimer.Set (WifiTxTimer::WAIT_NORMAL_ACK, timeout, &FrameExchangeManager::NormalAckTimeout,
                      this, m_mpdu, m_txParams.m_txVector);
@@ -497,9 +497,9 @@ FrameExchangeManager::CalculateProtectionTime (WifiProtection* protection) const
       WifiRtsCtsProtection* rtsCtsProtection = static_cast<WifiRtsCtsProtection*> (protection);
       rtsCtsProtection->protectionTime = m_phy->CalculateTxDuration (GetRtsSize (), rtsCtsProtection->rtsTxVector,
                                                                      m_phy->GetPhyBand ())
-                                         + m_phy->CalculateTxDuration (GetCtsSize (), rtsCtsProtection->ctsTxVector,
-                                                                       m_phy->GetPhyBand ())
-                                         + 2 * m_phy->GetSifs ();
+        + m_phy->CalculateTxDuration (GetCtsSize (), rtsCtsProtection->ctsTxVector,
+                                      m_phy->GetPhyBand ())
+        + 2 * m_phy->GetSifs ();
     }
   else if (protection->method == WifiProtection::CTS_TO_SELF)
     {
@@ -507,7 +507,7 @@ FrameExchangeManager::CalculateProtectionTime (WifiProtection* protection) const
       ctsToSelfProtection->protectionTime = m_phy->CalculateTxDuration (GetCtsSize (),
                                                                         ctsToSelfProtection->ctsTxVector,
                                                                         m_phy->GetPhyBand ())
-                                            + m_phy->GetSifs ();
+        + m_phy->GetSifs ();
     }
 }
 
@@ -525,9 +525,9 @@ FrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowled
     {
       WifiNormalAck* normalAcknowledgment = static_cast<WifiNormalAck*> (acknowledgment);
       normalAcknowledgment->acknowledgmentTime = m_phy->GetSifs ()
-                                                 + m_phy->CalculateTxDuration (GetAckSize (),
-                                                                               normalAcknowledgment->ackTxVector,
-                                                                               m_phy->GetPhyBand ());
+        + m_phy->CalculateTxDuration (GetAckSize (),
+                                      normalAcknowledgment->ackTxVector,
+                                      m_phy->GetPhyBand ());
     }
 }
 
@@ -566,8 +566,8 @@ FrameExchangeManager::GetFrameDurationId (const WifiMacHeader& header, uint32_t 
                                                                                         txParams.m_txVector);
 
       durationId += 2 * m_phy->GetSifs ()
-                    + m_phy->CalculateTxDuration (GetAckSize (), ackTxVector, m_phy->GetPhyBand ())
-                    + m_phy->CalculateTxDuration (nextFragmentSize, txParams.m_txVector, m_phy->GetPhyBand ());
+        + m_phy->CalculateTxDuration (GetAckSize (), ackTxVector, m_phy->GetPhyBand ())
+        + m_phy->CalculateTxDuration (nextFragmentSize, txParams.m_txVector, m_phy->GetPhyBand ());
     }
   return durationId;
 }
@@ -607,16 +607,16 @@ FrameExchangeManager::SendRts (const WifiTxParameters& txParams)
 
   NS_ASSERT (txParams.m_txDuration != Time::Min ());
   rts.SetDuration (GetRtsDurationId (rtsCtsProtection->rtsTxVector, txParams.m_txDuration,
-                                      txParams.m_acknowledgment->acknowledgmentTime));
+                                     txParams.m_acknowledgment->acknowledgmentTime));
   Ptr<WifiMacQueueItem> mpdu = Create<WifiMacQueueItem> (Create<Packet> (), rts);
 
   // After transmitting an RTS frame, the STA shall wait for a CTSTimeout interval with
   // a value of aSIFSTime + aSlotTime + aRxPHYStartDelay (IEEE 802.11-2016 sec. 10.3.2.7).
   // aRxPHYStartDelay equals the time to transmit the PHY header.
   Time timeout = m_phy->CalculateTxDuration (GetRtsSize (), rtsCtsProtection->rtsTxVector, m_phy->GetPhyBand ())
-                 + m_phy->GetSifs ()
-                 + m_phy->GetSlot ()
-                 + m_phy->CalculatePhyPreambleAndHeaderDuration (rtsCtsProtection->ctsTxVector);
+    + m_phy->GetSifs ()
+    + m_phy->GetSlot ()
+    + m_phy->CalculatePhyPreambleAndHeaderDuration (rtsCtsProtection->ctsTxVector);
   NS_ASSERT (!m_txTimer.IsRunning ());
   m_txTimer.Set (WifiTxTimer::WAIT_CTS, timeout, &FrameExchangeManager::CtsTimeout, this,
                  mpdu, rtsCtsProtection->rtsTxVector);
@@ -639,7 +639,7 @@ FrameExchangeManager::DoSendCtsAfterRts (const WifiMacHeader& rtsHdr, WifiTxVect
   cts.SetNoRetry ();
   cts.SetAddr1 (rtsHdr.GetAddr2 ());
   Time duration = rtsHdr.GetDuration () - m_phy->GetSifs ()
-                  - m_phy->CalculateTxDuration (GetCtsSize (), ctsTxVector, m_phy->GetPhyBand ());
+    - m_phy->CalculateTxDuration (GetCtsSize (), ctsTxVector, m_phy->GetPhyBand ());
   // The TXOP holder may exceed the TXOP limit in some situations (Sec. 10.22.2.8 of 802.11-2016)
   if (duration.IsStrictlyNegative ())
     {
@@ -668,7 +668,7 @@ FrameExchangeManager::SendCtsAfterRts (const WifiMacHeader& rtsHdr, WifiMode rts
 
 Time
 FrameExchangeManager::GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector,
-                                               Time txDuration, Time response) const
+                                              Time txDuration, Time response) const
 {
   NS_LOG_FUNCTION (this << ctsTxVector << txDuration << response);
 
@@ -693,7 +693,7 @@ FrameExchangeManager::SendCtsToSelf (const WifiTxParameters& txParams)
 
   NS_ASSERT (txParams.m_txDuration != Time::Min ());
   cts.SetDuration (GetCtsToSelfDurationId (ctsToSelfProtection->ctsTxVector, txParams.m_txDuration,
-                                            txParams.m_acknowledgment->acknowledgmentTime));
+                                           txParams.m_acknowledgment->acknowledgmentTime));
 
   ForwardMpduDown (Create<WifiMacQueueItem> (Create<Packet> (), cts), ctsToSelfProtection->ctsTxVector);
 
@@ -719,7 +719,7 @@ FrameExchangeManager::SendNormalAck (const WifiMacHeader& hdr, const WifiTxVecto
   // 802.11-2016, Section 9.2.5.7: Duration/ID is received duration value
   // minus the time to transmit the Ack frame and its SIFS interval
   Time duration = hdr.GetDuration () - m_phy->GetSifs ()
-                  - m_phy->CalculateTxDuration (GetAckSize (), ackTxVector, m_phy->GetPhyBand ());
+    - m_phy->CalculateTxDuration (GetAckSize (), ackTxVector, m_phy->GetPhyBand ());
   // The TXOP holder may exceed the TXOP limit in some situations (Sec. 10.22.2.8 of 802.11-2016)
   if (duration.IsStrictlyNegative ())
     {
@@ -899,7 +899,7 @@ FrameExchangeManager::NotifyInternalCollision (Ptr<Txop> txop)
   Ptr<QosTxop> qosTxop = (txop->IsQosTxop () ? StaticCast<QosTxop> (txop) : nullptr);
 
   Ptr<const WifiMacQueueItem> mpdu = (qosTxop ? qosTxop->PeekNextMpdu ()
-                                                         : txop->GetWifiMacQueue ()->Peek ());
+                                      : txop->GetWifiMacQueue ()->Peek ());
 
   if (mpdu)
     {
@@ -962,7 +962,7 @@ FrameExchangeManager::Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
                                WifiTxVector txVector, std::vector<bool> perMpduStatus)
 {
   NS_LOG_FUNCTION (this << psdu << rxSignalInfo << txVector << perMpduStatus.size ()
-                   << std::all_of (perMpduStatus.begin(), perMpduStatus.end(), [](bool v) { return v; }));
+                        << std::all_of (perMpduStatus.begin (), perMpduStatus.end (), [](bool v) { return v; }));
 
   if (!perMpduStatus.empty ())
     {
@@ -1054,10 +1054,10 @@ FrameExchangeManager::UpdateNav (Ptr<const WifiPsdu> psdu, const WifiTxVector& t
       if (psdu->GetHeader (0).IsRts ())
         {
           Time navResetDelay = 2 * m_phy->GetSifs ()
-                               + WifiPhy::CalculateTxDuration (GetCtsSize (), txVector,
-                                                               m_phy->GetPhyBand ())
-                               + m_phy->CalculatePhyPreambleAndHeaderDuration (txVector)
-                               + 2 * m_phy->GetSlot ();
+            + WifiPhy::CalculateTxDuration (GetCtsSize (), txVector,
+                                            m_phy->GetPhyBand ())
+            + m_phy->CalculatePhyPreambleAndHeaderDuration (txVector)
+            + 2 * m_phy->GetSlot ();
           m_navResetEvent = Simulator::Schedule (navResetDelay, &FrameExchangeManager::NavResetTimeout, this);
         }
     }

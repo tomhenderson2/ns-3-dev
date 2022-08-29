@@ -23,8 +23,7 @@
 namespace ns3 {
 
 QueueDiscContainer::QueueDiscContainer ()
-{
-}
+{}
 
 QueueDiscContainer::QueueDiscContainer (Ptr<QueueDisc> qDisc)
 {

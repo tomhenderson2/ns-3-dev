@@ -245,17 +245,17 @@ private:
    * \param fromMp the from MP address
    */
   void ReceivePerr (std::vector<FailedDestination> destinations, Mac48Address from, uint32_t interface, Mac48Address fromMp);
-   /**
-    * \brief Send Path Reply
-    * \param src the source address
-    * \param dst the destination address
-    * \param retransmitter the retransmitter address
-    * \param initMetric the initial metric
-    * \param originatorDsn the originator DSN
-    * \param destinationSN the destination DSN
-    * \param lifetime the lifetime
-    * \param interface the interface
-    */
+  /**
+   * \brief Send Path Reply
+   * \param src the source address
+   * \param dst the destination address
+   * \param retransmitter the retransmitter address
+   * \param initMetric the initial metric
+   * \param originatorDsn the originator DSN
+   * \param destinationSN the destination DSN
+   * \param lifetime the lifetime
+   * \param interface the interface
+   */
   void SendPrep (
     Mac48Address src,
     Mac48Address dst,
@@ -467,7 +467,8 @@ private:
   Ptr<HwmpRtable> m_rtable;
 
   /// PreqEvent structure
-  struct PreqEvent {
+  struct PreqEvent
+  {
     EventId preqTimeout; ///< PREQ timeout
     Time whenScheduled; ///< scheduled time
   };

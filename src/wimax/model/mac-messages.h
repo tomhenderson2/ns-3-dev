@@ -90,6 +90,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_type; ///< type
 };
@@ -276,6 +277,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
 
@@ -538,6 +540,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint16_t m_transactionId; ///< transaction ID
   uint8_t m_confirmationCode; ///< confirmation code
@@ -613,6 +616,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint16_t m_transactionId; ///< transaction ID
   uint8_t m_confirmationCode; ///< confirmation code
@@ -694,6 +698,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
 

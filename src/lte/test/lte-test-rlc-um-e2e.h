@@ -48,7 +48,7 @@ public:
  */
 class LteRlcUmE2eTestCase : public TestCase
 {
-  public:
+public:
   /**
    * Constructor
    *
@@ -56,29 +56,29 @@ class LteRlcUmE2eTestCase : public TestCase
    * \param seed the random variable seed
    * \param losses the error rate
    */
-    LteRlcUmE2eTestCase (std::string name, uint32_t seed, double losses);
-    LteRlcUmE2eTestCase ();
-    virtual ~LteRlcUmE2eTestCase ();
+  LteRlcUmE2eTestCase (std::string name, uint32_t seed, double losses);
+  LteRlcUmE2eTestCase ();
+  virtual ~LteRlcUmE2eTestCase ();
 
-  private:
-    virtual void DoRun (void);
+private:
+  virtual void DoRun (void);
 
-    /**
-     * DL drop event
-     * \param p the packet
-     */
-    void DlDropEvent (Ptr<const Packet> p);
-    /**
-     * UL drop event
-     * \param p the packet
-     */
-    void UlDropEvent (Ptr<const Packet> p);
+  /**
+   * DL drop event
+   * \param p the packet
+   */
+  void DlDropEvent (Ptr<const Packet> p);
+  /**
+   * UL drop event
+   * \param p the packet
+   */
+  void UlDropEvent (Ptr<const Packet> p);
 
-    uint32_t m_dlDrops; ///< number of Dl drops
-    uint32_t m_ulDrops; ///< number of UL drops
+  uint32_t m_dlDrops;   ///< number of Dl drops
+  uint32_t m_ulDrops;   ///< number of UL drops
 
-    uint32_t m_seed; ///< random number seed
-    double   m_losses; ///< error rate
+  uint32_t m_seed;   ///< random number seed
+  double   m_losses;   ///< error rate
 };
 
 #endif // LTE_TEST_RLC_UM_E2E_H

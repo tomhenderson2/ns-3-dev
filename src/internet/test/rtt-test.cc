@@ -62,8 +62,7 @@ private:
 
 RttEstimatorTestCase::RttEstimatorTestCase ()
   : TestCase ("Rtt Estimator Test")
-{
-}
+{}
 
 void
 RttEstimatorTestCase::CheckValues (Ptr<RttEstimator> rtt, Time m, Time e, Time v)
@@ -169,8 +168,7 @@ RttEstimatorTestCase::DoRun (void)
 
 void
 RttEstimatorTestCase::DoTeardown (void)
-{
-}
+{}
 
 /**
  * \ingroup internet-test

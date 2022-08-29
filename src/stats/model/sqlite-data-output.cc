@@ -90,7 +90,7 @@ SqliteDataOutput::Output (DataCollector &dc)
   std::string strategyLabel = dc.GetStrategyLabel ();
   res = m_sqliteOut->Bind (stmt, 3, strategyLabel);
   NS_ASSERT (res);
-  std::string inputLabel = dc.GetInputLabel();
+  std::string inputLabel = dc.GetInputLabel ();
   res = m_sqliteOut->Bind (stmt, 4, inputLabel);
   NS_ASSERT (res);
   std::string description = dc.GetDescription ();
@@ -134,7 +134,7 @@ SqliteDataOutput::Output (DataCollector &dc)
     }
   m_sqliteOut->SpinExec ("COMMIT");
   // end SqliteDataOutput::Output
-  m_sqliteOut->Unref();
+  m_sqliteOut->Unref ();
 }
 
 SqliteDataOutput::SqliteOutputCallback::SqliteOutputCallback

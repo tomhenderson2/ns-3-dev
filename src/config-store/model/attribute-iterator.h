@@ -42,12 +42,14 @@ public:
    * Start the process of iterating all objects from the root namespace object
    */
   void Iterate (void);
+
 protected:
   /**
    * Get the current attribute path
    * \returns the current path string
    */
   std::string GetCurrentPath (void) const;
+
 private:
   /**
    * This method visits and performs a config-store action (such as saving

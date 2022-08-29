@@ -59,8 +59,7 @@ public:
   static TypeId GetTypeId (void);
 
   TcpSocketMsgBase () : TcpSocketBase ()
-  {
-  }
+  {}
 
   /**
    * \brief Constructor.
@@ -179,8 +178,7 @@ public:
       m_bytesToAck (125),
       m_bytesLeftToBeAcked (0),
       m_lastAckedSeq (1)
-  {
-  }
+  {}
 
   /**
    * \brief Constructor.
@@ -191,8 +189,7 @@ public:
       m_bytesToAck (other.m_bytesToAck),
       m_bytesLeftToBeAcked (other.m_bytesLeftToBeAcked),
       m_lastAckedSeq (other.m_lastAckedSeq)
-  {
-  }
+  {}
 
   /**
    * \brief Set the bytes to be ACKed.
@@ -638,7 +635,10 @@ protected:
    *
    * \param pktSize size of the packet
    */
-  void SetAppPktSize (uint32_t pktSize) { m_pktSize = pktSize; }
+  void SetAppPktSize (uint32_t pktSize)
+  {
+    m_pktSize = pktSize;
+  }
 
   /**
    * \brief Set app packet count
@@ -647,49 +647,70 @@ protected:
    *
    * \param pktCount count of packets to generate
    */
-  void SetAppPktCount (uint32_t pktCount) { m_pktCount = pktCount; }
+  void SetAppPktCount (uint32_t pktCount)
+  {
+    m_pktCount = pktCount;
+  }
 
   /**
    * \brief Interval between app-generated packet
    *
    * \param pktInterval interval
    */
-  void SetAppPktInterval (Time pktInterval) { m_interPacketInterval = pktInterval; }
+  void SetAppPktInterval (Time pktInterval)
+  {
+    m_interPacketInterval = pktInterval;
+  }
 
   /**
    * \brief Propagation delay of the bottleneck link
    *
    * \param propDelay propagation delay
    */
-  void SetPropagationDelay (Time propDelay) { m_propagationDelay = propDelay; }
+  void SetPropagationDelay (Time propDelay)
+  {
+    m_propagationDelay = propDelay;
+  }
 
   /**
    * \brief Set the initial time at which the application sends the first data packet
    *
    * \param startTime start time
    */
-  void SetTransmitStart (Time startTime) { m_startTime = startTime; }
+  void SetTransmitStart (Time startTime)
+  {
+    m_startTime = startTime;
+  }
 
   /**
    * \brief Congestion control of the sender socket
    *
    * \param congControl typeid of the congestion control algorithm
    */
-  void SetCongestionControl (TypeId congControl) { m_congControlTypeId = congControl; }
+  void SetCongestionControl (TypeId congControl)
+  {
+    m_congControlTypeId = congControl;
+  }
 
   /**
    * \brief recovery algorithm of the sender socket
    *
    * \param recovery typeid of the recovery algorithm
    */
-  void SetRecoveryAlgorithm (TypeId recovery) { m_recoveryTypeId = recovery; }
+  void SetRecoveryAlgorithm (TypeId recovery)
+  {
+    m_recoveryTypeId = recovery;
+  }
 
   /**
    * \brief MTU of the bottleneck link
    *
    * \param mtu MTU
    */
-  void SetMTU (uint32_t mtu) { m_mtu = mtu; }
+  void SetMTU (uint32_t mtu)
+  {
+    m_mtu = mtu;
+  }
 
   /**
    * \brief State on Ack state machine changes
@@ -698,8 +719,7 @@ protected:
    */
   virtual void CongStateTrace ([[maybe_unused]] const TcpSocketState::TcpCongState_t oldValue,
                                [[maybe_unused]] const TcpSocketState::TcpCongState_t newValue)
-  {
-  }
+  {}
 
   /**
    * \brief Tracks the congestion window changes
@@ -709,8 +729,7 @@ protected:
    */
   virtual void CWndTrace ([[maybe_unused]] uint32_t oldValue,
                           [[maybe_unused]] uint32_t newValue)
-  {
-  }
+  {}
 
   /**
    * \brief Tracks the inflated congestion window changes
@@ -720,8 +739,7 @@ protected:
    */
   virtual void CWndInflTrace ([[maybe_unused]] uint32_t oldValue,
                               [[maybe_unused]] uint32_t newValue)
-  {
-  }
+  {}
 
   /**
    * \brief Rtt changes
@@ -733,8 +751,7 @@ protected:
    */
   virtual void RttTrace ([[maybe_unused]] Time oldTime,
                          [[maybe_unused]] Time newTime)
-  {
-  }
+  {}
 
   /**
    *  \brief Slow start threshold changes
@@ -746,8 +763,7 @@ protected:
    */
   virtual void SsThreshTrace ([[maybe_unused]] uint32_t oldValue,
                               [[maybe_unused]] uint32_t newValue)
-  {
-  }
+  {}
 
   /**
    * \brief Bytes in flight changes
@@ -759,8 +775,7 @@ protected:
    */
   virtual void BytesInFlightTrace ([[maybe_unused]] uint32_t oldValue,
                                    [[maybe_unused]] uint32_t newValue)
-  {
-  }
+  {}
 
   /**
    * \brief RTO changes
@@ -772,8 +787,7 @@ protected:
    */
   virtual void RtoTrace ([[maybe_unused]] Time oldValue,
                          [[maybe_unused]] Time newValue)
-  {
-  }
+  {}
 
   /**
    * \brief Next tx seq changes
@@ -785,8 +799,7 @@ protected:
    */
   virtual void NextTxSeqTrace ([[maybe_unused]] SequenceNumber32 oldValue,
                                [[maybe_unused]] SequenceNumber32 newValue)
-  {
-  }
+  {}
 
   /**
    * \brief Highest tx seq changes
@@ -798,32 +811,28 @@ protected:
    */
   virtual void HighestTxSeqTrace ([[maybe_unused]] SequenceNumber32 oldValue,
                                   [[maybe_unused]] SequenceNumber32 newValue)
-  {
-  }
+  {}
 
   /**
    * \brief Track the rate value of TcpRateLinux.
    * \param rate updated value of TcpRate.
    */
   virtual void RateUpdatedTrace ([[maybe_unused]] const TcpRateLinux::TcpRateConnection &rate)
-  {
-  }
+  {}
 
   /**
    * \brief Track the rate sample value of TcpRateLinux.
    * \param sample updated value of TcpRateSample.
    */
   virtual void RateSampleUpdatedTrace ([[maybe_unused]] const TcpRateLinux::TcpRateSample &sample)
-  {
-  }
+  {}
 
   /**
    * \brief Socket closed normally
    * \param who the socket closed (SENDER or RECEIVER)
    */
   virtual void NormalClose ([[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Socket closed with an error
@@ -840,16 +849,14 @@ protected:
    * \param who where the drop occurred (SENDER or RECEIVER)
    */
   virtual void QueueDrop   ([[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Link drop
    * \param who where the drop occurred (SENDER or RECEIVER)
    */
   virtual void PhyDrop     ([[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Received ack
@@ -863,8 +870,7 @@ protected:
   virtual void RcvAck      ([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
                             [[maybe_unused]] const TcpHeader& h,
                             [[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Processed ack
@@ -878,8 +884,7 @@ protected:
   virtual void ProcessedAck ([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
                              [[maybe_unused]] const TcpHeader& h,
                              [[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Packet transmitted down to IP layer
@@ -907,8 +912,7 @@ protected:
    */
   virtual void AfterRTOExpired ([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
                                 [[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Rto has expired
@@ -918,8 +922,7 @@ protected:
    */
   virtual void BeforeRTOExpired ([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
                                  [[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Updated the Rtt history
@@ -932,8 +935,7 @@ protected:
                                   [[maybe_unused]] uint32_t sz,
                                   [[maybe_unused]] bool isRetransmission,
                                   [[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Notifying application for sent data
@@ -943,15 +945,13 @@ protected:
    */
   virtual void DataSent ([[maybe_unused]] uint32_t size,
                          [[maybe_unused]] SocketWho who)
-  {
-  }
+  {}
 
   /**
    * \brief Performs the (eventual) final checks through test asserts
    */
   virtual void FinalChecks ()
-  {
-  }
+  {}
 
   /**
    * \brief Get the channel Propagation Delay

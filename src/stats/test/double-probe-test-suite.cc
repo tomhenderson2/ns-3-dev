@@ -32,8 +32,7 @@ public:
     m_var = CreateObject<ExponentialRandomVariable> ();
   }
   virtual ~SampleEmitter ()
-  {
-  }
+  {}
   /// Start emission of data.
   void Start ()
   {
@@ -56,6 +55,7 @@ public:
   {
     return aux;
   }
+
 private:
   /// Reports a new value and reschedules \sa Reschedule
   void Report ()
@@ -114,12 +114,10 @@ ProbeTestCase1::ProbeTestCase1 ()
   : TestCase ("basic probe test case"),
     m_objectProbed (0),
     m_pathProbed (0)
-{
-}
+{}
 
 ProbeTestCase1::~ProbeTestCase1 ()
-{
-}
+{}
 
 void
 ProbeTestCase1::TraceSink (std::string context, double oldValue, double newValue)
@@ -204,6 +202,6 @@ ProbeTestSuite::ProbeTestSuite ()
   AddTestCase (new ProbeTestCase1, TestCase::QUICK);
 }
 
- /// Static variable for test initialization
+/// Static variable for test initialization
 static ProbeTestSuite probeTestSuite;
 

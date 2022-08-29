@@ -63,7 +63,7 @@ public:
   static TypeId GetTypeId (void);
 
   NetDeviceQueue ();
-  virtual ~NetDeviceQueue();
+  virtual ~NetDeviceQueue ();
 
   /**
    * Called by the device to start this device transmission queue.
@@ -353,7 +353,7 @@ NetDeviceQueue::PacketEnqueued (QueueType* queue, Ptr<const typename QueueType::
   if (queue->WouldOverflow (1, m_device->GetMtu ()))
     {
       NS_LOG_DEBUG ("The device queue is being stopped (" << queue->GetCurrentSize ()
-                    << " inside)");
+                                                          << " inside)");
       Stop ();
     }
 }

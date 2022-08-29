@@ -82,13 +82,11 @@ private:
 
 PieQueueDiscTestItem::PieQueueDiscTestItem (Ptr<Packet> p, const Address & addr, bool ecnCapable)
   : QueueDiscItem (p, addr, 0), m_ecnCapablePacket (ecnCapable)
-{
-}
+{}
 
 void
 PieQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 PieQueueDiscTestItem::Mark (void)
@@ -111,6 +109,7 @@ class PieQueueDiscTestCase : public TestCase
 public:
   PieQueueDiscTestCase ();
   virtual void DoRun (void);
+
 private:
   /**
    * Enqueue function
@@ -168,8 +167,7 @@ private:
 
 PieQueueDiscTestCase::PieQueueDiscTestCase ()
   : TestCase ("Sanity check on the pie queue disc implementation")
-{
-}
+{}
 
 void
 PieQueueDiscTestCase::RunPieTest (QueueSizeUnit mode)
@@ -389,7 +387,7 @@ PieQueueDiscTestCase::RunPieTest (QueueSizeUnit mode)
   NS_TEST_ASSERT_MSG_NE (test7, 0, "There should be some unforced drops");
   NS_TEST_ASSERT_MSG_EQ (st.GetNDroppedPackets (PieQueueDisc::FORCED_DROP), 0, "There should be zero forced drops");
   NS_TEST_ASSERT_MSG_GT (testAttributes->m_maxDropProbDiff, 0.02,
-                              "Maximum increase in drop probability should be greater than 0.02");
+                         "Maximum increase in drop probability should be greater than 0.02");
 
 
   // test 8: test with CapDropAdjustment enabled
@@ -411,7 +409,7 @@ PieQueueDiscTestCase::RunPieTest (QueueSizeUnit mode)
   NS_TEST_ASSERT_MSG_NE (test8, 0, "There should be some unforced drops");
   NS_TEST_ASSERT_MSG_EQ (st.GetNDroppedPackets (PieQueueDisc::FORCED_DROP), 0, "There should be zero forced drops");
   NS_TEST_ASSERT_MSG_LT (testAttributes->m_maxDropProbDiff, 0.0200000000000001,
-                              "Maximum increase in drop probability should be less than or equal to 0.02");
+                         "Maximum increase in drop probability should be less than or equal to 0.02");
 
 
   // test 9: PIE queue disc is ECN enabled, but packets are not ECN capable
@@ -423,7 +421,7 @@ PieQueueDiscTestCase::RunPieTest (QueueSizeUnit mode)
   NS_TEST_ASSERT_MSG_EQ (queue->SetAttributeFailSafe ("UseEcn", BooleanValue (true)), true,
                          "Verify that we can actually set the attribute UseEcn");
   NS_TEST_ASSERT_MSG_EQ (queue->SetAttributeFailSafe ("MarkEcnThreshold", DoubleValue (0.3)), true,
-                        "Verify that we can actually set the attribute MarkEcnThreshold");
+                         "Verify that we can actually set the attribute MarkEcnThreshold");
   queue->Initialize ();
   EnqueueWithDelay (queue, pktSize, 400, testAttributes);
   DequeueWithDelay (queue, 0.014, 400);
@@ -445,7 +443,7 @@ PieQueueDiscTestCase::RunPieTest (QueueSizeUnit mode)
   NS_TEST_ASSERT_MSG_EQ (queue->SetAttributeFailSafe ("UseEcn", BooleanValue (false)), true,
                          "Verify that we can actually set the attribute UseEcn");
   NS_TEST_ASSERT_MSG_EQ (queue->SetAttributeFailSafe ("MarkEcnThreshold", DoubleValue (0.3)), true,
-                        "Verify that we can actually set the attribute MarkEcnThreshold");
+                         "Verify that we can actually set the attribute MarkEcnThreshold");
   queue->Initialize ();
   testAttributes->m_ecnCapable = true;
   EnqueueWithDelay (queue, pktSize, 400, testAttributes);
@@ -468,7 +466,7 @@ PieQueueDiscTestCase::RunPieTest (QueueSizeUnit mode)
   NS_TEST_ASSERT_MSG_EQ (queue->SetAttributeFailSafe ("UseEcn", BooleanValue (true)), true,
                          "Verify that we can actually set the attribute UseEcn");
   NS_TEST_ASSERT_MSG_EQ (queue->SetAttributeFailSafe ("MarkEcnThreshold", DoubleValue (0.3)), true,
-                        "Verify that we can actually set the attribute MarkEcnThreshold");
+                         "Verify that we can actually set the attribute MarkEcnThreshold");
   queue->Initialize ();
   testAttributes->m_ecnCapable = true;
   testAttributes->m_checkProb = true;
@@ -552,7 +550,7 @@ PieQueueDiscTestCase::RunPieTest (QueueSizeUnit mode)
   st = queue->GetStats ();
   uint32_t test14 = st.GetNDroppedPackets (PieQueueDisc::UNFORCED_DROP);
   NS_TEST_ASSERT_MSG_EQ (test14, testAttributes->m_expectedDrops,
-                        "The number of unforced drops should be equal to number of expected unforced drops");
+                         "The number of unforced drops should be equal to number of expected unforced drops");
   NS_TEST_ASSERT_MSG_EQ (st.GetNDroppedPackets (PieQueueDisc::FORCED_DROP), 0, "There should be zero forced drops");
 
 
@@ -598,7 +596,7 @@ void
 PieQueueDiscTestCase::Enqueue (Ptr<PieQueueDisc> queue, uint32_t size, uint32_t nPkt, Ptr<PieQueueDiscTestItem> testAttributes)
 {
   Address dest;
-   for (uint32_t i = 0; i < nPkt; i++)
+  for (uint32_t i = 0; i < nPkt; i++)
     {
       if (testAttributes->m_constAccuProb)
         {

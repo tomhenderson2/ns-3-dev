@@ -273,8 +273,8 @@ ApWifiMac::UpdateShortPreambleEnabled (void)
     {
       for (const auto& sta : m_staList)
         {
-          if (!GetWifiRemoteStationManager ()->GetErpOfdmSupported (sta.second) ||
-              !GetWifiRemoteStationManager ()->GetShortPreambleSupported (sta.second))
+          if (!GetWifiRemoteStationManager ()->GetErpOfdmSupported (sta.second)
+              || !GetWifiRemoteStationManager ()->GetShortPreambleSupported (sta.second))
             {
               m_shortPreambleEnabled = false;
               return;
@@ -994,7 +994,7 @@ ApWifiMac::SendOneBeacon (uint8_t linkId)
 
   //The beacon has it's own special queue, so we load it in there
   m_beaconTxop->Queue (packet, hdr);
-  GetLink(linkId).beaconEvent = Simulator::Schedule (GetBeaconInterval (), &ApWifiMac::SendOneBeacon, this, linkId);
+  GetLink (linkId).beaconEvent = Simulator::Schedule (GetBeaconInterval (), &ApWifiMac::SendOneBeacon, this, linkId);
 
   //If a STA that does not support Short Slot Time associates,
   //the AP shall use long slot time beginning at the first Beacon
@@ -1523,10 +1523,10 @@ ApWifiMac::DoInitialize (void)
       if (m_enableBeaconGeneration)
         {
           uint64_t jitterUs = (m_enableBeaconJitter
-                              ? static_cast <uint64_t> (m_beaconJitter->GetValue (0, 1) * (GetBeaconInterval ().GetMicroSeconds ()))
-                              : 0);
+                               ? static_cast <uint64_t> (m_beaconJitter->GetValue (0, 1) * (GetBeaconInterval ().GetMicroSeconds ()))
+                               : 0);
           NS_LOG_DEBUG ("Scheduling initial beacon for access point " << GetAddress ()
-                        << " at time " << jitterUs << "us");
+                                                                      << " at time " << jitterUs << "us");
           GetLink (linkId).beaconEvent = Simulator::Schedule (MicroSeconds (jitterUs),
                                                               &ApWifiMac::SendOneBeacon,
                                                               this, linkId);

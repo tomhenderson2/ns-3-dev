@@ -59,7 +59,7 @@ ListPositionAllocator::GetTypeId (void)
     .SetParent<PositionAllocator> ()
     .SetGroupName ("Mobility")
     .AddConstructor<ListPositionAllocator> ()
-    ;
+  ;
   return tid;
 }
 
@@ -179,7 +179,7 @@ GridPositionAllocator::GetTypeId (void)
                    MakeEnumAccessor (&GridPositionAllocator::m_layoutType),
                    MakeEnumChecker (ROW_FIRST, "RowFirst",
                                     COLUMN_FIRST, "ColumnFirst"))
-    ;
+  ;
   return tid;
 }
 
@@ -315,7 +315,7 @@ RandomRectanglePositionAllocator::GetTypeId (void)
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&RandomRectanglePositionAllocator::m_z),
                    MakeDoubleChecker<double> ())
-    ;
+  ;
   return tid;
 }
 
@@ -384,7 +384,7 @@ RandomBoxPositionAllocator::GetTypeId (void)
                    StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
                    MakePointerAccessor (&RandomBoxPositionAllocator::m_z),
                    MakePointerChecker<RandomVariableStream> ())
-    ;
+  ;
   return tid;
 }
 
@@ -465,7 +465,7 @@ RandomDiscPositionAllocator::GetTypeId (void)
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&RandomDiscPositionAllocator::m_z),
                    MakeDoubleChecker<double> ())
-    ;
+  ;
   return tid;
 }
 
@@ -554,7 +554,7 @@ UniformDiscPositionAllocator::GetTypeId (void)
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&UniformDiscPositionAllocator::m_z),
                    MakeDoubleChecker<double> ())
-    ;
+  ;
   return tid;
 }
 

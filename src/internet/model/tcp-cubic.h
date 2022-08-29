@@ -124,7 +124,7 @@ private:
   uint32_t     m_lastMaxCwnd;     //!<  Last maximum cWnd
   uint32_t     m_bicOriginPoint;  //!<  Origin point of bic function
   double       m_bicK;            //!<  Time to origin point from the beginning
-                                  //    of the current epoch (in s)
+  //    of the current epoch (in s)
   Time         m_delayMin;        //!<  Min delay
   Time         m_epochStart;      //!<  Beginning of an epoch
   bool         m_found;           //!<  The exit point is found?

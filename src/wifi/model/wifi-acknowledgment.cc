@@ -31,12 +31,10 @@ namespace ns3 {
 WifiAcknowledgment::WifiAcknowledgment (Method m)
   : method (m),
     acknowledgmentTime (Time::Min ())   // uninitialized
-{
-}
+{}
 
 WifiAcknowledgment::~WifiAcknowledgment ()
-{
-}
+{}
 
 WifiMacHeader::QosAckPolicy
 WifiAcknowledgment::GetQosAckPolicy (Mac48Address receiver, uint8_t tid) const
@@ -93,8 +91,7 @@ WifiNoAck::Print (std::ostream &os) const
 
 WifiNormalAck::WifiNormalAck ()
   : WifiAcknowledgment (NORMAL_ACK)
-{
-}
+{}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiNormalAck::Copy (void) const
@@ -124,8 +121,7 @@ WifiNormalAck::Print (std::ostream &os) const
 
 WifiBlockAck::WifiBlockAck ()
   : WifiAcknowledgment (BLOCK_ACK)
-{
-}
+{}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiBlockAck::Copy (void) const
@@ -156,8 +152,7 @@ WifiBlockAck::Print (std::ostream &os) const
 
 WifiBarBlockAck::WifiBarBlockAck ()
   : WifiAcknowledgment (BAR_BLOCK_ACK)
-{
-}
+{}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiBarBlockAck::Copy (void) const
@@ -188,8 +183,7 @@ WifiBarBlockAck::Print (std::ostream &os) const
 
 WifiDlMuBarBaSequence::WifiDlMuBarBaSequence ()
   : WifiAcknowledgment (DL_MU_BAR_BA_SEQUENCE)
-{
-}
+{}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiDlMuBarBaSequence::Copy (void) const
@@ -254,8 +248,7 @@ WifiDlMuBarBaSequence::Print (std::ostream &os) const
 WifiDlMuTfMuBar::WifiDlMuTfMuBar ()
   : WifiAcknowledgment (DL_MU_TF_MU_BAR),
     ulLength (0)
-{
-}
+{}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiDlMuTfMuBar::Copy (void) const
@@ -295,8 +288,7 @@ WifiDlMuTfMuBar::Print (std::ostream &os) const
 WifiDlMuAggregateTf::WifiDlMuAggregateTf ()
   : WifiAcknowledgment (DL_MU_AGGREGATE_TF),
     ulLength (0)
-{
-}
+{}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiDlMuAggregateTf::Copy (void) const
@@ -336,8 +328,7 @@ WifiDlMuAggregateTf::Print (std::ostream &os) const
 WifiUlMuMultiStaBa::WifiUlMuMultiStaBa ()
   : WifiAcknowledgment (UL_MU_MULTI_STA_BA),
     baType (BlockAckType::MULTI_STA)
-{
-}
+{}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiUlMuMultiStaBa::Copy (void) const
@@ -371,8 +362,7 @@ WifiUlMuMultiStaBa::Print (std::ostream &os) const
 
 WifiAckAfterTbPpdu::WifiAckAfterTbPpdu ()
   : WifiAcknowledgment (ACK_AFTER_TB_PPDU)
-{
-}
+{}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiAckAfterTbPpdu::Copy (void) const
@@ -382,7 +372,7 @@ WifiAckAfterTbPpdu::Copy (void) const
 
 bool
 WifiAckAfterTbPpdu::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
-                                        WifiMacHeader::QosAckPolicy ackPolicy) const
+                                       WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   if (ackPolicy == WifiMacHeader::NORMAL_ACK)
     {

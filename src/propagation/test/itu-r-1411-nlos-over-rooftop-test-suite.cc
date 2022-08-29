@@ -85,12 +85,10 @@ ItuR1411NlosOverRooftopPropagationLossModelTestCase::ItuR1411NlosOverRooftopProp
     m_env (env),
     m_city (city),
     m_lossRef (refValue)
-{
-}
+{}
 
 ItuR1411NlosOverRooftopPropagationLossModelTestCase::~ItuR1411NlosOverRooftopPropagationLossModelTestCase ()
-{
-}
+{}
 
 
 

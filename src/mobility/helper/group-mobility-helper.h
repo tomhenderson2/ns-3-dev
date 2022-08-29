@@ -89,15 +89,15 @@ public:
    * \param v9 the value of the attribute to set in the mobility model.
    */
   void SetReferencePositionAllocator (std::string type,
-                             std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                             std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                             std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                             std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                             std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                             std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                             std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                             std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                             std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                                      std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
+                                      std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
+                                      std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
+                                      std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
+                                      std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
+                                      std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
+                                      std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
+                                      std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
+                                      std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
 
   /**
    * Set the position allocator which will be used to allocate the initial
@@ -132,15 +132,15 @@ public:
    * \param v9 the value of the attribute to set in the mobility model.
    */
   void SetMemberPositionAllocator (std::string type,
-                             std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                             std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                             std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                             std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                             std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                             std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                             std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                             std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                             std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                                   std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
+                                   std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
+                                   std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
+                                   std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
+                                   std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
+                                   std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
+                                   std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
+                                   std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
+                                   std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
 
   /**
    * Set the reference mobility model which will be installed as the parent
@@ -175,15 +175,15 @@ public:
    * \param v9 the value of the attribute to set in the mobility model.
    */
   void SetReferenceMobilityModel (std::string type,
-                         std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                         std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                         std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                         std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                         std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                         std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                         std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                         std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                         std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                                  std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
+                                  std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
+                                  std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
+                                  std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
+                                  std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
+                                  std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
+                                  std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
+                                  std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
+                                  std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
 
   /**
    * Configure the mobility model which will be installed as the
@@ -213,15 +213,15 @@ public:
    * mobility model for each node.
    */
   void SetMemberMobilityModel (std::string type,
-                         std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                         std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                         std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                         std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                         std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                         std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                         std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                         std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                         std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                               std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
+                               std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
+                               std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
+                               std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
+                               std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
+                               std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
+                               std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
+                               std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
+                               std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
 
   /**
    * \brief Install and configure a hierarchical mobility model to the

@@ -34,7 +34,7 @@ NetDeviceQueue::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NetDeviceQueue")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<NetDeviceQueue> ()
   ;
   return tid;
@@ -179,7 +179,7 @@ NetDeviceQueueInterface::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NetDeviceQueueInterface")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<NetDeviceQueueInterface> ()
     .AddAttribute ("TxQueuesType",
                    "The type of transmission queues to be used",

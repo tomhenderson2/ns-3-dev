@@ -70,13 +70,12 @@ TcpHyblaIncrementTest::TcpHyblaIncrementTest (uint32_t cWnd, uint32_t ssThresh,
                                               uint32_t segmentSize, const Time &rtt,
                                               const std::string &name)
   : TestCase (name),
-  m_cWnd (cWnd),
-  m_ssThresh (ssThresh),
-  m_segmentSize (segmentSize),
-  m_rtt (rtt),
-  m_rho (0)
-{
-}
+    m_cWnd (cWnd),
+    m_ssThresh (ssThresh),
+    m_segmentSize (segmentSize),
+    m_rtt (rtt),
+    m_rho (0)
+{}
 
 void
 TcpHyblaIncrementTest::RhoUpdated ([[maybe_unused]] double oldVal, double newVal)
@@ -111,7 +110,7 @@ TcpHyblaIncrementTest::DoRun ()
   NS_TEST_ASSERT_MSG_NE (m_rho, 0.0,
                          "Rho never updated by implementation");
   NS_TEST_ASSERT_MSG_EQ_TOL (calcRho, m_rho, 0.01,
-                         "Different rho values between implementation and test");
+                             "Different rho values between implementation and test");
 
   cong->IncreaseWindow (m_state, 1);
 

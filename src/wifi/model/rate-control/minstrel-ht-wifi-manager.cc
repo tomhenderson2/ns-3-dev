@@ -93,12 +93,12 @@ MinstrelHtWifiManager::GetTypeId (void)
                    "The percentage to try other rates (for legacy Minstrel)",
                    UintegerValue (10),
                    MakeUintegerAccessor (&MinstrelHtWifiManager::m_lookAroundRate),
-                   MakeUintegerChecker<uint8_t>(0, 100))
+                   MakeUintegerChecker<uint8_t> (0, 100))
     .AddAttribute ("EWMA",
                    "EWMA level",
                    UintegerValue (75),
                    MakeUintegerAccessor (&MinstrelHtWifiManager::m_ewmaLevel),
-                   MakeUintegerChecker<uint8_t>(0, 100))
+                   MakeUintegerChecker<uint8_t> (0, 100))
     .AddAttribute ("SampleColumn",
                    "The number of columns used for sampling",
                    UintegerValue (10),
@@ -955,16 +955,16 @@ MinstrelHtWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowe
       McsGroup group = m_minstrelGroups[groupId];
 
       // Check consistency of rate selected.
-      if (((group.type == WIFI_MINSTREL_GROUP_HE) && (group.gi < GetGuardInterval (station))) ||
-          (((group.type == WIFI_MINSTREL_GROUP_HT) || (group.type == WIFI_MINSTREL_GROUP_VHT)) && (group.gi == 400) && !GetShortGuardIntervalSupported (station)) ||
-          (group.chWidth > GetChannelWidth (station)) ||
-          (group.streams > GetNumberOfSupportedStreams (station)))
+      if (((group.type == WIFI_MINSTREL_GROUP_HE) && (group.gi < GetGuardInterval (station)))
+          || (((group.type == WIFI_MINSTREL_GROUP_HT) || (group.type == WIFI_MINSTREL_GROUP_VHT)) && (group.gi == 400) && !GetShortGuardIntervalSupported (station))
+          || (group.chWidth > GetChannelWidth (station))
+          || (group.streams > GetNumberOfSupportedStreams (station)))
         {
           NS_FATAL_ERROR ("Inconsistent group selected. Group: (" << +group.streams <<
-                         "," << group.gi << "," << group.chWidth << ")" <<
-                         " Station capabilities: (" << GetNumberOfSupportedStreams (station) <<
-                         "," << ((group.type == WIFI_MINSTREL_GROUP_HE) ? GetGuardInterval (station) : (GetShortGuardIntervalSupported (station) ? 400 : 800)) <<
-                         "," << GetChannelWidth (station) << ")");
+                          "," << group.gi << "," << group.chWidth << ")" <<
+                          " Station capabilities: (" << GetNumberOfSupportedStreams (station) <<
+                          "," << ((group.type == WIFI_MINSTREL_GROUP_HE) ? GetGuardInterval (station) : (GetShortGuardIntervalSupported (station) ? 400 : 800)) <<
+                          "," << GetChannelWidth (station) << ")");
         }
       WifiMode mode = GetMcsSupported (station, mcsIndex);
       WifiTxVector txVector {mode, GetDefaultTxPowerLevel (), GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), group.gi, GetNumberOfAntennas (), group.streams, GetNess (station), GetChannelWidthForTransmission (mode, group.chWidth), GetAggregation (station) && !station->m_isSampling};
@@ -1589,10 +1589,10 @@ MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation *station)
             }
 
           NS_LOG_DEBUG ("Group: " << +groupId
-                                 << " type: " << m_minstrelGroups[groupId].type
-                                 << " streams: " << +m_minstrelGroups[groupId].streams
-                                 << " GI: " << m_minstrelGroups[groupId].gi
-                                 << " width: " << m_minstrelGroups[groupId].chWidth);
+                                  << " type: " << m_minstrelGroups[groupId].type
+                                  << " streams: " << +m_minstrelGroups[groupId].streams
+                                  << " GI: " << m_minstrelGroups[groupId].gi
+                                  << " width: " << m_minstrelGroups[groupId].chWidth);
 
           noSupportedGroupFound = false;
           station->m_groupsTable[groupId].m_supported = true;
@@ -1619,11 +1619,11 @@ MinstrelHtWifiManager::RateInit (MinstrelHtWifiRemoteStation *station)
                 }
 
               if (((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HE)
-                    && (mode.GetModulationClass () == WIFI_MOD_CLASS_HE)                                                   ///If it is a HE MCS only add to a HE group.
-                    && IsValidMcs (GetPhy (), m_minstrelGroups[groupId].streams, m_minstrelGroups[groupId].chWidth, mode)) ///Check validity of the HE MCS
+                   && (mode.GetModulationClass () == WIFI_MOD_CLASS_HE)                                                    ///If it is a HE MCS only add to a HE group.
+                   && IsValidMcs (GetPhy (), m_minstrelGroups[groupId].streams, m_minstrelGroups[groupId].chWidth, mode))  ///Check validity of the HE MCS
                   || ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_VHT)
-                    && (mode.GetModulationClass () == WIFI_MOD_CLASS_VHT)                                                  ///If it is a VHT MCS only add to a VHT group.
-                    && IsValidMcs (GetPhy (), m_minstrelGroups[groupId].streams, m_minstrelGroups[groupId].chWidth, mode)) ///Check validity of the VHT MCS
+                      && (mode.GetModulationClass () == WIFI_MOD_CLASS_VHT)                                                ///If it is a VHT MCS only add to a VHT group.
+                      && IsValidMcs (GetPhy (), m_minstrelGroups[groupId].streams, m_minstrelGroups[groupId].chWidth, mode)) ///Check validity of the VHT MCS
                   || ((m_minstrelGroups[groupId].type == WIFI_MINSTREL_GROUP_HT)
                       && (mode.GetModulationClass () == WIFI_MOD_CLASS_HT)                                                 ///If it is a HT MCS only add to a HT group.
                       && (mode.GetMcsValue () < (m_minstrelGroups[groupId].streams * 8))                                     ///Check if the HT MCS corresponds to groups number of streams.
@@ -1838,7 +1838,7 @@ MinstrelHtWifiManager::StatsDump (MinstrelHtWifiRemoteStation *station, uint8_t 
             }
           else
             {
-              of << std::setw (7) << "   MCS" << +i << "/" << static_cast<int>(group.streams);
+              of << std::setw (7) << "   MCS" << +i << "/" << static_cast<int> (group.streams);
             }
 
           of << "  " << std::setw (3) << +idx << "  ";

@@ -28,8 +28,7 @@ namespace ns3 {
  * EnergySourceHelper
  */
 EnergySourceHelper::~EnergySourceHelper ()
-{
-}
+{}
 
 EnergySourceContainer
 EnergySourceHelper::Install (Ptr<Node> node) const
@@ -84,8 +83,7 @@ EnergySourceHelper::InstallAll (void) const
  * DeviceEnergyModelHelper
  */
 DeviceEnergyModelHelper::~DeviceEnergyModelHelper ()
-{
-}
+{}
 
 DeviceEnergyModelContainer
 DeviceEnergyModelHelper::Install (Ptr<NetDevice> device,

@@ -31,12 +31,10 @@ NS_OBJECT_ENSURE_REGISTERED (TcpOptionWinScale);
 TcpOptionWinScale::TcpOptionWinScale ()
   : TcpOption (),
     m_scale (0)
-{
-}
+{}
 
 TcpOptionWinScale::~TcpOptionWinScale ()
-{
-}
+{}
 
 TypeId
 TcpOptionWinScale::GetTypeId (void)

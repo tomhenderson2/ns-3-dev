@@ -573,7 +573,7 @@ Ptr<T> CompleteConstruct (T *object)
  * \return The derived object.
  */
 template <typename T, typename... Args>
-Ptr<T> CreateObject (Args&&... args)
+Ptr<T> CreateObject (Args&& ... args)
 {
   return CompleteConstruct (new T (std::forward<Args> (args)...));
 }

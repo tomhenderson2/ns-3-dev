@@ -47,8 +47,7 @@ public:
    */
   TapFdNetDeviceHelper ();
   virtual ~TapFdNetDeviceHelper ()
-  {
-  }
+  {}
 
   /**
    * Set flag IFF_NO_PI on the device.

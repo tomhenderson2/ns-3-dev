@@ -35,8 +35,7 @@ TypeId UanNoiseModel::GetTypeId (void)
 
 void
 UanNoiseModel::Clear (void)
-{
-}
+{}
 
 void
 UanNoiseModel::DoDispose (void)

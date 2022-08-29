@@ -119,10 +119,6 @@ public:
   virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
   virtual bool SupportsSendFrom (void) const;
 
-
-
-
-
 private:
   virtual void DoDispose (void);
 

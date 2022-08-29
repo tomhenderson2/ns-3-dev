@@ -248,7 +248,7 @@ ShowProgress::CheckProgress (void)
     }
   else if (ratio < 1.0 / HYSTERESIS)
     {
-      int64x64_t f = 1 + (1 / ratio - 1)/2;
+      int64x64_t f = 1 + (1 / ratio - 1) / 2;
       if (1 / ratio > MAXGAIN)
         {
           f = MAXGAIN;

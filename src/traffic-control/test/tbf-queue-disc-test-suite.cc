@@ -42,7 +42,8 @@ using namespace ns3;
  *
  * \brief Tbf Queue Disc Test Item
  */
-class TbfQueueDiscTestItem : public QueueDiscItem {
+class TbfQueueDiscTestItem : public QueueDiscItem
+{
 public:
   /**
    * Constructor
@@ -64,17 +65,14 @@ public:
 
 TbfQueueDiscTestItem::TbfQueueDiscTestItem (Ptr<Packet> p, const Address & addr)
   : QueueDiscItem (p, addr, 0)
-{
-}
+{}
 
 TbfQueueDiscTestItem::~TbfQueueDiscTestItem ()
-{
-}
+{}
 
 void
 TbfQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 TbfQueueDiscTestItem::Mark (void)
@@ -93,6 +91,7 @@ class TbfQueueDiscTestCase : public TestCase
 public:
   TbfQueueDiscTestCase ();
   virtual void DoRun (void);
+
 private:
   /**
    * Enqueue function
@@ -117,8 +116,7 @@ private:
 
 TbfQueueDiscTestCase::TbfQueueDiscTestCase ()
   : TestCase ("Sanity check on the TBF queue implementation")
-{
-}
+{}
 
 void
 TbfQueueDiscTestCase::RunTbfTest (QueueSizeUnit mode)

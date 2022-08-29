@@ -29,28 +29,24 @@ NS_OBJECT_ENSURE_REGISTERED (LteEnbComponentCarrierManager);
 
 
 LteEnbComponentCarrierManager::LteEnbComponentCarrierManager ()
-{
-
-}
+{}
 
 LteEnbComponentCarrierManager::~LteEnbComponentCarrierManager ()
-{
-}
+{}
 
 TypeId
 LteEnbComponentCarrierManager::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::LteEnbComponentCarrierManager")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
   ;
   return tid;
 }
 
 void
 LteEnbComponentCarrierManager::DoDispose ()
-{
-}
+{}
 
 void
 LteEnbComponentCarrierManager::SetLteCcmRrcSapUser (LteCcmRrcSapUser* s)
@@ -96,7 +92,7 @@ LteEnbComponentCarrierManager::SetMacSapProvider (uint8_t componentCarrierId, Lt
     }
   else
     {
-      m_macSapProvidersMap.insert (std::pair<uint8_t, LteMacSapProvider*>(componentCarrierId, sap));
+      m_macSapProvidersMap.insert (std::pair<uint8_t, LteMacSapProvider*> (componentCarrierId, sap));
       res = true;
     }
   return res;

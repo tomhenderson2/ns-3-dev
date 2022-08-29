@@ -33,8 +33,7 @@ WifiRadioEnergyModelHelper::WifiRadioEnergyModelHelper ()
 }
 
 WifiRadioEnergyModelHelper::~WifiRadioEnergyModelHelper ()
-{
-}
+{}
 
 void
 WifiRadioEnergyModelHelper::Set (std::string name, const AttributeValue &v)

@@ -53,8 +53,7 @@ private:
 WifiMsduAggregatorThroughputTest::WifiMsduAggregatorThroughputTest ()
   : TestCase ("MsduAggregator throughput test"),
     m_writeResults (false)
-{
-}
+{}
 
 void
 WifiMsduAggregatorThroughputTest::DoRun (void)
@@ -168,7 +167,7 @@ WifiMsduAggregatorThroughputTest::DoRun (void)
   // receive at the packet sink so that we can shortly test that this
   // is plausible.
   uint32_t totalOctetsThrough =
-    DynamicCast<PacketSink>(sinkApp.Get (0))->GetTotalRx ();
+    DynamicCast<PacketSink> (sinkApp.Get (0))->GetTotalRx ();
 
   // Check that throughput was acceptable. This threshold is set based
   // on inspection of a trace where things are working. Basically, we

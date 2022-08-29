@@ -28,8 +28,7 @@ TutorialApp::TutorialApp ()
     m_sendEvent (),
     m_running (false),
     m_packetsSent (0)
-{
-}
+{}
 
 TutorialApp::~TutorialApp ()
 {
@@ -43,7 +42,7 @@ TypeId TutorialApp::GetTypeId (void)
     .SetParent<Application> ()
     .SetGroupName ("Tutorial")
     .AddConstructor<TutorialApp> ()
-    ;
+  ;
   return tid;
 }
 

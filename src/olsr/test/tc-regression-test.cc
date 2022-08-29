@@ -45,12 +45,10 @@ TcRegressionTest::TcRegressionTest () :
   TestCase ("Test OLSR Topology Control message generation"),
   m_time (Seconds (20)),
   m_countA (0), m_countB (0), m_countC (0)
-{
-}
+{}
 
 TcRegressionTest::~TcRegressionTest ()
-{
-}
+{}
 
 void
 TcRegressionTest::DoRun ()

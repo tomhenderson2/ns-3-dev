@@ -77,12 +77,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 CsmaBridgeTestCase::CsmaBridgeTestCase ()
   : TestCase ("Bridge example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0)
-{
-}
+{}
 
 CsmaBridgeTestCase::~CsmaBridgeTestCase ()
-{
-}
+{}
 
 void
 CsmaBridgeTestCase::SinkRx (Ptr<const Packet> p, const Address &ad)
@@ -204,12 +202,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 CsmaBroadcastTestCase::CsmaBroadcastTestCase ()
   : TestCase ("Broadcast example for Carrier Sense Multiple Access (CSMA) networks"), m_countNode1 (0), m_countNode2 (0), m_drops (0)
-{
-}
+{}
 
 CsmaBroadcastTestCase::~CsmaBroadcastTestCase ()
-{
-}
+{}
 
 void
 CsmaBroadcastTestCase::SinkRxNode1 (Ptr<const Packet> p, const Address &ad)
@@ -339,12 +335,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 CsmaMulticastTestCase::CsmaMulticastTestCase ()
   : TestCase ("Multicast example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0), m_drops (0)
-{
-}
+{}
 
 CsmaMulticastTestCase::~CsmaMulticastTestCase ()
-{
-}
+{}
 
 void
 CsmaMulticastTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
@@ -519,12 +513,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 CsmaOneSubnetTestCase::CsmaOneSubnetTestCase ()
   : TestCase ("One subnet example for Carrier Sense Multiple Access (CSMA) networks"), m_countNode0 (0), m_countNode1 (0), m_drops (0)
-{
-}
+{}
 
 CsmaOneSubnetTestCase::~CsmaOneSubnetTestCase ()
-{
-}
+{}
 
 void
 CsmaOneSubnetTestCase::SinkRxNode0 (Ptr<const Packet> p, const Address &ad)
@@ -662,12 +654,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 CsmaPacketSocketTestCase::CsmaPacketSocketTestCase ()
   : TestCase ("Packet socket example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0), m_drops (0)
-{
-}
+{}
 
 CsmaPacketSocketTestCase::~CsmaPacketSocketTestCase ()
-{
-}
+{}
 
 void
 CsmaPacketSocketTestCase::SinkRx (std::string path, Ptr<const Packet> p, const Address& address)
@@ -704,8 +694,8 @@ CsmaPacketSocketTestCase::DoRun (void)
 
   // create the shared medium used by all csma devices.
   Ptr<CsmaChannel> channel = CreateObjectWithAttributes<CsmaChannel> (
-      "DataRate", DataRateValue (DataRate (5000000)),
-      "Delay", TimeValue (MilliSeconds (2)));
+    "DataRate", DataRateValue (DataRate (5000000)),
+    "Delay", TimeValue (MilliSeconds (2)));
 
   // use a helper function to connect our nodes to the shared channel.
   CsmaHelper csma;
@@ -792,12 +782,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 CsmaPingTestCase::CsmaPingTestCase ()
   : TestCase ("Ping example for Carrier Sense Multiple Access (CSMA) networks"), m_countSinkRx (0), m_countPingRtt (0), m_drops (0)
-{
-}
+{}
 
 CsmaPingTestCase::~CsmaPingTestCase ()
-{
-}
+{}
 
 void
 CsmaPingTestCase::SinkRx (Ptr<const Packet> p, const Address &ad)
@@ -928,12 +916,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 CsmaRawIpSocketTestCase::CsmaRawIpSocketTestCase ()
   : TestCase ("Raw internet protocol socket example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0), m_drops (0)
-{
-}
+{}
 
 CsmaRawIpSocketTestCase::~CsmaRawIpSocketTestCase ()
-{
-}
+{}
 
 void
 CsmaRawIpSocketTestCase::SinkRx (Ptr<const Packet> p, const Address &ad)
@@ -1043,12 +1029,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 CsmaStarTestCase::CsmaStarTestCase ()
   : TestCase ("Star example for Carrier Sense Multiple Access (CSMA) networks"), m_count (0), m_drops (0)
-{
-}
+{}
 
 CsmaStarTestCase::~CsmaStarTestCase ()
-{
-}
+{}
 
 void
 CsmaStarTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
@@ -1129,7 +1113,7 @@ CsmaStarTestCase::DoRun (void)
   // etc.
   //
   Ipv4AddressHelper address;
-  for(uint32_t i = 0; i < star.SpokeCount (); ++i)
+  for (uint32_t i = 0; i < star.SpokeCount (); ++i)
     {
       std::ostringstream subnet;
       subnet << "10.1." << i << ".0";

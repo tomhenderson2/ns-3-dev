@@ -70,8 +70,7 @@ VisualSimulatorImpl::VisualSimulatorImpl ()
 }
 
 VisualSimulatorImpl::~VisualSimulatorImpl ()
-{
-}
+{}
 
 void
 VisualSimulatorImpl::DoDispose (void)
@@ -122,27 +121,27 @@ VisualSimulatorImpl::Run (void)
   if (!Py_IsInitialized ())
     {
       #if PY_MAJOR_VERSION >= 3
-        const wchar_t *argv[] = { L"python", NULL};
-        Py_Initialize ();
-        PySys_SetArgv (1, (wchar_t**) argv);
+      const wchar_t *argv[] = { L"python", NULL};
+      Py_Initialize ();
+      PySys_SetArgv (1, (wchar_t**) argv);
       #else
-        const char *argv[] = { "python", NULL};
-        Py_Initialize ();
-        PySys_SetArgv (1, (char**) argv);
+      const char *argv[] = { "python", NULL};
+      Py_Initialize ();
+      PySys_SetArgv (1, (char**) argv);
       #endif
       PyRun_SimpleString (
-                          "import visualizer\n"
-                          "visualizer.start();\n"
-                          );
+        "import visualizer\n"
+        "visualizer.start();\n"
+        );
     }
   else
     {
       PyGILState_STATE __py_gil_state = PyGILState_Ensure ();
 
       PyRun_SimpleString (
-                          "import visualizer\n"
-                          "visualizer.start();\n"
-                          );
+        "import visualizer\n"
+        "visualizer.start();\n"
+        );
 
       PyGILState_Release (__py_gil_state);
     }

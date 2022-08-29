@@ -130,12 +130,10 @@ WifiPhyThresholdsTest::WifiPhyThresholdsTest (std::string test_name)
     m_rxStateCount (0),
     m_idleStateCount (0),
     m_ccabusyStateCount (0)
-{
-}
+{}
 
 WifiPhyThresholdsTest::~WifiPhyThresholdsTest ()
-{
-}
+{}
 
 Ptr<SpectrumSignalParameters>
 WifiPhyThresholdsTest::MakeWifiSignal (double txPowerWatts)
@@ -269,12 +267,10 @@ public:
 
 WifiPhyThresholdsWeakWifiSignalTest::WifiPhyThresholdsWeakWifiSignalTest ()
   : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak wifi signal reception")
-{
-}
+{}
 
 WifiPhyThresholdsWeakWifiSignalTest::~WifiPhyThresholdsWeakWifiSignalTest ()
-{
-}
+{}
 
 void
 WifiPhyThresholdsWeakWifiSignalTest::DoRun (void)
@@ -309,12 +305,10 @@ public:
 
 WifiPhyThresholdsWeakForeignSignalTest::WifiPhyThresholdsWeakForeignSignalTest ()
   : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak foreign signal reception")
-{
-}
+{}
 
 WifiPhyThresholdsWeakForeignSignalTest::~WifiPhyThresholdsWeakForeignSignalTest ()
-{
-}
+{}
 
 void
 WifiPhyThresholdsWeakForeignSignalTest::DoRun (void)
@@ -349,12 +343,10 @@ public:
 
 WifiPhyThresholdsStrongWifiSignalTest::WifiPhyThresholdsStrongWifiSignalTest ()
   : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test strong wifi signal reception")
-{
-}
+{}
 
 WifiPhyThresholdsStrongWifiSignalTest::~WifiPhyThresholdsStrongWifiSignalTest ()
-{
-}
+{}
 
 void
 WifiPhyThresholdsStrongWifiSignalTest::DoRun (void)
@@ -393,12 +385,10 @@ public:
 
 WifiPhyThresholdsStrongForeignSignalTest::WifiPhyThresholdsStrongForeignSignalTest ()
   : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak foreign signal reception")
-{
-}
+{}
 
 WifiPhyThresholdsStrongForeignSignalTest::~WifiPhyThresholdsStrongForeignSignalTest ()
-{
-}
+{}
 
 void
 WifiPhyThresholdsStrongForeignSignalTest::DoRun (void)

@@ -274,8 +274,6 @@ public:
    */
   Ptr<SpectrumPhy> Create (Ptr<Node> node, Ptr<NetDevice> device) const;
 
-
-
 private:
   ObjectFactory m_phy;      //!< Object factory for the phy objects
   Ptr<SpectrumChannel> m_channel; //!< Channel

@@ -49,7 +49,6 @@ public:
    */
   DegreesToRadiansTestCase (double a, double b);
 
-
 private:
   virtual void DoRun (void);
 
@@ -69,8 +68,7 @@ DegreesToRadiansTestCase::DegreesToRadiansTestCase (double a, double b)
   : TestCase (BuildNameString (a)),
     m_a (a),
     m_b (b)
-{
-}
+{}
 
 void
 DegreesToRadiansTestCase::DoRun ()
@@ -102,7 +100,6 @@ public:
    */
   RadiansToDegreesTestCase (double a, double b);
 
-
 private:
   virtual void DoRun (void);
 
@@ -122,8 +119,7 @@ RadiansToDegreesTestCase::RadiansToDegreesTestCase (double a, double b)
   : TestCase (BuildNameString (a)),
     m_a (a),
     m_b (b)
-{
-}
+{}
 
 void
 RadiansToDegreesTestCase::DoRun ()
@@ -154,7 +150,7 @@ DegreesRadiansTestSuite::DegreesRadiansTestSuite ()
   AddTestCase (new DegreesToRadiansTestCase (270, M_PI + M_PI_2), TestCase::QUICK);
   AddTestCase (new DegreesToRadiansTestCase (360, M_PI + M_PI), TestCase::QUICK);
   AddTestCase (new DegreesToRadiansTestCase (-90, -M_PI_2), TestCase::QUICK);
-  AddTestCase (new DegreesToRadiansTestCase (810, 4.5*M_PI), TestCase::QUICK);
+  AddTestCase (new DegreesToRadiansTestCase (810, 4.5 * M_PI), TestCase::QUICK);
 
   AddTestCase (new RadiansToDegreesTestCase (0, 0), TestCase::QUICK);
   AddTestCase (new RadiansToDegreesTestCase (M_PI_2, 90), TestCase::QUICK);
@@ -162,9 +158,9 @@ DegreesRadiansTestSuite::DegreesRadiansTestSuite ()
   AddTestCase (new RadiansToDegreesTestCase (M_PI + M_PI_2, 270), TestCase::QUICK);
   AddTestCase (new RadiansToDegreesTestCase (M_PI + M_PI, 360), TestCase::QUICK);
   AddTestCase (new RadiansToDegreesTestCase (-M_PI_2, -90), TestCase::QUICK);
-  AddTestCase (new RadiansToDegreesTestCase (4.5*M_PI, 810), TestCase::QUICK);
+  AddTestCase (new RadiansToDegreesTestCase (4.5 * M_PI, 810), TestCase::QUICK);
 
-};
+}
 
 /// Static variable for test initialization
 static DegreesRadiansTestSuite g_staticDegreesRadiansTestSuiteInstance;

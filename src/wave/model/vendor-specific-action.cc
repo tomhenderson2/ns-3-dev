@@ -93,14 +93,14 @@ OrganizationIdentifier::GetSerializedSize (void) const
   NS_LOG_FUNCTION (this);
   switch (m_type)
     {
-    case OUI24:
-      return 3;
-    case OUI36:
-      return 5;
-    case Unknown:
-    default:
-      NS_FATAL_ERROR_NO_MSG ();
-      return 0;
+      case OUI24:
+        return 3;
+      case OUI36:
+        return 5;
+      case Unknown:
+      default:
+        NS_FATAL_ERROR_NO_MSG ();
+        return 0;
     }
 }
 

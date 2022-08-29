@@ -38,7 +38,8 @@ NS_LOG_COMPONENT_DEFINE ("TestCosineAntennaModel");
  *
  * \brief Test condition (equal to or less than)
  */
-enum CosineAntennaModelGainTestCondition  {
+enum CosineAntennaModelGainTestCondition
+{
   EQUAL = 0,
   LESSTHAN = 1
 };
@@ -71,7 +72,6 @@ public:
    */
   CosineAntennaModelTestCase (Angles a, double b, double o, double g, double expectedGainDb, CosineAntennaModelGainTestCondition cond);
 
-
 private:
   virtual void DoRun (void);
   Angles m_a; //!< Antenna angle
@@ -101,8 +101,7 @@ CosineAntennaModelTestCase::CosineAntennaModelTestCase (Angles a, double b, doub
     m_g (g),
     m_expectedGain (expectedGainDb),
     m_cond (cond)
-{
-}
+{}
 
 void
 CosineAntennaModelTestCase::DoRun ()
@@ -117,14 +116,14 @@ CosineAntennaModelTestCase::DoRun ()
   double actualGain = a->GetGainDb (m_a);
   switch (m_cond)
     {
-    case EQUAL:
-      NS_TEST_EXPECT_MSG_EQ_TOL (actualGain, m_expectedGain, 0.001, "wrong value of the radiation pattern");
-      break;
-    case LESSTHAN:
-      NS_TEST_EXPECT_MSG_LT (actualGain, m_expectedGain, "gain higher than expected");
-      break;
-    default:
-      break;
+      case EQUAL:
+        NS_TEST_EXPECT_MSG_EQ_TOL (actualGain, m_expectedGain, 0.001, "wrong value of the radiation pattern");
+        break;
+      case LESSTHAN:
+        NS_TEST_EXPECT_MSG_LT (actualGain, m_expectedGain, "gain higher than expected");
+        break;
+      default:
+        break;
     }
 }
 
@@ -202,7 +201,7 @@ CosineAntennaModelTestSuite::CosineAntennaModelTestSuite ()
   AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians  (180),   DegreesToRadians (90)),       360,           0,        0,             0,     EQUAL), TestCase::QUICK);
   AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians (-180),   DegreesToRadians (90)),       360,           0,        0,             0,     EQUAL), TestCase::QUICK);
   AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians    (0),   DegreesToRadians  (0)),       360,           0,        0,             0,     EQUAL), TestCase::QUICK);
-  AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians    (0),   DegreesToRadians(180)),       360,           0,        0,             0,     EQUAL), TestCase::QUICK);
+  AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians    (0),   DegreesToRadians (180)),       360,           0,        0,             0,     EQUAL), TestCase::QUICK);
 
   // test maxGain
   AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians    (0),   DegreesToRadians (90)),        60,           0,       10,            10,     EQUAL), TestCase::QUICK);
@@ -240,7 +239,7 @@ CosineAntennaModelTestSuite::CosineAntennaModelTestSuite ()
   AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians (-100),   DegreesToRadians (40)),       100,        -150,        4,            -2,     EQUAL), TestCase::QUICK);
   AddTestCase (new CosineAntennaModelTestCase (Angles (DegreesToRadians (-200),   DegreesToRadians (40)),       100,        -150,       -1,            -7,     EQUAL), TestCase::QUICK);
 
-};
+}
 
 /// Static variable for test initialization
 static CosineAntennaModelTestSuite g_staticCosineAntennaModelTestSuiteInstance;

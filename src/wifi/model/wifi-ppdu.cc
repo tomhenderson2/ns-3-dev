@@ -41,7 +41,7 @@ WifiPpdu::WifiPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint
 
 WifiPpdu::WifiPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, uint16_t txCenterFreq, uint64_t uid)
   : m_preamble (txVector.GetPreambleType ()),
-    m_modulation (txVector.IsValid () ? txVector.GetMode (psdus.begin()->first).GetModulationClass () : WIFI_MOD_CLASS_UNKNOWN),
+    m_modulation (txVector.IsValid () ? txVector.GetMode (psdus.begin ()->first).GetModulationClass () : WIFI_MOD_CLASS_UNKNOWN),
     m_txCenterFreq (txCenterFreq),
     m_uid (uid),
     m_truncatedTx (false),
@@ -201,11 +201,11 @@ std::ostream & operator << (std::ostream &os, const Ptr<const WifiPpdu> &ppdu)
 std::ostream & operator << (std::ostream &os, const WifiConstPsduMap &psdus)
 {
   for (auto const& psdu : psdus)
-   {
-     os << "PSDU for STA_ID=" << psdu.first
-        << " (" << *psdu.second << ") ";
-   }
-   return os;
+    {
+      os << "PSDU for STA_ID=" << psdu.first
+         << " (" << *psdu.second << ") ";
+    }
+  return os;
 }
 
 } //namespace ns3

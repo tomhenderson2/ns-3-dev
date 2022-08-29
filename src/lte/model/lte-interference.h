@@ -143,7 +143,7 @@ protected:
 
   Ptr<const SpectrumValue> m_noise {nullptr}; ///< the noise value
 
-  Time m_lastChangeTime {Seconds(0)}; /**< the time of the last change in
+  Time m_lastChangeTime {Seconds (0)}; /**< the time of the last change in
                                        * m_TotalPower
                                        */
 

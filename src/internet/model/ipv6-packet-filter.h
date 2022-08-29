@@ -35,7 +35,8 @@ namespace ns3 {
  *
  * Ipv6PacketFilter is the abstract base class for filters defined for IPv6 packets.
  */
-class Ipv6PacketFilter: public PacketFilter {
+class Ipv6PacketFilter : public PacketFilter
+{
 public:
   /**
    * \brief Get the type ID.

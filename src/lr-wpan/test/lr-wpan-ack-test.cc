@@ -144,7 +144,7 @@ LrWpanAckTestCase::DataIndicationDev1 (McpsDataIndicationParams params, Ptr<Pack
       replyParams.m_srcAddrMode = EXT_ADDR;
       replyParams.m_dstAddrMode = EXT_ADDR;
       replyParams.m_dstExtAddr = Mac64Address ("00:00:00:00:00:00:00:01");
-   }
+    }
   else
     {
       replyParams.m_srcAddrMode = SHORT_ADDR;
@@ -207,8 +207,8 @@ LrWpanAckTestCase::DoRun (void)
   m_dev0->SetAddress (Mac16Address ("00:01"));
   m_dev1->SetAddress (Mac16Address ("00:02"));
   // Add extended addresses.
-  m_dev0->GetMac()->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:01"));
-  m_dev1->GetMac()->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:02"));
+  m_dev0->GetMac ()->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:01"));
+  m_dev1->GetMac ()->SetExtendedAddress (Mac64Address ("00:00:00:00:00:00:00:02"));
 
   // Each device must be attached to the same channel
   Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
@@ -252,32 +252,32 @@ LrWpanAckTestCase::DoRun (void)
   McpsDataRequestParams params;
   uint8_t expectedAckCount = 0;
   switch (m_mode)
-  {
-    case SHORT_ADDRESS_UNICAST:
-      params.m_srcAddrMode = SHORT_ADDR;
-      params.m_dstAddrMode = SHORT_ADDR;
-      params.m_dstAddr = Mac16Address ("00:02");
-      expectedAckCount = 1;
-      break;
-    case SHORT_ADDRESS_MULTICAST:
-      params.m_srcAddrMode = SHORT_ADDR;
-      params.m_dstAddrMode = SHORT_ADDR;
-      params.m_dstAddr = Mac16Address::GetMulticast (Ipv6Address::GetAllNodesMulticast ());
-      expectedAckCount = 0;
-      break;
-    case SHORT_ADDRESS_BROADCAST:
-      params.m_srcAddrMode = SHORT_ADDR;
-      params.m_dstAddrMode = SHORT_ADDR;
-      params.m_dstAddr = Mac16Address::GetBroadcast ();
-      expectedAckCount = 0;
-      break;
-    case EXTENDED_ADDRESS_UNICAST:
-      params.m_srcAddrMode = EXT_ADDR;
-      params.m_dstAddrMode = EXT_ADDR;
-      params.m_dstExtAddr = Mac64Address ("00:00:00:00:00:00:00:02");
-      expectedAckCount = 1;
-      break;
-  }
+    {
+      case SHORT_ADDRESS_UNICAST:
+        params.m_srcAddrMode = SHORT_ADDR;
+        params.m_dstAddrMode = SHORT_ADDR;
+        params.m_dstAddr = Mac16Address ("00:02");
+        expectedAckCount = 1;
+        break;
+      case SHORT_ADDRESS_MULTICAST:
+        params.m_srcAddrMode = SHORT_ADDR;
+        params.m_dstAddrMode = SHORT_ADDR;
+        params.m_dstAddr = Mac16Address::GetMulticast (Ipv6Address::GetAllNodesMulticast ());
+        expectedAckCount = 0;
+        break;
+      case SHORT_ADDRESS_BROADCAST:
+        params.m_srcAddrMode = SHORT_ADDR;
+        params.m_dstAddrMode = SHORT_ADDR;
+        params.m_dstAddr = Mac16Address::GetBroadcast ();
+        expectedAckCount = 0;
+        break;
+      case EXTENDED_ADDRESS_UNICAST:
+        params.m_srcAddrMode = EXT_ADDR;
+        params.m_dstAddrMode = EXT_ADDR;
+        params.m_dstExtAddr = Mac64Address ("00:00:00:00:00:00:00:02");
+        expectedAckCount = 1;
+        break;
+    }
   params.m_dstPanId = 0;
   params.m_msduHandle = 0;
   params.m_txOptions = TX_OPTION_ACK;
@@ -287,12 +287,12 @@ LrWpanAckTestCase::DoRun (void)
   helper.EnableAscii (CreateTempDirFilename (m_prefix), m_dev0);
   Simulator::Run ();
 
-  std::ifstream traceFile (CreateTempDirFilename (m_prefix)+"-0-0.tr");
+  std::ifstream traceFile (CreateTempDirFilename (m_prefix) + "-0-0.tr");
   uint8_t ackCounter = 0;
   std::string sub ("Frame Type = 2");
-  for( std::string line; getline ( traceFile, line ); )
+  for ( std::string line; getline ( traceFile, line ); )
     {
-      if (line.find(sub, 0) != std::string::npos)
+      if (line.find (sub, 0) != std::string::npos)
         {
           ackCounter++;
         }

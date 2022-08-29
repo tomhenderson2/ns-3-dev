@@ -222,7 +222,6 @@ protected:
   // inherited from Object
   virtual void DoInitialize (void);
 
-
 private:
   bool m_isConstructed; ///< is constructed?
   bool m_isConfigured; ///< is configured?

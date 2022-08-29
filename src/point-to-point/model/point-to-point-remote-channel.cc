@@ -46,12 +46,10 @@ PointToPointRemoteChannel::GetTypeId (void)
 
 PointToPointRemoteChannel::PointToPointRemoteChannel ()
   : PointToPointChannel ()
-{
-}
+{}
 
 PointToPointRemoteChannel::~PointToPointRemoteChannel ()
-{
-}
+{}
 
 bool
 PointToPointRemoteChannel::TransmitStart (

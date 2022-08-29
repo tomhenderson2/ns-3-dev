@@ -26,8 +26,7 @@ NS_OBJECT_ENSURE_REGISTERED (WifiInformationElementVector);
 
 WifiInformationElementVector::WifiInformationElementVector ()
   : m_maxSize (1500)
-{
-}
+{}
 
 WifiInformationElementVector::~WifiInformationElementVector ()
 {
@@ -103,10 +102,10 @@ WifiInformationElementVector::DeserializeSingleIe (Buffer::Iterator start)
   Ptr<WifiInformationElement> newElement;
   switch (id)
     {
-    case 0: // eliminate compiler warning
-    default:
-      NS_FATAL_ERROR ("Information element " << +id << " is not implemented");
-      return 0;
+      case 0: // eliminate compiler warning
+      default:
+        NS_FATAL_ERROR ("Information element " << +id << " is not implemented");
+        return 0;
     }
   /*  unreachable:  b/c switch is guaranteed to return from this function
   if (GetSize () + length > m_maxSize)

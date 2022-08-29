@@ -173,7 +173,6 @@ public:
    */
   bool operator == (const GtpuHeader& b) const;
 
-
 private:
   /**
    * This field is used to determine the version of the GTPU-U protocol. The version number shall be set to 1.

@@ -288,7 +288,7 @@ WifiRemoteStationManager::GetGuardInterval (void) const
     {
       Ptr<HeConfiguration> heConfiguration = m_wifiPhy->GetDevice ()->GetHeConfiguration ();
       NS_ASSERT (heConfiguration); //If HE is supported, we should have a HE configuration attached
-      gi = static_cast<uint16_t>(heConfiguration->GetGuardInterval ().GetNanoSeconds ());
+      gi = static_cast<uint16_t> (heConfiguration->GetGuardInterval ().GetNanoSeconds ());
     }
   return gi;
 }
@@ -580,7 +580,7 @@ WifiRemoteStationManager::GetDataTxVector (const WifiMacHeader &header, uint16_t
   NS_ASSERT_MSG ((txVector.GetChannelWidth () % 20 != 0) || (allowedWidth % 20 != 0)
                  || (txVector.GetChannelWidth () <= allowedWidth),
                  "TXVECTOR channel width (" << txVector.GetChannelWidth ()
-                 << " MHz) exceeds allowed width (" << allowedWidth << " MHz)");
+                                            << " MHz) exceeds allowed width (" << allowedWidth << " MHz)");
   return txVector;
 }
 
@@ -627,17 +627,17 @@ WifiRemoteStationManager::GetRtsTxVector (Mac48Address address)
   NS_LOG_FUNCTION (this << address);
   if (address.IsGroup ())
     {
-        WifiMode mode = GetNonUnicastMode ();
-        WifiTxVector v;
-        v.SetMode (mode);
-        v.SetPreambleType (GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()));
-        v.SetTxPowerLevel (m_defaultTxPowerLevel);
-        v.SetChannelWidth (GetChannelWidthForTransmission (mode, m_wifiPhy->GetChannelWidth ()));
-        v.SetGuardInterval (ConvertGuardIntervalToNanoSeconds (mode, m_wifiPhy->GetDevice ()));
-        v.SetNTx (GetNumberOfAntennas ());
-        v.SetNss (1);
-        v.SetNess (0);
-        return v;
+      WifiMode mode = GetNonUnicastMode ();
+      WifiTxVector v;
+      v.SetMode (mode);
+      v.SetPreambleType (GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()));
+      v.SetTxPowerLevel (m_defaultTxPowerLevel);
+      v.SetChannelWidth (GetChannelWidthForTransmission (mode, m_wifiPhy->GetChannelWidth ()));
+      v.SetGuardInterval (ConvertGuardIntervalToNanoSeconds (mode, m_wifiPhy->GetDevice ()));
+      v.SetNTx (GetNumberOfAntennas ());
+      v.SetNss (1);
+      v.SetNess (0);
+      return v;
     }
   return DoGetRtsTxVector (Lookup (address));
 }
@@ -1226,11 +1226,11 @@ double
 WifiRemoteStationManager::GetMostRecentRssi (Mac48Address address) const
 {
   auto stationIt = m_stations.find (address);
-  NS_ASSERT_MSG (stationIt != m_stations.end(), "Address: " << address << " not found");
+  NS_ASSERT_MSG (stationIt != m_stations.end (), "Address: " << address << " not found");
   auto station = stationIt->second;
   auto rssi = station->m_rssiAndUpdateTimePair.first;
   auto ts = station->m_rssiAndUpdateTimePair.second;
-  NS_ASSERT_MSG (ts.IsStrictlyPositive(), "address: " << address << " ts:" << ts);
+  NS_ASSERT_MSG (ts.IsStrictlyPositive (), "address: " << address << " ts:" << ts);
   return rssi;
 }
 

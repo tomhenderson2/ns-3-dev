@@ -60,8 +60,7 @@ public:
 
 Ipv6DadTest::Ipv6DadTest ()
   : TestCase ("IPv6 Duplicate Address Detection")
-{
-}
+{}
 
 void
 Ipv6DadTest::DoRun (void)
@@ -105,11 +104,11 @@ Ipv6DadTest::DoRun (void)
   Simulator::Run ();
 
   Ipv6InterfaceAddress addr1 = ipv6node1->GetAddress (ifIndexNode1, 1);
-  Ipv6InterfaceAddress::State_e node1AddrState = addr1.GetState();
+  Ipv6InterfaceAddress::State_e node1AddrState = addr1.GetState ();
   NS_TEST_ASSERT_MSG_EQ (node1AddrState, Ipv6InterfaceAddress::INVALID, "Failed to detect duplicate address on node 1");
 
   Ipv6InterfaceAddress addr2 = ipv6node2->GetAddress (ifIndexNode2, 1);
-  Ipv6InterfaceAddress::State_e node2AddrState = addr2.GetState();
+  Ipv6InterfaceAddress::State_e node2AddrState = addr2.GetState ();
   NS_TEST_ASSERT_MSG_EQ (node2AddrState, Ipv6InterfaceAddress::INVALID, "Failed to detect duplicate address on node 2");
 
   Simulator::Destroy ();

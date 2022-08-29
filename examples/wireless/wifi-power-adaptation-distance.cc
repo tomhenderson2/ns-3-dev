@@ -194,7 +194,6 @@ public:
    */
   Gnuplot2dDataset GetPowerDatafile ();
 
-
 private:
   /// Time, DataRate pair vector.
   typedef std::vector<std::pair<Time, DataRate> > TxTime;

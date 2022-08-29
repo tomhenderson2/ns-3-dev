@@ -34,10 +34,11 @@ namespace ns3 {
  *  A stat for counting packets
  *
  */
-class PacketCounterCalculator : public CounterCalculator<uint32_t> {
+class PacketCounterCalculator : public CounterCalculator<uint32_t>
+{
 public:
-  PacketCounterCalculator();
-  virtual ~PacketCounterCalculator();
+  PacketCounterCalculator ();
+  virtual ~PacketCounterCalculator ();
 
   /**
    * Register this type.
@@ -77,12 +78,12 @@ protected:
  * A stat for collecting packet size statistics: min, max and average
  *
  */
-class PacketSizeMinMaxAvgTotalCalculator :
-  public MinMaxAvgTotalCalculator<uint32_t>
+class PacketSizeMinMaxAvgTotalCalculator
+  : public MinMaxAvgTotalCalculator<uint32_t>
 {
 public:
-  PacketSizeMinMaxAvgTotalCalculator();
-  virtual ~PacketSizeMinMaxAvgTotalCalculator();
+  PacketSizeMinMaxAvgTotalCalculator ();
+  virtual ~PacketSizeMinMaxAvgTotalCalculator ();
 
   /**
    * Register this type.
@@ -116,7 +117,7 @@ protected:
 
 
 // end namespace ns3
-};
+}
 
 
 #endif /* PACKET_DATA_CALCULATORS_H */

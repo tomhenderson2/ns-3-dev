@@ -48,11 +48,11 @@ template <class... Args>
 std::ostream &
 operator << (std::ostream &os, const std::tuple<Args...> &t)
 {
-  std::apply ([&os](auto&&... args)
-              {
-                std::size_t n{0};
-                ((os << args << (++n != sizeof...(Args) ? ", " : "")), ...);
-              },
+  std::apply ([&os](auto&& ... args)
+    {
+      std::size_t n{0};
+      ((os << args << (++n != sizeof...(Args) ? ", " : "")), ...);
+    },
               t);
   return os;
 }
@@ -126,7 +126,7 @@ private:
    * \return true if the attribute values of this object were set
    */
   template <std::size_t... Is>
-  bool SetValueImpl (std::index_sequence<Is...>, const std::vector<Ptr<AttributeValue>>& values);
+  bool SetValueImpl (std::index_sequence<Is...>, const std::vector<Ptr<AttributeValue> >& values);
 
   value_type m_value;   //!< Tuple of attribute values
 };
@@ -161,7 +161,7 @@ public:
    *
    * \return the checkers for all tuple elements
    */
-  virtual const std::vector<Ptr<const AttributeChecker>>& GetCheckers (void) const = 0;
+  virtual const std::vector<Ptr<const AttributeChecker> >& GetCheckers (void) const = 0;
 };
 
 
@@ -218,8 +218,7 @@ namespace ns3 {
 template <class... Args>
 TupleValue<Args...>::TupleValue ()
   : m_value (std::make_tuple (Args ()...))
-{
-}
+{}
 
 template <class... Args>
 TupleValue<Args...>::TupleValue (const result_type &value)
@@ -231,13 +230,13 @@ template <class... Args>
 Ptr<AttributeValue>
 TupleValue<Args...>::Copy (void) const
 {
-  return Create <TupleValue <Args...>> (Get ());
+  return Create <TupleValue <Args...> > (Get ());
 }
 
 template <class... Args>
 template <std::size_t... Is>
 bool
-TupleValue<Args...>::SetValueImpl (std::index_sequence<Is...>, const std::vector<Ptr<AttributeValue>>& values)
+TupleValue<Args...>::SetValueImpl (std::index_sequence<Is...>, const std::vector<Ptr<AttributeValue> >& values)
 {
   auto valueTuple = std::make_tuple (DynamicCast<Args> (values[Is])...);
 
@@ -276,7 +275,7 @@ TupleValue<Args...>::DeserializeFromString (std::string value, Ptr<const Attribu
   std::replace (value.data (), value.data () + value.size (), ',', ' ');
 
   std::istringstream iss (value);
-  std::vector<Ptr<AttributeValue>> values;
+  std::vector<Ptr<AttributeValue> > values;
   std::size_t i = 0;
 
   while (iss >> value)
@@ -314,9 +313,9 @@ typename TupleValue<Args...>::result_type
 TupleValue<Args...>::Get (void) const
 {
   return std::apply ([](Args... values)
-                     {
-                       return std::make_tuple (values.Get ()...);
-                     },
+    {
+      return std::make_tuple (values.Get ()...);
+    },
                      m_value);
 }
 
@@ -324,10 +323,10 @@ template <class... Args>
 void
 TupleValue<Args...>::Set (const typename TupleValue<Args...>::result_type &value)
 {
-  m_value = std::apply ([](auto&&... args)
-                        {
-                          return std::make_tuple (Args (args)...);
-                        },
+  m_value = std::apply ([](auto&& ... args)
+    {
+      return std::make_tuple (Args (args)...);
+    },
                         value);
 }
 
@@ -371,9 +370,8 @@ public:
   template <class... Ts>
   TupleChecker (Ts... checkers)
     : m_checkers {checkers...}
-  {
-  }
-  const std::vector<Ptr<const AttributeChecker>>& GetCheckers (void) const override
+  {}
+  const std::vector<Ptr<const AttributeChecker> >& GetCheckers (void) const override
   {
     return m_checkers;
   }
@@ -385,10 +383,10 @@ public:
         return false;
       }
     return std::apply ([this](Args... values)
-                       {
-                         std::size_t n{0};
-                         return (m_checkers[n++]->Check (values) && ...);
-                       },
+        {
+          std::size_t n{0};
+          return (m_checkers[n++]->Check (values) && ...);
+        },
                        v->GetValue ());
   }
   std::string GetValueTypeName (void) const override
@@ -405,7 +403,7 @@ public:
   }
   Ptr<AttributeValue> Create (void) const override
   {
-    return ns3::Create<TupleValue<Args...>> ();
+    return ns3::Create<TupleValue<Args...> > ();
   }
   bool Copy (const AttributeValue &source, AttributeValue &destination) const override
   {
@@ -420,7 +418,7 @@ public:
   }
 
 private:
-  std::vector<Ptr<const AttributeChecker>> m_checkers;    //!< attribute checkers
+  std::vector<Ptr<const AttributeChecker> > m_checkers;    //!< attribute checkers
 };
 
 /**
@@ -436,16 +434,16 @@ struct TupleHelper
    */
   template <class... Ts>
   static Ptr<const AttributeChecker> MakeTupleChecker (Ts... checkers)
-    {
-      return Create <internal::TupleChecker<Args...>> (checkers...);
-    }
+  {
+    return Create <internal::TupleChecker<Args...> > (checkers...);
+  }
   /**
    * \copydoc ns3::MakeTupleAccessor(T1)
    */
   template <class T1>
   static Ptr<const AttributeAccessor> MakeTupleAccessor (T1 a1)
   {
-    return MakeAccessorHelper<TupleValue<Args...>> (a1);
+    return MakeAccessorHelper<TupleValue<Args...> > (a1);
   }
   /**
    * \copydoc ns3::MakeTupleAccessor(T1,T2)
@@ -453,7 +451,7 @@ struct TupleHelper
   template <class T1, class T2>
   static Ptr<const AttributeAccessor> MakeTupleAccessor (T1 a1, T2 a2)
   {
-    return MakeAccessorHelper<TupleValue<Args...>> (a1, a2);
+    return MakeAccessorHelper<TupleValue<Args...> > (a1, a2);
   }
 };
 
@@ -464,30 +462,30 @@ struct TupleHelper
  * This struct is a partial specialization of struct TupleHelper.
  */
 template <class... Args>
-struct TupleHelper<std::tuple<Args...>>
+struct TupleHelper<std::tuple<Args...> >
 {
   /**
    * \copydoc ns3::MakeTupleValue
    */
   static TupleValue<Args...> MakeTupleValue (const typename TupleValue<Args...>::result_type& t)
-    {
-      return TupleValue<Args...> (t);
-    }
+  {
+    return TupleValue<Args...> (t);
+  }
   /**
    * \copydoc ns3::MakeTupleChecker
    */
   template <class... Ts>
   static Ptr<const AttributeChecker> MakeTupleChecker (Ts... checkers)
-    {
-      return Create <internal::TupleChecker<Args...>> (checkers...);
-    }
+  {
+    return Create <internal::TupleChecker<Args...> > (checkers...);
+  }
   /**
    * \copydoc ns3::MakeTupleAccessor(T1)
    */
   template <class T1>
   static Ptr<const AttributeAccessor> MakeTupleAccessor (T1 a1)
   {
-    return MakeAccessorHelper<TupleValue<Args...>> (a1);
+    return MakeAccessorHelper<TupleValue<Args...> > (a1);
   }
   /**
    * \copydoc ns3::MakeTupleAccessor(T1,T2)
@@ -495,7 +493,7 @@ struct TupleHelper<std::tuple<Args...>>
   template <class T1, class T2>
   static Ptr<const AttributeAccessor> MakeTupleAccessor (T1 a1, T2 a2)
   {
-    return MakeAccessorHelper<TupleValue<Args...>> (a1, a2);
+    return MakeAccessorHelper<TupleValue<Args...> > (a1, a2);
   }
 };
 
@@ -512,7 +510,7 @@ auto MakeTupleValue (T2 t)
 template <class... Args, class... Ts>
 Ptr<const AttributeChecker> MakeTupleChecker (Ts... checkers)
 {
-  return  internal::TupleHelper<Args...>::template MakeTupleChecker<Ts...> (checkers...);
+  return internal::TupleHelper<Args...>::template MakeTupleChecker<Ts...> (checkers...);
 }
 
 template <class... Args, class T1>

@@ -51,17 +51,14 @@ public:
 
 qdTestItem::qdTestItem (Ptr<Packet> p, const Address & addr)
   : QueueDiscItem (p, addr, 0)
-{
-}
+{}
 
 qdTestItem::~qdTestItem ()
-{
-}
+{}
 
 void
 qdTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 qdTestItem::Mark (void)
@@ -96,12 +93,10 @@ public:
 
 TestChildQueueDisc::TestChildQueueDisc ()
   : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
-{
-}
+{}
 
 TestChildQueueDisc::~TestChildQueueDisc ()
-{
-}
+{}
 
 bool
 TestChildQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
@@ -138,8 +133,7 @@ TestChildQueueDisc::CheckConfig (void)
 
 void
 TestChildQueueDisc::InitializeParams (void)
-{
-}
+{}
 
 
 /**
@@ -164,12 +158,10 @@ public:
 
 TestParentQueueDisc::TestParentQueueDisc ()
   : QueueDisc (QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC)
-{
-}
+{}
 
 TestParentQueueDisc::~TestParentQueueDisc ()
-{
-}
+{}
 
 bool
 TestParentQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
@@ -194,8 +186,7 @@ TestParentQueueDisc::CheckConfig (void)
 
 void
 TestParentQueueDisc::InitializeParams (void)
-{
-}
+{}
 
 
 /**
@@ -260,12 +251,10 @@ TestCounter::TestCounter ()
     m_nDbeBytes (0),
     m_nDadPackets (0),
     m_nDadBytes (0)
-{
-}
+{}
 
 TestCounter::~TestCounter ()
-{
-}
+{}
 
 void
 TestCounter::PacketEnqueued (Ptr<const QueueDiscItem> item)
@@ -356,8 +345,7 @@ private:
 
 QueueDiscTracesTestCase::QueueDiscTracesTestCase ()
   : TestCase ("Sanity check on the queue disc traces and statistics")
-{
-}
+{}
 
 void
 QueueDiscTracesTestCase::CheckQueued (Ptr<QueueDisc> qd, uint32_t nPackets, uint32_t nBytes)
@@ -430,20 +418,20 @@ QueueDiscTracesTestCase::DoRun (void)
   // Enqueue 4 packets. They must all be enqueued
   for (uint16_t i = 1; i <= 4; i++)
     {
-      root->Enqueue (Create<qdTestItem> (Create<Packet>(pktSizeUnit * i), dest));
+      root->Enqueue (Create<qdTestItem> (Create<Packet> (pktSizeUnit * i), dest));
 
-      CheckQueued (root, i, pktSizeUnit * i * (i+1) / 2);
+      CheckQueued (root, i, pktSizeUnit * i * (i + 1) / 2);
       CheckDroppedBeforeEnqueue (root, 0, 0);
       CheckDroppedAfterDequeue (root, 0, 0);
 
-      CheckQueued (child, i, pktSizeUnit * i * (i+1) / 2);
+      CheckQueued (child, i, pktSizeUnit * i * (i + 1) / 2);
       CheckDroppedBeforeEnqueue (child, 0, 0);
       CheckDroppedAfterDequeue (child, 0, 0);
     }
 
   // The fifth packet is dropped before enqueue by the child queue disc.
   // The packet drop is notified to the root queue disc.
-  root->Enqueue (Create<qdTestItem> (Create<Packet>(pktSizeUnit * 5), dest));
+  root->Enqueue (Create<qdTestItem> (Create<Packet> (pktSizeUnit * 5), dest));
 
   CheckQueued (root, 4, pktSizeUnit * 10);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);
@@ -531,7 +519,7 @@ QueueDiscTracesTestCase::DoRun (void)
   CheckDroppedAfterDequeue (child, 2, pktSizeUnit * 3);
 
   // Enqueue one packet.
-  root->Enqueue (Create<qdTestItem> (Create<Packet>(pktSizeUnit), dest));
+  root->Enqueue (Create<qdTestItem> (Create<Packet> (pktSizeUnit), dest));
 
   CheckQueued (root, 1, pktSizeUnit);
   CheckDroppedBeforeEnqueue (root, 1, pktSizeUnit * 5);

@@ -174,17 +174,16 @@ public:
    */
   uint16_t GetSerializedSize () const;
 
-
 private:
   /**
    * MU AC Parameter Record type
    */
   struct ParameterRecord
-    {
-      uint8_t aifsnField;                    ///< the ACI/AIFSN field
-      uint8_t cwMinMax;                      ///< the ECWmin/ECWmax field
-      uint8_t muEdcaTimer;                   ///< the MU EDCA Timer field
-    };
+  {
+    uint8_t aifsnField;                      ///< the ACI/AIFSN field
+    uint8_t cwMinMax;                        ///< the ECWmin/ECWmax field
+    uint8_t muEdcaTimer;                     ///< the MU EDCA Timer field
+  };
 
   uint8_t m_qosInfo;                         ///< QoS info field
   std::array<ParameterRecord, 4> m_records;  ///< MU AC Parameter Record fields

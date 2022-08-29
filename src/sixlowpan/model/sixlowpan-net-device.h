@@ -434,7 +434,7 @@ private:
    */
   class Fragments : public SimpleRefCount<Fragments>
   {
-public:
+  public:
     /**
      * \brief Constructor.
      */
@@ -495,7 +495,7 @@ public:
      */
     FragmentsTimeoutsListI_t GetTimeoutIter ();
 
-private:
+  private:
     /**
      * \brief The size of the reconstructed packet (bytes).
      */

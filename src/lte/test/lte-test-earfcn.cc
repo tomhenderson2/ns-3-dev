@@ -60,15 +60,14 @@ private:
 
 LteEarfcnTestCase::LteEarfcnTestCase (const char* str, uint32_t earfcn, double f)
   :   TestCase (str),
-    m_earfcn (earfcn),
-    m_f (f)
+      m_earfcn (earfcn),
+      m_f (f)
 {
   NS_LOG_FUNCTION (this << str << earfcn << f);
 }
 
 LteEarfcnTestCase::~LteEarfcnTestCase ()
-{
-}
+{}
 
 void
 LteEarfcnTestCase::DoRun (void)
@@ -104,8 +103,7 @@ private:
 
 LteEarfcnDlTestCase::LteEarfcnDlTestCase (const char* str, uint32_t earfcn, double f)
   : LteEarfcnTestCase (str, earfcn, f)
-{
-}
+{}
 
 void
 LteEarfcnDlTestCase::DoRun (void)
@@ -145,8 +143,7 @@ private:
 
 LteEarfcnUlTestCase::LteEarfcnUlTestCase (const char* str, uint32_t earfcn, double f)
   : LteEarfcnTestCase (str, earfcn, f)
-{
-}
+{}
 
 void
 LteEarfcnUlTestCase::DoRun (void)

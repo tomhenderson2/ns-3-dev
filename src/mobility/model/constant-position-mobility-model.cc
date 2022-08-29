@@ -35,11 +35,9 @@ ConstantPositionMobilityModel::GetTypeId (void)
 }
 
 ConstantPositionMobilityModel::ConstantPositionMobilityModel ()
-{
-}
+{}
 ConstantPositionMobilityModel::~ConstantPositionMobilityModel ()
-{
-}
+{}
 
 Vector
 ConstantPositionMobilityModel::DoGetPosition (void) const

@@ -47,7 +47,7 @@ Histogram::GetNBins () const
 double
 Histogram::GetBinStart (uint32_t index)
 {
-  return index*m_binWidth;
+  return index * m_binWidth;
 }
 
 double
@@ -79,7 +79,7 @@ Histogram::GetBinCount (uint32_t index)
 void
 Histogram::AddValue (double value)
 {
-  uint32_t index = (uint32_t)std::floor (value/m_binWidth);
+  uint32_t index = (uint32_t)std::floor (value / m_binWidth);
 
   //check if we need to resize the vector
   NS_LOG_DEBUG ("AddValue: index=" << index << ", m_histogram.size()=" << m_histogram.size ());
@@ -117,14 +117,14 @@ Histogram::SerializeToXmlStream (std::ostream &os, uint16_t indent, std::string 
           os << std::string ( indent, ' ' );
           os << "<bin"
              << " index=\"" << (index) << "\""
-             << " start=\"" << (index*m_binWidth) << "\""
+             << " start=\"" << (index * m_binWidth) << "\""
              << " width=\"" << m_binWidth << "\""
              << " count=\"" << m_histogram[index] << "\""
              << " />\n";
         }
     }
 #else
-  os << std::string ( indent+2, ' ' );
+  os << std::string ( indent + 2, ' ' );
   for (uint32_t index = 0; index < m_histogram.size (); index++)
     {
       if (index > 0)

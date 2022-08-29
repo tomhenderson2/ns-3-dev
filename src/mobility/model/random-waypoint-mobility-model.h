@@ -57,8 +57,10 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
+
 protected:
   virtual void DoInitialize (void);
+
 private:
   /**
    * Get next position, begin moving towards it, schedule future pause event

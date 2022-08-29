@@ -71,6 +71,7 @@ public:
    * \param treestore GtkTreeStore *
    */
   void Build (GtkTreeStore *treestore);
+
 private:
   virtual void DoVisitAttribute (Ptr<Object> object, std::string name);
   virtual void DoStartVisitObject (Ptr<Object> object);

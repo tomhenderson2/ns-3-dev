@@ -103,7 +103,7 @@ public:
 
   OnOffApplication ();
 
-  virtual ~OnOffApplication();
+  virtual ~OnOffApplication ();
 
   /**
    * \brief Set the total number of bytes to send.
@@ -121,17 +121,18 @@ public:
    */
   Ptr<Socket> GetSocket (void) const;
 
- /**
-  * \brief Assign a fixed random variable stream number to the random variables
-  * used by this model.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * \brief Assign a fixed random variable stream number to the random variables
+   * used by this model.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 protected:
   virtual void DoDispose (void);
+
 private:
   // inherited from Application base class.
   virtual void StartApplication (void);    // Called at time specified by Start

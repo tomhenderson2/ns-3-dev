@@ -50,9 +50,9 @@ NS_OBJECT_ENSURE_REGISTERED (ThreeGppHttpServer);
 
 ThreeGppHttpServer::ThreeGppHttpServer ()
   : m_state (NOT_STARTED),
-  m_initialSocket (0),
-  m_txBuffer (Create<ThreeGppHttpServerTxBuffer> ()),
-  m_httpVariables (CreateObject<ThreeGppHttpVariables> ())
+    m_initialSocket (0),
+    m_txBuffer (Create<ThreeGppHttpServerTxBuffer> ()),
+    m_httpVariables (CreateObject<ThreeGppHttpVariables> ())
 {
   NS_LOG_FUNCTION (this);
 
@@ -164,19 +164,19 @@ ThreeGppHttpServer::GetStateString (ThreeGppHttpServer::State_t state)
 {
   switch (state)
     {
-    case NOT_STARTED:
-      return "NOT_STARTED";
-      break;
-    case STARTED:
-      return "STARTED";
-      break;
-    case STOPPED:
-      return "STOPPED";
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown state");
-      return "FATAL_ERROR";
-      break;
+      case NOT_STARTED:
+        return "NOT_STARTED";
+        break;
+      case STARTED:
+        return "STARTED";
+        break;
+      case STOPPED:
+        return "STOPPED";
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown state");
+        return "FATAL_ERROR";
+        break;
     }
 }
 
@@ -450,31 +450,31 @@ ThreeGppHttpServer::ReceivedDataCallback (Ptr<Socket> socket)
       Time processingDelay;
       switch (httpHeader.GetContentType ())
         {
-        case ThreeGppHttpHeader::MAIN_OBJECT:
-          processingDelay = m_httpVariables->GetMainObjectGenerationDelay ();
-          NS_LOG_INFO (this << " Will finish generating a main object"
-                            << " in " << processingDelay.As (Time::S) << ".");
-          m_txBuffer->RecordNextServe (socket,
-                                       Simulator::Schedule (processingDelay,
-                                                            &ThreeGppHttpServer::ServeNewMainObject,
-                                                            this, socket),
-                                       httpHeader.GetClientTs ());
-          break;
+          case ThreeGppHttpHeader::MAIN_OBJECT:
+            processingDelay = m_httpVariables->GetMainObjectGenerationDelay ();
+            NS_LOG_INFO (this << " Will finish generating a main object"
+                              << " in " << processingDelay.As (Time::S) << ".");
+            m_txBuffer->RecordNextServe (socket,
+                                         Simulator::Schedule (processingDelay,
+                                                              &ThreeGppHttpServer::ServeNewMainObject,
+                                                              this, socket),
+                                         httpHeader.GetClientTs ());
+            break;
 
-        case ThreeGppHttpHeader::EMBEDDED_OBJECT:
-          processingDelay = m_httpVariables->GetEmbeddedObjectGenerationDelay ();
-          NS_LOG_INFO (this << " Will finish generating an embedded object"
-                            << " in " << processingDelay.As (Time::S) << ".");
-          m_txBuffer->RecordNextServe (socket,
-                                       Simulator::Schedule (processingDelay,
-                                                            &ThreeGppHttpServer::ServeNewEmbeddedObject,
-                                                            this, socket),
-                                       httpHeader.GetClientTs ());
-          break;
+          case ThreeGppHttpHeader::EMBEDDED_OBJECT:
+            processingDelay = m_httpVariables->GetEmbeddedObjectGenerationDelay ();
+            NS_LOG_INFO (this << " Will finish generating an embedded object"
+                              << " in " << processingDelay.As (Time::S) << ".");
+            m_txBuffer->RecordNextServe (socket,
+                                         Simulator::Schedule (processingDelay,
+                                                              &ThreeGppHttpServer::ServeNewEmbeddedObject,
+                                                              this, socket),
+                                         httpHeader.GetClientTs ());
+            break;
 
-        default:
-          NS_FATAL_ERROR ("Invalid packet.");
-          break;
+          default:
+            NS_FATAL_ERROR ("Invalid packet.");
+            break;
         }
 
     } // end of `while ((packet = socket->RecvFrom (from)))`
@@ -498,32 +498,32 @@ ThreeGppHttpServer::SendCallback (Ptr<Socket> socket, uint32_t availableBufferSi
         {
           switch (m_txBuffer->GetBufferContentType (socket))
             {
-            case ThreeGppHttpHeader::MAIN_OBJECT:
-              NS_LOG_INFO (this << " Transmission of main object is suspended"
-                                << " after " << actualSent << " bytes.");
-              break;
-            case ThreeGppHttpHeader::EMBEDDED_OBJECT:
-              NS_LOG_INFO (this << " Transmission of embedded object is suspended"
-                                << " after " << actualSent << " bytes.");
-              break;
-            default:
-              NS_FATAL_ERROR ("Invalid Tx buffer content type.");
-              break;
+              case ThreeGppHttpHeader::MAIN_OBJECT:
+                NS_LOG_INFO (this << " Transmission of main object is suspended"
+                                  << " after " << actualSent << " bytes.");
+                break;
+              case ThreeGppHttpHeader::EMBEDDED_OBJECT:
+                NS_LOG_INFO (this << " Transmission of embedded object is suspended"
+                                  << " after " << actualSent << " bytes.");
+                break;
+              default:
+                NS_FATAL_ERROR ("Invalid Tx buffer content type.");
+                break;
             }
         }
       else
         {
           switch (m_txBuffer->GetBufferContentType (socket))
             {
-            case ThreeGppHttpHeader::MAIN_OBJECT:
-              NS_LOG_INFO (this << " Finished sending a whole main object.");
-              break;
-            case ThreeGppHttpHeader::EMBEDDED_OBJECT:
-              NS_LOG_INFO (this << " Finished sending a whole embedded object.");
-              break;
-            default:
-              NS_FATAL_ERROR ("Invalid Tx buffer content type.");
-              break;
+              case ThreeGppHttpHeader::MAIN_OBJECT:
+                NS_LOG_INFO (this << " Finished sending a whole main object.");
+                break;
+              case ThreeGppHttpHeader::EMBEDDED_OBJECT:
+                NS_LOG_INFO (this << " Finished sending a whole embedded object.");
+                break;
+              default:
+                NS_FATAL_ERROR ("Invalid Tx buffer content type.");
+                break;
             }
         }
 #endif /* NS3_LOG_ENABLE */

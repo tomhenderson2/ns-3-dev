@@ -103,6 +103,7 @@ public:
   virtual void  Serialize (TagBuffer i) const;
   virtual void  Deserialize (TagBuffer i);
   virtual void  Print (std::ostream &os) const;
+
 private:
   Mac48Address m_address; ///< address
   uint8_t  m_ttl; ///< TTL

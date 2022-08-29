@@ -549,8 +549,6 @@ public:
    */
   void SetModulation (enum WimaxPhy::ModulationType modulationType);
 
-
-
 private:
   uint32_t m_sfid; ///< SFID
   std::string m_serviceClassName; ///< service class name

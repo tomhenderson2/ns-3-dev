@@ -22,9 +22,9 @@
 #include "ns3/log.h"
 
 #define LOG_INTERNAL_STATE(y)                                                                    \
-  NS_LOG_LOGIC (y << "start="<<m_start<<", end="<<m_end<<", zero start="<<m_zeroAreaStart<<              \
-                ", zero end="<<m_zeroAreaEnd<<", count="<<m_data->m_count<<", size="<<m_data->m_size<<   \
-                ", dirty start="<<m_data->m_dirtyStart<<", dirty end="<<m_data->m_dirtyEnd)
+  NS_LOG_LOGIC (y << "start=" << m_start << ", end=" << m_end << ", zero start=" << m_zeroAreaStart <<              \
+                ", zero end=" << m_zeroAreaEnd << ", count=" << m_data->m_count << ", size=" << m_data->m_size <<   \
+                ", dirty start=" << m_data->m_dirtyStart << ", dirty end=" << m_data->m_dirtyEnd)
 
 namespace {
 
@@ -79,7 +79,7 @@ uint32_t Buffer::g_maxSize = 0;
 Buffer::FreeList *Buffer::g_freeList = 0;
 struct Buffer::LocalStaticDestructor Buffer::g_localStaticDestructor;
 
-Buffer::LocalStaticDestructor::~LocalStaticDestructor(void)
+Buffer::LocalStaticDestructor::~LocalStaticDestructor (void)
 {
   NS_LOG_FUNCTION (this);
   if (IS_INITIALIZED (g_freeList))
@@ -102,9 +102,9 @@ Buffer::Recycle (struct Buffer::Data *data)
   NS_ASSERT (!IS_UNINITIALIZED (g_freeList));
   g_maxSize = std::max (g_maxSize, data->m_size);
   /* feed into free list */
-  if (data->m_size < g_maxSize ||
-      IS_DESTROYED (g_freeList) ||
-      g_freeList->size () > 1000)
+  if (data->m_size < g_maxSize
+      || IS_DESTROYED (g_freeList)
+      || g_freeList->size () > 1000)
     {
       Buffer::Deallocate (data);
     }
@@ -170,7 +170,7 @@ Buffer::Allocate (uint32_t reqSize)
   NS_ASSERT (reqSize >= 1);
   uint32_t size = reqSize - 1 + sizeof (struct Buffer::Data);
   uint8_t *b = new uint8_t [size];
-  struct Buffer::Data *data = reinterpret_cast<struct Buffer::Data*>(b);
+  struct Buffer::Data *data = reinterpret_cast<struct Buffer::Data*> (b);
   data->m_size = reqSize;
   data->m_count = 1;
   return data;
@@ -216,15 +216,15 @@ Buffer::CheckInternalState (void) const
   // current implementation has been fairly seriously tested and the cost
   // of this constant checking is pretty high, even for a debug build.
   bool offsetsOk =
-    m_start <= m_zeroAreaStart &&
-    m_zeroAreaStart <= m_zeroAreaEnd &&
-    m_zeroAreaEnd <= m_end;
+    m_start <= m_zeroAreaStart
+    && m_zeroAreaStart <= m_zeroAreaEnd
+    && m_zeroAreaEnd <= m_end;
   bool dirtyOk =
-    m_start >= m_data->m_dirtyStart &&
-    m_end <= m_data->m_dirtyEnd;
-  bool internalSizeOk = m_end - (m_zeroAreaEnd - m_zeroAreaStart) <= m_data->m_size &&
-    m_start <= m_data->m_size &&
-    m_zeroAreaStart <= m_data->m_size;
+    m_start >= m_data->m_dirtyStart
+    && m_end <= m_data->m_dirtyEnd;
+  bool internalSizeOk = m_end - (m_zeroAreaEnd - m_zeroAreaStart) <= m_data->m_size
+    && m_start <= m_data->m_size
+    && m_zeroAreaStart <= m_data->m_size;
 
   bool ok = m_data->m_count > 0 && offsetsOk && dirtyOk && internalSizeOk;
   if (!ok)
@@ -401,11 +401,11 @@ Buffer::AddAtEnd (const Buffer &o)
 {
   NS_LOG_FUNCTION (this << &o);
 
-  if (m_data->m_count == 1 &&
-      (m_end == m_zeroAreaEnd || m_zeroAreaStart == m_zeroAreaEnd) &&
-      m_end == m_data->m_dirtyEnd &&
-      o.m_start == o.m_zeroAreaStart &&
-      o.m_zeroAreaEnd - o.m_zeroAreaStart > 0)
+  if (m_data->m_count == 1
+      && (m_end == m_zeroAreaEnd || m_zeroAreaStart == m_zeroAreaEnd)
+      && m_end == m_data->m_dirtyEnd
+      && o.m_start == o.m_zeroAreaStart
+      && o.m_zeroAreaEnd - o.m_zeroAreaStart > 0)
     {
       /**
        * This is an optimization which kicks in when
@@ -544,12 +544,12 @@ Buffer::CreateFullCopy (void) const
       tmp.Begin ().WriteU8 (0, m_zeroAreaEnd - m_zeroAreaStart);
       uint32_t dataStart = m_zeroAreaStart - m_start;
       tmp.AddAtStart (dataStart);
-      tmp.Begin ().Write (m_data->m_data+m_start, dataStart);
+      tmp.Begin ().Write (m_data->m_data + m_start, dataStart);
       uint32_t dataEnd = m_end - m_zeroAreaEnd;
       tmp.AddAtEnd (dataEnd);
       Buffer::Iterator i = tmp.End ();
       i.Prev (dataEnd);
-      i.Write (m_data->m_data+m_zeroAreaStart,dataEnd);
+      i.Write (m_data->m_data + m_zeroAreaStart,dataEnd);
       NS_ASSERT (tmp.CheckInternalState ());
       return tmp;
     }
@@ -612,7 +612,7 @@ Buffer::Serialize (uint8_t* buffer, uint32_t maxSize) const
     {
       size += (dataStartLength + 3) & (~3);
       memcpy (p, m_data->m_data + m_start, dataStartLength);
-      p += (((dataStartLength + 3) & (~3))/4); // Advance p, insuring 4 byte boundary
+      p += (((dataStartLength + 3) & (~3)) / 4); // Advance p, insuring 4 byte boundary
     }
   else
     {
@@ -636,7 +636,7 @@ Buffer::Serialize (uint8_t* buffer, uint32_t maxSize) const
     {
       // The following line is unnecessary.
       // size += (dataEndLength + 3) & (~3);
-      memcpy (p, m_data->m_data+m_zeroAreaStart, dataEndLength);
+      memcpy (p, m_data->m_data + m_zeroAreaStart, dataEndLength);
       // The following line is unnecessary.
       // p += (((dataEndLength + 3) & (~3))/4); // Advance p, insuring 4 byte boundary
     }
@@ -654,7 +654,7 @@ Buffer::Deserialize (const uint8_t *buffer, uint32_t size)
 {
   NS_LOG_FUNCTION (this << &buffer << size);
   const uint32_t* p = reinterpret_cast<const uint32_t *> (buffer);
-  uint32_t sizeCheck = size-4;
+  uint32_t sizeCheck = size - 4;
 
   NS_ASSERT (sizeCheck >= 4);
   uint32_t zeroDataLength = *p++;
@@ -671,8 +671,8 @@ Buffer::Deserialize (const uint8_t *buffer, uint32_t size)
 
   NS_ASSERT (sizeCheck >= dataStartLength);
   Begin ().Write (reinterpret_cast<uint8_t *> (const_cast<uint32_t *> (p)), dataStartLength);
-  p += (((dataStartLength+3)&(~3))/4); // Advance p, insuring 4 byte boundary
-  sizeCheck -= ((dataStartLength+3)&(~3));
+  p += (((dataStartLength + 3) & (~3)) / 4); // Advance p, insuring 4 byte boundary
+  sizeCheck -= ((dataStartLength + 3) & (~3));
 
   // Add end data
   NS_ASSERT (sizeCheck >= 4);
@@ -686,7 +686,7 @@ Buffer::Deserialize (const uint8_t *buffer, uint32_t size)
   tmp.Write (reinterpret_cast<uint8_t *> (const_cast<uint32_t *> (p)), dataEndLength);
   // The following line is unnecessary.
   // p += (((dataEndLength+3)&(~3))/4); // Advance p, insuring 4 byte boundary
-  sizeCheck -= ((dataEndLength+3)&(~3));
+  sizeCheck -= ((dataEndLength + 3) & (~3));
 
   NS_ASSERT (sizeCheck == 0);
   // return zero if buffer did not
@@ -722,11 +722,11 @@ Buffer::CopyData (std::ostream *os, uint32_t size) const
   NS_LOG_FUNCTION (this << &os << size);
   if (size > 0)
     {
-      uint32_t tmpsize = std::min (m_zeroAreaStart-m_start, size);
+      uint32_t tmpsize = std::min (m_zeroAreaStart - m_start, size);
       os->write ((const char*)(m_data->m_data + m_start), tmpsize);
       if (size > tmpsize)
         {
-          size -= m_zeroAreaStart-m_start;
+          size -= m_zeroAreaStart - m_start;
           tmpsize = std::min (m_zeroAreaEnd - m_zeroAreaStart, size);
           uint32_t left = tmpsize;
           while (left > 0)
@@ -752,7 +752,7 @@ Buffer::CopyData (uint8_t *buffer, uint32_t size) const
   uint32_t originalSize = size;
   if (size > 0)
     {
-      uint32_t tmpsize = std::min (m_zeroAreaStart-m_start, size);
+      uint32_t tmpsize = std::min (m_zeroAreaStart - m_start, size);
       memcpy (buffer, (const char*)(m_data->m_data + m_start), tmpsize);
       buffer += tmpsize;
       size -= tmpsize;
@@ -817,18 +817,18 @@ bool
 Buffer::Iterator::CheckNoZero (uint32_t start, uint32_t end) const
 {
   NS_LOG_FUNCTION (this << &start << &end);
-  return !(start < m_dataStart ||
-           end > m_dataEnd ||
-           (end > m_zeroStart && start < m_zeroEnd && m_zeroEnd != m_zeroStart && start != end)
+  return !(start < m_dataStart
+           || end > m_dataEnd
+           || (end > m_zeroStart && start < m_zeroEnd && m_zeroEnd != m_zeroStart && start != end)
            );
 }
 bool
 Buffer::Iterator::Check (uint32_t i) const
 {
   NS_LOG_FUNCTION (this << &i);
-  return i >= m_dataStart &&
-         !(i >= m_zeroStart && i < m_zeroEnd) &&
-         i <= m_dataEnd;
+  return i >= m_dataStart
+         && !(i >= m_zeroStart && i < m_zeroEnd)
+         && i <= m_dataEnd;
 }
 
 
@@ -861,7 +861,7 @@ Buffer::Iterator::Write (Iterator start, Iterator end)
       size -= toCopy;
     }
   uint32_t toCopy = std::min (size, start.m_dataEnd - start.m_current);
-  uint8_t *from = &start.m_data[start.m_current - (start.m_zeroEnd-start.m_zeroStart)];
+  uint8_t *from = &start.m_data[start.m_current - (start.m_zeroEnd - start.m_zeroStart)];
   uint8_t *to = &m_data[m_current];
   memcpy (to, from, toCopy);
   m_current += toCopy;
@@ -1144,14 +1144,20 @@ Buffer::Iterator::CalculateIpChecksum (uint16_t size, uint32_t initialChecksum)
   /* see RFC 1071 to understand this code. */
   uint32_t sum = initialChecksum;
 
-  for (int j = 0; j < size/2; j++)
-    sum += ReadU16 ();
+  for (int j = 0; j < size / 2; j++)
+    {
+      sum += ReadU16 ();
+    }
 
   if (size & 1)
-    sum += ReadU8 ();
+    {
+      sum += ReadU8 ();
+    }
 
   while (sum >> 16)
-    sum = (sum & 0xffff) + (sum >> 16);
+    {
+      sum = (sum & 0xffff) + (sum >> 16);
+    }
   return ~sum;
 }
 

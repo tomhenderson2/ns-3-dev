@@ -37,7 +37,8 @@ public:
   /**
    * enum for naming sides
    */
-  enum Side {
+  enum Side
+  {
     RIGHT,
     LEFT,
     TOP,

@@ -39,7 +39,7 @@ IsotropicAntennaModel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::IsotropicAntennaModel")
     .SetParent<AntennaModel> ()
-    .SetGroupName("Antenna")
+    .SetGroupName ("Antenna")
     .AddConstructor<IsotropicAntennaModel> ()
     .AddAttribute ("Gain",
                    "The gain of the antenna in dB",

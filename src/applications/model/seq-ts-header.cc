@@ -62,7 +62,7 @@ SeqTsHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SeqTsHeader")
     .SetParent<Header> ()
-    .SetGroupName("Applications")
+    .SetGroupName ("Applications")
     .AddConstructor<SeqTsHeader> ()
   ;
   return tid;
@@ -82,7 +82,7 @@ uint32_t
 SeqTsHeader::GetSerializedSize (void) const
 {
   NS_LOG_FUNCTION (this);
-  return 4+8;
+  return 4 + 8;
 }
 
 void

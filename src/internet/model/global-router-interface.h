@@ -59,7 +59,8 @@ public:
  * These values are defined in the OSPF spec.  We currently only use
  * PointToPoint and StubNetwork types.
  */
-  enum LinkType {
+  enum LinkType
+  {
     Unknown = 0,        /**< Uninitialized Link Record */
     PointToPoint,       /**< Record representing a point to point channel */
     TransitNetwork,     /**< Unused -- for future OSPF compatibility  */
@@ -257,7 +258,8 @@ public:
  * @enum LSType
  * @brief corresponds to LS type field of \RFC{2328} OSPF LSA header
  */
-  enum LSType {
+  enum LSType
+  {
     Unknown = 0,        /**< Uninitialized Type */
     RouterLSA,
     NetworkLSA,
@@ -270,7 +272,8 @@ public:
  * @brief Enumeration of the possible values of the status flag in the Routing
  * Link State Advertisements.
  */
-  enum SPFStatus {
+  enum SPFStatus
+  {
     LSA_SPF_NOT_EXPLORED = 0,   /**< New vertex not yet considered */
     LSA_SPF_CANDIDATE,          /**< Vertex is in the SPF candidate queue */
     LSA_SPF_IN_SPFTREE          /**< Vertex is in the SPF tree */
@@ -281,7 +284,7 @@ public:
  * On completion Ipv4Address variables initialized to 0.0.0.0 and the
  * list of Link State Records is empty.
  */
-  GlobalRoutingLSA();
+  GlobalRoutingLSA ();
 
 /**
  * @brief Create an initialized Global Routing Link State Advertisement.
@@ -292,8 +295,8 @@ public:
  * @param linkStateId The Ipv4Address for the link state ID field.
  * @param advertisingRtr The Ipv4Address for the advertising router field.
  */
-  GlobalRoutingLSA(SPFStatus status, Ipv4Address linkStateId,
-                   Ipv4Address advertisingRtr);
+  GlobalRoutingLSA (SPFStatus status, Ipv4Address linkStateId,
+                    Ipv4Address advertisingRtr);
 
 /**
  * @brief Copy constructor for a Global Routing Link State Advertisement.
@@ -310,7 +313,7 @@ public:
  *
  * Any Global Routing Link Records present in the list are freed.
  */
-  ~GlobalRoutingLSA();
+  ~GlobalRoutingLSA ();
 
 /**
  * @brief Assignment operator for a Global Routing Link State Advertisement.
@@ -705,7 +708,7 @@ public:
  * @return a pointer to that Ipv4RoutingTableEntry is returned
  *
  */
-  Ipv4RoutingTableEntry *GetInjectedRoute (uint32_t i);
+  Ipv4RoutingTableEntry * GetInjectedRoute (uint32_t i);
 
 /**
  * @brief Withdraw a route from the global unicast routing table.

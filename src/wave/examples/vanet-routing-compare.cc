@@ -255,8 +255,7 @@ RoutingStats::RoutingStats ()
     m_cumulativeTxBytes (0),
     m_TxPkts (0),
     m_cumulativeTxPkts (0)
-{
-}
+{}
 
 uint32_t
 RoutingStats::GetRxBytes ()
@@ -491,12 +490,10 @@ RoutingHelper::RoutingHelper ()
     m_nSinks (0),
     m_routingTables (0),
     m_log (0)
-{
-}
+{}
 
 RoutingHelper::~RoutingHelper ()
-{
-}
+{}
 
 void
 RoutingHelper::Install (NodeContainer & c,
@@ -546,40 +543,40 @@ RoutingHelper::SetupRoutingProtocol (NodeContainer & c)
 
   switch (m_protocol)
     {
-    case 0:
-      m_protocolName = "NONE";
-      break;
-    case 1:
-      if (m_routingTables != 0)
-        {
-          olsr.PrintRoutingTableAllAt (rtt, rtw);
-        }
-      list.Add (olsr, 100);
-      m_protocolName = "OLSR";
-      break;
-    case 2:
-      if (m_routingTables != 0)
-        {
-          aodv.PrintRoutingTableAllAt (rtt, rtw);
-        }
-      list.Add (aodv, 100);
-      m_protocolName = "AODV";
-      break;
-    case 3:
-      if (m_routingTables != 0)
-        {
-          dsdv.PrintRoutingTableAllAt (rtt, rtw);
-        }
-      list.Add (dsdv, 100);
-      m_protocolName = "DSDV";
-      break;
-    case 4:
-      // setup is later
-      m_protocolName = "DSR";
-      break;
-    default:
-      NS_FATAL_ERROR ("No such protocol:" << m_protocol);
-      break;
+      case 0:
+        m_protocolName = "NONE";
+        break;
+      case 1:
+        if (m_routingTables != 0)
+          {
+            olsr.PrintRoutingTableAllAt (rtt, rtw);
+          }
+        list.Add (olsr, 100);
+        m_protocolName = "OLSR";
+        break;
+      case 2:
+        if (m_routingTables != 0)
+          {
+            aodv.PrintRoutingTableAllAt (rtt, rtw);
+          }
+        list.Add (aodv, 100);
+        m_protocolName = "AODV";
+        break;
+      case 3:
+        if (m_routingTables != 0)
+          {
+            dsdv.PrintRoutingTableAllAt (rtt, rtw);
+          }
+        list.Add (dsdv, 100);
+        m_protocolName = "DSDV";
+        break;
+      case 4:
+        // setup is later
+        m_protocolName = "DSR";
+        break;
+      default:
+        NS_FATAL_ERROR ("No such protocol:" << m_protocol);
+        break;
     }
 
   if (m_protocol < 4)
@@ -778,12 +775,10 @@ WifiPhyStats::GetTypeId (void)
 WifiPhyStats::WifiPhyStats ()
   : m_phyTxPkts (0),
     m_phyTxBytes (0)
-{
-}
+{}
 
 WifiPhyStats::~WifiPhyStats ()
-{
-}
+{}
 
 void
 WifiPhyStats::PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble, uint8_t txPower)
@@ -893,12 +888,10 @@ protected:
 };
 
 WifiApp::WifiApp ()
-{
-}
+{}
 
 WifiApp::~WifiApp ()
-{
-}
+{}
 
 void
 WifiApp::Simulate (int argc, char **argv)
@@ -935,53 +928,43 @@ WifiApp::Simulate (int argc, char **argv)
 
 void
 WifiApp::SetDefaultAttributeValues ()
-{
-}
+{}
 
 void
 WifiApp::ParseCommandLineArguments (int argc, char **argv)
-{
-}
+{}
 
 void
 WifiApp::ConfigureNodes ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureChannels ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureDevices ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureMobility ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureApplications ()
-{
-}
+{}
 
 void
 WifiApp::ConfigureTracing ()
-{
-}
+{}
 
 void
 WifiApp::RunSimulation ()
-{
-}
+{}
 
 void
 WifiApp::ProcessOutputs ()
-{
-}
+{}
 
 /**
  * \ingroup wave
@@ -1009,8 +992,7 @@ public:
 };
 
 ConfigStoreHelper::ConfigStoreHelper ()
-{
-}
+{}
 
 void
 ConfigStoreHelper::LoadConfig (std::string configFilename)
@@ -1642,8 +1624,8 @@ VanetRoutingExperiment::ConfigureDevices ()
       Config::Connect ("/NodeList/*/DeviceList/*/Phy/State/Tx", MakeCallback (&WifiPhyStats::PhyTxTrace, m_wifiPhyStats));
       Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxDrop", MakeCallback (&WifiPhyStats::PhyTxDrop, m_wifiPhyStats));
       Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyRxDrop", MakeCallback (&WifiPhyStats::PhyRxDrop, m_wifiPhyStats));
-}
     }
+}
 
 void
 VanetRoutingExperiment::ConfigureMobility ()

@@ -37,12 +37,10 @@ private:
 
 Ipv6AddressTestCase::Ipv6AddressTestCase ()
   : TestCase ("serialization code")
-{
-}
+{}
 
 Ipv6AddressTestCase::~Ipv6AddressTestCase ()
-{
-}
+{}
 
 void
 Ipv6AddressTestCase::DoRun (void)

@@ -50,18 +50,26 @@ uint32_t
 MpiInterface::GetSystemId ()
 {
   if ( g_parallelCommunicationInterface )
-    return g_parallelCommunicationInterface->GetSystemId ();
+    {
+      return g_parallelCommunicationInterface->GetSystemId ();
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 uint32_t
 MpiInterface::GetSize ()
 {
   if ( g_parallelCommunicationInterface )
-    return g_parallelCommunicationInterface->GetSize ();
+    {
+      return g_parallelCommunicationInterface->GetSize ();
+    }
   else
-    return 1;
+    {
+      return 1;
+    }
 }
 
 bool
@@ -135,7 +143,7 @@ MpiInterface::SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint
 }
 
 MPI_Comm
-MpiInterface::GetCommunicator()
+MpiInterface::GetCommunicator ()
 {
   NS_ASSERT (g_parallelCommunicationInterface);
   return g_parallelCommunicationInterface->GetCommunicator ();

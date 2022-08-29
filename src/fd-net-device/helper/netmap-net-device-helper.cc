@@ -96,8 +96,8 @@ NetmapNetDeviceHelper::InstallPriv (Ptr<Node> node) const
 
   // Aggregate NetDeviceQueueInterface object
   Ptr<NetDeviceQueueInterface> ndqi = CreateObjectWithAttributes<NetDeviceQueueInterface> (
-      "TxQueuesType", TypeIdValue (NetDeviceQueueLock::GetTypeId ()),
-      "NTxQueues", UintegerValue (1));
+    "TxQueuesType", TypeIdValue (NetDeviceQueueLock::GetTypeId ()),
+    "NTxQueues", UintegerValue (1));
 
   device->AggregateObject (ndqi);
   netmapDevice->SetNetDeviceQueue (ndqi->GetTxQueue (0));

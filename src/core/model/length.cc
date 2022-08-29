@@ -696,36 +696,38 @@ operator<< (std::ostream& stream, Length::Unit unit)
 std::tuple<bool, double, std::string>
 ParseLengthString (const std::string& input)
 {
-    NS_LOG_FUNCTION (input);
+  NS_LOG_FUNCTION (input);
 
-    double value = 0;
-    std::size_t pos = 0;
-    std::string symbol;
+  double value = 0;
+  std::size_t pos = 0;
+  std::string symbol;
 
-    try
+  try
     {
-        value = std::stod(input, &pos);
+      value = std::stod (input, &pos);
     }
-    catch (const std::exception& e)
+  catch (const std::exception& e)
     {
-        NS_LOG_ERROR ("Caught exception while parsing double: " << e.what());
+      NS_LOG_ERROR ("Caught exception while parsing double: " << e.what ());
 
-        return std::make_tuple(false, 0, "");
-    }
-
-    //skip any whitespace between value and symbol
-    while (pos < input.size () && std::isspace(input[pos]))
-        ++pos;
-
-    if (pos < input.size ())
-    {
-        NS_LOG_LOGIC ("String has value and symbol, extracting symbol");
-
-        //input has a double followed by a string
-        symbol = input.substr(pos);
+      return std::make_tuple (false, 0, "");
     }
 
-    return std::make_tuple(true, value, symbol);
+  //skip any whitespace between value and symbol
+  while (pos < input.size () && std::isspace (input[pos]))
+    {
+      ++pos;
+    }
+
+  if (pos < input.size ())
+    {
+      NS_LOG_LOGIC ("String has value and symbol, extracting symbol");
+
+      //input has a double followed by a string
+      symbol = input.substr (pos);
+    }
+
+  return std::make_tuple (true, value, symbol);
 }
 
 std::istream&
@@ -743,16 +745,16 @@ operator>> (std::istream& stream, Length& l)
   //Read the contents into a temporary string and parse it manually
   stream >> temp;
 
-  std::tie(success, value, symbol) = ParseLengthString (temp);
+  std::tie (success, value, symbol) = ParseLengthString (temp);
 
   if (success && symbol.empty ())
-  {
+    {
       NS_LOG_LOGIC ("Temp string only contained value, extracting unit symbol from stream");
 
       //temp only contained the double
       //still need to read the symbol from the stream
       stream >> symbol;
-  }
+    }
 
   //special handling for nautical mile which is two words
   if (symbol == "nautical")

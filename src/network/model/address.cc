@@ -183,9 +183,9 @@ bool operator == (const Address &a, const Address &b)
    * we do not know its type: we really want to be able to
    * compare addresses without knowing their real type.
    */
-  if (a.m_type != b.m_type &&
-      a.m_type != 0 &&
-      b.m_type != 0)
+  if (a.m_type != b.m_type
+      && a.m_type != 0
+      && b.m_type != 0)
     {
       return false;
     }
@@ -237,12 +237,12 @@ std::ostream& operator<< (std::ostream& os, const Address & address)
   os.setf (std::ios::hex, std::ios::basefield);
   os.fill ('0');
   os << std::setw (2) << (uint32_t) address.m_type << "-" << std::setw (2) << (uint32_t) address.m_len << "-";
-  for (uint8_t i = 0; i < (address.m_len-1); ++i)
+  for (uint8_t i = 0; i < (address.m_len - 1); ++i)
     {
       os << std::setw (2) << (uint32_t)address.m_data[i] << ":";
     }
   // Final byte not suffixed by ":"
-  os << std::setw (2) << (uint32_t) address.m_data[address.m_len-1];
+  os << std::setw (2) << (uint32_t) address.m_data[address.m_len - 1];
   os.setf (std::ios::dec, std::ios::basefield);
   os.fill (' ');
   return os;
@@ -254,12 +254,12 @@ std::istream& operator>> (std::istream& is, Address & address)
   is >> v;
   std::string::size_type firstDash, secondDash;
   firstDash = v.find ("-");
-  secondDash = v.find ("-", firstDash+1);
-  std::string type = v.substr (0, firstDash-0);
-  std::string len = v.substr (firstDash+1, secondDash-(firstDash+1));
+  secondDash = v.find ("-", firstDash + 1);
+  std::string type = v.substr (0, firstDash - 0);
+  std::string len = v.substr (firstDash + 1, secondDash - (firstDash + 1));
 
-  address.m_type = strtoul (type.c_str(), 0, 16);
-  address.m_len = strtoul (len.c_str(), 0, 16);
+  address.m_type = strtoul (type.c_str (), 0, 16);
+  address.m_len = strtoul (len.c_str (), 0, 16);
   NS_ASSERT (address.m_len <= Address::MAX_SIZE);
 
   std::string::size_type col = secondDash + 1;
@@ -270,14 +270,14 @@ std::istream& operator>> (std::istream& is, Address & address)
       next = v.find (":", col);
       if (next == std::string::npos)
         {
-          tmp = v.substr (col, v.size ()-col);
-          address.m_data[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, v.size () - col);
+          address.m_data[i] = strtoul (tmp.c_str (), 0, 16);
           break;
         }
       else
         {
-          tmp = v.substr (col, next-col);
-          address.m_data[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, next - col);
+          address.m_data[i] = strtoul (tmp.c_str (), 0, 16);
           col = next + 1;
         }
     }

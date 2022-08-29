@@ -26,9 +26,7 @@ NS_OBJECT_ENSURE_REGISTERED (UanMac);
 
 UanMac::UanMac ()
   : m_txModeIndex (0)
-{
-
-}
+{}
 
 TypeId UanMac::GetTypeId (void)
 {
@@ -60,7 +58,7 @@ UanMac::GetAddress (void)
 void
 UanMac::SetAddress (Mac8Address addr)
 {
-  m_address=addr;
+  m_address = addr;
 }
 
 Address

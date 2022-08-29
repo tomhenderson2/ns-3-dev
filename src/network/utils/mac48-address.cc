@@ -48,11 +48,16 @@ static char
 AsciiToLowCase (char c)
 {
   NS_LOG_FUNCTION (c);
-  if (c >= ASCII_a && c <= ASCII_z) {
+  if (c >= ASCII_a && c <= ASCII_z)
+    {
       return c;
-    } else if (c >= ASCII_A && c <= ASCII_Z) {
+    }
+  else if (c >= ASCII_A && c <= ASCII_Z)
+    {
       return c + (ASCII_a - ASCII_A);
-    } else {
+    }
+  else
+    {
       return c;
     }
 }
@@ -268,7 +273,7 @@ std::ostream& operator<< (std::ostream& os, const Mac48Address & address)
 
   os.setf (std::ios::hex, std::ios::basefield);
   os.fill ('0');
-  for (uint8_t i=0; i < 5; i++)
+  for (uint8_t i = 0; i < 5; i++)
     {
       os << std::setw (2) << (uint32_t)ad[i] << ":";
     }
@@ -292,14 +297,14 @@ std::istream& operator>> (std::istream& is, Mac48Address & address)
       next = v.find (":", col);
       if (next == std::string::npos)
         {
-          tmp = v.substr (col, v.size ()-col);
-          address.m_address[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, v.size () - col);
+          address.m_address[i] = strtoul (tmp.c_str (), 0, 16);
           break;
         }
       else
         {
-          tmp = v.substr (col, next-col);
-          address.m_address[i] = strtoul (tmp.c_str(), 0, 16);
+          tmp = v.substr (col, next - col);
+          address.m_address[i] = strtoul (tmp.c_str (), 0, 16);
           col = next + 1;
         }
     }

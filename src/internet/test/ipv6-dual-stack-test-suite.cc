@@ -62,6 +62,7 @@ class DualStackTestCase : public TestCase
 {
 public:
   DualStackTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -200,10 +201,10 @@ DualStackTestCase::SetUpSim ()
   node0 = CreateDualStackNode ();
   node1 = CreateDualStackNode ();
 
-  Ptr<SimpleNetDevice> dev0 = AddSimpleNetDevice(node0, Ipv4Address("10.0.0.1"),
-            Ipv4Mask(0xffffff00), Ipv6Address("2001::1"), Ipv6Prefix(64));
-  Ptr<SimpleNetDevice> dev1 = AddSimpleNetDevice(node1, Ipv4Address("10.0.0.2"),
-            Ipv4Mask(0xffffff00), Ipv6Address("2001::2"), Ipv6Prefix(64));
+  Ptr<SimpleNetDevice> dev0 = AddSimpleNetDevice (node0, Ipv4Address ("10.0.0.1"),
+                                                  Ipv4Mask (0xffffff00), Ipv6Address ("2001::1"), Ipv6Prefix (64));
+  Ptr<SimpleNetDevice> dev1 = AddSimpleNetDevice (node1, Ipv4Address ("10.0.0.2"),
+                                                  Ipv4Mask (0xffffff00), Ipv6Address ("2001::2"), Ipv6Prefix (64));
 
   Ptr<SimpleChannel> channel = CreateObject<SimpleChannel> ();
   dev0->SetChannel (channel);
@@ -274,58 +275,58 @@ DualStackTestCase::DoRun (void)
   uint16_t port4 = 5003;
 
   /* Server 1: listen on 0.0.0.0 for IPv4 connection */
-  server1->Bind (InetSocketAddress(Ipv4Address::GetAny(), port1));
+  server1->Bind (InetSocketAddress (Ipv4Address::GetAny (), port1));
   server1->Listen ();
   server1->SetAcceptCallback (MakeNullCallback<bool, Ptr< Socket >, const Address &> (),
-                 MakeCallback (&DualStackTestCase::ServerHandleConnectionCreated1, this));
+                              MakeCallback (&DualStackTestCase::ServerHandleConnectionCreated1, this));
 
   /* Server 2: listen on 0.0.0.0 for IPv4 connection - should reject IPv6 */
-  server2->Bind (InetSocketAddress(Ipv4Address::GetAny(), port2));
+  server2->Bind (InetSocketAddress (Ipv4Address::GetAny (), port2));
   server2->Listen ();
   server2->SetAcceptCallback (MakeNullCallback<bool, Ptr< Socket >, const Address &> (),
-                 MakeCallback (&DualStackTestCase::ServerHandleConnectionCreated2, this));
+                              MakeCallback (&DualStackTestCase::ServerHandleConnectionCreated2, this));
 
   /* Server 3: listen on :: for IPv4 (mapped into IPv6 address) connection */
-  server3->Bind (Inet6SocketAddress(Ipv6Address::GetAny(), port3));
+  server3->Bind (Inet6SocketAddress (Ipv6Address::GetAny (), port3));
   server3->Listen ();
   server3->SetAcceptCallback (MakeNullCallback<bool, Ptr< Socket >, const Address &> (),
-                 MakeCallback (&DualStackTestCase::ServerHandleConnectionCreated3, this));
+                              MakeCallback (&DualStackTestCase::ServerHandleConnectionCreated3, this));
 
   /* Server 4: listen on :: for IPv6 connection */
-  server4->Bind (Inet6SocketAddress(Ipv6Address::GetAny(), port4));
+  server4->Bind (Inet6SocketAddress (Ipv6Address::GetAny (), port4));
   server4->Listen ();
   server4->SetAcceptCallback (MakeNullCallback<bool, Ptr< Socket >, const Address &> (),
-                 MakeCallback (&DualStackTestCase::ServerHandleConnectionCreated4, this));
+                              MakeCallback (&DualStackTestCase::ServerHandleConnectionCreated4, this));
 
 
   /* Source 1: connect to server 1 via IPv4 */
-  source1->Connect(InetSocketAddress(Ipv4Address("10.0.0.1"), port1));
+  source1->Connect (InetSocketAddress (Ipv4Address ("10.0.0.1"), port1));
 
   /* Source 2: connect to server 2 via IPv6 */
-  source2->Connect(Inet6SocketAddress(Ipv6Address("2001::1"), port2));
+  source2->Connect (Inet6SocketAddress (Ipv6Address ("2001::1"), port2));
 
   /* Source 3: connect to server 3 via IPv4 */
-  source3->Connect(InetSocketAddress(Ipv4Address("10.0.0.1"), port3));
+  source3->Connect (InetSocketAddress (Ipv4Address ("10.0.0.1"), port3));
 
   /* Source 4: connect to server 4 via IPv6 */
-  source4->Connect(Inet6SocketAddress(Ipv6Address("2001::1"), port4));
+  source4->Connect (Inet6SocketAddress (Ipv6Address ("2001::1"), port4));
 
-  Simulator::Run();
+  Simulator::Run ();
 
   /* Server 1: should have connection from Ipv4 address of Node 1 */
-  NS_TEST_EXPECT_MSG_EQ (InetSocketAddress::IsMatchingType(receivedAddr1), true, "Accepted address is of proper type");
-  NS_TEST_EXPECT_MSG_EQ(InetSocketAddress::ConvertFrom(receivedAddr1).GetIpv4 (), Ipv4Address("10.0.0.2"), "Accepted address is correct");
+  NS_TEST_EXPECT_MSG_EQ (InetSocketAddress::IsMatchingType (receivedAddr1), true, "Accepted address is of proper type");
+  NS_TEST_EXPECT_MSG_EQ (InetSocketAddress::ConvertFrom (receivedAddr1).GetIpv4 (), Ipv4Address ("10.0.0.2"), "Accepted address is correct");
 
   /* Server 2: should have no connection */
-  NS_TEST_EXPECT_MSG_EQ(receivedAddr2.IsInvalid(), true, "IPv4 socket correctly ignored IPv6 connection");
+  NS_TEST_EXPECT_MSG_EQ (receivedAddr2.IsInvalid (), true, "IPv4 socket correctly ignored IPv6 connection");
 
   /* Server 3: should have connection from Ipv4-mapped IPv6 address of Node 1 */
-  NS_TEST_EXPECT_MSG_EQ (Inet6SocketAddress::IsMatchingType(receivedAddr3), true, "Accepted address is of proper type");
-  NS_TEST_EXPECT_MSG_EQ(Inet6SocketAddress::ConvertFrom(receivedAddr3).GetIpv6 (), Ipv6Address("::ffff:0a00:0002"), "Accepted address is correct");
+  NS_TEST_EXPECT_MSG_EQ (Inet6SocketAddress::IsMatchingType (receivedAddr3), true, "Accepted address is of proper type");
+  NS_TEST_EXPECT_MSG_EQ (Inet6SocketAddress::ConvertFrom (receivedAddr3).GetIpv6 (), Ipv6Address ("::ffff:0a00:0002"), "Accepted address is correct");
 
   /* Server 4: should have connection from IPv6 address of Node 1 */
-  NS_TEST_EXPECT_MSG_EQ (Inet6SocketAddress::IsMatchingType(receivedAddr4), true, "Accepted address is of proper type");
-  NS_TEST_EXPECT_MSG_EQ(Inet6SocketAddress::ConvertFrom(receivedAddr4).GetIpv6 (), Ipv6Address("2001::2"), "Accepted address is correct");
+  NS_TEST_EXPECT_MSG_EQ (Inet6SocketAddress::IsMatchingType (receivedAddr4), true, "Accepted address is of proper type");
+  NS_TEST_EXPECT_MSG_EQ (Inet6SocketAddress::ConvertFrom (receivedAddr4).GetIpv6 (), Ipv6Address ("2001::2"), "Accepted address is correct");
 }
 
 void
@@ -346,7 +347,7 @@ public:
   Ipv6DualStackTestSuite ()
     : TestSuite ("ipv6-dual-stack", UNIT)
   {
-    AddTestCase (new DualStackTestCase(), TestCase::QUICK);
+    AddTestCase (new DualStackTestCase (), TestCase::QUICK);
   }
 };
 

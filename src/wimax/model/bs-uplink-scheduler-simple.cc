@@ -68,18 +68,16 @@ UplinkSchedulerSimple::~UplinkSchedulerSimple (void)
 
 void
 UplinkSchedulerSimple::InitOnce ()
-{
-
-}
+{}
 
 TypeId
 UplinkSchedulerSimple::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UplinkSchedulerSimple")
     .SetParent<UplinkScheduler> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<UplinkSchedulerSimple> ()
-    ;
+  ;
   return tid;
 }
 
@@ -521,53 +519,53 @@ UplinkSchedulerSimple::SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *servic
 
   switch (serviceFlow->GetSchedulingType ())
     {
-    case ServiceFlow::SF_TYPE_UGS:
-      {
-        if (serviceFlow->GetIsMulticast () == true)
-          {
-            modulation = serviceFlow->GetModulation ();
-          }
-        else
-          {
-            modulation = ssRecord->GetModulationType ();
-          }
-        uint32_t grantSize = GetBs ()->GetPhy ()->GetNrSymbols (bytesPerFrame, modulation);
-        serviceFlow->GetRecord ()->SetGrantSize (grantSize);
+      case ServiceFlow::SF_TYPE_UGS:
+        {
+          if (serviceFlow->GetIsMulticast () == true)
+            {
+              modulation = serviceFlow->GetModulation ();
+            }
+          else
+            {
+              modulation = ssRecord->GetModulationType ();
+            }
+          uint32_t grantSize = GetBs ()->GetPhy ()->GetNrSymbols (bytesPerFrame, modulation);
+          serviceFlow->GetRecord ()->SetGrantSize (grantSize);
 
-        uint32_t toleratedJitter = serviceFlow->GetToleratedJitter ();
+          uint32_t toleratedJitter = serviceFlow->GetToleratedJitter ();
 
-        if (toleratedJitter > frameDurationMSec)
-          {
-            delayNrFrames = (uint8_t)(toleratedJitter / frameDurationMSec);
-          }
+          if (toleratedJitter > frameDurationMSec)
+            {
+              delayNrFrames = (uint8_t)(toleratedJitter / frameDurationMSec);
+            }
 
-        uint16_t interval = delayNrFrames * frameDurationMSec;
-        serviceFlow->SetUnsolicitedGrantInterval (interval);
-      }
-      break;
-    case ServiceFlow::SF_TYPE_RTPS:
-      {
-        if (serviceFlow->GetSduSize () > bytesPerFrame)
-          {
-            delayNrFrames = (uint8_t)(serviceFlow->GetSduSize () / bytesPerFrame);
-          }
+          uint16_t interval = delayNrFrames * frameDurationMSec;
+          serviceFlow->SetUnsolicitedGrantInterval (interval);
+        }
+        break;
+      case ServiceFlow::SF_TYPE_RTPS:
+        {
+          if (serviceFlow->GetSduSize () > bytesPerFrame)
+            {
+              delayNrFrames = (uint8_t)(serviceFlow->GetSduSize () / bytesPerFrame);
+            }
 
-        uint16_t interval = delayNrFrames * frameDurationMSec;
-        serviceFlow->SetUnsolicitedPollingInterval (interval);
-      }
-      break;
-    case ServiceFlow::SF_TYPE_NRTPS:
-      {
-        // no real-time guarantees are given to NRTPS, serviced based on available bandwidth
-      }
-      break;
-    case ServiceFlow::SF_TYPE_BE:
-      {
-        // no real-time guarantees are given to BE, serviced based on available bandwidth
-      }
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid scheduling type");
+          uint16_t interval = delayNrFrames * frameDurationMSec;
+          serviceFlow->SetUnsolicitedPollingInterval (interval);
+        }
+        break;
+      case ServiceFlow::SF_TYPE_NRTPS:
+        {
+          // no real-time guarantees are given to NRTPS, serviced based on available bandwidth
+        }
+        break;
+      case ServiceFlow::SF_TYPE_BE:
+        {
+          // no real-time guarantees are given to BE, serviced based on available bandwidth
+        }
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid scheduling type");
     }
 }
 

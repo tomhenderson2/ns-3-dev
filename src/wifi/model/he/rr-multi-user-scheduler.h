@@ -149,7 +149,7 @@ private:
   /**
    * Information stored for candidate stations
    */
-  typedef std::pair<std::list<MasterInfo>::iterator, Ptr<const WifiMacQueueItem>> CandidateInfo;
+  typedef std::pair<std::list<MasterInfo>::iterator, Ptr<const WifiMacQueueItem> > CandidateInfo;
 
   uint8_t m_nStations;                                  //!< Number of stations/slots to fill
   bool m_enableTxopSharing;                             //!< allow A-MPDUs of different TIDs in a DL MU PPDU
@@ -158,7 +158,7 @@ private:
   bool m_enableBsrp;                                    //!< send a BSRP before an UL MU transmission
   bool m_useCentral26TonesRus;                          //!< whether to allocate central 26-tone RUs
   uint32_t m_ulPsduSize;                                //!< the size in byte of the solicited PSDU
-  std::map<AcIndex, std::list<MasterInfo>> m_staListDl; //!< Per-AC list of stations (next to serve for DL first)
+  std::map<AcIndex, std::list<MasterInfo> > m_staListDl; //!< Per-AC list of stations (next to serve for DL first)
   std::list<MasterInfo> m_staListUl;                    //!< List of stations to serve for UL
   std::list<CandidateInfo> m_candidates;                //!< Candidate stations for MU TX
   Time m_maxCredits;                                    //!< Max amount of credits a station can have

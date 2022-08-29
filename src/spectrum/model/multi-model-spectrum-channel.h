@@ -125,7 +125,6 @@ public:
   virtual std::size_t GetNDevices (void) const;
   virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
 
-
 protected:
   void DoDispose ();
 

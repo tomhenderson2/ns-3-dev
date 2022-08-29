@@ -62,9 +62,9 @@ AsciiToIpv4Host (char const *address)
         }
       ptr++;
       NS_ASSERT_MSG (*ptr != ASCII_DOT, "Error, can not build an IPv4 address from an invalid string: " << address);
-      numberOfDots ++;
+      numberOfDots++;
     }
-  NS_ASSERT_MSG (*(ptr-1) != ASCII_DOT, "Error, can not build an IPv4 address from an invalid string: " << address);
+  NS_ASSERT_MSG (*(ptr - 1) != ASCII_DOT, "Error, can not build an IPv4 address from an invalid string: " << address);
   NS_ASSERT_MSG (numberOfDots == 3, "Error, can not build an IPv4 address from an invalid string: " << address);
 
   return host;
@@ -113,9 +113,12 @@ bool
 Ipv4Mask::IsMatch (Ipv4Address a, Ipv4Address b) const
 {
   NS_LOG_FUNCTION (this << a << b);
-  if ((a.Get () & m_mask) == (b.Get () & m_mask)) {
+  if ((a.Get () & m_mask) == (b.Get () & m_mask))
+    {
       return true;
-    } else {
+    }
+  else
+    {
       return false;
     }
 }

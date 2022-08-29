@@ -33,7 +33,7 @@ namespace ns3 {
  * \brief Creates a LiIonEnergySource  object.
  *
  */
-class LiIonEnergySourceHelper: public EnergySourceHelper
+class LiIonEnergySourceHelper : public EnergySourceHelper
 {
 public:
   LiIonEnergySourceHelper ();

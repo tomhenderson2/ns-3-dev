@@ -134,7 +134,7 @@ GlobalRoutingLinkRecord::SetMetric (uint16_t metric)
 //
 // ---------------------------------------------------------------------------
 
-GlobalRoutingLSA::GlobalRoutingLSA()
+GlobalRoutingLSA::GlobalRoutingLSA ()
   :
     m_lsType (GlobalRoutingLSA::Unknown),
     m_linkStateId ("0.0.0.0"),
@@ -217,7 +217,7 @@ GlobalRoutingLSA::CopyLinkRecords (const GlobalRoutingLSA& lsa)
   m_attachedRouters = lsa.m_attachedRouters;
 }
 
-GlobalRoutingLSA::~GlobalRoutingLSA()
+GlobalRoutingLSA::~GlobalRoutingLSA ()
 {
   NS_LOG_FUNCTION (this);
   ClearLinkRecords ();
@@ -667,8 +667,8 @@ GlobalRouter::DiscoverLSAs ()
       bool isForwarding = false;
       for (uint32_t j = 0; j < ipv4Local->GetNInterfaces (); ++j )
         {
-          if (ipv4Local->GetNetDevice (j) == ndLocal && ipv4Local->IsUp (j) &&
-              ipv4Local->IsForwarding (j))
+          if (ipv4Local->GetNetDevice (j) == ndLocal && ipv4Local->IsUp (j)
+              && ipv4Local->IsForwarding (j))
             {
               isForwarding = true;
               break;
@@ -1401,12 +1401,12 @@ GlobalRouter::FindDesignatedRouterForLink (Ptr<NetDevice> ndLocal) const
           // to us, go ahead and process it. If we have already processed it,
           // move to the next
           //
-          if(BridgeHasAlreadyBeenVisited(bnd))
+          if (BridgeHasAlreadyBeenVisited (bnd))
             {
               NS_ABORT_MSG ("ERROR: L2 forwarding loop detected!");
             }
 
-          MarkBridgeAsVisited(bnd);
+          MarkBridgeAsVisited (bnd);
 
           NS_LOG_LOGIC ("Looking through bridge ports of bridge net device " << bnd);
           for (uint32_t j = 0; j < bnd->GetNBridgePorts (); ++j)
@@ -1523,12 +1523,12 @@ GlobalRouter::AnotherRouterOnLink (Ptr<NetDevice> nd) const
           // to us, go ahead and process it. If we have already processed it,
           // move to the next
           //
-          if(BridgeHasAlreadyBeenVisited(bnd))
+          if (BridgeHasAlreadyBeenVisited (bnd))
             {
               NS_ABORT_MSG ("ERROR: L2 forwarding loop detected!");
             }
 
-          MarkBridgeAsVisited(bnd);
+          MarkBridgeAsVisited (bnd);
 
           NS_LOG_LOGIC ("Looking through bridge ports of bridge net device " << bnd);
           for (uint32_t j = 0; j < bnd->GetNBridgePorts (); ++j)
@@ -1806,7 +1806,7 @@ GlobalRouter::NetDeviceIsBridged (Ptr<NetDevice> nd) const
 void
 GlobalRouter::ClearBridgesVisited (void) const
 {
-  m_bridgesVisited.clear();
+  m_bridgesVisited.clear ();
 }
 
 //

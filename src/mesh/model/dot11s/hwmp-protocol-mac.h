@@ -57,7 +57,8 @@ public:
   bool Receive (Ptr<Packet> packet, const WifiMacHeader & header);
   bool UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader & header, Mac48Address from, Mac48Address to);
   // Update beacon is empty, because HWMP does not know anything about beacons
-  void UpdateBeacon (MeshWifiBeacon & beacon) const {};
+  void UpdateBeacon (MeshWifiBeacon & beacon) const
+  {}
   int64_t AssignStreams (int64_t stream);
 
 private:
@@ -128,6 +129,7 @@ private:
   void Report (std::ostream & os) const;
   /// Reset statistics
   void ResetStats ();
+
 private:
   Ptr<MeshWifiInterfaceMac> m_parent; ///< parent
   uint32_t m_ifIndex; ///< IF index
@@ -143,7 +145,8 @@ private:
   ///@{
   EventId m_perrTimer;
   /// MyPerr structure
-  struct MyPerr {
+  struct MyPerr
+  {
     std::vector<HwmpProtocol::FailedDestination> destinations; ///< destinations
     std::vector<Mac48Address> receivers; ///< receivers
   };

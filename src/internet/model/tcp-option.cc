@@ -38,12 +38,10 @@ NS_OBJECT_ENSURE_REGISTERED (TcpOption);
 
 
 TcpOption::TcpOption ()
-{
-}
+{}
 
 TcpOption::~TcpOption ()
-{
-}
+{}
 
 TypeId
 TcpOption::GetTypeId (void)
@@ -100,15 +98,15 @@ TcpOption::IsKindKnown (uint8_t kind)
 {
   switch (kind)
     {
-    case END:
-    case NOP:
-    case MSS:
-    case WINSCALE:
-    case SACKPERMITTED:
-    case SACK:
-    case TS:
-      // Do not add UNKNOWN here
-      return true;
+      case END:
+      case NOP:
+      case MSS:
+      case WINSCALE:
+      case SACKPERMITTED:
+      case SACK:
+      case TS:
+        // Do not add UNKNOWN here
+        return true;
     }
 
   return false;
@@ -124,8 +122,7 @@ TcpOptionUnknown::TcpOptionUnknown ()
 }
 
 TcpOptionUnknown::~TcpOptionUnknown ()
-{
-}
+{}
 
 TypeId
 TcpOptionUnknown::GetTypeId (void)

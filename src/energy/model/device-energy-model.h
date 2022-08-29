@@ -109,7 +109,6 @@ public:
    */
   virtual void HandleEnergyChanged (void) = 0;
 
-
 private:
   /**
    * \returns 0.0 as the current value, in Ampere.

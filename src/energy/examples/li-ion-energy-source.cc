@@ -48,7 +48,7 @@ static void
 PrintCellInfo (Ptr<LiIonEnergySource> es)
 {
   std::cout << "At " << Simulator::Now ().As (Time::S) << " Cell voltage: " << es->GetSupplyVoltage () << " V Remaining Capacity: " <<
-  es->GetRemainingEnergy () / (3.6 * 3600) << " Ah" << std::endl;
+    es->GetRemainingEnergy () / (3.6 * 3600) << " Ah" << std::endl;
 
   if (!Simulator::IsFinished ())
     {
@@ -64,7 +64,7 @@ main (int argc, char **argv)
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
 
-    // uncomment below to see the energy consumption details
+  // uncomment below to see the energy consumption details
   // LogComponentEnable ("LiIonEnergySource", LOG_LEVEL_DEBUG);
 
   Ptr<Node> node = CreateObject<Node> ();

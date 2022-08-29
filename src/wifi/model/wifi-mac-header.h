@@ -591,7 +591,6 @@ public:
    */
   typedef void (* TracedCallback)(const WifiMacHeader &header);
 
-
 private:
   /**
    * Return the raw Frame Control field.

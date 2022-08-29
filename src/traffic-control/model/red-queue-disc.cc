@@ -75,7 +75,7 @@ TypeId RedQueueDisc::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RedQueueDisc")
     .SetParent<QueueDisc> ()
-    .SetGroupName("TrafficControl")
+    .SetGroupName ("TrafficControl")
     .AddConstructor<RedQueueDisc> ()
     .AddAttribute ("MeanPktSize",
                    "Average of packet size",
@@ -375,8 +375,8 @@ RedQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
   uint32_t dropType = DTYPE_NONE;
   if (m_qAvg >= m_minTh && nQueued > 1)
     {
-      if ((!m_isGentle && m_qAvg >= m_maxTh) ||
-          (m_isGentle && m_qAvg >= 2 * m_maxTh))
+      if ((!m_isGentle && m_qAvg >= m_maxTh)
+          || (m_isGentle && m_qAvg >= 2 * m_maxTh))
         {
           NS_LOG_DEBUG ("adding DROP FORCED MARK");
           dropType = DTYPE_FORCED;
@@ -480,7 +480,7 @@ RedQueueDisc::InitializeParams (void)
       m_minTh = 5.0;
 
       // set m_minTh to max(m_minTh, targetqueue/2.0) [Ref: http://www.icir.org/floyd/papers/adaptiveRed.pdf]
-      double targetqueue = m_targetDelay.GetSeconds() * m_ptc;
+      double targetqueue = m_targetDelay.GetSeconds () * m_ptc;
 
       if (m_minTh < targetqueue / 2.0 )
         {
@@ -557,7 +557,7 @@ RedQueueDisc::InitializeParams (void)
       // Set bottom to at most 1/W, where W is the delay-bandwidth
       // product in packets for a connection.
       // So W = m_linkBandwidth.GetBitRate () / (8.0 * m_meanPktSize * m_rtt.GetSeconds())
-      double bottom1 = (8.0 * m_meanPktSize * m_rtt.GetSeconds()) / m_linkBandwidth.GetBitRate();
+      double bottom1 = (8.0 * m_meanPktSize * m_rtt.GetSeconds ()) / m_linkBandwidth.GetBitRate ();
       if (bottom1 < m_bottom)
         {
           m_bottom = bottom1;

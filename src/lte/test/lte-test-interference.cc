@@ -46,7 +46,7 @@ NS_LOG_COMPONENT_DEFINE ("LteInterferenceTest");
 
 void
 LteTestDlSchedulingCallback (LteInterferenceTestCase *testcase, std::string path,
-		                     DlSchedulingCallbackInfo dlInfo)
+                             DlSchedulingCallbackInfo dlInfo)
 {
   testcase->DlScheduling (dlInfo);
 }
@@ -102,12 +102,10 @@ LteInterferenceTestCase::LteInterferenceTestCase (std::string name, double d1, d
     m_expectedUlSinrDb (10 * std::log10 (ulSinr)),
     m_dlMcs (dlMcs),
     m_ulMcs (ulMcs)
-{
-}
+{}
 
 LteInterferenceTestCase::~LteInterferenceTestCase ()
-{
-}
+{}
 
 void
 LteInterferenceTestCase::DoRun (void)

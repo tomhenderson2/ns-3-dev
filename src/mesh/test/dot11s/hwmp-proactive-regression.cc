@@ -46,8 +46,7 @@ HwmpProactiveRegressionTest::HwmpProactiveRegressionTest () : TestCase ("HWMP pr
                                                               m_nodes (0),
                                                               m_time (Seconds (5)),
                                                               m_sentPktsCounter (0)
-{
-}
+{}
 
 HwmpProactiveRegressionTest::~HwmpProactiveRegressionTest ()
 {
@@ -157,7 +156,7 @@ HwmpProactiveRegressionTest::SendData (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounter < 300))
     {
       socket->Send (Create<Packet> (100));
-      m_sentPktsCounter ++;
+      m_sentPktsCounter++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0.5),
                                       &HwmpProactiveRegressionTest::SendData, this, socket);
     }
@@ -183,6 +182,5 @@ HwmpProactiveRegressionTest::HandleReadClient (Ptr<Socket> socket)
   Ptr<Packet> packet;
   Address from;
   while ((packet = socket->RecvFrom (from)))
-    {
-    }
+    {}
 }

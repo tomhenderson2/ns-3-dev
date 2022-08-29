@@ -49,12 +49,10 @@ private:
 
 DsaRequestTestCase::DsaRequestTestCase ()
   : TestCase ("Test the DSA request messages")
-{
-}
+{}
 
 DsaRequestTestCase::~DsaRequestTestCase ()
-{
-}
+{}
 
 void
 DsaRequestTestCase::DoRun (void)

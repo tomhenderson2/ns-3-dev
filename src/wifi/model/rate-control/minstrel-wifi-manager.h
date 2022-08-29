@@ -260,7 +260,7 @@ private:
   WifiTxVector DoGetRtsTxVector (WifiRemoteStation *station) override;
 
   bool DoNeedRetransmission (WifiRemoteStation *st,
-                                 Ptr<const Packet> packet, bool normally) override;
+                             Ptr<const Packet> packet, bool normally) override;
 
 
   /**

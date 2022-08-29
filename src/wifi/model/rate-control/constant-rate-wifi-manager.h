@@ -43,7 +43,6 @@ public:
   ConstantRateWifiManager ();
   virtual ~ConstantRateWifiManager ();
 
-
 private:
   WifiRemoteStation* DoCreateStation (void) const override;
   void DoReportRxOk (WifiRemoteStation *station,

@@ -24,11 +24,9 @@
 namespace ns3 {
 namespace dot11s {
 IePerr::IePerr ()
-{
-}
+{}
 IePerr::~IePerr ()
-{
-}
+{}
 WifiInformationElementId
 IePerr::ElementId () const
 {
@@ -91,7 +89,7 @@ IePerr::GetInformationFieldSize () const
     + 1   //NumOfDests
     + 1  * m_addressUnits.size () //ModeFlags
     + (6 + 4) * m_addressUnits.size ()
-    + 2* m_addressUnits.size (); // Reason Code
+    + 2 * m_addressUnits.size (); // Reason Code
   return retval;
 }
 
@@ -105,7 +103,7 @@ IePerr::AddAddressUnit (HwmpProtocol::FailedDestination unit)
           return;
         }
     }
- if ((m_addressUnits.size () + 1) * 13 + 2 > 255)
+  if ((m_addressUnits.size () + 1) * 13 + 2 > 255)
     {
       return;
     }

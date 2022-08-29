@@ -49,12 +49,10 @@ public:
 
 Ipv6L3ProtocolTestCase::Ipv6L3ProtocolTestCase () :
   TestCase ("Verify the IPv6 layer 3 protocol")
-{
-}
+{}
 
 Ipv6L3ProtocolTestCase::~Ipv6L3ProtocolTestCase ()
-{
-}
+{}
 
 void
 Ipv6L3ProtocolTestCase::DoRun ()
@@ -99,14 +97,14 @@ Ipv6L3ProtocolTestCase::DoRun ()
                          "interface has always a link-local address"); /* interface has always a link-local address */
 
   Ipv6InterfaceAddress ifaceAddr1 = Ipv6InterfaceAddress (
-      "2001:1234:5678:9000::1", Ipv6Prefix (64));
+    "2001:1234:5678:9000::1", Ipv6Prefix (64));
   interface->AddAddress (ifaceAddr1);
   Ipv6InterfaceAddress ifaceAddr2 = Ipv6InterfaceAddress (
-      "2001:ffff:5678:9000::1", Ipv6Prefix (64));
+    "2001:ffff:5678:9000::1", Ipv6Prefix (64));
   interface->AddAddress (ifaceAddr2);
 
   Ipv6InterfaceAddress ifaceAddr3 = Ipv6InterfaceAddress (
-      "2001:ffff:5678:9001::2", Ipv6Prefix (64));
+    "2001:ffff:5678:9001::2", Ipv6Prefix (64));
   interface2->AddAddress (ifaceAddr3);
 
   uint32_t num = interface->GetNAddresses ();
@@ -156,14 +154,14 @@ Ipv6L3ProtocolTestCase::DoRun ()
   /* Test Ipv6Address::RemoveAddress(index, address) */
   index = ipv6->GetInterfaceForAddress ("2001:ffff:5678:9001::2");
   bool result = ipv6->RemoveAddress (index, Ipv6Address
-                                     ("2001:ffff:5678:9001::2"));
+                                       ("2001:ffff:5678:9001::2"));
   NS_TEST_ASSERT_MSG_EQ (result, true, "Unable to remove Address??");
   num = interface2->GetNAddresses ();
   NS_TEST_ASSERT_MSG_EQ (num, 1, "Number of addresses should be 1??");
 
   /* Remove a non-existent Address */
   result = ipv6->RemoveAddress (index, Ipv6Address
-                                ("2001:ffff:5678:9001::2"));
+                                  ("2001:ffff:5678:9001::2"));
   NS_TEST_ASSERT_MSG_EQ (result, false, "Removed Non-existent address??");
   num = interface2->GetNAddresses ();
   NS_TEST_ASSERT_MSG_EQ (num, 1, "Number of addresses should be 1??");

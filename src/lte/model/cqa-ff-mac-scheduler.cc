@@ -71,7 +71,7 @@ struct qos_rb_and_CQI_assigned_to_lc
  */
 bool CQIValueDescComparator (uint8_t key1, uint8_t key2)
 {
-  return key1>key2;
+  return key1 > key2;
 }
 
 /**
@@ -82,7 +82,7 @@ bool CQIValueDescComparator (uint8_t key1, uint8_t key2)
  */
 bool CqaGroupDescComparator (int key1, int key2)
 {
-  return key1>key2;
+  return key1 > key2;
 }
 
 /// CQI value typedef
@@ -93,21 +93,21 @@ typedef int RBG_index;
 typedef int HOL_group;
 
 /// CQI value map typedef
-typedef std::map<CQI_value,LteFlowId_t,bool(*)(uint8_t,uint8_t)> t_map_CQIToUE; //sorted
+typedef std::map<CQI_value,LteFlowId_t,bool (*)(uint8_t,uint8_t)> t_map_CQIToUE; //sorted
 /// RBG index map typedef
 typedef std::map<RBG_index,t_map_CQIToUE> t_map_RBGToCQIsSorted;
 /// HOL group map typedef
 typedef std::map<HOL_group,t_map_RBGToCQIsSorted> t_map_HOLGroupToRBGs;
 
 /// CQI value map iterator typedef
-typedef std::map<CQI_value,LteFlowId_t,bool(*)(uint8_t,uint8_t)>::iterator t_it_CQIToUE; //sorted
+typedef std::map<CQI_value,LteFlowId_t,bool (*)(uint8_t,uint8_t)>::iterator t_it_CQIToUE; //sorted
 /// RBG index map iterator typedef
 typedef std::map<RBG_index,t_map_CQIToUE>::iterator t_it_RBGToCQIsSorted;
 /// HOL group map iterator typedef
 typedef std::map<HOL_group,t_map_RBGToCQIsSorted>::iterator t_it_HOLGroupToRBGs;
 
 /// HOL group map typedef
-typedef std::multimap<HOL_group,std::set<LteFlowId_t>,bool(*)(int,int)> t_map_HOLgroupToUEs;
+typedef std::multimap<HOL_group,std::set<LteFlowId_t>,bool (*)(int,int)> t_map_HOLgroupToUEs;
 /// HOL group multi map iterator typedef
 typedef std::map<HOL_group,std::set<LteFlowId_t> >::iterator t_it_HOLgroupToUEs;
 
@@ -123,15 +123,15 @@ typedef std::map<HOL_group,std::set<LteFlowId_t> >::iterator t_it_HOLgroupToUEs;
  */
 bool CqaKeyDescComparator (uint16_t key1, uint16_t key2)
 {
-  return key1>key2;
+  return key1 > key2;
 }
 
 
 CqaFfMacScheduler::CqaFfMacScheduler ()
   :   m_cschedSapUser (0),
-    m_schedSapUser (0),
-    m_timeWindow (99.0),
-    m_nextRntiUl (0)
+      m_schedSapUser (0),
+      m_timeWindow (99.0),
+      m_nextRntiUl (0)
 {
   m_amc = CreateObject <LteAmc> ();
   m_cschedSapProvider = new MemberCschedSapProvider<CqaFfMacScheduler> (this);
@@ -166,7 +166,7 @@ CqaFfMacScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::CqaFfMacScheduler")
     .SetParent<FfMacScheduler> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<CqaFfMacScheduler>()
     .AddAttribute ("CqiTimerThreshold",
                    "The number of TTIs a CQI is valid (default 1000 - 1 sec.)",
@@ -287,14 +287,14 @@ CqaFfMacScheduler::DoCschedLcConfigReq (const struct FfMacCschedSapProvider::Csc
 {
   NS_LOG_FUNCTION (this << " New LC, rnti: "  << params.m_rnti);
 
-  NS_LOG_FUNCTION ("LC configuration. Number of LCs:"<<params.m_logicalChannelConfigList.size ());
+  NS_LOG_FUNCTION ("LC configuration. Number of LCs:" << params.m_logicalChannelConfigList.size ());
 
   // m_reconfigureFlat indicates if this is a reconfiguration or new UE is added, table  4.1.5 in LTE MAC scheduler specification
   if (params.m_reconfigureFlag)
     {
       std::vector <struct LogicalChannelConfigListElement_s>::const_iterator lcit;
 
-      for(lcit = params.m_logicalChannelConfigList.begin (); lcit!= params.m_logicalChannelConfigList.end (); lcit++)
+      for (lcit = params.m_logicalChannelConfigList.begin (); lcit != params.m_logicalChannelConfigList.end (); lcit++)
         {
           LteFlowId_t flowid = LteFlowId_t (params.m_rnti,lcit->m_logicalChannelIdentity);
 
@@ -316,7 +316,7 @@ CqaFfMacScheduler::DoCschedLcConfigReq (const struct FfMacCschedSapProvider::Csc
       for (lcit = params.m_logicalChannelConfigList.begin (); lcit != params.m_logicalChannelConfigList.end (); lcit++)
         {
           LteFlowId_t flowId = LteFlowId_t (params.m_rnti,lcit->m_logicalChannelIdentity);
-          m_ueLogicalChannelsConfigList.insert (std::pair<LteFlowId_t, LogicalChannelConfigListElement_s>(flowId,*lcit));
+          m_ueLogicalChannelsConfigList.insert (std::pair<LteFlowId_t, LogicalChannelConfigListElement_s> (flowId,*lcit));
         }
     }
 
@@ -374,7 +374,7 @@ CqaFfMacScheduler::DoCschedLcReleaseReq (const struct FfMacCschedSapProvider::Cs
       LteFlowId_t flowId = LteFlowId_t (params.m_rnti, *it);
 
       // find the logical channel with the same Logical Channel Identity in the current list, release it
-      if (m_ueLogicalChannelsConfigList.find (flowId)!= m_ueLogicalChannelsConfigList.end ())
+      if (m_ueLogicalChannelsConfigList.find (flowId) != m_ueLogicalChannelsConfigList.end ())
         {
           m_ueLogicalChannelsConfigList.erase (flowId);
         }
@@ -388,7 +388,7 @@ CqaFfMacScheduler::DoCschedLcReleaseReq (const struct FfMacCschedSapProvider::Cs
     {
       std::map<LteFlowId_t, FfMacSchedSapProvider::SchedDlRlcBufferReqParameters>::iterator it = m_rlcBufferReq.begin ();
       std::map<LteFlowId_t, FfMacSchedSapProvider::SchedDlRlcBufferReqParameters>::iterator temp;
-      while (it!=m_rlcBufferReq.end ())
+      while (it != m_rlcBufferReq.end ())
         {
           if (((*it).first.m_rnti == params.m_rnti) && ((*it).first.m_lcId == params.m_logicalChannelIdentity.at (i)))
             {
@@ -410,11 +410,11 @@ CqaFfMacScheduler::DoCschedUeReleaseReq (const struct FfMacCschedSapProvider::Cs
 {
   NS_LOG_FUNCTION (this);
 
-  for (int i=0; i < MAX_LC_LIST; i++)
+  for (int i = 0; i < MAX_LC_LIST; i++)
     {
       LteFlowId_t flowId = LteFlowId_t (params.m_rnti,i);
       // find the logical channel with the same Logical Channel Identity in the current list, release it
-      if (m_ueLogicalChannelsConfigList.find (flowId)!= m_ueLogicalChannelsConfigList.end ())
+      if (m_ueLogicalChannelsConfigList.find (flowId) != m_ueLogicalChannelsConfigList.end ())
         {
           m_ueLogicalChannelsConfigList.erase (flowId);
         }
@@ -434,7 +434,7 @@ CqaFfMacScheduler::DoCschedUeReleaseReq (const struct FfMacCschedSapProvider::Cs
   m_ceBsrRxed.erase (params.m_rnti);
   std::map<LteFlowId_t, FfMacSchedSapProvider::SchedDlRlcBufferReqParameters>::iterator it = m_rlcBufferReq.begin ();
   std::map<LteFlowId_t, FfMacSchedSapProvider::SchedDlRlcBufferReqParameters>::iterator temp;
-  while (it!=m_rlcBufferReq.end ())
+  while (it != m_rlcBufferReq.end ())
     {
       if ((*it).first.m_rnti == params.m_rnti)
         {
@@ -657,7 +657,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
   std::map <uint16_t, std::multimap <uint8_t, qos_rb_and_CQI_assigned_to_lc> > allocationMapPerRntiPerLCId;
   std::map <uint16_t, std::multimap <uint8_t, qos_rb_and_CQI_assigned_to_lc> >::iterator itMap;
   allocationMapPerRntiPerLCId.clear ();
-  bool(*key_function_pointer_groups)(int,int) = CqaGroupDescComparator;
+  bool (*key_function_pointer_groups)(int,int) = CqaGroupDescComparator;
   t_map_HOLgroupToUEs map_GBRHOLgroupToUE (key_function_pointer_groups);
   t_map_HOLgroupToUEs map_nonGBRHOLgroupToUE (key_function_pointer_groups);
   int grouping_parameter = 1000;
@@ -1026,7 +1026,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
                     }
                   else
                     { // if no retx needed on layer j, push an RlcPduListElement_s object with m_size=0 to keep the size of rlcPduListPerLc vector = 2 in case of MIMO
-                      NS_LOG_INFO (" layer " << (uint16_t)j << " tb size "<<dci.m_tbsSize.at (j));
+                      NS_LOG_INFO (" layer " << (uint16_t)j << " tb size " << dci.m_tbsSize.at (j));
                       RlcPduListElement_s emptyElement;
                       emptyElement.m_logicalChannelIdentity = (*itRlcPdu).second.at (j).at (dci.m_harqProcess).at (k).m_logicalChannelIdentity;
                       emptyElement.m_size = 0;
@@ -1044,7 +1044,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
           (*itHarq).second.at (harqId).m_rv = dci.m_rv;
           // refresh timer
           std::map <uint16_t, DlHarqProcessesTimer_t>::iterator itHarqTimer = m_dlHarqProcessesTimer.find (rnti);
-          if (itHarqTimer== m_dlHarqProcessesTimer.end ())
+          if (itHarqTimer == m_dlHarqProcessesTimer.end ())
             {
               NS_FATAL_ERROR ("Unable to find HARQ timer for RNTI " << (uint16_t)rnti);
             }
@@ -1107,8 +1107,10 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
 
 
       std::map <LteFlowId_t, FfMacSchedSapProvider::SchedDlRlcBufferReqParameters>::iterator itRlcBufferReq = m_rlcBufferReq.find (itLogicalChannels->first);
-      if (itRlcBufferReq==m_rlcBufferReq.end ())
-        continue;
+      if (itRlcBufferReq == m_rlcBufferReq.end ())
+        {
+          continue;
+        }
 
       int group = -1;
       int delay = 0;
@@ -1116,46 +1118,47 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
       if (itRlcBufferReq->second.m_rlcRetransmissionQueueSize > 0)
         {
           delay = itRlcBufferReq->second.m_rlcRetransmissionHolDelay;
-          group = delay/grouping_parameter;
+          group = delay / grouping_parameter;
         }
       else if  (itRlcBufferReq->second.m_rlcTransmissionQueueSize > 0)
         {
           delay = itRlcBufferReq->second.m_rlcTransmissionQueueHolDelay;
-          group = delay/grouping_parameter;
+          group = delay / grouping_parameter;
         }
       else
         {
           continue;
         }
 
-      UEtoHOL.insert (std::pair<LteFlowId_t,int>(itLogicalChannels->first,delay));
+      UEtoHOL.insert (std::pair<LteFlowId_t,int> (itLogicalChannels->first,delay));
 
       if (itLogicalChannels->second.m_qosBearerType == itLogicalChannels->second.QBT_NON_GBR )
         {
-          if (map_nonGBRHOLgroupToUE.count (group)==0)
+          if (map_nonGBRHOLgroupToUE.count (group) == 0)
             {
               std::set<LteFlowId_t> v;
               v.insert (itRlcBufferReq->first);
-              map_nonGBRHOLgroupToUE.insert (std::pair<int,std::set<LteFlowId_t> >(group,v));
+              map_nonGBRHOLgroupToUE.insert (std::pair<int,std::set<LteFlowId_t> > (group,v));
             }
           else
             {
               map_nonGBRHOLgroupToUE.find (group)->second.insert (itRlcBufferReq->first);
             }
         }
-      else if (itLogicalChannels->second.m_qosBearerType == itLogicalChannels->second.QBT_GBR) {
-          if (map_GBRHOLgroupToUE.count (group)==0)
+      else if (itLogicalChannels->second.m_qosBearerType == itLogicalChannels->second.QBT_GBR)
+        {
+          if (map_GBRHOLgroupToUE.count (group) == 0)
             {
               std::set<LteFlowId_t> v;
               v.insert (itRlcBufferReq->first);
-              map_GBRHOLgroupToUE.insert (std::pair<int,std::set<LteFlowId_t> >(group,v));
+              map_GBRHOLgroupToUE.insert (std::pair<int,std::set<LteFlowId_t> > (group,v));
             }
           else
             {
               map_GBRHOLgroupToUE.find (group)->second.insert (itRlcBufferReq->first);
             }
         }
-    };
+    }
 
 
   // Prepare data for the scheduling mechanism
@@ -1166,8 +1169,8 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
   // prepare values to calculate FF metric, this metric will be the same for all flows(logical channels) that belong to the same RNTI
   std::map < uint16_t, uint8_t > sbCqiSum;
 
-  for( std::map <LteFlowId_t, FfMacSchedSapProvider::SchedDlRlcBufferReqParameters>::iterator itrbr = m_rlcBufferReq.begin ();
-       itrbr!=m_rlcBufferReq.end (); itrbr++)
+  for ( std::map <LteFlowId_t, FfMacSchedSapProvider::SchedDlRlcBufferReqParameters>::iterator itrbr = m_rlcBufferReq.begin ();
+        itrbr != m_rlcBufferReq.end (); itrbr++)
     {
 
       LteFlowId_t flowId = itrbr->first;                // Prepare data for the scheduling mechanism
@@ -1193,23 +1196,23 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
                 }
               else
                 {
-                  cqiSum += (*itCqi).second.m_higherLayerSelected.at (k).m_sbCqi.at(j);
+                  cqiSum += (*itCqi).second.m_higherLayerSelected.at (k).m_sbCqi.at (j);
                 }
             }
         }
 
       if (cqiSum == 0)
         {
-          NS_LOG_INFO ("Skip this flow, CQI==0, rnti:"<<(*itrbr).first.m_rnti);
+          NS_LOG_INFO ("Skip this flow, CQI==0, rnti:" << (*itrbr).first.m_rnti);
           continue;
         }
 
       // map: UE, to the amount of traffic they have to transfer
-      int amountOfDataToTransfer =  8*((int)m_rlcBufferReq.find (flowId)->second.m_rlcRetransmissionQueueSize +
-                                       (int)m_rlcBufferReq.find (flowId)->second.m_rlcTransmissionQueueSize);
+      int amountOfDataToTransfer =  8 * ((int)m_rlcBufferReq.find (flowId)->second.m_rlcRetransmissionQueueSize +
+                                         (int)m_rlcBufferReq.find (flowId)->second.m_rlcTransmissionQueueSize);
 
-      UeToAmountOfDataToTransfer.insert (std::pair<LteFlowId_t,int>(flowId,amountOfDataToTransfer));
-      UeToAmountOfAssignedResources.insert (std::pair<LteFlowId_t,int>(flowId,0));
+      UeToAmountOfDataToTransfer.insert (std::pair<LteFlowId_t,int> (flowId,amountOfDataToTransfer));
+      UeToAmountOfAssignedResources.insert (std::pair<LteFlowId_t,int> (flowId,0));
 
       uint8_t sum = 0;
       for (int i = 0; i < numberOfRBGs; i++)
@@ -1281,9 +1284,9 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
 
 
   // while there are more resources available, loop through the users that are grouped by HOL value
-  while (availableRBGs.size ()>0)
+  while (availableRBGs.size () > 0)
     {
-      if (UeToAmountOfDataToTransfer.size() == 0)
+      if (UeToAmountOfDataToTransfer.size () == 0)
         {
           NS_LOG_INFO ("No UEs to be scheduled (no data or CQI==0),");
           break;
@@ -1291,23 +1294,23 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
       std::set<LteFlowId_t> vUEs;
       t_it_HOLgroupToUEs itCurrentGroup;
 
-      if (itGBRgroups!=map_GBRHOLgroupToUE.end ())
+      if (itGBRgroups != map_GBRHOLgroupToUE.end ())
         {
-          itCurrentGroup=itGBRgroups;
+          itCurrentGroup = itGBRgroups;
           itGBRgroups++;
         }
-      else if (itnonGBRgroups!=map_nonGBRHOLgroupToUE.end ())                  // if there are no more flows with retransmission queue start to scheduler flows with transmission queue
+      else if (itnonGBRgroups != map_nonGBRHOLgroupToUE.end ())                  // if there are no more flows with retransmission queue start to scheduler flows with transmission queue
         {
-          itCurrentGroup=itnonGBRgroups;
+          itCurrentGroup = itnonGBRgroups;
           itnonGBRgroups++;
         }
       else
         {
-          NS_LOG_INFO ("Available RBGs:"<< availableRBGs.size ()<<"but no users");
+          NS_LOG_INFO ("Available RBGs:" << availableRBGs.size () << "but no users");
           break;
         }
 
-      while (availableRBGs.size ()>0 and itCurrentGroup->second.size ()>0)
+      while (availableRBGs.size () > 0 and itCurrentGroup->second.size () > 0)
         {
           bool currentRBchecked = false;
           int currentRB = *(availableRBGs.begin ());
@@ -1320,7 +1323,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
           UeToCoitaMetric.clear ();
 
           // Iterate through the users and calculate which user will use the best of the current resource bloc.end()k and assign to that user.
-          for (std::set<LteFlowId_t>::iterator it=itCurrentGroup->second.begin (); it!=itCurrentGroup->second.end (); it++)
+          for (std::set<LteFlowId_t>::iterator it = itCurrentGroup->second.begin (); it != itCurrentGroup->second.end (); it++)
             {
               LteFlowId_t flowId = *it;
               uint8_t cqi_value = 1;                           //higher better, maximum is 15
@@ -1348,103 +1351,114 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
               itStats = m_flowStatsDl.find (flowId.m_rnti);
               double tbr_weight = (*itStats).second.targetThroughput / (*itStats).second.lastAveragedThroughput;
               if (tbr_weight < 1.0)
-                tbr_weight = 1.0;
+                {
+                  tbr_weight = 1.0;
+                }
 
               if (itRntiCQIsMap != m_a30CqiRxed.end ())
                 {
-                  for(std::set<int>::iterator it=availableRBGs.begin (); it!=availableRBGs.end (); it++)
+                  for (std::set<int>::iterator it = availableRBGs.begin (); it != availableRBGs.end (); it++)
                     {
                       try
                         {
                           int val = (itRntiCQIsMap->second.m_higherLayerSelected.at (*it).m_sbCqi.at (0));
-                          if (val==0)
-                            val=1;                                             //if no info, use minimum
+                          if (val == 0)
+                            {
+                              val = 1;                                         //if no info, use minimum
+                            }
                           if (*it == currentRB)
-                            cqi_value = val;
-                          coita_sum+=val;
+                            {
+                              cqi_value = val;
+                            }
+                          coita_sum += val;
 
                         }
-                      catch(std::out_of_range&)
+                      catch (std::out_of_range&)
                         {
-                          coita_sum+=1;                                      //if no info on channel use the worst cqi
-                          NS_LOG_INFO ("No CQI for lcId:"<<flowId.m_lcId<<" rnti:"<<flowId.m_rnti<<" at subband:"<<currentRB);
+                          coita_sum += 1;                                      //if no info on channel use the worst cqi
+                          NS_LOG_INFO ("No CQI for lcId:" << flowId.m_lcId << " rnti:" << flowId.m_rnti << " at subband:" << currentRB);
                           //std::cout<<"\n No CQI for lcId:.....................................";
                         }
                     }
-                  coita_metric =cqi_value/coita_sum;
-                  UeToCQIValue.insert (std::pair<LteFlowId_t,CQI_value>(flowId,cqi_value));
-                  UeToCoitaMetric.insert (std::pair<LteFlowId_t, double>(flowId,coita_metric));
+                  coita_metric = cqi_value / coita_sum;
+                  UeToCQIValue.insert (std::pair<LteFlowId_t,CQI_value> (flowId,cqi_value));
+                  UeToCoitaMetric.insert (std::pair<LteFlowId_t, double> (flowId,coita_metric));
                 }
 
-              if (allocationMapPerRntiPerLCId.find (flowId.m_rnti)==allocationMapPerRntiPerLCId.end ())
+              if (allocationMapPerRntiPerLCId.find (flowId.m_rnti) == allocationMapPerRntiPerLCId.end ())
                 {
-                  worstCQIAmongRBGsAllocatedForThisUser=cqi_value;
+                  worstCQIAmongRBGsAllocatedForThisUser = cqi_value;
                 }
-              else {
+              else
+                {
 
                   numberOfRBGAllocatedForThisUser = (allocationMapPerRntiPerLCId.find (flowId.m_rnti)->second.size ());
 
                   for (std::multimap <uint8_t, qos_rb_and_CQI_assigned_to_lc>::iterator itRBG = allocationMapPerRntiPerLCId.find (flowId.m_rnti)->second.begin ();
-                       itRBG!=allocationMapPerRntiPerLCId.find (flowId.m_rnti)->second.end (); itRBG++)
+                       itRBG != allocationMapPerRntiPerLCId.find (flowId.m_rnti)->second.end (); itRBG++)
                     {
                       qos_rb_and_CQI_assigned_to_lc e = itRBG->second;
                       if (e.cqi_value_for_lc < worstCQIAmongRBGsAllocatedForThisUser)
-                        worstCQIAmongRBGsAllocatedForThisUser=e.cqi_value_for_lc;
+                        {
+                          worstCQIAmongRBGsAllocatedForThisUser = e.cqi_value_for_lc;
+                        }
                     }
 
                   if (cqi_value < worstCQIAmongRBGsAllocatedForThisUser)
                     {
-                      worstCQIAmongRBGsAllocatedForThisUser=cqi_value;
+                      worstCQIAmongRBGsAllocatedForThisUser = cqi_value;
                     }
                 }
 
               int mcsForThisUser = m_amc->GetMcsFromCqi (worstCQIAmongRBGsAllocatedForThisUser);
-              int tbSize = m_amc->GetDlTbSizeFromMcs (mcsForThisUser, (numberOfRBGAllocatedForThisUser+1) * rbgSize)/8;                           // similar to calculation of TB size (size of TB in bytes according to table 7.1.7.2.1-1 of 36.213)
+              int tbSize = m_amc->GetDlTbSizeFromMcs (mcsForThisUser, (numberOfRBGAllocatedForThisUser + 1) * rbgSize) / 8;                           // similar to calculation of TB size (size of TB in bytes according to table 7.1.7.2.1-1 of 36.213)
 
 
-              double achievableRate = (( m_amc->GetDlTbSizeFromMcs (mcsForThisUser, rbgSize)/ 8) / 0.001);
+              double achievableRate = (( m_amc->GetDlTbSizeFromMcs (mcsForThisUser, rbgSize) / 8) / 0.001);
               double pf_weight = achievableRate / (*itStats).second.secondLastAveragedThroughput;
 
-              UeToAmountOfAssignedResources.find (flowId)->second = 8*tbSize;
+              UeToAmountOfAssignedResources.find (flowId)->second = 8 * tbSize;
               FfMacSchedSapProvider::SchedDlRlcBufferReqParameters lcBufferInfo = m_rlcBufferReq.find (flowId)->second;
 
               if (UeToAmountOfDataToTransfer.find (flowId)->second - UeToAmountOfAssignedResources.find (flowId)->second < 0)
                 {
-                  UeHasReachedGBR.insert (std::pair<LteFlowId_t,bool>(flowId,false));
+                  UeHasReachedGBR.insert (std::pair<LteFlowId_t,bool> (flowId,false));
                 }
 
               double bitRateWithNewRBG = 0;
 
-              if (m_flowStatsDl.find (flowId.m_rnti)!= m_flowStatsDl.end ())                         // there are some statistics{
+              if (m_flowStatsDl.find (flowId.m_rnti) != m_flowStatsDl.end ())                         // there are some statistics{
                 {
-                  bitRateWithNewRBG = (1.0 - (1.0 / m_timeWindow)) * (m_flowStatsDl.find (flowId.m_rnti)->second.lastAveragedThroughput) + ((1.0 / m_timeWindow) * (double)(tbSize*1000));
+                  bitRateWithNewRBG = (1.0 - (1.0 / m_timeWindow)) * (m_flowStatsDl.find (flowId.m_rnti)->second.lastAveragedThroughput) + ((1.0 / m_timeWindow) * (double)(tbSize * 1000));
                 }
               else
                 {
-                  bitRateWithNewRBG = (1.0 / m_timeWindow) * (double)(tbSize*1000);
+                  bitRateWithNewRBG = (1.0 / m_timeWindow) * (double)(tbSize * 1000);
                 }
 
-              if(bitRateWithNewRBG > lc.m_eRabGuaranteedBitrateDl)
+              if (bitRateWithNewRBG > lc.m_eRabGuaranteedBitrateDl)
                 {
-                  UeHasReachedGBR.insert (std::pair<LteFlowId_t,bool>(flowId,true));
+                  UeHasReachedGBR.insert (std::pair<LteFlowId_t,bool> (flowId,true));
                 }
               else
                 {
-                  UeHasReachedGBR.insert (std::pair<LteFlowId_t,bool>(flowId,false));
+                  UeHasReachedGBR.insert (std::pair<LteFlowId_t,bool> (flowId,false));
                 }
 
               int hol = UEtoHOL.find (flowId)->second;
 
-              if (hol==0)
-                hol=1;
+              if (hol == 0)
+                {
+                  hol = 1;
+                }
 
               if ( m_CqaMetric.compare ("CqaFf") == 0)
                 {
-                  metric = coita_metric*tbr_weight*hol;
+                  metric = coita_metric * tbr_weight * hol;
                 }
               else if (m_CqaMetric.compare ("CqaPf") == 0)
                 {
-                  metric = tbr_weight*pf_weight*hol;
+                  metric = tbr_weight * pf_weight * hol;
                 }
               else
                 {
@@ -1485,7 +1499,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
           // erase current RBG from the list of available RBG
           availableRBGs.erase (currentRB);
 
-          if (UeToAmountOfDataToTransfer.find (userWithMaximumMetric)->second <= UeToAmountOfAssignedResources.find (userWithMaximumMetric)->second*tolerance)
+          if (UeToAmountOfDataToTransfer.find (userWithMaximumMetric)->second <= UeToAmountOfAssignedResources.find (userWithMaximumMetric)->second * tolerance)
           //||(UeHasReachedGBR.find(userWithMaximumMetric)->second == true))
             {
               itCurrentGroup->second.erase (userWithMaximumMetric);
@@ -1513,21 +1527,23 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
       // create new BuildDataListElement_s for this LC
       BuildDataListElement_s newEl;
       newEl.m_rnti = (*itMap).first;
-      NS_LOG_INFO ("Scheduled RNTI:"<<newEl.m_rnti);
+      NS_LOG_INFO ("Scheduled RNTI:" << newEl.m_rnti);
       // create the DlDciListElement_s
       DlDciListElement_s newDci;
       std::vector <struct RlcPduListElement_s> newRlcPduLe;
       newDci.m_rnti = (*itMap).first;
       newDci.m_harqProcess = UpdateHarqProcessId ((*itMap).first);
       uint16_t lcActives = LcActivePerFlow (itMap->first);
-      if (lcActives==0)           // if there is still no buffer report information on any flow
-        lcActives = 1;
+      if (lcActives == 0)           // if there is still no buffer report information on any flow
+        {
+          lcActives = 1;
+        }
       // NS_LOG_DEBUG (this << "Allocate user " << newEl.m_rnti << " rbg " << lcActives);
       uint16_t RgbPerRnti = (*itMap).second.size ();
       double doubleRBgPerRnti = RgbPerRnti;
       double doubleRbgNum = numberOfRBGs;
-      double rrRatio = doubleRBgPerRnti/doubleRbgNum;
-      m_rnti_per_ratio.insert (std::pair<uint16_t,double>((*itMap).first,rrRatio));
+      double rrRatio = doubleRBgPerRnti / doubleRbgNum;
+      m_rnti_per_ratio.insert (std::pair<uint16_t,double> ((*itMap).first,rrRatio));
       std::map <uint16_t,SbMeasResult_s>::iterator itCqi;
       itCqi = m_a30CqiRxed.find ((*itMap).first);
       uint8_t worstCqi = 15;
@@ -1535,7 +1551,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
       // assign the worst value of CQI that user experienced on any of its subbands
       for ( std::multimap <uint8_t, qos_rb_and_CQI_assigned_to_lc> ::iterator it = (*itMap).second.begin (); it != (*itMap).second.end (); it++)
         {
-          if (it->second.cqi_value_for_lc<worstCqi)
+          if (it->second.cqi_value_for_lc < worstCqi)
             {
               worstCqi = it->second.cqi_value_for_lc;
             }
@@ -1582,7 +1598,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
                     {
                       NS_FATAL_ERROR ("Unable to find RlcPdcList in HARQ buffer for RNTI " << (*itMap).first);
                     }
-                  int j=0;
+                  int j = 0;
                   (*itRlcPdu).second.at (j).at (newDci.m_harqProcess).push_back (newRlcEl);
                 }
               // }
@@ -1614,7 +1630,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
           (*itDci).second.at (newDci.m_harqProcess) = newDci;
           // refresh timer
           std::map <uint16_t, DlHarqProcessesTimer_t>::iterator itHarqTimer =  m_dlHarqProcessesTimer.find (newEl.m_rnti);
-          if (itHarqTimer== m_dlHarqProcessesTimer.end ())
+          if (itHarqTimer == m_dlHarqProcessesTimer.end ())
             {
               NS_FATAL_ERROR ("Unable to find HARQ timer for RNTI " << (uint16_t)newEl.m_rnti);
             }
@@ -1644,7 +1660,7 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
   NS_LOG_INFO (this << " Update UEs statistics");
   for (itStats = m_flowStatsDl.begin (); itStats != m_flowStatsDl.end (); itStats++)
     {
-      if (allocationMapPerRntiPerLCId.find (itStats->first)!= allocationMapPerRntiPerLCId.end ())
+      if (allocationMapPerRntiPerLCId.find (itStats->first) != allocationMapPerRntiPerLCId.end ())
         {
           (*itStats).second.secondLastAveragedThroughput = ((1.0 - (1 / m_timeWindow)) * (*itStats).second.secondLastAveragedThroughput) + ((1 / m_timeWindow) * (double)((*itStats).second.lastTtiBytesTransmitted / 0.001));
         }
@@ -1660,9 +1676,9 @@ CqaFfMacScheduler::DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::Sche
   m_schedSapUser->SchedDlConfigInd (ret);
 
   int count_allocated_resource_blocks = 0;
-  for (std::map <uint16_t, std::multimap <uint8_t, qos_rb_and_CQI_assigned_to_lc> >::iterator itMap = allocationMapPerRntiPerLCId.begin (); itMap!=allocationMapPerRntiPerLCId.end (); itMap++)
+  for (std::map <uint16_t, std::multimap <uint8_t, qos_rb_and_CQI_assigned_to_lc> >::iterator itMap = allocationMapPerRntiPerLCId.begin (); itMap != allocationMapPerRntiPerLCId.end (); itMap++)
     {
-      count_allocated_resource_blocks+=itMap->second.size ();
+      count_allocated_resource_blocks += itMap->second.size ();
     }
   NS_LOG_INFO (this << " Allocated RBs:" << count_allocated_resource_blocks);
 
@@ -2000,7 +2016,7 @@ CqaFfMacScheduler::DoSchedUlTriggerReq (const struct FfMacSchedSapProvider::Sche
             }
           if (free)
             {
-        	  NS_LOG_INFO (this << "RNTI: "<< (*it).first<< " RB Allocated " << rbAllocated << " rbPerFlow " << rbPerFlow << " flows " << nflows);
+              NS_LOG_INFO (this << "RNTI: " << (*it).first << " RB Allocated " << rbAllocated << " rbPerFlow " << rbPerFlow << " flows " << nflows);
               uldci.m_rbStart = rbAllocated;
 
               for (uint16_t j = rbAllocated; j < rbAllocated + rbPerFlow; j++)
@@ -2051,7 +2067,7 @@ CqaFfMacScheduler::DoSchedUlTriggerReq (const struct FfMacSchedSapProvider::Sche
       else
         {
           // take the lowest CQI value (worst RB)
-    	  NS_ABORT_MSG_IF ((*itCqi).second.size() == 0, "CQI of RNTI = " << (*it).first << " has expired");
+          NS_ABORT_MSG_IF ((*itCqi).second.size () == 0, "CQI of RNTI = " << (*it).first << " has expired");
           double minSinr = (*itCqi).second.at (uldci.m_rbStart);
           if (minSinr == NO_SINR)
             {
@@ -2162,7 +2178,7 @@ CqaFfMacScheduler::DoSchedUlTriggerReq (const struct FfMacSchedSapProvider::Sche
           break;
         }
     }
-  while (((*it).first != m_nextRntiUl)&&(rbPerFlow!=0));
+  while (((*it).first != m_nextRntiUl)&&(rbPerFlow != 0));
 
 
   // Update global UE stats
@@ -2247,142 +2263,142 @@ CqaFfMacScheduler::DoSchedUlCqiInfoReq (const struct FfMacSchedSapProvider::Sche
 // retrieve the allocation for this subframe
   switch (m_ulCqiFilter)
     {
-    case FfMacScheduler::SRS_UL_CQI:
-      {
-        // filter all the CQIs that are not SRS based
-        if (params.m_ulCqi.m_type != UlCqi_s::SRS)
-          {
-            return;
-          }
-      }
-      break;
-    case FfMacScheduler::PUSCH_UL_CQI:
-      {
-        // filter all the CQIs that are not SRS based
-        if (params.m_ulCqi.m_type != UlCqi_s::PUSCH)
-          {
-            return;
-          }
-      }
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown UL CQI type");
+      case FfMacScheduler::SRS_UL_CQI:
+        {
+          // filter all the CQIs that are not SRS based
+          if (params.m_ulCqi.m_type != UlCqi_s::SRS)
+            {
+              return;
+            }
+        }
+        break;
+      case FfMacScheduler::PUSCH_UL_CQI:
+        {
+          // filter all the CQIs that are not SRS based
+          if (params.m_ulCqi.m_type != UlCqi_s::PUSCH)
+            {
+              return;
+            }
+        }
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown UL CQI type");
     }
 
   switch (params.m_ulCqi.m_type)
     {
-    case UlCqi_s::PUSCH:
-      {
-        std::map <uint16_t, std::vector <uint16_t> >::iterator itMap;
-        std::map <uint16_t, std::vector <double> >::iterator itCqi;
-        NS_LOG_DEBUG (this << " Collect PUSCH CQIs of Frame no. " << (params.m_sfnSf >> 4) << " subframe no. " << (0xF & params.m_sfnSf));
-        itMap = m_allocationMaps.find (params.m_sfnSf);
-        if (itMap == m_allocationMaps.end ())
-          {
-            return;
-          }
-        for (uint32_t i = 0; i < (*itMap).second.size (); i++)
-          {
-            // convert from fixed point notation Sxxxxxxxxxxx.xxx to double
-            double sinr = LteFfConverter::fpS11dot3toDouble (params.m_ulCqi.m_sinr.at (i));
-            itCqi = m_ueCqi.find ((*itMap).second.at (i));
-            if (itCqi == m_ueCqi.end ())
-              {
-                // create a new entry
-                std::vector <double> newCqi;
-                for (uint32_t j = 0; j < m_cschedCellConfig.m_ulBandwidth; j++)
-                  {
-                    if (i == j)
-                      {
-                        newCqi.push_back (sinr);
-                      }
-                    else
-                      {
-                        // initialize with NO_SINR value.
-                        newCqi.push_back (NO_SINR);
-                      }
+      case UlCqi_s::PUSCH:
+        {
+          std::map <uint16_t, std::vector <uint16_t> >::iterator itMap;
+          std::map <uint16_t, std::vector <double> >::iterator itCqi;
+          NS_LOG_DEBUG (this << " Collect PUSCH CQIs of Frame no. " << (params.m_sfnSf >> 4) << " subframe no. " << (0xF & params.m_sfnSf));
+          itMap = m_allocationMaps.find (params.m_sfnSf);
+          if (itMap == m_allocationMaps.end ())
+            {
+              return;
+            }
+          for (uint32_t i = 0; i < (*itMap).second.size (); i++)
+            {
+              // convert from fixed point notation Sxxxxxxxxxxx.xxx to double
+              double sinr = LteFfConverter::fpS11dot3toDouble (params.m_ulCqi.m_sinr.at (i));
+              itCqi = m_ueCqi.find ((*itMap).second.at (i));
+              if (itCqi == m_ueCqi.end ())
+                {
+                  // create a new entry
+                  std::vector <double> newCqi;
+                  for (uint32_t j = 0; j < m_cschedCellConfig.m_ulBandwidth; j++)
+                    {
+                      if (i == j)
+                        {
+                          newCqi.push_back (sinr);
+                        }
+                      else
+                        {
+                          // initialize with NO_SINR value.
+                          newCqi.push_back (NO_SINR);
+                        }
 
-                  }
-                m_ueCqi.insert (std::pair <uint16_t, std::vector <double> > ((*itMap).second.at (i), newCqi));
-                // generate correspondent timer
-                m_ueCqiTimers.insert (std::pair <uint16_t, uint32_t > ((*itMap).second.at (i), m_cqiTimersThreshold));
-              }
-            else
-              {
-                // update the value
-                (*itCqi).second.at (i) = sinr;
-                NS_LOG_DEBUG (this << " RNTI " << (*itMap).second.at (i) << " RB " << i << " SINR " << sinr);
-                // update correspondent timer
-                std::map <uint16_t, uint32_t>::iterator itTimers;
-                itTimers = m_ueCqiTimers.find ((*itMap).second.at (i));
-                (*itTimers).second = m_cqiTimersThreshold;
+                    }
+                  m_ueCqi.insert (std::pair <uint16_t, std::vector <double> > ((*itMap).second.at (i), newCqi));
+                  // generate correspondent timer
+                  m_ueCqiTimers.insert (std::pair <uint16_t, uint32_t > ((*itMap).second.at (i), m_cqiTimersThreshold));
+                }
+              else
+                {
+                  // update the value
+                  (*itCqi).second.at (i) = sinr;
+                  NS_LOG_DEBUG (this << " RNTI " << (*itMap).second.at (i) << " RB " << i << " SINR " << sinr);
+                  // update correspondent timer
+                  std::map <uint16_t, uint32_t>::iterator itTimers;
+                  itTimers = m_ueCqiTimers.find ((*itMap).second.at (i));
+                  (*itTimers).second = m_cqiTimersThreshold;
 
-              }
+                }
 
-          }
-        // remove obsolete info on allocation
-        m_allocationMaps.erase (itMap);
-      }
-      break;
-    case UlCqi_s::SRS:
-      {
-        NS_LOG_DEBUG (this << " Collect SRS CQIs of Frame no. " << (params.m_sfnSf >> 4) << " subframe no. " << (0xF & params.m_sfnSf));
-        // get the RNTI from vendor specific parameters
-        uint16_t rnti = 0;
-        NS_ASSERT (params.m_vendorSpecificList.size () > 0);
-        for (uint16_t i = 0; i < params.m_vendorSpecificList.size (); i++)
-          {
-            if (params.m_vendorSpecificList.at (i).m_type == SRS_CQI_RNTI_VSP)
-              {
-                Ptr<SrsCqiRntiVsp> vsp = DynamicCast<SrsCqiRntiVsp> (params.m_vendorSpecificList.at (i).m_value);
-                rnti = vsp->GetRnti ();
-              }
-          }
-        std::map <uint16_t, std::vector <double> >::iterator itCqi;
-        itCqi = m_ueCqi.find (rnti);
-        if (itCqi == m_ueCqi.end ())
-          {
-            // create a new entry
-            std::vector <double> newCqi;
-            for (uint32_t j = 0; j < m_cschedCellConfig.m_ulBandwidth; j++)
-              {
-                double sinr = LteFfConverter::fpS11dot3toDouble (params.m_ulCqi.m_sinr.at (j));
-                newCqi.push_back (sinr);
-                NS_LOG_INFO (this << " RNTI " << rnti << " new SRS-CQI for RB  " << j << " value " << sinr);
+            }
+          // remove obsolete info on allocation
+          m_allocationMaps.erase (itMap);
+        }
+        break;
+      case UlCqi_s::SRS:
+        {
+          NS_LOG_DEBUG (this << " Collect SRS CQIs of Frame no. " << (params.m_sfnSf >> 4) << " subframe no. " << (0xF & params.m_sfnSf));
+          // get the RNTI from vendor specific parameters
+          uint16_t rnti = 0;
+          NS_ASSERT (params.m_vendorSpecificList.size () > 0);
+          for (uint16_t i = 0; i < params.m_vendorSpecificList.size (); i++)
+            {
+              if (params.m_vendorSpecificList.at (i).m_type == SRS_CQI_RNTI_VSP)
+                {
+                  Ptr<SrsCqiRntiVsp> vsp = DynamicCast<SrsCqiRntiVsp> (params.m_vendorSpecificList.at (i).m_value);
+                  rnti = vsp->GetRnti ();
+                }
+            }
+          std::map <uint16_t, std::vector <double> >::iterator itCqi;
+          itCqi = m_ueCqi.find (rnti);
+          if (itCqi == m_ueCqi.end ())
+            {
+              // create a new entry
+              std::vector <double> newCqi;
+              for (uint32_t j = 0; j < m_cschedCellConfig.m_ulBandwidth; j++)
+                {
+                  double sinr = LteFfConverter::fpS11dot3toDouble (params.m_ulCqi.m_sinr.at (j));
+                  newCqi.push_back (sinr);
+                  NS_LOG_INFO (this << " RNTI " << rnti << " new SRS-CQI for RB  " << j << " value " << sinr);
 
-              }
-            m_ueCqi.insert (std::pair <uint16_t, std::vector <double> > (rnti, newCqi));
-            // generate correspondent timer
-            m_ueCqiTimers.insert (std::pair <uint16_t, uint32_t > (rnti, m_cqiTimersThreshold));
-          }
-        else
-          {
-            // update the values
-            for (uint32_t j = 0; j < m_cschedCellConfig.m_ulBandwidth; j++)
-              {
-                double sinr = LteFfConverter::fpS11dot3toDouble (params.m_ulCqi.m_sinr.at (j));
-                (*itCqi).second.at (j) = sinr;
-                NS_LOG_INFO (this << " RNTI " << rnti << " update SRS-CQI for RB  " << j << " value " << sinr);
-              }
-            // update correspondent timer
-            std::map <uint16_t, uint32_t>::iterator itTimers;
-            itTimers = m_ueCqiTimers.find (rnti);
-            (*itTimers).second = m_cqiTimersThreshold;
+                }
+              m_ueCqi.insert (std::pair <uint16_t, std::vector <double> > (rnti, newCqi));
+              // generate correspondent timer
+              m_ueCqiTimers.insert (std::pair <uint16_t, uint32_t > (rnti, m_cqiTimersThreshold));
+            }
+          else
+            {
+              // update the values
+              for (uint32_t j = 0; j < m_cschedCellConfig.m_ulBandwidth; j++)
+                {
+                  double sinr = LteFfConverter::fpS11dot3toDouble (params.m_ulCqi.m_sinr.at (j));
+                  (*itCqi).second.at (j) = sinr;
+                  NS_LOG_INFO (this << " RNTI " << rnti << " update SRS-CQI for RB  " << j << " value " << sinr);
+                }
+              // update correspondent timer
+              std::map <uint16_t, uint32_t>::iterator itTimers;
+              itTimers = m_ueCqiTimers.find (rnti);
+              (*itTimers).second = m_cqiTimersThreshold;
 
-          }
+            }
 
 
-      }
-      break;
-    case UlCqi_s::PUCCH_1:
-    case UlCqi_s::PUCCH_2:
-    case UlCqi_s::PRACH:
-      {
-        NS_FATAL_ERROR ("PfFfMacScheduler supports only PUSCH and SRS UL-CQIs");
-      }
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown type of UL-CQI");
+        }
+        break;
+      case UlCqi_s::PUCCH_1:
+      case UlCqi_s::PUCCH_2:
+      case UlCqi_s::PRACH:
+        {
+          NS_FATAL_ERROR ("PfFfMacScheduler supports only PUSCH and SRS UL-CQIs");
+        }
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown type of UL-CQI");
     }
   return;
 }

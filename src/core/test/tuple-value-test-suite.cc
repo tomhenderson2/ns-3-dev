@@ -101,14 +101,14 @@ TupleObject::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::TupleObject")
     .SetParent<Object> ()
-    .SetGroupName("Test")
+    .SetGroupName ("Test")
     .AddConstructor<TupleObject> ()
     .AddAttribute ("StringStringEnumTuple", "Tuple1: string, string, enum",
                    MakeTupleValue<Tuple1Pack> (Tuple1 {"Hey", "Jude", TupleObject::VALUE1}),
                    MakeTupleAccessor<Tuple1Pack> (&TupleObject::m_tuple1),
                    MakeTupleChecker<Tuple1Pack> (MakeStringChecker (), MakeStringChecker (),
-                                            MakeEnumChecker (TupleObject::VALUE1, "VALUE1",
-                                                             TupleObject::VALUE2, "VALUE2")))
+                                                 MakeEnumChecker (TupleObject::VALUE1, "VALUE1",
+                                                                  TupleObject::VALUE2, "VALUE2")))
     .AddAttribute ("DoubleUintStringTuple", "Tuple2: double, uint16_t, string",
                    TupleValue <DoubleValue, UintegerValue, StringValue> ({6.022, 23, "Avogadro"}),
                    MakeTupleAccessor <DoubleValue, UintegerValue, StringValue> (&TupleObject::SetTuple2,
@@ -116,17 +116,15 @@ TupleObject::GetTypeId ()
                    MakeTupleChecker<DoubleValue, UintegerValue, StringValue> (MakeDoubleChecker<double> (1.0, 10.0),
                                                                               MakeUintegerChecker<int> (1, 30),
                                                                               MakeStringChecker ()))
-    ;
+  ;
   return tid;
 }
 
 TupleObject::TupleObject ()
-{
-}
+{}
 
 TupleObject::~TupleObject ()
-{
-}
+{}
 
 void
 TupleObject::SetTuple1 (const Tuple1& tuple)
@@ -158,7 +156,8 @@ class TupleValueTestCase : public TestCase
 {
 public:
   TupleValueTestCase ();
-  virtual ~TupleValueTestCase () {}
+  virtual ~TupleValueTestCase ()
+  {}
 
 private:
   virtual void DoRun ();
@@ -166,8 +165,7 @@ private:
 
 TupleValueTestCase::TupleValueTestCase ()
   : TestCase ("test TupleValue attribute value")
-{
-}
+{}
 
 void
 TupleValueTestCase::DoRun ()
@@ -270,8 +268,8 @@ TupleValueTestCase::DoRun ()
 /** Test suite */
 class TupleValueTestSuite : public TestSuite
 {
-  public:
-    TupleValueTestSuite ();
+public:
+  TupleValueTestSuite ();
 };
 
 TupleValueTestSuite::TupleValueTestSuite ()

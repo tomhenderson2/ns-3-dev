@@ -62,8 +62,7 @@ NetAnimExperiment::NetAnimExperiment ()
     m_avgs (3),
     m_slotTime (Seconds (0.2)),
     m_simTime (Seconds (1000))
-{
-}
+{}
 
 void
 NetAnimExperiment::ResetData ()
@@ -79,7 +78,7 @@ NetAnimExperiment::IncrementCw (uint32_t cw)
   NS_ASSERT (m_throughputs.size () == m_avgs);
 
   double avgThroughput = 0.0;
-  for (uint32_t i=0; i<m_avgs; i++)
+  for (uint32_t i = 0; i < m_avgs; i++)
     {
       avgThroughput += m_throughputs[i];
     }
@@ -160,7 +159,7 @@ NetAnimExperiment::Run (UanHelper &uan)
         double x = urv->GetValue ();
         double y = urv->GetValue ();
         double newr = std::sqrt ((x - m_boundary / 2.0) * (x - m_boundary / 2.0)
-                            + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
+                                 + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
         rsum += newr;
         minr = std::min (minr, newr);
         pos->Add (Vector (x, y, m_depth));
@@ -219,7 +218,7 @@ NetAnimExperiment::Run (UanHelper &uan)
     m_bytesTotal = 0;
 
     std::string traceFileName = "uan-animation.xml";
-    AnimationInterface anim(traceFileName.c_str ());
+    AnimationInterface anim (traceFileName.c_str ());
 
     Simulator::Run ();
     sinkNode = 0;
@@ -227,20 +226,20 @@ NetAnimExperiment::Run (UanHelper &uan)
     pos = 0;
     channel = 0;
     prop = 0;
-    for (uint32_t i=0; i < nc.GetN (); i++)
+    for (uint32_t i = 0; i < nc.GetN (); i++)
       {
         nc.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sink.GetN (); i++)
+    for (uint32_t i = 0; i < sink.GetN (); i++)
       {
         sink.Get (i) = 0;
       }
 
-    for (uint32_t i=0; i < devices.GetN (); i++)
+    for (uint32_t i = 0; i < devices.GetN (); i++)
       {
         devices.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sinkdev.GetN (); i++)
+    for (uint32_t i = 0; i < sinkdev.GetN (); i++)
       {
         sinkdev.Get (i) = 0;
       }

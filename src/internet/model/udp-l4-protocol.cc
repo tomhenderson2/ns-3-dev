@@ -110,12 +110,12 @@ UdpL4Protocol::NotifyNewAggregate ()
   // need to keep track of whether we are connected to an IPv4 or
   // IPv6 lower layer and call the appropriate one.
 
-  if (ipv4 && m_downTarget.IsNull())
+  if (ipv4 && m_downTarget.IsNull ())
     {
       ipv4->Insert (this);
       this->SetDownTarget (MakeCallback (&Ipv4::Send, ipv4));
     }
-  if (ipv6 && m_downTarget6.IsNull())
+  if (ipv6 && m_downTarget6.IsNull ())
     {
       ipv6->Insert (this);
       this->SetDownTarget6 (MakeCallback (&Ipv6::Send, ipv6));
@@ -282,7 +282,7 @@ UdpL4Protocol::ReceiveIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
   else
     {
       NS_LOG_DEBUG ("no endpoint found source=" << payloadSource <<
-                    ", destination="<<payloadDestination<<
+                    ", destination=" << payloadDestination <<
                     ", src=" << src << ", dst=" << dst);
     }
 }
@@ -309,7 +309,7 @@ UdpL4Protocol::ReceiveIcmp (Ipv6Address icmpSource, uint8_t icmpTtl,
   else
     {
       NS_LOG_DEBUG ("no endpoint found source=" << payloadSource <<
-                    ", destination="<<payloadDestination<<
+                    ", destination=" << payloadDestination <<
                     ", src=" << src << ", dst=" << dst);
     }
 }
@@ -321,7 +321,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 {
   NS_LOG_FUNCTION (this << packet << header);
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
     }
@@ -335,7 +335,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 
   packet->PeekHeader (udpHeader);
 
-  if(!udpHeader.IsChecksumOk ())
+  if (!udpHeader.IsChecksumOk ())
     {
       NS_LOG_INFO ("Bad checksum : dropping packet!");
       return IpL4Protocol::RX_CSUM_FAILED;
@@ -349,7 +349,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
     {
       if (this->GetObject<Ipv6L3Protocol> ())
         {
-          NS_LOG_LOGIC ("  No Ipv4 endpoints matched on UdpL4Protocol, trying Ipv6 "<<this);
+          NS_LOG_LOGIC ("  No Ipv4 endpoints matched on UdpL4Protocol, trying Ipv6 " << this);
           Ptr<Ipv6Interface> fakeInterface;
           Ipv6Header ipv6Header;
           Ipv6Address src = Ipv6Address::MakeIpv4MappedAddress (header.GetSource ());
@@ -363,7 +363,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
       return IpL4Protocol::RX_ENDPOINT_UNREACH;
     }
 
-  packet->RemoveHeader(udpHeader);
+  packet->RemoveHeader (udpHeader);
   for (Ipv4EndPointDemux::EndPointsI endPoint = endPoints.begin ();
        endPoint != endPoints.end (); endPoint++)
     {
@@ -380,7 +380,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 {
   NS_LOG_FUNCTION (this << packet << header.GetSource () << header.GetDestination ());
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
     }
@@ -389,7 +389,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
 
   packet->RemoveHeader (udpHeader);
 
-  if(!udpHeader.IsChecksumOk () && !header.GetSource ().IsIpv4MappedAddress ())
+  if (!udpHeader.IsChecksumOk () && !header.GetSource ().IsIpv4MappedAddress ())
     {
       NS_LOG_INFO ("Bad checksum : dropping packet!");
       return IpL4Protocol::RX_CSUM_FAILED;
@@ -398,7 +398,7 @@ UdpL4Protocol::Receive (Ptr<Packet> packet,
   NS_LOG_DEBUG ("Looking up dst " << header.GetDestination () << " port " << udpHeader.GetDestinationPort ());
   Ipv6EndPointDemux::EndPoints endPoints =
     m_endPoints6->Lookup (header.GetDestination (), udpHeader.GetDestinationPort (),
-                         header.GetSource (), udpHeader.GetSourcePort (), interface);
+                          header.GetSource (), udpHeader.GetSourcePort (), interface);
   if (endPoints.empty ())
     {
       NS_LOG_LOGIC ("RX_ENDPOINT_UNREACH");
@@ -420,7 +420,7 @@ UdpL4Protocol::Send (Ptr<Packet> packet,
   NS_LOG_FUNCTION (this << packet << saddr << daddr << sport << dport);
 
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
       udpHeader.InitializeChecksum (saddr,
@@ -443,7 +443,7 @@ UdpL4Protocol::Send (Ptr<Packet> packet,
   NS_LOG_FUNCTION (this << packet << saddr << daddr << sport << dport << route);
 
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
       udpHeader.InitializeChecksum (saddr,
@@ -466,7 +466,7 @@ UdpL4Protocol::Send (Ptr<Packet> packet,
   NS_LOG_FUNCTION (this << packet << saddr << daddr << sport << dport);
 
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
       udpHeader.InitializeChecksum (saddr,
@@ -489,7 +489,7 @@ UdpL4Protocol::Send (Ptr<Packet> packet,
   NS_LOG_FUNCTION (this << packet << saddr << daddr << sport << dport << route);
 
   UdpHeader udpHeader;
-  if(Node::ChecksumEnabled ())
+  if (Node::ChecksumEnabled ())
     {
       udpHeader.EnableChecksums ();
       udpHeader.InitializeChecksum (saddr,

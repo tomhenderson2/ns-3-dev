@@ -43,8 +43,7 @@ PeerManagementProtocolMac::PeerManagementProtocolMac (uint32_t interface,
 }
 
 PeerManagementProtocolMac::~PeerManagementProtocolMac ()
-{
-}
+{}
 
 void
 PeerManagementProtocolMac::SetParent (Ptr<MeshWifiInterfaceMac> parent)
@@ -180,7 +179,7 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
       // To determine header size here, we can rely on the knowledge that
       // this is the last header to remove.
       packet->RemoveHeader (elements, packet->GetSize ());
-      peerElement = DynamicCast<IePeerManagement>(elements.FindFirst (IE_MESH_PEERING_MANAGEMENT));
+      peerElement = DynamicCast<IePeerManagement> (elements.FindFirst (IE_MESH_PEERING_MANAGEMENT));
 
       NS_ASSERT (peerElement);
       //Check that frame subtype corresponds to peer link subtype
@@ -348,31 +347,30 @@ PeerManagementProtocolMac::SetBeaconShift (Time shift)
 PeerManagementProtocolMac::Statistics::Statistics () :
   txOpen (0), txConfirm (0), txClose (0), rxOpen (0), rxConfirm (0), rxClose (0), dropped (0), brokenMgt (0),
   txMgt (0), txMgtBytes (0), rxMgt (0), rxMgtBytes (0), beaconShift (0)
-{
-}
+{}
 void
 PeerManagementProtocolMac::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  "txOpen=\"" << txOpen << "\"" << std::endl <<
-  "txConfirm=\"" << txConfirm << "\"" << std::endl <<
-  "txClose=\"" << txClose << "\"" << std::endl <<
-  "rxOpen=\"" << rxOpen << "\"" << std::endl <<
-  "rxConfirm=\"" << rxConfirm << "\"" << std::endl <<
-  "rxClose=\"" << rxClose << "\"" << std::endl <<
-  "dropped=\"" << dropped << "\"" << std::endl <<
-  "brokenMgt=\"" << brokenMgt << "\"" << std::endl <<
-  "txMgt=\"" << txMgt << "\"" << std::endl <<
-  "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
-  "rxMgt=\"" << rxMgt << "\"" << std::endl <<
-  "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
-  "beaconShift=\"" << beaconShift << "\"/>" << std::endl;
+    "txOpen=\"" << txOpen << "\"" << std::endl <<
+    "txConfirm=\"" << txConfirm << "\"" << std::endl <<
+    "txClose=\"" << txClose << "\"" << std::endl <<
+    "rxOpen=\"" << rxOpen << "\"" << std::endl <<
+    "rxConfirm=\"" << rxConfirm << "\"" << std::endl <<
+    "rxClose=\"" << rxClose << "\"" << std::endl <<
+    "dropped=\"" << dropped << "\"" << std::endl <<
+    "brokenMgt=\"" << brokenMgt << "\"" << std::endl <<
+    "txMgt=\"" << txMgt << "\"" << std::endl <<
+    "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
+    "rxMgt=\"" << rxMgt << "\"" << std::endl <<
+    "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
+    "beaconShift=\"" << beaconShift << "\"/>" << std::endl;
 }
 void
 PeerManagementProtocolMac::Report (std::ostream & os) const
 {
   os << "<PeerManagementProtocolMac "
-  "address=\"" << m_parent->GetAddress () << "\">" << std::endl;
+    "address=\"" << m_parent->GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</PeerManagementProtocolMac>" << std::endl;
 }

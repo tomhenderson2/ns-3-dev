@@ -118,12 +118,12 @@ int main (int argc, char *argv[])
   Simulator::Cancel (id);
 
   Simulator::Schedule (Seconds (25.0),
-    [] ()
-    {
-      std::cout << "Code within a lambda expression at time "
-                << Simulator::Now ().As (Time::S)
-                << std::endl;
-    });
+                       [] ()
+  {
+    std::cout << "Code within a lambda expression at time "
+              << Simulator::Now ().As (Time::S)
+              << std::endl;
+  });
 
   Simulator::Run ();
 

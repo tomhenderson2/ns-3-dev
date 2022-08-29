@@ -118,8 +118,7 @@ LteDownlinkDataSinrTestCase::LteDownlinkDataSinrTestCase (Ptr<SpectrumValue> sv,
 }
 
 LteDownlinkDataSinrTestCase::~LteDownlinkDataSinrTestCase ()
-{
-}
+{}
 
 
 void
@@ -167,14 +166,14 @@ LteDownlinkDataSinrTestCase::DoRun (void)
   /**
    * Build packet burst
    */
-  for ( int pb = 0 ; pb < numOfPbs ; pb++ )
+  for ( int pb = 0; pb < numOfPbs; pb++ )
     {
       // Create packet burst
       packetBursts[pb] = CreateObject<PacketBurst> ();
       pbCellId[pb] = cellId * (pb + 1);
 
       // Create packets and add them to the burst
-      for ( int i = 0 ; i < numOfPkts ; i++ )
+      for ( int i = 0; i < numOfPkts; i++ )
         {
           pkt[pb][i] = Create<Packet> (1000);
 
@@ -266,7 +265,7 @@ LteDownlinkDataSinrTestCase::DoRun (void)
   NS_LOG_INFO ("Data Frame - Theoretical SINR: " << *m_expectedSinr);
   NS_LOG_INFO ("Data Frame - Calculated SINR: " << *(actualSinrCatcher.GetValue ()));
 
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL(*(actualSinrCatcher.GetValue ()), *m_expectedSinr, 0.0000001, "Data Frame - Wrong SINR !");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL (*(actualSinrCatcher.GetValue ()), *m_expectedSinr, 0.0000001, "Data Frame - Wrong SINR !");
   dlPhy->Dispose ();
   Simulator::Destroy ();
 }
@@ -278,17 +277,16 @@ LteDownlinkDataSinrTestCase::DoRun (void)
 */
 
 LteDownlinkCtrlSinrTestCase::LteDownlinkCtrlSinrTestCase (Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name)
-: TestCase ("SINR calculation in downlink Ctrl Frame: " + name),
-m_sv (sv),
-m_sm (sv->GetSpectrumModel ()),
-m_expectedSinr (sinr)
+  : TestCase ("SINR calculation in downlink Ctrl Frame: " + name),
+    m_sv (sv),
+    m_sm (sv->GetSpectrumModel ()),
+    m_expectedSinr (sinr)
 {
   NS_LOG_INFO ("Creating LenaDownlinkCtrlSinrTestCase");
 }
 
 LteDownlinkCtrlSinrTestCase::~LteDownlinkCtrlSinrTestCase ()
-{
-}
+{}
 
 void
 LteDownlinkCtrlSinrTestCase::DoRun (void)
@@ -331,19 +329,19 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   /**
   * Build ctrl msg lists
   */
-  for ( int pb = 0 ; pb < numOfUes ; pb++ )
-  {
-    pbCellId[pb] = cellId * (pb + 1);
+  for ( int pb = 0; pb < numOfUes; pb++ )
+    {
+      pbCellId[pb] = cellId * (pb + 1);
 
-    // Create ctrl msg and add them to the list
-    for ( int i = 0 ; i < numOfCtrlMsgs ; i++ )
-      {
-        Ptr<DlDciLteControlMessage> msg = Create<DlDciLteControlMessage> ();
-        DlDciListElement_s dci;
-        msg->SetDci (dci);
-        ctrlMsgList[pb].push_back (msg);
-      }
-  }
+      // Create ctrl msg and add them to the list
+      for ( int i = 0; i < numOfCtrlMsgs; i++ )
+        {
+          Ptr<DlDciLteControlMessage> msg = Create<DlDciLteControlMessage> ();
+          DlDciListElement_s dci;
+          msg->SetDci (dci);
+          ctrlMsgList[pb].push_back (msg);
+        }
+    }
 
 
   Ptr<SpectrumValue> noisePsd = Create<SpectrumValue> (m_sm);
@@ -434,7 +432,7 @@ LteDownlinkCtrlSinrTestCase::DoRun (void)
   NS_LOG_INFO ("Ctrl Frame - Theoretical SINR: " << *m_expectedSinr);
   NS_LOG_INFO ("Ctrl Frame - Calculated SINR: " << *(actualSinrCatcher.GetValue ()));
 
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL(*(actualSinrCatcher.GetValue ()), *m_expectedSinr, 0.0000001, "Data Frame - Wrong SINR !");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL (*(actualSinrCatcher.GetValue ()), *m_expectedSinr, 0.0000001, "Data Frame - Wrong SINR !");
   dlPhy->Dispose ();
   Simulator::Destroy ();
 }

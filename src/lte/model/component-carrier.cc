@@ -116,18 +116,18 @@ ComponentCarrier::SetUlBandwidth (uint16_t bw)
   NS_LOG_FUNCTION (this << bw);
   switch (bw)
     {
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_ulBandwidth = bw;
-      break;
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_ulBandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("Invalid bandwidth value " << bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("Invalid bandwidth value " << bw);
+        break;
     }
 }
 
@@ -143,18 +143,18 @@ ComponentCarrier::SetDlBandwidth (uint16_t bw)
   NS_LOG_FUNCTION (this << bw);
   switch (bw)
     {
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_dlBandwidth = bw;
-      break;
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_dlBandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("Invalid bandwidth value " << bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("Invalid bandwidth value " << bw);
+        break;
     }
 }
 

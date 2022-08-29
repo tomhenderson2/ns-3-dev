@@ -72,6 +72,7 @@ public:
    * \param size The window size. Must be a multiple of 8.
    */
   void SetBitMapSize (uint16_t size);
+
 private:
   /**
    * \brief Check if a sequence number in the window has been received.

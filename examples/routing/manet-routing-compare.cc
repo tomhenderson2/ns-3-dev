@@ -146,8 +146,7 @@ RoutingExperiment::RoutingExperiment ()
     m_CSVfileName ("manet-routing.output.csv"),
     m_traceMobility (false),
     m_protocol (2) // AODV
-{
-}
+{}
 
 static inline std::string
 PrintReceivedPacket (Ptr<Socket> socket, Ptr<Packet> packet, Address senderAddress)
@@ -234,12 +233,12 @@ main (int argc, char *argv[])
   //blank out the last output file and write the column headers
   std::ofstream out (CSVfileName.c_str ());
   out << "SimulationSecond," <<
-  "ReceiveRate," <<
-  "PacketsReceived," <<
-  "NumberOfSinks," <<
-  "RoutingProtocol," <<
-  "TransmissionPower" <<
-  std::endl;
+    "ReceiveRate," <<
+    "PacketsReceived," <<
+    "NumberOfSinks," <<
+    "RoutingProtocol," <<
+    "TransmissionPower" <<
+    std::endl;
   out.close ();
 
   int nSinks = 10;
@@ -330,23 +329,23 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
 
   switch (m_protocol)
     {
-    case 1:
-      list.Add (olsr, 100);
-      m_protocolName = "OLSR";
-      break;
-    case 2:
-      list.Add (aodv, 100);
-      m_protocolName = "AODV";
-      break;
-    case 3:
-      list.Add (dsdv, 100);
-      m_protocolName = "DSDV";
-      break;
-    case 4:
-      m_protocolName = "DSR";
-      break;
-    default:
-      NS_FATAL_ERROR ("No such protocol:" << m_protocol);
+      case 1:
+        list.Add (olsr, 100);
+        m_protocolName = "OLSR";
+        break;
+      case 2:
+        list.Add (aodv, 100);
+        m_protocolName = "AODV";
+        break;
+      case 3:
+        list.Add (dsdv, 100);
+        m_protocolName = "DSDV";
+        break;
+      case 4:
+        m_protocolName = "DSR";
+        break;
+      default:
+        NS_FATAL_ERROR ("No such protocol:" << m_protocol);
     }
 
   if (m_protocol < 4)

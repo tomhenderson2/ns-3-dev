@@ -62,7 +62,8 @@ public:
   /**
     * Destructor
     */
-  virtual ~ParallelCommunicationInterface() {}
+  virtual ~ParallelCommunicationInterface ()
+  {}
   /**
    * \copydoc MpiInterface::Destroy
    */
@@ -99,6 +100,7 @@ public:
    * \copydoc MpiInterface::GetCommunicator
    */
   virtual MPI_Comm GetCommunicator () = 0;
+
 private:
 };
 

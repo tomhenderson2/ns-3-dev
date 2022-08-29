@@ -170,6 +170,7 @@ public:
                           const Time& rtt);
 
 protected:
+
 private:
   /**
    * \brief Recalculate alpha and beta every RTT

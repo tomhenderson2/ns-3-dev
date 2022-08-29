@@ -86,6 +86,7 @@ public:
    */
   static TypeId GetTypeId (void);
   GaussMarkovMobilityModel ();
+
 private:
   /**
    * Initialize the model and calculate new velocity, direction, and pitch

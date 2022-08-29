@@ -293,7 +293,7 @@ WifiDefaultAckManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
   if (!hdr.IsBlockAckReq ()
       && txParams.GetSize (receiver) == 0
       && hdr.GetSequenceNumber ()
-         == m_mac->GetQosTxop (tid)->GetBaStartingSequence (receiver, tid))
+      == m_mac->GetQosTxop (tid)->GetBaStartingSequence (receiver, tid))
     {
       NS_LOG_DEBUG ("Sending a single MPDU, no previous frame to ack: request Normal Ack");
       WifiNormalAck* acknowledgment = new WifiNormalAck;
@@ -352,8 +352,8 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
   const WifiTxParameters::PsduInfo* psduInfo = txParams.GetPsduInfo (receiver);
 
   NS_ABORT_MSG_IF (!hdr.IsQosData (),
-                    "QoS data frames only can be aggregated when transmitting a "
-                    "DL MU PPDU acknowledged via a sequence of BAR and BA frames");
+                   "QoS data frames only can be aggregated when transmitting a "
+                   "DL MU PPDU acknowledged via a sequence of BAR and BA frames");
   uint8_t tid = hdr.GetQosTid ();
   Ptr<QosTxop> edca = m_mac->GetQosTxop (QosUtilsMapTidToAc (tid));
 
@@ -372,7 +372,7 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
       NS_ASSERT (acknowledgment);
 
       if ((acknowledgment->stationsSendBlockAckReqTo.find (receiver)
-            != acknowledgment->stationsSendBlockAckReqTo.end ())
+           != acknowledgment->stationsSendBlockAckReqTo.end ())
           || (acknowledgment->stationsReplyingWithBlockAck.find (receiver)
               != acknowledgment->stationsReplyingWithBlockAck.end ()))
         {
@@ -386,7 +386,7 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
       // Given that we are adding an MPDU, the receiver must be scheduled for
       // responding immediately with a Block Ack
       NS_ASSERT (acknowledgment->stationsReplyingWithNormalAck.size () == 1
-                  && acknowledgment->stationsReplyingWithNormalAck.begin ()->first == receiver);
+                 && acknowledgment->stationsReplyingWithNormalAck.begin ()->first == receiver);
 
 
       // acknowledgment points to the m_acknowledgment member of txParams, which is
@@ -398,11 +398,11 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
 
       acknowledgment->stationsReplyingWithBlockAck.emplace
         (receiver,
-          WifiDlMuBarBaSequence::BlockAckInfo
-          {
-            m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
-            edca->GetBlockAckType (receiver, tid)
-          });
+        WifiDlMuBarBaSequence::BlockAckInfo
+      {
+        m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
+        edca->GetBlockAckType (receiver, tid)
+      });
       return std::unique_ptr<WifiDlMuBarBaSequence> (acknowledgment);
     }
 
@@ -430,13 +430,13 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
       NS_LOG_DEBUG ("Adding STA " << receiver << " to the list of stations receiving a BlockAckReq");
       acknowledgment->stationsSendBlockAckReqTo.emplace
         (receiver,
-          WifiDlMuBarBaSequence::BlockAckReqInfo
-          {
-            m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
-            edca->GetBlockAckReqType (receiver, tid),
-            m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
-            edca->GetBlockAckType (receiver, tid)
-          });
+        WifiDlMuBarBaSequence::BlockAckReqInfo
+      {
+        m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
+        edca->GetBlockAckReqType (receiver, tid),
+        m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
+        edca->GetBlockAckType (receiver, tid)
+      });
 
       acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::BLOCK_ACK);
       return std::unique_ptr<WifiDlMuBarBaSequence> (acknowledgment);
@@ -458,10 +458,10 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
   NS_LOG_DEBUG ("Adding STA " << receiver << " as the station that will immediately reply with a Normal Ack");
   acknowledgment->stationsReplyingWithNormalAck.emplace
     (receiver,
-      WifiDlMuBarBaSequence::AckInfo
-      {
-        m_mac->GetWifiRemoteStationManager ()->GetAckTxVector (receiver, txParams.m_txVector)
-      });
+    WifiDlMuBarBaSequence::AckInfo
+    {
+      m_mac->GetWifiRemoteStationManager ()->GetAckTxVector (receiver, txParams.m_txVector)
+    });
 
   acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::NORMAL_ACK);
   return std::unique_ptr<WifiDlMuBarBaSequence> (acknowledgment);
@@ -497,8 +497,8 @@ WifiDefaultAckManager::GetAckInfoIfTfMuBar (Ptr<const WifiMacQueueItem> mpdu,
       uint16_t staId = apMac->GetAssociationId (receiver);
 
       NS_ABORT_MSG_IF (!hdr.IsQosData (),
-                      "QoS data frames only can be aggregated when transmitting a "
-                      "DL MU PPDU acknowledged via a MU-BAR sent as SU frame");
+                       "QoS data frames only can be aggregated when transmitting a "
+                       "DL MU PPDU acknowledged via a MU-BAR sent as SU frame");
       uint8_t tid = hdr.GetQosTid ();
 
       // Add the receiver to the list of stations that will reply with a Block Ack
@@ -529,12 +529,12 @@ WifiDefaultAckManager::GetAckInfoIfTfMuBar (Ptr<const WifiMacQueueItem> mpdu,
       Ptr<QosTxop> edca = m_mac->GetQosTxop (QosUtilsMapTidToAc (tid));
       acknowledgment->stationsReplyingWithBlockAck.emplace
         (receiver,
-          WifiDlMuTfMuBar::BlockAckInfo
-          {
-            edca->GetBaManager ()->GetBlockAckReqHeader (receiver, tid),
-            blockAckTxVector,
-            edca->GetBlockAckType (receiver, tid)
-          });
+        WifiDlMuTfMuBar::BlockAckInfo
+      {
+        edca->GetBaManager ()->GetBlockAckReqHeader (receiver, tid),
+        blockAckTxVector,
+        edca->GetBlockAckType (receiver, tid)
+      });
 
       acknowledgment->barTypes.push_back (edca->GetBlockAckReqType (receiver, tid));
       acknowledgment->muBarTxVector = m_mac->GetWifiRemoteStationManager ()->GetRtsTxVector (receiver);
@@ -545,7 +545,7 @@ WifiDefaultAckManager::GetAckInfoIfTfMuBar (Ptr<const WifiMacQueueItem> mpdu,
   // an MPDU addressed to the same receiver has been already added
   NS_ASSERT (acknowledgment);
   NS_ABORT_MSG_IF (!hdr.IsQosData (),
-                    "QoS data frames only can be aggregated when transmitting a DL MU PPDU");
+                   "QoS data frames only can be aggregated when transmitting a DL MU PPDU");
 
   // no change is needed
   return nullptr;
@@ -581,8 +581,8 @@ WifiDefaultAckManager::GetAckInfoIfAggregatedMuBar (Ptr<const WifiMacQueueItem> 
       uint16_t staId = apMac->GetAssociationId (receiver);
 
       NS_ABORT_MSG_IF (!hdr.IsQosData (),
-                      "QoS data frames only can be aggregated when transmitting a "
-                      "DL MU PPDU acknowledged via a sequence of BAR and BA frames");
+                       "QoS data frames only can be aggregated when transmitting a "
+                       "DL MU PPDU acknowledged via a sequence of BAR and BA frames");
       uint8_t tid = hdr.GetQosTid ();
 
       // Add the receiver to the list of stations that will reply with a Block Ack
@@ -613,13 +613,13 @@ WifiDefaultAckManager::GetAckInfoIfAggregatedMuBar (Ptr<const WifiMacQueueItem> 
       Ptr<QosTxop> edca = m_mac->GetQosTxop (QosUtilsMapTidToAc (tid));
       acknowledgment->stationsReplyingWithBlockAck.emplace
         (receiver,
-          WifiDlMuAggregateTf::BlockAckInfo
-          {
-            GetMuBarSize ({edca->GetBlockAckReqType (receiver, tid)}),
-            edca->GetBaManager ()->GetBlockAckReqHeader (receiver, tid),
-            blockAckTxVector,
-            edca->GetBlockAckType (receiver, tid)
-          });
+        WifiDlMuAggregateTf::BlockAckInfo
+      {
+        GetMuBarSize ({edca->GetBlockAckReqType (receiver, tid)}),
+        edca->GetBaManager ()->GetBlockAckReqHeader (receiver, tid),
+        blockAckTxVector,
+        edca->GetBlockAckType (receiver, tid)
+      });
 
       acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::NO_EXPLICIT_ACK);
       return std::unique_ptr<WifiDlMuAggregateTf> (acknowledgment);

@@ -66,9 +66,9 @@ RandomWaypointMobilityModel::BeginWalk (void)
   double dx = (destination.x - m_current.x);
   double dy = (destination.y - m_current.y);
   double dz = (destination.z - m_current.z);
-  double k = speed / std::sqrt (dx*dx + dy*dy + dz*dz);
+  double k = speed / std::sqrt (dx * dx + dy * dy + dz * dz);
 
-  m_helper.SetVelocity (Vector (k*dx, k*dy, k*dz));
+  m_helper.SetVelocity (Vector (k * dx, k * dy, k * dz));
   m_helper.Unpause ();
   Time travelDelay = Seconds (CalculateDistance (destination, m_current) / speed);
   m_event.Cancel ();

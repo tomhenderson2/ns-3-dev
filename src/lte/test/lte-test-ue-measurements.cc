@@ -1565,10 +1565,10 @@ LteUeMeasurementsPiecewiseTestCase3::RecvMeasurementReportCallback (
               NS_TEST_ASSERT_MSG_EQ (it.haveRsrqResult, true,
                                      "Report does not contain measured RSRQ result");
               NS_LOG_DEBUG (this << " Neighbour cellId=" << it.physCellId
-                            << " rsrp=" << (uint16_t) it.rsrpResult
-                            << " (" << EutranMeasurementMapping::RsrpRange2Dbm (it.rsrpResult) << " dBm)"
-                            << " rsrq=" << (uint16_t) it.rsrqResult
-                            << " (" << EutranMeasurementMapping::RsrqRange2Db (it.rsrqResult) << " dB)");
+                                 << " rsrp=" << (uint16_t) it.rsrpResult
+                                 << " (" << EutranMeasurementMapping::RsrpRange2Dbm (it.rsrpResult) << " dBm)"
+                                 << " rsrq=" << (uint16_t) it.rsrqResult
+                                 << " (" << EutranMeasurementMapping::RsrqRange2Db (it.rsrqResult) << " dB)");
             }
 
         } // end of else of if (measResults.measResultListEutra.size () == 0)

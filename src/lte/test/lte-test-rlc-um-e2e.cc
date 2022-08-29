@@ -56,9 +56,9 @@ LteRlcUmE2eTestSuite::LteRlcUmE2eTestSuite ()
   double losses[] = {0.0, 0.10, 0.25, 0.50, 0.75, 0.90, 1.00};
   uint32_t seeds[] = {1111, 2222, 3333, 4444, 5555, 6666, 7777, 8888, 9999, 10101};
 
-  for ( uint32_t l = 0 ; l < (sizeof (losses) / sizeof (double)) ; l++ )
+  for ( uint32_t l = 0; l < (sizeof (losses) / sizeof (double)); l++ )
     {
-      for ( uint32_t s = 0 ; s < (sizeof (seeds) / sizeof (uint32_t)) ; s++ )
+      for ( uint32_t s = 0; s < (sizeof (seeds) / sizeof (uint32_t)); s++ )
         {
           std::ostringstream name;
           name << " Losses = " << losses[l] << "%. Seed = " << seeds[s];
@@ -96,8 +96,7 @@ LteRlcUmE2eTestCase::LteRlcUmE2eTestCase (std::string name, uint32_t seed, doubl
 }
 
 LteRlcUmE2eTestCase::~LteRlcUmE2eTestCase ()
-{
-}
+{}
 
 
 void

@@ -388,7 +388,7 @@ public:
 
 }; // end of class EutranMeasurementMapping
 
-}; // namespace ns3
+}  // namespace ns3
 
 
 #endif /* LTE_COMMON_H_ */

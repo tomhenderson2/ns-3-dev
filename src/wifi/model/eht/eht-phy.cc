@@ -190,8 +190,8 @@ WifiMode
 EhtPhy::GetEhtMcs (uint8_t index)
 {
 #define CASE(x) \
-case x: \
-  return GetEhtMcs ## x (); \
+  case x: \
+    return GetEhtMcs ## x (); \
 
   switch (index)
     {
@@ -217,12 +217,12 @@ case x: \
 }
 
 #define GET_EHT_MCS(x) \
-WifiMode \
-EhtPhy::GetEhtMcs ## x (void) \
-{ \
-  static WifiMode mcs = CreateEhtMcs (x); \
-  return mcs; \
-}; \
+  WifiMode \
+  EhtPhy::GetEhtMcs ## x (void) \
+  { \
+    static WifiMode mcs = CreateEhtMcs (x); \
+    return mcs; \
+  }; \
 
 GET_EHT_MCS (0)
 GET_EHT_MCS (1)

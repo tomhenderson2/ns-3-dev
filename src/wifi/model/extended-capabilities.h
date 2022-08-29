@@ -160,7 +160,6 @@ public:
    */
   uint8_t GetExtendedCapabilitiesByte8 (void) const;
 
-
 private:
   //fields if HT supported
   uint8_t m_20_40_bssCoexistenceManagementSupport; ///< 20/40 BSS Coexistence Management Support

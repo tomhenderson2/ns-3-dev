@@ -314,23 +314,23 @@ public:
    * \return true if the WifiTxVector parameters are allowed by the standard
    */
   bool IsValid (void) const;
-   /**
-   * Return true if this TX vector is used for a multi-user transmission.
-   *
-   * \return true if this TX vector is used for a multi-user transmission
-   */
+  /**
+  * Return true if this TX vector is used for a multi-user transmission.
+  *
+  * \return true if this TX vector is used for a multi-user transmission
+  */
   bool IsMu (void) const;
-   /**
-   * Return true if this TX vector is used for a downlink multi-user transmission.
-   *
-   * \return true if this TX vector is used for a downlink multi-user transmission
-   */
+  /**
+  * Return true if this TX vector is used for a downlink multi-user transmission.
+  *
+  * \return true if this TX vector is used for a downlink multi-user transmission
+  */
   bool IsDlMu (void) const;
-   /**
-   * Return true if this TX vector is used for an uplink multi-user transmission.
-   *
-   * \return true if this TX vector is used for an uplink multi-user transmission
-   */
+  /**
+  * Return true if this TX vector is used for an uplink multi-user transmission.
+  *
+  * \return true if this TX vector is used for an uplink multi-user transmission
+  */
   bool IsUlMu (void) const;
   /**
     * Get the RU specification for the STA-ID.
@@ -339,55 +339,54 @@ public:
     * \param staId the station ID
     * \return the RU specification for the STA-ID
     */
-   HeRu::RuSpec GetRu (uint16_t staId) const;
-   /**
-    * Set the RU specification for the STA-ID.
-    * This is applicable only for MU.
-    *
-    * \param ru the RU specification
-    * \param staId the station ID
-    */
-   void SetRu (HeRu::RuSpec ru, uint16_t staId);
-   /**
-    * Get the HE MU user-specific transmission information for the given STA-ID.
-    * This is applicable only for HE MU.
-    *
-    * \param staId the station ID
-    * \return the HE MU user-specific transmission information for the given STA-ID
-    */
-   HeMuUserInfo GetHeMuUserInfo (uint16_t staId) const;
-   /**
-    * Set the HE MU user-specific transmission information for the given STA-ID.
-    * This is applicable only for HE MU.
-    *
-    * \param staId the station ID
-    * \param userInfo the HE MU user-specific transmission information
-    */
-   void SetHeMuUserInfo (uint16_t staId, HeMuUserInfo userInfo);
-   /**
-    * Get a const reference to the map HE MU user-specific transmission information indexed by STA-ID.
-    * This is applicable only for HE MU.
-    *
-    * \return a const reference to the map of HE MU user-specific information indexed by STA-ID
-    */
-   const HeMuUserInfoMap& GetHeMuUserInfoMap (void) const;
-   /**
-    * Get a reference to the map HE MU user-specific transmission information indexed by STA-ID.
-    * This is applicable only for HE MU.
-    *
-    * \return a reference to the map of HE MU user-specific information indexed by STA-ID
-    */
-   HeMuUserInfoMap& GetHeMuUserInfoMap (void);
-   /**
-    * Get the number of RUs per HE-SIG-B content channel.
-    * This is applicable only for MU. MU-MIMO (i.e. multiple stations
-    * per RU) is not supported yet.
-    * See section 27.3.10.8.3 of IEEE 802.11ax draft 4.0.
-    *
-    * \return a pair containing the number of RUs in each HE-SIG-B content channel (resp. 1 and 2)
-    */
-   std::pair<std::size_t, std::size_t> GetNumRusPerHeSigBContentChannel (void) const;
-
+  HeRu::RuSpec GetRu (uint16_t staId) const;
+  /**
+   * Set the RU specification for the STA-ID.
+   * This is applicable only for MU.
+   *
+   * \param ru the RU specification
+   * \param staId the station ID
+   */
+  void SetRu (HeRu::RuSpec ru, uint16_t staId);
+  /**
+   * Get the HE MU user-specific transmission information for the given STA-ID.
+   * This is applicable only for HE MU.
+   *
+   * \param staId the station ID
+   * \return the HE MU user-specific transmission information for the given STA-ID
+   */
+  HeMuUserInfo GetHeMuUserInfo (uint16_t staId) const;
+  /**
+   * Set the HE MU user-specific transmission information for the given STA-ID.
+   * This is applicable only for HE MU.
+   *
+   * \param staId the station ID
+   * \param userInfo the HE MU user-specific transmission information
+   */
+  void SetHeMuUserInfo (uint16_t staId, HeMuUserInfo userInfo);
+  /**
+   * Get a const reference to the map HE MU user-specific transmission information indexed by STA-ID.
+   * This is applicable only for HE MU.
+   *
+   * \return a const reference to the map of HE MU user-specific information indexed by STA-ID
+   */
+  const HeMuUserInfoMap& GetHeMuUserInfoMap (void) const;
+  /**
+   * Get a reference to the map HE MU user-specific transmission information indexed by STA-ID.
+   * This is applicable only for HE MU.
+   *
+   * \return a reference to the map of HE MU user-specific information indexed by STA-ID
+   */
+  HeMuUserInfoMap& GetHeMuUserInfoMap (void);
+  /**
+   * Get the number of RUs per HE-SIG-B content channel.
+   * This is applicable only for MU. MU-MIMO (i.e. multiple stations
+   * per RU) is not supported yet.
+   * See section 27.3.10.8.3 of IEEE 802.11ax draft 4.0.
+   *
+   * \return a pair containing the number of RUs in each HE-SIG-B content channel (resp. 1 and 2)
+   */
+  std::pair<std::size_t, std::size_t> GetNumRusPerHeSigBContentChannel (void) const;
 
 private:
   WifiMode m_mode;               /**< The DATARATE parameter in Table 15-4.

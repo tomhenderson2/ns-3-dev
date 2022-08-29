@@ -74,7 +74,7 @@ class HwmpSimplestRegressionTest : public TestCase
 {
 public:
   HwmpSimplestRegressionTest ();
-  virtual ~HwmpSimplestRegressionTest();
+  virtual ~HwmpSimplestRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function

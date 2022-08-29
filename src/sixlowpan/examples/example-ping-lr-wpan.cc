@@ -57,7 +57,7 @@ int main (int argc, char** argv)
     }
 
   NodeContainer nodes;
-  nodes.Create(2);
+  nodes.Create (2);
 
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
@@ -73,7 +73,7 @@ int main (int argc, char** argv)
 
   LrWpanHelper lrWpanHelper;
   // Add and install the LrWpanNetDevice for each node
-  NetDeviceContainer lrwpanDevices = lrWpanHelper.Install(nodes);
+  NetDeviceContainer lrwpanDevices = lrWpanHelper.Install (nodes);
 
   // Fake PAN association and short address assignment.
   // This is needed because the lr-wpan module does not provide (yet)
@@ -127,7 +127,7 @@ int main (int argc, char** argv)
   if (enableLSixlowLogLevelInfo)
     {
       Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> (&std::cout);
-      Ipv6RoutingHelper::PrintNeighborCacheAllAt (Seconds(9), routingStream);
+      Ipv6RoutingHelper::PrintNeighborCacheAllAt (Seconds (9), routingStream);
     }
 
   Simulator::Stop (Seconds (10));

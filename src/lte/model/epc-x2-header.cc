@@ -33,8 +33,7 @@ EpcX2Header::EpcX2Header ()
     m_procedureCode (0xfa),
     m_lengthOfIes (0xfa),
     m_numberOfIes (0xfa)
-{
-}
+{}
 
 EpcX2Header::~EpcX2Header ()
 {
@@ -49,7 +48,7 @@ EpcX2Header::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2Header")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcX2Header> ()
   ;
   return tid;
@@ -174,7 +173,7 @@ EpcX2HandoverRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2HandoverRequestHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcX2HandoverRequestHeader> ()
   ;
   return tid;
@@ -441,8 +440,7 @@ EpcX2HandoverRequestAckHeader::EpcX2HandoverRequestAckHeader ()
     m_headerLength (2 + 2 + 4 + 4),
     m_oldEnbUeX2apId (0xfffa),
     m_newEnbUeX2apId (0xfffa)
-{
-}
+{}
 
 EpcX2HandoverRequestAckHeader::~EpcX2HandoverRequestAckHeader ()
 {
@@ -459,7 +457,7 @@ EpcX2HandoverRequestAckHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2HandoverRequestAckHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcX2HandoverRequestAckHeader> ()
   ;
   return tid;
@@ -668,8 +666,7 @@ EpcX2HandoverPreparationFailureHeader::EpcX2HandoverPreparationFailureHeader ()
     m_oldEnbUeX2apId (0xfffa),
     m_cause (0xfffa),
     m_criticalityDiagnostics (0xfffa)
-{
-}
+{}
 
 EpcX2HandoverPreparationFailureHeader::~EpcX2HandoverPreparationFailureHeader ()
 {
@@ -685,7 +682,7 @@ EpcX2HandoverPreparationFailureHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2HandoverPreparationFailureHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcX2HandoverPreparationFailureHeader> ()
   ;
   return tid;
@@ -811,7 +808,7 @@ EpcX2SnStatusTransferHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2SnStatusTransferHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcX2SnStatusTransferHeader> ()
   ;
   return tid;
@@ -986,8 +983,7 @@ EpcX2UeContextReleaseHeader::EpcX2UeContextReleaseHeader ()
     m_headerLength (2 + 2),
     m_oldEnbUeX2apId (0xfffa),
     m_newEnbUeX2apId (0xfffa)
-{
-}
+{}
 
 EpcX2UeContextReleaseHeader::~EpcX2UeContextReleaseHeader ()
 {
@@ -1002,7 +998,7 @@ EpcX2UeContextReleaseHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2UeContextReleaseHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcX2UeContextReleaseHeader> ()
   ;
   return tid;
@@ -1108,7 +1104,7 @@ EpcX2LoadInformationHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2LoadInformationHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcX2LoadInformationHeader> ()
   ;
   return tid;
@@ -1337,7 +1333,7 @@ EpcX2ResourceStatusUpdateHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2ResourceStatusUpdateHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpcX2ResourceStatusUpdateHeader> ()
   ;
   return tid;

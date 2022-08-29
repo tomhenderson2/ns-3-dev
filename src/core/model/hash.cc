@@ -35,7 +35,7 @@ NS_LOG_COMPONENT_DEFINE ("Hash");
 Hasher& GetStaticHash (void)
 {
   static Hasher g_hasher = Hasher ();
-  g_hasher.clear();
+  g_hasher.clear ();
   return g_hasher;
 }
 

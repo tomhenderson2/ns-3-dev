@@ -88,12 +88,10 @@ ThreeGppChannelConditionModelTestCase::ThreeGppChannelConditionModelTestCase ()
   : TestCase ("Test case for the child classes of ThreeGppChannelConditionModel"),
     m_testVectors (),
     m_tolerance (2e-3)
-{
-}
+{}
 
 ThreeGppChannelConditionModelTestCase::~ThreeGppChannelConditionModelTestCase ()
-{
-}
+{}
 
 void
 ThreeGppChannelConditionModelTestCase::EvaluateChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b)

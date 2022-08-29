@@ -135,8 +135,6 @@ protected:
   // inherited from Object
   virtual void DoInitialize ();
 
-
-
 private:
 
   Ptr<Building> m_myBuilding; ///< Building

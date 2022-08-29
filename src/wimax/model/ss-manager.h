@@ -103,6 +103,7 @@ public:
    * \returns the number of registered SSs
    */
   uint32_t GetNRegisteredSSs (void) const;
+
 private:
   std::vector<SSRecord*> *m_ssRecords; ///< the SS records
 };

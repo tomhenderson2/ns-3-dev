@@ -178,32 +178,32 @@ CcHelper::EquallySpacedCcs ()
   uint16_t maxBandwidthRb = std::max<uint16_t> (m_ulBandwidth, m_dlBandwidth);
 
   // Convert bandwidth from RBs to kHz
-  uint32_t maxBandwidthKhz = LteSpectrumValueHelper::GetChannelBandwidth(maxBandwidthRb) / 1e3;
+  uint32_t maxBandwidthKhz = LteSpectrumValueHelper::GetChannelBandwidth (maxBandwidthRb) / 1e3;
 
   for (uint8_t i = 0; i < m_numberOfComponentCarriers; i++)
     {
       // Make sure we stay within the same band.
       if (LteSpectrumValueHelper::GetUplinkCarrierBand (ulEarfcn) !=
           LteSpectrumValueHelper::GetUplinkCarrierBand (m_ulEarfcn)
-       || LteSpectrumValueHelper::GetDownlinkCarrierBand (dlEarfcn) !=
+          || LteSpectrumValueHelper::GetDownlinkCarrierBand (dlEarfcn) !=
           LteSpectrumValueHelper::GetDownlinkCarrierBand (m_dlEarfcn))
         {
           NS_FATAL_ERROR ("Band is not wide enough to allocate " << +m_numberOfComponentCarriers << " CCs");
         }
 
-      bool pc =false;
+      bool pc = false;
 
       if (i == 0)
         {
           pc = true;
         }
       ComponentCarrier cc = CreateSingleCc (m_ulBandwidth, m_dlBandwidth, ulEarfcn, dlEarfcn, pc);
-      ccmap.insert (std::pair<uint8_t, ComponentCarrier >(i, cc));
+      ccmap.insert (std::pair<uint8_t, ComponentCarrier > (i, cc));
 
-      NS_LOG_INFO("ulBandwidth: " << m_ulBandwidth <<
-                  ", dlBandwidth: " << m_dlBandwidth <<
-                  ", ulEarfcn: " << ulEarfcn <<
-                  ", dlEarfcn: " << dlEarfcn);
+      NS_LOG_INFO ("ulBandwidth: " << m_ulBandwidth <<
+                   ", dlBandwidth: " << m_dlBandwidth <<
+                   ", ulEarfcn: " << ulEarfcn <<
+                   ", dlEarfcn: " << dlEarfcn);
 
       // The spacing between the centre frequencies of two contiguous CCs should be multiple of 300 kHz.
       // Round spacing up to 300 kHz.

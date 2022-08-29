@@ -51,8 +51,7 @@ public:
    */
   FdNetDeviceHelper ();
   virtual ~FdNetDeviceHelper ()
-  {
-  }
+  {}
 
   /**
    * Set the TypeId of the Objects to be created by this helper.

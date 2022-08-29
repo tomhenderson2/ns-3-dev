@@ -44,8 +44,7 @@ HwmpProtocolMac::HwmpProtocolMac (uint32_t ifIndex, Ptr<HwmpProtocol> protocol) 
   NS_LOG_FUNCTION (this << ifIndex << protocol);
 }
 HwmpProtocolMac::~HwmpProtocolMac ()
-{
-}
+{}
 void
 HwmpProtocolMac::SetParent (Ptr<MeshWifiInterfaceMac> parent)
 {
@@ -75,13 +74,13 @@ HwmpProtocolMac::ReceiveData (Ptr<Packet> packet, const WifiMacHeader & header)
   Mac48Address source;
   switch (meshHdr.GetAddressExt ())
     {
-    case 0:
-      source = header.GetAddr4 ();
-      destination = header.GetAddr3 ();
-      break;
-    default:
-      NS_FATAL_ERROR (
-        "6-address scheme is not yet supported and 4-address extension is not supposed to be used for data frames.");
+      case 0:
+        source = header.GetAddr4 ();
+        destination = header.GetAddr3 ();
+        break;
+      default:
+        NS_FATAL_ERROR (
+          "6-address scheme is not yet supported and 4-address extension is not supposed to be used for data frames.");
     }
   tag.SetSeqno (meshHdr.GetMeshSeqno ());
   tag.SetTtl (meshHdr.GetMeshTtl ());
@@ -457,32 +456,31 @@ HwmpProtocolMac::GetChannelId () const
 HwmpProtocolMac::Statistics::Statistics () :
   txPreq (0), rxPreq (0), txPrep (0), rxPrep (0), txPerr (0), rxPerr (0), txMgt (0), txMgtBytes (0),
   rxMgt (0), rxMgtBytes (0), txData (0), txDataBytes (0), rxData (0), rxDataBytes (0)
-{
-}
+{}
 void
 HwmpProtocolMac::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  "txPreq= \"" << txPreq << "\"" << std::endl <<
-  "txPrep=\"" << txPrep << "\"" << std::endl <<
-  "txPerr=\"" << txPerr << "\"" << std::endl <<
-  "rxPreq=\"" << rxPreq << "\"" << std::endl <<
-  "rxPrep=\"" << rxPrep << "\"" << std::endl <<
-  "rxPerr=\"" << rxPerr << "\"" << std::endl <<
-  "txMgt=\"" << txMgt << "\"" << std::endl <<
-  "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
-  "rxMgt=\"" << rxMgt << "\"" << std::endl <<
-  "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
-  "txData=\"" << txData << "\"" << std::endl <<
-  "txDataBytes=\"" << txDataBytes << "\"" << std::endl <<
-  "rxData=\"" << rxData << "\"" << std::endl <<
-  "rxDataBytes=\"" << rxDataBytes << "\"/>" << std::endl;
+    "txPreq= \"" << txPreq << "\"" << std::endl <<
+    "txPrep=\"" << txPrep << "\"" << std::endl <<
+    "txPerr=\"" << txPerr << "\"" << std::endl <<
+    "rxPreq=\"" << rxPreq << "\"" << std::endl <<
+    "rxPrep=\"" << rxPrep << "\"" << std::endl <<
+    "rxPerr=\"" << rxPerr << "\"" << std::endl <<
+    "txMgt=\"" << txMgt << "\"" << std::endl <<
+    "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
+    "rxMgt=\"" << rxMgt << "\"" << std::endl <<
+    "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
+    "txData=\"" << txData << "\"" << std::endl <<
+    "txDataBytes=\"" << txDataBytes << "\"" << std::endl <<
+    "rxData=\"" << rxData << "\"" << std::endl <<
+    "rxDataBytes=\"" << rxDataBytes << "\"/>" << std::endl;
 }
 void
 HwmpProtocolMac::Report (std::ostream & os) const
 {
   os << "<HwmpProtocolMac" << std::endl <<
-  "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
+    "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</HwmpProtocolMac>" << std::endl;
 }

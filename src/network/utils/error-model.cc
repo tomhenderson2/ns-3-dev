@@ -83,7 +83,7 @@ TypeId ErrorModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ErrorModel")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddAttribute ("IsEnabled", "Whether this ErrorModel is enabled or not.",
                    BooleanValue (true),
                    MakeBooleanAccessor (&ErrorModel::m_enable),
@@ -152,7 +152,7 @@ TypeId RateErrorModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RateErrorModel")
     .SetParent<ErrorModel> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<RateErrorModel> ()
     .AddAttribute ("ErrorUnit", "The error unit",
                    EnumValue (ERROR_UNIT_BYTE),
@@ -236,15 +236,15 @@ RateErrorModel::DoCorrupt (Ptr<Packet> p)
     }
   switch (m_unit)
     {
-    case ERROR_UNIT_PACKET:
-      return DoCorruptPkt (p);
-    case ERROR_UNIT_BYTE:
-      return DoCorruptByte (p);
-    case ERROR_UNIT_BIT:
-      return DoCorruptBit (p);
-    default:
-      NS_ASSERT_MSG (false, "m_unit not supported yet");
-      break;
+      case ERROR_UNIT_PACKET:
+        return DoCorruptPkt (p);
+      case ERROR_UNIT_BYTE:
+        return DoCorruptByte (p);
+      case ERROR_UNIT_BIT:
+        return DoCorruptBit (p);
+      default:
+        NS_ASSERT_MSG (false, "m_unit not supported yet");
+        break;
     }
   return false;
 }
@@ -292,7 +292,7 @@ TypeId BurstErrorModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BurstErrorModel")
     .SetParent<ErrorModel> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<BurstErrorModel> ()
     .AddAttribute ("ErrorRate", "The burst error event.",
                    DoubleValue (0.0),
@@ -312,9 +312,7 @@ TypeId BurstErrorModel::GetTypeId (void)
 
 
 BurstErrorModel::BurstErrorModel () : m_counter (0), m_currentBurstSz (0)
-{
-
-}
+{}
 
 BurstErrorModel::~BurstErrorModel ()
 {
@@ -343,7 +341,7 @@ BurstErrorModel::SetRandomVariable (Ptr<RandomVariableStream> ranVar)
 }
 
 void
-BurstErrorModel::SetRandomBurstSize(Ptr<RandomVariableStream> burstSz)
+BurstErrorModel::SetRandomBurstSize (Ptr<RandomVariableStream> burstSz)
 {
   NS_LOG_FUNCTION (this << burstSz);
   m_burstSize = burstSz;
@@ -354,7 +352,7 @@ BurstErrorModel::AssignStreams (int64_t stream)
 {
   NS_LOG_FUNCTION (this << stream);
   m_burstStart->SetStream (stream);
-  m_burstSize->SetStream(stream);
+  m_burstSize->SetStream (stream);
   return 2;
 }
 
@@ -366,12 +364,12 @@ BurstErrorModel::DoCorrupt (Ptr<Packet> p)
     {
       return false;
     }
-  double ranVar = m_burstStart ->GetValue();
+  double ranVar = m_burstStart->GetValue ();
 
   if (ranVar < m_burstRate)
     {
       // get a new burst size for the new error event
-      m_currentBurstSz = m_burstSize->GetInteger();
+      m_currentBurstSz = m_burstSize->GetInteger ();
       NS_LOG_DEBUG ("new burst size selected: " << m_currentBurstSz);
       if (m_currentBurstSz == 0)
         {
@@ -386,9 +384,9 @@ BurstErrorModel::DoCorrupt (Ptr<Packet> p)
       // not a burst error event
       if (m_counter < m_currentBurstSz)
         {
-         // check to see if all the packets (determined by the last
-         // generated m_currentBurstSz) have been dropped.
-         // If not, drop 1 more packet
+          // check to see if all the packets (determined by the last
+          // generated m_currentBurstSz) have been dropped.
+          // If not, drop 1 more packet
           m_counter++;
           return true;
         }
@@ -421,7 +419,7 @@ TypeId ListErrorModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ListErrorModel")
     .SetParent<ErrorModel> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<ListErrorModel> ()
   ;
   return tid;
@@ -491,7 +489,7 @@ TypeId ReceiveListErrorModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ReceiveListErrorModel")
     .SetParent<ErrorModel> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<ReceiveListErrorModel> ()
   ;
   return tid;
@@ -558,7 +556,7 @@ TypeId BinaryErrorModel::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::BinaryErrorModel")
     .SetParent<ErrorModel> ()
     .AddConstructor<BinaryErrorModel> ()
-    ;
+  ;
   return tid;
 }
 
@@ -581,7 +579,7 @@ BinaryErrorModel::DoCorrupt (Ptr<Packet> p)
     {
       return false;
     }
-  bool ret = m_counter%2;
+  bool ret = m_counter % 2;
   m_counter++;
   return ret;
 }

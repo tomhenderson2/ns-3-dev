@@ -163,8 +163,11 @@ private:
   ObjectFactory   m_ueDeviceFactory; ///< UE device factory
 
   /// LteRlcEntityType_t enumeration
-  enum LteRlcEntityType_t {RLC_UM = 1,
-                           RLC_AM = 2 } m_lteRlcEntityType; ///< RLC entity type
+  enum LteRlcEntityType_t
+  {
+    RLC_UM = 1,
+    RLC_AM = 2
+  } m_lteRlcEntityType;                                     ///< RLC entity type
 
 };
 

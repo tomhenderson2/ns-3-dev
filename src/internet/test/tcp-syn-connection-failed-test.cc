@@ -56,8 +56,7 @@ private:
 };
 
 TcpSynConnectionFailedTest::TcpSynConnectionFailedTest (std::string desc, bool useEcn) : TestCase (desc), m_useEcn (useEcn)
-{
-}
+{}
 
 void
 TcpSynConnectionFailedTest::HandleConnectionFailed (Ptr<Socket> socket)
@@ -82,7 +81,7 @@ TcpSynConnectionFailedTest::DoRun ()
       tcpSocket->SetUseEcn (TcpSocketState::On);
     }
   socket->Bind ();
-  socket->SetConnectCallback (MakeNullCallback <void, Ptr<Socket>>(),
+  socket->SetConnectCallback (MakeNullCallback <void, Ptr<Socket> >(),
                               MakeCallback (&TcpSynConnectionFailedTest::HandleConnectionFailed, this));
   socket->Connect (InetSocketAddress (Ipv4Address::GetLoopback (), 9));
 

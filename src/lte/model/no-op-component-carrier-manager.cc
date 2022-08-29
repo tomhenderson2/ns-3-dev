@@ -58,10 +58,10 @@ TypeId
 NoOpComponentCarrierManager::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::NoOpComponentCarrierManager")
-          .SetParent<LteEnbComponentCarrierManager> ()
-          .SetGroupName("Lte")
-          .AddConstructor<NoOpComponentCarrierManager> ()
-          ;
+    .SetParent<LteEnbComponentCarrierManager> ()
+    .SetGroupName ("Lte")
+    .AddConstructor<NoOpComponentCarrierManager> ()
+  ;
   return tid;
 }
 
@@ -271,7 +271,7 @@ NoOpComponentCarrierManager::DoReleaseDataRadioBearer (uint16_t rnti, uint8_t lc
 }
 
 LteMacSapUser*
-NoOpComponentCarrierManager::DoConfigureSignalBearer(LteEnbCmacSapProvider::LcInfo lcinfo, LteMacSapUser* msu)
+NoOpComponentCarrierManager::DoConfigureSignalBearer (LteEnbCmacSapProvider::LcInfo lcinfo, LteMacSapUser* msu)
 {
   NS_LOG_FUNCTION (this);
 
@@ -295,8 +295,8 @@ void
 NoOpComponentCarrierManager::DoNotifyPrbOccupancy (double prbOccupancy, uint8_t componentCarrierId)
 {
   NS_LOG_FUNCTION (this);
-  NS_LOG_DEBUG ("Update PRB occupancy:"<<prbOccupancy<<" at carrier:"<< (uint32_t) componentCarrierId);
-  m_ccPrbOccupancy.insert(std::pair<uint8_t, double> (componentCarrierId, prbOccupancy));
+  NS_LOG_DEBUG ("Update PRB occupancy:" << prbOccupancy << " at carrier:" << (uint32_t) componentCarrierId);
+  m_ccPrbOccupancy.insert (std::pair<uint8_t, double> (componentCarrierId, prbOccupancy));
 }
 
 void
@@ -376,10 +376,10 @@ TypeId
 RrComponentCarrierManager::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::RrComponentCarrierManager")
-                .SetParent<NoOpComponentCarrierManager> ()
-                .SetGroupName("Lte")
-                .AddConstructor<RrComponentCarrierManager> ()
-                ;
+    .SetParent<NoOpComponentCarrierManager> ()
+    .SetGroupName ("Lte")
+    .AddConstructor<RrComponentCarrierManager> ()
+  ;
   return tid;
 }
 
@@ -392,7 +392,7 @@ RrComponentCarrierManager::DoReportBufferStatus (LteMacSapProvider::ReportBuffer
   uint32_t numberOfCarriersForUe = m_ueInfo.at (params.rnti).m_enabledComponentCarrier;
   if (params.lcid == 0 || params.lcid == 1 || numberOfCarriersForUe == 1)
     {
-      NS_LOG_INFO("Buffer status forwarded to the primary carrier.");
+      NS_LOG_INFO ("Buffer status forwarded to the primary carrier.");
       auto ueManager = m_ccmRrcSapUser->GetUeManager (params.rnti);
       m_macSapProvidersMap.at (ueManager->GetComponentCarrierId ())->ReportBufferStatus (params);
     }
@@ -400,10 +400,10 @@ RrComponentCarrierManager::DoReportBufferStatus (LteMacSapProvider::ReportBuffer
     {
       params.retxQueueSize /= numberOfCarriersForUe;
       params.txQueueSize /= numberOfCarriersForUe;
-      for ( uint16_t i = 0;  i < numberOfCarriersForUe ; i++)
+      for ( uint16_t i = 0;  i < numberOfCarriersForUe; i++)
         {
-          NS_ASSERT_MSG (m_macSapProvidersMap.find(i)!=m_macSapProvidersMap.end(), "Mac sap provider does not exist.");
-          m_macSapProvidersMap.at (i)->ReportBufferStatus(params);
+          NS_ASSERT_MSG (m_macSapProvidersMap.find (i) != m_macSapProvidersMap.end (), "Mac sap provider does not exist.");
+          m_macSapProvidersMap.at (i)->ReportBufferStatus (params);
         }
     }
 }
@@ -442,13 +442,13 @@ RrComponentCarrierManager::DoUlReceiveMacCe (MacCeListElement_s bsr, uint8_t com
           // after the split over all component carriers is is needed to
           // compress again the information to fit MacCeListElement_s structure
           // verify how many Component Carrier are enabled per UE
-          newBsr.m_macCeValue.m_bufferStatus.at(i) = BufferSizeLevelBsr::BufferSize2BsrId (bufferSize/numberOfCarriersForUe);
+          newBsr.m_macCeValue.m_bufferStatus.at (i) = BufferSizeLevelBsr::BufferSize2BsrId (bufferSize / numberOfCarriersForUe);
         }
       // notify MAC of each component carrier that is enabled for this UE
-      for ( uint16_t i = 0;  i < numberOfCarriersForUe ; i++)
+      for ( uint16_t i = 0;  i < numberOfCarriersForUe; i++)
         {
-          NS_ASSERT_MSG (m_ccmMacSapProviderMap.find(i)!=m_ccmMacSapProviderMap.end(), "Mac sap provider does not exist.");
-          m_ccmMacSapProviderMap.find(i)->second->ReportMacCeToScheduler(newBsr);
+          NS_ASSERT_MSG (m_ccmMacSapProviderMap.find (i) != m_ccmMacSapProviderMap.end (), "Mac sap provider does not exist.");
+          m_ccmMacSapProviderMap.find (i)->second->ReportMacCeToScheduler (newBsr);
         }
     }
   else
@@ -459,7 +459,7 @@ RrComponentCarrierManager::DoUlReceiveMacCe (MacCeListElement_s bsr, uint8_t com
 }
 
 void
-RrComponentCarrierManager::DoUlReceiveSr(uint16_t rnti, [[maybe_unused]] uint8_t componentCarrierId)
+RrComponentCarrierManager::DoUlReceiveSr (uint16_t rnti, [[maybe_unused]] uint8_t componentCarrierId)
 {
   NS_LOG_FUNCTION (this);
   // split traffic in uplink equally among carriers

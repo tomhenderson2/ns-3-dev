@@ -420,19 +420,19 @@ Ipv4RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv4Header ipHeader, Ptr<Ipv4
       return false;
     }
 
-  Ptr<NetDevice> boundNetDevice = Socket::GetBoundNetDevice();
+  Ptr<NetDevice> boundNetDevice = Socket::GetBoundNetDevice ();
   if (boundNetDevice)
     {
-      if (boundNetDevice != incomingInterface->GetDevice())
+      if (boundNetDevice != incomingInterface->GetDevice ())
         {
           return false;
         }
     }
 
   NS_LOG_LOGIC ("src = " << m_src << " dst = " << m_dst);
-  if ((m_src == Ipv4Address::GetAny () || ipHeader.GetDestination () == m_src) &&
-      (m_dst == Ipv4Address::GetAny () || ipHeader.GetSource () == m_dst) &&
-      ipHeader.GetProtocol () == m_protocol)
+  if ((m_src == Ipv4Address::GetAny () || ipHeader.GetDestination () == m_src)
+      && (m_dst == Ipv4Address::GetAny () || ipHeader.GetSource () == m_dst)
+      && ipHeader.GetProtocol () == m_protocol)
     {
       Ptr<Packet> copy = p->Copy ();
       // Should check via getsockopt ()..
@@ -461,13 +461,13 @@ Ipv4RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv4Header ipHeader, Ptr<Ipv4
           copy->AddPacketTag (ipTtlTag);
         }
 
-     if (m_protocol == 1)
+      if (m_protocol == 1)
         {
           Icmpv4Header icmpHeader;
           copy->PeekHeader (icmpHeader);
           uint8_t type = icmpHeader.GetType ();
-          if (type < 32 &&
-              ((uint32_t(1) << type) & m_icmpFilter))
+          if (type < 32
+              && ((uint32_t (1) << type) & m_icmpFilter))
             {
               // filter out icmp packet.
               return false;

@@ -62,9 +62,9 @@ const Time smallDelta = NanoSeconds (1);
 const Time aCcaTime = MicroSeconds (4) + smallDelta;
 const std::map<uint16_t, Time> PpduDurations =
 {
-    {20, NanoSeconds (1009600)},
-    {40, NanoSeconds (533600)},
-    {80, NanoSeconds (275200)}
+  {20, NanoSeconds (1009600)},
+  {40, NanoSeconds (533600)},
+  {80, NanoSeconds (275200)}
 };
 
 /**
@@ -145,8 +145,7 @@ WifiPhyCcaThresholdsTest::WifiPhyCcaThresholdsTest ()
     m_CcaSensitivityDbm {-82.0},
     m_secondaryCcaSensitivityThresholds {-72.0, -72.0, -69.0},
     m_obssPdLevel {-82.0}
-{
-}
+{}
 
 Ptr<WifiPsdu>
 WifiPhyCcaThresholdsTest::CreateDummyPsdu (void)
@@ -481,24 +480,19 @@ public:
   }
 
   void NotifySwitchingStart (Time duration) override
-  {
-  }
+  {}
 
   void NotifySleep (void) override
-  {
-  }
+  {}
 
   void NotifyOff (void) override
-  {
-  }
+  {}
 
   void NotifyWakeup (void) override
-  {
-  }
+  {}
 
   void NotifyOn (void) override
-  {
-  }
+  {}
 
   /**
    * Reset function
@@ -650,7 +644,7 @@ private:
   Ptr<SpectrumWifiPhy> m_rxPhy; ///< PHY object of the receiver
   Ptr<SpectrumWifiPhy> m_txPhy; ///< PHY object of the transmitter
 
-  std::vector<Ptr<WaveformGenerator>> m_signalGenerators; ///< Generators of non-wifi signals
+  std::vector<Ptr<WaveformGenerator> > m_signalGenerators; ///< Generators of non-wifi signals
   std::size_t m_numSignalGenerators; ///< The number of non-wifi signals generators needed for the test
 
   std::unique_ptr<CcaTestPhyListener> m_rxPhyStateListener; ///< Listener for PHY state transitions
@@ -664,8 +658,7 @@ WifiPhyCcaIndicationTest::WifiPhyCcaIndicationTest ()
     m_numSignalGenerators (2),
     m_frequency (P20_CENTER_FREQUENCY),
     m_channelWidth (20)
-{
-}
+{}
 
 void
 WifiPhyCcaIndicationTest::StartSignal (Ptr<WaveformGenerator> signalGenerator, double txPowerDbm, uint16_t frequency, uint16_t bandwidth, Time duration)
@@ -693,7 +686,7 @@ void
 WifiPhyCcaIndicationTest::StopSignal (Ptr<WaveformGenerator> signalGenerator)
 {
   NS_LOG_FUNCTION (this << signalGenerator);
-  signalGenerator->Stop();
+  signalGenerator->Stop ();
 }
 
 void
@@ -898,11 +891,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
   ScheduleTest (delay,
                 {{-65.0, MicroSeconds (0), MicroSeconds (100), P20_CENTER_FREQUENCY, 20}},
                 {},
-                {
-                  {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                  {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                  {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                },
+  {
+    {aCcaTime, WifiPhyState::IDLE},               //IDLE after aCCATime
+    {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},               //IDLE just before the transmission ends
+    {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}               //IDLE just after the transmission ends
+  },
                 {});
   delay += Seconds (1.0);
 
@@ -913,23 +906,23 @@ WifiPhyCcaIndicationTest::RunOne (void)
   ScheduleTest (delay,
                 {{-60.0, MicroSeconds (0), MicroSeconds (100), P20_CENTER_FREQUENCY, 20}},
                 {},
-                {
-                  {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                  {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                  {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                },
-                {
-                  {MicroSeconds (100) - smallDelta,
-                  MicroSeconds (100),
-                  WIFI_CHANLIST_PRIMARY,
-                  ((m_channelWidth > 20) ?
-                    ((m_channelWidth > 40) ?
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}) :
-                      std::vector<Time> {MicroSeconds (100), MicroSeconds (0)}) :
-                   std::vector<Time> {})}
-                });
+  {
+    {aCcaTime, WifiPhyState::CCA_BUSY},               //CCA-BUSY after aCCATime
+    {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},               //CCA-BUSY just before the transmission ends
+    {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}               //IDLE just after the transmission ends
+  },
+  {
+    {MicroSeconds (100) - smallDelta,
+     MicroSeconds (100),
+     WIFI_CHANLIST_PRIMARY,
+     ((m_channelWidth > 20) ?
+      ((m_channelWidth > 40) ?
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}) :
+       std::vector<Time> {MicroSeconds (100), MicroSeconds (0)}) :
+      std::vector<Time> {})}
+  });
   delay += Seconds (1.0);
 
   //----------------------------------------------------------------------------------------------------------------------------------
@@ -938,25 +931,25 @@ WifiPhyCcaIndicationTest::RunOne (void)
                        "Reception of two 20 MHz signals that occupies P20 below ED threshold with sum above ED threshold");
   ScheduleTest (delay,
                 {{-64.0, MicroSeconds (0), MicroSeconds (100), P20_CENTER_FREQUENCY, 20},
-                 {-65.0, MicroSeconds (50), MicroSeconds (200), P20_CENTER_FREQUENCY, 20}},
+                  {-65.0, MicroSeconds (50), MicroSeconds (200), P20_CENTER_FREQUENCY, 20}},
                 {},
-                {
-                  {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                  {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                  {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                },
-                {
-                  {MicroSeconds (100) - smallDelta,
-                  MicroSeconds (100),
-                  WIFI_CHANLIST_PRIMARY,
-                  ((m_channelWidth > 20) ?
-                    ((m_channelWidth > 40) ?
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}) :
-                      std::vector<Time> {MicroSeconds (50), MicroSeconds (0)}) :
-                   std::vector<Time> {})}
-                });
+  {
+    {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY},               //CCA-BUSY after aCCATime
+    {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},               //CCA-BUSY just before the transmission ends
+    {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}               //IDLE just after the transmission ends
+  },
+  {
+    {MicroSeconds (100) - smallDelta,
+     MicroSeconds (100),
+     WIFI_CHANLIST_PRIMARY,
+     ((m_channelWidth > 20) ?
+      ((m_channelWidth > 40) ?
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}) :
+       std::vector<Time> {MicroSeconds (50), MicroSeconds (0)}) :
+      std::vector<Time> {})}
+  });
   delay += Seconds (1.0);
 
   //----------------------------------------------------------------------------------------------------------------------------------
@@ -966,11 +959,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
   ScheduleTest (delay,
                 {},
                 {{-85.0, MicroSeconds (0), P20_CENTER_FREQUENCY, 20}},
-                {
-                  {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                  {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                  {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                },
+  {
+    {aCcaTime, WifiPhyState::IDLE},               //IDLE after aCCATime
+    {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE},               //IDLE just before the transmission ends
+    {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE}               //IDLE just after the transmission ends
+  },
                 {});
   delay += Seconds (1.0);
 
@@ -982,23 +975,23 @@ WifiPhyCcaIndicationTest::RunOne (void)
   ScheduleTest (delay,
                 {},
                 {{-80.0, MicroSeconds (0), P20_CENTER_FREQUENCY, 20}},
-                {
-                  {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                  {PpduDurations.at (20) - smallDelta, WifiPhyState::RX}, //RX just before the transmission ends
-                  {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                },
-                {
-                  {aCcaTime,
-                  MicroSeconds (16),
-                  WIFI_CHANLIST_PRIMARY,
-                  ((m_channelWidth > 20) ?
-                    ((m_channelWidth > 40) ?
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0)} :
-                        std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0)}) :
-                      std::vector<Time> {Seconds (0), Seconds (0)}) :
-                   std::vector<Time> {})}
-                });
+  {
+    {aCcaTime, WifiPhyState::CCA_BUSY},               //CCA-BUSY after aCCATime
+    {PpduDurations.at (20) - smallDelta, WifiPhyState::RX},               //RX just before the transmission ends
+    {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE}               //IDLE just after the transmission ends
+  },
+  {
+    {aCcaTime,
+     MicroSeconds (16),
+     WIFI_CHANLIST_PRIMARY,
+     ((m_channelWidth > 20) ?
+      ((m_channelWidth > 40) ?
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0)} :
+        std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0)}) :
+       std::vector<Time> {Seconds (0), Seconds (0)}) :
+      std::vector<Time> {})}
+  });
   delay += Seconds (1.0);
 
   //----------------------------------------------------------------------------------------------------------------------------------
@@ -1008,11 +1001,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
   ScheduleTest (delay,
                 {},
                 {{-80.0, MicroSeconds (0), P40_CENTER_FREQUENCY, 40}},
-                {
-                  {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                  {PpduDurations.at (40) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                  {PpduDurations.at (40) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                },
+  {
+    {aCcaTime, WifiPhyState::IDLE},               //IDLE after aCCATime
+    {PpduDurations.at (40) - smallDelta, WifiPhyState::IDLE},               //IDLE just before the transmission ends
+    {PpduDurations.at (40) + smallDelta, WifiPhyState::IDLE}               //IDLE just after the transmission ends
+  },
                 {});
   delay += Seconds (1.0);
 
@@ -1024,23 +1017,23 @@ WifiPhyCcaIndicationTest::RunOne (void)
   ScheduleTest (delay,
                 {},
                 {{-75.0, MicroSeconds (0), P40_CENTER_FREQUENCY, 40}},
-                {
-                  {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                  {PpduDurations.at (40) - smallDelta, (m_channelWidth > 20) ? WifiPhyState::RX : WifiPhyState::CCA_BUSY}, //RX or IDLE just before the transmission ends
-                  {PpduDurations.at (40) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                },
-                {
-                  {aCcaTime,
-                  MicroSeconds (16),
-                  WIFI_CHANLIST_PRIMARY,
-                  ((m_channelWidth > 20) ?
-                    ((m_channelWidth > 40) ?
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0)} :
-                        std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0)}) :
-                      std::vector<Time> {Seconds (0), Seconds (0)}) :
-                   std::vector<Time> {})}
-                });
+  {
+    {aCcaTime, WifiPhyState::CCA_BUSY},               //CCA-BUSY after aCCATime
+    {PpduDurations.at (40) - smallDelta, (m_channelWidth > 20) ? WifiPhyState::RX : WifiPhyState::CCA_BUSY},               //RX or IDLE just before the transmission ends
+    {PpduDurations.at (40) + smallDelta, WifiPhyState::IDLE}               //IDLE just after the transmission ends
+  },
+  {
+    {aCcaTime,
+     MicroSeconds (16),
+     WIFI_CHANLIST_PRIMARY,
+     ((m_channelWidth > 20) ?
+      ((m_channelWidth > 40) ?
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0)} :
+        std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0)}) :
+       std::vector<Time> {Seconds (0), Seconds (0)}) :
+      std::vector<Time> {})}
+  });
   delay += Seconds (1.0);
 
   if (m_channelWidth > 20)
@@ -1052,11 +1045,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1067,21 +1060,21 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-60.0, MicroSeconds (0), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY,
-                      ((m_channelWidth > 40) ?
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (100)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY,
+       ((m_channelWidth > 40) ?
+        ((m_channelWidth > 80) ?
+         std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+         std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (100)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1091,21 +1084,21 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), P40_CENTER_FREQUENCY, 40}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 40) ?
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                          std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (100)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::CCA_BUSY},                 //CCA-BUSY after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA-BUSY just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 40) ?
+        ((m_channelWidth > 80) ?
+         std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+         std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (100)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1114,32 +1107,32 @@ WifiPhyCcaIndicationTest::RunOne (void)
                            "Reception of a signal that occupies S20 followed by the reception of another signal that occupies P20");
       ScheduleTest (delay,
                     {{-60.0, MicroSeconds (0), MicroSeconds (100), S20_CENTER_FREQUENCY, 20},
-                     {-60.0, MicroSeconds (50), MicroSeconds (100), P20_CENTER_FREQUENCY, 20}},
+                      {-60.0, MicroSeconds (50), MicroSeconds (100), P20_CENTER_FREQUENCY, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //state of primary stays idle after aCCATime
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY}, //state of primary is CCA-BUSY after aCCATime that followed the second transmission
-                      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime, //notification upon reception of the first signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY,
-                      ((m_channelWidth > 40) ?
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (100)})},
-                      {MicroSeconds (50) + aCcaTime, //notification upon reception of the second signal
-                      MicroSeconds (50) + MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 40) ?
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {MicroSeconds (100), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                          std::vector<Time> {MicroSeconds (100), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0)}) :
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (50)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //state of primary stays idle after aCCATime
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY},                 //state of primary is CCA-BUSY after aCCATime that followed the second transmission
+      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA-BUSY just before the transmission ends
+      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,                 //notification upon reception of the first signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY,
+       ((m_channelWidth > 40) ?
+        ((m_channelWidth > 80) ?
+         std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+         std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (100)})},
+      {MicroSeconds (50) + aCcaTime,                 //notification upon reception of the second signal
+       MicroSeconds (50) + MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 40) ?
+        ((m_channelWidth > 80) ?
+         std::vector<Time> {MicroSeconds (100), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+         std::vector<Time> {MicroSeconds (100), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0)}) :
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (50)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1148,32 +1141,32 @@ WifiPhyCcaIndicationTest::RunOne (void)
                            "Reception of a signal that occupies P20 followed by the reception of another signal that occupies S20");
       ScheduleTest (delay,
                     {{-60.0, MicroSeconds (0), MicroSeconds (100), P20_CENTER_FREQUENCY, 20},
-                     {-60.0, MicroSeconds (50), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}},
+                      {-60.0, MicroSeconds (50), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY}, //state of primary is still CCA-BUSY after aCCATime that followed the second transmission
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the first transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the first transmission ends
-                    },
-                    {
-                      {aCcaTime, //notification upon reception of the first signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 40) ?
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                          std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}) :
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (0)})},
-                      {MicroSeconds (50) + aCcaTime, //notification upon reception of the second signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 40) ?
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {MicroSeconds (50), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                          std::vector<Time> {MicroSeconds (50), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
-                        std::vector<Time> {MicroSeconds (50), MicroSeconds (100)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::CCA_BUSY},                 //CCA-BUSY after aCCATime
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY},                 //state of primary is still CCA-BUSY after aCCATime that followed the second transmission
+      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA-BUSY just before the first transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the first transmission ends
+    },
+    {
+      {aCcaTime,                 //notification upon reception of the first signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 40) ?
+        ((m_channelWidth > 80) ?
+         std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+         std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}) :
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (0)})},
+      {MicroSeconds (50) + aCcaTime,                 //notification upon reception of the second signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 40) ?
+        ((m_channelWidth > 80) ?
+         std::vector<Time> {MicroSeconds (50), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+         std::vector<Time> {MicroSeconds (50), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
+        std::vector<Time> {MicroSeconds (50), MicroSeconds (100)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1183,11 +1176,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-75.0, MicroSeconds (0), S20_CENTER_FREQUENCY, 20}},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1198,21 +1191,21 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-70.0, MicroSeconds (0), S20_CENTER_FREQUENCY, 20}},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime,
-                      PpduDurations.at (20),
-                      WIFI_CHANLIST_SECONDARY,
-                      ((m_channelWidth > 40) ?
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {NanoSeconds (0), PpduDurations.at (20), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0)} :
-                          std::vector<Time> {NanoSeconds (0), PpduDurations.at (20), NanoSeconds (0), NanoSeconds (0)}) :
-                        std::vector<Time> {NanoSeconds (0), PpduDurations.at (20)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,
+       PpduDurations.at (20),
+       WIFI_CHANLIST_SECONDARY,
+       ((m_channelWidth > 40) ?
+        ((m_channelWidth > 80) ?
+         std::vector<Time> {NanoSeconds (0), PpduDurations.at (20), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0)} :
+         std::vector<Time> {NanoSeconds (0), PpduDurations.at (20), NanoSeconds (0), NanoSeconds (0)}) :
+        std::vector<Time> {NanoSeconds (0), PpduDurations.at (20)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1223,29 +1216,29 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-60.0, MicroSeconds (0), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}}, //signal on S20 above threshold
                     {{-80.0, MicroSeconds (50), P40_CENTER_FREQUENCY, 40}}, //PPDU on P40 below threshold
-                    {
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE}, //PHY state stays IDLE
-                    },
-                    {
-                      {MicroSeconds (50) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY,
-                      ((m_channelWidth > 20) ?
-                        ((m_channelWidth > 40) ?
-                          ((m_channelWidth > 80) ?
-                            std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                            std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (100)}) :
-                       std::vector<Time> {})},
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY,
-                      ((m_channelWidth > 40) ?
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (46), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (46), MicroSeconds (0), MicroSeconds (0)}) :
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (46)})}
-                    });
+    {
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE},                 //PHY state stays IDLE
+    },
+    {
+      {MicroSeconds (50) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY,
+       ((m_channelWidth > 20) ?
+        ((m_channelWidth > 40) ?
+         ((m_channelWidth > 80) ?
+          std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+          std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}) :
+         std::vector<Time> {MicroSeconds (0), MicroSeconds (100)}) :
+        std::vector<Time> {})},
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY,
+       ((m_channelWidth > 40) ?
+        ((m_channelWidth > 80) ?
+         std::vector<Time> {MicroSeconds (0), MicroSeconds (46), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+         std::vector<Time> {MicroSeconds (0), MicroSeconds (46), MicroSeconds (0), MicroSeconds (0)}) :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (46)})}
+    });
       delay += Seconds (1.0);
     }
 
@@ -1258,11 +1251,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY - 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1274,19 +1267,19 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY - 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY40,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY40,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1296,11 +1289,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY + 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1312,19 +1305,19 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY + 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY40,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY40,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1334,11 +1327,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-60.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY, 40}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1350,19 +1343,19 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY, 40}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY40,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY40,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1372,19 +1365,19 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), P80_CENTER_FREQUENCY, 80}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::CCA_BUSY},                 //CCA-BUSY after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA-BUSY just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1393,28 +1386,28 @@ WifiPhyCcaIndicationTest::RunOne (void)
                            "Reception of a 20 MHz signal that occupies S40 followed by the reception of another 20 MHz signal that occupies P20");
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY - 10, 20},
-                     {-55.0, MicroSeconds (50), MicroSeconds (100), P20_CENTER_FREQUENCY, 20}},
+                      {-55.0, MicroSeconds (50), MicroSeconds (100), P20_CENTER_FREQUENCY, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //state of primary stays idle after aCCATime
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY}, //state of primary is CCA-BUSY after aCCATime that followed the second transmission
-                      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime, //notification upon reception of the first signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY40,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)})},
-                      {MicroSeconds (50) + aCcaTime, //notification upon reception of the second signal
-                      MicroSeconds (50) + MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (50), MicroSeconds (0)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //state of primary stays idle after aCCATime
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY},                 //state of primary is CCA-BUSY after aCCATime that followed the second transmission
+      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA-BUSY just before the transmission ends
+      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,                 //notification upon reception of the first signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY40,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)})},
+      {MicroSeconds (50) + aCcaTime,                 //notification upon reception of the second signal
+       MicroSeconds (50) + MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (50), MicroSeconds (0)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1423,28 +1416,28 @@ WifiPhyCcaIndicationTest::RunOne (void)
                            "Reception of a signal that occupies S40 followed by the reception of another signal that occupies S20");
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY - 10, 20},
-                     {-55.0, MicroSeconds (50), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}},
+                      {-55.0, MicroSeconds (50), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //state of primary stays idle after aCCATime
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE}, //state of primary stays IDLE
-                      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime, //notification upon reception of the first signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY40,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)})},
-                      {MicroSeconds (50) + aCcaTime, //notification upon reception of the second signal
-                      MicroSeconds (50) + MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (50), MicroSeconds (0)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //state of primary stays idle after aCCATime
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE},                 //state of primary stays IDLE
+      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,                 //notification upon reception of the first signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY40,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)})},
+      {MicroSeconds (50) + aCcaTime,                 //notification upon reception of the second signal
+       MicroSeconds (50) + MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (50), MicroSeconds (0)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1454,11 +1447,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-75.0, MicroSeconds (0), S40_CENTER_FREQUENCY, 40}},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1469,19 +1462,19 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-70.0, MicroSeconds (0), S40_CENTER_FREQUENCY, 40}},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {PpduDurations.at (40) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {PpduDurations.at (40) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime,
-                      PpduDurations.at (40),
-                      WIFI_CHANLIST_SECONDARY40,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {NanoSeconds (0), NanoSeconds (0), PpduDurations.at (40), PpduDurations.at (40), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0)} :
-                        std::vector<Time> {NanoSeconds (0), NanoSeconds (0), PpduDurations.at (40), PpduDurations.at (40)})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {PpduDurations.at (40) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {PpduDurations.at (40) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,
+       PpduDurations.at (40),
+       WIFI_CHANLIST_SECONDARY40,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {NanoSeconds (0), NanoSeconds (0), PpduDurations.at (40), PpduDurations.at (40), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0)} :
+        std::vector<Time> {NanoSeconds (0), NanoSeconds (0), PpduDurations.at (40), PpduDurations.at (40)})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1492,23 +1485,23 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S40_CENTER_FREQUENCY, 40}}, //signal on S40 above threshold
                     {{-80.0, MicroSeconds (50), P80_CENTER_FREQUENCY, 80}}, //PPDU on P80 below threshold
-                    {
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE}, //PHY state stays IDLE
-                    },
-                    {
-                      {MicroSeconds (50) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY40,
-                      ((m_channelWidth > 80) ?
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100)})},
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY40,
-                        ((m_channelWidth > 80) ?
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (46), MicroSeconds (46), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
-                          std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (46), MicroSeconds (46)})}
-                    });
+    {
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE},                 //PHY state stays IDLE
+    },
+    {
+      {MicroSeconds (50) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY40,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100)})},
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY40,
+       ((m_channelWidth > 80) ?
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (46), MicroSeconds (46), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)} :
+        std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (46), MicroSeconds (46)})}
+    });
       delay += Seconds (1.0);
     }
   else // 20 or 40 MHz receiver
@@ -1521,33 +1514,33 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-70.0, MicroSeconds (0), P80_CENTER_FREQUENCY, 80}},
-                    {
-                      {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA_BUSY after aCCATime
-                      {PpduDurations.at (80) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA_BUSY just before the transmission ends
-                      {PpduDurations.at (80) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime,
-                      MicroSeconds (16),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 20) ?
-                        ((m_channelWidth > 40) ?
-                          ((m_channelWidth > 80) ?
-                            std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0)} :
-                            std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0)}) :
-                          std::vector<Time> {Seconds (0), Seconds (0)}) :
-                        std::vector<Time> {})},
-                      {PpduDurations.at (80) - smallDelta,
-                      PpduDurations.at (80),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 20) ?
-                        ((m_channelWidth > 40) ?
-                          ((m_channelWidth > 80) ?
-                            std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0)} :
-                            std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0)}) :
-                          std::vector<Time> {Seconds (0), Seconds (0)}) :
-                        std::vector<Time> {})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::CCA_BUSY},                 //CCA_BUSY after aCCATime
+      {PpduDurations.at (80) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA_BUSY just before the transmission ends
+      {PpduDurations.at (80) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,
+       MicroSeconds (16),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 20) ?
+        ((m_channelWidth > 40) ?
+         ((m_channelWidth > 80) ?
+          std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0)} :
+          std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0)}) :
+         std::vector<Time> {Seconds (0), Seconds (0)}) :
+        std::vector<Time> {})},
+      {PpduDurations.at (80) - smallDelta,
+       PpduDurations.at (80),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 20) ?
+        ((m_channelWidth > 40) ?
+         ((m_channelWidth > 80) ?
+          std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0), Seconds (0)} :
+          std::vector<Time> {Seconds (0), Seconds (0), Seconds (0), Seconds (0)}) :
+         std::vector<Time> {Seconds (0), Seconds (0)}) :
+        std::vector<Time> {})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1558,33 +1551,33 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-55.0, MicroSeconds (0), P80_CENTER_FREQUENCY, 80}},
-                    {
-                      {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA_BUSY after aCCATime
-                      {PpduDurations.at (80) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA_BUSY just before the transmission ends
-                      {PpduDurations.at (80) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime,
-                      MicroSeconds (16),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 20) ?
-                        ((m_channelWidth > 40) ?
-                          ((m_channelWidth > 80) ?
-                            std::vector<Time> {NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0)} :
-                            std::vector<Time> {NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (271200)}) :
-                          std::vector<Time> {NanoSeconds (271200), NanoSeconds (271200)}) :
-                        std::vector<Time> {})},
-                      {PpduDurations.at (80) - smallDelta,
-                      PpduDurations.at (80),
-                      WIFI_CHANLIST_PRIMARY,
-                      ((m_channelWidth > 20) ?
-                        ((m_channelWidth > 40) ?
-                          ((m_channelWidth > 80) ?
-                            std::vector<Time> {NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0)} :
-                            std::vector<Time> {NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (243200)}) :
-                          std::vector<Time> {NanoSeconds (243200), NanoSeconds (243200)}) :
-                        std::vector<Time> {})}
-                    });
+    {
+      {aCcaTime, WifiPhyState::CCA_BUSY},                 //CCA_BUSY after aCCATime
+      {PpduDurations.at (80) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA_BUSY just before the transmission ends
+      {PpduDurations.at (80) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,
+       MicroSeconds (16),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 20) ?
+        ((m_channelWidth > 40) ?
+         ((m_channelWidth > 80) ?
+          std::vector<Time> {NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0)} :
+          std::vector<Time> {NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (271200), NanoSeconds (271200)}) :
+         std::vector<Time> {NanoSeconds (271200), NanoSeconds (271200)}) :
+        std::vector<Time> {})},
+      {PpduDurations.at (80) - smallDelta,
+       PpduDurations.at (80),
+       WIFI_CHANLIST_PRIMARY,
+       ((m_channelWidth > 20) ?
+        ((m_channelWidth > 40) ?
+         ((m_channelWidth > 80) ?
+          std::vector<Time> {NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0)} :
+          std::vector<Time> {NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (243200), NanoSeconds (243200)}) :
+         std::vector<Time> {NanoSeconds (243200), NanoSeconds (243200)}) :
+        std::vector<Time> {})}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1594,11 +1587,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-50.0, MicroSeconds (0), S40_CENTER_FREQUENCY, 40}},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
     }
@@ -1612,11 +1605,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY - 30, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1628,17 +1621,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY - 30, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1648,11 +1641,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY - 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1664,17 +1657,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY - 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1684,11 +1677,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1700,17 +1693,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1720,11 +1713,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 30, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1736,17 +1729,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 30, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1756,11 +1749,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY - 20, 40}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1772,17 +1765,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY - 20, 40}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1792,11 +1785,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 20, 40}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1808,17 +1801,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 20, 40}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1828,11 +1821,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-65.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY, 80}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1844,17 +1837,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY, 80}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1864,11 +1857,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), P160_CENTER_FREQUENCY, 160}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
 
       delay += Seconds (1.0);
@@ -1880,17 +1873,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-50.0, MicroSeconds (0), MicroSeconds (100), P160_CENTER_FREQUENCY, 160}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {MicroSeconds (100) - smallDelta,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::CCA_BUSY},                 //CCA-BUSY after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA-BUSY just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {MicroSeconds (100) - smallDelta,
+       MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1899,24 +1892,24 @@ WifiPhyCcaIndicationTest::RunOne (void)
                            "Reception of a 20 MHz signal that occupies S80 followed by the reception of another 20 MHz signal that occupies P20");
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 10, 20},
-                     {-55.0, MicroSeconds (50), MicroSeconds (100), P20_CENTER_FREQUENCY, 20}},
+                      {-55.0, MicroSeconds (50), MicroSeconds (100), P20_CENTER_FREQUENCY, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //state of primary stays idle after aCCATime
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY}, //state of primary is CCA-BUSY after aCCATime that followed the second transmission
-                      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime, //notification upon reception of the first signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)}},
-                      {MicroSeconds (50) + aCcaTime, //notification upon reception of the second signal
-                      MicroSeconds (50) + MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (00), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (50), MicroSeconds (0)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //state of primary stays idle after aCCATime
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::CCA_BUSY},                 //state of primary is CCA-BUSY after aCCATime that followed the second transmission
+      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA-BUSY just before the transmission ends
+      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,                 //notification upon reception of the first signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0)}},
+      {MicroSeconds (50) + aCcaTime,                 //notification upon reception of the second signal
+       MicroSeconds (50) + MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       std::vector<Time> {MicroSeconds (100), MicroSeconds (0), MicroSeconds (00), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (50), MicroSeconds (0)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1925,24 +1918,24 @@ WifiPhyCcaIndicationTest::RunOne (void)
                            "Reception of a signal that occupies S80 followed by the reception of another signal that occupies S40");
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 30, 20},
-                     {-55.0, MicroSeconds (50), MicroSeconds (100), S40_CENTER_FREQUENCY - 10, 20}},
+                      {-55.0, MicroSeconds (50), MicroSeconds (100), S40_CENTER_FREQUENCY - 10, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //state of primary stays idle after aCCATime
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE}, //state of primary stays IDLE
-                      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime, //notification upon reception of the first signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100)}},
-                      {MicroSeconds (50) + aCcaTime, //notification upon reception of the second signal
-                      MicroSeconds (50) + MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY40,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (50)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //state of primary stays idle after aCCATime
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE},                 //state of primary stays IDLE
+      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,                 //notification upon reception of the first signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100)}},
+      {MicroSeconds (50) + aCcaTime,                 //notification upon reception of the second signal
+       MicroSeconds (50) + MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY40,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (50)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1951,24 +1944,24 @@ WifiPhyCcaIndicationTest::RunOne (void)
                            "Reception of a signal that occupies S80 followed by the reception of another signal that occupies S20");
       ScheduleTest (delay,
                     {{-55.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY - 30, 20},
-                     {-55.0, MicroSeconds (50), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}},
+                      {-55.0, MicroSeconds (50), MicroSeconds (100), S20_CENTER_FREQUENCY, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //state of primary stays idle after aCCATime
-                      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE}, //state of primary stays IDLE
-                      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime, //notification upon reception of the first signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}},
-                      {MicroSeconds (50) + aCcaTime, //notification upon reception of the second signal
-                      MicroSeconds (50) + MicroSeconds (100),
-                      WIFI_CHANLIST_SECONDARY,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //state of primary stays idle after aCCATime
+      {MicroSeconds (50) + aCcaTime, WifiPhyState::IDLE},                 //state of primary stays IDLE
+      {MicroSeconds (50) + MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (50) + MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,                 //notification upon reception of the first signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}},
+      {MicroSeconds (50) + aCcaTime,                 //notification upon reception of the second signal
+       MicroSeconds (50) + MicroSeconds (100),
+       WIFI_CHANLIST_SECONDARY,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -1978,11 +1971,11 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-70.0, MicroSeconds (0), S80_CENTER_FREQUENCY, 80}},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {PpduDurations.at (20) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {PpduDurations.at (20) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
                     {});
       delay += Seconds (1.0);
 
@@ -1993,17 +1986,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {},
                     {{-65.0, MicroSeconds (0), S80_CENTER_FREQUENCY, 80}},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {PpduDurations.at (80) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {PpduDurations.at (80) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime,
-                      PpduDurations.at (80),
-                      WIFI_CHANLIST_SECONDARY80,
-                      std::vector<Time> {NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), PpduDurations.at (80), PpduDurations.at (80), PpduDurations.at (80), PpduDurations.at (80)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {PpduDurations.at (80) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {PpduDurations.at (80) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,
+       PpduDurations.at (80),
+       WIFI_CHANLIST_SECONDARY80,
+       std::vector<Time> {NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), NanoSeconds (0), PpduDurations.at (80), PpduDurations.at (80), PpduDurations.at (80), PpduDurations.at (80)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -2013,17 +2006,17 @@ WifiPhyCcaIndicationTest::RunOne (void)
       ScheduleTest (delay,
                     {{-60.0, MicroSeconds (0), MicroSeconds (100), S80_CENTER_FREQUENCY + 30, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::IDLE}, //IDLE after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE}, //IDLE just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime,
-                      Seconds (0),
-                      WIFI_CHANLIST_PRIMARY,
-                      std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::IDLE},                 //IDLE after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::IDLE},                 //IDLE just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,
+       Seconds (0),
+       WIFI_CHANLIST_PRIMARY,
+       std::vector<Time> {MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (100)}}
+    });
       delay += Seconds (1.0);
 
       //----------------------------------------------------------------------------------------------------------------------------------
@@ -2032,23 +2025,23 @@ WifiPhyCcaIndicationTest::RunOne (void)
                            "Reception of a 20 MHz signal that generates a per20bitmap parameter change when previous CCA indication reports BUSY for the primary channel");
       ScheduleTest (delay,
                     {{-50.0, MicroSeconds (0), MicroSeconds (100), P80_CENTER_FREQUENCY, 80},
-                     {-60.0, MicroSeconds (50), MicroSeconds (200), S80_CENTER_FREQUENCY + 30, 20}},
+                      {-60.0, MicroSeconds (50), MicroSeconds (200), S80_CENTER_FREQUENCY + 30, 20}},
                     {},
-                    {
-                      {aCcaTime, WifiPhyState::CCA_BUSY}, //CCA-BUSY after aCCATime
-                      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY}, //CCA-BUSY just before the transmission ends
-                      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE} //IDLE just after the transmission ends
-                    },
-                    {
-                      {aCcaTime,
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}},
-                      {MicroSeconds (50) + aCcaTime, //notification upon reception of the second signal
-                      MicroSeconds (100),
-                      WIFI_CHANLIST_PRIMARY,
-                      std::vector<Time> {MicroSeconds (50), MicroSeconds (50), MicroSeconds (50), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (200)}}
-                    });
+    {
+      {aCcaTime, WifiPhyState::CCA_BUSY},                 //CCA-BUSY after aCCATime
+      {MicroSeconds (100) - smallDelta, WifiPhyState::CCA_BUSY},                 //CCA-BUSY just before the transmission ends
+      {MicroSeconds (100) + smallDelta, WifiPhyState::IDLE}                 //IDLE just after the transmission ends
+    },
+    {
+      {aCcaTime,
+       MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       std::vector<Time> {MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (100), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0)}},
+      {MicroSeconds (50) + aCcaTime,                 //notification upon reception of the second signal
+       MicroSeconds (100),
+       WIFI_CHANLIST_PRIMARY,
+       std::vector<Time> {MicroSeconds (50), MicroSeconds (50), MicroSeconds (50), MicroSeconds (50), MicroSeconds (0), MicroSeconds (0), MicroSeconds (0), MicroSeconds (200)}}
+    });
       delay += Seconds (1.0);
     }
 

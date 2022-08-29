@@ -1,4 +1,4 @@
- /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
+/* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
  * Copyright (c) 2022 Universita' degli Studi di Napoli Federico II
  *
@@ -113,12 +113,10 @@ WifiUseAvailBwTest::WifiUseAvailBwTest (std::initializer_list<std::string> chann
     m_bss0Width (bss0Width),
     m_txPkts (bss0Width / 10), // so that they all fit in an A-MPDU
     m_rcvPkts ({0, 0})
-{
-}
+{}
 
 WifiUseAvailBwTest::~WifiUseAvailBwTest ()
-{
-}
+{}
 
 void
 WifiUseAvailBwTest::L7Receive (uint8_t bss, Ptr<const Packet> p, const Address &addr)
@@ -143,13 +141,13 @@ WifiUseAvailBwTest::Transmit (uint8_t bss, WifiConstPsduMap psduMap, WifiTxVecto
     }
 
   NS_LOG_INFO (now << " BSS " << +bss
-               << " " << psdu->GetHeader (0).GetTypeString ()
-               << " seq " << psdu->GetHeader (0).GetSequenceNumber ()
-               << " to " << psdu->GetAddr1 ()
-               << " #MPDUs " << psdu->GetNMpdus ()
-               << " size " << psdu->GetSize ()
-               << " TX duration " << WifiPhy::CalculateTxDuration (psduMap, txVector, WIFI_PHY_BAND_5GHZ) << "\n"
-               << "TXVECTOR " << txVector << "\n");
+                   << " " << psdu->GetHeader (0).GetTypeString ()
+                   << " seq " << psdu->GetHeader (0).GetSequenceNumber ()
+                   << " to " << psdu->GetAddr1 ()
+                   << " #MPDUs " << psdu->GetNMpdus ()
+                   << " size " << psdu->GetSize ()
+                   << " TX duration " << WifiPhy::CalculateTxDuration (psduMap, txVector, WIFI_PHY_BAND_5GHZ) << "\n"
+                   << "TXVECTOR " << txVector << "\n");
 
   // when AP of BSS 1 starts transmitting (after 1.5 s), we generate packets
   // for the AP of BSS 0 to transmit
@@ -170,14 +168,14 @@ WifiUseAvailBwTest::Transmit (uint8_t bss, WifiConstPsduMap psduMap, WifiTxVecto
       Simulator::Schedule (
         MicroSeconds (1),
         [&]()
-        {
-          auto mac = StaticCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ();
-          auto cam = mac->GetChannelAccessManager ();
-          NS_TEST_EXPECT_MSG_EQ (cam->GetLargestIdlePrimaryChannel (MicroSeconds (1),
-                                                                    Simulator::Now ()),
-                                 m_bss0Width,
-                                 "Unexpected width of the largest idle primary channel");
-        });
+    {
+      auto mac = StaticCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ();
+      auto cam = mac->GetChannelAccessManager ();
+      NS_TEST_EXPECT_MSG_EQ (cam->GetLargestIdlePrimaryChannel (MicroSeconds (1),
+                                                                Simulator::Now ()),
+                             m_bss0Width,
+                             "Unexpected width of the largest idle primary channel");
+    });
     }
 }
 
@@ -335,7 +333,7 @@ WifiUseAvailBwTest::CheckResults (void)
   NS_TEST_EXPECT_MSG_EQ (+psduIt->bss, 0, "Expected a transmission in BSS 0");
   NS_TEST_EXPECT_MSG_EQ (psduIt->nMpdus, 2, "Expected an A-MPDU of 2 MPDUs after Block Ack");
   NS_TEST_EXPECT_MSG_EQ (psduIt->txVector.GetChannelWidth (),
-                         StaticCast<WifiNetDevice>(m_apDevices.Get (0))->GetPhy ()->GetChannelWidth (),
+                         StaticCast<WifiNetDevice> (m_apDevices.Get (0))->GetPhy ()->GetChannelWidth (),
                          "Expected a transmission on the whole channel width");
   psduIt++;
 
@@ -356,7 +354,7 @@ WifiUseAvailBwTest::CheckResults (void)
   NS_TEST_EXPECT_MSG_EQ (+psduIt->bss, 1, "Expected a transmission in BSS 1");
   NS_TEST_EXPECT_MSG_EQ (psduIt->nMpdus, 2, "Expected an A-MPDU of 2 MPDUs after Block Ack");
   NS_TEST_EXPECT_MSG_EQ (psduIt->txVector.GetChannelWidth (),
-                         StaticCast<WifiNetDevice>(m_apDevices.Get (1))->GetPhy ()->GetChannelWidth (),
+                         StaticCast<WifiNetDevice> (m_apDevices.Get (1))->GetPhy ()->GetChannelWidth (),
                          "Expected a transmission on the whole channel width");
   psduIt++;
 
@@ -369,7 +367,7 @@ WifiUseAvailBwTest::CheckResults (void)
   NS_TEST_EXPECT_MSG_EQ (+psduIt->bss, 1, "Expected a transmission in BSS 1");
   NS_TEST_EXPECT_MSG_EQ (psduIt->nMpdus, +m_txPkts, "Expected an A-MPDU of " << +m_txPkts << " MPDUs");
   NS_TEST_EXPECT_MSG_EQ (psduIt->txVector.GetChannelWidth (),
-                         StaticCast<WifiNetDevice>(m_apDevices.Get (1))->GetPhy ()->GetChannelWidth (),
+                         StaticCast<WifiNetDevice> (m_apDevices.Get (1))->GetPhy ()->GetChannelWidth (),
                          "Expected a transmission on the whole channel width");
   psduIt++;
 

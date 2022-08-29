@@ -104,8 +104,7 @@ TcpYeahIncrementTest::TcpYeahIncrementTest (uint32_t cWnd,
     m_doingRenoNow (0),
     m_cntRtt (4),
     m_renoCount (2)
-{
-}
+{}
 
 void
 TcpYeahIncrementTest::DoRun ()
@@ -206,7 +205,7 @@ TcpYeahIncrementTest::IncreaseWindow (Ptr<TcpYeah> cong)
               if (queue > alpha.Get () && segCwnd > m_renoCount)
                 { // Precautionary decongestion
                   uint32_t reduction = std::min (queue / (uint32_t) gamma.Get (),
-                                        segCwnd >> (uint32_t) epsilon.Get ());
+                                                 segCwnd >> (uint32_t) epsilon.Get ());
                   segCwnd -= reduction;
                   segCwnd = std::max (segCwnd, m_renoCount);
                   m_cWnd = segCwnd * m_segmentSize;
@@ -289,8 +288,7 @@ TcpYeahDecrementTest::TcpYeahDecrementTest (uint32_t cWnd,
     m_baseRtt (MilliSeconds (100)),
     m_segmentsAcked (2),
     m_rho (rho)
-{
-}
+{}
 
 void
 TcpYeahDecrementTest::DoRun ()

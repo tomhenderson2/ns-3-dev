@@ -154,6 +154,7 @@ public:
    * \returns The interval between each energy update.
    */
   Time GetEnergyUpdateInterval (void) const;
+
 private:
   void DoInitialize (void);
   void DoDispose (void);

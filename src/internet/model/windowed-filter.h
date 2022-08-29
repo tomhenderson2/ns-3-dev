@@ -137,8 +137,7 @@ public:
    * \brief contructor
    */
   WindowedFilter ()
-  {
-  }
+  {}
 
   /**
    * \brief contructor
@@ -151,11 +150,12 @@ public:
     : m_windowLength (windowLength),
       m_zeroValue (zeroValue),
       m_samples
-  {
-    Sample (m_zeroValue, zeroTime),
-    Sample (m_zeroValue, zeroTime),
-    Sample (m_zeroValue, zeroTime)
-  } {}
+      {
+       Sample (m_zeroValue, zeroTime),
+       Sample (m_zeroValue, zeroTime),
+       Sample (m_zeroValue, zeroTime)
+      }
+  {}
   /**
    * \brief Changes the window length.  Does not update any current samples.
    * \param windowLength is the period after which a best estimate expires.
@@ -275,8 +275,7 @@ public:
      * \brief constructor
      */
     Sample ()
-    {
-    }
+    {}
 
     /**
      * \brief constructor
@@ -286,8 +285,7 @@ public:
     Sample (T init_sample, TimeT init_time)
       : sample (init_sample),
         time (init_time)
-    {
-    }
+    {}
   };
 
   TimeDeltaT m_windowLength;    //!< Time length of window.

@@ -46,7 +46,8 @@ NS_LOG_COMPONENT_DEFINE ("LteSecondaryCellHandoverTest");
  * \brief Test measurement-based handover to secondary cell.
  */
 
-class LteSecondaryCellHandoverTestCase : public TestCase {
+class LteSecondaryCellHandoverTestCase : public TestCase
+{
 public:
   /**
    * \brief Creates an instance of the measurement-based secondary cell handover test case.
@@ -74,8 +75,6 @@ public:
                                 uint16_t sourceCellId, uint16_t rnti,
                                 uint16_t targetCellId);
 
-
-
 private:
   /**
    * \brief Run a simulation.
@@ -96,12 +95,11 @@ private:
 };
 
 LteSecondaryCellHandoverTestCase::LteSecondaryCellHandoverTestCase (std::string name, bool useIdealRrc)
-    : TestCase {name},
-      m_useIdealRrc {useIdealRrc},
-      m_numberOfComponentCarriers {2},
-      m_hasUeHandoverStarted {false}
-{
-}
+  : TestCase {name},
+    m_useIdealRrc {useIdealRrc},
+    m_numberOfComponentCarriers {2},
+    m_hasUeHandoverStarted {false}
+{}
 
 void
 LteSecondaryCellHandoverTestCase::ShutdownCell (uint32_t cellId)
@@ -112,8 +110,8 @@ LteSecondaryCellHandoverTestCase::ShutdownCell (uint32_t cellId)
 
 void
 LteSecondaryCellHandoverTestCase::UeHandoverStartCallback (uint64_t imsi,
-                            uint16_t sourceCellId, uint16_t rnti,
-                            uint16_t targetCellId)
+                                                           uint16_t sourceCellId, uint16_t rnti,
+                                                           uint16_t targetCellId)
 {
   NS_LOG_FUNCTION (this << imsi << sourceCellId << rnti << targetCellId);
   m_hasUeHandoverStarted = true;
@@ -170,7 +168,7 @@ LteSecondaryCellHandoverTestCase::DoRun ()
   // Setup traces.
   ueDev->GetRrc ()->TraceConnectWithoutContext ("HandoverStart", MakeCallback (&LteSecondaryCellHandoverTestCase::UeHandoverStartCallback, this));
 
-  std::map<uint8_t, Ptr<ComponentCarrierUe>> ueCcMap = ueDev->GetCcMap ();
+  std::map<uint8_t, Ptr<ComponentCarrierUe> > ueCcMap = ueDev->GetCcMap ();
   ueDev->SetDlEarfcn (ueCcMap.at (0)->GetDlEarfcn ());
   lteHelper->Attach (ueDev, m_sourceEnbDev, 0);
 
@@ -193,13 +191,14 @@ LteSecondaryCellHandoverTestCase::DoTeardown ()
  *
  * \brief LTE measurement-based handover to secondary cell test suite.
  */
-class LteSecondaryCellHandoverTestSuite : public TestSuite {
+class LteSecondaryCellHandoverTestSuite : public TestSuite
+{
 public:
-    LteSecondaryCellHandoverTestSuite ();
+  LteSecondaryCellHandoverTestSuite ();
 };
 
 LteSecondaryCellHandoverTestSuite::LteSecondaryCellHandoverTestSuite ()
-    : TestSuite {"lte-secondary-cell-handover", SYSTEM}
+  : TestSuite {"lte-secondary-cell-handover", SYSTEM}
 {
   AddTestCase (new LteSecondaryCellHandoverTestCase ("Ideal RRC", true), TestCase::QUICK);
   AddTestCase (new LteSecondaryCellHandoverTestCase ("Real RRC", false), TestCase::QUICK);

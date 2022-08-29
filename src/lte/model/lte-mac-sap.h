@@ -124,7 +124,8 @@ public:
     /**
      * \brief TxOpportunityParameters default constructor (DEPRECATED)
      */
-    TxOpportunityParameters () { }
+    TxOpportunityParameters ()
+    { }
 
     uint32_t bytes;  /**< the number of bytes to transmit */
     uint8_t layer; /**<  the layer of transmission (MIMO) */
@@ -158,7 +159,8 @@ public:
     /**
      * \brief ReceivePduParameters default constructor (DEPRECATED)
      */
-    ReceivePduParameters () { }
+    ReceivePduParameters ()
+    { }
 
     /**
      * \brief ReceivePduParameters constructor
@@ -209,8 +211,7 @@ private:
 template <class C>
 EnbMacMemberLteMacSapProvider<C>::EnbMacMemberLteMacSapProvider (C* mac)
   : m_mac (mac)
-{
-}
+{}
 
 template <class C>
 void EnbMacMemberLteMacSapProvider<C>::TransmitPdu (TransmitPduParameters params)

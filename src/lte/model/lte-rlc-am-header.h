@@ -68,13 +68,15 @@ public:
   bool IsControlPdu (void) const;
 
   /// DataControlPdu_t enumeration
-  typedef enum {
+  typedef enum
+  {
     CONTROL_PDU = 0,
     DATA_PDU    = 1
   } DataControlPdu_t; ///< DataControlPdu_t typedef
 
   /// ControlPduType_t enumeration
-  typedef enum {
+  typedef enum
+  {
     STATUS_PDU = 000,
   } ControPduType_t; ///< ControPduType_t typedef
 
@@ -109,13 +111,15 @@ public:
   uint8_t GetFramingInfo () const;
 
   /// FramingInfoFirstByte_t enumeration
-  typedef enum {
+  typedef enum
+  {
     FIRST_BYTE    = 0x00,
     NO_FIRST_BYTE = 0x02
   } FramingInfoFirstByte_t; ///< FramingInfoFirstByte_t typedef
 
   /// FramingInfoLastByte_t enumeration
-  typedef enum {
+  typedef enum
+  {
     LAST_BYTE    = 0x00,
     NO_LAST_BYTE = 0x01
   } FramingInfoLastByte_t; ///< FramingInfoLastByte_t typedef
@@ -147,7 +151,8 @@ public:
   uint16_t PopLengthIndicator (void);
 
   /// ExtensionBit_t typedef
-  typedef enum {
+  typedef enum
+  {
     DATA_FIELD_FOLLOWS  = 0,
     E_LI_FIELDS_FOLLOWS = 1
   } ExtensionBit_t; ///< ExtensionBit_t typedef
@@ -166,7 +171,8 @@ public:
   uint8_t GetResegmentationFlag () const;
 
   /// ResegmentationFlag_t typedef
-  typedef enum {
+  typedef enum
+  {
     PDU = 0,
     SEGMENT = 1
   } ResegmentationFlag_t; ///< ResegmentationFlag_t typedef
@@ -185,7 +191,8 @@ public:
   uint8_t GetPollingBit () const;
 
   /// PollingBit_t enumeration
-  typedef enum {
+  typedef enum
+  {
     STATUS_REPORT_NOT_REQUESTED = 0,
     STATUS_REPORT_IS_REQUESTED  = 1
   } PollingBit_t; ///< PollingBit_t typedef
@@ -204,7 +211,8 @@ public:
   uint8_t GetLastSegmentFlag () const;
 
   /// LastSegmentFlag_t typedef
-  typedef enum {
+  typedef enum
+  {
     NO_LAST_PDU_SEGMENT = 0,
     LAST_PDU_SEGMENT    = 1
   } LastSegmentFlag_t; ///< LastSegmentFlag_t enumeration
@@ -291,7 +299,6 @@ public:
    */
   int PopNack (void);
 
-
 private:
   uint16_t m_headerLength; ///< header length
   uint8_t  m_dataControlBit; ///< data control bit
@@ -320,6 +327,6 @@ private:
 
 };
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif // LTE_RLC_AM_HEADER_H

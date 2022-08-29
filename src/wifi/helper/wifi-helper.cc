@@ -154,8 +154,7 @@ WifiPhyHelper::WifiPhyHelper (uint8_t nLinks)
 }
 
 WifiPhyHelper::~WifiPhyHelper ()
-{
-}
+{}
 
 void
 WifiPhyHelper::Set (std::string name, const AttributeValue &v)
@@ -193,25 +192,25 @@ WifiPhyHelper::PcapSniffTxEvent (
   uint32_t dlt = file->GetDataLinkType ();
   switch (dlt)
     {
-    case PcapHelper::DLT_IEEE802_11:
-      file->Write (Simulator::Now (), packet);
-      return;
-    case PcapHelper::DLT_PRISM_HEADER:
-      {
-        NS_FATAL_ERROR ("PcapSniffTxEvent(): DLT_PRISM_HEADER not implemented");
+      case PcapHelper::DLT_IEEE802_11:
+        file->Write (Simulator::Now (), packet);
         return;
-      }
-    case PcapHelper::DLT_IEEE802_11_RADIO:
-      {
-        Ptr<Packet> p = packet->Copy ();
-        RadiotapHeader header;
-        GetRadiotapHeader (header, p, channelFreqMhz, txVector, aMpdu, staId);
-        p->AddHeader (header);
-        file->Write (Simulator::Now (), p);
-        return;
-      }
-    default:
-      NS_ABORT_MSG ("PcapSniffTxEvent(): Unexpected data link type " << dlt);
+      case PcapHelper::DLT_PRISM_HEADER:
+        {
+          NS_FATAL_ERROR ("PcapSniffTxEvent(): DLT_PRISM_HEADER not implemented");
+          return;
+        }
+      case PcapHelper::DLT_IEEE802_11_RADIO:
+        {
+          Ptr<Packet> p = packet->Copy ();
+          RadiotapHeader header;
+          GetRadiotapHeader (header, p, channelFreqMhz, txVector, aMpdu, staId);
+          p->AddHeader (header);
+          file->Write (Simulator::Now (), p);
+          return;
+        }
+      default:
+        NS_ABORT_MSG ("PcapSniffTxEvent(): Unexpected data link type " << dlt);
     }
 }
 
@@ -228,25 +227,25 @@ WifiPhyHelper::PcapSniffRxEvent (
   uint32_t dlt = file->GetDataLinkType ();
   switch (dlt)
     {
-    case PcapHelper::DLT_IEEE802_11:
-      file->Write (Simulator::Now (), packet);
-      return;
-    case PcapHelper::DLT_PRISM_HEADER:
-      {
-        NS_FATAL_ERROR ("PcapSniffRxEvent(): DLT_PRISM_HEADER not implemented");
+      case PcapHelper::DLT_IEEE802_11:
+        file->Write (Simulator::Now (), packet);
         return;
-      }
-    case PcapHelper::DLT_IEEE802_11_RADIO:
-      {
-        Ptr<Packet> p = packet->Copy ();
-        RadiotapHeader header;
-        GetRadiotapHeader (header, p, channelFreqMhz, txVector, aMpdu, staId, signalNoise);
-        p->AddHeader (header);
-        file->Write (Simulator::Now (), p);
-        return;
-      }
-    default:
-      NS_ABORT_MSG ("PcapSniffRxEvent(): Unexpected data link type " << dlt);
+      case PcapHelper::DLT_PRISM_HEADER:
+        {
+          NS_FATAL_ERROR ("PcapSniffRxEvent(): DLT_PRISM_HEADER not implemented");
+          return;
+        }
+      case PcapHelper::DLT_IEEE802_11_RADIO:
+        {
+          Ptr<Packet> p = packet->Copy ();
+          RadiotapHeader header;
+          GetRadiotapHeader (header, p, channelFreqMhz, txVector, aMpdu, staId, signalNoise);
+          p->AddHeader (header);
+          file->Write (Simulator::Now (), p);
+          return;
+        }
+      default:
+        NS_ABORT_MSG ("PcapSniffRxEvent(): Unexpected data link type " << dlt);
     }
 }
 
@@ -306,15 +305,15 @@ WifiPhyHelper::GetRadiotapHeader (
   uint16_t channelFlags = 0;
   switch (rate)
     {
-    case 2:  //1Mbps
-    case 4:  //2Mbps
-    case 10: //5Mbps
-    case 22: //11Mbps
-      channelFlags |= RadiotapHeader::CHANNEL_FLAG_CCK;
-      break;
-    default:
-      channelFlags |= RadiotapHeader::CHANNEL_FLAG_OFDM;
-      break;
+      case 2: //1Mbps
+      case 4: //2Mbps
+      case 10: //5Mbps
+      case 22: //11Mbps
+        channelFlags |= RadiotapHeader::CHANNEL_FLAG_CCK;
+        break;
+      default:
+        channelFlags |= RadiotapHeader::CHANNEL_FLAG_OFDM;
+        break;
     }
 
   if (channelFreqMhz < 2500)
@@ -475,29 +474,29 @@ WifiPhyHelper::GetRadiotapHeader (
           HeRu::RuType ruType = txVector.GetHeMuUserInfo (staId).ru.GetRuType ();
           switch (ruType)
             {
-            case HeRu::RU_26_TONE:
-              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_26T;
-              break;
-            case HeRu::RU_52_TONE:
-              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_52T;
-              break;
-            case HeRu::RU_106_TONE:
-              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_106T;
-              break;
-            case HeRu::RU_242_TONE:
-              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_242T;
-              break;
-            case HeRu::RU_484_TONE:
-              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_484T;
-              break;
-            case HeRu::RU_996_TONE:
-              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_996T;
-              break;
-            case HeRu::RU_2x996_TONE:
-              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_2x996T;
-              break;
-            default:
-              NS_ABORT_MSG ("Unexpected RU type");
+              case HeRu::RU_26_TONE:
+                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_26T;
+                break;
+              case HeRu::RU_52_TONE:
+                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_52T;
+                break;
+              case HeRu::RU_106_TONE:
+                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_106T;
+                break;
+              case HeRu::RU_242_TONE:
+                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_242T;
+                break;
+              case HeRu::RU_484_TONE:
+                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_484T;
+                break;
+              case HeRu::RU_996_TONE:
+                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_996T;
+                break;
+              case HeRu::RU_2x996_TONE:
+                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_2x996T;
+                break;
+              default:
+                NS_ABORT_MSG ("Unexpected RU type");
             }
         }
       else if (txVector.GetChannelWidth () == 40)
@@ -538,17 +537,17 @@ WifiPhyHelper::SetPcapDataLinkType (SupportedPcapDataLinkTypes dlt)
 {
   switch (dlt)
     {
-    case DLT_IEEE802_11:
-      m_pcapDlt = PcapHelper::DLT_IEEE802_11;
-      return;
-    case DLT_PRISM_HEADER:
-      m_pcapDlt = PcapHelper::DLT_PRISM_HEADER;
-      return;
-    case DLT_IEEE802_11_RADIO:
-      m_pcapDlt = PcapHelper::DLT_IEEE802_11_RADIO;
-      return;
-    default:
-      NS_ABORT_MSG ("WifiPhyHelper::SetPcapFormat(): Unexpected format");
+      case DLT_IEEE802_11:
+        m_pcapDlt = PcapHelper::DLT_IEEE802_11;
+        return;
+      case DLT_PRISM_HEADER:
+        m_pcapDlt = PcapHelper::DLT_PRISM_HEADER;
+        return;
+      case DLT_IEEE802_11_RADIO:
+        m_pcapDlt = PcapHelper::DLT_IEEE802_11_RADIO;
+        return;
+      default:
+        NS_ABORT_MSG ("WifiPhyHelper::SetPcapFormat(): Unexpected format");
     }
 }
 
@@ -700,8 +699,7 @@ WifiPhyHelper::EnableAsciiInternal (
 }
 
 WifiHelper::~WifiHelper ()
-{
-}
+{}
 
 WifiHelper::WifiHelper ()
   : m_standard (WIFI_STANDARD_80211ax),
@@ -776,8 +774,8 @@ WifiHelper::Install (const WifiPhyHelper &phyHelper,
           auto ehtConfiguration = m_ehtConfig.Create<EhtConfiguration> ();
           device->SetEhtConfiguration (ehtConfiguration);
         }
-      std::vector<Ptr<WifiRemoteStationManager>> managers;
-      std::vector<Ptr<WifiPhy>> phys = phyHelper.Create (node, device);
+      std::vector<Ptr<WifiRemoteStationManager> > managers;
+      std::vector<Ptr<WifiPhy> > phys = phyHelper.Create (node, device);
       device->SetPhys (phys);
       for (std::size_t i = 0; i < phys.size (); i++)
         {

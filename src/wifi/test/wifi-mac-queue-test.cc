@@ -45,10 +45,9 @@ public:
   void DoRun () override;
 };
 
-WifiMacQueueDropOldestTest::WifiMacQueueDropOldestTest()
+WifiMacQueueDropOldestTest::WifiMacQueueDropOldestTest ()
   : TestCase ("Test DROP_OLDEST setting")
-{
-}
+{}
 
 void
 WifiMacQueueDropOldestTest::DoRun ()
@@ -115,8 +114,8 @@ WifiMacQueueDropOldestTest::DoRun ()
  */
 class WifiMacQueueTestSuite : public TestSuite
 {
-  public:
-    WifiMacQueueTestSuite ();
+public:
+  WifiMacQueueTestSuite ();
 };
 
 WifiMacQueueTestSuite::WifiMacQueueTestSuite ()

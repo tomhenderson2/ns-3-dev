@@ -53,7 +53,8 @@ public:
    * \param noDelay Enable or disable TCP no delay option.
    */
   Ns3TcpNoDelayTestCase (bool noDelay);
-  virtual ~Ns3TcpNoDelayTestCase () {}
+  virtual ~Ns3TcpNoDelayTestCase ()
+  {}
 
 private:
   virtual void DoRun (void);
@@ -76,8 +77,7 @@ Ns3TcpNoDelayTestCase::Ns3TcpNoDelayTestCase (bool noDelay)
   : TestCase ("Check that ns-3 TCP Nagle's algorithm works correctly and that we can turn it off."),
     m_noDelay (noDelay),
     m_writeResults (false)
-{
-}
+{}
 
 void
 Ns3TcpNoDelayTestCase::SinkRx (std::string, Ptr<const Packet> p, const Address &)
@@ -94,7 +94,7 @@ Ns3TcpNoDelayTestCase::DoRun (void)
   double simStopTime = 10;  // sec
   Time sinkStopTimeObj = Seconds (sinkStopTime);
   Time writerStopTimeObj = Seconds (writerStopTime);
-  Time simStopTimeObj= Seconds (simStopTime);
+  Time simStopTimeObj = Seconds (simStopTime);
 
   Ptr<Node> n0 = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();

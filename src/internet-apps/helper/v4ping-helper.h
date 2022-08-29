@@ -82,6 +82,7 @@ public:
    * \param value  attribute's value
    */
   void SetAttribute (std::string name, const AttributeValue &value);
+
 private:
   /**
    * \brief Do the actual application installation in the node

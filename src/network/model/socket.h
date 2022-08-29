@@ -79,7 +79,8 @@ public:
    * \enum SocketErrno
    * \brief Enumeration of the possible errors returned by a socket.
    */
-  enum SocketErrno {
+  enum SocketErrno
+  {
     ERROR_NOTERROR,
     ERROR_ISCONN,
     ERROR_NOTCONN,
@@ -101,7 +102,8 @@ public:
    * \enum SocketType
    * \brief Enumeration of the possible socket types.
    */
-  enum SocketType {
+  enum SocketType
+  {
     NS3_SOCK_STREAM,
     NS3_SOCK_SEQPACKET,
     NS3_SOCK_DGRAM,
@@ -115,7 +117,8 @@ public:
    * Names and corresponding values are derived from
    * the Linux TC_PRIO_* macros
    */
-  enum SocketPriority {
+  enum SocketPriority
+  {
     NS3_PRIO_BESTEFFORT = 0,
     NS3_PRIO_FILLER = 1,
     NS3_PRIO_BULK = 2,
@@ -137,7 +140,7 @@ public:
    */
   enum Ipv6MulticastFilterMode
   {
-    INCLUDE=1,
+    INCLUDE = 1,
     EXCLUDE
   };
 
@@ -1251,6 +1254,7 @@ public:
 
   // inherited function, no need to doc.
   virtual void Print (std::ostream &os) const;
+
 private:
   bool m_dontFragment; //!< DF bit value for outgoing packets.
 };
@@ -1298,6 +1302,7 @@ public:
 
   // inherited function, no need to doc.
   virtual void Print (std::ostream &os) const;
+
 private:
   uint8_t m_ipTos;  //!< the TOS carried by the tag
 };
@@ -1344,6 +1349,7 @@ public:
 
   // inherited function, no need to doc.
   virtual void Print (std::ostream &os) const;
+
 private:
   uint8_t m_priority;  //!< the priority carried by the tag
 };
@@ -1391,6 +1397,7 @@ public:
 
   // inherited function, no need to doc.
   virtual void Print (std::ostream &os) const;
+
 private:
   uint8_t m_ipv6Tclass; //!< the Tclass carried by the tag
 };

@@ -252,12 +252,10 @@ LenaPssFfMacSchedulerTestCase1::LenaPssFfMacSchedulerTestCase1 (uint16_t nUser, 
     m_thrRefDl (thrRefDl),
     m_thrRefUl (thrRefUl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaPssFfMacSchedulerTestCase1::~LenaPssFfMacSchedulerTestCase1 ()
-{
-}
+{}
 
 void
 LenaPssFfMacSchedulerTestCase1::DoRun (void)
@@ -315,7 +313,7 @@ LenaPssFfMacSchedulerTestCase1::DoRun (void)
   //Config::SetDefault ("ns3::LteEnbRrc::EpsBearerToRlcMapping", EnumValue (LteHelper::RLC_UM_ALWAYS));
 
 //   LogComponentDisableAll (LOG_LEVEL_ALL);
-  //LogComponentEnable ("LenaTestPssFfMacScheduler", LOG_LEVEL_ALL);
+//LogComponentEnable ("LenaTestPssFfMacScheduler", LOG_LEVEL_ALL);
 
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
 
@@ -488,7 +486,7 @@ std::string
 LenaPssFfMacSchedulerTestCase2::BuildNameString (uint16_t nUser, std::vector<double> dist)
 {
   std::ostringstream oss;
-  oss << "distances (m) = [ " ;
+  oss << "distances (m) = [ ";
   for (std::vector<double>::iterator it = dist.begin (); it != dist.end (); ++it)
     {
       oss << *it << " ";
@@ -506,12 +504,10 @@ LenaPssFfMacSchedulerTestCase2::LenaPssFfMacSchedulerTestCase2 (std::vector<doub
     m_interval (interval),
     m_estThrPssDl (estThrPssDl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaPssFfMacSchedulerTestCase2::~LenaPssFfMacSchedulerTestCase2 ()
-{
-}
+{}
 
 void
 LenaPssFfMacSchedulerTestCase2::DoRun (void)
@@ -560,7 +556,7 @@ LenaPssFfMacSchedulerTestCase2::DoRun (void)
 
 
 //   LogComponentDisableAll (LOG_LEVEL_ALL);
-  //LogComponentEnable ("LenaTestPssFfMacScheduler", LOG_LEVEL_ALL);
+//LogComponentEnable ("LenaTestPssFfMacScheduler", LOG_LEVEL_ALL);
 
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
 
@@ -661,7 +657,7 @@ LenaPssFfMacSchedulerTestCase2::DoRun (void)
 
       clientApps.Add (dlClient.Install (remoteHost));
       clientApps.Add (ulClient.Install (ueNodes.Get (u)));
-   }
+    }
 
   serverApps.Start (Seconds (0.030));
   clientApps.Start (Seconds (0.030));

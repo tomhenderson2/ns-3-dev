@@ -120,8 +120,7 @@ struct StandardInfo
       m_xMin (xMin),
       m_xMax (xMax),
       m_yMax (yMax)
-  {
-  }
+  {}
   std::string m_name; ///< name
   WifiStandard m_standard; ///< standard
   WifiPhyBand m_band; ///< PHY band

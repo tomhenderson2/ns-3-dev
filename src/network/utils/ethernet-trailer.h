@@ -100,6 +100,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator end) const;
   virtual uint32_t Deserialize (Buffer::Iterator end);
+
 private:
   /**
    * Enabled FCS calculations. If false, m_fcs is set to 0 and CheckFcs

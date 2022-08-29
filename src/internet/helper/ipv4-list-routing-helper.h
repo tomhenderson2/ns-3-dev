@@ -84,6 +84,7 @@ public:
    * This method will be called by ns3::InternetStackHelper::Install
    */
   virtual Ptr<Ipv4RoutingProtocol> Create (Ptr<Node> node) const;
+
 private:
   /**
    * \brief Container for pairs of Ipv4RoutingHelper pointer / priority.

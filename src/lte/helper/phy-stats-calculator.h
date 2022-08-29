@@ -153,8 +153,8 @@ public:
    * \param componentCarrierId
    */
   static void ReportCurrentCellRsrpSinrCallback (Ptr<PhyStatsCalculator> phyStats,
-                                          std::string path, uint16_t cellId, uint16_t rnti,
-                                          double rsrp, double sinr, uint8_t componentCarrierId);
+                                                 std::string path, uint16_t cellId, uint16_t rnti,
+                                                 double rsrp, double sinr, uint8_t componentCarrierId);
 
   /**
    * trace sink
@@ -167,7 +167,7 @@ public:
    * \param componentCarrierId
    */
   static void ReportUeSinr (Ptr<PhyStatsCalculator> phyStats, std::string path,
-                     uint16_t cellId, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
+                            uint16_t cellId, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
 
   /**
    * trace sink
@@ -178,8 +178,7 @@ public:
    * \param interference
    */
   static void ReportInterference (Ptr<PhyStatsCalculator> phyStats, std::string path,
-                           uint16_t cellId, Ptr<SpectrumValue> interference);
-
+                                  uint16_t cellId, Ptr<SpectrumValue> interference);
 
 private:
   /**

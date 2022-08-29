@@ -79,14 +79,12 @@ private:
 
 ThreeGppRmaPropagationLossModelTestCase::ThreeGppRmaPropagationLossModelTestCase ()
   : TestCase ("Test for the ThreeGppRmaPropagationLossModel class"),
-  m_testVectors (),
-  m_tolerance (5e-2)
-{
-}
+    m_testVectors (),
+    m_tolerance (5e-2)
+{}
 
 ThreeGppRmaPropagationLossModelTestCase::~ThreeGppRmaPropagationLossModelTestCase ()
-{
-}
+{}
 
 void
 ThreeGppRmaPropagationLossModelTestCase::DoRun (void)
@@ -238,14 +236,12 @@ private:
 
 ThreeGppUmaPropagationLossModelTestCase::ThreeGppUmaPropagationLossModelTestCase ()
   : TestCase ("Test for the ThreeGppUmaPropagationLossModel class"),
-  m_testVectors (),
-  m_tolerance (5e-2)
-{
-}
+    m_testVectors (),
+    m_tolerance (5e-2)
+{}
 
 ThreeGppUmaPropagationLossModelTestCase::~ThreeGppUmaPropagationLossModelTestCase ()
-{
-}
+{}
 
 void
 ThreeGppUmaPropagationLossModelTestCase::DoRun (void)
@@ -397,14 +393,12 @@ private:
 
 ThreeGppUmiPropagationLossModelTestCase::ThreeGppUmiPropagationLossModelTestCase ()
   : TestCase ("Test for the ThreeGppUmiPropagationLossModel class"),
-  m_testVectors (),
-  m_tolerance (5e-2)
-{
-}
+    m_testVectors (),
+    m_tolerance (5e-2)
+{}
 
 ThreeGppUmiPropagationLossModelTestCase::~ThreeGppUmiPropagationLossModelTestCase ()
-{
-}
+{}
 
 void
 ThreeGppUmiPropagationLossModelTestCase::DoRun (void)
@@ -550,14 +544,12 @@ private:
 
 ThreeGppIndoorOfficePropagationLossModelTestCase::ThreeGppIndoorOfficePropagationLossModelTestCase ()
   : TestCase ("Test for the ThreeGppIndoorOfficePropagationLossModel class"),
-  m_testVectors (),
-  m_tolerance (5e-2)
-{
-}
+    m_testVectors (),
+    m_tolerance (5e-2)
+{}
 
 ThreeGppIndoorOfficePropagationLossModelTestCase::~ThreeGppIndoorOfficePropagationLossModelTestCase ()
-{
-}
+{}
 
 void
 ThreeGppIndoorOfficePropagationLossModelTestCase::DoRun (void)
@@ -719,14 +711,12 @@ private:
 
 ThreeGppV2vUrbanPropagationLossModelTestCase::ThreeGppV2vUrbanPropagationLossModelTestCase ()
   : TestCase ("Test for the ThreeGppV2vUrbanPropagationLossModel class."),
-  m_testVectors (),
-  m_tolerance (5e-2)
-{
-}
+    m_testVectors (),
+    m_tolerance (5e-2)
+{}
 
 ThreeGppV2vUrbanPropagationLossModelTestCase::~ThreeGppV2vUrbanPropagationLossModelTestCase ()
-{
-}
+{}
 
 void
 ThreeGppV2vUrbanPropagationLossModelTestCase::DoRun (void)
@@ -874,14 +864,12 @@ private:
 
 ThreeGppV2vHighwayPropagationLossModelTestCase::ThreeGppV2vHighwayPropagationLossModelTestCase ()
   : TestCase ("Test for the ThreeGppV2vHighwayPropagationLossModel"),
-  m_testVectors (),
-  m_tolerance (5e-2)
-{
-}
+    m_testVectors (),
+    m_tolerance (5e-2)
+{}
 
 ThreeGppV2vHighwayPropagationLossModelTestCase::~ThreeGppV2vHighwayPropagationLossModelTestCase ()
-{
-}
+{}
 
 void
 ThreeGppV2vHighwayPropagationLossModelTestCase::DoRun (void)
@@ -1036,12 +1024,10 @@ private:
 
 ThreeGppShadowingTestCase::ThreeGppShadowingTestCase ()
   : TestCase ("Test to check if the shadow fading is correctly computed")
-{
-}
+{}
 
 ThreeGppShadowingTestCase::~ThreeGppShadowingTestCase ()
-{
-}
+{}
 
 void
 ThreeGppShadowingTestCase::EvaluateLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b, uint8_t testNum)
@@ -1094,9 +1080,13 @@ ThreeGppShadowingTestCase::RunTest (uint16_t testNum, std::string propagationLos
   for (int i = 0; i < 200; i++)
     {
       if (i % 2 == 0)
-        Simulator::Schedule (MilliSeconds (1000 * i), &ThreeGppShadowingTestCase::EvaluateLoss, this, a, b, testNum);
+        {
+          Simulator::Schedule (MilliSeconds (1000 * i), &ThreeGppShadowingTestCase::EvaluateLoss, this, a, b, testNum);
+        }
       else
-        Simulator::Schedule (MilliSeconds (1000 * i), &ThreeGppShadowingTestCase::EvaluateLoss, this, b, a, testNum);
+        {
+          Simulator::Schedule (MilliSeconds (1000 * i), &ThreeGppShadowingTestCase::EvaluateLoss, this, b, a, testNum);
+        }
     }
 
   Simulator::Run ();

@@ -159,7 +159,10 @@ SPFVertex::~SPFVertex ()
       // p is removed from the children list when p is deleted
       SPFVertex* p = m_children.front ();
       // 'p' == 0, this child is already deleted by its other parent
-      if (p == 0) continue;
+      if (p == 0)
+        {
+          continue;
+        }
       NS_LOG_LOGIC ("Parent vertex-" << m_vertexId << " deleting its child vertex-" << p->GetVertexId ());
       delete p;
       p = 0;
@@ -302,7 +305,10 @@ SPFVertex::GetRootExitDirection (uint32_t i) const
 
   NS_ASSERT_MSG (i < m_ecmpRootExits.size (), "Index out-of-range when accessing SPFVertex::m_ecmpRootExits!");
   CIter_t iter = m_ecmpRootExits.begin ();
-  while (i-- > 0) { iter++; }
+  while (i-- > 0)
+    {
+      iter++;
+    }
 
   return *iter;
 }
@@ -431,7 +437,7 @@ GlobalRouteManagerLSDB::~GlobalRouteManagerLSDB ()
 {
   NS_LOG_FUNCTION (this);
   LSDBMap_t::iterator i;
-  for (i= m_database.begin (); i!= m_database.end (); i++)
+  for (i = m_database.begin (); i != m_database.end (); i++)
     {
       NS_LOG_LOGIC ("free LSA");
       GlobalRoutingLSA* temp = i->second;
@@ -452,7 +458,7 @@ GlobalRouteManagerLSDB::Initialize ()
 {
   NS_LOG_FUNCTION (this);
   LSDBMap_t::iterator i;
-  for (i= m_database.begin (); i!= m_database.end (); i++)
+  for (i = m_database.begin (); i != m_database.end (); i++)
     {
       GlobalRoutingLSA* temp = i->second;
       temp->SetStatus (GlobalRoutingLSA::LSA_SPF_NOT_EXPLORED);
@@ -495,7 +501,7 @@ GlobalRouteManagerLSDB::GetLSA (Ipv4Address addr) const
 // Look up an LSA by its address.
 //
   LSDBMap_t::const_iterator i;
-  for (i= m_database.begin (); i!= m_database.end (); i++)
+  for (i = m_database.begin (); i != m_database.end (); i++)
     {
       if (i->first == addr)
         {
@@ -513,15 +519,15 @@ GlobalRouteManagerLSDB::GetLSAByLinkData (Ipv4Address addr) const
 // Look up an LSA by its address.
 //
   LSDBMap_t::const_iterator i;
-  for (i= m_database.begin (); i!= m_database.end (); i++)
+  for (i = m_database.begin (); i != m_database.end (); i++)
     {
       GlobalRoutingLSA* temp = i->second;
 // Iterate among temp's Link Records
       for (uint32_t j = 0; j < temp->GetNLinkRecords (); j++)
         {
           GlobalRoutingLinkRecord *lr = temp->GetLinkRecord (j);
-          if ( lr->GetLinkType () == GlobalRoutingLinkRecord::TransitNetwork &&
-               lr->GetLinkData () == addr)
+          if ( lr->GetLinkType () == GlobalRoutingLinkRecord::TransitNetwork
+               && lr->GetLinkData () == addr)
             {
               return temp;
             }
@@ -580,7 +586,7 @@ GlobalRouteManagerImpl::DeleteGlobalRoutes ()
       Ptr<Ipv4GlobalRouting> gr = router->GetRoutingProtocol ();
       uint32_t j = 0;
       uint32_t nRoutes = gr->GetNRoutes ();
-      NS_LOG_LOGIC ("Deleting " << gr->GetNRoutes ()<< " routes from node " << node->GetId ());
+      NS_LOG_LOGIC ("Deleting " << gr->GetNRoutes () << " routes from node " << node->GetId ());
       // Each time we delete route 0, the route index shifts downward
       // We can delete all routes if we delete the route numbered 0
       // nRoutes times
@@ -589,7 +595,7 @@ GlobalRouteManagerImpl::DeleteGlobalRoutes ()
           NS_LOG_LOGIC ("Deleting global route " << j << " from node " << node->GetId ());
           gr->RemoveRoute (0);
         }
-      NS_LOG_LOGIC ("Deleted " << j << " global routes from node "<< node->GetId ());
+      NS_LOG_LOGIC ("Deleted " << j << " global routes from node " << node->GetId ());
     }
   if (m_lsdb)
     {
@@ -837,7 +843,7 @@ GlobalRouteManagerImpl::SPFNext (SPFVertex* v, CandidateQueue& candidate)
 //
       if (w_lsa->GetStatus () == GlobalRoutingLSA::LSA_SPF_IN_SPFTREE)
         {
-          NS_LOG_LOGIC ("Skipping ->  LSA "<<
+          NS_LOG_LOGIC ("Skipping ->  LSA " <<
                         w_lsa->GetLinkStateId () << " already in SPF tree");
           continue;
         }
@@ -884,8 +890,10 @@ GlobalRouteManagerImpl::SPFNext (SPFVertex* v, CandidateQueue& candidate)
                             w->GetDistanceFromRoot ());
             }
           else
-            NS_ASSERT_MSG (0, "SPFNexthopCalculation never "
-                           << "return false, but it does now!");
+            {
+              NS_ASSERT_MSG (0, "SPFNexthopCalculation never "
+                             << "return false, but it does now!");
+            }
         }
       else if (w_lsa->GetStatus () == GlobalRoutingLSA::LSA_SPF_CANDIDATE)
         {
@@ -1364,7 +1372,7 @@ GlobalRouteManagerImpl::SPFCalculate (Ipv4Address root)
 // This vertex is the root of the SPF tree and it is distance 0 from the root.
 // We also mark this vertex as being in the SPF tree.
 //
-  m_spfroot= v;
+  m_spfroot = v;
   v->SetDistanceFromRoot (0);
   v->GetLSA ()->SetStatus (GlobalRoutingLSA::LSA_SPF_IN_SPFTREE);
   NS_LOG_LOGIC ("Starting SPFCalculate for node " << root);
@@ -2006,7 +2014,7 @@ GlobalRouteManagerImpl::SPFIntraAddRouter (SPFVertex* v)
 // the vertex <v>.
 //
           NS_LOG_LOGIC (" Node " << node->GetId () <<
-                        " found " << nLinkRecords << " link records in LSA " << lsa << "with LinkStateId "<< lsa->GetLinkStateId ());
+                        " found " << nLinkRecords << " link records in LSA " << lsa << "with LinkStateId " << lsa->GetLinkStateId ());
           for (uint32_t j = 0; j < nLinkRecords; ++j)
             {
 //
@@ -2193,11 +2201,14 @@ GlobalRouteManagerImpl::SPFVertexAddParent (SPFVertex* v)
 {
   NS_LOG_FUNCTION (this << v);
 
-  for (uint32_t i=0;;)
+  for (uint32_t i = 0;;)
     {
       SPFVertex* parent;
       // check if all parents of vertex v
-      if ((parent = v->GetParent (i++)) == 0) break;
+      if ((parent = v->GetParent (i++)) == 0)
+        {
+          break;
+        }
       parent->AddChild (v);
     }
 }

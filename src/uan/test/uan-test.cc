@@ -46,6 +46,7 @@ public:
   UanTest ();
 
   virtual void DoRun (void);
+
 private:
   /**
    * Create node function
@@ -93,9 +94,7 @@ private:
 
 
 UanTest::UanTest () : TestCase ("UAN")
-{
-
-}
+{}
 
 bool
 UanTest::RxPacket (Ptr<NetDevice> dev, Ptr<const Packet> pkt,

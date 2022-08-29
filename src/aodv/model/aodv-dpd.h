@@ -46,8 +46,7 @@ public:
    * \param lifetime the lifetime for added entries
    */
   DuplicatePacketDetection (Time lifetime) : m_idCache (lifetime)
-  {
-  }
+  {}
   /**
    * Check if the packet is a duplicate. If not, save information about this packet.
    * \param p the packet to check
@@ -65,6 +64,7 @@ public:
    * \returns the duplicate record lifetime
    */
   Time GetLifetime () const;
+
 private:
   /// Impl
   IdCache m_idCache;

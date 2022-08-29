@@ -1901,7 +1901,7 @@ LrWpanMac::EnqueueInd (Ptr<Packet> p)
   indTxQElement->expireTime = expireTime;
   indTxQElement->txQPkt = p;
 
-  m_indTxQueue.push_back (std::move(indTxQElement));
+  m_indTxQueue.push_back (std::move (indTxQElement));
 }
 
 bool
@@ -1946,10 +1946,10 @@ LrWpanMac::PurgeInd ()
                   m_mlmeCommStatusIndicationCallback (commStatusParams);
                 }
             }
-          else if (peekedMacHdr.IsData())
+          else if (peekedMacHdr.IsData ())
             {
               // IEEE 802.15.4-2006 (Section 7.1.1.1.3)
-              if (! m_mcpsDataConfirmCallback.IsNull ())
+              if (!m_mcpsDataConfirmCallback.IsNull ())
                 {
                   McpsDataConfirmParams confParams;
                   confParams.m_status = IEEE_802_15_4_TRANSACTION_EXPIRED;

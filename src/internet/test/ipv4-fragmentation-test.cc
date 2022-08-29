@@ -61,33 +61,57 @@ class UdpSocketImpl;
  *
  * \brief Tag used in IPv4 Fragmentation Test
  */
-class IPv4TestTag : public Tag {
+class IPv4TestTag : public Tag
+{
 private:
   uint64_t token; //!< Token carried by the tag.
+
 public:
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId () {
+  static TypeId GetTypeId ()
+  {
     static TypeId tid = TypeId ("ns3::IPv4TestTag").SetParent<Tag> ().AddConstructor<IPv4TestTag> ();
     return tid;
   }
-  virtual TypeId GetInstanceTypeId () const { return GetTypeId (); }
-  virtual uint32_t GetSerializedSize () const { return sizeof (token); }
-  virtual void Serialize (TagBuffer buffer) const { buffer.WriteU64 (token); }
-  virtual void Deserialize (TagBuffer buffer) { token = buffer.ReadU64 (); }
-  virtual void Print (std::ostream &os) const { os << "token=" << token; }
+  virtual TypeId GetInstanceTypeId () const
+  {
+    return GetTypeId ();
+  }
+  virtual uint32_t GetSerializedSize () const
+  {
+    return sizeof (token);
+  }
+  virtual void Serialize (TagBuffer buffer) const
+  {
+    buffer.WriteU64 (token);
+  }
+  virtual void Deserialize (TagBuffer buffer)
+  {
+    token = buffer.ReadU64 ();
+  }
+  virtual void Print (std::ostream &os) const
+  {
+    os << "token=" << token;
+  }
   /**
    * \brief Set the token.
    * \param token The token.
    */
-  void SetToken (uint64_t token) { this->token = token; }
+  void SetToken (uint64_t token)
+  {
+    this->token = token;
+  }
   /**
    * \brief Get the token.
    * \returns The token.
    */
-  uint64_t GetToken () { return token; }
+  uint64_t GetToken ()
+  {
+    return token;
+  }
 };
 
 /**
@@ -96,7 +120,7 @@ public:
  *
  * \brief IPv4 Fragmentation Test
  */
-class Ipv4FragmentationTest: public TestCase
+class Ipv4FragmentationTest : public TestCase
 {
   Ptr<Packet> m_sentPacketClient;      //!< Packet sent by client.
   Ptr<Packet> m_receivedPacketClient;  //!< Packet received by client.
@@ -174,7 +198,7 @@ public:
 
 Ipv4FragmentationTest::Ipv4FragmentationTest (bool broadcast)
   : TestCase (std::string ("Verify the IPv4 layer 3 protocol fragmentation and reassembly: ") +
-              (broadcast? "broadcast": "unicast"))
+              (broadcast ? "broadcast" : "unicast"))
 {
   m_socketServer = 0;
   m_data = 0;
@@ -211,9 +235,9 @@ Ipv4FragmentationTest::StartServer (Ptr<Node> ServerNode)
           // equivalent to setsockopt (MCAST_JOIN_GROUP)
           udpSocket->MulticastJoinGroup (0, Ipv4Address ("10.0.0.1"));
         }
-   }
+    }
 
-  m_socketServer->SetRecvCallback(MakeCallback(&Ipv4FragmentationTest::HandleReadServer, this));
+  m_socketServer->SetRecvCallback (MakeCallback (&Ipv4FragmentationTest::HandleReadServer, this));
 }
 
 void
@@ -225,7 +249,7 @@ Ipv4FragmentationTest::HandleReadServer (Ptr<Socket> socket)
     {
       if (InetSocketAddress::IsMatchingType (from))
         {
-          m_receivedPacketServer = packet->Copy();
+          m_receivedPacketServer = packet->Copy ();
         }
     }
 }
@@ -240,12 +264,12 @@ Ipv4FragmentationTest::StartClient (Ptr<Node> ClientNode)
       m_socketClient = Socket::CreateSocket (ClientNode, tid);
       m_socketClient->Bind ();
       m_socketClient->Connect (InetSocketAddress (Ipv4Address ("10.0.0.1"), 9));
-      CallbackValue cbValue = MakeCallback(&Ipv4FragmentationTest::HandleReadIcmpClient, this);
+      CallbackValue cbValue = MakeCallback (&Ipv4FragmentationTest::HandleReadIcmpClient, this);
       m_socketClient->SetAttribute ("IcmpCallback", cbValue);
       m_socketClient->SetAllowBroadcast (m_broadcast);
     }
 
-  m_socketClient->SetRecvCallback(MakeCallback(&Ipv4FragmentationTest::HandleReadClient, this));
+  m_socketClient->SetRecvCallback (MakeCallback (&Ipv4FragmentationTest::HandleReadClient, this));
 }
 
 void
@@ -257,7 +281,7 @@ Ipv4FragmentationTest::HandleReadClient (Ptr<Socket> socket)
     {
       if (InetSocketAddress::IsMatchingType (from))
         {
-          m_receivedPacketClient = packet->Copy();
+          m_receivedPacketClient = packet->Copy ();
         }
     }
 }
@@ -293,7 +317,7 @@ Ipv4FragmentationTest::SetFill (uint8_t *fill, uint32_t fillSize, uint32_t dataS
       filled += fillSize;
     }
 
-  memcpy(&m_data[filled], fill, dataSize - filled);
+  memcpy (&m_data[filled], fill, dataSize - filled);
 
   m_size = dataSize;
 }
@@ -339,7 +363,7 @@ Ipv4FragmentationTest::DoRun (void)
 
   // Create topology
 
-   // Receiver Node
+  // Receiver Node
   Ptr<Node> serverNode = CreateObject<Node> ();
   // Sender Node
   Ptr<Node> clientNode = CreateObject<Node> ();
@@ -369,7 +393,7 @@ Ipv4FragmentationTest::DoRun (void)
   Ptr<BinaryErrorModel> serverDevErrorModel = CreateObject<BinaryErrorModel> ();
   Ptr<SimpleNetDevice> serverDev = DynamicCast<SimpleNetDevice> (net.Get (0));
   serverDevErrorModel->Disable ();
-  serverDev->SetMtu(1500);
+  serverDev->SetMtu (1500);
   serverDev->SetReceiveErrorModel (serverDevErrorModel);
   StartServer (serverNode);
 
@@ -382,7 +406,7 @@ Ipv4FragmentationTest::DoRun (void)
   Ptr<BinaryErrorModel> clientDevErrorModel = CreateObject<BinaryErrorModel> ();
   Ptr<SimpleNetDevice> clientDev = DynamicCast<SimpleNetDevice> (net.Get (1));
   clientDevErrorModel->Disable ();
-  clientDev->SetMtu(1500);
+  clientDev->SetMtu (1500);
   clientDev->SetReceiveErrorModel (clientDevErrorModel);
   StartClient (clientNode);
 
@@ -391,13 +415,13 @@ Ipv4FragmentationTest::DoRun (void)
 
   // using the alphabet
   uint8_t fillData[78];
-  for ( uint32_t k=48; k<=125; k++ )
+  for ( uint32_t k = 48; k <= 125; k++ )
     {
-      fillData[k-48] = k;
+      fillData[k - 48] = k;
     }
 
   // First test: normal channel, no errors, no delays
-  for( int i= 0; i<5; i++)
+  for ( int i = 0; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 
@@ -414,16 +438,16 @@ Ipv4FragmentationTest::DoRun (void)
 
       NS_TEST_EXPECT_MSG_EQ (recvSize, packetSizes[i], "Packet size not correct");
 
-      m_receivedPacketServer->CopyData(recvBuffer, 65000);
-      NS_TEST_EXPECT_MSG_EQ (memcmp(m_data, recvBuffer, m_receivedPacketServer->GetSize ()),
+      m_receivedPacketServer->CopyData (recvBuffer, 65000);
+      NS_TEST_EXPECT_MSG_EQ (memcmp (m_data, recvBuffer, m_receivedPacketServer->GetSize ()),
                              0, "Packet content differs");
     }
 
   // Second test: normal channel, no errors, delays each 2 packets.
   // Each other fragment will arrive out-of-order.
   // The packets should be received correctly since reassembly will reorder the fragments.
-  channel->SetJumpingMode(true);
-  for( int i= 0; i<5; i++)
+  channel->SetJumpingMode (true);
+  for ( int i = 0; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 
@@ -440,11 +464,11 @@ Ipv4FragmentationTest::DoRun (void)
 
       NS_TEST_EXPECT_MSG_EQ (recvSize, packetSizes[i], "Packet size not correct");
 
-      m_receivedPacketServer->CopyData(recvBuffer, 65000);
-      NS_TEST_EXPECT_MSG_EQ (memcmp(m_data, recvBuffer, m_receivedPacketServer->GetSize ()),
+      m_receivedPacketServer->CopyData (recvBuffer, 65000);
+      NS_TEST_EXPECT_MSG_EQ (memcmp (m_data, recvBuffer, m_receivedPacketServer->GetSize ()),
                              0, "Packet content differs");
     }
-  channel->SetJumpingMode(false);
+  channel->SetJumpingMode (false);
 
   // Third test: normal channel, some errors, no delays.
   // The reassembly procedure should fire a timeout after 30 seconds (as specified in the RFCs).
@@ -453,16 +477,16 @@ Ipv4FragmentationTest::DoRun (void)
   // In this test case the first fragment is received, so we do expect an ICMP.
   // Client -> Server : errors enabled
   // Server -> Client : errors disabled (we want to have back the ICMP)
-  clientDevErrorModel->Disable();
-  serverDevErrorModel->Enable();
-  for( int i= 1; i<5; i++)
+  clientDevErrorModel->Disable ();
+  serverDevErrorModel->Enable ();
+  for ( int i = 1; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 
       SetFill (fillData, 78, packetSize);
 
       // reset the model, we want to receive the very first fragment.
-      serverDevErrorModel->Reset();
+      serverDevErrorModel->Reset ();
 
       m_receivedPacketServer = Create<Packet> ();
       m_icmpType = 0;
@@ -480,7 +504,7 @@ Ipv4FragmentationTest::DoRun (void)
   // We check tags
   clientDevErrorModel->Disable ();
   serverDevErrorModel->Disable ();
-  for (int i= 0; i<5; i++)
+  for (int i = 0; i < 5; i++)
     {
       uint32_t packetSize = packetSizes[i];
 
@@ -546,8 +570,8 @@ public:
 Ipv4FragmentationTestSuite::Ipv4FragmentationTestSuite ()
   : TestSuite ("ipv4-fragmentation", UNIT)
 {
-  AddTestCase (new Ipv4FragmentationTest(false), TestCase::QUICK);
-  AddTestCase (new Ipv4FragmentationTest(true), TestCase::QUICK);
+  AddTestCase (new Ipv4FragmentationTest (false), TestCase::QUICK);
+  AddTestCase (new Ipv4FragmentationTest (true), TestCase::QUICK);
 }
 
 static Ipv4FragmentationTestSuite g_ipv4fragmentationTestSuite; //!< Static variable for test initialization

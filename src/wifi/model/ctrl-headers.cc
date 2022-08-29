@@ -37,12 +37,10 @@ NS_OBJECT_ENSURE_REGISTERED (CtrlBAckRequestHeader);
 CtrlBAckRequestHeader::CtrlBAckRequestHeader ()
   : m_barAckPolicy (false),
     m_barType (BlockAckReqType::BASIC)
-{
-}
+{}
 
 CtrlBAckRequestHeader::~CtrlBAckRequestHeader ()
-{
-}
+{}
 
 TypeId
 CtrlBAckRequestHeader::GetTypeId (void)
@@ -280,8 +278,7 @@ CtrlBAckResponseHeader::CtrlBAckResponseHeader ()
 }
 
 CtrlBAckResponseHeader::~CtrlBAckResponseHeader ()
-{
-}
+{}
 
 TypeId
 CtrlBAckResponseHeader::GetTypeId (void)
@@ -828,11 +825,11 @@ CtrlBAckResponseHeader::SerializeBitmap (Buffer::Iterator start, std::size_t ind
       case BlockAckType::COMPRESSED:
       case BlockAckType::EXTENDED_COMPRESSED:
       case BlockAckType::MULTI_STA:
-          for (const auto& byte : m_baInfo[index].m_bitmap)
-            {
-              i.WriteU8 (byte);
-            }
-          break;
+        for (const auto& byte : m_baInfo[index].m_bitmap)
+          {
+            i.WriteU8 (byte);
+          }
+        break;
       case BlockAckType::MULTI_TID:
         NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
         break;
@@ -857,11 +854,11 @@ CtrlBAckResponseHeader::DeserializeBitmap (Buffer::Iterator start, std::size_t i
       case BlockAckType::COMPRESSED:
       case BlockAckType::EXTENDED_COMPRESSED:
       case BlockAckType::MULTI_STA:
-          for (uint8_t j = 0; j < m_baType.m_bitmapLen[index]; j++)
-            {
-              m_baInfo[index].m_bitmap[j] = i.ReadU8 ();
-            }
-          break;
+        for (uint8_t j = 0; j < m_baType.m_bitmapLen[index]; j++)
+          {
+            m_baInfo[index].m_bitmap[j] = i.ReadU8 ();
+          }
+        break;
       case BlockAckType::MULTI_TID:
         NS_FATAL_ERROR ("Multi-tid block ack is not supported.");
         break;
@@ -1087,8 +1084,7 @@ CtrlTriggerUserInfoField::CtrlTriggerUserInfoField (uint8_t triggerType)
 }
 
 CtrlTriggerUserInfoField::~CtrlTriggerUserInfoField ()
-{
-}
+{}
 
 CtrlTriggerUserInfoField&
 CtrlTriggerUserInfoField::operator= (const CtrlTriggerUserInfoField& userInfo)
@@ -1134,7 +1130,7 @@ CtrlTriggerUserInfoField::GetSerializedSize (void) const
       case MU_BAR_TRIGGER:
         size += m_muBarTriggerDependentUserInfo.GetSerializedSize (); // BAR Control and BAR Information
         break;
-      // The Trigger Dependent User Info subfield is not present in the other variants
+        // The Trigger Dependent User Info subfield is not present in the other variants
     }
 
   return size;
@@ -1219,7 +1215,7 @@ CtrlTriggerUserInfoField::Deserialize (Buffer::Iterator start)
 
   if (m_triggerType == BASIC_TRIGGER)
     {
-      m_basicTriggerDependentUserInfo= i.ReadU8 ();
+      m_basicTriggerDependentUserInfo = i.ReadU8 ();
     }
   else if (m_triggerType == MU_BAR_TRIGGER)
     {
@@ -1267,30 +1263,30 @@ CtrlTriggerUserInfoField::SetRuAllocation (HeRu::RuSpec ru)
 
   switch (ru.GetRuType ())
     {
-    case HeRu::RU_26_TONE:
-      m_ruAllocation = ru.GetIndex () - 1;
-      break;
-    case HeRu::RU_52_TONE:
-      m_ruAllocation = ru.GetIndex () + 36;
-      break;
-    case HeRu::RU_106_TONE:
-      m_ruAllocation = ru.GetIndex () + 52;
-      break;
-    case HeRu::RU_242_TONE:
-      m_ruAllocation = ru.GetIndex () + 60;
-      break;
-    case HeRu::RU_484_TONE:
-      m_ruAllocation = ru.GetIndex () + 64;
-      break;
-    case HeRu::RU_996_TONE:
-      m_ruAllocation = 67;
-      break;
-    case HeRu::RU_2x996_TONE:
-      m_ruAllocation = 68;
-      break;
-    default:
-      NS_FATAL_ERROR ("RU type unknown.");
-      break;
+      case HeRu::RU_26_TONE:
+        m_ruAllocation = ru.GetIndex () - 1;
+        break;
+      case HeRu::RU_52_TONE:
+        m_ruAllocation = ru.GetIndex () + 36;
+        break;
+      case HeRu::RU_106_TONE:
+        m_ruAllocation = ru.GetIndex () + 52;
+        break;
+      case HeRu::RU_242_TONE:
+        m_ruAllocation = ru.GetIndex () + 60;
+        break;
+      case HeRu::RU_484_TONE:
+        m_ruAllocation = ru.GetIndex () + 64;
+        break;
+      case HeRu::RU_996_TONE:
+        m_ruAllocation = 67;
+        break;
+      case HeRu::RU_2x996_TONE:
+        m_ruAllocation = 68;
+        break;
+      default:
+        NS_FATAL_ERROR ("RU type unknown.");
+        break;
     }
 
   NS_ABORT_MSG_IF (m_ruAllocation > 68, "Reserved value.");
@@ -1483,9 +1479,9 @@ CtrlTriggerUserInfoField::SetBasicTriggerDepUserInfo (uint8_t spacingFactor, uin
   NS_ABORT_MSG_IF (m_triggerType != BASIC_TRIGGER, "Not a Basic Trigger Frame");
 
   m_basicTriggerDependentUserInfo = (spacingFactor & 0x03)
-                                     | (tidLimit & 0x07) << 2
-                                     // B5 is reserved
-                                     | (prefAc & 0x03) << 6;
+    | (tidLimit & 0x07) << 2
+    // B5 is reserved
+    | (prefAc & 0x03) << 6;
 }
 
 uint8_t
@@ -1545,8 +1541,7 @@ CtrlTriggerHeader::CtrlTriggerHeader ()
     m_giAndLtfType (0),
     m_apTxPower (0),
     m_ulSpatialReuse (0)
-{
-}
+{}
 
 CtrlTriggerHeader::CtrlTriggerHeader (TriggerFrameType type, const WifiTxVector& txVector)
   : CtrlTriggerHeader ()
@@ -1574,8 +1569,7 @@ CtrlTriggerHeader::CtrlTriggerHeader (TriggerFrameType type, const WifiTxVector&
 }
 
 CtrlTriggerHeader::~CtrlTriggerHeader ()
-{
-}
+{}
 
 CtrlTriggerHeader&
 CtrlTriggerHeader::operator= (const CtrlTriggerHeader& trigger)
@@ -1744,9 +1738,9 @@ const char *
 CtrlTriggerHeader::GetTypeString (TriggerFrameType type)
 {
 #define FOO(x) \
-case x: \
-  return # x; \
-  break;
+  case x: \
+    return # x; \
+    break;
 
   switch (type)
     {
@@ -1758,8 +1752,8 @@ case x: \
       FOO (GCR_MU_BAR_TRIGGER);
       FOO (BQRP_TRIGGER);
       FOO (NFRP_TRIGGER);
-    default:
-      return "ERROR";
+      default:
+        return "ERROR";
     }
 #undef FOO
 }
@@ -1870,21 +1864,21 @@ CtrlTriggerHeader::SetUlBandwidth (uint16_t bw)
 {
   switch (bw)
     {
-    case 20:
-      m_ulBandwidth = 0;
-      break;
-    case 40:
-      m_ulBandwidth = 1;
-      break;
-    case 80:
-      m_ulBandwidth = 2;
-      break;
-    case 160:
-      m_ulBandwidth = 3;
-      break;
-    default:
-      NS_FATAL_ERROR ("Bandwidth value not allowed.");
-      break;
+      case 20:
+        m_ulBandwidth = 0;
+        break;
+      case 40:
+        m_ulBandwidth = 1;
+        break;
+      case 80:
+        m_ulBandwidth = 2;
+        break;
+      case 160:
+        m_ulBandwidth = 3;
+        break;
+      default:
+        NS_FATAL_ERROR ("Bandwidth value not allowed.");
+        break;
     }
 }
 
@@ -2042,7 +2036,7 @@ CtrlTriggerHeader::FindUserInfoWithAid (ConstIterator start, uint16_t aid12) con
   // the lambda function returns true if a User Info field has the AID12 subfield
   // equal to the given aid12 value
   return std::find_if (start, end (), [aid12] (const CtrlTriggerUserInfoField& ui) -> bool
-                                      { return (ui.GetAid12 () == aid12); });
+                       { return (ui.GetAid12 () == aid12); });
 }
 
 CtrlTriggerHeader::ConstIterator

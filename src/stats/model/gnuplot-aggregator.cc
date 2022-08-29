@@ -321,18 +321,18 @@ GnuplotAggregator::SetKeyLocation (enum GnuplotAggregator::KeyLocation keyLocati
   // Set the specified key location.
   switch (keyLocation)
     {
-    case NO_KEY:
-      m_gnuplot.AppendExtra ("set key off");
-      break;
-    case KEY_ABOVE:
-      m_gnuplot.AppendExtra ("set key outside center above");
-      break;
-    case KEY_BELOW:
-      m_gnuplot.AppendExtra ("set key outside center below");
-      break;
-    default:
-      m_gnuplot.AppendExtra ("set key inside");
-      break;
+      case NO_KEY:
+        m_gnuplot.AppendExtra ("set key off");
+        break;
+      case KEY_ABOVE:
+        m_gnuplot.AppendExtra ("set key outside center above");
+        break;
+      case KEY_BELOW:
+        m_gnuplot.AppendExtra ("set key outside center below");
+        break;
+      default:
+        m_gnuplot.AppendExtra ("set key inside");
+        break;
     }
 }
 

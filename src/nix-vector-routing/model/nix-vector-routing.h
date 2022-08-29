@@ -134,7 +134,6 @@ public:
    */
   void PrintRoutingPath (Ptr<Node> source, IpAddress dest, Ptr<OutputStreamWrapper> stream, Time::Unit unit) const;
 
-
 private:
 
   /**
@@ -477,7 +476,7 @@ private:
   static IpAddressToNodeMap g_ipAddressToNodeMap; //!< Address to node map.
 
   /// Mapping of Ptr<NetDevice> to Ptr<IpInterface>.
-  typedef std::unordered_map<Ptr<NetDevice>, Ptr<IpInterface>> NetDeviceToIpInterfaceMap;
+  typedef std::unordered_map<Ptr<NetDevice>, Ptr<IpInterface> > NetDeviceToIpInterfaceMap;
   static NetDeviceToIpInterfaceMap g_netdeviceToIpInterfaceMap; //!< NetDevice pointer to IpInterface pointer map
 };
 

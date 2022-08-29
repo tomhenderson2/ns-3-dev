@@ -62,7 +62,6 @@ public:
   // inherited from NetDevice
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
 
-
 protected:
   // inherited from Object
   virtual void DoInitialize (void);

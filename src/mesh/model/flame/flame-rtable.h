@@ -64,8 +64,7 @@ public:
         ifIndex (i),
         cost (c),
         seqnum (s)
-    {
-    }
+    {}
     /**
      * \returns True for valid route
      */
@@ -78,6 +77,7 @@ public:
      */
     bool operator== (const LookupResult & o) const;
   };
+
 public:
   /**
    * \brief Get the type ID.
@@ -116,6 +116,7 @@ public:
    * \return Broadcast if not found
    */
   LookupResult Lookup (Mac48Address destination);
+
 private:
   /// Routing table entry
   struct Route

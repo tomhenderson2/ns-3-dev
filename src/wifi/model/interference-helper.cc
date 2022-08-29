@@ -46,8 +46,7 @@ Event::Event (Ptr<const WifiPpdu> ppdu, const WifiTxVector& txVector, Time durat
     m_startTime (Simulator::Now ()),
     m_endTime (m_startTime + duration),
     m_rxPowerW (std::move (rxPower))
-{
-}
+{}
 
 Event::~Event ()
 {
@@ -85,7 +84,7 @@ Event::GetRxPowerW (void) const
   NS_ASSERT (m_rxPowerW.size () > 0);
   //The total RX power corresponds to the maximum over all the bands
   auto it = std::max_element (m_rxPowerW.begin (), m_rxPowerW.end (),
-    [] (const std::pair<WifiSpectrumBand, double>& p1, const std::pair<WifiSpectrumBand, double>& p2) {
+                              [] (const std::pair<WifiSpectrumBand, double>& p1, const std::pair<WifiSpectrumBand, double>& p2) {
       return p1.second < p2.second;
     });
   return it->second;
@@ -144,8 +143,7 @@ std::ostream & operator << (std::ostream &os, const Event &event)
 InterferenceHelper::NiChange::NiChange (double power, Ptr<Event> event)
   : m_power (power),
     m_event (event)
-{
-}
+{}
 
 InterferenceHelper::NiChange::~NiChange ()
 {
@@ -229,15 +227,15 @@ InterferenceHelper::AddForeignSignal (Time duration, RxPowerWattPerChannelBand& 
 }
 
 void
-InterferenceHelper::RemoveBands(void)
+InterferenceHelper::RemoveBands (void)
 {
   NS_LOG_FUNCTION (this);
   for (auto it : m_niChangesPerBand)
     {
       it.second.clear ();
     }
-  m_niChangesPerBand.clear();
-  m_firstPowerPerBand.clear();
+  m_niChangesPerBand.clear ();
+  m_firstPowerPerBand.clear ();
 }
 
 void
@@ -350,7 +348,7 @@ InterferenceHelper::UpdateEvent (Ptr<Event> event, const RxPowerWattPerChannelBa
           i->second.AddPower (it.second);
         }
     }
-    event->UpdateRxPowerW (rxPower);
+  event->UpdateRxPowerW (rxPower);
 }
 
 double
@@ -365,7 +363,7 @@ InterferenceHelper::CalculateSnr (double signal, double noiseInterference, uint1
   double noiseFloor = m_noiseFigure * Nt;
   double noise = noiseFloor + noiseInterference;
   double snr = signal / noise; //linear scale
-  NS_LOG_DEBUG ("bandwidth(MHz)=" << channelWidth << ", signal(W)= " << signal << ", noise(W)=" << noiseFloor << ", interference(W)=" << noiseInterference << ", snr=" << RatioToDb(snr) << "dB");
+  NS_LOG_DEBUG ("bandwidth(MHz)=" << channelWidth << ", signal(W)= " << signal << ", noise(W)=" << noiseFloor << ", interference(W)=" << noiseInterference << ", snr=" << RatioToDb (snr) << "dB");
   if (m_errorRateModel->IsAwgn ())
     {
       double gain = 1;
@@ -395,7 +393,8 @@ InterferenceHelper::CalculateNoiseInterferenceW (Ptr<Event> event, NiChangesPerB
     }
   it = niIt->second.find (event->GetStartTime ());
   NS_ASSERT (it != niIt->second.end ());
-  for (; it != niIt->second.end () && it->second.GetEvent () != event; ++it);
+  for (; it != niIt->second.end () && it->second.GetEvent () != event; ++it)
+    {}
   NiChanges ni;
   ni.emplace (event->GetStartTime (), NiChange (0, event));
   while (++it != niIt->second.end () && it->second.GetEvent () != event)
@@ -524,7 +523,7 @@ InterferenceHelper::CalculatePhyHeaderSectionPsr (Ptr<const Event> event, NiChan
                 {
                   psr *= CalculateChunkSuccessRate (snr, duration, section.second.second, event->GetTxVector (), section.first);
                   NS_LOG_DEBUG ("Current NI change in " << section.first << " [" << start << ", " << stop << "] for "
-                                << duration.As (Time::NS) << ": mode=" << section.second.second << ", psr=" << psr);
+                                                        << duration.As (Time::NS) << ": mode=" << section.second.second << ", psr=" << psr);
                 }
             }
         }
@@ -620,7 +619,7 @@ InterferenceHelper::CalculatePhyHeaderSnrPer (Ptr<Event> event, uint16_t channel
 void
 InterferenceHelper::EraseEvents (void)
 {
-  for (auto niIt = m_niChangesPerBand.begin(); niIt != m_niChangesPerBand.end(); ++niIt)
+  for (auto niIt = m_niChangesPerBand.begin (); niIt != m_niChangesPerBand.end (); ++niIt)
     {
       niIt->second.clear ();
       // Always have a zero power noise event in the list
@@ -665,7 +664,7 @@ InterferenceHelper::NotifyRxEnd (Time endTime)
   NS_LOG_FUNCTION (this << endTime);
   m_rxing = false;
   //Update m_firstPowerPerBand for frame capture
-  for (auto niIt = m_niChangesPerBand.begin(); niIt != m_niChangesPerBand.end(); ++niIt)
+  for (auto niIt = m_niChangesPerBand.begin (); niIt != m_niChangesPerBand.end (); ++niIt)
     {
       NS_ASSERT (niIt->second.size () > 1);
       auto it = GetPreviousPosition (endTime, niIt);

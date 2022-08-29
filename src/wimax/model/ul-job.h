@@ -171,6 +171,7 @@ class PriorityUlJob : public Object
    * \brief this class implements an auxiliary struct to compute the priority of the rtPS and nrtPS in
    * the intermediate queue
    */
+
 public:
   PriorityUlJob ();
   /**
@@ -210,8 +211,8 @@ struct SortProcess
    * \param right right side input
    * \returns true if left is logically less then right for given comparison
    */
-   bool operator () (PriorityUlJob& left, PriorityUlJob& right) const
-   {
+  bool operator () (PriorityUlJob& left, PriorityUlJob& right) const
+  {
     if (left.GetPriority () < right.GetPriority ())
       {
         return true;

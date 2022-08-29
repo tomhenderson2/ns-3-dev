@@ -26,8 +26,7 @@ namespace ns3
 {
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry ()
-{
-}
+{}
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6RoutingTableEntry const& route)
   : m_dest (route.m_dest),
@@ -35,8 +34,7 @@ Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6RoutingTableEntry const& route
     m_gateway (route.m_gateway),
     m_interface (route.m_interface),
     m_prefixToUse (route.m_prefixToUse)
-{
-}
+{}
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6RoutingTableEntry const* route)
   : m_dest (route->m_dest),
@@ -44,8 +42,7 @@ Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6RoutingTableEntry const* route
     m_gateway (route->m_gateway),
     m_interface (route->m_interface),
     m_prefixToUse (route->m_prefixToUse)
-{
-}
+{}
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address dest, Ipv6Address gateway, uint32_t interface)
   : m_dest (dest),
@@ -53,8 +50,7 @@ Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address dest, Ipv6Address gate
     m_gateway (gateway),
     m_interface (interface),
     m_prefixToUse (Ipv6Address ("::"))
-{
-}
+{}
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address dest, uint32_t interface)
   : m_dest (dest),
@@ -62,8 +58,7 @@ Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address dest, uint32_t interfa
     m_gateway (Ipv6Address::GetZero ()),
     m_interface (interface),
     m_prefixToUse (Ipv6Address ("::"))
-{
-}
+{}
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address gateway, uint32_t interface, Ipv6Address prefixToUse)
   : m_dest (network),
@@ -71,8 +66,7 @@ Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix ne
     m_gateway (gateway),
     m_interface (interface),
     m_prefixToUse (prefixToUse)
-{
-}
+{}
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address gateway, uint32_t interface)
   : m_dest (network),
@@ -80,8 +74,7 @@ Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix ne
     m_gateway (gateway),
     m_interface (interface),
     m_prefixToUse (Ipv6Address::GetZero ())
-{
-}
+{}
 
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface, Ipv6Address prefixToUse)
@@ -90,8 +83,7 @@ Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix ne
     m_gateway (Ipv6Address::GetZero ()),
     m_interface (interface),
     m_prefixToUse (prefixToUse)
-{
-}
+{}
 
 Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface)
   : m_dest (network),
@@ -99,12 +91,10 @@ Ipv6RoutingTableEntry::Ipv6RoutingTableEntry (Ipv6Address network, Ipv6Prefix ne
     m_gateway (Ipv6Address::GetZero ()),
     m_interface (interface),
     m_prefixToUse (Ipv6Address ("::"))
-{
-}
+{}
 
 Ipv6RoutingTableEntry::~Ipv6RoutingTableEntry ()
-{
-}
+{}
 
 bool Ipv6RoutingTableEntry::IsHost () const
 {
@@ -214,14 +204,14 @@ std::ostream& operator<< (std::ostream& os, Ipv6RoutingTableEntry const& route)
     {
       if (route.IsGateway ())
         {
-          os << "host: "<< route.GetDest () <<
-          ", out: " << route.GetInterface () <<
-          ", next hop: " << route.GetGateway ();
+          os << "host: " << route.GetDest () <<
+            ", out: " << route.GetInterface () <<
+            ", next hop: " << route.GetGateway ();
         }
       else
         {
           os << "host: " << route.GetDest () <<
-          ", out: " << route.GetInterface ();
+            ", out: " << route.GetInterface ();
         }
     }
   else if (route.IsNetwork ())
@@ -229,15 +219,15 @@ std::ostream& operator<< (std::ostream& os, Ipv6RoutingTableEntry const& route)
       if (route.IsGateway ())
         {
           os << "network: " << route.GetDestNetwork () <<
-          "/ " << int(route.GetDestNetworkPrefix ().GetPrefixLength ()) <<
-          ", out: " << route.GetInterface () <<
-          ", next hop: " << route.GetGateway ();
+            "/ " << int(route.GetDestNetworkPrefix ().GetPrefixLength ()) <<
+            ", out: " << route.GetInterface () <<
+            ", next hop: " << route.GetGateway ();
         }
       else
         {
           os << "network: " << route.GetDestNetwork () <<
-          "/" << int(route.GetDestNetworkPrefix ().GetPrefixLength ()) <<
-          ", out: " << route.GetInterface ();
+            "/" << int(route.GetDestNetworkPrefix ().GetPrefixLength ()) <<
+            ", out: " << route.GetInterface ();
         }
     }
   else
@@ -248,32 +238,28 @@ std::ostream& operator<< (std::ostream& os, Ipv6RoutingTableEntry const& route)
 }
 
 Ipv6MulticastRoutingTableEntry::Ipv6MulticastRoutingTableEntry ()
-{
-}
+{}
 
 Ipv6MulticastRoutingTableEntry::Ipv6MulticastRoutingTableEntry (Ipv6MulticastRoutingTableEntry const & route)
   : m_origin (route.m_origin),
     m_group (route.m_group),
     m_inputInterface (route.m_inputInterface),
     m_outputInterfaces (route.m_outputInterfaces)
-{
-}
+{}
 
 Ipv6MulticastRoutingTableEntry::Ipv6MulticastRoutingTableEntry (Ipv6MulticastRoutingTableEntry const* route)
   : m_origin (route->m_origin),
     m_group (route->m_group),
     m_inputInterface (route->m_inputInterface),
     m_outputInterfaces (route->m_outputInterfaces)
-{
-}
+{}
 
 Ipv6MulticastRoutingTableEntry::Ipv6MulticastRoutingTableEntry (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface, std::vector<uint32_t> outputInterfaces)
   : m_origin (origin),
     m_group (group),
     m_inputInterface (inputInterface),
     m_outputInterfaces (outputInterfaces)
-{
-}
+{}
 
 Ipv6Address Ipv6MulticastRoutingTableEntry::GetOrigin () const
 {
@@ -315,9 +301,9 @@ Ipv6MulticastRoutingTableEntry Ipv6MulticastRoutingTableEntry::CreateMulticastRo
 std::ostream& operator<< (std::ostream& os, Ipv6MulticastRoutingTableEntry const& route)
 {
   os << "origin: " << route.GetOrigin () <<
-  ", group: " << route.GetGroup () <<
-  ", input interface: " << route.GetInputInterface () <<
-  ", output interfaces: ";
+    ", group: " << route.GetGroup () <<
+    ", input interface: " << route.GetInputInterface () <<
+    ", output interfaces: ";
 
   for (uint32_t i = 0; i < route.GetNOutputInterfaces (); ++i)
     {

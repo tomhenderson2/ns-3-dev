@@ -73,7 +73,7 @@ EmuEpcHelper::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EmuEpcHelper")
     .SetParent<EpcHelper> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EmuEpcHelper> ()
     .AddAttribute ("SgwDeviceName",
                    "The name of the device used for the S1-U interface of the SGW",
@@ -95,7 +95,7 @@ EmuEpcHelper::GetTypeId (void)
                    StringValue ("00:00:00:eb:00"),
                    MakeStringAccessor (&EmuEpcHelper::m_enbMacAddressBase),
                    MakeStringChecker ())
-    ;
+  ;
   return tid;
 }
 

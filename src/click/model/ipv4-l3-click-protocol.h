@@ -61,6 +61,7 @@ class Icmpv4L4Protocol;
 class Ipv4L3ClickProtocol : public Ipv4
 {
 #ifdef NS3_CLICK
+
 public:
   static TypeId GetTypeId (void);
 
@@ -217,6 +218,7 @@ public:
   bool IsForwarding (uint32_t i) const;
   void SetForwarding (uint32_t i, bool val);
   void SetPromisc (uint32_t i);
+
 protected:
   virtual void DoDispose (void);
   /**

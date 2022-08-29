@@ -44,8 +44,7 @@ class TlvValue
 {
 public:
   virtual ~TlvValue ()
-  {
-  }
+  {}
   /**
    * Get serialized size in bytes
    * \returns the serialized size
@@ -68,6 +67,7 @@ public:
    * \returns the TLV value
    */
   virtual TlvValue * Copy (void) const = 0;
+
 private:
 };
 
@@ -197,6 +197,7 @@ public:
    * \returns a U8 TLV value
    */
   U8TlvValue * Copy (void) const;
+
 private:
   uint8_t  m_value; ///< value
 };
@@ -236,6 +237,7 @@ public:
    * \returns the U16 TLV value
    */
   virtual U16TlvValue * Copy (void) const;
+
 private:
   uint16_t  m_value; ///< value
 };
@@ -276,6 +278,7 @@ public:
    * \returns the U32 TLV Value
    */
   virtual U32TlvValue * Copy (void) const;
+
 private:
   uint32_t  m_value; ///< value
 };
@@ -316,6 +319,7 @@ public:
    * \returns the vector TLV value
    */
   virtual VectorTlvValue * Copy (void) const = 0;
+
 private:
   std::vector<Tlv*>  * m_tlvList; ///< tlv list
 };
@@ -385,6 +389,7 @@ public:
   CsParamVectorTlvValue ();
   virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
   virtual CsParamVectorTlvValue * Copy (void) const;
+
 private:
 };
 
@@ -412,6 +417,7 @@ public:
   ClassificationRuleVectorTlvValue ();
   virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
   virtual ClassificationRuleVectorTlvValue * Copy (void) const;
+
 private:
 };
 
@@ -456,6 +462,7 @@ public:
    * \returns the TOS TLV value
    */
   virtual TosTlvValue * Copy () const;
+
 private:
   uint8_t m_low; ///< low
   uint8_t m_high; ///< high
@@ -504,6 +511,7 @@ public:
    * \returns the port range tlv value
    */
   virtual PortRangeTlvValue * Copy (void) const;
+
 private:
   std::vector<struct PortRange> * m_portRange; ///< port range
 };
@@ -543,6 +551,7 @@ public:
    * \returns the protocol tlv value
    */
   virtual ProtocolTlvValue * Copy (void) const;
+
 private:
   std::vector<uint8_t> * m_protocol; ///< protocol
 };
@@ -586,6 +595,7 @@ public:
    */
   Iterator End () const;
   virtual Ipv4AddressTlvValue * Copy () const;
+
 private:
   std::vector<struct ipv4Addr> * m_ipv4Addr; ///< ipv4 addr
 };

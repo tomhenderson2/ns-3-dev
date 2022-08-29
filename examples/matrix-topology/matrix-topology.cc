@@ -60,10 +60,10 @@ using namespace ns3;
 
 // ---------- Prototypes ------------------------------------------------------
 
-std::vector<std::vector<bool>> readNxNMatrix (std::string adj_mat_file_name);
-std::vector<std::vector<double>> readCordinatesFile (std::string node_coordinates_file_name);
-void printCoordinateArray (const char* description, std::vector<std::vector<double>> coord_array);
-void printMatrix (const char* description, std::vector<std::vector<bool>> array);
+std::vector<std::vector<bool> > readNxNMatrix (std::string adj_mat_file_name);
+std::vector<std::vector<double> > readCordinatesFile (std::string node_coordinates_file_name);
+void printCoordinateArray (const char* description, std::vector<std::vector<double> > coord_array);
+void printMatrix (const char* description, std::vector<std::vector<bool> > array);
 
 NS_LOG_COMPONENT_DEFINE ("GenericTopologyCreation");
 
@@ -105,7 +105,7 @@ int main (int argc, char *argv[])
 
   // ---------- Read Adjacency Matrix ----------------------------------------
 
-  std::vector<std::vector<bool>> Adj_Matrix;
+  std::vector<std::vector<bool> > Adj_Matrix;
   Adj_Matrix = readNxNMatrix (adj_mat_file_name);
 
   // Optionally display 2-dimensional adjacency matrix (Adj_Matrix) array
@@ -115,7 +115,7 @@ int main (int argc, char *argv[])
 
   // ---------- Read Node Coordinates File -----------------------------------
 
-  std::vector<std::vector<double>> coord_array;
+  std::vector<std::vector<double> > coord_array;
   coord_array = readCordinatesFile (node_coordinates_file_name);
 
   // Optionally display node co-ordinates file
@@ -293,7 +293,7 @@ int main (int argc, char *argv[])
 
 // ---------- Function Definitions -------------------------------------------
 
-std::vector<std::vector<bool>> readNxNMatrix (std::string adj_mat_file_name)
+std::vector<std::vector<bool> > readNxNMatrix (std::string adj_mat_file_name)
 {
   std::ifstream adj_mat_file;
   adj_mat_file.open (adj_mat_file_name.c_str (), std::ios::in);
@@ -301,7 +301,7 @@ std::vector<std::vector<bool>> readNxNMatrix (std::string adj_mat_file_name)
     {
       NS_FATAL_ERROR ("File " << adj_mat_file_name.c_str () << " not found");
     }
-  std::vector<std::vector<bool>> array;
+  std::vector<std::vector<bool> > array;
   int i = 0;
   int n_nodes = 0;
 
@@ -354,7 +354,7 @@ std::vector<std::vector<bool>> readNxNMatrix (std::string adj_mat_file_name)
 
 }
 
-std::vector<std::vector<double>> readCordinatesFile (std::string node_coordinates_file_name)
+std::vector<std::vector<double> > readCordinatesFile (std::string node_coordinates_file_name)
 {
   std::ifstream node_coordinates_file;
   node_coordinates_file.open (node_coordinates_file_name.c_str (), std::ios::in);
@@ -362,7 +362,7 @@ std::vector<std::vector<double>> readCordinatesFile (std::string node_coordinate
     {
       NS_FATAL_ERROR ("File " << node_coordinates_file_name.c_str () << " not found");
     }
-  std::vector<std::vector<double>> coord_array;
+  std::vector<std::vector<double> > coord_array;
   int m = 0;
 
   while (!node_coordinates_file.eof ())
@@ -403,7 +403,7 @@ std::vector<std::vector<double>> readCordinatesFile (std::string node_coordinate
 
 }
 
-void printMatrix (const char* description, std::vector<std::vector<bool>> array)
+void printMatrix (const char* description, std::vector<std::vector<bool> > array)
 {
   std::cout << "**** Start " << description << "********" << std::endl;
   for (size_t m = 0; m < array.size (); m++)
@@ -418,7 +418,7 @@ void printMatrix (const char* description, std::vector<std::vector<bool>> array)
 
 }
 
-void printCoordinateArray (const char* description, std::vector<std::vector<double>> coord_array)
+void printCoordinateArray (const char* description, std::vector<std::vector<double> > coord_array)
 {
   std::cout << "**** Start " << description << "********" << std::endl;
   for (size_t m = 0; m < coord_array.size (); m++)

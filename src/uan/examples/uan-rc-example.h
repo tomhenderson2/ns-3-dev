@@ -110,7 +110,7 @@ public:
   uint32_t Run (uint32_t param);
 
   /** Default constructor. */
-  Experiment();
+  Experiment ();
 
 };
 

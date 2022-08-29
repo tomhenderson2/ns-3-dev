@@ -111,7 +111,7 @@ RandCartAroundGeoTestCase::Name (double originLatitude,
   oss << "origin latitude = " << originLatitude << " degrees, "
       << "origin longitude = " << originLongitude << " degrees, "
       << "max distance from origin = " << maxDistFromOrigin;
-  return oss.str();
+  return oss.str ();
 }
 
 RandCartAroundGeoTestCase::RandCartAroundGeoTestCase (double originLatitude,
@@ -127,12 +127,10 @@ RandCartAroundGeoTestCase::RandCartAroundGeoTestCase (double originLatitude,
     m_numPoints (numPoints),
     m_maxDistFromOrigin (maxDistFromOrigin),
     m_uniRand (uniRand)
-{
-}
+{}
 
 RandCartAroundGeoTestCase::~RandCartAroundGeoTestCase ()
-{
-}
+{}
 
 void
 RandCartAroundGeoTestCase::DoRun (void)
@@ -164,7 +162,7 @@ RandCartAroundGeoTestCase::DoRun (void)
       NS_TEST_ASSERT_MSG_LT (arcDistFromOrigin,
                              m_maxDistFromOrigin + TOLERANCE,
                              "random point (" << randPoint.x << ", " << randPoint.y
-                             << ", " << randPoint.z << ") is outside of max radius from origin");
+                                              << ", " << randPoint.z << ") is outside of max radius from origin");
     }
 }
 

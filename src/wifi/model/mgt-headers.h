@@ -207,7 +207,6 @@ public:
   void Serialize (Buffer::Iterator start) const override;
   uint32_t Deserialize (Buffer::Iterator start) override;
 
-
 private:
   Ssid m_ssid;                        //!< Service Set ID (SSID)
   SupportedRates m_rates;             //!< List of supported rates
@@ -389,7 +388,6 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-
 
 private:
   Mac48Address m_currentApAddr;       //!< Address of the current access point
@@ -661,7 +659,6 @@ public:
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
-
 private:
   SupportedRates m_rates; //!< List of supported rates
   CapabilityInformation m_capability; //!< Capability information
@@ -819,7 +816,6 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-
 
 private:
   Ssid m_ssid;                     //!< Service Set ID (SSID)
@@ -1114,7 +1110,6 @@ public:
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
-
 private:
   uint64_t m_timestamp;                //!< Timestamp
   Ssid m_ssid;                         //!< Service set ID (SSID)
@@ -1272,7 +1267,6 @@ public:
   uint32_t GetSerializedSize () const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-
 
 private:
   /**
@@ -1520,7 +1514,6 @@ public:
    */
   bool IsAmsduSupported (void) const;
 
-
 private:
   /**
    * Return the raw parameter set.
@@ -1593,7 +1586,6 @@ public:
    * Un-set the initiator bit in the DELBA.
    */
   void SetByRecipient (void);
-
 
 private:
   /**

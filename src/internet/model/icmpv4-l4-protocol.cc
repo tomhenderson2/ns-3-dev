@@ -267,19 +267,20 @@ Icmpv4L4Protocol::Receive (Ptr<Packet> p,
 
   Icmpv4Header icmp;
   p->RemoveHeader (icmp);
-  switch (icmp.GetType ()) {
-    case Icmpv4Header::ICMPV4_ECHO:
-      HandleEcho (p, icmp, header.GetSource (), header.GetDestination ());
-      break;
-    case Icmpv4Header::ICMPV4_DEST_UNREACH:
-      HandleDestUnreach (p, icmp, header.GetSource (), header.GetDestination ());
-      break;
-    case Icmpv4Header::ICMPV4_TIME_EXCEEDED:
-      HandleTimeExceeded (p, icmp, header.GetSource (), header.GetDestination ());
-      break;
-    default:
-      NS_LOG_DEBUG (icmp << " " << *p);
-      break;
+  switch (icmp.GetType ())
+    {
+      case Icmpv4Header::ICMPV4_ECHO:
+        HandleEcho (p, icmp, header.GetSource (), header.GetDestination ());
+        break;
+      case Icmpv4Header::ICMPV4_DEST_UNREACH:
+        HandleDestUnreach (p, icmp, header.GetSource (), header.GetDestination ());
+        break;
+      case Icmpv4Header::ICMPV4_TIME_EXCEEDED:
+        HandleTimeExceeded (p, icmp, header.GetSource (), header.GetDestination ());
+        break;
+      default:
+        NS_LOG_DEBUG (icmp << " " << *p);
+        break;
     }
   return IpL4Protocol::RX_OK;
 }

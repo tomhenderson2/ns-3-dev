@@ -35,7 +35,8 @@ namespace ns3 {
  *
  * Ipv4PacketFilter is the abstract base class for filters defined for IPv4 packets.
  */
-class Ipv4PacketFilter: public PacketFilter {
+class Ipv4PacketFilter : public PacketFilter
+{
 public:
   /**
    * \brief Get the type ID.

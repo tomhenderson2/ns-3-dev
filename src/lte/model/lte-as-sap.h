@@ -168,13 +168,11 @@ private:
 template <class C>
 MemberLteAsSapProvider<C>::MemberLteAsSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberLteAsSapProvider<C>::MemberLteAsSapProvider ()
-{
-}
+{}
 
 template <class C>
 void
@@ -249,13 +247,11 @@ private:
 template <class C>
 MemberLteAsSapUser<C>::MemberLteAsSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberLteAsSapUser<C>::MemberLteAsSapUser ()
-{
-}
+{}
 
 template <class C>
 void

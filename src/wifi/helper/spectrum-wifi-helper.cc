@@ -79,10 +79,10 @@ SpectrumWifiPhyHelper::SetChannel (uint8_t linkId, std::string channelName)
   m_channels.at (linkId) = channel;
 }
 
-std::vector<Ptr<WifiPhy>>
+std::vector<Ptr<WifiPhy> >
 SpectrumWifiPhyHelper::Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const
 {
-  std::vector<Ptr<WifiPhy>> ret;
+  std::vector<Ptr<WifiPhy> > ret;
   Ptr<InterferenceHelper> interference = m_interferenceHelper.Create<InterferenceHelper> ();
 
   for (std::size_t i = 0; i < m_phy.size (); i++)

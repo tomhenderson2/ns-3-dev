@@ -94,7 +94,7 @@ TrickleTimerTestCase::TrickleTimerTestCase ()
 void
 TrickleTimerTestCase::ExpireTimer (void)
 {
-  if (m_enableDataCollection==false)
+  if (m_enableDataCollection == false)
     {
       return;
     }
@@ -123,7 +123,7 @@ TrickleTimerTestCase::TestSteadyState (Time unit)
   NS_TEST_EXPECT_MSG_EQ (trickle.GetDoublings (), 4, "The doublings re-compute mechanism is not working.");
 
   // The transient is over at (exp2(doublings +1) -1) * MinInterval (worst case).
-  Simulator::Schedule (unit*31, &TrickleTimerTestCase::TransientOver, this);
+  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::TransientOver, this);
 
   Simulator::Stop (unit * 50000);
 
@@ -136,8 +136,8 @@ TrickleTimerTestCase::TestSteadyState (Time unit)
   std::adjacent_difference (m_expiredTimes.begin (), m_expiredTimes.end (), expirationFrequency.begin ());
   expirationFrequency.erase (expirationFrequency.begin ());
 
-  int64x64_t min = (*std::min_element (expirationFrequency.begin (), expirationFrequency.end ()))/unit;
-  int64x64_t max = (*std::max_element (expirationFrequency.begin (), expirationFrequency.end ()))/unit;
+  int64x64_t min = (*std::min_element (expirationFrequency.begin (), expirationFrequency.end ())) / unit;
+  int64x64_t max = (*std::max_element (expirationFrequency.begin (), expirationFrequency.end ())) / unit;
 
   NS_TEST_EXPECT_MSG_GT_OR_EQ (min.GetDouble (), 8, "Timer did fire too fast ??");
   NS_TEST_EXPECT_MSG_LT_OR_EQ (max.GetDouble (), 24, "Timer did fire too slow ??");
@@ -158,8 +158,8 @@ TrickleTimerTestCase::TestRedundancy (Time unit)
   NS_TEST_EXPECT_MSG_EQ (trickle.GetDoublings (), 4, "The doublings re-compute mechanism is not working.");
 
   // The transient is over at (exp2(doublings +1) -1) * MinInterval (worst case).
-  Simulator::Schedule (unit*31, &TrickleTimerTestCase::TransientOver, this);
-  Simulator::Schedule (unit*31, &TrickleTimerTestCase::ConsistentEvent, this, unit*8, &trickle);
+  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::TransientOver, this);
+  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::ConsistentEvent, this, unit * 8, &trickle);
 
   Simulator::Stop (unit * 50000);
 

@@ -54,9 +54,12 @@ public:
   /**
    * Indicates the direction of the traffic that is to be classified.
    */
-  enum Direction {DOWNLINK = 1,
-		  UPLINK = 2,
-		  BIDIRECTIONAL = 3};
+  enum Direction
+  {
+    DOWNLINK = 1,
+    UPLINK = 2,
+    BIDIRECTIONAL = 3
+  };
 
   /**
    * Implement the data structure representing a TrafficFlowTemplate
@@ -88,11 +91,11 @@ public:
      * false otherwise.
      */
     bool Matches (Direction d,
-		  Ipv4Address ra,
-		  Ipv4Address la,
-		  uint16_t rp,
-		  uint16_t lp,
-		  uint8_t tos);
+                  Ipv4Address ra,
+                  Ipv4Address la,
+                  uint16_t rp,
+                  uint16_t lp,
+                  uint8_t tos);
 
     /**
      *
@@ -107,22 +110,22 @@ public:
      * false otherwise.
      */
     bool Matches (Direction d,
-		  Ipv6Address ra,
-		  Ipv6Address la,
-		  uint16_t rp,
-		  uint16_t lp,
-		  uint8_t tos);
+                  Ipv6Address ra,
+                  Ipv6Address la,
+                  uint16_t rp,
+                  uint16_t lp,
+                  uint8_t tos);
 
 
 
     uint8_t precedence;  /**< used to specify the precedence for the
-			  * packet filter among all packet filters in
-			  * the TFT; higher values will be evaluated
-			  * last.
-			  */
+                          * packet filter among all packet filters in
+                          * the TFT; higher values will be evaluated
+                          * last.
+                          */
 
     Direction direction; /**< whether the filter needs to be applied
-			    to uplink / downlink only, or in both cases*/
+                            to uplink / downlink only, or in both cases*/
 
     Ipv4Address remoteAddress;     /**< IPv4 address of the remote host  */
     Ipv4Mask remoteMask;           /**< IPv4 address mask of the remote host */
@@ -156,43 +159,43 @@ public:
   uint8_t Add (PacketFilter f);
 
 
-    /**
-     *
-     * \param direction
-     * \param remoteAddress
-     * \param localAddress
-     * \param remotePort
-     * \param localPort
-     * \param typeOfService
-     *
-     * \return true if any PacketFilter in the TFT matches with the
-     * parameters, false otherwise.
-     */
-    bool Matches (Direction direction,
-		  Ipv4Address remoteAddress,
-		  Ipv4Address localAddress,
-		  uint16_t remotePort,
-		  uint16_t localPort,
-		  uint8_t typeOfService);
+  /**
+   *
+   * \param direction
+   * \param remoteAddress
+   * \param localAddress
+   * \param remotePort
+   * \param localPort
+   * \param typeOfService
+   *
+   * \return true if any PacketFilter in the TFT matches with the
+   * parameters, false otherwise.
+   */
+  bool Matches (Direction direction,
+                Ipv4Address remoteAddress,
+                Ipv4Address localAddress,
+                uint16_t remotePort,
+                uint16_t localPort,
+                uint8_t typeOfService);
 
-    /**
-     *
-     * \param direction
-     * \param remoteAddress
-     * \param localAddress
-     * \param remotePort
-     * \param localPort
-     * \param typeOfService
-     *
-     * \return true if any PacketFilter in the TFT matches with the
-     * parameters, false otherwise.
-     */
-    bool Matches (Direction direction,
-		  Ipv6Address remoteAddress,
-		  Ipv6Address localAddress,
-		  uint16_t remotePort,
-		  uint16_t localPort,
-		  uint8_t typeOfService);
+  /**
+   *
+   * \param direction
+   * \param remoteAddress
+   * \param localAddress
+   * \param remotePort
+   * \param localPort
+   * \param typeOfService
+   *
+   * \return true if any PacketFilter in the TFT matches with the
+   * parameters, false otherwise.
+   */
+  bool Matches (Direction direction,
+                Ipv6Address remoteAddress,
+                Ipv6Address localAddress,
+                uint16_t remotePort,
+                uint16_t localPort,
+                uint8_t typeOfService);
 
   /**
    * Get the packet filters

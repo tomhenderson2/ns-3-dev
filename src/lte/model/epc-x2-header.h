@@ -83,7 +83,8 @@ public:
 
 
   /// Procedure code enumeration
-  enum ProcedureCode_t {
+  enum ProcedureCode_t
+  {
     HandoverPreparation     = 0,
     LoadIndication          = 2,
     SnStatusTransfer        = 4,
@@ -92,7 +93,8 @@ public:
   };
 
   /// Type of message enumeration
-  enum TypeOfMessage_t {
+  enum TypeOfMessage_t
+  {
     InitiatingMessage       = 0,
     SuccessfulOutcome       = 1,
     UnsuccessfulOutcome     = 2

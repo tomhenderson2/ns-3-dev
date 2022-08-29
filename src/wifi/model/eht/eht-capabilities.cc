@@ -24,8 +24,7 @@ namespace ns3 {
 
 EhtCapabilities::EhtCapabilities ()
   : m_ehtSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 EhtCapabilities::ElementId () const

@@ -123,6 +123,7 @@ public:
   bool CheckForFragmentation (Ptr<WimaxConnection> connection,
                               int availableSymbols,
                               WimaxPhy::ModulationType modulationType);
+
 private:
   Ptr<BaseStationNetDevice> m_bs; ///< base station
   std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > *m_downlinkBursts; ///< down link bursts

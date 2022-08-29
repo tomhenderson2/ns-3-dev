@@ -59,9 +59,10 @@ public:
    */
   uint8_t GetSizeOfLen (void) const;
   virtual void Print (std::ostream &os) const;
+
 private:
   uint32_t m_len; ///< length
 };
-};
+}
 #endif
 

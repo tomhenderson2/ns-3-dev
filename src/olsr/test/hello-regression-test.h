@@ -54,6 +54,7 @@ class HelloRegressionTest : public TestCase
 public:
   HelloRegressionTest ();
   ~HelloRegressionTest ();
+
 private:
   /// Total simulation time
   const Time m_time;

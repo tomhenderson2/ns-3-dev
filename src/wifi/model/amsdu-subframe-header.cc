@@ -44,12 +44,10 @@ AmsduSubframeHeader::GetInstanceTypeId (void) const
 
 AmsduSubframeHeader::AmsduSubframeHeader ()
   : m_length (0)
-{
-}
+{}
 
 AmsduSubframeHeader::~AmsduSubframeHeader ()
-{
-}
+{}
 
 uint32_t
 AmsduSubframeHeader::GetSerializedSize () const

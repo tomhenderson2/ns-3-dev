@@ -40,12 +40,10 @@ UanNetDevice::UanNetDevice ()
   : NetDevice (),
     m_mtu (64000),
     m_cleared (false)
-{
-}
+{}
 
 UanNetDevice::~UanNetDevice ()
-{
-}
+{}
 
 void
 UanNetDevice::Clear ()

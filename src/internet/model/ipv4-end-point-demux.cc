@@ -65,9 +65,9 @@ Ipv4EndPointDemux::LookupLocal (Ptr<NetDevice> boundNetDevice, Ipv4Address addr,
   NS_LOG_FUNCTION (this << addr << port);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      if ((*i)->GetLocalPort () == port &&
-          (*i)->GetLocalAddress () == addr &&
-          (*i)->GetBoundNetDevice () == boundNetDevice)
+      if ((*i)->GetLocalPort () == port
+          && (*i)->GetLocalAddress () == addr
+          && (*i)->GetBoundNetDevice () == boundNetDevice)
         {
           return true;
         }
@@ -138,11 +138,11 @@ Ipv4EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice,
   NS_LOG_FUNCTION (this << localAddress << localPort << peerAddress << peerPort << boundNetDevice);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      if ((*i)->GetLocalPort () == localPort &&
-          (*i)->GetLocalAddress () == localAddress &&
-          (*i)->GetPeerPort () == peerPort &&
-          (*i)->GetPeerAddress () == peerAddress &&
-          ((*i)->GetBoundNetDevice () == boundNetDevice || !(*i)->GetBoundNetDevice ()))
+      if ((*i)->GetLocalPort () == localPort
+          && (*i)->GetLocalAddress () == localAddress
+          && (*i)->GetPeerPort () == peerPort
+          && (*i)->GetPeerAddress () == peerAddress
+          && ((*i)->GetBoundNetDevice () == boundNetDevice || !(*i)->GetBoundNetDevice ()))
         {
           NS_LOG_WARN ("Duplicated endpoint.");
           return 0;
@@ -220,7 +220,7 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
       if (!endP->IsRxEnabled ())
         {
           NS_LOG_LOGIC ("Skipping endpoint " << &endP
-                        << " because endpoint can not receive packets");
+                                             << " because endpoint can not receive packets");
           continue;
         }
 
@@ -285,7 +285,9 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
 
           // if no match here, keep looking
           if (!localAddressIsSubnetAny)
-            continue;
+            {
+              continue;
+            }
         }
 
       bool remotePortMatchesExact = endP->GetPeerPort () == sport;
@@ -296,9 +298,13 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
       // If remote does not match either with exact or wildcard,
       // skip this one
       if (!(remotePortMatchesExact || remotePortMatchesWildCard))
-        continue;
+        {
+          continue;
+        }
       if (!(remoteAddressMatchesExact || remoteAddressMatchesWildCard))
-        continue;
+        {
+          continue;
+        }
 
       bool localAddressMatchesWildCard = localAddressIsAny || localAddressIsSubnetAny;
 
@@ -326,10 +332,22 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
 
   // Here we find the most exact match
   EndPoints retval;
-  if (!retval4.empty ()) retval = retval4;
-  else if (!retval3.empty ()) retval = retval3;
-  else if (!retval2.empty ()) retval = retval2;
-  else retval = retval1;
+  if (!retval4.empty ())
+    {
+      retval = retval4;
+    }
+  else if (!retval3.empty ())
+    {
+      retval = retval3;
+    }
+  else if (!retval2.empty ())
+    {
+      retval = retval2;
+    }
+  else
+    {
+      retval = retval1;
+    }
 
   NS_ABORT_MSG_IF (retval.size () > 1, "Too many endpoints - perhaps you created too many sockets without binding them to different NetDevices.");
   return retval;  // might be empty if no matches
@@ -353,9 +371,9 @@ Ipv4EndPointDemux::SimpleLookup (Ipv4Address daddr,
         {
           continue;
         }
-      if ((*i)->GetLocalAddress () == daddr &&
-          (*i)->GetPeerPort () == sport &&
-          (*i)->GetPeerAddress () == saddr)
+      if ((*i)->GetLocalAddress () == daddr
+          && (*i)->GetPeerPort () == sport
+          && (*i)->GetPeerAddress () == saddr)
         {
           /* this is an exact match. */
           return *i;
@@ -395,7 +413,8 @@ Ipv4EndPointDemux::AllocateEphemeralPort (void)
         {
           port = m_portFirst;
         }
-    } while (LookupPortLocal (port));
+    }
+  while (LookupPortLocal (port));
   m_ephemeral = port;
   return port;
 }

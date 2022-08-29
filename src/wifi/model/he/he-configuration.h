@@ -77,7 +77,6 @@ public:
    */
   uint16_t GetMpduBufferSize (void) const;
 
-
 private:
   Time m_guardInterval;      //!< Supported HE guard interval
   uint8_t m_bssColor;        //!< BSS color

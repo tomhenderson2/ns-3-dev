@@ -115,15 +115,15 @@ EnumChecker::GetValue (const std::string name) const
   NS_ASSERT_MSG (it != m_valueSet.end (),
                  "name " << name << " is not a valid enum value. Missed entry in MakeEnumChecker?\nAvailable values: " <<
                  std::accumulate (m_valueSet.begin (), m_valueSet.end (), std::string{}, [](std::string a, Value v) {
-                   if (a.empty ())
-                     {
-                       return v.second;
-                     }
-                   else
-                     {
-                       return std::move (a) + ", " + v.second;
-                     }
-                 }));
+      if (a.empty ())
+      {
+        return v.second;
+      }
+      else
+      {
+        return std::move (a) + ", " + v.second;
+      }
+    }));
   return it->first;
 }
 bool

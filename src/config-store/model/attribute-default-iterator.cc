@@ -29,8 +29,7 @@ namespace ns3
 {
 
 AttributeDefaultIterator::~AttributeDefaultIterator ()
-{
-}
+{}
 void
 AttributeDefaultIterator::Iterate (void)
 {
@@ -106,17 +105,14 @@ AttributeDefaultIterator::Iterate (void)
 
 void
 AttributeDefaultIterator::StartVisitTypeId (std::string name)
-{
-}
+{}
 void
 AttributeDefaultIterator::EndVisitTypeId (void)
-{
-}
+{}
 
 void
 AttributeDefaultIterator::DoVisitAttribute (std::string name, std::string defaultValue)
-{
-}
+{}
 
 void
 AttributeDefaultIterator::VisitAttribute (TypeId tid, std::string name, std::string defaultValue, uint32_t index)

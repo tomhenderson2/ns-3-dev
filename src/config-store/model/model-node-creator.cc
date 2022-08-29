@@ -21,8 +21,7 @@
 namespace ns3 {
 
 ModelCreator::ModelCreator ()
-{
-}
+{}
 void
 
 ModelCreator::Build (GtkTreeStore *treestore)

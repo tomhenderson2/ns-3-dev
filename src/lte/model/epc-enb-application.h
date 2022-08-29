@@ -54,13 +54,13 @@ class EpcEnbApplication : public Application
   /// allow MemberEpcS1apSapEnb<EpcEnbApplication> class friend access
   friend class MemberEpcS1apSapEnb<EpcEnbApplication>;
 
-
 public:
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
+
 protected:
   void DoDispose (void);
 
@@ -140,8 +140,7 @@ public:
    *
    * \param [in] packet The data packet sent from the internet.
    */
-  typedef void (* RxTracedCallback)
-    (Ptr<Packet> packet);
+  typedef void (* RxTracedCallback)(Ptr<Packet> packet);
 
 
   /**
@@ -179,7 +178,6 @@ public:
      */
     friend bool operator < (const EpsFlowId_t &a, const EpsFlowId_t &b);
   };
-
 
 private:
 

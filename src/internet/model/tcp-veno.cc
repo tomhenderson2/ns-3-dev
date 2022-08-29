@@ -250,7 +250,7 @@ TcpVeno::GetSsThresh (Ptr<const TcpSocketState> tcb,
       // we cut cwnd by 1/5
       NS_LOG_LOGIC ("Random loss is most likely to have occurred, "
                     "cwnd is reduced by 1/5");
-      static double tmp = 4.0/5.0;
+      static double tmp = 4.0 / 5.0;
       return std::max (static_cast<uint32_t> (bytesInFlight * tmp),
                        2 * tcb->m_segmentSize);
     }

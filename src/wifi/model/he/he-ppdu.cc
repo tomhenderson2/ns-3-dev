@@ -82,8 +82,7 @@ HePpdu::HePpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t
 }
 
 HePpdu::~HePpdu ()
-{
-}
+{}
 
 void
 HePpdu::SetPhyHeaders (const WifiTxVector& txVector, Time ppduDuration)
@@ -108,7 +107,7 @@ HePpdu::SetPhyHeaders (const WifiTxVector& txVector, Time ppduDuration)
     }
   m_heSig.SetBssColor (txVector.GetBssColor ());
   m_heSig.SetChannelWidth (m_channelWidth);
-  m_heSig.SetGuardIntervalAndLtfSize (txVector.GetGuardInterval (), 2/*NLTF currently unused*/);
+  m_heSig.SetGuardIntervalAndLtfSize (txVector.GetGuardInterval (), 2 /*NLTF currently unused*/);
 }
 
 WifiTxVector
@@ -298,12 +297,10 @@ HePpdu::HeSigHeader::HeSigHeader ()
     m_gi_ltf_size (0),
     m_nsts (0),
     m_mu (false)
-{
-}
+{}
 
 HePpdu::HeSigHeader::~HeSigHeader ()
-{
-}
+{}
 
 TypeId
 HePpdu::HeSigHeader::GetTypeId (void)

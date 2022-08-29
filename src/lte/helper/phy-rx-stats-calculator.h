@@ -113,7 +113,7 @@ public:
    * \param params
    */
   static void DlPhyReceptionCallback (Ptr<PhyRxStatsCalculator> phyRxStats,
-                               std::string path, PhyReceptionStatParameters params);
+                                      std::string path, PhyReceptionStatParameters params);
 
   /**
    * trace sink
@@ -123,7 +123,8 @@ public:
    * \param params
    */
   static void UlPhyReceptionCallback (Ptr<PhyRxStatsCalculator> phyRxStats,
-                               std::string path, PhyReceptionStatParameters params);
+                                      std::string path, PhyReceptionStatParameters params);
+
 private:
 
   /**

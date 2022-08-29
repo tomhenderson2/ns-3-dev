@@ -80,8 +80,7 @@ public:
         m_hardwareAddress (mac),
         m_expireTime (t),
         close (false)
-    {
-    }
+    {}
   };
   /**
    * Return expire time for neighbor node with address addr, if exists, else return 0.

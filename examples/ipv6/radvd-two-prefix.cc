@@ -62,18 +62,18 @@ public:
   inline void PrintIpAddresses (Ptr<Node>& n)
   {
     Ptr<Ipv6> ipv6 = n->GetObject<Ipv6> ();
-    uint32_t nInterfaces = ipv6->GetNInterfaces();
+    uint32_t nInterfaces = ipv6->GetNInterfaces ();
 
     std::cout << "Node: " << ipv6->GetObject<Node> ()->GetId ()
-        << " Time: " << Simulator::Now ().GetSeconds () << "s "
-        << "IPv6 addresses" << std::endl;
+              << " Time: " << Simulator::Now ().GetSeconds () << "s "
+              << "IPv6 addresses" << std::endl;
     std::cout << "(Interface index, Address index)\t" << "IPv6 Address" << std::endl;
 
     for (uint32_t i = 0; i < nInterfaces; i++)
       {
-        for (uint32_t j = 0; j < ipv6->GetNAddresses(i); j++)
+        for (uint32_t j = 0; j < ipv6->GetNAddresses (i); j++)
           {
-            std::cout << "(" << int(i) << "," << int(j) << ")\t" << ipv6->GetAddress(i,j) << std::endl;
+            std::cout << "(" << int(i) << "," << int(j) << ")\t" << ipv6->GetAddress (i,j) << std::endl;
           }
       }
     std::cout << std::endl;
@@ -153,35 +153,35 @@ int main (int argc, char** argv)
   /* radvd configuration */
   RadvdHelper radvdHelper;
   /* R interface (n0 - R) */
-  radvdHelper.AddAnnouncedPrefix(iic1.GetInterfaceIndex (1), Ipv6Address("2001:ABCD::0"), 64);
-  radvdHelper.AddAnnouncedPrefix(iic1.GetInterfaceIndex (1), Ipv6Address("2001:1::0"), 64);
+  radvdHelper.AddAnnouncedPrefix (iic1.GetInterfaceIndex (1), Ipv6Address ("2001:ABCD::0"), 64);
+  radvdHelper.AddAnnouncedPrefix (iic1.GetInterfaceIndex (1), Ipv6Address ("2001:1::0"), 64);
 
   // Set some non-standard timers so the simulation is not taking ages
-  Ptr<RadvdInterface> routerInterface = radvdHelper.GetRadvdInterface(iic1.GetInterfaceIndex (1));
+  Ptr<RadvdInterface> routerInterface = radvdHelper.GetRadvdInterface (iic1.GetInterfaceIndex (1));
   routerInterface->SetMaxRtrAdvInterval (2000);
   routerInterface->SetMinRtrAdvInterval (1000);
   RadvdInterface::RadvdPrefixList prefixList = routerInterface->GetPrefixes ();
-  for (RadvdInterface::RadvdPrefixListI iter = prefixList.begin(); iter != prefixList.end(); iter++)
+  for (RadvdInterface::RadvdPrefixListI iter = prefixList.begin (); iter != prefixList.end (); iter++)
     {
       (*iter)->SetPreferredLifeTime (3);
       (*iter)->SetValidLifeTime (5);
     }
 
   /* R interface (R - n1) */
-  radvdHelper.AddAnnouncedPrefix(iic2.GetInterfaceIndex (1), Ipv6Address("2001:2::0"), 64);
+  radvdHelper.AddAnnouncedPrefix (iic2.GetInterfaceIndex (1), Ipv6Address ("2001:2::0"), 64);
 
   // Set some non-standard timers so the simulation is not taking ages
-  routerInterface = radvdHelper.GetRadvdInterface(iic2.GetInterfaceIndex (1));
+  routerInterface = radvdHelper.GetRadvdInterface (iic2.GetInterfaceIndex (1));
   routerInterface->SetMaxRtrAdvInterval (2000);
   routerInterface->SetMinRtrAdvInterval (1000);
   prefixList = routerInterface->GetPrefixes ();
-  for (RadvdInterface::RadvdPrefixListI iter = prefixList.begin(); iter != prefixList.end(); iter++)
+  for (RadvdInterface::RadvdPrefixListI iter = prefixList.begin (); iter != prefixList.end (); iter++)
     {
       (*iter)->SetPreferredLifeTime (3);
       (*iter)->SetValidLifeTime (5);
     }
 
-  ApplicationContainer radvdApps = radvdHelper.Install(r);
+  ApplicationContainer radvdApps = radvdHelper.Install (r);
   radvdApps.Start (Seconds (1.0));
   radvdApps.Stop (Seconds (2.0));
 

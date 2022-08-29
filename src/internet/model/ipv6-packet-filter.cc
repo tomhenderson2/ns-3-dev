@@ -50,7 +50,7 @@ Ipv6PacketFilter::Ipv6PacketFilter ()
   NS_LOG_FUNCTION (this);
 }
 
-Ipv6PacketFilter::~Ipv6PacketFilter()
+Ipv6PacketFilter::~Ipv6PacketFilter ()
 {
   NS_LOG_FUNCTION (this);
 }

@@ -310,7 +310,7 @@ void Ipv6L3Protocol::AddAutoconfiguredAddress (uint32_t interface, Ipv6Address n
 
   Address addr = GetInterface (interface)->GetDevice ()->GetAddress ();
 
-  if (!defaultRouter.IsAny())
+  if (!defaultRouter.IsAny ())
     {
       GetRoutingProtocol ()->NotifyAddRoute (Ipv6Address::GetAny (), Ipv6Prefix ((uint8_t)0), defaultRouter, interface, network);
     }
@@ -445,7 +445,7 @@ Ipv6L3Protocol::RemoveAddress (uint32_t i, Ipv6Address address)
 {
   NS_LOG_FUNCTION (this << i << address);
 
-  if (address == Ipv6Address::GetLoopback())
+  if (address == Ipv6Address::GetLoopback ())
     {
       NS_LOG_WARN ("Cannot remove loopback address.");
       return false;
@@ -453,13 +453,13 @@ Ipv6L3Protocol::RemoveAddress (uint32_t i, Ipv6Address address)
   Ptr<Ipv6Interface> interface = GetInterface (i);
   Ipv6InterfaceAddress ifAddr = interface->RemoveAddress (address);
   if (ifAddr != Ipv6InterfaceAddress ())
-  {
-    if (m_routingProtocol)
     {
-      m_routingProtocol->NotifyRemoveAddress (i, ifAddr);
+      if (m_routingProtocol)
+        {
+          m_routingProtocol->NotifyRemoveAddress (i, ifAddr);
+        }
+      return true;
     }
-    return true;
-  }
   return false;
 }
 
@@ -936,8 +936,8 @@ void Ipv6L3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16
   NS_LOG_FUNCTION (this << device << p << protocol << from << to << packetType);
   NS_LOG_LOGIC ("Packet from " << from << " received on node " << m_node->GetId ());
 
-  NS_ASSERT_MSG (GetInterfaceForDevice(device) != -1, "Received a packet from an interface that is not known to IPv6");
-  uint32_t interface = GetInterfaceForDevice(device);
+  NS_ASSERT_MSG (GetInterfaceForDevice (device) != -1, "Received a packet from an interface that is not known to IPv6");
+  uint32_t interface = GetInterfaceForDevice (device);
 
   Ptr<Ipv6Interface> ipv6Interface = m_interfaces[interface];
   Ptr<Packet> packet = p->Copy ();
@@ -981,7 +981,7 @@ void Ipv6L3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16
           // Note: it's a confirmed behavior for Linux routers.
           std::list<NdiscCache::Entry *> entryList = ndiscCache->LookupInverse (from);
           std::list<NdiscCache::Entry *>::iterator iter;
-          for (iter = entryList.begin (); iter != entryList.end (); iter ++)
+          for (iter = entryList.begin (); iter != entryList.end (); iter++)
             {
               (*iter)->UpdateReachableTimer ();
             }
@@ -1029,7 +1029,7 @@ void Ipv6L3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16
       LocalDeliver (packet, hdr, interface);
       return;
     }
-  else if (hdr.GetDestination ().IsAllRoutersMulticast() && ipv6Interface->IsForwarding ())
+  else if (hdr.GetDestination ().IsAllRoutersMulticast () && ipv6Interface->IsForwarding ())
     {
       LocalDeliver (packet, hdr, interface);
       return;
@@ -1086,14 +1086,14 @@ void Ipv6L3Protocol::Receive (Ptr<NetDevice> device, Ptr<const Packet> p, uint16
 
 void
 Ipv6L3Protocol::CallTxTrace (const Ipv6Header & ipHeader, Ptr<Packet> packet,
-                                    Ptr<Ipv6> ipv6, uint32_t interface)
+                             Ptr<Ipv6> ipv6, uint32_t interface)
 {
   if (!m_txTrace.IsEmpty ())
-  {
-    Ptr<Packet> packetCopy = packet->Copy ();
-    packetCopy->AddHeader (ipHeader);
-    m_txTrace (packetCopy, ipv6, interface);
-  }
+    {
+      Ptr<Packet> packetCopy = packet->Copy ();
+      packetCopy->AddHeader (ipHeader);
+      m_txTrace (packetCopy, ipv6, interface);
+    }
 }
 
 void Ipv6L3Protocol::SendRealOut (Ptr<Ipv6Route> route, Ptr<Packet> packet, Ipv6Header const& ipHeader)
@@ -1229,7 +1229,7 @@ void Ipv6L3Protocol::IpForward (Ptr<const NetDevice> idev, Ptr<Ipv6Route> rtentr
   NS_LOG_LOGIC ("Forwarding logic for node: " << m_node->GetId ());
 
   // Drop RFC 3849 packets: 2001:db8::/32
-  if (header.GetDestination().IsDocumentation ())
+  if (header.GetDestination ().IsDocumentation ())
     {
       NS_LOG_WARN ("Received a packet for 2001:db8::/32 (documentation class).  Drop.");
       m_dropTrace (header, p, DROP_ROUTE_ERROR, this, 0);
@@ -1272,7 +1272,7 @@ void Ipv6L3Protocol::IpForward (Ptr<const NetDevice> idev, Ptr<Ipv6Route> rtentr
    * used a link-local address. As a consequence, they MUST be on the same network, the link-local net.
    */
 
-  if (m_sendIcmpv6Redirect && (rtentry->GetOutputDevice ()==idev))
+  if (m_sendIcmpv6Redirect && (rtentry->GetOutputDevice () == idev))
     {
       NS_LOG_LOGIC ("ICMPv6 redirect!");
       Ptr<Icmpv6L4Protocol> icmpv6 = GetIcmpv6 ();
@@ -1362,7 +1362,7 @@ void Ipv6L3Protocol::LocalDeliver (Ptr<const Packet> packet, Ipv6Header const& i
       p->CopyData (&buf, 1);
       if (buf == Ipv6Header::IPV6_EXT_HOP_BY_HOP)
         {
-          NS_LOG_WARN("Double Ipv6Header::IPV6_EXT_HOP_BY_HOP in packet, dropping packet");
+          NS_LOG_WARN ("Double Ipv6Header::IPV6_EXT_HOP_BY_HOP in packet, dropping packet");
           return;
         }
     }
@@ -1429,21 +1429,21 @@ void Ipv6L3Protocol::LocalDeliver (Ptr<const Packet> packet, Ipv6Header const& i
 
               switch (status)
                 {
-                case IpL4Protocol::RX_OK:
-                  break;
-                case IpL4Protocol::RX_CSUM_FAILED:
-                  break;
-                case IpL4Protocol::RX_ENDPOINT_CLOSED:
-                  break;
-                case IpL4Protocol::RX_ENDPOINT_UNREACH:
-                  if (ip.GetDestination ().IsMulticast ())
-                    {
-                      /* do not rely on multicast address */
-                      break;
-                    }
+                  case IpL4Protocol::RX_OK:
+                    break;
+                  case IpL4Protocol::RX_CSUM_FAILED:
+                    break;
+                  case IpL4Protocol::RX_ENDPOINT_CLOSED:
+                    break;
+                  case IpL4Protocol::RX_ENDPOINT_UNREACH:
+                    if (ip.GetDestination ().IsMulticast ())
+                      {
+                        /* do not rely on multicast address */
+                        break;
+                      }
 
-                  copy->AddHeader (ip);
-                  GetIcmpv6 ()->SendErrorDestinationUnreachable (copy, ip.GetSource (), Icmpv6Header::ICMPV6_PORT_UNREACHABLE);
+                    copy->AddHeader (ip);
+                    GetIcmpv6 ()->SendErrorDestinationUnreachable (copy, ip.GetSource (), Icmpv6Header::ICMPV6_PORT_UNREACHABLE);
                 }
             }
         }

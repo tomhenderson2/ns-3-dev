@@ -44,8 +44,7 @@ CsmaStarHelper::CsmaStarHelper (uint32_t numSpokes,
 }
 
 CsmaStarHelper::~CsmaStarHelper ()
-{
-}
+{}
 
 Ptr<Node>
 CsmaStarHelper::GetHub () const
@@ -122,7 +121,7 @@ CsmaStarHelper::AssignIpv4Addresses (Ipv4AddressHelper address)
 void
 CsmaStarHelper::AssignIpv6Addresses (Ipv6Address network, Ipv6Prefix prefix)
 {
-  Ipv6AddressGenerator::Init(network, prefix);
+  Ipv6AddressGenerator::Init (network, prefix);
   Ipv6Address v6network;
   Ipv6AddressHelper addressHelper;
 

@@ -104,6 +104,7 @@ public:
    * \returns the symbols per the frame allocated
    */
   uint32_t GetSymbolsPerFrameAllocated (void);
+
 private:
   Ptr<WimaxNetDevice> m_device; ///< the device
   uint16_t m_nrBwReqsSent; ///< bandwidth requests sent

@@ -204,7 +204,7 @@ LteHelper::DoDispose ()
   NS_LOG_FUNCTION (this);
   m_downlinkChannel = 0;
   m_uplinkChannel = 0;
-  m_componentCarrierPhyParams.clear();
+  m_componentCarrierPhyParams.clear ();
   Object::DoDispose ();
 }
 
@@ -509,10 +509,10 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
   Ptr<LteEnbNetDevice> dev = m_enbNetDeviceFactory.Create<LteEnbNetDevice> ();
   Ptr<LteHandoverAlgorithm> handoverAlgorithm = m_handoverAlgorithmFactory.Create<LteHandoverAlgorithm> ();
 
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != 0, "CC map is not clean");
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != 0, "CC map is not clean");
   DoComponentCarrierConfigure (dev->GetUlEarfcn (), dev->GetDlEarfcn (),
                                dev->GetUlBandwidth (), dev->GetDlBandwidth ());
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != m_noOfCcs,
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != m_noOfCcs,
                    "CC map size (" << m_componentCarrierPhyParams.size () <<
                    ") must be equal to number of carriers (" <<
                    m_noOfCcs << ")");
@@ -535,7 +535,7 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
   // CC map is not needed anymore
   m_componentCarrierPhyParams.clear ();
 
-  NS_ABORT_MSG_IF (m_useCa && ccMap.size()<2, "You have to either specify carriers or disable carrier aggregation");
+  NS_ABORT_MSG_IF (m_useCa && ccMap.size () < 2, "You have to either specify carriers or disable carrier aggregation");
   NS_ASSERT (ccMap.size () == m_noOfCcs);
 
   for (auto it = ccMap.begin (); it != ccMap.end (); ++it)
@@ -673,7 +673,7 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
       ccmEnbManager->SetCcmMacSapProviders (it->first, DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteCcmMacSapProvider ());
 
       // insert the pointer to the LteMacSapProvider interface of the MAC layer of the specific component carrier
-      ccmTest = ccmEnbManager->SetMacSapProvider (it->first, DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteMacSapProvider());
+      ccmTest = ccmEnbManager->SetMacSapProvider (it->first, DynamicCast<ComponentCarrierEnb> (it->second)->GetMac ()->GetLteMacSapProvider ());
 
       if (ccmTest == false)
         {
@@ -733,7 +733,7 @@ LteHelper::InstallSingleEnbDevice (Ptr<Node> n)
 
   for (it = ccMap.begin (); it != ccMap.end (); ++it)
     {
-      m_uplinkChannel->AddRx (DynamicCast<ComponentCarrierEnb>(it->second)->GetPhy ()->GetUlSpectrumPhy ());
+      m_uplinkChannel->AddRx (DynamicCast<ComponentCarrierEnb> (it->second)->GetPhy ()->GetUlSpectrumPhy ());
     }
 
   if (m_epcHelper)
@@ -767,16 +767,16 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
   // of each component carrier. These values must be updated once the UE is attached to the
   // eNB and receives RRC Connection Reconfiguration message. In case of primary carrier or
   // a single carrier, these values will be updated once the UE will receive SIB2 and MIB.
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != 0, "CC map is not clean");
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != 0, "CC map is not clean");
   DoComponentCarrierConfigure (dev->GetDlEarfcn () + 18000, dev->GetDlEarfcn (), 25, 25);
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != m_noOfCcs,
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != m_noOfCcs,
                    "CC map size (" << m_componentCarrierPhyParams.size () <<
                    ") must be equal to number of carriers (" <<
                    m_noOfCcs << ")");
   std::map<uint8_t, Ptr<ComponentCarrierUe> > ueCcMap;
 
-  for (std::map< uint8_t, ComponentCarrier >::iterator it = m_componentCarrierPhyParams.begin();
-       it != m_componentCarrierPhyParams.end();
+  for (std::map< uint8_t, ComponentCarrier >::iterator it = m_componentCarrierPhyParams.begin ();
+       it != m_componentCarrierPhyParams.end ();
        ++it)
     {
       Ptr <ComponentCarrierUe> cc = CreateObject<ComponentCarrierUe> ();
@@ -850,7 +850,7 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
       dlPhy->SetAntenna (antenna);
       ulPhy->SetAntenna (antenna);
 
-      it->second->SetPhy(phy);
+      it->second->SetPhy (phy);
     }
   Ptr<LteUeComponentCarrierManager> ccmUe = m_ueComponentCarrierManagerFactory.Create<LteUeComponentCarrierManager> ();
 
@@ -864,7 +864,7 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
   ccmUe->SetNumberOfComponentCarriers (m_noOfCcs);
 
   // run intializeSap to create the proper number of MAC and PHY control sap provider/users
-   rrc->InitializeSap();
+  rrc->InitializeSap ();
 
   if (m_useIdealRrc)
     {
@@ -904,7 +904,7 @@ LteHelper::InstallSingleUeDevice (Ptr<Node> n)
       it->second->GetPhy ()->SetLteUePhySapUser (it->second->GetMac ()->GetLteUePhySapUser ());
       it->second->GetMac ()->SetLteUePhySapProvider (it->second->GetPhy ()->GetLteUePhySapProvider ());
 
-      bool ccmTest = ccmUe->SetComponentCarrierMacSapProviders (it->first, it->second->GetMac ()->GetLteMacSapProvider());
+      bool ccmTest = ccmUe->SetComponentCarrierMacSapProviders (it->first, it->second->GetMac ()->GetLteMacSapProvider ());
 
       if (ccmTest == false)
         {
@@ -1132,6 +1132,7 @@ public:
    * \param rnti
    */
   void ActivateDrb (uint64_t imsi, uint16_t cellId, uint16_t rnti);
+
 private:
   /**
    * Bearer can be activated only once. This value stores state of
@@ -1158,8 +1159,7 @@ DrbActivator::DrbActivator (Ptr<NetDevice> ueDevice, EpsBearer bearer)
     m_ueDevice (ueDevice),
     m_bearer (bearer),
     m_imsi (m_ueDevice->GetObject<LteUeNetDevice> ()->GetImsi ())
-{
-}
+{}
 
 void
 DrbActivator::ActivateCallback (Ptr<DrbActivator> a, std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
@@ -1298,7 +1298,7 @@ LteHelper::DoComponentCarrierConfigure (uint32_t ulEarfcn, uint32_t dlEarfcn, ui
 {
   NS_LOG_FUNCTION (this << ulEarfcn << dlEarfcn << ulbw << dlbw);
 
-  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size() != 0, "CC map is not clean");
+  NS_ABORT_MSG_IF (m_componentCarrierPhyParams.size () != 0, "CC map is not clean");
   Ptr<CcHelper> ccHelper = CreateObject<CcHelper> ();
   ccHelper->SetNumberOfComponentCarriers (m_noOfCcs);
   ccHelper->SetUlEarfcn (ulEarfcn);

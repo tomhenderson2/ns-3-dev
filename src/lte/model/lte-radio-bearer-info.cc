@@ -32,12 +32,10 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (LteRadioBearerInfo);
 
 LteRadioBearerInfo::LteRadioBearerInfo (void)
-{
-}
+{}
 
 LteRadioBearerInfo::~LteRadioBearerInfo (void)
-{
-}
+{}
 
 TypeId
 LteRadioBearerInfo::GetTypeId (void)
@@ -47,7 +45,7 @@ LteRadioBearerInfo::GetTypeId (void)
     TypeId ("ns3::LteRadioBearerInfo")
     .SetParent<Object> ()
     .AddConstructor<LteRadioBearerInfo> ()
-    ;
+  ;
   return tid;
 }
 
@@ -83,7 +81,7 @@ LteDataRadioBearerInfo::GetTypeId (void)
                    PointerValue (),
                    MakePointerAccessor (&LteRadioBearerInfo::m_pdcp),
                    MakePointerChecker<LtePdcp> ())
-    ;
+  ;
   return tid;
 }
 
@@ -109,7 +107,7 @@ LteSignalingRadioBearerInfo::GetTypeId (void)
                    PointerValue (),
                    MakePointerAccessor (&LteRadioBearerInfo::m_pdcp),
                    MakePointerChecker<LtePdcp> ())
-    ;
+  ;
   return tid;
 }
 

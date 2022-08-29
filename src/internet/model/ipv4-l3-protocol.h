@@ -87,7 +87,7 @@ public:
   static TypeId GetTypeId (void);
   static const uint16_t PROT_NUMBER; //!< Protocol number (0x0800)
 
-  Ipv4L3Protocol();
+  Ipv4L3Protocol ();
   virtual ~Ipv4L3Protocol ();
 
   // Delete copy constructor and assignment operator to avoid misuse
@@ -233,8 +233,7 @@ public:
    * \param [in] packet the packet
    * \param [in] interface IP-level interface number
    */
-  typedef void (* SentTracedCallback)
-      (const Ipv4Header & header, Ptr<const Packet> packet, uint32_t interface);
+  typedef void (* SentTracedCallback)(const Ipv4Header & header, Ptr<const Packet> packet, uint32_t interface);
 
   /**
    * TracedCallback signature for packet transmission or reception events.
@@ -245,8 +244,7 @@ public:
    * \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
    * and will be changed to \c Ptr<const Ipv4> in a future release.
    */
-  typedef void (* TxRxTracedCallback)
-      (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
+  typedef void (* TxRxTracedCallback)(Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface);
 
   /**
    * TracedCallback signature for packet drop events.
@@ -259,10 +257,9 @@ public:
    * \deprecated The non-const \c Ptr<Ipv4> argument is deprecated
    * and will be changed to \c Ptr<const Ipv4> in a future release.
    */
-  typedef void (* DropTracedCallback)
-      (const Ipv4Header & header, Ptr<const Packet> packet,
-          DropReason reason, Ptr<Ipv4> ipv4,
-          uint32_t interface);
+  typedef void (* DropTracedCallback)(const Ipv4Header & header, Ptr<const Packet> packet,
+                                      DropReason reason, Ptr<Ipv4> ipv4,
+                                      uint32_t interface);
 
 protected:
 
@@ -272,6 +269,7 @@ protected:
    * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
    */
   virtual void NotifyNewAggregate ();
+
 private:
   /**
    * \brief Ipv4L3ProtocolTestCase test case.
@@ -307,13 +305,13 @@ private:
    * \return newly created IPv4 header
    */
   Ipv4Header BuildHeader (
-      Ipv4Address source,
-      Ipv4Address destination,
-      uint8_t protocol,
-      uint16_t payloadSize,
-      uint8_t ttl,
-      uint8_t tos,
-      bool mayFragment);
+    Ipv4Address source,
+    Ipv4Address destination,
+    uint8_t protocol,
+    uint16_t payloadSize,
+    uint8_t ttl,
+    uint8_t tos,
+    bool mayFragment);
 
   /**
    * \brief Send packet with route.

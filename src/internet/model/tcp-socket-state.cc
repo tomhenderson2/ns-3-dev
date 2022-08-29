@@ -120,8 +120,7 @@ TcpSocketState::TcpSocketState (const TcpSocketState &other)
     m_ectCodePoint (other.m_ectCodePoint),
     m_lastAckedSackedBytes (other.m_lastAckedSackedBytes)
 
-{
-}
+{}
 
 const char* const
 TcpSocketState::TcpCongStateName[TcpSocketState::CA_LAST_STATE] =

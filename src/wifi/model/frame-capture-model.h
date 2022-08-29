@@ -66,7 +66,6 @@ public:
    */
   virtual bool IsInCaptureWindow (Time timePreambleDetected) const;
 
-
 private:
   Time m_captureWindow; //!< Capture window duration
 };

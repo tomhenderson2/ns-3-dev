@@ -82,9 +82,8 @@ private:
 
 EnbRrcMemberLteEnbCmacSapUser::EnbRrcMemberLteEnbCmacSapUser (LteEnbRrc* rrc, uint8_t componentCarrierId)
   : m_rrc (rrc)
-  , m_componentCarrierId {componentCarrierId}
-{
-}
+    , m_componentCarrierId {componentCarrierId}
+{}
 
 uint16_t
 EnbRrcMemberLteEnbCmacSapUser::AllocateTemporaryCellRnti ()
@@ -220,7 +219,7 @@ UeManager::DoInitialize ()
     lcinfo.gbrDl = 0;
 
     // MacSapUserForRlc in the ComponentCarrierManager MacSapUser
-    LteMacSapUser* lteMacSapUser = m_rrc->m_ccmRrcSapProvider->ConfigureSignalBearer(lcinfo, rlc->GetLteMacSapUser ());
+    LteMacSapUser* lteMacSapUser = m_rrc->m_ccmRrcSapProvider->ConfigureSignalBearer (lcinfo, rlc->GetLteMacSapUser ());
     // Signal Channel are only on Primary Carrier
     m_rrc->m_cmacSapProvider.at (m_componentCarrierId)->AddLc (lcinfo, lteMacSapUser);
     m_rrc->m_ccmRrcSapProvider->AddLc (lcinfo, lteMacSapUser);
@@ -262,7 +261,7 @@ UeManager::DoInitialize ()
     lcinfo.gbrUl = 1e4;
     lcinfo.gbrDl = 1e4;
     // MacSapUserForRlc in the ComponentCarrierManager MacSapUser
-    LteMacSapUser* MacSapUserForRlc = m_rrc->m_ccmRrcSapProvider->ConfigureSignalBearer(lcinfo, rlc->GetLteMacSapUser ());
+    LteMacSapUser* MacSapUserForRlc = m_rrc->m_ccmRrcSapProvider->ConfigureSignalBearer (lcinfo, rlc->GetLteMacSapUser ());
     // Signal Channel are only on Primary Carrier
     m_rrc->m_cmacSapProvider.at (m_componentCarrierId)->AddLc (lcinfo, MacSapUserForRlc);
     m_rrc->m_ccmRrcSapProvider->AddLc (lcinfo, MacSapUserForRlc);
@@ -289,29 +288,28 @@ UeManager::DoInitialize ()
   Time maxConnectionDelay;
   switch (m_state)
     {
-    case INITIAL_RANDOM_ACCESS:
-      m_connectionRequestTimeout = Simulator::Schedule (m_rrc->m_connectionRequestTimeoutDuration,
-                                                        &LteEnbRrc::ConnectionRequestTimeout,
+      case INITIAL_RANDOM_ACCESS:
+        m_connectionRequestTimeout = Simulator::Schedule (m_rrc->m_connectionRequestTimeoutDuration,
+                                                          &LteEnbRrc::ConnectionRequestTimeout,
+                                                          m_rrc, m_rnti);
+        break;
+
+      case HANDOVER_JOINING:
+        m_handoverJoiningTimeout = Simulator::Schedule (m_rrc->m_handoverJoiningTimeoutDuration,
+                                                        &LteEnbRrc::HandoverJoiningTimeout,
                                                         m_rrc, m_rnti);
-      break;
+        break;
 
-    case HANDOVER_JOINING:
-      m_handoverJoiningTimeout = Simulator::Schedule (m_rrc->m_handoverJoiningTimeoutDuration,
-                                                      &LteEnbRrc::HandoverJoiningTimeout,
-                                                      m_rrc, m_rnti);
-      break;
-
-    default:
-      NS_FATAL_ERROR ("unexpected state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("unexpected state " << ToString (m_state));
+        break;
     }
   m_caSupportConfigured =  false;
 }
 
 
 UeManager::~UeManager (void)
-{
-}
+{}
 
 void
 UeManager::DoDispose ()
@@ -589,8 +587,8 @@ UeManager::RecvIdealUeContextRemoveRequest (uint16_t rnti)
       for (const auto &it:m_drbMap)
         {
           NS_LOG_DEBUG ("Sending release of bearer id : " << (uint16_t) (it.first)
-                        << "LCID : "
-                        << (uint16_t) (it.second->m_logicalChannelIdentity));
+                                                          << "LCID : "
+                                                          << (uint16_t) (it.second->m_logicalChannelIdentity));
           // Bearer de-activation indication towards epc-enb application
           m_rrc->m_s1SapProvider->DoSendReleaseIndication (GetImsi (), rnti, it.first);
         }
@@ -603,31 +601,31 @@ UeManager::ScheduleRrcConnectionReconfiguration ()
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-    case INITIAL_RANDOM_ACCESS:
-    case CONNECTION_SETUP:
-    case ATTACH_REQUEST:
-    case CONNECTION_RECONFIGURATION:
-    case CONNECTION_REESTABLISHMENT:
-    case HANDOVER_PREPARATION:
-    case HANDOVER_JOINING:
-    case HANDOVER_LEAVING:
-      // a previous reconfiguration still ongoing, we need to wait for it to be finished
-      m_pendingRrcConnectionReconfiguration = true;
-      break;
+      case INITIAL_RANDOM_ACCESS:
+      case CONNECTION_SETUP:
+      case ATTACH_REQUEST:
+      case CONNECTION_RECONFIGURATION:
+      case CONNECTION_REESTABLISHMENT:
+      case HANDOVER_PREPARATION:
+      case HANDOVER_JOINING:
+      case HANDOVER_LEAVING:
+        // a previous reconfiguration still ongoing, we need to wait for it to be finished
+        m_pendingRrcConnectionReconfiguration = true;
+        break;
 
-    case CONNECTED_NORMALLY:
-      {
-        m_pendingRrcConnectionReconfiguration = false;
-        LteRrcSap::RrcConnectionReconfiguration msg = BuildRrcConnectionReconfiguration ();
-        m_rrc->m_rrcSapUser->SendRrcConnectionReconfiguration (m_rnti, msg);
-        RecordDataRadioBearersToBeStarted ();
-        SwitchToState (CONNECTION_RECONFIGURATION);
-      }
-      break;
+      case CONNECTED_NORMALLY:
+        {
+          m_pendingRrcConnectionReconfiguration = false;
+          LteRrcSap::RrcConnectionReconfiguration msg = BuildRrcConnectionReconfiguration ();
+          m_rrc->m_rrcSapUser->SendRrcConnectionReconfiguration (m_rnti, msg);
+          RecordDataRadioBearersToBeStarted ();
+          SwitchToState (CONNECTION_RECONFIGURATION);
+        }
+        break;
 
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 }
 
@@ -637,111 +635,111 @@ UeManager::PrepareHandover (uint16_t cellId)
   NS_LOG_FUNCTION (this << cellId);
   switch (m_state)
     {
-    case CONNECTED_NORMALLY:
-      {
-        m_targetCellId = cellId;
+      case CONNECTED_NORMALLY:
+        {
+          m_targetCellId = cellId;
 
-        auto sourceComponentCarrier = DynamicCast<ComponentCarrierEnb> (m_rrc->m_componentCarrierPhyConf.at (m_componentCarrierId));
-        NS_ASSERT (m_targetCellId != sourceComponentCarrier->GetCellId ());
+          auto sourceComponentCarrier = DynamicCast<ComponentCarrierEnb> (m_rrc->m_componentCarrierPhyConf.at (m_componentCarrierId));
+          NS_ASSERT (m_targetCellId != sourceComponentCarrier->GetCellId ());
 
-        if (m_rrc->HasCellId (cellId))
-          {
-            // Intra-eNB handover
-            NS_LOG_DEBUG ("Intra-eNB handover for cellId " << cellId);
-            uint8_t componentCarrierId = m_rrc->CellToComponentCarrierId (cellId);
-            uint16_t rnti = m_rrc->AddUe (UeManager::HANDOVER_JOINING, componentCarrierId);
-            LteEnbCmacSapProvider::AllocateNcRaPreambleReturnValue anrcrv = m_rrc->m_cmacSapProvider.at (componentCarrierId)->AllocateNcRaPreamble (rnti);
-            if (anrcrv.valid == false)
-              {
-                NS_LOG_INFO (this << " failed to allocate a preamble for non-contention based RA => cannot perform HO");
-                NS_FATAL_ERROR ("should trigger HO Preparation Failure, but it is not implemented");
-                return;
-              }
+          if (m_rrc->HasCellId (cellId))
+            {
+              // Intra-eNB handover
+              NS_LOG_DEBUG ("Intra-eNB handover for cellId " << cellId);
+              uint8_t componentCarrierId = m_rrc->CellToComponentCarrierId (cellId);
+              uint16_t rnti = m_rrc->AddUe (UeManager::HANDOVER_JOINING, componentCarrierId);
+              LteEnbCmacSapProvider::AllocateNcRaPreambleReturnValue anrcrv = m_rrc->m_cmacSapProvider.at (componentCarrierId)->AllocateNcRaPreamble (rnti);
+              if (anrcrv.valid == false)
+                {
+                  NS_LOG_INFO (this << " failed to allocate a preamble for non-contention based RA => cannot perform HO");
+                  NS_FATAL_ERROR ("should trigger HO Preparation Failure, but it is not implemented");
+                  return;
+                }
 
-            Ptr<UeManager> ueManager = m_rrc->GetUeManager (rnti);
-            ueManager->SetSource (sourceComponentCarrier->GetCellId (), m_rnti);
-            ueManager->SetImsi (m_imsi);
+              Ptr<UeManager> ueManager = m_rrc->GetUeManager (rnti);
+              ueManager->SetSource (sourceComponentCarrier->GetCellId (), m_rnti);
+              ueManager->SetImsi (m_imsi);
 
-            // Setup data radio bearers
-            for (auto &it: m_drbMap)
-              {
-                ueManager->SetupDataRadioBearer (it.second->m_epsBearer,
-                                                 it.second->m_epsBearerIdentity,
-                                                 it.second->m_gtpTeid,
-                                                 it.second->m_transportLayerAddress);
+              // Setup data radio bearers
+              for (auto &it: m_drbMap)
+                {
+                  ueManager->SetupDataRadioBearer (it.second->m_epsBearer,
+                                                   it.second->m_epsBearerIdentity,
+                                                   it.second->m_gtpTeid,
+                                                   it.second->m_transportLayerAddress);
 
-              }
+                }
 
-            LteRrcSap::RrcConnectionReconfiguration handoverCommand = GetRrcConnectionReconfigurationForHandover (componentCarrierId);
+              LteRrcSap::RrcConnectionReconfiguration handoverCommand = GetRrcConnectionReconfigurationForHandover (componentCarrierId);
 
-            handoverCommand.mobilityControlInfo.newUeIdentity = rnti;
-            handoverCommand.mobilityControlInfo.haveRachConfigDedicated = true;
-            handoverCommand.mobilityControlInfo.rachConfigDedicated.raPreambleIndex = anrcrv.raPreambleId;
-            handoverCommand.mobilityControlInfo.rachConfigDedicated.raPrachMaskIndex = anrcrv.raPrachMaskIndex;
+              handoverCommand.mobilityControlInfo.newUeIdentity = rnti;
+              handoverCommand.mobilityControlInfo.haveRachConfigDedicated = true;
+              handoverCommand.mobilityControlInfo.rachConfigDedicated.raPreambleIndex = anrcrv.raPreambleId;
+              handoverCommand.mobilityControlInfo.rachConfigDedicated.raPrachMaskIndex = anrcrv.raPrachMaskIndex;
 
-            LteEnbCmacSapProvider::RachConfig rc = m_rrc->m_cmacSapProvider.at (componentCarrierId)->GetRachConfig ();
-            handoverCommand.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.preambleInfo.numberOfRaPreambles = rc.numberOfRaPreambles;
-            handoverCommand.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.preambleTransMax = rc.preambleTransMax;
-            handoverCommand.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.raResponseWindowSize = rc.raResponseWindowSize;
+              LteEnbCmacSapProvider::RachConfig rc = m_rrc->m_cmacSapProvider.at (componentCarrierId)->GetRachConfig ();
+              handoverCommand.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.preambleInfo.numberOfRaPreambles = rc.numberOfRaPreambles;
+              handoverCommand.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.preambleTransMax = rc.preambleTransMax;
+              handoverCommand.mobilityControlInfo.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.raResponseWindowSize = rc.raResponseWindowSize;
 
-            m_rrc->m_rrcSapUser->SendRrcConnectionReconfiguration (m_rnti, handoverCommand);
+              m_rrc->m_rrcSapUser->SendRrcConnectionReconfiguration (m_rnti, handoverCommand);
 
-            // We skip handover preparation
-            SwitchToState (HANDOVER_LEAVING);
-            m_handoverLeavingTimeout = Simulator::Schedule (m_rrc->m_handoverLeavingTimeoutDuration,
-                                                            &LteEnbRrc::HandoverLeavingTimeout,
-                                                            m_rrc, m_rnti);
-            m_rrc->m_handoverStartTrace (m_imsi, sourceComponentCarrier->GetCellId (), m_rnti, handoverCommand.mobilityControlInfo.targetPhysCellId);
-          }
-        else
-          {
-            // Inter-eNB aka X2 handover
-            NS_LOG_DEBUG ("Inter-eNB handover (i.e., X2) for cellId " << cellId);
-            EpcX2SapProvider::HandoverRequestParams params;
-            params.oldEnbUeX2apId = m_rnti;
-            params.cause          = EpcX2SapProvider::HandoverDesirableForRadioReason;
-            params.sourceCellId   = m_rrc->ComponentCarrierToCellId (m_componentCarrierId);
-            params.targetCellId   = cellId;
-            params.mmeUeS1apId    = m_imsi;
-            params.ueAggregateMaxBitRateDownlink = 200 * 1000;
-            params.ueAggregateMaxBitRateUplink = 100 * 1000;
-            params.bearers = GetErabList ();
+              // We skip handover preparation
+              SwitchToState (HANDOVER_LEAVING);
+              m_handoverLeavingTimeout = Simulator::Schedule (m_rrc->m_handoverLeavingTimeoutDuration,
+                                                              &LteEnbRrc::HandoverLeavingTimeout,
+                                                              m_rrc, m_rnti);
+              m_rrc->m_handoverStartTrace (m_imsi, sourceComponentCarrier->GetCellId (), m_rnti, handoverCommand.mobilityControlInfo.targetPhysCellId);
+            }
+          else
+            {
+              // Inter-eNB aka X2 handover
+              NS_LOG_DEBUG ("Inter-eNB handover (i.e., X2) for cellId " << cellId);
+              EpcX2SapProvider::HandoverRequestParams params;
+              params.oldEnbUeX2apId = m_rnti;
+              params.cause          = EpcX2SapProvider::HandoverDesirableForRadioReason;
+              params.sourceCellId   = m_rrc->ComponentCarrierToCellId (m_componentCarrierId);
+              params.targetCellId   = cellId;
+              params.mmeUeS1apId    = m_imsi;
+              params.ueAggregateMaxBitRateDownlink = 200 * 1000;
+              params.ueAggregateMaxBitRateUplink = 100 * 1000;
+              params.bearers = GetErabList ();
 
-            LteRrcSap::HandoverPreparationInfo hpi;
-            hpi.asConfig.sourceUeIdentity = m_rnti;
-            hpi.asConfig.sourceDlCarrierFreq = sourceComponentCarrier->GetDlEarfcn ();
-            hpi.asConfig.sourceMeasConfig = m_rrc->m_ueMeasConfig;
-            hpi.asConfig.sourceRadioResourceConfig = GetRadioResourceConfigForHandoverPreparationInfo ();
-            hpi.asConfig.sourceMasterInformationBlock.dlBandwidth = sourceComponentCarrier->GetDlBandwidth ();
-            hpi.asConfig.sourceMasterInformationBlock.systemFrameNumber = 0;
-            hpi.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity = m_rrc->m_sib1.at (m_componentCarrierId).cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity;
-            hpi.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity = m_rrc->ComponentCarrierToCellId (m_componentCarrierId);
-            hpi.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication = m_rrc->m_sib1.at (m_componentCarrierId).cellAccessRelatedInfo.csgIndication;
-            hpi.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity = m_rrc->m_sib1.at (m_componentCarrierId).cellAccessRelatedInfo.csgIdentity;
-            LteEnbCmacSapProvider::RachConfig rc = m_rrc->m_cmacSapProvider.at (m_componentCarrierId)->GetRachConfig ();
-            hpi.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.preambleInfo.numberOfRaPreambles = rc.numberOfRaPreambles;
-            hpi.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.preambleTransMax = rc.preambleTransMax;
-            hpi.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.raResponseWindowSize = rc.raResponseWindowSize;
-            hpi.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.txFailParam.connEstFailCount = rc.connEstFailCount;
-            hpi.asConfig.sourceSystemInformationBlockType2.freqInfo.ulCarrierFreq = sourceComponentCarrier->GetUlEarfcn ();
-            hpi.asConfig.sourceSystemInformationBlockType2.freqInfo.ulBandwidth = sourceComponentCarrier->GetUlBandwidth ();
-            params.rrcContext = m_rrc->m_rrcSapUser->EncodeHandoverPreparationInformation (hpi);
+              LteRrcSap::HandoverPreparationInfo hpi;
+              hpi.asConfig.sourceUeIdentity = m_rnti;
+              hpi.asConfig.sourceDlCarrierFreq = sourceComponentCarrier->GetDlEarfcn ();
+              hpi.asConfig.sourceMeasConfig = m_rrc->m_ueMeasConfig;
+              hpi.asConfig.sourceRadioResourceConfig = GetRadioResourceConfigForHandoverPreparationInfo ();
+              hpi.asConfig.sourceMasterInformationBlock.dlBandwidth = sourceComponentCarrier->GetDlBandwidth ();
+              hpi.asConfig.sourceMasterInformationBlock.systemFrameNumber = 0;
+              hpi.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity = m_rrc->m_sib1.at (m_componentCarrierId).cellAccessRelatedInfo.plmnIdentityInfo.plmnIdentity;
+              hpi.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.cellIdentity = m_rrc->ComponentCarrierToCellId (m_componentCarrierId);
+              hpi.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIndication = m_rrc->m_sib1.at (m_componentCarrierId).cellAccessRelatedInfo.csgIndication;
+              hpi.asConfig.sourceSystemInformationBlockType1.cellAccessRelatedInfo.csgIdentity = m_rrc->m_sib1.at (m_componentCarrierId).cellAccessRelatedInfo.csgIdentity;
+              LteEnbCmacSapProvider::RachConfig rc = m_rrc->m_cmacSapProvider.at (m_componentCarrierId)->GetRachConfig ();
+              hpi.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.preambleInfo.numberOfRaPreambles = rc.numberOfRaPreambles;
+              hpi.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.preambleTransMax = rc.preambleTransMax;
+              hpi.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.raSupervisionInfo.raResponseWindowSize = rc.raResponseWindowSize;
+              hpi.asConfig.sourceSystemInformationBlockType2.radioResourceConfigCommon.rachConfigCommon.txFailParam.connEstFailCount = rc.connEstFailCount;
+              hpi.asConfig.sourceSystemInformationBlockType2.freqInfo.ulCarrierFreq = sourceComponentCarrier->GetUlEarfcn ();
+              hpi.asConfig.sourceSystemInformationBlockType2.freqInfo.ulBandwidth = sourceComponentCarrier->GetUlBandwidth ();
+              params.rrcContext = m_rrc->m_rrcSapUser->EncodeHandoverPreparationInformation (hpi);
 
-            NS_LOG_LOGIC ("oldEnbUeX2apId = " << params.oldEnbUeX2apId);
-            NS_LOG_LOGIC ("sourceCellId = " << params.sourceCellId);
-            NS_LOG_LOGIC ("targetCellId = " << params.targetCellId);
-            NS_LOG_LOGIC ("mmeUeS1apId = " << params.mmeUeS1apId);
-            NS_LOG_LOGIC ("rrcContext   = " << params.rrcContext);
+              NS_LOG_LOGIC ("oldEnbUeX2apId = " << params.oldEnbUeX2apId);
+              NS_LOG_LOGIC ("sourceCellId = " << params.sourceCellId);
+              NS_LOG_LOGIC ("targetCellId = " << params.targetCellId);
+              NS_LOG_LOGIC ("mmeUeS1apId = " << params.mmeUeS1apId);
+              NS_LOG_LOGIC ("rrcContext   = " << params.rrcContext);
 
-            m_rrc->m_x2SapProvider->SendHandoverRequest (params);
-            SwitchToState (HANDOVER_PREPARATION);
-          }
-      }
-      break;
+              m_rrc->m_x2SapProvider->SendHandoverRequest (params);
+              SwitchToState (HANDOVER_PREPARATION);
+            }
+        }
+        break;
 
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 
 }
@@ -765,12 +763,12 @@ UeManager::RecvHandoverRequestAck (EpcX2SapUser::HandoverRequestAckParams params
   if (handoverCommand.haveNonCriticalExtension)
     {
       //Total number of component carriers = handoverCommand.nonCriticalExtension.sCellToAddModList.size() + 1 (Primary carrier)
-      if (handoverCommand.nonCriticalExtension.sCellToAddModList.size() + 1 != m_rrc->m_numberOfComponentCarriers)
+      if (handoverCommand.nonCriticalExtension.sCellToAddModList.size () + 1 != m_rrc->m_numberOfComponentCarriers)
         {
           //Currently handover is only possible if source and target eNBs have equal number of component carriers
           NS_FATAL_ERROR ("The source and target eNBs have unequal number of component carriers. Target eNB CCs = "
-                           << handoverCommand.nonCriticalExtension.sCellToAddModList.size() + 1
-                           << " Source eNB CCs = " << m_rrc->m_numberOfComponentCarriers);
+                          << handoverCommand.nonCriticalExtension.sCellToAddModList.size () + 1
+                          << " Source eNB CCs = " << m_rrc->m_numberOfComponentCarriers);
         }
     }
   m_rrc->m_rrcSapUser->SendRrcConnectionReconfiguration (m_rnti, handoverCommand);
@@ -889,47 +887,47 @@ UeManager::SendData (uint8_t bid, Ptr<Packet> p)
   NS_LOG_FUNCTION (this << p << (uint16_t) bid);
   switch (m_state)
     {
-    case INITIAL_RANDOM_ACCESS:
-    case CONNECTION_SETUP:
-      NS_LOG_WARN ("not connected, discarding packet");
-      return;
-      break;
+      case INITIAL_RANDOM_ACCESS:
+      case CONNECTION_SETUP:
+        NS_LOG_WARN ("not connected, discarding packet");
+        return;
+        break;
 
-    case CONNECTED_NORMALLY:
-    case CONNECTION_RECONFIGURATION:
-    case CONNECTION_REESTABLISHMENT:
-    case HANDOVER_PREPARATION:
-    case HANDOVER_PATH_SWITCH:
-      {
-        NS_LOG_LOGIC ("queueing data on PDCP for transmission over the air");
-        SendPacket (bid, p);
-      }
-      break;
+      case CONNECTED_NORMALLY:
+      case CONNECTION_RECONFIGURATION:
+      case CONNECTION_REESTABLISHMENT:
+      case HANDOVER_PREPARATION:
+      case HANDOVER_PATH_SWITCH:
+        {
+          NS_LOG_LOGIC ("queueing data on PDCP for transmission over the air");
+          SendPacket (bid, p);
+        }
+        break;
 
-    case HANDOVER_JOINING:
-      {
-        // Buffer data until RRC Connection Reconfiguration Complete message is received
-        NS_LOG_LOGIC ("buffering data");
-        m_packetBuffer.push_back (std::make_pair (bid, p));
-      }
-      break;
+      case HANDOVER_JOINING:
+        {
+          // Buffer data until RRC Connection Reconfiguration Complete message is received
+          NS_LOG_LOGIC ("buffering data");
+          m_packetBuffer.push_back (std::make_pair (bid, p));
+        }
+        break;
 
-    case HANDOVER_LEAVING:
-      {
-        NS_LOG_LOGIC ("forwarding data to target eNB over X2-U");
-        uint8_t drbid = Bid2Drbid (bid);
-        EpcX2Sap::UeDataParams params;
-        params.sourceCellId = m_rrc->ComponentCarrierToCellId (m_componentCarrierId);
-        params.targetCellId = m_targetCellId;
-        params.gtpTeid = GetDataRadioBearerInfo (drbid)->m_gtpTeid;
-        params.ueData = p;
-        m_rrc->m_x2SapProvider->SendUeData (params);
-      }
-      break;
+      case HANDOVER_LEAVING:
+        {
+          NS_LOG_LOGIC ("forwarding data to target eNB over X2-U");
+          uint8_t drbid = Bid2Drbid (bid);
+          EpcX2Sap::UeDataParams params;
+          params.sourceCellId = m_rrc->ComponentCarrierToCellId (m_componentCarrierId);
+          params.targetCellId = m_targetCellId;
+          params.gtpTeid = GetDataRadioBearerInfo (drbid)->m_gtpTeid;
+          params.ueData = p;
+          m_rrc->m_x2SapProvider->SendUeData (params);
+        }
+        break;
 
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 }
 
@@ -959,29 +957,29 @@ UeManager::SendUeContextRelease ()
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-    case HANDOVER_PATH_SWITCH:
-      NS_LOG_INFO ("Send UE CONTEXT RELEASE from target eNB to source eNB");
-      EpcX2SapProvider::UeContextReleaseParams ueCtxReleaseParams;
-      ueCtxReleaseParams.oldEnbUeX2apId = m_sourceX2apId;
-      ueCtxReleaseParams.newEnbUeX2apId = m_rnti;
-      ueCtxReleaseParams.sourceCellId = m_sourceCellId;
-      ueCtxReleaseParams.targetCellId = m_targetCellId;
-      if (!m_rrc->HasCellId (m_sourceCellId))
-        {
-          m_rrc->m_x2SapProvider->SendUeContextRelease (ueCtxReleaseParams);
-        }
-      else
-        {
-          NS_LOG_INFO ("Not sending UE CONTEXT RELEASE because handover is internal");
-          m_rrc->DoRecvUeContextRelease (ueCtxReleaseParams);
-        }
-      SwitchToState (CONNECTED_NORMALLY);
-      m_rrc->m_handoverEndOkTrace (m_imsi, m_rrc->ComponentCarrierToCellId (m_componentCarrierId), m_rnti);
-      break;
+      case HANDOVER_PATH_SWITCH:
+        NS_LOG_INFO ("Send UE CONTEXT RELEASE from target eNB to source eNB");
+        EpcX2SapProvider::UeContextReleaseParams ueCtxReleaseParams;
+        ueCtxReleaseParams.oldEnbUeX2apId = m_sourceX2apId;
+        ueCtxReleaseParams.newEnbUeX2apId = m_rnti;
+        ueCtxReleaseParams.sourceCellId = m_sourceCellId;
+        ueCtxReleaseParams.targetCellId = m_targetCellId;
+        if (!m_rrc->HasCellId (m_sourceCellId))
+          {
+            m_rrc->m_x2SapProvider->SendUeContextRelease (ueCtxReleaseParams);
+          }
+        else
+          {
+            NS_LOG_INFO ("Not sending UE CONTEXT RELEASE because handover is internal");
+            m_rrc->DoRecvUeContextRelease (ueCtxReleaseParams);
+          }
+        SwitchToState (CONNECTED_NORMALLY);
+        m_rrc->m_handoverEndOkTrace (m_imsi, m_rrc->ComponentCarrierToCellId (m_componentCarrierId), m_rnti);
+        break;
 
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 }
 
@@ -991,15 +989,15 @@ UeManager::RecvHandoverPreparationFailure (uint16_t cellId)
   NS_LOG_FUNCTION (this << cellId);
   switch (m_state)
     {
-    case HANDOVER_PREPARATION:
-      NS_ASSERT (cellId == m_targetCellId);
-      NS_LOG_INFO ("target eNB sent HO preparation failure, aborting HO");
-      SwitchToState (CONNECTED_NORMALLY);
-      break;
+      case HANDOVER_PREPARATION:
+        NS_ASSERT (cellId == m_targetCellId);
+        NS_LOG_INFO ("target eNB sent HO preparation failure, aborting HO");
+        SwitchToState (CONNECTED_NORMALLY);
+        break;
 
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 }
 
@@ -1047,46 +1045,46 @@ UeManager::RecvRrcConnectionRequest (LteRrcSap::RrcConnectionRequest msg)
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-    case INITIAL_RANDOM_ACCESS:
-      {
-        m_connectionRequestTimeout.Cancel ();
+      case INITIAL_RANDOM_ACCESS:
+        {
+          m_connectionRequestTimeout.Cancel ();
 
-        if (m_rrc->m_admitRrcConnectionRequest == true)
-          {
-            m_imsi = msg.ueIdentity;
+          if (m_rrc->m_admitRrcConnectionRequest == true)
+            {
+              m_imsi = msg.ueIdentity;
 
-            // send RRC CONNECTION SETUP to UE
-            LteRrcSap::RrcConnectionSetup msg2;
-            msg2.rrcTransactionIdentifier = GetNewRrcTransactionIdentifier ();
-            msg2.radioResourceConfigDedicated = BuildRadioResourceConfigDedicated ();
-            m_rrc->m_rrcSapUser->SendRrcConnectionSetup (m_rnti, msg2);
+              // send RRC CONNECTION SETUP to UE
+              LteRrcSap::RrcConnectionSetup msg2;
+              msg2.rrcTransactionIdentifier = GetNewRrcTransactionIdentifier ();
+              msg2.radioResourceConfigDedicated = BuildRadioResourceConfigDedicated ();
+              m_rrc->m_rrcSapUser->SendRrcConnectionSetup (m_rnti, msg2);
 
-            RecordDataRadioBearersToBeStarted ();
-            m_connectionSetupTimeout = Simulator::Schedule (
+              RecordDataRadioBearersToBeStarted ();
+              m_connectionSetupTimeout = Simulator::Schedule (
                 m_rrc->m_connectionSetupTimeoutDuration,
                 &LteEnbRrc::ConnectionSetupTimeout, m_rrc, m_rnti);
-            SwitchToState (CONNECTION_SETUP);
-          }
-        else
-          {
-            NS_LOG_INFO ("rejecting connection request for RNTI " << m_rnti);
+              SwitchToState (CONNECTION_SETUP);
+            }
+          else
+            {
+              NS_LOG_INFO ("rejecting connection request for RNTI " << m_rnti);
 
-            // send RRC CONNECTION REJECT to UE
-            LteRrcSap::RrcConnectionReject rejectMsg;
-            rejectMsg.waitTime = 3;
-            m_rrc->m_rrcSapUser->SendRrcConnectionReject (m_rnti, rejectMsg);
+              // send RRC CONNECTION REJECT to UE
+              LteRrcSap::RrcConnectionReject rejectMsg;
+              rejectMsg.waitTime = 3;
+              m_rrc->m_rrcSapUser->SendRrcConnectionReject (m_rnti, rejectMsg);
 
-            m_connectionRejectedTimeout = Simulator::Schedule (
+              m_connectionRejectedTimeout = Simulator::Schedule (
                 m_rrc->m_connectionRejectedTimeoutDuration,
                 &LteEnbRrc::ConnectionRejectedTimeout, m_rrc, m_rnti);
-            SwitchToState (CONNECTION_REJECTED);
-          }
-      }
-      break;
+              SwitchToState (CONNECTION_REJECTED);
+            }
+        }
+        break;
 
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 }
 
@@ -1096,29 +1094,29 @@ UeManager::RecvRrcConnectionSetupCompleted (LteRrcSap::RrcConnectionSetupComplet
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-    case CONNECTION_SETUP:
-      m_connectionSetupTimeout.Cancel ();
-      if ( m_caSupportConfigured == false && m_rrc->m_numberOfComponentCarriers > 1)
-        {
-          m_pendingRrcConnectionReconfiguration = true; // Force Reconfiguration
-          m_pendingStartDataRadioBearers = true;
-        }
+      case CONNECTION_SETUP:
+        m_connectionSetupTimeout.Cancel ();
+        if ( m_caSupportConfigured == false && m_rrc->m_numberOfComponentCarriers > 1)
+          {
+            m_pendingRrcConnectionReconfiguration = true; // Force Reconfiguration
+            m_pendingStartDataRadioBearers = true;
+          }
 
-      if (m_rrc->m_s1SapProvider != 0)
-        {
-          m_rrc->m_s1SapProvider->InitialUeMessage (m_imsi, m_rnti);
-          SwitchToState (ATTACH_REQUEST);
-        }
-      else
-        {
-          SwitchToState (CONNECTED_NORMALLY);
-        }
-      m_rrc->m_connectionEstablishedTrace (m_imsi, m_rrc->ComponentCarrierToCellId (m_componentCarrierId), m_rnti);
-      break;
+        if (m_rrc->m_s1SapProvider != 0)
+          {
+            m_rrc->m_s1SapProvider->InitialUeMessage (m_imsi, m_rnti);
+            SwitchToState (ATTACH_REQUEST);
+          }
+        else
+          {
+            SwitchToState (CONNECTED_NORMALLY);
+          }
+        m_rrc->m_connectionEstablishedTrace (m_imsi, m_rrc->ComponentCarrierToCellId (m_componentCarrierId), m_rnti);
+        break;
 
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 }
 
@@ -1128,78 +1126,78 @@ UeManager::RecvRrcConnectionReconfigurationCompleted (LteRrcSap::RrcConnectionRe
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-    case CONNECTION_RECONFIGURATION:
-      StartDataRadioBearers ();
-      if (m_needPhyMacConfiguration)
-        {
-          // configure MAC (and scheduler)
-          LteEnbCmacSapProvider::UeConfig req;
-          req.m_rnti = m_rnti;
-          req.m_transmissionMode = m_physicalConfigDedicated.antennaInfo.transmissionMode;
-          for (uint8_t i = 0; i < m_rrc->m_numberOfComponentCarriers; i++)
-            {
-              m_rrc->m_cmacSapProvider.at (i)->UeUpdateConfigurationReq (req);
+      case CONNECTION_RECONFIGURATION:
+        StartDataRadioBearers ();
+        if (m_needPhyMacConfiguration)
+          {
+            // configure MAC (and scheduler)
+            LteEnbCmacSapProvider::UeConfig req;
+            req.m_rnti = m_rnti;
+            req.m_transmissionMode = m_physicalConfigDedicated.antennaInfo.transmissionMode;
+            for (uint8_t i = 0; i < m_rrc->m_numberOfComponentCarriers; i++)
+              {
+                m_rrc->m_cmacSapProvider.at (i)->UeUpdateConfigurationReq (req);
 
-              // configure PHY
-              m_rrc->m_cphySapProvider.at (i)->SetTransmissionMode (req.m_rnti, req.m_transmissionMode);
-              double paDouble = LteRrcSap::ConvertPdschConfigDedicated2Double (m_physicalConfigDedicated.pdschConfigDedicated);
-              m_rrc->m_cphySapProvider.at (i)->SetPa (m_rnti, paDouble);
+                // configure PHY
+                m_rrc->m_cphySapProvider.at (i)->SetTransmissionMode (req.m_rnti, req.m_transmissionMode);
+                double paDouble = LteRrcSap::ConvertPdschConfigDedicated2Double (m_physicalConfigDedicated.pdschConfigDedicated);
+                m_rrc->m_cphySapProvider.at (i)->SetPa (m_rnti, paDouble);
+              }
+
+            m_needPhyMacConfiguration = false;
+          }
+        SwitchToState (CONNECTED_NORMALLY);
+        m_rrc->m_connectionReconfigurationTrace (m_imsi, m_rrc->ComponentCarrierToCellId (m_componentCarrierId), m_rnti);
+        break;
+
+      // This case is added to NS-3 in order to handle bearer de-activation scenario for CONNECTED state UE
+      case CONNECTED_NORMALLY:
+        NS_LOG_INFO ("ignoring RecvRrcConnectionReconfigurationCompleted in state " << ToString (m_state));
+        break;
+
+      case HANDOVER_LEAVING:
+        NS_LOG_INFO ("ignoring RecvRrcConnectionReconfigurationCompleted in state " << ToString (m_state));
+        break;
+
+      case HANDOVER_JOINING:
+        {
+          m_handoverJoiningTimeout.Cancel ();
+
+          while (!m_packetBuffer.empty ())
+            {
+              NS_LOG_LOGIC ("dequeueing data from buffer");
+              std::pair <uint8_t, Ptr<Packet> > bidPacket = m_packetBuffer.front ();
+              uint8_t bid = bidPacket.first;
+              Ptr<Packet> p = bidPacket.second;
+
+              NS_LOG_LOGIC ("queueing data on PDCP for transmission over the air");
+              SendPacket (bid, p);
+
+              m_packetBuffer.pop_front ();
             }
 
-          m_needPhyMacConfiguration = false;
+          NS_LOG_INFO ("Send PATH SWITCH REQUEST to the MME");
+          EpcEnbS1SapProvider::PathSwitchRequestParameters params;
+          params.rnti = m_rnti;
+          params.cellId = m_rrc->ComponentCarrierToCellId (m_componentCarrierId);
+          params.mmeUeS1Id = m_imsi;
+          SwitchToState (HANDOVER_PATH_SWITCH);
+          for (std::map <uint8_t, Ptr<LteDataRadioBearerInfo> >::iterator it =  m_drbMap.begin ();
+               it != m_drbMap.end ();
+               ++it)
+            {
+              EpcEnbS1SapProvider::BearerToBeSwitched b;
+              b.epsBearerId = it->second->m_epsBearerIdentity;
+              b.teid =  it->second->m_gtpTeid;
+              params.bearersToBeSwitched.push_back (b);
+            }
+          m_rrc->m_s1SapProvider->PathSwitchRequest (params);
         }
-      SwitchToState (CONNECTED_NORMALLY);
-      m_rrc->m_connectionReconfigurationTrace (m_imsi, m_rrc->ComponentCarrierToCellId (m_componentCarrierId), m_rnti);
-      break;
+        break;
 
-    // This case is added to NS-3 in order to handle bearer de-activation scenario for CONNECTED state UE
-    case CONNECTED_NORMALLY:
-      NS_LOG_INFO ("ignoring RecvRrcConnectionReconfigurationCompleted in state " << ToString (m_state));
-      break;
-
-    case HANDOVER_LEAVING:
-      NS_LOG_INFO ("ignoring RecvRrcConnectionReconfigurationCompleted in state " << ToString (m_state));
-      break;
-
-    case HANDOVER_JOINING:
-      {
-        m_handoverJoiningTimeout.Cancel ();
-
-        while (!m_packetBuffer.empty ())
-          {
-            NS_LOG_LOGIC ("dequeueing data from buffer");
-            std::pair <uint8_t, Ptr<Packet> > bidPacket = m_packetBuffer.front ();
-            uint8_t bid = bidPacket.first;
-            Ptr<Packet> p = bidPacket.second;
-
-            NS_LOG_LOGIC ("queueing data on PDCP for transmission over the air");
-            SendPacket (bid, p);
-
-            m_packetBuffer.pop_front ();
-          }
-
-        NS_LOG_INFO ("Send PATH SWITCH REQUEST to the MME");
-        EpcEnbS1SapProvider::PathSwitchRequestParameters params;
-        params.rnti = m_rnti;
-        params.cellId = m_rrc->ComponentCarrierToCellId (m_componentCarrierId);
-        params.mmeUeS1Id = m_imsi;
-        SwitchToState (HANDOVER_PATH_SWITCH);
-        for (std::map <uint8_t, Ptr<LteDataRadioBearerInfo> >::iterator it =  m_drbMap.begin ();
-             it != m_drbMap.end ();
-             ++it)
-          {
-            EpcEnbS1SapProvider::BearerToBeSwitched b;
-            b.epsBearerId = it->second->m_epsBearerIdentity;
-            b.teid =  it->second->m_gtpTeid;
-            params.bearersToBeSwitched.push_back (b);
-          }
-        m_rrc->m_s1SapProvider->PathSwitchRequest (params);
-      }
-      break;
-
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 }
 
@@ -1209,16 +1207,16 @@ UeManager::RecvRrcConnectionReestablishmentRequest (LteRrcSap::RrcConnectionRees
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-    case CONNECTED_NORMALLY:
-      break;
+      case CONNECTED_NORMALLY:
+        break;
 
-    case HANDOVER_LEAVING:
-      m_handoverLeavingTimeout.Cancel ();
-      break;
+      case HANDOVER_LEAVING:
+        m_handoverLeavingTimeout.Cancel ();
+        break;
 
-    default:
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
-      break;
+      default:
+        NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+        break;
     }
 
   LteRrcSap::RrcConnectionReestablishment msg2;
@@ -1375,14 +1373,14 @@ UeManager::SetSrsConfigurationIndex (uint16_t srsConfIndex)
     }
   switch (m_state)
     {
-    case INITIAL_RANDOM_ACCESS:
-      // do nothing, srs conf index will be correctly enforced upon
-      // RRC connection establishment
-      break;
+      case INITIAL_RANDOM_ACCESS:
+        // do nothing, srs conf index will be correctly enforced upon
+        // RRC connection establishment
+        break;
 
-    default:
-      ScheduleRrcConnectionReconfiguration ();
-      break;
+      default:
+        ScheduleRrcConnectionReconfiguration ();
+        break;
     }
 }
 
@@ -1578,41 +1576,41 @@ UeManager::SwitchToState (State newState)
 
   switch (newState)
     {
-    case INITIAL_RANDOM_ACCESS:
-    case HANDOVER_JOINING:
-      NS_FATAL_ERROR ("cannot switch to an initial state");
-      break;
+      case INITIAL_RANDOM_ACCESS:
+      case HANDOVER_JOINING:
+        NS_FATAL_ERROR ("cannot switch to an initial state");
+        break;
 
-    case CONNECTION_SETUP:
-      break;
+      case CONNECTION_SETUP:
+        break;
 
-    case ATTACH_REQUEST:
-      break;
+      case ATTACH_REQUEST:
+        break;
 
-    case CONNECTED_NORMALLY:
-      {
-        if (m_pendingRrcConnectionReconfiguration == true)
-          {
-            ScheduleRrcConnectionReconfiguration ();
-          }
-        if (m_pendingStartDataRadioBearers == true && m_caSupportConfigured == true)
-          {
-            StartDataRadioBearers ();
-          }
-      }
-      break;
+      case CONNECTED_NORMALLY:
+        {
+          if (m_pendingRrcConnectionReconfiguration == true)
+            {
+              ScheduleRrcConnectionReconfiguration ();
+            }
+          if (m_pendingStartDataRadioBearers == true && m_caSupportConfigured == true)
+            {
+              StartDataRadioBearers ();
+            }
+        }
+        break;
 
-    case CONNECTION_RECONFIGURATION:
-      break;
+      case CONNECTION_RECONFIGURATION:
+        break;
 
-    case CONNECTION_REESTABLISHMENT:
-      break;
+      case CONNECTION_REESTABLISHMENT:
+        break;
 
-    case HANDOVER_LEAVING:
-      break;
+      case HANDOVER_LEAVING:
+        break;
 
-    default:
-      break;
+      default:
+        break;
     }
 }
 
@@ -1669,7 +1667,7 @@ UeManager::BuildNonCriticalExtensionConfigurationCa ()
       component.radioResourceConfigDedicatedSCell.physicalConfigDedicatedSCell.pushConfigDedicatedSCell.nPuschIdentity = 0;
       component.radioResourceConfigDedicatedSCell.physicalConfigDedicatedSCell.ulPowerControlDedicatedSCell.pSrsOffset = 0;
       component.radioResourceConfigDedicatedSCell.physicalConfigDedicatedSCell.haveSoundingRsUlConfigDedicated = true;
-      component.radioResourceConfigDedicatedSCell.physicalConfigDedicatedSCell.soundingRsUlConfigDedicated.srsConfigIndex = GetSrsConfigurationIndex();
+      component.radioResourceConfigDedicatedSCell.physicalConfigDedicatedSCell.soundingRsUlConfigDedicated.srsConfigIndex = GetSrsConfigurationIndex ();
       component.radioResourceConfigDedicatedSCell.physicalConfigDedicatedSCell.soundingRsUlConfigDedicated.type = LteRrcSap::SoundingRsUlConfigDedicated::SETUP;
       component.radioResourceConfigDedicatedSCell.physicalConfigDedicatedSCell.soundingRsUlConfigDedicated.srsBandwidth = 0;
 
@@ -1714,16 +1712,16 @@ LteEnbRrc::LteEnbRrc ()
   m_x2SapUser = new EpcX2SpecificEpcX2SapUser<LteEnbRrc> (this);
   m_s1SapUser = new MemberEpcEnbS1SapUser<LteEnbRrc> (this);
   m_cphySapUser.push_back (new MemberLteEnbCphySapUser<LteEnbRrc> (this));
-  m_ccmRrcSapUser = new MemberLteCcmRrcSapUser <LteEnbRrc>(this);
+  m_ccmRrcSapUser = new MemberLteCcmRrcSapUser <LteEnbRrc> (this);
 }
 
 void
-LteEnbRrc::ConfigureCarriers (std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccPhyConf)
+LteEnbRrc::ConfigureCarriers (std::map<uint8_t, Ptr<ComponentCarrierBaseStation> > ccPhyConf)
 {
   NS_ASSERT_MSG (!m_carriersConfigured, "Secondary carriers can be configured only once.");
   m_componentCarrierPhyConf = ccPhyConf;
   NS_ABORT_MSG_IF (m_numberOfComponentCarriers != m_componentCarrierPhyConf.size (), " Number of component carriers "
-                                                  "are not equal to the number of he component carrier configuration provided");
+                   "are not equal to the number of he component carrier configuration provided");
 
   for (uint8_t i = 1; i < m_numberOfComponentCarriers; i++)
     {
@@ -1745,7 +1743,7 @@ void
 LteEnbRrc::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
-  for ( uint8_t i = 0; i < m_numberOfComponentCarriers ; i++)
+  for ( uint8_t i = 0; i < m_numberOfComponentCarriers; i++)
     {
       delete m_cphySapUser[i];
       delete m_cmacSapUser[i];
@@ -1776,7 +1774,7 @@ LteEnbRrc::GetTypeId (void)
   NS_LOG_FUNCTION ("LteEnbRrc::GetTypeId");
   static TypeId tid = TypeId ("ns3::LteEnbRrc")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteEnbRrc> ()
     .AddAttribute ("UeMap", "List of UeManager by C-RNTI.",
                    ObjectMapValue (),
@@ -2074,7 +2072,7 @@ LteFfrRrcSapUser*
 LteEnbRrc::GetLteFfrRrcSapUser (uint8_t index)
 {
   NS_LOG_FUNCTION (this);
-  NS_ASSERT_MSG (index < m_numberOfComponentCarriers, "Invalid component carrier index:"<<index<<" provided in order to obtain FfrRrcSapUser.");
+  NS_ASSERT_MSG (index < m_numberOfComponentCarriers, "Invalid component carrier index:" << index << " provided in order to obtain FfrRrcSapUser.");
   return m_ffrRrcSapUser.at (index);
 }
 
@@ -2130,7 +2128,7 @@ LteEnbCphySapUser*
 LteEnbRrc::GetLteEnbCphySapUser ()
 {
   NS_LOG_FUNCTION (this);
-  return m_cphySapUser.at(0);
+  return m_cphySapUser.at (0);
 }
 
 void
@@ -2139,7 +2137,7 @@ LteEnbRrc::SetLteEnbCphySapProvider (LteEnbCphySapProvider * s, uint8_t pos)
   NS_LOG_FUNCTION (this << s);
   if (m_cphySapProvider.size () > pos)
     {
-      m_cphySapProvider.at(pos) = s;
+      m_cphySapProvider.at (pos) = s;
     }
   else
     {
@@ -2152,7 +2150,7 @@ LteEnbCphySapUser*
 LteEnbRrc::GetLteEnbCphySapUser (uint8_t pos)
 {
   NS_LOG_FUNCTION (this);
-  return m_cphySapUser.at(pos);
+  return m_cphySapUser.at (pos);
 }
 
 bool
@@ -2192,43 +2190,43 @@ LteEnbRrc::AddUeMeasReportConfig (LteRrcSap::ReportConfigEutra config)
 
   switch (config.triggerQuantity)
     {
-    case LteRrcSap::ReportConfigEutra::RSRP:
-      if ((config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5)
-          && (config.threshold2.choice != LteRrcSap::ThresholdEutra::THRESHOLD_RSRP))
-        {
-          NS_FATAL_ERROR ("The given triggerQuantity (RSRP) does not match with the given threshold2.choice");
-        }
+      case LteRrcSap::ReportConfigEutra::RSRP:
+        if ((config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5)
+            && (config.threshold2.choice != LteRrcSap::ThresholdEutra::THRESHOLD_RSRP))
+          {
+            NS_FATAL_ERROR ("The given triggerQuantity (RSRP) does not match with the given threshold2.choice");
+          }
 
-      if (((config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A1)
-           || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A2)
-           || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A4)
-           || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5))
-          && (config.threshold1.choice != LteRrcSap::ThresholdEutra::THRESHOLD_RSRP))
-        {
-          NS_FATAL_ERROR ("The given triggerQuantity (RSRP) does not match with the given threshold1.choice");
-        }
-      break;
+        if (((config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A1)
+             || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A2)
+             || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A4)
+             || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5))
+            && (config.threshold1.choice != LteRrcSap::ThresholdEutra::THRESHOLD_RSRP))
+          {
+            NS_FATAL_ERROR ("The given triggerQuantity (RSRP) does not match with the given threshold1.choice");
+          }
+        break;
 
-    case LteRrcSap::ReportConfigEutra::RSRQ:
-      if ((config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5)
-          && (config.threshold2.choice != LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ))
-        {
-          NS_FATAL_ERROR ("The given triggerQuantity (RSRQ) does not match with the given threshold2.choice");
-        }
+      case LteRrcSap::ReportConfigEutra::RSRQ:
+        if ((config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5)
+            && (config.threshold2.choice != LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ))
+          {
+            NS_FATAL_ERROR ("The given triggerQuantity (RSRQ) does not match with the given threshold2.choice");
+          }
 
-      if (((config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A1)
-           || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A2)
-           || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A4)
-           || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5))
-          && (config.threshold1.choice != LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ))
-        {
-          NS_FATAL_ERROR ("The given triggerQuantity (RSRQ) does not match with the given threshold1.choice");
-        }
-      break;
+        if (((config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A1)
+             || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A2)
+             || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A4)
+             || (config.eventId == LteRrcSap::ReportConfigEutra::EVENT_A5))
+            && (config.threshold1.choice != LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ))
+          {
+            NS_FATAL_ERROR ("The given triggerQuantity (RSRQ) does not match with the given threshold1.choice");
+          }
+        break;
 
-    default:
-      NS_FATAL_ERROR ("unsupported triggerQuantity");
-      break;
+      default:
+        NS_FATAL_ERROR ("unsupported triggerQuantity");
+        break;
     }
 
   if (config.purpose != LteRrcSap::ReportConfigEutra::REPORT_STRONGEST_CELLS)
@@ -2272,7 +2270,7 @@ LteEnbRrc::AddUeMeasReportConfig (LteRrcSap::ReportConfigEutra config)
 }
 
 void
-LteEnbRrc::ConfigureCell (std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccPhyConf)
+LteEnbRrc::ConfigureCell (std::map<uint8_t, Ptr<ComponentCarrierBaseStation> > ccPhyConf)
 {
   auto it = ccPhyConf.begin ();
   NS_ASSERT (it != ccPhyConf.end ());
@@ -2812,7 +2810,7 @@ LteEnbRrc::DoAddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra repo
 {
   NS_LOG_FUNCTION (this);
   std::vector<uint8_t> measIds = AddUeMeasReportConfig (reportConfig);
-  m_handoverMeasIds.insert (measIds.begin (), measIds.end());
+  m_handoverMeasIds.insert (measIds.begin (), measIds.end ());
   return measIds;
 }
 
@@ -2904,7 +2902,7 @@ LteEnbRrc::DoSendLoadInformation (EpcX2Sap::LoadInformationParams params)
 {
   NS_LOG_FUNCTION (this);
 
-  m_x2SapProvider->SendLoadInformation(params);
+  m_x2SapProvider->SendLoadInformation (params);
 }
 
 uint16_t
@@ -2927,7 +2925,7 @@ LteEnbRrc::AddUe (UeManager::State state, uint8_t componentCarrierId)
   NS_ASSERT_MSG (found, "no more RNTIs available (do you have more than 65535 UEs in a cell?)");
   m_lastAllocatedRnti = rnti;
   Ptr<UeManager> ueManager = CreateObject<UeManager> (this, rnti, state, componentCarrierId);
-  m_ccmRrcSapProvider-> AddUe (rnti, (uint8_t)state);
+  m_ccmRrcSapProvider->AddUe (rnti, (uint8_t)state);
   m_ueMap.insert (std::pair<uint16_t, Ptr<UeManager> > (rnti, ueManager));
   ueManager->Initialize ();
   const uint16_t cellId = ComponentCarrierToCellId (componentCarrierId);
@@ -2958,7 +2956,7 @@ LteEnbRrc::RemoveUe (uint16_t rnti)
     {
       m_s1SapProvider->UeContextRelease (rnti);
     }
-  m_ccmRrcSapProvider-> RemoveUe (rnti);
+  m_ccmRrcSapProvider->RemoveUe (rnti);
   // need to do this after UeManager has been deleted
   if (srsCi != 0)
     {
@@ -2973,32 +2971,32 @@ LteEnbRrc::GetRlcType (EpsBearer bearer)
 {
   switch (m_epsBearerToRlcMapping)
     {
-    case RLC_SM_ALWAYS:
-      return LteRlcSm::GetTypeId ();
-      break;
+      case RLC_SM_ALWAYS:
+        return LteRlcSm::GetTypeId ();
+        break;
 
-    case  RLC_UM_ALWAYS:
-      return LteRlcUm::GetTypeId ();
-      break;
+      case  RLC_UM_ALWAYS:
+        return LteRlcUm::GetTypeId ();
+        break;
 
-    case RLC_AM_ALWAYS:
-      return LteRlcAm::GetTypeId ();
-      break;
+      case RLC_AM_ALWAYS:
+        return LteRlcAm::GetTypeId ();
+        break;
 
-    case PER_BASED:
-      if (bearer.GetPacketErrorLossRate () > 1.0e-5)
-        {
-          return LteRlcUm::GetTypeId ();
-        }
-      else
-        {
-          return LteRlcAm::GetTypeId ();
-        }
-      break;
+      case PER_BASED:
+        if (bearer.GetPacketErrorLossRate () > 1.0e-5)
+          {
+            return LteRlcUm::GetTypeId ();
+          }
+        else
+          {
+            return LteRlcAm::GetTypeId ();
+          }
+        break;
 
-    default:
-      return LteRlcSm::GetTypeId ();
-      break;
+      default:
+        return LteRlcSm::GetTypeId ();
+        break;
     }
 }
 
@@ -3200,13 +3198,13 @@ LteEnbRrc::IsRandomAccessCompleted (uint16_t rnti)
   Ptr<UeManager> ueManager = GetUeManager (rnti);
   switch (ueManager->GetState ())
     {
-    case UeManager::CONNECTED_NORMALLY:
-    case UeManager::CONNECTION_RECONFIGURATION:
-      return true;
-      break;
-    default:
-      return false;
-      break;
+      case UeManager::CONNECTED_NORMALLY:
+      case UeManager::CONNECTION_RECONFIGURATION:
+        return true;
+        break;
+      default:
+        return false;
+        break;
 
     }
 }

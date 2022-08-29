@@ -101,19 +101,22 @@ public:
   uint16_t PopLengthIndicator (void);
 
   /// ExtensionBit_t typedef
-  typedef enum {
+  typedef enum
+  {
     DATA_FIELD_FOLLOWS  = 0,
     E_LI_FIELDS_FOLLOWS = 1
   } ExtensionBit_t; ///< ExtensionBit_t enumeration
 
   /// FramingInfoFirstByte_t typedef
-  typedef enum {
+  typedef enum
+  {
     FIRST_BYTE    = 0x00,
     NO_FIRST_BYTE = 0x02
   } FramingInfoFirstByte_t; ///< FramingInfoFirstByte_t enumeration
 
   /// FramingInfoLastByte_t tyedef
-  typedef enum {
+  typedef enum
+  {
     LAST_BYTE    = 0x00,
     NO_LAST_BYTE = 0x01
   } FramingInfoLastByte_t; ///< FramingInfoLastByte_t enumeration
@@ -140,6 +143,6 @@ private:
 
 };
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif // LTE_RLC_HEADER_H

@@ -199,7 +199,7 @@ public:
    * \returns true if the packet timestamps in the PCAP
    * file have nanosecond resolution.
    */
-   bool IsNanoSecMode (void);
+  bool IsNanoSecMode (void);
 
   /**
    * \brief Returns the magic number of the pcap file as defined by the magic_number
@@ -291,7 +291,8 @@ private:
   /**
    * \brief Pcap file header
    */
-  typedef struct {
+  typedef struct
+  {
     uint32_t m_magicNumber;   /**< Magic number identifying this as a pcap file */
     uint16_t m_versionMajor;  /**< Major version identifying the version of pcap used in this file */
     uint16_t m_versionMinor;  /**< Minor version identifying the version of pcap used in this file */
@@ -304,7 +305,8 @@ private:
   /**
    * \brief Pcap record header
    */
-  typedef struct {
+  typedef struct
+  {
     uint32_t m_tsSec;         /**< seconds part of timestamp */
     uint32_t m_tsUsec;        /**< microseconds part of timestamp (nsecs for PCAP_NSEC_MAGIC) */
     uint32_t m_inclLen;       /**< number of octets of packet saved in file */

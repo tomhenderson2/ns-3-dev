@@ -41,15 +41,15 @@ SinkTracer::Init (void)
 {
   m_sinkCount = 0;
   m_line = 0;
-  MPI_Comm_rank(MPI_COMM_WORLD, &m_worldRank);
+  MPI_Comm_rank (MPI_COMM_WORLD, &m_worldRank);
   MPI_Comm_size (MPI_COMM_WORLD, &m_worldSize);
 }
 
 
 void
 SinkTracer::SinkTrace (const ns3::Ptr<const ns3::Packet> packet,
-                            const ns3::Address &srcAddress,
-                            const ns3::Address &destAddress)
+                       const ns3::Address &srcAddress,
+                       const ns3::Address &destAddress)
 {
   m_sinkCount++;
 }
@@ -61,7 +61,7 @@ SinkTracer::Verify (unsigned long expectedCount)
   unsigned long globalCount;
 
 #ifdef NS3_MPI
-  MPI_Reduce(&m_sinkCount, &globalCount, 1, MPI_UNSIGNED_LONG, MPI_SUM, 0, MPI_COMM_WORLD);
+  MPI_Reduce (&m_sinkCount, &globalCount, 1, MPI_UNSIGNED_LONG, MPI_SUM, 0, MPI_COMM_WORLD);
 #else
   globalCount = m_sinkCount;
 #endif
@@ -83,13 +83,13 @@ SinkTracer::FormatAddress (const ns3::Address address)
 
   if (InetSocketAddress::IsMatchingType (address))
     {
-      ss << InetSocketAddress::ConvertFrom(address).GetIpv4 ()
+      ss << InetSocketAddress::ConvertFrom (address).GetIpv4 ()
          << ":"
          << InetSocketAddress::ConvertFrom (address).GetPort ();
     }
   else if (Inet6SocketAddress::IsMatchingType (address))
     {
-      ss << Inet6SocketAddress::ConvertFrom(address).GetIpv6 ()
+      ss << Inet6SocketAddress::ConvertFrom (address).GetIpv6 ()
          << ":"
          << Inet6SocketAddress::ConvertFrom (address).GetPort ();
     }

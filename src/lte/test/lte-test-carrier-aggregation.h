@@ -77,7 +77,6 @@ public:
   /// Write result to file function
   void WriteResultToFile ();
 
-
 private:
 
   virtual void DoRun (void);

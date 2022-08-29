@@ -222,7 +222,6 @@ public:
    */
   uint32_t GetMaxAmpduLength (void) const;
 
-
 private:
   //Capabilities Info fields
   uint8_t m_maxMpduLength;               ///< maximum MPDU length

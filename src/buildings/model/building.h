@@ -49,16 +49,16 @@ public:
    * Building type enum
    */
   enum BuildingType_t
-    {
-      Residential, Office, Commercial
-    };
+  {
+    Residential, Office, Commercial
+  };
   /**
    * External building wall type enum
    */
   enum ExtWallsType_t
-    {
-      Wood, ConcreteWithWindows, ConcreteWithoutWindows, StoneBlocks
-    };
+  {
+    Wood, ConcreteWithWindows, ConcreteWithoutWindows, StoneBlocks
+  };
 
   /**
    * Construct a simple building with 1 room and 1 floor
@@ -217,9 +217,6 @@ public:
    * \return true if there is a intersection, false otherwise
    */
   bool IsIntersect (const Vector &l1, const Vector &l2) const;
-
-
-
 
 private:
 

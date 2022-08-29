@@ -48,8 +48,6 @@ public:
   LrWpanSlottedCsmacaTestCase ();
   virtual ~LrWpanSlottedCsmacaTestCase ();
 
-
-
 private:
   /**
    * \brief Function called when McpsDataConfirm is hit.
@@ -119,9 +117,7 @@ LrWpanSlottedCsmacaTestCase::LrWpanSlottedCsmacaTestCase ()
 }
 
 LrWpanSlottedCsmacaTestCase::~LrWpanSlottedCsmacaTestCase ()
-{
-
-}
+{}
 
 void
 LrWpanSlottedCsmacaTestCase::TransEndIndication (LrWpanSlottedCsmacaTestCase *testcase, Ptr<LrWpanNetDevice> dev, McpsDataConfirmParams params)
@@ -138,13 +134,13 @@ LrWpanSlottedCsmacaTestCase::TransEndIndication (LrWpanSlottedCsmacaTestCase *te
 void
 LrWpanSlottedCsmacaTestCase::DataIndicationCoordinator (LrWpanSlottedCsmacaTestCase *testcase, Ptr<LrWpanNetDevice> dev, McpsDataIndicationParams params, Ptr<Packet> p)
 {
-  NS_LOG_UNCOND (Simulator::Now ().As(Time::S) << "s Coordinator Received DATA packet (size " << p->GetSize () << " bytes)");
+  NS_LOG_UNCOND (Simulator::Now ().As (Time::S) << "s Coordinator Received DATA packet (size " << p->GetSize () << " bytes)");
 }
 
 void
 LrWpanSlottedCsmacaTestCase::StartConfirm (LrWpanSlottedCsmacaTestCase *testcase, Ptr<LrWpanNetDevice> dev, MlmeStartConfirmParams params)
 {
-  NS_LOG_UNCOND (Simulator::Now ().As(Time::S) << "s Beacon Sent");
+  NS_LOG_UNCOND (Simulator::Now ().As (Time::S) << "s Beacon Sent");
 }
 
 void
@@ -153,7 +149,7 @@ LrWpanSlottedCsmacaTestCase::IncomingSuperframeStatus (LrWpanSlottedCsmacaTestCa
   if (newValue == SuperframeStatus::CAP)
     {
       testcase->m_startCap = Simulator::Now ();
-      NS_LOG_UNCOND (Simulator::Now ().As(Time::S) << "s Incoming superframe CAP starts");
+      NS_LOG_UNCOND (Simulator::Now ().As (Time::S) << "s Incoming superframe CAP starts");
     }
 }
 
@@ -162,7 +158,7 @@ LrWpanSlottedCsmacaTestCase::TransactionCost (LrWpanSlottedCsmacaTestCase *testc
 {
   testcase->m_apBoundary = Simulator::Now ();
   testcase->m_transCost = trans;
-  NS_LOG_UNCOND (Simulator::Now ().As(Time::S) << "s Transaction Cost is:" << trans);
+  NS_LOG_UNCOND (Simulator::Now ().As (Time::S) << "s Transaction Cost is:" << trans);
 
 }
 
@@ -320,9 +316,9 @@ LrWpanSlottedCsmacaTestCase::DoRun ()
 
   // TODO: This test need some rework to make it more clear
 
-  transactionTime = Seconds ((double)(m_transCost-(ifsSize + 12))  / symbolRate);
-  NS_LOG_UNCOND ("Transmission start time(On a boundary): "<<m_apBoundary.As(Time::S));
-  NS_LOG_UNCOND ("Transmission End time (McpsData.confirm): "<<m_sentTime.As(Time::S));
+  transactionTime = Seconds ((double)(m_transCost - (ifsSize + 12))  / symbolRate);
+  NS_LOG_UNCOND ("Transmission start time(On a boundary): " << m_apBoundary.As (Time::S));
+  NS_LOG_UNCOND ("Transmission End time (McpsData.confirm): " << m_sentTime.As (Time::S));
 
   NS_TEST_EXPECT_MSG_EQ (m_sentTime,(m_apBoundary + transactionTime),"Error, the transaction time is not the expected value");
 

@@ -30,8 +30,7 @@ BasicEnergyHarvesterHelper::BasicEnergyHarvesterHelper ()
 }
 
 BasicEnergyHarvesterHelper::~BasicEnergyHarvesterHelper ()
-{
-}
+{}
 
 void
 BasicEnergyHarvesterHelper::Set (std::string name, const AttributeValue &v)

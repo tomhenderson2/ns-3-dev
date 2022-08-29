@@ -107,7 +107,8 @@ public:
    *
    * \param [in] id The event about to be processed.
    */
-  virtual void PreEventHook (const EventId & id) {};
+  virtual void PreEventHook (const EventId & id)
+  {}
 
 };
 

@@ -69,13 +69,17 @@ public:
    * Update beacon is empty, because FLAME does not know anything about beacons
    * \param beacon the beacon
    */
-  void UpdateBeacon (MeshWifiBeacon & beacon) const {};
+  void UpdateBeacon (MeshWifiBeacon & beacon) const
+  {}
   /**
    * AssignStreams is empty, because this model doesn't use random variables
    * \param stream
    * \returns 0 (no streams used)
    */
-  int64_t AssignStreams (int64_t stream) { return 0; }
+  int64_t AssignStreams (int64_t stream)
+  {
+    return 0;
+  }
 
   /**
    * Get channel ID function

@@ -86,12 +86,12 @@ WifiPhy::GetTypeId (void)
                    MakeTupleAccessor <UintegerValue, UintegerValue, EnumValue, UintegerValue> (&WifiPhy::SetOperatingChannel),
                    MakeTupleChecker<UintegerValue, UintegerValue, EnumValue, UintegerValue>
                      (MakeUintegerChecker<uint8_t> (0, 233),
-                      MakeUintegerChecker<uint16_t> (0, 160),
-                      MakeEnumChecker (WifiPhyBand::WIFI_PHY_BAND_2_4GHZ, "BAND_2_4GHZ",
-                                       WifiPhyBand::WIFI_PHY_BAND_5GHZ, "BAND_5GHZ",
-                                       WifiPhyBand::WIFI_PHY_BAND_6GHZ, "BAND_6GHZ",
-                                       WifiPhyBand::WIFI_PHY_BAND_UNSPECIFIED, "BAND_UNSPECIFIED"),
-                      MakeUintegerChecker<uint8_t> (0, 7)))
+                     MakeUintegerChecker<uint16_t> (0, 160),
+                     MakeEnumChecker (WifiPhyBand::WIFI_PHY_BAND_2_4GHZ, "BAND_2_4GHZ",
+                                      WifiPhyBand::WIFI_PHY_BAND_5GHZ, "BAND_5GHZ",
+                                      WifiPhyBand::WIFI_PHY_BAND_6GHZ, "BAND_6GHZ",
+                                      WifiPhyBand::WIFI_PHY_BAND_UNSPECIFIED, "BAND_UNSPECIFIED"),
+                     MakeUintegerChecker<uint8_t> (0, 7)))
     .AddAttribute ("Frequency",
                    "The center frequency (MHz) of the current operating channel.",
                    UintegerValue (0),
@@ -391,8 +391,8 @@ WifiPhy::DoDispose (void)
 std::map<WifiModulationClass, Ptr<PhyEntity> > &
 WifiPhy::GetStaticPhyEntities (void)
 {
-    static std::map<WifiModulationClass, Ptr<PhyEntity> > g_staticPhyEntities;
-    return g_staticPhyEntities;
+  static std::map<WifiModulationClass, Ptr<PhyEntity> > g_staticPhyEntities;
+  return g_staticPhyEntities;
 }
 
 Ptr<WifiPhyStateHelper>
@@ -687,7 +687,7 @@ WifiPhy::AddStaticPhyEntity (WifiModulationClass modulation, Ptr<PhyEntity> phyE
 {
   NS_LOG_FUNCTION (modulation);
   NS_ASSERT_MSG (GetStaticPhyEntities ().find (modulation) == GetStaticPhyEntities ().end (), "The PHY entity has already been added. The setting should only be done once per modulation class");
-    GetStaticPhyEntities ()[modulation] = phyEntity;
+  GetStaticPhyEntities ()[modulation] = phyEntity;
 }
 
 void
@@ -897,34 +897,34 @@ WifiPhy::ConfigureStandard (WifiStandard standard)
 
   switch (standard)
     {
-    case WIFI_STANDARD_80211a:
-      Configure80211a ();
-      break;
-    case WIFI_STANDARD_80211b:
-      Configure80211b ();
-      break;
-    case WIFI_STANDARD_80211g:
-      Configure80211g ();
-      break;
-    case WIFI_STANDARD_80211p:
-      Configure80211p ();
-      break;
-    case WIFI_STANDARD_80211n:
-      Configure80211n ();
-      break;
-    case WIFI_STANDARD_80211ac:
-      Configure80211ac ();
-      break;
-    case WIFI_STANDARD_80211ax:
-      Configure80211ax ();
-      break;
-    case WIFI_STANDARD_80211be:
-      Configure80211be ();
-      break;
-    case WIFI_STANDARD_UNSPECIFIED:
-    default:
-      NS_ASSERT_MSG (false, "Unsupported standard");
-      break;
+      case WIFI_STANDARD_80211a:
+        Configure80211a ();
+        break;
+      case WIFI_STANDARD_80211b:
+        Configure80211b ();
+        break;
+      case WIFI_STANDARD_80211g:
+        Configure80211g ();
+        break;
+      case WIFI_STANDARD_80211p:
+        Configure80211p ();
+        break;
+      case WIFI_STANDARD_80211n:
+        Configure80211n ();
+        break;
+      case WIFI_STANDARD_80211ac:
+        Configure80211ac ();
+        break;
+      case WIFI_STANDARD_80211ax:
+        Configure80211ax ();
+        break;
+      case WIFI_STANDARD_80211be:
+        Configure80211be ();
+        break;
+      case WIFI_STANDARD_UNSPECIFIED:
+      default:
+        NS_ASSERT_MSG (false, "Unsupported standard");
+        break;
     }
 }
 
@@ -976,8 +976,8 @@ WifiPhy::SetOperatingChannel (const ChannelTuple& channelTuple)
 {
   // the generic operator<< for tuples does not give a pretty result
   NS_LOG_FUNCTION (this << +std::get<0> (channelTuple) << std::get<1> (channelTuple)
-                   << static_cast<WifiPhyBand> (std::get<2> (channelTuple))
-                   << +std::get<3> (channelTuple));
+                        << static_cast<WifiPhyBand> (std::get<2> (channelTuple))
+                        << +std::get<3> (channelTuple));
 
   m_channelSettings = channelTuple;
 
@@ -1029,33 +1029,33 @@ WifiPhy::GetDelayUntilChannelSwitch (void)
   NS_ASSERT (!IsStateSwitching ());
   switch (m_state->GetState ())
     {
-    case WifiPhyState::RX:
-      NS_LOG_DEBUG ("drop packet because of channel switching while reception");
-      m_endPhyRxEvent.Cancel ();
-      for (auto & phyEntity : m_phyEntities)
-        {
-          phyEntity.second->CancelAllEvents ();
-        }
-      break;
-    case WifiPhyState::TX:
-      NS_LOG_DEBUG ("channel switching postponed until end of current transmission");
-      delay = GetDelayUntilIdle ();
-      break;
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::IDLE:
-      m_endPhyRxEvent.Cancel ();
-      for (auto & phyEntity : m_phyEntities)
-        {
-          phyEntity.second->CancelAllEvents ();
-        }
-      break;
-    case WifiPhyState::SLEEP:
-      NS_LOG_DEBUG ("channel switching ignored in sleep mode");
-      delay = Seconds (-1);  // negative value to indicate switching not possible
-      break;
-    default:
-      NS_ASSERT (false);
-      break;
+      case WifiPhyState::RX:
+        NS_LOG_DEBUG ("drop packet because of channel switching while reception");
+        m_endPhyRxEvent.Cancel ();
+        for (auto & phyEntity : m_phyEntities)
+          {
+            phyEntity.second->CancelAllEvents ();
+          }
+        break;
+      case WifiPhyState::TX:
+        NS_LOG_DEBUG ("channel switching postponed until end of current transmission");
+        delay = GetDelayUntilIdle ();
+        break;
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::IDLE:
+        m_endPhyRxEvent.Cancel ();
+        for (auto & phyEntity : m_phyEntities)
+          {
+            phyEntity.second->CancelAllEvents ();
+          }
+        break;
+      case WifiPhyState::SLEEP:
+        NS_LOG_DEBUG ("channel switching ignored in sleep mode");
+        delay = Seconds (-1); // negative value to indicate switching not possible
+        break;
+      default:
+        NS_ASSERT (false);
+        break;
     }
 
   return delay;
@@ -1225,29 +1225,29 @@ WifiPhy::SetSleepMode (void)
   m_channelAccessRequested = false;
   switch (m_state->GetState ())
     {
-    case WifiPhyState::TX:
-      NS_LOG_DEBUG ("setting sleep mode postponed until end of current transmission");
-      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-      break;
-    case WifiPhyState::RX:
-      NS_LOG_DEBUG ("setting sleep mode postponed until end of current reception");
-      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-      break;
-    case WifiPhyState::SWITCHING:
-      NS_LOG_DEBUG ("setting sleep mode postponed until end of channel switching");
-      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-      break;
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::IDLE:
-      NS_LOG_DEBUG ("setting sleep mode");
-      m_state->SwitchToSleep ();
-      break;
-    case WifiPhyState::SLEEP:
-      NS_LOG_DEBUG ("already in sleep mode");
-      break;
-    default:
-      NS_ASSERT (false);
-      break;
+      case WifiPhyState::TX:
+        NS_LOG_DEBUG ("setting sleep mode postponed until end of current transmission");
+        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+        break;
+      case WifiPhyState::RX:
+        NS_LOG_DEBUG ("setting sleep mode postponed until end of current reception");
+        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+        break;
+      case WifiPhyState::SWITCHING:
+        NS_LOG_DEBUG ("setting sleep mode postponed until end of channel switching");
+        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+        break;
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::IDLE:
+        NS_LOG_DEBUG ("setting sleep mode");
+        m_state->SwitchToSleep ();
+        break;
+      case WifiPhyState::SLEEP:
+        NS_LOG_DEBUG ("already in sleep mode");
+        break;
+      default:
+        NS_ASSERT (false);
+        break;
     }
 }
 
@@ -1273,27 +1273,27 @@ WifiPhy::ResumeFromSleep (void)
   m_currentPreambleEvents.clear ();
   switch (m_state->GetState ())
     {
-    case WifiPhyState::TX:
-    case WifiPhyState::RX:
-    case WifiPhyState::IDLE:
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::SWITCHING:
-      {
-        NS_LOG_DEBUG ("not in sleep mode, there is nothing to resume");
-        break;
-      }
-    case WifiPhyState::SLEEP:
-      {
-        NS_LOG_DEBUG ("resuming from sleep mode");
-        m_state->SwitchFromSleep ();
-        SwitchMaybeToCcaBusy (nullptr);
-        break;
-      }
-    default:
-      {
-        NS_ASSERT (false);
-        break;
-      }
+      case WifiPhyState::TX:
+      case WifiPhyState::RX:
+      case WifiPhyState::IDLE:
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::SWITCHING:
+        {
+          NS_LOG_DEBUG ("not in sleep mode, there is nothing to resume");
+          break;
+        }
+      case WifiPhyState::SLEEP:
+        {
+          NS_LOG_DEBUG ("resuming from sleep mode");
+          m_state->SwitchFromSleep ();
+          SwitchMaybeToCcaBusy (nullptr);
+          break;
+        }
+      default:
+        {
+          NS_ASSERT (false);
+          break;
+        }
     }
 }
 
@@ -1303,28 +1303,28 @@ WifiPhy::ResumeFromOff (void)
   NS_LOG_FUNCTION (this);
   switch (m_state->GetState ())
     {
-    case WifiPhyState::TX:
-    case WifiPhyState::RX:
-    case WifiPhyState::IDLE:
-    case WifiPhyState::CCA_BUSY:
-    case WifiPhyState::SWITCHING:
-    case WifiPhyState::SLEEP:
-      {
-        NS_LOG_DEBUG ("not in off mode, there is nothing to resume");
-        break;
-      }
-    case WifiPhyState::OFF:
-      {
-        NS_LOG_DEBUG ("resuming from off mode");
-        m_state->SwitchFromOff ();
-        SwitchMaybeToCcaBusy (nullptr);
-        break;
-      }
-    default:
-      {
-        NS_ASSERT (false);
-        break;
-      }
+      case WifiPhyState::TX:
+      case WifiPhyState::RX:
+      case WifiPhyState::IDLE:
+      case WifiPhyState::CCA_BUSY:
+      case WifiPhyState::SWITCHING:
+      case WifiPhyState::SLEEP:
+        {
+          NS_LOG_DEBUG ("not in off mode, there is nothing to resume");
+          break;
+        }
+      case WifiPhyState::OFF:
+        {
+          NS_LOG_DEBUG ("resuming from off mode");
+          m_state->SwitchFromOff ();
+          SwitchMaybeToCcaBusy (nullptr);
+          break;
+        }
+      default:
+        {
+          NS_ASSERT (false);
+          break;
+        }
     }
 }
 
@@ -1518,7 +1518,7 @@ WifiPhy::NotifyMonitorSniffTx (Ptr<const WifiPsdu> psdu, uint16_t channelFreqMhz
       if (!m_phyMonitorSniffTxTrace.IsEmpty ())
         {
           size_t nMpdus = psdu->GetNMpdus ();
-          aMpdu.type = (psdu->IsSingle ()) ? SINGLE_MPDU: FIRST_MPDU_IN_AGGREGATE;
+          aMpdu.type = (psdu->IsSingle ()) ? SINGLE_MPDU : FIRST_MPDU_IN_AGGREGATE;
           for (size_t i = 0; i < nMpdus;)
             {
               m_phyMonitorSniffTxTrace (psdu->GetAmpduSubframe (i), channelFreqMhz, txVector, aMpdu, staId);

@@ -166,7 +166,7 @@ private:
    */
   class NetworkState
   {
-public:
+  public:
     uint8_t prefix[16];  //!< the network prefix
     uint32_t shift;      //!< a shift
     uint8_t network[16]; //!< the network
@@ -181,7 +181,7 @@ public:
    */
   class Entry
   {
-public:
+  public:
     uint8_t addrLow[16];  //!< the lowest allocated address
     uint8_t addrHigh[16]; //!< the highest allocated address
   };

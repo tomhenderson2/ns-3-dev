@@ -95,7 +95,7 @@ LteHarqPhy::GetAccumulatedMiUl (uint16_t rnti)
 
   std::map <uint16_t, std::vector <HarqProcessInfoList_t> >::iterator it;
   it = m_miUlHarqProcessesInfoMap.find (rnti);
-  NS_ASSERT_MSG (it!=m_miUlHarqProcessesInfoMap.end (), " Does not find MI for RNTI");
+  NS_ASSERT_MSG (it != m_miUlHarqProcessesInfoMap.end (), " Does not find MI for RNTI");
   HarqProcessInfoList_t list = (*it).second.at (0);
   double mi = 0.0;
   for (uint8_t i = 0; i < list.size (); i++)
@@ -111,7 +111,7 @@ LteHarqPhy::GetHarqProcessInfoUl (uint16_t rnti, uint8_t harqProcId)
   NS_LOG_FUNCTION (this << rnti << (uint16_t)harqProcId);
   std::map <uint16_t, std::vector <HarqProcessInfoList_t> >::iterator it;
   it = m_miUlHarqProcessesInfoMap.find (rnti);
-  if (it==m_miUlHarqProcessesInfoMap.end ())
+  if (it == m_miUlHarqProcessesInfoMap.end ())
     {
       // new entry
       std::vector <HarqProcessInfoList_t> harqList;
@@ -162,7 +162,7 @@ LteHarqPhy::UpdateUlHarqProcessStatus (uint16_t rnti, double mi, uint16_t infoBy
   NS_LOG_FUNCTION (this << rnti << mi);
   std::map <uint16_t, std::vector <HarqProcessInfoList_t> >::iterator it;
   it = m_miUlHarqProcessesInfoMap.find (rnti);
-  if (it==m_miUlHarqProcessesInfoMap.end ())
+  if (it == m_miUlHarqProcessesInfoMap.end ())
     {
       // new entry
       std::vector <HarqProcessInfoList_t> harqList;
@@ -203,7 +203,7 @@ LteHarqPhy::ResetUlHarqProcessStatus (uint16_t rnti, uint8_t id)
   NS_LOG_FUNCTION (this << rnti << (uint16_t)id);
   std::map <uint16_t, std::vector <HarqProcessInfoList_t> >::iterator it;
   it = m_miUlHarqProcessesInfoMap.find (rnti);
-  if (it==m_miUlHarqProcessesInfoMap.end ())
+  if (it == m_miUlHarqProcessesInfoMap.end ())
     {
       // new entry
       std::vector <HarqProcessInfoList_t> harqList;

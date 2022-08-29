@@ -114,9 +114,11 @@ public:
   virtual ~UeManager (void);
 
   // inherited from Object
+
 protected:
   virtual void DoInitialize ();
   virtual void DoDispose ();
+
 public:
   /**
    * \brief Get the type ID.
@@ -389,9 +391,8 @@ public:
    * \param [in] oldState
    * \param [in] newState
    */
-  typedef void (*StateTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-    const State oldState, const State newState);
+  typedef void (*StateTracedCallback)(const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
+                                      const State oldState, const State newState);
 
 private:
 
@@ -666,8 +667,10 @@ public:
 
 
   // inherited from Object
+
 protected:
   virtual void DoDispose (void);
+
 public:
   /**
    * \brief Get the type ID.
@@ -918,7 +921,7 @@ public:
    * \brief Configure carriers.
    * \param ccPhyConf the component carrier configuration
    */
-  void ConfigureCarriers (std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccPhyConf);
+  void ConfigureCarriers (std::map<uint8_t, Ptr<ComponentCarrierBaseStation> > ccPhyConf);
 
   /**
    * set the cell id of this eNB
@@ -1042,10 +1045,13 @@ public:
    * Identifies how EPS Bearer parameters are mapped to different RLC types
    *
    */
-  enum LteEpsBearerToRlcMapping_t {RLC_SM_ALWAYS = 1,
-                                   RLC_UM_ALWAYS = 2,
-                                   RLC_AM_ALWAYS = 3,
-                                   PER_BASED = 4};
+  enum LteEpsBearerToRlcMapping_t
+  {
+    RLC_SM_ALWAYS = 1,
+    RLC_UM_ALWAYS = 2,
+    RLC_AM_ALWAYS = 3,
+    PER_BASED = 4
+  };
 
   /**
    * TracedCallback signature for new Ue Context events.
@@ -1053,8 +1059,7 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (*NewUeContextTracedCallback)
-    (const uint16_t cellId, const uint16_t rnti);
+  typedef void (*NewUeContextTracedCallback)(const uint16_t cellId, const uint16_t rnti);
 
   /**
    * TracedCallback signature for connection and handover end events.
@@ -1063,8 +1068,7 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (*ConnectionHandoverTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti);
+  typedef void (*ConnectionHandoverTracedCallback)(const uint64_t imsi, const uint16_t cellId, const uint16_t rnti);
 
   /**
    * TracedCallback signature for handover start events.
@@ -1074,9 +1078,8 @@ public:
    * \param [in] rnti
    * \param [in] targetCid
    */
-  typedef void (*HandoverStartTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-     const uint16_t targetCid);
+  typedef void (*HandoverStartTracedCallback)(const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
+                                              const uint16_t targetCid);
 
   /**
    * TracedCallback signature for receive measurement report events.
@@ -1088,9 +1091,8 @@ public:
    * \todo The \c LteRrcSap::MeasurementReport argument should be
    * changed to a const reference since the argument is large.
    */
-  typedef void (*ReceiveReportTracedCallback)
-    (const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
-     const LteRrcSap::MeasurementReport report);
+  typedef void (*ReceiveReportTracedCallback)(const uint64_t imsi, const uint16_t cellId, const uint16_t rnti,
+                                              const LteRrcSap::MeasurementReport report);
 
   /**
    * TracedCallback signature for timer expiry events
@@ -1100,10 +1102,8 @@ public:
    * \param [in] cellId
    * \param [in] cause
    */
-  typedef void (*TimerExpiryTracedCallback)
-      (const uint64_t imsi, const uint16_t rnti, const uint16_t cellId,
-       const std::string cause);
-
+  typedef void (*TimerExpiryTracedCallback)(const uint64_t imsi, const uint16_t rnti, const uint16_t cellId,
+                                            const std::string cause);
 
 private:
 
@@ -1372,8 +1372,6 @@ private:
    * \return true if the random access in connected mode is completed
    */
   bool IsRandomAccessCompleted (uint16_t rnti);
-
-
 
 public:
 
@@ -1696,7 +1694,7 @@ private:
 
   bool m_carriersConfigured; ///< are carriers configured
 
-  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> m_componentCarrierPhyConf; ///< component carrier phy configuration
+  std::map<uint8_t, Ptr<ComponentCarrierBaseStation> > m_componentCarrierPhyConf; ///< component carrier phy configuration
 
 }; // end of `class LteEnbRrc`
 

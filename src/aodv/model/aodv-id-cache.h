@@ -48,8 +48,7 @@ public:
    * \param lifetime the lifetime for added entries
    */
   IdCache (Time lifetime) : m_lifetime (lifetime)
-  {
-  }
+  {}
   /**
    * Check that entry (addr, id) exists in cache. Add entry, if it doesn't exist.
    * \param addr the IP address
@@ -79,6 +78,7 @@ public:
   {
     return m_lifetime;
   }
+
 private:
   /// Unique packet ID
   struct UniqueId

@@ -45,7 +45,8 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("WiFiDistanceExperiment");
 
 void TxCallback (Ptr<CounterCalculator<uint32_t> > datac,
-                 std::string path, Ptr<const Packet> packet) {
+                 std::string path, Ptr<const Packet> packet)
+{
   NS_LOG_INFO ("Sent frame counted in " <<
                datac->GetKey ());
   datac->Update ();
@@ -58,7 +59,8 @@ void TxCallback (Ptr<CounterCalculator<uint32_t> > datac,
 //----------------------------------------------------------------------
 //-- main
 //----------------------------------------------
-int main (int argc, char *argv[]) {
+int main (int argc, char *argv[])
+{
 
   double distance = 50.0;
   std::string format ("omnet");
@@ -88,13 +90,15 @@ int main (int argc, char *argv[]) {
                 runID);
   cmd.Parse (argc, argv);
 
-  if (format != "omnet" && format != "db") {
+  if (format != "omnet" && format != "db")
+    {
       NS_LOG_ERROR ("Unknown output format '" << format << "'");
       return -1;
     }
 
   #ifndef HAVE_SQLITE3
-  if (format == "db") {
+  if (format == "db")
+    {
       NS_LOG_ERROR ("sqlite support not compiled in.");
       return -1;
     }
@@ -295,22 +299,29 @@ int main (int argc, char *argv[]) {
 
   // Pick an output writer based in the requested format.
   Ptr<DataOutputInterface> output = 0;
-  if (format == "omnet") {
+  if (format == "omnet")
+    {
       NS_LOG_INFO ("Creating omnet formatted data output.");
       output = CreateObject<OmnetDataOutput>();
-    } else if (format == "db") {
+    }
+  else if (format == "db")
+    {
     #ifdef HAVE_SQLITE3
       NS_LOG_INFO ("Creating sqlite formatted data output.");
       output = CreateObject<SqliteDataOutput>();
     #endif
-    } else {
+    }
+  else
+    {
       NS_LOG_ERROR ("Unknown output format " << format);
     }
 
   // Finally, have that writer interrogate the DataCollector and save
   // the results.
   if (output)
-    output->Output (data);
+    {
+      output->Output (data);
+    }
 
   // Free any memory here at the end of this example.
   Simulator::Destroy ();

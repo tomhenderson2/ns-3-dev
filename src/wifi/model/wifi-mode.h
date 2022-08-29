@@ -184,7 +184,6 @@ public:
    */
   WifiMode (std::string name);
 
-
 private:
   /// allow WifiModeFactory class access
   friend class WifiModeFactory;
@@ -382,7 +381,6 @@ public:
                                  DataRateCallback dataRateCallback,
                                  NonHtReferenceRateCallback nonHtReferenceRateCallback,
                                  AllowedCallback isAllowedCallback);
-
 
 private:
   /// allow WifiMode class access

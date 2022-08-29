@@ -92,7 +92,7 @@ FemtocellBlockAllocator::FemtocellBlockAllocator (Box area, uint32_t nApartments
   : m_area (area),
     m_nApartmentsX (nApartmentsX),
     m_nFloors (nFloors),
-    m_xSize (nApartmentsX*10 + 20),
+    m_xSize (nApartmentsX * 10 + 20),
     m_ySize (70)
 {
   m_xMinVar = CreateObject<UniformRandomVariable> ();
@@ -133,11 +133,11 @@ FemtocellBlockAllocator::Create ()
   Ptr<GridBuildingAllocator>  gridBuildingAllocator;
   gridBuildingAllocator = CreateObject<GridBuildingAllocator> ();
   gridBuildingAllocator->SetAttribute ("GridWidth", UintegerValue (1));
-  gridBuildingAllocator->SetAttribute ("LengthX", DoubleValue (10*m_nApartmentsX));
-  gridBuildingAllocator->SetAttribute ("LengthY", DoubleValue (10*2));
+  gridBuildingAllocator->SetAttribute ("LengthX", DoubleValue (10 * m_nApartmentsX));
+  gridBuildingAllocator->SetAttribute ("LengthY", DoubleValue (10 * 2));
   gridBuildingAllocator->SetAttribute ("DeltaX", DoubleValue (10));
   gridBuildingAllocator->SetAttribute ("DeltaY", DoubleValue (10));
-  gridBuildingAllocator->SetAttribute ("Height", DoubleValue (3*m_nFloors));
+  gridBuildingAllocator->SetAttribute ("Height", DoubleValue (3 * m_nFloors));
   gridBuildingAllocator->SetBuildingAttribute ("NRoomsX", UintegerValue (m_nApartmentsX));
   gridBuildingAllocator->SetBuildingAttribute ("NRoomsY", UintegerValue (2));
   gridBuildingAllocator->SetBuildingAttribute ("NFloors", UintegerValue (m_nFloors));
@@ -203,7 +203,7 @@ PrintGnuplottableUeListToFile (std::string filename)
             {
               Vector pos = node->GetObject<MobilityModel> ()->GetPosition ();
               outFile << "set label \"" << uedev->GetImsi ()
-                      << "\" at "<< pos.x << "," << pos.y << " left font \"Helvetica,4\" textcolor rgb \"grey\" front point pt 1 ps 0.3 lc rgb \"grey\" offset 0,0"
+                      << "\" at " << pos.x << "," << pos.y << " left font \"Helvetica,4\" textcolor rgb \"grey\" front point pt 1 ps 0.3 lc rgb \"grey\" offset 0,0"
                       << std::endl;
             }
         }
@@ -231,7 +231,7 @@ PrintGnuplottableEnbListToFile (std::string filename)
             {
               Vector pos = node->GetObject<MobilityModel> ()->GetPosition ();
               outFile << "set label \"" << enbdev->GetCellId ()
-                      << "\" at "<< pos.x << "," << pos.y
+                      << "\" at " << pos.x << "," << pos.y
                       << " left font \"Helvetica,4\" textcolor rgb \"white\" front  point pt 2 ps 0.3 lc rgb \"white\" offset 0,0"
                       << std::endl;
             }
@@ -460,10 +460,10 @@ main (int argc, char *argv[])
   double ueZ = 1.5;
   if (nMacroEnbSites > 0)
     {
-      uint32_t currentSite = nMacroEnbSites -1;
+      uint32_t currentSite = nMacroEnbSites - 1;
       uint32_t biRowIndex = (currentSite / (nMacroEnbSitesX + nMacroEnbSitesX + 1));
       uint32_t biRowRemainder = currentSite % (nMacroEnbSitesX + nMacroEnbSitesX + 1);
-      uint32_t rowIndex = biRowIndex*2 + 1;
+      uint32_t rowIndex = biRowIndex * 2 + 1;
       if (biRowRemainder >= nMacroEnbSitesX)
         {
           ++rowIndex;
@@ -471,10 +471,10 @@ main (int argc, char *argv[])
       uint32_t nMacroEnbSitesY = rowIndex;
       NS_LOG_LOGIC ("nMacroEnbSitesY = " << nMacroEnbSitesY);
 
-      macroUeBox = Box (-areaMarginFactor*interSiteDistance,
-                        (nMacroEnbSitesX + areaMarginFactor)*interSiteDistance,
-                        -areaMarginFactor*interSiteDistance,
-                        (nMacroEnbSitesY -1)*interSiteDistance*sqrt (0.75) + areaMarginFactor*interSiteDistance,
+      macroUeBox = Box (-areaMarginFactor * interSiteDistance,
+                        (nMacroEnbSitesX + areaMarginFactor) * interSiteDistance,
+                        -areaMarginFactor * interSiteDistance,
+                        (nMacroEnbSitesY - 1) * interSiteDistance * sqrt (0.75) + areaMarginFactor * interSiteDistance,
                         ueZ, ueZ);
     }
   else
@@ -541,7 +541,7 @@ main (int argc, char *argv[])
   Ptr<LteHexGridEnbTopologyHelper> lteHexGridEnbTopologyHelper = CreateObject<LteHexGridEnbTopologyHelper> ();
   lteHexGridEnbTopologyHelper->SetLteHelper (lteHelper);
   lteHexGridEnbTopologyHelper->SetAttribute ("InterSiteDistance", DoubleValue (interSiteDistance));
-  lteHexGridEnbTopologyHelper->SetAttribute ("MinX", DoubleValue (interSiteDistance/2));
+  lteHexGridEnbTopologyHelper->SetAttribute ("MinX", DoubleValue (interSiteDistance / 2));
   lteHexGridEnbTopologyHelper->SetAttribute ("GridWidth", UintegerValue (nMacroEnbSitesX));
   Config::SetDefault ("ns3::LteEnbPhy::TxPower", DoubleValue (macroEnbTxPowerDbm));
   lteHelper->SetEnbAntennaModelType ("ns3::ParabolicAntennaModel");
@@ -586,7 +586,7 @@ main (int argc, char *argv[])
 
   // macro Ues
   NS_LOG_LOGIC ("randomly allocating macro UEs in " << macroUeBox << " speedMin " << outdoorUeMinSpeed << " speedMax " << outdoorUeMaxSpeed);
-  if (outdoorUeMaxSpeed!=0.0)
+  if (outdoorUeMaxSpeed != 0.0)
     {
       mobility.SetMobilityModel ("ns3::SteadyStateRandomWaypointMobilityModel");
 
@@ -616,7 +616,7 @@ main (int argc, char *argv[])
           (*it)->Initialize ();
         }
     }
-    else
+  else
     {
       positionAlloc = CreateObject<RandomBoxPositionAllocator> ();
       Ptr<UniformRandomVariable> xVal = CreateObject<UniformRandomVariable> ();

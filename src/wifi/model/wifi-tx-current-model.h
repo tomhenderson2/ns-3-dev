@@ -95,7 +95,6 @@ public:
 
   double CalcTxCurrent (double txPowerDbm) const;
 
-
 private:
   double m_eta; ///< ETA
   double m_voltage; ///< voltage in Volts

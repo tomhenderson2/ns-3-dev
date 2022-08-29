@@ -82,8 +82,7 @@ TcpLedbatToNewReno::TcpLedbatToNewReno (uint32_t cWnd, uint32_t segmentSize, uin
     m_rtt (rtt),
     m_highTxMark (highTxMark),
     m_lastAckedSeq (lastAckedSeq)
-{
-}
+{}
 
 void
 TcpLedbatToNewReno::DoRun ()
@@ -171,8 +170,7 @@ TcpLedbatIncrementTest::TcpLedbatIncrementTest (uint32_t cWnd, uint32_t segmentS
     m_rtt (rtt),
     m_highTxMark (highTxMark),
     m_lastAckedSeq (lastAckedSeq)
-{
-}
+{}
 
 void
 TcpLedbatIncrementTest::DoRun ()
@@ -264,8 +262,7 @@ TcpLedbatDecrementTest::TcpLedbatDecrementTest (uint32_t cWnd, uint32_t segmentS
     m_rtt (rtt),
     m_highTxMark (highTxMark),
     m_lastAckedSeq (lastAckedSeq)
-{
-}
+{}
 
 void
 TcpLedbatDecrementTest::DoRun ()

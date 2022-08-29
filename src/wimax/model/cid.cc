@@ -38,8 +38,7 @@ Cid::Cid (uint16_t identifier)
 }
 
 Cid::~Cid (void)
-{
-}
+{}
 
 uint16_t
 Cid::GetIdentifier (void) const

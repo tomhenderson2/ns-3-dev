@@ -26,12 +26,10 @@ namespace ns3 {
 
 
 LteMacSapProvider::~LteMacSapProvider ()
-{
-}
+{}
 
 LteMacSapUser::~LteMacSapUser ()
-{
-}
+{}
 
 
 

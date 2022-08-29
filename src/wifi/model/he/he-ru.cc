@@ -151,8 +151,7 @@ const HeRu::SubcarrierGroups HeRu::m_heRuSubcarrierGroups =
 
 HeRu::RuSpec::RuSpec ()
   : m_index (0)    // indicates undefined RU
-{
-}
+{}
 
 HeRu::RuSpec::RuSpec (RuType ruType, std::size_t index, bool primary80MHz)
   : m_ruType (ruType),

@@ -53,8 +53,7 @@ LteUeRrcProtocolIdeal::LteUeRrcProtocolIdeal ()
 }
 
 LteUeRrcProtocolIdeal::~LteUeRrcProtocolIdeal ()
-{
-}
+{}
 
 void
 LteUeRrcProtocolIdeal::DoDispose ()
@@ -69,9 +68,9 @@ LteUeRrcProtocolIdeal::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteUeRrcProtocolIdeal")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteUeRrcProtocolIdeal> ()
-    ;
+  ;
   return tid;
 }
 
@@ -119,10 +118,10 @@ void
 LteUeRrcProtocolIdeal::DoSendRrcConnectionSetupCompleted (LteRrcSap::RrcConnectionSetupCompleted msg)
 {
   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteEnbRrcSapProvider::RecvRrcConnectionSetupCompleted,
+                       &LteEnbRrcSapProvider::RecvRrcConnectionSetupCompleted,
                        m_enbRrcSapProvider,
-		       m_rnti,
-		       msg);
+                       m_rnti,
+                       msg);
 }
 
 void
@@ -133,41 +132,41 @@ LteUeRrcProtocolIdeal::DoSendRrcConnectionReconfigurationCompleted (LteRrcSap::R
   m_rnti = m_rrc->GetRnti ();
   SetEnbRrcSapProvider ();
 
-   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-                        &LteEnbRrcSapProvider::RecvRrcConnectionReconfigurationCompleted,
-                        m_enbRrcSapProvider,
-                        m_rnti,
-                        msg);
+  Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
+                       &LteEnbRrcSapProvider::RecvRrcConnectionReconfigurationCompleted,
+                       m_enbRrcSapProvider,
+                       m_rnti,
+                       msg);
 }
 
 void
 LteUeRrcProtocolIdeal::DoSendRrcConnectionReestablishmentRequest (LteRrcSap::RrcConnectionReestablishmentRequest msg)
 {
-   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentRequest,
+  Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
+                       &LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentRequest,
                        m_enbRrcSapProvider,
-		       m_rnti,
-                        msg);
+                       m_rnti,
+                       msg);
 }
 
 void
 LteUeRrcProtocolIdeal::DoSendRrcConnectionReestablishmentComplete (LteRrcSap::RrcConnectionReestablishmentComplete msg)
 {
-   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentComplete,
+  Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
+                       &LteEnbRrcSapProvider::RecvRrcConnectionReestablishmentComplete,
                        m_enbRrcSapProvider,
-		       m_rnti,
-msg);
+                       m_rnti,
+                       msg);
 }
 
 void
 LteUeRrcProtocolIdeal::DoSendMeasurementReport (LteRrcSap::MeasurementReport msg)
 {
-   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-                        &LteEnbRrcSapProvider::RecvMeasurementReport,
-                        m_enbRrcSapProvider,
-                        m_rnti,
-                        msg);
+  Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
+                       &LteEnbRrcSapProvider::RecvMeasurementReport,
+                       m_enbRrcSapProvider,
+                       m_rnti,
+                       msg);
 }
 
 void
@@ -175,20 +174,20 @@ LteUeRrcProtocolIdeal::DoSendIdealUeContextRemoveRequest (uint16_t rnti)
 {
   NS_LOG_FUNCTION (this);
 
-   uint16_t cellId = m_rrc->GetCellId ();
-   // re-initialize the RNTI and get the EnbLteRrcSapProvider for the
-   // eNB we are currently attached to or attempting random access to
-   // a target eNB
-   m_rnti = m_rrc->GetRnti ();
+  uint16_t cellId = m_rrc->GetCellId ();
+  // re-initialize the RNTI and get the EnbLteRrcSapProvider for the
+  // eNB we are currently attached to or attempting random access to
+  // a target eNB
+  m_rnti = m_rrc->GetRnti ();
 
-   NS_LOG_DEBUG ("RNTI " << rnti
-                 << " sending UE context remove request to cell id " << cellId);
-   NS_ABORT_MSG_IF (m_rnti != rnti, "RNTI mismatch");
+  NS_LOG_DEBUG ("RNTI " << rnti
+                        << " sending UE context remove request to cell id " << cellId);
+  NS_ABORT_MSG_IF (m_rnti != rnti, "RNTI mismatch");
 
-   SetEnbRrcSapProvider (); //the provider has to be reset since the cell might have changed due to handover
-   //ideally informing eNB
-   Simulator::Schedule (RRC_IDEAL_MSG_DELAY, &LteEnbRrcSapProvider::RecvIdealUeContextRemoveRequest,
-                        m_enbRrcSapProvider, m_rnti);
+  SetEnbRrcSapProvider ();  //the provider has to be reset since the cell might have changed due to handover
+  //ideally informing eNB
+  Simulator::Schedule (RRC_IDEAL_MSG_DELAY, &LteEnbRrcSapProvider::RecvIdealUeContextRemoveRequest,
+                       m_enbRrcSapProvider, m_rnti);
 }
 
 void
@@ -261,9 +260,9 @@ LteEnbRrcProtocolIdeal::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteEnbRrcProtocolIdeal")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteEnbRrcProtocolIdeal> ()
-    ;
+  ;
   return tid;
 }
 
@@ -300,7 +299,7 @@ LteEnbRrcProtocolIdeal::SetUeRrcSapProvider (uint16_t rnti, LteUeRrcSapProvider*
   std::map<uint16_t, LteUeRrcSapProvider*>::iterator it;
   it = m_enbRrcSapProviderMap.find (rnti);
   NS_ASSERT_MSG (it != m_enbRrcSapProviderMap.end (), "Cell id " << m_cellId
-                                         << " could not find RNTI = " << rnti);
+                                                                 << " could not find RNTI = " << rnti);
   it->second = p;
 }
 
@@ -329,8 +328,8 @@ LteEnbRrcProtocolIdeal::DoSetupUe (uint16_t rnti, LteEnbRrcSapUser::SetupUeParam
   //             ueRrc = ueDev->GetRrc ();
   //             if ((ueRrc->GetRnti () == rnti) && (ueRrc->GetCellId () == m_cellId))
   //               {
-  //       	  found = true;
-  //       	  break;
+  //              found = true;
+  //              break;
   //               }
   //           }
   //       }
@@ -388,54 +387,54 @@ void
 LteEnbRrcProtocolIdeal::DoSendRrcConnectionSetup (uint16_t rnti, LteRrcSap::RrcConnectionSetup msg)
 {
   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteUeRrcSapProvider::RecvRrcConnectionSetup,
-		       GetUeRrcSapProvider (rnti),
-		       msg);
+                       &LteUeRrcSapProvider::RecvRrcConnectionSetup,
+                       GetUeRrcSapProvider (rnti),
+                       msg);
 }
 
 void
 LteEnbRrcProtocolIdeal::DoSendRrcConnectionReconfiguration (uint16_t rnti, LteRrcSap::RrcConnectionReconfiguration msg)
 {
   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteUeRrcSapProvider::RecvRrcConnectionReconfiguration,
-		       GetUeRrcSapProvider (rnti),
-		       msg);
+                       &LteUeRrcSapProvider::RecvRrcConnectionReconfiguration,
+                       GetUeRrcSapProvider (rnti),
+                       msg);
 }
 
 void
 LteEnbRrcProtocolIdeal::DoSendRrcConnectionReestablishment (uint16_t rnti, LteRrcSap::RrcConnectionReestablishment msg)
 {
   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteUeRrcSapProvider::RecvRrcConnectionReestablishment,
-		       GetUeRrcSapProvider (rnti),
-		       msg);
+                       &LteUeRrcSapProvider::RecvRrcConnectionReestablishment,
+                       GetUeRrcSapProvider (rnti),
+                       msg);
 }
 
 void
 LteEnbRrcProtocolIdeal::DoSendRrcConnectionReestablishmentReject (uint16_t rnti, LteRrcSap::RrcConnectionReestablishmentReject msg)
 {
   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteUeRrcSapProvider::RecvRrcConnectionReestablishmentReject,
-		       GetUeRrcSapProvider (rnti),
-		       msg);
+                       &LteUeRrcSapProvider::RecvRrcConnectionReestablishmentReject,
+                       GetUeRrcSapProvider (rnti),
+                       msg);
 }
 
 void
 LteEnbRrcProtocolIdeal::DoSendRrcConnectionRelease (uint16_t rnti, LteRrcSap::RrcConnectionRelease msg)
 {
   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteUeRrcSapProvider::RecvRrcConnectionRelease,
-		       GetUeRrcSapProvider (rnti),
-		       msg);
+                       &LteUeRrcSapProvider::RecvRrcConnectionRelease,
+                       GetUeRrcSapProvider (rnti),
+                       msg);
 }
 
 void
 LteEnbRrcProtocolIdeal::DoSendRrcConnectionReject (uint16_t rnti, LteRrcSap::RrcConnectionReject msg)
 {
   Simulator::Schedule (RRC_IDEAL_MSG_DELAY,
-		       &LteUeRrcSapProvider::RecvRrcConnectionReject,
-		       GetUeRrcSapProvider (rnti),
-		       msg);
+                       &LteUeRrcSapProvider::RecvRrcConnectionReject,
+                       GetUeRrcSapProvider (rnti),
+                       msg);
 }
 
 /*
@@ -506,7 +505,7 @@ IdealHandoverPreparationInfoHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::IdealHandoverPreparationInfoHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<IdealHandoverPreparationInfoHeader> ()
   ;
   return tid;
@@ -627,7 +626,7 @@ IdealHandoverCommandHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::IdealHandoverCommandHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<IdealHandoverCommandHeader> ()
   ;
   return tid;

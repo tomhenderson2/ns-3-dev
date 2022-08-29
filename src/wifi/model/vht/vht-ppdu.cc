@@ -50,8 +50,7 @@ VhtPpdu::VhtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16
 }
 
 VhtPpdu::~VhtPpdu ()
-{
-}
+{}
 
 WifiTxVector
 VhtPpdu::DoGetTxVector (void) const
@@ -102,12 +101,10 @@ VhtPpdu::VhtSigHeader::VhtSigHeader ()
     m_sgi_disambiguation (0),
     m_suMcs (0),
     m_mu (false)
-{
-}
+{}
 
 VhtPpdu::VhtSigHeader::~VhtSigHeader ()
-{
-}
+{}
 
 TypeId
 VhtPpdu::VhtSigHeader::GetTypeId (void)

@@ -94,8 +94,7 @@ public:
 };
 
 Experiment::Experiment ()
-{
-}
+{}
 
 double
 Experiment::Run (Parameters params)

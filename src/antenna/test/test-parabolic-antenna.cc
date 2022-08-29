@@ -38,7 +38,8 @@ NS_LOG_COMPONENT_DEFINE ("TestParabolicAntennaModel");
  *
  * \brief Test condition (equal to or less than)
  */
-enum ParabolicAntennaModelGainTestCondition  {
+enum ParabolicAntennaModelGainTestCondition
+{
   EQUAL = 0,
   LESSTHAN = 1
 };
@@ -71,7 +72,6 @@ public:
    */
   ParabolicAntennaModelTestCase (Angles a, double b, double o, double g, double expectedGainDb, ParabolicAntennaModelGainTestCondition cond);
 
-
 private:
   virtual void DoRun (void);
 
@@ -102,8 +102,7 @@ ParabolicAntennaModelTestCase::ParabolicAntennaModelTestCase (Angles a, double b
     m_g (g),
     m_expectedGain (expectedGainDb),
     m_cond (cond)
-{
-}
+{}
 
 void
 ParabolicAntennaModelTestCase::DoRun ()
@@ -117,14 +116,14 @@ ParabolicAntennaModelTestCase::DoRun ()
   double actualGain = a->GetGainDb (m_a);
   switch (m_cond)
     {
-    case EQUAL:
-      NS_TEST_EXPECT_MSG_EQ_TOL (actualGain, m_expectedGain, 0.001, "wrong value of the radiation pattern");
-      break;
-    case LESSTHAN:
-      NS_TEST_EXPECT_MSG_LT (actualGain, m_expectedGain, "gain higher than expected");
-      break;
-    default:
-      break;
+      case EQUAL:
+        NS_TEST_EXPECT_MSG_EQ_TOL (actualGain, m_expectedGain, 0.001, "wrong value of the radiation pattern");
+        break;
+      case LESSTHAN:
+        NS_TEST_EXPECT_MSG_LT (actualGain, m_expectedGain, "gain higher than expected");
+        break;
+      default:
+        break;
     }
 }
 
@@ -210,7 +209,7 @@ ParabolicAntennaModelTestSuite::ParabolicAntennaModelTestSuite ()
   AddTestCase (new ParabolicAntennaModelTestCase (Angles (DegreesToRadians (-100), DegreesToRadians (80.5)),       100,        -150,       30,            -3,     EQUAL), TestCase::QUICK);
   AddTestCase (new ParabolicAntennaModelTestCase (Angles (DegreesToRadians (-200), DegreesToRadians (80.5)),       100,        -150,       30,            -3,     EQUAL), TestCase::QUICK);
 
-};
+}
 
 /// Static variable for test initialization
 static ParabolicAntennaModelTestSuite g_staticParabolicAntennaModelTestSuiteInstance;

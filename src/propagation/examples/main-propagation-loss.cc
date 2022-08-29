@@ -193,7 +193,7 @@ TestDeterministicByTime (Ptr<PropagationLossModel> model,
     b->SetPosition (Vector (distance, 0.0, 0.0));
 
     Time start = Simulator::Now ();
-    while( Simulator::Now () < start + timeTotal )
+    while ( Simulator::Now () < start + timeTotal )
       {
         // CalcRxPower() returns dBm.
         double rxPowerDbm = model->CalcRxPower (txPowerDbm, a, b);
@@ -296,7 +296,7 @@ int main (int argc, char *argv[])
     // a proper call to Dispose.
     // Here we must call it manually, since the PropagationLossModel is not aggregated to anything.
     jakes->Dispose ();
-   }
+  }
 
   {
     Ptr<ThreeLogDistancePropagationLossModel> log3 = CreateObject<ThreeLogDistancePropagationLossModel> ();

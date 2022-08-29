@@ -33,17 +33,15 @@ TypeId WimaxChannel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WimaxChannel")
     .SetParent<Channel> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 
 WimaxChannel::WimaxChannel (void)
-{
-}
+{}
 
 WimaxChannel::~WimaxChannel (void)
-{
-}
+{}
 
 void
 WimaxChannel::Attach (Ptr<WimaxPhy> phy)

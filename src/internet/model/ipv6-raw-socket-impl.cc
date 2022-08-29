@@ -65,12 +65,11 @@ Ipv6RawSocketImpl::Ipv6RawSocketImpl ()
   m_protocol = 0;
   m_shutdownSend = false;
   m_shutdownRecv = false;
-  Icmpv6FilterSetPassAll();
+  Icmpv6FilterSetPassAll ();
 }
 
 Ipv6RawSocketImpl::~Ipv6RawSocketImpl ()
-{
-}
+{}
 
 void Ipv6RawSocketImpl::DoDispose ()
 {
@@ -124,7 +123,7 @@ int Ipv6RawSocketImpl::Bind ()
 
 int Ipv6RawSocketImpl::Bind6 ()
 {
-  return(Bind());
+  return(Bind ());
 }
 
 int Ipv6RawSocketImpl::GetSockName (Address& address) const
@@ -388,7 +387,7 @@ uint32_t Ipv6RawSocketImpl::GetRxAvailable () const
 
   for (std::list<Data>::const_iterator it = m_data.begin (); it != m_data.end (); ++it)
     {
-      rx+= (it->packet)->GetSize ();
+      rx += (it->packet)->GetSize ();
     }
 
   return rx;
@@ -403,7 +402,7 @@ bool Ipv6RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv6Header hdr, Ptr<NetD
       return false;
     }
 
-  Ptr<NetDevice> boundNetDevice = Socket::GetBoundNetDevice();
+  Ptr<NetDevice> boundNetDevice = Socket::GetBoundNetDevice ();
   if (boundNetDevice)
     {
       if (boundNetDevice != device)
@@ -412,9 +411,9 @@ bool Ipv6RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv6Header hdr, Ptr<NetD
         }
     }
 
-  if ((m_src == Ipv6Address::GetAny () || hdr.GetDestination () == m_src) &&
-      (m_dst == Ipv6Address::GetAny () || hdr.GetSource () == m_dst) &&
-      hdr.GetNextHeader () == m_protocol)
+  if ((m_src == Ipv6Address::GetAny () || hdr.GetDestination () == m_src)
+      && (m_dst == Ipv6Address::GetAny () || hdr.GetSource () == m_dst)
+      && hdr.GetNextHeader () == m_protocol)
     {
       Ptr<Packet> copy = p->Copy ();
 
@@ -425,7 +424,7 @@ bool Ipv6RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv6Header hdr, Ptr<NetD
           copy->PeekHeader (icmpHeader);
           uint8_t type = icmpHeader.GetType ();
 
-          if (Icmpv6FilterWillBlock(type))
+          if (Icmpv6FilterWillBlock (type))
             {
               /* packet filtered */
               return false;
@@ -488,39 +487,39 @@ Ipv6RawSocketImpl::GetAllowBroadcast () const
 }
 
 void
-Ipv6RawSocketImpl::Icmpv6FilterSetPassAll()
+Ipv6RawSocketImpl::Icmpv6FilterSetPassAll ()
 {
-  memset(&m_icmpFilter, 0xff, sizeof(Icmpv6Filter));
+  memset (&m_icmpFilter, 0xff, sizeof(Icmpv6Filter));
 }
 
 void
-Ipv6RawSocketImpl::Icmpv6FilterSetBlockAll()
+Ipv6RawSocketImpl::Icmpv6FilterSetBlockAll ()
 {
-  memset(&m_icmpFilter, 0x00, sizeof(Icmpv6Filter));
+  memset (&m_icmpFilter, 0x00, sizeof(Icmpv6Filter));
 }
 
 void
-Ipv6RawSocketImpl::Icmpv6FilterSetPass(uint8_t type)
+Ipv6RawSocketImpl::Icmpv6FilterSetPass (uint8_t type)
 {
-  (m_icmpFilter.icmpv6Filt[(type) >> 5]) |= (uint32_t(1) << ((type) & 31));
+  (m_icmpFilter.icmpv6Filt[(type) >> 5]) |= (uint32_t (1) << ((type) & 31));
 }
 
 void
-Ipv6RawSocketImpl::Icmpv6FilterSetBlock(uint8_t type)
+Ipv6RawSocketImpl::Icmpv6FilterSetBlock (uint8_t type)
 {
-  (m_icmpFilter.icmpv6Filt[(type) >> 5]) &= ~(uint32_t(1) << ((type) & 31));
+  (m_icmpFilter.icmpv6Filt[(type) >> 5]) &= ~(uint32_t (1) << ((type) & 31));
 }
 
 bool
-Ipv6RawSocketImpl::Icmpv6FilterWillPass(uint8_t type)
+Ipv6RawSocketImpl::Icmpv6FilterWillPass (uint8_t type)
 {
-  return (((m_icmpFilter.icmpv6Filt[(type) >> 5]) & (uint32_t(1) << ((type) & 31))) != 0);
+  return (((m_icmpFilter.icmpv6Filt[(type) >> 5]) & (uint32_t (1) << ((type) & 31))) != 0);
 }
 
 bool
-Ipv6RawSocketImpl::Icmpv6FilterWillBlock(uint8_t type)
+Ipv6RawSocketImpl::Icmpv6FilterWillBlock (uint8_t type)
 {
-  return (((m_icmpFilter.icmpv6Filt[(type) >> 5]) & (uint32_t(1) << ((type) & 31))) == 0);
+  return (((m_icmpFilter.icmpv6Filt[(type) >> 5]) & (uint32_t (1) << ((type) & 31))) == 0);
 }
 
 } /* namespace ns3 */

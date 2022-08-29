@@ -107,8 +107,7 @@ public:
         time (t),
         pos (p),
         vel (v)
-    {
-    }
+    {}
     /**
      * Less-than operator - used to sort by timestamp
      * \param o object to compare to
@@ -131,12 +130,10 @@ public:
       m_timeLimit (timeLimit),
       m_nodeCount (nodes),
       m_nextRefPoint (0)
-  {
-  }
+  {}
   /// Empty
   virtual ~Ns2MobilityHelperTest ()
-  {
-  }
+  {}
   /**
    * Set NS-2 trace to read as single large string (don't forget to add \\n and quote \"'s)
    *  \param trace the mobility trace

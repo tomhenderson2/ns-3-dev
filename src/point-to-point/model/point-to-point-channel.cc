@@ -53,7 +53,7 @@ PointToPointChannel::GetTypeId (void)
 //
 // By default, you get a channel that
 // has an "infitely" fast transmission speed and zero delay.
-PointToPointChannel::PointToPointChannel()
+PointToPointChannel::PointToPointChannel ()
   :
     Channel (),
     m_delay (Seconds (0.)),

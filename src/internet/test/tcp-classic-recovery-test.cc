@@ -73,8 +73,7 @@ ClassicRecoveryTest::ClassicRecoveryTest (uint32_t cWnd,
     m_segmentSize (segmentSize),
     m_ssThresh (ssThresh),
     m_dupAckCount (dupAckCount)
-{
-}
+{}
 
 void
 ClassicRecoveryTest::DoRun ()
@@ -133,7 +132,7 @@ public:
     AddTestCase (new ClassicRecoveryTest (2500, 500, 2500, 3, "Classic recovery test with same cWnd and ssThresh"),
                  TestCase::QUICK);
     AddTestCase (new ClassicRecoveryTest (1000, 500, 2500, 3, "Classic recovery test with cWnd lesser than ssThresh"),
-		 TestCase::QUICK);
+                 TestCase::QUICK);
   }
 };
 

@@ -36,12 +36,10 @@ Mac8Address::Mac8Address ()
 
 Mac8Address::Mac8Address (uint8_t addr)
   : m_address (addr)
-{
-}
+{}
 
 Mac8Address::~Mac8Address ()
-{
-}
+{}
 
 uint8_t
 Mac8Address::GetType (void)

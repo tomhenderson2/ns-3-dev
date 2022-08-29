@@ -61,7 +61,7 @@ static uint32_t CoDelGetTime (void)
   Time time = Simulator::Now ();
   uint64_t ns = time.GetNanoSeconds ();
 
-  return static_cast<uint32_t>(ns >> CODEL_SHIFT);
+  return static_cast<uint32_t> (ns >> CODEL_SHIFT);
 }
 
 
@@ -157,7 +157,7 @@ CoDelQueueDisc::NewtonStep (uint16_t recInvSqrt, uint32_t count)
 
   val >>= 2; /* avoid overflow */
   val = (val * invsqrt) >> (32 - 2 + 1);
-  return static_cast<uint16_t>(val >> REC_INV_SQRT_SHIFT);
+  return static_cast<uint16_t> (val >> REC_INV_SQRT_SHIFT);
 }
 
 uint32_t
@@ -385,7 +385,7 @@ CoDelQueueDisc::DoDequeue (void)
           NS_LOG_LOGIC ("Scheduled next drop at " << (double)m_dropNext / 1000000 << " now " << (double)now / 1000000);
         }
     }
-  end:
+end:
   ldelay = Time2CoDel (Simulator::Now () - item->GetTimeStamp ());
   // In Linux, this branch of code is executed even if the packet has been marked
   // according to the target delay above. If the ns-3 code were to do the same here,
@@ -443,7 +443,7 @@ CoDelQueueDisc::CoDelTimeBeforeEq (uint32_t a, uint32_t b)
 uint32_t
 CoDelQueueDisc::Time2CoDel (Time t)
 {
-  return static_cast<uint32_t>(t.GetNanoSeconds () >> CODEL_SHIFT);
+  return static_cast<uint32_t> (t.GetNanoSeconds () >> CODEL_SHIFT);
 }
 
 bool

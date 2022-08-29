@@ -78,6 +78,7 @@ public:
    * \param uiuc the ranging
    */
   void VerifyInvitedRanging (Cid cid, uint8_t uiuc);
+
 private:
   /**
    * Perform ranging function

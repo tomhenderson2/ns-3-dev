@@ -239,21 +239,21 @@ TcpDctcp::UpdateAckReserved (Ptr<TcpSocketState> tcb,
   NS_LOG_FUNCTION (this << tcb << event);
   switch (event)
     {
-    case TcpSocketState::CA_EVENT_DELAYED_ACK:
-      if (!m_delayedAckReserved)
-        {
-          m_delayedAckReserved = true;
-        }
-      break;
-    case TcpSocketState::CA_EVENT_NON_DELAYED_ACK:
-      if (m_delayedAckReserved)
-        {
-          m_delayedAckReserved = false;
-        }
-      break;
-    default:
-      /* Don't care for the rest. */
-      break;
+      case TcpSocketState::CA_EVENT_DELAYED_ACK:
+        if (!m_delayedAckReserved)
+          {
+            m_delayedAckReserved = true;
+          }
+        break;
+      case TcpSocketState::CA_EVENT_NON_DELAYED_ACK:
+        if (m_delayedAckReserved)
+          {
+            m_delayedAckReserved = false;
+          }
+        break;
+      default:
+        /* Don't care for the rest. */
+        break;
     }
 }
 
@@ -264,19 +264,19 @@ TcpDctcp::CwndEvent (Ptr<TcpSocketState> tcb,
   NS_LOG_FUNCTION (this << tcb << event);
   switch (event)
     {
-    case TcpSocketState::CA_EVENT_ECN_IS_CE:
-      CeState0to1 (tcb);
-      break;
-    case TcpSocketState::CA_EVENT_ECN_NO_CE:
-      CeState1to0 (tcb);
-      break;
-    case TcpSocketState::CA_EVENT_DELAYED_ACK:
-    case TcpSocketState::CA_EVENT_NON_DELAYED_ACK:
-      UpdateAckReserved (tcb, event);
-      break;
-    default:
-      /* Don't care for the rest. */
-      break;
+      case TcpSocketState::CA_EVENT_ECN_IS_CE:
+        CeState0to1 (tcb);
+        break;
+      case TcpSocketState::CA_EVENT_ECN_NO_CE:
+        CeState1to0 (tcb);
+        break;
+      case TcpSocketState::CA_EVENT_DELAYED_ACK:
+      case TcpSocketState::CA_EVENT_NON_DELAYED_ACK:
+        UpdateAckReserved (tcb, event);
+        break;
+      default:
+        /* Don't care for the rest. */
+        break;
     }
 }
 

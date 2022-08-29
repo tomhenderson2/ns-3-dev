@@ -41,19 +41,17 @@ Kun2600MhzPropagationLossModel::GetTypeId (void)
     .SetParent<PropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<Kun2600MhzPropagationLossModel> ()
-    ;
+  ;
 
   return tid;
 }
 
 Kun2600MhzPropagationLossModel::Kun2600MhzPropagationLossModel ()
   : PropagationLossModel ()
-{
-}
+{}
 
 Kun2600MhzPropagationLossModel::~Kun2600MhzPropagationLossModel ()
-{
-}
+{}
 
 double
 Kun2600MhzPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
@@ -65,8 +63,8 @@ Kun2600MhzPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel
 
 double
 Kun2600MhzPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-					       Ptr<MobilityModel> a,
-					       Ptr<MobilityModel> b) const
+                                               Ptr<MobilityModel> a,
+                                               Ptr<MobilityModel> b) const
 {
   return (txPowerDbm - GetLoss (a, b));
 }

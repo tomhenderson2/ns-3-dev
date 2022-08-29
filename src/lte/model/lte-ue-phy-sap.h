@@ -29,12 +29,12 @@ namespace ns3 {
 
 class LteControlMessage;
 
- /**
-  * Service Access Point (SAP) offered by the UE-PHY to the UE-MAC
-  *
-  * This is the PHY SAP Provider, i.e., the part of the SAP that contains
-  * the PHY methods called by the MAC
-  */
+/**
+ * Service Access Point (SAP) offered by the UE-PHY to the UE-MAC
+ *
+ * This is the PHY SAP Provider, i.e., the part of the SAP that contains
+ * the PHY methods called by the MAC
+ */
 class LteUePhySapProvider
 {
 public:
@@ -71,12 +71,12 @@ public:
 };
 
 
- /**
-  * Service Access Point (SAP) offered by the PHY to the MAC
-  *
-  * This is the PHY SAP User, i.e., the part of the SAP that contains the MAC
-  * methods called by the PHY
-  */
+/**
+ * Service Access Point (SAP) offered by the PHY to the MAC
+ *
+ * This is the PHY SAP User, i.e., the part of the SAP that contains the MAC
+ * methods called by the PHY
+ */
 class LteUePhySapUser
 {
 public:

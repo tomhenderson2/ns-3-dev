@@ -34,12 +34,10 @@ TypeId ConstantVelocityMobilityModel::GetTypeId (void)
 }
 
 ConstantVelocityMobilityModel::ConstantVelocityMobilityModel ()
-{
-}
+{}
 
 ConstantVelocityMobilityModel::~ConstantVelocityMobilityModel ()
-{
-}
+{}
 
 void
 ConstantVelocityMobilityModel::SetVelocity (const Vector &speed)

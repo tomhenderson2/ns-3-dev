@@ -31,12 +31,10 @@ UcdChannelEncodings::UcdChannelEncodings (void)
   : m_bwReqOppSize (0),
     m_rangReqOppSize (0),
     m_frequency (0)
-{
-}
+{}
 
 UcdChannelEncodings::~UcdChannelEncodings (void)
-{
-}
+{}
 
 void
 UcdChannelEncodings::SetBwReqOppSize (uint16_t bwReqOppSize)
@@ -105,12 +103,10 @@ UcdChannelEncodings::Read (Buffer::Iterator start)
 OfdmUcdChannelEncodings::OfdmUcdChannelEncodings (void)
   : m_sbchnlReqRegionFullParams (0),
     m_sbchnlFocContCodes (0)
-{
-}
+{}
 
 OfdmUcdChannelEncodings::~OfdmUcdChannelEncodings (void)
-{
-}
+{}
 
 void
 OfdmUcdChannelEncodings::SetSbchnlReqRegionFullParams (
@@ -168,12 +164,10 @@ OfdmUlBurstProfile::OfdmUlBurstProfile (void)
     m_length (0),
     m_uiuc (0),
     m_fecCodeType (0)
-{
-}
+{}
 
 OfdmUlBurstProfile::~OfdmUlBurstProfile (void)
-{
-}
+{}
 
 void
 OfdmUlBurstProfile::SetType (uint8_t type)
@@ -261,12 +255,10 @@ Ucd::Ucd (void)
     m_requestBackoffEnd (
       0),
     m_nrUlBurstProfiles (0)
-{
-}
+{}
 
 Ucd::~Ucd (void)
-{
-}
+{}
 
 void
 Ucd::SetConfigurationChangeCount (uint8_t configurationChangeCount)
@@ -376,7 +368,7 @@ Ucd::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ucd")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<Ucd> ()
   ;
   return tid;
@@ -464,12 +456,10 @@ OfdmUlMapIe::OfdmUlMapIe (void)
     m_uiuc (0),
     m_duration (0),
     m_midambleRepetitionInterval (0)
-{
-}
+{}
 
 OfdmUlMapIe::~OfdmUlMapIe (void)
-{
-}
+{}
 
 void
 OfdmUlMapIe::SetCid (const Cid &cid)
@@ -584,12 +574,10 @@ UlMap::UlMap (void)
   : m_reserved (0),
     m_ucdCount (0),
     m_allocationStartTime (0)
-{
-}
+{}
 
 UlMap::~UlMap (void)
-{
-}
+{}
 
 void
 UlMap::SetUcdCount (uint8_t ucdCount)
@@ -638,7 +626,7 @@ UlMap::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UlMap")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<UlMap> ()
   ;
   return tid;

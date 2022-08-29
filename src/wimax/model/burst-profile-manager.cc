@@ -37,14 +37,13 @@ TypeId BurstProfileManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BurstProfileManager")
     .SetParent<Object> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 
 BurstProfileManager::BurstProfileManager (Ptr<WimaxNetDevice> device)
   : m_device (device)
-{
-}
+{}
 
 BurstProfileManager::~BurstProfileManager (void)
 {
@@ -168,8 +167,8 @@ BurstProfileManager::GetBurstProfileToRequest (void)
    actually be determined based on SS's distance, power, signal etc*/
 
   return GetBurstProfile (
-           m_device->GetObject<SubscriberStationNetDevice> ()->GetModulationType (),
-           WimaxNetDevice::DIRECTION_DOWNLINK);
+    m_device->GetObject<SubscriberStationNetDevice> ()->GetModulationType (),
+    WimaxNetDevice::DIRECTION_DOWNLINK);
 }
 
 } // namespace ns3

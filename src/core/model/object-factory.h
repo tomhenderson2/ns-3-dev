@@ -65,7 +65,7 @@ public:
    * name (of std::string type) followed by a value (of const AttributeValue & type).
    */
   template <typename... Args>
-  ObjectFactory (const std::string& typeId, Args&&... args);
+  ObjectFactory (const std::string& typeId, Args&& ... args);
 
   /**@{*/
   /**
@@ -97,7 +97,7 @@ public:
    * name (of std::string type) followed by a value (of const AttributeValue & type).
    */
   template <typename... Args>
-  void Set (const std::string &name, const AttributeValue &value, Args&&... args);
+  void Set (const std::string &name, const AttributeValue &value, Args&& ... args);
 
   /**
    * Base case to stop the recursion performed by the templated version of this
@@ -212,7 +212,7 @@ ObjectFactory::Create (void) const
 }
 
 template <typename... Args>
-ObjectFactory::ObjectFactory (const std::string& typeId, Args&&... args)
+ObjectFactory::ObjectFactory (const std::string& typeId, Args&& ... args)
 {
   SetTypeId (typeId);
   Set (args...);
@@ -220,7 +220,7 @@ ObjectFactory::ObjectFactory (const std::string& typeId, Args&&... args)
 
 template <typename... Args>
 void
-ObjectFactory::Set (const std::string &name, const AttributeValue & value, Args&&... args)
+ObjectFactory::Set (const std::string &name, const AttributeValue & value, Args&& ... args)
 {
   DoSet (name, value);
   Set (args...);

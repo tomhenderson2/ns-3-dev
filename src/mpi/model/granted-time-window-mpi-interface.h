@@ -90,7 +90,8 @@ class DistributedSimulatorImpl;
  * to interface between NS3 and the communications layer being
  * used for inter-task packet transfers.
  */
-class GrantedTimeWindowMpiInterface : public ParallelCommunicationInterface, Object
+class GrantedTimeWindowMpiInterface : public ParallelCommunicationInterface,
+                                             Object
 {
 public:
   /**
@@ -106,9 +107,9 @@ public:
   virtual bool IsEnabled ();
   virtual void Enable (int* pargc, char*** pargv);
   virtual void Enable (MPI_Comm communicator);
-  virtual void Disable();
+  virtual void Disable ();
   virtual void SendPacket (Ptr<Packet> p, const Time &rxTime, uint32_t node, uint32_t dev);
-  virtual MPI_Comm GetCommunicator();
+  virtual MPI_Comm GetCommunicator ();
 
 private:
 

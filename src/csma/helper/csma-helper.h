@@ -43,14 +43,16 @@ class Packet;
  * encapsulates a general attribute or a set of functionality that
  * may be of interest to many other classes.
  */
-class CsmaHelper : public PcapHelperForDevice, public AsciiTraceHelperForDevice
+class CsmaHelper : public PcapHelperForDevice,
+                   public AsciiTraceHelperForDevice
 {
 public:
   /**
    * Construct a CsmaHelper.
    */
   CsmaHelper ();
-  virtual ~CsmaHelper () {}
+  virtual ~CsmaHelper ()
+  {}
 
   /**
    * \param type the type of queue

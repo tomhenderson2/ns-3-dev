@@ -43,8 +43,7 @@ NistErrorRateModel::GetTypeId (void)
 }
 
 NistErrorRateModel::NistErrorRateModel ()
-{
-}
+{}
 
 double
 NistErrorRateModel::GetBpskBer (double snr) const
@@ -200,18 +199,18 @@ NistErrorRateModel::GetBValue (WifiCodeRate codeRate) const
 {
   switch (codeRate)
     {
-    case WIFI_CODE_RATE_3_4:
-      return 3;
-    case WIFI_CODE_RATE_2_3:
-      return 2;
-    case WIFI_CODE_RATE_1_2:
-      return 1;
-    case WIFI_CODE_RATE_5_6:
-      return 5;
-    case WIFI_CODE_RATE_UNDEFINED:
-    default:
-      NS_FATAL_ERROR ("Unknown code rate");
-      break;
+      case WIFI_CODE_RATE_3_4:
+        return 3;
+      case WIFI_CODE_RATE_2_3:
+        return 2;
+      case WIFI_CODE_RATE_1_2:
+        return 1;
+      case WIFI_CODE_RATE_5_6:
+        return 5;
+      case WIFI_CODE_RATE_UNDEFINED:
+      default:
+        NS_FATAL_ERROR ("Unknown code rate");
+        break;
     }
   return 0;
 }

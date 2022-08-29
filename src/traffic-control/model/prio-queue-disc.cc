@@ -37,7 +37,7 @@ ATTRIBUTE_HELPER_CPP (Priomap);
 std::ostream &
 operator << (std::ostream &os, const Priomap &priomap)
 {
-  std::copy (priomap.begin (), priomap.end ()-1, std::ostream_iterator<uint16_t>(os, " "));
+  std::copy (priomap.begin (), priomap.end () - 1, std::ostream_iterator<uint16_t> (os, " "));
   os << priomap.back ();
   return os;
 }
@@ -122,7 +122,7 @@ PrioQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
     {
       NS_LOG_DEBUG ("Packet filters returned " << ret);
 
-      if (ret >= 0 && static_cast<uint32_t>(ret) < GetNQueueDiscClasses ())
+      if (ret >= 0 && static_cast<uint32_t> (ret) < GetNQueueDiscClasses ())
         {
           band = ret;
         }

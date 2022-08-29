@@ -45,6 +45,7 @@ public:
   PowerRateAdaptationTest ();
 
   void DoRun (void) override;
+
 private:
   /// Test parf function
   void TestParf ();
@@ -63,8 +64,7 @@ private:
 
 PowerRateAdaptationTest::PowerRateAdaptationTest ()
   : TestCase ("PowerRateAdaptation")
-{
-}
+{}
 
 Ptr<Node>
 PowerRateAdaptationTest::ConfigureNode ()

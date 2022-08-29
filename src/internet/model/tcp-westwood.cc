@@ -46,20 +46,20 @@ NS_OBJECT_ENSURE_REGISTERED (TcpWestwood);
 TypeId
 TcpWestwood::GetTypeId (void)
 {
-  static TypeId tid = TypeId("ns3::TcpWestwood")
+  static TypeId tid = TypeId ("ns3::TcpWestwood")
     .SetParent<TcpNewReno>()
     .SetGroupName ("Internet")
     .AddConstructor<TcpWestwood>()
-    .AddAttribute("FilterType", "Use this to choose no filter or Tustin's approximation filter",
-                  EnumValue(TcpWestwood::TUSTIN), MakeEnumAccessor(&TcpWestwood::m_fType),
-                  MakeEnumChecker(TcpWestwood::NONE, "None", TcpWestwood::TUSTIN, "Tustin"))
-    .AddAttribute("ProtocolType", "Use this to let the code run as Westwood or WestwoodPlus",
-                  EnumValue(TcpWestwood::WESTWOOD),
-                  MakeEnumAccessor(&TcpWestwood::m_pType),
-                  MakeEnumChecker(TcpWestwood::WESTWOOD, "Westwood",TcpWestwood::WESTWOODPLUS, "WestwoodPlus"))
-    .AddTraceSource("EstimatedBW", "The estimated bandwidth",
-                    MakeTraceSourceAccessor(&TcpWestwood::m_currentBW),
-                    "ns3::TracedValueCallback::DataRate")
+    .AddAttribute ("FilterType", "Use this to choose no filter or Tustin's approximation filter",
+                   EnumValue (TcpWestwood::TUSTIN), MakeEnumAccessor (&TcpWestwood::m_fType),
+                   MakeEnumChecker (TcpWestwood::NONE, "None", TcpWestwood::TUSTIN, "Tustin"))
+    .AddAttribute ("ProtocolType", "Use this to let the code run as Westwood or WestwoodPlus",
+                   EnumValue (TcpWestwood::WESTWOOD),
+                   MakeEnumAccessor (&TcpWestwood::m_pType),
+                   MakeEnumChecker (TcpWestwood::WESTWOOD, "Westwood",TcpWestwood::WESTWOODPLUS, "WestwoodPlus"))
+    .AddTraceSource ("EstimatedBW", "The estimated bandwidth",
+                     MakeTraceSourceAccessor (&TcpWestwood::m_currentBW),
+                     "ns3::TracedValueCallback::DataRate")
   ;
   return tid;
 }
@@ -90,8 +90,7 @@ TcpWestwood::TcpWestwood (const TcpWestwood& sock) :
 }
 
 TcpWestwood::~TcpWestwood (void)
-{
-}
+{}
 
 void
 TcpWestwood::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked,
@@ -135,7 +134,7 @@ TcpWestwood::EstimateBW (const Time &rtt, Ptr<TcpSocketState> tcb)
       Time currentAck = Simulator::Now ();
 
       NS_ABORT_MSG_IF (currentAck == m_lastAck,
-        "This violates a model assumption and would lead to divide-by-zero; please report to ns-3 maintainers if this occurs.");
+                       "This violates a model assumption and would lead to divide-by-zero; please report to ns-3 maintainers if this occurs.");
 
       m_currentBW = DataRate (m_ackedSegments * tcb->m_segmentSize * 8.0 / (currentAck - m_lastAck).GetSeconds ());
       m_lastAck = currentAck;

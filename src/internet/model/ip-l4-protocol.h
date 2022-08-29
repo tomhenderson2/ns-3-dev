@@ -53,7 +53,8 @@ public:
   /**
    * \brief Rx status codes.
    */
-  enum RxStatus {
+  enum RxStatus
+  {
     RX_OK,
     RX_CSUM_FAILED,
     RX_ENDPOINT_CLOSED,

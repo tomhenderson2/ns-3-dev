@@ -368,10 +368,10 @@ inline std::ostream& operator<< (std::ostream &os, const WifiPhyRxfailureReason 
  */
 enum WifiChannelListType : uint8_t
 {
-    WIFI_CHANLIST_PRIMARY = 0,
-    WIFI_CHANLIST_SECONDARY,
-    WIFI_CHANLIST_SECONDARY40,
-    WIFI_CHANLIST_SECONDARY80
+  WIFI_CHANLIST_PRIMARY = 0,
+  WIFI_CHANLIST_SECONDARY,
+  WIFI_CHANLIST_SECONDARY40,
+  WIFI_CHANLIST_SECONDARY80
 };
 
 /**

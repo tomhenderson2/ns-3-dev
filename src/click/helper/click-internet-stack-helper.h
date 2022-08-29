@@ -169,6 +169,7 @@ public:
    * \param rt Click Routing Table element name
    */
   void SetRoutingTableElement (Ptr<Node> node, std::string rt);
+
 private:
   /**
    * @brief Enable pcap output the indicated Ipv4 and interface pair.

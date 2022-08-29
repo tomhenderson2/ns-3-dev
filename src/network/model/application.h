@@ -141,6 +141,7 @@ private:
    * subclasses.
    */
   virtual void StopApplication (void);
+
 protected:
   virtual void DoDispose (void);
   virtual void DoInitialize (void);

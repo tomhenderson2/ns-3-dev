@@ -65,8 +65,7 @@ Ipv6Extension::Ipv6Extension ()
 }
 
 Ipv6Extension::~Ipv6Extension ()
-{
-}
+{}
 
 void Ipv6Extension::SetNode (Ptr<Node> node)
 {
@@ -121,42 +120,42 @@ uint8_t Ipv6Extension::ProcessOptions (Ptr<Packet>& packet,
           optionType >>= 6;
           switch (optionType)
             {
-            case 0:
-              optionLength = *(data + processedSize + 1) + 2;
-              break;
+              case 0:
+                optionLength = *(data + processedSize + 1) + 2;
+                break;
 
-            case 1:
-              NS_LOG_LOGIC ("Unknown Option. Drop!");
-              optionLength = 0;
-              isDropped = true;
-              stopProcessing = true;
-              dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
-              break;
+              case 1:
+                NS_LOG_LOGIC ("Unknown Option. Drop!");
+                optionLength = 0;
+                isDropped = true;
+                stopProcessing = true;
+                dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
+                break;
 
-            case 2:
-              NS_LOG_LOGIC ("Unknown Option. Drop!");
-              icmpv6->SendErrorParameterError (malformedPacket, ipv6Header.GetSource (), Icmpv6Header::ICMPV6_UNKNOWN_OPTION, offset + processedSize);
-              optionLength = 0;
-              isDropped = true;
-              stopProcessing = true;
-              dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
-              break;
+              case 2:
+                NS_LOG_LOGIC ("Unknown Option. Drop!");
+                icmpv6->SendErrorParameterError (malformedPacket, ipv6Header.GetSource (), Icmpv6Header::ICMPV6_UNKNOWN_OPTION, offset + processedSize);
+                optionLength = 0;
+                isDropped = true;
+                stopProcessing = true;
+                dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
+                break;
 
-            case 3:
-              NS_LOG_LOGIC ("Unknown Option. Drop!");
+              case 3:
+                NS_LOG_LOGIC ("Unknown Option. Drop!");
 
-              if (!ipv6Header.GetDestination ().IsMulticast ())
-                {
-                  icmpv6->SendErrorParameterError (malformedPacket, ipv6Header.GetSource (), Icmpv6Header::ICMPV6_UNKNOWN_OPTION, offset + processedSize);
-                }
-              optionLength = 0;
-              isDropped = true;
-              stopProcessing = true;
-              dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
-              break;
+                if (!ipv6Header.GetDestination ().IsMulticast ())
+                  {
+                    icmpv6->SendErrorParameterError (malformedPacket, ipv6Header.GetSource (), Icmpv6Header::ICMPV6_UNKNOWN_OPTION, offset + processedSize);
+                  }
+                optionLength = 0;
+                isDropped = true;
+                stopProcessing = true;
+                dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
+                break;
 
-            default:
-              break;
+              default:
+                break;
             }
 
         }
@@ -195,12 +194,10 @@ TypeId Ipv6ExtensionHopByHop::GetTypeId ()
 }
 
 Ipv6ExtensionHopByHop::Ipv6ExtensionHopByHop ()
-{
-}
+{}
 
 Ipv6ExtensionHopByHop::~Ipv6ExtensionHopByHop ()
-{
-}
+{}
 
 uint8_t Ipv6ExtensionHopByHop::GetExtensionNumber () const
 {
@@ -251,12 +248,10 @@ TypeId Ipv6ExtensionDestination::GetTypeId ()
 }
 
 Ipv6ExtensionDestination::Ipv6ExtensionDestination ()
-{
-}
+{}
 
 Ipv6ExtensionDestination::~Ipv6ExtensionDestination ()
-{
-}
+{}
 
 uint8_t Ipv6ExtensionDestination::GetExtensionNumber () const
 {
@@ -313,12 +308,10 @@ TypeId Ipv6ExtensionFragment::GetTypeId ()
 }
 
 Ipv6ExtensionFragment::Ipv6ExtensionFragment ()
-{
-}
+{}
 
 Ipv6ExtensionFragment::~Ipv6ExtensionFragment ()
-{
-}
+{}
 
 void Ipv6ExtensionFragment::DoDispose ()
 {
@@ -597,7 +590,7 @@ void Ipv6ExtensionFragment::HandleFragmentsTimeout (FragmentKey_t fragmentKey,
   Ptr<Fragments> fragments;
 
   MapFragments_t::iterator it = m_fragments.find (fragmentKey);
-  NS_ASSERT_MSG(it != m_fragments.end (), "IPv6 Fragment timeout reached for non-existent fragment");
+  NS_ASSERT_MSG (it != m_fragments.end (), "IPv6 Fragment timeout reached for non-existent fragment");
   fragments = it->second;
 
   Ptr<Packet> packet = fragments->GetPartialPacket ();
@@ -630,7 +623,7 @@ Ipv6ExtensionFragment::FragmentsTimeoutsListI_t Ipv6ExtensionFragment::SetTimeou
   NS_LOG_DEBUG ("Adding timeout at " << (Simulator::Now () + m_fragmentExpirationTimeout).GetSeconds () << " with key " << key.second);
   m_timeoutEventList.emplace_back (Simulator::Now () + m_fragmentExpirationTimeout, key, ipHeader);
 
-  Ipv6ExtensionFragment::FragmentsTimeoutsListI_t iter = --m_timeoutEventList.end();
+  Ipv6ExtensionFragment::FragmentsTimeoutsListI_t iter = --m_timeoutEventList.end ();
 
   return (iter);
 }
@@ -669,12 +662,10 @@ void Ipv6ExtensionFragment::HandleTimeout (void)
 
 Ipv6ExtensionFragment::Fragments::Fragments ()
   : m_moreFragment (0)
-{
-}
+{}
 
 Ipv6ExtensionFragment::Fragments::~Fragments ()
-{
-}
+{}
 
 void Ipv6ExtensionFragment::Fragments::AddFragment (Ptr<Packet> fragment, uint16_t fragmentOffset, bool moreFragment)
 {
@@ -792,12 +783,10 @@ TypeId Ipv6ExtensionRouting::GetTypeId ()
 }
 
 Ipv6ExtensionRouting::Ipv6ExtensionRouting ()
-{
-}
+{}
 
 Ipv6ExtensionRouting::~Ipv6ExtensionRouting ()
-{
-}
+{}
 
 uint8_t Ipv6ExtensionRouting::GetExtensionNumber () const
 {
@@ -884,12 +873,10 @@ TypeId Ipv6ExtensionRoutingDemux::GetTypeId ()
 }
 
 Ipv6ExtensionRoutingDemux::Ipv6ExtensionRoutingDemux ()
-{
-}
+{}
 
 Ipv6ExtensionRoutingDemux::~Ipv6ExtensionRoutingDemux ()
-{
-}
+{}
 
 void Ipv6ExtensionRoutingDemux::DoDispose ()
 {
@@ -948,12 +935,10 @@ TypeId Ipv6ExtensionLooseRouting::GetTypeId ()
 }
 
 Ipv6ExtensionLooseRouting::Ipv6ExtensionLooseRouting ()
-{
-}
+{}
 
 Ipv6ExtensionLooseRouting::~Ipv6ExtensionLooseRouting ()
-{
-}
+{}
 
 uint8_t Ipv6ExtensionLooseRouting::GetTypeRouting () const
 {
@@ -1108,12 +1093,10 @@ TypeId Ipv6ExtensionESP::GetTypeId ()
 }
 
 Ipv6ExtensionESP::Ipv6ExtensionESP ()
-{
-}
+{}
 
 Ipv6ExtensionESP::~Ipv6ExtensionESP ()
-{
-}
+{}
 
 uint8_t Ipv6ExtensionESP::GetExtensionNumber () const
 {
@@ -1150,12 +1133,10 @@ TypeId Ipv6ExtensionAH::GetTypeId ()
 }
 
 Ipv6ExtensionAH::Ipv6ExtensionAH ()
-{
-}
+{}
 
 Ipv6ExtensionAH::~Ipv6ExtensionAH ()
-{
-}
+{}
 
 uint8_t Ipv6ExtensionAH::GetExtensionNumber () const
 {

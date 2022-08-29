@@ -96,7 +96,7 @@ ConstantObssPdAlgorithm::ReceiveHeSigA (HeSigAParameters params)
       const double obssPdLevel = GetObssPdLevel ();
       if (WToDbm (params.rssiW) < obssPdLevel)
         {
-          NS_LOG_DEBUG ("Frame is OBSS and RSSI " << WToDbm(params.rssiW) << " is below OBSS-PD level of " << obssPdLevel << "; reset PHY to IDLE");
+          NS_LOG_DEBUG ("Frame is OBSS and RSSI " << WToDbm (params.rssiW) << " is below OBSS-PD level of " << obssPdLevel << "; reset PHY to IDLE");
           ResetPhy (params);
         }
       else

@@ -40,8 +40,7 @@ LteTestUePhy::LteTestUePhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy
 }
 
 LteTestUePhy::~LteTestUePhy ()
-{
-}
+{}
 
 void
 LteTestUePhy::DoDispose ()

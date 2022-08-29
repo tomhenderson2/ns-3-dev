@@ -79,10 +79,10 @@ class EpcS11SapMme : public EpcS11Sap
 {
 public:
 
- /**
-   * 3GPP TS 29.274 version 8.3.1 Release 8 section 8.28
-   *
-   */
+  /**
+    * 3GPP TS 29.274 version 8.3.1 Release 8 section 8.28
+    *
+    */
   struct BearerContextCreated
   {
 
@@ -140,7 +140,8 @@ public:
   struct ModifyBearerResponseMessage : public GtpcMessage
   {
     /// Cause enumeration
-    enum Cause {
+    enum Cause
+    {
       REQUEST_ACCEPTED = 0,
       REQUEST_ACCEPTED_PARTIALLY,
       REQUEST_REJECTED,
@@ -291,13 +292,11 @@ private:
 template <class C>
 MemberEpcS11SapMme<C>::MemberEpcS11SapMme (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberEpcS11SapMme<C>::MemberEpcS11SapMme ()
-{
-}
+{}
 
 template <class C>
 void MemberEpcS11SapMme<C>::CreateSessionResponse (CreateSessionResponseMessage msg)
@@ -356,13 +355,11 @@ private:
 template <class C>
 MemberEpcS11SapSgw<C>::MemberEpcS11SapSgw (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberEpcS11SapSgw<C>::MemberEpcS11SapSgw ()
-{
-}
+{}
 
 template <class C>
 void MemberEpcS11SapSgw<C>::CreateSessionRequest (CreateSessionRequestMessage msg)

@@ -67,7 +67,8 @@ public:
   /**
    * Route status
    */
-  enum Status_e {
+  enum Status_e
+  {
     RIP_VALID,
     RIP_INVALID,
   };
@@ -199,7 +200,8 @@ public:
   /**
    * Split Horizon strategy type. See \RFC{2453}.
    */
-  enum SplitHorizonType_e {
+  enum SplitHorizonType_e
+  {
     NO_SPLIT_HORIZON,//!< No Split Horizon
     SPLIT_HORIZON,   //!< Split Horizon
     POISON_REVERSE,  //!< Poison Reverse Split Horizon

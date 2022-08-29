@@ -36,8 +36,7 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("YansWifiHelper");
 
 YansWifiChannelHelper::YansWifiChannelHelper ()
-{
-}
+{}
 
 YansWifiChannelHelper
 YansWifiChannelHelper::Default (void)
@@ -147,7 +146,7 @@ YansWifiPhyHelper::SetChannel (std::string channelName)
   m_channel = channel;
 }
 
-std::vector<Ptr<WifiPhy>>
+std::vector<Ptr<WifiPhy> >
 YansWifiPhyHelper::Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const
 {
   Ptr<YansWifiPhy> phy = m_phy.at (0).Create<YansWifiPhy> ();
@@ -167,7 +166,7 @@ YansWifiPhyHelper::Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const
     }
   phy->SetChannel (m_channel);
   phy->SetDevice (device);
-  return std::vector<Ptr<WifiPhy>> ({phy});
+  return std::vector<Ptr<WifiPhy> > ({phy});
 }
 
 } //namespace ns3

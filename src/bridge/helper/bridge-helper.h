@@ -77,6 +77,7 @@ public:
    * \returns A container holding the added net device.
    */
   NetDeviceContainer Install (std::string nodeName, NetDeviceContainer c);
+
 private:
   ObjectFactory m_deviceFactory; //!< Object factory
 };

@@ -34,17 +34,14 @@ NS_OBJECT_ENSURE_REGISTERED (ManagementMessageType);
 
 ManagementMessageType::ManagementMessageType (void)
   : m_type (~0)
-{
-}
+{}
 
 ManagementMessageType::ManagementMessageType (uint8_t type)
   : m_type (type)
-{
-}
+{}
 
 ManagementMessageType::~ManagementMessageType (void)
-{
-}
+{}
 
 void
 ManagementMessageType::SetType (uint8_t type)
@@ -70,9 +67,9 @@ ManagementMessageType::GetTypeId (void)
   static TypeId tid =
     TypeId ("ns3::ManagementMessageType")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<ManagementMessageType> ()
-    ;
+  ;
   return tid;
 }
 
@@ -118,12 +115,10 @@ RngReq::RngReq (void)
     m_reqDlBurstProfile (0),
     m_macAddress (Mac48Address ("00:00:00:00:00:00")),
     m_rangingAnomalies (0)
-{
-}
+{}
 
 RngReq::~RngReq (void)
-{
-}
+{}
 
 void
 RngReq::SetReqDlBurstProfile (uint8_t reqDlBurstProfile)
@@ -172,9 +167,9 @@ RngReq::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RngReq")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<RngReq> ()
-    ;
+  ;
   return tid;
 }
 
@@ -247,12 +242,10 @@ RngRsp::RngRsp (void)
     m_frameNumber (0),
     m_initRangOppNumber (0),
     m_rangSubchnl (0)
-{
-}
+{}
 
 RngRsp::~RngRsp (void)
-{
-}
+{}
 
 void
 RngRsp::SetTimingAdjust (uint32_t timingAdjust)
@@ -433,9 +426,9 @@ RngRsp::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RngRsp")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<RngRsp> ()
-    ;
+  ;
   return tid;
 }
 
@@ -517,8 +510,7 @@ DsaReq::DsaReq (void)
     m_sfid (0),
     m_cid (),
     m_serviceFlow (ServiceFlow::SF_DIRECTION_DOWN)
-{
-}
+{}
 
 DsaReq::DsaReq (ServiceFlow sf)
 {
@@ -527,8 +519,7 @@ DsaReq::DsaReq (ServiceFlow sf)
 }
 
 DsaReq::~DsaReq (void)
-{
-}
+{}
 
 void
 DsaReq::SetTransactionId (uint16_t transactionId)
@@ -578,9 +569,9 @@ DsaReq::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DsaReq")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<DsaReq> ()
-    ;
+  ;
   return tid;
 }
 
@@ -645,12 +636,10 @@ DsaRsp::DsaRsp (void)
     m_confirmationCode (0),
     m_sfid (0),
     m_cid ()
-{
-}
+{}
 
 DsaRsp::~DsaRsp (void)
-{
-}
+{}
 
 void
 DsaRsp::SetTransactionId (uint16_t transactionId)
@@ -723,9 +712,9 @@ DsaRsp::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DsaRsp")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<DsaRsp> ()
-    ;
+  ;
   return tid;
 }
 
@@ -779,12 +768,10 @@ NS_OBJECT_ENSURE_REGISTERED (DsaAck);
 DsaAck::DsaAck (void)
   : m_transactionId (0),
     m_confirmationCode (0)
-{
-}
+{}
 
 DsaAck::~DsaAck (void)
-{
-}
+{}
 
 void
 DsaAck::SetTransactionId (uint16_t transactionId)
@@ -821,9 +808,9 @@ DsaAck::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DsaAck")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<DsaAck> ()
-    ;
+  ;
   return tid;
 }
 

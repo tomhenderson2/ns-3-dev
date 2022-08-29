@@ -100,8 +100,7 @@ TcpVegasTest::TcpVegasTest (uint32_t cWnd,
     m_segmentsAcked (segmentsAcked),
     m_nextTxSeq (nextTxSeq),
     m_lastAckedSeq (lastAckedSeq)
-{
-}
+{}
 
 void
 TcpVegasTest::DoRun ()
@@ -186,8 +185,7 @@ TcpVegasTest::IncreaseWindow (Ptr<TcpVegas> cong)
           m_cWnd = (segCwnd + 1) * m_segmentSize;
         }
       else
-        {
-        }
+        {}
     }
   m_ssThresh = std::max (m_ssThresh, 3 * m_cWnd / 4);
 }

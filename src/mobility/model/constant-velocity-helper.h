@@ -93,6 +93,7 @@ public:
    * Update position, if not paused, from last position and time of last update
    */
   void Update (void) const;
+
 private:
   mutable Time m_lastUpdate; //!< time of last update
   mutable Vector m_position; //!< state variable for current position

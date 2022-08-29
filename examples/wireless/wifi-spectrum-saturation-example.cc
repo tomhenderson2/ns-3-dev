@@ -590,7 +590,7 @@ int main (int argc, char *argv[])
           apDevice = wifi.Install (spectrumPhy, mac, wifiApNode);
         }
 
-     if ((i <= 7) || (i > 31 && i <= 39))
+      if ((i <= 7) || (i > 31 && i <= 39))
         {
           Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/ShortGuardIntervalSupported", BooleanValue (false));
         }

@@ -212,12 +212,10 @@ LenaPfFfMacSchedulerTestCase1::LenaPfFfMacSchedulerTestCase1 (uint16_t nUser, do
     m_thrRefDl (thrRefDl),
     m_thrRefUl (thrRefUl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaPfFfMacSchedulerTestCase1::~LenaPfFfMacSchedulerTestCase1 ()
-{
-}
+{}
 
 void
 LenaPfFfMacSchedulerTestCase1::DoRun (void)
@@ -365,7 +363,7 @@ std::string
 LenaPfFfMacSchedulerTestCase2::BuildNameString (uint16_t nUser, std::vector<double> dist)
 {
   std::ostringstream oss;
-  oss << "distances (m) = [ " ;
+  oss << "distances (m) = [ ";
   for (std::vector<double>::iterator it = dist.begin (); it != dist.end (); ++it)
     {
       oss << *it << " ";
@@ -382,12 +380,10 @@ LenaPfFfMacSchedulerTestCase2::LenaPfFfMacSchedulerTestCase2 (std::vector<double
     m_estThrPfDl (estThrPfDl),
     m_estThrPfUl (estThrPfUl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaPfFfMacSchedulerTestCase2::~LenaPfFfMacSchedulerTestCase2 ()
-{
-}
+{}
 
 void
 LenaPfFfMacSchedulerTestCase2::DoRun (void)

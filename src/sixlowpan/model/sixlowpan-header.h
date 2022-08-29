@@ -830,10 +830,10 @@ public:
    */
   const uint8_t* GetDstInlinePart (void) const;
 
-   /**
-   * \brief Set the SrcContextId.
-   * \param [in] srcContextId Valid values are [0:15].
-   */
+  /**
+  * \brief Set the SrcContextId.
+  * \param [in] srcContextId Valid values are [0:15].
+  */
   void SetSrcContextId (uint8_t srcContextId);
 
   /**

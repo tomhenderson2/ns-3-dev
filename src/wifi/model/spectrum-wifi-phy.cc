@@ -348,7 +348,7 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
     {
       NS_LOG_INFO ("Received signal too weak to process: " << WToDbm (totalRxPowerW) << " dBm");
       m_interference->Add (wifiRxParams->ppdu, wifiRxParams->ppdu->GetTxVector (), rxDuration,
-                          rxPowerW);
+                           rxPowerW);
       SwitchMaybeToCcaBusy (nullptr);
       return;
     }
@@ -360,15 +360,15 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
       // if the channel width is a multiple of 20 MHz, then we consider the primary20 channel
       uint16_t width = (GetChannelWidth () % 20 == 0 ? 20 : GetChannelWidth ());
       uint16_t p20MinFreq =
-          GetOperatingChannel ().GetPrimaryChannelCenterFrequency (width) - width / 2;
+        GetOperatingChannel ().GetPrimaryChannelCenterFrequency (width) - width / 2;
       uint16_t p20MaxFreq =
-          GetOperatingChannel ().GetPrimaryChannelCenterFrequency (width) + width / 2;
+        GetOperatingChannel ().GetPrimaryChannelCenterFrequency (width) + width / 2;
 
       if (!wifiRxParams->ppdu->CanBeReceived (p20MinFreq, p20MaxFreq))
         {
           NS_LOG_INFO ("Cannot receive the PPDU, consider it as interference");
           m_interference->Add (wifiRxParams->ppdu, wifiRxParams->ppdu->GetTxVector (),
-                              rxDuration, rxPowerW);
+                               rxDuration, rxPowerW);
           SwitchMaybeToCcaBusy (wifiRxParams->ppdu);
           return;
         }
@@ -427,34 +427,34 @@ SpectrumWifiPhy::GetBandBandwidth (void) const
   uint32_t bandBandwidth = 0;
   switch (GetStandard ())
     {
-    case WIFI_STANDARD_80211a:
-    case WIFI_STANDARD_80211g:
-    case WIFI_STANDARD_80211b:
-    case WIFI_STANDARD_80211n:
-    case WIFI_STANDARD_80211ac:
-      // Use OFDM subcarrier width of 312.5 KHz as band granularity
-      bandBandwidth = 312500;
-      break;
-    case WIFI_STANDARD_80211p:
-      if (GetChannelWidth () == 5)
-        {
-          // Use OFDM subcarrier width of 78.125 KHz as band granularity
-          bandBandwidth = 78125;
-        }
-      else
-        {
-          // Use OFDM subcarrier width of 156.25 KHz as band granularity
-          bandBandwidth = 156250;
-        }
-      break;
-    case WIFI_STANDARD_80211ax:
-    case WIFI_STANDARD_80211be:
-      // Use OFDM subcarrier width of 78.125 KHz as band granularity
-      bandBandwidth = 78125;
-      break;
-    default:
-      NS_FATAL_ERROR ("Standard unknown: " << GetStandard ());
-      break;
+      case WIFI_STANDARD_80211a:
+      case WIFI_STANDARD_80211g:
+      case WIFI_STANDARD_80211b:
+      case WIFI_STANDARD_80211n:
+      case WIFI_STANDARD_80211ac:
+        // Use OFDM subcarrier width of 312.5 KHz as band granularity
+        bandBandwidth = 312500;
+        break;
+      case WIFI_STANDARD_80211p:
+        if (GetChannelWidth () == 5)
+          {
+            // Use OFDM subcarrier width of 78.125 KHz as band granularity
+            bandBandwidth = 78125;
+          }
+        else
+          {
+            // Use OFDM subcarrier width of 156.25 KHz as band granularity
+            bandBandwidth = 156250;
+          }
+        break;
+      case WIFI_STANDARD_80211ax:
+      case WIFI_STANDARD_80211be:
+        // Use OFDM subcarrier width of 78.125 KHz as band granularity
+        bandBandwidth = 78125;
+        break;
+      default:
+        NS_FATAL_ERROR ("Standard unknown: " << GetStandard ());
+        break;
     }
   return bandBandwidth;
 }
@@ -515,21 +515,21 @@ SpectrumWifiPhy::ConvertHeRuSubcarriers (uint16_t bandWidth, uint16_t guardBandw
   uint32_t centerFrequencyIndex = 0;
   switch (bandWidth)
     {
-    case 20:
-      centerFrequencyIndex = (nGuardBands / 2) + 6 + 122;
-      break;
-    case 40:
-      centerFrequencyIndex = (nGuardBands / 2) + 12 + 244;
-      break;
-    case 80:
-      centerFrequencyIndex = (nGuardBands / 2) + 12 + 500;
-      break;
-    case 160:
-      centerFrequencyIndex = (nGuardBands / 2) + 12 + 1012;
-      break;
-    default:
-      NS_FATAL_ERROR ("ChannelWidth " << bandWidth << " unsupported");
-      break;
+      case 20:
+        centerFrequencyIndex = (nGuardBands / 2) + 6 + 122;
+        break;
+      case 40:
+        centerFrequencyIndex = (nGuardBands / 2) + 12 + 244;
+        break;
+      case 80:
+        centerFrequencyIndex = (nGuardBands / 2) + 12 + 500;
+        break;
+      case 160:
+        centerFrequencyIndex = (nGuardBands / 2) + 12 + 1012;
+        break;
+      default:
+        NS_FATAL_ERROR ("ChannelWidth " << bandWidth << " unsupported");
+        break;
     }
 
   size_t numBandsInBand = static_cast<size_t> (bandWidth * 1e6 / GetBandBandwidth ());

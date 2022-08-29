@@ -153,8 +153,7 @@ EpcTftClassifierTestCase::EpcTftClassifierTestCase (Ptr<EpcTftClassifier> c,
 }
 
 EpcTftClassifierTestCase::~EpcTftClassifierTestCase ()
-{
-}
+{}
 
 std::string
 EpcTftClassifierTestCase::BuildNameString (Ptr<EpcTftClassifier> c,

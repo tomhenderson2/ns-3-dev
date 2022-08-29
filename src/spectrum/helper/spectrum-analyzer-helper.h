@@ -139,7 +139,6 @@ public:
    */
   NetDeviceContainer Install (std::string nodeName) const;
 
-
 private:
   ObjectFactory m_phy;      //!< Object factory for the phy objects
   ObjectFactory m_device;   //!< Object factory for the NetDevice objects

@@ -29,8 +29,7 @@ BasicEnergySourceHelper::BasicEnergySourceHelper ()
 }
 
 BasicEnergySourceHelper::~BasicEnergySourceHelper ()
-{
-}
+{}
 
 void
 BasicEnergySourceHelper::Set (std::string name, const AttributeValue &v)

@@ -37,8 +37,7 @@ namespace ns3 {
 
 
 SixLowPanDispatch::SixLowPanDispatch ()
-{
-}
+{}
 
 
 SixLowPanDispatch::Dispatch_e
@@ -101,8 +100,7 @@ NS_OBJECT_ENSURE_REGISTERED (SixLowPanHc1);
 
 SixLowPanHc1::SixLowPanHc1 ()
   : m_hopLimit (0)
-{
-}
+{}
 
 TypeId SixLowPanHc1::GetTypeId (void)
 {
@@ -140,31 +138,31 @@ uint32_t SixLowPanHc1::GetSerializedSize () const
 
   switch (m_srcCompression)
     {
-    case HC1_PIII:
-      serializedSize += 16;
-      break;
-    case HC1_PIIC:
-      serializedSize += 8;
-      break;
-    case HC1_PCII:
-      serializedSize += 8;
-      break;
-    case HC1_PCIC:
-      break;
+      case HC1_PIII:
+        serializedSize += 16;
+        break;
+      case HC1_PIIC:
+        serializedSize += 8;
+        break;
+      case HC1_PCII:
+        serializedSize += 8;
+        break;
+      case HC1_PCIC:
+        break;
     }
   switch (m_dstCompression)
     {
-    case HC1_PIII:
-      serializedSize += 16;
-      break;
-    case HC1_PIIC:
-      serializedSize += 8;
-      break;
-    case HC1_PCII:
-      serializedSize += 8;
-      break;
-    case HC1_PCIC:
-      break;
+      case HC1_PIII:
+        serializedSize += 16;
+        break;
+      case HC1_PIIC:
+        serializedSize += 8;
+        break;
+      case HC1_PCII:
+        serializedSize += 8;
+        break;
+      case HC1_PCIC:
+        break;
     }
 
   if (m_tcflCompression == false )
@@ -199,57 +197,57 @@ void SixLowPanHc1::Serialize (Buffer::Iterator start) const
   i.WriteU8 (m_hopLimit);
   switch (m_srcCompression)
     {
-    case HC1_PIII:
-      for ( int j = 0; j < 8; j++ )
-        {
-          i.WriteU8 (m_srcPrefix[j]);
-        }
-      for ( int j = 0; j < 8; j++ )
-        {
-          i.WriteU8 (m_srcInterface[j]);
-        }
-      break;
-    case HC1_PIIC:
-      for ( int j = 0; j < 8; j++ )
-        {
-          i.WriteU8 (m_srcPrefix[j]);
-        }
-      break;
-    case HC1_PCII:
-      for ( int j = 0; j < 8; j++ )
-        {
-          i.WriteU8 (m_srcInterface[j]);
-        }
-      break;
-    case HC1_PCIC:
-      break;
+      case HC1_PIII:
+        for ( int j = 0; j < 8; j++ )
+          {
+            i.WriteU8 (m_srcPrefix[j]);
+          }
+        for ( int j = 0; j < 8; j++ )
+          {
+            i.WriteU8 (m_srcInterface[j]);
+          }
+        break;
+      case HC1_PIIC:
+        for ( int j = 0; j < 8; j++ )
+          {
+            i.WriteU8 (m_srcPrefix[j]);
+          }
+        break;
+      case HC1_PCII:
+        for ( int j = 0; j < 8; j++ )
+          {
+            i.WriteU8 (m_srcInterface[j]);
+          }
+        break;
+      case HC1_PCIC:
+        break;
     }
   switch (m_dstCompression)
     {
-    case HC1_PIII:
-      for ( int j = 0; j < 8; j++ )
-        {
-          i.WriteU8 (m_dstPrefix[j]);
-        }
-      for ( int j = 0; j < 8; j++ )
-        {
-          i.WriteU8 (m_dstInterface[j]);
-        }
-      break;
-    case HC1_PIIC:
-      for ( int j = 0; j < 8; j++ )
-        {
-          i.WriteU8 (m_dstPrefix[j]);
-        }
-      break;
-    case HC1_PCII:
-      for ( int j = 0; j < 8; j++ )
-        {
-          i.WriteU8 (m_dstInterface[j]);
-        }
-      break;
-    case HC1_PCIC:
-      break;
+      case HC1_PIII:
+        for ( int j = 0; j < 8; j++ )
+          {
+            i.WriteU8 (m_dstPrefix[j]);
+          }
+        for ( int j = 0; j < 8; j++ )
+          {
+            i.WriteU8 (m_dstInterface[j]);
+          }
+        break;
+      case HC1_PIIC:
+        for ( int j = 0; j < 8; j++ )
+          {
+            i.WriteU8 (m_dstPrefix[j]);
+          }
+        break;
+      case HC1_PCII:
+        for ( int j = 0; j < 8; j++ )
+          {
+            i.WriteU8 (m_dstInterface[j]);
+          }
+        break;
+      case HC1_PCIC:
+        break;
     }
 
   if ( m_tcflCompression == false )
@@ -293,63 +291,63 @@ uint32_t SixLowPanHc1::Deserialize (Buffer::Iterator start)
 
   switch (m_srcCompression)
     {
-    case HC1_PIII:
-      for ( int j = 0; j < 8; j++)
-        {
-          m_srcPrefix[j] = i.ReadU8 ();
-        }
-      for ( int j = 0; j < 8; j++)
-        {
-          m_srcInterface[j] = i.ReadU8 ();
-        }
-      serializedSize += 16;
-      break;
-    case HC1_PIIC:
-      for ( int j = 0; j < 8; j++)
-        {
-          m_srcPrefix[j] = i.ReadU8 ();
-        }
-      serializedSize += 8;
-      break;
-    case HC1_PCII:
-      for ( int j = 0; j < 8; j++)
-        {
-          m_srcInterface[j] = i.ReadU8 ();
-        }
-      serializedSize += 8;
-      break;
-    case HC1_PCIC:
-      break;
+      case HC1_PIII:
+        for ( int j = 0; j < 8; j++)
+          {
+            m_srcPrefix[j] = i.ReadU8 ();
+          }
+        for ( int j = 0; j < 8; j++)
+          {
+            m_srcInterface[j] = i.ReadU8 ();
+          }
+        serializedSize += 16;
+        break;
+      case HC1_PIIC:
+        for ( int j = 0; j < 8; j++)
+          {
+            m_srcPrefix[j] = i.ReadU8 ();
+          }
+        serializedSize += 8;
+        break;
+      case HC1_PCII:
+        for ( int j = 0; j < 8; j++)
+          {
+            m_srcInterface[j] = i.ReadU8 ();
+          }
+        serializedSize += 8;
+        break;
+      case HC1_PCIC:
+        break;
     }
   switch (m_dstCompression)
     {
-    case HC1_PIII:
-      for ( int j = 0; j < 8; j++)
-        {
-          m_dstPrefix[j] = i.ReadU8 ();
-        }
-      for ( int j = 0; j < 8; j++)
-        {
-          m_dstInterface[j] = i.ReadU8 ();
-        }
-      serializedSize += 16;
-      break;
-    case HC1_PIIC:
-      for ( int j = 0; j < 8; j++)
-        {
-          m_dstPrefix[j] = i.ReadU8 ();
-        }
-      serializedSize += 8;
-      break;
-    case HC1_PCII:
-      for ( int j = 0; j < 8; j++)
-        {
-          m_dstInterface[j] = i.ReadU8 ();
-        }
-      serializedSize += 8;
-      break;
-    case HC1_PCIC:
-      break;
+      case HC1_PIII:
+        for ( int j = 0; j < 8; j++)
+          {
+            m_dstPrefix[j] = i.ReadU8 ();
+          }
+        for ( int j = 0; j < 8; j++)
+          {
+            m_dstInterface[j] = i.ReadU8 ();
+          }
+        serializedSize += 16;
+        break;
+      case HC1_PIIC:
+        for ( int j = 0; j < 8; j++)
+          {
+            m_dstPrefix[j] = i.ReadU8 ();
+          }
+        serializedSize += 8;
+        break;
+      case HC1_PCII:
+        for ( int j = 0; j < 8; j++)
+          {
+            m_dstInterface[j] = i.ReadU8 ();
+          }
+        serializedSize += 8;
+        break;
+      case HC1_PCIC:
+        break;
     }
 
   if ( m_tcflCompression == false )
@@ -365,19 +363,19 @@ uint32_t SixLowPanHc1::Deserialize (Buffer::Iterator start)
 
   switch ( m_nextHeaderCompression )
     {
-    case HC1_NC:
-      m_nextHeader = i.ReadU8 ();
-      serializedSize++;
-      break;
-    case HC1_TCP:
-      m_nextHeader = Ipv6Header::IPV6_TCP;
-      break;
-    case HC1_UDP:
-      m_nextHeader = Ipv6Header::IPV6_UDP;
-      break;
-    case HC1_ICMP:
-      m_nextHeader = Ipv6Header::IPV6_ICMPV6;
-      break;
+      case HC1_NC:
+        m_nextHeader = i.ReadU8 ();
+        serializedSize++;
+        break;
+      case HC1_TCP:
+        m_nextHeader = Ipv6Header::IPV6_TCP;
+        break;
+      case HC1_UDP:
+        m_nextHeader = Ipv6Header::IPV6_UDP;
+        break;
+      case HC1_ICMP:
+        m_nextHeader = Ipv6Header::IPV6_ICMPV6;
+        break;
     }
 
   NS_ASSERT_MSG ( m_hc2HeaderPresent != true, "Can not compress HC2, exiting. Very sorry." );
@@ -482,18 +480,18 @@ void SixLowPanHc1::SetNextHeader (uint8_t nextHeader)
 
   switch (m_nextHeader)
     {
-    case Ipv6Header::IPV6_UDP:
-      m_nextHeaderCompression = HC1_UDP;
-      break;
-    case Ipv6Header::IPV6_TCP:
-      m_nextHeaderCompression = HC1_TCP;
-      break;
-    case Ipv6Header::IPV6_ICMPV6:
-      m_nextHeaderCompression = HC1_ICMP;
-      break;
-    default:
-      m_nextHeaderCompression = HC1_NC;
-      break;
+      case Ipv6Header::IPV6_UDP:
+        m_nextHeaderCompression = HC1_UDP;
+        break;
+      case Ipv6Header::IPV6_TCP:
+        m_nextHeaderCompression = HC1_TCP;
+        break;
+      case Ipv6Header::IPV6_ICMPV6:
+        m_nextHeaderCompression = HC1_ICMP;
+        break;
+      default:
+        m_nextHeaderCompression = HC1_NC;
+        break;
     }
 }
 
@@ -548,9 +546,8 @@ NS_OBJECT_ENSURE_REGISTERED (SixLowPanFrag1);
 
 SixLowPanFrag1::SixLowPanFrag1 ()
   : m_datagramSize (0),
-  m_datagramTag (0)
-{
-}
+    m_datagramTag (0)
+{}
 
 TypeId SixLowPanFrag1::GetTypeId (void)
 {
@@ -635,10 +632,9 @@ NS_OBJECT_ENSURE_REGISTERED (SixLowPanFragN);
 
 SixLowPanFragN::SixLowPanFragN ()
   : m_datagramSize (0),
-  m_datagramTag (0),
-  m_datagramOffset (0)
-{
-}
+    m_datagramTag (0),
+    m_datagramOffset (0)
+{}
 /*
  * SixLowPanFragmentOffset
  */
@@ -736,8 +732,7 @@ std::ostream & operator << (std::ostream & os, const SixLowPanFragN & h)
 NS_OBJECT_ENSURE_REGISTERED (SixLowPanIpv6);
 
 SixLowPanIpv6::SixLowPanIpv6 ()
-{
-}
+{}
 
 TypeId SixLowPanIpv6::GetTypeId (void)
 {
@@ -822,36 +817,36 @@ void SixLowPanIphc::Print (std::ostream & os) const
 {
   switch ( GetTf () )
     {
-    case TF_FULL:
-      os << "TF_FULL(" << +m_ecn << ", " << +m_dscp << ", " << m_flowLabel << ")";
-      break;
-    case TF_DSCP_ELIDED:
-      os << "TF_DSCP_ELIDED(" << +m_ecn << ", " << m_flowLabel << ")";
-      break;
-    case TF_FL_ELIDED:
-      os << "TF_FL_ELIDED(" << +m_ecn << ", " << +m_dscp << ")";
-      break;
-    default:
-      os << "TF_ELIDED";
-      break;
+      case TF_FULL:
+        os << "TF_FULL(" << +m_ecn << ", " << +m_dscp << ", " << m_flowLabel << ")";
+        break;
+      case TF_DSCP_ELIDED:
+        os << "TF_DSCP_ELIDED(" << +m_ecn << ", " << m_flowLabel << ")";
+        break;
+      case TF_FL_ELIDED:
+        os << "TF_FL_ELIDED(" << +m_ecn << ", " << +m_dscp << ")";
+        break;
+      default:
+        os << "TF_ELIDED";
+        break;
     }
 
   GetNh () ? os << " NH(1)" : os << " NH(0)";
 
   switch ( GetHlim () )
     {
-    case HLIM_INLINE:
-      os << " HLIM_INLINE(" << +m_hopLimit << ")";
-      break;
-    case HLIM_COMPR_1:
-      os << " HLIM_COMPR_1(1)";
-      break;
-    case HLIM_COMPR_64:
-      os << " HLIM_COMPR_64(64)";
-      break;
-    default:
-      os << " HLIM_COMPR_255(255)";
-      break;
+      case HLIM_INLINE:
+        os << " HLIM_INLINE(" << +m_hopLimit << ")";
+        break;
+      case HLIM_COMPR_1:
+        os << " HLIM_COMPR_1(1)";
+        break;
+      case HLIM_COMPR_64:
+        os << " HLIM_COMPR_64(64)";
+        break;
+      default:
+        os << " HLIM_COMPR_255(255)";
+        break;
     }
 
   GetCid () ? os << " CID(" << +m_srcdstContextId << ")" : os << " CID(0)";
@@ -874,17 +869,17 @@ uint32_t SixLowPanIphc::GetSerializedSize () const
     }
   switch ( GetTf () )
     {
-    case TF_FULL:
-      serializedSize += 4;
-      break;
-    case TF_DSCP_ELIDED:
-      serializedSize += 3;
-      break;
-    case TF_FL_ELIDED:
-      serializedSize++;
-      break;
-    default:
-      break;
+      case TF_FULL:
+        serializedSize += 4;
+        break;
+      case TF_DSCP_ELIDED:
+        serializedSize += 3;
+        break;
+      case TF_FL_ELIDED:
+        serializedSize++;
+        break;
+      default:
+        break;
     }
   if ( GetNh () == false )
     {
@@ -896,76 +891,76 @@ uint32_t SixLowPanIphc::GetSerializedSize () const
     }
   switch (GetSam () )
     {
-    case HC_INLINE:
-      if ( GetSac () == false )
-        {
-          serializedSize += 16;
-        }
-      break;
-    case HC_COMPR_64:
-      serializedSize += 8;
-      break;
-    case HC_COMPR_16:
-      serializedSize += 2;
-      break;
-    case HC_COMPR_0:
-    default:
-      break;
+      case HC_INLINE:
+        if ( GetSac () == false )
+          {
+            serializedSize += 16;
+          }
+        break;
+      case HC_COMPR_64:
+        serializedSize += 8;
+        break;
+      case HC_COMPR_16:
+        serializedSize += 2;
+        break;
+      case HC_COMPR_0:
+      default:
+        break;
     }
   if ( GetM () == false)
     {
       switch (GetDam () )
         {
-        case HC_INLINE:
-          if ( GetDac () == false )
-            {
-              serializedSize += 16;
-            }
-          break;
-        case HC_COMPR_64:
-          serializedSize += 8;
-          break;
-        case HC_COMPR_16:
-          serializedSize += 2;
-          break;
-        case HC_COMPR_0:
-        default:
-          break;
+          case HC_INLINE:
+            if ( GetDac () == false )
+              {
+                serializedSize += 16;
+              }
+            break;
+          case HC_COMPR_64:
+            serializedSize += 8;
+            break;
+          case HC_COMPR_16:
+            serializedSize += 2;
+            break;
+          case HC_COMPR_0:
+          default:
+            break;
         }
     }
   else
     {
       switch (GetDam () )
         {
-        case HC_INLINE:
-          if ( GetDac () == false )
-            {
-              serializedSize += 16;
-            }
-          else
-            {
-              serializedSize += 6;
-            }
-          break;
-        case HC_COMPR_64:
-          if ( GetDac () == false )
-            {
-              serializedSize += 6;
-            }
-          break;
-        case HC_COMPR_16:
-          if ( GetDac () == false )
-            {
-              serializedSize += 4;
-            }
-          break;
-        case HC_COMPR_0:
-        default:
-          if ( GetDac () == false )
-            {
-              serializedSize++;
-            }
-          break;
+          case HC_INLINE:
+            if ( GetDac () == false )
+              {
+                serializedSize += 16;
+              }
+            else
+              {
+                serializedSize += 6;
+              }
+            break;
+          case HC_COMPR_64:
+            if ( GetDac () == false )
+              {
+                serializedSize += 6;
+              }
+            break;
+          case HC_COMPR_16:
+            if ( GetDac () == false )
+              {
+                serializedSize += 4;
+              }
+            break;
+          case HC_COMPR_0:
+          default:
+            if ( GetDac () == false )
+              {
+                serializedSize++;
+              }
+            break;
         }
     }
 
@@ -988,30 +983,30 @@ void SixLowPanIphc::Serialize (Buffer::Iterator start) const
   switch ( GetTf () )
     {
       uint8_t temp;
-    case TF_FULL:
-      temp = (m_ecn << 6) | m_dscp;
-      i.WriteU8 (temp);
-      temp = m_flowLabel >> 16;
-      i.WriteU8 (temp);
-      temp = (m_flowLabel >> 8) & 0xff;
-      i.WriteU8 (temp);
-      temp = m_flowLabel & 0xff;
-      i.WriteU8 (temp);
-      break;
-    case TF_DSCP_ELIDED:
-      temp = (m_ecn << 6) | (m_flowLabel >> 16 );
-      i.WriteU8 (temp);
-      temp = (m_flowLabel >> 8) & 0xff;
-      i.WriteU8 (temp);
-      temp = m_flowLabel & 0xff;
-      i.WriteU8 (temp);
-      break;
-    case TF_FL_ELIDED:
-      temp = (m_ecn << 6) | m_dscp;
-      i.WriteU8 (temp);
-      break;
-    default:
-      break;
+      case TF_FULL:
+        temp = (m_ecn << 6) | m_dscp;
+        i.WriteU8 (temp);
+        temp = m_flowLabel >> 16;
+        i.WriteU8 (temp);
+        temp = (m_flowLabel >> 8) & 0xff;
+        i.WriteU8 (temp);
+        temp = m_flowLabel & 0xff;
+        i.WriteU8 (temp);
+        break;
+      case TF_DSCP_ELIDED:
+        temp = (m_ecn << 6) | (m_flowLabel >> 16 );
+        i.WriteU8 (temp);
+        temp = (m_flowLabel >> 8) & 0xff;
+        i.WriteU8 (temp);
+        temp = m_flowLabel & 0xff;
+        i.WriteU8 (temp);
+        break;
+      case TF_FL_ELIDED:
+        temp = (m_ecn << 6) | m_dscp;
+        i.WriteU8 (temp);
+        break;
+      default:
+        break;
     }
   // Next Header
   if ( GetNh () == false )
@@ -1026,21 +1021,21 @@ void SixLowPanIphc::Serialize (Buffer::Iterator start) const
   // Source Address
   switch (GetSam () )
     {
-    case HC_INLINE:
-      if ( GetSac () == false )
-        {
-          i.Write (m_srcInlinePart, 16);
-        }
-      break;
-    case HC_COMPR_64:
-      i.Write (m_srcInlinePart, 8);
-      break;
-    case HC_COMPR_16:
-      i.Write (m_srcInlinePart, 2);
-      break;
-    case HC_COMPR_0:
-    default:
-      break;
+      case HC_INLINE:
+        if ( GetSac () == false )
+          {
+            i.Write (m_srcInlinePart, 16);
+          }
+        break;
+      case HC_COMPR_64:
+        i.Write (m_srcInlinePart, 8);
+        break;
+      case HC_COMPR_16:
+        i.Write (m_srcInlinePart, 2);
+        break;
+      case HC_COMPR_0:
+      default:
+        break;
     }
   // Destination Address
   if ( GetM () == false)
@@ -1048,18 +1043,18 @@ void SixLowPanIphc::Serialize (Buffer::Iterator start) const
       // unicast
       switch (GetDam () )
         {
-        case HC_INLINE:
-          i.Write (m_dstInlinePart, 16);
-          break;
-        case HC_COMPR_64:
-          i.Write (m_dstInlinePart, 8);
-          break;
-        case HC_COMPR_16:
-          i.Write (m_dstInlinePart, 2);
-          break;
-        case HC_COMPR_0:
-        default:
-          break;
+          case HC_INLINE:
+            i.Write (m_dstInlinePart, 16);
+            break;
+          case HC_COMPR_64:
+            i.Write (m_dstInlinePart, 8);
+            break;
+          case HC_COMPR_16:
+            i.Write (m_dstInlinePart, 2);
+            break;
+          case HC_COMPR_0:
+          default:
+            break;
         }
     }
   else
@@ -1067,20 +1062,20 @@ void SixLowPanIphc::Serialize (Buffer::Iterator start) const
       // multicast
       switch (GetDam () )
         {
-        case HC_INLINE:
-          i.Write (m_dstInlinePart, 16);
-          break;
-        case HC_COMPR_64:
-          i.Write (m_dstInlinePart, 6);
-          break;
-        case HC_COMPR_16:
-          i.Write (m_dstInlinePart, 4);
-          break;
-        case HC_COMPR_0:
-          i.Write (m_dstInlinePart, 1);
-          break;
-       default:
-          break;
+          case HC_INLINE:
+            i.Write (m_dstInlinePart, 16);
+            break;
+          case HC_COMPR_64:
+            i.Write (m_dstInlinePart, 6);
+            break;
+          case HC_COMPR_16:
+            i.Write (m_dstInlinePart, 4);
+            break;
+          case HC_COMPR_0:
+            i.Write (m_dstInlinePart, 1);
+            break;
+          default:
+            break;
         }
     }
 }
@@ -1103,33 +1098,33 @@ uint32_t SixLowPanIphc::Deserialize (Buffer::Iterator start)
   switch ( GetTf () )
     {
       uint8_t temp;
-    case TF_FULL:
-      temp = i.ReadU8 ();
-      m_ecn = temp >> 6;
-      m_dscp = temp & 0x3F;
-      temp = i.ReadU8 ();
-      m_flowLabel = temp;
-      temp = i.ReadU8 ();
-      m_flowLabel = (m_flowLabel << 8) | temp;
-      temp = i.ReadU8 ();
-      m_flowLabel = (m_flowLabel << 8) | temp;
-      break;
-    case TF_DSCP_ELIDED:
-      temp = i.ReadU8 ();
-      m_ecn = temp >> 6;
-      m_flowLabel = temp & 0x3F;
-      temp = i.ReadU8 ();
-      m_flowLabel = (m_flowLabel << 8) | temp;
-      temp = i.ReadU8 ();
-      m_flowLabel = (m_flowLabel << 8) | temp;
-      break;
-    case TF_FL_ELIDED:
-      temp = i.ReadU8 ();
-      m_ecn = temp >> 6;
-      m_dscp = temp & 0x3F;
-      break;
-    default:
-      break;
+      case TF_FULL:
+        temp = i.ReadU8 ();
+        m_ecn = temp >> 6;
+        m_dscp = temp & 0x3F;
+        temp = i.ReadU8 ();
+        m_flowLabel = temp;
+        temp = i.ReadU8 ();
+        m_flowLabel = (m_flowLabel << 8) | temp;
+        temp = i.ReadU8 ();
+        m_flowLabel = (m_flowLabel << 8) | temp;
+        break;
+      case TF_DSCP_ELIDED:
+        temp = i.ReadU8 ();
+        m_ecn = temp >> 6;
+        m_flowLabel = temp & 0x3F;
+        temp = i.ReadU8 ();
+        m_flowLabel = (m_flowLabel << 8) | temp;
+        temp = i.ReadU8 ();
+        m_flowLabel = (m_flowLabel << 8) | temp;
+        break;
+      case TF_FL_ELIDED:
+        temp = i.ReadU8 ();
+        m_ecn = temp >> 6;
+        m_dscp = temp & 0x3F;
+        break;
+      default:
+        break;
     }
   // Next Header
   if ( GetNh () == false )
@@ -1139,40 +1134,40 @@ uint32_t SixLowPanIphc::Deserialize (Buffer::Iterator start)
   // Hop Limit
   switch ( GetHlim () )
     {
-    case HLIM_INLINE:
-      m_hopLimit = i.ReadU8 ();
-      break;
-    case HLIM_COMPR_1:
-      m_hopLimit = 1;
-      break;
-    case HLIM_COMPR_64:
-      m_hopLimit = 64;
-      break;
-    case HLIM_COMPR_255:
-    default:
-      m_hopLimit = 255;
-      break;
+      case HLIM_INLINE:
+        m_hopLimit = i.ReadU8 ();
+        break;
+      case HLIM_COMPR_1:
+        m_hopLimit = 1;
+        break;
+      case HLIM_COMPR_64:
+        m_hopLimit = 64;
+        break;
+      case HLIM_COMPR_255:
+      default:
+        m_hopLimit = 255;
+        break;
 
     }
   // Source Address
   memset (m_srcInlinePart, 0x00, sizeof (m_srcInlinePart));
   switch (GetSam () )
     {
-    case HC_INLINE:
-      if ( GetSac () == false )
-        {
-          i.Read (m_srcInlinePart, 16);
-        }
-      break;
-    case HC_COMPR_64:
-      i.Read (m_srcInlinePart, 8);
-      break;
-    case HC_COMPR_16:
-      i.Read (m_srcInlinePart, 2);
-      break;
-    case HC_COMPR_0:
-    default:
-      break;
+      case HC_INLINE:
+        if ( GetSac () == false )
+          {
+            i.Read (m_srcInlinePart, 16);
+          }
+        break;
+      case HC_COMPR_64:
+        i.Read (m_srcInlinePart, 8);
+        break;
+      case HC_COMPR_16:
+        i.Read (m_srcInlinePart, 2);
+        break;
+      case HC_COMPR_0:
+      default:
+        break;
     }
 
   // Destination Address
@@ -1182,18 +1177,18 @@ uint32_t SixLowPanIphc::Deserialize (Buffer::Iterator start)
       // unicast
       switch (GetDam () )
         {
-        case HC_INLINE:
-          i.Read (m_dstInlinePart, 16);
-          break;
-        case HC_COMPR_64:
-          i.Read (m_dstInlinePart, 8);
-          break;
-        case HC_COMPR_16:
-          i.Read (m_dstInlinePart, 2);
-          break;
-        case HC_COMPR_0:
-        default:
-          break;
+          case HC_INLINE:
+            i.Read (m_dstInlinePart, 16);
+            break;
+          case HC_COMPR_64:
+            i.Read (m_dstInlinePart, 8);
+            break;
+          case HC_COMPR_16:
+            i.Read (m_dstInlinePart, 2);
+            break;
+          case HC_COMPR_0:
+          default:
+            break;
         }
     }
   else
@@ -1201,20 +1196,20 @@ uint32_t SixLowPanIphc::Deserialize (Buffer::Iterator start)
       // multicast
       switch (GetDam () )
         {
-        case HC_INLINE:
-          i.Read (m_dstInlinePart, 16);
-          break;
-        case HC_COMPR_64:
-          i.Read (m_dstInlinePart, 6);
-          break;
-        case HC_COMPR_16:
-          i.Read (m_dstInlinePart, 4);
-          break;
-        case HC_COMPR_0:
-          i.Read (m_dstInlinePart, 1);
-          break;
-        default:
-          break;
+          case HC_INLINE:
+            i.Read (m_dstInlinePart, 16);
+            break;
+          case HC_COMPR_64:
+            i.Read (m_dstInlinePart, 6);
+            break;
+          case HC_COMPR_16:
+            i.Read (m_dstInlinePart, 4);
+            break;
+          case HC_COMPR_0:
+            i.Read (m_dstInlinePart, 1);
+            break;
+          default:
+            break;
         }
     }
 
@@ -1597,18 +1592,18 @@ uint32_t SixLowPanUdpNhcExtension::GetSerializedSize () const
     }
   switch (GetPorts ())
     {
-    case PORTS_INLINE:
-      serializedSize += 4;
-      break;
-    case PORTS_ALL_SRC_LAST_DST:
-    case PORTS_LAST_SRC_ALL_DST:
-      serializedSize += 3;
-      break;
-    case PORTS_LAST_SRC_LAST_DST:
-      serializedSize += 1;
-      break;
-    default:
-      break;
+      case PORTS_INLINE:
+        serializedSize += 4;
+        break;
+      case PORTS_ALL_SRC_LAST_DST:
+      case PORTS_LAST_SRC_ALL_DST:
+        serializedSize += 3;
+        break;
+      case PORTS_LAST_SRC_LAST_DST:
+        serializedSize += 1;
+        break;
+      default:
+        break;
     }
   return serializedSize;
 }
@@ -1622,24 +1617,24 @@ void SixLowPanUdpNhcExtension::Serialize (Buffer::Iterator start) const
   // Ports
   switch ( GetPorts () )
     {
-    case PORTS_INLINE:
-      i.WriteHtonU16 (m_srcPort);
-      i.WriteHtonU16 (m_dstPort);
-      break;
-    case PORTS_ALL_SRC_LAST_DST:
-      i.WriteHtonU16 (m_srcPort);
-      i.WriteU8 (m_dstPort & 0xff);
-      break;
-    case PORTS_LAST_SRC_ALL_DST:
-      i.WriteU8 (m_srcPort & 0xff);
-      i.WriteHtonU16 (m_dstPort);
-      break;
-    case PORTS_LAST_SRC_LAST_DST:
-      temp = ((m_srcPort & 0xf) << 4) | (m_dstPort & 0xf);
-      i.WriteU8 (temp);
-      break;
-    default:
-      break;
+      case PORTS_INLINE:
+        i.WriteHtonU16 (m_srcPort);
+        i.WriteHtonU16 (m_dstPort);
+        break;
+      case PORTS_ALL_SRC_LAST_DST:
+        i.WriteHtonU16 (m_srcPort);
+        i.WriteU8 (m_dstPort & 0xff);
+        break;
+      case PORTS_LAST_SRC_ALL_DST:
+        i.WriteU8 (m_srcPort & 0xff);
+        i.WriteHtonU16 (m_dstPort);
+        break;
+      case PORTS_LAST_SRC_LAST_DST:
+        temp = ((m_srcPort & 0xf) << 4) | (m_dstPort & 0xf);
+        i.WriteU8 (temp);
+        break;
+      default:
+        break;
     }
 
   // Checksum
@@ -1659,25 +1654,25 @@ uint32_t SixLowPanUdpNhcExtension::Deserialize (Buffer::Iterator start)
   // Ports
   switch ( GetPorts () )
     {
-    case PORTS_INLINE:
-      m_srcPort = i.ReadNtohU16 ();
-      m_dstPort = i.ReadNtohU16 ();
-      break;
-    case PORTS_ALL_SRC_LAST_DST:
-      m_srcPort = i.ReadNtohU16 ();
-      m_dstPort = i.ReadU8 ();
-      break;
-    case PORTS_LAST_SRC_ALL_DST:
-      m_srcPort = i.ReadU8 ();
-      m_dstPort = i.ReadNtohU16 ();
-      break;
-    case PORTS_LAST_SRC_LAST_DST:
-      temp = i.ReadU8 ();
-      m_srcPort = temp >> 4;
-      m_dstPort = temp & 0xf;
-      break;
-    default:
-      break;
+      case PORTS_INLINE:
+        m_srcPort = i.ReadNtohU16 ();
+        m_dstPort = i.ReadNtohU16 ();
+        break;
+      case PORTS_ALL_SRC_LAST_DST:
+        m_srcPort = i.ReadNtohU16 ();
+        m_dstPort = i.ReadU8 ();
+        break;
+      case PORTS_LAST_SRC_ALL_DST:
+        m_srcPort = i.ReadU8 ();
+        m_dstPort = i.ReadNtohU16 ();
+        break;
+      case PORTS_LAST_SRC_LAST_DST:
+        temp = i.ReadU8 ();
+        m_srcPort = temp >> 4;
+        m_dstPort = temp & 0xf;
+        break;
+      default:
+        break;
     }
 
   // Checksum

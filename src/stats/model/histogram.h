@@ -111,7 +111,6 @@ public:
    */
   void SerializeToXmlStream (std::ostream &os, uint16_t indent, std::string elementName) const;
 
-
 private:
   std::vector<uint32_t> m_histogram; //!< Histogram data
   double m_binWidth; //!< Bin width

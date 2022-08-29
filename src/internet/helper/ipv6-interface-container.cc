@@ -29,8 +29,7 @@
 namespace ns3 {
 
 Ipv6InterfaceContainer::Ipv6InterfaceContainer ()
-{
-}
+{}
 
 Ipv6InterfaceContainer::Iterator
 Ipv6InterfaceContainer::Begin (void) const

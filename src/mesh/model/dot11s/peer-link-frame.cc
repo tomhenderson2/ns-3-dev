@@ -31,8 +31,7 @@ NS_OBJECT_ENSURE_REGISTERED (PeerLinkOpenStart);
 PeerLinkOpenStart::PeerLinkOpenStart () :
   m_capability (0), m_rates (SupportedRates ()), m_meshId (),
   m_config (IeConfiguration ())
-{
-}
+{}
 void
 PeerLinkOpenStart::SetPlinkOpenStart (PeerLinkOpenStart::PlinkOpenStartFields fields)
 {
@@ -80,7 +79,7 @@ PeerLinkOpenStart::Print (std::ostream &os) const
 uint32_t
 PeerLinkOpenStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
+  uint32_t size = 0; //Peering protocol
   size += 2; //capability
   size += m_rates.GetSerializedSize ();
   size += m_rates.extended.GetSerializedSize ();
@@ -137,8 +136,7 @@ NS_OBJECT_ENSURE_REGISTERED (PeerLinkCloseStart);
 
 PeerLinkCloseStart::PeerLinkCloseStart () :
   m_meshId ()
-{
-}
+{}
 void
 PeerLinkCloseStart::SetPlinkCloseStart (PeerLinkCloseStart::PlinkCloseStartFields fields)
 {
@@ -176,7 +174,7 @@ PeerLinkCloseStart::Print (std::ostream &os) const
 uint32_t
 PeerLinkCloseStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
+  uint32_t size = 0; //Peering protocol
   size += m_meshId.GetInformationFieldSize () + 2;
   return size;
 }
@@ -211,8 +209,7 @@ NS_OBJECT_ENSURE_REGISTERED (PeerLinkConfirmStart);
 PeerLinkConfirmStart::PeerLinkConfirmStart () :
   m_capability (0), m_aid (0), m_rates (SupportedRates ()),
   m_config (IeConfiguration ())
-{
-}
+{}
 void
 PeerLinkConfirmStart::SetPlinkConfirmStart (PeerLinkConfirmStart::PlinkConfirmStartFields fields)
 {
@@ -258,7 +255,7 @@ PeerLinkConfirmStart::Print (std::ostream &os) const
 uint32_t
 PeerLinkConfirmStart::GetSerializedSize () const
 {
-  uint32_t size =0; //Peering protocol
+  uint32_t size = 0; //Peering protocol
   size += 2; //capability
   size += 2; //AID of remote peer
   size += m_rates.GetSerializedSize ();

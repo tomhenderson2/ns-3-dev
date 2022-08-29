@@ -351,13 +351,11 @@ private:
 template <class C>
 MemberLteUeCphySapProvider<C>::MemberLteUeCphySapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberLteUeCphySapProvider<C>::MemberLteUeCphySapProvider ()
-{
-}
+{}
 
 template <class C>
 void
@@ -518,13 +516,11 @@ private:
 template <class C>
 MemberLteUeCphySapUser<C>::MemberLteUeCphySapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberLteUeCphySapUser<C>::MemberLteUeCphySapUser ()
-{
-}
+{}
 
 template <class C>
 void

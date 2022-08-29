@@ -64,8 +64,8 @@ HtConfiguration::GetTypeId (void)
                    MakeBooleanAccessor (&HtConfiguration::Get40MHzOperationSupported,
                                         &HtConfiguration::Set40MHzOperationSupported),
                    MakeBooleanChecker ())
-    ;
-    return tid;
+  ;
+  return tid;
 }
 
 void

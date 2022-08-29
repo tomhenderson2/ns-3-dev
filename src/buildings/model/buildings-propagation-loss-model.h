@@ -129,6 +129,7 @@ protected:
      * \returns the receiver mobility model
      */
     Ptr<MobilityModel> GetReceiver (void) const;
+
   protected:
     double m_shadowingValue; //!< Shadowing value
     Ptr<MobilityModel> m_receiver; //!< The receiver mobility model

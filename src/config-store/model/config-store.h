@@ -63,7 +63,8 @@ public:
  * \enum Mode for ConfigStore operation
  * \brief store / load mode
  */
-  enum Mode {
+  enum Mode
+  {
     LOAD,
     SAVE,
     NONE
@@ -73,7 +74,8 @@ public:
  * \brief file format
  */
   /// store format
-  enum FileFormat {
+  enum FileFormat
+  {
     XML,
     RAW_TEXT
   };

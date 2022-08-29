@@ -58,9 +58,9 @@ public:
    * \param txOpParams the LteMacSapUser::TxOpportunityParameters
    */
   virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
-    /**
-   * Notify HARQ delivery failure
-   */
+  /**
+ * Notify HARQ delivery failure
+ */
   virtual void DoNotifyHarqDeliveryFailure ();
   virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
 
@@ -143,31 +143,31 @@ private:
                                        ///< for retransmission
   std::vector <RetxPdu> m_retxBuffer;  ///< Buffer for PDUs considered for retransmission
 
-    uint32_t m_maxTxBufferSize; ///< maximum transmission buffer size
-    uint32_t m_txonBufferSize; ///< transmit on buffer size
-    uint32_t m_retxBufferSize; ///< retransmit buffer size
-    uint32_t m_txedBufferSize; ///< transmit ed buffer size
+  uint32_t m_maxTxBufferSize;   ///< maximum transmission buffer size
+  uint32_t m_txonBufferSize;   ///< transmit on buffer size
+  uint32_t m_retxBufferSize;   ///< retransmit buffer size
+  uint32_t m_txedBufferSize;   ///< transmit ed buffer size
 
-    bool     m_statusPduRequested; ///< status PDU requested
-    uint32_t m_statusPduBufferSize; ///< status PDU buffer size
+  bool     m_statusPduRequested;   ///< status PDU requested
+  uint32_t m_statusPduBufferSize;   ///< status PDU buffer size
 
-    /// PduBuffer structure
-    struct PduBuffer
-    {
-      SequenceNumber10  m_seqNumber; ///< sequence number
-      std::list < Ptr<Packet> >  m_byteSegments; ///< byte segments
+  /// PduBuffer structure
+  struct PduBuffer
+  {
+    SequenceNumber10  m_seqNumber;   ///< sequence number
+    std::list < Ptr<Packet> >  m_byteSegments;   ///< byte segments
 
-      bool      m_pduComplete; ///< PDU complete?
-    };
+    bool      m_pduComplete;   ///< PDU complete?
+  };
 
-    std::map <uint16_t, PduBuffer > m_rxonBuffer; ///< Reception buffer
+  std::map <uint16_t, PduBuffer > m_rxonBuffer;   ///< Reception buffer
 
-    Ptr<Packet> m_controlPduBuffer;               ///< Control PDU buffer (just one PDU)
+  Ptr<Packet> m_controlPduBuffer;                 ///< Control PDU buffer (just one PDU)
 
-    // SDU reassembly
+  // SDU reassembly
 //   std::vector < Ptr<Packet> > m_reasBuffer;     // Reassembling buffer
 //
-    std::list < Ptr<Packet> > m_sdusBuffer;       ///< List of SDUs in a packet (PDU)
+  std::list < Ptr<Packet> > m_sdusBuffer;         ///< List of SDUs in a packet (PDU)
 
   /**
    * State variables. See section 7.1 in TS 36.322
@@ -221,9 +221,12 @@ private:
   /**
    * SDU Reassembling state
    */
-  typedef enum { NONE            = 0,
-                 WAITING_S0_FULL = 1,
-                 WAITING_SI_SF   = 2 } ReassemblingState_t;
+  typedef enum
+  {
+    NONE            = 0,
+    WAITING_S0_FULL = 1,
+    WAITING_SI_SF   = 2
+  } ReassemblingState_t;
   ReassemblingState_t m_reassemblingState; ///< reassembling state
   Ptr<Packet> m_keepS0; ///< keep S0
 

@@ -46,7 +46,8 @@ class Packet;
  * received by the corresponding socket.
  */
 
-class Ipv4EndPoint {
+class Ipv4EndPoint
+{
 public:
   /**
    * \brief Constructor.

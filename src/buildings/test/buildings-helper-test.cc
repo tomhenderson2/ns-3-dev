@@ -57,8 +57,7 @@ PositionInBuilding::PositionInBuilding ()
     rx (0),
     ry (0),
     fn (0)
-{
-}
+{}
 
 /**
  * \ingroup building-test
@@ -94,8 +93,7 @@ BuildingData::BuildingData ()
     nrx (0),
     nry (0),
     nf (0)
-{
-}
+{}
 
 /**
  * \ingroup building-test
@@ -136,9 +134,9 @@ std::string BuildingsHelperOneTestCase::BuildNameString (PositionInBuilding pib,
   if (pib.indoor)
     {
       oss << ", bid=" << pib.bid
-	  << ", rx=" << pib.rx
-	  << ", ry=" << pib.ry
-	  << ", fn=" << pib.fn;
+          << ", rx=" << pib.rx
+          << ", ry=" << pib.ry
+          << ", fn=" << pib.fn;
     }
   else
     {
@@ -152,8 +150,7 @@ BuildingsHelperOneTestCase::BuildingsHelperOneTestCase (PositionInBuilding pib, 
   : TestCase (BuildNameString (pib, bd)),
     m_pib (pib),
     m_bd (bd)
-{
-}
+{}
 
 void
 BuildingsHelperOneTestCase::DoRun ()

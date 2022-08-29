@@ -38,8 +38,7 @@ WifiMacHelper::WifiMacHelper ()
 }
 
 WifiMacHelper::~WifiMacHelper ()
-{
-}
+{}
 
 Ptr<WifiMac>
 WifiMacHelper::Create (Ptr<WifiNetDevice> device, WifiStandard standard) const

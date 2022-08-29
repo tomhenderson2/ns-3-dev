@@ -31,7 +31,7 @@ TypeId NetDevice::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NetDevice")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
   ;
   return tid;
 }

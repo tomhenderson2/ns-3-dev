@@ -48,8 +48,8 @@ MatchContainer::MatchContainer (const std::vector<Ptr<Object> > &objects,
                                 const std::vector<std::string> &contexts,
                                 std::string path)
   : m_objects (objects),
-  m_contexts (contexts),
-  m_path (path)
+    m_contexts (contexts),
+    m_path (path)
 {
   NS_LOG_FUNCTION (this << &objects << &contexts << path);
 }
@@ -753,11 +753,10 @@ ConfigImpl::LookupMatches (std::string path)
   NS_LOG_FUNCTION (this << path);
   class LookupMatchesResolver : public Resolver
   {
-public:
+  public:
     LookupMatchesResolver (std::string path)
       : Resolver (path)
-    {
-    }
+    {}
     virtual void DoOne (Ptr<Object> object, std::string path)
     {
       m_objects.push_back (object);
@@ -871,7 +870,7 @@ bool SetDefaultFailSafe (std::string fullName, const AttributeValue &value)
       return false;
     }
   struct TypeId::AttributeInformation info;
-  tid.LookupAttributeByName(paramName, &info);
+  tid.LookupAttributeByName (paramName, &info);
   for (uint32_t j = 0; j < tid.GetAttributeN (); j++)
     {
       struct TypeId::AttributeInformation tmp = tid.GetAttribute (j);

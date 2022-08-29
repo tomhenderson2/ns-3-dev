@@ -30,12 +30,10 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("AttributeIterator");
 
 AttributeIterator::AttributeIterator ()
-{
-}
+{}
 
 AttributeIterator::~AttributeIterator ()
-{
-}
+{}
 
 void
 AttributeIterator::Iterate (void)
@@ -93,36 +91,28 @@ AttributeIterator::GetCurrentPath (void) const
 
 void
 AttributeIterator::DoStartVisitObject (Ptr<Object> object)
-{
-}
+{}
 void
 AttributeIterator::DoEndVisitObject (void)
-{
-}
+{}
 void
 AttributeIterator::DoStartVisitPointerAttribute (Ptr<Object> object, std::string name, Ptr<Object> item)
-{
-}
+{}
 void
 AttributeIterator::DoEndVisitPointerAttribute (void)
-{
-}
+{}
 void
 AttributeIterator::DoStartVisitArrayAttribute (Ptr<Object> object, std::string name, const ObjectPtrContainerValue &vector)
-{
-}
+{}
 void
 AttributeIterator::DoEndVisitArrayAttribute (void)
-{
-}
+{}
 void
 AttributeIterator::DoStartVisitArrayItem (const ObjectPtrContainerValue &vector, uint32_t index, Ptr<Object> item)
-{
-}
+{}
 void
 AttributeIterator::DoEndVisitArrayItem (void)
-{
-}
+{}
 
 void
 AttributeIterator::VisitAttribute (Ptr<Object> object, std::string name)
@@ -202,7 +192,7 @@ AttributeIterator::DoIterate (Ptr<Object> object)
       NS_LOG_DEBUG ("store " << tid.GetName ());
       for (uint32_t i = 0; i < tid.GetAttributeN (); ++i)
         {
-          struct TypeId::AttributeInformation info = tid.GetAttribute(i);
+          struct TypeId::AttributeInformation info = tid.GetAttribute (i);
           const PointerChecker *ptrChecker = dynamic_cast<const PointerChecker *> (PeekPointer (info.checker));
           if (ptrChecker != 0)
             {
@@ -247,8 +237,8 @@ AttributeIterator::DoIterate (Ptr<Object> object)
               EndVisitArrayAttribute ();
               continue;
             }
-          if ((info.flags & TypeId::ATTR_GET) && info.accessor->HasGetter () &&
-              (info.flags & TypeId::ATTR_SET) && info.accessor->HasSetter ())
+          if ((info.flags & TypeId::ATTR_GET) && info.accessor->HasGetter ()
+              && (info.flags & TypeId::ATTR_SET) && info.accessor->HasSetter ())
             {
               VisitAttribute (object, info.name);
             }

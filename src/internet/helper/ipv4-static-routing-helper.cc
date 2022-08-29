@@ -33,13 +33,11 @@ namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4StaticRoutingHelper");
 
-Ipv4StaticRoutingHelper::Ipv4StaticRoutingHelper()
-{
-}
+Ipv4StaticRoutingHelper::Ipv4StaticRoutingHelper ()
+{}
 
 Ipv4StaticRoutingHelper::Ipv4StaticRoutingHelper (const Ipv4StaticRoutingHelper &o)
-{
-}
+{}
 
 Ipv4StaticRoutingHelper*
 Ipv4StaticRoutingHelper::Copy (void) const

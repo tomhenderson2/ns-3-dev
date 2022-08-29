@@ -143,6 +143,7 @@ public:
   virtual Ptr<TcpCongestionOps> Fork ();
 
 protected:
+
 private:
   /**
    * \brief Enable YeAH algorithm to start taking YeAH samples

@@ -128,7 +128,7 @@ SingleModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
       if (rxNetDevice && txNetDevice)
         {
           // we assume that devices are attached to a node
-          if (rxNetDevice->GetNode()->GetId() == txNetDevice->GetNode()->GetId())
+          if (rxNetDevice->GetNode ()->GetId () == txNetDevice->GetNode ()->GetId ())
             {
               NS_LOG_DEBUG ("Skipping the pathloss calculation among different antennas of the same node, not supported yet by any pathloss model in ns-3.");
               continue;
@@ -156,7 +156,7 @@ SingleModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
                   NS_LOG_LOGIC ("txAntennaGain = " << txAntennaGain << " dB");
                   pathLossDb -= txAntennaGain;
                 }
-              Ptr<AntennaModel> rxAntenna = DynamicCast<AntennaModel>((*rxPhyIterator)->GetAntenna ());
+              Ptr<AntennaModel> rxAntenna = DynamicCast<AntennaModel> ((*rxPhyIterator)->GetAntenna ());
               if (rxAntenna)
                 {
                   Angles rxAngles (senderMobility->GetPosition (), receiverMobility->GetPosition ());

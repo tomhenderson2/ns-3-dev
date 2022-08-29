@@ -289,7 +289,6 @@ public:
    */
   uint16_t GetVoTxopLimit (void) const;
 
-
 private:
   uint8_t m_qosInfo;  ///< QOS info
   uint8_t m_reserved; ///< reserved

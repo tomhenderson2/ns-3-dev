@@ -57,6 +57,7 @@ class NixVectorHelper : public std::enable_if<std::is_same<Ipv4RoutingHelper, T>
   using IpAddress = typename std::conditional<IsIpv4::value, Ipv4Address, Ipv6Address>::type;
   /// Alias for Ipv4RoutingProtocol and Ipv6RoutingProtocol classes
   using IpRoutingProtocol = typename std::conditional<IsIpv4::value, Ipv4RoutingProtocol, Ipv6RoutingProtocol>::type;
+
 public:
   /**
    * Construct an NixVectorHelper to make life easier while adding Nix-vector

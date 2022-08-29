@@ -77,12 +77,11 @@ struct BearerTestData
   Ptr<Application> ulClientApp; ///< the UL client app
 };
 
-  BearerTestData::BearerTestData (uint32_t n, uint32_t s, double i)
+BearerTestData::BearerTestData (uint32_t n, uint32_t s, double i)
   : numPkts (n),
     pktSize (s),
     interPacketInterval (Seconds (i))
-{
-}
+{}
 
 /// UeTestData structure
 struct UeTestData
@@ -131,8 +130,7 @@ LteEpcE2eDataTestCase::LteEpcE2eDataTestCase (std::string name, std::vector<EnbT
 }
 
 LteEpcE2eDataTestCase::~LteEpcE2eDataTestCase ()
-{
-}
+{}
 
 void
 LteEpcE2eDataTestCase::DoRun ()
@@ -150,8 +148,8 @@ LteEpcE2eDataTestCase::DoRun ()
   Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
 
-  lteHelper->SetAttribute("PathlossModel",
-                          StringValue("ns3::FriisPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel",
+                           StringValue ("ns3::FriisPropagationLossModel"));
 
   // allow jumbo frames on the S1-U link
   epcHelper->SetAttribute ("S1uLinkMtu", UintegerValue (30000));
@@ -189,12 +187,12 @@ LteEpcE2eDataTestCase::DoRun ()
   MobilityHelper enbMobility;
   enbMobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   enbMobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (10000.0),
-                                 "DeltaY", DoubleValue (10000.0),
-                                 "GridWidth", UintegerValue (3),
-                                 "LayoutType", StringValue ("RowFirst"));
+                                    "MinX", DoubleValue (0.0),
+                                    "MinY", DoubleValue (0.0),
+                                    "DeltaX", DoubleValue (10000.0),
+                                    "DeltaY", DoubleValue (10000.0),
+                                    "GridWidth", UintegerValue (3),
+                                    "LayoutType", StringValue ("RowFirst"));
   enbMobility.Install (enbs);
   NetDeviceContainer enbLteDevs = lteHelper->InstallEnbDevice (enbs);
   NetDeviceContainer::Iterator enbLteDevIt = enbLteDevs.Begin ();
@@ -214,9 +212,9 @@ LteEpcE2eDataTestCase::DoRun ()
       Vector enbPosition = (*enbLteDevIt)->GetNode ()->GetObject<MobilityModel> ()->GetPosition ();
       MobilityHelper ueMobility;
       ueMobility.SetPositionAllocator ("ns3::UniformDiscPositionAllocator",
-                                        "X", DoubleValue (enbPosition.x),
-                                        "Y", DoubleValue (enbPosition.y),
-                                        "rho", DoubleValue (100.0));
+                                       "X", DoubleValue (enbPosition.x),
+                                       "Y", DoubleValue (enbPosition.y),
+                                       "rho", DoubleValue (100.0));
       ueMobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
       ueMobility.Install (ues);
       NetDeviceContainer ueLteDevs = lteHelper->InstallUeDevice (ues);
@@ -330,7 +328,7 @@ LteEpcE2eDataTestCase::DoRun ()
             {
               // LCID 0, 1, 2 are for SRBs
               // LCID 3 is (at the moment) the Default EPS bearer, and is unused in this test program
-              uint8_t lcid = b+4;
+              uint8_t lcid = b + 4;
               uint32_t expectedPkts = ueit->bearers.at (b).numPkts;
               uint32_t expectedBytes = (ueit->bearers.at (b).numPkts) * (ueit->bearers.at (b).pktSize);
               uint32_t txPktsPdcpDl = lteHelper->GetPdcpStats ()->GetDlTxPackets (imsi, lcid);

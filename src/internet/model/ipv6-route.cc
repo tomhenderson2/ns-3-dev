@@ -27,12 +27,10 @@ namespace ns3
 {
 
 Ipv6Route::Ipv6Route ()
-{
-}
+{}
 
 Ipv6Route::~Ipv6Route ()
-{
-}
+{}
 
 void Ipv6Route::SetDestination (Ipv6Address dest)
 {
@@ -76,7 +74,7 @@ Ptr<NetDevice> Ipv6Route::GetOutputDevice () const
 
 std::ostream& operator<< (std::ostream& os, Ipv6Route const& route)
 {
-  os << "source=" << route.GetSource () << " dest="<< route.GetDestination () <<" gw=" << route.GetGateway ();
+  os << "source=" << route.GetSource () << " dest=" << route.GetDestination () << " gw=" << route.GetGateway ();
   return os;
 }
 
@@ -86,8 +84,7 @@ Ipv6MulticastRoute::Ipv6MulticastRoute ()
 }
 
 Ipv6MulticastRoute::~Ipv6MulticastRoute ()
-{
-}
+{}
 
 void Ipv6MulticastRoute::SetGroup (const Ipv6Address group)
 {
@@ -144,7 +141,7 @@ std::map<uint32_t, uint32_t> Ipv6MulticastRoute::GetOutputTtlMap () const
 
 std::ostream& operator<< (std::ostream& os, Ipv6MulticastRoute const& route)
 {
-  os << "origin=" << route.GetOrigin () << " group="<< route.GetGroup () <<" parent=" << route.GetParent ();
+  os << "origin=" << route.GetOrigin () << " group=" << route.GetGroup () << " parent=" << route.GetParent ();
   return os;
 }
 

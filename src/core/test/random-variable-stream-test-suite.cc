@@ -89,7 +89,7 @@ public:
    */
   std::vector<double>
   UniformHistogramBins (gsl_histogram *h, double start, double end,
-                      bool underflow = true, bool overflow = true) const
+                        bool underflow = true, bool overflow = true) const
   {
     NS_LOG_FUNCTION (this << h << start << end);
     std::size_t nBins = gsl_histogram_bins (h);
@@ -194,8 +194,8 @@ public:
    */
   double
   ChiSquared (gsl_histogram * h,
-                const std::vector<double> & expected,
-                Ptr<RandomVariableStream> rng) const
+              const std::vector<double> & expected,
+              Ptr<RandomVariableStream> rng) const
   {
     NS_LOG_FUNCTION (this << h << expected.size () << rng);
     NS_ASSERT_MSG (gsl_histogram_bins (h) == expected.size (),
@@ -269,7 +269,7 @@ public:
    */
   double
   ChiSquaredsAverage (const RngGeneratorBase * generator,
-                        std::size_t nRuns) const
+                      std::size_t nRuns) const
   {
     NS_LOG_FUNCTION (this << generator << nRuns);
 

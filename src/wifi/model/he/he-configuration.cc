@@ -177,8 +177,8 @@ HeConfiguration::GetTypeId (void)
                    TimeValue (MicroSeconds (0)),
                    MakeTimeAccessor (&HeConfiguration::m_voMuEdcaTimer),
                    MakeTimeChecker (MicroSeconds (0), MicroSeconds (2088960)))
-    ;
-    return tid;
+  ;
+  return tid;
 }
 
 void

@@ -58,7 +58,7 @@ TcpGeneralErrorModel::DoCorrupt (Ptr<Packet> p)
 
   bool toDrop = ShouldDrop (ipHeader, tcpHeader, p->GetSize ());
 
-  if (toDrop && ! m_dropCallback.IsNull ())
+  if (toDrop && !m_dropCallback.IsNull ())
     {
       m_dropCallback (ipHeader, tcpHeader, p);
     }
@@ -89,16 +89,16 @@ TcpSeqErrorModel::ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHe
 
   bool toDrop = false;
 
-  if (m_seqToKill.begin() != m_seqToKill.end() && packetSize != 0)
+  if (m_seqToKill.begin () != m_seqToKill.end () && packetSize != 0)
     {
-      SequenceNumber32 toKill = m_seqToKill.front();
+      SequenceNumber32 toKill = m_seqToKill.front ();
       NS_LOG_INFO ("Analyzing seq=" << tcpHeader.GetSequenceNumber () <<
                    " killing=" << toKill);
-      if (tcpHeader.GetSequenceNumber() == toKill)
+      if (tcpHeader.GetSequenceNumber () == toKill)
         {
           NS_LOG_INFO ("segment " << toKill << " dropped");
           toDrop = true;
-          m_seqToKill.pop_front();
+          m_seqToKill.pop_front ();
         }
     }
 
@@ -106,9 +106,9 @@ TcpSeqErrorModel::ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHe
 }
 
 void
-TcpSeqErrorModel::DoReset()
+TcpSeqErrorModel::DoReset ()
 {
-  m_seqToKill.erase (m_seqToKill.begin(), m_seqToKill.end());
+  m_seqToKill.erase (m_seqToKill.begin (), m_seqToKill.end ());
 }
 
 NS_OBJECT_ENSURE_REGISTERED (TcpFlagErrorModel);
@@ -125,10 +125,9 @@ TcpFlagErrorModel::GetTypeId (void)
 
 TcpFlagErrorModel::TcpFlagErrorModel ()
   : TcpGeneralErrorModel (),
-  m_flagsToKill (TcpHeader::NONE),
-  m_killNumber (0)
-{
-}
+    m_flagsToKill (TcpHeader::NONE),
+    m_killNumber (0)
+{}
 
 bool
 TcpFlagErrorModel::ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHeader,

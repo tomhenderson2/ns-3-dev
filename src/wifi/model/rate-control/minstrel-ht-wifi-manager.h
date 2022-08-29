@@ -42,11 +42,11 @@ typedef std::map<WifiMode, Time> TxTime;
  * \brief Available MCS group types
  */
 enum McsGroupType
-  {
-    WIFI_MINSTREL_GROUP_HT = 0,
-    WIFI_MINSTREL_GROUP_VHT,
-    WIFI_MINSTREL_GROUP_HE
-  };
+{
+  WIFI_MINSTREL_GROUP_HT = 0,
+  WIFI_MINSTREL_GROUP_VHT,
+  WIFI_MINSTREL_GROUP_HE
+};
 
 /**
 * \brief Stream insertion operator.
@@ -241,7 +241,6 @@ public:
    * \param [in] address The remote station MAC address.
    */
   typedef void (*RateChangeTracedCallback)(const uint64_t rate, const Mac48Address remoteAddress);
-
 
 private:
   void DoInitialize (void) override;

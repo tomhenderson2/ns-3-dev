@@ -59,6 +59,7 @@ public:
 protected:
   double m_lossDb;      //!< Propagation loss [dB]
   double m_lossLinear;  //!< Propagation loss (linear)
+
 private:
 };
 

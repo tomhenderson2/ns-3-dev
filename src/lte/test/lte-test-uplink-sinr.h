@@ -89,7 +89,7 @@ private:
  */
 class LteUplinkSrsSinrTestCase : public TestCase
 {
-  public:
+public:
   /**
    * Constructor
    *
@@ -98,8 +98,8 @@ class LteUplinkSrsSinrTestCase : public TestCase
    * \param sinr the SINR
    * \param name the reference name
    */
-    LteUplinkSrsSinrTestCase (Ptr<SpectrumValue> sv1, Ptr<SpectrumValue> sv2, Ptr<SpectrumValue> sinr, std::string name);
-    virtual ~LteUplinkSrsSinrTestCase ();
+  LteUplinkSrsSinrTestCase (Ptr<SpectrumValue> sv1, Ptr<SpectrumValue> sv2, Ptr<SpectrumValue> sinr, std::string name);
+  virtual ~LteUplinkSrsSinrTestCase ();
 
   /**
    * Callback to be connected to an LteChunkProcessor to collect the reported SINR

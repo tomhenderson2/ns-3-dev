@@ -83,8 +83,7 @@ public:
 
 Ipv4RipTest::Ipv4RipTest ()
   : TestCase ("RIP")
-{
-}
+{}
 
 void Ipv4RipTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -305,8 +304,7 @@ public:
 
 Ipv4RipCountToInfinityTest::Ipv4RipCountToInfinityTest ()
   : TestCase ("RIP counting to infinity")
-{
-}
+{}
 
 void Ipv4RipCountToInfinityTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -547,7 +545,7 @@ void Ipv4RipSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
 
       // validate the RTEs before processing
       for (std::list<RipRte>::iterator iter = rtes.begin ();
-          iter != rtes.end (); iter++)
+           iter != rtes.end (); iter++)
         {
           if (iter->GetPrefix () == "10.0.1.0")
             {

@@ -63,19 +63,23 @@ RawTextConfigSave::Default (void)
   NS_LOG_FUNCTION (this);
   class RawTextDefaultIterator : public AttributeDefaultIterator
   {
-public:
-    RawTextDefaultIterator (std::ostream *os) {
+  public:
+    RawTextDefaultIterator (std::ostream *os)
+    {
       m_os = os;
     }
-    void SetSaveDeprecated (bool saveDeprecated) {
+    void SetSaveDeprecated (bool saveDeprecated)
+    {
       m_saveDeprecated = saveDeprecated;
     }
 
-private:
-    virtual void StartVisitTypeId (std::string name) {
+  private:
+    virtual void StartVisitTypeId (std::string name)
+    {
       m_typeId = name;
     }
-    virtual void DoVisitAttribute (std::string name, std::string defaultValue) {
+    virtual void DoVisitAttribute (std::string name, std::string defaultValue)
+    {
       NS_LOG_DEBUG ("Saving " << m_typeId << "::" << name);
       TypeId tid = TypeId::LookupByName (m_typeId);
       ns3::TypeId::SupportLevel supportLevel = TypeId::SupportLevel::SUPPORTED;
@@ -104,7 +108,7 @@ private:
           *m_os << "default " << m_typeId << "::" << name << " \"" << defaultValue << "\""
                 << std::endl;
         }
-      }
+    }
     std::string m_typeId;
     std::ostream *m_os;
     bool m_saveDeprecated;
@@ -132,16 +136,19 @@ RawTextConfigSave::Attributes (void)
   NS_LOG_FUNCTION (this);
   class RawTextAttributeIterator : public AttributeIterator
   {
-public:
+  public:
     RawTextAttributeIterator (std::ostream *os)
-      : m_os (os) {}
+      : m_os (os)
+    {}
     void
-    SetSaveDeprecated (bool saveDeprecated) {
+    SetSaveDeprecated (bool saveDeprecated)
+    {
       m_saveDeprecated = saveDeprecated;
     }
 
-private:
-    virtual void DoVisitAttribute (Ptr<Object> object, std::string name) {
+  private:
+    virtual void DoVisitAttribute (Ptr<Object> object, std::string name)
+    {
       StringValue str;
 
       ns3::TypeId::SupportLevel supportLevel = TypeId::SupportLevel::SUPPORTED;
@@ -212,7 +219,7 @@ RawTextConfigLoad::Strip (std::string value)
   std::string::size_type end = value.find ("\"", 1);
   NS_ABORT_MSG_IF (start != 0, "Ill-formed attribute value: " << value);
   NS_ABORT_MSG_IF (end != value.size () - 1, "Ill-formed attribute value: " << value);
-  return value.substr (start+1, end-start-1);
+  return value.substr (start + 1, end - start - 1);
 }
 
 void

@@ -75,7 +75,8 @@ public:
  * in the simulation topology, and VertexNetwork to identify objects that
  * represent a network.
  */
-  enum VertexType {
+  enum VertexType
+  {
     VertexUnknown = 0,  /**< Uninitialized Link Record */
     VertexRouter,       /**< Vertex representing a router in the topology */
     VertexNetwork       /**< Vertex representing a network in the topology */
@@ -94,7 +95,7 @@ public:
  *
  * @see VertexType
  */
-  SPFVertex();
+  SPFVertex ();
 
 /**
  * @brief Construct an initialized SPFVertex (Shortest Path First Vertex).
@@ -111,7 +112,7 @@ public:
  * @see GlobalRoutingLSA
  * @param lsa The Link State Advertisement used for finding initial values.
  */
-  SPFVertex(GlobalRoutingLSA* lsa);
+  SPFVertex (GlobalRoutingLSA* lsa);
 
 /**
  * @brief Destroy an SPFVertex (Shortest Path First Vertex).
@@ -120,7 +121,7 @@ public:
  *
  * @see SPFVertex::SPFVertex ()
  */
-  ~SPFVertex();
+  ~SPFVertex ();
 
   // Delete copy constructor and assignment operator to avoid misuse
   SPFVertex (const SPFVertex &) = delete;
@@ -666,7 +667,6 @@ public:
    * @returns the number of External Link State Advertisements.
    */
   uint32_t GetNumExtLSAs () const;
-
 
 private:
   typedef std::map<Ipv4Address, GlobalRoutingLSA*> LSDBMap_t; //!< container of IPv4 addresses / Link State Advertisements

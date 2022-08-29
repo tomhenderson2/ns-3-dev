@@ -30,13 +30,11 @@ NS_OBJECT_ENSURE_REGISTERED (LteHandoverAlgorithm);
 
 
 LteHandoverAlgorithm::LteHandoverAlgorithm ()
-{
-}
+{}
 
 
 LteHandoverAlgorithm::~LteHandoverAlgorithm ()
-{
-}
+{}
 
 
 TypeId
@@ -44,7 +42,7 @@ LteHandoverAlgorithm::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::LteHandoverAlgorithm")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
   ;
   return tid;
 }
@@ -52,8 +50,7 @@ LteHandoverAlgorithm::GetTypeId ()
 
 void
 LteHandoverAlgorithm::DoDispose ()
-{
-}
+{}
 
 
 

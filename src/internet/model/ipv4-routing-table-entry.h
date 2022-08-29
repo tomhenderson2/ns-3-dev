@@ -34,7 +34,8 @@ namespace ns3 {
  * A record of an IPv4 routing table entry for Ipv4GlobalRouting and
  * Ipv4StaticRouting.  This is not a reference counted object.
  */
-class Ipv4RoutingTableEntry {
+class Ipv4RoutingTableEntry
+{
 public:
   /**
    * \brief This constructor does nothing
@@ -201,7 +202,8 @@ bool operator== (const Ipv4RoutingTableEntry a, const Ipv4RoutingTableEntry b);
  *
  * \brief A record of an IPv4 multicast route for Ipv4GlobalRouting and Ipv4StaticRouting
  */
-class Ipv4MulticastRoutingTableEntry {
+class Ipv4MulticastRoutingTableEntry
+{
 public:
   /**
    * \brief This constructor does nothing

@@ -51,8 +51,7 @@ HtPpdu::HtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t
 }
 
 HtPpdu::~HtPpdu ()
-{
-}
+{}
 
 WifiTxVector
 HtPpdu::DoGetTxVector (void) const
@@ -62,7 +61,7 @@ HtPpdu::DoGetTxVector (void) const
   txVector.SetMode (HtPhy::GetHtMcs (m_htSig.GetMcs ()));
   txVector.SetChannelWidth (m_htSig.GetChannelWidth ());
   txVector.SetNss (1 + (m_htSig.GetMcs () / 8));
-  txVector.SetGuardInterval(m_htSig.GetShortGuardInterval () ? 400 : 800);
+  txVector.SetGuardInterval (m_htSig.GetShortGuardInterval () ? 400 : 800);
   txVector.SetAggregation (m_htSig.GetAggregation ());
   return txVector;
 }
@@ -88,12 +87,10 @@ HtPpdu::HtSigHeader::HtSigHeader ()
     m_htLength (0),
     m_aggregation (0),
     m_sgi (0)
-{
-}
+{}
 
 HtPpdu::HtSigHeader::~HtSigHeader ()
-{
-}
+{}
 
 TypeId
 HtPpdu::HtSigHeader::GetTypeId (void)

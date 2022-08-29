@@ -29,17 +29,14 @@ NS_OBJECT_ENSURE_REGISTERED (MacHeaderType);
 
 MacHeaderType::MacHeaderType (void)
   : m_type (0)
-{
-}
+{}
 
 MacHeaderType::MacHeaderType (uint8_t type)
   : m_type (type)
-{
-}
+{}
 
 MacHeaderType::~MacHeaderType (void)
-{
-}
+{}
 
 void
 MacHeaderType::SetType (uint8_t type)
@@ -64,9 +61,9 @@ MacHeaderType::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MacHeaderType")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<MacHeaderType> ()
-    ;
+  ;
   return tid;
 }
 
@@ -86,8 +83,7 @@ uint32_t MacHeaderType::GetSerializedSize (void) const
 }
 
 void MacHeaderType::Serialize (Buffer::Iterator start) const
-{
-}
+{}
 
 uint32_t MacHeaderType::Deserialize (Buffer::Iterator start)
 {
@@ -114,8 +110,7 @@ GenericMacHeader::GenericMacHeader (void)
 }
 
 GenericMacHeader::~GenericMacHeader (void)
-{
-}
+{}
 
 void GenericMacHeader::SetHt (uint8_t ht)
 {
@@ -206,9 +201,9 @@ TypeId GenericMacHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GenericMacHeader")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<GenericMacHeader> ()
-    ;
+  ;
   return tid;
 }
 
@@ -313,12 +308,10 @@ BandwidthRequestHeader::BandwidthRequestHeader (void)
     m_br (0),
     m_cid (Cid ()),
     m_hcs (0)
-{
-}
+{}
 
 BandwidthRequestHeader::~BandwidthRequestHeader (void)
-{
-}
+{}
 
 void BandwidthRequestHeader::SetHt (uint8_t ht)
 {
@@ -389,9 +382,9 @@ TypeId BandwidthRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BandwidthRequestHeader")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<BandwidthRequestHeader> ()
-    ;
+  ;
   return tid;
 }
 
@@ -495,12 +488,10 @@ GrantManagementSubheader::GrantManagementSubheader (void)
   : m_si (0),
     m_pm (0),
     m_pbr (0)
-{
-}
+{}
 
 GrantManagementSubheader::~GrantManagementSubheader (void)
-{
-}
+{}
 
 void GrantManagementSubheader::SetSi (uint8_t si)
 {
@@ -541,9 +532,9 @@ TypeId GrantManagementSubheader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GrantManagementSubheader")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<GrantManagementSubheader> ()
-    ;
+  ;
   return tid;
 }
 
@@ -588,12 +579,10 @@ NS_OBJECT_ENSURE_REGISTERED (FragmentationSubheader);
 FragmentationSubheader::FragmentationSubheader (void)
   : m_fc (0),
     m_fsn (0)
-{
-}
+{}
 
 FragmentationSubheader::~FragmentationSubheader (void)
-{
-}
+{}
 
 void
 FragmentationSubheader::SetFc (uint8_t fc)
@@ -631,9 +620,9 @@ FragmentationSubheader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FragmentationSubheader")
     .SetParent<Header> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<FragmentationSubheader> ()
-    ;
+  ;
   return tid;
 }
 

@@ -74,7 +74,8 @@
  */
 #define NS_OBJECT_TEMPLATE_CLASS_DEFINE(type,param)                         \
   template class type<param>;                                               \
-  template <> std::string DoGetTemplateClassName<type<param> > ()           \
+  template <> \
+  std::string DoGetTemplateClassName<type<param> > ()           \
   {                                                                         \
     return std::string ("ns3::") + std::string (#type)                      \
            + std::string ("<") + std::string (#param) + std::string (">");  \
@@ -111,7 +112,8 @@
  */
 #define NS_OBJECT_TEMPLATE_CLASS_TWO_DEFINE(type,param1,param2)             \
   template class type<param1,param2>;                                       \
-  template <> std::string DoGetTemplateClassName<type<param1,param2> > ()   \
+  template <> \
+  std::string DoGetTemplateClassName<type<param1,param2> > ()   \
   {                                                                         \
     return std::string ("ns3::") + std::string (#type)                      \
            + std::string ("<") + std::string (#param1) + std::string (",")  \

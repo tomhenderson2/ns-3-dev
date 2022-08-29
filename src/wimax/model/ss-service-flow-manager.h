@@ -125,7 +125,6 @@ public:
    */
   void ProcessDsaRsp (const DsaRsp &dsaRsp);
 
-
 private:
   Ptr<SubscriberStationNetDevice> m_device; ///< the device
 

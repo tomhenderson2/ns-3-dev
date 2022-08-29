@@ -67,9 +67,8 @@ public:
    */
   bool IsBlocked (Mac48Address dest, uint8_t tid) const;
 
-
 private:
-  std::set<std::pair<Mac48Address, uint8_t>> m_blockedQosPackets; ///< blocked QoS packets
+  std::set<std::pair<Mac48Address, uint8_t> > m_blockedQosPackets; ///< blocked QoS packets
 };
 
 } //namespace ns3

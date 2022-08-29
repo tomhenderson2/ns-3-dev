@@ -60,7 +60,7 @@ private:
    */
   class SqliteOutputCallback : public DataOutputCallback
   {
-public:
+  public:
     /**
      * Constructor
      * \param db pointer to the instance this object belongs to
@@ -133,7 +133,7 @@ public:
                           std::string variable,
                           Time val);
 
-private:
+  private:
     Ptr<SQLiteOutput> m_db; //!< Db
     std::string m_runLabel; //!< Run label
 

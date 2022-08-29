@@ -66,8 +66,7 @@ UanMacRcGw::UanMacRcGw ()
 }
 
 UanMacRcGw::~UanMacRcGw ()
-{
-}
+{}
 
 void
 UanMacRcGw::Clear ()
@@ -195,8 +194,7 @@ UanMacRcGw::AttachPhy (Ptr<UanPhy> phy)
 
 void
 UanMacRcGw::ReceiveError (Ptr<Packet> pkt, [[maybe_unused]] double sinr)
-{
-}
+{}
 
 void
 UanMacRcGw::ReceivePacket (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTxMode mode)
@@ -217,68 +215,68 @@ UanMacRcGw::ReceivePacket (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTxM
 
   switch (ch.GetType ())
     {
-    case UanMacRc::TYPE_DATA:
-      {
-        UanHeaderRcData dh;
-        pkt->RemoveHeader (dh);
-        m_propDelay[ch.GetSrc ()] = dh.GetPropDelay ();
-        if (m_ackData.find (ch.GetSrc ()) == m_ackData.end ())
-          {
-            NS_LOG_DEBUG (Now ().As (Time::S) << " GATEWAY Received unexpected data packet");
-          }
-        else
-          {
-            NS_LOG_DEBUG (Now ().As (Time::S) << " GW Received data packet from " << ch.GetSrc () << " length = " << pkt->GetSize ());
-            m_ackData[ch.GetSrc ()].rxFrames.insert (dh.GetFrameNo ());
-          }
-        m_forwardUpCb (pkt, ch.GetProtocolNumber (), ch.GetSrc ());
-      }
-      break;
-    case UanMacRc::TYPE_GWPING:
-    case UanMacRc::TYPE_RTS:
-      if (m_state == CTSING)
+      case UanMacRc::TYPE_DATA:
         {
-          return;
+          UanHeaderRcData dh;
+          pkt->RemoveHeader (dh);
+          m_propDelay[ch.GetSrc ()] = dh.GetPropDelay ();
+          if (m_ackData.find (ch.GetSrc ()) == m_ackData.end ())
+            {
+              NS_LOG_DEBUG (Now ().As (Time::S) << " GATEWAY Received unexpected data packet");
+            }
+          else
+            {
+              NS_LOG_DEBUG (Now ().As (Time::S) << " GW Received data packet from " << ch.GetSrc () << " length = " << pkt->GetSize ());
+              m_ackData[ch.GetSrc ()].rxFrames.insert (dh.GetFrameNo ());
+            }
+          m_forwardUpCb (pkt, ch.GetProtocolNumber (), ch.GetSrc ());
         }
-
-      {
-        UanHeaderRcRts rh;
-        pkt->RemoveHeader (rh);
-
-        if (m_requests.find (ch.GetSrc ()) == m_requests.end ())
+        break;
+      case UanMacRc::TYPE_GWPING:
+      case UanMacRc::TYPE_RTS:
+        if (m_state == CTSING)
           {
-            Request req;
-            req.numFrames = rh.GetNoFrames ();
-            req.rxTime = Simulator::Now ();
-            req.frameNo = rh.GetFrameNo ();
-            req.retryNo = rh.GetRetryNo ();
-            req.length = rh.GetLength ();
-            NS_LOG_DEBUG (Now ().As (Time::S) << " GW storing reservation from " << ch.GetSrc () << " with length " << req.length);
-            m_requests.insert (std::make_pair (ch.GetSrc (), req));
-            std::map<Mac8Address, Time>::iterator it = m_propDelay.find (ch.GetSrc ());
-            if (it == m_propDelay.end ())
-              {
-                m_sortedRes.insert (std::make_pair (m_maxDelta, ch.GetSrc ()));
-              }
-            else
-              {
-                m_sortedRes.insert (std::make_pair ( (*it).second, ch.GetSrc ()));
-              }
+            return;
           }
-      }
-      if (m_state == IDLE)
+
         {
-          StartCycle ();
+          UanHeaderRcRts rh;
+          pkt->RemoveHeader (rh);
+
+          if (m_requests.find (ch.GetSrc ()) == m_requests.end ())
+            {
+              Request req;
+              req.numFrames = rh.GetNoFrames ();
+              req.rxTime = Simulator::Now ();
+              req.frameNo = rh.GetFrameNo ();
+              req.retryNo = rh.GetRetryNo ();
+              req.length = rh.GetLength ();
+              NS_LOG_DEBUG (Now ().As (Time::S) << " GW storing reservation from " << ch.GetSrc () << " with length " << req.length);
+              m_requests.insert (std::make_pair (ch.GetSrc (), req));
+              std::map<Mac8Address, Time>::iterator it = m_propDelay.find (ch.GetSrc ());
+              if (it == m_propDelay.end ())
+                {
+                  m_sortedRes.insert (std::make_pair (m_maxDelta, ch.GetSrc ()));
+                }
+              else
+                {
+                  m_sortedRes.insert (std::make_pair ( (*it).second, ch.GetSrc ()));
+                }
+            }
         }
-      break;
-    case UanMacRc::TYPE_CTS:
-      NS_FATAL_ERROR ("Received CTS at GW.  Currently only support single GW network!");
-      break;
-    case UanMacRc::TYPE_ACK:
-      NS_FATAL_ERROR ("Received ACK at GW.  Currently only support single GW network!");
-      break;
-    default:
-      NS_FATAL_ERROR ("Received unknown packet at GW!");
+        if (m_state == IDLE)
+          {
+            StartCycle ();
+          }
+        break;
+      case UanMacRc::TYPE_CTS:
+        NS_FATAL_ERROR ("Received CTS at GW.  Currently only support single GW network!");
+        break;
+      case UanMacRc::TYPE_ACK:
+        NS_FATAL_ERROR ("Received ACK at GW.  Currently only support single GW network!");
+        break;
+      default:
+        NS_FATAL_ERROR ("Received unknown packet at GW!");
     }
 }
 
@@ -509,24 +507,24 @@ UanMacRcGw::SendPacket (Ptr<Packet> pkt, uint32_t rate)
   std::string type;
   switch (ch.GetType ())
     {
-    case UanMacRc::TYPE_DATA:
-      type = "DATA";
-      break;
-    case UanMacRc::TYPE_RTS:
-      type = "RTS";
-      break;
-    case UanMacRc::TYPE_CTS:
-      type = "CTS";
-      break;
-    case UanMacRc::TYPE_ACK:
-      type = "ACK";
-      break;
-    case UanMacRc::TYPE_GWPING:
-      type = "GWPING";
-      break;
-    default:
-      type = "UNKNOWN";
-      break;
+      case UanMacRc::TYPE_DATA:
+        type = "DATA";
+        break;
+      case UanMacRc::TYPE_RTS:
+        type = "RTS";
+        break;
+      case UanMacRc::TYPE_CTS:
+        type = "CTS";
+        break;
+      case UanMacRc::TYPE_ACK:
+        type = "ACK";
+        break;
+      case UanMacRc::TYPE_GWPING:
+        type = "GWPING";
+        break;
+      default:
+        type = "UNKNOWN";
+        break;
     }
   NS_LOG_DEBUG (Now ().As (Time::S) << " GW sending " << type << " packet with size " << pkt->GetSize () << " to " << ch.GetDest () << " at rate " << rate);
   m_phy->SendPacket (pkt, rate);
@@ -547,7 +545,7 @@ UanMacRcGw::ComputeAlpha (uint32_t totalFrames, uint32_t totalBytes,
     }
   else
     {
-      double w = totalBytes * 8.0 + totalFrames*m_sifs.GetSeconds () * m_totalRate;
+      double w = totalBytes * 8.0 + totalFrames * m_sifs.GetSeconds () * m_totalRate;
       double v = m_rtsSize * 8.0 + 2 * lrae;
       double u = (2 * m_maxDelta.GetSeconds () - 2 * deltaK) * m_totalRate;
 

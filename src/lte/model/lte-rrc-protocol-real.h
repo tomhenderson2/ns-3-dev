@@ -91,7 +91,6 @@ public:
    */
   void SetUeRrc (Ptr<LteUeRrc> rrc);
 
-
 private:
   // methods forwarded from LteUeRrcSapUser
   /**

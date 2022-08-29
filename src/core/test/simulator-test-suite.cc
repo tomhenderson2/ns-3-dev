@@ -229,8 +229,10 @@ public:
    *
    * @{
    */
-  void Ref (void) const {};
-  void Unref (void) const {};
+  void Ref (void) const
+  {}
+  void Unref (void) const
+  {}
   /** @} */
 
 private:

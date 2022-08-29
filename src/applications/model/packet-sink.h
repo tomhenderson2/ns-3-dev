@@ -105,10 +105,11 @@ public:
    * \param header The SeqTsSize header
    */
   typedef void (* SeqTsSizeCallback)(Ptr<const Packet> p, const Address &from, const Address & to,
-                                   const SeqTsSizeHeader &header);
+                                     const SeqTsSizeHeader &header);
 
 protected:
   virtual void DoDispose (void);
+
 private:
   // inherited from Application base class.
   virtual void StartApplication (void);    // Called at time specified by Start
@@ -167,12 +168,12 @@ private:
       if (InetSocketAddress::IsMatchingType (x))
         {
           InetSocketAddress a = InetSocketAddress::ConvertFrom (x);
-          return Ipv4AddressHash()(a.GetIpv4 ());
+          return Ipv4AddressHash ()(a.GetIpv4 ());
         }
       else if (Inet6SocketAddress::IsMatchingType (x))
         {
           Inet6SocketAddress a = Inet6SocketAddress::ConvertFrom (x);
-          return Ipv6AddressHash()(a.GetIpv6 ());
+          return Ipv6AddressHash ()(a.GetIpv6 ());
         }
 
       NS_ABORT_MSG ("PacketSink: unexpected address type, neither IPv4 nor IPv6");

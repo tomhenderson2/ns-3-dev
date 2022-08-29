@@ -287,13 +287,13 @@ public:
    */
   virtual bool RemoveAddress (uint32_t interface, uint32_t addressIndex) = 0;
 
-   /**
-   * \brief Remove the given address on named Ipv4 interface
-   *
-   * \param interface Interface number of an Ipv4 interface
-   * \param address The address to remove
-   * \returns true if the operation succeeded
-   */
+  /**
+  * \brief Remove the given address on named Ipv4 interface
+  *
+  * \param interface Interface number of an Ipv4 interface
+  * \param address The address to remove
+  * \returns true if the operation succeeded
+  */
   virtual bool RemoveAddress (uint32_t interface, Ipv4Address address) = 0;
 
   /**

@@ -205,7 +205,7 @@ CsmaNetDevice::CsmaNetDevice ()
   m_encapMode = DIX;
 }
 
-CsmaNetDevice::~CsmaNetDevice()
+CsmaNetDevice::~CsmaNetDevice ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_queue = 0;
@@ -323,48 +323,19 @@ CsmaNetDevice::AddHeader (Ptr<Packet> p,   Mac48Address source,  Mac48Address de
   uint16_t lengthType = 0;
   switch (m_encapMode)
     {
-    case DIX:
-      NS_LOG_LOGIC ("Encapsulating packet as DIX (type interpretation)");
-      //
-      // This corresponds to the type interpretation of the lengthType field as
-      // in the old Ethernet Blue Book.
-      //
-      lengthType = protocolNumber;
-
-      //
-      // All Ethernet frames must carry a minimum payload of 46 bytes.  We need
-      // to pad out if we don't have enough bytes.  These must be real bytes
-      // since they will be written to pcap files and compared in regression
-      // trace files.
-      //
-      if (p->GetSize () < 46)
-        {
-          uint8_t buffer[46];
-          memset (buffer, 0, 46);
-          Ptr<Packet> padd = Create<Packet> (buffer, 46 - p->GetSize ());
-          p->AddAtEnd (padd);
-        }
-      break;
-    case LLC:
-      {
-        NS_LOG_LOGIC ("Encapsulating packet as LLC (length interpretation)");
-
-        LlcSnapHeader llc;
-        llc.SetType (protocolNumber);
-        p->AddHeader (llc);
+      case DIX:
+        NS_LOG_LOGIC ("Encapsulating packet as DIX (type interpretation)");
+        //
+        // This corresponds to the type interpretation of the lengthType field as
+        // in the old Ethernet Blue Book.
+        //
+        lengthType = protocolNumber;
 
         //
-        // This corresponds to the length interpretation of the lengthType
-        // field but with an LLC/SNAP header added to the payload as in
-        // IEEE 802.2
-        //
-        lengthType = p->GetSize ();
-
-        //
-        // All Ethernet frames must carry a minimum payload of 46 bytes.  The
-        // LLC SNAP header counts as part of this payload.  We need to padd out
-        // if we don't have enough bytes.  These must be real bytes since they
-        // will be written to pcap files and compared in regression trace files.
+        // All Ethernet frames must carry a minimum payload of 46 bytes.  We need
+        // to pad out if we don't have enough bytes.  These must be real bytes
+        // since they will be written to pcap files and compared in regression
+        // trace files.
         //
         if (p->GetSize () < 46)
           {
@@ -373,16 +344,45 @@ CsmaNetDevice::AddHeader (Ptr<Packet> p,   Mac48Address source,  Mac48Address de
             Ptr<Packet> padd = Create<Packet> (buffer, 46 - p->GetSize ());
             p->AddAtEnd (padd);
           }
+        break;
+      case LLC:
+        {
+          NS_LOG_LOGIC ("Encapsulating packet as LLC (length interpretation)");
 
-        NS_ASSERT_MSG (p->GetSize () <= GetMtu (),
-                       "CsmaNetDevice::AddHeader(): 802.3 Length/Type field with LLC/SNAP: "
-                       "length interpretation must not exceed device frame size minus overhead");
-      }
-      break;
-    case ILLEGAL:
-    default:
-      NS_FATAL_ERROR ("CsmaNetDevice::AddHeader(): Unknown packet encapsulation mode");
-      break;
+          LlcSnapHeader llc;
+          llc.SetType (protocolNumber);
+          p->AddHeader (llc);
+
+          //
+          // This corresponds to the length interpretation of the lengthType
+          // field but with an LLC/SNAP header added to the payload as in
+          // IEEE 802.2
+          //
+          lengthType = p->GetSize ();
+
+          //
+          // All Ethernet frames must carry a minimum payload of 46 bytes.  The
+          // LLC SNAP header counts as part of this payload.  We need to padd out
+          // if we don't have enough bytes.  These must be real bytes since they
+          // will be written to pcap files and compared in regression trace files.
+          //
+          if (p->GetSize () < 46)
+            {
+              uint8_t buffer[46];
+              memset (buffer, 0, 46);
+              Ptr<Packet> padd = Create<Packet> (buffer, 46 - p->GetSize ());
+              p->AddAtEnd (padd);
+            }
+
+          NS_ASSERT_MSG (p->GetSize () <= GetMtu (),
+                         "CsmaNetDevice::AddHeader(): 802.3 Length/Type field with LLC/SNAP: "
+                         "length interpretation must not exceed device frame size minus overhead");
+        }
+        break;
+      case ILLEGAL:
+      default:
+        NS_FATAL_ERROR ("CsmaNetDevice::AddHeader(): Unknown packet encapsulation mode");
+        break;
     }
 
   NS_LOG_LOGIC ("header.SetLengthType (" << lengthType << ")");
@@ -409,28 +409,28 @@ CsmaNetDevice::ProcessHeader (Ptr<Packet> p, uint16_t & param)
   EthernetHeader header (false);
   p->RemoveHeader (header);
 
-  if ((header.GetDestination () != GetBroadcast ()) &&
-      (header.GetDestination () != GetAddress ()))
+  if ((header.GetDestination () != GetBroadcast ())
+      && (header.GetDestination () != GetAddress ()))
     {
       return false;
     }
 
   switch (m_encapMode)
     {
-    case DIX:
-      param = header.GetLengthType ();
-      break;
-    case LLC:
-      {
-        LlcSnapHeader llc;
-        p->RemoveHeader (llc);
-        param = llc.GetType ();
-      }
-      break;
-    case ILLEGAL:
-    default:
-      NS_FATAL_ERROR ("CsmaNetDevice::ProcessHeader(): Unknown packet encapsulation mode");
-      break;
+      case DIX:
+        param = header.GetLengthType ();
+        break;
+      case LLC:
+        {
+          LlcSnapHeader llc;
+          p->RemoveHeader (llc);
+          param = llc.GetType ();
+        }
+        break;
+      case ILLEGAL:
+      default:
+        NS_FATAL_ERROR ("CsmaNetDevice::ProcessHeader(): Unknown packet encapsulation mode");
+        break;
     }
   return true;
 }
@@ -660,7 +660,7 @@ CsmaNetDevice::Attach (Ptr<CsmaChannel> ch)
   //
   // We use the Ethernet interframe gap of 96 bit times.
   //
-  m_tInterframeGap = m_bps.CalculateBytesTxTime (96/8);
+  m_tInterframeGap = m_bps.CalculateBytesTxTime (96 / 8);
 
   //
   // This device is up whenever a channel is attached to it.

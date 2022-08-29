@@ -107,8 +107,7 @@ public:
 
 SixlowpanIphcStatefulImplTest::SixlowpanIphcStatefulImplTest ()
   : TestCase ("Sixlowpan IPHC stateful implementation")
-{
-}
+{}
 
 bool
 SixlowpanIphcStatefulImplTest::ReceiveFromMockDevice (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol,
@@ -120,11 +119,11 @@ SixlowpanIphcStatefulImplTest::ReceiveFromMockDevice (Ptr<NetDevice> device, Ptr
   incomingPkt.dst = destination;
   m_txPackets.push_back (incomingPkt);
 
-  Ptr<MockNetDevice> mockDev = DynamicCast<MockNetDevice> (m_mockDevices.Get(1));
+  Ptr<MockNetDevice> mockDev = DynamicCast<MockNetDevice> (m_mockDevices.Get (1));
   if (mockDev)
     {
       uint32_t id = mockDev->GetNode ()->GetId ();
-      Simulator::ScheduleWithContext (id, Time(1), &MockNetDevice::Receive, mockDev, incomingPkt.packet, protocol, destination, source, packetType);
+      Simulator::ScheduleWithContext (id, Time (1), &MockNetDevice::Receive, mockDev, incomingPkt.packet, protocol, destination, source, packetType);
     }
   return true;
 }
@@ -161,7 +160,7 @@ void
 SixlowpanIphcStatefulImplTest::DoRun (void)
 {
   NodeContainer nodes;
-  nodes.Create(2);
+  nodes.Create (2);
 
   // First node, setup NetDevices.
   Ptr<MockNetDevice> mockNetDevice0 = CreateObject<MockNetDevice> ();
@@ -319,6 +318,7 @@ class SixlowpanIphcStatefulTestSuite : public TestSuite
 {
 public:
   SixlowpanIphcStatefulTestSuite ();
+
 private:
 };
 

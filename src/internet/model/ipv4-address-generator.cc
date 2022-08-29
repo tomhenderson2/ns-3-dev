@@ -147,6 +147,7 @@ public:
    * \brief Used to turn off fatal errors and assertions, for testing
    */
   void TestMode (void);
+
 private:
   static const uint32_t N_BITS = 32;  //!< the number of bits in the address
   static const uint32_t MOST_SIGNIFICANT_BIT = 0x80000000; //!< MSB set to 1
@@ -163,7 +164,7 @@ private:
    */
   class NetworkState
   {
-public:
+  public:
     uint32_t mask;      //!< the network mask
     uint32_t shift;     //!< a shift
     uint32_t network;   //!< the network
@@ -178,7 +179,7 @@ public:
    */
   class Entry
   {
-public:
+  public:
     uint32_t addrLow;  //!< the lowest allocated address
     uint32_t addrHigh; //!< the highest allocated address
   };
@@ -325,8 +326,8 @@ Ipv4AddressGeneratorImpl::GetAddress (
   uint32_t index = MaskToIndex (mask);
 
   return Ipv4Address (
-           (m_netTable[index].network << m_netTable[index].shift) |
-           m_netTable[index].addr);
+    (m_netTable[index].network << m_netTable[index].shift) |
+    m_netTable[index].addr);
 }
 
 Ipv4Address
@@ -346,8 +347,8 @@ Ipv4AddressGeneratorImpl::NextAddress (const Ipv4Mask mask)
                        "Ipv4AddressGeneratorImpl::NextAddress(): Address overflow");
 
   Ipv4Address addr = Ipv4Address (
-      (m_netTable[index].network << m_netTable[index].shift) |
-      m_netTable[index].addr);
+    (m_netTable[index].network << m_netTable[index].shift) |
+    m_netTable[index].addr);
 
   ++m_netTable[index].addr;
 //

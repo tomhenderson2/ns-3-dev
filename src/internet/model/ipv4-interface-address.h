@@ -47,7 +47,8 @@ public:
    * \enum InterfaceAddressScope_e
    * \brief Address scope.
    */
-  enum InterfaceAddressScope_e {
+  enum InterfaceAddressScope_e
+  {
     HOST,
     LINK,
     GLOBAL
@@ -203,13 +204,13 @@ std::ostream& operator<< (std::ostream& os, const Ipv4InterfaceAddress &addr);
 
 inline bool operator == (const Ipv4InterfaceAddress &a, const Ipv4InterfaceAddress &b)
 {
-  return (a.m_local == b.m_local && a.m_mask == b.m_mask &&
-          a.m_broadcast == b.m_broadcast && a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
+  return (a.m_local == b.m_local && a.m_mask == b.m_mask
+          && a.m_broadcast == b.m_broadcast && a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
 }
 inline bool operator != (const Ipv4InterfaceAddress &a, const Ipv4InterfaceAddress &b)
 {
-  return (a.m_local != b.m_local || a.m_mask != b.m_mask ||
-          a.m_broadcast != b.m_broadcast || a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
+  return (a.m_local != b.m_local || a.m_mask != b.m_mask
+          || a.m_broadcast != b.m_broadcast || a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
 }
 
 

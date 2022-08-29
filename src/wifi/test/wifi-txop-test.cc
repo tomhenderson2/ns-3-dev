@@ -1,4 +1,4 @@
- /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
+/* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
  * Copyright (c) 2020 Universita' degli Studi di Napoli Federico II
  *
@@ -109,12 +109,10 @@ WifiTxopTest::WifiTxopTest (bool pifsRecovery)
     m_txopLimit (MicroSeconds (4768)),
     m_received (0),
     m_pifsRecovery (pifsRecovery)
-{
-}
+{}
 
 WifiTxopTest::~WifiTxopTest ()
-{
-}
+{}
 
 void
 WifiTxopTest::L7Receive (std::string context, Ptr<const Packet> p, const Address &addr)
@@ -281,27 +279,27 @@ WifiTxopTest::DoRun (void)
   dev->GetMac ()->GetWifiPhy ()->SetPostReceptionErrorModel (sta2Pem);
 
   // UL Traffic (the first station sends one frame to the AP)
-    {
-      PacketSocketAddress socket;
-      socket.SetSingleDevice (m_staDevices.Get (0)->GetIfIndex ());
-      socket.SetPhysicalAddress (m_apDevices.Get (0)->GetAddress ());
-      socket.SetProtocol (1);
+  {
+    PacketSocketAddress socket;
+    socket.SetSingleDevice (m_staDevices.Get (0)->GetIfIndex ());
+    socket.SetPhysicalAddress (m_apDevices.Get (0)->GetAddress ());
+    socket.SetProtocol (1);
 
-      Ptr<PacketSocketClient> client = CreateObject<PacketSocketClient> ();
-      client->SetAttribute ("PacketSize", UintegerValue (1500));
-      client->SetAttribute ("MaxPackets", UintegerValue (1));
-      client->SetAttribute ("Interval", TimeValue (MicroSeconds (0)));
-      client->SetRemote (socket);
-      wifiStaNodes.Get (0)->AddApplication (client);
-      client->SetStartTime (MilliSeconds (412));
-      client->SetStopTime (Seconds (1.0));
+    Ptr<PacketSocketClient> client = CreateObject<PacketSocketClient> ();
+    client->SetAttribute ("PacketSize", UintegerValue (1500));
+    client->SetAttribute ("MaxPackets", UintegerValue (1));
+    client->SetAttribute ("Interval", TimeValue (MicroSeconds (0)));
+    client->SetRemote (socket);
+    wifiStaNodes.Get (0)->AddApplication (client);
+    client->SetStartTime (MilliSeconds (412));
+    client->SetStopTime (Seconds (1.0));
 
-      Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer> ();
-      server->SetLocal (socket);
-      wifiApNode.Get (0)->AddApplication (server);
-      server->SetStartTime (Seconds (0.0));
-      server->SetStopTime (Seconds (1.0));
-    }
+    Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer> ();
+    server->SetLocal (socket);
+    wifiApNode.Get (0)->AddApplication (server);
+    server->SetStartTime (Seconds (0.0));
+    server->SetStopTime (Seconds (1.0));
+  }
 
   Config::Connect ("/NodeList/*/ApplicationList/*/$ns3::PacketSocketServer/Rx",
                    MakeCallback (&WifiTxopTest::L7Receive, this));
@@ -437,7 +435,7 @@ WifiTxopTest::CheckResults (void)
   // expires, the AP performs PIFS recovery or invoke backoff, without terminating the TXOP,
   // because a non-initial frame of the TXOP failed
   tEnd = m_txPsdus[4].txStart + m_txPsdus[4].txDuration
-         + sifs + slot + WifiPhy::CalculatePhyPreambleAndHeaderDuration (m_txPsdus[4].txVector); // AckTimeout
+    + sifs + slot + WifiPhy::CalculatePhyPreambleAndHeaderDuration (m_txPsdus[4].txVector);      // AckTimeout
   tStart = m_txPsdus[5].txStart;
 
   if (m_pifsRecovery)
@@ -511,7 +509,7 @@ WifiTxopTest::CheckResults (void)
   NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "CF-End sent too late");
   NS_TEST_ASSERT_MSG_EQ (m_txPsdus[9].header.IsCfEnd (), true, "Expected a CF-End frame");
   NS_TEST_ASSERT_MSG_EQ (m_txPsdus[9].header.GetDuration (), Seconds (0),
-                        "Duration/ID must be set to 0 for CF-End frames");
+                         "Duration/ID must be set to 0 for CF-End frames");
 
   // the CF-End frame resets the NAV on STA1, which can now transmit
   tEnd = m_txPsdus[9].txStart + m_txPsdus[9].txDuration;
@@ -552,7 +550,7 @@ WifiTxopTest::CheckResults (void)
   NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "CF-End sent too late");
   NS_TEST_ASSERT_MSG_EQ (m_txPsdus[12].header.IsCfEnd (), true, "Expected a CF-End frame");
   NS_TEST_ASSERT_MSG_EQ (m_txPsdus[12].header.GetDuration (), Seconds (0),
-                        "Duration/ID must be set to 0 for CF-End frames");
+                         "Duration/ID must be set to 0 for CF-End frames");
 
 
   /*

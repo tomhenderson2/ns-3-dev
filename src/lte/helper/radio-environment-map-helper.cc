@@ -49,13 +49,11 @@ NS_LOG_COMPONENT_DEFINE ("RadioEnvironmentMapHelper");
 NS_OBJECT_ENSURE_REGISTERED (RadioEnvironmentMapHelper);
 
 RadioEnvironmentMapHelper::RadioEnvironmentMapHelper ()
-{
-}
+{}
 
 
 RadioEnvironmentMapHelper::~RadioEnvironmentMapHelper ()
-{
-}
+{}
 
 
 
@@ -71,7 +69,7 @@ RadioEnvironmentMapHelper::GetTypeId (void)
   NS_LOG_FUNCTION ("RadioEnvironmentMapHelper::GetTypeId");
   static TypeId tid = TypeId ("ns3::RadioEnvironmentMapHelper")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<RadioEnvironmentMapHelper> ()
     .AddAttribute ("Channel",
                    "The DL spectrum channel for which the RadioEnvironment Map is to be generated. "
@@ -98,7 +96,7 @@ RadioEnvironmentMapHelper::GetTypeId (void)
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&RadioEnvironmentMapHelper::m_yMin),
                    MakeDoubleChecker<double> ())
-   .AddAttribute ("XMax", "The max x coordinate of the map.",
+    .AddAttribute ("XMax", "The max x coordinate of the map.",
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&RadioEnvironmentMapHelper::m_xMax),
                    MakeDoubleChecker<double> ())
@@ -106,20 +104,20 @@ RadioEnvironmentMapHelper::GetTypeId (void)
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&RadioEnvironmentMapHelper::m_yMax),
                    MakeDoubleChecker<double> ())
-   .AddAttribute ("XRes", "The resolution (number of points) of the map along the x axis.",
+    .AddAttribute ("XRes", "The resolution (number of points) of the map along the x axis.",
                    UintegerValue (100),
                    MakeUintegerAccessor (&RadioEnvironmentMapHelper::m_xRes),
-                  MakeUintegerChecker<uint32_t> (2,std::numeric_limits<uint16_t>::max ()))
+                   MakeUintegerChecker<uint32_t> (2,std::numeric_limits<uint16_t>::max ()))
     .AddAttribute ("YRes", "The resolution (number of points) of the map along the y axis.",
                    UintegerValue (100),
                    MakeUintegerAccessor (&RadioEnvironmentMapHelper::m_yRes),
                    MakeUintegerChecker<uint16_t> (2,std::numeric_limits<uint16_t>::max ()))
     .AddAttribute ("Z", "The value of the z coordinate for which the map is to be generated",
-		   DoubleValue (0.0),
+                   DoubleValue (0.0),
                    MakeDoubleAccessor (&RadioEnvironmentMapHelper::m_z),
                    MakeDoubleChecker<double> ())
     .AddAttribute ("StopWhenDone", "If true, Simulator::Stop () will be called as soon as the REM has been generated",
-		   BooleanValue (true),
+                   BooleanValue (true),
                    MakeBooleanAccessor (&RadioEnvironmentMapHelper::m_stopWhenDone),
                    MakeBooleanChecker ())
     .AddAttribute ("NoisePower",
@@ -170,18 +168,18 @@ RadioEnvironmentMapHelper::SetBandwidth (uint16_t bw)
 {
   switch (bw)
     {
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_bandwidth = bw;
-      break;
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_bandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " << bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " << bw);
+        break;
     }
 }
 
@@ -232,8 +230,8 @@ void
 RadioEnvironmentMapHelper::DelayedInstall ()
 {
   NS_LOG_FUNCTION (this);
-  m_xStep = (m_xMax - m_xMin)/(m_xRes-1);
-  m_yStep = (m_yMax - m_yMin)/(m_yRes-1);
+  m_xStep = (m_xMax - m_xMin) / (m_xRes - 1);
+  m_yStep = (m_yMax - m_yMin) / (m_yRes - 1);
 
   if ((double)m_xRes * (double) m_yRes < (double) m_maxPointsPerIteration)
     {
@@ -260,9 +258,9 @@ RadioEnvironmentMapHelper::DelayedInstall ()
   double yMinNext = m_yMin;
   uint32_t numPointsCurrentIteration = 0;
   bool justScheduled = false;
-  for (double x = m_xMin; x < m_xMax + 0.5*m_xStep; x += m_xStep)
+  for (double x = m_xMin; x < m_xMax + 0.5 * m_xStep; x += m_xStep)
     {
-      for (double y = m_yMin; y < m_yMax + 0.5*m_yStep ; y += m_yStep)
+      for (double y = m_yMin; y < m_yMax + 0.5 * m_yStep; y += m_yStep)
         {
           if (justScheduled)
             {
@@ -273,7 +271,7 @@ RadioEnvironmentMapHelper::DelayedInstall ()
 
           ++numPointsCurrentIteration;
           if ((numPointsCurrentIteration == m_maxPointsPerIteration)
-              || ((x > m_xMax - 0.5*m_xStep) && (y > m_yMax - 0.5*m_yStep)) )
+              || ((x > m_xMax - 0.5 * m_xStep) && (y > m_yMax - 0.5 * m_yStep)) )
             {
               Simulator::Schedule (Seconds (remIterationStartTime),
                                    &RadioEnvironmentMapHelper::RunOneIteration,
@@ -298,10 +296,10 @@ RadioEnvironmentMapHelper::RunOneIteration (double xMin, double xMax, double yMi
   std::list<RemPoint>::iterator remIt = m_rem.begin ();
   double x = 0.0;
   double y = 0.0;
-  for (x = xMin; x < xMax + 0.5*m_xStep; x += m_xStep)
+  for (x = xMin; x < xMax + 0.5 * m_xStep; x += m_xStep)
     {
       for (y = (x == xMin) ? yMin : m_yMin;
-           y < ((x == xMax) ? yMax : m_yMax) + 0.5*m_yStep;
+           y < ((x == xMax) ? yMax : m_yMax) + 0.5 * m_yStep;
            y += m_yStep)
         {
           NS_ASSERT (remIt != m_rem.end ());
@@ -314,7 +312,7 @@ RadioEnvironmentMapHelper::RunOneIteration (double xMin, double xMax, double yMi
 
   if (remIt != m_rem.end ())
     {
-      NS_ASSERT ((x > m_xMax - 0.5*m_xStep) && (y > m_yMax - 0.5*m_yStep));
+      NS_ASSERT ((x > m_xMax - 0.5 * m_xStep) && (y > m_yMax - 0.5 * m_yStep));
       NS_LOG_LOGIC ("deactivating RemSpectrumPhys that are unneeded in the last iteration");
       while (remIt != m_rem.end ())
         {
@@ -343,9 +341,9 @@ RadioEnvironmentMapHelper::PrintAndReset ()
         }
       Vector pos = it->bmm->GetPosition ();
       NS_LOG_LOGIC ("output: " << pos.x << "\t"
-                    << pos.y << "\t"
-                    << pos.z << "\t"
-                    << it->phy->GetSinr (m_noisePower));
+                               << pos.y << "\t"
+                               << pos.z << "\t"
+                               << it->phy->GetSinr (m_noisePower));
       m_outFile << pos.x << "\t"
                 << pos.y << "\t"
                 << pos.z << "\t"

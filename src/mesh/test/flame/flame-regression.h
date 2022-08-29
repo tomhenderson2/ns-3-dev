@@ -66,7 +66,7 @@ class FlameRegressionTest : public TestCase
 {
 public:
   FlameRegressionTest ();
-  virtual ~FlameRegressionTest();
+  virtual ~FlameRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function

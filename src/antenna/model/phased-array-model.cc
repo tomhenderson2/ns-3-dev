@@ -26,7 +26,7 @@
 
 namespace ns3 {
 
-uint32_t PhasedArrayModel::m_idCounter = 0 ;
+uint32_t PhasedArrayModel::m_idCounter = 0;
 
 NS_LOG_COMPONENT_DEFINE ("PhasedArrayModel");
 

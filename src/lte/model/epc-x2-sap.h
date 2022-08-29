@@ -537,13 +537,11 @@ private:
 template <class C>
 EpcX2SpecificEpcX2SapProvider<C>::EpcX2SpecificEpcX2SapProvider (C* x2)
   : m_x2 (x2)
-{
-}
+{}
 
 template <class C>
 EpcX2SpecificEpcX2SapProvider<C>::EpcX2SpecificEpcX2SapProvider ()
-{
-}
+{}
 
 template <class C>
 void
@@ -675,13 +673,11 @@ private:
 template <class C>
 EpcX2SpecificEpcX2SapUser<C>::EpcX2SpecificEpcX2SapUser (C* rrc)
   : m_rrc (rrc)
-{
-}
+{}
 
 template <class C>
 EpcX2SpecificEpcX2SapUser<C>::EpcX2SpecificEpcX2SapUser ()
-{
-}
+{}
 
 template <class C>
 void

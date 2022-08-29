@@ -44,7 +44,7 @@ RecipientBlockAckAgreement::RecipientBlockAckAgreement (Mac48Address originator,
   : BlockAckAgreement (originator, tid)
 {
   NS_LOG_FUNCTION (this << originator << amsduSupported << +tid << bufferSize
-                   << timeout << startingSeq << htSupported);
+                        << timeout << startingSeq << htSupported);
 
   m_amsduSupported = amsduSupported;
   m_bufferSize = bufferSize;
@@ -78,8 +78,8 @@ RecipientBlockAckAgreement::PassBufferedMpdusUntilFirstLost (void)
 
   // There cannot be old MPDUs in the buffer (we just check the MPDU with the
   // highest sequence number)
-  NS_ASSERT (m_bufferedMpdus.empty () ||
-             GetDistance (m_bufferedMpdus.rbegin ()->first.first, m_winStartB) < SEQNO_SPACE_HALF_SIZE);
+  NS_ASSERT (m_bufferedMpdus.empty ()
+             || GetDistance (m_bufferedMpdus.rbegin ()->first.first, m_winStartB) < SEQNO_SPACE_HALF_SIZE);
 
   auto it = m_bufferedMpdus.begin ();
 
@@ -99,8 +99,8 @@ RecipientBlockAckAgreement::PassBufferedMpdusWithSeqNumberLessThan (uint16_t new
 
   // There cannot be old MPDUs in the buffer (we just check the MPDU with the
   // highest sequence number)
-  NS_ASSERT (m_bufferedMpdus.empty () ||
-             GetDistance (m_bufferedMpdus.rbegin ()->first.first, m_winStartB) < SEQNO_SPACE_HALF_SIZE);
+  NS_ASSERT (m_bufferedMpdus.empty ()
+             || GetDistance (m_bufferedMpdus.rbegin ()->first.first, m_winStartB) < SEQNO_SPACE_HALF_SIZE);
 
   auto it = m_bufferedMpdus.begin ();
 

@@ -43,6 +43,7 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   xmlTextWriterPtr m_writer; ///< XML writer
 };
@@ -61,6 +62,7 @@ public:
   virtual void Default (void);
   virtual void Global (void);
   virtual void Attributes (void);
+
 private:
   std::string m_filename; ///< the file name
 };

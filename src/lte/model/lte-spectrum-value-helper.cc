@@ -130,8 +130,8 @@ LteSpectrumValueHelper::GetDownlinkCarrierBand (uint32_t nDl)
   NS_LOG_FUNCTION (nDl);
   for (uint16_t i = 0; i < NUM_EUTRA_BANDS; ++i)
     {
-      if (g_eutraChannelNumbers[i].rangeNdl1 <= nDl &&
-          g_eutraChannelNumbers[i].rangeNdl2 >= nDl)
+      if (g_eutraChannelNumbers[i].rangeNdl1 <= nDl
+          && g_eutraChannelNumbers[i].rangeNdl2 >= nDl)
         {
           NS_LOG_LOGIC ("entry " << i << " fDlLow=" << g_eutraChannelNumbers[i].fDlLow);
           return i;
@@ -147,8 +147,8 @@ LteSpectrumValueHelper::GetUplinkCarrierBand (uint32_t nUl)
   NS_LOG_FUNCTION (nUl);
   for (uint16_t i = 0; i < NUM_EUTRA_BANDS; ++i)
     {
-      if (g_eutraChannelNumbers[i].rangeNul1 <= nUl &&
-          g_eutraChannelNumbers[i].rangeNul2 >= nUl)
+      if (g_eutraChannelNumbers[i].rangeNul1 <= nUl
+          && g_eutraChannelNumbers[i].rangeNul2 >= nUl)
         {
           NS_LOG_LOGIC ("entry " << i << " fUlLow=" << g_eutraChannelNumbers[i].fUlLow);
           return i;
@@ -188,20 +188,20 @@ LteSpectrumValueHelper::GetChannelBandwidth (uint16_t transmissionBandwidth)
   NS_LOG_FUNCTION (transmissionBandwidth);
   switch (transmissionBandwidth)
     {
-    case 6:
-      return 1.4e6;
-    case 15:
-      return 3.0e6;
-    case 25:
-      return 5.0e6;
-    case 50:
-      return 10.0e6;
-    case 75:
-      return 15.0e6;
-    case 100:
-      return 20.0e6;
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " << transmissionBandwidth);
+      case 6:
+        return 1.4e6;
+      case 15:
+        return 3.0e6;
+      case 25:
+        return 5.0e6;
+      case 50:
+        return 10.0e6;
+      case 75:
+        return 15.0e6;
+      case 100:
+        return 20.0e6;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " << transmissionBandwidth);
     }
 }
 
@@ -225,8 +225,7 @@ struct LteSpectrumModelId
 LteSpectrumModelId::LteSpectrumModelId (uint32_t f, uint8_t b)
   : earfcn (f),
     bandwidth (b)
-{
-}
+{}
 
 /**
  * Constructor
@@ -353,7 +352,7 @@ LteSpectrumValueHelper::CreateUlTxPowerSpectralDensity (uint16_t earfcn, uint16_
   // powerTx is expressed in dBm. We must convert it into natural unit.
   double powerTxW = std::pow (10., (powerTx - 30) / 10);
 
-  double txPowerDensity = (powerTxW / (activeRbs.size() * 180000));
+  double txPowerDensity = (powerTxW / (activeRbs.size () * 180000));
 
   for (std::vector <int>::iterator it = activeRbs.begin (); it != activeRbs.end (); it++)
     {

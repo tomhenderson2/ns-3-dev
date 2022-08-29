@@ -66,7 +66,7 @@ EpcSgwApplication::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcSgwApplication")
     .SetParent<Object> ()
-    .SetGroupName("Lte");
+    .SetGroupName ("Lte");
   return tid;
 }
 
@@ -110,25 +110,25 @@ EpcSgwApplication::RecvFromS11Socket (Ptr<Socket> socket)
 
   switch (msgType)
     {
-    case GtpcHeader::CreateSessionRequest:
-      DoRecvCreateSessionRequest (packet);
-      break;
+      case GtpcHeader::CreateSessionRequest:
+        DoRecvCreateSessionRequest (packet);
+        break;
 
-    case GtpcHeader::ModifyBearerRequest:
-      DoRecvModifyBearerRequest (packet);
-      break;
+      case GtpcHeader::ModifyBearerRequest:
+        DoRecvModifyBearerRequest (packet);
+        break;
 
-    case GtpcHeader::DeleteBearerCommand:
-      DoRecvDeleteBearerCommand (packet);
-      break;
+      case GtpcHeader::DeleteBearerCommand:
+        DoRecvDeleteBearerCommand (packet);
+        break;
 
-    case GtpcHeader::DeleteBearerResponse:
-      DoRecvDeleteBearerResponse (packet);
-      break;
+      case GtpcHeader::DeleteBearerResponse:
+        DoRecvDeleteBearerResponse (packet);
+        break;
 
-    default:
-      NS_FATAL_ERROR ("GTP-C message not supported");
-      break;
+      default:
+        NS_FATAL_ERROR ("GTP-C message not supported");
+        break;
     }
 }
 
@@ -160,21 +160,21 @@ EpcSgwApplication::RecvFromS5cSocket (Ptr<Socket> socket)
 
   switch (msgType)
     {
-    case GtpcHeader::CreateSessionResponse:
-      DoRecvCreateSessionResponse (packet);
-      break;
+      case GtpcHeader::CreateSessionResponse:
+        DoRecvCreateSessionResponse (packet);
+        break;
 
-    case GtpcHeader::ModifyBearerResponse:
-      DoRecvModifyBearerResponse (packet);
-      break;
+      case GtpcHeader::ModifyBearerResponse:
+        DoRecvModifyBearerResponse (packet);
+        break;
 
-    case GtpcHeader::DeleteBearerRequest:
-      DoRecvDeleteBearerRequest (packet);
-      break;
+      case GtpcHeader::DeleteBearerRequest:
+        DoRecvDeleteBearerRequest (packet);
+        break;
 
-    default:
-      NS_FATAL_ERROR ("GTP-C message not supported");
-      break;
+      default:
+        NS_FATAL_ERROR ("GTP-C message not supported");
+        break;
     }
 }
 
@@ -256,7 +256,7 @@ EpcSgwApplication::DoRecvCreateSessionRequest (Ptr<Packet> packet)
   msgOut.SetSenderCpFteid (sgwS5cFteid); // S5 SGW GTP-C TEID
 
   std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts =
-      msg.GetBearerContextsToBeCreated ();
+    msg.GetBearerContextsToBeCreated ();
   NS_LOG_DEBUG ("BearerContextToBeCreated size = " << bearerContexts.size ());
   std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContextsOut;
   for (auto &bearerContext : bearerContexts)
@@ -313,7 +313,7 @@ EpcSgwApplication::DoRecvModifyBearerRequest (Ptr<Packet> packet)
 
   std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContextsOut;
   std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContexts
-      = msg.GetBearerContextsToBeModified ();
+    = msg.GetBearerContextsToBeModified ();
   NS_LOG_DEBUG ("BearerContextsToBeModified size = " << bearerContexts.size ());
   for (auto &bearerContext : bearerContexts)
     {
@@ -414,7 +414,7 @@ EpcSgwApplication::DoRecvCreateSessionResponse (Ptr<Packet> packet)
   GtpcHeader::Fteid_t mmeS11Fteid = m_mmeS11FteidBySgwS5cTeid[teid];
 
   std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContexts =
-      msg.GetBearerContextsCreated ();
+    msg.GetBearerContextsCreated ();
   NS_LOG_DEBUG ("BearerContextsCreated size = " << bearerContexts.size ());
   std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContextsOut;
   for (auto &bearerContext : bearerContexts)
@@ -428,15 +428,15 @@ EpcSgwApplication::DoRecvCreateSessionResponse (Ptr<Packet> packet)
       bearerContextOut.tft = bearerContext.tft;
       bearerContextsOut.push_back (bearerContext);
     }
-    msgOut.SetBearerContextsCreated (bearerContextsOut);
+  msgOut.SetBearerContextsCreated (bearerContextsOut);
 
-    msgOut.SetTeid (mmeS11Fteid.teid);
-    msgOut.ComputeMessageLength ();
+  msgOut.SetTeid (mmeS11Fteid.teid);
+  msgOut.ComputeMessageLength ();
 
-    Ptr<Packet> packetOut = Create <Packet> ();
-    packetOut->AddHeader (msgOut);
-    NS_LOG_DEBUG ("Send CreateSessionResponse to MME " << mmeS11Fteid.addr);
-    m_s11Socket->SendTo (packetOut, 0, InetSocketAddress (mmeS11Fteid.addr, m_gtpcUdpPort));
+  Ptr<Packet> packetOut = Create <Packet> ();
+  packetOut->AddHeader (msgOut);
+  NS_LOG_DEBUG ("Send CreateSessionResponse to MME " << mmeS11Fteid.addr);
+  m_s11Socket->SendTo (packetOut, 0, InetSocketAddress (mmeS11Fteid.addr, m_gtpcUdpPort));
 }
 
 void

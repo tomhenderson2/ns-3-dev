@@ -348,7 +348,7 @@ void RadvdInterface::SetLastRaTxTime (Time now)
   m_lastSendTime = now;
   if (m_initialRtrAdvertisementsLeft)
     {
-      m_initialRtrAdvertisementsLeft --;
+      m_initialRtrAdvertisementsLeft--;
     }
 }
 

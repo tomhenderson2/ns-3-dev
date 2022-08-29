@@ -158,7 +158,6 @@ public:
    */
   void RecvFromX2uSocket (Ptr<Socket> socket);
 
-
 protected:
   // Interface provided by EpcX2SapProvider
   /**
@@ -205,7 +204,6 @@ protected:
 
   EpcX2SapUser* m_x2SapUser; ///< X2 SAP user
   EpcX2SapProvider* m_x2SapProvider; ///< X2 SAP provider
-
 
 private:
 

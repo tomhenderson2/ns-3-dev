@@ -48,7 +48,7 @@ public:
   /**
    * Reference-counting destructor.
    */
-  ~GnuplotDataset();
+  ~GnuplotDataset ();
 
   /**
    * Reference-counting assignment operator.
@@ -120,7 +120,8 @@ public:
   /**
    * The plotting style to use for this dataset.
    */
-  enum Style {
+  enum Style
+  {
     LINES,
     POINTS,
     LINES_POINTS,
@@ -134,7 +135,8 @@ public:
   /**
    * Whether errorbars should be used for this dataset.
    */
-  enum ErrorBars {
+  enum ErrorBars
+  {
     NONE,
     X,
     Y,
@@ -214,7 +216,8 @@ private:
   /**
    * A point in a 2D plot
    */
-  struct Point {
+  struct Point
+  {
     bool empty; //!< the point is empty
     double x; //!< X coordinate
     double y; //!< Y coordinate
@@ -311,7 +314,8 @@ private:
   /**
    * A point in a 3D plot
    */
-  struct Point {
+  struct Point
+  {
     bool empty; //!< the point is empty
     double x; //!< X coordinate
     double y; //!< Y coordinate
@@ -377,7 +381,7 @@ public:
    *        Gnuplot::GenerateOutput to the gnuplot program.
    * \param title title line of the plot page
    */
-  Gnuplot (const std::string& outputFilename="", const std::string& title = "");
+  Gnuplot (const std::string& outputFilename = "", const std::string& title = "");
 
   /**
    * \param outputFilename the name of the file where the rendering of the

@@ -56,6 +56,7 @@ public:
   static TypeId GetTypeId (void);
 
   virtual double CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
+
 private:
   double m_thresh;  //!< SINR threshold.
 
@@ -247,6 +248,7 @@ public:
                              UanPdp pdp,
                              const UanTransducer::ArrivalList &arrivalList
                              ) const;
+
 private:
   uint32_t m_hops;  //!< Number of hops.
 

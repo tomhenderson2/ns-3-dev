@@ -65,12 +65,10 @@ OkumuraHataPropagationLossModel::GetTypeId (void)
 
 OkumuraHataPropagationLossModel::OkumuraHataPropagationLossModel ()
   : PropagationLossModel ()
-{
-}
+{}
 
 OkumuraHataPropagationLossModel::~OkumuraHataPropagationLossModel ()
-{
-}
+{}
 
 double
 OkumuraHataPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
@@ -146,8 +144,8 @@ OkumuraHataPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityMode
 
 double
 OkumuraHataPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-						Ptr<MobilityModel> a,
-						Ptr<MobilityModel> b) const
+                                                Ptr<MobilityModel> a,
+                                                Ptr<MobilityModel> b) const
 {
   return (txPowerDbm - GetLoss (a, b));
 }

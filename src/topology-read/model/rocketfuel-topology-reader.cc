@@ -385,7 +385,7 @@ RocketfuelTopologyReader::Read (void)
 
       std::string matched_string;
 
-      for (auto it = matches.begin ()+1; it != matches.end (); it++)
+      for (auto it = matches.begin () + 1; it != matches.end (); it++)
         {
           if (it->matched)
             {

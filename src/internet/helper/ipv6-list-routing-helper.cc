@@ -26,10 +26,9 @@
 namespace ns3 {
 
 Ipv6ListRoutingHelper::Ipv6ListRoutingHelper ()
-{
-}
+{}
 
-Ipv6ListRoutingHelper::~Ipv6ListRoutingHelper()
+Ipv6ListRoutingHelper::~Ipv6ListRoutingHelper ()
 {
   for (std::list<std::pair<const Ipv6RoutingHelper *, int16_t> >::iterator i = m_list.begin ();
        i != m_list.end (); ++i)

@@ -44,11 +44,9 @@ public:
     : TestCase (lazy ? "Check Waypoint Mobility Model LAZY notification accuracy"
                 : "Check Waypoint Mobility Model NON-LAZY notification accuracy"),
       lazyNotify (lazy)
-  {
-  }
+  {}
   virtual ~WaypointMobilityModelNotifyTest ()
-  {
-  }
+  {}
 
 private:
   std::vector<Ptr<MobilityModel> > mobilityStack; ///< mobilty model
@@ -56,6 +54,7 @@ private:
   uint32_t waypointCount; ///< waypoint count
   std::deque<Waypoint> waypoints; ///< waypoints
   bool lazyNotify; ///< lazy notify?
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -71,8 +70,8 @@ private:
 void
 WaypointMobilityModelNotifyTest::DoTeardown (void)
 {
-  mobilityStack.clear();
-  waypoints.clear();
+  mobilityStack.clear ();
+  waypoints.clear ();
 }
 
 void
@@ -172,17 +171,16 @@ class WaypointMobilityModelAddWaypointTest : public TestCase
 public:
   WaypointMobilityModelAddWaypointTest ()
     : TestCase ("Check Waypoint Mobility Model waypoint add")
-  {
-  }
+  {}
   virtual ~WaypointMobilityModelAddWaypointTest ()
-  {
-  }
+  {}
 
 private:
   Ptr<MobilityModel> m_mobilityModel; ///< mobility model
   uint32_t m_waypointCount; ///< waypoint count
   uint32_t m_waypointCounter; ///< waypoint counter
   Waypoint m_nextWaypoint; ///< next waypoint
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -238,7 +236,7 @@ WaypointMobilityModelAddWaypointTest::CourseChangeCallback (Ptr<const MobilityMo
 
   if (now < Seconds ((double)m_waypointCount) )
     {
-      m_waypointCounter ++;
+      m_waypointCounter++;
       m_nextWaypoint = Waypoint (Seconds (m_waypointCounter), Vector (0.0, 0.0, 0.0));
       mob->AddWaypoint (m_nextWaypoint);
 

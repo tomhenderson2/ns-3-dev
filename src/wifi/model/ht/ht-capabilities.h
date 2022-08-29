@@ -270,7 +270,6 @@ public:
    */
   uint8_t GetRxHighestSupportedAntennas (void) const;
 
-
 private:
   //HT Capabilities Info field
   uint8_t m_ldpc;                  ///< LDPC

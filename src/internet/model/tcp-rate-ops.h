@@ -187,8 +187,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual ~TcpRateLinux () override
-  {
-  }
+  {}
 
   virtual void SkbSent (TcpTxItem *skb, bool isStartOfTransmission) override;
   virtual void SkbDelivered (TcpTxItem * skb) override;

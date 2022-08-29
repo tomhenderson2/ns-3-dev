@@ -76,11 +76,16 @@ static int gVerbose = 0; // Set to true to turn on logging messages.
 static char
 AsciiToLowCase (char c)
 {
-  if (c >= ASCII_a && c <= ASCII_z) {
+  if (c >= ASCII_a && c <= ASCII_z)
+    {
       return c;
-    } else if (c >= ASCII_A && c <= ASCII_Z) {
+    }
+  else if (c >= ASCII_A && c <= ASCII_Z)
+    {
       return c + (ASCII_a - ASCII_A);
-    } else {
+    }
+  else
+    {
       return c;
     }
 }
@@ -89,17 +94,20 @@ static uint32_t
 AsciiToIpv4 (const char *address)
 {
   uint32_t host = 0;
-  while (true) {
+  while (true)
+    {
       uint8_t byte = 0;
-      while (*address != ASCII_DOT &&
-             *address != 0) {
+      while (*address != ASCII_DOT
+             && *address != 0)
+        {
           byte *= 10;
           byte += *address - ASCII_ZERO;
           address++;
         }
       host <<= 8;
       host |= byte;
-      if (*address == 0) {
+      if (*address == 0)
+        {
           break;
         }
       address++;
@@ -141,7 +149,8 @@ AsciiToMac48 (const char *str, uint8_t addr[6])
 static sockaddr
 CreateInetAddress (uint32_t networkOrder)
 {
-  union {
+  union
+  {
     struct sockaddr any_socket;
     struct sockaddr_in si;
   } s;
@@ -368,30 +377,30 @@ main (int argc, char *argv[])
     {
       switch (c)
         {
-        case 'd':
-          dev = optarg;           // name of the new tap device
-          break;
-        case 'g':
-          gw = optarg;            // gateway address for the new device
-          break;
-        case 'i':
-          ip = optarg;            // ip address of the new device
-          break;
-        case 'm':
-          mac = optarg;           // mac address of the new device
-          break;
-        case 'n':
-          netmask = optarg;       // net mask for the new device
-          break;
-        case 'o':
-          operatingMode = optarg; // operating mode of tap bridge
-          break;
-        case 'p':
-          path = optarg;          // path back to the tap bridge
-          break;
-        case 'v':
-          gVerbose = true;
-          break;
+          case 'd':
+            dev = optarg;         // name of the new tap device
+            break;
+          case 'g':
+            gw = optarg;          // gateway address for the new device
+            break;
+          case 'i':
+            ip = optarg;          // ip address of the new device
+            break;
+          case 'm':
+            mac = optarg;         // mac address of the new device
+            break;
+          case 'n':
+            netmask = optarg;     // net mask for the new device
+            break;
+          case 'o':
+            operatingMode = optarg; // operating mode of tap bridge
+            break;
+          case 'p':
+            path = optarg;        // path back to the tap bridge
+            break;
+          case 'v':
+            gVerbose = true;
+            break;
         }
     }
 

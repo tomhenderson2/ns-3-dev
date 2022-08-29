@@ -169,6 +169,6 @@ public:
   static void TestMode (void);
 };
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV6_ADDRESS_GENERATOR_H */

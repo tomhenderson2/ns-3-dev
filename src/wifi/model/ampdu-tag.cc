@@ -44,9 +44,8 @@ AmpduTag::GetInstanceTypeId (void) const
 
 AmpduTag::AmpduTag ()
   : m_nbOfMpdus (0),
-    m_duration (Seconds(0))
-{
-}
+    m_duration (Seconds (0))
+{}
 
 void
 AmpduTag::SetRemainingNbOfMpdus (uint8_t nbOfMpdus)
@@ -57,7 +56,7 @@ AmpduTag::SetRemainingNbOfMpdus (uint8_t nbOfMpdus)
 void
 AmpduTag::SetRemainingAmpduDuration (Time duration)
 {
-  NS_ASSERT (m_duration <= MilliSeconds(10));
+  NS_ASSERT (m_duration <= MilliSeconds (10));
   m_duration = duration;
 }
 

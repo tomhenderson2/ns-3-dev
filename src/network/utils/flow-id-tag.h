@@ -60,6 +60,7 @@ public:
    *  \returns flow id allocated
    */
   static uint32_t AllocateFlowId (void);
+
 private:
   uint32_t m_flowId; //!< Flow ID
 };

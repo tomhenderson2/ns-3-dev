@@ -39,10 +39,10 @@ namespace ns3 {
 /// HarqProcessInfoElement_t structure
 struct HarqProcessInfoElement_t
 {
-   double m_mi; ///< Mutual information
-   uint8_t m_rv; ///< Redundancy version
-   uint16_t m_infoBits; ///< info bits
-   uint16_t m_codeBits; ///< code bits
+  double m_mi;  ///< Mutual information
+  uint8_t m_rv;  ///< Redundancy version
+  uint16_t m_infoBits;  ///< info bits
+  uint16_t m_codeBits;  ///< code bits
 };
 
 typedef std::vector <HarqProcessInfoElement_t> HarqProcessInfoList_t; ///< HarqProcessInfoList_t typedef
@@ -117,7 +117,7 @@ public:
   * for DL (asynchronous)
   * \param id the HARQ proc id
   */
-  void ResetDlHarqProcessStatus(uint8_t id);
+  void ResetDlHarqProcessStatus (uint8_t id);
 
   /**
   * \brief Update the MI value associated to the decodification of an HARQ process
@@ -135,7 +135,7 @@ public:
   * \param rnti the RNTI of the transmitter
   * \param id the HARQ proc id
   */
-  void ResetUlHarqProcessStatus(uint16_t rnti, uint8_t id);
+  void ResetUlHarqProcessStatus (uint16_t rnti, uint8_t id);
 
   /**
    * \brief Clear the downlink HARQ buffer
@@ -143,10 +143,6 @@ public:
    * \param rnti the RNTI of the UE
    */
   void ClearDlHarqBuffer (uint16_t rnti);
-
-
-
-
 
 private:
 

@@ -116,10 +116,9 @@ JakesProcess::ConstructOscillators ()
 JakesProcess::JakesProcess () :
   m_omegaDopplerMax (0),
   m_nOscillators (0)
-{
-}
+{}
 
-JakesProcess::~JakesProcess()
+JakesProcess::~JakesProcess ()
 {
   m_oscillators.clear ();
 }

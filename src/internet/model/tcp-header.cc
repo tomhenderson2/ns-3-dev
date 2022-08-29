@@ -44,12 +44,10 @@ TcpHeader::TcpHeader ()
     m_calcChecksum (false),
     m_goodChecksum (true),
     m_optionsLen (0)
-{
-}
+{}
 
 TcpHeader::~TcpHeader ()
-{
-}
+{}
 
 std::string
 TcpHeader::FlagsToString (uint8_t flags, const std::string& delimiter)
@@ -492,7 +490,7 @@ TcpHeader::GetOptionList () const
 }
 
 Ptr<const TcpOption>
-TcpHeader::GetOption(uint8_t kind) const
+TcpHeader::GetOption (uint8_t kind) const
 {
   TcpOptionList::const_iterator i;
 

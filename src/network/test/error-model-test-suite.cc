@@ -56,13 +56,13 @@ static void SendPacket (int num, Ptr<NetDevice> device, Address& addr)
 static void BuildSimpleTopology (Ptr<Node> a, Ptr<Node> b, Ptr<SimpleNetDevice> input, Ptr<SimpleNetDevice> output, Ptr<SimpleChannel> channel)
 {
   ObjectFactory queueFactory;
-  queueFactory.SetTypeId("ns3::DropTailQueue<Packet>");
-  queueFactory.Set("MaxSize", StringValue("100000p")); // Much larger than we need
+  queueFactory.SetTypeId ("ns3::DropTailQueue<Packet>");
+  queueFactory.Set ("MaxSize", StringValue ("100000p")); // Much larger than we need
   Ptr<Queue<Packet> > queueA = queueFactory.Create<Queue<Packet> > ();
   Ptr<Queue<Packet> > queueB = queueFactory.Create<Queue<Packet> > ();
 
-  input->SetQueue(queueA);
-  output->SetQueue(queueB);
+  input->SetQueue (queueA);
+  output->SetQueue (queueB);
   a->AddDevice (input);
   b->AddDevice (output);
   input->SetAddress (Mac48Address::Allocate ());
@@ -109,12 +109,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 ErrorModelSimple::ErrorModelSimple ()
   : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"), m_count (0), m_drops (0)
-{
-}
+{}
 
 ErrorModelSimple::~ErrorModelSimple ()
-{
-}
+{}
 
 bool
 ErrorModelSimple::Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr)
@@ -206,12 +204,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 BurstErrorModelSimple::BurstErrorModelSimple ()
   : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"), m_count (0), m_drops (0)
-{
-}
+{}
 
 BurstErrorModelSimple::~BurstErrorModelSimple ()
-{
-}
+{}
 
 bool
 BurstErrorModelSimple::Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr)
@@ -268,7 +264,7 @@ BurstErrorModelSimple::DoRun (void)
   // That means for 10000 packets, we expect a total of about 250 packet drops.
   // For this specific RNG seed, we see 9740 receptions and 260 drops.
   NS_TEST_ASSERT_MSG_EQ (m_count, 9740, "Wrong number of receptions.");
-  NS_TEST_ASSERT_MSG_EQ (m_drops, 260 , "Wrong number of drops.");
+  NS_TEST_ASSERT_MSG_EQ (m_drops, 260, "Wrong number of drops.");
 }
 
 /**

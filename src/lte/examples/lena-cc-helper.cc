@@ -42,14 +42,14 @@ int main (int argc, char *argv[])
   cmd.Parse (argc, argv);
 
   Ptr<CcHelper> cch = CreateObject<CcHelper> ();
-  cch->SetNumberOfComponentCarriers(2);
+  cch->SetNumberOfComponentCarriers (2);
 
   std::map< uint8_t, ComponentCarrier > ccm = cch->EquallySpacedCcs ();
 
   std::map< uint8_t, ComponentCarrier >::iterator it;
 
   std::cout << " CcMap size " << ccm.size () << std::endl;
-  for (it = ccm.begin (); it !=ccm.end (); it++)
+  for (it = ccm.begin (); it != ccm.end (); it++)
     {
       Print (it->second);
     }

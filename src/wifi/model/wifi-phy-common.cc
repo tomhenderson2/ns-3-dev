@@ -88,7 +88,7 @@ GetChannelWidthForTransmission (WifiMode mode, uint16_t operatingChannelWidth,
                                 uint16_t maxSupportedChannelWidth)
 {
   return GetChannelWidthForTransmission (mode, (operatingChannelWidth < maxSupportedChannelWidth)
-                                                ? operatingChannelWidth : maxSupportedChannelWidth);
+                                         ? operatingChannelWidth : maxSupportedChannelWidth);
 }
 
 WifiPreamble
@@ -125,22 +125,22 @@ IsAllowedControlAnswerModulationClass (WifiModulationClass modClassReq, WifiModu
 {
   switch (modClassReq)
     {
-    case WIFI_MOD_CLASS_DSSS:
-      return (modClassAnswer == WIFI_MOD_CLASS_DSSS);
-    case WIFI_MOD_CLASS_HR_DSSS:
-      return (modClassAnswer == WIFI_MOD_CLASS_DSSS || modClassAnswer == WIFI_MOD_CLASS_HR_DSSS);
-    case WIFI_MOD_CLASS_ERP_OFDM:
-      return (modClassAnswer == WIFI_MOD_CLASS_DSSS || modClassAnswer == WIFI_MOD_CLASS_HR_DSSS || modClassAnswer == WIFI_MOD_CLASS_ERP_OFDM);
-    case WIFI_MOD_CLASS_OFDM:
-      return (modClassAnswer == WIFI_MOD_CLASS_OFDM);
-    case WIFI_MOD_CLASS_HT:
-    case WIFI_MOD_CLASS_VHT:
-    case WIFI_MOD_CLASS_HE:
-    case WIFI_MOD_CLASS_EHT:
-      return true;
-    default:
-      NS_FATAL_ERROR ("Modulation class not defined");
-      return false;
+      case WIFI_MOD_CLASS_DSSS:
+        return (modClassAnswer == WIFI_MOD_CLASS_DSSS);
+      case WIFI_MOD_CLASS_HR_DSSS:
+        return (modClassAnswer == WIFI_MOD_CLASS_DSSS || modClassAnswer == WIFI_MOD_CLASS_HR_DSSS);
+      case WIFI_MOD_CLASS_ERP_OFDM:
+        return (modClassAnswer == WIFI_MOD_CLASS_DSSS || modClassAnswer == WIFI_MOD_CLASS_HR_DSSS || modClassAnswer == WIFI_MOD_CLASS_ERP_OFDM);
+      case WIFI_MOD_CLASS_OFDM:
+        return (modClassAnswer == WIFI_MOD_CLASS_OFDM);
+      case WIFI_MOD_CLASS_HT:
+      case WIFI_MOD_CLASS_VHT:
+      case WIFI_MOD_CLASS_HE:
+      case WIFI_MOD_CLASS_EHT:
+        return true;
+      default:
+        NS_FATAL_ERROR ("Modulation class not defined");
+        return false;
     }
 }
 
@@ -193,31 +193,31 @@ GetModulationClassForStandard (WifiStandard standard)
   WifiModulationClass modulationClass {WIFI_MOD_CLASS_UNKNOWN};
   switch (standard)
     {
-    case WIFI_STANDARD_80211a:
-      [[fallthrough]];
-    case WIFI_STANDARD_80211p:
-      modulationClass = WIFI_MOD_CLASS_OFDM;
-      break;
-    case WIFI_STANDARD_80211b:
-      modulationClass = WIFI_MOD_CLASS_DSSS;
-      break;
-    case WIFI_STANDARD_80211g:
-      modulationClass = WIFI_MOD_CLASS_ERP_OFDM;
-      break;
-    case WIFI_STANDARD_80211n:
-      modulationClass = WIFI_MOD_CLASS_HT;
-      break;
-    case WIFI_STANDARD_80211ac:
-      modulationClass = WIFI_MOD_CLASS_VHT;
-      break;
-    case WIFI_STANDARD_80211ax:
-      modulationClass = WIFI_MOD_CLASS_HE;
-      break;
-    case WIFI_STANDARD_UNSPECIFIED:
-      [[fallthrough]];
-    default:
-      NS_ASSERT_MSG (false, "Unsupported standard " << standard);
-      break;
+      case WIFI_STANDARD_80211a:
+        [[fallthrough]];
+      case WIFI_STANDARD_80211p:
+        modulationClass = WIFI_MOD_CLASS_OFDM;
+        break;
+      case WIFI_STANDARD_80211b:
+        modulationClass = WIFI_MOD_CLASS_DSSS;
+        break;
+      case WIFI_STANDARD_80211g:
+        modulationClass = WIFI_MOD_CLASS_ERP_OFDM;
+        break;
+      case WIFI_STANDARD_80211n:
+        modulationClass = WIFI_MOD_CLASS_HT;
+        break;
+      case WIFI_STANDARD_80211ac:
+        modulationClass = WIFI_MOD_CLASS_VHT;
+        break;
+      case WIFI_STANDARD_80211ax:
+        modulationClass = WIFI_MOD_CLASS_HE;
+        break;
+      case WIFI_STANDARD_UNSPECIFIED:
+        [[fallthrough]];
+      default:
+        NS_ASSERT_MSG (false, "Unsupported standard " << standard);
+        break;
     }
   return modulationClass;
 }

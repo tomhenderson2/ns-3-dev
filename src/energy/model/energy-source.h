@@ -189,7 +189,6 @@ public:
    */
   void ConnectEnergyHarvester (Ptr<EnergyHarvester> energyHarvesterPtr);
 
-
 private:
   /**
    * All child's implementation must call BreakDeviceEnergyModelRefCycle to
@@ -217,7 +216,6 @@ private:
   * total power provided by the energy harvesters connected to the energy source.
   */
   std::vector< Ptr<EnergyHarvester> > m_harvesters;
-
 
 protected:
   /**

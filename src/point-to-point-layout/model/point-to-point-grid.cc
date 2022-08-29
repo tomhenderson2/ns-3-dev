@@ -58,14 +58,14 @@ PointToPointGridHelper::PointToPointGridHelper (uint32_t nRows,
           if (x > 0)
             {
               rowDevices.Add (pointToPoint.
-                              Install (rowNodes.Get (x-1), rowNodes.Get (x)));
+                              Install (rowNodes.Get (x - 1), rowNodes.Get (x)));
             }
 
           // install vertical p2p links
           if (y > 0)
             {
               colDevices.Add (pointToPoint.
-                              Install ((m_nodes.at (y-1)).Get (x), rowNodes.Get (x)));
+                              Install ((m_nodes.at (y - 1)).Get (x), rowNodes.Get (x)));
             }
         }
 
@@ -73,13 +73,14 @@ PointToPointGridHelper::PointToPointGridHelper (uint32_t nRows,
       m_rowDevices.push_back (rowDevices);
 
       if (y > 0)
-        m_colDevices.push_back (colDevices);
+        {
+          m_colDevices.push_back (colDevices);
+        }
     }
 }
 
 PointToPointGridHelper::~PointToPointGridHelper ()
-{
-}
+{}
 
 void
 PointToPointGridHelper::InstallStack (InternetStackHelper stack)
@@ -105,10 +106,10 @@ PointToPointGridHelper::AssignIpv4Addresses (Ipv4AddressHelper rowIp, Ipv4Addres
     {
       Ipv4InterfaceContainer rowInterfaces;
       NetDeviceContainer rowContainer = m_rowDevices[i];
-      for (uint32_t j = 0; j < rowContainer.GetN (); j+=2)
+      for (uint32_t j = 0; j < rowContainer.GetN (); j += 2)
         {
           rowInterfaces.Add (rowIp.Assign (rowContainer.Get (j)));
-          rowInterfaces.Add (rowIp.Assign (rowContainer.Get (j+1)));
+          rowInterfaces.Add (rowIp.Assign (rowContainer.Get (j + 1)));
           rowIp.NewNetwork ();
         }
       m_rowInterfaces.push_back (rowInterfaces);
@@ -122,10 +123,10 @@ PointToPointGridHelper::AssignIpv4Addresses (Ipv4AddressHelper rowIp, Ipv4Addres
     {
       Ipv4InterfaceContainer colInterfaces;
       NetDeviceContainer colContainer = m_colDevices[i];
-      for (uint32_t j = 0; j < colContainer.GetN (); j+=2)
+      for (uint32_t j = 0; j < colContainer.GetN (); j += 2)
         {
           colInterfaces.Add (colIp.Assign (colContainer.Get (j)));
-          colInterfaces.Add (colIp.Assign (colContainer.Get (j+1)));
+          colInterfaces.Add (colIp.Assign (colContainer.Get (j + 1)));
           colIp.NewNetwork ();
         }
       m_colInterfaces.push_back (colInterfaces);
@@ -133,9 +134,9 @@ PointToPointGridHelper::AssignIpv4Addresses (Ipv4AddressHelper rowIp, Ipv4Addres
 }
 
 void
-PointToPointGridHelper::AssignIpv6Addresses(Ipv6Address addrBase, Ipv6Prefix prefix)
+PointToPointGridHelper::AssignIpv6Addresses (Ipv6Address addrBase, Ipv6Prefix prefix)
 {
-  Ipv6AddressGenerator::Init(addrBase, prefix);
+  Ipv6AddressGenerator::Init (addrBase, prefix);
   Ipv6Address v6network;
   Ipv6AddressHelper addrHelper;
 
@@ -147,13 +148,13 @@ PointToPointGridHelper::AssignIpv6Addresses(Ipv6Address addrBase, Ipv6Prefix pre
     {
       Ipv6InterfaceContainer rowInterfaces;
       NetDeviceContainer rowContainer = m_rowDevices[i];
-      for (uint32_t j = 0; j < rowContainer.GetN (); j+=2)
+      for (uint32_t j = 0; j < rowContainer.GetN (); j += 2)
         {
           v6network = Ipv6AddressGenerator::GetNetwork (prefix);
-          addrHelper.SetBase(v6network, prefix);
+          addrHelper.SetBase (v6network, prefix);
           Ipv6InterfaceContainer ic = addrHelper.Assign (rowContainer.Get (j));
           rowInterfaces.Add (ic);
-          ic = addrHelper.Assign (rowContainer.Get (j+1));
+          ic = addrHelper.Assign (rowContainer.Get (j + 1));
           rowInterfaces.Add (ic);
           Ipv6AddressGenerator::NextNetwork (prefix);
         }
@@ -168,13 +169,13 @@ PointToPointGridHelper::AssignIpv6Addresses(Ipv6Address addrBase, Ipv6Prefix pre
     {
       Ipv6InterfaceContainer colInterfaces;
       NetDeviceContainer colContainer = m_colDevices[i];
-      for (uint32_t j = 0; j < colContainer.GetN (); j+=2)
+      for (uint32_t j = 0; j < colContainer.GetN (); j += 2)
         {
           v6network = Ipv6AddressGenerator::GetNetwork (prefix);
-          addrHelper.SetBase(v6network, prefix);
+          addrHelper.SetBase (v6network, prefix);
           Ipv6InterfaceContainer ic = addrHelper.Assign (colContainer.Get (j));
           colInterfaces.Add (ic);
-          ic = addrHelper.Assign (colContainer.Get (j+1));
+          ic = addrHelper.Assign (colContainer.Get (j + 1));
           colInterfaces.Add (ic);
           Ipv6AddressGenerator::NextNetwork (prefix);
         }
@@ -231,8 +232,8 @@ PointToPointGridHelper::BoundingBox (double ulx, double uly,
 Ptr<Node>
 PointToPointGridHelper::GetNode (uint32_t row, uint32_t col)
 {
-  if (row > m_nodes.size () - 1 ||
-      col > m_nodes.at (row).GetN () - 1)
+  if (row > m_nodes.size () - 1
+      || col > m_nodes.at (row).GetN () - 1)
     {
       NS_FATAL_ERROR ("Index out of bounds in PointToPointGridHelper::GetNode.");
     }
@@ -243,8 +244,8 @@ PointToPointGridHelper::GetNode (uint32_t row, uint32_t col)
 Ipv4Address
 PointToPointGridHelper::GetIpv4Address (uint32_t row, uint32_t col)
 {
-  if (row > m_nodes.size () - 1 ||
-      col > m_nodes.at (row).GetN () - 1)
+  if (row > m_nodes.size () - 1
+      || col > m_nodes.at (row).GetN () - 1)
     {
       NS_FATAL_ERROR ("Index out of bounds in PointToPointGridHelper::GetIpv4Address.");
     }
@@ -262,15 +263,15 @@ PointToPointGridHelper::GetIpv4Address (uint32_t row, uint32_t col)
     }
   else
     {
-      return (m_rowInterfaces.at (row)).GetAddress ((2*col)-1);
+      return (m_rowInterfaces.at (row)).GetAddress ((2 * col) - 1);
     }
 }
 
 Ipv6Address
 PointToPointGridHelper::GetIpv6Address (uint32_t row, uint32_t col)
 {
-  if (row > m_nodes.size () - 1 ||
-      col > m_nodes.at (row).GetN () - 1)
+  if (row > m_nodes.size () - 1
+      || col > m_nodes.at (row).GetN () - 1)
     {
       NS_FATAL_ERROR ("Index out of bounds in PointToPointGridHelper::GetIpv6Address.");
     }
@@ -288,7 +289,7 @@ PointToPointGridHelper::GetIpv6Address (uint32_t row, uint32_t col)
     }
   else
     {
-      return (m_rowInterfaces6.at (row)).GetAddress ((2*col)-1, 1);
+      return (m_rowInterfaces6.at (row)).GetAddress ((2 * col) - 1, 1);
     }
 }
 

@@ -100,6 +100,7 @@ public:
    * \param loss true to activates losses
    */
   void ActivateLoss (bool loss);
+
 private:
   /// Clear records function
   void ClearRecords (void);

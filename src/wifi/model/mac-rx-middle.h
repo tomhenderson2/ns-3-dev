@@ -64,7 +64,6 @@ public:
    */
   void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
 
-
 private:
   /// allow MacRxMiddleTest associated class access
   friend class MacRxMiddleTest;

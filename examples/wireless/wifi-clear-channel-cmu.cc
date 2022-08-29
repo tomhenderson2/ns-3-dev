@@ -59,6 +59,7 @@ public:
    */
   uint32_t Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
                 const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel);
+
 private:
   /**
    * Receive a packet.
@@ -98,8 +99,7 @@ private:
 };
 
 Experiment::Experiment ()
-{
-}
+{}
 
 Experiment::Experiment (std::string name)
   : m_output (name)

@@ -162,9 +162,8 @@ public:
    * \param [in] rxPhy The RX SpectrumPhy instance.
    * \param [in] lossDb The loss value, in dB.
    */
-  typedef void (* LossTracedCallback)
-    (Ptr<const SpectrumPhy> txPhy, Ptr<const SpectrumPhy> rxPhy,
-     double lossDb);
+  typedef void (* LossTracedCallback)(Ptr<const SpectrumPhy> txPhy, Ptr<const SpectrumPhy> rxPhy,
+                                      double lossDb);
   /**
    * TracedCallback signature for path loss calculation events.
    *
@@ -175,10 +174,9 @@ public:
    * \param [in] propagationGain The propagation gain, in dB.
    * \param [in] pathloss The path loss value, in dB.
    */
-  typedef void (* GainTracedCallback)
-    (Ptr<const MobilityModel> txMobility, Ptr<const MobilityModel> rxMobility,
-     double txAntennaGain, double rxAntennaGain,
-     double propagationGain, double pathloss);
+  typedef void (* GainTracedCallback)(Ptr<const MobilityModel> txMobility, Ptr<const MobilityModel> rxMobility,
+                                      double txAntennaGain, double rxAntennaGain,
+                                      double propagationGain, double pathloss);
   /**
    * TracedCallback signature for Ptr<const SpectrumSignalParameters>.
    *

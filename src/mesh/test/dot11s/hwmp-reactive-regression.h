@@ -74,11 +74,12 @@ class HwmpReactiveRegressionTest : public TestCase
 {
 public:
   HwmpReactiveRegressionTest ();
-  virtual ~HwmpReactiveRegressionTest();
+  virtual ~HwmpReactiveRegressionTest ();
 
   virtual void DoRun ();
   /// Check results function
   void CheckResults ();
+
 private:
   /// \internal It is important to have pointers here
   NodeContainer * m_nodes;

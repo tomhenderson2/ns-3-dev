@@ -26,8 +26,7 @@
 namespace ns3 {
 
 BuildingContainer::BuildingContainer ()
-{
-}
+{}
 
 BuildingContainer::BuildingContainer (Ptr<Building> building)
 {

@@ -232,9 +232,7 @@ public:
    * \param [in] src MAC address of source interface.
    * \param [in] dst MAC address of destination interface.
    */
-  typedef void (* LinkOpenCloseTracedCallback)
-    (Mac48Address src, const Mac48Address dst);
-
+  typedef void (* LinkOpenCloseTracedCallback)(Mac48Address src, const Mac48Address dst);
 
 private:
   virtual void DoInitialize ();
@@ -335,6 +333,7 @@ private:
    * \param interface interface
    */
   void NotifyLinkClose (Mac48Address peerMp, Mac48Address peerIface, Mac48Address myIface, uint32_t interface);
+
 private:
   PeerManagementProtocolMacMap m_plugins; ///< plugins
   Mac48Address m_address; ///< address
@@ -373,7 +372,8 @@ private:
   LinkEventCallback m_linkCloseTraceSrc;
 
   /// Statistics structure
-  struct Statistics {
+  struct Statistics
+  {
     uint16_t linksTotal; ///< total links
     uint16_t linksOpened; ///< opened links
     uint16_t linksClosed; ///< links closed

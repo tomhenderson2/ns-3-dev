@@ -46,8 +46,7 @@ NS_LOG_COMPONENT_DEFINE ("FdNetDevice");
 
 FdNetDeviceFdReader::FdNetDeviceFdReader ()
   : m_bufferSize (65536) // Defaults to maximum TCP window size
-{
-}
+{}
 
 void
 FdNetDeviceFdReader::SetBufferSize (uint32_t bufferSize)
@@ -192,7 +191,7 @@ FdNetDevice::DoInitialize (void)
   Start (m_tStart);
   if (m_tStop != Seconds (0))
     {
-        Stop (m_tStop);
+      Stop (m_tStop);
     }
 
   NetDevice::DoInitialize ();
@@ -403,9 +402,9 @@ RemovePIHeader (uint8_t *&buf, ssize_t &len)
 }
 
 uint8_t *
-FdNetDevice::AllocateBuffer(size_t len)
+FdNetDevice::AllocateBuffer (size_t len)
 {
-  return (uint8_t*) malloc(len);
+  return (uint8_t*) malloc (len);
 }
 
 void
@@ -422,11 +421,11 @@ FdNetDevice::ForwardUp (void)
   uint8_t *buf = 0;
   ssize_t len = 0;
 
-  if (m_pendingQueue.empty())
-  {
-    NS_LOG_LOGIC ("buffer is empty, probably the device is stopped.");
-    return;
-  }
+  if (m_pendingQueue.empty ())
+    {
+      NS_LOG_LOGIC ("buffer is empty, probably the device is stopped.");
+      return;
+    }
 
   {
     std::unique_lock lock {m_pendingReadMutex};
@@ -619,11 +618,11 @@ FdNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& de
 
   size_t len =  (size_t) packet->GetSize ();
   uint8_t *buffer = AllocateBuffer (len);
-  if(!buffer)
-  {
-    m_macTxDropTrace(packet);
-    return false;
-  }
+  if (!buffer)
+    {
+      m_macTxDropTrace (packet);
+      return false;
+    }
 
   packet->CopyData (buffer, len);
 
@@ -633,7 +632,7 @@ FdNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& de
       AddPIHeader (buffer, len);
     }
 
-  ssize_t written = Write(buffer, len);
+  ssize_t written = Write (buffer, len);
   FreeBuffer (buffer);
 
   if (written == -1 || (size_t) written != len)

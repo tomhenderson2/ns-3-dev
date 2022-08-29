@@ -71,7 +71,6 @@ public:
    */
   bool CaptureNewFrame (Ptr<Event> currentEvent, Ptr<Event> newEvent) const override;
 
-
 private:
   double m_margin; ///< margin for determining if a new frame (dB)
 };

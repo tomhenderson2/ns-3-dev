@@ -27,8 +27,7 @@ namespace dot11s {
 Dot11sMeshCapability::Dot11sMeshCapability () :
   acceptPeerLinks (true), MCCASupported (false), MCCAEnabled (false), forwarding (true), beaconTimingReport (
     true), TBTTAdjustment (true), powerSaveLevel (false)
-{
-}
+{}
 uint8_t
 Dot11sMeshCapability::GetSerializedSize () const
 {
@@ -102,12 +101,11 @@ IeConfiguration::ElementId () const
 IeConfiguration::IeConfiguration () :
   m_APSPId (PROTOCOL_HWMP), m_APSMId (METRIC_AIRTIME), m_CCMId (CONGESTION_NULL), m_SPId (
     SYNC_NEIGHBOUR_OFFSET), m_APId (AUTH_NULL), m_neighbors (0)
-{
-}
+{}
 uint8_t
 IeConfiguration::GetInformationFieldSize () const
 {
-   return 0   // Version
+  return 0    // Version
          + 1  // APSPId
          + 1 // APSMId
          + 1 // CCMId

@@ -121,7 +121,6 @@ public:
    */
   uint8_t GetRouteMetric (void) const;
 
-
 private:
   Ipv6Address m_prefix; //!< prefix
   uint16_t m_tag; //!< route tag

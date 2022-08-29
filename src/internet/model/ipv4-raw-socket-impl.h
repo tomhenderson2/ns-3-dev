@@ -94,7 +94,8 @@ private:
    * \struct Data
    * \brief IPv4 raw data and additional information.
    */
-  struct Data {
+  struct Data
+  {
     Ptr<Packet> packet;  /**< Packet data */
     Ipv4Address fromIp;  /**< Source address */
     uint16_t fromProtocol;   /**< Protocol used */

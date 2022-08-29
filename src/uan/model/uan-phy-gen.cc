@@ -51,13 +51,9 @@ NS_OBJECT_ENSURE_REGISTERED (UanPhyPerCommonModes);
 
 /*************** UanPhyCalcSinrDefault definition *****************/
 UanPhyCalcSinrDefault::UanPhyCalcSinrDefault ()
-{
-
-}
+{}
 UanPhyCalcSinrDefault::~UanPhyCalcSinrDefault ()
-{
-
-}
+{}
 
 TypeId
 UanPhyCalcSinrDefault::GetTypeId (void)
@@ -99,13 +95,9 @@ UanPhyCalcSinrDefault::CalcSinrDb (Ptr<Packet> pkt,
 
 /*************** UanPhyCalcSinrFhFsk definition *****************/
 UanPhyCalcSinrFhFsk::UanPhyCalcSinrFhFsk ()
-{
-
-}
+{}
 UanPhyCalcSinrFhFsk::~UanPhyCalcSinrFhFsk ()
-{
-
-}
+{}
 
 TypeId
 UanPhyCalcSinrFhFsk::GetTypeId (void)
@@ -151,7 +143,7 @@ UanPhyCalcSinrFhFsk::CalcSinrDb (Ptr<Packet> pkt,
           maxAmp = std::abs (pit->GetAmp ());
           // Modified in order to subtract delay of first tap (maxTapDelay appears to be used later in code
           // as delay from first reception, not from TX time)
-          maxTapDelay = pit->GetDelay () - pdp.GetTap(0).GetDelay();
+          maxTapDelay = pit->GetDelay () - pdp.GetTap (0).GetDelay ();
         }
     }
 
@@ -159,7 +151,7 @@ UanPhyCalcSinrFhFsk::CalcSinrDb (Ptr<Packet> pkt,
   double effRxPowerDb = rxPowerDb + KpToDb (csp);
   //It appears to be just the first elements of the sum in Parrish paper,
   // "System Design Considerations for Undersea Networks: Link and Multiple Access Protocols", eq. 14
-  double isiUpa = DbToKp(rxPowerDb) * pdp.SumTapsFromMaxNc (ts + clearingTime, ts); // added DpToKp()
+  double isiUpa = DbToKp (rxPowerDb) * pdp.SumTapsFromMaxNc (ts + clearingTime, ts); // added DpToKp()
   UanTransducer::ArrivalList::const_iterator it = arrivalList.begin ();
   double intKp = -DbToKp (effRxPowerDb);
   for (; it != arrivalList.end (); it++)
@@ -209,14 +201,10 @@ UanPhyCalcSinrFhFsk::CalcSinrDb (Ptr<Packet> pkt,
 
 /*************** UanPhyPerGenDefault definition *****************/
 UanPhyPerGenDefault::UanPhyPerGenDefault ()
-{
-
-}
+{}
 
 UanPhyPerGenDefault::~UanPhyPerGenDefault ()
-{
-
-}
+{}
 TypeId
 UanPhyPerGenDefault::GetTypeId (void)
 {
@@ -250,14 +238,10 @@ UanPhyPerGenDefault::CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode)
 /*************** UanPhyPerCommonModes definition *****************/
 UanPhyPerCommonModes::UanPhyPerCommonModes ()
   : UanPhyPer ()
-{
-
-}
+{}
 
 UanPhyPerCommonModes::~UanPhyPerCommonModes ()
-{
-
-}
+{}
 
 TypeId
 UanPhyPerCommonModes::GetTypeId (void)
@@ -281,100 +265,100 @@ UanPhyPerCommonModes::CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode)
 
   switch (mode.GetModType ())
     {
-    case UanTxMode::PSK:
-      switch (mode.GetConstellationSize ())
-        {
-        case 2:         // BPSK
+      case UanTxMode::PSK:
+        switch (mode.GetConstellationSize ())
           {
-            BER = 0.5 * erfc (sqrt (EbNo));
-            break;
-          }
-        case 4:         // QPSK, half BPSK EbNo
-          {
-            BER = 0.5 * erfc (sqrt (0.5 * EbNo));
-            break;
-          }
+            case 2:     // BPSK
+              {
+                BER = 0.5 * erfc (sqrt (EbNo));
+                break;
+              }
+            case 4:     // QPSK, half BPSK EbNo
+              {
+                BER = 0.5 * erfc (sqrt (0.5 * EbNo));
+                break;
+              }
 
-        default:
-          NS_FATAL_ERROR ("constellation " << mode.GetConstellationSize () << " not supported");
+            default:
+              NS_FATAL_ERROR ("constellation " << mode.GetConstellationSize () << " not supported");
+              break;
+          }
+        break;
+
+      // taken from Ronell B. Sicat, "Bit Error Probability Computations for M-ary Quadrature Amplitude Modulation",
+      // EE 242 Digital Communications and Codings, 2009
+      case UanTxMode::QAM:
+        {
+          // generic EbNo
+          EbNo *= mode.GetDataRateBps () / mode.GetBandwidthHz ();
+
+          double M = (double) mode.GetConstellationSize ();
+
+          // standard squared quantized QAM, even number of bits per symbol supported
+          int log2sqrtM = (int) ::std::log2 ( sqrt (M));
+
+          double log2M = ::std::log2 (M);
+
+          if ((int)log2M % 2)
+            {
+              NS_FATAL_ERROR ("constellation " << M << " not supported");
+            }
+
+          double sqrtM = ::std::sqrt (M);
+
+          NS_LOG_DEBUG ("M=" << M << "; log2sqrtM=" << log2sqrtM << "; log2M=" << log2M << "; sqrtM=" << sqrtM);
+
+          BER = 0.0;
+
+          // Eq (75)
+          for (int k = 0; k < log2sqrtM; k++)
+            {
+              int sum_items = (int) ((1.0 - ::std::pow ( 2.0, (-1.0) * (double) k)) * ::std::sqrt (M) - 1.0);
+              double pow2k = ::std::pow (2.0, (double) k - 1.0);
+
+              NS_LOG_DEBUG ("k=" << k << "; sum_items=" << sum_items << "; pow2k=" << pow2k);
+
+              double PbK = 0;
+
+              // Eq (74)
+              for (int j = 0; j < sum_items; ++j)
+                {
+                  PbK += ::std::pow (-1.0, (double) j * pow2k / sqrtM)
+                    * (pow2k - ::std::floor ( (double) (j * pow2k / sqrtM) - 0.5))
+                    * erfc ((2.0 * (double)j + 1.0) * ::std::sqrt (3.0 * (log2M * EbNo) / (2.0 * (M - 1.0))));
+
+                  NS_LOG_DEBUG ("j=" << j << "; PbK=" << PbK);
+
+                }
+              PbK *= 1.0 / sqrtM;
+
+              BER += PbK;
+
+              NS_LOG_DEBUG ("k=" << k << "; PbK=" << PbK << "; BER=" << BER);
+            }
+
+          BER *= 1.0 / (double) log2sqrtM;
+
           break;
         }
-      break;
 
-    // taken from Ronell B. Sicat, "Bit Error Probability Computations for M-ary Quadrature Amplitude Modulation",
-    // EE 242 Digital Communications and Codings, 2009
-    case UanTxMode::QAM:
-      {
-        // generic EbNo
-        EbNo *= mode.GetDataRateBps () / mode.GetBandwidthHz ();
-
-        double M = (double) mode.GetConstellationSize ();
-
-        // standard squared quantized QAM, even number of bits per symbol supported
-        int log2sqrtM = (int) ::std::log2 ( sqrt (M));
-
-        double log2M = ::std::log2 (M);
-
-        if ((int)log2M % 2)
+      case UanTxMode::FSK:
+        switch (mode.GetConstellationSize ())
           {
-            NS_FATAL_ERROR ("constellation " << M << " not supported");
-          }
-
-        double sqrtM = ::std::sqrt (M);
-
-        NS_LOG_DEBUG ("M=" << M << "; log2sqrtM=" << log2sqrtM << "; log2M=" << log2M << "; sqrtM=" << sqrtM);
-
-        BER = 0.0;
-
-        // Eq (75)
-        for (int k = 0; k < log2sqrtM; k++)
-          {
-            int sum_items = (int) ((1.0 - ::std::pow ( 2.0, (-1.0) * (double) k)) * ::std::sqrt (M) - 1.0);
-            double pow2k = ::std::pow (2.0, (double) k - 1.0);
-
-            NS_LOG_DEBUG ("k=" << k << "; sum_items=" << sum_items << "; pow2k=" << pow2k);
-
-            double PbK = 0;
-
-            // Eq (74)
-            for (int j = 0; j < sum_items; ++j)
+            case 2:
               {
-                PbK += ::std::pow (-1.0, (double) j * pow2k / sqrtM)
-                  * (pow2k - ::std::floor ( (double) (j * pow2k / sqrtM) - 0.5))
-                  * erfc ((2.0 * (double)j + 1.0) * ::std::sqrt (3.0 * (log2M * EbNo) / (2.0 * (M - 1.0))));
-
-                NS_LOG_DEBUG ("j=" << j << "; PbK=" << PbK);
-
+                BER = 0.5 * erfc (sqrt (0.5 * EbNo));
+                break;
               }
-            PbK *= 1.0 / sqrtM;
 
-            BER += PbK;
-
-            NS_LOG_DEBUG ("k=" << k << "; PbK=" << PbK << "; BER=" << BER);
+            default:
+              NS_FATAL_ERROR ("constellation " << mode.GetConstellationSize () << " not supported");
           }
-
-        BER *= 1.0 / (double) log2sqrtM;
-
         break;
-      }
 
-    case UanTxMode::FSK:
-      switch (mode.GetConstellationSize ())
-        {
-        case 2:
-          {
-            BER = 0.5 * erfc (sqrt (0.5 * EbNo));
-            break;
-          }
-
-        default:
-          NS_FATAL_ERROR ("constellation " << mode.GetConstellationSize () << " not supported");
-        }
-      break;
-
-    default:     // OTHER and error
-      NS_FATAL_ERROR ("Mode " << mode.GetModType () << " not supported");
-      break;
+      default:   // OTHER and error
+        NS_FATAL_ERROR ("Mode " << mode.GetModType () << " not supported");
+        break;
     }
 
   PER = (1.0 - pow (1.0 - BER, (double) pkt->GetSize () * 8.0));
@@ -386,13 +370,9 @@ UanPhyPerCommonModes::CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode)
 
 /*************** UanPhyPerUmodem definition *****************/
 UanPhyPerUmodem::UanPhyPerUmodem ()
-{
-
-}
+{}
 UanPhyPerUmodem::~UanPhyPerUmodem ()
-{
-
-}
+{}
 
 TypeId UanPhyPerUmodem::GetTypeId (void)
 {
@@ -493,17 +473,17 @@ UanPhyPerUmodem::CalcPer (Ptr<Packet> pkt, double sinr, UanTxMode mode)
 /*************** UanPhyGen definition *****************/
 UanPhyGen::UanPhyGen ()
   : UanPhy (),
-  m_state (IDLE),
-  m_channel (0),
-  m_transducer (0),
-  m_device (0),
-  m_mac (0),
-  m_txPwrDb (0),
-  m_rxThreshDb (0),
-  m_ccaThreshDb (0),
-  m_pktRx (0),
-  m_pktTx (0),
-  m_cleared (false)
+    m_state (IDLE),
+    m_channel (0),
+    m_transducer (0),
+    m_device (0),
+    m_mac (0),
+    m_txPwrDb (0),
+    m_rxThreshDb (0),
+    m_ccaThreshDb (0),
+    m_pktRx (0),
+    m_pktTx (0),
+    m_cleared (false)
 {
   m_pg = CreateObject<UniformRandomVariable> ();
 
@@ -511,9 +491,7 @@ UanPhyGen::UanPhyGen ()
 }
 
 UanPhyGen::~UanPhyGen ()
-{
-
-}
+{}
 
 void
 UanPhyGen::Clear ()
@@ -759,67 +737,67 @@ UanPhyGen::StartRxPacket (Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode, U
 
   switch (m_state)
     {
-    case DISABLED:
-      NS_LOG_DEBUG ("Energy depleted, node cannot receive any packet. Dropping.");
-      NotifyRxDrop (pkt); // traced source netanim
-      return;
-    case TX:
-      NotifyRxDrop (pkt); // traced source netanim
-      NS_ASSERT (false);
-      break;
-    case RX:
-      {
-        NS_ASSERT (m_pktRx);
-        double newSinrDb = CalculateSinrDb (m_pktRx, m_pktRxArrTime, m_rxRecvPwrDb, m_pktRxMode, m_pktRxPdp);
-        m_minRxSinrDb  =  (newSinrDb < m_minRxSinrDb) ? newSinrDb : m_minRxSinrDb;
-        NS_LOG_DEBUG ("PHY " << m_mac->GetAddress () << ": Starting RX in RX mode.  SINR of pktRx = " << m_minRxSinrDb);
-        NotifyRxBegin (pkt); // traced source netanim
-      }
-      break;
+      case DISABLED:
+        NS_LOG_DEBUG ("Energy depleted, node cannot receive any packet. Dropping.");
+        NotifyRxDrop (pkt); // traced source netanim
+        return;
+      case TX:
+        NotifyRxDrop (pkt); // traced source netanim
+        NS_ASSERT (false);
+        break;
+      case RX:
+        {
+          NS_ASSERT (m_pktRx);
+          double newSinrDb = CalculateSinrDb (m_pktRx, m_pktRxArrTime, m_rxRecvPwrDb, m_pktRxMode, m_pktRxPdp);
+          m_minRxSinrDb  =  (newSinrDb < m_minRxSinrDb) ? newSinrDb : m_minRxSinrDb;
+          NS_LOG_DEBUG ("PHY " << m_mac->GetAddress () << ": Starting RX in RX mode.  SINR of pktRx = " << m_minRxSinrDb);
+          NotifyRxBegin (pkt); // traced source netanim
+        }
+        break;
 
-    case CCABUSY:
-    case IDLE:
-      {
-        NS_ASSERT (!m_pktRx);
-        bool hasmode = false;
-        for (uint32_t i = 0; i < GetNModes (); i++)
-          {
-            if (txMode.GetUid () == GetMode (i).GetUid ())
-              {
-                hasmode = true;
-                break;
-              }
-          }
-        if (!hasmode)
-          {
-            break;
-          }
+      case CCABUSY:
+      case IDLE:
+        {
+          NS_ASSERT (!m_pktRx);
+          bool hasmode = false;
+          for (uint32_t i = 0; i < GetNModes (); i++)
+            {
+              if (txMode.GetUid () == GetMode (i).GetUid ())
+                {
+                  hasmode = true;
+                  break;
+                }
+            }
+          if (!hasmode)
+            {
+              break;
+            }
 
 
-        double newsinr = CalculateSinrDb (pkt, Simulator::Now (), rxPowerDb, txMode, pdp);
-        NS_LOG_DEBUG ("PHY " << m_mac->GetAddress () << ": Starting RX in IDLE mode.  SINR = " << newsinr);
-        if (newsinr > m_rxThreshDb)
-          {
-            m_state = RX;
-            UpdatePowerConsumption (RX);
-            NotifyRxBegin (pkt); // traced source netanim
-            m_rxRecvPwrDb = rxPowerDb;
-            m_minRxSinrDb = newsinr;
-            m_pktRx = pkt;
-            m_pktRxArrTime = Simulator::Now ();
-            m_pktRxMode = txMode;
-            m_pktRxPdp = pdp;
-            double txdelay = pkt->GetSize () * 8.0 / txMode.GetDataRateBps ();
-            m_rxEndEvent = Simulator::Schedule (Seconds (txdelay), &UanPhyGen::RxEndEvent, this, pkt, rxPowerDb, txMode);
-            NotifyListenersRxStart ();
-          }
+          double newsinr = CalculateSinrDb (pkt, Simulator::Now (), rxPowerDb, txMode, pdp);
+          NS_LOG_DEBUG ("PHY " << m_mac->GetAddress () << ": Starting RX in IDLE mode.  SINR = " << newsinr);
+          if (newsinr > m_rxThreshDb)
+            {
+              m_state = RX;
+              UpdatePowerConsumption (RX);
+              NotifyRxBegin (pkt); // traced source netanim
+              m_rxRecvPwrDb = rxPowerDb;
+              m_minRxSinrDb = newsinr;
+              m_pktRx = pkt;
+              m_pktRxArrTime = Simulator::Now ();
+              m_pktRxMode = txMode;
+              m_pktRxPdp = pdp;
+              double txdelay = pkt->GetSize () * 8.0 / txMode.GetDataRateBps ();
+              m_rxEndEvent = Simulator::Schedule (Seconds (txdelay), &UanPhyGen::RxEndEvent, this, pkt, rxPowerDb, txMode);
+              NotifyListenersRxStart ();
+            }
 
-      }
-      break;
-    case SLEEP:
-      NS_LOG_DEBUG ("Sleep mode. Dropping packet.");
-      NotifyRxDrop (pkt); // traced source netanim
-      break;
+        }
+        break;
+      case SLEEP:
+        NS_LOG_DEBUG ("Sleep mode. Dropping packet.");
+        NotifyRxDrop (pkt); // traced source netanim
+        break;
     }
 
   if (m_state == IDLE && GetInterferenceDb ( (Ptr<Packet>) 0) > m_ccaThreshDb)

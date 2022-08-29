@@ -42,7 +42,8 @@ class PbbTlv;
 class PbbAddressTlv;
 
 /** Used in Messages to determine whether it contains IPv4 or IPv6 addresses */
-enum PbbAddressLength {
+enum PbbAddressLength
+{
   IPV4 = 3,
   IPV6 = 15,
 };
@@ -1124,7 +1125,8 @@ private:
  *
  * This message will only contain IPv4 addresses.
  */
-class PbbMessageIpv4 : public PbbMessage {
+class PbbMessageIpv4 : public PbbMessage
+{
 public:
   PbbMessageIpv4 ();
 
@@ -1151,7 +1153,8 @@ protected:
  *
  * This message will only contain IPv6 addresses.
  */
-class PbbMessageIpv6 : public PbbMessage {
+class PbbMessageIpv6 : public PbbMessage
+{
 public:
   PbbMessageIpv6 ();
 

@@ -42,8 +42,7 @@ MuSnrTag::GetInstanceTypeId (void) const
 }
 
 MuSnrTag::MuSnrTag ()
-{
-}
+{}
 
 void
 MuSnrTag::Reset (void)

@@ -55,7 +55,6 @@ public:
    */
   bool IsPreambleDetected (double rssi, double snr, double channelWidth) const override;
 
-
 private:
   double m_threshold; ///< SNR threshold in dB used to decide whether a preamble is successfully received
   double m_rssiMin;   ///< Minimum RSSI in dBm that shall be received to start the decision

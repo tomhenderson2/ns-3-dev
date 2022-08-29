@@ -48,8 +48,7 @@ HwmpDoRfRegressionTest::HwmpDoRfRegressionTest () : TestCase ("HWMP target flags
                                                     m_sentPktsCounterA (0),
                                                     m_sentPktsCounterB (0),
                                                     m_sentPktsCounterC (0)
-{
-}
+{}
 
 HwmpDoRfRegressionTest::~HwmpDoRfRegressionTest ()
 {
@@ -181,7 +180,7 @@ HwmpDoRfRegressionTest::SendDataA (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounterA < 300))
     {
       socket->Send (Create<Packet> (100));
-      m_sentPktsCounterA ++;
+      m_sentPktsCounterA++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (1.0),
                                       &HwmpDoRfRegressionTest::SendDataA, this, socket);
     }
@@ -193,7 +192,7 @@ HwmpDoRfRegressionTest::SendDataB (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounterA < 300))
     {
       socket->Send (Create<Packet> (100));
-      m_sentPktsCounterB ++;
+      m_sentPktsCounterB++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (1.0),
                                       &HwmpDoRfRegressionTest::SendDataB, this, socket);
     }
@@ -205,7 +204,7 @@ HwmpDoRfRegressionTest::SendDataC (Ptr<Socket> socket)
   if ((Simulator::Now () < m_time) && (m_sentPktsCounterA < 300))
     {
       socket->Send (Create<Packet> (100));
-      m_sentPktsCounterC ++;
+      m_sentPktsCounterC++;
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (1.0),
                                       &HwmpDoRfRegressionTest::SendDataC, this, socket);
     }
@@ -231,6 +230,5 @@ HwmpDoRfRegressionTest::HandleReadClient (Ptr<Socket> socket)
   Ptr<Packet> packet;
   Address from;
   while ((packet = socket->RecvFrom (from)))
-    {
-    }
+    {}
 }

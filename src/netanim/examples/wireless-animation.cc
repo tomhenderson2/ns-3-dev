@@ -46,7 +46,7 @@ main (int argc, char *argv[])
   NodeContainer wifiStaNodes;
   wifiStaNodes.Create (nWifi);
   allNodes.Add (wifiStaNodes);
-  NodeContainer wifiApNode ;
+  NodeContainer wifiApNode;
   wifiApNode.Create (1);
   allNodes.Add (wifiApNode);
 

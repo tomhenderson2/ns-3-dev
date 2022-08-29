@@ -224,7 +224,7 @@ NoBackhaulEpcHelper::GetTypeId (void)
   NS_LOG_FUNCTION_NOARGS ();
   static TypeId tid = TypeId ("ns3::NoBackhaulEpcHelper")
     .SetParent<EpcHelper> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<NoBackhaulEpcHelper> ()
     .AddAttribute ("S5LinkDataRate",
                    "The data rate to be used for the next S5 link to be created",
@@ -513,8 +513,8 @@ Ipv6InterfaceContainer
 NoBackhaulEpcHelper::AssignUeIpv6Address (NetDeviceContainer ueDevices)
 {
   for (NetDeviceContainer::Iterator iter = ueDevices.Begin ();
-      iter != ueDevices.End ();
-      iter ++)
+       iter != ueDevices.End ();
+       iter++)
     {
       Ptr<Icmpv6L4Protocol> icmpv6 = (*iter)->GetNode ()->GetObject<Icmpv6L4Protocol> ();
       icmpv6->SetAttribute ("DAD", BooleanValue (false));

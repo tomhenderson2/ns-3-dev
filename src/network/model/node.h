@@ -62,13 +62,13 @@ public:
    */
   static TypeId GetTypeId (void);
 
-  Node();
+  Node ();
   /**
    * \param systemId a unique integer used for parallel simulations.
    */
-  Node(uint32_t systemId);
+  Node (uint32_t systemId);
 
-  virtual ~Node();
+  virtual ~Node ();
 
   /**
    * \returns the unique id of this node.
@@ -173,7 +173,7 @@ public:
   void RegisterProtocolHandler (ProtocolHandler handler,
                                 uint16_t protocolType,
                                 Ptr<NetDevice> device,
-                                bool promiscuous=false);
+                                bool promiscuous = false);
   /**
    * \param handler the handler to unregister
    *
@@ -209,7 +209,6 @@ public:
    */
   static bool ChecksumEnabled (void);
 
-
 protected:
   /**
    * The dispose method. Subclasses must override this method
@@ -218,6 +217,7 @@ protected:
    */
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
+
 private:
 
   /**
@@ -270,7 +270,8 @@ private:
    * \brief Protocol handler entry.
    * This structure is used to demultiplex all the protocols.
    */
-  struct ProtocolHandlerEntry {
+  struct ProtocolHandlerEntry
+  {
     ProtocolHandler handler; //!< the protocol handler
     Ptr<NetDevice> device;   //!< the NetDevice
     uint16_t protocol;       //!< the protocol number

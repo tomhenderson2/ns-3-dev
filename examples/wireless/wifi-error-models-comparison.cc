@@ -116,7 +116,7 @@ int main (int argc, char *argv[])
         {
           std::stringstream ss;
           ss << "Table-" << modes[i];
-          tabledataset.SetTitle (ss.str());
+          tabledataset.SetTitle (ss.str ());
           plot.AddDataset (tabledataset);
         }
       if (yansErrorModelEnabled)

@@ -48,12 +48,10 @@ TypeId Ipv6OptionHeader::GetInstanceTypeId () const
 Ipv6OptionHeader::Ipv6OptionHeader ()
   : m_type (0),
     m_length (0)
-{
-}
+{}
 
 Ipv6OptionHeader::~Ipv6OptionHeader ()
-{
-}
+{}
 
 void Ipv6OptionHeader::SetType (uint8_t type)
 {
@@ -114,7 +112,9 @@ uint32_t Ipv6OptionHeader::Deserialize (Buffer::Iterator start)
 
 Ipv6OptionHeader::Alignment Ipv6OptionHeader::GetAlignment () const
 {
-  return (Alignment){ 1,0};
+  return (Alignment){
+           1,0
+  };
 }
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6OptionPad1Header);
@@ -140,8 +140,7 @@ Ipv6OptionPad1Header::Ipv6OptionPad1Header ()
 }
 
 Ipv6OptionPad1Header::~Ipv6OptionPad1Header ()
-{
-}
+{}
 
 void Ipv6OptionPad1Header::Print (std::ostream &os) const
 {
@@ -194,8 +193,7 @@ Ipv6OptionPadnHeader::Ipv6OptionPadnHeader (uint32_t pad)
 }
 
 Ipv6OptionPadnHeader::~Ipv6OptionPadnHeader ()
-{
-}
+{}
 
 void Ipv6OptionPadnHeader::Print (std::ostream &os) const
 {
@@ -255,8 +253,7 @@ Ipv6OptionJumbogramHeader::Ipv6OptionJumbogramHeader ()
 }
 
 Ipv6OptionJumbogramHeader::~Ipv6OptionJumbogramHeader ()
-{
-}
+{}
 
 void Ipv6OptionJumbogramHeader::SetDataLength (uint32_t dataLength)
 {
@@ -300,7 +297,9 @@ uint32_t Ipv6OptionJumbogramHeader::Deserialize (Buffer::Iterator start)
 
 Ipv6OptionHeader::Alignment Ipv6OptionJumbogramHeader::GetAlignment () const
 {
-  return (Alignment){ 4,2}; //4n+2
+  return (Alignment){
+           4,2
+  };                        //4n+2
 }
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6OptionRouterAlertHeader);
@@ -328,8 +327,7 @@ Ipv6OptionRouterAlertHeader::Ipv6OptionRouterAlertHeader ()
 }
 
 Ipv6OptionRouterAlertHeader::~Ipv6OptionRouterAlertHeader ()
-{
-}
+{}
 
 void Ipv6OptionRouterAlertHeader::SetValue (uint16_t value)
 {
@@ -373,7 +371,9 @@ uint32_t Ipv6OptionRouterAlertHeader::Deserialize (Buffer::Iterator start)
 
 Ipv6OptionHeader::Alignment Ipv6OptionRouterAlertHeader::GetAlignment () const
 {
-  return (Alignment){ 2,0}; //2n+0
+  return (Alignment){
+           2,0
+  };                        //2n+0
 }
 
 } /* namespace ns3 */

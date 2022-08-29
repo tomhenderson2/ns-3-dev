@@ -48,8 +48,7 @@ DataCollectionObject::GetTypeId (void)
 }
 
 DataCollectionObject::DataCollectionObject ()
-{
-}
+{}
 
 DataCollectionObject::~DataCollectionObject ()
 {

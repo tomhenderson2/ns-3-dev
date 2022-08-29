@@ -174,14 +174,14 @@ EnergySource::CalculateTotalCurrent (void)
 
   std::vector< Ptr<EnergyHarvester> >::const_iterator harvester;
   for (harvester = m_harvesters.begin (); harvester != m_harvesters.end (); harvester++)
-  {
-    totalHarvestedPower += (*harvester)->GetPower ();
-  }
+    {
+      totalHarvestedPower += (*harvester)->GetPower ();
+    }
 
-  NS_LOG_DEBUG ("EnergySource("<< GetNode ()->GetId () << "): Total harvested power = " << totalHarvestedPower);
+  NS_LOG_DEBUG ("EnergySource(" << GetNode ()->GetId () << "): Total harvested power = " << totalHarvestedPower);
 
   double currentHarvestersA = totalHarvestedPower / GetSupplyVoltage ();
-  NS_LOG_DEBUG ("EnergySource("<< GetNode ()->GetId () << "): Current from harvesters = " << currentHarvestersA);
+  NS_LOG_DEBUG ("EnergySource(" << GetNode ()->GetId () << "): Current from harvesters = " << currentHarvestersA);
 
   totalCurrentA -= currentHarvestersA;
 

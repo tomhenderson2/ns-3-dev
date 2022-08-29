@@ -53,12 +53,10 @@ MobilityModel::GetTypeId (void)
 }
 
 MobilityModel::MobilityModel ()
-{
-}
+{}
 
 MobilityModel::~MobilityModel ()
-{
-}
+{}
 
 Vector
 MobilityModel::GetPosition (void) const

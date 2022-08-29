@@ -59,7 +59,7 @@ LteTestUlSchedulingCallback (LteCqiGenerationTestCase *testcase, std::string pat
 
 void
 LteTestDlSchedulingCallback2 (LteCqiGenerationDlPowerControlTestCase *testcase, std::string path,
-		                      DlSchedulingCallbackInfo dlInfo)
+                              DlSchedulingCallbackInfo dlInfo)
 {
   testcase->DlScheduling (dlInfo);
 }
@@ -117,8 +117,7 @@ LteCqiGenerationTestCase::LteCqiGenerationTestCase (std::string name, bool usePd
 }
 
 LteCqiGenerationTestCase::~LteCqiGenerationTestCase ()
-{
-}
+{}
 
 void
 LteCqiGenerationTestCase::DlScheduling (DlSchedulingCallbackInfo dlInfo)
@@ -250,8 +249,7 @@ LteCqiGenerationDlPowerControlTestCase::LteCqiGenerationDlPowerControlTestCase (
 }
 
 LteCqiGenerationDlPowerControlTestCase::~LteCqiGenerationDlPowerControlTestCase ()
-{
-}
+{}
 
 void
 LteCqiGenerationDlPowerControlTestCase::DlScheduling (DlSchedulingCallbackInfo dlInfo)
@@ -342,15 +340,15 @@ LteCqiGenerationDlPowerControlTestCase::DoRun (void)
   //random preamble generation by the UEs.
   Ptr<LteUeNetDevice> lteUeDev;
   Ptr<LteUeMac> lteUeMac;
-  lteUeDev = DynamicCast<LteUeNetDevice> (ueDevs1.Get(0));
-  lteUeMac = lteUeDev->GetMac();
-  lteUeMac->AssignStreams(1);
-  lteUeDev = DynamicCast<LteUeNetDevice> (ueDevs2.Get(0));
-  lteUeMac = lteUeDev->GetMac();
-  lteUeMac->AssignStreams(1);
-  lteUeDev = DynamicCast<LteUeNetDevice> (ueDevs2.Get(1));
-  lteUeMac = lteUeDev->GetMac();
-  lteUeMac->AssignStreams(2);
+  lteUeDev = DynamicCast<LteUeNetDevice> (ueDevs1.Get (0));
+  lteUeMac = lteUeDev->GetMac ();
+  lteUeMac->AssignStreams (1);
+  lteUeDev = DynamicCast<LteUeNetDevice> (ueDevs2.Get (0));
+  lteUeMac = lteUeDev->GetMac ();
+  lteUeMac->AssignStreams (1);
+  lteUeDev = DynamicCast<LteUeNetDevice> (ueDevs2.Get (1));
+  lteUeMac = lteUeDev->GetMac ();
+  lteUeMac->AssignStreams (2);
 
   // Attach a UE to a eNB
   lteHelper->Attach (ueDevs1, enbDevs.Get (0));
@@ -364,7 +362,7 @@ LteCqiGenerationDlPowerControlTestCase::DoRun (void)
 
   PointerValue tmp;
   enbDevs.Get (0)->GetAttribute ("LteFfrAlgorithm", tmp);
-  Ptr<LteFfrSimple> simpleFfrAlgorithmEnb0 = DynamicCast<LteFfrSimple>(tmp.GetObject ());
+  Ptr<LteFfrSimple> simpleFfrAlgorithmEnb0 = DynamicCast<LteFfrSimple> (tmp.GetObject ());
   simpleFfrAlgorithmEnb0->ChangePdschConfigDedicated (true);
 
   LteRrcSap::PdschConfigDedicated pdschConfigDedicatedEnb0;
@@ -372,7 +370,7 @@ LteCqiGenerationDlPowerControlTestCase::DoRun (void)
   simpleFfrAlgorithmEnb0->SetPdschConfigDedicated (pdschConfigDedicatedEnb0);
 
   enbDevs.Get (1)->GetAttribute ("LteFfrAlgorithm", tmp);
-  Ptr<LteFfrSimple> simpleFfrAlgorithmEnb1 = DynamicCast<LteFfrSimple>(tmp.GetObject ());
+  Ptr<LteFfrSimple> simpleFfrAlgorithmEnb1 = DynamicCast<LteFfrSimple> (tmp.GetObject ());
   simpleFfrAlgorithmEnb1->ChangePdschConfigDedicated (true);
 
   LteRrcSap::PdschConfigDedicated pdschConfigDedicatedEnb1;

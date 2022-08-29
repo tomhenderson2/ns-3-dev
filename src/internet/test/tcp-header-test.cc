@@ -55,7 +55,9 @@ public:
    * \param name Test description.
    */
   TcpHeaderGetSetTestCase (std::string name);
+
 protected:
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -63,8 +65,7 @@ private:
 };
 
 TcpHeaderGetSetTestCase::TcpHeaderGetSetTestCase (std::string name) : TestCase (name)
-{
-}
+{}
 
 void TcpHeaderGetSetTestCase::DoRun (void)
 {
@@ -143,8 +144,7 @@ void TcpHeaderGetSetTestCase::DoRun (void)
 }
 
 void TcpHeaderGetSetTestCase::DoTeardown (void)
-{
-}
+{}
 
 /**
  * \ingroup internet-test
@@ -182,9 +182,7 @@ private:
 
 TcpHeaderWithRFC793OptionTestCase::TcpHeaderWithRFC793OptionTestCase (std::string name)
   : TestCase (name)
-{
-
-}
+{}
 
 void
 TcpHeaderWithRFC793OptionTestCase::DoRun ()
@@ -372,8 +370,7 @@ private:
 
 TcpHeaderFlagsToString::TcpHeaderFlagsToString (std::string name)
   : TestCase (name)
-{
-}
+{}
 
 void
 TcpHeaderFlagsToString::DoRun (void)

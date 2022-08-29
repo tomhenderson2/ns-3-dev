@@ -31,7 +31,7 @@ MeshStack::GetTypeId ()
     .SetParent<Object> ()
     .SetGroupName ("Mesh")
     // No AddConstructor because this is an abstract class.
-    ;
+  ;
   return tid;
 }
 

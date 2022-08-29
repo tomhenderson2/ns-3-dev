@@ -46,9 +46,9 @@ BSScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BSScheduler")
     .SetParent<Object> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     // No AddConstructor because this is an abstract class.
-    ;
+  ;
   return tid;
 }
 
@@ -61,9 +61,7 @@ BSScheduler::BSScheduler ()
 
 BSScheduler::BSScheduler (Ptr<BaseStationNetDevice> bs)
   : m_downlinkBursts (new std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > ())
-{
-
-}
+{}
 
 BSScheduler::~BSScheduler (void)
 {
@@ -106,7 +104,7 @@ BSScheduler::CheckForFragmentation (Ptr<WimaxConnection> connection,
     GetNrBytes (availableSymbols, modulationType);
 
   uint32_t headerSize = connection->GetQueue ()->GetFirstPacketHdrSize (
-      MacHeaderType::HEADER_TYPE_GENERIC);
+    MacHeaderType::HEADER_TYPE_GENERIC);
   NS_LOG_INFO ("\t availableByte = " << availableByte <<
                " headerSize = " << headerSize);
 

@@ -38,7 +38,7 @@ Backoff::Backoff ()
   ResetBackoffTime ();
 }
 
-Backoff::Backoff(Time slotTime, uint32_t minSlots, uint32_t maxSlots, uint32_t ceiling, uint32_t maxRetries)
+Backoff::Backoff (Time slotTime, uint32_t minSlots, uint32_t maxSlots, uint32_t ceiling, uint32_t maxRetries)
 {
   m_slotTime = slotTime;
   m_minSlots = minSlots;

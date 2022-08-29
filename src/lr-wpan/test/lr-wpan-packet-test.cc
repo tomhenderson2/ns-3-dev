@@ -49,12 +49,10 @@ private:
 
 LrWpanPacketTestCase::LrWpanPacketTestCase ()
   : TestCase ("Test the 802.15.4 MAC header and trailer classes")
-{
-}
+{}
 
 LrWpanPacketTestCase::~LrWpanPacketTestCase ()
-{
-}
+{}
 
 void
 LrWpanPacketTestCase::DoRun (void)

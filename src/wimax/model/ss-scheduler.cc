@@ -41,19 +41,17 @@ TypeId SSScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SSScheduler")
     .SetParent<Object> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 
 SSScheduler::SSScheduler (Ptr<SubscriberStationNetDevice> ss)
   : m_ss (ss),
     m_pollMe (false)
-{
-}
+{}
 
 SSScheduler::~SSScheduler (void)
-{
-}
+{}
 
 void
 SSScheduler::DoDispose (void)

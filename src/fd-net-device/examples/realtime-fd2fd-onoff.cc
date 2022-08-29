@@ -61,7 +61,7 @@ main (int argc, char *argv[])
 
   uint16_t sinkPort = 8000;
   uint32_t packetSize = 10000; // bytes
-  std::string dataRate("1000Mb/s");
+  std::string dataRate ("1000Mb/s");
 
   GlobalValue::Bind ("SimulatorImplementationType", StringValue ("ns3::RealtimeSimulatorImpl"));
   GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
@@ -90,7 +90,7 @@ main (int argc, char *argv[])
 
   NS_LOG_INFO ("Add Internet Stack");
   InternetStackHelper internetStackHelper;
-  internetStackHelper.SetIpv4StackInstall(true);
+  internetStackHelper.SetIpv4StackInstall (true);
   internetStackHelper.Install (nodes);
 
   NS_LOG_INFO ("Create IPv4 Interface");

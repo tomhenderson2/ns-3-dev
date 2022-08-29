@@ -42,19 +42,19 @@ PhyStatsCalculator::PhyStatsCalculator ()
 PhyStatsCalculator::~PhyStatsCalculator ()
 {
   NS_LOG_FUNCTION (this);
-  if (m_interferenceOutFile.is_open())
+  if (m_interferenceOutFile.is_open ())
     {
-      m_interferenceOutFile.close();
+      m_interferenceOutFile.close ();
     }
 
-  if (m_rsrpOutFile.is_open())
+  if (m_rsrpOutFile.is_open ())
     {
-      m_rsrpOutFile.close();
+      m_rsrpOutFile.close ();
     }
 
-  if (m_ueSinrOutFile.is_open())
+  if (m_ueSinrOutFile.is_open ())
     {
-      m_ueSinrOutFile.close();
+      m_ueSinrOutFile.close ();
     }
 }
 

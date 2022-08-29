@@ -36,14 +36,12 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("EpcEnbApplication");
 
 EpcEnbApplication::EpsFlowId_t::EpsFlowId_t ()
-{
-}
+{}
 
 EpcEnbApplication::EpsFlowId_t::EpsFlowId_t (const uint16_t a, const uint8_t b)
   : m_rnti (a),
     m_bid (b)
-{
-}
+{}
 
 bool
 operator == (const EpcEnbApplication::EpsFlowId_t &a, const EpcEnbApplication::EpsFlowId_t &b)
@@ -63,7 +61,7 @@ EpcEnbApplication::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcEnbApplication")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddTraceSource ("RxFromEnb",
                      "Receive data packets from LTE Enb Net Device",
                      MakeTraceSourceAccessor (&EpcEnbApplication::m_rxLteSocketPktTrace),
@@ -72,7 +70,7 @@ EpcEnbApplication::GetTypeId (void)
                      "Receive data packets from S1-U Net Device",
                      MakeTraceSourceAccessor (&EpcEnbApplication::m_rxS1uSocketPktTrace),
                      "ns3::EpcEnbApplication::RxTracedCallback")
-    ;
+  ;
   return tid;
 }
 
@@ -265,7 +263,7 @@ void
 EpcEnbApplication::RecvFromLteSocket (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this);
-  if(m_lteSocket6)
+  if (m_lteSocket6)
     {
       NS_ASSERT (socket == m_lteSocket || socket == m_lteSocket6);
     }
@@ -326,7 +324,7 @@ EpcEnbApplication::SendToLteSocket (Ptr<Packet> packet, uint16_t rnti, uint8_t b
   uint8_t ipType;
 
   packet->CopyData (&ipType, 1);
-  ipType = (ipType>>4) & 0x0f;
+  ipType = (ipType >> 4) & 0x0f;
 
   int sentBytes;
   if (ipType == 0x04)

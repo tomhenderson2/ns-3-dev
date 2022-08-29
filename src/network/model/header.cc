@@ -37,7 +37,7 @@ Header::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Header")
     .SetParent<Chunk> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
   ;
   return tid;
 }

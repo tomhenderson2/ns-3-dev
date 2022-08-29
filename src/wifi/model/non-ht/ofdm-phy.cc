@@ -95,7 +95,7 @@ const std::map<uint16_t, std::array<uint64_t, 8> > s_ofdmRatesBpsList =
 const std::map<uint16_t, std::array<uint64_t, 8> >& GetOfdmRatesBpsList (void)
 {
   return s_ofdmRatesBpsList;
-};
+}
 
 
 OfdmPhy::OfdmPhy (OfdmPhyVariant variant /* = OFDM_PHY_DEFAULT */, bool buildModeList /* = true */)
@@ -446,12 +446,12 @@ OfdmPhy::GetOfdmRate (uint64_t rate, uint16_t bw)
 }
 
 #define GET_OFDM_MODE(x, f) \
-WifiMode \
-OfdmPhy::Get ## x (void) \
-{ \
-  static WifiMode mode = CreateOfdmMode (#x, f); \
-  return mode; \
-}; \
+  WifiMode \
+  OfdmPhy::Get ## x (void) \
+  { \
+    static WifiMode mode = CreateOfdmMode (#x, f); \
+    return mode; \
+  }; \
 
 // 20 MHz channel rates (default)
 GET_OFDM_MODE (OfdmRate6Mbps,  true)

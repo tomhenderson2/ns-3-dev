@@ -274,8 +274,8 @@ PcapFile::ReadAndVerifyFileHeader (void)
   // swapped versions of the standard magic number, and normal and byte swapped
   // versions of the magic number indicating nanosecond resolution timestamps.
   //
-  if (m_fileHeader.m_magicNumber != MAGIC && m_fileHeader.m_magicNumber != SWAPPED_MAGIC &&
-      m_fileHeader.m_magicNumber != NS_MAGIC && m_fileHeader.m_magicNumber != NS_SWAPPED_MAGIC)
+  if (m_fileHeader.m_magicNumber != MAGIC && m_fileHeader.m_magicNumber != SWAPPED_MAGIC
+      && m_fileHeader.m_magicNumber != NS_MAGIC && m_fileHeader.m_magicNumber != NS_SWAPPED_MAGIC)
     {
       m_file.setstate (std::ios::failbit);
     }
@@ -295,8 +295,8 @@ PcapFile::ReadAndVerifyFileHeader (void)
   //
   // Timestamps can either be microsecond or nanosecond
   //
-  m_nanosecMode = ((m_fileHeader.m_magicNumber == NS_MAGIC) ||
-                   (m_fileHeader.m_magicNumber == NS_SWAPPED_MAGIC));
+  m_nanosecMode = ((m_fileHeader.m_magicNumber == NS_MAGIC)
+                   || (m_fileHeader.m_magicNumber == NS_SWAPPED_MAGIC));
 
   //
   // We only deal with one version of the pcap file format.
@@ -332,7 +332,7 @@ PcapFile::Open (std::string const &filename, std::ios::openmode mode)
   //
   mode |= std::ios::binary;
 
-  m_filename=filename;
+  m_filename = filename;
   m_file.open (filename.c_str (), mode);
   if (mode & std::ios::in)
     {
@@ -383,7 +383,8 @@ PcapFile::Init (uint32_t dataLinkType, uint32_t snapLen, int32_t timeZoneCorrect
   //
   // So, determine the endianness of the running system.
   //
-  union {
+  union
+  {
     uint32_t a;
     uint8_t  b[4];
   } u;
@@ -426,7 +427,7 @@ PcapFile::WritePacketHeader (uint32_t tsSec, uint32_t tsUsec, uint32_t totalLen)
   m_file.write ((const char *)&header.m_tsUsec, sizeof(header.m_tsUsec));
   m_file.write ((const char *)&header.m_inclLen, sizeof(header.m_inclLen));
   m_file.write ((const char *)&header.m_origLen, sizeof(header.m_origLen));
-  NS_BUILD_DEBUG(m_file.flush());
+  NS_BUILD_DEBUG (m_file.flush ());
   return inclLen;
 }
 
@@ -436,7 +437,7 @@ PcapFile::Write (uint32_t tsSec, uint32_t tsUsec, uint8_t const * const data, ui
   NS_LOG_FUNCTION (this << tsSec << tsUsec << &data << totalLen);
   uint32_t inclLen = WritePacketHeader (tsSec, tsUsec, totalLen);
   m_file.write ((const char *)data, inclLen);
-  NS_BUILD_DEBUG(m_file.flush());
+  NS_BUILD_DEBUG (m_file.flush ());
 }
 
 void
@@ -445,7 +446,7 @@ PcapFile::Write (uint32_t tsSec, uint32_t tsUsec, Ptr<const Packet> p)
   NS_LOG_FUNCTION (this << tsSec << tsUsec << p);
   uint32_t inclLen = WritePacketHeader (tsSec, tsUsec, p->GetSize ());
   p->CopyData (&m_file, inclLen);
-  NS_BUILD_DEBUG(m_file.flush());
+  NS_BUILD_DEBUG (m_file.flush ());
 }
 
 void
@@ -475,7 +476,7 @@ PcapFile::Read (
   uint32_t &origLen,
   uint32_t &readLen)
 {
-  NS_LOG_FUNCTION (this << &data <<maxBytes << tsSec << tsUsec << inclLen << origLen << readLen);
+  NS_LOG_FUNCTION (this << &data << maxBytes << tsSec << tsUsec << inclLen << origLen << readLen);
   NS_ASSERT (m_file.good ());
 
   PcapRecordHeader header;

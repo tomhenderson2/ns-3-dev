@@ -46,8 +46,7 @@ OfdmPpdu::OfdmPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector,
 }
 
 OfdmPpdu::~OfdmPpdu ()
-{
-}
+{}
 
 WifiTxVector
 OfdmPpdu::DoGetTxVector (void) const
@@ -79,12 +78,10 @@ OfdmPpdu::Copy (void) const
 OfdmPpdu::LSigHeader::LSigHeader ()
   : m_rate (0b1101),
     m_length (0)
-{
-}
+{}
 
 OfdmPpdu::LSigHeader::~LSigHeader ()
-{
-}
+{}
 
 TypeId
 OfdmPpdu::LSigHeader::GetTypeId (void)

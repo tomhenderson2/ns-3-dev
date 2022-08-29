@@ -134,7 +134,7 @@ public:
    * \param prefixToUse prefix that should be used for source address for this destination
    * \return IPv6Route object
    */
-  static Ipv6RoutingTableEntry CreateHostRouteTo (Ipv6Address dest, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse=Ipv6Address ());
+  static Ipv6RoutingTableEntry CreateHostRouteTo (Ipv6Address dest, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address ());
 
   /**
    * \brief Create a route to a host.

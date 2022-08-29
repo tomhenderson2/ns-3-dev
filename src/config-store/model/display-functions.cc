@@ -68,27 +68,27 @@ cell_data_function_col_0 (GtkTreeViewColumn *col, GtkCellRenderer *renderer, Gtk
     }
 
   switch (node->type)
-  {
-    case ModelNode::NODE_OBJECT:
-      g_object_set (renderer, "text", node->object->GetInstanceTypeId ().GetName ().c_str (), (char*) 0);
-      break;
-    case ModelNode::NODE_POINTER:
-      g_object_set (renderer, "text", node->name.c_str (), (char*) 0);
-      break;
-    case ModelNode::NODE_VECTOR:
-      g_object_set (renderer, "text", node->name.c_str (), (char*) 0);
-      break;
-    case ModelNode::NODE_VECTOR_ITEM:
-      {
-        std::stringstream oss;
-        oss << node->index;
-        g_object_set (renderer, "text", oss.str ().c_str (), (char*) 0);
-      }
-      break;
-    case ModelNode::NODE_ATTRIBUTE:
-      g_object_set (renderer, "text", node->name.c_str (), (char*) 0);
-      break;
-  }
+    {
+      case ModelNode::NODE_OBJECT:
+        g_object_set (renderer, "text", node->object->GetInstanceTypeId ().GetName ().c_str (), (char*) 0);
+        break;
+      case ModelNode::NODE_POINTER:
+        g_object_set (renderer, "text", node->name.c_str (), (char*) 0);
+        break;
+      case ModelNode::NODE_VECTOR:
+        g_object_set (renderer, "text", node->name.c_str (), (char*) 0);
+        break;
+      case ModelNode::NODE_VECTOR_ITEM:
+        {
+          std::stringstream oss;
+          oss << node->index;
+          g_object_set (renderer, "text", oss.str ().c_str (), (char*) 0);
+        }
+        break;
+      case ModelNode::NODE_ATTRIBUTE:
+        g_object_set (renderer, "text", node->name.c_str (), (char*) 0);
+        break;
+    }
 }
 
 /*
@@ -121,8 +121,8 @@ get_col_number_from_tree_view_column (GtkTreeViewColumn *col)
   GList *cols;
   int num;
   g_return_val_if_fail (col != 0, -1);
-  g_return_val_if_fail (gtk_tree_view_column_get_tree_view(col) != 0, -1);
-  cols = gtk_tree_view_get_columns (GTK_TREE_VIEW (gtk_tree_view_column_get_tree_view(col)));
+  g_return_val_if_fail (gtk_tree_view_column_get_tree_view (col) != 0, -1);
+  cols = gtk_tree_view_get_columns (GTK_TREE_VIEW (gtk_tree_view_column_get_tree_view (col)));
   num = g_list_index (cols, (gpointer) col);
   g_list_free (cols);
   return num;
@@ -158,75 +158,75 @@ cell_tooltip_callback (GtkWidget *widget, gint x, gint y, gboolean keyboard_tip,
     }
 
   switch (node->type)
-  {
-    case ModelNode::NODE_OBJECT:
-      if (col == 0)
-        {
-          std::string tip = "This object is of type "
+    {
+      case ModelNode::NODE_OBJECT:
+        if (col == 0)
+          {
+            std::string tip = "This object is of type "
               + node->object->GetInstanceTypeId ().GetName ();
-          gtk_tooltip_set_text (tooltip, tip.c_str ());
-          return TRUE;
-        }
-      break;
-    case ModelNode::NODE_POINTER:
-      if (col == 0)
-        {
-          PointerValue ptr;
-          node->object->GetAttribute (node->name, ptr);
-          std::string tip = "This object is of type "
+            gtk_tooltip_set_text (tooltip, tip.c_str ());
+            return TRUE;
+          }
+        break;
+      case ModelNode::NODE_POINTER:
+        if (col == 0)
+          {
+            PointerValue ptr;
+            node->object->GetAttribute (node->name, ptr);
+            std::string tip = "This object is of type "
               + ptr.GetObject ()->GetInstanceTypeId ().GetName ();
-          gtk_tooltip_set_text (tooltip, tip.c_str ());
-          return TRUE;
-        }
-      break;
-    case ModelNode::NODE_VECTOR:
-      break;
-    case ModelNode::NODE_VECTOR_ITEM:
-      if (col == 0)
-        {
-          std::string tip = "This object is of type "
+            gtk_tooltip_set_text (tooltip, tip.c_str ());
+            return TRUE;
+          }
+        break;
+      case ModelNode::NODE_VECTOR:
+        break;
+      case ModelNode::NODE_VECTOR_ITEM:
+        if (col == 0)
+          {
+            std::string tip = "This object is of type "
               + node->object->GetInstanceTypeId ().GetName ();
-          gtk_tooltip_set_text (tooltip, tip.c_str ());
+            gtk_tooltip_set_text (tooltip, tip.c_str ());
+            return TRUE;
+          }
+        break;
+      case ModelNode::NODE_ATTRIBUTE:
+        {
+          uint32_t attrIndex = 0;
+          TypeId tid;
+          for (tid = node->object->GetInstanceTypeId (); tid.HasParent (); tid
+                 = tid.GetParent ())
+            {
+              for (uint32_t i = 0; i < tid.GetAttributeN (); ++i)
+                {
+                  if (tid.GetAttribute (i).name == node->name)
+                    {
+                      attrIndex = i;
+                      goto out;
+                    }
+                }
+            }
+out:      if (col == 0)
+            {
+              std::string tip = tid.GetAttribute (attrIndex).help;
+              gtk_tooltip_set_text (tooltip, tip.c_str ());
+            }
+          else
+            {
+              struct TypeId::AttributeInformation info = tid.GetAttribute (attrIndex);
+              Ptr<const AttributeChecker> checker = info.checker;
+              std::string tip;
+              tip = "This attribute is of type " + checker->GetValueTypeName ();
+              if (checker->HasUnderlyingTypeInformation ())
+                {
+                  tip += " " + checker->GetUnderlyingTypeInformation ();
+                }
+              gtk_tooltip_set_text (tooltip, tip.c_str ());
+            }
           return TRUE;
         }
-      break;
-    case ModelNode::NODE_ATTRIBUTE:
-      {
-        uint32_t attrIndex = 0;
-        TypeId tid;
-        for (tid = node->object->GetInstanceTypeId (); tid.HasParent (); tid
-        = tid.GetParent ())
-          {
-            for (uint32_t i = 0; i < tid.GetAttributeN (); ++i)
-              {
-                if (tid.GetAttribute (i).name == node->name)
-                  {
-                    attrIndex = i;
-                    goto out;
-                  }
-              }
-          }
-        out: if (col == 0)
-          {
-            std::string tip = tid.GetAttribute (attrIndex).help;
-            gtk_tooltip_set_text (tooltip, tip.c_str ());
-          }
-        else
-          {
-            struct TypeId::AttributeInformation info = tid.GetAttribute (attrIndex);
-            Ptr<const AttributeChecker> checker = info.checker;
-            std::string tip;
-            tip = "This attribute is of type " + checker->GetValueTypeName ();
-            if (checker->HasUnderlyingTypeInformation ())
-              {
-                tip += " " + checker->GetUnderlyingTypeInformation ();
-              }
-            gtk_tooltip_set_text (tooltip, tip.c_str ());
-          }
-        return TRUE;
-      }
-      break;
-  }
+        break;
+    }
   return FALSE;
 }
 
@@ -353,14 +353,14 @@ cell_data_function_col_0_config_default (GtkTreeViewColumn *col, GtkCellRenderer
     }
 
   switch (node->type)
-  {
-    case ModelTypeid::NODE_TYPEID:
-      g_object_set (renderer, "text", node->tid.GetName ().c_str (), (char*) 0);
-      break;
-    case ModelTypeid::NODE_ATTRIBUTE:
-      g_object_set (renderer, "text", node->name.c_str (), (char*) 0);
-      break;
-  }
+    {
+      case ModelTypeid::NODE_TYPEID:
+        g_object_set (renderer, "text", node->tid.GetName ().c_str (), (char*) 0);
+        break;
+      case ModelTypeid::NODE_ATTRIBUTE:
+        g_object_set (renderer, "text", node->name.c_str (), (char*) 0);
+        break;
+    }
 }
 
 
@@ -429,38 +429,38 @@ cell_tooltip_callback_config_default (GtkWidget *widget, gint x, gint y,
     }
 
   switch (node->type)
-  {
-    case ModelTypeid::NODE_TYPEID:
-      if (col == 0)
-        {
-          std::string tip = "This object is of type " + node->tid.GetName ();
-          gtk_tooltip_set_text (tooltip, tip.c_str ());
-          return TRUE;
-        }
-      break;
-    case ModelTypeid::NODE_ATTRIBUTE:
-      {
-        uint32_t attrIndex = node->index;
+    {
+      case ModelTypeid::NODE_TYPEID:
         if (col == 0)
           {
-            std::string tip = node->tid.GetAttribute (attrIndex).help;
+            std::string tip = "This object is of type " + node->tid.GetName ();
             gtk_tooltip_set_text (tooltip, tip.c_str ());
+            return TRUE;
           }
-        else
-          {
-            Ptr<const AttributeChecker> checker = node->tid.GetAttribute (attrIndex).checker;
-            std::string tip;
-            tip = "This attribute is of type " + checker->GetValueTypeName ();
-            if (checker->HasUnderlyingTypeInformation ())
-              {
-                tip += " " + checker->GetUnderlyingTypeInformation ();
-              }
-            gtk_tooltip_set_text (tooltip, tip.c_str ());
-          }
-        return TRUE;
-      }
-      break;
-  }
+        break;
+      case ModelTypeid::NODE_ATTRIBUTE:
+        {
+          uint32_t attrIndex = node->index;
+          if (col == 0)
+            {
+              std::string tip = node->tid.GetAttribute (attrIndex).help;
+              gtk_tooltip_set_text (tooltip, tip.c_str ());
+            }
+          else
+            {
+              Ptr<const AttributeChecker> checker = node->tid.GetAttribute (attrIndex).checker;
+              std::string tip;
+              tip = "This attribute is of type " + checker->GetValueTypeName ();
+              if (checker->HasUnderlyingTypeInformation ())
+                {
+                  tip += " " + checker->GetUnderlyingTypeInformation ();
+                }
+              gtk_tooltip_set_text (tooltip, tip.c_str ());
+            }
+          return TRUE;
+        }
+        break;
+    }
   return FALSE;
 }
 

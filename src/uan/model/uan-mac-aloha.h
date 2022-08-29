@@ -85,6 +85,7 @@ private:
    * \param sinr SINR of received packet.
    */
   void RxPacketError (Ptr<Packet> pkt, double sinr);
+
 protected:
   virtual void DoDispose ();
 

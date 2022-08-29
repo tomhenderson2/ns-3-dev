@@ -100,7 +100,7 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-  virtual ~NetDevice();
+  virtual ~NetDevice ();
 
   /**
    * \param index ifIndex of the device

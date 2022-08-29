@@ -60,7 +60,8 @@ public:
 
   void DoDispose ();
   /// Peer Link state:
-  enum  PeerState {
+  enum  PeerState
+  {
     IDLE,
     OPN_SNT,
     CNF_RCVD,
@@ -179,6 +180,7 @@ public:
    * \param os the output stream
    */
   void Report (std::ostream & os) const;
+
 private:
   /// Peer link events, see 802.11s draft 11B.3.3.2
   enum  PeerEvent
@@ -331,6 +333,7 @@ private:
 
   /// Several successive beacons were lost, close link
   void BeaconLoss ();
+
 private:
   /// The number of interface I am associated with
   uint32_t m_interface;

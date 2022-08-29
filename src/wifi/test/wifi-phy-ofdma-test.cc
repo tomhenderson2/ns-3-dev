@@ -100,12 +100,10 @@ private:
 OfdmaTestHePhy::OfdmaTestHePhy (uint16_t staId)
   : HePhy (),
     m_staId (staId)
-{
-}
+{}
 
 OfdmaTestHePhy::~OfdmaTestHePhy ()
-{
-}
+{}
 
 uint16_t
 OfdmaTestHePhy::GetStaId (const Ptr<const WifiPpdu> ppdu) const
@@ -230,9 +228,8 @@ OfdmaSpectrumWifiPhy::OfdmaSpectrumWifiPhy (uint16_t staId)
   m_ofdmTestHePhy->SetOwner (this);
 }
 
-OfdmaSpectrumWifiPhy::~OfdmaSpectrumWifiPhy()
-{
-}
+OfdmaSpectrumWifiPhy::~OfdmaSpectrumWifiPhy ()
+{}
 
 void
 OfdmaSpectrumWifiPhy::DoInitialize (void)
@@ -460,8 +457,7 @@ TestDlOfdmaPhyTransmission::TestDlOfdmaPhyTransmission ()
     m_frequency (DEFAULT_FREQUENCY),
     m_channelWidth (DEFAULT_CHANNEL_WIDTH),
     m_expectedPpduDuration (NanoSeconds (306400))
-{
-}
+{}
 
 void
 TestDlOfdmaPhyTransmission::ResetResults (void)
@@ -548,12 +544,11 @@ TestDlOfdmaPhyTransmission::GenerateInterference (Ptr<SpectrumValue> interferenc
 void
 TestDlOfdmaPhyTransmission::StopInterference (void)
 {
-  m_phyInterferer->Stop();
+  m_phyInterferer->Stop ();
 }
 
 TestDlOfdmaPhyTransmission::~TestDlOfdmaPhyTransmission ()
-{
-}
+{}
 
 void
 TestDlOfdmaPhyTransmission::RxSuccessSta1 (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
@@ -1036,12 +1031,10 @@ TestUlOfdmaPpduUid::TestUlOfdmaPpduUid ()
     m_ppduUidAp (UINT64_MAX),
     m_ppduUidSta1 (UINT64_MAX),
     m_ppduUidSta2 (UINT64_MAX)
-{
-}
+{}
 
 TestUlOfdmaPpduUid::~TestUlOfdmaPpduUid ()
-{
-}
+{}
 
 void
 TestUlOfdmaPpduUid::DoSetup (void)
@@ -1423,12 +1416,10 @@ TestMultipleHeTbPreambles::TestMultipleHeTbPreambles ()
   : TestCase ("UL-OFDMA multiple RX events test"),
     m_totalBytesDropped (0),
     m_trigVector (HePhy::GetHeMcs7 (), 0, WIFI_PREAMBLE_HE_TB, 800, 1, 1, 0, DEFAULT_CHANNEL_WIDTH, false, false)
-{
-}
+{}
 
 TestMultipleHeTbPreambles::~TestMultipleHeTbPreambles ()
-{
-}
+{}
 
 void
 TestMultipleHeTbPreambles::Reset (void)
@@ -1721,24 +1712,19 @@ public:
   }
 
   void NotifySwitchingStart (Time duration) override
-  {
-  }
+  {}
 
   void NotifySleep (void) override
-  {
-  }
+  {}
 
   void NotifyOff (void) override
-  {
-  }
+  {}
 
   void NotifyWakeup (void) override
-  {
-  }
+  {}
 
   void NotifyOn (void) override
-  {
-  }
+  {}
 
   /**
    * Reset function.
@@ -2054,8 +2040,7 @@ TestUlOfdmaPhyTransmission::TestUlOfdmaPhyTransmission ()
     m_frequency (DEFAULT_FREQUENCY),
     m_channelWidth (DEFAULT_CHANNEL_WIDTH),
     m_expectedPpduDuration (NanoSeconds (271200))
-{
-}
+{}
 
 void
 TestUlOfdmaPhyTransmission::SendHeSuPpdu (uint16_t txStaId, std::size_t payloadSize, uint64_t uid, uint8_t bssColor)
@@ -2260,12 +2245,11 @@ TestUlOfdmaPhyTransmission::GenerateInterference (Ptr<SpectrumValue> interferenc
 void
 TestUlOfdmaPhyTransmission::StopInterference (void)
 {
-  m_phyInterferer->Stop();
+  m_phyInterferer->Stop ();
 }
 
 TestUlOfdmaPhyTransmission::~TestUlOfdmaPhyTransmission ()
-{
-}
+{}
 
 void
 TestUlOfdmaPhyTransmission::RxSuccess (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, WifiTxVector txVector, std::vector<bool> /*statusPerMpdu*/)
@@ -2548,7 +2532,7 @@ TestUlOfdmaPhyTransmission::DoSetup (void)
   interfererNode->AddDevice (interfererDev);
 
   //Configure power attributes of all wifi devices
-  std::list<Ptr<WifiPhy>> phys {m_phyAp, m_phySta1, m_phySta2, m_phySta3};
+  std::list<Ptr<WifiPhy> > phys {m_phyAp, m_phySta1, m_phySta2, m_phySta3};
   for (auto & phy : phys)
     {
       phy->SetAttribute ("TxGain", DoubleValue (1.0));
@@ -3026,7 +3010,7 @@ TestUlOfdmaPhyTransmission::RunOne (void)
   if (m_channelWidth <= 40)
     {
       rxPowerOfdma = (m_channelWidth == 20) ? DbmToW (14.0309) //11.0309+1 dBm at STA and +2 at AP if 106-tone RU
-                                            : DbmToW (18.0103); //15.0103+1 dBm at STA 2 and +2 at AP if 242-tone RU
+        : DbmToW (18.0103);                                     //15.0103+1 dBm at STA 2 and +2 at AP if 242-tone RU
     }
   SchedulePowerMeasurementChecks (delay,
                                   (m_channelWidth >= 40) ? 0.0 : rxPower, rxPower, //power detected on RU1 only if same 20 MHz as RU 2
@@ -3237,8 +3221,7 @@ TestPhyPaddingExclusion::TestPhyPaddingExclusion ()
     m_countRxFailureFromSta2 (0),
     m_countRxBytesFromSta1 (0),
     m_countRxBytesFromSta2 (0)
-{
-}
+{}
 
 void
 TestPhyPaddingExclusion::SendHeTbPpdu (uint16_t txStaId, std::size_t index, std::size_t payloadSize, Time txDuration)
@@ -3292,12 +3275,11 @@ TestPhyPaddingExclusion::GenerateInterference (Ptr<SpectrumValue> interferencePs
 void
 TestPhyPaddingExclusion::StopInterference (void)
 {
-  m_phyInterferer->Stop();
+  m_phyInterferer->Stop ();
 }
 
 TestPhyPaddingExclusion::~TestPhyPaddingExclusion ()
-{
-}
+{}
 
 void
 TestPhyPaddingExclusion::RxSuccess (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, WifiTxVector txVector, std::vector<bool> /*statusPerMpdu*/)
@@ -3680,8 +3662,7 @@ TestUlOfdmaPowerControl::TestUlOfdmaPowerControl ()
     m_rssiSta1 (0),
     m_rssiSta2 (0),
     m_tol (0.1)
-{
-}
+{}
 
 TestUlOfdmaPowerControl::~TestUlOfdmaPowerControl ()
 {
@@ -3796,7 +3777,7 @@ TestUlOfdmaPowerControl::SendMuBar (std::vector <uint16_t> staIds)
 
 void
 TestUlOfdmaPowerControl::ReceiveOkCallbackAtAp (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                                            WifiTxVector txVector, std::vector<bool> /*statusPerMpdu*/)
+                                                WifiTxVector txVector, std::vector<bool> /*statusPerMpdu*/)
 {
   NS_TEST_ASSERT_MSG_EQ (txVector.GetPreambleType (), WIFI_PREAMBLE_HE_TB, "HE TB PPDU expected");
   double rssi = rxSignalInfo.rssi;

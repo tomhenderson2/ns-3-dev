@@ -36,8 +36,7 @@ ErpOfdmPpdu::ErpOfdmPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector
 }
 
 ErpOfdmPpdu::~ErpOfdmPpdu ()
-{
-}
+{}
 
 WifiTxVector
 ErpOfdmPpdu::DoGetTxVector (void) const

@@ -51,8 +51,7 @@ BsServiceFlowManager::BsServiceFlowManager (Ptr<BaseStationNetDevice> device)
 }
 
 BsServiceFlowManager::~BsServiceFlowManager (void)
-{
-}
+{}
 
 /* static */
 TypeId
@@ -239,9 +238,12 @@ void
 BsServiceFlowManager::AllocateServiceFlows (const DsaReq &dsaReq, Cid cid)
 {
   ServiceFlow *serviceFlow = ProcessDsaReq (dsaReq, cid);
-  if (serviceFlow) {
+  if (serviceFlow)
+    {
       ScheduleDsaRsp (serviceFlow, cid);
-    } else {
+    }
+  else
+    {
       NS_LOG_INFO ("No service Flow. Could not connect.");
     }
 }

@@ -30,14 +30,13 @@ TypeId FlowProbe::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("FlowMonitor")
     // No AddConstructor because this class has no default constructor.
-    ;
+  ;
 
   return tid;
 }
 
 FlowProbe::~FlowProbe ()
-{
-}
+{}
 
 
 FlowProbe::FlowProbe (Ptr<FlowMonitor> flowMonitor)

@@ -33,8 +33,7 @@ NS_LOG_COMPONENT_DEFINE ("TrafficControlHelper");
 
 QueueDiscFactory::QueueDiscFactory (ObjectFactory factory)
   : m_queueDiscFactory (factory)
-{
-}
+{}
 
 void
 QueueDiscFactory::AddInternalQueue (ObjectFactory factory)
@@ -52,7 +51,7 @@ uint16_t
 QueueDiscFactory::AddQueueDiscClass (ObjectFactory factory)
 {
   m_queueDiscClassesFactory.push_back (factory);
-  return static_cast<uint16_t>(m_queueDiscClassesFactory.size () - 1);
+  return static_cast<uint16_t> (m_queueDiscClassesFactory.size () - 1);
 }
 
 void
@@ -103,8 +102,7 @@ QueueDiscFactory::CreateQueueDisc (const std::vector<Ptr<QueueDisc> > & queueDis
 
 
 TrafficControlHelper::TrafficControlHelper ()
-{
-}
+{}
 
 TrafficControlHelper
 TrafficControlHelper::Default (std::size_t nTxQueues)
@@ -179,7 +177,7 @@ TrafficControlHelper::DoAddChildQueueDisc (uint16_t handle, uint16_t classId, Ob
   NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (), "A queue disc with handle "
                    << handle << " does not exist");
 
-  uint16_t childHandle = static_cast<uint16_t>(m_queueDiscFactory.size ());
+  uint16_t childHandle = static_cast<uint16_t> (m_queueDiscFactory.size ());
   m_queueDiscFactory.push_back (QueueDiscFactory (factory));
   m_queueDiscFactory[handle].SetChildQueueDisc (classId, childHandle);
 
@@ -233,7 +231,7 @@ TrafficControlHelper::Install (Ptr<NetDevice> d)
     {
       Ptr<NetDeviceQueueInterface> ndqi = d->GetObject<NetDeviceQueueInterface> ();
       NS_ABORT_MSG_IF (!ndqi, "A NetDeviceQueueInterface object has not been"
-                              "aggregated to the NetDevice");
+                       "aggregated to the NetDevice");
       for (uint8_t i = 0; i < ndqi->GetNTxQueues (); i++)
         {
           Ptr<QueueLimits> ql = m_queueLimitsFactory.Create<QueueLimits> ();

@@ -251,10 +251,8 @@ public:
    */
   bool IsBusy (void) const;
 
-
 protected:
   void DoDispose (void) override;
-
 
 private:
   /**
@@ -338,7 +336,7 @@ private:
   /**
    * typedef for a vector of Txops
    */
-  typedef std::vector<Ptr<Txop>> Txops;
+  typedef std::vector<Ptr<Txop> > Txops;
 
   Txops m_txops;                                      //!< the vector of managed Txops
   Time m_lastAckTimeoutEnd;                           //!< the last Ack timeout end time

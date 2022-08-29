@@ -126,7 +126,7 @@ EpcPgwApplication::GetTypeId (void)
                      "Receive data packets from S5 Socket",
                      MakeTraceSourceAccessor (&EpcPgwApplication::m_rxS5PktTrace),
                      "ns3::EpcPgwApplication::RxTracedCallback")
-    ;
+  ;
   return tid;
 }
 
@@ -259,25 +259,25 @@ EpcPgwApplication::RecvFromS5cSocket (Ptr<Socket> socket)
 
   switch (msgType)
     {
-    case GtpcHeader::CreateSessionRequest:
-      DoRecvCreateSessionRequest (packet);
-      break;
+      case GtpcHeader::CreateSessionRequest:
+        DoRecvCreateSessionRequest (packet);
+        break;
 
-    case GtpcHeader::ModifyBearerRequest:
-      DoRecvModifyBearerRequest (packet);
-      break;
+      case GtpcHeader::ModifyBearerRequest:
+        DoRecvModifyBearerRequest (packet);
+        break;
 
-    case GtpcHeader::DeleteBearerCommand:
-      DoRecvDeleteBearerCommand (packet);
-      break;
+      case GtpcHeader::DeleteBearerCommand:
+        DoRecvDeleteBearerCommand (packet);
+        break;
 
-    case GtpcHeader::DeleteBearerResponse:
-      DoRecvDeleteBearerResponse (packet);
-      break;
+      case GtpcHeader::DeleteBearerResponse:
+        DoRecvDeleteBearerResponse (packet);
+        break;
 
-    default:
-      NS_FATAL_ERROR ("GTP-C message not supported");
-      break;
+      default:
+        NS_FATAL_ERROR ("GTP-C message not supported");
+        break;
     }
 }
 
@@ -311,7 +311,7 @@ EpcPgwApplication::DoRecvCreateSessionRequest (Ptr<Packet> packet)
   msgOut.SetSenderCpFteid (pgwS5cFteid);
 
   std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts =
-      msg.GetBearerContextsToBeCreated ();
+    msg.GetBearerContextsToBeCreated ();
   NS_LOG_DEBUG ("BearerContextsToBeCreated size = " << bearerContexts.size ());
 
   std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContextsCreated;
@@ -360,7 +360,7 @@ EpcPgwApplication::DoRecvModifyBearerRequest (Ptr<Packet> packet)
   ueit->second->SetSgwAddr (m_sgwS5Addr);
 
   std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContexts =
-      msg.GetBearerContextsToBeModified ();
+    msg.GetBearerContextsToBeModified ();
   NS_LOG_DEBUG ("BearerContextsToBeModified size = " << bearerContexts.size ());
 
   for (auto &bearerContext : bearerContexts)
@@ -437,7 +437,7 @@ EpcPgwApplication::SendToTunDevice (Ptr<Packet> packet, uint32_t teid)
 
   uint8_t ipType;
   packet->CopyData (&ipType, 1);
-  ipType = (ipType>>4) & 0x0f;
+  ipType = (ipType >> 4) & 0x0f;
 
   uint16_t protocol = 0;
   if (ipType == 0x04)
@@ -475,8 +475,8 @@ EpcPgwApplication::SendToS5uSocket (Ptr<Packet> packet, Ipv4Address sgwAddr, uin
 void
 EpcPgwApplication::AddSgw (Ipv4Address sgwS5Addr)
 {
-    NS_LOG_FUNCTION (this << sgwS5Addr);
-    m_sgwS5Addr = sgwS5Addr;
+  NS_LOG_FUNCTION (this << sgwS5Addr);
+  m_sgwS5Addr = sgwS5Addr;
 }
 
 void

@@ -60,8 +60,7 @@ LteRlcUmTransmitterTestCase::LteRlcUmTransmitterTestCase (std::string name)
 }
 
 LteRlcUmTransmitterTestCase::~LteRlcUmTransmitterTestCase ()
-{
-}
+{}
 
 void
 LteRlcUmTransmitterTestCase::DoRun (void)
@@ -119,12 +118,10 @@ LteRlcUmTransmitterTestCase::DoCheckDataReceived (std::string shouldReceived, st
  */
 LteRlcUmTransmitterOneSduTestCase::LteRlcUmTransmitterOneSduTestCase (std::string name)
   : LteRlcUmTransmitterTestCase (name)
-{
-}
+{}
 
 LteRlcUmTransmitterOneSduTestCase::~LteRlcUmTransmitterOneSduTestCase ()
-{
-}
+{}
 
 void
 LteRlcUmTransmitterOneSduTestCase::DoRun (void)
@@ -152,12 +149,10 @@ LteRlcUmTransmitterOneSduTestCase::DoRun (void)
  */
 LteRlcUmTransmitterSegmentationTestCase::LteRlcUmTransmitterSegmentationTestCase (std::string name)
   : LteRlcUmTransmitterTestCase (name)
-{
-}
+{}
 
 LteRlcUmTransmitterSegmentationTestCase::~LteRlcUmTransmitterSegmentationTestCase ()
-{
-}
+{}
 
 void
 LteRlcUmTransmitterSegmentationTestCase::DoRun (void)
@@ -194,12 +189,10 @@ LteRlcUmTransmitterSegmentationTestCase::DoRun (void)
  */
 LteRlcUmTransmitterConcatenationTestCase::LteRlcUmTransmitterConcatenationTestCase (std::string name)
   : LteRlcUmTransmitterTestCase (name)
-{
-}
+{}
 
 LteRlcUmTransmitterConcatenationTestCase::~LteRlcUmTransmitterConcatenationTestCase ()
-{
-}
+{}
 
 void
 LteRlcUmTransmitterConcatenationTestCase::DoRun (void)
@@ -229,12 +222,10 @@ LteRlcUmTransmitterConcatenationTestCase::DoRun (void)
  */
 LteRlcUmTransmitterReportBufferStatusTestCase::LteRlcUmTransmitterReportBufferStatusTestCase (std::string name)
   : LteRlcUmTransmitterTestCase (name)
-{
-}
+{}
 
 LteRlcUmTransmitterReportBufferStatusTestCase::~LteRlcUmTransmitterReportBufferStatusTestCase ()
-{
-}
+{}
 
 void
 LteRlcUmTransmitterReportBufferStatusTestCase::DoRun (void)
@@ -251,7 +242,7 @@ LteRlcUmTransmitterReportBufferStatusTestCase::DoRun (void)
   txPdcp->SendData (Seconds (0.150), "KLMNOPQRS");  // 9
   txPdcp->SendData (Seconds (0.200), "TUVWXYZ");    // 7
 
-  txMac->SendTxOpportunity (Seconds (0.250), (2+2) + (10+6));
+  txMac->SendTxOpportunity (Seconds (0.250), (2 + 2) + (10 + 6));
   CheckDataReceived (Seconds (0.300), "ABCDEFGHIJKLMNOP", "SDU is not OK");
 
   txPdcp->SendData (Seconds (0.350), "ABCDEFGH");     // 8
@@ -272,7 +263,7 @@ LteRlcUmTransmitterReportBufferStatusTestCase::DoRun (void)
   txMac->SendTxOpportunity (Seconds (0.900), 2 + 7);
   CheckDataReceived (Seconds (0.950), "TUVWXYZ", "SDU is not OK");
 
-  txMac->SendTxOpportunity (Seconds (1.000), (2+2) + (8+2));
+  txMac->SendTxOpportunity (Seconds (1.000), (2 + 2) + (8 + 2));
   CheckDataReceived (Seconds (1.050), "ABCDEFGHIJ", "SDU is not OK");
 
   txPdcp->SendData (Seconds (1.100), "ABCDEFGHIJ");   // 10
@@ -288,10 +279,10 @@ LteRlcUmTransmitterReportBufferStatusTestCase::DoRun (void)
   txMac->SendTxOpportunity (Seconds (1.450), 2 + 5);
   CheckDataReceived (Seconds (1.500), "PQRST", "SDU is not OK");
 
-  txMac->SendTxOpportunity (Seconds (1.550), (2+2+1+2+1+2+1) + (6+8+12+6+10+10+3));
+  txMac->SendTxOpportunity (Seconds (1.550), (2 + 2 + 1 + 2 + 1 + 2 + 1) + (6 + 8 + 12 + 6 + 10 + 10 + 3));
   CheckDataReceived (Seconds (1.600), "UVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVW", "SDU is not OK");
 
-  txMac->SendTxOpportunity (Seconds (1.650), (2+2+1+2) + (3+10+10+6));
+  txMac->SendTxOpportunity (Seconds (1.650), (2 + 2 + 1 + 2) + (3 + 10 + 10 + 6));
   CheckDataReceived (Seconds (1.700), "XYZABCDEFGHIJKLMNOPQRSTUVWXYZ", "SDU is not OK");
 
   Simulator::Run ();

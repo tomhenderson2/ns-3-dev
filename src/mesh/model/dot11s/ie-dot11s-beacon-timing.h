@@ -143,6 +143,7 @@ public:
    * \returns true if equal
    */
   bool operator== (WifiInformationElement const & a) const;
+
 private:
   // Converters:
   /**

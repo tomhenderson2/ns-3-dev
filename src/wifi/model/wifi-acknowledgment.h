@@ -48,17 +48,17 @@ struct WifiAcknowledgment
    * \brief Available acknowledgment methods
    */
   enum Method
-    {
-      NONE = 0,
-      NORMAL_ACK,
-      BLOCK_ACK,
-      BAR_BLOCK_ACK,
-      DL_MU_BAR_BA_SEQUENCE,
-      DL_MU_TF_MU_BAR,
-      DL_MU_AGGREGATE_TF,
-      UL_MU_MULTI_STA_BA,
-      ACK_AFTER_TB_PPDU
-    };
+  {
+    NONE = 0,
+    NORMAL_ACK,
+    BLOCK_ACK,
+    BAR_BLOCK_ACK,
+    DL_MU_BAR_BA_SEQUENCE,
+    DL_MU_TF_MU_BAR,
+    DL_MU_AGGREGATE_TF,
+    UL_MU_MULTI_STA_BA,
+    ACK_AFTER_TB_PPDU
+  };
 
   /**
    * Constructor.

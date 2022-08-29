@@ -51,12 +51,10 @@ private:
 
 Ns3WimaxSfCreationTestCase::Ns3WimaxSfCreationTestCase ()
   : TestCase ("Test the service flow tlv implementation.")
-{
-}
+{}
 
 Ns3WimaxSfCreationTestCase::~Ns3WimaxSfCreationTestCase ()
-{
-}
+{}
 
 void
 Ns3WimaxSfCreationTestCase::DoRun (void)

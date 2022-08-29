@@ -65,8 +65,7 @@ WifiMacQueue::GetTypeId (void)
 WifiMacQueue::WifiMacQueue (AcIndex ac)
   : m_ac (ac),
     NS_LOG_TEMPLATE_DEFINE ("WifiMacQueue")
-{
-}
+{}
 
 WifiMacQueue::~WifiMacQueue ()
 {

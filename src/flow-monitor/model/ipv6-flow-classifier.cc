@@ -88,18 +88,17 @@ bool operator < (const Ipv6FlowClassifier::FiveTuple &t1,
 bool operator == (const Ipv6FlowClassifier::FiveTuple &t1,
                   const Ipv6FlowClassifier::FiveTuple &t2)
 {
-  return (t1.sourceAddress      == t2.sourceAddress &&
-          t1.destinationAddress == t2.destinationAddress &&
-          t1.protocol           == t2.protocol &&
-          t1.sourcePort         == t2.sourcePort &&
-          t1.destinationPort    == t2.destinationPort);
+  return (t1.sourceAddress      == t2.sourceAddress
+          && t1.destinationAddress == t2.destinationAddress
+          && t1.protocol           == t2.protocol
+          && t1.sourcePort         == t2.sourcePort
+          && t1.destinationPort    == t2.destinationPort);
 }
 
 
 
 Ipv6FlowClassifier::Ipv6FlowClassifier ()
-{
-}
+{}
 
 bool
 Ipv6FlowClassifier::Classify (const Ipv6Header &ipHeader, Ptr<const Packet> ipPayload,
@@ -162,7 +161,7 @@ Ipv6FlowClassifier::Classify (const Ipv6Header &ipHeader, Ptr<const Packet> ipPa
     }
   else
     {
-      m_flowPktIdMap[insert.first->second] ++;
+      m_flowPktIdMap[insert.first->second]++;
     }
 
   // increment the counter of packets with the same DSCP value
@@ -173,7 +172,7 @@ Ipv6FlowClassifier::Classify (const Ipv6Header &ipHeader, Ptr<const Packet> ipPa
   // if the insertion did not succeed, we need to increment the counter
   if (!dscpInserter.second)
     {
-      m_flowDscpMap[insert.first->second][dscp] ++;
+      m_flowDscpMap[insert.first->second][dscp]++;
     }
 
   *out_flowId = insert.first->second;
@@ -225,7 +224,8 @@ Ipv6FlowClassifier::GetDscpCounts (FlowId flowId) const
 void
 Ipv6FlowClassifier::SerializeToXmlStream (std::ostream &os, uint16_t indent) const
 {
-  Indent (os, indent); os << "<Ipv6FlowClassifier>\n";
+  Indent (os, indent);
+  os << "<Ipv6FlowClassifier>\n";
 
   indent += 2;
   for (std::map<FiveTuple, FlowId>::const_iterator
@@ -254,11 +254,13 @@ Ipv6FlowClassifier::SerializeToXmlStream (std::ostream &os, uint16_t indent) con
         }
 
       indent -= 2;
-      Indent (os, indent); os << "</Flow>\n";
+      Indent (os, indent);
+      os << "</Flow>\n";
     }
 
   indent -= 2;
-  Indent (os, indent); os << "</Ipv6FlowClassifier>\n";
+  Indent (os, indent);
+  os << "</Ipv6FlowClassifier>\n";
 
 }
 

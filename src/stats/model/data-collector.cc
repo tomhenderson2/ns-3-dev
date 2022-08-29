@@ -30,12 +30,14 @@ NS_LOG_COMPONENT_DEFINE ("DataCollector");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataCollector::DataCollector() {
+DataCollector::DataCollector ()
+{
   NS_LOG_FUNCTION (this);
   // end DataCollector::DataCollector
 }
 
-DataCollector::~DataCollector() {
+DataCollector::~DataCollector ()
+{
   NS_LOG_FUNCTION (this);
   // end DataCollector::~DataCollector
 }
@@ -48,11 +50,12 @@ DataCollector::GetTypeId (void)
     .SetParent<Object> ()
     .SetGroupName ("Stats")
     .AddConstructor<DataCollector> ()
-    ;
+  ;
   return tid;
 }
 
-void DataCollector::DoDispose () {
+void DataCollector::DoDispose ()
+{
   NS_LOG_FUNCTION (this);
 
   m_calcList.clear ();
